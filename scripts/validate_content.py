@@ -11,6 +11,7 @@ from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parent.parent
 CATALOG = ROOT / "katalog.json"
+BOOKS = ROOT / "buku.json"
 ALLOWED_BLOCKS = {
     "h", "heading", "text", "image", "callout", "video", "sim",
     "check", "example", "cheatsheet", "kuis",
@@ -152,7 +153,23 @@ class Validator:
                     if not quiz_path.is_file():
                         self.warn(where, f"file kuis tidak ditemukan: Kuis/{quiz['path']}")
 
+        self.validate_books(catalog["bab"])
         return self.finish()
+
+    def validate_books(self, chapters: list) -> None:
+        """Halaman bab Kelas 7-12 wajib punya tombol unduh buku, jadi mapelnya harus ada di buku.json. Bab TKA tidak."""
+        data = self.read_json(BOOKS, "buku.json")
+        books = data.get("buku") if isinstance(data, dict) else None
+        if not isinstance(books, list):
+            self.error("buku.json", 'struktur harus berupa objek dengan array "buku"')
+            return
+        for book in books:
+            if not str(book.get("url", "")).startswith("https://") or not isinstance(book.get("mb"), int):
+                self.error("buku.json", f'{book.get("mapel")} Kelas {book.get("kelas")}: perlu "url" https dan "mb" bilangan bulat')
+        available = {(f'Kelas {book.get("kelas")}', book.get("mapel")) for book in books}
+        needed = {(c.get("kelas"), c.get("mapel")) for c in chapters if isinstance(c, dict) and str(c.get("kelas")).startswith("Kelas ")}
+        for kelas, mapel in sorted(needed - available, key=str):
+            self.error(f"{kelas} {mapel}", "belum ada bukunya di buku.json, tombol unduh tidak akan muncul")
 
     def finish(self) -> int:
         for message in self.errors:

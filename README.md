@@ -18,6 +18,7 @@ nalarin-learn/
 ├── assets/               ← logo Nalarin
 ├── katalog.json          ← daftar semua bab (dibuat otomatis)
 ├── buat-katalog.py       ← pembuat katalog.json
+├── buku.json             ← tautan PDF buku resmi untuk tombol unduh di halaman bab
 ├── scripts/validate_content.py ← pemeriksaan struktur materi dan aset
 ├── materi/               ← isi materi, folder sama persis dengan Kuis/
 │   └── Kelas11/Fisika/01 Vektor/
@@ -53,6 +54,12 @@ python3 scripts/validate_content.py
 ```
 
 Pemeriksaan ini memvalidasi ID bab dan pelajaran, struktur blok, kunci jawaban, ID video, serta keberadaan aset. Peringatan perlu ditinjau; skrip tidak dapat menggantikan review akademik atas kebenaran materi.
+
+## Buku resmi
+
+Setiap halaman bab Kelas 7–12 punya tombol **Unduh buku resmi** yang membuka PDF di server Kemendikdasmen ([SIBI](https://buku.kemendikdasmen.go.id)). Tautannya ada di `buku.json`, satu baris per buku Kelas 7–12, dan dicocokkan dengan kelas dan mapel bab. Bab TKA tidak memakai tombol ini.
+
+Buku tidak boleh disebarluaskan, jadi situs hanya menautkan ke sumber resminya. PDF di `_Source/` adalah arsip di komputer sendiri dan tidak ikut git. Kalau tautan resmi berubah, cukup perbarui `buku.json`. `scripts/validate_content.py` gagal bila ada bab Kelas 7–12 yang bukunya belum terdaftar.
 
 ## Format `bab.json`
 

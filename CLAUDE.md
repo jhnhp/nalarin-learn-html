@@ -21,10 +21,12 @@ Repo ini berisi dua produk: **Nalarin Learn** (materi, `index.html`, `bab.html`,
 - Satu folder di `Kuis/<Kelas>/<Mapel>/<Bab>/` = satu bab di Learn. Kuis tambahan boleh ditaruh sebagai berkas `.json` lain di folder bab yang sama (tidak membuat bab draf baru). Folder kuis tanpa `materi/<...>/bab.json` akan dibuatkan bab draf oleh `buat-katalog.py`.
 - Setelah menambah atau mengubah kuis: `python3 Kuis/buat-daftar.py` lalu `python3 buat-katalog.py`, dan commit `Kuis/daftar.json` serta `katalog.json`.
 - Format berkas soal dan cara menambah kuis: lihat `Kuis/README.md`.
+- Setiap halaman bab Kelas 7–12 wajib punya tombol **Unduh buku resmi**; bab TKA tidak. Isinya dari `buku.json`; mapel baru harus terdaftar di sana (diperiksa `validate_content.py`).
 
 ## Alat bantu (tidak ikut git)
 
 - `_gen/` (generator bab dan kuis, skrip pemeriksa), `_jsons/` (kerangka TKA Pusmendik), dan `_buku/` **tidak pernah di-`git add`**.
+- `_Source/` (arsip PDF buku resmi SD–SMA, daftar di `_Source/README.md`) juga tidak pernah di-`git add` atau diunggah: buku tidak boleh disebarluaskan. Situs hanya menautkan ke PDF di server resmi.
 - Generator ada di `_gen/gen/` (satu berkas per bab; pustaka bersama `lib.py`, kelas `Quiz`). Jalankan dengan `python3`.
 - Pemeriksa: `_gen/cekbab.sh`, `_gen/jserr.sh`, `_gen/kuis.sh`.
 

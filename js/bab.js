@@ -11,15 +11,29 @@ const asset = src => {
   return BASE + enc(value);
 };
 
+/* ---------- buku resmi (buku.json) ---------- */
+// Hanya menautkan ke PDF di server Kemendikdasmen; bukunya sendiri tidak boleh disebarluaskan.
+const bukuSiap = fetch('buku.json', {cache: 'no-cache'}).then(r => r.json()).then(d => d.buku || []).catch(() => []);
+// Bab TKA tidak memakai satu buku kelas, jadi tidak punya tombol ini.
+const bukuBab = (buku, kelas, mapel) => buku.find(b => 'Kelas ' + b.kelas === kelas && b.mapel === mapel);
+function tombolBuku(b){
+  const a = mk('a', 'btn sm unduh'); a.href = b.url; a.target = '_blank'; a.rel = 'noopener';
+  a.title = b.judul + '. PDF dari Kemendikdasmen, terbuka di tab baru.';
+  a.innerHTML = ic('download', 'width:16px;height:16px') + 'Unduh buku resmi';
+  a.appendChild(mk('small', '', 'PDF ' + b.mb + ' MB'));
+  return a;
+}
+
 loadKatalog().then(kat => {
   const daftar = Array.isArray(kat.bab) ? kat.bab : [];
   // Hanya izinkan ID bab yang terdaftar di katalog; jangan jadikan query URL
   // sebagai path file bebas.
   const meta = daftar.find(item => item && item.id === BAB);
   if(!meta) throw new Error('ID bab tidak terdaftar');
-  return fetch('materi/' + enc(meta.id) + '/bab.json', {cache: 'no-cache'})
-    .then(r => { if(!r.ok) throw new Error(r.status); return r.json(); })
-    .then(bab => render(Object.assign({kelas: meta.kelas, mapel: meta.mapel, no: meta.no, kuis: meta.kuis || []}, bab)));
+  const isi = fetch('materi/' + enc(meta.id) + '/bab.json', {cache: 'no-cache'})
+    .then(r => { if(!r.ok) throw new Error(r.status); return r.json(); });
+  return Promise.all([isi, bukuSiap])
+    .then(([bab, buku]) => render(Object.assign({kelas: meta.kelas, mapel: meta.mapel, no: meta.no, kuis: meta.kuis || [], buku: bukuBab(buku, meta.kelas, meta.mapel)}, bab)));
 }).catch(() => {
   $('side').classList.add('hidden');
   showError($('lesson'), 'Bab ini tidak ditemukan atau <code>bab.json</code> rusak.');
@@ -74,6 +88,7 @@ function render(b){
   h.querySelector('h1').textContent = L.title;
   const meta = h.querySelector('.meta');
   meta.innerHTML = `<span class="pill">${kindOf(L.kind).label}</span>` + (L.duration ? `<span class="pill">${ic('clock', 'width:13px;height:13px')}${L.duration}</span>` : '');
+  if(b.buku) meta.appendChild(tombolBuku(b.buku));
   art.appendChild(h);
 
   if(b.status !== 'lengkap'){
