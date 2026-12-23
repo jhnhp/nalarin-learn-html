@@ -223,7 +223,7 @@ const Blok = (() => {
     // alamatnya dipasang js/pelajaran.js supaya simulasi langsung memakai tema yang aktif
     sim(bl, b){
       const minta = Number(bl.height), tinggi = Number.isFinite(minta) ? Math.max(240, Math.min(2000, Math.round(minta))) : 480;
-      return `<section class="card sim"><div class="sim-h"><span class="kind">${ic('sim')}</span><b>${judul(bl.title || 'Simulasi')}</b><button type="button" class="btn sm" data-penuh aria-label="Layar penuh">${ic('max', 'width:16px;height:16px')}</button></div><iframe class="simframe" data-src="${esc(asset(bl.src, b))}" title="${esc(bl.title || 'Simulasi')}" loading="lazy" style="height:${tinggi}px"></iframe>${bl.caption ? `<div class="cap">${isi(bl.caption, b)}</div>` : ''}</section>`;
+      return `<section class="card sim"${bl.misi ? ` data-lab="${esc(K.kunci(bl.nama, b))}"` : ''}><div class="sim-h"><span class="kind">${ic('sim')}</span><b>${judul(bl.title || 'Simulasi')}</b><button type="button" class="btn sm" data-penuh aria-label="Layar penuh">${ic('max', 'width:16px;height:16px')}</button></div><iframe class="simframe" data-src="${esc(asset(bl.src, b))}" title="${esc(bl.title || 'Simulasi')}" loading="lazy" style="height:${tinggi}px"></iframe>${bl.misi ? daftarMisi(bl.misi, b) : ''}${bl.caption ? `<div class="cap">${isi(bl.caption, b)}</div>` : ''}</section>`;
     },
     // siswa mencoba sampai benar; petunjuk muncul setiap kali salah
     check(bl, b){

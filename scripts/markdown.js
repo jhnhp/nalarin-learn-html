@@ -295,9 +295,10 @@ const KOTAK = {
     const m = n.sisa.match(/^(\S+)\s+(\d+)\s+(.+)$/);
     if(!m) gagal(n.no, 'simulasi ditulis :::sim sim/nama.html tinggi Judul simulasi');
     ctx.aset(m[1], n.no);
-    const caption = ringkas(urai(n.isi, n.noIsi, ctx), ctx);
+    const x = ctx.pola ? ambilBaris(n.isi, n.noIsi, 'misi') : {sisa: n.isi}, misi = x.misi ? daftarMisi(x, ctx) : [];   // misi hanya di pelajaran gaya baru
+    const caption = ringkas(urai(x.sisa, n.noIsi, ctx), ctx);
     if(!caption) gagal(n.no, 'simulasi butuh tugas atau petunjuk di dalam kotaknya');
-    return {type: 'sim', src: m[1], title: teksJudul(m[3], n.no, ctx), height: +m[2], caption};
+    return {type: 'sim', ...(misi.length ? {nama: namaSah(m[1].replace(/^.*\/|\.html$/g, ''), n.no, 'nama simulasi')} : {}), src: m[1], title: teksJudul(m[3], n.no, ctx), height: +m[2], caption, ...(misi.length ? {misi} : {})};
   },
   video(n, ctx){
     const m = n.sisa.match(/^(\S+)\s+(.+)$/), id = m && (m[1].match(/^([\w-]{11})$/) || m[1].match(/(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/)([\w-]{11})/));
@@ -610,7 +611,7 @@ function bacaBab(folder, idBab, opsi){
     if(!blocks.length && galat.length === sebelum) gagal(no0, 'pelajaran ini masih kosong');
     // tebakan, simulasi, dan alat dicatat di perangkat siswa memakai namanya, jadi harus berbeda di satu bab
     for(const b of blocks){
-      const nama = {tebak: 'id', lab: 'nama', alat: 'nama'}[b.type]; if(!nama) continue;
+      const nama = {tebak: 'id', lab: 'nama', alat: 'nama', sim: 'nama'}[b.type]; if(!nama || !b[nama]) continue;
       const kunci = (b.type === 'tebak' ? 'tebak ' : 'alat ') + b[nama]; if(namaTerpakai.has(kunci)) ctx.catat(new Galat(no0, `nama "${b[nama]}" di :::${b.type} sudah dipakai di ${namaTerpakai.get(kunci)}`));
       namaTerpakai.set(kunci, id);
     }

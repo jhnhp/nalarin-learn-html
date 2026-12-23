@@ -3,7 +3,7 @@ import sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); sys.dont_write_bytecode = True
 a = sys.argv[sys.argv.index('--') + 1:]
 import kit, importlib
-for nama in ('fisika', 'kimia', 'biologi', 'ipa', 'main', 'lain'):  # ekonomi ikut adegan_lain
+for nama in ('fisika', 'kimia', 'biologi', 'ipa', 'gaya', 'main', 'lain'):  # ekonomi ikut adegan_lain
     if a[0].startswith(nama + '_') or nama == 'lain':
         m = importlib.import_module('adegan_' + nama); fn = getattr(m, a[0]); break
 o = fn() or {}

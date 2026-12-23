@@ -48,8 +48,8 @@ const _pelajaran = new Map();
 function adaPelajaran(id, pel){
   if(!_pelajaran.has(id)){
     const d = path.join(MATERI, ...id.split('/')); let ids = [];
-    if(ada(path.join(d, 'bab.md'))) ids = fs.readdirSync(d).map(f => (f.match(/^\d+-(.+)\.md$/) || [])[1]);
-    else if(ada(path.join(d, 'bab.json'))) ids = bacaJson(path.join(d, 'bab.json')).lessons.map(l => l.id);
+    if(ada(path.join(d, 'bab.md'))) ids = fs.readdirSync(d).filter(f => /^\d+-.+\.md$/.test(f)).flatMap(f => [f.replace(/^\d+-|\.md$/g, ''), ...(((baca(path.join(d, f)).split(/^---\s*$/m)[1] || '').match(/^lama:(.*)$/m) || [])[1] || '').split(',').map(x => x.trim()).filter(Boolean)]);
+    else if(ada(path.join(d, 'bab.json'))) ids = bacaJson(path.join(d, 'bab.json')).lessons.flatMap(l => [l.id, ...(l.lama || [])]);   // alamat lama diteruskan situs, jadi tautannya tetap sah
     _pelajaran.set(id, ids);
   }
   return _pelajaran.get(id).includes(pel);

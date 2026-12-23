@@ -1,16 +1,47 @@
 ---
 judul: Jenis Gaya, Massa, dan Berat
 soal: 3, 11
+ringkas: Timbang tas yang sama di Bumi, Mars, dan Bulan. Ada yang berubah dan ada yang tidak.
+pola: sains
+skrip: gaya
 ---
-Untuk menendang bola, kakimu harus menyentuhnya. Tetapi Bumi menarik mangga yang lepas dari dahannya tanpa menyentuhnya lebih dulu. Itulah beda **gaya sentuh** dan **gaya tak sentuh**.
+## Masalah | Mangga jatuh tanpa disentuh
+
+Untuk menendang bola, kakimu harus menyentuhnya. Tetapi mangga yang lepas dari dahannya langsung ditarik ke bawah, padahal tidak ada yang menyentuhnya.
+
+:::tanya
+Apa yang menarik mangga itu, dan apakah tarikannya sama di Bulan?
+:::
+
+## Tebak dulu | Menimbang di Bulan
+
+:::tebak neraca-bulan
+Di Bumi, sebuah tas seimbang dengan beban 6 kg di neraca lengan. Neraca, tas, dan bebannya dibawa ke Bulan. Apa yang terjadi?
+- Miring ke arah tas
+- Miring ke arah beban
+- * Tetap seimbang
+terbukti: Tarikan pada tas dan pada beban mengecil sama banyak, jadi neracanya tetap seimbang.
+meleset: Gravitasi Bulan memang lebih lemah, tetapi tarikan pada tas dan pada beban mengecil sama banyak. Neracanya tetap seimbang.
+:::
+
+## Simulasi | Tas yang sama di tiga tempat
+
+:::alat timbang Neraca pegas dan neraca lengan
+Neraca pegas mengukur tarikan gravitasi. Neraca lengan membandingkan massa. Gravitasi Mars dan Bulan dari [NASA](https://nssdc.gsfc.nasa.gov/planetary/factsheet/).
+misi: bulan | Buat neraca pegas di Bulan menunjuk 32 N
+misi: mars | Buat neraca pegas di Mars menunjuk 111 N
+misi: sama | Tas 25 kg di Bulan beratnya 40 N. Cari massa tas yang beratnya sama di Bumi
+:::
+
+## Konsep dan contoh | Jenis gaya, massa, dan berat
+
+Gaya **sentuh** bekerja kalau dua benda bersentuhan. Gaya **tak sentuh** bekerja dari jauh, seperti gravitasi pada mangga.
 
 ![Gaya sentuh: otot, pegas, gesek, dan normal. Gaya tak sentuh: gravitasi, magnet, dan listrik](gambar/jenis-gaya.svg "Panah jingga menunjukkan gaya yang dimaksud."){520}
 
-Dorongan mesin motor juga termasuk gaya sentuh. Sementara itu, gaya *normal* adalah dorongan permukaan pada benda yang menempel padanya. Arahnya selalu tegak lurus permukaan itu, dan inilah yang menahan buku agar tidak jatuh menembus meja.
+Dorongan mesin motor juga termasuk gaya sentuh. Gaya *normal* adalah dorongan permukaan pada benda yang menempel padanya. Arahnya selalu tegak lurus permukaan itu, dan inilah yang menahan buku supaya tidak jatuh menembus meja.
 
-## Massa bukan berat
-
-Kamu naik ke timbangan dan layarnya menunjukkan 45 kg. Yang kamu baca itu *massa*, bukan berat.
+### Massa bukan berat
 
 - **Massa** adalah banyaknya materi dalam benda. Satuannya kilogram, dan nilainya sama di mana pun.
 - **Berat** adalah gaya gravitasi pada benda. Satuannya newton, arahnya menuju pusat Bumi, dan nilainya bergantung pada tempat.
@@ -23,10 +54,6 @@ $g$ adalah percepatan gravitasi. Di permukaan Bumi nilainya sekitar 9,8 m/s² da
 
 ![Tas 5 kg beratnya 50 N di Bumi, 18,5 N di Mars, dan 8 N di Bulan](gambar/massa-berat.svg "Massa tas tetap 5 kg, tetapi beratnya berbeda di tiap tempat."){520}
 
-:::info Catatan buku
-Tabel 4.1 di halaman 123 memakai judul kolom "Berat Mobil (gram)". Gram adalah satuan massa. Kalau yang dimaksud berat, satuannya newton.
-:::
-
 :::contoh
 Koper bermassa 18 kg dibawa dari Bumi ke Mars. Berapa beratnya di kedua tempat itu? Pakai $g = 10$ m/s² di Bumi dan $g = 3,7$ m/s² di Mars.
 
@@ -35,6 +62,20 @@ Koper bermassa 18 kg dibawa dari Bumi ke Mars. Berapa beratnya di kedua tempat i
 
 Jawaban: 180 N di Bumi dan 66,6 N di Mars.
 :::
+
+:::info Catatan buku
+Tabel 4.1 di halaman 123 memakai judul kolom "Berat Mobil (gram)". Gram adalah satuan massa. Kalau yang dimaksud berat, satuannya newton.
+:::
+
+## Di dunia nyata | Timbangan badan
+
+:::nyata
+### Angka kilogram di timbangan badan
+ikon: timbangan
+Layarnya menunjukkan kilogram, yaitu massa. Yang sebenarnya dirasakan timbangan adalah gaya tekan kakimu, lalu diubah menjadi kilogram memakai gravitasi Bumi. Di Bulan, timbangan yang sama akan menunjukkan angka yang salah.
+:::
+
+## Cek | Uji pemahamanmu
 
 :::cek
 Penggaris plastik digosokkan ke rambut kering, lalu didekatkan ke sobekan kertas kecil. Kertasnya tertarik sebelum tersentuh. Gaya yang bekerja adalah …
