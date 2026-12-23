@@ -85,9 +85,9 @@ bahas: $19 - 4x \geq 0$, jadi $x \leq 4,75$. Bilangan bulat terbesar yang memenu
 
 :::jebakan
 ### Lupa membalik tanda
-salah: Tandanya dibiarkan: $x \geq 5$
-benar: Tandanya dibalik: $x \leq 5$
-Dari $-2x \geq -10$, kedua ruas dibagi $-2$. Coba $x = 6$: hasilnya $-12$, lebih kecil dari $-10$, jadi 6 memang harus ditolak.
+salah: Tandanya dibiarkan: $x \geq 6$
+benar: Tandanya dibalik: $x \leq 6$
+Dari $-3x \geq -18$, kedua ruas dibagi $-3$. Coba $x = 7$: hasilnya $-21$, lebih kecil dari $-18$, jadi 7 memang harus ditolak.
 ### Mengira akar punya dua hasil
 salah: $\sqrt{9}$ hasilnya $3$ dan $-3$
 benar: $\sqrt{9} = 3$

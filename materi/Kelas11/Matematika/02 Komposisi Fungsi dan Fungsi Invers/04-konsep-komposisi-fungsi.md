@@ -57,15 +57,15 @@ $f \circ g$ dibaca "f komposisi g" atau "f bundaran g". Yang dikerjakan lebih du
 
 :::bertahap
 ### Mencari nilainya
-Diketahui $f(x) = 4x - 1$ dan $g(x) = x^2 + 2$. Tentukan $(f \circ g)(3)$.
-1. Kerjakan $g$ dulu: $g(3) = 9 + 2 = 11$.
-2. Masukkan 11 ke $f$: $f(11) = 44 - 1 = 43$.
-3. Jadi $(f \circ g)(3) = 43$.
+Diketahui $f(x) = 4x - 1$ dan $g(x) = x^2 + 5$. Tentukan $(f \circ g)(3)$.
+1. Kerjakan $g$ dulu: $g(3) = 9 + 5 = 14$.
+2. Masukkan 14 ke $f$: $f(14) = 56 - 1 = 55$.
+3. Jadi $(f \circ g)(3) = 55$.
 ### Mencari rumusnya
 Dengan kedua fungsi tadi, tentukan $(g \circ f)(x)$.
-1. Masukkan $4x - 1$ ke $g$: $(4x - 1)^2 +$ [[2]].
+1. Masukkan $4x - 1$ ke $g$: $(4x - 1)^2 +$ [[5]].
 2. Buka kuadratnya. Koefisien $x$-nya [[-8]].
-3. Konstantanya $1 + 2 =$ [[3]], jadi $(g \circ f)(x) = 16x^2 - 8x + 3$.
+3. Konstantanya $1 + 5 =$ [[6]], jadi $(g \circ f)(x) = 16x^2 - 8x + 6$.
 ### Dari daftar nilai
 Diketahui $g(1) = 4$, $g(2) = 5$, $f(4) = 7$, dan $f(5) = 1$. Berapa $(f \circ g)(2)$?
 jawab: 1

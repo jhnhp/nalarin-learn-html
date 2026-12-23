@@ -56,7 +56,7 @@ $$f^{-1}(f(x)) = x$$
 
 Buku halaman 121 menukar $x$ dan $y$ di awal, baru menyelesaikannya. Hasilnya sama.
 
-Tidak semua rumus bisa dibalik. Fungsi $f(x) = \frac{6x + 3}{2x + 1}$ selalu bernilai 3, jadi masukannya tidak bisa dilacak lagi.
+Tidak semua rumus bisa dibalik. Fungsi $f(x) = \frac{6x + 3}{2x + 1}$ selalu bernilai 3, karena pembilangnya 3 kali penyebutnya. Masukannya tidak bisa dilacak lagi.
 
 ## Contoh bertahap | Dari pecahan sampai satu angka
 

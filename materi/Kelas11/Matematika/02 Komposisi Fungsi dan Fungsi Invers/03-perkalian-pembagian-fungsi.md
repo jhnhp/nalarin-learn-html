@@ -66,10 +66,10 @@ Halaman 96 menulis bahwa pembagi $g$ tidak boleh bernilai $f$. Maksudnya tidak b
 
 :::bertahap
 ### Kali dan bagi
-Diketahui $f(x) = x^2 - 3x$ dan $g(x) = x - 3$. Tentukan $(f \cdot g)(x)$ dan $\left(\frac{f}{g}\right)(x)$.
-1. Hasil kalinya $(x^2 - 3x)(x - 3) = x^3 - 6x^2 + 9x$.
-2. Pembaginya nol saat $x = 3$, jadi 3 dikeluarkan.
-3. Hasil baginya $\frac{x(x - 3)}{x - 3} = x$, dengan syarat $x \neq 3$.
+Diketahui $f(x) = x^2 - 4x$ dan $g(x) = x - 4$. Tentukan $(f \cdot g)(x)$ dan $\left(\frac{f}{g}\right)(x)$.
+1. Hasil kalinya $(x^2 - 4x)(x - 4) = x^3 - 8x^2 + 16x$.
+2. Pembaginya nol saat $x = 4$, jadi 4 dikeluarkan.
+3. Hasil baginya $\frac{x(x - 4)}{x - 4} = x$, dengan syarat $x \neq 4$.
 ### Akar dibagi kuadrat
 Tentukan domain $\frac{f}{g}$ dengan $f(x) = \sqrt{x}$ dan $g(x) = x^2 - 25$.
 1. Akar hanya menerima $x \geq$ [[0]].
@@ -87,9 +87,9 @@ bahas: $-6 \times (-3) = 18$ dan $-6 : (-3) = 2$. Jumlahnya 20.
 
 :::jebakan
 ### Domain dari bentuk sederhananya
-salah: $\frac{x^2 - 3x}{x - 3}$ sama dengan $x$, jadi semua bilangan boleh masuk
-benar: Domainnya $x \neq 3$
-Di $x = 3$, fungsi asalnya berisi pembagian dengan nol.
+salah: $\frac{x^2 - 4x}{x - 4}$ sama dengan $x$, jadi semua bilangan boleh masuk
+benar: Domainnya $x \neq 4$
+Di $x = 4$, fungsi asalnya berisi pembagian dengan nol.
 ### Dikira menyambung dua fungsi
 salah: $(f \cdot g)(x)$ dikira $f(g(x))$
 benar: $(f \cdot g)(x) = f(x) \cdot g(x)$
