@@ -114,3 +114,79 @@ def k8_bulan_darah():
         o = bubut(profil, m, (x, y, z), rot=rt, sudut=0); o.scale = (s,) * 3
     langit([(-1, '#1a1f45'), (0, '#141a3c'), (1, '#0b0f28')], .5); bintang(260, 200, .28, 2.2); lampu((-6, -6, 6), 900, 2.5, '#fff2de', (0, 1, 0)); lampu((7, -3, 1), 260, 2, '#ffb3a8', (2.5, 0, 0)); lampu((3, 5, 5), 300, 2, '#9fb6ff', (2.5, 0, 0))
     kamera((0, -12, .4), (.5, 0, .05), 50); return dict(terang=.25)
+
+# ---------- Matematika 4 Relasi dan Fungsi ----------
+def k8_jajanan():
+    """Donat, apel, es teh, dan semangka dalam empat kotak 5 x 5 satuan."""
+    a = mat('adonan', '#d99a52', .6, benjol=.2, frek=6, jarak=.03, ragam=.4, gelap='#b87632'); g = mat('gula', '#f58ab4', .25, lapis=.6); x = -7.5
+    def cincin(R, r, m, z, bawah=0): return bubut([(R + r * cos(q), z + r * .82 * sin(q)) for q in [bawah + (2 * pi if not bawah else pi - 2 * bawah) * i / 40 for i in range(41)]], m, (x, 0, 0), sudut=0)
+    with Kumpul() as d:
+        cincin(1.25, .72, a, 0); bubut([(1.25 + .77 * cos(q), .06 + .63 * sin(q)) for q in [.12 + (pi - .24) * i / 30 for i in range(31)]], g, (x, 0, 0), sudut=0)
+        for _ in range(46):
+            q, p = random.uniform(0, 2 * pi), random.uniform(.5, pi - .5); R = 1.25 + .77 * cos(p); kubus((.2, .07, .07), (x + R * cos(q), R * sin(q), .09 + .64 * sin(p)), mat('tabur' + str(_ % 4), ('#ffe066', '#7ad0f2', '#ffffff', '#8bd98b')[_ % 4], .4), .03, (0, 0, random.uniform(0, pi)))
+    e = induk(d.isi); e.rotation_euler = (rad(34), 0, 0); e.location = (0, 0, -.2)
+    m = mat('apel', '#d6312b', .25, lapis=.6, ragam=.5, gelap='#a81f1f', frek2=1.2); x = -2.5
+    bubut([(1.72 * sin(q) * (1 - .1 * (1 - cos(q)) / 2 * (q > pi / 2) - .12 * max(0, -cos(q))), 1.62 * cos(q) - .75 * math.exp(-(q / .38) ** 2) + .22 * math.exp(-((pi - q) / .3) ** 2)) for q in [pi * i / 60 for i in range(60, -1, -1)]], m, (x, 0, 0), sudut=0); antara((x, 0, .95), (x + .18, 0, 1.9), .06, mat('tangkai', '#6b4423', .7))
+    bola(.55, (x + .7, 0, 1.75), mat('daun', '#4c9a45', .5), (1, .45, .22), rot=(0, -.35, 0))
+    x = 2.5; o = wadah(1.15, 3.3, .08, kaca('gelas', '#f6fdff'), (x, 0, -1.8)); t = bubut([(0, .1), (1.03, .1), (1.05, .2), (1.05, 2.7), (0, 2.7)], mat('teh', '#b5561a', .1, tembus=.35, sss=.2), (x, 0, -1.8)); tanpa_bayang(o, t)
+    for p, q, z in ((-.35, -.4, .75), (.4, -.2, .8), (0, .4, .7)): kubus((.62, .62, .62), (x + p, q, z), mat('es', '#eef8ff', .08, tembus=.6), .08, (.3 * p, .5, q))
+    antara((x - .2, .2, -1.4), (x + .75, .2, 2.4), .09, mat('sedotan', '#2b8ae0', .4))
+    x = 7.5; r = 2.2; al = [(r * cos(q), r * sin(q)) for q in [pi + pi * i / 40 for i in range(41)]]
+    for s, m, d in ((1, mat('kulit', '#2f8a3b', .35, lapis=.4), .8), (.93, mat('putih', '#e9f6d8', .6), .82), (.87, mat('merah', '#e8413c', .45, sss=.2, ragam=.3, gelap='#cf2f2f'), .84)):
+        v = [(a_ * s, -d / 2, b_ * s) for a_, b_ in al] + [(a_ * s, d / 2, b_ * s) for a_, b_ in al]; n = 41
+        jala('semangka', v, [tuple(range(n)), tuple(range(2 * n - 1, n - 1, -1))] + [(i, i + n, (i + 1) % n + n, (i + 1) % n) for i in range(n)], m, (x, 0, .95 + (1 - s) * .4), sudut=30)
+    for p, z in ((-1.1, .45), (-.5, .1), (.1, .5), (.7, .15), (1.2, .5), (-.75, -.5), (0, -.35), (.65, -.55), (-.1, -1.0)): bola(.1, (x + p, -.42, .95 + z - .55), mat('biji', '#2a1a12', .3), (.7, .4, 1.2), 12)
+    _siang(); kamera_datar(20, 14); return dict(tembus=True)
+
+def k8_mesin_minum():
+    """Mesin minuman, 36 x 22 satuan. Tombolnya di x = 226 dan 290, y = 62 dan 116 (satuan SVG); lubang keluarnya berpusat di (110, 178)."""
+    m = mat('badan', '#2f6fd0', .35, lapis=.5); g = mat('gelap', '#1c2742', .5); p = mat('pelat', '#e9eef8', .4, lapis=.3); X = lambda x: (x - 180) / 10; Z = lambda y: (110 - y) / 10
+    kubus((33, 5, 21), (0, 2.6, 0), m, .7, seg=5); kubus((15.4, .5, 12.4), (X(110), 0, Z(80)), g, .3)
+    for z in (Z(82), Z(138)): kubus((14.4, 1.6, .25), (X(110), -.4, z), mat('rak', '#a9b6cc', .3, logam=.6), .05)
+    for j, z in enumerate((Z(82), Z(138))):
+        for i in range(5):
+            w = ('#e2563f', '#f2b134', '#5bb56a', '#8d6be0', '#3fb3d9')[(i + 2 * j) % 5]; x = X(110) - 5.6 + i * 2.8
+            silinder(.85, 3.1, (x, -.5, z + .15), mat('kaleng' + w, w, .3, logam=.35, lapis=.4), .14); silinder(.72, .1, (x, -.5, z + 3.22), mat('tutup', '#d5dae3', .25, logam=1), .03)
+    kubus((13.4, 1.2, 11), (X(258), -.1, Z(89)), p, .5)
+    kubus((13, 1.0, 5.6), (X(110), -.1, Z(180)), g, .4)
+    for x in (226, 290):
+        for y in (62, 116): kubus((5.2, 1.0, 4.2), (X(x), -.6, Z(y)), mat('tombol', '#f6c445', .35, lapis=.5), .5, seg=5)
+    _siang(); kamera_datar(36, 4); return dict(tembus=True)
+def k8_gelas():
+    """Gelas teh, jeruk, susu, dan cokelat dalam empat kotak 5 x 5 satuan."""
+    for i, w in enumerate(('#b5561a', '#ff9a1f', '#fbf8f0', '#6b3d22')):
+        x = -7.5 + i * 5; o = wadah(1.35, 3.4, .1, kaca('gelas', '#f6fdff'), (x, 0, -1.7)); c = bubut([(0, .12), (1.2, .12), (1.24, .25), (1.24, 2.7), (0, 2.7)], mat('isi' + w, w, .3, sss=.2), (x, 0, -1.7)); tanpa_bayang(o, c)
+    _siang(); kamera_datar(20, 14); return dict(tembus=True)
+
+def k8_mesin_fungsi():
+    """Mesin fungsi 36 x 15 satuan: corong masuk di kiri (54, 38), layar di tengah (180, 78), pipa keluar di kanan (318, 112) dalam satuan SVG."""
+    b = mat('badan', '#5a45c8', .35, lapis=.5); k = mat('kuningan', '#d9a83c', .25, logam=1); g = mat('layar', '#141b38', .25, lapis=.6); X = lambda x: (x - 180) / 10; Z = lambda y: (75 - y) / 10
+    kubus((18, 5, 10.6), (0, 2, Z(80)), b, 1.0, seg=6); kubus((13.6, .6, 6.2), (0, -.6, Z(78)), k, .5); kubus((12.8, .6, 5.4), (0, -.8, Z(78)), g, .4)
+    pipa([(X(54), 1.6, Z(50)), (X(54), 1.6, Z(84)), (X(60), 1.6, Z(100)), (X(76), 1.6, Z(104)), (X(100), 1.6, Z(104))], .85, k); bubut([(.85, 0), (2.3, 2.6), (2.45, 2.7), (2.2, 2.7), (.7, .1)], k, (X(54), 1.6, Z(52)))
+    pipa([(X(262), 1.6, Z(58)), (X(296), 1.6, Z(58)), (X(314), 1.6, Z(62)), (X(318), 1.6, Z(78)), (X(318), 1.6, Z(90))], .95, k); silinder(1.25, .5, (X(318), 1.6, Z(95)), k, .1)
+    for x in (-7.2, 7.2): silinder(.9, .9, (x, 1.5, Z(139)), g, .15)
+    for i, w in enumerate(('#ff6b5e', '#ffd04d', '#58d68d')): bola(.34, (X(156) + i * 2.4, -.6, Z(38)), mat('lampu' + w, w, .2, pijar=.7))
+    _siang(); kamera_datar(36, 8); return dict(tembus=True)
+
+def k8_loker():
+    """Tiga loker, 36 x 15 satuan, berpusat di x = 60, 180, 300 (satuan SVG). Hurufnya ditulis kode."""
+    m = mat('loker', '#6f8fb5', .4, logam=.35, lapis=.3); d = mat('pintu', '#8fb0d6', .38, logam=.3, lapis=.3); g = mat('celah', '#33445f', .7); k = mat('gagang', '#e4e8ef', .25, logam=1)
+    for x in (-12, 0, 12):
+        kubus((10.4, 4, 14), (x, 2, 0), m, .25); kubus((9.4, .5, 13), (x, -.1, 0), d, .2)
+        for i in range(3): kubus((4.6, .2, .3), (x, -.36, 5.2 - i * .75), g, .08)
+        kubus((.5, .6, 2), (x + 3.7, -.5, 0), k, .15); kubus((4.4, .15, 3.6), (x, -.38, .6), mat('label', '#f7f8fb', .6), .2)
+    _siang(); kamera_datar(36, 5); return dict(tembus=True)
+def k8_kunci():
+    """Kunci biru, jingga, dan hijau dalam tiga kotak 8 x 4 satuan."""
+    for i, w in enumerate(('#4b72ee', '#f0a63a', '#2fae9f')):
+        x = -8 + 8 * i; l = mat('logam', '#cfd5df', .25, logam=1); c = mat('kepala' + w, w, .35, lapis=.5)
+        silinder(1.35, .5, (x - 1.9, 0, 0), c, .15); silinder(.34, .7, (x - 2.7, 0, -.05), mat('lubang', '#ffffff', .7), .02); kubus((4, .55, .3), (x + 1.2, 0, .25), l, .08)
+        for q, h in ((1.5, .7), (2.2, .5), (2.8, .8)): kubus((.38, h, .3), (x + q, -.2 - h / 2, .25), l, .05)
+    _siang(); kamera_datar(24, 78); return dict(tembus=True)
+
+def k8_roda_sandi():
+    """Dua piringan kayu sesumbu, 30 x 30 satuan. Hurufnya ditulis kode, dan hanya hurufnya yang berputar."""
+    a = kayu('luar', '#c99257', '#a06d3a', .35, 'X', .5, .2); b = kayu('dalam', '#efd3a2', '#d3ab70', .35, 'X', .5, .2); k = mat('kuningan', '#d9a83c', .25, logam=1)
+    silinder(14.4, 1, (0, 0, -1), a, .3, seg=128); silinder(10.4, 1, (0, 0, -.2), b, .3, seg=128); silinder(1.2, .7, (0, 0, .8), k, .2)
+    bubut([(14.0, 0), (14.4, 0), (14.4, .12), (14.0, .12)], k, (0, 0, 0), seg=128)
+    _siang(); kamera_datar(30, 89.9); return dict(tembus=True)
