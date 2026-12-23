@@ -36,7 +36,7 @@ Ordonya $\text{banyak baris} \times \text{banyak kolom}$. Matriks dijumlahkan se
 Pembaginya semua data. Kalau **bersyarat**, pembaginya jumlah baris atau kolomnya.
 
 ### Asosiasi
-Persentase bersyaratnya berbeda jauh: ada asosiasi. Sama atau hampir sama: tidak ada.
+Ada kalau persentase bersyaratnya berbeda jauh. Hampir sama: tidak ada.
 
 ### Kovarians
 $$\text{Cov} = \frac{\sum (x - \bar{x})(y - \bar{y})}{n}$$
@@ -60,10 +60,10 @@ Plot residual yang acak berarti garis lurusnya cocok.
 $r^2$ adalah bagian variasi $y$ yang dijelaskan oleh $x$. Sisanya $1 - r^2$.
 
 ### Interpolasi dan ekstrapolasi
-Di dalam jangkauan data: interpolasi. Di luarnya: ekstrapolasi, makin jauh makin tidak pasti.
+Di dalam jangkauan data: interpolasi. Di luarnya: ekstrapolasi, kurang pasti.
 
 ### Pencilan
-Satu titik yang jauh ke samping bisa memutar garis dan memunculkan korelasi semu.
+Satu titik jauh bisa memutar garis dan memunculkan korelasi semu.
 
 ### Sebab-akibat
 Korelasi belum membuktikan sebab. Cari variabel tersembunyinya.
