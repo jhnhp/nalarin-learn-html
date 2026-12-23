@@ -21,6 +21,7 @@ nalarin-learn-html/
 ├── index.html            ← beranda (jenjang › kelas › mapel) dan halaman kursus (?kelas=…&mapel=…)
 ├── bab.html              ← halaman bab (?bab=…&p=…), juga cetakan untuk halaman jadi di _situs/
 ├── dukung.html           ← cara mendukung Nalarin lewat donasi (trakteer.id/nalarin-edu)
+├── tentang.html          ← cara materi dibuat (AI dan sumbernya) dan cara melaporkan kesalahan
 ├── privasi.html          ← data apa saja yang dikumpulkan, dan tombol mematikan statistik
 ├── css/learn.css         ← tampilan situs (warna sama dengan Nalarin Kuis, warna per mapel)
 ├── css/sim.css           ← tampilan bersama untuk simulasi

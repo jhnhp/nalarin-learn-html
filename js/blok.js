@@ -278,6 +278,11 @@ const Blok = (() => {
 ${x.isi.map(y => BLOK[y.type] ? BLOK[y.type](y, b) : '').join('\n')}</section>`).join('\n')}`;   // </div> ditutup pemanggilnya, sesudah kartu kuis
   }
 
+  // Keterangan di bawah setiap pelajaran. Bab TKA tidak punya buku resmi, jadi sumbernya disebut berbeda; semua kelas lain memakai buku resmi.
+  // Penjelasan lengkapnya di tentang.html; nomor WhatsApp-nya sama dengan nalarin-class.html dan Kuis/js/kuis.js.
+  const lapor = pesan => 'https://wa.me/6282226730011?text=' + encodeURIComponent(pesan);
+  const keteranganMateri = (b, L) => `<p class="asal">Sebagian besar materi Nalarin dibuat dengan AI (Claude), ${!/^TKA/.test(b.kelas) ? 'dengan buku resmi Kemendikdasmen sebagai sumber utama' : 'dengan kerangka TKA dan materi pelajaran sekolah sebagai acuan'}. Bisa saja ada yang keliru.<span><a href="${K.akar}tentang.html">Cara materi dibuat</a> · <a href="${esc(lapor(`Halo Nalarin, saya menemukan kesalahan di materi "${L.title}" (${b.mapel} ${b.kelas}, Bab ${b.no} ${b.title}):\n\n`))}" target="_blank" rel="noopener">Laporkan kesalahan</a></span></p>`;
+
   // isi satu pelajaran
   function pelajaran(b, idx){
     const L = b.lessons[idx];
@@ -291,7 +296,7 @@ ${x.isi.map(y => BLOK[y.type] ? BLOK[y.type](y, b) : '').join('\n')}</section>`)
     const sebelum = idx > 0 ? pindah(b.lessons[idx - 1], 'prev', '← Sebelumnya') : '<span></span>';
     const sesudah = !akhir ? pindah(b.lessons[idx + 1], 'next', 'Berikutnya →')
       : b.kuis[0] ? `<a class="next" href="${esc(kuisLink(b.kuis))}"><small>Selesai membaca? →</small><b>${b.kuis.length > 1 ? 'Pilih ' + jenisIsi(b.kuis) + ' bab ini' : 'Kerjakan kuis bab ini'}</b></a>` : '';
-    return `${kepalaHalaman}${draf}${blok}</div><nav class="pager">${sebelum}${sesudah}</nav>`;
+    return `${kepalaHalaman}${draf}${blok}</div><nav class="pager">${sebelum}${sesudah}</nav>${keteranganMateri(b, L)}`;
   }
 
   return {atur, kunci, esc, enc, slug, alamat, babUrl, courseUrl, kuisLink, jenisIsi, paketInfo, kelompokOf, kelasLabel,
