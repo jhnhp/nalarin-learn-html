@@ -10,8 +10,8 @@ Bab semester genap didahulukan karena dipakai mulai Januari. Cakupannya menurut 
 
 | | Tahap | Bab | Pelajaran | Halaman buku |
 |---|---|---|---:|---|
-| ☐ | 1 | Pasang gayanya ke Learn | – | – |
-| ☐ | 1 | IPA 4 Gerak dan Gaya (naskahnya sudah ada, tinggal disesuaikan) | 11 | 111–134 |
+| ☑ | 1 | Pasang gayanya ke Learn | – | – |
+| ☑ | 1 | IPA 4 Gerak dan Gaya | 11 | 111–134 |
 | ☐ | 2 | Matematika 5 Kesebangunan | 10 | 159–184 |
 | ☐ | 2 | Matematika 6 Data dan Diagram | 9 | 185–akhir |
 | ☐ | 2 | IPA 6 Ekologi dan Pelestarian Lingkungan | 9 | 159–182 |

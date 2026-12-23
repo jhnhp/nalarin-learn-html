@@ -350,7 +350,7 @@ Urutan mengerjakannya ada di [rencana Kelas 7](kelas-7.md).
 | ☐ | 01 Hakikat Ilmu Sains dan Metode Ilmiah | 8 | 3 | 4 | 2 | 1 | +2 |
 | ☐ | 02 Zat dan Perubahannya | 8 | 1 | 4 | 7 | 4 | – |
 | ☐ | 03 Suhu, Kalor, dan Pemuaian | 8 | 5 | 4 | 1 | 1 | +2 |
-| ☐ | 04 Gerak dan Gaya **(percontohan, tinggal disesuaikan)** | 10 | 8 | 7 | – | 1 | +2 |
+| ☐ | 04 Gerak dan Gaya **(percontohan, sudah memakai gaya baru di `SMP`)** | 10 | 8 | 7 | – | 1 | +2 |
 | ☐ | 05 Karakteristik dan Klasifikasi Makhluk Hidup | 9 | – | 6 | 8 | 1 | +2 |
 | ☐ | 06 Ekologi dan Pelestarian Lingkungan | 9 | 5 | 5 | – | 1 | +2 |
 | ☐ | 07 Bumi dan Tata Surya | 10 | 1 | 7 | 9 | 1 | +2 |
