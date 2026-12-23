@@ -55,9 +55,10 @@ Simulasi 3D di sim/: rotasi (hari ekuinoks), musim (tahun 2027, pembiasan udara 
 - Gerhana: letaknya dihitung dari suku-suku utama teori gerak Bulan dan Matahari. Waktu puncak kelima gerhananya memakai angka NASA, karena hitungan kasarnya bisa meleset sekitar 10 menit. Jarak Bulan dipendekkan 6,5 kali, dan itu ditulis di panelnya.
 - Simulasi lama tata-surya dan fase-bulan sudah diganti dan dihapus. Tidak ada bab lain yang memakainya.
 
-Gambar: dari Blender, adegannya di contoh/blender/adegan_tatasurya7.py, ukuran akhirnya di contoh/blender/daftar-render.json. Empat gambar sim-*.webp adalah potret simulasinya sendiri.
+Gambar: dari Blender, adegannya di contoh/blender/adegan_tatasurya7.py dan adegan_bumi7.py (jalan dan pejalannya dari adegan_gerak.py), ukuran akhirnya di contoh/blender/daftar-render.json. Empat gambar sim-*.webp adalah potret simulasinya sendiri.
 - Peta permukaan Bumi: NASA Blue Marble, lewat paket npm three-globe. Peta lampu kota: NASA Black Marble 2016 (NASA Earth Observatory, Suomi NPP VIIRS), lewat paket npm @johnmorrisdotca/chikyu-earth. Gambar NASA umumnya bebas hak cipta.
 - Peta Bulan: CGI Moon Kit, https://svs.gsfc.nasa.gov/4720 (NASA's Scientific Visualization Studio).
+- Garis pantai Indonesia dan Jawa: Natural Earth 1:10 juta (domain publik), lewat paket npm world-atlas, disimpan di contoh/blender/peta_indonesia.json. Batas zona waktunya disederhanakan.
 - Batas lempeng: Bird (2003), lisensi ODC-By.
 
 Peta paket kuis yang tidak dipasang di Learn (paket:nomor → pelajaran):
