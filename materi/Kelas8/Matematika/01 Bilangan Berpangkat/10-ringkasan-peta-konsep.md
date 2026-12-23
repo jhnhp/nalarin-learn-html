@@ -1,7 +1,22 @@
 ---
 judul: Rangkuman dan Latihan Campuran
+ringkas: Semua aturan di bab ini berasal dari satu ide: pangkat menghitung banyaknya faktor.
+pola: rangkuman
 ---
-Semua aturan di bab ini berasal dari satu ide: pangkat menghitung banyaknya faktor. Kalau lupa rumusnya, tulis faktornya satu per satu.
+## Peta konsep | Pilih aturan dari bentuk soalnya
+
+:::alur Bentuk apa yang kamu lihat?
+Tulis bilangannya sebagai pangkat dengan bilangan pokok yang sama
+**Lihat operasinya**
+- Dikali: pangkatnya dijumlahkan
+- Dibagi: pangkatnya dikurangkan
+- Dipangkatkan lagi: pangkatnya dikalikan
+- Ada akar: keluarkan dulu bilangan kuadratnya
+:::
+
+Kalau lupa rumusnya, tulis faktornya satu per satu. Semua aturan akan muncul sendiri.
+
+## Lembar rangkuman | Satu halaman untuk dicetak
 
 :::rangkuman Rangkuman Bilangan Berpangkat
 Semua yang perlu diingat dari bab ini dalam satu lembar.
@@ -35,7 +50,7 @@ $$\frac{a}{\sqrt{b}} = \frac{a\sqrt{b}}{b}$$
 $$\frac{c}{a - \sqrt{b}} = \frac{c(a + \sqrt{b})}{a^2 - b}$$
 :::
 
-## Kesalahan yang sering terjadi
+## Jebakan umum | Cari yang pernah kamu lakukan
 
 | Salah | Benar |
 |---|---|
@@ -46,7 +61,7 @@ $$\frac{c}{a - \sqrt{b}} = \frac{c(a + \sqrt{b})}{a^2 - b}$$
 | $\sqrt{9 + 16} = 3 + 4$ | $\sqrt{9 + 16} = 5$ |
 | $\sqrt2 + \sqrt3 = \sqrt5$ | $\sqrt2 + \sqrt3$ tidak bisa digabung |
 
-## Latihan campuran
+## Latihan campuran | Aturannya tidak diberi tahu
 
 :::cek
 Bentuk sederhana dari $\dfrac{(2x^3)^4}{8x^5}$ adalah …

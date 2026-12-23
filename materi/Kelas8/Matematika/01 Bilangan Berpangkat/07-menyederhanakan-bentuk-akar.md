@@ -1,46 +1,83 @@
 ---
 judul: Menyederhanakan Akar
 soal: 3, 15
+ringkas: Lantai yang sama bisa ditulis dengan dua cara. Tutup dengan ubin yang tepat, dan akarnya menjadi lebih sederhana.
+pola: matematika
+skrip: berpangkat
 ---
-Lantai persegi seluas 45 tertutup tepat oleh 9 ubin persegi. Luas setiap ubin 5. Berapa panjang sisi lantai itu?
+## Teka-teki | Satu lantai, dua jawaban
+
+Dua anak mengukur sisi lantai persegi seluas 45. Yang satu menulis $\sqrt{45}$, yang lain $3\sqrt5$.
+
+:::tebak siapa
+Siapa yang benar?
+- Hanya $\sqrt{45}$
+- Hanya $3\sqrt5$
+- * Keduanya, karena nilainya sama
+terbukti: Keduanya sekitar 6,71. Alat di bawah menunjukkan dari mana angka 3 itu.
+meleset: Keduanya benar, sekitar 6,71. Alat di bawah menunjukkan dari mana angka 3 itu.
+:::
+
+## Cari polanya | Tutup lantainya dengan ubin persegi
+
+:::alat ubin-akar Berapa ubin di satu sisi?
+Cari susunan yang luas tiap ubinnya bilangan bulat dan tidak bisa dipecah lagi.
+misi: a | Sederhanakan $\sqrt{45}$
+misi: b | Sederhanakan $\sqrt{48}$ sampai tidak bisa dipecah lagi
+misi: c | Sederhanakan $\sqrt{98}$
+:::
+
+## Kenapa begitu | Bilangan kuadrat bisa keluar dari akar
 
 ![Lantai persegi seluas 45 yang tersusun dari 3 kali 3 ubin seluas 5. Sisinya akar 45, sama dengan tiga kali akar 5](gambar/ubin-akar.svg "Lantai yang sama, dua cara menulis sisinya."){520}
 
-Dari luasnya, sisi lantai $\sqrt{45}$. Dari ubinnya, sisi lantai adalah 3 ubin berjajar yang masing-masing panjangnya $\sqrt5$, yaitu $3\sqrt5$. Lantainya sama, jadi $\sqrt{45} = 3\sqrt5$.
+Dari luasnya, sisi lantai $\sqrt{45}$. Dari ubinnya, ada 3 ubin berjajar yang panjangnya $\sqrt5$, yaitu $3\sqrt5$. Angka 3 bisa keluar karena $45 = 9 \times 5$, dan $\sqrt9 = 3$.
 
-Angka 3 bisa keluar dari akar karena $45 = 9 \times 5$, dan $\sqrt9 = 3$.
+## Rumus dan syaratnya | Cari bilangan kuadrat terbesar
 
 :::rumus Akar dari perkalian
 $$\sqrt{a \times b} = \sqrt{a} \times \sqrt{b}, \quad a, b \ge 0$$
 :::
 
-Untuk menyederhanakan akar, cari **bilangan kuadrat terbesar** yang membagi isi akarnya. Bilangan kuadrat yang sering dipakai: 4, 9, 16, 25, 36, 49, 64, 81, dan 100.
+Cari **bilangan kuadrat terbesar** yang membagi isi akarnya. Yang sering dipakai: 4, 9, 16, 25, 36, 49, 64, 81, dan 100.
 
-:::contoh
+## Contoh bertahap | Dari melihat sampai bisa sendiri
+
+:::bertahap
+### Akar 48
 Sederhanakan $\sqrt{48}$.
-
 1. Bilangan kuadrat terbesar yang membagi 48 adalah 16, karena $48 = 16 \times 3$.
 2. Pisahkan akarnya: $\sqrt{48} = \sqrt{16} \times \sqrt3$.
 3. Keluarkan $\sqrt{16} = 4$, sehingga hasilnya $4\sqrt3$.
-
-Jawaban: $4\sqrt3$
+### Pagar taman
+Taman berbentuk persegi luasnya 200 m². Pagarnya dipasang mengelilingi taman. Tulis kelilingnya dalam bentuk akar paling sederhana.
+1. Bilangan kuadrat terbesar yang membagi 200 adalah [[100]]
+2. Sisinya $\sqrt{200} = k\sqrt2$ dengan $k =$ [[10]]
+3. Keliling persegi 4 kali sisinya, jadi angka di depan $\sqrt2$ menjadi [[40]]
+### Giliranmu
+$\sqrt{147}$ disederhanakan menjadi $k\sqrt3$. Berapa nilai $k$?
+jawab: 7
+keliru: 49 | 49 masih harus ditarik akarnya sebelum keluar.
+keliru: 21 | Bagi 147 dengan 3 dulu, lalu tarik akar hasilnya.
+bahas: $147 = 49 \times 3$, jadi $\sqrt{147} = 7\sqrt3$.
 :::
 
-Kalau kamu memakai 4, hasilnya $2\sqrt{12}$. Itu benar, tetapi belum selesai, karena 12 masih bisa dibagi 4.
+Dengan $\sqrt2 \approx 1,414$, pagar taman tadi kira-kira 56,6 m.
 
-:::contoh Contoh: pagar taman
-Sebuah taman berbentuk persegi luasnya 200 m². Berapa panjang pagar yang mengelilinginya?
+## Jebakan umum | Kapan akar boleh dipecah
 
-1. Cari sisinya: $\sqrt{200} = \sqrt{100 \times 2} = 10\sqrt2$ m.
-2. Keliling persegi adalah 4 kali sisinya: $4 \times 10\sqrt2 = 40\sqrt2$ m.
-3. Perkirakan nilainya dengan $\sqrt2 \approx 1,414$: $40 \times 1,414 \approx 56,6$ m.
-
-Jawaban: $40\sqrt2$ m, sekitar 56,6 m
+:::jebakan
+### Akar dari penjumlahan
+salah: $\sqrt{9 + 16} = 3 + 4$
+benar: $\sqrt{9 + 16} = \sqrt{25} = 5$
+Akar hanya boleh dipecah pada perkalian dan pembagian.
+### Berhenti terlalu cepat
+salah: Berhenti di $2\sqrt{12}$
+benar: $\sqrt{48} = 4\sqrt3$
+$2\sqrt{12}$ nilainya benar, tetapi 12 masih bisa dibagi 4.
 :::
 
-:::awas Akar tidak bisa dipecah pada penjumlahan
-$\sqrt{9 + 16} = \sqrt{25} = 5$, sedangkan $\sqrt9 + \sqrt{16} = 3 + 4 = 7$. Akar hanya boleh dipecah pada perkalian dan pembagian.
-:::
+## Cek | Uji pemahamanmu
 
 :::cek
 Bentuk paling sederhana dari $\sqrt{108}$ adalah …

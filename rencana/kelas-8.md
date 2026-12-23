@@ -10,7 +10,7 @@ Matematika didahulukan supaya bahan TKA SMP siap lebih awal ([keputusan 3](nalar
 
 | | Tahap | Bab | Pelajaran | Halaman buku |
 |---|---|---|---:|---|
-| ☐ | 1 | Matematika 1 Bilangan Berpangkat (naskahnya sudah ada, tinggal disesuaikan) | 10 | 1–44 |
+| ☑ | 1 | Matematika 1 Bilangan Berpangkat (naskahnya sudah ada, tinggal disesuaikan) | 10 | 1–44 |
 | ☐ | 2 | Matematika 4 Relasi dan Fungsi | 9 | 137–206 |
 | ☐ | 2 | Matematika 5 Persamaan Garis Lurus | 11 | 207–254 |
 | ☐ | 2 | Matematika 6 Statistika | 8 | 255–288 |

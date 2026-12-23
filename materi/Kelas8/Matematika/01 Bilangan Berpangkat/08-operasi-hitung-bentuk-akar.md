@@ -1,38 +1,46 @@
 ---
 judul: Menghitung dengan Akar
 soal: 9
+ringkas: Tiga apel tambah dua apel, lima apel. Apakah akar juga begitu? Sambung batangnya dan bandingkan.
+pola: matematika
+skrip: berpangkat
 ---
-3 apel ditambah 2 apel sama dengan 5 apel. Dengan akar juga begitu: $3\sqrt2 + 2\sqrt2 = 5\sqrt2$. Bagaimana dengan $\sqrt2 + \sqrt3$? Apakah hasilnya $\sqrt5$?
+## Teka-teki | Apakah $\sqrt2 + \sqrt3$ sama dengan $\sqrt5$?
+
+:::tebak lima
+Tanpa kalkulator, mana yang lebih panjang: batang $\sqrt2$ disambung batang $\sqrt3$, atau satu batang $\sqrt5$?
+- * Sambungannya lebih panjang
+- Batang $\sqrt5$ lebih panjang
+- Sama panjang
+terbukti: Sambungannya sekitar 3,15, sedangkan $\sqrt5$ hanya sekitar 2,24.
+meleset: Sambungannya sekitar 3,15, sedangkan $\sqrt5$ hanya sekitar 2,24. Isi akar tidak boleh langsung dijumlahkan.
+:::
+
+## Cari polanya | Sambung batangnya
+
+:::alat batang Berapa batang √3 yang sama panjang?
+Pilih batang atas, lalu tambah batang $\sqrt3$ di bawahnya sampai ujungnya sejajar.
+misi: satu | Ganti $\sqrt{12}$ dengan beberapa batang $\sqrt3$
+misi: dua | Ganti $\sqrt{12} + \sqrt{27}$ dengan beberapa batang $\sqrt3$
+:::
+
+## Kenapa begitu | Hanya batang yang sama yang bisa dihitung
 
 ![Tiga batang akar 2 ditambah dua batang akar 2 menjadi lima batang akar 2. Batang akar 2 ditambah batang akar 3 panjangnya 3,15, lebih panjang dari akar 5 yang hanya 2,24](gambar/akar-sejenis.svg "Hanya batang yang sama panjang yang bisa dihitung sekaligus."){520}
 
-Gambar di atas menjawabnya: bukan. $\sqrt2 + \sqrt3 \approx 3,15$, sedangkan $\sqrt5$ hanya sekitar 2,24.
+Akar yang isinya sama disebut **akar sejenis**. $\sqrt{12}$ dan $\sqrt{27}$ terlihat berbeda, tetapi keduanya tersusun dari batang $\sqrt3$. Jadi **sederhanakan dulu, baru jumlahkan**.
 
-Yang bisa dijumlahkan hanya **akar sejenis**, yaitu akar yang isinya sama. Kalau tidak sejenis, biarkan apa adanya.
+## Rumus dan syaratnya | Jumlah harus sejenis, kali tidak
 
 :::rumus Operasi bentuk akar
 $$a\sqrt{m} + b\sqrt{m} = (a + b)\sqrt{m}$$
 $$a\sqrt{m} - b\sqrt{m} = (a - b)\sqrt{m}$$
 $$a\sqrt{p} \times b\sqrt{q} = ab\sqrt{pq}$$
 
-Untuk perkalian, akarnya tidak perlu sejenis.
+Isi akarnya tidak boleh negatif. Untuk perkalian, akarnya tidak perlu sejenis.
 :::
 
-:::tips Sederhanakan dulu, baru jumlahkan
-$\sqrt{12}$ dan $\sqrt{27}$ terlihat tidak sejenis. Setelah disederhanakan menjadi $2\sqrt3$ dan $3\sqrt3$, ternyata sejenis. Jumlahnya $5\sqrt3$.
-:::
-
-:::contoh
-Hitung $2\sqrt{27} + \sqrt{12} - \sqrt3$.
-
-1. Sederhanakan setiap akar: $\sqrt{27} = 3\sqrt3$ dan $\sqrt{12} = 2\sqrt3$.
-2. Masukkan ke soalnya: $2 \times 3\sqrt3 + 2\sqrt3 - \sqrt3 = 6\sqrt3 + 2\sqrt3 - \sqrt3$.
-3. Semua sudah sejenis, jadi hitung angka di depannya: $6 + 2 - 1 = 7$.
-
-Jawaban: $7\sqrt3$
-:::
-
-:::contoh Contoh: luas persegi panjang
+:::contoh Luas persegi panjang
 Sebuah persegi panjang panjangnya $3\sqrt6$ cm dan lebarnya $2\sqrt2$ cm. Berapa luasnya?
 
 1. Kalikan panjang dan lebarnya: $3\sqrt6 \times 2\sqrt2 = (3 \times 2)\sqrt{6 \times 2} = 6\sqrt{12}$.
@@ -40,6 +48,43 @@ Sebuah persegi panjang panjangnya $3\sqrt6$ cm dan lebarnya $2\sqrt2$ cm. Berapa
 
 Jawaban: $12\sqrt3$ cm²
 :::
+
+## Contoh bertahap | Dari melihat sampai bisa sendiri
+
+:::bertahap
+### Tiga akar yang ternyata sejenis
+Hitung $2\sqrt{27} + \sqrt{12} - \sqrt3$.
+1. Sederhanakan setiap akar: $\sqrt{27} = 3\sqrt3$ dan $\sqrt{12} = 2\sqrt3$.
+2. Masukkan ke soalnya: $2 \times 3\sqrt3 + 2\sqrt3 - \sqrt3 = 6\sqrt3 + 2\sqrt3 - \sqrt3$.
+3. Hitung angka di depannya: $6 + 2 - 1 = 7$. Hasilnya $7\sqrt3$.
+### Isi langkahnya
+Hitung $\sqrt{80} - \sqrt5$ dalam bentuk $k\sqrt5$.
+1. Bilangan kuadrat terbesar yang membagi 80 adalah [[16]]
+2. Jadi $\sqrt{80}$ sama dengan $\sqrt5$ dikali [[4]]
+3. $\sqrt5$ sama dengan $1\sqrt5$, jadi $k =$ [[3]]
+### Kalikan
+Hitung $2\sqrt3 \times 5\sqrt3$.
+jawab: 30
+keliru: 10 | Itu baru $2 \times 5$. Akarnya juga dikalikan: $\sqrt3 \times \sqrt3 = 3$.
+keliru: 90 | $\sqrt3 \times \sqrt3 = \sqrt9 = 3$, bukan 9.
+keliru: 21 | Angka di depan akar dikalikan, bukan dijumlahkan.
+bahas: $(2 \times 5) \times \sqrt{3 \times 3} = 10 \times 3 = 30$.
+:::
+
+## Jebakan umum | Jangan gabungkan isinya
+
+:::jebakan
+### Isi akar dijumlahkan
+salah: $\sqrt2 + \sqrt3 = \sqrt5$
+benar: $\sqrt2 + \sqrt3$ dibiarkan saja
+Batangnya berbeda panjang, jadi tidak bisa dihitung sekaligus.
+### Menyerah karena tidak sejenis
+salah: $\sqrt{12} + \sqrt{27}$ tidak bisa dihitung
+benar: $\sqrt{12} + \sqrt{27} = 5\sqrt3$
+Sederhanakan dulu sebelum memutuskan.
+:::
+
+## Cek | Uji pemahamanmu
 
 :::cek
 Hasil dari $\sqrt{20} + \sqrt{45}$ adalah …

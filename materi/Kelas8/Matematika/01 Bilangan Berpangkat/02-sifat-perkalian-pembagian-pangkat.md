@@ -1,43 +1,53 @@
 ---
 judul: Mengalikan dan Membagi Pangkat
 soal: 1, 6, 12, 19, 20
+ringkas: Mengalikan 625 dengan 25 bisa selesai tanpa berhitung panjang. Kuncinya ada di banyaknya faktor.
+pola: matematika
+skrip: berpangkat
 ---
-Berapa hasil $5^4 \times 5^2$? Kamu bisa menghitung $625 \times 25$, tetapi ada jalan yang jauh lebih singkat: hitung saja banyak faktornya.
+## Teka-teki | Bisakah $625 \times 25$ dihitung dengan menjumlahkan?
+
+:::tanya
+$625 = 5^4$ dan $25 = 5^2$. Kalau keduanya dikalikan, hasilnya 5 pangkat berapa?
+:::
+
+:::tebak kali
+Pilih dugaanmu. Setelah itu, coba susun faktornya di alat.
+- $5^8$, pangkatnya dikalikan
+- * $5^6$, pangkatnya dijumlahkan
+- $25^6$, bilangan pokoknya ikut dikalikan
+terbukti: Empat faktor 5 digabung dengan dua faktor 5 menjadi enam faktor 5.
+meleset: Coba hitung kotaknya di alat: empat faktor 5 digabung dengan dua faktor 5 menjadi enam faktor 5.
+:::
+
+## Cari polanya | Gabungkan atau coret faktornya
+
+:::alat faktor Faktor 5 yang berjajar
+Ubah kedua pangkatnya, lalu ganti operasinya. Hitung kotak yang tersisa.
+misi: gabung | Buat $5^9$ dari perkalian
+misi: coret | Buat $5^3$ dari pembagian
+:::
+
+## Kenapa begitu | Pangkat hanya menghitung faktor
 
 ![Empat faktor 5 dikali dua faktor 5 menjadi enam faktor 5. Enam faktor 5 dibagi dua faktor 5 menyisakan empat faktor 5](gambar/faktor-berjajar.svg "Mengalikan menggabungkan faktor, membagi mencoret faktor yang sama."){520}
 
 Saat dikalikan, faktornya digabung sehingga pangkatnya **dijumlahkan**. Saat dibagi, faktor yang sama dicoret sehingga pangkatnya **dikurangkan**.
+
+## Rumus dan syaratnya | Bilangan pokoknya harus sama
 
 :::rumus Pangkat dengan bilangan pokok yang sama
 $$a^m \times a^n = a^{m+n}$$
 $$\frac{a^m}{a^n} = a^{m-n}, \quad a \ne 0$$
 :::
 
-:::awas Tiga kesalahan yang sering terjadi
-- Pangkat dijumlahkan, bukan dikalikan: $5^4 \times 5^2 = 5^6$, bukan $5^8$.
-- Bilangan pokoknya tetap: $5^4 \times 5^2$ bukan $25^6$.
-- Bilangan pokok yang berbeda tidak bisa digabung: $2^3 \times 5^2$ dibiarkan saja.
-:::
+Kalau bilangan pokoknya berbeda, samakan dulu. Misalnya $9 \times 3^4 = 3^2 \times 3^4 = 3^6$. Kalau tidak bisa disamakan, seperti $2^3 \times 5^2$, biarkan saja.
 
-:::contoh
-Sederhanakan $\dfrac{7^5 \times 7^4}{7^6}$, lalu hitung nilainya.
-
-1. Kalikan dulu bagian atasnya: $7^5 \times 7^4 = 7^{5+4} = 7^9$.
-2. Bagi dengan bagian bawahnya: $\dfrac{7^9}{7^6} = 7^{9-6} = 7^3$.
-3. Hitung nilainya: $7^3 = 7 \times 7 \times 7 = 343$.
-
-Jawaban: $7^3 = 343$
-:::
-
-## Memori komputer dan pangkat 2
-
-Komputer menghitung memori dengan pangkat 2. Setiap naik satu satuan, nilainya dikali $2^{10} = 1.024$: 1 KB = $2^{10}$ byte, 1 MB = $2^{10}$ KB, dan 1 GB = $2^{10}$ MB.
-
-:::contoh Contoh: lagu di flashdisk
-Flashdisk Bima berkapasitas 16 GB. Satu lagu berukuran sekitar 8 MB. Berapa lagu yang muat?
+:::contoh Lagu di flashdisk
+Flashdisk Bima berkapasitas 16 GB. Satu lagu berukuran sekitar 8 MB. Berapa lagu yang muat? Di komputer, setiap naik satu satuan memori nilainya dikali $2^{10}$: 1 KB = $2^{10}$ byte, 1 MB = $2^{10}$ KB, dan 1 GB = $2^{10}$ MB.
 
 1. Tulis semuanya sebagai pangkat 2: $16 = 2^4$ dan $8 = 2^3$.
-2. Ubah GB menjadi MB: $16 \text{ GB} = 2^4 \times 2^{10} \text{ MB} = 2^{14} \text{ MB}$.
+2. Ubah GB menjadi MB: $2^4 \times 2^{10} = 2^{14}$ MB.
 3. Bagi dengan ukuran satu lagu: $\dfrac{2^{14}}{2^3} = 2^{11}$.
 4. Hitung nilainya: $2^{11} = 2^{10} \times 2 = 2.048$.
 
@@ -45,8 +55,50 @@ Jawaban: sekitar 2.048 lagu
 :::
 
 :::info Catatan buku
-Soal nomor 5 di halaman 40 menulis 1 GB = $2^{10}$ byte. Itu keliru, karena $2^{10}$ byte baru 1 KB.
+Soal nomor 5 di halaman 40 menulis 1 GB = $2^{10}$ byte. Itu keliru, karena $2^{10}$ byte baru 1 KB. Naik dua satuan lagi, faktornya digabung menjadi $2^{10} \times 2^{10} \times 2^{10}$.
 :::
+
+## Contoh bertahap | Dari melihat sampai bisa sendiri
+
+:::bertahap
+### Kali dan bagi sekaligus
+Sederhanakan $\dfrac{7^5 \times 7^4}{7^6}$, lalu hitung nilainya.
+1. Kalikan dulu bagian atasnya: $7^5 \times 7^4 = 7^{5+4} = 7^9$.
+2. Bagi dengan bagian bawahnya: $\dfrac{7^9}{7^6} = 7^{9-6} = 7^3$.
+3. Hitung nilainya: $7^3 = 343$.
+### Samakan bilangan pokoknya
+Sederhanakan $\dfrac{8 \times 2^6}{2^5}$ menjadi satu pangkat 2.
+1. Tulis 8 sebagai pangkat 2: $8 = 2^n$ dengan $n =$ [[3]]
+2. Bagian atasnya menjadi 2 pangkat [[9]]
+3. Setelah dibagi $2^5$, hasilnya 2 pangkat [[4]]
+4. Nilainya [[16]]
+### Giliranmu
+Berapa nilai $\dfrac{10^7 \times 10^2}{10^6}$?
+jawab: 1000
+keliru: 3 | Itu pangkatnya. Yang ditanya nilainya, $10^3$.
+keliru: 100000000 | Sepertinya pangkat 7 dan 2 dikalikan. Saat bilangannya dikalikan, pangkatnya dijumlahkan.
+keliru: 30 | $10^3$ bukan $10 \times 3$.
+bahas: $10^{7+2-6} = 10^3 = 1.000$.
+:::
+
+## Jebakan umum | Yang berubah hanya pangkatnya
+
+:::jebakan
+### Pangkat dikalikan
+salah: $5^4 \times 5^2 = 5^8$
+benar: $5^4 \times 5^2 = 5^6$
+Faktornya digabung, jadi banyaknya dijumlahkan: $4 + 2$.
+### Bilangan pokok ikut dikalikan
+salah: $5^4 \times 5^2 = 25^6$
+benar: Bilangan pokoknya tetap 5
+Semua kotak tadi tetap berisi angka 5, tidak ada yang menjadi 25.
+### Penjumlahan ikut digabung
+salah: $5^4 + 5^2 = 5^6$
+benar: $5^4 + 5^2 = 625 + 25 = 650$
+Aturan ini hanya untuk perkalian dan pembagian.
+:::
+
+## Cek | Uji pemahamanmu
 
 :::cek
 Bentuk sederhana dari $\dfrac{4^7}{4^3} \times 4^2$ adalah …
