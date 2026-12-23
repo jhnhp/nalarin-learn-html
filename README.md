@@ -1,6 +1,6 @@
 # Nalarin Learn
 
-Situs belajar Kurikulum Merdeka untuk Kelas 7–12 dan TKA, bergaya Khan Academy. Tanpa database, tanpa akun, tanpa pelacakan. Kuis latihan memakai **Nalarin Kuis** di folder `Kuis/`.
+Situs belajar Kurikulum Merdeka untuk Kelas 7–12 dan TKA, bergaya Khan Academy. Tanpa akun dan tanpa iklan. Statistik pengunjung memakai Google Analytics 4 (lihat `js/analitik.js` dan `privasi.html`). Kuis latihan memakai **Nalarin Kuis** di folder `Kuis/`.
 
 Materi ditulis sebagai teks biasa (`.md`) dengan rumus LaTeX. Skrip `scripts/bangun.js` memeriksa naskahnya, lalu mengubahnya menjadi halaman web.
 
@@ -21,9 +21,11 @@ nalarin-learn-html/
 ├── index.html            ← beranda (jenjang › kelas › mapel) dan halaman kursus (?kelas=…&mapel=…)
 ├── bab.html              ← halaman bab (?bab=…&p=…), juga cetakan untuk halaman jadi di _situs/
 ├── dukung.html           ← cara mendukung Nalarin lewat donasi (trakteer.id/nalarin-edu)
+├── privasi.html          ← data apa saja yang dikumpulkan, dan tombol mematikan statistik
 ├── css/learn.css         ← tampilan situs (warna sama dengan Nalarin Kuis, warna per mapel)
 ├── css/sim.css           ← tampilan bersama untuk simulasi
 ├── js/umum.js            ← tema, penyaring HTML, jejak belajar (hanya di perangkat siswa), pemuat katalog
+├── js/analitik.js        ← statistik pengunjung (Google Analytics 4); Measurement ID diisi di ID_GA
 ├── js/beranda.js         ← beranda, pencarian, halaman kursus
 ├── js/blok.js            ← bentuk semua jenis blok pelajaran, dipakai situs dan skrip bangun
 ├── js/pelajaran.js       ← tombol di halaman pelajaran: langkah contoh, cek pemahaman, simulasi, cetak

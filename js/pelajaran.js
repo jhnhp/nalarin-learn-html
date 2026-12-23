@@ -75,7 +75,7 @@ function pasangJejak(){
   const mulai = performance.now(); let tunggu = 0;
   const amati = new IntersectionObserver(([x]) => {
     clearTimeout(tunggu);
-    if(x.isIntersecting) tunggu = setTimeout(() => { amati.disconnect(); Jejak.tandai(bab, p); tampilkan(); }, Math.max(0, DETIK_MINIMAL * 1000 - (performance.now() - mulai)));
+    if(x.isIntersecting) tunggu = setTimeout(() => { amati.disconnect(); Jejak.tandai(bab, p); tampilkan(); if(window.Analitik) Analitik.catat('pelajaran_selesai', {bab, pelajaran: p}); }, Math.max(0, DETIK_MINIMAL * 1000 - (performance.now() - mulai)));
   });
   amati.observe(pager);
 }

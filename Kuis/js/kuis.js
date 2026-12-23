@@ -90,7 +90,7 @@ function start(){
   if(saved && saved.name === n && saved.answers && saved.answers.length === data.total_questions){
     answers = saved.answers; flags = saved.flags || flags; idx = Math.min(saved.idx || 0, data.total_questions - 1);
     startedAt = saved.startedAt || Date.now();
-  } else { startedAt = Date.now(); idx = 0; }
+  } else { startedAt = Date.now(); idx = 0; if(window.Analitik) Analitik.catat('kuis_mulai', {kuis: JSON_PATH}); }
   show('quiz');
   $('who').textContent = name; $('who').classList.remove('hidden');
   $('timer').classList.remove('hidden');
@@ -339,6 +339,7 @@ function submit(){
   $('r-sub').textContent = `${name} · selesai dalam ${durasi}`;
   show('result');
   $('timer').classList.add('hidden');
+  if(window.Analitik) Analitik.catat('kuis_selesai', {kuis: JSON_PATH, skor});   // tanpa nama dan tanpa jawaban
   save();
 }
 
