@@ -6,7 +6,7 @@
 <title>Gaya, Gesekan, dan Gerak Kotak</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../../../../css/sim.css">
-<style>text{font-family:var(--font);font-size:14px;fill:var(--ink)}text.j{font-weight:700;font-size:16px}text.m{fill:var(--muted);font-size:13px}</style>
+<style>text{font-family:var(--font);font-size:14px;fill:var(--ink)}text.j{font-weight:700;font-size:16px}text.t{paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round}text.m{fill:var(--muted);font-size:13px}</style>
 </head>
 <body>
 <div class="sim">
@@ -23,7 +23,7 @@
 <script>
 const {fmt} = Sim;
 const $ = id => document.getElementById(id);
-const LANTAI = [['var(--a)', .05, .03], ['#b5651d', .4, .3], ['var(--r)', .7, .55]];      // warna, koefisien gesek statis, kinetis
+const LANTAI = [['es', .05, .03], ['lantai', .4, .3], ['karpet', .7, .55]];               // gambar, koefisien gesek statis, kinetis
 const G = 10, DASAR = 168, X = 180, SKALA = .52;                                          // g; permukaan lantai; tengah kotak; satuan gambar per newton
 let jenis = 1, v = 0, jarak = 0, lalu = 0, hidup = false;
 const F = () => +$('f').value, M = () => +$('m').value;
@@ -54,20 +54,23 @@ Sim.onTheme(() => gambar());
 
 function panah(x1, y1, x2, y2, warna){
   const L = Math.hypot(x2 - x1, y2 - y1); if(L < 3) return '';
-  const p = Math.min(13, L * .6), ux = (x2 - x1) / L, uy = (y2 - y1) / L, bx = x2 - ux * p, by = y2 - uy * p, t = p * .62;
-  return `<line x1="${x1}" y1="${y1}" x2="${bx + ux * 2}" y2="${by + uy * 2}" style="stroke:var(--${warna})" stroke-width="5"/><path d="M${x2} ${y2}L${bx - uy * t} ${by + ux * t}L${bx + uy * t} ${by - ux * t}Z" style="fill:var(--${warna})"/>`;
+  const p = Math.min(13, L * .6), ux = (x2 - x1) / L, uy = (y2 - y1) / L, bx = x2 - ux * p, by = y2 - uy * p, t = p * .62, garis = `M${x1} ${y1}L${bx + ux * 2} ${by + uy * 2}`, ujung = `M${x2} ${y2}L${bx - uy * t} ${by + ux * t}L${bx + uy * t} ${by - ux * t}Z`;
+  return `<path d="${garis}${ujung}" style="fill:var(--bg);stroke:var(--bg)" stroke-width="9" stroke-linejoin="round"/><path d="${garis}" style="stroke:var(--${warna})" stroke-width="5"/><path d="${ujung}" style="fill:var(--${warna})"/>`;
 }
+// lantai dan peti dari Blender dipasang sekali. Lantainya dua potong yang bersambung, supaya bisa bergeser terus
+const PANJANG = 352;
+$('svg').innerHTML = `<g id="alas">${LANTAI.map(x => `<g>${[0, 1].map(k => `<svg x="${k * PANJANG}" y="${DASAR - 17}" width="${PANJANG}" height="34" viewBox="4 0 ${PANJANG} 34"><image href="../gambar/lintasan-${x[0]}.webp" width="360" height="34"/></svg>`).join('')}</g>`).join('')}</g><image id="peti" href="../gambar/peti.webp"/><g id="atas"></g>`;
 function gambar(){
-  const g = gesek(), berat = M() * G, s = 44 + M() * .8, kiri = X - s / 2, kanan = X + s / 2, atas = DASAR - s, warna = LANTAI[jenis][0];
+  const g = gesek(), berat = M() * G, s = 44 + M() * .8, kiri = X - s / 2, kanan = X + s / 2, atas = DASAR - s, skala = s / 48;
   let o = `<text class="j" x="12" y="24">${g.diam ? F() ? 'Diam: gesekan menyamai dorongan' : 'Diam: belum ada dorongan' : F() > g.f ? 'Bergerak makin cepat' : F() < g.f ? 'Bergerak makin lambat' : 'Bergerak dengan kecepatan tetap'}</text>`;
-  o += `<rect x="0" y="${DASAR}" width="360" height="14" style="fill:${warna}" fill-opacity=".3"/>`;
-  for(let x = -((jarak * 40) % 40); x < 360; x += 40) o += `<rect x="${x}" y="${DASAR}" width="14" height="14" style="fill:${warna}" fill-opacity=".45"/>`;   // garis lantai bergeser saat kotak bergerak
-  o += panah(X, atas, X, atas - berat * .1, 'axis') + panah(X, DASAR + 14, X, DASAR + 14 + berat * .1, 'axis');
-  o += `<text class="m" x="${X + 12}" y="${atas - 8}">normal ${berat} N</text><text class="m" x="${X + 12}" y="${DASAR + 34}">berat ${berat} N</text>`;
-  o += `<rect x="${kiri}" y="${atas}" width="${s}" height="${s}" rx="6" style="fill:var(--surface-2);stroke:var(--ink)" stroke-width="2.4"/><text x="${X}" y="${DASAR - s / 2 + 5}" text-anchor="middle" font-weight="700">${M()} kg</text>`;
+  [...$('alas').children].forEach((e, i) => { e.style.display = i === jenis ? '' : 'none'; }); $('alas').setAttribute('transform', `translate(${-((jarak * 40) % PANJANG)} 0)`);   // lantai bergeser saat petinya bergerak
+  for(const [k, q] of [['x', X - 29 * skala], ['y', DASAR + 4 - 56.8 * skala], ['width', 58 * skala], ['height', 58 * skala]]) $('peti').setAttribute(k, q);
+  o += panah(X, atas - 6, X, atas - 6 - berat * .1, 'axis') + panah(X, DASAR + 16, X, DASAR + 16 + berat * .1, 'axis');
+  o += `<text class="m" x="${X + 12}" y="${atas - 14}">normal ${berat} N</text><text class="m" x="${X + 12}" y="${DASAR + 38}">berat ${berat} N</text>`;
+  o += `<text class="t" x="${X}" y="${DASAR - s / 2 + 8}" text-anchor="middle" font-weight="700">${M()} kg</text>`;
   if(F()) o += panah(kanan, DASAR - s / 2, kanan + F() * SKALA, DASAR - s / 2, 'a') + `<text x="${kanan + 7}" y="${DASAR - s / 2 - 12}">dorong ${F()} N</text>`;
   if(g.f) o += panah(kiri, DASAR - 9, kiri - g.f * SKALA, DASAR - 9, 'comp') + `<text x="${kiri - 7}" y="${DASAR - 22}" text-anchor="end">gesek ${fmt(g.f, 0)} N</text>`;
-  $('svg').innerHTML = o; $('fout').textContent = F(); $('mout').textContent = M();
+  $('atas').innerHTML = o; $('fout').textContent = F(); $('mout').textContent = M();
   const total = g.diam ? 0 : F() - g.f;
   const baris = [['Batas gesek statis', fmt(g.batas, 0) + ' N'], ['Gaya gesek ' + (g.diam ? 'statis' : 'kinetis'), fmt(g.f, 0) + ' N'], ['Resultan gaya', fmt(total, 0) + ' N'], ['Percepatan', fmt(total / M(), 2) + ' m/s²'], ['Kecepatan', fmt(v, 1) + ' m/s']];
   $('read').innerHTML = baris.map(([a, b]) => `<div><span>${a}</span><b>${b}</b></div>`).join('');

@@ -71,6 +71,11 @@
       const p = Alat.panah(x1, y1, x2, y2, warna, tebal), tepi = 'var(--surface)';
       return p.replace(/ stroke="[^"]*" stroke-width="[^"]*"/, ` stroke="${tepi}" stroke-width="${tebal + 4}"`).replace(/ fill="[^"]*"/, ` fill="${tepi}" stroke="${tepi}" stroke-width="4" stroke-linejoin="round"`) + p;
     },
+    // dua lapis di bidang gambar: render Blender yang dipasang sekali, dan panah serta angka di atasnya yang ditulis ulang
+    lapis(s, isi){ const dasar = Alat.svg('g'), atas = Alat.svg('g'); dasar.innerHTML = isi; s.append(dasar, atas); return [dasar, atas]; },
+    // satu sikap dari lembar gambar berisi banyak sikap; ganti sikapnya dengan pilihSikap(svg, k)
+    sikap: (alamat, w, h, banyak, atribut = '') => `<svg class="sikap" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" ${atribut}><image href="${alamat}" width="${w * banyak}" height="${h}"/></svg>`,
+    pilihSikap(e, k){ const [, , w, h] = e.getAttribute('viewBox').split(' '); e.setAttribute('viewBox', `${k * w} 0 ${w} ${h}`); },
     // penggeser berlabel; kata(nilai) menulis keterangannya, ubah() dipanggil saat digeser
     geser(wadah, nama, [min, max, langkah, nilai], kata, ubah){
       const g = Alat.el(`<label><span>${nama}</span><output></output><input type="range" min="${min}" max="${max}" step="${langkah}" value="${nilai}"></label>`), r = $1('input', g), o = $1('output', g), tulis = () => { o.textContent = kata(+r.value); };

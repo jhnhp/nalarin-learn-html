@@ -34,7 +34,10 @@ misi: berhenti | Gerak diperlambat: buat mobil berhenti tepat pada detik ke-4
 
 ## Konsep dan contoh | Percepatan
 
-![Posisi mobil setiap detik makin berjauhan dan kecepatannya 2, 5, 8, 11, lalu 14 m/s; grafik kecepatan terhadap waktu berupa garis lurus miring](gambar/percepatan.svg "Kecepatan mobil ini bertambah 3 m/s setiap detik, jadi percepatannya 3 m/s²."){520}
+:::svg gambar/percepatan.svg
+latar: gambar/percepatan.webp
+Kecepatan mobil ini bertambah 3 m/s setiap detik, jadi percepatannya 3 m/s².
+:::
 
 :::rumus Percepatan
 Percepatan adalah perubahan kecepatan setiap satuan waktu.

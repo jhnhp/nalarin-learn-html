@@ -41,13 +41,19 @@ Dorongan atau tarikan. Gaya bisa membuat benda bergerak, berhenti, berbelok, mak
 
 Karena punya nilai dan arah, gaya termasuk besaran vektor dan digambar sebagai panah: panjangnya menunjukkan besar gaya, ujungnya menunjukkan arah.
 
-![Dinamometer berisi pegas, penunjuk, dan skala 0 sampai 5 newton, dengan beban tergantung di kaitnya](gambar/dinamometer.svg "Dinamometer atau neraca pegas mengukur gaya. Makin besar tarikannya, makin panjang pegasnya meregang."){440}
+:::svg gambar/dinamometer.svg
+latar: gambar/dinamometer.webp
+Dinamometer atau neraca pegas mengukur gaya. Makin besar tarikannya, makin panjang pegasnya meregang.
+:::
 
 ### Resultan gaya
 
 Gabungan semua gaya pada satu benda disebut **resultan gaya**, dengan lambang $R$ atau $\Sigma F$ (dibaca "sigma F", artinya jumlah gaya).
 
-![Tiga keadaan: 30 N dan 20 N searah menghasilkan 50 N; 45 N ke kanan dan 15 N ke kiri menghasilkan 30 N ke kanan; 35 N ke kanan dan 35 N ke kiri menghasilkan 0 N](gambar/resultan-gaya.svg "Arah resultan selalu mengikuti gaya yang lebih besar."){520}
+:::svg gambar/resultan-gaya.svg
+latar: gambar/resultan-gaya.webp
+Arah resultan selalu mengikuti gaya yang lebih besar.
+:::
 
 - Gaya yang searah dijumlahkan.
 - Gaya yang berlawanan arah dikurangkan.

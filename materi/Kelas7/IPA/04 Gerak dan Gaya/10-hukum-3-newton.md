@@ -41,7 +41,10 @@ $$F_{\text{aksi}} = -F_{\text{reaksi}}$$
 Kalau benda A memberi gaya pada benda B, benda B memberi gaya yang sama besar dan berlawanan arah pada benda A. Tanda minus menunjukkan arah yang berlawanan.
 :::
 
-![Sinta dan Tio berdiri di papan luncur dan saling mendorong; Sinta terdorong ke kiri 120 N dan Tio ke kanan 120 N](gambar/aksi-reaksi.svg "Sinta mendorong Tio, tetapi Sinta sendiri ikut terdorong mundur."){520}
+:::svg gambar/aksi-reaksi.svg
+latar: gambar/aksi-reaksi.webp
+Sinta mendorong Tio, tetapi Sinta sendiri ikut terdorong mundur.
+:::
 
 Aksi dan reaksi bekerja pada dua benda yang berbeda, jadi keduanya tidak pernah saling meniadakan. Gaya yang bisa saling meniadakan hanyalah gaya-gaya pada benda yang sama.
 

@@ -41,7 +41,10 @@ Gaya yang muncul saat dua permukaan bergesekan atau hampir bergeser. Arahnya ber
 - **Gaya gesek statis** bekerja selama benda diam. Besarnya menyamai dorongan, tetapi ada batasnya.
 - **Gaya gesek kinetis** bekerja setelah benda bergerak. Biasanya lebih kecil daripada batas tadi, jadi mendorongnya terasa lebih ringan.
 
-![Kotak 20 kg: didorong 40 N gesekannya 40 N dan diam; didorong 80 N gesekannya 80 N dan masih diam; didorong 90 N gesekannya 60 N dan bergerak](gambar/gesek-statis-kinetis.svg "Kotak 20 kg di lantai kayu. Batas gesek statisnya 80 N dan gesek kinetisnya 60 N."){520}
+:::svg gambar/gesek-statis-kinetis.svg
+latar: gambar/gesek-statis-kinetis.webp
+Kotak 20 kg di lantai kayu. Batas gesek statisnya 80 N dan gesek kinetisnya 60 N.
+:::
 
 :::contoh
 Sebuah meja punya batas gesek statis 120 N dan gaya gesek kinetis 90 N. Berapa gaya geseknya kalau meja itu didorong (a) 70 N, (b) 130 N?

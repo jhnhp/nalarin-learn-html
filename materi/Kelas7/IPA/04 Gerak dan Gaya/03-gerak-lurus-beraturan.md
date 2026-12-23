@@ -39,7 +39,10 @@ misi: tiga | Tiru Grafik 3, lalu jalankan
 Gerak di lintasan lurus dengan kecepatan tetap. Dalam selang waktu yang sama, jarak yang ditempuh selalu sama.
 :::
 
-![Jejak mobil setiap detik berjarak 4 m; grafik jarak terhadap waktu berupa garis lurus miring dan grafik kelajuan terhadap waktu berupa garis mendatar di 4 m/s](gambar/grafik-glb.svg "Mobil ini maju 4 m setiap detik. Grafik jaraknya naik lurus, grafik kelajuannya mendatar."){520}
+:::svg gambar/grafik-glb.svg
+latar: gambar/grafik-glb.webp
+Mobil ini maju 4 m setiap detik. Grafik jaraknya naik lurus, grafik kelajuannya mendatar.
+:::
 
 Karena kelajuannya tetap, jaraknya tinggal dikalikan:
 

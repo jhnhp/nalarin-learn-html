@@ -70,7 +70,7 @@ Branch lain baru mulai setelah tahap ini masuk `main`, supaya semuanya memakai m
 - `bab.json` semua bab lama tidak berubah sedikit pun, dan lima pelajaran lama dari mapel berbeda tampak sama seperti sebelumnya.
 - Naskah `contoh/naskah/matematika.md` dan `ipa.md` tampil sama di Learn dan di `contoh/`.
 - `contoh/buat.js` memakai kode yang sama dengan Learn, jadi tidak ada dua versi.
-- IPA 4 sudah disesuaikan dan lolos batas baru.
+- IPA 4 sudah disesuaikan dan lolos batas baru. Benda di semua alat, simulasi, dan diagramnya sudah dari Blender, masih pratinjau. Render akhirnya di laptop: `python contoh/blender/render_akhir.py "Kelas7/IPA/04"`, lalu `node scripts/bangun.js`.
 
 ## Cara membaca daftar pelajaran
 
