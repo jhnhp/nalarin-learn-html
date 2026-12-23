@@ -255,3 +255,33 @@ def k8_tandon():
     pipa([(X(80), .3, Z(2)), (X(80), .3, Z(28))], .55, k); silinder(.95, .5, (X(80), .3, Z(22)), k, .1); pipa([(X(140), .3, Z(152)), (X(152), .3, Z(152)), (X(154), .3, Z(158)), (X(154), .3, Z(168))], .45, k)
     for x in (34, 126): kubus((1, 1.2, 1), (X(x), 0, Z(175)), r, .1)
     _siang(); kamera_datar(16, 2); return dict(tembus=True)
+
+# ---------- Matematika 6 Statistika ----------
+def k8_jungkat():
+    """Papan, tumpuan, dan pemberat jungkat-jungkit dalam satu lembar 36 x 12 satuan: papan setinggi 1 satuan berpusat di (180, 20), tumpuan 5 x 5 di (60, 80), pemberat 3 x 3 di (180, 80)."""
+    p = kayu('papan', '#d9a566', '#b07a40', .5, 'X', .45, .2); kubus((33, 3, 1), (0, 0, 4), p, .2)
+    b = mat('besi', '#5a45c8', .35, lapis=.5); bubut([(0, 0), (3.1, 0), (3.1, .5), (.35, 4.7), (0, 4.8)], b, (-12, 0, -4.4), seg=4, rot=(0, 0, pi / 4), sudut=20)
+    o = _jingga(); kubus((2.7, 2.7, 2.7), (0, 0, -2), o, .4, seg=5)
+    _siang(); kamera_datar(36, 4); return dict(tembus=True)
+
+def k8_kelereng():
+    """Kelereng menurut warna: biru 5, jingga 3, hijau 4, merah 2, dalam empat baris; 36 x 16 satuan. Baris di y = 20, 60, 100, 140 dan kelereng di x = 120, 160, ..., 280 satuan SVG."""
+    for j, (w, n) in enumerate((('#3f69e8', 5), ('#f0962e', 3), ('#22a58f', 4), ('#d8483a', 2))):
+        for i in range(n): bola(1.6, (-6 + 4 * i, 0, 6 - 4 * j), mat('kelereng' + w, w, .08, lapis=1, ragam=.32, gelap='#ffffff', frek2=.4), seg=64)
+    _siang(); kamera_datar(36, 3); return dict(tembus=True)
+
+def k8_sasaran():
+    """Dua papan panahan dari depan, 36 x 21,6 satuan, berpusat di (90, 92) dan (270, 92) satuan SVG. Lima gelang selebar 15 satuan SVG."""
+    b = kayu('bingkai', '#b98a54', '#8a6236', .6, 'X', .5, .2)
+    for x in (-9, 9):
+        for i, w in enumerate(('#f4f1ea', '#2b3040', '#3f8fe0', '#d9483b', '#f2c53d')): silinder(7.5 - 1.5 * i, .3, (x, 1.6, -.6 + .12 * i), mat('gelang' + w, w, .75, benjol=.15, frek=9, jarak=.02), .03, seg=128)
+        bubut([(7.5, 0), (7.8, 0), (7.8, .5), (7.5, .5)], b, (x, 1.6, -.6), seg=128)
+    _siang(); kamera_datar(36, 89.9); return dict(tembus=True)
+
+def k8_basket():
+    """Bola basket, 6 x 6 satuan."""
+    r = 2.6; bola(r, (0, 0, 0), mat('kulit', '#e07a2c', .65, benjol=.5, frek=14, jarak=.03), seg=96); h = mat('alur', '#2a211c', .8); L = lambda f: pipa([tuple(r * 1.002 * c for c in f(2 * pi * i / 96)) for i in range(96)], .07, h, siklik=True)
+    a, b = .35, .5; P = lambda x, y, z: (x * cos(b) - y * sin(b), x * sin(b) + y * cos(b), z); Q = lambda x, y, z: P(x, y * cos(a) - z * sin(a), y * sin(a) + z * cos(a))
+    L(lambda t: Q(cos(t), sin(t), 0)); L(lambda t: Q(0, cos(t), sin(t)))
+    for s in (-1, 1): L(lambda t: Q(s * (.62 + .2 * cos(2 * t)), math.sqrt(max(0, 1 - (.62 + .2 * cos(2 * t)) ** 2)) * cos(t), math.sqrt(max(0, 1 - (.62 + .2 * cos(2 * t)) ** 2)) * sin(t)))
+    _siang(); kamera_datar(6, 5); return dict(tembus=True)
