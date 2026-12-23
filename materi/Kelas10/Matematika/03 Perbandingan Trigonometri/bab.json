@@ -1,369 +1,2095 @@
 {
   "title": "Perbandingan Trigonometri",
-  "summary": "Sinus, kosinus, dan tangen pada segitiga siku-siku, sudut istimewa, menentukan sisi dan sudut, serta penerapan sudut elevasi dan depresi.",
+  "summary": "Sinus, kosinus, dan tangen pada segitiga siku-siku, sudut istimewa, sampai mengukur tinggi dan lebar yang tidak bisa dijangkau.",
   "status": "lengkap",
+  "versi": 2,
   "lessons": [
     {
       "id": "anatomi-segitiga-siku-siku",
-      "title": "Anatomi Segitiga Siku-Siku: Sisi Depan, Sisi Samping, dan Hipotenusa",
-      "kind": "artikel",
-      "duration": "4 menit",
+      "title": "Depan, Samping, dan Miring",
+      "kind": "simulasi",
+      "duration": "13 menit",
+      "ringkas": "Tiga sisi segitiga siku-siku punya nama. Dua di antaranya bertukar nama saat kamu pindah sudut.",
+      "pola": "matematika",
+      "sampul": "gambar/perosotan.webp",
+      "skrip": "trigonometri",
       "blocks": [
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Seberapa Curam Atap Rumah?",
-          "html": "<p>Tukang bangunan menyebut atap \"30 derajat\" atau \"45 derajat\". Kemiringan itu menentukan panjang kayu kasau yang harus dibeli dan seberapa cepat air hujan mengalir. Semua perhitungannya bertumpu pada satu bangun: segitiga siku-siku yang dibentuk kasau, tiang, dan balok mendatar.</p>"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Dua anak, satu perosotan"
+        },
+        {
+          "type": "image",
+          "src": "gambar/perosotan.webp",
+          "alt": "Perosotan di taman bermain. Satu anak berdiri di dekat tangganya, satu lagi di ujung papan luncurnya",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
         },
         {
           "type": "text",
-          "html": "<p>Bagaimana mengukur tinggi pohon tanpa memanjatnya, atau lebar sungai tanpa menyeberanginya? Kuncinya adalah hubungan antara <b>sudut</b> dan <b>perbandingan sisi</b> segitiga siku-siku.</p>"
+          "html": "<p>Dari samping, perosotan ini berbentuk segitiga siku-siku. Kedua anak sedang mencari sisi yang berada tepat di depan mereka.</p>"
+        },
+        {
+          "type": "tebak",
+          "id": "depan",
+          "question": "<p>Dari ujung bawah papan luncur, sisi mana yang berada di depan?</p>",
+          "options": [
+            "Tangga yang tegak",
+            "Pasir di bawahnya",
+            "Papan luncurnya"
+          ],
+          "benar": 0,
+          "terbukti": "Tangganya di seberang ujung papan. Dua sisi lain menempel di ujung itu.",
+          "meleset": "Pasir dan papan luncur bertemu di ujung itu, jadi keduanya menempel. Yang di seberangnya hanya tangga."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Pindah sudut"
+        },
+        {
+          "type": "alat",
+          "nama": "pindah-sudut",
+          "title": "Berdiri di dua sudut",
+          "caption": "<p>Pilih sudutnya, lalu lihat nama sisi yang berubah.</p>",
+          "misi": [
+            {
+              "k": "depan",
+              "t": "Cari sudut yang membuat tangga menjadi sisi depan"
+            },
+            {
+              "k": "samping",
+              "t": "Cari sudut yang membuat tangga menjadi sisi samping"
+            }
+          ]
         },
         {
           "type": "text",
-          "html": "<p>Pada segitiga siku-siku, sisi di depan sudut siku-siku adalah sisi terpanjang dan disebut <b>sisi miring</b> atau hipotenusa. Dua sisi lainnya diberi nama menurut sudut lancip yang sedang dibicarakan, yang disebut sudut acuan \\(\\theta\\): <b>sisi depan</b> berada di seberang \\(\\theta\\), dan <b>sisi samping</b> mengapit \\(\\theta\\) bersama sisi miring.</p><p>Nama itu berubah jika sudut acuannya berubah. Pada segitiga ABC siku-siku di B, sisi BC adalah sisi depan sudut A tetapi sisi samping sudut C. Ketiga sisinya selalu memenuhi teorema Pythagoras: kuadrat sisi miring sama dengan jumlah kuadrat dua sisi lainnya.</p>"
+          "html": "<p>Tangga dan pasir bertukar nama. Papan luncurnya selalu sisi miring.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Namanya bergantung pada sudut"
+        },
+        {
+          "type": "text",
+          "html": "<p>Sisi miring selalu di seberang sudut siku-siku, dan sudut siku-siku tidak ikut pindah. Dua sisi lainnya dinamai dari sudut yang sedang dibicarakan. Sudut itu biasanya ditulis \\(\\theta\\) (dibaca teta).</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Tiga nama sisi"
         },
         {
           "type": "callout",
           "variant": "definisi",
-          "title": "Definisi Konseptual: Sisi Depan, Samping, dan Miring",
-          "html": "<p>Untuk sudut lancip \\(\\theta\\) pada segitiga siku-siku: <b>sisi miring</b> di depan sudut siku-siku, <b>sisi depan</b> di seberang \\(\\theta\\), <b>sisi samping</b> mengapit \\(\\theta\\) dan bukan sisi miring.</p>"
+          "title": "Nama sisi dilihat dari sudut θ",
+          "html": "<ul><li><b>Sisi miring</b>: di seberang sudut siku-siku. Ini sisi terpanjang.</li><li><b>Sisi depan</b>: di seberang \\(\\theta\\), tidak menyentuh \\(\\theta\\).</li><li><b>Sisi samping</b>: menempel di \\(\\theta\\), tetapi bukan sisi miring.</li></ul>"
         },
         {
-          "type": "callout",
-          "variant": "awas",
-          "title": "Kesalahan yang sering terjadi",
-          "html": "<ul><li>Tertukar sisi depan dan samping karena salah memilih sudut acuan.</li><li>Lupa menambahkan tinggi mata pengamat.</li><li>Mengukur sudut depresi dari garis tegak, bukan dari garis mendatar.</li></ul>"
+          "type": "text",
+          "html": "<p>Nama ini hanya berlaku di segitiga siku-siku.</p>"
         },
         {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Segitiga PQR siku-siku di Q dengan PQ = 5 cm dan QR = 12 cm. Tentukan panjang PR, lalu sebutkan sisi depan, samping, dan miring untuk sudut P.</p>",
-          "steps": [
-            "Pythagoras: \\(PR = \\sqrt{5^2 + 12^2} = \\sqrt{169} = 13\\) cm.",
-            "PR berada di depan sudut siku-siku Q, jadi PR sisi miring.",
-            "Dilihat dari sudut P: QR berada di seberang P (sisi depan), PQ mengapit P (sisi samping)."
-          ],
-          "answer": "PR = 13 cm; untuk sudut P: depan QR, samping PQ, miring PR"
+          "type": "alat",
+          "nama": "nama-sisi",
+          "title": "Tebak nama sisinya",
+          "caption": "<p>Segitiganya diputar-putar. Patokannya tetap letak \\(\\theta\\) dan sudut siku-siku.</p>",
+          "misi": [
+            {
+              "k": "habis",
+              "t": "Namai sisi tebal di keenam segitiga"
+            },
+            {
+              "k": "bersih",
+              "t": "Selesaikan keenamnya tanpa salah"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Membaca nama dari huruf",
+          "utama": true
+        },
+        {
+          "type": "text",
+          "html": "<p>Sisi diberi nama dari dua titik ujungnya. Sudut yang hurufnya tidak ikut disebut adalah sudut di seberangnya.</p>"
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Siku-siku di Q",
+              "question": "<p>Segitiga \\(PQR\\) siku-siku di \\(Q\\). Tentukan nama ketiga sisinya dari sudut \\(P\\).</p>",
+              "steps": [
+                "<p>Sisi miring di seberang \\(Q\\), yaitu \\(PR\\).</p>",
+                "<p>Sisi depan di seberang \\(P\\), yaitu \\(QR\\).</p>",
+                "<p>Yang tersisa menempel di \\(P\\), jadi \\(PQ\\) sisi sampingnya.</p>"
+              ]
+            },
+            {
+              "judul": "Siku-siku di L",
+              "question": "<p>Segitiga \\(KLM\\) siku-siku di \\(L\\). Tentukan nama sisinya dari sudut \\(M\\).</p>",
+              "steps": [
+                "<p>Sisi miringnya [[KM|MK]].</p>",
+                "<p>Sisi depannya [[KL|LK]].</p>",
+                "<p>Sisi sampingnya [[LM|ML]].</p>"
+              ]
+            },
+            {
+              "judul": "Panjang sisinya",
+              "question": "<p>Segitiga \\(DEF\\) siku-siku di \\(E\\) dengan \\(DE = 9\\) cm, \\(EF = 12\\) cm, dan \\(DF = 15\\) cm. Berapa panjang sisi depan sudut \\(D\\)?</p>",
+              "jawab": "12",
+              "satuan": "cm",
+              "keliru": [
+                {
+                  "jawab": "9",
+                  "html": "\\(DE\\) menyentuh sudut \\(D\\), jadi itu sisi sampingnya."
+                },
+                {
+                  "jawab": "15",
+                  "html": "\\(DF\\) di seberang sudut siku-siku, jadi itu sisi miringnya."
+                }
+              ],
+              "bahas": "Sisi yang tidak menyentuh \\(D\\) adalah \\(EF\\), panjangnya 12&nbsp;cm."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Jangan percaya posisi gambar"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Sisi tegak dikira selalu sisi depan",
+              "salah": "Sisi yang tegak pasti sisi depan",
+              "benar": "Sisi depan adalah sisi di seberang \\(\\theta\\)",
+              "html": "<p>Kalau \\(\\theta\\) di puncak, sisi yang tegak justru sisi samping.</p>"
+            },
+            {
+              "judul": "Dua sisi menempel, dua-duanya disebut samping",
+              "salah": "Sisi miring juga sisi samping, karena menempel di \\(\\theta\\)",
+              "benar": "Tentukan sisi miring dulu. Yang menempel dan tersisa adalah sisi samping"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Pada segitiga ABC siku-siku di C, sisi di depan sudut A adalah ....",
+          "question": "<p>Segitiga \\(XYZ\\) siku-siku di \\(X\\). Sisi depan sudut \\(Y\\) adalah&nbsp;…</p>",
           "options": {
-            "A": "BC",
-            "B": "AC",
-            "C": "AB",
-            "D": "AB dan AC"
+            "A": "\\(XY\\)",
+            "B": "\\(YZ\\)",
+            "C": "\\(XZ\\)",
+            "D": "\\(YX\\)"
+          },
+          "answer": "C",
+          "hint": "Cari sisi yang namanya tidak memuat huruf \\(Y\\).",
+          "explanation": "\\(XZ\\) tidak menyentuh \\(Y\\). Sisi \\(YZ\\) adalah sisi miringnya karena di seberang \\(X\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Kalau sudut yang dibicarakan pindah dari satu sudut lancip ke sudut lancip lainnya, yang terjadi adalah&nbsp;…</p>",
+          "options": {
+            "A": "ketiga nama sisinya berubah",
+            "B": "sisi depan dan samping bertukar, sisi miring tetap",
+            "C": "sisi miring dan depan bertukar",
+            "D": "tidak ada yang berubah"
+          },
+          "answer": "B",
+          "hint": "Ingat tangga dan pasir di perosotan.",
+          "explanation": "Sisi miring ditentukan sudut siku-siku, dan sudut itu tidak pindah."
+        },
+        {
+          "type": "check",
+          "question": "<p>Di segitiga siku-siku \\(ABC\\), sisi miringnya \\(BC\\). Sudut siku-sikunya di&nbsp;…</p>",
+          "options": {
+            "A": "\\(A\\)",
+            "B": "\\(B\\)",
+            "C": "\\(C\\)",
+            "D": "tidak bisa ditentukan"
           },
           "answer": "A",
-          "explanation": "Sisi depan sudut A adalah sisi yang tidak menyentuh titik A, yaitu BC. AB adalah sisi miring karena di depan sudut siku-siku C."
+          "hint": "Sisi miring di seberang sudut siku-siku.",
+          "explanation": "Titik yang tidak ada di nama \\(BC\\) adalah \\(A\\), jadi sudut siku-sikunya di \\(A\\)."
         }
       ]
     },
     {
       "id": "definisi-tiga-trigonometri-utama",
-      "title": "Tiga Rasio Trigonometri Utama: Sinus, Kosinus, dan Tangen",
+      "title": "Sinus, Kosinus, dan Tangen",
       "kind": "simulasi",
-      "duration": "6 menit",
+      "duration": "14 menit",
+      "ringkas": "Ukuran segitiganya boleh berubah. Selama sudutnya sama, hasil bagi sisi-sisinya tidak ikut berubah.",
+      "pola": "matematika",
+      "sampul": "gambar/tiga-tiang.webp",
+      "skrip": "trigonometri",
+      "soal": [
+        [
+          1,
+          4,
+          12
+        ]
+      ],
       "blocks": [
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Pelacakan Satelit GPS dan Sudut Elevasi Roket",
-          "html": "<p>Pernahkah kamu berpikir bagaimana aplikasi navigasi di smartphone-mu dapat menentukan posisimu di jalan raya dengan ketelitian beberapa meter saja? Satelit GPS yang mengorbit ribuan kilometer di atas bumi memanfaatkan sudut elevasi dan perhitungan jarak triangulasi gelombang radio.</p><p>Semua teknologi pemetaan spasial dan arsitektur pencakar langit modern bertumpu pada satu konsep dasar: <b>perbandingan rasio segitiga siku-siku (Trigonometri)</b>.</p>"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Tiga tiang, tiga bayangan"
+        },
+        {
+          "type": "image",
+          "src": "gambar/tiga-tiang.webp",
+          "alt": "Tiga tiang dengan tinggi berbeda di lapangan. Bayangannya jatuh ke arah yang sama dengan panjang berbeda",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
         },
         {
           "type": "text",
-          "html": "<p>Untuk sudut lancip yang sama, perbandingan sisi segitiga siku-siku selalu sama, berapa pun ukuran segitiganya, karena semua segitiga itu sebangun. Perbandingan itu diberi nama:</p><ul><li>\\(\\sin\\theta = \\dfrac{\\text{depan}}{\\text{miring}}\\)</li><li>\\(\\cos\\theta = \\dfrac{\\text{samping}}{\\text{miring}}\\)</li><li>\\(\\tan\\theta = \\dfrac{\\text{depan}}{\\text{samping}}\\)</li></ul><p>Singkatan \"demi, sami, desa\" membantu mengingatnya. Karena sisi miring paling panjang, nilai sinus dan kosinus sudut lancip selalu di antara 0 dan 1.</p>"
+          "html": "<p>Ketiga tiang ini difoto pada saat yang sama. Tinggi tiang dan panjang bayangannya berbeda-beda.</p>"
+        },
+        {
+          "type": "tebak",
+          "id": "bayangan",
+          "question": "<p>Apa yang tetap sama di ketiganya?</p>",
+          "options": [
+            "Selisih tinggi tiang dan panjang bayangannya",
+            "Hasil bagi tinggi tiang dan panjang bayangannya",
+            "Tidak ada yang sama"
+          ],
+          "benar": 1,
+          "terbukti": "Sinar Mataharinya sejajar, jadi segitiganya sebangun.",
+          "meleset": "Yang sama hasil baginya. Sinar Mataharinya sejajar, jadi ketiga segitiganya sebangun."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Ganti pohonnya, lalu ganti sudutnya"
+        },
+        {
+          "type": "alat",
+          "nama": "bayangan",
+          "title": "Pohon dan bayangannya",
+          "caption": "<p>Perhatikan kotak terakhir saat kamu mengganti pohon.</p>",
+          "misi": [
+            {
+              "k": "tiga",
+              "t": "Coba ketiga pohon tanpa mengubah sudutnya"
+            },
+            {
+              "k": "satu",
+              "t": "Buat bayangan sepanjang pohonnya"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Hasil baginya berubah hanya saat sudutnya berubah. Perbandingan tinggi dan bayangan itu disebut <b>tangen</b> sudutnya.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Segitiganya sebangun"
+        },
+        {
+          "type": "text",
+          "html": "<p>Dua segitiga siku-siku yang satu sudut lancipnya sama pasti sebangun. Kalau satu sisi menjadi dua kali, sisi lain juga dua kali, jadi hasil baginya tetap. Ini berlaku untuk pasangan sisi mana pun.</p>"
+        },
+        {
+          "type": "alat",
+          "nama": "segitiga",
+          "title": "Tiga hasil bagi",
+          "caption": "<p>Ubah ukurannya dulu, baru sudutnya.</p>",
+          "misi": [
+            {
+              "k": "tetap",
+              "t": "Coba tiga ukuran dengan sudut yang sama"
+            },
+            {
+              "k": "setengah",
+              "t": "Cari sudut dengan sinus tepat 0,5"
+            },
+            {
+              "k": "kembar",
+              "t": "Cari sudut dengan sinus dan kosinus yang sama"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Tiga perbandingan"
         },
         {
           "type": "callout",
-          "variant": "definisi",
-          "title": "Definisi Konseptual: Rasio Sudut Segitiga Siku-Siku & Lingkaran Satuan",
-          "html": "<p><b>Perbandingan Trigonometri:</b> Rasio matematis antara panjang dua sisi pada segitiga siku-siku yang ditinjau dari suatu sudut lancip acuan \\(\\theta\\).</p><p><b>Tiga Rasio Fundamental:</b></p><ul><li><b>Sinus (demi):</b> Perbandingan sisi depan sudut terhadap sisi miring.</li><li><b>Kosinus (sami):</b> Perbandingan sisi samping sudut terhadap sisi miring.</li><li><b>Tangen (desa):</b> Perbandingan sisi depan sudut terhadap sisi samping.</li></ul>"
+          "variant": "rumus",
+          "title": "Untuk sudut lancip θ di segitiga siku-siku",
+          "html": "\\[\\sin\\theta = \\frac{\\text{depan}}{\\text{miring}}\\]\n\\[\\cos\\theta = \\frac{\\text{samping}}{\\text{miring}}\\]\n\\[\\tan\\theta = \\frac{\\text{depan}}{\\text{samping}}\\]"
         },
         {
-          "type": "sim",
-          "src": "sim/segitiga-trig.html",
-          "title": "Perbandingan trigonometri",
-          "height": 460,
-          "caption": "Ubah sudut θ dan ukuran segitiga. Mengapa perbandingannya tetap saat segitiga diperbesar? Perhatikan juga sin² θ + cos² θ."
+          "type": "text",
+          "html": "<p>Nilainya tidak bersatuan karena panjang dibagi panjang. Sinus dan kosinus sudut lancip selalu kurang dari 1, sebab sisi miring paling panjang.</p>"
         },
         {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Diketahui \\(\\tan\\theta = \\dfrac{7}{24}\\) dan \\(\\theta\\) lancip. Tentukan \\(\\sin\\theta\\) dan \\(\\cos\\theta\\).</p>",
-          "steps": [
-            "Gambar segitiga dengan sisi depan 7 dan sisi samping 24.",
-            "Sisi miring \\(= \\sqrt{7^2 + 24^2} = \\sqrt{625} = 25\\).",
-            "\\(\\sin\\theta = \\dfrac{7}{25}\\) dan \\(\\cos\\theta = \\dfrac{24}{25}\\)."
-          ],
-          "answer": "sin θ = 7/25, cos θ = 24/25"
+          "type": "callout",
+          "variant": "sejarah",
+          "title": "Kata sinus lahir dari salah baca",
+          "html": "<p>Matematikawan India menyebut sinus <i>jya</i>. Penulis Arab meniru bunyinya menjadi <i>jiba</i>, kata yang tidak punya arti. Belakangan tulisannya menjadi <i>jaib</i>, yang berarti lipatan. Penerjemah Eropa lalu memakai kata Latin untuk lipatan: <i>sinus</i>. Sumber: <a href=\"https://mathshistory.st-andrews.ac.uk/HistTopics/Trigonometric_functions/\">MacTutor, Universitas St Andrews</a>.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Dari sisi, atau dari satu nilai",
+          "utama": true
+        },
+        {
+          "type": "text",
+          "html": "<p>Kalau baru dua sisi yang diketahui, cari sisi ketiga dengan Pythagoras.</p>"
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Tiga sisi diketahui",
+              "question": "<p>Segitiga \\(PQR\\) siku-siku di \\(Q\\), \\(PQ = 15\\), \\(QR = 8\\), dan \\(PR = 17\\). Tentukan sinus, kosinus, dan tangen sudut \\(P\\).</p>",
+              "steps": [
+                "<p>Dari \\(P\\): depannya \\(QR = 8\\), sampingnya \\(PQ = 15\\), miringnya \\(PR = 17\\).</p>",
+                "<p>\\(\\sin P = \\frac{8}{17}\\) dan \\(\\cos P = \\frac{15}{17}\\)</p>",
+                "<p>\\(\\tan P = \\frac{8}{15}\\)</p>"
+              ]
+            },
+            {
+              "judul": "Hanya satu nilai diketahui",
+              "question": "<p>Sudut \\(\\theta\\) lancip dan \\(\\cos\\theta = \\frac{7}{25}\\). Tentukan \\(\\sin\\theta\\) dan \\(\\tan\\theta\\).</p>",
+              "steps": [
+                "<p>Gambar segitiga dengan sisi samping 7 dan sisi miring [[25]].</p>",
+                "<p>Sisi depannya \\(\\sqrt{25^2 - 7^2} = \\sqrt{576} =\\) [[24]].</p>",
+                "<p>\\(\\sin\\theta =\\) [[24/25|0,96]]</p>",
+                "<p>\\(\\tan\\theta =\\) [[24/7]]</p>"
+              ]
+            },
+            {
+              "judul": "Selisih dua nilai",
+              "question": "<p>Sudut \\(\\theta\\) lancip dan \\(\\tan\\theta = \\frac{20}{21}\\). Berapa \\(\\cos\\theta - \\sin\\theta\\)? Tulis sebagai pecahan.</p>",
+              "jawab": "1/29",
+              "keliru": [
+                {
+                  "jawab": "1",
+                  "html": "Itu \\(21 - 20\\). Masing-masing sisi masih harus dibagi sisi miring."
+                },
+                {
+                  "jawab": "1/41",
+                  "html": "Sisi miring dicari dengan Pythagoras, bukan dengan menjumlahkan."
+                }
+              ],
+              "bahas": "Sisi miringnya \\(\\sqrt{20^2 + 21^2} = 29\\). Jadi \\(\\frac{21}{29} - \\frac{20}{29} = \\frac{1}{29}\\)."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Pembagi yang tertukar"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Sinus dibagi sisi samping",
+              "salah": "\\(\\sin P = \\frac{8}{15}\\)",
+              "benar": "\\(\\sin P = \\frac{8}{17}\\)",
+              "html": "<p>Sinus dan kosinus selalu dibagi sisi miring. Yang dibagi sisi samping hanya tangen.</p>"
+            },
+            {
+              "judul": "Menjumlahkan sisi",
+              "salah": "Sisi 7 dan 25, jadi sisi ketiganya selisihnya",
+              "benar": "Sisi ketiganya \\(\\sqrt{25^2 - 7^2} = 24\\)"
+            },
+            {
+              "judul": "Sinus dianggap perkalian",
+              "salah": "\\(\\sin 60^\\circ = 2 \\times \\sin 30^\\circ\\)",
+              "benar": "\\(\\sin 60^\\circ \\approx 0{,}866\\), sedangkan \\(2 \\times \\sin 30^\\circ = 1\\)"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Jika \\(\\cos\\theta = \\dfrac{8}{17}\\) dan \\(\\theta\\) lancip, nilai \\(\\sin\\theta\\) adalah ....",
+          "question": "<p>Segitiga siku-siku punya sisi 9&nbsp;cm, 40&nbsp;cm, dan 41&nbsp;cm. Sudut \\(\\alpha\\) di seberang sisi 9&nbsp;cm. Nilai \\(\\cos\\alpha\\) adalah&nbsp;…</p>",
           "options": {
-            "A": "\\(\\tfrac{15}{17}\\)",
-            "B": "\\(\\tfrac{8}{15}\\)",
-            "C": "\\(\\tfrac{15}{8}\\)",
-            "D": "\\(\\tfrac{17}{15}\\)"
+            "A": "\\(\\frac{9}{41}\\)",
+            "B": "\\(\\frac{9}{40}\\)",
+            "C": "\\(\\frac{41}{40}\\)",
+            "D": "\\(\\frac{40}{41}\\)"
+          },
+          "answer": "D",
+          "hint": "Sisi terpanjang adalah sisi miring. Mana yang menempel di \\(\\alpha\\)?",
+          "explanation": "Sisi sampingnya 40&nbsp;cm dan sisi miringnya 41&nbsp;cm. Pecahan \\(\\frac{9}{41}\\) adalah sinusnya."
+        },
+        {
+          "type": "check",
+          "question": "<p>Sudut \\(\\beta\\) lancip dan \\(\\sin\\beta = \\frac{8}{17}\\). Nilai \\(\\tan\\beta\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(\\frac{15}{17}\\)",
+            "B": "\\(\\frac{8}{15}\\)",
+            "C": "\\(\\frac{15}{8}\\)",
+            "D": "\\(\\frac{8}{9}\\)"
+          },
+          "answer": "B",
+          "hint": "Cari sisi samping dengan Pythagoras.",
+          "explanation": "Sisi sampingnya \\(\\sqrt{17^2 - 8^2} = 15\\), jadi tangennya \\(\\frac{8}{15}\\). Pecahan \\(\\frac{8}{9}\\) berasal dari \\(17 - 8\\), dan itu bukan cara mencari sisi."
+        },
+        {
+          "type": "check",
+          "question": "<p>Semua sisi sebuah segitiga siku-siku diperbesar tiga kali. Nilai sinus sudut lancipnya&nbsp;…</p>",
+          "options": {
+            "A": "tetap",
+            "B": "menjadi tiga kali",
+            "C": "menjadi sepertiga",
+            "D": "menjadi sembilan kali"
           },
           "answer": "A",
-          "explanation": "Samping 8, miring 17, jadi depan = √(17² − 8²) = 15 dan sin θ = 15/17."
+          "hint": "Apa yang terjadi pada pembilang dan penyebutnya?",
+          "explanation": "Sisi depan dan sisi miring sama-sama menjadi tiga kali, jadi hasil baginya tidak berubah."
         }
       ]
     },
     {
       "id": "tiga-rasio-trigonometri-kebalikan",
-      "title": "Tiga Rasio Trigonometri Kebalikan: Kosekan, Sekan, dan Kotangen",
-      "kind": "artikel",
-      "duration": "3 menit",
+      "title": "Kosekan, Sekan, dan Kotangen",
+      "kind": "simulasi",
+      "duration": "10 menit",
+      "ringkas": "Papan sepanjang apa yang dibutuhkan untuk naik 1 meter? Jawabannya kebalikan dari sinus.",
+      "pola": "matematika",
+      "sampul": "gambar/truk.webp",
+      "skrip": "trigonometri",
       "blocks": [
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Tombol yang Tidak Ada di Kalkulator",
-          "html": "<p>Kalkulator ilmiah punya tombol sin, cos, dan tan, tetapi biasanya tidak punya tombol csc, sec, atau cot. Insinyur yang membutuhkan sec 25° cukup menekan 1 ÷ cos 25°. Ketiga rasio ini adalah kebalikan dari rasio utama, dan sering muncul ketika rumus disederhanakan.</p>"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Papan untuk naik 1 meter"
+        },
+        {
+          "type": "image",
+          "src": "gambar/truk.webp",
+          "alt": "Seorang pekerja menggelindingkan drum di atas papan menuju bak truk",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
         },
         {
           "type": "text",
-          "html": "<p>Membalik pecahan rasio utama menghasilkan tiga rasio baru: <b>kosekan</b> adalah kebalikan sinus, <b>sekan</b> kebalikan kosinus, dan <b>kotangen</b> kebalikan tangen. Pada segitiga dengan sisi 5, 12, dan 13, untuk sudut yang sisi depannya 12: \\(\\sin\\theta = \\tfrac{12}{13}\\), jadi \\(\\csc\\theta = \\tfrac{13}{12}\\); \\(\\cos\\theta = \\tfrac{5}{13}\\), jadi \\(\\sec\\theta = \\tfrac{13}{5}\\); \\(\\tan\\theta = \\tfrac{12}{5}\\), jadi \\(\\cot\\theta = \\tfrac{5}{12}\\).</p><p>Karena sinus dan kosinus sudut lancip kurang dari 1, nilai kosekan dan sekan sudut lancip selalu lebih dari 1.</p>"
+          "html": "<p>Lantai bak truk ini 1&nbsp;m dari tanah. Drum didorong naik lewat papan yang miringnya bisa dipilih.</p>"
+        },
+        {
+          "type": "tebak",
+          "id": "papan",
+          "question": "<p>Papan mana yang lebih panjang?</p>",
+          "options": [
+            "Yang landai",
+            "Yang curam",
+            "Sama saja, karena naiknya sama-sama 1&nbsp;m"
+          ],
+          "benar": 0,
+          "terbukti": "Naiknya sama, tetapi papan yang landai menempuh jarak lebih jauh.",
+          "meleset": "Yang landai. Naiknya sama-sama 1&nbsp;m, tetapi papannya menempuh jarak mendatar lebih jauh."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Landai atau curam"
+        },
+        {
+          "type": "alat",
+          "nama": "papan",
+          "title": "Atur kemiringan papannya",
+          "caption": "<p>Bandingkan panjang papan dengan sinus sudutnya.</p>",
+          "misi": [
+            {
+              "k": "dua",
+              "t": "Buat papan yang panjangnya tepat 2&nbsp;m"
+            },
+            {
+              "k": "sama",
+              "t": "Buat jarak mendatarnya tepat 1&nbsp;m"
+            },
+            {
+              "k": "landai",
+              "t": "Buat papan yang lebih panjang dari 3,5&nbsp;m"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Saat sinusnya 0,5, papannya 2&nbsp;m. Kalau sinusnya makin kecil, papannya makin panjang.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Pembilang dan penyebutnya bertukar"
+        },
+        {
+          "type": "text",
+          "html": "<p>Sinus adalah tinggi dibagi panjang papan. Yang kamu cari sekarang panjang papan untuk setiap 1&nbsp;m tinggi, jadi pembagiannya dibalik. Kebalikan sinus ini disebut <b>kosekan</b>.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Tiga kebalikan"
         },
         {
           "type": "callout",
           "variant": "rumus",
-          "title": "Tiga Rasio Kebalikan",
-          "html": "<p>\\[\\csc\\theta = \\frac{1}{\\sin\\theta} = \\frac{\\text{miring}}{\\text{depan}}, \\quad \\sec\\theta = \\frac{1}{\\cos\\theta} = \\frac{\\text{miring}}{\\text{samping}}, \\quad \\cot\\theta = \\frac{1}{\\tan\\theta} = \\frac{\\text{samping}}{\\text{depan}}\\]</p>"
+          "title": "Kebalikan sinus, kosinus, dan tangen",
+          "html": "\\[\\csc\\theta = \\frac{1}{\\sin\\theta} = \\frac{\\text{miring}}{\\text{depan}}\\]\n\\[\\sec\\theta = \\frac{1}{\\cos\\theta} = \\frac{\\text{miring}}{\\text{samping}}\\]\n\\[\\cot\\theta = \\frac{1}{\\tan\\theta} = \\frac{\\text{samping}}{\\text{depan}}\\]"
         },
         {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Pada segitiga siku-siku dengan sisi depan sudut \\(\\alpha\\) 9 cm dan sisi miring 15 cm, tentukan \\(\\csc\\alpha\\), \\(\\sec\\alpha\\), dan \\(\\cot\\alpha\\).</p>",
-          "steps": [
-            "Sisi samping \\(= \\sqrt{15^2 - 9^2} = \\sqrt{144} = 12\\) cm.",
-            "\\(\\csc\\alpha = \\tfrac{15}{9} = \\tfrac{5}{3}\\), \\(\\sec\\alpha = \\tfrac{15}{12} = \\tfrac{5}{4}\\), \\(\\cot\\alpha = \\tfrac{12}{9} = \\tfrac{4}{3}\\)."
-          ],
-          "answer": "csc α = 5/3, sec α = 5/4, cot α = 4/3"
+          "type": "text",
+          "html": "<p>Penyebutnya tidak boleh nol. Kosekan dan sekan sudut lancip selalu lebih dari 1, karena sisi miring dibagi sisi yang lebih pendek.</p>"
+        },
+        {
+          "type": "callout",
+          "variant": "tips",
+          "title": "Cara mengingat pasangannya",
+          "html": "<p>Tiap pasangan berisi tepat satu nama berawalan \"ko\": sinus dengan <b>ko</b>sekan, <b>ko</b>sinus dengan sekan, dan tangen dengan <b>ko</b>tangen.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Balik pecahannya",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Dari ketiga sisi",
+              "question": "<p>Segitiga siku-siku punya sisi depan 9, sisi samping 12, dan sisi miring 15. Tentukan ketiga kebalikannya.</p>",
+              "steps": [
+                "<p>\\(\\csc\\theta = \\frac{15}{9} = \\frac53\\)</p>",
+                "<p>\\(\\sec\\theta = \\frac{15}{12} = \\frac54\\)</p>",
+                "<p>\\(\\cot\\theta = \\frac{12}{9} = \\frac43\\)</p>"
+              ]
+            },
+            {
+              "judul": "Dari satu nilai",
+              "question": "<p>Sudut \\(\\theta\\) lancip dan \\(\\sin\\theta = \\frac{20}{29}\\). Tentukan \\(\\csc\\theta\\) dan \\(\\cot\\theta\\).</p>",
+              "steps": [
+                "<p>Balik sinusnya: \\(\\csc\\theta =\\) [[29/20|1,45]].</p>",
+                "<p>Sisi sampingnya \\(\\sqrt{29^2 - 20^2} =\\) [[21]].</p>",
+                "<p>\\(\\cot\\theta =\\) [[21/20|1,05]]</p>"
+              ]
+            },
+            {
+              "judul": "Papan untuk rak",
+              "question": "<p>Papan akan menghubungkan lantai dengan rak setinggi 0,8&nbsp;m. Sudut papannya dibuat supaya \\(\\csc\\theta = 2{,}5\\). Berapa panjang papannya?</p>",
+              "jawab": "2",
+              "satuan": "m",
+              "keliru": [
+                {
+                  "jawab": "0,32",
+                  "html": "Itu \\(0{,}8 : 2{,}5\\). Kosekan adalah panjang papan untuk setiap 1&nbsp;m tinggi."
+                },
+                {
+                  "jawab": "3,3",
+                  "html": "Kosekan dikalikan dengan tingginya, bukan dijumlahkan."
+                }
+              ],
+              "bahas": "Setiap 1&nbsp;m tinggi butuh 2,5&nbsp;m papan. Jadi panjangnya \\(0{,}8 \\times 2{,}5 = 2\\) m."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Kebalikan bukan sudutnya"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Sekan dipasangkan dengan sinus",
+              "salah": "\\(\\sec\\theta = \\frac{1}{\\sin\\theta}\\)",
+              "benar": "\\(\\sec\\theta = \\frac{1}{\\cos\\theta}\\)"
+            },
+            {
+              "judul": "Tombol pencari sudut dikira kosekan",
+              "salah": "Tombol \\(\\sin^{-1}\\) di kalkulator menghitung \\(\\csc\\theta\\)",
+              "benar": "Tombol \\(\\sin^{-1}\\) mencari sudutnya",
+              "html": "<p>Untuk kosekan, hitung sinusnya, lalu tekan tombol \\(\\frac1x\\).</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Jika \\(\\sin\\theta = \\tfrac{3}{5}\\) dan \\(\\theta\\) lancip, nilai \\(\\sec\\theta\\) adalah ....",
+          "question": "<p>Sudut \\(\\theta\\) lancip dan \\(\\cos\\theta = \\frac{5}{8}\\). Nilai \\(\\sec\\theta\\) adalah&nbsp;…</p>",
           "options": {
-            "A": "\\(\\tfrac{5}{3}\\)",
-            "B": "\\(\\tfrac{4}{5}\\)",
-            "C": "\\(\\tfrac{5}{4}\\)",
-            "D": "\\(\\tfrac{3}{4}\\)"
+            "A": "\\(\\frac{3}{8}\\)",
+            "B": "\\(\\frac{5}{3}\\)",
+            "C": "\\(\\frac{8}{5}\\)",
+            "D": "\\(\\frac{8}{3}\\)"
           },
           "answer": "C",
-          "explanation": "Depan 3, miring 5, samping 4. cos θ = 4/5, jadi sec θ = 5/4."
+          "hint": "Sekan adalah kebalikan kosinus.",
+          "explanation": "Pembilang dan penyebutnya ditukar, menjadi \\(\\frac85\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Nilai yang tidak mungkin untuk \\(\\csc\\theta\\) dengan \\(\\theta\\) lancip adalah&nbsp;…</p>",
+          "options": {
+            "A": "1,2",
+            "B": "2",
+            "C": "15",
+            "D": "0,7"
+          },
+          "answer": "D",
+          "hint": "Bandingkan panjang sisi miring dan sisi depan.",
+          "explanation": "Sisi miring lebih panjang daripada sisi depan, jadi hasil baginya lebih dari 1."
+        },
+        {
+          "type": "check",
+          "question": "<p>Kalau \\(\\tan\\theta = 0{,}25\\), nilai \\(\\cot\\theta\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "0,75",
+            "B": "4",
+            "C": "2,5",
+            "D": "\\(-0{,}25\\)"
+          },
+          "answer": "B",
+          "hint": "Hitung \\(1 : 0{,}25\\).",
+          "explanation": "\\(\\cot\\theta = \\frac{1}{0{,}25} = 4\\). Angka 0,75 berasal dari \\(1 - 0{,}25\\)."
         }
       ]
     },
     {
       "id": "nilai-sudut-istimewa-bukti",
-      "title": "Nilai Trigonometri Sudut Istimewa (0°, 30°, 45°, 60°, 90°) dan Pembuktiannya",
-      "kind": "artikel",
-      "duration": "4 menit",
+      "title": "Sudut Istimewa",
+      "kind": "simulasi",
+      "duration": "13 menit",
+      "ringkas": "Belah persegi dan segitiga sama sisi menjadi dua. Tiga sudut penting langsung punya nilai yang pasti, tanpa kalkulator.",
+      "pola": "matematika",
+      "sampul": "gambar/kertas-lipat.webp",
+      "skrip": "trigonometri",
+      "soal": [
+        [
+          2,
+          3,
+          6
+        ]
+      ],
       "blocks": [
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Penggaris Segitiga di Kotak Geometri",
-          "html": "<p>Kotak geometri biasanya berisi dua penggaris segitiga: satu bersudut 45°–45°–90° dan satu bersudut 30°–60°–90°. Keduanya ada karena sudut-sudut itu paling sering dipakai dalam menggambar teknik. Nilai sinus, kosinus, dan tangen untuk sudut-sudut ini bisa dihitung tepat dari bentuk penggaris itu.</p>"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Dua kertas, dua guntingan"
+        },
+        {
+          "type": "image",
+          "src": "gambar/kertas-lipat.webp",
+          "alt": "Kertas persegi yang dipotong pada diagonalnya, dan kertas segitiga sama sisi yang dipotong tepat di tengah",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
         },
         {
           "type": "text",
-          "html": "<p>Nilai trigonometri sudut 30°, 45°, dan 60° dapat ditentukan tepat dari segitiga istimewa yang sudah kamu kenal: separuh persegi (45°–45°–90°, sisi 1 : 1 : √2) dan separuh segitiga sama sisi (30°–60°–90°, sisi 1 : √3 : 2).</p>"
+          "html": "<p>Kertas biru semula persegi, dan kertas jingga semula segitiga sama sisi. Masing-masing dipotong lurus satu kali.</p>"
         },
         {
-          "type": "text",
-          "html": "<p>Ambil persegi bersisi 1 dan potong diagonalnya: terbentuk segitiga 45°–45°–90° dengan sisi miring \\(\\sqrt2\\), jadi \\(\\sin 45^\\circ = \\cos 45^\\circ = \\tfrac{1}{\\sqrt2} = \\tfrac12\\sqrt2\\) dan \\(\\tan 45^\\circ = 1\\).</p><p>Ambil segitiga sama sisi bersisi 2 dan tarik garis tinggi: terbentuk segitiga 30°–60°–90° dengan sisi 1, \\(\\sqrt3\\), dan 2. Dari sana \\(\\sin 30^\\circ = \\tfrac12\\), \\(\\cos 30^\\circ = \\tfrac12\\sqrt3\\), \\(\\sin 60^\\circ = \\tfrac12\\sqrt3\\), \\(\\cos 60^\\circ = \\tfrac12\\), dan \\(\\tan 60^\\circ = \\sqrt3\\).</p>"
-        },
-        {
-          "type": "callout",
-          "variant": "tips",
-          "title": "Pola mudah diingat",
-          "html": "<p>sin 0°, 30°, 45°, 60°, 90° = ½√0, ½√1, ½√2, ½√3, ½√4. Nilai cos adalah urutan yang sama tetapi terbalik.</p>"
-        },
-        {
-          "type": "callout",
-          "variant": "sejarah",
-          "title": "Kilas Balik Sejarah: Dari Tali Busur Hipparchus ke Tabel Sinus Al-Battani",
-          "html": "<div class=\"history-meta\">\n  <span class=\"h-tag\">Tokoh: Hipparchus & Al-Battani</span>\n  <span class=\"h-tag\">Tahun: 150 SM – 929 M (Yunani & Suriah)</span>\n  <span class=\"h-tag\">Krisis: Bagaimana cara mengukur ketinggian piramida raksasa atau jarak kapal di tengah laut tanpa harus berenang ke tengah samudra?</span>\n</div>\n<p>Bangsa Yunani kuno diwakili oleh <b>Hipparchus</b> awalnya menyusun tabel tali busur lingkaran (<i>chord</i>) untuk navigasi bintang. Pada abad ke-9 di masa keemasan Islam, astronom <b>Al-Battani</b> merevolusi konsep ini dengan memperkenalkan rasio trigonometri modern: <i>sinus</i> (jordan/jaib), <i>kosinus</i>, dan <i>tangen</i>.</p><p>Al-Battani merumuskan hubungan rasio sudut terhadap sisi segitiga secara elegan, yang memungkinkan para pelaut menyeberangi samudra lepas tanpa tersesat bermodalkan astrolab dan tabel sudut.</p><p><small>Sumber: <a href=\"https://en.wikipedia.org/wiki/Al-Battani\">Al-Battani, Wikipedia</a></small></p>"
-        },
-        {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Hitung nilai \\(\\sin 30^\\circ \\cdot \\cos 60^\\circ + \\tan 45^\\circ\\).</p>",
-          "steps": [
-            "½ × ½ + 1 = ¼ + 1 = 1¼."
+          "type": "tebak",
+          "id": "potongan",
+          "question": "<p>Sudut lancip apa saja yang muncul di potongannya?</p>",
+          "options": [
+            "45° di biru, 30° dan 60° di jingga",
+            "45° di keduanya",
+            "30° di biru, 45° di jingga"
           ],
-          "answer": "1¼"
+          "benar": 0,
+          "terbukti": "Sudut 90° dan sudut 60° masing-masing terbelah dua.",
+          "meleset": "Sudut 90° persegi terbelah menjadi 45°. Sudut 60° segitiga sama sisi terbelah menjadi 30°, dan sudut 60° lainnya tetap utuh."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Belah dan ukur"
+        },
+        {
+          "type": "alat",
+          "nama": "belah",
+          "title": "Belah bangunnya",
+          "caption": "<p>Sisi yang baru dihitung dengan Pythagoras.</p>",
+          "misi": [
+            {
+              "k": "persegi",
+              "t": "Belah persegi pada diagonalnya"
+            },
+            {
+              "k": "segitiga",
+              "t": "Belah segitiga sama sisi tepat di tengah"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Sisinya tidak perlu diukur"
+        },
+        {
+          "type": "text",
+          "html": "<p>Kedua segitiga itu punya sisi yang pasti, yaitu \\(1, 1, \\sqrt2\\) dan \\(1, \\sqrt3, 2\\). Semua segitiga dengan sudut yang sama sebangun, jadi nilainya berlaku untuk ukuran berapa pun.</p>\n<p>Pecahan seperti \\(\\frac{1}{\\sqrt2}\\) biasanya ditulis \\(\\frac12\\sqrt2\\), supaya tidak ada akar di penyebut.</p>\n\\[\\frac{1}{\\sqrt2} = \\frac{1}{\\sqrt2} \\times \\frac{\\sqrt2}{\\sqrt2} = \\frac12\\sqrt2\\]"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Lima sudut yang sering muncul"
+        },
+        {
+          "type": "text",
+          "html": "<table><thead><tr><th class=\"tengah\">\\(\\theta\\)</th><th class=\"tengah\">sin</th><th class=\"tengah\">cos</th><th class=\"tengah\">tan</th></tr></thead><tbody><tr><td class=\"tengah\">0°</td><td class=\"tengah\">0</td><td class=\"tengah\">1</td><td class=\"tengah\">0</td></tr><tr><td class=\"tengah\">30°</td><td class=\"tengah\">\\(\\frac12\\)</td><td class=\"tengah\">\\(\\frac12\\sqrt3\\)</td><td class=\"tengah\">\\(\\frac13\\sqrt3\\)</td></tr><tr><td class=\"tengah\">45°</td><td class=\"tengah\">\\(\\frac12\\sqrt2\\)</td><td class=\"tengah\">\\(\\frac12\\sqrt2\\)</td><td class=\"tengah\">1</td></tr><tr><td class=\"tengah\">60°</td><td class=\"tengah\">\\(\\frac12\\sqrt3\\)</td><td class=\"tengah\">\\(\\frac12\\)</td><td class=\"tengah\">\\(\\sqrt3\\)</td></tr><tr><td class=\"tengah\">90°</td><td class=\"tengah\">1</td><td class=\"tengah\">0</td><td class=\"tengah\">tidak ada</td></tr></tbody></table>\n<p>Kolom kosinus adalah kolom sinus yang dibaca dari bawah. Sebabnya, sisi depan sudut 30° adalah sisi samping sudut 60°.</p>\n\\[\\sin\\theta = \\cos(90^\\circ - \\theta)\\]"
+        },
+        {
+          "type": "alat",
+          "nama": "istimewa",
+          "title": "Isi tabelnya",
+          "misi": [
+            {
+              "k": "habis",
+              "t": "Isi kesembilan kotaknya"
+            },
+            {
+              "k": "bersih",
+              "t": "Isi semuanya tanpa salah"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Ganti dulu, baru hitung",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Menjumlahkan",
+              "question": "<p>Hitung \\(\\tan 60^\\circ + 2\\sin 60^\\circ\\).</p>",
+              "steps": [
+                "<p>\\(\\tan 60^\\circ = \\sqrt3\\) dan \\(\\sin 60^\\circ = \\frac12\\sqrt3\\).</p>",
+                "<p>\\(\\sqrt3 + 2 \\times \\frac12\\sqrt3 = 2\\sqrt3\\)</p>"
+              ]
+            },
+            {
+              "judul": "Mengalikan",
+              "question": "<p>Hitung \\(4\\cos 30^\\circ \\times \\tan 30^\\circ\\).</p>",
+              "steps": [
+                "<p>\\(4\\cos 30^\\circ = 4 \\times \\frac12\\sqrt3 = 2\\sqrt3\\)</p>",
+                "<p>\\(\\tan 30^\\circ = \\frac13\\sqrt3\\)</p>",
+                "<p>Akarnya dikalikan dulu: \\(\\sqrt3 \\times \\sqrt3 =\\) [[3]].</p>",
+                "<p>Hasilnya \\(2 \\times \\frac13 \\times 3 =\\) [[2]].</p>"
+              ]
+            },
+            {
+              "judul": "Dengan kuadrat",
+              "question": "<p>Bentuk \\(\\sin^2 60^\\circ\\) berarti \\((\\sin 60^\\circ)^2\\). Berapa nilai \\(\\sin^2 60^\\circ - \\cos^2 60^\\circ\\)?</p>",
+              "jawab": "0,5|1/2",
+              "keliru": [
+                {
+                  "jawab": "1",
+                  "html": "Itu hasil penjumlahannya. Yang diminta selisihnya."
+                },
+                {
+                  "jawab": "0,366",
+                  "html": "Kuadratkan dulu masing-masing nilainya, baru dikurangkan."
+                }
+              ],
+              "bahas": "\\(\\left(\\frac12\\sqrt3\\right)^2 = \\frac34\\) dan \\(\\left(\\frac12\\right)^2 = \\frac14\\). Selisihnya \\(\\frac34 - \\frac14 = \\frac12\\)."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Yang sering tertukar"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Sinus 30° dan 60°",
+              "salah": "\\(\\sin 30^\\circ = \\frac12\\sqrt3\\)",
+              "benar": "\\(\\sin 30^\\circ = \\frac12\\)",
+              "html": "<p>Di segitiga \\(1, \\sqrt3, 2\\), sudut terkecil menghadap sisi terpendek.</p>"
+            },
+            {
+              "judul": "Mengalikan akar",
+              "salah": "\\(\\frac12\\sqrt3 \\times \\frac12\\sqrt3 = \\frac14\\sqrt3\\)",
+              "benar": "\\(\\frac12\\sqrt3 \\times \\frac12\\sqrt3 = \\frac34\\)"
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "Catatan buku",
+          "html": "<p>Buku halaman 79 menulis tangen 30° sebesar 0,57 dari pengukuran bayangan. Nilai pastinya \\(\\frac13\\sqrt3 = 0{,}5773\\ldots\\), jadi pembulatannya 0,58.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Nilai \\(\\tan 60^\\circ \\cdot \\cos 30^\\circ\\) adalah ....",
+          "question": "<p>Nilai \\(\\cos 45^\\circ \\times \\sin 45^\\circ\\) adalah&nbsp;…</p>",
           "options": {
-            "A": "\\(\\tfrac12\\)",
-            "B": "\\(\\tfrac32\\)",
-            "C": "\\(\\sqrt3\\)",
-            "D": "\\(\\tfrac34\\)"
+            "A": "\\(\\frac14\\)",
+            "B": "\\(\\frac12\\)",
+            "C": "\\(\\sqrt2\\)",
+            "D": "1"
           },
           "answer": "B",
-          "explanation": "tan 60° = √3 dan cos 30° = ½√3, jadi hasilnya √3 · ½√3 = 3/2."
+          "hint": "Keduanya \\(\\frac12\\sqrt2\\), dan \\(\\sqrt2 \\times \\sqrt2 = 2\\).",
+          "explanation": "\\(\\frac12\\sqrt2 \\times \\frac12\\sqrt2 = \\frac14 \\times 2 = \\frac12\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Nilai \\(\\tan 45^\\circ + \\cos 0^\\circ\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "0",
+            "B": "1",
+            "C": "\\(\\sqrt2\\)",
+            "D": "2"
+          },
+          "answer": "D",
+          "hint": "Saat sudutnya 0°, sisi samping berimpit dengan sisi miring.",
+          "explanation": "\\(\\tan 45^\\circ = 1\\) dan \\(\\cos 0^\\circ = 1\\), jadi jumlahnya 2."
+        },
+        {
+          "type": "check",
+          "question": "<p>Kalau \\(\\sin 20^\\circ \\approx 0{,}342\\), maka \\(\\cos 70^\\circ\\) sekitar&nbsp;…</p>",
+          "options": {
+            "A": "0,342",
+            "B": "0,658",
+            "C": "0,940",
+            "D": "0,684"
+          },
+          "answer": "A",
+          "hint": "Berapa \\(90^\\circ - 70^\\circ\\)?",
+          "explanation": "\\(\\cos 70^\\circ = \\sin(90^\\circ - 70^\\circ) = \\sin 20^\\circ\\). Angka 0,658 berasal dari \\(1 - 0{,}342\\)."
         }
       ]
     },
     {
       "id": "menghitung-sisi-sudut-segitiga",
-      "title": "Menghitung Panjang Sisi dan Besar Sudut Segitiga Siku-Siku",
-      "kind": "artikel",
-      "duration": "5 menit",
+      "title": "Mencari Sisi dan Sudut",
+      "kind": "simulasi",
+      "duration": "13 menit",
+      "ringkas": "Satu sudut dan satu sisi sudah cukup untuk menghitung sisi lainnya, termasuk tinggi layang-layang yang tidak bisa diukur.",
+      "pola": "matematika",
+      "sampul": "gambar/layang-layang.webp",
+      "skrip": "trigonometri",
+      "soal": [
+        [
+          7,
+          8,
+          9,
+          14,
+          19,
+          20
+        ]
+      ],
       "blocks": [
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Panjang Kayu Kasau",
-          "html": "<p>Rumah selebar 8 m diberi atap pelana dengan kemiringan 30°. Tukang perlu tahu panjang kasau dari bubungan ke tepi dinding sebelum membeli kayu. Separuh lebar rumah, 4 m, adalah sisi samping sudut 30°, dan kasau adalah sisi miringnya: \\(4 : \\cos 30^\\circ \\approx 4{,}6\\) m.</p>"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Setinggi apa layang-layang ini?"
+        },
+        {
+          "type": "image",
+          "src": "gambar/layang-layang.webp",
+          "alt": "Anak memegang benang layang-layang yang terbang di atas padang rumput",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
         },
         {
           "type": "text",
-          "html": "<p>Jika satu sudut lancip dan satu sisi segitiga siku-siku diketahui, sisi lainnya dapat dihitung. Pilih perbandingan yang memuat sisi yang <b>diketahui</b> dan sisi yang <b>dicari</b>.</p>"
+          "html": "<p>Kamu tahu panjang benangnya dan besar sudutnya terhadap tanah. Anggap benangnya lurus.</p>"
+        },
+        {
+          "type": "tebak",
+          "id": "layang",
+          "question": "<p>Perbandingan mana yang menghubungkan tinggi dengan panjang benang?</p>",
+          "options": [
+            "Sinus",
+            "Kosinus",
+            "Tangen"
+          ],
+          "benar": 0,
+          "terbukti": "Tingginya sisi depan, benangnya sisi miring.",
+          "meleset": "Dari sudut di tanah, tingginya sisi depan dan benangnya sisi miring. Depan dibagi miring adalah sinus."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Ulur benangnya"
+        },
+        {
+          "type": "alat",
+          "nama": "terbang",
+          "title": "Atur benang dan sudutnya",
+          "misi": [
+            {
+              "k": "tinggi",
+              "t": "Terbangkan lebih tinggi dari 55&nbsp;m"
+            },
+            {
+              "k": "dekat",
+              "t": "Buat jarak mendatarnya tepat 20&nbsp;m"
+            },
+            {
+              "k": "rendah",
+              "t": "Buat tingginya tepat 20&nbsp;m"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Hasil baginya sudah diketahui"
         },
         {
           "type": "text",
-          "html": "<p>Langkahnya: tandai sudut yang diketahui, beri nama sisi yang diketahui dan sisi yang dicari (depan, samping, atau miring), lalu pilih rasio yang memuat keduanya. Jika yang diketahui sisi miring dan yang dicari sisi depan, pakai sinus: depan = miring × sin θ. Jika dua sisi diketahui dan sudutnya yang dicari, hitung rasionya lalu cari sudut yang nilainya cocok.</p>"
+          "html": "<p>Kalau sudutnya diketahui, sinusnya juga diketahui. Jadi persamaannya tinggal punya satu yang belum diketahui.</p>\n\\[\\sin 40^\\circ = \\frac{\\text{tinggi}}{45}\\]\n\\[\\text{tinggi} = 45 \\times \\sin 40^\\circ\\]"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Pilih dari dua sisi"
+        },
+        {
+          "type": "text",
+          "html": "<p>Tandai dua sisi yang terlibat: yang diketahui dan yang dicari.</p>"
+        },
+        {
+          "type": "alur",
+          "title": "Memilih perbandingan",
+          "items": [
+            {
+              "html": "Tandai sudutnya, lalu beri nama sisinya"
+            },
+            {
+              "html": "Sisi mana yang tidak terlibat?",
+              "penting": true
+            }
+          ],
+          "cabang": [
+            "Samping tidak terlibat: pakai sinus",
+            "Depan tidak terlibat: pakai kosinus",
+            "Miring tidak terlibat: pakai tangen"
+          ]
         },
         {
           "type": "callout",
-          "variant": "rumus",
-          "title": "Mencari Sisi dari Satu Sisi dan Satu Sudut",
-          "html": "<p>depan = miring × sin θ, samping = miring × cos θ, depan = samping × tan θ. Untuk sudut: \\(\\theta = \\sin^{-1}\\!\\left(\\tfrac{\\text{depan}}{\\text{miring}}\\right)\\), dan seterusnya.</p>"
+          "variant": "tips",
+          "title": "Kalau yang dicari ada di penyebut",
+          "html": "<p>Tukar tempatnya dengan hasil baginya. Dari \\(\\sin\\theta = \\frac{t}{p}\\) didapat \\(p = \\frac{t}{\\sin\\theta}\\).</p>"
         },
         {
-          "type": "callout",
-          "variant": "info",
-          "title": "Mencari sudut",
-          "html": "<p>Jika dua sisi diketahui, hitung perbandingannya lalu cari sudut yang nilainya cocok (dengan tabel atau kalkulator, tombol sin⁻¹, cos⁻¹, tan⁻¹). Contoh: tan θ = 1 berarti θ = 45°.</p>"
+          "type": "text",
+          "html": "<p>Kalau yang dicari sudutnya, baca tabel sudut istimewa dari belakang. Untuk nilai lain, pakai tombol \\(\\sin^{-1}\\), \\(\\cos^{-1}\\), atau \\(\\tan^{-1}\\) di kalkulator.</p>"
         },
         {
-          "type": "example",
-          "title": "Contoh soal 1",
-          "question": "<p>Segitiga siku-siku memiliki sisi miring 20 cm dan salah satu sudutnya 30°. Tentukan sisi di depan sudut 30° dan sisi di sampingnya.</p>",
-          "steps": [
-            "Depan = miring × sin 30° = 20 × ½ = 10 cm.",
-            "Samping = miring × cos 30° = 20 × ½√3 = 10√3 ≈ 17,3 cm."
-          ],
-          "answer": "10 cm dan 10√3 cm"
+          "type": "alat",
+          "nama": "tangga",
+          "title": "Tangga 5 meter",
+          "caption": "<p>Sandaran yang dianjurkan membentuk sudut 75° dengan tanah.</p>",
+          "misi": [
+            {
+              "k": "aman",
+              "t": "Sandarkan tangganya dengan sudut 75°"
+            },
+            {
+              "k": "empat",
+              "t": "Capai tepat 4&nbsp;m"
+            }
+          ]
         },
         {
-          "type": "example",
-          "title": "Contoh soal 2",
-          "question": "<p>Papan luncur sepanjang 4 m membentuk sudut 30° dengan tanah. Berapa tinggi ujung atas papan dari tanah?</p>",
-          "steps": [
-            "Papan adalah sisi miring dan tinggi adalah sisi depan sudut 30°.",
-            "Tinggi \\(= 4 \\times \\sin 30^\\circ = 4 \\times \\tfrac12 = 2\\) m."
-          ],
-          "answer": "2 m"
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Dikali, dibagi, lalu mencari sudut",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Yang dicari di pembilang",
+              "question": "<p>Kawat penahan sepanjang 12&nbsp;m terpasang dari puncak tiang ke tanah dan membentuk sudut 45° dengan tanah. Berapa tinggi tiangnya?</p>",
+              "steps": [
+                "<p>Tinggi tiang sisi depan, kawat sisi miring. Pakai sinus.</p>",
+                "<p>\\(\\sin 45^\\circ = \\frac{t}{12}\\)</p>",
+                "<p>\\(t = 12 \\times \\frac12\\sqrt2 = 6\\sqrt2\\), atau kira-kira 8,5&nbsp;m.</p>"
+              ]
+            },
+            {
+              "judul": "Yang dicari di penyebut",
+              "question": "<p>Sebuah jalan setapak naik dengan sudut 10° sampai 4&nbsp;m lebih tinggi. Diketahui \\(\\sin 10^\\circ \\approx 0{,}1736\\) dan \\(\\tan 10^\\circ \\approx 0{,}1763\\). Bulatkan ke satu desimal.</p>",
+              "steps": [
+                "<p>Jarak mendatarnya memakai [[tangen|tan|tan 10°]]: \\(4 : 0{,}1763 \\approx\\) [[22,7]] m.</p>",
+                "<p>Panjang jalannya memakai [[sinus|sin|sin 10°]]: \\(4 : 0{,}1736 \\approx\\) [[23,0]] m.</p>",
+                "<p>Keduanya hampir sama, karena sudutnya kecil.</p>"
+              ]
+            },
+            {
+              "judul": "Mencari sudutnya",
+              "question": "<p>Segitiga siku-siku punya sisi samping 7&nbsp;cm dan sisi miring 14&nbsp;cm. Berapa derajat sudutnya?</p>",
+              "jawab": "60",
+              "satuan": "°",
+              "keliru": [
+                {
+                  "jawab": "30",
+                  "html": "Sisi samping dibagi sisi miring adalah kosinus, bukan sinus."
+                },
+                {
+                  "jawab": "0,5",
+                  "html": "Itu nilai kosinusnya. Sudut berapa yang kosinusnya \\(\\frac12\\)?"
+                }
+              ],
+              "bahas": "\\(\\cos\\theta = \\frac{7}{14} = \\frac12\\), jadi \\(\\theta = 60^\\circ\\)."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Dikali atau dibagi"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Selalu dikali",
+              "salah": "Panjang jalan \\(= 4 \\times \\sin 10^\\circ\\)",
+              "benar": "Panjang jalan \\(= 4 : \\sin 10^\\circ\\)",
+              "html": "<p>Periksa dengan akal sehat: sisi miring harus lebih panjang daripada tingginya.</p>"
+            },
+            {
+              "judul": "Kalkulator dalam mode radian",
+              "salah": "\\(\\sin 30\\) di kalkulator menghasilkan \\(-0{,}988\\), jadi rumusnya keliru",
+              "benar": "Kalkulatornya memakai radian. Ubah ke mode DEG",
+              "html": "<p>Uji dulu dengan \\(\\sin 30^\\circ\\). Hasilnya harus 0,5.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Sisi miring segitiga siku-siku 10 cm dan salah satu sudut lancipnya 45°. Panjang sisi di depan sudut itu adalah ....",
+          "question": "<p>Kayu penopang sepanjang 8&nbsp;m membentuk sudut 30° dengan tanah. Jarak mendatar antara kedua ujungnya adalah&nbsp;…</p>",
           "options": {
-            "A": "5 cm",
-            "B": "\\(5\\sqrt3\\) cm",
-            "C": "\\(10\\sqrt2\\) cm",
-            "D": "\\(5\\sqrt2\\) cm"
+            "A": "4&nbsp;m",
+            "B": "\\(4\\sqrt2\\) m",
+            "C": "\\(4\\sqrt3\\) m",
+            "D": "\\(16\\) m"
+          },
+          "answer": "C",
+          "hint": "Yang ditanyakan sisi samping, dan yang diketahui sisi miring.",
+          "explanation": "\\(8 \\times \\cos 30^\\circ = 8 \\times \\frac12\\sqrt3 = 4\\sqrt3\\). Jawaban 4&nbsp;m adalah tingginya."
+        },
+        {
+          "type": "check",
+          "question": "<p>Di segitiga siku-siku, sisi depan sudut \\(\\theta\\) 5&nbsp;cm dan sisi sampingnya \\(5\\sqrt3\\) cm. Besar \\(\\theta\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "30°",
+            "B": "45°",
+            "C": "60°",
+            "D": "90°"
+          },
+          "answer": "A",
+          "hint": "Hitung tangennya dan hilangkan akar di penyebut.",
+          "explanation": "\\(\\tan\\theta = \\frac{5}{5\\sqrt3} = \\frac13\\sqrt3\\), jadi \\(\\theta = 30^\\circ\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Eskalator naik 5&nbsp;m dengan sudut 30°. Panjang eskalatornya adalah&nbsp;…</p>",
+          "options": {
+            "A": "2,5&nbsp;m",
+            "B": "\\(5\\sqrt3\\) m",
+            "C": "7,5&nbsp;m",
+            "D": "10&nbsp;m"
           },
           "answer": "D",
-          "explanation": "depan = 10 × sin 45° = 10 × ½√2 = 5√2 cm."
+          "hint": "Tinggi adalah sisi depan. Yang dicari sisi miring.",
+          "explanation": "\\(5 : \\sin 30^\\circ = 5 : \\frac12 = 10\\) m. Angka 2,5 muncul kalau dikalikan, padahal eskalator tidak mungkin lebih pendek daripada tingginya."
         }
       ]
     },
     {
       "id": "sudut-elevasi-dan-depresi",
-      "title": "Konsep Sudut Elevasi dan Sudut Depresi dalam Kehidupan Nyata",
-      "kind": "artikel",
-      "duration": "4 menit",
+      "title": "Sudut Elevasi dan Depresi",
+      "kind": "simulasi",
+      "duration": "12 menit",
+      "ringkas": "Mendongak dan menunduk sama-sama diukur dari garis mendatar. Dari situ, jarak perahu bisa dihitung tanpa turun ke laut.",
+      "pola": "matematika",
+      "sampul": "gambar/tebing.webp",
+      "skrip": "trigonometri",
+      "soal": [
+        [
+          5,
+          10,
+          11
+        ]
+      ],
       "blocks": [
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Kursi Paling Depan di Bioskop",
-          "html": "<p>Duduk di baris paling depan bioskop membuat leher pegal karena kamu harus mendongak dengan sudut besar ke arah layar. Sudut antara garis pandang mendatar dan garis pandang ke atas itu disebut sudut elevasi. Makin jauh kursinya dari layar, makin kecil sudut elevasinya.</p>"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Seberapa jauh perahu itu?"
+        },
+        {
+          "type": "image",
+          "src": "gambar/tebing.webp",
+          "alt": "Penjaga di puncak tebing mengamati perahu layar di laut",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Penjaga ini berada 60&nbsp;m di atas laut. Ia memandang lurus ke depan dulu, lalu menunduk sampai melihat perahu.</p>"
+        },
+        {
+          "type": "tebak",
+          "id": "menunduk",
+          "question": "<p>Kalau perahunya menjauh, sudut menunduknya&nbsp;…</p>",
+          "options": [
+            "makin besar",
+            "makin kecil",
+            "tetap"
+          ],
+          "benar": 1,
+          "terbukti": "Makin jauh, arah pandangnya makin mendekati mendatar.",
+          "meleset": "Makin kecil. Benda yang sangat jauh terlihat hampir di garis mendatar."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Dari tebing dan dari perahu"
+        },
+        {
+          "type": "alat",
+          "nama": "tebing",
+          "title": "Geser perahunya",
+          "caption": "<p>Bandingkan sudut di puncak tebing dengan sudut di perahu.</p>",
+          "misi": [
+            {
+              "k": "curam",
+              "t": "Buat sudut depresinya lebih dari 70°"
+            },
+            {
+              "k": "sama",
+              "t": "Cari jarak yang sama dengan tinggi tebing"
+            },
+            {
+              "k": "tigapuluh",
+              "t": "Buat sudut depresinya 30°"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Dua garis mendatar yang sejajar"
+        },
+        {
+          "type": "text",
+          "html": "<p>Garis mendatar di puncak tebing sejajar dengan permukaan laut. Garis pandangnya memotong keduanya, jadi kedua sudutnya berseberangan dalam dan sama besar.</p>\n<p>Karena itu sudut depresi boleh dipindahkan ke bawah, ke dalam segitiganya.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Selalu dari garis mendatar"
         },
         {
           "type": "callout",
           "variant": "definisi",
-          "title": "Definisi Konseptual: Sudut Elevasi dan Sudut Depresi",
-          "html": "<ul><li><b>Sudut elevasi</b>: sudut antara garis mendatar dan garis pandang ke atas.</li><li><b>Sudut depresi</b>: sudut antara garis mendatar dan garis pandang ke bawah.</li></ul>"
+          "title": "Dua sudut pandang",
+          "html": "<ul><li><b>Sudut elevasi</b>: sudut dari garis mendatar <b>ke atas</b>, saat kamu mendongak.</li><li><b>Sudut depresi</b>: sudut dari garis mendatar <b>ke bawah</b>, saat kamu menunduk.</li></ul>"
         },
         {
           "type": "text",
-          "html": "<p>Kedua sudut ini selalu diukur dari garis <b>mendatar</b>, bukan dari garis tegak. Jika orang di atas menara melihat perahu dengan sudut depresi 30°, maka orang di perahu melihat puncak menara dengan sudut elevasi 30° juga. Keduanya sudut dalam berseberangan antara dua garis mendatar yang sejajar, sehingga sama besar.</p><p>Dalam soal, gambarlah garis mendatar dari mata pengamat, lalu cari segitiga siku-siku yang sisi tegaknya tinggi benda dan sisi mendatarnya jarak.</p>"
+          "html": "<p>Garis mendatarnya setinggi mata, bukan setinggi tanah. Kalau kamu berdiri, hasil hitungannya baru tinggi di atas mata, jadi tambahkan tinggi matamu.</p>"
         },
         {
-          "type": "example",
-          "title": "Contoh Soal: Menaksir Tinggi Gedung Menggunakan Sudut Elevasi Klinometer",
-          "question": "<p>Seorang pengamat dengan tinggi mata 160 cm berdiri pada jarak horizontal 30 meter dari dasar sebuah gedung bertingkat. Menggunakan klinometer, ia mengamati puncak gedung dengan sudut elevasi 45°. Berapakah tinggi gedung tersebut dari tanah?</p>",
-          "steps": [
-            "Identifikasi model trigonometri: Gedung vertikal dan jarak mendatar membentuk segitiga siku-siku. tan 45° = sisi depan (tinggi gedung di atas mata pengamat, y) / sisi samping (jarak horizontal x).",
-            "Gunakan nilai tan 45° = 1: y = x · tan 45° = 30 m × 1 = 30 meter.",
-            "Hitung tinggi total gedung: Tambahkan tinggi mata pengamat (1,6 meter): Tinggi Total = y + tinggi mata = 30 m + 1,6 m = 31,6 meter."
+          "type": "svg",
+          "svg": "<svg class=\"gambar\" viewBox=\"0 0 360 210\" role=\"img\" aria-label=\"Pengamat memandang puncak pohon. Garis mendatar ditarik setinggi mata, bukan setinggi tanah.\" font-family=\"var(--font)\"><path d=\"M76 145H270\" stroke=\"var(--surface)\" stroke-width=\"6\" fill=\"none\"/><path d=\"M76 145H270\" stroke=\"var(--w-s)\" stroke-width=\"3\" fill=\"none\" stroke-dasharray=\"6 6\"/><path d=\"M76 145L270 40\" stroke=\"var(--surface)\" stroke-width=\"6\" fill=\"none\"/><path d=\"M76 145L270 40\" stroke=\"var(--w-d)\" stroke-width=\"3\" fill=\"none\" /><path d=\"M270 145V40\" stroke=\"var(--surface)\" stroke-width=\"6\" fill=\"none\"/><path d=\"M270 145V40\" stroke=\"var(--w-j)\" stroke-width=\"3\" fill=\"none\" /><path d=\"M270 190V145\" stroke=\"var(--surface)\" stroke-width=\"6\" fill=\"none\"/><path d=\"M270 190V145\" stroke=\"var(--w-r)\" stroke-width=\"3\" fill=\"none\" /><path d=\"M76 145L122 145A46 46 0 0 0 116.5 123.1Z\" fill=\"var(--w-r)\" fill-opacity=\".24\" stroke=\"var(--w-r)\" stroke-width=\"2\"/><text x=\"134\" y=\"136\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--w-r)\" stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\">α</text><text x=\"278\" y=\"88\" font-size=\"13\" font-weight=\"700\" text-anchor=\"start\" fill=\"var(--w-j)\" stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\">di atas</text><text x=\"278\" y=\"104\" font-size=\"13\" font-weight=\"700\" text-anchor=\"start\" fill=\"var(--w-j)\" stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\">mata</text><text x=\"278\" y=\"166\" font-size=\"13\" font-weight=\"700\" text-anchor=\"start\" fill=\"var(--w-r)\" stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\">tinggi</text><text x=\"278\" y=\"182\" font-size=\"13\" font-weight=\"700\" text-anchor=\"start\" fill=\"var(--w-r)\" stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\">mata</text><text x=\"176\" y=\"163\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--w-s)\" stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\">jarak</text><text x=\"160\" y=\"86\" font-size=\"13\" font-weight=\"700\" text-anchor=\"end\" fill=\"var(--w-d)\" stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\">garis pandang</text></svg>",
+          "src": "gambar/tinggi-mata.webp",
+          "ukuran": [
+            1440,
+            840
           ],
-          "answer": "Tinggi total gedung tersebut adalah 31,6 meter."
+          "caption": "Tinggi pohon = tinggi di atas mata + tinggi mata."
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Gambar segitiganya dulu",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Jarak dari sudut depresi",
+              "question": "<p>Drone berada 90&nbsp;m di atas lapangan. Kameranya melihat sebuah bola dengan sudut depresi 60°. Berapa jarak mendatar bola dari titik di bawah drone?</p>",
+              "steps": [
+                "<p>Pindahkan sudutnya ke bola. Tinggi 90&nbsp;m menjadi sisi depan, jaraknya sisi samping.</p>",
+                "<p>\\(\\tan 60^\\circ = \\frac{90}{d}\\), jadi \\(d = \\frac{90}{\\sqrt3}\\).</p>",
+                "<p>Hilangkan akar di penyebut: \\(d = 30\\sqrt3\\), atau kira-kira 52&nbsp;m.</p>"
+              ]
+            },
+            {
+              "judul": "Dengan tinggi mata",
+              "question": "<p>Mata Rina 1,6&nbsp;m dari tanah. Dari jarak 15&nbsp;m, ia melihat ujung atap dengan sudut elevasi 30°. Berapa tinggi ujung atap itu?</p>",
+              "steps": [
+                "<p>Tinggi di atas mata \\(15 \\times \\tan 30^\\circ = 15 \\times \\frac13\\sqrt3 = 5\\sqrt3 \\approx\\) [[8,66|8,7]] m.</p>",
+                "<p>Tinggi matanya [[1,6]] m.</p>",
+                "<p>Tinggi ujung atap kira-kira [[10,26|10,3]] m.</p>"
+              ]
+            },
+            {
+              "judul": "Mencari jaraknya",
+              "question": "<p>Puncak menara 31,5&nbsp;m dari tanah. Mata seorang pengamat setinggi 1,5&nbsp;m, dan ia melihat puncaknya dengan sudut elevasi 45°. Berapa jarak pengamat ke menara?</p>",
+              "jawab": "30",
+              "satuan": "m",
+              "keliru": [
+                {
+                  "jawab": "31,5",
+                  "html": "Kurangi dulu dengan tinggi matanya."
+                },
+                {
+                  "jawab": "33",
+                  "html": "Tinggi matanya dikurangkan, bukan ditambahkan."
+                }
+              ],
+              "bahas": "Tinggi di atas mata \\(31{,}5 - 1{,}5 = 30\\) m. Karena \\(\\tan 45^\\circ = 1\\), jaraknya juga 30&nbsp;m."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Letak sudutnya"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Sudut depresi diukur dari garis tegak",
+              "salah": "Sudut depresi adalah sudut antara tebing dan garis pandang",
+              "benar": "Sudut depresi adalah sudut antara garis mendatar dan garis pandang",
+              "html": "<p>Kalau depresinya 30°, sudut di antara tebing dan garis pandang adalah 60°.</p>"
+            },
+            {
+              "judul": "Lupa tinggi mata",
+              "salah": "Tinggi ujung atap 8,66&nbsp;m",
+              "benar": "Tinggi ujung atap \\(8{,}66 + 1{,}6 = 10{,}26\\) m"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Dari jendela setinggi 12 m, seorang anak melihat mobil di jalan dengan sudut depresi 60°. Jarak mobil dari kaki gedung adalah ....",
+          "question": "<p>Dari jendela, Bayu melihat seekor kucing di halaman dengan sudut depresi 35°. Kucing itu melihat Bayu dengan sudut elevasi&nbsp;…</p>",
           "options": {
-            "A": "\\(12\\sqrt3\\) m",
-            "B": "\\(4\\sqrt3\\) m",
-            "C": "6 m",
-            "D": "24 m"
+            "A": "55°",
+            "B": "35°",
+            "C": "145°",
+            "D": "70°"
           },
           "answer": "B",
-          "explanation": "tan 60° = 12 : jarak, jadi jarak = 12 : √3 = 4√3 m ≈ 6,9 m."
+          "hint": "Kedua garis mendatarnya sejajar.",
+          "explanation": "Kedua sudut itu berseberangan dalam, jadi sama besar. Angka 55° adalah sudut terhadap garis tegak."
+        },
+        {
+          "type": "check",
+          "question": "<p>Dari atap setinggi 24&nbsp;m, sebuah mobil terlihat dengan sudut depresi 45°. Jarak mobil dari kaki gedung adalah&nbsp;…</p>",
+          "options": {
+            "A": "12&nbsp;m",
+            "B": "\\(24\\sqrt2\\) m",
+            "C": "24&nbsp;m",
+            "D": "\\(24\\sqrt3\\) m"
+          },
+          "answer": "C",
+          "hint": "Berapa nilai \\(\\tan 45^\\circ\\)?",
+          "explanation": "\\(\\tan 45^\\circ = \\frac{24}{d} = 1\\), jadi \\(d = 24\\) m. Jarak \\(24\\sqrt2\\) m adalah panjang garis pandangnya."
+        },
+        {
+          "type": "check",
+          "question": "<p>Mata Sari 1,5&nbsp;m dari tanah. Dari jarak 12&nbsp;m, puncak tiang terlihat dengan sudut elevasi 60°. Tinggi tiang itu adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(12\\sqrt3 + 1{,}5\\) m",
+            "B": "\\(12\\sqrt3\\) m",
+            "C": "\\(4\\sqrt3 + 1{,}5\\) m",
+            "D": "\\(13{,}5\\sqrt3\\) m"
+          },
+          "answer": "A",
+          "hint": "Hitung tinggi di atas mata dulu.",
+          "explanation": "Di atas mata \\(12 \\times \\tan 60^\\circ = 12\\sqrt3\\) m. Tinggi mata ditambahkan sesudah itu, bukan ikut dikalikan."
+        }
+      ]
+    },
+    {
+      "id": "dua-sudut-pandang",
+      "title": "Dua Sudut Pandang",
+      "kind": "simulasi",
+      "duration": "14 menit",
+      "ringkas": "Lebar sungai bisa diukur tanpa menyeberang. Cukup berjalan di tepinya dan mengukur satu sudut.",
+      "pola": "matematika",
+      "sampul": "gambar/sungai.webp",
+      "skrip": "trigonometri",
+      "soal": [
+        [
+          15,
+          16,
+          17,
+          18
+        ]
+      ],
+      "blocks": [
+        {
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Mengukur sungai tanpa menyeberang"
+        },
+        {
+          "type": "image",
+          "src": "gambar/sungai.webp",
+          "alt": "Seorang anak berjalan di tepi sungai menjauhi bendera merah. Di seberang bendera ada pohon besar",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Bendera merah ditancapkan tepat di seberang pohon. Dari bendera, kamu berjalan menyusuri tepi sungai sambil terus melihat pohon itu.</p>"
+        },
+        {
+          "type": "tebak",
+          "id": "berhenti",
+          "question": "<p>Kapan jarak jalanmu sama dengan lebar sungai?</p>",
+          "options": [
+            "Saat sudutnya 30°",
+            "Saat sudutnya 45°",
+            "Saat sudutnya 60°"
+          ],
+          "benar": 1,
+          "terbukti": "Tangen 45° adalah 1, jadi kedua sisinya sama panjang.",
+          "meleset": "Saat 45°. Segitiganya menjadi sama kaki, karena tangen 45° adalah 1."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Ukur dari beberapa tempat"
+        },
+        {
+          "type": "alat",
+          "nama": "sungai",
+          "title": "Berjalan dan membidik",
+          "caption": "<p>Berhenti di mana saja, lalu tekan tombol ukur.</p>",
+          "misi": [
+            {
+              "k": "empatlima",
+              "t": "Ukur tepat dari tempat yang sudutnya 45°"
+            },
+            {
+              "k": "tiga",
+              "t": "Ukur dari tiga tempat. Apakah hasilnya sama?"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Setiap tempat memberi sudut yang berbeda, tetapi lebar sungainya selalu sama.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Dua segitiga, satu sisi bersama"
+        },
+        {
+          "type": "text",
+          "html": "<p>Kadang satu segitiga tidak cukup. Dua sudut pandang membuat dua segitiga siku-siku, dan keduanya punya satu sisi yang sama. Hitung satu per satu, lalu jumlahkan atau kurangkan.</p>"
+        },
+        {
+          "type": "alat",
+          "nama": "dua-titik",
+          "title": "Mendekati tugu",
+          "caption": "<p>Di sini tinggi tugunya sama untuk kedua segitiga.</p>",
+          "misi": [
+            {
+              "k": "enampuluh",
+              "t": "Pasang P di 30° dan Q di 60°"
+            },
+            {
+              "k": "empatlima",
+              "t": "Pasang P di 30° dan Q di 45°"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Cari sisi yang bersama"
+        },
+        {
+          "type": "text",
+          "html": "<table><thead><tr><th>Yang berubah</th><th>Sisi bersama</th><th>Yang dikurangkan</th></tr></thead><tbody><tr><td>Dua benda bertumpuk, dilihat dari satu tempat</td><td>jaraknya</td><td>dua tinggi</td></tr><tr><td>Satu benda, dilihat dari dua tempat</td><td>tingginya</td><td>dua jarak</td></tr></tbody></table>\n<p>Cara ini berlaku kalau semuanya berada di satu bidang tegak dan tanahnya datar.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Hitung dua kali, lalu kurangkan",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Papan nama di atas gedung",
+              "question": "<p>Dari jarak 24&nbsp;m, atap gedung terlihat dengan sudut elevasi 30°. Puncak papan nama di atas atap itu terlihat dengan sudut elevasi 45°. Berapa tinggi papan namanya?</p>",
+              "steps": [
+                "<p>Tinggi atap \\(24 \\times \\tan 30^\\circ = 8\\sqrt3\\) m.</p>",
+                "<p>Tinggi sampai puncak papan \\(24 \\times \\tan 45^\\circ = 24\\) m.</p>",
+                "<p>Tinggi papan \\(24 - 8\\sqrt3\\), atau kira-kira 10,1&nbsp;m.</p>"
+              ]
+            },
+            {
+              "judul": "Perahu yang mendekat",
+              "question": "<p>Dari tebing setinggi 45&nbsp;m, sudut depresi sebuah perahu berubah dari 30° menjadi 60°. Berapa jauh perahu itu bergerak?</p>",
+              "steps": [
+                "<p>Jarak awal \\(\\frac{45}{\\tan 30^\\circ} = 45\\sqrt3\\) m.</p>",
+                "<p>Jarak akhir \\(\\frac{45}{\\tan 60^\\circ} = \\frac{45}{\\sqrt3} = a\\sqrt3\\) dengan \\(a =\\) [[15]].</p>",
+                "<p>Perahu bergerak \\(45\\sqrt3 - 15\\sqrt3 = b\\sqrt3\\) dengan \\(b =\\) [[30]].</p>",
+                "<p>Kira-kira [[52|51,96|51,9]] m.</p>"
+              ]
+            },
+            {
+              "judul": "Garis pandang di seberang sungai",
+              "question": "<p>Dari titik A tepat di seberang pohon B, kamu berjalan 15&nbsp;m di tepi sungai ke titik C. Sudut di C 45°. Berapa jarak C ke pohon, dibulatkan ke satu desimal?</p>",
+              "jawab": "21,2",
+              "satuan": "m",
+              "keliru": [
+                {
+                  "jawab": "15",
+                  "html": "Itu lebar sungainya. Yang ditanyakan garis miringnya."
+                },
+                {
+                  "jawab": "10,6",
+                  "html": "\\(15\\) adalah sisi samping, jadi dibagi \\(\\cos 45^\\circ\\), bukan dikalikan."
+                }
+              ],
+              "bahas": "\\(\\cos 45^\\circ = \\frac{15}{BC}\\), jadi \\(BC = \\frac{15}{\\cos 45^\\circ} = 15\\sqrt2 \\approx 21{,}2\\) m."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Sudut tidak bisa dikurangkan"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Mengurangkan sudutnya",
+              "salah": "Tinggi papan \\(= 24 \\times \\tan(45^\\circ - 30^\\circ)\\)",
+              "benar": "Tinggi papan \\(= 24 \\times \\tan 45^\\circ - 24 \\times \\tan 30^\\circ\\)",
+              "html": "<p>Yang dikurangkan adalah panjangnya, setelah masing-masing dihitung.</p>"
+            },
+            {
+              "judul": "Mengira sudut dua kali berarti jarak setengah",
+              "salah": "Sudutnya dari 30° menjadi 60°, jadi jaraknya tinggal setengah",
+              "benar": "Jaraknya tinggal sepertiga, dari \\(45\\sqrt3\\) m menjadi \\(15\\sqrt3\\) m"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Dari titik A tepat di seberang pohon B, Lia berjalan 18&nbsp;m di tepi sungai ke C. Garis pandang dari C ke B membentuk sudut 30° dengan tepi sungai. Lebar sungai itu adalah&nbsp;…</p>",
+          "options": {
+            "A": "9&nbsp;m",
+            "B": "\\(18\\sqrt3\\) m",
+            "C": "\\(12\\sqrt3\\) m",
+            "D": "\\(6\\sqrt3\\) m"
+          },
+          "answer": "D",
+          "hint": "Lebar sungai sisi depan, dan jarak jalan sisi samping.",
+          "explanation": "\\(18 \\times \\tan 30^\\circ = 18 \\times \\frac13\\sqrt3 = 6\\sqrt3\\). Jarak \\(12\\sqrt3\\) m adalah panjang garis pandangnya."
+        },
+        {
+          "type": "check",
+          "question": "<p>Puncak bukit terlihat dengan sudut elevasi 45° dari titik P dan 60° dari titik Q yang lebih dekat. Tinggi bukit itu 120&nbsp;m. Jarak PQ adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(40\\sqrt3\\) m",
+            "B": "120&nbsp;m",
+            "C": "\\(120 - 40\\sqrt3\\) m",
+            "D": "\\(120\\sqrt3 - 120\\) m"
+          },
+          "answer": "C",
+          "hint": "Hitung jarak P dan jarak Q ke bukit, lalu kurangkan.",
+          "explanation": "Dari P jaraknya 120&nbsp;m. Dari Q jaraknya \\(\\frac{120}{\\sqrt3} = 40\\sqrt3\\) m. Selisihnya \\(120 - 40\\sqrt3\\), kira-kira 50,7&nbsp;m."
+        },
+        {
+          "type": "check",
+          "question": "<p>Dari jarak 10&nbsp;m, dasar jendela terlihat dengan sudut elevasi 45° dan puncaknya 60°. Tinggi jendela itu sekitar&nbsp;…</p>",
+          "options": {
+            "A": "2,7&nbsp;m",
+            "B": "7,3&nbsp;m",
+            "C": "10&nbsp;m",
+            "D": "17,3&nbsp;m"
+          },
+          "answer": "B",
+          "hint": "\\(\\sqrt3 \\approx 1{,}73\\).",
+          "explanation": "\\(10\\sqrt3 - 10 \\approx 17{,}3 - 10 = 7{,}3\\) m. Angka 2,7 berasal dari \\(10 \\times \\tan 15^\\circ\\), yaitu saat sudutnya yang dikurangkan."
+        }
+      ]
+    },
+    {
+      "id": "aplikasi-klinometer-lapangan",
+      "title": "Membuat Klinometer",
+      "kind": "simulasi",
+      "duration": "11 menit",
+      "ringkas": "Busur, sedotan, benang, dan koin cukup untuk mengukur tinggi pohon di halaman sekolahmu.",
+      "pola": "matematika",
+      "sampul": "gambar/klinometer.webp",
+      "skrip": "trigonometri",
+      "blocks": [
+        {
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Alat dari sedotan dan koin"
+        },
+        {
+          "type": "image",
+          "src": "gambar/klinometer.webp",
+          "alt": "Klinometer buatan sendiri: sedotan di sisi atas kardus, busur setengah lingkaran, dan benang berpemberat koin",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Alat ini bernama <b>klinometer</b>. Kamu mengintip puncak benda lewat sedotan, dan benangnya menunjuk satu angka di busur.</p>"
+        },
+        {
+          "type": "tebak",
+          "id": "benang",
+          "question": "<p>Saat sedotannya mendatar, benang menunjuk angka berapa?</p>",
+          "options": [
+            "0°",
+            "45°",
+            "90°"
+          ],
+          "benar": 2,
+          "terbukti": "Benangnya tegak, jadi tegak lurus dengan sedotan yang mendatar.",
+          "meleset": "90°. Benangnya selalu tegak, jadi tegak lurus dengan sedotan yang mendatar."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Bidik puncaknya"
+        },
+        {
+          "type": "alat",
+          "nama": "klinometer",
+          "title": "Bidik lewat sedotan",
+          "caption": "<p>Gambar bawah menunjukkan klinometer di matamu. Perhatikan angka yang ditunjuk benang.</p>",
+          "misi": [
+            {
+              "k": "pohon",
+              "t": "Bidik puncak pohon"
+            },
+            {
+              "k": "tugu",
+              "t": "Bidik puncak tugu"
+            },
+            {
+              "k": "gedung",
+              "t": "Bidik atap gedung"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Benangnya yang diam"
+        },
+        {
+          "type": "text",
+          "html": "<p>Yang miring adalah busurnya. Kalau sedotan naik 40°, busurnya ikut berputar 40°, sedangkan benangnya tetap tegak. Jadi angkanya bergeser dari 90° menjadi 50°.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Dari angka di busur ke tinggi benda"
+        },
+        {
+          "type": "callout",
+          "variant": "rumus",
+          "title": "Mengukur tinggi dengan klinometer",
+          "html": "\\[\\alpha = 90^\\circ - \\text{angka di benang}\\]\n\\[\\text{tinggi} = \\text{jarak} \\times \\tan\\alpha + \\text{tinggi mata}\\]"
+        },
+        {
+          "type": "text",
+          "html": "<p>Tanahnya harus datar, dan jaraknya diukur sampai tepat di bawah puncak benda.</p>"
+        },
+        {
+          "type": "alur",
+          "title": "Mengukur di lapangan",
+          "items": [
+            {
+              "html": "Berdiri 10–20&nbsp;m dari benda, lalu ukur jaraknya dengan meteran"
+            },
+            {
+              "html": "Intip puncaknya lewat sedotan"
+            },
+            {
+              "html": "Teman membaca angka di benang",
+              "penting": true
+            },
+            {
+              "html": "Ulangi tiga kali, lalu ambil rata-ratanya"
+            },
+            {
+              "html": "Hitung tingginya, dan jangan lupa tinggi matamu"
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "tips",
+          "title": "Membuatnya sendiri",
+          "html": "<p>Tempelkan sedotan di sepanjang sisi lurus busur. Pasang benang di titik pusatnya, lalu ikat koin di ujung bawah. Pastikan benangnya bebas berayun.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Hasil pengukuran",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Tiang lampu",
+              "question": "<p>Dari jarak 8&nbsp;m, benang menunjuk 45°. Mata pengukurnya 1,5&nbsp;m dari tanah. Berapa tinggi tiang lampu itu?</p>",
+              "steps": [
+                "<p>\\(\\alpha = 90^\\circ - 45^\\circ = 45^\\circ\\)</p>",
+                "<p>Di atas mata \\(8 \\times \\tan 45^\\circ = 8\\) m.</p>",
+                "<p>Tingginya \\(8 + 1{,}5 = 9{,}5\\) m.</p>"
+              ]
+            },
+            {
+              "judul": "Pohon mangga",
+              "question": "<p>Dari jarak 10&nbsp;m, benang menunjuk 55°. Tinggi mata 1,4&nbsp;m, dan \\(\\tan 35^\\circ \\approx 0{,}70\\).</p>",
+              "steps": [
+                "<p>Sudut elevasinya \\(90^\\circ - 55^\\circ =\\) [[35]]°.</p>",
+                "<p>Di atas mata \\(10 \\times 0{,}70 =\\) [[7]] m.</p>",
+                "<p>Tinggi pohon kira-kira [[8,4]] m.</p>"
+              ]
+            },
+            {
+              "judul": "Tiga kali membaca",
+              "question": "<p>Benang terbaca 61°, 59°, dan 60° dari jarak 21&nbsp;m. Tinggi mata 1,5&nbsp;m, dan \\(\\tan 30^\\circ \\approx 0{,}577\\). Berapa tinggi bendanya, dibulatkan ke satu desimal?</p>",
+              "jawab": "13,6",
+              "satuan": "m",
+              "keliru": [
+                {
+                  "jawab": "12,1",
+                  "html": "Tambahkan tinggi matanya."
+                },
+                {
+                  "jawab": "37,9",
+                  "html": "Angka 60° adalah pembacaan benang. Sudut elevasinya 30°."
+                }
+              ],
+              "bahas": "Rata-ratanya 60°, jadi \\(\\alpha = 30^\\circ\\). Tingginya \\(21 \\times 0{,}577 + 1{,}5 \\approx 13{,}6\\) m."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Kesalahan di lapangan"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Memakai angka benang langsung",
+              "salah": "Benang di 55°, jadi sudut elevasinya 55°",
+              "benar": "Sudut elevasinya \\(90^\\circ - 55^\\circ = 35^\\circ\\)"
+            },
+            {
+              "judul": "Berdiri terlalu dekat",
+              "salah": "Makin dekat makin teliti",
+              "benar": "Berdirilah sejauh kira-kira tinggi bendanya",
+              "html": "<p>Di sudut yang curam, salah baca 1° membuat hasilnya meleset jauh. Dari jarak 10&nbsp;m, \\(\\tan 75^\\circ\\) dan \\(\\tan 76^\\circ\\) berselisih hampir 3&nbsp;m.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Benang klinometer menunjuk 72°. Sudut elevasinya adalah&nbsp;…</p>",
+          "options": {
+            "A": "18°",
+            "B": "72°",
+            "C": "108°",
+            "D": "28°"
+          },
+          "answer": "A",
+          "hint": "Saat mendatar, benangnya di 90°.",
+          "explanation": "\\(90^\\circ - 72^\\circ = 18^\\circ\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Dari jarak 20&nbsp;m, benang menunjuk 45°. Tinggi mata pengamat 1,6&nbsp;m. Tinggi benda itu adalah&nbsp;…</p>",
+          "options": {
+            "A": "18,4&nbsp;m",
+            "B": "20&nbsp;m",
+            "C": "21,6&nbsp;m",
+            "D": "45&nbsp;m"
+          },
+          "answer": "C",
+          "hint": "\\(\\tan 45^\\circ = 1\\).",
+          "explanation": "\\(20 \\times 1 + 1{,}6 = 21{,}6\\) m. Jawaban 20&nbsp;m belum memperhitungkan tinggi mata."
+        },
+        {
+          "type": "check",
+          "question": "<p>Kamu mundur menjauhi pohon sambil terus membidik puncaknya. Angka di benang&nbsp;…</p>",
+          "options": {
+            "A": "makin kecil",
+            "B": "makin besar, mendekati 90°",
+            "C": "tetap",
+            "D": "makin besar, sampai lewat 90°"
+          },
+          "answer": "B",
+          "hint": "Apa yang terjadi pada sudut elevasinya?",
+          "explanation": "Sudut elevasinya mengecil mendekati 0°, jadi angka di benang membesar mendekati 90°. Angkanya lewat 90° hanya kalau kamu menunduk."
         }
       ]
     },
     {
       "id": "lingkaran-satuan-dan-kuadran",
-      "title": "Lingkaran Satuan (Unit Circle) dan Aturan Tanda Empat Kuadran",
-      "kind": "artikel",
-      "duration": "4 menit",
+      "title": "Lingkaran Satuan",
+      "kind": "simulasi",
+      "duration": "11 menit",
+      "ringkas": "Di kincir ria, sudutnya boleh lebih dari 90°. Sinus menjadi ketinggian kabin, dan kosinus letak mendatarnya.",
+      "pola": "matematika",
+      "sampul": "gambar/kincir.webp",
+      "skrip": "trigonometri",
+      "lama": [
+        "sudut-berelasi-antar-kuadran"
+      ],
       "blocks": [
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Kursi di Bianglala",
-          "html": "<p>Kursi bianglala berputar mengelilingi pusat roda. Tinggi kursi di atas pusat roda naik lalu turun, dan bisa bernilai negatif saat kursi berada di bawah pusat. Untuk menggambarkan posisi kursi pada sudut putar berapa pun, termasuk lebih dari 90°, segitiga siku-siku saja tidak cukup. Kita butuh lingkaran satuan.</p>"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Kabin yang sama tinggi"
+        },
+        {
+          "type": "image",
+          "src": "gambar/kincir.webp",
+          "alt": "Kincir ria dengan dua belas kabin berwarna di taman hiburan",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
         },
         {
           "type": "text",
-          "html": "<p><b>Lingkaran satuan</b> adalah lingkaran berjari-jari 1 yang berpusat di titik asal. Titik pada lingkaran yang dicapai dengan memutar sudut \\(\\theta\\) dari sumbu-x positif memiliki koordinat \\((\\cos\\theta, \\sin\\theta)\\). Untuk sudut lancip, ini sama dengan definisi segitiga, karena sisi miringnya 1. Bedanya, definisi ini juga berlaku untuk sudut tumpul dan sudut lebih dari 180°.</p><p>Tanda koordinat menentukan tanda rasio. Di kuadran I semua rasio positif; di kuadran II hanya sinus yang positif; di kuadran III hanya tangen; di kuadran IV hanya kosinus. Pengingatnya \"Semua Sindikat Tangan Kosong\".</p>"
+          "html": "<p>Segitiga siku-siku hanya punya sudut sampai 90°. Kincir ini berputar sampai 360°, dan ketinggian kabinnya naik turun.</p>"
+        },
+        {
+          "type": "tebak",
+          "id": "setinggi",
+          "question": "<p>Dalam satu putaran, berapa kali sebuah kabin berada di ketinggian yang sama, selain di titik tertinggi dan terendah?</p>",
+          "options": [
+            "Sekali",
+            "Dua kali",
+            "Empat kali"
+          ],
+          "benar": 1,
+          "terbukti": "Sekali saat naik, sekali saat turun.",
+          "meleset": "Dua kali, yaitu sekali saat naik dan sekali saat turun."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Putar kincirnya"
+        },
+        {
+          "type": "text",
+          "html": "<p>Jari-jari kincir ini 1 satuan, dan pusatnya di titik asal. Ketinggian diukur dari pusatnya.</p>"
+        },
+        {
+          "type": "alat",
+          "nama": "kincir",
+          "title": "Kincir berjari-jari 1",
+          "caption": "<p>Kabin jingga mulai dari sebelah kanan, lalu naik.</p>",
+          "misi": [
+            {
+              "k": "puncak",
+              "t": "Bawa kabin ke titik tertinggi"
+            },
+            {
+              "k": "kembar",
+              "t": "Berhenti di dua sudut yang sinusnya 0,5"
+            },
+            {
+              "k": "negatif",
+              "t": "Cari tempat yang sinus dan kosinusnya negatif"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Sisi miringnya 1"
+        },
+        {
+          "type": "text",
+          "html": "<p>Garis dari pusat ke kabin panjangnya 1. Di kuadran I, garis itu sisi miring segitiga, jadi sinusnya \\(\\frac{y}{1} = y\\) dan kosinusnya \\(\\frac{x}{1} = x\\). Di kuadran lain artinya dibuat sama: baca saja koordinatnya, termasuk tandanya.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Baca koordinatnya"
         },
         {
           "type": "callout",
-          "variant": "rumus",
-          "title": "Rasio Trigonometri pada Bidang Koordinat",
-          "html": "<div class=\"fc-display\">\n\\[ \\sin\\theta = \\frac{y}{r}, \\quad \\cos\\theta = \\frac{x}{r}, \\quad \\tan\\theta = \\frac{y}{x}, \\qquad \\sin^2\\theta + \\cos^2\\theta = 1 \\]\n</div>\n<table class=\"var-table\">\n  <thead><tr><th>Simbol</th><th>Besaran / Keterangan</th><th>Satuan / Domain</th></tr></thead>\n  <tbody>\n    <tr><td class=\"sym\">\\(\\theta\\)</td><td>Besar sudut acuan putaran dalam derajat atau radian</td><td class=\"unit\">0 <= theta <= 2 pi</td></tr>\n    <tr><td class=\"sym\"><i>x</i></td><td>Panjang proyeksi sisi samping pada sumbu horizontal</td><td class=\"unit\">satuan panjang</td></tr>\n    <tr><td class=\"sym\"><i>y</i></td><td>Panjang proyeksi sisi depan pada sumbu vertikal</td><td class=\"unit\">satuan panjang</td></tr>\n    <tr><td class=\"sym\"><i>r</i></td><td>Panjang sisi miring hipotenusa (r = sqrt(x^2 + y^2))</td><td class=\"unit\">satuan panjang > 0</td></tr>\n  </tbody>\n</table>\n<p style=\"margin-top:10px;\"><small><b>Catatan Kunci:</b> Identitas Pythagoras trigonometri \\(\\sin^2\\theta + \\cos^2\\theta = 1\\) berlaku universal untuk setiap sudut real di semua kuadran.</small></p>"
+          "variant": "definisi",
+          "title": "Sinus dan kosinus untuk semua sudut",
+          "html": "<p>Titik di lingkaran satuan yang diputar sejauh \\(\\theta\\) dari sumbu \\(x\\) positif, berlawanan arah jarum jam, adalah \\((\\cos\\theta, \\sin\\theta)\\).</p>\n\\[\\tan\\theta = \\frac{\\sin\\theta}{\\cos\\theta}, \\quad \\cos\\theta \\neq 0\\]"
         },
         {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Tentukan tanda \\(\\sin 150^\\circ\\), \\(\\cos 150^\\circ\\), dan \\(\\tan 150^\\circ\\).</p>",
-          "steps": [
-            "150° berada di antara 90° dan 180°, jadi di kuadran II.",
-            "Di kuadran II, koordinat x negatif dan y positif.",
-            "Jadi \\(\\sin 150^\\circ\\) positif, \\(\\cos 150^\\circ\\) negatif, dan \\(\\tan 150^\\circ\\) negatif."
-          ],
-          "answer": "sin positif, cos negatif, tan negatif"
+          "type": "svg",
+          "svg": "<svg class=\"gambar\" viewBox=\"0 0 360 284\" role=\"img\" aria-label=\"Lingkaran satuan dengan empat kuadran. Kuadran I semua positif, II hanya sinus, III hanya tangen, IV hanya kosinus.\" font-family=\"var(--font)\"><path d=\"M180 140L278.0 140.0A98 98 0 0 0 180.0 42.0Z\" fill=\"var(--w-d)\" fill-opacity=\".13\"/><path d=\"M180 140L180.0 42.0A98 98 0 0 0 82.0 140.0Z\" fill=\"var(--w-j)\" fill-opacity=\".13\"/><path d=\"M180 140L82.0 140.0A98 98 0 0 0 180.0 238.0Z\" fill=\"var(--w-r)\" fill-opacity=\".13\"/><path d=\"M180 140L180.0 238.0A98 98 0 0 0 278.0 140.0Z\" fill=\"var(--w-s)\" fill-opacity=\".13\"/><circle cx=\"180\" cy=\"140\" r=\"98\" fill=\"none\" stroke=\"var(--w-d)\" stroke-width=\"2.6\"/><path d=\"M62 140H298M180 262V22\" stroke=\"var(--ink)\" stroke-width=\"1.6\"/><text x=\"306.0\" y=\"145.0\" font-size=\"14\" font-weight=\"700\" text-anchor=\"start\" fill=\"var(--muted)\" stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\">x</text><text x=\"190.0\" y=\"28.0\" font-size=\"14\" font-weight=\"700\" text-anchor=\"start\" fill=\"var(--muted)\" stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\">y</text><path d=\"M264.9 91.0H95.1V189.0H264.9Z\" fill=\"none\" stroke=\"var(--muted)\" stroke-width=\"1.6\" stroke-dasharray=\"4 5\"/><path d=\"M180 140L264.9 91.0\" stroke=\"var(--muted)\" stroke-width=\"1.6\"/><circle cx=\"264.9\" cy=\"91.0\" r=\"6\" fill=\"var(--w-j)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><text x=\"276.9\" y=\"96.0\" font-size=\"14\" font-weight=\"700\" text-anchor=\"start\" fill=\"var(--w-j)\" stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\">30°</text><path d=\"M180 140L95.1 91.0\" stroke=\"var(--muted)\" stroke-width=\"1.6\"/><circle cx=\"95.1\" cy=\"91.0\" r=\"6\" fill=\"var(--w-j)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><text x=\"83.1\" y=\"96.0\" font-size=\"14\" font-weight=\"700\" text-anchor=\"end\" fill=\"var(--w-j)\" stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\">150°</text><path d=\"M180 140L95.1 189.0\" stroke=\"var(--muted)\" stroke-width=\"1.6\"/><circle cx=\"95.1\" cy=\"189.0\" r=\"6\" fill=\"var(--w-j)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><text x=\"83.1\" y=\"194.0\" font-size=\"14\" font-weight=\"700\" text-anchor=\"end\" fill=\"var(--w-j)\" stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\">210°</text><path d=\"M180 140L264.9 189.0\" stroke=\"var(--muted)\" stroke-width=\"1.6\"/><circle cx=\"264.9\" cy=\"189.0\" r=\"6\" fill=\"var(--w-j)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><text x=\"276.9\" y=\"194.0\" font-size=\"14\" font-weight=\"700\" text-anchor=\"start\" fill=\"var(--w-j)\" stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\">330°</text><text x=\"262.0\" y=\"40.0\" font-size=\"13\" font-weight=\"700\" text-anchor=\"start\" fill=\"var(--ink)\" stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\">Kuadran I</text><text x=\"262.0\" y=\"57.0\" font-size=\"13\" font-weight=\"700\" text-anchor=\"start\" fill=\"var(--muted)\" stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\">semua positif</text><text x=\"98.0\" y=\"40.0\" font-size=\"13\" font-weight=\"700\" text-anchor=\"end\" fill=\"var(--ink)\" stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\">Kuadran II</text><text x=\"98.0\" y=\"57.0\" font-size=\"13\" font-weight=\"700\" text-anchor=\"end\" fill=\"var(--muted)\" stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\">hanya sin</text><text x=\"98.0\" y=\"244.0\" font-size=\"13\" font-weight=\"700\" text-anchor=\"end\" fill=\"var(--ink)\" stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\">Kuadran III</text><text x=\"98.0\" y=\"261.0\" font-size=\"13\" font-weight=\"700\" text-anchor=\"end\" fill=\"var(--muted)\" stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\">hanya tan</text><text x=\"262.0\" y=\"244.0\" font-size=\"13\" font-weight=\"700\" text-anchor=\"start\" fill=\"var(--ink)\" stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\">Kuadran IV</text><text x=\"262.0\" y=\"261.0\" font-size=\"13\" font-weight=\"700\" text-anchor=\"start\" fill=\"var(--muted)\" stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\">hanya cos</text></svg>",
+          "caption": "Yang bernilai positif di setiap kuadran. Tiga titik lain adalah cerminan titik di kuadran I."
+        },
+        {
+          "type": "text",
+          "html": "<p>Sudut di kuadran lain bisa dikembalikan ke sudut lancip \\(a\\):</p>\n<table><thead><tr><th>Sudutnya</th><th class=\"tengah\">sin</th><th class=\"tengah\">cos</th><th class=\"tengah\">tan</th></tr></thead><tbody><tr><td>\\(180^\\circ - a\\)</td><td class=\"tengah\">\\(\\sin a\\)</td><td class=\"tengah\">\\(-\\cos a\\)</td><td class=\"tengah\">\\(-\\tan a\\)</td></tr><tr><td>\\(180^\\circ + a\\)</td><td class=\"tengah\">\\(-\\sin a\\)</td><td class=\"tengah\">\\(-\\cos a\\)</td><td class=\"tengah\">\\(\\tan a\\)</td></tr><tr><td>\\(360^\\circ - a\\) atau \\(-a\\)</td><td class=\"tengah\">\\(-\\sin a\\)</td><td class=\"tengah\">\\(\\cos a\\)</td><td class=\"tengah\">\\(-\\tan a\\)</td></tr></tbody></table>\n<p>Sudut negatif berarti berputar searah jarum jam.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Kuadran, sudut lancip, tanda",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Kuadran II",
+              "question": "<p>Tentukan \\(\\cos 120^\\circ\\).</p>",
+              "steps": [
+                "<p>120° ada di kuadran II, dan di sana kosinus negatif.</p>",
+                "<p>\\(120^\\circ = 180^\\circ - 60^\\circ\\), jadi sudut lancipnya 60°.</p>",
+                "<p>\\(\\cos 120^\\circ = -\\cos 60^\\circ = -\\frac12\\)</p>"
+              ]
+            },
+            {
+              "judul": "Kuadran III",
+              "question": "<p>Tentukan \\(\\sin 210^\\circ\\).</p>",
+              "steps": [
+                "<p>210° ada di kuadran [[III|3|tiga]].</p>",
+                "<p>\\(210^\\circ = 180^\\circ +\\) [[30]]°.</p>",
+                "<p>Tanda sinusnya [[negatif|minus]], jadi \\(\\sin 210^\\circ = -\\frac12\\).</p>"
+              ]
+            },
+            {
+              "judul": "Kuadran IV",
+              "question": "<p>Berapa nilai \\(\\tan 315^\\circ\\)?</p>",
+              "jawab": "-1",
+              "keliru": [
+                {
+                  "jawab": "1",
+                  "html": "Di kuadran IV, sinus negatif dan kosinus positif. Apa tanda hasil baginya?"
+                },
+                {
+                  "jawab": "0",
+                  "html": "Sudut lancipnya \\(360^\\circ - 315^\\circ = 45^\\circ\\)."
+                }
+              ],
+              "bahas": "\\(315^\\circ = 360^\\circ - 45^\\circ\\), jadi \\(\\tan 315^\\circ = -\\tan 45^\\circ = -1\\)."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Tandanya tertinggal"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Lupa memeriksa kuadran",
+              "salah": "\\(\\cos 150^\\circ = \\frac12\\sqrt3\\)",
+              "benar": "\\(\\cos 150^\\circ = -\\frac12\\sqrt3\\)"
+            },
+            {
+              "judul": "Sudut lancip diukur ke sumbu y",
+              "salah": "120° lewat 30° dari sumbu \\(y\\), jadi \\(\\cos 120^\\circ = -\\cos 30^\\circ\\)",
+              "benar": "\\(120^\\circ = 180^\\circ - 60^\\circ\\), jadi \\(\\cos 120^\\circ = -\\cos 60^\\circ\\)",
+              "html": "<p>Kalau diukur dari sumbu \\(y\\), sinus dan kosinusnya bertukar. Lebih aman selalu mengukur ke sumbu \\(x\\).</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Sudut \\(\\theta\\) yang sinusnya negatif tetapi kosinusnya positif berada di kuadran ....",
+          "question": "<p>Nilai \\(\\sin 135^\\circ\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(-\\frac12\\sqrt2\\)",
+            "B": "\\(\\frac12\\)",
+            "C": "\\(-1\\)",
+            "D": "\\(\\frac12\\sqrt2\\)"
+          },
+          "answer": "D",
+          "hint": "Di kuadran II kabinnya masih di atas pusat.",
+          "explanation": "\\(135^\\circ = 180^\\circ - 45^\\circ\\), dan sinus di kuadran II positif. Jadi nilainya sama dengan \\(\\sin 45^\\circ\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Sudut \\(\\theta\\) dengan \\(\\sin\\theta\\) negatif dan \\(\\cos\\theta\\) positif berada di kuadran&nbsp;…</p>",
           "options": {
             "A": "I",
             "B": "II",
@@ -371,196 +2097,368 @@
             "D": "IV"
           },
           "answer": "D",
-          "explanation": "Di kuadran IV, x positif (cos positif) dan y negatif (sin negatif)."
-        }
-      ]
-    },
-    {
-      "id": "sudut-berelasi-antar-kuadran",
-      "title": "Sudut-Sudut Berelasi di Berbagai Kuadran dan Sudut Negatif",
-      "kind": "artikel",
-      "duration": "3 menit",
-      "blocks": [
-        {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Dua Kursi Setinggi Sama",
-          "html": "<p>Di bianglala, kursi yang berada di sudut 30° di kanan pusat dan kursi di sudut 150° di kiri pusat berada pada ketinggian yang sama. Simetri seperti ini membuat kita bisa menghitung nilai trigonometri sudut besar dengan sudut lancip yang sudah kita hafal.</p>"
-        },
-        {
-          "type": "text",
-          "html": "<p>Titik untuk \\(180^\\circ - \\theta\\) adalah pencerminan titik \\(\\theta\\) terhadap sumbu-y: tingginya sama, arah mendatarnya berlawanan. Karena itu \\(\\sin(180^\\circ - \\theta) = \\sin\\theta\\) dan \\(\\cos(180^\\circ - \\theta) = -\\cos\\theta\\). Dengan cara yang sama, \\(180^\\circ + \\theta\\) adalah titik yang berseberangan melalui pusat, \\(360^\\circ - \\theta\\) dan \\(-\\theta\\) adalah pencerminan terhadap sumbu-x.</p><p>Hubungan komplemen \\(90^\\circ - \\theta\\) menukar sinus dan kosinus: \\(\\sin(90^\\circ - \\theta) = \\cos\\theta\\). Itu sebabnya sin 30° sama dengan cos 60°.</p>"
-        },
-        {
-          "type": "callout",
-          "variant": "rumus",
-          "title": "Rumus Sudut Berelasi",
-          "html": "<p>\\(\\sin(180^\\circ - \\theta) = \\sin\\theta\\), \\(\\cos(180^\\circ - \\theta) = -\\cos\\theta\\); \\(\\sin(180^\\circ + \\theta) = -\\sin\\theta\\), \\(\\cos(180^\\circ + \\theta) = -\\cos\\theta\\); \\(\\sin(360^\\circ - \\theta) = \\sin(-\\theta) = -\\sin\\theta\\), \\(\\cos(-\\theta) = \\cos\\theta\\); \\(\\sin(90^\\circ - \\theta) = \\cos\\theta\\).</p>"
-        },
-        {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Hitung \\(\\sin 150^\\circ\\), \\(\\cos 210^\\circ\\), dan \\(\\tan 315^\\circ\\).</p>",
-          "steps": [
-            "\\(\\sin 150^\\circ = \\sin(180^\\circ - 30^\\circ) = \\sin 30^\\circ = \\tfrac12\\).",
-            "\\(\\cos 210^\\circ = \\cos(180^\\circ + 30^\\circ) = -\\cos 30^\\circ = -\\tfrac12\\sqrt3\\).",
-            "\\(\\tan 315^\\circ = \\tan(360^\\circ - 45^\\circ) = -\\tan 45^\\circ = -1\\)."
-          ],
-          "answer": "½, −½√3, −1"
+          "hint": "Di sebelah kanan pusat, tetapi di bawah.",
+          "explanation": "Kosinus positif berarti di kanan, sinus negatif berarti di bawah. Itu kuadran IV."
         },
         {
           "type": "check",
-          "question": "Nilai \\(\\cos 120^\\circ\\) adalah ....",
+          "question": "<p>Nilai \\(\\cos(-60^\\circ)\\) adalah&nbsp;…</p>",
           "options": {
-            "A": "\\(\\tfrac12\\)",
-            "B": "\\(-\\tfrac12\\)",
-            "C": "\\(\\tfrac12\\sqrt3\\)",
-            "D": "\\(-\\tfrac12\\sqrt3\\)"
+            "A": "\\(-\\frac12\\)",
+            "B": "\\(-\\frac12\\sqrt3\\)",
+            "C": "\\(\\frac12\\)",
+            "D": "\\(\\frac12\\sqrt3\\)"
           },
-          "answer": "B",
-          "explanation": "cos 120° = cos(180° − 60°) = −cos 60° = −½."
+          "answer": "C",
+          "hint": "Putar 60° searah jarum jam. Letak mendatarnya di kanan atau di kiri?",
+          "explanation": "Titiknya di kuadran IV, jadi kosinusnya positif dan sama dengan \\(\\cos 60^\\circ\\)."
         }
       ]
     },
     {
       "id": "identitas-trigonometri-dasar",
-      "title": "Identitas Trigonometri Dasar: Pembuktian sin^2 θ + cos^2 θ = 1",
-      "kind": "artikel",
-      "duration": "3 menit",
+      "title": "Identitas Trigonometri",
+      "kind": "simulasi",
+      "duration": "10 menit",
+      "ringkas": "Sinus dan kosinus saling mengatur. Kalau yang satu naik, yang lain turun, dan jumlah kuadratnya selalu 1.",
+      "pola": "matematika",
+      "sampul": "gambar/pythagoras.webp",
+      "skrip": "trigonometri",
+      "soal": [
+        [
+          13
+        ]
+      ],
       "blocks": [
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Cara Cepat Memeriksa Hitungan",
-          "html": "<p>Saat menghitung dengan kalkulator, mudah salah ketik. Ada cara cepat untuk memeriksa: untuk sudut berapa pun, \\(\\sin^2\\theta + \\cos^2\\theta\\) harus sama dengan 1. Jika hasilmu 1,3, pasti ada nilai yang salah. Rumus yang selalu benar untuk setiap sudut seperti ini disebut identitas.</p>"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Manik dari dua kotak kecil"
+        },
+        {
+          "type": "image",
+          "src": "gambar/pythagoras.webp",
+          "alt": "Segitiga siku-siku dengan kotak persegi berisi manik-manik di ketiga sisinya",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
         },
         {
           "type": "text",
-          "html": "<p>Titik \\((\\cos\\theta, \\sin\\theta)\\) terletak pada lingkaran berjari-jari 1, jadi menurut teorema Pythagoras \\(\\cos^2\\theta + \\sin^2\\theta = 1\\). Identitas ini berlaku untuk semua sudut, bukan hanya sudut lancip.</p><p>Bagi kedua ruasnya dengan \\(\\cos^2\\theta\\) untuk mendapat \\(\\tan^2\\theta + 1 = \\sec^2\\theta\\), atau dengan \\(\\sin^2\\theta\\) untuk mendapat \\(1 + \\cot^2\\theta = \\csc^2\\theta\\). Bersama \\(\\tan\\theta = \\dfrac{\\sin\\theta}{\\cos\\theta}\\), identitas ini dipakai untuk menyederhanakan bentuk trigonometri.</p>"
+          "html": "<p>Setiap sisi segitiga ini punya kotak persegi berisi manik.</p>"
+        },
+        {
+          "type": "tebak",
+          "id": "manik",
+          "question": "<p>Kalau isi kedua kotak kecil dipindahkan ke kotak besar yang kosong, maniknya&nbsp;…</p>",
+          "options": [
+            "kurang",
+            "tepat memenuhi",
+            "bersisa"
+          ],
+          "benar": 1,
+          "terbukti": "\\(36 + 64 = 100\\) manik. Itulah teorema Pythagoras.",
+          "meleset": "Tepat memenuhi: \\(36 + 64 = 100\\) manik. Itulah teorema Pythagoras."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Bagaimana kalau sisi miringnya 1?"
+        },
+        {
+          "type": "alat",
+          "nama": "identitas",
+          "title": "Dua bagian dari satu batang",
+          "caption": "<p>Bagian jingga adalah \\(\\sin^2\\theta\\), dan bagian hijau \\(\\cos^2\\theta\\).</p>",
+          "misi": [
+            {
+              "k": "seperempat",
+              "t": "Buat \\(\\sin^2\\theta\\) tepat 0,25"
+            },
+            {
+              "k": "sembilan",
+              "t": "Buat \\(\\sin^2\\theta\\) lebih dari 0,9"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Batasnya bergeser, tetapi panjang seluruh batangnya tetap 1.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Bagi dengan kuadrat sisi miring"
+        },
+        {
+          "type": "text",
+          "html": "\\[\\text{depan}^2 + \\text{samping}^2 = \\text{miring}^2\\]\n<p>Bagi semua suku dengan \\(\\text{miring}^2\\). Suku pertama menjadi kuadrat sinus, suku kedua menjadi kuadrat kosinus, dan ruas kanannya 1.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Berlaku untuk semua sudut"
         },
         {
           "type": "callout",
           "variant": "rumus",
-          "title": "Identitas Trigonometri Dasar",
-          "html": "<p>\\[\\sin^2\\theta + \\cos^2\\theta = 1, \\qquad 1 + \\tan^2\\theta = \\sec^2\\theta, \\qquad 1 + \\cot^2\\theta = \\csc^2\\theta\\]</p>"
-        },
-        {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Sederhanakan \\(\\dfrac{1 - \\cos^2\\theta}{\\sin\\theta}\\).</p>",
-          "steps": [
-            "Dari \\(\\sin^2\\theta + \\cos^2\\theta = 1\\), diperoleh \\(1 - \\cos^2\\theta = \\sin^2\\theta\\).",
-            "\\(\\dfrac{\\sin^2\\theta}{\\sin\\theta} = \\sin\\theta\\)."
-          ],
-          "answer": "sin θ"
-        },
-        {
-          "type": "check",
-          "question": "Bentuk \\(\\cos\\theta \\cdot \\tan\\theta\\) sama dengan ....",
-          "options": {
-            "A": "\\(\\sin\\theta\\)",
-            "B": "\\(\\cos^2\\theta\\)",
-            "C": "1",
-            "D": "\\(\\sec\\theta\\)"
-          },
-          "answer": "A",
-          "explanation": "tan θ = sin θ / cos θ, jadi cos θ · sin θ / cos θ = sin θ."
-        }
-      ]
-    },
-    {
-      "id": "aplikasi-klinometer-lapangan",
-      "title": "Aplikasi Praktis: Menaksir Ketinggian Objek Menggunakan Klinometer",
-      "kind": "simulasi",
-      "duration": "6 menit",
-      "blocks": [
-        {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Mengukur Tiang Bendera tanpa Memanjat",
-          "html": "<p>Klinometer sederhana bisa dibuat dari busur derajat, sedotan, dan benang berpemberat. Bidik puncak tiang lewat sedotan, lalu baca sudut yang ditunjuk benang. Dengan jarak ke tiang dan tinggi matamu, tinggi tiang bisa dihitung di lapangan sekolah.</p>"
-        },
-        {
-          "type": "image",
-          "src": "gambar/elevasi-depresi.svg",
-          "alt": "Pengamat melihat puncak menara dengan sudut elevasi dan dari puncak menara melihat pengamat dengan sudut depresi",
-          "width": 640,
-          "caption": "Sudut elevasi dan sudut depresi."
+          "title": "Dua identitas dasar",
+          "html": "\\[\\sin^2\\theta + \\cos^2\\theta = 1\\]\n\\[\\tan\\theta = \\frac{\\sin\\theta}{\\cos\\theta}, \\quad \\cos\\theta \\neq 0\\]"
         },
         {
           "type": "text",
-          "html": "<p>Benang berpemberat selalu menggantung tegak. Jika busur dipasang dengan angka 90° di bawah saat sedotan mendatar, sudut elevasi adalah selisih antara 90° dan angka yang ditunjuk benang. Setelah sudut elevasi \\(\\alpha\\) dan jarak mendatar \\(d\\) diketahui, bagian tiang di atas mata setinggi \\(d \\tan\\alpha\\). Jangan lupa menambahkan tinggi mata pengamat.</p>"
+          "html": "<p><b>Identitas</b> adalah persamaan yang benar untuk semua nilai \\(\\theta\\) yang diizinkan. Tulisan \\(\\sin^2\\theta\\) berarti \\((\\sin\\theta)^2\\): hitung sinusnya dulu, lalu kuadratkan.</p>\n<p>Dari identitas pertama didapat dua bentuk lain yang sering dipakai:</p>\n\\[\\sin^2\\theta = 1 - \\cos^2\\theta\\]\n\\[\\cos^2\\theta = 1 - \\sin^2\\theta\\]"
         },
         {
-          "type": "sim",
-          "src": "sim/elevasi.html",
-          "title": "Mengukur tinggi pohon",
-          "height": 460,
-          "caption": "Ubah jarakmu ke pohon. Apa yang terjadi pada sudut elevasi? Centang latihan dan hitung sendiri tinggi pohonnya. Jangan lupa tinggi matamu."
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Mencari dan menyederhanakan",
+          "utama": true
         },
         {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Andi bertinggi mata 1,5 m berdiri 8 m dari tiang bendera dan melihat puncaknya dengan sudut elevasi 60°. Berapa tinggi tiang?</p>",
-          "steps": [
-            "Bagian di atas mata: \\(8 \\times \\tan 60^\\circ = 8\\sqrt3 \\approx 13{,}9\\) m.",
-            "Tinggi tiang \\(\\approx 13{,}9 + 1{,}5 = 15{,}4\\) m."
-          ],
-          "answer": "sekitar 15,4 m"
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Dari sinus ke kosinus",
+              "question": "<p>Sudut \\(\\theta\\) lancip dan \\(\\sin\\theta = 0{,}6\\). Tentukan \\(\\cos\\theta\\).</p>",
+              "steps": [
+                "<p>\\(\\cos^2\\theta = 1 - 0{,}6^2 = 0{,}64\\)</p>",
+                "<p>Karena \\(\\theta\\) lancip, kosinusnya positif: \\(\\cos\\theta = 0{,}8\\).</p>"
+              ]
+            },
+            {
+              "judul": "Di kuadran II",
+              "question": "<p>Sudut \\(\\theta\\) di kuadran II dan \\(\\sin\\theta = \\frac{12}{13}\\). Tentukan \\(\\cos\\theta\\).</p>",
+              "steps": [
+                "<p>\\(\\cos^2\\theta = 1 - \\frac{144}{169} =\\) [[25/169]]</p>",
+                "<p>Di kuadran II kosinus bertanda [[negatif|minus]].</p>",
+                "<p>\\(\\cos\\theta =\\) [[-5/13]]</p>"
+              ]
+            },
+            {
+              "judul": "Menyederhanakan",
+              "question": "<p>Berapa nilai \\(5\\sin^2 20^\\circ + 5\\cos^2 20^\\circ\\)?</p>",
+              "jawab": "5",
+              "keliru": [
+                {
+                  "jawab": "1",
+                  "html": "Keluarkan faktor 5 dulu. Yang bernilai 1 adalah isi kurungnya."
+                },
+                {
+                  "jawab": "10",
+                  "html": "Jumlah \\(\\sin^2 20^\\circ + \\cos^2 20^\\circ\\) adalah 1, bukan 2."
+                }
+              ],
+              "bahas": "\\(5(\\sin^2 20^\\circ + \\cos^2 20^\\circ) = 5 \\times 1 = 5\\). Sudutnya tidak perlu dihitung."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Kuadratnya jangan hilang"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Tanpa kuadrat",
+              "salah": "\\(\\sin\\theta + \\cos\\theta = 1\\)",
+              "benar": "\\(\\sin^2\\theta + \\cos^2\\theta = 1\\)",
+              "html": "<p>Coba 45°: \\(\\frac12\\sqrt2 + \\frac12\\sqrt2 = \\sqrt2\\), bukan 1.</p>"
+            },
+            {
+              "judul": "Sudut yang dikuadratkan",
+              "salah": "\\(\\sin^2 30^\\circ = \\sin 900^\\circ\\)",
+              "benar": "\\(\\sin^2 30^\\circ = \\left(\\frac12\\right)^2 = \\frac14\\)"
+            },
+            {
+              "judul": "Sudutnya berbeda",
+              "salah": "\\(\\sin^2 20^\\circ + \\cos^2 50^\\circ = 1\\)",
+              "benar": "Identitasnya hanya berlaku kalau kedua sudutnya sama"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Sari bertinggi mata 1,4 m berdiri 20 m dari pohon dan melihat puncaknya dengan sudut elevasi 30°. Tinggi pohon sekitar ....",
+          "question": "<p>Bentuk \\((1 - \\cos\\theta)(1 + \\cos\\theta)\\) sama dengan&nbsp;…</p>",
           "options": {
-            "A": "11,5 m",
-            "B": "35,4 m",
-            "C": "12,9 m",
-            "D": "21,4 m"
+            "A": "\\(\\cos^2\\theta\\)",
+            "B": "\\(\\sin^2\\theta\\)",
+            "C": "1",
+            "D": "\\(1 - \\sin^2\\theta\\)"
+          },
+          "answer": "B",
+          "hint": "Kalikan dulu. Suku tengahnya saling menghapus.",
+          "explanation": "Hasilnya \\(1 - \\cos^2\\theta\\), dan itu sama dengan \\(\\sin^2\\theta\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Sudut \\(\\theta\\) lancip dan \\(\\cos\\theta = \\frac{9}{41}\\). Nilai \\(\\sin\\theta\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(\\frac{40}{41}\\)",
+            "B": "\\(\\frac{32}{41}\\)",
+            "C": "\\(\\frac{9}{40}\\)",
+            "D": "\\(\\frac{41}{40}\\)"
+          },
+          "answer": "A",
+          "hint": "\\(\\sin^2\\theta = 1 - \\frac{81}{1681}\\).",
+          "explanation": "\\(\\sin^2\\theta = \\frac{1600}{1681}\\), jadi \\(\\sin\\theta = \\frac{40}{41}\\). Pecahan \\(\\frac{32}{41}\\) berasal dari \\(1 - \\frac{9}{41}\\), tanpa kuadrat."
+        },
+        {
+          "type": "check",
+          "question": "<p>Kalau \\(\\sin\\theta = 3\\cos\\theta\\), nilai \\(\\tan\\theta\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(\\frac13\\)",
+            "B": "1",
+            "C": "3",
+            "D": "\\(\\sqrt3\\)"
           },
           "answer": "C",
-          "explanation": "20 × tan 30° = 20/√3 ≈ 11,5 m, ditambah tinggi mata 1,4 m menjadi sekitar 12,9 m."
+          "hint": "Bagi kedua ruas dengan \\(\\cos\\theta\\).",
+          "explanation": "\\(\\frac{\\sin\\theta}{\\cos\\theta} = 3\\), dan ruas kirinya adalah tangen."
         }
       ]
     },
     {
       "id": "ringkasan-peta-konsep",
-      "title": "Rangkuman Bab & Uji Kemahiran Trigonometri",
+      "title": "Rangkuman dan Latihan Campuran",
       "kind": "latihan",
-      "duration": "4 menit",
+      "duration": "5 menit",
+      "ringkas": "Beri nama sisinya, pilih perbandingannya, lalu hitung. Hampir semua soal bab ini mengikuti tiga langkah itu.",
+      "pola": "rangkuman",
       "blocks": [
         {
-          "type": "text",
-          "html": "<p class=\"muted\"><small>Materi bab ini disusun berdasarkan Buku Siswa <i>Matematika untuk SMA/SMK Kelas X</i> (Kemendikbudristek), Bab 3 Perbandingan Trigonometri.</small></p>"
+          "type": "bagian",
+          "nama": "Peta konsep",
+          "ikon": "percabangan",
+          "judul": "Tiga langkah untuk semua soal"
         },
         {
-          "type": "text",
-          "html": "<table><tr><th>Konsep</th><th>Inti</th></tr><tr><td>sin, cos, tan</td><td>de/mi, sa/mi, de/sa.</td></tr><tr><td>Kebalikan</td><td>csc = 1/sin, sec = 1/cos, cot = 1/tan.</td></tr><tr><td>Identitas</td><td>sin² θ + cos² θ = 1; tan θ = sin θ / cos θ.</td></tr><tr><td>Sudut istimewa</td><td>sin 30° = ½, sin 45° = ½√2, sin 60° = ½√3, tan 45° = 1.</td></tr><tr><td>Elevasi/depresi</td><td>Diukur dari garis mendatar; tinggi = jarak × tan α (+ tinggi mata).</td></tr></table>"
-        },
-        {
-          "type": "example",
-          "title": "Contoh Soal Evaluasi",
-          "question": "<p>Dua kapal berangkat bersamaan dari pelabuhan O. Kapal A berlayar ke utara dengan laju 12 km/jam dan kapal B ke timur dengan laju 10 km/jam. Setelah 2 jam, berapa jarak kedua kapal, dan berapa besar sudut OAB?</p>",
-          "steps": [
-            "Setelah 2 jam, OA = 24 km ke utara dan OB = 20 km ke timur, membentuk sudut siku-siku di O.",
-            "Jarak \\(AB = \\sqrt{24^2 + 20^2} = \\sqrt{976} = 4\\sqrt{61} \\approx 31{,}2\\) km.",
-            "Di titik A, sisi depan OB = 20 dan sisi samping OA = 24, jadi \\(\\tan A = \\tfrac{20}{24}\\) dan \\(A \\approx 39{,}8^\\circ\\)."
+          "type": "alur",
+          "title": "Dari cerita ke jawaban",
+          "items": [
+            {
+              "html": "Gambar segitiga siku-sikunya, dan tandai sudutnya"
+            },
+            {
+              "html": "Beri nama sisinya: miring, depan, samping"
+            },
+            {
+              "html": "Lihat dua sisi yang terlibat",
+              "penting": true
+            }
           ],
-          "answer": "Jarak sekitar 31,2 km; sudut di A sekitar 39,8°"
+          "cabang": [
+            "Depan dan miring: sinus",
+            "Samping dan miring: kosinus",
+            "Depan dan samping: tangen"
+          ]
         },
         {
-          "type": "text",
-          "html": "<p>Setelah menyelesaikan semua pelajaran di bab ini, uji pemahamanmu dengan kuis bab di bawah ini.</p>"
+          "type": "alur",
+          "title": "Kalau ada sudut pandang",
+          "items": [
+            {
+              "html": "Tarik garis mendatar setinggi mata"
+            },
+            {
+              "html": "Ke mana arah pandangnya?",
+              "penting": true
+            }
+          ],
+          "cabang": [
+            "Ke atas: sudut elevasi, tambahkan tinggi mata",
+            "Ke bawah: sudut depresi, pindahkan ke dalam segitiga",
+            "Ada dua sudut: hitung dua segitiga, lalu kurangkan"
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Lembar rangkuman",
+          "ikon": "daftar",
+          "judul": "Satu halaman untuk dicetak",
+          "utama": true
         },
         {
           "type": "cheatsheet",
-          "isMega": false,
-          "title": "Cheat Sheet: Perbandingan Trigonometri Segitiga Siku-Siku",
-          "subtitle": "Rangkuman rasio trigonometri demi-sami-desa, sudut istimewa, aturan kuadran, dan aturan sin/cos.",
-          "html": "\n<div class=\"cs-grid\">\n  <div class=\"cs-box\">\n    <h4>1. Rasio Segitiga Siku-Siku & Sudut Istimewa</h4>\n    \\[ \\sin \\alpha = \\frac{\\text{depan}}{\\text{miring}}, \\quad \\cos \\alpha = \\frac{\\text{samping}}{\\text{miring}}, \\quad \\tan \\alpha = \\frac{\\text{depan}}{\\text{samping}} \\]\n    \\[ \\csc \\alpha = \\frac{1}{\\sin \\alpha}, \\quad \\sec \\alpha = \\frac{1}{\\cos \\alpha}, \\quad \\cot \\alpha = \\frac{1}{\\tan \\alpha} \\]\n    <table class=\"var-table\">\n      <thead><tr><th>Sudut</th><th>\\(0^\\circ\\)</th><th>\\(30^\\circ\\)</th><th>\\(45^\\circ\\)</th><th>\\(60^\\circ\\)</th><th>\\(90^\\circ\\)</th></tr></thead>\n      <tbody>\n        <tr><td>\\(\\sin \\alpha\\)</td><td>\\(0\\)</td><td>\\(\\frac{1}{2}\\)</td><td>\\(\\frac{1}{2}\\sqrt{2}\\)</td><td>\\(\\frac{1}{2}\\sqrt{3}\\)</td><td>\\(1\\)</td></tr>\n        <tr><td>\\(\\cos \\alpha\\)</td><td>\\(1\\)</td><td>\\(\\frac{1}{2}\\sqrt{3}\\)</td><td>\\(\\frac{1}{2}\\sqrt{2}\\)</td><td>\\(\\frac{1}{2}\\)</td><td>\\(0\\)</td></tr>\n        <tr><td>\\(\\tan \\alpha\\)</td><td>\\(0\\)</td><td>\\(\\frac{1}{3}\\sqrt{3}\\)</td><td>\\(1\\)</td><td>\\(\\sqrt{3}\\)</td><td>\\(\\infty\\)</td></tr>\n      </tbody>\n    </table>\n  </div>\n  <div class=\"cs-box\">\n    <h4>2. Tanda Kuadran & Aturan Segitiga Sembarang</h4>\n    <p><b>Aturan Kuadran (Semua - Sindikat - Tangan - Kosong):</b></p>\n    <ul>\n      <li>Kuadran I (\\(0^\\circ - 90^\\circ\\)): Semua positif.</li>\n      <li>Kuadran II (\\(90^\\circ - 180^\\circ\\)): Hanya \\(\\sin\\) & \\(\\csc\\) positif.</li>\n      <li>Kuadran III (\\(180^\\circ - 270^\\circ\\)): Hanya \\(\\tan\\) & \\(\\cot\\) positif.</li>\n      <li>Kuadran IV (\\(270^\\circ - 360^\\circ\\)): Hanya \\(\\cos\\) & \\(\\sec\\) positif.</li>\n    </ul>\n    <p><b>Aturan Sinus, Cosinus, & Luas:</b></p>\n    \\[ \\frac{a}{\\sin A} = \\frac{b}{\\sin B} = \\frac{c}{\\sin C} = 2R, \\quad a^2 = b^2 + c^2 - 2bc\\cos A \\]\n    \\[ L_{\\Delta} = \\frac{1}{2}ab\\sin C = \\sqrt{s(s-a)(s-b)(s-c)}, \\quad s = \\frac{a+b+c}{2} \\]\n  </div>\n</div>\n"
+          "badge": "Lembar rangkuman",
+          "title": "Rangkuman Perbandingan Trigonometri",
+          "subtitle": "Semua yang perlu diingat dari bab ini dalam satu lembar.",
+          "html": "<div class=\"cs-grid\">\n<div class=\"cs-box\"><h4>Nama sisi</h4><p>Miring di seberang sudut siku-siku, depan di seberang \\(\\theta\\), samping menempel di \\(\\theta\\).</p></div>\n<div class=\"cs-box\"><h4>Tiga perbandingan</h4>\\[\\sin\\theta = \\frac{\\text{depan}}{\\text{miring}}\\]\n\\[\\cos\\theta = \\frac{\\text{samping}}{\\text{miring}}\\]\n\\[\\tan\\theta = \\frac{\\text{depan}}{\\text{samping}}\\]</div>\n<div class=\"cs-box\"><h4>Kebalikannya</h4><p>\\(\\csc\\theta = \\frac{1}{\\sin\\theta}\\), \\(\\sec\\theta = \\frac{1}{\\cos\\theta}\\), \\(\\cot\\theta = \\frac{1}{\\tan\\theta}\\)</p></div>\n<div class=\"cs-box\"><h4>Sudut istimewa</h4><table class=\"var-table\"><thead><tr><th class=\"tengah\">\\(\\theta\\)</th><th class=\"tengah\">sin</th><th class=\"tengah\">cos</th><th class=\"tengah\">tan</th></tr></thead><tbody><tr><td class=\"tengah\">30°</td><td class=\"tengah\">\\(\\frac12\\)</td><td class=\"tengah\">\\(\\frac12\\sqrt3\\)</td><td class=\"tengah\">\\(\\frac13\\sqrt3\\)</td></tr><tr><td class=\"tengah\">45°</td><td class=\"tengah\">\\(\\frac12\\sqrt2\\)</td><td class=\"tengah\">\\(\\frac12\\sqrt2\\)</td><td class=\"tengah\">1</td></tr><tr><td class=\"tengah\">60°</td><td class=\"tengah\">\\(\\frac12\\sqrt3\\)</td><td class=\"tengah\">\\(\\frac12\\)</td><td class=\"tengah\">\\(\\sqrt3\\)</td></tr></tbody></table></div>\n<div class=\"cs-box\"><h4>Mencari sudut</h4><p>Hitung perbandingannya, lalu cari di tabel atau pakai \\(\\sin^{-1}\\), \\(\\cos^{-1}\\), atau \\(\\tan^{-1}\\).</p></div>\n<div class=\"cs-box\"><h4>Elevasi dan depresi</h4><p>Keduanya diukur dari garis mendatar. Sudut depresi dari atas sama dengan sudut elevasi dari bawah.</p></div>\n<div class=\"cs-box\"><h4>Lingkaran satuan</h4><p>Titiknya \\((\\cos\\theta, \\sin\\theta)\\). Semua positif di kuadran I, hanya sinus di II, hanya tangen di III, hanya kosinus di IV.</p></div>\n<div class=\"cs-box\"><h4>Identitas</h4><p>\\(\\sin^2\\theta + \\cos^2\\theta = 1\\) dan \\(\\tan\\theta = \\frac{\\sin\\theta}{\\cos\\theta}\\)</p></div>\n</div>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Cari yang pernah kamu lakukan"
+        },
+        {
+          "type": "text",
+          "html": "<table><thead><tr><th>Salah</th><th>Benar</th></tr></thead><tbody><tr><td>Sisi yang tegak selalu sisi depan</td><td>Sisi depan di seberang \\(\\theta\\)</td></tr><tr><td>\\(\\sin 30^\\circ = \\frac12\\sqrt3\\)</td><td>\\(\\sin 30^\\circ = \\frac12\\)</td></tr><tr><td>Sisi miring adalah tinggi dikali sinus</td><td>Sisi miring adalah tinggi dibagi sinus</td></tr><tr><td>Tinggi pohon hanya jarak dikali tangen</td><td>Tambahkan tinggi mata</td></tr><tr><td>Sudut depresi diukur dari garis tegak</td><td>Diukur dari garis mendatar</td></tr><tr><td>\\(\\sin\\theta + \\cos\\theta = 1\\)</td><td>\\(\\sin^2\\theta + \\cos^2\\theta = 1\\)</td></tr></tbody></table>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Latihan campuran",
+          "ikon": "papan-cek",
+          "judul": "Caranya tidak diberi tahu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Papan seluncur air sepanjang 16&nbsp;m membentuk sudut 45° dengan permukaan kolam. Tinggi ujung atasnya adalah&nbsp;…</p>",
+          "options": {
+            "A": "8&nbsp;m",
+            "B": "\\(8\\sqrt3\\) m",
+            "C": "\\(8\\sqrt2\\) m",
+            "D": "\\(16\\sqrt2\\) m"
+          },
+          "answer": "C",
+          "hint": "Yang diketahui sisi miring, yang dicari sisi depan.",
+          "explanation": "\\(16 \\times \\sin 45^\\circ = 16 \\times \\frac12\\sqrt2 = 8\\sqrt2\\). Jawaban \\(16\\sqrt2\\) m lebih panjang daripada papannya, jadi pasti keliru."
+        },
+        {
+          "type": "check",
+          "question": "<p>Mata Dito 1,5&nbsp;m dari tanah. Ia melihat ujung menara setinggi 61,5&nbsp;m dengan sudut elevasi 60°. Jarak Dito ke menara adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(20\\sqrt3\\) m",
+            "B": "\\(60\\sqrt3\\) m",
+            "C": "60&nbsp;m",
+            "D": "\\(20{,}5\\sqrt3\\) m"
+          },
+          "answer": "A",
+          "hint": "Kurangi dulu tinggi matanya.",
+          "explanation": "Di atas mata \\(61{,}5 - 1{,}5 = 60\\) m. Jaraknya \\(\\frac{60}{\\sqrt3} = 20\\sqrt3\\) m. Jawaban terakhir lupa mengurangi tinggi mata."
+        },
+        {
+          "type": "check",
+          "question": "<p>Sudut \\(\\theta\\) lancip dan \\(\\tan\\theta = \\frac{12}{5}\\). Nilai \\(\\sin\\theta - \\cos\\theta\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(\\frac{17}{13}\\)",
+            "B": "\\(\\frac{5}{12}\\)",
+            "C": "7",
+            "D": "\\(\\frac{7}{13}\\)"
+          },
+          "answer": "D",
+          "hint": "Cari sisi miringnya dengan Pythagoras.",
+          "explanation": "Sisi miringnya 13, jadi \\(\\frac{12}{13} - \\frac{5}{13} = \\frac{7}{13}\\). Pecahan \\(\\frac{17}{13}\\) adalah jumlahnya."
         },
         {
           "type": "kuis",
-          "text": "20 soal tentang perbandingan trigonometri, sudut istimewa, menentukan sisi dan sudut, serta sudut elevasi dan depresi. Setiap soal dilengkapi pembahasan."
+          "text": "20 soal tentang perbandingan trigonometri, sudut istimewa, serta sudut elevasi dan depresi. Setiap soal dilengkapi pembahasan."
         }
       ]
     }
