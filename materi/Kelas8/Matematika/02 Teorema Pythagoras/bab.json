@@ -1,321 +1,2194 @@
 {
   "title": "Teorema Pythagoras",
-  "summary": "Teorema Pythagoras dan buktinya, tripel Pythagoras, jenis segitiga, segitiga siku-siku istimewa, serta penerapan dan rumus jarak.",
+  "summary": "Hubungan ketiga sisi segitiga siku-siku, tripel, jenis segitiga, sudut istimewa, jarak dua titik, dan diagonal ruang.",
   "status": "lengkap",
+  "versi": 2,
   "lessons": [
     {
       "id": "sejarah-pembuktian-luas",
-      "title": "Sejarah dan Pembuktian Geometris Teorema Pythagoras",
-      "kind": "artikel",
-      "duration": "4 menit",
+      "title": "Teorema Pythagoras",
+      "kind": "simulasi",
+      "duration": "19 menit",
+      "ringkas": "Sebuah lemari pas di kamarmu, tetapi tidak bisa didirikan. Cari tahu sebabnya, temukan polanya, lalu buktikan dengan menggeser gambar.",
+      "pola": "matematika",
+      "sampul": "gambar/buka-lemari.webp",
+      "skrip": "pythagoras",
+      "soal": [
+        [
+          1
+        ]
+      ],
       "blocks": [
         {
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Lemarinya lebih pendek dari kamarnya. Kenapa tersangkut?"
+        },
+        {
+          "type": "image",
+          "src": "gambar/buka-lemari.webp",
+          "alt": "Lemari kayu dimiringkan di kamar dengan langit-langit rendah",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
           "type": "text",
-          "html": "<p>Tukang bangunan sering memakai tali berukuran 3, 4, dan 5 satuan untuk memastikan sudut tembok benar-benar siku-siku. Mengapa ukuran itu? Jawabannya ada pada teorema yang ditemukan lebih dari 2.500 tahun lalu dan dinamai dari Pythagoras.</p>"
+          "html": "<p>Lemari ini tingginya 2,4&nbsp;m dan tebalnya 0,7&nbsp;m. Langit-langit kamarnya 2,45&nbsp;m, jadi masih ada sisa 5&nbsp;cm. Lemari dirakit rebah di lantai, lalu ditegakkan. Coba dirikan.</p>"
         },
         {
-          "type": "image",
-          "src": "gambar/bukti-pythagoras.svg",
-          "alt": "Dua persegi besar bersisi a + b yang masing-masing memuat empat segitiga siku-siku; sisanya c kuadrat di kiri dan a kuadrat ditambah b kuadrat di kanan",
-          "width": 640,
-          "caption": "Bukti dengan menyusun ulang empat segitiga siku-siku."
+          "type": "alat",
+          "nama": "lemari",
+          "title": "Dirikan lemarinya",
+          "caption": "<p>Kamar dilihat dari samping. Lemarinya berputar pada sudut bawahnya.</p>",
+          "misi": [
+            {
+              "k": "macet",
+              "t": "Putar sampai lemarinya tersangkut"
+            },
+            {
+              "k": "tegak",
+              "t": "Cari kamar yang membuat lemarinya bisa berdiri"
+            }
+          ]
         },
         {
-          "type": "image",
-          "src": "gambar/roda-theodorus.svg",
-          "alt": "Roda Theodorus: segitiga siku-siku berurutan dengan sisi miring akar 2, akar 3, dan seterusnya",
-          "width": 560,
-          "caption": "Roda Theodorus: teorema Pythagoras dipakai berulang untuk menggambar panjang √2, √3, √5, …."
+          "type": "tanya",
+          "html": "<p>Tanpa mencoba-coba, setinggi apa langit-langit yang dibutuhkan supaya lemari itu bisa berdiri?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Kapan dua persegi kecil sama luasnya dengan yang besar?"
+        },
+        {
+          "type": "text",
+          "html": "<p>Setiap sisi segitiga di bawah ini punya persegi. Bandingkan jumlah luas dua persegi di sisi \\(a\\) dan \\(b\\) dengan luas persegi di sisi \\(c\\).</p>"
+        },
+        {
+          "type": "alat",
+          "nama": "persegi",
+          "title": "Tiga persegi, satu segitiga",
+          "caption": "<p>Angka di dalam persegi adalah luasnya.</p>",
+          "misi": [
+            {
+              "k": "pas",
+              "t": "Cari sudut yang membuat kedua luasnya sama"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Untuk sudut lancip, persegi \\(c\\) terlalu kecil. Untuk sudut tumpul, terlalu besar. Pas hanya di <b>satu sudut: 90°</b>.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Geser, jangan dihitung"
+        },
+        {
+          "type": "text",
+          "html": "<p>Beberapa contoh yang cocok belum membuktikan apa-apa. Mungkin saja contoh berikutnya gagal. Gambar ini berlaku untuk semua segitiga siku-siku sekaligus.</p>"
+        },
+        {
+          "type": "alat",
+          "nama": "geser-segitiga",
+          "title": "Empat segitiga di kotak yang sama",
+          "caption": "<p>Keempat segitiganya siku-siku dan sama persis, dengan sisi siku-siku a dan b serta sisi miring c.</p>",
+          "misi": [
+            {
+              "k": "geser",
+              "t": "Geser sampai muncul dua persegi"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Kotak luarnya sama dan segitiganya sama, jadi ruang kosongnya juga sama luas. Sebelum digeser luasnya \\(c^2\\), sesudahnya \\(a^2 + b^2\\).</p>"
         },
         {
           "type": "callout",
-          "variant": "awas",
-          "title": "Kesalahan yang sering terjadi",
-          "html": "<ul><li>Menjumlahkan sisi tanpa dikuadratkan: 3 + 4 ≠ 5.</li><li>Menjumlahkan kuadrat saat mencari sisi siku-siku; yang benar dikurangi.</li><li>Memakai teorema Pythagoras pada segitiga yang bukan siku-siku.</li></ul>"
+          "variant": "info",
+          "title": "Sudah dikenal jauh sebelum Pythagoras",
+          "html": "<p>Tablet tanah liat Plimpton 322 dari Babilonia, dibuat sekitar 1800 SM, memuat deretan bilangan yang cocok dengan pola ini. Umurnya lebih dari 1.000 tahun lebih tua daripada Pythagoras. Untuk apa tablet itu dibuat masih diperdebatkan. Sumber: <a href=\"https://isaw.nyu.edu/exhibitions/before-pythagoras/items/plimpton-322/\">ISAW New York University</a> dan <a href=\"https://mathshistory.st-andrews.ac.uk/HistTopics/Babylonian_Pythagoras/\">MacTutor</a>.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Jawaban untuk lemari itu"
+        },
+        {
+          "type": "callout",
+          "variant": "rumus",
+          "title": "Teorema Pythagoras",
+          "html": "\\[a^2 + b^2 = c^2\\]\n<ul><li>\\(a\\), \\(b\\): dua sisi yang mengapit sudut siku-siku</li><li>\\(c\\): sisi miring, yaitu sisi di depan sudut siku-siku</li></ul>"
+        },
+        {
+          "type": "text",
+          "html": "<p>Syaratnya satu: segitiganya <b>harus siku-siku</b>. Aturan ini juga berlaku terbalik. Kalau panjang ketiga sisinya memenuhi rumus itu, sudut di depan sisi terpanjang pasti 90°.</p>"
         },
         {
           "type": "example",
-          "title": "Contoh Soal: Penerapan Teorema Pythagoras pada Tiang dan Kawat",
-          "question": "<p>Sebuah tiang pemancar radio setinggi 24 meter berdiri tegak di atas tanah datar. Dari puncak tiang dihubungkan seutas kawat pancang baja ke patok di tanah yang berjarak 7 meter dari pangkal tiang. Berapakah panjang kawat pancang yang dibutuhkan?</p>",
+          "title": "Setinggi apa langit-langitnya?",
+          "question": "<p>Lemari setinggi 2,4&nbsp;m dan setebal 0,7&nbsp;m diputar dari rebah sampai tegak. Berapa titik tertinggi yang dilewatinya?</p>",
           "steps": [
-            "Identifikasi model geometri: Tiang vertikal, jarak horizontal tanah, dan kawat membentuk segitiga siku-siku di pangkal tiang.",
-            "Gunakan Teorema Pythagoras: c² = a² + b², di mana a = 24 m (tinggi tiang), b = 7 m (jarak patok ke tiang), dan c adalah panjang kawat (sisi miring/hipotenusa).",
-            "Hitung kuadrat sisi-sisi tegak: c² = 24² + 7² = 576 + 49 = 625.",
-            "Tarik akar kuadrat: c = √625 = 25 meter (pasangan tripel Pythagoras 7, 24, 25)."
+            "Jarak terjauh di sisi samping lemari adalah diagonalnya. Saat diagonal itu tegak lurus lantai, ujungnya berada di titik tertinggi.",
+            "Tinggi dan tebal lemari mengapit sudut siku-siku, jadi diagonalnya adalah sisi miring: \\(c^2 = 2{,}4^2 + 0{,}7^2 = 5{,}76 + 0{,}49 = 6{,}25\\)",
+            "Ambil akarnya: \\(c = \\sqrt{6{,}25} = 2{,}5\\)"
           ],
-          "answer": "Panjang kawat pancang yang dibutuhkan adalah 25 meter."
+          "answer": "Langit-langitnya minimal 2,5&nbsp;m. Kamar tadi hanya 2,45&nbsp;m, kurang 5&nbsp;cm. Itu sebabnya lemari tinggi sering harus dirakit sambil berdiri."
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Dari melihat sampai bisa sendiri",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Kawat penahan tiang",
+              "svg": "<svg class=\"gambar\" viewBox=\"0 0 360 190\" role=\"img\" aria-label=\"Tiang setinggi 2,4 m, patok 1 m dari kakinya, dan kawat miring dari puncak tiang ke patok\" font-family=\"var(--font)\">\n<line x1=\"20\" y1=\"166\" x2=\"340\" y2=\"166\" stroke=\"var(--line-2)\" stroke-width=\"4\" stroke-linecap=\"round\" /><line x1=\"150\" y1=\"166\" x2=\"150\" y2=\"28\" stroke=\"var(--ink)\" stroke-width=\"6\" stroke-linecap=\"round\" /><line x1=\"150\" y1=\"28\" x2=\"207.5\" y2=\"166\" stroke=\"var(--c)\" stroke-width=\"3\" stroke-linecap=\"round\" /><circle cx=\"207.5\" cy=\"166\" r=\"5\" fill=\"var(--ink)\"/><path d=\"M165 164 v-12 h-12\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"1.6\"/><text x=\"138\" y=\"102\" text-anchor=\"end\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\" >2,4 m</text><text x=\"180\" y=\"184\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\" >1 m</text><text x=\"192\" y=\"92\" text-anchor=\"start\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\" >c = ?</text>\n</svg>",
+              "question": "<p>Sebuah tiang jemuran setinggi 2,4&nbsp;m berdiri tegak. Kawat dipasang dari puncaknya ke patok yang berjarak 1&nbsp;m dari kaki tiang. Berapa panjang kawatnya?</p>",
+              "steps": [
+                "<p>Tiang tegak lurus dengan tanah, jadi sudut siku-sikunya di kaki tiang.</p>",
+                "<p>Kawat ada di depan sudut siku-siku, berarti kawat adalah sisi miring \\(c\\).</p>",
+                "<p>\\(c^2 = 2{,}4^2 + 1^2 = 5{,}76 + 1 = 6{,}76\\)</p>",
+                "<p>\\(c = \\sqrt{6{,}76} = 2{,}6\\), jadi panjang kawatnya 2,6&nbsp;m.</p>"
+              ]
+            },
+            {
+              "judul": "Papan bongkar muat",
+              "svg": "<svg class=\"gambar\" viewBox=\"0 0 360 190\" role=\"img\" aria-label=\"Papan miring sepanjang 3,7 m dari tanah ke lantai bak truk, jarak mendatarnya 3,5 m\" font-family=\"var(--font)\">\n<line x1=\"12\" y1=\"160\" x2=\"350\" y2=\"160\" stroke=\"var(--line-2)\" stroke-width=\"4\" stroke-linecap=\"round\"/>\n<rect x=\"212.0\" y=\"97.6\" width=\"132\" height=\"30\" rx=\"4\" fill=\"var(--muted)\"/>\n<rect x=\"218.0\" y=\"55.599999999999994\" width=\"66\" height=\"42\" rx=\"4\" fill=\"color-mix(in srgb,var(--c) 22%,var(--surface))\" stroke=\"var(--ink)\" stroke-width=\"2\"/><path d=\"M240.0 55.599999999999994v42M262.0 55.599999999999994v42\" stroke=\"var(--ink)\" stroke-width=\"1.4\" opacity=\".45\"/>\n<path d=\"M290.0 127.6V57.599999999999994Q290.0 51.599999999999994 296.0 51.599999999999994H320.0L338.0 85.6L346.0 91.6V127.6Z\" fill=\"var(--c)\" stroke=\"var(--ink)\" stroke-width=\"2\" stroke-linejoin=\"round\"/><path d=\"M298.0 60.599999999999994H316.0L328.0 84.6H298.0Z\" fill=\"color-mix(in srgb,#9fd6ff 70%,var(--surface))\"/>\n<circle cx=\"248.0\" cy=\"143\" r=\"16\" fill=\"var(--ink)\"/><circle cx=\"248.0\" cy=\"143\" r=\"7\" fill=\"var(--surface-2)\"/><circle cx=\"318.0\" cy=\"143\" r=\"16\" fill=\"var(--ink)\"/><circle cx=\"318.0\" cy=\"143\" r=\"7\" fill=\"var(--surface-2)\"/>\n<line x1=\"212.0\" y1=\"99.6\" x2=\"212.0\" y2=\"160\" stroke=\"var(--ink)\" stroke-width=\"2\" stroke-dasharray=\"4 4\"/><path d=\"M201.0 158v-10h10\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"1.6\"/>\n<line x1=\"30\" y1=\"159\" x2=\"212.0\" y2=\"97.6\" stroke=\"var(--warn)\" stroke-width=\"6\" stroke-linecap=\"round\"/>\n<text x=\"114\" y=\"114\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\" transform=\"rotate(-18.9 114 114)\">3,7 m</text><text x=\"121\" y=\"182\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\" >3,5 m</text><text x=\"199.0\" y=\"132\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\" >?</text>\n</svg>",
+              "question": "<p>Papan sepanjang 3,7&nbsp;m dipasang miring dari tanah ke bak truk. Jarak mendatarnya 3,5&nbsp;m. Setinggi apa bak truk itu dari tanah?</p>",
+              "steps": [
+                "<p>Kali ini yang diketahui sisi miringnya. Tinggi bak adalah salah satu sisi siku-siku, jadi kuadratnya <b>dikurangkan</b>.</p>",
+                "<p>Kuadrat panjang papan: \\(3{,}7^2 =\\) [[13,69]]</p>",
+                "<p>Kuadrat jarak mendatar: \\(3{,}5^2 =\\) [[12,25]]</p>",
+                "<p>Kuadrat tinggi bak, dari selisih keduanya: [[1,44]]</p>",
+                "<p>Akarkan. Tinggi baknya [[1,2]] m.</p>"
+              ]
+            },
+            {
+              "judul": "Penyangga rak",
+              "svg": "<svg class=\"gambar\" viewBox=\"0 0 360 190\" role=\"img\" aria-label=\"Papan rak menempel di dinding, disangga batang miring. Jarak di papan 28 cm dan di dinding 21 cm\" font-family=\"var(--font)\">\n<line x1=\"90\" y1=\"14\" x2=\"90\" y2=\"180\" stroke=\"var(--line-2)\" stroke-width=\"8\" stroke-linecap=\"round\" /><line x1=\"94\" y1=\"40\" x2=\"300\" y2=\"40\" stroke=\"var(--ink)\" stroke-width=\"7\" stroke-linecap=\"round\" /><line x1=\"94\" y1=\"145\" x2=\"234\" y2=\"42\" stroke=\"var(--c)\" stroke-width=\"5\" stroke-linecap=\"round\" /><path d=\"M107 44 v12 h-12\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"1.6\"/><text x=\"164\" y=\"28\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\" >28 cm</text><text x=\"82\" y=\"98\" text-anchor=\"end\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\" >21 cm</text><text x=\"174\" y=\"112\" text-anchor=\"start\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\" >?</text>\n</svg>",
+              "question": "<p>Batang penyangga menghubungkan titik 28&nbsp;cm di papan rak dengan titik 21&nbsp;cm di dinding. Dinding dan papan rak saling tegak lurus. Berapa panjang batang itu?</p>",
+              "jawab": "35",
+              "satuan": "cm",
+              "keliru": [
+                {
+                  "jawab": "49",
+                  "html": "Kamu menjumlahkan panjang sisinya. Yang dijumlahkan adalah <b>kuadratnya</b>."
+                },
+                {
+                  "jawab": "1225",
+                  "html": "Itu baru \\(c^2\\). Ambil akarnya."
+                },
+                {
+                  "jawab": "18,52",
+                  "html": "Kamu mengurangkan. Batang ini di depan sudut siku-siku, jadi ia sisi miring."
+                }
+              ],
+              "bahas": "\\(c = \\sqrt{28^2 + 21^2} = \\sqrt{784 + 441} = \\sqrt{1.225} = 35\\) cm."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Tiga kesalahan yang paling sering"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Akar tidak bisa dibagi ke tiap suku",
+              "salah": "\\(\\sqrt{a^2 + b^2} = a + b\\)",
+              "benar": "\\(\\sqrt{a^2 + b^2}\\) dihitung setelah dijumlahkan",
+              "html": "<p>Kalau \\(a + b\\) benar, berjalan memotong lapangan sama jauhnya dengan berjalan lewat pinggir. Padahal memotong selalu lebih dekat.</p>"
+            },
+            {
+              "judul": "Sisi miring bukan selalu yang dicari",
+              "salah": "Selalu menjumlahkan dua angka di soal",
+              "benar": "Cari dulu sudut siku-sikunya, sisi di depannya adalah \\(c\\)",
+              "html": "<p>Kalau \\(c\\) sudah diketahui, sisi lainnya didapat dengan mengurangkan: \\(a^2 = c^2 - b^2\\).</p>"
+            },
+            {
+              "judul": "Tidak semua segitiga boleh",
+              "salah": "Memakai rumus ini karena bentuknya segitiga",
+              "benar": "Pastikan ada sudut 90°",
+              "html": "<p>Kamu sudah melihatnya di alat tiga persegi. Digeser ke 85° saja, kedua luasnya tidak lagi sama.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Persegi di dua sisi siku-siku sebuah segitiga luasnya 20&nbsp;cm² dan 29&nbsp;cm². Berapa panjang sisi miringnya?</p>",
+          "options": {
+            "A": "7&nbsp;cm",
+            "B": "24,5&nbsp;cm",
+            "C": "49&nbsp;cm",
+            "D": "Harus tahu panjang kedua sisinya dulu"
+          },
+          "answer": "A",
+          "hint": "Apa hubungan luas ketiga persegi pada segitiga siku-siku?",
+          "explanation": "Luas persegi di sisi miring \\(20 + 29 = 49\\) cm², jadi sisinya \\(\\sqrt{49} = 7\\) cm."
+        },
+        {
+          "type": "check",
+          "question": "<p>Tukang menandai titik 60&nbsp;cm di satu dinding dan 80&nbsp;cm di dinding lain, keduanya diukur dari pojok ruangan. Jarak kedua tanda itu 98&nbsp;cm. Bagaimana sudut pojoknya?</p>",
+          "options": {
+            "A": "Tepat 90°",
+            "B": "Sedikit kurang dari 90°",
+            "C": "Sedikit lebih dari 90°",
+            "D": "Tidak bisa diketahui tanpa busur"
+          },
+          "answer": "B",
+          "hint": "Hitung dulu jarak yang seharusnya kalau pojoknya tepat siku-siku.",
+          "explanation": "Kalau siku-siku, jaraknya \\(\\sqrt{60^2 + 80^2} = 100\\) cm. Jarak aslinya lebih pendek, jadi kedua dinding sedikit merapat dan sudutnya lancip."
+        },
+        {
+          "type": "check",
+          "question": "<p>Sebuah segitiga siku-siku punya sisi 9, 40, dan 41. Sudut siku-sikunya ada di antara sisi yang mana?</p>",
+          "options": {
+            "A": "9 dan 40",
+            "B": "9 dan 41",
+            "C": "40 dan 41",
+            "D": "Bisa di mana saja"
+          },
+          "answer": "A",
+          "hint": "Sisi miring adalah sisi terpanjang.",
+          "explanation": "\\(9^2 + 40^2 = 81 + 1.600 = 1.681 = 41^2\\). Sisi 41 adalah sisi miring, dan sudut siku-siku selalu diapit dua sisi lainnya."
         }
       ]
     },
     {
       "id": "menghitung-hipotenusa-sisi-tegak",
-      "title": "Menghitung Panjang Sisi Segitiga Siku-Siku: Hipotenusa vs Sisi Tegak",
-      "kind": "latihan",
-      "duration": "6 menit",
+      "title": "Mencari Sisi yang Belum Diketahui",
+      "kind": "simulasi",
+      "duration": "11 menit",
+      "ringkas": "Temukan dulu sisi miringnya. Setelah itu baru tahu, kuadratnya dijumlahkan atau dikurangkan.",
+      "pola": "matematika",
+      "sampul": "gambar/buka-segitiga.webp",
+      "skrip": "segitiga",
+      "soal": [
+        [
+          2,
+          14
+        ]
+      ],
       "blocks": [
         {
-          "type": "example",
-          "title": "Contoh soal 1",
-          "question": "<p>Sebuah segitiga siku-siku memiliki sisi siku-siku 9 cm dan 12 cm. Tentukan panjang sisi miringnya.</p>",
-          "steps": [
-            "\\(c^2 = 9^2 + 12^2 = 81 + 144 = 225\\).",
-            "\\(c = \\sqrt{225} = 15\\) cm."
-          ],
-          "answer": "15 cm"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Segitiga yang diputar-putar"
         },
         {
-          "type": "example",
-          "title": "Contoh soal 2",
-          "question": "<p>Sisi miring segitiga siku-siku 13 cm dan salah satu sisi siku-sikunya 5 cm. Tentukan sisi yang lain.</p>",
-          "steps": [
-            "\\(b^2 = c^2 - a^2 = 13^2 - 5^2 = 169 - 25 = 144\\).",
-            "\\(b = 12\\) cm. Saat mencari sisi siku-siku, kuadrat sisi miring <b>dikurangi</b>."
-          ],
-          "answer": "12 cm"
+          "type": "image",
+          "src": "gambar/buka-segitiga.webp",
+          "alt": "Tiga segitiga siku-siku dari kayu, masing-masing menghadap ke arah yang berbeda",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
         },
         {
-          "type": "example",
-          "title": "Contoh soal 3",
-          "question": "<p>Sebuah kapal berlayar 12 km ke timur, lalu 5 km ke utara. Berapa jarak kapal dari pelabuhan?</p>",
-          "steps": [
-            "Arah timur dan utara saling tegak lurus, membentuk segitiga siku-siku.",
-            "Jarak = \\(\\sqrt{12^2 + 5^2} = \\sqrt{169} = 13\\) km."
+          "type": "text",
+          "html": "<p>Tanda putih menunjukkan sudut siku-siku. Ketiganya diputar ke arah yang berbeda.</p>"
+        },
+        {
+          "type": "tebak",
+          "id": "letak",
+          "question": "<p>Bagaimana cara paling aman menemukan sisi miringnya?</p>",
+          "options": [
+            "Cari sisi yang letaknya serong di gambar",
+            "Cari sisi di depan sudut siku-siku",
+            "Cari sisi yang paling bawah"
           ],
-          "answer": "13 km"
+          "benar": 1,
+          "terbukti": "Letak sudut siku-siku tidak berubah walau segitiganya diputar. Sisi yang tampak serong bisa saja sisi siku-siku.",
+          "meleset": "Kalau segitiganya diputar, sisi yang serong atau di bawah ikut berganti. Yang tetap adalah sisi di depan sudut siku-siku."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Tekan sisi miringnya"
+        },
+        {
+          "type": "alat",
+          "nama": "putar",
+          "title": "Tiga segitiga",
+          "caption": "<p>Tekan sisi yang menurutmu sisi miring. Putar segitiganya kalau perlu.</p>",
+          "misi": [
+            {
+              "k": "tiga",
+              "t": "Temukan sisi miring ketiga segitiga"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Sisi miring selalu yang terpanjang"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 198\" role=\"img\" aria-label=\"Segitiga siku-siku. Dua sisi yang mengapit sudut siku-siku disebut sisi siku-siku, sisi di depannya disebut sisi miring\"><polygon points=\"70.0,166.0 250.0,166.0 70.0,46.0\" fill=\"var(--w-d)\" fill-opacity=\"0.14\" stroke=\"var(--ink)\" stroke-width=\"2.6\" stroke-linejoin=\"round\"/><path d=\"M83 166v-13h-13\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"2\"/><line x1=\"70.0\" y1=\"46.0\" x2=\"250.0\" y2=\"166.0\" stroke=\"var(--w-j)\" stroke-width=\"5\" stroke-linecap=\"round\"/><text x=\"160\" y=\"188\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--w-d)\">sisi siku-siku</text><g transform=\"rotate(-90 54 106)\"><text x=\"54\" y=\"106\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--w-d)\">sisi siku-siku</text></g><text x=\"176\" y=\"92\" text-anchor=\"start\" font-size=\"15\" font-weight=\"800\" fill=\"var(--w-j)\">sisi miring</text><text x=\"176\" y=\"111\" text-anchor=\"start\" font-size=\"14\" font-weight=\"600\" fill=\"var(--w-j)\">(hipotenusa)</text></svg>",
+          "caption": "Dua sisi mengapit sudut siku-siku. Sisi ketiga ada di depannya."
+        },
+        {
+          "type": "text",
+          "html": "<p>Kuadrat sisi miring adalah jumlah dua kuadrat lainnya, jadi pasti lebih besar daripada masing-masing. Maka kalau yang dicari sisi siku-siku, kuadratnya <b>dikurangkan</b> dari kuadrat sisi miring.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Jumlahkan atau kurangkan"
+        },
+        {
+          "type": "callout",
+          "variant": "rumus",
+          "title": "Mencari satu sisi",
+          "html": "\\[c = \\sqrt{a^2 + b^2} \\qquad a = \\sqrt{c^2 - b^2}\\]\n<ul><li>\\(c\\): sisi miring (hipotenusa)</li><li>\\(a\\), \\(b\\): sisi siku-siku</li></ul>"
+        },
+        {
+          "type": "text",
+          "html": "<table><thead><tr><th>Yang dicari</th><th>Kuadratnya</th></tr></thead><tbody><tr><td>Sisi miring</td><td>dijumlahkan</td></tr><tr><td>Sisi siku-siku</td><td>kuadrat terbesar dikurangi yang diketahui</td></tr></tbody></table>\n<p>Hasilnya tidak harus bilangan bulat. \\(\\sqrt{50}\\) boleh ditulis \\(5\\sqrt{2}\\) atau sekitar 7,1.</p>"
+        },
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "Catatan buku",
+          "html": "<p>Halaman 51 menyebut sisi di depan sudut siku-siku sebagai \"sisi \\(C\\)\". Pada gambarnya, \\(C\\) adalah nama titik sudut. Sisi miringnya \\(AC\\).</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Dari melihat sampai bisa sendiri",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Mencari sisi miring",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 198\" role=\"img\" aria-label=\"Segitiga siku-siku dengan sisi siku-siku 16 dan 12. Sisi miringnya belum diketahui\"><polygon points=\"60.0,166.0 284.0,166.0 60.0,40.0\" fill=\"var(--w-d)\" fill-opacity=\"0.14\" stroke=\"var(--ink)\" stroke-width=\"2.6\" stroke-linejoin=\"round\"/><path d=\"M73 166v-13h-13\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"2\"/><text x=\"172\" y=\"188\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"var(--ink)\">16</text><text x=\"46\" y=\"108\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"var(--ink)\">12</text><text x=\"186\" y=\"92\" text-anchor=\"start\" font-size=\"16\" font-weight=\"800\" fill=\"var(--w-j)\">c = ?</text></svg>",
+              "question": "<p>Sisi siku-sikunya 12&nbsp;cm dan 16&nbsp;cm. Berapa panjang sisi miringnya?</p>",
+              "steps": [
+                "<p>Yang dicari ada di depan sudut siku-siku, jadi kuadratnya dijumlahkan.</p>",
+                "<p>\\(c^2 = 12^2 + 16^2 = 144 + 256 = 400\\)</p>",
+                "<p>\\(c = \\sqrt{400} = 20\\) cm.</p>"
+              ]
+            },
+            {
+              "judul": "Mencari sisi siku-siku",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 198\" role=\"img\" aria-label=\"Segitiga siku-siku dengan sisi miring 26 dan salah satu sisi siku-siku 24. Sisi lainnya belum diketahui\"><polygon points=\"60.0,166.0 284.0,166.0 284.0,72.0\" fill=\"var(--w-j)\" fill-opacity=\"0.14\" stroke=\"var(--ink)\" stroke-width=\"2.6\" stroke-linejoin=\"round\"/><path d=\"M271 166v-13h13\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"2\"/><text x=\"176\" y=\"188\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"var(--ink)\">24</text><text x=\"298\" y=\"124\" text-anchor=\"start\" font-size=\"16\" font-weight=\"800\" fill=\"var(--w-j)\">a = ?</text><text x=\"150\" y=\"104\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"var(--ink)\">26</text></svg>",
+              "question": "<p>Sisi miringnya 26&nbsp;cm dan satu sisi siku-sikunya 24&nbsp;cm. Berapa sisi yang lain?</p>",
+              "steps": [
+                "<p>Kuadrat sisi miring: \\(26^2 =\\) [[676]]</p>",
+                "<p>Kuadrat sisi yang diketahui: \\(24^2 =\\) [[576]]</p>",
+                "<p>Selisihnya: \\(a^2 =\\) [[100]]</p>",
+                "<p>Jadi \\(a =\\) [[10]] cm.</p>"
+              ]
+            },
+            {
+              "judul": "Giliranmu",
+              "question": "<p>Sisi miring sebuah segitiga siku-siku 25&nbsp;cm. Salah satu sisi siku-sikunya 7&nbsp;cm. Berapa panjang sisi yang lain?</p>",
+              "jawab": "24",
+              "satuan": "cm",
+              "keliru": [
+                {
+                  "jawab": "18",
+                  "html": "Yang dikurangkan adalah kuadratnya, bukan panjangnya."
+                },
+                {
+                  "jawab": "576",
+                  "html": "Itu baru kuadratnya. Ambil akarnya."
+                },
+                {
+                  "jawab": "25,96",
+                  "html": "Kamu menjumlahkan. Sisi miringnya sudah diketahui, jadi kuadratnya dikurangkan."
+                }
+              ],
+              "bahas": "\\(\\sqrt{25^2 - 7^2} = \\sqrt{625 - 49} = \\sqrt{576} = 24\\) cm."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Periksa sebelum menghitung"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Langsung menjumlahkan",
+              "salah": "Sisi miring 15 dan sisi siku-siku 9, jadi sisi lainnya \\(\\sqrt{225 + 81}\\)",
+              "benar": "Sisi lainnya \\(\\sqrt{225 - 81} = 12\\)",
+              "html": "<p>Sisi siku-siku tidak mungkin lebih panjang daripada sisi miring. Pakai ini untuk memeriksa hasilmu.</p>"
+            },
+            {
+              "judul": "Mengkuadratkan sebagian",
+              "salah": "\\((3x)^2 = 3x^2\\)",
+              "benar": "\\((3x)^2 = 9x^2\\)",
+              "html": "<p>Kalau panjang sisinya memuat huruf, angka di depannya ikut dikuadratkan.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Sisi siku-siku sebuah segitiga 6 cm dan 8 cm. Panjang sisi miringnya adalah ....",
+          "question": "<p>Segitiga \\(PQR\\) siku-siku di \\(Q\\). Persamaan yang benar adalah&nbsp;…</p>",
           "options": {
-            "A": "10 cm",
-            "B": "14 cm",
-            "C": "√28 cm",
-            "D": "100 cm"
+            "A": "\\(PQ^2 = PR^2 + QR^2\\)",
+            "B": "\\(QR^2 = PQ^2 + PR^2\\)",
+            "C": "\\(PR^2 = PQ^2 + QR^2\\)",
+            "D": "\\(PR = PQ + QR\\)"
           },
-          "answer": "A",
-          "hint": "Kuadratkan, jumlahkan, lalu akarkan.",
-          "explanation": "\\(\\sqrt{36 + 64} = \\sqrt{100} = 10\\) cm. 14 cm diperoleh jika sisinya langsung dijumlahkan."
+          "answer": "C",
+          "hint": "Sisi mana yang tidak menyentuh titik \\(Q\\)?",
+          "explanation": "Sisi di depan \\(Q\\) adalah \\(PR\\), jadi \\(PR\\) sisi miringnya."
         },
         {
           "type": "check",
-          "question": "Pada segitiga 30°–60°–90°, sisi miringnya 10 cm. Panjang sisi di depan sudut 30° adalah ....",
+          "question": "<p>Sisi siku-siku sebuah segitiga 5&nbsp;cm dan 7&nbsp;cm. Panjang sisi miringnya&nbsp;…</p>",
           "options": {
-            "A": "5 cm",
-            "B": "\\(5\\sqrt3\\) cm",
-            "C": "\\(10\\sqrt3\\) cm",
-            "D": "20 cm"
+            "A": "12&nbsp;cm",
+            "B": "\\(\\sqrt{24}\\) cm",
+            "C": "74&nbsp;cm",
+            "D": "\\(\\sqrt{74}\\) cm"
           },
-          "answer": "A",
-          "hint": "Perbandingannya 1 : √3 : 2.",
-          "explanation": "Sisi di depan 30° adalah setengah sisi miring: 5 cm."
+          "answer": "D",
+          "hint": "Jumlahkan kuadratnya, lalu akarkan.",
+          "explanation": "\\(5^2 + 7^2 = 25 + 49 = 74\\), jadi panjangnya \\(\\sqrt{74}\\) cm, sekitar 8,6&nbsp;cm."
+        },
+        {
+          "type": "check",
+          "question": "<p>Sisi siku-siku sebuah segitiga \\(3x\\) cm dan 8&nbsp;cm, sedangkan sisi miringnya 10&nbsp;cm. Nilai \\(x\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "6",
+            "B": "2",
+            "C": "12",
+            "D": "4"
+          },
+          "answer": "B",
+          "hint": "Cari dulu panjang sisi \\(3x\\).",
+          "explanation": "\\((3x)^2 = 100 - 64 = 36\\), jadi \\(3x = 6\\) dan \\(x = 2\\)."
         }
       ]
     },
     {
       "id": "tripel-pythagoras",
-      "title": "Tripel Pythagoras dan Kelipatannya",
-      "kind": "latihan",
-      "duration": "2 menit",
+      "title": "Tripel Pythagoras",
+      "kind": "simulasi",
+      "duration": "11 menit",
+      "ringkas": "Tali dengan 12 ruas yang sama bisa membuat sudut siku-siku. Tidak perlu busur atau penggaris siku.",
+      "pola": "matematika",
+      "sampul": "gambar/buka-tali.webp",
+      "skrip": "segitiga",
+      "soal": [
+        [
+          3
+        ]
+      ],
       "blocks": [
+        {
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Membuat siku dengan tali"
+        },
+        {
+          "type": "image",
+          "src": "gambar/buka-tali.webp",
+          "alt": "Dua anak merentangkan tali bersimpul pada tiga pasak di lapangan",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Tali ini punya 12 ruas yang sama panjang. Direntangkan 3, 4, dan 5 ruas, sudutnya tepat siku-siku.</p>"
+        },
+        {
+          "type": "tebak",
+          "id": "panjang",
+          "question": "<p>Sekarang talinya 36 ruas. Berapa ruas tiap sisinya supaya tetap siku-siku?</p>",
+          "options": [
+            "11, 12, 13, karena tiap sisi ditambah 8",
+            "9, 12, 15, karena tiap sisi dikali 3",
+            "12, 12, 12, supaya adil"
+          ],
+          "benar": 1,
+          "terbukti": "Dikali 3 berarti segitiganya hanya diperbesar. Bentuk dan sudutnya tetap.",
+          "meleset": "Ditambah sama banyak mengubah bentuknya. Kalau dikali 3 menjadi 9, 12, 15, segitiganya hanya diperbesar."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Bagi 12 ruas"
+        },
+        {
+          "type": "alat",
+          "nama": "tali",
+          "title": "Tali 12 ruas",
+          "caption": "<p>Atur dua sisinya. Sisa ruasnya menjadi sisi ketiga.</p>",
+          "misi": [
+            {
+              "k": "siku",
+              "t": "Bentuk segitiga yang punya sudut siku-siku"
+            },
+            {
+              "k": "sama",
+              "t": "Bentuk segitiga sama sisi"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Dari semua pembagian 12 ruas, hanya 3, 4, 5 yang menghasilkan siku-siku.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Diperbesar, sudutnya tetap"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 202\" role=\"img\" aria-label=\"Segitiga 3, 4, 5 dengan versi tiga kali dan lima kali lebih besar: 9, 12, 15 dan 15, 20, 25. Bentuknya sama\"><polygon points=\"24.0,170.0 51.6,170.0 24.0,149.3\" fill=\"var(--w-d)\" fill-opacity=\"0.18\" stroke=\"var(--ink)\" stroke-width=\"2.6\" stroke-linejoin=\"round\"/><path d=\"M32 170v-8h-8\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"2\"/><text x=\"37.824\" y=\"190\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"var(--w-d)\">4</text><text x=\"18\" y=\"164.632\" text-anchor=\"end\" font-size=\"14\" font-weight=\"800\" fill=\"var(--w-d)\">3</text><text x=\"43.824\" y=\"154.632\" text-anchor=\"start\" font-size=\"14\" font-weight=\"800\" fill=\"var(--w-d)\">5</text><polygon points=\"84.0,170.0 166.9,170.0 84.0,107.8\" fill=\"var(--w-s)\" fill-opacity=\"0.18\" stroke=\"var(--ink)\" stroke-width=\"2.6\" stroke-linejoin=\"round\"/><path d=\"M92 170v-8h-8\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"2\"/><text x=\"125.472\" y=\"190\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"var(--w-s)\">12</text><text x=\"78\" y=\"143.89600000000002\" text-anchor=\"end\" font-size=\"14\" font-weight=\"800\" fill=\"var(--w-s)\">9</text><text x=\"131.47199999999998\" y=\"133.89600000000002\" text-anchor=\"start\" font-size=\"14\" font-weight=\"800\" fill=\"var(--w-s)\">15</text><polygon points=\"208.0,170.0 346.2,170.0 208.0,66.3\" fill=\"var(--w-j)\" fill-opacity=\"0.18\" stroke=\"var(--ink)\" stroke-width=\"2.6\" stroke-linejoin=\"round\"/><path d=\"M216 170v-8h-8\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"2\"/><text x=\"277.12\" y=\"190\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"var(--w-j)\">20</text><text x=\"202\" y=\"123.16\" text-anchor=\"end\" font-size=\"14\" font-weight=\"800\" fill=\"var(--w-j)\">15</text><text x=\"283.12\" y=\"113.16\" text-anchor=\"start\" font-size=\"14\" font-weight=\"800\" fill=\"var(--w-j)\">25</text></svg>",
+          "caption": "Kalau semua sisi dikali bilangan yang sama, bentuknya tidak berubah."
+        },
+        {
+          "type": "text",
+          "html": "<p>Dikali 3, kuadrat setiap sisi menjadi 9 kali lipat. Kedua ruas persamaannya sama-sama 9 kali lipat, jadi tetap sama.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Tiga bilangan asli"
+        },
+        {
+          "type": "callout",
+          "variant": "definisi",
+          "title": "Tripel Pythagoras",
+          "html": "<p>Tiga <b>bilangan asli</b> \\(a\\), \\(b\\), \\(c\\) yang memenuhi \\(a^2 + b^2 = c^2\\), dengan \\(c\\) yang terbesar. Kalau semuanya dikali bilangan asli yang sama, hasilnya tripel juga.</p>"
+        },
         {
           "type": "callout",
           "variant": "info",
-          "title": "Tripel Pythagoras",
-          "html": "<p>Tiga bilangan asli a, b, c yang memenuhi \\(a^2 + b^2 = c^2\\) disebut <b>tripel Pythagoras</b>. Contoh: (3, 4, 5), (5, 12, 13), (8, 15, 17), (7, 24, 25).</p><p>Kelipatannya juga tripel: (6, 8, 10), (9, 12, 15), (10, 24, 26).</p>"
+          "title": "Membuat tripel dari bilangan ganjil",
+          "html": "<p>Ambil bilangan ganjil mulai dari 3, misalnya 7. Kuadratnya 49. Pecah menjadi dua bilangan berurutan: \\(24 + 25\\). Tripelnya 7, 24, 25. Cara ini gagal untuk bilangan genap karena kuadratnya genap.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Dari melihat sampai bisa sendiri",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Memeriksa tripel",
+              "question": "<p>Apakah 20, 21, 29 tripel Pythagoras?</p>",
+              "steps": [
+                "<p>Bilangan terbesar 29. \\(29^2 = 841\\)</p>",
+                "<p>\\(20^2 + 21^2 = 400 + 441 = 841\\)</p>",
+                "<p>Sama, dan ketiganya bilangan asli. Jadi ya, itu tripel.</p>"
+              ]
+            },
+            {
+              "judul": "Memakai kelipatan",
+              "question": "<p>Sisi siku-siku sebuah segitiga 18&nbsp;cm dan 24&nbsp;cm. Cari sisi miringnya tanpa mengkuadratkan.</p>",
+              "steps": [
+                "<p>Faktor terbesar yang sama dari 18 dan 24: [[6]]</p>",
+                "<p>\\(18 = 6 \\times 3\\) dan \\(24 = 6 \\times\\) [[4]]</p>",
+                "<p>Polanya 3, 4, 5, jadi sisi miringnya \\(6 \\times 5 =\\) [[30]] cm.</p>"
+              ]
+            },
+            {
+              "judul": "Giliranmu",
+              "question": "<p>Sisi miring sebuah segitiga siku-siku 75&nbsp;cm dan salah satu sisi siku-sikunya 21&nbsp;cm. Berapa sisi yang lain?</p>",
+              "jawab": "72",
+              "satuan": "cm",
+              "keliru": [
+                {
+                  "jawab": "54",
+                  "html": "Itu selisih panjangnya. Pakai kuadrat atau cari pola tripelnya."
+                },
+                {
+                  "jawab": "24",
+                  "html": "Itu masih sisi pada tripel dasarnya. Kalikan 3."
+                },
+                {
+                  "jawab": "45",
+                  "html": "Polanya bukan 3, 4, 5. Bagi 21 dan 75 dengan 3 dulu."
+                }
+              ],
+              "bahas": "\\(21 = 3 \\times 7\\) dan \\(75 = 3 \\times 25\\). Tripel dasarnya 7, 24, 25, jadi sisi lainnya \\(3 \\times 24 = 72\\) cm."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Dikali, bukan ditambah"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Menambah bilangan yang sama",
+              "salah": "3, 4, 5 tripel, jadi 4, 5, 6 juga tripel",
+              "benar": "3, 4, 5 tripel, jadi 9, 12, 15 juga tripel",
+              "html": "<p>Menambah 1 pada tiap sisi mengubah bentuk segitiganya.</p>"
+            },
+            {
+              "judul": "Bilangan terbesar ikut dijumlahkan",
+              "salah": "Memeriksa \\(41^2 + 9^2\\) untuk 9, 40, 41",
+              "benar": "Memeriksa \\(9^2 + 40^2\\), lalu membandingkannya dengan \\(41^2\\)",
+              "html": "<p>Bilangan terbesar selalu berdiri sendiri.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Kelompok bilangan berikut yang merupakan tripel Pythagoras adalah ....",
+          "question": "<p>Hanya satu pilihan yang memenuhi syarat tripel. Pilihan mana?</p>",
           "options": {
-            "A": "(6, 7, 9)",
-            "B": "(5, 11, 13)",
-            "C": "(8, 15, 17)",
-            "D": "(4, 5, 6)"
+            "A": "5, 6, 7",
+            "B": "9, 10, 14",
+            "C": "7, 12, 15",
+            "D": "11, 60, 61"
+          },
+          "answer": "D",
+          "hint": "Kuadratkan bilangan ganjil terkecilnya, lalu pecah menjadi dua bilangan berurutan.",
+          "explanation": "\\(11^2 = 121 = 60 + 61\\). Periksa: \\(121 + 3.600 = 3.721 = 61^2\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Sebuah segitiga punya sisi 1,5&nbsp;m, 2&nbsp;m, dan 2,5&nbsp;m. Pernyataan yang benar adalah&nbsp;…</p>",
+          "options": {
+            "A": "Segitiganya siku-siku, tetapi 1,5; 2; 2,5 bukan tripel Pythagoras",
+            "B": "Segitiganya siku-siku dan 1,5; 2; 2,5 tripel Pythagoras",
+            "C": "Segitiganya tidak siku-siku karena ada bilangan desimal",
+            "D": "Tidak bisa diketahui tanpa busur"
+          },
+          "answer": "A",
+          "hint": "Baca lagi syarat bilangannya.",
+          "explanation": "\\(1{,}5^2 + 2^2 = 6{,}25 = 2{,}5^2\\), jadi segitiganya siku-siku. Tripel Pythagoras harus terdiri atas bilangan asli."
+        },
+        {
+          "type": "check",
+          "question": "<p>Bilangan 12, 35, 37 adalah tripel Pythagoras. Mana yang pasti tripel juga?</p>",
+          "options": {
+            "A": "14, 37, 39",
+            "B": "22, 45, 47",
+            "C": "24, 70, 74",
+            "D": "12, 70, 74"
           },
           "answer": "C",
-          "hint": "Periksa apakah kuadrat terbesar sama dengan jumlah dua kuadrat lainnya.",
-          "explanation": "\\(8^2 + 15^2 = 64 + 225 = 289 = 17^2\\)."
+          "hint": "Semua bilangannya harus dikali bilangan yang sama.",
+          "explanation": "\\(24, 70, 74\\) adalah dua kali \\(12, 35, 37\\)."
         }
       ]
     },
     {
       "id": "kebalikan-teorema-pythagoras",
-      "title": "Kebalikan Teorema Pythagoras: Menguji Jenis Segitiga",
-      "kind": "artikel",
-      "duration": "3 menit",
+      "title": "Memeriksa Sudut dengan Meteran",
+      "kind": "simulasi",
+      "duration": "11 menit",
+      "ringkas": "Dari panjang ketiga sisinya, kamu bisa tahu sebuah segitiga lancip, siku-siku, atau tumpul.",
+      "pola": "matematika",
+      "sampul": "gambar/buka-bingkai.webp",
+      "skrip": "segitiga",
+      "soal": [
+        [
+          4
+        ]
+      ],
       "blocks": [
         {
-          "type": "text",
-          "html": "<table><tr><th>Konsep</th><th>Inti</th></tr><tr><td>Teorema Pythagoras</td><td>\\(c^2 = a^2 + b^2\\), c sisi miring (terpanjang).</td></tr><tr><td>Mencari sisi siku-siku</td><td>\\(a^2 = c^2 - b^2\\).</td></tr><tr><td>Tripel Pythagoras</td><td>(3, 4, 5), (5, 12, 13), (8, 15, 17), (7, 24, 25), dan kelipatannya.</td></tr><tr><td>Jenis segitiga</td><td>\\(c^2 = a^2 + b^2\\) siku-siku, \\(&lt;\\) lancip, \\(&gt;\\) tumpul.</td></tr><tr><td>Segitiga istimewa</td><td>45°–45°–90°: 1 : 1 : √2. 30°–60°–90°: 1 : √3 : 2.</td></tr><tr><td>Jarak dua titik</td><td>\\(\\sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}\\).</td></tr></table>"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Bingkai mana yang siku?"
         },
         {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Tentukan jenis segitiga dengan sisi 7 cm, 8 cm, dan 12 cm.</p>",
-          "steps": [
-            "Sisi terpanjang 12: \\(12^2 = 144\\).",
-            "\\(7^2 + 8^2 = 49 + 64 = 113\\).",
-            "144 &gt; 113, jadi segitiga tumpul."
+          "type": "image",
+          "src": "gambar/buka-bingkai.webp",
+          "alt": "Dua bingkai kayu bersandar di dinding, yang kanan agak miring, dan meteran di lantai",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Panjang papan kedua bingkai ini sama. Tukangnya hanya membawa meteran.</p>"
+        },
+        {
+          "type": "tebak",
+          "id": "ukur",
+          "question": "<p>Apa yang perlu diukur untuk memastikan sudut bingkainya 90°?</p>",
+          "options": [
+            "Keliling bingkainya",
+            "Diagonalnya",
+            "Tebal papannya"
           ],
-          "answer": "segitiga tumpul"
+          "benar": 1,
+          "terbukti": "Kelilingnya sama walau bingkainya miring. Panjang diagonalnya berubah.",
+          "meleset": "Ukuran itu tetap sama walau bingkainya miring. Yang berubah adalah panjang diagonalnya."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Panjangkan satu sisi"
+        },
+        {
+          "type": "alat",
+          "nama": "sudut",
+          "title": "Sisi 9 dan 12",
+          "caption": "<p>Dua sisi ini panjangnya tetap. Ubah sisi \\(c\\), lalu bandingkan kedua batang di bawah gambar.</p>",
+          "misi": [
+            {
+              "k": "siku",
+              "t": "Buat sudutnya tepat 90°"
+            },
+            {
+              "k": "lancip",
+              "t": "Buat \\(c\\) paling panjang 6"
+            },
+            {
+              "k": "tumpul",
+              "t": "Buat \\(c\\) paling pendek 18"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Sisi di depan sudut ikut membuka"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 174\" role=\"img\" aria-label=\"Segitiga lancip: c² lebih kecil. Segitiga siku-siku: c² sama. Segitiga tumpul: c² lebih besar daripada a² + b²\"><text x=\"62\" y=\"26\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"var(--w-d)\">Lancip</text><polygon points=\"34.0,130.0 96.0,130.0 60.8,69.7\" fill=\"var(--w-d)\" fill-opacity=\"0.16\" stroke=\"var(--ink)\" stroke-width=\"2.6\" stroke-linejoin=\"round\"/><line x1=\"96.0\" y1=\"130.0\" x2=\"60.8\" y2=\"69.7\" stroke=\"var(--w-d)\" stroke-width=\"4.4\" stroke-linecap=\"round\"/><path d=\"M49 130A15 15 0 0 0 40.1 116.3\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"2\"/><text x=\"62\" y=\"160\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">c² &lt; a² + b²</text><text x=\"180\" y=\"26\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"var(--w-s)\">Siku-siku</text><polygon points=\"152.0,130.0 214.0,130.0 152.0,64.0\" fill=\"var(--w-s)\" fill-opacity=\"0.16\" stroke=\"var(--ink)\" stroke-width=\"2.6\" stroke-linejoin=\"round\"/><line x1=\"214.0\" y1=\"130.0\" x2=\"152.0\" y2=\"64.0\" stroke=\"var(--w-s)\" stroke-width=\"4.4\" stroke-linecap=\"round\"/><path d=\"M163 130v-11h-11\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"2\"/><text x=\"180\" y=\"160\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">c² = a² + b²</text><text x=\"290\" y=\"26\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"var(--w-j)\">Tumpul</text><polygon points=\"286.0,130.0 348.0,130.0 251.0,74.0\" fill=\"var(--w-j)\" fill-opacity=\"0.16\" stroke=\"var(--ink)\" stroke-width=\"2.6\" stroke-linejoin=\"round\"/><line x1=\"348.0\" y1=\"130.0\" x2=\"251.0\" y2=\"74.0\" stroke=\"var(--w-j)\" stroke-width=\"4.4\" stroke-linecap=\"round\"/><path d=\"M301 130A15 15 0 0 0 278.1 117.3\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"2\"/><text x=\"290\" y=\"160\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">c² &gt; a² + b²</text></svg>",
+          "caption": "Makin lebar sudutnya, makin panjang sisi di depannya."
+        },
+        {
+          "type": "text",
+          "html": "<p>Dengan dua sisi tetap, setiap panjang \\(c\\) hanya cocok dengan satu ukuran sudut. Sudut 90° menghasilkan \\(c^2 = a^2 + b^2\\). Jadi kalau persamaan itu terpenuhi, sudutnya pasti 90°. Inilah kebalikan Teorema Pythagoras.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Bandingkan dengan kuadrat terbesar"
+        },
+        {
+          "type": "callout",
+          "variant": "rumus",
+          "title": "Menentukan jenis segitiga",
+          "html": "<p>Dengan \\(c\\) sisi <b>terpanjang</b>:</p>\n<ul><li>\\(c^2 &lt; a^2 + b^2\\): segitiga lancip</li><li>\\(c^2 = a^2 + b^2\\): segitiga siku-siku</li><li>\\(c^2 &gt; a^2 + b^2\\): segitiga tumpul</li></ul>"
+        },
+        {
+          "type": "text",
+          "html": "<p>Periksa dulu apakah sisinya bisa membentuk segitiga. Jumlah dua sisi terpendek harus lebih besar daripada sisi terpanjang.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Dari melihat sampai bisa sendiri",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Membandingkan kuadrat",
+              "question": "<p>Segitiga dengan sisi 8, 9, dan 12 termasuk jenis apa?</p>",
+              "steps": [
+                "<p>Sisi terpanjang 12, jadi \\(c^2 = 144\\).</p>",
+                "<p>\\(8^2 + 9^2 = 64 + 81 = 145\\)</p>",
+                "<p>\\(144 &lt; 145\\), jadi segitiganya lancip. Sudut terbesarnya sedikit di bawah 90°.</p>"
+              ]
+            },
+            {
+              "judul": "Memeriksa sisi lain",
+              "question": "<p>Bagaimana dengan sisi 10, 11, dan 15?</p>",
+              "steps": [
+                "<p>\\(c^2 = 15^2 =\\) [[225]]</p>",
+                "<p>\\(10^2 + 11^2 =\\) [[221]]</p>",
+                "<p>Kuadrat terbesarnya lebih besar [[4]], jadi segitiganya tumpul.</p>"
+              ]
+            },
+            {
+              "judul": "Giliranmu",
+              "question": "<p>Bingkai jendela lebarnya 48&nbsp;cm dan tingginya 20&nbsp;cm. Berapa panjang diagonal yang membuktikan sudutnya 90°?</p>",
+              "jawab": "52",
+              "satuan": "cm",
+              "keliru": [
+                {
+                  "jawab": "68",
+                  "html": "Itu jumlah lebar dan tinggi. Jumlahkan kuadratnya."
+                },
+                {
+                  "jawab": "43,6",
+                  "html": "Kamu mengurangkan. Diagonal adalah sisi terpanjang."
+                },
+                {
+                  "jawab": "2704",
+                  "html": "Itu kuadrat diagonalnya. Ambil akarnya."
+                }
+              ],
+              "bahas": "\\(\\sqrt{48^2 + 20^2} = \\sqrt{2.304 + 400} = \\sqrt{2.704} = 52\\) cm."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Pilih sisi terpanjang dulu"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Salah memilih c",
+              "salah": "Untuk sisi 12, 9, 8, bandingkan \\(8^2\\) dengan \\(12^2 + 9^2\\)",
+              "benar": "Bandingkan \\(12^2\\) dengan \\(9^2 + 8^2\\)",
+              "html": "<p>Urutan penulisannya bisa apa saja. Carilah yang terpanjang.</p>"
+            },
+            {
+              "judul": "Tertukar tanda",
+              "salah": "\\(c^2\\) lebih besar berarti segitiga lancip",
+              "benar": "\\(c^2\\) lebih besar berarti segitiga tumpul",
+              "html": "<p>Bayangkan sudutnya dibuka. Sisi di depannya memanjang.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "title": "Cek Pemahaman",
-          "question": "Di antara kelompok tiga bilangan panjang sisi berikut, kelompok manakah yang dapat membentuk segitiga siku-siku (Tripel Pythagoras)?",
+          "question": "<p>Segitiga dengan sisi 6&nbsp;cm, 9&nbsp;cm, dan 10&nbsp;cm termasuk segitiga&nbsp;…</p>",
           "options": {
-            "A": "8 cm, 15 cm, dan 18 cm",
-            "B": "6 cm, 8 cm, dan 11 cm",
-            "C": "7 cm, 24 cm, dan 26 cm",
-            "D": "9 cm, 12 cm, dan 15 cm"
+            "A": "siku-siku",
+            "B": "lancip",
+            "C": "tumpul",
+            "D": "tidak bisa dibentuk"
           },
-          "answer": "D",
-          "hint": "Periksa apakah berlaku a² + b² = c² pada sisi terpanjang c.",
-          "explanation": "Untuk 9, 12, 15: 9² + 12² = 81 + 144 = 225, dan 15² = 225 (kelipatan 3 dari tripel dasar 3, 4, 5). Pilihan A (64 + 225 = 289 ≠ 324), C (36 + 64 = 100 ≠ 121), D (49 + 576 = 625 ≠ 676)."
+          "answer": "B",
+          "hint": "Bandingkan \\(10^2\\) dengan \\(6^2 + 9^2\\).",
+          "explanation": "\\(100 &lt; 36 + 81 = 117\\), jadi segitiganya lancip."
+        },
+        {
+          "type": "check",
+          "question": "<p>Sisi sebuah segitiga \\(\\sqrt{2}\\), \\(\\sqrt{3}\\), dan \\(\\sqrt{5}\\). Segitiga itu&nbsp;…</p>",
+          "options": {
+            "A": "lancip, karena sisinya bukan bilangan bulat",
+            "B": "tumpul, karena \\(\\sqrt{5}\\) paling besar",
+            "C": "siku-siku, karena \\(2 + 3 = 5\\)",
+            "D": "tidak bisa dibentuk"
+          },
+          "answer": "C",
+          "hint": "Kuadrat dari \\(\\sqrt{2}\\) adalah 2.",
+          "explanation": "Kuadrat sisinya 2, 3, dan 5. Karena \\(2 + 3 = 5\\), segitiganya siku-siku."
+        },
+        {
+          "type": "check",
+          "question": "<p>Lebar pintu lemari 45&nbsp;cm dan tingginya 60&nbsp;cm. Diagonal yang terukur 77&nbsp;cm. Sudut di depan diagonal itu&nbsp;…</p>",
+          "options": {
+            "A": "lebih dari 90°",
+            "B": "tepat 90°",
+            "C": "kurang dari 90°",
+            "D": "60°"
+          },
+          "answer": "A",
+          "hint": "Hitung diagonal yang seharusnya.",
+          "explanation": "Kalau siku-siku, diagonalnya \\(\\sqrt{45^2 + 60^2} = 75\\) cm. Diagonal aslinya lebih panjang, jadi sudutnya lebih dari 90°."
         }
       ]
     },
     {
       "id": "segitiga-istimewa-45-45-90",
-      "title": "Perbandingan Sisi Segitiga Siku-Siku Khusus 45°-45°-90° (Isosceles)",
+      "title": "Segitiga Setengah Persegi",
       "kind": "simulasi",
-      "duration": "5 menit",
+      "duration": "11 menit",
+      "ringkas": "Potong persegi menurut diagonalnya. Sisi miringnya selalu akar dua kali sisi siku-sikunya.",
+      "pola": "matematika",
+      "sampul": "gambar/buka-roti.webp",
+      "skrip": "segitiga",
+      "soal": [
+        [
+          5,
+          11
+        ]
+      ],
       "blocks": [
         {
-          "type": "text",
-          "html": "<p>Dua segitiga siku-siku sering muncul pada potongan persegi dan segitiga sama sisi. Perbandingan sisinya selalu tetap, sehingga kita bisa menghitung sisi tanpa teorema Pythagoras setiap kali.</p>"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Roti dipotong miring"
         },
         {
           "type": "image",
-          "src": "gambar/segitiga-istimewa.svg",
-          "alt": "Segitiga 45-45-90 dengan perbandingan sisi 1 : 1 : akar 2, dan segitiga 30-60-90 dengan perbandingan 1 : akar 3 : 2",
-          "width": 640,
-          "caption": "Perbandingan sisi segitiga istimewa."
+          "src": "gambar/buka-roti.webp",
+          "alt": "Roti tawar berbentuk persegi dipotong menurut diagonalnya di atas talenan",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Roti ini berbentuk persegi dengan sisi 12&nbsp;cm.</p>"
+        },
+        {
+          "type": "tebak",
+          "id": "potongan",
+          "question": "<p>Berapa kira-kira panjang garis potongnya?</p>",
+          "options": [
+            "12&nbsp;cm, sama dengan sisi roti",
+            "17&nbsp;cm",
+            "24&nbsp;cm, dua kali sisi roti"
+          ],
+          "benar": 1,
+          "terbukti": "Diagonalnya \\(\\sqrt{12^2 + 12^2} = \\sqrt{288}\\), sekitar 17&nbsp;cm.",
+          "meleset": "Diagonal lebih panjang daripada satu sisi, tetapi lebih pendek daripada dua sisi. \\(\\sqrt{12^2 + 12^2}\\) sekitar 17&nbsp;cm."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Ubah ukuran perseginya"
         },
         {
           "type": "sim",
           "src": "sim/persegi-sisi.html",
           "title": "Persegi pada sisi segitiga",
-          "height": 500,
-          "caption": "Geser B dan C. Bandingkan luas persegi merah dengan jumlah luas persegi biru dan oranye. Lalu hilangkan centang <b>Kunci sudut A siku-siku</b>: apa yang terjadi jika sudut A lancip atau tumpul?"
+          "height": 640,
+          "caption": "Buat kedua sisi siku-sikunya sama panjang, misalnya 3 dan 3, lalu 4 dan 4. Bandingkan luas persegi besar dengan satu persegi kecil."
         },
         {
-          "type": "example",
-          "title": "Contoh soal 1",
-          "question": "<p>Diagonal sebuah persegi 10 cm. Tentukan panjang sisi dan luas persegi.</p>",
-          "steps": [
-            "Diagonal membagi persegi menjadi dua segitiga 45°–45°–90°, sehingga diagonal = sisi × \\(\\sqrt2\\).",
-            "Sisi = \\(\\dfrac{10}{\\sqrt2} = 5\\sqrt2\\) cm.",
-            "Luas = \\((5\\sqrt2)^2 = 50\\) cm²."
-          ],
-          "answer": "sisi \\(5\\sqrt2\\) cm, luas 50 cm²"
+          "type": "text",
+          "html": "<p>Luas persegi di sisi miring selalu <b>dua kali</b> luas persegi di satu sisi siku-siku.</p>"
         },
         {
-          "type": "example",
-          "title": "Contoh soal 2",
-          "question": "<p>Kerangka atap berbentuk segitiga sama kaki dengan lebar alas 8 m dan tinggi 3 m. Berapa panjang setiap kaso miringnya?</p>",
-          "steps": [
-            "Tiang tengah membagi alas menjadi dua bagian 4 m.",
-            "Kaso = \\(\\sqrt{4^2 + 3^2} = \\sqrt{25} = 5\\) m."
-          ],
-          "answer": "5 m"
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Setengah persegi"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 200\" role=\"img\" aria-label=\"Persegi bersisi a dibelah menurut diagonalnya. c² = a² + a² = 2a², jadi c = a√2\"><polygon points=\"38.0,34.0 168.0,34.0 168.0,164.0 38.0,164.0\" fill=\"var(--w-d)\" fill-opacity=\"0.05\" stroke=\"var(--line-2)\" stroke-width=\"2.6\" stroke-linejoin=\"round\"/><polygon points=\"38.0,164.0 168.0,164.0 168.0,34.0\" fill=\"var(--w-d)\" fill-opacity=\"0.16\" stroke=\"var(--ink)\" stroke-width=\"2.6\" stroke-linejoin=\"round\"/><path d=\"M155 164v-13h13\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"2\"/><text x=\"103\" y=\"186\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"800\" fill=\"var(--ink)\">a</text><text x=\"182\" y=\"104\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"800\" fill=\"var(--ink)\">a</text><text x=\"88\" y=\"92\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"800\" fill=\"var(--w-j)\">c</text><line x1=\"38.0\" y1=\"164.0\" x2=\"168.0\" y2=\"34.0\" stroke=\"var(--w-j)\" stroke-width=\"4\" stroke-linecap=\"round\"/><text x=\"62\" y=\"158\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--ink)\">45°</text><text x=\"152\" y=\"62\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--ink)\">45°</text><text x=\"216\" y=\"62\" text-anchor=\"start\" font-size=\"16\" font-weight=\"700\" fill=\"var(--ink)\">c² = a² + a²</text><text x=\"216\" y=\"92\" text-anchor=\"start\" font-size=\"16\" font-weight=\"700\" fill=\"var(--ink)\">c² = 2a²</text><text x=\"216\" y=\"124\" font-size=\"19\" font-weight=\"800\" fill=\"var(--w-j)\">c = a√2</text></svg>",
+          "caption": "Diagonal membagi persegi menjadi dua segitiga siku-siku sama kaki."
+        },
+        {
+          "type": "text",
+          "html": "<p>Sudut persegi 90° terbagi dua sama besar, jadi sudut lancipnya masing-masing 45°.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Kalikan atau bagi dengan \\(\\sqrt{2}\\)"
+        },
+        {
+          "type": "callout",
+          "variant": "rumus",
+          "title": "Segitiga 45°–45°–90°",
+          "html": "\\[a : a : c = 1 : 1 : \\sqrt{2}\\]\n<ul><li>\\(a\\): kedua sisi siku-siku, sama panjang</li><li>\\(c = a\\sqrt{2}\\): sisi miring, dengan \\(\\sqrt{2} \\approx 1{,}41\\)</li></ul>"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 254\" role=\"img\" aria-label=\"Roda Theodorus: sepuluh segitiga siku-siku bersambungan dengan sisi luar 1. Sisi miringnya √2, √3, sampai √11\"><polygon points=\"196.0,108.0 233.0,108.0 233.0,71.0\" fill=\"var(--w-s)\" fill-opacity=\"0.18\" stroke=\"var(--ink)\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><polygon points=\"196.0,108.0 233.0,71.0 206.8,44.8\" fill=\"var(--w-j)\" fill-opacity=\"0.18\" stroke=\"var(--ink)\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><polygon points=\"196.0,108.0 206.8,44.8 170.4,38.6\" fill=\"var(--w-d)\" fill-opacity=\"0.18\" stroke=\"var(--ink)\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><polygon points=\"196.0,108.0 170.4,38.6 135.7,51.4\" fill=\"var(--w-s)\" fill-opacity=\"0.18\" stroke=\"var(--ink)\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><polygon points=\"196.0,108.0 135.7,51.4 110.3,78.4\" fill=\"var(--w-j)\" fill-opacity=\"0.18\" stroke=\"var(--ink)\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><polygon points=\"196.0,108.0 110.3,78.4 98.3,113.3\" fill=\"var(--w-d)\" fill-opacity=\"0.18\" stroke=\"var(--ink)\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><polygon points=\"196.0,108.0 98.3,113.3 100.3,150.3\" fill=\"var(--w-s)\" fill-opacity=\"0.18\" stroke=\"var(--ink)\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><polygon points=\"196.0,108.0 100.3,150.3 115.2,184.1\" fill=\"var(--w-j)\" fill-opacity=\"0.18\" stroke=\"var(--ink)\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><polygon points=\"196.0,108.0 115.2,184.1 140.6,211.1\" fill=\"var(--w-d)\" fill-opacity=\"0.18\" stroke=\"var(--ink)\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><polygon points=\"196.0,108.0 140.6,211.1 173.2,228.6\" fill=\"var(--w-s)\" fill-opacity=\"0.18\" stroke=\"var(--ink)\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><text x=\"241.9\" y=\"67.1\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"var(--ink)\">√2</text><text x=\"209.0\" y=\"37.4\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"var(--ink)\">√3</text><text x=\"166.0\" y=\"31.8\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"var(--ink)\">√4</text><text x=\"126.5\" y=\"47.8\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"var(--ink)\">√5</text><text x=\"98.5\" y=\"79.3\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"var(--ink)\">√6</text><text x=\"85.7\" y=\"119.0\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"var(--ink)\">√7</text><text x=\"88.8\" y=\"160.4\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"var(--ink)\">√8</text><text x=\"106.1\" y=\"197.8\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"var(--ink)\">√9</text><text x=\"134.7\" y=\"227.1\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"var(--ink)\">√10</text><text x=\"170.9\" y=\"245.9\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"var(--ink)\">√11</text><text x=\"214\" y=\"124\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"var(--ink)\">1</text><text x=\"242\" y=\"95\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"var(--ink)\">1</text></svg>",
+          "caption": "Roda Theodorus. Segitiga pertamanya siku-siku sama kaki."
+        },
+        {
+          "type": "text",
+          "html": "<p>Setiap segitiga baru memakai sisi miring sebelumnya, dengan sisi luar 1. Sisi miringnya menjadi \\(\\sqrt{3}\\), \\(\\sqrt{4}\\), dan seterusnya.</p>"
+        },
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "Catatan buku",
+          "html": "<p>Halaman 77 menyebut \\(AB\\) sebagai sisi siku-siku dan juga sisi miring. Pada gambarnya sisi miringnya \\(AC\\).</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Dari melihat sampai bisa sendiri",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Mencari sisi miring",
+              "question": "<p>Penggaris segitiga 45° punya dua sisi siku-siku sepanjang 8&nbsp;cm. Berapa sisi miringnya?</p>",
+              "steps": [
+                "<p>Sisi siku-sikunya sama panjang, jadi kalikan dengan \\(\\sqrt{2}\\).</p>",
+                "<p>Sisi miringnya \\(8\\sqrt{2}\\) cm.</p>",
+                "<p>\\(8 \\times 1{,}41 \\approx 11{,}3\\) cm.</p>"
+              ]
+            },
+            {
+              "judul": "Mencari sisi siku-siku",
+              "question": "<p>Sisi miringnya \\(9\\sqrt{2}\\) cm. Berapa sisi siku-sikunya?</p>",
+              "steps": [
+                "<p>Kebalikan dari dikali \\(\\sqrt{2}\\) adalah <b>dibagi</b> \\(\\sqrt{2}\\).</p>",
+                "<p>\\(9\\sqrt{2} : \\sqrt{2} =\\) [[9]] cm.</p>",
+                "<p>Periksa: \\(9^2 + 9^2 =\\) [[162]], sama dengan kuadrat sisi miringnya.</p>"
+              ]
+            },
+            {
+              "judul": "Giliranmu",
+              "question": "<p>Kain persegi dilipat menurut diagonalnya. Panjang lipatannya 20&nbsp;cm. Berapa sisi kainnya? Pakai \\(\\sqrt{2} \\approx 1{,}41\\) dan bulatkan satu angka di belakang koma.</p>",
+              "jawab": "14,1",
+              "satuan": "cm",
+              "keliru": [
+                {
+                  "jawab": "28,2",
+                  "html": "Lipatan adalah sisi miring, jadi dibagi \\(\\sqrt{2}\\), bukan dikali."
+                },
+                {
+                  "jawab": "10",
+                  "html": "Sisi persegi bukan setengah diagonalnya."
+                }
+              ],
+              "bahas": "\\(\\frac{20}{\\sqrt{2}} = \\frac{20\\sqrt{2}}{2} = 10\\sqrt{2} \\approx 14{,}1\\) cm."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Akar dua, bukan dua"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Sisi miring dianggap dua kali",
+              "salah": "Sisi siku-siku 7, jadi sisi miringnya 14",
+              "benar": "Sisi siku-siku 7, jadi sisi miringnya \\(7\\sqrt{2} \\approx 9{,}9\\)",
+              "html": "<p>Dua kali berarti berjalan lewat dua sisinya, bukan memotong.</p>"
+            },
+            {
+              "judul": "Dipakai untuk semua segitiga siku-siku",
+              "salah": "Sisi siku-siku 5 dan 6, jadi sisi miringnya \\(6\\sqrt{2}\\)",
+              "benar": "Sisi siku-siku 5 dan 6, jadi sisi miringnya \\(\\sqrt{61}\\)",
+              "html": "<p>Perbandingan ini hanya untuk sisi siku-siku yang sama panjang.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Sisi siku-siku sebuah segitiga sama kaki siku-siku \\(\\sqrt{18}\\) cm. Panjang sisi miringnya&nbsp;…</p>",
+          "options": {
+            "A": "\\(\\sqrt{20}\\) cm",
+            "B": "\\(2\\sqrt{18}\\) cm",
+            "C": "6&nbsp;cm",
+            "D": "36&nbsp;cm"
+          },
+          "answer": "C",
+          "hint": "Kuadrat dari \\(\\sqrt{18}\\) adalah 18.",
+          "explanation": "\\(c^2 = 18 + 18 = 36\\), jadi \\(c = 6\\) cm."
+        },
+        {
+          "type": "check",
+          "question": "<p>Sebuah segitiga siku-siku punya sudut 45°. Pernyataan yang pasti benar adalah&nbsp;…</p>",
+          "options": {
+            "A": "Sisi miringnya bilangan bulat",
+            "B": "Sisi miringnya dua kali sisi siku-siku",
+            "C": "Ketiga sisinya sama panjang",
+            "D": "Kedua sisi siku-sikunya sama panjang"
+          },
+          "answer": "D",
+          "hint": "Berapa sudut yang ketiga?",
+          "explanation": "Sudut ketiganya \\(180° - 90° - 45° = 45°\\). Dua sudutnya sama, jadi segitiganya sama kaki."
+        },
+        {
+          "type": "check",
+          "question": "<p>Sisi miring segitiga siku-siku sama kaki 14&nbsp;cm. Luas segitiga itu&nbsp;…</p>",
+          "options": {
+            "A": "98&nbsp;cm²",
+            "B": "49&nbsp;cm²",
+            "C": "196&nbsp;cm²",
+            "D": "\\(49\\sqrt{2}\\) cm²"
+          },
+          "answer": "B",
+          "hint": "Dari \\(2a^2 = 14^2\\), cari \\(a^2\\). Tidak perlu mencari \\(a\\).",
+          "explanation": "\\(2a^2 = 196\\), jadi \\(a^2 = 98\\). Luasnya \\(\\frac{1}{2}a^2 = 49\\) cm²."
         }
       ]
     },
     {
       "id": "segitiga-istimewa-30-60-90",
-      "title": "Perbandingan Sisi Segitiga Siku-Siku Khusus 30°-60°-90°",
-      "kind": "latihan",
-      "duration": "2 menit",
+      "title": "Segitiga Setengah Sama Sisi",
+      "kind": "simulasi",
+      "duration": "11 menit",
+      "ringkas": "Belah segitiga sama sisi menjadi dua. Dari satu sisi, dua sisi lainnya langsung ketahuan.",
+      "pola": "matematika",
+      "sampul": "gambar/buka-rambu.webp",
+      "skrip": "segitiga",
+      "soal": [
+        [
+          6,
+          10
+        ]
+      ],
       "blocks": [
         {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Segitiga sama sisi bersisi 8 cm. Tentukan tingginya.</p>",
-          "steps": [
-            "Garis tinggi membagi segitiga menjadi dua segitiga 30°–60°–90° dengan sisi miring 8 cm dan sisi terpendek 4 cm.",
-            "Tinggi berada di depan sudut 60°: \\(4\\sqrt3\\) cm."
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Setinggi apa segitiganya?"
+        },
+        {
+          "type": "image",
+          "src": "gambar/buka-rambu.webp",
+          "alt": "Seorang anak menunjuk rambu berbentuk segitiga sama sisi di tepi jalan",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Papan rambu di gambar ini segitiga sama sisi. Misalkan panjang setiap sisinya 90&nbsp;cm.</p>"
+        },
+        {
+          "type": "tebak",
+          "id": "tinggi",
+          "question": "<p>Berapa kira-kira jarak dari sisi atas sampai ujung bawahnya?</p>",
+          "options": [
+            "90&nbsp;cm, sama dengan sisinya",
+            "78&nbsp;cm",
+            "45&nbsp;cm, setengah sisinya"
           ],
-          "answer": "\\(4\\sqrt3\\) cm ≈ 6,9 cm"
+          "benar": 1,
+          "terbukti": "Garis tingginya lebih pendek daripada sisinya. \\(\\sqrt{90^2 - 45^2}\\) sekitar 78&nbsp;cm.",
+          "meleset": "Belah papannya menjadi dua segitiga siku-siku. Tingginya \\(\\sqrt{90^2 - 45^2}\\), sekitar 78&nbsp;cm."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Belah menjadi dua"
+        },
+        {
+          "type": "alat",
+          "nama": "belah",
+          "title": "Segitiga sama sisi",
+          "caption": "<p>Geser belahan kanannya. Lalu ubah panjang sisinya dan lihat angka di depan \\(\\sqrt{3}\\).</p>",
+          "misi": [
+            {
+              "k": "buka",
+              "t": "Pisahkan kedua belahannya"
+            },
+            {
+              "k": "tujuh",
+              "t": "Cari panjang sisi yang menghasilkan tinggi \\(7\\sqrt{3}\\) cm"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Sudutnya juga terbelah"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 202\" role=\"img\" aria-label=\"Segitiga sama sisi bersisi 2a dibelah dua. Alasnya a, sisi miringnya 2a, tingginya a√3\"><polygon points=\"40.0,170.0 130.0,170.0 130.0,14.0\" fill=\"var(--w-d)\" fill-opacity=\"0.18\" stroke=\"var(--ink)\" stroke-width=\"2.6\" stroke-linejoin=\"round\"/><polygon points=\"130.0,170.0 220.0,170.0 130.0,14.0\" fill=\"var(--w-j)\" fill-opacity=\"0.06\" stroke=\"var(--line-2)\" stroke-width=\"2.6\" stroke-linejoin=\"round\"/><path d=\"M117 170v-13h13\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"2\"/><text x=\"85\" y=\"191\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"800\" fill=\"var(--w-s)\">a</text><text x=\"70\" y=\"92\" text-anchor=\"end\" font-size=\"17\" font-weight=\"800\" fill=\"var(--ink)\">2a</text><text x=\"140\" y=\"104\" text-anchor=\"start\" font-size=\"17\" font-weight=\"800\" fill=\"var(--w-r)\">a√3</text><text x=\"64\" y=\"164\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--ink)\">60°</text><text x=\"116\" y=\"58\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--ink)\">30°</text><text x=\"236\" y=\"70\" text-anchor=\"start\" font-size=\"15\" font-weight=\"700\" fill=\"var(--ink)\">t² = (2a)² − a²</text><text x=\"236\" y=\"98\" text-anchor=\"start\" font-size=\"15\" font-weight=\"700\" fill=\"var(--ink)\">t² = 3a²</text><text x=\"236\" y=\"128\" text-anchor=\"start\" font-size=\"18\" font-weight=\"800\" fill=\"var(--w-r)\">t = a√3</text></svg>",
+          "caption": "Sudut atas 60° terbelah menjadi 30°. Alasnya terbelah menjadi separuh."
+        },
+        {
+          "type": "text",
+          "html": "<p>Itu sebabnya sisi di depan sudut 30° selalu setengah sisi miring. Tingginya didapat dari Teorema Pythagoras.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Mulai dari sisi terpendek"
+        },
+        {
+          "type": "callout",
+          "variant": "rumus",
+          "title": "Segitiga 30°–60°–90°",
+          "html": "\\[1 : \\sqrt{3} : 2\\]\n<ul><li>1 bagian: sisi di depan 30°, yang terpendek</li><li>\\(\\sqrt{3}\\) bagian: sisi di depan 60°, dengan \\(\\sqrt{3} \\approx 1{,}73\\)</li><li>2 bagian: sisi miring, di depan 90°</li></ul>"
+        },
+        {
+          "type": "text",
+          "html": "<p>Cari dulu sisi terpendeknya. Dari sana, sisi miring tinggal dikali 2 dan sisi yang lain dikali \\(\\sqrt{3}\\).</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Dari melihat sampai bisa sendiri",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Dari sisi terpendek",
+              "question": "<p>Sisi di depan sudut 30° panjangnya 8&nbsp;cm. Berapa dua sisi lainnya?</p>",
+              "steps": [
+                "<p>Sisi miringnya \\(2 \\times 8 = 16\\) cm.</p>",
+                "<p>Sisi di depan 60° panjangnya \\(8\\sqrt{3} \\approx 13{,}9\\) cm.</p>"
+              ]
+            },
+            {
+              "judul": "Dari sisi miring",
+              "question": "<p>Papan sepanjang 22&nbsp;dm dipasang miring dan membentuk sudut 30° dengan lantai. Papan itu sisi miringnya.</p>",
+              "steps": [
+                "<p>Tinggi ujung papan ada di depan sudut 30°: \\(22 : 2 =\\) [[11]] dm.</p>",
+                "<p>Jarak mendatarnya di depan sudut 60°, yaitu [[11]]\\(\\sqrt{3}\\) dm.</p>",
+                "<p>Dengan \\(\\sqrt{3} \\approx 1{,}73\\), jaraknya sekitar [[19]] dm.</p>"
+              ]
+            },
+            {
+              "judul": "Giliranmu",
+              "question": "<p>Sisi di depan sudut 60° panjangnya \\(13\\sqrt{3}\\) cm. Berapa panjang sisi miringnya?</p>",
+              "jawab": "26",
+              "satuan": "cm",
+              "keliru": [
+                {
+                  "jawab": "13",
+                  "html": "Itu sisi terpendeknya. Sisi miring dua kalinya."
+                },
+                {
+                  "jawab": "39",
+                  "html": "Dibagi \\(\\sqrt{3}\\) dulu, jangan dikali."
+                },
+                {
+                  "jawab": "45",
+                  "html": "Cari sisi terpendeknya dulu, baru dikali 2."
+                }
+              ],
+              "bahas": "Sisi terpendek \\(13\\sqrt{3} : \\sqrt{3} = 13\\) cm. Sisi miringnya \\(2 \\times 13 = 26\\) cm."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Cocokkan sisi dengan sudut di depannya"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Akar tiga ditaruh di sisi miring",
+              "salah": "Sisi terpendek 4, jadi sisi miringnya \\(4\\sqrt{3}\\)",
+              "benar": "Sisi terpendek 4, jadi sisi miringnya 8",
+              "html": "<p>\\(\\sqrt{3} \\approx 1{,}73\\) lebih kecil daripada 2, jadi yang dikali 2 pasti lebih panjang.</p>"
+            },
+            {
+              "judul": "Setengah dari sisi yang salah",
+              "salah": "Sisi di depan 60° adalah setengah sisi miring",
+              "benar": "Sisi di depan 30° adalah setengah sisi miring",
+              "html": "<p>Sudut terkecil berhadapan dengan sisi terpendek.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Sisi miring segitiga 30°–60°–90° panjangnya 18&nbsp;cm. Sisi di depan sudut 60° panjangnya&nbsp;…</p>",
+          "options": {
+            "A": "\\(9\\sqrt{3}\\) cm",
+            "B": "9&nbsp;cm",
+            "C": "\\(18\\sqrt{3}\\) cm",
+            "D": "\\(9\\sqrt{2}\\) cm"
+          },
+          "answer": "A",
+          "hint": "Cari sisi terpendeknya dulu.",
+          "explanation": "Sisi terpendeknya \\(18 : 2 = 9\\) cm, jadi sisi di depan 60° adalah \\(9\\sqrt{3}\\) cm."
+        },
+        {
+          "type": "check",
+          "question": "<p>Jalan landai sepanjang 5&nbsp;m naik dengan sudut 30° dari tanah. Seberapa tinggi ujung atasnya?</p>",
+          "options": {
+            "A": "\\(5\\sqrt{3}\\) m",
+            "B": "\\(2{,}5\\sqrt{3}\\) m",
+            "C": "2,5&nbsp;m",
+            "D": "10&nbsp;m"
+          },
+          "answer": "C",
+          "hint": "Tinggi berada di depan sudut 30°.",
+          "explanation": "Tingginya setengah sisi miring, yaitu \\(5 : 2 = 2{,}5\\) m."
+        },
+        {
+          "type": "check",
+          "question": "<p>Luas segitiga sama sisi dengan panjang sisi 6&nbsp;cm adalah&nbsp;…</p>",
+          "options": {
+            "A": "18&nbsp;cm²",
+            "B": "36&nbsp;cm²",
+            "C": "\\(18\\sqrt{3}\\) cm²",
+            "D": "\\(9\\sqrt{3}\\) cm²"
+          },
+          "answer": "D",
+          "hint": "Cari tingginya dengan membelah alasnya.",
+          "explanation": "Tingginya \\(3\\sqrt{3}\\) cm, jadi luasnya \\(\\frac{1}{2} \\times 6 \\times 3\\sqrt{3} = 9\\sqrt{3}\\) cm²."
         }
       ]
     },
     {
       "id": "jarak-dua-titik-cartesius",
-      "title": "Menghitung Jarak antara Dua Titik pada Bidang Koordinat Cartesius",
+      "title": "Jarak Dua Titik",
       "kind": "simulasi",
-      "duration": "3 menit",
+      "duration": "11 menit",
+      "ringkas": "Dua titik di peta selalu bisa menjadi ujung sisi miring. Jaraknya tinggal dihitung.",
+      "pola": "matematika",
+      "sampul": "gambar/buka-peta.webp",
+      "skrip": "segitiga",
+      "soal": [
+        [
+          9,
+          17,
+          18
+        ]
+      ],
       "blocks": [
         {
-          "type": "h",
-          "text": "Jarak dua titik"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Lurus atau lewat jalan?"
+        },
+        {
+          "type": "image",
+          "src": "gambar/buka-peta.webp",
+          "alt": "Maket kota berpetak dengan pin biru dan pin merah yang dihubungkan garis lurus",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
         },
         {
           "type": "text",
-          "html": "<p>Teorema Pythagoras dipakai untuk menghitung panjang yang sulit diukur langsung: tinggi tangga yang bersandar, panjang kaso atap, jarak kapal dari pelabuhan, atau jarak dua titik pada peta.</p>"
+          "html": "<p>Pin merah berada 6 petak ke timur dan 3 petak ke utara dari pin biru. Lewat jalan, jaraknya 9 petak.</p>"
+        },
+        {
+          "type": "tebak",
+          "id": "lurus",
+          "question": "<p>Kalau burung terbang lurus, kira-kira berapa petak jaraknya?</p>",
+          "options": [
+            "4,5 petak",
+            "6,7 petak",
+            "9 petak"
+          ],
+          "benar": 1,
+          "terbukti": "Garis lurusnya adalah sisi miring. \\(\\sqrt{6^2 + 3^2} = \\sqrt{45}\\), sekitar 6,7 petak.",
+          "meleset": "Jaraknya lebih dari 6 karena masih harus ke utara, tetapi kurang dari 9. \\(\\sqrt{6^2 + 3^2}\\) sekitar 6,7 petak."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Geser kedua titiknya"
         },
         {
           "type": "sim",
           "src": "sim/jarak-titik.html",
           "title": "Jarak dua titik",
-          "height": 460,
-          "caption": "Geser P dan Q. Perhatikan bahwa jaraknya selalu dihitung dari segitiga siku-siku dengan sisi mendatar dan tegak."
+          "height": 640,
+          "caption": "Geser kedua titik. Perhatikan segitiga siku-siku yang terbentuk, juga saat koordinatnya negatif."
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Selisih menjadi sisi segitiga"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 218\" role=\"img\" aria-label=\"Titik A dan B dihubungkan garis miring. Selisih x menjadi sisi mendatar dan selisih y menjadi sisi tegak\"><line x1=\"60.0\" y1=\"198.0\" x2=\"60.0\" y2=\"36.0\" stroke=\"var(--line-2)\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"87.0\" y1=\"198.0\" x2=\"87.0\" y2=\"36.0\" stroke=\"var(--line-2)\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"114.0\" y1=\"198.0\" x2=\"114.0\" y2=\"36.0\" stroke=\"var(--line-2)\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"141.0\" y1=\"198.0\" x2=\"141.0\" y2=\"36.0\" stroke=\"var(--line-2)\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"168.0\" y1=\"198.0\" x2=\"168.0\" y2=\"36.0\" stroke=\"var(--line-2)\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"195.0\" y1=\"198.0\" x2=\"195.0\" y2=\"36.0\" stroke=\"var(--line-2)\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"222.0\" y1=\"198.0\" x2=\"222.0\" y2=\"36.0\" stroke=\"var(--line-2)\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"249.0\" y1=\"198.0\" x2=\"249.0\" y2=\"36.0\" stroke=\"var(--line-2)\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"276.0\" y1=\"198.0\" x2=\"276.0\" y2=\"36.0\" stroke=\"var(--line-2)\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"60.0\" y1=\"198.0\" x2=\"276.0\" y2=\"198.0\" stroke=\"var(--line-2)\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"60.0\" y1=\"171.0\" x2=\"276.0\" y2=\"171.0\" stroke=\"var(--line-2)\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"60.0\" y1=\"144.0\" x2=\"276.0\" y2=\"144.0\" stroke=\"var(--line-2)\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"60.0\" y1=\"117.0\" x2=\"276.0\" y2=\"117.0\" stroke=\"var(--line-2)\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"60.0\" y1=\"90.0\" x2=\"276.0\" y2=\"90.0\" stroke=\"var(--line-2)\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"60.0\" y1=\"63.0\" x2=\"276.0\" y2=\"63.0\" stroke=\"var(--line-2)\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"60.0\" y1=\"36.0\" x2=\"276.0\" y2=\"36.0\" stroke=\"var(--line-2)\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"56.0\" y1=\"198.0\" x2=\"285.0\" y2=\"198.0\" stroke=\"var(--ink)\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><polygon points=\"292.0,198.0 282.0,203.0 282.0,193.0\" fill=\"var(--ink)\"/><line x1=\"60.0\" y1=\"202.0\" x2=\"60.0\" y2=\"29.0\" stroke=\"var(--ink)\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><polygon points=\"60.0,22.0 65.0,32.0 55.0,32.0\" fill=\"var(--ink)\"/><text x=\"298\" y=\"214\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"var(--muted)\">x</text><text x=\"48\" y=\"28\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"var(--muted)\">y</text><polygon points=\"87.0,171.0 249.0,171.0 249.0,63.0\" fill=\"var(--w-d)\" fill-opacity=\"0.12\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\"/><line x1=\"87.0\" y1=\"171.0\" x2=\"249.0\" y2=\"171.0\" stroke=\"var(--w-d)\" stroke-width=\"3.4\" stroke-linecap=\"round\"/><line x1=\"249.0\" y1=\"171.0\" x2=\"249.0\" y2=\"63.0\" stroke=\"var(--w-s)\" stroke-width=\"3.4\" stroke-linecap=\"round\"/><line x1=\"87.0\" y1=\"171.0\" x2=\"249.0\" y2=\"63.0\" stroke=\"var(--w-j)\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M238 171v-11h11\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"2\"/><circle cx=\"87\" cy=\"171\" r=\"6\" fill=\"var(--ink)\"/><circle cx=\"249\" cy=\"63\" r=\"6\" fill=\"var(--ink)\"/><text x=\"83\" y=\"161\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"var(--ink)\">A</text><text x=\"249\" y=\"51\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"var(--ink)\">B</text><text x=\"168\" y=\"189\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"var(--w-d)\">x₂ − x₁</text><text x=\"257\" y=\"122\" text-anchor=\"start\" font-size=\"14\" font-weight=\"800\" fill=\"var(--w-s)\">y₂ − y₁</text><text x=\"157.2\" y=\"107\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"var(--w-j)\">jarak</text></svg>",
+          "caption": "Sisi mendatar adalah selisih \\(x\\). Sisi tegak adalah selisih \\(y\\)."
+        },
+        {
+          "type": "text",
+          "html": "<p>Sumbu \\(x\\) dan sumbu \\(y\\) saling tegak lurus. Karena itu segitiganya pasti siku-siku.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Rumus jarak"
+        },
+        {
+          "type": "callout",
+          "variant": "rumus",
+          "title": "Jarak titik A dan B",
+          "html": "\\[AB = \\sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}\\]\n<ul><li>\\((x_1, y_1)\\): koordinat \\(A\\)</li><li>\\((x_2, y_2)\\): koordinat \\(B\\)</li></ul>"
+        },
+        {
+          "type": "text",
+          "html": "<p>Titik mana yang disebut pertama tidak berpengaruh. Selisihnya bisa negatif, tetapi kuadratnya sama.</p>"
+        },
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "Catatan buku",
+          "html": "<p>Di halaman 90, baris pertama penurunan rumusnya tercetak \\(B^2 = AC^2 + BC^2\\). Yang benar \\(AB^2 = AC^2 + BC^2\\).</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Dari melihat sampai bisa sendiri",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Kedua koordinat positif",
+              "question": "<p>Berapa jarak \\(A(2, 1)\\) dan \\(B(14, 10)\\)?</p>",
+              "steps": [
+                "<p>Selisih \\(x\\): \\(14 - 2 = 12\\). Selisih \\(y\\): \\(10 - 1 = 9\\).</p>",
+                "<p>\\(AB^2 = 12^2 + 9^2 = 144 + 81 = 225\\)</p>",
+                "<p>\\(AB = 15\\) satuan.</p>"
+              ]
+            },
+            {
+              "judul": "Ada koordinat negatif",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 216\" role=\"img\" aria-label=\"Titik C(−4, 2) dan D(3, −2) pada bidang koordinat\"><line x1=\"36.0\" y1=\"192.0\" x2=\"36.0\" y2=\"36.0\" stroke=\"var(--line-2)\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"62.0\" y1=\"192.0\" x2=\"62.0\" y2=\"36.0\" stroke=\"var(--line-2)\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"88.0\" y1=\"192.0\" x2=\"88.0\" y2=\"36.0\" stroke=\"var(--line-2)\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"114.0\" y1=\"192.0\" x2=\"114.0\" y2=\"36.0\" stroke=\"var(--line-2)\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"140.0\" y1=\"192.0\" x2=\"140.0\" y2=\"36.0\" stroke=\"var(--line-2)\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"166.0\" y1=\"192.0\" x2=\"166.0\" y2=\"36.0\" stroke=\"var(--line-2)\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"192.0\" y1=\"192.0\" x2=\"192.0\" y2=\"36.0\" stroke=\"var(--line-2)\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"218.0\" y1=\"192.0\" x2=\"218.0\" y2=\"36.0\" stroke=\"var(--line-2)\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"244.0\" y1=\"192.0\" x2=\"244.0\" y2=\"36.0\" stroke=\"var(--line-2)\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"270.0\" y1=\"192.0\" x2=\"270.0\" y2=\"36.0\" stroke=\"var(--line-2)\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"296.0\" y1=\"192.0\" x2=\"296.0\" y2=\"36.0\" stroke=\"var(--line-2)\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"36.0\" y1=\"192.0\" x2=\"296.0\" y2=\"192.0\" stroke=\"var(--line-2)\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"36.0\" y1=\"166.0\" x2=\"296.0\" y2=\"166.0\" stroke=\"var(--line-2)\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"36.0\" y1=\"140.0\" x2=\"296.0\" y2=\"140.0\" stroke=\"var(--line-2)\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"36.0\" y1=\"114.0\" x2=\"296.0\" y2=\"114.0\" stroke=\"var(--line-2)\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"36.0\" y1=\"88.0\" x2=\"296.0\" y2=\"88.0\" stroke=\"var(--line-2)\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"36.0\" y1=\"62.0\" x2=\"296.0\" y2=\"62.0\" stroke=\"var(--line-2)\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"36.0\" y1=\"36.0\" x2=\"296.0\" y2=\"36.0\" stroke=\"var(--line-2)\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"32.0\" y1=\"114.0\" x2=\"305.0\" y2=\"114.0\" stroke=\"var(--ink)\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><polygon points=\"312.0,114.0 302.0,119.0 302.0,109.0\" fill=\"var(--ink)\"/><line x1=\"166.0\" y1=\"196.0\" x2=\"166.0\" y2=\"29.0\" stroke=\"var(--ink)\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><polygon points=\"166.0,22.0 171.0,32.0 161.0,32.0\" fill=\"var(--ink)\"/><text x=\"318\" y=\"130\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"var(--muted)\">x</text><text x=\"154\" y=\"28\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"var(--muted)\">y</text><text x=\"62\" y=\"131\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">−4</text><text x=\"114\" y=\"131\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">−2</text><text x=\"218\" y=\"131\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">2</text><text x=\"270\" y=\"131\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">4</text><circle cx=\"62\" cy=\"62\" r=\"6\" fill=\"var(--w-d)\"/><text x=\"74\" y=\"52\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"var(--w-d)\">C(−4, 2)</text><circle cx=\"244\" cy=\"166\" r=\"6\" fill=\"var(--w-j)\"/><text x=\"258\" y=\"156\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"var(--w-j)\">D(3, −2)</text></svg>",
+              "question": "<p>Berapa jarak \\(C(-4, 2)\\) dan \\(D(3, -2)\\)?</p>",
+              "steps": [
+                "<p>Selisih \\(x\\): \\(3 - (-4) =\\) [[7]]</p>",
+                "<p>Selisih \\(y\\): \\(-2 - 2 =\\) [[-4]]</p>",
+                "<p>\\(CD^2 =\\) [[65]], jadi \\(CD = \\sqrt{65} \\approx 8{,}1\\) satuan.</p>"
+              ]
+            },
+            {
+              "judul": "Giliranmu",
+              "question": "<p>Berapa jarak \\(E(-3, -5)\\) dan \\(F(4, 19)\\)?</p>",
+              "jawab": "25",
+              "satuan": "satuan",
+              "keliru": [
+                {
+                  "jawab": "31",
+                  "html": "Itu jumlah kedua selisihnya. Kuadratkan dulu."
+                },
+                {
+                  "jawab": "14,04",
+                  "html": "Periksa selisih \\(y\\): \\(19 - (-5) = 24\\), bukan 14."
+                },
+                {
+                  "jawab": "24,02",
+                  "html": "Periksa selisih \\(x\\): \\(4 - (-3) = 7\\), bukan 1."
+                }
+              ],
+              "bahas": "Selisihnya 7 dan 24. \\(\\sqrt{49 + 576} = \\sqrt{625} = 25\\) satuan."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Hati-hati dengan tanda negatif"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Lupa mengurangi bilangan negatif",
+              "salah": "Dari \\(-6\\) ke 2, selisihnya 4",
+              "benar": "Dari \\(-6\\) ke 2, selisihnya \\(2 - (-6) = 8\\)",
+              "html": "<p>Hitung langkahnya di garis bilangan kalau ragu.</p>"
+            },
+            {
+              "judul": "Menjumlahkan selisih",
+              "salah": "Selisih 5 dan 5, jadi jaraknya 10",
+              "benar": "Selisih 5 dan 5, jadi jaraknya \\(\\sqrt{50} \\approx 7{,}1\\)",
+              "html": "<p>Angka 10 adalah jarak lewat jalan, bukan jarak lurus.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Jarak titik A(−2, 1) dan B(4, 9) adalah ....",
+          "question": "<p>Jarak titik \\(K(-20, 21)\\) dari titik asal \\(O(0, 0)\\) adalah&nbsp;…</p>",
           "options": {
-            "A": "8",
-            "B": "10",
-            "C": "14",
-            "D": "√52"
+            "A": "1 satuan",
+            "B": "29 satuan",
+            "C": "41 satuan",
+            "D": "\\(\\sqrt{41}\\) satuan"
           },
           "answer": "B",
-          "hint": "Selisih x = 6 dan selisih y = 8.",
-          "explanation": "\\(\\sqrt{6^2 + 8^2} = \\sqrt{100} = 10\\)."
+          "hint": "Selisih \\(x\\) dan \\(y\\) dari titik asal adalah koordinatnya sendiri.",
+          "explanation": "\\(\\sqrt{(-20)^2 + 21^2} = \\sqrt{400 + 441} = \\sqrt{841} = 29\\) satuan."
+        },
+        {
+          "type": "check",
+          "question": "<p>Titik mana yang jaraknya 5 satuan dari \\(P(1, 1)\\)?</p>",
+          "options": {
+            "A": "\\((6, 6)\\)",
+            "B": "\\((3, 4)\\)",
+            "C": "\\((1, 5)\\)",
+            "D": "\\((4, 5)\\)"
+          },
+          "answer": "D",
+          "hint": "Cari selisih \\(x\\) dan \\(y\\) yang kuadratnya berjumlah 25.",
+          "explanation": "Dari \\((1, 1)\\) ke \\((4, 5)\\), selisihnya 3 dan 4. \\(\\sqrt{9 + 16} = 5\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Titik \\(K(0, 0)\\), \\(L(4, 2)\\), dan \\(M(3, 4)\\) membentuk segitiga. Segitiga itu&nbsp;…</p>",
+          "options": {
+            "A": "siku-siku di \\(K\\)",
+            "B": "siku-siku di \\(M\\)",
+            "C": "siku-siku di \\(L\\)",
+            "D": "tidak siku-siku"
+          },
+          "answer": "C",
+          "hint": "Hitung kuadrat ketiga jaraknya, tidak perlu diakarkan.",
+          "explanation": "\\(KL^2 = 20\\), \\(LM^2 = 5\\), \\(KM^2 = 25\\). Karena \\(20 + 5 = 25\\), sisi miringnya \\(KM\\) dan sudut siku-sikunya di \\(L\\)."
         }
       ]
     },
     {
       "id": "penerapan-pythagoras-2d-3d",
-      "title": "Penerapan Teorema Pythagoras pada Masalah Nyata 2D dan 3D",
-      "kind": "artikel",
-      "duration": "2 menit",
+      "title": "Memakai Pythagoras di Sekitarmu",
+      "kind": "simulasi",
+      "duration": "11 menit",
+      "ringkas": "Gambar dulu, cari sudut siku-sikunya, baru hitung. Kadang segitiganya harus kamu buat sendiri.",
+      "pola": "matematika",
+      "sampul": "gambar/buka-seluncur.webp",
+      "skrip": "segitiga",
+      "soal": [
+        [
+          7,
+          8,
+          12,
+          13,
+          15,
+          19,
+          20
+        ]
+      ],
       "blocks": [
         {
-          "type": "h",
-          "text": "Coba sendiri"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Sepanjang apa papannya?"
         },
         {
-          "type": "h",
-          "text": "Mengapa benar?"
+          "type": "image",
+          "src": "gambar/buka-seluncur.webp",
+          "alt": "Dua anak di perosotan taman bermain dengan tangga tegak dan papan miring",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Misalkan puncak perosotan 2&nbsp;m dari tanah. Ujung bawah papannya 2,1&nbsp;m dari titik tepat di bawah puncak.</p>"
+        },
+        {
+          "type": "tebak",
+          "id": "papan",
+          "question": "<p>Kira-kira berapa panjang papan luncurnya?</p>",
+          "options": [
+            "2,1&nbsp;m",
+            "2,9&nbsp;m",
+            "4,1&nbsp;m"
+          ],
+          "benar": 1,
+          "terbukti": "Tinggi dan jarak mendatar mengapit sudut siku-siku. \\(\\sqrt{2^2 + 2{,}1^2} = \\sqrt{8{,}41} = 2{,}9\\) m.",
+          "meleset": "Papan lebih panjang daripada 2,1&nbsp;m dan lebih pendek daripada \\(2 + 2{,}1\\) m. \\(\\sqrt{2^2 + 2{,}1^2} = 2{,}9\\) m."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Ukuran layar dalam inci"
+        },
+        {
+          "type": "text",
+          "html": "<p>Ukuran layar televisi disebut dengan panjang <a href=\"https://support.tcl.com/en_US/how-is-the-screen-size-of-a-television-determined\">diagonalnya dalam inci</a>. <a href=\"https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8\">Satu inci sama dengan 2,54&nbsp;cm</a>.</p>"
+        },
+        {
+          "type": "alat",
+          "nama": "layar",
+          "title": "Rancang layar 50 inci",
+          "caption": "<p>Ubah lebar dan tingginya.</p>",
+          "misi": [
+            {
+              "k": "lebar",
+              "t": "Buat layar 50 inci yang lebarnya sekitar 1,8 kali tingginya"
+            },
+            {
+              "k": "persegi",
+              "t": "Buat layar 50 inci yang hampir persegi"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Bandingkan luas keduanya. Sama-sama 50 inci, tetapi luasnya berbeda.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Segitiganya sering tersembunyi"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 286\" role=\"img\" aria-label=\"Empat bangun dengan garis bantu putus-putus yang memunculkan segitiga siku-siku: garis tinggi, diagonal, garis tegak pada trapesium, dan jari-jari ke tali busur\"><polygon points=\"18.0,112.0 148.0,112.0 83.0,30.0\" fill=\"var(--w-d)\" fill-opacity=\"0.1\" stroke=\"var(--ink)\" stroke-width=\"2.6\" stroke-linejoin=\"round\"/><line x1=\"83.0\" y1=\"30.0\" x2=\"83.0\" y2=\"112.0\" stroke=\"var(--w-j)\" stroke-width=\"3.4\" stroke-dasharray=\"6 5\" stroke-linecap=\"round\"/><path d=\"M93 112v-10h-10\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"2\"/><text x=\"83\" y=\"134\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--ink)\">segitiga sama kaki</text><text x=\"83\" y=\"18\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"var(--w-j)\">garis tinggi</text><polygon points=\"200.0,34.0 344.0,34.0 344.0,112.0 200.0,112.0\" fill=\"var(--w-d)\" fill-opacity=\"0.1\" stroke=\"var(--ink)\" stroke-width=\"2.6\" stroke-linejoin=\"round\"/><line x1=\"200.0\" y1=\"112.0\" x2=\"344.0\" y2=\"34.0\" stroke=\"var(--w-j)\" stroke-width=\"3.4\" stroke-dasharray=\"6 5\" stroke-linecap=\"round\"/><path d=\"M334 112v-10h10\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"2\"/><text x=\"272\" y=\"134\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--ink)\">persegi panjang</text><text x=\"272\" y=\"22\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"var(--w-j)\">diagonal</text><polygon points=\"18.0,254.0 154.0,254.0 116.0,176.0 18.0,176.0\" fill=\"var(--w-d)\" fill-opacity=\"0.1\" stroke=\"var(--ink)\" stroke-width=\"2.6\" stroke-linejoin=\"round\"/><line x1=\"116.0\" y1=\"176.0\" x2=\"116.0\" y2=\"254.0\" stroke=\"var(--w-j)\" stroke-width=\"3.4\" stroke-dasharray=\"6 5\" stroke-linecap=\"round\"/><path d=\"M126 254v-10h-10\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"2\"/><text x=\"84\" y=\"276\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--ink)\">trapesium</text><text x=\"68\" y=\"166\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"var(--w-j)\">garis tegak</text><circle cx=\"272\" cy=\"212\" r=\"46\" fill=\"var(--w-d)\" fill-opacity=\".1\" stroke=\"var(--ink)\" stroke-width=\"2.6\"/><line x1=\"234.3\" y1=\"238.4\" x2=\"309.7\" y2=\"238.4\" stroke=\"var(--ink)\" stroke-width=\"3\" stroke-linecap=\"round\"/><line x1=\"272.0\" y1=\"212.0\" x2=\"309.7\" y2=\"238.4\" stroke=\"var(--w-j)\" stroke-width=\"3.4\" stroke-dasharray=\"6 5\" stroke-linecap=\"round\"/><line x1=\"272.0\" y1=\"212.0\" x2=\"272.0\" y2=\"238.4\" stroke=\"var(--w-j)\" stroke-width=\"3.4\" stroke-dasharray=\"6 5\" stroke-linecap=\"round\"/><path d=\"M281 238.4v-9h-9\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"2\"/><text x=\"272\" y=\"276\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--ink)\">tali busur lingkaran</text></svg>",
+          "caption": "Tambahkan satu garis bantu supaya sudut siku-sikunya terlihat."
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Empat langkah"
+        },
+        {
+          "type": "callout",
+          "variant": "definisi",
+          "title": "Dari cerita ke segitiga",
+          "html": "<ol><li>Gambar keadaannya dan tulis ukurannya.</li><li>Cari atau buat sudut siku-siku.</li><li>Tentukan yang dicari: sisi miring atau sisi siku-siku.</li><li>Hitung, lalu periksa apakah jawabannya masuk akal.</li></ol>"
+        },
+        {
+          "type": "text",
+          "html": "<p>Dinding dan tanah dianggap tegak lurus, begitu juga arah utara dan timur. Tulis anggapan ini kalau soalnya tidak menyebutkannya.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Dari melihat sampai bisa sendiri",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Gantungan baju",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 188\" role=\"img\" aria-label=\"Segitiga sama kaki dengan alas 48 cm dan dua kaki 30 cm. Garis tingginya membagi alas menjadi dua\"><polygon points=\"50.0,150.0 310.0,150.0 180.0,42.0\" fill=\"var(--w-d)\" fill-opacity=\"0.12\" stroke=\"var(--ink)\" stroke-width=\"2.6\" stroke-linejoin=\"round\"/><line x1=\"180.0\" y1=\"42.0\" x2=\"180.0\" y2=\"150.0\" stroke=\"var(--w-j)\" stroke-width=\"3.4\" stroke-dasharray=\"6 5\" stroke-linecap=\"round\"/><path d=\"M191 150v-11h-11\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"2\"/><text x=\"180\" y=\"176\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"var(--ink)\">48 cm</text><text x=\"100\" y=\"92\" text-anchor=\"end\" font-size=\"15\" font-weight=\"800\" fill=\"var(--ink)\">30 cm</text><text x=\"262\" y=\"92\" text-anchor=\"start\" font-size=\"15\" font-weight=\"800\" fill=\"var(--ink)\">30 cm</text><text x=\"190\" y=\"112\" text-anchor=\"start\" font-size=\"17\" font-weight=\"800\" fill=\"var(--w-j)\">t</text></svg>",
+              "question": "<p>Gantungan baju berbentuk segitiga sama kaki. Alasnya 48&nbsp;cm dan kedua kakinya 30&nbsp;cm. Berapa tingginya?</p>",
+              "steps": [
+                "<p>Garis tinggi membagi alas menjadi dua bagian, masing-masing 24&nbsp;cm.</p>",
+                "<p>Kaki 30&nbsp;cm adalah sisi miringnya, jadi kuadratnya dikurangkan.</p>",
+                "<p>\\(t^2 = 30^2 - 24^2 = 900 - 576 = 324\\), jadi \\(t = 18\\) cm.</p>"
+              ]
+            },
+            {
+              "judul": "Papan nama",
+              "question": "<p>Papan nama berbentuk trapesium siku-siku. Sisi sejajarnya 20&nbsp;cm dan 13&nbsp;cm, tingginya 24&nbsp;cm. Berapa sisi miringnya?</p>",
+              "steps": [
+                "<p>Tarik garis tegak dari ujung sisi pendek. Sisi mendatar segitiganya \\(20 - 13 =\\) [[7]] cm.</p>",
+                "<p>Jumlah kuadratnya \\(7^2 + 24^2 =\\) [[625]]</p>",
+                "<p>Sisi miringnya [[25]] cm.</p>"
+              ]
+            },
+            {
+              "judul": "Giliranmu",
+              "question": "<p>Dua tiang tegak setinggi 14&nbsp;m dan 5&nbsp;m berjarak 40&nbsp;m. Kabel direntangkan lurus dari puncak ke puncak. Berapa panjang kabelnya?</p>",
+              "jawab": "41",
+              "satuan": "m",
+              "keliru": [
+                {
+                  "jawab": "42,38",
+                  "html": "Sisi tegak segitiganya bukan 14&nbsp;m, tetapi selisih tinggi kedua tiang."
+                },
+                {
+                  "jawab": "49",
+                  "html": "Itu jumlah panjangnya. Jumlahkan kuadratnya."
+                },
+                {
+                  "jawab": "40,31",
+                  "html": "Pakai selisih tinggi \\(14 - 5 = 9\\) m."
+                }
+              ],
+              "bahas": "Selisih tingginya 9&nbsp;m. \\(\\sqrt{40^2 + 9^2} = \\sqrt{1.681} = 41\\) m."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Jangan buru-buru"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Memakai seluruh alas",
+              "salah": "Tinggi segitiga sama kaki dihitung dengan alas penuh",
+              "benar": "Tinggi segitiga sama kaki dihitung dengan setengah alas",
+              "html": "<p>Garis tinggi membagi alasnya menjadi dua.</p>"
+            },
+            {
+              "judul": "Lupa tinggi mata atau tangan",
+              "salah": "Tinggi yang dihitung dari mata langsung dianggap tinggi dari tanah",
+              "benar": "Tambahkan tinggi mata dari tanah",
+              "html": "<p>Gambar akan menunjukkan dari mana segitiganya dimulai.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Diagonal persegi panjang 61&nbsp;cm dan lebarnya 11&nbsp;cm. Luasnya&nbsp;…</p>",
+          "options": {
+            "A": "671&nbsp;cm²",
+            "B": "550&nbsp;cm²",
+            "C": "330&nbsp;cm²",
+            "D": "660&nbsp;cm²"
+          },
+          "answer": "D",
+          "hint": "Cari panjangnya dulu.",
+          "explanation": "Panjangnya \\(\\sqrt{61^2 - 11^2} = \\sqrt{3.600} = 60\\) cm. Luasnya \\(60 \\times 11 = 660\\) cm²."
+        },
+        {
+          "type": "check",
+          "question": "<p>Kapal berlayar 5&nbsp;km ke timur, 9&nbsp;km ke utara, lalu 7&nbsp;km ke timur. Berapa jarak lurusnya dari tempat berangkat?</p>",
+          "options": {
+            "A": "15&nbsp;km",
+            "B": "21&nbsp;km",
+            "C": "\\(\\sqrt{155}\\) km",
+            "D": "11&nbsp;km"
+          },
+          "answer": "A",
+          "hint": "Gabungkan dulu semua gerak ke timur.",
+          "explanation": "Ke timur \\(5 + 7 = 12\\) km dan ke utara 9&nbsp;km. Jaraknya \\(\\sqrt{144 + 81} = 15\\) km."
+        },
+        {
+          "type": "check",
+          "question": "<p>Dua layar sama-sama 50 inci, tetapi bentuknya berbeda. Pernyataan yang benar adalah&nbsp;…</p>",
+          "options": {
+            "A": "Luas keduanya pasti sama",
+            "B": "Diagonalnya sama, luasnya bisa berbeda",
+            "C": "Lebar keduanya pasti sama",
+            "D": "Kelilingnya pasti sama"
+          },
+          "answer": "B",
+          "hint": "Apa yang diukur dalam inci?",
+          "explanation": "Yang sama hanya diagonalnya. Lebar dan tinggi bisa berubah selama jumlah kuadratnya tetap."
+        }
+      ]
+    },
+    {
+      "id": "diagonal-ruang",
+      "title": "Diagonal Ruang",
+      "kind": "simulasi",
+      "duration": "11 menit",
+      "ringkas": "Payung yang lebih panjang daripada kardusnya kadang tetap muat. Pakai Teorema Pythagoras dua kali.",
+      "pola": "matematika",
+      "sampul": "gambar/buka-kardus.webp",
+      "skrip": "segitiga",
+      "soal": [
+        [
+          16
+        ]
+      ],
+      "blocks": [
+        {
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Muat atau tidak?"
+        },
+        {
+          "type": "image",
+          "src": "gambar/buka-kardus.webp",
+          "alt": "Kardus terbuka dan payung yang tergeletak di lantai",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Misalkan kardusnya \\(60 \\times 40 \\times 30\\) cm. Payungnya lurus, sepanjang 75&nbsp;cm.</p>"
+        },
+        {
+          "type": "tebak",
+          "id": "muat",
+          "question": "<p>Bisakah payung itu masuk seluruhnya dan kardusnya ditutup?</p>",
+          "options": [
+            "Tidak bisa, karena 75&nbsp;cm lebih panjang daripada semua sisi kardus",
+            "Bisa, kalau direbahkan miring di alas kardus",
+            "Bisa, kalau miring dari pojok bawah ke pojok atas di seberangnya"
+          ],
+          "benar": 2,
+          "terbukti": "Diagonal alasnya hanya sekitar 72&nbsp;cm. Dari pojok bawah ke pojok atas di seberangnya sekitar 78&nbsp;cm.",
+          "meleset": "Diagonal alasnya sekitar 72&nbsp;cm, masih kurang. Dari pojok bawah ke pojok atas di seberangnya sekitar 78&nbsp;cm, jadi muat."
+        },
+        {
+          "type": "text",
+          "html": "<p>Tebal payung diabaikan supaya hitungannya sederhana.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Dua segitiga di dalam kotak"
+        },
+        {
+          "type": "alat",
+          "nama": "kotak",
+          "title": "Kotak tembus pandang",
+          "caption": "<p>Putar kotaknya dan ubah ukurannya. Garis biru adalah diagonal ruang.</p>",
+          "misi": [
+            {
+              "k": "bulat",
+              "t": "Buat diagonal ruang yang panjangnya bilangan bulat"
+            },
+            {
+              "k": "sebelas",
+              "t": "Buat kotak yang diagonal ruangnya tepat 11&nbsp;dm"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Pythagoras dipakai dua kali"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 220\" role=\"img\" aria-label=\"Balok dengan panjang p, lebar l, tinggi t. Diagonal alas d menjadi salah satu sisi segitiga siku-siku kedua, yang sisi miringnya diagonal ruang D\"><line x1=\"70.0\" y1=\"190.0\" x2=\"226.0\" y2=\"190.0\" stroke=\"var(--ink)\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"226.0\" y1=\"190.0\" x2=\"296.0\" y2=\"142.0\" stroke=\"var(--ink)\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"70.0\" y1=\"98.0\" x2=\"226.0\" y2=\"98.0\" stroke=\"var(--ink)\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"226.0\" y1=\"98.0\" x2=\"296.0\" y2=\"50.0\" stroke=\"var(--ink)\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"296.0\" y1=\"50.0\" x2=\"140.0\" y2=\"50.0\" stroke=\"var(--ink)\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"140.0\" y1=\"50.0\" x2=\"70.0\" y2=\"98.0\" stroke=\"var(--ink)\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"70.0\" y1=\"190.0\" x2=\"70.0\" y2=\"98.0\" stroke=\"var(--ink)\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"226.0\" y1=\"190.0\" x2=\"226.0\" y2=\"98.0\" stroke=\"var(--ink)\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"296.0\" y1=\"142.0\" x2=\"296.0\" y2=\"50.0\" stroke=\"var(--ink)\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"296.0\" y1=\"142.0\" x2=\"140.0\" y2=\"142.0\" stroke=\"var(--muted)\" stroke-width=\"1.8\" stroke-dasharray=\"3 6\" stroke-linecap=\"round\"/><line x1=\"140.0\" y1=\"142.0\" x2=\"70.0\" y2=\"190.0\" stroke=\"var(--muted)\" stroke-width=\"1.8\" stroke-dasharray=\"3 6\" stroke-linecap=\"round\"/><line x1=\"140.0\" y1=\"142.0\" x2=\"140.0\" y2=\"50.0\" stroke=\"var(--muted)\" stroke-width=\"1.8\" stroke-dasharray=\"3 6\" stroke-linecap=\"round\"/><polygon points=\"70.0,190.0 226.0,190.0 296.0,142.0\" fill=\"var(--w-j)\" fill-opacity=\"0.16\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\"/><polygon points=\"70.0,190.0 296.0,142.0 296.0,50.0\" fill=\"var(--w-d)\" fill-opacity=\"0.16\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\"/><line x1=\"70.0\" y1=\"190.0\" x2=\"296.0\" y2=\"142.0\" stroke=\"var(--w-j)\" stroke-width=\"3.8\" stroke-linecap=\"round\"/><line x1=\"296.0\" y1=\"142.0\" x2=\"296.0\" y2=\"50.0\" stroke=\"var(--w-s)\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"70.0\" y1=\"190.0\" x2=\"296.0\" y2=\"50.0\" stroke=\"var(--w-d)\" stroke-width=\"4.6\" stroke-linecap=\"round\"/><text x=\"148\" y=\"210\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"800\" fill=\"var(--ink)\">p</text><text x=\"272\" y=\"180\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"800\" fill=\"var(--ink)\">l</text><text x=\"310\" y=\"100\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"800\" fill=\"var(--w-s)\">t</text><text x=\"206\" y=\"174\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"800\" fill=\"var(--w-j)\">d</text><text x=\"160\" y=\"112\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"var(--w-d)\">D</text></svg>",
+          "caption": "Segitiga pertama ada di alas. Diagonal alas lalu menjadi salah satu sisi segitiga kedua."
+        },
+        {
+          "type": "text",
+          "html": "<ol><li>Di alas: \\(d^2 = p^2 + l^2\\).</li><li>Rusuk tegak selalu tegak lurus dengan alas, jadi \\(D^2 = d^2 + t^2\\).</li></ol>\n<p>Gabungkan keduanya, dan \\(d\\) tidak perlu diakarkan dulu.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Tiga kuadrat dijumlahkan"
+        },
+        {
+          "type": "callout",
+          "variant": "rumus",
+          "title": "Diagonal ruang balok",
+          "html": "\\[D = \\sqrt{p^2 + l^2 + t^2}\\]\n<ul><li>\\(p\\), \\(l\\), \\(t\\): panjang, lebar, dan tinggi</li><li>Untuk kubus dengan rusuk \\(s\\): \\(D = s\\sqrt{3}\\)</li></ul>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Dari melihat sampai bisa sendiri",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Kotak kecil",
+              "question": "<p>Balok berukuran \\(6 \\times 3 \\times 2\\) cm. Berapa diagonal ruangnya?</p>",
+              "steps": [
+                "<p>\\(D^2 = 6^2 + 3^2 + 2^2 = 36 + 9 + 4 = 49\\)</p>",
+                "<p>\\(D = 7\\) cm.</p>"
+              ]
+            },
+            {
+              "judul": "Lewat diagonal alas",
+              "question": "<p>Balok berukuran \\(8 \\times 4 \\times 1\\) dm.</p>",
+              "steps": [
+                "<p>Kuadrat diagonal alasnya \\(8^2 + 4^2 =\\) [[80]]</p>",
+                "<p>Ditambah kuadrat tingginya menjadi [[81]]</p>",
+                "<p>Diagonal ruangnya [[9]] dm.</p>"
+              ]
+            },
+            {
+              "judul": "Giliranmu",
+              "question": "<p>Berapa panjang tongkat lurus paling panjang yang muat di dalam peti berukuran \\(12 \\times 4 \\times 3\\) dm?</p>",
+              "jawab": "13",
+              "satuan": "dm",
+              "keliru": [
+                {
+                  "jawab": "19",
+                  "html": "Itu jumlah ketiga ukurannya. Jumlahkan kuadratnya."
+                },
+                {
+                  "jawab": "12,65",
+                  "html": "Itu diagonal alasnya. Tingginya belum ikut dihitung."
+                },
+                {
+                  "jawab": "169",
+                  "html": "Ambil akarnya."
+                }
+              ],
+              "bahas": "\\(\\sqrt{144 + 16 + 9} = \\sqrt{169} = 13\\) dm."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Diagonal yang mana?"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Berhenti di diagonal alas",
+              "salah": "Diagonal ruang kubus dengan rusuk 7 adalah \\(7\\sqrt{2}\\)",
+              "benar": "Diagonal ruang kubus dengan rusuk 7 adalah \\(7\\sqrt{3}\\)",
+              "html": "<p>\\(7\\sqrt{2}\\) adalah diagonal sisinya, yang masih berada di satu bidang.</p>"
+            },
+            {
+              "judul": "Mengakarkan satu per satu",
+              "salah": "\\(\\sqrt{36 + 9 + 4} = 6 + 3 + 2\\)",
+              "benar": "\\(\\sqrt{36 + 9 + 4} = \\sqrt{49} = 7\\)",
+              "html": "<p>Jumlahkan semua kuadratnya dulu.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Rusuk sebuah kubus 5&nbsp;cm. Panjang diagonal ruangnya&nbsp;…</p>",
+          "options": {
+            "A": "15&nbsp;cm",
+            "B": "\\(5\\sqrt{2}\\) cm",
+            "C": "\\(5\\sqrt{3}\\) cm",
+            "D": "\\(3\\sqrt{5}\\) cm"
+          },
+          "answer": "C",
+          "hint": "Jumlahkan tiga kuadrat yang sama.",
+          "explanation": "\\(\\sqrt{25 + 25 + 25} = \\sqrt{75} = 5\\sqrt{3}\\) cm."
+        },
+        {
+          "type": "check",
+          "question": "<p>Kotak berukuran \\(10 \\times 10 \\times 5\\) cm. Mana yang muat lurus di dalamnya, kalau tebalnya diabaikan?</p>",
+          "options": {
+            "A": "Sedotan 16&nbsp;cm",
+            "B": "Pensil 14,5&nbsp;cm",
+            "C": "Sumpit 20&nbsp;cm",
+            "D": "Penggaris 25&nbsp;cm"
+          },
+          "answer": "B",
+          "hint": "Hitung diagonal ruangnya.",
+          "explanation": "\\(\\sqrt{100 + 100 + 25} = \\sqrt{225} = 15\\) cm. Hanya yang panjangnya paling banyak 15&nbsp;cm yang muat."
+        },
+        {
+          "type": "check",
+          "question": "<p>Diagonal ruang sebuah balok 25&nbsp;cm dan diagonal alasnya 24&nbsp;cm. Tinggi balok itu&nbsp;…</p>",
+          "options": {
+            "A": "7&nbsp;cm",
+            "B": "1&nbsp;cm",
+            "C": "49&nbsp;cm",
+            "D": "\\(\\sqrt{1.201}\\) cm"
+          },
+          "answer": "A",
+          "hint": "Diagonal ruang adalah sisi miringnya.",
+          "explanation": "\\(t = \\sqrt{25^2 - 24^2} = \\sqrt{625 - 576} = \\sqrt{49} = 7\\) cm."
         }
       ]
     },
     {
       "id": "ringkasan-peta-konsep",
-      "title": "Rangkuman Bab & Uji Kemahiran Mandiri",
+      "title": "Rangkuman dan Latihan Campuran",
       "kind": "latihan",
-      "duration": "2 menit",
+      "duration": "4 menit",
+      "ringkas": "Semua soal bab ini dimulai dari satu hal. Di mana sudut siku-sikunya?",
+      "pola": "rangkuman",
       "blocks": [
         {
-          "type": "text",
-          "html": "<p class=\"muted\"><small>Materi bab ini disusun berdasarkan Buku Siswa <i>Matematika untuk SMP/MTs Kelas VIII</i> (Kemendikbudristek), Bab 2 Teorema Pythagoras.</small></p>"
+          "type": "bagian",
+          "nama": "Peta konsep",
+          "ikon": "percabangan",
+          "judul": "Mulai dari sudut siku-siku"
         },
         {
-          "type": "text",
-          "html": "<p>Setelah menyelesaikan semua pelajaran di bab ini, uji pemahamanmu dengan kuis bab di bawah ini.</p>"
+          "type": "alur",
+          "title": "Apa yang diketahui?",
+          "items": [
+            {
+              "html": "Gambar segitiganya dan tandai sudut siku-sikunya"
+            },
+            {
+              "html": "Apa yang dicari?",
+              "penting": true
+            }
+          ],
+          "cabang": [
+            "Sisi miring: kuadratnya dijumlahkan",
+            "Sisi siku-siku: kuadratnya dikurangkan",
+            "Hanya satu sisi, sudut 45° atau 30° dan 60°: pakai perbandingan",
+            "Jenis segitiga dari tiga sisi: bandingkan kuadrat terbesar",
+            "Jarak dua titik: pakai selisih \\(x\\) dan selisih \\(y\\)",
+            "Diagonal ruang: jumlahkan tiga kuadrat"
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Lembar rangkuman",
+          "ikon": "daftar",
+          "judul": "Satu halaman untuk dicetak",
+          "utama": true
         },
         {
           "type": "cheatsheet",
-          "isMega": false,
-          "title": "Cheat Sheet: Teorema Pythagoras & Triple Pythagoras",
-          "subtitle": "Rangkuman kuadrat sisi segitiga siku-siku, jenis segitiga, dan triple Pythagoras wajib hafal.",
-          "html": "\n<div class=\"cs-grid\">\n  <div class=\"cs-box\">\n    <h4>1. Teorema Pythagoras</h4>\n    <p>Pada segitiga siku-siku dengan sisi miring (hipotenusa) \\(c\\):</p>\n    \\[ c^2 = a^2 + b^2 \\implies c = \\sqrt{a^2 + b^2} \\]\n    <p><b>Jenis Segitiga dari Sisi Terpanjang \\(c\\):</b></p>\n    <ul>\n      <li>\\(c^2 = a^2 + b^2 \\implies\\) Segitiga <b>siku-siku</b></li>\n      <li>\\(c^2 < a^2 + b^2 \\implies\\) Segitiga <b>lancip</b></li>\n      <li>\\(c^2 > a^2 + b^2 \\implies\\) Segitiga <b>tumpul</b></li>\n    </ul>\n  </div>\n  <div class=\"cs-box\">\n    <h4>2. Triple Pythagoras Wajib Hafal</h4>\n    <ul>\n      <li><b>3, 4, 5</b> (kelipatannya: 6-8-10, 9-12-15, 12-16-20)</li>\n      <li><b>5, 12, 13</b> (kelipatan: 10-24-26)</li>\n      <li><b>7, 24, 25</b></li>\n      <li><b>8, 15, 17</b></li>\n    </ul>\n    <p>Perbandingan Segitiga Khusus:</p>\n    <ul>\n      <li>Sudut \\(30^\\circ - 60^\\circ - 90^\\circ\\): sisi bernilai \\(1 : \\sqrt{3} : 2\\)</li>\n      <li>Sudut \\(45^\\circ - 45^\\circ - 90^\\circ\\): sisi bernilai \\(1 : 1 : \\sqrt{2}\\)</li>\n    </ul>\n  </div>\n</div>\n"
+          "badge": "Lembar rangkuman",
+          "title": "Rangkuman Teorema Pythagoras",
+          "subtitle": "Semua yang perlu diingat dari bab ini dalam satu lembar.",
+          "html": "<div class=\"cs-grid\">\n<div class=\"cs-box\"><h4>Teorema Pythagoras</h4>\\[a^2 + b^2 = c^2\\]\n<p>Hanya untuk segitiga siku-siku. \\(c\\) adalah sisi di depan sudut 90°.</p></div>\n<div class=\"cs-box\"><h4>Tripel</h4><p>3, 4, 5. Lalu 7, 24, 25 dan 9, 40, 41. Kelipatannya juga tripel.</p></div>\n<div class=\"cs-box\"><h4>Jenis segitiga</h4><p>\\(c^2\\) lebih kecil: lancip. Sama: siku-siku. Lebih besar: tumpul.</p></div>\n<div class=\"cs-box\"><h4>Sudut istimewa</h4><p>45°–45°–90°: \\(1 : 1 : \\sqrt{2}\\)</p>\n<p>30°–60°–90°: \\(1 : \\sqrt{3} : 2\\)</p></div>\n<div class=\"cs-box\"><h4>Jarak dua titik</h4>\\[\\sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}\\]</div>\n<div class=\"cs-box\"><h4>Diagonal ruang</h4>\\[\\sqrt{p^2 + l^2 + t^2}\\]</div>\n</div>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Cari yang pernah kamu lakukan"
+        },
+        {
+          "type": "text",
+          "html": "<table><thead><tr><th>Salah</th><th>Benar</th></tr></thead><tbody><tr><td>Sisi miring adalah yang serong di gambar</td><td>Sisi miring ada di depan sudut siku-siku</td></tr><tr><td>Selalu menjumlahkan kuadrat</td><td>Kalau sisi miring diketahui, kurangkan</td></tr><tr><td>Tripel ditambah bilangan yang sama</td><td>Tripel dikali bilangan yang sama</td></tr><tr><td>Sisi miring segitiga 45° dua kali kakinya</td><td>Sisi miringnya \\(\\sqrt{2}\\) kali kakinya</td></tr><tr><td>Selisih dari \\(-3\\) ke 4 adalah 1</td><td>Selisihnya \\(4 - (-3) = 7\\)</td></tr></tbody></table>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Latihan campuran",
+          "ikon": "papan-cek",
+          "judul": "Caranya tidak diberi tahu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Segitiga dengan sisi 9&nbsp;cm, 11&nbsp;cm, dan 14&nbsp;cm termasuk segitiga&nbsp;…</p>",
+          "options": {
+            "A": "siku-siku",
+            "B": "sama kaki",
+            "C": "tumpul",
+            "D": "lancip"
+          },
+          "answer": "D",
+          "hint": "Bandingkan 196 dengan jumlah dua kuadrat lainnya.",
+          "explanation": "\\(14^2 = 196\\) dan \\(9^2 + 11^2 = 202\\). Karena \\(196 &lt; 202\\), segitiganya lancip."
+        },
+        {
+          "type": "check",
+          "question": "<p>Keliling belah ketupat 52&nbsp;cm dan salah satu diagonalnya 24&nbsp;cm. Panjang diagonal yang lain&nbsp;…</p>",
+          "options": {
+            "A": "10&nbsp;cm",
+            "B": "5&nbsp;cm",
+            "C": "13&nbsp;cm",
+            "D": "26&nbsp;cm"
+          },
+          "answer": "A",
+          "hint": "Kedua diagonalnya berpotongan tegak lurus di tengah.",
+          "explanation": "Sisinya 13&nbsp;cm dan setengah diagonalnya 12&nbsp;cm. Setengah diagonal lain \\(\\sqrt{169 - 144} = 5\\) cm, jadi panjangnya 10&nbsp;cm."
+        },
+        {
+          "type": "check",
+          "question": "<p>Lampu dipasang di puncak tiang. Dari ujung bayangan tiang, sudut ke puncaknya 60°. Panjang bayangannya 4&nbsp;m. Tinggi tiang itu&nbsp;…</p>",
+          "options": {
+            "A": "8&nbsp;m",
+            "B": "\\(4\\sqrt{2}\\) m",
+            "C": "\\(4\\sqrt{3}\\) m",
+            "D": "2&nbsp;m"
+          },
+          "answer": "C",
+          "hint": "Tiang berada di depan sudut 60°, bayangannya di depan sudut 30°.",
+          "explanation": "Bayangan adalah sisi terpendek. Tinggi tiangnya \\(4\\sqrt{3}\\) m, sekitar 6,9&nbsp;m."
         },
         {
           "type": "kuis",
-          "text": "20 soal tentang teorema Pythagoras, tripel Pythagoras, jenis segitiga, segitiga istimewa, dan penerapannya. Setiap soal dilengkapi pembahasan."
+          "text": "20 soal tentang Teorema Pythagoras dan penerapannya. Setiap soal dilengkapi pembahasan."
         }
       ]
     }

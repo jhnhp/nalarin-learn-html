@@ -3,9 +3,12 @@ judul: Menghitung dengan Akar
 soal: 9
 ringkas: Tiga apel tambah dua apel, lima apel. Apakah akar juga begitu? Sambung batangnya dan bandingkan.
 pola: matematika
+sampul: gambar/buka-batang.webp
 skrip: berpangkat
 ---
 ## Teka-teki | Apakah $\sqrt2 + \sqrt3$ sama dengan $\sqrt5$?
+
+![Batang biru, hijau, dan jingga sepanjang akar 2, akar 3, dan akar 5](gambar/buka-batang.webp)
 
 :::tebak lima
 Tanpa kalkulator, mana yang lebih panjang: batang $\sqrt2$ disambung batang $\sqrt3$, atau satu batang $\sqrt5$?
@@ -111,4 +114,16 @@ Hasil dari $3\sqrt2 \times \sqrt{10}$ adalah …
 
 Petunjuk: Kalikan isi akarnya, lalu sederhanakan.
 Pembahasan: $3\sqrt{2 \times 10} = 3\sqrt{20} = 3 \times 2\sqrt5 = 6\sqrt5$. $3\sqrt{12}$ muncul kalau isi akarnya dijumlahkan, dan $12\sqrt5$ kalau angka 4 lupa ditarik akarnya.
+:::
+
+:::cek
+Hasil dari $7\sqrt5 - \sqrt5$ adalah …
+
+- [ ] $7$
+- [ ] $6$
+- [x] $6\sqrt5$
+- [ ] $7\sqrt5$
+
+Petunjuk: $\sqrt5$ sama dengan $1\sqrt5$.
+Pembahasan: Tujuh batang $\sqrt5$ diambil satu, tersisa enam batang: $6\sqrt5$.
 :::

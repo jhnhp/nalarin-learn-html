@@ -3,9 +3,14 @@ judul: Pangkat dari Pangkat
 soal: 7, 16
 ringkas: Pangkat di dalam kurung bertemu pangkat di luar kurung. Dijumlahkan atau dikalikan? Susun kelompoknya dan lihat sendiri.
 pola: matematika
+sampul: gambar/buka-baki.webp
 skrip: berpangkat
 ---
 ## Teka-teki | Lima kuadrat, lalu dipangkatkan tiga
+
+![Tiga kotak kayu, setiap kotak berisi dua balok bertanda 5](gambar/buka-baki.webp)
+
+Tiga kotak, dan setiap kotak berisi dua faktor 5.
 
 :::tanya
 Dua soal ini mirip: $5^2 \times 5^3$ dan $(5^2)^3$. Kenapa hasilnya berbeda?
@@ -112,4 +117,16 @@ Jika $5^{x+2} = 625$, nilai $x$ adalah …
 
 Petunjuk: $625 = 5 \times 5 \times 5 \times 5$.
 Pembahasan: $625 = 5^4$, jadi $x + 2 = 4$ dan $x = 2$. Angka $4$ adalah nilai $x + 2$, bukan $x$.
+:::
+
+:::cek
+Bentuk yang nilainya sama dengan $(3^2)^4$ adalah …
+
+- [x] $9^4$
+- [ ] $3^6$
+- [ ] $9^8$
+- [ ] $12^4$
+
+Petunjuk: Hitung dulu yang di dalam kurung.
+Pembahasan: $3^2 = 9$, jadi $(3^2)^4 = 9^4$. Dalam bilangan pokok 3, pangkatnya $2 \times 4 = 8$.
 :::

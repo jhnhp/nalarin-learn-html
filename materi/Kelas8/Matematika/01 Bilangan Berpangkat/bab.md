@@ -30,3 +30,5 @@ Angka di luar buku:
 - Melipat kertas 12 kali, Januari 2002: Science News.
 - Massa Bumi 5,97 x 10^24 kg: NASA Earth Fact Sheet, sama dengan sekitar 6 x 10^21 ton.
 - Tebal kertas 0,1 mm dan ragi yang menjadi dua kali lipat tiap 90 menit adalah pengandaian, bukan data.
+
+Gambar pembuka dan sampul tiap pelajaran (23 Desember 2026) dirender dari contoh/blender/adegan_sampul8.py, supaya sama dengan pola SMA.

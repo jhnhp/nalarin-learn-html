@@ -14,7 +14,7 @@ Matematika didahulukan supaya bahan TKA SMP siap lebih awal ([keputusan 3](nalar
 | ☑ | 2 | Matematika 4 Relasi dan Fungsi (gambarnya masih pratinjau) | 9 | 137–206 |
 | ☑ | 2 | Matematika 5 Persamaan Garis Lurus (gambarnya masih pratinjau) | 11 | 207–254 |
 | ☑ | 2 | Matematika 6 Statistika (gambarnya masih pratinjau) | 8 | 255–288 |
-| ☐ | 3 | Matematika 2 Teorema Pythagoras | 10 | 45–96 |
+| ☑ | 3 | Matematika 2 Teorema Pythagoras (gambarnya masih pratinjau) | 10 | 45–96 |
 | ☐ | 3 | Matematika 3 Persamaan dan Pertidaksamaan Linear | 10 | 97–136 |
 | ☐ | 4 | IPA 5 Gelombang dan Cahaya | 11 | 135–162 |
 | ☐ | 4 | IPA 6 Pemisahan Campuran | 10 | 163–190 |

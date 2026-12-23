@@ -3,9 +3,14 @@ judul: Mengalikan dan Membagi Pangkat
 soal: 1, 6, 12, 19, 20
 ringkas: Mengalikan 625 dengan 25 bisa selesai tanpa berhitung panjang. Kuncinya ada di banyaknya faktor.
 pola: matematika
+sampul: gambar/buka-faktor.webp
 skrip: berpangkat
 ---
 ## Teka-teki | Bisakah $625 \times 25$ dihitung dengan menjumlahkan?
+
+![Empat balok biru dan dua balok jingga, semuanya bertanda 5](gambar/buka-faktor.webp)
+
+Setiap balok adalah satu faktor 5.
 
 :::tanya
 $625 = 5^4$ dan $25 = 5^2$. Kalau keduanya dikalikan, hasilnya 5 pangkat berapa?
@@ -125,4 +130,16 @@ Hasil dari $9 \times 3^4$ dalam bentuk pangkat adalah …
 
 Petunjuk: Samakan bilangan pokoknya. $9$ sama dengan $3$ pangkat berapa?
 Pembahasan: $9 = 3^2$, jadi $9 \times 3^4 = 3^2 \times 3^4 = 3^6$. Bilangan pokoknya harus disamakan dulu, baru pangkatnya dijumlahkan.
+:::
+
+:::cek
+Jika $7^n \times 7^3 = 7^{12}$, nilai $n$ adalah …
+
+- [ ] $4$
+- [ ] $15$
+- [x] $9$
+- [ ] $36$
+
+Petunjuk: Pangkatnya dijumlahkan.
+Pembahasan: $n + 3 = 12$, jadi $n = 9$. Hasil 4 muncul kalau pangkatnya dikira dikalikan.
 :::

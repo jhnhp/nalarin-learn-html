@@ -3,9 +3,14 @@ judul: Garis Tegak Lurus
 soal: 11, 16
 ringkas: Putar sebuah garis 90 derajat. Kemiringannya bukan sekadar berganti tanda, dan segitiga kecil bisa menunjukkan kenapa.
 pola: matematika
+sampul: gambar/buka-kincir.webp
 skrip: garis
 ---
 ## Teka-teki | Diputar seperempat lingkaran
+
+![Kincir angin dengan empat baling-baling yang saling tegak lurus](gambar/buka-kincir.webp)
+
+Baling-baling biru dan jingga pada kincir ini saling tegak lurus.
 
 :::tebak putar
 Garis dengan kemiringan 2 diputar $90^\circ$. Berapa kemiringan barunya?
@@ -103,4 +108,16 @@ Garis $k$ melalui $(0, 3)$ dan $(2, 9)$. Garis yang tegak lurus dengan $k$ adala
 
 Petunjuk: Kemiringan $k$ adalah $\frac{9 - 3}{2 - 0}$.
 Pembahasan: Kemiringan $k$ adalah 3, jadi yang dicari $-\frac13$. $x + 3y = 6$ menjadi $y = -\frac13 x + 2$.
+:::
+
+:::cek
+Garis melalui $(0, 0)$ yang tegak lurus dengan $y = -\frac15 x + 2$ adalah …
+
+- [ ] $y = -5x$
+- [ ] $y = \frac15 x$
+- [ ] $y = 5x + 2$
+- [x] $y = 5x$
+
+Petunjuk: Balik pecahannya dan ganti tandanya. Lalu periksa titiknya.
+Pembahasan: Kemiringannya 5 dan garisnya melalui $(0, 0)$, jadi $y = 5x$. Garis $y = 5x + 2$ juga tegak lurus, tetapi tidak melalui titik itu.
 :::

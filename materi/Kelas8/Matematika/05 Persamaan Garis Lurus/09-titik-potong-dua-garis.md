@@ -2,9 +2,12 @@
 judul: Titik Potong Dua Garis
 ringkas: Dua tempat sewa sepeda memasang tarif berbeda. Pada jam ke berapa biayanya sama? Jawabannya ada di pertemuan dua garis.
 pola: matematika
+sampul: gambar/buka-sewa-sepeda.webp
 skrip: garis
 ---
 ## Teka-teki | Biru atau jingga?
+
+![Tempat sewa dengan sepeda biru dan sepeda jingga](gambar/buka-sewa-sepeda.webp)
 
 Contoh tarif: sepeda biru Rp6.000 per jam ditambah Rp2.000. Sepeda jingga Rp4.000 per jam ditambah Rp10.000.
 
@@ -100,4 +103,16 @@ Garis $y = 2x + 3$ dan $4x - 2y = 1$ …
 
 Petunjuk: Bandingkan kemiringan keduanya.
 Pembahasan: $4x - 2y = 1$ menjadi $y = 2x - \frac12$. Kemiringannya sama dan $c$-nya berbeda, jadi keduanya sejajar.
+:::
+
+:::cek
+Titik potong garis $y = 9 - x$ dan $y = 2x$ adalah …
+
+- [ ] $(6, 3)$
+- [ ] $(9, 18)$
+- [x] $(3, 6)$
+- [ ] $(3, 9)$
+
+Petunjuk: Samakan kedua ruas kanannya.
+Pembahasan: $9 - x = 2x$, jadi $x = 3$ dan $y = 6$. Titik $(6, 3)$ tertukar urutannya.
 :::

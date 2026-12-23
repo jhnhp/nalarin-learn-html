@@ -26,3 +26,5 @@ Gaya baru dipasang 23 Desember 2026. Alat ada di alat/garis.js, langkah misinya 
 Angka di luar buku:
 - Batas kelandaian ram 1 : 12 di luar bangunan: Permen PUPR 14/PRT/M/2017, Lampiran II, bagian Ram. Peraturannya menulis "perbandingan antara tinggi dan kelandaian"; di pelajaran dibaca sebagai tinggi banding jarak mendatar.
 - Semua tarif, tinggi lilin, tinggi tanaman, isi tangki, dan harga laptop adalah contoh rekaan.
+
+Gambar pembuka dan sampul tiap pelajaran (23 Desember 2026) dirender dari contoh/blender/adegan_sampul8.py, supaya sama dengan pola SMA.
