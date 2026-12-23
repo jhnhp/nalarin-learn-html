@@ -21,7 +21,10 @@ misi: tiga | Buat $5^{12}$ lagi, kali ini dengan 3 kelompok
 
 ## Kenapa begitu | Hitung isi semua kelompoknya
 
-![Tiga kelompok yang masing-masing berisi dua faktor 5, seluruhnya enam faktor 5](gambar/kelompok-pangkat.svg "Kelompok di dalam kelompok: banyak faktornya dikalikan."){520}
+:::svg gambar/kelompok-pangkat.svg
+latar: gambar/kelompok-pangkat.webp
+Kelompok di dalam kelompok: banyak faktornya dikalikan.
+:::
 
 Tiga kelompok berisi dua faktor menghasilkan $3 \times 2 = 6$ faktor. Jadi pangkatnya **dikalikan**: $(5^2)^3 = 5^6$. Pada $5^2 \times 5^3$ tidak ada kelompok yang diulang, hanya digabung, sehingga hasilnya $5^5$.
 

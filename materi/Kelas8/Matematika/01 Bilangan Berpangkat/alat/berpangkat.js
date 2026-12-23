@@ -8,7 +8,11 @@
   const bidang = (isi, w, h, ket, lebar) => { const s = S('svg', {viewBox: `0 0 ${w} ${h}`, class: 'bidang', role: 'img', 'aria-label': ket}); s.style.maxWidth = lebar + 'px'; s.style.margin = '0 auto'; isi.appendChild(s); return s; };
   const kabar = isi => { const k = el('<div class="kabar" aria-live="polite"></div>'); isi.appendChild(k); return (t, jenis = '') => { k.className = 'kabar ' + jenis; if(k.innerHTML !== t) k.innerHTML = t; }; };
   const teks = (s, x, y, t, a = {}) => S('text', {x, y, 'font-size': 13, 'font-weight': 600, fill: 'var(--ink)', ...a}, s, t);
-  const campur = (w, p) => `color-mix(in srgb,${w} ${p}%,var(--surface))`;
+  // sepotong gambar dari lembar render Blender (adegannya di contoh/blender/adegan_kelas8.py): [sx, sy, sw, sh] letaknya di lembar selebar W x H
+  const GAMBAR = document.currentScript.src.replace(/alat\/[^/]*$/, 'gambar/');
+  const potong = (induk, nama, [W, H], [sx, sy, sw, sh], x, y, w, h, a = {}) => { const v = S('svg', {x, y, width: w, height: h, viewBox: `${sx} ${sy} ${sw} ${sh}`, preserveAspectRatio: 'none', ...a}, induk); S('image', {href: `${GAMBAR}${nama}.webp`, width: W, height: H, preserveAspectRatio: 'none'}, v); return v; };
+  const GELAP = '#1a1204';   // tulisan di atas kayu jingga dan ubin, sama di kedua tema
+  const balok = (induk, x, y, u, jingga, a) => potong(induk, 'balok', [80, 40], [jingga ? 40 : 0, 0, 40, 40], x - u / 2, y - u / 2, u, u, a);   // x, y = titik tengahnya
   // sederet tombol pilihan; mengembalikan fungsi untuk membaca pilihan yang aktif
   const pilihan = (isi, label, daftar, awal, ganti) => {
     const d = el(`<div class="deret"><span class="segmen" role="group" aria-label="${label}">${daftar.map(([v, t]) => `<button type="button" data-v="${v}" aria-pressed="${v === awal}">${t}</button>`).join('')}</span></div>`); isi.appendChild(d); let kini = awal;
@@ -24,8 +28,8 @@
     const isiT = S('line', {x1: 118, y1: B, x2: 118, stroke: 'var(--c)', 'stroke-width': 10, 'stroke-linecap': 'round'}, s);
     for(let n = 0; n <= 45; n += 5){ S('line', {x1: 104, y1: y(n), x2: 110, y2: y(n), stroke: 'var(--muted)', 'stroke-width': 1.5}, s); teks(s, 98, y(n) + 4, n, {'text-anchor': 'end', fill: 'var(--muted)', 'font-size': 13.5}); }
     teks(s, 98, 12, 'lipatan', {'text-anchor': 'end', fill: 'var(--muted)', 'font-size': 13.5});
-    const batas = [['Monas', 132, '132 m'], ['Gunung Everest', 8849, '8.849 m'], ['Bulan', 3.844e8, '384.400 km']].map(([nama, m, t]) => { const h = y(Math.log2(m / 1e-4)); const g = S('g', {}, s);
-      S('line', {x1: 128, y1: h, x2: 168, y2: h, stroke: 'var(--ink)', 'stroke-width': 1.6, 'stroke-dasharray': '4 4'}, g); teks(g, 176, h - 1, nama, {'font-weight': 700, 'font-size': 14}); teks(g, 176, h + 15, t, {fill: 'var(--muted)'}); return {m, g}; });
+    const batas = [['Monas', 132, '132 m'], ['Gunung Everest', 8849, '8.849 m'], ['Bulan', 3.844e8, '384.400 km']].map(([nama, m, t], i) => { const h = y(Math.log2(m / 1e-4)); const g = S('g', {}, s);
+      S('line', {x1: 128, y1: h, x2: 168, y2: h, stroke: 'var(--ink)', 'stroke-width': 1.6, 'stroke-dasharray': '4 4'}, g); teks(g, 176, h - 1, nama, {'font-weight': 700, 'font-size': 14}); teks(g, 176, h + 15, t, {fill: 'var(--muted)'}); potong(g, 'tujuan-lipatan', [180, 60], [i * 60, 0, 60, 60], 294, h - 23, 46, 46); return {m, g}; });
     const titik = S('circle', {cx: 118, r: 10, fill: 'var(--c)', stroke: 'var(--surface)', 'stroke-width': 3}, s);
     const g = geser('Banyak lipatan', 0, 45, 1, 3); kendali(isi, g);
     const angka = el('<div class="angka"><div>Banyak lapisan<b data-l></b></div><div>Tebal tumpukan<b data-t></b></div></div>'); isi.appendChild(angka); const kata = kabar(isi);
@@ -57,12 +61,12 @@
     const s = bidang(isi, 360, 158, 'Dua baris kotak berisi angka 5', 560), atasG = S('g', {}, s);
     const cara = pilihan(isi, 'Operasi', [['kali', 'Dikali'], ['bagi', 'Dibagi']], 'kali', () => segar());
     const gm = geser('Pangkat pertama', 1, 6, 1, 4), gn = geser('Pangkat kedua', 1, 6, 1, 2); kendali(isi, gm, gn); const kata = kabar(isi);
-    const kotak = (x, y, warna, coret) => { S('rect', {x, y, width: 25, height: 34, rx: 7, fill: campur(warna, coret ? 8 : 28), stroke: warna, 'stroke-width': 1.8, opacity: coret ? .55 : 1}, atasG); teks(atasG, x + 12.5, y + 23, '5', {'text-anchor': 'middle', 'font-size': 17, 'font-weight': 700, opacity: coret ? .5 : 1}); if(coret) S('line', {x1: x + 3, y1: y + 31, x2: x + 22, y2: y + 3, stroke: 'var(--bad)', 'stroke-width': 2.6, 'stroke-linecap': 'round'}, atasG); };
+    const kotak = (x, y, jingga, coret) => { balok(atasG, x + 12.5, y + 17, 33, jingga, {opacity: coret ? .5 : 1}); teks(atasG, x + 12.5, y + 23, '5', {'text-anchor': 'middle', 'font-size': 17, 'font-weight': 700, fill: jingga ? GELAP : '#fff'}); if(coret) for(const [w, t] of [['var(--surface)', 6.5], ['var(--bad)', 3]]) S('line', {x1: x + 2, y1: y + 29, x2: x + 23, y2: y + 5, stroke: w, 'stroke-width': t, 'stroke-linecap': 'round'}, atasG); };
     const segar = () => { const m = nilai(gm), n = nilai(gn), kali = cara() === 'kali'; hasil(gm, '5' + atas(m)); hasil(gn, '5' + atas(n)); atasG.replaceChildren();
-      if(kali){ const w = 29, x0 = 180 - ((m + n) * w - 4) / 2; teks(atasG, 180, 36, `${m} faktor digabung dengan ${n} faktor`, {'text-anchor': 'middle', 'font-size': 14}); for(let i = 0; i < m + n; i++) kotak(x0 + i * w, 58, i < m ? 'var(--c)' : 'var(--warn)');
+      if(kali){ const w = 29, x0 = 180 - ((m + n) * w - 4) / 2; teks(atasG, 180, 36, `${m} faktor digabung dengan ${n} faktor`, {'text-anchor': 'middle', 'font-size': 14}); for(let i = 0; i < m + n; i++) kotak(x0 + i * w, 58, i >= m);
         teks(atasG, 180, 128, `semuanya ${m + n} faktor`, {'text-anchor': 'middle', 'font-size': 14, fill: 'var(--muted)'});
         kata(`5${atas(m)} × 5${atas(n)} = 5${atas(m + n)}, karena ${m} + ${n} = <b>${m + n}</b> faktor.`);
-      } else { const c = Math.min(m, n), l = Math.max(m, n) * 29 - 4, x0 = 180 - l / 2; for(let i = 0; i < m; i++) kotak(x0 + i * 29, 28, 'var(--c)', i < c); S('line', {x1: x0 - 8, y1: 77, x2: x0 + l + 8, y2: 77, stroke: 'var(--ink)', 'stroke-width': 2.4}, atasG); for(let i = 0; i < n; i++) kotak(x0 + i * 29, 92, 'var(--warn)', i < c);
+      } else { const c = Math.min(m, n), l = Math.max(m, n) * 29 - 4, x0 = 180 - l / 2; for(let i = 0; i < m; i++) kotak(x0 + i * 29, 28, false, i < c); S('line', {x1: x0 - 8, y1: 77, x2: x0 + l + 8, y2: 77, stroke: 'var(--ink)', 'stroke-width': 2.4}, atasG); for(let i = 0; i < n; i++) kotak(x0 + i * 29, 92, true, i < c);
         kata(m > n ? `5${atas(m)} : 5${atas(n)} = 5${atas(m - n)}. Setelah ${n} pasang dicoret, tersisa <b>${m - n}</b> faktor.` : m === n ? 'Semua faktor tercoret. Nilainya 1. Lalu 5 pangkat berapa ini? Jawabannya di pelajaran 4.' : `Faktor yang tersisa ada di bawah garis: ${n - m} buah. Kasus ini dibahas di pelajaran 4.`); }
       lapor(isi, {m, n, kali}); };
     gm.oninput = gn.oninput = () => segar(); segar();
@@ -74,7 +78,7 @@
     const s = bidang(isi, 360, 212, 'Kelompok berisi faktor 5 yang tersusun ke bawah', 520), g0 = S('g', {}, s);
     const gm = geser('Pangkat di dalam kurung', 1, 5, 1, 2), gn = geser('Pangkat di luar kurung', 1, 4, 1, 2); kendali(isi, gm, gn); const kata = kabar(isi);
     const segar = () => { const m = nilai(gm), n = nilai(gn), w = m * 40 + 12, x0 = 180 - w / 2, y0 = 106 - (n * 50 - 6) / 2; hasil(gm, m); hasil(gn, n); g0.replaceChildren();
-      for(let r = 0; r < n; r++){ S('rect', {x: x0, y: y0 + r * 50, width: w, height: 44, rx: 13, fill: campur('var(--c)', 12), stroke: 'var(--c)', 'stroke-width': 1.8}, g0); for(let i = 0; i < m; i++){ S('rect', {x: x0 + 9 + i * 40, y: y0 + r * 50 + 6, width: 34, height: 32, rx: 8, fill: 'var(--surface)', stroke: 'var(--ink)', 'stroke-width': 1.4}, g0); teks(g0, x0 + 26 + i * 40, y0 + r * 50 + 28, '5', {'text-anchor': 'middle', 'font-size': 17, 'font-weight': 700}); } }
+      for(let r = 0; r < n; r++){ const y = y0 + r * 50 - 1; potong(g0, 'baki', [220, 50], [3, 2, w / 2, 46], x0, y, w / 2 + .3, 46); potong(g0, 'baki', [220, 50], [217 - w / 2, 2, w / 2, 46], x0 + w / 2, y, w / 2, 46); for(let i = 0; i < m; i++){ balok(g0, x0 + 26 + i * 40, y0 + r * 50 + 22, 37); teks(g0, x0 + 26 + i * 40, y0 + r * 50 + 28, '5', {'text-anchor': 'middle', 'font-size': 17, 'font-weight': 700, fill: '#fff'}); } }
       kata(`(5${atas(m)})${atas(n)}: ada ${n} kelompok, tiap kelompok berisi ${m} faktor. Semuanya ${n} × ${m} = <b>${n * m}</b> faktor, jadi 5${atas(n * m)}.`); lapor(isi, {m, n}); };
     gm.oninput = gn.oninput = segar; segar();
   });
@@ -100,10 +104,12 @@
   buat('sisi', isi => {
     const s = bidang(isi, 360, 244, 'Persegi yang sisinya bisa diubah di atas kertas berpetak', 460), K = 36, X = 90, Y = 226;
     for(let i = 0; i <= 6; i++){ S('line', {x1: X + i * K, y1: Y, x2: X + i * K, y2: Y - 6 * K, stroke: 'var(--line-2)'}, s); S('line', {x1: X, y1: Y - i * K, x2: X + 6 * K, y2: Y - i * K, stroke: 'var(--line-2)'}, s); }
-    const p = S('rect', {x: X, fill: campur('var(--c)', 26), stroke: 'var(--c)', 'stroke-width': 2.5}, s), tl = teks(s, 0, 0, '', {'text-anchor': 'middle', 'font-size': 16, 'font-weight': 800});
+    // lantai ubin 6 x 6 m dari Blender; yang terlihat hanya seluas persegi yang dipilih
+    const lantai = S('svg', {x: X}, s), ubin = S('g', {}, lantai); for(let i = 0; i < 36; i++) potong(ubin, 'ubin', [180, 60], [(i % 6 + (i / 6 | 0)) % 2 * 60, 0, 60, 60], i % 6 * K, (i / 6 | 0) * K, K, K);
+    const p = S('rect', {x: X, fill: 'none', stroke: 'var(--c)', 'stroke-width': 2.5}, s), tl = teks(s, 0, 0, '', {'text-anchor': 'middle', 'font-size': 16, 'font-weight': 800, fill: GELAP, stroke: '#fff', 'stroke-width': 5, 'paint-order': 'stroke'});
     const g = geser('Panjang sisi', 1, 6, .01, 2), r = g.querySelector('input'); kendali(isi, g);
     const h = el('<div class="deret"><button type="button" class="btn sm" data-d="-.01">− 0,01</button><button type="button" class="btn sm" data-d=".01">+ 0,01</button></div>'); isi.appendChild(h); const kata = kabar(isi);
-    const segar = () => { const a = Math.round(nilai(g) * 100) / 100, L = Math.round(a * a * 1e4) / 1e4; hasil(g, tulis(a, 2) + ' m'); p.setAttribute('width', a * K); p.setAttribute('height', a * K); p.setAttribute('y', Y - a * K); tl.setAttribute('x', X + a * K / 2); tl.setAttribute('y', Y - a * K / 2 + 6); tl.textContent = tulis(L, 2);
+    const segar = () => { const a = Math.round(nilai(g) * 100) / 100, L = Math.round(a * a * 1e4) / 1e4; hasil(g, tulis(a, 2) + ' m'); [p, lantai].forEach(x => { x.setAttribute('width', a * K); x.setAttribute('height', a * K); x.setAttribute('y', Y - a * K); }); ubin.setAttribute('transform', `translate(0 ${(a - 6) * K})`); tl.setAttribute('x', X + a * K / 2); tl.setAttribute('y', Y - a * K / 2 + 6); tl.textContent = tulis(L, 2);
       const dekat = Math.abs(L - 13) < .09; kata(`Luasnya ${tulis(a, 2)} × ${tulis(a, 2)} = <b>${tulis(L, Number.isInteger(L) ? 0 : 4)} m²</b>.` + (dekat ? ` ${L < 13 ? 'Sedikit kurang' : 'Sedikit lebih'} dari 13. Sisi yang tepat ada di antara 3,60 dan 3,61.` : ''), dekat ? 'ok' : ''); lapor(isi, {a, L}); };
     g.oninput = segar; h.querySelectorAll('button').forEach(b => b.onclick = () => { r.value = nilai(g) + +b.dataset.d; segar(); }); segar();
   });
@@ -115,7 +121,7 @@
     const luas = pilihan(isi, 'Luas lantai', [[45, 'Luas 45'], [48, 'Luas 48'], [98, 'Luas 98']], 45, () => { g.querySelector('input').value = 1; segar(); });
     const g = geser('Banyak ubin di satu sisi', 1, 7, 1, 1); kendali(isi, g); const kata = kabar(isi);
     const segar = () => { const L = luas(), k = nilai(g), u = L / (k * k), bulat = Number.isInteger(u), habis = bulat && ![2, 3, 5, 7].some(q => u % (q * q) === 0); hasil(g, k); g0.replaceChildren(); const w = U / k;
-      for(let i = 0; i < k; i++) for(let j = 0; j < k; j++) S('rect', {x: X + i * w, y: Y + j * w, width: w, height: w, fill: campur(bulat ? 'var(--c)' : 'var(--muted)', (i + j) % 2 ? 12 : 26), stroke: 'var(--ink)', 'stroke-width': 1.3}, g0);
+      for(let i = 0; i < k; i++) for(let j = 0; j < k; j++) potong(g0, 'ubin', [180, 60], [(i + j) % 2 * 60, 0, 60, 60], X + i * w, Y + j * w, w, w, bulat ? {} : {style: 'filter:grayscale(1)', opacity: .6});
       teks(g0, 180, 226, `sisi lantai = √${L}${k > 1 && bulat ? ` = ${k}√${u}` : ''}`, {'text-anchor': 'middle', 'font-size': 15, 'font-weight': 700});
       kata(k === 1 ? `Satu ubin besar seluas ${L}. Tambah banyak ubinnya.` : !bulat ? `Luas tiap ubin ${L} : ${k * k} bukan bilangan bulat. Coba banyak ubin yang lain.` : habis ? `<b>Paling sederhana.</b> Luas tiap ubin ${u}, jadi √${L} = ${k}√${u}.` : `Luas tiap ubin ${u}, jadi √${L} = ${k}√${u}. Benar, tetapi ${u} masih bisa dibagi bilangan kuadrat. Coba lagi.`, k > 1 && habis ? 'ok' : ''); lapor(isi, {L, k, habis}); };
     g.oninput = segar; segar();
@@ -124,12 +130,12 @@
 
   /* ---------- menyambung batang √3 ---------- */
   buat('batang', isi => {
-    const D = {12: [['√12', 12]], 27: [['√27', 27]], jumlah: [['√12', 12], ['√27', 27]], beda: [['√2', 2], ['√3', 3]]}, K = 33, X = 14, s = bidang(isi, 360, 146, 'Dua baris batang yang dibandingkan panjangnya', 560), g0 = S('g', {}, s);
+    const D = {12: [['√12', 12]], 27: [['√27', 27]], jumlah: [['√12', 12], ['√27', 27]], beda: [['√2', 2], ['√3', 3]]}, K = 33, X = 14, LETAK = {'√12': 5, '√27': 145, '√2': 5, '√3': 75}, s = bidang(isi, 360, 146, 'Dua baris batang yang dibandingkan panjangnya', 560), g0 = S('g', {}, s);
     const pilih = pilihan(isi, 'Batang atas', [['12', '√12'], ['27', '√27'], ['jumlah', '√12 + √27'], ['beda', '√2 + √3']], '12', () => { g.querySelector('input').value = 0; segar(); });
     const g = geser('Banyak batang √3 di bawah', 0, 6, 1, 0); kendali(isi, g); const kata = kabar(isi);
-    const batang = (x, y, t, p, w) => { S('rect', {x, y, width: p * K - 2, height: 34, rx: 6, fill: campur(w, 28), stroke: w, 'stroke-width': 1.8}, g0); teks(g0, x + p * K / 2 - 1, y + 23, t, {'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700}); };
+    const batang = (x, y, t, p, w) => { potong(g0, 'batang', [360, 90], [w ? 145 : LETAK[t], p > 3 ? 4.5 : 49.5, p * K, 36], x, y, p * K, 36); teks(g0, x + p * K / 2, y + 22, t, {'text-anchor': 'middle', 'font-size': 15, 'font-weight': 700, fill: w ? '#fff' : GELAP}); };
     const segar = () => { const d = D[pilih()], n = nilai(g), P = d.reduce((j, x) => j + Math.sqrt(x[1]), 0), Q = n * Math.sqrt(3), pas = Math.abs(P - Q) < 1e-9, nama = d.map(x => x[0]).join(' + '); hasil(g, n); g0.replaceChildren(); let x = X;
-      for(const [t, v] of d){ batang(x, 18, t, Math.sqrt(v), 'var(--warn)'); x += Math.sqrt(v) * K; } for(let i = 0; i < n; i++) batang(X + i * Math.sqrt(3) * K, 74, '√3', Math.sqrt(3), 'var(--c)');
+      for(const [t, v] of d){ batang(x, 18, t, Math.sqrt(v), false); x += Math.sqrt(v) * K; } for(let i = 0; i < n; i++) batang(X + i * Math.sqrt(3) * K, 74, '√3', Math.sqrt(3), true);
       S('line', {x1: X + P * K - 1, y1: 8, x2: X + P * K - 1, y2: 118, stroke: pas ? 'var(--ok)' : 'var(--muted)', 'stroke-width': 2, 'stroke-dasharray': '5 4'}, g0); teks(g0, X, 138, `atas ${tulis(P, 2)} · bawah ${tulis(Q, 2)}`, {fill: 'var(--muted)'});
       kata(pas ? `<b>Sama panjang.</b> ${nama} = ${n}√3.` : pilih() === 'beda' && n > 1 ? '√2 + √3 tidak pernah sama dengan beberapa batang √3, karena √2 bukan kelipatannya.' : n === 0 ? `Pasang batang √3 sampai sepanjang ${nama}.` : Q < P ? 'Masih kurang panjang.' : 'Terlalu panjang.', pas ? 'ok' : ''); lapor(isi, {p: pilih(), n, pas}); };
     g.oninput = segar; segar();

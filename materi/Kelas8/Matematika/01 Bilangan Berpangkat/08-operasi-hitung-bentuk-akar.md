@@ -26,7 +26,10 @@ misi: dua | Ganti $\sqrt{12} + \sqrt{27}$ dengan beberapa batang $\sqrt3$
 
 ## Kenapa begitu | Hanya batang yang sama yang bisa dihitung
 
-![Tiga batang akar 2 ditambah dua batang akar 2 menjadi lima batang akar 2. Batang akar 2 ditambah batang akar 3 panjangnya 3,15, lebih panjang dari akar 5 yang hanya 2,24](gambar/akar-sejenis.svg "Hanya batang yang sama panjang yang bisa dihitung sekaligus."){520}
+:::svg gambar/akar-sejenis.svg
+latar: gambar/akar-sejenis.webp
+Hanya batang yang sama panjang yang bisa dihitung sekaligus.
+:::
 
 Akar yang isinya sama disebut **akar sejenis**. $\sqrt{12}$ dan $\sqrt{27}$ terlihat berbeda, tetapi keduanya tersusun dari batang $\sqrt3$. Jadi **sederhanakan dulu, baru jumlahkan**.
 
