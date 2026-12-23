@@ -16,7 +16,7 @@ Bab yang diduga semester genap didahulukan. Ubah kalau sekolahmu berbeda.
 |---|---:|---|---:|---|
 | ☑ | 1 | Matematika 5 Persamaan dan Fungsi Kuadrat | 12 | 129–176 |
 | ☑ | 2 | Matematika 6 Representasi dan Interpretasi Data | 12 | 177–238 |
-| ☐ | 3 | Matematika 7 Peluang | 11 | 239–270 |
+| ☑ | 3 | Matematika 7 Peluang | 11 | 239–270 |
 | ☐ | 4 | IPA 5 Kimia Hijau | 9 | 149–172 |
 | ☐ | 5 | IPA 6 Keanekaragaman Makhluk Hidup | 10 | 173–206 |
 | ☐ | 6 | IPA 7 Energi Terbarukan | 10 | 207–238 |
@@ -78,12 +78,12 @@ Semua bab punya satu paket kuis berisi 20 soal, dan semuanya sudah ada di Learn.
 
 | # | Pelajaran | Asal | Soal | Pembuka atau alat |
 |---:|---|---|---|---|
-| 1 | Ruang Sampel dan Peluang | 1 | 1, 2, 3, 8 | Simulasi lama `dua-dadu` |
+| 1 | Ruang Sampel dan Peluang | 1 | 1, 2, 3, 8 | Tabel 36 pasangan dadu |
 | 2 | Frekuensi Relatif dan Harapan | 2 | 5, 12, 17 | Lempar 10, 100, lalu 10.000 kali |
-| 3 | Kejadian Sebaliknya | 3 | 4 | Lebih mudah menghitung yang bukan |
+| 3 | Kejadian Sebaliknya | baru | 4 | Lebih mudah menghitung yang bukan |
 | 4 | Irisan dan Gabungan | 3 | 10 | Pindahkan siswa ke diagram Venn |
 | 5 | "Atau": Menjumlahkan Peluang | 4, 5 | 6, 7, 9 | Kartu yang terhitung dua kali |
-| 6 | "Dan": Mengalikan Peluang | 6 | 11, 13, 19, 20 | Simulasi lama `model-luas` |
+| 6 | "Dan": Mengalikan Peluang | 6 | 11, 13, 19, 20 | Dua lampu lalu lintas dalam satu persegi |
 | 7 | Tanpa Dikembalikan | 7 | 14 | Kantong bola yang isinya berkurang |
 | 8 | Paling Sedikit Satu | baru | 15, 16, 18 | Dadu yang tidak pernah keluar 6 |
 | 9 | Tabel Dua Arah | 8 | – | Ganti pertanyaannya, ganti pembaginya |
