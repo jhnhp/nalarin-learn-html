@@ -20,7 +20,7 @@ Bab yang diduga semester genap didahulukan. Ubah kalau sekolahmu berbeda.
 | ☑ | 4 | IPA 5 Kimia Hijau | 10 | 149–172 |
 | ☑ | 5 | IPA 6 Keanekaragaman Makhluk Hidup | 10 | 173–206 |
 | ☑ | 6 | IPA 7 Energi Terbarukan | 12 | 207–230 |
-| ☐ | 7 | IPA 8 Perubahan Iklim | 10 | 231–akhir |
+| ☐ | 7 | IPA 8 Perubahan Iklim ([catatan serah terima](serah-terima-ipa-8.md)) | 11 | 231–272 |
 | ☑ | 8 | Matematika 1 Eksponen dan Logaritma | 13 | 1–34 |
 | ☑ | 9 | Matematika 2 Barisan dan Deret | 10 | 35–70 |
 | ☑ | 10 | Matematika 3 Perbandingan Trigonometri | 11 | 71–106 |
@@ -206,18 +206,7 @@ Setiap bab IPA punya satu cerita penemuan yang bersumber.
 
 ### IPA 8 · Perubahan Iklim
 
-| # | Pelajaran | Asal | Soal | Pembuka atau alat |
-|---:|---|---|---|---|
-| 1 | Cuaca atau Iklim | 1 | 1, 2 | Satu hari dingin bukan bukti |
-| 2 | Efek Rumah Kaca | 2 | 5, 8 | Cerita penemuannya, dan simulasi lama `efek-rumah-kaca` |
-| 3 | Dari Mana Karbonnya | 3 | 10, 12, 13, 19, 20 | Ikuti satu liter bensin |
-| 4 | Es yang Memantulkan | 5 | 7 | Lingkaran yang menguatkan dirinya sendiri |
-| 5 | Laut yang Memanas dan Naik | 4 | 14, 16 | Karang yang memutih |
-| 6 | El Niño dan La Niña | baru | 17, 18 | Simulasi lama `enso` |
-| 7 | Panen, Air, dan Penyakit | 6 | 11 | Nyamuk yang pindah ke gunung |
-| 8 | Lubang Ozon | 7 | 3, 4, 9 | Simulasi lama `ozon` |
-| 9 | Mitigasi dan Adaptasi | 8 | 6, 15 | Susun rencana kotamu |
-| 10 | Rangkuman | 9 | semua | – |
+Daftar pelajaran, isi buku, dan fakta yang sudah dicek ada di [catatan serah terima](serah-terima-ipa-8.md).
 
 ### IPA 1 · Sistem Pengukuran
 
