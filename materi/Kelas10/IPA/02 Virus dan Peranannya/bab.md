@@ -12,7 +12,7 @@ Cerita penemuan (pelajaran 1), satu untuk bab ini: virus mosaik tembakau. Tahun 
 
 Data dengue (pelajaran 6): 114.720 kasus dan 894 kematian tahun 2023, serta 210.644 kasus dan 1.239 kematian sampai minggu ke-43 tahun 2024, dari rilis Kemenkes November 2024. Curah hujan dan kasus bulanan di alat "hujan" angka contoh.
 
-Ukuran virus (pelajaran 2): kepala T4 120 × 86 nm dari artikel PMC5625921, mosaik tembakau 300 × 18 nm dari Wikipedia. Adenovirus kira-kira 90 nm dan influenza kira-kira 100 nm adalah nilai umum yang belum diberi sumber sendiri.
+Ukuran virus (pelajaran 2): kepala T4 120 × 86 nm dari artikel PMC5625921, mosaik tembakau 300 × 18 nm dari Wikipedia. Garis tengah adenovirus kira-kira 90 nm: https://pmc.ncbi.nlm.nih.gov/articles/PMC5033970/ . Garis tengah influenza kira-kira 100 nm, dengan rentang 80–120 nm: https://pmc.ncbi.nlm.nih.gov/articles/PMC3249889/ .
 
 Kekeliruan atau penyederhanaan buku (dicocokkan dengan PDF resmi, 23 Desember 2026):
 - Halaman 48: protein pada permukaan virus disebut "protein reseptor". Reseptor ada di sel inang; di virus namanya protein permukaan (pelajaran 5).

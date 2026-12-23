@@ -58,7 +58,7 @@ Satu partikel virus yang lengkap: **asam nukleat** (DNA atau RNA) yang dibungkus
 | Bulat beramplop | Bola dengan duri protein | Virus influenza, koronavirus |
 | Kompleks | Kepala bersisi banyak, ekor, dan serabut | Bakteriofag |
 
-Ukurannya juga berbeda. Kepala bakteriofag T4 panjangnya kira-kira [120 nm dan lebarnya 86 nm](https://pmc.ncbi.nlm.nih.gov/articles/PMC5625921/), sedangkan virus mosaik tembakau panjangnya [300 nm](https://en.wikipedia.org/wiki/Tobacco_mosaic_virus) dan lebarnya hanya 18 nm.
+Ukurannya juga berbeda. Kepala bakteriofag T4 panjangnya kira-kira [120 nm dan lebarnya 86 nm](https://pmc.ncbi.nlm.nih.gov/articles/PMC5625921/), sedangkan virus mosaik tembakau panjangnya [300 nm](https://en.wikipedia.org/wiki/Tobacco_mosaic_virus) dan lebarnya hanya 18 nm. Adenovirus bergaris tengah kira-kira [90 nm](https://pmc.ncbi.nlm.nih.gov/articles/PMC5033970/) dan influenza kira-kira [100 nm](https://pmc.ncbi.nlm.nih.gov/articles/PMC3249889/).
 
 :::jebakan
 ### Kapsid dan kapsomer
