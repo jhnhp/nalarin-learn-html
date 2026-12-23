@@ -42,7 +42,7 @@ misi: rapat | Getarkan tali terus-menerus dengan 1,25 Hz atau lebih
 
 :::svg gambar/dua-gelombang.svg
 latar: gambar/tali-slinki.webp
-Atas: gelombang transversal. Bawah: gelombang longitudinal. Panjang satu gelombang ditulis λ, dibaca lambda.
+Atas: gelombang transversal. Bawah: gelombang longitudinal. Panjang satu gelombang ditulis $\lambda$, dibaca lambda.
 :::
 
 | | Transversal | Longitudinal |

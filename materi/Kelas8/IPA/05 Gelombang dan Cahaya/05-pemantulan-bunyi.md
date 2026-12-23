@@ -47,7 +47,7 @@ Dibagi 2 karena $t$ adalah waktu pergi dan pulang.
 
 :::svg gambar/gema.svg
 latar: gambar/tebing.webp
-Teriakan kembali setelah 1 s. Dengan cepat rambat 340 m/s, tebingnya sejauh 340 × 1 : 2 = 170 m.
+Teriakan kembali setelah 1 s. Dengan cepat rambat 340 m/s, tebingnya sejauh $340 \times 1 : 2 = 170$ m.
 :::
 
 | | Gema | Gaung |

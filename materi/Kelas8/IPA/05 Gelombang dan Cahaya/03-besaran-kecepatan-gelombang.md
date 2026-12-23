@@ -30,7 +30,7 @@ meleset: Getaran yang lebih cepat hanya membuat gelombangnya lebih rapat. Cepat 
 ## Simulasi | Ukur di tali 4 meter
 
 :::alat tali Longgar atau tegang
-Ukur waktu sampainya, lalu bandingkan hasil kali λ dan $f$.
+Ukur waktu sampainya, lalu bandingkan hasil kali $\lambda$ dan $f$.
 misi: sama | Di tali yang sama, kirim gelombang dengan dua frekuensi berbeda
 misi: cepat | Kirim gelombang di tali longgar, lalu di tali tegang
 misi: rapat | Buat gelombang yang panjangnya 0,5 m
@@ -38,7 +38,7 @@ misi: rapat | Buat gelombang yang panjangnya 0,5 m
 
 ## Konsep dan contoh | Satu getaran, satu gelombang
 
-Selama satu getaran tangan ($T$), gelombangnya maju sejauh satu panjang gelombang (λ). Jarak dibagi waktu adalah kelajuan, jadi:
+Selama satu getaran tangan ($T$), gelombangnya maju sejauh satu panjang gelombang ($\lambda$). Jarak dibagi waktu adalah kelajuan, jadi:
 
 :::rumus Cepat rambat gelombang
 $$v = \frac{\lambda}{T} = \lambda \times f$$
@@ -52,7 +52,7 @@ Gelombang yang sama digambar dengan dua cara. Periksa dulu sumbu mendatarnya seb
 :::
 
 :::info Catatan buku
-Gambar 5.6(a) di halaman 142 memberi tanda λ di sumbu waktu. Jarak dua puncak di sumbu waktu adalah periode. Panjang gelombang dibaca di sumbu jarak.
+Gambar 5.6(a) di halaman 142 memberi tanda $\lambda$ di sumbu waktu. Jarak dua puncak di sumbu waktu adalah periode. Panjang gelombang dibaca di sumbu jarak.
 :::
 
 :::bertahap Hitung cepat rambatnya
