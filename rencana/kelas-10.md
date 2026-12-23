@@ -10,14 +10,14 @@ Yang tidak berubah: soal dan kunci kuis, nama folder bab, dan alamat pelajaran l
 
 Bab yang diduga semester genap didahulukan. Ubah kalau sekolahmu berbeda.
 
-**Pembagian kerja (23 Desember 2026):** IPA 1–4 dikerjakan chat lain. Matematika dan IPA 5–8 dikerjakan Claude Code di laptop. Keduanya di branch `SMA`, dan masing-masing hanya mengubah folder babnya sendiri. Gambar IPA 1–4 didaftarkan di `contoh/blender/daftar-render-sma-ipa.json`, supaya tidak bentrok dengan `daftar-render-sma.json`.
+**Pembagian kerja (23 Desember 2026):** dua sesi Claude Code di laptop bekerja di branch `SMA`, dan masing-masing hanya mengubah folder babnya sendiri. Sesi pertama: Matematika 1, 2, 5, 6, 7 dan IPA 5–8. Sesi kedua: IPA 1–4, lalu Matematika 3 dan 4. Gambar sesi kedua didaftarkan di `contoh/blender/daftar-render-sma-ipa.json`, supaya tidak bentrok dengan `daftar-render-sma.json`.
 
 | | Urutan | Bab | Pelajaran | Halaman buku |
 |---|---:|---|---:|---|
 | ☑ | 1 | Matematika 5 Persamaan dan Fungsi Kuadrat | 12 | 129–176 |
 | ☑ | 2 | Matematika 6 Representasi dan Interpretasi Data | 12 | 177–238 |
 | ☑ | 3 | Matematika 7 Peluang | 11 | 239–270 |
-| ☐ | 4 | IPA 5 Kimia Hijau | 9 | 149–172 |
+| ☑ | 4 | IPA 5 Kimia Hijau | 10 | 149–172 |
 | ☐ | 5 | IPA 6 Keanekaragaman Makhluk Hidup | 10 | 173–206 |
 | ☐ | 6 | IPA 7 Energi Terbarukan | 10 | 207–238 |
 | ☐ | 7 | IPA 8 Perubahan Iklim | 10 | 239–akhir |
@@ -162,14 +162,15 @@ Setiap bab IPA punya satu cerita penemuan yang bersumber.
 | # | Pelajaran | Asal | Soal | Pembuka atau alat |
 |---:|---|---|---|---|
 | 1 | Mencegah, Bukan Membersihkan | 1 | 1, 2, 14 | Dua pabrik, satu produk. Cerita lahirnya kimia hijau |
-| 2 | Membaca Persamaan Reaksi | baru | 3, 4, 6, 7, 13, 15 | Simulasi lama `setarakan` |
-| 3 | Dua Belas Prinsip | 2, 3 | 5, 9, 10, 16 | Simulasi lama `prinsip-hijau` |
-| 4 | Atom Ekonomi | 4 | 17, 18 | Simulasi lama `atom-ekonomi` |
-| 5 | Katalis | 5 | 8 | Bukit energi yang diturunkan |
-| 6 | Pelarut yang Lebih Aman | 6 | – | Kopi tanpa kafein dari karbon dioksida |
-| 7 | Yang Belum Hijau di Sekitarmu | 7 | 11 | Membakar sampah di halaman |
-| 8 | Bahan Bakar dari Tumbuhan | 8 | 12, 19, 20 | Campuran biodiesel yang bisa diatur |
-| 9 | Rangkuman | 9 | semua | – |
+| 2 | Membaca Persamaan Reaksi | baru | 3, 4, 6 | Molekul yang bisa dihitung atomnya |
+| 3 | Menyetarakan Reaksi | baru | 7, 13, 15 | Gas kompor, dan empat reaksi yang disetarakan |
+| 4 | Dua Belas Prinsip | 2, 3 | 5, 9, 10, 16 | Dua belas kasus dan ikonnya |
+| 5 | Atom Ekonomi | 4 | 17, 18 | Adonan kue yang tersisa |
+| 6 | Katalis | 5 | 8 | Bukit energi yang diturunkan |
+| 7 | Pelarut yang Lebih Aman | 6 | – | Kopi tanpa kafein dari karbon dioksida |
+| 8 | Yang Belum Hijau di Sekitarmu | 7 | 11 | Membakar sampah, dan nyala yang kekurangan udara |
+| 9 | Bahan Bakar dari Tumbuhan | 8 | 12, 19, 20 | Campuran biodiesel yang bisa diatur |
+| 10 | Rangkuman | 9 | semua | – |
 
 ### IPA 6 · Keanekaragaman Makhluk Hidup
 

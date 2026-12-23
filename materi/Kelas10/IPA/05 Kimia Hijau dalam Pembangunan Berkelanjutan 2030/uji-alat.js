@@ -1,0 +1,12 @@
+/* Langkah untuk menyelesaikan setiap misi di bab ini, dijalankan contoh/uji/cek.js learn. Tidak ikut terbit di situs. */
+module.exports = {
+  'latar-belakang-kimia-hijau': {limbah: `geser(1,90);await harap('40 ton, 90%','olah');geser(1,0);geser(0,5);await harap('5 ton tanpa diolah','cegah');geser(0,0);await harap('tanpa limbah','nol');`},
+  'persamaan-reaksi': {rumus: `const p=j=>$$('.segmen')[0].children[j].click();p(2);await harap('ozon','ozon');p(0);geser(0,6);await harap('6 molekul air','hidrogen');p(1);geser(0,4);await harap('4 karbon dioksida','oksigen');`},
+  'menyetarakan-reaksi': {setara: `const p=(j,...v)=>{$$('.segmen')[0].children[j].click();v.forEach((x,i)=>geser(i,x))};p(1,1,5,3,4);await harap('propana','propana');p(0,1,3,2);await harap('amonia','amonia');p(2,1,3,1,1);await harap('metanol','metanol');p(3,2,7,6,8);await harap('kurang oksigen','kurang');`},
+  'dua-belas-prinsip': {detektif: `const benar=[5,7,1,6,9,10,4,12,2,11,8,3];for(let i=0;i<12;i++){$$('[data-n="'+benar[i]+'"]')[0].click();if(i===3)await harap('empat ikon','empat');if(i<11)tombol('Kasus berikutnya')}await harap('dua belas ikon','semua');`},
+  'perhitungan-atom-economy': {atom: `const p=j=>$$('.segmen')[0].children[j].click();p(2);await harap('amonia','penuh');p(3);await harap('hidrogen','boros');p(0);tombol('Manfaatkan');await harap('hasil samping dipakai','manfaat');`},
+  'katalisis-ramah-lingkungan': {bukit: `const acak=Math.random,p=j=>$$('.segmen')[0].children[j].click();Math.random=()=>.9;p(2);tombol('Mulai');await tunggu(700);await harap('enzim','enzim');Math.random=()=>.99;p(0);geser(0,80);tombol('Mulai');await tunggu(700);await harap('dipanaskan','panas');Math.random=()=>.5;geser(0,20);tombol('Mulai');await tunggu(10600);await harap('tanpa katalis 10 detik','lambat');Math.random=acak;`},
+  'pelarut-hijau-green-solvents': {co2: `geser(1,10);await harap('20 derajat, 80 bar','cair');geser(0,60);geser(1,13);await harap('60 derajat, 200 bar','superkritis');geser(1,0);await harap('kembali gas','lepas');`},
+  'analisis-proses-tidak-hijau': {pembakar: `geser(0,0);await harap('tertutup','jelaga');geser(0,2);await harap('setengah','tersembunyi');geser(0,4);await harap('terbuka','sempurna');`},
+  'inovasi-kimia-hijau-dan-sdgs': {campuran: `geser(0,40);geser(1,300);await harap('300 L B40','b40');geser(0,60);geser(1,150);await harap('90 L biodiesel','biodiesel');geser(0,50);geser(1,400);await harap('540 kg','karbon');`},
+};
