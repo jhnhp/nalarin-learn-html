@@ -438,7 +438,10 @@ footer.foot a{color:inherit}
   body.print-cheatsheet-only footer.foot,
   body.print-cheatsheet-only .lesson-h,
   body.print-cheatsheet-only .draft,
-  body.print-cheatsheet-only .blocks > :not(.is-printing-target){display:none!important}
+  body.print-cheatsheet-only .peta,
+  body.print-cheatsheet-only .blocks > :not(.is-printing-target):not(.bagian),
+  body.print-cheatsheet-only .bagian > :not(.is-printing-target){display:none!important}
+  body.print-cheatsheet-only .blocks > .bagian{margin:0!important}   /* di pelajaran gaya baru, lembar rangkumannya ada di dalam .bagian */
   .cs-print-btn,.tanda,header.top,nav.side,.toc,.pager,footer.foot,button,.btn,.quizcard,.draft{display:none!important}
   .cheatsheet-card{border:1px solid #999!important;box-shadow:none!important;padding:8px 12px!important;margin:0!important}
   .cheatsheet-card::before{display:none!important}
