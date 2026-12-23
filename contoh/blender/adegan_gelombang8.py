@@ -212,9 +212,17 @@ def k8_beban():
     for x, m in ((-4, kayu('bola kayu', '#dba567', '#a9743f', .9, 'X', .4, .4)), (0, mat('bola besi', '#8b93a3', .18, logam=1)), (4, mat('bola karet', '#d9493a', .5, lapis=.3))): o = bola(1.45, (x, 0, 0), m); o.visible_glossy = False; silinder(.28, .3, (x, 0, 1.36), mat('kait', '#c9983f', .3, logam=1), .05)
     _terang(); kamera_datar(12, 4); return dict(tembus=True)
 def k8_manik():
-    """Manik biru, manik jingga, dan satu ulir slinki. 12 x 4 satuan, pusatnya di x = 2, 6, 10."""
-    for x, r, w in ((-4, 1.2, '#2f62d9'), (0, 1.5, '#f0962e')): bola(r, (x, 0, 0), mat('manik' + w, w, .25, lapis=.7)).visible_glossy = False
-    q = [(1.75 * cos(a), 0, 1.75 * sin(a)) for a in [2 * pi * i / 48 for i in range(48)]]; o = pipa(q, .17, mat('ulir', '#aab4c6', .2, logam=1), siklik=True); o.location = (4, 0, 0); o.rotation_euler = (0, 0, rad(70)); _terang(); kamera_datar(12, 4); return dict(tembus=True)
+    """Manik biru, manik jingga, ulir slinki, dan ulir jingga. 16 x 4 satuan, pusatnya di x = 2, 6, 10, 14."""
+    for x, r, w in ((-6, 1.2, '#2f62d9'), (-2, 1.5, '#f0962e')): bola(r, (x, 0, 0), mat('manik' + w, w, .25, lapis=.7)).visible_glossy = False
+    for x, m in ((2, mat('ulir', '#aab4c6', .2, logam=1)), (6, mat('ulir jingga', '#f0962e', .3, lapis=.6))): o = pipa([(1.75 * cos(a), 0, 1.75 * sin(a)) for a in [2 * pi * i / 48 for i in range(48)]], .17, m, siklik=True); o.location = (x, 0, 0); o.rotation_euler = (0, 0, rad(70)); o.visible_glossy = False
+    _terang(); kamera_datar(16, 4); return dict(tembus=True)
+def k8_pemegang():
+    """Dua anak di kedua ujung tali, talinya digambar kode. 36 x 15 satuan; genggamannya di x = 6,1 dan 29,9, 7 satuan dari tepi atas."""
+    p = dict(BERDIRI, leher=(.12, 1.75), siku=[(.62, .95), (-.1, .95)], tangan=[(1.35, 1.05), (-.02, .12)], lutut=[(.35, -1.1), (-.25, -1.12)], kaki=[(.3, -2.3), (-.5, -2.25)])
+    for x, r, b, c, w in ((-15.0, 0, '#d9493a', '#33415c', {}), (15.0, pi, '#2f62d9', '#7a4a1a', dict(kuncir=True, kulit='#a86f48', rambut='#17130f'))):
+        with Kumpul() as k: orang(p, b, c, **w)
+        induk(k.isi, (x, 0, -1.9), (0, 0, r), 2.3)
+    _terang(); kamera_datar(36, 2); return dict(tembus=True)
 def k8_tali_slinki():
     """Atas: tali bergelombang dua panjang gelombang. Bawah: slinki dengan rapatan dan renggangan. 36 x 22 satuan."""
     pipa([(-16 + 32 * i / 160, 0, 5.4 + 2.6 * sin(2 * pi * 2 * i / 160)) for i in range(161)], .42, mat('tali', '#f0962e', .7, benjol=.6, frek=7, jarak=.06)); P = []; N = 46
