@@ -25,11 +25,17 @@ $3,60$ terlalu pendek, $3,61$ terlalu panjang. Ditambah angka di belakang koma p
 
 ## Kenapa begitu | Kebalikan dari menguadratkan
 
-![Persegi seluas 9 bersisi 3, persegi seluas 13 bersisi akar 13, dan persegi seluas 16 bersisi 4](gambar/sisi-persegi.svg "Sisi persegi adalah akar kuadrat dari luasnya."){520}
+:::svg gambar/sisi-persegi.svg
+latar: gambar/sisi-persegi.webp
+Sisi persegi adalah akar kuadrat dari luasnya.
+:::
 
 Mencari sisi dari luas namanya menarik **akar kuadrat**. Sisi persegi seluas 13 ditulis $\sqrt{13}$, kira-kira 3,61. Angka di belakang komanya tidak pernah selesai dan tidak berulang. Bilangan seperti ini disebut **bentuk akar**. Sebaliknya, $\sqrt9$ bukan bentuk akar karena nilainya tepat 3.
 
-![Kubus yang tersusun dari 27 kubus satuan, rusuknya 3](gambar/kubus-akar.svg "Untuk kubus, yang dicari rusuknya. Akar pangkat tiga dari 27 adalah 3."){520}
+:::svg gambar/kubus-akar.svg
+latar: gambar/kubus-akar.webp
+Untuk kubus, yang dicari rusuknya. Akar pangkat tiga dari 27 adalah 3.
+:::
 
 Akar juga bisa ditulis sebagai pangkat. Coba kuadratkan $9^{\frac12}$ dengan aturan pangkat dari pangkat:
 

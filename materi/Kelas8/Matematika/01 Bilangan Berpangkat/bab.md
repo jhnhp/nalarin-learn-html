@@ -14,7 +14,7 @@ Kekeliruan buku yang diluruskan di pelajaran:
 - Halaman 39: syarat bentuk baku tertulis 1 < a < 10, padahal a boleh sama dengan 1 (pelajaran 5).
 - Halaman 40 nomor 5: tertulis 1 GB = 2^10 byte, seharusnya 2^30 byte (pelajaran 2).
 
-Gaya baru dipasang 23 Desember 2026. Alat 2D ada di alat/berpangkat.js, langkah misinya di uji-alat.js. Simulasi lama tetap: pola-pangkat (pelajaran 4) dan skala-semesta (pelajaran 5).
+Gaya baru dipasang 23 Desember 2026. Alat 2D ada di alat/berpangkat.js, langkah misinya di uji-alat.js. Benda di gambar dan alatnya dirender dari contoh/blender/adegan_kelas8.py (ilustrasi). Tebal kertas di lipat-kertas diperbesar, dan ukuran Monas, Everest, serta Bulan di alat lipat tidak sebanding. Simulasi lama tetap: pola-pangkat (pelajaran 4) dan skala-semesta (pelajaran 5).
 
 Peta soal, dan yang dipakai untuk menjawabnya:
 - Pelajaran 1: 5 (tanda pangkat ganjil), 13 (menjadi dua kali lipat berulang).

@@ -30,7 +30,10 @@ Tinggi [Monas](https://www.indonesia.travel/id-id/muslim-friendly-travel/attract
 
 ## Kenapa begitu | Setiap lipatan mengalikan dengan 2
 
-![Kertas yang belum dilipat satu lapis, dilipat satu kali menjadi 2 lapis, dua kali menjadi 4 lapis, dan tiga kali menjadi 8 lapis](gambar/lipat-kertas.svg "Setiap lipatan mengalikan banyak lapisan dengan 2."){520}
+:::svg gambar/lipat-kertas.svg
+latar: gambar/lipat-kertas.webp
+Setiap lipatan mengalikan banyak lapisan dengan 2.
+:::
 
 Lipatan tidak *menambah* 2 lapis, tetapi *mengalikan* dengan 2. Setelah 6 lipatan ada $2 \times 2 \times 2 \times 2 \times 2 \times 2 = 64$ lapis. Supaya singkat, perkalian berulang ini ditulis $2^6$.
 

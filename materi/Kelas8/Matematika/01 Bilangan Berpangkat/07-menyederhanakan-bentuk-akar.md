@@ -29,7 +29,10 @@ misi: c | Sederhanakan $\sqrt{98}$
 
 ## Kenapa begitu | Bilangan kuadrat bisa keluar dari akar
 
-![Lantai persegi seluas 45 yang tersusun dari 3 kali 3 ubin seluas 5. Sisinya akar 45, sama dengan tiga kali akar 5](gambar/ubin-akar.svg "Lantai yang sama, dua cara menulis sisinya."){520}
+:::svg gambar/ubin-akar.svg
+latar: gambar/ubin-akar.webp
+Lantai yang sama, dua cara menulis sisinya.
+:::
 
 Dari luasnya, sisi lantai $\sqrt{45}$. Dari ubinnya, ada 3 ubin berjajar yang panjangnya $\sqrt5$, yaitu $3\sqrt5$. Angka 3 bisa keluar karena $45 = 9 \times 5$, dan $\sqrt9 = 3$.
 

@@ -30,7 +30,10 @@ misi: coret | Buat $5^3$ dari pembagian
 
 ## Kenapa begitu | Pangkat hanya menghitung faktor
 
-![Empat faktor 5 dikali dua faktor 5 menjadi enam faktor 5. Enam faktor 5 dibagi dua faktor 5 menyisakan empat faktor 5](gambar/faktor-berjajar.svg "Mengalikan menggabungkan faktor, membagi mencoret faktor yang sama."){520}
+:::svg gambar/faktor-berjajar.svg
+latar: gambar/faktor-berjajar.webp
+Mengalikan menggabungkan faktor, membagi mencoret faktor yang sama.
+:::
 
 Saat dikalikan, faktornya digabung sehingga pangkatnya **dijumlahkan**. Saat dibagi, faktor yang sama dicoret sehingga pangkatnya **dikurangkan**.
 

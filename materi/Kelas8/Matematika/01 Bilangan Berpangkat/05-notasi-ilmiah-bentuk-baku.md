@@ -9,6 +9,8 @@ skrip: berpangkat
 
 [Bulan](https://science.nasa.gov/moon/facts/) berjarak sekitar 384.400.000 m. Garis tengah [sel darah merah](https://openstax.org/books/anatomy-and-physiology/pages/18-3-erythrocytes) sekitar 0,000007 m.
 
+![Bulan dan beberapa sel darah merah berbentuk cakram cekung di langit gelap](gambar/bulan-dan-sel-darah.webp "Ilustrasi. Ukuran keduanya tidak sebanding.")
+
 :::tanya
 Massa Bumi kira-kira 6.000.000.000.000.000.000.000 ton. Berapa banyak nolnya, dan seberapa yakin kamu tidak salah hitung?
 :::
