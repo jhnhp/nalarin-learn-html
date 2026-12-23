@@ -231,7 +231,7 @@ Keduanya dibuat sebelum gayanya diputuskan. Isi, peta soal, dan hitungannya dipa
 |---|---|---:|---|
 | 0 | Persiapan aplikasi yang tidak bergantung pada bab ([bagian 9](#9-perubahan-aplikasi-dan-skrip)) | – | – |
 | 1 | **Kelas 7** ([rencananya](kelas-7.md)), didahului memasang gaya barunya ke Learn | 13 | `SMP` |
-| 2 | Kelas 8 | 13 | `SMP` |
+| 2 | Kelas 8 ([rencananya](kelas-8.md)) | 13 | `SMP` |
 | 3 | Kelas 9 | 10 | `SMP` |
 | 4 | TKA SMP Matematika, versi ringkas | 8 | `SMP` |
 | 5 | Kelas 10: Matematika, IPA | 15 | `SMA` |
