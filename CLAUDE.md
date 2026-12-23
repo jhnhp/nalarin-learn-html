@@ -7,7 +7,7 @@ Repo ini publik. Jangan menulis nama orang, nama sekolah, atau data pribadi di m
 ## Rencana
 
 - **Baca dulu `rencana/nalarin-learn.md`**: keputusan pemilik, standar pelajaran, dan urutan kerja. Kalau berbeda dengan berkas ini, ikuti rencana.
-- Yang sedang dikerjakan: `rencana/kelas-7.md`, bab demi bab di branch `SMP`.
+- Yang sedang dikerjakan: Kelas 7–9 di branch `SMP` (Claude Chat), dan Kelas 10 di branch `SMA` (`rencana/kelas-10.md`, Claude Code di laptop).
 - `rencana/kotak-masuk.md` berisi catatan baru dari pemilik. Baca di awal sesi.
 - `rencana/semua-mapel.md` berisi susunan halaman untuk setiap kelompok mapel, dari SD sampai SMK.
 

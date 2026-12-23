@@ -22,10 +22,11 @@ Dokumen lain: [bentuk halaman untuk semua mapel](semua-mapel.md) dan [kotak masu
 | Tentang | Keputusan |
 |---|---|
 | Gaya halaman | Mengikuti 10 halaman contoh |
-| Gambar | Semua benda dan latar dari Blender. Pratinjaunya dibuat di cloud, render akhirnya di laptop |
+| Gambar | Semua benda dan latar dari Blender. Untuk `SMP` dirender lewat Google Colab, untuk `SMA` langsung di laptop |
 | Urutan | Halaman yang sudah ada ditulis ulang dulu, bertahap mulai Kelas 7 |
 | Simulasi | Ada halaman khusus untuk memainkan semua simulasi |
 | Tempat rencana | Rencana dan pembuat halaman ada di repo Learn, supaya bisa dibuka dari HP. Repo ini publik, jadi jangan menulis nama orang atau sekolah di sini |
+| Pembagian kerja | `SMP` dikerjakan Claude Chat, `SMA` dikerjakan Claude Code di laptop, bersamaan |
 | Branch | `SD`, `SMP`, `SMA`, dan `SMK`. Claude di HP bekerja di branch jenjangnya. Claude Code di laptop memeriksa, lalu merge ke `main` |
 | Jenjang | SMA dan SMK tampil terpisah di beranda |
 
@@ -236,7 +237,7 @@ Keduanya dibuat sebelum gayanya diputuskan. Isi, peta soal, dan hitungannya dipa
 | 2 | Kelas 8 ([rencananya](kelas-8.md)) | 13 | `SMP` |
 | 3 | Kelas 9 | 10 | `SMP` |
 | 4 | TKA SMP Matematika, versi ringkas ([rencananya](tka-smp.md)) | 8 | `SMP` |
-| 5 | Kelas 10: Matematika, IPA | 15 | `SMA` |
+| 5 | Kelas 10: Matematika, IPA ([rencananya](kelas-10.md)) | 15 | `SMA` |
 | 6 | Kelas 11: Matematika, Fisika, Kimia, Biologi | 28 | `SMA` |
 | 7 | Kelas 12: Matematika, Fisika, Kimia, Biologi | 35 | `SMA` |
 | 8 | TKA SMA: 20 bab ringkas (Fisika, Matematika) dan 40 bab penuh (mapel lain) | 60 | `SMA` |
