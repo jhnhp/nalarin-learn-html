@@ -8,7 +8,7 @@ Sim(async S => {
   const poros = new T.Mesh(new T.CylinderGeometry(.009, .009, 2.6, 12), new T.MeshBasicMaterial({color: 0xdfe6ff, toneMapped: false})); dunia.add(poros);
   // panah melingkar di atas kutub: arah putarnya
   const putaran = new T.Group(), kuning = new T.MeshBasicMaterial({color: 0xffffff, toneMapped: false}); putaran.add(new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(Array.from({length: 40}, (_, i) => { const a = i / 39 * 4.6; return new T.Vector3(.2 * Math.cos(a), 0, -.2 * Math.sin(a)); })), 80, .010, 8), kuning)); { const u = new T.Mesh(new T.ConeGeometry(.036, .09, 16), kuning), a = 4.6; u.position.set(.2 * Math.cos(a + .12), 0, -.2 * Math.sin(a + .12)); u.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), new T.Vector3(-Math.sin(a + .12), 0, -Math.cos(a + .12))); putaran.add(u); } putaran.position.y = 1.2; dunia.add(putaran);
-  dunia.add(L.panahCahaya([-.8, -.27, .27, .8].map(y => new T.Vector3(1.95, y, 0)), new T.Vector3(-1, 0, 0), .62, .016)); S.label('Cahaya Matahari', [1.95, -.98, 0]); S.label('Kutub utara', [0, 1.38, 0], {dy: -6});
+  dunia.add(L.panahCahaya([-.8, -.27, .27, .8].map(y => new T.Vector3(1.95, y, 0)), new T.Vector3(-1, 0, 0), .62, .016)); S.label('Cahaya Matahari', [1.95, -.98, 0]); S.label('Kutub utara', [0, 1.38, 0], {dx: 92, dy: 28});
   const v = new T.Vector3(), X = {jam: 8, balik: false, ikut: false, putar: false}, label = KOTA.map((k, i) => S.label(k[0], () => v.copy(L.titik(k[2], k[3], 1.1)).applyEuler(bumi.rotation), [{dx: -30, dy: 24}, {dy: -26}, {dx: 34, dy: 22}][i]));
 
   /* ---------- tiga jendela: langit di tiap kota, menghadap ke utara, jadi timur ada di kanan ---------- */

@@ -1,6 +1,6 @@
 /* Benda langit yang dipakai bersama oleh simulasi rotasi, musim, bulan, dan gerhana.
    Di bola Bumi: kutub utara di sumbu y, bujur 0° di sumbu x, bujur timur ke arah z negatif. Jadi memutar rotation.y ke arah positif
-   sama dengan memutar Bumi dari barat ke timur. Peta permukaan, lampu kota, dan peta Bulan (CGI Moon Kit) dari NASA; awannya buatan. */
+   sama dengan memutar Bumi dari barat ke timur. Peta permukaan (Blue Marble), lampu kota (Black Marble 2016), dan peta Bulan (CGI Moon Kit) dari NASA; awannya buatan. */
 export async function langit(S, {pakaiBulan = false} = {}){
   const {T, dunia} = S, RAD = Math.PI / 180, letak = f => new URL(f, import.meta.url).href;
   const muat = (f, warna) => new T.TextureLoader().loadAsync(letak(f)).then(t => { if(warna) t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; t.wrapS = T.RepeatWrapping; return t; });

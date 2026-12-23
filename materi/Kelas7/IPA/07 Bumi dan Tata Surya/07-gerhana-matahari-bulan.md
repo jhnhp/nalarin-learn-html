@@ -56,9 +56,9 @@ Di tempat yang terkena bayangan inti, gerhananya total. Di bayangan luar, gerhan
 **Gerhana Bulan:** Bumi berada di antara Matahari dan Bulan, jadi Bulan masuk ke bayangan Bumi. Terjadinya saat purnama.
 :::
 
-Matahari 400 kali lebih besar daripada Bulan, tetapi juga [400 kali lebih jauh](https://science.nasa.gov/eclipses/geometry). Karena itu keduanya tampak hampir sama besar di langit. Jalur Bulan miring sekitar 5° terhadap jalur Bumi, sehingga ketiganya jarang tepat segaris.
+Matahari 400 kali lebih besar daripada Bulan, tetapi juga [400 kali lebih jauh](https://science.nasa.gov/eclipses/geometry), jadi keduanya tampak hampir sama besar. Jalur Bulan miring 5° terhadap jalur Bumi, sehingga ketiganya jarang tepat segaris.
 
-Bulan juga menarik air laut, sehingga laut menonjol di dua sisi Bumi. Matahari ikut menarik, tetapi pengaruhnya kira-kira [setengah pengaruh Bulan](https://oceanservice.noaa.gov/education/tutorial_tides/tides06_variations.html).
+Bulan juga menarik air laut, sehingga laut menonjol di dua sisi Bumi. Pengaruh Matahari kira-kira [setengahnya](https://oceanservice.noaa.gov/education/tutorial_tides/tides06_variations.html).
 
 :::alat pasang Air laut di dermaga
 Dermaga ini rekaan. Di laut sungguhan, bentuk pantai ikut menentukan. Di sebelah barat Kalimantan, misalnya, air pasang hanya [sekali sehari](https://os.copernicus.org/articles/12/517/2016/).
