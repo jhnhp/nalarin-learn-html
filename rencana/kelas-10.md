@@ -13,7 +13,7 @@ Bab yang diduga semester genap didahulukan. Ubah kalau sekolahmu berbeda.
 | | Urutan | Bab | Pelajaran | Halaman buku |
 |---|---:|---|---:|---|
 | ☑ | 1 | Matematika 5 Persamaan dan Fungsi Kuadrat | 12 | 129–176 |
-| ☐ | 2 | Matematika 6 Representasi dan Interpretasi Data | 12 | 177–238 |
+| ☑ | 2 | Matematika 6 Representasi dan Interpretasi Data | 12 | 177–238 |
 | ☐ | 3 | Matematika 7 Peluang | 11 | 239–270 |
 | ☐ | 4 | IPA 5 Kimia Hijau | 9 | 149–172 |
 | ☐ | 5 | IPA 6 Keanekaragaman Makhluk Hidup | 10 | 173–206 |
@@ -60,13 +60,13 @@ Semua bab punya satu paket kuis berisi 20 soal, dan semuanya sudah ada di Learn.
 | # | Pelajaran | Asal | Soal | Pembuka atau alat |
 |---:|---|---|---|---|
 | 1 | Mengelompokkan Data | 1 | 4 | Ubah lebar kelasnya, lihat ceritanya berubah |
-| 2 | Histogram dan Poligon | 2 | 3, 5 | Simulasi lama `histogram` |
+| 2 | Histogram dan Poligon | 2 | 3, 5 | Ubah tinggi batangnya |
 | 3 | Ogive | 3 | – | Berapa orang yang nilainya di bawahmu? |
-| 4 | Rata-Rata, Median, dan Modus | baru | 1, 2, 8, 16 | Papan jungkat-jungkit: rata-rata adalah titik seimbangnya |
+| 4 | Rata-Rata, Median, dan Modus | baru | 1, 2, 8, 16, 17 | Papan jungkat-jungkit: rata-rata adalah titik seimbangnya |
 | 5 | Rata-Rata dari Histogram | 4 | 7 | Titik tengah sebagai wakil kelas |
 | 6 | Median dan Modus Data Kelompok | 5, 6 | 15 | Belah luas histogram tepat di tengah |
 | 7 | Kuartil dan Persentil | 7 | 10 | Potong antrean menjadi empat |
-| 8 | Box Plot dan Pencilan | 8 | 11, 12, 17, 18 | Simulasi lama `boxplot` |
+| 8 | Box Plot dan Pencilan | 8 | 11, 12, 18 | Geser data terbesar sampai menjadi pencilan |
 | 9 | Ragam dan Simpangan Baku | 9 | 6, 13 | Dua pemanah dengan rata-rata yang sama |
 | 10 | Diagram Pencar | 10 | 19, 20 | Tarik garis di antara titik-titik |
 | 11 | Membandingkan Dua Kelompok | 11 | 9, 14 | Gaji rata-rata yang menipu |

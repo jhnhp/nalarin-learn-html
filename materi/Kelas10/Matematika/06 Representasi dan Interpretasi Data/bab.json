@@ -1,710 +1,2483 @@
 {
   "title": "Representasi dan Interpretasi Data",
-  "summary": "Histogram dan frekuensi relatif, ukuran pemusatan data tunggal dan data kelompok, kuartil, box plot, pencilan, varian dan simpangan baku, serta diagram pencar.",
+  "summary": "Mengelompokkan dan menggambar data, mencari pusat dan sebarannya, menemukan pencilan, dan membaca hubungan dua hal.",
   "status": "lengkap",
+  "versi": 2,
   "lessons": [
     {
       "id": "tabel-distribusi-frekuensi-kelompok",
-      "title": "Konstruksi Tabel Distribusi Frekuensi Data Kelompok",
-      "kind": "artikel",
-      "duration": "6 menit",
+      "title": "Mengelompokkan Data",
+      "kind": "simulasi",
+      "duration": "10 menit",
+      "ringkas": "Lima puluh angka sulit dibaca sekaligus. Setelah dipilah ke lima kelas, polanya langsung kelihatan.",
+      "pola": "matematika",
+      "sampul": "gambar/kartu-dipilah.webp",
+      "skrip": "data",
+      "soal": [
+        [
+          4
+        ]
+      ],
       "blocks": [
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Merangkum Survei Waktu Layar",
-          "html": "<p>OSIS menanyakan berapa menit 120 siswa memakai ponsel setiap hari. Daftar 120 angka mentah sulit dibaca. Setelah dikelompokkan, misalnya 0–59 menit, 60–119 menit, dan seterusnya, langsung terlihat kelompok mana yang paling banyak. Lembaga survei dan dinas kesehatan merangkum data dengan cara yang sama.</p>"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Kebanyakan siswa butuh berapa menit?"
+        },
+        {
+          "type": "image",
+          "src": "gambar/kartu-dipilah.webp",
+          "alt": "Kartu angka dipilah ke lima kotak berlabel 1 sampai 10, 11 sampai 20, dan seterusnya",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
         },
         {
           "type": "text",
-          "html": "<p>Data <b>kategorik</b> (merek ponsel, olahraga favorit) cocok disajikan dengan diagram batang. Data <b>numerik</b> yang banyak dan beragam (tinggi badan, waktu penggunaan ponsel) lebih mudah dibaca jika dikelompokkan ke dalam interval, lalu disajikan dalam <b>histogram</b>.</p>"
+          "html": "<p>Lima puluh siswa mencatat waktu tempuhnya ke sekolah, dalam menit. Kalau semua angkanya dijejerkan, tidak ada yang menonjol. Karena itu angkanya dipilah dulu ke beberapa <b>kelas</b>.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Seberapa lebar sebaiknya setiap kelas?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Terlalu sempit, terlalu lebar"
+        },
+        {
+          "type": "alat",
+          "nama": "kelas",
+          "title": "Ubah lebar kelasnya",
+          "caption": "<p>Datanya tetap sama, 50 siswa. Semua angka contoh.</p>",
+          "misi": [
+            {
+              "k": "rinci",
+              "t": "Buat 25 kelas. Apa yang terlihat?"
+            },
+            {
+              "k": "kasar",
+              "t": "Buat 2 kelas saja. Apa yang hilang?"
+            },
+            {
+              "k": "pas",
+              "t": "Cari lebar yang menghasilkan 5 kelas"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Pola atau kebetulan"
         },
         {
           "type": "text",
-          "html": "<p>Pada tabel distribusi frekuensi kelompok, data dibagi ke dalam beberapa <b>kelas</b> (interval). Istilah yang dipakai untuk kelas 45–49 misalnya:</p><ul><li><b>batas bawah</b> 45 dan <b>batas atas</b> 49;</li><li><b>tepi bawah</b> 44,5 dan <b>tepi atas</b> 49,5 (untuk data bilangan bulat, batas dikurangi atau ditambah 0,5);</li><li><b>panjang kelas</b> \\(p = 49{,}5 - 44{,}5 = 5\\);</li><li><b>titik tengah</b> \\(\\tfrac{45 + 49}{2} = 47\\), yang mewakili semua data di kelas itu.</li></ul>"
+          "html": "<p>Kelas yang terlalu sempit memperlihatkan naik turun yang hanya kebetulan. Kelas yang terlalu lebar menyembunyikan polanya. Tidak ada satu lebar yang paling benar, tetapi semua kelas harus sama lebarnya supaya mudah dibandingkan.</p>\n<table><thead><tr><th class=\"tengah\">Waktu (menit)</th><th class=\"tengah\">Banyak siswa</th></tr></thead><tbody><tr><td class=\"tengah\">1–10</td><td class=\"tengah\">6</td></tr><tr><td class=\"tengah\">11–20</td><td class=\"tengah\">14</td></tr><tr><td class=\"tengah\">21–30</td><td class=\"tengah\">17</td></tr><tr><td class=\"tengah\">31–40</td><td class=\"tengah\">9</td></tr><tr><td class=\"tengah\">41–50</td><td class=\"tengah\">4</td></tr></tbody></table>\n<p>Tabel seperti ini disebut <b>tabel distribusi frekuensi</b>.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Bagian-bagian satu kelas"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg class=\"gambar\" viewBox=\"0 0 360 156\" role=\"img\" aria-label=\"Garis bilangan dengan kelas 11 sampai 20. Tepinya di 10,5 dan 20,5, dan panjangnya 10\" font-family=\"var(--font)\">\n<rect x=\"60\" y=\"52\" width=\"240\" height=\"34\" fill=\"var(--w-d)\" fill-opacity=\".22\"/><rect x=\"300\" y=\"52\" width=\"40.8\" height=\"34\" fill=\"var(--w-j)\" fill-opacity=\".22\"/><path d=\"M14 86H350\" stroke=\"var(--ink)\" stroke-width=\"1.8\"/><path d=\"M24 81v10\" stroke=\"var(--ink)\"/><path d=\"M48 81v10\" stroke=\"var(--ink)\"/><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" x=\"48\" y=\"106\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">10</text><path d=\"M72 81v10\" stroke=\"var(--ink)\"/><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" x=\"72\" y=\"106\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">11</text><path d=\"M96 81v10\" stroke=\"var(--ink)\"/><path d=\"M120 81v10\" stroke=\"var(--ink)\"/><path d=\"M144 81v10\" stroke=\"var(--ink)\"/><path d=\"M168 81v10\" stroke=\"var(--ink)\"/><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" x=\"168\" y=\"106\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">15</text><path d=\"M192 81v10\" stroke=\"var(--ink)\"/><path d=\"M216 81v10\" stroke=\"var(--ink)\"/><path d=\"M240 81v10\" stroke=\"var(--ink)\"/><path d=\"M264 81v10\" stroke=\"var(--ink)\"/><path d=\"M288 81v10\" stroke=\"var(--ink)\"/><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" x=\"288\" y=\"106\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">20</text><path d=\"M312 81v10\" stroke=\"var(--ink)\"/><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" x=\"312\" y=\"106\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">21</text><path d=\"M336 81v10\" stroke=\"var(--ink)\"/><path d=\"M60 44V96\" stroke=\"var(--w-s)\" stroke-width=\"2.6\"/><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" x=\"60\" y=\"36\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--w-s)\">10,5</text><path d=\"M300 44V96\" stroke=\"var(--w-s)\" stroke-width=\"2.6\"/><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" x=\"300\" y=\"36\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--w-s)\">20,5</text><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" x=\"180\" y=\"74\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--w-d)\">kelas 11–20</text><path d=\"M64 128H296\" stroke=\"var(--ink)\" stroke-width=\"1.6\"/><path d=\"M60 128l7 -4v8zM300 128l-7 -4v8z\" fill=\"var(--ink)\"/><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" x=\"180\" y=\"146\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">panjang kelas 10</text><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" x=\"60\" y=\"18\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"var(--w-s)\">tepi bawah</text><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" x=\"300\" y=\"18\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"var(--w-s)\">tepi atas</text>\n</svg>",
+          "caption": "Tepi kelas menutup celah antara 20 dan 21."
+        },
+        {
+          "type": "text",
+          "html": "<table><thead><tr><th>Istilah</th><th>Untuk kelas 11–20</th></tr></thead><tbody><tr><td>Batas bawah dan batas atas</td><td>11 dan 20</td></tr><tr><td>Tepi bawah dan tepi atas</td><td>10,5 dan 20,5</td></tr><tr><td>Panjang kelas</td><td>\\(20{,}5 - 10{,}5 = 10\\)</td></tr><tr><td>Titik tengah</td><td>\\(\\frac{11 + 20}{2} = 15{,}5\\)</td></tr></tbody></table>"
         },
         {
           "type": "callout",
           "variant": "tips",
-          "title": "Membuat tabel distribusi frekuensi",
-          "html": "<ol><li>Tentukan jangkauan R = data terbesar − data terkecil.</li><li>Pilih banyak kelas, biasanya 5–10 (aturan Sturges: k ≈ 1 + 3,3 log n).</li><li>Panjang kelas p ≈ R/k, bulatkan ke atas.</li><li>Mulai dari data terkecil, susun kelas dan hitung frekuensinya dengan turus.</li></ol>"
+          "title": "Ancar-ancar banyak kelas",
+          "html": "<p>Aturan Sturges menyarankan \\(k \\approx 1 + 3{,}3 \\log n\\) kelas untuk \\(n\\) data. Untuk 50 data hasilnya sekitar 7. Ini hanya titik awal, jadi boleh disesuaikan.</p>"
         },
         {
-          "type": "callout",
-          "variant": "sejarah",
-          "title": "Kilas Balik Sejarah: John Graunt dan Catatan Kematian London",
-          "html": "<p>Pada 1662, John Graunt, seorang pedagang kain di London, menerbitkan <i>Natural and Political Observations Made upon the Bills of Mortality</i>. Ia mengumpulkan catatan kematian mingguan dari gereja-gereja London selama puluhan tahun, lalu mengelompokkannya menurut penyebab dan waktu. Dari tabel-tabel itu ia melihat pola yang tidak terlihat dari catatan satu per satu, misalnya bahwa bayi laki-laki yang lahir selalu sedikit lebih banyak daripada bayi perempuan. Karya ini sering disebut awal statistika kependudukan.</p><p><small>Sumber: <a href=\"https://en.wikipedia.org/wiki/John_Graunt\">John Graunt, Wikipedia</a></small></p>"
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Dari data ke kelas",
+          "utama": true
         },
         {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Data terkecil 137 dan terbesar 180 dari 40 data. Jika dibuat 9 kelas, tentukan panjang kelasnya.</p>",
-          "steps": [
-            "Jangkauan R = 180 − 137 = 43.",
-            "p = 43/9 ≈ 4,8, dibulatkan ke atas menjadi 5.",
-            "Kelas pertama 137–141, kelas kedua 142–146, dan seterusnya."
-          ],
-          "answer": "panjang kelas 5"
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Menentukan panjang kelas",
+              "question": "<p>Data terkecil 32 dan terbesar 95. Datanya akan dibagi menjadi 8 kelas.</p>",
+              "steps": [
+                "<p>Jangkauannya \\(95 - 32 = 63\\).</p>",
+                "<p>\\(63 : 8 = 7{,}875\\). Bulatkan ke <b>atas</b>, jadi panjang kelasnya 8.</p>",
+                "<p>Kelasnya 32–39, 40–47, dan seterusnya sampai 88–95.</p>"
+              ]
+            },
+            {
+              "judul": "Tepi dan titik tengah",
+              "question": "<p>Sebuah tabel punya kelas 45–49.</p>",
+              "steps": [
+                "<p>Tepi bawahnya [[44,5]].</p>",
+                "<p>Tepi atasnya [[49,5]].</p>",
+                "<p>Titik tengahnya [[47]].</p>"
+              ]
+            },
+            {
+              "judul": "Coba sendiri",
+              "question": "<p>Sebuah tabel punya kelas 150–157, 158–165, dan seterusnya. Berapa panjang kelasnya?</p>",
+              "jawab": "8",
+              "keliru": [
+                {
+                  "jawab": "7",
+                  "html": "\\(157 - 150\\) belum menghitung kedua ujungnya. Pakai tepinya."
+                },
+                {
+                  "jawab": "15",
+                  "html": "Itu dari dua kelas. Cukup satu kelas saja."
+                }
+              ],
+              "bahas": "Tepinya 149,5 dan 157,5, jadi panjangnya \\(157{,}5 - 149{,}5 = 8\\)."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Celah dan tumpang tindih"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Panjang kelas dihitung dari batasnya",
+              "salah": "20 dikurangi 11 adalah 9, jadi panjang kelas 11–20 adalah 9",
+              "benar": "Panjangnya \\(20{,}5 - 10{,}5 = 10\\)",
+              "html": "<p>Di dalam kelas itu ada sepuluh bilangan: 11, 12, sampai 20.</p>"
+            },
+            {
+              "judul": "Satu angka masuk ke dua kelas",
+              "salah": "Kelas 10–20, lalu 20–30",
+              "benar": "Kelas 10–19, lalu 20–29",
+              "html": "<p>Kalau tumpang tindih, data 20 bisa terhitung dua kali.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Tepi atas dan titik tengah kelas 45–49 berturut-turut adalah ....",
+          "question": "<p>Tepi atas kelas 36–42 adalah&nbsp;…</p>",
           "options": {
-            "A": "49 dan 47",
-            "B": "49,5 dan 47",
-            "C": "49,5 dan 47,5",
-            "D": "50 dan 47"
-          },
-          "answer": "B",
-          "explanation": "Tepi atas = batas atas + 0,5 = 49,5. Titik tengah = (45 + 49)/2 = 47."
-        },
-        {
-          "type": "check",
-          "question": "Menurut aturan Sturges, banyak kelas yang disarankan untuk 50 data adalah sekitar ....",
-          "options": {
-            "A": "5",
-            "B": "6",
-            "C": "7",
-            "D": "10"
+            "A": "41,5",
+            "B": "42",
+            "C": "42,5",
+            "D": "43"
           },
           "answer": "C",
-          "explanation": "k ≈ 1 + 3,3 log 50 ≈ 1 + 3,3 × 1,699 ≈ 6,6, dibulatkan menjadi 7 kelas."
+          "hint": "Kelas berikutnya mulai dari 43. Tepinya di tengah-tengah.",
+          "explanation": "Tepi atas adalah batas atas ditambah 0,5, jadi 42,5."
         },
         {
-          "type": "callout",
-          "variant": "awas",
-          "title": "Kesalahan yang sering terjadi",
-          "html": "<ul><li>Kelas yang tumpang tindih, misalnya 10–20 dan 20–30: data 20 masuk ke dua kelas. Tulis 10–19 dan 20–29.</li><li>Memakai batas kelas, bukan tepi kelas, pada rumus median, modus, dan kuartil.</li><li>Lupa bahwa nilai dari tabel kelompok hanya perkiraan, karena data aslinya tidak diketahui.</li></ul>"
+          "type": "check",
+          "question": "<p>Titik tengah kelas 120–129 adalah&nbsp;…</p>",
+          "options": {
+            "A": "124",
+            "B": "124,5",
+            "C": "125",
+            "D": "129,5"
+          },
+          "answer": "B",
+          "hint": "Jumlahkan kedua batasnya, lalu bagi dua.",
+          "explanation": "\\(\\frac{120 + 129}{2} = 124{,}5\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Enam puluh nilai ujian dikelompokkan menjadi dua kelas saja. Akibat yang paling mungkin adalah&nbsp;…</p>",
+          "options": {
+            "A": "pola persebaran nilainya tidak terlihat",
+            "B": "jumlah datanya berkurang",
+            "C": "rata-ratanya menjadi nol",
+            "D": "setiap kelas berisi tepat 30 data"
+          },
+          "answer": "A",
+          "hint": "Bandingkan dengan alat di atas saat kelasnya tinggal dua.",
+          "explanation": "Nilai yang jauh berbeda masuk ke kelas yang sama, jadi bentuk sebarannya hilang. Jumlah datanya tetap 60."
         }
       ]
     },
     {
       "id": "histogram-dan-poligon-frekuensi",
-      "title": "Histogram dan Poligon Frekuensi: Menggambar dan Membaca Bentuk Distribusi",
+      "title": "Histogram dan Poligon",
       "kind": "simulasi",
-      "duration": "7 menit",
+      "duration": "11 menit",
+      "ringkas": "Batangnya sengaja dibuat saling menempel, karena yang di bawahnya adalah garis bilangan.",
+      "pola": "matematika",
+      "sampul": "gambar/balok-histogram.webp",
+      "skrip": "data",
+      "soal": [
+        [
+          3,
+          5
+        ]
+      ],
       "blocks": [
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Piramida Penduduk",
-          "html": "<p>Badan Pusat Statistik menampilkan jumlah penduduk per kelompok umur 0–4, 5–9, 10–14 tahun, dan seterusnya, sebagai batang mendatar yang ditumpuk. Grafik itu adalah dua histogram yang diletakkan berhadapan (laki-laki dan perempuan). Dari bentuknya terbaca apakah sebuah daerah didominasi anak muda atau orang lanjut usia.</p>"
-        },
-        {
-          "type": "text",
-          "html": "<p><b>Histogram</b> menyajikan tabel distribusi frekuensi kelompok sebagai batang yang <b>berdempetan</b>: alas batang dimulai dan diakhiri di tepi kelas, tingginya frekuensi. Batang berdempetan karena data numerik bersambung dari satu kelas ke kelas berikutnya. <b>Poligon frekuensi</b> diperoleh dengan menghubungkan titik tengah puncak setiap batang dengan ruas garis.</p>"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Kenapa saling menempel?"
         },
         {
           "type": "image",
-          "src": "gambar/histogram-batang.svg",
-          "alt": "Kiri histogram tinggi badan dengan batang berdempetan, kanan diagram batang olahraga favorit dengan batang terpisah",
-          "width": 600,
-          "caption": "Histogram untuk data numerik, diagram batang untuk data kategorik."
-        },
-        {
-          "type": "sim",
-          "src": "sim/histogram.html",
-          "title": "Histogram dan data kelompok",
-          "height": 640,
-          "caption": "Ubah panjang kelas dan batas bawah kelas pertama. Perhatikan bagaimana bentuk histogram berubah walaupun datanya sama."
-        },
-        {
-          "type": "h",
-          "text": "Bentuk distribusi"
+          "src": "gambar/balok-histogram.webp",
+          "alt": "Balok kayu berwarna ditumpuk menjadi lima kolom yang saling menempel",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
         },
         {
           "type": "text",
-          "html": "<p>Bentuk histogram memberi informasi penting. Distribusi <b>simetris</b> mempunyai mean, median, dan modus yang hampir sama. Distribusi <b>menceng</b> mempunyai ekor panjang di satu sisi.</p>"
+          "html": "<p>Lima tumpukan ini menggambarkan 25 data, satu balok untuk satu data. Tidak ada celah di antara tumpukannya.</p>"
         },
         {
-          "type": "text",
-          "html": "<p>Pada distribusi menceng ke kanan (misalnya pendapatan), sebagian kecil data sangat besar menarik <b>mean</b> ke kanan, sehingga mean lebih besar daripada median.</p>"
-        },
-        {
-          "type": "image",
-          "src": "gambar/bentuk-distribusi.svg",
-          "alt": "Tiga histogram: simetris, menceng ke kanan dengan ekor panjang di kanan, menceng ke kiri dengan ekor panjang di kiri",
-          "width": 600,
-          "caption": "Arah menceng mengikuti letak ekor yang panjang."
-        },
-        {
-          "type": "text",
-          "html": "<p>Dua kelas dengan banyak siswa berbeda tidak dapat dibandingkan langsung memakai frekuensi. Kita gunakan <b>frekuensi relatif</b>, yaitu bagian dari keseluruhan.</p>"
-        },
-        {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Di kelas X-A, 8 dari 32 siswa memakai ponsel lebih dari 6 jam per hari. Di kelas X-B, 9 dari 40 siswa. Kelas mana yang persentasenya lebih besar?</p>",
-          "steps": [
-            "X-A: 8/32 = 25%.",
-            "X-B: 9/40 = 22,5%."
+          "type": "tebak",
+          "id": "menempel",
+          "question": "<p>Data apa yang cocok digambar seperti ini?</p>",
+          "options": [
+            "Makanan kesukaan siswa",
+            "Tinggi badan siswa",
+            "Merek sepatu siswa"
           ],
-          "answer": "X-A, walaupun frekuensinya lebih kecil"
+          "benar": 1,
+          "terbukti": "Tinggi badan adalah angka yang bersambung, jadi kelasnya berurutan tanpa celah.",
+          "meleset": "Yang cocok tinggi badan. Angkanya bersambung, jadi kelasnya berurutan tanpa celah. Makanan dan merek tidak punya urutan seperti itu."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Ubah tinggi batangnya"
+        },
+        {
+          "type": "alat",
+          "nama": "batang",
+          "title": "Bangun histogrammu",
+          "misi": [
+            {
+              "k": "poligon",
+              "t": "Tampilkan poligon frekuensinya"
+            },
+            {
+              "k": "duapuluh",
+              "t": "Buat frekuensi relatif kelas 41–50 tepat 20%"
+            },
+            {
+              "k": "ekor",
+              "t": "Buat batangnya makin pendek dari kiri ke kanan"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Di bawahnya garis bilangan"
+        },
+        {
+          "type": "text",
+          "html": "<p>Kelas 11–20 berakhir di 20,5, dan kelas 21–30 mulai di 20,5 juga. Karena itu batangnya bertemu, dan urutannya tidak boleh ditukar.</p>\n<table><thead><tr><th></th><th>Histogram</th><th>Diagram batang</th></tr></thead><tbody><tr><td>Datanya</td><td>Angka yang dikelompokkan</td><td>Kategori</td></tr><tr><td>Celah antarbatang</td><td>Tidak ada</td><td>Ada</td></tr><tr><td>Urutan batang</td><td>Tetap</td><td>Boleh ditukar</td></tr></tbody></table>\n<p><b>Poligon frekuensi</b> menghubungkan titik tengah puncak setiap batang, lalu turun ke nol di kedua ujungnya. Dua poligon mudah dibandingkan dalam satu gambar.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Kalau jumlah datanya berbeda"
+        },
+        {
+          "type": "callout",
+          "variant": "rumus",
+          "title": "Frekuensi relatif",
+          "html": "\\[\\text{frekuensi relatif} = \\frac{\\text{frekuensi kelas}}{\\text{jumlah data}} \\times 100\\%\\]"
+        },
+        {
+          "type": "text",
+          "html": "<p>Pakai persen untuk membandingkan dua kelompok yang jumlah anggotanya tidak sama. Jumlah semua persennya harus 100%.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Dari frekuensi ke persen",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Satu kelas",
+              "question": "<p>Dari 50 siswa, 17 siswa butuh 21 sampai 30 menit ke sekolah. Berapa frekuensi relatifnya?</p>",
+              "steps": [
+                "<p>Bagi dengan jumlah data: \\(17 : 50 = 0{,}34\\).</p>",
+                "<p>Kalikan 100%, jadi frekuensi relatifnya 34%.</p>"
+              ]
+            },
+            {
+              "judul": "Membandingkan dua kelas",
+              "question": "<p>Di X-A, 8 dari 32 siswa membawa bekal. Di X-B, 9 dari 40 siswa. Kelas mana yang bagiannya lebih besar?</p>",
+              "steps": [
+                "<p>X-A: \\(\\frac{8}{32} \\times 100\\% =\\) [[25]]%</p>",
+                "<p>X-B: \\(\\frac{9}{40} \\times 100\\% =\\) [[22,5]]%</p>",
+                "<p>Bagian yang lebih besar ada di X-[[A]], walaupun siswanya lebih sedikit.</p>"
+              ]
+            },
+            {
+              "judul": "Dari persen ke frekuensi",
+              "question": "<p>Frekuensi relatif sebuah kelas 15% dan jumlah datanya 80. Berapa frekuensinya?</p>",
+              "jawab": "12",
+              "keliru": [
+                {
+                  "jawab": "15",
+                  "html": "15 adalah persennya. Hitung 15% dari 80."
+                },
+                {
+                  "jawab": "65",
+                  "html": "Yang dicari 15% dari 80, bukan selisihnya."
+                }
+              ],
+              "bahas": "\\(0{,}15 \\times 80 = 12\\) data."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Membandingkan yang tidak setara"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Membandingkan frekuensi dari kelompok berbeda ukuran",
+              "salah": "45 dari 180 lebih banyak daripada 40 dari 125",
+              "benar": "45 dari 180 adalah 25%, sedangkan 40 dari 125 adalah 32%"
+            },
+            {
+              "judul": "Memberi celah di histogram",
+              "salah": "Batang 11–20 dan 21–30 diberi jarak supaya rapi",
+              "benar": "Kedua batang bertemu di 20,5",
+              "html": "<p>Celah di histogram berarti ada kelas yang kosong.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Di SMA A, 45 dari 180 siswa naik sepeda ke sekolah. Di SMA B, 40 dari 125 siswa. Pernyataan yang benar adalah ....",
+          "question": "<p>Data yang cocok digambar dengan histogram adalah&nbsp;…</p>",
           "options": {
-            "A": "SMA A lebih tinggi karena 45 > 40",
-            "B": "Keduanya sama, 25%",
-            "C": "SMA B lebih tinggi, 32% dibanding 25%",
-            "D": "Tidak bisa dibandingkan karena banyak siswanya berbeda"
+            "A": "warna motor yang lewat",
+            "B": "nama kota kelahiran siswa",
+            "C": "jenis olahraga yang diikuti",
+            "D": "berat 100 buah mangga"
           },
-          "answer": "C",
-          "explanation": "Frekuensi relatif SMA A = 45/180 = 25%, SMA B = 40/125 = 32%. Persentase SMA B lebih tinggi walaupun frekuensinya lebih kecil."
+          "answer": "D",
+          "hint": "Cari data berupa angka yang bisa dikelompokkan berurutan.",
+          "explanation": "Berat adalah angka yang bersambung. Tiga yang lain berupa kategori, jadi memakai diagram batang."
+        },
+        {
+          "type": "check",
+          "question": "<p>Sebuah histogram memuat 60 data. Kelas tertingginya berisi 21 data. Frekuensi relatif kelas itu adalah&nbsp;…</p>",
+          "options": {
+            "A": "35%",
+            "B": "21%",
+            "C": "39%",
+            "D": "60%"
+          },
+          "answer": "A",
+          "hint": "Bagi 21 dengan 60.",
+          "explanation": "\\(\\frac{21}{60} \\times 100\\% = 35\\%\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Titik poligon frekuensi untuk kelas 31–40 diletakkan di atas angka&nbsp;…</p>",
+          "options": {
+            "A": "30,5",
+            "B": "35,5",
+            "C": "31",
+            "D": "40,5"
+          },
+          "answer": "B",
+          "hint": "Poligon memakai titik tengah kelas.",
+          "explanation": "Titik tengahnya \\(\\frac{31 + 40}{2} = 35{,}5\\). Angka 30,5 dan 40,5 adalah tepi kelasnya."
         }
       ]
     },
     {
       "id": "ogive-frekuensi-kumulatif",
-      "title": "Kurva Ogive: Distribusi Frekuensi Kumulatif 'Kurang Dari' dan 'Lebih Dari'",
-      "kind": "artikel",
-      "duration": "4 menit",
+      "title": "Ogive",
+      "kind": "simulasi",
+      "duration": "11 menit",
+      "ringkas": "Jumlahkan terus dari kelas pertama, dan kamu bisa tahu berapa orang yang nilainya di bawah angka mana pun.",
+      "pola": "matematika",
+      "sampul": "gambar/tangga-jumlah.webp",
+      "skrip": "data",
       "blocks": [
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Berapa Siswa yang Tiba Tepat Waktu?",
-          "html": "<p>Sekolah ingin tahu berapa siswa yang waktu tempuhnya kurang dari 20 menit, untuk menentukan jam masuk yang adil. Pertanyaan \"berapa yang kurang dari ...\" atau \"berapa yang lebih dari ...\" dijawab dengan frekuensi kumulatif, dan grafiknya disebut ogive.</p>"
-        },
-        {
-          "type": "text",
-          "html": "<p>Waktu tempuh 50 siswa ke sekolah:</p><table><tr><th>Waktu tempuh (menit)</th><th>Frekuensi</th></tr><tr><td>1–10</td><td>6</td></tr><tr><td>11–20</td><td>14</td></tr><tr><td>21–30</td><td>17</td></tr><tr><td>31–40</td><td>9</td></tr><tr><td>41–50</td><td>4</td></tr><tr><td><b>Jumlah</b></td><td><b>50</b></td></tr></table><p><b>Frekuensi kumulatif kurang dari</b> menjumlahkan frekuensi sampai tepi atas suatu kelas: kurang dari 10,5 ada 6 siswa, kurang dari 20,5 ada 6 + 14 = 20, lalu 37, 46, dan 50. <b>Frekuensi kumulatif lebih dari</b> dihitung dari tepi bawah: lebih dari 0,5 ada 50, lebih dari 10,5 ada 44, lalu 30, 13, dan 4.</p><p>Titik-titik (tepi, frekuensi kumulatif) yang dihubungkan membentuk <b>ogive positif</b> (naik, dari \"kurang dari\") dan <b>ogive negatif</b> (turun, dari \"lebih dari\"). Kedua ogive berpotongan pada frekuensi kumulatif \\(\\tfrac n2\\), dan absis titik potong itu adalah median.</p>"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Tangga yang tidak pernah turun"
         },
         {
           "type": "image",
-          "src": "gambar/ogive-waktu-tempuh.svg",
-          "width": 460,
-          "alt": "Ogive positif naik dari (0,5; 0) ke (50,5; 50) dan ogive negatif turun dari (0,5; 50) ke (50,5; 0); keduanya berpotongan pada frekuensi kumulatif 25 di sekitar 23,4 menit",
-          "caption": "Ogive positif dan negatif waktu tempuh 50 siswa. Titik potongnya menunjukkan median."
+          "src": "gambar/tangga-jumlah.webp",
+          "alt": "Lima anak tangga berwarna bertuliskan 6, 20, 37, 46, dan 50; seorang anak berdiri di puncaknya",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
         },
         {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Dari tabel waktu tempuh, berapa persen siswa yang waktu tempuhnya kurang dari 30,5 menit? Perkirakan juga median dari ogive.</p>",
-          "steps": [
-            "Frekuensi kumulatif kurang dari 30,5 adalah 6 + 14 + 17 = 37.",
-            "Persentasenya \\(\\tfrac{37}{50} \\times 100\\% = 74\\%\\).",
-            "Pada ogive, tarik garis mendatar dari frekuensi kumulatif 25 sampai memotong kurva, lalu turun ke sumbu mendatar: sekitar 23,4 menit."
-          ],
-          "answer": "74% siswa; median sekitar 23,4 menit"
+          "type": "text",
+          "html": "<p>Tangga ini dibuat dari tabel waktu tempuh 50 siswa. Frekuensi kelasnya 6, 14, 17, 9, dan 4.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Kenapa anak tangga kedua bertuliskan 20, padahal frekuensinya 14?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Jumlahkan yang sebelumnya"
+        },
+        {
+          "type": "text",
+          "html": "<table><thead><tr><th class=\"tengah\">Kurang dari</th><th class=\"tengah\">Banyak siswa</th></tr></thead><tbody><tr><td class=\"tengah\">10,5 menit</td><td class=\"tengah\">6</td></tr><tr><td class=\"tengah\">20,5 menit</td><td class=\"tengah\">\\(6 + 14 = 20\\)</td></tr><tr><td class=\"tengah\">30,5 menit</td><td class=\"tengah\">\\(20 + 17 = 37\\)</td></tr><tr><td class=\"tengah\">40,5 menit</td><td class=\"tengah\">\\(37 + 9 = 46\\)</td></tr><tr><td class=\"tengah\">50,5 menit</td><td class=\"tengah\">\\(46 + 4 = 50\\)</td></tr></tbody></table>\n<p>Jumlah yang terus ditambah seperti ini disebut <b>frekuensi kumulatif</b>. Kurvanya disebut <b>ogive</b>.</p>"
+        },
+        {
+          "type": "alat",
+          "nama": "ogive",
+          "title": "Baca kurvanya",
+          "caption": "<p>Geser waktunya, lalu baca berapa siswa yang ada di bawahnya.</p>",
+          "misi": [
+            {
+              "k": "separuh",
+              "t": "Cari waktu yang membagi siswa menjadi 25 dan 25"
+            },
+            {
+              "k": "sepuluh",
+              "t": "Cari waktu yang hanya dilewati sekitar 10 siswa"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Titiknya di tepi kelas"
+        },
+        {
+          "type": "text",
+          "html": "<p>Semua siswa di kelas 11–20 baru terhitung setelah melewati 20,5. Karena itu titik ogive diletakkan di <b>tepi atas</b> kelas, bukan di titik tengahnya.</p>\n<p>Bagian yang paling curam adalah kelas yang isinya paling banyak. Ogive \"kurang dari\" tidak pernah turun, karena jumlahnya hanya bisa bertambah.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Dua arah"
+        },
+        {
+          "type": "text",
+          "html": "<table><thead><tr><th>Jenis</th><th>Mulai dari</th><th>Berakhir di</th></tr></thead><tbody><tr><td>Kurang dari</td><td>0</td><td>Jumlah seluruh data</td></tr><tr><td>Lebih dari</td><td>Jumlah seluruh data</td><td>0</td></tr></tbody></table>"
+        },
+        {
+          "type": "callout",
+          "variant": "rumus",
+          "title": "Hubungan keduanya",
+          "html": "\\[\\text{lebih dari} = \\text{jumlah data} - \\text{kurang dari}\\]"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Membaca tabel kumulatif",
+          "utama": true
+        },
+        {
+          "type": "text",
+          "html": "<p>Dua contoh terakhir memakai berat 40 paket ini.</p>\n<table><thead><tr><th class=\"tengah\">Berat (kg)</th><th class=\"tengah\">1–5</th><th class=\"tengah\">6–10</th><th class=\"tengah\">11–15</th><th class=\"tengah\">16–20</th><th class=\"tengah\">21–25</th></tr></thead><tbody><tr><td class=\"tengah\">Paket</td><td class=\"tengah\">5</td><td class=\"tengah\">9</td><td class=\"tengah\">14</td><td class=\"tengah\">8</td><td class=\"tengah\">4</td></tr></tbody></table>"
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Dari tabel waktu tempuh",
+              "question": "<p>Berapa persen siswa yang waktu tempuhnya lebih dari 30,5 menit?</p>",
+              "steps": [
+                "<p>Kurang dari 30,5 menit ada 37 siswa.</p>",
+                "<p>Lebih dari itu \\(50 - 37 = 13\\) siswa.</p>",
+                "<p>Persentasenya \\(\\frac{13}{50} \\times 100\\% = 26\\%\\).</p>"
+              ]
+            },
+            {
+              "judul": "Dari berat paket",
+              "question": "<p>Lengkapi frekuensi kumulatifnya.</p>",
+              "steps": [
+                "<p>Kurang dari 10,5&nbsp;kg: [[14]] paket.</p>",
+                "<p>Kurang dari 15,5&nbsp;kg: [[28]] paket.</p>",
+                "<p>Lebih dari 15,5&nbsp;kg: [[12]] paket.</p>"
+              ]
+            },
+            {
+              "judul": "Coba sendiri",
+              "question": "<p>Berapa persen paket yang beratnya kurang dari 10,5&nbsp;kg?</p>",
+              "jawab": "35",
+              "satuan": "%",
+              "keliru": [
+                {
+                  "jawab": "14",
+                  "html": "14 adalah banyak paketnya. Bagi dengan 40, lalu ubah ke persen."
+                },
+                {
+                  "jawab": "22,5",
+                  "html": "Itu baru kelas 6–10. Tambahkan kelas sebelumnya."
+                }
+              ],
+              "bahas": "\\(\\frac{14}{40} \\times 100\\% = 35\\%\\)."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Salah membaca tinggi kurva"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Tinggi ogive dikira isi kelas",
+              "salah": "Di 30,5 tingginya 37, jadi kelas 21–30 berisi 37 siswa",
+              "benar": "Isinya \\(37 - 20 = 17\\) siswa",
+              "html": "<p>Tinggi ogive adalah jumlah semua kelas sampai titik itu.</p>"
+            },
+            {
+              "judul": "Titiknya di tengah kelas",
+              "salah": "Kumulatif 20 digambar di atas 15,5",
+              "benar": "Kumulatif 20 digambar di atas 20,5"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Berdasarkan tabel waktu tempuh, banyak siswa yang waktu tempuhnya lebih dari 30,5 menit adalah ....",
+          "question": "<p>Frekuensi empat kelas berturut-turut 4, 7, 10, dan 5. Frekuensi kumulatif di tepi atas kelas ketiga adalah&nbsp;…</p>",
           "options": {
-            "A": "37",
-            "B": "9",
-            "C": "4",
-            "D": "13"
+            "A": "10",
+            "B": "17",
+            "C": "21",
+            "D": "26"
+          },
+          "answer": "C",
+          "hint": "Jumlahkan kelas pertama sampai ketiga.",
+          "explanation": "\\(4 + 7 + 10 = 21\\). Angka 26 adalah jumlah semua kelas."
+        },
+        {
+          "type": "check",
+          "question": "<p>Sebuah ogive \"lebih dari\" dibuat dari 80 data. Di tepi bawah kelas pertama, tingginya&nbsp;…</p>",
+          "options": {
+            "A": "0",
+            "B": "1",
+            "C": "40",
+            "D": "80"
           },
           "answer": "D",
-          "explanation": "Siswa di kelas 31–40 dan 41–50: 9 + 4 = 13. Ini sama dengan 50 − 37."
+          "hint": "Berapa data yang lebih besar dari tepi paling kiri?",
+          "explanation": "Semua data berada di atas tepi bawah kelas pertama, jadi tingginya 80."
+        },
+        {
+          "type": "check",
+          "question": "<p>Satu bagian ogive \"kurang dari\" mendatar. Artinya&nbsp;…</p>",
+          "options": {
+            "A": "semua data ada di kelas itu",
+            "B": "tidak ada data di kelas itu",
+            "C": "kelas itu paling banyak isinya",
+            "D": "frekuensinya sama dengan kelas sebelumnya"
+          },
+          "answer": "B",
+          "hint": "Mendatar berarti jumlahnya tidak bertambah.",
+          "explanation": "Kalau jumlahnya tidak bertambah, kelas itu kosong. Kelas yang isinya banyak justru membuat ogive curam."
+        }
+      ]
+    },
+    {
+      "id": "rata-rata-median-modus",
+      "title": "Rata-Rata, Median, dan Modus",
+      "kind": "simulasi",
+      "duration": "11 menit",
+      "ringkas": "Rata-rata adalah titik seimbang. Satu data yang jauh bisa menggesernya, sedangkan median hampir tidak bergerak.",
+      "pola": "matematika",
+      "sampul": "gambar/jungkat-jungkit.webp",
+      "skrip": "data",
+      "soal": [
+        [
+          1,
+          2,
+          8,
+          16,
+          17
+        ]
+      ],
+      "blocks": [
+        {
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Empat melawan dua"
+        },
+        {
+          "type": "image",
+          "src": "gambar/jungkat-jungkit.webp",
+          "alt": "Papan jungkat-jungkit seimbang: empat peti di dekat tumpuan sebelah kiri, dua peti di ujung kanan",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Keenam peti ini sama berat. Ada empat di kiri dan dua di kanan, tetapi papannya tetap datar.</p>"
+        },
+        {
+          "type": "tebak",
+          "id": "seimbang",
+          "question": "<p>Kenapa bisa seimbang?</p>",
+          "options": [
+            "Tumpuannya dipaku",
+            "Dua peti di kanan letaknya lebih jauh",
+            "Peti di kanan pasti lebih berat"
+          ],
+          "benar": 1,
+          "terbukti": "Jarak ikut berpengaruh. Dua peti yang jauh mengimbangi empat peti yang dekat.",
+          "meleset": "Semua petinya sama berat. Dua peti di kanan letaknya lebih jauh, jadi pengaruhnya lebih besar."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Pindahkan peti dan tumpuannya"
+        },
+        {
+          "type": "alat",
+          "nama": "jungkat",
+          "title": "Titik seimbang lima data",
+          "caption": "<p>Letak setiap peti adalah satu data.</p>",
+          "misi": [
+            {
+              "k": "datar",
+              "t": "Geser tumpuannya sampai papan datar"
+            },
+            {
+              "k": "enam",
+              "t": "Pindahkan peti ungu sampai rata-ratanya 6"
+            },
+            {
+              "k": "beda",
+              "t": "Buat rata-rata dan median berselisih paling sedikit 2"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Jarak dan urutan"
+        },
+        {
+          "type": "text",
+          "html": "<p>Rata-rata adalah tempat tumpuan supaya papannya datar. Jumlah jarak ke kiri sama dengan jumlah jarak ke kanan, jadi satu peti yang jauh bisa menariknya.</p>\n<p>Median hanya melihat urutan. Peti paling kanan boleh digeser makin jauh, tetapi peti yang berada di tengah tetap yang itu.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Tiga cara mencari pusat"
+        },
+        {
+          "type": "callout",
+          "variant": "rumus",
+          "title": "Rata-rata",
+          "html": "\\[\\bar{x} = \\frac{\\text{jumlah semua data}}{\\text{banyak data}}\\]"
+        },
+        {
+          "type": "text",
+          "html": "<table><thead><tr><th>Ukuran</th><th>Cara mencarinya</th></tr></thead><tbody><tr><td>Median, banyak data ganjil</td><td>Urutkan, ambil yang tepat di tengah</td></tr><tr><td>Median, banyak data genap</td><td>Urutkan, ambil tengah dari dua data di tengah</td></tr><tr><td>Modus</td><td>Data yang paling sering muncul; bisa lebih dari satu</td></tr></tbody></table>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Memakai jumlahnya",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Ketiganya sekaligus",
+              "question": "<p>Datanya 5, 8, 4, 8, 10, 7.</p>",
+              "steps": [
+                "<p>Rata-ratanya \\(\\frac{5 + 8 + 4 + 8 + 10 + 7}{6} = \\frac{42}{6} = 7\\).</p>",
+                "<p>Urutkan: 4, 5, 7, 8, 8, 10. Dua data di tengah 7 dan 8, jadi mediannya 7,5.</p>",
+                "<p>Yang paling sering muncul 8, jadi modusnya 8.</p>"
+              ]
+            },
+            {
+              "judul": "Ada siswa baru",
+              "question": "<p>Rata-rata nilai 8 siswa adalah 75. Dua siswa baru mendapat 80 dan 90. Berapa rata-rata sekarang?</p>",
+              "steps": [
+                "<p>Jumlah nilai 8 siswa \\(8 \\times 75 =\\) [[600]].</p>",
+                "<p>Jumlah setelah ditambah dua siswa [[770]].</p>",
+                "<p>Rata-rata 10 siswa [[77]].</p>"
+              ]
+            },
+            {
+              "judul": "Data yang hilang",
+              "question": "<p>Rata-rata lima bilangan adalah 12. Empat di antaranya 9, 10, 13, dan 14. Berapa bilangan yang kelima?</p>",
+              "jawab": "14",
+              "keliru": [
+                {
+                  "jawab": "11,5",
+                  "html": "11,5 adalah rata-rata empat bilangan itu."
+                },
+                {
+                  "jawab": "12",
+                  "html": "Kalau yang kelima 12, jumlahnya baru 58."
+                }
+              ],
+              "bahas": "Jumlah kelimanya \\(5 \\times 12 = 60\\), dan empat yang diketahui berjumlah 46. Jadi yang kelima \\(60 - 46 = 14\\)."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Dua yang sering terlewat"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Lupa mengurutkan",
+              "salah": "Median dari 5, 8, 4, 8, 10 adalah 4",
+              "benar": "Setelah diurutkan menjadi 4, 5, 8, 8, 10, mediannya 8"
+            },
+            {
+              "judul": "Merata-ratakan dua rata-rata",
+              "salah": "20 siswa rata-ratanya 70 dan 30 siswa rata-ratanya 80, jadi gabungannya 75",
+              "benar": "\\(\\frac{1400 + 2400}{50} = 76\\)",
+              "html": "<p>Kelompok yang anggotanya lebih banyak menarik lebih kuat.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Median dari 14, 9, 21, 12, 17, 15, 10, 18 adalah&nbsp;…</p>",
+          "options": {
+            "A": "14",
+            "B": "15",
+            "C": "16",
+            "D": "14,5"
+          },
+          "answer": "D",
+          "hint": "Urutkan dulu. Ada delapan data, jadi ada dua yang di tengah.",
+          "explanation": "Urutannya 9, 10, 12, 14, 15, 17, 18, 21. Tengahnya \\(\\frac{14 + 15}{2} = 14{,}5\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Rata-rata berat 6 anak adalah 40&nbsp;kg. Seorang anak seberat 47&nbsp;kg ikut ditimbang. Rata-ratanya menjadi&nbsp;…</p>",
+          "options": {
+            "A": "41&nbsp;kg",
+            "B": "43,5&nbsp;kg",
+            "C": "42&nbsp;kg",
+            "D": "47&nbsp;kg"
+          },
+          "answer": "A",
+          "hint": "Cari jumlah berat enam anak dulu.",
+          "explanation": "\\(\\frac{240 + 47}{7} = \\frac{287}{7} = 41\\). Angka 43,5 muncul kalau 40 dan 47 langsung dirata-ratakan."
+        },
+        {
+          "type": "check",
+          "question": "<p>Rata-rata 2, 5, 5, 6, 9, dan \\(x\\) adalah 6. Pernyataan yang benar adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(x = 6\\) dan modusnya 5",
+            "B": "\\(x = 6\\) dan modusnya 6",
+            "C": "\\(x = 9\\) dan modusnya 5 dan 9",
+            "D": "\\(x = 9\\) dan modusnya hanya 9"
+          },
+          "answer": "C",
+          "hint": "Jumlah keenam bilangan harus 36.",
+          "explanation": "Lima bilangan pertama berjumlah 27, jadi \\(x = 9\\). Sekarang 5 dan 9 sama-sama muncul dua kali."
         }
       ]
     },
     {
       "id": "mean-data-kelompok",
-      "title": "Ukuran Pemusatan 1: Rata-Rata Hitung (Mean) Data Kelompok",
+      "title": "Rata-Rata dari Histogram",
       "kind": "simulasi",
-      "duration": "6 menit",
+      "duration": "11 menit",
+      "ringkas": "Histogram tidak menyimpan angka aslinya. Titik tengah setiap kelas sudah cukup untuk memperkirakan rata-ratanya.",
+      "pola": "matematika",
+      "sampul": "gambar/histogram-seimbang.webp",
+      "skrip": "data",
+      "soal": [
+        [
+          7
+        ]
+      ],
       "blocks": [
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Rata-Rata dari Laporan Ringkas",
-          "html": "<p>Laporan resmi sering hanya memuat tabel kelompok, misalnya banyak keluarga per kelompok pengeluaran. Data setiap keluarga tidak dicantumkan. Peneliti tetap bisa memperkirakan rata-ratanya dari tabel itu, asalkan tahu cara memakai titik tengah kelas.</p>"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Angka aslinya hilang"
+        },
+        {
+          "type": "image",
+          "src": "gambar/histogram-seimbang.webp",
+          "alt": "Histogram dari balok kayu di atas papan yang seimbang di atas satu rol",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
         },
         {
           "type": "text",
-          "html": "<p>Jika yang kita miliki hanya tabel distribusi frekuensi, nilai asli setiap data tidak diketahui. Kita <b>memperkirakan</b> ukuran pemusatan dengan menganggap setiap data dalam suatu kelas berada di titik tengahnya.</p>"
+          "html": "<p>Tabel waktu tempuh hanya menyebut ada 14 siswa di kelas 11–20. Waktu tepat masing-masing siswa tidak tercatat lagi.</p>"
+        },
+        {
+          "type": "tebak",
+          "id": "hilang",
+          "question": "<p>Masih bisakah rata-ratanya dicari?</p>",
+          "options": [
+            "Tidak bisa sama sekali",
+            "Bisa, tetapi hasilnya perkiraan",
+            "Bisa, dan hasilnya pasti tepat"
+          ],
+          "benar": 1,
+          "terbukti": "Setiap siswa dianggap berada di titik tengah kelasnya.",
+          "meleset": "Bisa diperkirakan. Setiap siswa dianggap berada di titik tengah kelasnya."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Pindahkan ke titik tengah"
+        },
+        {
+          "type": "alat",
+          "nama": "wakil",
+          "title": "Satu wakil untuk satu kelas",
+          "caption": "<p>Setiap titik adalah satu siswa.</p>",
+          "misi": [
+            {
+              "k": "pindah",
+              "t": "Dengan lebar 10, pindahkan semua siswa ke titik tengah kelasnya"
+            },
+            {
+              "k": "kasar",
+              "t": "Ulangi dengan lebar 25. Selisihnya menjadi berapa?"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Yang kurang ditutup yang lebih"
+        },
+        {
+          "type": "text",
+          "html": "<p>Di dalam satu kelas, sebagian siswa berada di bawah titik tengah dan sebagian di atasnya. Selisihnya hampir saling menutup, jadi rata-ratanya tidak jauh meleset. Makin lebar kelasnya, makin kasar perkiraannya.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Kalikan dulu, baru jumlahkan"
         },
         {
           "type": "callout",
           "variant": "rumus",
-          "title": "Rata-Rata Data Kelompok",
-          "html": "\\[\\bar x = \\frac{\\sum f_i x_i}{\\sum f_i}\\]<p>dengan \\(x_i\\) titik tengah kelas ke-i dan \\(f_i\\) frekuensinya.</p>"
+          "title": "Rata-rata data kelompok",
+          "html": "\\[\\bar{x} = \\frac{\\sum f \\times x}{\\sum f}\\]\n<p>\\(f\\) adalah frekuensi kelas dan \\(x\\) titik tengahnya. Tanda \\(\\sum\\) berarti dijumlahkan untuk semua kelas.</p>"
         },
         {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Tentukan rata-rata waktu tempuh 50 siswa (1–10: 6; 11–20: 14; 21–30: 17; 31–40: 9; 41–50: 4).</p>",
-          "steps": [
-            "Titik tengah: 5,5; 15,5; 25,5; 35,5; 45,5.",
-            "\\(\\sum f_i x_i = 33 + 217 + 433{,}5 + 319{,}5 + 182 = 1.185\\).",
-            "\\(\\bar x = \\tfrac{1.185}{50} = 23{,}7\\) menit."
-          ],
-          "answer": "sekitar 23,7 menit"
+          "type": "text",
+          "html": "<table><thead><tr><th class=\"tengah\">Kelas</th><th class=\"tengah\">\\(f\\)</th><th class=\"tengah\">\\(x\\)</th><th class=\"tengah\">\\(f \\times x\\)</th></tr></thead><tbody><tr><td class=\"tengah\">1–10</td><td class=\"tengah\">6</td><td class=\"tengah\">5,5</td><td class=\"tengah\">33</td></tr><tr><td class=\"tengah\">11–20</td><td class=\"tengah\">14</td><td class=\"tengah\">15,5</td><td class=\"tengah\">217</td></tr><tr><td class=\"tengah\">21–30</td><td class=\"tengah\">17</td><td class=\"tengah\">25,5</td><td class=\"tengah\">433,5</td></tr><tr><td class=\"tengah\">31–40</td><td class=\"tengah\">9</td><td class=\"tengah\">35,5</td><td class=\"tengah\">319,5</td></tr><tr><td class=\"tengah\">41–50</td><td class=\"tengah\">4</td><td class=\"tengah\">45,5</td><td class=\"tengah\">182</td></tr><tr><td class=\"tengah\">Jumlah</td><td class=\"tengah\">50</td><td class=\"tengah\"></td><td class=\"tengah\">1.185</td></tr></tbody></table>"
         },
         {
-          "type": "sim",
-          "src": "sim/histogram.html",
-          "title": "Bandingkan data kelompok dengan data tunggal",
-          "height": 640,
-          "caption": "Bandingkan rata-rata dan median data kelompok dengan nilai sebenarnya. Apakah selisihnya membesar jika panjang kelas diperbesar?"
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Tiga kolom",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Waktu tempuh",
+              "question": "<p>Hitung rata-rata dari tabel di atas.</p>",
+              "steps": [
+                "<p>Jumlah \\(f \\times x\\) adalah 1.185.</p>",
+                "<p>Jumlah datanya 50.</p>",
+                "<p>\\(\\bar{x} = \\frac{1185}{50} = 23{,}7\\) menit. Rata-rata data aslinya 23,58 menit.</p>"
+              ]
+            },
+            {
+              "judul": "Berat 40 paket",
+              "question": "<p>Kelasnya 1–5 (5 paket), 6–10 (9), 11–15 (14), 16–20 (8), dan 21–25 (4).</p>",
+              "steps": [
+                "<p>Titik tengah kelas 11–15 adalah [[13]].</p>",
+                "<p>Untuk kelas 16–20, \\(f \\times x =\\) [[144]].</p>",
+                "<p>Jumlah semua \\(f \\times x\\) adalah 505, jadi rata-ratanya [[12,625|12,63|12,6]] kg.</p>"
+              ]
+            },
+            {
+              "judul": "Coba sendiri",
+              "question": "<p>Nilai 1–5 ada 2 siswa dan nilai 6–10 ada 3 siswa. Berapa perkiraan rata-ratanya?</p>",
+              "jawab": "6",
+              "keliru": [
+                {
+                  "jawab": "5,5",
+                  "html": "Itu rata-rata kedua titik tengah. Banyak siswanya belum dihitung."
+                },
+                {
+                  "jawab": "30",
+                  "html": "30 baru jumlah \\(f \\times x\\). Bagi dengan 5 siswa."
+                }
+              ],
+              "bahas": "\\(\\frac{2 \\times 3 + 3 \\times 8}{5} = \\frac{30}{5} = 6\\)."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Salah pembagi"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Membagi dengan banyak kelas",
+              "salah": "\\(\\bar{x} = \\frac{1185}{5}\\)",
+              "benar": "\\(\\bar{x} = \\frac{1185}{50}\\)",
+              "html": "<p>Pembaginya banyak data, bukan banyak baris.</p>"
+            },
+            {
+              "judul": "Memakai batas bawah sebagai wakil",
+              "salah": "Kelas 11–20 diwakili 11",
+              "benar": "Kelas 11–20 diwakili 15,5",
+              "html": "<p>Kalau memakai batas bawah, semua siswa dianggap lebih cepat dari kenyataannya.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Rata-rata dari tabel berikut: nilai 1–5 frekuensi 2, nilai 6–10 frekuensi 3 adalah ....",
+          "question": "<p>Kelas 10–14 berisi 4 data dan kelas 15–19 berisi 6 data. Perkiraan rata-ratanya adalah&nbsp;…</p>",
           "options": {
-            "A": "5",
-            "B": "6",
-            "C": "6,5",
-            "D": "7"
+            "A": "14,5",
+            "B": "14",
+            "C": "15",
+            "D": "17"
+          },
+          "answer": "C",
+          "hint": "Titik tengahnya 12 dan 17.",
+          "explanation": "\\(\\frac{4 \\times 12 + 6 \\times 17}{10} = \\frac{150}{10} = 15\\). Angka 14,5 muncul kalau frekuensinya diabaikan."
+        },
+        {
+          "type": "check",
+          "question": "<p>Rata-rata dari tabel kelompok disebut perkiraan karena&nbsp;…</p>",
+          "options": {
+            "A": "jumlah datanya tidak diketahui",
+            "B": "nilai asli di dalam kelas diganti titik tengahnya",
+            "C": "frekuensinya dibulatkan",
+            "D": "kelasnya selalu terlalu lebar"
           },
           "answer": "B",
-          "hint": "Titik tengahnya 3 dan 8.",
-          "explanation": "(2 × 3 + 3 × 8)/5 = 30/5 = 6."
-        },
-        {
-          "type": "callout",
-          "variant": "awas",
-          "title": "Pengaruh pencilan",
-          "html": "<p>Pencilan adalah data yang jauh dari data lainnya. Mean sangat terpengaruh pencilan, sedangkan median hampir tidak berubah. Contoh: ukuran sepatu 38, 39, 40, 40, 41 mempunyai mean 39,6 dan median 40. Jika ada salah ketik sehingga data 14 ikut masuk, mean turun menjadi sekitar 35,3, tetapi median hanya bergeser ke 39,5.</p>"
+          "hint": "Apa yang hilang saat data dikelompokkan?",
+          "explanation": "Jumlah data dan frekuensinya tetap tepat. Yang hilang hanya nilai asli setiap data."
         },
         {
           "type": "check",
-          "question": "Ukuran pemusatan yang paling terpengaruh oleh pencilan adalah ....",
+          "question": "<p>Semua frekuensi di sebuah tabel digandakan. Rata-ratanya&nbsp;…</p>",
           "options": {
-            "A": "mean",
-            "B": "median",
-            "C": "modus",
-            "D": "ketiganya sama"
+            "A": "menjadi dua kali",
+            "B": "menjadi setengahnya",
+            "C": "bertambah 2",
+            "D": "tetap sama"
           },
-          "answer": "A",
-          "hint": "Ukuran mana yang menggunakan nilai setiap data?",
-          "explanation": "Mean menjumlahkan semua nilai, sehingga satu nilai ekstrem menggeser mean. Median hanya bergantung pada urutan."
+          "answer": "D",
+          "hint": "Pembilang dan penyebutnya sama-sama berubah.",
+          "explanation": "Jumlah \\(f \\times x\\) dan jumlah \\(f\\) sama-sama menjadi dua kali, jadi hasil baginya tetap."
         }
       ]
     },
     {
       "id": "median-data-kelompok",
-      "title": "Ukuran Pemusatan 2: Median (Nilai Tengah) Data Kelompok",
-      "kind": "artikel",
-      "duration": "3 menit",
+      "title": "Median dan Modus Data Kelompok",
+      "kind": "simulasi",
+      "duration": "11 menit",
+      "ringkas": "Belah histogramnya sampai luas kiri dan kanan sama. Di situlah mediannya.",
+      "pola": "matematika",
+      "sampul": "gambar/kue-berundak.webp",
+      "skrip": "data",
+      "lama": [
+        "modus-data-kelompok"
+      ],
+      "soal": [
+        [
+          15
+        ]
+      ],
       "blocks": [
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Pendapatan Tengah",
-          "html": "<p>Lembaga statistik sering melaporkan <i>median</i> pendapatan, bukan rata-ratanya. Segelintir orang yang sangat kaya bisa menaikkan rata-rata jauh di atas pendapatan kebanyakan orang, sedangkan median tetap menunjukkan pendapatan orang yang berada tepat di tengah.</p>"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Dibelah dua sama banyak"
+        },
+        {
+          "type": "image",
+          "src": "gambar/kue-berundak.webp",
+          "alt": "Kue berundak yang dipotong tegak dengan pisau di dekat undakan tertingginya",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
         },
         {
           "type": "text",
-          "html": "<p>Median adalah nilai yang membagi data terurut menjadi dua bagian sama banyak. Pada data kelompok, langkahnya:</p><ol><li>Hitung \\(\\tfrac n2\\).</li><li>Susun frekuensi kumulatif, lalu cari kelas pertama yang frekuensi kumulatifnya mencapai \\(\\tfrac n2\\). Itulah kelas median.</li><li>Masukkan ke rumus. Rumusnya menganggap data di kelas median tersebar merata dari tepi bawah ke tepi atas.</li></ol>"
+          "html": "<p>Kue berundak ini akan dibagi untuk dua orang dengan satu potongan tegak. Keduanya harus mendapat bagian yang sama banyak.</p>"
+        },
+        {
+          "type": "tebak",
+          "id": "potongan",
+          "question": "<p>Di mana pisaunya diletakkan?</p>",
+          "options": [
+            "Tepat di tengah panjang kue",
+            "Di tempat luas kiri dan kanannya sama",
+            "Di undakan yang paling tinggi"
+          ],
+          "benar": 1,
+          "terbukti": "Yang dibagi dua adalah banyaknya, bukan panjangnya.",
+          "meleset": "Undakannya tidak sama tinggi, jadi yang harus sama adalah luas kiri dan kanannya."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Potong histogramnya"
+        },
+        {
+          "type": "alat",
+          "nama": "belah",
+          "title": "Waktu tempuh 50 siswa",
+          "caption": "<p>Geser garisnya dan bandingkan kedua luasnya.</p>",
+          "misi": [
+            {
+              "k": "tengah",
+              "t": "Belah luasnya menjadi dua sama besar"
+            },
+            {
+              "k": "seperempat",
+              "t": "Sisakan seperempat luas di sebelah kiri"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Maju sebagian ke dalam kelas"
+        },
+        {
+          "type": "text",
+          "html": "<p>Separuh dari 50 adalah 25 siswa. Dua kelas pertama baru memuat 20 siswa, jadi masih kurang 5 dari 17 siswa di kelas ketiga. Potongannya maju \\(\\frac{5}{17}\\) dari panjang kelas itu, dengan anggapan datanya tersebar rata.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Median dan modus"
         },
         {
           "type": "callout",
           "variant": "rumus",
-          "title": "Median Data Kelompok",
-          "html": "\\[Me = T_b + \\frac{\\frac n2 - F}{f} \\cdot p\\]<p>\\(T_b\\) tepi bawah kelas median, \\(F\\) frekuensi kumulatif sebelum kelas median, \\(f\\) frekuensi kelas median, \\(p\\) panjang kelas.</p>"
+          "title": "Median",
+          "html": "\\[Me = T_b + \\frac{\\frac{n}{2} - F}{f} \\times p\\]\n<p>\\(T_b\\) tepi bawah kelas median, \\(F\\) jumlah data sebelum kelas itu, \\(f\\) frekuensi kelas itu, dan \\(p\\) panjang kelasnya.</p>"
         },
         {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Penjualan sepatu toko A (30 data): 37–39: 2; 40–42: 11; 43–45: 16; 46–48: 1. Tentukan mediannya.</p>",
-          "steps": [
-            "n/2 = 15. Frekuensi kumulatif: 2, 13, 29, sehingga data ke-15 ada di kelas 43–45.",
-            "Tepi bawah kelas median \\(T_b = 42{,}5\\), frekuensi kumulatif sebelumnya \\(F = 13\\), \\(f = 16\\), \\(p = 3\\).",
-            "\\(Me = 42{,}5 + \\dfrac{15 - 13}{16} \\times 3 = 42{,}5 + 0{,}375 = 42{,}875\\)."
-          ],
-          "answer": "median ≈ 42,875"
+          "type": "callout",
+          "variant": "rumus",
+          "title": "Modus",
+          "html": "\\[Mo = T_b + \\frac{d_1}{d_1 + d_2} \\times p\\]\n<p>Pakai kelas yang frekuensinya paling besar. \\(d_1\\) selisihnya dengan kelas sebelumnya, dan \\(d_2\\) dengan kelas sesudahnya.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Cari kelasnya dulu",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Median waktu tempuh",
+              "question": "<p>Frekuensinya 6, 14, 17, 9, 4 dengan panjang kelas 10.</p>",
+              "steps": [
+                "<p>\\(\\frac{n}{2} = 25\\). Data ke-25 berada di kelas 21–30.</p>",
+                "<p>\\(T_b = 20{,}5\\), \\(F = 20\\), \\(f = 17\\), dan \\(p = 10\\).</p>",
+                "<p>\\(Me = 20{,}5 + \\frac{5}{17} \\times 10 \\approx 23{,}4\\) menit.</p>"
+              ]
+            },
+            {
+              "judul": "Median berat paket",
+              "question": "<p>Kelasnya 1–5 (5), 6–10 (9), 11–15 (14), 16–20 (8), dan 21–25 (4).</p>",
+              "steps": [
+                "<p>\\(\\frac{n}{2} =\\) [[20]], jadi kelas mediannya 11–15.</p>",
+                "<p>Tepi bawahnya [[10,5]] dan jumlah data sebelumnya [[14]].</p>",
+                "<p>\\(Me = 10{,}5 + \\frac{6}{14} \\times 5 \\approx 12{,}6\\) kg.</p>"
+              ]
+            },
+            {
+              "judul": "Modus umur",
+              "question": "<p>Umur 30 anggota klub: 16–20 ada 4, 21–25 ada 10, 26–30 ada 8, dan 31–35 ada 8. Berapa modusnya?</p>",
+              "jawab": "24,25",
+              "keliru": [
+                {
+                  "jawab": "23",
+                  "html": "23 adalah titik tengah kelasnya. Modusnya condong ke tetangga yang lebih tinggi."
+                },
+                {
+                  "jawab": "21,75",
+                  "html": "\\(d_1\\) dan \\(d_2\\) tertukar."
+                }
+              ],
+              "bahas": "\\(d_1 = 6\\) dan \\(d_2 = 2\\), jadi \\(Mo = 20{,}5 + \\frac{6}{8} \\times 5 = 24{,}25\\)."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Kelas yang salah"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Kelas tengah dikira kelas median",
+              "salah": "Ada 5 kelas, jadi kelas mediannya pasti kelas ke-3",
+              "benar": "Kelas median memuat data ke-\\(\\frac{n}{2}\\)"
+            },
+            {
+              "judul": "Memakai batas, bukan tepi",
+              "salah": "Untuk kelas 21–30, \\(T_b = 21\\)",
+              "benar": "\\(T_b = 20{,}5\\)"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Median waktu tempuh 50 siswa (1–10: 6; 11–20: 14; 21–30: 17; 31–40: 9; 41–50: 4) adalah sekitar ....",
+          "question": "<p>Kelas 1–5 berisi 4 data, 6–10 berisi 10, dan 11–15 berisi 6. Mediannya adalah&nbsp;…</p>",
           "options": {
-            "A": "23,7",
-            "B": "25,5",
-            "C": "23,4",
-            "D": "22,9"
+            "A": "8",
+            "B": "7,5",
+            "C": "10",
+            "D": "8,5"
           },
-          "answer": "C",
-          "explanation": "n/2 = 25, kelas median 21–30 dengan Tb = 20,5, F = 20, f = 17, p = 10. Me = 20,5 + (5/17) × 10 ≈ 23,4. Nilai 23,7 adalah rata-ratanya."
-        }
-      ]
-    },
-    {
-      "id": "modus-data-kelompok",
-      "title": "Ukuran Pemusatan 3: Modus Data Kelompok",
-      "kind": "artikel",
-      "duration": "3 menit",
-      "blocks": [
-        {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Ukuran Baju yang Paling Laku",
-          "html": "<p>Toko seragam perlu tahu ukuran yang paling sering dibeli agar stoknya tidak habis. Pertanyaan \"nilai mana yang paling sering muncul?\" dijawab oleh modus, satu-satunya ukuran pemusatan yang juga bisa dipakai untuk data kategorik seperti warna atau merek.</p>"
-        },
-        {
-          "type": "text",
-          "html": "<p>Pada data kelompok, <b>kelas modus</b> adalah kelas dengan frekuensi terbesar. Modusnya diperkirakan lebih dekat ke kelas tetangga yang frekuensinya lebih besar. Selisih frekuensi kelas modus dengan kelas sebelumnya disebut \\(d_1\\), dan dengan kelas sesudahnya \\(d_2\\).</p>"
-        },
-        {
-          "type": "callout",
-          "variant": "rumus",
-          "title": "Modus Data Kelompok",
-          "html": "\\[Mo = T_b + \\frac{d_1}{d_1 + d_2} \\cdot p\\]<p>\\(T_b\\) tepi bawah kelas modus, \\(p\\) panjang kelas.</p>"
-        },
-        {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Tentukan modus waktu tempuh 50 siswa (1–10: 6; 11–20: 14; 21–30: 17; 31–40: 9; 41–50: 4).</p>",
-          "steps": [
-            "Kelas modus 21–30 (frekuensi 17), \\(T_b = 20{,}5\\), \\(p = 10\\).",
-            "\\(d_1 = 17 - 14 = 3\\) dan \\(d_2 = 17 - 9 = 8\\).",
-            "\\(Mo = 20{,}5 + \\tfrac{3}{11} \\times 10 \\approx 23{,}2\\) menit."
-          ],
-          "answer": "sekitar 23,2 menit"
+          "answer": "D",
+          "hint": "Data ke-10 berada di kelas 6–10, dan \\(F = 4\\).",
+          "explanation": "\\(Me = 5{,}5 + \\frac{10 - 4}{10} \\times 5 = 8{,}5\\). Angka 8 adalah titik tengah kelasnya."
         },
         {
           "type": "check",
-          "question": "Penjualan sepatu toko A: 37–39: 2; 40–42: 11; 43–45: 16; 46–48: 1. Modus ukuran sepatunya adalah ....",
+          "question": "<p>Kelas 10–19 berisi 3 data, 20–29 berisi 9, dan 30–39 berisi 7. Modusnya adalah&nbsp;…</p>",
           "options": {
-            "A": "43,25",
-            "B": "44",
-            "C": "42,875",
-            "D": "43,5"
+            "A": "24,5",
+            "B": "27",
+            "C": "22",
+            "D": "29,5"
+          },
+          "answer": "B",
+          "hint": "\\(d_1 = 6\\) dan \\(d_2 = 2\\).",
+          "explanation": "\\(Mo = 19{,}5 + \\frac{6}{8} \\times 10 = 27\\). Angka 24,5 adalah titik tengah kelasnya."
+        },
+        {
+          "type": "check",
+          "question": "<p>Frekuensi lima kelas berturut-turut 5, 8, 10, 15, dan 12. Kelas mediannya adalah kelas&nbsp;…</p>",
+          "options": {
+            "A": "keempat",
+            "B": "ketiga",
+            "C": "kedua",
+            "D": "kelima"
           },
           "answer": "A",
-          "explanation": "Kelas modus 43–45, Tb = 42,5, d₁ = 16 − 11 = 5, d₂ = 16 − 1 = 15, p = 3. Mo = 42,5 + (5/20) × 3 = 43,25."
+          "hint": "Jumlah datanya 50. Di kelas mana data ke-25?",
+          "explanation": "Kumulatifnya 5, 13, 23, lalu 38. Data ke-25 baru tercapai di kelas keempat."
         }
       ]
     },
     {
       "id": "kuartil-dan-persentil-kelompok",
-      "title": "Ukuran Letak Data Kelompok: Kuartil Bawah, Kuartil Atas, dan Persentil",
-      "kind": "latihan",
-      "duration": "5 menit",
+      "title": "Kuartil dan Persentil",
+      "kind": "simulasi",
+      "duration": "11 menit",
+      "ringkas": "Median membagi data menjadi dua. Tiga batas membaginya menjadi empat, dan sembilan puluh sembilan batas menjadi seratus.",
+      "pola": "matematika",
+      "sampul": "gambar/antrean.webp",
+      "skrip": "data",
+      "soal": [
+        [
+          10
+        ]
+      ],
       "blocks": [
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Grafik Tumbuh Kembang Anak",
-          "html": "<p>Di posyandu, berat badan balita dibandingkan dengan kurva persentil. Anak di persentil ke-50 beratnya di tengah anak seusianya; anak di bawah persentil ke-3 perlu diperhatikan. Persentil dan kuartil memberi tahu letak satu nilai di antara seluruh data.</p>"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Antrean yang dibagi empat"
+        },
+        {
+          "type": "image",
+          "src": "gambar/antrean.webp",
+          "alt": "Delapan orang berbaris di depan loket",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
         },
         {
           "type": "text",
-          "html": "<p><b>Kuartil</b> membagi data terurut menjadi empat bagian sama banyak: Q1 (25% data di bawahnya), Q2 = median, dan Q3 (75%).</p>"
+          "html": "<p>Delapan orang ini berbaris menurut lama antrenya, dari yang tercepat sampai yang terlama. Mereka akan dibagi menjadi empat kelompok yang sama banyak.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Di mana ketiga batasnya? Bagaimana kalau orangnya sembilan?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Tambah satu orang"
+        },
+        {
+          "type": "alat",
+          "nama": "antre",
+          "title": "Letak ketiga batas",
+          "caption": "<p>Ketiga batasnya disebut kuartil: \\(Q_1\\), \\(Q_2\\), dan \\(Q_3\\). Waktunya angka contoh.</p>",
+          "misi": [
+            {
+              "k": "antara",
+              "t": "Cari banyak orang yang membuat ketiga batasnya jatuh di antara dua orang"
+            },
+            {
+              "k": "tepat",
+              "t": "Cari banyak orang yang membuat ketiga batasnya tepat mengenai satu orang"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Bulat atau tidak bulat"
         },
         {
           "type": "text",
-          "html": "<p>Pada data tunggal, Q1 adalah median paruh bawah dan Q3 median paruh atas (jika n ganjil, median tidak ikut ke paruh mana pun). <b>Persentil</b> \\(P_i\\) membagi data menjadi 100 bagian: \\(P_{25} = Q_1\\), \\(P_{50} = Q_2\\), \\(P_{75} = Q_3\\). Pada data kelompok, kuartil dan persentil dihitung seperti median, hanya letaknya yang berbeda.</p>"
+          "html": "<p>Kalau \\(\\frac{n}{4}\\) bulat, seperempat datanya pas, jadi batasnya jatuh di antara dua data. Kalau tidak bulat, batasnya jatuh pada satu data, dan data itulah kuartilnya.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Data tunggal dan data kelompok"
         },
         {
           "type": "callout",
           "variant": "rumus",
-          "title": "Kuartil dan Persentil Data Kelompok",
-          "html": "\\[Q_i = T_b + \\frac{\\frac{i}{4}n - F}{f} \\cdot p, \\qquad P_i = T_b + \\frac{\\frac{i}{100}n - F}{f} \\cdot p\\]"
+          "title": "Kuartil data tunggal",
+          "html": "<p>Urutkan datanya, lalu hitung \\(\\frac{i}{4} \\times n\\) untuk \\(Q_i\\).</p>\n<ul><li>Hasilnya bulat: ambil tengah antara data itu dan data berikutnya.</li><li>Hasilnya tidak bulat: bulatkan ke atas, lalu ambil data itu.</li></ul>"
+        },
+        {
+          "type": "text",
+          "html": "<p><b>Jangkauan antarkuartil</b> adalah \\(JAK = Q_3 - Q_1\\), yaitu lebar separuh data yang di tengah.</p>"
+        },
+        {
+          "type": "callout",
+          "variant": "rumus",
+          "title": "Persentil data kelompok",
+          "html": "\\[P_i = T_b + \\frac{\\frac{i}{100}n - F}{f} \\times p\\]\n<p>\\(P_{25} = Q_1\\), \\(P_{50}\\) adalah median, dan \\(P_{75} = Q_3\\).</p>"
+        },
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "Kalau hasilnya berbeda",
+          "html": "<p>Ada beberapa aturan untuk mencari kuartil, jadi kalkulator atau aplikasi lain bisa memberi angka yang sedikit berbeda. Pelajaran ini memakai aturan di buku Kelas 10.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Cari letaknya, lalu nilainya",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Sembilan data",
+              "question": "<p>Datanya 3, 4, 6, 7, 8, 10, 11, 13, 16.</p>",
+              "steps": [
+                "<p>\\(\\frac{9}{4} = 2{,}25\\), dibulatkan ke atas menjadi 3. Data ke-3 adalah 6, jadi \\(Q_1 = 6\\).</p>",
+                "<p>\\(\\frac{3 \\times 9}{4} = 6{,}75\\), dibulatkan menjadi 7. Data ke-7 adalah 11, jadi \\(Q_3 = 11\\).</p>",
+                "<p>\\(JAK = 11 - 6 = 5\\)</p>"
+              ]
+            },
+            {
+              "judul": "Delapan data",
+              "question": "<p>Datanya 12, 15, 15, 18, 20, 22, 25, 30.</p>",
+              "steps": [
+                "<p>\\(\\frac{8}{4} =\\) [[2]], hasilnya bulat.</p>",
+                "<p>\\(Q_1\\) di tengah data ke-2 dan ke-3, yaitu [[15]].</p>",
+                "<p>\\(Q_3\\) di tengah data ke-6 dan ke-7, yaitu [[23,5]].</p>"
+              ]
+            },
+            {
+              "judul": "Persentil data kelompok",
+              "question": "<p>Waktu tempuh 50 siswa: 1–10 ada 6, 11–20 ada 14, 21–30 ada 17, 31–40 ada 9, 41–50 ada 4. Berapa \\(P_{40}\\)?</p>",
+              "jawab": "20,5",
+              "satuan": "menit",
+              "keliru": [
+                {
+                  "jawab": "20",
+                  "html": "20 adalah letaknya, yaitu data ke-20. Yang dicari nilainya."
+                },
+                {
+                  "jawab": "40",
+                  "html": "40 adalah nomor persentilnya."
+                }
+              ],
+              "bahas": "Letaknya \\(\\frac{40}{100} \\times 50 = 20\\), di kelas 11–20. Nilainya \\(10{,}5 + \\frac{20 - 6}{14} \\times 10 = 20{,}5\\)."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Letak bukan nilai"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Letak dikira nilai",
+              "salah": "Ada 12 data, jadi \\(Q_1 = 3\\)",
+              "benar": "\\(Q_1\\) di tengah data ke-3 dan ke-4"
+            },
+            {
+              "judul": "Lupa mengurutkan",
+              "salah": "Data ke-3 diambil dari daftar yang masih acak",
+              "benar": "Urutkan dari yang terkecil, baru cari data ke-3"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "title": "Cek Pemahaman",
-          "question": "Diketahui data terurut: 4, 5, 6, 7, 8, 9, 10. Nilai jangkauan interkuartil (IQR = Q3 - Q1) dari data tersebut adalah ....",
+          "question": "<p>Datanya 2, 3, 3, 5, 8, 9, 12. Nilai \\(Q_3\\) adalah&nbsp;…</p>",
           "options": {
-            "A": "3",
-            "B": "5",
-            "C": "2",
-            "D": "4"
+            "A": "5,25",
+            "B": "8",
+            "C": "9",
+            "D": "12"
           },
-          "answer": "D",
-          "hint": "Tentukan Q2 (median) = 7, lalu Q1 = median paruh bawah dan Q3 = median paruh atas.",
-          "explanation": "Data: 4, 5, 6, 7, 8, 9, 10. Q2 = 7. Paruh bawah {4, 5, 6} memiliki Q1 = 5. Paruh atas {8, 9, 10} memiliki Q3 = 9. Maka IQR = Q3 - Q1 = 9 - 5 = 4."
-        },
-        {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Tentukan Q1 dan Q3 waktu tempuh 50 siswa (1–10: 6; 11–20: 14; 21–30: 17; 31–40: 9; 41–50: 4).</p>",
-          "steps": [
-            "Q1 di data ke-12,5. Frekuensi kumulatif 6, 20, 37, 46, 50, jadi Q1 di kelas 11–20: \\(Q_1 = 10{,}5 + \\tfrac{12{,}5 - 6}{14} \\times 10 \\approx 15{,}1\\).",
-            "Q3 di data ke-37,5, kelas 31–40: \\(Q_3 = 30{,}5 + \\tfrac{37{,}5 - 37}{9} \\times 10 \\approx 31{,}1\\).",
-            "Jadi separuh siswa di tengah menempuh sekitar 15 sampai 31 menit."
-          ],
-          "answer": "Q1 ≈ 15,1 menit; Q3 ≈ 31,1 menit"
+          "answer": "C",
+          "hint": "\\(\\frac{3 \\times 7}{4} = 5{,}25\\).",
+          "explanation": "5,25 dibulatkan ke atas menjadi 6. Data ke-6 adalah 9."
         },
         {
           "type": "check",
-          "question": "Persentil ke-90 waktu tempuh 50 siswa tersebut adalah sekitar ....",
+          "question": "<p>Datanya 6, 9, 10, 14, 15, 17, 20, 24, 25, 28, 30, 31. Jangkauan antarkuartilnya adalah&nbsp;…</p>",
           "options": {
-            "A": "39,4",
-            "B": "40,5",
-            "C": "45,0",
-            "D": "36,1"
+            "A": "14,5",
+            "B": "25",
+            "C": "15",
+            "D": "6"
           },
           "answer": "A",
-          "explanation": "Letak P90 di data ke-45, kelas 31–40 (F = 37, f = 9). P90 = 30,5 + (45 − 37)/9 × 10 ≈ 39,4. Artinya 90% siswa menempuh kurang dari sekitar 39 menit."
+          "hint": "\\(Q_1\\) di tengah data ke-3 dan ke-4, \\(Q_3\\) di tengah data ke-9 dan ke-10.",
+          "explanation": "\\(Q_1 = 12\\) dan \\(Q_3 = 26{,}5\\), jadi \\(JAK = 14{,}5\\). Angka 25 adalah jangkauan seluruh data."
+        },
+        {
+          "type": "check",
+          "question": "<p>Nilai Rani berada di persentil ke-80. Artinya&nbsp;…</p>",
+          "options": {
+            "A": "nilai Rani 80",
+            "B": "Rani menjawab benar 80% soal",
+            "C": "sekitar 20% peserta nilainya di bawah Rani",
+            "D": "sekitar 80% peserta nilainya di bawah Rani"
+          },
+          "answer": "D",
+          "hint": "Persentil membandingkan dengan peserta lain.",
+          "explanation": "Persentil menunjukkan bagian data yang berada di bawah nilai itu, bukan nilainya sendiri."
         }
       ]
     },
     {
       "id": "diagram-kotak-garis-dan-pencilan",
-      "title": "Diagram Kotak Garis (Box Plot) dan Identifikasi Pencilan (Outlier)",
+      "title": "Box Plot dan Pencilan",
       "kind": "simulasi",
-      "duration": "6 menit",
+      "duration": "11 menit",
+      "ringkas": "Lima angka sudah cukup untuk menggambar sebaran ratusan data, sekaligus menemukan yang tidak wajar.",
+      "pola": "matematika",
+      "sampul": "gambar/bunga-matahari.webp",
+      "skrip": "data",
+      "soal": [
+        [
+          11,
+          12,
+          18
+        ]
+      ],
       "blocks": [
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Mendeteksi Transaksi Mencurigakan",
-          "html": "<p>Sistem bank memantau pola belanja setiap nasabah. Transaksi yang jauh di luar kebiasaan, misalnya Rp20 juta bagi nasabah yang biasanya berbelanja ratusan ribu, ditandai untuk diperiksa. Aturan sederhana untuk menandai data yang \"terlalu jauh\" adalah aturan pagar 1,5 IQR pada diagram kotak garis.</p>"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Satu yang menjulang"
+        },
+        {
+          "type": "image",
+          "src": "gambar/bunga-matahari.webp",
+          "alt": "Sebaris bunga matahari yang hampir sama tinggi, dengan satu bunga jauh lebih tinggi",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
         },
         {
           "type": "text",
-          "html": "<p><b>Diagram kotak garis</b> (box plot) meringkas data dengan lima angka: minimum, Q1, median, Q3, dan maksimum. Kotaknya membentang dari Q1 sampai Q3, dengan garis di median. Panjang kotak adalah <b>jangkauan antarkuartil</b> IQR = Q3 − Q1, yang memuat separuh data di tengah. Garis (\"kumis\") di kiri dan kanan menjangkau data terkecil dan terbesar yang bukan pencilan; pencilan digambar sebagai titik tersendiri.</p>"
+          "html": "<p>Hampir semua bunga ini setinggi pagar. Satu bunga jauh lebih tinggi daripada yang lain.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Seberapa jauh sebuah data harus berbeda sampai pantas disebut tidak wajar?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Geser data yang terbesar"
+        },
+        {
+          "type": "alat",
+          "nama": "kotak",
+          "title": "Lama antre 12 pelanggan",
+          "caption": "<p>Sebelas pelanggan tetap. Geser pelanggan yang paling lama. Angkanya contoh.</p>",
+          "misi": [
+            {
+              "k": "belum",
+              "t": "Cari waktu terlama yang belum menjadi pencilan"
+            },
+            {
+              "k": "sudah",
+              "t": "Cari waktu tersingkat yang sudah menjadi pencilan"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Diukur dengan lebar kotaknya"
+        },
+        {
+          "type": "text",
+          "html": "<p>Kotaknya memuat separuh data yang di tengah. Lebar kotak itu dipakai sebagai penggaris: data yang jaraknya lebih dari 1,5 kali lebar kotak dari tepinya dianggap terlalu jauh.</p>"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg class=\"gambar\" viewBox=\"0 0 360 134\" role=\"img\" aria-label=\"Box plot dengan lima angka: minimum, kuartil pertama, median, kuartil ketiga, dan maksimum. Setiap bagian memuat 25 persen data\" font-family=\"var(--font)\">\n<path d=\"M41.2 74H118M258.8 74H329.2M41.2 64v20M329.2 64v20\" stroke=\"var(--ink)\" stroke-width=\"2.2\"/><rect x=\"118\" y=\"50\" width=\"140.8\" height=\"48\" rx=\"4\" fill=\"var(--w-d)\" fill-opacity=\".2\" stroke=\"var(--w-d)\" stroke-width=\"2.4\"/><path d=\"M169.2 50v48\" stroke=\"var(--w-s)\" stroke-width=\"3.4\"/><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" x=\"41.2\" y=\"56\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">min</text><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" x=\"118\" y=\"36\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--w-d)\">Q₁</text><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" x=\"169.2\" y=\"36\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--w-s)\">median</text><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" x=\"258.8\" y=\"36\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--w-d)\">Q₃</text><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" x=\"329.2\" y=\"56\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">maks</text><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" x=\"79.6\" y=\"122\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--w-j)\">25%</text><path d=\"M44.2 106H115\" stroke=\"var(--w-j)\" stroke-width=\"2\"/><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" x=\"143.6\" y=\"122\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--w-j)\">25%</text><path d=\"M121 106H166.2\" stroke=\"var(--w-j)\" stroke-width=\"2\"/><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" x=\"214\" y=\"122\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--w-j)\">25%</text><path d=\"M172.2 106H255.8\" stroke=\"var(--w-j)\" stroke-width=\"2\"/><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" x=\"294\" y=\"122\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--w-j)\">25%</text><path d=\"M261.8 106H326.2\" stroke=\"var(--w-j)\" stroke-width=\"2\"/>\n</svg>",
+          "caption": "Setiap bagian memuat sekitar 25% data, walaupun panjangnya berbeda."
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Dua batas"
         },
         {
           "type": "callout",
           "variant": "rumus",
-          "title": "Pagar Pencilan",
-          "html": "\\[\\text{pagar bawah} = Q_1 - 1{,}5 \\cdot IQR, \\qquad \\text{pagar atas} = Q_3 + 1{,}5 \\cdot IQR\\]<p>Data di luar kedua pagar disebut pencilan.</p>"
+          "title": "Batas pencilan",
+          "html": "\\[\\text{batas bawah} = Q_1 - 1{,}5 \\times JAK\\]\n\\[\\text{batas atas} = Q_3 + 1{,}5 \\times JAK\\]\n<p>Data di luar kedua batas itu disebut <b>pencilan</b>.</p>"
         },
         {
-          "type": "sim",
-          "src": "sim/boxplot.html",
-          "title": "Box plot dan pencilan",
-          "height": 520,
-          "caption": "Pilih contoh data, lalu ubah satu nilai pada kotak isian. Kapan sebuah data mulai dianggap pencilan?"
+          "type": "text",
+          "html": "<p>Pencilan digambar sebagai titik terpisah, dan garisnya berhenti di data terjauh yang masih wajar. Pencilan belum tentu salah catat. Cari dulu penyebabnya sebelum membuangnya.</p>"
         },
         {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Lama antre (menit) 12 pelanggan: 5, 7, 8, 8, 9, 10, 10, 11, 12, 13, 14, 27. Apakah ada pencilan?</p>",
-          "steps": [
-            "Paruh bawah 5, 7, 8, 8, 9, 10: \\(Q_1 = \\tfrac{8 + 8}{2} = 8\\). Median \\(Q_2 = \\tfrac{10 + 10}{2} = 10\\). Paruh atas 10, 11, 12, 13, 14, 27: \\(Q_3 = \\tfrac{12 + 13}{2} = 12{,}5\\).",
-            "IQR = 12,5 − 8 = 4,5, sehingga 1,5 IQR = 6,75.",
-            "Pagar bawah 8 − 6,75 = 1,25; pagar atas 12,5 + 6,75 = 19,25.",
-            "27 &gt; 19,25, jadi 27 pencilan. Kumis kanan berhenti di 14, data terbesar yang bukan pencilan."
-          ],
-          "answer": "Ada, yaitu 27 menit"
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Memeriksa satu data",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Pelanggan yang antre 27 menit",
+              "question": "<p>Datanya 5, 7, 8, 8, 9, 10, 10, 11, 12, 13, 14, 27.</p>",
+              "steps": [
+                "<p>\\(Q_1 = 8\\) dan \\(Q_3 = 12{,}5\\), jadi \\(JAK = 4{,}5\\).</p>",
+                "<p>Batas atasnya \\(12{,}5 + 1{,}5 \\times 4{,}5 = 19{,}25\\).</p>",
+                "<p>27 lebih dari 19,25, jadi pencilan.</p>"
+              ]
+            },
+            {
+              "judul": "Data yang terlalu kecil",
+              "question": "<p>Diketahui \\(Q_1 = 40\\) dan \\(Q_3 = 52\\). Apakah 20 pencilan?</p>",
+              "steps": [
+                "<p>\\(JAK =\\) [[12]]</p>",
+                "<p>Batas bawahnya \\(40 - 1{,}5 \\times 12 =\\) [[22]].</p>",
+                "<p>20 lebih kecil dari batas itu, jadi pencilan: [[ya]].</p>"
+              ]
+            },
+            {
+              "judul": "Coba sendiri",
+              "question": "<p>Diketahui \\(Q_1 = 14\\) dan \\(Q_3 = 20\\). Berapa batas atas pencilannya?</p>",
+              "jawab": "29",
+              "keliru": [
+                {
+                  "jawab": "26",
+                  "html": "JAK-nya belum dikalikan 1,5."
+                },
+                {
+                  "jawab": "9",
+                  "html": "9 adalah \\(1{,}5 \\times JAK\\). Tambahkan ke \\(Q_3\\)."
+                }
+              ],
+              "bahas": "\\(JAK = 6\\), jadi batas atasnya \\(20 + 1{,}5 \\times 6 = 29\\)."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Salah membaca kotaknya"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Bagian yang panjang dikira isinya lebih banyak",
+              "salah": "Kotak kanannya lebih lebar, jadi datanya lebih banyak",
+              "benar": "Isinya sama, sekitar 25%, hanya lebih menyebar"
+            },
+            {
+              "judul": "Garis di dalam kotak dikira rata-rata",
+              "salah": "Garis di dalam kotak menunjukkan rata-rata",
+              "benar": "Garis itu menunjukkan median",
+              "html": "<p>Rata-rata tidak terlihat di box plot biasa.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Data: 3, 5, 6, 8, 9, 11, 12, 15. Jangkauan antarkuartilnya adalah ....",
+          "question": "<p>Sebuah box plot menunjukkan minimum 12, \\(Q_1\\) 20, median 26, \\(Q_3\\) 35, dan maksimum 48. Bagian data yang berada di antara 20 dan 48 adalah sekitar&nbsp;…</p>",
           "options": {
-            "A": "12",
-            "B": "6",
-            "C": "5",
-            "D": "9"
+            "A": "25%",
+            "B": "50%",
+            "C": "75%",
+            "D": "90%"
+          },
+          "answer": "C",
+          "hint": "Dari \\(Q_1\\) sampai maksimum ada tiga bagian.",
+          "explanation": "Setiap bagian memuat sekitar 25%, jadi tiga bagian memuat 75%."
+        },
+        {
+          "type": "check",
+          "question": "<p>Diketahui \\(Q_1 = 31\\) dan \\(Q_3 = 39\\). Data yang merupakan pencilan adalah&nbsp;…</p>",
+          "options": {
+            "A": "20",
+            "B": "45",
+            "C": "50",
+            "D": "52"
+          },
+          "answer": "D",
+          "hint": "Hitung kedua batasnya dulu.",
+          "explanation": "\\(JAK = 8\\), jadi batasnya \\(31 - 12 = 19\\) dan \\(39 + 12 = 51\\). Hanya 52 yang berada di luar."
+        },
+        {
+          "type": "check",
+          "question": "<p>Median nilai dua kelas sama-sama 75. Kotak kelas A dari 70 sampai 80, kotak kelas B dari 60 sampai 90. Kesimpulan yang tepat adalah&nbsp;…</p>",
+          "options": {
+            "A": "nilai tertinggi ada di kelas A",
+            "B": "nilai di kelas A lebih seragam",
+            "C": "kelas B siswanya lebih banyak",
+            "D": "rata-rata kelas B lebih tinggi"
           },
           "answer": "B",
-          "explanation": "Paruh bawah 3, 5, 6, 8 memberi Q1 = 5,5; paruh atas 9, 11, 12, 15 memberi Q3 = 11,5. IQR = 6. Nilai 12 adalah jangkauannya."
+          "hint": "Lebar kotak menunjukkan seberapa menyebar datanya.",
+          "explanation": "Separuh nilai kelas A hanya berselisih 10, sedangkan kelas B 30. Nilai tertinggi, banyak siswa, dan rata-ratanya tidak bisa diketahui dari kotaknya."
         }
       ]
     },
     {
       "id": "ukuran-penyebaran-varians-sd",
-      "title": "Ukuran Penyebaran: Jangkauan, Simpangan Rata-Rata, Varians, dan Standar Deviasi",
-      "kind": "latihan",
-      "duration": "7 menit",
+      "title": "Varian dan Simpangan Baku",
+      "kind": "simulasi",
+      "duration": "11 menit",
+      "ringkas": "Dua kelompok bisa punya rata-rata yang sama tetapi sangat berbeda. Yang membedakan adalah seberapa jauh datanya menyebar.",
+      "pola": "matematika",
+      "sampul": "gambar/dua-sasaran.webp",
+      "skrip": "data",
+      "soal": [
+        [
+          6,
+          13
+        ]
+      ],
       "blocks": [
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Pemanah yang Paling Konsisten",
-          "html": "<p>Dua pemanah mempunyai skor rata-rata sama. Pelatih tetap memilih yang anak panahnya mengumpul rapat, karena hasilnya lebih bisa diandalkan. Pabrik juga begitu: isi botol yang rata-ratanya pas tetapi sangat bervariasi berarti banyak botol yang kurang isi. Ukuran penyebaran mengukur seberapa rapat data mengumpul.</p>"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Siapa yang lebih ajek?"
+        },
+        {
+          "type": "image",
+          "src": "gambar/dua-sasaran.webp",
+          "alt": "Dua sasaran panah: anak panah di kiri berkumpul rapat, di kanan menyebar sampai ke tepi",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
         },
         {
           "type": "text",
-          "html": "<p>Dua kelompok umur berikut sama-sama mempunyai rata-rata 16 tahun:</p><ul><li>Kelompok 1: 13, 14, 15, 15, 16, 16, 17, 17, 17, 17, 17, 18</li><li>Kelompok 2: 1, 3, 4, 5, 7, 8, 12, 27, 28, 29, 32, 36</li></ul><p>Jelas sebarannya berbeda. Ukuran yang menangkap seberapa jauh data dari rata-ratanya adalah <b>varian</b> dan <b>simpangan baku</b>.</p>"
+          "html": "<p>Lima tembakan pemanah kiri bernilai 7, 8, 8, 8, 9. Pemanah kanan mendapat 4, 7, 9, 10, 10. Rata-rata keduanya sama, yaitu 8.</p>"
+        },
+        {
+          "type": "tebak",
+          "id": "ajek",
+          "question": "<p>Siapa yang lebih bisa diandalkan untuk mendapat 8 lagi?</p>",
+          "options": [
+            "Pemanah kiri",
+            "Pemanah kanan",
+            "Sama saja, karena rata-ratanya sama"
+          ],
+          "benar": 0,
+          "terbukti": "Semua nilainya dekat dengan 8.",
+          "meleset": "Pemanah kiri. Semua nilainya dekat dengan 8, sedangkan nilai pemanah kanan jauh naik turun."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Persegi dari setiap selisih"
+        },
+        {
+          "type": "alat",
+          "nama": "simpangan",
+          "title": "Empat data dan rata-ratanya",
+          "caption": "<p>Sisi setiap persegi adalah jarak data itu dari rata-ratanya. Varian adalah rata-rata luas perseginya.</p>",
+          "misi": [
+            {
+              "k": "dua",
+              "t": "Buat simpangan baku tepat 2"
+            },
+            {
+              "k": "nol",
+              "t": "Buat simpangan baku nol"
+            },
+            {
+              "k": "lebar",
+              "t": "Buat rata-rata 6 dengan simpangan baku lebih dari 4"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Kenapa dikuadratkan?"
+        },
+        {
+          "type": "text",
+          "html": "<p>Selisih data dari rata-ratanya ada yang positif dan ada yang negatif, dan jumlahnya selalu nol. Kalau dikuadratkan, semuanya menjadi positif. Setelah dirata-ratakan, hasilnya diakarkan supaya satuannya kembali seperti semula.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Tiga ukuran sebaran"
         },
         {
           "type": "callout",
           "variant": "rumus",
-          "title": "Ukuran Penyebaran Data Tunggal",
-          "html": "\\[R = x_{\\max} - x_{\\min}, \\qquad SR = \\frac{\\sum |x_i - \\bar x|}{n}, \\qquad \\sigma^2 = \\frac{\\sum (x_i - \\bar x)^2}{n}, \\qquad \\sigma = \\sqrt{\\sigma^2}\\]<p>R jangkauan, SR simpangan rata-rata, \\(\\sigma^2\\) varians (ragam), \\(\\sigma\\) simpangan baku.</p>"
-        },
-        {
-          "type": "example",
-          "title": "Contoh soal 1",
-          "question": "<p>Hitung varian dan simpangan baku kedua kelompok umur yang rata-ratanya 16 tahun itu.</p>",
-          "steps": [
-            "Kelompok 1: kuadrat simpangan 9, 4, 1, 1, 0, 0, 1, 1, 1, 1, 1, 4, jumlahnya 24. σ² = 24/12 = 2, σ ≈ 1,41.",
-            "Kelompok 2: kuadrat simpangan 225, 169, 144, 121, 81, 64, 16, 121, 144, 169, 256, 400, jumlahnya 1.910. σ² ≈ 159,17, σ ≈ 12,62."
-          ],
-          "answer": "kelompok 2 jauh lebih menyebar"
-        },
-        {
-          "type": "example",
-          "title": "Contoh soal 2",
-          "question": "<p>Tentukan jangkauan, simpangan rata-rata, varians, dan simpangan baku data 2, 3, 5, 6, 9.</p>",
-          "steps": [
-            "Jangkauan 9 − 2 = 7. Rata-rata \\(\\tfrac{25}{5} = 5\\).",
-            "Simpangan: −3, −2, 0, 1, 4. Simpangan rata-rata \\(\\tfrac{3 + 2 + 0 + 1 + 4}{5} = 2\\).",
-            "Kuadrat simpangan 9, 4, 0, 1, 16, jumlahnya 30. Varians \\(\\tfrac{30}{5} = 6\\).",
-            "Simpangan baku \\(\\sqrt6 \\approx 2{,}45\\)."
-          ],
-          "answer": "R = 7; SR = 2; σ² = 6; σ ≈ 2,45"
+          "title": "Varian dan simpangan baku",
+          "html": "\\[\\sigma^2 = \\frac{\\sum (x - \\bar{x})^2}{n}\\]\n\\[\\sigma = \\sqrt{\\sigma^2}\\]"
         },
         {
           "type": "text",
-          "html": "<p>Untuk data kelompok, x diganti titik tengah dan setiap suku dikalikan frekuensinya. Rumus yang lebih praktis: \\(\\sigma^2 = \\dfrac{\\sum f x^2}{n} - \\bar x^2\\).</p>"
+          "html": "<table><thead><tr><th>Ukuran</th><th>Yang dilihat</th></tr></thead><tbody><tr><td>Jangkauan</td><td>Data terbesar dikurangi terkecil</td></tr><tr><td>Jangkauan antarkuartil</td><td>Lebar separuh data yang di tengah</td></tr><tr><td>Simpangan baku</td><td>Jarak khas semua data dari rata-rata</td></tr></tbody></table>"
         },
         {
-          "type": "example",
-          "title": "Contoh soal 3",
-          "question": "<p>Durasi baterai 80 ponsel (jam): 6–10: 2; 11–15: 10; 16–20: 18; 21–25: 45; 26–30: 5. Tentukan variannya.</p>",
-          "steps": [
-            "Titik tengah 8, 13, 18, 23, 28. Σf x = 1.645 dan Σf x² = 35.375.",
-            "σ² = 35.375/80 − (1.645/80)² = 442,19 − 422,82 ≈ 19,37.",
-            "σ ≈ 4,40 jam."
-          ],
-          "answer": "varian ≈ 19,37; simpangan baku ≈ 4,40 jam"
+          "type": "callout",
+          "variant": "info",
+          "title": "Dua tombol di kalkulator",
+          "html": "<p>Kalkulator ilmiah sering punya dua hasil. \\(\\sigma\\) membagi dengan \\(n\\), seperti di buku ini. \\(s\\) membagi dengan \\(n - 1\\), dan dipakai kalau datanya hanya sampel.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Dua pemanah",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Pemanah kiri",
+              "question": "<p>Nilainya 7, 8, 8, 8, 9 dengan rata-rata 8.</p>",
+              "steps": [
+                "<p>Selisihnya \\(-1\\), 0, 0, 0, dan 1.</p>",
+                "<p>Jumlah kuadratnya \\(1 + 0 + 0 + 0 + 1 = 2\\).</p>",
+                "<p>\\(\\sigma^2 = \\frac{2}{5} = 0{,}4\\) dan \\(\\sigma \\approx 0{,}63\\)</p>"
+              ]
+            },
+            {
+              "judul": "Pemanah kanan",
+              "question": "<p>Nilainya 4, 7, 9, 10, 10 dengan rata-rata 8.</p>",
+              "steps": [
+                "<p>Jumlah kuadrat selisihnya \\(16 + 1 + 1 + 4 + 4 =\\) [[26]].</p>",
+                "<p>Variannya [[5,2]].</p>",
+                "<p>Simpangan bakunya kira-kira [[2,3|2,28]], jauh lebih besar daripada pemanah kiri.</p>"
+              ]
+            },
+            {
+              "judul": "Coba sendiri",
+              "question": "<p>Berapa varian dari 3, 5, 5, 7?</p>",
+              "jawab": "2",
+              "keliru": [
+                {
+                  "jawab": "8",
+                  "html": "8 baru jumlah kuadrat selisihnya. Bagi dengan banyak data."
+                },
+                {
+                  "jawab": "1,41",
+                  "html": "Itu simpangan bakunya. Yang ditanyakan variannya."
+                }
+              ],
+              "bahas": "Rata-ratanya 5. Variannya \\(\\frac{4 + 0 + 0 + 4}{4} = 2\\)."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Sebaran bukan tinggi rendahnya nilai"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Berhenti di varian",
+              "salah": "\\(\\sigma^2 = 5{,}2\\), jadi simpangan bakunya 5,2",
+              "benar": "\\(\\sigma = \\sqrt{5{,}2} \\approx 2{,}28\\)"
+            },
+            {
+              "judul": "Simpangan baku besar dikira nilainya bagus",
+              "salah": "Simpangan bakunya lebih besar, jadi nilainya lebih tinggi",
+              "benar": "Nilainya lebih menyebar, bisa sangat tinggi atau sangat rendah"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Varians data 1, 4, 4, 5, 6 adalah ....",
+          "question": "<p>Jangkauan data 18, 25, 9, 31, 14 adalah&nbsp;…</p>",
           "options": {
-            "A": "14",
-            "B": "3,5",
-            "C": "2,8",
-            "D": "1,67"
+            "A": "4",
+            "B": "22",
+            "C": "19,4",
+            "D": "31"
           },
-          "answer": "C",
-          "explanation": "Rata-rata 4. Kuadrat simpangan 9, 0, 0, 1, 4, jumlahnya 14. Varians 14/5 = 2,8."
+          "answer": "B",
+          "hint": "Cari data terbesar dan terkecilnya dulu.",
+          "explanation": "\\(31 - 9 = 22\\). Angka 4 muncul kalau yang dikurangkan data pertama dan terakhir."
+        },
+        {
+          "type": "check",
+          "question": "<p>Simpangan baku data 6, 6, 10, 10 adalah&nbsp;…</p>",
+          "options": {
+            "A": "4",
+            "B": "8",
+            "C": "16",
+            "D": "2"
+          },
+          "answer": "D",
+          "hint": "Rata-ratanya 8, jadi setiap data berjarak 2.",
+          "explanation": "Variannya \\(\\frac{4 + 4 + 4 + 4}{4} = 4\\), dan akarnya 2. Angka 4 adalah variannya."
+        },
+        {
+          "type": "check",
+          "question": "<p>Setiap data ditambah 5. Yang terjadi adalah&nbsp;…</p>",
+          "options": {
+            "A": "rata-ratanya naik 5, simpangan bakunya tetap",
+            "B": "rata-rata dan simpangan bakunya naik 5",
+            "C": "rata-ratanya tetap, simpangan bakunya naik 5",
+            "D": "rata-rata dan simpangan bakunya tetap"
+          },
+          "answer": "A",
+          "hint": "Bayangkan semua titik digeser bersama-sama.",
+          "explanation": "Semua data bergeser sama jauh, jadi jaraknya dari rata-rata yang baru tidak berubah."
         }
       ]
     },
     {
       "id": "diagram-pencar-scatter-plot",
-      "title": "Diagram Pencar (Scatter Plot) dan Analisis Tren Dua Variabel",
-      "kind": "artikel",
-      "duration": "5 menit",
+      "title": "Diagram Pencar",
+      "kind": "simulasi",
+      "duration": "13 menit",
+      "ringkas": "Kalau dua hal naik bersama, titik-titiknya membentuk arah. Garis di antaranya bisa dipakai untuk memperkirakan.",
+      "pola": "matematika",
+      "sampul": "gambar/warung-es-teh.webp",
+      "skrip": "data",
+      "soal": [
+        [
+          19,
+          20
+        ]
+      ],
       "blocks": [
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Suhu dan Penjualan Es Teh",
-          "html": "<p>Pengelola kantin mencatat suhu siang dan banyak gelas es teh terjual setiap hari. Jika keduanya bergerak bersama, ia bisa memperkirakan berapa es batu yang perlu disiapkan dari prakiraan cuaca. Hubungan dua variabel seperti ini dilihat dengan diagram pencar.</p>"
-        },
-        {
-          "type": "text",
-          "html": "<p>Data selama 8 hari:</p><table><tr><th>Suhu (°C)</th><td>26</td><td>27</td><td>28</td><td>29</td><td>30</td><td>31</td><td>32</td><td>33</td></tr><tr><th>Terjual (gelas)</th><td>40</td><td>46</td><td>45</td><td>52</td><td>58</td><td>57</td><td>64</td><td>70</td></tr></table><p>Setiap pasangan data menjadi satu titik (suhu, terjual) pada <b>diagram pencar</b>.</p>"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Berapa gelas untuk besok?"
         },
         {
           "type": "image",
-          "src": "gambar/pencar-es-teh.svg",
-          "width": 460,
-          "alt": "Diagram pencar suhu siang 26 sampai 33 derajat Celsius dan gelas es teh terjual 40 sampai 70; titik-titik naik dari kiri bawah ke kanan atas",
-          "caption": "Suhu siang dan penjualan es teh di kantin selama 8 hari."
+          "src": "gambar/warung-es-teh.webp",
+          "alt": "Warung es teh pada siang hari, dengan enam gelas di meja dan termometer di tiangnya",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
         },
         {
           "type": "text",
-          "html": "<p>Pola titik menunjukkan jenis <b>korelasi</b>:</p><ul><li><b>positif</b>: titik naik dari kiri bawah ke kanan atas, satu variabel bertambah saat yang lain bertambah;</li><li><b>negatif</b>: titik turun dari kiri atas ke kanan bawah;</li><li><b>tidak ada korelasi</b>: titik tersebar tanpa arah.</li></ul><p>Makin rapat titik di sekitar satu garis lurus, makin kuat korelasinya. Garis yang mengikuti arah titik-titik disebut <b>garis tren</b> dan dapat dipakai untuk perkiraan kasar.</p>"
+          "html": "<p>Seorang penjual mencatat suhu siang dan banyak es teh yang terjual selama sembilan hari. Semua angka contoh.</p>\n<table><thead><tr><th class=\"tengah\">Suhu (°C)</th><th class=\"tengah\">26</th><th class=\"tengah\">27</th><th class=\"tengah\">28</th><th class=\"tengah\">29</th><th class=\"tengah\">30</th><th class=\"tengah\">31</th><th class=\"tengah\">32</th><th class=\"tengah\">33</th><th class=\"tengah\">34</th></tr></thead><tbody><tr><td class=\"tengah\">Gelas</td><td class=\"tengah\">22</td><td class=\"tengah\">25</td><td class=\"tengah\">30</td><td class=\"tengah\">31</td><td class=\"tengah\">38</td><td class=\"tengah\">40</td><td class=\"tengah\">47</td><td class=\"tengah\">49</td><td class=\"tengah\">55</td></tr></tbody></table>"
         },
         {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Jelaskan korelasi data kantin dan perkirakan penjualan jika suhu 34 °C.</p>",
-          "steps": [
-            "Titik-titik naik dari kiri bawah ke kanan atas dan cukup rapat: korelasi positif yang kuat.",
-            "Dari 26 °C ke 33 °C (naik 7 derajat), penjualan naik dari sekitar 40 ke 70 gelas, kira-kira 4 gelas per derajat.",
-            "Pada 34 °C, sekitar 70 + 4 = 74 gelas. Perkiraan ini kasar dan hanya masuk akal dekat rentang data."
-          ],
-          "answer": "Korelasi positif kuat; sekitar 72–74 gelas pada 34 °C"
+          "type": "tanya",
+          "html": "<p>Kalau besok 35&nbsp;°C, berapa gelas yang sebaiknya disiapkan?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Tarik garis di tengahnya"
+        },
+        {
+          "type": "alat",
+          "nama": "pencar",
+          "title": "Es teh dan suhu",
+          "caption": "<p>Garis jingga menunjukkan jarak setiap titik ke garismu.</p>",
+          "misi": [
+            {
+              "k": "pas",
+              "t": "Atur garisnya sampai jumlah jaraknya paling banyak 12"
+            },
+            {
+              "k": "ramal",
+              "t": "Pakai garis itu untuk membaca perkiraan di 35&nbsp;°C"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Arah dan kerapatannya"
+        },
+        {
+          "type": "text",
+          "html": "<p>Setiap titik mewakili satu hari: suhu ke kanan, penjualan ke atas. Kalau titik-titiknya mengikuti satu arah, kedua hal itu <b>berkorelasi</b>. Makin rapat titiknya di sekitar garis, makin kuat korelasinya.</p>"
+        },
+        {
+          "type": "alat",
+          "nama": "korelasi",
+          "title": "Dari negatif sampai positif",
+          "misi": [
+            {
+              "k": "negatif",
+              "t": "Buat korelasi negatif yang kuat"
+            },
+            {
+              "k": "nol",
+              "t": "Buat titik-titiknya tidak punya arah"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Tiga jenis arah"
+        },
+        {
+          "type": "text",
+          "html": "<table><thead><tr><th>Korelasi</th><th>Artinya</th><th>Contoh</th></tr></thead><tbody><tr><td>Positif</td><td>\\(x\\) naik, \\(y\\) cenderung naik</td><td>Suhu dan es teh yang terjual</td></tr><tr><td>Negatif</td><td>\\(x\\) naik, \\(y\\) cenderung turun</td><td>Suhu dan jaket yang terjual</td></tr><tr><td>Tidak ada</td><td>\\(y\\) tidak mengikuti \\(x\\)</td><td>Nomor rumah dan tinggi badan</td></tr></tbody></table>"
         },
         {
           "type": "callout",
           "variant": "awas",
-          "title": "Korelasi bukan sebab-akibat",
-          "html": "<p>Data kantin menunjukkan korelasi positif yang kuat antara suhu dan penjualan es teh, dan di sini hubungan sebab-akibatnya masuk akal. Tetapi diagram pencar <i>saja</i> tidak pernah membuktikan sebab-akibat. Penjualan es teh dan penjualan payung bisa sama-sama naik di musim liburan, padahal yang satu tidak menyebabkan yang lain; keduanya dipengaruhi faktor ketiga.</p>"
+          "title": "Bersama belum tentu menyebabkan",
+          "html": "<p>Halaman 215 buku langsung menyimpulkan sebab-akibat dari korelasi. Diagram pencar belum cukup untuk itu. Dua hal bisa naik bersama karena dipengaruhi hal ketiga.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Membaca titik-titiknya",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Jenis korelasinya",
+              "question": "<p>Lihat tabel es teh di atas.</p>",
+              "steps": [
+                "<p>Suhu naik dari 26 sampai 34&nbsp;°C.</p>",
+                "<p>Penjualannya naik dari 22 sampai 55 gelas, dan setiap hari yang lebih panas penjualannya lebih banyak.</p>",
+                "<p>Jadi korelasinya positif dan kuat.</p>"
+              ]
+            },
+            {
+              "judul": "Sebagian titik saja",
+              "question": "<p>Berapa rata-rata penjualan pada hari yang suhunya paling sedikit 33&nbsp;°C?</p>",
+              "steps": [
+                "<p>Harinya bersuhu 33&nbsp;°C dan [[34]] °C.</p>",
+                "<p>Penjualannya 49 dan [[55]] gelas.</p>",
+                "<p>Rata-ratanya [[52]] gelas.</p>"
+              ]
+            },
+            {
+              "judul": "Memakai persamaan garisnya",
+              "question": "<p>Garis yang mewakili titik-titik itu \\(y = 4x - 83\\). Berapa perkiraan penjualan di 35&nbsp;°C?</p>",
+              "jawab": "57",
+              "satuan": "gelas",
+              "keliru": [
+                {
+                  "jawab": "140",
+                  "html": "140 baru \\(4 \\times 35\\). Kurangi dengan 83."
+                },
+                {
+                  "jawab": "55",
+                  "html": "55 adalah penjualan di 34&nbsp;°C."
+                }
+              ],
+              "bahas": "\\(4 \\times 35 - 83 = 57\\) gelas."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Terlalu cepat menyimpulkan"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Korelasi dianggap sebab",
+              "salah": "Penjualan es teh naik saat pemakaian kipas naik, jadi es teh membuat orang memakai kipas",
+              "benar": "Keduanya naik karena cuacanya panas"
+            },
+            {
+              "judul": "Memperkirakan terlalu jauh dari datanya",
+              "salah": "Menurut garisnya, di 10&nbsp;°C akan terjual \\(-43\\) gelas",
+              "benar": "Garis itu hanya berlaku di sekitar 26 sampai 34&nbsp;°C"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Hubungan antara suhu udara dan banyak jaket yang terjual kemungkinan besar berupa ....",
+          "question": "<p>Makin tinggi suatu tempat, makin rendah suhu udaranya. Diagram pencarnya menunjukkan&nbsp;…</p>",
           "options": {
             "A": "korelasi positif",
             "B": "tidak ada korelasi",
-            "C": "korelasi sempurna",
-            "D": "korelasi negatif"
+            "C": "korelasi negatif",
+            "D": "garis yang mendatar"
+          },
+          "answer": "C",
+          "hint": "Yang satu naik, yang lain turun.",
+          "explanation": "Ketinggian naik sementara suhunya turun, jadi arahnya berlawanan. Itu korelasi negatif."
+        },
+        {
+          "type": "check",
+          "question": "<p>Hubungan antara nomor sepatu dan nilai Matematika siswa di satu kelas SMA kemungkinan besar&nbsp;…</p>",
+          "options": {
+            "A": "tidak berkorelasi",
+            "B": "berkorelasi positif kuat",
+            "C": "berkorelasi negatif kuat",
+            "D": "membentuk satu garis lurus"
+          },
+          "answer": "A",
+          "hint": "Apakah nilai seseorang mengikuti ukuran kakinya?",
+          "explanation": "Tidak ada alasan nilai mengikuti ukuran sepatu, jadi titik-titiknya menyebar tanpa arah."
+        },
+        {
+          "type": "check",
+          "question": "<p>Kota yang petugas pemadamnya lebih banyak ternyata mengalami lebih banyak kebakaran. Kesimpulan yang paling tepat adalah&nbsp;…</p>",
+          "options": {
+            "A": "petugas pemadam menyebabkan kebakaran",
+            "B": "mengurangi petugas akan mengurangi kebakaran",
+            "C": "kedua hal itu tidak berkorelasi",
+            "D": "keduanya mungkin sama-sama dipengaruhi besarnya kota"
           },
           "answer": "D",
-          "hint": "Saat suhu naik, apa yang terjadi pada penjualan jaket?",
-          "explanation": "Suhu makin tinggi, jaket makin sedikit terjual: korelasi negatif."
+          "hint": "Cari hal ketiga yang memengaruhi keduanya.",
+          "explanation": "Kota besar punya lebih banyak bangunan dan juga lebih banyak petugas. Korelasinya ada, tetapi yang satu tidak menyebabkan yang lain."
         }
       ]
     },
     {
       "id": "interpretasi-kritis-distribusi",
-      "title": "Interpretasi Kritis: Membandingkan Dua Kelompok Data untuk Mengambil Kesimpulan",
-      "kind": "artikel",
-      "duration": "4 menit",
+      "title": "Membandingkan Dua Kelompok",
+      "kind": "simulasi",
+      "duration": "11 menit",
+      "ringkas": "Gaji rata-ratanya tinggi, tetapi hampir semua pekerja digaji di bawahnya. Pilih ukuran yang jujur.",
+      "pola": "matematika",
+      "sampul": "gambar/tumpukan-koin.webp",
+      "skrip": "data",
+      "soal": [
+        [
+          9,
+          14
+        ]
+      ],
       "blocks": [
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Klaim di Iklan",
-          "html": "<p>Iklan menulis \"penjualan naik tajam!\" dengan grafik batang yang batang keduanya tiga kali lebih tinggi. Setelah dicek, sumbu tegaknya dimulai dari 900, bukan 0. Membaca data secara kritis berarti memeriksa angka di balik gambar, bukan hanya kesan pertamanya.</p>"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Iklan yang tidak bohong, tetapi menipu"
+        },
+        {
+          "type": "image",
+          "src": "gambar/tumpukan-koin.webp",
+          "alt": "Delapan tumpukan koin pendek dan satu tumpukan yang sangat tinggi",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
         },
         {
           "type": "text",
-          "html": "<p>Saat membandingkan dua kelompok data, periksa tiga hal:</p><ol><li><b>Pusat</b>: mean atau median. Pakai median jika ada pencilan atau distribusinya menceng.</li><li><b>Sebaran</b>: simpangan baku atau IQR. Dua kelompok dengan rata-rata sama bisa sangat berbeda.</li><li><b>Bentuk dan pencilan</b>: lihat histogram atau box plot.</li></ol><p>Periksa juga cara penyajiannya: apakah sumbu dimulai dari nol, apakah banyak datanya cukup, dan apakah yang dibandingkan memang setara (misalnya persentase, bukan frekuensi, untuk kelompok berukuran berbeda).</p>"
+          "html": "<p>Sebuah iklan lowongan menulis \"gaji rata-rata Rp8 juta\". Hitungannya benar. Tetapi dari sembilan orang di sana, hanya satu yang gajinya di atas Rp8 juta.</p>"
         },
         {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Ringkasan lima angka nilai ujian dua kelas: Kelas A (min 60, Q1 70, median 75, Q3 80, maks 88) dan Kelas B (min 45, Q1 62, median 78, Q3 85, maks 98). Bandingkan kedua kelas.</p>",
-          "steps": [
-            "Pusat: median B (78) sedikit lebih tinggi daripada A (75).",
-            "Sebaran: IQR A = 10, IQR B = 23. Nilai kelas B jauh lebih beragam.",
-            "Kelas A lebih merata: minimal 75% siswanya mendapat 70 ke atas. Di kelas B, seperempat siswa mendapat di bawah 62.",
-            "Kesimpulan: kelas B punya siswa terbaik dan terlemah sekaligus, sedangkan kelas A lebih konsisten."
+          "type": "tebak",
+          "id": "jujur",
+          "question": "<p>Angka mana yang paling menggambarkan gaji pekerjanya?</p>",
+          "options": [
+            "Rata-rata",
+            "Median",
+            "Gaji tertinggi"
           ],
-          "answer": "Median B sedikit lebih tinggi, tetapi kelas A jauh lebih konsisten"
+          "benar": 1,
+          "terbukti": "Median tidak ikut tertarik oleh satu gaji yang sangat besar.",
+          "meleset": "Median. Rata-ratanya tertarik oleh satu gaji yang sangat besar."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Naikkan gaji direkturnya"
+        },
+        {
+          "type": "alat",
+          "nama": "gaji",
+          "title": "Sembilan orang di satu kantor",
+          "caption": "<p>Delapan orang digaji Rp4 juta sampai Rp7 juta. Titik jingga adalah direkturnya. Angkanya contoh.</p>",
+          "misi": [
+            {
+              "k": "enam",
+              "t": "Buat rata-ratanya tepat Rp6 juta"
+            },
+            {
+              "k": "dua",
+              "t": "Buat rata-ratanya dua kali median"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Ekor yang menarik rata-rata"
+        },
+        {
+          "type": "text",
+          "html": "<p>Kalau ada sebagian kecil data yang sangat besar, sebarannya punya ekor di kanan. Rata-rata tertarik ke arah ekor itu, sedangkan median tetap di tengah urutan.</p>"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg class=\"gambar\" viewBox=\"0 0 360 148\" role=\"img\" aria-label=\"Tiga bentuk sebaran. Simetris: rata-rata sama dengan median. Menceng ke kanan: rata-rata lebih besar. Menceng ke kiri: rata-rata lebih kecil\" font-family=\"var(--font)\">\n<rect x=\"14.5\" y=\"109\" width=\"13\" height=\"9\" fill=\"var(--w-d)\" fill-opacity=\".45\"/><rect x=\"28.5\" y=\"91\" width=\"13\" height=\"27\" fill=\"var(--w-d)\" fill-opacity=\".45\"/><rect x=\"42.5\" y=\"64\" width=\"13\" height=\"54\" fill=\"var(--w-d)\" fill-opacity=\".45\"/><rect x=\"56.5\" y=\"46\" width=\"13\" height=\"72\" fill=\"var(--w-d)\" fill-opacity=\".45\"/><rect x=\"70.5\" y=\"64\" width=\"13\" height=\"54\" fill=\"var(--w-d)\" fill-opacity=\".45\"/><rect x=\"84.5\" y=\"91\" width=\"13\" height=\"27\" fill=\"var(--w-d)\" fill-opacity=\".45\"/><rect x=\"98.5\" y=\"109\" width=\"13\" height=\"9\" fill=\"var(--w-d)\" fill-opacity=\".45\"/><path d=\"M10 118h106\" stroke=\"var(--ink)\" stroke-width=\"1.6\"/><path d=\"M63 26V118\" stroke=\"var(--w-s)\" stroke-width=\"2.6\"/><path d=\"M63 18V118\" stroke=\"var(--bad)\" stroke-width=\"2.4\" stroke-dasharray=\"4 3\"/><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" x=\"63\" y=\"138\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"var(--ink)\">simetris</text><rect x=\"132.5\" y=\"82\" width=\"13\" height=\"36\" fill=\"var(--w-d)\" fill-opacity=\".45\"/><rect x=\"146.5\" y=\"46\" width=\"13\" height=\"72\" fill=\"var(--w-d)\" fill-opacity=\".45\"/><rect x=\"160.5\" y=\"64\" width=\"13\" height=\"54\" fill=\"var(--w-d)\" fill-opacity=\".45\"/><rect x=\"174.5\" y=\"82\" width=\"13\" height=\"36\" fill=\"var(--w-d)\" fill-opacity=\".45\"/><rect x=\"188.5\" y=\"100\" width=\"13\" height=\"18\" fill=\"var(--w-d)\" fill-opacity=\".45\"/><rect x=\"202.5\" y=\"105.4\" width=\"13\" height=\"12.6\" fill=\"var(--w-d)\" fill-opacity=\".45\"/><rect x=\"216.5\" y=\"110.8\" width=\"13\" height=\"7.2\" fill=\"var(--w-d)\" fill-opacity=\".45\"/><path d=\"M128 118h106\" stroke=\"var(--ink)\" stroke-width=\"1.6\"/><path d=\"M162.6 26V118\" stroke=\"var(--w-s)\" stroke-width=\"2.6\"/><path d=\"M166.7 18V118\" stroke=\"var(--bad)\" stroke-width=\"2.4\" stroke-dasharray=\"4 3\"/><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" x=\"181\" y=\"138\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"var(--ink)\">menceng ke kanan</text><rect x=\"250.5\" y=\"110.8\" width=\"13\" height=\"7.2\" fill=\"var(--w-d)\" fill-opacity=\".45\"/><rect x=\"264.5\" y=\"105.4\" width=\"13\" height=\"12.6\" fill=\"var(--w-d)\" fill-opacity=\".45\"/><rect x=\"278.5\" y=\"100\" width=\"13\" height=\"18\" fill=\"var(--w-d)\" fill-opacity=\".45\"/><rect x=\"292.5\" y=\"82\" width=\"13\" height=\"36\" fill=\"var(--w-d)\" fill-opacity=\".45\"/><rect x=\"306.5\" y=\"64\" width=\"13\" height=\"54\" fill=\"var(--w-d)\" fill-opacity=\".45\"/><rect x=\"320.5\" y=\"46\" width=\"13\" height=\"72\" fill=\"var(--w-d)\" fill-opacity=\".45\"/><rect x=\"334.5\" y=\"82\" width=\"13\" height=\"36\" fill=\"var(--w-d)\" fill-opacity=\".45\"/><path d=\"M246 118h106\" stroke=\"var(--ink)\" stroke-width=\"1.6\"/><path d=\"M317.4 26V118\" stroke=\"var(--w-s)\" stroke-width=\"2.6\"/><path d=\"M313.3 18V118\" stroke=\"var(--bad)\" stroke-width=\"2.4\" stroke-dasharray=\"4 3\"/><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" x=\"299\" y=\"138\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"var(--ink)\">menceng ke kiri</text>\n</svg>",
+          "caption": "Garis hijau median, garis merah putus-putus rata-rata."
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Pilih menurut datanya"
+        },
+        {
+          "type": "text",
+          "html": "<table><thead><tr><th>Keadaan datanya</th><th>Ukuran pusat</th><th>Ukuran sebaran</th></tr></thead><tbody><tr><td>Hampir simetris</td><td>Rata-rata</td><td>Simpangan baku</td></tr><tr><td>Ada pencilan atau menceng</td><td>Median</td><td>Jangkauan antarkuartil</td></tr><tr><td>Berupa kategori</td><td>Modus</td><td>–</td></tr></tbody></table>\n<p>Saat membandingkan dua kelompok, sebutkan <b>pusatnya</b> dan <b>sebarannya</b>. Rata-rata saja tidak cukup.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Pusat dan sebaran",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Dua mesin pengisi botol",
+              "question": "<p>Rata-rata isi kedua mesin 600&nbsp;mL. Simpangan baku mesin A 2&nbsp;mL dan mesin B 9&nbsp;mL. Mana yang lebih baik?</p>",
+              "steps": [
+                "<p>Pusatnya sama, jadi bandingkan sebarannya.</p>",
+                "<p>Isi botol dari mesin A jarang jauh dari 600&nbsp;mL.</p>",
+                "<p>Mesin A lebih baik, karena hasilnya lebih seragam.</p>"
+              ]
+            },
+            {
+              "judul": "Dua kelas dari box plot",
+              "question": "<p>Kelas A: \\(Q_1\\) 70, median 75, \\(Q_3\\) 80. Kelas B: \\(Q_1\\) 62, median 78, \\(Q_3\\) 85.</p>",
+              "steps": [
+                "<p>Median yang lebih tinggi milik kelas [[B]].</p>",
+                "<p>Jangkauan antarkuartil A adalah [[10]] dan B adalah [[23]].</p>",
+                "<p>Kelas yang nilainya lebih seragam adalah [[A]].</p>"
+              ]
+            },
+            {
+              "judul": "Selisih rata-rata dan median",
+              "question": "<p>Gaji lima orang 3, 3, 4, 4, dan 16 juta rupiah. Berapa juta selisih rata-rata dan mediannya?</p>",
+              "jawab": "2",
+              "keliru": [
+                {
+                  "jawab": "6",
+                  "html": "6 adalah rata-ratanya. Kurangi dengan median."
+                },
+                {
+                  "jawab": "4",
+                  "html": "4 adalah mediannya."
+                }
+              ],
+              "bahas": "Rata-ratanya \\(\\frac{30}{5} = 6\\) dan mediannya 4, jadi selisihnya 2 juta rupiah."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Gambar yang melebih-lebihkan"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Sumbu yang tidak mulai dari nol",
+              "salah": "Batang Juni tiga kali lebih tinggi, jadi penjualannya tiga kali lipat",
+              "benar": "Penjualannya 950 menjadi 1.050, naik sekitar 11%",
+              "html": "<p>Kalau sumbunya mulai dari 900, selisih kecil tampak besar.</p>"
+            },
+            {
+              "judul": "Hanya melihat rata-rata",
+              "salah": "Rata-rata kedua kelas sama, jadi kemampuannya sama",
+              "benar": "Periksa juga sebarannya"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Grafik batang menunjukkan penjualan bulan Mei 950 unit dan Juni 1.050 unit, dengan sumbu tegak dimulai dari 900. Batang Juni tampak tiga kali batang Mei. Kenaikan penjualan yang sebenarnya sekitar ....",
+          "question": "<p>Sebagian besar harga rumah di suatu kota hampir sama, tetapi ada beberapa yang sangat mahal. Pernyataan yang benar adalah&nbsp;…</p>",
           "options": {
-            "A": "200%",
-            "B": "10,5%",
-            "C": "300%",
-            "D": "50%"
+            "A": "rata-ratanya lebih kecil daripada mediannya",
+            "B": "rata-ratanya lebih besar daripada mediannya",
+            "C": "rata-rata dan mediannya pasti sama",
+            "D": "ekornya memanjang ke kiri"
           },
           "answer": "B",
-          "explanation": "Kenaikan 100 unit dari 950, yaitu 100/950 ≈ 10,5%. Batang tampak tiga kali lipat karena yang digambar hanya bagian di atas 900 (50 dan 150)."
+          "hint": "Rata-rata tertarik ke arah nilai yang sangat besar.",
+          "explanation": "Rumah yang sangat mahal membentuk ekor di kanan dan menarik rata-rata ke atas median."
+        },
+        {
+          "type": "check",
+          "question": "<p>Bus A rata-rata tiba dalam 10 menit dengan simpangan baku 1 menit. Bus B rata-rata 9 menit dengan simpangan baku 6 menit. Untuk berangkat ujian, sebaiknya pilih&nbsp;…</p>",
+          "options": {
+            "A": "bus B, karena rata-ratanya lebih cepat",
+            "B": "bus B, karena simpangan bakunya lebih besar",
+            "C": "bus A, karena waktunya lebih bisa diandalkan",
+            "D": "yang mana saja, karena rata-ratanya mirip"
+          },
+          "answer": "C",
+          "hint": "Bayangkan hari terburuk dari setiap bus.",
+          "explanation": "Bus B bisa jauh lebih lambat dari 9 menit. Bus A hampir selalu tiba di sekitar 10 menit."
+        },
+        {
+          "type": "check",
+          "question": "<p>Toko ingin tahu merek sepatu yang paling banyak dibeli. Ukuran yang dipakai adalah&nbsp;…</p>",
+          "options": {
+            "A": "rata-rata",
+            "B": "median",
+            "C": "simpangan baku",
+            "D": "modus"
+          },
+          "answer": "D",
+          "hint": "Merek bukan angka, jadi tidak bisa dijumlahkan atau diurutkan.",
+          "explanation": "Untuk data kategori, yang bisa dicari adalah yang paling sering muncul, yaitu modus."
         }
       ]
     },
     {
       "id": "ringkasan-peta-konsep",
-      "title": "Rangkuman Bab & Uji Kemahiran Statistika",
+      "title": "Rangkuman dan Latihan Campuran",
       "kind": "latihan",
-      "duration": "4 menit",
+      "duration": "5 menit",
+      "ringkas": "Gambar dulu datanya, lalu sebutkan pusatnya, sebarannya, dan yang tidak wajar.",
+      "pola": "rangkuman",
       "blocks": [
         {
-          "type": "text",
-          "html": "<table><tr><th>Konsep</th><th>Inti</th></tr><tr><td>Histogram</td><td>data numerik dalam kelas, batang berdempetan pada tepi kelas</td></tr><tr><td>Frekuensi relatif</td><td>f/n × 100%, untuk membandingkan kelompok berbeda ukuran</td></tr><tr><td>Mean kelompok</td><td>Σf x / Σf dengan x titik tengah</td></tr><tr><td>Median kelompok</td><td>T<sub>b</sub> + (n/2 − F)/f × p</td></tr><tr><td>Box plot</td><td>min, Q1, Q2, Q3, maks; IQR = Q3 − Q1</td></tr><tr><td>Varian, simpangan baku</td><td>σ² = rata-rata kuadrat simpangan, σ = √σ²</td></tr><tr><td>Pencilan</td><td>di luar Q1 − 1,5 IQR atau Q3 + 1,5 IQR</td></tr><tr><td>Diagram pencar</td><td>korelasi positif, negatif, atau tidak ada</td></tr></table>"
+          "type": "bagian",
+          "nama": "Peta konsep",
+          "ikon": "percabangan",
+          "judul": "Apa yang ingin kamu tahu?"
         },
         {
-          "type": "example",
-          "title": "Contoh soal campuran",
-          "question": "<p>Lama tidur (jam) 9 siswa: 6, 7, 7, 8, 8, 8, 9, 9, 3. Tentukan mean, median, dan modus, lalu periksa apakah 3 pencilan.</p>",
-          "steps": [
-            "Urutkan: 3, 6, 7, 7, 8, 8, 8, 9, 9. Mean \\(\\tfrac{65}{9} \\approx 7{,}2\\); median data ke-5 = 8; modus 8.",
-            "Paruh bawah 3, 6, 7, 7: Q1 = 6,5. Paruh atas 8, 8, 9, 9: Q3 = 8,5. IQR = 2.",
-            "Pagar bawah 6,5 − 3 = 3,5. Karena 3 &lt; 3,5, data 3 pencilan.",
-            "Pencilan menarik mean (7,2) di bawah median (8); median lebih mewakili kebanyakan siswa."
+          "type": "alur",
+          "title": "Memilih gambarnya",
+          "items": [
+            {
+              "html": "Lihat jenis datanya"
+            },
+            {
+              "html": "Tentukan pertanyaannya",
+              "penting": true
+            }
           ],
-          "answer": "Mean ≈ 7,2; median 8; modus 8; 3 jam adalah pencilan"
+          "cabang": [
+            "Bentuk sebarannya: histogram",
+            "Berapa yang di bawah angka tertentu: ogive",
+            "Pusat, sebaran, dan pencilan sekaligus: box plot",
+            "Hubungan dua hal: diagram pencar"
+          ]
         },
         {
-          "type": "text",
-          "html": "<p>Setelah menyelesaikan semua pelajaran di bab ini, uji pemahamanmu dengan kuis bab di bawah ini.</p>"
+          "type": "alur",
+          "title": "Memilih ukurannya",
+          "items": [
+            {
+              "html": "Periksa apakah ada pencilan"
+            },
+            {
+              "html": "Lihat bentuk sebarannya",
+              "penting": true
+            }
+          ],
+          "cabang": [
+            "Hampir simetris: rata-rata dan simpangan baku",
+            "Menceng atau ada pencilan: median dan jangkauan antarkuartil",
+            "Berupa kategori: modus"
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Lembar rangkuman",
+          "ikon": "daftar",
+          "judul": "Satu halaman untuk dicetak",
+          "utama": true
         },
         {
           "type": "cheatsheet",
-          "isMega": false,
-          "title": "Cheat Sheet: Statistika Deskriptif & Representasi Data",
-          "subtitle": "Rangkuman mean, median, modus, kuartil, jangkauan interkuartil, ragam, simpangan baku, dan boxplot.",
-          "html": "\n<div class=\"cs-grid\">\n  <div class=\"cs-box\">\n    <h4>1. Ukuran Pemusatan & Ukuran Letak Data</h4>\n    \\[ \\bar{x} = \\frac{\\sum f_i x_i}{\\sum f_i}, \\quad \\text{Me} = T_b + \\left(\\frac{\\frac{n}{2} - \\sum f_k}{f_{\\text{me}}}\\right) \\cdot p \\]\n    \\[ \\text{Mo} = T_b + \\left(\\frac{d_1}{d_1 + d_2}\\right) \\cdot p, \\quad Q_i = T_b + \\left(\\frac{\\frac{i \\cdot n}{4} - \\sum f_k}{f_Q}\\right) \\cdot p \\]\n    <table class=\"var-table\">\n      <thead><tr><th>Simbol</th><th>Nama Besaran</th><th>Keterangan</th></tr></thead>\n      <tbody>\n        <tr><td>\\(T_b\\)</td><td>Tepi Bawah Kelas</td><td>Batas bawah dikurangi 0,5 (untuk data bulat)</td></tr>\n        <tr><td>\\(p\\)</td><td>Panjang Kelas</td><td>Interval panjang kelas frekuensi</td></tr>\n        <tr><td>\\(\\sum f_k\\)</td><td>Frekuensi Kumulatif</td><td>Jumlah frekuensi sebelum kelas target</td></tr>\n      </tbody>\n    </table>\n  </div>\n  <div class=\"cs-box\">\n    <h4>2. Ukuran Penyebaran & Deteksi Pencilan</h4>\n    \\[ IQR = Q_3 - Q_1, \\quad Q_d = \\frac{1}{2}IQR = \\frac{1}{2}(Q_3 - Q_1) \\]\n    <p><b>Varians (Ragam) & Simpangan Baku:</b></p>\n    \\[ s^2 = \\frac{\\sum (x_i - \\bar{x})^2}{n}, \\quad s = \\sqrt{s^2} = \\sqrt{\\frac{\\sum (x_i - \\bar{x})^2}{n}} \\]\n    <p><b>Pagar Dalam, Pagar Luar, & Outlier:</b></p>\n    <ul>\n      <li>Pagar Bawah: \\(L_b = Q_1 - 1{,}5 \\cdot IQR\\)</li>\n      <li>Pagar Atas: \\(L_a = Q_3 + 1{,}5 \\cdot IQR\\)</li>\n      <li>Data dikatakan <b>Pencilan (Outlier)</b> jika nilainya \\(< L_b\\) atau \\(> L_a\\).</li>\n    </ul>\n  </div>\n</div>\n"
+          "badge": "Lembar rangkuman",
+          "title": "Rangkuman Representasi dan Interpretasi Data",
+          "subtitle": "Semua yang perlu diingat dari bab ini dalam satu lembar.",
+          "html": "<div class=\"cs-grid\">\n<div class=\"cs-box\"><h4>Kelas</h4><p>Tepi kelas 11–20 adalah 10,5 dan 20,5. Panjangnya 10 dan titik tengahnya 15,5.</p></div>\n<div class=\"cs-box\"><h4>Histogram dan ogive</h4><p>Batang histogram saling menempel. Titik ogive diletakkan di tepi atas kelas.</p></div>\n<div class=\"cs-box\"><h4>Rata-rata data kelompok</h4>\\[\\bar{x} = \\frac{\\sum f \\times x}{\\sum f}\\]\n<p>\\(x\\) adalah titik tengah kelas.</p></div>\n<div class=\"cs-box\"><h4>Median data kelompok</h4>\\[Me = T_b + \\frac{\\frac{n}{2} - F}{f} \\times p\\]</div>\n<div class=\"cs-box\"><h4>Modus data kelompok</h4>\\[Mo = T_b + \\frac{d_1}{d_1 + d_2} \\times p\\]</div>\n<div class=\"cs-box\"><h4>Kuartil data tunggal</h4><p>Hitung \\(\\frac{i}{4} \\times n\\). Bulat: tengah data itu dan berikutnya. Tidak bulat: bulatkan ke atas.</p></div>\n<div class=\"cs-box\"><h4>Pencilan</h4><p>\\(JAK = Q_3 - Q_1\\). Pencilan berada di bawah \\(Q_1 - 1{,}5 \\times JAK\\) atau di atas \\(Q_3 + 1{,}5 \\times JAK\\).</p></div>\n<div class=\"cs-box\"><h4>Simpangan baku</h4>\\[\\sigma = \\sqrt{\\frac{\\sum (x - \\bar{x})^2}{n}}\\]</div>\n<div class=\"cs-box\"><h4>Diagram pencar</h4><p>Naik bersama: korelasi positif. Berlawanan: negatif. Korelasi belum membuktikan sebab-akibat.</p></div>\n</div>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Cari yang pernah kamu lakukan"
         },
         {
           "type": "text",
-          "html": "<p class=\"muted\"><small>Materi bab ini disusun berdasarkan Buku Siswa <i>Matematika untuk SMA/SMK Kelas X</i> (Kemendikbudristek), Bab 6 Representasi dan Interpretasi Data.</small></p>"
+          "html": "<table><thead><tr><th>Salah</th><th>Benar</th></tr></thead><tbody><tr><td>Kelas 11–20 panjangnya 9</td><td>Panjangnya 10</td></tr><tr><td>Median dicari tanpa mengurutkan</td><td>Urutkan dulu</td></tr><tr><td>\\(\\bar{x} = \\frac{\\sum f \\times x}{\\text{banyak kelas}}\\)</td><td>Dibagi banyak data</td></tr><tr><td>Garis di dalam kotak adalah rata-rata</td><td>Garis itu median</td></tr><tr><td>\\(\\sigma^2\\) disebut simpangan baku</td><td>\\(\\sigma^2\\) varian, \\(\\sigma\\) simpangan baku</td></tr></tbody></table>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Latihan campuran",
+          "ikon": "papan-cek",
+          "judul": "Caranya tidak diberi tahu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Lama tidur sembilan siswa (jam): 6, 7, 7, 8, 8, 8, 9, 9, 3. Pernyataan yang benar adalah&nbsp;…</p>",
+          "options": {
+            "A": "mediannya 7",
+            "B": "rata-ratanya lebih kecil daripada mediannya",
+            "C": "modusnya 9",
+            "D": "jangkauannya 3"
+          },
+          "answer": "B",
+          "hint": "Urutkan dulu, lalu bandingkan rata-rata dengan mediannya.",
+          "explanation": "Mediannya 8 dan rata-ratanya \\(\\frac{65}{9} \\approx 7{,}2\\). Siswa yang tidur 3 jam menarik rata-rata ke bawah."
+        },
+        {
+          "type": "check",
+          "question": "<p>Kelas 0–9 berisi 5 data, 10–19 berisi 8, 20–29 berisi 12, dan 30–39 berisi 5. Mediannya kira-kira&nbsp;…</p>",
+          "options": {
+            "A": "15",
+            "B": "19,5",
+            "C": "21,2",
+            "D": "24,5"
+          },
+          "answer": "C",
+          "hint": "Jumlah datanya 30, jadi cari data ke-15.",
+          "explanation": "Data ke-15 di kelas 20–29 dengan \\(F = 13\\). \\(Me = 19{,}5 + \\frac{2}{12} \\times 10 \\approx 21{,}2\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Diketahui \\(Q_1 = 24\\) dan \\(Q_3 = 34\\). Rentang data yang masih wajar adalah&nbsp;…</p>",
+          "options": {
+            "A": "9 sampai 49",
+            "B": "14 sampai 44",
+            "C": "24 sampai 34",
+            "D": "19 sampai 39"
+          },
+          "answer": "A",
+          "hint": "Hitung \\(1{,}5 \\times JAK\\).",
+          "explanation": "\\(JAK = 10\\), jadi batasnya \\(24 - 15 = 9\\) dan \\(34 + 15 = 49\\)."
         },
         {
           "type": "kuis",
-          "text": "20 soal tentang histogram, ukuran pemusatan data tunggal dan kelompok, kuartil, box plot, pencilan, simpangan baku, dan diagram pencar. Setiap soal dilengkapi pembahasan."
+          "text": "20 soal tentang histogram, ukuran pemusatan dan penyebaran, box plot, serta diagram pencar. Setiap soal dilengkapi pembahasan."
         }
       ]
     }
