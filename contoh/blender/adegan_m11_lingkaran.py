@@ -67,8 +67,8 @@ def m11l_batang_hitung():
     def tegak(x, y, n): [antara((x + .2 * i, y - .5, .12), (x + .2 * i + .02, y + .5, .12), .055, b[i % 3], seg=6) for i in range(n)]
     def datar(x, y, n): [antara((x - .45, y + .2 * i, .12), (x + .5, y + .2 * i, .12), .055, b[i % 3], seg=6) for i in range(n)]
     tegak(-4.2, 1.1, 3); datar(-2.3, .85, 5); tegak(-.9, 1.1, 5); tegak(-4.2, -1.2, 1); datar(-2.3, -1.2, 1); tegak(-.9, -1.2, 3); [antara((1.4 + random.uniform(-.2, 1.6), -1.6 + .32 * i, .12 + .02 * (i % 2)), (2.7 + random.uniform(-.2, 1.2), -1.3 + .3 * i + random.uniform(-.4, .4), .14), .055, b[i % 3], seg=6) for i in range(9)]
-    for i in range(12): kubus((.3, 3.6, .07), (5.3 + .33 * i, 1.0, .05), b[i % 3], .02); [antara((5.3 + .33 * i, 1.0 + d, .1), (5.63 + .33 * i, 1.0 + d, .1), .03, mat('tali bilah', '#5a3a22', .8)) for d in (-1.2, 1.2)]
-    _meja_studio('#a9794b', '#7a5230'); kamera((.4, -8.4, 7.4), (.5, .2, 0), 40); return dict(terang=.1)
+    for i in range(12): kubus((.3, 3.6, .07), (4.95 + .33 * i, 1.0, .05), b[i % 3], .02); [antara((4.95 + .33 * i, 1.0 + d, .1), (5.28 + .33 * i, 1.0 + d, .1), .03, mat('tali bilah', '#5a3a22', .8)) for d in (-1.2, 1.2)]
+    _meja_studio('#a9794b', '#7a5230'); kamera((-.1, -9.1, 8.0), (-.1, .2, 0), 40); return dict(terang=.1)
 def m11l_buku_angka():
     """Buku tua berisi baris-baris angka, lilin, dan pena bulu."""
     random.seed(3); p = mat('kertas tua', '#efe2bf', .9, ragam=.15, gelap='#ddcb9c'); z = lambda x: .32 * (1 - (abs(x) / 3.1) ** 2.2) ** .5 * .8 + .1 if abs(x) < 3.1 else .1
@@ -162,7 +162,7 @@ def m11l_satelit():
     """Satelit di atas Bumi (ilustrasi, ukurannya tidak sebanding)."""
     _bumi(-3.5, 0, 3.15)
     with Kumpul() as g: _satelit()
-    induk(g.isi, (4.3, -1.2, 1.2), (.5, .25, .5), .78); bintang(500, 200, .32, 3); langit([(-1, '#04060f'), (1, '#0a1024')], .35); matahari((-.55, .75, -.35), 4.5, '#fff6e8', .6); kamera((0, -14, .8), (.4, 0, .2), 38); return dict(terang=.1)
+    induk(g.isi, (3.95, -1.2, 1.2), (.5, .25, .5), .78); bintang(500, 200, .32, 3); langit([(-1, '#04060f'), (1, '#0a1024')], .35); matahari((-.55, .75, -.35), 4.5, '#fff6e8', .6); kamera((0, -14, .8), (.4, 0, .2), 38); return dict(terang=.1)
 def m11l_bumi():
     """Bumi untuk alat, 160 x 160; jari-jarinya 70 dan pusatnya di tengah."""
     _bumi(0, 0, 7); return _selesai(16, 0)
