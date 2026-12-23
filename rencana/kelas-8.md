@@ -15,7 +15,7 @@ Matematika didahulukan supaya bahan TKA SMP siap lebih awal ([keputusan 3](nalar
 | ☑ | 2 | Matematika 5 Persamaan Garis Lurus (gambarnya masih pratinjau) | 11 | 207–254 |
 | ☑ | 2 | Matematika 6 Statistika (gambarnya masih pratinjau) | 8 | 255–288 |
 | ☑ | 3 | Matematika 2 Teorema Pythagoras (gambarnya masih pratinjau) | 10 | 45–96 |
-| ☐ | 3 | Matematika 3 Persamaan dan Pertidaksamaan Linear | 10 | 97–136 |
+| ☑ | 3 | Matematika 3 Persamaan dan Pertidaksamaan Linear (gambarnya masih pratinjau) | 10 | 97–136 |
 | ☐ | 4 | IPA 5 Gelombang dan Cahaya | 11 | 135–162 |
 | ☐ | 4 | IPA 6 Pemisahan Campuran | 10 | 163–190 |
 | ☐ | 4 | IPA 7 Tanah bagi Kehidupan Berkelanjutan | 9 | 191–226 |
@@ -112,12 +112,12 @@ Sepuluh pelajaran, soal, dan hitungannya tetap ([petanya](nalarin-learn.md#7-dua
 | # | Pelajaran | Alamat | Soal | Pembuka atau alat |
 |---:|---|---|---|---|
 | 1 | Kalimat yang Belum Tentu Benar | `konsep-kalimat-terbuka-plsv` | 1 | Pilah kalimat: benar, salah, atau tergantung |
-| 2 | Menjaga Timbangan Seimbang | `konsep-kesetaraan-persamaan` | 2 | Simulasi lama `timbangan` |
+| 2 | Menjaga Timbangan Seimbang | `konsep-kesetaraan-persamaan` | 2 | Alat `neraca`, pengganti simulasi lama `timbangan` |
 | 3 | Menyelesaikan Persamaan | `menyelesaikan-plsv-bertahap` | 3 | Buka bungkusnya dari yang paling luar |
 | 4 | Kurung dan Pecahan | `plsv-tanda-kurung-pecahan` | 7, 8 | Dua cara, satu jawaban |
 | 5 | Paling Sedikit, Paling Banyak | `konsep-pertidaksamaan-linear` | 4 | Rambu tinggi maksimal dan umur minimal |
-| 6 | Garis Bilangan | `grafik-himpunan-solusi-ptlsv` | 6, 10 | Simulasi lama `pertidaksamaan` |
-| 7 | Kenapa Tandanya Berbalik | `sifat-ptlsv-pembalikan-tanda` | 5, 9 | Kalikan −1, lihat letak dua titik bertukar |
+| 6 | Garis Bilangan | `grafik-himpunan-solusi-ptlsv` | 6 | Alat `garis`: bulatan kosong atau penuh |
+| 7 | Kenapa Tandanya Berbalik | `sifat-ptlsv-pembalikan-tanda` | 5, 9, 10 | Kalikan −1, lihat letak dua titik bertukar; simulasi lama `pertidaksamaan` |
 | 8 | Persamaan dari Cerita | `pemodelan-soal-cerita-plsv-ptlsv` | 11, 15, 17, 19 | Dari kalimat ke persamaan, sepotong demi sepotong |
 | 9 | Pertidaksamaan dari Cerita | `soal-cerita-pertidaksamaan` *baru* | 12, 13, 14, 16, 18, 20 | Dibulatkan ke atas atau ke bawah? |
 | 10 | Rangkuman | `ringkasan-peta-konsep` | – | – |
