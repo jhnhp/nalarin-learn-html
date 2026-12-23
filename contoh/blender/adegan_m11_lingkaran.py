@@ -278,9 +278,17 @@ def m11l_kapal_atas():
     lempeng([(-2.6, -.95), (.8, -1.05), (2.0, -.6), (2.8, 0), (2.0, .6), (.8, 1.05), (-2.6, .95)], .5, mat('lambung kapal', '#2f62d9', .4, lapis=.5), tumpul=.1); lempeng([(-2.4, -.72), (.8, -.8), (1.8, -.42), (2.3, 0), (1.8, .42), (.8, .8), (-2.4, .72)], .5, kayu('geladak', '#e0b47c', '#b3834c', 1, 'X'), (0, 0, .06), tumpul=.03); kubus((1.5, 1.1, .6), (-.7, 0, .5), mat('kabin', '#fbfaf5', .5), .1); kubus((.25, .9, .3), (.1, 0, .72), mat('kaca', '#26394f', .1, lapis=1), .04); return _atas(6)
 
 # ---------- pelajaran 14: lontar martil ----------
+def _rumput_bundar(x0, x1, y0, y1, n, r, pusat, h, pudar, lebar=.016):
+    """Helai rumput yang tidak tumbuh di dalam lingkaran berjari-jari r, dan makin jarang di jarak pudar[0] sampai pudar[1] dari pusatnya."""
+    o = rumput(x0, x1, y0, y1, n, mat('helai', '#79ab54', .8, ragam=.5, gelap='#548a38'), h, lebar=lebar); V = o.data.vertices
+    for i in range(0, len(V), 5):
+        d = math.hypot(V[i].co.x - pusat[0], V[i].co.y - pusat[1])
+        if d < r or random.random() > (pudar[1] - d) / (pudar[1] - pudar[0]):
+            for j in range(5): V[i + j].co.z -= 3
+    return o
 def m11l_martil():
     """Atlet memutar martil di lingkaran lempar; talinya lurus menjauhi pusat."""
-    _padang(); _helai(-13, 13, -8, 9, 14000, h=(.05, .12)); silinder(2.5, .08, (-.6, 0, 0), mat('lantai lempar', '#c5c9d1', .85, benjol=.15, frek=12), .02); pipa([(-.6 + 2.55 * cos(2 * pi * i / 90), 2.55 * sin(2 * pi * i / 90), .08) for i in range(90)], .06, mat('tepi putih', '#ffffff', .5), True, 'POLY')
+    _padang(); _rumput_bundar(-13, 13, -8, 15, 20000, 2.66, (-.6, 0), (.05, .12), (7, 14)); silinder(2.5, .08, (-.6, 0, 0), mat('lantai lempar', '#c5c9d1', .85, benjol=.15, frek=12), .02); pipa([(-.6 + 2.55 * cos(2 * pi * i / 90), 2.55 * sin(2 * pi * i / 90), .08) for i in range(90)], .06, mat('tepi putih', '#ffffff', .5), True, 'POLY')
     _anak(-.6, 0, .08, .5, -.12, dict(leher=(-.35, 1.95), siku=((.75, 1.85), (.7, 1.75)), tangan=((1.6, 1.7), (1.6, 1.6)), lutut=((.5, -.95), (.15, -1.05)), kaki=((.35, -2.05), (-.45, -2.1)), tunduk=-.1), baju='#d9493a', celana='#24324f')
     p, q = Vector((.25, -.05, 2.12)), Vector((3.9, -.55, 2.5)); antara(tuple(p), tuple(q), .022, mat('kawat', '#8d95a5', .3, logam=1)); bola(.27, tuple(q), mat('martil', '#39435a', .25, logam=.9)); n = mat('jala', '#eef2f6', .7)
     for i in range(9): a = rad(35 + 110 * i / 8); antara((-.6 + 7.5 * cos(a), 7.5 * sin(a), 0), (-.6 + 7.5 * cos(a), 7.5 * sin(a), 5.2), .07, mat('tiang jala', '#2f62d9', .5))
@@ -345,7 +353,7 @@ def m11l_kolam():
     r = 3.7; _kolam(r, .66); P = [(-80, -30), (80, -30), (80, 120), (-80, 120)]; lempeng(P, .2, mat('padang', '#86b562', .95, ragam=.4, gelap='#679a49', frek=1.2), (0, 0, -.1), lubang=(lingkar(0, 0, r + .3, n=96)[::-1],), tumpul=.01); t = mat('tiang lampu', '#39435a', .4, lapis=.4)
     for a in TIANG: x, y = r * cos(a), r * sin(a); silinder(.2, .16, (x, y, .08), t, .03); antara((x, y, .1), (x, y, 2.5), .06, t); bola(.27, (x, y, 2.72), pijar('bola lampu', '#fff0c2', 1.6)); silinder(.16, .07, (x, y, 2.45), t, .02)
     a = rad(287); _anak(r * cos(a), r * sin(a), .1, .4, pi / 2 + .2, baju='#d9493a'); [_koi(x, y, -.35, q, 1.1, w) for x, y, q, w in ((-1.2, .3, .6, '#e8622c'), (.9, 1.3, 2.6, '#f0a02e'), (1.6, -.6, 4, '#e8622c'))]; [_teratai(x, y, -.14, q, p, f) for x, y, q, p, f in ((-2, 1.4, .5, .4, True), (-1.2, 2.0, .34, 2, False), (2.3, .9, .4, 4, False))]
-    h = mat('helai', '#79ab54', .8, ragam=.5, gelap='#548a38'); [rumput(*k, h, (.10, .24), lebar=.018) for k in ((-9, -4.2, -6, 6, 6000), (4.2, 9, -6, 6, 6000), (-4.5, 4.5, -7, -4.2, 5000), (-9, 9, 4.3, 9, 6000))]
+    _rumput_bundar(-14, 14, -8, 15, 60000, r + .42, (0, 0), (.10, .24), (6.5, 13), .018)
     pohon(-7.4, 7.6, 0, 1.4); pohon(7.4, 8.2, 0, 1.5); _belakang(15); _siang((.5, .5, -.8), 3.2); kamera((.2, -10.4, 7.6), (.1, .1, .75), 30); return dict(terang=.1)
 def m11l_kolam_atas():
     """Kolam bundar dari atas, 360 x 300: pusatnya (180, 150). Tiga tiangnya di jarak 110 dari pusat, di arah 90, 210, dan 330 derajat."""
