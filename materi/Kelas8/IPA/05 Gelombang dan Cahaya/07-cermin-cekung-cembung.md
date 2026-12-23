@@ -33,7 +33,7 @@ meleset: Ada satu jarak tempat pantulannya berbalik menjadi tegak. Cari di alat 
 Titik fokus (F) kedua cermin ini berjarak 10 cm dari cerminnya.
 misi: balik | Di cermin cekung, buat bayangan yang terbalik dan lebih besar
 misi: rias | Di cermin cekung, buat bayangan yang tegak
-misi: cembung | Di cermin cembung, geser lilin dari 9 cm atau kurang sampai 34 cm atau lebih
+misi: cembung | Di cermin cembung, geser lilin dari paling dekat sampai paling jauh
 :::
 
 ## Konsep dan contoh | Mengumpulkan atau menyebarkan
