@@ -188,7 +188,7 @@ function bangunSitus(){
   fs.cpSync(path.join(AKAR, 'Kuis'), path.join(SITUS, 'Kuis'), {recursive: true, filter: p => !/\.(py|md)$|[\\/](\.git|_template|__pycache__)(?=[\\/]|$)/.test(p)});
   fs.cpSync(MATERI, path.join(SITUS, 'materi'), {recursive: true, filter: p => !/\.md$|[\\/]bab\.json$/.test(p)});
   const jadi = s => s.replace('<html lang="id">', '<html lang="id" data-jadi>');
-  for(const f of ['index.html', 'bab.html', 'dukung.html', 'nalarin-class.html', 'privasi.html']){ const s = baca(path.join(AKAR, f)); if(jadi(s) === s) throw new Error(`${f}: <html lang="id"> tidak ditemukan`); fs.writeFileSync(path.join(SITUS, f), jadi(s)); }
+  for(const f of ['index.html', 'bab.html', 'dukung.html', 'nalarin-class.html', 'privasi.html', 'tentang.html']){ const s = baca(path.join(AKAR, f)); if(jadi(s) === s) throw new Error(`${f}: <html lang="id"> tidak ditemukan`); fs.writeFileSync(path.join(SITUS, f), jadi(s)); }
 
   // halaman pelajaran memakai bab.html sebagai cetakan
   const naik = '../../../../';
