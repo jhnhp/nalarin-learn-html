@@ -40,4 +40,4 @@ Susunan yang berubah dari bab lama:
 - Lapisan atmosfer pindah dari pelajaran 1 ke Lubang Ozon (9).
 - Simulasi lama di sim/ (enso, ozon) diganti alat enso dan ozon. Berkasnya tetap ada.
 
-Alat 2D ada di alat/iklim.js, langkah misinya di uji-alat.js. Gambar benda dan latarnya dirender dari contoh/blender/adegan_iklim.py (ilustrasi).
+Alat 2D ada di alat/iklim.js, langkah misinya di uji-alat.js. Gambar benda dan latarnya dirender dari contoh/blender/adegan_iklim.py (ilustrasi). Dirender penuh lewat Google Colab (T4) pada 23 Desember 2026.
