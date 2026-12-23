@@ -11,16 +11,18 @@ export async function langit(S, {pakaiBulan = false} = {}){
   const surya = {value: new T.Vector3(1, 0, 0)};   // arah dari Bumi ke Matahari
   const TITIK = 'varying vec2 u; varying vec3 n, p; void main(){ u = uv; n = mat3(modelMatrix) * normal; vec4 w = modelMatrix * vec4(position, 1.); p = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }', AKHIR = '\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}';
 
+  // bayangan Bulan di permukaan Bumi. bayang: pusat Bulan dan jari-jari Bumi di layar; w = 0 berarti tidak ada
+  const TEDUH = `uniform vec4 bayang; float teduhBulan(vec3 p){ if(bayang.w <= 0.) return 1.; vec3 q = p - bayang.xyz; float s = -dot(q, surya); return s < 0. ? 1. : mix(.03, 1., smoothstep(.025, .545, length(q + surya * s) / bayang.w)); }`;
   /* Bumi: sisi siang dari peta permukaan, sisi malam dari peta lampu kota */
   function bumi(r = 1, {awan = true, rinci = 128} = {}){
-    const g = new T.Group(), bola = new T.Mesh(new T.SphereGeometry(r, rinci, rinci * .75), new T.ShaderMaterial({uniforms: {siang: {value: petaSiang}, malam: {value: petaMalam}, awan: {value: petaAwan}, surya}, vertexShader: TITIK, fragmentShader: `uniform sampler2D siang, malam, awan; uniform vec3 surya; varying vec2 u; varying vec3 n, p;
+    const g = new T.Group(), bayang = {value: new T.Vector4(0, 0, 0, 0)}; g.bayang = bayang.value; const bola = new T.Mesh(new T.SphereGeometry(r, rinci, rinci * .75), new T.ShaderMaterial({uniforms: {siang: {value: petaSiang}, malam: {value: petaMalam}, awan: {value: petaAwan}, surya, bayang}, vertexShader: TITIK, fragmentShader: `uniform sampler2D siang, malam, awan; uniform vec3 surya; varying vec2 u; varying vec3 n, p;${TEDUH}
       void main(){ vec3 N = normalize(n), V = normalize(cameraPosition - p), d = texture2D(siang, u).rgb; float c = dot(N, surya), air = smoothstep(.015, .09, d.b - d.r), teduh = 1. - .35 * texture2D(awan, u - vec2(.003, .0)).a;
         vec3 w = d * (1.75 * smoothstep(-.06, 1., c) * teduh + .012) * mix(vec3(1.), vec3(1.15, .82, .62), smoothstep(.30, .02, abs(c)) * .6);
         w += air * pow(max(0., dot(N, normalize(surya + V))), 70.) * .45 * smoothstep(0., .2, c);
         w += texture2D(malam, u).r * vec3(1., .70, .36) * 1.5 * smoothstep(.04, -.14, c) + d * vec3(.018, .03, .07) * smoothstep(.1, -.2, c);
-        gl_FragColor = vec4(w, 1.);${AKHIR}`})); g.add(bola); g.bola = bola;
-    if(awan){ const a = new T.Mesh(new T.SphereGeometry(r * 1.012, rinci * .75, rinci * .5), new T.ShaderMaterial({transparent: true, depthWrite: false, uniforms: {awan: {value: petaAwan}, surya}, vertexShader: TITIK, fragmentShader: `uniform sampler2D awan; uniform vec3 surya; varying vec2 u; varying vec3 n, p;
-      void main(){ float c = dot(normalize(n), surya), t = smoothstep(-.08, .9, c); gl_FragColor = vec4(mix(vec3(1., .74, .55), vec3(1.), smoothstep(0., .35, c)) * (t * 1.25 + .015), texture2D(awan, u).a * (.18 + .62 * smoothstep(-.15, .15, c)));${AKHIR}`})); g.add(a); g.awan = a; }
+        gl_FragColor = vec4(w * teduhBulan(p), 1.);${AKHIR}`})); g.add(bola); g.bola = bola;
+    if(awan){ const a = new T.Mesh(new T.SphereGeometry(r * 1.012, rinci * .75, rinci * .5), new T.ShaderMaterial({transparent: true, depthWrite: false, uniforms: {awan: {value: petaAwan}, surya, bayang}, vertexShader: TITIK, fragmentShader: `uniform sampler2D awan; uniform vec3 surya; varying vec2 u; varying vec3 n, p;${TEDUH}
+      void main(){ float c = dot(normalize(n), surya), t = smoothstep(-.08, .9, c); gl_FragColor = vec4(mix(vec3(1., .74, .55), vec3(1.), smoothstep(0., .35, c)) * (t * 1.25 + .015) * teduhBulan(p), texture2D(awan, u).a * (.18 + .62 * smoothstep(-.15, .15, c)));${AKHIR}`})); g.add(a); g.awan = a; }
     const udara = new T.Mesh(new T.SphereGeometry(r * 1.075, 96, 64), new T.ShaderMaterial({transparent: true, depthWrite: false, side: T.BackSide, blending: T.AdditiveBlending, uniforms: {surya}, vertexShader: TITIK, fragmentShader: `uniform vec3 surya; varying vec2 u; varying vec3 n, p;
       void main(){ vec3 N = normalize(n), V = normalize(cameraPosition - p); float t = pow(max(0., .16 - dot(N, V) * .95), 3.); gl_FragColor = vec4(vec3(.32, .60, 1.) * t * 2.6 * smoothstep(-.35, .6, dot(N, surya)), 1.);${AKHIR}`})); g.add(udara); g.udara = udara;
     return g;
@@ -51,7 +53,7 @@ export async function langit(S, {pakaiBulan = false} = {}){
     const m = new T.Mesh(new T.SphereGeometry(r, rinci, rinci * .75), new T.ShaderMaterial({uniforms: u, vertexShader: 'varying vec2 u; varying vec3 l, p; varying mat3 M; void main(){ u = uv; l = normalize(position); M = mat3(modelMatrix); vec4 w = modelMatrix * vec4(position, 1.); p = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }', fragmentShader: `uniform sampler2D peta, arah; uniform vec3 surya; uniform float redup; uniform vec4 bumi; uniform vec2 payung; varying vec2 u; varying vec3 l, p; varying mat3 M;
       void main(){ vec3 N = normalize(l), E = normalize(vec3(N.z, 0., -N.x) + 1e-5), U = cross(N, E), a = texture2D(arah, u).xyz * 2. - 1., n = normalize(M * (a.x * E + a.y * U + a.z * N)), V = normalize(cameraPosition - p), d = texture2D(peta, u).rgb;
         float c = max(0., dot(n, surya)), rata = smoothstep(-.02, .06, dot(normalize(M * N), surya)), v = max(.12, dot(normalize(M * N), V)), t = mix(c * 1.25, 1.9 * c / (c + v), .62) * rata; vec3 w = d * (t * 1.12 + redup * vec3(.7, .85, 1.3));
-        if(bumi.w > 0.){ vec3 q = p - bumi.xyz; float s = -dot(q, surya), x = length(q + surya * s), k = s > 0. ? smoothstep(payung.x, payung.y, x) : 1., g = s > 0. ? smoothstep(payung.x * 1.02, payung.x * .97, x) : 0.; w = d * t * mix(vec3(.02), vec3(1.12), k) + d * g * mix(vec3(.62, .17, .07), vec3(.34, .075, .035), smoothstep(payung.x, 0., x)) * max(0., dot(normalize(M * N), surya)); }
+        if(bumi.w > 0.){ vec3 q = p - bumi.xyz; float s = -dot(q, surya), x = length(q + surya * s), k = s > 0. ? smoothstep(payung.x, payung.y, x) : 1., g = s > 0. ? smoothstep(payung.x * 1.02, payung.x * .97, x) : 0.; w = d * t * mix(vec3(.02), vec3(1.12), k) + d * g * mix(vec3(1.5, .46, .20), vec3(.86, .22, .10), smoothstep(payung.x, 0., x)) * max(0., dot(normalize(M * N), surya)); }
         gl_FragColor = vec4(w, 1.);${AKHIR}`})); m.seting = u; return m;
   }
 
