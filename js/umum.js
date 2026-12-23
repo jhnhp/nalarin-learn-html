@@ -116,6 +116,10 @@ function jenjang(kelas){
   if(n >= 7) return 'SMP';
   return 'Lainnya';
 }
+// Mapel umum Kelas 10–12 dan mapel wajib TKA sama untuk SMA dan SMK, jadi babnya tampil di kedua jenjang.
+// Mapel lain (IPA, Fisika, Ekonomi, dan lainnya) hanya tampil di SMA.
+const MAPEL_SMK = ['Bahasa Indonesia', 'Bahasa Inggris', 'Matematika', 'Pendidikan Pancasila', 'PJOK', 'Sejarah'];
+const untukSMK = b => jenjang(b.kelas) === 'SMA' && MAPEL_SMK.includes(b.mapel) && kelompokOf(b.kelas, b.mapel) !== 'Pilihan';
 function showError(box, msg){
   const sendiri = /^(localhost|127\.0\.0\.1|)$/.test(location.hostname);     // kosong: berkasnya dibuka langsung, tanpa server
   box.innerHTML = `<div class="card empty">${ic('alert', 'width:28px;height:28px')}<p style="margin-top:8px">${msg}</p>

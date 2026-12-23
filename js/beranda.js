@@ -1,9 +1,12 @@
 /* Beranda (daftar kelas & mapel) dan halaman kursus (semua bab satu mapel). */
 
 const KELAS = P.get('kelas') || '', MAPEL = P.get('mapel') || '';
-const JENJANG_ORDER = ['SMP', 'SMA', 'Lainnya'];
+const JENJANG_ORDER = ['SMP', 'SMA', 'SMK', 'Lainnya'];
 const KELOMPOK = P.get('kelompok') || (MAPEL ? kelompokOf(KELAS, MAPEL) : '');
-const KELAS_LABEL = KELAS + (KELOMPOK ? ' ' + KELOMPOK : '');   // "TKA SMA Wajib"
+const SMK = P.get('jenjang') === 'SMK';                           // dibuka dari bagian SMK di beranda
+const namaKelas = (kelas, kp, smk) => (smk ? kelas.replace('TKA SMA', 'TKA SMK') : kelas) + (kp ? ' ' + kp : '');   // "TKA SMA Wajib", "TKA SMK Wajib"
+const KELAS_LABEL = namaKelas(KELAS, KELOMPOK, SMK) + (SMK && /^Kelas/.test(KELAS) ? ' SMK' : '');
+const urlKursus = (kelas, mapel, kp, smk) => courseUrl(kelas, mapel, kp) + (smk ? '&jenjang=SMK' : '');
 
 // ilustrasi bab unggulan
 const FEAT_ART = `<svg viewBox="0 0 300 200" aria-hidden="true">
@@ -50,20 +53,24 @@ function renderHome(bab, d){
 
   // jenjang › kelas › mapel
   const groups = {};
-  bab.forEach(b => {
-    const j = jenjang(b.kelas);
+  bab.forEach(b => (untukSMK(b) ? ['SMA', 'SMK'] : [jenjang(b.kelas)]).forEach(j => {
     ((groups[j] = groups[j] || {})[b.kelas] = groups[j][b.kelas] || {});
     (groups[j][b.kelas][b.mapel] = groups[j][b.kelas][b.mapel] || []).push(b);
-  });
-  const box = $('levels');
+  }));
+  const box = $('levels'), pilih = $('jenjang');
   JENJANG_ORDER.filter(j => groups[j]).forEach(j => {
-    box.appendChild(mk('h2', 'sec-h', j));
+    const h2 = mk('h2', 'sec-h', j), smk = j === 'SMK'; h2.id = j.toLowerCase(); box.appendChild(h2);
+    if(smk) box.appendChild(mk('p', 'sec-p', 'Mapel umum SMK. Materinya sama dengan SMA.'));
+    const ke = mk('a', '', j); ke.href = '#' + h2.id; pilih.appendChild(ke);
     const grid = mk('div', 'kelas-grid');
     const cardDefs = [];
     Object.keys(groups[j]).sort(nat).forEach(k => {
       const subjects = Object.keys(groups[j][k]).sort(nat);
       if(k === 'TKA SMA'){
-        ['Wajib', 'Pilihan'].forEach(kp => cardDefs.push({label:k + ' ' + kp, kelas:k, kp, subjects:subjects.filter(m => kelompokOf(k, m) === kp)}));
+        ['Wajib', 'Pilihan'].forEach(kp => {
+          const isi = subjects.filter(m => kelompokOf(k, m) === kp);
+          if(isi.length) cardDefs.push({label:namaKelas(k, kp, smk), kelas:k, kp, subjects:isi});
+        });
       } else {
         cardDefs.push({label:k, kelas:k, subjects});
       }
@@ -71,12 +78,12 @@ function renderHome(bab, d){
     cardDefs.forEach(def => {
       const c = mk('section', 'card kelas');
       const h = mk('h3'); const g = ikonGrup(def.label); h.innerHTML = g ? `<span class="mp" data-grup="${g.nama}">${g.svg}</span>` : '<span class="n"></span>'; if(!g) h.firstChild.textContent = tileOf(def.label);
-      const ha = mk('a', '', def.label); ha.href = courseUrl(def.kelas, '', def.kp); ha.style.cssText = 'color:inherit;text-decoration:none'; h.appendChild(ha);
+      const ha = mk('a', '', def.label); ha.href = urlKursus(def.kelas, '', def.kp, smk); ha.style.cssText = 'color:inherit;text-decoration:none'; h.appendChild(ha);
       c.appendChild(h);
       const ul = mk('ul');
       def.subjects.forEach(m => {
         const list = groups[j][def.kelas][m];
-        const li = mk('li'), a = mk('a'); a.href = courseUrl(def.kelas, m); a.dataset.mapel = m;
+        const li = mk('li'), a = mk('a'); a.href = urlKursus(def.kelas, m, '', smk); a.dataset.mapel = m;
         a.innerHTML = `<span class="mp">${ikonMapel(m)}</span><span></span><small>${list.length} bab</small>`;
         a.children[1].textContent = m;
         li.appendChild(a); ul.appendChild(li);
@@ -93,6 +100,7 @@ function renderHome(bab, d){
     res.innerHTML = '';
     $('featured').classList.toggle('hidden', !!q);
     $('levels').classList.toggle('hidden', !!q);
+    pilih.classList.toggle('hidden', !!q);
     if(!q) return;
     const hits = [];
     bab.forEach(b => {
@@ -143,13 +151,13 @@ addEventListener('pageshow', e => { if(e.persisted && Jejak.mentah() !== jejakAw
 /* ---------- kursus ---------- */
 function renderCourse(bab){
   $('course').classList.remove('hidden');
-  const inKelas = bab.filter(b => b.kelas === KELAS && (!KELOMPOK || kelompokOf(b.kelas, b.mapel) === KELOMPOK));
+  const inKelas = bab.filter(b => b.kelas === KELAS && (!KELOMPOK || kelompokOf(b.kelas, b.mapel) === KELOMPOK) && (!SMK || untukSMK(b)));
   const list = inKelas.filter(b => !MAPEL || b.mapel === MAPEL);
   const main = $('course'); main.dataset.mapel = MAPEL;
 
   const cr = $('crumbs');
   const crumb = (t, href) => { if(cr.children.length) cr.appendChild(mk('span', '', '›')); const e = mk(href ? 'a' : 'span', '', t); if(href) e.href = href; cr.appendChild(e); };
-  crumb('Beranda', 'index.html'); crumb(KELAS_LABEL, MAPEL ? courseUrl(KELAS, '', KELOMPOK) : null); if(MAPEL) crumb(MAPEL);
+  crumb('Beranda', 'index.html'); crumb(KELAS_LABEL, MAPEL ? urlKursus(KELAS, '', KELOMPOK, SMK) : null); if(MAPEL) crumb(MAPEL);
   document.title = (MAPEL ? MAPEL + ' ' : '') + KELAS_LABEL + ' · Nalarin Learn';
 
   const lessons = list.reduce((n, b) => n + b.lessons.length, 0);
@@ -158,7 +166,7 @@ function renderCourse(bab){
   const bn = $('banner'), grup = !MAPEL && ikonGrup(KELAS_LABEL); if(grup) bn.dataset.grup = grup.nama;
   bn.innerHTML = `<h1></h1><p></p><div class="stats"><span><b>${list.length}</b>bab</span><span><b>${lessons}</b>pelajaran</span><span><b>${sims}</b>simulasi</span><span><b>${quizzes}</b>kuis latihan</span></div>${MAPEL || grup ? `<span class="bi">${grup ? grup.svg : ikonMapel(MAPEL)}</span>` : ''}`;
   bn.querySelector('h1').textContent = MAPEL ? MAPEL + ' · ' + KELAS_LABEL : KELAS_LABEL;
-  bn.querySelector('p').textContent = MAPEL ? 'Kurikulum Merdeka. Pelajari tiap bab, lalu uji pemahamanmu lewat kuis.' : 'Pilih mata pelajaran.';
+  bn.querySelector('p').textContent = SMK ? (KELOMPOK ? 'Mapel wajib TKA SMK sama dengan SMA, jadi materinya dipakai bersama.' : 'Mapel umum SMK. Materinya sama dengan SMA.') : MAPEL ? 'Kurikulum Merdeka. Pelajari tiap bab, lalu uji pemahamanmu lewat kuis.' : 'Pilih mata pelajaran.';
 
   const units = $('units'), toc = $('toc');
   if(!list.length){ units.innerHTML = '<div class="card empty">Belum ada materi untuk pilihan ini.</div>'; toc.classList.add('hidden'); return; }
@@ -171,7 +179,7 @@ function renderCourse(bab){
       const c = mk('section', 'card kelas'); c.dataset.mapel = m;
       const items = list.filter(b => b.mapel === m);
       c.innerHTML = `<h3><span class="mp">${ikonMapel(m)}</span><a style="color:inherit;text-decoration:none"></a></h3><ul></ul>`;
-      const h = c.querySelector('h3 a'); h.textContent = m; h.href = courseUrl(KELAS, m, KELOMPOK);
+      const h = c.querySelector('h3 a'); h.textContent = m; h.href = urlKursus(KELAS, m, KELOMPOK, SMK);
       items.forEach(b => {
         const li = mk('li'), a = mk('a'); a.href = babUrl(b.id);
         a.innerHTML = `${ikonBab(b)}<span></span>`; a.children[1].textContent = b.title;
