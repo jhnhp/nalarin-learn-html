@@ -285,3 +285,49 @@ def k8_basket():
     L(lambda t: Q(cos(t), sin(t), 0)); L(lambda t: Q(0, cos(t), sin(t)))
     for s in (-1, 1): L(lambda t: Q(s * (.62 + .2 * cos(2 * t)), math.sqrt(max(0, 1 - (.62 + .2 * cos(2 * t)) ** 2)) * cos(t), math.sqrt(max(0, 1 - (.62 + .2 * cos(2 * t)) ** 2)) * sin(t)))
     _siang(); kamera_datar(6, 5); return dict(tembus=True)
+
+# ---------- Matematika 3 Persamaan dan Pertidaksamaan Linear ----------
+def k8_anak():
+    """Anak berdiri menghadap kanan, 3 x 6 satuan. Telapak kakinya di tepi bawah, rambutnya di tepi atas."""
+    from adegan_gerak import orang
+    orang({'leher': (.03, 1.75), 'siku': [(.12, .95), (-.1, .95)], 'tangan': [(.22, .15), (-.02, .12)], 'lutut': [(.06, -1.15), (-.03, -1.15)], 'kaki': [(.02, -2.3), (-.07, -2.3)], 'tunduk': .02}, '#f0a02e', '#33415c')
+    _siang(); kamera_datar(6.2, 2, (0, 0, .3)); return dict(tembus=True)   # gambar tegak, jadi 6,2 satuan itu tingginya
+def k8_perahu():
+    """Perahu kayu dari samping, 12 x 3 satuan. Bibirnya di z = 1, dasarnya di z = -1."""
+    N, k = 40, kayu('lambung', '#c9713a', '#94491f', .7, 'X', .4, .4); f = lambda t: (1 - abs(t) ** 3.2)
+    def badan(u, v):
+        t = 2 * u - 1; a = pi * v; w = 1.25 * f(t) + .03; atas = 1 + .45 * abs(t) ** 3; return (5.7 * t * (1 - .1 * sin(a)), -w * cos(a), atas - (atas + 1 - .9 * abs(t) ** 4) * sin(a) ** .7)
+    lembar(badan, N, 16, k, tebal=.1); p = kayu('bibir', '#f0dcb4', '#c9a878', .8, 'X')
+    for s in (0, 1): pipa([badan(i / 30, s) for i in range(31)], .13, p)
+    pipa([(x, y - .02, z) for x, y, z in (badan(.06 + .88 * i / 30, .17) for i in range(31))], .06, mat('strip', '#fbf6ea', .6)); _siang(); kamera_datar(12, 6, (0, 0, .2)); return dict(tembus=True)
+def k8_neraca():
+    """Bagian timbangan, 36 x 24 satuan: lengan di atas, tiang di kiri, piring di tengah, kantong dan bola di kanan."""
+    b, l, r = mat('besi hijau', '#2f8a80', .4, lapis=.4), mat('kuningan', '#e0b04a', .3, logam=1), mat('rantai', '#c99a3c', .35, logam=1)
+    antara((-11, 0, 9.6), (11, 0, 9.6), .32, l); bola(.8, (0, 0, 9.6), l); [bola(.42, (x, 0, 9.6), l, seg=24) for x in (-11, 11)]
+    kubus((8.4, 3.6, 1.0), (-12, 0, -10.4), b, .3); bubut([(0, 0), (1.5, 0), (1.1, 1.6), (.62, 3.6), (.5, 16.4), (0, 16.8)], b, (-12, 0, -9.9))
+    bubut([(0, 0), (4.2, .1), (5.7, .55), (6.0, .95), (5.8, .98), (5.5, .72), (4.0, .32), (0, .24)], l, (2, 0, -8.6)); [antara((2, 0, 2.2), (2 + 5.85 * cos(q), 5.85 * sin(q), -7.7), .09, r) for q in (0, pi / 2, pi)]; bola(.3, (2, 0, 2.2), l, seg=20)
+    k, t = mat('kantong', '#4b72ee', .9, benjol=.3, frek=10), mat('tali', '#f3d27a', .7); bubut([(0, 0), (1.05, 0), (1.45, .7), (1.25, 1.75), (.5, 2.4), (.44, 2.6), (.8, 3.2), (.6, 3.15), (0, 2.9)], k, (13, 0, -1)); pipa([(13 + .54 * cos(2 * pi * i / 16), .54 * sin(2 * pi * i / 16), 1.5) for i in range(16)], .12, t, siklik=True)
+    bola(.82, (13, 0, -6), mat('bola berat', '#f0962e', .15, lapis=.9)); _siang(); kamera_datar(36, 12); return dict(tembus=True)
+def k8_bungkus():
+    """Kotak kado yang sisi depannya terbuka, 36 x 32 satuan: luar (17 x 13), tengah (12 x 8,6), inti (6,6 x 5), dan papan angka."""
+    def kotak(x, z, W, H, D, w, pita, t=.8, padat=False):
+        m, p = mat('kado' + w, w, .5, lapis=.3), mat('pita' + pita, pita, .4, lapis=.4)
+        if padat: kubus((W, D, H), (x, 0, z + H / 2), m, .25)
+        else: [kubus(u, q, m, .12) for u, q in (((W, D, t), (x, 0, z + t / 2)), ((W, D, t), (x, 0, z + H - t / 2)), ((t, D - .06, H - 2 * t + .3), (x - W / 2 + t / 2 + .03, 0, z + H / 2)), ((t, D - .06, H - 2 * t + .3), (x + W / 2 - t / 2 - .03, 0, z + H / 2)))]; kubus((W - 1.2 * t, .3, H - 1.2 * t), (x, D / 2 - .15, z + H / 2), mat('dalam' + w, campur(w, '#ffffff', .55), .7), 0)
+        kubus((W * .1, D + .1, .1), (x, 0, z + H + .02), p, .02)
+        for s in (-1, 1): pipa([(x, 0, z + H + .15), (x + s * .9, 0, z + H + 1.25), (x + s * 1.9, 0, z + H + .95), (x + s * 1.3, 0, z + H + .2), (x, 0, z + H + .15)], .2, p)
+        bola(.3, (x, -.1, z + H + .25), p, seg=20)
+    kotak(-8.5, .5, 17, 13, 5, '#2f62d9', '#f4f1e6'); kotak(10, 2, 12, 8.6, 4.6, '#37a06b', '#f3d27a', .75); kotak(-11, -13.5, 6.6, 5, 4.2, '#f0a02e', '#d9493a', padat=True)
+    kubus((9.4, .8, 7), (3, 0, -10), kayu('papan angka', '#f2d8a2', '#d2ae70', .6, 'X', .5, .3), .5); _siang(); kamera_datar(36, 8); return dict(tembus=True)
+def k8_nampan():
+    """Baki 8 x 4,6, kotak bekal 3,4 x 2,6 x 2,2, dan apel berjari-jari 0,85; berjajar dalam 36 x 9 satuan, dilihat agak dari atas."""
+    kubus((8, 4.6, .4), (-12, 0, -.2), kayu('baki', '#d9a566', '#a9743f', .7, 'X', .45, .3), .2); [kubus(u, p, kayu('baki', '#d9a566', '#a9743f', .7, 'X', .45, .3), .1) for u, p in (((8, .3, .45), (-12, -2.2, .15)), ((8, .3, .45), (-12, 2.2, .15)), ((.3, 4.6, .45), (-15.9, 0, .15)), ((.3, 4.6, .45), (-8.1, 0, .15)))]
+    kubus((3.4, 2.6, 1.9), (0, 0, .95), mat('bekal', '#2f62d9', .4, lapis=.4), .28); kubus((3.6, 2.8, .5), (0, 0, 2.05), mat('tutup bekal', '#7ea2ff', .4, lapis=.4), .18)
+    bubut([(0, .2), (.42, .04), (.8, .25), (.95, .88), (.74, 1.5), (.3, 1.58), (0, 1.38)], mat('apel', '#d23b2f', .3, lapis=.6, ragam=.25, gelap='#e88a3c', frek=1), (11, 0, 0)); antara((11, 0, 1.4), (11.14, 0, 2.0), .07, mat('tangkai', '#5b3b24', .8)); bola(.34, (11.45, 0, 1.92), mat('daun', '#5fa04a', .6), (1.3, .6, .2), 16)
+    _siang(); kamera_datar(36, 26, (0, 0, .7)); return dict(tembus=True)
+def k8_papanukur():
+    """Papan pengukur tinggi, 2,4 x 20 satuan, dari depan. Gambarnya tegak: 21 satuan itu tingginya."""
+    kubus((2.4, .5, 20), (0, 0, 0), kayu('papan ukur', '#f2d8a2', '#cfa968', .5, 'Z', .5, .2), .25); _siang(); kamera_datar(21, 2); return dict(tembus=True)
+def k8_koin():
+    """Tumpukan 40 koin, masing-masing setebal 0,4 satuan. Gambarnya tegak: 17,4 satuan itu tingginya."""
+    k = mat('koin', '#f6cf58', .34, logam=.75); random.seed(8); [silinder(1.1, .37, (random.uniform(-.04, .04), 0, -8 + .4 * j), k, .06) for j in range(40)]; _siang(); kamera_datar(17.4, 14); return dict(tembus=True)
