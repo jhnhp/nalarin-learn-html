@@ -13,4 +13,4 @@ Paket kuis 2 dan 3, dan pelajaran yang mengajarkannya:
 - Paket 3: pelajaran 1 (1, 2, 16), 2 (6, 7, 9), 3 (15), 4 (4, 10, 11), 5 (5, 8, 17, 19), 6 (12, 13, 14), 7 (3, 20), 8 (18).
 
 Alat 2D ada di alat/data.js, langkah misinya di uji-alat.js. Simulasi lama tetap: diagram-data (pelajaran 3) dan line-plot (pelajaran 6).
-Gambar bendanya dirender dari contoh/blender/adegan_data.py (ilustrasi). Semua angka di pelajaran dan alat adalah data contoh, bukan hasil survei nyata. Data media sosial dan Covid-19 di buku tidak dipakai.
+Gambar bendanya dirender dari contoh/blender/adegan_data7.py dan adegan_pembuka7.py (ilustrasi). Semua angka di pelajaran dan alat adalah data contoh, bukan hasil survei nyata. Data media sosial dan Covid-19 di buku tidak dipakai.
