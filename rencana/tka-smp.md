@@ -9,7 +9,7 @@ Yang tidak berubah: soal dan kunci kuis, nama folder bab, dan alamat pelajaran l
 | | Bab | Pelajaran | Lama | Menautkan ke |
 |---|---|---:|---:|---|
 | ☑ | 1 Bilangan | 4 | 7 | Kelas 7 bab 1–3, Kelas 8 bab 1 |
-| ☐ | 2 Persamaan dan Pertidaksamaan | 3 | 6 | Kelas 8 bab 3, Kelas 9 bab 1 |
+| ☑ | 2 Persamaan dan Pertidaksamaan | 3 | 6 | Kelas 8 bab 3, Kelas 9 bab 1 |
 | ☐ | 3 Bentuk Aljabar | 3 | 6 | Kelas 7 bab 4 |
 | ☐ | 4 Fungsi | 3 | 7 | Kelas 8 bab 4 dan 5 |
 | ☐ | 5 Baris dan Deret | 3 | 6 | Kelas 10 bab 2 (di SMP belum ada babnya) |
@@ -104,6 +104,22 @@ Transformasi ditanyakan di ketiga paket (1:4, 1:9, 1:10, 2:5, 2:14, 3:5, 3:14), 
 | 1 | Lembar Rumus Matematika SMP | `formula-sheet-matematika-smp` | Rangkuman bab 1–7, siap cetak |
 | 2 | Strategi Mengerjakan | `strategi-eliminasi-opsi-smp` | Membagi waktu, menaksir, mencoret pilihan, dan tiga bentuk soal TKA |
 | 3 | Simulasi 40 Soal | `simulasi-mandiri-40-smp` | Ajakan mengerjakan tiga paket simulasi |
+
+## Yang cocok dirender di Blender (bab 1 dan 2)
+
+Belum dikerjakan. Menunggu contoh gaya di Kelas 7 IPA 4 disetujui pemilik. Usulannya: benda dan latar dirender, sedangkan angka, label, garis bantu, dan grafik tetap digambar kode di atasnya. Pratinjau dibuat di cloud, render akhir di laptop.
+
+| Pelajaran | Sekarang | Usul render | Prioritas |
+|---|---|---|---|
+| 2.3 alat parkir | 24 ikon mobil dan motor | Satu mobil dan satu motor latar transparan, dari sudut yang memperlihatkan roda; latar lahan parkir | Tinggi |
+| 1.1 alat bus | Titik di dua garis waktu | Dua bus dan latar terminal; garis waktunya tetap kode | Tinggi |
+| 1.2 alat kucing | 30 ikon kepala kucing dan dua batang | Satu kucing, mangkuk, dan karung makanan; batangnya tetap kode | Tinggi |
+| 1.2 gambar bagian campuran | Kotak-kotak 2 : 5 | Ember semen dan ember pasir berjajar | Sedang |
+| 2.1 (belum ada gambarnya) | Soal timbangan hanya teks | Timbangan dua lengan dengan kotak dan beban, untuk konsep kesetaraan | Sedang |
+| 1.3 gambar untung dari modal | Batang persen | Satu barang dagangan dengan label harga; batangnya tetap kode | Rendah |
+| 1.4 alat akar | Persegi dengan sisi berubah | Ubin lantai sebagai tekstur persegi | Rendah |
+
+Tetap digambar kode karena isinya diagram atau grafik: 1.1 faktor bersama, 1.3 alat perubahan beruntun, 1.4 rasional dan irasional, 2.1 bulatan dan alat garis bilangan, 2.2 tiga keadaan dan alat dua garis.
 
 ## Yang belum pasti
 

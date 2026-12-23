@@ -10,7 +10,7 @@ Matematika didahulukan supaya bahan TKA SMP siap lebih awal ([keputusan 3](nalar
 
 | | Tahap | Bab | Pelajaran | Halaman buku |
 |---|---|---|---:|---|
-| ☑ | 1 | Matematika 1 Bilangan Berpangkat (naskahnya sudah ada, tinggal disesuaikan) | 10 | 1–44 |
+| ☐ | 1 | Matematika 1 Bilangan Berpangkat (naskah dan alatnya selesai, gambarnya menunggu contoh gaya Blender) | 10 | 1–44 |
 | ☐ | 2 | Matematika 4 Relasi dan Fungsi | 9 | 137–206 |
 | ☐ | 2 | Matematika 5 Persamaan Garis Lurus | 11 | 207–254 |
 | ☐ | 2 | Matematika 6 Statistika | 8 | 255–288 |
@@ -38,6 +38,24 @@ Ganti ☐ menjadi ☑ saat babnya lolos semua pemeriksaan, dan tulis ✔ di bela
 ### Matematika 1 · Bilangan Berpangkat
 
 Sepuluh pelajaran, soal, dan hitungannya tetap ([petanya](nalarin-learn.md#7-dua-bab-percontohan)). Yang ditambah: teka-teki pembuka, satu alat di setiap pelajaran, dan contoh bertahap. Simulasi lama `pola-pangkat` (pelajaran 4) dan `skala-semesta` (pelajaran 5) tetap.
+
+**Calon gambar Blender** (usul, belum disetujui pemilik). Masukan pemilik 23 Desember 2026: gambar 2D dan 3D terlalu jomplang, jadi gambarnya kemungkinan dibuat di Blender dan dirender di laptop. Benda dan latarnya dirender. Angka, rumus, label, garis ukur, dan bagian yang digeser siswa tetap digambar kode di atasnya.
+
+| Pelajaran | Yang ada sekarang | Diganti menjadi |
+|---|---|---|
+| 1 | gambar `lipat-kertas` | Empat tumpukan kertas: 1, 2, 4, dan 8 lapis |
+| 1 | alat `lipat` | Kertas, Monas, Gunung Everest, dan Bulan sebagai benda kecil di tepi tangga. Tangganya tetap kode |
+| 3 | gambar `kelompok-pangkat`, alat `kelompok` | Kotak kayu berisi balok. Angkanya tetap kode |
+| 5 | pembuka, belum bergambar | Bulan dan sel darah merah berdampingan, disebut ilustrasi dan tidak berskala |
+| 5 | simulasi `skala-semesta` | Benda di tiap ukuran, dari atom sampai Tata Surya. Penggarisnya tetap kode |
+| 6 | gambar `sisi-persegi`, alat `sisi` | Lantai ubin dilihat tegak lurus dari atas. Di alat hanya permukaannya, karena ukurannya berubah |
+| 6 | gambar `kubus-akar` | Kubus dari 27 kubus kayu |
+| 7 | gambar `ubin-akar`, alat `ubin-akar` | Lantai ubin keramik dilihat tegak lurus dari atas |
+| 8 | gambar `akar-sejenis`, alat `batang` | Batang kayu berwarna dilihat lurus dari depan supaya panjangnya tepat |
+
+Tetap digambar kode, karena isinya angka atau garis bilangan: `tanda`, `faktor`, `faktor-berjajar`, `pola-pangkat`, `tangga-pangkat`, `koma`, `geser-koma`, `pengali`, dan `rasional`.
+
+Yang paling berpengaruh: lipatan kertas (1), kubus kayu (6), lantai ubin (6 dan 7), dan batang kayu (8). Satu bahan ubin dan satu bahan kayu bisa dipakai bersama.
 
 ### Matematika 4 · Relasi dan Fungsi
 

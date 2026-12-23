@@ -1,345 +1,712 @@
 {
   "title": "Persamaan dan Pertidaksamaan",
-  "summary": "Materi komprehensif TKA Matematika SMP: konsep PLSV dan teknik pindah ruas, aturan balik tanda negatif PTLSV, metode eliminasi-substitusi SPLDV, SPLDV pecahan variabel pembantu, serta pemodelan soal cerita kontekstual.",
+  "summary": "Ringkasan persamaan dan pertidaksamaan linear untuk TKA SMP, sistem dua persamaan, dan cara mengubah cerita menjadi persamaan.",
   "status": "lengkap",
+  "versi": 2,
   "lessons": [
     {
       "id": "plsv-konsep-dan-teknik-pindah-ruas",
-      "title": "Persamaan Linear Satu Variabel (PLSV) dan Teknik Pindah Ruas",
-      "kind": "artikel",
-      "duration": "5 menit",
+      "title": "Persamaan dan Pertidaksamaan Satu Variabel",
+      "kind": "simulasi",
+      "duration": "14 menit",
+      "ringkas": "Perlakukan kedua sisi dengan cara yang sama, dan jawabannya akan muncul. Hanya ada satu keadaan yang membuat tandanya berbalik.",
+      "pola": "tka",
+      "skrip": "persamaan",
+      "lama": [
+        "ptlsv-aturan-balik-tanda-negatif"
+      ],
+      "soal": [
+        [
+          1,
+          3,
+          4,
+          6,
+          14,
+          20
+        ],
+        [
+          1,
+          2,
+          5,
+          7,
+          9
+        ],
+        [
+          1,
+          2,
+          3,
+          4,
+          7,
+          8
+        ]
+      ],
       "blocks": [
         {
+          "type": "bagian",
+          "nama": "Peta konsep",
+          "ikon": "percabangan",
+          "judul": "Satu aturan untuk kedua sisi"
+        },
+        {
           "type": "text",
-          "html": "<h3>Konsep Kesetaraan Persamaan (Timbangan Seimbang)</h3>\n<p>Sebuah persamaan tetap setara (ekuivalen) jika kedua ruas ditambah, dikurang, dikali, atau dibagi dengan bilangan yang sama bukan nol.</p>\n<p>Kaidah Pindah Ruas: Suku positif pindah menjadi negatif, suku perkalian pindah menjadi pembagian.</p>"
+          "html": "<table><thead><tr><th>Tanda di soal</th><th>Yang dilakukan</th></tr></thead><tbody><tr><td>Timbangan seimbang atau tanda sama dengan</td><td><a href=\"bab.html?bab=Kelas8%2FMatematika%2F03%20Persamaan%20dan%20Pertidaksamaan%20Linear&amp;p=konsep-kesetaraan-persamaan\">Kerjakan hal yang sama di kedua sisi</a></td></tr><tr><td>Ada pecahan</td><td><a href=\"bab.html?bab=Kelas8%2FMatematika%2F03%20Persamaan%20dan%20Pertidaksamaan%20Linear&amp;p=plsv-tanda-kurung-pecahan\">Kalikan semua suku dengan KPK penyebutnya</a></td></tr><tr><td>Ada desimal</td><td>Kalikan kedua sisi dengan 10 atau 100</td></tr><tr><td>Dikali atau dibagi bilangan negatif</td><td><a href=\"bab.html?bab=Kelas8%2FMatematika%2F03%20Persamaan%20dan%20Pertidaksamaan%20Linear&amp;p=sifat-ptlsv-pembalikan-tanda\">Tanda pertidaksamaannya berbalik</a></td></tr><tr><td>Garis bilangan</td><td><a href=\"bab.html?bab=Kelas8%2FMatematika%2F03%20Persamaan%20dan%20Pertidaksamaan%20Linear&amp;p=grafik-himpunan-solusi-ptlsv\">Bulatan penuh ikut, bulatan kosong tidak</a></td></tr></tbody></table>"
         },
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Rahasia Keseimbangan Neraca Timbangan Tradisional",
-          "html": "<p>Bayangkan kamu meletakkan 2 kantong misterius berisi apel identik dan 3 anak timbangan 1 kg di piring timbangan sebelah kiri. Di piring timbangan sebelah kanan, terdapat 11 anak timbangan 1 kg dan neraca berada dalam kondisi setimbang sempurna!</p><p>Bagaimana kamu mengetahui isi apel di dalam tiap kantong tanpa membukanya? Ambil 3 anak timbangan dari kedua piringan (kiri sisa 2 kantong, kanan sisa 8 kg), lalu bagi dua sama rata! Konsep <b>keseimbangan adil kedua ruas</b> inilah esensi sejati dari persamaan linear satu variabel.</p>"
+          "type": "svg",
+          "svg": "<svg class=\"gambar\" viewBox=\"0 0 360 172\" role=\"img\" aria-label=\"Garis bilangan x kurang dari 3 dengan bulatan kosong, dan x lebih dari atau sama dengan negatif 2 dengan bulatan penuh\" font-family=\"var(--font)\">\n<text x=\"20\" y=\"28\" font-size=\"16\" font-weight=\"800\" text-anchor=\"start\" fill=\"var(--ink)\">x &lt; 3</text><line x1=\"21\" y1=\"56\" x2=\"339\" y2=\"56\" stroke=\"var(--line-2)\" stroke-width=\"3\" stroke-linecap=\"round\" /><line x1=\"270\" y1=\"56\" x2=\"21\" y2=\"56\" stroke=\"var(--c)\" stroke-width=\"5\" stroke-linecap=\"round\" /><polygon points=\"21,48 12,56 21,64\" fill=\"var(--c)\" stroke=\"var(--c)\" stroke-width=\"1\" stroke-linejoin=\"round\"/><text x=\"30\" y=\"82\" font-size=\"13\" font-weight=\"500\" text-anchor=\"middle\" fill=\"var(--ink)\">−5</text><text x=\"60\" y=\"82\" font-size=\"13\" font-weight=\"500\" text-anchor=\"middle\" fill=\"var(--ink)\">−4</text><text x=\"90\" y=\"82\" font-size=\"13\" font-weight=\"500\" text-anchor=\"middle\" fill=\"var(--ink)\">−3</text><text x=\"120\" y=\"82\" font-size=\"13\" font-weight=\"500\" text-anchor=\"middle\" fill=\"var(--ink)\">−2</text><text x=\"150\" y=\"82\" font-size=\"13\" font-weight=\"500\" text-anchor=\"middle\" fill=\"var(--ink)\">−1</text><text x=\"180\" y=\"82\" font-size=\"13\" font-weight=\"500\" text-anchor=\"middle\" fill=\"var(--ink)\">0</text><text x=\"210\" y=\"82\" font-size=\"13\" font-weight=\"500\" text-anchor=\"middle\" fill=\"var(--ink)\">1</text><text x=\"240\" y=\"82\" font-size=\"13\" font-weight=\"500\" text-anchor=\"middle\" fill=\"var(--ink)\">2</text><text x=\"270\" y=\"82\" font-size=\"13\" font-weight=\"500\" text-anchor=\"middle\" fill=\"var(--ink)\">3</text><text x=\"300\" y=\"82\" font-size=\"13\" font-weight=\"500\" text-anchor=\"middle\" fill=\"var(--ink)\">4</text><text x=\"330\" y=\"82\" font-size=\"13\" font-weight=\"500\" text-anchor=\"middle\" fill=\"var(--ink)\">5</text><circle cx=\"270\" cy=\"56\" r=\"7\" fill=\"var(--surface)\" stroke=\"var(--c)\" stroke-width=\"3\"/><text x=\"20\" y=\"108\" font-size=\"16\" font-weight=\"800\" text-anchor=\"start\" fill=\"var(--ink)\">x ≥ −2</text><line x1=\"21\" y1=\"136\" x2=\"339\" y2=\"136\" stroke=\"var(--line-2)\" stroke-width=\"3\" stroke-linecap=\"round\" /><line x1=\"120\" y1=\"136\" x2=\"339\" y2=\"136\" stroke=\"var(--c)\" stroke-width=\"5\" stroke-linecap=\"round\" /><polygon points=\"339,128 348,136 339,144\" fill=\"var(--c)\" stroke=\"var(--c)\" stroke-width=\"1\" stroke-linejoin=\"round\"/><text x=\"30\" y=\"162\" font-size=\"13\" font-weight=\"500\" text-anchor=\"middle\" fill=\"var(--ink)\">−5</text><text x=\"60\" y=\"162\" font-size=\"13\" font-weight=\"500\" text-anchor=\"middle\" fill=\"var(--ink)\">−4</text><text x=\"90\" y=\"162\" font-size=\"13\" font-weight=\"500\" text-anchor=\"middle\" fill=\"var(--ink)\">−3</text><text x=\"120\" y=\"162\" font-size=\"13\" font-weight=\"500\" text-anchor=\"middle\" fill=\"var(--ink)\">−2</text><text x=\"150\" y=\"162\" font-size=\"13\" font-weight=\"500\" text-anchor=\"middle\" fill=\"var(--ink)\">−1</text><text x=\"180\" y=\"162\" font-size=\"13\" font-weight=\"500\" text-anchor=\"middle\" fill=\"var(--ink)\">0</text><text x=\"210\" y=\"162\" font-size=\"13\" font-weight=\"500\" text-anchor=\"middle\" fill=\"var(--ink)\">1</text><text x=\"240\" y=\"162\" font-size=\"13\" font-weight=\"500\" text-anchor=\"middle\" fill=\"var(--ink)\">2</text><text x=\"270\" y=\"162\" font-size=\"13\" font-weight=\"500\" text-anchor=\"middle\" fill=\"var(--ink)\">3</text><text x=\"300\" y=\"162\" font-size=\"13\" font-weight=\"500\" text-anchor=\"middle\" fill=\"var(--ink)\">4</text><text x=\"330\" y=\"162\" font-size=\"13\" font-weight=\"500\" text-anchor=\"middle\" fill=\"var(--ink)\">5</text><circle cx=\"120\" cy=\"136\" r=\"7\" fill=\"var(--c)\" stroke=\"var(--c)\" stroke-width=\"3\"/>\n</svg>",
+          "caption": "Bulatan kosong untuk \\(&lt;\\) dan \\(&gt;\\). Bulatan penuh untuk \\(\\le\\) dan \\(\\ge\\), karena angkanya sendiri ikut memenuhi."
         },
         {
-          "type": "callout",
-          "variant": "sejarah",
-          "title": "Kilas Balik Sejarah: Al-Khwarizmi Memperkenalkan Konsep Al-Jabr dan Al-Muqabala (820 M)",
-          "html": "<div class=\"history-meta\">\n  <span class=\"h-tag\">Tokoh: Muhammad ibn Musa al-Khwarizmi</span>\n  <span class=\"h-tag\">Tahun: 820 M (Baghdad)</span>\n  <span class=\"h-tag\">Karya: <i>Al-Kitab al-mukhtasar fi hisab al-jabr wal-muqabala</i></span>\n</div>\n<p>Al-Khwarizmi merumuskan dua operasi utama: <i>Al-Jabr</i> (mengembalikan/menambahkan suku negatif ke ruas lain agar bernilai positif) dan <i>Al-Muqabala</i> (menyeimbangkan suku-suku sejenis di kedua ruas). Istilah populer 'pindah ruas' yang kita gunakan di sekolah berasal langsung dari teknik <i>Al-Jabr</i> ini!</p>"
+          "type": "text",
+          "html": "<p>Kata di soal menentukan tandanya:</p>\n<table><thead><tr><th>Kata</th><th>Tanda</th></tr></thead><tbody><tr><td>paling sedikit, minimal, tidak kurang dari</td><td>\\(\\ge\\)</td></tr><tr><td>paling banyak, maksimal, tidak melebihi</td><td>\\(\\le\\)</td></tr><tr><td>lebih dari</td><td>\\(&gt;\\)</td></tr><tr><td>kurang dari</td><td>\\(&lt;\\)</td></tr></tbody></table>"
         },
         {
-          "type": "callout",
-          "variant": "definisi",
-          "title": "Definisi Konseptual: Apa Arti 'Pindah Ruas' yang Sebenarnya?",
-          "html": "<p>Miskonsepsi terbesar siswa adalah menganggap angka 'melompat' melewati tanda sama dengan:</p><ul>\n  <li><b>Prinsip Kesetaraan Ruas</b>: Apapun operasi yang dilakukan di ruas kiri (tambah, kurang, kali, bagi), hal yang sama PERSIS harus dilakukan di ruas kanan.</li>\n  <li><b>Mengapa Positif Menjadi Negatif?</b>: Jika \\(x + 5 = 12\\), kita sesungguhnya mengurangkan kedua ruas dengan 5: \\(x + 5 - 5 = 12 - 5 \\implies x = 7\\). Bukan angka 5 yang berpindah, melainkan penambahan invers aditif di kedua sisi!</li>\n  <li><b>Bentuk Baku PLSV</b>: Persamaan dengan satu variabel berpangkat satu dalam bentuk \\(ax + b = c\\) dengan \\(a \\ne 0\\).</li>\n</ul>"
+          "type": "bagian",
+          "nama": "Bedah contoh soal",
+          "ikon": "daftar",
+          "judul": "Kenapa tandanya berbalik?",
+          "utama": true
         },
         {
-          "type": "callout",
-          "variant": "rumus",
-          "title": "Formulasi Prosedur Baku Penyelesaian PLSV TKA",
-          "html": "<div class=\"fc-display\" style=\"display:flex;flex-direction:column;gap:12px;font-family:var(--display);font-size:1.05em;\">\n  <div style=\"background:var(--surface-variant);padding:10px;border-radius:8px;\"><b>1. Bentuk Umum PLSV:</b><br>\\[ ax + b = c \\iff ax = c - b \\iff x = \\frac{c - b}{a} \\; (a \\ne 0) \\]</div>\n  <div style=\"background:var(--surface-variant);padding:10px;border-radius:8px;\"><b>2. PLSV dengan Variabel di Kedua Ruas:</b><br>\\[ ax + b = cx + d \\iff (a - c)x = d - b \\iff x = \\frac{d - b}{a - c} \\]</div>\n</div>"
+          "type": "text",
+          "html": "<p>Kita tahu 2 lebih kecil daripada 5. Kalikan keduanya dengan bilangan yang sama, lalu lihat siapa yang lebih kecil sekarang.</p>"
+        },
+        {
+          "type": "alat",
+          "nama": "balik",
+          "title": "Dua bilangan dikali bilangan yang sama",
+          "caption": "<p>Pada garis bilangan, yang lebih kiri selalu lebih kecil.</p>",
+          "misi": [
+            {
+              "k": "tukar",
+              "t": "Buat bilangan yang berasal dari 5 menjadi lebih kecil daripada yang dari 2"
+            },
+            {
+              "k": "sama",
+              "t": "Buat keduanya sama besar"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Mengalikan dengan bilangan negatif mencerminkan garisnya, jadi urutannya bertukar. Menambah atau mengurangi hanya menggeser, sehingga tandanya tetap.</p>"
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Persamaan dengan pecahan",
+              "question": "<p>Tentukan \\(x\\) yang memenuhi \\(\\frac{x + 7}{4} = \\frac{2x - 1}{3}\\).</p>",
+              "steps": [
+                "<p>KPK dari 4 dan 3 adalah 12. Kalikan kedua sisi dengan 12: \\(3(x + 7) = 4(2x - 1)\\).</p>",
+                "<p>Buka kurungnya: \\(3x + 21 = 8x - 4\\).</p>",
+                "<p>Kumpulkan \\(x\\) di satu sisi: \\(25 = 5x\\), jadi \\(x = 5\\).</p>",
+                "<p>Periksa: \\(\\frac{5 + 7}{4} = 3\\) dan \\(\\frac{10 - 1}{3} = 3\\). Cocok.</p>"
+              ]
+            },
+            {
+              "judul": "Pertidaksamaan dengan koefisien negatif",
+              "question": "<p>Bilangan bulat terkecil yang memenuhi \\(-4x + 6 \\le 18\\) adalah berapa?</p>",
+              "steps": [
+                "<p>Kurangi kedua sisi dengan 6: \\(-4x \\le\\) [[12]].</p>",
+                "<p>Bagi kedua sisi dengan \\(-4\\). Karena negatif, tanda \\(\\le\\) berbalik menjadi \\(\\ge\\).</p>",
+                "<p>Diperoleh \\(x \\ge\\) [[-3|−3]].</p>",
+                "<p>Jadi bilangan bulat terkecilnya [[-3|−3]].</p>"
+              ]
+            },
+            {
+              "judul": "Dijepit dari dua sisi",
+              "question": "<p>Berapa banyak bilangan bulat \\(x\\) yang memenuhi \\(-5 &lt; 3x - 2 \\le 10\\)?</p>",
+              "jawab": "5",
+              "satuan": "bilangan",
+              "keliru": [
+                {
+                  "jawab": "6",
+                  "html": "Batas kirinya memakai tanda \\(&lt;\\), jadi \\(-1\\) tidak ikut."
+                },
+                {
+                  "jawab": "4",
+                  "html": "Periksa lagi apakah 0 dan 4 sudah kamu hitung."
+                }
+              ],
+              "bahas": "Tambahkan 2 ke ketiga bagian: \\(-3 &lt; 3x \\le 12\\). Bagi dengan 3: \\(-1 &lt; x \\le 4\\). Yang memenuhi 0, 1, 2, 3, dan 4, jadi ada 5 bilangan."
+            }
+          ]
         },
         {
           "type": "example",
-          "title": "Contoh PLSV Pecahan",
-          "question": "<p>Tentukan penyelesaian dari: (2x - 3) / 4 = (x + 1) / 3!</p>",
+          "title": "Koefisien desimal",
+          "question": "<p>Tentukan \\(x\\) yang memenuhi \\(0{,}3(x + 4) = 0{,}5x - 2\\).</p>",
           "steps": [
-            "Kalikan silang kedua ruas: 3(2x - 3) = 4(x + 1).",
-            "Jabarkan kurung: 6x - 9 = 4x + 4.",
-            "Pindahkan suku x ke kiri dan konstanta ke kanan: 6x - 4x = 4 + 9.",
-            "2x = 13  =>  x = 13 / 2 = 6,5."
+            "Kalikan kedua sisi dengan 10 supaya komanya hilang: \\(3(x + 4) = 5x - 20\\). Angka 2 ikut dikali 10.",
+            "Buka kurungnya: \\(3x + 12 = 5x - 20\\).",
+            "Pindahkan: \\(32 = 2x\\), jadi \\(x = 16\\)."
           ],
-          "answer": "Nilai x yang memenuhi adalah 6,5."
-        },
-        {
-          "type": "check",
-          "title": "Cek Pemahaman",
-          "question": "Nilai x yang memenuhi persamaan 3(x - 2) = 2(x + 3) adalah ....",
-          "options": {
-            "A": "0",
-            "B": "6",
-            "C": "12",
-            "D": "15"
-          },
-          "answer": "C",
-          "hint": "3x - 6 = 2x + 6  =>  3x - 2x = 6 + 6  =>  x = 12.",
-          "explanation": "Pilihan C benar."
-        }
-      ]
-    },
-    {
-      "id": "ptlsv-aturan-balik-tanda-negatif",
-      "title": "Pertidaksamaan Linear Satu Variabel (PTLSV) dan Aturan Balik Tanda Negatif",
-      "kind": "artikel",
-      "duration": "5 menit",
-      "blocks": [
-        {
-          "type": "text",
-          "html": "<h3>Hukum Emas Pertidaksamaan: Perkalian/Pembagian Negatif</h3>\n<p><i>\"Jika kedua ruas suatu pertidaksamaan dikalikan atau dibagi dengan bilangan negatif, maka <b>TANDA KETAKSAMAAN WAJIB DIBALIKKAN</b> (\\(<\\) menjadi \\(>\\); \\(\\le\\) menjadi \\(\\ge\\)).\"</i></p>"
-        },
-        {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Batas Kecepatan Maksimum Tol dan Aturan Balik Tanda Negatif",
-          "html": "<p>Rambu lalu lintas jalan tol menuliskan batas kecepatan: \\(v \\le 100\\text{ km/jam}\\). Ini adalah pertidaksamaan karena jawabannya bukan hanya 1 angka pasti, melainkan sebuah rentang nilai.</p><p>Namun ada keanehan matematika yang sering menjebak siswa: Kita semua tahu bahwa \\(2 < 5\\). Namun jika kedua bilangan dikalikan dengan \\(-1\\), apakah \\(-2 < -5\\)? <b>SALAH BESAR!</b> Pada garis bilangan, \\(-2\\) berada di sebelah kanan \\(-5\\), sehingga \\(-2 > -5\\)! Mengapa tanda pertidaksamaan harus berbalik arah saat dikali bilangan negatif?</p>"
-        },
-        {
-          "type": "callout",
-          "variant": "sejarah",
-          "title": "Kilas Balik Sejarah: Thomas Harriot dan Simbol Ketaksamaan Modern (1631)",
-          "html": "<div class=\"history-meta\">\n  <span class=\"h-tag\">Tokoh: Thomas Harriot</span>\n  <span class=\"h-tag\">Tahun: 1631 M (Inggris)</span>\n  <span class=\"h-tag\">Karya: <i>Artis Analyticae Praxis ad Aequationes Algebraicas Resolvendas</i></span>\n</div>\n<p>Thomas Harriot adalah matematikawan dan astronom Inggris yang pertama kali memperkenalkan simbol lebih kecil dari (\\(<\\)) dan lebih besar dari (\\(>\\)). Simbol intuitif ini menggantikan deskripsi verbal yang panjang dan memungkinkan ilmuwan memodelkan batas toleransi fisika dan batas ketidaksamaan secara ringkas.</p>"
-        },
-        {
-          "type": "callout",
-          "variant": "definisi",
-          "title": "Definisi Konseptual: Garis Bilangan dan Aturan Balik Arah Pengali Negatif",
-          "html": "<p>Prinsip krusial pertidaksamaan linear satu variabel (PTLSV):</p><ul>\n  <li><b>Representasi Garis Bilangan</b>: Tanda ketat (\\(<, >\\)) digambarkan dengan <b>lingkaran kosong (berlubang)</b> karena titik batas tidak termasuk. Tanda tak-ketat (\\(\\le, \\ge\\)) digambarkan dengan <b>lingkaran penuh (hitam)</b>.</li>\n  <li><b>Hukum Pembalikan Tanda</b>: Tanda pertidaksamaan <b>WAJIB DIBALIK</b> (\\(< \\leftrightarrow >\\), \\(\\le \\leftrightarrow \\ge\\)) HANYA JIKA kedua ruas <b>dikalikan atau dibagi dengan bilangan negatif</b>.</li>\n  <li>Jika kedua ruas hanya ditambah atau dikurang, tanda pertidaksamaan <b>TIDAK BERUBAH</b> sama sekali.</li>\n</ul>"
-        },
-        {
-          "type": "callout",
-          "variant": "rumus",
-          "title": "Formulasi Utama Aturan Operasi PTLSV TKA",
-          "html": "<div class=\"fc-display\" style=\"display:flex;flex-direction:column;gap:12px;font-family:var(--display);font-size:1.05em;\">\n  <div style=\"background:var(--surface-variant);padding:10px;border-radius:8px;\"><b>1. Operasi Penjumlahan & Pengurangan (Tanda Tetap):</b><br>\\[ x + c < d \\iff x < d - c \\]</div>\n  <div style=\"background:var(--surface-variant);padding:10px;border-radius:8px;\"><b>2. Operasi Perkalian/Pembagian dengan Bilangan Negatif (Tanda Berbalik!):</b><br>\\[ -kx \\le c \\iff x \\ge -\\frac{c}{k} \\quad (k > 0) \\]</div>\n</div>"
+          "answer": "\\(x = 16\\)"
         },
         {
           "type": "example",
-          "title": "Contoh Pembalikan Tanda PTLSV",
-          "question": "<p>Tentukan himpunan penyelesaian dari: 5 - 3x ≤ 17 untuk x bilangan bulat!</p>",
+          "title": "Pertidaksamaan dengan dua pecahan",
+          "question": "<p>Tentukan penyelesaian \\(\\frac{x + 2}{3} - \\frac{x - 1}{4} \\le 1\\).</p>",
           "steps": [
-            "Kurangkan kedua ruas dengan 5: -3x ≤ 17 - 5  =>  -3x ≤ 12.",
-            "Bagi kedua ruas dengan -3 (TANDA HARUS DIBALIK DARI ≤ MENJADI ≥): x ≥ 12 / (-3).",
-            "x ≥ -4.",
-            "HP = { -4, -3, -2, -1, 0, 1, 2, ... }."
+            "Kalikan semua suku dengan 12: \\(4(x + 2) - 3(x - 1) \\le 12\\).",
+            "Tanda kurang berlaku untuk seluruh isi kurung: \\(4x + 8 - 3x + 3 \\le 12\\).",
+            "Sederhanakan: \\(x + 11 \\le 12\\), jadi \\(x \\le 1\\)."
           ],
-          "answer": "Himpunan penyelesaian adalah x ≥ -4."
+          "answer": "\\(x \\le 1\\)"
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Satu tanda yang terlewat"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Tanda kurang di depan kurung",
+              "salah": "\\(5 - 2(x - 3)\\) menjadi \\(5 - 2x - 6\\)",
+              "benar": "\\(5 - 2(x - 3)\\) menjadi \\(5 - 2x + 6\\)",
+              "html": "<p>Yang dikalikan adalah \\(-2\\), dan \\(-2 \\times (-3)\\) hasilnya positif 6.</p>"
+            },
+            {
+              "judul": "Membalik tanda padahal pembaginya positif",
+              "salah": "Ada bilangan negatif di soal, jadi jawabannya \\(x &lt; -4\\)",
+              "benar": "Dari \\(3x &gt; -12\\) diperoleh \\(x &gt; -4\\), karena pembaginya 3",
+              "html": "<p>Yang membalik tanda adalah <b>pembaginya</b> yang negatif. Hasil yang negatif tidak berpengaruh.</p>"
+            },
+            {
+              "judul": "Lebih dari bukan paling sedikit",
+              "salah": "\\(x &gt; 6\\) berarti bilangan bulat terkecilnya 6",
+              "benar": "\\(x &gt; 6\\) berarti bilangan bulat terkecilnya 7",
+              "html": "<p>Angka 6 hanya ikut kalau tandanya \\(\\ge\\).</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Latihan berwaktu",
+          "ikon": "daftar",
+          "judul": "Tiga soal, 7,5 menit"
         },
         {
           "type": "check",
-          "title": "Cek Pemahaman",
-          "question": "Penyelesaian dari -2x + 4 > 10 adalah ....",
+          "question": "<p>Nilai \\(x\\) yang memenuhi \\(4(x - 3) + 9 = x + 12\\) adalah&nbsp;…</p>",
           "options": {
-            "A": "x > -3",
-            "B": "x < -3",
-            "C": "x > 3",
-            "D": "x < 3"
+            "A": "3",
+            "B": "5",
+            "C": "6",
+            "D": "11"
           },
           "answer": "B",
-          "hint": "-2x > 10 - 4  =>  -2x > 6. Bagi dengan -2 (balikkan tanda): x < -3.",
-          "explanation": "Pilihan B benar."
+          "hint": "Buka kurungnya, lalu gabungkan \\(-12\\) dan 9.",
+          "explanation": "\\(4x - 12 + 9 = x + 12\\), jadi \\(4x - 3 = x + 12\\). Maka \\(3x = 15\\) dan \\(x = 5\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Penyelesaian dari \\(-3x + 4 \\ge 19\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(x \\ge -5\\)",
+            "B": "\\(x \\ge 5\\)",
+            "C": "\\(x \\le 5\\)",
+            "D": "\\(x \\le -5\\)"
+          },
+          "answer": "D",
+          "hint": "Di langkah terakhir kamu membagi dengan bilangan apa?",
+          "explanation": "\\(-3x \\ge 15\\). Dibagi \\(-3\\), tandanya berbalik menjadi \\(x \\le -5\\). Uji dengan \\(x = -6\\): \\(18 + 4 = 22\\), memang tidak kurang dari 19."
+        },
+        {
+          "type": "check",
+          "question": "<p>Sebuah timbangan seimbang. Di kiri ada 5 kotak dan beban 3&nbsp;kg, di kanan ada 2 kotak dan beban 21&nbsp;kg. Semua kotak sama berat. Berapa berat satu kotak?</p>",
+          "options": {
+            "A": "6&nbsp;kg",
+            "B": "8&nbsp;kg",
+            "C": "9&nbsp;kg",
+            "D": "18&nbsp;kg"
+          },
+          "answer": "A",
+          "hint": "Ambil 2 kotak dari kedua sisi. Apa yang tersisa?",
+          "explanation": "Setelah 2 kotak dan 3&nbsp;kg diambil dari kedua sisi, tersisa 3 kotak yang seimbang dengan 18&nbsp;kg. Jadi satu kotak 6&nbsp;kg."
         }
       ]
     },
     {
       "id": "spldv-tiga-metode-penyelesaian",
-      "title": "Sistem Persamaan Linear Dua Variabel (SPLDV): Grafik, Substitusi, dan Eliminasi",
+      "title": "Dua Persamaan Sekaligus",
       "kind": "simulasi",
-      "duration": "8 menit",
+      "duration": "14 menit",
+      "ringkas": "Dua persamaan, dua variabel. Kadang jawabannya satu, kadang tidak ada, dan kadang kamu bahkan tidak perlu mencari keduanya.",
+      "pola": "tka",
+      "skrip": "persamaan",
+      "lama": [
+        "spldv-pecahan-dan-kasus-khusus"
+      ],
+      "soal": [
+        [
+          7,
+          9,
+          10
+        ],
+        [
+          4,
+          11,
+          12,
+          14
+        ],
+        [
+          5,
+          11,
+          12,
+          15
+        ]
+      ],
       "blocks": [
         {
+          "type": "bagian",
+          "nama": "Peta konsep",
+          "ikon": "percabangan",
+          "judul": "Pilih jalan yang paling pendek"
+        },
+        {
           "type": "text",
-          "html": "<h3>Tiga Metode Penyelesaian SPLDV</h3>\n<ol>\n  <li><b>Metode Grafik</b>: Mencari titik potong dua garis pada koordinat kartesius.</li>\n  <li><b>Metode Substitusi</b>: Menyatakan satu variabel dalam variabel lain lalu memasukkannya ke persamaan kedua.</li>\n  <li><b>Metode Eliminasi (Gabungan)</b>: Menyamakan koefisien satu variabel lalu mengurangkan/menjumlahkan kedua persamaan (metode paling cepat dan praktis).</li>\n</ol>"
+          "html": "<table><thead><tr><th>Tanda di soal</th><th>Jalan tercepat</th></tr></thead><tbody><tr><td>Ada variabel tanpa koefisien, misalnya \\(x - 2y = 1\\)</td><td><a href=\"bab.html?bab=Kelas9%2FMatematika%2F01%20Sistem%20Persamaan%20Linear%20Dua%20Variabel&amp;p=metode-substitusi-spldv\">Substitusi</a></td></tr><tr><td>Koefisiennya sama atau mudah disamakan</td><td><a href=\"bab.html?bab=Kelas9%2FMatematika%2F01%20Sistem%20Persamaan%20Linear%20Dua%20Variabel&amp;p=metode-eliminasi-spldv\">Eliminasi</a></td></tr><tr><td>Ada gambar dua garis</td><td><a href=\"bab.html?bab=Kelas9%2FMatematika%2F01%20Sistem%20Persamaan%20Linear%20Dua%20Variabel&amp;p=metode-grafik-spldv\">Baca titik potongnya</a></td></tr><tr><td>Yang ditanya \\(x + y\\) atau \\(x - y\\)</td><td>Jumlahkan atau kurangkan kedua persamaannya</td></tr><tr><td>Variabel di penyebut</td><td>Misalkan \\(p = \\frac1x\\) dan \\(q = \\frac1y\\)</td></tr><tr><td>Penyelesaiannya sudah diketahui, yang dicari \\(a\\) dan \\(b\\)</td><td>Masukkan \\(x\\) dan \\(y\\) ke persamaannya</td></tr></tbody></table>\n<p>Banyak penyelesaian terlihat dari <a href=\"bab.html?bab=Kelas9%2FMatematika%2F01%20Sistem%20Persamaan%20Linear%20Dua%20Variabel&amp;p=spldv-bentuk-khusus\">perbandingan koefisiennya</a>.</p>"
         },
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Membeli Paket Alat Tulis Tanpa Tahu Harga Satuan",
-          "html": "<p>Budi membeli 2 buku tulis dan 3 pensil seharga Rp 17.000. Di toko yang sama, Ani membeli 3 buku tulis dan 1 pensil seharga Rp 15.000. Pemilik toko tidak mencantumkan harga per barang pada nota.</p><p>Bagaimana cara mengetahui harga 1 buku tulis dan 1 pensil secara pasti tanpa menebak-nebak? <b>Sistem Persamaan Linear Dua Variabel (SPLDV)</b> memungkinkan kita mengisolasi dan melenyapkan salah satu variabel untuk mengungkap harga satuan dalam 3 langkah mudah!</p>"
-        },
-        {
-          "type": "callout",
-          "variant": "sejarah",
-          "title": "Kilas Balik Sejarah: Matematikawan Dinasti Han dan Metode Menghilangkan Variabel (150 SM)",
-          "html": "<div class=\"history-meta\">\n  <span class=\"h-tag\">Karya: <i>Jiuzhang Suanshu (Sembilan Bab tentang Seni Matematika)</i></span>\n  <span class=\"h-tag\">Tahun: Sekitar 150 SM (Tiongkok Kuno)</span>\n  <span class=\"h-tag\">Bab: Bab VIII - Fangcheng (Susunan Persegi Baris-Kolom)</span>\n</div>\n<p>Lebih dari seribu tahun sebelum bangsa Eropa mengenal sistem persamaan linear, para cendekiawan Tiongkok kuno meletakkan batang-batang bambu hitung di atas papan catur untuk menyusun koefisien persamaan. Mereka menemukan metode eliminasi sistematis untuk menyelesaikan masalah pencampuran beras dan harga komoditas.</p>"
-        },
-        {
-          "type": "callout",
-          "variant": "definisi",
-          "title": "Definisi Konseptual: Tiga Metode Pemecahan SPLDV (Grafik, Substitusi, Eliminasi)",
-          "html": "<p>Tiga strategi taktis menyelesaikan SPLDV:</p><ul>\n  <li><b>Metode Grafik</b>: Menggambar kedua garis lurus pada bidang Cartesius. Solusi adalah <b>koordinat titik potong</b> \\((x, y)\\) kedua garis.</li>\n  <li><b>Metode Substitusi</b>: Menyatakan salah satu variabel ke dalam bentuk variabel lain (misal: \\(y = 15.000 - 3x\\)), lalu memasukkannya ke persamaan yang lain.</li>\n  <li><b>Metode Eliminasi</b>: Menyamakan koefisien salah satu variabel dengan perkalian silang, lalu menjumlahkan atau mengurangkan kedua persamaan untuk mengeliminasi (menghilangkan) variabel tersebut.</li>\n</ul>"
+          "type": "svg",
+          "svg": "<svg class=\"gambar\" viewBox=\"0 0 360 158\" role=\"img\" aria-label=\"Tiga pasang garis: berpotongan punya satu penyelesaian, sejajar tidak punya, dan berimpit punya tak hingga\" font-family=\"var(--font)\">\n<rect x=\"8\" y=\"8\" width=\"108\" height=\"100\" rx=\"10\" fill=\"var(--surface-2)\" stroke=\"none\" stroke-width=\"1.6\"/><line x1=\"22\" y1=\"94\" x2=\"102\" y2=\"22\" stroke=\"var(--c)\" stroke-width=\"3\" stroke-linecap=\"round\" /><line x1=\"22\" y1=\"30\" x2=\"102\" y2=\"86\" stroke=\"var(--warn)\" stroke-width=\"3\" stroke-linecap=\"round\" /><circle cx=\"58.5\" cy=\"57\" r=\"5\" fill=\"var(--ok)\"/><text x=\"62\" y=\"130\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--ink)\">Berpotongan</text><text x=\"62\" y=\"149\" font-size=\"13\" font-weight=\"500\" text-anchor=\"middle\" fill=\"var(--ink)\">satu</text><rect x=\"126\" y=\"8\" width=\"108\" height=\"100\" rx=\"10\" fill=\"var(--surface-2)\" stroke=\"none\" stroke-width=\"1.6\"/><line x1=\"138\" y1=\"80\" x2=\"208\" y2=\"20\" stroke=\"var(--c)\" stroke-width=\"3\" stroke-linecap=\"round\" /><line x1=\"154\" y1=\"98\" x2=\"224\" y2=\"38\" stroke=\"var(--warn)\" stroke-width=\"3\" stroke-linecap=\"round\" /><text x=\"180\" y=\"130\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--ink)\">Sejajar</text><text x=\"180\" y=\"149\" font-size=\"13\" font-weight=\"500\" text-anchor=\"middle\" fill=\"var(--ink)\">tidak ada</text><rect x=\"244\" y=\"8\" width=\"108\" height=\"100\" rx=\"10\" fill=\"var(--surface-2)\" stroke=\"none\" stroke-width=\"1.6\"/><line x1=\"260\" y1=\"92\" x2=\"336\" y2=\"24\" stroke=\"var(--warn)\" stroke-width=\"5\" stroke-linecap=\"round\" /><line x1=\"260\" y1=\"92\" x2=\"336\" y2=\"24\" stroke=\"var(--c)\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-dasharray=\"9 8\"/><text x=\"298\" y=\"130\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--ink)\">Berimpit</text><text x=\"298\" y=\"149\" font-size=\"13\" font-weight=\"500\" text-anchor=\"middle\" fill=\"var(--ink)\">tak hingga</text>\n</svg>",
+          "caption": "Dua garis berpotongan di satu titik, sejajar, atau berimpit."
         },
         {
           "type": "callout",
           "variant": "rumus",
-          "title": "Formulasi Bentuk Baku SPLDV & Taktik Eliminasi TKA",
-          "html": "<div class=\"fc-display\" style=\"display:flex;flex-direction:column;gap:12px;font-family:var(--display);font-size:1.05em;\">\n  <div style=\"background:var(--surface-variant);padding:10px;border-radius:8px;\"><b>1. Bentuk Baku SPLDV:</b><br>\\[ \\begin{cases} a_1 x + b_1 y = c_1 \\\\ a_2 x + b_2 y = c_2 \\end{cases} \\]</div>\n  <div style=\"background:var(--surface-variant);padding:10px;border-radius:8px;\"><b>2. Taktik Menentukan Tanda Operasi Eliminasi:</b><br>\n  Jika tanda koefisien variabel target <b>SAMA</b> (keduanya positif atau keduanya negatif) &rarr; <b>KURANGKAN (-)</b>.<br>\n  Jika tanda koefisien variabel target <b>BERBEDA</b> (satu positif, satu negatif) &rarr; <b>JUMLAHKAN (+)</b>.</div>\n</div>"
+          "title": "Untuk \\(a_1x + b_1y = c_1\\) dan \\(a_2x + b_2y = c_2\\)",
+          "html": "<p>Tidak ada penyelesaian (sejajar):</p>\n\\[\\frac{a_1}{a_2} = \\frac{b_1}{b_2} \\ne \\frac{c_1}{c_2}\\]\n<p>Tak hingga banyak (berimpit):</p>\n\\[\\frac{a_1}{a_2} = \\frac{b_1}{b_2} = \\frac{c_1}{c_2}\\]\n<p>Selain itu, tepat satu penyelesaian.</p>"
         },
         {
-          "type": "sim",
-          "src": "../../../Kelas9/Matematika/01 Sistem Persamaan Linear Dua Variabel/sim/eliminasi.html",
-          "title": "Simulasi Eliminasi SPLDV",
-          "height": 520,
-          "caption": "Atur koefisien persamaan linear dua variabel dan amati langkah eliminasi aljabar."
+          "type": "bagian",
+          "nama": "Bedah contoh soal",
+          "ikon": "daftar",
+          "judul": "Geser satu garis, lihat jawabannya",
+          "utama": true
+        },
+        {
+          "type": "text",
+          "html": "<p>Garis jingga tetap, yaitu \\(x + y = 6\\). Garis biru bisa kamu atur kemiringan dan titik potongnya dengan sumbu tegak.</p>"
+        },
+        {
+          "type": "alat",
+          "nama": "duagaris",
+          "title": "Di mana keduanya bertemu?",
+          "caption": "<p>Titik potong adalah satu-satunya pasangan yang memenuhi kedua persamaan.</p>",
+          "misi": [
+            {
+              "k": "potong",
+              "t": "Buat kedua garis berpotongan di titik (2, 4)"
+            },
+            {
+              "k": "sejajar",
+              "t": "Buat sistem yang tidak punya penyelesaian"
+            },
+            {
+              "k": "berimpit",
+              "t": "Buat sistem yang penyelesaiannya tak hingga banyak"
+            }
+          ]
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Eliminasi",
+              "question": "<p>Tentukan penyelesaian \\(3x + 2y = 16\\) dan \\(2x - y = 6\\).</p>",
+              "steps": [
+                "<p>Samakan koefisien \\(y\\). Kalikan persamaan kedua dengan 2: \\(4x - 2y = 12\\).</p>",
+                "<p>Tanda \\(y\\) berlawanan, jadi <b>jumlahkan</b>: \\(7x = 28\\), maka \\(x = 4\\).</p>",
+                "<p>Masukkan ke persamaan kedua: \\(8 - y = 6\\), maka \\(y = 2\\).</p>",
+                "<p>Periksa di persamaan pertama: \\(3 \\times 4 + 2 \\times 2 = 16\\). Cocok.</p>"
+              ]
+            },
+            {
+              "judul": "Variabel di penyebut",
+              "question": "<p>Diketahui \\(\\frac1x + \\frac1y = \\frac{7}{12}\\) dan \\(\\frac1x - \\frac1y = \\frac{1}{12}\\). Tentukan \\(x\\) dan \\(y\\).</p>",
+              "steps": [
+                "<p>Misalkan \\(p = \\frac1x\\) dan \\(q = \\frac1y\\). Jumlahkan: \\(2p = \\frac{8}{12}\\), jadi \\(p = \\frac13\\).</p>",
+                "<p>Balikkan untuk mendapat \\(x =\\) [[3]].</p>",
+                "<p>\\(q = \\frac{7}{12} - \\frac{4}{12} = \\frac{3}{12}\\), jadi \\(y =\\) [[4]].</p>",
+                "<p>Kalau yang ditanya \\(x + y\\), jawabannya [[7]].</p>"
+              ]
+            },
+            {
+              "judul": "Langsung ke yang ditanya",
+              "question": "<p>Diketahui \\(5x + 3y = 31\\) dan \\(3x + 5y = 25\\). Berapa nilai \\(x + y\\)?</p>",
+              "jawab": "7",
+              "keliru": [
+                {
+                  "jawab": "56",
+                  "html": "Itu \\(8x + 8y\\). Bagi dengan 8."
+                },
+                {
+                  "jawab": "3",
+                  "html": "Itu \\(x - y\\). Kali ini jumlahkan kedua persamaannya, jangan dikurangkan."
+                },
+                {
+                  "jawab": "10",
+                  "html": "Itu \\(x \\times y\\). Yang ditanya jumlahnya."
+                }
+              ],
+              "bahas": "Jumlahkan keduanya: \\(8x + 8y = 56\\), jadi \\(x + y = 7\\). Nilai \\(x\\) dan \\(y\\) tidak perlu dicari."
+            }
+          ]
         },
         {
           "type": "example",
-          "title": "Contoh Terpandu: Pemecahan Masalah Sistem Persamaan Linear Dua Variabe",
-          "question": "<p>Diberikan permasalahan terkait konsep Sistem Persamaan Linear Dua Variabel (SPLDV): Grafik, Substitusi, dan Eliminasi. Bagaimanakah langkah analisis yang sistematis dan benar untuk memecahkan persoalan ini?</p>",
+          "title": "Koefisien yang belum diketahui",
+          "question": "<p>Sistem \\(ax + 3y = 14\\) dan \\(2x + by = 2\\) punya penyelesaian \\(x = 4\\) dan \\(y = -2\\). Berapa \\(a\\) dan \\(b\\)?</p>",
           "steps": [
-            "Langkah 1 (Identifikasi Informasi): Tuliskan seluruh besaran atau variabel yang diketahui dari soal dan tetapkan target yang dicari.",
-            "Langkah 2 (Pilih Prinsip / Rumus Kunci): Gunakan persamaan Bentuk Baku Persamaan & Pertidaksamaan Linear Satu Variabel yang menghubungkan variabel-variabel tersebut.",
-            "Langkah 3 (Substitusi dan Komputasi): Masukkan nilai-nilai numerik ke dalam persamaan dan lakukan perhitungan aljabar secara cermat.",
-            "Langkah 4 (Evaluasi Fisis / Matematis): Verifikasi kebenaran satuan dan pastikan hasil akhir masuk akal secara logika nalar."
+            "Masukkan ke persamaan pertama: \\(4a - 6 = 14\\), jadi \\(a = 5\\).",
+            "Masukkan ke persamaan kedua: \\(8 - 2b = 2\\), jadi \\(b = 3\\).",
+            "Kalau penyelesaiannya diberikan lewat sistem lain, selesaikan sistem itu dulu."
           ],
-          "answer": "Dengan menerapkan prinsip dasar Definisi Konseptual: Variabel, Suku Sejenis & Persamaan Linear, solusi diperoleh secara terstruktur dan tepat."
+          "answer": "\\(a = 5\\) dan \\(b = 3\\)"
+        },
+        {
+          "type": "example",
+          "title": "Sistem tanpa penyelesaian",
+          "question": "<p>Berapa nilai \\(k\\) supaya \\(3x - 2y = 5\\) dan \\(9x + ky = 4\\) tidak punya penyelesaian?</p>",
+          "steps": [
+            "Perbandingan koefisien \\(x\\) adalah \\(3 : 9\\), jadi persamaan kedua 3 kali yang pertama di ruas kiri.",
+            "Koefisien \\(y\\) harus ikut 3 kali: \\(k = 3 \\times (-2) = -6\\).",
+            "Periksa ruas kanan: \\(3 \\times 5 = 15\\), bukan 4. Garisnya sejajar, tidak berimpit."
+          ],
+          "answer": "\\(k = -6\\)"
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Hampir selesai"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Mengurangkan suku negatif",
+              "salah": "\\((2x + 3y) - (2x - y) = 2y\\)",
+              "benar": "\\((2x + 3y) - (2x - y) = 4y\\)",
+              "html": "<p>Mengurangi \\(-y\\) berarti menambah \\(y\\).</p>"
+            },
+            {
+              "judul": "Berhenti di x",
+              "salah": "Memilih jawaban begitu \\(x\\) ditemukan",
+              "benar": "Baca lagi: yang ditanya \\(x\\), \\(y\\), atau gabungannya?",
+              "html": "<p>Nilai \\(x\\) sering sengaja ditaruh sebagai pilihan yang salah.</p>"
+            },
+            {
+              "judul": "Hanya melihat ruas kiri",
+              "salah": "Koefisiennya sebanding, jadi pasti tidak ada penyelesaian",
+              "benar": "Bandingkan juga ruas kanannya",
+              "html": "<p>Kalau ruas kanannya ikut sebanding, kedua persamaan itu garis yang sama dan penyelesaiannya tak hingga banyak.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Latihan berwaktu",
+          "ikon": "daftar",
+          "judul": "Tiga soal, 7,5 menit"
         },
         {
           "type": "check",
-          "question": "Manakah pernyataan berikut yang paling tepat dan selaras dengan prinsip konsep Sistem Persamaan Linear Dua Variabel (SPLDV): Grafik, Substitusi, dan Eliminasi?",
+          "question": "<p>Sistem \\(ax + by = 11\\) dan \\(bx + ay = 13\\) punya penyelesaian \\(x = 3\\) dan \\(y = 1\\). Berapa \\(a + b\\)?</p>",
           "options": {
-            "A": "Konsep tersebut hanya berlaku pada kondisi ideal tertentu dan tidak dapat diuji secara eksperimen.",
-            "B": "Prinsip tersebut diturunkan secara logis dari hukum-hukum fundamental dan terbukti konsisten melalui observasi empiris.",
-            "C": "Nilai variabel dalam konsep tersebut selalu konstan di segala lingkungan tanpa dipengaruhi parameter lain.",
-            "D": "Konsep ini bertentangan dengan prinsip kekekalan energi dan massa.",
-            "E": "Persamaan matematisnya hanya berlaku untuk bilangan bulat negatif."
+            "A": "4",
+            "B": "5",
+            "C": "6",
+            "D": "24"
+          },
+          "answer": "C",
+          "hint": "Masukkan \\(x\\) dan \\(y\\), lalu jumlahkan kedua persamaannya.",
+          "explanation": "\\(3a + b = 11\\) dan \\(a + 3b = 13\\). Dijumlahkan menjadi \\(4a + 4b = 24\\), jadi \\(a + b = 6\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Garis \\(2x + y = 9\\) dan garis \\(x - y = 3\\) berpotongan di titik&nbsp;…</p>",
+          "options": {
+            "A": "(1, 4)",
+            "B": "(4, 1)",
+            "C": "(3, 3)",
+            "D": "(5, 2)"
           },
           "answer": "B",
-          "explanation": "Jawaban yang tepat adalah B. Dalam sains dan matematika, prinsip Sistem Persamaan Linear Dua Variabel (SPLDV): Grafik, Substitusi, dan Eliminasi memiliki landasan penalaran yang kokoh dan diverifikasi secara ilmiah. Opsi A keliru karena konsep sains dapat diuji empiris. Opsi C keliru karena variabel selalu bergantung pada kondisi batas. Opsi D keliru karena hukum alam selalu mematuhi asas kekekalan. Opsi E tidak berdasar.",
-          "hint": "Cari pernyataan yang mencerminkan sifat ilmiah berbasis bukti dan penalaran logis."
-        }
-      ]
-    },
-    {
-      "id": "spldv-pecahan-dan-kasus-khusus",
-      "title": "SPLDV Pecahan Aljabar dan Kasus Khusus Tak Hingga / Tidak Ada Solusi",
-      "kind": "artikel",
-      "duration": "6 menit",
-      "blocks": [
-        {
-          "type": "text",
-          "html": "<h3>Substitusi Variabel Pembantu pada SPLDV Pecahan</h3>\n<p>Jika variabel berada di penyebut seperti \\(\\frac{2}{x} + \\frac{3}{y} = 8\\), misalkan \\(u = \\frac{1}{x}\\) dan \\(v = \\frac{1}{y}\\) untuk mengubahnya menjadi SPLDV linear biasa.</p>"
-        },
-        {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Jalur Kereta Api Sejajar yang Tak Pernah Bertemu",
-          "html": "<p>Dua rel kereta api dirancang sejajar dengan persamaan \\(2x + 3y = 6\\) dan \\(2x + 3y = 12\\). Di manakah kedua rel akan berpotongan? Jawabannya: <b>TIDAK DI MANA-MANA!</b> Kedua garis sejajar tidak memiliki titik potong, yang berarti sistem persamaan tersebut <b>TIDAK MEMILIKI SOLUSI</b>.</p><p>Di sisi lain, jika dua persamaan garis ternyata berhimpit pada jalur yang sama, titik potongnya ada di sepanjang garis: <b>TAK HINGGA BANYAK SOLUSI</b>! Memahami kasus khusus ini mencegah siswa terjebak dalam hitungan sia-sia pada soal ujian TKA.</p>"
-        },
-        {
-          "type": "callout",
-          "variant": "sejarah",
-          "title": "Kilas Balik Sejarah: Gabriel Cramer dan Uji Konsistensi Persamaan (1750)",
-          "html": "<div class=\"history-meta\">\n  <span class=\"h-tag\">Tokoh: Gabriel Cramer</span>\n  <span class=\"h-tag\">Tahun: 1750 M (Jenewa, Swiss)</span>\n  <span class=\"h-tag\">Karya: <i>Introduction à l'analyse des lignes courbes algébriques</i></span>\n</div>\n<p>Cramer menemukan bahwa dengan membandingkan rasio koefisien persamaan aljabar tanpa perlu menggambar grafiknya, kita dapat seketika mengetahui apakah suatu sistem memiliki satu solusi unik, tak hingga banyak solusi, atau tidak konsisten (tanpa solusi).</p>"
-        },
-        {
-          "type": "callout",
-          "variant": "definisi",
-          "title": "Definisi Konseptual: Tiga Kondisi Geometris SPLDV & Variabel Pembantu Pecahan",
-          "html": "<p>Aturan uji perbandingan rasio koefisien:</p><ul>\n  <li><b>Tepat Satu Solusi (Garis Berpotongan)</b>: \\(\\frac{a_1}{a_2} \\ne \\frac{b_1}{b_2}\\). Garis memiliki kemiringan gradien berbeda.</li>\n  <li><b>Tidak Ada Solusi (Garis Sejajar)</b>: \\(\\frac{a_1}{a_2} = \\frac{b_1}{b_2} \\ne \\frac{c_1}{c_2}\\). Garis sejajar namun konstanta berbeda (gradien sama, titik potong sumbu Y berbeda).</li>\n  <li><b>Tak Hingga Solusi (Garis Berhimpit)</b>: \\(\\frac{a_1}{a_2} = \\frac{b_1}{b_2} = \\frac{c_1}{c_2}\\). Persamaan kedua sesungguhnya adalah kelipatan bulat dari persamaan pertama.</li>\n  <li><b>Pecahan Aljabar (\\(\\frac{1}{x}, \\frac{1}{y}\\))</b>: Gunakan variabel pemisalan baru: \\(u = \\frac{1}{x}\\) dan \\(v = \\frac{1}{y}\\) agar kembali menjadi sistem linear sederhana!</li>\n</ul>"
-        },
-        {
-          "type": "callout",
-          "variant": "rumus",
-          "title": "Formulasi Uji Rasio Koefisien & Substitusi Variabel Pecahan",
-          "html": "<div class=\"fc-display\" style=\"display:flex;flex-direction:column;gap:12px;font-family:var(--display);font-size:1.05em;\">\n  <div style=\"background:var(--surface-variant);padding:10px;border-radius:8px;\"><b>1. Uji Rasio Status Solusi SPLDV:</b><br>\n  Satu Solusi: \\(\\frac{a_1}{a_2} \\ne \\frac{b_1}{b_2}\\)<br>\n  Tidak Ada Solusi (Sejajar): \\(\\frac{a_1}{a_2} = \\frac{b_1}{b_2} \\ne \\frac{c_1}{c_2}\\)<br>\n  Tak Hingga Solusi (Berhimpit): \\(\\frac{a_1}{a_2} = \\frac{b_1}{b_2} = \\frac{c_1}{c_2}\\)</div>\n  <div style=\"background:var(--surface-variant);padding:10px;border-radius:8px;\"><b>2. Transformasi Bentuk Pecahan:</b><br>\\[ \\frac{a}{x} + \\frac{b}{y} = c \\implies au + bv = c \\quad \\left(u = \\frac{1}{x}, v = \\frac{1}{y}\\right) \\]</div>\n</div>"
-        },
-        {
-          "type": "example",
-          "title": "Contoh Terpandu: Pemecahan Masalah SPLDV Pecahan Aljabar dan Kasus Khu",
-          "question": "<p>Diberikan permasalahan terkait konsep SPLDV Pecahan Aljabar dan Kasus Khusus Tak Hingga / Tidak Ada Solusi. Bagaimanakah langkah analisis yang sistematis dan benar untuk memecahkan persoalan ini?</p>",
-          "steps": [
-            "Langkah 1 (Identifikasi Informasi): Tuliskan seluruh besaran atau variabel yang diketahui dari soal dan tetapkan target yang dicari.",
-            "Langkah 2 (Pilih Prinsip / Rumus Kunci): Gunakan persamaan Bentuk Baku Persamaan & Pertidaksamaan Linear Satu Variabel yang menghubungkan variabel-variabel tersebut.",
-            "Langkah 3 (Substitusi dan Komputasi): Masukkan nilai-nilai numerik ke dalam persamaan dan lakukan perhitungan aljabar secara cermat.",
-            "Langkah 4 (Evaluasi Fisis / Matematis): Verifikasi kebenaran satuan dan pastikan hasil akhir masuk akal secara logika nalar."
-          ],
-          "answer": "Dengan menerapkan prinsip dasar Definisi Konseptual: Variabel, Suku Sejenis & Persamaan Linear, solusi diperoleh secara terstruktur dan tepat."
+          "hint": "Titiknya harus memenuhi kedua persamaan.",
+          "explanation": "Jumlahkan: \\(3x = 12\\), jadi \\(x = 4\\) dan \\(y = 1\\). Titik (3, 3) memenuhi persamaan pertama saja, sedangkan (5, 2) memenuhi persamaan kedua saja."
         },
         {
           "type": "check",
-          "question": "Manakah pernyataan berikut yang paling tepat dan selaras dengan prinsip konsep SPLDV Pecahan Aljabar dan Kasus Khusus Tak Hingga / Tidak Ada Solusi?",
+          "question": "<p>Berapa banyak penyelesaian sistem \\(2x - 6y = 8\\) dan \\(x - 3y = 4\\)?</p>",
           "options": {
-            "A": "Konsep tersebut hanya berlaku pada kondisi ideal tertentu dan tidak dapat diuji secara eksperimen.",
-            "B": "Nilai variabel dalam konsep tersebut selalu konstan di segala lingkungan tanpa dipengaruhi parameter lain.",
-            "C": "Konsep ini bertentangan dengan prinsip kekekalan energi dan massa.",
-            "D": "Prinsip tersebut diturunkan secara logis dari hukum-hukum fundamental dan terbukti konsisten melalui observasi empiris.",
-            "E": "Persamaan matematisnya hanya berlaku untuk bilangan bulat negatif."
+            "A": "Tidak ada",
+            "B": "Tepat satu",
+            "C": "Tepat dua",
+            "D": "Tak hingga banyak"
           },
           "answer": "D",
-          "explanation": "Jawaban yang tepat adalah D. Dalam sains dan matematika, prinsip SPLDV Pecahan Aljabar dan Kasus Khusus Tak Hingga / Tidak Ada Solusi memiliki landasan penalaran yang kokoh dan diverifikasi secara ilmiah. Opsi A keliru karena konsep sains dapat diuji empiris. Opsi B keliru karena variabel selalu bergantung pada kondisi batas. Opsi C keliru karena hukum alam selalu mematuhi asas kekekalan. Opsi E tidak berdasar.",
-          "hint": "Cari pernyataan yang mencerminkan sifat ilmiah berbasis bukti dan penalaran logis."
+          "hint": "Kalikan persamaan kedua dengan 2.",
+          "explanation": "Persamaan kedua dikali 2 menjadi \\(2x - 6y = 8\\), sama persis dengan yang pertama. Kedua garisnya berimpit."
         }
       ]
     },
     {
       "id": "pemodelan-soal-cerita-spldv",
-      "title": "Pemodelan Soal Cerita SPLDV: Harga Barang dan Umur",
-      "kind": "artikel",
-      "duration": "6 menit",
+      "title": "Dari Cerita ke Persamaan",
+      "kind": "simulasi",
+      "duration": "15 menit",
+      "ringkas": "Lebih dari separuh soal bab ini berbentuk cerita. Hitungannya pendek, asal kalimatnya sudah menjadi persamaan yang benar.",
+      "pola": "tka",
+      "skrip": "persamaan",
+      "lama": [
+        "latihan-dan-kuis-smp-02"
+      ],
+      "soal": [
+        [
+          2,
+          5,
+          8,
+          11,
+          12,
+          13,
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        [
+          3,
+          6,
+          8,
+          10,
+          13,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        [
+          6,
+          9,
+          10,
+          13,
+          14,
+          16,
+          17,
+          18,
+          19,
+          20
+        ]
+      ],
       "blocks": [
         {
+          "type": "bagian",
+          "nama": "Peta konsep",
+          "ikon": "percabangan",
+          "judul": "Terjemahkan kalimat demi kalimat"
+        },
+        {
+          "type": "alur",
+          "title": "Empat langkah untuk semua cerita",
+          "items": [
+            {
+              "html": "Misalkan yang belum diketahui dengan huruf, lengkap dengan satuannya"
+            },
+            {
+              "html": "Ubah tiap kalimat menjadi satu persamaan atau pertidaksamaan",
+              "penting": true
+            },
+            {
+              "html": "Selesaikan"
+            },
+            {
+              "html": "Baca lagi pertanyaannya, lalu periksa jawabannya di cerita"
+            }
+          ]
+        },
+        {
           "type": "text",
-          "html": "<h3>Menerjemahkan Kalimat Cerita Menjadi Model Matematika</h3>\n<p>Contoh pemodelan belanja: 3 buku dan 2 pensil seharga Rp18.000  \\(\\implies 3x + 2y = 18.000\\).</p>"
+          "html": "<table><thead><tr><th>Cerita</th><th>Kalimat matematikanya</th></tr></thead><tbody><tr><td>Umur 5 tahun lagi, atau 5 tahun lalu</td><td><b>Setiap</b> orang ditambah 5, atau dikurangi 5</td></tr><tr><td>Kepala dan kaki, atau tiket dua harga</td><td>Satu persamaan untuk <a href=\"bab.html?bab=Kelas9%2FMatematika%2F01%20Sistem%20Persamaan%20Linear%20Dua%20Variabel&amp;p=pemodelan-soal-cerita-spldv\">banyaknya</a>, satu untuk jumlah nilainya</td></tr><tr><td>Biaya tetap dan biaya per satuan</td><td>biaya tetap ditambah \\(n\\) kali biaya per satuan</td></tr><tr><td>\"Lebih hemat\" atau \"sudah melebihi\"</td><td><a href=\"bab.html?bab=Kelas8%2FMatematika%2F03%20Persamaan%20dan%20Pertidaksamaan%20Linear&amp;p=pemodelan-soal-cerita-plsv-ptlsv\">Pertidaksamaan</a> antara dua biaya</td></tr><tr><td>Rata-rata 4 nilai paling sedikit 75</td><td>Jumlahnya paling sedikit \\(4 \\times 75\\)</td></tr></tbody></table>"
         },
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Teka-Teki Umur Ayah dan Anak Sepuluh Tahun Lalu",
-          "html": "<p>Seorang ayah berkata kepada anaknya: <i>\"Saat ini selisih umur kita adalah 28 tahun. Sepuluh tahun yang lalu, umur ayah tepat tiga kali lipat umurmu.\"</i> Berapa tahun umur anak tersebut saat ini?</p><p>Tanpa aljabar, kita mungkin terjebak menebak-nebak puluhan kemungkinan angka. Namun dengan mendefinisikan umur sekarang sebagai \\(A\\) dan \\(B\\), lalu memundurkan waktu 10 tahun (\\(A - 10\\) dan \\(B - 10\\)), jawaban pasti umur anak (24 tahun) dan ayah (52 tahun) terungkap dalam hitungan detik!</p>"
+          "type": "bagian",
+          "nama": "Bedah contoh soal",
+          "ikon": "daftar",
+          "judul": "Berapa mobil, berapa motor?",
+          "utama": true
         },
         {
-          "type": "callout",
-          "variant": "sejarah",
-          "title": "Kilas Balik Sejarah: Teka-Teki Nisan Makam Diophantus dari Aleksandria (Abad ke-3 M)",
-          "html": "<div class=\"history-meta\">\n  <span class=\"h-tag\">Tokoh: Diophantus dari Aleksandria</span>\n  <span class=\"h-tag\">Abad: 3 Masehi</span>\n  <span class=\"h-tag\">Karya: <i>Arithmetica</i> (Bapak Aljabar Kuno)</span>\n</div>\n<p>Di nisan makam Diophantus tertulis teka-teki umur yang terkenal: <i>\"Masa kanak-kanaknya berlangsung seperenam hidupnya; seperdua belas hidupnya menumbuhkan janggut; setelah sepertujuh lagi ia menikah...\"</i> Teka-teki ini menginspirasi tradisi pemodelan soal cerita aljabar di seluruh kurikulum matematika modern.</p>"
+          "type": "text",
+          "html": "<p>Di tempat parkir ada 24 kendaraan, dan jumlah rodanya 66. Ganti motor dengan mobil satu per satu.</p>"
         },
         {
-          "type": "callout",
-          "variant": "definisi",
-          "title": "Definisi Konseptual: Empat Langkah Emas Menerjemahkan Soal Cerita ke Model Aljabar",
-          "html": "<p>Prosedur terstruktur menyelesaikan soal cerita TKA:</p><ol>\n  <li><b>Langkah 1 - Tetapkan Variabel</b>: Pilih huruf untuk mewakili besaran yang belum diketahui (misal: \\(x = \\text{harga buku}\\), \\(y = \\text{harga pulpen}\\)).</li>\n  <li><b>Langkah 2 - Susun Dua Persamaan</b>: Terjemahkan setiap kalimat petunjuk ke dalam bahasa matematika. Waspadai frasa waktu: <i>\"t tahun yang lalu\"</i> menjadi \\((x - t)\\), dan <i>\"t tahun mendatang\"</i> menjadi \\((x + t)\\).</li>\n  <li><b>Langkah 3 - Eksekusi SPLDV</b>: Selesaikan menggunakan metode eliminasi atau substitusi yang paling efisien.</li>\n  <li><b>Langkah 4 - Jawab Pertanyaan Sebenarnya</b>: Periksa apa yang diminta soal (apakah nilai \\(x\\), nilai \\(y\\), atau kombinasi baru seperti \\(2x + 5y\\)).</li>\n</ol>"
+          "type": "alat",
+          "nama": "parkir",
+          "title": "Kendaraan tetap, roda berubah",
+          "caption": "<p>Setiap kali satu motor diganti mobil, jumlah rodanya bertambah berapa?</p>",
+          "misi": [
+            {
+              "k": "tepat",
+              "t": "Buat jumlah rodanya tepat 66"
+            },
+            {
+              "k": "motor",
+              "t": "Cari jumlah roda paling sedikit yang mungkin untuk 24 kendaraan"
+            }
+          ]
         },
         {
-          "type": "callout",
-          "variant": "rumus",
-          "title": "Formulasi Model Matematika Masalah Umur & Transaksi TKA",
-          "html": "<div class=\"fc-display\" style=\"display:flex;flex-direction:column;gap:12px;font-family:var(--display);font-size:1.05em;\">\n  <div style=\"background:var(--surface-variant);padding:10px;border-radius:8px;\"><b>1. Model Hubungan Umur \\(t\\) Tahun Lalu / Mendatang:</b><br>\\[ (A - t) = k(B - t) \\quad \\text{atau} \\quad (A + m) = k(B + m) \\]</div>\n  <div style=\"background:var(--surface-variant);padding:10px;border-radius:8px;\"><b>2. Model Belanja Komoditas:</b><br>\\[ p_1 x + q_1 y = T_1, \\quad p_2 x + q_2 y = T_2 \\]</div>\n</div>"
+          "type": "text",
+          "html": "<p>Kalau semuanya motor, rodanya \\(24 \\times 2 = 48\\). Kurangnya \\(66 - 48 = 18\\), dan tiap mobil menambah 2 roda. Jadi ada \\(18 : 2 = 9\\) mobil. Cara ini sama dengan eliminasi, dan sering lebih cepat.</p>"
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Umur dulu dan nanti",
+              "question": "<p>Empat tahun lalu umur Paman 5 kali umur Sari. Enam tahun lagi umur Paman sama dengan 2 kali umur Sari ditambah 5 tahun. Berapa umur Sari sekarang?</p>",
+              "steps": [
+                "<p>Misalkan umur <b>sekarang</b>: Paman \\(p\\) tahun dan Sari \\(s\\) tahun.</p>",
+                "<p>Empat tahun lalu: \\(p - 4 = 5(s - 4)\\), jadi \\(p = 5s - 16\\).</p>",
+                "<p>Enam tahun lagi: \\(p + 6 = 2(s + 6) + 5\\), jadi \\(p = 2s + 11\\).</p>",
+                "<p>Samakan: \\(5s - 16 = 2s + 11\\), jadi \\(3s = 27\\) dan \\(s = 9\\). Umur Sari sekarang 9 tahun.</p>"
+              ]
+            },
+            {
+              "judul": "Kapan langganan lebih hemat?",
+              "question": "<p>Menyewa film Rp10.000 per judul. Dengan langganan, bayar Rp90.000 sebulan lalu Rp4.000 per judul. Paling sedikit berapa judul supaya langganan lebih hemat?</p>",
+              "steps": [
+                "<p>Misalkan \\(n\\) banyak judul. Langganan lebih hemat berarti \\(90.000 + 4.000n &lt; 10.000n\\).</p>",
+                "<p>Kurangi kedua sisi dengan \\(4.000n\\): 90.000 lebih kecil daripada [[6.000|6000]] kali \\(n\\).</p>",
+                "<p>Jadi \\(n\\) harus lebih dari [[15]].</p>",
+                "<p>Pada judul ke-15 biayanya masih sama, jadi paling sedikit [[16]] judul.</p>"
+              ]
+            },
+            {
+              "judul": "Patungan sewa lapangan",
+              "question": "<p>Sewa lapangan Rp600.000 dibagi rata kepada semua peserta. Tiap peserta juga membayar minum Rp12.000. Supaya setiap orang membayar tidak lebih dari Rp52.000, paling sedikit berapa pesertanya?</p>",
+              "jawab": "15",
+              "satuan": "orang",
+              "keliru": [
+                {
+                  "jawab": "12",
+                  "html": "Uang minum belum kamu kurangkan. Untuk sewa, tiap orang hanya boleh menanggung Rp40.000."
+                },
+                {
+                  "jawab": "50",
+                  "html": "Kamu membagi dengan uang minum. Bagi dengan sisa jatah tiap orang setelah membayar minum."
+                }
+              ],
+              "bahas": "Jatah sewa tiap orang paling banyak \\(52.000 - 12.000 = 40.000\\). Pesertanya paling sedikit \\(600.000 : 40.000 = 15\\) orang."
+            }
+          ]
         },
         {
           "type": "example",
-          "title": "Contoh Terpandu: Pemecahan Masalah Pemodelan Soal Cerita SPLDV: Harga ",
-          "question": "<p>Diberikan permasalahan terkait konsep Pemodelan Soal Cerita SPLDV: Harga Barang dan Umur. Bagaimanakah langkah analisis yang sistematis dan benar untuk memecahkan persoalan ini?</p>",
+          "title": "Dua harga yang belum diketahui",
+          "question": "<p>Empat mangkuk bakso dan 3 gelas es teh seharga Rp75.000. Dua mangkuk bakso dan 5 gelas es teh seharga Rp55.000. Cukupkah Rp100.000 untuk 5 bakso dan 4 es teh?</p>",
           "steps": [
-            "Langkah 1 (Identifikasi Informasi): Tuliskan seluruh besaran atau variabel yang diketahui dari soal dan tetapkan target yang dicari.",
-            "Langkah 2 (Pilih Prinsip / Rumus Kunci): Gunakan persamaan Bentuk Baku Persamaan & Pertidaksamaan Linear Satu Variabel yang menghubungkan variabel-variabel tersebut.",
-            "Langkah 3 (Substitusi dan Komputasi): Masukkan nilai-nilai numerik ke dalam persamaan dan lakukan perhitungan aljabar secara cermat.",
-            "Langkah 4 (Evaluasi Fisis / Matematis): Verifikasi kebenaran satuan dan pastikan hasil akhir masuk akal secara logika nalar."
+            "Dalam ribuan rupiah: \\(4b + 3t = 75\\) dan \\(2b + 5t = 55\\).",
+            "Kalikan persamaan kedua dengan 2: \\(4b + 10t = 110\\). Kurangkan yang pertama: \\(7t = 35\\), jadi \\(t = 5\\).",
+            "Masukkan ke persamaan pertama: \\(4b = 60\\), jadi \\(b = 15\\).",
+            "Harga pesanannya \\(5 \\times 15 + 4 \\times 5 = 95\\), yaitu Rp95.000."
           ],
-          "answer": "Dengan menerapkan prinsip dasar Definisi Konseptual: Variabel, Suku Sejenis & Persamaan Linear, solusi diperoleh secara terstruktur dan tepat."
+          "answer": "Cukup, sisanya Rp5.000"
+        },
+        {
+          "type": "example",
+          "title": "Mengejar poin",
+          "question": "<p>Sebuah tim punya 27 poin dengan 8 pertandingan tersisa. Menang bernilai 3 dan seri bernilai 1. Kalau tim itu tidak pernah kalah lagi, paling sedikit berapa kemenangan untuk mencapai 45 poin?</p>",
+          "steps": [
+            "Misalkan menang \\(w\\) kali, jadi seri \\(8 - w\\) kali.",
+            "Poin akhirnya \\(27 + 3w + (8 - w) = 35 + 2w\\).",
+            "\\(35 + 2w \\ge 45\\), jadi \\(w \\ge 5\\)."
+          ],
+          "answer": "5 kemenangan"
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Persamaannya benar, jawabannya belum"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Hanya satu orang yang bertambah umur",
+              "salah": "Umur mereka berdua 40 tahun, jadi 5 tahun lagi jumlahnya 45 tahun",
+              "benar": "Lima tahun lagi jumlahnya 50 tahun",
+              "html": "<p>Keduanya bertambah 5 tahun.</p>"
+            },
+            {
+              "judul": "Membulatkan ke arah yang salah",
+              "salah": "Uangnya cukup untuk 12,6&nbsp;km, jadi dibulatkan menjadi 13&nbsp;km",
+              "benar": "Paling jauh 12&nbsp;km",
+              "html": "<p>\"Paling banyak\" dibulatkan ke bawah, \"paling sedikit\" dibulatkan ke atas.</p>"
+            },
+            {
+              "judul": "Sama hematnya belum lebih hemat",
+              "salah": "Kedua biaya sama di \\(n = 15\\), jadi jawabannya 15",
+              "benar": "Lebih hemat baru terjadi di \\(n = 16\\)",
+              "html": "<p>Bedakan \"sama\" dengan \"lebih hemat\", dan \"mencapai\" dengan \"melebihi\".</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Latihan berwaktu",
+          "ikon": "daftar",
+          "judul": "Tiga soal, 7,5 menit"
         },
         {
           "type": "check",
-          "question": "Manakah pernyataan berikut yang paling tepat dan selaras dengan prinsip konsep Pemodelan Soal Cerita SPLDV: Harga Barang dan Umur?",
+          "question": "<p>Suhu dalam Fahrenheit adalah \\(F = \\frac95 C + 32\\). Pada suhu berapa angka di kedua termometer itu sama?</p>",
           "options": {
-            "A": "Prinsip tersebut diturunkan secara logis dari hukum-hukum fundamental dan terbukti konsisten melalui observasi empiris.",
-            "B": "Konsep tersebut hanya berlaku pada kondisi ideal tertentu dan tidak dapat diuji secara eksperimen.",
-            "C": "Nilai variabel dalam konsep tersebut selalu konstan di segala lingkungan tanpa dipengaruhi parameter lain.",
-            "D": "Konsep ini bertentangan dengan prinsip kekekalan energi dan massa.",
-            "E": "Persamaan matematisnya hanya berlaku untuk bilangan bulat negatif."
+            "A": "\\(-32\\)°C",
+            "B": "\\(0\\)°C",
+            "C": "\\(-40\\)°C",
+            "D": "\\(40\\)°C"
+          },
+          "answer": "C",
+          "hint": "Ganti \\(F\\) dengan \\(C\\), lalu selesaikan.",
+          "explanation": "\\(C = \\frac95 C + 32\\), jadi \\(-\\frac45 C = 32\\) dan \\(C = -40\\). Pada \\(-40\\)°C, termometer Fahrenheit juga menunjuk \\(-40\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Tabungan Tio Rp300.000 dan bertambah Rp20.000 tiap minggu. Tabungan Nia Rp150.000 dan bertambah Rp35.000 tiap minggu. Berapa tabungan masing-masing saat jumlahnya sama?</p>",
+          "options": {
+            "A": "Rp500.000",
+            "B": "Rp450.000",
+            "C": "Rp350.000",
+            "D": "Rp1.000.000"
           },
           "answer": "A",
-          "explanation": "Jawaban yang tepat adalah A. Dalam sains dan matematika, prinsip Pemodelan Soal Cerita SPLDV: Harga Barang dan Umur memiliki landasan penalaran yang kokoh dan diverifikasi secara ilmiah. Opsi B keliru karena konsep sains dapat diuji empiris. Opsi C keliru karena variabel selalu bergantung pada kondisi batas. Opsi D keliru karena hukum alam selalu mematuhi asas kekekalan. Opsi E tidak berdasar.",
-          "hint": "Cari pernyataan yang mencerminkan sifat ilmiah berbasis bukti dan penalaran logis."
-        }
-      ]
-    },
-    {
-      "id": "latihan-dan-kuis-smp-02",
-      "title": "Latihan Mandiri dan Kuis Komprehensif Persamaan dan Pertidaksamaan SMP",
-      "kind": "latihan",
-      "duration": "2 menit",
-      "blocks": [
-        {
-          "type": "text",
-          "html": "<p>Uji pemahaman aljabar persamaan dan pertidaksamaan melalui kuis resmi 20 butir soal bertarget TKA SMP di bawah ini.</p>"
+          "hint": "Cari dulu minggu ke berapa keduanya sama. Selisihnya berkurang berapa tiap minggu?",
+          "explanation": "Selisih 150.000 berkurang 15.000 tiap minggu, jadi sama setelah 10 minggu. Tabungannya \\(300.000 + 10 \\times 20.000 = 500.000\\) rupiah."
         },
         {
-          "type": "cheatsheet",
-          "isMega": false,
-          "title": "Cheat Sheet: PLSV, PtLSV, dan SPLDV",
-          "subtitle": "Rangkuman persamaan linear 1 variabel, aturan pembalikan tanda pertidaksamaan, dan metode eliminasi SPLDV.",
-          "html": "\n<div class=\"cs-grid\">\n  <div class=\"cs-box\">\n    <h4>1. PLSV & Aturan Emas PtLSV</h4>\n    <p>Persamaan: \\(ax + b = c \\implies ax = c - b \\implies x = \\frac{c - b}{a}\\)</p>\n    <p><b>Aturan Emas Pertidaksamaan:</b></p>\n    <p>Jika kedua ruas <b>dikali atau dibagi bilangan negatif</b>, tanda ketidaksamaan <b>wajib berbalik arah</b>!</p>\n    \\[ -2x < 6 \\iff x > \\frac{6}{-2} \\iff x > -3 \\]\n  </div>\n  <div class=\"cs-box\">\n    <h4>2. SPLDV (Metode Campuran Cepat)</h4>\n    <p>Sistem: \\(\\begin{cases} a_1 x + b_1 y = c_1 \\\\ a_2 x + b_2 y = c_2 \\end{cases}\\)</p>\n    <ol>\n      <li>Samakan koefisien salah satu variabel (\\(x\\) atau \\(y\\)) dengan mengalikan konstanta.</li>\n      <li>Kurangkan atau jumlahkan kedua persamaan untuk mengeliminasi variabel tersebut.</li>\n      <li>Substitusikan nilai yang didapat ke salah satu persamaan awal.</li>\n    </ol>\n  </div>\n</div>\n"
-        },
-        {
-          "type": "kuis",
-          "text": "Kuis Uji Kompetensi TKA Matematika SMP: Persamaan dan Pertidaksamaan (20 Soal Pilihan Ganda Terstandar)."
+          "type": "check",
+          "question": "<p>Pedagang membeli 30&nbsp;kg salak seharga Rp360.000, tetapi 4&nbsp;kg busuk. Ia ingin untung paling sedikit Rp90.000, dan harga per kg harus kelipatan Rp500. Berapa harga jual terendahnya?</p>",
+          "options": {
+            "A": "Rp15.000",
+            "B": "Rp17.500",
+            "C": "Rp17.000",
+            "D": "Rp18.000"
+          },
+          "answer": "B",
+          "hint": "Berapa kilogram yang benar-benar bisa dijual?",
+          "explanation": "Uang yang harus didapat \\(360.000 + 90.000 = 450.000\\) dari 26&nbsp;kg. Harga \\(26 \\times 17.000 = 442.000\\) belum cukup, sedangkan \\(26 \\times 17.500 = 455.000\\) sudah cukup."
         }
       ]
     }
