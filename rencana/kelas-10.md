@@ -10,7 +10,7 @@ Yang tidak berubah: soal dan kunci kuis, nama folder bab, dan alamat pelajaran l
 
 Bab yang diduga semester genap didahulukan. Ubah kalau sekolahmu berbeda.
 
-**Pembagian kerja (23 Desember 2026):** dua sesi Claude Code di laptop bekerja di branch `SMA`, dan masing-masing hanya mengubah folder babnya sendiri. Sesi pertama: Matematika 1, 2, 5, 6, 7 dan IPA 5–8. Sesi kedua: IPA 1–4, lalu Matematika 3 dan 4. Gambar sesi kedua didaftarkan di `contoh/blender/daftar-render-sma-ipa.json`, supaya tidak bentrok dengan `daftar-render-sma.json`.
+**Pembagian kerja (23 Desember 2026):** dua sesi Claude Code di laptop bekerja di branch `SMA`, dan masing-masing hanya mengubah folder babnya sendiri. Sesi pertama: Matematika 1, 2, 5, 6, 7 dan IPA 5–8. Sesi kedua: IPA 1–4, gambarnya didaftarkan di `contoh/blender/daftar-render-sma-ipa.json`. Matematika 3 dan 4 dikerjakan sesi yang diberi promptnya oleh pemilik, gambarnya di `contoh/blender/daftar-render-sma-mtk.json`. Daftarnya dipisah supaya tidak bentrok.
 
 | | Urutan | Bab | Pelajaran | Halaman buku |
 |---|---:|---|---:|---|
