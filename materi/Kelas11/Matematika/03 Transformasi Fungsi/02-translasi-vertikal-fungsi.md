@@ -61,13 +61,13 @@ Grafik $y = 4^x$ digeser 2 satuan ke atas. Tentukan rumus dan asimtotnya.
 Grafik $y = \frac1x$ digeser 4 satuan ke bawah.
 1. Turun 4 berarti $k =$ [[-4]].
 2. Rumusnya $y = \frac1x - 4$, dan asimtot datarnya $y =$ [[-4]].
-3. Titik $(1, 1)$ pindah ke $(1,$ [[-3]]$)$.
+3. Titik $(1, 1)$ turun ke tinggi [[-3]].
 ### Ikuti satu titik
-Titik $(3, 7)$ terletak pada grafik $y = f(x)$. Pada grafik $y = f(x) - 9$, titik itu pindah ke $(3, n)$. Berapa nilai $n$?
-jawab: -2
-keliru: 16 | Tandanya kurang, jadi titiknya turun.
-keliru: 2 | $7 - 9$ hasilnya negatif.
-bahas: $n = 7 - 9 = -2$.
+Titik $(3, -7)$ terletak pada grafik $y = f(x)$. Pada grafik $y = f(x) + 9$, titik itu pindah ke $(3, n)$. Berapa nilai $n$?
+jawab: 2
+keliru: 16 | Tinggi awalnya $-7$, bukan 7.
+keliru: -16 | Tandanya tambah, jadi titiknya naik.
+bahas: $n = -7 + 9 = 2$.
 :::
 
 ## Jebakan umum | Di luar atau di dalam

@@ -65,8 +65,8 @@ Titik $(6, -1)$ terletak pada grafik $y = f(x)$. Di mana letaknya pada $y = -3f(
 ### Baca langkahnya
 Bagaimana mendapatkan $y = -\frac12(x + 3)^2 + 4$ dari $y = x^2$?
 1. Mampatkan vertikal dengan faktor [[1/2|0,5]], lalu cerminkan terhadap sumbu [[x]].
-2. Geser 3 satuan ke [[kiri]] dan 4 satuan ke [[atas]].
-3. Puncaknya di $(-3,$ [[4]]$)$, dan grafiknya terbuka ke [[bawah]].
+2. Geser 3 satuan ke [[kiri|ke kiri]] dan 4 satuan ke [[atas|ke atas]].
+3. Puncaknya di $x = -3$ dengan tinggi [[4]]. Grafiknya terbuka ke [[bawah|ke bawah]].
 ### Cari asimtotnya
 Asimtot datar grafik $y = -2 \cdot 4^{x + 3} + 7$ adalah garis $y = n$. Berapa nilai $n$?
 jawab: 7

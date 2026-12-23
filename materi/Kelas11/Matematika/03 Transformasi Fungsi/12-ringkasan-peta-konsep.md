@@ -102,7 +102,7 @@ Pembahasan: $x = \frac84 = 2$ dan $y = -(-3) + 1 = 4$.
 :::
 
 :::cek
-Grafik $y = 6 \cdot 2^x$ sama dengan bayangan grafik $y = 2^x$ yang …
+Grafik $y = 6 \cdot 2^x$ didapat dari grafik $y = 2^x$ yang …
 
 - [ ] digeser 6 ke atas
 - [x] diregangkan vertikal dengan faktor 6

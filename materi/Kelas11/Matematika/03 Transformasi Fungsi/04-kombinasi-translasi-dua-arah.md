@@ -54,7 +54,7 @@ Grafik $y = x^2 + 8x + 13$ adalah $y = x^2$ yang digeser. Ke mana?
 3. Grafiknya digeser 4 satuan ke kiri dan 3 satuan ke bawah.
 ### Cari grafik asalnya
 Sebuah grafik digeser 3 satuan ke kanan dan 1 satuan ke atas. Hasilnya $y = (x - 5)^2 + 6$. Apa rumus asalnya?
-1. Kembalikan: geser 3 satuan ke [[kiri]] dan 1 satuan ke [[bawah]].
+1. Kembalikan: geser 3 satuan ke [[kiri|ke kiri]] dan 1 satuan ke [[bawah|ke bawah]].
 2. Ganti $x$ dengan $x + 3$: $(x + 3 - 5)^2 = (x - 2)^2$.
 3. Kurangi 1, jadi rumus asalnya $y = (x - 2)^2 +$ [[5]].
 ### Ikuti satu titik

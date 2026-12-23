@@ -66,7 +66,7 @@ Ongkos ojek Rp2.500 untuk setiap kilometer. Fungsi dasar mana yang cocok?
 Panjang sisi ubin persegi adalah $x$ cm. Fungsi dasar mana yang cocok untuk luasnya?
 1. Ubin bersisi 3 cm luasnya [[9]] cm².
 2. Ubin bersisi 6 cm luasnya [[36]] cm², jadi sisi dua kali membuat luasnya [[4]] kali.
-3. Keluarganya [[kuadrat]]: $y = x^2$.
+3. Rumusnya $y = x^2$, dari keluarga [[kuadrat]].
 ### Baca satu titik
 Titik $(-5, n)$ terletak pada grafik $y = |x|$. Berapa nilai $n$?
 jawab: 5

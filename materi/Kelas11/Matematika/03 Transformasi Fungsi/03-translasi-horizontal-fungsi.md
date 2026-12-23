@@ -69,11 +69,10 @@ Grafik $y = \frac1x$ digeser 2 satuan ke kiri.
 2. $x - (-2) = x + 2$, jadi rumusnya $y = \frac{1}{x + 2}$.
 3. Asimtot tegaknya pindah dari $x = 0$ ke $x =$ [[-2]].
 ### Ikuti satu titik
-Titik $(6, 1)$ terletak pada grafik $y = f(x)$. Pada grafik $y = f(x + 10)$, titik itu pindah ke $(n, 1)$. Berapa nilai $n$?
-jawab: -4
-keliru: 16 | Tanda tambah di dalam kurung menggeser ke kiri.
-keliru: 4 | $6 - 10$ hasilnya negatif.
-bahas: Isi kurungnya harus 6 lagi: $n + 10 = 6$, jadi $n = -4$.
+Titik $(15, 1)$ terletak pada grafik $y = f(x)$. Pada grafik $y = f(x + 10)$, titik itu pindah ke $(n, 1)$. Berapa nilai $n$?
+jawab: 5
+keliru: 25 | Tanda tambah di dalam kurung menggeser ke kiri.
+bahas: Isi kurungnya harus 15 lagi: $n + 10 = 15$, jadi $n = 5$.
 :::
 
 ## Jebakan umum | Tanda yang tertukar
