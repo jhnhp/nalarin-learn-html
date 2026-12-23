@@ -4,6 +4,7 @@ from adegan_fisika import pohon, cemara
 from adegan_gerak import mobil, cakram, kapsul, profil, ban
 from adegan_kuadrat import _siang, _meja_studio, _pensil
 from adegan_m10_pangkat import _angka, _studio
+from adegan_kesebangunan import lempeng, lingkar
 
 BIRU, JINGGA, HIJAU, UNGU, MERAH = '#2f62d9', '#f0a02e', '#37a06b', '#6a4fd0', '#d9493a'
 def _cat(w, kasar=.35): return mat('cat ' + w + str(kasar), w, kasar, lapis=.55)
@@ -15,9 +16,10 @@ def _ban(x0, x1, y=0, z=1.0, d=1.7):
     n = int((x1 - x0) / .55)
     for i in range(n + 1): silinder(.09, .04, (x0 + (x1 - x0) * i / n, y - d / 2 - .11, z - .1), r, .01, (pi / 2, 0, 0), 20)
     for x in (x0 + .5, x1 - .5): [kubus((.16, .16, z - .15), (x, y + q * (d / 2 - .1), (z - .15) / 2), r, .02) for q in (-1, 1)]
+def _kaki(x, l=2.5, y=0, z=1.0, d=2.5): return [kubus((.22, .22, z - .2), (x + p * (l / 2 - .18), y + q * (d / 2 - .15), (z - .2) / 2), _logam('#8d95a6', .4), .03) for p in (-1, 1) for q in (-1, 1)]
 def _mesin(x, w, y=0, z=1.0, l=2.5, t=2.5, d=2.5):
-    """Mesin di atas ban, dengan lubang masuk dan keluar di sisi kiri dan kanannya."""
-    c, g = _cat(w), mat('gelap', '#161b2b', .7); kubus((l, d, t - 1.35), (x, y, z + 1.35 + (t - 1.35) / 2), c, .16, seg=5)
+    """Mesin di atas ban, berkaki empat, dengan lubang masuk dan keluar di sisi kiri dan kanannya."""
+    _kaki(x, l, y, z, d); c, g = _cat(w), mat('gelap', '#161b2b', .7); kubus((l, d, t - 1.35), (x, y, z + 1.35 + (t - 1.35) / 2), c, .16, seg=5)
     for q in (-1, 1): kubus((l, .3, 1.7), (x, y + q * (d / 2 - .15), z + .6), c, .06)
     kubus((l - .3, d - .6, 1.3), (x, y, z + .68), g, 0)
     p = _cat(campur(w, '#ffffff', .75)); kubus((l * .62, .08, .72), (x, y - d / 2 - .02, z + t - .62), p, .05)
@@ -54,7 +56,6 @@ def m11f_kalkulator():
 # ---------- 2. usaha sablon ----------
 def _kaus(x, y, z, w, s=1, putar=0, gambar=None, rebah=True):
     P = [(-.62, -1), (.62, -1), (.6, .35), (1.02, .02), (1.3, .42), (.72, .98), (.3, 1.05), (.14, .92), (-.14, .92), (-.3, 1.05), (-.72, .98), (-1.3, .42), (-1.02, .02), (-.6, .35)]
-    from adegan_kesebangunan import lempeng, lingkar
     with Kumpul() as g:
         lempeng(P, .09, mat('kain ' + w, w, .9, benjol=.2, frek=60, jarak=.004), tumpul=.03)
         if gambar == 'bintang': lempeng([((.36 if i % 2 == 0 else .16) * cos(pi / 2 + pi * i / 5), .1 + (.36 if i % 2 == 0 else .16) * sin(pi / 2 + pi * i / 5)) for i in range(10)], .02, mat('sablon', '#ffcf3f', .6), (0, 0, .05), tumpul=.004)
@@ -84,17 +85,19 @@ def m11f_dua_mesin():
 def m11f_lubang():
     """Papan sortir berlubang: bola kecil lolos, bola besar tertahan."""
     m = kayu('papan', '#dcb27a', '#bd8a50')
-    from adegan_kesebangunan import lempeng, lingkar
     with Kumpul() as g:
         lempeng([(-5.2, -1.9), (5.2, -1.9), (5.2, 1.9), (-5.2, 1.9)], .3, m, (0, 0, 0), lubang=[lingkar(x, y, .62) for x in (-3.6, -1.2, 1.2, 3.6) for y in (-.85, .85)], tumpul=.05); [kubus((10.7, .22, .62), (0, q * 2.0, .12), kayu('tepi', '#c08a4e', '#99693a'), .05) for q in (-1, 1)]; [kubus((.22, 4.2, .62), (q * 5.25, 0, .12), kayu('tepi', '#c08a4e', '#99693a'), .05) for q in (-1, 1)]
     induk(g.isi, (0, 0, 2.5)); [antara((x, y, 0), (x, y, 2.4), .14, kayu('kaki', '#c08a4e', '#99693a', arah='Z')) for x in (-5, 5) for y in (-1.8, 1.8)]
     o = [mat(f'jeruk{i}', w, .5, benjol=.25, frek=26, jarak=.01) for i, w in enumerate(('#f59324', '#f2a83a', '#ee7f1c'))]; d = mat('pucuk', '#4f8a3c', .7)
     def jeruk(x, y, z, r): bola(r, (x, y, z), random.choice(o), (1, 1, .94)); bola(r * .12, (x, y, z + r * .93), d, (1, 1, .5), 12)
-    for x, y in ((-3.6, .85), (-1.2, -.85), (1.2, .85), (3.6, -.85)): jeruk(x, y, 3.12, .82)
-    jeruk(-2.4, .1, 3.5, .84); jeruk(2.5, .3, 3.5, .8); jeruk(-1.2, .85, 2.0, .5); jeruk(1.2, -.85, 1.6, .5); jeruk(3.6, .85, 1.35, .5)
+    for x, y, r in ((-4.25, .1, .84), (-2.35, .25, .9), (-.1, .1, .86), (2.3, .3, .92), (4.25, 0, .84)): jeruk(x, y, 2.65 + .94 * r, r)   # menyentuh papan di antara lubang
+    jeruk(1.2, -.85, 2.6, .5); jeruk(-1.2, -.85, 1.75, .5); jeruk(3.6, -.85, 1.45, .5)   # sedang lolos
     kubus((10, 3.8, .1), (0, 0, .05), mat('kain', '#4d7fc4', .9), .03)
     random.seed(5)
-    for i in range(18): jeruk(-4.4 + .52 * i + random.uniform(-.1, .1), random.uniform(-1.4, 1.4), .56, .47)
+    P = []
+    while len(P) < 14:
+        x, y = random.uniform(-4.3, 4.3), random.uniform(-1.35, 1.35)
+        if all(math.hypot(x - a, y - b) > .97 for a, b in P): P.append((x, y)); jeruk(x, y, .1 + .94 * .47, .47)
     _meja_studio('#e8d3b4', '#cfb087'); kubus((60, .4, 30), (0, 8, 6), mat('dinding', '#cfe0ea', .95), 0); kamera((-2.4, -11.6, 7.0), (0, 0, 1.75), 40); return dict(terang=.05)
 
 # ---------- 5. tiga tahap di pabrik roti ----------
@@ -106,7 +109,7 @@ def m11f_roti():
     _ban(-10.2, 10.2); _mesin(-4.4, HIJAU, l=2.1); _mesin(0, MERAH, l=2.3, t=2.8); _mesin(4.4, BIRU, l=2.1)
     for i in range(3): bola(.33, (-7.0 + .55 * i, .2 * (i % 2), 1.25), mat('tepung', '#fbf3df', .95), (1.1, 1, .7), 24, goyang=.15)
     _roti(-2.85, 0, 1, '#f3e2bf', .82); _roti(-1.65, 0, 1, '#f3e2bf', .78); _roti(1.65, 0, 1, s=.82); _roti(2.85, 0, 1, s=.82)
-    x = 6.35; b = _cat('#fbf6ea', .5); kubus((1.75, 1.0, .95), (x, 0, 1.5), b, .2, seg=5); kubus((1.77, 1.02, .3), (x, 0, 1.5), _cat(MERAH), .1); _angka('ROTI', .3, (x, -.53, 1.5), '#ffffff', (pi / 2, 0, 0), tebal=.01); kubus((.5, .08, .3), (x, 0, 2.05), b, .03)
+    x = 6.35; b = _cat('#fbf6ea', .5); kubus((1.75, 1.0, .95), (x, 0, 1.5), b, .2, seg=5); lempeng([(q * .68 + .21 * cos(a), w * .305 + .21 * sin(a)) for q, w, a0 in ((1, 1, 0), (-1, 1, pi / 2), (-1, -1, pi), (1, -1, 1.5 * pi)) for a in [a0 + pi / 2 * i / 8 for i in range(9)]], .46, _cat(MERAH), (x, 0, 1.5), tumpul=.008); _angka('ROTI', .4, (x, -.522, 1.5), '#ffffff', (pi / 2, 0, 0), tebal=.006); kubus((.5, .08, .3), (x, 0, 2.05), b, .03)
     _ruang('#f3e9da'); kamera((-.8, -17.6, 6.4), (.1, 0, 2.05), 42); return dict(terang=.1)
 
 # ---------- 6. mesin yang tertutup kain ----------
@@ -116,8 +119,9 @@ def m11f_tertutup():
     def kain(u, v):
         a = 2 * pi * u; k = max(abs(cos(a)), abs(sin(a))) ** .82; r = min(1, v * 2.1); q = max(0, (v - .47) / .53); x, y = cos(a) / k * 1.45 * r, sin(a) / k * 1.45 * r; g = 1 + q * (.12 + .07 * sin(a * 14)); return (x * g, y * g, 3.62 - .06 * r - q * 2.75)
     lembar(kain, 220, 60, mat('kain ungu', '#6d53c9', .85, benjol=.1, frek=40, sss=.04), (-2.5, 0, 0), tebal=.03); _angka('?', 1.7, (-2.5, -1.78, 2.2), '#ffd75e', (pi / 2 - .06, 0, 0), tebal=.05)
-    def keping(x, t, w): silinder(.62, .24, (x, -.05, 1.35), _cat(w), .05, (pi / 2 - .5, 0, 0)); _angka(t, .66, (x, -.275, 1.47), '#ffffff', (pi / 2 - .5, 0, 0), tebal=.01)
-    keping(-5.05, '2', BIRU); keping(.15, '?', UNGU); keping(4.95, '11', HIJAU)
+    def nomor(x, t, w, r=.62):
+        e, q = .27, math.atan2(-.6 - x, 15.1); bola(r, (x, -.05, 1 + r), _cat(w)); _angka(t, .72, (x + r * cos(e) * sin(q), -.05 - r * cos(e) * cos(q), 1 + r + r * sin(e)), '#ffffff', (pi / 2 - e, 0, q), tebal=.03)   # angkanya menghadap kamera
+    nomor(-5.05, '2', BIRU); nomor(.15, '?', UNGU); nomor(4.95, '11', HIJAU); _kaki(-2.5)
     _ruang('#e9e6f5'); kamera((-.6, -15.2, 5.7), (0, 0, 2.05), 42); return dict(terang=.1)
 
 # ---------- 7. penitipan helm ----------
