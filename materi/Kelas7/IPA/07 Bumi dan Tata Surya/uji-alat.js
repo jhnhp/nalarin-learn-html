@@ -19,7 +19,11 @@ module.exports = {
   'karakteristik-fase-bulan': {
     malam: `const cari=async(n,k)=>{for(let v=1;v<=30;v++){geser(0,v);if([...document.querySelectorAll('[data-alat="malam"] b')].some(b=>b.textContent===n)){await harap(n,k);return}}throw Error('tidak ketemu '+n)};await kosong('malam ini');await cari('Purnama','purnama');await cari('Bulan baru','baru');const i=document.querySelector('[data-alat="malam"] input[type=date]');i.value='2013-08-17';i.dispatchEvent(new Event('input',{bubbles:true}));await harap('17 Agustus 2013','lahir');`,
   },
+  'gerhana-matahari-bulan': {
+    pasang: `await kosong('hari ke-4 pukul 03.00');geser(1,23.75);await harap('sampai 23.45','dua');geser(0,15);await harap('hari ke-15','tinggi');geser(0,22);await harap('hari ke-22','rendah');`,
+  },
   'sim/rotasi': {rotasi: `geser('Jam di Jakarta',3.75);await harap('03.45 WIB','terbit');geser('Jam di Jakarta',17);await harap('17.00 WIB','beda');centang('terbalik');geser('Jam di Jakarta',6.5);await harap('terbalik, 06.30 WIB','barat');`},
   'sim/musim': {musim: `geser('Tanggal',172);await harap('22 Juni','pendek');geser('Tanggal',79);await harap('21 Maret','sama');tombol('Tegak');await tunggu(900);for(let i=0;i<8;i++){geser('Tanggal',20+31*i);await tunggu(80);}await harap('poros tegak, delapan bulan','tegak');`},
   'sim/bulan': {bulan: `geser('Hari sejak Bulan baru',4);await harap('hari ke-4','sabit');geser('Hari sejak Bulan baru',14.7);await harap('hari ke-14,7','purnama');geser('Hari sejak Bulan baru',0);await harap('hari ke-0','gelap');centang('tidak berputar');geser('Hari sejak Bulan baru',16);await harap('tidak berputar, hari ke-16','jauh');`},
+  'sim/gerhana': {gerhana: `geser('Tanggal di tahun 2028',40);await harap('10 Februari','lolos');geser('Tanggal di tahun 2028',25);await harap('26 Januari','surya');geser('Tanggal di tahun 2028',365);await harap('31 Desember','bulan');tombol('Tidak miring');geser('Tanggal di tahun 2028',70);await harap('11 Maret, tidak miring','datar');`},
 };
