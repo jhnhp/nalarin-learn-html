@@ -9,4 +9,8 @@ module.exports = {
     skala: `${TEKAN}await kosong('Bumi');tombol('Merica');tekan('Jupiter');await tunggu(900);await kosong('merica');tombol('Kelereng');await harap('Jupiter','jupiter');tekan('Matahari');await harap('Matahari','matahari');tekan('Uranus');await tunggu(1500);tekan('Neptunus');await harap('Neptunus','jauh');`,
     umur: `await kosong('baru lahir');geser(0,12);await harap('12 tahun','jupiter');geser(0,29.5);await harap('29,5 tahun','saturnus');geser(0,84);await harap('84 tahun','uranus');`,
   },
+  'benda-langit-lain': {
+    jatuh: `await kosong('di 120 km');geser(0,32);await harap('pasir di 88 km','nyala');tombol('Kerikil');geser(0,85);await harap('kerikil di 35 km','habis');tombol('Bongkah');geser(0,120);await harap('bongkah di tanah','sampai');`,
+    komet: `await kosong('sedang mendekat');geser(0,180);await harap('paling dekat','panjang');geser(0,219);await harap('menjauh','depan');geser(0,330);await harap('jauh','beku');`,
+  },
 };
