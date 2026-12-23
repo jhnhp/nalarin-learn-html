@@ -26,6 +26,10 @@ module.exports = {
     turun: `await kosong('di permukaan');tombol('Ke dasar lubang Kola');await harap('12 km','kola');geser(0,1500);await harap('1.500 km','mantel');geser(0,4000);await harap('4.000 km','cair');geser(0,6371);await harap('pusat Bumi','pusat');`,
     lempeng: `await kosong('mendekat, 0 tahun');geser(0,10);await harap('mendekat 10 juta tahun','gunung');tombol('Menjauh');geser(0,10);await harap('menjauh 10 juta tahun','dasar');tombol('Berpapasan');geser(0,10);await harap('berpapasan 10 juta tahun','sesar');`,
   },
+  'gunung-api-mitigasi': {
+    gempa: `await kosong('lingkaran 90 km');geser(0,279);await harap('Bandung 279 km','satu');tombol('Semarang');geser(0,180);await harap('Semarang 180 km','dua');tombol('Malang');geser(0,333);await harap('Malang 333 km','pusat');`,
+    evakuasi: `await kosong('berangkat menit ke-8, belum jalan');geser(1,15);await harap('menit ke-15','surut');geser(0,2);geser(1,20.5);await harap('berangkat menit ke-2','selamat');geser(0,6);geser(1,24);await harap('berangkat menit ke-6','batas');`,
+  },
   'sim/rotasi': {rotasi: `geser('Jam di Jakarta',3.75);await harap('03.45 WIB','terbit');geser('Jam di Jakarta',17);await harap('17.00 WIB','beda');centang('terbalik');geser('Jam di Jakarta',6.5);await harap('terbalik, 06.30 WIB','barat');`},
   'sim/musim': {musim: `geser('Tanggal',172);await harap('22 Juni','pendek');geser('Tanggal',79);await harap('21 Maret','sama');tombol('Tegak');await tunggu(900);for(let i=0;i<8;i++){geser('Tanggal',20+31*i);await tunggu(80);}await harap('poros tegak, delapan bulan','tegak');`},
   'sim/bulan': {bulan: `geser('Hari sejak Bulan baru',4);await harap('hari ke-4','sabit');geser('Hari sejak Bulan baru',14.7);await harap('hari ke-14,7','purnama');geser('Hari sejak Bulan baru',0);await harap('hari ke-0','gelap');centang('tidak berputar');geser('Hari sejak Bulan baru',16);await harap('tidak berputar, hari ke-16','jauh');`},
