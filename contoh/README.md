@@ -92,6 +92,32 @@ python3 blender/webp.py ipa_bulan                                               
 
 Urutannya nama adegan, lebar, tinggi, dan jumlah sampel. Blender memakai GPU kalau ada, dan CPU kalau tidak ada.
 
+## Benda dan latar dari Blender
+
+Disetujui pemilik 23 Desember 2026. Patokannya pelajaran [Hukum I Newton](../materi/Kelas7/IPA/04%20Gerak%20dan%20Gaya/08-hukum-1-newton.md).
+
+| Dibuat di Blender | Tetap digambar kode |
+|---|---|
+| Benda, tempat, dan latar, termasuk yang ada di dalam alat 2D dan diagram | Panah, garis bantu, label, angka, sumbu, grafik, dan bangun geometri yang diukur siswa |
+
+Yang bukan benda, misalnya garis bilangan atau grafik garis, tidak perlu dipaksa memakai render.
+
+- **Diagram:** render bendanya dengan latar tembus, lalu timpa dengan SVG lewat `:::svg gambar/x.svg` dan baris `latar: gambar/x.webp`. Ukuran keduanya harus sebanding. Warna di SVG memakai `var(--ink)`, `var(--w-d)`, dan seterusnya supaya ikut tema.
+- **Alat 2D:** pasang rendernya sekali sebagai `<image>`, lalu ubah letak atau potongannya saja. Benda yang berputar dibuat satu lembar berisi banyak sikap (lihat `gaya_putaran` dan alat `gelinding`). Alamat gambarnya dihitung dari `document.currentScript.src`.
+- **Panah di atas gambar** memakai `Alat.panahTepi`, supaya tetap terbaca di atas kayu atau rumput. Arti warnanya tidak berubah.
+- **Adegan berlatar tembus:** kembalikan `dict(tembus=True)`, dan pakai `kamera_datar(lebar, miring)` supaya ukurannya sama di seluruh gambar. Satu satuan Blender = 10 satuan SVG. Bayangan benda yang bergerak digambar kode.
+- Skala tetap jujur: bandingan panjang yang dibaca siswa harus benar. Kalau bendanya diperbesar supaya terlihat, tulis di komentar kodenya.
+
+Setiap gambar didaftarkan di [`blender/daftar-render.json`](blender/daftar-render.json): `berkas`, `adegan`, `ukuran` akhir, `sampel`, dan `jadi`. Di cloud cukup pratinjaunya, dan yang jadi dirender di laptop:
+
+```bash
+python3 blender/render_akhir.py --pratinjau gaya_nol   # cloud: setengah ukuran, 32 sampel
+python3 blender/render_akhir.py                        # laptop: semua yang belum jadi
+python3 blender/render_akhir.py "Kelas7/IPA/04"        # laptop: satu bab
+```
+
+Tiap jenjang menaruh adegannya di `blender/adegan_*.py` sendiri. Nama adegannya harus unik.
+
 ## Di komputer cloud
 
 Untuk Claude Code di cloud: Linux tanpa GPU, dan CDN (`cdnjs`, `jsdelivr`) belum tentu bisa dibuka. Pembuat halamannya jalan tanpa internet. Yang perlu disiapkan hanya pengujinya:

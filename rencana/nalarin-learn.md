@@ -22,6 +22,7 @@ Dokumen lain: [bentuk halaman untuk semua mapel](semua-mapel.md) dan [kotak masu
 | Tentang | Keputusan |
 |---|---|
 | Gaya halaman | Mengikuti 10 halaman contoh |
+| Gambar | Semua benda dan latar dari Blender. Pratinjaunya dibuat di cloud, render akhirnya di laptop |
 | Urutan | Halaman yang sudah ada ditulis ulang dulu, bertahap mulai Kelas 7 |
 | Simulasi | Ada halaman khusus untuk memainkan semua simulasi |
 | Tempat rencana | Rencana dan pembuat halaman ada di repo Learn, supaya bisa dibuka dari HP. Repo ini publik, jadi jangan menulis nama orang atau sekolah di sini |
@@ -140,6 +141,7 @@ Patokannya [halaman contoh](../contoh/README.md). Kalau ragu, buka contohnya, bu
 - Pembukanya masalah yang bisa dibayangkan siswa, bukan "Pada pelajaran ini kita akan belajar…".
 - Siswa menebak, menggeser, atau menghitung dulu. Penjelasannya datang sesudah itu, dan membahas yang baru saja mereka lihat.
 - Satu ide per pelajaran. Kalimatnya pendek, sapaannya "kamu".
+- Benda dan latar dibuat di Blender, termasuk yang ada di alat 2D dan diagram. Panah, label, angka, dan grafik tetap digambar kode ([caranya](../contoh/README.md#benda-dan-latar-dari-blender)).
 - Alat 2D dipasang di dalam pelajaran dan punya halaman penuh di Main simulasi. 3D hanya kalau bentuk atau letaknya yang dipelajari.
 - Setiap alat punya misi yang bisa dicentang.
 - Diagram digambar sesuai skala. Ilustrasi disebut "Ilustrasi", dan tokoh, teks, atau data rekaan disebut contoh.

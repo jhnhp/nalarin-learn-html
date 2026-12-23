@@ -189,7 +189,7 @@ Setiap bagian ditulis `## Nama bagian | Judulnya`. Bagian yang tidak cocok boleh
 | `bertahap` | Tepat tiga `###`: contoh jadi (langkah `1.`), langkah rumpang (`[[jawaban\|jawaban lain]]`), dan soal sendiri (`jawab:`, `satuan:`, beberapa `keliru: angka \| petunjuk`, `bahas:`). Boleh `gambar: berkas.svg` |
 | `jebakan` | Tiap `### Judul` punya `salah:`, `benar:`, lalu alasannya |
 | `sisi` | Satu kejadian dari beberapa sisi, satu tab per `###`, boleh `gambar: berkas.svg` |
-| `svg <berkas>` | Diagram yang warnanya ikut tema, diikuti keterangan |
+| `svg <berkas>` | Diagram yang warnanya ikut tema, diikuti keterangan. Boleh `latar: berkas.webp`: render Blender di bawah panah dan tulisannya, ukurannya sebanding |
 
 Gambar `.webp` atau `.png` tampil selebar halaman; ukurannya dibaca otomatis.
 
