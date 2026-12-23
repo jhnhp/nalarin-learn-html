@@ -1,7 +1,7 @@
 ---
 judul: Dari Bumi di Pusat ke Matahari di Pusat
 soal: 1
-ringkas: Dua tahun sekali, Mars tampak berjalan mundur di langit. Salip Mars dari jalur dalam, lalu lihat Venus lewat teleskop Galileo.
+ringkas: Kira-kira dua tahun sekali, Mars tampak berjalan mundur di langit. Salip Mars dari jalur dalam, lalu lihat Venus lewat teleskop Galileo.
 pola: sains
 sampul: gambar/langit-mars.webp
 skrip: tatasurya
@@ -61,7 +61,7 @@ misi: penuh | Matahari di pusat: temukan Venus yang hampir penuh
 misi: buntu | Bumi di pusat: jalankan Venus satu putaran penuh
 :::
 
-Galileo melihat Venus [berubah dari sabit sampai hampir penuh](https://science.nasa.gov/solar-system/galileos-observations-of-the-moon-jupiter-venus-and-the-sun/). Kalau Bumi di pusat, Venus tidak pernah lebih dari setengah. Jadi Venus mengelilingi Matahari.
+Galileo melihat Venus [berubah dari sabit sampai hampir penuh](https://science.nasa.gov/solar-system/galileos-observations-of-the-moon-jupiter-venus-and-the-sun/). Di model Ptolemaeus, bagian terangnya tidak pernah lebih dari setengah. Jadi Venus pasti mengelilingi Matahari.
 
 ## Konsep dan contoh | Keluarga Matahari
 
