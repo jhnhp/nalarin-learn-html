@@ -1,576 +1,2139 @@
 {
   "title": "Struktur Atom Fakta di Balik Materi",
-  "summary": "Perkembangan teori atom, partikel subatom, lambang atom, ion dan isotop, konfigurasi elektron menurut Bohr, sistem periodik unsur modern, dan sifat keperiodikan unsur.",
+  "summary": "Penemuan elektron dan inti atom, ion dan isotop, kulit elektron, awan elektron, membaca tabel periodik, dan sifat unsur yang berulang.",
   "status": "lengkap",
+  "versi": 2,
   "lessons": [
     {
       "id": "sejarah-model-atom-dalton-thomson",
-      "title": "Perkembangan Model Atom: Dari Demokritos, Dalton, hingga Roti Kismis Thomson",
-      "kind": "artikel",
+      "title": "Dari Demokritos sampai Thomson",
+      "kind": "simulasi",
       "duration": "9 menit",
+      "ringkas": "Dua ribu tahun atom dianggap tidak bisa dibelah. Seberkas sinar yang berbelok mengubahnya.",
+      "pola": "sains",
+      "sampul": "gambar/model-atom.webp",
+      "skrip": "atom",
+      "soal": [
+        [
+          1,
+          2
+        ]
+      ],
       "blocks": [
         {
-          "type": "text",
-          "html": "<table><tr><th>Tokoh</th><th>Temuan/percobaan</th><th>Model</th><th>Kelemahan</th></tr><tr><td>Dalton (1803)</td><td>hukum kekekalan massa dan perbandingan tetap</td><td>atom bola pejal yang tidak dapat dibagi; atom unsur sama identik</td><td>tidak menjelaskan listrik dan partikel subatom</td></tr><tr><td>J.J. Thomson (1897)</td><td>sinar katode dibelokkan ke pelat positif → bermuatan negatif (elektron)</td><td>roti kismis: bola bermuatan positif dengan elektron tersebar</td><td>tidak sesuai hasil percobaan Rutherford</td></tr><tr><td>Rutherford (1911)</td><td>hamburan partikel alfa pada lempeng emas</td><td>inti kecil, padat, positif; elektron mengelilingi inti; sebagian besar atom ruang kosong</td><td>elektron yang berputar seharusnya memancarkan energi dan jatuh ke inti; tidak menjelaskan spektrum garis</td></tr><tr><td>Bohr (1913)</td><td>spektrum garis atom hidrogen</td><td>elektron pada kulit dengan energi tertentu</td><td>hanya tepat untuk atom berelektron satu</td></tr><tr><td>Mekanika kuantum (1926)</td><td>Schrödinger, de Broglie, Heisenberg</td><td>elektron berada dalam orbital (awan elektron)</td><td>(dipelajari di kelas XI)</td></tr></table>"
-        },
-        {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Mengapa Kembang Api Memancarkan Warna-Warni Spektakuler di Langit?",
-          "html": "<p>Pernahkah kamu terpukau menyaksikan kembang api malam tahun baru? Garam strontium meledak memancarkan warna merah menyala, barium memancarkan hijau zamrud, natrium memancarkan kuning terang, dan tembaga memancarkan biru langit.</p><p>Dari mana asal warna-warni memukau tersebut? Warna foton cahaya tersebut dipancarkan ketika elektron-elektron di dalam kulit atom meloncat kembali ke tingkat energi yang lebih rendah: jendela visual menuju <b>Struktur Atom Kuantum</b>!</p>"
-        },
-        {
-          "type": "callout",
-          "variant": "sejarah",
-          "title": "Kilas Balik Sejarah: Dari Hamburan Lempeng Emas Rutherford ke Tingkat Energi Kuantum Bohr",
-          "html": "<div class=\"history-meta\">\n  <span class=\"h-tag\">Tokoh: Dalton, Thomson, Rutherford, & Niels Bohr</span>\n  <span class=\"h-tag\">Tahun: 1803 – 1913 M (Inggris & Denmark)</span>\n  <span class=\"h-tag\">Krisis: Eksperimen lempeng emas tipis Rutherford membuktikan partikel alfa dapat terpental balik 180 derajat, mustahil jika atom adalah bola pejal seperti kue kismis Thomson.</span>\n</div>\n<p>Pada tahun 1911, <b>Ernest Rutherford</b> menembakkan partikel alfa ke lempeng emas tipis. Sebagian besar partikel tembus lurus, namun satu dari 8.000 partikel terpental balik! Rutherford berseru: <i>'Ini sama luar biasanya seperti menembakkan peluru meriam ke selembar tisu lalu peluru itu memantul balik menghantammu!'</i>. Rutherford membuktikan bahwa 99,999% volume atom adalah ruang hampa kosong dengan inti super padat di pusatnya.</p><p>Dua tahun kemudian (1913), fisikawan muda Denmark <b>Niels Bohr</b> memecahkan teka-teki kestabilan atom: elektron menempati orbit stasioner terkuantisasi tanpa memancarkan energi (Tingkat Energi Bohr).</p>"
-        },
-        {
-          "type": "callout",
-          "variant": "definisi",
-          "title": "Definisi Konseptual: Partikel Subatomik, Notasi Nuklida & Orbital Kuantum",
-          "html": "<p><b>Atom:</b> Partikel materi penyusun unsur kimia yang terdiri atas inti atom bermuatan positif (proton dan neutron) yang dikelilingi awan elektron bermuatan negatif.</p><p><b>Notasi Nuklida (\\(_Z^A X\\)):</b> Simbol unsur dengan Nomor Atom \\(Z\\) (jumlah proton penentu identitas kimia) dan Nomor Massa \\(A\\) (jumlah total proton dan neutron di dalam inti).</p><p><b>Mekanika Kuantum Orbital:</b> Daerah ruang di sekitar inti atom dengan probabilitas tertinggi (kebolehjadian terbesar) untuk menemukan elektron, ditentukan oleh 4 bilangan kuantum (\\(n, l, m, s\\)).</p>"
-        },
-        {
-          "type": "callout",
-          "variant": "rumus",
-          "title": "Formulasi Utama Spektrum Atom Bohr & Bilangan Kuantum",
-          "html": "<div class=\"fc-display\">\n\\[ \\Delta E = h f = -R_H \\left(\\frac{1}{n_2^2} - \\frac{1}{n_1^2}\\right), \\qquad A = Z + N, \\qquad n \\in \\{1, 2, 3, \\dots\\}, \\; l \\in \\{0, 1, \\dots, n-1\\} \\]\n</div>\n<table class=\"var-table\">\n  <thead><tr><th>Simbol</th><th>Besaran / Keterangan</th><th>Satuan / Domain</th></tr></thead>\n  <tbody>\n    <tr><td class=\"sym\">\\(\\Delta E\\)</td><td>Energi foton cahaya yang diserap atau dipancarkan saat eksitasi elektron</td><td class=\"unit\">\\(\\text{Joule (J)} \\text{ atau eV}\\)</td></tr>\n    <tr><td class=\"sym\">\\(R_H\\)</td><td>Konstanta Rydberg untuk atom hidrogen (\\(R_H \\approx 2{,}18 \\times 10^{-18}\\text{ J}\\))</td><td class=\"unit\">\\(\\text{Joule (J)}\\)</td></tr>\n    <tr><td class=\"sym\">\\(n_1, n_2\\)</td><td>Bilangan kuantum utama kulit awal dan kulit tujuan transisi elektron</td><td class=\"unit\">bilangan bulat positif</td></tr>\n    <tr><td class=\"sym\"><i>Z</i></td><td>Nomor atom (jumlah proton di dalam inti)</td><td class=\"unit\">bilangan bulat</td></tr>\n    <tr><td class=\"sym\"><i>N</i></td><td>Jumlah neutron di dalam inti atom (N = A - Z)</td><td class=\"unit\">bilangan bulat</td></tr>\n  </tbody>\n</table>\n<p style=\"margin-top:10px;\"><small><b>Catatan Kunci:</b> Aturan pengisian elektron orbital: Asas Aufbau (energi terendah lebih dahulu), Larangan Pauli (tidak ada 2 elektron dengan 4 bilangan kuantum identik), dan Kaidah Hund (pengisian orbital setingkat tak berpasangan lebih dahulu).</small></p>"
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Memotong sampai habis"
         },
         {
           "type": "image",
-          "src": "gambar/model-atom.svg",
-          "alt": "Perkembangan model atom: Dalton, Thomson, Rutherford, Bohr",
-          "width": 600,
-          "caption": "Perkembangan model atom."
+          "src": "gambar/model-atom.webp",
+          "alt": "Empat model atom di atas dudukan: bola pejal, roti kismis, inti dengan elektron, dan inti dengan kulit",
+          "caption": "Ilustrasi. Model Dalton, Thomson, Rutherford, dan Bohr, dari kiri ke kanan.",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
         },
         {
-          "type": "callout",
-          "variant": "awas",
-          "title": "Catatan buku",
-          "html": "<p>Buku menyebut Thomson menemukan elektron pada 1904. Elektron ditemukan pada <b>1897</b>; tahun 1904 adalah saat Thomson mengusulkan model roti kismisnya.</p>"
+          "type": "text",
+          "html": "<p>Potong selembar aluminium foil menjadi dua, lalu dua lagi, terus-menerus. Apakah suatu saat ada potongan yang tidak bisa dibelah lagi?</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Kalau ada bagian terkecil, apa isinya?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Sinar di antara dua pelat"
+        },
+        {
+          "type": "tebak",
+          "id": "sinar",
+          "question": "<p>Sinar katode lewat di antara dua pelat. Pelat atas bermuatan positif, pelat bawah negatif. Kalau sinar itu bermuatan negatif, ke mana arahnya?</p>",
+          "options": [
+            "Tetap lurus",
+            "Berbelok ke atas",
+            "Berbelok ke bawah"
+          ],
+          "benar": 1,
+          "terbukti": "Muatan yang berlawanan tarik-menarik, jadi sinarnya mendekati pelat positif.",
+          "meleset": "Muatan yang berlawanan tarik-menarik. Sinar bermuatan negatif mendekati pelat positif, yang ada di atas."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Belokkan sinar katode",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "katode",
+          "title": "Tabung percobaan Thomson",
+          "caption": "<p>Sinar hijau keluar dari katode di kiri dan mengenai layar di kanan.</p>",
+          "misi": [
+            {
+              "k": "atas",
+              "t": "Belokkan sinarnya ke atas dengan 100&nbsp;V atau lebih"
+            },
+            {
+              "k": "bawah",
+              "t": "Balik muatannya sampai sinarnya berbelok ke bawah"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Tiga gagasan tentang atom"
+        },
+        {
+          "type": "h",
+          "level": 3,
+          "text": "Demokritos: ada batasnya"
+        },
+        {
+          "type": "text",
+          "html": "<p>Lebih dari dua ribu tahun lalu, orang Yunani berbeda pendapat. <b>Aristoteles</b> menganggap materi <i>kontinu</i>, bisa dibelah tanpa akhir. <b>Demokritos</b> menganggapnya <i>diskontinu</i>: pembelahan berhenti di bagian terkecil yang disebutnya <i>atomos</i>, artinya tidak dapat dibagi.</p>"
+        },
+        {
+          "type": "h",
+          "level": 3,
+          "text": "Dalton: bola pejal"
+        },
+        {
+          "type": "text",
+          "html": "<p>Awal abad ke-19, John Dalton menghidupkan lagi gagasan itu dengan bukti dari reaksi kimia.</p>\n<ul><li>Atom adalah bagian terkecil materi dan tidak bisa dibagi.</li><li>Atom dari unsur yang sama itu sama; atom dari unsur berbeda itu berbeda.</li><li>Pada reaksi kimia, atom hanya berganti pasangan. Jumlahnya tetap.</li></ul>"
+        },
+        {
+          "type": "h",
+          "level": 3,
+          "text": "Thomson: roti kismis"
+        },
+        {
+          "type": "text",
+          "html": "<ul><li>Pada <a href=\"https://www.nobelprize.org/prizes/physics/1906/thomson/facts/\">1897</a>, J.J. Thomson menunjukkan bahwa sinar katode terdiri dari partikel bermuatan negatif, yang sekarang disebut <b>elektron</b>.</li><li>Partikel ini ada di semua logam yang dicobanya. Jadi atom masih punya bagian yang lebih kecil.</li></ul>\n<p>Atom utuh tidak bermuatan. Karena itu Thomson membayangkan elektron tersebar di dalam bola bermuatan positif, seperti kismis di dalam roti.</p>"
         },
         {
           "type": "example",
-          "title": "Contoh Soal: Analisis Bukti Eksperimen Tabung Sinar Katoda J.J. Thomson",
-          "question": "<p>J.J. Thomson melakukan percobaan menggunakan tabung sinar katoda bertekanan sangat rendah dan menemukan bahwa berkas sinar katoda dibelokkan mendekati pelat bermuatan positif. Mengapa fenomena ini membuktikan bahwa sinar katoda merupakan partikel subatom universal bermuatan negatif (elektron)?</p>",
+          "title": "Contoh soal",
+          "question": "<p>Seberkas partikel lewat di antara dua pelat dan berbelok menjauhi pelat positif. Apa muatannya?</p>",
           "steps": [
-            "Analisis sifat kelistrikan berkas: Sinar katoda dibelokkan ke arah pelat bermuatan positif, membuktikan sinar tersebut membawa muatan listrik negatif.",
-            "Uji independensi bahan: Thomson mengganti bahan logam elektroda katoda dan jenis gas sisa di dalam tabung, namun nilai rasio muatan terhadap massa (e/m = -1,76 × 10⁸ C/g) selalu bernilai identik sama.",
-            "Kesimpulan ilmiah: Partikel bermuatan negatif tersebut (kemudian dinamai elektron) merupakan konstituen universal penyusun semua materi, meruntuhkan postulat atom Dalton yang menyatakan atom adalah bola pejal yang tak dapat dibagi lagi."
+            "Muatan sejenis tolak-menolak.",
+            "Partikel itu ditolak pelat positif, jadi muatannya sejenis dengan pelat itu."
           ],
-          "answer": "Sinar katoda membawa muatan negatif dan memiliki nilai e/m konstan untuk semua jenis elektroda, membuktikan elektron adalah partikel subatom penyusun seluruh materi."
+          "answer": "positif"
+        },
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "Catatan buku",
+          "html": "<p>Halaman 73 menulis tahun 1904 untuk penemuan elektron. Thomson menemukannya pada 1897. Tahun 1904 adalah saat ia menerbitkan model roti kismisnya.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "title": "Cek Pemahaman",
-          "question": "Kelemahan utama dari model atom 'roti kismis' J.J. Thomson yang kemudian berhasil diuji dan dipatahkan oleh eksperimen Ernest Rutherford adalah ....",
+          "question": "<p>Pendapat Aristoteles tentang materi adalah&nbsp;…</p>",
           "options": {
-            "A": "Thomson menganggap muatan positif tersebar merata seperti bola puding masif, padahal seluruh massa positif terpusat di inti atom yang sangat kecil",
-            "B": "Thomson tidak memperhitungkan keberadaan elektron bermuatan negatif",
-            "C": "Thomson berasumsi bahwa elektron mengelilingi inti pada lintasan kuantum stasioner",
-            "D": "Thomson menyatakan bahwa atom dapat dimusnahkan dalam reaksi kimia biasa"
+            "A": "materi tersusun dari atom yang bermuatan",
+            "B": "materi bisa terus dibelah tanpa batas",
+            "C": "materi terdiri dari elektron dan ruang kosong",
+            "D": "materi berhenti dibelah di bagian terkecil"
+          },
+          "answer": "B",
+          "hint": "Pendapatnya berlawanan dengan Demokritos.",
+          "explanation": "Aristoteles menganggap materi kontinu. Yang menganggap ada bagian terkecil adalah Demokritos."
+        },
+        {
+          "type": "check",
+          "question": "<p>Bagian teori Dalton yang gugur karena penemuan Thomson adalah&nbsp;…</p>",
+          "options": {
+            "A": "atom tidak bisa dibagi lagi",
+            "B": "atom unsur berbeda itu berbeda",
+            "C": "jumlah atom tetap dalam reaksi kimia",
+            "D": "semua materi tersusun dari atom"
           },
           "answer": "A",
-          "hint": "Eksperimen lempeng emas Rutherford menemukan sebagian besar partikel alfa menembus lurus dan sebagian kecil terpantul tajam.",
-          "explanation": "Thomson mengasumsikan muatan positif tersebar homogen ke seluruh volume atom. Rutherford membuktikan bahwa muatan positif dan hampir seluruh massa atom terpusat pada satu volume inti atom (nukleus) yang luar biasa padat dan kecil di pusat atom."
+          "hint": "Thomson menemukan sesuatu di dalam atom.",
+          "explanation": "Elektron adalah bagian atom, jadi atom bukan bagian yang paling kecil."
+        },
+        {
+          "type": "check",
+          "question": "<p>Seberkas neutron, yang tidak bermuatan, dilewatkan di antara dua pelat bermuatan. Berkasnya&nbsp;…</p>",
+          "options": {
+            "A": "mendekati pelat positif",
+            "B": "mendekati pelat negatif",
+            "C": "tetap lurus",
+            "D": "berbalik arah"
+          },
+          "answer": "C",
+          "hint": "Apa yang ditarik oleh pelat bermuatan?",
+          "explanation": "Partikel tanpa muatan tidak ditarik maupun ditolak pelat, jadi jalannya lurus."
         }
       ]
     },
     {
       "id": "percobaan-rutherford-dan-inti-atom",
-      "title": "Eksperimen Hamburan Partikel Alfa Rutherford dan Penemuan Inti Atom",
+      "title": "Inti yang Sangat Kecil",
       "kind": "simulasi",
-      "duration": "5 menit",
+      "duration": "8 menit",
+      "ringkas": "Partikel ditembakkan ke lempeng emas yang sangat tipis. Hampir semuanya tembus, tetapi ada yang berbalik.",
+      "pola": "sains",
+      "sampul": "gambar/stadion.webp",
+      "skrip": "atom",
       "blocks": [
         {
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Seberapa kosong sebuah atom?"
+        },
+        {
+          "type": "image",
+          "src": "gambar/stadion.webp",
+          "alt": "Stadion besar dengan satu titik menyala di tengah lapangannya",
+          "caption": "Ilustrasi. Kelereng di tengah lapangan diperbesar supaya terlihat.",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
+        },
+        {
           "type": "text",
-          "html": "<p>Inti atom menyumbang hampir seluruh (± 99,97%) massa atom, padahal diameternya sekitar sepersepuluh ribu diameter atom. Jika inti sebesar kelereng berdiameter 1 cm, atomnya berdiameter ± 100 m.</p>"
+          "html": "<p>Kalau sebuah atom diperbesar sampai seukuran stadion, intinya kira-kira hanya sebesar kelereng di tengah lapangan. Hampir seluruh massanya ada di kelereng itu.</p>"
         },
         {
-          "type": "callout",
-          "variant": "info",
-          "title": "Konsep Esensial",
-          "html": "<p>Percobaan lempeng emas tipis, sebagian besar partikel alfa diteruskan membuktikan ruang hampa, pemantulan membuktikan inti atom bermassa sangat padat dan bermuatan positif.</p>"
+          "type": "tanya",
+          "html": "<p>Bagaimana orang tahu ada inti, padahal tidak ada yang bisa melihatnya?</p>"
         },
         {
-          "type": "sim",
-          "src": "sim/rutherford.html",
-          "title": "Percobaan hamburan Rutherford",
-          "height": 500,
-          "caption": "Tembakkan partikel alfa pada model Rutherford, lalu bandingkan dengan model Thomson. Model mana yang dapat menjelaskan partikel yang dipantulkan?"
+          "type": "bagian",
+          "nama": "Cerita penemuannya",
+          "ikon": "cerita",
+          "judul": "Peluru yang memantul dari kertas"
+        },
+        {
+          "type": "cerita",
+          "panel": [
+            {
+              "judul": "1909 · Manchester",
+              "src": "gambar/cerita-penembak.webp",
+              "alt": "Sumber partikel alfa, lempeng emas, dan layar melengkung dengan beberapa titik berkilat",
+              "ukuran": [
+                960,
+                640
+              ],
+              "html": "<p>Hans Geiger dan Ernest Marsden, mahasiswa berumur sekitar 20 tahun, menembakkan partikel alfa ke lempeng logam tipis. Ernest Rutherford meminta mereka mencari partikel yang memantul balik.</p>"
+            },
+            {
+              "judul": "Di ruang gelap",
+              "src": "gambar/cerita-mikroskop.webp",
+              "alt": "Mikroskop kuningan menghadap layar kecil yang berkilat",
+              "ukuran": [
+                960,
+                640
+              ],
+              "html": "<p>Setiap partikel yang mengenai layar menimbulkan kilat kecil, dan kilatnya dihitung dengan mata. Ternyata kira-kira 1 dari 8.000 partikel berbalik. Rutherford mengibaratkannya dengan peluru meriam yang memantul dari kertas tisu.</p>"
+            },
+            {
+              "judul": "1911 · Model baru",
+              "src": "gambar/cerita-catatan.webp",
+              "alt": "Catatan berisi sketsa lintasan partikel, dan model inti atom di sampingnya",
+              "ukuran": [
+                960,
+                640
+              ],
+              "html": "<p>Setelah hampir dua tahun menghitung, Rutherford menyimpulkan bahwa muatan positif dan hampir semua massa atom terkumpul di satu pusat yang sangat kecil: <b>inti atom</b>.</p>"
+            }
+          ],
+          "sumber": "Sumber: <a href=\"https://history.aip.org/exhibits/rutherford/sections/alpha-particles-atom.html\">pameran sejarah AIP</a> dan <a href=\"https://en.wikipedia.org/wiki/Rutherford_scattering_experiments\">Wikipedia</a>."
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Kalau atom seperti roti kismis"
+        },
+        {
+          "type": "tebak",
+          "id": "roti-kismis",
+          "question": "<p>Partikel alfa yang cepat ditembakkan ke atom yang muatan positifnya tersebar merata. Apa yang diharapkan?</p>",
+          "options": [
+            "Banyak yang berbalik",
+            "Semuanya lewat, hampir lurus",
+            "Semuanya berhenti di dalam atom"
+          ],
+          "benar": 1,
+          "terbukti": "Muatan yang tersebar hanya memberi dorongan lemah. Karena itu partikel yang berbalik benar-benar mengejutkan.",
+          "meleset": "Muatan yang tersebar hanya memberi dorongan lemah, jadi semuanya lewat hampir lurus. Karena itu partikel yang berbalik benar-benar mengejutkan."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Bidik intinya",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "hambur",
+          "title": "Satu partikel, satu atom",
+          "caption": "<p>Lintasannya dihitung dari gaya tolak antarmuatan. Ukuran intinya diperbesar.</p>",
+          "misi": [
+            {
+              "k": "roti",
+              "t": "Pada model roti kismis, bidik tepat ke tengah"
+            },
+            {
+              "k": "tajam",
+              "t": "Pada model inti, buat partikel berbelok 60° atau lebih tanpa berbalik"
+            },
+            {
+              "k": "balik",
+              "t": "Pada model inti, buat partikelnya berbalik"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Membaca hasil percobaannya"
+        },
+        {
+          "type": "text",
+          "html": "<table><thead><tr><th>Yang terlihat</th><th>Artinya</th></tr></thead><tbody><tr><td>Sebagian besar tembus lurus</td><td>Sebagian besar atom ruang kosong</td></tr><tr><td>Sebagian kecil berbelok</td><td>Ada muatan positif yang menolak partikel alfa</td></tr><tr><td>Sangat sedikit yang berbalik</td><td>Muatan dan massa itu terkumpul di tempat yang sangat kecil</td></tr></tbody></table>\n<p>Partikel alfa sendiri bermuatan positif, karena itu inti menolaknya. Makin dekat bidikannya ke inti, makin tajam beloknya.</p>\n<p>Dalam model Rutherford, elektron bergerak mengelilingi inti seperti planet mengelilingi Matahari. Model ini belum bisa menjelaskan kenapa elektron tidak jatuh ke inti. Jawabannya datang di pelajaran <a href=\"bab.html?bab=Kelas10%2FIPA%2F03%20Struktur%20Atom%20Fakta%20di%20Balik%20Materi&amp;p=model-atom-bohr-spektrum-emisi\">Warna Nyala dan Atom Bohr</a>.</p>"
         },
         {
           "type": "example",
-          "title": "Contoh Soal: Menghitung Perkiraan Ukuran Inti Atom dari Hamburan Rutherford",
-          "question": "<p>Pada eksperimen hamburan partikel alfa oleh lempeng emas tipis, Rutherford menemukan bahwa dari 20.000 partikel alfa (energi kinetik 5 MeV) yang ditembakkan, hanya 1 partikel yang dihamburkan membalik dengan sudut hamburan lebih dari 90°. Jelaskan dua kesimpulan struktural utama Rutherford berdasarkan pengamatan ini!</p>",
+          "title": "Contoh soal",
+          "question": "<p>Diameter atom kira-kira 50.000 kali diameter intinya. Kalau intinya dibuat sebesar kelereng 1&nbsp;cm, berapa diameter atomnya?</p>",
           "steps": [
-            "Kesimpulan 1 (Sebagian besar atom adalah ruang hampa): Fakta bahwa lebih dari 99,9% partikel alfa menembus lempeng emas secara lurus tanpa hambatan membuktikan bahwa volume atom didominasi oleh ruang hampa kosong.",
-            "Kesimpulan 2 (Keberadaan inti atom masif): Fakta bahwa sebagian kecil partikel alfa dipantulkan balik membuktikan adanya konsentrasi massa positif luar biasa padat di tengah atom (inti atom/nukleus) yang mampu menolak partikel alfa bermuatan positif (+2e) melalui gaya tolak elektrostatik Coulomb."
+            "Kalikan: \\(50.000 \\times 1 = 50.000\\) cm.",
+            "Ubah ke meter: \\(50.000 : 100 = 500\\) m."
           ],
-          "answer": "Sebagian besar volume atom adalah ruang hampa, dan seluruh massa positif terpusat pada inti atom bermuatan positif di pusat atom."
+          "answer": "500&nbsp;m, lebih besar daripada kebanyakan stadion."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Sebagian besar partikel alfa menembus lempeng emas tanpa dibelokkan. Kesimpulan Rutherford adalah ....",
+          "question": "<p>Kalau semua partikel alfa berbalik arah, kesimpulan Rutherford tentang atom seharusnya&nbsp;…</p>",
           "options": {
-            "A": "atom bermuatan negatif",
-            "B": "sebagian besar atom merupakan ruang kosong",
-            "C": "atom berbentuk bola pejal",
-            "D": "elektron berada di inti"
+            "A": "atom hampir seluruhnya kosong",
+            "B": "atom tidak punya muatan",
+            "C": "atom bermuatan negatif di tengahnya",
+            "D": "atom hampir seluruhnya padat dan bermuatan positif"
+          },
+          "answer": "D",
+          "hint": "Yang berbalik adalah yang bertemu inti.",
+          "explanation": "Kalau semuanya berbalik, berarti tidak ada celah untuk lewat. Kenyataannya hampir semua tembus, jadi atom sebagian besar kosong."
+        },
+        {
+          "type": "check",
+          "question": "<p>Partikel alfa yang lewat sangat dekat dengan inti berbelok tajam, karena&nbsp;…</p>",
+          "options": {
+            "A": "inti menariknya",
+            "B": "keduanya bermuatan positif sehingga tolak-menolak",
+            "C": "elektron menabraknya",
+            "D": "lempeng emasnya terlalu tebal"
           },
           "answer": "B",
-          "hint": "Partikel tidak menabrak apa pun.",
-          "explanation": "Inti sangat kecil sehingga sebagian besar volume atom kosong."
+          "hint": "Apa muatan partikel alfa, dan apa muatan inti?",
+          "explanation": "Dua muatan positif tolak-menolak, dan tolakannya makin kuat di jarak dekat."
         }
       ]
     },
     {
       "id": "partikel-subatom-dan-notasi-atom",
-      "title": "Partikel Dasar Penyusun Atom: Proton, Neutron, Elektron, dan Notasi Atom",
+      "title": "Proton, Neutron, Elektron",
       "kind": "simulasi",
-      "duration": "9 menit",
+      "duration": "8 menit",
+      "ringkas": "Helium punya dua proton, tetapi beratnya empat kali hidrogen. Rakit atomnya dan temukan yang hilang.",
+      "pola": "sains",
+      "sampul": "gambar/neraca-inti.webp",
+      "skrip": "atom",
+      "soal": [
+        [
+          3
+        ]
+      ],
       "blocks": [
         {
-          "type": "text",
-          "html": "<p><b>Partikel Dasar Penyusun Atom: Proton, Neutron, Elektron, dan Notasi Atom</b>: Massa dan muatan partikel subatom; nomor atom (Z = proton = elektron pada atom netral), nomor massa (A = proton + neutron), notasi simbol unsur.</p>"
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Berat yang tidak cocok"
+        },
+        {
+          "type": "image",
+          "src": "gambar/neraca-inti.webp",
+          "alt": "Neraca kuningan yang seimbang: satu inti helium di kiri dan empat proton di kanan",
+          "caption": "Ilustrasi. Satu inti helium seimbang dengan empat inti hidrogen.",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
         },
         {
           "type": "text",
-          "html": "<table><tr><th>Partikel</th><th>Muatan relatif</th><th>Massa relatif (sma)</th><th>Lokasi</th><th>Penemu</th></tr><tr><td>Proton (p)</td><td>+1</td><td>1,007</td><td>inti</td><td>Rutherford (Goldstein mengamati sinar kanal)</td></tr><tr><td>Neutron (n)</td><td>0</td><td>1,009</td><td>inti</td><td>Chadwick (1932)</td></tr><tr><td>Elektron (e)</td><td>−1</td><td>0,00055</td><td>di luar inti</td><td>J.J. Thomson (1897)</td></tr></table>"
+          "html": "<p>Atom hidrogen punya satu proton, dan helium dua proton. Seharusnya helium dua kali lebih berat. Kenyataannya <i>empat</i> kali.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Dari mana berat tambahannya?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Isi yang belum terlihat"
+        },
+        {
+          "type": "tebak",
+          "id": "tambahan",
+          "question": "<p>Muatan inti helium tetap +2. Jadi partikel yang menambah beratnya harus&nbsp;…</p>",
+          "options": [
+            "bermuatan positif",
+            "bermuatan negatif",
+            "tidak bermuatan"
+          ],
+          "benar": 2,
+          "terbukti": "Beratnya bertambah tetapi muatannya tidak, jadi partikelnya netral.",
+          "meleset": "Kalau partikelnya bermuatan, muatan intinya ikut berubah. Karena tetap +2, partikel tambahannya pasti netral."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Rakit atomnya",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "rakit",
+          "title": "Proton, neutron, dan elektron",
+          "caption": "<p>Angka kiri atas nomor massa, kiri bawah nomor atom.</p>",
+          "misi": [
+            {
+              "k": "helium",
+              "t": "Rakit helium netral yang beratnya empat kali hidrogen"
+            },
+            {
+              "k": "karbon",
+              "t": "Rakit karbon netral dengan nomor massa 13"
+            },
+            {
+              "k": "beda",
+              "t": "Rakit oksigen netral dengan 10 neutron"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Tiga partikel penyusun atom"
         },
         {
           "type": "text",
-          "html": "<p>Muatan 1 satuan = 1,602 × 10⁻¹⁹ C; 1 sma = 1/12 massa atom C-12 = 1,66 × 10⁻²⁴ g. Dalam medan listrik, proton dibelokkan ke kutub negatif, elektron ke kutub positif, sedangkan neutron tidak dibelokkan.</p>"
+          "html": "<p>Partikel netral itu ditemukan <a href=\"https://www.nobelprize.org/prizes/physics/1935/chadwick/facts/\">James Chadwick</a> pada 1932 dan dinamai <b>neutron</b>.</p>\n<table><thead><tr><th>Partikel</th><th class=\"tengah\">Muatan</th><th class=\"tengah\">Massa</th><th>Letak</th></tr></thead><tbody><tr><td>Proton (p)</td><td class=\"tengah\">+1</td><td class=\"tengah\">kira-kira 1 sma</td><td>inti</td></tr><tr><td>Neutron (n)</td><td class=\"tengah\">0</td><td class=\"tengah\">kira-kira 1 sma</td><td>inti</td></tr><tr><td>Elektron (e)</td><td class=\"tengah\">−1</td><td class=\"tengah\">sangat kecil</td><td>di luar inti</td></tr></tbody></table>\n<p>Satu proton <a href=\"https://physics.nist.gov/cgi-bin/cuu/Value?mpsme\">1.836 kali</a> lebih berat daripada satu elektron. Karena itu massa atom praktis hanya massa intinya. Satuannya sma, singkatan dari satuan massa atom.</p>"
+        },
+        {
+          "type": "h",
+          "level": 3,
+          "text": "Lambang atom"
         },
         {
           "type": "text",
-          "html": "<table><tr><th>Istilah</th><th>Yang sama</th><th>Contoh</th></tr><tr><td><b>Isotop</b></td><td>nomor atom (unsur sama), neutron berbeda</td><td>¹H, ²H (deuterium), ³H (tritium); C-12, C-14</td></tr><tr><td>Isobar</td><td>nomor massa</td><td>¹⁴C dan ¹⁴N</td></tr><tr><td>Isoton</td><td>jumlah neutron</td><td>¹³C dan ¹⁴N (7 neutron)</td></tr></table>"
+          "html": "\\[^{A}_{Z}\\mathrm{X}\\]"
+        },
+        {
+          "type": "callout",
+          "variant": "rumus",
+          "title": "Membaca lambang atom",
+          "html": "\\[Z = \\text{jumlah proton}\\]\n\\[A = \\text{proton} + \\text{neutron}\\]\n\\[\\text{neutron} = A - Z\\]\n<p>\\(Z\\) disebut nomor atom, dan \\(A\\) nomor massa. Pada atom netral, jumlah elektron sama dengan jumlah proton.</p>"
+        },
+        {
+          "type": "text",
+          "html": "<p>Nomor atom menentukan unsurnya. Semua atom dengan 6 proton adalah karbon, berapa pun neutronnya.</p>"
+        },
+        {
+          "type": "example",
+          "title": "Contoh soal",
+          "question": "<p>Tentukan jumlah proton, neutron, dan elektron atom \\(^{31}_{15}\\mathrm{P}\\) yang netral.</p>",
+          "steps": [
+            "Proton sama dengan nomor atom: 15.",
+            "Neutron: \\(31 - 15 = 16\\).",
+            "Atomnya netral, jadi elektronnya 15."
+          ],
+          "answer": "15 proton, 16 neutron, dan 15 elektron"
         },
         {
           "type": "callout",
           "variant": "info",
-          "title": "Mengapa neutron perlu ditemukan?",
-          "html": "<p>Helium memiliki 2 proton dan hidrogen 1 proton, sehingga perbandingan massanya seharusnya 2 : 1. Kenyataannya 4 : 1. Chadwick (1932) menembakkan partikel alfa pada berilium dan menemukan partikel netral bermassa hampir sama dengan proton: <b>neutron</b>. Helium memiliki 2 proton + 2 neutron.</p>"
-        },
-        {
-          "type": "callout",
-          "variant": "awas",
           "title": "Catatan buku",
-          "html": "<p>Buku menyebut unsur nomor 118 sebagai ununoctium (Uun). Sejak 2016 nama resminya adalah <b>oganeson (Og)</b>.</p>"
+          "html": "<p>Soal di halaman 109 menyebut massa elektron 10.000 kali lebih kecil dari partikel di inti. Yang benar kira-kira 1.836 kali lebih kecil.</p>"
         },
         {
-          "type": "callout",
-          "variant": "awas",
-          "title": "Kesalahan yang sering terjadi",
-          "html": "<ul><li>Mengubah jumlah proton saat atom menjadi ion (yang berubah hanya elektron).</li><li>Mengira kation menerima elektron.</li><li>Menulis konfigurasi Ca sebagai 2.8.10.</li></ul>"
-        },
-        {
-          "type": "sim",
-          "src": "sim/atom-bohr.html",
-          "title": "Penyusun atom",
-          "height": 600,
-          "caption": "Pilih nomor atom, ubah jumlah neutron (isotop) dan muatan (ion). Perhatikan konfigurasi dan letak unsur dalam tabel periodik."
-        },
-        {
-          "type": "example",
-          "title": "Contoh soal 1",
-          "question": "<p>Ion X⁺ memiliki 18 elektron dan 20 neutron. Tentukan nomor massa X.</p>",
-          "steps": [
-            "Atom netral X memiliki 18 + 1 = 19 elektron, jadi Z = 19.",
-            "A = 19 + 20 = 39."
-          ],
-          "answer": "39 (unsur K)"
-        },
-        {
-          "type": "example",
-          "title": "Contoh soal 2",
-          "question": "<p>Klorin terdiri atas Cl-35 (75%) dan Cl-37 (25%). Tentukan massa atom rata-ratanya.</p>",
-          "steps": [
-            "\\(\\bar A = 35(0{,}75) + 37(0{,}25) = 26{,}25 + 9{,}25\\)."
-          ],
-          "answer": "35,5 sma"
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Partikel yang tidak dibelokkan oleh medan listrik adalah ....",
+          "question": "<p>Sebuah atom punya 26 proton, 30 neutron, dan 26 elektron. Lambangnya&nbsp;…</p>",
           "options": {
-            "A": "proton",
-            "B": "elektron",
-            "C": "neutron",
-            "D": "partikel alfa"
+            "A": "\\(^{30}_{26}\\mathrm{Fe}\\)",
+            "B": "\\(^{56}_{26}\\mathrm{Fe}\\)",
+            "C": "\\(^{56}_{30}\\mathrm{Zn}\\)",
+            "D": "\\(^{82}_{26}\\mathrm{Fe}\\)"
           },
-          "answer": "C",
-          "hint": "Tidak bermuatan.",
-          "explanation": "Neutron netral sehingga tidak dipengaruhi medan listrik."
+          "answer": "B",
+          "hint": "Nomor massa hanya menjumlahkan isi inti.",
+          "explanation": "Nomor atom 26 berarti besi. Nomor massanya \\(26 + 30 = 56\\). Angka 82 muncul kalau elektron ikut dijumlahkan."
         },
         {
           "type": "check",
-          "question": "Hidrogen, deuterium, dan tritium berbeda dalam jumlah ....",
+          "question": "<p>Jumlah neutron pada atom \\(^{207}_{82}\\mathrm{Pb}\\) adalah&nbsp;…</p>",
           "options": {
-            "A": "proton",
-            "B": "elektron",
-            "C": "neutron",
-            "D": "kulit"
-          },
-          "answer": "C",
-          "hint": "Ketiganya isotop.",
-          "explanation": "Isotop memiliki proton sama tetapi neutron berbeda: 0, 1, dan 2."
-        },
-        {
-          "type": "check",
-          "question": "Di antara ₁₁Na, ₁₂Mg, ₁₄Si, dan ₁₇Cl, unsur dengan keelektronegatifan terbesar adalah ....",
-          "options": {
-            "A": "Na",
-            "B": "Mg",
-            "C": "Si",
-            "D": "Cl"
+            "A": "82",
+            "B": "207",
+            "C": "289",
+            "D": "125"
           },
           "answer": "D",
-          "hint": "Satu periode, ke kanan makin besar.",
-          "explanation": "Cl berada paling kanan (golongan VIIA) di periode 3."
+          "hint": "Kurangkan jumlah proton dari nomor massa.",
+          "explanation": "\\(207 - 82 = 125\\). Angka 289 adalah jumlah keduanya."
+        },
+        {
+          "type": "check",
+          "question": "<p>Yang membuktikan bahwa partikel tambahan di inti helium tidak bermuatan adalah&nbsp;…</p>",
+          "options": {
+            "A": "massanya bertambah, tetapi muatan intinya tidak",
+            "B": "massanya tetap, tetapi muatannya bertambah",
+            "C": "elektronnya lebih banyak dari protonnya",
+            "D": "heliumnya berwujud gas"
+          },
+          "answer": "A",
+          "hint": "Bandingkan massa dan muatan inti helium dengan hidrogen.",
+          "explanation": "Massanya empat kali, muatannya dua kali. Selisih massanya berasal dari dua neutron yang netral."
         }
       ]
     },
     {
       "id": "isotop-isobar-isoton-dan-ion",
-      "title": "Isotop, Isobar, Isoton, dan Pembentukan Ion",
-      "kind": "latihan",
-      "duration": "3 menit",
+      "title": "Ion dan Isotop",
+      "kind": "simulasi",
+      "duration": "13 menit",
+      "ringkas": "Tambah atau kurangi satu partikel. Kadang muatannya berubah, kadang massanya, kadang unsurnya.",
+      "pola": "sains",
+      "sampul": "gambar/isotop-hidrogen.webp",
+      "skrip": "atom",
+      "soal": [
+        [
+          4,
+          5,
+          7,
+          15,
+          16,
+          20
+        ]
+      ],
       "blocks": [
         {
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Tiga hidrogen yang berbeda"
+        },
+        {
+          "type": "image",
+          "src": "gambar/isotop-hidrogen.webp",
+          "alt": "Tiga model atom hidrogen: tanpa neutron, dengan satu neutron, dan dengan dua neutron",
+          "caption": "Ilustrasi. Merah proton, abu-abu neutron, biru elektron.",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
+        },
+        {
           "type": "text",
-          "html": "<p>Kegunaan isotop: C-14 untuk menentukan umur fosil, I-131 untuk mendiagnosis dan mengobati kelenjar tiroid, Co-60 untuk radioterapi kanker, P-32 untuk mempelajari penyerapan pupuk oleh tanaman.</p>"
+          "html": "<p>Ketiganya hidrogen, dan ketiganya bisa membentuk air. Namun, yang paling kanan beratnya tiga kali yang paling kiri.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Partikel mana yang boleh berubah tanpa mengganti nama unsurnya?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Kehilangan satu elektron"
+        },
+        {
+          "type": "tebak",
+          "id": "hilang-elektron",
+          "question": "<p>Atom natrium netral kehilangan satu elektron. Muatannya menjadi&nbsp;…</p>",
+          "options": [
+            "+1",
+            "−1",
+            "tetap 0"
+          ],
+          "benar": 0,
+          "terbukti": "Protonnya sekarang lebih banyak satu daripada elektronnya.",
+          "meleset": "Yang hilang muatan negatif. Sisanya kelebihan satu proton, jadi muatannya +1."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Ubah satu partikel",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "ubah",
+          "title": "Mulai dari natrium",
+          "misi": [
+            {
+              "k": "kation",
+              "t": "Ubah natrium menjadi ion positif bermuatan +1"
+            },
+            {
+              "k": "isotop",
+              "t": "Kembalikan ke netral, lalu buat isotop natrium yang lain"
+            },
+            {
+              "k": "anion",
+              "t": "Buat ion fluorida: 9 proton dan 10 elektron"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Ion, isotop, atau unsur lain"
+        },
+        {
+          "type": "text",
+          "html": "<table><thead><tr><th>Yang berubah</th><th>Hasilnya</th></tr></thead><tbody><tr><td>Jumlah elektron</td><td><b>Ion</b>, unsurnya tetap</td></tr><tr><td>Jumlah neutron</td><td><b>Isotop</b>, unsurnya tetap</td></tr><tr><td>Jumlah proton</td><td>Unsur lain</td></tr></tbody></table>\n<ul><li>Melepas elektron menghasilkan ion positif atau <b>kation</b>, misalnya \\(\\mathrm{Na^+}\\) dan \\(\\mathrm{Mg^{2+}}\\).</li><li>Menerima elektron menghasilkan ion negatif atau <b>anion</b>, misalnya \\(\\mathrm{F^-}\\) dan \\(\\mathrm{O^{2-}}\\).</li></ul>"
         },
         {
           "type": "callout",
-          "variant": "info",
-          "title": "Konsep Esensial",
-          "html": "<p>Definisi isotop (Z sama, A beda), isobar (A sama), isoton (neutron sama); kation (melepaskan elektron) vs anion (menangkap elektron) dan perhitungan elektron ion.</p>"
+          "variant": "rumus",
+          "title": "Elektron pada ion",
+          "html": "\\[\\text{elektron} = Z - \\text{muatan}\\]\n<p>Muatan ditulis beserta tandanya. Untuk muatan −2, elektronnya \\(Z + 2\\).</p>"
         },
         {
           "type": "example",
           "title": "Contoh soal",
-          "question": "<p>Tentukan jumlah p, n, dan e pada ion \\({}^{40}_{20}\\text{Ca}^{2+}\\).</p>",
+          "question": "<p>Tentukan jumlah proton, neutron, dan elektron ion \\(^{32}_{16}\\mathrm{S^{2-}}\\).</p>",
           "steps": [
-            "p = 20; n = 40 − 20 = 20.",
-            "Ion 2+ melepas 2 elektron: e = 20 − 2 = 18."
+            "Proton 16, dan neutron \\(32 - 16 = 16\\).",
+            "Muatannya −2, artinya kelebihan dua elektron: \\(16 + 2 = 18\\)."
           ],
-          "answer": "20, 20, 18"
+          "answer": "16 proton, 16 neutron, dan 18 elektron"
+        },
+        {
+          "type": "example",
+          "title": "Contoh soal",
+          "question": "<p>Ion \\(\\mathrm{Y^{3+}}\\) punya 10 elektron dan 14 neutron. Berapa nomor atom dan nomor massa Y?</p>",
+          "steps": [
+            "Muatan +3 berarti tiga elektron sudah lepas. Protonnya \\(10 + 3 = 13\\).",
+            "Nomor massa: \\(13 + 14 = 27\\)."
+          ],
+          "answer": "nomor atom 13 dan nomor massa 27, yaitu aluminium."
+        },
+        {
+          "type": "h",
+          "level": 3,
+          "text": "Isotop hidrogen"
+        },
+        {
+          "type": "text",
+          "html": "<table><thead><tr><th>Isotop</th><th class=\"tengah\">Proton</th><th class=\"tengah\">Neutron</th><th class=\"tengah\">Lambang</th></tr></thead><tbody><tr><td>Protium</td><td class=\"tengah\">1</td><td class=\"tengah\">0</td><td class=\"tengah\">\\(^{1}_{1}\\mathrm{H}\\)</td></tr><tr><td>Deuterium</td><td class=\"tengah\">1</td><td class=\"tengah\">1</td><td class=\"tengah\">\\(^{2}_{1}\\mathrm{H}\\)</td></tr><tr><td>Tritium</td><td class=\"tengah\">1</td><td class=\"tengah\">2</td><td class=\"tengah\">\\(^{3}_{1}\\mathrm{H}\\)</td></tr></tbody></table>\n<p>Isotop punya jumlah proton dan elektron yang sama, jadi sifat kimianya hampir sama. Massanya saja yang berbeda.</p>"
+        },
+        {
+          "type": "h",
+          "level": 3,
+          "text": "Massa atom rata-rata"
+        },
+        {
+          "type": "text",
+          "html": "<p>Unsur di alam biasanya campuran beberapa isotop. Karena itu massa atom di tabel periodik sering tidak bulat.</p>"
+        },
+        {
+          "type": "alat",
+          "nama": "rerata",
+          "title": "Campuran boron",
+          "caption": "<p>Biru boron-10, jingga boron-11.</p>",
+          "misi": [
+            {
+              "k": "boron",
+              "t": "Di alam, kira-kira 80% boron adalah boron-11. Cari massa rata-ratanya"
+            },
+            {
+              "k": "tengah",
+              "t": "Kalau semuanya boron-11, berapa rata-ratanya?"
+            }
+          ]
+        },
+        {
+          "type": "example",
+          "title": "Contoh soal",
+          "question": "<p>Sebuah unsur terdiri dari 60% isotop bermassa 69 dan 40% isotop bermassa 71. Berapa massa rata-ratanya?</p>",
+          "steps": [
+            "Kalikan tiap massa dengan bagiannya: \\(0{,}60 \\times 69 = 41{,}4\\) dan \\(0{,}40 \\times 71 = 28{,}4\\).",
+            "Jumlahkan: \\(41{,}4 + 28{,}4 = 69{,}8\\)."
+          ],
+          "answer": "69,8 sma"
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "title": "Cek Pemahaman",
-          "question": "Pasangan nuklida berikut yang merupakan pasangan ISOTON (memiliki jumlah neutron yang sama) adalah ....",
+          "question": "<p>Ion \\(\\mathrm{Al^{3+}}\\) (nomor atom 13, nomor massa 27) punya&nbsp;…</p>",
           "options": {
-            "A": "³¹₁₅P dan ³²₁₆S",
-            "B": "¹²₆C dan ¹⁴₆C",
-            "C": "⁴⁰₁₉K dan ⁴⁰₂₀Ca",
-            "D": "²³₁₁Na dan ²⁴₁₂Mg"
+            "A": "13 elektron dan 14 neutron",
+            "B": "16 elektron dan 14 neutron",
+            "C": "10 elektron dan 14 neutron",
+            "D": "10 elektron dan 27 neutron"
+          },
+          "answer": "C",
+          "hint": "Muatan +3 berarti elektronnya berkurang tiga.",
+          "explanation": "Elektron \\(13 - 3 = 10\\) dan neutron \\(27 - 13 = 14\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Karbon-12 dan karbon-14 sama dalam hal&nbsp;…</p>",
+          "options": {
+            "A": "nomor massa",
+            "B": "jumlah proton",
+            "C": "jumlah neutron",
+            "D": "massa inti"
+          },
+          "answer": "B",
+          "hint": "Keduanya tetap bernama karbon.",
+          "explanation": "Isotop punya jumlah proton yang sama. Karbon-12 punya 6 neutron, karbon-14 punya 8."
+        },
+        {
+          "type": "check",
+          "question": "<p>Tembaga di alam terdiri dari 70% Cu-63 dan 30% Cu-65. Massa rata-ratanya kira-kira&nbsp;…</p>",
+          "options": {
+            "A": "63,6 sma",
+            "B": "64,0 sma",
+            "C": "64,4 sma",
+            "D": "128 sma"
           },
           "answer": "A",
-          "hint": "Hitung selisih neutron (A - Z) untuk masing-masing opsi.",
-          "explanation": "Pada opsi A: ³¹₁₅P memiliki neutron 31 - 15 = 16, dan ³²₁₆S memiliki neutron 32 - 16 = 16. Karena jumlah neutronnya identik sama (16), keduanya adalah isoton."
+          "hint": "Yang lebih banyak menarik rata-ratanya ke arahnya.",
+          "explanation": "\\(0{,}70 \\times 63 + 0{,}30 \\times 65 = 44{,}1 + 19{,}5 = 63{,}6\\). Jawaban 64,0 muncul kalau kelimpahannya dianggap sama."
         }
       ]
     },
     {
       "id": "model-atom-bohr-spektrum-emisi",
-      "title": "Model Atom Niels Bohr dan Spektrum Garis Hidrogen",
-      "kind": "artikel",
-      "duration": "4 menit",
+      "title": "Warna Nyala dan Atom Bohr",
+      "kind": "simulasi",
+      "duration": "9 menit",
+      "ringkas": "Merah, kuning, hijau di langit malam berasal dari elektron yang jatuh.",
+      "pola": "sains",
+      "sampul": "gambar/kembang-api.webp",
+      "skrip": "atom",
+      "soal": [
+        [
+          12
+        ]
+      ],
       "blocks": [
         {
-          "type": "text",
-          "html": "<p>Gagasan atom berawal dari filsuf Yunani <b>Democritus</b> (± 460–370 SM): materi bersifat diskontinu, dapat dibelah sampai bagian terkecil yang tidak dapat dibagi lagi, disebut <i>atomos</i>. Aristoteles menolaknya dan berpendapat materi bersifat kontinu. Gagasan atom baru dibuktikan secara ilmiah sejak abad ke-19.</p>"
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Dari mana warna kembang api?"
+        },
+        {
+          "type": "image",
+          "src": "gambar/kembang-api.webp",
+          "alt": "Kembang api merah, kuning, hijau, dan biru di atas kota pada malam hari",
+          "caption": "Ilustrasi.",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
         },
         {
           "type": "text",
-          "html": "<p>Pada <b>uji nyala</b>, garam logam memberi warna khas: litium merah, natrium kuning, kalium ungu, kalsium jingga-merah, stronsium merah, barium hijau pucat, tembaga hijau kebiruan. Menurut <b>Bohr</b>, elektron menempati kulit dengan energi tertentu. Jika menyerap energi (dipanaskan), elektron <b>tereksitasi</b> ke kulit yang lebih luar; saat kembali ke kulit berenergi lebih rendah, energi dipancarkan sebagai cahaya dengan panjang gelombang tertentu. Karena itu spektrum atom berupa <b>spektrum garis</b>.</p>"
+          "html": "<p>Semua kembang api dibakar dengan cara yang mirip. Warnanya berbeda karena serbuk logam yang dicampurkan berbeda.</p>"
         },
         {
-          "type": "callout",
-          "variant": "info",
-          "title": "Konsep Esensial",
-          "html": "<p>Tingkat energi stasioner (kulit n=1, 2, 3...), elektron tidak memancarkan energi selama berada pada lintasannya; eksitasi dan de-eksitasi elektron memancarkan foton cahaya (ΔE = h·f).</p>"
+          "type": "tanya",
+          "html": "<p>Kenapa setiap logam punya warnanya sendiri?</p>"
         },
         {
-          "type": "example",
-          "title": "Contoh Soal: Menghitung Energi Foton Emisi Transisi Elektron Model Bohr",
-          "question": "<p>Pada atom hidrogen, sebuah elektron mengalami transisi (lompatan kuantum) dari tingkat energi tereksitasi \\(n = 3\\) ke tingkat energi \\(n = 2\\) (deret Balmer). Jika rumus tingkat energi Bohr adalah \\(E_n = -\\frac{13{,}6}{n^2}\\) eV, hitunglah energi foton yang dipancarkan dan warna cahaya tampak yang dihasilkan!</p>",
-          "steps": [
-            "Hitung energi pada kulit n = 3: E₃ = -13,6 / (3²) = -13,6 / 9 ≈ -1,51 eV.",
-            "Hitung energi pada kulit n = 2: E₂ = -13,6 / (2²) = -13,6 / 4 = -3,40 eV.",
-            "Hitung energi foton yang dipancarkan: ΔE = E₃ - E₂ = -1,51 eV - (-3,40 eV) = +1,89 eV.",
-            "Konversi energi ke panjang gelombang foton: λ = hc / ΔE = 1240 eV·nm / 1,89 eV ≈ 656 nm (garis merah H-alfa deret Balmer)."
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Garam dapur di atas api"
+        },
+        {
+          "type": "tebak",
+          "id": "garam-api",
+          "question": "<p>Sejumput garam dapur (natrium klorida) ditaburkan ke api kompor yang biru. Apinya menjadi&nbsp;…</p>",
+          "options": [
+            "lebih biru",
+            "kuning",
+            "hijau"
           ],
-          "answer": "Energi foton yang dipancarkan adalah 1,89 eV yang memancarkan berkas garis spektrum warna merah (λ ≈ 656 nm)."
+          "benar": 1,
+          "terbukti": "Warna kuning itu khas natrium. Kamu mungkin pernah melihatnya saat air garam meluap ke kompor.",
+          "meleset": "Natrium selalu memberi warna kuning. Kamu mungkin pernah melihatnya saat air garam meluap ke kompor."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Bakar, lalu lihat elektronnya",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "nyala",
+          "title": "Uji nyala",
+          "misi": [
+            {
+              "k": "semua",
+              "t": "Bakar kelima garam logam"
+            }
+          ]
+        },
+        {
+          "type": "alat",
+          "nama": "loncat",
+          "title": "Atom hidrogen dari dekat",
+          "caption": "<p>Atom hidrogen hanya punya satu elektron, jadi paling mudah diikuti.</p>",
+          "misi": [
+            {
+              "k": "merah",
+              "t": "Temukan loncatan yang menghasilkan cahaya merah"
+            },
+            {
+              "k": "empat",
+              "t": "Kumpulkan keempat garis warna hidrogen"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Elektron punya tingkat energi"
+        },
+        {
+          "type": "text",
+          "html": "<p>Pada 1913, Niels Bohr mengusulkan dua hal.</p>\n<ol><li>Elektron hanya boleh berada di lintasan tertentu, yang disebut <b>kulit</b>. Selama di sana, energinya tetap. Karena itu elektron tidak jatuh ke inti.</li><li>Elektron bisa berpindah kulit. Naik ke kulit luar <i>menyerap</i> energi, dan turun ke kulit dalam <i>melepaskan</i> energi sebagai cahaya.</li></ol>"
+        },
+        {
+          "type": "alur",
+          "title": "Dari panas menjadi warna",
+          "items": [
+            {
+              "html": "Panas api memberi energi"
+            },
+            {
+              "html": "Elektron naik ke kulit luar (<b>tereksitasi</b>)"
+            },
+            {
+              "html": "Elektron kembali ke kulit yang lebih rendah",
+              "penting": true
+            },
+            {
+              "html": "Selisih energinya keluar sebagai cahaya berwarna"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Setiap unsur punya jarak tingkat energi yang khas, jadi warnanya juga khas. Cahaya hidrogen hanya terdiri dari beberapa garis warna, bukan pelangi yang utuh. Garis-garis itu disebut <b>spektrum garis</b>.</p>\n<table><thead><tr><th>Loncatan</th><th class=\"tengah\">Panjang gelombang</th><th>Warna</th></tr></thead><tbody><tr><td>Kulit 3 ke 2</td><td class=\"tengah\">656 nm</td><td>merah</td></tr><tr><td>Kulit 4 ke 2</td><td class=\"tengah\">486 nm</td><td>biru kehijauan</td></tr><tr><td>Kulit 5 ke 2</td><td class=\"tengah\">434 nm</td><td>biru ungu</td></tr><tr><td>Kulit 6 ke 2</td><td class=\"tengah\">410 nm</td><td>ungu</td></tr></tbody></table>\n<p>Data: <a href=\"https://en.wikipedia.org/wiki/Balmer_series\">deret Balmer</a>. Makin besar energinya, makin pendek panjang gelombangnya.</p>"
+        },
+        {
+          "type": "nyata",
+          "items": [
+            {
+              "judul": "Mengenali bintang",
+              "ikon": "planet",
+              "html": "<p>Garis warna yang sama terlihat pada cahaya Matahari dan bintang. Dengan mencocokkan garisnya, astronom tahu unsur apa yang ada di sana tanpa pernah mendatanginya.</p>"
+            },
+            {
+              "judul": "Lampu jalan kuning",
+              "ikon": "lampu",
+              "html": "<p>Lampu jalan lama yang berwarna kuning jingga berisi uap natrium. Warnanya sama dengan warna garam dapur di atas api.</p>"
+            }
+          ]
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Asal warnanya",
+              "salah": "Logamnya terbakar habis, dan asapnya yang berwarna.",
+              "benar": "Elektron logam itu naik, lalu turun sambil memancarkan cahaya. Atomnya tetap ada."
+            },
+            {
+              "judul": "Naik atau turun",
+              "salah": "Cahaya keluar saat elektron naik ke kulit luar.",
+              "benar": "Saat naik, energi diserap. Cahaya keluar saat turun."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Warna nyala pada uji nyala terjadi karena ....",
+          "question": "<p>Elektron hidrogen berpindah dari kulit 2 ke kulit 5. Yang terjadi adalah&nbsp;…</p>",
           "options": {
-            "A": "inti atom terbakar",
-            "B": "elektron tereksitasi lalu kembali ke kulit berenergi lebih rendah sambil memancarkan cahaya",
-            "C": "proton berpindah kulit",
-            "D": "atom berubah menjadi unsur lain"
+            "A": "atom memancarkan cahaya ungu",
+            "B": "inti atom pecah",
+            "C": "elektron lepas dari atom",
+            "D": "atom menyerap energi"
+          },
+          "answer": "D",
+          "hint": "Elektronnya menjauhi inti.",
+          "explanation": "Kulit yang lebih luar energinya lebih tinggi, jadi elektron harus menyerap energi. Cahaya baru keluar saat elektron turun."
+        },
+        {
+          "type": "check",
+          "question": "<p>Dua garam yang tidak berlabel menghasilkan nyala dengan warna yang sama persis. Dugaan yang paling masuk akal adalah&nbsp;…</p>",
+          "options": {
+            "A": "massanya sama",
+            "B": "keduanya mengandung logam yang sama",
+            "C": "keduanya tidak mengandung logam",
+            "D": "keduanya larut dalam air"
           },
           "answer": "B",
-          "hint": "Postulat Bohr.",
-          "explanation": "Selisih energi antarkulit dipancarkan sebagai cahaya dengan warna khas setiap unsur."
+          "hint": "Apa yang menentukan warna nyala?",
+          "explanation": "Warna nyala khas untuk tiap logam. Natrium klorida dan natrium nitrat, misalnya, sama-sama memberi nyala kuning."
         }
       ]
     },
     {
       "id": "konfigurasi-elektron-kulit-bohr",
-      "title": "Konfigurasi Elektron Model Kulit Bohr (2n^2) dan Elektron Valensi",
-      "kind": "latihan",
-      "duration": "5 menit",
+      "title": "Kulit Elektron",
+      "kind": "simulasi",
+      "duration": "10 menit",
+      "ringkas": "Kursi terdepan terisi lebih dulu. Dari kursi yang terakhir terisi, kamu bisa tahu letak unsurnya.",
+      "pola": "sains",
+      "sampul": "gambar/kursi-kulit.webp",
+      "skrip": "atom",
+      "soal": [
+        [
+          8,
+          9,
+          17
+        ]
+      ],
       "blocks": [
         {
-          "type": "example",
-          "title": "Contoh soal 1",
-          "question": "<p>Tuliskan konfigurasi elektron ₂₀Ca dan ₃₅Br.</p>",
-          "steps": [
-            "Ca: 2, 8, sisa 10 (&gt; 8, &lt; 18) → 8, sisa 2 → 2.8.8.2 (valensi 2).",
-            "Br: 2, 8, sisa 25 (≥ 18) → 18, sisa 7 → 2.8.18.7 (valensi 7)."
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Siapa duduk di mana?"
+        },
+        {
+          "type": "image",
+          "src": "gambar/kursi-kulit.webp",
+          "alt": "Panggung bundar dengan inti menyala di tengah dan bola biru duduk di deret kursi melingkar",
+          "caption": "Ilustrasi. Dua kursi di dalam, delapan di tengah, dan baru satu yang terisi di luar.",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Natrium punya 11 elektron. Tidak semuanya bisa duduk di kulit yang paling dekat dengan inti.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Berapa elektron yang muat di setiap kulit, dan siapa yang tersisa di luar?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Kulit pertama"
+        },
+        {
+          "type": "tebak",
+          "id": "kulit-pertama",
+          "question": "<p>Kulit paling dalam muat berapa elektron?</p>",
+          "options": [
+            "2",
+            "8",
+            "Tidak terbatas"
           ],
-          "answer": "Ca = 2.8.8.2; Br = 2.8.18.7"
+          "benar": 0,
+          "terbukti": "Kulit pertama kecil, hanya muat 2. Kulit berikutnya makin besar.",
+          "meleset": "Kulit pertama hanya muat 2 elektron. Yang muat 8 adalah kulit kedua."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Isi dari dalam",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "kulit",
+          "title": "Naikkan nomor atomnya",
+          "caption": "<p>Hanya unsur golongan utama (IA sampai VIIIA). Elektron terluarnya berwarna jingga.</p>",
+          "misi": [
+            {
+              "k": "empat",
+              "t": "Temukan unsur dengan 4 kulit dan 1 elektron valensi"
+            },
+            {
+              "k": "tujuh",
+              "t": "Temukan unsur dengan 7 elektron valensi"
+            },
+            {
+              "k": "penuh",
+              "t": "Temukan unsur dengan 3 kulit atau lebih dan 8 elektron valensi"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Aturan mengisi kulit"
+        },
+        {
+          "type": "callout",
+          "variant": "rumus",
+          "title": "Daya tampung kulit ke-n",
+          "html": "\\[2n^2\\]\n<p>Kulit K (\\(n = 1\\)) muat 2, L muat 8, M muat 18, dan N muat 32.</p>"
+        },
+        {
+          "type": "text",
+          "html": "<p>Untuk unsur golongan utama, isi dari kulit terdalam dengan aturan ini:</p>\n<ol><li>Isi kulit sampai penuh selama elektronnya cukup.</li><li>Kulit terluar paling banyak 8.</li><li>Kalau sisanya lebih dari 8 tetapi tidak cukup untuk memenuhi kulit itu, isi dengan angka 8, 18, atau 32 yang terbesar yang masih muat. Sisanya ke kulit berikutnya.</li></ol>\n<p>Elektron di kulit terluar disebut <b>elektron valensi</b>.</p>"
         },
         {
           "type": "example",
-          "title": "Contoh soal 2",
-          "question": "<p>Model atom Bohr suatu unsur netral memiliki 3 kulit dengan susunan 2, 8, 3. Tentukan nomor atom dan letaknya.</p>",
+          "title": "Contoh soal",
+          "question": "<p>Tulis konfigurasi elektron kalium (nomor atom 19).</p>",
           "steps": [
-            "Z = 2 + 8 + 3 = 13.",
-            "3 kulit → periode 3; valensi 3 → golongan IIIA."
+            "Kulit K 2 dan L 8. Sisanya \\(19 - 10 = 9\\).",
+            "Kulit M muat 18, tetapi sisanya hanya 9. Karena 9 lebih dari 8, isi 8.",
+            "Sisa 1 masuk ke kulit N."
           ],
-          "answer": "Z = 13 (Al), periode 3, golongan IIIA"
+          "answer": "2.8.8.1, dengan 1 elektron valensi"
         },
         {
           "type": "example",
-          "title": "Contoh soal 3",
-          "question": "<p>Litium (2.1) dan natrium (2.8.1) sama-sama memiliki 1 elektron valensi. Mana yang lebih mudah melepas elektron?</p>",
+          "title": "Contoh soal",
+          "question": "<p>Tulis konfigurasi elektron arsen (nomor atom 33).</p>",
           "steps": [
-            "Natrium memiliki kulit lebih banyak, elektron valensinya lebih jauh dari inti dan lebih terlindungi.",
-            "Gaya tarik inti terhadap elektron valensi lebih lemah."
+            "Kulit K 2 dan L 8. Sisanya 23.",
+            "Kulit M muat 18, dan elektronnya cukup. Isi 18.",
+            "Sisa \\(23 - 18 = 5\\) masuk ke kulit N."
           ],
-          "answer": "natrium"
+          "answer": "2.8.18.5, dengan 5 elektron valensi"
+        },
+        {
+          "type": "h",
+          "level": 3,
+          "text": "Dari kulit ke letak unsur"
+        },
+        {
+          "type": "text",
+          "html": "<ul><li>Banyak kulit sama dengan nomor <b>periode</b>.</li><li>Banyak elektron valensi sama dengan nomor <b>golongan</b> utama, ditambah huruf A.</li></ul>\n<p>Arsen punya 4 kulit dan 5 elektron valensi, jadi letaknya di periode 4 golongan VA. Helium pengecualian: valensinya 2, tetapi masuk golongan VIIIA karena kulitnya sudah penuh.</p>"
+        },
+        {
+          "type": "nyata",
+          "items": [
+            {
+              "judul": "Baterai ponsel",
+              "ikon": "baterai",
+              "html": "<p>Litium hanya punya satu elektron valensi yang mudah dilepas. Di dalam baterai, elektron itu mengalir lewat rangkaian dan menjadi arus listrik.</p>"
+            },
+            {
+              "judul": "Balon udara iklan",
+              "ikon": "tabung",
+              "html": "<p>Balon iklan diisi helium. Kulit helium sudah penuh, jadi gas ini hampir tidak bereaksi dan tidak mudah terbakar.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Unsur dengan konfigurasi 2.8.18.7 terletak pada ....",
+          "question": "<p>Konfigurasi elektron unsur bernomor atom 16 adalah&nbsp;…</p>",
           "options": {
-            "A": "periode 4, golongan VIIA",
-            "B": "periode 7, golongan IVA",
-            "C": "periode 3, golongan VIIA",
-            "D": "periode 4, golongan VIIB"
+            "A": "2.8.8",
+            "B": "2.14",
+            "C": "2.8.6",
+            "D": "2.2.12"
+          },
+          "answer": "C",
+          "hint": "Isi K, lalu L, lalu hitung sisanya.",
+          "explanation": "\\(16 - 2 - 8 = 6\\). Jadi 2.8.6, dengan 6 elektron valensi."
+        },
+        {
+          "type": "check",
+          "question": "<p>Atom netral dengan konfigurasi 2.8.18.4 terletak di&nbsp;…</p>",
+          "options": {
+            "A": "periode 3 golongan IVA",
+            "B": "periode 4 golongan VIIIA",
+            "C": "periode 4 golongan IVB",
+            "D": "periode 4 golongan IVA"
+          },
+          "answer": "D",
+          "hint": "Hitung kulitnya, lalu lihat angka terakhir.",
+          "explanation": "Ada 4 kulit dan 4 elektron valensi, jadi periode 4 golongan IVA. Unsurnya germanium."
+        },
+        {
+          "type": "check",
+          "question": "<p>Magnesium (12) dan kalsium (20) sama dalam hal&nbsp;…</p>",
+          "options": {
+            "A": "jumlah elektron valensi",
+            "B": "jumlah kulit",
+            "C": "jumlah proton",
+            "D": "periode"
           },
           "answer": "A",
-          "hint": "Hitung kulit dan elektron valensi.",
-          "explanation": "4 kulit → periode 4; 7 elektron valensi → VIIA (bromin)."
+          "hint": "Tulis konfigurasi keduanya.",
+          "explanation": "Magnesium 2.8.2 dan kalsium 2.8.8.2. Elektron valensinya sama-sama 2, tetapi kulitnya berbeda."
         }
       ]
     },
     {
       "id": "pengantar-mekanika-kuantum-orbital",
-      "title": "Pengantar Model Atom Modern: Gelombang De Broglie dan Prinsip Heisenberg",
-      "kind": "artikel",
-      "duration": "3 menit",
+      "title": "Awan Elektron",
+      "kind": "simulasi",
+      "duration": "8 menit",
+      "ringkas": "Elektron tidak berputar seperti planet. Yang bisa digambar hanya peluang menemukannya.",
+      "pola": "sains",
+      "sampul": "gambar/sim-orbital.webp",
       "blocks": [
         {
-          "type": "text",
-          "html": "<p><b>Pengantar Model Atom Modern: Gelombang De Broglie dan Prinsip Heisenberg</b>: Kelemahan model Bohr; dualisme sifat gelombang-partikel materi; prinsip ketidakpastian Heisenberg dan pergeseran konsep lintasan pasti menjadi orbital (awan probabilitas elektron).</p>"
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Di mana bilah kipasnya?"
+        },
+        {
+          "type": "image",
+          "src": "gambar/kipas.webp",
+          "alt": "Dua kipas angin: yang kiri diam, yang kanan berputar sehingga bilahnya menjadi piringan samar",
+          "caption": "Ilustrasi. Bilah yang berputar tampak seperti piringan samar.",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
         },
         {
           "type": "text",
-          "html": "<p class=\"muted\"><small>Materi bab ini disusun berdasarkan Buku Siswa <i>Ilmu Pengetahuan Alam untuk SMA Kelas X</i> (Kemendikbudristek), Bab 3 Struktur Atom: Fakta di Balik Materi.</small></p>"
+          "html": "<p>Saat kipas berputar cepat, kamu tidak bisa menunjuk letak satu bilah. Kamu hanya tahu daerah tempat bilah itu berada.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Kalau elektron juga begitu, seperti apa bentuk daerahnya?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Memotret satu elektron"
+        },
+        {
+          "type": "tebak",
+          "id": "potret",
+          "question": "<p>Letak elektron hidrogen diukur 10.000 kali, dan setiap hasilnya ditandai dengan satu titik. Gambarnya menjadi&nbsp;…</p>",
+          "options": [
+            "satu lingkaran tipis",
+            "awan bulat yang makin pekat di dekat inti",
+            "satu titik tebal"
+          ],
+          "benar": 1,
+          "terbukti": "Tidak ada lintasan yang pasti. Yang ada daerah tempat elektron lebih sering ditemukan.",
+          "meleset": "Kalau elektron punya lintasan pasti, hasilnya lingkaran. Kenyataannya titik-titiknya membentuk awan yang makin pekat di dekat inti."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Bentuk awannya",
+          "utama": true
+        },
+        {
+          "type": "lab",
+          "nama": "orbital",
+          "title": "Awan elektron hidrogen",
+          "src": "gambar/sim-orbital.webp",
+          "alt": "Tampilan simulasi: awan titik berbentuk dua balon di kedua sisi inti",
+          "ukuran": [
+            1200,
+            675
+          ],
+          "html": "<p>Setiap titik adalah satu kemungkinan letak elektron. Dua warnanya hanya untuk membedakan balon.</p>",
+          "misi": [
+            {
+              "k": "penuh",
+              "t": "Tambah pengamatan sampai awannya jelas"
+            },
+            {
+              "k": "kosong",
+              "t": "Belah orbital 2s dan temukan kulit kosong di dalamnya"
+            },
+            {
+              "k": "tiga",
+              "t": "Lihat ketiga orbital 2p"
+            }
+          ],
+          "hasil": "<ul><li>Dengan sedikit pengamatan titiknya tampak acak. Setelah banyak, bentuk awannya muncul.</li><li>Orbital 2s bulat, tetapi ada kulit kosong di dalamnya.</li><li>Ketiga orbital 2p sama bentuknya, yaitu dua balon, dan saling tegak lurus.</li></ul>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Dari lintasan ke orbital"
+        },
+        {
+          "type": "text",
+          "html": "<p>Model Bohr berhasil untuk hidrogen, tetapi gagal untuk atom yang elektronnya banyak. Dua gagasan baru mengubahnya:</p>\n<ul><li><b>Louis de Broglie:</b> elektron punya sifat gelombang.</li><li><b>Werner Heisenberg:</b> letak dan gerak elektron tidak bisa diketahui dengan tepat pada saat yang sama.</li></ul>"
         },
         {
           "type": "callout",
-          "variant": "info",
-          "title": "Konsep Esensial",
-          "html": "<p>Kelemahan model Bohr; dualisme sifat gelombang-partikel materi; prinsip ketidakpastian Heisenberg dan pergeseran konsep lintasan pasti menjadi orbital (awan probabilitas elektron).</p>"
+          "variant": "definisi",
+          "title": "Orbital",
+          "html": "<p>Daerah di sekitar inti tempat elektron paling mungkin ditemukan. Satu orbital berisi paling banyak dua elektron.</p>"
+        },
+        {
+          "type": "text",
+          "html": "<table><thead><tr><th class=\"tengah\">Orbital</th><th>Bentuk</th><th class=\"tengah\">Banyaknya di satu kulit</th><th class=\"tengah\">Mulai ada di</th></tr></thead><tbody><tr><td class=\"tengah\">s</td><td>bola</td><td class=\"tengah\">1</td><td class=\"tengah\">kulit 1</td></tr><tr><td class=\"tengah\">p</td><td>dua balon</td><td class=\"tengah\">3</td><td class=\"tengah\">kulit 2</td></tr><tr><td class=\"tengah\">d</td><td>kebanyakan empat balon</td><td class=\"tengah\">5</td><td class=\"tengah\">kulit 3</td></tr></tbody></table>\n<p>Kulit Bohr tidak dibuang. Kulit menunjukkan tingkat energi, dan orbital menunjukkan bentuk awannya. Untuk menulis konfigurasi seperti 2.8.1, kulit saja sudah cukup.</p>"
         },
         {
           "type": "example",
-          "title": "Contoh Terpandu: Pemecahan Masalah Pengantar Model Atom Modern: Gelomb",
-          "question": "<p>Diberikan permasalahan terkait konsep Pengantar Model Atom Modern: Gelombang De Broglie dan Prinsip Heisenberg. Bagaimanakah langkah analisis yang sistematis dan benar untuk memecahkan persoalan ini?</p>",
+          "title": "Contoh soal",
+          "question": "<p>Kulit kedua punya satu orbital s dan tiga orbital p. Berapa elektron yang muat?</p>",
           "steps": [
-            "Langkah 1 (Identifikasi Informasi): Tuliskan seluruh besaran atau variabel yang diketahui dari soal dan tetapkan target yang dicari.",
-            "Langkah 2 (Pilih Prinsip / Rumus Kunci): Gunakan persamaan Formula Spektrum Rydberg & Energi Foton Transisi yang menghubungkan variabel-variabel tersebut.",
-            "Langkah 3 (Substitusi dan Komputasi): Masukkan nilai-nilai numerik ke dalam persamaan dan lakukan perhitungan aljabar secara cermat.",
-            "Langkah 4 (Evaluasi Fisis / Matematis): Verifikasi kebenaran satuan dan pastikan hasil akhir masuk akal secara logika nalar."
+            "Banyak orbitalnya: \\(1 + 3 = 4\\).",
+            "Setiap orbital muat 2 elektron: \\(4 \\times 2 = 8\\)."
           ],
-          "answer": "Dengan menerapkan prinsip dasar Definisi Konseptual: Model Atom Bohr & Transisi Kuantum, solusi diperoleh secara terstruktur dan tepat."
+          "answer": "8 elektron, sama dengan \\(2n^2\\) untuk \\(n = 2\\)"
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Perbedaan utama orbital dan lintasan Bohr adalah&nbsp;…</p>",
+          "options": {
+            "A": "orbital selalu berbentuk lingkaran",
+            "B": "orbital hanya ada pada hidrogen",
+            "C": "orbital menunjukkan peluang letak elektron, bukan jalur yang pasti",
+            "D": "orbital berada di dalam inti"
+          },
+          "answer": "C",
+          "hint": "Ingat gambar titik-titik di simulasi.",
+          "explanation": "Lintasan Bohr adalah garis yang pasti. Orbital adalah daerah dengan peluang besar menemukan elektron."
+        },
+        {
+          "type": "check",
+          "question": "<p>Kulit ketiga punya satu orbital s, tiga orbital p, dan lima orbital d. Daya tampungnya&nbsp;…</p>",
+          "options": {
+            "A": "9 elektron",
+            "B": "18 elektron",
+            "C": "10 elektron",
+            "D": "32 elektron"
+          },
+          "answer": "B",
+          "hint": "Setiap orbital muat dua elektron.",
+          "explanation": "Ada \\(1 + 3 + 5 = 9\\) orbital, jadi \\(9 \\times 2 = 18\\) elektron. Hasilnya sama dengan \\(2 \\times 3^2\\)."
         }
       ]
     },
     {
       "id": "sejarah-sistem-periodik-unsur",
-      "title": "Evolusi Tabel Periodik: Triade Dobereiner, Oktaf Newlands, Mendeleev, hingga Moseley",
-      "kind": "artikel",
-      "duration": "2 menit",
+      "title": "Kotak Kosong yang Diramalkan",
+      "kind": "simulasi",
+      "duration": "8 menit",
+      "ringkas": "Ada kartu yang hilang di tengah susunan. Sifatnya bisa ditebak sebelum unsurnya ditemukan.",
+      "pola": "sains",
+      "sampul": "gambar/kartu-unsur.webp",
+      "skrip": "atom",
       "blocks": [
         {
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Menyusun kartu yang belum lengkap"
+        },
+        {
+          "type": "image",
+          "src": "gambar/kartu-unsur.webp",
+          "alt": "Kartu unsur tersusun tiga kali tiga di meja, dengan satu kartu bertanda tanya di tengah",
+          "caption": "Ilustrasi. Angka di kartu adalah massa atom yang dibulatkan.",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
+        },
+        {
           "type": "text",
-          "html": "<p><b>Evolusi Tabel Periodik: Triade Dobereiner, Oktaf Newlands, Mendeleev, hingga Moseley</b>: Pengelompokan berdasarkan kemiripan sifat kimia; kejeniusan Mendeleev menyisakan ruang kosong untuk unsur yang belum ditemukan; hukum periodik modern Moseley berdasarkan kenaikan nomor atom.</p>"
+          "html": "<p>Bayangkan ada sekitar 60 kartu unsur di meja, masing-masing dengan massa dan sifatnya. Kalau diurutkan menurut massa, sifat yang mirip muncul berulang. Namun, ada tempat yang tidak cocok untuk kartu mana pun.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Susunannya salah, atau ada kartu yang belum ditemukan?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Tempat yang tidak cocok"
+        },
+        {
+          "type": "tebak",
+          "id": "kosong",
+          "question": "<p>Dmitri Mendeleev menemukan tempat yang tidak cocok untuk unsur mana pun. Apa yang ia lakukan?</p>",
+          "options": [
+            "Menggeser semua kartu supaya rapat",
+            "Membiarkannya kosong dan meramalkan sifatnya",
+            "Membuang unsur di sekitarnya"
+          ],
+          "benar": 1,
+          "terbukti": "Ia yakin ada unsur yang belum ditemukan, dan menghitung sifatnya dari unsur di sekelilingnya.",
+          "meleset": "Mendeleev justru membiarkannya kosong. Ia yakin ada unsur yang belum ditemukan, lalu menghitung sifatnya dari unsur di sekelilingnya."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Jadi peramal unsur",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "ramal",
+          "title": "Apa isi kotak tengah?",
+          "caption": "<p>Angka atas massa atom, angka bawah massa jenis. Semuanya dibulatkan.</p>",
+          "misi": [
+            {
+              "k": "massa",
+              "t": "Ramalkan massa atomnya dengan selisih paling banyak 4"
+            },
+            {
+              "k": "jenis",
+              "t": "Ramalkan juga massa jenisnya"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Ramalan yang terbukti"
+        },
+        {
+          "type": "text",
+          "html": "<p>Mendeleev menamai unsur yang hilang itu <i>ekasilikon</i>. Lima belas tahun kemudian, pada 1886, Clemens Winkler menemukannya dan memberinya nama germanium.</p>\n<table><thead><tr><th>Sifat</th><th class=\"tengah\">Ramalan Mendeleev</th><th class=\"tengah\">Germanium</th></tr></thead><tbody><tr><td>Massa atom</td><td class=\"tengah\">72</td><td class=\"tengah\">72,6</td></tr><tr><td>Massa jenis (g/cm³)</td><td class=\"tengah\">5,5</td><td class=\"tengah\">5,3</td></tr><tr><td>Warna</td><td class=\"tengah\">abu-abu</td><td class=\"tengah\">abu-abu</td></tr></tbody></table>\n<p>Data: <a href=\"https://en.wikipedia.org/wiki/Mendeleev%27s_predicted_elements\">Wikipedia</a>.</p>"
+        },
+        {
+          "type": "h",
+          "level": 3,
+          "text": "Dari kelompok tiga sampai nomor atom"
+        },
+        {
+          "type": "text",
+          "html": "<table><thead><tr><th>Siapa</th><th>Gagasannya</th><th>Kelemahannya</th></tr></thead><tbody><tr><td>Döbereiner</td><td>Kelompok tiga unsur yang mirip (<b>triade</b>)</td><td>Hanya berlaku untuk sedikit unsur</td></tr><tr><td>Newlands</td><td>Sifat berulang setiap delapan unsur (<b>oktaf</b>)</td><td>Hanya cocok sampai kalsium</td></tr><tr><td>Mendeleev</td><td>Diurutkan menurut massa atom dan kemiripan sifat, dengan tempat kosong</td><td>Beberapa unsur terbalik kalau hanya menurut massa</td></tr><tr><td>Moseley</td><td>Diurutkan menurut <b>nomor atom</b></td><td>Dipakai sampai sekarang</td></tr></tbody></table>\n<p>Pada 1913, <a href=\"https://en.wikipedia.org/wiki/Henry_Moseley\">Henry Moseley</a> mengukur sinar-X dari banyak unsur dan menemukan bahwa urutan yang benar adalah nomor atom, yaitu jumlah protonnya.</p>"
+        },
+        {
+          "type": "example",
+          "title": "Contoh soal",
+          "question": "<p>Triade Döbereiner: litium 7 dan kalium 39. Berapa massa natrium yang ada di antaranya?</p>",
+          "steps": [
+            "Unsur tengah kira-kira rata-rata kedua tetangganya.",
+            "\\(\\dfrac{7 + 39}{2} = 23\\)."
+          ],
+          "answer": "23, cocok dengan massa atom natrium."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Tabel periodik modern diurutkan menurut&nbsp;…</p>",
+          "options": {
+            "A": "massa atom",
+            "B": "jumlah neutron",
+            "C": "tahun penemuan",
+            "D": "nomor atom"
+          },
+          "answer": "D",
+          "hint": "Apa yang ditemukan Moseley?",
+          "explanation": "Moseley menunjukkan bahwa urutan yang benar adalah jumlah proton, yaitu nomor atom."
+        },
+        {
+          "type": "check",
+          "question": "<p>Massa atom telurium 127,6 dan iodin 126,9, tetapi telurium ditaruh lebih dulu. Alasannya&nbsp;…</p>",
+          "options": {
+            "A": "nomor atom telurium lebih kecil",
+            "B": "telurium lebih dulu ditemukan",
+            "C": "iodin lebih ringan sehingga harus di bawah",
+            "D": "keduanya isotop"
+          },
+          "answer": "A",
+          "hint": "Pakai urutan Moseley, bukan urutan massa.",
+          "explanation": "Nomor atom telurium 52 dan iodin 53. Mendeleev menukarnya karena sifatnya, dan Moseley kemudian menjelaskan sebabnya."
         }
       ]
     },
     {
       "id": "struktur-tabel-periodik-modern",
-      "title": "Struktur Tabel Periodik Modern: Golongan Utama (IA–VIIIA), Transisi, dan Periode (1–7)",
-      "kind": "artikel",
-      "duration": "2 menit",
+      "title": "Membaca Tabel Periodik",
+      "kind": "simulasi",
+      "duration": "8 menit",
+      "ringkas": "118 kotak, tujuh baris, dan delapan belas kolom. Letaknya sudah menceritakan sifatnya.",
+      "pola": "sains",
+      "sampul": "gambar/balok-tabel.webp",
+      "skrip": "atom",
+      "soal": [
+        [
+          6,
+          14,
+          19
+        ]
+      ],
       "blocks": [
         {
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Peta untuk semua unsur"
+        },
+        {
+          "type": "image",
+          "src": "gambar/balok-tabel.webp",
+          "alt": "Balok warna tersusun seperti tabel periodik, dilihat menyerong",
+          "caption": "Ilustrasi. Balok hijau yang lebih tinggi adalah semilogam.",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
+        },
+        {
           "type": "text",
-          "html": "<p>Tabel periodik modern menyusun unsur berdasarkan <b>kenaikan nomor atom</b> (Moseley). Baris disebut <b>periode</b> (1–7) dan kolom disebut <b>golongan</b>.</p><ul><li>Periode = jumlah kulit.</li><li>Golongan A (utama) = jumlah elektron valensi: IA (alkali), IIA (alkali tanah), IIIA, IVA, VA, VIA, VIIA (halogen), VIIIA (gas mulia, valensi 8; helium 2).</li><li>Golongan B (transisi) di tengah tabel; lantanida (57–71) dan aktinida (89–103) adalah transisi dalam.</li></ul>"
+          "html": "<p>Kamu belum pernah mendengar rubidium. Dengan melihat letaknya saja, kimiawan tahu bahwa rubidium logam lunak yang meledak di air.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Apa yang bisa dibaca dari letak sebuah unsur?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Satu kolom"
+        },
+        {
+          "type": "tebak",
+          "id": "satu-kolom",
+          "question": "<p>Unsur mana yang sifatnya paling mirip dengan klorin (Cl)?</p>",
+          "options": [
+            "Belerang, tepat di sebelah kirinya",
+            "Argon, tepat di sebelah kanannya",
+            "Bromin, tepat di bawahnya"
+          ],
+          "benar": 2,
+          "terbukti": "Unsur dalam satu kolom punya elektron valensi yang sama banyak, jadi cara bereaksinya mirip.",
+          "meleset": "Tetangga kiri dan kanan punya elektron valensi yang berbeda. Yang sekolom, bromin, elektron valensinya sama-sama 7."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Jelajahi tabelnya",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "tabel",
+          "title": "Ketuk satu kotak",
+          "caption": "<p>Kalau kotaknya terlalu kecil, pakai penggeser nomor atom.</p>",
+          "misi": [
+            {
+              "k": "alkali",
+              "t": "Temukan unsur golongan IA di periode 4"
+            },
+            {
+              "k": "semi",
+              "t": "Temukan satu semilogam di golongan IVA"
+            },
+            {
+              "k": "jarang",
+              "t": "Temukan satu logam tanah jarang yang bukan lantanida"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Baris, kolom, dan jenis"
+        },
+        {
+          "type": "text",
+          "html": "<ul><li><b>Periode</b> adalah baris, nomor 1 sampai 7. Unsur seperiode punya <i>jumlah kulit</i> yang sama.</li><li><b>Golongan</b> adalah kolom. Unsur segolongan punya <i>jumlah elektron valensi</i> yang sama, jadi sifat kimianya mirip.</li></ul>\n<table><thead><tr><th>Golongan</th><th>Nama</th><th>Contoh</th></tr></thead><tbody><tr><td>IA</td><td>Alkali (kecuali hidrogen)</td><td>Natrium, kalium</td></tr><tr><td>IIA</td><td>Alkali tanah</td><td>Magnesium, kalsium</td></tr><tr><td>VIIA</td><td>Halogen</td><td>Fluorin, klorin</td></tr><tr><td>VIIIA</td><td>Gas mulia, hampir tidak bereaksi</td><td>Neon, argon</td></tr><tr><td>Golongan B</td><td>Logam transisi</td><td>Besi, tembaga, emas</td></tr></tbody></table>\n<p>Dua baris terpisah di bawah tabel disebut <b>lantanida</b> dan <b>aktinida</b>. Dipisahkan hanya supaya tabelnya tidak terlalu lebar.</p>"
+        },
+        {
+          "type": "h",
+          "level": 3,
+          "text": "Logam, nonlogam, dan di antaranya"
+        },
+        {
+          "type": "text",
+          "html": "<ul><li><b>Logam</b> ada di kiri dan tengah: mengilap dan menghantarkan listrik.</li><li><b>Nonlogam</b> ada di kanan atas, ditambah hidrogen.</li><li><b>Semilogam</b> atau metaloid membentuk tangga di antara keduanya: boron (B), silikon (Si), germanium (Ge), arsen (As), antimon (Sb), telurium (Te), dan polonium (Po).</li></ul>"
+        },
+        {
+          "type": "nyata",
+          "items": [
+            {
+              "judul": "Silikon di dalam cip",
+              "ikon": "chip",
+              "html": "<p>Semilogam menghantarkan listrik lebih baik daripada nonlogam, tetapi tidak sebaik logam. Karena hantarannya bisa diatur, silikon menjadi bahan cip komputer.</p>"
+            },
+            {
+              "judul": "Logam tanah jarang",
+              "ikon": "magnet",
+              "html": "<p>Kelompok ini terdiri dari seluruh lantanida, dari lantanum sampai lutesium, ditambah skandium dan itrium. Dipakai untuk magnet kuat di motor listrik dan turbin angin.</p>"
+            }
+          ]
         },
         {
           "type": "callout",
           "variant": "info",
-          "title": "Konsep Esensial",
-          "html": "<p>Hubungan jumlah elektron valensi dengan nomor golongan, hubungan jumlah kulit terisi dengan nomor periode.</p>"
+          "title": "Catatan buku",
+          "html": "<p>Halaman 82 masih menulis unsur 118 sebagai ununoctium. Sejak <a href=\"https://en.wikipedia.org/wiki/Oganesson\">2016</a> namanya oganeson, dengan lambang Og. Di halaman 94, golongan di sebelah kanan tabel seharusnya mulai dari IIIA, bukan IIA.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Selenium berada di periode 4 golongan VIA. Pernyataan yang tepat adalah&nbsp;…</p>",
+          "options": {
+            "A": "punya 6 kulit dan 4 elektron valensi",
+            "B": "punya 4 kulit dan 6 elektron valensi",
+            "C": "sifatnya paling mirip dengan bromin",
+            "D": "termasuk golongan transisi"
+          },
+          "answer": "B",
+          "hint": "Periode menunjukkan kulit, golongan menunjukkan elektron valensi.",
+          "explanation": "Periode 4 berarti 4 kulit, golongan VIA berarti 6 elektron valensi. Sifatnya paling mirip dengan belerang, yang sekolom."
+        },
+        {
+          "type": "check",
+          "question": "<p>Di antara unsur berikut, yang termasuk semilogam adalah&nbsp;…</p>",
+          "options": {
+            "A": "magnesium",
+            "B": "fosfor",
+            "C": "arsen",
+            "D": "kripton"
+          },
+          "answer": "C",
+          "hint": "Semilogam membentuk tangga dari boron ke arah kanan bawah.",
+          "explanation": "Arsen ada di tangga semilogam. Magnesium logam, fosfor nonlogam, dan kripton gas mulia."
+        },
+        {
+          "type": "check",
+          "question": "<p>Neon, argon, dan kripton hampir tidak bereaksi karena&nbsp;…</p>",
+          "options": {
+            "A": "massanya paling besar",
+            "B": "tidak punya elektron",
+            "C": "semuanya berwujud padat",
+            "D": "kulit terluarnya sudah berisi 8 elektron"
+          },
+          "answer": "D",
+          "hint": "Ketiganya di golongan VIIIA.",
+          "explanation": "Kulit terluar yang berisi 8 elektron sudah stabil, jadi atomnya tidak perlu melepas atau menerima elektron."
         }
       ]
     },
     {
       "id": "sifat-keperiodikan-jari-jari-atom",
-      "title": "Sifat Keperiodikan 1: Jari-Jari Atom dan Jari-Jari Ion",
+      "title": "Jari-Jari Atom dan Energi Ionisasi",
       "kind": "simulasi",
-      "duration": "6 menit",
+      "duration": "8 menit",
+      "ringkas": "Makin besar atomnya, makin mudah elektronnya dilepas. Lihat sendiri dari Li sampai Cs.",
+      "pola": "sains",
+      "sampul": "gambar/bola-alkali.webp",
+      "skrip": "atom",
+      "lama": [
+        "sifat-keperiodikan-energi-ionisasi"
+      ],
+      "soal": [
+        [
+          10,
+          18
+        ]
+      ],
       "blocks": [
         {
-          "type": "text",
-          "html": "<table><tr><th>Kelompok</th><th>Letak</th></tr><tr><td>Logam</td><td>IA (kecuali H), IIA, sebagian IIIA dan seterusnya, golongan B, lantanida, aktinida</td></tr><tr><td>Metaloid (semilogam)</td><td>garis diagonal: B, Si, Ge, As, Sb, Te (sering juga Po)</td></tr><tr><td>Nonlogam</td><td>H dan unsur di kanan atas tabel, termasuk halogen dan gas mulia</td></tr></table>"
-        },
-        {
-          "type": "text",
-          "html": "<table><tr><th>Sifat</th><th>Arti</th><th>Dalam satu golongan (ke bawah)</th><th>Dalam satu periode (ke kanan)</th></tr><tr><td>Jari-jari atom</td><td>jarak inti ke kulit terluar</td><td>makin besar (kulit bertambah)</td><td>makin kecil (muatan inti bertambah)</td></tr><tr><td>Energi ionisasi</td><td>energi untuk melepas satu elektron terluar dari atom gas</td><td>makin kecil</td><td>umumnya makin besar</td></tr><tr><td>Afinitas elektron</td><td>perubahan energi saat atom gas menerima elektron; makin negatif = makin mudah menerima</td><td>umumnya makin kecil (kurang negatif)</td><td>umumnya makin besar (makin negatif)</td></tr><tr><td>Keelektronegatifan</td><td>kemampuan menarik elektron dalam ikatan</td><td>makin kecil</td><td>makin besar (gas mulia tidak dihitung)</td></tr></table>"
-        },
-        {
-          "type": "text",
-          "html": "<table><tr><th>Konsep</th><th>Inti</th></tr><tr><td>Teori atom</td><td>Democritus → Dalton → Thomson → Rutherford → Bohr → mekanika kuantum</td></tr><tr><td>Partikel</td><td>proton +1, neutron 0 (inti); elektron −1 (luar inti)</td></tr><tr><td>Lambang</td><td>\\({}^A_Z\\text{X}\\): Z = p; A = p + n; ion mengubah jumlah elektron</td></tr><tr><td>Isotop</td><td>Z sama, n berbeda; massa atom rata-rata</td></tr><tr><td>Konfigurasi</td><td>2n², kulit terluar ≤ 8; elektron valensi → golongan; jumlah kulit → periode</td></tr><tr><td>Keperiodikan</td><td>ke bawah: jari-jari ↑, EI ↓, keelektronegatifan ↓; ke kanan: sebaliknya</td></tr></table>"
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Segolongan, tetapi makin ganas"
         },
         {
           "type": "image",
-          "src": "gambar/lambang-atom.svg",
-          "alt": "Notasi lambang atom: nomor massa di kiri atas, nomor atom di kiri bawah, muatan di kanan atas",
-          "width": 560,
-          "caption": "Cara membaca lambang atom dan ion."
+          "src": "gambar/bola-alkali.webp",
+          "alt": "Lima bola logam alkali yang makin besar dari litium sampai sesium di atas papan",
+          "caption": "Ilustrasi. Perbandingan ukurannya sesuai jari-jari atomnya; warnanya rekaan.",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Litium mendesis pelan di air. Kalium menyala. Sesium langsung meledak. Ketiganya golongan IA dan sama-sama punya satu elektron valensi.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Kenapa elektron yang sama-sama satu itu tidak sama mudahnya lepas?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Makin ke bawah"
+        },
+        {
+          "type": "tebak",
+          "id": "ukuran",
+          "question": "<p>Dari litium ke sesium, jumlah kulitnya bertambah dari 2 menjadi 6. Energi untuk melepas elektron terluarnya&nbsp;…</p>",
+          "options": [
+            "makin besar",
+            "makin kecil",
+            "tetap sama"
+          ],
+          "benar": 1,
+          "terbukti": "Elektron terluarnya makin jauh dari inti dan terhalang kulit di dalamnya, jadi tarikannya melemah.",
+          "meleset": "Elektron terluarnya makin jauh dari inti dan terhalang kulit di dalamnya. Tarikannya melemah, jadi energi yang diperlukan makin kecil."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Bandingkan segolongan dan seperiode",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "tren",
+          "title": "Ukuran dan energi",
+          "caption": "<p>Biru jari-jari atom, jingga energi ionisasi pertama.</p>",
+          "misi": [
+            {
+              "k": "lemah",
+              "t": "Temukan alkali yang paling mudah melepas elektron"
+            },
+            {
+              "k": "kuat",
+              "t": "Temukan halogen yang paling sulit melepas elektron"
+            },
+            {
+              "k": "periode",
+              "t": "Di periode 2, temukan atom yang paling kecil"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Data: <a href=\"https://en.wikipedia.org/wiki/Covalent_radius\">jari-jari kovalen</a> dan <a href=\"https://en.wikipedia.org/wiki/Ionization_energies_of_the_elements_%28data_page%29\">energi ionisasi</a>. Buku memakai ukuran yang sedikit berbeda, tetapi kecenderungannya sama.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Jarak dan tarikan"
         },
         {
           "type": "callout",
-          "variant": "info",
-          "title": "Logam tanah jarang",
-          "html": "<p>Logam tanah jarang terdiri atas <b>17 unsur</b>: skandium, itrium, dan 15 unsur lantanida. Unsur seperti neodimium (Nd) dipakai untuk magnet kuat pada motor kendaraan listrik dan turbin angin.</p>"
+          "variant": "definisi",
+          "title": "Energi ionisasi pertama",
+          "html": "<p>Energi yang diperlukan untuk melepas satu elektron terluar dari atom netral dalam wujud gas. Makin kecil energinya, makin mudah elektronnya lepas.</p>"
         },
         {
-          "type": "sim",
-          "src": "sim/keperiodikan.html",
-          "title": "Grafik sifat keperiodikan",
-          "height": 600,
-          "caption": "Pilih sifat, lalu sorot golongan IA, VIIA, atau periode 3. Mengapa energi ionisasi turun tajam setelah gas mulia?"
-        },
-        {
-          "type": "check",
-          "title": "Cek Pemahaman",
-          "question": "Di antara unsur-unsur dalam satu periode dari kiri ke kanan pada tabel periodik, sifat periodik yang nilainya cenderung semakin berkurang adalah ....",
-          "options": {
-            "A": "Energi ionisasi pertama",
-            "B": "Afinitas elektron",
-            "C": "Elektronegativitas",
-            "D": "Jari-jari atom"
-          },
-          "answer": "D",
-          "hint": "Dari kiri ke kanan jumlah proton bertambah sehingga muatan inti efektif menarik elektron lebih kuat.",
-          "explanation": "Dari kiri ke kanan dalam satu periode, muatan inti efektif (Z_eff) semakin besar menarik awan elektron mendekat ke inti, menyebabkan jari-jari atom menyusut semakin kecil. Sebaliknya, keelektronegatifan dan energi ionisasi semakin meningkat."
-        }
-      ]
-    },
-    {
-      "id": "sifat-keperiodikan-energi-ionisasi",
-      "title": "Sifat Keperiodikan 2: Energi Ionisasi dan Keanekaragaman Energi Bertingkat",
-      "kind": "latihan",
-      "duration": "2 menit",
-      "blocks": [
-        {
-          "type": "callout",
-          "variant": "info",
-          "title": "Konsep Esensial",
-          "html": "<p>Definisi energi minimum untuk melepaskan elektron terluar fase gas; tren dalam tabel periodik serta anomali kestabilan orbital setengah penuh/penuh.</p>"
+          "type": "text",
+          "html": "<table><thead><tr><th>Arah</th><th>Jari-jari atom</th><th>Energi ionisasi</th><th>Sebabnya</th></tr></thead><tbody><tr><td>Ke bawah dalam satu golongan</td><td>membesar</td><td>mengecil</td><td>Kulitnya bertambah, elektron valensi makin jauh</td></tr><tr><td>Ke kanan dalam satu periode</td><td>mengecil</td><td>umumnya membesar</td><td>Kulitnya tetap, protonnya bertambah, tarikan menguat</td></tr></tbody></table>\n<p>Perhatikan alat tadi: dari berilium ke boron, dan dari nitrogen ke oksigen, energi ionisasinya turun sedikit. Kecenderungan ini memang tidak selalu mulus.</p>"
         },
         {
           "type": "example",
           "title": "Contoh soal",
-          "question": "<p>Urutkan energi ionisasi ₁₂Mg, ₂₀Ca, ₃₈Sr dari yang terbesar.</p>",
+          "question": "<p>Urutkan \\(_{9}\\mathrm{F}\\), \\(_{17}\\mathrm{Cl}\\), dan \\(_{35}\\mathrm{Br}\\) dari jari-jari terkecil. Mana yang energi ionisasinya paling besar?</p>",
           "steps": [
-            "Ketiganya golongan IIA; ke bawah jari-jari makin besar sehingga elektron terluar makin mudah lepas."
+            "Ketiganya golongan VIIA. Banyak kulitnya 2, 3, dan 4.",
+            "Makin banyak kulit, makin besar atomnya: F, Cl, Br.",
+            "Atom terkecil paling kuat menahan elektronnya."
           ],
-          "answer": "Mg &gt; Ca &gt; Sr"
+          "answer": "F, Cl, Br. Energi ionisasi terbesar fluorin."
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Proton banyak, tarikan kuat?",
+              "salah": "Kalium punya lebih banyak proton daripada litium, jadi elektronnya lebih sulit lepas.",
+              "benar": "Dalam satu golongan, jarak dan kulit di dalamnya lebih berpengaruh. Elektron kalium lebih mudah lepas."
+            },
+            {
+              "judul": "Makin ke kanan makin besar?",
+              "salah": "Ke kanan elektronnya bertambah, jadi atomnya membesar.",
+              "benar": "Kulitnya tidak bertambah, sedangkan tarikan inti menguat. Atomnya mengecil."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Unsur \\(_{12}\\mathrm{Mg}\\), \\(_{15}\\mathrm{P}\\), dan \\(_{17}\\mathrm{Cl}\\) berada di periode 3. Yang jari-jarinya paling besar adalah&nbsp;…</p>",
+          "options": {
+            "A": "Mg",
+            "B": "P",
+            "C": "Cl",
+            "D": "ketiganya sama"
+          },
+          "answer": "A",
+          "hint": "Dalam satu periode, ukuran mengecil ke kanan.",
+          "explanation": "Kulitnya sama-sama tiga. Magnesium protonnya paling sedikit, jadi tarikannya paling lemah dan atomnya paling besar."
+        },
+        {
+          "type": "check",
+          "question": "<p>Rubidium lebih mudah melepas elektron daripada natrium, karena&nbsp;…</p>",
+          "options": {
+            "A": "elektron valensinya lebih banyak",
+            "B": "protonnya lebih sedikit",
+            "C": "elektron valensinya lebih jauh dari inti",
+            "D": "massanya lebih ringan"
+          },
+          "answer": "C",
+          "hint": "Bandingkan banyak kulitnya.",
+          "explanation": "Rubidium punya 5 kulit dan natrium 3. Elektron valensi keduanya sama-sama satu, tetapi milik rubidium lebih jauh dari inti."
         }
       ]
     },
     {
       "id": "sifat-keperiodikan-afinitas-elektronegativitas",
-      "title": "Sifat Keperiodikan 3: Afinitas Elektron dan Elektronegativitas",
-      "kind": "artikel",
-      "duration": "2 menit",
+      "title": "Menarik Elektron",
+      "kind": "simulasi",
+      "duration": "9 menit",
+      "ringkas": "Dua atom berebut sepasang elektron. Siapa yang menang bisa dibaca dari letaknya di tabel.",
+      "pola": "sains",
+      "sampul": "gambar/tarik-elektron.webp",
+      "skrip": "atom",
+      "soal": [
+        [
+          11,
+          13
+        ]
+      ],
       "blocks": [
         {
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Tarik tambang yang tidak seimbang"
+        },
+        {
+          "type": "image",
+          "src": "gambar/tarik-elektron.webp",
+          "alt": "Atom hidrogen kecil dan atom fluorin hijau menarik satu tali, dengan dua elektron bergeser ke arah fluorin",
+          "caption": "Ilustrasi. Ukuran dan warnanya rekaan.",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Hidrogen dan fluorin berikatan dengan memakai sepasang elektron bersama. Pembagiannya tidak adil: elektronnya lebih sering berada di dekat fluorin.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Atom mana yang paling kuat menarik elektron?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Lawan yang sepadan"
+        },
+        {
+          "type": "tebak",
+          "id": "sama-kuat",
+          "question": "<p>Dua atom oksigen berikatan. Di mana pasangan elektronnya?</p>",
+          "options": [
+            "Tepat di tengah",
+            "Lebih dekat ke atom kiri",
+            "Berpindah-pindah tanpa pola"
+          ],
+          "benar": 0,
+          "terbukti": "Kedua atomnya sama, jadi tarikannya sama kuat.",
+          "meleset": "Kedua atomnya sama, jadi tarikannya sama kuat. Pasangan elektronnya tepat di tengah."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Adu dua atom",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "tarik",
+          "title": "Siapa yang lebih kuat?",
+          "caption": "<p>Angka di dalam kurung adalah keelektronegatifan menurut skala Pauling.</p>",
+          "misi": [
+            {
+              "k": "imbang",
+              "t": "Buat tarikannya seimbang"
+            },
+            {
+              "k": "kiri",
+              "t": "Buat atom kiri lebih kuat"
+            },
+            {
+              "k": "jauh",
+              "t": "Buat selisihnya 3 atau lebih"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Data: <a href=\"https://en.wikipedia.org/wiki/Electronegativities_of_the_elements_%28data_page%29\">skala Pauling</a>.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Dua cara mengukur tarikan"
+        },
+        {
           "type": "callout",
-          "variant": "info",
-          "title": "Konsep Esensial",
-          "html": "<p>Kecenderungan atom menarik elektron bebas (afinitas) vs kecenderungan menarik pasangan elektron ikatan (elektronegativitas skala Pauling); tren sifat logam/nonlogam.</p>"
+          "variant": "definisi",
+          "title": "Keelektronegatifan",
+          "html": "<p>Kemampuan atom menarik pasangan elektron <i>di dalam ikatan</i>. Skala Pauling memberinya angka tanpa satuan, paling besar pada fluorin (3,98).</p>"
+        },
+        {
+          "type": "callout",
+          "variant": "definisi",
+          "title": "Afinitas elektron",
+          "html": "<p>Perubahan energi saat atom gas netral menerima satu elektron. Tanda negatif berarti energi <i>dilepaskan</i>.</p>"
+        },
+        {
+          "type": "text",
+          "html": "<p>Kalau energi yang dilepaskan makin besar, ion negatifnya makin mudah terbentuk. Karena itu nilai −349&nbsp;kJ/mol (klorin) menunjukkan atom yang lebih mudah menerima elektron daripada −53&nbsp;kJ/mol (natrium).</p>\n<table><thead><tr><th>Arah</th><th>Keelektronegatifan</th><th>Sebabnya</th></tr></thead><tbody><tr><td>Ke bawah dalam satu golongan</td><td>mengecil</td><td>Atomnya membesar, tarikan inti melemah</td></tr><tr><td>Ke kanan dalam satu periode</td><td>membesar</td><td>Atomnya mengecil, tarikan inti menguat</td></tr></tbody></table>\n<p>Gas mulia tidak ikut dalam kecenderungan ini. Kulit luarnya sudah penuh, jadi hampir tidak menarik elektron lagi.</p>"
+        },
+        {
+          "type": "example",
+          "title": "Contoh soal",
+          "question": "<p>Urutkan \\(_{6}\\mathrm{C}\\), \\(_{8}\\mathrm{O}\\), dan \\(_{9}\\mathrm{F}\\) dari keelektronegatifan terkecil.</p>",
+          "steps": [
+            "Ketiganya di periode 2.",
+            "Dalam satu periode, keelektronegatifan membesar ke kanan."
+          ],
+          "answer": "C, O, F"
+        },
+        {
+          "type": "sisi",
+          "items": [
+            {
+              "judul": "Jari-jari",
+              "html": "<p>Tarikan inti kuat membuat atom mengecil. Paling kecil di kanan atas tabel.</p>"
+            },
+            {
+              "judul": "Ionisasi",
+              "html": "<p>Tarikan inti kuat membuat elektron sulit dilepas. Energi ionisasi paling besar di kanan atas.</p>"
+            },
+            {
+              "judul": "Menarik",
+              "html": "<p>Tarikan inti kuat juga menarik elektron dari atom lain. Keelektronegatifan paling besar di kanan atas, tanpa gas mulia.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Afinitas elektron atom P −200&nbsp;kJ/mol dan atom Q +10&nbsp;kJ/mol. Kesimpulannya&nbsp;…</p>",
+          "options": {
+            "A": "Q lebih mudah menerima elektron",
+            "B": "keduanya sama mudah",
+            "C": "P memerlukan energi untuk menerima elektron",
+            "D": "P lebih mudah menerima elektron"
+          },
+          "answer": "D",
+          "hint": "Apa arti tanda negatif?",
+          "explanation": "P melepaskan 200&nbsp;kJ/mol saat menerima elektron, jadi mudah. Q justru memerlukan energi 10&nbsp;kJ/mol."
+        },
+        {
+          "type": "check",
+          "question": "<p>Di antara F, Cl, Br, dan I, keelektronegatifan paling kecil dimiliki&nbsp;…</p>",
+          "options": {
+            "A": "F",
+            "B": "Cl",
+            "C": "Br",
+            "D": "I"
+          },
+          "answer": "D",
+          "hint": "Keempatnya segolongan. Mana yang atomnya paling besar?",
+          "explanation": "Ke bawah dalam satu golongan, atomnya membesar dan tarikan intinya melemah. Iodin paling bawah di antara keempatnya."
+        },
+        {
+          "type": "check",
+          "question": "<p>Ikatan antara dua atom membuat elektronnya hampir seluruhnya berpindah kalau&nbsp;…</p>",
+          "options": {
+            "A": "keduanya nonlogam yang sama",
+            "B": "selisih keelektronegatifannya besar",
+            "C": "massanya sama",
+            "D": "keduanya gas mulia"
+          },
+          "answer": "B",
+          "hint": "Lihat lagi alat tarik tambang saat selisihnya besar.",
+          "explanation": "Selisih yang besar berarti satu atom menarik jauh lebih kuat, misalnya litium dan fluorin."
         }
       ]
     },
     {
       "id": "ringkasan-peta-konsep",
-      "title": "Rangkuman Bab & Uji Kemahiran Kimia Atom",
+      "title": "Rangkuman dan Latihan Campuran",
       "kind": "latihan",
-      "duration": "4 menit",
+      "duration": "8 menit",
+      "ringkas": "Satu lembar untuk seluruh bab, lalu latihan yang mencampur beberapa pelajaran.",
+      "pola": "rangkuman",
       "blocks": [
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Kilauan Kembang Api Warna-Warni & Lampu Neon",
-          "html": "<p>Ketika kembang api meledak di langit malam tahun baru, senyawa garam strontium memancarkan warna merah menyala, barium memancarkan warna hijau terang, tembaga biru safir, dan natrium kuning keemasan. Begitu pula lampu tabung neon di jalanan kota yang menyala dengan warna-warna khas.</p>\n<p>Mengapa setiap unsur kimia memiliki \"sidik jari warna\" yang unik dan tidak pernah tertukar? Mengapa materi padat seperti meja kayu tidak tembus pandang jika 99,9999% volume atom sebenarnya adalah ruang hampa kosong?</p>"
+          "type": "bagian",
+          "nama": "Peta konsep",
+          "ikon": "percabangan",
+          "judul": "Dari isi atom ke tabel periodik"
         },
         {
-          "type": "callout",
-          "variant": "sejarah",
-          "title": "Kilas Balik Sejarah: Hamburan Lembaran Emas Rutherford dan Lintasan Kuantum Bohr",
-          "html": "<div class=\"history-meta\">\n  <span class=\"h-tag\">Tokoh: Dalton, Thomson, Rutherford, & Niels Bohr</span>\n  <span class=\"h-tag\">Tahun: 1803 – 1913 M</span>\n  <span class=\"h-tag\">Krisis: Fisika klasik meramalkan elektron yang berputar mengitari inti akan memancarkan radiasi dan jatuh menabrak inti dalam semiliar detik</span>\n</div>\n<p>Selama berabad-abad atom dianggap sebagai bola pejal tak terbelah seperti bola biliar (John Dalton, 1803). J.J. Thomson (1897) menemukan elektron dan mengusulkan model 'roti kismis'. Namun pada tahun 1911 di Manchester, <b>Ernest Rutherford</b> menembakkan partikel alfa ke selembar lempeng emas super tipis.</p>\n<p>Sebagian besar partikel alfa tembus lurus tanpa hambatan, membuktikan <b>atom hampir seluruhnya ruang kosong</b>! Namun satu dari 8.000 partikel terpantul balik 180 derajat ke arah penembak—Rutherford terperangah: <i>'Ini sama tak masuk akalnya seperti menembakkan peluru meriam 15 inci ke selembar tisu kertas dan peluru itu memantul balik mengenai kepalamu!'</i>. Pada tahun 1913, <b>Niels Bohr</b> memecahkan krisis kestabilan atom dengan mendalilkan bahwa elektron mengorbit pada tingkat energi stasioner terkuantisasi tanpa memancarkan energi.</p>"
+          "type": "alur",
+          "title": "Urutan gagasannya",
+          "items": [
+            {
+              "html": "Atom berisi proton, neutron, dan elektron"
+            },
+            {
+              "html": "Jumlah proton menentukan unsurnya"
+            },
+            {
+              "html": "Elektron mengisi kulit dari dalam",
+              "penting": true
+            },
+            {
+              "html": "Banyak kulit: periode. Elektron valensi: golongan"
+            },
+            {
+              "html": "Letaknya di tabel menentukan sifatnya"
+            }
+          ]
         },
         {
-          "type": "callout",
-          "variant": "definisi",
-          "title": "Definisi Konseptual: Model Atom Niels Bohr & Transisi Kuantum Elektron",
-          "html": "<p><b>Model Bohr:</b> Elektron mengelilingi inti atom yang bermuatan positif hanya pada lintasan-lintasan lingkaran tertentu (tingkat energi stasioner terkuantisasi) dengan momentum sudut kelipatan bulat dari \\(\\hbar = \\frac{h}{2\\pi}\\).</p>\n<p><b>Transisi Elektron:</b></p>\n<ul>\n  <li>Elektron melompat ke kulit lebih luar (eksitasi) jika menyerap foton energi.</li>\n  <li>Elektron melompat ke kulit lebih dalam (de-eksitasi) dengan memancarkan foton cahaya berfrekuensi pasti: \\(\\Delta E = E_{\\text{luar}} - E_{\\text{dalam}} = h \\cdot f\\).</li>\n</ul>"
-        },
-        {
-          "type": "callout",
-          "variant": "rumus",
-          "title": "Formula Spektrum Emisi Hidrogen Rydberg & Energi Bohr",
-          "html": "<div class=\"fc-display\">\n\\[ \\frac{1}{\\lambda} = R_H \\left( \\frac{1}{n_1^2} - \\frac{1}{n_2^2} \\right), \\qquad E_n = -\\frac{13{,}6\\text{ eV}}{n^2}, \\qquad \\Delta E = h \\cdot f = \\frac{h \\cdot c}{\\lambda} \\]\n</div>\n<table class=\"var-table\">\n  <thead><tr><th>Simbol</th><th>Besaran / Keterangan</th><th>Satuan / Domain</th></tr></thead>\n  <tbody>\n    <tr><td class=\"sym\">\\(\\lambda\\)</td><td>Panjang gelombang foton yang dipancarkan</td><td class=\"unit\">\\(\\text{meter (m) atau nm}\\)</td></tr>\n    <tr><td class=\"sym\">\\(R_H\\)</td><td>Tetapan Rydberg atom hidrogen</td><td class=\"unit\">\\(1{,}097 \\times 10^7\\ \\text{m}^{-1}\\)</td></tr>\n    <tr><td class=\"sym\">\\(n_1, n_2\\)</td><td>Tingkat bilangan kuantum utama kulit atom</td><td class=\"unit\">\\(n_2 > n_1 \\in \\mathbb{N}\\)</td></tr>\n    <tr><td class=\"sym\">\\(E_n\\)</td><td>Energi elektron pada kulit ke-n</td><td class=\"unit\">\\(\\text{elektron-Volt (eV)}\\)</td></tr>\n  </tbody>\n</table>\n<p style=\"margin-top:10px;\"><small><b>Catatan Kunci:</b> Deret Lyman (n1 = 1) di wilayah sinar Ultraviolet; Deret Balmer (n1 = 2) di wilayah Spektrum Cahaya Tampak; Deret Paschen (n1 = 3) di wilayah Inframerah.</small></p>"
-        },
-        {
-          "type": "text",
-          "html": "<p>Setelah menyelesaikan semua pelajaran di bab ini, uji pemahamanmu dengan kuis bab di bawah ini.</p>"
+          "type": "bagian",
+          "nama": "Lembar rangkuman",
+          "ikon": "daftar",
+          "judul": "Satu lembar untuk satu bab",
+          "utama": true
         },
         {
           "type": "cheatsheet",
-          "isMega": false,
-          "title": "Cheat Sheet: Struktur Atom & Tabel Periodik Unsur",
-          "subtitle": "Rangkuman nomor atom/massa, isotop, konfigurasi elektron kulit Bohr & mekanika kuantum, dan jari-jari atom.",
-          "html": "\n<div class=\"cs-grid\">\n  <div class=\"cs-box\">\n    <h4>1. Partikel Dasar & Notasi Atom</h4>\n    <p>Notasi Atom \\({}_Z^A X\\):</p>\n    <ul>\n      <li>\\(Z\\) = Nomor Atom = Jumlah Proton = Jumlah Elektron (atom netral).</li>\n      <li>\\(A\\) = Nomor Massa = Proton + Neutron \\(\\implies \\text{Neutron} = A - Z\\).</li>\n      <li><b>Isotop:</b> \\(Z\\) sama, \\(A\\) beda; <b>Isobar:</b> \\(A\\) sama, \\(Z\\) beda; <b>Isoton:</b> jumlah neutron sama.</li>\n    </ul>\n  </div>\n  <div class=\"cs-box\">\n    <h4>2. Sifat Keperiodikan Unsur</h4>\n    <ul>\n      <li><b>Dari Kiri ke Kanan dalam 1 Periode:</b> Jari-jari atom <b>mengecil</b>, energi ionisasi, afinitas elektron, dan elektronegativitas cenderung <b>meningkat</b>.</li>\n      <li><b>Dari Atas ke Bawah dalam 1 Golongan:</b> Jari-jari atom <b>membesar</b>, energi ionisasi dan keelektronegatifan cenderung <b>menurun</b>.</li>\n    </ul>\n  </div>\n</div>\n"
+          "badge": "Lembar rangkuman",
+          "title": "Rangkuman Struktur Atom",
+          "subtitle": "Semua yang perlu diingat dari bab ini dalam satu lembar.",
+          "html": "<div class=\"cs-grid\">\n<div class=\"cs-box\"><h4>Siapa menemukan apa</h4><ul><li>Demokritos: ada bagian terkecil, <i>atomos</i></li><li>Dalton: bola pejal</li><li>Thomson: elektron, roti kismis</li><li>Rutherford: inti atom</li><li>Chadwick: neutron</li><li>Bohr: kulit dengan tingkat energi</li></ul></div>\n<div class=\"cs-box\"><h4>Lambang atom</h4>\\[^{A}_{Z}\\mathrm{X}\\]\n<p>\\(Z\\) = proton. \\(A\\) = proton + neutron. Elektron = \\(Z\\) dikurangi muatan.</p></div>\n<div class=\"cs-box\"><h4>Ion dan isotop</h4><p>Elektron berubah: ion. Neutron berubah: isotop. Proton berubah: unsur lain. Massa rata-rata = kelimpahan tiap isotop dikali massanya, lalu dijumlahkan.</p></div>\n<div class=\"cs-box\"><h4>Warna nyala</h4><p>Elektron naik menyerap energi, turun memancarkan cahaya yang khas untuk tiap unsur.</p></div>\n<div class=\"cs-box\"><h4>Kulit elektron</h4><p>Kulit ke-\\(n\\) muat \\(2n^2\\), dan kulit terluar paling banyak 8. Banyak kulit = periode. Elektron valensi = golongan A.</p></div>\n<div class=\"cs-box\"><h4>Semilogam</h4><p>B, Si, Ge, As, Sb, Te, Po.</p></div>\n<div class=\"cs-box\"><h4>Kecenderungan</h4><ul><li>Ke bawah: jari-jari membesar, energi ionisasi dan keelektronegatifan mengecil</li><li>Ke kanan: jari-jari mengecil, energi ionisasi dan keelektronegatifan umumnya membesar</li></ul></div>\n</div>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Kesalahan yang sering terjadi"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Tanda muatan ion",
+              "salah": "Ion +2 kelebihan dua elektron.",
+              "benar": "Ion +2 kehilangan dua elektron."
+            },
+            {
+              "judul": "Kulit ketiga",
+              "salah": "Kulit ketiga selalu diisi sampai 18.",
+              "benar": "Kalau sisanya kurang dari 18, isi 8 dulu, lalu sisanya ke kulit berikutnya."
+            },
+            {
+              "judul": "Nomor massa",
+              "salah": "Nomor massa menghitung semua partikel atom.",
+              "benar": "Hanya proton dan neutron. Massa elektron terlalu kecil."
+            },
+            {
+              "judul": "Afinitas elektron",
+              "salah": "Nilai yang lebih negatif berarti lebih sulit menerima elektron.",
+              "benar": "Lebih negatif berarti lebih banyak energi dilepaskan, jadi lebih mudah."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Latihan campuran",
+          "ikon": "papan-cek",
+          "judul": "Gabungkan beberapa pelajaran"
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Dari ion ke letak unsur",
+              "question": "<p>Ion \\(\\mathrm{Z^{2-}}\\) punya 10 elektron. Di mana letak unsur Z?</p>",
+              "steps": [
+                "<p>Muatan −2 berarti kelebihan dua elektron, jadi protonnya \\(10 - 2 = 8\\).</p>",
+                "<p>Konfigurasi atom netralnya 2.6.</p>",
+                "<p>Dua kulit dan 6 elektron valensi: periode 2 golongan VIA.</p>"
+              ]
+            },
+            {
+              "judul": "Ion strontium",
+              "question": "<p>Ion \\(\\mathrm{Sr^{2+}}\\) punya 36 elektron dan 50 neutron. Berapa nomor atom dan nomor massanya?</p>",
+              "steps": [
+                "<p>Nomor atom: \\(36 + 2 =\\) [[38]].</p>",
+                "<p>Nomor massa: [[88]].</p>"
+              ]
+            },
+            {
+              "judul": "Silikon",
+              "question": "<p>Silikon terdiri dari 92% Si-28, 5% Si-29, dan 3% Si-30. Berapa massa rata-ratanya?</p>",
+              "jawab": "28,11",
+              "satuan": "sma",
+              "keliru": [
+                {
+                  "jawab": "29",
+                  "html": "Itu rata-rata biasa. Kalikan tiap massa dengan kelimpahannya."
+                },
+                {
+                  "jawab": "28",
+                  "html": "Isotop yang lebih berat juga ikut menambah."
+                }
+              ],
+              "bahas": "\\(0{,}92 \\times 28 + 0{,}05 \\times 29 + 0{,}03 \\times 30 = 25{,}76 + 1{,}45 + 0{,}90 = 28{,}11\\)."
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "question": "<p>Unsur dengan konfigurasi 2.8.8.1 dibandingkan dengan unsur berkonfigurasi 2.8.1&nbsp;…</p>",
+          "options": {
+            "A": "jari-jarinya lebih besar dan energi ionisasinya lebih kecil",
+            "B": "jari-jarinya lebih kecil dan energi ionisasinya lebih besar",
+            "C": "elektron valensinya lebih banyak",
+            "D": "berada di golongan yang berbeda"
+          },
+          "answer": "A",
+          "hint": "Keduanya golongan IA. Mana yang kulitnya lebih banyak?",
+          "explanation": "Yang pertama punya 4 kulit, yang kedua 3. Kulit lebih banyak berarti atom lebih besar dan elektron valensi lebih mudah lepas."
+        },
+        {
+          "type": "check",
+          "question": "<p>Atom \\(^{79}_{35}\\mathrm{Br}\\) dan \\(^{81}_{35}\\mathrm{Br}\\) punya warna nyala dan cara bereaksi yang hampir sama, karena&nbsp;…</p>",
+          "options": {
+            "A": "jumlah neutronnya sama",
+            "B": "nomor massanya sama",
+            "C": "keduanya ion",
+            "D": "jumlah dan susunan elektronnya sama"
+          },
+          "answer": "D",
+          "hint": "Sifat kimia ditentukan oleh partikel yang mana?",
+          "explanation": "Keduanya isotop bromin. Protonnya sama, jadi elektronnya juga sama."
+        },
+        {
+          "type": "check",
+          "question": "<p>Atom netral dengan 3 kulit dan 6 elektron valensi punya nomor atom&nbsp;…</p>",
+          "options": {
+            "A": "9",
+            "B": "16",
+            "C": "18",
+            "D": "36"
+          },
+          "answer": "B",
+          "hint": "Dua kulit di dalamnya sudah penuh.",
+          "explanation": "Konfigurasinya 2.8.6, jadi elektronnya \\(2 + 8 + 6 = 16\\). Unsurnya belerang."
         },
         {
           "type": "kuis",
-          "text": "20 soal tentang teori atom, partikel subatom, ion dan isotop, konfigurasi elektron, sistem periodik, dan sifat keperiodikan. Setiap soal dilengkapi pembahasan."
+          "text": "20 soal tentang penemuan atom, ion dan isotop, kulit elektron, dan tabel periodik. Setiap soal dilengkapi pembahasan."
         }
       ]
     }
