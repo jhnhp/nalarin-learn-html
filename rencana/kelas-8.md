@@ -1,0 +1,226 @@
+# Rencana tulis ulang Kelas 8
+
+Dibuat 23 Desember 2026. Isinya urutan dan daftar pelajaran untuk menulis ulang 13 bab Kelas 8. Cara mengerjakan satu bab, standar isi, dan arti kolomnya sama dengan [rencana Kelas 7](kelas-7.md#cara-mengerjakan-satu-bab); yang ditulis di sini hanya yang berbeda.
+
+Yang tidak berubah: soal dan kunci kuis, nama folder bab, dan alamat pelajaran lama.
+
+## Urutan dan status
+
+Matematika didahulukan supaya bahan TKA SMP siap lebih awal ([keputusan 3](nalarin-learn.md#2-keputusan), memakai rekomendasinya). Di tiap mapel, bab semester genap lebih dulu. Pembagian semesternya masih dugaan dari urutan bab di buku.
+
+| | Tahap | Bab | Pelajaran | Halaman buku |
+|---|---|---|---:|---|
+| ☑ | 1 | Matematika 1 Bilangan Berpangkat (naskahnya sudah ada, tinggal disesuaikan) | 10 | 1–44 |
+| ☐ | 2 | Matematika 4 Relasi dan Fungsi | 9 | 137–206 |
+| ☐ | 2 | Matematika 5 Persamaan Garis Lurus | 11 | 207–254 |
+| ☐ | 2 | Matematika 6 Statistika | 8 | 255–288 |
+| ☐ | 3 | Matematika 2 Teorema Pythagoras | 10 | 45–96 |
+| ☐ | 3 | Matematika 3 Persamaan dan Pertidaksamaan Linear | 10 | 97–136 |
+| ☐ | 4 | IPA 5 Gelombang dan Cahaya | 11 | 135–162 |
+| ☐ | 4 | IPA 6 Pemisahan Campuran | 10 | 163–190 |
+| ☐ | 4 | IPA 7 Tanah bagi Kehidupan Berkelanjutan | 9 | 191–226 |
+| ☐ | 5 | IPA 1 Sistem Pencernaan dan Peredaran Darah | 10 | 1–48 |
+| ☐ | 5 | IPA 2 Sistem Pernapasan dan Ekskresi | 11 | 49–74 |
+| ☐ | 5 | IPA 3 Usaha, Energi, dan Pesawat Sederhana | 11 | 75–104 |
+| ☐ | 5 | IPA 4 Tekanan pada Zat | 10 | 105–134 |
+
+Ganti ☐ menjadi ☑ saat babnya lolos semua pemeriksaan, dan tulis ✔ di belakang judulnya setelah masuk `main`.
+
+## Yang berbeda dari Kelas 7
+
+- Setiap bab hanya punya satu paket kuis, 20 soal, dan sama dengan yang ada di repo Kuis.
+- Kode bersama (`scripts/`, `js/`, `css/`, `contoh/`) dipasang di Tahap 1 Kelas 7. Di sini hanya dipakai.
+- **Alamat** adalah nama berkas pelajaran tanpa nomornya. Semuanya alamat lama, kecuali yang ditandai *baru*.
+- **Soal** adalah usul peta dari membaca soalnya. Peta akhirnya ditulis di `bab.md` saat babnya dikerjakan.
+
+## Matematika
+
+### Matematika 1 · Bilangan Berpangkat
+
+Sepuluh pelajaran, soal, dan hitungannya tetap ([petanya](nalarin-learn.md#7-dua-bab-percontohan)). Yang ditambah: teka-teki pembuka, satu alat di setiap pelajaran, dan contoh bertahap. Simulasi lama `pola-pangkat` (pelajaran 4) dan `skala-semesta` (pelajaran 5) tetap.
+
+### Matematika 4 · Relasi dan Fungsi
+
+| # | Pelajaran | Alamat | Soal | Pembuka atau alat |
+|---:|---|---|---|---|
+| 1 | Relasi dan Cara Menyajikannya | `memahami-konsep-relasi` | 7 | Simulasi lama `diagram-panah` |
+| 2 | Kapan Relasi Menjadi Fungsi | `definisi-fungsi-pemetaan` | 1, 11, 13 | Mesin minuman yang satu tombolnya mengeluarkan dua minuman |
+| 3 | Domain, Kodomain, dan Range | `domain-kodomain-range` | 3, 8 | Saring anggota yang benar-benar terpakai |
+| 4 | Menghitung Nilai Fungsi | `notasi-dan-rumus-fungsi` | 2, 10, 14 | Simulasi lama `mesin-fungsi` |
+| 5 | Menebak Rumus Fungsi | `menentukan-bentuk-fungsi` | 4, 9, 15 | Mesin tertutup: masukkan angka, tebak rumusnya |
+| 6 | Korespondensi Satu-Satu | `korespondensi-satu-satu` | 5, 6, 16 | Pasangkan kunci dan loker, lalu hitung semua caranya |
+| 7 | Grafik Fungsi | `grafik-fungsi-linear` | – | Titik demi titik sampai garisnya terlihat |
+| 8 | Fungsi dalam Kehidupan | `penerapan-fungsi-kehidupan` | 12, 17, 18, 19, 20 | Tarif, ongkos kirim, dan pesan sandi yang dibalik |
+| 9 | Rangkuman | `ringkasan-peta-konsep` | – | – |
+
+### Matematika 5 · Persamaan Garis Lurus
+
+| # | Pelajaran | Alamat | Soal | Pembuka atau alat |
+|---:|---|---|---|---|
+| 1 | Persamaan dan Grafiknya | `bentuk-umum-grafik-pgl` | 3, 6, 14 | Titik yang memenuhi persamaan ternyata berbaris |
+| 2 | Kemiringan | `pengertian-kemiringan-gradien` | 5, 12, 13 | Tanjakan mana yang lebih berat? |
+| 3 | Kemiringan dari Dua Titik | `menghitung-gradien-dua-titik` | 4 | Simulasi lama `dua-titik` |
+| 4 | Membaca Kemiringan dari Persamaan | `menentukan-gradien-dari-persamaan` | 1, 2 | Simulasi lama `garis-mc` |
+| 5 | Garis dari Satu Titik dan Kemiringan | `persamaan-garis-gradien-titik` | 7 | Garis yang diputar pada satu paku |
+| 6 | Garis dari Dua Titik | `persamaan-garis-dua-titik` | 8, 9 | Dua struk, satu tarif |
+| 7 | Garis Sejajar | `hubungan-garis-sejajar` | 10, 15 | Rel yang tidak pernah bertemu |
+| 8 | Garis Tegak Lurus | `hubungan-garis-tegak-lurus` | 11, 16 | Putar garis 90°, lihat kemiringannya |
+| 9 | Titik Potong Dua Garis | `titik-potong-dua-garis` | – | Kapan dua tarif sama mahal? |
+| 10 | Garis dalam Kehidupan | `penerapan-pgl-kontekstual` | 17, 18, 19, 20 | Arti kemiringan dan titik awal di dunia nyata |
+| 11 | Rangkuman | `ringkasan-peta-konsep` | – | – |
+
+### Matematika 6 · Statistika
+
+| # | Pelajaran | Alamat | Soal | Pembuka atau alat |
+|---:|---|---|---|---|
+| 1 | Mean | `ukuran-pemusatan-mean` | 1, 6, 7, 9, 15 | Papan jungkat-jungkit yang seimbang di mean |
+| 2 | Median dan Modus | `ukuran-pemusatan-median-modus` | 2, 3, 5, 8, 16, 17 | Simulasi lama `pusat-data` |
+| 3 | Pencilan | `pengaruh-pencilan-outlier` | 14, 18 | Satu gaji raksasa masuk. Siapa yang bergeser? |
+| 4 | Jangkauan | `ukuran-penyebaran-jangkauan` | 4 | Dua kelas, rata-ratanya sama |
+| 5 | Kuartil dan Jangkauan Antarkuartil | `kuartil-data-tunggal`, `jangkauan-interkuartil-iqr` | 10, 11 | Barisan data yang dipotong empat |
+| 6 | Diagram Kotak Garis | `diagram-kotak-garis-boxplot` | 12, 13 | Simulasi lama `kuartil` |
+| 7 | Membandingkan Dua Data | `interpretasi-pengambilan-keputusan` | 19, 20 | Pilih pemain dari datanya |
+| 8 | Rangkuman | `ringkasan-peta-konsep` | – | – |
+
+### Matematika 2 · Teorema Pythagoras
+
+| # | Pelajaran | Alamat | Soal | Pembuka atau alat |
+|---:|---|---|---|---|
+| 1 | Teorema Pythagoras | `sejarah-pembuktian-luas` | 1 | Sudah jadi di `contoh/naskah/matematika.md`, beserta tiga alatnya |
+| 2 | Mencari Sisi yang Belum Diketahui | `menghitung-hipotenusa-sisi-tegak` | 2, 14 | Mana sisi miringnya? Segitiganya diputar-putar |
+| 3 | Tripel Pythagoras | `tripel-pythagoras` | 3 | Tali bersimpul 12 untuk membuat sudut siku-siku |
+| 4 | Lancip, Siku-Siku, atau Tumpul | `kebalikan-teorema-pythagoras` | 4 | Tarik sisi terpanjang, lihat sudutnya |
+| 5 | Segitiga 45°-45°-90° | `segitiga-istimewa-45-45-90` | 5, 11 | Persegi yang dilipat. Simulasi lama `persegi-sisi` |
+| 6 | Segitiga 30°-60°-90° | `segitiga-istimewa-30-60-90` | 6, 10 | Segitiga sama sisi yang dibelah |
+| 7 | Jarak Dua Titik | `jarak-dua-titik-cartesius` | 9, 17, 18 | Simulasi lama `jarak-titik` |
+| 8 | Pythagoras di Sekitarmu | `penerapan-pythagoras-2d-3d` | 7, 8, 12, 13, 15, 19, 20 | Gambar dulu, baru hitung |
+| 9 | Diagonal Ruang | `diagonal-ruang` *baru* | 16 | Tongkat terpanjang yang muat di kotak; 3D |
+| 10 | Rangkuman | `ringkasan-peta-konsep` | – | – |
+
+### Matematika 3 · Persamaan dan Pertidaksamaan Linear
+
+| # | Pelajaran | Alamat | Soal | Pembuka atau alat |
+|---:|---|---|---|---|
+| 1 | Kalimat yang Belum Tentu Benar | `konsep-kalimat-terbuka-plsv` | 1 | Pilah kalimat: benar, salah, atau tergantung |
+| 2 | Menjaga Timbangan Seimbang | `konsep-kesetaraan-persamaan` | 2 | Simulasi lama `timbangan` |
+| 3 | Menyelesaikan Persamaan | `menyelesaikan-plsv-bertahap` | 3 | Buka bungkusnya dari yang paling luar |
+| 4 | Kurung dan Pecahan | `plsv-tanda-kurung-pecahan` | 7, 8 | Dua cara, satu jawaban |
+| 5 | Paling Sedikit, Paling Banyak | `konsep-pertidaksamaan-linear` | 4 | Rambu tinggi maksimal dan umur minimal |
+| 6 | Garis Bilangan | `grafik-himpunan-solusi-ptlsv` | 6, 10 | Simulasi lama `pertidaksamaan` |
+| 7 | Kenapa Tandanya Berbalik | `sifat-ptlsv-pembalikan-tanda` | 5, 9 | Kalikan −1, lihat letak dua titik bertukar |
+| 8 | Persamaan dari Cerita | `pemodelan-soal-cerita-plsv-ptlsv` | 11, 15, 17, 19 | Dari kalimat ke persamaan, sepotong demi sepotong |
+| 9 | Pertidaksamaan dari Cerita | `soal-cerita-pertidaksamaan` *baru* | 12, 13, 14, 16, 18, 20 | Dibulatkan ke atas atau ke bawah? |
+| 10 | Rangkuman | `ringkasan-peta-konsep` | – | – |
+
+## IPA
+
+Setiap bab IPA punya satu cerita penemuan yang bersumber. Kolom terakhir hanya usul; ceritanya dipilih setelah sumbernya ketemu.
+
+### IPA 5 · Gelombang dan Cahaya
+
+| # | Pelajaran | Alamat | Soal | Pembuka atau alat |
+|---:|---|---|---|---|
+| 1 | Getaran | `getaran-frekuensi-periode` | 1, 7 | Ayunan: apa yang mengubah periodenya? |
+| 2 | Gelombang Transversal dan Longitudinal | `karakteristik-gelombang` | 2 | Simulasi lama `gelombang` |
+| 3 | Cepat Rambat Gelombang | `besaran-kecepatan-gelombang` | 8, 15, 17, 18 | Hitung bukitnya dalam satu detik |
+| 4 | Bunyi | `karakteristik-bunyi` | 3, 19 | Dengarkan nada tinggi dan rendah |
+| 5 | Gema, Gaung, dan Sonar | `pemantulan-bunyi` | 4, 9, 10, 20 | Seberapa dalam laut itu? |
+| 6 | Cahaya, Warna, dan Cermin Datar | `sifat-cahaya-cermin-datar` | 13 | Arahkan sinar ke sasaran lewat cermin |
+| 7 | Cermin Cekung dan Cembung | `cermin-cekung-cembung` | 11 | Dua sisi sendok, dua bayangan |
+| 8 | Pembiasan | `pembiasan-hukum-snellius` | 5 | Pensil patah di gelas |
+| 9 | Lensa | `lensa-cembung-cekung` | – | Simulasi lama `lensa` |
+| 10 | Mata dan Alat Optik | `mata-alat-optik` | 6, 12, 14, 16 | Pasang kacamata yang tepat |
+| 11 | Rangkuman | `ringkasan-peta-konsep` | – | – |
+
+### IPA 6 · Pemisahan Campuran
+
+| # | Pelajaran | Alamat | Soal | Pembuka atau alat |
+|---:|---|---|---|---|
+| 1 | Larutan, Koloid, dan Suspensi | `campuran-larutan-suspensi` | 1, 2, 5, 12 | Senter menembus tiga gelas |
+| 2 | Melarutkan | `melarutkan-zat` *baru* | 7, 11 | Ke mana hilangnya gula? Timbang sebelum dan sesudah |
+| 3 | Menyaring dan Magnet | `filtrasi-penyaringan` | 3, 6, 19, 20 | Saringan dengan lubang yang bisa diubah |
+| 4 | Penguapan dan Kristalisasi | `kristalisasi-evaporasi` | 4 | Tambak garam |
+| 5 | Distilasi | `distilasi-penyulingan` | 8, 9, 15, 17, 18 | Baca termometernya: zat apa yang sedang keluar? |
+| 6 | Sublimasi | `sublimasi` | – | Padat menjadi gas tanpa mencair |
+| 7 | Kromatografi | `kromatografi-kertas` | 10 | Simulasi lama `kromatografi` |
+| 8 | Dekantasi, Corong Pisah, dan Sentrifugasi | `ekstraksi-dekantasi-sentrifugasi` | 13, 14 | Putar tabungnya |
+| 9 | Memilih dan Mengurutkan Cara | `pengolahan-limbah-air` | 16 | Simulasi lama `pilih-metode`, lalu pengolahan air |
+| 10 | Rangkuman | `ringkasan-peta-konsep` | – | – |
+
+### IPA 7 · Tanah bagi Kehidupan Berkelanjutan
+
+| # | Pelajaran | Alamat | Soal | Pembuka atau alat |
+|---:|---|---|---|---|
+| 1 | Hidup dari Tanah | `peran-tanah-ekosistem` | 16 | Lacak isi piringmu sampai ke tanah |
+| 2 | Dari Batu Menjadi Tanah | `proses-pembentukan-tanah` | – | Percepat waktu ribuan tahun |
+| 3 | Isi Segenggam Tanah | `komponen-penyusun-tanah` | 7 | Tanah dikocok dalam botol |
+| 4 | Lapisan Tanah | `profil-horizon-tanah` | 1, 9, 17, 18 | Gali sampai batu |
+| 5 | Tekstur dan Pori | `sifat-fisika-tanah` | 2, 3, 8, 15 | Simulasi lama `infiltrasi` |
+| 6 | Asam, Basa, dan Unsur Hara | `sifat-kimia-tanah` | 10 | Beri kapur, lihat pH dan tanamannya |
+| 7 | Makhluk di Dalam Tanah | `biologi-tanah-mikroba` | 5, 11, 13 | Cari pekerja yang tidak kelihatan |
+| 8 | Erosi dan Cara Mencegahnya | `degradasi-dan-konservasi-tanah` | 4, 6, 12, 14, 19, 20 | Simulasi lama `erosi` |
+| 9 | Rangkuman | `ringkasan-peta-konsep` | – | – |
+
+### IPA 1 · Sistem Pencernaan dan Peredaran Darah
+
+| # | Pelajaran | Alamat | Soal | Pembuka atau alat |
+|---:|---|---|---|---|
+| 1 | Zat Gizi dan Uji Makanan | `nutrisi-uji-makanan` | 1, 2, 7, 16 | Simulasi lama `sarapan-gizi`; teteskan lugol, Benedict, dan biuret |
+| 2 | Perjalanan Makanan | `saluran-pencernaan-organ` | – | Ikuti sepotong roti; 3D |
+| 3 | Enzim | `kelenjar-enzim-pencernaan` | 3, 8, 9, 19, 20 | Kunci dan gembok, lalu uji pepsin |
+| 4 | Usus Halus Menyerap Makanan | `pencernaan-mekanik-kimiawi` | 10 | Tambah lipatan, lihat luasnya |
+| 5 | Gangguan Pencernaan | `gangguan-pencernaan` | 11 | Dari gejala ke penyebab |
+| 6 | Isi Darah | `komponen-darah-golongan` | 4, 6 | Setetes darah diperbesar |
+| 7 | Jantung | `anatomi-fisiologi-jantung` | 12, 17, 18 | Jantung 3D yang bisa dibelah |
+| 8 | Pembuluh dan Peredaran Darah | `pembuluh-darah-sirkulasi` | 5, 13, 15 | Simulasi lama `peredaran-darah` |
+| 9 | Tekanan Darah dan Gangguannya | `tekanan-darah-gangguan-darah` | 14 | Dua angka di tensimeter |
+| 10 | Rangkuman | `ringkasan-peta-konsep` | – | – |
+
+### IPA 2 · Sistem Pernapasan dan Ekskresi
+
+| # | Pelajaran | Alamat | Soal | Pembuka atau alat |
+|---:|---|---|---|---|
+| 1 | Jalan Udara | `organ-saluran-pernapasan` | 1, 2, 7 | Kenapa bisa tersedak? |
+| 2 | Kenapa Udara Mau Masuk | `mekanisme-pernapasan-dada-perut` | 8, 9 | Simulasi lama `model-paru` |
+| 3 | Seberapa Banyak Udara di Paru-Paru | `volume-kapasitas-paru` | – | Baca grafik spirometer |
+| 4 | Pertukaran Gas | `pertukaran-gas-respirasi-sel` | 3, 17, 18 | Lepaskan molekulnya, lihat arahnya |
+| 5 | Rokok dan Penyakit Paru-Paru | `gangguan-pernapasan` | 6, 10, 11, 15 | CO dan oksigen berebut hemoglobin |
+| 6 | Membuang Sisa | `konsep-ekskresi-organ` | – | Sisa apa, lewat mana? |
+| 7 | Ginjal dan Nefron | `anatomi-ginjal-nefron` | 5 | Perbesar ginjal sampai nefron; 3D |
+| 8 | Dari Darah Menjadi Urine | `proses-pembentukan-urine` | 12, 13, 19, 20 | Simulasi lama `keseimbangan-air` |
+| 9 | Kulit, Hati, dan Paru-Paru | `organ-ekskresi-lain` | 4, 14 | Tiga organ, tiga sisa |
+| 10 | Gangguan Ginjal | `gangguan-ekskresi` | 16 | Cuci darah sebagai saringan buatan |
+| 11 | Rangkuman | `ringkasan-peta-konsep` | – | – |
+
+### IPA 3 · Usaha, Energi, dan Pesawat Sederhana
+
+| # | Pelajaran | Alamat | Soal | Pembuka atau alat |
+|---:|---|---|---|---|
+| 1 | Usaha | `konsep-usaha-ilmiah` | 1, 2 | Mendorong tembok sampai lelah: ada usaha? |
+| 2 | Energi Kinetik dan Potensial | `energi-kinetik-potensial` | 3, 8, 9, 16 | Kecepatan dua kali, energinya berapa kali? |
+| 3 | Energi Tidak Hilang | `kekekalan-energi-mekanik` | 13, 15 | Simulasi lama `energi-lintasan` |
+| 4 | Daya dan Efisiensi | `konsep-daya-efisiensi` | 6, 7, 19, 20 | Naik tangga pelan atau berlari |
+| 5 | Untung Gaya, Rugi Jarak | `prinsip-pesawat-sederhana` | – | Simulasi lama `pesawat-sederhana` |
+| 6 | Tuas | `tuas-pengungkit` | 10, 14, 17, 18 | Geser titik tumpunya |
+| 7 | Bidang Miring, Baji, dan Sekrup | `bidang-miring-sekrup` | 5, 11 | Papan pendek atau papan panjang? |
+| 8 | Katrol | `katrol-tetap-bebas-majemuk` | 4, 12 | Hitung tali yang menopang |
+| 9 | Roda Berporos dan Gir | `roda-bergandar-gir` | – | Ganti gigi sepeda |
+| 10 | Tuas di Tubuhmu | `pesawat-sederhana-tubuh-manusia` | – | Lengan bawah sebagai tuas |
+| 11 | Rangkuman | `ringkasan-peta-konsep` | – | – |
+
+### IPA 4 · Tekanan pada Zat
+
+| # | Pelajaran | Alamat | Soal | Pembuka atau alat |
+|---:|---|---|---|---|
+| 1 | Tekanan | `tekanan-zat-padat` | 1, 2, 3, 8, 14, 17, 18 | Satu paku atau seratus paku |
+| 2 | Tekanan di Dalam Air | `tekanan-hidrostatis` | 5, 7, 12, 19, 20 | Botol berlubang tiga |
+| 3 | Bejana Berhubungan | `hukum-utama-hidrostatis-bejana` | – | Miringkan selangnya |
+| 4 | Hukum Pascal | `hukum-pascal` | 4, 11, 16 | Simulasi lama `hidrolik` |
+| 5 | Gaya Apung | `hukum-archimedes-gaya-apung` | 9, 10 | Simulasi lama `tekanan-cair` |
+| 6 | Terapung, Melayang, Tenggelam | `terapung-melayang-tenggelam` | 15 | Plastisin yang dibentuk menjadi perahu |
+| 7 | Tekanan Udara | `tekanan-gas-atmosfer` | 13 | Botol yang penyok di dataran rendah |
+| 8 | Tekanan dan Volume Gas | `hukum-boyle-gas` | – | Suntikan yang ujungnya ditutup |
+| 9 | Tekanan pada Makhluk Hidup | `tekanan-biologi` | 6 | Bagaimana air naik sampai pucuk pohon? |
+| 10 | Rangkuman | `ringkasan-peta-konsep` | – | – |
+
+Pelajaran tanpa nomor soal tetap ada karena dibahas di buku resmi atau menjadi bekal pelajaran sesudahnya. Kalau saat babnya dikerjakan ternyata tidak begitu, pelajarannya digabung dan alamat lamanya diteruskan lewat `lama:`.

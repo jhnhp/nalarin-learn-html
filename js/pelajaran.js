@@ -57,6 +57,12 @@ addEventListener('message', e => {
   document.querySelectorAll('iframe.simframe').forEach(f => { if(f.contentWindow === e.source) f.style.height = height + 'px'; });
 });
 
+// simulasi yang punya misi memberi kabar saat satu misi selesai: parent.postMessage({misi: 'kunci'}, '*')
+addEventListener('message', e => {
+  if(e.origin !== location.origin || !e.data || typeof e.data.misi !== 'string') return;
+  document.querySelectorAll('.sim[data-lab] iframe.simframe').forEach(f => { const c = f.closest('.sim'); if(f.contentWindow === e.source && [...c.querySelectorAll('[data-misi]')].some(l => l.dataset.misi === e.data.misi)) Lab.misi(e.data.misi, c.dataset.lab); });
+});
+
 /* ---------- kotak gaya baru ---------- */
 // tebakan disimpan, tetapi jawabannya baru terbuka setelah dibuktikan di simulasi atau diminta siswa
 function pasangTebak(kartu){

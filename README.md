@@ -197,6 +197,8 @@ Gambar `.webp` atau `.png` tampil selebar halaman; ukurannya dibaca otomatis.
 
 **Simulasi 3D** digambar `sim/<nama>.js` dengan `Sim(async S => { … })`. Halamannya, `sim/<nama>.html`, dibuat otomatis oleh `bangun.js`.
 
+**Simulasi lama** di `:::sim` juga boleh punya baris `misi:`. Simulasinya memanggil `Sim.misi('kunci')` saat misinya selesai, dan namanya di `uji-alat.js` adalah nama berkas simulasinya.
+
 Setiap misi harus bisa diselesaikan dan tidak boleh selesai sendiri saat halamannya dibuka. Tulis langkahnya di `uji-alat.js`, lalu jalankan `node contoh/uji/cek.js learn <alamat>`.
 
 ### Rumus dan satuan

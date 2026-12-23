@@ -477,6 +477,7 @@ footer.foot a{color:inherit}
 }
 .baru .blocks > .bagian{margin:44px 0 0;scroll-margin-top:76px}
 .baru .blocks > .bagian:first-child{margin-top:26px}
+.baru .blocks > .bagian + .quizcard{margin-top:28px}
 .baru .bagian > *{margin-bottom:20px}
 .baru .bagian > *:last-child{margin-bottom:0}
 .baru .bagian > h2{margin-top:0;margin-bottom:14px;font-size:clamp(23px,3.4vw,29px);line-height:1.18}
@@ -537,6 +538,9 @@ footer.foot a{color:inherit}
 .baru .lab-isi h3{font-family:var(--display);font-size:20px;font-weight:800;letter-spacing:-.01em;margin-bottom:6px}
 .baru .misi{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
 .baru .misi li{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.45}
+.baru :is(.alat,.sim) > .misi{margin:0;padding:0 20px 18px}
+.baru .sim > .misi{padding-top:14px}
+.baru :is(.cs-badge,.cheatsheet-card h4){color:color-mix(in srgb,var(--c) 62%,var(--ink))}
 .baru .misi .cek{width:22px;height:22px;border-radius:50%;border:2px solid var(--line-2);display:grid;place-items:center;flex:none;margin-top:0;color:transparent}
 .baru .misi .cek svg{stroke-width:3.4}
 .baru .misi li.sudah .cek{background:var(--ok);border-color:var(--ok);color:#fff}
@@ -652,8 +656,8 @@ footer.foot a{color:inherit}
 }
 
 /* ---------- grafik: warna garis (lolos pemeriksa buta warna di kedua tema) ---------- */
-:root{--w-d:#2447f9;--w-s:#0f8f7a;--w-h:#c2410c}
-:root[data-theme="dark"]{--w-d:#6b84ff;--w-s:#1fa38a;--w-h:#ea7a2f}
+:root{--w-d:#2447f9;--w-s:#0f8f7a;--w-h:#c2410c;--w-j:#d98200;--w-r:#7c3aed}   /* di IPA: d gaya, j gaya lawan atau perpindahan, s kecepatan, r resultan */
+:root[data-theme="dark"]{--w-d:#6b84ff;--w-s:#1fa38a;--w-h:#ea7a2f;--w-j:#f0a030;--w-r:#a78bfa}
 .baru .kunci{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;font-weight:600;margin:12px 0 4px}
 .baru .kunci span{display:inline-flex;align-items:center;gap:7px}
 .baru .kunci i{width:20px;height:3px;border-radius:2px;background:var(--w)}

@@ -28,7 +28,7 @@ let mode = 0, t = 0, jalan = false, lalu = 0;
 const ulang = () => { t = 0; jalan = false; gambar(); };
 const mulai = () => {
   if(t >= TMAX) t = 0;
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches){ t = TMAX; return gambar(); }
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){ t = TMAX; gambar(); return periksa(); }
   jalan = true; lalu = performance.now(); requestAnimationFrame(detak);
 };
 $('mode').onclick = e => {
@@ -48,7 +48,14 @@ function keadaan(w){                                        // kecepatan dan jar
 function detak(kini){
   if(!jalan) return;
   t = Math.min(TMAX, t + (kini - lalu) / 1000); lalu = kini; gambar();
-  if(t < TMAX) requestAnimationFrame(detak); else jalan = false;
+  if(t < TMAX) requestAnimationFrame(detak); else { jalan = false; periksa(); }
+}
+// misi di pelajaran, dinilai setelah mobilnya jalan sampai detik ke-6
+function periksa(){
+  const v0 = +$('v').value, a = percepatan();
+  if(!mode && v0 === 7) Sim.misi('tetap');
+  if(mode > 0 && v0 === 2 && a === 2) Sim.misi('cepat');
+  if(mode < 0 && Math.abs(v0 / -a - 4) < 1e-9) Sim.misi('berhenti');
 }
 const langkah = maks => [1, 2, 4, 5, 10, 20, 25, 30, 40].find(x => x * 5 >= maks - 1e-9);   // skala lima bagian yang bulat
 function grafik(x0, isi, skala, judul, warna){

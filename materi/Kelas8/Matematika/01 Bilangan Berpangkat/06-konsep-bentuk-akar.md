@@ -1,28 +1,43 @@
 ---
 judul: Akar dan Pangkat Pecahan
 soal: 8
+ringkas: Kalau luas lantainya 9, sisinya 3. Kalau luasnya 13? Kamu bisa makin dekat, tetapi angkanya tidak pernah selesai.
+pola: matematika
+skrip: berpangkat
 ---
-Sebuah lantai berbentuk persegi. Kalau luasnya 9 m², sisinya 3 m karena $3 \times 3 = 9$. Kalau luasnya 13 m², berapa sisinya?
+## Teka-teki | Berapa sisi lantai seluas 13 m²?
+
+Lantai seluas 9 m² berbentuk persegi sisinya 3 m, karena $3 \times 3 = 9$. Lantai seluas 16 m² sisinya 4 m.
+
+:::tanya
+Kalau luasnya 13 m², adakah angka desimal yang tepat untuk sisinya?
+:::
+
+## Cari polanya | Kejar luas 13
+
+:::alat sisi Ubah sisinya sampai luasnya pas
+Pakai penggesernya dulu, lalu tombol 0,01 untuk mengejar sedikit demi sedikit.
+misi: bulat | Buat persegi seluas tepat 25 m²
+misi: tiga | Temukan sisi yang luasnya paling dekat dengan 13 m²
+:::
+
+$3,60$ terlalu pendek, $3,61$ terlalu panjang. Ditambah angka di belakang koma pun, hasilnya tidak pernah tepat 13.
+
+## Kenapa begitu | Kebalikan dari menguadratkan
 
 ![Persegi seluas 9 bersisi 3, persegi seluas 13 bersisi akar 13, dan persegi seluas 16 bersisi 4](gambar/sisi-persegi.svg "Sisi persegi adalah akar kuadrat dari luasnya."){520}
 
-Mencari sisi dari luas adalah kebalikan dari menguadratkan. Namanya **akar kuadrat**: $\sqrt9 = 3$ karena $3^2 = 9$.
+Mencari sisi dari luas namanya menarik **akar kuadrat**. Sisi persegi seluas 13 ditulis $\sqrt{13}$, kira-kira 3,61. Angka di belakang komanya tidak pernah selesai dan tidak berulang. Bilangan seperti ini disebut **bentuk akar**. Sebaliknya, $\sqrt9$ bukan bentuk akar karena nilainya tepat 3.
 
-Tidak ada bilangan bulat yang kuadratnya 13, jadi sisinya kita tulis $\sqrt{13}$ m. Nilainya di antara 3 dan 4, kira-kira 3,61. Angka di belakang komanya tidak pernah selesai dan tidak berulang. Bilangan seperti ini disebut **bentuk akar**. Sebaliknya, $\sqrt9$ bukan bentuk akar karena nilainya tepat 3.
+![Kubus yang tersusun dari 27 kubus satuan, rusuknya 3](gambar/kubus-akar.svg "Untuk kubus, yang dicari rusuknya. Akar pangkat tiga dari 27 adalah 3."){520}
 
-## Akar pangkat tiga
-
-Untuk kubus, yang dicari adalah rusuknya. Kebalikan dari pangkat tiga adalah **akar pangkat tiga**.
-
-![Kubus yang tersusun dari 27 kubus satuan, rusuknya 3](gambar/kubus-akar.svg "Akar pangkat tiga dari 27 adalah 3."){520}
-
-## Akar sebagai pangkat pecahan
-
-Berapa nilai $9^{\frac12}$? Kuadratkan saja, lalu pakai sifat pangkat dari pangkat:
+Akar juga bisa ditulis sebagai pangkat. Coba kuadratkan $9^{\frac12}$ dengan aturan pangkat dari pangkat:
 
 $$\left(9^{\frac12}\right)^2 = 9^{\frac12 \times 2} = 9^1 = 9$$
 
-Bilangan positif yang kuadratnya 9 adalah 3. Jadi $9^{\frac12}$ tidak lain adalah $\sqrt9$.
+Bilangan positif yang kuadratnya 9 adalah 3. Jadi $9^{\frac12}$ sama dengan $\sqrt9$.
+
+## Rumus dan syaratnya | Penyebut menjadi akar
 
 :::rumus Pangkat pecahan
 $$a^{\frac{1}{n}} = \sqrt[n]{a}$$
@@ -31,22 +46,41 @@ $$a^{\frac{m}{n}} = \left(\sqrt[n]{a}\right)^m$$
 Berlaku untuk $a > 0$. Penyebutnya menjadi akar, pembilangnya menjadi pangkat.
 :::
 
-:::contoh
-Hitung $27^{\frac23}$.
+## Contoh bertahap | Tarik akarnya dulu
 
+:::bertahap
+### Akar, lalu pangkat
+Hitung $27^{\frac23}$.
 1. Penyebutnya 3, jadi tarik akar pangkat tiga: $\sqrt[3]{27} = 3$.
 2. Pembilangnya 2, jadi kuadratkan: $3^2 = 9$.
-
-Jawaban: 9
+3. Kalau dipangkatkan dulu, kamu harus mencari $\sqrt[3]{729}$. Hasilnya tetap 9, tetapi angkanya jauh lebih besar.
+### Isi langkahnya
+Hitung $16^{\frac34}$.
+1. Penyebutnya 4, jadi cari bilangan yang dipangkatkan 4 menghasilkan 16: [[2]]
+2. Pembilangnya 3, jadi pangkatkan tiga. Hasilnya [[8]]
+### Rusuk akuarium
+Akuarium berbentuk kubus berisi penuh 125 dm³ air. Berapa panjang rusuk bagian dalamnya?
+jawab: 5
+satuan: dm
+keliru: 11,2 | Itu akar kuadrat. Untuk kubus, pakai akar pangkat tiga.
+keliru: 41,7 | Akar pangkat tiga bukan pembagian dengan 3.
+bahas: $\sqrt[3]{125} = 5$, karena $5^3 = 125$. Rusuknya 5 dm.
 :::
 
-:::tips Tarik akarnya dulu
-Kalau dipangkatkan dulu, kamu harus mencari $\sqrt[3]{27^2} = \sqrt[3]{729}$. Hasilnya sama, tetapi angkanya jauh lebih besar.
+## Jebakan umum | Akar bukan pembagian
+
+:::jebakan
+### Dibagi dua
+salah: $\sqrt{30} = 15$, separuh dari 30
+benar: $\sqrt{30}$ di antara 5 dan 6
+$15 \times 15 = 225$, jauh dari 30.
+### Pangkat pecahan dikalikan
+salah: $27^{\frac23} = 18$, hasil dari $27 \times \frac23$
+benar: $27^{\frac23} = 9$
+Pangkat pecahan berarti akar dan pangkat, bukan perkalian.
 :::
 
-:::awas Pangkat pecahan bukan perkalian
-$27^{\frac23}$ bukan $27 \times \frac23 = 18$.
-:::
+## Cek | Uji pemahamanmu
 
 :::cek
 Bilangan $\sqrt{30}$ terletak di antara …

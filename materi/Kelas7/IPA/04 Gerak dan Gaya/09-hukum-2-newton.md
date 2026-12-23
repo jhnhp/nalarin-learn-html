@@ -1,16 +1,47 @@
 ---
 judul: Hukum II Newton
 soal: 16
+ringkas: Kereta belanja kosong melesat, yang penuh hampir tidak bergerak. Atur gaya dan massanya, lalu temukan hubungannya.
+pola: sains
+skrip: gaya
 ---
-Kalau resultan gayanya tidak nol, kecepatan benda berubah. Benda itu mendapat percepatan. Seberapa besar? Bayangkan mendorong kereta belanja yang kosong, lalu yang penuh, dengan tenaga yang sama.
+## Masalah | Kereta belanja kosong dan penuh
 
-![Gerobak 2 kg ditarik 8 N percepatannya 4 m/s kuadrat; ditarik 16 N menjadi 8 m/s kuadrat; gerobak 4 kg ditarik 8 N menjadi 2 m/s kuadrat](gambar/gaya-massa-percepatan.svg "Gaya dua kali lipat, percepatannya dua kali lipat. Massa dua kali lipat, percepatannya tinggal setengah."){520}
+Kamu mendorong kereta belanja kosong, dan keretanya langsung melaju. Lalu kamu mendorong kereta yang penuh dengan tenaga yang sama. Kali ini keretanya bergerak pelan sekali.
+
+:::tanya
+Seberapa besar pengaruh gaya dan massa pada percepatan?
+:::
+
+## Tebak dulu | Massanya dua kali lipat
+
+:::tebak massa-ganda
+Gerobak ditarik dengan gaya tetap di lantai licin. Muatannya ditambah sampai massanya dua kali lipat. Percepatannya menjadi …
+- tetap sama
+- * setengahnya
+- dua kali lipat
+terbukti: Gayanya sama tetapi benda yang dipercepat dua kali lebih banyak, jadi percepatannya tinggal setengah.
+meleset: Massa yang lebih besar lebih sulit dipercepat. Dengan gaya yang sama, massa dua kali lipat membuat percepatannya tinggal setengah.
+:::
+
+## Simulasi | Tarik gerobaknya
+
+:::alat gerobak Gaya, gesekan, dan massa
+Titik hijau menandai posisi gerobak setiap setengah detik.
+misi: empat | Tanpa gesekan, buat percepatan 4 m/s² untuk gerobak 9 kg
+misi: gesek | Dengan gesekan 10 N, buat percepatan tepat 2 m/s²
+misi: diam | Tarik gerobak 10 N atau lebih, tetapi percepatannya tetap nol
+:::
+
+## Konsep dan contoh | Gaya dibagi massa
 
 :::rumus Hukum II Newton
 $$a = \frac{\Sigma F}{m}$$
 
 Percepatan sebanding dengan resultan gaya dan berbanding terbalik dengan massa. Arahnya sama dengan arah resultan gaya.
 :::
+
+![Gerobak 2 kg ditarik 8 N percepatannya 4 m/s kuadrat; ditarik 16 N menjadi 8 m/s kuadrat; gerobak 4 kg ditarik 8 N menjadi 2 m/s kuadrat](gambar/gaya-massa-percepatan.svg "Gaya dua kali lipat, percepatannya dua kali lipat. Massa dua kali lipat, percepatannya tinggal setengah."){520}
 
 Rumus ini sering ditulis $\Sigma F = m \times a$. Dari sini juga arti satu newton: gaya yang memberi percepatan 1 m/s² pada benda 1 kg, jadi $1 \text{ N} = 1 \text{ kg}\cdot\text{m/s}^2$.
 
@@ -19,10 +50,6 @@ Catat semua gaya beserta arahnya
 Hitung resultannya, $\Sigma F$
 **Bagi dengan massa: $a = \Sigma F : m$**
 Arah percepatan mengikuti arah resultan
-:::
-
-:::info Catatan buku
-Halaman 131 menulis $F = m \cdot a$ dan menyebut $F$ "gaya". Yang dimaksud adalah *resultan* gaya. Kalau ada gesekan, kurangkan dulu sebelum dibagi massa.
 :::
 
 :::contoh
@@ -43,9 +70,11 @@ Motor dan pengendaranya bermassa 150 kg melaju 12 m/s, lalu direm hingga berhent
 Jawaban: 600 N, berlawanan dengan arah gerak.
 :::
 
-:::sejarah Tiga Hukum dalam Satu Buku
-Isaac Newton menerbitkan ketiga hukum geraknya pada tahun 1687 dalam buku *Philosophiæ Naturalis Principia Mathematica*. Buku miliknya sendiri, penuh coretan perbaikan, disimpan di Universitas Cambridge dan [bisa dibuka secara daring](https://cudl.lib.cam.ac.uk/view/PR-ADV-B-00039-00001).
+:::info Catatan buku
+Halaman 131 menulis $F = m \cdot a$ dan menyebut $F$ "gaya". Yang dimaksud adalah *resultan* gaya. Kalau ada gesekan, kurangkan dulu sebelum dibagi massa.
 :::
+
+## Cek | Uji pemahamanmu
 
 :::cek
 Dua kotak di lantai licin didorong dengan gaya yang sama besar. Massa kotak P 4 kg dan massa kotak Q 12 kg. Percepatan P adalah …

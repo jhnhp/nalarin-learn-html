@@ -231,9 +231,9 @@ Keduanya dibuat sebelum gayanya diputuskan. Isi, peta soal, dan hitungannya dipa
 |---|---|---:|---|
 | 0 | Persiapan aplikasi yang tidak bergantung pada bab ([bagian 9](#9-perubahan-aplikasi-dan-skrip)) | – | – |
 | 1 | **Kelas 7** ([rencananya](kelas-7.md)), didahului memasang gaya barunya ke Learn | 13 | `SMP` |
-| 2 | Kelas 8 | 13 | `SMP` |
+| 2 | Kelas 8 ([rencananya](kelas-8.md)) | 13 | `SMP` |
 | 3 | Kelas 9 | 10 | `SMP` |
-| 4 | TKA SMP Matematika, versi ringkas | 8 | `SMP` |
+| 4 | TKA SMP Matematika, versi ringkas ([rencananya](tka-smp.md)) | 8 | `SMP` |
 | 5 | Kelas 10: Matematika, IPA | 15 | `SMA` |
 | 6 | Kelas 11: Matematika, Fisika, Kimia, Biologi | 28 | `SMA` |
 | 7 | Kelas 12: Matematika, Fisika, Kimia, Biologi | 35 | `SMA` |
@@ -350,7 +350,7 @@ Urutan mengerjakannya ada di [rencana Kelas 7](kelas-7.md).
 | ☐ | 01 Hakikat Ilmu Sains dan Metode Ilmiah | 8 | 3 | 4 | 2 | 1 | +2 |
 | ☐ | 02 Zat dan Perubahannya | 8 | 1 | 4 | 7 | 4 | – |
 | ☐ | 03 Suhu, Kalor, dan Pemuaian | 8 | 5 | 4 | 1 | 1 | +2 |
-| ☐ | 04 Gerak dan Gaya **(percontohan, tinggal disesuaikan)** | 10 | 8 | 7 | – | 1 | +2 |
+| ☐ | 04 Gerak dan Gaya **(percontohan, sudah memakai gaya baru di `SMP`)** | 10 | 8 | 7 | – | 1 | +2 |
 | ☐ | 05 Karakteristik dan Klasifikasi Makhluk Hidup | 9 | – | 6 | 8 | 1 | +2 |
 | ☐ | 06 Ekologi dan Pelestarian Lingkungan | 9 | 5 | 5 | – | 1 | +2 |
 | ☐ | 07 Bumi dan Tata Surya | 10 | 1 | 7 | 9 | 1 | +2 |

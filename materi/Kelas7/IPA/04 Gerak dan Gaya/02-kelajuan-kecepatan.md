@@ -1,11 +1,42 @@
 ---
 judul: Kelajuan dan Kecepatan
 soal: 2, 4, 7, 15
+ringkas: Rambu memakai km/jam, soal IPA memakai m/s. Putar spidometernya dan lihat berapa meter yang lewat dalam satu detik.
+pola: sains
+skrip: gerak
 ---
-Jarum speedometer motor menunjuk angka 40 km/jam. Kamu jadi tahu seberapa cepat motor itu, tetapi belum tahu ke mana perginya. Dalam IPA, dua hal ini dibedakan.
+## Masalah | Angka di spidometer belum lengkap
 
-- **Kelajuan** adalah jarak yang ditempuh setiap satuan waktu. Cukup nilai dan satuannya: 40 km/jam. Besaran seperti ini disebut *besaran skalar*.
-- **Kecepatan** adalah perpindahan setiap satuan waktu, jadi arahnya ikut disebut: 40 km/jam ke utara. Besaran yang punya nilai dan arah disebut *besaran vektor*.
+Jarum spidometer motor menunjuk 40 km/jam. Kamu jadi tahu seberapa cepat motor itu, tetapi belum tahu ke mana perginya.
+
+:::tanya
+Apa yang kurang, dan berapa meter motor itu maju setiap detik?
+:::
+
+## Tebak dulu | Mana yang lebih cepat?
+
+:::tebak satuan-laju
+Motor A melaju 9 m/s. Motor B melaju 30 km/jam. Mana yang lebih cepat?
+- Motor B, karena 30 lebih besar dari 9
+- * Motor A
+- Sama cepat
+terbukti: 9 m/s sama dengan 32,4 km/jam, sedikit lebih cepat dari 30 km/jam.
+meleset: Satuannya berbeda, jadi angkanya belum bisa dibandingkan. 9 m/s sama dengan 32,4 km/jam.
+:::
+
+## Simulasi | Satu detik di jalan
+
+:::alat spidometer Spidometer dan jarak dalam satu detik
+Batas kelajuan di jalan perkotaan 50 km/jam dan di permukiman 30 km/jam ([Permenhub 111/2015](https://indonesiabaik.id/infografis/berapa-batas-kecepatan-berkendara-di-jalan)).
+misi: kampung | Cari m/s bulat terbesar yang tidak melewati batas di permukiman
+misi: kota | Cari m/s bulat terbesar yang tidak melewati batas di perkotaan
+misi: tukar | Cari berapa m/s yang sama dengan 54 km/jam
+:::
+
+## Konsep dan contoh | Kelajuan dan kecepatan
+
+- **Kelajuan** adalah jarak yang ditempuh setiap satuan waktu, misalnya 40 km/jam. Cukup nilai dan satuannya, jadi termasuk *besaran skalar*.
+- **Kecepatan** adalah perpindahan setiap satuan waktu, misalnya 40 km/jam ke utara. Arahnya ikut disebut, jadi termasuk *besaran vektor*.
 
 :::rumus Kelajuan dan kecepatan rata-rata
 $$\text{kelajuan} = \frac{\text{jarak total}}{\text{waktu total}}$$
@@ -14,13 +45,11 @@ $$\text{kecepatan} = \frac{\text{perpindahan}}{\text{waktu total}}$$
 Dengan lambang, kelajuan ditulis $v = \dfrac{s}{t}$.
 :::
 
-## Satuan m/s dan km/jam
-
-Kelajuan 5 m/s berarti benda menempuh 5 meter setiap detik.
+### Mengubah satuan
 
 ![Lima batang: dalam satu detik orang berjalan menempuh 1,4 m, sepeda 5 m, sepeda motor 15 m, mobil di jalan tol 25 m, dan kereta cepat Whoosh 97 m](gambar/satu-detik.svg "Jarak yang ditempuh dalam satu detik."){520}
 
-Untuk mengubah km/jam menjadi m/s, ganti 1 km dengan 1.000 m dan 1 jam dengan 3.600 s:
+Ganti 1 km dengan 1.000 m dan 1 jam dengan 3.600 s:
 
 $$90 \text{ km/jam} = \frac{90 \times 1.000 \text{ m}}{3.600 \text{ s}} = 25 \text{ m/s}$$
 
@@ -50,9 +79,11 @@ Jawaban: Kelajuan rata-rata 5 m/s, kecepatan rata-rata 3 m/s ke utara.
 :::
 
 :::info Catatan buku
-- Halaman 118 menyebut kelajuan tetap sebagai "laju sesaat". Keduanya berbeda. Kelajuan sesaat adalah kelajuan pada satu saat, seperti angka di speedometer, dan nilainya bisa berubah-ubah.
+- Halaman 118 menyebut kelajuan tetap sebagai "laju sesaat". Keduanya berbeda. Kelajuan sesaat adalah kelajuan pada satu saat, seperti angka di spidometer, dan nilainya bisa berubah-ubah.
 - Halaman 120 menyebut $\Delta x$ sebagai "selisih jarak yang ditempuh". Untuk kecepatan, $\Delta x$ adalah perpindahan: posisi akhir dikurangi posisi awal.
 :::
+
+## Cek | Uji pemahamanmu
 
 :::cek
 Batas kelajuan di sebuah jalan tol 100 km/jam. Sebuah mobil melaju 30 m/s. Pernyataan yang benar adalah …

@@ -1,66 +1,100 @@
 ---
 judul: Bentuk Baku
 soal: 4, 11, 17, 18
+ringkas: Satu angka nol yang terlewat membuat hasilnya meleset 10 kali lipat. Ini cara ilmuwan menulis bilangan raksasa dan bilangan mungil.
+pola: matematika
+skrip: berpangkat
 ---
-Jarak Bumi ke Bulan sekitar 384.400.000 m. Garis tengah sel darah merah sekitar 0,000007 m. Kalau satu angka nol saja terlewat, nilainya meleset 10 kali lipat. Supaya aman, ilmuwan menulis bilangan seperti ini dalam **bentuk baku**.
+## Teka-teki | Cari nol yang hilang
+
+[Bulan](https://science.nasa.gov/moon/facts/) berjarak sekitar 384.400.000 m. Garis tengah [sel darah merah](https://openstax.org/books/anatomy-and-physiology/pages/18-3-erythrocytes) sekitar 0,000007 m.
+
+:::tanya
+Massa Bumi kira-kira 6.000.000.000.000.000.000.000 ton. Berapa banyak nolnya, dan seberapa yakin kamu tidak salah hitung?
+:::
+
+## Cari polanya | Geser komanya, catat langkahnya
+
+:::alat koma Pindahkan koma sampai pas
+Nilainya tidak berubah, karena setiap geseran diimbangi pangkat 10.
+misi: besar | Tulis jarak Bulan dengan bilangan depan di antara 1 dan 10
+misi: kecil | Lakukan hal yang sama untuk sel darah merah
+:::
+
+## Kenapa begitu | Satu geseran, satu faktor 10
 
 ![Koma pada 384.400.000 digeser 8 angka ke kiri menjadi 3,844 kali 10 pangkat 8. Koma pada 0,000007 digeser 6 angka ke kanan menjadi 7 kali 10 pangkat negatif 6](gambar/geser-koma.svg "Banyaknya angka yang dilewati koma menjadi pangkat 10."){520}
 
-Geser komanya sampai di depannya tinggal satu angka yang bukan nol. Hitung berapa angka yang dilewati. Itulah pangkat 10-nya.
+Koma yang pindah satu angka ke kiri membagi bilangan depannya dengan 10. Supaya nilainya tetap, kita kalikan lagi dengan 10. Karena itu, banyaknya geseran sama dengan pangkatnya.
+
+## Rumus dan syaratnya | Tepat satu angka di depan koma
 
 :::definisi Bentuk baku
 $$a \times 10^n, \quad 1 \le a < 10$$
 
-$n$ bilangan bulat. Untuk bilangan besar, $n$ positif. Untuk bilangan di antara 0 dan 1, $n$ negatif.
+$n$ bilangan bulat. Untuk bilangan 10 atau lebih, $n$ positif. Untuk bilangan di antara 0 dan 1, $n$ negatif.
 :::
 
 :::sim sim/skala-semesta.html 640 Dari atom sampai Tata Surya
 Geser penggarisnya dan temukan benda di setiap ukuran. Lalu ubah 0,00012 ke bentuk baku di bukumu, dan cocokkan dengan kotak di bagian bawah.
 :::
 
-## Mengalikan dan membagi
+:::info Catatan buku
+- Halaman 38 menulis massa Bumi $6 \times 10^{18}$ ton. Nolnya ada 21, jadi [seharusnya](https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html?level=1) $6 \times 10^{21}$ ton.
+- Halaman 26 menulis jarak Matahari ke Bumi $1,5 \times 10^9$ km. [Yang benar](https://science.nasa.gov/sun/facts) $1,5 \times 10^8$ km.
+- Halaman 39 menulis syarat $1 < a < 10$. Sebenarnya $a$ boleh 1, misalnya $1 \times 10^6$.
+:::
 
-Hitung bilangan depannya sendiri dan pangkat 10-nya sendiri. Setelah itu rapikan lagi menjadi bentuk baku.
+## Contoh bertahap | Kalikan dan bagi per bagian
 
-:::contoh
+:::bertahap
+### Hasil yang perlu dirapikan
 Hitung $(5 \times 10^7) \times (3 \times 10^{-3})$ dalam bentuk baku.
-
 1. Kalikan bilangan depannya: $5 \times 3 = 15$.
 2. Kalikan pangkat 10-nya: $10^7 \times 10^{-3} = 10^{7-3} = 10^4$.
 3. $15 \times 10^4$ belum baku, karena 15 lebih dari 10. Tulis $15 = 1,5 \times 10$.
 4. Gabungkan: $1,5 \times 10 \times 10^4 = 1,5 \times 10^5$.
-
-Jawaban: $1,5 \times 10^5$
-:::
-
-:::contoh Contoh: Matahari dan Bulan
+### Matahari dan Bulan
 Garis tengah Matahari sekitar $1,4 \times 10^9$ m, dan garis tengah Bulan sekitar $3,5 \times 10^6$ m. Berapa kali lebih besar garis tengah Matahari?
-
-1. Bagi bilangan depannya: $1,4 : 3,5 = 0,4$.
-2. Bagi pangkat 10-nya: $10^9 : 10^6 = 10^3$.
-3. Gabungkan: $0,4 \times 10^3 = 400$.
-
-Jawaban: sekitar 400 kali
+1. Bagi bilangan depannya: $1,4 : 3,5 =$ [[0,4]]
+2. Bagi pangkat 10-nya: 10 pangkat [[3]]
+3. Gabungkan. Garis tengah Matahari sekitar [[400]] kali garis tengah Bulan.
+### Tumpukan kertas
+Tebal selembar kertas $1 \times 10^{-4}$ m. Berapa meter tebal tumpukan berisi $5 \times 10^5$ lembar?
+jawab: 50
+satuan: m
+keliru: 5 | Periksa pangkatnya: $-4 + 5 = 1$, jadi masih ada satu faktor 10.
+keliru: 500 | Pangkat 10-nya $-4 + 5 = 1$, bukan 2.
+bahas: $(1 \times 5) \times 10^{-4+5} = 5 \times 10^1 = 50$ m.
 :::
 
 Jarak Matahari juga sekitar 400 kali jarak Bulan. Karena itu keduanya tampak hampir sama besar di langit, dan Bulan bisa menutupi Matahari saat gerhana.
 
-:::info Catatan buku
-- Halaman 38 menulis massa Bumi 6.000.000.000.000.000.000.000 ton sebagai $6 \times 10^{18}$ ton. Coba hitung nolnya: ada 21, jadi seharusnya $6 \times 10^{21}$ ton.
-- Halaman 26 menulis jarak Matahari ke Bumi $1,5 \times 10^9$ km. Yang benar $1,5 \times 10^8$ km.
-- Halaman 39 menulis syarat $1 < a < 10$. Sebenarnya $a$ boleh 1, misalnya $1 \times 10^6$.
+## Jebakan umum | Nilainya benar, tetapi belum baku
+
+:::jebakan
+### Bilangan depannya kebesaran
+salah: $83 \times 10^{-4}$ sudah baku
+benar: $8,3 \times 10^{-3}$
+Nilainya sama, tetapi 83 tidak berada di antara 1 dan 10.
+### Tanda pangkatnya terbalik
+salah: $0,0083 = 8,3 \times 10^3$
+benar: $0,0083 = 8,3 \times 10^{-3}$
+Bilangan yang kurang dari 1 selalu punya pangkat negatif.
 :::
 
+## Cek | Uji pemahamanmu
+
 :::cek
-Bentuk baku dari 0,0083 adalah …
+Bentuk baku dari 0,00291 adalah …
 
-- [ ] $83 \times 10^{-4}$
-- [ ] $0,83 \times 10^{-2}$
-- [x] $8,3 \times 10^{-3}$
-- [ ] $8,3 \times 10^3$
+- [ ] $29,1 \times 10^{-4}$
+- [ ] $0,291 \times 10^{-2}$
+- [x] $2,91 \times 10^{-3}$
+- [ ] $2,91 \times 10^3$
 
-Petunjuk: Geser koma sampai di depannya tinggal satu angka yang bukan nol. Bilangannya kurang dari 1, jadi pangkatnya positif atau negatif?
-Pembahasan: Koma pindah 3 angka ke kanan menjadi 8,3, jadi $0,0083 = 8,3 \times 10^{-3}$. Dua pilihan pertama nilainya sama, tetapi bilangan depannya tidak di antara 1 dan 10.
+Petunjuk: Geser koma sampai di depannya tinggal satu angka yang bukan nol. Pangkatnya positif atau negatif?
+Pembahasan: Koma pindah 3 angka ke kanan, jadi $0,00291 = 2,91 \times 10^{-3}$. Dua pilihan pertama nilainya sama, tetapi bilangan depannya tidak di antara 1 dan 10.
 :::
 
 :::cek
