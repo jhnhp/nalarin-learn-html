@@ -1,355 +1,2144 @@
 {
   "title": "Persamaan dan Pertidaksamaan Linear Satu Variabel",
-  "summary": "Kalimat terbuka, menyelesaikan persamaan linear satu variabel, pertidaksamaan linear dan himpunan penyelesaiannya, serta penerapannya.",
+  "summary": "Kalimat terbuka, menyelesaikan persamaan dan pertidaksamaan linear satu variabel, garis bilangan, dan soal cerita.",
   "status": "lengkap",
+  "versi": 2,
   "lessons": [
     {
       "id": "konsep-kalimat-terbuka-plsv",
-      "title": "Kalimat Pernyataan vs Kalimat Terbuka dan Bentuk Umum PLSV",
-      "kind": "artikel",
-      "duration": "3 menit",
+      "title": "Kalimat Terbuka dan Persamaan",
+      "kind": "simulasi",
+      "duration": "11 menit",
+      "ringkas": "Ada kalimat yang belum bisa disebut benar atau salah. Isi dulu hurufnya, lalu lihat apa yang terjadi.",
+      "pola": "matematika",
+      "sampul": "gambar/buka-kalimat.webp",
+      "skrip": "persamaan",
+      "soal": [
+        [
+          1
+        ]
+      ],
       "blocks": [
         {
-          "type": "text",
-          "html": "<p><b>Kalimat Pernyataan vs Kalimat Terbuka dan Bentuk Umum PLSV</b>: Nilai kebenaran kalimat, variabel sebagai pengganti nilai, bentuk umum ax + b = c dengan a ≠ 0.</p>"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Satu balok masih rahasia"
+        },
+        {
+          "type": "image",
+          "src": "gambar/buka-kalimat.webp",
+          "alt": "Lima balok kayu berjajar: tanda tanya, tambah, 4, sama dengan, dan 9",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
         },
         {
           "type": "text",
-          "html": "<p>Di kebun apel Batu, Malang, sebuah keranjang berisi beberapa apel. Jika ditambah 12 apel, isinya menjadi 40 apel. Berapa apel mula-mula? Jika banyak apel mula-mula dimisalkan x, kalimat itu dapat ditulis \\(x + 12 = 40\\).</p>"
+          "html": "<p>Balok jingga menyembunyikan sebuah bilangan.</p>"
+        },
+        {
+          "type": "tebak",
+          "id": "nilai",
+          "question": "<p>Apakah kalimat di balok itu benar?</p>",
+          "options": [
+            "Benar",
+            "Salah",
+            "Belum bisa dipastikan"
+          ],
+          "benar": 2,
+          "terbukti": "Kalau isinya 5, kalimatnya benar. Kalau isinya bilangan lain, kalimatnya salah.",
+          "meleset": "Coba isi tanda tanyanya dengan 1, lalu dengan 5. Nilainya berubah, jadi sekarang belum bisa dipastikan."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Benar, salah, atau tergantung?"
+        },
+        {
+          "type": "alat",
+          "nama": "pilah",
+          "title": "Enam kalimat",
+          "caption": "<p>Tentukan nilai setiap kalimat. Kalau nilainya tergantung, ganti hurufnya dengan bilangan.</p>",
+          "misi": [
+            {
+              "k": "isi",
+              "t": "Buat kalimat kedua menjadi benar"
+            },
+            {
+              "k": "semua",
+              "t": "Tentukan nilai keenam kalimat"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Isinya yang menentukan"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 190\" role=\"img\" aria-label=\"Kalimat x + 4 = 9 diisi tiga bilangan. Diisi 3 salah, diisi 5 benar, diisi 8 salah\"><text x=\"44\" y=\"24\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"var(--muted)\">isi x</text><text x=\"170\" y=\"24\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"var(--muted)\">kalimatnya menjadi</text><text x=\"312\" y=\"24\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"var(--muted)\">nilainya</text><rect x=\"20\" y=\"40\" width=\"48\" height=\"38\" rx=\"8\" fill=\"var(--w-j)\" fill-opacity=\"0.16\" stroke=\"var(--w-j)\" stroke-width=\"2\"/><text x=\"44\" y=\"66\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"800\" fill=\"var(--ink)\">3</text><line x1=\"76.0\" y1=\"59.0\" x2=\"97.0\" y2=\"59.0\" stroke=\"var(--line-2)\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><polygon points=\"104.0,59.0 94.0,64.0 94.0,54.0\" fill=\"var(--line-2)\"/><text x=\"186\" y=\"66\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"800\" fill=\"var(--ink)\">3 + 4 = 9</text><path d=\"M268 53l12 12M280 53l-12 12\" fill=\"none\" stroke=\"var(--bad)\" stroke-width=\"3.4\" stroke-linecap=\"round\"/><text x=\"294\" y=\"65\" text-anchor=\"start\" font-size=\"16\" font-weight=\"800\" fill=\"var(--bad)\">salah</text><rect x=\"20\" y=\"88\" width=\"48\" height=\"38\" rx=\"8\" fill=\"var(--w-j)\" fill-opacity=\"0.16\" stroke=\"var(--w-j)\" stroke-width=\"2\"/><text x=\"44\" y=\"114\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"800\" fill=\"var(--ink)\">5</text><line x1=\"76.0\" y1=\"107.0\" x2=\"97.0\" y2=\"107.0\" stroke=\"var(--line-2)\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><polygon points=\"104.0,107.0 94.0,112.0 94.0,102.0\" fill=\"var(--line-2)\"/><text x=\"186\" y=\"114\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"800\" fill=\"var(--ink)\">5 + 4 = 9</text><path d=\"M266 107l6 7 11 -14\" fill=\"none\" stroke=\"var(--w-s)\" stroke-width=\"3.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"294\" y=\"113\" text-anchor=\"start\" font-size=\"16\" font-weight=\"800\" fill=\"var(--w-s)\">benar</text><rect x=\"20\" y=\"136\" width=\"48\" height=\"38\" rx=\"8\" fill=\"var(--w-j)\" fill-opacity=\"0.16\" stroke=\"var(--w-j)\" stroke-width=\"2\"/><text x=\"44\" y=\"162\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"800\" fill=\"var(--ink)\">8</text><line x1=\"76.0\" y1=\"155.0\" x2=\"97.0\" y2=\"155.0\" stroke=\"var(--line-2)\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><polygon points=\"104.0,155.0 94.0,160.0 94.0,150.0\" fill=\"var(--line-2)\"/><text x=\"186\" y=\"162\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"800\" fill=\"var(--ink)\">8 + 4 = 9</text><path d=\"M268 149l12 12M280 149l-12 12\" fill=\"none\" stroke=\"var(--bad)\" stroke-width=\"3.4\" stroke-linecap=\"round\"/><text x=\"294\" y=\"161\" text-anchor=\"start\" font-size=\"16\" font-weight=\"800\" fill=\"var(--bad)\">salah</text></svg>",
+          "caption": "Kalimatnya sama, isi \\(x\\)-nya berbeda."
+        },
+        {
+          "type": "text",
+          "html": "<p>Bilangan yang membuat kalimatnya benar disebut <b>penyelesaian</b> atau solusi. Penyelesaian \\(x + 4 = 9\\) adalah \\(x = 5\\).</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Kenali bentuknya"
+        },
+        {
+          "type": "callout",
+          "variant": "definisi",
+          "title": "Kalimat terbuka dan tertutup",
+          "html": "<ul><li><b>Kalimat tertutup</b> sudah pasti benar atau pasti salah.</li><li><b>Kalimat terbuka</b> memuat variabel, jadi nilainya belum pasti.</li><li><b>Persamaan</b> adalah kalimat terbuka yang memakai tanda sama dengan.</li></ul>"
+        },
+        {
+          "type": "callout",
+          "variant": "rumus",
+          "title": "Persamaan linear satu variabel (PLSV)",
+          "html": "\\[ax + b = 0, \\quad a \\neq 0\\]\n<ul><li>hanya ada satu macam variabel</li><li>pangkat variabelnya 1</li><li>ada tanda sama dengan</li></ul>"
+        },
+        {
+          "type": "text",
+          "html": "<table><thead><tr><th>Bentuk</th><th>PLSV?</th><th>Alasannya</th></tr></thead><tbody><tr><td>\\(7 - 2y = 3y\\)</td><td>ya</td><td>satu variabel, berpangkat 1</td></tr><tr><td>\\(a + b = 10\\)</td><td>bukan</td><td>dua variabel</td></tr><tr><td>\\(n^2 = 25\\)</td><td>bukan</td><td>variabelnya berpangkat 2</td></tr><tr><td>\\(4x - 1\\)</td><td>bukan</td><td>tidak ada tanda sama dengan</td></tr></tbody></table>"
         },
         {
           "type": "callout",
           "variant": "info",
-          "title": "Istilah penting",
-          "html": "<ul><li><b>Pernyataan</b>: kalimat yang benar saja atau salah saja. \"5 + 3 = 8\" benar.</li><li><b>Kalimat terbuka</b>: kalimat yang memuat variabel sehingga belum bisa ditentukan benar atau salah, misalnya \\(x + 12 = 40\\).</li><li><b>Persamaan linear satu variabel</b> (PLSV): kalimat terbuka dengan tanda \"=\" dan satu variabel berpangkat satu, misalnya \\(2x + 4 = 8\\).</li><li><b>Penyelesaian</b>: nilai variabel yang membuat kalimat terbuka menjadi benar. Untuk \\(x + 12 = 40\\), penyelesaiannya x = 28.</li></ul>"
+          "title": "Catatan buku",
+          "html": "<p>Tabel di halaman 107 menandai \"\\(y\\) bilangan prima yang lebih dari empat\" sebagai kalimat tertutup. Nilai \\(y\\) belum diketahui, jadi kalimat itu terbuka.</p>"
         },
         {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Nilai ulangan Rina 78, 85, dan 80. Agar rata-rata empat ulangan paling sedikit 82, berapa nilai minimal ulangan keempat?</p>",
-          "steps": [
-            "Misalkan nilai keempat n: \\(\\dfrac{78 + 85 + 80 + n}{4} \\geq 82\\).",
-            "\\(243 + n \\geq 328\\), sehingga \\(n \\geq 85\\).",
-            "Nilai minimal 85."
-          ],
-          "answer": "85"
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Dari melihat sampai bisa sendiri",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Memeriksa penyelesaian",
+              "question": "<p>Apakah \\(x = 6\\) penyelesaian \\(4x - 1 = 23\\)?</p>",
+              "steps": [
+                "<p>Ganti \\(x\\) dengan 6: \\(4 \\times 6 - 1\\)</p>",
+                "<p>\\(24 - 1 = 23\\)</p>",
+                "<p>Ruas kiri sama dengan ruas kanan. Jadi ya, \\(x = 6\\) penyelesaiannya.</p>"
+              ]
+            },
+            {
+              "judul": "Dari kalimat ke persamaan",
+              "question": "<p>Dua kali sebuah bilangan ditambah tujuh sama dengan lima belas. Benarkah bilangannya 4?</p>",
+              "steps": [
+                "<p>Sebut bilangannya \\(x\\). Dua kalinya berarti [[2]] \\(\\times\\ x\\).</p>",
+                "<p>Persamaannya \\(2x + 7 =\\) [[15]]</p>",
+                "<p>Kalau \\(x = 4\\), ruas kirinya \\(2 \\times 4 + 7 =\\) [[15]]. Jadi benar.</p>"
+              ]
+            },
+            {
+              "judul": "Giliranmu",
+              "question": "<p>Persamaan \\(5n - 8 = 12\\) hanya benar untuk satu bilangan. Berapa \\(n\\)?</p>",
+              "jawab": "4",
+              "keliru": [
+                {
+                  "jawab": "20",
+                  "html": "Itu nilai \\(5n\\). Bilangan apa yang dikali 5 hasilnya 20?"
+                },
+                {
+                  "jawab": "0,8",
+                  "html": "Periksa dengan memasukkannya ke ruas kiri. Hasilnya \\(-4\\), bukan 12."
+                }
+              ],
+              "bahas": "\\(5 \\times 4 - 8 = 20 - 8 = 12\\). Kamu bisa mencoba bilangan satu per satu. Cara yang lebih cepat ada di pelajaran 3."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Bedakan istilahnya"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Kalimat salah dikira terbuka",
+              "salah": "\"Seminggu ada 9 hari\" kalimat terbuka karena tidak benar",
+              "benar": "\"Seminggu ada 9 hari\" kalimat tertutup yang bernilai salah",
+              "html": "<p>Terbuka berarti nilainya belum bisa ditentukan.</p>"
+            },
+            {
+              "judul": "Huruf yang muncul dua kali",
+              "salah": "\\(3x + 1 = x + 9\\) punya dua variabel",
+              "benar": "\\(3x + 1 = x + 9\\) punya satu variabel, yaitu \\(x\\)",
+              "html": "<p>Yang dihitung macam hurufnya, bukan berapa kali huruf itu muncul.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Ongkos taksi daring Rp8.000,00 ditambah Rp4.500,00 per km. Budi hanya punya Rp80.000,00. Jarak terjauh yang bisa ditempuh Budi adalah ....",
+          "question": "<p>Manakah kalimat terbuka?</p>",
           "options": {
-            "A": "14 km",
-            "B": "16 km",
-            "C": "17 km",
-            "D": "18 km"
+            "A": "Kubus punya 12 rusuk",
+            "B": "\\(9 \\times 7 = 63\\)",
+            "C": "\\(p\\) adalah bilangan genap",
+            "D": "Semua persegi adalah segitiga"
           },
-          "answer": "B",
-          "hint": "Tulis \\(8.000 + 4.500x \\leq 80.000\\).",
-          "explanation": "\\(4.500x \\leq 72.000\\), sehingga \\(x \\leq 16\\). Jarak terjauh 16 km."
+          "answer": "C",
+          "hint": "Cari kalimat yang nilainya belum bisa dipastikan.",
+          "explanation": "Nilai \\(p\\) belum diketahui. Diisi 4 menjadi benar, diisi 7 menjadi salah."
+        },
+        {
+          "type": "check",
+          "question": "<p>Penyelesaian persamaan \\(6 + 2k = 20\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(k = 7\\)",
+            "B": "\\(k = 10\\)",
+            "C": "\\(k = 13\\)",
+            "D": "\\(k = 14\\)"
+          },
+          "answer": "A",
+          "hint": "Masukkan setiap pilihan ke ruas kiri.",
+          "explanation": "\\(6 + 2 \\times 7 = 20\\), jadi \\(k = 7\\) membuat kalimatnya benar."
+        },
+        {
+          "type": "check",
+          "question": "<p>Bentuk mana yang termasuk persamaan, tetapi <b>bukan</b> persamaan linear?</p>",
+          "options": {
+            "A": "\\(4m - 1 = 11\\)",
+            "B": "\\(6t = 2t + 8\\)",
+            "C": "\\(7y - 3\\)",
+            "D": "\\(a^2 + 1 = 10\\)"
+          },
+          "answer": "D",
+          "hint": "Cari yang punya tanda sama dengan, lalu lihat pangkat variabelnya.",
+          "explanation": "\\(a^2 + 1 = 10\\) memakai tanda sama dengan, tetapi variabelnya berpangkat 2. Bentuk \\(7y - 3\\) malah bukan persamaan."
         }
       ]
     },
     {
       "id": "konsep-kesetaraan-persamaan",
-      "title": "Prinsip Kesetaraan Persamaan (Model Neraca Seimbang)",
+      "title": "Persamaan Bekerja seperti Timbangan",
       "kind": "simulasi",
-      "duration": "4 menit",
+      "duration": "12 menit",
+      "ringkas": "Ambil hal yang sama dari kedua piring, dan timbangannya tetap seimbang. Persamaan mengikuti aturan yang sama.",
+      "pola": "matematika",
+      "sampul": "gambar/buka-timbangan.webp",
+      "skrip": "persamaan",
+      "soal": [
+        [
+          2
+        ]
+      ],
       "blocks": [
         {
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Berapa berat satu kantong?"
+        },
+        {
+          "type": "image",
+          "src": "gambar/buka-timbangan.webp",
+          "alt": "Timbangan seimbang. Piring kiri berisi dua kantong biru dan tiga bola, piring kanan berisi sebelas bola",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
           "type": "text",
-          "html": "<p>Persamaan seperti timbangan yang seimbang: ruas kiri sama berat dengan ruas kanan. Timbangan tetap seimbang jika kita melakukan hal yang <b>sama pada kedua sisi</b>.</p>"
+          "html": "<p>Kedua kantong sama berat, dan semua bola sama berat.</p>"
         },
         {
-          "type": "sim",
-          "src": "sim/timbangan.html",
-          "title": "Timbangan persamaan",
-          "height": 470,
-          "caption": "Pilih persamaan, lalu pakai tombol operasi sampai di satu sisi hanya tersisa satu kotak x. Lakukan setiap langkah pada <b>kedua sisi</b> agar timbangan tetap seimbang."
-        },
-        {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Selesaikan \\(5x - 7 = 2x + 8\\).</p>",
-          "steps": [
-            "Kurangi 2x pada kedua ruas: \\(3x - 7 = 8\\).",
-            "Tambah 7 pada kedua ruas: \\(3x = 15\\).",
-            "Bagi kedua ruas dengan 3: \\(x = 5\\).",
-            "Periksa: 5(5) − 7 = 18 dan 2(5) + 8 = 18. Sama."
+          "type": "tebak",
+          "id": "ambil",
+          "question": "<p>Tiga bola di piring kiri diambil. Apa yang harus dilakukan supaya timbangannya tetap seimbang?</p>",
+          "options": [
+            "Tidak perlu apa-apa",
+            "Ambil tiga bola dari piring kanan",
+            "Tambah tiga bola di piring kanan"
           ],
-          "answer": "x = 5"
+          "benar": 1,
+          "terbukti": "Kedua piring berkurang sama berat. Sekarang dua kantong seimbang dengan delapan bola.",
+          "meleset": "Kalau begitu, piring kanan lebih berat lalu turun. Kedua piring harus berkurang sama berat."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Sisakan satu kantong"
+        },
+        {
+          "type": "alat",
+          "nama": "neraca",
+          "title": "Kantong dan bola",
+          "caption": "<p>Cari berat satu kantong. Isi kedua piring ditulis dengan huruf \\(x\\) di bawah gambar.</p>",
+          "misi": [
+            {
+              "k": "imbang",
+              "t": "Buat timbangannya miring, lalu seimbangkan lagi"
+            },
+            {
+              "k": "satu",
+              "t": "Sisakan satu kantong saja di salah satu piring"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Sama panjang, dipotong sama banyak"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 212\" role=\"img\" aria-label=\"Batang x + 3 sama panjang dengan batang 8. Setelah kedua batang dipotong 3, x sama panjang dengan 5\"><text x=\"52\" y=\"20\" text-anchor=\"start\" font-size=\"16\" font-weight=\"800\" fill=\"var(--ink)\">x + 3 = 8</text><rect x=\"44\" y=\"30\" width=\"170\" height=\"30\" rx=\"8\" fill=\"var(--w-d)\" fill-opacity=\"0.14\" stroke=\"var(--w-d)\" stroke-width=\"2\"/><text x=\"129.0\" y=\"51\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"var(--w-d)\">x</text><rect x=\"214\" y=\"30\" width=\"102\" height=\"30\" rx=\"8\" fill=\"var(--w-j)\" fill-opacity=\"0.14\" stroke=\"var(--w-j)\" stroke-width=\"2\"/><text x=\"265.0\" y=\"51\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"var(--w-j)\">3</text><rect x=\"44\" y=\"66\" width=\"272\" height=\"30\" rx=\"8\" fill=\"var(--w-s)\" fill-opacity=\"0.14\" stroke=\"var(--w-s)\" stroke-width=\"2\"/><text x=\"180\" y=\"87\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"var(--w-s)\">8</text><text x=\"52\" y=\"124\" text-anchor=\"start\" font-size=\"16\" font-weight=\"800\" fill=\"var(--ink)\">x = 5</text><rect x=\"44\" y=\"134\" width=\"170\" height=\"30\" rx=\"8\" fill=\"var(--w-d)\" fill-opacity=\"0.14\" stroke=\"var(--w-d)\" stroke-width=\"2\"/><text x=\"129.0\" y=\"155\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"var(--w-d)\">x</text><rect x=\"214\" y=\"134\" width=\"102\" height=\"66\" rx=\"8\" fill=\"none\" stroke=\"var(--line-2)\" stroke-width=\"2\" stroke-dasharray=\"5 6\"/><text x=\"265.0\" y=\"172\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"var(--muted)\">diambil 3</text><rect x=\"44\" y=\"170\" width=\"170\" height=\"30\" rx=\"8\" fill=\"var(--w-s)\" fill-opacity=\"0.14\" stroke=\"var(--w-s)\" stroke-width=\"2\"/><text x=\"129.0\" y=\"191\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"var(--w-s)\">5</text></svg>",
+          "caption": "Kedua batang dipotong 3, jadi sisanya tetap sama panjang."
+        },
+        {
+          "type": "text",
+          "html": "<p>Tanda sama dengan berarti kedua ruas bernilai sama. Perlakuan yang sama pada kedua ruas tidak mengubah kesamaan itu.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Empat perlakuan"
+        },
+        {
+          "type": "callout",
+          "variant": "definisi",
+          "title": "Sifat kesetaraan",
+          "html": "<p>Kalau \\(a = b\\), maka:</p>\n<ul><li>\\(a + c = b + c\\)</li><li>\\(a - c = b - c\\)</li><li>\\(a \\times c = b \\times c\\)</li><li>\\(a : c = b : c\\), dengan \\(c \\neq 0\\)</li></ul>"
+        },
+        {
+          "type": "text",
+          "html": "<p>Persamaan yang penyelesaiannya sama disebut <b>ekuivalen</b> atau setara. Contohnya \\(2x + 3 = 11\\), \\(2x = 8\\), dan \\(x = 4\\).</p>"
+        },
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "Catatan buku",
+          "html": "<p>Halaman 113 menyebut \\(2x - 1 = 3\\), \\(x + 2 = 8\\), dan \\(2x - 2 = 10\\) ekuivalen. Penyelesaian yang pertama 2, sedangkan dua lainnya 6. Jadi yang ekuivalen hanya dua persamaan terakhir.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Dari melihat sampai bisa sendiri",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Mengurangi kedua ruas",
+              "question": "<p>Selesaikan \\(x + 7 = 19\\).</p>",
+              "steps": [
+                "<p>Kurangi kedua ruas dengan 7 supaya \\(x\\) sendirian.</p>",
+                "<p>\\(x + 7 - 7 = 19 - 7\\)</p>",
+                "<p>\\(x = 12\\). Periksa: \\(12 + 7 = 19\\).</p>"
+              ]
+            },
+            {
+              "judul": "Menambah kedua ruas",
+              "question": "<p>Selesaikan \\(x - 8 = 15\\).</p>",
+              "steps": [
+                "<p>Supaya \\(-8\\) hilang, tambah kedua ruas dengan [[8]]</p>",
+                "<p>\\(x - 8 + 8 = 15 + 8\\), jadi \\(x =\\) [[23]]</p>",
+                "<p>Periksa: \\(23 - 8 =\\) [[15]]</p>"
+              ]
+            },
+            {
+              "judul": "Giliranmu",
+              "question": "<p>Satu kantong dan 9 bola seimbang dengan 26 bola. Berat satu kantong sama dengan berapa bola?</p>",
+              "jawab": "17",
+              "satuan": "bola",
+              "keliru": [
+                {
+                  "jawab": "35",
+                  "html": "Kamu menambahkan 9. Ambil 9 bola dari kedua piring."
+                },
+                {
+                  "jawab": "26",
+                  "html": "Sembilan bola di samping kantong belum diambil."
+                }
+              ],
+              "bahas": "\\(x + 9 = 26\\). Kedua ruas dikurangi 9, jadi \\(x = 17\\)."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Kedua ruas, bukan satu"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Hanya satu ruas yang diubah",
+              "salah": "\\(x + 6 = 10\\) menjadi \\(x = 10\\)",
+              "benar": "\\(x + 6 = 10\\) menjadi \\(x = 4\\)",
+              "html": "<p>Angka 6 dikurangkan dari kedua ruas, bukan hanya dihapus di kiri.</p>"
+            },
+            {
+              "judul": "Hitungan disambung dengan tanda sama dengan",
+              "salah": "\\(5 + 3 = 8 + 2\\), hasilnya 10",
+              "benar": "\\(5 + 3 + 2 = 10\\)",
+              "html": "<p>Nilai \\(5 + 3\\) adalah 8, sedangkan \\(8 + 2\\) nilainya 10. Kedua ruas harus bernilai sama.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Pada \\(n + 14 = 31\\), apa yang dilakukan supaya \\(n\\) sendirian?</p>",
+          "options": {
+            "A": "Kurangi ruas kanan saja dengan 14",
+            "B": "Kurangi kedua ruas dengan 14",
+            "C": "Tambah kedua ruas dengan 14",
+            "D": "Bagi kedua ruas dengan 14"
+          },
+          "answer": "B",
+          "hint": "Apa lawan dari ditambah 14?",
+          "explanation": "Kedua ruas dikurangi 14, jadi \\(n = 17\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Persamaan mana yang ekuivalen dengan \\(3y = 18\\)?</p>",
+          "options": {
+            "A": "\\(y + 3 = 18\\)",
+            "B": "\\(3y + 1 = 18\\)",
+            "C": "\\(y = 15\\)",
+            "D": "\\(y - 2 = 4\\)"
+          },
+          "answer": "D",
+          "hint": "Cari dulu penyelesaian \\(3y = 18\\).",
+          "explanation": "Penyelesaian \\(3y = 18\\) adalah \\(y = 6\\). Persamaan \\(y - 2 = 4\\) juga menghasilkan \\(y = 6\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Dua kantong yang sama berat dan 4 bola seimbang dengan 10 bola. Berat satu kantong sama dengan&nbsp;…</p>",
+          "options": {
+            "A": "3 bola",
+            "B": "5 bola",
+            "C": "6 bola",
+            "D": "7 bola"
+          },
+          "answer": "A",
+          "hint": "Ambil dulu bola di samping kantongnya, dari kedua piring.",
+          "explanation": "Setelah 4 bola diambil dari kedua piring, dua kantong seimbang dengan 6 bola. Satu kantong sama dengan 3 bola."
         }
       ]
     },
     {
       "id": "menyelesaikan-plsv-bertahap",
-      "title": "Menyelesaikan PLSV: Satu Langkah, Dua Langkah, dan Variabel Kedua Ruas",
-      "kind": "artikel",
-      "duration": "2 menit",
+      "title": "Menyelesaikan Persamaan Linear",
+      "kind": "simulasi",
+      "duration": "11 menit",
+      "ringkas": "Persamaan seperti kado berlapis. Buka dari lapisan terluar, selalu di kedua ruas.",
+      "pola": "matematika",
+      "sampul": "gambar/buka-kado.webp",
+      "skrip": "persamaan",
+      "soal": [
+        [
+          3
+        ]
+      ],
       "blocks": [
         {
-          "type": "h",
-          "text": "Coba sendiri"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Kado di dalam kado"
+        },
+        {
+          "type": "image",
+          "src": "gambar/buka-kado.webp",
+          "alt": "Kotak biru besar dan kotak hijau sedang yang sudah terbuka, di samping kado jingga kecil yang masih terbungkus",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
         },
         {
           "type": "text",
-          "html": "<p>\\(x^2 + 1 = 5\\) bukan persamaan linear karena variabelnya berpangkat dua, dan \\(x + y = 7\\) bukan persamaan linear <i>satu</i> variabel karena memuat dua variabel.</p>"
+          "html": "<p>Kado jingga tadinya ada di dalam kotak hijau, dan kotak hijau ada di dalam kotak biru.</p>"
+        },
+        {
+          "type": "tebak",
+          "id": "urutan",
+          "question": "<p>Kotak mana yang dibuka paling dulu?</p>",
+          "options": [
+            "Kotak hijau",
+            "Kotak biru",
+            "Yang mana saja boleh"
+          ],
+          "benar": 1,
+          "terbukti": "Yang dibungkus terakhir dibuka pertama. Persamaan dibuka dengan urutan yang sama.",
+          "meleset": "Kotak lain masih ada di dalam kotak biru. Yang dibungkus terakhir dibuka pertama."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Buka bungkusnya"
+        },
+        {
+          "type": "alat",
+          "nama": "bungkus",
+          "title": "Tiga persamaan berlapis",
+          "caption": "<p>Bilangan \\(x\\) dibungkus dua kali. Pilih hitungan yang membuka kotak terluar.</p>",
+          "misi": [
+            {
+              "k": "satu",
+              "t": "Buka satu persamaan sampai tersisa \\(x\\)"
+            },
+            {
+              "k": "semua",
+              "t": "Buka ketiga persamaan"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Urutannya dibalik"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 192\" role=\"img\" aria-label=\"Dari x dikali 3 menjadi 3x, lalu ditambah 4 menjadi 3x + 4. Dibuka dari belakang: 19 dikurangi 4 menjadi 15, lalu dibagi 3 menjadi 5\"><text x=\"16\" y=\"24\" text-anchor=\"start\" font-size=\"15\" font-weight=\"800\" fill=\"var(--w-d)\">Dibungkus</text><text x=\"16\" y=\"128\" text-anchor=\"start\" font-size=\"15\" font-weight=\"800\" fill=\"var(--w-j)\">Dibuka</text><rect x=\"16\" y=\"36\" width=\"88\" height=\"40\" rx=\"8\" fill=\"var(--w-d)\" fill-opacity=\"0.14\" stroke=\"var(--w-d)\" stroke-width=\"2\"/><text x=\"60\" y=\"63\" text-anchor=\"middle\" font-size=\"19\" font-weight=\"800\" fill=\"var(--ink)\">x</text><rect x=\"136\" y=\"36\" width=\"88\" height=\"40\" rx=\"8\" fill=\"var(--w-d)\" fill-opacity=\"0.14\" stroke=\"var(--w-d)\" stroke-width=\"2\"/><text x=\"180\" y=\"63\" text-anchor=\"middle\" font-size=\"19\" font-weight=\"800\" fill=\"var(--ink)\">3x</text><rect x=\"256\" y=\"36\" width=\"88\" height=\"40\" rx=\"8\" fill=\"var(--w-d)\" fill-opacity=\"0.14\" stroke=\"var(--w-d)\" stroke-width=\"2\"/><text x=\"300\" y=\"63\" text-anchor=\"middle\" font-size=\"19\" font-weight=\"800\" fill=\"var(--ink)\">3x + 4</text><line x1=\"107.0\" y1=\"56.0\" x2=\"126.0\" y2=\"56.0\" stroke=\"var(--w-d)\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><polygon points=\"133.0,56.0 123.0,61.0 123.0,51.0\" fill=\"var(--w-d)\"/><text x=\"120.0\" y=\"44\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"var(--w-d)\">× 3</text><line x1=\"227.0\" y1=\"56.0\" x2=\"246.0\" y2=\"56.0\" stroke=\"var(--w-d)\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><polygon points=\"253.0,56.0 243.0,61.0 243.0,51.0\" fill=\"var(--w-d)\"/><text x=\"240.0\" y=\"44\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"var(--w-d)\">+ 4</text><rect x=\"16\" y=\"140\" width=\"88\" height=\"40\" rx=\"8\" fill=\"var(--w-j)\" fill-opacity=\"0.14\" stroke=\"var(--w-j)\" stroke-width=\"2\"/><text x=\"60\" y=\"167\" text-anchor=\"middle\" font-size=\"19\" font-weight=\"800\" fill=\"var(--ink)\">5</text><rect x=\"136\" y=\"140\" width=\"88\" height=\"40\" rx=\"8\" fill=\"var(--w-j)\" fill-opacity=\"0.14\" stroke=\"var(--w-j)\" stroke-width=\"2\"/><text x=\"180\" y=\"167\" text-anchor=\"middle\" font-size=\"19\" font-weight=\"800\" fill=\"var(--ink)\">15</text><rect x=\"256\" y=\"140\" width=\"88\" height=\"40\" rx=\"8\" fill=\"var(--w-j)\" fill-opacity=\"0.14\" stroke=\"var(--w-j)\" stroke-width=\"2\"/><text x=\"300\" y=\"167\" text-anchor=\"middle\" font-size=\"19\" font-weight=\"800\" fill=\"var(--ink)\">19</text><line x1=\"133.0\" y1=\"160.0\" x2=\"114.0\" y2=\"160.0\" stroke=\"var(--w-j)\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><polygon points=\"107.0,160.0 117.0,155.0 117.0,165.0\" fill=\"var(--w-j)\"/><text x=\"120.0\" y=\"148\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"var(--w-j)\">: 3</text><line x1=\"253.0\" y1=\"160.0\" x2=\"234.0\" y2=\"160.0\" stroke=\"var(--w-j)\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><polygon points=\"227.0,160.0 237.0,155.0 237.0,165.0\" fill=\"var(--w-j)\"/><text x=\"240.0\" y=\"148\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"var(--w-j)\">− 4</text><line x1=\"90.0\" y1=\"80.0\" x2=\"90.0\" y2=\"136.0\" stroke=\"var(--line-2)\" stroke-width=\"1.8\" stroke-dasharray=\"3 5\" stroke-linecap=\"round\"/><line x1=\"210.0\" y1=\"80.0\" x2=\"210.0\" y2=\"136.0\" stroke=\"var(--line-2)\" stroke-width=\"1.8\" stroke-dasharray=\"3 5\" stroke-linecap=\"round\"/><line x1=\"330.0\" y1=\"80.0\" x2=\"330.0\" y2=\"136.0\" stroke=\"var(--line-2)\" stroke-width=\"1.8\" stroke-dasharray=\"3 5\" stroke-linecap=\"round\"/></svg>",
+          "caption": "Dibungkus dari kiri ke kanan, dibuka dari kanan ke kiri."
+        },
+        {
+          "type": "text",
+          "html": "<p>Setiap hitungan punya lawan. Tambah lawannya kurang, kali lawannya bagi. Lawan hitungan menghapus satu lapisan tanpa mengubah penyelesaiannya.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Tiga langkah"
+        },
+        {
+          "type": "callout",
+          "variant": "rumus",
+          "title": "Menyelesaikan persamaan linear",
+          "html": "<ol><li><b>Kumpulkan</b> suku bervariabel di satu ruas dan bilangan di ruas lain, dengan menambah atau mengurangi kedua ruas.</li><li><b>Bagi</b> kedua ruas dengan bilangan di depan variabelnya.</li><li><b>Periksa</b> dengan memasukkan hasilnya ke persamaan awal.</li></ol>"
+        },
+        {
+          "type": "text",
+          "html": "<p>Langkah pertama sering disingkat \"pindah ruas, ganti tanda\". Tandanya berganti karena kedua ruas dikurangi atau ditambah suku yang sama.</p>"
         },
         {
           "type": "callout",
           "variant": "info",
-          "title": "Konsep Esensial",
-          "html": "<p>Memindahkan konstanta ke satu ruas dan variabel ke ruas lain, mengisolasi variabel x.</p>"
+          "title": "Catatan buku",
+          "html": "<p>Halaman 117 menulis \"dibagi 3\" padahal kedua ruas dibagi 4, dan \"dikurangi 3\" padahal dikurangi 13. Pemeriksaan \\(4x + 9 = 29\\) di sana juga tertulis \\(+7\\), seharusnya \\(+9\\).</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Dari melihat sampai bisa sendiri",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Dua langkah",
+              "question": "<p>Selesaikan \\(4x - 9 = 23\\).</p>",
+              "steps": [
+                "<p>Tambah kedua ruas dengan 9: \\(4x = 32\\)</p>",
+                "<p>Bagi kedua ruas dengan 4: \\(x = 8\\)</p>",
+                "<p>Periksa: \\(4 \\times 8 - 9 = 32 - 9 = 23\\).</p>"
+              ]
+            },
+            {
+              "judul": "Variabel di kedua ruas",
+              "question": "<p>Selesaikan \\(7x + 2 = 4x + 17\\).</p>",
+              "steps": [
+                "<p>Kurangi kedua ruas dengan \\(4x\\), sehingga \\(3x + 2 =\\) [[17]]</p>",
+                "<p>Kurangi kedua ruas dengan 2: \\(3x =\\) [[15]]</p>",
+                "<p>Bagi kedua ruas dengan 3: \\(x =\\) [[5]]</p>",
+                "<p>Periksa: \\(7 \\times 5 + 2 = 37\\) dan \\(4 \\times 5 + 17 =\\) [[37]]</p>"
+              ]
+            },
+            {
+              "judul": "Giliranmu",
+              "question": "<p>Selesaikan \\(50 - 6x = 8\\). Berapa \\(x\\)?</p>",
+              "jawab": "7",
+              "keliru": [
+                {
+                  "jawab": "-7",
+                  "html": "\\(-42\\) dibagi \\(-6\\) hasilnya positif."
+                },
+                {
+                  "jawab": "42",
+                  "html": "Itu nilai \\(6x\\). Bagi 6 lagi."
+                },
+                {
+                  "jawab": "9,67",
+                  "html": "Kamu menjumlahkan 50 dan 8. Kurangi kedua ruas dengan 50."
+                }
+              ],
+              "bahas": "\\(-6x = 8 - 50 = -42\\), jadi \\(x = 7\\). Periksa: \\(50 - 6 \\times 7 = 8\\)."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Pakai lawan yang tepat"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Lawan hitungannya tertukar",
+              "salah": "\\(5x - 3 = 12\\) menjadi \\(5x = 9\\)",
+              "benar": "\\(5x - 3 = 12\\) menjadi \\(5x = 15\\)",
+              "html": "<p>Lawan dari dikurangi 3 adalah ditambah 3.</p>"
+            },
+            {
+              "judul": "Angka di depan variabel dikurangkan",
+              "salah": "\\(4x = 20\\) menjadi \\(x = 16\\)",
+              "benar": "\\(4x = 20\\) menjadi \\(x = 5\\)",
+              "html": "<p>\\(4x\\) berarti 4 dikali \\(x\\), jadi lawannya dibagi 4.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Penyelesaian \\(6a + 11 = 35\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(a = 24\\)",
+            "B": "\\(a = 18\\)",
+            "C": "\\(a = 4\\)",
+            "D": "\\(a = 3\\)"
+          },
+          "answer": "C",
+          "hint": "Lapisan terluarnya \\(+ 11\\).",
+          "explanation": "\\(6a = 24\\), jadi \\(a = 4\\). Periksa: \\(6 \\times 4 + 11 = 35\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Penyelesaian \\(9x - 4 = 5x + 20\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(x = 4\\)",
+            "B": "\\(x = 6\\)",
+            "C": "\\(x = 12\\)",
+            "D": "\\(x = 24\\)"
+          },
+          "answer": "B",
+          "hint": "Kurangi kedua ruas dengan \\(5x\\).",
+          "explanation": "\\(4x - 4 = 20\\), lalu \\(4x = 24\\), jadi \\(x = 6\\). Kedua ruasnya sama-sama 50."
+        },
+        {
+          "type": "check",
+          "question": "<p>Penyelesaian \\(\\frac{x}{5} - 2 = 4\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(x = 10\\)",
+            "B": "\\(x = 28\\)",
+            "C": "\\(x = 22\\)",
+            "D": "\\(x = 30\\)"
+          },
+          "answer": "D",
+          "hint": "Buka \\(- 2\\) dulu, baru dibagi 5.",
+          "explanation": "\\(\\frac{x}{5} = 6\\), jadi \\(x = 5 \\times 6 = 30\\)."
         }
       ]
     },
     {
       "id": "plsv-tanda-kurung-pecahan",
-      "title": "Menyelesaikan PLSV dengan Tanda Kurung dan Koefisien Pecahan",
-      "kind": "latihan",
-      "duration": "2 menit",
+      "title": "Persamaan dengan Kurung dan Pecahan",
+      "kind": "simulasi",
+      "duration": "11 menit",
+      "ringkas": "Angka di depan kurung berlaku untuk semua isinya. Pecahan bisa dihilangkan dalam satu langkah.",
+      "pola": "matematika",
+      "sampul": "gambar/buka-bekal.webp",
+      "skrip": "persamaan",
+      "soal": [
+        [
+          7,
+          8
+        ]
+      ],
       "blocks": [
         {
-          "type": "callout",
-          "variant": "info",
-          "title": "Konsep Esensial",
-          "html": "<p>Membuka tanda kurung dengan sifat distributif dan mengalikan kedua ruas dengan KPK penyebut untuk mengeliminasi pecahan.</p>"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Tiga baki yang isinya sama"
         },
         {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Selesaikan \\(\\dfrac{x + 3}{4} = \\dfrac{x - 1}{2}\\).</p>",
-          "steps": [
-            "Kalikan kedua ruas dengan KPK penyebut, yaitu 4: \\(x + 3 = 2(x - 1)\\).",
-            "\\(x + 3 = 2x - 2\\), sehingga \\(3 + 2 = 2x - x\\).",
-            "x = 5."
+          "type": "image",
+          "src": "gambar/buka-bekal.webp",
+          "alt": "Tiga baki kayu. Setiap baki berisi satu kotak bekal bertanda tanya dan dua apel",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Setiap kotak bekal berisi apel sama banyak, yaitu \\(x\\) apel.</p>"
+        },
+        {
+          "type": "tebak",
+          "id": "jumlah",
+          "question": "<p>Berapa apel seluruhnya?</p>",
+          "options": [
+            "\\(3x + 2\\)",
+            "\\(3x + 6\\)",
+            "\\(x + 6\\)"
           ],
-          "answer": "x = 5"
+          "benar": 1,
+          "terbukti": "Ada tiga kotak dan enam apel di luar kotak. Semua isi baki dikali tiga.",
+          "meleset": "Ada tiga kotak, jadi \\(3x\\). Apel di luar kotak ada dua di setiap baki, jadi seluruhnya enam."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Per baki atau dikumpulkan"
+        },
+        {
+          "type": "alat",
+          "nama": "baki",
+          "title": "Baki dan kotak bekal",
+          "caption": "<p>Hitung per baki, lalu kumpulkan yang sejenis. Bandingkan jumlahnya.</p>",
+          "misi": [
+            {
+              "k": "kumpul",
+              "t": "Kumpulkan kotak dan apelnya"
+            },
+            {
+              "k": "pas",
+              "t": "Buat 3 baki yang seluruhnya berisi 21 apel"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Dua cara menghitung luas"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 172\" role=\"img\" aria-label=\"Persegi panjang dengan tinggi 3 dan lebar x + 2 terbagi menjadi bagian 3x dan bagian 6\"><rect x=\"70\" y=\"44\" width=\"160\" height=\"84\" rx=\"8\" fill=\"var(--w-d)\" fill-opacity=\"0.14\" stroke=\"var(--w-d)\" stroke-width=\"2\"/><rect x=\"230\" y=\"44\" width=\"64\" height=\"84\" rx=\"8\" fill=\"var(--w-j)\" fill-opacity=\"0.14\" stroke=\"var(--w-j)\" stroke-width=\"2\"/><text x=\"150\" y=\"34\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"800\" fill=\"var(--w-d)\">x</text><text x=\"262\" y=\"34\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"800\" fill=\"var(--w-j)\">2</text><text x=\"54\" y=\"92\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"800\" fill=\"var(--ink)\">3</text><text x=\"150\" y=\"94\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"800\" fill=\"var(--w-d)\">3x</text><text x=\"262\" y=\"94\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"800\" fill=\"var(--w-j)\">6</text><text x=\"180\" y=\"158\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"var(--ink)\">3(x + 2) = 3x + 6</text></svg>",
+          "caption": "Luas seluruhnya sama dengan jumlah luas kedua bagiannya."
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Buka kurung, hilangkan pecahan"
+        },
+        {
+          "type": "callout",
+          "variant": "rumus",
+          "title": "Sifat distributif",
+          "html": "\\[a(b + c) = ab + ac\\]\n\\[a(b - c) = ab - ac\\]"
+        },
+        {
+          "type": "text",
+          "html": "<p>Kalau ada pecahan, kalikan <b>setiap suku</b> di kedua ruas dengan KPK penyebutnya. Misalnya \\(\\frac{x}{2} + \\frac{x}{5} = 7\\). KPK dari 2 dan 5 adalah 10, jadi persamaannya menjadi \\(5x + 2x = 70\\).</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Dari melihat sampai bisa sendiri",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Membuka kurung",
+              "question": "<p>Selesaikan \\(5(x - 3) = 2x + 9\\).</p>",
+              "steps": [
+                "<p>Buka kurungnya: \\(5x - 15 = 2x + 9\\)</p>",
+                "<p>Kurangi kedua ruas dengan \\(2x\\): \\(3x - 15 = 9\\)</p>",
+                "<p>Tambah kedua ruas dengan 15: \\(3x = 24\\), jadi \\(x = 8\\).</p>",
+                "<p>Periksa: \\(5 \\times (8 - 3) = 25\\) dan \\(2 \\times 8 + 9 = 25\\).</p>"
+              ]
+            },
+            {
+              "judul": "Menghilangkan pecahan",
+              "question": "<p>Selesaikan \\(\\frac{x}{3} + \\frac{x}{4} = 14\\).</p>",
+              "steps": [
+                "<p>KPK dari 3 dan 4 adalah [[12]]</p>",
+                "<p>Kalikan setiap suku dengan 12: \\(4x + 3x =\\) [[168]]</p>",
+                "<p>\\(7x = 168\\), jadi \\(x =\\) [[24]]</p>",
+                "<p>Periksa: \\(24 : 3 + 24 : 4 =\\) [[14]]</p>"
+              ]
+            },
+            {
+              "judul": "Giliranmu",
+              "question": "<p>Selesaikan \\(\\frac{2x - 1}{3} = \\frac{x + 4}{2}\\). Berapa \\(x\\)?</p>",
+              "jawab": "14",
+              "keliru": [
+                {
+                  "jawab": "5",
+                  "html": "Pengalinya baru mengenai suku pertama. \\(2(2x - 1)\\) menjadi \\(4x - 2\\), dan \\(3(x + 4)\\) menjadi \\(3x + 12\\)."
+                },
+                {
+                  "jawab": "10",
+                  "html": "Periksa lagi suku \\(-2\\). Kedua ruas harus ditambah 2."
+                }
+              ],
+              "bahas": "Kalikan kedua ruas dengan 6: \\(2(2x - 1) = 3(x + 4)\\). Hasilnya \\(4x - 2 = 3x + 12\\), jadi \\(x = 14\\)."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Kena semua, termasuk tandanya"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Hanya suku pertama yang dikali",
+              "salah": "\\(4(x + 5) = 4x + 5\\)",
+              "benar": "\\(4(x + 5) = 4x + 20\\)",
+              "html": "<p>Empat baki berarti empat kali seluruh isinya.</p>"
+            },
+            {
+              "judul": "Kurung di belakang tanda kurang",
+              "salah": "\\(10 - 2(x - 3) = 10 - 2x - 6\\)",
+              "benar": "\\(10 - 2(x - 3) = 10 - 2x + 6\\)",
+              "html": "<p>\\(-2 \\times (-3) = 6\\), jadi tandanya menjadi tambah.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Penyelesaian \\(4(n + 2) = 36\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(n = 8{,}5\\)",
+            "B": "\\(n = 7\\)",
+            "C": "\\(n = 9\\)",
+            "D": "\\(n = 11\\)"
+          },
+          "answer": "B",
+          "hint": "Bagi kedua ruas dengan 4, atau buka kurungnya dulu.",
+          "explanation": "\\(n + 2 = 9\\), jadi \\(n = 7\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Bilangan terkecil yang bisa menghilangkan semua pecahan pada \\(\\frac{x}{6} - \\frac{x}{8} = 1\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "2",
+            "B": "14",
+            "C": "24",
+            "D": "48"
+          },
+          "answer": "C",
+          "hint": "Cari KPK kedua penyebutnya.",
+          "explanation": "KPK dari 6 dan 8 adalah 24. Persamaannya menjadi \\(4x - 3x = 24\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Penyelesaian \\(2(x + 6) - 3(x - 1) = 10\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(x = 5\\)",
+            "B": "\\(x = -1\\)",
+            "C": "\\(x = -3\\)",
+            "D": "\\(x = 25\\)"
+          },
+          "answer": "A",
+          "hint": "Hati-hati dengan \\(-3 \\times (-1)\\).",
+          "explanation": "\\(2x + 12 - 3x + 3 = 10\\), lalu \\(-x + 15 = 10\\), jadi \\(x = 5\\)."
         }
       ]
     },
     {
       "id": "konsep-pertidaksamaan-linear",
-      "title": "Mengenal Pertidaksamaan Linear Satu Variabel (PtLSV)",
-      "kind": "artikel",
-      "duration": "4 menit",
+      "title": "Mengenal Pertidaksamaan",
+      "kind": "simulasi",
+      "duration": "11 menit",
+      "ringkas": "Aturan seperti \"paling sedikit 120 cm\" punya banyak jawaban. Kenali empat tandanya dan perhatikan angka batasnya.",
+      "pola": "matematika",
+      "sampul": "gambar/buka-wahana.webp",
+      "skrip": "persamaan",
+      "soal": [
+        [
+          4
+        ]
+      ],
       "blocks": [
         {
-          "type": "text",
-          "html": "<p><b>Mengenal Pertidaksamaan Linear Satu Variabel (PtLSV)</b>: Simbol ketidaksamaan (<, >, ≤, ≥), membaca kalimat pertidaksamaan (minimal, maksimal, tidak lebih dari).</p>"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Boleh naik atau belum?"
+        },
+        {
+          "type": "image",
+          "src": "gambar/buka-wahana.webp",
+          "alt": "Seorang anak berdiri di bawah palang merah pada tiang pengukur tinggi, di depan komidi putar",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
         },
         {
           "type": "text",
-          "html": "<p>Lift bertuliskan \"kapasitas maksimal 600 kg\". Jika berat rata-rata penumpang 60 kg, berapa orang yang boleh masuk? Bukan hanya satu jawaban: 1, 2, …, sampai 10 orang semuanya aman. Situasi ini ditulis dengan <b>pertidaksamaan</b> \\(60x \\leq 600\\).</p>"
+          "html": "<p>Palang merah dipasang di 120&nbsp;cm. Penumpang wahana ini tingginya harus paling sedikit 120&nbsp;cm.</p>"
+        },
+        {
+          "type": "tebak",
+          "id": "pas",
+          "question": "<p>Seorang anak tingginya tepat 120&nbsp;cm. Bolehkah ia naik?</p>",
+          "options": [
+            "Boleh",
+            "Tidak boleh"
+          ],
+          "benar": 0,
+          "terbukti": "Paling sedikit 120 berarti 120 atau lebih. Angka batasnya ikut.",
+          "meleset": "Paling sedikit 120 berarti 120 atau lebih. Tepat 120 sudah memenuhi."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Ganti aturannya"
+        },
+        {
+          "type": "alat",
+          "nama": "tinggi",
+          "title": "Empat aturan",
+          "caption": "<p>Ubah tinggi anaknya, lalu coba aturan lain. Perhatikan apa yang terjadi tepat di 120&nbsp;cm.</p>",
+          "misi": [
+            {
+              "k": "ikut",
+              "t": "Buat tinggi 120&nbsp;cm memenuhi aturan"
+            },
+            {
+              "k": "tolak",
+              "t": "Buat tinggi 120&nbsp;cm tidak memenuhi aturan"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Banyak yang memenuhi"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 190\" role=\"img\" aria-label=\"Rambu bulat bertepi merah bertulis 100 berarti kecepatan paling tinggi 100. Rambu bulat biru bertulis 60 berarti kecepatan paling rendah 60\"><circle cx=\"92\" cy=\"72\" r=\"48\" fill=\"#fff\" stroke=\"#c81e1e\" stroke-width=\"13\"/><text x=\"92\" y=\"84\" text-anchor=\"middle\" font-size=\"33\" font-weight=\"800\" fill=\"#111\">100</text><circle cx=\"268\" cy=\"72\" r=\"54\" fill=\"#1b4fc4\"/><circle cx=\"268\" cy=\"72\" r=\"49.5\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.4\"/><text x=\"268\" y=\"85\" text-anchor=\"middle\" font-size=\"37\" font-weight=\"800\" fill=\"#fff\">60</text><text x=\"92\" y=\"152\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\" fill=\"var(--ink)\">paling tinggi 100</text><text x=\"92\" y=\"178\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"800\" fill=\"var(--w-d)\">v ≤ 100</text><text x=\"268\" y=\"152\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\" fill=\"var(--ink)\">paling rendah 60</text><text x=\"268\" y=\"178\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"800\" fill=\"var(--w-d)\">v ≥ 60</text></svg>",
+          "caption": "Batas kecepatan di <a href=\"https://indonesiabaik.id/infografis/berapa-batas-kecepatan-berkendara-di-jalan\">jalan tol</a>. <a href=\"https://pasal.id/peraturan/permen/permenhub-no-pm13-tahun-2014\">Rambu bertepi merah</a> melarang lebih cepat, rambu biru melarang lebih lambat."
         },
         {
           "type": "text",
-          "html": "<p>Kata-kata seperti <i>paling banyak</i>, <i>tidak lebih dari</i>, <i>maksimal</i> berarti ≤. Kata <i>paling sedikit</i>, <i>minimal</i>, <i>tidak kurang dari</i> berarti ≥.</p>"
+          "html": "<p>Kecepatan 60, 72, atau 100&nbsp;km/jam semuanya boleh. Persamaan linear punya satu penyelesaian, sedangkan pertidaksamaan biasanya punya banyak.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Empat tanda"
         },
         {
           "type": "text",
-          "html": "<p class=\"muted\"><small>Materi bab ini disusun berdasarkan Buku Siswa <i>Matematika untuk SMP/MTs Kelas VIII</i> (Kemendikbudristek), Bab 3 Persamaan Linear dan Pertidaksamaan Linear Satu Variabel.</small></p>"
+          "html": "<table><thead><tr><th>Tanda</th><th>Dibaca</th><th>Kata lainnya</th><th>Batasnya</th></tr></thead><tbody><tr><td>\\(&lt;\\)</td><td>kurang dari</td><td>di bawah</td><td>tidak ikut</td></tr><tr><td>\\(\\le\\)</td><td>kurang dari atau sama dengan</td><td>paling banyak, maksimal, tidak lebih dari</td><td>ikut</td></tr><tr><td>\\(&gt;\\)</td><td>lebih dari</td><td>di atas</td><td>tidak ikut</td></tr><tr><td>\\(\\ge\\)</td><td>lebih dari atau sama dengan</td><td>paling sedikit, minimal, tidak kurang dari</td><td>ikut</td></tr></tbody></table>"
+        },
+        {
+          "type": "callout",
+          "variant": "definisi",
+          "title": "Pertidaksamaan linear satu variabel",
+          "html": "<p>Kalimat terbuka dengan satu variabel berpangkat 1 yang memakai tanda \\(&lt;\\), \\(\\le\\), \\(&gt;\\), atau \\(\\ge\\).</p>"
         },
         {
           "type": "callout",
           "variant": "info",
-          "title": "Konsep Esensial",
-          "html": "<p>Simbol ketidaksamaan (<, >, ≤, ≥), membaca kalimat pertidaksamaan (minimal, maksimal, tidak lebih dari).</p>"
+          "title": "Catatan buku",
+          "html": "<p>Halaman 121 menulis \"tidak lebih dari 44 jam\" sebagai \\(t &lt; 44\\) atau \\(t \\le 43\\). Tepat 44 jam masih boleh, jadi seharusnya \\(t \\le 44\\).</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Dari melihat sampai bisa sendiri",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Dari kalimat ke tanda",
+              "question": "<p>Berat koper tidak boleh lebih dari 20&nbsp;kg. Tulis pertidaksamaannya.</p>",
+              "steps": [
+                "<p>Sebut berat kopernya \\(b\\) kg.</p>",
+                "<p>Tepat 20&nbsp;kg masih boleh, jadi batasnya ikut.</p>",
+                "<p>\\(b \\le 20\\)</p>"
+              ]
+            },
+            {
+              "judul": "Menguji penyelesaian",
+              "question": "<p>Tiga kali sebuah bilangan dikurangi 4 hasilnya lebih dari 11. Apakah 5 dan 6 memenuhi?</p>",
+              "steps": [
+                "<p>Pertidaksamaannya \\(3x - 4 &gt;\\) [[11]]</p>",
+                "<p>Coba 5: \\(3 \\times 5 - 4 =\\) [[11]]. Tidak lebih dari 11, jadi 5 tidak memenuhi.</p>",
+                "<p>Coba 6: \\(3 \\times 6 - 4 =\\) [[14]]. Lebih dari 11, jadi 6 memenuhi.</p>"
+              ]
+            },
+            {
+              "judul": "Giliranmu",
+              "question": "<p>Kolam dangkal hanya untuk anak yang tingginya kurang dari 130&nbsp;cm. Kalau tingginya diukur dalam cm bulat, berapa tinggi terbesar yang masih boleh?</p>",
+              "jawab": "129",
+              "satuan": "cm",
+              "keliru": [
+                {
+                  "jawab": "130",
+                  "html": "Kurang dari 130 berarti 130 sendiri tidak ikut."
+                },
+                {
+                  "jawab": "131",
+                  "html": "Tinggi 131&nbsp;cm sudah melewati batasnya."
+                }
+              ],
+              "bahas": "\\(t &lt; 130\\), jadi bilangan bulat terbesarnya 129."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Uji angka batasnya"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Tidak lebih dari",
+              "salah": "\"Tidak lebih dari 10\" ditulis \\(x &lt; 10\\)",
+              "benar": "\"Tidak lebih dari 10\" ditulis \\(x \\le 10\\)",
+              "html": "<p>Masukkan 10 ke kalimatnya. Kalau masih benar, tandanya memakai garis bawah.</p>"
+            },
+            {
+              "judul": "Minimal dikira kurang dari",
+              "salah": "\"Minimal 5 buku\" ditulis \\(b \\le 5\\)",
+              "benar": "\"Minimal 5 buku\" ditulis \\(b \\ge 5\\)",
+              "html": "<p>Minimal 5 berarti boleh 5, 6, 7, dan seterusnya.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Kalimat berikut yang merupakan persamaan linear satu variabel adalah ....",
+          "question": "<p>Sebuah tas memuat paling banyak 8 buku. Kalau isinya \\(b\\) buku, maka&nbsp;…</p>",
           "options": {
-            "A": "\\(3x + 2y = 6\\)",
-            "B": "\\(x^2 - 4 = 0\\)",
-            "C": "\\(5x - 7 = 2x + 8\\)",
-            "D": "\\(2x + 1 &gt; 9\\)"
+            "A": "\\(b \\le 8\\)",
+            "B": "\\(b &lt; 8\\)",
+            "C": "\\(b \\ge 8\\)",
+            "D": "\\(b = 8\\)"
           },
-          "answer": "C",
-          "hint": "Harus ada tanda sama dengan, satu variabel, dan pangkat satu.",
-          "explanation": "\\(5x - 7 = 2x + 8\\) memuat satu variabel berpangkat satu dan tanda \"=\". Pilihan D adalah pertidaksamaan."
+          "answer": "A",
+          "hint": "Bolehkah isinya tepat 8 buku?",
+          "explanation": "Tepat 8 buku masih boleh, dan lebih dari 8 tidak boleh. Jadi \\(b \\le 8\\)."
         },
         {
-          "type": "example",
-          "title": "Contoh Terpandu: Pemecahan Masalah Mengenal Pertidaksamaan Linear Satu",
-          "question": "<p>Diberikan permasalahan terkait konsep Mengenal Pertidaksamaan Linear Satu Variabel (PtLSV). Bagaimanakah langkah analisis yang sistematis dan benar untuk memecahkan persoalan ini?</p>",
-          "steps": [
-            "Langkah 1 (Identifikasi Informasi): Tuliskan seluruh besaran atau variabel yang diketahui dari soal dan tetapkan target yang dicari.",
-            "Langkah 2 (Pilih Prinsip / Rumus Kunci): Gunakan persamaan Bentuk Baku Persamaan & Pertidaksamaan Linear Satu Variabel yang menghubungkan variabel-variabel tersebut.",
-            "Langkah 3 (Substitusi dan Komputasi): Masukkan nilai-nilai numerik ke dalam persamaan dan lakukan perhitungan aljabar secara cermat.",
-            "Langkah 4 (Evaluasi Fisis / Matematis): Verifikasi kebenaran satuan dan pastikan hasil akhir masuk akal secara logika nalar."
-          ],
-          "answer": "Dengan menerapkan prinsip dasar Definisi Konseptual: Variabel, Suku Sejenis & Persamaan Linear, solusi diperoleh secara terstruktur dan tepat."
+          "type": "check",
+          "question": "<p>Bilangan mana yang <b>bukan</b> penyelesaian \\(y &gt; -2\\)?</p>",
+          "options": {
+            "A": "0",
+            "B": "\\(-1\\)",
+            "C": "3",
+            "D": "\\(-2\\)"
+          },
+          "answer": "D",
+          "hint": "Apakah batasnya ikut?",
+          "explanation": "Tanda \\(&gt;\\) berarti batasnya tidak ikut, jadi \\(-2\\) bukan penyelesaian."
+        },
+        {
+          "type": "check",
+          "question": "<p>Kalimat mana yang sesuai dengan \\(p \\ge 25\\)?</p>",
+          "options": {
+            "A": "Penumpangnya kurang dari 25 orang",
+            "B": "Penumpangnya tidak kurang dari 25 orang",
+            "C": "Penumpangnya tidak lebih dari 25 orang",
+            "D": "Penumpangnya lebih dari 25 orang"
+          },
+          "answer": "B",
+          "hint": "Pada \\(p \\ge 25\\), bilangan 25 ikut.",
+          "explanation": "Tidak kurang dari 25 berarti 25 atau lebih."
         }
       ]
     },
     {
       "id": "grafik-himpunan-solusi-ptlsv",
-      "title": "Grafik Selang Himpunan Penyelesaian PtLSV pada Garis Bilangan",
+      "title": "Penyelesaian di Garis Bilangan",
       "kind": "simulasi",
-      "duration": "6 menit",
+      "duration": "11 menit",
+      "ringkas": "Satu gambar bisa menunjukkan semua penyelesaian sekaligus. Bulatannya menandai batas, arsirannya menandai arah.",
+      "pola": "matematika",
+      "sampul": "gambar/buka-garis.webp",
+      "skrip": "persamaan",
+      "soal": [
+        [
+          6
+        ]
+      ],
       "blocks": [
         {
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Ubin mana yang boleh?"
+        },
+        {
           "type": "image",
-          "src": "gambar/hp-contoh.svg",
-          "alt": "Garis bilangan dengan bulatan penuh di 3 dan arsiran ke kanan",
-          "width": 520,
-          "caption": "Himpunan penyelesaian x ≥ 3."
+          "src": "gambar/buka-garis.webp",
+          "alt": "Ubin bernomor −3 sampai 5 di taman. Bendera berdiri di ubin merah nomor 1, ubin 2 sampai 5 hijau, dan seorang anak berjalan di sana",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Hanya ubin hijau yang boleh diinjak. Bayangkan ubinnya terus bersambung ke kanan.</p>"
+        },
+        {
+          "type": "tebak",
+          "id": "ubin",
+          "question": "<p>Pertidaksamaan mana yang cocok dengan ubin hijau?</p>",
+          "options": [
+            "\\(x \\ge 1\\)",
+            "\\(x &gt; 1\\)",
+            "\\(x &lt; 1\\)"
+          ],
+          "benar": 1,
+          "terbukti": "Ubin hijau ada di sebelah kanan 1. Ubin nomor 1 berwarna merah, jadi tidak ikut.",
+          "meleset": "Ubin hijau ada di sebelah kanan 1, dan ubin nomor 1 sendiri merah. Jadi \\(x &gt; 1\\)."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Geser batasnya"
+        },
+        {
+          "type": "alat",
+          "nama": "garis",
+          "title": "Garis bilangan",
+          "caption": "<p>Ganti tanda, himpunan, dan batasnya. Segitiga di atas garis menunjuk bilangan yang sedang diuji.</p>",
+          "misi": [
+            {
+              "k": "kiri",
+              "t": "Gambarkan \\(x \\le -3\\) untuk \\(x\\) bilangan real"
+            },
+            {
+              "k": "tiga",
+              "t": "Buat himpunan yang anggotanya hanya 1, 2, dan 3"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Kosong berarti tidak ikut"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 212\" role=\"img\" aria-label=\"Empat garis bilangan. x &lt; 2: bulatan kosong di 2, arsir ke kiri. x ≤ 2: bulatan penuh, ke kiri. x &gt; 2: bulatan kosong, ke kanan. x ≥ 2: bulatan penuh, ke kanan\"><text x=\"36\" y=\"32\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"800\" fill=\"var(--ink)\">x &lt; 2</text><line x1=\"248.0\" y1=\"26.0\" x2=\"100.0\" y2=\"26.0\" stroke=\"var(--w-d)\" stroke-width=\"8\" stroke-opacity=\".5\" stroke-linecap=\"round\"/><line x1=\"98.0\" y1=\"26.0\" x2=\"345.0\" y2=\"26.0\" stroke=\"var(--ink)\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><polygon points=\"352.0,26.0 342.0,31.0 342.0,21.0\" fill=\"var(--ink)\"/><line x1=\"338.0\" y1=\"26.0\" x2=\"91.0\" y2=\"26.0\" stroke=\"var(--ink)\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><polygon points=\"84.0,26.0 94.0,21.0 94.0,31.0\" fill=\"var(--ink)\"/><line x1=\"98.0\" y1=\"21.0\" x2=\"98.0\" y2=\"31.0\" stroke=\"var(--ink)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"98\" y=\"48\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">−3</text><line x1=\"128.0\" y1=\"21.0\" x2=\"128.0\" y2=\"31.0\" stroke=\"var(--ink)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"128\" y=\"48\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">−2</text><line x1=\"158.0\" y1=\"21.0\" x2=\"158.0\" y2=\"31.0\" stroke=\"var(--ink)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"158\" y=\"48\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">−1</text><line x1=\"188.0\" y1=\"21.0\" x2=\"188.0\" y2=\"31.0\" stroke=\"var(--ink)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"188\" y=\"48\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">0</text><line x1=\"218.0\" y1=\"21.0\" x2=\"218.0\" y2=\"31.0\" stroke=\"var(--ink)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"218\" y=\"48\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">1</text><line x1=\"248.0\" y1=\"21.0\" x2=\"248.0\" y2=\"31.0\" stroke=\"var(--ink)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"248\" y=\"48\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"var(--ink)\">2</text><line x1=\"278.0\" y1=\"21.0\" x2=\"278.0\" y2=\"31.0\" stroke=\"var(--ink)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"278\" y=\"48\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">3</text><line x1=\"308.0\" y1=\"21.0\" x2=\"308.0\" y2=\"31.0\" stroke=\"var(--ink)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"308\" y=\"48\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">4</text><line x1=\"338.0\" y1=\"21.0\" x2=\"338.0\" y2=\"31.0\" stroke=\"var(--ink)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"338\" y=\"48\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">5</text><circle cx=\"248\" cy=\"26\" r=\"7.5\" fill=\"var(--surface)\" stroke=\"var(--w-d)\" stroke-width=\"3.2\"/><text x=\"36\" y=\"84\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"800\" fill=\"var(--ink)\">x ≤ 2</text><line x1=\"248.0\" y1=\"78.0\" x2=\"100.0\" y2=\"78.0\" stroke=\"var(--w-d)\" stroke-width=\"8\" stroke-opacity=\".5\" stroke-linecap=\"round\"/><line x1=\"98.0\" y1=\"78.0\" x2=\"345.0\" y2=\"78.0\" stroke=\"var(--ink)\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><polygon points=\"352.0,78.0 342.0,83.0 342.0,73.0\" fill=\"var(--ink)\"/><line x1=\"338.0\" y1=\"78.0\" x2=\"91.0\" y2=\"78.0\" stroke=\"var(--ink)\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><polygon points=\"84.0,78.0 94.0,73.0 94.0,83.0\" fill=\"var(--ink)\"/><line x1=\"98.0\" y1=\"73.0\" x2=\"98.0\" y2=\"83.0\" stroke=\"var(--ink)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"98\" y=\"100\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">−3</text><line x1=\"128.0\" y1=\"73.0\" x2=\"128.0\" y2=\"83.0\" stroke=\"var(--ink)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"128\" y=\"100\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">−2</text><line x1=\"158.0\" y1=\"73.0\" x2=\"158.0\" y2=\"83.0\" stroke=\"var(--ink)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"158\" y=\"100\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">−1</text><line x1=\"188.0\" y1=\"73.0\" x2=\"188.0\" y2=\"83.0\" stroke=\"var(--ink)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"188\" y=\"100\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">0</text><line x1=\"218.0\" y1=\"73.0\" x2=\"218.0\" y2=\"83.0\" stroke=\"var(--ink)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"218\" y=\"100\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">1</text><line x1=\"248.0\" y1=\"73.0\" x2=\"248.0\" y2=\"83.0\" stroke=\"var(--ink)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"248\" y=\"100\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"var(--ink)\">2</text><line x1=\"278.0\" y1=\"73.0\" x2=\"278.0\" y2=\"83.0\" stroke=\"var(--ink)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"278\" y=\"100\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">3</text><line x1=\"308.0\" y1=\"73.0\" x2=\"308.0\" y2=\"83.0\" stroke=\"var(--ink)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"308\" y=\"100\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">4</text><line x1=\"338.0\" y1=\"73.0\" x2=\"338.0\" y2=\"83.0\" stroke=\"var(--ink)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"338\" y=\"100\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">5</text><circle cx=\"248\" cy=\"78\" r=\"7.5\" fill=\"var(--w-d)\" stroke=\"var(--w-d)\" stroke-width=\"3.2\"/><text x=\"36\" y=\"136\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"800\" fill=\"var(--ink)\">x &gt; 2</text><line x1=\"248.0\" y1=\"130.0\" x2=\"336.0\" y2=\"130.0\" stroke=\"var(--w-d)\" stroke-width=\"8\" stroke-opacity=\".5\" stroke-linecap=\"round\"/><line x1=\"98.0\" y1=\"130.0\" x2=\"345.0\" y2=\"130.0\" stroke=\"var(--ink)\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><polygon points=\"352.0,130.0 342.0,135.0 342.0,125.0\" fill=\"var(--ink)\"/><line x1=\"338.0\" y1=\"130.0\" x2=\"91.0\" y2=\"130.0\" stroke=\"var(--ink)\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><polygon points=\"84.0,130.0 94.0,125.0 94.0,135.0\" fill=\"var(--ink)\"/><line x1=\"98.0\" y1=\"125.0\" x2=\"98.0\" y2=\"135.0\" stroke=\"var(--ink)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"98\" y=\"152\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">−3</text><line x1=\"128.0\" y1=\"125.0\" x2=\"128.0\" y2=\"135.0\" stroke=\"var(--ink)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"128\" y=\"152\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">−2</text><line x1=\"158.0\" y1=\"125.0\" x2=\"158.0\" y2=\"135.0\" stroke=\"var(--ink)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"158\" y=\"152\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">−1</text><line x1=\"188.0\" y1=\"125.0\" x2=\"188.0\" y2=\"135.0\" stroke=\"var(--ink)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"188\" y=\"152\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">0</text><line x1=\"218.0\" y1=\"125.0\" x2=\"218.0\" y2=\"135.0\" stroke=\"var(--ink)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"218\" y=\"152\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">1</text><line x1=\"248.0\" y1=\"125.0\" x2=\"248.0\" y2=\"135.0\" stroke=\"var(--ink)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"248\" y=\"152\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"var(--ink)\">2</text><line x1=\"278.0\" y1=\"125.0\" x2=\"278.0\" y2=\"135.0\" stroke=\"var(--ink)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"278\" y=\"152\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">3</text><line x1=\"308.0\" y1=\"125.0\" x2=\"308.0\" y2=\"135.0\" stroke=\"var(--ink)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"308\" y=\"152\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">4</text><line x1=\"338.0\" y1=\"125.0\" x2=\"338.0\" y2=\"135.0\" stroke=\"var(--ink)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"338\" y=\"152\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">5</text><circle cx=\"248\" cy=\"130\" r=\"7.5\" fill=\"var(--surface)\" stroke=\"var(--w-d)\" stroke-width=\"3.2\"/><text x=\"36\" y=\"188\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"800\" fill=\"var(--ink)\">x ≥ 2</text><line x1=\"248.0\" y1=\"182.0\" x2=\"336.0\" y2=\"182.0\" stroke=\"var(--w-d)\" stroke-width=\"8\" stroke-opacity=\".5\" stroke-linecap=\"round\"/><line x1=\"98.0\" y1=\"182.0\" x2=\"345.0\" y2=\"182.0\" stroke=\"var(--ink)\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><polygon points=\"352.0,182.0 342.0,187.0 342.0,177.0\" fill=\"var(--ink)\"/><line x1=\"338.0\" y1=\"182.0\" x2=\"91.0\" y2=\"182.0\" stroke=\"var(--ink)\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><polygon points=\"84.0,182.0 94.0,177.0 94.0,187.0\" fill=\"var(--ink)\"/><line x1=\"98.0\" y1=\"177.0\" x2=\"98.0\" y2=\"187.0\" stroke=\"var(--ink)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"98\" y=\"204\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">−3</text><line x1=\"128.0\" y1=\"177.0\" x2=\"128.0\" y2=\"187.0\" stroke=\"var(--ink)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"128\" y=\"204\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">−2</text><line x1=\"158.0\" y1=\"177.0\" x2=\"158.0\" y2=\"187.0\" stroke=\"var(--ink)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"158\" y=\"204\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">−1</text><line x1=\"188.0\" y1=\"177.0\" x2=\"188.0\" y2=\"187.0\" stroke=\"var(--ink)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"188\" y=\"204\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">0</text><line x1=\"218.0\" y1=\"177.0\" x2=\"218.0\" y2=\"187.0\" stroke=\"var(--ink)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"218\" y=\"204\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">1</text><line x1=\"248.0\" y1=\"177.0\" x2=\"248.0\" y2=\"187.0\" stroke=\"var(--ink)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"248\" y=\"204\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"var(--ink)\">2</text><line x1=\"278.0\" y1=\"177.0\" x2=\"278.0\" y2=\"187.0\" stroke=\"var(--ink)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"278\" y=\"204\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">3</text><line x1=\"308.0\" y1=\"177.0\" x2=\"308.0\" y2=\"187.0\" stroke=\"var(--ink)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"308\" y=\"204\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">4</text><line x1=\"338.0\" y1=\"177.0\" x2=\"338.0\" y2=\"187.0\" stroke=\"var(--ink)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"338\" y=\"204\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">5</text><circle cx=\"248\" cy=\"182\" r=\"7.5\" fill=\"var(--w-d)\" stroke=\"var(--w-d)\" stroke-width=\"3.2\"/></svg>",
+          "caption": "Bulatan kosong: batasnya tidak ikut. Bulatan penuh: batasnya ikut."
+        },
+        {
+          "type": "text",
+          "html": "<p>Bilangan real memuat semua bilangan di antara 2 dan 3, misalnya 2,1 dan 2,75. Karena itu gambarnya arsiran, bukan titik-titik.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Menulis himpunannya"
+        },
+        {
+          "type": "callout",
+          "variant": "definisi",
+          "title": "Himpunan penyelesaian",
+          "html": "<p>Himpunan semua bilangan yang membuat kalimatnya benar. Bentuk \\(\\{x \\mid x &lt; 4\\}\\) dibaca \"himpunan semua \\(x\\) dengan \\(x\\) kurang dari 4\".</p>"
+        },
+        {
+          "type": "text",
+          "html": "<table><thead><tr><th>\\(x\\) anggota</th><th>Penyelesaian \\(x &lt; 4\\)</th><th>Gambarnya</th></tr></thead><tbody><tr><td>bilangan real</td><td>\\(\\{x \\mid x &lt; 4\\}\\)</td><td>arsiran ke kiri</td></tr><tr><td>bilangan bulat</td><td>\\(\\{\\ldots, 1, 2, 3\\}\\)</td><td>titik-titik tanpa akhir</td></tr><tr><td>bilangan asli</td><td>\\(\\{1, 2, 3\\}\\)</td><td>tiga titik</td></tr></tbody></table>"
         },
         {
           "type": "callout",
           "variant": "info",
-          "title": "Tanda pertidaksamaan",
-          "html": "<table><tr><th>Tanda</th><th>Arti</th><th>Pada garis bilangan</th></tr><tr><td>&lt;</td><td>kurang dari</td><td>bulatan kosong, arsir ke kiri</td></tr><tr><td>≤</td><td>kurang dari atau sama dengan (paling banyak)</td><td>bulatan penuh, arsir ke kiri</td></tr><tr><td>&gt;</td><td>lebih dari</td><td>bulatan kosong, arsir ke kanan</td></tr><tr><td>≥</td><td>lebih dari atau sama dengan (paling sedikit)</td><td>bulatan penuh, arsir ke kanan</td></tr></table>"
+          "title": "Catatan buku",
+          "html": "<p>Halaman 122 menulis \\(x \\le 43\\) sebagai \\((-\\infty, 43)\\). Batas 43 ikut, jadi kurung kanannya siku: \\((-\\infty, 43]\\).</p>"
         },
         {
-          "type": "sim",
-          "src": "sim/pertidaksamaan.html",
-          "title": "Pertidaksamaan pada garis bilangan",
-          "height": 420,
-          "caption": "Atur a, b, c, dan tanda. Buat a negatif dan perhatikan langkah pembagiannya. Kapan bulatannya penuh, kapan kosong?"
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Dari melihat sampai bisa sendiri",
+          "utama": true
         },
         {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Tentukan himpunan penyelesaian \\(4 - 3x \\geq 13\\), x bilangan real.</p>",
-          "steps": [
-            "Kurangi 4 pada kedua ruas: \\(-3x \\geq 9\\).",
-            "Bagi dengan −3 dan <b>balik tandanya</b>: \\(x \\leq -3\\).",
-            "HP = {x | x ≤ −3}."
-          ],
-          "answer": "{x | x ≤ −3}"
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Membaca garis bilangan",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 76\" role=\"img\" aria-label=\"Garis bilangan dari −5 sampai 5. Ada bulatan penuh di −2 dan arsiran ke kanan\"><line x1=\"120.0\" y1=\"34.0\" x2=\"332.0\" y2=\"34.0\" stroke=\"var(--w-d)\" stroke-width=\"9\" stroke-opacity=\".5\" stroke-linecap=\"round\"/><line x1=\"30.0\" y1=\"34.0\" x2=\"339.0\" y2=\"34.0\" stroke=\"var(--ink)\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><polygon points=\"346.0,34.0 336.0,39.0 336.0,29.0\" fill=\"var(--ink)\"/><line x1=\"330.0\" y1=\"34.0\" x2=\"21.0\" y2=\"34.0\" stroke=\"var(--ink)\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><polygon points=\"14.0,34.0 24.0,29.0 24.0,39.0\" fill=\"var(--ink)\"/><line x1=\"30.0\" y1=\"28.0\" x2=\"30.0\" y2=\"40.0\" stroke=\"var(--ink)\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"30\" y=\"61\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"var(--ink)\">−5</text><line x1=\"60.0\" y1=\"28.0\" x2=\"60.0\" y2=\"40.0\" stroke=\"var(--ink)\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"60\" y=\"61\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"var(--ink)\">−4</text><line x1=\"90.0\" y1=\"28.0\" x2=\"90.0\" y2=\"40.0\" stroke=\"var(--ink)\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"90\" y=\"61\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"var(--ink)\">−3</text><line x1=\"120.0\" y1=\"28.0\" x2=\"120.0\" y2=\"40.0\" stroke=\"var(--ink)\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"120\" y=\"61\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"var(--ink)\">−2</text><line x1=\"150.0\" y1=\"28.0\" x2=\"150.0\" y2=\"40.0\" stroke=\"var(--ink)\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"150\" y=\"61\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"var(--ink)\">−1</text><line x1=\"180.0\" y1=\"28.0\" x2=\"180.0\" y2=\"40.0\" stroke=\"var(--ink)\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"180\" y=\"61\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"var(--ink)\">0</text><line x1=\"210.0\" y1=\"28.0\" x2=\"210.0\" y2=\"40.0\" stroke=\"var(--ink)\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"210\" y=\"61\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"var(--ink)\">1</text><line x1=\"240.0\" y1=\"28.0\" x2=\"240.0\" y2=\"40.0\" stroke=\"var(--ink)\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"240\" y=\"61\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"var(--ink)\">2</text><line x1=\"270.0\" y1=\"28.0\" x2=\"270.0\" y2=\"40.0\" stroke=\"var(--ink)\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"270\" y=\"61\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"var(--ink)\">3</text><line x1=\"300.0\" y1=\"28.0\" x2=\"300.0\" y2=\"40.0\" stroke=\"var(--ink)\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"300\" y=\"61\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"var(--ink)\">4</text><line x1=\"330.0\" y1=\"28.0\" x2=\"330.0\" y2=\"40.0\" stroke=\"var(--ink)\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"330\" y=\"61\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"var(--ink)\">5</text><circle cx=\"120\" cy=\"34\" r=\"8\" fill=\"var(--w-d)\"/></svg>",
+              "question": "<p>Pertidaksamaan apa yang ditunjukkan garis bilangan ini?</p>",
+              "steps": [
+                "<p>Bulatannya di \\(-2\\) dan penuh, jadi \\(-2\\) ikut.</p>",
+                "<p>Arsirannya ke kanan, jadi bilangannya lebih besar.</p>",
+                "<p>Pertidaksamaannya \\(x \\ge -2\\).</p>"
+              ]
+            },
+            {
+              "judul": "Mendaftar anggotanya",
+              "question": "<p>Tuliskan himpunan penyelesaian \\(x &lt; 5\\) untuk \\(x\\) bilangan asli.</p>",
+              "steps": [
+                "<p>Bilangan asli terkecil adalah [[1]]</p>",
+                "<p>Bilangan asli terbesar yang kurang dari 5 adalah [[4]]</p>",
+                "<p>Himpunannya \\(\\{1, 2, 3, 4\\}\\), banyak anggotanya [[4]]</p>"
+              ]
+            },
+            {
+              "judul": "Giliranmu",
+              "question": "<p>Berapa banyak bilangan bulat yang memenuhi \\(x &gt; -4\\) dan \\(x \\le 3\\) sekaligus?</p>",
+              "jawab": "7",
+              "keliru": [
+                {
+                  "jawab": "8",
+                  "html": "Bilangan \\(-4\\) tidak ikut karena tandanya \\(&gt;\\)."
+                },
+                {
+                  "jawab": "6",
+                  "html": "Ada yang terlewat. Bilangan 0 dan 3 ikut dihitung."
+                }
+              ],
+              "bahas": "Bilangannya \\(-3\\), \\(-2\\), \\(-1\\), 0, 1, 2, dan 3. Semuanya ada 7."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Baca dari hurufnya"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Arah arsiran mengikuti bentuk tanda",
+              "salah": "\\(4 &gt; x\\) diarsir ke kanan",
+              "benar": "\\(4 &gt; x\\) sama dengan \\(x &lt; 4\\), jadi diarsir ke kiri",
+              "html": "<p>Baca mulai dari \\(x\\), lalu tentukan arahnya.</p>"
+            },
+            {
+              "judul": "Bilangan di antaranya terlupa",
+              "salah": "Bilangan real \\(x &gt; 2\\) mulai dari 3",
+              "benar": "Bilangan real \\(x &gt; 2\\) juga memuat 2,1 dan 2,001",
+              "html": "<p>Yang mulai dari 3 adalah bilangan bulat.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Penyelesaian dari \\(3(x - 2) = x + 10\\) adalah ....",
+          "question": "<p>Penyelesaian \\(x \\ge 6\\) digambar dengan&nbsp;…</p>",
           "options": {
-            "A": "x = 8",
-            "B": "x = 2",
-            "C": "x = 4",
-            "D": "x = 6"
+            "A": "bulatan kosong di 6, arsiran ke kanan",
+            "B": "bulatan penuh di 6, arsiran ke kiri",
+            "C": "bulatan penuh di 6, arsiran ke kanan",
+            "D": "bulatan kosong di 6, arsiran ke kiri"
           },
-          "answer": "A",
-          "hint": "Jabarkan kurungnya dahulu.",
-          "explanation": "\\(3x - 6 = x + 10\\), sehingga \\(2x = 16\\) dan x = 8."
+          "answer": "C",
+          "hint": "Apakah 6 ikut? Bilangan yang lebih besar ada di sebelah mana?",
+          "explanation": "Bilangan 6 ikut, jadi bulatannya penuh. Bilangan yang lebih besar ada di kanan."
         },
         {
           "type": "check",
-          "question": "Himpunan penyelesaian \\(2x + 5 &lt; 11\\), x bilangan asli, adalah ....",
+          "question": "<p>Himpunan penyelesaian \\(n \\le 6\\) untuk \\(n\\) bilangan asli yang genap adalah&nbsp;…</p>",
           "options": {
-            "A": "{1, 2, 3}",
-            "B": "{3, 4, 5, …}",
-            "C": "{0, 1, 2}",
-            "D": "{1, 2}"
+            "A": "\\(\\{0, 2, 4, 6\\}\\)",
+            "B": "\\(\\{2, 4\\}\\)",
+            "C": "\\(\\{\\ldots, 2, 4, 6\\}\\)",
+            "D": "\\(\\{2, 4, 6\\}\\)"
           },
           "answer": "D",
-          "hint": "Selesaikan dulu, lalu pilih bilangan asli yang memenuhi.",
-          "explanation": "\\(2x &lt; 6\\), jadi \\(x &lt; 3\\). Bilangan asli yang kurang dari 3 adalah 1 dan 2. Angka 3 tidak termasuk karena tandanya \"&lt;\"."
+          "hint": "Bilangan asli mulai dari 1, dan batasnya ikut.",
+          "explanation": "Bilangan 0 bukan bilangan asli, sedangkan 6 ikut karena tandanya \\(\\le\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Bilangan mana yang memenuhi \\(x &lt; 0\\) untuk \\(x\\) bilangan real, tetapi tidak untuk \\(x\\) bilangan bulat?</p>",
+          "options": {
+            "A": "\\(-1{,}5\\)",
+            "B": "\\(-3\\)",
+            "C": "\\(0{,}5\\)",
+            "D": "0"
+          },
+          "answer": "A",
+          "hint": "Cari bilangan negatif yang bukan bilangan bulat.",
+          "explanation": "\\(-1{,}5\\) kurang dari 0, tetapi bukan bilangan bulat."
         }
       ]
     },
     {
       "id": "sifat-ptlsv-pembalikan-tanda",
-      "title": "Menyelesaikan PtLSV dan Aturan Pembalikan Tanda Negatif",
-      "kind": "artikel",
-      "duration": "3 menit",
+      "title": "Menyelesaikan Pertidaksamaan",
+      "kind": "simulasi",
+      "duration": "13 menit",
+      "ringkas": "Caranya sama dengan persamaan, kecuali satu hal. Dikali atau dibagi bilangan negatif, tandanya berbalik.",
+      "pola": "matematika",
+      "sampul": "gambar/buka-laut.webp",
+      "skrip": "persamaan",
+      "soal": [
+        [
+          5,
+          9,
+          10
+        ]
+      ],
       "blocks": [
         {
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Dua burung dan dua ikan"
+        },
+        {
+          "type": "image",
+          "src": "gambar/buka-laut.webp",
+          "alt": "Tiang bernomor yang sebagian terendam air. Dua burung terbang di 2 dan 5, dua ikan berenang di −2 dan −5",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
           "type": "text",
-          "html": "<table><tr><th>Konsep</th><th>Inti</th></tr><tr><td>PLSV</td><td>Kalimat terbuka dengan \"=\", satu variabel berpangkat satu.</td></tr><tr><td>Menyelesaikan PLSV</td><td>Lakukan operasi yang sama pada kedua ruas sampai variabel sendirian. Periksa jawabannya.</td></tr><tr><td>PtLSV</td><td>Memakai &lt;, ≤, &gt;, ≥. Penyelesaiannya berupa himpunan.</td></tr><tr><td>Aturan khusus</td><td>Dikali/dibagi bilangan negatif → tanda dibalik.</td></tr><tr><td>Garis bilangan</td><td>Bulatan penuh untuk ≤, ≥; bulatan kosong untuk &lt;, &gt;.</td></tr></table>"
+          "html": "<p>Burung terbang di 2 dan 5, ikan berenang di \\(-2\\) dan \\(-5\\). Kita tahu 5 lebih besar daripada 2.</p>"
         },
         {
-          "type": "callout",
-          "variant": "awas",
-          "title": "Aturan penting",
-          "html": "<p>Pertidaksamaan diselesaikan seperti persamaan, kecuali satu hal: jika kedua ruas <b>dikali atau dibagi bilangan negatif</b>, <b>tanda pertidaksamaan dibalik</b>.</p><p>Contoh: \\(-2x &lt; 6\\). Bagi dengan −2 dan balik tandanya: \\(x &gt; -3\\). Periksa dengan x = 0: −2(0) = 0 &lt; 6, benar, dan 0 memang lebih dari −3.</p>"
-        },
-        {
-          "type": "callout",
-          "variant": "awas",
-          "title": "Kesalahan yang sering terjadi",
-          "html": "<ul><li>Memindahkan suku tanpa mengubah tandanya.</li><li>Lupa membalik tanda saat membagi dengan bilangan negatif.</li><li>Salah menafsirkan \"paling sedikit\" dan \"paling banyak\".</li><li>Lupa mengalikan semua suku saat menghilangkan penyebut.</li></ul>"
-        },
-        {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Tentukan himpunan penyelesaian dari pertidaksamaan linear berikut untuk \\(x\\) bilangan bulat: \\(3(2x - 1) \\le 8x + 9\\)!</p>",
-          "steps": [
-            "Buka kurung menggunakan sifat distributif: 6x - 3 ≤ 8x + 9.",
-            "Kumpulkan suku bervariabel x di satu ruas dengan mengurangkan 8x pada kedua ruas: 6x - 8x - 3 ≤ 9  ⇒ -2x - 3 ≤ 9.",
-            "Pindahkan konstanta ke ruas kanan dengan menambahkan 3 pada kedua ruas: -2x ≤ 9 + 3  ⇒ -2x ≤ 12.",
-            "Bagi kedua ruas dengan -2. <b>PERHATIAN:</b> Membagi atau mengalikan pertidaksamaan dengan bilangan negatif akan <b>membalik tanda ketidaksamaan</b>: x ≥ 12 / (-2)  ⇒ x ≥ -6.",
-            "Tuliskan himpunan penyelesaian untuk x bilangan bulat: HP = {-6, -5, -4, -3, ...}."
+          "type": "tebak",
+          "id": "tinggi",
+          "question": "<p>Mana yang lebih besar, \\(-2\\) atau \\(-5\\)?</p>",
+          "options": [
+            "\\(-5\\)",
+            "\\(-2\\)",
+            "Sama besar"
           ],
-          "answer": "Himpunan penyelesaian adalah {x | x ≥ -6, x ∈ Bilangan Bulat}."
+          "benar": 1,
+          "terbukti": "Ikan di \\(-2\\) letaknya lebih tinggi, jadi \\(-2 &gt; -5\\). Urutannya berbalik dari urutan kedua burung.",
+          "meleset": "Bandingkan letak ikannya. Yang di \\(-2\\) lebih tinggi, jadi \\(-2 &gt; -5\\)."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Kapan letaknya bertukar?"
+        },
+        {
+          "type": "alat",
+          "nama": "cermin",
+          "title": "Dua garis bilangan",
+          "caption": "<p>Garis bawah menunjukkan hasil kalinya. Cari pengali yang membuat kedua titik bertukar letak.</p>",
+          "misi": [
+            {
+              "k": "balik",
+              "t": "Buat tandanya berbalik"
+            },
+            {
+              "k": "negatif",
+              "t": "Buat tandanya berbalik untuk dua bilangan negatif"
+            },
+            {
+              "k": "nol",
+              "t": "Buat kedua hasilnya sama"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Berpindah ke seberang nol"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 174\" role=\"img\" aria-label=\"Dikali −1, bilangan 2 berpindah ke −2 dan 5 berpindah ke −5. Yang tadinya di kiri sekarang di kanan\"><line x1=\"12.0\" y1=\"104.0\" x2=\"347.0\" y2=\"104.0\" stroke=\"var(--ink)\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><polygon points=\"354.0,104.0 344.0,109.0 344.0,99.0\" fill=\"var(--ink)\"/><line x1=\"348.0\" y1=\"104.0\" x2=\"13.0\" y2=\"104.0\" stroke=\"var(--ink)\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><polygon points=\"6.0,104.0 16.0,99.0 16.0,109.0\" fill=\"var(--ink)\"/><line x1=\"180\" y1=\"16\" x2=\"180\" y2=\"114\" stroke=\"var(--muted)\" stroke-width=\"2\" stroke-dasharray=\"5 5\"/><line x1=\"40.0\" y1=\"99.0\" x2=\"40.0\" y2=\"109.0\" stroke=\"var(--ink)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"40\" y=\"129\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"800\" fill=\"var(--w-d)\">−5</text><line x1=\"68.0\" y1=\"99.0\" x2=\"68.0\" y2=\"109.0\" stroke=\"var(--ink)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"68\" y=\"128\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">−4</text><line x1=\"96.0\" y1=\"99.0\" x2=\"96.0\" y2=\"109.0\" stroke=\"var(--ink)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"96\" y=\"128\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">−3</text><line x1=\"124.0\" y1=\"99.0\" x2=\"124.0\" y2=\"109.0\" stroke=\"var(--ink)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"124\" y=\"129\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"800\" fill=\"var(--w-j)\">−2</text><line x1=\"152.0\" y1=\"99.0\" x2=\"152.0\" y2=\"109.0\" stroke=\"var(--ink)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"152\" y=\"128\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">−1</text><line x1=\"180.0\" y1=\"99.0\" x2=\"180.0\" y2=\"109.0\" stroke=\"var(--ink)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"180\" y=\"128\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">0</text><line x1=\"208.0\" y1=\"99.0\" x2=\"208.0\" y2=\"109.0\" stroke=\"var(--ink)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"208\" y=\"128\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">1</text><line x1=\"236.0\" y1=\"99.0\" x2=\"236.0\" y2=\"109.0\" stroke=\"var(--ink)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"236\" y=\"129\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"800\" fill=\"var(--w-j)\">2</text><line x1=\"264.0\" y1=\"99.0\" x2=\"264.0\" y2=\"109.0\" stroke=\"var(--ink)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"264\" y=\"128\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">3</text><line x1=\"292.0\" y1=\"99.0\" x2=\"292.0\" y2=\"109.0\" stroke=\"var(--ink)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"292\" y=\"128\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">4</text><line x1=\"320.0\" y1=\"99.0\" x2=\"320.0\" y2=\"109.0\" stroke=\"var(--ink)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"320\" y=\"129\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"800\" fill=\"var(--w-d)\">5</text><path d=\"M236 92C236 52 124 52 124 92\" fill=\"none\" stroke=\"var(--w-j)\" stroke-width=\"2.6\"/><polygon points=\"124,96 119,86 130,86\" fill=\"var(--w-j)\"/><circle cx=\"236\" cy=\"104\" r=\"7\" fill=\"var(--w-j)\"/><circle cx=\"124\" cy=\"104\" r=\"7\" fill=\"var(--w-j)\"/><path d=\"M320 92C320 14 40 14 40 92\" fill=\"none\" stroke=\"var(--w-d)\" stroke-width=\"2.6\"/><polygon points=\"40,96 35,86 46,86\" fill=\"var(--w-d)\"/><circle cx=\"320\" cy=\"104\" r=\"7\" fill=\"var(--w-d)\"/><circle cx=\"40\" cy=\"104\" r=\"7\" fill=\"var(--w-d)\"/><text x=\"264\" y=\"160\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"var(--ink)\">2 &lt; 5</text><text x=\"96\" y=\"160\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"var(--ink)\">−2 &gt; −5</text></svg>",
+          "caption": "Dikali \\(-1\\), setiap bilangan pindah ke seberang nol dengan jarak yang sama."
+        },
+        {
+          "type": "text",
+          "html": "<p>Bilangan yang paling jauh di kanan menjadi yang paling jauh di kiri. Penjumlahan dan pengurangan hanya menggeser semuanya ke arah yang sama, jadi urutannya tetap.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Satu aturan tambahan"
+        },
+        {
+          "type": "callout",
+          "variant": "rumus",
+          "title": "Sifat pertidaksamaan",
+          "html": "<ul><li>Ditambah atau dikurangi bilangan yang sama: tandanya <b>tetap</b></li><li>Dikali atau dibagi bilangan <b>positif</b>: tandanya <b>tetap</b></li><li>Dikali atau dibagi bilangan <b>negatif</b>: tandanya <b>berbalik</b></li></ul>"
+        },
+        {
+          "type": "sim",
+          "src": "sim/pertidaksamaan.html",
+          "title": "Coba dengan angkamu sendiri",
+          "height": 640,
+          "caption": "Susun pertidaksamaan, lalu lihat langkah dan garis bilangannya. Bandingkan koefisien 2 dengan \\(-2\\)."
+        },
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "Catatan buku",
+          "html": "<p>Di halaman 128, baris \\(4 \\times (-3) &gt; 2 \\times (-3)\\) keliru. Tandanya harus berbalik tepat saat kedua ruas dikali \\(-3\\), karena \\(-12 &lt; -6\\).</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Dari melihat sampai bisa sendiri",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Dibagi bilangan negatif",
+              "question": "<p>Selesaikan \\(-2x &lt; 10\\).</p>",
+              "steps": [
+                "<p>Bagi kedua ruas dengan \\(-2\\). Pembaginya negatif, jadi tandanya berbalik.</p>",
+                "<p>\\(x &gt; -5\\)</p>",
+                "<p>Uji dengan \\(x = 0\\): \\(-2 \\times 0 = 0\\), dan \\(0 &lt; 10\\). Cocok.</p>"
+              ]
+            },
+            {
+              "judul": "Dua langkah",
+              "question": "<p>Selesaikan \\(9 - 4x \\le 1\\).</p>",
+              "steps": [
+                "<p>Kurangi kedua ruas dengan 9: \\(-4x \\le\\) [[-8]]</p>",
+                "<p>Bagi kedua ruas dengan \\(-4\\) dan balik tandanya: \\(x \\ge\\) [[2]]</p>",
+                "<p>Uji dengan \\(x = 3\\): \\(9 - 4 \\times 3 =\\) [[-3]], dan \\(-3 \\le 1\\). Cocok.</p>"
+              ]
+            },
+            {
+              "judul": "Giliranmu",
+              "question": "<p>Berapa bilangan bulat terbesar yang memenuhi \\(7 - 5x &gt; 22\\)?</p>",
+              "jawab": "-4",
+              "keliru": [
+                {
+                  "jawab": "-3",
+                  "html": "Batasnya tidak ikut karena tandanya \\(&lt;\\)."
+                },
+                {
+                  "jawab": "-2",
+                  "html": "Tandanya belum dibalik saat kedua ruas dibagi \\(-5\\)."
+                }
+              ],
+              "bahas": "\\(-5x &gt; 15\\), jadi \\(x &lt; -3\\). Bilangan bulat terbesar yang kurang dari \\(-3\\) adalah \\(-4\\)."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Lihat tanda pembaginya"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Lupa membalik",
+              "salah": "\\(-3x &gt; 12\\) menjadi \\(x &gt; -4\\)",
+              "benar": "\\(-3x &gt; 12\\) menjadi \\(x &lt; -4\\)",
+              "html": "<p>Uji dengan \\(x = 0\\). Hasilnya 0, padahal harus lebih dari 12. Jadi 0 tidak boleh ikut.</p>"
+            },
+            {
+              "judul": "Membalik karena ada angka negatif",
+              "salah": "\\(2x &lt; -6\\) menjadi \\(x &gt; -3\\)",
+              "benar": "\\(2x &lt; -6\\) menjadi \\(x &lt; -3\\)",
+              "html": "<p>Pembaginya 2, positif. Tanda negatif di \\(-6\\) tidak berpengaruh.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Penyelesaian \\(-6x \\ge 24\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(x \\ge -4\\)",
+            "B": "\\(x \\ge 4\\)",
+            "C": "\\(x \\le -4\\)",
+            "D": "\\(x \\le 4\\)"
+          },
+          "answer": "C",
+          "hint": "Kedua ruas dibagi bilangan negatif.",
+          "explanation": "\\(24 : (-6) = -4\\), dan tandanya berbalik. Jadi \\(x \\le -4\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Penyelesaian \\(2x + 9 &lt; 5x - 3\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(x &lt; 4\\)",
+            "B": "\\(x &gt; 4\\)",
+            "C": "\\(x &gt; 2\\)",
+            "D": "\\(x &lt; -4\\)"
+          },
+          "answer": "B",
+          "hint": "Kurangi kedua ruas dengan \\(5x\\), lalu bagi dengan \\(-3\\).",
+          "explanation": "\\(-3x &lt; -12\\), jadi \\(x &gt; 4\\). Tandanya berbalik karena dibagi \\(-3\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Kalau \\(a &gt; b\\), pernyataan mana yang pasti benar?</p>",
+          "options": {
+            "A": "\\(-a &lt; -b\\)",
+            "B": "\\(-a &gt; -b\\)",
+            "C": "\\(a - 5 &lt; b - 5\\)",
+            "D": "\\(2a &lt; 2b\\)"
+          },
+          "answer": "A",
+          "hint": "Coba dengan \\(a = 5\\) dan \\(b = 2\\).",
+          "explanation": "Kedua ruas dikali \\(-1\\), jadi tandanya berbalik. Contohnya \\(-5 &lt; -2\\)."
         }
       ]
     },
     {
       "id": "pemodelan-soal-cerita-plsv-ptlsv",
-      "title": "Pemodelan dan Penyelesaian Masalah Nyata PLSV dan PtLSV",
-      "kind": "latihan",
-      "duration": "3 menit",
+      "title": "Soal Cerita dengan Persamaan",
+      "kind": "simulasi",
+      "duration": "11 menit",
+      "ringkas": "Kapan celenganmu tepat 200 ribu rupiah? Ubah ceritanya menjadi persamaan, lalu selesaikan.",
+      "pola": "matematika",
+      "sampul": "gambar/buka-celengan.webp",
+      "skrip": "persamaan",
+      "soal": [
+        [
+          11,
+          15,
+          17,
+          19
+        ]
+      ],
       "blocks": [
+        {
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Kapan targetnya tercapai?"
+        },
+        {
+          "type": "image",
+          "src": "gambar/buka-celengan.webp",
+          "alt": "Celengan ayam di samping empat tumpuk koin. Tiap tumpukan lebih tinggi dengan tambahan yang sama",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Celengan ini sudah berisi 50 ribu rupiah. Setiap minggu ditambah 15 ribu rupiah.</p>"
+        },
+        {
+          "type": "tebak",
+          "id": "minggu",
+          "question": "<p>Minggu ke berapa isinya tepat 200 ribu rupiah?</p>",
+          "options": [
+            "Minggu ke-4",
+            "Minggu ke-10",
+            "Minggu ke-13"
+          ],
+          "benar": 1,
+          "terbukti": "Yang masih kurang 150 ribu rupiah. Dibagi 15 ribu, hasilnya 10 minggu.",
+          "meleset": "Isinya sudah 50 ribu, jadi tinggal menambah 150 ribu rupiah. Dibagi 15 ribu, hasilnya 10 minggu."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Ubah tabungannya"
+        },
+        {
+          "type": "alat",
+          "nama": "celengan",
+          "title": "Tabungan mingguan",
+          "caption": "<p>Setiap tumpukan menunjukkan isi celengan pada akhir minggu itu. Cari yang tepat setinggi garis target.</p>",
+          "misi": [
+            {
+              "k": "kasus",
+              "t": "Buat cerita di atas: awalnya 50 ribu, ditambah 15 ribu"
+            },
+            {
+              "k": "lain",
+              "t": "Cari pasangan lain yang tepat 200 ribu"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Setiap bagian cerita punya tempat"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 144\" role=\"img\" aria-label=\"Uang awal 50 ribu menjadi 50, 15 ribu setiap minggu menjadi 15m, dan 200 ribu menjadi ruas kanan. Persamaannya 50 + 15m = 200\"><rect x=\"8\" y=\"12\" width=\"100\" height=\"54\" rx=\"8\" fill=\"var(--w-j)\" fill-opacity=\"0.14\" stroke=\"var(--w-j)\" stroke-width=\"2\"/><text x=\"58.0\" y=\"34\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"var(--ink)\">uang awal</text><text x=\"58.0\" y=\"55\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"var(--ink)\">50 ribu</text><line x1=\"58.0\" y1=\"70.0\" x2=\"58.0\" y2=\"91.0\" stroke=\"var(--w-j)\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><polygon points=\"58.0,98.0 53.0,88.0 63.0,88.0\" fill=\"var(--w-j)\"/><text x=\"58.0\" y=\"128\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"800\" fill=\"var(--w-j)\">50</text><rect x=\"126\" y=\"12\" width=\"116\" height=\"54\" rx=\"8\" fill=\"var(--w-d)\" fill-opacity=\"0.14\" stroke=\"var(--w-d)\" stroke-width=\"2\"/><text x=\"184.0\" y=\"34\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"var(--ink)\">setiap minggu</text><text x=\"184.0\" y=\"55\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"var(--ink)\">15 ribu</text><line x1=\"184.0\" y1=\"70.0\" x2=\"184.0\" y2=\"91.0\" stroke=\"var(--w-d)\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><polygon points=\"184.0,98.0 179.0,88.0 189.0,88.0\" fill=\"var(--w-d)\"/><text x=\"184.0\" y=\"128\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"800\" fill=\"var(--w-d)\">15m</text><rect x=\"260\" y=\"12\" width=\"92\" height=\"54\" rx=\"8\" fill=\"var(--w-s)\" fill-opacity=\"0.14\" stroke=\"var(--w-s)\" stroke-width=\"2\"/><text x=\"306.0\" y=\"34\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"var(--ink)\">menjadi</text><text x=\"306.0\" y=\"55\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"var(--ink)\">200 ribu</text><line x1=\"306.0\" y1=\"70.0\" x2=\"306.0\" y2=\"91.0\" stroke=\"var(--w-s)\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><polygon points=\"306.0,98.0 301.0,88.0 311.0,88.0\" fill=\"var(--w-s)\"/><text x=\"306.0\" y=\"128\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"800\" fill=\"var(--w-s)\">200</text><text x=\"117\" y=\"127\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"800\" fill=\"var(--ink)\">+</text><text x=\"251\" y=\"127\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"800\" fill=\"var(--ink)\">=</text></svg>",
+          "caption": "Huruf \\(m\\) menggantikan yang ditanyakan, yaitu banyak minggu."
+        },
+        {
+          "type": "text",
+          "html": "<p>Kedua ruas dikurangi 50 menjadi \\(15m = 150\\). Kedua ruas dibagi 15 menjadi \\(m = 10\\).</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Empat langkah"
+        },
+        {
+          "type": "callout",
+          "variant": "rumus",
+          "title": "Dari cerita ke jawaban",
+          "html": "<ol><li><b>Misalkan</b> yang belum diketahui dengan satu huruf.</li><li><b>Susun</b> persamaan dari hubungan di ceritanya.</li><li><b>Selesaikan</b> persamaannya.</li><li><b>Baca lagi</b> pertanyaannya. Itukah yang diminta, dan masuk akalkah?</li></ol>"
+        },
+        {
+          "type": "text",
+          "html": "<table><thead><tr><th>Kalimat</th><th>Bentuk aljabar</th></tr></thead><tbody><tr><td>5 lebihnya dari \\(x\\)</td><td>\\(x + 5\\)</td></tr><tr><td>5 kurangnya dari \\(x\\)</td><td>\\(x - 5\\)</td></tr><tr><td>dua kali \\(x\\)</td><td>\\(2x\\)</td></tr><tr><td>tiga bilangan bulat berurutan</td><td>\\(n\\), \\(n + 1\\), \\(n + 2\\)</td></tr></tbody></table>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Dari melihat sampai bisa sendiri",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Ada bagian yang tetap",
+              "question": "<p>Ongkos cetak foto 3 ribu rupiah per lembar, ditambah ongkos kirim 4 ribu rupiah. Seluruhnya 40 ribu rupiah. Berapa lembar fotonya?</p>",
+              "steps": [
+                "<p>Misalkan banyak fotonya \\(f\\) lembar.</p>",
+                "<p>Dalam ribu rupiah: \\(3f + 4 = 40\\)</p>",
+                "<p>\\(3f = 36\\), jadi \\(f = 12\\).</p>",
+                "<p>Periksa: \\(3 \\times 12 + 4 = 40\\). Fotonya 12 lembar.</p>"
+              ]
+            },
+            {
+              "judul": "Dua bagian yang berhubungan",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 102\" role=\"img\" aria-label=\"Potongan pendek p dan potongan panjang p + 14. Jumlah keduanya 90\"><text x=\"16\" y=\"34\" text-anchor=\"start\" font-size=\"14\" font-weight=\"600\" fill=\"var(--muted)\">pendek</text><rect x=\"84\" y=\"16\" width=\"150\" height=\"28\" rx=\"8\" fill=\"var(--w-d)\" fill-opacity=\"0.14\" stroke=\"var(--w-d)\" stroke-width=\"2\"/><text x=\"159\" y=\"36\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"var(--w-d)\">p</text><text x=\"16\" y=\"78\" text-anchor=\"start\" font-size=\"14\" font-weight=\"600\" fill=\"var(--muted)\">panjang</text><rect x=\"84\" y=\"60\" width=\"150\" height=\"28\" rx=\"8\" fill=\"var(--w-d)\" fill-opacity=\"0.14\" stroke=\"var(--w-d)\" stroke-width=\"2\"/><text x=\"159\" y=\"80\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"var(--w-d)\">p</text><rect x=\"234\" y=\"60\" width=\"56\" height=\"28\" rx=\"8\" fill=\"var(--w-j)\" fill-opacity=\"0.14\" stroke=\"var(--w-j)\" stroke-width=\"2\"/><text x=\"262\" y=\"80\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"800\" fill=\"var(--w-j)\">14</text><path d=\"M298 16q10 0 10 14v12q0 10 9 10q-9 0 -9 10v12q0 14 -10 14\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"2\"/><text x=\"338\" y=\"58\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"var(--ink)\">90</text></svg>",
+              "question": "<p>Pita 90&nbsp;cm dipotong menjadi dua. Potongan panjangnya 14&nbsp;cm lebih panjang daripada potongan pendek. Berapa panjang potongan panjangnya?</p>",
+              "steps": [
+                "<p>Potongan pendek \\(p\\), potongan panjang \\(p + 14\\). Jumlahnya \\(2p + 14 =\\) [[90]]</p>",
+                "<p>\\(2p =\\) [[76]], jadi \\(p =\\) [[38]]</p>",
+                "<p>Yang ditanyakan potongan panjang: \\(38 + 14 =\\) [[52]] cm.</p>"
+              ]
+            },
+            {
+              "judul": "Giliranmu",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 248\" role=\"img\" aria-label=\"Tandon A berisi 120 liter dan terus diisi. Tandon B berisi 300 liter dan terus dikuras. Isinya setelah t menit 120 + 8t dan 300 − 10t\"><text x=\"93\" y=\"18\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"var(--ink)\">Tandon A</text><rect x=\"56\" y=\"139.6\" width=\"74\" height=\"74.4\" fill=\"var(--w-d)\" fill-opacity=\".28\"/><path d=\"M56 26V214H130V26\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"2.6\" stroke-linejoin=\"round\"/><text x=\"93\" y=\"163.6\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"var(--ink)\">120 L</text><line x1=\"148.0\" y1=\"139.6\" x2=\"148.0\" y2=\"112.6\" stroke=\"var(--w-d)\" stroke-width=\"3.4\" stroke-linecap=\"round\"/><polygon points=\"148.0,105.6 153.0,115.6 143.0,115.6\" fill=\"var(--w-d)\"/><text x=\"267\" y=\"18\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"var(--ink)\">Tandon B</text><rect x=\"230\" y=\"28.0\" width=\"74\" height=\"186.0\" fill=\"var(--w-j)\" fill-opacity=\".28\"/><path d=\"M230 26V214H304V26\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"2.6\" stroke-linejoin=\"round\"/><text x=\"267\" y=\"52.0\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"var(--ink)\">300 L</text><line x1=\"322.0\" y1=\"28.0\" x2=\"322.0\" y2=\"55.0\" stroke=\"var(--w-j)\" stroke-width=\"3.4\" stroke-linecap=\"round\"/><polygon points=\"322.0,62.0 317.0,52.0 327.0,52.0\" fill=\"var(--w-j)\"/><text x=\"93\" y=\"236\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"800\" fill=\"var(--w-d)\">120 + 8t</text><text x=\"267\" y=\"236\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"800\" fill=\"var(--w-j)\">300 − 10t</text></svg>",
+              "question": "<p>Tandon A berisi 120 liter dan diisi 8 liter tiap menit. Tandon B berisi 300 liter dan dikuras 10 liter tiap menit. Setelah berapa menit isinya sama banyak?</p>",
+              "jawab": "10",
+              "satuan": "menit",
+              "keliru": [
+                {
+                  "jawab": "90",
+                  "html": "Tambah kedua ruas dengan \\(10t\\), jadi kirinya \\(18t\\), bukan \\(2t\\)."
+                },
+                {
+                  "jawab": "200",
+                  "html": "Itu isi tandonnya. Yang ditanyakan waktunya."
+                }
+              ],
+              "bahas": "\\(120 + 8t = 300 - 10t\\), lalu \\(18t = 180\\), jadi \\(t = 10\\). Saat itu isinya sama-sama 200 liter."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Jawab yang ditanyakan"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Berhenti di nilai variabel",
+              "salah": "Potongan panjangnya 38&nbsp;cm, karena \\(p = 38\\)",
+              "benar": "Potongan panjangnya \\(38 + 14 = 52\\) cm",
+              "html": "<p>Huruf \\(p\\) tadi mewakili potongan pendek.</p>"
+            },
+            {
+              "judul": "Urutan pengurangan terbalik",
+              "salah": "\"6 kurangnya dari \\(x\\)\" ditulis \\(6 - x\\)",
+              "benar": "\"6 kurangnya dari \\(x\\)\" ditulis \\(x - 6\\)",
+              "html": "<p>Coba dengan angka: 6 kurangnya dari 10 adalah 4.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Lima pensil dan satu penghapus harganya 27 ribu rupiah. Harga penghapusnya 2 ribu rupiah. Kalau harga satu pensil \\(p\\) ribu rupiah, persamaannya&nbsp;…</p>",
+          "options": {
+            "A": "\\(2p + 5 = 27\\)",
+            "B": "\\(5p = 27\\)",
+            "C": "\\(5(p + 2) = 27\\)",
+            "D": "\\(5p + 2 = 27\\)"
+          },
+          "answer": "D",
+          "hint": "Penghapusnya hanya satu.",
+          "explanation": "Lima pensil harganya \\(5p\\), ditambah satu penghapus 2. Jumlahnya 27."
+        },
+        {
+          "type": "check",
+          "question": "<p>Jumlah tiga bilangan bulat berurutan 72. Bilangan yang terbesar adalah&nbsp;…</p>",
+          "options": {
+            "A": "24",
+            "B": "25",
+            "C": "23",
+            "D": "26"
+          },
+          "answer": "B",
+          "hint": "Misalkan yang terkecil \\(n\\).",
+          "explanation": "\\(n + (n + 1) + (n + 2) = 72\\), jadi \\(3n = 69\\) dan \\(n = 23\\). Yang terbesar \\(23 + 2 = 25\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Keliling segitiga sama kaki 35&nbsp;cm. Alasnya 4&nbsp;cm lebih pendek daripada kakinya. Panjang satu kakinya&nbsp;…</p>",
+          "options": {
+            "A": "9&nbsp;cm",
+            "B": "10&nbsp;cm",
+            "C": "13&nbsp;cm",
+            "D": "15&nbsp;cm"
+          },
+          "answer": "C",
+          "hint": "Kakinya ada dua dan sama panjang.",
+          "explanation": "\\(k + k + (k - 4) = 35\\), jadi \\(3k = 39\\) dan \\(k = 13\\). Alasnya 9&nbsp;cm."
+        }
+      ]
+    },
+    {
+      "id": "soal-cerita-pertidaksamaan",
+      "title": "Soal Cerita dengan Pertidaksamaan",
+      "kind": "simulasi",
+      "duration": "11 menit",
+      "ringkas": "Berapa kali perahu harus menyeberang? Hasil hitungnya 5,75, tetapi jawabannya bukan 5,75.",
+      "pola": "matematika",
+      "sampul": "gambar/buka-perahu.webp",
+      "skrip": "persamaan",
+      "soal": [
+        [
+          12,
+          13,
+          14,
+          16,
+          18,
+          20
+        ]
+      ],
+      "blocks": [
+        {
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Berapa kali menyeberang?"
+        },
+        {
+          "type": "image",
+          "src": "gambar/buka-perahu.webp",
+          "alt": "Lima anak berbaris di dermaga kayu di samping perahu yang masih kosong",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Rombongannya 23 anak. Perahu ini memuat 4 anak sekali jalan.</p>"
+        },
+        {
+          "type": "tebak",
+          "id": "kali",
+          "question": "<p>Paling sedikit berapa kali perahunya harus jalan?</p>",
+          "options": [
+            "5 kali",
+            "5,75 kali",
+            "6 kali"
+          ],
+          "benar": 2,
+          "terbukti": "Lima kali jalan baru membawa 20 anak. Tiga anak lagi butuh satu perjalanan.",
+          "meleset": "Lima kali jalan baru membawa 20 anak, dan perahu tidak bisa jalan 0,75 kali. Jadi perlu 6 kali."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Ubah jumlah penumpangnya"
+        },
+        {
+          "type": "alat",
+          "nama": "perahu",
+          "title": "Menyeberang",
+          "caption": "<p>Satu perahu di gambar berarti satu kali jalan.</p>",
+          "misi": [
+            {
+              "k": "penuh",
+              "t": "Buat semua perahunya penuh, paling sedikit 3 kali jalan"
+            },
+            {
+              "k": "sendiri",
+              "t": "Buat perjalanan terakhir hanya membawa 1 anak"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Bulatkan ke dalam arsiran"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" role=\"img\" aria-label=\"Untuk k ≤ 5,75 bilangan bulat terbesarnya 5. Untuk k ≥ 5,75 bilangan bulat terkecilnya 6\"><text x=\"16\" y=\"24\" text-anchor=\"start\" font-size=\"16\" font-weight=\"800\" fill=\"var(--w-j)\">k ≤ 5,75</text><line x1=\"197.5\" y1=\"54.0\" x2=\"29.5\" y2=\"54.0\" stroke=\"var(--w-j)\" stroke-width=\"8\" stroke-opacity=\".35\" stroke-linecap=\"round\"/><line x1=\"33.0\" y1=\"54.0\" x2=\"330.5\" y2=\"54.0\" stroke=\"var(--ink)\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><polygon points=\"337.5,54.0 327.5,59.0 327.5,49.0\" fill=\"var(--ink)\"/><line x1=\"327.0\" y1=\"54.0\" x2=\"33.0\" y2=\"54.0\" stroke=\"var(--ink)\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><polygon points=\"26.0,54.0 36.0,49.0 36.0,59.0\" fill=\"var(--ink)\"/><line x1=\"75.0\" y1=\"48.0\" x2=\"75.0\" y2=\"60.0\" stroke=\"var(--ink)\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"75.0\" y=\"79\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"600\" fill=\"var(--ink)\">4</text><line x1=\"145.0\" y1=\"48.0\" x2=\"145.0\" y2=\"60.0\" stroke=\"var(--ink)\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"145.0\" y=\"79\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"var(--ink)\">5</text><line x1=\"215.0\" y1=\"48.0\" x2=\"215.0\" y2=\"60.0\" stroke=\"var(--ink)\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"215.0\" y=\"79\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"600\" fill=\"var(--ink)\">6</text><line x1=\"285.0\" y1=\"48.0\" x2=\"285.0\" y2=\"60.0\" stroke=\"var(--ink)\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"285.0\" y=\"79\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"600\" fill=\"var(--ink)\">7</text><circle cx=\"75.0\" cy=\"54\" r=\"7\" fill=\"var(--w-j)\"/><circle cx=\"145.0\" cy=\"54\" r=\"7\" fill=\"var(--w-j)\"/><path d=\"M197.5 41v26\" stroke=\"var(--bad)\" stroke-width=\"3\"/><text x=\"197.5\" y=\"35\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"var(--bad)\">5,75</text><circle cx=\"145.0\" cy=\"54\" r=\"12\" fill=\"none\" stroke=\"var(--w-j)\" stroke-width=\"2.6\"/><text x=\"16\" y=\"116\" text-anchor=\"start\" font-size=\"16\" font-weight=\"800\" fill=\"var(--w-d)\">k ≥ 5,75</text><line x1=\"197.5\" y1=\"146.0\" x2=\"334.0\" y2=\"146.0\" stroke=\"var(--w-d)\" stroke-width=\"8\" stroke-opacity=\".35\" stroke-linecap=\"round\"/><line x1=\"33.0\" y1=\"146.0\" x2=\"330.5\" y2=\"146.0\" stroke=\"var(--ink)\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><polygon points=\"337.5,146.0 327.5,151.0 327.5,141.0\" fill=\"var(--ink)\"/><line x1=\"327.0\" y1=\"146.0\" x2=\"33.0\" y2=\"146.0\" stroke=\"var(--ink)\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><polygon points=\"26.0,146.0 36.0,141.0 36.0,151.0\" fill=\"var(--ink)\"/><line x1=\"75.0\" y1=\"140.0\" x2=\"75.0\" y2=\"152.0\" stroke=\"var(--ink)\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"75.0\" y=\"171\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"600\" fill=\"var(--ink)\">4</text><line x1=\"145.0\" y1=\"140.0\" x2=\"145.0\" y2=\"152.0\" stroke=\"var(--ink)\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"145.0\" y=\"171\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"600\" fill=\"var(--ink)\">5</text><line x1=\"215.0\" y1=\"140.0\" x2=\"215.0\" y2=\"152.0\" stroke=\"var(--ink)\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"215.0\" y=\"171\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"var(--ink)\">6</text><line x1=\"285.0\" y1=\"140.0\" x2=\"285.0\" y2=\"152.0\" stroke=\"var(--ink)\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"285.0\" y=\"171\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"600\" fill=\"var(--ink)\">7</text><circle cx=\"215.0\" cy=\"146\" r=\"7\" fill=\"var(--w-d)\"/><circle cx=\"285.0\" cy=\"146\" r=\"7\" fill=\"var(--w-d)\"/><path d=\"M197.5 133v26\" stroke=\"var(--bad)\" stroke-width=\"3\"/><text x=\"197.5\" y=\"127\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"var(--bad)\">5,75</text><circle cx=\"215.0\" cy=\"146\" r=\"12\" fill=\"none\" stroke=\"var(--w-d)\" stroke-width=\"2.6\"/></svg>",
+          "caption": "Jawabannya bilangan bulat pertama di dalam daerah arsiran."
+        },
+        {
+          "type": "text",
+          "html": "<p>Untuk perahu, \\(4k \\ge 23\\) menghasilkan \\(k \\ge 5{,}75\\). Bilangan bulat pertamanya 6.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Tanda menentukan arahnya"
+        },
+        {
+          "type": "text",
+          "html": "<table><thead><tr><th>Yang ditanyakan</th><th>Contoh hasil hitung</th><th>Jawaban bulat</th></tr></thead><tbody><tr><td>paling sedikit</td><td>\\(k \\ge 5{,}75\\)</td><td>naik menjadi 6</td></tr><tr><td>paling banyak</td><td>\\(k \\le 5{,}75\\)</td><td>turun menjadi 5</td></tr></tbody></table>"
+        },
         {
           "type": "callout",
           "variant": "info",
-          "title": "Konsep Esensial",
-          "html": "<p>Soal umur, keliling kebun, batas muatan lift, batas anggaran belanja, dan optimasi sederhana.</p>"
+          "title": "Kalau hasil hitungnya sudah bulat",
+          "html": "<p>\\(k \\ge 6\\) berarti paling sedikit 6. Tetapi \\(k &gt; 6\\) berarti paling sedikit 7, karena 6 tidak ikut.</p>"
         },
         {
-          "type": "example",
-          "title": "Contoh soal 1",
-          "question": "<p>Keliling sebuah kebun berbentuk persegi panjang 64 m. Panjangnya 8 m lebih dari lebarnya. Tentukan ukuran kebun.</p>",
-          "steps": [
-            "Misalkan lebar = l m, maka panjang = (l + 8) m.",
-            "Keliling: \\(2(l + 8 + l) = 64\\), sehingga \\(4l + 16 = 64\\).",
-            "\\(4l = 48\\), jadi l = 12 m dan panjang 20 m."
-          ],
-          "answer": "panjang 20 m, lebar 12 m"
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Dari melihat sampai bisa sendiri",
+          "utama": true
         },
         {
-          "type": "example",
-          "title": "Contoh soal 2",
-          "question": "<p>Sebuah lift berkapasitas paling banyak 600 kg. Petugas dengan troli seberat 120 kg naik bersama beberapa kotak barang yang masing-masing 40 kg. Berapa kotak paling banyak yang boleh dibawa?</p>",
-          "steps": [
-            "Misalkan banyak kotak x: \\(120 + 40x \\leq 600\\).",
-            "\\(40x \\leq 480\\), sehingga \\(x \\leq 12\\).",
-            "Paling banyak 12 kotak."
-          ],
-          "answer": "12 kotak"
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Paling banyak",
+              "question": "<p>Uangmu 45 ribu rupiah. Harga semangkuk bakso 7 ribu rupiah. Paling banyak berapa mangkuk yang bisa dibeli?</p>",
+              "steps": [
+                "<p>Dalam ribu rupiah: \\(7b \\le 45\\)</p>",
+                "<p>\\(b \\le 6{,}43\\), jadi bilangan bulat terbesarnya 6.</p>",
+                "<p>Periksa: 6 mangkuk 42 ribu, sedangkan 7 mangkuk 49 ribu. Paling banyak 6 mangkuk.</p>"
+              ]
+            },
+            {
+              "judul": "Lebih dari",
+              "question": "<p>Kelasmu ingin mengumpulkan <b>lebih dari</b> 150 botol bekas. Setiap minggu terkumpul 8 botol. Paling sedikit berapa minggu?</p>",
+              "steps": [
+                "<p>\\(8m &gt; 150\\), jadi \\(m &gt; 18{,}75\\)</p>",
+                "<p>Bilangan bulat terkecilnya [[19]]</p>",
+                "<p>Periksa: 18 minggu baru [[144]] botol, sedangkan 19 minggu [[152]] botol.</p>"
+              ]
+            },
+            {
+              "judul": "Giliranmu",
+              "question": "<p>Tanpa kartu anggota, sekali berenang 15 ribu rupiah. Dengan kartu anggota seharga 60 ribu rupiah, sekali berenang 9 ribu rupiah. Paling sedikit berapa kali berenang supaya kartu anggota lebih murah?</p>",
+              "jawab": "11",
+              "satuan": "kali",
+              "keliru": [
+                {
+                  "jawab": "10",
+                  "html": "Untuk 10 kali, biayanya sama-sama 150 ribu rupiah. Belum lebih murah."
+                },
+                {
+                  "jawab": "4",
+                  "html": "Dengan kartu anggota kamu tetap membayar 9 ribu rupiah setiap kali berenang."
+                }
+              ],
+              "bahas": "\\(60 + 9k &lt; 15k\\), lalu \\(60 &lt; 6k\\), jadi \\(k &gt; 10\\). Paling sedikit 11 kali."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Jangan langsung membulatkan"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Dibulatkan seperti biasa",
+              "salah": "\\(k \\ge 7{,}2\\), jadi paling sedikit 7",
+              "benar": "\\(k \\ge 7{,}2\\), jadi paling sedikit 8",
+              "html": "<p>Bilangan 7 kurang dari 7,2, jadi tidak memenuhi.</p>"
+            },
+            {
+              "judul": "Biaya tetap terlupa",
+              "salah": "Uang 50, ongkos kirim 8, harga satuan 6: beli \\(50 : 6\\), dapat 8",
+              "benar": "Uang 50, ongkos kirim 8, harga satuan 6: beli \\((50 - 8) : 6 = 7\\)",
+              "html": "<p>Kurangi dulu bagian yang tetap, baru dibagi.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Satu kardus memuat paling banyak 12 botol. Untuk 100 botol diperlukan paling sedikit&nbsp;…</p>",
+          "options": {
+            "A": "8 kardus",
+            "B": "9 kardus",
+            "C": "10 kardus",
+            "D": "12 kardus"
+          },
+          "answer": "B",
+          "hint": "Berapa botol yang termuat di 8 kardus?",
+          "explanation": "\\(12k \\ge 100\\), jadi \\(k \\ge 8{,}33\\). Delapan kardus baru memuat 96 botol, jadi perlu 9."
+        },
+        {
+          "type": "check",
+          "question": "<p>Setiap gantungan kunci memakai tali 35&nbsp;cm. Dari tali 500&nbsp;cm bisa dibuat paling banyak&nbsp;…</p>",
+          "options": {
+            "A": "15 gantungan",
+            "B": "14,3 gantungan",
+            "C": "13 gantungan",
+            "D": "14 gantungan"
+          },
+          "answer": "D",
+          "hint": "Hasil baginya tidak bulat. Ke arah mana dibulatkan?",
+          "explanation": "\\(35g \\le 500\\), jadi \\(g \\le 14{,}29\\). Untuk 15 gantungan perlu 525&nbsp;cm, jadi paling banyak 14."
+        },
+        {
+          "type": "check",
+          "question": "<p>Tiga kali sebuah bilangan bulat ditambah 5 hasilnya tidak lebih dari 30. Bilangan terbesar yang memenuhi adalah&nbsp;…</p>",
+          "options": {
+            "A": "8",
+            "B": "9",
+            "C": "10",
+            "D": "11"
+          },
+          "answer": "A",
+          "hint": "Tidak lebih dari 30 berarti 30 masih boleh.",
+          "explanation": "\\(3n + 5 \\le 30\\), jadi \\(3n \\le 25\\) dan \\(n \\le 8{,}33\\). Bilangan bulat terbesarnya 8."
         }
       ]
     },
     {
       "id": "ringkasan-peta-konsep",
-      "title": "Rangkuman Bab & Uji Kemahiran Mandiri",
+      "title": "Rangkuman dan Latihan Campuran",
       "kind": "latihan",
-      "duration": "2 menit",
+      "duration": "5 menit",
+      "ringkas": "Persamaan dan pertidaksamaan diselesaikan dengan langkah yang sama. Bedanya hanya satu tanda yang bisa berbalik.",
+      "pola": "rangkuman",
       "blocks": [
         {
-          "type": "h",
-          "text": "Coba sendiri"
+          "type": "bagian",
+          "nama": "Peta konsep",
+          "ikon": "percabangan",
+          "judul": "Persamaan atau pertidaksamaan?"
         },
         {
-          "type": "callout",
-          "variant": "info",
-          "title": "Konsep Esensial",
-          "html": "<p>Rangkuman komprehensif PLSV/PtLSV dan paket latihan soal.</p>"
+          "type": "alur",
+          "title": "Dari cerita sampai jawaban",
+          "items": [
+            {
+              "html": "Misalkan yang belum diketahui dengan satu huruf"
+            },
+            {
+              "html": "Pilih tandanya: tepat \\(=\\), paling banyak \\(\\le\\), paling sedikit \\(\\ge\\)"
+            },
+            {
+              "html": "Buka kurung. Kalau ada pecahan, kalikan semua suku dengan KPK penyebutnya"
+            },
+            {
+              "html": "Kumpulkan suku bervariabel di satu ruas, bilangan di ruas lain"
+            },
+            {
+              "html": "Dibagi bilangan apa di langkah terakhir?",
+              "penting": true
+            }
+          ],
+          "cabang": [
+            "Positif: tandanya tetap",
+            "Negatif: tanda \\(&lt;\\), \\(\\le\\), \\(&gt;\\), atau \\(\\ge\\) berbalik, sedangkan \\(=\\) tetap"
+          ]
         },
         {
-          "type": "text",
-          "html": "<p>Setelah menyelesaikan semua pelajaran di bab ini, uji pemahamanmu dengan kuis bab di bawah ini.</p>"
+          "type": "bagian",
+          "nama": "Lembar rangkuman",
+          "ikon": "daftar",
+          "judul": "Satu halaman untuk dicetak",
+          "utama": true
         },
         {
           "type": "cheatsheet",
-          "isMega": false,
-          "title": "Cheat Sheet: PLSV & Pertidaksamaan Linear Satu Variabel",
-          "subtitle": "Rangkuman langkah penyelesaian persamaan, himpunan penyelesaian, dan aturan pembalikan tanda.",
-          "html": "\n<div class=\"cs-grid\">\n  <div class=\"cs-box\">\n    <h4>1. Penyelesaian PLSV</h4>\n    <p>Bentuk \\(ax + b = c \\implies ax = c - b \\implies x = \\frac{c - b}{a}\\).</p>\n    <p>Pindahkan suku bervariabel ke ruas kiri dan suku konstanta ke ruas kanan.</p>\n  </div>\n  <div class=\"cs-box\">\n    <h4>2. Aturan Ketidaksamaan PtLSV</h4>\n    <p>Jika kedua ruas dikalikan atau dibagikan dengan bilangan <b>negatif</b>, arah tanda ketidaksamaan <b>wajib dibalik</b>:</p>\n    \\[ -3x \\le 12 \\iff x \\ge \\frac{12}{-3} \\iff x \\ge -4 \\]\n  </div>\n</div>\n"
+          "badge": "Lembar rangkuman",
+          "title": "Rangkuman Persamaan dan Pertidaksamaan Linear",
+          "subtitle": "Semua yang perlu diingat dari bab ini dalam satu lembar.",
+          "html": "<div class=\"cs-grid\">\n<div class=\"cs-box\"><h4>Kalimat terbuka</h4><p>Memuat variabel, jadi belum bisa disebut benar atau salah. Bilangan yang membuatnya benar disebut penyelesaian.</p></div>\n<div class=\"cs-box\"><h4>Persamaan linear satu variabel</h4>\\[ax + b = 0, \\quad a \\neq 0\\]\n<p>Satu macam variabel, berpangkat 1.</p></div>\n<div class=\"cs-box\"><h4>Kesetaraan</h4><p>Tambah, kurangi, kali, atau bagi <b>kedua ruas</b> dengan bilangan yang sama. Pembaginya tidak boleh nol.</p></div>\n<div class=\"cs-box\"><h4>Kurung</h4>\\[a(b + c) = ab + ac\\]</div>\n<div class=\"cs-box\"><h4>Tanda berbalik</h4><p>Hanya saat kedua ruas dikali atau dibagi bilangan <b>negatif</b>.</p>\n\\[-2x &lt; 10 \\;\\Rightarrow\\; x &gt; -5\\]</div>\n<div class=\"cs-box\"><h4>Garis bilangan</h4><p>Tanda \\(&lt;\\) dan \\(&gt;\\): bulatan kosong. Tanda \\(\\le\\) dan \\(\\ge\\): bulatan penuh.</p></div>\n<div class=\"cs-box\"><h4>Jawaban bulat</h4><p>Paling sedikit: naik. Paling banyak: turun.</p></div>\n</div>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Cari yang pernah kamu lakukan"
+        },
+        {
+          "type": "text",
+          "html": "<table><thead><tr><th>Salah</th><th>Benar</th></tr></thead><tbody><tr><td>Hanya satu ruas yang diubah</td><td>Kedua ruas mendapat perlakuan yang sama</td></tr><tr><td>\\(4(x + 5)\\) menjadi \\(4x + 5\\)</td><td>\\(4(x + 5)\\) menjadi \\(4x + 20\\)</td></tr><tr><td>Tidak lebih dari 10 ditulis \\(x &lt; 10\\)</td><td>Tidak lebih dari 10 ditulis \\(x \\le 10\\)</td></tr><tr><td>Tanda dibalik karena hasilnya negatif</td><td>Tanda dibalik karena pembaginya negatif</td></tr><tr><td>\\(k \\ge 7{,}2\\) dibulatkan menjadi 7</td><td>\\(k \\ge 7{,}2\\) berarti paling sedikit 8</td></tr></tbody></table>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Latihan campuran",
+          "ikon": "papan-cek",
+          "judul": "Caranya tidak diberi tahu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Penyelesaian \\(3(2x - 1) = 4x + 11\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(x = 6\\)",
+            "B": "\\(x = 4\\)",
+            "C": "\\(x = 7\\)",
+            "D": "\\(x = 14\\)"
+          },
+          "answer": "C",
+          "hint": "Buka kurungnya dulu.",
+          "explanation": "\\(6x - 3 = 4x + 11\\), lalu \\(2x = 14\\), jadi \\(x = 7\\). Kedua ruasnya sama-sama 39."
+        },
+        {
+          "type": "check",
+          "question": "<p>Himpunan penyelesaian \\(5 - 2x &gt; 1\\) untuk \\(x\\) bilangan asli adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(\\{1\\}\\)",
+            "B": "\\(\\{1, 2\\}\\)",
+            "C": "\\(\\{3, 4, 5, \\ldots\\}\\)",
+            "D": "\\(\\{0, 1\\}\\)"
+          },
+          "answer": "A",
+          "hint": "Kedua ruas nanti dibagi \\(-2\\).",
+          "explanation": "\\(-2x &gt; -4\\), jadi \\(x &lt; 2\\). Bilangan asli yang kurang dari 2 hanya 1."
+        },
+        {
+          "type": "check",
+          "question": "<p>Sewa tikar 10 ribu rupiah dan tiket masuk 12 ribu rupiah per orang. Dengan uang 100 ribu rupiah dan satu tikar, paling banyak berapa orang yang bisa masuk?</p>",
+          "options": {
+            "A": "8",
+            "B": "7",
+            "C": "9",
+            "D": "6"
+          },
+          "answer": "B",
+          "hint": "Kurangi dulu sewa tikarnya.",
+          "explanation": "\\(12k + 10 \\le 100\\), jadi \\(k \\le 7{,}5\\). Paling banyak 7 orang."
         },
         {
           "type": "kuis",
-          "text": "20 soal tentang persamaan dan pertidaksamaan linear satu variabel serta penerapannya. Setiap soal dilengkapi pembahasan."
+          "text": "20 soal tentang persamaan dan pertidaksamaan linear satu variabel. Setiap soal dilengkapi pembahasan."
         }
       ]
     }
