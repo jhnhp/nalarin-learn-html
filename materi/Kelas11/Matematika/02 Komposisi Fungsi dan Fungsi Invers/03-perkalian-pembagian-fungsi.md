@@ -1,6 +1,6 @@
 ---
 judul: Mengalikan dan Membagi Fungsi
-soal: 14
+soal: 14 | 7 | 1, 2
 ringkas: Peserta wisatanya dua kali lebih banyak, tetapi biaya per orangnya tidak menjadi setengah. Grafiknya menjelaskan sebabnya.
 pola: matematika
 sampul: gambar/bus-wisata.webp

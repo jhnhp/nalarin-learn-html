@@ -1,6 +1,6 @@
 ---
 judul: Merangkai Fungsi Sehari-hari
-soal: 19, 20
+soal: 19, 20 | 17, 18 | 17, 18, 19, 20
 ringkas: Dari menit ke baterai, dari baterai ke jarak. Rantainya bisa dijalankan maju dan mundur.
 pola: matematika
 sampul: gambar/isi-daya.webp

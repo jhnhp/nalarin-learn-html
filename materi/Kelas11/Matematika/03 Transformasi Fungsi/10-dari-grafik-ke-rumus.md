@@ -1,6 +1,6 @@
 ---
 judul: Membaca Rumus dari Grafik
-soal: 12, 17, 18
+soal: 12, 17, 18 | 9, 17, 18 | 8, 16, 17, 18
 ringkas: Puncak bola dan satu titik lain sudah cukup untuk menulis rumus lintasannya, lalu memperkirakan di mana bola itu jatuh.
 pola: matematika
 sampul: gambar/voli.webp

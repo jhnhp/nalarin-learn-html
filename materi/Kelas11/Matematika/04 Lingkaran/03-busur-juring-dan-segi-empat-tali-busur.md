@@ -1,6 +1,6 @@
 ---
 judul: Panjang Busur dan Luas Juring
-soal: 6, 9
+soal: 6, 9 | 8, 20 | 17
 ringkas: Sepotong pizza adalah bagian dari satu lingkaran. Busur dan luasnya mengikuti bagian itu.
 pola: matematika
 sampul: gambar/pizza.webp

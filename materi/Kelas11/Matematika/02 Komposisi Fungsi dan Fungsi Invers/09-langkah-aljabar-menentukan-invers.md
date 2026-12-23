@@ -1,6 +1,6 @@
 ---
 judul: Membalik Fungsi
-soal: 3, 11, 15
+soal: 3, 11, 15 | 6, 12, 14 | 6, 12, 15
 ringkas: Dari jarak ke ongkos sudah biasa. Fungsi invers menghitung arah sebaliknya, dari ongkos ke jarak.
 pola: matematika
 sampul: gambar/taksi.webp

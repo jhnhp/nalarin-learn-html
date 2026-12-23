@@ -1,6 +1,6 @@
 ---
 judul: Grafik yang Dicerminkan
-soal: 6
+soal: 6 | 13, 16 | 11
 ringkas: Grafik fungsi invers adalah bayangan cermin grafik asalnya. Cerminnya garis miring y = x.
 pola: matematika
 sampul: gambar/danau.webp

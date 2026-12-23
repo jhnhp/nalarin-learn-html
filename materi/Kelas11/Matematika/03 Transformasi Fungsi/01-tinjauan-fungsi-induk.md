@@ -1,5 +1,6 @@
 ---
 judul: Enam Fungsi Dasar
+soal: | 1 | 1
 ringkas: Enam bentuk kawat ini cukup untuk menggambarkan lintasan bola, tarif ojek, sampai pertumbuhan bakteri. Kenali dulu bentuk asalnya.
 pola: matematika
 sampul: gambar/kawat.webp

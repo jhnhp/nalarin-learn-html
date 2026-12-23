@@ -1,6 +1,6 @@
 ---
 judul: Garis Best-Fit
-soal: 11, 12, 15
+soal: 11, 12, 15 | 10, 11, 15 | 10, 16
 ringkas: Banyak garis bisa lewat di antara titik-titik. Hanya satu yang paling dekat dengan semuanya, dan persamaannya bisa dihitung.
 pola: matematika
 sampul: gambar/papan-benang.webp

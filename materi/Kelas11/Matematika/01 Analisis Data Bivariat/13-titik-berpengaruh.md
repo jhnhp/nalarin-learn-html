@@ -1,6 +1,6 @@
 ---
 judul: Satu Titik yang Menarik Garisnya
-soal: 16
+soal: 16 | 20 | 14
 ringkas: Delapan warung tidak menunjukkan hubungan apa pun. Satu swalayan ikut dihitung, dan korelasinya tiba-tiba menjadi 0,87.
 pola: matematika
 sampul: gambar/warung-swalayan.webp

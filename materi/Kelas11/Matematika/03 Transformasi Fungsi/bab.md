@@ -7,21 +7,7 @@ Catatan untuk penulis. Bagian ini tidak tampil di situs.
 
 Sumber: buku siswa Matematika Kelas XI Edisi Revisi (Kemendikbudristek, 2024), Bab 3, halaman 129–176. Urutannya mengikuti buku: ingat fungsi (131–132), pergeseran (132–143), pencerminan (144–157), peregangan dan pemampatan (158–165), lalu pemodelan (166–172). Uji kompetensinya di halaman 172–175.
 
-Kuis: satu paket di Learn, 20 soal; lihat baris "soal:" di tiap berkas. Di repo Kuis ada dua paket lagi (soal_paket_2.json dan soal_paket_3.json) yang belum disalin ke Learn. Keduanya sudah dicocokkan, dan contoh di sini tidak memakai angka soalnya. Pembagiannya, siap menjadi baris "soal:" kalau paketnya disalin:
-
-| Pelajaran | Paket 2 | Paket 3 |
-|---|---|---|
-| 1 Fungsi dasar | 1 | 1 |
-| 2 Atas dan bawah | 2 | 3 |
-| 3 Kanan dan kiri | 3 | 2 |
-| 4 Dua pergeseran | 7 | 7 |
-| 5 Cermin mendatar | 4 | 9 |
-| 6 Cermin tegak | 6, 11 | 4, 14 |
-| 7 Meregangkan ke atas | 5 | 5 |
-| 8 Meregangkan ke samping | 10, 16 | 6 |
-| 9 Urutan | 8, 12, 13, 14, 15 | 10, 11, 12, 13, 15 |
-| 10 Dari grafik ke rumus | 9, 17, 18 | 8, 16, 17, 18 |
-| 11 Tumbuh dan meluruh | 19, 20 | 19, 20 |
+Kuis: tiga paket, masing-masing 20 soal, disalin dari repo Kuis; lihat baris "soal:" di tiap berkas. Contoh di sini tidak memakai angka soalnya.
 
 Kekeliruan buku (dicocokkan dengan PDF resmi, 23 Desember 2026):
 - Halaman 142 nomor 1: "y − x²", seharusnya y = x² (diluruskan di pelajaran 4).

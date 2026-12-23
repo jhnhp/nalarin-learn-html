@@ -1,6 +1,6 @@
 ---
 judul: Segi Empat Garis Singgung
-soal: 14
+soal: 14 | 19
 ringkas: Kalau keempat sisinya menyentuh satu lingkaran, jumlah dua sisi yang berhadapan selalu sama.
 pola: matematika
 sampul: gambar/bingkai.webp

@@ -1,6 +1,6 @@
 ---
 judul: Ada Asosiasi atau Tidak?
-soal: 7, 9, 14, 17, 18
+soal: 7, 9, 14, 17, 18 | 7, 17 | 7, 18
 ringkas: Tiga puluh lebih banyak daripada dua puluh empat. Itu belum berarti anak-anak lebih suka cokelat daripada orang dewasa.
 pola: matematika
 sampul: gambar/es-krim-dua-rasa.webp

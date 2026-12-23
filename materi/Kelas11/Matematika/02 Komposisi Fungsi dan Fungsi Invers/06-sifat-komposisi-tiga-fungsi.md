@@ -1,6 +1,6 @@
 ---
 judul: Tukar Urutan atau Kurungnya?
-soal: 16
+soal: 16 | 10, 19 | 4, 9
 ringkas: Menukar dua mesin mengubah hasilnya. Mengelompokkan dua mesin menjadi satu tidak mengubah apa-apa.
 pola: matematika
 sampul: gambar/pabrik-roti.webp

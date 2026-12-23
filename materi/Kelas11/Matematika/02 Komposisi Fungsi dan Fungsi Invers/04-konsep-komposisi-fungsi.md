@@ -1,6 +1,6 @@
 ---
 judul: Dua Mesin Berurutan
-soal: 2, 7
+soal: 2, 7 | 3, 8 | 3
 ringkas: Keluaran mesin pertama langsung masuk ke mesin kedua. Kalau urutannya ditukar, hasilnya bisa berbeda.
 pola: matematika
 sampul: gambar/dua-mesin.webp

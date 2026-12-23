@@ -1,6 +1,6 @@
 ---
 judul: Segi Empat Tali Busur
-soal: 5
+soal: 5 | 7 | 2
 ringkas: Kalau keempat titik sudutnya ada di satu lingkaran, sudut yang berhadapan selalu berjumlah 180°.
 pola: matematika
 sampul: gambar/taplak.webp

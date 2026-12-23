@@ -1,6 +1,6 @@
 ---
 judul: Garis Singgung Persekutuan
-soal: 11, 12, 15, 19, 20
+soal: 11, 12, 15, 19, 20 | 6, 14 | 13, 14, 19, 20
 ringkas: Sabuk di antara dua rol adalah garis singgung keduanya. Panjangnya dihitung dengan satu segitiga siku-siku.
 pola: matematika
 sampul: gambar/ban.webp

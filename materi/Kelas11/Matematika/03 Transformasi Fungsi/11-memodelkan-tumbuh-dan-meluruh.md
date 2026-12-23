@@ -1,6 +1,6 @@
 ---
 judul: Memodelkan Tumbuh dan Meluruh
-soal: 19, 20
+soal: 19, 20 | 19, 20 | 19, 20
 ringkas: Obat di dalam darah, teh yang mendingin, dan bakteri yang membelah memakai rumus yang sama. Yang berbeda hanya bilangannya.
 pola: matematika
 sampul: gambar/obat.webp

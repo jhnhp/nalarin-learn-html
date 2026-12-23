@@ -1,6 +1,6 @@
 ---
 judul: Meregangkan ke Atas dan ke Bawah
-soal: 5
+soal: 5 | 5 | 5
 ringkas: Kalau vas ditarik sampai dua kali tingginya, hiasannya ikut naik dua kali. Hanya bagian yang menempel di rak yang tidak pindah.
 pola: matematika
 sampul: gambar/tiga-vas.webp

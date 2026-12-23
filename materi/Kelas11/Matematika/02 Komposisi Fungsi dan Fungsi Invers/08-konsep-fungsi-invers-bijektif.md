@@ -1,6 +1,6 @@
 ---
 judul: Satu-Satu dan Pada
-soal: 5, 13
+soal: 5, 13 | 4 | 5
 ringkas: Fungsi hanya bisa dibalik kalau setiap keluaran punya tepat satu masukan asal.
 pola: matematika
 sampul: gambar/rak-helm.webp

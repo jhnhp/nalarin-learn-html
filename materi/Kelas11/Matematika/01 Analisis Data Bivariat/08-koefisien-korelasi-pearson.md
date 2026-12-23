@@ -1,6 +1,6 @@
 ---
 judul: Koefisien Korelasi
-soal: 10
+soal: 10 | 9, 14 | 5, 9, 15
 ringkas: Dua siswa mengukur meja yang sama dan mendapat kovarians yang berbeda, padahal keduanya benar. Yang dibutuhkan angka tanpa satuan.
 pola: matematika
 sampul: gambar/pita-ukur.webp

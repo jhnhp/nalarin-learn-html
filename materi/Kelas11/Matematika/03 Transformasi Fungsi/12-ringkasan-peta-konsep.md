@@ -114,5 +114,5 @@ Pembahasan: Di $x = 0$ nilainya 1 menjadi 6, dan di $x = 1$ nilainya 2 menjadi 1
 :::
 
 :::kuis
-20 soal tentang menggeser, mencerminkan, dan meregangkan grafik, sampai membuat model dari cerita. Setiap soal dilengkapi pembahasan.
+Ada 3 paket, masing-masing 20 soal dengan pembahasan, tentang menggeser, mencerminkan, dan meregangkan grafik, sampai membuat model dari cerita. Kerjakan satu paket dulu, lalu pakai yang lain untuk latihan tambahan.
 :::

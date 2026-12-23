@@ -1,5 +1,6 @@
 ---
 judul: Bentuk Umum Persamaan Lingkaran
+soal: | 4, 9, 13 | 7, 9
 ringkas: Pusat dan jari-jari tersembunyi di balik koefisiennya. Lengkapkan kuadratnya untuk menemukannya.
 pola: matematika
 sampul: gambar/bor.webp

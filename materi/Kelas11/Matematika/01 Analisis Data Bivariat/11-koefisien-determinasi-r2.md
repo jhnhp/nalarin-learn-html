@@ -1,5 +1,6 @@
 ---
 judul: Berapa Persen yang Dijelaskan?
+soal: | 13 | 12
 ringkas: Tinggi setiap orang berbeda. Sebagian perbedaan itu bisa dibaca dari panjang telapak kakinya. Seberapa besar bagiannya?
 pola: matematika
 sampul: gambar/baki-kelereng.webp

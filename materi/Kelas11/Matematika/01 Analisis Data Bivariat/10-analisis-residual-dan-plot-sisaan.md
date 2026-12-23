@@ -1,5 +1,6 @@
 ---
 judul: Residual
+soal: | 6, 12, 16 | 11, 19
 ringkas: Empat kelompok data ini punya garis dan korelasi yang sama. Yang membongkar perbedaannya adalah sisa di antara titik dan garis.
 pola: matematika
 sampul: gambar/papan-tongkat.webp

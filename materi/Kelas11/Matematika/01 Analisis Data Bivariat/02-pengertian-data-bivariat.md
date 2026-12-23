@@ -1,6 +1,6 @@
 ---
 judul: Data Bivariat
-soal: 2
+soal: 2 | 2
 ringkas: Dari panjang jejak kaki, tinggi pemiliknya bisa diperkirakan. Syaratnya, kedua ukuran itu pernah dicatat dari orang yang sama.
 pola: matematika
 sampul: gambar/jejak-pasir.webp

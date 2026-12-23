@@ -1,6 +1,6 @@
 ---
 judul: Dua Garis Singgung dari Satu Titik
-soal: 10, 16, 18
+soal: 10, 16, 18 | | 16
 ringkas: Dari satu titik di luar lingkaran selalu ada dua garis singgung, dan panjangnya sama.
 pola: matematika
 sampul: gambar/satelit.webp

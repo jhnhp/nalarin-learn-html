@@ -1,6 +1,6 @@
 ---
 judul: Mencari Fungsi yang Tersembunyi
-soal: 8, 9
+soal: 8, 9 | 11, 15 | 10
 ringkas: Satu dari dua mesinnya ditutup kain. Keluarannya cukup untuk menemukan isinya.
 pola: matematika
 sampul: gambar/mesin-tertutup.webp

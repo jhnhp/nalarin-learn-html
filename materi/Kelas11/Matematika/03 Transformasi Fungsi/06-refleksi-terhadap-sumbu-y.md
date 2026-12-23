@@ -1,6 +1,6 @@
 ---
 judul: Cermin Tegak
-soal: 4, 8
+soal: 4, 8 | 6, 11 | 4, 14
 ringkas: Di cermin, layar kanan perahu menjadi layar kiri. Di rumusnya, yang berganti tanda bukan hasilnya, melainkan x-nya.
 pola: matematika
 sampul: gambar/cermin.webp

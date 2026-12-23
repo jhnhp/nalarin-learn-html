@@ -1,6 +1,6 @@
 ---
 judul: Tabel Silang dan Matriks
-soal: 3, 6, 8
+soal: 3, 6, 8 | 3 | 2, 3, 17
 ringkas: Catatan dua belas pembeli bisa diringkas menjadi enam angka saja, tanpa kehilangan hubungannya.
 pola: matematika
 sampul: gambar/botol-kantin.webp

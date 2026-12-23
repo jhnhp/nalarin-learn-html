@@ -7,7 +7,7 @@ Catatan untuk penulis. Bagian ini tidak tampil di situs.
 
 Sumber: buku siswa Matematika Kelas XI Edisi Revisi (Kemendikbudristek, 2024), Bab 2, halaman 81–128. Urutan pelajarannya mengikuti buku: ingat fungsi (83–88), operasi fungsi (88–98), pengertian dan syarat komposisi (99–105), sifatnya (105–106), injektif sampai bijektif (108–112), fungsi invers dan grafiknya (113–122), lalu invers komposisi (122–123).
 
-Kuis: satu paket di Learn, 20 soal; lihat baris "soal:" di tiap berkas. Di repo Kuis ada dua paket lagi (soal_paket_2.json dan soal_paket_3.json) yang belum disalin ke Learn. Jenis soalnya sudah diajarkan di sini: domain dengan 1/√ dan dua syarat (pelajaran 1, 3, dan 5), menyusun tiga fungsi (6), mencari fungsi yang tertutup (7), invers pecahan (9), membaca invers dari grafik dan domain kuadrat yang dipotong (10), serta dua proses berurutan (12).
+Kuis: tiga paket, masing-masing 20 soal, disalin dari repo Kuis; lihat baris "soal:" di tiap berkas. Yang ditambahkan paket 2 dan 3: domain dengan 1/√ dan dua syarat (pelajaran 1, 3, dan 5), menyusun tiga fungsi (6), mencari fungsi yang tertutup (7), invers pecahan (9), membaca invers dari grafik dan domain kuadrat yang dipotong (10), serta dua proses berurutan (12).
 
 Kekeliruan buku (dicocokkan dengan PDF resmi, 23 Desember 2026):
 - Halaman 83, Gambar 2.2: titik di grafik tidak cocok dengan label jarak 30 sampai 360 mil.

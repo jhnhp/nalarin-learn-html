@@ -1,5 +1,6 @@
 ---
 judul: Kovarians
+soal: | 5, 8 | 8
 ringkas: Mata bisa melihat titik-titiknya naik. Kovarians menyatakan arah itu dengan satu angka.
 pola: matematika
 sampul: gambar/kecambah-lampu.webp

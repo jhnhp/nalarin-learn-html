@@ -119,5 +119,5 @@ Pembahasan: Garisnya melewati $(\bar{x}, \bar{y})$, jadi $\bar{y} = 3 + 2 \times
 :::
 
 :::kuis
-20 soal tentang tabel silang, asosiasi, diagram pencar, korelasi, dan garis best-fit. Setiap soal dilengkapi pembahasan.
+Ada 3 paket, masing-masing 20 soal dengan pembahasan. Paket 1 tentang tabel silang, asosiasi, diagram pencar, korelasi, dan garis best-fit. Paket 2 dan 3 juga menanyakan kovarians, residual, dan koefisien determinasi.
 :::

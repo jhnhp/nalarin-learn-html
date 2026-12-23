@@ -1,5 +1,6 @@
 ---
 judul: Persamaan Garis Singgung
+soal: | 11, 12, 15, 16 | 10, 11, 12, 15
 ringkas: Titik singgung, gradien, atau satu titik di luar. Ketiganya memakai satu syarat, yaitu jaraknya ke pusat sama dengan r.
 pola: matematika
 sampul: gambar/martil.webp

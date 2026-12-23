@@ -6,11 +6,11 @@ status: lengkap
 Catatan untuk penulis. Bagian ini tidak tampil di situs.
 
 Sumber: buku siswa Matematika Kelas XI Edisi Revisi (Kemendikbudristek, 2024), Bab 1, halaman 1–80. Seluruh babnya dibaca dari PDF resmi pada 23 Desember 2026 sebelum daftar pelajarannya disusun.
-Kuis: satu paket, 20 soal; lihat baris "soal:" di tiap berkas. Dua paket tambahan di repo Kuis juga bisa dikerjakan dengan materi bab ini.
+Kuis: tiga paket, masing-masing 20 soal, disalin dari repo Kuis; lihat baris "soal:" di tiap berkas.
 
 Urutannya mengikuti buku: data kategorikal dan numerikal (halaman 6–10), data bivariat (11–16), tabel silang, matriks, dan frekuensi relatif (17–36), lalu diagram pencar, korelasi, garis best-fit, interpolasi, ekstrapolasi, dan pencilan (36–58). Buku menaruh persamaan garis regresi (65–72) dan koefisien korelasi (72–79) di bagian Pengayaan. Di sini keduanya masuk ke pelajaran biasa (8 dan 9), karena ditanyakan di kuis (10, 11, 12, 15).
 
-Ada 14 pelajaran, lebih banyak daripada bab biasa, karena babnya 80 halaman dan alamat lama tidak dihapus. Kovarians (7), residual (10), dan koefisien determinasi (11) hanya pengayaan: tidak ada di buku dan tidak ditanyakan di kuis, tetapi sudah ada di materi lama.
+Ada 14 pelajaran, lebih banyak daripada bab biasa, karena babnya 80 halaman dan alamat lama tidak dihapus. Kovarians (7), residual (10), dan koefisien determinasi (11) tidak ada di buku, tetapi sudah ada di materi lama dan ditanyakan di paket kuis 2 dan 3.
 
 Istilah mengikuti buku: tabel silang (tabulasi silang, tabel kontingensi), asosiasi, garis best-fit, variabel tersembunyi, interpolasi dan ekstrapolasi. Batas kekuatan r dari Tabel 1.4: sampai 0,3 lemah, sampai 0,7 sedang, lebih dari 0,7 kuat. Paket kuis 2 memasukkan r = 0,7 ke "kuat", jadi pelajaran tidak memakai nilai yang tepat di batas.
 

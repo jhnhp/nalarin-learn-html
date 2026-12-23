@@ -132,5 +132,5 @@ Pembahasan: $r^2 = 8^2 + 6^2 = 100$, jadi luasnya $100\pi$ cm². Hasil $292\pi$ 
 :::
 
 :::kuis
-20 soal tentang sudut, garis singgung, tali busur, dan panjang busur. Setiap soal dilengkapi pembahasan.
+Ada 3 paket, masing-masing 20 soal dengan pembahasan. Paket 1 tentang sudut, garis singgung, tali busur, dan panjang busur. Paket 2 dan 3 juga menanyakan persamaan lingkaran.
 :::

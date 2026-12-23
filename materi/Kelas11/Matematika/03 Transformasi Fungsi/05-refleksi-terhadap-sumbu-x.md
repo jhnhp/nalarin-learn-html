@@ -1,6 +1,6 @@
 ---
 judul: Cermin Mendatar
-soal: 3, 11
+soal: 3, 11 | 4 | 9
 ringkas: Danau yang tenang membalik gunung tanpa mengubah bentuknya. Grafik juga bisa dibalik begitu, bahkan kalau cerminnya bukan sumbu x.
 pola: matematika
 sampul: gambar/danau.webp

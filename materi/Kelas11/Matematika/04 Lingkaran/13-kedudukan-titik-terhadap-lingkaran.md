@@ -1,5 +1,6 @@
 ---
 judul: Titik, Garis, dan Lingkaran
+soal: | 5, 10, 17, 18 | 5, 6
 ringkas: Bandingkan satu jarak dengan jari-jarinya, dan kedudukan titik atau garis langsung ketahuan.
 pola: matematika
 sampul: gambar/jalan.webp

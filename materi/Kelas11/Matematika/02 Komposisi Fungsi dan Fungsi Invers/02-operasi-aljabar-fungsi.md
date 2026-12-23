@@ -1,6 +1,6 @@
 ---
 judul: Menjumlah dan Mengurangkan Fungsi
-soal: 1, 17, 18
+soal: 1, 17, 18 | 2 | 7
 ringkas: Harga jualnya lebih tinggi daripada biaya per kaus, tetapi usahanya masih rugi. Grafik labanya menunjukkan kapan itu berakhir.
 pola: matematika
 sampul: gambar/sablon.webp

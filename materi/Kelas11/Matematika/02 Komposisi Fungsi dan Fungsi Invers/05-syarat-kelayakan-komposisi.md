@@ -1,6 +1,6 @@
 ---
 judul: Kapan Dua Fungsi Bisa Disambung
-soal: 10
+soal: 10 | 9 | 8
 ringkas: Keluaran mesin pertama belum tentu diterima mesin kedua. Domain fungsi komposisi menyaring masukannya.
 pola: matematika
 sampul: gambar/jeruk-sortir.webp

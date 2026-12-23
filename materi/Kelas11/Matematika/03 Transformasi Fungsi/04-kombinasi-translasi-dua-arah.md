@@ -1,6 +1,6 @@
 ---
 judul: Dua Pergeseran Sekaligus
-soal: 7
+soal: 7 | 7 | 7
 ringkas: Satu cetakan gapura bisa dipasang di undakan mana pun. Dua bilangan cukup untuk memberi tahu letaknya.
 pola: matematika
 sampul: gambar/tiga-gapura.webp

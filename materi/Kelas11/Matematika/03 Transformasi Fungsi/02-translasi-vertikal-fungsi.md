@@ -1,6 +1,6 @@
 ---
 judul: Menggeser ke Atas dan ke Bawah
-soal: 2, 6
+soal: 2, 6 | 2 | 3
 ringkas: Untaian lampu yang dipasang lebih tinggi tetap melengkung sama. Di rumusnya, yang berubah hanya satu bilangan di ujung.
 pola: matematika
 sampul: gambar/dua-untaian.webp

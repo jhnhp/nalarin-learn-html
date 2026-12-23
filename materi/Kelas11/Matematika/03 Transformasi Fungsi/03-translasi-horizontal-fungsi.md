@@ -1,6 +1,6 @@
 ---
 judul: Menggeser ke Kanan dan ke Kiri
-soal: 1
+soal: 1 | 3 | 2
 ringkas: Kalau jam ramainya mundur satu jam, rumusnya justru memakai tanda kurang. Di sinilah tanda paling sering tertukar.
 pola: matematika
 sampul: gambar/stasiun.webp

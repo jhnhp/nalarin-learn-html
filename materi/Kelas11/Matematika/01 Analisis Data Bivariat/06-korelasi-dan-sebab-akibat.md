@@ -1,6 +1,6 @@
 ---
 judul: Korelasi Bukan Sebab
-soal: 13
+soal: 13 | 18 | 13
 ringkas: Di Eropa, negara yang bangaunya banyak juga punya banyak bayi. Datanya sungguhan. Kesimpulannya yang harus hati-hati.
 pola: matematika
 sampul: gambar/sarang-bangau.webp

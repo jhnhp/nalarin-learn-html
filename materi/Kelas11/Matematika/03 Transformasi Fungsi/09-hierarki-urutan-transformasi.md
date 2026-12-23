@@ -1,6 +1,6 @@
 ---
 judul: Urutan Transformasi
-soal: 10, 13, 14, 15
+soal: 10, 13, 14, 15 | 8, 12, 13, 14, 15 | 10, 11, 12, 13, 15
 ringkas: Kado yang dibungkus dulu lalu diberi pita berbeda dari kado yang diberi pita dulu. Pada grafik, urutan kadang juga mengubah hasilnya.
 pola: matematika
 sampul: gambar/kado.webp

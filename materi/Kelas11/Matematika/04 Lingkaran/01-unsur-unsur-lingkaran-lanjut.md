@@ -1,6 +1,6 @@
 ---
 judul: Sudut Pusat dan Sudut Keliling
-soal: 1, 8
+soal: 1, 8 | 1 | 1, 18
 ringkas: Semua kursi di satu lingkaran melihat panggung dengan sudut yang sama, yaitu setengah dari sudut di pusatnya.
 pola: matematika
 sampul: gambar/teater.webp

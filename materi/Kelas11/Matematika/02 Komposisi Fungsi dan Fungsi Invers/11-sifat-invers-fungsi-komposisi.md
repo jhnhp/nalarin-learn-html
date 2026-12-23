@@ -1,6 +1,6 @@
 ---
 judul: Membalik Dua Proses
-soal: 12
+soal: 12 | 5, 20 | 13, 14, 16
 ringkas: Yang dipakai terakhir dilepas lebih dulu. Mesin sandi terkenal bekerja dengan aturan yang sama.
 pola: matematika
 sampul: gambar/sepatu.webp

@@ -1,6 +1,6 @@
 ---
 judul: Masukan yang Boleh
-soal: 4
+soal: 4 | 1
 ringkas: Kalkulator bisa menolak hitungan. Setiap fungsi juga punya masukan yang harus ditolaknya.
 pola: matematika
 sampul: gambar/kalkulator.webp

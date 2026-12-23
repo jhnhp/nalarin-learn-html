@@ -1,6 +1,6 @@
 ---
 judul: Meregangkan ke Samping
-soal: 9, 16
+soal: 9, 16 | 10, 16 | 6
 ringkas: Kalau x dikali 2, grafiknya bukan melebar, tetapi menyempit menjadi separuh. Dua pegas ini menunjukkan sebabnya.
 pola: matematika
 sampul: gambar/dua-pegas.webp

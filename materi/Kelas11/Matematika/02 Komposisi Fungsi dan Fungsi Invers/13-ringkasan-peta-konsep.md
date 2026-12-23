@@ -121,5 +121,5 @@ Pembahasan: Dari keluaran 7, masukannya bisa bilangan apa saja. Fungsi ini tidak
 :::
 
 :::kuis
-20 soal tentang domain, operasi fungsi, komposisi, dan fungsi invers. Setiap soal dilengkapi pembahasan.
+Ada 3 paket, masing-masing 20 soal dengan pembahasan, tentang domain, operasi fungsi, komposisi, dan fungsi invers. Kerjakan satu paket dulu, lalu pakai yang lain untuk latihan tambahan.
 :::

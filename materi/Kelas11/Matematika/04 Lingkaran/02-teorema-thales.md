@@ -1,6 +1,6 @@
 ---
 judul: Teorema Thales
-soal: 2
+soal: 2 | 7
 ringkas: Sudut keliling yang menghadap diameter selalu siku-siku. Dengan sebuah penggaris siku, pusat meja bundar bisa ditemukan.
 pola: matematika
 sampul: gambar/siku.webp

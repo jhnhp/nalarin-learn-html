@@ -1,5 +1,6 @@
 ---
 judul: Persamaan Lingkaran
+soal: | 2, 3 | 3, 4
 ringkas: Persamaan lingkaran adalah rumus jarak. Semua titiknya berjarak r dari pusat.
 pola: matematika
 sampul: gambar/menara.webp
@@ -23,7 +24,7 @@ meleset: Cukup. Kalau menaranya kira-kira di tengah, tidak ada kampung yang lebi
 :::
 
 :::info Pengayaan
-Pelajaran ini dan tiga pelajaran berikutnya tidak ada di buku Kelas 11 Edisi Revisi. Isinya bekal untuk [TKA Matematika Tingkat Lanjut](/TKA SMA/Matematika Tingkat Lanjut/06 Lingkaran#persamaan-dasar-lingkaran).
+Pelajaran ini dan tiga pelajaran berikutnya tidak ada di buku Kelas 11 Edisi Revisi. Isinya bekal untuk paket kuis 2 dan 3, serta [TKA Matematika Tingkat Lanjut](/TKA SMA/Matematika Tingkat Lanjut/06 Lingkaran#persamaan-dasar-lingkaran).
 :::
 
 ## Cari polanya | Pindahkan menaranya

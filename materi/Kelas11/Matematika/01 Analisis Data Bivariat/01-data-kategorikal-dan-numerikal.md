@@ -1,6 +1,6 @@
 ---
 judul: Label atau Angka?
-soal: 1
+soal: 1 | 1 | 1
 ringkas: Nomor punggung 7 dan 10 bisa dirata-ratakan. Hasilnya 8,5. Tetapi siapa pemain bernomor 8,5?
 pola: matematika
 sampul: gambar/kaus-bernomor.webp

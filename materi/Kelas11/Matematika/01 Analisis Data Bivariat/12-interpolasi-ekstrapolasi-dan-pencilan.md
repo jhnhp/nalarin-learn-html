@@ -1,6 +1,6 @@
 ---
 judul: Interpolasi dan Ekstrapolasi
-soal: 5, 19, 20
+soal: 5, 19, 20 | 19, 20 | 6, 20
 ringkas: Garis yang sangat cocok untuk anak berumur 6 sampai 12 tahun meramalkan tinggi 320 cm saat ia berumur 40.
 pola: matematika
 sampul: gambar/ukur-tinggi.webp

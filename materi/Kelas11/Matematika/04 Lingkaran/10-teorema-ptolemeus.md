@@ -1,6 +1,6 @@
 ---
 judul: Teorema Ptolemeus
-soal: 13
+soal: 13 | | 8
 ringkas: Pada segi empat tali busur, hasil kali kedua diagonal sama dengan jumlah hasil kali sisi yang berhadapan.
 pola: matematika
 sampul: gambar/kolam.webp

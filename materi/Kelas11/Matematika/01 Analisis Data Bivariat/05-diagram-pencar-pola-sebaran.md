@@ -1,6 +1,6 @@
 ---
 judul: Membaca Diagram Pencar
-soal: 4
+soal: 4 | 2, 4 | 4
 ringkas: Enam lilin yang sama dipadamkan pada waktu yang berbeda. Sisa panjangnya bercerita tentang lama menyalanya.
 pola: matematika
 sampul: gambar/lilin-sisa.webp

@@ -1,6 +1,6 @@
 ---
 judul: Garis Singgung Lingkaran
-soal: 3, 7, 17
+soal: 3, 7, 17 | 13
 ringkas: Garis yang hanya menyentuh lingkaran di satu titik selalu tegak lurus dengan jari-jari di titik itu.
 pola: matematika
 sampul: gambar/mercusuar.webp
