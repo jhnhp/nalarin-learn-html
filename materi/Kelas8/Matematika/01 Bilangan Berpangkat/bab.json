@@ -7,8 +7,11 @@
     {
       "id": "konsep-pangkat-bulat-positif",
       "title": "Pangkat sebagai Perkalian Berulang",
-      "kind": "artikel",
-      "duration": "5 menit",
+      "kind": "simulasi",
+      "duration": "13 menit",
+      "ringkas": "Lipat kertas beberapa puluh kali dan tebalnya bisa melewati Bulan. Cari tahu kenapa bilangannya membesar secepat itu.",
+      "pola": "matematika",
+      "skrip": "berpangkat",
       "soal": [
         [
           5,
@@ -17,8 +20,59 @@
       ],
       "blocks": [
         {
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Berapa lipatan sampai ke Bulan?"
+        },
+        {
           "type": "text",
-          "html": "<p>Ambil selembar kertas, lalu lipat menjadi dua. Sekarang ada 2 lapis. Lipat lagi, ada 4 lapis. Berapa lapis setelah 6 kali dilipat?</p>"
+          "html": "<p>Selembar kertas tebalnya kira-kira 0,1&nbsp;mm. Lipat dua, lalu lipat lagi, dan lagi. Andaikan kertasnya cukup lebar untuk dilipat terus.</p>"
+        },
+        {
+          "type": "tebak",
+          "id": "bulan",
+          "question": "<p>Jarak Bumi ke Bulan sekitar 384.400&nbsp;km. Kira-kira berapa lipatan supaya tumpukannya setebal itu?</p>",
+          "options": [
+            "Puluhan",
+            "Ribuan",
+            "Jutaan"
+          ],
+          "benar": 0,
+          "terbukti": "Cukup 42 lipatan. Buktikan sendiri dengan alat di bawah.",
+          "meleset": "Ternyata cukup 42 lipatan. Buktikan sendiri dengan alat di bawah."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Lipat, lalu hitung lapisannya"
+        },
+        {
+          "type": "alat",
+          "nama": "lipat",
+          "title": "Tumpukan kertas yang terus dilipat",
+          "caption": "<p>Di tangga ini, naik satu lipatan berarti tebalnya menjadi dua kali lipat.</p>",
+          "misi": [
+            {
+              "k": "monas",
+              "t": "Temukan lipatan pertama yang membuat tumpukan lebih tinggi dari Monas"
+            },
+            {
+              "k": "bulan",
+              "t": "Temukan lipatan pertama yang membuat tumpukan melewati Bulan"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Tinggi <a href=\"https://www.indonesia.travel/id-id/muslim-friendly-travel/attraction/monumen-nasional/\">Monas</a> dan <a href=\"https://www.aljazeera.com/news/2020/12/8/mt-everest-nepal-china-announce-revised-height-at-8848-metres\">Gunung Everest</a> serta <a href=\"https://science.nasa.gov/moon/facts/\">jarak Bulan</a> dibulatkan. Kertas sungguhan jauh lebih sulit dilipat. Pada 2002, seorang siswa SMA di Amerika Serikat berhasil <a href=\"https://www.sciencenews.org/article/folding-paper-half-twelve-times\">melipatnya 12 kali</a>.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Setiap lipatan mengalikan dengan 2"
         },
         {
           "type": "image",
@@ -29,7 +83,23 @@
         },
         {
           "type": "text",
-          "html": "<p>Setiap lipatan mengalikan banyak lapisan dengan 2. Setelah 6 lipatan, banyak lapisannya</p>\n\\[2 \\times 2 \\times 2 \\times 2 \\times 2 \\times 2 = 64\\]\n<p>Bayangkan menulisnya untuk 20 lipatan. Supaya singkat, perkalian berulang ditulis dengan <b>pangkat</b>: \\(2^6 = 64\\).</p>"
+          "html": "<p>Lipatan tidak <i>menambah</i> 2 lapis, tetapi <i>mengalikan</i> dengan 2. Setelah 6 lipatan ada \\(2 \\times 2 \\times 2 \\times 2 \\times 2 \\times 2 = 64\\) lapis. Supaya singkat, perkalian berulang ini ditulis \\(2^6\\).</p>"
+        },
+        {
+          "type": "alat",
+          "nama": "tanda",
+          "title": "Bagaimana kalau yang dikalikan negatif?",
+          "caption": "<p>Naikkan pangkatnya satu per satu, lalu perhatikan sisi mana yang didatangi titiknya.</p>"
+        },
+        {
+          "type": "text",
+          "html": "<p>Setiap dua faktor negatif menghasilkan bilangan positif. Jadi pangkat <b>genap</b> memberi hasil positif, dan pangkat <b>ganjil</b> memberi hasil negatif.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Pangkat menghitung banyaknya faktor"
         },
         {
           "type": "callout",
@@ -38,34 +108,85 @@
           "html": "\\[a^n = \\underbrace{a \\times a \\times \\dots \\times a}_{n \\text{ faktor}}\\]\n<p>\\(a\\) disebut <b>bilangan pokok</b> (basis), dan \\(n\\) disebut <b>pangkat</b> (eksponen).</p>"
         },
         {
-          "type": "text",
-          "html": "<p>Pangkat menghitung <i>banyaknya faktor</i>. Jadi \\(2^6\\) bukan \\(2 \\times 6\\).</p>"
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Dari melihat sampai bisa sendiri",
+          "utama": true
         },
         {
-          "type": "h",
-          "text": "Kalau bilangan pokoknya negatif"
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Ragi di adonan",
+              "question": "<p>Misalkan banyak sel ragi menjadi dua kali lipat setiap 90 menit. Mula-mula ada 10 sel. Berapa banyaknya setelah 6 jam?</p>",
+              "steps": [
+                "<p>Samakan satuannya: 6 jam = 360 menit.</p>",
+                "<p>Hitung berapa kali menjadi dua kali lipat: \\(360 : 90 = 4\\) kali.</p>",
+                "<p>Empat kali dikali 2 berarti dikali \\(2^4 = 16\\).</p>",
+                "<p>Kalikan dengan jumlah awalnya: \\(10 \\times 16 = 160\\) sel.</p>"
+              ]
+            },
+            {
+              "judul": "Pesan berantai",
+              "question": "<p>Rani mengirim undangan ke 3 teman. Setiap penerima meneruskannya ke 3 orang baru. Berapa orang baru yang menerima undangan pada putaran ke-4?</p>",
+              "steps": [
+                "<p>Putaran ke-1 ada 3 orang. Setiap putaran, banyaknya dikali [[3]].</p>",
+                "<p>Pada putaran ke-4 ada [[4]] faktor 3.</p>",
+                "<p>Jadi ada \\(3^4 =\\) [[81]] orang baru.</p>"
+              ]
+            },
+            {
+              "judul": "Kertas yang dipotong",
+              "question": "<p>Selembar kertas dipotong menjadi 4 bagian. Setiap bagian dipotong lagi menjadi 4, dan seterusnya. Berapa potong kertas setelah 3 kali memotong?</p>",
+              "jawab": "64",
+              "satuan": "potong",
+              "keliru": [
+                {
+                  "jawab": "12",
+                  "html": "Itu \\(4 \\times 3\\). Setiap kali memotong, banyaknya <b>dikali</b> 4."
+                },
+                {
+                  "jawab": "81",
+                  "html": "Itu \\(3^4\\). Bilangan pokoknya 4, karena setiap potongan menjadi 4 bagian."
+                },
+                {
+                  "jawab": "16",
+                  "html": "Itu baru dua kali memotong."
+                }
+              ],
+              "bahas": "Ada tiga faktor 4, jadi \\(4^3 = 4 \\times 4 \\times 4 = 64\\) potong."
+            }
+          ]
         },
         {
-          "type": "text",
-          "html": "<p>Perhatikan tanda hasilnya:</p>\n<table><thead><tr><th>Pangkat</th><th>Perkalian</th><th class=\"kanan\">Hasil</th></tr></thead><tbody><tr><td>\\((-2)^1\\)</td><td>\\(-2\\)</td><td class=\"kanan\">\\(-2\\)</td></tr><tr><td>\\((-2)^2\\)</td><td>\\((-2)(-2)\\)</td><td class=\"kanan\">\\(4\\)</td></tr><tr><td>\\((-2)^3\\)</td><td>\\((-2)(-2)(-2)\\)</td><td class=\"kanan\">\\(-8\\)</td></tr><tr><td>\\((-2)^4\\)</td><td>\\((-2)(-2)(-2)(-2)\\)</td><td class=\"kanan\">\\(16\\)</td></tr></tbody></table>\n<p>Tandanya bergantian, karena setiap dua faktor negatif menghasilkan bilangan positif. Pangkat <b>genap</b> memberi hasil positif, dan pangkat <b>ganjil</b> memberi hasil negatif.</p>"
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Dua hal yang sering tertukar"
         },
         {
-          "type": "callout",
-          "variant": "awas",
-          "title": "Tanda kurung mengubah hasil",
-          "html": "<p>\\((-5)^2 = (-5) \\times (-5) = 25\\), tetapi \\(-5^2 = -(5 \\times 5) = -25\\). Tanpa kurung, yang dipangkatkan hanya angka 5.</p>"
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Pangkat bukan perkalian biasa",
+              "salah": "\\(2^6 = 2 \\times 6\\)",
+              "benar": "\\(2^6\\) berarti enam faktor 2, hasilnya 64",
+              "html": "<p>Pangkat memberi tahu <i>berapa kali</i> bilangan pokoknya dipakai sebagai faktor.</p>"
+            },
+            {
+              "judul": "Tanda kurung mengubah hasil",
+              "salah": "\\(-5^2 = 25\\)",
+              "benar": "\\((-5)^2 = 25\\), sedangkan \\(-5^2 = -25\\)",
+              "html": "<p>Tanpa kurung, yang dipangkatkan hanya angka 5. Tanda minusnya dipasang sesudahnya.</p>"
+            }
+          ]
         },
         {
-          "type": "example",
-          "title": "Contoh: ragi di adonan roti",
-          "question": "<p>Di adonan yang hangat, banyak sel ragi menjadi dua kali lipat kira-kira setiap 90 menit. Mula-mula ada 10 sel ragi. Berapa banyaknya setelah 6 jam?</p>",
-          "steps": [
-            "Samakan satuannya: 6 jam = 360 menit.",
-            "Hitung berapa kali menjadi dua kali lipat: \\(360 : 90 = 4\\) kali.",
-            "Empat kali dikali 2 berarti dikali \\(2^4 = 16\\).",
-            "Kalikan dengan jumlah awalnya: \\(10 \\times 2^4 = 10 \\times 16 = 160\\)."
-          ],
-          "answer": "160 sel ragi"
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
@@ -82,24 +203,27 @@
         },
         {
           "type": "check",
-          "question": "<p>Rani mengirim undangan ke 3 teman. Setiap teman meneruskannya ke 3 orang baru, dan begitu seterusnya. Berapa orang baru yang menerima undangan pada putaran ke-4?</p>",
+          "question": "<p>Tumpukan kertas yang sudah dilipat 10 kali dilipat sekali lagi. Apa yang terjadi pada tebalnya?</p>",
           "options": {
-            "A": "\\(12\\)",
-            "B": "\\(27\\)",
-            "C": "\\(64\\)",
-            "D": "\\(81\\)"
+            "A": "Bertambah 2 lapis",
+            "B": "Bertambah 0,1&nbsp;mm",
+            "C": "Menjadi 11 kali tebal semula",
+            "D": "Menjadi dua kali lipat"
           },
           "answer": "D",
-          "hint": "Putaran ke-1 ada 3 orang, putaran ke-2 ada \\(3 \\times 3\\) orang.",
-          "explanation": "Pada putaran ke-4 ada \\(3^4 = 3 \\times 3 \\times 3 \\times 3 = 81\\) orang. \\(12\\) muncul kalau 3 dikalikan 4, dan \\(64\\) adalah \\(4^3\\)."
+          "hint": "Bandingkan \\(2^{10}\\) dan \\(2^{11}\\).",
+          "explanation": "\\(2^{11} = 2^{10} \\times 2\\). Berapa pun tebalnya sekarang, satu lipatan lagi mengalikannya dengan 2."
         }
       ]
     },
     {
       "id": "sifat-perkalian-pembagian-pangkat",
       "title": "Mengalikan dan Membagi Pangkat",
-      "kind": "artikel",
-      "duration": "6 menit",
+      "kind": "simulasi",
+      "duration": "12 menit",
+      "ringkas": "Mengalikan 625 dengan 25 bisa selesai tanpa berhitung panjang. Kuncinya ada di banyaknya faktor.",
+      "pola": "matematika",
+      "skrip": "berpangkat",
       "soal": [
         [
           1,
@@ -111,8 +235,55 @@
       ],
       "blocks": [
         {
-          "type": "text",
-          "html": "<p>Berapa hasil \\(5^4 \\times 5^2\\)? Kamu bisa menghitung \\(625 \\times 25\\), tetapi ada jalan yang jauh lebih singkat: hitung saja banyak faktornya.</p>"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Bisakah \\(625 \\times 25\\) dihitung dengan menjumlahkan?"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>\\(625 = 5^4\\) dan \\(25 = 5^2\\). Kalau keduanya dikalikan, hasilnya 5 pangkat berapa?</p>"
+        },
+        {
+          "type": "tebak",
+          "id": "kali",
+          "question": "<p>Pilih dugaanmu. Setelah itu, coba susun faktornya di alat.</p>",
+          "options": [
+            "\\(5^8\\), pangkatnya dikalikan",
+            "\\(5^6\\), pangkatnya dijumlahkan",
+            "\\(25^6\\), bilangan pokoknya ikut dikalikan"
+          ],
+          "benar": 1,
+          "terbukti": "Empat faktor 5 digabung dengan dua faktor 5 menjadi enam faktor 5.",
+          "meleset": "Coba hitung kotaknya di alat: empat faktor 5 digabung dengan dua faktor 5 menjadi enam faktor 5."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Gabungkan atau coret faktornya"
+        },
+        {
+          "type": "alat",
+          "nama": "faktor",
+          "title": "Faktor 5 yang berjajar",
+          "caption": "<p>Ubah kedua pangkatnya, lalu ganti operasinya. Hitung kotak yang tersisa.</p>",
+          "misi": [
+            {
+              "k": "gabung",
+              "t": "Buat \\(5^9\\) dari perkalian"
+            },
+            {
+              "k": "coret",
+              "t": "Buat \\(5^3\\) dari pembagian"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Pangkat hanya menghitung faktor"
         },
         {
           "type": "image",
@@ -126,43 +297,28 @@
           "html": "<p>Saat dikalikan, faktornya digabung sehingga pangkatnya <b>dijumlahkan</b>. Saat dibagi, faktor yang sama dicoret sehingga pangkatnya <b>dikurangkan</b>.</p>"
         },
         {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Bilangan pokoknya harus sama"
+        },
+        {
           "type": "callout",
           "variant": "rumus",
           "title": "Pangkat dengan bilangan pokok yang sama",
           "html": "\\[a^m \\times a^n = a^{m+n}\\]\n\\[\\frac{a^m}{a^n} = a^{m-n}, \\quad a \\ne 0\\]"
         },
         {
-          "type": "callout",
-          "variant": "awas",
-          "title": "Tiga kesalahan yang sering terjadi",
-          "html": "<ul><li>Pangkat dijumlahkan, bukan dikalikan: \\(5^4 \\times 5^2 = 5^6\\), bukan \\(5^8\\).</li><li>Bilangan pokoknya tetap: \\(5^4 \\times 5^2\\) bukan \\(25^6\\).</li><li>Bilangan pokok yang berbeda tidak bisa digabung: \\(2^3 \\times 5^2\\) dibiarkan saja.</li></ul>"
-        },
-        {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Sederhanakan \\(\\dfrac{7^5 \\times 7^4}{7^6}\\), lalu hitung nilainya.</p>",
-          "steps": [
-            "Kalikan dulu bagian atasnya: \\(7^5 \\times 7^4 = 7^{5+4} = 7^9\\).",
-            "Bagi dengan bagian bawahnya: \\(\\dfrac{7^9}{7^6} = 7^{9-6} = 7^3\\).",
-            "Hitung nilainya: \\(7^3 = 7 \\times 7 \\times 7 = 343\\)."
-          ],
-          "answer": "\\(7^3 = 343\\)"
-        },
-        {
-          "type": "h",
-          "text": "Memori komputer dan pangkat 2"
-        },
-        {
           "type": "text",
-          "html": "<p>Komputer menghitung memori dengan pangkat 2. Setiap naik satu satuan, nilainya dikali \\(2^{10} = 1.024\\): 1&nbsp;KB = \\(2^{10}\\) byte, 1&nbsp;MB = \\(2^{10}\\) KB, dan 1&nbsp;GB = \\(2^{10}\\) MB.</p>"
+          "html": "<p>Kalau bilangan pokoknya berbeda, samakan dulu. Misalnya \\(9 \\times 3^4 = 3^2 \\times 3^4 = 3^6\\). Kalau tidak bisa disamakan, seperti \\(2^3 \\times 5^2\\), biarkan saja.</p>"
         },
         {
           "type": "example",
-          "title": "Contoh: lagu di flashdisk",
-          "question": "<p>Flashdisk Bima berkapasitas 16&nbsp;GB. Satu lagu berukuran sekitar 8&nbsp;MB. Berapa lagu yang muat?</p>",
+          "title": "Lagu di flashdisk",
+          "question": "<p>Flashdisk Bima berkapasitas 16&nbsp;GB. Satu lagu berukuran sekitar 8&nbsp;MB. Berapa lagu yang muat? Di komputer, setiap naik satu satuan memori nilainya dikali \\(2^{10}\\): 1&nbsp;KB = \\(2^{10}\\) byte, 1&nbsp;MB = \\(2^{10}\\) KB, dan 1&nbsp;GB = \\(2^{10}\\) MB.</p>",
           "steps": [
             "Tulis semuanya sebagai pangkat 2: \\(16 = 2^4\\) dan \\(8 = 2^3\\).",
-            "Ubah GB menjadi MB: \\(16 \\text{ GB} = 2^4 \\times 2^{10} \\text{ MB} = 2^{14} \\text{ MB}\\).",
+            "Ubah GB menjadi MB: \\(2^4 \\times 2^{10} = 2^{14}\\) MB.",
             "Bagi dengan ukuran satu lagu: \\(\\dfrac{2^{14}}{2^3} = 2^{11}\\).",
             "Hitung nilainya: \\(2^{11} = 2^{10} \\times 2 = 2.048\\)."
           ],
@@ -172,7 +328,93 @@
           "type": "callout",
           "variant": "info",
           "title": "Catatan buku",
-          "html": "<p>Soal nomor 5 di halaman 40 menulis 1&nbsp;GB = \\(2^{10}\\) byte. Itu keliru, karena \\(2^{10}\\) byte baru 1&nbsp;KB.</p>"
+          "html": "<p>Soal nomor 5 di halaman 40 menulis 1&nbsp;GB = \\(2^{10}\\) byte. Itu keliru, karena \\(2^{10}\\) byte baru 1&nbsp;KB. Naik dua satuan lagi, faktornya digabung menjadi \\(2^{10} \\times 2^{10} \\times 2^{10}\\).</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Dari melihat sampai bisa sendiri",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Kali dan bagi sekaligus",
+              "question": "<p>Sederhanakan \\(\\dfrac{7^5 \\times 7^4}{7^6}\\), lalu hitung nilainya.</p>",
+              "steps": [
+                "<p>Kalikan dulu bagian atasnya: \\(7^5 \\times 7^4 = 7^{5+4} = 7^9\\).</p>",
+                "<p>Bagi dengan bagian bawahnya: \\(\\dfrac{7^9}{7^6} = 7^{9-6} = 7^3\\).</p>",
+                "<p>Hitung nilainya: \\(7^3 = 343\\).</p>"
+              ]
+            },
+            {
+              "judul": "Samakan bilangan pokoknya",
+              "question": "<p>Sederhanakan \\(\\dfrac{8 \\times 2^6}{2^5}\\) menjadi satu pangkat 2.</p>",
+              "steps": [
+                "<p>Tulis 8 sebagai pangkat 2: \\(8 = 2^n\\) dengan \\(n =\\) [[3]]</p>",
+                "<p>Bagian atasnya menjadi 2 pangkat [[9]]</p>",
+                "<p>Setelah dibagi \\(2^5\\), hasilnya 2 pangkat [[4]]</p>",
+                "<p>Nilainya [[16]]</p>"
+              ]
+            },
+            {
+              "judul": "Giliranmu",
+              "question": "<p>Berapa nilai \\(\\dfrac{10^7 \\times 10^2}{10^6}\\)?</p>",
+              "jawab": "1000",
+              "keliru": [
+                {
+                  "jawab": "3",
+                  "html": "Itu pangkatnya. Yang ditanya nilainya, \\(10^3\\)."
+                },
+                {
+                  "jawab": "100000000",
+                  "html": "Sepertinya pangkat 7 dan 2 dikalikan. Saat bilangannya dikalikan, pangkatnya dijumlahkan."
+                },
+                {
+                  "jawab": "30",
+                  "html": "\\(10^3\\) bukan \\(10 \\times 3\\)."
+                }
+              ],
+              "bahas": "\\(10^{7+2-6} = 10^3 = 1.000\\)."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Yang berubah hanya pangkatnya"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Pangkat dikalikan",
+              "salah": "\\(5^4 \\times 5^2 = 5^8\\)",
+              "benar": "\\(5^4 \\times 5^2 = 5^6\\)",
+              "html": "<p>Faktornya digabung, jadi banyaknya dijumlahkan: \\(4 + 2\\).</p>"
+            },
+            {
+              "judul": "Bilangan pokok ikut dikalikan",
+              "salah": "\\(5^4 \\times 5^2 = 25^6\\)",
+              "benar": "Bilangan pokoknya tetap 5",
+              "html": "<p>Semua kotak tadi tetap berisi angka 5, tidak ada yang menjadi 25.</p>"
+            },
+            {
+              "judul": "Penjumlahan ikut digabung",
+              "salah": "\\(5^4 + 5^2 = 5^6\\)",
+              "benar": "\\(5^4 + 5^2 = 625 + 25 = 650\\)",
+              "html": "<p>Aturan ini hanya untuk perkalian dan pembagian.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
@@ -205,8 +447,11 @@
     {
       "id": "sifat-pemangkatan-bilangan",
       "title": "Pangkat dari Pangkat",
-      "kind": "artikel",
-      "duration": "6 menit",
+      "kind": "simulasi",
+      "duration": "11 menit",
+      "ringkas": "Pangkat di dalam kurung bertemu pangkat di luar kurung. Dijumlahkan atau dikalikan? Susun kelompoknya dan lihat sendiri.",
+      "pola": "matematika",
+      "skrip": "berpangkat",
       "soal": [
         [
           7,
@@ -215,8 +460,42 @@
       ],
       "blocks": [
         {
-          "type": "text",
-          "html": "<p>Apa artinya \\((5^2)^3\\)? Pangkat 3 di luar kurung berarti ada tiga faktor. Setiap faktornya adalah \\(5^2\\), yang berisi dua angka 5.</p>"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Lima kuadrat, lalu dipangkatkan tiga"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Dua soal ini mirip: \\(5^2 \\times 5^3\\) dan \\((5^2)^3\\). Kenapa hasilnya berbeda?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Kelompok di dalam kelompok"
+        },
+        {
+          "type": "alat",
+          "nama": "kelompok",
+          "title": "Susun kelompok faktor 5",
+          "caption": "<p>Pangkat di dalam kurung adalah isi satu kelompok. Pangkat di luar kurung adalah banyaknya kelompok.</p>",
+          "misi": [
+            {
+              "k": "empat",
+              "t": "Buat \\(5^{12}\\) dengan 4 kelompok"
+            },
+            {
+              "k": "tiga",
+              "t": "Buat \\(5^{12}\\) lagi, kali ini dengan 3 kelompok"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Hitung isi semua kelompoknya"
         },
         {
           "type": "image",
@@ -227,7 +506,13 @@
         },
         {
           "type": "text",
-          "html": "<p>Tiga kelompok berisi dua faktor menghasilkan \\(3 \\times 2 = 6\\) faktor. Jadi pangkatnya <b>dikalikan</b>: \\((5^2)^3 = 5^6\\).</p>\n<p>Kalau di dalam kurung ada perkalian, setiap faktornya ikut dipangkatkan:</p>\n\\[(2 \\times 5)^3 = (2 \\times 5)(2 \\times 5)(2 \\times 5) = 2^3 \\times 5^3\\]"
+          "html": "<p>Tiga kelompok berisi dua faktor menghasilkan \\(3 \\times 2 = 6\\) faktor. Jadi pangkatnya <b>dikalikan</b>: \\((5^2)^3 = 5^6\\). Pada \\(5^2 \\times 5^3\\) tidak ada kelompok yang diulang, hanya digabung, sehingga hasilnya \\(5^5\\).</p>\n<p>Kalau di dalam kurung ada perkalian, setiap faktornya ikut dipangkatkan:</p>\n\\[(2 \\times 5)^3 = (2 \\times 5)(2 \\times 5)(2 \\times 5) = 2^3 \\times 5^3\\]"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Tiga aturan dari satu ide"
         },
         {
           "type": "callout",
@@ -236,33 +521,12 @@
           "html": "\\[\\left(a^m\\right)^n = a^{m \\times n}\\]\n\\[(a \\times b)^n = a^n \\times b^n\\]\n\\[\\left(\\frac{a}{b}\\right)^n = \\frac{a^n}{b^n}, \\quad b \\ne 0\\]"
         },
         {
-          "type": "callout",
-          "variant": "awas",
-          "title": "Angka di depan huruf ikut dipangkatkan",
-          "html": "<p>\\((3x)^2 = 3^2 \\times x^2 = 9x^2\\), bukan \\(3x^2\\).</p>"
-        },
-        {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Sederhanakan \\((3x^2)^3 \\times x^5\\).</p>",
-          "steps": [
-            "Pangkatkan setiap faktor di dalam kurung: \\((3x^2)^3 = 3^3 \\times (x^2)^3\\).",
-            "Kalikan pangkatnya: \\((x^2)^3 = x^6\\), sehingga hasilnya \\(27x^6\\).",
-            "Kalikan dengan \\(x^5\\): \\(27x^6 \\times x^5 = 27x^{11}\\)."
-          ],
-          "answer": "\\(27x^{11}\\)"
-        },
-        {
-          "type": "h",
-          "text": "Mencari pangkat yang belum diketahui"
-        },
-        {
           "type": "text",
-          "html": "<p>Kalau dua bilangan berpangkat nilainya sama dan bilangan pokoknya juga sama, pangkatnya pasti sama. Jadi untuk mencari pangkat, <b>samakan dulu bilangan pokoknya</b>.</p>"
+          "html": "<p>Aturan ini juga berguna untuk mencari pangkat yang belum diketahui. Kalau dua bilangan berpangkat nilainya sama dan bilangan pokoknya sama (positif dan bukan 1), pangkatnya pasti sama. Jadi, <b>samakan dulu bilangan pokoknya</b>.</p>"
         },
         {
           "type": "example",
-          "title": "Contoh soal",
+          "title": "Mencari pangkat yang hilang",
           "question": "<p>Tentukan nilai \\(x\\) jika \\(9^x = 3^{x+4}\\).</p>",
           "steps": [
             "Tulis \\(9\\) sebagai pangkat 3: \\(9 = 3^2\\), sehingga \\(9^x = (3^2)^x = 3^{2x}\\).",
@@ -271,6 +535,85 @@
             "Periksa: \\(9^4 = 6.561\\) dan \\(3^{4+4} = 3^8 = 6.561\\). Cocok."
           ],
           "answer": "\\(x = 4\\)"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Dari melihat sampai bisa sendiri",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Angka dan huruf di dalam kurung",
+              "question": "<p>Sederhanakan \\((3x^2)^3 \\times x^5\\).</p>",
+              "steps": [
+                "<p>Pangkatkan setiap faktor di dalam kurung: \\((3x^2)^3 = 3^3 \\times (x^2)^3\\).</p>",
+                "<p>Kalikan pangkatnya: \\((x^2)^3 = x^6\\), sehingga hasilnya \\(27x^6\\).</p>",
+                "<p>Kalikan dengan \\(x^5\\): \\(27x^6 \\times x^5 = 27x^{11}\\).</p>"
+              ]
+            },
+            {
+              "judul": "Isi langkahnya",
+              "question": "<p>Sederhanakan \\((5p^3)^2 \\times p\\).</p>",
+              "steps": [
+                "<p>Kuadratkan angkanya: \\(5^2 =\\) [[25]]</p>",
+                "<p>Kalikan pangkat hurufnya: \\((p^3)^2\\) menjadi \\(p\\) pangkat [[6]]</p>",
+                "<p>Huruf \\(p\\) di belakang sama dengan \\(p^1\\). Pangkat \\(p\\) seluruhnya [[7]]</p>"
+              ]
+            },
+            {
+              "judul": "Cari pangkatnya",
+              "question": "<p>Diketahui \\(4^x = 2^{10}\\). Berapa nilai \\(x\\)?</p>",
+              "jawab": "5",
+              "keliru": [
+                {
+                  "jawab": "10",
+                  "html": "Bilangan pokoknya belum sama. Tulis dulu 4 sebagai \\(2^2\\)."
+                },
+                {
+                  "jawab": "8",
+                  "html": "Pangkatnya dikalikan, bukan dijumlahkan: \\((2^2)^x = 2^{2x}\\)."
+                },
+                {
+                  "jawab": "20",
+                  "html": "Persamaannya \\(2x = 10\\), jadi 10 dibagi 2."
+                }
+              ],
+              "bahas": "\\(4^x = (2^2)^x = 2^{2x}\\), jadi \\(2x = 10\\) dan \\(x = 5\\)."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Yang di dalam kurung ikut semua"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Angka di depan huruf tertinggal",
+              "salah": "\\((3x)^2 = 3x^2\\)",
+              "benar": "\\((3x)^2 = 9x^2\\)",
+              "html": "<p>Ada dua kelompok \\(3x\\), jadi angka 3 juga muncul dua kali.</p>"
+            },
+            {
+              "judul": "Pangkat dijumlahkan",
+              "salah": "\\((5^2)^3 = 5^5\\)",
+              "benar": "\\((5^2)^3 = 5^6\\)",
+              "html": "<p>Dijumlahkan hanya kalau dua bilangan berpangkat dikalikan.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
@@ -304,7 +647,9 @@
       "id": "pangkat-nol-dan-negatif",
       "title": "Pangkat Nol dan Pangkat Negatif",
       "kind": "simulasi",
-      "duration": "7 menit",
+      "duration": "10 menit",
+      "ringkas": "Tidak ada \"nol faktor\" atau \"minus dua faktor\". Lalu apa arti pangkat nol dan negatif? Ikuti tangganya turun.",
+      "pola": "matematika",
       "soal": [
         [
           2,
@@ -313,8 +658,41 @@
       ],
       "blocks": [
         {
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Apa arti dua pangkat nol?"
+        },
+        {
           "type": "text",
-          "html": "<p>\\(2^3\\) berarti ada tiga faktor 2. Lalu apa arti \\(2^0\\)? Dan apa mungkin ada \\(2^{-1}\\), padahal tidak ada \"minus satu faktor\"? Jangan menebak dulu. Ikuti polanya.</p>"
+          "html": "<p>\\(2^3\\) berarti ada tiga faktor 2. Lalu apa arti \\(2^0\\)? Dan apa mungkin ada \\(2^{-1}\\)?</p>"
+        },
+        {
+          "type": "tebak",
+          "id": "nol",
+          "question": "<p>Menurutmu, berapa nilai \\(2^0\\)?</p>",
+          "options": [
+            "0",
+            "1",
+            "2",
+            "Tidak ada nilainya"
+          ],
+          "benar": 1,
+          "terbukti": "Setiap turun satu pangkat, nilainya dibagi 2. Dari \\(2^1 = 2\\) turun menjadi 1.",
+          "meleset": "Setiap turun satu pangkat, nilainya dibagi 2. Dari \\(2^1 = 2\\) turun menjadi 1, jadi \\(2^0 = 1\\)."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Turunkan pangkatnya satu per satu"
+        },
+        {
+          "type": "sim",
+          "src": "sim/pola-pangkat.html",
+          "title": "Pola bilangan berpangkat",
+          "height": 640,
+          "caption": "Ganti bilangan pokoknya menjadi 10, lalu turunkan pangkatnya sampai −3. Berapa nilainya? Coba juga dengan bilangan pokok −2."
         },
         {
           "type": "image",
@@ -324,8 +702,20 @@
           "width": 520
         },
         {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Aturan lama tetap harus cocok"
+        },
+        {
           "type": "text",
-          "html": "<p>Setiap kali pangkatnya berkurang 1, nilainya dibagi 2. Pola itu tidak berhenti di \\(2^1\\). Anak tangga berikutnya \\(2 : 2 = 1\\), jadi \\(2^0 = 1\\). Turun lagi, \\(1 : 2 = \\frac12\\), jadi \\(2^{-1} = \\frac12\\).</p>"
+          "html": "<p>\\(\\dfrac{5^3}{5^3}\\) pasti bernilai 1, karena bilangan dibagi dirinya sendiri. Menurut aturan pembagian, hasilnya \\(5^{3-3} = 5^0\\). Supaya kedua cara cocok, \\(5^0\\) harus 1.</p>\n<p>Sekarang \\(\\dfrac{5^2}{5^3}\\). Dua pasang faktor dicoret, tersisa satu faktor 5 <b>di bawah</b>: \\(\\dfrac15\\). Menurut aturan pembagian, hasilnya \\(5^{2-3} = 5^{-1}\\).</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Minus di pangkat berarti kebalikan"
         },
         {
           "type": "callout",
@@ -334,36 +724,8 @@
           "html": "\\[a^0 = 1\\]\n\\[a^{-n} = \\frac{1}{a^n}\\]\n<p>Berlaku untuk semua \\(a \\ne 0\\), karena kita tidak bisa membagi dengan nol.</p>"
         },
         {
-          "type": "text",
-          "html": "<p>Sifat pembagian memberi jawaban yang sama. \\(\\dfrac{5^3}{5^3}\\) pasti bernilai 1, dan menurut sifat pembagian hasilnya \\(5^{3-3} = 5^0\\).</p>"
-        },
-        {
-          "type": "sim",
-          "src": "sim/pola-pangkat.html",
-          "title": "Turunkan pangkatnya satu per satu",
-          "height": 640,
-          "caption": "Ganti bilangan pokoknya menjadi 10, lalu turunkan pangkatnya sampai −3. Berapa nilainya? Coba juga dengan bilangan pokok −2."
-        },
-        {
-          "type": "callout",
-          "variant": "awas",
-          "title": "Pangkat negatif bukan bilangan negatif",
-          "html": "<p>\\(2^{-3} = \\dfrac{1}{2^3} = \\dfrac18\\), bukan \\(-8\\). Tanda minus di pangkat berarti <i>kebalikan</i>.</p>"
-        },
-        {
           "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Tentukan nilai \\(2^{-3} + 7^0\\).</p>",
-          "steps": [
-            "Pangkat negatif menjadi kebalikan: \\(2^{-3} = \\dfrac{1}{2^3} = \\dfrac18\\).",
-            "Pangkat nol bernilai 1: \\(7^0 = 1\\).",
-            "Jumlahkan: \\(\\dfrac18 + 1 = 1\\dfrac18\\)."
-          ],
-          "answer": "\\(1\\frac18\\)"
-        },
-        {
-          "type": "example",
-          "title": "Contoh soal",
+          "title": "Dua huruf sekaligus",
           "question": "<p>Tulis \\(\\dfrac{p^{-3}q^2}{p^2q^{-4}}\\) tanpa pangkat negatif.</p>",
           "steps": [
             "Kurangkan pangkat \\(p\\): \\(p^{-3-2} = p^{-5}\\).",
@@ -371,6 +733,86 @@
             "Ubah pangkat negatifnya: \\(p^{-5}q^6 = \\dfrac{q^6}{p^5}\\)."
           ],
           "answer": "\\(\\dfrac{q^6}{p^5}\\)"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Dari melihat sampai bisa sendiri",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Negatif dan nol bersama",
+              "question": "<p>Tentukan nilai \\(2^{-3} + 7^0\\).</p>",
+              "steps": [
+                "<p>Pangkat negatif menjadi kebalikan: \\(2^{-3} = \\dfrac{1}{2^3} = \\dfrac18\\).</p>",
+                "<p>Pangkat nol bernilai 1: \\(7^0 = 1\\).</p>",
+                "<p>Jumlahkan: \\(\\dfrac18 + 1 = 1\\dfrac18\\).</p>"
+              ]
+            },
+            {
+              "judul": "Isi langkahnya",
+              "question": "<p>Tulis \\(10^{-2} + 10^0\\) sebagai bilangan desimal.</p>",
+              "steps": [
+                "<p>\\(10^{-2}\\) adalah kebalikan dari [[100]]</p>",
+                "<p>Dalam desimal, nilainya [[0,01]]</p>",
+                "<p>\\(10^0 =\\) [[1]]</p>",
+                "<p>Jumlahnya [[1,01]]</p>"
+              ]
+            },
+            {
+              "judul": "Giliranmu",
+              "question": "<p>Berapa nilai \\(\\dfrac{3^2}{3^{-1}}\\)?</p>",
+              "jawab": "27",
+              "keliru": [
+                {
+                  "jawab": "3",
+                  "html": "Kamu menghitung \\(3^{2-1}\\). Mengurangi \\(-1\\) sama dengan menambah 1."
+                },
+                {
+                  "jawab": "-27",
+                  "html": "Pangkat negatif tidak membuat bilangannya negatif."
+                },
+                {
+                  "jawab": "9",
+                  "html": "Itu baru \\(3^2\\). Pembaginya \\(3^{-1} = \\frac13\\), dan membagi dengan \\(\\frac13\\) sama dengan mengalikan 3."
+                }
+              ],
+              "bahas": "\\(3^{2-(-1)} = 3^3 = 27\\)."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Kebalikan, bukan lawan"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Hasilnya dijadikan negatif",
+              "salah": "\\(2^{-3} = -8\\)",
+              "benar": "\\(2^{-3} = \\dfrac18\\)",
+              "html": "<p>Di tangga tadi, nilainya makin kecil tetapi tidak pernah lewat dari nol.</p>"
+            },
+            {
+              "judul": "Pangkat nol dianggap nol",
+              "salah": "\\(7^0 = 0\\)",
+              "benar": "\\(7^0 = 1\\)",
+              "html": "<p>Pangkat nol adalah satu anak tangga di bawah \\(7^1\\), dan \\(7 : 7 = 1\\).</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
@@ -404,7 +846,10 @@
       "id": "notasi-ilmiah-bentuk-baku",
       "title": "Bentuk Baku",
       "kind": "simulasi",
-      "duration": "9 menit",
+      "duration": "13 menit",
+      "ringkas": "Satu angka nol yang terlewat membuat hasilnya meleset 10 kali lipat. Ini cara ilmuwan menulis bilangan raksasa dan bilangan mungil.",
+      "pola": "matematika",
+      "skrip": "berpangkat",
       "soal": [
         [
           4,
@@ -415,8 +860,46 @@
       ],
       "blocks": [
         {
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Cari nol yang hilang"
+        },
+        {
           "type": "text",
-          "html": "<p>Jarak Bumi ke Bulan sekitar 384.400.000&nbsp;m. Garis tengah sel darah merah sekitar 0,000007&nbsp;m. Kalau satu angka nol saja terlewat, nilainya meleset 10 kali lipat. Supaya aman, ilmuwan menulis bilangan seperti ini dalam <b>bentuk baku</b>.</p>"
+          "html": "<p><a href=\"https://science.nasa.gov/moon/facts/\">Bulan</a> berjarak sekitar 384.400.000&nbsp;m. Garis tengah <a href=\"https://openstax.org/books/anatomy-and-physiology/pages/18-3-erythrocytes\">sel darah merah</a> sekitar 0,000007&nbsp;m.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Massa Bumi kira-kira 6.000.000.000.000.000.000.000 ton. Berapa banyak nolnya, dan seberapa yakin kamu tidak salah hitung?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Geser komanya, catat langkahnya"
+        },
+        {
+          "type": "alat",
+          "nama": "koma",
+          "title": "Pindahkan koma sampai pas",
+          "caption": "<p>Nilainya tidak berubah, karena setiap geseran diimbangi pangkat 10.</p>",
+          "misi": [
+            {
+              "k": "besar",
+              "t": "Tulis jarak Bulan dengan bilangan depan di antara 1 dan 10"
+            },
+            {
+              "k": "kecil",
+              "t": "Lakukan hal yang sama untuk sel darah merah"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Satu geseran, satu faktor 10"
         },
         {
           "type": "image",
@@ -427,13 +910,19 @@
         },
         {
           "type": "text",
-          "html": "<p>Geser komanya sampai di depannya tinggal satu angka yang bukan nol. Hitung berapa angka yang dilewati. Itulah pangkat 10-nya.</p>"
+          "html": "<p>Koma yang pindah satu angka ke kiri membagi bilangan depannya dengan 10. Supaya nilainya tetap, kita kalikan lagi dengan 10. Karena itu, banyaknya geseran sama dengan pangkatnya.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Tepat satu angka di depan koma"
         },
         {
           "type": "callout",
           "variant": "definisi",
           "title": "Bentuk baku",
-          "html": "\\[a \\times 10^n, \\quad 1 \\le a &lt; 10\\]\n<p>\\(n\\) bilangan bulat. Untuk bilangan besar, \\(n\\) positif. Untuk bilangan di antara 0 dan 1, \\(n\\) negatif.</p>"
+          "html": "\\[a \\times 10^n, \\quad 1 \\le a &lt; 10\\]\n<p>\\(n\\) bilangan bulat. Untuk bilangan 10 atau lebih, \\(n\\) positif. Untuk bilangan di antara 0 dan 1, \\(n\\) negatif.</p>"
         },
         {
           "type": "sim",
@@ -443,58 +932,104 @@
           "caption": "Geser penggarisnya dan temukan benda di setiap ukuran. Lalu ubah 0,00012 ke bentuk baku di bukumu, dan cocokkan dengan kotak di bagian bawah."
         },
         {
-          "type": "h",
-          "text": "Mengalikan dan membagi"
+          "type": "callout",
+          "variant": "info",
+          "title": "Catatan buku",
+          "html": "<ul><li>Halaman 38 menulis massa Bumi \\(6 \\times 10^{18}\\) ton. Nolnya ada 21, jadi <a href=\"https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html?level=1\">seharusnya</a> \\(6 \\times 10^{21}\\) ton.</li><li>Halaman 26 menulis jarak Matahari ke Bumi \\(1{,}5 \\times 10^9\\) km. <a href=\"https://science.nasa.gov/sun/facts\">Yang benar</a> \\(1{,}5 \\times 10^8\\) km.</li><li>Halaman 39 menulis syarat \\(1 &lt; a &lt; 10\\). Sebenarnya \\(a\\) boleh 1, misalnya \\(1 \\times 10^6\\).</li></ul>"
         },
         {
-          "type": "text",
-          "html": "<p>Hitung bilangan depannya sendiri dan pangkat 10-nya sendiri. Setelah itu rapikan lagi menjadi bentuk baku.</p>"
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Kalikan dan bagi per bagian",
+          "utama": true
         },
         {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Hitung \\((5 \\times 10^7) \\times (3 \\times 10^{-3})\\) dalam bentuk baku.</p>",
-          "steps": [
-            "Kalikan bilangan depannya: \\(5 \\times 3 = 15\\).",
-            "Kalikan pangkat 10-nya: \\(10^7 \\times 10^{-3} = 10^{7-3} = 10^4\\).",
-            "\\(15 \\times 10^4\\) belum baku, karena 15 lebih dari 10. Tulis \\(15 = 1{,}5 \\times 10\\).",
-            "Gabungkan: \\(1{,}5 \\times 10 \\times 10^4 = 1{,}5 \\times 10^5\\)."
-          ],
-          "answer": "\\(1{,}5 \\times 10^5\\)"
-        },
-        {
-          "type": "example",
-          "title": "Contoh: Matahari dan Bulan",
-          "question": "<p>Garis tengah Matahari sekitar \\(1{,}4 \\times 10^9\\) m, dan garis tengah Bulan sekitar \\(3{,}5 \\times 10^6\\) m. Berapa kali lebih besar garis tengah Matahari?</p>",
-          "steps": [
-            "Bagi bilangan depannya: \\(1{,}4 : 3{,}5 = 0{,}4\\).",
-            "Bagi pangkat 10-nya: \\(10^9 : 10^6 = 10^3\\).",
-            "Gabungkan: \\(0{,}4 \\times 10^3 = 400\\)."
-          ],
-          "answer": "sekitar 400 kali"
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Hasil yang perlu dirapikan",
+              "question": "<p>Hitung \\((5 \\times 10^7) \\times (3 \\times 10^{-3})\\) dalam bentuk baku.</p>",
+              "steps": [
+                "<p>Kalikan bilangan depannya: \\(5 \\times 3 = 15\\).</p>",
+                "<p>Kalikan pangkat 10-nya: \\(10^7 \\times 10^{-3} = 10^{7-3} = 10^4\\).</p>",
+                "<p>\\(15 \\times 10^4\\) belum baku, karena 15 lebih dari 10. Tulis \\(15 = 1{,}5 \\times 10\\).</p>",
+                "<p>Gabungkan: \\(1{,}5 \\times 10 \\times 10^4 = 1{,}5 \\times 10^5\\).</p>"
+              ]
+            },
+            {
+              "judul": "Matahari dan Bulan",
+              "question": "<p>Garis tengah Matahari sekitar \\(1{,}4 \\times 10^9\\) m, dan garis tengah Bulan sekitar \\(3{,}5 \\times 10^6\\) m. Berapa kali lebih besar garis tengah Matahari?</p>",
+              "steps": [
+                "<p>Bagi bilangan depannya: \\(1{,}4 : 3{,}5 =\\) [[0,4]]</p>",
+                "<p>Bagi pangkat 10-nya: 10 pangkat [[3]]</p>",
+                "<p>Gabungkan. Garis tengah Matahari sekitar [[400]] kali garis tengah Bulan.</p>"
+              ]
+            },
+            {
+              "judul": "Tumpukan kertas",
+              "question": "<p>Tebal selembar kertas \\(1 \\times 10^{-4}\\) m. Berapa meter tebal tumpukan berisi \\(5 \\times 10^5\\) lembar?</p>",
+              "jawab": "50",
+              "satuan": "m",
+              "keliru": [
+                {
+                  "jawab": "5",
+                  "html": "Periksa pangkatnya: \\(-4 + 5 = 1\\), jadi masih ada satu faktor 10."
+                },
+                {
+                  "jawab": "500",
+                  "html": "Pangkat 10-nya \\(-4 + 5 = 1\\), bukan 2."
+                }
+              ],
+              "bahas": "\\((1 \\times 5) \\times 10^{-4+5} = 5 \\times 10^1 = 50\\) m."
+            }
+          ]
         },
         {
           "type": "text",
           "html": "<p>Jarak Matahari juga sekitar 400 kali jarak Bulan. Karena itu keduanya tampak hampir sama besar di langit, dan Bulan bisa menutupi Matahari saat gerhana.</p>"
         },
         {
-          "type": "callout",
-          "variant": "info",
-          "title": "Catatan buku",
-          "html": "<ul><li>Halaman 38 menulis massa Bumi 6.000.000.000.000.000.000.000 ton sebagai \\(6 \\times 10^{18}\\) ton. Coba hitung nolnya: ada 21, jadi seharusnya \\(6 \\times 10^{21}\\) ton.</li><li>Halaman 26 menulis jarak Matahari ke Bumi \\(1{,}5 \\times 10^9\\) km. Yang benar \\(1{,}5 \\times 10^8\\) km.</li><li>Halaman 39 menulis syarat \\(1 &lt; a &lt; 10\\). Sebenarnya \\(a\\) boleh 1, misalnya \\(1 \\times 10^6\\).</li></ul>"
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Nilainya benar, tetapi belum baku"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Bilangan depannya kebesaran",
+              "salah": "\\(83 \\times 10^{-4}\\) sudah baku",
+              "benar": "\\(8{,}3 \\times 10^{-3}\\)",
+              "html": "<p>Nilainya sama, tetapi 83 tidak berada di antara 1 dan 10.</p>"
+            },
+            {
+              "judul": "Tanda pangkatnya terbalik",
+              "salah": "\\(0{,}0083 = 8{,}3 \\times 10^3\\)",
+              "benar": "\\(0{,}0083 = 8{,}3 \\times 10^{-3}\\)",
+              "html": "<p>Bilangan yang kurang dari 1 selalu punya pangkat negatif.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "<p>Bentuk baku dari 0,0083 adalah&nbsp;…</p>",
+          "question": "<p>Bentuk baku dari 0,00291 adalah&nbsp;…</p>",
           "options": {
-            "A": "\\(83 \\times 10^{-4}\\)",
-            "B": "\\(0{,}83 \\times 10^{-2}\\)",
-            "C": "\\(8{,}3 \\times 10^{-3}\\)",
-            "D": "\\(8{,}3 \\times 10^3\\)"
+            "A": "\\(29{,}1 \\times 10^{-4}\\)",
+            "B": "\\(0{,}291 \\times 10^{-2}\\)",
+            "C": "\\(2{,}91 \\times 10^{-3}\\)",
+            "D": "\\(2{,}91 \\times 10^3\\)"
           },
           "answer": "C",
-          "hint": "Geser koma sampai di depannya tinggal satu angka yang bukan nol. Bilangannya kurang dari 1, jadi pangkatnya positif atau negatif?",
-          "explanation": "Koma pindah 3 angka ke kanan menjadi 8,3, jadi \\(0{,}0083 = 8{,}3 \\times 10^{-3}\\). Dua pilihan pertama nilainya sama, tetapi bilangan depannya tidak di antara 1 dan 10."
+          "hint": "Geser koma sampai di depannya tinggal satu angka yang bukan nol. Pangkatnya positif atau negatif?",
+          "explanation": "Koma pindah 3 angka ke kanan, jadi \\(0{,}00291 = 2{,}91 \\times 10^{-3}\\). Dua pilihan pertama nilainya sama, tetapi bilangan depannya tidak di antara 1 dan 10."
         },
         {
           "type": "check",
@@ -514,8 +1049,11 @@
     {
       "id": "konsep-bentuk-akar",
       "title": "Akar dan Pangkat Pecahan",
-      "kind": "artikel",
-      "duration": "6 menit",
+      "kind": "simulasi",
+      "duration": "10 menit",
+      "ringkas": "Kalau luas lantainya 9, sisinya 3. Kalau luasnya 13? Kamu bisa makin dekat, tetapi angkanya tidak pernah selesai.",
+      "pola": "matematika",
+      "skrip": "berpangkat",
       "soal": [
         [
           8
@@ -523,8 +1061,50 @@
       ],
       "blocks": [
         {
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Berapa sisi lantai seluas 13&nbsp;m²?"
+        },
+        {
           "type": "text",
-          "html": "<p>Sebuah lantai berbentuk persegi. Kalau luasnya 9&nbsp;m², sisinya 3&nbsp;m karena \\(3 \\times 3 = 9\\). Kalau luasnya 13&nbsp;m², berapa sisinya?</p>"
+          "html": "<p>Lantai seluas 9&nbsp;m² berbentuk persegi sisinya 3&nbsp;m, karena \\(3 \\times 3 = 9\\). Lantai seluas 16&nbsp;m² sisinya 4&nbsp;m.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Kalau luasnya 13&nbsp;m², adakah angka desimal yang tepat untuk sisinya?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Kejar luas 13"
+        },
+        {
+          "type": "alat",
+          "nama": "sisi",
+          "title": "Ubah sisinya sampai luasnya pas",
+          "caption": "<p>Pakai penggesernya dulu, lalu tombol 0,01 untuk mengejar sedikit demi sedikit.</p>",
+          "misi": [
+            {
+              "k": "bulat",
+              "t": "Buat persegi seluas tepat 25&nbsp;m²"
+            },
+            {
+              "k": "tiga",
+              "t": "Temukan sisi yang luasnya paling dekat dengan 13&nbsp;m²"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>\\(3{,}60\\) terlalu pendek, \\(3{,}61\\) terlalu panjang. Ditambah angka di belakang koma pun, hasilnya tidak pernah tepat 13.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Kebalikan dari menguadratkan"
         },
         {
           "type": "image",
@@ -535,30 +1115,24 @@
         },
         {
           "type": "text",
-          "html": "<p>Mencari sisi dari luas adalah kebalikan dari menguadratkan. Namanya <b>akar kuadrat</b>: \\(\\sqrt9 = 3\\) karena \\(3^2 = 9\\).</p>\n<p>Tidak ada bilangan bulat yang kuadratnya 13, jadi sisinya kita tulis \\(\\sqrt{13}\\) m. Nilainya di antara 3 dan 4, kira-kira 3,61. Angka di belakang komanya tidak pernah selesai dan tidak berulang. Bilangan seperti ini disebut <b>bentuk akar</b>. Sebaliknya, \\(\\sqrt9\\) bukan bentuk akar karena nilainya tepat 3.</p>"
-        },
-        {
-          "type": "h",
-          "text": "Akar pangkat tiga"
-        },
-        {
-          "type": "text",
-          "html": "<p>Untuk kubus, yang dicari adalah rusuknya. Kebalikan dari pangkat tiga adalah <b>akar pangkat tiga</b>.</p>"
+          "html": "<p>Mencari sisi dari luas namanya menarik <b>akar kuadrat</b>. Sisi persegi seluas 13 ditulis \\(\\sqrt{13}\\), kira-kira 3,61. Angka di belakang komanya tidak pernah selesai dan tidak berulang. Bilangan seperti ini disebut <b>bentuk akar</b>. Sebaliknya, \\(\\sqrt9\\) bukan bentuk akar karena nilainya tepat 3.</p>"
         },
         {
           "type": "image",
           "src": "gambar/kubus-akar.svg",
           "alt": "Kubus yang tersusun dari 27 kubus satuan, rusuknya 3",
-          "caption": "Akar pangkat tiga dari 27 adalah 3.",
+          "caption": "Untuk kubus, yang dicari rusuknya. Akar pangkat tiga dari 27 adalah 3.",
           "width": 520
         },
         {
-          "type": "h",
-          "text": "Akar sebagai pangkat pecahan"
+          "type": "text",
+          "html": "<p>Akar juga bisa ditulis sebagai pangkat. Coba kuadratkan \\(9^{\\frac12}\\) dengan aturan pangkat dari pangkat:</p>\n\\[\\left(9^{\\frac12}\\right)^2 = 9^{\\frac12 \\times 2} = 9^1 = 9\\]\n<p>Bilangan positif yang kuadratnya 9 adalah 3. Jadi \\(9^{\\frac12}\\) sama dengan \\(\\sqrt9\\).</p>"
         },
         {
-          "type": "text",
-          "html": "<p>Berapa nilai \\(9^{\\frac12}\\)? Kuadratkan saja, lalu pakai sifat pangkat dari pangkat:</p>\n\\[\\left(9^{\\frac12}\\right)^2 = 9^{\\frac12 \\times 2} = 9^1 = 9\\]\n<p>Bilangan positif yang kuadratnya 9 adalah 3. Jadi \\(9^{\\frac12}\\) tidak lain adalah \\(\\sqrt9\\).</p>"
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Penyebut menjadi akar"
         },
         {
           "type": "callout",
@@ -567,26 +1141,79 @@
           "html": "\\[a^{\\frac{1}{n}} = \\sqrt[n]{a}\\]\n\\[a^{\\frac{m}{n}} = \\left(\\sqrt[n]{a}\\right)^m\\]\n<p>Berlaku untuk \\(a &gt; 0\\). Penyebutnya menjadi akar, pembilangnya menjadi pangkat.</p>"
         },
         {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Hitung \\(27^{\\frac23}\\).</p>",
-          "steps": [
-            "Penyebutnya 3, jadi tarik akar pangkat tiga: \\(\\sqrt[3]{27} = 3\\).",
-            "Pembilangnya 2, jadi kuadratkan: \\(3^2 = 9\\)."
-          ],
-          "answer": "9"
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Tarik akarnya dulu",
+          "utama": true
         },
         {
-          "type": "callout",
-          "variant": "tips",
-          "title": "Tarik akarnya dulu",
-          "html": "<p>Kalau dipangkatkan dulu, kamu harus mencari \\(\\sqrt[3]{27^2} = \\sqrt[3]{729}\\). Hasilnya sama, tetapi angkanya jauh lebih besar.</p>"
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Akar, lalu pangkat",
+              "question": "<p>Hitung \\(27^{\\frac23}\\).</p>",
+              "steps": [
+                "<p>Penyebutnya 3, jadi tarik akar pangkat tiga: \\(\\sqrt[3]{27} = 3\\).</p>",
+                "<p>Pembilangnya 2, jadi kuadratkan: \\(3^2 = 9\\).</p>",
+                "<p>Kalau dipangkatkan dulu, kamu harus mencari \\(\\sqrt[3]{729}\\). Hasilnya tetap 9, tetapi angkanya jauh lebih besar.</p>"
+              ]
+            },
+            {
+              "judul": "Isi langkahnya",
+              "question": "<p>Hitung \\(16^{\\frac34}\\).</p>",
+              "steps": [
+                "<p>Penyebutnya 4, jadi cari bilangan yang dipangkatkan 4 menghasilkan 16: [[2]]</p>",
+                "<p>Pembilangnya 3, jadi pangkatkan tiga. Hasilnya [[8]]</p>"
+              ]
+            },
+            {
+              "judul": "Rusuk akuarium",
+              "question": "<p>Akuarium berbentuk kubus berisi penuh 125&nbsp;dm³ air. Berapa panjang rusuk bagian dalamnya?</p>",
+              "jawab": "5",
+              "satuan": "dm",
+              "keliru": [
+                {
+                  "jawab": "11,2",
+                  "html": "Itu akar kuadrat. Untuk kubus, pakai akar pangkat tiga."
+                },
+                {
+                  "jawab": "41,7",
+                  "html": "Akar pangkat tiga bukan pembagian dengan 3."
+                }
+              ],
+              "bahas": "\\(\\sqrt[3]{125} = 5\\), karena \\(5^3 = 125\\). Rusuknya 5&nbsp;dm."
+            }
+          ]
         },
         {
-          "type": "callout",
-          "variant": "awas",
-          "title": "Pangkat pecahan bukan perkalian",
-          "html": "<p>\\(27^{\\frac23}\\) bukan \\(27 \\times \\frac23 = 18\\).</p>"
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Akar bukan pembagian"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Dibagi dua",
+              "salah": "\\(\\sqrt{30} = 15\\), separuh dari 30",
+              "benar": "\\(\\sqrt{30}\\) di antara 5 dan 6",
+              "html": "<p>\\(15 \\times 15 = 225\\), jauh dari 30.</p>"
+            },
+            {
+              "judul": "Pangkat pecahan dikalikan",
+              "salah": "\\(27^{\\frac23} = 18\\), hasil dari \\(27 \\times \\frac23\\)",
+              "benar": "\\(27^{\\frac23} = 9\\)",
+              "html": "<p>Pangkat pecahan berarti akar dan pangkat, bukan perkalian.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
@@ -619,8 +1246,11 @@
     {
       "id": "menyederhanakan-bentuk-akar",
       "title": "Menyederhanakan Akar",
-      "kind": "artikel",
-      "duration": "6 menit",
+      "kind": "simulasi",
+      "duration": "10 menit",
+      "ringkas": "Lantai yang sama bisa ditulis dengan dua cara. Tutup dengan ubin yang tepat, dan akarnya menjadi lebih sederhana.",
+      "pola": "matematika",
+      "skrip": "berpangkat",
       "soal": [
         [
           3,
@@ -629,8 +1259,59 @@
       ],
       "blocks": [
         {
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Satu lantai, dua jawaban"
+        },
+        {
           "type": "text",
-          "html": "<p>Lantai persegi seluas 45 tertutup tepat oleh 9 ubin persegi. Luas setiap ubin 5. Berapa panjang sisi lantai itu?</p>"
+          "html": "<p>Dua anak mengukur sisi lantai persegi seluas 45. Yang satu menulis \\(\\sqrt{45}\\), yang lain \\(3\\sqrt5\\).</p>"
+        },
+        {
+          "type": "tebak",
+          "id": "siapa",
+          "question": "<p>Siapa yang benar?</p>",
+          "options": [
+            "Hanya \\(\\sqrt{45}\\)",
+            "Hanya \\(3\\sqrt5\\)",
+            "Keduanya, karena nilainya sama"
+          ],
+          "benar": 2,
+          "terbukti": "Keduanya sekitar 6,71. Alat di bawah menunjukkan dari mana angka 3 itu.",
+          "meleset": "Keduanya benar, sekitar 6,71. Alat di bawah menunjukkan dari mana angka 3 itu."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Tutup lantainya dengan ubin persegi"
+        },
+        {
+          "type": "alat",
+          "nama": "ubin-akar",
+          "title": "Berapa ubin di satu sisi?",
+          "caption": "<p>Cari susunan yang luas tiap ubinnya bilangan bulat dan tidak bisa dipecah lagi.</p>",
+          "misi": [
+            {
+              "k": "a",
+              "t": "Sederhanakan \\(\\sqrt{45}\\)"
+            },
+            {
+              "k": "b",
+              "t": "Sederhanakan \\(\\sqrt{48}\\) sampai tidak bisa dipecah lagi"
+            },
+            {
+              "k": "c",
+              "t": "Sederhanakan \\(\\sqrt{98}\\)"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Bilangan kuadrat bisa keluar dari akar"
         },
         {
           "type": "image",
@@ -641,7 +1322,13 @@
         },
         {
           "type": "text",
-          "html": "<p>Dari luasnya, sisi lantai \\(\\sqrt{45}\\). Dari ubinnya, sisi lantai adalah 3 ubin berjajar yang masing-masing panjangnya \\(\\sqrt5\\), yaitu \\(3\\sqrt5\\). Lantainya sama, jadi \\(\\sqrt{45} = 3\\sqrt5\\).</p>\n<p>Angka 3 bisa keluar dari akar karena \\(45 = 9 \\times 5\\), dan \\(\\sqrt9 = 3\\).</p>"
+          "html": "<p>Dari luasnya, sisi lantai \\(\\sqrt{45}\\). Dari ubinnya, ada 3 ubin berjajar yang panjangnya \\(\\sqrt5\\), yaitu \\(3\\sqrt5\\). Angka 3 bisa keluar karena \\(45 = 9 \\times 5\\), dan \\(\\sqrt9 = 3\\).</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Cari bilangan kuadrat terbesar"
         },
         {
           "type": "callout",
@@ -651,39 +1338,86 @@
         },
         {
           "type": "text",
-          "html": "<p>Untuk menyederhanakan akar, cari <b>bilangan kuadrat terbesar</b> yang membagi isi akarnya. Bilangan kuadrat yang sering dipakai: 4, 9, 16, 25, 36, 49, 64, 81, dan 100.</p>"
+          "html": "<p>Cari <b>bilangan kuadrat terbesar</b> yang membagi isi akarnya. Yang sering dipakai: 4, 9, 16, 25, 36, 49, 64, 81, dan 100.</p>"
         },
         {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Sederhanakan \\(\\sqrt{48}\\).</p>",
-          "steps": [
-            "Bilangan kuadrat terbesar yang membagi 48 adalah 16, karena \\(48 = 16 \\times 3\\).",
-            "Pisahkan akarnya: \\(\\sqrt{48} = \\sqrt{16} \\times \\sqrt3\\).",
-            "Keluarkan \\(\\sqrt{16} = 4\\), sehingga hasilnya \\(4\\sqrt3\\)."
-          ],
-          "answer": "\\(4\\sqrt3\\)"
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Dari melihat sampai bisa sendiri",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Akar 48",
+              "question": "<p>Sederhanakan \\(\\sqrt{48}\\).</p>",
+              "steps": [
+                "<p>Bilangan kuadrat terbesar yang membagi 48 adalah 16, karena \\(48 = 16 \\times 3\\).</p>",
+                "<p>Pisahkan akarnya: \\(\\sqrt{48} = \\sqrt{16} \\times \\sqrt3\\).</p>",
+                "<p>Keluarkan \\(\\sqrt{16} = 4\\), sehingga hasilnya \\(4\\sqrt3\\).</p>"
+              ]
+            },
+            {
+              "judul": "Pagar taman",
+              "question": "<p>Taman berbentuk persegi luasnya 200&nbsp;m². Pagarnya dipasang mengelilingi taman. Tulis kelilingnya dalam bentuk akar paling sederhana.</p>",
+              "steps": [
+                "<p>Bilangan kuadrat terbesar yang membagi 200 adalah [[100]]</p>",
+                "<p>Sisinya \\(\\sqrt{200} = k\\sqrt2\\) dengan \\(k =\\) [[10]]</p>",
+                "<p>Keliling persegi 4 kali sisinya, jadi angka di depan \\(\\sqrt2\\) menjadi [[40]]</p>"
+              ]
+            },
+            {
+              "judul": "Giliranmu",
+              "question": "<p>\\(\\sqrt{147}\\) disederhanakan menjadi \\(k\\sqrt3\\). Berapa nilai \\(k\\)?</p>",
+              "jawab": "7",
+              "keliru": [
+                {
+                  "jawab": "49",
+                  "html": "49 masih harus ditarik akarnya sebelum keluar."
+                },
+                {
+                  "jawab": "21",
+                  "html": "Bagi 147 dengan 3 dulu, lalu tarik akar hasilnya."
+                }
+              ],
+              "bahas": "\\(147 = 49 \\times 3\\), jadi \\(\\sqrt{147} = 7\\sqrt3\\)."
+            }
+          ]
         },
         {
           "type": "text",
-          "html": "<p>Kalau kamu memakai 4, hasilnya \\(2\\sqrt{12}\\). Itu benar, tetapi belum selesai, karena 12 masih bisa dibagi 4.</p>"
+          "html": "<p>Dengan \\(\\sqrt2 \\approx 1{,}414\\), pagar taman tadi kira-kira 56,6&nbsp;m.</p>"
         },
         {
-          "type": "example",
-          "title": "Contoh: pagar taman",
-          "question": "<p>Sebuah taman berbentuk persegi luasnya 200&nbsp;m². Berapa panjang pagar yang mengelilinginya?</p>",
-          "steps": [
-            "Cari sisinya: \\(\\sqrt{200} = \\sqrt{100 \\times 2} = 10\\sqrt2\\) m.",
-            "Keliling persegi adalah 4 kali sisinya: \\(4 \\times 10\\sqrt2 = 40\\sqrt2\\) m.",
-            "Perkirakan nilainya dengan \\(\\sqrt2 \\approx 1{,}414\\): \\(40 \\times 1{,}414 \\approx 56{,}6\\) m."
-          ],
-          "answer": "\\(40\\sqrt2\\) m, sekitar 56,6&nbsp;m"
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Kapan akar boleh dipecah"
         },
         {
-          "type": "callout",
-          "variant": "awas",
-          "title": "Akar tidak bisa dipecah pada penjumlahan",
-          "html": "<p>\\(\\sqrt{9 + 16} = \\sqrt{25} = 5\\), sedangkan \\(\\sqrt9 + \\sqrt{16} = 3 + 4 = 7\\). Akar hanya boleh dipecah pada perkalian dan pembagian.</p>"
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Akar dari penjumlahan",
+              "salah": "\\(\\sqrt{9 + 16} = 3 + 4\\)",
+              "benar": "\\(\\sqrt{9 + 16} = \\sqrt{25} = 5\\)",
+              "html": "<p>Akar hanya boleh dipecah pada perkalian dan pembagian.</p>"
+            },
+            {
+              "judul": "Berhenti terlalu cepat",
+              "salah": "Berhenti di \\(2\\sqrt{12}\\)",
+              "benar": "\\(\\sqrt{48} = 4\\sqrt3\\)",
+              "html": "<p>\\(2\\sqrt{12}\\) nilainya benar, tetapi 12 masih bisa dibagi 4.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
@@ -716,8 +1450,11 @@
     {
       "id": "operasi-hitung-bentuk-akar",
       "title": "Menghitung dengan Akar",
-      "kind": "artikel",
-      "duration": "6 menit",
+      "kind": "simulasi",
+      "duration": "11 menit",
+      "ringkas": "Tiga apel tambah dua apel, lima apel. Apakah akar juga begitu? Sambung batangnya dan bandingkan.",
+      "pola": "matematika",
+      "skrip": "berpangkat",
       "soal": [
         [
           9
@@ -725,8 +1462,51 @@
       ],
       "blocks": [
         {
-          "type": "text",
-          "html": "<p>3 apel ditambah 2 apel sama dengan 5 apel. Dengan akar juga begitu: \\(3\\sqrt2 + 2\\sqrt2 = 5\\sqrt2\\). Bagaimana dengan \\(\\sqrt2 + \\sqrt3\\)? Apakah hasilnya \\(\\sqrt5\\)?</p>"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Apakah \\(\\sqrt2 + \\sqrt3\\) sama dengan \\(\\sqrt5\\)?"
+        },
+        {
+          "type": "tebak",
+          "id": "lima",
+          "question": "<p>Tanpa kalkulator, mana yang lebih panjang: batang \\(\\sqrt2\\) disambung batang \\(\\sqrt3\\), atau satu batang \\(\\sqrt5\\)?</p>",
+          "options": [
+            "Sambungannya lebih panjang",
+            "Batang \\(\\sqrt5\\) lebih panjang",
+            "Sama panjang"
+          ],
+          "benar": 0,
+          "terbukti": "Sambungannya sekitar 3,15, sedangkan \\(\\sqrt5\\) hanya sekitar 2,24.",
+          "meleset": "Sambungannya sekitar 3,15, sedangkan \\(\\sqrt5\\) hanya sekitar 2,24. Isi akar tidak boleh langsung dijumlahkan."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Sambung batangnya"
+        },
+        {
+          "type": "alat",
+          "nama": "batang",
+          "title": "Berapa batang √3 yang sama panjang?",
+          "caption": "<p>Pilih batang atas, lalu tambah batang \\(\\sqrt3\\) di bawahnya sampai ujungnya sejajar.</p>",
+          "misi": [
+            {
+              "k": "satu",
+              "t": "Ganti \\(\\sqrt{12}\\) dengan beberapa batang \\(\\sqrt3\\)"
+            },
+            {
+              "k": "dua",
+              "t": "Ganti \\(\\sqrt{12} + \\sqrt{27}\\) dengan beberapa batang \\(\\sqrt3\\)"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Hanya batang yang sama yang bisa dihitung"
         },
         {
           "type": "image",
@@ -737,40 +1517,108 @@
         },
         {
           "type": "text",
-          "html": "<p>Gambar di atas menjawabnya: bukan. \\(\\sqrt2 + \\sqrt3 \\approx 3{,}15\\), sedangkan \\(\\sqrt5\\) hanya sekitar 2,24.</p>\n<p>Yang bisa dijumlahkan hanya <b>akar sejenis</b>, yaitu akar yang isinya sama. Kalau tidak sejenis, biarkan apa adanya.</p>"
+          "html": "<p>Akar yang isinya sama disebut <b>akar sejenis</b>. \\(\\sqrt{12}\\) dan \\(\\sqrt{27}\\) terlihat berbeda, tetapi keduanya tersusun dari batang \\(\\sqrt3\\). Jadi <b>sederhanakan dulu, baru jumlahkan</b>.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Jumlah harus sejenis, kali tidak"
         },
         {
           "type": "callout",
           "variant": "rumus",
           "title": "Operasi bentuk akar",
-          "html": "\\[a\\sqrt{m} + b\\sqrt{m} = (a + b)\\sqrt{m}\\]\n\\[a\\sqrt{m} - b\\sqrt{m} = (a - b)\\sqrt{m}\\]\n\\[a\\sqrt{p} \\times b\\sqrt{q} = ab\\sqrt{pq}\\]\n<p>Untuk perkalian, akarnya tidak perlu sejenis.</p>"
-        },
-        {
-          "type": "callout",
-          "variant": "tips",
-          "title": "Sederhanakan dulu, baru jumlahkan",
-          "html": "<p>\\(\\sqrt{12}\\) dan \\(\\sqrt{27}\\) terlihat tidak sejenis. Setelah disederhanakan menjadi \\(2\\sqrt3\\) dan \\(3\\sqrt3\\), ternyata sejenis. Jumlahnya \\(5\\sqrt3\\).</p>"
+          "html": "\\[a\\sqrt{m} + b\\sqrt{m} = (a + b)\\sqrt{m}\\]\n\\[a\\sqrt{m} - b\\sqrt{m} = (a - b)\\sqrt{m}\\]\n\\[a\\sqrt{p} \\times b\\sqrt{q} = ab\\sqrt{pq}\\]\n<p>Isi akarnya tidak boleh negatif. Untuk perkalian, akarnya tidak perlu sejenis.</p>"
         },
         {
           "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Hitung \\(2\\sqrt{27} + \\sqrt{12} - \\sqrt3\\).</p>",
-          "steps": [
-            "Sederhanakan setiap akar: \\(\\sqrt{27} = 3\\sqrt3\\) dan \\(\\sqrt{12} = 2\\sqrt3\\).",
-            "Masukkan ke soalnya: \\(2 \\times 3\\sqrt3 + 2\\sqrt3 - \\sqrt3 = 6\\sqrt3 + 2\\sqrt3 - \\sqrt3\\).",
-            "Semua sudah sejenis, jadi hitung angka di depannya: \\(6 + 2 - 1 = 7\\)."
-          ],
-          "answer": "\\(7\\sqrt3\\)"
-        },
-        {
-          "type": "example",
-          "title": "Contoh: luas persegi panjang",
+          "title": "Luas persegi panjang",
           "question": "<p>Sebuah persegi panjang panjangnya \\(3\\sqrt6\\) cm dan lebarnya \\(2\\sqrt2\\) cm. Berapa luasnya?</p>",
           "steps": [
             "Kalikan panjang dan lebarnya: \\(3\\sqrt6 \\times 2\\sqrt2 = (3 \\times 2)\\sqrt{6 \\times 2} = 6\\sqrt{12}\\).",
             "Sederhanakan: \\(\\sqrt{12} = 2\\sqrt3\\), jadi \\(6 \\times 2\\sqrt3 = 12\\sqrt3\\)."
           ],
           "answer": "\\(12\\sqrt3\\) cm²"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Dari melihat sampai bisa sendiri",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Tiga akar yang ternyata sejenis",
+              "question": "<p>Hitung \\(2\\sqrt{27} + \\sqrt{12} - \\sqrt3\\).</p>",
+              "steps": [
+                "<p>Sederhanakan setiap akar: \\(\\sqrt{27} = 3\\sqrt3\\) dan \\(\\sqrt{12} = 2\\sqrt3\\).</p>",
+                "<p>Masukkan ke soalnya: \\(2 \\times 3\\sqrt3 + 2\\sqrt3 - \\sqrt3 = 6\\sqrt3 + 2\\sqrt3 - \\sqrt3\\).</p>",
+                "<p>Hitung angka di depannya: \\(6 + 2 - 1 = 7\\). Hasilnya \\(7\\sqrt3\\).</p>"
+              ]
+            },
+            {
+              "judul": "Isi langkahnya",
+              "question": "<p>Hitung \\(\\sqrt{80} - \\sqrt5\\) dalam bentuk \\(k\\sqrt5\\).</p>",
+              "steps": [
+                "<p>Bilangan kuadrat terbesar yang membagi 80 adalah [[16]]</p>",
+                "<p>Jadi \\(\\sqrt{80}\\) sama dengan \\(\\sqrt5\\) dikali [[4]]</p>",
+                "<p>\\(\\sqrt5\\) sama dengan \\(1\\sqrt5\\), jadi \\(k =\\) [[3]]</p>"
+              ]
+            },
+            {
+              "judul": "Kalikan",
+              "question": "<p>Hitung \\(2\\sqrt3 \\times 5\\sqrt3\\).</p>",
+              "jawab": "30",
+              "keliru": [
+                {
+                  "jawab": "10",
+                  "html": "Itu baru \\(2 \\times 5\\). Akarnya juga dikalikan: \\(\\sqrt3 \\times \\sqrt3 = 3\\)."
+                },
+                {
+                  "jawab": "90",
+                  "html": "\\(\\sqrt3 \\times \\sqrt3 = \\sqrt9 = 3\\), bukan 9."
+                },
+                {
+                  "jawab": "21",
+                  "html": "Angka di depan akar dikalikan, bukan dijumlahkan."
+                }
+              ],
+              "bahas": "\\((2 \\times 5) \\times \\sqrt{3 \\times 3} = 10 \\times 3 = 30\\)."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Jangan gabungkan isinya"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Isi akar dijumlahkan",
+              "salah": "\\(\\sqrt2 + \\sqrt3 = \\sqrt5\\)",
+              "benar": "\\(\\sqrt2 + \\sqrt3\\) dibiarkan saja",
+              "html": "<p>Batangnya berbeda panjang, jadi tidak bisa dihitung sekaligus.</p>"
+            },
+            {
+              "judul": "Menyerah karena tidak sejenis",
+              "salah": "\\(\\sqrt{12} + \\sqrt{27}\\) tidak bisa dihitung",
+              "benar": "\\(\\sqrt{12} + \\sqrt{27} = 5\\sqrt3\\)",
+              "html": "<p>Sederhanakan dulu sebelum memutuskan.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
@@ -803,8 +1651,11 @@
     {
       "id": "merasionalkan-penyebut-sederhana",
       "title": "Merasionalkan Penyebut",
-      "kind": "artikel",
-      "duration": "6 menit",
+      "kind": "simulasi",
+      "duration": "11 menit",
+      "ringkas": "Membagi dengan 1,41421… itu repot. Ada cara mengganti bentuknya tanpa mengubah nilainya.",
+      "pola": "matematika",
+      "skrip": "berpangkat",
       "soal": [
         [
           10
@@ -812,8 +1663,46 @@
       ],
       "blocks": [
         {
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Dua pecahan, mana yang lebih mudah dihitung?"
+        },
+        {
           "type": "text",
-          "html": "<p>Coba hitung \\(\\dfrac{1}{\\sqrt2}\\) tanpa kalkulator. Kamu harus membagi 1 dengan 1,41421… Repot, bukan? Sekarang hitung \\(\\dfrac{\\sqrt2}{2}\\), yaitu setengah dari 1,41421… Hasilnya langsung terlihat: sekitar 0,707.</p>\n<p>Ternyata keduanya bilangan yang sama.</p>"
+          "html": "<p>Hitung \\(\\dfrac{1}{\\sqrt2}\\) tanpa kalkulator. Kamu harus membagi 1 dengan 1,41421… Sekarang hitung \\(\\dfrac{\\sqrt2}{2}\\), yaitu setengah dari 1,41421… Hasilnya langsung terlihat: sekitar 0,707.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Ternyata keduanya bilangan yang sama. Bagaimana mengubah yang pertama menjadi yang kedua?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Pilih pengalinya"
+        },
+        {
+          "type": "alat",
+          "nama": "pengali",
+          "title": "Kalikan 1/√2 dengan apa?",
+          "caption": "<p>Cari pengali yang membuat penyebutnya bulat, tetapi titiknya tidak pindah.</p>",
+          "misi": [
+            {
+              "k": "tepat",
+              "t": "Temukan pengali yang memenuhi kedua syarat itu"
+            },
+            {
+              "k": "berubah",
+              "t": "Temukan pengali yang malah mengubah nilainya"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Mengalikan dengan 1"
         },
         {
           "type": "image",
@@ -824,36 +1713,23 @@
         },
         {
           "type": "text",
-          "html": "<p>Caranya, kalikan dengan \\(\\dfrac{\\sqrt2}{\\sqrt2}\\). Nilainya 1, jadi bilangannya tidak berubah. Yang berubah hanya penyebutnya, karena \\(\\sqrt2 \\times \\sqrt2 = 2\\).</p>\n<p>Langkah ini disebut <b>merasionalkan penyebut</b>: penyebut yang berupa akar diubah menjadi bilangan rasional.</p>"
+          "html": "<p>\\(\\dfrac{\\sqrt2}{\\sqrt2}\\) nilainya 1, jadi bilangannya tidak berubah. Penyebutnya menjadi bulat karena \\(\\sqrt2 \\times \\sqrt2 = 2\\). Langkah ini disebut <b>merasionalkan penyebut</b>.</p>\n<p>Untuk penyebut seperti \\(3 - \\sqrt5\\), kalikan dengan pasangannya, \\(3 + \\sqrt5\\). Hanya tanda di tengahnya yang dibalik. Akarnya hilang karena:</p>\n\\[(a - b)(a + b) = a^2 - b^2\\]"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Kalikan atas dan bawah"
         },
         {
           "type": "callout",
           "variant": "rumus",
-          "title": "Penyebut satu akar",
-          "html": "\\[\\frac{a}{\\sqrt{b}} = \\frac{a}{\\sqrt{b}} \\times \\frac{\\sqrt{b}}{\\sqrt{b}} = \\frac{a\\sqrt{b}}{b}\\]"
+          "title": "Merasionalkan penyebut",
+          "html": "\\[\\frac{a}{\\sqrt{b}} = \\frac{a}{\\sqrt{b}} \\times \\frac{\\sqrt{b}}{\\sqrt{b}} = \\frac{a\\sqrt{b}}{b}\\]\n<p>Berlaku untuk \\(b &gt; 0\\).</p>"
         },
         {
           "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Rasionalkan penyebut \\(\\dfrac{15}{\\sqrt5}\\).</p>",
-          "steps": [
-            "Kalikan dengan \\(\\dfrac{\\sqrt5}{\\sqrt5}\\): \\(\\dfrac{15}{\\sqrt5} \\times \\dfrac{\\sqrt5}{\\sqrt5} = \\dfrac{15\\sqrt5}{5}\\).",
-            "Sederhanakan pecahannya: \\(\\dfrac{15}{5} = 3\\), jadi hasilnya \\(3\\sqrt5\\).",
-            "Periksa dengan \\(\\sqrt5 \\approx 2{,}236\\): \\(15 : 2{,}236 \\approx 6{,}71\\) dan \\(3 \\times 2{,}236 \\approx 6{,}71\\). Cocok."
-          ],
-          "answer": "\\(3\\sqrt5\\)"
-        },
-        {
-          "type": "h",
-          "text": "Kalau penyebutnya dua suku"
-        },
-        {
-          "type": "text",
-          "html": "<p>Untuk penyebut seperti \\(3 - \\sqrt5\\), kalikan dengan pasangannya, yaitu \\(3 + \\sqrt5\\). Hanya tanda di tengahnya yang dibalik. Akarnya hilang karena</p>\n\\[(a - b)(a + b) = a^2 - b^2\\]"
-        },
-        {
-          "type": "example",
-          "title": "Contoh soal",
+          "title": "Penyebut dua suku",
           "question": "<p>Rasionalkan penyebut \\(\\dfrac{4}{3 - \\sqrt5}\\).</p>",
           "steps": [
             "Kalikan dengan pasangannya: \\(\\dfrac{4}{3 - \\sqrt5} \\times \\dfrac{3 + \\sqrt5}{3 + \\sqrt5}\\).",
@@ -861,6 +1737,84 @@
             "Sederhanakan: \\(\\dfrac{4(3 + \\sqrt5)}{4} = 3 + \\sqrt5\\)."
           ],
           "answer": "\\(3 + \\sqrt5\\)"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Dari melihat sampai bisa sendiri",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Lima belas per akar lima",
+              "question": "<p>Rasionalkan penyebut \\(\\dfrac{15}{\\sqrt5}\\).</p>",
+              "steps": [
+                "<p>Kalikan dengan \\(\\dfrac{\\sqrt5}{\\sqrt5}\\): \\(\\dfrac{15}{\\sqrt5} \\times \\dfrac{\\sqrt5}{\\sqrt5} = \\dfrac{15\\sqrt5}{5}\\).</p>",
+                "<p>Sederhanakan pecahannya: \\(\\dfrac{15}{5} = 3\\), jadi hasilnya \\(3\\sqrt5\\).</p>",
+                "<p>Periksa dengan \\(\\sqrt5 \\approx 2{,}236\\): \\(15 : 2{,}236 \\approx 6{,}71\\) dan \\(3 \\times 2{,}236 \\approx 6{,}71\\). Cocok.</p>"
+              ]
+            },
+            {
+              "judul": "Isi langkahnya",
+              "question": "<p>Rasionalkan \\(\\dfrac{12}{\\sqrt6}\\) menjadi \\(k\\sqrt6\\).</p>",
+              "steps": [
+                "<p>Kalikan atas dan bawah dengan \\(\\sqrt6\\). Penyebutnya menjadi [[6]]</p>",
+                "<p>Bagi 12 dengan penyebut itu, jadi \\(k =\\) [[2]]</p>"
+              ]
+            },
+            {
+              "judul": "Penyebut dua suku",
+              "question": "<p>Bentuk \\(\\dfrac{1}{4 + \\sqrt3}\\) dirasionalkan. Berapa penyebutnya sekarang?</p>",
+              "jawab": "13",
+              "keliru": [
+                {
+                  "jawab": "19",
+                  "html": "Itu \\(16 + 3\\). Rumusnya \\(a^2 - b^2\\), jadi dikurangkan."
+                },
+                {
+                  "jawab": "7",
+                  "html": "Kuadratkan angka 4 dulu: \\(4^2 = 16\\)."
+                },
+                {
+                  "jawab": "1",
+                  "html": "\\(4^2 = 16\\) dan \\((\\sqrt3)^2 = 3\\), bukan \\(4 - 3\\)."
+                }
+              ],
+              "bahas": "Pasangannya \\(4 - \\sqrt3\\). Penyebutnya \\(4^2 - (\\sqrt3)^2 = 16 - 3 = 13\\)."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Pengalinya harus bernilai 1"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Hanya penyebut yang dikalikan",
+              "salah": "\\(\\dfrac{15}{\\sqrt5} = \\dfrac{15}{5}\\)",
+              "benar": "\\(\\dfrac{15}{\\sqrt5} = \\dfrac{15\\sqrt5}{5}\\)",
+              "html": "<p>Kalau pembilangnya tidak ikut dikalikan, nilainya berubah. Titiknya pindah, seperti di alat tadi.</p>"
+            },
+            {
+              "judul": "Tanda tidak dibalik",
+              "salah": "\\(4 + \\sqrt3\\) dikalikan \\(4 + \\sqrt3\\)",
+              "benar": "\\(4 + \\sqrt3\\) dikalikan \\(4 - \\sqrt3\\)",
+              "html": "<p>Kalau tandanya sama, akarnya masih tersisa di tengah.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
@@ -877,16 +1831,16 @@
         },
         {
           "type": "check",
-          "question": "<p>Untuk merasionalkan penyebut \\(\\dfrac{1}{4 + \\sqrt3}\\), pecahan itu dikalikan dengan&nbsp;…</p>",
+          "question": "<p>Pecahan \\(\\dfrac{2}{\\sqrt7 - 1}\\) dikalikan dengan apa supaya penyebutnya rasional dan nilainya tetap?</p>",
           "options": {
-            "A": "\\(\\dfrac{\\sqrt3}{\\sqrt3}\\)",
-            "B": "\\(\\dfrac{4 + \\sqrt3}{4 + \\sqrt3}\\)",
-            "C": "\\(\\dfrac{4 - \\sqrt3}{4 - \\sqrt3}\\)",
-            "D": "\\(\\dfrac{1}{4 - \\sqrt3}\\)"
+            "A": "\\(\\dfrac{\\sqrt7}{\\sqrt7}\\)",
+            "B": "\\(\\dfrac{\\sqrt7 - 1}{\\sqrt7 - 1}\\)",
+            "C": "\\(\\dfrac{\\sqrt7 + 1}{\\sqrt7 + 1}\\)",
+            "D": "\\(\\dfrac{1}{\\sqrt7 + 1}\\)"
           },
           "answer": "C",
           "hint": "Balik tanda di tengahnya. Ingat, pengalinya harus bernilai 1.",
-          "explanation": "\\((4 + \\sqrt3)(4 - \\sqrt3) = 16 - 3 = 13\\), jadi akarnya hilang. \\(\\dfrac{1}{4 - \\sqrt3}\\) nilainya bukan 1, sehingga nilai pecahannya ikut berubah."
+          "explanation": "\\((\\sqrt7 - 1)(\\sqrt7 + 1) = 7 - 1 = 6\\), jadi akarnya hilang. \\(\\dfrac{1}{\\sqrt7 + 1}\\) nilainya bukan 1, sehingga nilai pecahannya ikut berubah."
         }
       ]
     },
@@ -895,10 +1849,44 @@
       "title": "Rangkuman dan Latihan Campuran",
       "kind": "latihan",
       "duration": "4 menit",
+      "ringkas": "Semua aturan di bab ini berasal dari satu ide: pangkat menghitung banyaknya faktor.",
+      "pola": "rangkuman",
       "blocks": [
         {
+          "type": "bagian",
+          "nama": "Peta konsep",
+          "ikon": "percabangan",
+          "judul": "Pilih aturan dari bentuk soalnya"
+        },
+        {
+          "type": "alur",
+          "title": "Bentuk apa yang kamu lihat?",
+          "items": [
+            {
+              "html": "Tulis bilangannya sebagai pangkat dengan bilangan pokok yang sama"
+            },
+            {
+              "html": "Lihat operasinya",
+              "penting": true
+            }
+          ],
+          "cabang": [
+            "Dikali: pangkatnya dijumlahkan",
+            "Dibagi: pangkatnya dikurangkan",
+            "Dipangkatkan lagi: pangkatnya dikalikan",
+            "Ada akar: keluarkan dulu bilangan kuadratnya"
+          ]
+        },
+        {
           "type": "text",
-          "html": "<p>Semua aturan di bab ini berasal dari satu ide: pangkat menghitung banyaknya faktor. Kalau lupa rumusnya, tulis faktornya satu per satu.</p>"
+          "html": "<p>Kalau lupa rumusnya, tulis faktornya satu per satu. Semua aturan akan muncul sendiri.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Lembar rangkuman",
+          "ikon": "daftar",
+          "judul": "Satu halaman untuk dicetak",
+          "utama": true
         },
         {
           "type": "cheatsheet",
@@ -908,16 +1896,20 @@
           "html": "<div class=\"cs-grid\">\n<div class=\"cs-box\"><h4>Arti pangkat</h4>\\[a^n = \\underbrace{a \\times a \\times \\dots \\times a}_{n \\text{ faktor}}\\]\n<p>Bilangan negatif berpangkat genap hasilnya positif, berpangkat ganjil hasilnya negatif.</p></div>\n<div class=\"cs-box\"><h4>Sifat pangkat</h4>\\[a^m \\times a^n = a^{m+n}\\]\n\\[a^m : a^n = a^{m-n}\\]\n\\[\\left(a^m\\right)^n = a^{mn}\\]\n\\[(ab)^n = a^n b^n\\]</div>\n<div class=\"cs-box\"><h4>Pangkat nol, negatif, dan pecahan</h4>\\[a^0 = 1\\]\n\\[a^{-n} = \\frac{1}{a^n}\\]\n\\[a^{\\frac{m}{n}} = \\left(\\sqrt[n]{a}\\right)^m\\]</div>\n<div class=\"cs-box\"><h4>Bentuk baku</h4>\\[a \\times 10^n, \\quad 1 \\le a &lt; 10\\]\n<p>Koma ke kiri, pangkatnya positif. Koma ke kanan, pangkatnya negatif.</p></div>\n<div class=\"cs-box\"><h4>Bentuk akar</h4>\\[\\sqrt{ab} = \\sqrt{a} \\times \\sqrt{b}\\]\n\\[a\\sqrt{m} + b\\sqrt{m} = (a + b)\\sqrt{m}\\]\n<p>Sederhanakan dulu dengan bilangan kuadrat terbesar.</p></div>\n<div class=\"cs-box\"><h4>Merasionalkan penyebut</h4>\\[\\frac{a}{\\sqrt{b}} = \\frac{a\\sqrt{b}}{b}\\]\n\\[\\frac{c}{a - \\sqrt{b}} = \\frac{c(a + \\sqrt{b})}{a^2 - b}\\]</div>\n</div>"
         },
         {
-          "type": "h",
-          "text": "Kesalahan yang sering terjadi"
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Cari yang pernah kamu lakukan"
         },
         {
           "type": "text",
           "html": "<table><thead><tr><th>Salah</th><th>Benar</th></tr></thead><tbody><tr><td>\\(5^4 \\times 5^2 = 5^8\\)</td><td>\\(5^4 \\times 5^2 = 5^6\\)</td></tr><tr><td>\\((3x)^2 = 3x^2\\)</td><td>\\((3x)^2 = 9x^2\\)</td></tr><tr><td>\\(2^{-3} = -8\\)</td><td>\\(2^{-3} = \\frac18\\)</td></tr><tr><td>\\(7^0 = 0\\)</td><td>\\(7^0 = 1\\)</td></tr><tr><td>\\(\\sqrt{9 + 16} = 3 + 4\\)</td><td>\\(\\sqrt{9 + 16} = 5\\)</td></tr><tr><td>\\(\\sqrt2 + \\sqrt3 = \\sqrt5\\)</td><td>\\(\\sqrt2 + \\sqrt3\\) tidak bisa digabung</td></tr></tbody></table>"
         },
         {
-          "type": "h",
-          "text": "Latihan campuran"
+          "type": "bagian",
+          "nama": "Latihan campuran",
+          "ikon": "papan-cek",
+          "judul": "Aturannya tidak diberi tahu"
         },
         {
           "type": "check",
