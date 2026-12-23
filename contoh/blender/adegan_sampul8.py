@@ -1,4 +1,5 @@
 """Gambar pembuka pelajaran Kelas 8, 1440 x 760. Satu pemandangan untuk setiap pelajaran selain rangkuman."""
+import math
 from kit import *
 from adegan_fisika import pohon, cemara, rumah
 from adegan_gerak import orang, bulan
@@ -294,3 +295,83 @@ def k8s_basket():
     for x, y, s in ((-9, 13, 1.9), (9.5, 14, 2), (-1, 18, 2.2), (18, 18, 2.2), (-18, 18, 2.2)): pohon(x, y, 0, s)
     for i in range(24): antara((-23 + 2 * i, 10, 0), (-23 + 2 * i, 10, 2.2), .05, t)
     antara((-24, 10, 2.1), (24, 10, 2.1), .05, t); antara((-24, 10, .9), (24, 10, .9), .04, t); _siang(); kamera((-1.8, -12.6, 3.3), (.3, 0, 2.55), 38); return dict(terang=.1)
+
+# ---------- Matematika 2 Teorema Pythagoras ----------
+def _prisma(P, t, m, pos=(0, 0, 0), rot=(0, 0, 0)):
+    """Segi banyak P (berlawanan arah jarum jam) setebal t, rebah di bidang xy."""
+    n = len(P); return jala('prisma', [(x, y, z) for z in (0, t) for x, y in P], [tuple(range(n))[::-1], tuple(range(n, 2 * n))] + [(i, (i + 1) % n, n + (i + 1) % n, n + i) for i in range(n)], m, pos, rot, halus=False)
+def k8s_lemari():
+    """Lemari yang tersangkut di kamar; adegannya dari adegan_lain.py, dibingkai lebih lebar."""
+    import adegan_lain; adegan_lain.lain_lemari(); kamera((-4.3, -5.0, 1.45), (.45, .85, 1.18), 38); return dict(terang=.1)
+def k8s_segitiga():
+    """Tiga segitiga siku-siku kayu, masing-masing diputar ke arah yang berbeda."""
+    for (a, b), w, x, y, r in (((3.6, 2.4), '#2f62d9', -5.0, -1.2, 0), ((2.3, 3.5), '#f0a02e', 1.2, -1.0, 2.45), ((3.9, 2.1), '#37a06b', 2.0, .75, -.45)):
+        with Kumpul() as g:
+            _prisma([(0, 0), (a, 0), (0, b)], .34, _balok(w)); s = mat('siku', '#fffdf7', .6); kubus((.42, .06, .02), (.25, .43, .35), s, 0); kubus((.06, .42, .02), (.43, .25, .35), s, 0)
+        induk(g.isi, (x, y, 0), (0, 0, r))
+    _meja('#dfe7ea', '#c7d3d8'); kamera((-.6, -9.2, 10.4), (.1, -.25, 0), 38); return dict(terang=.1)
+def k8s_tali():
+    """Tali lingkar bersimpul dua belas direntangkan pada tiga pasak di lapangan."""
+    u = 1.45; A, B, C = Vector((-2.9, -1.6, .28)), Vector((-2.9 + 4 * u, -1.6, .28)), Vector((-2.9, -1.6 + 3 * u, .28)); t, s = mat('tali', '#f4e3b2', .85, benjol=.3, frek=60), mat('simpul', '#d9493a', .5, lapis=.3)
+    for p, q, n in ((A, B, 4), (B, C, 5), (C, A, 3)): antara(p, q, .06, t); [bola(.17, tuple(p.lerp(q, i / n)), s, (1, 1, .8), 24) for i in range(n)]
+    k = kayu('pasak', '#a8703f', '#6b4123', .6, 'Z')
+    for p in (A, B, C): antara((p.x, p.y, 0), (p.x, p.y, .9), .1, k)
+    tarik = dict(BERDIRI, siku=[(.45, .95), (.3, .9)], tangan=[(.95, .55), (.85, .5)]); _tokoh(-4.0, -1.5, '#2f62d9', putar=0, pose=tarik, s=1.25); _tokoh(4.1, -1.2, '#f0a02e', '#7a4a1a', dict(tarik), pi, 1.25, rambut='#17130f', kulit='#a86f48')
+    _padang(); _pepohonan(); _siang(); kamera((-1.4, -10.6, 7.6), (.1, .25, .5), 34); return dict(terang=.1)
+def k8s_bingkai():
+    """Dua bingkai jendela bersandar di dinding: satu siku, satu agak miring."""
+    _dinding('#dfe8ea', '#c9a27a', 2.2); k = kayu('bingkai', '#b9793f', '#7d4a24', .8, 'X', .45, .25); L, H, d = 4.4, 3.1, .3
+    for x0, g in ((-5.1, 0), (.7, .62)):
+        Q = [(0, 0), (L, 0), (L + g, H), (g, H)]; q = [(d, d), (L - d, d), (L + g - d - .06, H - d), (g + d - .06, H - d)]
+        with Kumpul() as h:
+            for i in range(4): j = (i + 1) % 4; _prisma([Q[i], Q[j], q[j], q[i]], .22, k)
+        induk(h.isi, (x0, 1.35, 0), (rad(82), 0, 0))
+    kn = mat('meteran', '#ffd24a', .35, lapis=.4); silinder(.36, .3, (-.2, -1.0, 0), kn, .06); kubus((2.6, .3, .02), (-1.6, -1.0, .06), mat('pita', '#ffe98a', .5), 0); g = mat('garis', '#2a2f3d', .8); [kubus((.03, .12 if i % 5 else .22, .01), (-2.85 + .125 * i, -1.0, .078), g, 0) for i in range(20)]
+    kamera((-1.2, -10.6, 3.1), (.15, 1, 1.55), 35); return dict(terang=.1)
+def k8s_roti():
+    """Roti tawar persegi dipotong menurut diagonalnya menjadi dua segitiga."""
+    kr, r = mat('kulit roti', '#b5702f', .7, benjol=.3, frek=20), mat('roti', '#fbe6bf', .95, benjol=.7, frek=26, jarak=.03); s = 3.7; talenan = kayu('talenan', '#d9a566', '#a9743f', .7, 'X', .5, .2); kubus((8.6, 5.6, .24), (-.3, .1, .12), talenan, .12)
+    for x, y, p in ((-2.35, -1.75, 0), (1.75, 2.35, pi)):
+        with Kumpul() as g: _prisma([(0, 0), (s, 0), (0, s)], .6, kr); _prisma([(.14, .14), (s - .32, .14), (.14, s - .32)], .03, r, (0, 0, .6))
+        induk(g.isi, (x - .15, y - .1, .25), (0, 0, p))
+    profil_ = [(-2.4, -.3), (1.9, -.3), (2.7, .1), (2.4, .2), (-2.4, .2)]
+    with Kumpul() as g: _prisma(profil_, .06, mat('baja', '#dfe4ec', .15, logam=1), (.6, 0, 0)); kubus((1.9, .46, .24), (-2.7, 0, .04), mat('gagang', '#2d2420', .45, lapis=.3), .1)
+    induk(g.isi, (4.9, -.2, .12), (0, 0, 1.4)); _meja('#dfe7ea', '#c7d3d8'); kamera((-1.0, -9.6, 8.6), (.45, 0, .2), 37); return dict(terang=.1)
+def k8s_rambu():
+    """Rambu beri jalan berbentuk segitiga sama sisi di tepi jalan."""
+    s = 3.9; h = s * 3 ** .5 / 2; m, p = mat('merah rambu', '#d42d2a', .4, lapis=.4), mat('putih rambu', '#fbfaf5', .45, lapis=.3); T = [(0, 0), (s / 2, h), (-s / 2, h)]; f = .62; c = 2 * h / 3
+    with Kumpul() as g: _prisma(T, .1, m); _prisma([(x * f, c + (y - c) * f) for x, y in T], .03, p, (0, 0, .1))
+    induk(g.isi, (1.6, 0, 1.75), (pi / 2, 0, .06)); antara((1.6, .1, 0), (1.6, .1, 4.9), .1, mat('tiang', '#9aa3b2', .35, logam=1))
+    kubus((60, 5, .06), (0, 6.4, .02), mat('jalan', '#5a6070', .9, benjol=.2, frek=20), 0); [kubus((1.6, .16, .02), (-22 + 3.4 * i, 6.4, .06), mat('marka', '#f4f1e6', .8), 0) for i in range(14)]
+    _tokoh(-2.6, -.2, '#f0a02e', putar=.5, s=1.5, pose=dict(BERDIRI, siku=[(.5, 1.7), (-.1, .95)], tangan=[(.95, 2.3), (-.02, .12)])); _padang(); [pohon(x, y, 0, q) for x, y, q in ((-11, 13, 1.9), (9.5, 14, 1.9), (-3, 18, 2), (19, 17, 2.2))]; [cemara(x, 30, 0, 8) for x in (-24, -12, 4, 14, 26)]; _siang(); kamera((-1.6, -13.2, 2.4), (.2, 0, 2.85), 36); return dict(terang=.1)
+def k8s_peta():
+    """Maket kota berpetak dengan dua pin; jalan pintasnya garis miring."""
+    u = 1.25; kubus((10 * u, 6 * u, .3), (0, 0, -.13), mat('jalan peta', '#eef1f4', .8), .1); random.seed(3)
+    for i in range(9):
+        for j in range(5):
+            x, y = (i - 4) * u, (j - 2) * u; taman = (i, j) in ((3, 2), (6, 1), (1, 3), (7, 3)); kubus((u * .8, u * .8, .1), (x, y, .05), mat('taman' if taman else 'blok', '#8cc47a' if taman else '#d5dbe2', .8), .04)
+            if taman: [bola(.17, (x + a, y + b, .3), mat('pohon', '#4f9a55', .8), seg=20) for a, b in ((-.2, .15), (.2, -.1), (0, -.25), (.15, .25))]
+            elif 0 < i < 8 or j != 2:
+                for a in (-1, 1): h = random.uniform(.12, .4); kubus((u * .32, u * .6, h), (x + a * u * .19, y, .1 + h / 2), mat('gedung%d' % ((i + j + a) % 3), ('#fbf6ea', '#c9dced', '#f3d3b8')[(i + j + a) % 3], .7), .02)
+    P, Q = (-3.5 * u, -1.5 * u), (2.5 * u, 1.5 * u)
+    for (x, y), w in ((P, '#2f62d9'), (Q, '#d9493a')): m = mat('pin' + w, w, .25, lapis=.8); bubut([(0, 0), (.06, .12), (.34, .95), (.4, 1.25), (.3, 1.5), (0, 1.62)], m, (x, y, .02)); bola(.17, (x, y - .27, 1.27), mat('mata pin', '#ffffff', .4), seg=24)
+    antara((P[0], P[1], .75), (Q[0], Q[1], .75), .045, mat('garis pintas', '#f0a02e', .5)); _meja('#c98d52', '#965f33'); kamera((-1.2, -10.6, 8.6), (-.3, -.15, .1), 36); return dict(terang=.1)
+def k8s_seluncur():
+    """Perosotan di taman bermain: tangga tegak, papan miring, dan tanah mendatar."""
+    t, H, L = 1.6, 3.6, 5.2; b, m = mat('besi', '#2f62d9', .4, lapis=.4), mat('perosotan', '#f0a02e', .3, lapis=.6); x0 = -1.9; k = kayu('papan', '#c98d52', '#965f33', .8)
+    for y in (-.75, .75):
+        for x in (x0 - 1.5, x0): antara((x, y, 0), (x, y, H + (1.2 if x < x0 else 1.0)), .09, b)
+        antara((x0 - 1.5, y, H + 1.1), (x0, y, H + .95), .06, b)
+    [antara((x0 - 1.5, -.75, .5 + .52 * i), (x0 - 1.5, .75, .5 + .52 * i), .07, b) for i in range(6)]; kubus((1.7, 1.7, .14), (x0 - .75, 0, H - .07), k, .04)
+    v = Vector((L, 0, -H)); a = -v.normalized().z; r = (0, math.atan2(H, L), 0); p = Vector((x0, 0, H)) + v / 2; kubus((v.length, 1.5, .1), tuple(p), m, .03, r); [kubus((v.length, .1, .42), (p.x, s * .75, p.z + .16), m, .04, r) for s in (-1, 1)]
+    _tokoh(x0 - .75, 0, '#d9493a', s=1.05).location.z += H; _tokoh(4.9, .6, '#37a06b', putar=pi, s=1.25, kulit='#a86f48', rambut='#17130f')
+    _padang(); kubus((9.5, 3.4, .06), (.6, 0, .02), mat('pasir', '#ecd9a4', .95, benjol=.4, frek=16), .1); _pepohonan(); _siang(); kamera((-.8, -16.5, 3.4), (.5, 0, 3.0), 34); return dict(terang=.1)
+def k8s_kardus():
+    """Kardus terbuka dan payung yang belum tentu muat di dalamnya."""
+    k = mat('kardus', '#c99a63', .85, benjol=.12, frek=30); P, L, T, t = 5.0, 2.6, 2.3, .09; x0 = -1.6
+    for u, p in (((P, L, t), (x0, 0, .05)), ((P, t, T), (x0, -L / 2, T / 2)), ((P, t, T), (x0, L / 2, T / 2)), ((t, L, T), (x0 - P / 2, 0, T / 2)), ((t, L, T), (x0 + P / 2, 0, T / 2))): kubus(u, p, k, .02)
+    kubus((P, 1.2, t), (x0, L / 2 + .42, T + .4), k, .02, (rad(45), 0, 0)); kubus((P, 1.2, t), (x0, -L / 2 - .3, T - .52), k, .02, (rad(62), 0, 0)); kubus((1.1, L, t), (x0 - P / 2 - .4, 0, T + .36), k, .02, (0, rad(42), 0)); kubus((1.1, L, t), (x0 + P / 2 + .4, 0, T + .36), k, .02, (0, -rad(42), 0)); kubus((1.1, .02, .3), (x0, -L / 2 - .06, .7), mat('lakban', '#e9d7a8', .5), 0)
+    with Kumpul() as g:
+        bubut([(0, 0), (.1, 0), (.14, .3), (.36, 1.2), (.4, 2.4), (.26, 3.5), (.07, 3.9), (.05, 4.3), (0, 4.32)], mat('kain payung', '#2f62d9', .6, lapis=.2, benjol=.4, frek=6), (0, 0, 1.1)); antara((0, 0, .2), (0, 0, 1.2), .06, mat('gagang', '#d9a566', .4)); pipa([(0, 0, .25), (0, 0, 0), (.12, 0, -.25), (.42, 0, -.3), (.6, 0, -.05)], .09, mat('gagang', '#d9a566', .4)); silinder(.43, .16, (0, 0, 2.9), mat('pengikat', '#f0a02e', .5), .03)
+    induk(g.isi, (6.9, -1.9, .42), (0, rad(-90), rad(-52)))
+    _dinding('#dfe8ea', '#c9a27a', 3.4); kamera((-1.4, -12.6, 6.8), (1.0, 0, 1.35), 34); return dict(terang=.1)
