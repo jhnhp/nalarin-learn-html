@@ -40,7 +40,7 @@ misi: tipu | Cari potongan 3–10 tahun di Kota B yang garisnya justru turun
 ## Konsep dan contoh | Hari ini dan 30 tahun
 
 :::definisi Cuaca dan iklim
-**Cuaca** adalah keadaan udara di suatu tempat dalam waktu singkat. **Iklim** adalah pola cuaca di suatu daerah, biasanya dirata-ratakan selama [30 tahun](https://wmo.int/media/news/its-warmer-average-what-average).
+**Cuaca** adalah keadaan udara di suatu tempat dalam waktu singkat, misalnya suhu, hujan, dan anginnya. **Iklim** adalah pola cuaca di suatu daerah, biasanya dirata-ratakan selama [30 tahun](https://wmo.int/media/news/its-warmer-average-what-average).
 :::
 
 **Perubahan iklim** berarti suhu dan pola cuaca bergeser dalam jangka panjang. Potongan pendek di Kota B tadi bisa turun, padahal iklimnya memanas.
@@ -65,18 +65,20 @@ Jawaban: Rata-rata sepuluh tahun itu. Selisihnya kecil, tetapi bertahan lama.
 :::nyata
 ### Udara
 ikon: termometer
-Suhu rata-rata Bumi pada 2025 sudah [1,19 °C di atas](https://science.nasa.gov/earth/explore/earth-indicators/global-temperature/) rata-rata 1951–1980.
+Suhu rata-rata Bumi pada 2025 sudah [1,19 °C di atas](https://science.nasa.gov/earth/explore/earth-indicators/global-temperature/) rata-rata 1951–1980. Selisih seperti ini disebut **anomali suhu**.
 ### Es Papua
 ikon: salju
 Gletser di Puncak Jaya tinggal [0,165 km²](https://en.wikipedia.org/wiki/Puncak_Jaya) pada 2024. Sekitar 99% sudah hilang sejak 1850.
 ### Laut
 ikon: gelombang
-Muka laut naik sekitar [10 cm sejak 1993](https://www.jpl.nasa.gov/news/nasa-analysis-shows-la-nina-limited-sea-level-rise-in-2025/).
+Satelit mencatat muka laut naik sekitar [10 cm sejak 1993](https://www.jpl.nasa.gov/news/nasa-analysis-shows-la-nina-limited-sea-level-rise-in-2025/).
 :::
 
 :::awas Bukan semua bencana
-Gempa bumi dan letusan gunung api berasal dari dalam Bumi. Keduanya bukan akibat perubahan iklim.
+Banjir, tanah longsor, dan kekeringan dipicu cuaca dan air, jadi disebut **bencana hidrometeorologi**. Gempa bumi dan letusan gunung api berasal dari dalam Bumi. Keduanya bukan akibat perubahan iklim.
 :::
+
+Periksa daerahmu sendiri: cari data suhu dan curah hujan 10 tahun terakhir dari BMKG, lalu buat grafiknya. Arah apa yang terlihat, dan apakah 10 tahun sudah cukup untuk menyimpulkannya?
 
 ## Cek | Uji pemahamanmu
 

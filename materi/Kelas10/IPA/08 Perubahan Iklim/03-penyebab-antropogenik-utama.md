@@ -55,6 +55,13 @@ Jawaban: Sekitar 2,7 ppm dalam setahun
 Kegiatan yang melepas banyak $\mathrm{CO_2}$ untuk setiap hasilnya. Contohnya membuat plastik: bahannya minyak dan gas bumi, dan pabriknya memakai banyak energi fosil.
 :::
 
+:::alur Dari minyak bumi ke kantong plastik
+Minyak dan gas bumi diambil dari dalam Bumi
+Dimurnikan menjadi etana dan propana
+Dipanaskan sampai molekulnya pecah (perengkahan) menjadi etena dan propena
+**Molekul kecil itu disambung (polimerisasi) menjadi plastik PE dan PP**
+:::
+
 ## Di dunia nyata | Bukan hanya knalpot
 
 :::nyata
@@ -63,13 +70,13 @@ ikon: pohon
 Rugi dua kali: karbonnya lepas, dan penyerapnya hilang.
 ### Sampah dapur
 ikon: toples
-Di tumpukan yang tertutup, mikroba mengurainya tanpa udara dan menghasilkan **metana**, $\mathrm{CH_4}$.
+Di tumpukan yang tertutup, mikroba mengurainya tanpa udara (**anaerob**) dan menghasilkan **metana**, $\mathrm{CH_4}$.
 ### Kompos
 ikon: tunas
-Kalau tumpukannya dibolak-balik supaya kena udara, sampah yang sama menjadi pupuk dan hampir tidak menghasilkan metana.
+Kalau tumpukannya dibolak-balik supaya kena udara (**aerob**), sampah yang sama menjadi pupuk dan hampir tidak menghasilkan metana.
 :::
 
-Satu ton metana menahan panas [27–30 kali](https://www.epa.gov/ghgemissions/understanding-global-warming-potentials) satu ton $\mathrm{CO_2}$ dalam 100 tahun.
+Satu ton metana menahan panas [27–30 kali](https://www.epa.gov/ghgemissions/understanding-global-warming-potentials) satu ton $\mathrm{CO_2}$ dalam 100 tahun. Meskipun begitu, $\mathrm{CO_2}$ tetap penyebab terbesar, karena jumlahnya jauh lebih banyak.
 
 :::contoh Metana dari satu pasar
 Sampah sebuah pasar menghasilkan 5 ton metana setahun (contoh). Setara dengan berapa ton $\mathrm{CO_2}$? Pakai angka 28.

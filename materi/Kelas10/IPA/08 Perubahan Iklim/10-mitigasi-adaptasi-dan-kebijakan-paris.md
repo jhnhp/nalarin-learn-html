@@ -50,6 +50,7 @@ Mitigasi bekerja di pangkal, adaptasi di ujungnya.
 |---|---|
 | Naik bus listrik | Mitigasi |
 | Sirene peringatan banjir | Adaptasi |
+| Memakai ulang botol plastik | Mitigasi |
 | Hutan bakau | Keduanya |
 
 :::contoh Ombak dan bakau
@@ -69,14 +70,14 @@ ikon: surat
 Negara-negara menyepakati UNFCCC, kerangka kerja sama tentang iklim.
 ### Paris, 2015
 ikon: target
-[Perjanjian Paris](https://en.wikipedia.org/wiki/Paris_Agreement) menargetkan kenaikan suhu jauh di bawah 2 °C dari masa sebelum industri, dan mengupayakan 1,5 °C.
+[Perjanjian Paris](https://en.wikipedia.org/wiki/Paris_Agreement) menargetkan kenaikan suhu jauh di bawah 2 °C dari masa sebelum industri, dan mengupayakan 1,5 °C. Indonesia menandatanganinya pada [22 April 2016](https://www.thejakartapost.com/news/2016/04/23/countries-sign-paris-agreement.html).
 ### IPCC
 ikon: globe
 Kelompok ilmuwan yang merangkum ribuan penelitian iklim untuk pemerintah di seluruh dunia.
 :::
 
 :::info Catatan buku
-Halaman 235 dan 263 menulis targetnya "di bawah 1,5 °C". Batas utamanya **jauh di bawah 2 °C**. Angka 1,5 °C adalah batas yang diupayakan.
+Halaman 235 menulis kesepakatannya menjaga kenaikan suhu di bawah 1,5 °C. Batas utamanya **jauh di bawah 2 °C**. Angka 1,5 °C adalah batas yang diupayakan.
 :::
 
 ## Cek | Uji pemahamanmu

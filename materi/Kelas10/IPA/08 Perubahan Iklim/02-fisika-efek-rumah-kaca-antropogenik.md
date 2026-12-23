@@ -79,7 +79,7 @@ Jawaban: 85 liter, lebih banyak daripada isi empat galon air minum
 :::
 
 :::info Catatan buku
-Halaman 247 menjelaskan ppm sebagai mg per kg. Untuk gas, ppm menghitung **banyak molekul**. Halaman 248 menyebut panas "dipantulkan dan tidak bisa keluar". Yang terjadi: panasnya **diserap lalu dipancarkan**, dan sebagian tetap lepas ke angkasa.
+Halaman 247 menjelaskan ppm sebagai mg per kg. Untuk gas, ppm menghitung **banyak molekul**. Halaman 248 menyebut inframerah dipantulkan gas rumah kaca dan tidak dapat lepas ke luar angkasa. Yang terjadi: panasnya **diserap lalu dipancarkan**, dan sebagian tetap lepas ke angkasa.
 :::
 
 ## Cek | Uji pemahamanmu

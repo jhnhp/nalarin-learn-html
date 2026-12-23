@@ -95,6 +95,10 @@ ikon: tabung
 Laut menyerap $\mathrm{CO_2}$ dan menjadi lebih asam. pH-nya sudah [turun 0,1](https://www.noaa.gov/education/resource-collections/ocean-coasts/ocean-acidification). Kerang dan karang jadi lebih sulit membuat kerangka.
 :::
 
+:::info Catatan buku
+Halaman 235 menulis suhu laut naik 0,14 °C setiap dekade. Grafik di halaman 236 memakai fahrenheit, dan sumbernya menulis [0,14 °F](https://19january2025snapshot.epa.gov/climate-indicators/climate-change-indicators-sea-surface-temperature). Itu sekitar **0,08 °C**.
+:::
+
 ## Cek | Uji pemahamanmu
 
 :::cek

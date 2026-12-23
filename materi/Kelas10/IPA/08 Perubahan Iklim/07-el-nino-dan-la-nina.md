@@ -45,7 +45,7 @@ misi: netral | Setelah mencoba keduanya, kembalikan ke keadaan biasa
 | Netral | Dekat Indonesia | Biasa |
 | La Niña | Menumpuk di barat | Lebih basah |
 
-Keduanya datang bergantian, [setiap 2 sampai 7 tahun](https://oceanservice.noaa.gov/facts/ninonina.html), dan biasanya berlangsung 9–12 bulan. Peristiwanya alami, tetapi terjadi di Bumi yang makin hangat.
+Pergantian ini disebut **ENSO**. El Niño dan La Niña datang [setiap 2 sampai 7 tahun](https://oceanservice.noaa.gov/facts/ninonina.html), dan biasanya berlangsung 9–12 bulan. La Niña yang berakhir pada 2023 bertahan [tiga tahun berturut-turut](https://wmo.int/news/media-centre/wmo-update-el-nino-may-return). Peristiwanya alami, tetapi terjadi di Bumi yang makin hangat.
 
 :::rumus Perubahan curah hujan
 $$\text{perubahan} = \frac{H - H_0}{H_0} \times 100\%$$
@@ -78,10 +78,10 @@ bahas: $(600 - 480) \div 480 \times 100\% = 25\%$.
 :::nyata
 ### Tahun kering
 ikon: api
-El Niño 2015 membuat Indonesia kekeringan. [Kebakaran hutan dan gambut](https://science.nasa.gov/earth/earth-observatory/el-nino-brought-drought-and-fire-to-indonesia-87204/) meluas dan sulit dipadamkan.
+El Niño 2015 membuat Indonesia kekeringan. [Kebakaran hutan dan gambut](https://science.nasa.gov/earth/earth-observatory/el-nino-brought-drought-and-fire-to-indonesia-87204/) meluas. Asapnya ikut menyebabkan [503.874 kasus](https://www.thejakartapost.com/news/2015/10/24/haze-kills-10-people-leaves-503874-with-respiratory-ailments-agency.html) infeksi saluran pernapasan (ISPA) di enam provinsi.
 ### Tahun basah
 ikon: tetes
-La Niña menaikkan risiko banjir. Akar tanaman yang terendam kekurangan oksigen, lalu membusuk.
+La Niña menaikkan risiko banjir. Akar tanaman yang terendam kekurangan oksigen, lalu membusuk. Hama seperti siput juga lebih cepat berkembang biak.
 :::
 
 :::info Catatan buku

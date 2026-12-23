@@ -71,6 +71,8 @@ ikon: gedung
 Albedo bisa dipakai untuk mendinginkan. Atap yang dicat putih menyerap lebih sedikit panas daripada atap gelap.
 :::
 
+Tidak semua polusi memanaskan. Partikel berwarna terang memantulkan cahaya, sehingga Bumi sekitar [0,4 °C lebih dingin](https://science.nasa.gov/science-research/earth-science/climate-science/aerosols-small-particles-with-big-climate-effects/) daripada tanpa partikel itu. Gas rumah kaca menambah 1,5 °C, jadi hasilnya tetap memanas.
+
 ## Cek | Uji pemahamanmu
 
 :::cek

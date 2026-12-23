@@ -11,7 +11,7 @@ skrip: iklim
 
 ![Empat kaleng semprot bergaya lama di samping kulkas hijau, salah satunya menyemburkan kabut halus](gambar/kaleng-semprot.webp)
 
-Gas pendorong di kaleng ini CFC, atau **freon**. Tidak berbau, tidak beracun, dan tidak mudah terbakar. Kulkas dan AC juga memakainya.
+Gas pendorong di kaleng ini CFC (klorofluorokarbon), atau **freon**. Isinya klorin, fluorin, dan karbon. Tidak berbau, tidak beracun, dan tidak mudah terbakar. Kulkas dan AC juga memakainya.
 
 :::tanya
 Bagaimana gas seaman ini bisa berbahaya bagi seluruh Bumi?
@@ -43,6 +43,8 @@ misi: habis | Habiskan semua ozonnya
 Sekitar [90% ozon](https://en.wikipedia.org/wiki/Ozone_layer) berada di stratosfer. Lapisan ini menahan hampir semua sinar **ultraviolet-B**, yang bisa merusak kulit dan mata.
 :::
 
+CFC sampai ke stratosfer dalam keadaan utuh. Di sana sinar ultraviolet memecahnya, dan atom klorin (Cl) terlepas.
+
 :::rumus Dua langkah yang berulang
 $$\mathrm{Cl + O_3 \rightarrow ClO + O_2}$$
 
@@ -71,7 +73,7 @@ ikon: globe
 Negara-negara sepakat [menghentikan CFC](https://en.wikipedia.org/wiki/Montreal_Protocol). Lapisan ozon diperkirakan pulih sekitar 2040, dan di atas Antarktika sekitar 2066.
 ### Amendemen Kigali, 2016
 ikon: salju
-Pengganti CFC, yaitu HFC, tidak merusak ozon, tetapi menahan panas sampai [ribuan kali](https://en.wikipedia.org/wiki/Kigali_Amendment) $\mathrm{CO_2}$. HFC pun dikurangi.
+Pengganti CFC, yaitu HFC, tidak merusak ozon, tetapi menahan panas sampai [ribuan kali](https://en.wikipedia.org/wiki/Kigali_Amendment) $\mathrm{CO_2}$. HFC pun dikurangi. Aturannya berlaku sejak 2019.
 :::
 
 :::info Catatan buku

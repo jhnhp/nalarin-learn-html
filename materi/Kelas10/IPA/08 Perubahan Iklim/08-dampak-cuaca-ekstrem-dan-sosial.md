@@ -70,10 +70,13 @@ Jawaban: 19,2 °C sekarang dan 20,7 °C nanti, jadi desanya mulai berisiko
 :::nyata
 ### Panen
 ikon: tunas
-Kemarau yang panjang membuat tanaman kekurangan air. Hujan yang datang di luar musimnya merusak bunga dan menunda tanam.
+Kemarau yang panjang membuat tanaman kekurangan air. Hujan yang datang di luar musimnya merusak bunga dan menunda tanam. Kalau panennya sedikit, harga pangan naik.
 ### Air bersih
 ikon: tetes
 Saat kering sumur menyusut, dan saat banjir airnya tercemar. Diare mudah menyebar pada keduanya.
+### Tubuh kita
+ikon: jantung
+Panas yang berkepanjangan bisa menyebabkan dehidrasi dan sengatan panas, terutama pada bayi, lansia, dan pekerja di luar ruangan.
 ### Penyu
 ikon: termometer
 Suhu pasir menentukan jenis kelaminnya. Di bawah [27,7 °C](https://oceanservice.noaa.gov/facts/temperature-dependent.html) menetas jantan, dan di atas 31 °C menetas betina.

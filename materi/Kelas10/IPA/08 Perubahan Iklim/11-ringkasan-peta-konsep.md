@@ -38,6 +38,9 @@ Tanpa gasnya −18 °C, sekarang sekitar 15 °C. Yang bermasalah gasnya yang ber
 ### Gas rumah kaca
 Uap air, $\mathrm{CO_2}$, metana, $\mathrm{N_2O}$, ozon, dan HFC.
 
+### Sampah dapur
+Tanpa udara (anaerob) menghasilkan metana. Kena udara (aerob) menjadi kompos.
+
 ### Pembakaran
 $$n = \frac{m}{M_r}$$
 Kalikan dengan koefisien, lalu dengan $M_r$ $\mathrm{CO_2}$, yaitu 44.
@@ -50,6 +53,9 @@ Jumlahkan laju laut dan laju tanah turun, lalu kalikan waktunya.
 
 ### El Niño dan La Niña
 El Niño: Indonesia lebih kering. La Niña: lebih basah.
+
+### Penyakit
+Nyamuk adalah vektor. Saat lebih hangat, ia cepat dewasa dan daerahnya meluas.
 
 ### Ozon
 Menahan ultraviolet-B. Dirusak klorin dari CFC. Dilindungi Protokol Montreal, 1987.

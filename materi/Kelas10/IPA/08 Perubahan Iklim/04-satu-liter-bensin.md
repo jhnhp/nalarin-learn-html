@@ -40,9 +40,9 @@ misi: etanol | Setarakan pembakaran etanol
 ## Konsep dan contoh | Dari gram ke gram
 
 :::rumus Pembakaran sempurna
-Bahan bakar yang mengandung karbon dan hidrogen bereaksi dengan oksigen:
+Hidrokarbon $\mathrm{C}_x\mathrm{H}_y$ bereaksi dengan oksigen menjadi karbon dioksida dan air:
 
-$$\text{bahan bakar} + \mathrm{O_2} \rightarrow \mathrm{CO_2} + \mathrm{H_2O}$$
+$$\mathrm{C}_x\mathrm{H}_y + \left(x + \tfrac{y}{4}\right)\mathrm{O_2} \rightarrow x\,\mathrm{CO_2} + \tfrac{y}{2}\,\mathrm{H_2O}$$
 
 Banyak mol dihitung dari massa dan massa molekul relatifnya:
 
@@ -70,6 +70,8 @@ bahas: $M_r$ pentana 72, jadi $18 \div 72 = 0{,}25$ mol. $\mathrm{CO_2}$-nya $5 
 :::
 
 ## Di dunia nyata | Alat di balik knalpot
+
+Kalau oksigen di mesin kurang, pembakarannya **tidak sempurna** dan menghasilkan karbon monoksida (CO) yang beracun. Mesin yang sangat panas juga membuat nitrogen dari udara bereaksi menjadi $\mathrm{NO}_x$, misalnya NO dan $\mathrm{NO_2}$.
 
 :::svg gambar/katalitik.svg
 Katalitik konverter mengubah gas beracun menjadi gas yang tidak beracun.
