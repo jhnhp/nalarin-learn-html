@@ -1,310 +1,1751 @@
 {
   "title": "Relasi dan Fungsi",
-  "summary": "Relasi dan cara menyajikannya, fungsi beserta domain, kodomain, dan range, rumus fungsi, serta korespondensi satu-satu.",
+  "summary": "Relasi dan cara menyajikannya, fungsi beserta domain dan range, rumus dan grafik fungsi linear, serta korespondensi satu-satu.",
   "status": "lengkap",
+  "versi": 2,
   "lessons": [
     {
       "id": "memahami-konsep-relasi",
-      "title": "Memahami Relasi dan Tiga Cara Penyajiannya",
+      "title": "Relasi dan Cara Menyajikannya",
       "kind": "simulasi",
-      "duration": "7 menit",
+      "duration": "11 menit",
+      "ringkas": "Siapa suka jajanan apa? Satu cerita ini bisa digambar dengan panah, dengan titik, atau ditulis sebagai pasangan.",
+      "pola": "matematika",
+      "skrip": "fungsi",
+      "soal": [
+        [
+          7
+        ]
+      ],
       "blocks": [
         {
-          "type": "text",
-          "html": "<p><b>Memahami Relasi dan Tiga Cara Penyajiannya</b>: Hubungan pemasangan antaranggota dua himpunan; penyajian melalui diagram panah, diagram Cartesius, dan himpunan pasangan berurutan.</p>"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Satu cerita, berapa gambar?"
         },
         {
           "type": "text",
-          "html": "<p>Dalam pohon keluarga ada hubungan \"anak dari\", \"kakak dari\", dan \"kakek dari\". Di kelas ada hubungan \"menyukai pelajaran\". Hubungan yang memasangkan anggota satu himpunan dengan anggota himpunan lain disebut <b>relasi</b>.</p>"
+          "html": "<p>Ani suka donat. Budi suka es teh. Cici belum memilih. Kamu harus mencatatnya untuk belanja, tanpa menulis kalimat panjang.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Bagaimana mencatat siapa menyukai apa supaya sekali lihat langsung jelas?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Pasangkan anak dan jajanannya"
+        },
+        {
+          "type": "alat",
+          "nama": "jajan",
+          "title": "Siapa suka apa?",
+          "caption": "<p>Tekan nama anak, lalu jajanannya. Tekan pasangan yang sama sekali lagi untuk menghapus panahnya.</p>",
+          "misi": [
+            {
+              "k": "dua",
+              "t": "Buat satu anak menyukai dua jajanan"
+            },
+            {
+              "k": "rebut",
+              "t": "Buat satu jajanan disukai ketiga anak"
+            }
+          ]
         },
         {
           "type": "text",
-          "html": "<p>Boleh saja dua anggota A dipasangkan ke anggota B yang sama (seperti 1 dan 2 ke a), dan boleh ada anggota B yang tidak mendapat pasangan. Yang tidak boleh: anggota A tanpa pasangan, atau anggota A dengan dua pasangan.</p>"
+          "html": "<p>Panah, titik, dan daftar di bawahnya berubah bersamaan, karena ketiganya mencatat hal yang sama.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Yang penting pasangannya"
         },
         {
           "type": "text",
-          "html": "<p class=\"muted\"><small>Materi bab ini disusun berdasarkan Buku Siswa <i>Matematika untuk SMP/MTs Kelas VIII</i> (Kemendikbudristek), Bab 4 Relasi dan Fungsi.</small></p>"
+          "html": "<p>Aturan yang memasangkan anggota himpunan \\(A\\) dengan anggota himpunan \\(B\\) disebut <b>relasi</b> dari \\(A\\) ke \\(B\\). Di cerita tadi, relasinya \"suka\". Relasi boleh memasangkan satu anggota dengan banyak anggota lain, atau tidak memasangkannya sama sekali.</p>"
         },
         {
-          "type": "image",
-          "src": "gambar/tiga-cara.svg",
-          "alt": "Relasi pelajaran favorit dalam diagram panah, pasangan berurutan, dan diagram Kartesius",
-          "width": 640,
-          "caption": "Tiga cara menyajikan relasi yang sama."
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 258\" role=\"img\" aria-label=\"Relasi setengah dari dari himpunan A = 2, 4, 6 ke B = 4, 5, 8, 12 disajikan dengan diagram panah, diagram Cartesius, dan himpunan pasangan berurutan\"><text x=\"80\" y=\"18\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">Diagram panah</text><rect x=\"12\" y=\"46\" width=\"48\" height=\"122\" rx=\"22\" fill=\"var(--w-d)\" fill-opacity=\".1\" stroke=\"var(--w-d)\" stroke-width=\"2\"/><rect x=\"98\" y=\"46\" width=\"48\" height=\"122\" rx=\"22\" fill=\"var(--w-j)\" fill-opacity=\".1\" stroke=\"var(--w-j)\" stroke-width=\"2\"/><text x=\"36.0\" y=\"38\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--w-d)\">A</text><text x=\"122.0\" y=\"38\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--w-j)\">B</text><line x1=\"51.0\" y1=\"80.0\" x2=\"100.2\" y2=\"68.1\" stroke=\"var(--ink)\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><polygon points=\"107.0,66.5 98.5,73.7 96.1,64.0\" fill=\"var(--ink)\"/><line x1=\"51.0\" y1=\"107.0\" x2=\"100.2\" y2=\"118.9\" stroke=\"var(--ink)\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><polygon points=\"107.0,120.5 96.1,123.0 98.5,113.3\" fill=\"var(--ink)\"/><line x1=\"51.0\" y1=\"134.0\" x2=\"100.2\" y2=\"145.9\" stroke=\"var(--ink)\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><polygon points=\"107.0,147.5 96.1,150.0 98.5,140.3\" fill=\"var(--ink)\"/><text x=\"33.0\" y=\"85.0\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"var(--ink)\">2</text><text x=\"33.0\" y=\"112.0\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"var(--ink)\">4</text><text x=\"33.0\" y=\"139.0\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"var(--ink)\">6</text><text x=\"125.0\" y=\"71.5\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"var(--ink)\">4</text><text x=\"125.0\" y=\"98.5\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"var(--ink)\">5</text><text x=\"125.0\" y=\"125.5\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"var(--ink)\">8</text><text x=\"125.0\" y=\"152.5\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"var(--ink)\">12</text><text x=\"268\" y=\"18\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">Diagram Cartesius</text><line x1=\"180.0\" y1=\"172.0\" x2=\"339.0\" y2=\"172.0\" stroke=\"var(--ink)\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><polygon points=\"346.0,172.0 336.0,177.0 336.0,167.0\" fill=\"var(--ink)\"/><line x1=\"186.0\" y1=\"178.0\" x2=\"186.0\" y2=\"41.0\" stroke=\"var(--ink)\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><polygon points=\"186.0,34.0 191.0,44.0 181.0,44.0\" fill=\"var(--ink)\"/><text x=\"348\" y=\"189\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">A</text><text x=\"174\" y=\"42\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">B</text><text x=\"214\" y=\"190\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--ink)\">2</text><text x=\"256\" y=\"190\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--ink)\">4</text><text x=\"298\" y=\"190\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--ink)\">6</text><text x=\"172\" y=\"155\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--ink)\">4</text><text x=\"172\" y=\"128\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--ink)\">5</text><text x=\"172\" y=\"101\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--ink)\">8</text><text x=\"172\" y=\"74\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--ink)\">12</text><line x1=\"214.0\" y1=\"172.0\" x2=\"214.0\" y2=\"150.0\" stroke=\"var(--line-2)\" stroke-width=\"1.4\" stroke-dasharray=\"3 4\" stroke-linecap=\"round\"/><line x1=\"186.0\" y1=\"150.0\" x2=\"214.0\" y2=\"150.0\" stroke=\"var(--line-2)\" stroke-width=\"1.4\" stroke-dasharray=\"3 4\" stroke-linecap=\"round\"/><circle cx=\"214\" cy=\"150\" r=\"6\" fill=\"var(--w-s)\"/><line x1=\"256.0\" y1=\"172.0\" x2=\"256.0\" y2=\"96.0\" stroke=\"var(--line-2)\" stroke-width=\"1.4\" stroke-dasharray=\"3 4\" stroke-linecap=\"round\"/><line x1=\"186.0\" y1=\"96.0\" x2=\"256.0\" y2=\"96.0\" stroke=\"var(--line-2)\" stroke-width=\"1.4\" stroke-dasharray=\"3 4\" stroke-linecap=\"round\"/><circle cx=\"256\" cy=\"96\" r=\"6\" fill=\"var(--w-s)\"/><line x1=\"298.0\" y1=\"172.0\" x2=\"298.0\" y2=\"69.0\" stroke=\"var(--line-2)\" stroke-width=\"1.4\" stroke-dasharray=\"3 4\" stroke-linecap=\"round\"/><line x1=\"186.0\" y1=\"69.0\" x2=\"298.0\" y2=\"69.0\" stroke=\"var(--line-2)\" stroke-width=\"1.4\" stroke-dasharray=\"3 4\" stroke-linecap=\"round\"/><circle cx=\"298\" cy=\"69\" r=\"6\" fill=\"var(--w-s)\"/><text x=\"180\" y=\"222\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">Himpunan pasangan berurutan</text><text x=\"180\" y=\"246\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"var(--w-s)\">{(2, 4), (4, 8), (6, 12)}</text></svg>",
+          "caption": "Relasi \"setengah dari\", disajikan dengan tiga cara."
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Tiga cara menyajikan"
+        },
+        {
+          "type": "callout",
+          "variant": "definisi",
+          "title": "Menyajikan relasi dari \\(A\\) ke \\(B\\)",
+          "html": "<ul><li><b>Diagram panah:</b> panahnya keluar dari anggota \\(A\\) dan menuju anggota \\(B\\).</li><li><b>Diagram Cartesius:</b> anggota \\(A\\) di sumbu mendatar, anggota \\(B\\) di sumbu tegak, dan setiap pasangan menjadi satu titik.</li><li><b>Himpunan pasangan berurutan:</b> ditulis \\((a, b)\\), dengan \\(a\\) dari \\(A\\) dan \\(b\\) dari \\(B\\).</li></ul>"
+        },
+        {
+          "type": "text",
+          "html": "<p>Urutannya tidak boleh ditukar. \\((2, 4)\\) berarti 2 setengah dari 4. Kalau dibalik menjadi \\((4, 2)\\), artinya 4 setengah dari 2, dan itu salah.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Dari melihat sampai bisa sendiri",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Relasi \"kurang dari\"",
+              "question": "<p>Diketahui \\(A = \\{1, 4, 6\\}\\) dan \\(B = \\{3, 5\\}\\). Tulis relasi \"kurang dari\" dari \\(A\\) ke \\(B\\).</p>",
+              "steps": [
+                "<p>Mulai dari 1. Bilangan di \\(B\\) yang lebih besar dari 1 adalah 3 dan 5, jadi ada \\((1, 3)\\) dan \\((1, 5)\\).</p>",
+                "<p>Lanjut ke 4. Yang lebih besar hanya 5, jadi ada \\((4, 5)\\).</p>",
+                "<p>Untuk 6 tidak ada. Biarkan tanpa pasangan.</p>",
+                "<p>Hasilnya \\(\\{(1, 3), (1, 5), (4, 5)\\}\\).</p>"
+              ]
+            },
+            {
+              "judul": "Relasi \"faktor dari\"",
+              "question": "<p>Diketahui \\(P = \\{4, 6, 7\\}\\) dan \\(Q = \\{8, 12, 18\\}\\). Lengkapi relasi \"faktor dari\" dari \\(P\\) ke \\(Q\\). Ingat, faktor membagi habis.</p>",
+              "steps": [
+                "<p>4 membagi habis 8 dan [[12]].</p>",
+                "<p>6 membagi habis 12 dan [[18]].</p>",
+                "<p>7 tidak membagi habis satu pun. Banyak pasangannya [[4]].</p>"
+              ]
+            },
+            {
+              "judul": "Hitung pasangannya",
+              "question": "<p>Diketahui \\(K = \\{1, 2, 3\\}\\) dan \\(L = \\{2, 3, 4\\}\\). Berapa banyak pasangan pada relasi \"kurang dari\" dari \\(K\\) ke \\(L\\)?</p>",
+              "jawab": "6",
+              "satuan": "pasangan",
+              "keliru": [
+                {
+                  "jawab": "9",
+                  "html": "Itu semua pasangan yang mungkin. Pasangan seperti \\((2, 2)\\) dan \\((3, 2)\\) tidak memenuhi \"kurang dari\"."
+                },
+                {
+                  "jawab": "3",
+                  "html": "Satu anggota boleh punya lebih dari satu pasangan. Periksa lagi bilangan 1."
+                },
+                {
+                  "jawab": "8",
+                  "html": "\\((2, 2)\\) dan \\((3, 3)\\) tidak ikut, karena 2 tidak kurang dari 2."
+                }
+              ],
+              "bahas": "Dari 1 ada tiga pasangan, dari 2 ada dua, dan dari 3 ada satu. Jumlahnya \\(3 + 2 + 1 = 6\\)."
+            }
+          ]
         },
         {
           "type": "callout",
           "variant": "info",
-          "title": "Relasi",
-          "html": "<p><b>Relasi</b> dari himpunan A ke himpunan B adalah aturan yang memasangkan anggota-anggota A dengan anggota-anggota B. Relasi dapat disajikan dengan</p><ol><li>diagram panah,</li><li>himpunan pasangan berurutan, atau</li><li>diagram Kartesius.</li></ol>"
+          "title": "Catatan buku",
+          "html": "<p>Di cerita halaman 149, dua anak memesan rawon dan rujak cingur. Di halaman 150, pasangan berurutan kedua anak itu ditulis dengan soto dan bakso. Kalau mengikuti ceritanya, yang benar rawon dan rujak cingur.</p>"
         },
         {
-          "type": "sim",
-          "src": "sim/diagram-panah.html",
-          "title": "Diagram panah",
-          "height": 480,
-          "caption": "Pilih contoh relasi, lalu tambahkan atau hapus panah. Perhatikan himpunan pasangan berurutannya. Kapan relasi itu disebut fungsi?"
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Arah dan anggota yang terlewat"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Urutan pasangan terbalik",
+              "salah": "3 kurang dari 5 ditulis \\((5, 3)\\)",
+              "benar": "3 kurang dari 5 ditulis \\((3, 5)\\)",
+              "html": "<p>Anggota himpunan asal selalu ditulis lebih dulu.</p>"
+            },
+            {
+              "judul": "Berhenti di pasangan pertama",
+              "salah": "1 hanya dipasangkan dengan 3",
+              "benar": "1 dipasangkan dengan 3 dan 5",
+              "html": "<p>Periksa setiap anggota \\(B\\) sampai habis.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Diketahui A = {2, 3, 5} dan B = {4, 6, 9, 10}. Relasi \"faktor dari\" dari A ke B dalam himpunan pasangan berurutan adalah ....",
+          "question": "<p>Diketahui \\(A = \\{3, 4, 5\\}\\) dan \\(B = \\{6, 8, 9\\}\\). Relasi \"setengah dari\" dari \\(A\\) ke \\(B\\) adalah&nbsp;…</p>",
           "options": {
-            "A": "{(2, 4), (2, 6), (2, 10), (3, 6), (3, 9), (5, 10)}",
-            "B": "{(2, 4), (3, 6), (5, 10)}",
-            "C": "{(4, 2), (6, 3), (10, 5)}",
-            "D": "{(2, 4), (2, 6), (3, 9), (5, 10)}"
+            "A": "\\(\\{(6, 3), (8, 4)\\}\\)",
+            "B": "\\(\\{(3, 6), (4, 8)\\}\\)",
+            "C": "\\(\\{(3, 6), (4, 8), (5, 9)\\}\\)",
+            "D": "\\(\\{(3, 9), (4, 8)\\}\\)"
           },
-          "answer": "A",
-          "hint": "Periksa setiap pasangan: apakah anggota A membagi habis anggota B?",
-          "explanation": "2 membagi 4, 6, 10; 3 membagi 6 dan 9; 5 membagi 10. Pilihan B dan D ada pasangan yang terlewat."
+          "answer": "B",
+          "hint": "Kalikan setiap anggota \\(A\\) dengan 2, lalu cari hasilnya di \\(B\\).",
+          "explanation": "\\(3 \\times 2 = 6\\) dan \\(4 \\times 2 = 8\\) ada di \\(B\\). \\(5 \\times 2 = 10\\) tidak ada, jadi 5 tidak punya pasangan. Pilihan pertama urutannya terbalik."
         },
         {
-          "type": "example",
-          "title": "Contoh Terpandu: Pemecahan Masalah Memahami Relasi dan Tiga Cara Penya",
-          "question": "<p>Diberikan permasalahan terkait konsep Memahami Relasi dan Tiga Cara Penyajiannya. Bagaimanakah langkah analisis yang sistematis dan benar untuk memecahkan persoalan ini?</p>",
-          "steps": [
-            "Langkah 1 (Identifikasi Informasi): Tuliskan seluruh besaran atau variabel yang diketahui dari soal dan tetapkan target yang dicari.",
-            "Langkah 2 (Pilih Prinsip / Rumus Kunci): Gunakan persamaan Bentuk Baku Persamaan & Pertidaksamaan Linear Satu Variabel yang menghubungkan variabel-variabel tersebut.",
-            "Langkah 3 (Substitusi dan Komputasi): Masukkan nilai-nilai numerik ke dalam persamaan dan lakukan perhitungan aljabar secara cermat.",
-            "Langkah 4 (Evaluasi Fisis / Matematis): Verifikasi kebenaran satuan dan pastikan hasil akhir masuk akal secara logika nalar."
-          ],
-          "answer": "Dengan menerapkan prinsip dasar Definisi Konseptual: Variabel, Suku Sejenis & Persamaan Linear, solusi diperoleh secara terstruktur dan tepat."
+          "type": "check",
+          "question": "<p>Di diagram Cartesius relasi dari \\(A\\) ke \\(B\\), ada dua titik di atas anggota \\(a\\) yang sama. Artinya&nbsp;…</p>",
+          "options": {
+            "A": "gambarnya pasti salah",
+            "B": "\\(a\\) tidak punya pasangan",
+            "C": "dua anggota \\(A\\) punya pasangan yang sama",
+            "D": "\\(a\\) punya dua pasangan di \\(B\\)"
+          },
+          "answer": "D",
+          "hint": "Anggota \\(A\\) ada di sumbu mendatar. Titik di atas \\(a\\) menunjukkan pasangannya.",
+          "explanation": "Setiap titik mewakili satu pasangan. Dua titik di atas \\(a\\) berarti \\(a\\) dipasangkan dengan dua anggota \\(B\\). Itu boleh dalam relasi."
         }
       ]
     },
     {
       "id": "definisi-fungsi-pemetaan",
-      "title": "Memahami Fungsi (Pemetaan): Syarat dan Ciri Khas",
+      "title": "Kapan Relasi Menjadi Fungsi",
       "kind": "simulasi",
-      "duration": "8 menit",
+      "duration": "13 menit",
+      "ringkas": "Tombol yang sama kadang mengeluarkan teh, kadang susu. Mesin seperti itu tidak bisa dipercaya, dan matematika punya nama untuk mesin yang bisa.",
+      "pola": "matematika",
+      "skrip": "fungsi",
+      "soal": [
+        [
+          1,
+          11,
+          13
+        ]
+      ],
       "blocks": [
         {
-          "type": "text",
-          "html": "<p>Di kelas yang setiap siswanya duduk di satu bangku dan setiap bangku diisi satu siswa, terjadi pemasangan yang istimewa: tidak ada siswa atau bangku yang tersisa, dan tidak ada yang berpasangan ganda.</p>"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Mesin mana yang rusak?"
         },
         {
           "type": "text",
-          "html": "<table><tr><th>Konsep</th><th>Inti</th></tr><tr><td>Relasi</td><td>Aturan yang memasangkan anggota A dengan anggota B. Disajikan dengan diagram panah, pasangan berurutan, atau diagram Kartesius.</td></tr><tr><td>Fungsi</td><td>Setiap anggota domain tepat satu pasangan.</td></tr><tr><td>Domain, kodomain, range</td><td>A, B, dan anggota B yang mendapat pasangan.</td></tr><tr><td>Rumus fungsi</td><td>\\(f(x) = ax + b\\); nilai fungsi diperoleh dengan substitusi.</td></tr><tr><td>Banyak fungsi A → B</td><td>\\(n(B)^{n(A)}\\).</td></tr><tr><td>Korespondensi satu-satu</td><td>n(A) = n(B) = n, banyaknya n!.</td></tr></table>"
+          "html": "<p>Tiga mesin minuman berjajar. Mesin yang baik selalu memberi minuman yang sama setiap kali tombol yang sama ditekan.</p>"
         },
         {
-          "type": "image",
-          "src": "gambar/fungsi-bukan.svg",
-          "alt": "Tiga diagram panah: satu fungsi, satu bukan fungsi karena satu anggota punya dua panah, satu bukan fungsi karena ada anggota tanpa panah",
-          "width": 640,
-          "caption": "Cek setiap anggota domain: harus ada tepat satu panah keluar."
+          "type": "tebak",
+          "id": "kembar",
+          "question": "<p>Di sebuah mesin, tombol A dan tombol C sama-sama mengeluarkan teh. Apakah mesin itu rusak?</p>",
+          "options": [
+            "Ya, setiap tombol harus berbeda",
+            "Tidak, setiap tombol tetap punya satu hasil"
+          ],
+          "benar": 1,
+          "terbukti": "Yang jadi masalah adalah satu tombol dengan dua hasil, bukan dua tombol dengan hasil sama.",
+          "meleset": "Mesinnya baik. Menekan A selalu memberi teh, menekan C juga selalu memberi teh. Tidak ada yang membingungkan."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Tekan setiap tombol dua kali"
+        },
+        {
+          "type": "alat",
+          "nama": "mesin-minuman",
+          "title": "Uji ketiga mesin",
+          "caption": "<p>Tekan tombolnya beberapa kali, lalu lihat catatan di bawah mesin.</p>",
+          "misi": [
+            {
+              "k": "fungsi",
+              "t": "Buktikan mesin mana yang baik dengan menekan setiap tombolnya dua kali"
+            },
+            {
+              "k": "dua",
+              "t": "Temukan tombol yang mengeluarkan dua minuman berbeda"
+            },
+            {
+              "k": "nol",
+              "t": "Temukan tombol yang tidak mengeluarkan apa pun"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Setiap masukan harus punya satu jawaban"
+        },
+        {
+          "type": "text",
+          "html": "<p>Mesin 1 bisa ditebak: tahu tombolnya, tahu minumannya. Relasi seperti itu disebut <b>fungsi</b> atau <b>pemetaan</b>. Mesin 2 dan 3 gagal dengan cara yang berbeda.</p>"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 178\" role=\"img\" aria-label=\"Tiga diagram panah. Pertama fungsi. Kedua bukan fungsi karena p punya dua pasangan. Ketiga bukan fungsi karena q tidak punya pasangan\"><text x=\"58\" y=\"18\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"var(--w-s)\">Fungsi</text><rect x=\"8\" y=\"32\" width=\"34\" height=\"95\" rx=\"22\" fill=\"var(--w-d)\" fill-opacity=\".1\" stroke=\"var(--w-d)\" stroke-width=\"2\"/><rect x=\"74\" y=\"32\" width=\"34\" height=\"95\" rx=\"22\" fill=\"var(--w-j)\" fill-opacity=\".1\" stroke=\"var(--w-j)\" stroke-width=\"2\"/><line x1=\"33.0\" y1=\"52.5\" x2=\"76.0\" y2=\"52.5\" stroke=\"var(--ink)\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><polygon points=\"83.0,52.5 73.0,57.5 73.0,47.5\" fill=\"var(--ink)\"/><line x1=\"33.0\" y1=\"79.5\" x2=\"76.8\" y2=\"55.8\" stroke=\"var(--ink)\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><polygon points=\"83.0,52.5 76.6,61.7 71.8,52.9\" fill=\"var(--ink)\"/><line x1=\"33.0\" y1=\"106.5\" x2=\"76.8\" y2=\"82.8\" stroke=\"var(--ink)\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><polygon points=\"83.0,79.5 76.6,88.7 71.8,79.9\" fill=\"var(--ink)\"/><text x=\"22.0\" y=\"57.5\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"var(--ink)\">p</text><text x=\"22.0\" y=\"84.5\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"var(--ink)\">q</text><text x=\"22.0\" y=\"111.5\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"var(--ink)\">r</text><text x=\"94.0\" y=\"57.5\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"var(--ink)\">1</text><text x=\"94.0\" y=\"84.5\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"var(--ink)\">2</text><text x=\"94.0\" y=\"111.5\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"var(--ink)\">3</text><text x=\"58\" y=\"150\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"600\" fill=\"var(--muted)\">semua terpasang,</text><text x=\"58\" y=\"167\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"600\" fill=\"var(--muted)\">tepat satu</text><text x=\"180\" y=\"18\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"var(--bad)\">Bukan fungsi</text><rect x=\"130\" y=\"32\" width=\"34\" height=\"95\" rx=\"22\" fill=\"var(--w-d)\" fill-opacity=\".1\" stroke=\"var(--w-d)\" stroke-width=\"2\"/><rect x=\"196\" y=\"32\" width=\"34\" height=\"95\" rx=\"22\" fill=\"var(--w-j)\" fill-opacity=\".1\" stroke=\"var(--w-j)\" stroke-width=\"2\"/><line x1=\"155.0\" y1=\"52.5\" x2=\"198.0\" y2=\"52.5\" stroke=\"var(--bad)\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><polygon points=\"205.0,52.5 195.0,57.5 195.0,47.5\" fill=\"var(--bad)\"/><line x1=\"155.0\" y1=\"52.5\" x2=\"198.8\" y2=\"76.2\" stroke=\"var(--bad)\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><polygon points=\"205.0,79.5 193.8,79.1 198.6,70.3\" fill=\"var(--bad)\"/><line x1=\"155.0\" y1=\"79.5\" x2=\"198.0\" y2=\"79.5\" stroke=\"var(--ink)\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><polygon points=\"205.0,79.5 195.0,84.5 195.0,74.5\" fill=\"var(--ink)\"/><line x1=\"155.0\" y1=\"106.5\" x2=\"198.0\" y2=\"106.5\" stroke=\"var(--ink)\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><polygon points=\"205.0,106.5 195.0,111.5 195.0,101.5\" fill=\"var(--ink)\"/><text x=\"144.0\" y=\"57.5\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"var(--bad)\">p</text><text x=\"144.0\" y=\"84.5\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"var(--ink)\">q</text><text x=\"144.0\" y=\"111.5\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"var(--ink)\">r</text><text x=\"216.0\" y=\"57.5\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"var(--ink)\">1</text><text x=\"216.0\" y=\"84.5\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"var(--ink)\">2</text><text x=\"216.0\" y=\"111.5\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"var(--ink)\">3</text><text x=\"180\" y=\"150\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"600\" fill=\"var(--muted)\">p punya</text><text x=\"180\" y=\"167\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"600\" fill=\"var(--muted)\">dua pasangan</text><text x=\"302\" y=\"18\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"var(--bad)\">Bukan fungsi</text><rect x=\"252\" y=\"32\" width=\"34\" height=\"95\" rx=\"22\" fill=\"var(--w-d)\" fill-opacity=\".1\" stroke=\"var(--w-d)\" stroke-width=\"2\"/><rect x=\"318\" y=\"32\" width=\"34\" height=\"95\" rx=\"22\" fill=\"var(--w-j)\" fill-opacity=\".1\" stroke=\"var(--w-j)\" stroke-width=\"2\"/><line x1=\"277.0\" y1=\"52.5\" x2=\"320.0\" y2=\"52.5\" stroke=\"var(--ink)\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><polygon points=\"327.0,52.5 317.0,57.5 317.0,47.5\" fill=\"var(--ink)\"/><line x1=\"277.0\" y1=\"106.5\" x2=\"320.0\" y2=\"106.5\" stroke=\"var(--ink)\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><polygon points=\"327.0,106.5 317.0,111.5 317.0,101.5\" fill=\"var(--ink)\"/><text x=\"266.0\" y=\"57.5\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"var(--ink)\">p</text><text x=\"266.0\" y=\"84.5\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"var(--bad)\">q</text><text x=\"266.0\" y=\"111.5\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"var(--ink)\">r</text><text x=\"338.0\" y=\"57.5\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"var(--ink)\">1</text><text x=\"338.0\" y=\"84.5\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"var(--ink)\">2</text><text x=\"338.0\" y=\"111.5\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"var(--ink)\">3</text><text x=\"302\" y=\"150\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"600\" fill=\"var(--muted)\">q tidak punya</text><text x=\"302\" y=\"167\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"600\" fill=\"var(--muted)\">pasangan</text></svg>",
+          "caption": "Yang diperiksa selalu himpunan asalnya, di sebelah kiri."
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Dua syarat fungsi"
+        },
+        {
+          "type": "callout",
+          "variant": "definisi",
+          "title": "Fungsi dari \\(A\\) ke \\(B\\)",
+          "html": "<p>Relasi yang memasangkan <b>setiap</b> anggota \\(A\\) dengan <b>tepat satu</b> anggota \\(B\\).</p>"
+        },
+        {
+          "type": "text",
+          "html": "<p>Syaratnya hanya untuk \\(A\\). Anggota \\(B\\) bebas: boleh dipakai berkali-kali, boleh juga tidak dipakai.</p>"
+        },
+        {
+          "type": "sim",
+          "src": "sim/diagram-panah.html",
+          "title": "Rusak dan perbaiki fungsinya",
+          "height": 480,
+          "caption": "Hapus satu panah, atau tambahkan panah kedua dari anggota yang sama. Lihat kapan relasinya berhenti menjadi fungsi."
+        },
+        {
+          "type": "text",
+          "html": "<p>Kalau \\(A\\) punya 2 anggota dan \\(B\\) punya 3 anggota, setiap anggota \\(A\\) punya 3 pilihan. Banyak fungsinya \\(3 \\times 3 = 3^2 = 9\\).</p>"
+        },
+        {
+          "type": "callout",
+          "variant": "rumus",
+          "title": "Banyak fungsi dari \\(A\\) ke \\(B\\)",
+          "html": "\\[n(B)^{\\,n(A)}\\]\n<p>\\(n(A)\\) dan \\(n(B)\\) adalah banyak anggota \\(A\\) dan \\(B\\).</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Dari melihat sampai bisa sendiri",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Periksa pasangannya",
+              "question": "<p>Diketahui \\(A = \\{1, 2, 3\\}\\). Apakah \\(\\{(1, p), (2, q), (3, q)\\}\\) fungsi dari \\(A\\)?</p>",
+              "steps": [
+                "<p>Lihat angka pertama setiap pasangan: 1, 2, 3.</p>",
+                "<p>Semua anggota \\(A\\) muncul, jadi tidak ada yang tertinggal.</p>",
+                "<p>Tidak ada yang muncul dua kali, jadi masing-masing punya satu pasangan.</p>",
+                "<p>Relasi ini fungsi. Huruf \\(q\\) yang terpakai dua kali tidak menjadi masalah.</p>"
+              ]
+            },
+            {
+              "judul": "Banyak fungsi",
+              "question": "<p>Sebuah mesin punya 4 tombol. Setiap tombol diisi teh atau susu. Berapa cara mengisinya?</p>",
+              "steps": [
+                "<p>Setiap tombol punya [[2]] pilihan.</p>",
+                "<p>Ada [[4]] tombol, jadi pilihan itu dikalikan sebanyak tombolnya.</p>",
+                "<p>\\(2 \\times 2 \\times 2 \\times 2 =\\) [[16]] cara.</p>"
+              ]
+            },
+            {
+              "judul": "Giliranmu",
+              "question": "<p>\\(P\\) punya 2 anggota dan \\(Q\\) punya 5 anggota. Berapa banyak fungsi yang mungkin dari \\(P\\) ke \\(Q\\)?</p>",
+              "jawab": "25",
+              "keliru": [
+                {
+                  "jawab": "10",
+                  "html": "Pilihannya dikalikan berulang, bukan \\(2 \\times 5\\)."
+                },
+                {
+                  "jawab": "32",
+                  "html": "Itu \\(2^5\\), banyak fungsi dari \\(Q\\) ke \\(P\\). Yang memilih adalah anggota \\(P\\)."
+                },
+                {
+                  "jawab": "7",
+                  "html": "Banyak anggotanya tidak dijumlahkan."
+                }
+              ],
+              "bahas": "Setiap anggota \\(P\\) punya 5 pilihan, jadi \\(5 \\times 5 = 5^2 = 25\\)."
+            }
+          ]
         },
         {
           "type": "callout",
           "variant": "info",
-          "title": "Korespondensi satu-satu",
-          "html": "<p>Fungsi dari A ke B disebut <b>korespondensi satu-satu</b> jika setiap anggota A tepat satu pasangan di B <b>dan</b> setiap anggota B tepat satu pasangan di A. Syaratnya, banyak anggota A sama dengan banyak anggota B: n(A) = n(B).</p>"
+          "title": "Catatan buku",
+          "html": "<ul><li>Contoh di halaman 167 menyebut anggota \\(S = \\{1, 2, 3, 4, 5, 6\\}\\) yang tidak berpasangan adalah 6 dan 7. Bilangan 7 bukan anggota \\(S\\). Yang tidak berpasangan adalah 5 dan 6.</li><li>Halaman 173 menyebut \\(\\{(p, m), (q, t)\\}\\) sebagai fungsi ke \\(\\{k, l, m, n\\}\\). Huruf \\(t\\) tidak ada di himpunan itu, jadi pasangannya tidak sah.</li></ul>"
         },
         {
-          "type": "sim",
-          "src": "sim/mesin-fungsi.html",
-          "title": "Mesin fungsi",
-          "height": 520,
-          "caption": "Atur a dan b, lalu geser masukan x. Perhatikan tabel dan grafiknya. Untuk domain bilangan bulat, grafiknya berupa titik-titik; untuk domain bilangan real, titik-titik itu tersambung."
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Salah melihat sisi"
         },
         {
-          "type": "example",
-          "title": "Contoh soal 1",
-          "question": "<p>Fungsi \\(f(x) = ax + b\\) memiliki \\(f(2) = 7\\) dan \\(f(5) = 16\\). Tentukan rumus fungsi dan \\(f(-1)\\).</p>",
-          "steps": [
-            "\\(f(5) - f(2) = 3a\\), sehingga \\(16 - 7 = 3a\\) dan a = 3.",
-            "Dari \\(f(2) = 2(3) + b = 7\\), diperoleh b = 1.",
-            "\\(f(x) = 3x + 1\\), sehingga \\(f(-1) = -3 + 1 = -2\\)."
-          ],
-          "answer": "\\(f(x) = 3x + 1\\), \\(f(-1) = -2\\)"
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Memeriksa himpunan yang salah",
+              "salah": "Bukan fungsi, karena ada anggota \\(B\\) yang tidak dipakai",
+              "benar": "Anggota \\(B\\) boleh tidak dipakai",
+              "html": "<p>Yang wajib terpakai semua hanya anggota \\(A\\).</p>"
+            },
+            {
+              "judul": "Mengira hasilnya tidak boleh sama",
+              "salah": "\\(\\{(1, p), (2, p)\\}\\) bukan fungsi dari \\(\\{1, 2\\}\\)",
+              "benar": "\\(\\{(1, p), (2, p)\\}\\) fungsi",
+              "html": "<p>Yang dilarang adalah satu masukan dengan dua hasil, misalnya \\((1, p)\\) dan \\((1, q)\\).</p>"
+            }
+          ]
         },
         {
-          "type": "example",
-          "title": "Contoh soal 2",
-          "question": "<p>A = {1, 2, 3} dan B = {a, b}. Berapa banyak fungsi dari A ke B? Dari B ke A?</p>",
-          "steps": [
-            "Dari A ke B: setiap anggota A punya 2 pilihan, jadi \\(2^3 = 8\\) fungsi.",
-            "Dari B ke A: setiap anggota B punya 3 pilihan, jadi \\(3^2 = 9\\) fungsi."
-          ],
-          "answer": "8 dan 9"
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "title": "Cek Pemahaman",
-          "question": "Diketahui himpunan A = {1, 2, 3} dan himpunan B = {a, b}. Banyaknya seluruh pemetaan (fungsi) yang mungkin dari himpunan A ke himpunan B adalah ....",
+          "question": "<p>Relasi mana yang pasti fungsi?</p>",
           "options": {
-            "A": "9",
-            "B": "8",
-            "C": "6",
-            "D": "5"
+            "A": "Siswa ke tanggal lahirnya",
+            "B": "Siswa ke makanan yang ia suka",
+            "C": "Tanggal ke siswa yang lahir pada tanggal itu",
+            "D": "Siswa ke nama adiknya"
           },
-          "answer": "B",
-          "hint": "Banyak pemetaan dari himpunan A ke B adalah n(B)^n(A).",
-          "explanation": "n(A) = 3 dan n(B) = 2. Banyak pemetaan dari A ke B adalah n(B)^n(A) = 2³ = 8."
+          "answer": "A",
+          "hint": "Cari relasi yang setiap anggota asalnya punya tepat satu pasangan.",
+          "explanation": "Setiap siswa punya tepat satu tanggal lahir. Makanan kesukaan dan adik bisa lebih dari satu atau tidak ada. Satu tanggal bisa dimiliki beberapa siswa, atau tidak ada sama sekali."
+        },
+        {
+          "type": "check",
+          "question": "<p>Diketahui \\(A = \\{r, s, t\\}\\) dan \\(B = \\{4, 5\\}\\). Manakah yang merupakan fungsi dari \\(A\\) ke \\(B\\)?</p>",
+          "options": {
+            "A": "\\(\\{(r, 4), (s, 5)\\}\\)",
+            "B": "\\(\\{(r, 4), (r, 5), (s, 4), (t, 5)\\}\\)",
+            "C": "\\(\\{(r, 5), (s, 5), (t, 4)\\}\\)",
+            "D": "\\(\\{(4, r), (5, s)\\}\\)"
+          },
+          "answer": "C",
+          "hint": "Huruf \\(r\\), \\(s\\), dan \\(t\\) harus muncul masing-masing satu kali di depan.",
+          "explanation": "Pilihan pertama melupakan \\(t\\). Pilihan kedua memberi \\(r\\) dua pasangan. Pilihan terakhir arahnya dari \\(B\\) ke \\(A\\)."
         }
       ]
     },
     {
       "id": "domain-kodomain-range",
-      "title": "Domain (Daerah Asal), Kodomain (Daerah Kawan), dan Range (Daerah Hasil)",
-      "kind": "latihan",
-      "duration": "2 menit",
+      "title": "Domain, Kodomain, dan Range",
+      "kind": "simulasi",
+      "duration": "10 menit",
+      "ringkas": "Kodomain adalah semua hasil yang disediakan. Range hanya yang benar-benar keluar. Keduanya sering dikira sama.",
+      "pola": "matematika",
+      "skrip": "fungsi",
+      "soal": [
+        [
+          3,
+          8
+        ]
+      ],
       "blocks": [
         {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Fungsi \\(g(x) = 5 - 2x\\) dengan domain {−1, 0, 1, 2, 3}. Tentukan rangenya.</p>",
-          "steps": [
-            "g(−1) = 7, g(0) = 5, g(1) = 3, g(2) = 1, g(3) = −1.",
-            "Range = {−1, 1, 3, 5, 7}."
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Tujuh kursi, berapa yang diduduki?"
+        },
+        {
+          "type": "text",
+          "html": "<p>Sebuah aturan mengubah setiap bilangan menjadi kuadratnya. Di seberang sudah tersedia tujuh bilangan sebagai calon hasil.</p>"
+        },
+        {
+          "type": "tebak",
+          "id": "kursi",
+          "question": "<p>Kalau tiga bilangan masuk, apakah hasilnya selalu tiga bilangan berbeda?</p>",
+          "options": [
+            "Ya, selalu tiga",
+            "Tidak, bisa kurang dari tiga"
           ],
-          "answer": "{−1, 1, 3, 5, 7}"
+          "benar": 1,
+          "terbukti": "Misalnya \\(-2\\) dan \\(2\\) sama-sama menghasilkan 4.",
+          "meleset": "Coba masukkan \\(-2\\) dan \\(2\\) di alat. Keduanya menghasilkan 4."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Nyalakan hasilnya"
+        },
+        {
+          "type": "alat",
+          "nama": "saring",
+          "title": "Masukkan bilangan, lihat yang menyala",
+          "caption": "<p>Tekan bilangan di kiri untuk memasukkan atau mengeluarkannya. Aturannya: dikuadratkan.</p>",
+          "misi": [
+            {
+              "k": "sembilan",
+              "t": "Buat range tepat {0, 4, 9}"
+            },
+            {
+              "k": "hemat",
+              "t": "Pakai 4 anggota domain, tetapi range-nya hanya {1, 4}"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Tiga nama untuk tiga peran"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 248\" role=\"img\" aria-label=\"Domain 1, 2, 3 dipasangkan dengan kuadratnya di kodomain 0, 1, 4, 6, 9. Range-nya 1, 4, 9\"><rect x=\"60\" y=\"44\" width=\"60\" height=\"164\" rx=\"22\" fill=\"var(--w-d)\" fill-opacity=\".1\" stroke=\"var(--w-d)\" stroke-width=\"2\"/><rect x=\"220\" y=\"44\" width=\"70\" height=\"164\" rx=\"22\" fill=\"var(--w-j)\" fill-opacity=\".1\" stroke=\"var(--w-j)\" stroke-width=\"2\"/><line x1=\"111.0\" y1=\"96.0\" x2=\"222.0\" y2=\"96.0\" stroke=\"var(--ink)\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><polygon points=\"229.0,96.0 219.0,101.0 219.0,91.0\" fill=\"var(--ink)\"/><line x1=\"111.0\" y1=\"126.0\" x2=\"222.0\" y2=\"126.0\" stroke=\"var(--ink)\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><polygon points=\"229.0,126.0 219.0,131.0 219.0,121.0\" fill=\"var(--ink)\"/><line x1=\"111.0\" y1=\"156.0\" x2=\"222.2\" y2=\"184.3\" stroke=\"var(--ink)\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><polygon points=\"229.0,186.0 218.1,188.4 220.5,178.7\" fill=\"var(--ink)\"/><text x=\"87.0\" y=\"101.0\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"var(--ink)\">1</text><text x=\"87.0\" y=\"131.0\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"var(--ink)\">2</text><text x=\"87.0\" y=\"161.0\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"var(--ink)\">3</text><text x=\"258.0\" y=\"71.0\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"var(--muted)\">0</text><text x=\"258.0\" y=\"101.0\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"var(--ink)\">1</text><text x=\"258.0\" y=\"131.0\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"var(--ink)\">4</text><text x=\"258.0\" y=\"161.0\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"var(--muted)\">6</text><text x=\"258.0\" y=\"191.0\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"var(--ink)\">9</text><text x=\"90\" y=\"30\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"var(--w-d)\">Domain</text><text x=\"255\" y=\"30\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"var(--w-j)\">Kodomain</text><circle cx=\"258\" cy=\"96\" r=\"13\" fill=\"none\" stroke=\"var(--w-s)\" stroke-width=\"2.4\"/><circle cx=\"258\" cy=\"126\" r=\"13\" fill=\"none\" stroke=\"var(--w-s)\" stroke-width=\"2.4\"/><circle cx=\"258\" cy=\"186\" r=\"13\" fill=\"none\" stroke=\"var(--w-s)\" stroke-width=\"2.4\"/><text x=\"180\" y=\"236\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--w-s)\">Range {1, 4, 9}: yang benar-benar terkena panah</text></svg>",
+          "caption": "Hanya bilangan yang terkena panah yang masuk range."
+        },
+        {
+          "type": "text",
+          "html": "<p>Bilangan yang boleh masuk disebut <b>domain</b> atau daerah asal. Semua calon hasil disebut <b>kodomain</b> atau daerah kawan. Hasil yang benar-benar keluar disebut <b>range</b> atau daerah hasil.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Range ada di dalam kodomain"
+        },
+        {
+          "type": "callout",
+          "variant": "definisi",
+          "title": "Tiga himpunan pada fungsi \\(f\\) dari \\(A\\) ke \\(B\\)",
+          "html": "<ul><li><b>Domain:</b> semua anggota \\(A\\).</li><li><b>Kodomain:</b> semua anggota \\(B\\), terpakai atau tidak.</li><li><b>Range:</b> anggota \\(B\\) yang punya pasangan di \\(A\\).</li></ul>"
+        },
+        {
+          "type": "text",
+          "html": "<p>Kalau fungsinya ditulis sebagai pasangan berurutan, semua angka pertama adalah domain, dan semua angka kedua adalah range. Kodomainnya tidak kelihatan dari situ. Kodomain harus disebutkan di soal.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Dari melihat sampai bisa sendiri",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Dari pasangan berurutan",
+              "question": "<p>Fungsi \\(\\{(2, 7), (4, 9), (6, 7)\\}\\) memetakan ke \\(B = \\{7, 8, 9\\}\\). Tentukan domain, kodomain, dan range-nya.</p>",
+              "steps": [
+                "<p>Domain dari angka pertama: \\(\\{2, 4, 6\\}\\).</p>",
+                "<p>Kodomain disebut di soal: \\(\\{7, 8, 9\\}\\).</p>",
+                "<p>Range dari angka kedua: 7, 9, 7. Yang sama cukup ditulis sekali: \\(\\{7, 9\\}\\).</p>"
+              ]
+            },
+            {
+              "judul": "Dari rumus",
+              "question": "<p>Fungsi \\(f(x) = 3x - 4\\) punya domain \\(\\{0, 1, 2\\}\\). Lengkapi range-nya.</p>",
+              "steps": [
+                "<p>\\(x = 0\\) menghasilkan \\(3 \\times 0 - 4 =\\) [[-4]]</p>",
+                "<p>\\(x = 1\\) menghasilkan \\(3 \\times 1 - 4 =\\) [[-1]]</p>",
+                "<p>\\(x = 2\\) menghasilkan \\(3 \\times 2 - 4 =\\) [[2]]</p>"
+              ]
+            },
+            {
+              "judul": "Banyak anggota range",
+              "question": "<p>Fungsi \\(f(x) = x^2 + 1\\) punya domain \\(\\{-2, -1, 0, 1, 2\\}\\). Berapa banyak anggota range-nya?</p>",
+              "jawab": "3",
+              "satuan": "anggota",
+              "keliru": [
+                {
+                  "jawab": "5",
+                  "html": "Itu banyak anggota domainnya. Hitung hasilnya satu per satu, lalu buang yang kembar."
+                },
+                {
+                  "jawab": "2",
+                  "html": "Jangan lupa hasil dari 0, yaitu 1."
+                }
+              ],
+              "bahas": "Hasilnya 5, 2, 1, 2, 5. Tanpa yang kembar, range-nya \\(\\{1, 2, 5\\}\\), jadi ada 3 anggota."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Range bukan kodomain"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Semua kodomain dianggap range",
+              "salah": "Range fungsi tadi \\(\\{7, 8, 9\\}\\)",
+              "benar": "Range fungsi tadi \\(\\{7, 9\\}\\)",
+              "html": "<p>Bilangan 8 tersedia di kodomain, tetapi tidak pernah menjadi hasil.</p>"
+            },
+            {
+              "judul": "Hasil kembar ditulis dua kali",
+              "salah": "Range \\(\\{7, 9, 7\\}\\)",
+              "benar": "Range \\(\\{7, 9\\}\\)",
+              "html": "<p>Dalam himpunan, anggota yang sama ditulis sekali.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Fungsi \\(\\{(1, 6), (3, 6), (5, 8)\\}\\) mempunyai range&nbsp;…</p>",
+          "options": {
+            "A": "\\(\\{1, 3, 5\\}\\)",
+            "B": "\\(\\{1, 3, 5, 6, 8\\}\\)",
+            "C": "\\(\\{6, 7, 8\\}\\)",
+            "D": "\\(\\{6, 8\\}\\)"
+          },
+          "answer": "D",
+          "hint": "Range diambil dari bilangan kedua setiap pasangan.",
+          "explanation": "Bilangan keduanya 6, 6, dan 8, jadi range-nya \\(\\{6, 8\\}\\). \\(\\{1, 3, 5\\}\\) adalah domainnya."
+        },
+        {
+          "type": "check",
+          "question": "<p>Fungsi \\(f(x) = 6 - x\\) punya domain \\(\\{1, 2, 4, 8\\}\\). Range-nya&nbsp;…</p>",
+          "options": {
+            "A": "\\(\\{-2, 2, 4, 5\\}\\)",
+            "B": "\\(\\{2, 4, 5\\}\\)",
+            "C": "\\(\\{7, 8, 10, 14\\}\\)",
+            "D": "\\(\\{1, 2, 4, 8\\}\\)"
+          },
+          "answer": "A",
+          "hint": "Hitung \\(6 - x\\) untuk setiap anggota domain, termasuk 8.",
+          "explanation": "\\(6 - 1 = 5\\), \\(6 - 2 = 4\\), \\(6 - 4 = 2\\), dan \\(6 - 8 = -2\\). Pilihan ketiga muncul kalau 6 malah ditambah \\(x\\)."
         }
       ]
     },
     {
       "id": "notasi-dan-rumus-fungsi",
-      "title": "Notasi Fungsi dan Menghitung Nilai Fungsi f(x) = ax + b",
-      "kind": "latihan",
-      "duration": "2 menit",
+      "title": "Menghitung Nilai Fungsi",
+      "kind": "simulasi",
+      "duration": "11 menit",
+      "ringkas": "Tulisan f(3) bukan f dikali 3. Itu cara singkat untuk berkata: masukkan 3 ke mesin f, lalu lihat apa yang keluar.",
+      "pola": "matematika",
+      "soal": [
+        [
+          2,
+          10,
+          14
+        ]
+      ],
       "blocks": [
         {
-          "type": "h",
-          "text": "Notasi dan rumus fungsi"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Mesin yang mengerjakan dua langkah"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 150\" role=\"img\" aria-label=\"Bilangan 5 masuk ke mesin yang mengalikan dengan 3 lalu menambah 2, dan bilangan 17 keluar\"><text x=\"54\" y=\"14\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"800\" fill=\"var(--w-d)\">5</text><text x=\"180\" y=\"74\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"#ffffff\">× 3, lalu + 2</text><text x=\"180\" y=\"96\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#ffd98a\">f(x) = 3x + 2</text><text x=\"318\" y=\"130\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"800\" fill=\"var(--w-s)\">17</text></svg>",
+          "src": "gambar/mesin-fungsi.webp",
+          "ukuran": [
+            1080,
+            450
+          ],
+          "caption": "Mesin ini mengalikan masukannya dengan 3, lalu menambah 2."
+        },
+        {
+          "type": "tebak",
+          "id": "lima",
+          "question": "<p>Bilangan 5 masuk dan 17 keluar. Kalau 0 yang masuk, berapa yang keluar?</p>",
+          "options": [
+            "0",
+            "2",
+            "3",
+            "5"
+          ],
+          "benar": 1,
+          "terbukti": "\\(0 \\times 3 = 0\\), lalu ditambah 2 menjadi 2.",
+          "meleset": "Kerjakan kedua langkahnya: \\(0 \\times 3 = 0\\), lalu ditambah 2 menjadi 2."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Ubah mesinnya"
+        },
+        {
+          "type": "sim",
+          "src": "sim/mesin-fungsi.html",
+          "title": "Mesin fungsi",
+          "height": 640,
+          "caption": "Geser masukan \\(x\\) dan perhatikan tabelnya. Lalu ubah pengalinya. Kalau \\(x\\) naik 1, hasilnya berubah berapa?"
         },
         {
           "type": "text",
-          "html": "<p>Fungsi f yang memetakan x ke 2x + 1 ditulis \\(f: x \\to 2x + 1\\) atau \\(f(x) = 2x + 1\\). Nilai fungsi untuk x = 3 adalah \\(f(3) = 2(3) + 1 = 7\\).</p>"
+          "html": "<p>Setiap \\(x\\) naik 1, hasilnya selalu berubah sebesar pengalinya. Di \\(x = 0\\), yang tersisa hanya penambahnya.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "\\(x\\) adalah tempat kosong"
+        },
+        {
+          "type": "text",
+          "html": "<p>Rumus \\(f(x) = 3x + 2\\) dibaca \"\\(f\\) dari \\(x\\) sama dengan \\(3x + 2\\)\". Huruf \\(x\\) menunggu diisi. Untuk menghitung \\(f(5)\\), ganti <b>setiap</b> \\(x\\) dengan 5:</p>\n\\[f(5) = 3 \\times 5 + 2 = 17\\]"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Dua arah pertanyaan"
         },
         {
           "type": "callout",
-          "variant": "info",
-          "title": "Konsep Esensial",
-          "html": "<p>Menghitung f(k), mencari bayangan suatu nilai, dan mencari nilai p jika f(p) = q diketahui.</p>"
+          "variant": "rumus",
+          "title": "Nilai fungsi linear",
+          "html": "\\[f(x) = ax + b\\]\n<ul><li>Diketahui \\(x\\), dicari hasilnya: masukkan \\(x\\) ke rumus.</li><li>Diketahui hasilnya, dicari \\(x\\): buat persamaan \\(ax + b = \\text{hasil}\\), lalu selesaikan.</li></ul>"
+        },
+        {
+          "type": "text",
+          "html": "<p>Bilangan negatif ditulis di dalam kurung saat dimasukkan, supaya tandanya tidak hilang.</p>"
+        },
+        {
+          "type": "example",
+          "title": "Rumus dengan kuadrat",
+          "question": "<p>Diketahui \\(g(x) = x^2 + 2x\\). Hitung \\(g(-3)\\).</p>",
+          "steps": [
+            "Ganti setiap \\(x\\) dengan \\((-3)\\): \\(g(-3) = (-3)^2 + 2 \\times (-3)\\).",
+            "Hitung kuadratnya: \\((-3)^2 = 9\\).",
+            "Hitung perkaliannya: \\(2 \\times (-3) = -6\\).",
+            "Jumlahkan: \\(9 + (-6) = 3\\)."
+          ],
+          "answer": "\\(g(-3) = 3\\)"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Dari melihat sampai bisa sendiri",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Masukan negatif",
+              "question": "<p>Diketahui \\(f(x) = 7 - 2x\\). Hitung \\(f(-4)\\).</p>",
+              "steps": [
+                "<p>Ganti \\(x\\) dengan \\((-4)\\): \\(f(-4) = 7 - 2 \\times (-4)\\).</p>",
+                "<p>Kalikan dulu: \\(2 \\times (-4) = -8\\).</p>",
+                "<p>Mengurangi \\(-8\\) sama dengan menambah 8: \\(7 - (-8) = 15\\).</p>"
+              ]
+            },
+            {
+              "judul": "Mencari masukannya",
+              "question": "<p>Diketahui \\(f(x) = 5x - 3\\) dan \\(f(k) = 22\\). Lengkapi langkahnya.</p>",
+              "steps": [
+                "<p>Tulis persamaannya: \\(5k - 3 = 22\\).</p>",
+                "<p>Tambah 3 di kedua sisi: \\(5k =\\) [[25]]</p>",
+                "<p>Bagi dengan 5: \\(k =\\) [[5]]</p>"
+              ]
+            },
+            {
+              "judul": "Giliranmu",
+              "question": "<p>Diketahui \\(h(x) = 4x + 9\\). Untuk \\(x\\) berapa \\(h(x) = 1\\)?</p>",
+              "jawab": "-2",
+              "keliru": [
+                {
+                  "jawab": "13",
+                  "html": "Itu \\(h(1)\\). Di sini 1 adalah hasilnya, bukan masukannya."
+                },
+                {
+                  "jawab": "2",
+                  "html": "Periksa tandanya: \\(4x = 1 - 9\\)."
+                },
+                {
+                  "jawab": "2,5",
+                  "html": "9 dikurangkan dari 1, bukan ditambahkan."
+                }
+              ],
+              "bahas": "\\(4x + 9 = 1\\), jadi \\(4x = -8\\) dan \\(x = -2\\). Periksa: \\(4 \\times (-2) + 9 = 1\\)."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Tanda kurung dan arah"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "\\(f(3)\\) dianggap perkalian",
+              "salah": "\\(f(3)\\) berarti \\(f\\) dikali 3",
+              "benar": "\\(f(3)\\) adalah hasil saat 3 dimasukkan",
+              "html": "<p>Tanda kurungnya hanya tempat menaruh masukan.</p>"
+            },
+            {
+              "judul": "Masukan tertukar dengan hasil",
+              "salah": "\\(f(k) = 22\\) berarti \\(k = 22\\)",
+              "benar": "\\(f(k) = 22\\) berarti hasilnya 22",
+              "html": "<p>Yang di dalam kurung masukan, yang di kanan tanda sama dengan hasilnya.</p>"
+            },
+            {
+              "judul": "Kuadrat bilangan negatif",
+              "salah": "\\((-3)^2 = -9\\)",
+              "benar": "\\((-3)^2 = 9\\)",
+              "html": "<p>Kurungnya ikut dikuadratkan, jadi hasilnya positif.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Diketahui \\(f(x) = 4 - 3x\\). Nilai \\(f(-2)\\) adalah ....",
+          "question": "<p>Diketahui \\(f(x) = 8 - 5x\\). Nilai \\(f(-1)\\) adalah&nbsp;…</p>",
           "options": {
-            "A": "−2",
-            "B": "−10",
-            "C": "2",
-            "D": "10"
+            "A": "\\(3\\)",
+            "B": "\\(-3\\)",
+            "C": "\\(13\\)",
+            "D": "\\(-13\\)"
           },
-          "answer": "D",
-          "hint": "Ganti x dengan −2, gunakan kurung.",
-          "explanation": "\\(f(-2) = 4 - 3(-2) = 4 + 6 = 10\\)."
+          "answer": "C",
+          "hint": "Tulis \\(8 - 5 \\times (-1)\\), lalu kalikan dulu.",
+          "explanation": "\\(5 \\times (-1) = -5\\), dan \\(8 - (-5) = 13\\). Hasil 3 muncul kalau tanda minus pada \\(-1\\) terlewat."
+        },
+        {
+          "type": "check",
+          "question": "<p>Diketahui \\(g(x) = 6x + 5\\). Jika \\(g(m) = 29\\), nilai \\(m\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(4\\)",
+            "B": "\\(24\\)",
+            "C": "\\(179\\)",
+            "D": "\\(\\frac{17}{3}\\)"
+          },
+          "answer": "A",
+          "hint": "29 adalah hasil. Buat persamaan \\(6m + 5 = 29\\).",
+          "explanation": "\\(6m = 24\\), jadi \\(m = 4\\). Nilai 179 muncul kalau 29 dimasukkan ke rumus, dan \\(\\frac{17}{3}\\) kalau 5 ditambahkan ke 29."
         }
       ]
     },
     {
       "id": "menentukan-bentuk-fungsi",
-      "title": "Menentukan Bentuk Rumus Fungsi dari Dua Nilai yang Diketahui",
-      "kind": "latihan",
-      "duration": "2 menit",
+      "title": "Menemukan Rumus Fungsi Linear",
+      "kind": "simulasi",
+      "duration": "10 menit",
+      "ringkas": "Mesinnya tertutup. Kamu hanya boleh memasukkan bilangan dan melihat hasilnya. Berapa percobaan yang kamu perlukan untuk menebak rumusnya?",
+      "pola": "matematika",
+      "skrip": "fungsi",
+      "soal": [
+        [
+          4,
+          9,
+          15
+        ]
+      ],
       "blocks": [
         {
-          "type": "h",
-          "text": "Coba sendiri"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Bongkar mesin tanpa membukanya"
         },
         {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Suatu fungsi linear ditentukan dengan rumus \\(f(x) = ax + b\\). Jika diketahui \\(f(2) = 7\\) dan \\(f(-1) = -2\\), tentukan rumus fungsi \\(f(x)\\) dan hitunglah nilai \\(f(5)\\)!</p>",
-          "steps": [
-            "Susun sistem persamaan linear dari data yang diketahui:\n(1) f(2) = 2a + b = 7\n(2) f(-1) = -a + b = -2.",
-            "Eliminasikan variabel b dengan mengurangkan persamaan (1) dan (2): (2a - (-a)) + (b - b) = 7 - (-2)  ⇒ 3a = 9  ⇒ a = 3.",
-            "Substitusikan nilai a = 3 ke persamaan (1): 2(3) + b = 7  ⇒ 6 + b = 7  ⇒ b = 1.",
-            "Dapatkan rumus fungsi eksplisit: f(x) = 3x + 1.",
-            "Hitung nilai f(5): f(5) = 3(5) + 1 = 15 + 1 = 16."
+          "type": "tebak",
+          "id": "percobaan",
+          "question": "<p>Rumus mesinnya berbentuk \\(f(x) = ax + b\\). Berapa percobaan paling sedikit supaya rumusnya pasti?</p>",
+          "options": [
+            "1",
+            "2",
+            "5",
+            "10"
           ],
-          "answer": "Rumus fungsinya adalah f(x) = 3x + 1 dan nilai f(5) adalah 16."
+          "benar": 1,
+          "terbukti": "Ada dua bilangan yang dicari, \\(a\\) dan \\(b\\), jadi perlu dua catatan.",
+          "meleset": "Satu catatan cocok dengan banyak rumus. Dua catatan dengan masukan berbeda sudah menentukan \\(a\\) dan \\(b\\)."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Masukkan, catat, tebak"
+        },
+        {
+          "type": "alat",
+          "nama": "tebak-rumus",
+          "title": "Mesin rahasia",
+          "caption": "<p>Masukkan beberapa bilangan, geser tebakan \\(a\\) dan \\(b\\), lalu tekan \"Cek rumusku\".</p>",
+          "misi": [
+            {
+              "k": "satu",
+              "t": "Pecahkan Mesin 1"
+            },
+            {
+              "k": "dua",
+              "t": "Pecahkan Mesin 2, hasilnya turun saat masukannya naik"
+            },
+            {
+              "k": "tiga",
+              "t": "Pecahkan Mesin 3"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Dua petunjuk dari catatan"
+        },
+        {
+          "type": "text",
+          "html": "<p>Memasukkan 0 langsung memberi \\(b\\), karena \\(a \\times 0 = 0\\). Setelah itu masukkan 1. Selisih kedua hasilnya adalah \\(a\\), sebab setiap \\(x\\) naik 1, hasilnya berubah sebesar \\(a\\).</p>\n<p>Kalau masukannya tidak berurutan, perubahan hasilnya dibagi rata dengan perubahan \\(x\\).</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Cari \\(a\\), lalu \\(b\\)"
+        },
+        {
+          "type": "callout",
+          "variant": "rumus",
+          "title": "Fungsi \\(f(x) = ax + b\\) dari dua nilainya",
+          "html": "\\[a = \\frac{f(q) - f(p)}{q - p}\\]\n\\[b = f(p) - a \\times p\\]\n<p>\\(p\\) dan \\(q\\) dua masukan yang berbeda.</p>"
+        },
+        {
+          "type": "text",
+          "html": "<p>Urutannya harus sama di atas dan di bawah. Kalau di atas \\(f(q)\\) ditulis dulu, di bawah \\(q\\) juga ditulis dulu.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Dari melihat sampai bisa sendiri",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Hasilnya naik",
+              "question": "<p>Fungsi \\(f(x) = ax + b\\) punya \\(f(2) = 1\\) dan \\(f(6) = 9\\). Tentukan rumusnya.</p>",
+              "steps": [
+                "<p>Hasil berubah \\(9 - 1 = 8\\) saat \\(x\\) berubah \\(6 - 2 = 4\\).</p>",
+                "<p>\\(a = 8 : 4 = 2\\).</p>",
+                "<p>Masukkan \\(f(2) = 1\\): \\(2 \\times 2 + b = 1\\), jadi \\(b = -3\\).</p>",
+                "<p>Rumusnya \\(f(x) = 2x - 3\\). Periksa: \\(f(6) = 12 - 3 = 9\\).</p>"
+              ]
+            },
+            {
+              "judul": "Hasilnya turun",
+              "question": "<p>Fungsi \\(f(x) = ax + b\\) punya \\(f(1) = 9\\) dan \\(f(4) = 3\\). Lengkapi langkahnya.</p>",
+              "steps": [
+                "<p>Hasil berubah \\(3 - 9 =\\) [[-6]] saat \\(x\\) berubah \\(4 - 1 = 3\\).</p>",
+                "<p>\\(a = -6 : 3 =\\) [[-2]]</p>",
+                "<p>Dari \\(f(1) = 9\\): \\(-2 + b = 9\\), jadi \\(b =\\) [[11]]</p>"
+              ]
+            },
+            {
+              "judul": "Giliranmu",
+              "question": "<p>Fungsi \\(f(x) = ax + b\\) punya \\(f(-1) = 1\\) dan \\(f(3) = 13\\). Hitung \\(f(10)\\).</p>",
+              "jawab": "34",
+              "keliru": [
+                {
+                  "jawab": "30",
+                  "html": "Itu baru \\(a \\times 10\\). Tambahkan \\(b\\)."
+                },
+                {
+                  "jawab": "64",
+                  "html": "Jarak dari \\(-1\\) ke 3 adalah 4, bukan 2."
+                },
+                {
+                  "jawab": "26",
+                  "html": "Periksa tanda \\(b\\): \\(a \\times (-1) + b = 1\\)."
+                }
+              ],
+              "bahas": "\\(a = \\frac{13 - 1}{3 - (-1)} = \\frac{12}{4} = 3\\). Dari \\(f(-1) = 1\\), \\(-3 + b = 1\\) sehingga \\(b = 4\\). Jadi \\(f(10) = 30 + 4 = 34\\)."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Selisih \\(x\\) terlupakan"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Selisih hasil langsung dijadikan \\(a\\)",
+              "salah": "\\(f(2) = 1\\) dan \\(f(6) = 9\\), jadi \\(a = 8\\)",
+              "benar": "\\(f(2) = 1\\) dan \\(f(6) = 9\\), jadi \\(a = 8 : 4 = 2\\)",
+              "html": "<p>Perubahan 8 itu terjadi selama \\(x\\) naik 4 langkah.</p>"
+            },
+            {
+              "judul": "Hanya memeriksa satu catatan",
+              "salah": "\\(f(x) = x + 3\\) cocok karena \\(f(1) = 4\\), padahal \\(f(2) = 8\\)",
+              "benar": "\\(f(x) = 4x\\) cocok untuk \\(f(1) = 4\\) dan \\(f(2) = 8\\)",
+              "html": "<p>Rumus harus cocok dengan semua catatan.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Rumus yang sesuai untuk \\(\\{(0, 4), (1, 9), (2, 14)\\}\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(f(x) = 4x + 5\\)",
+            "B": "\\(f(x) = 5x + 4\\)",
+            "C": "\\(f(x) = 9x\\)",
+            "D": "\\(f(x) = x + 4\\)"
+          },
+          "answer": "B",
+          "hint": "\\(f(0)\\) langsung memberi \\(b\\).",
+          "explanation": "\\(f(0) = 4\\), jadi \\(b = 4\\). Setiap \\(x\\) naik 1, hasilnya naik 5, jadi \\(a = 5\\). Pilihan \\(f(x) = 4x + 5\\) menukar \\(a\\) dan \\(b\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Fungsi \\(f(x) = ax + b\\) punya \\(f(2) = 8\\) dan \\(f(6) = -4\\). Nilai \\(f(4)\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(-3\\)",
+            "B": "\\(26\\)",
+            "C": "\\(4\\)",
+            "D": "\\(2\\)"
+          },
+          "answer": "D",
+          "hint": "\\(a = \\frac{-4 - 8}{6 - 2}\\).",
+          "explanation": "\\(a = \\frac{-12}{4} = -3\\). Dari \\(f(2) = 8\\), \\(-6 + b = 8\\) sehingga \\(b = 14\\). Jadi \\(f(4) = -12 + 14 = 2\\). Hasil 26 muncul kalau tanda \\(a\\) terbalik."
         }
       ]
     },
     {
       "id": "korespondensi-satu-satu",
-      "title": "Korespondensi Satu-Satu (Fungsi Bijektif) dan Menghitung Banyaknya",
-      "kind": "latihan",
-      "duration": "2 menit",
+      "title": "Korespondensi Satu-satu",
+      "kind": "simulasi",
+      "duration": "11 menit",
+      "ringkas": "Tiga kunci, tiga loker, dan tidak boleh berebut. Ada berapa cara membaginya?",
+      "pola": "matematika",
+      "skrip": "fungsi",
+      "soal": [
+        [
+          5,
+          6,
+          16
+        ]
+      ],
       "blocks": [
         {
-          "type": "callout",
-          "variant": "awas",
-          "title": "Kesalahan yang sering terjadi",
-          "html": "<ul><li>Mengira relasi bukan fungsi karena dua anggota A berpasangan ke anggota B yang sama. Itu tetap fungsi.</li><li>Tertukar antara kodomain dan range.</li><li>Tertukar menghitung \\(n(B)^{n(A)}\\) dan \\(n(A)^{n(B)}\\).</li></ul>"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Tiga kunci untuk tiga loker"
         },
         {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Empat siswa akan menempati empat kursi. Berapa banyak cara (korespondensi satu-satu) yang mungkin?</p>",
-          "steps": [
-            "\\(4! = 4 \\times 3 \\times 2 \\times 1 = 24\\)."
+          "type": "text",
+          "html": "<p>Setiap kunci harus masuk ke satu loker, dan setiap loker hanya menerima satu kunci.</p>"
+        },
+        {
+          "type": "tebak",
+          "id": "cara",
+          "question": "<p>Ada berapa cara memasangkan 3 kunci dengan 3 loker?</p>",
+          "options": [
+            "3",
+            "6",
+            "9",
+            "27"
           ],
-          "answer": "24 cara"
+          "benar": 1,
+          "terbukti": "Buktikan dengan menemukan keenamnya di alat.",
+          "meleset": "Jawabannya 6. Coba temukan semuanya di alat."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Temukan semua cara"
+        },
+        {
+          "type": "alat",
+          "nama": "loker",
+          "title": "Pasangkan kunci dan loker",
+          "caption": "<p>Tekan kunci, lalu lokernya. Setelah penuh, kosongkan dan cari cara lain.</p>",
+          "misi": [
+            {
+              "k": "dua",
+              "t": "Temukan semua cara untuk 2 kunci"
+            },
+            {
+              "k": "tiga",
+              "t": "Temukan keenam cara untuk 3 kunci"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Pilihannya terus berkurang"
+        },
+        {
+          "type": "text",
+          "html": "<p>Kunci pertama bebas memilih 3 loker. Kunci kedua tinggal punya 2 pilihan, dan kunci terakhir hanya 1. Banyak caranya \\(3 \\times 2 \\times 1 = 6\\).</p>"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 244\" role=\"img\" aria-label=\"Kunci pertama punya 3 pilihan loker, kunci kedua 2 pilihan, kunci ketiga 1 pilihan, sehingga ada 6 cara\"><text x=\"44\" y=\"20\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">kunci 1</text><text x=\"160\" y=\"20\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">kunci 2</text><text x=\"276\" y=\"20\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">kunci 3</text><rect x=\"26\" y=\"46\" width=\"36\" height=\"28\" rx=\"8\" fill=\"var(--w-d)\" fill-opacity=\".1\" stroke=\"var(--w-d)\" stroke-width=\"2\"/><text x=\"44\" y=\"65\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\" fill=\"var(--ink)\">A</text><line x1=\"64.0\" y1=\"60.0\" x2=\"133.1\" y2=\"46.4\" stroke=\"var(--line-2)\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><polygon points=\"140.0,45.0 131.2,51.8 129.2,42.0\" fill=\"var(--line-2)\"/><rect x=\"142\" y=\"33\" width=\"36\" height=\"24\" rx=\"8\" fill=\"var(--w-j)\" fill-opacity=\".1\" stroke=\"var(--w-j)\" stroke-width=\"2\"/><text x=\"160\" y=\"50\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">B</text><line x1=\"180.0\" y1=\"45.0\" x2=\"249.0\" y2=\"45.0\" stroke=\"var(--line-2)\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><polygon points=\"256.0,45.0 246.0,50.0 246.0,40.0\" fill=\"var(--line-2)\"/><rect x=\"258\" y=\"33\" width=\"36\" height=\"24\" rx=\"8\" fill=\"var(--w-s)\" fill-opacity=\".1\" stroke=\"var(--w-s)\" stroke-width=\"2\"/><text x=\"276\" y=\"50\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">C</text><line x1=\"64.0\" y1=\"60.0\" x2=\"133.1\" y2=\"73.6\" stroke=\"var(--line-2)\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><polygon points=\"140.0,75.0 129.2,78.0 131.2,68.2\" fill=\"var(--line-2)\"/><rect x=\"142\" y=\"63\" width=\"36\" height=\"24\" rx=\"8\" fill=\"var(--w-s)\" fill-opacity=\".1\" stroke=\"var(--w-s)\" stroke-width=\"2\"/><text x=\"160\" y=\"80\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">C</text><line x1=\"180.0\" y1=\"75.0\" x2=\"249.0\" y2=\"75.0\" stroke=\"var(--line-2)\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><polygon points=\"256.0,75.0 246.0,80.0 246.0,70.0\" fill=\"var(--line-2)\"/><rect x=\"258\" y=\"63\" width=\"36\" height=\"24\" rx=\"8\" fill=\"var(--w-j)\" fill-opacity=\".1\" stroke=\"var(--w-j)\" stroke-width=\"2\"/><text x=\"276\" y=\"80\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">B</text><rect x=\"26\" y=\"108\" width=\"36\" height=\"28\" rx=\"8\" fill=\"var(--w-j)\" fill-opacity=\".1\" stroke=\"var(--w-j)\" stroke-width=\"2\"/><text x=\"44\" y=\"127\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\" fill=\"var(--ink)\">B</text><line x1=\"64.0\" y1=\"122.0\" x2=\"133.1\" y2=\"108.4\" stroke=\"var(--line-2)\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><polygon points=\"140.0,107.0 131.2,113.8 129.2,104.0\" fill=\"var(--line-2)\"/><rect x=\"142\" y=\"95\" width=\"36\" height=\"24\" rx=\"8\" fill=\"var(--w-d)\" fill-opacity=\".1\" stroke=\"var(--w-d)\" stroke-width=\"2\"/><text x=\"160\" y=\"112\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">A</text><line x1=\"180.0\" y1=\"107.0\" x2=\"249.0\" y2=\"107.0\" stroke=\"var(--line-2)\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><polygon points=\"256.0,107.0 246.0,112.0 246.0,102.0\" fill=\"var(--line-2)\"/><rect x=\"258\" y=\"95\" width=\"36\" height=\"24\" rx=\"8\" fill=\"var(--w-s)\" fill-opacity=\".1\" stroke=\"var(--w-s)\" stroke-width=\"2\"/><text x=\"276\" y=\"112\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">C</text><line x1=\"64.0\" y1=\"122.0\" x2=\"133.1\" y2=\"135.6\" stroke=\"var(--line-2)\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><polygon points=\"140.0,137.0 129.2,140.0 131.2,130.2\" fill=\"var(--line-2)\"/><rect x=\"142\" y=\"125\" width=\"36\" height=\"24\" rx=\"8\" fill=\"var(--w-s)\" fill-opacity=\".1\" stroke=\"var(--w-s)\" stroke-width=\"2\"/><text x=\"160\" y=\"142\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">C</text><line x1=\"180.0\" y1=\"137.0\" x2=\"249.0\" y2=\"137.0\" stroke=\"var(--line-2)\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><polygon points=\"256.0,137.0 246.0,142.0 246.0,132.0\" fill=\"var(--line-2)\"/><rect x=\"258\" y=\"125\" width=\"36\" height=\"24\" rx=\"8\" fill=\"var(--w-d)\" fill-opacity=\".1\" stroke=\"var(--w-d)\" stroke-width=\"2\"/><text x=\"276\" y=\"142\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">A</text><rect x=\"26\" y=\"170\" width=\"36\" height=\"28\" rx=\"8\" fill=\"var(--w-s)\" fill-opacity=\".1\" stroke=\"var(--w-s)\" stroke-width=\"2\"/><text x=\"44\" y=\"189\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\" fill=\"var(--ink)\">C</text><line x1=\"64.0\" y1=\"184.0\" x2=\"133.1\" y2=\"170.4\" stroke=\"var(--line-2)\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><polygon points=\"140.0,169.0 131.2,175.8 129.2,166.0\" fill=\"var(--line-2)\"/><rect x=\"142\" y=\"157\" width=\"36\" height=\"24\" rx=\"8\" fill=\"var(--w-d)\" fill-opacity=\".1\" stroke=\"var(--w-d)\" stroke-width=\"2\"/><text x=\"160\" y=\"174\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">A</text><line x1=\"180.0\" y1=\"169.0\" x2=\"249.0\" y2=\"169.0\" stroke=\"var(--line-2)\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><polygon points=\"256.0,169.0 246.0,174.0 246.0,164.0\" fill=\"var(--line-2)\"/><rect x=\"258\" y=\"157\" width=\"36\" height=\"24\" rx=\"8\" fill=\"var(--w-j)\" fill-opacity=\".1\" stroke=\"var(--w-j)\" stroke-width=\"2\"/><text x=\"276\" y=\"174\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">B</text><line x1=\"64.0\" y1=\"184.0\" x2=\"133.1\" y2=\"197.6\" stroke=\"var(--line-2)\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><polygon points=\"140.0,199.0 129.2,202.0 131.2,192.2\" fill=\"var(--line-2)\"/><rect x=\"142\" y=\"187\" width=\"36\" height=\"24\" rx=\"8\" fill=\"var(--w-j)\" fill-opacity=\".1\" stroke=\"var(--w-j)\" stroke-width=\"2\"/><text x=\"160\" y=\"204\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">B</text><line x1=\"180.0\" y1=\"199.0\" x2=\"249.0\" y2=\"199.0\" stroke=\"var(--line-2)\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><polygon points=\"256.0,199.0 246.0,204.0 246.0,194.0\" fill=\"var(--line-2)\"/><rect x=\"258\" y=\"187\" width=\"36\" height=\"24\" rx=\"8\" fill=\"var(--w-d)\" fill-opacity=\".1\" stroke=\"var(--w-d)\" stroke-width=\"2\"/><text x=\"276\" y=\"204\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">A</text><text x=\"44\" y=\"232\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">3 pilihan</text><text x=\"160\" y=\"232\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">× 2 pilihan</text><text x=\"276\" y=\"232\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">× 1 = 6 cara</text></svg>",
+          "caption": "Setiap jalur dari kiri ke kanan adalah satu cara."
+        },
+        {
+          "type": "text",
+          "html": "<p>Fungsi yang pasangannya tidak berebut dan tidak ada yang tersisa seperti ini disebut <b>korespondensi satu-satu</b>.</p>"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 180\" role=\"img\" aria-label=\"Kiri: korespondensi satu-satu, setiap anggota kedua himpunan punya tepat satu pasangan. Kanan: fungsi biasa, b dipakai dua kali dan a tidak dipakai\"><text x=\"90\" y=\"18\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"var(--w-s)\">Korespondensi satu-satu</text><rect x=\"26\" y=\"34\" width=\"42\" height=\"95\" rx=\"22\" fill=\"var(--w-d)\" fill-opacity=\".1\" stroke=\"var(--w-d)\" stroke-width=\"2\"/><rect x=\"112\" y=\"34\" width=\"42\" height=\"95\" rx=\"22\" fill=\"var(--w-j)\" fill-opacity=\".1\" stroke=\"var(--w-j)\" stroke-width=\"2\"/><line x1=\"59.0\" y1=\"54.5\" x2=\"114.6\" y2=\"78.7\" stroke=\"var(--ink)\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><polygon points=\"121.0,81.5 109.8,82.1 113.8,72.9\" fill=\"var(--ink)\"/><line x1=\"59.0\" y1=\"81.5\" x2=\"114.6\" y2=\"57.3\" stroke=\"var(--ink)\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><polygon points=\"121.0,54.5 113.8,63.1 109.8,53.9\" fill=\"var(--ink)\"/><line x1=\"59.0\" y1=\"108.5\" x2=\"114.0\" y2=\"108.5\" stroke=\"var(--ink)\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><polygon points=\"121.0,108.5 111.0,113.5 111.0,103.5\" fill=\"var(--ink)\"/><text x=\"44.0\" y=\"59.5\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"var(--ink)\">1</text><text x=\"44.0\" y=\"86.5\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"var(--ink)\">2</text><text x=\"44.0\" y=\"113.5\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"var(--ink)\">3</text><text x=\"136.0\" y=\"59.5\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"var(--ink)\">a</text><text x=\"136.0\" y=\"86.5\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"var(--ink)\">b</text><text x=\"136.0\" y=\"113.5\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"var(--ink)\">c</text><text x=\"270\" y=\"18\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"var(--w-j)\">Fungsi biasa</text><rect x=\"206\" y=\"34\" width=\"42\" height=\"95\" rx=\"22\" fill=\"var(--w-d)\" fill-opacity=\".1\" stroke=\"var(--w-d)\" stroke-width=\"2\"/><rect x=\"292\" y=\"34\" width=\"42\" height=\"95\" rx=\"22\" fill=\"var(--w-j)\" fill-opacity=\".1\" stroke=\"var(--w-j)\" stroke-width=\"2\"/><line x1=\"239.0\" y1=\"54.5\" x2=\"294.6\" y2=\"78.7\" stroke=\"var(--ink)\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><polygon points=\"301.0,81.5 289.8,82.1 293.8,72.9\" fill=\"var(--ink)\"/><line x1=\"239.0\" y1=\"81.5\" x2=\"294.0\" y2=\"81.5\" stroke=\"var(--ink)\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><polygon points=\"301.0,81.5 291.0,86.5 291.0,76.5\" fill=\"var(--ink)\"/><line x1=\"239.0\" y1=\"108.5\" x2=\"294.0\" y2=\"108.5\" stroke=\"var(--ink)\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><polygon points=\"301.0,108.5 291.0,113.5 291.0,103.5\" fill=\"var(--ink)\"/><text x=\"224.0\" y=\"59.5\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"var(--ink)\">1</text><text x=\"224.0\" y=\"86.5\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"var(--ink)\">2</text><text x=\"224.0\" y=\"113.5\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"var(--ink)\">3</text><text x=\"316.0\" y=\"59.5\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"var(--muted)\">a</text><text x=\"316.0\" y=\"86.5\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"var(--ink)\">b</text><text x=\"316.0\" y=\"113.5\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"var(--ink)\">c</text><text x=\"90\" y=\"152\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">bolak-balik</text><text x=\"90\" y=\"169\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">tepat satu</text><text x=\"270\" y=\"152\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">b dipakai dua kali,</text><text x=\"270\" y=\"169\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">a tidak dipakai</text></svg>",
+          "caption": "Semua anggota di kedua sisi punya tepat satu pasangan."
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Kedua sisi habis berpasangan"
+        },
+        {
+          "type": "callout",
+          "variant": "definisi",
+          "title": "Korespondensi satu-satu antara \\(A\\) dan \\(B\\)",
+          "html": "<p>Setiap anggota \\(A\\) berpasangan dengan tepat satu anggota \\(B\\), <b>dan</b> setiap anggota \\(B\\) berpasangan dengan tepat satu anggota \\(A\\).</p>"
+        },
+        {
+          "type": "text",
+          "html": "<p>Ini hanya mungkin kalau \\(n(A) = n(B)\\).</p>"
+        },
+        {
+          "type": "callout",
+          "variant": "rumus",
+          "title": "Banyak korespondensi satu-satu",
+          "html": "<p>Kalau kedua himpunan punya \\(n\\) anggota, banyak caranya</p>\n\\[n! = n \\times (n - 1) \\times \\dots \\times 2 \\times 1\\]\n<p>\\(n!\\) dibaca \"\\(n\\) faktorial\".</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Dari melihat sampai bisa sendiri",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Periksa dua sisi",
+              "question": "<p>Diketahui \\(A = \\{1, 2, 3\\}\\) dan \\(B = \\{p, q, r\\}\\). Apakah \\(\\{(1, q), (2, p), (3, q)\\}\\) korespondensi satu-satu?</p>",
+              "steps": [
+                "<p>Setiap anggota \\(A\\) muncul sekali, jadi ini fungsi.</p>",
+                "<p>Periksa \\(B\\): \\(q\\) terpakai dua kali, sedangkan \\(r\\) tidak terpakai.</p>",
+                "<p>Jadi ini fungsi, tetapi bukan korespondensi satu-satu.</p>"
+              ]
+            },
+            {
+              "judul": "Fungsi biasa dan korespondensi",
+              "question": "<p>Himpunan \\(C\\) dan \\(D\\) masing-masing punya 3 anggota. Bandingkan banyak fungsinya dengan banyak korespondensi satu-satunya.</p>",
+              "steps": [
+                "<p>Fungsi: setiap anggota \\(C\\) bebas memilih, jadi \\(3 \\times 3 \\times 3 =\\) [[27]].</p>",
+                "<p>Korespondensi satu-satu: pilihannya berkurang, jadi \\(3 \\times 2 \\times 1 =\\) [[6]].</p>",
+                "<p>Fungsi yang bukan korespondensi satu-satu ada \\(27 - 6 =\\) [[21]].</p>"
+              ]
+            },
+            {
+              "judul": "Giliranmu",
+              "question": "<p>Enam siswa duduk di enam kursi bernomor, satu kursi untuk satu siswa. Berapa banyak cara duduknya?</p>",
+              "jawab": "720",
+              "satuan": "cara",
+              "keliru": [
+                {
+                  "jawab": "36",
+                  "html": "Itu \\(6 \\times 6\\). Setelah siswa pertama duduk, pilihan siswa kedua tinggal 5."
+                },
+                {
+                  "jawab": "46656",
+                  "html": "Itu \\(6^6\\), yang membolehkan satu kursi dipakai beberapa siswa."
+                },
+                {
+                  "jawab": "21",
+                  "html": "Pilihannya dikalikan, bukan dijumlahkan."
+                }
+              ],
+              "bahas": "\\(6! = 6 \\times 5 \\times 4 \\times 3 \\times 2 \\times 1 = 720\\)."
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "Catatan buku",
+          "html": "<p>Halaman 192 menghitung banyak anggota dua himpunan berisi 4 anggota sebagai 3. Halaman itu juga menyimpulkan bahwa banyak anggota yang sama sudah berarti korespondensi satu-satu. Sebenarnya itu baru syarat supaya korespondensi satu-satu <b>bisa</b> dibuat. Pasangannya tetap harus diperiksa.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Syarat yang tertukar"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Banyak anggota sama, lalu berhenti memeriksa",
+              "salah": "\\(n(A) = n(B)\\), jadi setiap fungsi dari \\(A\\) ke \\(B\\) korespondensi satu-satu",
+              "benar": "\\(n(A) = n(B)\\), lalu periksa pasangannya",
+              "html": "<p>Contoh pertama tadi punya \\(n(A) = n(B) = 3\\), tetapi \\(q\\) dipakai dua kali.</p>"
+            },
+            {
+              "judul": "Pangkat dan faktorial tertukar",
+              "salah": "3 anggota dan 3 anggota punya \\(3^3\\) korespondensi satu-satu",
+              "benar": "3 anggota dan 3 anggota punya \\(3!\\) korespondensi satu-satu",
+              "html": "<p>Pangkat dipakai kalau pilihannya boleh berulang.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Banyak korespondensi satu-satu dari A = {p, q, r, s, t} ke B = {1, 2, 3, 4, 5} adalah ....",
+          "question": "<p>Pasangan mana yang merupakan korespondensi satu-satu dari \\(\\{2, 4, 6\\}\\) ke \\(\\{1, 3, 5\\}\\)?</p>",
           "options": {
-            "A": "25",
-            "B": "3.125",
-            "C": "120",
-            "D": "5"
+            "A": "\\(\\{(2, 1), (4, 3), (6, 3)\\}\\)",
+            "B": "\\(\\{(2, 5), (4, 1)\\}\\)",
+            "C": "\\(\\{(2, 5), (4, 1), (6, 3)\\}\\)",
+            "D": "\\(\\{(2, 1), (2, 3), (4, 5), (6, 5)\\}\\)"
           },
           "answer": "C",
-          "hint": "n! dengan n = 5.",
-          "explanation": "5! = 120. 3.125 = 5⁵ adalah banyak fungsi dari A ke B, bukan korespondensi satu-satu."
+          "hint": "Keenam bilangan harus muncul tepat satu kali.",
+          "explanation": "Pada pilihan pertama 3 dipakai dua kali dan 5 tersisa. Pilihan kedua melupakan 6 dan 3. Pilihan terakhir memberi 2 dua pasangan."
+        },
+        {
+          "type": "check",
+          "question": "<p>\\(P\\) punya 3 anggota dan \\(Q\\) punya 7 anggota. Banyak korespondensi satu-satu dari \\(P\\) ke \\(Q\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(6\\)",
+            "B": "\\(0\\)",
+            "C": "\\(21\\)",
+            "D": "\\(343\\)"
+          },
+          "answer": "B",
+          "hint": "Apakah semua anggota \\(Q\\) bisa kebagian pasangan?",
+          "explanation": "\\(P\\) hanya punya 3 anggota, jadi paling sedikit 4 anggota \\(Q\\) tidak kebagian. Korespondensi satu-satu tidak bisa dibuat. \\(343 = 7^3\\) adalah banyak semua fungsinya."
         }
       ]
     },
     {
       "id": "grafik-fungsi-linear",
-      "title": "Menggambar Grafik Fungsi Linear pada Bidang Cartesius",
-      "kind": "artikel",
-      "duration": "2 menit",
+      "title": "Grafik Fungsi Linear",
+      "kind": "simulasi",
+      "duration": "10 menit",
+      "ringkas": "Titik yang jarang, titik yang rapat, lalu garis. Yang berubah bukan rumusnya, tetapi bilangan mana saja yang boleh masuk.",
+      "pola": "matematika",
+      "skrip": "fungsi",
       "blocks": [
         {
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Titik atau garis?"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 232\" role=\"img\" aria-label=\"Grafik f(x) = 2x − 1. Dengan domain lima bilangan hasilnya lima titik. Dengan domain semua bilangan real hasilnya garis lurus\"><line x1=\"52.0\" y1=\"197.8\" x2=\"52.0\" y2=\"48.2\" stroke=\"var(--line-2)\" stroke-width=\"0.8\" stroke-linecap=\"round\"/><line x1=\"72.0\" y1=\"197.8\" x2=\"72.0\" y2=\"48.2\" stroke=\"var(--line-2)\" stroke-width=\"0.8\" stroke-linecap=\"round\"/><line x1=\"92.0\" y1=\"197.8\" x2=\"92.0\" y2=\"48.2\" stroke=\"var(--line-2)\" stroke-width=\"0.8\" stroke-linecap=\"round\"/><line x1=\"112.0\" y1=\"197.8\" x2=\"112.0\" y2=\"48.2\" stroke=\"var(--line-2)\" stroke-width=\"0.8\" stroke-linecap=\"round\"/><line x1=\"132.0\" y1=\"197.8\" x2=\"132.0\" y2=\"48.2\" stroke=\"var(--line-2)\" stroke-width=\"0.8\" stroke-linecap=\"round\"/><line x1=\"152.0\" y1=\"197.8\" x2=\"152.0\" y2=\"48.2\" stroke=\"var(--line-2)\" stroke-width=\"0.8\" stroke-linecap=\"round\"/><line x1=\"46.0\" y1=\"191.0\" x2=\"160.0\" y2=\"191.0\" stroke=\"var(--line-2)\" stroke-width=\"0.8\" stroke-linecap=\"round\"/><line x1=\"46.0\" y1=\"174.0\" x2=\"160.0\" y2=\"174.0\" stroke=\"var(--line-2)\" stroke-width=\"0.8\" stroke-linecap=\"round\"/><line x1=\"46.0\" y1=\"157.0\" x2=\"160.0\" y2=\"157.0\" stroke=\"var(--line-2)\" stroke-width=\"0.8\" stroke-linecap=\"round\"/><line x1=\"46.0\" y1=\"140.0\" x2=\"160.0\" y2=\"140.0\" stroke=\"var(--line-2)\" stroke-width=\"0.8\" stroke-linecap=\"round\"/><line x1=\"46.0\" y1=\"123.0\" x2=\"160.0\" y2=\"123.0\" stroke=\"var(--line-2)\" stroke-width=\"0.8\" stroke-linecap=\"round\"/><line x1=\"46.0\" y1=\"106.0\" x2=\"160.0\" y2=\"106.0\" stroke=\"var(--line-2)\" stroke-width=\"0.8\" stroke-linecap=\"round\"/><line x1=\"46.0\" y1=\"89.0\" x2=\"160.0\" y2=\"89.0\" stroke=\"var(--line-2)\" stroke-width=\"0.8\" stroke-linecap=\"round\"/><line x1=\"46.0\" y1=\"72.0\" x2=\"160.0\" y2=\"72.0\" stroke=\"var(--line-2)\" stroke-width=\"0.8\" stroke-linecap=\"round\"/><line x1=\"46.0\" y1=\"55.0\" x2=\"160.0\" y2=\"55.0\" stroke=\"var(--line-2)\" stroke-width=\"0.8\" stroke-linecap=\"round\"/><line x1=\"44.0\" y1=\"140.0\" x2=\"161.0\" y2=\"140.0\" stroke=\"var(--ink)\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><polygon points=\"168.0,140.0 158.0,145.0 158.0,135.0\" fill=\"var(--ink)\"/><line x1=\"92.0\" y1=\"201.2\" x2=\"92.0\" y2=\"45.0\" stroke=\"var(--ink)\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><polygon points=\"92.0,38.0 97.0,48.0 87.0,48.0\" fill=\"var(--ink)\"/><text x=\"100\" y=\"18\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"var(--ink)\">Domain {−1, 0, 1, 2, 3}</text><circle cx=\"72\" cy=\"191\" r=\"5\" fill=\"var(--w-d)\"/><circle cx=\"92\" cy=\"157\" r=\"5\" fill=\"var(--w-d)\"/><circle cx=\"112\" cy=\"123\" r=\"5\" fill=\"var(--w-d)\"/><circle cx=\"132\" cy=\"89\" r=\"5\" fill=\"var(--w-d)\"/><circle cx=\"152\" cy=\"55\" r=\"5\" fill=\"var(--w-d)\"/><line x1=\"230.0\" y1=\"197.8\" x2=\"230.0\" y2=\"48.2\" stroke=\"var(--line-2)\" stroke-width=\"0.8\" stroke-linecap=\"round\"/><line x1=\"250.0\" y1=\"197.8\" x2=\"250.0\" y2=\"48.2\" stroke=\"var(--line-2)\" stroke-width=\"0.8\" stroke-linecap=\"round\"/><line x1=\"270.0\" y1=\"197.8\" x2=\"270.0\" y2=\"48.2\" stroke=\"var(--line-2)\" stroke-width=\"0.8\" stroke-linecap=\"round\"/><line x1=\"290.0\" y1=\"197.8\" x2=\"290.0\" y2=\"48.2\" stroke=\"var(--line-2)\" stroke-width=\"0.8\" stroke-linecap=\"round\"/><line x1=\"310.0\" y1=\"197.8\" x2=\"310.0\" y2=\"48.2\" stroke=\"var(--line-2)\" stroke-width=\"0.8\" stroke-linecap=\"round\"/><line x1=\"330.0\" y1=\"197.8\" x2=\"330.0\" y2=\"48.2\" stroke=\"var(--line-2)\" stroke-width=\"0.8\" stroke-linecap=\"round\"/><line x1=\"224.0\" y1=\"191.0\" x2=\"338.0\" y2=\"191.0\" stroke=\"var(--line-2)\" stroke-width=\"0.8\" stroke-linecap=\"round\"/><line x1=\"224.0\" y1=\"174.0\" x2=\"338.0\" y2=\"174.0\" stroke=\"var(--line-2)\" stroke-width=\"0.8\" stroke-linecap=\"round\"/><line x1=\"224.0\" y1=\"157.0\" x2=\"338.0\" y2=\"157.0\" stroke=\"var(--line-2)\" stroke-width=\"0.8\" stroke-linecap=\"round\"/><line x1=\"224.0\" y1=\"140.0\" x2=\"338.0\" y2=\"140.0\" stroke=\"var(--line-2)\" stroke-width=\"0.8\" stroke-linecap=\"round\"/><line x1=\"224.0\" y1=\"123.0\" x2=\"338.0\" y2=\"123.0\" stroke=\"var(--line-2)\" stroke-width=\"0.8\" stroke-linecap=\"round\"/><line x1=\"224.0\" y1=\"106.0\" x2=\"338.0\" y2=\"106.0\" stroke=\"var(--line-2)\" stroke-width=\"0.8\" stroke-linecap=\"round\"/><line x1=\"224.0\" y1=\"89.0\" x2=\"338.0\" y2=\"89.0\" stroke=\"var(--line-2)\" stroke-width=\"0.8\" stroke-linecap=\"round\"/><line x1=\"224.0\" y1=\"72.0\" x2=\"338.0\" y2=\"72.0\" stroke=\"var(--line-2)\" stroke-width=\"0.8\" stroke-linecap=\"round\"/><line x1=\"224.0\" y1=\"55.0\" x2=\"338.0\" y2=\"55.0\" stroke=\"var(--line-2)\" stroke-width=\"0.8\" stroke-linecap=\"round\"/><line x1=\"222.0\" y1=\"140.0\" x2=\"339.0\" y2=\"140.0\" stroke=\"var(--ink)\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><polygon points=\"346.0,140.0 336.0,145.0 336.0,135.0\" fill=\"var(--ink)\"/><line x1=\"270.0\" y1=\"201.2\" x2=\"270.0\" y2=\"45.0\" stroke=\"var(--ink)\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><polygon points=\"270.0,38.0 275.0,48.0 265.0,48.0\" fill=\"var(--ink)\"/><text x=\"278\" y=\"18\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"var(--ink)\">Domain bilangan real</text><line x1=\"246.0\" y1=\"197.8\" x2=\"334.0\" y2=\"48.2\" stroke=\"var(--w-d)\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle cx=\"250\" cy=\"191\" r=\"5\" fill=\"var(--w-d)\"/><circle cx=\"270\" cy=\"157\" r=\"5\" fill=\"var(--w-d)\"/><circle cx=\"290\" cy=\"123\" r=\"5\" fill=\"var(--w-d)\"/><circle cx=\"310\" cy=\"89\" r=\"5\" fill=\"var(--w-d)\"/><circle cx=\"330\" cy=\"55\" r=\"5\" fill=\"var(--w-d)\"/><text x=\"98\" y=\"222\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">hanya lima titik</text><text x=\"278\" y=\"222\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">titiknya menyambung</text></svg>",
+          "caption": "Rumus kedua gambar ini sama, yaitu \\(f(x) = 2x - 1\\)."
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Kenapa gambar yang satu hanya berupa titik, dan yang lain berupa garis?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Rapatkan titiknya"
+        },
+        {
+          "type": "alat",
+          "nama": "titik-garis",
+          "title": "Dari titik menjadi garis",
+          "caption": "<p>Rumusnya \\(f(x) = 2x - 3\\). Ubah isi domainnya, lalu geser \\(x\\) untuk melihat titiknya.</p>",
+          "misi": [
+            {
+              "k": "nol",
+              "t": "Cari titik yang tepat berada di sumbu x"
+            },
+            {
+              "k": "garis",
+              "t": "Buat titiknya menyambung menjadi garis"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Setiap titik satu pasangan"
+        },
+        {
+          "type": "text",
+          "html": "<p>Titik \\((x, f(x))\\) adalah satu pasangan masukan dan hasil. Domain bilangan bulat memberi titik terpisah. Domain semua bilangan real punya bilangan di antara dua bilangan mana pun, jadi titiknya menyambung.</p>\n<p>Garisnya lurus karena setiap \\(x\\) naik 1, hasilnya selalu berubah sama besar.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Dua titik sudah cukup"
+        },
+        {
           "type": "callout",
-          "variant": "info",
-          "title": "Konsep Esensial",
-          "html": "<p>Membuat tabel pasangan koordinat (x, f(x)), memplot titik-titik, dan menarik garis lurus kontinu.</p>"
+          "variant": "rumus",
+          "title": "Grafik \\(f(x) = ax + b\\)",
+          "html": "<ul><li>Memotong sumbu \\(y\\) di \\((0, b)\\).</li><li>Memotong sumbu \\(x\\) saat \\(f(x) = 0\\), yaitu di \\(x = -\\frac{b}{a}\\) (kalau \\(a \\ne 0\\)).</li><li>Naik ke kanan kalau \\(a &gt; 0\\), turun ke kanan kalau \\(a &lt; 0\\).</li></ul>"
+        },
+        {
+          "type": "text",
+          "html": "<p>Untuk menggambar garisnya, cari dua titik lalu hubungkan dengan penggaris. Titik ketiga berguna untuk memeriksa.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Dari melihat sampai bisa sendiri",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Cari dua titik potongnya",
+              "question": "<p>Tentukan titik potong grafik \\(f(x) = 2x - 4\\) dengan kedua sumbu.</p>",
+              "steps": [
+                "<p>Sumbu \\(y\\): masukkan \\(x = 0\\). \\(f(0) = -4\\), jadi titiknya \\((0, -4)\\).</p>",
+                "<p>Sumbu \\(x\\): hasilnya harus 0. \\(2x - 4 = 0\\), jadi \\(x = 2\\).</p>",
+                "<p>Titiknya \\((2, 0)\\). Hubungkan \\((0, -4)\\) dan \\((2, 0)\\) dengan garis lurus.</p>"
+              ]
+            },
+            {
+              "judul": "Garis yang turun",
+              "question": "<p>Lengkapi titik potong grafik \\(f(x) = 6 - 2x\\).</p>",
+              "steps": [
+                "<p>\\(f(0) =\\) [[6]], jadi garis memotong sumbu \\(y\\) di sana.</p>",
+                "<p>\\(6 - 2x = 0\\), jadi \\(x =\\) [[3]]</p>",
+                "<p>Periksa titik lain: \\(f(1) =\\) [[4]]</p>"
+              ]
+            },
+            {
+              "judul": "Giliranmu",
+              "question": "<p>Grafik \\(f(x) = 3x - 12\\) memotong sumbu \\(x\\) di \\(x\\) berapa?</p>",
+              "jawab": "4",
+              "keliru": [
+                {
+                  "jawab": "-12",
+                  "html": "Itu titik potong dengan sumbu \\(y\\), saat \\(x = 0\\)."
+                },
+                {
+                  "jawab": "-4",
+                  "html": "Periksa tandanya: \\(3x = 12\\)."
+                },
+                {
+                  "jawab": "0",
+                  "html": "Di sumbu \\(x\\) yang bernilai 0 adalah \\(f(x)\\), bukan \\(x\\)."
+                }
+              ],
+              "bahas": "\\(3x - 12 = 0\\), jadi \\(3x = 12\\) dan \\(x = 4\\)."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Sumbu yang tertukar"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Nol dimasukkan ke tempat yang salah",
+              "salah": "Titik potong sumbu \\(x\\) dicari dengan \\(x = 0\\)",
+              "benar": "Titik potong sumbu \\(x\\) dicari dengan \\(f(x) = 0\\)",
+              "html": "<p>Semua titik di sumbu \\(x\\) tingginya 0.</p>"
+            },
+            {
+              "judul": "Titik disambung padahal domainnya bilangan bulat",
+              "salah": "Grafik harga 1, 2, dan 3 tiket digambar sebagai garis penuh",
+              "benar": "Grafik harga 1, 2, dan 3 tiket digambar sebagai titik",
+              "html": "<p>Tidak ada orang yang membeli 1,5 tiket.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Grafik \\(f(x) = 5 - x\\) melalui titik&nbsp;…</p>",
+          "options": {
+            "A": "\\((2, 3)\\)",
+            "B": "\\((3, 8)\\)",
+            "C": "\\((5, 5)\\)",
+            "D": "\\((0, -5)\\)"
+          },
+          "answer": "A",
+          "hint": "Masukkan bilangan pertama ke rumus, lalu cocokkan dengan bilangan kedua.",
+          "explanation": "\\(f(2) = 5 - 2 = 3\\), jadi \\((2, 3)\\) dilalui. \\(f(3) = 2\\), \\(f(5) = 0\\), dan \\(f(0) = 5\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Grafik \\(f(x) = -4x + 8\\)&nbsp;…</p>",
+          "options": {
+            "A": "naik ke kanan dan memotong sumbu \\(y\\) di 8",
+            "B": "turun ke kanan dan memotong sumbu \\(y\\) di 2",
+            "C": "turun ke kanan dan memotong sumbu \\(x\\) di 2",
+            "D": "turun ke kanan dan memotong sumbu \\(x\\) di 8"
+          },
+          "answer": "C",
+          "hint": "Lihat tanda \\(a\\), lalu cari \\(x\\) yang membuat hasilnya 0.",
+          "explanation": "\\(a = -4\\) negatif, jadi garisnya turun. \\(-4x + 8 = 0\\) memberi \\(x = 2\\). Bilangan 8 adalah titik potong dengan sumbu \\(y\\)."
         }
       ]
     },
     {
       "id": "penerapan-fungsi-kehidupan",
-      "title": "Penerapan Fungsi dalam Kehidupan Sehari-hari",
-      "kind": "artikel",
-      "duration": "2 menit",
+      "title": "Fungsi untuk Tarif dan Sandi",
+      "kind": "simulasi",
+      "duration": "11 menit",
+      "ringkas": "Ongkos kirim dan pesan rahasia memakai ide yang sama: satu masukan, satu hasil, dan kadang harus dibaca mundur.",
+      "pola": "matematika",
+      "skrip": "fungsi",
+      "soal": [
+        [
+          12,
+          17,
+          18,
+          19,
+          20
+        ]
+      ],
       "blocks": [
         {
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Apa arti GRQDW?"
+        },
+        {
+          "type": "text",
+          "html": "<p>Seorang teman mengirim pesan <b>GRQDW</b>. Katanya, setiap huruf digeser beberapa tempat dalam urutan alfabet.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Bagaimana mengembalikan pesannya kalau kamu tidak tahu besar geserannya?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Putar rodanya"
+        },
+        {
+          "type": "alat",
+          "nama": "sandi",
+          "title": "Pecahkan pesannya",
+          "caption": "<p>Huruf luar adalah huruf asli, huruf dalam adalah sandinya. Geser \\(k\\) sampai pesannya terbaca.</p>",
+          "misi": [
+            {
+              "k": "satu",
+              "t": "Pecahkan Pesan 1"
+            },
+            {
+              "k": "dua",
+              "t": "Pecahkan Pesan 2"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Sandi harus bisa dibalik"
+        },
+        {
+          "type": "text",
+          "html": "<p>Menyandikan berarti memasukkan huruf ke fungsi. Membaca sandi berarti berjalan mundur dari hasil ke masukan. Ini hanya bisa kalau tidak ada dua huruf dengan sandi yang sama, yaitu kalau fungsinya <b>korespondensi satu-satu</b>.</p>\n<p>Berjalan mundur berarti membalik operasinya, mulai dari yang terakhir.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Menyusun rumus dari cerita"
+        },
+        {
           "type": "callout",
-          "variant": "info",
-          "title": "Konsep Esensial",
-          "html": "<p>Tarif taksi berbasis jarak, konversi skala termometer, biaya langganan listrik/air sebagai fungsi linear.</p>"
+          "variant": "rumus",
+          "title": "Biaya dengan bagian tetap",
+          "html": "\\[\\text{biaya} = \\text{harga per satuan} \\times x + \\text{biaya tetap}\\]\n<ul><li><b>Per satuan</b> dikalikan dengan \\(x\\).</li><li><b>Biaya tetap</b> dibayar sekali, berapa pun nilai \\(x\\).</li></ul>"
+        },
+        {
+          "type": "example",
+          "title": "Sewa sepeda",
+          "question": "<p>Contoh tarif: sewa sepeda Rp8.000 per jam, ditambah helm Rp5.000 sekali bayar. Seseorang membayar Rp37.000. Berapa jam ia menyewa?</p>",
+          "steps": [
+            "Rumusnya \\(S(x) = 8.000x + 5.000\\), dengan \\(x\\) dalam jam.",
+            "Biayanya sudah diketahui: \\(8.000x + 5.000 = 37.000\\).",
+            "Kurangi biaya tetapnya: \\(8.000x = 32.000\\).",
+            "Bagi dengan harga per jam: \\(x = 4\\)."
+          ],
+          "answer": "4 jam"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 230\" role=\"img\" aria-label=\"Biaya sewa sepeda untuk 0 sampai 4 jam. Bagian helm selalu Rp5.000, bagian sewa bertambah Rp8.000 setiap jam sampai totalnya Rp37.000 pada jam ke-4.\"><rect x=\"30\" y=\"172\" width=\"34\" height=\"20\" fill=\"var(--w-j)\"/><text x=\"47\" y=\"166\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"var(--ink)\">5</text><text x=\"47\" y=\"210\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--ink)\">0</text><rect x=\"76\" y=\"172\" width=\"34\" height=\"20\" fill=\"var(--w-j)\"/><rect x=\"76\" y=\"141\" width=\"34\" height=\"31\" fill=\"var(--w-d)\"/><text x=\"93\" y=\"134\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"var(--ink)\">13</text><text x=\"93\" y=\"210\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--ink)\">1</text><rect x=\"122\" y=\"172\" width=\"34\" height=\"20\" fill=\"var(--w-j)\"/><rect x=\"122\" y=\"141\" width=\"34\" height=\"31\" fill=\"var(--w-d)\"/><rect x=\"122\" y=\"109\" width=\"34\" height=\"31\" fill=\"var(--w-d)\"/><text x=\"139\" y=\"102\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"var(--ink)\">21</text><text x=\"139\" y=\"210\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--ink)\">2</text><rect x=\"168\" y=\"172\" width=\"34\" height=\"20\" fill=\"var(--w-j)\"/><rect x=\"168\" y=\"141\" width=\"34\" height=\"31\" fill=\"var(--w-d)\"/><rect x=\"168\" y=\"109\" width=\"34\" height=\"31\" fill=\"var(--w-d)\"/><rect x=\"168\" y=\"77\" width=\"34\" height=\"31\" fill=\"var(--w-d)\"/><text x=\"185\" y=\"70\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"var(--ink)\">29</text><text x=\"185\" y=\"210\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--ink)\">3</text><rect x=\"214\" y=\"172\" width=\"34\" height=\"20\" fill=\"var(--w-j)\"/><rect x=\"214\" y=\"141\" width=\"34\" height=\"31\" fill=\"var(--w-d)\"/><rect x=\"214\" y=\"109\" width=\"34\" height=\"31\" fill=\"var(--w-d)\"/><rect x=\"214\" y=\"77\" width=\"34\" height=\"31\" fill=\"var(--w-d)\"/><rect x=\"214\" y=\"45\" width=\"34\" height=\"31\" fill=\"var(--w-d)\"/><text x=\"231\" y=\"38\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"var(--ink)\">37</text><text x=\"231\" y=\"210\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--ink)\">4</text><path d=\"M22 192H258\" stroke=\"var(--ink)\" stroke-width=\"2\"/><text x=\"140\" y=\"227\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">lama sewa (jam)</text><rect x=\"270\" y=\"78\" width=\"14\" height=\"14\" fill=\"var(--w-d)\"/><text x=\"290\" y=\"90\" text-anchor=\"start\" font-size=\"13\" font-weight=\"600\" fill=\"var(--ink)\">8 per jam</text><rect x=\"270\" y=\"106\" width=\"14\" height=\"14\" fill=\"var(--w-j)\"/><text x=\"290\" y=\"118\" text-anchor=\"start\" font-size=\"13\" font-weight=\"600\" fill=\"var(--ink)\">5 (helm)</text><text x=\"270\" y=\"146\" text-anchor=\"start\" font-size=\"12\" font-weight=\"600\" fill=\"var(--muted)\">dalam ribu</text><text x=\"270\" y=\"161\" text-anchor=\"start\" font-size=\"12\" font-weight=\"600\" fill=\"var(--muted)\">rupiah</text></svg>",
+          "caption": "Bagian helm sama tinggi di setiap batang. Yang bertambah hanya sewanya."
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Dari melihat sampai bisa sendiri",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Menyandikan dengan rumus",
+              "question": "<p>Huruf A sampai Z diberi nomor 1 sampai 26. Sandinya \\(f(n) = 4n - 1\\). Tulis sandi kata \"CEK\".</p>",
+              "steps": [
+                "<p>C nomor 3: \\(f(3) = 12 - 1 = 11\\).</p>",
+                "<p>E nomor 5: \\(f(5) = 20 - 1 = 19\\).</p>",
+                "<p>K nomor 11: \\(f(11) = 44 - 1 = 43\\).</p>",
+                "<p>Sandinya 11 19 43.</p>"
+              ]
+            },
+            {
+              "judul": "Membaca sandi",
+              "question": "<p>Dengan aturan yang sama, huruf apa yang sandinya 27?</p>",
+              "steps": [
+                "<p>Tulis persamaannya: \\(4n - 1 = 27\\).</p>",
+                "<p>Tambah 1: \\(4n =\\) [[28]]</p>",
+                "<p>Bagi 4: \\(n =\\) [[7]]</p>",
+                "<p>Huruf nomor 7 adalah G.</p>"
+              ]
+            },
+            {
+              "judul": "Giliranmu",
+              "question": "<p>Contoh tarif: sebuah percetakan meminta Rp1.500 per lembar stiker dan Rp20.000 sekali untuk desain. Dengan Rp95.000, berapa lembar stiker yang bisa dicetak?</p>",
+              "jawab": "50",
+              "satuan": "lembar",
+              "keliru": [
+                {
+                  "jawab": "63",
+                  "html": "Kurangi dulu biaya desainnya sebelum membagi."
+                },
+                {
+                  "jawab": "75000",
+                  "html": "Itu uang yang tersisa untuk stiker. Bagi dengan harga per lembar."
+                },
+                {
+                  "jawab": "76",
+                  "html": "Biaya desain dikurangkan dari uangnya, bukan ditambahkan."
+                }
+              ],
+              "bahas": "\\(1.500x + 20.000 = 95.000\\), jadi \\(1.500x = 75.000\\) dan \\(x = 50\\)."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Biaya tetap ikut dikali"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Semua biaya dijumlahkan lalu dikali",
+              "salah": "Biaya sewa sepeda \\(S(x) = 13.000x\\)",
+              "benar": "Biaya sewa sepeda \\(S(x) = 8.000x + 5.000\\)",
+              "html": "<p>Helm dibayar sekali, tidak setiap jam.</p>"
+            },
+            {
+              "judul": "Urutan membalik salah",
+              "salah": "Sandi 27 dibagi 4 dulu, lalu ditambah 1",
+              "benar": "Sandi 27 ditambah 1 dulu, lalu dibagi 4",
+              "html": "<p>Operasi yang terakhir dikerjakan harus dibalik lebih dulu.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Sebuah bak berisi 40 liter air. Air ditambah 6 liter setiap menit. Isi bak setelah \\(t\\) menit adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(V(t) = 40t + 6\\)",
+            "B": "\\(V(t) = 6t + 40\\)",
+            "C": "\\(V(t) = 46t\\)",
+            "D": "\\(V(t) = 40 - 6t\\)"
+          },
+          "answer": "B",
+          "hint": "Yang terjadi setiap menit dikalikan dengan \\(t\\).",
+          "explanation": "Isi awal 40 liter hanya dihitung sekali, dan 6 liter bertambah setiap menit. Jadi \\(V(t) = 6t + 40\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Huruf A sampai Z diberi nomor 1 sampai 26 dan disandikan dengan \\(f(n) = 5n + 2\\). Sandi 52 7 67 berarti&nbsp;…</p>",
+          "options": {
+            "A": "MAJ",
+            "B": "KAM",
+            "C": "JAL",
+            "D": "JAM"
+          },
+          "answer": "D",
+          "hint": "Kurangi 2, lalu bagi 5.",
+          "explanation": "\\((52 - 2) : 5 = 10\\) (J), \\((7 - 2) : 5 = 1\\) (A), dan \\((67 - 2) : 5 = 13\\) (M)."
         }
       ]
     },
     {
       "id": "ringkasan-peta-konsep",
-      "title": "Rangkuman Bab & Uji Kemahiran Mandiri",
+      "title": "Rangkuman dan Latihan Campuran",
       "kind": "latihan",
-      "duration": "2 menit",
+      "duration": "5 menit",
+      "ringkas": "Semua fungsi adalah relasi, tetapi tidak semua relasi adalah fungsi. Bab ini berisi cara membedakannya.",
+      "pola": "rangkuman",
       "blocks": [
         {
-          "type": "text",
-          "html": "<p>Setelah menyelesaikan semua pelajaran di bab ini, uji pemahamanmu dengan kuis bab di bawah ini.</p>"
+          "type": "bagian",
+          "nama": "Peta konsep",
+          "ikon": "percabangan",
+          "judul": "Periksa sisi asal dulu"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 204\" role=\"img\" aria-label=\"Korespondensi satu-satu termasuk fungsi, dan fungsi termasuk relasi\"><rect x=\"14\" y=\"14\" width=\"332\" height=\"176\" rx=\"30\" fill=\"var(--w-d)\" fill-opacity=\".1\" stroke=\"var(--w-d)\" stroke-width=\"2\"/><text x=\"34\" y=\"40\" text-anchor=\"start\" font-size=\"14\" font-weight=\"800\" fill=\"var(--w-d)\">Relasi: dipasangkan</text><rect x=\"42\" y=\"56\" width=\"276\" height=\"122\" rx=\"26\" fill=\"var(--w-j)\" fill-opacity=\".1\" stroke=\"var(--w-j)\" stroke-width=\"2\"/><text x=\"62\" y=\"82\" text-anchor=\"start\" font-size=\"14\" font-weight=\"800\" fill=\"var(--w-j)\">Fungsi: tepat satu pasangan</text><rect x=\"70\" y=\"98\" width=\"220\" height=\"68\" rx=\"20\" fill=\"var(--w-s)\" fill-opacity=\".1\" stroke=\"var(--w-s)\" stroke-width=\"2\"/><text x=\"180\" y=\"127\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"var(--w-s)\">Korespondensi satu-satu:</text><text x=\"180\" y=\"148\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--ink)\">bolak-balik tepat satu</text></svg>",
+          "caption": "Korespondensi satu-satu adalah fungsi, dan fungsi adalah relasi."
+        },
+        {
+          "type": "alur",
+          "title": "Relasi dari \\(A\\) ke \\(B\\) termasuk apa?",
+          "items": [
+            {
+              "html": "Tulis semua pasangannya"
+            },
+            {
+              "html": "Periksa berurutan",
+              "penting": true
+            }
+          ],
+          "cabang": [
+            "Ada anggota \\(A\\) tanpa pasangan, atau pasangannya lebih dari satu: relasi biasa",
+            "Setiap anggota \\(A\\) punya tepat satu pasangan: fungsi",
+            "Fungsi, dan setiap anggota \\(B\\) juga terpakai tepat sekali: korespondensi satu-satu"
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Lembar rangkuman",
+          "ikon": "daftar",
+          "judul": "Satu halaman untuk dicetak",
+          "utama": true
         },
         {
           "type": "cheatsheet",
-          "isMega": false,
-          "title": "Cheat Sheet: Relasi, Fungsi & Nilai Fungsi",
-          "subtitle": "Rangkuman domain, kodomain, range, diagram panah, pasangan berurutan, dan rumus fungsi f(x).",
-          "html": "\n<div class=\"cs-grid\">\n  <div class=\"cs-box\">\n    <h4>1. Pengertian Fungsi (Pemetaan)</h4>\n    <p>Relasi khusus yang memasangkan <b>setiap anggota domain tepat satu kali</b> dengan anggota kodomain.</p>\n    <ul>\n      <li>Banyaknya pemetaan dari himpunan A ke B: \\(n(B)^{n(A)}\\)</li>\n      <li>Domain = daerah asal; Kodomain = daerah kawan; Range = daerah hasil.</li>\n    </ul>\n  </div>\n  <div class=\"cs-box\">\n    <h4>2. Menentukan Rumus Fungsi</h4>\n    <p>Bentuk Linear: \\[ f(x) = ax + b \\]</p>\n    <p>Jika diketahui dua nilai fungsi \\(f(x_1) = y_1\\) dan \\(f(x_2) = y_2\\), susun SPLDV untuk mencari nilai \\(a\\) dan \\(b\\).</p>\n  </div>\n</div>\n"
+          "badge": "Lembar rangkuman",
+          "title": "Rangkuman Relasi dan Fungsi",
+          "subtitle": "Semua yang perlu diingat dari bab ini dalam satu lembar.",
+          "html": "<div class=\"cs-grid\">\n<div class=\"cs-box\"><h4>Menyajikan relasi</h4><p>Diagram panah, diagram Cartesius, atau himpunan pasangan berurutan \\((a, b)\\).</p></div>\n<div class=\"cs-box\"><h4>Bagian fungsi</h4><p>Domain adalah semua masukan, kodomain semua calon hasil, dan range hasil yang benar-benar keluar.</p></div>\n<div class=\"cs-box\"><h4>Nilai fungsi</h4>\\[f(x) = ax + b\\]\n<p>Ganti setiap \\(x\\) dengan masukannya. Bilangan negatif diberi kurung.</p></div>\n<div class=\"cs-box\"><h4>Mencari rumus</h4>\\[a = \\frac{f(q) - f(p)}{q - p}\\]\n\\[b = f(p) - a \\times p\\]</div>\n<div class=\"cs-box\"><h4>Menghitung banyaknya</h4>\\[\\text{banyak fungsi} = n(B)^{\\,n(A)}\\]\n\\[\\text{korespondensi satu-satu} = n!\\]</div>\n<div class=\"cs-box\"><h4>Grafik</h4><p>Memotong sumbu \\(y\\) di \\((0, b)\\). Memotong sumbu \\(x\\) saat \\(f(x) = 0\\).</p></div>\n</div>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Cari yang pernah kamu lakukan"
+        },
+        {
+          "type": "text",
+          "html": "<table><thead><tr><th>Salah</th><th>Benar</th></tr></thead><tbody><tr><td>Fungsi tidak boleh punya hasil kembar</td><td>Yang dilarang satu masukan dengan dua hasil</td></tr><tr><td>Range selalu sama dengan kodomain</td><td>Range bisa lebih kecil dari kodomain</td></tr><tr><td>\\(f(3)\\) berarti \\(f \\times 3\\)</td><td>\\(f(3)\\) adalah hasil saat 3 masuk</td></tr><tr><td>Untuk \\(f(x) = -x^2\\), \\(f(-3) = 9\\)</td><td>Untuk \\(f(x) = -x^2\\), \\(f(-3) = -9\\)</td></tr><tr><td>\\(n(A) = n(B)\\) pasti korespondensi satu-satu</td><td>Pasangannya tetap diperiksa</td></tr></tbody></table>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Latihan campuran",
+          "ikon": "papan-cek",
+          "judul": "Caranya tidak diberi tahu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Fungsi \\(f(x) = 10 - 3x\\) punya domain \\(\\{1, 3, 5\\}\\). Range-nya&nbsp;…</p>",
+          "options": {
+            "A": "\\(\\{-5, 1, 7\\}\\)",
+            "B": "\\(\\{5, 1, 7\\}\\)",
+            "C": "\\(\\{13, 19, 25\\}\\)",
+            "D": "\\(\\{7, 21, 35\\}\\)"
+          },
+          "answer": "A",
+          "hint": "Kalikan dengan 3 dulu, baru kurangkan dari 10.",
+          "explanation": "\\(f(1) = 7\\), \\(f(3) = 1\\), dan \\(f(5) = 10 - 15 = -5\\). Pilihan terakhir mengurangkan 3 dari 10 lebih dulu."
+        },
+        {
+          "type": "check",
+          "question": "<p>\\(A\\) punya 2 anggota dan \\(B\\) punya 6 anggota. Selisih banyak fungsi dari \\(A\\) ke \\(B\\) dan dari \\(B\\) ke \\(A\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(0\\)",
+            "B": "\\(4\\)",
+            "C": "\\(28\\)",
+            "D": "\\(100\\)"
+          },
+          "answer": "C",
+          "hint": "Yang menjadi pangkat adalah banyak anggota himpunan asal.",
+          "explanation": "Dari \\(A\\) ke \\(B\\) ada \\(6^2 = 36\\) fungsi. Dari \\(B\\) ke \\(A\\) ada \\(2^6 = 64\\) fungsi. Selisihnya \\(64 - 36 = 28\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Sebatang lilin dibakar. Setelah 2 jam tingginya 17&nbsp;cm, dan setelah 5 jam tingginya 8&nbsp;cm. Tingginya berkurang sama banyak setiap jam. Tinggi lilin sebelum dibakar adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(20\\) cm",
+            "B": "\\(25\\) cm",
+            "C": "\\(26\\) cm",
+            "D": "\\(23\\) cm"
+          },
+          "answer": "D",
+          "hint": "Cari dulu berapa cm lilin berkurang setiap jam.",
+          "explanation": "Dalam 3 jam lilin berkurang 9&nbsp;cm, jadi 3&nbsp;cm per jam. Dua jam sebelumnya tingginya \\(17 + 2 \\times 3 = 23\\) cm. Hasil 20&nbsp;cm muncul kalau mundurnya hanya 1 jam."
         },
         {
           "type": "kuis",
-          "text": "20 soal tentang relasi, fungsi, domain dan range, nilai fungsi, serta korespondensi satu-satu. Setiap soal dilengkapi pembahasan."
+          "text": "20 soal tentang relasi, fungsi, dan korespondensi satu-satu. Setiap soal dilengkapi pembahasan."
         }
       ]
     }

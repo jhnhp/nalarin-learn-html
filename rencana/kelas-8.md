@@ -11,8 +11,8 @@ Matematika didahulukan supaya bahan TKA SMP siap lebih awal ([keputusan 3](nalar
 | | Tahap | Bab | Pelajaran | Halaman buku |
 |---|---|---|---:|---|
 | ☑ | 1 | Matematika 1 Bilangan Berpangkat (gambarnya masih pratinjau) | 10 | 1–44 |
-| ☐ | 2 | Matematika 4 Relasi dan Fungsi | 9 | 137–206 |
-| ☐ | 2 | Matematika 5 Persamaan Garis Lurus | 11 | 207–254 |
+| ☑ | 2 | Matematika 4 Relasi dan Fungsi (gambarnya masih pratinjau) | 9 | 137–206 |
+| ☑ | 2 | Matematika 5 Persamaan Garis Lurus (gambarnya masih pratinjau) | 11 | 207–254 |
 | ☐ | 2 | Matematika 6 Statistika | 8 | 255–288 |
 | ☐ | 3 | Matematika 2 Teorema Pythagoras | 10 | 45–96 |
 | ☐ | 3 | Matematika 3 Persamaan dan Pertidaksamaan Linear | 10 | 97–136 |
@@ -45,8 +45,8 @@ Sepuluh pelajaran, soal, dan hitungannya tetap ([petanya](nalarin-learn.md#7-dua
 
 | # | Pelajaran | Alamat | Soal | Pembuka atau alat |
 |---:|---|---|---|---|
-| 1 | Relasi dan Cara Menyajikannya | `memahami-konsep-relasi` | 7 | Simulasi lama `diagram-panah` |
-| 2 | Kapan Relasi Menjadi Fungsi | `definisi-fungsi-pemetaan` | 1, 11, 13 | Mesin minuman yang satu tombolnya mengeluarkan dua minuman |
+| 1 | Relasi dan Cara Menyajikannya | `memahami-konsep-relasi` | 7 | Siapa suka jajanan apa: panah, titik, dan pasangan sekaligus |
+| 2 | Kapan Relasi Menjadi Fungsi | `definisi-fungsi-pemetaan` | 1, 11, 13 | Mesin minuman yang satu tombolnya mengeluarkan dua minuman, lalu simulasi lama `diagram-panah` |
 | 3 | Domain, Kodomain, dan Range | `domain-kodomain-range` | 3, 8 | Saring anggota yang benar-benar terpakai |
 | 4 | Menghitung Nilai Fungsi | `notasi-dan-rumus-fungsi` | 2, 10, 14 | Simulasi lama `mesin-fungsi` |
 | 5 | Menebak Rumus Fungsi | `menentukan-bentuk-fungsi` | 4, 9, 15 | Mesin tertutup: masukkan angka, tebak rumusnya |
@@ -54,6 +54,8 @@ Sepuluh pelajaran, soal, dan hitungannya tetap ([petanya](nalarin-learn.md#7-dua
 | 7 | Grafik Fungsi | `grafik-fungsi-linear` | – | Titik demi titik sampai garisnya terlihat |
 | 8 | Fungsi dalam Kehidupan | `penerapan-fungsi-kehidupan` | 12, 17, 18, 19, 20 | Tarif, ongkos kirim, dan pesan sandi yang dibalik |
 | 9 | Rangkuman | `ringkasan-peta-konsep` | – | – |
+
+**Gambar Blender:** 7 adegan di `contoh/blender/adegan_kelas8.py`, baru pratinjau. Render akhirnya di laptop: `python3 contoh/blender/render_akhir.py "Kelas8/Matematika/04"`, lalu `node scripts/bangun.js`.
 
 ### Matematika 5 · Persamaan Garis Lurus
 
@@ -70,6 +72,8 @@ Sepuluh pelajaran, soal, dan hitungannya tetap ([petanya](nalarin-learn.md#7-dua
 | 9 | Titik Potong Dua Garis | `titik-potong-dua-garis` | – | Kapan dua tarif sama mahal? |
 | 10 | Garis dalam Kehidupan | `penerapan-pgl-kontekstual` | 17, 18, 19, 20 | Arti kemiringan dan titik awal di dunia nyata |
 | 11 | Rangkuman | `ringkasan-peta-konsep` | – | – |
+
+**Gambar Blender:** 7 adegan di `contoh/blender/adegan_kelas8.py`, baru pratinjau. Render akhirnya: `python3 contoh/blender/render_akhir.py "Kelas8/Matematika/05"`, lalu `node scripts/bangun.js`.
 
 ### Matematika 6 · Statistika
 
