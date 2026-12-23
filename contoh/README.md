@@ -122,4 +122,16 @@ uv run --python 3.11 --with bpy==4.5.10 python blender/jalan.py -- ipa_bulan 480
 
 Kecepatan rendernya diukur di laptop dengan 4 inti CPU: 7–18 detik untuk 600 × 338 dengan 32 sampel. Gambar akhir kira-kira 6–15 kali lebih lama, dan CPU cloud bisa lebih lambat lagi. Kalau satu gambar lewat 15 menit, simpan pratinjaunya dan catat supaya dirender ulang di laptop.
 
-Bagian cloud ini baru diuji sebagian: tanpa GPU dan jalur `PUSTAKA` dicoba di Windows, sedangkan Linux dan `bpy` belum.
+**Hasil uji di Claude Code cloud, 23 Desember 2026** (Linux, 4 inti CPU, tanpa GPU, Node.js 22, Python 3.13):
+
+| Yang diuji | Hasil |
+|---|---|
+| `bangun.js`, `validate_content.py`, `cek_kualitas.py --wajib-katex`, `uji_markdown.js` | Lolos |
+| `cek_hitungan.py` | 297 hitungan: 289 benar, 0 salah, 8 perlu dilihat |
+| `node uji/cek.js halaman ipa` dengan perintah di atas | **Gagal** di `simulasi/ipa`, 4 dari 8 pemeriksaan |
+| `node uji/cek.js misi ipa` dengan perintah di atas | **Gagal**, 0 dari 3 misi |
+| Semua halaman dan misi, setelah penyebab di bawah diakali di folder sementara | 100 dari 100 pemeriksaan tampilan dan 13 dari 13 simulasi lolos, masing-masing sekitar 1,5 menit |
+| Blender lewat `bpy` 4.5.10, `ipa_bulan` 480 × 320 dengan 24 sampel | Lolos, 5 detik render. Gambar ukuran akhir belum dicoba |
+| CDN (`cdnjs`, `jsdelivr`) dan server buku resmi (`static-sc.cloudapp.web.id`) | Diblokir pengaturan jaringan cloud |
+
+Penyebab gagalnya: halaman 3D meminta `three/build/three.module.min.js`, padahal paket npm `three@0.188.0` hanya memuat `three.module.js`. Yang terkena `fisika`, `kimia`, `biologi`, dan `ipa`. **Belum dibetulkan di repo.** Yang sudah terbukti cukup: menyalin `three.module.js` menjadi `three.module.min.js` di dalam folder `PUSTAKA`.
