@@ -1,852 +1,2814 @@
 {
   "title": "Eksponen dan Logaritma",
-  "summary": "Sifat eksponen, persamaan eksponen, fungsi eksponensial untuk pertumbuhan dan peluruhan, bentuk akar, serta logaritma dan sifat-sifatnya.",
+  "summary": "Menghitung dengan pangkat dan akar, membaca pertumbuhan yang berlipat, dan memakai logaritma untuk mencari pangkatnya.",
   "status": "lengkap",
+  "versi": 2,
   "lessons": [
     {
       "id": "konsep-pangkat-bulat",
-      "title": "Konsep Dasar Eksponen: Pangkat Bulat Positif dan Notasi Ilmiah",
-      "kind": "artikel",
-      "duration": "6 menit",
+      "title": "Pangkat dan Sifatnya",
+      "kind": "simulasi",
+      "duration": "12 menit",
+      "ringkas": "Satu video dikirim ke tiga orang, lalu masing-masing mengirim ke tiga orang lagi. Dalam beberapa putaran, hitungannya meledak.",
+      "pola": "matematika",
+      "sampul": "gambar/berbagi-video.webp",
+      "skrip": "pangkat",
+      "lama": [
+        "sifat-dasar-eksponen"
+      ],
+      "soal": [
+        [
+          2,
+          8
+        ]
+      ],
       "blocks": [
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Berapa Butir Pasir untuk Memenuhi Seluruh Alam Semesta?",
-          "html": "<p>Pernahkah kamu membayangkan bagaimana cara para ilmuwan mencatat jumlah seluruh sel biologis di dalam tubuh manusia (sekitar 37 triliun = 37.000.000.000.000 sel) atau massa sebuah atom hidrogen (0,00000000000000000000000000167 kg)?</p>\n<p>Menuliskan deretan angka nol sebanyak itu tidak hanya melelahkan tangan, tetapi juga sangat rawan salah hitung. Mengapa peradaban manusia membutuhkan bahasa matematika ringkas yang mampu mengompresi angka kosmik raksasa dan angka atomik mikroskopis ke dalam satu baris sederhana?</p>"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Video yang cepat menyebar"
         },
         {
-          "type": "callout",
-          "variant": "sejarah",
-          "title": "Kilas Balik Sejarah: Risalah Archimedes Menghitung Butir Pasir Alam Semesta",
-          "html": "<div class=\"history-meta\">\n  <span class=\"h-tag\">Tokoh: Archimedes dari Siracusa</span>\n  <span class=\"h-tag\">Tahun: 250 SM</span>\n  <span class=\"h-tag\">Karya: Psammites (The Sand Reckoner)</span>\n</div>\n<p>Pada abad ke-3 SM, Raja Gelo II dari Siracusa menantang para cendekiawan: ia berpendapat bahwa jumlah seluruh butiran pasir di muka bumi adalah sesuatu yang tak terhitung (*infinite*). Pada masa itu, sistem bilangan Yunani kuno mentok di angka *myriad* (10.000).</p>\n<p>Mendengar tantangan tersebut, <b>Archimedes</b> menulis risalah matematika paling visioner di zamannya berjudul <i>The Sand Reckoner</i>. Archimedes menciptakan sistem pemangkatan berbasis kelipatan 10.000 untuk melipatgandakan ordo bilangan melampaui batas alfabet Yunani.</p>\n<p>Dengan model kosmos heliosentris Aristarchus, Archimedes menghitung volume seluruh alam semesta dan menyimpulkan: dibutuhkan sekitar <b>\\(8 \\times 10^{63}\\) butir pasir</b> untuk mengisi penuh seluruh jagat raya! Karya inilah yang menjadi tonggak awal lahirnya konsep eksponen dan notasi ilmiah modern.</p>"
+          "type": "image",
+          "src": "gambar/berbagi-video.webp",
+          "alt": "Satu ponsel terhubung ke tiga ponsel, dan masing-masing terhubung ke tiga ponsel lagi",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
         },
         {
-          "type": "callout",
-          "variant": "definisi",
-          "title": "Definisi Konseptual: Notasi Eksponen dan Pangkat Bulat Positif",
-          "html": "<p><b>Definisi Eksponen:</b> Untuk bilangan real \\(a\\) (basis) dan bilangan bulat positif \\(n\\) (eksponen/pangkat), notasi \\(a^n\\) menyatakan perkalian berulang faktor \\(a\\) sebanyak \\(n\\) kali:</p>\n\\[ a^n = \\underbrace{a \\times a \\times a \\times \\dots \\times a}_{n \\text{ faktor}} \\]\n<p><b>Hierarki Operasi:</b> Pemangkatan memiliki prioritas lebih tinggi daripada perkalian dan tanda negatif. Perhatikan perbedaan krusial antara \\((-a)^n\\) dengan \\(-a^n\\):</p>\n<ul>\n  <li>\\((-3)^4 = (-3) \\times (-3) \\times (-3) \\times (-3) = +81\\) (tanda minus ikut dipangkatkan genap).</li>\n  <li>\\(-3^4 = -(3 \\times 3 \\times 3 \\times 3) = -81\\) (tanda minus di luar operasi perpangkatan).</li>\n</ul>"
+          "type": "text",
+          "html": "<p>Kamu mengirim video ke 3 teman. Setiap teman meneruskannya ke 3 orang baru, dan begitu seterusnya.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Berapa orang yang baru menerima video itu di putaran keempat?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Setiap putaran dikali lagi"
+        },
+        {
+          "type": "alat",
+          "nama": "sebar",
+          "title": "Sebarkan videonya",
+          "caption": "<p>Setiap titik adalah satu orang.</p>",
+          "misi": [
+            {
+              "k": "lapan",
+              "t": "Temukan banyak penerima di putaran keempat kalau setiap orang mengirim ke 3 orang"
+            },
+            {
+              "k": "dua",
+              "t": "Dapatkan 64 penerima dengan dua cara yang berbeda"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Banyak penerima di putaran keempat adalah \\(3 \\times 3 \\times 3 \\times 3\\). Tulisan pendeknya \\(3^4\\). Angka 3 disebut <b>basis</b>, dan 4 disebut <b>pangkat</b> atau <b>eksponen</b>.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Hitung saja faktornya"
+        },
+        {
+          "type": "alat",
+          "nama": "satukan",
+          "title": "Kali, bagi, dan pangkatkan",
+          "caption": "<p>Setiap kotak adalah satu faktor \\(a\\).</p>",
+          "misi": [
+            {
+              "k": "tujuh",
+              "t": "Kalikan dua pangkat sampai hasilnya \\(a^7\\)"
+            },
+            {
+              "k": "empat",
+              "t": "Bagi dua pangkat sampai hasilnya \\(a^4\\)"
+            },
+            {
+              "k": "duabelas",
+              "t": "Pangkatkan sebuah pangkat sampai hasilnya \\(a^{12}\\)"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Kalau dikali, faktornya digabung. Kalau dibagi, faktor yang sama saling mencoret. Kalau dipangkatkan, barisnya diulang.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Lima sifat pangkat"
         },
         {
           "type": "callout",
           "variant": "rumus",
-          "title": "Formula Eksponen & Notasi Ilmiah",
-          "html": "<div class=\"fc-display\">\n\\[ a^n = \\underbrace{a \\times a \\times \\dots \\times a}_{n \\text{ faktor}}, \\qquad x = a \\times 10^n \\quad (1 \\le a < 10, \\; n \\in \\mathbb{Z}) \\]\n</div>\n<table class=\"var-table\">\n  <thead><tr><th>Simbol</th><th>Arti / Keterangan Unsur</th><th>Himpunan Bilangan</th></tr></thead>\n  <tbody>\n    <tr><td class=\"sym\">\\(a\\)</td><td>Basis (Bilangan Pokok)</td><td class=\"unit\">\\(a \\in \\mathbb{R}\\) (Bilangan Real)</td></tr>\n    <tr><td class=\"sym\">\\(n\\)</td><td>Eksponen (Pangkat)</td><td class=\"unit\">\\(n \\in \\mathbb{Z}^+\\) (Bulat Positif)</td></tr>\n    <tr><td class=\"sym\">\\(a^n\\)</td><td>Nilai Hasil Perpangkatan</td><td class=\"unit\">Bilangan Real</td></tr>\n    <tr><td class=\"sym\">\\(x\\)</td><td>Notasi Ilmiah Standar</td><td class=\"unit\">\\(1 \\le a < 10\\)</td></tr>\n  </tbody>\n</table>"
+          "title": "Sifat pangkat",
+          "html": "\\[a^m \\times a^n = a^{m+n}\\]\n\\[\\frac{a^m}{a^n} = a^{m-n}, \\quad a \\neq 0\\]\n\\[(a^m)^n = a^{m \\times n}\\]\n\\[(ab)^n = a^n b^n\\]\n\\[\\left(\\frac{a}{b}\\right)^n = \\frac{a^n}{b^n}, \\quad b \\neq 0\\]"
         },
         {
-          "type": "example",
-          "title": "Contoh Soal: Membedakan Tanda Negatif dan Notasi Ilmiah",
-          "question": "<p>1. Tentukan hasil dari \\((-2)^4\\) dan perbedaannya dengan \\(-2^4\\)!<br>\n2. Nyatakan jarak rata-rata bumi ke matahari sebesar \\(149.600.000\\text{ km}\\) dan diameter sel bakteri sebesar \\(0{,}0000025\\text{ meter}\\) dalam notasi ilmiah baku!</p>",
-          "steps": [
-            "Bagian 1: Karena tanda kurung memuat minus, maka \\((-2)^4 = (-2) \\times (-2) \\times (-2) \\times (-2) = +16\\).",
-            "Sedangkan \\(-2^4 = -(2 \\times 2 \\times 2 \\times 2) = -16\\).",
-            "Bagian 2: Jarak bumi ke matahari = \\(1{,}496 \\times 10^8\\text{ km}\\).",
-            "Diameter sel bakteri = geser koma 6 digit ke kanan = \\(2{,}5 \\times 10^{-6}\\text{ meter}\\)."
-          ],
-          "answer": "\\((-2)^4 = 16\\), \\(-2^4 = -16\\); Notasi ilmiah: \\(1{,}496 \\times 10^8\\text{ km}\\) dan \\(2{,}5 \\times 10^{-6}\\text{ m}\\)."
+          "type": "text",
+          "html": "<p>Dua sifat pertama hanya berlaku kalau <b>basisnya sama</b>.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Kerjakan per huruf",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Kurung dulu",
+              "question": "<p>Sederhanakan \\(\\dfrac{(3x^2y)^2}{x^3y}\\).</p>",
+              "steps": [
+                "<p>Kuadratkan setiap faktor di dalam kurung: \\(3^2 \\times x^4 \\times y^2 = 9x^4y^2\\).</p>",
+                "<p>Untuk \\(x\\), pangkatnya \\(4 - 3 = 1\\).</p>",
+                "<p>Untuk \\(y\\), pangkatnya \\(2 - 1 = 1\\).</p>",
+                "<p>Hasilnya \\(9xy\\).</p>"
+              ]
+            },
+            {
+              "judul": "Lengkapi pangkatnya",
+              "question": "<p>Sederhanakan \\((5p^3q^2)^2 \\times pq\\).</p>",
+              "steps": [
+                "<p>Bilangannya \\(5^2 =\\) [[25]].</p>",
+                "<p>Pangkat \\(p\\) menjadi \\(3 \\times 2 + 1 =\\) [[7]].</p>",
+                "<p>Pangkat \\(q\\) menjadi \\(2 \\times 2 + 1 =\\) [[5]].</p>"
+              ]
+            },
+            {
+              "judul": "Coba sendiri",
+              "question": "<p>Bentuk \\(\\dfrac{(2m^4)^3}{8m^5}\\) sama dengan \\(m^k\\). Berapa nilai \\(k\\)?</p>",
+              "jawab": "7",
+              "keliru": [
+                {
+                  "jawab": "2",
+                  "html": "\\((m^4)^3\\) berarti pangkatnya dikali, bukan ditambah."
+                },
+                {
+                  "jawab": "17",
+                  "html": "Pembagian mengurangkan pangkat."
+                }
+              ],
+              "bahas": "\\((2m^4)^3 = 8m^{12}\\), lalu \\(\\frac{8m^{12}}{8m^5} = m^7\\)."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Pangkat yang salah tempat"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Basisnya ikut dikali",
+              "salah": "\\(2^3 \\times 2^4 = 4^7\\)",
+              "benar": "\\(2^3 \\times 2^4 = 2^7\\)",
+              "html": "<p>Yang bertambah hanya banyak faktornya. Faktornya tetap 2.</p>"
+            },
+            {
+              "judul": "Bilangan di depan terlupa",
+              "salah": "\\((3x^2)^3 = 3x^6\\)",
+              "benar": "\\((3x^2)^3 = 27x^6\\)",
+              "html": "<p>Angka 3 juga ada di dalam kurung, jadi ikut dipangkatkan.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "title": "Cek Pemahaman",
-          "question": "Bentuk sederhana dan nilai dari \\((-5)^2 - 5^2 + (-2)^3\\) adalah ....",
+          "question": "<p>Bentuk sederhana \\(\\dfrac{b^3 \\times b^6}{b^4}\\) adalah&nbsp;…</p>",
           "options": {
-            "A": "8",
-            "B": "-8",
-            "C": "42",
-            "D": "-58"
+            "A": "\\(b^2\\)",
+            "B": "\\(b^5\\)",
+            "C": "\\(b^{13}\\)",
+            "D": "\\(b^{14}\\)"
           },
           "answer": "B",
-          "hint": "Hitung satu per satu: (-5)² = +25, 5² = 25, (-2)³ = -8.",
-          "explanation": "\\((-5)^2 - 5^2 + (-2)^3 = 25 - 25 + (-8) = -8\\)."
-        }
-      ]
-    },
-    {
-      "id": "sifat-dasar-eksponen",
-      "title": "Sifat-Sifat Pangkat Bulat: Perkalian, Pembagian, dan Pemangkatan",
-      "kind": "artikel",
-      "duration": "6 menit",
-      "blocks": [
-        {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Melipat Kertas 42 Kali Menembus Bulan",
-          "html": "<p>Ambillah selembar kertas HVS biasa setebal 0,1 milimeter. Jika kamu melipatnya sekali, tebalnya menjadi 0,2 mm. Lipat kedua kalinya menjadi 0,4 mm. Jika dilipat terus menerus, berapa kali lipatan yang kamu butuhkan agar tumpukan kertas tersebut setinggi jarak dari Bumi ke Bulan (384.400 km)?</p>\n<p>Sebagian besar orang menebak jutaan kali lipatan. Jawaban matematisnya mencengangkan: <b>hanya butuh 42 kali lipatan</b>! Mengapa pelipatgandaan eksponensial mampu menciptakan ledakan angka yang begitu dahsyat dalam waktu yang sangat singkat?</p>"
-        },
-        {
-          "type": "callout",
-          "variant": "sejarah",
-          "title": "Kilas Balik Sejarah: Legenda Papan Catur dan Butir Gandum yang Membangkrutkan Raja",
-          "html": "<div class=\"history-meta\">\n  <span class=\"h-tag\">Tokoh: Sessa bin Dahir & Raja Shirham</span>\n  <span class=\"h-tag\">Asal: India Kuno (Abad ke-6 M)</span>\n  <span class=\"h-tag\">Konsep: Ledakan Geometrik Eksponen</span>\n</div>\n<p>Menurut legenda Persia dan India kuno, seorang bijak bernama Sessa menciptakan permainan catur 64 petak untuk menghibur rajanya, Shirham. Sang raja sangat kagum dan berjanji akan memenuhi hadiah apa pun yang diminta Sessa.</p>\n<p>Sessa hanya mengajukan permintaan yang tampak sangat sederhana: <i>\"Tuanku, berikan hamba 1 butir gandum pada petak catur pertama, 2 butir pada petak kedua, 4 butir pada petak ketiga, 8 butir pada petak keempat, dan seterusnya berlipat ganda hingga petak ke-64.\"</i></p>\n<p>Raja tertawa mengira Sessa bodoh karena meminta hadiah yang remeh. Namun saat bendahara kerajaan mulai menghitung, mereka terperangah: jumlah gandum pada petak terakhir adalah \\(2^{63}\\), dan total seluruh papan adalah:</p>\n\\[ 2^{64} - 1 = 18.446.744.073.709.551.615 \\text{ butir gandum} \\]\n<p>Jumlah ini setara dengan timbunan gandum setinggi gunung yang melampaui hasil panen seluruh bumi selama 2.000 tahun! Dari fenomena inilah matematikawan memformulasikan kaidah perkalian eksponen: \\(a^m \\cdot a^n = a^{m+n}\\).</p>"
-        },
-        {
-          "type": "callout",
-          "variant": "definisi",
-          "title": "Definisi Konseptual: Lima Hukum Fundamental Pangkat Bulat",
-          "html": "<p>Untuk bilangan pokok real \\(a, b \\ne 0\\) dan eksponen bulat \\(m, n \\in \\mathbb{Z}\\), berlaku sifat-sifat dasar aljabar:</p>\n<ol>\n  <li><b>Perkalian Basis Sama:</b> Pangkat dijumlahkan: \\(a^m \\cdot a^n = a^{m+n}\\).</li>\n  <li><b>Pembagian Basis Sama:</b> Pangkat dikurangkan: \\(\\frac{a^m}{a^n} = a^{m-n}\\).</li>\n  <li><b>Pemangkatan Pangkat:</b> Pangkat dikalikan: \\((a^m)^n = a^{m \\cdot n}\\).</li>\n  <li><b>Pangkat dari Perkalian:</b> Didistribusikan ke setiap faktor: \\((a \\cdot b)^n = a^n \\cdot b^n\\).</li>\n  <li><b>Pangkat dari Pembagian:</b> Didistribusikan ke pembilang dan penyebut: \\(\\left(\\frac{a}{b}\\right)^n = \\frac{a^n}{b^n}\\).</li>\n</ol>"
-        },
-        {
-          "type": "callout",
-          "variant": "rumus",
-          "title": "Sifat-Sifat Operasi Pangkat Bulat",
-          "html": "<div class=\"fc-display\">\n\\[ a^m \\cdot a^n = a^{m+n}, \\quad \\frac{a^m}{a^n} = a^{m-n}, \\quad (a^m)^n = a^{mn}, \\quad (ab)^n = a^n b^n, \\quad \\left(\\frac{a}{b}\\right)^n = \\frac{a^n}{b^n} \\]\n</div>\n<table class=\"var-table\">\n  <thead><tr><th>Simbol</th><th>Arti / Keterangan Unsur</th><th>Kategori Nilai</th></tr></thead>\n  <tbody>\n    <tr><td class=\"sym\">\\(a, b\\)</td><td>Basis (Bilangan Pokok)</td><td class=\"unit\">\\(a, b \\in \\mathbb{R}, \\; a, b \\ne 0\\)</td></tr>\n    <tr><td class=\"sym\">\\(m, n\\)</td><td>Pangkat (Eksponen Bulat)</td><td class=\"unit\">\\(m, n \\in \\mathbb{Z}\\)</td></tr>\n    <tr><td class=\"sym\">\\(a^{m+n}\\)</td><td>Hasil Akumulasi Pangkat</td><td class=\"unit\">Bilangan Real</td></tr>\n  </tbody>\n</table>"
-        },
-        {
-          "type": "example",
-          "title": "Contoh Soal: Menyederhanakan Ekspresi Aljabar Eksponensial",
-          "question": "<p>Sederhanakan bentuk aljabar berikut ke dalam bentuk pangkat bulat positif:</p>\n\\[ \\frac{\\left(2 x^3 y^{-2}\\right)^3 \\cdot \\left(x^{-2} y^4\\right)}{4 x^5 y^{-3}} \\]",
-          "steps": [
-            "Distribusikan pangkat 3 pada suku pertama: \\((2 x^3 y^{-2})^3 = 2^3 \\cdot x^{3 \\times 3} \\cdot y^{-2 \\times 3} = 8 x^9 y^{-6}\\).",
-            "Kalikan pembilang: \\(8 x^9 y^{-6} \\cdot x^{-2} y^4 = 8 x^{9 + (-2)} y^{-6 + 4} = 8 x^7 y^{-2}\\).",
-            "Bagi dengan penyebut: \\(\\frac{8 x^7 y^{-2}}{4 x^5 y^{-3}} = \\left(\\frac{8}{4}\\right) \\cdot x^{7 - 5} \\cdot y^{-2 - (-3)} = 2 x^2 y^1\\).",
-            "Hasil akhir dalam bentuk pangkat positif adalah \\(2 x^2 y\\)."
-          ],
-          "answer": "\\(2 x^2 y\\)"
+          "hint": "Jumlahkan pangkat di atas, lalu kurangi dengan pangkat di bawah.",
+          "explanation": "\\(3 + 6 - 4 = 5\\), jadi hasilnya \\(b^5\\)."
         },
         {
           "type": "check",
-          "title": "Cek Pemahaman",
-          "question": "Bentuk sederhana dari \\(\\dfrac{\\left(a^2 b^{-3}\\right)^2}{a^{-1} b^2}\\) adalah ....",
+          "question": "<p>Bentuk sederhana \\((2a^2b)^4\\) adalah&nbsp;…</p>",
           "options": {
-            "A": "\\(\\dfrac{a^5}{b^8}\\)",
-            "B": "\\(\\dfrac{a^3}{b^4}\\)",
-            "C": "\\(a^5 b^4\\)",
-            "D": "\\(\\dfrac{a^4}{b^6}\\)"
+            "A": "\\(2a^8b^4\\)",
+            "B": "\\(8a^8b^4\\)",
+            "C": "\\(16a^6b^5\\)",
+            "D": "\\(16a^8b^4\\)"
           },
-          "answer": "A",
-          "hint": "Pembilang = a^4 b^(-6). Kurangkan pangkat: 4 - (-1) = 5, dan -6 - 2 = -8.",
-          "explanation": "\\(\\dfrac{a^4 b^{-6}}{a^{-1} b^2} = a^{4 - (-1)} b^{-6 - 2} = a^5 b^{-8} = \\dfrac{a^5}{b^8}\\)."
+          "answer": "D",
+          "hint": "Ketiga faktor di dalam kurung masing-masing dipangkatkan 4.",
+          "explanation": "\\(2^4 = 16\\), \\((a^2)^4 = a^8\\), dan \\(b^4\\) tetap."
+        },
+        {
+          "type": "check",
+          "question": "<p>Yang <b>tidak</b> bisa digabung menjadi satu pangkat dengan basis 5 adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(5^2 \\times 5^3\\)",
+            "B": "\\((5^2)^3\\)",
+            "C": "\\(5^2 + 5^3\\)",
+            "D": "\\(5^3 : 5^2\\)"
+          },
+          "answer": "C",
+          "hint": "Sifat pangkat berlaku untuk kali, bagi, dan pangkat.",
+          "explanation": "\\(5^2 + 5^3 = 25 + 125 = 150\\), dan 150 bukan pangkat bulat dari 5."
         }
       ]
     },
     {
       "id": "pangkat-nol-negatif-pembuktian",
-      "title": "Pangkat Nol (a^0 = 1) dan Pangkat Bulat Negatif (a^(-n) = 1/a^n)",
-      "kind": "artikel",
-      "duration": "5 menit",
+      "title": "Pangkat Nol dan Negatif",
+      "kind": "simulasi",
+      "duration": "10 menit",
+      "ringkas": "Dua dikalikan sebanyak nol kali itu berapa? Turuni tangganya satu per satu, dan jawabannya muncul sendiri.",
+      "pola": "matematika",
+      "sampul": "gambar/tangga-pangkat.webp",
+      "skrip": "pangkat",
+      "soal": [
+        [
+          1
+        ]
+      ],
       "blocks": [
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Mengapa Sesuatu Dipangkatkan Nol Bernilai Satu, Bukan Nol?",
-          "html": "<p>Banyak siswa bertanya dengan bingung: \"Jika \\(2^3 = 2 \\times 2 \\times 2 = 8\\) dan \\(2^1 = 2\\), mengapa saat angka 2 tidak dikalikan sama sekali (\\(2^0\\)), hasilnya justru 1 dan bukan 0?\"</p>\n<p>Dan apa makna fisis dari pangkat negatif, seperti \\(10^{-6}\\) meter pada ukuran bakteri atau \\(2^{-3}\\)? Bagaimana pangkat negatif bisa mengubah bilangan bulat menjadi pecahan?</p>"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Tangga yang belum selesai"
         },
         {
-          "type": "callout",
-          "variant": "sejarah",
-          "title": "Kilas Balik Sejarah: Pencarian Konsistensi Aljabar oleh John Wallis dan Nicole Oresme",
-          "html": "<div class=\"history-meta\">\n  <span class=\"h-tag\">Tokoh: Nicole Oresme & John Wallis</span>\n  <span class=\"h-tag\">Tahun: 1360 & 1655 M</span>\n  <span class=\"h-tag\">Karya: Arithmetica Infinitorum (1655)</span>\n</div>\n<p>Pada abad ke-14, cendekiawan Prancis Nicole Oresme dan matematikawan Oxford John Wallis (1655) berusaha mencari hukum yang mampu menjaga kontinuitas aljabar tanpa menimbulkan kontradiksi. Perhatikan pola pembagian ke bawah berikut:</p>\n\\[ 2^3 = 8 \\xrightarrow{\\div 2} 2^2 = 4 \\xrightarrow{\\div 2} 2^1 = 2 \\xrightarrow{\\div 2} 2^0 = ? \\xrightarrow{\\div 2} 2^{-1} = ? \\]\n<p>Jika pola pembagian dengan angka 2 ini dilanjutkan secara jujur dan konsisten:</p>\n\\[ 2 \\div 2 = 1 \\implies 2^0 = 1 \\]\n\\[ 1 \\div 2 = \\frac{1}{2} = \\frac{1}{2^1} \\implies 2^{-1} = \\frac{1}{2^1} \\]\n<p>Wallis membuktikan bahwa menetapkan \\(a^0 = 1\\) dan \\(a^{-n} = \\frac{1}{a^n}\\) adalah <b>satu-satunya cara logis</b> agar hukum pengurangan pangkat \\(\\frac{a^m}{a^n} = a^{m-n}\\) tetap berlaku universal saat \\(m = n\\) (\\(\\frac{a^n}{a^n} = a^{n-n} = a^0 = 1\\)).</p>"
+          "type": "image",
+          "src": "gambar/tangga-pangkat.webp",
+          "alt": "Enam tiang yang tingginya selalu setengah dari sebelumnya; tiga pertama berlabel 2 pangkat 3, 2 pangkat 2, dan 2 pangkat 1, sisanya tanda tanya",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
         },
         {
-          "type": "callout",
-          "variant": "definisi",
-          "title": "Definisi Konseptual: Pembuktian Aljabar Pangkat Nol dan Negatif",
-          "html": "<p><b>Identitas Pangkat Nol:</b> Untuk setiap bilangan real \\(a \\ne 0\\), nilai \\(a^0 = 1\\). Bentuk \\(0^0\\) tidak terdefinisi dalam aritmetika dasar.</p>\n<p><b>Invers Multiplikatif Pangkat Negatif:</b> Pangkat negatif bukanlah bilangan bernilai minus, melainkan operasi kebalikan (resiprokal/fraksi):</p>\n\\[ a^{-n} = \\frac{1}{a^n} \\qquad \\left(\\frac{a}{b}\\right)^{-n} = \\left(\\frac{b}{a}\\right)^n \\quad (a, b \\ne 0, \\; n \\in \\mathbb{Z}^+) \\]"
+          "type": "text",
+          "html": "<p>Tiang pertama tingginya \\(2^3 = 8\\), lalu \\(2^2 = 4\\), lalu \\(2^1 = 2\\). Setiap tiang setengah dari tiang di kirinya.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Label apa yang cocok untuk tiga tiang jingga?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Turun satu per satu"
+        },
+        {
+          "type": "alat",
+          "nama": "tangga",
+          "title": "Turuni tangganya",
+          "caption": "<p>Setiap turun satu anak tangga, bilangannya dibagi basisnya.</p>",
+          "misi": [
+            {
+              "k": "nol",
+              "t": "Cari nilai pangkat nol untuk basis 2, 3, dan 10"
+            },
+            {
+              "k": "sembilan",
+              "t": "Temukan anak tangga yang nilainya \\(\\frac19\\)"
+            },
+            {
+              "k": "seribu",
+              "t": "Temukan anak tangga yang nilainya seperseribu"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Sifat pembagian tetap berlaku"
+        },
+        {
+          "type": "text",
+          "html": "<p>Sifat \\(\\frac{a^m}{a^n} = a^{m-n}\\) harus tetap benar, apa pun selisihnya.</p>"
+        },
+        {
+          "type": "sisi",
+          "items": [
+            {
+              "judul": "Selisihnya nol",
+              "html": "\\[\\frac{2^3}{2^3} = 2^{3-3} = 2^0\\]\n<p>Bilangan dibagi dirinya sendiri hasilnya 1. Jadi \\(2^0 = 1\\).</p>"
+            },
+            {
+              "judul": "Selisihnya negatif",
+              "html": "\\[\\frac{2^2}{2^5} = 2^{2-5} = 2^{-3}\\]\n<p>Kalau faktornya dicoret, sisanya \\(\\frac{1}{2 \\times 2 \\times 2}\\). Jadi \\(2^{-3} = \\frac{1}{2^3}\\).</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Dua aturan baru"
         },
         {
           "type": "callout",
           "variant": "rumus",
-          "title": "Identitas Pangkat Nol dan Negatif",
-          "html": "<div class=\"fc-display\">\n\\[ a^0 = 1 \\quad (a \\ne 0), \\qquad a^{-n} = \\frac{1}{a^n}, \\qquad \\left(\\frac{a}{b}\\right)^{-n} = \\left(\\frac{b}{a}\\right)^n \\]\n</div>\n<table class=\"var-table\">\n  <thead><tr><th>Simbol</th><th>Arti / Keterangan Unsur</th><th>Keterangan Khusus</th></tr></thead>\n  <tbody>\n    <tr><td class=\"sym\">\\(a\\)</td><td>Basis (Bilangan Pokok)</td><td class=\"unit\">\\(a \\ne 0\\) (Wajib Bukan Nol)</td></tr>\n    <tr><td class=\"sym\">\\(a^0\\)</td><td>Pangkat Nol Identitas</td><td class=\"unit\">Selalu Tepat Bernilai 1</td></tr>\n    <tr><td class=\"sym\">\\(a^{-n}\\)</td><td>Invers Pecahan</td><td class=\"unit\">Kebalikan (\\(\\frac{1}{a^n}\\))</td></tr>\n  </tbody>\n</table>"
+          "title": "Pangkat nol dan negatif",
+          "html": "\\[a^0 = 1 \\qquad a^{-n} = \\frac{1}{a^n}\\]\n<p>Keduanya berlaku untuk \\(a \\neq 0\\), karena tidak ada pembagian dengan nol.</p>"
         },
         {
-          "type": "example",
-          "title": "Contoh Soal: Evaluasi Nilai Pangkat Nol dan Negatif",
-          "question": "<p>Tentukan nilai eksak dari operasi hitung aljabar berikut:</p>\n\\[ \\left(\\frac{2}{3}\\right)^{-3} + 2026^0 - \\left(\\frac{1}{4}\\right)^{-2} \\]",
-          "steps": [
-            "Hitung suku pertama dengan membalik pecahan: \\(\\left(\\frac{2}{3}\\right)^{-3} = \\left(\\frac{3}{2}\\right)^3 = \\frac{27}{8}\\).",
-            "Hitung suku kedua dengan sifat pangkat nol: \\(2026^0 = 1 = \\frac{8}{8}\\).",
-            "Hitung suku ketiga: \\(\\left(\\frac{1}{4}\\right)^{-2} = \\left(\\frac{4}{1}\\right)^2 = 16 = \\frac{128}{8}\\).",
-            "Jumlahkan seluruh suku: \\(\\frac{27}{8} + \\frac{8}{8} - \\frac{128}{8} = \\frac{35 - 128}{8} = -\\frac{93}{8} = -11{,}625\\)."
-          ],
-          "answer": "\\(-\\frac{93}{8} = -11{,}625\\)"
+          "type": "text",
+          "html": "<p>Pecahan yang dipangkatkan negatif cukup <b>dibalik</b>: \\(\\left(\\frac23\\right)^{-2} = \\left(\\frac32\\right)^2 = \\frac94\\).</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Ubah menjadi pecahan dulu",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Satu per satu",
+              "question": "<p>Hitung \\(3^{-2} + 7^0\\).</p>",
+              "steps": [
+                "<p>\\(3^{-2} = \\frac{1}{3^2} = \\frac19\\).</p>",
+                "<p>\\(7^0 = 1\\).</p>",
+                "<p>Jumlahnya \\(\\frac19 + 1 = \\frac{10}{9}\\).</p>"
+              ]
+            },
+            {
+              "judul": "Pecahan yang dibalik",
+              "question": "<p>Hitung \\(\\left(\\frac12\\right)^{-3} - 5^0\\).</p>",
+              "steps": [
+                "<p>Balik pecahannya: \\(\\left(\\frac12\\right)^{-3} = 2^3 =\\) [[8]].</p>",
+                "<p>Nilai \\(5^0 =\\) [[1]].</p>",
+                "<p>Selisihnya [[7]].</p>"
+              ]
+            },
+            {
+              "judul": "Coba sendiri",
+              "question": "<p>Hitung \\(10^{-1} + 5^{-1}\\). Tulis dalam bentuk desimal.</p>",
+              "jawab": "0,3",
+              "keliru": [
+                {
+                  "jawab": "-15",
+                  "html": "Pangkat negatif tidak membuat bilangannya negatif."
+                },
+                {
+                  "jawab": "0,02",
+                  "html": "Itu hasil kalinya. Soalnya penjumlahan."
+                }
+              ],
+              "bahas": "\\(\\frac{1}{10} + \\frac15 = 0{,}1 + 0{,}2 = 0{,}3\\)."
+            }
+          ]
+        },
+        {
+          "type": "nyata",
+          "items": [
+            {
+              "judul": "Tulisan untuk yang sangat kecil",
+              "ikon": "penggaris",
+              "html": "<p>Satu mikrometer adalah \\(10^{-6}\\) meter, dan satu nanometer \\(10^{-9}\\) meter. Tanpa pangkat negatif, nol di depannya harus dihitung satu per satu.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Tanda minus di pangkat"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Hasilnya dikira negatif",
+              "salah": "\\(2^{-3} = -8\\)",
+              "benar": "\\(2^{-3} = \\frac18\\)",
+              "html": "<p>Minus di pangkat berarti dibagi, bukan lawan bilangannya.</p>"
+            },
+            {
+              "judul": "Pangkat nol dikira nol",
+              "salah": "\\(6^0 = 0\\)",
+              "benar": "\\(6^0 = 1\\)"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "title": "Cek Pemahaman",
-          "question": "Nilai dari \\(\\dfrac{2^{-1} + 3^{-1}}{2^{-2}}\\) adalah ....",
+          "question": "<p>Nilai \\(5^{-2} \\times 5^3\\) adalah&nbsp;…</p>",
           "options": {
-            "A": "\\(\\dfrac{10}{3}\\)",
-            "B": "\\(\\dfrac{5}{6}\\)",
-            "C": "\\(\\dfrac{5}{12}\\)",
-            "D": "\\(\\dfrac{3}{10}\\)"
+            "A": "5",
+            "B": "\\(\\frac15\\)",
+            "C": "\\(-5\\)",
+            "D": "\\(5^{-6}\\)"
           },
           "answer": "A",
-          "hint": "Pembilang = 1/2 + 1/3 = 5/6. Penyebut = 1/4. Bagi (5/6) : (1/4) = 5/6 × 4 = 20/6 = 10/3.",
-          "explanation": "\\(\\dfrac{\\frac{1}{2} + \\frac{1}{3}}{\\frac{1}{4}} = \\dfrac{\\frac{5}{6}}{\\frac{1}{4}} = \\frac{5}{6} \\times 4 = \\frac{20}{6} = \\frac{10}{3}\\)."
+          "hint": "Basisnya sama, jadi pangkatnya dijumlahkan.",
+          "explanation": "\\(-2 + 3 = 1\\), jadi hasilnya \\(5^1 = 5\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Bentuk \\(\\dfrac{x^{-3}}{y^{-2}}\\) dengan pangkat positif adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(\\dfrac{x^3}{y^2}\\)",
+            "B": "\\(-\\dfrac{x^3}{y^2}\\)",
+            "C": "\\(\\dfrac{y^2}{x^3}\\)",
+            "D": "\\(x^3y^2\\)"
+          },
+          "answer": "C",
+          "hint": "Yang berpangkat negatif berpindah tempat, dari atas ke bawah atau sebaliknya.",
+          "explanation": "\\(x^{-3}\\) turun menjadi \\(x^3\\), dan \\(y^{-2}\\) naik menjadi \\(y^2\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Urutan dari yang terkecil adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(4^0, 4^{-1}, 4^1\\)",
+            "B": "\\(4^{-1}, 4^0, 4^1\\)",
+            "C": "\\(4^{-1}, 4^1, 4^0\\)",
+            "D": "\\(4^1, 4^0, 4^{-1}\\)"
+          },
+          "answer": "B",
+          "hint": "Tulis nilainya satu per satu.",
+          "explanation": "Nilainya \\(\\frac14\\), 1, dan 4. Makin kecil pangkatnya, makin kecil nilainya."
         }
       ]
     },
     {
       "id": "pangkat-pecahan-dan-definisi-akar",
-      "title": "Pangkat Pecahan dan Hubungannya dengan Bentuk Akar (a^(m/n) = ^n√a^m)",
-      "kind": "artikel",
-      "duration": "4 menit",
+      "title": "Pangkat Pecahan",
+      "kind": "simulasi",
+      "duration": "10 menit",
+      "ringkas": "Dari 1 ke 4 dalam dua lompatan yang sama. Batu di tengahnya memberi arti pada pangkat setengah.",
+      "pola": "matematika",
+      "sampul": "gambar/batu-pijakan.webp",
+      "skrip": "pangkat",
+      "soal": [
+        [
+          3
+        ]
+      ],
       "blocks": [
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Pertumbuhan Sel dalam Setengah Periode Waktu",
-          "html": "<p>Jika suatu koloni bakteri berlipat ganda setiap 1 jam (\\(N(t) = N_0 \\cdot 2^t\\)), berapa faktor perbanyakannya setelah setengah jam (\\(t = 0{,}5 = \\frac{1}{2}\\) jam)? Kita memerlukan nilai dari \\(2^{\\frac{1}{2}}\\).</p>\n<p>Karena dua kali setengah jam sama dengan satu jam utuh (\\(2^{\\frac{1}{2}} \\times 2^{\\frac{1}{2}} = 2^1 = 2\\)), maka bilangan yang jika dikalikan dengan dirinya sendiri menghasilkan 2 adalah \\(\\sqrt{2}\\)! Di sinilah pangkat pecahan dan bentuk akar bersatu.</p>"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Batu di tengah"
         },
         {
-          "type": "callout",
-          "variant": "sejarah",
-          "title": "Kilas Balik Sejarah: Nicole Oresme dan Kelahiran Pangkat Rasional",
-          "html": "<div class=\"history-meta\">\n  <span class=\"h-tag\">Tokoh: Nicole Oresme</span>\n  <span class=\"h-tag\">Tahun: 1360 M</span>\n  <span class=\"h-tag\">Karya: De Proportionibus Proportionum</span>\n</div>\n<p>Pada abad ke-14 di Universitas Paris, filsuf dan matematikawan <b>Nicole Oresme</b> mengusulkan ide yang melampaui zamannya: bagaimana jika eksponen bukan bilangan bulat, melainkan pecahan seperti \\(\\frac{1}{2}\\) atau \\(\\frac{2}{3}\\)?</p>\n<p>Oresme membuktikan bahwa aturan perkalian pangkat \\(a^m \\cdot a^n = a^{m+n}\\) tetap berlaku mutlak pada pangkat pecahan. Gagasan brilian ini menghubungkan ilmu aljabar murni dengan geometri bentuk akar radikal.</p>"
+          "type": "image",
+          "src": "gambar/batu-pijakan.webp",
+          "alt": "Tiga batu pijakan di kolam: batu bertuliskan 1, tanda tanya, dan 4",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
         },
         {
-          "type": "callout",
-          "variant": "definisi",
-          "title": "Definisi Konseptual: Ekuivalensi Pangkat Rasional dan Bentuk Akar",
-          "html": "<p>Untuk bilangan real \\(a > 0\\), bilangan bulat \\(m\\), dan bilangan asli \\(n \\ge 2\\), bentuk pangkat pecahan didefinisikan sebagai akar pangkat \\(n\\) dari \\(a^m\\):</p>\n\\[ a^{\\frac{m}{n}} = \\sqrt[n]{a^m} = \\left(\\sqrt[n]{a}\\right)^m \\]\n<p><b>Tips Menghitung Cepat:</b> Hitung akarnya terlebih dahulu baru kemudian dipangkatkan, agar angka tidak membesar: \\((\\sqrt[n]{a})^m\\).</p>"
+          "type": "text",
+          "html": "<p>Batu pertama bernilai \\(4^0 = 1\\), dan batu ketiga \\(4^1 = 4\\). Dari batu ke batu, nilainya selalu dikali bilangan yang sama.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Berapa nilai batu tengah, dan pangkat berapa yang cocok untuknya?</p>"
+        },
+        {
+          "type": "tebak",
+          "id": "batu",
+          "question": "<p>Nilai batu tengah adalah&nbsp;…</p>",
+          "options": [
+            "2,5, karena tepat di tengah 1 dan 4",
+            "2, karena dikali dua, lalu dikali dua lagi",
+            "3, karena ditambah satu dari 2"
+          ],
+          "benar": 1,
+          "terbukti": "Benar. \\(1 \\times 2 = 2\\), lalu \\(2 \\times 2 = 4\\).",
+          "meleset": "Lompatannya mengalikan, bukan menambah. Yang cocok 2, karena \\(2 \\times 2 = 4\\)."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Lompatan yang sama besar"
+        },
+        {
+          "type": "alat",
+          "nama": "setengah",
+          "title": "Cari pengalinya",
+          "caption": "<p>Mulai dari 1. Atur pengalinya sampai lompatan terakhir mendarat di bendera.</p>",
+          "misi": [
+            {
+              "k": "satu",
+              "t": "Sampai di 9 dengan dua lompatan"
+            },
+            {
+              "k": "dua",
+              "t": "Sampai di 8 dengan tiga lompatan"
+            },
+            {
+              "k": "tiga",
+              "t": "Sampai di 2 dengan dua lompatan"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Setengah tambah setengah"
+        },
+        {
+          "type": "text",
+          "html": "<p>Kalau batu tengah ditulis \\(4^{\\frac12}\\), sifat perkalian tetap berlaku:</p>\n\\[4^{\\frac12} \\times 4^{\\frac12} = 4^{\\frac12 + \\frac12} = 4^1\\]\n<p>Bilangan yang dikalikan dirinya sendiri menjadi 4 adalah \\(\\sqrt4 = 2\\). Jadi <b>pangkat setengah adalah akar kuadrat</b>, dan pangkat sepertiga adalah akar pangkat tiga.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Penyebut menjadi akar"
         },
         {
           "type": "callout",
           "variant": "rumus",
-          "title": "Konversi Pangkat Pecahan dan Bentuk Akar",
-          "html": "<div class=\"fc-display\">\n\\[ a^{\\frac{m}{n}} = \\sqrt[n]{a^m} = \\left(\\sqrt[n]{a}\\right)^m \\qquad (a > 0, \\; n \\ge 2) \\]\n</div>\n<table class=\"var-table\">\n  <thead><tr><th>Simbol</th><th>Arti / Keterangan Unsur</th><th>Syarat Validitas</th></tr></thead>\n  <tbody>\n    <tr><td class=\"sym\">\\(a\\)</td><td>Radikan (Bilangan Pokok)</td><td class=\"unit\">\\(a > 0\\) (Bilangan Real Positif)</td></tr>\n    <tr><td class=\"sym\">\\(n\\)</td><td>Indeks Akar (Penyebut Pangkat)</td><td class=\"unit\">\\(n \\in \\mathbb{N}, \\; n \\ge 2\\)</td></tr>\n    <tr><td class=\"sym\">\\(m\\)</td><td>Pangkat Pembilang</td><td class=\"unit\">\\(m \\in \\mathbb{Z}\\)</td></tr>\n  </tbody>\n</table>"
+          "title": "Pangkat pecahan",
+          "html": "\\[a^{\\frac1n} = \\sqrt[n]{a} \\qquad a^{\\frac{m}{n}} = \\left(\\sqrt[n]{a}\\right)^m\\]\n<p>Berlaku untuk \\(a &gt; 0\\). Penyebutnya menjadi akar, pembilangnya tetap pangkat.</p>"
         },
         {
-          "type": "example",
-          "title": "Contoh Soal: Menghitung Nilai Pangkat Rasional",
-          "question": "<p>Hitunglah nilai eksak dari operasi perpangkatan rasional berikut:</p>\n\\[ 27^{\\frac{2}{3}} \\times 16^{-\\frac{3}{4}} \\]",
-          "steps": [
-            "Sederhanakan suku pertama: \\(27^{\\frac{2}{3}} = (\\sqrt[3]{27})^2 = 3^2 = 9\\).",
-            "Sederhanakan suku kedua: \\(16^{-\\frac{3}{4}} = \\frac{1}{16^{\\frac{3}{4}}} = \\frac{1}{(\\sqrt[4]{16})^3} = \\frac{1}{2^3} = \\frac{1}{8}\\).",
-            "Kalikan kedua hasil: \\(9 \\times \\frac{1}{8} = \\frac{9}{8} = 1{,}125\\)."
-          ],
-          "answer": "\\(\\frac{9}{8} = 1{,}125\\)"
+          "type": "text",
+          "html": "<p>Akarkan dulu, baru pangkatkan, supaya bilangannya tetap kecil.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Akar dulu, lalu pangkat",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Penyebut 3",
+              "question": "<p>Hitung \\(8^{\\frac23}\\).</p>",
+              "steps": [
+                "<p>Penyebutnya 3, jadi cari akar pangkat tiganya: \\(\\sqrt[3]{8} = 2\\).</p>",
+                "<p>Pembilangnya 2, jadi kuadratkan: \\(2^2 = 4\\).</p>"
+              ]
+            },
+            {
+              "judul": "Penyebut 2",
+              "question": "<p>Hitung \\(25^{\\frac32}\\).</p>",
+              "steps": [
+                "<p>Akar kuadrat dari 25 adalah [[5]].</p>",
+                "<p>Pangkatkan [[3]], hasilnya [[125]].</p>"
+              ]
+            },
+            {
+              "judul": "Pangkatnya negatif",
+              "question": "<p>Hitung \\(32^{-\\frac25}\\). Tulis dalam bentuk desimal.</p>",
+              "jawab": "0,25",
+              "keliru": [
+                {
+                  "jawab": "4",
+                  "html": "Tanda minusnya belum dipakai. Hasilnya dibalik."
+                },
+                {
+                  "jawab": "-4",
+                  "html": "Minus di pangkat berarti dibalik, bukan menjadi negatif."
+                }
+              ],
+              "bahas": "\\(\\sqrt[5]{32} = 2\\), lalu \\(2^{-2} = \\frac14 = 0{,}25\\)."
+            }
+          ]
+        },
+        {
+          "type": "nyata",
+          "items": [
+            {
+              "judul": "Not di papan tuts",
+              "ikon": "eksponen",
+              "html": "<p>Nada C yang lebih tinggi satu oktaf bergetar dua kali lebih cepat, dan di antaranya ada 12 langkah yang sama. Jadi setiap langkah mengalikan frekuensinya dengan \\(2^{\\frac{1}{12}}\\), kira-kira 1,06.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Pecahan di pangkat"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Dikira perkalian",
+              "salah": "\\(9^{\\frac12} = 4{,}5\\)",
+              "benar": "\\(9^{\\frac12} = 3\\)",
+              "html": "<p>Setengah di pangkat bukan berarti dibagi dua.</p>"
+            },
+            {
+              "judul": "Pembilang dan penyebut tertukar",
+              "salah": "\\(8^{\\frac23} = \\left(\\sqrt8\\right)^3\\)",
+              "benar": "\\(8^{\\frac23} = \\left(\\sqrt[3]{8}\\right)^2\\)"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "title": "Cek Pemahaman",
-          "question": "Bentuk sederhana dari \\(\\sqrt[3]{x^2 \\cdot \\sqrt{x}}\\) adalah ....",
+          "question": "<p>Nilai \\(27^{\\frac23}\\) adalah&nbsp;…</p>",
           "options": {
-            "A": "\\(x^{\\frac{2}{3}}\\)",
-            "B": "\\(x^{\\frac{1}{2}}\\)",
-            "C": "\\(x^{\\frac{5}{6}}\\)",
-            "D": "\\(x^{\\frac{7}{6}}\\)"
+            "A": "6",
+            "B": "18",
+            "C": "81",
+            "D": "9"
+          },
+          "answer": "D",
+          "hint": "Cari akar pangkat tiga dari 27 dulu.",
+          "explanation": "\\(\\sqrt[3]{27} = 3\\), lalu \\(3^2 = 9\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Bentuk \\(\\sqrt[5]{x^2}\\) sama dengan&nbsp;…</p>",
+          "options": {
+            "A": "\\(x^{\\frac25}\\)",
+            "B": "\\(x^{\\frac52}\\)",
+            "C": "\\(x^{10}\\)",
+            "D": "\\(x^{-3}\\)"
+          },
+          "answer": "A",
+          "hint": "Angka di akar menjadi penyebut.",
+          "explanation": "Akarnya pangkat lima, jadi penyebutnya 5. Pangkat di dalamnya 2, jadi pembilangnya 2."
+        },
+        {
+          "type": "check",
+          "question": "<p>Bentuk sederhana \\(x^{\\frac12} \\times x^{\\frac14}\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(x^{\\frac18}\\)",
+            "B": "\\(x^{\\frac26}\\)",
+            "C": "\\(x^{\\frac34}\\)",
+            "D": "\\(x^2\\)"
           },
           "answer": "C",
-          "hint": "Ubah akar dalam: x^2 · x^(1/2) = x^(5/2). Lalu akar pangkat 3: (x^(5/2))^(1/3) = x^(5/6).",
-          "explanation": "\\(\\sqrt[3]{x^2 \\cdot x^{\\frac{1}{2}}} = \\sqrt[3]{x^{\\frac{5}{2}}} = \\left(x^{\\frac{5}{2}}\\right)^{\\frac{1}{3}} = x^{\\frac{5}{6}}\\)."
+          "hint": "Samakan penyebutnya, lalu jumlahkan.",
+          "explanation": "\\(\\frac12 + \\frac14 = \\frac34\\). Sifat pangkat bulat juga berlaku untuk pangkat pecahan."
         }
       ]
     },
     {
       "id": "menyederhanakan-dan-operasi-akar",
-      "title": "Menyederhanakan Bentuk Akar dan Operasi Aljabar (Tambah, Kurang, Kali)",
-      "kind": "artikel",
-      "duration": "6 menit",
+      "title": "Menghitung dengan Akar",
+      "kind": "simulasi",
+      "duration": "10 menit",
+      "ringkas": "Akar 12 dan akar 3 tampak tidak ada hubungannya. Potong persegi yang luasnya 12, dan akar 3 muncul dua kali.",
+      "pola": "matematika",
+      "sampul": "gambar/ubin-akar.webp",
+      "skrip": "pangkat",
+      "soal": [
+        [
+          6
+        ]
+      ],
       "blocks": [
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Diagonal Layar Ponsel & Rasio Irasional Emas",
-          "html": "<p>Ketika kamu membeli ponsel dengan layar berukuran panjang 4 cm dan lebar 2 cm, diagonal layarnya menurut Teorema Pythagoras adalah \\(\\sqrt{4^2 + 2^2} = \\sqrt{20}\\text{ cm}\\). Mengapa para teknisi menuliskan ukuran ini sebagai \\(2\\sqrt{5}\\text{ cm}\\) dan bukan \\(\\sqrt{20}\\)?</p>\n<p>Dalam desain arsitektur dan geometri kartu kredit, rasio emas (\\(\\phi = \\frac{1 + \\sqrt{5}}{2}\\)) selalu memuat bentuk akar irasional. Mengapa bentuk akar harus disederhanakan terlebih dahulu agar dapat dijumlahkan atau dikalikan secara efisien?</p>"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Dua persegi di meja"
         },
         {
-          "type": "callout",
-          "variant": "sejarah",
-          "title": "Kilas Balik Sejarah: Al-Khawarizmi dan Kodifikasi Aljabar Radikal",
-          "html": "<div class=\"history-meta\">\n  <span class=\"h-tag\">Tokoh: Muhammad bin Musa Al-Khawarizmi</span>\n  <span class=\"h-tag\">Tahun: 820 M</span>\n  <span class=\"h-tag\">Karya: Al-Jabr wal-Muqabala di Baghdad</span>\n</div>\n<p>Pada abad ke-9 di Baitul Hikmah (House of Wisdom) Baghdad, matematikawan legendaris <b>Al-Khawarizmi</b> menyusun kaidah sistematis pertama untuk menyederhanakan bentuk akar irasional (disebut <i>jadhr</i>).</p>\n<p>Al-Khawarizmi menemukan bahwa akar irasional dapat dimanipulasi layaknya variabel aljabar, asalkan faktor kuadrat terbesarnya ditarik keluar: \\(\\sqrt{a^2 \\cdot b} = a\\sqrt{b}\\). Penemuan ini memungkinkan para ahli falak dan arsitek menghitung sudut trigonometri kubah masjid dan peta bumi tanpa harus menghitung pecahan desimal tak berujung.</p>"
+          "type": "image",
+          "src": "gambar/ubin-akar.webp",
+          "alt": "Satu ubin jingga seluas 3, dan persegi biru yang tersusun dari empat ubin seluas 3",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
         },
         {
-          "type": "callout",
-          "variant": "definisi",
-          "title": "Definisi Konseptual: Penarikan Kuadrat Sempurna dan Sifat Operasi Akar Sejenis",
-          "html": "<p><b>Menyederhanakan Bentuk Akar:</b> Bentuk akar \\(\\sqrt{x}\\) dikatakan paling sederhana jika tidak memuat lagi faktor kuadrat sempurna (\\(4, 9, 16, 25, \\dots\\)) di bawah tanda akar:</p>\n\\[ \\sqrt{a^2 \\cdot b} = \\sqrt{a^2} \\cdot \\sqrt{b} = a\\sqrt{b} \\qquad (a > 0, \\; b > 0) \\]\n<p><b>Penjumlahan & Pengurangan:</b> Hanya dapat dilakukan pada <b>akar-akar yang sejenis</b> (memiliki radikan dan indeks akar yang sama):</p>\n\\[ p\\sqrt{a} \\pm q\\sqrt{a} = (p \\pm q)\\sqrt{a} \\]\n<p>Perhatian: \\(\\sqrt{a + b} \\ne \\sqrt{a} + \\sqrt{b}\\)!</p>"
+          "type": "text",
+          "html": "<p>Ubin jingga luasnya 3, jadi sisinya \\(\\sqrt3\\). Persegi biru tersusun dari empat ubin yang sama, jadi luasnya 12 dan sisinya \\(\\sqrt{12}\\).</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Berapa kali \\(\\sqrt3\\) panjang sisi persegi biru?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Potong perseginya"
+        },
+        {
+          "type": "alat",
+          "nama": "akar",
+          "title": "Bagi menjadi persegi yang sama",
+          "caption": "<p>Alat ini memotong perseginya menjadi sesedikit mungkin satuan yang tersisa di dalam akar.</p>",
+          "misi": [
+            {
+              "k": "duatiga",
+              "t": "Temukan luas yang sisinya \\(2\\sqrt3\\)"
+            },
+            {
+              "k": "tigalima",
+              "t": "Temukan luas yang sisinya \\(3\\sqrt5\\)"
+            },
+            {
+              "k": "polos",
+              "t": "Temukan luas lebih dari 30 yang akarnya tidak bisa disederhanakan"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Kuadratnya keluar dari akar"
+        },
+        {
+          "type": "text",
+          "html": "<p>Karena \\(12 = 4 \\times 3\\), akarnya bisa dipisah: \\(\\sqrt{12} = \\sqrt4 \\times \\sqrt3 = 2\\sqrt3\\). Faktor 4 keluar sebagai 2 karena 4 adalah bilangan kuadrat.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Kali boleh dipisah"
         },
         {
           "type": "callout",
           "variant": "rumus",
-          "title": "Operasi Fundamental Bentuk Akar",
-          "html": "<div class=\"fc-display\">\n\\[ \\sqrt{a^2 \\cdot b} = a\\sqrt{b}, \\qquad p\\sqrt{a} \\pm q\\sqrt{a} = (p \\pm q)\\sqrt{a}, \\qquad \\sqrt{a} \\times \\sqrt{b} = \\sqrt{a \\cdot b} \\]\n</div>\n<table class=\"var-table\">\n  <thead><tr><th>Simbol</th><th>Arti / Keterangan Unsur</th><th>Syarat Aljabar</th></tr></thead>\n  <tbody>\n    <tr><td class=\"sym\">\\(a, b\\)</td><td>Radikan (Bilangan Positif)</td><td class=\"unit\">\\(a > 0, \\; b > 0\\)</td></tr>\n    <tr><td class=\"sym\">\\(p, q\\)</td><td>Koefisien Pengali Akar</td><td class=\"unit\">\\(p, q \\in \\mathbb{R}\\)</td></tr>\n    <tr><td class=\"sym\">\\(\\sqrt{b}\\)</td><td>Akar Bentuk Sederhana</td><td class=\"unit\">Bebas Faktor Kuadrat</td></tr>\n  </tbody>\n</table>"
+          "title": "Sifat akar",
+          "html": "\\[\\sqrt{ab} = \\sqrt a \\times \\sqrt b\\]\n\\[p\\sqrt a + q\\sqrt a = (p + q)\\sqrt a\\]\n<p>Berlaku untuk \\(a\\) dan \\(b\\) yang tidak negatif.</p>"
         },
         {
-          "type": "example",
-          "title": "Contoh soal 1",
-          "question": "<p>Bakteri mula-mula berjumlah 500 dan membelah dua setiap 30 menit. Berapa jumlahnya setelah 3 jam?</p>",
-          "steps": [
-            "3 jam = 6 kali periode 30 menit.",
-            "N = 500 × 2⁶ = 500 × 64 = 32.000 bakteri."
-          ],
-          "answer": "32.000"
+          "type": "text",
+          "html": "<p>Akar hanya bisa dijumlahkan kalau <b>isinya sama</b>, seperti 2 apel ditambah 3 apel. Jadi sederhanakan dulu semuanya, baru jumlahkan.</p>"
         },
         {
-          "type": "example",
-          "title": "Contoh soal 2",
-          "question": "<p>Bakteri berlipat dua setiap jam. Setelah berapa jam jumlahnya 50 kali lipat? (log 2 ≈ 0,301; log 5 ≈ 0,699)</p>",
-          "steps": [
-            "\\(2^x = 50\\), sehingga \\(x = {}^2\\!\\log 50 = \\dfrac{\\log 50}{\\log 2}\\).",
-            "\\(\\log 50 = \\log 100 - \\log 2 = 2 - 0{,}301 = 1{,}699\\).",
-            "x ≈ 1,699 : 0,301 ≈ 5,64 jam."
-          ],
-          "answer": "sekitar 5,6 jam"
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Sederhanakan, lalu gabungkan",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Dua suku",
+              "question": "<p>Hitung \\(\\sqrt{75} + \\sqrt{12}\\).</p>",
+              "steps": [
+                "<p>\\(75 = 25 \\times 3\\), jadi \\(\\sqrt{75} = 5\\sqrt3\\).</p>",
+                "<p>\\(12 = 4 \\times 3\\), jadi \\(\\sqrt{12} = 2\\sqrt3\\).</p>",
+                "<p>Jumlahnya \\(5\\sqrt3 + 2\\sqrt3 = 7\\sqrt3\\).</p>"
+              ]
+            },
+            {
+              "judul": "Tiga suku",
+              "question": "<p>Hitung \\(\\sqrt{80} - \\sqrt{45} + \\sqrt{20}\\).</p>",
+              "steps": [
+                "<p>\\(80 = 16 \\times 5\\), jadi \\(\\sqrt{80} =\\) [[4]] \\(\\sqrt5\\).</p>",
+                "<p>\\(45 = 9 \\times 5\\), jadi \\(\\sqrt{45} =\\) [[3]] \\(\\sqrt5\\).</p>",
+                "<p>\\(\\sqrt{20} = 2\\sqrt5\\), jadi hasilnya [[3]] \\(\\sqrt5\\).</p>"
+              ]
+            },
+            {
+              "judul": "Perkalian",
+              "question": "<p>Hitung \\(2\\sqrt6 \\times \\sqrt{24}\\).</p>",
+              "jawab": "24",
+              "keliru": [
+                {
+                  "jawab": "12",
+                  "html": "Angka 2 di depan belum dikalikan."
+                },
+                {
+                  "jawab": "144",
+                  "html": "144 masih di dalam akar. Akarkan dulu."
+                }
+              ],
+              "bahas": "\\(\\sqrt6 \\times \\sqrt{24} = \\sqrt{144} = 12\\), lalu dikali 2 menjadi 24."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Tambah tidak bisa dipisah"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Akar dari jumlah",
+              "salah": "\\(\\sqrt{9 + 16} = 3 + 4\\)",
+              "benar": "\\(\\sqrt{9 + 16} = \\sqrt{25} = 5\\)"
+            },
+            {
+              "judul": "Isi akar ikut dijumlahkan",
+              "salah": "\\(\\sqrt5 + \\sqrt5 = \\sqrt{10}\\)",
+              "benar": "\\(\\sqrt5 + \\sqrt5 = 2\\sqrt5\\)"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "title": "Cek Pemahaman",
-          "question": "Nilai dari \\(32^{\\frac{3}{5}} + 27^{\\frac{2}{3}} - 16^{\\frac{1}{2}}\\) adalah ....",
+          "question": "<p>Bentuk sederhana \\(\\sqrt{98}\\) adalah&nbsp;…</p>",
           "options": {
-            "A": "15",
-            "B": "11",
-            "C": "17",
-            "D": "13"
+            "A": "\\(2\\sqrt7\\)",
+            "B": "\\(49\\sqrt2\\)",
+            "C": "\\(7\\sqrt2\\)",
+            "D": "\\(14\\sqrt7\\)"
           },
-          "answer": "D",
-          "hint": "Ubah ke basis bilangan prima: 32 = 2⁵, 27 = 3³, 16 = 2⁴.",
-          "explanation": "32^(3/5) = (2⁵)^(3/5) = 2³ = 8. 27^(2/3) = (3³)^(2/3) = 3² = 9. 16^(1/2) = √16 = 4. Maka: 8 + 9 - 4 = 13."
+          "answer": "C",
+          "hint": "Cari bilangan kuadrat terbesar yang membagi 98.",
+          "explanation": "\\(98 = 49 \\times 2\\), jadi \\(\\sqrt{98} = 7\\sqrt2\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Hasil \\(\\sqrt{27} + \\sqrt{48}\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(7\\sqrt3\\)",
+            "B": "\\(5\\sqrt3\\)",
+            "C": "\\(\\sqrt{75}\\)",
+            "D": "\\(25\\sqrt3\\)"
+          },
+          "answer": "A",
+          "hint": "Kedua akarnya punya faktor 3.",
+          "explanation": "\\(3\\sqrt3 + 4\\sqrt3 = 7\\sqrt3\\). Menjumlahkan 27 dan 48 di dalam akar tidak boleh."
+        },
+        {
+          "type": "check",
+          "question": "<p>Hasil \\((\\sqrt5 + 2)(\\sqrt5 - 2)\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "3",
+            "B": "1",
+            "C": "9",
+            "D": "\\(5 - 4\\sqrt5\\)"
+          },
+          "answer": "B",
+          "hint": "Kalikan satu per satu, lalu lihat suku yang saling menghapus.",
+          "explanation": "\\(5 - 2\\sqrt5 + 2\\sqrt5 - 4 = 1\\). Akarnya hilang. Pola ini dipakai di pelajaran berikutnya."
         }
       ]
     },
     {
       "id": "merasionalkan-penyebut-sekawan",
-      "title": "Merasionalkan Penyebut Pecahan Bentuk Akar dan Bentuk Sekawan",
-      "kind": "artikel",
-      "duration": "4 menit",
+      "title": "Merasionalkan Penyebut",
+      "kind": "simulasi",
+      "duration": "10 menit",
+      "ringkas": "Membagi dengan 1,41421356 itu merepotkan. Kalikan atas dan bawah dengan bilangan yang tepat, dan pembaginya menjadi 2.",
+      "pola": "matematika",
+      "sampul": "gambar/dua-kertas.webp",
+      "skrip": "pangkat",
+      "soal": [
+        [
+          11
+        ]
+      ],
       "blocks": [
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Mengapa Komputer Kuno Menolak Pembagian dengan Bentuk Akar?",
-          "html": "<p>Bayangkan kamu harus menghitung pembagian \\(\\frac{2}{\\sqrt{2}}\\) secara manual di atas kertas tanpa kalkulator. Karena \\(\\sqrt{2} \\approx 1{,}41421356\\dots\\), membagi angka 2 dengan pecahan desimal tak berujung \\(1{,}4142\\dots\\) adalah pekerjaan yang luar biasa lambat dan rawan galat!</p>\n<p>Namun jika pembilang dan penyebut dikalikan dengan \\(\\sqrt{2}\\), bentuknya berubah seketika menjadi \\(\\frac{2\\sqrt{2}}{2} = \\sqrt{2} \\approx 1{,}4142\\dots\\)! Jawaban langsung didapat tanpa perlu melakukan pembagian rumit. Mengapa trik bentuk sekawan begitu ampuh mengubah operasi pembagian irasional menjadi sangat sederhana?</p>"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Mana yang lebih mudah dihitung?"
         },
         {
-          "type": "callout",
-          "variant": "sejarah",
-          "title": "Kilas Balik Sejarah: Identitas Selisih Dua Kuadrat Al-Samawal",
-          "html": "<div class=\"history-meta\">\n  <span class=\"h-tag\">Tokoh: Al-Samawal al-Maghribi</span>\n  <span class=\"h-tag\">Tahun: 1175 M</span>\n  <span class=\"h-tag\">Karya: Al-Bahir fi'l-jabr di Maroko</span>\n</div>\n<p>Pada abad ke-12, matematikawan Al-Samawal membuktikan sifat perkalian bentuk sekawan (konjugat) yang berbasis pada identitas selisih dua kuadrat:</p>\n\\[ (\\sqrt{a} + \\sqrt{b})(\\sqrt{a} - \\sqrt{b}) = (\\sqrt{a})^2 - (\\sqrt{b})^2 = a - b \\]\n<p>Bentuk perkalian ini memiliki sifat luar biasa: <b>dua bilangan irasional dikalikan dan menghasilkan bilangan rasional murni</b> (\\(a - b\\))! Penemuan ini menjadi teknik standar di seluruh dunia untuk membersihkan penyebut pecahan dari bentuk akar.</p>"
+          "type": "image",
+          "src": "gambar/dua-kertas.webp",
+          "alt": "Dua lembar catatan: 1 dibagi akar 2, dan akar 2 dibagi 2",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
         },
         {
-          "type": "callout",
-          "variant": "definisi",
-          "title": "Definisi Konseptual: Merasionalkan Penyebut Pecahan dengan Bentuk Sekawan",
-          "html": "<p><b>Prinsip Merasionalkan:</b> Mengalikan pembilang dan penyebut dengan faktor sekawannya (yang bernilai 1) sehingga penyebut berubah menjadi bilangan rasional tanpa mengubah nilai pecahan:</p>\n<ul>\n  <li>Pecahan tunggal: \\(\\frac{c}{\\sqrt{b}} = \\frac{c \\cdot \\sqrt{b}}{\\sqrt{b} \\cdot \\sqrt{b}} = \\frac{c\\sqrt{b}}{b}\\).</li>\n  <li>Pecahan suku dua: \\(\\frac{c}{\\sqrt{a} \\pm \\sqrt{b}} = \\frac{c(\\sqrt{a} \\mp \\sqrt{b})}{a - b}\\).</li>\n  <li>Pecahan kombinasi: \\(\\frac{c}{a \\pm \\sqrt{b}} = \\frac{c(a \\mp \\sqrt{b})}{a^2 - b}\\).</li>\n</ul>"
+          "type": "text",
+          "html": "<p>Kamu tahu \\(\\sqrt2 \\approx 1{,}414\\). Tanpa kalkulator, coba hitung kedua pecahan di gambar itu.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Yang kanan jauh lebih mudah. Mungkinkah hasil keduanya sama?</p>"
+        },
+        {
+          "type": "text",
+          "html": "<p>Pecahan kiri: 1 dibagi 1,414 kira-kira 0,707. Pecahan kanan: 1,414 dibagi 2 adalah 0,707. Hasilnya memang sama.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Pilih pengalinya"
+        },
+        {
+          "type": "alat",
+          "nama": "sekawan",
+          "title": "Hilangkan akar di penyebut",
+          "caption": "<p>Pengali di atas dan di bawah sama, jadi nilainya tidak berubah.</p>",
+          "misi": [
+            {
+              "k": "satu",
+              "t": "Hilangkan akar di penyebut \\(\\frac{1}{\\sqrt3}\\)"
+            },
+            {
+              "k": "dua",
+              "t": "Hilangkan akar di penyebut \\(\\frac{4}{3 - \\sqrt5}\\)"
+            },
+            {
+              "k": "tiga",
+              "t": "Hilangkan akar di penyebut \\(\\frac{2}{\\sqrt7 + \\sqrt3}\\)"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Suku tengahnya saling menghapus"
+        },
+        {
+          "type": "text",
+          "html": "<p>Kalikan \\((a + b)\\) dengan \\((a - b)\\):</p>\n\\[(a + b)(a - b) = a^2 - ab + ab - b^2 = a^2 - b^2\\]\n<p>Yang tersisa hanya kuadratnya, jadi semua akar kuadrat hilang. Pasangan seperti \\(3 + \\sqrt5\\) dan \\(3 - \\sqrt5\\) disebut <b>sekawan</b>.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Kalikan dengan sekawannya"
         },
         {
           "type": "callout",
           "variant": "rumus",
-          "title": "Kaidah Merasionalkan Penyebut Bentuk Akar",
-          "html": "<div class=\"fc-display\">\n\\[ \\frac{c}{\\sqrt{a} \\pm \\sqrt{b}} = \\frac{c(\\sqrt{a} \\mp \\sqrt{b})}{a - b}, \\qquad \\frac{c}{a \\pm \\sqrt{b}} = \\frac{c(a \\mp \\sqrt{b})}{a^2 - b} \\]\n</div>\n<table class=\"var-table\">\n  <thead><tr><th>Bentuk Asal Penyebut</th><th>Faktor Sekawan Pengali</th><th>Hasil Rasional Penyebut</th></tr></thead>\n  <tbody>\n    <tr><td class=\"sym\">\\(\\sqrt{b}\\)</td><td class=\"unit\">\\(\\sqrt{b}\\)</td><td>\\(b\\)</td></tr>\n    <tr><td class=\"sym\">\\(\\sqrt{a} + \\sqrt{b}\\)</td><td class=\"unit\">\\(\\sqrt{a} - \\sqrt{b}\\)</td><td>\\(a - b\\)</td></tr>\n    <tr><td class=\"sym\">\\(a - \\sqrt{b}\\)</td><td class=\"unit\">\\(a + \\sqrt{b}\\)</td><td>\\(a^2 - b\\)</td></tr>\n  </tbody>\n</table>"
-        },
-        {
-          "type": "h",
-          "text": "Merasionalkan penyebut"
+          "title": "Merasionalkan penyebut",
+          "html": "\\[\\frac{c}{\\sqrt b} \\times \\frac{\\sqrt b}{\\sqrt b} = \\frac{c\\sqrt b}{b}\\]\n\\[\\frac{c}{\\sqrt a - \\sqrt b} \\times \\frac{\\sqrt a + \\sqrt b}{\\sqrt a + \\sqrt b} = \\frac{c\\left(\\sqrt a + \\sqrt b\\right)}{a - b}\\]"
         },
         {
           "type": "text",
-          "html": "<table><tr><th>Konsep</th><th>Inti</th></tr><tr><td>Eksponen</td><td>\\(a^0 = 1\\), \\(a^{-n} = 1/a^n\\), \\(a^{m/n} = \\sqrt[n]{a^m}\\).</td></tr><tr><td>Sifat</td><td>\\(a^m a^n = a^{m+n}\\), \\(a^m/a^n = a^{m-n}\\), \\((a^m)^n = a^{mn}\\).</td></tr><tr><td>Fungsi eksponensial</td><td>\\(f(x) = a \\cdot b^x\\); b &gt; 1 tumbuh, 0 &lt; b &lt; 1 meluruh; r% → b = 1 ± r/100.</td></tr><tr><td>Bentuk akar</td><td>Rasionalkan penyebut dengan akar sekawan.</td></tr><tr><td>Logaritma</td><td>\\({}^a\\log b = c \\iff a^c = b\\); log(bc) = log b + log c; log bⁿ = n log b.</td></tr></table>"
+          "html": "<table><thead><tr><th class=\"tengah\">Penyebut</th><th class=\"tengah\">Kalikan dengan</th></tr></thead><tbody><tr><td class=\"tengah\">\\(\\sqrt b\\)</td><td class=\"tengah\">\\(\\sqrt b\\)</td></tr><tr><td class=\"tengah\">\\(a + \\sqrt b\\)</td><td class=\"tengah\">\\(a - \\sqrt b\\)</td></tr><tr><td class=\"tengah\">\\(\\sqrt a - \\sqrt b\\)</td><td class=\"tengah\">\\(\\sqrt a + \\sqrt b\\)</td></tr></tbody></table>"
         },
         {
-          "type": "callout",
-          "variant": "info",
-          "title": "Konsep Esensial",
-          "html": "<p>Merasionalkan bentuk a/√b (dikali √b/√b) dan pecahan berpenyebut suku dua c/(a ± √b) menggunakan bentuk sekawan (a ∓ √b).</p>"
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Dari satu akar ke dua akar",
+          "utama": true
         },
         {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Rasionalkan penyebut \\(\\dfrac{6}{\\sqrt5 - \\sqrt2}\\).</p>",
-          "steps": [
-            "Kalikan dengan sekawan \\(\\sqrt5 + \\sqrt2\\).",
-            "Penyebut: 5 − 2 = 3.",
-            "\\(\\dfrac{6(\\sqrt5 + \\sqrt2)}{3} = 2(\\sqrt5 + \\sqrt2) = 2\\sqrt5 + 2\\sqrt2\\)."
-          ],
-          "answer": "\\(2\\sqrt5 + 2\\sqrt2\\)"
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Penyebut dua akar",
+              "question": "<p>Rasionalkan \\(\\dfrac{8}{\\sqrt7 - \\sqrt5}\\).</p>",
+              "steps": [
+                "<p>Sekawannya \\(\\sqrt7 + \\sqrt5\\).</p>",
+                "<p>Penyebutnya menjadi \\(7 - 5 = 2\\).</p>",
+                "<p>Pembilangnya \\(8(\\sqrt7 + \\sqrt5)\\), lalu dibagi 2.</p>",
+                "<p>Hasilnya \\(4(\\sqrt7 + \\sqrt5) = 4\\sqrt7 + 4\\sqrt5\\).</p>"
+              ]
+            },
+            {
+              "judul": "Penyebut bilangan dan akar",
+              "question": "<p>Rasionalkan \\(\\dfrac{10}{4 + \\sqrt6}\\).</p>",
+              "steps": [
+                "<p>Sekawannya \\(4 - \\sqrt6\\).</p>",
+                "<p>Penyebutnya \\(16 -\\) [[6]] \\(=\\) [[10]].</p>",
+                "<p>Setelah dibagi, hasilnya [[4]] \\(- \\sqrt6\\).</p>"
+              ]
+            },
+            {
+              "judul": "Satu akar",
+              "question": "<p>Bentuk \\(\\dfrac{15}{\\sqrt5}\\) sama dengan \\(k\\sqrt5\\). Berapa nilai \\(k\\)?</p>",
+              "jawab": "3",
+              "keliru": [
+                {
+                  "jawab": "15",
+                  "html": "Penyebutnya belum dibagi. \\(\\sqrt5 \\times \\sqrt5 = 5\\)."
+                },
+                {
+                  "jawab": "5",
+                  "html": "5 adalah penyebutnya, bukan hasil baginya."
+                }
+              ],
+              "bahas": "\\(\\frac{15}{\\sqrt5} \\times \\frac{\\sqrt5}{\\sqrt5} = \\frac{15\\sqrt5}{5} = 3\\sqrt5\\)."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Salah memilih pasangan"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Dikalikan dengan dirinya sendiri",
+              "salah": "\\((\\sqrt5 - \\sqrt3)^2 = 5 - 3\\)",
+              "benar": "\\((\\sqrt5 - \\sqrt3)(\\sqrt5 + \\sqrt3) = 5 - 3\\)",
+              "html": "<p>Kalau dikuadratkan, suku tengah \\(-2\\sqrt{15}\\) masih tersisa.</p>"
+            },
+            {
+              "judul": "Hanya penyebut yang dikalikan",
+              "salah": "\\(\\frac{1}{\\sqrt3} = \\frac{1}{3}\\)",
+              "benar": "\\(\\frac{1}{\\sqrt3} = \\frac{\\sqrt3}{3}\\)",
+              "html": "<p>Pembilangnya harus dikalikan bilangan yang sama.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Bentuk rasional \\(\\dfrac{14}{\\sqrt7}\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(\\sqrt2\\)",
+            "B": "\\(2\\sqrt7\\)",
+            "C": "\\(7\\sqrt2\\)",
+            "D": "\\(14\\sqrt7\\)"
+          },
+          "answer": "B",
+          "hint": "Kalikan atas dan bawah dengan \\(\\sqrt7\\).",
+          "explanation": "\\(\\frac{14\\sqrt7}{7} = 2\\sqrt7\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Sekawan dari \\(\\sqrt{11} - 3\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(3 - \\sqrt{11}\\)",
+            "B": "\\(\\sqrt{11} - 3\\)",
+            "C": "\\(-\\sqrt{11} + 3\\)",
+            "D": "\\(\\sqrt{11} + 3\\)"
+          },
+          "answer": "D",
+          "hint": "Kedua sukunya sama, hanya tanda di tengahnya yang berbeda.",
+          "explanation": "\\((\\sqrt{11} - 3)(\\sqrt{11} + 3) = 11 - 9 = 2\\), dan akarnya hilang."
+        },
+        {
+          "type": "check",
+          "question": "<p>Bentuk rasional \\(\\dfrac{9}{\\sqrt{10} + 1}\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(\\sqrt{10} - 1\\)",
+            "B": "\\(\\sqrt{10} + 1\\)",
+            "C": "\\(9\\sqrt{10} - 9\\)",
+            "D": "\\(1 - \\sqrt{10}\\)"
+          },
+          "answer": "A",
+          "hint": "Penyebutnya menjadi \\(10 - 1\\).",
+          "explanation": "\\(\\frac{9(\\sqrt{10} - 1)}{9} = \\sqrt{10} - 1\\)."
         }
       ]
     },
     {
       "id": "fungsi-eksponensial-dan-grafik",
-      "title": "Karakteristik Grafik Fungsi Eksponensial f(x) = a^x",
+      "title": "Grafik Fungsi Eksponen",
       "kind": "simulasi",
-      "duration": "8 menit",
+      "duration": "11 menit",
+      "ringkas": "Awalnya landai, lalu tiba-tiba curam. Satu bilangan menentukan grafiknya naik atau turun.",
+      "pola": "matematika",
+      "sampul": "gambar/menara-keping.webp",
+      "skrip": "pangkat",
+      "soal": [
+        [
+          14
+        ]
+      ],
       "blocks": [
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Mengapa Kurva Pandemi Virus Menanjak Begitu Cepat?",
-          "html": "<p>Pada awal penyebaran pandemi global, jumlah pasien terinfeksi mula-mula hanya puluhan orang selama beberapa minggu. Namun beberapa minggu kemudian, kurva grafik tiba-tiba melesat hampir tegak lurus menjadi jutaan kasus dalam hitungan hari!</p>\n<p>Mengapa grafik fungsi eksponensial tidak pernah menanjak konstan seperti garis lurus (linear), melainkan memiliki laju pertumbuhan yang kian lama kian bertambah curam? Dan mengapa kurva tersebut tidak pernah menyentuh angka nol atau bernilai negatif?</p>"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Tumpukan yang selalu dua kali"
         },
         {
-          "type": "callout",
-          "variant": "sejarah",
-          "title": "Kilas Balik Sejarah: Thomas Malthus dan Ledakan Populasi Eksponensial",
-          "html": "<div class=\"history-meta\">\n  <span class=\"h-tag\">Tokoh: Thomas Robert Malthus</span>\n  <span class=\"h-tag\">Tahun: 1798 M</span>\n  <span class=\"h-tag\">Karya: An Essay on the Principle of Population</span>\n</div>\n<p>Pada tahun 1798, ekonom dan pendeta Inggris <b>Thomas Malthus</b> mengguncang dunia dengan teori demografinya: populasi manusia bertumbuh secara eksponensial (deret ukur: \\(1, 2, 4, 8, 16, \\dots\\)), sedangkan produksi pangan hanya bertumbuh secara linear (deret hitung: \\(1, 2, 3, 4, 5, \\dots\\)).</p>\n<p>Karya Malthus menginspirasi Charles Darwin dalam merumuskan teori evolusi dan mendorong para matematikawan untuk menganalisis sifat-sifat matematis kurva fungsi eksponensial \\(f(x) = k \\cdot a^x\\).</p>"
+          "type": "image",
+          "src": "gambar/menara-keping.webp",
+          "alt": "Enam tumpukan keping, masing-masing dua kali lebih tinggi dari sebelumnya",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
         },
         {
-          "type": "callout",
-          "variant": "definisi",
-          "title": "Definisi Konseptual: Anatomi Geometri Kurva Fungsi Eksponensial",
-          "html": "<p>Fungsi eksponensial memiliki bentuk umum \\(f(x) = a^x\\) dengan syarat \\(a > 0\\) dan \\(a \\ne 1\\):</p>\n<ul>\n  <li><b>Monoton Naik (Pertumbuhan):</b> Terjadi jika basis \\(a > 1\\). Semakin besar nilai \\(x\\), semakin besar nilai \\(f(x)\\).</li>\n  <li><b>Monoton Turun (Peluruhan):</b> Terjadi jika basis \\(0 < a < 1\\). Semakin besar nilai \\(x\\), nilai \\(f(x)\\) mendekati nol.</li>\n  <li><b>Titik Potong Sumbu-Y:</b> Selalu memotong sumbu-y pada titik \\((0, 1)\\) karena \\(a^0 = 1\\).</li>\n  <li><b>Asimtot Datar:</b> Garis \\(y = 0\\) (sumbu-X) merupakan asimtot datar. Kurva mendekati sumbu-X tetapi tidak akan pernah menyentuhnya (\\(f(x) > 0\\) untuk semua \\(x \\in \\mathbb{R}\\)).</li>\n</ul>"
+          "type": "text",
+          "html": "<p>Tumpukannya berisi 1, 2, 4, 8, 16, dan 32 keping. Yang keenam saja sudah setinggi 32 keping.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Kalau polanya diteruskan, setinggi apa tumpukan yang kedua puluh?</p>"
+        },
+        {
+          "type": "text",
+          "html": "<p>Tumpukan ke-20 berisi \\(2^{19} = 524.288\\) keping. Kalau setiap keping setebal 2&nbsp;mm, tingginya lebih dari 1&nbsp;km.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Ubah basisnya"
+        },
+        {
+          "type": "alat",
+          "nama": "grafik",
+          "title": "Bentuk grafiknya",
+          "caption": "<p>Titik jingga adalah nilai fungsinya di \\(x = 0\\).</p>",
+          "misi": [
+            {
+              "k": "sembilan",
+              "t": "Buat grafik yang melewati \\((0, 1)\\) dan \\((2, 9)\\)"
+            },
+            {
+              "k": "turun",
+              "t": "Buat grafik yang turun dan memotong sumbu \\(y\\) di 4"
+            },
+            {
+              "k": "lurus",
+              "t": "Temukan basis yang membuat grafiknya mendatar"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Dikali, bukan ditambah"
+        },
+        {
+          "type": "text",
+          "html": "<p>Bandingkan garis lurus dengan fungsi eksponen.</p>\n<table><thead><tr><th class=\"tengah\">\\(x\\)</th><th class=\"tengah\">0</th><th class=\"tengah\">1</th><th class=\"tengah\">2</th><th class=\"tengah\">3</th><th class=\"tengah\">4</th><th class=\"tengah\">Setiap langkah</th></tr></thead><tbody><tr><td class=\"tengah\">\\(2x\\)</td><td class=\"tengah\">0</td><td class=\"tengah\">2</td><td class=\"tengah\">4</td><td class=\"tengah\">6</td><td class=\"tengah\">8</td><td class=\"tengah\">ditambah 2</td></tr><tr><td class=\"tengah\">\\(2^x\\)</td><td class=\"tengah\">1</td><td class=\"tengah\">2</td><td class=\"tengah\">4</td><td class=\"tengah\">8</td><td class=\"tengah\">16</td><td class=\"tengah\">dikali 2</td></tr></tbody></table>\n<p>Yang dikali terus tumbuh makin cepat. Kalau pengalinya di antara 0 dan 1, nilainya makin kecil, tetapi tidak pernah menjadi nol.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Dua bilangan penentu"
         },
         {
           "type": "callout",
           "variant": "rumus",
-          "title": "Karakteristik Fungsi Eksponensial",
-          "html": "<div class=\"fc-display\">\n\\[ f(x) = k \\cdot a^x + c \\qquad (a > 0, \\; a \\ne 1) \\]\n</div>\n<table class=\"var-table\">\n  <thead><tr><th>Komponen Fungsi</th><th>Makna Geometris pada Kurva</th><th>Domain / Range</th></tr></thead>\n  <tbody>\n    <tr><td class=\"sym\">\\(a > 1\\)</td><td>Kurva Monoton Naik (Pertumbuhan Eksponensial)</td><td class=\"unit\">Laju semakin cepat</td></tr>\n    <tr><td class=\"sym\">\\(0 < a < 1\\)</td><td>Kurva Monoton Turun (Peluruhan Eksponensial)</td><td class=\"unit\">Laju semakin melambat</td></tr>\n    <tr><td class=\"sym\">\\(y = c\\)</td><td>Garis Asimtot Datar Horizontal</td><td class=\"unit\">Nilai batas bawah kurva</td></tr>\n  </tbody>\n</table>"
+          "title": "Fungsi eksponen",
+          "html": "\\[f(x) = k \\cdot a^x\\]\n<p>Syaratnya \\(a &gt; 0\\), \\(a \\neq 1\\), dan \\(k \\neq 0\\).</p>"
         },
         {
-          "type": "image",
-          "src": "gambar/tumbuh-luruh.svg",
-          "alt": "Grafik pertumbuhan bakteri yang naik makin cepat dan grafik peluruhan obat yang turun makin lambat",
-          "width": 640,
-          "caption": "Pertumbuhan dan peluruhan eksponensial."
+          "type": "text",
+          "html": "<table><thead><tr><th>Yang ingin diketahui</th><th>Lihat (untuk \\(k &gt; 0\\))</th></tr></thead><tbody><tr><td>Tumbuh, grafiknya naik</td><td>\\(a &gt; 1\\)</td></tr><tr><td>Meluruh, grafiknya turun</td><td>\\(0 &lt; a &lt; 1\\)</td></tr><tr><td>Titik potong sumbu \\(y\\)</td><td>\\((0, k)\\), karena \\(a^0 = 1\\)</td></tr><tr><td>Titik potong sumbu \\(x\\)</td><td>Tidak ada</td></tr></tbody></table>\n<p>Garis \\(y = 0\\) yang terus didekati tetapi tidak pernah disentuh disebut <b>asimtot</b>.</p>"
         },
         {
-          "type": "callout",
-          "variant": "awas",
-          "title": "Kesalahan yang sering terjadi",
-          "html": "<ul><li>\\((a + b)^2 \\neq a^2 + b^2\\) dan \\(\\sqrt{a + b} \\neq \\sqrt a + \\sqrt b\\).</li><li>\\(\\log(b + c) \\neq \\log b + \\log c\\).</li><li>Menghitung penyusutan r% per tahun selalu dari nilai awal (itu penyusutan linear, bukan eksponensial).</li></ul>"
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Dari titik ke rumus",
+          "utama": true
         },
         {
-          "type": "sim",
-          "src": "sim/fungsi-eksponen.html",
-          "title": "Fungsi eksponensial",
-          "height": 470,
-          "caption": "Ubah a dan b. Bandingkan b = 2 dengan b = 0,5. Mengapa semua grafik melalui (0, a) dan tidak pernah menyentuh sumbu x?"
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Mencari rumus",
+              "question": "<p>Grafik \\(f(x) = k \\cdot a^x\\) melewati \\((0, 3)\\) dan \\((1, 12)\\). Tentukan rumusnya.</p>",
+              "steps": [
+                "<p>Di \\(x = 0\\) nilainya 3, jadi \\(k = 3\\).</p>",
+                "<p>Dari \\(x = 0\\) ke \\(x = 1\\), nilainya dikali \\(\\frac{12}{3} = 4\\), jadi \\(a = 4\\).</p>",
+                "<p>Rumusnya \\(f(x) = 3 \\cdot 4^x\\).</p>"
+              ]
+            },
+            {
+              "judul": "Yang meluruh",
+              "question": "<p>Grafik \\(f(x) = k \\cdot a^x\\) melewati \\((0, 80)\\) dan \\((1, 20)\\).</p>",
+              "steps": [
+                "<p>Nilai \\(k\\) adalah [[80]].</p>",
+                "<p>Nilai \\(a\\) adalah \\(\\frac{20}{80}\\), atau dalam desimal [[0,25]].</p>",
+                "<p>Karena \\(a\\) kurang dari 1, grafiknya [[turun]].</p>"
+              ]
+            },
+            {
+              "judul": "Pangkat minus",
+              "question": "<p>Fungsi \\(f(x) = 5^{-x}\\) bisa ditulis \\(a^x\\). Berapa nilai \\(a\\)? Tulis dalam bentuk desimal.</p>",
+              "jawab": "0,2",
+              "keliru": [
+                {
+                  "jawab": "5",
+                  "html": "Minusnya belum dipakai."
+                },
+                {
+                  "jawab": "-5",
+                  "html": "Basis fungsi eksponen tidak boleh negatif."
+                }
+              ],
+              "bahas": "\\(5^{-x} = \\left(5^{-1}\\right)^x = \\left(\\frac15\\right)^x\\), jadi \\(a = 0{,}2\\) dan grafiknya turun."
+            }
+          ]
         },
         {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Untuk \\(f(x) = 3 \\cdot 2^x - 4\\), tentukan titik potong dengan sumbu-y, asimtot datarnya, dan apakah grafiknya naik atau turun.</p>",
-          "steps": [
-            "Titik potong sumbu-y saat \\(x = 0\\): \\(f(0) = 3 \\cdot 1 - 4 = -1\\), jadi \\((0, -1)\\).",
-            "Saat \\(x\\) sangat kecil, \\(2^x\\) mendekati 0, sehingga \\(f(x)\\) mendekati \\(-4\\). Asimtot datarnya \\(y = -4\\).",
-            "Basis 2 lebih dari 1 dan koefisien 3 positif, jadi grafiknya naik."
-          ],
-          "answer": "Memotong sumbu-y di (0, −1), asimtot y = −4, grafik naik."
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Yang mirip, tetapi lain"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Peubahnya di bawah",
+              "salah": "\\(x^2\\) adalah fungsi eksponen",
+              "benar": "\\(2^x\\) adalah fungsi eksponen",
+              "html": "<p>Pada fungsi eksponen, \\(x\\) berada di pangkat. \\(x^2\\) adalah fungsi kuadrat.</p>"
+            },
+            {
+              "judul": "Pengali besar dikira tumbuh",
+              "salah": "\\(100 \\cdot 0{,}5^x\\) tumbuh karena 100 besar",
+              "benar": "\\(100 \\cdot 0{,}5^x\\) meluruh karena basisnya kurang dari 1"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Pernyataan yang benar tentang grafik \\(f(x) = \\left(\\tfrac{1}{2}\\right)^x\\) adalah ....",
+          "question": "<p>Fungsi yang menyatakan pertumbuhan eksponen adalah&nbsp;…</p>",
           "options": {
-            "A": "Turun dan memotong sumbu-y di (0, 1)",
-            "B": "Naik dan memotong sumbu-y di (0, 1)",
-            "C": "Turun dan memotong sumbu-y di (0, ½)",
-            "D": "Memotong sumbu-x di (1, 0)"
+            "A": "\\(f(x) = 6 \\cdot 0{,}9^x\\)",
+            "B": "\\(f(x) = 6x + 2\\)",
+            "C": "\\(f(x) = 0{,}5 \\cdot 3^x\\)",
+            "D": "\\(f(x) = 2x^3\\)"
+          },
+          "answer": "C",
+          "hint": "Cari yang \\(x\\)-nya di pangkat dan basisnya lebih dari 1.",
+          "explanation": "Basis \\(f(x) = 0{,}5 \\cdot 3^x\\) adalah 3, jadi tumbuh. Pengali 0,5 hanya menentukan nilai awalnya."
+        },
+        {
+          "type": "check",
+          "question": "<p>Grafik \\(f(x) = 7 \\cdot 2^x\\) memotong sumbu \\(y\\) di&nbsp;…</p>",
+          "options": {
+            "A": "\\((0, 0)\\)",
+            "B": "\\((0, 1)\\)",
+            "C": "\\((0, 14)\\)",
+            "D": "\\((0, 7)\\)"
+          },
+          "answer": "D",
+          "hint": "Hitung \\(f(0)\\).",
+          "explanation": "\\(f(0) = 7 \\times 2^0 = 7 \\times 1 = 7\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Fungsi \\(f(x) = k \\cdot a^x\\) punya \\(f(0) = 6\\) dan \\(f(2) = 54\\). Nilai \\(a\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "3",
+            "B": "9",
+            "C": "24",
+            "D": "48"
           },
           "answer": "A",
-          "explanation": "Basisnya ½, di antara 0 dan 1, jadi grafik turun. f(0) = (½)⁰ = 1, dan grafik tidak pernah memotong sumbu-x karena nilainya selalu positif."
+          "hint": "Dari \\(x = 0\\) ke \\(x = 2\\), nilainya dikali \\(a\\) dua kali.",
+          "explanation": "\\(\\frac{54}{6} = 9 = a^2\\), jadi \\(a = 3\\)."
         }
       ]
     },
     {
       "id": "aplikasi-pertumbuhan-peluruhan",
-      "title": "Aplikasi Eksponensial: Pertumbuhan Populasi dan Peluruhan Radioaktif",
-      "kind": "artikel",
-      "duration": "4 menit",
+      "title": "Tumbuh dan Meluruh",
+      "kind": "simulasi",
+      "duration": "13 menit",
+      "ringkas": "Bakteri, tabungan, dan motor bekas memakai rumus yang sama. Yang berbeda hanya pengalinya.",
+      "pola": "matematika",
+      "sampul": "gambar/cawan-bakteri.webp",
+      "skrip": "pangkat",
+      "soal": [
+        [
+          9,
+          10,
+          17,
+          18,
+          19
+        ]
+      ],
       "blocks": [
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Mengetahui Umur Mumi Berusia 3.000 Tahun Lewat Atom Karbon",
-          "html": "<p>Ketika para arkeolog menemukan makam mumi Firaun kuno di Mesir, bagaimana mereka bisa tahu dengan pasti bahwa mumi tersebut meninggal tepat 3.200 tahun yang lalu, padahal tidak ada prasasti tanggal wafat di dalamnya?</p>\n<p>Kuncinya terletak pada atom radioaktif **Karbon-14** di dalam tulang mumi. Saat makhluk hidup mati, Karbon-14 di tubuhnya meluruh dengan waktu paruh tepat 5.730 tahun. Dengan mengukur sisa persentase Karbon-14, umur benda prasejarah dapat dihitung dengan presisi matematika eksponensial!</p>"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Lima bakteri di piring"
         },
         {
-          "type": "callout",
-          "variant": "sejarah",
-          "title": "Kilas Balik Sejarah: Willard Libby dan Penanggalan Radiokarbon (Nobel Kimia 1960)",
-          "html": "<div class=\"history-meta\">\n  <span class=\"h-tag\">Tokoh: Willard Libby</span>\n  <span class=\"h-tag\">Tahun: 1949 M</span>\n  <span class=\"h-tag\">Penemuan: Radiocarbon Dating di Universitas Chicago</span>\n</div>\n<p>Pada tahun 1949, kimiawan Amerika <b>Willard Libby</b> merumuskan penemuan yang mengubah ilmu arkeologi dan paleontologi selamanya: penanggalan radiokarbon.</p>\n<p>Libby memodelkan bahwa sinar kosmik di atmosfer menghasilkan Karbon-14 yang diserap oleh tumbuhan dan hewan. Begitu organisme mati, Karbon-14 meluruh mengikuti persamaan eksponensial waktu paruh. Penemuan ini begitu revolusioner hingga Libby dianugerahi Hadiah Nobel Kimia pada tahun 1960.</p>"
+          "type": "image",
+          "src": "gambar/cawan-bakteri.webp",
+          "alt": "Empat cawan petri dengan titik koloni yang makin banyak",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
         },
         {
-          "type": "callout",
-          "variant": "definisi",
-          "title": "Definisi Konseptual: Model Pertumbuhan dan Peluruhan Eksponensial",
-          "html": "<p><b>Model Pertumbuhan Eksponensial:</b> Besaran bertambah sebanding dengan jumlah yang sudah ada pada laju pertumbuhan \\(r\\) per periode:</p>\n\\[ N(t) = N_0(1 + r)^t \\]\n<p><b>Model Peluruhan Radioaktif (Waktu Paruh):</b> Jumlah materi berkurang separuh setiap selang waktu paruh \\(T_{1/2}\\):</p>\n\\[ N(t) = N_0 \\left(\\frac{1}{2}\\right)^{\\frac{t}{T_{1/2}}} \\]"
+          "type": "text",
+          "html": "<p>Di sisa makanan ada 5 bakteri. Setiap 20 menit, masing-masing membelah menjadi dua.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Kapan jumlahnya pertama kali melewati 500?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Hitung pembelahannya dulu"
+        },
+        {
+          "type": "alat",
+          "nama": "koloni",
+          "title": "Biarkan membelah",
+          "caption": "<p>Mulai dari 5 bakteri. Setiap titik adalah satu bakteri.</p>",
+          "misi": [
+            {
+              "k": "delapan",
+              "t": "Cari waktu saat jumlahnya 8 kali semula"
+            },
+            {
+              "k": "limaratus",
+              "t": "Cari waktu pertama kali jumlahnya lebih dari 500"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Pangkatnya bukan menit, melainkan <b>banyak pembelahan</b>. Dalam 60 menit ada \\(60 : 20 = 3\\) pembelahan, jadi jumlahnya \\(5 \\times 2^3 = 40\\).</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Persen menjadi pengali"
+        },
+        {
+          "type": "text",
+          "html": "<p>Barang yang nilainya susut 15% masih tersisa 85%. Jadi nilai barunya nilai lama <b>dikali 0,85</b>. Yang naik 20% menjadi 120%, jadi dikali 1,2.</p>"
+        },
+        {
+          "type": "alat",
+          "nama": "nilai",
+          "title": "Naik atau turun sekian persen",
+          "caption": "<p>Nilai awalnya 100.</p>",
+          "misi": [
+            {
+              "k": "setengah",
+              "t": "Dengan susut 15% per tahun, cari tahun pertama nilainya kurang dari setengah"
+            },
+            {
+              "k": "dua",
+              "t": "Dengan kenaikan 20% per tahun, cari tahun pertama nilainya lebih dari dua kali lipat"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Satu rumus untuk keduanya"
         },
         {
           "type": "callout",
           "variant": "rumus",
-          "title": "Formula Pertumbuhan dan Peluruhan Eksponensial",
-          "html": "<div class=\"fc-display\">\n\\[ N(t) = N_0(1 + r)^t \\quad (\\text{Pertumbuhan}), \\qquad N(t) = N_0 \\left(\\frac{1}{2}\\right)^{\\frac{t}{T_{1/2}}} \\quad (\\text{Peluruhan}) \\]\n</div>\n<table class=\"var-table\">\n  <thead><tr><th>Simbol</th><th>Arti / Keterangan Unsur</th><th>Satuan / Domain</th></tr></thead>\n  <tbody>\n    <tr><td class=\"sym\">\\(N_0\\)</td><td>Jumlah / Nilai Mula-Mula (saat \\(t = 0\\))</td><td class=\"unit\">Kuantitas Awal</td></tr>\n    <tr><td class=\"sym\">\\(N(t)\\)</td><td>Jumlah setelah Waktu \\(t\\)</td><td class=\"unit\">Kuantitas Akhir</td></tr>\n    <tr><td class=\"sym\">\\(r\\)</td><td>Persentase Laju Pertumbuhan</td><td class=\"unit\">\\(r = \\frac{\\%}{100}\\) per satuan waktu</td></tr>\n    <tr><td class=\"sym\">\\(T_{1/2}\\)</td><td>Waktu Paruh (*Half-Life*)</td><td class=\"unit\">Satuan Waktu (jam, tahun, dll.)</td></tr>\n  </tbody>\n</table>"
+          "title": "Pertumbuhan dan peluruhan",
+          "html": "\\[N = N_0 (1 + p)^n\\]\n\\[N = N_0 (1 - p)^n\\]\n<p>\\(N_0\\) nilai awal, \\(p\\) perubahan setiap periode dalam desimal, dan \\(n\\) banyak periode. Yang atas untuk tumbuh, yang bawah untuk meluruh.</p>"
         },
         {
-          "type": "callout",
-          "variant": "info",
-          "title": "Persentase pertumbuhan",
-          "html": "<p>Jika suatu besaran tumbuh r% setiap periode, maka \\(b = 1 + \\tfrac{r}{100}\\). Jika berkurang r%, maka \\(b = 1 - \\tfrac{r}{100}\\). Contoh: populasi naik 2% per tahun berarti b = 1,02; obat berkurang 20% per jam berarti b = 0,8.</p>"
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Tentukan pengali dan periodenya",
+          "utama": true
         },
         {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Kadar obat dalam darah mula-mula 200 mg dan berkurang 20% setiap jam. Berapa kadarnya setelah 3 jam?</p>",
-          "steps": [
-            "b = 0,8.",
-            "200 × 0,8³ = 200 × 0,512 = 102,4 mg."
-          ],
-          "answer": "102,4 mg"
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Laptop bekas",
+              "question": "<p>Laptop seharga Rp8.000.000 susut 25% setiap tahun. Berapa nilainya setelah 3 tahun?</p>",
+              "steps": [
+                "<p>Setiap tahun tersisa 75%, jadi pengalinya 0,75.</p>",
+                "<p>Setelah 3 tahun: \\(8.000.000 \\times 0{,}75^3 = 8.000.000 \\times 0{,}421875\\).</p>",
+                "<p>Nilainya Rp3.375.000.</p>"
+              ]
+            },
+            {
+              "judul": "Kaca film",
+              "question": "<p>Setiap lapis kaca film meneruskan 70% cahaya. Berapa lapis paling sedikit supaya cahaya yang lolos kurang dari 30%?</p>",
+              "steps": [
+                "<p>Setelah 2 lapis, yang lolos \\(0{,}7^2 =\\) [[0,49]].</p>",
+                "<p>Setelah 3 lapis, yang lolos [[0,343]].</p>",
+                "<p>Setelah 4 lapis, yang lolos 0,2401. Jadi perlu [[4]] lapis.</p>"
+              ]
+            },
+            {
+              "judul": "Ragi roti",
+              "question": "<p>Sebanyak 300 sel ragi menjadi dua kali lipat setiap 90 menit. Berapa selnya setelah 6 jam?</p>",
+              "jawab": "4800",
+              "satuan": "sel",
+              "keliru": [
+                {
+                  "jawab": "2400",
+                  "html": "6 jam berisi 4 periode, bukan 3."
+                },
+                {
+                  "jawab": "19200",
+                  "html": "6 jam bukan 6 periode. Setiap periode 90 menit."
+                }
+              ],
+              "bahas": "\\(360 : 90 = 4\\) periode, jadi \\(300 \\times 2^4 = 4.800\\) sel."
+            }
+          ]
+        },
+        {
+          "type": "nyata",
+          "items": [
+            {
+              "judul": "Tabungan",
+              "ikon": "bank",
+              "html": "<p>Uang Rp2.000.000 dengan bunga 5% per tahun yang tidak diambil menjadi \\(2.000.000 \\times 1{,}05^2 =\\) Rp2.205.000 setelah 2 tahun. Bunga tahun kedua dihitung dari uang yang sudah bertambah.</p>"
+            },
+            {
+              "judul": "Batas waktu makanan",
+              "ikon": "jam",
+              "html": "<p>Dalam 2 jam, bakteri yang membelah setiap 20 menit sudah menjadi 64 kali semula. Karena itu makanan matang tidak boleh lama dibiarkan di suhu ruang.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Persen dan waktu"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Susutnya dikira tetap",
+              "salah": "Susut 10% selama 5 tahun berarti tersisa 50%",
+              "benar": "Tersisa \\(0{,}9^5\\), kira-kira 59%",
+              "html": "<p>Setiap tahun, 10%-nya dihitung dari nilai yang sudah lebih kecil.</p>"
+            },
+            {
+              "judul": "Persennya dijadikan pengali",
+              "salah": "Susut 30%, jadi dikali 0,3",
+              "benar": "Susut 30%, jadi dikali 0,7"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Harga sewa naik 8% setiap tahun. Pengalinya setiap tahun adalah&nbsp;…</p>",
+          "options": {
+            "A": "0,08",
+            "B": "1,08",
+            "C": "0,92",
+            "D": "1,8"
+          },
+          "answer": "B",
+          "hint": "Harga barunya 108% dari harga lama.",
+          "explanation": "\\(1 + 0{,}08 = 1{,}08\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Zat 160 gram tersisa setengahnya setiap 3 hari. Setelah 12 hari tersisa&nbsp;…</p>",
+          "options": {
+            "A": "40 gram",
+            "B": "20 gram",
+            "C": "10 gram",
+            "D": "5 gram"
+          },
+          "answer": "C",
+          "hint": "Hitung dulu ada berapa kali 3 hari.",
+          "explanation": "Ada 4 periode, jadi \\(160 \\times \\left(\\frac12\\right)^4 = 10\\) gram."
+        },
+        {
+          "type": "check",
+          "question": "<p>Kadar suatu zat 500&nbsp;mg dan tersisa 60% setiap jam. Kadarnya pertama kali di bawah 70&nbsp;mg setelah&nbsp;…</p>",
+          "options": {
+            "A": "2 jam",
+            "B": "3 jam",
+            "C": "5 jam",
+            "D": "4 jam"
+          },
+          "answer": "D",
+          "hint": "Kalikan 0,6 berulang-ulang dan catat setiap jamnya.",
+          "explanation": "Urutannya 300, 180, 108, lalu 64,8&nbsp;mg. Jadi setelah 4 jam."
         }
       ]
     },
     {
       "id": "persamaan-eksponensial-dasar",
-      "title": "Persamaan Eksponensial: Bentuk a^(f(x)) = a^(g(x)) dan a^(f(x)) = b^(f(x))",
-      "kind": "artikel",
-      "duration": "3 menit",
+      "title": "Persamaan Eksponen",
+      "kind": "simulasi",
+      "duration": "10 menit",
+      "ringkas": "Yang dicari bersembunyi di pangkat. Samakan basisnya, dan soalnya berubah menjadi persamaan biasa.",
+      "pola": "matematika",
+      "sampul": "gambar/neraca-delapan.webp",
+      "skrip": "pangkat",
+      "soal": [
+        [
+          4,
+          7
+        ]
+      ],
       "blocks": [
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Kapan Koloni Bakteri Tepat Mencapai 1 Juta?",
-          "html": "<p>Di laboratorium farmasi, seorang peneliti mengembangbiakkan bakteri uji coba yang jumlahnya berlipat dua setiap jam: \\(N(t) = 1.000 \\cdot 2^t\\). Untuk menguji efektivitas antibiotik, bakteri harus mencapai tepat 64.000 koloni.</p>\n<p>Peneliti harus menyelesaikan persamaan \\(1.000 \\cdot 2^t = 64.000 \\implies 2^t = 64\\). Bagaimana aturan aljabar eksponensial memungkinkan kita mencari nilai variabel yang tersembunyi di posisi pangkat?</p>"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Neraca yang seimbang"
         },
         {
-          "type": "callout",
-          "variant": "sejarah",
-          "title": "Kilas Balik Sejarah: Sifat Injektif Fungsi Eksponensial",
-          "html": "<div class=\"history-meta\">\n  <span class=\"h-tag\">Fokus: Teorema Ketunggalan Invers Aljabar</span>\n  <span class=\"h-tag\">Konsep: Fungsi Satu-ke-Satu (Injektif)</span>\n</div>\n<p>Dalam teori himpunan dan kalkulus, fungsi eksponensial \\(f(x) = a^x\\) (untuk \\(a > 0, a \\ne 1\\)) tergolong sebagai <b>fungsi injektif murni</b> (fungsi satu-ke-satu).</p>\n<p>Artinya, tidak ada dua input \\(x_1\\) dan \\(x_2\\) berbeda yang menghasilkan output nilai \\(y\\) yang sama. Karena sifat ketunggalan inilah, matematikawan dapat menarik kesimpulan pasti: jika dua bilangan berpangkat bernilai sama dan basisnya sama, maka pangkatnya **wajib sama persis**!</p>"
+          "type": "image",
+          "src": "gambar/neraca-delapan.webp",
+          "alt": "Neraca kuningan yang seimbang: satu balok bertuliskan 8 dan tiga balok bertuliskan 2",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
         },
         {
-          "type": "callout",
-          "variant": "definisi",
-          "title": "Definisi Konseptual: Tiga Kaidah Utama Persamaan Eksponensial",
-          "html": "<ol>\n  <li><b>Bentuk Basis Sama:</b> \\(a^{f(x)} = a^{g(x)} \\implies f(x) = g(x)\\). Samakan basis bilangan pokok di kedua ruas terlebih dahulu.</li>\n  <li><b>Bentuk Basis Berbeda Pangkat Sama:</b> \\(a^{f(x)} = b^{f(x)}\\) (dengan \\(a \\ne b\\)). Agar bernilai sama, pangkatnya wajib bernilai nol: \\(f(x) = 0\\), karena \\(a^0 = b^0 = 1\\).</li>\n  <li><b>Bentuk Kuadrat Eksponensial:</b> \\(A \\cdot (a^x)^2 + B \\cdot a^x + C = 0\\). Gunakan pemisalan variabel baru \\(y = a^x\\) untuk mengubahnya menjadi persamaan kuadrat biasa.</li>\n</ol>"
+          "type": "text",
+          "html": "<p>Balok 8 seimbang dengan \\(2 \\times 2 \\times 2\\). Jadi 8 hanyalah nama lain dari \\(2^3\\).</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Kalau \\(4^x = 8\\), berapa nilai \\(x\\)?</p>"
+        },
+        {
+          "type": "text",
+          "html": "<p>Pangkat 1 menghasilkan 4, dan pangkat 2 menghasilkan 16. Jadi jawabannya di antara 1 dan 2.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Geser sampai seimbang"
+        },
+        {
+          "type": "alat",
+          "nama": "timbang",
+          "title": "Cari nilai x",
+          "caption": "<p>Angka di balok adalah nilai setiap ruas.</p>",
+          "misi": [
+            {
+              "k": "satu",
+              "t": "Seimbangkan \\(2^x = 16\\)"
+            },
+            {
+              "k": "dua",
+              "t": "Seimbangkan \\(9^x = 27\\)"
+            },
+            {
+              "k": "tiga",
+              "t": "Seimbangkan \\(2^{x+3} = 4^x\\)"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Basis sama, pangkat pasti sama"
+        },
+        {
+          "type": "text",
+          "html": "<p>Grafik \\(2^x\\) selalu naik, jadi tidak pernah kembali ke nilai yang sama. Dua pangkat dengan basis yang sama hanya bisa sama besar kalau pangkatnya sama.</p>\n<p>Untuk \\(4^x = 8\\), tulis keduanya dengan basis 2: \\(2^{2x} = 2^3\\). Jadi \\(2x = 3\\) dan \\(x = \\frac32\\).</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Samakan basisnya"
         },
         {
           "type": "callout",
           "variant": "rumus",
-          "title": "Kaidah Penyelesaian Persamaan Eksponensial",
-          "html": "<div class=\"fc-display\">\n\\[ a^{f(x)} = a^{g(x)} \\implies f(x) = g(x) \\qquad (a > 0, \\; a \\ne 1) \\]\n\\[ a^{f(x)} = b^{f(x)} \\implies f(x) = 0 \\qquad (a \\ne b, \\; a, b > 0) \\]\n</div>\n<table class=\"var-table\">\n  <thead><tr><th>Tipe Persamaan</th><th>Langkah Solusi Kunci</th><th>Syarat Aljabar</th></tr></thead>\n  <tbody>\n    <tr><td class=\"sym\">\\(a^{f(x)} = a^{g(x)}\\)</td><td class=\"unit\">Samakan Pangkat: \\(f(x) = g(x)\\)</td><td>\\(a > 0, \\; a \\ne 1\\)</td></tr>\n    <tr><td class=\"sym\">\\(a^{f(x)} = b^{f(x)}\\)</td><td class=\"unit\">Nol-kan Pangkat: \\(f(x) = 0\\)</td><td>\\(a \\ne b\\)</td></tr>\n    <tr><td class=\"sym\">Bentuk Kuadrat</td><td class=\"unit\">Pemisalan \\(u = a^x \\implies A u^2 + B u + C = 0\\)</td><td>\\(u > 0\\) (Akar Positif)</td></tr>\n  </tbody>\n</table>"
+          "title": "Persamaan eksponen",
+          "html": "\\[a^{f(x)} = a^{g(x)}\\]\n\\[f(x) = g(x)\\]\n<p>Kalau baris pertama benar, baris kedua juga benar. Berlaku untuk \\(a &gt; 0\\) dan \\(a \\neq 1\\).</p>"
+        },
+        {
+          "type": "text",
+          "html": "<table><thead><tr><th class=\"tengah\">Basis</th><th>Pangkat yang perlu dikenali</th></tr></thead><tbody><tr><td class=\"tengah\">2</td><td>4, 8, 16, 32, 64, 128</td></tr><tr><td class=\"tengah\">3</td><td>9, 27, 81, 243</td></tr><tr><td class=\"tengah\">5</td><td>25, 125, 625</td></tr></tbody></table>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Tulis ulang, lalu coret basisnya",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Satu ruas berupa bilangan",
+              "question": "<p>Selesaikan \\(5^{x + 2} = 625\\).</p>",
+              "steps": [
+                "<p>\\(625 = 5^4\\).</p>",
+                "<p>Pangkatnya sama: \\(x + 2 = 4\\).</p>",
+                "<p>Jadi \\(x = 2\\).</p>"
+              ]
+            },
+            {
+              "judul": "Kedua basis berbeda",
+              "question": "<p>Selesaikan \\(25^x = 125^{x - 2}\\).</p>",
+              "steps": [
+                "<p>Tulis dengan basis 5: \\(5^{2x} = 5^{3(x - 2)}\\).</p>",
+                "<p>Pangkatnya \\(2x = 3x -\\) [[6]].</p>",
+                "<p>Jadi \\(x =\\) [[6]].</p>"
+              ]
+            },
+            {
+              "judul": "Hasilnya pecahan",
+              "question": "<p>Selesaikan \\(2^{x - 1} = \\dfrac18\\).</p>",
+              "jawab": "-2",
+              "keliru": [
+                {
+                  "jawab": "4",
+                  "html": "\\(\\frac18\\) adalah \\(2^{-3}\\), bukan \\(2^3\\)."
+                },
+                {
+                  "jawab": "-3",
+                  "html": "\\(-3\\) baru pangkatnya. Selesaikan \\(x - 1 = -3\\)."
+                }
+              ],
+              "bahas": "\\(\\frac18 = 2^{-3}\\), jadi \\(x - 1 = -3\\) dan \\(x = -2\\)."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Terlalu cepat menyamakan"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Pangkat disamakan sebelum basisnya",
+              "salah": "\\(4^x = 2^6\\), jadi \\(x = 6\\)",
+              "benar": "\\(2^{2x} = 2^6\\), jadi \\(x = 3\\)"
+            },
+            {
+              "judul": "Hanya sebagian pangkat yang dikalikan",
+              "salah": "\\(9^{x+1} = 3^{2x+1}\\)",
+              "benar": "\\(9^{x+1} = 3^{2x+2}\\)",
+              "html": "<p>Angka 2 dari \\(9 = 3^2\\) mengalikan seluruh pangkatnya.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "title": "Cek Pemahaman",
-          "question": "Nilai dari \\(^3\\log 54 + ^3\\log 18 - ^3\\log 12\\) adalah ....",
+          "question": "<p>Nilai \\(x\\) yang memenuhi \\(2^{3x} = 64\\) adalah&nbsp;…</p>",
           "options": {
             "A": "3",
-            "B": "4",
-            "C": "5",
-            "D": "2"
+            "B": "6",
+            "C": "2",
+            "D": "32"
+          },
+          "answer": "C",
+          "hint": "64 adalah 2 pangkat berapa?",
+          "explanation": "\\(64 = 2^6\\), jadi \\(3x = 6\\) dan \\(x = 2\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Nilai \\(x\\) yang memenuhi \\(9^{x - 1} = 3^x\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "1",
+            "B": "2",
+            "C": "\\(\\frac12\\)",
+            "D": "\\(-1\\)"
           },
           "answer": "B",
-          "hint": "Gunakan sifat: ^3log(54 × 18 / 12).",
-          "explanation": "54 × 18 / 12 = 54 × (3/2) = 27 × 3 = 81. Maka ^3log(81) = ^3log(3⁴) = 4."
+          "hint": "Tulis 9 sebagai \\(3^2\\), lalu kalikan dengan seluruh pangkatnya.",
+          "explanation": "\\(2(x - 1) = x\\), jadi \\(2x - 2 = x\\) dan \\(x = 2\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Nilai \\(x\\) yang memenuhi \\(7^{2x - 6} = 1\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "3",
+            "B": "0",
+            "C": "6",
+            "D": "\\(\\frac72\\)"
+          },
+          "answer": "A",
+          "hint": "Pangkat berapa yang hasilnya 1?",
+          "explanation": "\\(1 = 7^0\\), jadi \\(2x - 6 = 0\\) dan \\(x = 3\\)."
         }
       ]
     },
     {
       "id": "definisi-logaritma-invers-eksponen",
-      "title": "Konsep Dasar Logaritma sebagai Invers Operasi Eksponensial",
-      "kind": "artikel",
-      "duration": "6 menit",
+      "title": "Apa Itu Logaritma?",
+      "kind": "simulasi",
+      "duration": "10 menit",
+      "ringkas": "Enam belas peserta, dan setiap babak tersisa setengahnya. Berapa babak sampai juara? Pertanyaan itu punya nama sendiri.",
+      "pola": "matematika",
+      "sampul": "gambar/turnamen.webp",
+      "skrip": "pangkat",
+      "soal": [
+        [
+          5
+        ]
+      ],
       "blocks": [
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Mengapa Skala Gempa Richter Melonjak Begitu Dahsyat?",
-          "html": "<p>Di warta berita, kita sering mendengar laporan: \"Gempa bermagnitudo 6,0 mengguncang pesisir,\" lalu beberapa tahun kemudian: \"Gempa dahsyat bermagnitudo 8,0 meluluhlantakkan perkotaan.\" Bagi orang awam, angka 8 tampak hanya berselisih 2 angka dari angka 6.</p>\n<p>Namun secara geofisika, gempa magnitudo 8 melepaskan energi gelombang seismik <b>1.000 kali lipat lebih dahsyat</b> daripada gempa magnitudo 6! Mengapa skala gempa bumi, tingkat keasaman cairan lambung (pH), dan kenyaringan desibel audio menggunakan skala matematika khusus ini?</p>"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Berapa babak sampai juara?"
         },
         {
-          "type": "callout",
-          "variant": "sejarah",
-          "title": "Kilas Balik Sejarah: Perjuangan 20 Tahun John Napier Menyelamatkan Usia Para Astronom",
-          "html": "<div class=\"history-meta\">\n  <span class=\"h-tag\">Tokoh: John Napier dari Merchiston & Henry Briggs</span>\n  <span class=\"h-tag\">Tahun: 1614 M</span>\n  <span class=\"h-tag\">Karya: Mirifici Logarithmorum Canonis Descriptio</span>\n</div>\n<p>Pada abad ke-16, peradaban manusia menghadapi krisis sains: para astronom terhebat seperti Tycho Brahe dan Johannes Kepler harus mengalikan dan membagi angka-angka trigonometri orbit bintang yang memiliki 8 hingga 10 digit desimal secara manual di atas kertas selama berbulan-bulan. Kesalahan hitung yang kecil dapat membuat kapal pelayaran samudra tersesat di tengah lautan.</p>\n<p>Bangsawan Skotlandia bernama <b>John Napier</b> mendedikasikan <b>20 tahun hidupnya</b> untuk menemukan trik ajaib: bagaimana cara mengubah operasi perkalian yang luar biasa melelahkan (\\(A \\times B\\)) menjadi operasi penjumlahan yang sangat cepat (\\(a + b\\))?</p>\n<p>Melalui perbandingan deret geometrik dan deret aritmetika, Napier menemukan konsep yang ia namai **Logarithm** (dari bahasa Yunani: *logos* = rasio, dan *arithmos* = bilangan). Penemuan ini disambut suka cita di seluruh Eropa karena berhasil <i>\"memperpanjang usia para astronom dengan memangkas waktu kerja manual mereka menjadi sepersepuluh!\"</i></p>"
+          "type": "image",
+          "src": "gambar/turnamen.webp",
+          "alt": "Papan pertandingan sistem gugur dengan 16 peserta di kiri dan piala di kanan",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Dalam sistem gugur, setiap babak menyisakan setengah peserta: 16, 8, 4, 2, lalu 1. Jadi 16 peserta memerlukan 4 babak, karena \\(2^4 = 16\\).</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Kalau pesertanya 1.024, berapa babak yang diperlukan?</p>"
+        },
+        {
+          "type": "text",
+          "html": "<p>Di sini basis dan hasilnya diketahui. Yang ditanyakan <b>pangkatnya</b>.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Satu fakta, dua tulisan"
+        },
+        {
+          "type": "alat",
+          "nama": "balik",
+          "title": "Pangkat dan logaritma",
+          "caption": "<p>Warna yang sama menunjukkan bilangan yang sama.</p>",
+          "misi": [
+            {
+              "k": "tiga",
+              "t": "Temukan nilai \\({}^3\\!\\log 81\\)"
+            },
+            {
+              "k": "nol",
+              "t": "Buat logaritma yang hasilnya nol"
+            },
+            {
+              "k": "negatif",
+              "t": "Temukan nilai \\({}^5\\!\\log \\frac{1}{25}\\)"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Kebalikan dari memangkatkan"
+        },
+        {
+          "type": "text",
+          "html": "<p>Pembagian membatalkan perkalian. Logaritma membatalkan pemangkatan: ia bertanya <i>basisnya dipangkatkan berapa supaya menjadi bilangan ini?</i></p>\n\\[2^{10} = 1.024 \\quad \\text{ditulis juga} \\quad {}^2\\!\\log 1.024 = 10\\]\n<p>Jadi pertandingan dengan 1.024 peserta memerlukan 10 babak.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Tiga bilangan yang sama"
         },
         {
           "type": "callout",
           "variant": "definisi",
-          "title": "Definisi Konseptual: Logaritma sebagai Invers Operasi Eksponensial",
-          "html": "<p><b>Definisi Formal:</b> Logaritma adalah operasi invers (kebalikan) dari perpangkatan. Jika sebuah bilangan pokok \\(a\\) dipangkatkan dengan \\(c\\) menghasilkan \\(b\\), maka logaritma dari \\(b\\) pada basis \\(a\\) adalah \\(c\\):</p>\n\\[ ^a\\log b = c \\iff a^c = b \\]\n<p><b>Syarat Mutlak Validitas Keberadaan Logaritma:</b></p>\n<ul>\n  <li><b>Basis / Bilangan Pokok (\\(a\\)):</b> Wajib positif dan tidak boleh sama dengan satu (\\(a > 0\\) dan \\(a \\ne 1\\)).</li>\n  <li><b>Numerus (\\(b\\)):</b> Nilai yang dicari logaritmanya wajib bernilai positif riil (\\(b > 0\\)). Logaritma bilangan nol atau negatif tidak terdefinisi pada himpunan bilangan real.</li>\n  <li><b>Hasil Logaritma (\\(c\\)):</b> Nilai pangkat eksponen dapat berupa sembarang bilangan real (\\(c \\in \\mathbb{R}\\)).</li>\n</ul>"
+          "title": "Logaritma",
+          "html": "\\[{}^a\\!\\log b = c \\quad \\text{berarti} \\quad a^c = b\\]\n<p>\\(a\\) disebut basis, \\(b\\) disebut <b>numerus</b>, dan \\(c\\) hasil logaritmanya. Syaratnya \\(a &gt; 0\\), \\(a \\neq 1\\), dan \\(b &gt; 0\\).</p>"
         },
         {
-          "type": "callout",
-          "variant": "rumus",
-          "title": "Definisi Formal Logaritma",
-          "html": "<div class=\"fc-display\">\n\\[ ^a\\log b = c \\iff a^c = b \\qquad (a > 0, \\; a \\neq 1, \\; b > 0) \\]\n</div>\n<table class=\"var-table\">\n  <thead><tr><th>Simbol</th><th>Nama Unsur</th><th>Syarat Validitas Matematis</th></tr></thead>\n  <tbody>\n    <tr><td class=\"sym\">\\(a\\)</td><td>Basis (Bilangan Pokok)</td><td class=\"unit\">\\(a > 0\\) dan \\(a \\ne 1\\)</td></tr>\n    <tr><td class=\"sym\">\\(b\\)</td><td>Numerus (Nilai Argumen)</td><td class=\"unit\">\\(b > 0\\) (Wajib Positif)</td></tr>\n    <tr><td class=\"sym\">\\(c\\)</td><td>Hasil Logaritma (Eksponen)</td><td class=\"unit\">\\(c \\in \\mathbb{R}\\) (Sembarang Real)</td></tr>\n  </tbody>\n</table>"
+          "type": "text",
+          "html": "<p>Numerus tidak boleh nol atau negatif, karena basis positif dipangkatkan berapa pun hasilnya selalu positif. Kalau basisnya tidak ditulis, basisnya 10: \\(\\log 100 = 2\\).</p>"
         },
         {
-          "type": "example",
-          "title": "Contoh Soal: Konversi Eksponen-Logaritma dan Evaluasi Dasar",
-          "question": "<p>1. Ubah bentuk \\(2^5 = 32\\) dan \\(10^{-3} = 0{,}001\\) ke dalam notasi logaritma!<br>\n2. Hitunglah nilai dari \\({}^3\\log 81\\) dan \\({}^5\\log \\left(\\frac{1}{125}\\right)\\)!</p>",
-          "steps": [
-            "Bagian 1a: Basis = 2, hasil = 32, pangkat = 5  =>  \\({}^2\\log 32 = 5\\).",
-            "Bagian 1b: Basis = 10, hasil = 0,001, pangkat = -3  =>  \\(\\log 0{,}001 = -3\\).",
-            "Bagian 2a: Karena \\(3^4 = 81\\), maka \\({}^3\\log 81 = 4\\).",
-            "Bagian 2b: Karena \\(5^{-3} = \\frac{1}{125}\\), maka \\({}^5\\log \\left(\\frac{1}{125}\\right) = -3\\)."
-          ],
-          "answer": "\\({}^2\\log 32 = 5\\), \\(\\log 0{,}001 = -3\\); \\({}^3\\log 81 = 4\\), \\({}^5\\log \\left(\\frac{1}{125}\\right) = -3\\)."
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Tanyakan pangkatnya",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Bilangan bulat",
+              "question": "<p>Hitung \\({}^4\\!\\log 64\\).</p>",
+              "steps": [
+                "<p>Tanyakan: 4 pangkat berapa menjadi 64?</p>",
+                "<p>\\(4^3 = 64\\).</p>",
+                "<p>Jadi \\({}^4\\!\\log 64 = 3\\).</p>"
+              ]
+            },
+            {
+              "judul": "Pecahan",
+              "question": "<p>Hitung \\({}^3\\!\\log \\frac19\\).</p>",
+              "steps": [
+                "<p>\\(\\frac19\\) adalah 3 pangkat [[-2]].</p>",
+                "<p>Jadi \\({}^3\\!\\log \\frac19 =\\) [[-2]].</p>"
+              ]
+            },
+            {
+              "judul": "Hasilnya bukan bilangan bulat",
+              "question": "<p>Hitung \\({}^{25}\\!\\log 5\\). Tulis dalam bentuk desimal.</p>",
+              "jawab": "0,5",
+              "keliru": [
+                {
+                  "jawab": "2",
+                  "html": "Itu \\({}^5\\!\\log 25\\). Basisnya di sini 25."
+                },
+                {
+                  "jawab": "5",
+                  "html": "Logaritma menanyakan pangkat, bukan akarnya."
+                }
+              ],
+              "bahas": "\\(25^{\\frac12} = \\sqrt{25} = 5\\), jadi hasilnya 0,5."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Tiga bilangan yang tertukar"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Dikira pembagian",
+              "salah": "\\({}^2\\!\\log 16 = 8\\)",
+              "benar": "\\({}^2\\!\\log 16 = 4\\)",
+              "html": "<p>Yang ditanyakan pangkatnya: \\(2^4 = 16\\).</p>"
+            },
+            {
+              "judul": "Basis dan numerus tertukar",
+              "salah": "\\({}^3\\!\\log 9 = 2\\) berarti \\(9^2 = 3\\)",
+              "benar": "\\({}^3\\!\\log 9 = 2\\) berarti \\(3^2 = 9\\)"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "title": "Cek Pemahaman",
-          "question": "Nilai \\(x\\) yang memenuhi persamaan \\({}^x\\log 64 = 3\\) adalah ....",
+          "question": "<p>Bentuk logaritma dari \\(6^3 = 216\\) adalah&nbsp;…</p>",
           "options": {
-            "A": "2",
-            "B": "8",
-            "C": "16",
-            "D": "4"
+            "A": "\\({}^3\\!\\log 216 = 6\\)",
+            "B": "\\({}^6\\!\\log 3 = 216\\)",
+            "C": "\\({}^{216}\\!\\log 6 = 3\\)",
+            "D": "\\({}^6\\!\\log 216 = 3\\)"
           },
           "answer": "D",
-          "hint": "Ubah ke bentuk eksponen: x³ = 64. Bilangan berapa dipangkatkan 3 sama dengan 64?",
-          "explanation": "\\({}^x\\log 64 = 3 \\iff x^3 = 64 = 4^3 \\implies x = 4\\)."
+          "hint": "Hasil logaritma adalah pangkatnya.",
+          "explanation": "Basisnya 6, hasil pangkatnya 216, dan pangkatnya 3."
+        },
+        {
+          "type": "check",
+          "question": "<p>Nilai \\(\\log 0{,}001\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(-3\\)",
+            "B": "3",
+            "C": "\\(-2\\)",
+            "D": "0,3"
+          },
+          "answer": "A",
+          "hint": "Tanpa basis berarti basisnya 10.",
+          "explanation": "\\(0{,}001 = 10^{-3}\\), jadi logaritmanya \\(-3\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Yang <b>tidak</b> punya nilai adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\({}^5\\!\\log 1\\)",
+            "B": "\\({}^2\\!\\log \\frac14\\)",
+            "C": "\\({}^3\\!\\log (-9)\\)",
+            "D": "\\({}^{10}\\!\\log 10\\)"
+          },
+          "answer": "C",
+          "hint": "Lihat syarat numerusnya.",
+          "explanation": "\\(3^c\\) selalu positif, jadi tidak pernah menjadi \\(-9\\). Yang lain bernilai 0, \\(-2\\), dan 1."
         }
       ]
     },
     {
       "id": "sifat-dasar-operasi-logaritma",
-      "title": "Sifat-Sifat Operasi Logaritma 1: Penjumlahan, Pengurangan, dan Pangkat",
-      "kind": "artikel",
-      "duration": "5 menit",
+      "title": "Sifat-Sifat Logaritma",
+      "kind": "simulasi",
+      "duration": "11 menit",
+      "ringkas": "Dua mistar kayu bisa mengalikan bilangan hanya dengan digeser. Rahasianya, logaritma mengubah kali menjadi tambah.",
+      "pola": "matematika",
+      "sampul": "gambar/mistar-hitung.webp",
+      "skrip": "pangkat",
+      "lama": [
+        "persamaan-logaritma"
+      ],
+      "soal": [
+        [
+          12,
+          13
+        ]
+      ],
       "blocks": [
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Bagaimana Komputer Menghitung Perkalian Triliunan Angka Hanya dengan Penjumlahan?",
-          "html": "<p>Pernahkah kamu memikirkan bagaimana kalkulator saku dan prosesor komputer menghitung perkalian angka-angka raksasa berdigit ribuan? Operasi perkalian di tingkat sirkuit logika elektronika membutuhkan siklus prosesor yang jauh lebih lambat daripada operasi penjumlahan.</p>\n<p>Dengan menerapkan hukum logaritma, perkalian raksasa \\(x \\cdot y\\) diubah menjadi penjumlahan logaritma: \\(\\log(x \\cdot y) = \\log x + \\log y\\). Setelah dijumlahkan, hasilnya tinggal di-antilogaritma! Mengapa logaritma memiliki kemampuan ajaib menurunkan derajat operasi perkalian menjadi penjumlahan?</p>"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Mistar yang bisa mengalikan"
         },
         {
-          "type": "callout",
-          "variant": "sejarah",
-          "title": "Kilas Balik Sejarah: Henry Briggs dan Kelahiran Logaritma Biasa (Basis 10)",
-          "html": "<div class=\"history-meta\">\n  <span class=\"h-tag\">Tokoh: Henry Briggs & John Napier</span>\n  <span class=\"h-tag\">Tahun: 1617 M</span>\n  <span class=\"h-tag\">Karya: Logarithmorum Chilias Prima di London</span>\n</div>\n<p>Setelah membaca publikasi John Napier pada tahun 1614, profesor geometri Oxford <b>Henry Briggs</b> langsung berkuda ratusan kilometer menuju Skotlandia untuk menemui Napier. Briggs mengusulkan ide brilian: jadikan bilangan 10 sebagai basis standar logaritma, sehingga \\(\\log 10 = 1, \\log 100 = 2, \\log 1000 = 3\\).</p>\n<p>Briggs menghitung manual tabel logaritma 14 digit desimal untuk 30.000 bilangan pertama. Buku tabel Briggs menjadi *\"kitab suci\"* komputasi para insinyur, navigator kapal laut, dan ilmuwan di seluruh dunia selama lebih dari 350 tahun hingga kalkulator elektronik ditemukan pada tahun 1970-an!</p>"
+          "type": "image",
+          "src": "gambar/mistar-hitung.webp",
+          "alt": "Mistar hitung kayu dengan lidah yang digeser dan garis merah penunjuk",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
         },
         {
-          "type": "callout",
-          "variant": "definisi",
-          "title": "Definisi Konseptual: Tiga Hukum Pokok Operasi Logaritma",
-          "html": "<p>Untuk bilangan pokok \\(a > 0, a \\ne 1\\) dan numerus positif \\(b, c > 0\\), berlaku sifat-sifat dasar logaritma:</p>\n<ol>\n  <li><b>Sifat Perkalian (Penjumlahan Logaritma):</b>\n    \\[ ^a\\log(b \\cdot c) = \\,{}^a\\log b + \\,{}^a\\log c \\]\n  </li>\n  <li><b>Sifat Pembagian (Pengurangan Logaritma):</b>\n    \\[ ^a\\log\\left(\\frac{b}{c}\\right) = \\,{}^a\\log b - \\,{}^a\\log c \\]\n  </li>\n  <li><b>Sifat Pemangkatan Numerus:</b>\n    \\[ ^a\\log b^n = n \\cdot \\,{}^a\\log b \\]\n  </li>\n</ol>"
+          "type": "text",
+          "html": "<p>Sebelum ada kalkulator, insinyur mengalikan dengan menggeser mistar seperti ini. Perhatikan jarak angkanya: dari 1 ke 2 sama lebar dengan dari 2 ke 4, dan dari 4 ke 8.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Bagaimana menggeser mistar bisa menghasilkan perkalian?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Jumlahkan panjangnya"
+        },
+        {
+          "type": "alat",
+          "nama": "mistar",
+          "title": "Geser lidahnya",
+          "caption": "<p>Hasil kalinya dibaca di skala bawah, tepat di garis merah.</p>",
+          "misi": [
+            {
+              "k": "enam",
+              "t": "Hitung \\(2 \\times 3\\) dengan mistar"
+            },
+            {
+              "k": "sepuluh",
+              "t": "Hitung \\(2{,}5 \\times 4\\) dengan mistar"
+            },
+            {
+              "k": "bagi",
+              "t": "Hitung \\(9 : 3\\): geser ke 3, lalu cari angka yang garisnya jatuh di 9"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Jarak setiap angka dari ujung kiri adalah logaritmanya. Menyambung dua jarak berarti menjumlahkan logaritma, dan hasilnya jatuh di perkaliannya.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Karena logaritma adalah pangkat"
+        },
+        {
+          "type": "text",
+          "html": "<p>Misalkan \\({}^a\\!\\log b = m\\) dan \\({}^a\\!\\log c = n\\). Artinya \\(b = a^m\\) dan \\(c = a^n\\), jadi \\(bc = a^{m+n}\\). Pangkat untuk \\(bc\\) adalah \\(m + n\\).</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Kali, bagi, pangkat"
         },
         {
           "type": "callout",
           "variant": "rumus",
-          "title": "Sifat-Sifat Operasi Logaritma",
-          "html": "<div class=\"fc-display\">\n\\[ ^a\\log(b \\cdot c) = \\,{}^a\\log b + \\,{}^a\\log c, \\quad {}^a\\log\\left(\\frac{b}{c}\\right) = \\,{}^a\\log b - \\,{}^a\\log c, \\quad {}^a\\log b^n = n \\cdot \\,{}^a\\log b \\]\n</div>\n<table class=\"var-table\">\n  <thead><tr><th>Simbol</th><th>Arti / Keterangan Unsur</th><th>Syarat Validitas</th></tr></thead>\n  <tbody>\n    <tr><td class=\"sym\">\\(a\\)</td><td>Basis (Bilangan Pokok)</td><td class=\"unit\">\\(a > 0\\) dan \\(a \\ne 1\\)</td></tr>\n    <tr><td class=\"sym\">\\(b, c\\)</td><td>Numerus (Nilai yang Dihitung)</td><td class=\"unit\">\\(b > 0, \\; c > 0\\) (Wajib Positif)</td></tr>\n    <tr><td class=\"sym\">\\(n\\)</td><td>Pangkat Numerus</td><td class=\"unit\">\\(n \\in \\mathbb{R}\\)</td></tr>\n  </tbody>\n</table>"
+          "title": "Sifat logaritma",
+          "html": "\\[{}^a\\!\\log (bc) = {}^a\\!\\log b + {}^a\\!\\log c\\]\n\\[{}^a\\!\\log \\frac bc = {}^a\\!\\log b - {}^a\\!\\log c\\]\n\\[{}^a\\!\\log b^n = n \\times {}^a\\!\\log b\\]\n<p>Basisnya harus sama, dan semua numerusnya positif. Selain itu, \\({}^a\\!\\log a = 1\\) dan \\({}^a\\!\\log 1 = 0\\).</p>"
         },
         {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Diketahui \\(\\log 2 = 0{,}301\\) dan \\(\\log 3 = 0{,}477\\). Hitung \\(\\log 72\\).</p>",
-          "steps": [
-            "Uraikan 72 menjadi faktor prima: \\(72 = 2^3 \\times 3^2\\).",
-            "Sifat perkalian dan pangkat: \\(\\log 72 = 3\\log 2 + 2\\log 3\\).",
-            "\\(3(0{,}301) + 2(0{,}477) = 0{,}903 + 0{,}954 = 1{,}857\\)."
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Gabungkan atau pecahkan",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Digabung",
+              "question": "<p>Hitung \\({}^3\\!\\log 54 - {}^3\\!\\log 6 + {}^3\\!\\log 3\\).</p>",
+              "steps": [
+                "<p>Kurang menjadi bagi, tambah menjadi kali: \\({}^3\\!\\log \\frac{54 \\times 3}{6}\\).</p>",
+                "<p>\\(\\frac{162}{6} = 27\\).</p>",
+                "<p>\\({}^3\\!\\log 27 = 3\\).</p>"
+              ]
+            },
+            {
+              "judul": "Dipecah",
+              "question": "<p>Diketahui \\(\\log 2 \\approx 0{,}301\\) dan \\(\\log 3 \\approx 0{,}477\\). Hitung \\(\\log 18\\).</p>",
+              "steps": [
+                "<p>\\(18 = 2 \\times 3^2\\), jadi \\(\\log 18 = \\log 2 + 2 \\log 3\\).</p>",
+                "<p>\\(2 \\log 3 \\approx\\) [[0,954]].</p>",
+                "<p>Jadi \\(\\log 18 \\approx\\) [[1,255]].</p>"
+              ]
+            },
+            {
+              "judul": "Mencari numerusnya",
+              "question": "<p>Selesaikan \\({}^2\\!\\log x + {}^2\\!\\log 5 = {}^2\\!\\log 40\\).</p>",
+              "jawab": "8",
+              "keliru": [
+                {
+                  "jawab": "35",
+                  "html": "Logaritma dijumlahkan berarti numerusnya dikali: \\(5x = 40\\)."
+                },
+                {
+                  "jawab": "200",
+                  "html": "\\(5x = 40\\), jadi \\(x\\) dibagi, bukan dikali."
+                }
+              ],
+              "bahas": "\\({}^2\\!\\log 5x = {}^2\\!\\log 40\\), jadi \\(5x = 40\\) dan \\(x = 8\\). Numerusnya positif, jadi boleh."
+            }
+          ]
+        },
+        {
+          "type": "cerita",
+          "panel": [
+            {
+              "judul": "1614 · Hobi yang menghemat waktu",
+              "src": "gambar/meja-napier.webp",
+              "alt": "Buku berisi kolom angka terbuka di meja, dengan lilin dan pena bulu",
+              "ukuran": [
+                1440,
+                760
+              ],
+              "html": "<p>John Napier belajar matematika sebagai hobi. Ia kesal karena mengalikan bilangan besar sangat lama, jadi ia menyusun tabel logaritma: cari dua angka di tabel, jumlahkan, lalu baca hasil kalinya.</p>"
+            },
+            {
+              "judul": "1615 · Perjalanan empat hari",
+              "src": "gambar/surat-briggs.webp",
+              "alt": "Surat bertulis tangan dengan segel lilin merah, pena bulu, dan jam pasir",
+              "ukuran": [
+                1440,
+                760
+              ],
+              "html": "<p>Henry Briggs begitu kagum sampai pergi dari London ke Edinburgh untuk bertemu Napier. Mereka sepakat memakai basis 10 dengan \\(\\log 1 = 0\\), seperti yang kita pakai sekarang.</p>"
+            },
+            {
+              "judul": "1632 · Dari tabel ke mistar",
+              "src": "gambar/dua-mistar.webp",
+              "alt": "Dua mistar kuning gading berskala logaritma yang disandingkan di meja",
+              "ukuran": [
+                1440,
+                760
+              ],
+              "html": "<p>William Oughtred menempelkan dua mistar berskala logaritma. Angkanya tidak perlu dijumlahkan lagi, cukup digeser.</p>"
+            }
           ],
-          "answer": "1,857"
+          "sumber": "Sumber: MacTutor, Universitas St Andrews, tentang <a href=\"https://mathshistory.st-andrews.ac.uk/Biographies/Napier/\">Napier</a>, <a href=\"https://mathshistory.st-andrews.ac.uk/Biographies/Briggs/\">Briggs</a>, dan <a href=\"https://mathshistory.st-andrews.ac.uk/Biographies/Oughtred/\">Oughtred</a>."
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Sifat yang tidak ada"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Memecah penjumlahan",
+              "salah": "\\(\\log (2 + 3) = \\log 2 + \\log 3\\)",
+              "benar": "\\(\\log (2 \\times 3) = \\log 2 + \\log 3\\)"
+            },
+            {
+              "judul": "Pembagian dua logaritma",
+              "salah": "\\(\\frac{\\log 8}{\\log 2} = \\log 4\\)",
+              "benar": "\\(\\log \\frac82 = \\log 8 - \\log 2\\)"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Nilai \\({}^{2}\\log 40 - {}^{2}\\log 5\\) adalah ....",
+          "question": "<p>Nilai \\({}^6\\!\\log 9 + {}^6\\!\\log 4\\) adalah&nbsp;…</p>",
           "options": {
-            "A": "35",
-            "B": "8",
-            "C": "3",
-            "D": "5"
+            "A": "6",
+            "B": "2",
+            "C": "36",
+            "D": "13"
+          },
+          "answer": "B",
+          "hint": "Tambah menjadi kali.",
+          "explanation": "\\({}^6\\!\\log 36 = 2\\), karena \\(6^2 = 36\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Jika \\(\\log 2 \\approx 0{,}301\\), nilai \\(\\log 5\\) kira-kira&nbsp;…</p>",
+          "options": {
+            "A": "0,602",
+            "B": "1,301",
+            "C": "0,699",
+            "D": "1,505"
           },
           "answer": "C",
-          "explanation": "Sifat pengurangan: ²log 40 − ²log 5 = ²log (40 : 5) = ²log 8 = 3."
+          "hint": "5 adalah 10 dibagi 2.",
+          "explanation": "\\(\\log 5 = \\log 10 - \\log 2 \\approx 1 - 0{,}301 = 0{,}699\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Bentuk \\({}^2\\!\\log 8^5\\) sama dengan&nbsp;…</p>",
+          "options": {
+            "A": "15",
+            "B": "8",
+            "C": "40",
+            "D": "243"
+          },
+          "answer": "A",
+          "hint": "Pangkatnya turun menjadi pengali.",
+          "explanation": "\\(5 \\times {}^2\\!\\log 8 = 5 \\times 3 = 15\\)."
         }
       ]
     },
     {
       "id": "sifat-lanjutan-logaritma",
-      "title": "Sifat-Sifat Operasi Logaritma 2: Perubahan Basis dan Perkalian Rantai",
-      "kind": "artikel",
-      "duration": "5 menit",
+      "title": "Mengganti Basis",
+      "kind": "simulasi",
+      "duration": "10 menit",
+      "ringkas": "Kalkulatormu hanya punya tombol log basis 10. Dengan satu pembagian, tombol itu cukup untuk semua basis.",
+      "pola": "matematika",
+      "sampul": "gambar/kalkulator-log.webp",
+      "skrip": "pangkat",
+      "soal": [
+        [
+          15
+        ]
+      ],
       "blocks": [
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Bagaimana Mesin Pencari dan Algoritma Mengganti Basis Logaritma?",
-          "html": "<p>Kalkulator ilmiah umumnya hanya memiliki tombol `log` (basis 10) dan `ln` (basis \\(e\\)). Jika kamu disuruh menghitung \\({}^2\\log 50\\) atau \\({}^7\\log 200\\), tombol mana yang harus kamu tekan?</p>\n<p>Dalam ilmu komputer dan teori graf algoritma Google, analisis kompleksitas waktu komputasi sering kali berpindah dari basis biner (\\(\\log_2\\)) ke basis natural (\\(\\ln\\)). Mengapa ada aturan perubahan basis yang menjamin bahwa semua basis logaritma saling terhubung secara proporsional?</p>"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Tombolnya cuma satu"
         },
         {
-          "type": "callout",
-          "variant": "sejarah",
-          "title": "Kilas Balik Sejarah: Leonhard Euler dan Standarisasi Basis Logaritma",
-          "html": "<div class=\"history-meta\">\n  <span class=\"h-tag\">Tokoh: Leonhard Euler</span>\n  <span class=\"h-tag\">Tahun: 1748 M</span>\n  <span class=\"h-tag\">Karya: Introductio in analysin infinitorum di Basel</span>\n</div>\n<p>Pada tahun 1748, matematikawan Swiss paling produktif sepanjang masa, <b>Leonhard Euler</b>, membuktikan teorema perubahan basis logaritma dan menghubungkan logaritma dengan konstanta bilangan Euler \\(e \\approx 2{,}71828\\dots\\).</p>\n<p>Euler membuktikan bahwa logaritma pada sembarang basis \\(a\\) hanyalah kelipatan proporsional konstan dari logaritma pada basis lain \\(p\\): \\({}^a\\log b = \\frac{^p\\log b}{^p\\log a}\\). Dengan teorema ini, kita cukup memiliki satu tabel basis saja untuk menghitung logaritma basis apa pun di dunia!</p>"
+          "type": "image",
+          "src": "gambar/kalkulator-log.webp",
+          "alt": "Kalkulator dengan satu tombol log jingga, di sebelah catatan bertuliskan log 60 basis 5",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
         },
         {
-          "type": "callout",
-          "variant": "definisi",
-          "title": "Definisi Konseptual: Kaidah Perubahan Basis dan Aturan Rantai",
-          "html": "<ol>\n  <li><b>Perubahan Basis Sembarang:</b> \\({}^a\\log b = \\frac{^p\\log b}{^p\\log a}\\) (dengan \\(p > 0, p \\ne 1\\)). Khususnya jika memilih \\(p = b\\), didapat: \\({}^a\\log b = \\frac{1}{^b\\log a}\\).</li>\n  <li><b>Perpangkatan Basis dan Numerus:</b> \\(^{a^m}\\log b^n = \\frac{n}{m} \\cdot \\,{}^a\\log b\\). Pangkat numerus menjadi pengali pembilang, dan pangkat basis menjadi pembagi penyebut.</li>\n  <li><b>Aturan Perkalian Rantai:</b> \\({}^a\\log b \\cdot \\,{}^b\\log c = \\,{}^a\\log c\\). Suku numerus yang sama dengan basis suku berikutnya dapat \"dicoret\" menyambung.</li>\n</ol>"
+          "type": "text",
+          "html": "<p>Kamu perlu \\({}^5\\!\\log 60\\). Karena \\(5^2 = 25\\) dan \\(5^3 = 125\\), nilainya pasti di antara 2 dan 3. Namun, tombol di kalkulator hanya untuk basis 10.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Bagaimana mendapatkan logaritma basis 5 dari tombol basis 10?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Ukur dengan batang lain"
+        },
+        {
+          "type": "alat",
+          "nama": "basis",
+          "title": "Berapa kali muat?",
+          "caption": "<p>Batang biru adalah \\(\\log a\\). Batang jingga adalah \\(\\log b\\) yang diulang.</p>",
+          "misi": [
+            {
+              "k": "sepuluh",
+              "t": "Cari nilai \\({}^2\\!\\log 10\\)"
+            },
+            {
+              "k": "tujuh",
+              "t": "Dengan basis 7, cari numerus yang hasilnya tepat 2"
+            },
+            {
+              "k": "setengah",
+              "t": "Temukan pasangan basis dan numerus yang hasilnya tepat 1,5"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Turunkan pangkatnya"
+        },
+        {
+          "type": "text",
+          "html": "<p>Misalkan \\({}^5\\!\\log 60 = x\\), jadi \\(5^x = 60\\). Ambil \\(\\log\\) di kedua ruas, lalu turunkan pangkatnya:</p>\n\\[x \\log 5 = \\log 60\\]\n\\[x = \\frac{\\log 60}{\\log 5} \\approx \\frac{1{,}778}{0{,}699} \\approx 2{,}54\\]\n<p>Basis barunya bebas, asalkan sama di atas dan di bawah.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Tiga akibatnya"
         },
         {
           "type": "callout",
           "variant": "rumus",
-          "title": "Sifat Lanjutan: Perubahan Basis & Perkalian Rantai",
-          "html": "<div class=\"fc-display\">\n\\[ ^a\\log b = \\frac{^p\\log b}{^p\\log a} = \\frac{1}{^b\\log a}, \\qquad {}^{a^m}\\log b^n = \\frac{n}{m} \\cdot \\,{}^a\\log b, \\qquad {}^a\\log b \\cdot \\,{}^b\\log c = \\,{}^a\\log c \\]\n</div>\n<table class=\"var-table\">\n  <thead><tr><th>Sifat Lanjutan</th><th>Formula Aljabar</th><th>Aplikasi Praktis</th></tr></thead>\n  <tbody>\n    <tr><td class=\"sym\">Ganti Basis</td><td class=\"unit\">\\({}^a\\log b = \\frac{\\log b}{\\log a}\\)</td><td>Menghitung di kalkulator via basis 10</td></tr>\n    <tr><td class=\"sym\">Pangkat Dobel</td><td class=\"unit\">\\({}^{a^m}\\log b^n = \\frac{n}{m} \\,{}^a\\log b\\)</td><td>Menyederhanakan basis non-prima (misal \\({}^8\\log 32\\))</td></tr>\n    <tr><td class=\"sym\">Rantai Silang</td><td class=\"unit\">\\({}^a\\log b \\cdot \\,{}^b\\log c = \\,{}^a\\log c\\)</td><td>Menyederhanakan perkalian antar-logaritma</td></tr>\n  </tbody>\n</table>"
+          "title": "Mengganti basis",
+          "html": "\\[{}^a\\!\\log b = \\frac{{}^p\\!\\log b}{{}^p\\!\\log a}\\]\n\\[{}^a\\!\\log b = \\frac{1}{{}^b\\!\\log a}\\]\n\\[{}^a\\!\\log b \\times {}^b\\!\\log c = {}^a\\!\\log c\\]\n<p>Basis baru \\(p\\) harus positif dan bukan 1.</p>"
         },
         {
-          "type": "callout",
-          "variant": "info",
-          "title": "Konsep Esensial",
-          "html": "<p>Sifat ^a log b = (log b)/(log a), ^a log b · ^b log c = ^a log c, dan a^(^a log b) = b.</p>"
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Kali, lalu ganti basis",
+          "utama": true
         },
         {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Sederhanakan \\({}^{2}\\log 9 \\cdot {}^{3}\\log 16\\).</p>",
-          "steps": [
-            "Tulis numerus sebagai pangkat: \\({}^{2}\\log 9 = {}^{2}\\log 3^2 = 2 \\cdot {}^{2}\\log 3\\) dan \\({}^{3}\\log 16 = 4 \\cdot {}^{3}\\log 2\\).",
-            "Hasil kalinya \\(8 \\cdot {}^{2}\\log 3 \\cdot {}^{3}\\log 2\\).",
-            "Perkalian rantai: \\({}^{2}\\log 3 \\cdot {}^{3}\\log 2 = {}^{2}\\log 2 = 1\\). Jadi hasilnya 8."
-          ],
-          "answer": "8"
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Rantai",
+              "question": "<p>Hitung \\({}^2\\!\\log 5 \\times {}^5\\!\\log 16\\).</p>",
+              "steps": [
+                "<p>Numerus yang pertama sama dengan basis yang kedua, jadi keduanya menyambung.</p>",
+                "<p>Hasilnya \\({}^2\\!\\log 16 = 4\\).</p>"
+              ]
+            },
+            {
+              "judul": "Menyatakan dengan huruf",
+              "question": "<p>Diketahui \\({}^2\\!\\log 7 = q\\). Nyatakan \\({}^2\\!\\log 56\\) dalam \\(q\\).</p>",
+              "steps": [
+                "<p>\\(56 = 8 \\times\\) [[7]].</p>",
+                "<p>\\({}^2\\!\\log 56 = {}^2\\!\\log 8 + {}^2\\!\\log 7\\), dan \\({}^2\\!\\log 8 =\\) [[3]].</p>",
+                "<p>Jadi hasilnya \\(3 + q\\).</p>"
+              ]
+            },
+            {
+              "judul": "Basis yang berbeda",
+              "question": "<p>Hitung \\({}^8\\!\\log 32\\) dengan mengganti ke basis 2. Tulis dua angka di belakang koma.</p>",
+              "jawab": "1,67",
+              "keliru": [
+                {
+                  "jawab": "4",
+                  "html": "4 adalah \\(32 : 8\\). Yang dibagi logaritmanya."
+                },
+                {
+                  "jawab": "0,6",
+                  "html": "Terbalik. Numerusnya di atas, basisnya di bawah."
+                }
+              ],
+              "bahas": "\\(\\frac{{}^2\\!\\log 32}{{}^2\\!\\log 8} = \\frac53 \\approx 1{,}67\\)."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Kalau basis soalnya tidak cocok dengan yang diketahui, gantilah dulu. Misalnya dari \\({}^2\\!\\log 7 = q\\), didapat \\({}^4\\!\\log 7 = \\frac{q}{{}^2\\!\\log 4} = \\frac q2\\).</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Bagi yang mana?"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Numerusnya yang dibagi",
+              "salah": "\\({}^4\\!\\log 64 = \\log \\frac{64}{4}\\)",
+              "benar": "\\({}^4\\!\\log 64 = \\frac{\\log 64}{\\log 4}\\)"
+            },
+            {
+              "judul": "Terbalik",
+              "salah": "\\({}^2\\!\\log 9 = \\frac{\\log 2}{\\log 9}\\)",
+              "benar": "\\({}^2\\!\\log 9 = \\frac{\\log 9}{\\log 2}\\)",
+              "html": "<p>Hasilnya harus lebih dari 3 karena \\(2^3 = 8\\). Periksa dengan perkiraan seperti ini.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Nilai \\({}^{4}\\log 8\\) adalah ....",
+          "question": "<p>Nilai \\({}^3\\!\\log 10 \\times \\log 9\\) adalah&nbsp;…</p>",
           "options": {
-            "A": "2",
-            "B": "\\(\\tfrac{3}{2}\\)",
-            "C": "\\(\\tfrac{2}{3}\\)",
-            "D": "\\(\\tfrac{1}{2}\\)"
+            "A": "9",
+            "B": "3",
+            "C": "30",
+            "D": "2"
+          },
+          "answer": "D",
+          "hint": "\\(\\log 9\\) berarti basisnya 10, jadi keduanya menyambung.",
+          "explanation": "\\({}^3\\!\\log 10 \\times {}^{10}\\!\\log 9 = {}^3\\!\\log 9 = 2\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Jika \\({}^5\\!\\log 3 = m\\), maka \\({}^5\\!\\log 75\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(2m\\)",
+            "B": "\\(25 + m\\)",
+            "C": "\\(2 + m\\)",
+            "D": "\\(25m\\)"
+          },
+          "answer": "C",
+          "hint": "75 adalah 25 kali 3.",
+          "explanation": "\\({}^5\\!\\log 25 + {}^5\\!\\log 3 = 2 + m\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Jika \\({}^2\\!\\log 3 = r\\), maka \\({}^3\\!\\log 2\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(-r\\)",
+            "B": "\\(\\frac1r\\)",
+            "C": "\\(r\\)",
+            "D": "\\(1 - r\\)"
           },
           "answer": "B",
-          "explanation": "4 = 2² dan 8 = 2³, jadi ⁴log 8 = ³⁄₂ · ²log 2 = 3/2."
-        }
-      ]
-    },
-    {
-      "id": "persamaan-logaritma",
-      "title": "Menyelesaikan Persamaan Logaritma dan Uji Syarat Numerus",
-      "kind": "artikel",
-      "duration": "5 menit",
-      "blocks": [
-        {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Jebakan Solusi Palsu yang Dapat Menggagalkan Sistem Radar",
-          "html": "<p>Dalam rekayasa sistem radar dan navigasi pesawat, persamaan logaritma sering digunakan untuk menyaring sinyal noise. Namun di balik penyelesaian persamaan aljabar logaritma, terdapat jebakan mematikan yang disebut **akar semu (solusi palsu)**.</p>\n<p>Secara aljabar manipulasi persamaan kuadrat, kamu mungkin mendapatkan dua solusi: \\(x = 5\\) dan \\(x = -2\\). Namun ketika disubstitusikan kembali, \\(x = -2\\) membuat numerus logaritma bernilai negatif, yang berarti persamaan meledak tak terdefinisi! Mengapa verifikasi syarat numerus adalah langkah hidup-mati dalam persamaan logaritma?</p>"
-        },
-        {
-          "type": "callout",
-          "variant": "sejarah",
-          "title": "Kilas Balik Sejarah: Syarat Batas Domain Real pada Fungsi Transendental",
-          "html": "<div class=\"history-meta\">\n  <span class=\"h-tag\">Fokus: Analisis Domain & Syarat Batas Aljabar</span>\n  <span class=\"h-tag\">Penting: Pencegahan Akar Palsu (Extraneous Roots)</span>\n</div>\n<p>Dalam sejarah matematika, penggabungan dua bentuk logaritma \\(\\log(x-2) + \\log(x+1) = \\log[(x-2)(x+1)]\\) secara visual memperluas domain fungsi. Pada bentuk perkalian \\((x-2)(x+1)\\), jika \\(x = -3\\), kedua faktor negatif menghasilkan nilai positif, sehingga perkaliannya terdefinisi.</p>\n<p>Namun pada bentuk aslinya, \\(\\log(-5)\\) sama sekali tidak terdefinisi pada bilangan real! Oleh karena itu, para ahli matematika mewajibkan aturan baku: **Uji syarat numerus selalu dilakukan pada BENTUK SOAL ASLI**, bukan pada bentuk hasil manipulasi aljabar.</p>"
-        },
-        {
-          "type": "callout",
-          "variant": "definisi",
-          "title": "Definisi Konseptual: Prosedur Baku Uji Syarat Numerus Positif",
-          "html": "<p><b>Langkah Standar Penyelesaian Persamaan Logaritma:</b></p>\n<ol>\n  <li><b>Tuliskan Syarat Numerus:</b> Setiap fungsi di dalam numerus wajib positif riil (\\(f(x) > 0\\) dan \\(g(x) > 0\\)).</li>\n  <li><b>Samakan Basis:</b> Ubah persamaan ke bentuk \\({}^a\\log f(x) = \\,{}^a\\log g(x)\\).</li>\n  <li><b>Selesaikan Numerus:</b> Tarik kesimpulan \\(f(x) = g(x)\\) dan cari nilai variabel \\(x\\).</li>\n  <li><b>Uji Solusi:</b> Masukkan nilai \\(x\\) ke dalam syarat numerus di langkah 1. Nilai \\(x\\) yang menghasilkan numerus \\(\\le 0\\) wajib <b>DIBUANG (bukan penyelesaian)</b>.</li>\n</ol>"
-        },
-        {
-          "type": "callout",
-          "variant": "rumus",
-          "title": "Kaidah Persamaan Logaritma dan Syarat Numerus",
-          "html": "<div class=\"fc-display\">\n\\[ ^a\\log f(x) = \\,{}^a\\log g(x) \\implies f(x) = g(x) \\qquad (\\text{Syarat Mutlak: } f(x) > 0 \\text{ dan } g(x) > 0) \\]\n</div>\n<table class=\"var-table\">\n  <thead><tr><th>Tahapan Analisis</th><th>Tindakan Matematis</th><th>Konsekuensi Logis</th></tr></thead>\n  <tbody>\n    <tr><td class=\"sym\">Tahap 1</td><td>Syarat Numerus Awal: \\(f(x) > 0, \\; g(x) > 0\\)</td><td>Menentukan daerah asal valid (domain)</td></tr>\n    <tr><td class=\"sym\">Tahap 2</td><td>Penyetaraan Aljabar: \\(f(x) = g(x)\\)</td><td>Menghasilkan kandidat solusi \\(x\\)</td></tr>\n    <tr><td class=\"sym\">Tahap 3</td><td>Uji Irisan Himpunan Penyelesaian</td><td>Membuang akar semu bernumerus negatif</td></tr>\n  </tbody>\n</table>"
-        },
-        {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Tentukan nilai \\(x\\) yang memenuhi persamaan logaritma berikut: \\(^2\\log(x + 2) + ^2\\log(x - 2) = 5\\)!</p>",
-          "steps": [
-            "Terapkan sifat penjumlahan logaritma dengan basis sama: \\({}^a\\!\\log b + {}^a\\!\\log c = {}^a\\!\\log (b \\times c)\\).",
-            "Gabungkan ruas kiri: \\({}^2\\!\\log [(x + 2)(x - 2)] = 5\\), sehingga \\({}^2\\!\\log (x^2 - 4) = 5\\).",
-            "Ubah ke bentuk pangkat: \\(x^2 - 4 = 2^5 = 32\\).",
-            "Selesaikan persamaannya: \\(x^2 = 36\\), sehingga \\(x = 6\\) atau \\(x = -6\\).",
-            "Uji syarat numerus, yaitu harus positif. Untuk \\(x = 6\\), nilai \\(6 + 2 &gt; 0\\) dan \\(6 - 2 &gt; 0\\), jadi memenuhi. Untuk \\(x = -6\\), nilai \\(-6 + 2 = -4 &lt; 0\\), jadi tidak memenuhi."
-          ],
-          "answer": "Nilai \\(x\\) yang memenuhi persamaan logaritma tersebut adalah \\(x = 6\\)."
+          "hint": "Basis dan numerusnya bertukar tempat.",
+          "explanation": "\\({}^3\\!\\log 2 = \\frac{1}{{}^2\\!\\log 3} = \\frac1r\\)."
         }
       ]
     },
     {
       "id": "aplikasi-logaritma-kehidupan",
-      "title": "Aplikasi Nyata Logaritma: Skala pH Kimia, Skala Richter Gempa, dan Desibel",
-      "kind": "artikel",
-      "duration": "5 menit",
+      "title": "Mencari Waktunya",
+      "kind": "simulasi",
+      "duration": "14 menit",
+      "ringkas": "Kapan tabunganmu menjadi dua kali lipat? Waktunya ada di pangkat, dan logaritma mengambilnya dari sana.",
+      "pola": "matematika",
+      "sampul": "gambar/tabungan-tumbuh.webp",
+      "skrip": "pangkat",
+      "soal": [
+        [
+          16,
+          20
+        ]
+      ],
       "blocks": [
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Dari Suara Daun Gugur hingga Gemuruh Roket",
-          "html": "<p>Telinga manusia sanggup mendeteksi suara desau daun yang jatuh dengan intensitas \\(10^{-12}\\text{ Watt/m}^2\\), dan masih mampu bertahan mendengar gemuruh mesin jet roket berkekuatan \\(100\\text{ Watt/m}^2\\)—sebuah rentang intensitas sebesar <b>1.000.000.000.000.000 kali lipat</b>!</p>\n<p>Jika kita memplot grafik telinga manusia pada kertas grafik biasa, skala linear tidak akan pernah sanggup menampung angka-angka tersebut. Di sinilah fungsi logaritma bekerja sebagai kompresor cerdas realitas alam semesta.</p>"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Kapan sampai?"
         },
         {
-          "type": "callout",
-          "variant": "sejarah",
-          "title": "Kilas Balik Sejarah: Sørensen (1909) dan Charles Richter (1935)",
-          "html": "<div class=\"history-meta\">\n  <span class=\"h-tag\">Tokoh: Søren Sørensen & Charles Richter</span>\n  <span class=\"h-tag\">Tahun: 1909 – 1935 M</span>\n  <span class=\"h-tag\">Penerapan: Biokimia Carlsberg & Seismologi California</span>\n</div>\n<p>Pada tahun 1909, ahli biokimia Denmark <b>Søren Sørensen</b> sedang meneliti enzim fermentasi bir di Laboratorium Carlsberg. Ia pusing karena konsentrasi ion hidrogen \\([H^+]\\) cairan bervariasi dari \\(10^{-1}\\) M hingga \\(10^{-14}\\) M. Sørensen mencetuskan ide: ambil tanda negatif logaritma basis 10 (\\(\\text{pH} = -\\log[H^+]\\)), sehingga angka jeluk tersebut termampatkan menjadi skala bersih 1 hingga 14!</p>\n<p>Dua puluh enam tahun kemudian (1935), seismolog Caltech <b>Charles Richter</b> dihadapkan pada dilema serupa di California: gempa mikro dan gempa sesar San Andreas menghasilkan goresan jarum seismometer yang berbeda jutaan kali lipat. Richter mengadaptasi teknik logaritma Sørensen untuk menciptakan Skala Magnitudo Richter yang kita gunakan hingga kini.</p>"
+          "type": "image",
+          "src": "gambar/tabungan-tumbuh.webp",
+          "alt": "Lima tumpukan koin yang makin tinggi dengan tunas di atasnya, di sebelah celengan",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
         },
         {
-          "type": "callout",
-          "variant": "definisi",
-          "title": "Definisi Konseptual: Tiga Formula Utama Pemodelan Logaritma",
-          "html": "<ol>\n  <li><b>Skala Magnitudo Seismik (Gempa Bumi):</b>\n    \\[ M = \\log\\left(\\frac{A}{A_0}\\right) \\]\n    Setiap kenaikan 1 skala Richter merepresentasikan kenaikan amplitudo gelombang seismik sebesar \\(10^1 = 10\\) kali lipat dan pelepasan energi sekitar \\(10^{1{,}5} \\approx 31{,}6\\) kali lipat.\n  </li>\n  <li><b>Tingkat Keasaman Larutan Kimia:</b>\n    \\[ \\text{pH} = -\\log[H^+] \\]\n    Larutan ber-pH 3 memiliki konsentrasi ion hidrogen 10 kali lebih pekat daripada larutan ber-pH 4.\n  </li>\n  <li><b>Taraf Intensitas Bunyi (Desibel):</b>\n    \\[ TI = 10 \\log\\left(\\frac{I}{I_0}\\right) \\quad (\\text{dB}), \\quad I_0 = 10^{-12}\\text{ W/m}^2 \\]\n  </li>\n</ol>"
+          "type": "text",
+          "html": "<p>Tabungan dengan bunga 5% per tahun dikali 1,05 setiap tahun. Setelah 2 tahun baru menjadi 1,1025 kali semula.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Setelah berapa tahun tabungannya menjadi dua kali lipat?</p>"
+        },
+        {
+          "type": "text",
+          "html": "<p>Persamaannya \\(1{,}05^t = 2\\). Basisnya tidak bisa disamakan seperti di pelajaran 8.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Tempat garisnya bertemu"
+        },
+        {
+          "type": "alat",
+          "nama": "tabung",
+          "title": "Kejar tujuannya",
+          "caption": "<p>Garis putus-putus adalah tujuannya.</p>",
+          "misi": [
+            {
+              "k": "tiga",
+              "t": "Dengan bunga 6%, cari waktu sampai tiga kali lipat"
+            },
+            {
+              "k": "cepat",
+              "t": "Cari bunga yang membuat tabungan dua kali lipat dalam kurang dari 6 tahun"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Turunkan t dari pangkat"
+        },
+        {
+          "type": "text",
+          "html": "<p>Ambil \\(\\log\\) di kedua ruas:</p>\n\\[\\log 1{,}05^t = \\log 2 \\quad \\text{jadi} \\quad t \\times \\log 1{,}05 = \\log 2\\]\n<p>Sekarang \\(t\\) sudah di bawah, dan tinggal dibagi: \\(t \\approx \\frac{0{,}301}{0{,}0212} \\approx 14{,}2\\) tahun.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Waktu untuk berlipat"
         },
         {
           "type": "callout",
           "variant": "rumus",
-          "title": "Formula Aplikasi Nyata Skala Logaritmik",
-          "html": "<div class=\"fc-display\">\n\\[ M = \\log\\left(\\frac{A}{A_0}\\right), \\qquad \\text{pH} = -\\log[H^+], \\qquad TI = 10 \\log\\left(\\frac{I}{I_0}\\right) \\text{ dB} \\]\n</div>\n<table class=\"var-table\">\n  <thead><tr><th>Besaran Fisika / Kimia</th><th>Rumus Pemodelan Logaritma</th><th>Keterangan Ambang Batas Acuan</th></tr></thead>\n  <tbody>\n    <tr><td class=\"sym\">Magnitudo Gempa (\\(M\\))</td><td class=\"unit\">\\(M = \\log(A / A_0)\\)</td><td>\\(A_0\\) = amplitudo standar gempa mikro</td></tr>\n    <tr><td class=\"sym\">Derajat Asam (\\(\\text{pH}\\))</td><td class=\"unit\">\\(\\text{pH} = -\\log[H^+]\\)</td><td>\\([H^+]\\) = molaritas konsentrasi ion hidrogen</td></tr>\n    <tr><td class=\"sym\">Taraf Intensitas (\\(TI\\))</td><td class=\"unit\">\\(TI = 10\\log(I / I_0)\\)</td><td>\\(I_0 = 10^{-12}\\text{ W/m}^2\\) (ambang pendengaran manusia)</td></tr>\n  </tbody>\n</table>"
+          "title": "Mencari waktu",
+          "html": "\\[a^t = k \\quad \\text{maka} \\quad t = \\frac{\\log k}{\\log a}\\]\n<p>\\(a\\) adalah pengali setiap periode, dan \\(k\\) adalah berapa kali lipat tujuannya.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Kali lipat dulu, lalu log",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Yang tumbuh",
+              "question": "<p>Kabar menyebar tiga kali lipat setiap hari. Berapa hari sampai 200 kali semula? (\\(\\log 2 \\approx 0{,}301\\) dan \\(\\log 3 \\approx 0{,}477\\))</p>",
+              "steps": [
+                "<p>Persamaannya \\(3^t = 200\\).</p>",
+                "<p>\\(\\log 200 = \\log 2 + \\log 100 \\approx 2{,}301\\).</p>",
+                "<p>\\(t \\approx \\frac{2{,}301}{0{,}477} \\approx 4{,}8\\) hari.</p>"
+              ]
+            },
+            {
+              "judul": "Yang tumbuh dengan persen",
+              "question": "<p>Penduduk bertambah 7% per tahun. Kapan menjadi dua kali lipat? (\\(\\log 1{,}07 \\approx 0{,}0294\\))</p>",
+              "steps": [
+                "<p>Pengalinya [[1,07]].</p>",
+                "<p>\\(t \\approx \\frac{0{,}301}{0{,}0294}\\), kira-kira [[10,2]] tahun.</p>"
+              ]
+            },
+            {
+              "judul": "Yang meluruh",
+              "question": "<p>Zat tersisa 80% setiap jam. Berapa jam sampai tersisa seperlimanya? (\\(\\log 0{,}2 \\approx -0{,}699\\) dan \\(\\log 0{,}8 \\approx -0{,}097\\))</p>",
+              "jawab": "7,2",
+              "satuan": "jam",
+              "keliru": [
+                {
+                  "jawab": "4",
+                  "html": "Itu \\(0{,}8 : 0{,}2\\). Yang dibagi logaritmanya."
+                },
+                {
+                  "jawab": "0,14",
+                  "html": "Terbalik. \\(\\log 0{,}2\\) di atas."
+                }
+              ],
+              "bahas": "\\(0{,}8^t = 0{,}2\\), jadi \\(t \\approx \\frac{-0{,}699}{-0{,}097} \\approx 7{,}2\\) jam. Minusnya saling menghapus."
+            }
+          ]
+        },
+        {
+          "type": "h",
+          "level": 3,
+          "text": "Skala untuk angka yang jauh berbeda"
+        },
+        {
+          "type": "image",
+          "src": "gambar/seismograf.webp",
+          "alt": "Seismograf mencatat getaran gempa sebagai garis merah di kertas gulung",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Getaran gempa besar bisa jutaan kali gempa kecil. Supaya mudah ditulis, yang dicatat hanya pangkatnya. Naik satu angka berarti sepuluh kali lipat.</p>"
+        },
+        {
+          "type": "alat",
+          "nama": "skala",
+          "title": "Naik satu angka, sepuluh kali lipat",
+          "caption": "<p>Atur dua nilai, lalu bandingkan.</p>",
+          "misi": [
+            {
+              "k": "ph",
+              "t": "Temukan dua pH yang keasamannya berbeda 1.000 kali"
+            },
+            {
+              "k": "gempa",
+              "t": "Bandingkan getaran gempa bermagnitudo 5 dan 7"
+            },
+            {
+              "k": "bunyi",
+              "t": "Bandingkan bunyi 60 dB dan 90 dB"
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "src": "gambar/gelas-ph.webp",
+          "alt": "Lima gelas dari cairan asam sampai basa dengan kertas pH di depannya",
+          "caption": "Ilustrasi. Angka di kertas adalah pH-nya.",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Sumber: USGS tentang <a href=\"https://www.usgs.gov/water-science-school/science/ph-and-water\">pH</a> dan <a href=\"https://www.usgs.gov/programs/earthquake-hazards/earthquake-magnitude-energy-release-and-shaking-intensity\">magnitudo gempa</a>, serta NIDCD tentang <a href=\"https://www.nidcd.nih.gov/health/how-sound-measured\">desibel</a>.</p>"
         },
         {
           "type": "callout",
           "variant": "info",
-          "title": "Konsep Esensial",
-          "html": "<p>Menghitung derajat keasaman pH = -log[H+], perbandingan energi gempa bumi, dan intensitas desibel taraf bunyi.</p>"
+          "title": "Catatan buku",
+          "html": "<p>Di halaman 32, satu baris menulis \\((1 + 0{,}5)^t\\) untuk bunga 5%. Yang benar \\((1 + 0{,}05)^t\\), seperti di baris lainnya.</p>"
         },
         {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Konsentrasi ion hidrogen sebuah larutan \\([H^+] = 2 \\times 10^{-4}\\) M. Dengan \\(\\log 2 = 0{,}301\\), berapa pH-nya?</p>",
-          "steps": [
-            "\\(\\text{pH} = -\\log(2 \\times 10^{-4}) = -(\\log 2 + \\log 10^{-4})\\).",
-            "\\(= -(0{,}301 - 4) = 3{,}699\\)."
-          ],
-          "answer": "pH ≈ 3,7 (asam)"
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Kali lipat dan selisih"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Memakai rupiah sebagai numerus",
+              "salah": "\\(t = \\frac{\\log 6.000.000}{\\log 1{,}05}\\) untuk uang Rp3.000.000 yang menjadi Rp6.000.000",
+              "benar": "\\(t = \\frac{\\log 2}{\\log 1{,}05}\\), karena uangnya menjadi 2 kali lipat"
+            },
+            {
+              "judul": "Selisih skala dibaca biasa",
+              "salah": "Magnitudo 8 bergetar dua kali magnitudo 4",
+              "benar": "Bedanya 4 angka, jadi getarannya 10.000 kali"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Amplitudo gelombang gempa bermagnitudo 7 dibandingkan gempa bermagnitudo 5 adalah ....",
+          "question": "<p>Sel berlipat dua setiap jam. Waktu sampai 30 kali semula kira-kira&nbsp;… (\\(\\log 3 \\approx 0{,}477\\) dan \\(\\log 2 \\approx 0{,}301\\))</p>",
           "options": {
-            "A": "2 kali",
-            "B": "20 kali",
-            "C": "100 kali",
-            "D": "1.000 kali"
+            "A": "15 jam",
+            "B": "4,9 jam",
+            "C": "1,5 jam",
+            "D": "5,9 jam"
+          },
+          "answer": "B",
+          "hint": "\\(\\log 30 = \\log 3 + \\log 10\\).",
+          "explanation": "\\(\\frac{1{,}477}{0{,}301} \\approx 4{,}9\\) jam. Periksa: \\(2^5 = 32\\), sedikit di atas 30."
+        },
+        {
+          "type": "check",
+          "question": "<p>Air hujan pH 5 dibandingkan air murni pH 7&nbsp;…</p>",
+          "options": {
+            "A": "2 kali lebih asam",
+            "B": "20 kali lebih asam",
+            "C": "100 kali lebih basa",
+            "D": "100 kali lebih asam"
+          },
+          "answer": "D",
+          "hint": "Selisihnya dua angka, dan pH kecil berarti asam.",
+          "explanation": "\\(10^2 = 100\\) kali lebih asam."
+        },
+        {
+          "type": "check",
+          "question": "<p>Harga naik 4% per tahun (\\(\\log 1{,}04 \\approx 0{,}017\\)). Harganya menjadi tiga kali lipat (\\(\\log 3 \\approx 0{,}477\\)) setelah kira-kira&nbsp;…</p>",
+          "options": {
+            "A": "12 tahun",
+            "B": "50 tahun",
+            "C": "28 tahun",
+            "D": "75 tahun"
           },
           "answer": "C",
-          "explanation": "Setiap kenaikan 1 magnitudo berarti amplitudo 10 kali. Selisih 2 magnitudo berarti 10² = 100 kali."
+          "hint": "Bagi \\(\\log 3\\) dengan \\(\\log 1{,}04\\).",
+          "explanation": "\\(\\frac{0{,}477}{0{,}017} \\approx 28\\) tahun."
         }
       ]
     },
     {
       "id": "ringkasan-peta-konsep",
-      "title": "Rangkuman Bab & Uji Kemahiran Eksponen-Logaritma",
-      "kind": "simulasi",
+      "title": "Rangkuman dan Latihan Campuran",
+      "kind": "latihan",
       "duration": "5 menit",
+      "ringkas": "Pangkat menghitung hasilnya. Akar mencari basisnya. Logaritma mencari pangkatnya.",
+      "pola": "rangkuman",
       "blocks": [
         {
+          "type": "bagian",
+          "nama": "Peta konsep",
+          "ikon": "percabangan",
+          "judul": "Tiga pertanyaan dari satu fakta"
+        },
+        {
           "type": "text",
-          "html": "<p class=\"muted\"><small>Materi bab ini disusun berdasarkan Buku Siswa <i>Matematika untuk SMA/SMK Kelas X</i> (Kemendikbudristek), Bab 1 Eksponen.</small></p>"
+          "html": "<p>Dari \\(2^5 = 32\\), ada tiga hal yang bisa ditanyakan.</p>\n<table><thead><tr><th>Yang dicari</th><th>Caranya</th><th>Contoh</th></tr></thead><tbody><tr><td>Hasilnya</td><td>Pangkat</td><td>\\(2^5 = 32\\)</td></tr><tr><td>Basisnya</td><td>Akar</td><td>\\(\\sqrt[5]{32} = 2\\)</td></tr><tr><td>Pangkatnya</td><td>Logaritma</td><td>\\(\\log 32 : \\log 2 = 5\\)</td></tr></tbody></table>"
         },
         {
-          "type": "sim",
-          "src": "sim/logaritma.html",
-          "title": "Eksponen dan logaritma",
-          "height": 480,
-          "caption": "Geser pangkat c dan ganti basisnya. Perhatikan titik pada grafik eksponen dan pasangannya pada grafik logaritma."
-        },
-        {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Hitung \\({}^{3}\\log 54 + {}^{3}\\log 6 - {}^{3}\\log 4\\).</p>",
-          "steps": [
-            "Gabungkan dengan sifat perkalian dan pembagian: \\({}^{3}\\log \\dfrac{54 \\times 6}{4} = {}^{3}\\log 81\\).",
-            "\\(81 = 3^4\\), jadi \\({}^{3}\\log 81 = 4\\)."
+          "type": "alur",
+          "title": "Kalau yang dicari ada di pangkat",
+          "items": [
+            {
+              "html": "Tulis persamaannya"
+            },
+            {
+              "html": "Bisakah basisnya disamakan?",
+              "penting": true
+            }
           ],
-          "answer": "4"
+          "cabang": [
+            "Bisa: samakan basisnya, lalu samakan pangkatnya",
+            "Tidak bisa: ambil log kedua ruas, lalu bagi"
+          ]
         },
         {
-          "type": "text",
-          "html": "<p>Setelah menyelesaikan semua pelajaran di bab ini, uji pemahamanmu dengan kuis bab di bawah ini.</p>"
+          "type": "bagian",
+          "nama": "Lembar rangkuman",
+          "ikon": "daftar",
+          "judul": "Satu halaman untuk dicetak",
+          "utama": true
         },
         {
           "type": "cheatsheet",
-          "isMega": false,
-          "title": "Cheat Sheet: Eksponen, Bentuk Akar & Logaritma",
-          "subtitle": "Kompilasi sifat operasi aljabar eksponen, merasionalkan bentuk akar, dan hukum logaritma.",
-          "html": "\n<div class=\"cs-grid\">\n  <div class=\"cs-box\">\n    <h4>1. Sifat Fundamental Eksponen & Bentuk Akar</h4>\n    \\[ a^m \\cdot a^n = a^{m+n}, \\quad \\frac{a^m}{a^n} = a^{m-n}, \\quad (a^m)^n = a^{m \\cdot n} \\]\n    \\[ a^{-n} = \\frac{1}{a^n}, \\quad a^{\\frac{m}{n}} = \\sqrt[n]{a^m}, \\quad a^0 = 1 \\quad (a \\ne 0) \\]\n    <p><b>Merasionalkan Penyebut:</b></p>\n    \\[ \\frac{c}{\\sqrt{a} \\pm \\sqrt{b}} = \\frac{c(\\sqrt{a} \\mp \\sqrt{b})}{a - b} \\]\n  </div>\n  <div class=\"cs-box\">\n    <h4>2. Sifat-Sifat Operasi Logaritma</h4>\n    \\[ ^a\\log b = c \\iff a^c = b \\quad (a > 0, a \\ne 1, b > 0) \\]\n    \\[ ^a\\log(b \\cdot c) = \\,{}^a\\log b + \\,{}^a\\log c, \\quad {}^a\\log\\left(\\frac{b}{c}\\right) = \\,{}^a\\log b - \\,{}^a\\log c \\]\n    \\[ ^a\\log b^n = n \\cdot \\,{}^a\\log b, \\quad {}^{a^m}\\log b^n = \\frac{n}{m} \\cdot \\,{}^a\\log b \\]\n    \\[ ^a\\log b = \\frac{^p\\log b}{^p\\log a} = \\frac{1}{^b\\log a}, \\quad a^{^a\\log b} = b \\]\n    <table class=\"var-table\">\n      <thead><tr><th>Simbol</th><th>Nama Unsur</th><th>Syarat Validitas</th></tr></thead>\n      <tbody>\n        <tr><td>\\(a\\)</td><td>Basis (Bilangan Pokok)</td><td>\\(a > 0\\) dan \\(a \\ne 1\\)</td></tr>\n        <tr><td>\\(b\\)</td><td>Numerus (Nilai yang dicari logaritmanya)</td><td>\\(b > 0\\) (Wajib Positif)</td></tr>\n        <tr><td>\\(c\\)</td><td>Hasil Logaritma / Eksponen</td><td>\\(c \\in \\mathbb{R}\\)</td></tr>\n      </tbody>\n    </table>\n  </div>\n</div>\n"
+          "badge": "Lembar rangkuman",
+          "title": "Rangkuman Eksponen dan Logaritma",
+          "subtitle": "Semua yang perlu diingat dari bab ini dalam satu lembar.",
+          "html": "<div class=\"cs-grid\">\n<div class=\"cs-box\"><h4>Sifat pangkat</h4>\\[a^m \\times a^n = a^{m+n}\\]\n\\[a^m : a^n = a^{m-n}\\]\n\\[(a^m)^n = a^{mn}\\]\n\\[(ab)^n = a^nb^n\\]</div>\n<div class=\"cs-box\"><h4>Nol, negatif, pecahan</h4>\\[a^0 = 1 \\qquad a^{-n} = \\frac{1}{a^n}\\]\n\\[a^{\\frac mn} = \\left(\\sqrt[n]{a}\\right)^m\\]</div>\n<div class=\"cs-box\"><h4>Akar</h4><p>Keluarkan faktor kuadrat terbesar. Hanya akar yang isinya sama yang bisa dijumlahkan.</p></div>\n<div class=\"cs-box\"><h4>Merasionalkan</h4><p>Kalikan atas dan bawah dengan sekawannya: \\((a + b)(a - b) = a^2 - b^2\\).</p></div>\n<div class=\"cs-box\"><h4>Fungsi eksponen</h4><ul><li>\\(f(x) = k \\cdot a^x\\) memotong sumbu \\(y\\) di \\(k\\)</li><li>\\(a &gt; 1\\) tumbuh</li><li>\\(0 &lt; a &lt; 1\\) meluruh</li></ul></div>\n<div class=\"cs-box\"><h4>Tumbuh dan meluruh</h4>\\[N = N_0(1 \\pm p)^n\\]\n<p>\\(n\\) adalah banyak periode, bukan selalu banyak jam atau tahun.</p></div>\n<div class=\"cs-box\"><h4>Logaritma</h4>\\[{}^a\\!\\log b = c \\quad \\text{berarti} \\quad a^c = b\\]\n<p>Basis positif dan bukan 1. Numerus positif.</p></div>\n<div class=\"cs-box\"><h4>Sifat logaritma</h4><ul><li>Kali menjadi tambah</li><li>Bagi menjadi kurang</li><li>Pangkat turun menjadi pengali</li><li>\\({}^a\\!\\log b = \\frac{\\log b}{\\log a}\\)</li></ul></div>\n<div class=\"cs-box\"><h4>Mencari waktu</h4>\\[a^t = k \\quad \\text{maka} \\quad t = \\frac{\\log k}{\\log a}\\]</div>\n</div>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Cari yang pernah kamu lakukan"
+        },
+        {
+          "type": "text",
+          "html": "<table><thead><tr><th>Salah</th><th>Benar</th></tr></thead><tbody><tr><td>\\(3^2 \\times 3^4 = 9^6\\)</td><td>\\(3^6\\)</td></tr><tr><td>\\(5^{-1} = -5\\)</td><td>\\(\\frac15\\)</td></tr><tr><td>\\(16^{\\frac12} = 8\\)</td><td>4</td></tr><tr><td>\\(\\sqrt{4 + 9} = 2 + 3\\)</td><td>\\(\\sqrt{13}\\)</td></tr><tr><td>Susut 20% berarti dikali 0,2</td><td>Dikali 0,8</td></tr><tr><td>\\(\\log (a + b) = \\log a + \\log b\\)</td><td>\\(\\log (ab) = \\log a + \\log b\\)</td></tr></tbody></table>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Latihan campuran",
+          "ikon": "papan-cek",
+          "judul": "Caranya tidak diberi tahu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Nilai \\(\\left(\\frac{1}{27}\\right)^{-\\frac13} + 9^0\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "4",
+            "B": "3",
+            "C": "\\(\\frac43\\)",
+            "D": "12"
+          },
+          "answer": "A",
+          "hint": "Balik pecahannya dulu, baru akarkan.",
+          "explanation": "\\(27^{\\frac13} = 3\\) dan \\(9^0 = 1\\), jadi jumlahnya 4."
+        },
+        {
+          "type": "check",
+          "question": "<p>Nilai \\({}^2\\!\\log \\sqrt8\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "4",
+            "B": "\\(\\frac32\\)",
+            "C": "\\(\\frac23\\)",
+            "D": "\\(2\\sqrt2\\)"
+          },
+          "answer": "B",
+          "hint": "Tulis \\(\\sqrt8\\) sebagai pangkat dari 2.",
+          "explanation": "\\(\\sqrt8 = 2^{\\frac32}\\), jadi pangkatnya \\(\\frac32\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Sebuah kamera seharga Rp6.000.000 susut 30% per tahun. Nilainya setelah 2 tahun adalah&nbsp;…</p>",
+          "options": {
+            "A": "Rp2.400.000",
+            "B": "Rp540.000",
+            "C": "Rp4.200.000",
+            "D": "Rp2.940.000"
+          },
+          "answer": "D",
+          "hint": "Pengalinya 0,7.",
+          "explanation": "\\(6.000.000 \\times 0{,}7^2 = 6.000.000 \\times 0{,}49\\), yaitu Rp2.940.000."
+        },
+        {
+          "type": "check",
+          "question": "<p>Bentuk \\(\\dfrac{\\sqrt{18}}{3 - \\sqrt7}\\) yang penyebutnya rasional adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(3\\sqrt2 + \\sqrt7\\)",
+            "B": "\\(\\dfrac{9 + \\sqrt{14}}{2}\\)",
+            "C": "\\(\\dfrac{9\\sqrt2 + 3\\sqrt{14}}{2}\\)",
+            "D": "\\(9\\sqrt2 - 3\\sqrt{14}\\)"
+          },
+          "answer": "C",
+          "hint": "\\(\\sqrt{18} = 3\\sqrt2\\), dan sekawannya \\(3 + \\sqrt7\\).",
+          "explanation": "Penyebutnya \\(9 - 7 = 2\\). Pembilangnya \\(3\\sqrt2(3 + \\sqrt7) = 9\\sqrt2 + 3\\sqrt{14}\\)."
         },
         {
           "type": "kuis",
-          "text": "20 soal tentang sifat eksponen, persamaan eksponen, fungsi eksponensial, bentuk akar, dan logaritma. Setiap soal dilengkapi pembahasan."
+          "text": "20 soal tentang pangkat, akar, pertumbuhan, dan logaritma. Setiap soal dilengkapi pembahasan."
         }
       ]
     }

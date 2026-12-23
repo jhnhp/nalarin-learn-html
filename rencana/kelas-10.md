@@ -19,10 +19,10 @@ Bab yang diduga semester genap didahulukan. Ubah kalau sekolahmu berbeda.
 | ☑ | 3 | Matematika 7 Peluang | 11 | 239–270 |
 | ☑ | 4 | IPA 5 Kimia Hijau | 10 | 149–172 |
 | ☑ | 5 | IPA 6 Keanekaragaman Makhluk Hidup | 10 | 173–206 |
-| ☐ | 6 | IPA 7 Energi Terbarukan | 11 | 207–230 |
+| ☑ | 6 | IPA 7 Energi Terbarukan | 12 | 207–230 |
 | ☐ | 7 | IPA 8 Perubahan Iklim | 10 | 231–akhir |
-| ☐ | 8 | Matematika 1 Eksponen dan Logaritma | 13 | 1–34 |
-| ☐ | 9 | Matematika 2 Barisan dan Deret | 10 | 35–70 |
+| ☑ | 8 | Matematika 1 Eksponen dan Logaritma | 13 | 1–34 |
+| ☑ | 9 | Matematika 2 Barisan dan Deret | 10 | 35–70 |
 | ☑ | 10 | Matematika 3 Perbandingan Trigonometri | 11 | 71–106 |
 | ☑ | 11 | Matematika 4 Sistem Persamaan dan Pertidaksamaan Linear | 9 | 107–128 |
 | ☑ | 12 | IPA 1 Sistem Pengukuran | 10 | 1–40 |
@@ -191,16 +191,18 @@ Setiap bab IPA punya satu cerita penemuan yang bersumber.
 
 | # | Pelajaran | Asal | Soal | Pembuka atau alat |
 |---:|---|---|---|---|
-| 1 | Kenapa Harus Beralih | 1 | 1, 13 | Bahan bakar yang butuh jutaan tahun |
-| 2 | Energi Gerak dan Energi Ketinggian | 2 | 7, 8, 16 | Simulasi lama `kelapa-jatuh` |
-| 3 | Energi Tidak Hilang | 2 | 3 | Simulasi lama `energi-lintasan` |
-| 4 | Kalor, Daya, dan kWh | baru | 2, 4, 9, 10, 14, 15 | Alat mana yang paling banyak memakai listrik? |
-| 5 | Energi Surya | 3 | 5 | Miringkan panelnya |
-| 6 | Energi Angin | 4 | 19, 20 | Angin dua kali lebih kencang, dayanya berapa? |
-| 7 | Energi Air dan Laut | 5 | 6, 11 | Tinggi jatuh dan debit |
-| 8 | Panas Bumi dan Bioenergi | 6, 7 | 12, 17, 18 | Uap dari dalam Bumi, gas dari kotoran sapi |
-| 9 | Menyimpan dan Merancang | 8, 9 | – | Simulasi lama `rencana-energi` |
-| 10 | Rangkuman | 10 | semua | – |
+| 1 | Kenapa Harus Beralih? | 1 | 1, 13 | Alat bak: keran masuk dan keran keluar |
+| 2 | Energi Gerak dan Energi Ketinggian | 2 | 7, 8, 16 | Alat kelapa jatuh |
+| 3 | Energi Tidak Pernah Hilang | 2 | 3 | Alat bola di lintasan |
+| 4 | Kalor | 5 | 2, 9 | Alat ketel listrik |
+| 5 | Daya dan Tagihan Listrik | 5, 6 | 4, 10, 14, 15 | Alat listrik satu rumah |
+| 6 | Listrik dari Cahaya | 3 | 5 | Cerita sel surya, alat panel dan Matahari |
+| 7 | Listrik dari Angin | 4 | 19 | Alat kincir angin |
+| 8 | Listrik dari Air dan Laut | 5 | 6, 11 | Alat mikrohidro dan bendungan pasang surut |
+| 9 | Listrik dari Perut Bumi | 6 | 12 | Alat sumur panas bumi |
+| 10 | Gas dari Kandang | 7 | 17, 18 | Alat pencerna biogas |
+| 11 | Menyimpan dan Merancang | 8, 9 | 20 | Alat panel dan baterai |
+| 12 | Rangkuman | 10 | semua | – |
 
 ### IPA 8 · Perubahan Iklim
 
