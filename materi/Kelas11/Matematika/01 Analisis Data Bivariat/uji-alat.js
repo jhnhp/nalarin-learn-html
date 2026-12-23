@@ -9,11 +9,11 @@ module.exports = {
   'asosiasi-dua-variabel': {kelompok: `geser(1,20);await harap('40 dan 20','sama');geser(1,30);await harap('40 dan 30','tipu');`},
   'diagram-pencar-pola-sebaran': {titik: `${TITIK}isi(2,3,4,5,6,7,8);await harap('lurus naik','naik');isi(8,7,6,5,4,3,2);await harap('lurus turun','turun');isi(2,5,7,8,7,5,2);await harap('parabola','lengkung');`},
   'korelasi-dan-sebab-akibat': {bangau: `tombol('Luas dan bangau');tombol('Luas dan bayi');await harap('dua diagram luas','luas');tombol('Per 1.000');await harap('per 1.000 km²','adil');`},
-  'kovarians-dan-arah-korelasi': {kuadran: `${TITIK}isi(6,5,4,3,2);await harap('turun','negatif');isi(2,4,2,4,2);await harap('naik turun','nol');tombol('Ubah tinggi');await harap('milimeter','satuan');`},
+  'kovarians-dan-arah-korelasi': {kuadran: `${TITIK}isi(6,5,4,3,2);await harap('turun','negatif');isi(2,4,2,4,2);await harap('naik turun','nol');isi(2,4,3,6,5);tombol('Ubah tinggi');await harap('milimeter','satuan');`},
   'koefisien-korelasi-pearson': {tebakr: `const tebak=v=>{geser(0,v);tombol('Periksa')};tebak(.8);await harap('tebakan pertama','satu');tombol('Titik berikutnya');tebak(-.5);tombol('Titik berikutnya');tebak(.2);await harap('tebakan ketiga','tiga');`},
   'garis-regresi-linear-ols': {garis: `geser(0,0);geser(1,5);await harap('mendatar di 5','nol');geser(0,1.2);await harap('kemiringan 1,2','kecil');`},
   'analisis-residual-dan-plot-sisaan': {kuartet: `tombol('Lihat plot residual');await harap('data 1','acak');tombol('Data 2');await harap('data 2','lengkung');tombol('Data 4');await harap('data 4','sendiri');`},
   'koefisien-determinasi-r2': {jelas: `geser(0,.5);await harap('kemiringan 0,5','separuh');geser(0,1.2);await harap('kemiringan 1,2','habis');`},
   'interpolasi-ekstrapolasi-dan-pencilan': {jangkauan: `geser(0,8.5);await harap('8,5 tahun','dalam');geser(0,32.5);await harap('32,5 tahun','rekor');`},
-  'titik-berpengaruh': {pencilan: `geser(0,12);geser(1,12);await harap('P di kanan atas','semu');geser(1,0);await harap('P di kanan bawah','balik');`},
+  'titik-berpengaruh': {pencilan: `geser(0,12);geser(1,12);await harap('P di kanan atas','semu');geser(1,.5);await harap('P di kanan bawah','balik');`},
 };

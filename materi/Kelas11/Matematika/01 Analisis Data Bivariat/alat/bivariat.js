@@ -65,7 +65,7 @@
     const B = tombol(isi, ['Rata-ratakan', () => { hitung = true; coba ||= n === 2; pesan = [KARTU[n][4], '']; segar(); }], ['Label', () => pilih(0)], ['Angka', () => pilih(1)]), kata = kabar(isi);
     function segar(){
       const K = KARTU[n]; let o = `<rect x="20" y="6" width="320" height="100" rx="14" fill="var(--surface-2)" stroke="${GARIS}" stroke-width="1.6"/>`;
-      if(!K) o += teks(180, 52, 'Semua kartu sudah masuk kotaknya') + kecil(180, 76, 'Yang di kiri tidak pernah punya rata-rata yang berarti'); else o += kecil(34, 27, `Kartu ${n + 1} dari 8`, 'start') + teks(180, 48, K[0], 'font-size:17px') + K[1].map((v, i) => `<rect x="${34 + 98 * i}" y="58" width="92" height="26" rx="13" fill="var(--surface)" stroke="${GARIS}" stroke-width="1.4"/>` + teks(80 + 98 * i, 76, v, 'stroke:none')).join('') + (hitung ? kecil(180, 100, K[2] ? `rata-rata: ${K[2]}` : 'tidak bisa dijumlahkan', 'middle', TINTA) : '');
+      if(!K) o += teks(180, 52, 'Semua kartu sudah masuk kotaknya') + kecil(180, 76, 'Rata-rata di kotak Label tidak ada artinya'); else o += kecil(34, 27, `Kartu ${n + 1} dari 8`, 'start') + teks(180, 48, K[0], 'font-size:17px') + K[1].map((v, i) => `<rect x="${34 + 98 * i}" y="58" width="92" height="26" rx="13" fill="var(--surface)" stroke="${GARIS}" stroke-width="1.4"/>` + teks(80 + 98 * i, 76, v, 'stroke:none')).join('') + (hitung ? kecil(180, 100, K[2] ? `rata-rata: ${K[2]}` : 'tidak bisa dijumlahkan', 'middle', TINTA) : '');
       o += [['Label', J], ['Angka', D]].map(([t, w], j) => `<rect x="${20 + 164 * j}" y="118" width="156" height="118" rx="12" fill="${w}" fill-opacity=".12" stroke="${w}" stroke-width="1.6"/>` + teks(32 + 164 * j, 138, t, '', 'start') + masuk[j].map((m, i) => kecil(32 + 164 * j, 160 + 21 * i, m, 'start', TINTA)).join('')).join('');
       s.innerHTML = o; B.forEach(b => { b.disabled = n === 8; }); kata(...pesan); lapor(isi, {n, coba});
     }
@@ -172,11 +172,11 @@
       const R = ringkas(P), k = mm ? 10 : 1, L = P.map(([x, y]) => (x - R.mx) * (y - R.my)), plus = jumlah(L.filter(v => v > 0)), minus = jumlah(L.filter(v => v < 0)), c = +R.cov.toFixed(6);
       atas.innerHTML = P.map(([x, y], i) => { return L[i] ? `<rect x="${r1(K.X(Math.min(x, R.mx)))}" y="${r1(K.Y(Math.max(y, R.my)))}" width="${r1(Math.abs(K.X(x) - K.X(R.mx)))}" height="${r1(Math.abs(K.Y(y) - K.Y(R.my)))}" fill="${L[i] > 0 ? D : J}" fill-opacity=".2" stroke="${L[i] > 0 ? D : J}" stroke-width="1.6"/>` : ''; }).join('') + ruas(K.X(R.mx), 16, K.X(R.mx), 190, H, 1.8, 'stroke-dasharray="5 4"') + ruas(44, K.Y(R.my), 348, K.Y(R.my), H, 1.8, 'stroke-dasharray="5 4"');
       angka(desimal(plus * k, 1), desimal(-minus * k, 1), desimal(c * k));
-      kata(mm ? 'Gambarnya sama, tetapi kovariansnya sepuluh kali lipat. Besarnya bergantung pada satuannya.' : c > 0 ? 'Biru lebih luas, jadi kovariansnya <b>positif</b>.' : c < 0 ? 'Jingga lebih luas, jadi kovariansnya <b>negatif</b>.' : 'Biru dan jingga sama luas, jadi kovariansnya <b>nol</b>.', mm || c <= 0 ? 'ok' : ''); lapor(isi, {c, mm, vy: R.vy});
+      kata(mm ? c ? 'Gambarnya sama, tetapi kovariansnya sepuluh kali lipat. Besarnya bergantung pada satuannya.' : 'Sepuluh kali nol tetap nol. Geser satu titik, lalu ganti satuannya lagi.' : c > 0 ? 'Biru lebih luas, jadi kovariansnya <b>positif</b>.' : c < 0 ? 'Jingga lebih luas, jadi kovariansnya <b>negatif</b>.' : 'Biru dan jingga sama luas, jadi kovariansnya <b>nol</b>.', mm || c <= 0 ? 'ok' : ''); lapor(isi, {c, mm, vy: R.vy});
     }
     segar();
   });
-  misi('kuadran', {negatif: k => k.c < 0, nol: k => k.c === 0 && k.vy > 0, satuan: k => k.mm});
+  misi('kuadran', {negatif: k => k.c < 0, nol: k => k.c === 0 && k.vy > 0, satuan: k => k.mm && k.c !== 0});
 
   /* ---------- 9. menebak r ---------- */
   buat('tebakr', isi => {
@@ -196,7 +196,7 @@
   misi('tebakr', {satu: k => k.dekat >= 1, tiga: k => k.dekat >= 3});
 
   /* ---------- 7. bangau dan bayi di 17 negara Eropa ----------
-     Data sungguhan: R. Matthews (2000), Storks Deliver Babies (p = 0.008), Teaching Statistics 22(2), Tabel 1.
+     Data sungguhan: jurnal Teaching Statistics 22(2), Juni 2000, halaman 36–38, Tabel 1.
      [luas (km²), pasang bangau, kelahiran per tahun (ribu)] */
   const NEGARA = [[28750, 100, 83], [83860, 300, 87], [30520, 1, 118], [111000, 5000, 117], [43100, 9, 59], [544000, 140, 774], [357000, 3300, 901], [132000, 2500, 106], [41900, 4, 188], [93000, 5000, 124], [301280, 5, 551], [312680, 30000, 610], [92390, 1500, 120], [237500, 5000, 367], [504750, 8000, 439], [41290, 150, 82], [779450, 25000, 1576]];
   buat('bangau', isi => {
@@ -231,13 +231,13 @@
     function segar(){
       const q = +jumlah(BASKET.map(([x, y]) => (y - 5 - m.v * (x - 3)) ** 2)).toFixed(6), p = 1 - q / 18, pas = q < 3.601, w = 304 * jepit(p, 0, 1);
       s.innerHTML = K.dasar + K.potong(BASKET.map(b => persegi(K, b, 5 + m.v * (b[0] - 3))).join('') + ruas(44, K.Y(5), 348, K.Y(5), SAMAR, 2, 'stroke-dasharray="5 4"') + K.garis(5 - 3 * m.v, m.v, pas ? H : TINTA)) + BASKET.map(([x, y]) => bulat(K.X(x), K.Y(y))).join('') + `<rect x="44" y="8" width="304" height="26" rx="6" fill="${J}" fill-opacity=".4"/><rect x="44" y="8" width="${r1(w)}" height="26" rx="6" fill="${H}"/>` + (w > 50 ? teks(44 + w / 2, 26, desimal(100 * p, 0) + '%', 'fill:#fff;stroke:none') : '') + (304 - w > 110 ? teks(44 + (304 + w) / 2, 26, `tersisa ${desimal(100 - 100 * p, 0)}%`, 'stroke:none') : '');
-      angka(desimal(q) + ' dari 18', desimal(100 * p, 0) + '%'); kata(!m.v ? 'Garis mendatar ini hanya menebak rata-rata, 5 lemparan, untuk semua orang.' : pas ? 'Tidak bisa lebih kecil lagi. Garis best-fit menjelaskan <b>80%</b> variasinya, jadi r² = 0,8.' : m.v < 1.2 ? 'Perseginya mengecil. Teruskan.' : 'Terlalu curam. Perseginya membesar lagi.', pas ? 'ok' : ''); lapor(isi, {q});
+      angka(desimal(q) + ' dari 18', desimal(100 * p, 0) + '%'); kata(!m.v ? 'Garis mendatar ini hanya menebak rata-rata, 5 lemparan, untuk semua orang.' : pas ? 'Tidak bisa lebih kecil lagi. Garis best-fit menjelaskan <b>80%</b> variasinya, jadi r²&nbsp;=&nbsp;0,8.' : m.v < 1.2 ? 'Perseginya mengecil. Teruskan.' : 'Terlalu curam. Perseginya membesar lagi.', pas ? 'ok' : ''); lapor(isi, {q});
     }
     segar();
   });
   misi('jelas', {separuh: k => k.q >= 8.5 && k.q <= 9.5, habis: k => k.q < 3.601});
 
-  /* ---------- 11. empat kelompok data F. J. Anscombe (1973), Graphs in Statistical Analysis ---------- */
+  /* ---------- 11. empat kelompok data Anscombe: jurnal The American Statistician 27(1), 1973 ---------- */
   const AX = [10, 8, 13, 9, 11, 14, 6, 4, 12, 7, 5], ANSCOMBE = [[AX, [8.04, 6.95, 7.58, 8.81, 8.33, 9.96, 7.24, 4.26, 10.84, 4.82, 5.68]], [AX, [9.14, 8.14, 8.74, 8.77, 9.26, 8.1, 6.13, 3.1, 9.13, 7.26, 4.74]], [AX, [7.46, 6.77, 12.74, 7.11, 7.81, 8.84, 6.08, 5.39, 8.15, 6.42, 5.73]], [[8, 8, 8, 8, 8, 8, 8, 19, 8, 8, 8], [6.58, 5.76, 7.71, 8.84, 8.47, 7.04, 5.25, 12.5, 5.56, 7.91, 6.89]]].map(([x, y]) => x.map((v, i) => [v, y[i]]));
   buat('kuartet', isi => {
     let i = 0, sisa = false; const pilih = segmen(isi, 'Kelompok data', ['Data 1', 'Data 2', 'Data 3', 'Data 4'], n => { i = n; segar(); }), s = bidang(isi, 232, 'Diagram pencar atau plot residual satu dari empat kelompok data'); s.style.marginTop = '12px'; tombol(isi, ['Lihat plot residual', b => { sisa = !sisa; b.textContent = sisa ? 'Lihat diagram pencar' : 'Lihat plot residual'; segar(); }]); const angka = hasil(isi, ['Garis best-fit', 'Korelasi (r)']), kata = kabar(isi);
@@ -264,10 +264,10 @@
   misi('jangkauan', {dalam: k => k.x === 8.5, rekor: k => k.x === 32.5});
 
   buat('pencilan', isi => {
-    const TETAP = [[1, 4], [1.5, 2], [2, 5], [2.5, 3], [3, 1.5], [3.5, 4.5], [4, 2.5], [4.5, 4]], K = kotak({x: [0, 12, 2], y: [0, 12, 2], nx: 'luas toko (puluh m²)', ny: 'pembeli per jam (puluh)'}), s = bidang(isi, 232, 'Delapan warung tanpa arah, satu titik P yang bisa digeser, dan garis best-fit'), k = kendali(isi), x = geser(k, 'Letak mendatar P', [0, 12, .5, 3], v => desimal(v, 1), segar), y = geser(k, 'Letak tegak P', [0, 12, .5, 3], v => desimal(v, 1), segar), angka = hasil(isi, ['r tanpa P', 'r dengan P']), kata = kabar(isi), r0 = ringkas(TETAP).r;
+    const TETAP = [[1, 4], [1.5, 2], [2, 5], [2.5, 3], [3, 1.5], [3.5, 4.5], [4, 2.5], [4.5, 4]], K = kotak({x: [0, 12, 2], y: [0, 12, 2], nx: 'luas toko (puluh m²)', ny: 'pembeli per jam (puluh)'}), s = bidang(isi, 232, 'Delapan warung tanpa arah, satu titik P yang bisa digeser, dan garis best-fit'), k = kendali(isi), x = geser(k, 'Letak mendatar P', [0, 12, .5, 3], v => desimal(v, 1), segar), y = geser(k, 'Letak tegak P', [.5, 12, .5, 3], v => desimal(v, 1), segar), angka = hasil(isi, ['r tanpa P', 'r dengan P']), kata = kabar(isi), r0 = ringkas(TETAP).r;
     function segar(){
       const P = [...TETAP, [x.v, y.v]], R = ringkas(P), a = Math.abs(R.r); s.innerHTML = K.dasar + K.potong(K.garis(R.a, R.b, a >= .7 ? B : H)) + TETAP.map(p => bulat(K.X(p[0]), K.Y(p[1]))).join('') + bulat(K.X(x.v), K.Y(y.v), J, 11) + teks(K.X(x.v), K.Y(y.v) + 5, 'P', 'fill:var(--surface);stroke:none');
-      angka(desimal(r0), desimal(R.r)); kata(a >= .7 ? `Korelasinya terlihat ${sebutan(R.r)}, padahal hanya <b>satu titik</b> yang membuatnya.` : x.v > 7 ? 'P jauh ke samping. Sekarang geser naik atau turun, lalu lihat garisnya berputar.' : 'P masih dekat dengan titik lain, jadi garisnya hampir tidak berubah.', a >= .7 ? 'no' : ''); lapor(isi, {r: R.r});
+      angka(desimal(r0), desimal(R.r)); kata(a >= .7 ? `Korelasinya terlihat ${sebutan(R.r)}, padahal hanya <b>satu titik</b> yang membuatnya.` : x.v > 7 ? a > .3 ? `Garisnya ikut berputar. Korelasinya terlihat <b>${sebutan(R.r)}</b> hanya karena P.` : 'P jauh ke samping. Sekarang geser naik atau turun, lalu lihat garisnya berputar.' : 'P masih dekat dengan titik lain, jadi garisnya hampir tidak berubah.', a >= .7 ? 'no' : ''); lapor(isi, {r: R.r});
     }
     segar();
   });
