@@ -964,6 +964,924 @@
           "explanation": "Di garis biru, \\(g(1) = 3\\). Di parabola jingga, \\(f(3) = 2\\). Jawaban 4 adalah \\((g \\circ f)(1)\\)."
         }
       ]
+    },
+    {
+      "id": "syarat-kelayakan-komposisi",
+      "title": "Kapan Dua Fungsi Bisa Disambung",
+      "kind": "simulasi",
+      "duration": "12 menit",
+      "ringkas": "Keluaran mesin pertama belum tentu diterima mesin kedua. Domain fungsi komposisi menyaring masukannya.",
+      "pola": "matematika",
+      "sampul": "gambar/jeruk-sortir.webp",
+      "skrip": "komposisi",
+      "soal": [
+        [
+          10
+        ]
+      ],
+      "blocks": [
+        {
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Jeruk yang tertahan"
+        },
+        {
+          "type": "image",
+          "src": "gambar/jeruk-sortir.webp",
+          "alt": "Papan berlubang: jeruk kecil sudah jatuh ke kain biru di bawahnya, jeruk besar tertahan di atas papan",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Jeruk kecil lolos dari lubang papan, jeruk besar tertahan. Mesin kedua juga begitu: ia hanya menerima masukan tertentu.</p>"
+        },
+        {
+          "type": "tebak",
+          "id": "masukan-tertahan",
+          "question": "<p>Mesin \\(g(x) = 3x - 6\\) mengirim keluarannya ke mesin \\(f(x) = \\sqrt{x}\\). Masukan mana yang tertahan di tengah jalan?</p>",
+          "options": [
+            "\\(x = 1\\)",
+            "\\(x = 2\\)",
+            "\\(x = 5\\)"
+          ],
+          "benar": 0,
+          "terbukti": "\\(g(1) = -3\\), dan \\(\\sqrt{-3}\\) tidak ada. Masukan 2 menjadi 0, dan 5 menjadi 9. Keduanya lolos.",
+          "meleset": "Hitung keluaran \\(g\\) dulu. Masukan 1, 2, dan 5 menjadi \\(-3\\), 0, dan 9. Hanya \\(-3\\) yang ditolak \\(\\sqrt{x}\\)."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Disaring di tengah jalan"
+        },
+        {
+          "type": "alat",
+          "nama": "sambung",
+          "title": "Mana yang lolos sampai ujung?",
+          "caption": "<p>Bola merah berarti ditolak mesin \\(f(x) = \\sqrt{x}\\). Ganti rumus \\(g(x)\\), lalu geser masukannya.</p>",
+          "misi": [
+            {
+              "k": "batas",
+              "t": "Dengan \\(g(x) = 3x - 6\\), cari masukan terkecil yang masih lolos"
+            },
+            {
+              "k": "semua",
+              "t": "Dengan \\(g(x) = x^2 + 1\\), coba lima masukan. Adakah yang ditolak?"
+            },
+            {
+              "k": "buntu",
+              "t": "Dengan \\(g(x) = -x^2 - 2\\), coba lima masukan. Adakah yang lolos?"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Tiga kemungkinan"
+        },
+        {
+          "type": "text",
+          "html": "<p>Keluaran \\(g\\) menjadi masukan \\(f\\). Jadi yang dicocokkan adalah <b>range</b> \\(g\\) dengan <b>domain</b> \\(f\\).</p>"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg class=\"gambar\" viewBox=\"0 0 360 200\" role=\"img\" aria-label=\"Tiga keadaan. Range g seluruhnya di dalam domain f, bertumpuk sebagian, atau terpisah sama sekali.\" font-family=\"var(--font)\">\n<ellipse cx=\"62\" cy=\"78\" rx=\"54\" ry=\"66\" fill=\"var(--w-j)\" fill-opacity=\"0.1\"/><ellipse cx=\"62\" cy=\"78\" rx=\"54\" ry=\"66\" fill=\"none\" stroke=\"var(--w-j)\" stroke-width=\"2.6\"/><ellipse cx=\"62\" cy=\"94\" rx=\"41\" ry=\"27\" fill=\"var(--w-s)\" fill-opacity=\"0.26\"/><ellipse cx=\"62\" cy=\"94\" rx=\"41\" ry=\"27\" fill=\"none\" stroke=\"var(--w-d)\" stroke-width=\"2.6\"/><text x=\"62\" y=\"40\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--w-j)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">domain f</text><text x=\"62\" y=\"99\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--w-d)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">range g</text><clipPath id=\"irisan-dg\"><ellipse cx=\"180\" cy=\"50\" rx=\"52\" ry=\"40\"/></clipPath><ellipse cx=\"180\" cy=\"50\" rx=\"52\" ry=\"40\" fill=\"var(--w-j)\" fill-opacity=\"0.1\"/><ellipse cx=\"180\" cy=\"106\" rx=\"52\" ry=\"40\" fill=\"var(--w-d)\" fill-opacity=\"0.1\"/><ellipse cx=\"180\" cy=\"106\" rx=\"52\" ry=\"40\" fill=\"var(--w-s)\" fill-opacity=\".34\" clip-path=\"url(#irisan-dg)\"/><ellipse cx=\"180\" cy=\"50\" rx=\"52\" ry=\"40\" fill=\"none\" stroke=\"var(--w-j)\" stroke-width=\"2.6\"/><ellipse cx=\"180\" cy=\"106\" rx=\"52\" ry=\"40\" fill=\"none\" stroke=\"var(--w-d)\" stroke-width=\"2.6\"/><text x=\"180\" y=\"44\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--w-j)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">domain f</text><text x=\"180\" y=\"122\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--w-d)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">range g</text><ellipse cx=\"298\" cy=\"38\" rx=\"52\" ry=\"28\" fill=\"var(--w-j)\" fill-opacity=\"0.1\"/><ellipse cx=\"298\" cy=\"38\" rx=\"52\" ry=\"28\" fill=\"none\" stroke=\"var(--w-j)\" stroke-width=\"2.6\"/><ellipse cx=\"298\" cy=\"118\" rx=\"52\" ry=\"28\" fill=\"var(--bad)\" fill-opacity=\"0.12\"/><ellipse cx=\"298\" cy=\"118\" rx=\"52\" ry=\"28\" fill=\"none\" stroke=\"var(--w-d)\" stroke-width=\"2.6\"/><text x=\"298\" y=\"43\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--w-j)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">domain f</text><text x=\"298\" y=\"123\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--w-d)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">range g</text><text x=\"62\" y=\"172\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"var(--w-s)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">semua</text><text x=\"62\" y=\"190\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">yang lolos</text><text x=\"180\" y=\"172\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"var(--ink)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">sebagian</text><text x=\"180\" y=\"190\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">yang lolos</text><text x=\"298\" y=\"172\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"var(--bad)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">tidak ada</text><text x=\"298\" y=\"190\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">yang lolos</text>\n</svg>",
+          "caption": "Hanya keluaran di dalam domain \\(f\\) yang bisa diteruskan."
+        },
+        {
+          "type": "text",
+          "html": "<p>Buku halaman 105 meminta keadaan pertama: seluruh range \\(g\\) ada di dalam domain \\(f\\). Pada keadaan kedua, buang dulu masukan yang tertahan, dan syarat itu terpenuhi. Pada keadaan ketiga, \\(f \\circ g\\) tidak ada.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Dua saringan"
+        },
+        {
+          "type": "callout",
+          "variant": "rumus",
+          "title": "Domain fungsi komposisi",
+          "html": "\\[D_{f \\circ g} = \\{x \\in D_g \\mid g(x) \\in D_f\\}\\]\n<ol><li>\\(x\\) harus diterima \\(g\\).</li><li>\\(g(x)\\) harus diterima \\(f\\).</li></ol>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Dari saringan ke pertidaksamaan",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Di bawah akar",
+              "question": "<p>Diketahui \\(f(x) = \\sqrt{x - 1}\\) dan \\(g(x) = 3x + 4\\). Tentukan domain \\((f \\circ g)(x)\\).</p>",
+              "steps": [
+                "<p>\\(g\\) menerima semua bilangan.</p>",
+                "<p>\\(f\\) menerima masukan yang paling kecil 1, jadi \\(3x + 4 \\geq 1\\).</p>",
+                "<p>\\(3x \\geq -3\\), jadi domainnya \\(x \\geq -1\\).</p>"
+              ]
+            },
+            {
+              "judul": "Di penyebut",
+              "question": "<p>Diketahui \\(f(x) = \\frac{1}{x - 2}\\) dan \\(g(x) = x^2 - 7\\). Tentukan domain \\((f \\circ g)(x)\\).</p>",
+              "steps": [
+                "<p>\\(f\\) menolak satu masukan, yaitu [[2]].</p>",
+                "<p>Jadi \\(x^2 - 7\\) tidak boleh 2, dan \\(x^2\\) tidak boleh [[9]].</p>",
+                "<p>Domainnya semua bilangan kecuali 3 dan [[-3|−3]].</p>"
+              ]
+            },
+            {
+              "judul": "Akar di penyebut",
+              "question": "<p>Diketahui \\(f(x) = \\frac{1}{\\sqrt{x}}\\) dan \\(g(x) = 12 - 3x\\). Berapa bilangan bulat terbesar di domain \\((f \\circ g)(x)\\)?</p>",
+              "jawab": "3",
+              "keliru": [
+                {
+                  "jawab": "4",
+                  "html": "Di \\(x = 4\\), \\(g(4) = 0\\). Akarnya 0, dan 0 tidak boleh menjadi pembagi."
+                },
+                {
+                  "jawab": "-3",
+                  "html": "Periksa lagi tandanya: \\(-3x &gt; -12\\) dibagi \\(-3\\)."
+                }
+              ],
+              "bahas": "\\(12 - 3x\\) harus lebih besar dari 0, jadi \\(x &lt; 4\\). Bilangan bulat terbesarnya 3."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Syaratnya tersembunyi"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Domain dibaca dari hasil akhirnya",
+              "salah": "\\(f(x) = x^2\\) dan \\(g(x) = \\sqrt{x}\\) menghasilkan \\(x\\), jadi semua bilangan boleh masuk",
+              "benar": "Domainnya \\(x \\geq 0\\)",
+              "html": "<p>Masukan \\(-4\\) sudah ditolak \\(\\sqrt{x}\\) sebelum sempat dikuadratkan.</p>"
+            },
+            {
+              "judul": "Syarat f dipasang di x",
+              "salah": "\\(f(x) = \\sqrt{x}\\), jadi yang tidak boleh negatif adalah \\(x\\)",
+              "benar": "Yang tidak boleh negatif adalah \\(g(x)\\)",
+              "html": "<p>Yang masuk ke mesin \\(f\\) bukan \\(x\\) lagi, melainkan \\(g(x)\\).</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Diketahui \\(f(x) = \\sqrt{x}\\) dan \\(g(x) = 15 - 5x\\). Domain \\((f \\circ g)(x)\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(x \\geq 0\\)",
+            "B": "\\(x \\leq 3\\)",
+            "C": "\\(x \\geq 3\\)",
+            "D": "\\(x \\leq 15\\)"
+          },
+          "answer": "B",
+          "hint": "\\(15 - 5x\\) tidak boleh negatif.",
+          "explanation": "\\(15 - 5x \\geq 0\\), jadi \\(-5x \\geq -15\\). Kedua ruas dibagi \\(-5\\) dan tandanya berbalik: \\(x \\leq 3\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Range \\(g\\) adalah \\(-6 \\leq y \\leq -1\\), dan domain \\(f\\) adalah \\(x \\geq 0\\). Apa akibatnya untuk \\(f \\circ g\\)?</p>",
+          "options": {
+            "A": "Tidak bisa dibentuk",
+            "B": "Semua masukan \\(g\\) lolos",
+            "C": "Hanya sebagian masukan \\(g\\) yang lolos",
+            "D": "Hasilnya selalu nol"
+          },
+          "answer": "A",
+          "hint": "Adakah angka yang berada di kedua himpunan itu?",
+          "explanation": "Semua keluaran \\(g\\) negatif, sedangkan \\(f\\) hanya menerima bilangan yang tidak negatif. Tidak ada satu pun yang lolos."
+        },
+        {
+          "type": "check",
+          "question": "<p>Diketahui \\(f(x) = \\frac{1}{x - 5}\\) dan \\(g(x) = 2x - 3\\). Domain \\((f \\circ g)(x)\\) adalah semua bilangan kecuali&nbsp;…</p>",
+          "options": {
+            "A": "5",
+            "B": "\\(\\frac{3}{2}\\)",
+            "C": "7",
+            "D": "4"
+          },
+          "answer": "D",
+          "hint": "Masukan apa yang membuat \\(g(x) = 5\\)?",
+          "explanation": "\\(2x - 3 = 5\\) terjadi saat \\(x = 4\\). Di situ penyebutnya menjadi nol."
+        }
+      ]
+    },
+    {
+      "id": "sifat-komposisi-tiga-fungsi",
+      "title": "Tukar Urutan atau Kurungnya?",
+      "kind": "simulasi",
+      "duration": "14 menit",
+      "ringkas": "Menukar dua mesin mengubah hasilnya. Mengelompokkan dua mesin menjadi satu tidak mengubah apa-apa.",
+      "pola": "matematika",
+      "sampul": "gambar/pabrik-roti.webp",
+      "skrip": "komposisi",
+      "soal": [
+        [
+          16
+        ]
+      ],
+      "blocks": [
+        {
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Pabrik roti"
+        },
+        {
+          "type": "image",
+          "src": "gambar/pabrik-roti.webp",
+          "alt": "Tiga mesin di satu ban berjalan: mesin hijau mengeluarkan adonan putih, mesin merah memanggangnya sampai cokelat, lalu roti masuk ke mesin biru",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Mesin hijau membentuk adonan, mesin merah memanggang, dan mesin biru membungkus.</p>"
+        },
+        {
+          "type": "tebak",
+          "id": "pabrik-roti",
+          "question": "<p>Perubahan mana yang tetap menghasilkan roti yang sama?</p>",
+          "options": [
+            "Pemanggang ditukar dengan pembungkus",
+            "Pembentuk ditukar dengan pemanggang",
+            "Pembentuk dan pemanggang diganti satu mesin gabungan"
+          ],
+          "benar": 2,
+          "terbukti": "Urutan kerjanya tetap: bentuk, panggang, bungkus. Dua mesin itu hanya dianggap satu.",
+          "meleset": "Menukar mesin mengubah urutan kerjanya, misalnya bungkusnya ikut terpanggang. Mesin gabungan tidak mengubah urutan itu."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Susun tiga mesin"
+        },
+        {
+          "type": "alat",
+          "nama": "tiga-mesin",
+          "title": "Masukannya selalu 2",
+          "caption": "<p>Tukar urutan mesinnya, lalu pindahkan kurungnya dengan tombol di atas.</p>",
+          "misi": [
+            {
+              "k": "empatsembilan",
+              "t": "Susun mesinnya supaya 2 menjadi 49"
+            },
+            {
+              "k": "seratus",
+              "t": "Susun mesinnya supaya 2 menjadi 100"
+            },
+            {
+              "k": "sebelas",
+              "t": "Susun mesinnya supaya 2 menjadi 11"
+            },
+            {
+              "k": "kurung",
+              "t": "Dengan satu susunan, coba kedua letak kurungnya"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Setiap susunan memberi hasil yang berbeda. Letak kurungnya tidak pernah mengubah hasil.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Jalannya sama"
+        },
+        {
+          "type": "text",
+          "html": "<p>Di mana pun kurungnya, \\(x\\) tetap melewati \\(h\\), lalu \\(g\\), lalu \\(f\\).</p>"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg class=\"gambar\" viewBox=\"0 0 360 214\" role=\"img\" aria-label=\"Empat titik x, h(x), g(h(x)), dan f(g(h(x))) dihubungkan anak panah h, g, lalu f. Lengkungan g komposisi h melompati dua langkah pertama, dan f komposisi g melompati dua langkah terakhir.\" font-family=\"var(--font)\">\n<path d=\"M35 100L106.1 100\" fill=\"none\" stroke=\"var(--w-r)\" stroke-width=\"3.4\"/><path d=\"M115 100L104.1 106.7L104.1 93.3Z\" fill=\"var(--w-r)\"/><text x=\"73\" y=\"89\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"var(--w-r)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">h</text><path d=\"M137 100L208.1 100\" fill=\"none\" stroke=\"var(--w-d)\" stroke-width=\"3.4\"/><path d=\"M217 100L206.1 106.7L206.1 93.3Z\" fill=\"var(--w-d)\"/><text x=\"175\" y=\"89\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"var(--w-d)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">g</text><path d=\"M239 100L310.1 100\" fill=\"none\" stroke=\"var(--w-j)\" stroke-width=\"3.4\"/><path d=\"M319 100L308.1 106.7L308.1 93.3Z\" fill=\"var(--w-j)\"/><text x=\"277\" y=\"89\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"var(--w-j)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">f</text><circle cx=\"24\" cy=\"100\" r=\"8\" fill=\"var(--muted)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><text x=\"24\" y=\"128\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\" fill=\"var(--ink)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">x</text><circle cx=\"126\" cy=\"100\" r=\"8\" fill=\"var(--w-r)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><text x=\"126\" y=\"128\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\" fill=\"var(--w-r)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">h(x)</text><circle cx=\"228\" cy=\"100\" r=\"8\" fill=\"var(--w-d)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><text x=\"228\" y=\"128\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\" fill=\"var(--w-d)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">g(h(x))</text><circle cx=\"330\" cy=\"100\" r=\"8\" fill=\"var(--w-j)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><text x=\"356\" y=\"128\" text-anchor=\"end\" font-size=\"15\" font-weight=\"700\" fill=\"var(--w-j)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">f(g(h(x)))</text><path d=\"M26 86Q126 -12 217.7 79.7\" fill=\"none\" stroke=\"var(--w-s)\" stroke-width=\"3.4\"/><path d=\"M224 86L211.5 83.1L221.1 73.5Z\" fill=\"var(--w-s)\"/><text x=\"126\" y=\"24\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"var(--w-s)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">g ∘ h</text><path d=\"M128 138Q226 222 315.3 143.8\" fill=\"none\" stroke=\"var(--w-s)\" stroke-width=\"3.4\"/><path d=\"M322 138L318.3 150.2L309.4 140.1Z\" fill=\"var(--w-s)\"/><text x=\"226\" y=\"204\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"var(--w-s)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">f ∘ g</text>\n</svg>",
+          "caption": "Lengkung atas menggabungkan \\(h\\) dan \\(g\\). Lengkung bawah menggabungkan \\(g\\) dan \\(f\\). Keduanya berakhir di tempat yang sama."
+        },
+        {
+          "type": "text",
+          "html": "<p>Urutan lain cerita. Toko memberi diskon 15% dan potongan Rp40.000. Mana yang lebih murah kalau dikerjakan lebih dulu?</p>"
+        },
+        {
+          "type": "alat",
+          "nama": "belanja",
+          "title": "Diskon dulu atau potongan dulu?",
+          "caption": "<p>Mesin biru memberi diskon, mesin jingga memotong Rp40.000.</p>",
+          "misi": [
+            {
+              "k": "pas",
+              "t": "Cari harga awal yang menjadi Rp130.000 kalau diskonnya dulu"
+            },
+            {
+              "k": "tiga",
+              "t": "Coba tiga harga, lalu bandingkan selisihnya"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Selisihnya selalu Rp6.000, yaitu 15% dari Rp40.000. Kalau potongannya dulu, potongan itu ikut terkena diskon.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Sifat komposisi"
+        },
+        {
+          "type": "callout",
+          "variant": "rumus",
+          "title": "Asosiatif dan identitas",
+          "html": "\\[(f \\circ g) \\circ h = f \\circ (g \\circ h)\\]\n\\[f \\circ I = I \\circ f = f\\]\n<p><b>Fungsi identitas</b> \\(I(x) = x\\) mengeluarkan masukannya tanpa perubahan. Komposisi <b>tidak komutatif</b>: \\(f \\circ g\\) dan \\(g \\circ f\\) umumnya berbeda.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Dimasukkan berkali-kali",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Fungsi masuk ke dirinya sendiri",
+              "question": "<p>Diketahui \\(f(x) = \\frac{x}{x + 1}\\). Tentukan \\((f \\circ f)(x)\\).</p>",
+              "steps": [
+                "<p>Setiap \\(x\\) diganti \\(\\frac{x}{x + 1}\\), di atas dan di bawah.</p>",
+                "<p>Bagian bawahnya \\(\\frac{x}{x + 1} + 1 = \\frac{2x + 1}{x + 1}\\).</p>",
+                "<p>Atas dan bawah sama-sama per \\((x + 1)\\), jadi tinggal \\((f \\circ f)(x) = \\frac{x}{2x + 1}\\).</p>",
+                "<p>Kedua penyebutnya tidak boleh nol, jadi \\(x \\neq -1\\) dan \\(x \\neq -\\frac{1}{2}\\).</p>"
+              ]
+            },
+            {
+              "judul": "Tiga fungsi, dari yang paling dalam",
+              "question": "<p>Diketahui \\(f(x) = 10 - x\\), \\(g(x) = x^2\\), dan \\(h(x) = x + 1\\). Hitung \\((f \\circ g \\circ h)(3)\\).</p>",
+              "steps": [
+                "<p>Mulai dari yang paling kanan: \\(h(3) =\\) [[4]].</p>",
+                "<p>Lalu \\(g(4) =\\) [[16]].</p>",
+                "<p>Terakhir \\(f(16) =\\) [[-6|−6]].</p>"
+              ]
+            },
+            {
+              "judul": "Kapan boleh ditukar?",
+              "question": "<p>Diketahui \\(f(x) = 4x + 6\\) dan \\(g(x) = 3x + k\\). Berapa \\(k\\) supaya \\(f \\circ g = g \\circ f\\)?</p>",
+              "jawab": "4",
+              "keliru": [
+                {
+                  "jawab": "6",
+                  "html": "Penambahnya tidak harus sama. Dengan \\(k = 6\\), \\(f(g(0)) = 30\\) tetapi \\(g(f(0)) = 24\\)."
+                },
+                {
+                  "jawab": "3",
+                  "html": "Tulis dulu kedua komposisinya, lalu samakan bagian tanpa \\(x\\)."
+                }
+              ],
+              "bahas": "\\(f(g(x)) = 12x + 4k + 6\\) dan \\(g(f(x)) = 12x + 18 + k\\). Keduanya sama kalau \\(3k = 12\\), jadi \\(k = 4\\)."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Asosiatif bukan komutatif"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Kurung dan urutan tertukar",
+              "salah": "Komposisi asosiatif, jadi \\(f \\circ g\\) boleh ditulis \\(g \\circ f\\)",
+              "benar": "Yang boleh dipindah hanya kurungnya",
+              "html": "<p>Urutan \\(h\\), \\(g\\), \\(f\\) tidak berubah saat kurungnya dipindah.</p>"
+            },
+            {
+              "judul": "Komposisi dikira kuadrat",
+              "salah": "\\((f \\circ f)(x)\\) dihitung sebagai \\(f(x)\\) dikali \\(f(x)\\)",
+              "benar": "\\((f \\circ f)(x) = f(f(x))\\)",
+              "html": "<p>Dengan \\(f(x) = x + 4\\), hasilnya \\(x + 8\\), bukan \\((x + 4)^2\\).</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Diketahui \\(f(x) = 5 - x\\). Rumus \\((f \\circ f)(x)\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(5 - x\\)",
+            "B": "\\((5 - x)^2\\)",
+            "C": "\\(x\\)",
+            "D": "\\(10 - x\\)"
+          },
+          "answer": "C",
+          "hint": "Masukkan \\(5 - x\\) ke dalam \\(5 - x\\), lengkap dengan kurungnya.",
+          "explanation": "\\(5 - (5 - x) = 5 - 5 + x = x\\). Dikerjakan dua kali, fungsi ini mengembalikan masukannya."
+        },
+        {
+          "type": "check",
+          "question": "<p>Diketahui \\(f(x) = 2x\\), \\(g(x) = x - 6\\), dan \\(h(x) = x^2\\). Nilai \\((f \\circ g \\circ h)(4)\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "4",
+            "B": "26",
+            "C": "10",
+            "D": "20"
+          },
+          "answer": "D",
+          "hint": "Yang dikerjakan lebih dulu adalah \\(h\\).",
+          "explanation": "\\(h(4) = 16\\), lalu \\(g(16) = 10\\), lalu \\(f(10) = 20\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Pernyataan mana yang berlaku untuk semua fungsi yang bisa dikomposisikan?</p>",
+          "options": {
+            "A": "\\((f \\circ g)(x)\\) sama dengan \\((g \\circ f)(x)\\)",
+            "B": "\\(((f \\circ g) \\circ h)(x)\\) sama dengan \\((f \\circ (g \\circ h))(x)\\)",
+            "C": "\\((f \\circ f)(x)\\) sama dengan \\(f(x)\\) dikali \\(f(x)\\)",
+            "D": "\\((f \\circ I)(x)\\) sama dengan \\(x\\)"
+          },
+          "answer": "B",
+          "hint": "Cari pernyataan yang hanya memindahkan kurung.",
+          "explanation": "Komposisi bersifat asosiatif, jadi kurungnya boleh dipindah. Komposisi dengan \\(I\\) menghasilkan \\(f(x)\\), bukan \\(x\\)."
+        }
+      ]
+    },
+    {
+      "id": "menentukan-komponen-fungsi",
+      "title": "Mencari Fungsi yang Tersembunyi",
+      "kind": "simulasi",
+      "duration": "12 menit",
+      "ringkas": "Satu dari dua mesinnya ditutup kain. Keluarannya cukup untuk menemukan isinya.",
+      "pola": "matematika",
+      "sampul": "gambar/mesin-tertutup.webp",
+      "skrip": "komposisi",
+      "soal": [
+        [
+          8,
+          9
+        ]
+      ],
+      "blocks": [
+        {
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Di balik kain ungu"
+        },
+        {
+          "type": "image",
+          "src": "gambar/mesin-tertutup.webp",
+          "alt": "Mesin pertama ditutup kain ungu bertanda tanya, bola dengan tanda tanya berjalan menuju mesin jingga",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Bola 2 masuk ke mesin yang tertutup, dan bola 11 keluar dari mesin jingga. Mesin jingga mengalikan 2, lalu menambah 1.</p>"
+        },
+        {
+          "type": "tebak",
+          "id": "bola-tengah",
+          "question": "<p>Angka berapa yang tertulis di bola ungu?</p>",
+          "options": [
+            "4",
+            "5",
+            "10"
+          ],
+          "benar": 1,
+          "terbukti": "Dikerjakan mundur, 11 dikurangi 1 menjadi 10, lalu dibagi 2 menjadi 5.",
+          "meleset": "Kerjakan mundur dari 11: kurangi 1 menjadi 10, lalu bagi 2 menjadi 5. Periksa: \\(2 \\times 5 + 1 = 11\\)."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Tebak isi mesinnya"
+        },
+        {
+          "type": "alat",
+          "nama": "tersembunyi",
+          "title": "Cocokkan tiga percobaan",
+          "caption": "<p>Geser pengali dan penambahnya sampai ketiga keluarannya sama dengan yang seharusnya.</p>",
+          "misi": [
+            {
+              "k": "depan",
+              "t": "Temukan rumus \\(g(x)\\), mesin di depan"
+            },
+            {
+              "k": "belakang",
+              "t": "Temukan rumus \\(f(x)\\), mesin di belakang"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Satu percobaan bisa cocok karena kebetulan. Untuk fungsi linear, dua percobaan sudah cukup, karena dua titik menentukan satu garis.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Mundur atau ganti nama"
+        },
+        {
+          "type": "text",
+          "html": "<p>Kedua mesin tadi bisa ditemukan tanpa menebak.</p>"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg class=\"gambar\" viewBox=\"0 0 360 256\" role=\"img\" aria-label=\"Baris atas: mesin g tertutup, dicari dengan mundur dari 8x tambah 1. Baris bawah: mesin f tertutup, x diganti t tambah 3.\" font-family=\"var(--font)\">\n<text x=\"4\" y=\"16\" text-anchor=\"start\" font-size=\"15\" font-weight=\"700\" fill=\"var(--ink)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">f diketahui: mundur dari ujung</text><text x=\"12\" y=\"59\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"var(--ink)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">x</text><path d=\"M22 54L37.7 54\" fill=\"none\" stroke=\"var(--muted)\" stroke-width=\"2.6\"/><path d=\"M44 54L35.7 59.2L35.7 48.8Z\" fill=\"var(--muted)\"/><rect x=\"46\" y=\"32\" width=\"92\" height=\"44\" rx=\"10\" fill=\"var(--w-r)\" fill-opacity=\"0.16\" stroke=\"var(--w-r)\" stroke-width=\"2.4\" stroke-dasharray=\"6 5\"/><text x=\"92\" y=\"60\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"var(--w-r)\">g = ?</text><path d=\"M140 54L187.7 54\" fill=\"none\" stroke=\"var(--w-r)\" stroke-width=\"2.6\"/><path d=\"M194 54L185.7 59.2L185.7 48.8Z\" fill=\"var(--w-r)\"/><rect x=\"196\" y=\"32\" width=\"92\" height=\"44\" rx=\"10\" fill=\"var(--w-j)\" fill-opacity=\"0.12\" stroke=\"var(--w-j)\" stroke-width=\"2.4\"/><text x=\"242\" y=\"60\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"var(--w-j)\">2 · g(x) − 5</text><path d=\"M290 54L305.7 54\" fill=\"none\" stroke=\"var(--muted)\" stroke-width=\"2.6\"/><path d=\"M312 54L303.7 59.2L303.7 48.8Z\" fill=\"var(--muted)\"/><text x=\"358\" y=\"59\" text-anchor=\"end\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">8x + 1</text><path d=\"M334 68Q248 116 174.5 71.9\" fill=\"none\" stroke=\"var(--w-s)\" stroke-width=\"3\"/><path d=\"M168 68L179.3 67.8L173.2 78Z\" fill=\"var(--w-s)\"/><text x=\"250\" y=\"113\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--w-s)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">+ 5, lalu : 2</text><text x=\"4\" y=\"150\" text-anchor=\"start\" font-size=\"15\" font-weight=\"700\" fill=\"var(--ink)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">g diketahui: ganti x dengan t</text><text x=\"12\" y=\"193\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"var(--ink)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">x</text><path d=\"M22 188L37.7 188\" fill=\"none\" stroke=\"var(--muted)\" stroke-width=\"2.6\"/><path d=\"M44 188L35.7 193.2L35.7 182.8Z\" fill=\"var(--muted)\"/><rect x=\"46\" y=\"166\" width=\"92\" height=\"44\" rx=\"10\" fill=\"var(--w-d)\" fill-opacity=\"0.12\" stroke=\"var(--w-d)\" stroke-width=\"2.4\"/><text x=\"92\" y=\"194\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"var(--w-d)\">x − 3</text><path d=\"M140 188L187.7 188\" fill=\"none\" stroke=\"var(--w-d)\" stroke-width=\"2.6\"/><path d=\"M194 188L185.7 193.2L185.7 182.8Z\" fill=\"var(--w-d)\"/><text x=\"166\" y=\"180\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"var(--w-d)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">t</text><rect x=\"196\" y=\"166\" width=\"92\" height=\"44\" rx=\"10\" fill=\"var(--w-r)\" fill-opacity=\"0.16\" stroke=\"var(--w-r)\" stroke-width=\"2.4\" stroke-dasharray=\"6 5\"/><text x=\"242\" y=\"194\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"var(--w-r)\">f = ?</text><path d=\"M290 188L305.7 188\" fill=\"none\" stroke=\"var(--muted)\" stroke-width=\"2.6\"/><path d=\"M312 188L303.7 193.2L303.7 182.8Z\" fill=\"var(--muted)\"/><text x=\"358\" y=\"193\" text-anchor=\"end\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">2x + 1</text><path d=\"M166 202Q90 252 20.4 208.1\" fill=\"none\" stroke=\"var(--w-s)\" stroke-width=\"3\"/><path d=\"M14 204L25.3 204.1L18.9 214.2Z\" fill=\"var(--w-s)\"/><text x=\"92\" y=\"247\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--w-s)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">x = t + 3</text>\n</svg>",
+          "caption": "Mesin ungu belum diketahui. Anak panah hijau menunjukkan hitungan mundurnya."
+        },
+        {
+          "type": "text",
+          "html": "<p>Kalau \\(f\\) diketahui, anggap \\(g(x)\\) satu bilangan yang dicari:</p>\n\\[2 \\cdot g(x) - 5 = 8x + 1\\]\n\\[g(x) = 4x + 3\\]\n<p>Kalau \\(g\\) diketahui, keluarannya diberi nama \\(t = x - 3\\), jadi \\(x = t + 3\\):</p>\n\\[f(t) = 2(t + 3) + 1 = 2t + 7\\]\n<p>Huruf \\(t\\) hanya nama masukannya. Jadi \\(f(x) = 2x + 7\\).</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Dua cara mencari"
+        },
+        {
+          "type": "callout",
+          "variant": "rumus",
+          "title": "Fungsi yang belum diketahui",
+          "html": "<p><b>\\(f\\) diketahui:</b> masukkan \\(g(x)\\) ke \\(f\\), samakan dengan hasil komposisinya, lalu selesaikan untuk \\(g(x)\\).</p>\n<p><b>\\(g\\) diketahui:</b> misalkan keluaran \\(g\\) sebagai \\(t\\), lalu ganti setiap \\(x\\) dengan bentuk \\(t\\).</p>\n\\[t = g(x)\\]"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Satu mesin ditutup",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Mesin belakang ditutup",
+              "question": "<p>Diketahui \\(g(x) = x + 4\\) dan \\((f \\circ g)(x) = x^2 + 5x - 2\\). Tentukan \\(f(x)\\).</p>",
+              "steps": [
+                "<p>Misalkan \\(t = x + 4\\), jadi \\(x = t - 4\\).</p>",
+                "<p>Ganti setiap \\(x\\): \\(f(t) = (t - 4)^2 + 5(t - 4) - 2\\).</p>",
+                "<p>Buka kurungnya: \\(f(t) = t^2 - 8t + 16 + 5t - 20 - 2\\).</p>",
+                "<p>Gabungkan, lalu tulis lagi dengan \\(x\\): \\(f(x) = x^2 - 3x - 6\\).</p>"
+              ]
+            },
+            {
+              "judul": "Mesin depan ditutup",
+              "question": "<p>Diketahui \\(f(x) = 5x + 4\\) dan \\((f \\circ g)(x) = 10x - 6\\). Tentukan \\(g(x)\\).</p>",
+              "steps": [
+                "<p>Masukkan \\(g(x)\\) ke \\(f\\): \\(5 \\cdot g(x) + 4 = 10x - 6\\).</p>",
+                "<p>Kurangi 4 di kedua ruas: \\(5 \\cdot g(x) = 10x -\\) [[10]].</p>",
+                "<p>Bagi 5: \\(g(x) = 2x -\\) [[2]].</p>"
+              ]
+            },
+            {
+              "judul": "Langsung ke satu nilai",
+              "question": "<p>Diketahui \\(f(3x - 2) = 6x + 5\\). Berapa \\(f(4)\\)?</p>",
+              "jawab": "17",
+              "keliru": [
+                {
+                  "jawab": "29",
+                  "html": "Itu \\(6 \\times 4 + 5\\). Yang harus bernilai 4 adalah \\(3x - 2\\), bukan \\(x\\)."
+                },
+                {
+                  "jawab": "10",
+                  "html": "Angka 10 baru nilai \\(3x - 2\\) saat \\(x = 4\\)."
+                }
+              ],
+              "bahas": "\\(3x - 2 = 4\\) saat \\(x = 2\\). Jadi \\(f(4) = 6 \\times 2 + 5 = 17\\)."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Komposisi bukan perkalian"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Dibagi begitu saja",
+              "salah": "\\(g(x)\\) dicari dengan membagi \\((f \\circ g)(x)\\) dengan \\(f(x)\\)",
+              "benar": "Selesaikan \\(f(g(x))\\) sebagai persamaan",
+              "html": "<p>Komposisi memasukkan \\(g(x)\\) ke \\(f\\). Tidak ada perkalian yang bisa dibatalkan dengan pembagian.</p>"
+            },
+            {
+              "judul": "Hanya hurufnya yang diganti",
+              "salah": "\\(t = x - 3\\), jadi \\(x^2 + x\\) menjadi \\(t^2 + t\\)",
+              "benar": "\\((t + 3)^2 + (t + 3)\\)",
+              "html": "<p>Kalau \\(t = x - 3\\), setiap \\(x\\) bernilai \\(t + 3\\).</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Diketahui \\(f(x) = 3x - 7\\) dan \\((f \\circ g)(x) = 6x - 1\\). Rumus \\(g(x)\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(18x - 10\\)",
+            "B": "\\(6x + 6\\)",
+            "C": "\\(2x + 2\\)",
+            "D": "\\(2x - \\frac{8}{3}\\)"
+          },
+          "answer": "C",
+          "hint": "Tulis \\(3 \\cdot g(x) - 7 = 6x - 1\\).",
+          "explanation": "\\(3 \\cdot g(x) = 6x + 6\\), jadi \\(g(x) = 2x + 2\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Diketahui \\(g(x) = x - 4\\) dan \\((f \\circ g)(x) = 3x + 1\\). Rumus \\(f(x)\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(3x + 13\\)",
+            "B": "\\(3x - 11\\)",
+            "C": "\\(3x + 5\\)",
+            "D": "\\(3x - 3\\)"
+          },
+          "answer": "A",
+          "hint": "Kalau \\(t = x - 4\\), berapa \\(x\\)?",
+          "explanation": "\\(x = t + 4\\), jadi \\(f(t) = 3(t + 4) + 1 = 3t + 13\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Diketahui \\(f(2x + 3) = 4x^2 + 12x\\). Rumus \\(f(x)\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(x^2 + 6x\\)",
+            "B": "\\(x^2 + 9\\)",
+            "C": "\\(4x^2 - 9\\)",
+            "D": "\\(x^2 - 9\\)"
+          },
+          "answer": "D",
+          "hint": "Hitung dulu \\((2x + 3)^2\\), lalu bandingkan dengan \\(4x^2 + 12x\\).",
+          "explanation": "\\((2x + 3)^2 = 4x^2 + 12x + 9\\). Jadi \\(4x^2 + 12x\\) adalah kuadrat masukannya dikurangi 9, dan \\(f(x) = x^2 - 9\\)."
+        }
+      ]
+    },
+    {
+      "id": "konsep-fungsi-invers-bijektif",
+      "title": "Satu-Satu dan Pada",
+      "kind": "simulasi",
+      "duration": "12 menit",
+      "ringkas": "Fungsi hanya bisa dibalik kalau setiap keluaran punya tepat satu masukan asal.",
+      "pola": "matematika",
+      "sampul": "gambar/rak-helm.webp",
+      "skrip": "komposisi",
+      "soal": [
+        [
+          5,
+          13
+        ]
+      ],
+      "blocks": [
+        {
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Helm nomor dua"
+        },
+        {
+          "type": "image",
+          "src": "gambar/rak-helm.webp",
+          "alt": "Rak dengan enam petak: dua helm, biru dan hijau, sama-sama berkartu nomor 2, dan petak nomor 5 kosong",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Pengunjung menitipkan helm dan membawa kartu bernomor sama dengan kartu di raknya.</p>"
+        },
+        {
+          "type": "tebak",
+          "id": "kartu-helm",
+          "question": "<p>Seseorang mengembalikan kartu nomor 2. Helm mana yang harus diberikan?</p>",
+          "options": [
+            "Helm biru",
+            "Helm hijau",
+            "Tidak bisa ditentukan"
+          ],
+          "benar": 2,
+          "terbukti": "Dua helm memakai nomor 2, jadi jalan baliknya bercabang.",
+          "meleset": "Helm biru dan helm hijau sama-sama bernomor 2. Dari nomornya saja, asalnya tidak bisa ditentukan."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Atur helmnya"
+        },
+        {
+          "type": "alat",
+          "nama": "helm",
+          "title": "Empat helm, beberapa petak",
+          "caption": "<p>Ketuk helm untuk memindahkannya ke petak berikutnya. Pilih juga banyak petaknya.</p>",
+          "misi": [
+            {
+              "k": "satu",
+              "t": "Dengan 5 petak, buat semua helm punya petak sendiri"
+            },
+            {
+              "k": "pada",
+              "t": "Dengan 3 petak, isi semua petaknya"
+            },
+            {
+              "k": "dua",
+              "t": "Buat semua helm punya petak sendiri, dan tidak ada petak kosong"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Jalan pulang"
+        },
+        {
+          "type": "text",
+          "html": "<p>Fungsi invers berjalan dari keluaran kembali ke masukannya. Ada dua hal yang menghalanginya: keluaran yang dipakai dua masukan, dan tempat yang tidak punya asal.</p>"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg class=\"gambar\" viewBox=\"0 0 360 198\" role=\"img\" aria-label=\"Tiga diagram panah. Injektif: tiga masukan ke empat tempat, satu tempat kosong. Surjektif: empat masukan ke tiga tempat, satu tempat menerima dua. Bijektif: tiga masukan tepat berpasangan dengan tiga tempat.\" font-family=\"var(--font)\">\n<ellipse cx=\"28\" cy=\"78\" rx=\"19\" ry=\"66\" fill=\"var(--surface-2)\" stroke=\"var(--muted)\" stroke-width=\"1.8\"/><ellipse cx=\"96\" cy=\"78\" rx=\"19\" ry=\"66\" fill=\"var(--surface-2)\" stroke=\"var(--muted)\" stroke-width=\"1.8\"/><path d=\"M36 48L80.6 34.6\" fill=\"none\" stroke=\"var(--w-s)\" stroke-width=\"2.4\"/><path d=\"M86 33L80 39.8L77.3 30.6Z\" fill=\"var(--w-s)\"/><path d=\"M36 78L80.6 64.6\" fill=\"none\" stroke=\"var(--w-s)\" stroke-width=\"2.4\"/><path d=\"M86 63L80 69.8L77.3 60.6Z\" fill=\"var(--w-s)\"/><path d=\"M36 108L80.6 121.4\" fill=\"none\" stroke=\"var(--w-s)\" stroke-width=\"2.4\"/><path d=\"M86 123L77.3 125.4L80 116.2Z\" fill=\"var(--w-s)\"/><circle cx=\"28\" cy=\"48\" r=\"6.5\" fill=\"var(--w-d)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><circle cx=\"28\" cy=\"78\" r=\"6.5\" fill=\"var(--w-d)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><circle cx=\"28\" cy=\"108\" r=\"6.5\" fill=\"var(--w-d)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><circle cx=\"96\" cy=\"33\" r=\"6.5\" fill=\"var(--w-j)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><circle cx=\"96\" cy=\"63\" r=\"6.5\" fill=\"var(--w-j)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><circle cx=\"96\" cy=\"93\" r=\"6.5\" fill=\"var(--surface)\" stroke=\"var(--w-j)\" stroke-width=\"2.6\"/><circle cx=\"96\" cy=\"123\" r=\"6.5\" fill=\"var(--w-j)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><text x=\"62\" y=\"170\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\" fill=\"var(--ink)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">injektif saja</text><text x=\"62\" y=\"188\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">satu kosong</text><ellipse cx=\"146\" cy=\"78\" rx=\"19\" ry=\"66\" fill=\"var(--surface-2)\" stroke=\"var(--muted)\" stroke-width=\"1.8\"/><ellipse cx=\"214\" cy=\"78\" rx=\"19\" ry=\"66\" fill=\"var(--surface-2)\" stroke=\"var(--muted)\" stroke-width=\"1.8\"/><path d=\"M154 33L198.6 46.4\" fill=\"none\" stroke=\"var(--w-s)\" stroke-width=\"2.4\"/><path d=\"M204 48L195.3 50.4L198 41.2Z\" fill=\"var(--w-s)\"/><path d=\"M154 63L198.6 76.4\" fill=\"none\" stroke=\"var(--bad)\" stroke-width=\"2.4\"/><path d=\"M204 78L195.3 80.4L198 71.2Z\" fill=\"var(--bad)\"/><path d=\"M154 93L198.6 79.6\" fill=\"none\" stroke=\"var(--bad)\" stroke-width=\"2.4\"/><path d=\"M204 78L198 84.8L195.3 75.6Z\" fill=\"var(--bad)\"/><path d=\"M154 123L198.6 109.6\" fill=\"none\" stroke=\"var(--w-s)\" stroke-width=\"2.4\"/><path d=\"M204 108L198 114.8L195.3 105.6Z\" fill=\"var(--w-s)\"/><circle cx=\"146\" cy=\"33\" r=\"6.5\" fill=\"var(--w-d)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><circle cx=\"146\" cy=\"63\" r=\"6.5\" fill=\"var(--w-d)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><circle cx=\"146\" cy=\"93\" r=\"6.5\" fill=\"var(--w-d)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><circle cx=\"146\" cy=\"123\" r=\"6.5\" fill=\"var(--w-d)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><circle cx=\"214\" cy=\"48\" r=\"6.5\" fill=\"var(--w-j)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><circle cx=\"214\" cy=\"78\" r=\"6.5\" fill=\"var(--w-j)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><circle cx=\"214\" cy=\"108\" r=\"6.5\" fill=\"var(--w-j)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><text x=\"180\" y=\"170\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\" fill=\"var(--ink)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">surjektif saja</text><text x=\"180\" y=\"188\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">satu dipakai dua</text><ellipse cx=\"264\" cy=\"78\" rx=\"19\" ry=\"66\" fill=\"var(--surface-2)\" stroke=\"var(--muted)\" stroke-width=\"1.8\"/><ellipse cx=\"332\" cy=\"78\" rx=\"19\" ry=\"66\" fill=\"var(--surface-2)\" stroke=\"var(--muted)\" stroke-width=\"1.8\"/><path d=\"M272 48L317.1 75.1\" fill=\"none\" stroke=\"var(--w-s)\" stroke-width=\"2.4\"/><path d=\"M322 78L313 78.1L317.9 70Z\" fill=\"var(--w-s)\"/><path d=\"M272 78L317.1 50.9\" fill=\"none\" stroke=\"var(--w-s)\" stroke-width=\"2.4\"/><path d=\"M322 48L317.9 56L313 47.9Z\" fill=\"var(--w-s)\"/><path d=\"M272 108L316.3 108\" fill=\"none\" stroke=\"var(--w-s)\" stroke-width=\"2.4\"/><path d=\"M322 108L314.3 112.8L314.3 103.2Z\" fill=\"var(--w-s)\"/><circle cx=\"264\" cy=\"48\" r=\"6.5\" fill=\"var(--w-d)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><circle cx=\"264\" cy=\"78\" r=\"6.5\" fill=\"var(--w-d)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><circle cx=\"264\" cy=\"108\" r=\"6.5\" fill=\"var(--w-d)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><circle cx=\"332\" cy=\"48\" r=\"6.5\" fill=\"var(--w-j)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><circle cx=\"332\" cy=\"78\" r=\"6.5\" fill=\"var(--w-j)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><circle cx=\"332\" cy=\"108\" r=\"6.5\" fill=\"var(--w-j)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><text x=\"298\" y=\"170\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\" fill=\"var(--ink)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">bijektif</text><text x=\"298\" y=\"188\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">pas semua</text>\n</svg>",
+          "caption": "Titik biru adalah domain, titik jingga adalah kodomain. Hanya diagram kanan yang anak panahnya bisa dibalik menjadi fungsi."
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Syarat punya invers"
+        },
+        {
+          "type": "callout",
+          "variant": "definisi",
+          "title": "Tiga jenis fungsi",
+          "html": "<ul><li><b>Injektif</b> (satu-satu): masukan yang berbeda memberi keluaran yang berbeda.</li><li><b>Surjektif</b> (pada): setiap anggota kodomain mendapat pasangan, jadi range sama dengan kodomain.</li><li><b>Bijektif</b>: injektif dan surjektif sekaligus. Namanya juga korespondensi satu-satu.</li></ul>\n<p>Fungsi \\(f\\) punya <b>fungsi invers</b> \\(f^{-1}\\) hanya kalau \\(f\\) bijektif.</p>"
+        },
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "Catatan buku",
+          "html": "<p>Halaman 111, Gambar 2.26: diagram tengahnya diberi nama \"bukan surjektif\", padahal ketiga anggota kanannya mendapat pasangan. Diagram itu bijektif. Himpunan kanannya juga bukan range, melainkan kodomain.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Daftar dulu keluarannya",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Injektif atau surjektif?",
+              "question": "<p>Fungsi \\(f(x) = x^2\\) memetakan \\(\\{-1, 0, 1, 2\\}\\) ke \\(\\{0, 1, 4\\}\\).</p>",
+              "steps": [
+                "<p>Keluarannya berturut-turut 1, 0, 1, dan 4.</p>",
+                "<p>Angka 1 muncul dua kali, jadi \\(f\\) tidak injektif.</p>",
+                "<p>Angka 0, 1, dan 4 semuanya muncul, jadi \\(f\\) surjektif.</p>"
+              ]
+            },
+            {
+              "judul": "Memilih kodomain",
+              "question": "<p>Fungsi \\(f(x) = x^2 + 1\\) memetakan \\(\\{0, 1, 2, 3\\}\\) ke himpunan \\(B\\). Isi \\(B\\) supaya \\(f\\) bijektif.</p>",
+              "steps": [
+                "<p>\\(f(0) = 1\\) dan \\(f(1) =\\) [[2]].</p>",
+                "<p>\\(f(2) =\\) [[5]] dan \\(f(3) =\\) [[10]].</p>",
+                "<p>Tidak ada keluaran yang kembar, jadi \\(B\\) harus berisi tepat [[4]] anggota.</p>"
+              ]
+            },
+            {
+              "judul": "Keluaran yang kembar",
+              "question": "<p>Fungsi \\(f(x) = (x - 3)^2\\) punya domain \\(\\{1, 2, 3, 4, 5\\}\\) dan bersifat surjektif. Berapa banyak anggota kodomainnya?</p>",
+              "jawab": "3",
+              "keliru": [
+                {
+                  "jawab": "5",
+                  "html": "Beberapa masukan memberi keluaran yang sama. Hitung yang berbeda saja."
+                },
+                {
+                  "jawab": "4",
+                  "html": "Hitung satu per satu, termasuk \\(f(3) = 0\\)."
+                }
+              ],
+              "bahas": "Keluarannya 4, 1, 0, 1, dan 4. Yang berbeda hanya 0, 1, dan 4, jadi kodomainnya berisi 3 anggota."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Fungsi dan injektif"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Dua masukan, satu keluaran",
+              "salah": "\\(f(-2) = f(2)\\), jadi \\(f\\) bukan fungsi",
+              "benar": "\\(f\\) tetap fungsi, hanya tidak injektif",
+              "html": "<p>Yang dilarang untuk sebuah fungsi adalah satu masukan dengan dua keluaran.</p>"
+            },
+            {
+              "judul": "Kodomain dikira range",
+              "salah": "Kodomainnya semua bilangan real, jadi rangenya juga semua bilangan real",
+              "benar": "Range hanya berisi keluaran yang benar-benar muncul",
+              "html": "<p>Range \\(f(x) = x^2\\) adalah \\(y \\geq 0\\). Dengan kodomain semua bilangan real, \\(f\\) tidak surjektif.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Fungsi dari \\(\\{1, 2, 3, 4\\}\\) ke \\(\\{p, q\\}\\) mempunyai \\(f(1) = p\\), \\(f(2) = q\\), \\(f(3) = q\\), dan \\(f(4) = p\\). Fungsi ini&nbsp;…</p>",
+          "options": {
+            "A": "injektif saja",
+            "B": "surjektif saja",
+            "C": "bijektif",
+            "D": "tidak injektif dan tidak surjektif"
+          },
+          "answer": "B",
+          "hint": "Periksa dua hal: adakah keluaran kembar, dan adakah anggota kanan yang kosong?",
+          "explanation": "\\(p\\) dan \\(q\\) sama-sama mendapat pasangan, jadi surjektif. Keduanya dipakai dua masukan, jadi tidak injektif."
+        },
+        {
+          "type": "check",
+          "question": "<p>Kelas berisi 30 siswa dengan nomor absen 1 sampai 30. Pemetaan mana yang bijektif?</p>",
+          "options": {
+            "A": "siswa ke tanggal lahirnya",
+            "B": "siswa ke tinggi badannya",
+            "C": "siswa ke nomor absennya",
+            "D": "siswa ke wali kelasnya"
+          },
+          "answer": "C",
+          "hint": "Dari keluarannya, bisakah kamu selalu menemukan tepat satu siswa?",
+          "explanation": "Setiap nomor dari 1 sampai 30 dimiliki tepat satu siswa. Tanggal lahir dan tinggi badan bisa sama, dan wali kelasnya hanya satu orang."
+        },
+        {
+          "type": "check",
+          "question": "<p>Fungsi \\(f(x) = x^2\\) menjadi bijektif kalau domain dan kodomainnya&nbsp;…</p>",
+          "options": {
+            "A": "semua bilangan real ke semua bilangan real",
+            "B": "semua bilangan real ke \\(y \\geq 0\\)",
+            "C": "\\(x \\geq 0\\) ke semua bilangan real",
+            "D": "\\(x \\geq 0\\) ke \\(y \\geq 0\\)"
+          },
+          "answer": "D",
+          "hint": "Hilangkan dulu keluaran kembar, lalu buang anggota kodomain yang kosong.",
+          "explanation": "Dengan \\(x \\geq 0\\), tidak ada lagi keluaran kembar. Dengan kodomain \\(y \\geq 0\\), tidak ada lagi yang kosong."
+        }
+      ]
     }
   ]
 }

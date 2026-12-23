@@ -158,13 +158,13 @@
   const sisip = (p, q) => { let h = [0], k = [1]; for(const c of p){ k.forEach((v, i) => { h[i] = (h[i] || 0) + c * v; }); const b = Array(k.length + q.length - 1).fill(0); k.forEach((v, i) => q.forEach((w, j) => { b[i + j] += v * w; })); k = b; } return h; };   // p(q(x)); [c, b, a] berarti c + bx + ax²
   const suku2 = p => bentuk(p[2] || 0, p[1] || 0, p[0] || 0);
   buat('tiga-mesin', isi => {
-    const M = [['2x', [0, 2]], ['x + 3', [3, 1]], ['x²', [0, 0, 1]]]; let urut = [1, 2, 0], kelompok = 0, dilihat = {}; const pilih = segmen(isi, 'Cara mengelompokkan', ['Tanpa kurung', 'Mesin 1 dan 2', 'Mesin 2 dan 3'], i => { kelompok = i; segar(); }), s = bidang(isi, 116, 'Tiga mesin di satu ban berjalan. Masukannya selalu 2.'), kata = kabar(isi), W = 82; s.style.marginTop = '12px';
+    const M = [['2x', [0, 2]], ['x + 3', [3, 1]], ['x²', [0, 0, 1]]]; let urut = [1, 2, 0], kelompok = 0, dilihat = {}; const pilih = segmen(isi, 'Cara mengelompokkan', ['Tanpa kurung', '(1 2) 3', '1 (2 3)'], i => { kelompok = i; segar(); }), s = bidang(isi, 116, 'Tiga mesin di satu ban berjalan. Masukannya selalu 2.'), kata = kabar(isi), W = 82; s.style.marginTop = '12px';
     const tukar = (i, j) => () => { [urut[i], urut[j]] = [urut[j], urut[i]]; segar(); }; deret(isi, ['Tukar mesin 1 dan 2', tukar(0, 1)], ['Tukar mesin 2 dan 3', tukar(1, 2)]);
     function segar(){
       const P = urut.map(i => M[i][1]), nilai = (p, x) => p.reduce((a, c, i) => a + c * x ** i, 0), a = nilai(P[0], 2), b = nilai(P[1], a), c = nilai(P[2], b), y0 = 36, T = lubang(y0, W), warnaMesin = [D, J, R], XM = [32, 139, 246], kunci = urut.join('');
       const semua = sisip(P[2], sisip(P[1], P[0])), depan = sisip(P[1], P[0]), belakang = sisip(P[2], P[1]); (dilihat[kunci] = dilihat[kunci] || new Set()).add(kelompok);
       const kurungan = (x0, x1, p) => `<path d="M${x0} 32V24H${x1}V32" fill="none" stroke="${H}" stroke-width="2.4"/>` + teks((x0 + x1) / 2, 16, suku2(p), warna(H, 'font-size:15px'));
-      s.innerHTML = ban(T) + urut.map((i, j) => mesin(i, XM[j], y0, W, M[i][0], 14)).join('') + keping(15, T, '2', SAMAR, 14) + keping(126, T, tulis(a), warnaMesin[urut[0]], 14) + keping(233, T, tulis(b), warnaMesin[urut[1]], 14) + keping(344, T, tulis(c), warnaMesin[urut[2]], 14) + (kelompok === 1 ? kurungan(36, 217, depan) : kelompok === 2 ? kurungan(143, 324, belakang) : '');
+      s.innerHTML = ban(T) + urut.map((i, j) => mesin(i, XM[j], y0, W, M[i][0], 14)).join('') + keping(15, T, '2', SAMAR, 14) + keping(126, T, tulis(a), warnaMesin[urut[0]], 14) + keping(233, T, tulis(b), warnaMesin[urut[1]], 14) + keping(Math.min(344, 355 - 4.2 * tulis(c).length), T, tulis(c), warnaMesin[urut[2]], 14) + (kelompok === 1 ? kurungan(36, 217, depan) : kelompok === 2 ? kurungan(143, 324, belakang) : '');
       const bagian = p => suku2(p); kata((kelompok ? `Kurungnya di mesin ${kelompok} dan ${kelompok + 1}: gabungan keduanya mengubah x menjadi ${bagian(kelompok === 1 ? depan : belakang)}. ` : '') + `Ketiganya bersama-sama mengubah x menjadi <b>${bagian(semua)}</b>, jadi 2 menjadi <b>${tulis(c)}</b>.`); lapor(isi, {c, kurung: dilihat[kunci].has(1) && dilihat[kunci].has(2)});
     }
     pilih(0); segar();
@@ -187,10 +187,10 @@
   /* ---------- 7. satu mesin tertutup ---------- */
   buat('tersembunyi', isi => {
     // depan: f(x) = 2x − 5 dan f(g(x)) = 8x + 1. belakang: g(x) = x − 3 dan f(g(x)) = 2x + 1
-    const S = [[4, 3], [2, 7]]; let n = 0; const pilih = segmen(isi, 'Pilih mesin yang tertutup', ['Mesin depan tertutup', 'Mesin belakang tertutup'], i => { n = i; a.v = 1; b.v = 0; segar(); }), s = bidang(isi, 196, 'Dua mesin, satu di antaranya tertutup. Di bawahnya tiga percobaan.'), k = kendali(isi), a = geser(k, 'Pengali tebakanmu', [-3, 5, 1, 1], v => tulis(v), segar), b = geser(k, 'Penambah tebakanmu', [-9, 9, 1, 0], v => tulis(v), segar), kata = kabar(isi), W = 108; s.style.marginTop = '12px';
+    const S = [[4, 3], [2, 7]]; let n = 0; const pilih = segmen(isi, 'Pilih mesin yang tertutup', ['Mesin g tertutup', 'Mesin f tertutup'], i => { n = i; a.v = 1; b.v = 0; segar(); }), s = bidang(isi, 196, 'Dua mesin, satu di antaranya tertutup. Di bawahnya tiga percobaan.'), k = kendali(isi), a = geser(k, 'Pengali tebakanmu', [-3, 5, 1, 1], v => tulis(v), segar), b = geser(k, 'Penambah tebakanmu', [-9, 9, 1, 0], v => tulis(v), segar), kata = kabar(isi), W = 108; s.style.marginTop = '12px';
     function segar(){
       const p = a.v, q = b.v, T = lubang(0, W), tebak = bentuk(0, p, q), akhir = x => n ? p * (x - 3) + q : 2 * (p * x + q) - 5, benar = x => n ? 2 * x + 1 : 8 * x + 1, pas = p === S[n][0] && q === S[n][1];
-      let o = ban(T) + mesin(n ? 0 : 2, 40, 0, W, n ? 'x − 3' : tebak, 17) + mesin(n ? 2 : 1, 206, 0, W, n ? tebak : '2x − 5', 17) + keping(20, T, 'x') + keping(177, T, n ? 'x − 3' : '?', n ? D : R, 14) + keping(334, T, n ? '2x + 1' : '8x + 1', n ? R : J, 13);
+      let o = ban(T) + mesin(n ? 0 : 2, 33, 0, W, n ? 'x − 3' : tebak, 17) + mesin(n ? 2 : 1, 192, 0, W, n ? tebak : '2x − 5', 17) + keping(17, T, 'x') + keping(166, T, n ? 'x − 3' : '?', n ? D : R, 14) + keping(329, T, n ? '2x + 1' : '8x + 1', n ? R : J, 13);
       [0, 1, 2].forEach((x, i) => { const X = 62 + 118 * i, ya = akhir(x) === benar(x); o += `<rect x="${X - 54}" y="108" width="108" height="84" rx="12" fill="var(--surface-2)" ${ya ? `stroke="${H}" stroke-width="2.4"` : ''}/>` + `<text x="${X}" y="126" font-size="13" font-weight="600" text-anchor="middle" fill="${SAMAR}">masukan ${x}</text><text x="${X}" y="156" font-size="24" font-weight="800" text-anchor="middle" fill="${ya ? H : 'var(--ink)'}">${tulis(akhir(x))}</text><text x="${X}" y="180" font-size="13" font-weight="600" text-anchor="middle" fill="${SAMAR}">seharusnya ${tulis(benar(x))}</text>`; });
       s.innerHTML = o; kata(pas ? `Ketemu. Mesin yang tertutup adalah <b>${n ? 'f' : 'g'}(x) = ${tebak}</b>.` : n ? 'Mesin depan mengirim −3, −2, dan −1. Mesin tertutup mengubahnya menjadi 1, 3, dan 5.' : 'Mundur dari keluarannya: tambah 5, lalu bagi 2. Itulah angka yang keluar dari mesin tertutup.', pas ? 'ok' : ''); lapor(isi, {n, pas});
     }
@@ -200,7 +200,7 @@
 
   /* ---------- 8. empat helm dan petaknya ---------- */
   buat('helm', isi => {
-    const NAMA = ['merah', 'biru', 'kuning', 'hijau'], W = ['#d9493a', '#2f62d9', '#c98a00', '#2c8a57']; let m = 4, ke = [1, 2, 4, 2]; const pilih = segmen(isi, 'Banyaknya petak', ['3 petak', '4 petak', '5 petak'], i => { m = i + 3; ke = ke.map(v => Math.min(v, m)); segar(); }), s = bidang(isi, 236, 'Empat helm di kiri dan petak bernomor di kanan, dihubungkan anak panah'), angka = hasil(isi, ['Satu-satu', 'Pada', 'Bisa dibalik']), kata = kabar(isi); s.style.marginTop = '12px'; s.setAttribute('role', 'group');
+    const NAMA = ['merah', 'biru', 'kuning', 'hijau'], W = ['#d9493a', '#2f62d9', '#c98a00', '#2c8a57']; let m = 4, ke = [1, 2, 4, 2]; const pilih = segmen(isi, 'Banyaknya petak', ['3 petak', '4 petak', '5 petak'], i => { m = i + 3; ke = ke.map(v => Math.min(v, m)); segar(); }), s = bidang(isi, 236, 'Empat helm di kiri dan petak bernomor di kanan, dihubungkan anak panah'), angka = hasil(isi, ['Satu-satu', 'Pada', 'Bisa dibalik']), kata = kabar(isi); s.style.cssText = 'margin-top:12px;overflow:visible'; s.setAttribute('role', 'group');
     const Y = i => 30 + 58 * i, P = j => 118 + (j - (m + 1) / 2) * (m === 3 ? 66 : m === 4 ? 56 : 46);
     function segar(fokus = -1){
       const isiPetak = Array.from({length: m}, (_, j) => ke.filter(v => v === j + 1).length), satu = isiPetak.every(v => v < 2), pada = isiPetak.every(v => v > 0); let o = '';
@@ -208,8 +208,8 @@
       ke.forEach((j, i) => { const sama = ke.slice(0, i).filter(v => v === j).length, y = P(j) + (isiPetak[j - 1] > 1 ? (sama - (isiPetak[j - 1] - 1) / 2) * 9 : 0); o += Alat.panah(76, Y(i), 280, y, W[i], 3.4); });
       ke.forEach((j, i) => { o += `<g role="button" tabindex="0" data-i="${i}" aria-label="Helm ${NAMA[i]} di petak ${j}. Tekan untuk memindahkannya." style="cursor:pointer"><rect x="4" y="${Y(i) - 27}" width="72" height="54" rx="12" fill="var(--surface-2)"/><svg x="8" y="${Y(i) - 26}" width="64" height="52" viewBox="${64 * i} 0 64 52">${gambar('helm', 0, 0, 256, 52)}</svg></g>`; });
       s.innerHTML = o; s.querySelectorAll('[data-i]').forEach(e => { const pindah = () => { const i = +e.dataset.i; ke[i] = ke[i] % m + 1; segar(i); }; e.onclick = pindah; e.onkeydown = v => { if(v.key === 'Enter' || v.key === ' '){ v.preventDefault(); pindah(); } }; }); if(fokus >= 0) s.querySelector(`[data-i="${fokus}"]`).focus({preventScroll: true});
-      const ganda = isiPetak.findIndex(v => v > 1) + 1, kosong = isiPetak.findIndex(v => !v) + 1; angka(satu ? 'ya' : 'tidak', pada ? 'ya' : 'tidak', satu && pada ? 'ya' : 'tidak');
-      kata(satu && pada ? 'Setiap petak berisi tepat satu helm. Dari nomornya, helmnya langsung ketahuan.' : (ganda ? `Petak ${ganda} berisi ${isiPetak[ganda - 1]} helm. ` : '') + (kosong ? `Petak ${kosong} kosong.` : ''), satu && pada ? 'ok' : ''); lapor(isi, {satu, pada});
+      const ganda = isiPetak.findIndex(v => v > 1) + 1, kosong = isiPetak.flatMap((v, j) => v ? [] : j + 1); angka(satu ? 'ya' : 'tidak', pada ? 'ya' : 'tidak', satu && pada ? 'ya' : 'tidak');
+      kata(satu && pada ? 'Setiap petak berisi tepat satu helm. Dari nomornya, helmnya langsung ketahuan.' : (ganda ? `Petak ${ganda} berisi ${isiPetak[ganda - 1]} helm. ` : '') + (kosong.length ? `Petak ${kosong.join(', ').replace(/, (\d)$/, ' dan $1')} kosong.` : ''), satu && pada ? 'ok' : ''); lapor(isi, {satu, pada});
     }
     pilih(1); segar();
   });
