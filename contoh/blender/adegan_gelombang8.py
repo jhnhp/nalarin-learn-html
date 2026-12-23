@@ -299,8 +299,22 @@ def k8_tebing():
     with Kumpul() as g: orang(dict(BERDIRI, siku=[(.75, 1.5), (.7, 1.5)], tangan=[(.95, 2.3), (.9, 2.3)]), '#2f62d9', '#33415c')
     induk(g.isi, (-13.2, 1.6, -4.55), (0, 0, 0), 1.12); [pohon(x, y, -7.5, s) for x, y, s in ((-4.5, 8.5, 1.9), (3.2, 9.5, 1.6), (-16.8, 9, 1.5))]; _terang(2.8); kamera_datar(36, 4); return dict(tembus=True)
 def k8_permukaan():
-    """Kiri: cermin yang rata. Kanan: permukaan batu yang kasar. 36 x 6 satuan, permukaannya 3 satuan dari tepi atas."""
-    kubus((15.6, 4, .5), (-9.2, 0, -.25), mat('kaca cermin', '#dcecf6', .06, logam=1), .06); kubus((15.6, 4, .7), (-9.2, 0, -.85), mat('punggung cermin', '#24304f', .5), .1); lembar(lambda u, v: (1.4 + 15.6 * u, -2 + 4 * v, .42 * noise.noise(Vector((u * 13, v * 2.5, 4))) + .16 * noise.noise(Vector((u * 30, v * 6, 1)))), 140, 20, mat('batu kasar', '#b7a48c', .95, ragam=.5, gelap='#8f7c65', frek=1.4, benjol=.7, jarak=.1)); kubus((15.6, 3.9, 1.8), (9.2, .05, -1.0), mat('batu kasar', '#b7a48c', .95, ragam=.5, gelap='#8f7c65', frek=1.4, benjol=.7, jarak=.1), .15); _terang(); kamera_datar(36, 10); return dict(tembus=True)
+    """Kiri: cermin yang rata. Kanan: permukaan batu yang kasar. 36 x 16 satuan, permukaannya 13,5 satuan dari tepi atas."""
+    kubus((15.6, 4, .5), (-9.2, 0, -.25), mat('kaca cermin', '#dcecf6', .06, logam=1), .06); kubus((15.6, 4, .7), (-9.2, 0, -.85), mat('punggung cermin', '#24304f', .5), .1); lembar(lambda u, v: (1.4 + 15.6 * u, -2 + 4 * v, .42 * noise.noise(Vector((u * 13, v * 2.5, 4))) + .16 * noise.noise(Vector((u * 30, v * 6, 1)))), 140, 20, mat('batu kasar', '#b7a48c', .95, ragam=.5, gelap='#8f7c65', frek=1.4, benjol=.7, jarak=.1)); kubus((15.6, 3.9, 1.8), (9.2, .05, -1.0), mat('batu kasar', '#b7a48c', .95, ragam=.5, gelap='#8f7c65', frek=1.4, benjol=.7, jarak=.1), .15); _terang(); kamera_datar(36, 10, (0, 0, 5.6)); return dict(tembus=True)
 def k8_prisma_kaca():
-    """Prisma kaca segitiga dari samping, 12 x 11 satuan; alasnya di tepi bawah."""
-    v = [(-5.4, -1.6, -4.6), (5.4, -1.6, -4.6), (0, -1.6, 4.75)]; v += [(x, 1.6, z) for x, _, z in v]; o = jala('prisma', v, [(0, 1, 2), (5, 4, 3), (0, 3, 4, 1), (1, 4, 5, 2), (2, 5, 3, 0)], mat('kaca prisma', '#bfe0f5', .04, lapis=1, alfa=.5), halus=False); b = o.modifiers.new('b', 'BEVEL'); b.width = .12; b.segments = 3; _terang(); kamera_datar(12, 6); return dict(tembus=True)
+    """Prisma kaca segitiga dari samping di tengah gambar 36 x 18 satuan; puncaknya (0, 4,75), alasnya di z = -4,6 selebar 10,8."""
+    v = [(-5.4, -1.6, -4.6), (5.4, -1.6, -4.6), (0, -1.6, 4.75)]; v += [(x, 1.6, z) for x, _, z in v]; o = jala('prisma', v, [(0, 1, 2), (5, 4, 3), (0, 3, 4, 1), (1, 4, 5, 2), (2, 5, 3, 0)], mat('kaca prisma', '#bfe0f5', .04, lapis=1, alfa=.5), halus=False); b = o.modifiers.new('b', 'BEVEL'); b.width = .12; b.segments = 3; _terang(); kamera_datar(36, 6); return dict(tembus=True)
+def k8_dua_lensa():
+    """Lensa cembung (x = 9) dan lensa cekung (x = 27) dari samping. 36 x 15 satuan, tinggi lensanya 11 satuan."""
+    m = mat('kaca lensa', '#8fd0f7', .06, lapis=1, alfa=.62); n = 40; z = [-5.5 + 11 * i / n for i in range(n + 1)]; tepi = lambda f: [(f(q), q) for q in z] + [(-f(q), q) for q in z[::-1]]
+    for x, f in ((-9, lambda q: 1.15 * (1 - (q / 5.5) ** 2) + .1), (9, lambda q: .26 + 1.0 * (q / 5.5) ** 2)): _pelat([(x + a, b) for a, b in tepi(f)], 0, 1.6, m, .14)
+    _terang(); kamera_datar(36, 0); return dict(tembus=True)
+def k8_kolam():
+    """Anak di tepi kolam yang dibelah melihat bola merah di dasarnya. 36 x 20 satuan; permukaan airnya 9,5 satuan dari tepi atas, dasarnya 18."""
+    b = mat('beton kolam', '#d9d3c6', .8, ragam=.35, gelap='#bdb5a4', frek=.8); u = mat('ubin', '#e8f2f6', .35, lapis=.4); L = 1.05
+    for x0, x1, z0, z1 in ((-20, -5, -12, 1.2), (-5, 17.2, -12, -8), (17.2, 20, -12, 1.2)): kubus((x1 - x0, 6, z1 - z0), ((x0 + x1) / 2, 0, (z0 + z1) / 2), b, .015)
+    for i, (x0, x1, z0, z1) in enumerate(((-5.1, -4.75, -7.9, 1.22), (-5.12, 17.32, -8.12, -7.7), (16.95, 17.3, -7.9, 1.22))): kubus((x1 - x0, 6.04 + .02 * (i == 1), z1 - z0), ((x0 + x1) / 2, 0, (z0 + z1) / 2), u, .02)
+    kubus((22.3, .2, 8.9), (6.1, 2.95, -3.4), mat('dinding belakang kolam', '#cfeaf5', .6), 0); a = mat('air kolam', '#5fc0e6', .06, lapis=1, alfa=.42); kubus((21.7, 5.6, 8.2), (6.1, .1, -3.6), a, .05)
+    bola(.62, (8.0, -3.5, -7.15), mat('bola kolam', '#e0332a', .35, lapis=.5), seg=48)
+    with Kumpul() as g: orang(dict(BERDIRI, siku=[(.55, .3), (.5, .3)], tangan=[(.5, -.55), (.45, -.55)]), '#e07a2f', '#33415c')
+    induk(g.isi, (-8.6, -.4, 1.2 + 2.95), (0, 0, 0), 1.12); _terang(2.8); kamera_datar(36, 3, (0, 0, 0)); return dict(tembus=True)
