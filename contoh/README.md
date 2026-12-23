@@ -108,6 +108,18 @@ Yang bukan benda, misalnya garis bilangan atau grafik garis, tidak perlu dipaksa
 - **Adegan berlatar tembus:** kembalikan `dict(tembus=True)`, dan pakai `kamera_datar(lebar, miring)` supaya ukurannya sama di seluruh gambar. Satu satuan Blender = 10 satuan SVG. Bayangan benda yang bergerak digambar kode.
 - Skala tetap jujur: bandingan panjang yang dibaca siswa harus benar. Kalau bendanya diperbesar supaya terlihat, tulis di komentar kodenya.
 
+### Gambar pembuka dan sampul
+
+Sama di semua jenjang (pemilik, 23 Desember 2026). Patokannya Matematika 5 dan 6 Kelas 10 di branch `SMA`.
+
+- Setiap pelajaran selain rangkuman dibuka dengan satu gambar Blender, tepat di bawah judul bagian pertamanya. Gambar yang sama dipakai untuk `sampul:`.
+- Ukurannya 1440 × 760, berlatar penuh (tempatnya kelihatan, bukan benda di latar kosong), dan menunjukkan kejadian yang ditanyakan di teka-teki atau masalahnya. Jawabannya jangan terbaca dari gambar.
+- Pengecualian: kalau teka-tekinya sendiri berupa diagram di atas render, misalnya jalan sejajar di Kesebangunan, diagram itu sudah menjadi pembukanya.
+- Setiap pelajaran punya 3 cek pemahaman.
+- Lalu lintasnya di kiri, seperti di Indonesia.
+
+Perkakas yang bisa dipakai lagi ada di `blender/adegan_pembuka7.py`: `_tokoh` (orang berdiri di lantai), `_motor`, `_aspal`, `_padang`, `_hutan`, `_siang`, dan `_dalam`.
+
 Setiap gambar didaftarkan di [`blender/daftar-render.json`](blender/daftar-render.json): `berkas`, `adegan`, `ukuran` akhir, `sampel`, dan `jadi`. Di cloud cukup pratinjaunya, dan yang jadi dirender di laptop:
 
 ```bash
