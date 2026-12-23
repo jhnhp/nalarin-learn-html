@@ -194,13 +194,20 @@ def _sabuk(p, R, q, r, w, y, m, t=.1):
     """Sabuk lurus mengelilingi dua rol di (x, z) p dan q."""
     d = Vector((q[0] - p[0], q[1] - p[1])); L = d.length; a = math.atan2(d.y, d.x); f = math.acos((R - r) / L); T = [(p[0] + (R + t / 2) * cos(b), p[1] + (R + t / 2) * sin(b)) for b in [a + f + (2 * pi - 2 * f) * i / 48 for i in range(49)]] + [(q[0] + (r + t / 2) * cos(b), q[1] + (r + t / 2) * sin(b)) for b in [a - f + 2 * f * i / 48 for i in range(49)]]
     n = len(T); o = jala('sabuk', [(x, y + s * w / 2, z) for s in (-1, 1) for x, z in T], [(i, (i + 1) % n, n + (i + 1) % n, n + i) for i in range(n)], m); k = o.modifiers.new('t', 'SOLIDIFY'); k.thickness = t; k.offset = 0; return a, f
+def _pekerja(x, y, z, s, arah, sendi, helm='#f0b429', **k):
+    """Tokoh memakai helm proyek; wajahnya tetap terlihat."""
+    with Kumpul() as g:
+        orang(sendi, **k); kx, kz = sendi['leher'][0] - .02, sendi['leher'][1] + .98; m = mat('helm proyek', helm, .3, lapis=.7)
+        bubut([(.84, 0), (.84, .04), (.75, .07)] + [(.74 * cos(q), .07 + .68 * sin(q)) for q in [pi / 2 * i / 20 for i in range(1, 20)]] + [(0, .75)], m, (kx, 0, kz)); bola(.5, (kx + .55, 0, kz + .02), m, (.95, 1.1, .07))
+        pipa([(kx + .75 * cos(q), 0, kz + .07 + .70 * sin(q)) for q in [pi * i / 24 for i in range(2, 23)]], .06, m)
+    induk(g.isi, (x, y, z + 2.38 * s), (0, 0, arah), s)
 def m11l_ban():
     """Ban berjalan di gudang dengan dua rol yang ukurannya berbeda, membawa kardus naik."""
     p, R, q, r = (-3.6, 1.75), 1.25, (3.7, 2.35), .65; b = mat('rol', '#8d95a5', .4, logam=.7)
     for (x, z), u in ((p, R), (q, r)): _rol(x, 0, z, u, 2.2, b); [kubus((.35, .16, z), (x, s * 1.3, z / 2), mat('rangka', '#f0b429', .45, lapis=.4), .03) for s in (-1, 1) if s > 0]; kubus((1.7, 2.9, .14), (x, 0, .07), mat('rangka', '#f0b429', .45, lapis=.4), .03)
     a, f = _sabuk(p, R, q, r, 2.1, 0, mat('sabuk', '#2b3040', .8, benjol=.2, frek=30)); A = Vector((p[0] + (R + .1) * cos(a + f), 0, p[1] + (R + .1) * sin(a + f))); B = Vector((q[0] + (r + .1) * cos(a + f), 0, q[1] + (r + .1) * sin(a + f))); d = B - A; k = math.atan2(d.z, d.x); m = mat('kardus', '#c99860', .85, benjol=.1, frek=20)
     for t, s in ((.14, 1.0), (.47, 1.3), (.82, .85)): c = A + d * t + Vector((-sin(k), 0, cos(k))) * (s / 2 + .01); kubus((s * 1.15, s * 1.1, s), tuple(c), m, .03, (0, -k, 0)); kubus((s * 1.16, s * .16, s * 1.01), tuple(c), mat('selotip', '#e9d6ae', .4, lapis=.4), .01, (0, -k, 0))
-    _anak(6.0, .5, 0, .42, pi, dict(leher=(.05, 2.0), siku=((.6, 1.3), (.6, 1.2)), tangan=((1.3, 1.5), (1.35, 1.4)), lutut=((.05, -1.05), (-.05, -1.05)), kaki=((0, -2.1), (0, -2.1))), baju='#2f62d9', helm='#f0b429')
+    _pekerja(6.0, .5, 0, .42, pi, dict(leher=(.05, 2.0), siku=((.6, 1.3), (.6, 1.2)), tangan=((1.3, 1.5), (1.35, 1.4)), lutut=((.05, -1.05), (-.05, -1.05)), kaki=((0, -2.1), (0, -2.1))), baju='#2f62d9')
     kubus((60, 40, .2), (0, 6, -.1), mat('lantai gudang', '#c5cad3', .55, benjol=.1, frek=8), 0); kubus((60, .3, 30), (0, 9, 10), mat('dinding gudang', '#e6ebf1', .9), 0)
     for x in (-8, -2.5, 3, 8.5):
         for z in (.1, 2.4, 4.7): kubus((4.8, 1.8, .1), (x, 7.6, z), mat('rak gudang', '#2f62d9', .5), .02); [kubus((1.2, 1.3, h), (x - 1.6 + 1.5 * i, 7.5, z + .05 + h / 2), m, .03) for i, h in enumerate((1.3, 1.0, 1.5))]
