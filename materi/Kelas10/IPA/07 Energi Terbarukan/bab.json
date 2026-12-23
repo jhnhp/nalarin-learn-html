@@ -1,381 +1,2250 @@
 {
   "title": "Energi Terbarukan",
-  "summary": "Urgensi kebutuhan listrik, bentuk-bentuk energi, daya dan kWh, konversi dan kekekalan energi, sumber energi terbarukan dan tak terbarukan, serta perancangan pemanfaatan energi lokal.",
+  "summary": "Dari kelapa jatuh dan tagihan listrik sampai merancang listrik satu desa dari Matahari, angin, air, panas bumi, dan kandang sapi.",
   "status": "lengkap",
+  "versi": 2,
   "lessons": [
     {
       "id": "urgensi-transisi-energi",
-      "title": "Krisis Energi Global: Mengapa Dunia Harus Beralih dari Bahan Bakar Fosil?",
+      "title": "Kenapa Harus Beralih?",
       "kind": "simulasi",
-      "duration": "11 menit",
+      "duration": "9 menit",
+      "ringkas": "Batu bara dan hujan sama-sama dibuat alam. Bedanya ada di waktunya.",
+      "pola": "sains",
+      "sampul": "gambar/tambang.webp",
+      "skrip": "energi",
+      "soal": [
+        [
+          1,
+          13
+        ]
+      ],
       "blocks": [
         {
-          "type": "text",
-          "html": "<p><b>Krisis Energi Global: Mengapa Dunia Harus Beralih dari Bahan Bakar Fosil?</b>: Keterbatasan cadangan minyak, gas, dan batu bara; neraca emisi karbon pembakaran fosil; komitmen transisi energi terbarukan Indonesia.</p>"
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Jutaan tahun dalam satu truk"
+        },
+        {
+          "type": "image",
+          "src": "gambar/tambang.webp",
+          "alt": "Ekskavator memuat batu bara ke truk besar di tambang terbuka bertingkat",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
         },
         {
           "type": "text",
-          "html": "<table><tr><th>Sumber</th><th>Jenis</th><th>Prinsip</th></tr><tr><td>Batu bara, minyak bumi, gas alam</td><td>tak terbarukan (fosil)</td><td>sisa organisme purba yang terbentuk jutaan tahun; dibakar → CO₂</td></tr><tr><td>Air</td><td>terbarukan</td><td>air dibendung lalu dijatuhkan memutar turbin</td></tr><tr><td>Angin</td><td>terbarukan</td><td>angin memutar kincir dan generator</td></tr><tr><td>Matahari</td><td>terbarukan</td><td>sel surya dari bahan semikonduktor (silikon) mengubah cahaya menjadi listrik</td></tr><tr><td>Panas bumi</td><td>terbarukan</td><td>uap panas dari perut bumi memutar turbin</td></tr><tr><td>Gelombang dan pasang surut laut</td><td>terbarukan</td><td>gerak air laut atau beda tinggi pasang–surut memutar turbin</td></tr><tr><td>Biogas</td><td>terbarukan</td><td>bakteri menguraikan limbah organik tanpa oksigen menghasilkan metana</td></tr></table>"
+          "html": "<p>Batu bara berasal dari tumbuhan rawa yang terkubur <a href=\"https://www.eia.gov/energyexplained/coal/\">jutaan tahun</a>. Di pembangkit listrik, isi truk ini habis terbakar dalam waktu singkat.</p>"
         },
         {
-          "type": "text",
-          "html": "<p><b>Sumber energi terbarukan</b> dapat digantikan oleh proses alam dalam waktu sebanding dengan pemakaiannya. <b>Sumber tak terbarukan</b> memerlukan waktu sangat lama untuk terbentuk sehingga dapat habis. Pembakaran bahan bakar fosil melepaskan CO₂ (gas rumah kaca) dan polutan, serta penambangannya dapat merusak bentang alam.</p>"
+          "type": "tanya",
+          "html": "<p>Di dalam tanah, batu bara masih terus terbentuk. Lalu kenapa ia tetap bisa habis?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Kayu bakar"
+        },
+        {
+          "type": "tebak",
+          "id": "kayu",
+          "question": "<p>Pohon bisa tumbuh lagi. Jadi kayu bakar&nbsp;…</p>",
+          "options": [
+            "pasti terbarukan",
+            "terbarukan kalau pohonnya sempat tumbuh lagi",
+            "tidak terbarukan karena dibakar"
+          ],
+          "benar": 1,
+          "terbukti": "Yang menentukan adalah kecepatannya, bukan jenis bahannya saja.",
+          "meleset": "Terbarukan, asalkan pohonnya sempat tumbuh lagi. Kalau ditebang lebih cepat, hutannya habis juga."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Keran masuk, keran keluar",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "bak",
+          "title": "Isi lagi, pakai lagi",
+          "caption": "<p>Angkanya contoh. Yang penting perbandingan pengisian dan pemakaiannya.</p>",
+          "misi": [
+            {
+              "k": "kayu",
+              "t": "Pakai kayu selama 50 tahun tanpa mengurangi isinya"
+            },
+            {
+              "k": "rusak",
+              "t": "Habiskan kayu, padahal pohonnya tumbuh lagi"
+            },
+            {
+              "k": "batubara",
+              "t": "Habiskan batu bara"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Terbarukan atau tidak"
         },
         {
           "type": "callout",
-          "variant": "tips",
-          "title": "Hemat energi",
-          "html": "<ul><li>Matikan lampu dan perangkat yang tidak dipakai.</li><li>Pilih peralatan berlabel hemat energi dan lampu LED.</li><li>Jalan kaki, bersepeda, atau naik angkutan umum.</li></ul>"
+          "variant": "definisi",
+          "title": "Terbarukan",
+          "html": "<p>Alam menggantinya secepat kita memakainya. Sumber energi <b>tak terbarukan</b> perlu waktu jauh lebih lama untuk terbentuk daripada untuk dihabiskan.</p>"
         },
         {
-          "type": "callout",
-          "variant": "awas",
-          "title": "Kesalahan yang sering terjadi",
-          "html": "<ul><li>Lupa mengubah menit ke jam (kWh) atau ke sekon (joule).</li><li>Menganggap energi \"habis\" atau \"hilang\".</li><li>Memakai suhu dalam °C sebagai T pada Q = mcΔT: yang dipakai selisih suhunya, dan selisih dalam °C sama dengan selisih dalam K.</li></ul>"
-        },
-        {
-          "type": "sim",
-          "src": "sim/kelapa-jatuh.html",
-          "title": "Energi kelapa jatuh",
-          "height": 520,
-          "caption": "Jatuhkan kelapa dan perhatikan diagram batang serta grafik Ek terhadap ketinggian. Apakah Em berubah?"
-        },
-        {
-          "type": "sim",
-          "src": "../../../Kelas8/IPA/03 Usaha, Energi, dan Pesawat Sederhana/sim/energi-lintasan.html",
-          "title": "Energi pada lintasan",
-          "height": 500,
-          "caption": "Ubah gesekan. Ke mana \"hilangnya\" energi mekanik ketika ada gesekan?"
-        },
-        {
-          "type": "sim",
-          "src": "sim/rencana-energi.html",
-          "title": "Perencana energi desa",
-          "height": 560,
-          "caption": "Pilih sumber energi dan ubah parameternya. Berapa rumah yang dapat dipenuhi listriknya?"
+          "type": "text",
+          "html": "<table><thead><tr><th>Sumber</th><th>Terisi lagi dalam</th></tr></thead><tbody><tr><td>Air, angin, Matahari</td><td>Hitungan hari</td></tr><tr><td>Panas bumi, pasang surut</td><td>Terus-menerus</td></tr><tr><td>Kotoran ternak, kayu</td><td>Hari sampai puluhan tahun</td></tr><tr><td>Batu bara, minyak, gas alam</td><td>Jutaan tahun</td></tr></tbody></table>\n<p>Tiga yang terakhir disebut <b>bahan bakar fosil</b>.</p>"
         },
         {
           "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Troli 20 kg bergerak 3 m/s. Hitung energi kinetiknya.</p>",
+          "title": "Berapa lama lagi?",
+          "question": "<p>Sebuah tambang punya cadangan 60 juta ton dan menggali 2,5 juta ton setiap tahun. Kapan habisnya? Bagaimana kalau pemakaiannya naik dua kali lipat?</p>",
           "steps": [
-            "\\(E_k = \\tfrac12(20)(3)^2\\)."
+            "\\(60 \\div 2{,}5 = 24\\) tahun.",
+            "Pemakaian baru: \\(2 \\times 2{,}5 = 5\\) juta ton per tahun.",
+            "\\(60 \\div 5 = 12\\) tahun."
           ],
-          "answer": "90 J"
+          "answer": "24 tahun, dan hanya 12 tahun kalau pemakaiannya dua kali lipat"
+        },
+        {
+          "type": "bagian",
+          "nama": "Di dunia nyata",
+          "ikon": "globe",
+          "judul": "Alasannya bukan cuma habis"
+        },
+        {
+          "type": "nyata",
+          "items": [
+            {
+              "judul": "Udara",
+              "ikon": "awan-matahari",
+              "html": "<p>Karbon yang terkubur jutaan tahun lepas sebagai \\(\\mathrm{CO_2}\\), gas yang menahan panas Bumi.</p>"
+            },
+            {
+              "judul": "Paru-paru",
+              "ikon": "paru",
+              "html": "<p>Asap batu bara membawa <a href=\"https://www.eia.gov/energyexplained/coal/coal-and-the-environment.php\">debu halus dan sulfur dioksida</a> yang mengganggu pernapasan.</p>"
+            },
+            {
+              "judul": "Tanah",
+              "ikon": "pohon",
+              "html": "<p>Tambang terbuka mengupas hutan dan tanah di atas batu baranya.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Kelompok berikut yang seluruhnya sumber energi terbarukan adalah ....",
+          "question": "<p>Warga desa menebang 40 pohon setahun untuk kayu bakar. Setiap tahun hanya 25 pohon yang tumbuh cukup besar. Di desa itu, kayu bakar&nbsp;…</p>",
           "options": {
-            "A": "batu bara, angin, matahari",
-            "B": "angin, panas bumi, pasang surut",
-            "C": "minyak bumi, gas alam, air",
-            "D": "gas alam, biogas, angin"
+            "A": "terbarukan, karena pohon makhluk hidup",
+            "B": "akan habis, karena dipakai lebih cepat daripada tumbuhnya",
+            "C": "terbarukan, karena 25 pohon masih banyak",
+            "D": "termasuk bahan bakar fosil"
           },
           "answer": "B",
-          "hint": "Tidak ada bahan bakar fosil.",
-          "explanation": "Batu bara, minyak bumi, dan gas alam adalah bahan bakar fosil yang tak terbarukan."
+          "hint": "Bandingkan keran masuk dan keran keluarnya.",
+          "explanation": "Setiap tahun hutannya berkurang \\(40 - 25 = 15\\) pohon. Lama-lama habis."
         },
         {
           "type": "check",
-          "question": "Biogas tergolong sumber energi terbarukan karena ....",
+          "question": "<p>Sebuah ladang gas menyimpan 90 miliar m³ dan diambil 6 miliar m³ setiap tahun. Gasnya habis dalam&nbsp;…</p>",
           "options": {
-            "A": "berasal dari minyak bumi",
-            "B": "bahan bakunya (limbah organik) terus dihasilkan oleh makhluk hidup",
-            "C": "tidak menghasilkan energi",
-            "D": "hanya ada di laut"
+            "A": "6 tahun",
+            "B": "12 tahun",
+            "C": "15 tahun",
+            "D": "84 tahun"
           },
-          "answer": "B",
-          "hint": "Bahan baku terus tersedia.",
-          "explanation": "Kotoran ternak dan sampah organik terus dihasilkan sehingga biogas dapat terus dibuat."
+          "answer": "C",
+          "hint": "Bagi cadangannya dengan pemakaian setahun.",
+          "explanation": "\\(90 \\div 6 = 15\\) tahun."
+        },
+        {
+          "type": "check",
+          "question": "<p>Sebuah kota mengganti pembangkit batu baranya dengan pembangkit panas bumi. Yang paling langsung berkurang adalah&nbsp;…</p>",
+          "options": {
+            "A": "kebutuhan listrik warganya",
+            "B": "banyak turbin yang berputar",
+            "C": "lama siang hari",
+            "D": "karbon dioksida yang lepas ke udara"
+          },
+          "answer": "D",
+          "hint": "Apa yang tidak lagi dilakukan pembangkitnya?",
+          "explanation": "Tidak ada lagi batu bara yang dibakar. Warganya tetap memakai listrik, dan turbinnya tetap ada."
         }
       ]
     },
     {
       "id": "bentuk-dan-transformasi-energi",
-      "title": "Bentuk-Bentuk Energi dan Hukum Termodinamika I (Kekekalan Energi)",
-      "kind": "latihan",
-      "duration": "2 menit",
+      "title": "Energi Gerak dan Energi Ketinggian",
+      "kind": "simulasi",
+      "duration": "10 menit",
+      "ringkas": "Kelapa yang diam di atas pohon sudah menyimpan energi.",
+      "pola": "sains",
+      "sampul": "gambar/kelapa-jatuh.webp",
+      "skrip": "energi",
+      "soal": [
+        [
+          7,
+          8,
+          16
+        ]
+      ],
       "blocks": [
         {
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Kelapa yang belum jatuh"
+        },
+        {
+          "type": "image",
+          "src": "gambar/kelapa-jatuh.webp",
+          "alt": "Kelapa jatuh dari pohon di tepi pantai, dua kelapa lain sudah tergeletak di pasir",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
+        },
+        {
           "type": "text",
-          "html": "<table><tr><th>Konsep</th><th>Rumus / inti</th></tr><tr><td>Energi kinetik</td><td>\\(E_k = \\tfrac12mv^2\\)</td></tr><tr><td>Energi potensial</td><td>\\(E_p = mgh\\)</td></tr><tr><td>Kalor</td><td>\\(Q = mc\\Delta T\\)</td></tr><tr><td>Energi listrik dan daya</td><td>\\(W = VIt\\), \\(P = W/t\\), 1 kWh = 3,6 × 10⁶ J</td></tr><tr><td>Kekekalan energi</td><td>energi hanya berubah bentuk</td></tr><tr><td>Sumber energi</td><td>terbarukan (air, angin, matahari, panas bumi, laut, biogas) dan tak terbarukan (fosil)</td></tr></table>"
+          "html": "<p>Kelapa ini tadinya diam. Begitu lepas, dalam satu sampai dua detik ia bisa memecahkan genting, padahal tidak ada yang melemparnya.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Dari mana datangnya energi itu?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Setengah jalan"
+        },
+        {
+          "type": "tebak",
+          "id": "setengah",
+          "question": "<p>Kelapa jatuh dari ketinggian 10&nbsp;m. Saat tinggal 5&nbsp;m dari tanah, energi geraknya&nbsp;…</p>",
+          "options": [
+            "seperempat dari energi gerak saat sampai di tanah",
+            "setengah dari energi gerak saat sampai di tanah",
+            "sudah sama besar"
+          ],
+          "benar": 1,
+          "terbukti": "Setengah ketinggiannya sudah hilang, jadi setengah energinya sudah pindah.",
+          "meleset": "Setengahnya. Separuh ketinggian yang hilang sudah menjadi energi gerak."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Jatuhkan pelan-pelan",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "kelapa",
+          "title": "Kelapa jatuh",
+          "caption": "<p>Gesekan udara diabaikan, dan \\(g = 10\\) m/s².</p>",
+          "misi": [
+            {
+              "k": "sama",
+              "t": "Cari ketinggian saat kedua energinya sama besar"
+            },
+            {
+              "k": "tanah",
+              "t": "Turunkan kelapa sampai ke tanah"
+            },
+            {
+              "k": "besar",
+              "t": "Buat jumlah energinya minimal 300&nbsp;J, lalu cari saat energi kinetiknya di atas 70% sebelum mendarat"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Dua rumus"
+        },
+        {
+          "type": "callout",
+          "variant": "rumus",
+          "title": "Energi kinetik dan energi potensial",
+          "html": "\\[E_k = \\tfrac{1}{2} m v^2\\]\n\\[E_p = m g h\\]\n<p>\\(m\\) massa (kg), \\(v\\) kecepatan (m/s), \\(g\\) percepatan gravitasi (10&nbsp;m/s²), dan \\(h\\) ketinggian (m). Hasilnya dalam joule (J).</p>"
+        },
+        {
+          "type": "text",
+          "html": "<p>Selama jatuh, \\(E_p + E_k\\) tetap. Yang satu turun, yang lain naik sebesar itu juga.</p>"
+        },
+        {
+          "type": "example",
+          "title": "Dua kali lebih cepat",
+          "question": "<p>Motor dan pengendaranya bermassa 160&nbsp;kg. Bandingkan energi kinetiknya pada 5&nbsp;m/s dan 10&nbsp;m/s.</p>",
+          "steps": [
+            "Pada 5&nbsp;m/s: \\(\\tfrac{1}{2} \\times 160 \\times 5^2 = 2.000\\) J.",
+            "Pada 10&nbsp;m/s: \\(\\tfrac{1}{2} \\times 160 \\times 10^2 = 8.000\\) J.",
+            "\\(8.000 \\div 2.000 = 4\\)."
+          ],
+          "answer": "4 kali, karena kecepatannya dikuadratkan"
+        },
+        {
+          "type": "example",
+          "title": "Durian runtuh",
+          "question": "<p>Durian 3&nbsp;kg jatuh dari ketinggian 7,2&nbsp;m. Berapa kecepatannya saat sampai di tanah?</p>",
+          "steps": [
+            "Energi di atas: \\(E_p = 3 \\times 10 \\times 7{,}2 = 216\\) J.",
+            "Di tanah semuanya menjadi energi kinetik: \\(\\tfrac{1}{2} \\times 3 \\times v^2 = 216\\).",
+            "\\(v^2 = 144\\), jadi \\(v = 12\\) m/s."
+          ],
+          "answer": "12&nbsp;m/s"
+        },
+        {
+          "type": "callout",
+          "variant": "tips",
+          "title": "Massanya tercoret",
+          "html": "<p>\\(mgh = \\tfrac{1}{2}mv^2\\) menjadi \\(v = \\sqrt{2gh}\\). Jadi durian besar dan durian kecil sampai di tanah sama cepat, asalkan gesekan udara diabaikan. Energinya yang berbeda.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Benda A (2 kg, ketinggian 6 m) dan benda B (3 kg, ketinggian 3 m). Perbandingan Ep A : Ep B adalah ....",
+          "question": "<p>Truk 4.000&nbsp;kg dan mobil 1.000&nbsp;kg melaju sama cepat. Energi kinetik truk itu&nbsp;…</p>",
           "options": {
-            "A": "1 : 1",
-            "B": "2 : 3",
-            "C": "4 : 3",
-            "D": "3 : 2"
+            "A": "sama dengan mobil",
+            "B": "2 kali mobil",
+            "C": "4 kali mobil",
+            "D": "16 kali mobil"
           },
           "answer": "C",
-          "hint": "Ep = mgh.",
-          "explanation": "Ep A : Ep B = (2 × 6) : (3 × 3) = 12 : 9 = 4 : 3."
+          "hint": "Kecepatannya sama, jadi yang membedakan hanya massanya.",
+          "explanation": "\\(E_k\\) sebanding dengan massa. \\(4.000 \\div 1.000 = 4\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Pot bunga 1,5&nbsp;kg berada di balkon setinggi 8&nbsp;m. Energi potensialnya terhadap tanah&nbsp;…</p>",
+          "options": {
+            "A": "120&nbsp;J",
+            "B": "48&nbsp;J",
+            "C": "12&nbsp;J",
+            "D": "960&nbsp;J"
+          },
+          "answer": "A",
+          "hint": "Kalikan massa, gravitasi, dan ketinggian.",
+          "explanation": "\\(1{,}5 \\times 10 \\times 8 = 120\\) J."
+        },
+        {
+          "type": "check",
+          "question": "<p>Buah bermassa 2&nbsp;kg jatuh dari ketinggian 10&nbsp;m. Saat berada 4&nbsp;m dari tanah, energi kinetiknya&nbsp;…</p>",
+          "options": {
+            "A": "80&nbsp;J",
+            "B": "200&nbsp;J",
+            "C": "40&nbsp;J",
+            "D": "120&nbsp;J"
+          },
+          "answer": "D",
+          "hint": "Hitung energi mula-mula, lalu kurangi energi potensial di 4&nbsp;m.",
+          "explanation": "Mula-mula \\(2 \\times 10 \\times 10 = 200\\) J. Di 4&nbsp;m masih ada energi potensial 80&nbsp;J, jadi energi kinetiknya \\(200 - 80 = 120\\) J."
+        }
+      ]
+    },
+    {
+      "id": "hukum-kekekalan-energi",
+      "title": "Energi Tidak Pernah Hilang",
+      "kind": "simulasi",
+      "duration": "8 menit",
+      "ringkas": "Bola yang berhenti tidak kehilangan energi. Energinya pindah ke tempat yang tidak terlihat.",
+      "pola": "sains",
+      "sampul": "gambar/senter.webp",
+      "skrip": "energi",
+      "soal": [
+        [
+          3
+        ]
+      ],
+      "blocks": [
+        {
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Senter semalaman"
+        },
+        {
+          "type": "image",
+          "src": "gambar/senter.webp",
+          "alt": "Senter merah menyala di meja gelap dan menerangi seekor bebek, dua baterai tergeletak di depannya",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Setelah menyala berjam-jam, cahaya senter meredup, badannya hangat, dan baterainya kosong.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Kalau semua energi itu dijumlahkan, apakah ada yang hilang?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Bola yang berhenti"
+        },
+        {
+          "type": "tebak",
+          "id": "bola",
+          "question": "<p>Bola digelindingkan di lantai, lalu berhenti sendiri. Energi geraknya&nbsp;…</p>",
+          "options": [
+            "habis",
+            "tersimpan di dalam bola",
+            "menjadi kalor di lantai, bola, dan udara"
+          ],
+          "benar": 2,
+          "terbukti": "Lantai dan bolanya sedikit lebih hangat, terlalu sedikit untuk terasa di tangan.",
+          "meleset": "Menjadi kalor. Lantai dan bolanya sedikit lebih hangat, terlalu sedikit untuk terasa di tangan."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Lepaskan bolanya",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "lintasan",
+          "title": "Bola di lintasan",
+          "caption": "<p>Batang di bawah lintasan selalu penuh. Hanya warnanya yang berganti.</p>",
+          "misi": [
+            {
+              "k": "bolakbalik",
+              "t": "Tanpa gesekan, biarkan bola berbalik arah 2 kali"
+            },
+            {
+              "k": "berhenti",
+              "t": "Beri gesekan, lalu tunggu sampai bola berhenti"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Hanya berganti bentuk"
+        },
+        {
+          "type": "callout",
+          "variant": "definisi",
+          "title": "Hukum kekekalan energi",
+          "html": "<p>Energi tidak bisa diciptakan dan tidak bisa dimusnahkan. Energi hanya berubah bentuk atau berpindah.</p>"
+        },
+        {
+          "type": "text",
+          "html": "<table><thead><tr><th>Alat</th><th>Energi masuk</th><th>Menjadi</th></tr></thead><tbody><tr><td>Kipas angin</td><td>Listrik</td><td>Gerak, kalor, bunyi</td></tr><tr><td>Kompor gas</td><td>Kimia</td><td>Kalor, cahaya</td></tr><tr><td>Dinamo sepeda</td><td>Gerak</td><td>Listrik, kalor</td></tr><tr><td>Tubuh saat berlari</td><td>Kimia</td><td>Gerak, kalor</td></tr></tbody></table>\n<p>Hampir semua perubahan ikut menghasilkan kalor.</p>"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg class=\"gambar\" viewBox=\"0 0 360 196\" role=\"img\" aria-label=\"Dari 100 joule listrik, lampu pijar menghasilkan 5 joule cahaya dan 95 joule kalor, sedangkan LED contoh menghasilkan 40 joule cahaya dan 60 joule kalor\" font-family=\"var(--font)\">\n<path d=\"M84 16H262V18.5H84Z\" fill=\"#f2b01e\"/><path d=\"M84 18.5H170C200 18.5 200 34.5 230 34.5H262V82.0H230C200 82.0 200 66.0 170 66.0H84Z\" fill=\"var(--w-j)\" fill-opacity=\".82\"/><text x=\"6\" y=\"34\" text-anchor=\"start\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">Pijar</text><text x=\"6\" y=\"51\" text-anchor=\"start\" font-size=\"14\" font-weight=\"700\" fill=\"var(--w-d)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">100 J</text><text x=\"270\" y=\"20.25\" text-anchor=\"start\" font-size=\"13\" font-weight=\"700\" fill=\"var(--ink)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">cahaya 5 J</text><text x=\"270\" y=\"63.25\" text-anchor=\"start\" font-size=\"13\" font-weight=\"700\" fill=\"var(--ink)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">kalor 95 J</text><path d=\"M6 98H354\" stroke=\"var(--line)\" stroke-width=\"1.4\"/><path d=\"M84 112H262V132.0H84Z\" fill=\"#f2b01e\"/><path d=\"M84 132.0H170C200 132.0 200 148.0 230 148.0H262V178.0H230C200 178.0 200 162.0 170 162.0H84Z\" fill=\"var(--w-j)\" fill-opacity=\".82\"/><text x=\"6\" y=\"130\" text-anchor=\"start\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">LED</text><text x=\"6\" y=\"147\" text-anchor=\"start\" font-size=\"14\" font-weight=\"700\" fill=\"var(--w-d)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">100 J</text><text x=\"270\" y=\"127.0\" text-anchor=\"start\" font-size=\"13\" font-weight=\"700\" fill=\"var(--ink)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">cahaya 40 J</text><text x=\"270\" y=\"168.0\" text-anchor=\"start\" font-size=\"13\" font-weight=\"700\" fill=\"var(--ink)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">kalor 60 J</text>\n</svg>",
+          "caption": "Lampu pijar mengubah <a href=\"https://en.wikipedia.org/wiki/Incandescent_light_bulb\">kurang dari 5%</a> energinya menjadi cahaya. Angka LED di gambar ini contoh."
+        },
+        {
+          "type": "callout",
+          "variant": "rumus",
+          "title": "Efisiensi",
+          "html": "\\[\\eta = \\frac{\\text{energi yang berguna}}{\\text{energi masuk}} \\times 100\\%\\]"
+        },
+        {
+          "type": "example",
+          "title": "Motor pompa",
+          "question": "<p>Motor pompa menerima 800&nbsp;J listrik dan menghasilkan 600&nbsp;J energi gerak. Berapa efisiensinya, dan ke mana sisanya?</p>",
+          "steps": [
+            "\\(\\eta = \\frac{600}{800} \\times 100\\% = 75\\%\\).",
+            "Sisanya \\(800 - 600 = 200\\) J."
+          ],
+          "answer": "75%, dan 200&nbsp;J sisanya menjadi kalor dan bunyi"
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Ayunan yang tidak didorong lagi makin lama makin rendah, lalu berhenti. Energinya&nbsp;…</p>",
+          "options": {
+            "A": "menjadi kalor dan bunyi di engsel dan udara",
+            "B": "musnah sedikit demi sedikit",
+            "C": "kembali ke orang yang mendorongnya",
+            "D": "tersimpan sebagai energi potensial di titik terendah"
+          },
+          "answer": "A",
+          "hint": "Apa yang bergesekan saat ayunan bergerak?",
+          "explanation": "Gesekan di engsel dan udara mengubah energi gerak menjadi kalor dan bunyi."
+        },
+        {
+          "type": "check",
+          "question": "<p>Lampu LED menerima 10&nbsp;J setiap detik. Sebanyak 6&nbsp;J menjadi kalor. Efisiensinya sebagai penerang adalah&nbsp;…</p>",
+          "options": {
+            "A": "60%",
+            "B": "6%",
+            "C": "40%",
+            "D": "100%"
+          },
+          "answer": "C",
+          "hint": "Yang berguna dari lampu adalah cahayanya.",
+          "explanation": "Cahayanya \\(10 - 6 = 4\\) J, jadi efisiensinya \\(\\frac{4}{10} \\times 100\\% = 40\\%\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Seseorang menjual mesin yang katanya menghasilkan 120&nbsp;J listrik dari setiap 100&nbsp;J bahan bakar, tanpa sumber energi lain. Klaim itu&nbsp;…</p>",
+          "options": {
+            "A": "mungkin, kalau mesinnya sangat halus",
+            "B": "mustahil, karena 20&nbsp;J tidak punya asal",
+            "C": "mungkin, kalau mesinnya baru",
+            "D": "mustahil, karena bahan bakar tidak menyimpan energi"
+          },
+          "answer": "B",
+          "hint": "Bandingkan energi yang keluar dengan yang masuk.",
+          "explanation": "Energi tidak bisa diciptakan. Yang keluar tidak mungkin lebih besar daripada yang masuk."
+        }
+      ]
+    },
+    {
+      "id": "kalor-dan-suhu",
+      "title": "Kalor",
+      "kind": "simulasi",
+      "duration": "10 menit",
+      "ringkas": "Kompor yang sama memanaskan segelas air jauh lebih cepat daripada seteko air.",
+      "pola": "sains",
+      "sampul": "gambar/teko.webp",
+      "skrip": "energi",
+      "soal": [
+        [
+          2,
+          9
+        ]
+      ],
+      "blocks": [
+        {
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Teko dan gelas"
+        },
+        {
+          "type": "image",
+          "src": "gambar/teko.webp",
+          "alt": "Teko logam di atas kompor listrik mengeluarkan uap, di sebelahnya segelas air dengan termometer",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Air di teko dan air di gelas dipanaskan di kompor yang sama, mulai dari suhu yang sama.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Kenapa air di teko lebih lama panasnya?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Air atau minyak?"
+        },
+        {
+          "type": "tebak",
+          "id": "minyak",
+          "question": "<p>Air dan minyak goreng yang massanya sama dipanaskan di kompor yang sama. Yang lebih cepat panas&nbsp;…</p>",
+          "options": [
+            "air",
+            "minyak",
+            "keduanya bersamaan"
+          ],
+          "benar": 1,
+          "terbukti": "Untuk naik 1&nbsp;°C, minyak hanya perlu kurang dari setengah kalor yang dibutuhkan air.",
+          "meleset": "Minyak. Untuk naik 1&nbsp;°C, ia hanya perlu kurang dari setengah kalor yang dibutuhkan air."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Nyalakan ketelnya",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "ketel",
+          "title": "Ketel listrik",
+          "caption": "<p>Air mula-mula 25&nbsp;°C.</p>",
+          "misi": [
+            {
+              "k": "limapuluh",
+              "t": "Buat suhunya tepat 50&nbsp;°C"
+            },
+            {
+              "k": "didih",
+              "t": "Didihkan airnya"
+            },
+            {
+              "k": "cepat",
+              "t": "Panaskan 1&nbsp;kg air sampai 85&nbsp;°C dalam 3 menit atau kurang"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Tiga hal yang menentukan"
+        },
+        {
+          "type": "callout",
+          "variant": "rumus",
+          "title": "Kalor",
+          "html": "\\[Q = m \\, c \\, \\Delta T\\]\n<p>\\(Q\\) kalor (J), \\(m\\) massa (kg), \\(c\\) kalor jenis (J/kg·°C), dan \\(\\Delta T\\) perubahan suhu (°C).</p>"
+        },
+        {
+          "type": "text",
+          "html": "<p><b>Kalor jenis</b> adalah kalor yang diperlukan 1&nbsp;kg bahan untuk naik 1&nbsp;°C.</p>\n<table><thead><tr><th>Bahan</th><th>Kalor jenis (J/kg·°C)</th></tr></thead><tbody><tr><td>Air</td><td>4.200</td></tr><tr><td>Minyak nabati</td><td>1.670</td></tr><tr><td>Aluminium</td><td>900</td></tr><tr><td>Besi</td><td>450</td></tr></tbody></table>\n<p>Nilai air dan minyak dari <a href=\"https://www.engineeringtoolbox.com/specific-heat-fluids-d_151.html\">Engineering ToolBox</a>, dan logamnya dari <a href=\"https://en.wikipedia.org/wiki/Table_of_specific_heat_capacities\">Wikipedia</a>, dibulatkan.</p>"
+        },
+        {
+          "type": "example",
+          "title": "Air untuk kopi",
+          "question": "<p>Sebanyak 0,8&nbsp;kg air dipanaskan dari 25&nbsp;°C sampai 75&nbsp;°C dengan ketel 800&nbsp;W. Berapa lama?</p>",
+          "steps": [
+            "\\(\\Delta T = 75 - 25 = 50\\) °C.",
+            "\\(Q = 0{,}8 \\times 4.200 \\times 50 = 168.000\\) J.",
+            "Ketel 800&nbsp;W memberi 800&nbsp;J setiap detik: \\(168.000 \\div 800 = 210\\) s."
+          ],
+          "answer": "210 detik, atau 3,5 menit"
+        },
+        {
+          "type": "example",
+          "title": "Mencari suhu akhir",
+          "question": "<p>Besi 2&nbsp;kg bersuhu 30&nbsp;°C menyerap kalor 45.000&nbsp;J. Berapa suhu akhirnya?</p>",
+          "steps": [
+            "\\(\\Delta T = \\frac{45.000}{2 \\times 450} = 50\\) °C.",
+            "Suhu akhir \\(30 + 50 = 80\\) °C."
+          ],
+          "answer": "80&nbsp;°C"
+        },
+        {
+          "type": "callout",
+          "variant": "awas",
+          "title": "Pakai selisihnya",
+          "html": "<p>Yang masuk ke rumus adalah <b>perubahan</b> suhu, bukan suhu akhirnya. Naik 50&nbsp;°C sama dengan naik 50&nbsp;K, jadi tidak perlu mengubah satuannya.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Di dunia nyata",
+          "ikon": "globe",
+          "judul": "Air yang susah panas"
+        },
+        {
+          "type": "nyata",
+          "items": [
+            {
+              "judul": "Angin laut",
+              "ikon": "gelombang",
+              "html": "<p>Siang hari pasir memanas lebih cepat daripada laut. Udara di atas pasir naik, lalu udara sejuk dari laut masuk menggantikannya.</p>"
+            },
+            {
+              "judul": "Radiator mobil",
+              "ikon": "gir",
+              "html": "<p>Air dipakai mendinginkan mesin karena bisa membawa banyak kalor tanpa cepat mendidih.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Panci berisi 1&nbsp;kg air dan panci berisi 3&nbsp;kg air menerima kalor yang sama. Kenaikan suhu panci 1&nbsp;kg&nbsp;…</p>",
+          "options": {
+            "A": "sama dengan panci 3&nbsp;kg",
+            "B": "sepertiga panci 3&nbsp;kg",
+            "C": "9 kali panci 3&nbsp;kg",
+            "D": "3 kali panci 3&nbsp;kg"
+          },
+          "answer": "D",
+          "hint": "Kalor yang sama dibagi ke lebih sedikit air.",
+          "explanation": "\\(\\Delta T = \\frac{Q}{mc}\\). Massanya sepertiga, jadi kenaikan suhunya 3 kali."
+        },
+        {
+          "type": "check",
+          "question": "<p>Wajan aluminium 0,5&nbsp;kg dipanaskan dari 20&nbsp;°C sampai 100&nbsp;°C. Kalor yang diserapnya&nbsp;…</p>",
+          "options": {
+            "A": "36&nbsp;kJ",
+            "B": "45&nbsp;kJ",
+            "C": "72&nbsp;kJ",
+            "D": "9&nbsp;kJ"
+          },
+          "answer": "A",
+          "hint": "Hitung perubahan suhunya dulu, lalu pakai kalor jenis aluminium di tabel.",
+          "explanation": "\\(0{,}5 \\times 900 \\times 80 = 36.000\\) J, atau 36&nbsp;kJ."
+        },
+        {
+          "type": "check",
+          "question": "<p>Bola besi dan bola aluminium massanya sama dan menerima kalor yang sama. Yang suhunya naik lebih banyak&nbsp;…</p>",
+          "options": {
+            "A": "aluminium, karena kalor jenisnya lebih besar",
+            "B": "keduanya sama, karena massanya sama",
+            "C": "besi, karena kalor jenisnya lebih kecil",
+            "D": "keduanya sama, karena kalornya sama"
+          },
+          "answer": "C",
+          "hint": "Mana yang lebih \"hemat\" kalor untuk naik 1&nbsp;°C?",
+          "explanation": "Besi hanya perlu 450&nbsp;J untuk menaikkan 1&nbsp;kg sebesar 1&nbsp;°C, sedangkan aluminium 900&nbsp;J."
+        }
+      ]
+    },
+    {
+      "id": "daya-dan-tagihan-listrik",
+      "title": "Daya dan Tagihan Listrik",
+      "kind": "simulasi",
+      "duration": "11 menit",
+      "ringkas": "Alat berdaya kecil bisa lebih boros daripada alat berdaya besar.",
+      "pola": "sains",
+      "sampul": "gambar/meteran.webp",
+      "skrip": "energi",
+      "soal": [
+        [
+          4,
+          10,
+          14,
+          15
+        ]
+      ],
+      "blocks": [
+        {
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Angka di meteran"
+        },
+        {
+          "type": "image",
+          "src": "gambar/meteran.webp",
+          "alt": "Meteran listrik di dinding menunjukkan 128,4 kWh, di meja ada setrika biru dan penanak nasi",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Meteran di rumah tidak menghitung watt. Yang dihitungnya kWh, dan itulah yang kita bayar.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Apa bedanya watt dan kWh?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Setrika atau kulkas?"
+        },
+        {
+          "type": "tebak",
+          "id": "boros",
+          "question": "<p>Mana yang memakai energi lebih banyak dalam sehari?</p>",
+          "options": [
+            "Setrika 350&nbsp;W selama 1 jam",
+            "Kulkas 60&nbsp;W selama 24 jam",
+            "Sama saja"
+          ],
+          "benar": 1,
+          "terbukti": "Kulkas memakai 1,44 kWh, sedangkan setrika hanya 0,35 kWh.",
+          "meleset": "Kulkas. Dayanya kecil, tetapi menyala terus: 1,44 kWh, sedangkan setrika hanya 0,35 kWh."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Atur satu rumah",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "rumah",
+          "title": "Listrik satu rumah",
+          "caption": "<p>Ketuk alatnya, lalu atur lama pemakaiannya. Daya dan tarif Rp1.500 per kWh adalah contoh.</p>",
+          "misi": [
+            {
+              "k": "satu",
+              "t": "Buat satu alat memakai 1,4 kWh"
+            },
+            {
+              "k": "ac",
+              "t": "Buat pendingin udara memakai lebih dari separuh energi rumah"
+            },
+            {
+              "k": "lima",
+              "t": "Buat jumlah sehari mendekati 5 kWh (4,9 sampai 5,1)"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Cepat dan banyak"
+        },
+        {
+          "type": "text",
+          "html": "<p><b>Daya</b> adalah seberapa cepat energi dipakai. <b>Energi</b> adalah berapa banyak yang terpakai.</p>"
+        },
+        {
+          "type": "callout",
+          "variant": "rumus",
+          "title": "Daya dan energi listrik",
+          "html": "\\[P = \\frac{W}{t}\\]\n\\[P = V I\\]\n\\[W = V I t\\]\n<p>\\(P\\) daya (W), \\(W\\) energi (J), \\(t\\) waktu (s), \\(V\\) tegangan (V), dan \\(I\\) kuat arus (A). Satu watt berarti satu joule setiap detik.</p>"
+        },
+        {
+          "type": "callout",
+          "variant": "definisi",
+          "title": "Kilowatt-jam (kWh)",
+          "html": "<p>Energi yang dipakai alat 1.000&nbsp;W selama 1 jam, yaitu \\(1.000 \\times 3.600 = 3{,}6 \\times 10^6\\) J.</p>"
+        },
+        {
+          "type": "callout",
+          "variant": "awas",
+          "title": "Pasangan satuannya",
+          "html": "<p>Untuk kWh, pakai daya dalam <b>kW</b> dan waktu dalam <b>jam</b>. Untuk joule, pakai <b>W</b> dan <b>sekon</b>.</p>"
+        },
+        {
+          "type": "example",
+          "title": "Pompa air sebulan",
+          "question": "<p>Pompa 250&nbsp;W menyala 3 jam sehari. Berapa biayanya dalam 30 hari kalau tarifnya Rp1.500 per kWh?</p>",
+          "steps": [
+            "\\(250\\) W \\(= 0{,}25\\) kW.",
+            "Energinya \\(0{,}25 \\times 3 \\times 30 = 22{,}5\\) kWh.",
+            "Biayanya \\(22{,}5 \\times 1.500 = 33.750\\)."
+          ],
+          "answer": "Rp33.750"
+        },
+        {
+          "type": "example",
+          "title": "Dari tegangan dan arus",
+          "question": "<p>Pemanas air bertegangan 220&nbsp;V dialiri arus 2,5&nbsp;A selama 30 menit. Berapa energinya dalam kWh?</p>",
+          "steps": [
+            "\\(P = 220 \\times 2{,}5 = 550\\) W \\(= 0{,}55\\) kW.",
+            "\\(30\\) menit \\(= 0{,}5\\) jam.",
+            "\\(W = 0{,}55 \\times 0{,}5 = 0{,}275\\) kWh."
+          ],
+          "answer": "0,275 kWh"
+        },
+        {
+          "type": "example",
+          "title": "Lift barang",
+          "question": "<p>Lift mengangkat 300&nbsp;kg setinggi 12&nbsp;m dalam 40 detik. Berapa daya minimalnya?</p>",
+          "steps": [
+            "Energinya \\(mgh = 300 \\times 10 \\times 12 = 36.000\\) J.",
+            "\\(P = 36.000 \\div 40 = 900\\) W."
+          ],
+          "answer": "900&nbsp;W"
+        },
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "Dimensi",
+          "html": "<p>Kecepatan berdimensi \\([L][T]^{-1}\\). Energi \\(\\tfrac{1}{2}mv^2\\) berdimensi \\([M][L]^2[T]^{-2}\\). Untuk mendapat dimensi daya, bagi dimensi energi dengan \\([T]\\).</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Pengisi daya laptop 65&nbsp;W dipakai 4 jam. Energinya&nbsp;…</p>",
+          "options": {
+            "A": "2,6 kWh",
+            "B": "0,26 kWh",
+            "C": "260 kWh",
+            "D": "16,25 kWh"
+          },
+          "answer": "B",
+          "hint": "Ubah wattnya menjadi kilowatt dulu.",
+          "explanation": "\\(0{,}065 \\times 4 = 0{,}26\\) kWh."
+        },
+        {
+          "type": "check",
+          "question": "<p>Baterai sebuah mobil listrik menyimpan \\(1{,}8 \\times 10^8\\) J. Dalam kWh, isinya&nbsp;…</p>",
+          "options": {
+            "A": "50 kWh",
+            "B": "5 kWh",
+            "C": "648 kWh",
+            "D": "180 kWh"
+          },
+          "answer": "A",
+          "hint": "Berapa joule dalam 1 kWh?",
+          "explanation": "\\(\\frac{1{,}8 \\times 10^8}{3{,}6 \\times 10^6} = 50\\) kWh."
+        },
+        {
+          "type": "check",
+          "question": "<p>Dua pompa mengisi tandon yang sama sampai penuh. Pompa A selesai dalam 2 menit, pompa B dalam 6 menit. Daya pompa A&nbsp;…</p>",
+          "options": {
+            "A": "sama dengan pompa B, karena airnya sama",
+            "B": "sepertiga pompa B",
+            "C": "4 kali pompa B",
+            "D": "3 kali pompa B"
+          },
+          "answer": "D",
+          "hint": "Energinya sama. Yang berbeda waktunya.",
+          "explanation": "\\(P = \\frac{W}{t}\\). Waktunya sepertiga, jadi dayanya 3 kali."
         }
       ]
     },
     {
       "id": "energi-surya-fotovoltaik",
-      "title": "Teknologi Energi Surya: Sel Fotovoltaik (Solar PV) dan Solar Thermal",
-      "kind": "artikel",
-      "duration": "3 menit",
+      "title": "Listrik dari Cahaya",
+      "kind": "simulasi",
+      "duration": "9 menit",
+      "ringkas": "Panel surya tidak punya bagian yang bergerak, tetapi menghasilkan listrik.",
+      "pola": "sains",
+      "sampul": "gambar/atap-surya.webp",
+      "skrip": "energi",
+      "soal": [
+        [
+          5
+        ]
+      ],
       "blocks": [
         {
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Atap yang bekerja"
+        },
+        {
+          "type": "image",
+          "src": "gambar/atap-surya.webp",
+          "alt": "Rumah beratap merah dengan enam panel surya di antara pepohonan",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
+        },
+        {
           "type": "text",
-          "html": "<p>Setiap daerah punya potensi energi berbeda: desa berbukit dengan air terjun cocok untuk mikrohidro, daerah cerah untuk panel surya, pesisir berangin untuk kincir angin, dan peternakan untuk biogas. Untuk merancangnya, hitung energi yang dihasilkan per hari dan bandingkan dengan kebutuhan.</p>"
+          "html": "<p>Panel di atap ini tidak berputar, tidak berbunyi, dan tidak membakar apa pun.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Bagaimana cahaya bisa berubah menjadi listrik?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Cerita penemuannya",
+          "ikon": "cerita",
+          "judul": "Dari gelas sampai satelit"
+        },
+        {
+          "type": "cerita",
+          "panel": [
+            {
+              "judul": "1839 · Prancis",
+              "src": "gambar/cerita-1839.webp",
+              "alt": "Dua lempeng logam di dalam larutan yang disinari, tersambung ke alat ukur berjarum",
+              "ukuran": [
+                960,
+                640
+              ],
+              "html": "<p>Edmond Becquerel, 19 tahun, menyinari larutan perak klorida di laboratorium ayahnya. Di kawat yang tersambung ke dua lempeng platina mengalir arus listrik.</p>"
+            },
+            {
+              "judul": "1954 · New Jersey, Amerika Serikat",
+              "src": "gambar/cerita-1954.webp",
+              "alt": "Sel surya bundar di papan yang disinari lampu dan memutar kipas kecil",
+              "ukuran": [
+                960,
+                640
+              ],
+              "html": "<p>Tiga peneliti Bell Labs memamerkan sel surya dari silikon. Listriknya memutar kincir ria mainan dan menyalakan pemancar radio. Efisiensinya sekitar 6%.</p>"
+            },
+            {
+              "judul": "1958 · Mengorbit Bumi",
+              "src": "gambar/cerita-1958.webp",
+              "alt": "Satelit bulat berantena dengan sel surya persegi, di atas permukaan Bumi",
+              "ukuran": [
+                960,
+                640
+              ],
+              "html": "<p>Vanguard 1 menjadi satelit pertama yang memakai listrik dari Matahari. Pemancar suryanya bekerja lebih dari enam tahun.</p>"
+            }
+          ],
+          "sumber": "Sumber: Wikipedia (<a href=\"https://en.wikipedia.org/wiki/Edmond_Becquerel\">Becquerel</a>, <a href=\"https://en.wikipedia.org/wiki/Vanguard_1\">Vanguard 1</a>) dan <a href=\"https://www.aps.org/publications/apsnews/200904/physicshistory.cfm\">American Physical Society</a>."
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Pukul 8 pagi"
+        },
+        {
+          "type": "tebak",
+          "id": "pagi",
+          "question": "<p>Langit cerah dan panelnya dipasang mendatar. Pukul 8 pagi, dayanya&nbsp;…</p>",
+          "options": [
+            "sama dengan pukul 12",
+            "lebih kecil daripada pukul 12",
+            "lebih besar daripada pukul 12"
+          ],
+          "benar": 1,
+          "terbukti": "Cahaya pagi datang miring, jadi yang tertangkap panel lebih sedikit.",
+          "meleset": "Lebih kecil. Cahaya pagi datang miring, jadi yang tertangkap panel lebih sedikit."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Hadapkan ke Matahari",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "panel",
+          "title": "Panel dan Matahari",
+          "caption": "<p>Contoh: panel 400&nbsp;W di khatulistiwa saat langit cerah. Cahaya pagi lebih lemah karena menembus udara yang lebih tebal.</p>",
+          "misi": [
+            {
+              "k": "pagi",
+              "t": "Pukul 9 atau lebih pagi, buat cahayanya jatuh tegak lurus"
+            },
+            {
+              "k": "siang",
+              "t": "Dapatkan daya terbesar pada pukul 12"
+            },
+            {
+              "k": "ikut",
+              "t": "Biarkan panel mengikuti Matahari, lalu bandingkan energi seharinya"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Di dalam sel surya"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg class=\"gambar\" viewBox=\"0 0 360 202\" role=\"img\" aria-label=\"Cahaya masuk ke dua lapis silikon, lalu elektron mengalir lewat kawat dan menyalakan lampu\" font-family=\"var(--font)\">\n<path d=\"M36 12L56 52\" stroke=\"#f2b01e\" stroke-width=\"3.4\" stroke-linecap=\"round\"/><path d=\"M0 0L-13 -7.5L-13 7.5Z\" transform=\"translate(60 60) rotate(63.4) scale(0.9)\" fill=\"#f2b01e\" stroke=\"var(--surface)\" stroke-width=\"1.5\"/><path d=\"M80 12L100 52\" stroke=\"#f2b01e\" stroke-width=\"3.4\" stroke-linecap=\"round\"/><path d=\"M0 0L-13 -7.5L-13 7.5Z\" transform=\"translate(104 60) rotate(63.4) scale(0.9)\" fill=\"#f2b01e\" stroke=\"var(--surface)\" stroke-width=\"1.5\"/><path d=\"M124 12L144 52\" stroke=\"#f2b01e\" stroke-width=\"3.4\" stroke-linecap=\"round\"/><path d=\"M0 0L-13 -7.5L-13 7.5Z\" transform=\"translate(148 60) rotate(63.4) scale(0.9)\" fill=\"#f2b01e\" stroke=\"var(--surface)\" stroke-width=\"1.5\"/><path d=\"M168 12L188 52\" stroke=\"#f2b01e\" stroke-width=\"3.4\" stroke-linecap=\"round\"/><path d=\"M0 0L-13 -7.5L-13 7.5Z\" transform=\"translate(192 60) rotate(63.4) scale(0.9)\" fill=\"#f2b01e\" stroke=\"var(--surface)\" stroke-width=\"1.5\"/><rect x=\"30\" y=\"72\" width=\"190\" height=\"34\" fill=\"var(--w-d)\" fill-opacity=\".55\"/><rect x=\"30\" y=\"106\" width=\"190\" height=\"56\" fill=\"var(--w-r)\" fill-opacity=\".38\"/><rect x=\"30\" y=\"162\" width=\"190\" height=\"11\" rx=\"2\" fill=\"#8d95a3\"/><rect x=\"38\" y=\"64\" width=\"9\" height=\"9\" rx=\"1.5\" fill=\"#8d95a3\"/><rect x=\"80\" y=\"64\" width=\"9\" height=\"9\" rx=\"1.5\" fill=\"#8d95a3\"/><rect x=\"122\" y=\"64\" width=\"9\" height=\"9\" rx=\"1.5\" fill=\"#8d95a3\"/><rect x=\"164\" y=\"64\" width=\"9\" height=\"9\" rx=\"1.5\" fill=\"#8d95a3\"/><rect x=\"206\" y=\"64\" width=\"9\" height=\"9\" rx=\"1.5\" fill=\"#8d95a3\"/><text x=\"125\" y=\"95\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">silikon tipe-n</text><text x=\"125\" y=\"140\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">silikon tipe-p</text><path d=\"M206 66H300V96M300 144V168H220\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"2.6\"/><circle cx=\"236\" cy=\"66\" r=\"7.5\" fill=\"var(--w-d)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><path d=\"M232.6 66h6.8\" stroke=\"#fff\" stroke-width=\"2\"/><circle cx=\"266\" cy=\"66\" r=\"7.5\" fill=\"var(--w-d)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><path d=\"M262.6 66h6.8\" stroke=\"#fff\" stroke-width=\"2\"/><circle cx=\"300\" cy=\"82\" r=\"7.5\" fill=\"var(--w-d)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><path d=\"M296.6 82h6.8\" stroke=\"#fff\" stroke-width=\"2\"/><circle cx=\"300\" cy=\"156\" r=\"7.5\" fill=\"var(--w-d)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><path d=\"M296.6 156h6.8\" stroke=\"#fff\" stroke-width=\"2\"/><circle cx=\"262\" cy=\"168\" r=\"7.5\" fill=\"var(--w-d)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><path d=\"M258.6 168h6.8\" stroke=\"#fff\" stroke-width=\"2\"/><circle cx=\"300\" cy=\"120\" r=\"24\" fill=\"#f2b01e\" fill-opacity=\".3\"/><circle cx=\"300\" cy=\"120\" r=\"15\" fill=\"#ffd95a\" stroke=\"var(--ink)\" stroke-width=\"2\"/><path d=\"M293 120l5 -7l4 13l5 -7\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"1.8\"/><text x=\"322\" y=\"50\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"var(--w-d)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">elektron</text><text x=\"330\" y=\"190\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"var(--ink)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">lampu</text><text x=\"125\" y=\"192\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">pengumpul arus dari logam</text><text x=\"232\" y=\"24\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"var(--ink)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">cahaya</text>\n</svg>",
+          "caption": "Cahaya melepaskan elektron di dalam silikon. Pertemuan dua lapisannya mendorong elektron ke satu arah, sehingga arus mengalir lewat kawat."
         },
         {
           "type": "callout",
-          "variant": "awas",
+          "variant": "info",
           "title": "Catatan buku",
-          "html": "<p>Buku menyebut sel surya berupa \"lempengan logam\". Sel surya terbuat dari bahan <b>semikonduktor</b>, umumnya silikon. Data potensi panas bumi di buku juga kurang konsisten (disebut \"terbesar di dunia\" sekaligus \"urutan keempat\"); yang jelas, potensinya termasuk yang terbesar di dunia.</p>"
+          "html": "<p>Halaman 216 menyebut sel surya lempengan logam. Bahan utamanya <b>semikonduktor</b>, biasanya silikon. Logamnya hanya garis tipis yang mengumpulkan arus.</p>"
+        },
+        {
+          "type": "callout",
+          "variant": "rumus",
+          "title": "Daya panel",
+          "html": "\\[P = I \\times A \\times \\eta\\]\n<p>\\(I\\) kuat cahaya (W/m²), \\(A\\) luas panel (m²), dan \\(\\eta\\) efisiensi.</p>"
         },
         {
           "type": "example",
-          "title": "Contoh Soal: Menghitung Daya Listrik yang Dihasilkan Panel Surya",
-          "question": "<p>Sebuah instalasi atap panel surya fotovoltaik memiliki luas total 10 m² dengan efisiensi konversi daya 18%. Jika pada siang hari terik intensitas insolasi radiasi matahari yang jatuh tegak lurus di lokasi tersebut adalah 800 W/m², berapakah daya listrik instan yang dihasilkan?</p>",
+          "title": "Atap sekolah",
+          "question": "<p>Panel seluas 12&nbsp;m² berefisiensi 20% menerima cahaya 900&nbsp;W/m². Berapa dayanya?</p>",
           "steps": [
-            "Hitung total daya matahari yang diterima permukaan panel: P_matahari = Intensitas × Luas = 800 W/m² × 10 m² = 8.000 Watt.",
-            "Terapkan efisiensi sel surya (η = 18% = 0,18): P_listrik = η × P_matahari.",
-            "Hitung output daya listrik: P_listrik = 0,18 × 8.000 Watt = 1.440 Watt (1,44 kW)."
+            "Cahaya yang diterima: \\(900 \\times 12 = 10.800\\) W.",
+            "Yang menjadi listrik: \\(20\\% \\times 10.800 = 2.160\\) W."
           ],
-          "answer": "Daya listrik instan yang dihasilkan oleh rangkaian panel surya adalah 1.440 Watt (1,44 kW)."
+          "answer": "2.160&nbsp;W, atau 2,16&nbsp;kW"
+        },
+        {
+          "type": "bagian",
+          "nama": "Di dunia nyata",
+          "ikon": "globe",
+          "judul": "Panel di atas waduk"
+        },
+        {
+          "type": "nyata",
+          "items": [
+            {
+              "judul": "Waduk Cirata, Jawa Barat",
+              "ikon": "surya",
+              "html": "<p>Sejak November 2023, hamparan panel mengapung di sini. Kapasitasnya <a href=\"https://en.wikipedia.org/wiki/Cirata_Dam\">192 MW</a>, yang terbesar di Asia Tenggara. Lahannya tidak perlu dibuka, dan airnya ikut mendinginkan panel.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Panel seluas 2&nbsp;m² berefisiensi 18% menerima cahaya 1.000&nbsp;W/m². Dayanya&nbsp;…</p>",
+          "options": {
+            "A": "180&nbsp;W",
+            "B": "2.000&nbsp;W",
+            "C": "360&nbsp;W",
+            "D": "900&nbsp;W"
+          },
+          "answer": "C",
+          "hint": "Kalikan kuat cahaya, luas, dan efisiensinya.",
+          "explanation": "\\(1.000 \\times 2 \\times 0{,}18 = 360\\) W."
+        },
+        {
+          "type": "check",
+          "question": "<p>Panel berefisiensi 20% dijemur seharian. Energi cahaya yang tidak menjadi listrik sebagian besar&nbsp;…</p>",
+          "options": {
+            "A": "menjadi panas di panel dan sebagian dipantulkan",
+            "B": "musnah di dalam silikon",
+            "C": "tersimpan di panel untuk malam hari",
+            "D": "kembali ke Matahari"
+          },
+          "answer": "A",
+          "hint": "Ingat hukum kekekalan energi. Apa yang terasa kalau panelnya disentuh?",
+          "explanation": "Energinya tidak hilang. Panelnya menghangat, dan sebagian cahaya memantul."
+        },
+        {
+          "type": "check",
+          "question": "<p>Di Indonesia, panel atap yang tetap posisinya sebaiknya dipasang hampir mendatar, karena&nbsp;…</p>",
+          "options": {
+            "A": "panel tegak terlalu berat",
+            "B": "angin di Indonesia selalu kencang",
+            "C": "cahaya pagi lebih kuat daripada cahaya siang",
+            "D": "pada siang hari Matahari berada hampir tepat di atas kepala"
+          },
+          "answer": "D",
+          "hint": "Kapan dayanya paling besar, dan dari mana cahayanya datang?",
+          "explanation": "Indonesia berada di sekitar khatulistiwa. Saat cahayanya paling kuat, arahnya hampir tegak lurus ke tanah. Sedikit miring tetap berguna supaya hujan membersihkan debunya."
         }
       ]
     },
     {
       "id": "energi-angin-turbin",
-      "title": "Teknologi Energi Angin: Pembangkit Listrik Tenaga Bayu (PLTB)",
-      "kind": "artikel",
-      "duration": "2 menit",
+      "title": "Listrik dari Angin",
+      "kind": "simulasi",
+      "duration": "9 menit",
+      "ringkas": "Angin yang dua kali lebih kencang menghasilkan listrik delapan kali lebih banyak.",
+      "pola": "sains",
+      "sampul": "gambar/kincir-angin.webp",
+      "skrip": "energi",
+      "soal": [
+        [
+          19
+        ]
+      ],
       "blocks": [
         {
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Mencari tempat yang tepat"
+        },
+        {
+          "type": "image",
+          "src": "gambar/kincir-angin.webp",
+          "alt": "Enam kincir angin putih berdiri di perbukitan hijau",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
+        },
+        {
           "type": "text",
-          "html": "<p>Konsumsi listrik Indonesia terus meningkat seiring pertumbuhan penduduk dan teknologi. Namun, masih ada desa yang belum teraliri listrik (pada 2019 tercatat 433 desa, sebagian besar di Papua dan Maluku) karena letaknya terpencil dan infrastruktur terbatas. Tanpa listrik, layanan kesehatan pada malam hari sulit, anak-anak sulit belajar, dan usaha warga sulit berkembang.</p>"
+          "html": "<p>Kincir angin dibangun di punggung bukit, di pantai, bahkan di tengah laut. Padahal membangunnya di sana jauh lebih susah.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Kenapa rela bersusah payah demi angin yang hanya sedikit lebih kencang?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Dua kali lebih kencang"
+        },
+        {
+          "type": "tebak",
+          "id": "kencang",
+          "question": "<p>Kecepatan angin naik dari 4&nbsp;m/s menjadi 8&nbsp;m/s. Daya kincirnya menjadi&nbsp;…</p>",
+          "options": [
+            "2 kali",
+            "4 kali",
+            "8 kali"
+          ],
+          "benar": 2,
+          "terbukti": "Benar, \\(2 \\times 2 \\times 2 = 8\\).",
+          "meleset": "8 kali, yaitu \\(2 \\times 2 \\times 2\\)."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Putar kincirnya",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "angin",
+          "title": "Kincir angin",
+          "caption": "<p>Anggap kincirnya menangkap 40% energi angin.</p>",
+          "misi": [
+            {
+              "k": "delapan",
+              "t": "Buat anginnya dua kali lebih kencang daripada 4&nbsp;m/s"
+            },
+            {
+              "k": "bilah",
+              "t": "Pada angin 4&nbsp;m/s, buat bilahnya 4&nbsp;m, dua kali lipat dari semula"
+            },
+            {
+              "k": "sepuluh",
+              "t": "Hasilkan paling sedikit 10&nbsp;kW"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Kenapa pangkat tiga?"
+        },
+        {
+          "type": "callout",
+          "variant": "rumus",
+          "title": "Daya angin",
+          "html": "\\[P = \\tfrac{1}{2} \\, \\rho \\, A \\, v^3\\]\n\\[A = \\pi r^2\\]\n<p>\\(\\rho\\) massa jenis udara (sekitar 1,2&nbsp;kg/m³), \\(A\\) luas lingkaran sapuan bilah (m²), dan \\(v\\) kecepatan angin (m/s).</p>"
+        },
+        {
+          "type": "text",
+          "html": "<p>Udara yang dua kali lebih cepat membawa energi kinetik 4 kali lebih besar. Udara yang lewat setiap detik juga 2 kali lebih banyak. Hasilnya \\(4 \\times 2 = 8\\).</p>"
         },
         {
           "type": "callout",
           "variant": "info",
-          "title": "Konsep Esensial",
-          "html": "<p>Energi kinetik angin memutar bilah sudu rotor turbin (P = 1/2 ρ A v^3), batas efisiensi teoretis Betz (59.3%), pemilihan lokasi berbasis kecepatan angin konstan.</p>"
+          "title": "Batas Betz",
+          "html": "<p>Kincir tidak bisa mengambil semua energi angin. Kalau udaranya berhenti total di belakang bilah, udara berikutnya tidak bisa lewat. Batasnya <a href=\"https://en.wikipedia.org/wiki/Betz%27s_law\">59,3%</a>.</p>"
+        },
+        {
+          "type": "example",
+          "title": "Angin melemah",
+          "question": "<p>Sebuah kincir menghasilkan 8&nbsp;kW pada angin 10&nbsp;m/s. Berapa dayanya pada angin 5&nbsp;m/s?</p>",
+          "steps": [
+            "Kecepatannya menjadi \\(\\tfrac{1}{2}\\) kali.",
+            "Dayanya menjadi \\(\\left(\\tfrac{1}{2}\\right)^3 = \\tfrac{1}{8}\\) kali.",
+            "\\(8 \\div 8 = 1\\) kW."
+          ],
+          "answer": "1&nbsp;kW"
+        },
+        {
+          "type": "text",
+          "html": "<p>Di dalam kincir, energi kinetik angin memutar bilah. Putarannya memutar generator, lalu generator menghasilkan listrik.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Di dunia nyata",
+          "ikon": "globe",
+          "judul": "Kebun angin pertama"
+        },
+        {
+          "type": "nyata",
+          "items": [
+            {
+              "judul": "Sidrap, Sulawesi Selatan",
+              "ikon": "turbin",
+              "html": "<p>Kebun angin pertama di Indonesia, <a href=\"https://en.wikipedia.org/wiki/Energy_in_Indonesia\">75 MW</a>, beroperasi sejak 2018.</p>"
+            },
+            {
+              "judul": "Tidak selalu berputar",
+              "ikon": "jam",
+              "html": "<p>Angin datang dan pergi, sedangkan kebutuhan listrik tidak ikut berhenti. Karena itu kincir dipasangkan dengan baterai atau pembangkit lain.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "title": "Cek Pemahaman",
-          "question": "Pembangkit Listrik Tenaga Panas Bumi (PLTP / Geotermal) memanfaatkan sumber energi terbarukan yang berasal dari ....",
+          "question": "<p>Kecepatan angin turun dari 12&nbsp;m/s menjadi 6&nbsp;m/s. Daya kincirnya menjadi&nbsp;…</p>",
           "options": {
-            "A": "Panas uap alami dari fluida hidrotermal di dalam rekahan kerak bumi dekat zona vulkanik",
-            "B": "Pembakaran batubara bertekanan tinggi di dalam terowongan tambang",
-            "C": "Radiasi nuklir peluruhan radon di permukaan tanah",
-            "D": "Perbedaan suhu udara antara siang dan malam di pegunungan"
+            "A": "setengahnya",
+            "B": "seperdelapannya",
+            "C": "seperempatnya",
+            "D": "sama saja, asalkan bilahnya berputar"
           },
-          "answer": "A",
-          "hint": "Memanfaatkan fluida uap air alami bertemperatur tinggi yang terperangkap di bawah formasi batuan vulkanik.",
-          "explanation": "PLTP menyadap fluida uap air alami bertemperatur dan bertekanan tinggi dari reservoir hidrotermal bawah tanah untuk memutar turbin generator tanpa membakar bahan bakar fosil."
+          "answer": "B",
+          "hint": "Daya sebanding dengan \\(v^3\\).",
+          "explanation": "\\(\\left(\\tfrac{1}{2}\\right)^3 = \\tfrac{1}{8}\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Bilah kincir diganti dari 10&nbsp;m menjadi 30&nbsp;m. Pada angin yang sama, dayanya menjadi&nbsp;…</p>",
+          "options": {
+            "A": "3 kali",
+            "B": "6 kali",
+            "C": "27 kali",
+            "D": "9 kali"
+          },
+          "answer": "D",
+          "hint": "Panjang bilah menentukan luas lingkaran sapuannya.",
+          "explanation": "\\(A = \\pi r^2\\). Jari-jarinya 3 kali, jadi luas dan dayanya \\(3^2 = 9\\) kali."
+        },
+        {
+          "type": "check",
+          "question": "<p>Penjual mengaku kincirnya mengubah 70% energi angin menjadi listrik. Klaim itu&nbsp;…</p>",
+          "options": {
+            "A": "wajar, karena kincir modern hampir sempurna",
+            "B": "wajar, asalkan anginnya kencang",
+            "C": "tidak mungkin, karena melewati batas Betz",
+            "D": "tidak mungkin, karena angin tidak punya energi"
+          },
+          "answer": "C",
+          "hint": "Berapa bagian energi angin yang paling banyak bisa diambil?",
+          "explanation": "Batasnya 59,3%, berapa pun kencang anginnya."
         }
       ]
     },
     {
       "id": "energi-air-mikrohidro",
-      "title": "Teknologi Energi Air: Pembangkit Listrik Tenaga Air (PLTA) dan Mikrohidro",
-      "kind": "artikel",
-      "duration": "5 menit",
+      "title": "Listrik dari Air dan Laut",
+      "kind": "simulasi",
+      "duration": "11 menit",
+      "ringkas": "Air terjun kecil di desa sudah cukup untuk menerangi belasan rumah.",
+      "pola": "sains",
+      "sampul": "gambar/air-terjun.webp",
+      "skrip": "energi",
+      "soal": [
+        [
+          6,
+          11
+        ]
+      ],
       "blocks": [
         {
-          "type": "text",
-          "html": "<p>Salah satu jawabannya adalah memanfaatkan <b>sumber energi lokal</b>. Warga Desa Plaosan (Probolinggo), misalnya, membangun <b>pembangkit listrik tenaga mikrohidro (PLTMH)</b> berkapasitas 7 kW dari air terjun di desanya. Hal ini sejalan dengan <b>SDG 7</b>: energi bersih dan terjangkau untuk semua.</p>"
-        },
-        {
-          "type": "text",
-          "html": "<table><tr><th>Bentuk energi</th><th>Rumus</th><th>Keterangan</th></tr><tr><td>Kinetik</td><td>\\(E_k = \\tfrac12 m v^2\\)</td><td>energi benda bergerak</td></tr><tr><td>Potensial gravitasi</td><td>\\(E_p = m g h\\)</td><td>energi karena kedudukan; g = 10 m/s²</td></tr><tr><td>Kalor</td><td>\\(Q = m c \\Delta T\\)</td><td>energi yang diserap/dilepas saat suhu berubah; c kalor jenis (air 4.200 J/kg·K)</td></tr><tr><td>Listrik</td><td>\\(W = V I t\\)</td><td>V tegangan, I arus, t waktu (s)</td></tr></table>"
-        },
-        {
-          "type": "text",
-          "html": "<table><tr><th>Alat/peristiwa</th><th>Perubahan energi</th></tr><tr><td>Baterai senter</td><td>kimia → listrik → cahaya + kalor</td></tr><tr><td>PLTA/PLTMH</td><td>potensial air → kinetik air → gerak turbin → listrik</td></tr><tr><td>Kincir angin</td><td>kinetik angin → gerak baling-baling → listrik</td></tr><tr><td>Sel surya</td><td>cahaya → listrik</td></tr><tr><td>Kompor biogas</td><td>kimia → kalor</td></tr></table>"
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Desa di kaki gunung"
         },
         {
           "type": "image",
-          "src": "gambar/pltmh.svg",
-          "alt": "Skema pembangkit listrik tenaga mikrohidro: bak penampung, pipa pesat, turbin, generator",
-          "width": 620,
-          "caption": "Skema sederhana PLTMH."
+          "src": "gambar/air-terjun.webp",
+          "alt": "Air terjun di tebing, di sebelahnya pipa biru turun ke rumah turbin kecil dengan tiang listrik",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Desa Plaosan di Probolinggo bertahun-tahun sulit mendapat listrik. Warganya lalu membangun pembangkit mikrohidro 7&nbsp;kW di air terjun desa mereka (buku siswa, halaman 209 dan 220).</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Berapa rumah yang bisa diterangi air terjun sekecil itu?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Dari tempat lebih tinggi"
+        },
+        {
+          "type": "tebak",
+          "id": "tinggi",
+          "question": "<p>Debit airnya sama, tetapi jatuh dari tempat dua kali lebih tinggi. Listriknya menjadi&nbsp;…</p>",
+          "options": [
+            "tetap sama",
+            "2 kali",
+            "4 kali"
+          ],
+          "benar": 1,
+          "terbukti": "Energi potensial sebanding dengan ketinggian, jadi ikut dua kali lipat.",
+          "meleset": "2 kali. Energi potensial sebanding dengan ketinggian."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Rancang pembangkitnya",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "mikrohidro",
+          "title": "Pembangkit mikrohidro",
+          "misi": [
+            {
+              "k": "tujuh",
+              "t": "Hasilkan 7&nbsp;kW, sama dengan pembangkit di Plaosan"
+            },
+            {
+              "k": "sepuluh",
+              "t": "Hasilkan paling sedikit 14&nbsp;kW"
+            },
+            {
+              "k": "sedikit",
+              "t": "Dengan debit 20&nbsp;L/s atau kurang, hasilkan 5&nbsp;kW"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Setiap detik, sekian kilogram air"
+        },
+        {
+          "type": "text",
+          "html": "<table><thead><tr><th>Bagian</th><th>Energi di sana</th></tr></thead><tbody><tr><td>Bak penampung</td><td>Potensial air</td></tr><tr><td>Pipa pesat</td><td>Kinetik air</td></tr><tr><td>Turbin</td><td>Gerak putar</td></tr><tr><td>Generator</td><td>Listrik</td></tr></tbody></table>"
         },
         {
           "type": "callout",
-          "variant": "info",
-          "title": "Konsep Esensial",
-          "html": "<p>Memanfaatkan energi potensial debit air (P = ρ · g · Q · h · η), jenis turbin air (Pelton, Francis, Kaplan), pembangkitan ramah lingkungan mikrohidro pedesaan.</p>"
+          "variant": "rumus",
+          "title": "Daya air",
+          "html": "\\[P = \\rho \\, g \\, Q \\, h \\, \\eta\\]\n<p>\\(\\rho\\) massa jenis air (1.000&nbsp;kg/m³), \\(Q\\) debit (m³/s), \\(h\\) tinggi jatuh (m), dan \\(\\eta\\) efisiensi. Satu liter air bermassa 1&nbsp;kg.</p>"
         },
         {
           "type": "example",
-          "title": "Contoh soal 1",
-          "question": "<p>1,5 kg air dipanaskan dari 30 °C menjadi 90 °C. Hitung kalor yang diserap.</p>",
+          "title": "Saluran irigasi",
+          "question": "<p>Debit saluran 0,08&nbsp;m³/s dan airnya jatuh 5&nbsp;m. Efisiensinya 75%. Berapa daya listriknya?</p>",
           "steps": [
-            "\\(Q = 1{,}5 \\times 4.200 \\times 60\\)."
+            "Daya air: \\(1.000 \\times 10 \\times 0{,}08 \\times 5 = 4.000\\) W.",
+            "Yang menjadi listrik: \\(75\\% \\times 4.000 = 3.000\\) W."
           ],
-          "answer": "378.000 J = 378 kJ"
+          "answer": "3.000&nbsp;W, atau 3&nbsp;kW"
         },
         {
-          "type": "example",
-          "title": "Contoh soal 2",
-          "question": "<p>Pompa listrik 500 W menaikkan 1.000 kg air ke tandon setinggi 20 m. Jika seluruh energi listrik menjadi energi potensial air, berapa lama pompa bekerja?</p>",
-          "steps": [
-            "Ep = mgh = 1.000 × 10 × 20 = 200.000 J.",
-            "t = W/P = 200.000/500."
-          ],
-          "answer": "400 s"
+          "type": "h",
+          "level": 3,
+          "text": "Laut yang naik turun"
+        },
+        {
+          "type": "alat",
+          "nama": "pasang",
+          "title": "Bendungan pasang surut",
+          "caption": "<p>Tinggi pasangnya contoh.</p>",
+          "misi": [
+            {
+              "k": "masuk",
+              "t": "Cari saat air mengalir dari laut ke teluk dan turbinnya berputar"
+            },
+            {
+              "k": "keluar",
+              "t": "Cari saat air mengalir balik ke laut dan turbinnya berputar"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Yang memutar turbin adalah <b>beda tinggi</b> air di kedua sisi. Kalau tingginya sama, turbinnya diam.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Di dunia nyata",
+          "ikon": "globe",
+          "judul": "Tenaga laut"
+        },
+        {
+          "type": "nyata",
+          "items": [
+            {
+              "judul": "La Rance, Prancis",
+              "ikon": "gelombang",
+              "html": "<p>Pembangkit pasang surut 240 MW ini <a href=\"https://en.wikipedia.org/wiki/Rance_Tidal_Power_Station\">beroperasi sejak 1966</a>. Beda pasang dan surut di sana rata-rata 8&nbsp;m.</p>"
+            },
+            {
+              "judul": "Ombak",
+              "ikon": "dorong",
+              "html": "<p>Naik turunnya ombak juga bisa menggerakkan generator. Di Indonesia keduanya masih dikembangkan.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Tujuan SDG 7 adalah ....",
+          "question": "<p>Aliran A: 50&nbsp;L/s jatuh 12&nbsp;m. Aliran B: 30&nbsp;L/s jatuh 20&nbsp;m. Dengan efisiensi yang sama, daya listriknya&nbsp;…</p>",
           "options": {
-            "A": "air bersih dan sanitasi",
-            "B": "kota berkelanjutan",
-            "C": "penanganan perubahan iklim",
-            "D": "energi bersih dan terjangkau"
+            "A": "sama besar",
+            "B": "A lebih besar, karena airnya lebih banyak",
+            "C": "B lebih besar, karena jatuhnya lebih tinggi",
+            "D": "tidak bisa dibandingkan"
           },
-          "answer": "D",
-          "hint": "Nomor 7.",
-          "explanation": "SDG 7: affordable and clean energy."
+          "answer": "A",
+          "hint": "Kalikan debit dengan tingginya untuk tiap aliran.",
+          "explanation": "\\(50 \\times 12 = 600\\) dan \\(30 \\times 20 = 600\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Air sebanyak 0,04&nbsp;m³/s jatuh 10&nbsp;m ke turbin. Efisiensi seluruhnya 80%. Daya listriknya&nbsp;…</p>",
+          "options": {
+            "A": "320&nbsp;W",
+            "B": "4.000&nbsp;W",
+            "C": "3.200&nbsp;W",
+            "D": "5.000&nbsp;W"
+          },
+          "answer": "C",
+          "hint": "Hitung daya airnya dulu, lalu kalikan efisiensinya.",
+          "explanation": "\\(1.000 \\times 10 \\times 0{,}04 \\times 10 = 4.000\\) W, lalu \\(80\\% \\times 4.000 = 3.200\\) W."
+        },
+        {
+          "type": "check",
+          "question": "<p>Di pembangkit pasang surut, air laut dan air teluk sedang sama tinggi. Turbinnya&nbsp;…</p>",
+          "options": {
+            "A": "berputar paling cepat",
+            "B": "berhenti, karena tidak ada air yang mengalir",
+            "C": "berputar, karena airnya dalam",
+            "D": "rusak, karena tekanannya sama"
+          },
+          "answer": "B",
+          "hint": "Apa yang membuat air mengalir lewat turbin?",
+          "explanation": "Air mengalir dari tempat tinggi ke tempat rendah. Tanpa beda tinggi, tidak ada aliran."
         }
       ]
     },
     {
       "id": "energi-panas-bumi-geotermal",
-      "title": "Teknologi Panas Bumi (Geotermal): Karunia Cincin Api Indonesia",
-      "kind": "artikel",
-      "duration": "2 menit",
+      "title": "Listrik dari Perut Bumi",
+      "kind": "simulasi",
+      "duration": "9 menit",
+      "ringkas": "Makin dalam digali makin panas, dan di dekat gunung api panasnya jauh lebih dangkal.",
+      "pola": "sains",
+      "sampul": "gambar/panas-bumi.webp",
+      "skrip": "energi",
+      "soal": [
+        [
+          12
+        ]
+      ],
       "blocks": [
         {
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Uap tanpa api"
+        },
+        {
+          "type": "image",
+          "src": "gambar/panas-bumi.webp",
+          "alt": "Pembangkit panas bumi di kaki gunung api, dengan pipa perak, dua sumur merah, dan menara pendingin yang mengepulkan uap",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
+        },
+        {
           "type": "text",
-          "html": "<p><b>Teknologi Panas Bumi (Geotermal): Karunia Cincin Api Indonesia</b>: Mekanisme uap panas bertekanan tinggi dari kantung magma bumi menggerakkan turbin uap; keunggulan beban dasar (baseload) 24 jam non-fluktuatif.</p>"
+          "html": "<p>Pembangkit ini mengepulkan uap siang dan malam, tetapi tidak ada bahan bakar yang datang.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Dari mana panasnya?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Menggali satu kilometer"
+        },
+        {
+          "type": "tebak",
+          "id": "gali",
+          "question": "<p>Jauh dari gunung api, setiap turun 1&nbsp;km suhu batuan naik kira-kira&nbsp;…</p>",
+          "options": [
+            "3&nbsp;°C",
+            "25 sampai 30&nbsp;°C",
+            "300&nbsp;°C"
+          ],
+          "benar": 1,
+          "terbukti": "Itulah <a href=\"https://en.wikipedia.org/wiki/Geothermal_gradient\">laju yang umum</a> di daratan.",
+          "meleset": "<a href=\"https://en.wikipedia.org/wiki/Geothermal_gradient\">25 sampai 30&nbsp;°C</a> per kilometer."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Mengebor di dua tempat",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "panas-bumi",
+          "title": "Sumur panas bumi",
+          "caption": "<p>Pembangkit perlu air atau uap <a href=\"https://www.eia.gov/energyexplained/geothermal/geothermal-power-plants.php\">sekitar 150&nbsp;°C ke atas</a>. Kenaikan suhu di dekat gunung api di sini contoh.</p>",
+          "misi": [
+            {
+              "k": "dekat",
+              "t": "Dekat gunung api, capai 150&nbsp;°C di kedalaman 1,5&nbsp;km atau kurang"
+            },
+            {
+              "k": "jauh",
+              "t": "Di tempat biasa, gali sampai 150&nbsp;°C"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Dari sumur ke kabel"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg class=\"gambar\" viewBox=\"0 0 360 236\" role=\"img\" aria-label=\"Skema pembangkit panas bumi dengan enam bagian bernomor, dari sumur produksi sampai sumur injeksi\" font-family=\"var(--font)\">\n<rect x=\"0\" y=\"150\" width=\"360\" height=\"84\" rx=\"6\" fill=\"#a07a50\" fill-opacity=\".45\"/><rect x=\"0\" y=\"146\" width=\"360\" height=\"7\" rx=\"3\" fill=\"#7fb75a\"/><path d=\"M20 208Q90 192 180 206T340 206V226Q250 236 180 226T20 226Z\" fill=\"var(--w-d)\" fill-opacity=\".5\"/><text x=\"180\" y=\"222\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"var(--ink)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">air panas di batuan</text><path d=\"M52 208V118\" stroke=\"var(--surface)\" stroke-width=\"11\"/><path d=\"M52 208V118\" stroke=\"var(--w-j)\" stroke-width=\"7\"/><path d=\"M312 118V206\" stroke=\"var(--surface)\" stroke-width=\"11\"/><path d=\"M312 118V206\" stroke=\"var(--w-d)\" stroke-width=\"7\"/><path d=\"M0 0L-13 -7.5L-13 7.5Z\" transform=\"translate(52 166) rotate(-90) scale(1.05)\" fill=\"var(--w-j)\" stroke=\"var(--surface)\" stroke-width=\"1.5\"/><path d=\"M0 0L-13 -7.5L-13 7.5Z\" transform=\"translate(312 186) rotate(90) scale(1.05)\" fill=\"var(--w-d)\" stroke=\"var(--surface)\" stroke-width=\"1.5\"/><path d=\"M52 66V44H140V60\" fill=\"none\" stroke=\"var(--muted)\" stroke-width=\"7\"/><path d=\"M140 98V120H236\" fill=\"none\" stroke=\"var(--muted)\" stroke-width=\"7\"/><path d=\"M52 118V134H312V112H284\" fill=\"none\" stroke=\"var(--w-d)\" stroke-width=\"7\"/><rect x=\"32\" y=\"62\" width=\"40\" height=\"58\" rx=\"19\" fill=\"var(--surface-2)\" stroke=\"var(--ink)\" stroke-width=\"2.4\"/><path d=\"M34 98H70V101A18 18 0 0 1 34 101Z\" fill=\"var(--w-d)\" fill-opacity=\".6\"/><path d=\"M118 68L162 56V102L118 90Z\" fill=\"var(--surface-2)\" stroke=\"var(--ink)\" stroke-width=\"2.4\"/><path d=\"M128 66V92M139 63V95M150 60V98\" stroke=\"var(--ink)\" stroke-width=\"1.8\"/><path d=\"M162 79H184\" stroke=\"var(--ink)\" stroke-width=\"5\"/><rect x=\"184\" y=\"58\" width=\"42\" height=\"42\" rx=\"9\" fill=\"var(--w-s)\" fill-opacity=\".85\" stroke=\"var(--ink)\" stroke-width=\"2.4\"/><path d=\"M208 64l-10 17h8l-4 13l11 -17h-8z\" fill=\"#ffd95a\" stroke=\"var(--ink)\" stroke-width=\"1.2\" stroke-linejoin=\"round\"/><path d=\"M240 124L248 84Q250 74 246 66H284Q280 74 282 84L290 124Z\" fill=\"var(--surface-2)\" stroke=\"var(--ink)\" stroke-width=\"2.4\"/><path d=\"M252 58q-6 -8 0 -16t0 -16\" fill=\"none\" stroke=\"var(--muted)\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M265 58q-6 -8 0 -16t0 -16\" fill=\"none\" stroke=\"var(--muted)\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M278 58q-6 -8 0 -16t0 -16\" fill=\"none\" stroke=\"var(--muted)\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle cx=\"30\" cy=\"176\" r=\"11\" fill=\"var(--w-d)\" stroke=\"var(--surface)\" stroke-width=\"2.4\"/><text x=\"30\" y=\"180.8\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\">1</text><circle cx=\"24\" cy=\"58\" r=\"11\" fill=\"var(--w-d)\" stroke=\"var(--surface)\" stroke-width=\"2.4\"/><text x=\"24\" y=\"62.8\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\">2</text><circle cx=\"140\" cy=\"42\" r=\"11\" fill=\"var(--w-d)\" stroke=\"var(--surface)\" stroke-width=\"2.4\"/><text x=\"140\" y=\"46.8\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\">3</text><circle cx=\"205\" cy=\"42\" r=\"11\" fill=\"var(--w-d)\" stroke=\"var(--surface)\" stroke-width=\"2.4\"/><text x=\"205\" y=\"46.8\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\">4</text><circle cx=\"300\" cy=\"66\" r=\"11\" fill=\"var(--w-d)\" stroke=\"var(--surface)\" stroke-width=\"2.4\"/><text x=\"300\" y=\"70.8\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\">5</text><circle cx=\"336\" cy=\"176\" r=\"11\" fill=\"var(--w-d)\" stroke=\"var(--surface)\" stroke-width=\"2.4\"/><text x=\"336\" y=\"180.8\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\">6</text>\n</svg>",
+          "caption": "1 sumur produksi, 2 pemisah uap dan air, 3 turbin, 4 generator, 5 menara pendingin, 6 sumur injeksi."
+        },
+        {
+          "type": "text",
+          "html": "<p>Uap memutar turbin, lalu didinginkan menjadi air. Air itu <b>disuntikkan kembali</b> ke dalam tanah supaya batuan panasnya tidak kehabisan air.</p>"
         },
         {
           "type": "callout",
           "variant": "info",
-          "title": "Panas bumi Indonesia",
-          "html": "<p>Indonesia terletak di pertemuan tiga lempeng tektonik (Eurasia, Indo-Australia, Pasifik) dan dilalui cincin api Pasifik, sehingga memiliki banyak gunung api dan potensi panas bumi yang sangat besar di Sumatra, Jawa, Bali, Nusa Tenggara, Sulawesi, hingga Maluku.</p>"
+          "title": "Catatan buku",
+          "html": "<p>Halaman 228 menulis airnya dialirkan kembali ke sumur produksi. Yang dipakai untuk mengembalikan air adalah sumur injeksi, sumur yang lain.</p>"
+        },
+        {
+          "type": "h",
+          "level": 3,
+          "text": "Kenapa Indonesia punya banyak?"
+        },
+        {
+          "type": "text",
+          "html": "<p>Tiga lempeng besar bertemu di sini: Eurasia, Indo-Australia, dan Pasifik. Lempeng yang menyusup ke bawah lempeng lain memunculkan magma, lalu gunung api. Panasnya jadi dekat dengan permukaan.</p>"
         },
         {
           "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Mesin cuci 220 V, 1,5 A dipakai 40 menit. Hitung energinya dalam kWh.</p>",
+          "title": "Berapa yang sudah dipakai?",
+          "question": "<p>Potensi panas bumi Indonesia sekitar 28.000 MW. Akhir 2024 yang terpasang <a href=\"https://en.wikipedia.org/wiki/Geothermal_power_in_Indonesia\">2.653 MW</a>, nomor dua di dunia. Berapa persen yang sudah dipakai?</p>",
           "steps": [
-            "P = VI = 330 W = 0,33 kW.",
-            "t = 40 menit = 2/3 jam.",
-            "W = 0,33 × 2/3 = 0,22 kWh."
+            "\\(\\frac{2.653}{28.000} \\approx 0{,}095\\).",
+            "Menjadi persen: \\(0{,}095 \\times 100\\% = 9{,}5\\%\\)."
           ],
-          "answer": "0,22 kWh"
+          "answer": "sekitar 9,5%"
+        },
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "Kenapa angkanya berbeda-beda",
+          "html": "<p>Buku siswa menulis 17.000 MW di halaman 217 dan 23.966 MW di halaman 228. Potensi adalah perkiraan, jadi angkanya berubah saat ada survei baru.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Di dunia nyata",
+          "ikon": "globe",
+          "judul": "Kelebihan dan batasnya"
+        },
+        {
+          "type": "nyata",
+          "items": [
+            {
+              "judul": "Siang dan malam",
+              "ikon": "jam",
+              "html": "<p>Panas bumi tidak bergantung pada cuaca. Pembangkitnya bisa bekerja 24 jam.</p>"
+            },
+            {
+              "judul": "Tempatnya tertentu",
+              "ikon": "target",
+              "html": "<p>Sumurnya harus dibor di tempat yang panas dan berair, sering di hutan lindung atau dekat permukiman. Izin dan dampaknya perlu dijaga.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Suhu permukaan 27&nbsp;°C. Di tempat A suhu naik 30&nbsp;°C per km, dan di tempat B 90&nbsp;°C per km. Untuk mencapai 207&nbsp;°C, sumurnya harus sedalam&nbsp;…</p>",
+          "options": {
+            "A": "A 2&nbsp;km dan B 6&nbsp;km",
+            "B": "keduanya 6&nbsp;km",
+            "C": "A 6&nbsp;km dan B 2&nbsp;km",
+            "D": "A 7&nbsp;km dan B 2,3&nbsp;km"
+          },
+          "answer": "C",
+          "hint": "Hitung dulu kenaikan suhu yang dibutuhkan.",
+          "explanation": "Kenaikannya \\(207 - 27 = 180\\) °C. A: \\(180 \\div 30 = 6\\) km. B: \\(180 \\div 90 = 2\\) km."
+        },
+        {
+          "type": "check",
+          "question": "<p>Dibanding panel surya dan kincir angin, kelebihan utama pembangkit panas bumi adalah&nbsp;…</p>",
+          "options": {
+            "A": "bisa dibangun di atap rumah",
+            "B": "bisa menghasilkan listrik terus-menerus",
+            "C": "tidak memerlukan turbin",
+            "D": "bisa dibangun di semua tempat"
+          },
+          "answer": "B",
+          "hint": "Apa yang terjadi pada panas di dalam Bumi saat malam atau mendung?",
+          "explanation": "Panas Bumi tidak bergantung pada Matahari dan cuaca. Turbinnya tetap diperlukan, dan tempatnya justru tertentu."
+        },
+        {
+          "type": "check",
+          "question": "<p>Sebuah pembangkit panas bumi berhenti menyuntikkan air kembali ke dalam tanah. Lama-lama&nbsp;…</p>",
+          "options": {
+            "A": "uapnya berkurang karena airnya habis",
+            "B": "magmanya membeku",
+            "C": "uapnya bertambah karena tidak ada air yang mengganggu",
+            "D": "tidak ada yang berubah"
+          },
+          "answer": "A",
+          "hint": "Uap berasal dari apa?",
+          "explanation": "Batuannya tetap panas, tetapi tidak ada lagi air yang bisa diubah menjadi uap."
         }
       ]
     },
     {
       "id": "bioenergi-dan-biomassa",
-      "title": "Teknologi Bioenergi: Bioetanol, Biodiesel, dan Biogas",
-      "kind": "latihan",
-      "duration": "2 menit",
+      "title": "Gas dari Kandang",
+      "kind": "simulasi",
+      "duration": "9 menit",
+      "ringkas": "Kotoran satu sapi sehari cukup untuk menyalakan kompor beberapa jam.",
+      "pola": "sains",
+      "sampul": "gambar/kandang-biogas.webp",
+      "skrip": "energi",
+      "soal": [
+        [
+          17,
+          18
+        ]
+      ],
       "blocks": [
         {
-          "type": "callout",
-          "variant": "info",
-          "title": "Konsep Esensial",
-          "html": "<p>Biodiesel dari kelapa sawit (transesterifikasi ester metil), bioetanol dari fermentasi gula tebu/singkong, biogas anaerob kotoran ternak (gas metana).</p>"
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Menumpuk di kandang"
         },
         {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>10 ekor sapi masing-masing menghasilkan 25 kg kotoran per hari; 1 kg kotoran menghasilkan 0,04 m³ biogas. Kompor memerlukan 0,3 m³ per jam. Berapa keluarga yang dapat memasak 2 jam per hari?</p>",
-          "steps": [
-            "Biogas = 10 × 25 × 0,04 = 10 m³.",
-            "Lama kompor menyala = 10 ÷ 0,3 ≈ 33,3 jam.",
-            "Keluarga = 33,3 ÷ 2 ≈ 16,6 → 16 keluarga (dibulatkan ke bawah)."
-          ],
-          "answer": "16 keluarga"
-        }
-      ]
-    },
-    {
-      "id": "penyimpanan-dan-integrasi-energi",
-      "title": "Tantangan Intermitensi dan Teknologi Penyimpanan Energi (Baterai & Pumped Hydro)",
-      "kind": "latihan",
-      "duration": "3 menit",
-      "blocks": [
+          "type": "image",
+          "src": "gambar/kandang-biogas.webp",
+          "alt": "Dua sapi di kandang, kubah bata dengan pipa kuning, dan panci di atas kompor berapi biru",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
+        },
         {
           "type": "text",
-          "html": "<p><b>Tantangan Intermitensi dan Teknologi Penyimpanan Energi (Baterai & Pumped Hydro)</b>: Sifat fluktuatif surya dan angin (cuaca), peran baterai lithium-ion / flow battery, pumped-storage hydropower sebagai penyangga kestabilan jaringan listrik (smart grid).</p>"
+          "html": "<p>Kotoran sapi berbau dan menumpuk setiap hari. Di dapur sebelahnya, api kompor menyala tanpa tabung elpiji.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Bagaimana kotoran bisa menjadi api yang bersih?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Satu sapi, satu hari"
+        },
+        {
+          "type": "tebak",
+          "id": "sapi",
+          "question": "<p>Kotoran satu sapi dalam sehari cukup untuk menyalakan satu kompor kira-kira&nbsp;…</p>",
+          "options": [
+            "5 menit",
+            "4 jam",
+            "1 minggu"
+          ],
+          "benar": 1,
+          "terbukti": "Kira-kira 1&nbsp;m³ biogas, cukup untuk memasak pagi dan sore.",
+          "meleset": "Kira-kira 4 jam. Gasnya sekitar 1&nbsp;m³ sehari."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Dari kandang ke dapur",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "biogas",
+          "title": "Pencerna biogas",
+          "caption": "<p>Contoh: satu sapi menghasilkan 20&nbsp;kg kotoran sehari, 1&nbsp;kg kotoran menjadi 0,05&nbsp;m³ gas, dan kompor memakai 0,25&nbsp;m³ setiap jam.</p>",
+          "misi": [
+            {
+              "k": "sepuluh",
+              "t": "Cukupkan tepat untuk 10 keluarga"
+            },
+            {
+              "k": "limabelas",
+              "t": "Dengan memasak 2 jam sehari, layani minimal 15 keluarga"
+            },
+            {
+              "k": "satu",
+              "t": "Dengan satu sapi, layani 2 keluarga"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Bakteri yang tidak suka udara"
         },
         {
           "type": "callout",
-          "variant": "info",
-          "title": "Konsep Esensial",
-          "html": "<p>Sifat fluktuatif surya dan angin (cuaca), peran baterai lithium-ion / flow battery, pumped-storage hydropower sebagai penyangga kestabilan jaringan listrik (smart grid).</p>"
+          "variant": "definisi",
+          "title": "Biogas",
+          "html": "<p>Gas dari bahan organik yang diuraikan bakteri di tempat <a href=\"https://en.wikipedia.org/wiki/Biogas\">tanpa oksigen</a>. Isinya 50–80% metana (\\(\\mathrm{CH_4}\\)), dan sisanya kebanyakan karbon dioksida.</p>"
+        },
+        {
+          "type": "text",
+          "html": "<p>Metananya dibakar di kompor: \\(\\mathrm{CH_4 + 2O_2 \\rightarrow CO_2 + 2H_2O}\\), sambil melepaskan kalor. Ampas di tangki masih bisa menjadi pupuk.</p>"
         },
         {
           "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Kincir angin menghasilkan 500 W selama 6 jam sehari. Baterai hanya dapat menyalurkan kembali 80% energi. Jika tiap rumah memerlukan 0,8 kWh per malam, berapa rumah yang dapat dipenuhi?</p>",
+          "title": "Dapur umum",
+          "question": "<p>Dapur umum memerlukan 8&nbsp;m³ biogas sehari. Satu sapi menghasilkan 18&nbsp;kg kotoran, dan 1&nbsp;kg kotoran menjadi 0,05&nbsp;m³ gas. Berapa sapi yang dibutuhkan?</p>",
           "steps": [
-            "Energi = 500 W × 6 h = 3.000 Wh = 3 kWh.",
-            "Yang dapat dipakai = 80% × 3 = 2,4 kWh.",
-            "2,4 ÷ 0,8 = 3."
+            "Gas dari satu sapi: \\(18 \\times 0{,}05 = 0{,}9\\) m³.",
+            "\\(8 \\div 0{,}9 \\approx 8{,}89\\).",
+            "Delapan sapi belum cukup, jadi dibulatkan ke atas."
           ],
-          "answer": "3 rumah"
+          "answer": "9 sapi"
+        },
+        {
+          "type": "callout",
+          "variant": "awas",
+          "title": "Ke atas atau ke bawah?",
+          "html": "<p>Menghitung sapi yang <b>dibutuhkan</b>: bulatkan ke atas. Menghitung keluarga yang <b>bisa dilayani</b>: bulatkan ke bawah.</p>"
+        },
+        {
+          "type": "h",
+          "level": 3,
+          "text": "Bahan bakar dari makhluk hidup"
+        },
+        {
+          "type": "text",
+          "html": "<table><thead><tr><th>Nama</th><th>Bahannya</th></tr></thead><tbody><tr><td>Biogas</td><td>Kotoran ternak, sisa makanan</td></tr><tr><td>Bioetanol</td><td>Tebu, singkong, jagung</td></tr><tr><td>Biodiesel</td><td>Minyak sawit, minyak jelantah</td></tr><tr><td>Biomassa padat</td><td>Sekam, serbuk kayu</td></tr></tbody></table>\n<p>Bioetanol dicampurkan ke bensin, dan biodiesel ke solar.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Di dunia nyata",
+          "ikon": "globe",
+          "judul": "Kenapa lebih baik dibakar"
+        },
+        {
+          "type": "nyata",
+          "items": [
+            {
+              "judul": "Karbon yang baru",
+              "ikon": "tunas",
+              "html": "<p>\\(\\mathrm{CO_2}\\) dari biogas berasal dari rumput yang tumbuh beberapa bulan lalu, bukan dari karbon yang terkubur jutaan tahun.</p>"
+            },
+            {
+              "judul": "Metana jangan dilepas",
+              "ikon": "api",
+              "html": "<p>Dalam 100 tahun, metana menahan panas <a href=\"https://www.epa.gov/ghgemissions/understanding-global-warming-potentials\">27 sampai 30 kali</a> lebih kuat daripada \\(\\mathrm{CO_2}\\) yang massanya sama.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Energi baterai senter yang sudah habis ....",
+          "question": "<p>Pipa sebuah pencerna biogas bocor. Selain gasnya terbuang, kebocoran itu buruk bagi iklim karena&nbsp;…</p>",
           "options": {
-            "A": "musnah",
-            "B": "kembali ke pabrik",
-            "C": "berubah menjadi massa",
-            "D": "telah berubah menjadi cahaya dan kalor"
+            "A": "metana langsung berubah menjadi hujan asam",
+            "B": "bakterinya ikut terbang ke udara",
+            "C": "metana mendinginkan Bumi",
+            "D": "metana menahan panas jauh lebih kuat daripada karbon dioksida"
           },
           "answer": "D",
-          "hint": "Hukum kekekalan energi.",
-          "explanation": "Energi kimia diubah menjadi energi listrik, lalu cahaya dan kalor; energinya tidak musnah."
+          "hint": "Bandingkan metana dan hasil pembakarannya.",
+          "explanation": "Kalau dibakar, metana menjadi karbon dioksida dan air. Kalau dilepas, ia menahan panas 27–30 kali lebih kuat."
+        },
+        {
+          "type": "check",
+          "question": "<p>Sebuah pencerna menghasilkan 6&nbsp;m³ biogas sehari. Tiap keluarga memasak 1,5 jam dengan kompor yang memakai 0,4&nbsp;m³ per jam. Keluarga yang bisa dilayani&nbsp;…</p>",
+          "options": {
+            "A": "4",
+            "B": "10",
+            "C": "15",
+            "D": "9"
+          },
+          "answer": "B",
+          "hint": "Hitung kebutuhan satu keluarga sehari.",
+          "explanation": "Satu keluarga memakai \\(1{,}5 \\times 0{,}4 = 0{,}6\\) m³. \\(6 \\div 0{,}6 = 10\\) keluarga."
+        },
+        {
+          "type": "check",
+          "question": "<p>Sebuah kabupaten penghasil singkong ingin membuat campuran bensin dari hasil kebunnya. Yang paling cocok dibuat adalah&nbsp;…</p>",
+          "options": {
+            "A": "bioetanol",
+            "B": "biodiesel",
+            "C": "biogas",
+            "D": "briket sekam"
+          },
+          "answer": "A",
+          "hint": "Bahan bertepung bisa difermentasi menjadi apa?",
+          "explanation": "Pati singkong diubah menjadi gula, lalu difermentasi menjadi etanol. Etanol bisa dicampur ke bensin."
         }
       ]
     },
     {
       "id": "merancang-sistem-energi-mandiri",
-      "title": "Analisis Tekno-Ekonomi: Merancang Pembangkit Mandiri Skala Rumah Tangga",
-      "kind": "artikel",
-      "duration": "2 menit",
+      "title": "Menyimpan dan Merancang",
+      "kind": "simulasi",
+      "duration": "11 menit",
+      "ringkas": "Matahari bekerja siang hari, sedangkan rumah paling banyak memakai listrik malam hari.",
+      "pola": "sains",
+      "sampul": "gambar/rumah-malam.webp",
+      "skrip": "energi",
+      "lama": [
+        "penyimpanan-dan-integrasi-energi"
+      ],
+      "soal": [
+        [
+          20
+        ]
+      ],
       "blocks": [
         {
-          "type": "callout",
-          "variant": "info",
-          "title": "Konsep Esensial",
-          "html": "<p>Menghitung total kebutuhan watt-hour harian, menentukan jumlah modul panel surya, kapasitas baterai, dan estimasi periode balik modal (Payback Period).</p>"
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Matahari sudah pulang"
+        },
+        {
+          "type": "image",
+          "src": "gambar/rumah-malam.webp",
+          "alt": "Rumah berpanel surya pada malam hari, jendelanya terang, dan di sampingnya ada baterai besar",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Pukul tujuh malam panel di atap ini tidak menghasilkan apa-apa, tetapi semua lampunya menyala.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Dari mana listriknya, dan seberapa banyak yang harus disimpan?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Lebih dari cukup"
+        },
+        {
+          "type": "tebak",
+          "id": "cukup",
+          "question": "<p>Panel sebuah rumah menghasilkan 9 kWh sehari, dan rumahnya hanya perlu 8 kWh. Tanpa baterai dan tanpa jaringan listrik, rumah itu&nbsp;…</p>",
+          "options": [
+            "terang sepanjang hari",
+            "gelap pada malam hari",
+            "kekurangan listrik pada siang hari"
+          ],
+          "benar": 1,
+          "terbukti": "Jumlahnya cukup, tetapi datangnya pada waktu yang salah.",
+          "meleset": "Gelap pada malam hari. Jumlahnya cukup, tetapi datangnya siang."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Sehari di rumah surya",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "simpan",
+          "title": "Panel dan baterai",
+          "caption": "<p>Contoh: satu panel 400&nbsp;W, dan kebutuhan rumah 7,85 kWh sehari.</p>",
+          "misi": [
+            {
+              "k": "gelap",
+              "t": "Tanpa baterai, hasilkan listrik melebihi kebutuhan sehari, lalu lihat malamnya"
+            },
+            {
+              "k": "terang",
+              "t": "Buat rumah tidak pernah tanpa listrik"
+            },
+            {
+              "k": "hemat",
+              "t": "Capai itu dengan paling banyak 5 panel"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Tempat menyimpan listrik"
+        },
+        {
+          "type": "text",
+          "html": "<p>Listrik harus dipakai saat itu juga. Kalau tidak ada yang memakai, energi dari panel terbuang menjadi panas. Karena itu kelebihannya disimpan dalam bentuk energi lain, lalu diubah lagi menjadi listrik saat dibutuhkan.</p>\n<table><thead><tr><th>Cara</th><th>Disimpan sebagai</th><th>Dipakai di</th></tr></thead><tbody><tr><td>Baterai</td><td>Energi kimia</td><td>Rumah, mobil</td></tr><tr><td>Waduk pompa</td><td>Energi potensial air</td><td>Jaringan listrik kota</td></tr></tbody></table>"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg class=\"gambar\" viewBox=\"0 0 360 192\" role=\"img\" aria-label=\"Saat listrik berlebih, air dipompa ke waduk atas. Saat listrik kurang, air turun dan memutar turbin\" font-family=\"var(--font)\">\n<path d=\"M4 60H66L116 136H174V164H4Z\" fill=\"#a07a50\" fill-opacity=\".55\"/><path d=\"M10 60H60V52H10Z\" fill=\"#4fa6d8\"/><path d=\"M8 40V60M62 40V62\" stroke=\"#8d95a3\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M122 136H172V124H122Z\" fill=\"#4fa6d8\"/><path d=\"M66 66L112 134\" stroke=\"var(--surface)\" stroke-width=\"13\" stroke-linecap=\"round\"/><path d=\"M66 66L112 134\" stroke=\"var(--w-d)\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M122 104L100 70\" stroke=\"var(--w-d)\" stroke-width=\"4\"/><path d=\"M0 0L-13 -7.5L-13 7.5Z\" transform=\"translate(94 61) rotate(235.92280471986925) scale(1)\" fill=\"var(--w-d)\" stroke=\"var(--surface)\" stroke-width=\"1.5\"/><path d=\"M186 60H248L298 136H356V164H186Z\" fill=\"#a07a50\" fill-opacity=\".55\"/><path d=\"M192 60H242V46H192Z\" fill=\"#4fa6d8\"/><path d=\"M190 40V60M244 40V62\" stroke=\"#8d95a3\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M304 136H354V131H304Z\" fill=\"#4fa6d8\"/><path d=\"M248 66L294 134\" stroke=\"var(--surface)\" stroke-width=\"13\" stroke-linecap=\"round\"/><path d=\"M248 66L294 134\" stroke=\"var(--w-j)\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M278 62L300 96\" stroke=\"var(--w-j)\" stroke-width=\"4\"/><path d=\"M0 0L-13 -7.5L-13 7.5Z\" transform=\"translate(306 105) rotate(55.92280471986926) scale(1)\" fill=\"var(--w-j)\" stroke=\"var(--surface)\" stroke-width=\"1.5\"/><text x=\"89\" y=\"20\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--w-d)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">Listrik berlebih</text><text x=\"271\" y=\"20\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--w-j)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">Listrik kurang</text><text x=\"89\" y=\"182\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">air dipompa naik</text><text x=\"271\" y=\"182\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">air turun, turbin berputar</text>\n</svg>",
+          "caption": "Dari listrik yang dipakai memompa, <a href=\"https://en.wikipedia.org/wiki/Pumped-storage_hydroelectricity\">70–80%</a> bisa didapat kembali."
+        },
+        {
+          "type": "example",
+          "title": "Merancang satu rumah",
+          "question": "<p>Rumah perlu 3,6 kWh sehari, dan 2,4 kWh di antaranya pada malam hari. Satu panel menghasilkan 1,6 kWh sehari. Baterainya hanya boleh dipakai 80% supaya awet. Berapa panel dan berapa besar baterainya?</p>",
+          "steps": [
+            "Panel: \\(3{,}6 \\div 1{,}6 = 2{,}25\\), dibulatkan ke atas menjadi 3.",
+            "Baterai: \\(2{,}4 \\div 0{,}8 = 3\\) kWh."
+          ],
+          "answer": "3 panel dan baterai 3 kWh"
+        },
+        {
+          "type": "example",
+          "title": "Kincir untuk satu dusun",
+          "question": "<p>Kincir 1.200&nbsp;W bekerja penuh 4 jam sehari. Dari baterainya, 90% energi bisa dipakai lagi. Satu rumah perlu 1,5 kWh setiap malam. Berapa rumah yang terpenuhi?</p>",
+          "steps": [
+            "\\(1{,}2 \\times 4 = 4{,}8\\) kWh.",
+            "\\(90\\% \\times 4{,}8 = 4{,}32\\) kWh.",
+            "\\(4{,}32 \\div 1{,}5 = 2{,}88\\), dibulatkan ke bawah."
+          ],
+          "answer": "2 rumah"
+        },
+        {
+          "type": "example",
+          "title": "Kapan balik modal?",
+          "question": "<p>Biaya pemasangannya Rp18.000.000, dan tagihan listrik berkurang Rp200.000 sebulan. Kapan biayanya kembali?</p>",
+          "steps": [
+            "\\(18.000.000 \\div 200.000 = 90\\) bulan.",
+            "\\(90 \\div 12 = 7{,}5\\) tahun."
+          ],
+          "answer": "7,5 tahun"
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Sebuah rumah perlu 5 kWh sehari. Satu panel menghasilkan 1,5 kWh sehari. Panel yang harus dipasang minimal&nbsp;…</p>",
+          "options": {
+            "A": "3",
+            "B": "3,3",
+            "C": "4",
+            "D": "7"
+          },
+          "answer": "C",
+          "hint": "Apakah 3 panel sudah cukup?",
+          "explanation": "\\(5 \\div 1{,}5 \\approx 3{,}33\\). Tiga panel hanya 4,5 kWh, jadi harus 4."
+        },
+        {
+          "type": "check",
+          "question": "<p>Baterai 10 kWh hanya boleh dipakai 80%. Kebutuhan malam sebuah rumah 6 kWh. Baterai itu&nbsp;…</p>",
+          "options": {
+            "A": "kurang 2 kWh",
+            "B": "pas, tidak bersisa",
+            "C": "cukup, dan bersisa 4 kWh",
+            "D": "cukup, dan masih bersisa 2 kWh yang boleh dipakai"
+          },
+          "answer": "D",
+          "hint": "Hitung dulu bagian yang boleh dipakai.",
+          "explanation": "\\(80\\% \\times 10 = 8\\) kWh. \\(8 - 6 = 2\\) kWh."
+        },
+        {
+          "type": "check",
+          "question": "<p>Waduk pompa memakai listrik lebih banyak daripada yang dihasilkannya kembali. Alat ini tetap berguna karena&nbsp;…</p>",
+          "options": {
+            "A": "memindahkan listrik dari saat berlebih ke saat dibutuhkan",
+            "B": "menciptakan energi baru dari air",
+            "C": "airnya bisa diminum",
+            "D": "membuat Matahari bersinar lebih lama"
+          },
+          "answer": "A",
+          "hint": "Ingat rumah yang listriknya berlebih siang hari tetapi gelap malamnya.",
+          "explanation": "Sebagian energinya menjadi kalor, tetapi sisanya tersedia pada waktu yang tepat."
         }
       ]
     },
     {
       "id": "ringkasan-peta-konsep",
-      "title": "Rangkuman Bab & Uji Kemahiran Energi Terbarukan",
+      "title": "Rangkuman dan Latihan Campuran",
       "kind": "latihan",
-      "duration": "2 menit",
+      "duration": "5 menit",
+      "ringkas": "Dari kelapa jatuh sampai listrik satu desa, dalam satu lembar.",
+      "pola": "rangkuman",
       "blocks": [
         {
-          "type": "text",
-          "html": "<p class=\"muted\"><small>Materi bab ini disusun berdasarkan Buku Siswa <i>Ilmu Pengetahuan Alam untuk SMA Kelas X</i> (Kemendikbudristek), Bab 7 Energi Terbarukan.</small></p>"
+          "type": "bagian",
+          "nama": "Peta konsep",
+          "ikon": "percabangan",
+          "judul": "Rumus dan sumber yang cocok"
         },
         {
-          "type": "text",
-          "html": "<p>Setelah menyelesaikan semua pelajaran di bab ini, uji pemahamanmu dengan kuis bab di bawah ini.</p>"
+          "type": "alur",
+          "title": "Rumus energi yang mana?",
+          "items": [
+            {
+              "html": "Baca apa yang diketahui di soal"
+            },
+            {
+              "html": "Apa yang terjadi pada bendanya?",
+              "penting": true
+            }
+          ],
+          "cabang": [
+            "Bergerak dengan kecepatan tertentu: \\(\\tfrac{1}{2}mv^2\\)",
+            "Berada di ketinggian tertentu: \\(mgh\\)",
+            "Suhunya berubah: \\(mc\\Delta T\\)",
+            "Memakai listrik selama waktu tertentu: \\(VIt\\) atau \\(Pt\\)"
+          ]
+        },
+        {
+          "type": "alur",
+          "title": "Sumber energi yang mana?",
+          "items": [
+            {
+              "html": "Lihat apa yang ada di sekitar desa"
+            },
+            {
+              "html": "Apa yang paling banyak tersedia?",
+              "penting": true
+            }
+          ],
+          "cabang": [
+            "Air terjun atau sungai deras: mikrohidro",
+            "Angin kencang hampir sepanjang tahun: kincir angin",
+            "Banyak ternak: biogas",
+            "Gunung api dan air panas: panas bumi",
+            "Tidak ada semuanya: panel surya dan baterai"
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Lembar rangkuman",
+          "ikon": "daftar",
+          "judul": "Satu halaman untuk dicetak",
+          "utama": true
         },
         {
           "type": "cheatsheet",
-          "isMega": false,
-          "title": "Cheat Sheet: Sumber Energi Terbarukan & Efisiensi Energi",
-          "subtitle": "Rangkuman energi surya, angin, mikrohidro, biomassa, geotermal, dan rumus efisiensi konversi daya.",
-          "html": "\n<div class=\"cs-grid\">\n  <div class=\"cs-box\">\n    <h4>1. Sumber Energi Terbarukan vs Fosil</h4>\n    <ul>\n      <li><b>Terbarukan:</b> Energi Surya (sel fotovoltaik), Angin (turbin aerodinamis), Air/Mikrohidro, Panas Bumi (Geotermal), Biomassa (biogas, bioetanol).</li>\n      <li><b>Tak Terbarukan (Emisi Gas Rumah Kaca):</b> Minyak bumi, batu bara, gas alam.</li>\n    </ul>\n  </div>\n  <div class=\"cs-box\">\n    <h4>2. Daya Pembangkit Listrik & Efisiensi</h4>\n    <p>Daya Pembangkit Tenaga Air: \\[ P_{\\text{in}} = \\rho \\cdot Q \\cdot g \\cdot h \\]</p>\n    <p>Efisiensi Generator Turbin: \\[ \\eta = \\frac{P_{\\text{listrik keluar}}}{P_{\\text{masukan}}} \\times 100\\% \\]</p>\n  </div>\n</div>\n"
+          "badge": "Lembar rangkuman",
+          "title": "Rangkuman Energi Terbarukan",
+          "subtitle": "Semua yang perlu diingat dari bab ini dalam satu lembar.",
+          "html": "<div class=\"cs-grid\">\n<div class=\"cs-box\"><h4>Terbarukan</h4><p>Alam menggantinya secepat kita memakainya: Matahari, angin, air, panas bumi, laut, biogas. Fosil perlu jutaan tahun.</p></div>\n<div class=\"cs-box\"><h4>Bentuk energi</h4>\\[E_k = \\tfrac{1}{2}mv^2\\]\n\\[E_p = mgh\\]</div>\n<div class=\"cs-box\"><h4>Kalor</h4>\\[Q = mc\\Delta T\\]</div>\n<div class=\"cs-box\"><h4>Kekekalan energi</h4><p>Energi tidak bisa diciptakan atau dimusnahkan, hanya berubah bentuk.</p></div>\n<div class=\"cs-box\"><h4>Listrik</h4>\\[P = \\frac{W}{t} = VI\\]\n\\[W = VIt\\]\n<p>1 kWh = \\(3{,}6 \\times 10^6\\) J.</p></div>\n<div class=\"cs-box\"><h4>Efisiensi</h4><p>Energi yang berguna dibagi energi masuk, dikali 100%.</p></div>\n<div class=\"cs-box\"><h4>Surya dan angin</h4>\\[P = IA\\eta\\]\n\\[P = \\tfrac{1}{2}\\rho A v^3\\]</div>\n<div class=\"cs-box\"><h4>Air</h4>\\[P = \\rho g Q h \\eta\\]</div>\n<div class=\"cs-box\"><h4>Penyimpanan</h4><p>Baterai menyimpan energi kimia, waduk pompa menyimpan energi potensial air.</p></div>\n</div>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Cari yang pernah kamu lakukan"
+        },
+        {
+          "type": "text",
+          "html": "<table><thead><tr><th>Salah</th><th>Benar</th></tr></thead><tbody><tr><td>Energinya habis</td><td>Energinya berubah bentuk, sering menjadi kalor</td></tr><tr><td>Alat berdaya besar pasti paling boros</td><td>Lama pemakaiannya ikut menentukan</td></tr><tr><td>Menghitung kWh dengan menit</td><td>Ubah dulu menjadi jam</td></tr><tr><td>Angin 2 kali lebih kencang, daya 2 kali</td><td>Dayanya 8 kali</td></tr><tr><td>Kayu bakar selalu terbarukan</td><td>Hanya kalau pohonnya sempat tumbuh lagi</td></tr></tbody></table>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Latihan campuran",
+          "ikon": "papan-cek",
+          "judul": "Caranya tidak diberi tahu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Pompa 400&nbsp;W berefisiensi 80% bekerja selama 5 menit, mengisi tandon setinggi 12&nbsp;m. Air yang terangkat&nbsp;…</p>",
+          "options": {
+            "A": "1.000&nbsp;kg",
+            "B": "800&nbsp;kg",
+            "C": "80&nbsp;kg",
+            "D": "13&nbsp;kg"
+          },
+          "answer": "B",
+          "hint": "Cari energi yang berguna dulu, lalu samakan dengan energi potensial air.",
+          "explanation": "\\(400 \\times 300 = 120.000\\) J, lalu \\(80\\% \\times 120.000 = 96.000\\) J. Massanya \\(\\frac{96.000}{10 \\times 12} = 800\\) kg."
+        },
+        {
+          "type": "check",
+          "question": "<p>Ketel 1.100&nbsp;W memanaskan 1&nbsp;kg air dari 20&nbsp;°C sampai 64&nbsp;°C. Kalau semua energinya masuk ke air, waktunya&nbsp;…</p>",
+          "options": {
+            "A": "44&nbsp;s",
+            "B": "244&nbsp;s",
+            "C": "4.200&nbsp;s",
+            "D": "168&nbsp;s"
+          },
+          "answer": "D",
+          "hint": "Hitung kalornya, lalu bagi dengan daya ketel.",
+          "explanation": "\\(Q = 1 \\times 4.200 \\times 44 = 184.800\\) J. Waktunya \\(184.800 \\div 1.100 = 168\\) s."
+        },
+        {
+          "type": "check",
+          "question": "<p>Desa di lereng gunung punya angin 3&nbsp;m/s dan sungai 40&nbsp;L/s yang jatuh 10&nbsp;m. Warganya perlu listrik 2,5&nbsp;kW siang dan malam. Pilihan terbaiknya&nbsp;…</p>",
+          "options": {
+            "A": "mikrohidro, karena airnya berdaya 4&nbsp;kW dan mengalir terus",
+            "B": "kincir angin, karena desanya di gunung",
+            "C": "panel surya tanpa baterai, karena lebih murah",
+            "D": "generator solar, karena tidak perlu dirancang"
+          },
+          "answer": "A",
+          "hint": "Hitung daya airnya. Lalu periksa apakah sumbernya ada pada malam hari.",
+          "explanation": "Daya air \\(1.000 \\times 10 \\times 0{,}04 \\times 10 = 4.000\\) W. Dengan efisiensi 70% masih 2,8&nbsp;kW, dan mengalir siang malam. Angin 3&nbsp;m/s terlalu lemah."
         },
         {
           "type": "kuis",
-          "text": "20 soal tentang bentuk energi, konversi dan kekekalan energi, daya dan kWh, serta sumber energi terbarukan dan tak terbarukan. Setiap soal dilengkapi pembahasan."
+          "text": "20 soal tentang bentuk energi, kekekalan energi, daya dan kWh, serta sumber energi terbarukan. Setiap soal dilengkapi pembahasan."
         }
       ]
     }
