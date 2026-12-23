@@ -18,3 +18,24 @@ Keempat bab dikerjakan bersamaan di cloud. Setiap sesi hanya mengubah folder bab
 Ganti ☐ menjadi ☑ saat babnya lolos semua pemeriksaan, isi banyak pelajarannya, dan tulis ✔ di belakang judulnya setelah masuk `main`.
 
 Gambar dipasang sebagai pratinjau dulu (`"jadi": false`). Render penuh keempat bab dikumpulkan dalam satu runtime Google Colab.
+
+## Fisika
+
+Ketujuh bab dikerjakan bersamaan di cloud, mulai 24 Desember 2026, dengan aturan yang sama seperti Matematika. Setiap sesi hanya mengubah folder babnya, gambarnya, entri babnya di `katalog.json`, dan baris babnya di tabel ini.
+
+Bukunya [Fisika Kelas 11](https://static-sc.cloudapp.web.id/content/pdf/bukuteks/kurikulum21/Fisika-BS-KLS-XI.pdf). Halaman PDF = halaman buku ditambah 22.
+
+| | Bab | Pelajaran | Halaman buku | Daftar render |
+|---|---|---:|---|---|
+| ☐ | Fisika 1 Vektor | | 1–26 | `daftar-render-sma-11-fis1.json` |
+| ☐ | Fisika 2 Kinematika | | 27–62 | `daftar-render-sma-11-fis2.json` |
+| ☐ | Fisika 3 Dinamika Gerak Partikel | | 63–88 | `daftar-render-sma-11-fis3.json` |
+| ☐ | Fisika 4 Fluida | | 89–114 | `daftar-render-sma-11-fis4.json` |
+| ☐ | Fisika 5 Gelombang, Bunyi, dan Cahaya | | 115–148 | `daftar-render-sma-11-fis5.json` |
+| ☐ | Fisika 6 Kalor | | 149–172 | `daftar-render-sma-11-fis6.json` |
+| ☐ | Fisika 7 Termodinamika | | 173–206 | `daftar-render-sma-11-fis7.json` |
+
+Ganti ☐ menjadi ☑ saat babnya lolos semua pemeriksaan, isi banyak pelajarannya, dan tulis ✔ di belakang judulnya setelah masuk `main`.
+
+- **Kuis:** setiap bab punya tiga paket. Paket 1 ada di Learn, paket 2 dan 3 baru ada di repo [Kuis](https://github.com/jhnhp/Kuis) dan menunggu persetujuan pemilik untuk disalin. Materinya dicocokkan dengan ketiganya sejak awal.
+- **Gambar:** adegannya ditulis di `contoh/blender/adegan_f11_<nama>.py`, satu berkas per bab. Nama adegannya tidak boleh sama dengan nama di berkas adegan lain. Gambar dipasang sebagai pratinjau dulu (`"jadi": false`), lalu render penuh ketujuh bab dikumpulkan dalam satu runtime Google Colab.
