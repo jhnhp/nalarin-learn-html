@@ -56,7 +56,7 @@ Garis best-fit lima pemain basket $\hat{y} = 1,4 + 1,2x$. Pemain yang berlatih 2
 Garis best-fit berat kain $\hat{y} = 8,6 - 1,3x$. Setelah 3 jam, beratnya 4 ons.
 1. Perkiraannya $\hat{y} = 8,6 - 1,3 \times 3 =$ [[4,7]] ons.
 2. Residualnya $e = 4 - 4,7 =$ [[-0,7]].
-3. Titiknya berada di [[bawah]] garis.
+3. Titiknya berada di [[bawah|di bawah]] garis.
 ### Residual kelima
 Empat residual pertama sebuah garis best-fit adalah $0,4$, $-1,1$, $0,9$, dan $-0,6$. Titik kelima perkiraannya 12. Berapa data sebenarnya?
 jawab: 12,4
