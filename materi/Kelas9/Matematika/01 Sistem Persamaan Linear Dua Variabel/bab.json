@@ -1,342 +1,1992 @@
 {
   "title": "Sistem Persamaan Linear Dua Variabel",
-  "summary": "Persamaan linear dua variabel, SPLDV dengan metode grafik, substitusi, eliminasi, dan campuran, serta penerapannya.",
+  "summary": "Persamaan linear dua variabel, metode grafik, substitusi, eliminasi, dan campuran, lalu cara mengubah cerita menjadi dua persamaan.",
   "status": "lengkap",
+  "versi": 2,
   "lessons": [
     {
       "id": "konsep-pldv-dan-solusi",
-      "title": "Persamaan Linear Dua Variabel (PLDV) dan Pasangan Terurut Solusi",
-      "kind": "latihan",
-      "duration": "8 menit",
+      "title": "Satu Persamaan, Banyak Jawaban",
+      "kind": "simulasi",
+      "duration": "12 menit",
+      "ringkas": "Uangmu harus habis pas di warung. Ternyata ada lebih dari satu cara, dan semuanya berbaris rapi.",
+      "pola": "matematika",
+      "sampul": "gambar/warung.webp",
+      "skrip": "spldv",
+      "soal": [
+        [
+          1,
+          6
+        ]
+      ],
       "blocks": [
         {
-          "type": "text",
-          "html": "<p><b>Persamaan Linear Dua Variabel (PLDV) dan Pasangan Terurut Solusi</b>: Bentuk ax + by = c, memeriksa kebenaran titik (x, y) sebagai solusi, dan representasi garis lurus titik-titik penyelesaian.</p>"
-        },
-        {
-          "type": "text",
-          "html": "<p>Dina membeli 2 pensil dan 3 buku dengan harga Rp13.000,00. Jika harga pensil x rupiah (dalam ribuan) dan harga buku y, maka \\(2x + 3y = 13\\). Ada banyak pasangan (x, y) yang memenuhi: (2, 3), (5, 1), (0,5; 4), dan seterusnya. Persamaan seperti ini disebut <b>persamaan linear dua variabel</b> (PLDV).</p>"
-        },
-        {
-          "type": "text",
-          "html": "<p>Satu PLDV saja tidak cukup untuk menentukan harga pensil dan buku. Kita perlu informasi kedua, misalnya \"Rani membeli 3 pensil dan 1 buku seharga Rp9.000,00\". Dua PLDV yang harus dipenuhi bersamaan disebut <b>sistem persamaan linear dua variabel</b> (SPLDV):</p>\\[\\begin{cases} 2x + 3y = 13 \\\\ 3x + y = 9 \\end{cases}\\]"
-        },
-        {
-          "type": "text",
-          "html": "<p>Setiap persamaan dalam SPLDV adalah sebuah garis. Penyelesaian SPLDV adalah titik yang terletak pada <b>kedua garis sekaligus</b>, yaitu titik potongnya.</p>"
-        },
-        {
-          "type": "text",
-          "html": "<p class=\"muted\"><small>Materi bab ini disusun berdasarkan Buku Siswa <i>Matematika untuk SMP/MTs Kelas IX</i> (Kemendikbudristek), Bab 1 Sistem Persamaan Linear Dua Variabel.</small></p>"
-        },
-        {
-          "type": "callout",
-          "variant": "info",
-          "title": "PLDV",
-          "html": "<p>Bentuk umum: \\(ax + by = c\\), dengan a dan b tidak keduanya nol. Penyelesaiannya adalah pasangan berurutan (x, y). Jika semua penyelesaiannya digambar pada bidang koordinat, terbentuklah sebuah <b>garis lurus</b>.</p>"
-        },
-        {
-          "type": "check",
-          "question": "Pasangan berikut yang merupakan penyelesaian \\(3x - 2y = 8\\) adalah ....",
-          "options": {
-            "A": "(2, 1)",
-            "B": "(4, 2)",
-            "C": "(2, −1)",
-            "D": "(0, 4)"
-          },
-          "answer": "B",
-          "hint": "Substitusikan setiap pasangan.",
-          "explanation": "3(4) − 2(2) = 12 − 4 = 8. Untuk (2, 1): 6 − 2 = 4 ≠ 8."
-        },
-        {
-          "type": "check",
-          "question": "Penyelesaian \\(y = 2x - 1\\) dan \\(x + y = 11\\) adalah ....",
-          "options": {
-            "A": "x = 4, y = 7",
-            "B": "x = 3, y = 8",
-            "C": "x = 5, y = 6",
-            "D": "x = 6, y = 11"
-          },
-          "answer": "A",
-          "hint": "Ganti y pada persamaan kedua dengan 2x − 1.",
-          "explanation": "x + 2x − 1 = 11, sehingga 3x = 12 dan x = 4. y = 2(4) − 1 = 7."
-        },
-        {
-          "type": "check",
-          "question": "Penyelesaian \\(4x + 3y = 18\\) dan \\(2x - y = 4\\) adalah ....",
-          "options": {
-            "A": "x = 3, y = 2",
-            "B": "x = 2, y = 3",
-            "C": "x = 4, y = 4",
-            "D": "x = 1, y = −2"
-          },
-          "answer": "A",
-          "hint": "Kalikan persamaan kedua dengan 3, lalu jumlahkan.",
-          "explanation": "\\(6x - 3y = 12\\). Dijumlahkan dengan \\(4x + 3y = 18\\): \\(10x = 30\\), x = 3. Lalu 2(3) − y = 4, y = 2."
-        },
-        {
-          "type": "check",
-          "question": "Jumlah dua bilangan 34 dan selisihnya 8. Hasil kali kedua bilangan itu adalah ....",
-          "options": {
-            "A": "210",
-            "B": "273",
-            "C": "289",
-            "D": "136"
-          },
-          "answer": "B",
-          "hint": "x + y = 34 dan x − y = 8.",
-          "explanation": "2x = 42, x = 21 dan y = 13. Hasil kalinya 273."
-        },
-        {
-          "type": "example",
-          "title": "Contoh Terpandu: Pemecahan Masalah Persamaan Linear Dua Variabel (PLDV",
-          "question": "<p>Diberikan permasalahan terkait konsep Persamaan Linear Dua Variabel (PLDV) dan Pasangan Terurut Solusi. Bagaimanakah langkah analisis yang sistematis dan benar untuk memecahkan persoalan ini?</p>",
-          "steps": [
-            "Langkah 1 (Identifikasi Informasi): Tuliskan seluruh besaran atau variabel yang diketahui dari soal dan tetapkan target yang dicari.",
-            "Langkah 2 (Pilih Prinsip / Rumus Kunci): Gunakan persamaan Bentuk Baku Persamaan & Pertidaksamaan Linear Satu Variabel yang menghubungkan variabel-variabel tersebut.",
-            "Langkah 3 (Substitusi dan Komputasi): Masukkan nilai-nilai numerik ke dalam persamaan dan lakukan perhitungan aljabar secara cermat.",
-            "Langkah 4 (Evaluasi Fisis / Matematis): Verifikasi kebenaran satuan dan pastikan hasil akhir masuk akal secara logika nalar."
-          ],
-          "answer": "Dengan menerapkan prinsip dasar Definisi Konseptual: Variabel, Suku Sejenis & Persamaan Linear, solusi diperoleh secara terstruktur dan tepat."
-        }
-      ]
-    },
-    {
-      "id": "konsep-spldv-interpretasi-geometri",
-      "title": "Konsep SPLDV dan Tiga Kemungkinan Geometris Solusi",
-      "kind": "artikel",
-      "duration": "2 menit",
-      "blocks": [
-        {
-          "type": "text",
-          "html": "<table><tr><th>Konsep</th><th>Inti</th></tr><tr><td>PLDV</td><td>\\(ax + by = c\\); penyelesaiannya tak hingga, membentuk garis.</td></tr><tr><td>SPLDV</td><td>Dua PLDV yang dipenuhi bersamaan.</td></tr><tr><td>Metode grafik</td><td>Titik potong kedua garis. Sejajar: tidak ada penyelesaian. Berimpit: tak hingga.</td></tr><tr><td>Substitusi</td><td>Nyatakan satu variabel, lalu ganti ke persamaan lain.</td></tr><tr><td>Eliminasi</td><td>Samakan koefisien, lalu jumlahkan atau kurangkan.</td></tr><tr><td>Campuran</td><td>Eliminasi untuk satu variabel, substitusi untuk variabel lain.</td></tr></table>"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Habiskan uangnya, jangan sampai sisa"
         },
         {
           "type": "image",
-          "src": "gambar/jenis-penyelesaian.svg",
-          "alt": "Tiga kemungkinan: dua garis berpotongan, sejajar, atau berimpit",
-          "width": 640,
-          "caption": "Tiga kemungkinan penyelesaian SPLDV."
+          "src": "gambar/warung.webp",
+          "alt": "Segelas jus jeruk dan sepiring roti di meja kayu, dengan beberapa keping uang logam",
+          "caption": "Ilustrasi. Satu jus dan beberapa roti di meja warung.",
+          "foto": true,
+          "ukuran": [
+            1200,
+            675
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Kamu punya Rp24.000. Segelas jus harganya Rp4.000 dan sebuah roti Rp3.000. Penjualnya tidak punya uang kembalian, jadi belanjamu harus pas.</p>"
+        },
+        {
+          "type": "alat",
+          "nama": "belanja",
+          "title": "Belanja sampai pas",
+          "caption": "<p>Ada tiga cara. Titik di gambar bergerak mengikuti isi keranjangmu.</p>",
+          "misi": [
+            {
+              "k": "satu",
+              "t": "Temukan satu belanja yang pas Rp24.000"
+            },
+            {
+              "k": "semua",
+              "t": "Temukan ketiganya"
+            }
+          ]
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Kenapa titik-titik yang pas selalu berbaris lurus?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Dari kalimat ke persamaan"
+        },
+        {
+          "type": "text",
+          "html": "<p>Tulis banyak jus dengan \\(x\\) dan banyak roti dengan \\(y\\). Dalam ribuan rupiah, jus seharga \\(4x\\) dan roti seharga \\(3y\\). Jumlahnya harus 24:</p>\n\\[4x + 3y = 24\\]\n<p>Satu persamaan ini dipenuhi beberapa pasangan. Pasangan ditulis berurutan, \\(x\\) dulu baru \\(y\\).</p>\n<table><thead><tr><th class=\"tengah\">Jus \\(x\\)</th><th class=\"tengah\">Roti \\(y\\)</th><th class=\"tengah\">\\(4x + 3y\\)</th><th class=\"tengah\">Pas?</th></tr></thead><tbody><tr><td class=\"tengah\">0</td><td class=\"tengah\">8</td><td class=\"tengah\">24</td><td class=\"tengah\">ya</td></tr><tr><td class=\"tengah\">3</td><td class=\"tengah\">4</td><td class=\"tengah\">24</td><td class=\"tengah\">ya</td></tr><tr><td class=\"tengah\">6</td><td class=\"tengah\">0</td><td class=\"tengah\">24</td><td class=\"tengah\">ya</td></tr><tr><td class=\"tengah\">4</td><td class=\"tengah\">3</td><td class=\"tengah\">25</td><td class=\"tengah\">tidak</td></tr></tbody></table>\n<p>Lihat dua baris yang mirip: \\((3, 4)\\) pas, tetapi \\((4, 3)\\) tidak. <b>Urutannya penting.</b></p>"
+        },
+        {
+          "type": "tebak",
+          "id": "isi-garis",
+          "question": "<p>Sekarang gantilah jus dan roti dengan beras dan gula yang boleh ditimbang setengah kilogram, atau berapa pun. Berapa banyak pasangan yang pas?</p>",
+          "options": [
+            "Tetap tiga",
+            "Sekitar sepuluh",
+            "Tak hingga banyaknya"
+          ],
+          "benar": 2,
+          "terbukti": "Di antara dua titik selalu ada titik lain, misalnya \\((1{,}5; 6)\\). Semuanya mengisi garis lurus itu.",
+          "meleset": "Kalau pecahan boleh, \\((1{,}5; 6)\\) juga pas, begitu pula \\((0{,}75; 7)\\). Di antara dua titik selalu ada titik lain, jadi jumlahnya tak hingga."
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Naik tiga, turun empat"
+        },
+        {
+          "type": "text",
+          "html": "<p>Tiga jus seharga empat roti, sama-sama Rp12.000. Jadi setiap menambah 3 jus, kamu harus mengurangi 4 roti.</p>"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg class=\"gambar\" viewBox=\"0 0 360 262\" role=\"img\" aria-label=\"Garis lewat (0, 8), (3, 4), dan (6, 0). Setiap 3 ke kanan turun 4\" font-family=\"var(--font)\">\n<line x1=\"70\" x2=\"70\" y1=\"236\" y2=\"20\" stroke=\"var(--line)\"/><line x1=\"97\" x2=\"97\" y1=\"236\" y2=\"20\" stroke=\"var(--line)\"/><line x1=\"124\" x2=\"124\" y1=\"236\" y2=\"20\" stroke=\"var(--line)\"/><line x1=\"151\" x2=\"151\" y1=\"236\" y2=\"20\" stroke=\"var(--line)\"/><line x1=\"178\" x2=\"178\" y1=\"236\" y2=\"20\" stroke=\"var(--line)\"/><line x1=\"205\" x2=\"205\" y1=\"236\" y2=\"20\" stroke=\"var(--line)\"/><line x1=\"232\" x2=\"232\" y1=\"236\" y2=\"20\" stroke=\"var(--line)\"/><line x1=\"259\" x2=\"259\" y1=\"236\" y2=\"20\" stroke=\"var(--line)\"/><line x1=\"286\" x2=\"286\" y1=\"236\" y2=\"20\" stroke=\"var(--line)\"/><line x1=\"70\" x2=\"286\" y1=\"236\" y2=\"236\" stroke=\"var(--line)\"/><line x1=\"70\" x2=\"286\" y1=\"209\" y2=\"209\" stroke=\"var(--line)\"/><line x1=\"70\" x2=\"286\" y1=\"182\" y2=\"182\" stroke=\"var(--line)\"/><line x1=\"70\" x2=\"286\" y1=\"155\" y2=\"155\" stroke=\"var(--line)\"/><line x1=\"70\" x2=\"286\" y1=\"128\" y2=\"128\" stroke=\"var(--line)\"/><line x1=\"70\" x2=\"286\" y1=\"101\" y2=\"101\" stroke=\"var(--line)\"/><line x1=\"70\" x2=\"286\" y1=\"74\" y2=\"74\" stroke=\"var(--line)\"/><line x1=\"70\" x2=\"286\" y1=\"47\" y2=\"47\" stroke=\"var(--line)\"/><line x1=\"70\" x2=\"286\" y1=\"20\" y2=\"20\" stroke=\"var(--line)\"/><path d=\"M70 236H294M70 236V12\" stroke=\"var(--ink)\" stroke-width=\"1.8\" fill=\"none\"/><text x=\"97\" y=\"251\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"var(--muted)\">1</text><text x=\"124\" y=\"251\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"var(--muted)\">2</text><text x=\"151\" y=\"251\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"var(--muted)\">3</text><text x=\"178\" y=\"251\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"var(--muted)\">4</text><text x=\"205\" y=\"251\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"var(--muted)\">5</text><text x=\"232\" y=\"251\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"var(--muted)\">6</text><text x=\"259\" y=\"251\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"var(--muted)\">7</text><text x=\"286\" y=\"251\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"var(--muted)\">8</text><text x=\"64\" y=\"213\" text-anchor=\"end\" font-size=\"12\" font-weight=\"400\" fill=\"var(--muted)\">1</text><text x=\"64\" y=\"186\" text-anchor=\"end\" font-size=\"12\" font-weight=\"400\" fill=\"var(--muted)\">2</text><text x=\"64\" y=\"159\" text-anchor=\"end\" font-size=\"12\" font-weight=\"400\" fill=\"var(--muted)\">3</text><text x=\"64\" y=\"132\" text-anchor=\"end\" font-size=\"12\" font-weight=\"400\" fill=\"var(--muted)\">4</text><text x=\"64\" y=\"105\" text-anchor=\"end\" font-size=\"12\" font-weight=\"400\" fill=\"var(--muted)\">5</text><text x=\"64\" y=\"78\" text-anchor=\"end\" font-size=\"12\" font-weight=\"400\" fill=\"var(--muted)\">6</text><text x=\"64\" y=\"51\" text-anchor=\"end\" font-size=\"12\" font-weight=\"400\" fill=\"var(--muted)\">7</text><text x=\"64\" y=\"24\" text-anchor=\"end\" font-size=\"12\" font-weight=\"400\" fill=\"var(--muted)\">8</text><text x=\"296\" y=\"229\" text-anchor=\"end\" font-size=\"13\" font-weight=\"700\" fill=\"var(--ink)\">x</text><text x=\"76\" y=\"18\" text-anchor=\"start\" font-size=\"13\" font-weight=\"700\" fill=\"var(--ink)\">y</text><line x1=\"70\" y1=\"20.0\" x2=\"232\" y2=\"236.0\" stroke=\"var(--c)\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M70 20H151V128\" fill=\"none\" stroke=\"var(--warn)\" stroke-width=\"2.4\" stroke-dasharray=\"6 4\"/><text x=\"120.5\" y=\"13\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">+3 jus</text><text x=\"159\" y=\"79\" text-anchor=\"start\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">−4 roti</text><path d=\"M151 128H232V236\" fill=\"none\" stroke=\"var(--warn)\" stroke-width=\"2.4\" stroke-dasharray=\"6 4\"/><text x=\"205.5\" y=\"121\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">+3 jus</text><text x=\"240\" y=\"187\" text-anchor=\"start\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">−4 roti</text><circle cx=\"70\" cy=\"20\" r=\"6\" fill=\"var(--ok)\"/><circle cx=\"151\" cy=\"128\" r=\"6\" fill=\"var(--ok)\"/><circle cx=\"232\" cy=\"236\" r=\"6\" fill=\"var(--ok)\"/>\n</svg>",
+          "caption": "Dari titik mana pun, langkahnya selalu sama: 3 ke kanan, 4 ke bawah. Langkah yang tetap menghasilkan garis lurus."
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Bentuk umumnya"
         },
         {
           "type": "callout",
-          "variant": "info",
-          "title": "Konsep Esensial",
-          "html": "<p>Dua garis berpotongan (satu solusi unik), dua garis sejajar (tidak ada solusi/inkonsisten), dua garis berhimpit (tak terhingga banyak solusi/dependen).</p>"
+          "variant": "rumus",
+          "title": "Persamaan linear dua variabel",
+          "html": "\\[ax + by = c\\]\n<ul><li>\\(x\\), \\(y\\): dua variabel, masing-masing berpangkat satu</li><li>\\(a\\), \\(b\\): koefisien, keduanya bukan nol</li><li>\\(c\\): konstanta</li></ul>"
+        },
+        {
+          "type": "text",
+          "html": "<p>Pasangan \\((x, y)\\) yang membuat persamaannya benar disebut <b>penyelesaian</b>. Banyaknya bergantung pada bilangan yang diizinkan: gelas jus harus bilangan cacah, sedangkan berat gula boleh pecahan.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Menulis dan memeriksa",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Memeriksa pasangan",
+              "question": "<p>Apakah \\((5, -2)\\) penyelesaian dari \\(2x - 3y = 16\\)?</p>",
+              "steps": [
+                "<p>Pasangan \\((5, -2)\\) berarti \\(x = 5\\) dan \\(y = -2\\).</p>",
+                "<p>Ganti kedua huruf di ruas kiri: \\(2 \\times 5 - 3 \\times (-2)\\).</p>",
+                "<p>Hitung: \\(10 + 6 = 16\\).</p>",
+                "<p>Hasilnya sama dengan ruas kanan, jadi \\((5, -2)\\) adalah penyelesaiannya.</p>"
+              ]
+            },
+            {
+              "judul": "Mencari pasangannya",
+              "question": "<p>Sebuah persamaan berbunyi \\(5x + 2y = 30\\). Kalau \\(x = 4\\), berapa \\(y\\)?</p>",
+              "steps": [
+                "<p>Ganti \\(x\\) dengan 4. Suku pertamanya menjadi \\(5 \\times 4 =\\) [[20]]</p>",
+                "<p>Sisanya untuk \\(2y\\): \\(30 - 20 =\\) [[10]]</p>",
+                "<p>Bagi dua, jadi \\(y =\\) [[5]]</p>"
+              ]
+            },
+            {
+              "judul": "Karcis parkir",
+              "question": "<p>Karcis sepeda Rp1.000 dan karcis motor Rp2.500. Petugas mengumpulkan Rp40.000, dan 14 di antaranya karcis motor. Berapa banyak karcis sepeda?</p>",
+              "jawab": "5",
+              "satuan": "karcis",
+              "keliru": [
+                {
+                  "jawab": "35",
+                  "html": "Itu uang dari karcis motor dalam ribuan rupiah. Berapa sisanya untuk sepeda?"
+                },
+                {
+                  "jawab": "2",
+                  "html": "Periksa lagi harga tiap karcis: yang Rp2.500 karcis motor, bukan sepeda."
+                },
+                {
+                  "jawab": "26",
+                  "html": "Yang dikurangkan uangnya, bukan banyak karcisnya. Kalikan dulu 14 dengan harganya."
+                }
+              ],
+              "bahas": "Dengan \\(x\\) karcis sepeda dan \\(y\\) karcis motor, dalam ribuan rupiah \\(x + 2{,}5y = 40\\). Untuk \\(y = 14\\), \\(x = 40 - 2{,}5 \\times 14 = 40 - 35 = 5\\)."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Yang sering tertukar"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Huruf bukan nama barang",
+              "salah": "\\(4x\\) berarti \"4 jus\"",
+              "benar": "\\(4x\\) berarti Rp4.000 dikali banyak jus",
+              "html": "<p>Di sini \\(x\\) adalah <b>banyaknya</b> jus. Di soal lain, \\(x\\) bisa berarti harganya. Tulis dulu artinya sebelum membuat persamaan.</p>"
+            },
+            {
+              "judul": "Dua suku yang berbeda tidak digabung",
+              "salah": "\\(4x + 3y = 7xy\\)",
+              "benar": "\\(4x + 3y\\) dibiarkan",
+              "html": "<p>Harga jus dan harga roti baru bisa dijumlahkan setelah \\(x\\) dan \\(y\\) diketahui.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "SPLDV \\(x + 2y = 4\\) dan \\(2x + 4y = -6\\) memiliki ....",
+          "question": "<p>Harga 4 donat dan 1 kopi Rp23.000. Kalau \\(d\\) harga sebuah donat dan \\(k\\) harga secangkir kopi, persamaannya adalah&nbsp;…</p>",
           "options": {
-            "A": "tepat satu penyelesaian",
-            "B": "dua penyelesaian",
-            "C": "tidak ada penyelesaian",
-            "D": "tak hingga penyelesaian"
+            "A": "\\(4d \\times k = 23.000\\)",
+            "B": "\\(d + 4k = 23.000\\)",
+            "C": "\\(5dk = 23.000\\)",
+            "D": "\\(4d + k = 23.000\\)"
           },
-          "answer": "C",
-          "hint": "Bandingkan kemiringan kedua garis.",
-          "explanation": "Persamaan kedua dibagi 2 menjadi \\(x + 2y = -3\\). Kemiringannya sama tetapi ruas kanannya berbeda, jadi kedua garis sejajar dan tidak berpotongan."
+          "answer": "D",
+          "hint": "Berapa uang untuk empat donat saja?",
+          "explanation": "Empat donat seharga \\(4d\\) dan satu kopi seharga \\(k\\). Keduanya dijumlahkan: \\(4d + k = 23.000\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Pasangan mana yang <b>bukan</b> penyelesaian \\(x + 2y = 9\\)?</p>",
+          "options": {
+            "A": "\\((9, 0)\\)",
+            "B": "\\((3, 6)\\)",
+            "C": "\\((5, 2)\\)",
+            "D": "\\((-1, 5)\\)"
+          },
+          "answer": "B",
+          "hint": "Bilangan pertama menggantikan \\(x\\), bilangan kedua menggantikan \\(y\\).",
+          "explanation": "Untuk \\((3, 6)\\), \\(3 + 2 \\times 6 = 15\\), bukan 9. Kalau \\(y = 6\\), yang cocok \\(x = -3\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Tali 20&nbsp;m dipotong menjadi \\(x\\) potong sepanjang 3&nbsp;m dan \\(y\\) potong sepanjang 4&nbsp;m sampai habis. Ada berapa cara, kalau kedua ukuran harus ada?</p>",
+          "options": {
+            "A": "Satu cara",
+            "B": "Dua cara",
+            "C": "Lima cara",
+            "D": "Tak hingga"
+          },
+          "answer": "A",
+          "hint": "\\(x\\) dan \\(y\\) harus bilangan asli. Coba \\(y = 1\\), \\(2\\), \\(3\\), dan \\(4\\).",
+          "explanation": "Persamaannya \\(3x + 4y = 20\\). Hanya \\(y = 2\\) yang menyisakan kelipatan 3: \\(20 - 4 \\times 2 = 12\\), jadi \\(x = 4\\)."
         }
       ]
     },
     {
       "id": "metode-grafik-spldv",
-      "title": "Menyelesaikan SPLDV dengan Metode Grafik Presisi",
+      "title": "Titik Temu Dua Garis",
       "kind": "simulasi",
-      "duration": "4 menit",
+      "duration": "14 menit",
+      "ringkas": "Adik sudah jauh di depan saat kakak baru mengeluarkan sepeda. Di menit keberapa keduanya bertemu? Jawabannya bisa dilihat, bukan hanya dihitung.",
+      "pola": "matematika",
+      "skrip": "spldv",
+      "soal": [
+        [
+          2
+        ]
+      ],
       "blocks": [
         {
-          "type": "callout",
-          "variant": "tips",
-          "title": "Langkah metode grafik",
-          "html": "<ol><li>Gambar garis pertama (misalnya dari titik potong sumbu x dan y).</li><li>Gambar garis kedua pada bidang yang sama.</li><li>Baca koordinat titik potongnya, lalu periksa ke kedua persamaan.</li></ol>"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Bisakah kakak menyusul?"
+        },
+        {
+          "type": "text",
+          "html": "<p>Adik berjalan kaki ke sekolah, 60 meter setiap menit. Enam menit kemudian kakak menyadari bekalnya tertinggal, lalu mengejar dengan sepeda, 180 meter setiap menit.</p>"
+        },
+        {
+          "type": "tebak",
+          "id": "menyusul",
+          "question": "<p>Kira-kira berapa menit kakak harus mengayuh sampai menyusul adik?</p>",
+          "options": [
+            "3 menit",
+            "6 menit",
+            "9 menit"
+          ],
+          "benar": 0,
+          "terbukti": "Kakak mengayuh dari menit ke-6 sampai menit ke-9. Buktikan dengan alat di bawah.",
+          "meleset": "Kakak hanya butuh 3 menit, dari menit ke-6 sampai menit ke-9. Lihat sendiri dengan alat di bawah."
+        },
+        {
+          "type": "alat",
+          "nama": "susul",
+          "title": "Geser waktunya",
+          "caption": "<p>Jalan di atas dan grafik di bawah menunjukkan kejadian yang sama.</p>",
+          "misi": [
+            {
+              "k": "jauh",
+              "t": "Hentikan waktu tepat saat kakak berangkat"
+            },
+            {
+              "k": "temu",
+              "t": "Temukan saat keduanya bertemu"
+            }
+          ]
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Apa arti titik tempat kedua garis itu berpotongan?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Satu titik, dua syarat"
+        },
+        {
+          "type": "text",
+          "html": "<p>Di titik potong, jarak adik <b>dan</b> jarak kakak sama. Titik itu memenuhi kedua persamaan sekaligus. Sekarang coba dengan dua garis lain.</p>"
+        },
+        {
+          "type": "alat",
+          "nama": "titik",
+          "title": "Uji titiknya di dua persamaan",
+          "caption": "<p>Seret titiknya, atau pakai tombol panah.</p>",
+          "misi": [
+            {
+              "k": "satu",
+              "t": "Cari titik yang memenuhi satu persamaan saja"
+            },
+            {
+              "k": "dua",
+              "t": "Cari titik yang memenuhi keduanya"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Garis adalah kumpulan jawaban"
+        },
+        {
+          "type": "text",
+          "html": "<p>Setiap titik di garis biru memenuhi persamaan pertama. Setiap titik di garis jingga memenuhi persamaan kedua. Yang memenuhi <b>keduanya</b> harus berada di kedua garis, dan itu hanya titik potongnya.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Metode grafik"
         },
         {
           "type": "callout",
-          "variant": "awas",
-          "title": "Kelemahan metode grafik",
-          "html": "<p>Jika titik potongnya bukan bilangan bulat, misalnya \\(\\left(\\tfrac{7}{3}, \\tfrac{5}{4}\\right)\\), sulit membacanya dari grafik. Karena itu kita juga memerlukan metode aljabar: substitusi dan eliminasi.</p>"
+          "variant": "definisi",
+          "title": "Sistem persamaan linear dua variabel (SPLDV)",
+          "html": "<p>Dua persamaan linear dengan variabel yang sama dan harus benar bersamaan, misalnya</p>\n\\[\\begin{cases} x + 2y = 8 \\\\ x - y = -1 \\end{cases}\\]\n<p>Penyelesaiannya pasangan \\((x, y)\\) yang memenuhi keduanya. Di sini jawabannya \\((2, 3)\\).</p>"
         },
         {
-          "type": "sim",
-          "src": "sim/dua-garis.html",
-          "title": "SPLDV dengan metode grafik",
-          "height": 520,
-          "caption": "Ubah koefisien kedua persamaan. Coba ketiga contoh. Kapan kedua garis tidak berpotongan? Kapan berimpit?"
+          "type": "text",
+          "html": "<p>Menggambar satu garis cukup dengan dua titik. Yang paling mudah adalah titik potongnya dengan sumbu: isi \\(x = 0\\), lalu isi \\(y = 0\\).</p>"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg class=\"gambar\" viewBox=\"0 0 360 240\" role=\"img\" aria-label=\"Garis x + y = 6 lewat titik (0, 6) dan (6, 0)\" font-family=\"var(--font)\">\n<line x1=\"74\" x2=\"74\" y1=\"216\" y2=\"20\" stroke=\"var(--line)\"/><line x1=\"102\" x2=\"102\" y1=\"216\" y2=\"20\" stroke=\"var(--line)\"/><line x1=\"130\" x2=\"130\" y1=\"216\" y2=\"20\" stroke=\"var(--line)\"/><line x1=\"158\" x2=\"158\" y1=\"216\" y2=\"20\" stroke=\"var(--line)\"/><line x1=\"186\" x2=\"186\" y1=\"216\" y2=\"20\" stroke=\"var(--line)\"/><line x1=\"214\" x2=\"214\" y1=\"216\" y2=\"20\" stroke=\"var(--line)\"/><line x1=\"242\" x2=\"242\" y1=\"216\" y2=\"20\" stroke=\"var(--line)\"/><line x1=\"270\" x2=\"270\" y1=\"216\" y2=\"20\" stroke=\"var(--line)\"/><line x1=\"298\" x2=\"298\" y1=\"216\" y2=\"20\" stroke=\"var(--line)\"/><line x1=\"74\" x2=\"298\" y1=\"216\" y2=\"216\" stroke=\"var(--line)\"/><line x1=\"74\" x2=\"298\" y1=\"188\" y2=\"188\" stroke=\"var(--line)\"/><line x1=\"74\" x2=\"298\" y1=\"160\" y2=\"160\" stroke=\"var(--line)\"/><line x1=\"74\" x2=\"298\" y1=\"132\" y2=\"132\" stroke=\"var(--line)\"/><line x1=\"74\" x2=\"298\" y1=\"104\" y2=\"104\" stroke=\"var(--line)\"/><line x1=\"74\" x2=\"298\" y1=\"76\" y2=\"76\" stroke=\"var(--line)\"/><line x1=\"74\" x2=\"298\" y1=\"48\" y2=\"48\" stroke=\"var(--line)\"/><line x1=\"74\" x2=\"298\" y1=\"20\" y2=\"20\" stroke=\"var(--line)\"/><path d=\"M74 216H306M74 216V12\" stroke=\"var(--ink)\" stroke-width=\"1.8\" fill=\"none\"/><text x=\"102\" y=\"231\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"var(--muted)\">1</text><text x=\"130\" y=\"231\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"var(--muted)\">2</text><text x=\"158\" y=\"231\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"var(--muted)\">3</text><text x=\"186\" y=\"231\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"var(--muted)\">4</text><text x=\"214\" y=\"231\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"var(--muted)\">5</text><text x=\"242\" y=\"231\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"var(--muted)\">6</text><text x=\"270\" y=\"231\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"var(--muted)\">7</text><text x=\"298\" y=\"231\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"var(--muted)\">8</text><text x=\"68\" y=\"192\" text-anchor=\"end\" font-size=\"12\" font-weight=\"400\" fill=\"var(--muted)\">1</text><text x=\"68\" y=\"164\" text-anchor=\"end\" font-size=\"12\" font-weight=\"400\" fill=\"var(--muted)\">2</text><text x=\"68\" y=\"136\" text-anchor=\"end\" font-size=\"12\" font-weight=\"400\" fill=\"var(--muted)\">3</text><text x=\"68\" y=\"108\" text-anchor=\"end\" font-size=\"12\" font-weight=\"400\" fill=\"var(--muted)\">4</text><text x=\"68\" y=\"80\" text-anchor=\"end\" font-size=\"12\" font-weight=\"400\" fill=\"var(--muted)\">5</text><text x=\"68\" y=\"52\" text-anchor=\"end\" font-size=\"12\" font-weight=\"400\" fill=\"var(--muted)\">6</text><text x=\"68\" y=\"24\" text-anchor=\"end\" font-size=\"12\" font-weight=\"400\" fill=\"var(--muted)\">7</text><text x=\"308\" y=\"209\" text-anchor=\"end\" font-size=\"13\" font-weight=\"700\" fill=\"var(--ink)\">x</text><text x=\"80\" y=\"18\" text-anchor=\"start\" font-size=\"13\" font-weight=\"700\" fill=\"var(--ink)\">y</text><line x1=\"74\" y1=\"48.0\" x2=\"242\" y2=\"216.0\" stroke=\"var(--c)\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle cx=\"74\" cy=\"48\" r=\"7\" fill=\"var(--warn)\"/><circle cx=\"242\" cy=\"216\" r=\"7\" fill=\"var(--warn)\"/><text x=\"87\" y=\"49\" text-anchor=\"start\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">(0, 6)</text><text x=\"250\" y=\"205\" text-anchor=\"start\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">(6, 0)</text><text x=\"172\" y=\"124\" text-anchor=\"start\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">x + y = 6</text>\n</svg>",
+          "caption": "Untuk \\(x + y = 6\\): kalau \\(x = 0\\) maka \\(y = 6\\), dan kalau \\(y = 0\\) maka \\(x = 6\\). Hubungkan kedua titiknya."
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Gambar, baca, periksa",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Membaca titik potong",
+              "svg": "<svg class=\"gambar\" viewBox=\"0 0 360 252\" role=\"img\" aria-label=\"Garis x + y = 6 dan 2x − y = 3 berpotongan di (3, 3)\" font-family=\"var(--font)\">\n<line x1=\"77\" x2=\"77\" y1=\"245\" y2=\"15\" stroke=\"var(--line)\"/><line x1=\"100\" x2=\"100\" y1=\"245\" y2=\"15\" stroke=\"var(--line)\"/><line x1=\"123\" x2=\"123\" y1=\"245\" y2=\"15\" stroke=\"var(--line)\"/><line x1=\"146\" x2=\"146\" y1=\"245\" y2=\"15\" stroke=\"var(--line)\"/><line x1=\"169\" x2=\"169\" y1=\"245\" y2=\"15\" stroke=\"var(--line)\"/><line x1=\"192\" x2=\"192\" y1=\"245\" y2=\"15\" stroke=\"var(--line)\"/><line x1=\"215\" x2=\"215\" y1=\"245\" y2=\"15\" stroke=\"var(--line)\"/><line x1=\"238\" x2=\"238\" y1=\"245\" y2=\"15\" stroke=\"var(--line)\"/><line x1=\"261\" x2=\"261\" y1=\"245\" y2=\"15\" stroke=\"var(--line)\"/><line x1=\"77\" x2=\"261\" y1=\"245\" y2=\"245\" stroke=\"var(--line)\"/><line x1=\"77\" x2=\"261\" y1=\"222\" y2=\"222\" stroke=\"var(--line)\"/><line x1=\"77\" x2=\"261\" y1=\"199\" y2=\"199\" stroke=\"var(--line)\"/><line x1=\"77\" x2=\"261\" y1=\"176\" y2=\"176\" stroke=\"var(--line)\"/><line x1=\"77\" x2=\"261\" y1=\"153\" y2=\"153\" stroke=\"var(--line)\"/><line x1=\"77\" x2=\"261\" y1=\"130\" y2=\"130\" stroke=\"var(--line)\"/><line x1=\"77\" x2=\"261\" y1=\"107\" y2=\"107\" stroke=\"var(--line)\"/><line x1=\"77\" x2=\"261\" y1=\"84\" y2=\"84\" stroke=\"var(--line)\"/><line x1=\"77\" x2=\"261\" y1=\"61\" y2=\"61\" stroke=\"var(--line)\"/><line x1=\"77\" x2=\"261\" y1=\"38\" y2=\"38\" stroke=\"var(--line)\"/><line x1=\"77\" x2=\"261\" y1=\"15\" y2=\"15\" stroke=\"var(--line)\"/><path d=\"M77 176H269M100 245V7\" stroke=\"var(--ink)\" stroke-width=\"1.8\" fill=\"none\"/><text x=\"77\" y=\"191\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"var(--muted)\">−1</text><text x=\"123\" y=\"191\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"var(--muted)\">1</text><text x=\"146\" y=\"191\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"var(--muted)\">2</text><text x=\"169\" y=\"191\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"var(--muted)\">3</text><text x=\"192\" y=\"191\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"var(--muted)\">4</text><text x=\"215\" y=\"191\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"var(--muted)\">5</text><text x=\"238\" y=\"191\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"var(--muted)\">6</text><text x=\"261\" y=\"191\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"var(--muted)\">7</text><text x=\"94\" y=\"249\" text-anchor=\"end\" font-size=\"12\" font-weight=\"400\" fill=\"var(--muted)\">−3</text><text x=\"94\" y=\"226\" text-anchor=\"end\" font-size=\"12\" font-weight=\"400\" fill=\"var(--muted)\">−2</text><text x=\"94\" y=\"203\" text-anchor=\"end\" font-size=\"12\" font-weight=\"400\" fill=\"var(--muted)\">−1</text><text x=\"94\" y=\"157\" text-anchor=\"end\" font-size=\"12\" font-weight=\"400\" fill=\"var(--muted)\">1</text><text x=\"94\" y=\"134\" text-anchor=\"end\" font-size=\"12\" font-weight=\"400\" fill=\"var(--muted)\">2</text><text x=\"94\" y=\"111\" text-anchor=\"end\" font-size=\"12\" font-weight=\"400\" fill=\"var(--muted)\">3</text><text x=\"94\" y=\"88\" text-anchor=\"end\" font-size=\"12\" font-weight=\"400\" fill=\"var(--muted)\">4</text><text x=\"94\" y=\"65\" text-anchor=\"end\" font-size=\"12\" font-weight=\"400\" fill=\"var(--muted)\">5</text><text x=\"94\" y=\"42\" text-anchor=\"end\" font-size=\"12\" font-weight=\"400\" fill=\"var(--muted)\">6</text><text x=\"94\" y=\"19\" text-anchor=\"end\" font-size=\"12\" font-weight=\"400\" fill=\"var(--muted)\">7</text><text x=\"271\" y=\"169\" text-anchor=\"end\" font-size=\"13\" font-weight=\"700\" fill=\"var(--ink)\">x</text><text x=\"106\" y=\"13\" text-anchor=\"start\" font-size=\"13\" font-weight=\"700\" fill=\"var(--ink)\">y</text><line x1=\"77\" y1=\"15.0\" x2=\"261\" y2=\"199.0\" stroke=\"var(--c)\" stroke-width=\"3\" stroke-linecap=\"round\"/><line x1=\"100\" y1=\"245.0\" x2=\"215\" y2=\"15.0\" stroke=\"var(--warn)\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle cx=\"169\" cy=\"107\" r=\"7\" fill=\"var(--ok)\"/><text x=\"183\" y=\"109\" text-anchor=\"start\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">(3, 3)</text><text x=\"217.8\" y=\"40\" text-anchor=\"start\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">2x − y = 3</text><text x=\"229.9\" y=\"150\" text-anchor=\"start\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">x + y = 6</text>\n</svg>",
+              "question": "<p>Tentukan penyelesaian \\(x + y = 6\\) dan \\(2x - y = 3\\) dengan grafik.</p>",
+              "steps": [
+                "<p>Garis \\(x + y = 6\\) lewat \\((0, 6)\\) dan \\((6, 0)\\).</p>",
+                "<p>Garis \\(2x - y = 3\\) lewat \\((0, -3)\\) dan \\((1{,}5; 0)\\).</p>",
+                "<p>Dari gambar, kedua garis berpotongan di \\((3, 3)\\).</p>",
+                "<p>Periksa di kedua persamaan: \\(3 + 3 = 6\\) dan \\(2 \\times 3 - 3 = 3\\). Benar, jadi penyelesaiannya \\((3, 3)\\).</p>"
+              ]
+            },
+            {
+              "judul": "Mencari dua titik",
+              "question": "<p>Garis \\(3x + 4y = 24\\) akan digambar. Di mana ia memotong kedua sumbu?</p>",
+              "steps": [
+                "<p>Di sumbu \\(y\\), nilai \\(x =\\) [[0]]</p>",
+                "<p>Maka \\(4y = 24\\) dan \\(y =\\) [[6]]</p>",
+                "<p>Di sumbu \\(x\\), nilai \\(y = 0\\). Maka \\(3x = 24\\) dan \\(x =\\) [[8]]</p>"
+              ]
+            },
+            {
+              "judul": "Dua penyewaan sepeda",
+              "question": "<p>Penyewaan A memungut Rp10.000 di awal, lalu Rp4.000 per jam. Penyewaan B memungut Rp4.000 di awal, lalu Rp6.000 per jam. Setelah berapa jam biaya keduanya sama?</p>",
+              "jawab": "3",
+              "satuan": "jam",
+              "keliru": [
+                {
+                  "jawab": "22",
+                  "html": "Itu biayanya dalam ribuan rupiah. Yang ditanyakan waktunya."
+                },
+                {
+                  "jawab": "6",
+                  "html": "Itu selisih biaya awalnya, dalam ribuan rupiah. Setiap jam, selisih itu berkurang berapa?"
+                }
+              ],
+              "bahas": "Dalam ribuan rupiah, \\(y = 10 + 4x\\) dan \\(y = 4 + 6x\\). Di \\(x = 3\\) keduanya bernilai 22, jadi garisnya berpotongan di \\((3, 22)\\). Sebelum 3 jam B lebih murah, sesudahnya A."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Grafik itu perkiraan"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Membaca tanpa memeriksa",
+              "salah": "Titik potongnya kelihatan di \\((2, 1)\\), selesai",
+              "benar": "Masukkan \\((2, 1)\\) ke <b>kedua</b> persamaan",
+              "html": "<p>Titik potong bisa saja di \\((2{,}1; 0{,}9)\\). Di kertas, bedanya tidak terlihat.</p>"
+            },
+            {
+              "judul": "Hanya diperiksa di satu persamaan",
+              "salah": "Persamaan pertama benar, jadi sudah pasti",
+              "benar": "Kedua persamaan harus benar",
+              "html": "<p>Semua titik di garis pertama lolos di persamaan pertama, bukan hanya titik potongnya.</p>"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Kalau jawabannya pecahan seperti \\(\\left(\\frac{7}{3}, \\frac{5}{4}\\right)\\), grafik sulit dibaca. Untuk itu ada cara hitung di pelajaran-pelajaran berikutnya.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "title": "Cek Pemahaman",
-          "question": "Penyelesaian sistem persamaan 2x + y = 13 dan x - y = 2 adalah pasangan (x, y) = ....",
+          "question": "<p>Garis \\(x + 3y = 9\\) memotong sumbu \\(y\\) di titik&nbsp;…</p>",
           "options": {
-            "A": "(4, 2)",
-            "B": "(6, 1)",
-            "C": "(5, 2)",
-            "D": "(5, 3)"
+            "A": "\\((9, 0)\\)",
+            "B": "\\((0, 9)\\)",
+            "C": "\\((0, 3)\\)",
+            "D": "\\((3, 0)\\)"
+          },
+          "answer": "C",
+          "hint": "Semua titik di sumbu \\(y\\) punya \\(x = 0\\).",
+          "explanation": "Isi \\(x = 0\\): \\(3y = 9\\), jadi \\(y = 3\\). Titiknya \\((0, 3)\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Titik \\((4, 1)\\) ada di garis \\(x + y = 5\\) dan juga di garis \\(x - 2y = 2\\). Apa artinya?</p>",
+          "options": {
+            "A": "\\((4, 1)\\) adalah penyelesaian sistem kedua persamaan itu",
+            "B": "Kedua garis itu sejajar",
+            "C": "\\((4, 1)\\) hanya penyelesaian persamaan pertama",
+            "D": "\\((1, 4)\\) juga penyelesaian sistem itu"
+          },
+          "answer": "A",
+          "hint": "Di mana letak titik yang ada di kedua garis?",
+          "explanation": "Titik yang berada di kedua garis adalah titik potongnya, jadi memenuhi kedua persamaan. \\((1, 4)\\) gagal di persamaan kedua: \\(1 - 2 \\times 4 = -7\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Di grafik penyewaan sepeda tadi, garis A lebih landai daripada garis B. Apa artinya?</p>",
+          "options": {
+            "A": "Biaya awal A lebih murah",
+            "B": "A selalu lebih murah",
+            "C": "Sepeda A lebih lambat",
+            "D": "Biaya A naik lebih sedikit setiap jam"
           },
           "answer": "D",
-          "hint": "Jumlahkan kedua persamaan untuk mengeliminasi y: (2x + y) + (x - y) = 13 + 2.",
-          "explanation": "3x = 15 ⇒ x = 5. Substitusi ke persamaan kedua: 5 - y = 2 ⇒ y = 3. Pasangannya adalah (5, 3)."
+          "hint": "Sumbu mendatarnya jam, sumbu tegaknya biaya.",
+          "explanation": "Kemiringan menunjukkan kenaikan biaya per jam: Rp4.000 untuk A dan Rp6.000 untuk B. Biaya awalnya dibaca di sumbu tegak."
+        }
+      ]
+    },
+    {
+      "id": "konsep-spldv-interpretasi-geometri",
+      "title": "Satu, Nol, atau Tak Hingga",
+      "kind": "simulasi",
+      "duration": "12 menit",
+      "ringkas": "Dua petunjuk biasanya cukup untuk satu jawaban. Kadang petunjuknya bertentangan, kadang yang kedua tidak menambah apa-apa.",
+      "pola": "matematika",
+      "skrip": "spldv",
+      "soal": [
+        [
+          4,
+          15
+        ]
+      ],
+      "blocks": [
+        {
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Kasir ini pasti salah"
+        },
+        {
+          "type": "text",
+          "html": "<p>Pembeli pertama membayar Rp18.000 untuk 1 mangga dan 2 apel. Pembeli kedua membeli 2 mangga dan 4 apel di toko yang sama, lalu membayar Rp40.000.</p>"
+        },
+        {
+          "type": "tebak",
+          "id": "kasir",
+          "question": "<p>Berapa harga sebuah mangga?</p>",
+          "options": [
+            "Rp4.000",
+            "Rp10.000",
+            "Tidak ada harga yang cocok"
+          ],
+          "benar": 2,
+          "terbukti": "Belanja kedua tepat dua kali belanja pertama, jadi seharusnya Rp36.000. Kedua struk itu bertentangan.",
+          "meleset": "Belanja kedua tepat dua kali belanja pertama, jadi seharusnya Rp36.000, bukan Rp40.000. Tidak ada harga yang bisa membuat kedua struk itu benar."
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Bagaimana mengenali sistem yang tidak punya jawaban, sebelum lelah menghitungnya?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Ubah garis yang kedua"
+        },
+        {
+          "type": "text",
+          "html": "<p>Garis biru tetap. Ubah bilangan di garis jingga, lalu perhatikan titik potongnya.</p>"
+        },
+        {
+          "type": "alat",
+          "nama": "dua-garis",
+          "title": "Dua garis, tiga keadaan",
+          "caption": "<p>Tombolnya mengubah koefisien \\(x\\), koefisien \\(y\\), dan ruas kanan persamaan kedua.</p>",
+          "misi": [
+            {
+              "k": "titik",
+              "t": "Buat kedua garis berpotongan di (2, 2)"
+            },
+            {
+              "k": "sejajar",
+              "t": "Buat keduanya sejajar"
+            },
+            {
+              "k": "berimpit",
+              "t": "Buat keduanya berimpit, tetapi angkanya tidak sama persis"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Bandingkan pengalinya"
+        },
+        {
+          "type": "sisi",
+          "items": [
+            {
+              "judul": "Berpotongan",
+              "svg": "<svg class=\"gambar\" viewBox=\"0 0 360 194\" role=\"img\" aria-label=\"Dua garis berpotongan di (3, 1)\" font-family=\"var(--font)\">\n<line x1=\"77\" x2=\"77\" y1=\"177\" y2=\"15\" stroke=\"var(--line)\"/><line x1=\"104\" x2=\"104\" y1=\"177\" y2=\"15\" stroke=\"var(--line)\"/><line x1=\"131\" x2=\"131\" y1=\"177\" y2=\"15\" stroke=\"var(--line)\"/><line x1=\"158\" x2=\"158\" y1=\"177\" y2=\"15\" stroke=\"var(--line)\"/><line x1=\"185\" x2=\"185\" y1=\"177\" y2=\"15\" stroke=\"var(--line)\"/><line x1=\"212\" x2=\"212\" y1=\"177\" y2=\"15\" stroke=\"var(--line)\"/><line x1=\"239\" x2=\"239\" y1=\"177\" y2=\"15\" stroke=\"var(--line)\"/><line x1=\"266\" x2=\"266\" y1=\"177\" y2=\"15\" stroke=\"var(--line)\"/><line x1=\"77\" x2=\"266\" y1=\"177\" y2=\"177\" stroke=\"var(--line)\"/><line x1=\"77\" x2=\"266\" y1=\"150\" y2=\"150\" stroke=\"var(--line)\"/><line x1=\"77\" x2=\"266\" y1=\"123\" y2=\"123\" stroke=\"var(--line)\"/><line x1=\"77\" x2=\"266\" y1=\"96\" y2=\"96\" stroke=\"var(--line)\"/><line x1=\"77\" x2=\"266\" y1=\"69\" y2=\"69\" stroke=\"var(--line)\"/><line x1=\"77\" x2=\"266\" y1=\"42\" y2=\"42\" stroke=\"var(--line)\"/><line x1=\"77\" x2=\"266\" y1=\"15\" y2=\"15\" stroke=\"var(--line)\"/><path d=\"M77 150H274M104 177V7\" stroke=\"var(--ink)\" stroke-width=\"1.8\" fill=\"none\"/><text x=\"77\" y=\"165\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"var(--muted)\">−1</text><text x=\"131\" y=\"165\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"var(--muted)\">1</text><text x=\"158\" y=\"165\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"var(--muted)\">2</text><text x=\"185\" y=\"165\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"var(--muted)\">3</text><text x=\"212\" y=\"165\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"var(--muted)\">4</text><text x=\"239\" y=\"165\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"var(--muted)\">5</text><text x=\"266\" y=\"165\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"var(--muted)\">6</text><text x=\"98\" y=\"181\" text-anchor=\"end\" font-size=\"12\" font-weight=\"400\" fill=\"var(--muted)\">−1</text><text x=\"98\" y=\"127\" text-anchor=\"end\" font-size=\"12\" font-weight=\"400\" fill=\"var(--muted)\">1</text><text x=\"98\" y=\"100\" text-anchor=\"end\" font-size=\"12\" font-weight=\"400\" fill=\"var(--muted)\">2</text><text x=\"98\" y=\"73\" text-anchor=\"end\" font-size=\"12\" font-weight=\"400\" fill=\"var(--muted)\">3</text><text x=\"98\" y=\"46\" text-anchor=\"end\" font-size=\"12\" font-weight=\"400\" fill=\"var(--muted)\">4</text><text x=\"98\" y=\"19\" text-anchor=\"end\" font-size=\"12\" font-weight=\"400\" fill=\"var(--muted)\">5</text><text x=\"276\" y=\"143\" text-anchor=\"end\" font-size=\"13\" font-weight=\"700\" fill=\"var(--ink)\">x</text><text x=\"110\" y=\"13\" text-anchor=\"start\" font-size=\"13\" font-weight=\"700\" fill=\"var(--ink)\">y</text><line x1=\"77\" y1=\"15.0\" x2=\"239\" y2=\"177.0\" stroke=\"var(--c)\" stroke-width=\"3\" stroke-linecap=\"round\"/><line x1=\"131\" y1=\"177.0\" x2=\"266\" y2=\"42.0\" stroke=\"var(--warn)\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle cx=\"185\" cy=\"123\" r=\"7\" fill=\"var(--ok)\"/><text x=\"199\" y=\"128\" text-anchor=\"start\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">(3, 1)</text>\n</svg>",
+              "html": "<p>Kemiringannya berbeda, jadi garisnya bertemu <b>satu kali</b>. Contohnya \\(x + y = 4\\) dan \\(x - y = 2\\), dengan titik potong \\((3, 1)\\).</p>"
+            },
+            {
+              "judul": "Sejajar",
+              "svg": "<svg class=\"gambar\" viewBox=\"0 0 360 194\" role=\"img\" aria-label=\"Dua garis sejajar yang tidak bertemu\" font-family=\"var(--font)\">\n<line x1=\"77\" x2=\"77\" y1=\"177\" y2=\"15\" stroke=\"var(--line)\"/><line x1=\"104\" x2=\"104\" y1=\"177\" y2=\"15\" stroke=\"var(--line)\"/><line x1=\"131\" x2=\"131\" y1=\"177\" y2=\"15\" stroke=\"var(--line)\"/><line x1=\"158\" x2=\"158\" y1=\"177\" y2=\"15\" stroke=\"var(--line)\"/><line x1=\"185\" x2=\"185\" y1=\"177\" y2=\"15\" stroke=\"var(--line)\"/><line x1=\"212\" x2=\"212\" y1=\"177\" y2=\"15\" stroke=\"var(--line)\"/><line x1=\"239\" x2=\"239\" y1=\"177\" y2=\"15\" stroke=\"var(--line)\"/><line x1=\"266\" x2=\"266\" y1=\"177\" y2=\"15\" stroke=\"var(--line)\"/><line x1=\"77\" x2=\"266\" y1=\"177\" y2=\"177\" stroke=\"var(--line)\"/><line x1=\"77\" x2=\"266\" y1=\"150\" y2=\"150\" stroke=\"var(--line)\"/><line x1=\"77\" x2=\"266\" y1=\"123\" y2=\"123\" stroke=\"var(--line)\"/><line x1=\"77\" x2=\"266\" y1=\"96\" y2=\"96\" stroke=\"var(--line)\"/><line x1=\"77\" x2=\"266\" y1=\"69\" y2=\"69\" stroke=\"var(--line)\"/><line x1=\"77\" x2=\"266\" y1=\"42\" y2=\"42\" stroke=\"var(--line)\"/><line x1=\"77\" x2=\"266\" y1=\"15\" y2=\"15\" stroke=\"var(--line)\"/><path d=\"M77 150H274M104 177V7\" stroke=\"var(--ink)\" stroke-width=\"1.8\" fill=\"none\"/><text x=\"77\" y=\"165\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"var(--muted)\">−1</text><text x=\"131\" y=\"165\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"var(--muted)\">1</text><text x=\"158\" y=\"165\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"var(--muted)\">2</text><text x=\"185\" y=\"165\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"var(--muted)\">3</text><text x=\"212\" y=\"165\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"var(--muted)\">4</text><text x=\"239\" y=\"165\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"var(--muted)\">5</text><text x=\"266\" y=\"165\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"var(--muted)\">6</text><text x=\"98\" y=\"181\" text-anchor=\"end\" font-size=\"12\" font-weight=\"400\" fill=\"var(--muted)\">−1</text><text x=\"98\" y=\"127\" text-anchor=\"end\" font-size=\"12\" font-weight=\"400\" fill=\"var(--muted)\">1</text><text x=\"98\" y=\"100\" text-anchor=\"end\" font-size=\"12\" font-weight=\"400\" fill=\"var(--muted)\">2</text><text x=\"98\" y=\"73\" text-anchor=\"end\" font-size=\"12\" font-weight=\"400\" fill=\"var(--muted)\">3</text><text x=\"98\" y=\"46\" text-anchor=\"end\" font-size=\"12\" font-weight=\"400\" fill=\"var(--muted)\">4</text><text x=\"98\" y=\"19\" text-anchor=\"end\" font-size=\"12\" font-weight=\"400\" fill=\"var(--muted)\">5</text><text x=\"276\" y=\"143\" text-anchor=\"end\" font-size=\"13\" font-weight=\"700\" fill=\"var(--ink)\">x</text><text x=\"110\" y=\"13\" text-anchor=\"start\" font-size=\"13\" font-weight=\"700\" fill=\"var(--ink)\">y</text><line x1=\"77\" y1=\"15.0\" x2=\"239\" y2=\"177.0\" stroke=\"var(--c)\" stroke-width=\"3\" stroke-linecap=\"round\"/><line x1=\"77\" y1=\"69.0\" x2=\"185\" y2=\"177.0\" stroke=\"var(--warn)\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n</svg>",
+              "html": "<p>Kemiringannya sama, letaknya berbeda. Keduanya <b>tidak pernah bertemu</b>. Contohnya \\(x + y = 4\\) dan \\(2x + 2y = 4\\).</p>"
+            },
+            {
+              "judul": "Berimpit",
+              "svg": "<svg class=\"gambar\" viewBox=\"0 0 360 194\" role=\"img\" aria-label=\"Dua garis yang berimpit\" font-family=\"var(--font)\">\n<line x1=\"77\" x2=\"77\" y1=\"177\" y2=\"15\" stroke=\"var(--line)\"/><line x1=\"104\" x2=\"104\" y1=\"177\" y2=\"15\" stroke=\"var(--line)\"/><line x1=\"131\" x2=\"131\" y1=\"177\" y2=\"15\" stroke=\"var(--line)\"/><line x1=\"158\" x2=\"158\" y1=\"177\" y2=\"15\" stroke=\"var(--line)\"/><line x1=\"185\" x2=\"185\" y1=\"177\" y2=\"15\" stroke=\"var(--line)\"/><line x1=\"212\" x2=\"212\" y1=\"177\" y2=\"15\" stroke=\"var(--line)\"/><line x1=\"239\" x2=\"239\" y1=\"177\" y2=\"15\" stroke=\"var(--line)\"/><line x1=\"266\" x2=\"266\" y1=\"177\" y2=\"15\" stroke=\"var(--line)\"/><line x1=\"77\" x2=\"266\" y1=\"177\" y2=\"177\" stroke=\"var(--line)\"/><line x1=\"77\" x2=\"266\" y1=\"150\" y2=\"150\" stroke=\"var(--line)\"/><line x1=\"77\" x2=\"266\" y1=\"123\" y2=\"123\" stroke=\"var(--line)\"/><line x1=\"77\" x2=\"266\" y1=\"96\" y2=\"96\" stroke=\"var(--line)\"/><line x1=\"77\" x2=\"266\" y1=\"69\" y2=\"69\" stroke=\"var(--line)\"/><line x1=\"77\" x2=\"266\" y1=\"42\" y2=\"42\" stroke=\"var(--line)\"/><line x1=\"77\" x2=\"266\" y1=\"15\" y2=\"15\" stroke=\"var(--line)\"/><path d=\"M77 150H274M104 177V7\" stroke=\"var(--ink)\" stroke-width=\"1.8\" fill=\"none\"/><text x=\"77\" y=\"165\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"var(--muted)\">−1</text><text x=\"131\" y=\"165\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"var(--muted)\">1</text><text x=\"158\" y=\"165\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"var(--muted)\">2</text><text x=\"185\" y=\"165\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"var(--muted)\">3</text><text x=\"212\" y=\"165\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"var(--muted)\">4</text><text x=\"239\" y=\"165\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"var(--muted)\">5</text><text x=\"266\" y=\"165\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"var(--muted)\">6</text><text x=\"98\" y=\"181\" text-anchor=\"end\" font-size=\"12\" font-weight=\"400\" fill=\"var(--muted)\">−1</text><text x=\"98\" y=\"127\" text-anchor=\"end\" font-size=\"12\" font-weight=\"400\" fill=\"var(--muted)\">1</text><text x=\"98\" y=\"100\" text-anchor=\"end\" font-size=\"12\" font-weight=\"400\" fill=\"var(--muted)\">2</text><text x=\"98\" y=\"73\" text-anchor=\"end\" font-size=\"12\" font-weight=\"400\" fill=\"var(--muted)\">3</text><text x=\"98\" y=\"46\" text-anchor=\"end\" font-size=\"12\" font-weight=\"400\" fill=\"var(--muted)\">4</text><text x=\"98\" y=\"19\" text-anchor=\"end\" font-size=\"12\" font-weight=\"400\" fill=\"var(--muted)\">5</text><text x=\"276\" y=\"143\" text-anchor=\"end\" font-size=\"13\" font-weight=\"700\" fill=\"var(--ink)\">x</text><text x=\"110\" y=\"13\" text-anchor=\"start\" font-size=\"13\" font-weight=\"700\" fill=\"var(--ink)\">y</text><line x1=\"77\" y1=\"15.0\" x2=\"239\" y2=\"177.0\" stroke=\"var(--c)\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-opacity=\".5\"/><line x1=\"77\" y1=\"15.0\" x2=\"239\" y2=\"177.0\" stroke=\"var(--warn)\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n</svg>",
+              "html": "<p>Persamaan kedua hanya kelipatan yang pertama. Contohnya \\(x + y = 4\\) dan \\(2x + 2y = 8\\). <b>Semua</b> titik di garis itu adalah penyelesaian.</p>"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Untuk \\(x + y = 4\\) dan \\(2x + 2y = 4\\), ruas kirinya dikali 2 tetapi ruas kanannya tidak. Itulah pertentangan seperti di dua struk tadi.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Tiga perbandingan"
+        },
+        {
+          "type": "callout",
+          "variant": "rumus",
+          "title": "Banyak penyelesaian SPLDV",
+          "html": "\\[\\begin{cases} ax + by = c \\\\ px + qy = r \\end{cases}\\]\n<ul><li>Satu: \\(\\dfrac{a}{p} \\ne \\dfrac{b}{q}\\)</li><li>Tidak ada: \\(\\dfrac{a}{p} = \\dfrac{b}{q} \\ne \\dfrac{c}{r}\\)</li><li>Tak hingga: \\(\\dfrac{a}{p} = \\dfrac{b}{q} = \\dfrac{c}{r}\\)</li></ul>"
+        },
+        {
+          "type": "text",
+          "html": "<p>Syaratnya penyebutnya bukan nol. Kalau ada yang nol, periksa saja apakah persamaan kedua kelipatan dari yang pertama.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Dari memeriksa sampai mencari",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Memeriksa sebuah sistem",
+              "question": "<p>Berapa banyak penyelesaian \\(3x - 6y = 12\\) dan \\(x - 2y = 5\\)?</p>",
+              "steps": [
+                "<p>Bandingkan koefisien \\(x\\): \\(\\frac{3}{1} = 3\\).</p>",
+                "<p>Bandingkan koefisien \\(y\\): \\(\\frac{-6}{-2} = 3\\). Sama, jadi kedua garis searah.</p>",
+                "<p>Bandingkan ruas kanannya: \\(\\frac{12}{5} = 2{,}4\\). Berbeda.</p>",
+                "<p>Kedua garis sejajar, jadi tidak ada penyelesaian.</p>"
+              ]
+            },
+            {
+              "judul": "Berimpit atau tidak?",
+              "question": "<p>Periksa \\(4x + 10y = 14\\) dan \\(6x + 15y = 21\\).</p>",
+              "steps": [
+                "<p>Bagi persamaan pertama dengan 2: \\(2x + 5y =\\) [[7]]</p>",
+                "<p>Bagi persamaan kedua dengan [[3]] supaya koefisien \\(x\\) juga 2.</p>",
+                "<p>Hasilnya \\(2x + 5y =\\) [[7]]</p>",
+                "<p>Kedua persamaan sama, jadi penyelesaiannya [[tak hingga|takhingga|tak terhingga]].</p>"
+              ]
+            },
+            {
+              "judul": "Mencari bilangan yang hilang",
+              "question": "<p>Sistem \\(3x + ny = 10\\) dan \\(x - 4y = 6\\) tidak punya penyelesaian. Berapa \\(n\\)?</p>",
+              "jawab": "-12",
+              "keliru": [
+                {
+                  "jawab": "12",
+                  "html": "Besarnya benar. Periksa tandanya: koefisien \\(y\\) di persamaan kedua negatif."
+                },
+                {
+                  "jawab": "-4",
+                  "html": "Kedua ruas kiri belum sebanding. Koefisien \\(x\\) di persamaan pertama tiga kalinya."
+                },
+                {
+                  "jawab": "-1",
+                  "html": "Bandingkan dengan perkalian, bukan pengurangan."
+                }
+              ],
+              "bahas": "Supaya sejajar, ruas kiri pertama harus 3 kali ruas kiri kedua: \\(n = 3 \\times (-4) = -12\\). Ruas kanannya \\(3 \\times 6 = 18\\), bukan 10, jadi garisnya memang sejajar dan tidak berimpit."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Jangan berhenti di ruas kiri"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Kemiringan sama belum tentu sejajar",
+              "salah": "Koefisiennya sebanding, jadi tidak ada penyelesaian",
+              "benar": "Periksa juga ruas kanannya",
+              "html": "<p>Kalau ruas kanannya ikut sebanding, kedua garis berimpit dan penyelesaiannya tak hingga.</p>"
+            },
+            {
+              "judul": "Tak hingga bukan berarti apa saja",
+              "salah": "Tak hingga penyelesaian, jadi \\((0, 0)\\) juga boleh",
+              "benar": "Hanya titik di garis itu",
+              "html": "<p>Pada \\(x + y = 4\\) dan \\(2x + 2y = 8\\), titik \\((1, 3)\\) termasuk, tetapi \\((0, 0)\\) tidak.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Sistem mana yang <b>tidak</b> punya penyelesaian?</p>",
+          "options": {
+            "A": "\\(x + y = 7\\) dan \\(x - y = 7\\)",
+            "B": "\\(x - 3y = 2\\) dan \\(2x - 6y = 5\\)",
+            "C": "\\(x - 3y = 2\\) dan \\(2x - 6y = 4\\)",
+            "D": "\\(x + 3y = 2\\) dan \\(3x + y = 2\\)"
+          },
+          "answer": "B",
+          "hint": "Cari yang ruas kirinya kelipatan, tetapi ruas kanannya bukan.",
+          "explanation": "Ruas kiri \\(2x - 6y\\) dua kali \\(x - 3y\\), padahal 5 bukan dua kali 2. Pada pilihan ketiga ruas kanannya ikut dua kali, jadi berimpit."
+        },
+        {
+          "type": "check",
+          "question": "<p>Dina menulis dua petunjuk: \"jumlah dua bilanganku 10\" dan \"dua kali jumlahnya 20\". Bisakah kedua bilangan itu ditentukan?</p>",
+          "options": {
+            "A": "Bisa, jawabannya 5 dan 5",
+            "B": "Bisa, tetapi harus dengan grafik",
+            "C": "Tidak, petunjuk kedua tidak menambah apa-apa",
+            "D": "Tidak, kedua petunjuknya bertentangan"
+          },
+          "answer": "C",
+          "hint": "Tulis keduanya sebagai persamaan, lalu bandingkan.",
+          "explanation": "\\(x + y = 10\\) dan \\(2x + 2y = 20\\) adalah garis yang sama. Semua pasangan yang jumlahnya 10 cocok, misalnya 5 dan 5, tetapi juga 1 dan 9."
+        },
+        {
+          "type": "check",
+          "question": "<p>Garis \\(2x + y = 3\\) dan \\(6x + 3y = t\\) berimpit. Nilai \\(t\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "9",
+            "B": "3",
+            "C": "6",
+            "D": "1"
+          },
+          "answer": "A",
+          "hint": "Persamaan kedua berapa kali persamaan pertama?",
+          "explanation": "Ruas kirinya dikali 3, jadi ruas kanannya juga: \\(t = 3 \\times 3 = 9\\). Kalau \\(t\\) bukan 9, garisnya sejajar."
         }
       ]
     },
     {
       "id": "metode-substitusi-spldv",
-      "title": "Menyelesaikan SPLDV dengan Metode Substitusi Langkah demi Langkah",
+      "title": "Substitusi: Tukar dengan yang Senilai",
       "kind": "simulasi",
-      "duration": "6 menit",
+      "duration": "12 menit",
+      "ringkas": "Kalau satu melon seberat lima jeruk, melon di timbangan boleh ditukar jeruk. Trik yang sama menyelesaikan persamaan.",
+      "pola": "matematika",
+      "sampul": "gambar/timbangan.webp",
+      "skrip": "spldv",
+      "soal": [
+        [
+          5
+        ]
+      ],
       "blocks": [
         {
-          "type": "callout",
-          "variant": "tips",
-          "title": "Langkah memodelkan",
-          "html": "<ol><li>Tentukan dua hal yang belum diketahui dan beri nama variabel.</li><li>Terjemahkan dua informasi menjadi dua persamaan.</li><li>Selesaikan dengan metode yang paling mudah.</li><li>Jawab pertanyaannya dengan kalimat dan periksa apakah masuk akal.</li></ol>"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Berapa berat melonnya?"
         },
         {
-          "type": "sim",
-          "src": "sim/eliminasi.html",
-          "title": "Langkah eliminasi dan substitusi",
-          "height": 520,
-          "caption": "Tekan <b>Langkah berikutnya</b> satu per satu. Lalu pilih <b>Eliminasi x</b>: apakah penyelesaiannya sama? Tekan <b>Soal baru</b> untuk berlatih, kerjakan dulu di kertas sebelum melihat langkahnya."
+          "type": "image",
+          "src": "gambar/timbangan.webp",
+          "alt": "Timbangan dua lengan dengan melon dan jeruk di satu sisi serta anak timbangan logam di sisi lain",
+          "caption": "Ilustrasi. Timbangan yang setimbang.",
+          "foto": true,
+          "ukuran": [
+            1200,
+            675
+          ]
         },
         {
-          "type": "example",
-          "title": "Contoh soal 1",
-          "question": "<p>Selesaikan \\(3x + 4y = 10\\) dan \\(2x - 3y = -16\\).</p>",
-          "steps": [
-            "Eliminasi x: kalikan persamaan pertama dengan 2 dan kedua dengan 3: \\(6x + 8y = 20\\) dan \\(6x - 9y = -48\\).",
-            "Kurangkan: \\(17y = 68\\), jadi y = 4.",
-            "Substitusi ke persamaan pertama: \\(3x + 16 = 10\\), jadi x = −2.",
-            "Periksa: 2(−2) − 3(4) = −16. Benar."
-          ],
-          "answer": "x = −2, y = 4"
+          "type": "text",
+          "html": "<p>Satu melon dan tiga jeruk beratnya 1.600 gram. Satu melon sama berat dengan lima jeruk. Anggap semua jeruk sama berat.</p>"
         },
         {
-          "type": "example",
-          "title": "Contoh soal 2",
-          "question": "<p>Harga 3 kg apel dan 2 kg jeruk Rp105.000,00. Harga 2 kg apel dan 3 kg jeruk Rp95.000,00. Berapa harga 1 kg apel dan 1 kg jeruk?</p>",
-          "steps": [
-            "\\(3a + 2j = 105\\) dan \\(2a + 3j = 95\\) (dalam ribu rupiah).",
-            "Jumlahkan kedua persamaan: \\(5a + 5j = 200\\), jadi \\(a + j = 40\\).",
-            "Kurangkan kedua persamaan: \\(a - j = 10\\).",
-            "Dari a + j = 40 dan a − j = 10: a = 25 dan j = 15."
-          ],
-          "answer": "apel Rp25.000,00, jeruk Rp15.000,00 per kg"
+          "type": "alat",
+          "nama": "timbang",
+          "title": "Tukar isinya",
+          "caption": "<p>Tekan tombolnya satu per satu, dan perhatikan timbangannya tetap setimbang.</p>",
+          "misi": [
+            {
+              "k": "ganti",
+              "t": "Tukar melon dengan jeruk"
+            },
+            {
+              "k": "selesai",
+              "t": "Temukan berat jeruk dan melon"
+            }
+          ]
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Kenapa menukar melon dengan jeruk membuat soalnya jadi mudah?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Dua huruf menjadi satu"
+        },
+        {
+          "type": "text",
+          "html": "<p>Tulis berat melon \\(m\\) dan berat jeruk \\(j\\). Yang kamu lakukan tadi, kalau ditulis:</p>\n<table><thead><tr><th>Di timbangan</th><th>Di persamaan</th></tr></thead><tbody><tr><td>Melon seberat 5 jeruk</td><td>\\(m = 5j\\)</td></tr><tr><td>Isi awal</td><td>\\(m + 3j = 1.600\\)</td></tr><tr><td>Melon ditukar jeruk</td><td>\\(5j + 3j = 1.600\\)</td></tr><tr><td>Dibagi delapan</td><td>\\(j = 200\\)</td></tr></tbody></table>\n<p>Persamaan berisi dua huruf berubah menjadi satu huruf. Itulah <b>substitusi</b>, yang artinya penggantian.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Langkah substitusi"
+        },
+        {
+          "type": "alur",
+          "title": "Metode substitusi",
+          "items": [
+            {
+              "html": "Pilih satu persamaan, lalu tulis satu huruf sendirian di ruas kiri"
+            },
+            {
+              "html": "Ganti huruf itu di persamaan yang satunya",
+              "penting": true
+            },
+            {
+              "html": "Selesaikan persamaan yang tinggal satu huruf"
+            },
+            {
+              "html": "Kembali untuk mencari huruf kedua"
+            },
+            {
+              "html": "Periksa di kedua persamaan"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Cara ini paling enak kalau ada huruf yang berkoefisien 1 atau sudah sendirian, seperti \\(y = 3x - 4\\).</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Jangan lupa kurungnya",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Hurufnya sudah sendirian",
+              "question": "<p>Selesaikan \\(y = 3x - 4\\) dan \\(2x + y = 11\\).</p>",
+              "steps": [
+                "<p>Ganti \\(y\\) di persamaan kedua: \\(2x + (3x - 4) = 11\\).</p>",
+                "<p>Gabungkan: \\(5x - 4 = 11\\), jadi \\(5x = 15\\) dan \\(x = 3\\).</p>",
+                "<p>Kembali ke persamaan pertama: \\(y = 3 \\times 3 - 4 = 5\\).</p>",
+                "<p>Periksa: \\(2 \\times 3 + 5 = 11\\). Benar, jadi penyelesaiannya \\((3, 5)\\).</p>"
+              ]
+            },
+            {
+              "judul": "Buat satu huruf sendirian",
+              "question": "<p>Selesaikan \\(x + 2y = 9\\) dan \\(3x - y = 13\\).</p>",
+              "steps": [
+                "<p>Dari persamaan pertama, \\(x = 9 - 2y\\).</p>",
+                "<p>Ganti \\(x\\) di persamaan kedua: \\(3(9 - 2y) - y = 13\\). Buka kurungnya: \\(27 - 6y - y = 13\\).</p>",
+                "<p>Gabungkan suku \\(y\\): \\(27 -\\) [[7]]\\(y = 13\\)</p>",
+                "<p>Maka \\(7y = 14\\) dan \\(y =\\) [[2]]</p>",
+                "<p>Kembali: \\(x = 9 - 2 \\times 2 =\\) [[5]]</p>"
+              ]
+            },
+            {
+              "judul": "Kerjakan sendiri",
+              "question": "<p>Selesaikan \\(x = 4y + 1\\) dan \\(2x - 5y = 11\\). Berapa nilai \\(x\\)?</p>",
+              "jawab": "13",
+              "keliru": [
+                {
+                  "jawab": "3",
+                  "html": "Itu nilai \\(y\\). Masukkan kembali ke \\(x = 4y + 1\\)."
+                },
+                {
+                  "jawab": "41",
+                  "html": "Suku 1 juga harus dikali 2 saat kurungnya dibuka."
+                }
+              ],
+              "bahas": "\\(2(4y + 1) - 5y = 11\\) menjadi \\(3y + 2 = 11\\), jadi \\(y = 3\\). Lalu \\(x = 4 \\times 3 + 1 = 13\\). Periksa: \\(2 \\times 13 - 5 \\times 3 = 26 - 15 = 11\\)."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Tiga yang paling sering"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Kurung yang hilang",
+              "salah": "\\(3(9 - 2y)\\) menjadi \\(27 - 2y\\)",
+              "benar": "\\(3(9 - 2y)\\) menjadi \\(27 - 6y\\)",
+              "html": "<p>Yang ditukar seluruh \\(x\\). Setiap suku penggantinya ikut dikalikan.</p>"
+            },
+            {
+              "judul": "Memasukkan ke persamaan yang sama",
+              "salah": "\\(x = 9 - 2y\\) dimasukkan lagi ke \\(x + 2y = 9\\)",
+              "benar": "Masukkan ke persamaan yang <b>satunya</b>",
+              "html": "<p>Kalau dimasukkan ke asalnya, hasilnya \\(9 = 9\\). Benar, tetapi tidak memberi tahu apa-apa.</p>"
+            },
+            {
+              "judul": "Berhenti di tengah jalan",
+              "salah": "Ketemu \\(y = 2\\), selesai",
+              "benar": "Cari juga \\(x\\)",
+              "html": "<p>Penyelesaiannya sepasang bilangan.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Untuk menyelesaikan \\(4x + 3y = 25\\) dan \\(x - 5y = -11\\) dengan substitusi, langkah pertama yang paling mudah adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(x = \\frac{25 - 3y}{4}\\)",
+            "B": "\\(y = \\frac{25 - 4x}{3}\\)",
+            "C": "\\(y = \\frac{x + 11}{5}\\)",
+            "D": "\\(x = 5y - 11\\)"
+          },
+          "answer": "D",
+          "hint": "Cari huruf yang koefisiennya 1.",
+          "explanation": "Di persamaan kedua koefisien \\(x\\) adalah 1, jadi \\(x = 5y - 11\\) tanpa pecahan. Pilihan lain juga benar, tetapi hitungannya lebih panjang."
+        },
+        {
+          "type": "check",
+          "question": "<p>Penyelesaian dari \\(y = x + 4\\) dan \\(x + 3y = 24\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\((3, 7)\\)",
+            "B": "\\((7, 3)\\)",
+            "C": "\\((5, 9)\\)",
+            "D": "\\((6, 6)\\)"
+          },
+          "answer": "A",
+          "hint": "Ganti \\(y\\) dengan \\((x + 4)\\), dan ingat kurungnya.",
+          "explanation": "\\(x + 3(x + 4) = 24\\) menjadi \\(4x + 12 = 24\\), jadi \\(x = 3\\) dan \\(y = 3 + 4 = 7\\). \\((5, 9)\\) muncul kalau angka 4 lupa dikali 3."
+        },
+        {
+          "type": "check",
+          "question": "<p>Saat mengerjakan sebuah sistem, kedua huruf Bayu habis dan tersisa: enam sama dengan sepuluh. Semua hitungannya benar. Apa artinya?</p>",
+          "options": {
+            "A": "\\(x = 6\\) dan \\(y = 10\\)",
+            "B": "Penyelesaiannya tak hingga",
+            "C": "Sistemnya tidak punya penyelesaian",
+            "D": "Ia harus memakai huruf lain"
+          },
+          "answer": "C",
+          "hint": "Adakah nilai \\(x\\) dan \\(y\\) yang membuat enam sama dengan sepuluh?",
+          "explanation": "Yang tersisa pernyataan yang salah, jadi tidak ada pasangan yang cocok. Grafiknya dua garis sejajar. Kalau yang tersisa benar, misalnya \\(10 = 10\\), garisnya berimpit."
         }
       ]
     },
     {
       "id": "metode-eliminasi-spldv",
-      "title": "Menyelesaikan SPLDV dengan Metode Eliminasi (Menyamakan Koefisien)",
-      "kind": "artikel",
-      "duration": "2 menit",
+      "title": "Eliminasi: Hilangkan Satu Huruf",
+      "kind": "simulasi",
+      "duration": "12 menit",
+      "ringkas": "Dua struk belanja hampir sama. Selisih harganya ternyata membocorkan harga satu barang.",
+      "pola": "matematika",
+      "skrip": "spldv",
+      "soal": [
+        [
+          3,
+          7
+        ]
+      ],
       "blocks": [
         {
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Dua struk yang hampir sama"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg class=\"gambar\" viewBox=\"0 0 360 206\" role=\"img\" aria-label=\"Struk pertama: 2 jus dan 3 roti, Rp31.000. Struk kedua: 2 jus dan 5 roti, Rp41.000\" font-family=\"var(--font)\">\n<path d=\"M18 14h150v176l-7.5 6l-7.5 -6l-7.5 6l-7.5 -6l-7.5 6l-7.5 -6l-7.5 6l-7.5 -6l-7.5 6l-7.5 -6l-7.5 6l-7.5 -6l-7.5 6l-7.5 -6l-7.5 6l-7.5 -6l-7.5 6l-7.5 -6l-7.5 6l-7.5 -6z\" fill=\"var(--surface)\" stroke=\"var(--ink)\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/><text x=\"93\" y=\"40\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\" fill=\"var(--ink)\">Struk 1</text><path d=\"M32 52h122\" stroke=\"var(--muted)\" stroke-dasharray=\"4 4\"/><circle cx=\"42\" cy=\"75\" r=\"7\" fill=\"var(--c)\"/><text x=\"60\" y=\"80\" text-anchor=\"start\" font-size=\"15\" font-weight=\"600\" fill=\"var(--ink)\">2 jus</text><circle cx=\"42\" cy=\"107\" r=\"7\" fill=\"var(--warn)\"/><text x=\"60\" y=\"112\" text-anchor=\"start\" font-size=\"15\" font-weight=\"600\" fill=\"var(--ink)\">3 roti</text><path d=\"M32 130h122\" stroke=\"var(--muted)\" stroke-dasharray=\"4 4\"/><text x=\"93\" y=\"160\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"var(--ink)\">Rp31.000</text><path d=\"M192 14h150v176l-7.5 6l-7.5 -6l-7.5 6l-7.5 -6l-7.5 6l-7.5 -6l-7.5 6l-7.5 -6l-7.5 6l-7.5 -6l-7.5 6l-7.5 -6l-7.5 6l-7.5 -6l-7.5 6l-7.5 -6l-7.5 6l-7.5 -6l-7.5 6l-7.5 -6z\" fill=\"var(--surface)\" stroke=\"var(--ink)\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/><text x=\"267\" y=\"40\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\" fill=\"var(--ink)\">Struk 2</text><path d=\"M206 52h122\" stroke=\"var(--muted)\" stroke-dasharray=\"4 4\"/><circle cx=\"216\" cy=\"75\" r=\"7\" fill=\"var(--c)\"/><text x=\"234\" y=\"80\" text-anchor=\"start\" font-size=\"15\" font-weight=\"600\" fill=\"var(--ink)\">2 jus</text><circle cx=\"216\" cy=\"107\" r=\"7\" fill=\"var(--warn)\"/><text x=\"234\" y=\"112\" text-anchor=\"start\" font-size=\"15\" font-weight=\"600\" fill=\"var(--ink)\">5 roti</text><path d=\"M206 130h122\" stroke=\"var(--muted)\" stroke-dasharray=\"4 4\"/><text x=\"267\" y=\"160\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"var(--ink)\">Rp41.000</text>\n</svg>",
+          "caption": "Dua pembeli di warung yang sama. Isi belanjanya hanya berbeda dua roti."
+        },
+        {
+          "type": "tebak",
+          "id": "struk",
+          "question": "<p>Tanpa menulis persamaan, berapa harga satu roti?</p>",
+          "options": [
+            "Rp10.000",
+            "Rp5.000",
+            "Rp8.000"
+          ],
+          "benar": 1,
+          "terbukti": "Bedanya 2 roti dan Rp10.000, jadi satu roti Rp5.000. Jusnya sama, sehingga tidak berpengaruh.",
+          "meleset": "Jus di kedua struk sama banyak. Yang berbeda hanya 2 roti, dan bedanya Rp10.000. Jadi satu roti Rp5.000."
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Bagaimana kalau tidak ada barang yang jumlahnya sama?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Kurangkan, jumlahkan, atau kalikan dulu"
+        },
+        {
+          "type": "alat",
+          "nama": "eliminasi",
+          "title": "Hilangkan satu huruf",
+          "caption": "<p>Pilih sistemnya, lalu atur pengali dan operasinya. Bilangan di struk ditulis dalam ribuan rupiah.</p>",
+          "misi": [
+            {
+              "k": "kurang",
+              "t": "Hilangkan satu huruf dari dua struk"
+            },
+            {
+              "k": "tambah",
+              "t": "Hilangkan satu huruf dari sistem yang beda tanda"
+            },
+            {
+              "k": "kali",
+              "t": "Hilangkan satu huruf dari sistem yang belum sama"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Kedua ruas tetap seimbang"
+        },
+        {
+          "type": "text",
+          "html": "<p>Di struk pertama, belanjaan dan uangnya senilai. Di struk kedua juga. Kalau dua hal yang senilai dikurangkan dari dua hal yang senilai, sisanya pasti tetap senilai.</p>\n<p>Mengalikan juga aman, asalkan <b>semua</b> suku ikut. Belanja dua kali lipat berarti bayarnya dua kali lipat.</p>"
+        },
+        {
           "type": "callout",
-          "variant": "awas",
-          "title": "Kesalahan yang sering terjadi",
-          "html": "<ul><li>Hanya mengalikan sebagian suku saat menyamakan koefisien.</li><li>Menjumlahkan padahal koefisien bertanda sama (seharusnya dikurangkan).</li><li>Lupa memeriksa jawaban ke persamaan kedua.</li></ul>"
+          "variant": "info",
+          "title": "Cara ini sudah berumur sekitar dua ribu tahun",
+          "html": "<p>Kitab Tiongkok <i>Jiuzhang Suanshu</i> (\"Sembilan Bab\"), yang disusun kira-kira antara 100 SM dan 50 M, menyelesaikan soal hasil panen dengan menghapus satu bilangan demi satu. Sumber: <a href=\"https://mathcs.clarku.edu/~djoyce/ma105/simultaneous.html\">Clark University</a>.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Langkah eliminasi"
+        },
+        {
+          "type": "alur",
+          "title": "Metode eliminasi",
+          "items": [
+            {
+              "html": "Pilih huruf yang mau dihilangkan"
+            },
+            {
+              "html": "Kalikan persamaannya sampai koefisien huruf itu sama besar"
+            },
+            {
+              "html": "Tandanya sama: kurangkan. Tandanya berlawanan: jumlahkan",
+              "penting": true
+            },
+            {
+              "html": "Selesaikan huruf yang tersisa"
+            },
+            {
+              "html": "Ulangi untuk huruf yang lain, lalu periksa"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Pengalinya dicari dengan KPK. Untuk \\(4y\\) dan \\(6y\\), KPK-nya 12, jadi pengalinya 3 dan 2.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Dari langsung sampai dikali dua-duanya",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Tandanya berlawanan",
+              "question": "<p>Selesaikan \\(5x + 2y = 24\\) dan \\(3x - 2y = 8\\).</p>",
+              "steps": [
+                "<p>Koefisien \\(y\\) adalah 2 dan \\(-2\\). Besarnya sama dan tandanya berlawanan, jadi jumlahkan.</p>",
+                "<p>Hasilnya \\(8x = 32\\), jadi \\(x = 4\\).</p>",
+                "<p>Sekarang hilangkan \\(x\\). Kalikan persamaan pertama dengan 3 dan persamaan kedua dengan 5: \\(15x + 6y = 72\\) dan \\(15x - 10y = 40\\).</p>",
+                "<p>Tandanya sama, jadi kurangkan: \\(16y = 32\\) dan \\(y = 2\\).</p>",
+                "<p>Periksa: \\(5 \\times 4 + 2 \\times 2 = 24\\) dan \\(3 \\times 4 - 2 \\times 2 = 8\\). Benar.</p>"
+              ]
+            },
+            {
+              "judul": "Dikalikan dulu",
+              "question": "<p>Hilangkan \\(x\\) dari \\(2x + 5y = 26\\) dan \\(3x + 4y = 25\\).</p>",
+              "steps": [
+                "<p>KPK dari 2 dan 3 adalah [[6]]</p>",
+                "<p>Persamaan pertama dikali 3: \\(6x + 15y =\\) [[78]]</p>",
+                "<p>Persamaan kedua dikali 2: \\(6x + 8y =\\) [[50]]</p>",
+                "<p>Kurangkan: \\(7y = 28\\), jadi \\(y =\\) [[4]]</p>"
+              ]
+            },
+            {
+              "judul": "Kerjakan sendiri",
+              "question": "<p>Selesaikan \\(4x - 3y = 6\\) dan \\(2x + 5y = 16\\). Berapa nilai \\(x\\)?</p>",
+              "jawab": "3",
+              "keliru": [
+                {
+                  "jawab": "2",
+                  "html": "Itu nilai \\(y\\). Yang ditanyakan \\(x\\)."
+                },
+                {
+                  "jawab": "-3",
+                  "html": "Periksa tandanya saat kedua persamaan dikurangkan."
+                }
+              ],
+              "bahas": "Hilangkan \\(y\\): persamaan pertama dikali 5 dan persamaan kedua dikali 3, menjadi \\(20x - 15y = 30\\) dan \\(6x + 15y = 48\\). Jumlahkan: \\(26x = 78\\), jadi \\(x = 3\\)."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Tanda dan pengali"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Ada suku yang lupa dikali",
+              "salah": "\\(2x + 5y = 26\\) dikali 3 menjadi \\(6x + 15y = 26\\)",
+              "benar": "\\(6x + 15y = 78\\)",
+              "html": "<p>Ruas kanan juga harus dikali.</p>"
+            },
+            {
+              "judul": "Mengurangkan bilangan negatif",
+              "salah": "\\(6y - (-10y)\\) dihitung \\(-4y\\)",
+              "benar": "\\(6y - (-10y) = 16y\\)",
+              "html": "<p>Kalau ragu, ubah dulu semua tanda di persamaan bawah, lalu jumlahkan.</p>"
+            },
+            {
+              "judul": "Hurufnya tidak hilang",
+              "salah": "\\(3y\\) dan \\(-3y\\) dikurangkan",
+              "benar": "\\(3y\\) dan \\(-3y\\) dijumlahkan",
+              "html": "<p>Kalau dikurangkan, hasilnya \\(6y\\).</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Pada \\(7x + 4y = 1\\) dan \\(3x + 4y = 13\\), cara tercepat menghilangkan satu huruf adalah&nbsp;…</p>",
+          "options": {
+            "A": "Menjumlahkan kedua persamaan",
+            "B": "Mengurangkan kedua persamaan",
+            "C": "Mengalikan keduanya dengan 4",
+            "D": "Mengalikan yang pertama dengan 3 dan yang kedua dengan 7"
+          },
+          "answer": "B",
+          "hint": "Lihat koefisien \\(y\\): besarnya dan tandanya.",
+          "explanation": "Koefisien \\(y\\) sama besar dan sama tanda, jadi dikurangkan: \\(4x = -12\\) dan \\(x = -3\\). Pilihan terakhir juga bisa, tetapi lebih panjang."
+        },
+        {
+          "type": "check",
+          "question": "<p>Penyelesaian dari \\(x + 3y = 1\\) dan \\(2x - 3y = 20\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\((7, 2)\\)",
+            "B": "\\((-2, 7)\\)",
+            "C": "\\((1, 0)\\)",
+            "D": "\\((7, -2)\\)"
+          },
+          "answer": "D",
+          "hint": "Koefisien \\(y\\) berlawanan tanda.",
+          "explanation": "Jumlahkan: \\(3x = 21\\), jadi \\(x = 7\\). Dari persamaan pertama, \\(3y = 1 - 7 = -6\\), jadi \\(y = -2\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Untuk menghilangkan \\(y\\) dari \\(5x + 6y = 28\\) dan \\(2x + 9y = 31\\), pasangan pengali yang <b>terkecil</b> adalah&nbsp;…</p>",
+          "options": {
+            "A": "3 untuk yang pertama, 2 untuk yang kedua",
+            "B": "9 untuk yang pertama, 6 untuk yang kedua",
+            "C": "2 untuk yang pertama, 5 untuk yang kedua",
+            "D": "2 untuk yang pertama, 3 untuk yang kedua"
+          },
+          "answer": "A",
+          "hint": "Berapa KPK dari 6 dan 9?",
+          "explanation": "KPK dari 6 dan 9 adalah 18. Persamaan pertama dikali \\(18 : 6 = 3\\), persamaan kedua dikali \\(18 : 9 = 2\\). Pengali 9 dan 6 juga menghilangkan \\(y\\), tetapi bilangannya lebih besar."
         }
       ]
     },
     {
       "id": "metode-campuran-eliminasi-substitusi",
-      "title": "Metode Gabungan (Eliminasi-Substitusi) yang Paling Efisien",
-      "kind": "latihan",
-      "duration": "3 menit",
+      "title": "Cara Campuran dan Pecahan",
+      "kind": "simulasi",
+      "duration": "12 menit",
+      "ringkas": "Eliminasi cepat menemukan huruf pertama, substitusi cepat menemukan huruf kedua. Kenapa tidak dipakai bergantian?",
+      "pola": "matematika",
+      "skrip": "spldv",
+      "lama": [
+        "spldv-bentuk-khusus"
+      ],
+      "soal": [
+        [
+          8
+        ]
+      ],
       "blocks": [
         {
-          "type": "example",
-          "title": "Contoh soal 1",
-          "question": "<p>Selesaikan \\(2x + 3y = 13\\) dan \\(3x + y = 9\\).</p>",
-          "steps": [
-            "Dari persamaan kedua: \\(y = 9 - 3x\\).",
-            "Substitusikan ke persamaan pertama: \\(2x + 3(9 - 3x) = 13\\), sehingga \\(2x + 27 - 9x = 13\\).",
-            "\\(-7x = -14\\), jadi x = 2.",
-            "y = 9 − 3(2) = 3. Harga pensil Rp2.000,00 dan buku Rp3.000,00."
-          ],
-          "answer": "x = 2, y = 3"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Penyebut yang mengganggu"
         },
         {
-          "type": "example",
-          "title": "Contoh soal 2",
-          "question": "<p>Di tempat parkir terdapat 40 kendaraan yang terdiri atas mobil dan motor. Jumlah roda seluruhnya 110. Berapa banyak mobil dan motor?</p>",
-          "steps": [
-            "Misalkan mobil m dan motor n: \\(m + n = 40\\) dan \\(4m + 2n = 110\\).",
-            "Kalikan persamaan pertama dengan 2: \\(2m + 2n = 80\\). Kurangkan dari persamaan kedua: \\(2m = 30\\), m = 15.",
-            "n = 40 − 15 = 25."
-          ],
-          "answer": "15 mobil dan 25 motor"
-        }
-      ]
-    },
-    {
-      "id": "spldv-bentuk-khusus",
-      "title": "Menyelesaikan SPLDV Khusus: Pecahan, Desimal, dan Pemisalan Variabel Baru",
-      "kind": "artikel",
-      "duration": "2 menit",
-      "blocks": [
+          "type": "text",
+          "html": "<p>Persamaan ini tidak salah, hanya menyebalkan untuk dihitung:</p>\n\\[\\frac{x}{4} + \\frac{y}{6} = 4\\]"
+        },
         {
-          "type": "callout",
-          "variant": "info",
-          "title": "Konsep Esensial",
-          "html": "<p>Menyederhanakan bentuk koefisien pecahan, dan menyelesaikan SPLDV non-linear yang dapat direduksi (misal 2/x + 3/y = 5 dengan u=1/x, v=1/y).</p>"
+          "type": "alat",
+          "nama": "penyebut",
+          "title": "Hapus pecahannya",
+          "caption": "<p>Kalikan kedua ruas dengan bilangan yang sama. Kapan kedua penyebutnya lenyap?</p>",
+          "misi": [
+            {
+              "k": "satu",
+              "t": "Hapus satu penyebut saja"
+            },
+            {
+              "k": "kecil",
+              "t": "Temukan pengali terkecil yang menghapus keduanya"
+            }
+          ]
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Kalau sebuah sistem kelihatan rumit, apa yang sebaiknya dikerjakan lebih dulu?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Rapikan sebelum menghitung"
+        },
+        {
+          "type": "text",
+          "html": "<table><thead><tr><th>Bentuk awal</th><th class=\"tengah\">Dikali</th><th>Menjadi</th></tr></thead><tbody><tr><td>\\(\\frac{x}{4} + \\frac{y}{6} = 4\\)</td><td class=\"tengah\">12</td><td>\\(3x + 2y = 48\\)</td></tr><tr><td>\\(0{,}5x + 0{,}2y = 3\\)</td><td class=\"tengah\">10</td><td>\\(5x + 2y = 30\\)</td></tr><tr><td>\\(300x + 500y = 7.000\\)</td><td class=\"tengah\">\\(\\frac{1}{100}\\)</td><td>\\(3x + 5y = 70\\)</td></tr></tbody></table>\n<p>Garisnya tidak berubah. Yang berubah hanya cara menulisnya.</p>"
+        },
+        {
+          "type": "tebak",
+          "id": "pengali",
+          "question": "<p>Berapa pengali terkecil yang menghapus pecahan di \\(\\frac{x}{3} - \\frac{y}{5} = 2\\)?</p>",
+          "options": [
+            "8",
+            "15",
+            "30"
+          ],
+          "benar": 1,
+          "terbukti": "KPK dari 3 dan 5 adalah 15, dan hasilnya \\(5x - 3y = 30\\).",
+          "meleset": "Yang dicari KPK dari 3 dan 5, yaitu 15. Hasilnya \\(5x - 3y = 30\\). Pengali 30 juga menghapus pecahannya, tetapi bukan yang terkecil."
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Dua cara, masing-masing ada enaknya"
+        },
+        {
+          "type": "text",
+          "html": "<p>Eliminasi dua kali berarti mengalikan empat persamaan. Padahal setelah satu huruf ketemu, huruf kedua tinggal dimasukkan ke persamaan yang paling sederhana.</p>"
+        },
+        {
+          "type": "alur",
+          "title": "Cara campuran",
+          "items": [
+            {
+              "html": "Rapikan: hapus pecahan, desimal, dan nol yang berlebih"
+            },
+            {
+              "html": "<b>Eliminasi</b> untuk menemukan huruf pertama"
+            },
+            {
+              "html": "<b>Substitusi</b> untuk menemukan huruf kedua"
+            },
+            {
+              "html": "Periksa di persamaan yang belum dipakai"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Sampai pecahan pun beres",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Eliminasi, lalu substitusi",
+              "question": "<p>Selesaikan \\(5x + 3y = 9\\) dan \\(2x - 4y = 14\\).</p>",
+              "steps": [
+                "<p>Rapikan persamaan kedua, bagi 2: \\(x - 2y = 7\\).</p>",
+                "<p>Kalikan dengan 5 supaya koefisien \\(x\\) sama: \\(5x - 10y = 35\\).</p>",
+                "<p>Kurangkan dari persamaan pertama: \\(13y = -26\\), jadi \\(y = -2\\).</p>",
+                "<p>Masukkan ke \\(x - 2y = 7\\): \\(x + 4 = 7\\), jadi \\(x = 3\\).</p>",
+                "<p>Periksa di persamaan pertama: \\(5 \\times 3 + 3 \\times (-2) = 9\\). Benar.</p>"
+              ]
+            },
+            {
+              "judul": "Dengan pecahan",
+              "question": "<p>Selesaikan \\(\\frac{x}{2} + \\frac{y}{3} = 5\\) dan \\(x - y = 5\\).</p>",
+              "steps": [
+                "<p>Kalikan persamaan pertama dengan 6: \\(3x + 2y =\\) [[30]]</p>",
+                "<p>Kalikan persamaan kedua dengan 2: \\(2x - 2y =\\) [[10]]</p>",
+                "<p>Jumlahkan: \\(5x = 40\\), jadi \\(x =\\) [[8]]</p>",
+                "<p>Masukkan ke \\(x - y = 5\\), jadi \\(y =\\) [[3]]</p>"
+              ]
+            },
+            {
+              "judul": "Dengan desimal",
+              "question": "<p>Selesaikan \\(0{,}3x + 0{,}5y = 2{,}1\\) dan \\(x - 2y = -4\\). Berapa nilai \\(y\\)?</p>",
+              "jawab": "3",
+              "keliru": [
+                {
+                  "jawab": "2",
+                  "html": "Itu nilai \\(x\\). Yang ditanyakan \\(y\\)."
+                },
+                {
+                  "jawab": "0,3",
+                  "html": "Persamaan pertama dikali 10 di semua sukunya, termasuk ruas kanan."
+                }
+              ],
+              "bahas": "Dikali 10, persamaan pertama menjadi \\(3x + 5y = 21\\). Persamaan kedua dikali 3 menjadi \\(3x - 6y = -12\\). Kurangkan: \\(11y = 33\\), jadi \\(y = 3\\) dan \\(x = 2 \\times 3 - 4 = 2\\)."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Saat merapikan"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Ruas kanan yang tertinggal",
+              "salah": "\\(\\frac{x}{2} + \\frac{y}{3} = 5\\) menjadi \\(3x + 2y = 5\\)",
+              "benar": "\\(3x + 2y = 30\\)",
+              "html": "<p>Bilangan bulat di ruas kanan juga dikali 6.</p>"
+            },
+            {
+              "judul": "Pemeriksaan yang tidak memeriksa",
+              "salah": "Memeriksa di persamaan yang baru saja dipakai untuk substitusi",
+              "benar": "Memeriksa di persamaan yang satunya",
+              "html": "<p>Persamaan yang dipakai mencari huruf kedua pasti cocok, walaupun huruf pertamanya salah.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Penyelesaian dari \\(4x + 5y = 7\\) dan \\(3x - 2y = -12\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\((3, -2)\\)",
+            "B": "\\((2, -3)\\)",
+            "C": "\\((-2, 3)\\)",
+            "D": "\\((-3, 2)\\)"
+          },
+          "answer": "C",
+          "hint": "Hilangkan \\(y\\): kalikan yang pertama dengan 2 dan yang kedua dengan 5.",
+          "explanation": "\\(8x + 10y = 14\\) dan \\(15x - 10y = -60\\). Jumlahkan: \\(23x = -46\\), jadi \\(x = -2\\). Lalu \\(5y = 7 + 8 = 15\\) dan \\(y = 3\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Bentuk paling sederhana dari \\(\\frac{x}{6} - \\frac{y}{4} = 1\\) tanpa pecahan adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(2x - 3y = 12\\)",
+            "B": "\\(2x - 3y = 1\\)",
+            "C": "\\(3x - 2y = 12\\)",
+            "D": "\\(4x - 6y = 10\\)"
+          },
+          "answer": "A",
+          "hint": "KPK dari 6 dan 4 adalah 12.",
+          "explanation": "Dikali 12, \\(\\frac{12x}{6} = 2x\\), \\(\\frac{12y}{4} = 3y\\), dan ruas kanannya 12. Jadi \\(2x - 3y = 12\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Rani menyelesaikan \\(x + 4y = 14\\) dan \\(5x - 2y = 4\\). Ia mendapat \\(y = 3\\). Persamaan mana yang paling mudah untuk mencari \\(x\\)?</p>",
+          "options": {
+            "A": "\\(5x - 2y = 4\\), karena bilangannya kecil",
+            "B": "\\(x + 4y = 14\\), karena \\(x\\) tidak punya pengali",
+            "C": "Harus eliminasi sekali lagi",
+            "D": "Persamaan mana pun memberi hasil yang berbeda"
+          },
+          "answer": "B",
+          "hint": "Di persamaan mana \\(x\\) langsung ketemu tanpa membagi?",
+          "explanation": "\\(x = 14 - 4 \\times 3 = 2\\). Persamaan yang satunya dipakai untuk memeriksa: \\(5 \\times 2 - 2 \\times 3 = 4\\). Cocok."
         }
       ]
     },
     {
       "id": "pemodelan-soal-cerita-spldv",
-      "title": "Memodelkan dan Menyelesaikan Masalah Kehidupan Sehari-hari dengan SPLDV",
-      "kind": "latihan",
-      "duration": "2 menit",
+      "title": "Dari Cerita ke Dua Persamaan",
+      "kind": "simulasi",
+      "duration": "13 menit",
+      "ringkas": "Lima belas perahu harus terisi penuh oleh 74 orang. Bagian tersulitnya bukan menghitung, tetapi menulis persamaannya.",
+      "pola": "matematika",
+      "sampul": "gambar/perahu.webp",
+      "skrip": "spldv",
+      "soal": [
+        [
+          9,
+          10,
+          14,
+          17,
+          18,
+          19,
+          20
+        ]
+      ],
       "blocks": [
         {
-          "type": "callout",
-          "variant": "info",
-          "title": "Konsep Esensial",
-          "html": "<p>Soal tarif parkir, harga paket belanja barang, perbandingan umur masa lalu/depan, kecepatan arus air dan perahu.</p>"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Berapa perahu yang besar?"
         },
         {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Di sebuah toko buku, Rian membeli 3 buku tulis dan 2 pulpen seharga Rp 21.000, sedangkan Sinta membeli 2 buku tulis dan 4 pulpen seharga Rp 22.000. Berapakah harga yang harus dibayar Doni jika ia membeli 1 buku tulis dan 3 pulpen?</p>",
-          "steps": [
-            "Modelkan ke variabel matematika: Misalkan harga 1 buku = x dan harga 1 pulpen = y.\n(1) 3x + 2y = 21.000\n(2) 2x + 4y = 22.000.",
-            "Sederhanakan persamaan (2) dengan membagi 2: x + 2y = 11.000  ⇒ x = 11.000 - 2y.",
-            "Substitusikan x ke persamaan (1): 3(11.000 - 2y) + 2y = 21.000  ⇒ 33.000 - 6y + 2y = 21.000  ⇒ -4y = -12.000  ⇒ y = 3.000.",
-            "Hitung harga buku x: x = 11.000 - 2(3.000) = 11.000 - 6.000 = 5.000.",
-            "Hitung belanja Doni (1x + 3y): 1(5.000) + 3(3.000) = 5.000 + 9.000 = Rp 14.000."
+          "type": "image",
+          "src": "gambar/perahu.webp",
+          "alt": "Perahu-perahu kayu kecil dan besar bersandar di danau yang tenang",
+          "caption": "Ilustrasi. Perahu kecil dan perahu besar di tepi danau.",
+          "foto": true,
+          "ukuran": [
+            1200,
+            675
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Rombongan 74 orang menyeberangi danau dengan 15 perahu. Perahu kecil muat 4 orang, perahu besar muat 6 orang. Semua perahu terisi penuh.</p>"
+        },
+        {
+          "type": "alat",
+          "nama": "perahu",
+          "title": "Tukar perahunya",
+          "caption": "<p>Mulai dari semua perahu kecil, lalu tukar satu per satu.</p>",
+          "misi": [
+            {
+              "k": "kecil",
+              "t": "Hitung tempat duduk kalau semuanya perahu kecil"
+            },
+            {
+              "k": "pas",
+              "t": "Buat tempat duduknya pas 74"
+            }
+          ]
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Bagaimana menemukan jawabannya tanpa mencoba satu per satu?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Dua kalimat, dua persamaan"
+        },
+        {
+          "type": "text",
+          "html": "<p>Ada dua hal yang belum diketahui. Beri nama: \\(k\\) banyak perahu kecil, \\(b\\) banyak perahu besar. Lalu cari dua kalimat yang memuat bilangan.</p>\n<table><thead><tr><th>Yang dihitung</th><th class=\"tengah\">Kecil</th><th class=\"tengah\">Besar</th><th class=\"tengah\">Jumlah</th></tr></thead><tbody><tr><td>Perahu</td><td class=\"tengah\">\\(k\\)</td><td class=\"tengah\">\\(b\\)</td><td class=\"tengah\">15</td></tr><tr><td>Orang</td><td class=\"tengah\">\\(4k\\)</td><td class=\"tengah\">\\(6b\\)</td><td class=\"tengah\">74</td></tr></tbody></table>\n<p>Setiap baris menjadi satu persamaan: \\(k + b = 15\\) dan \\(4k + 6b = 74\\).</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Alatnya juga melakukan eliminasi"
+        },
+        {
+          "type": "text",
+          "html": "<p>Semua perahu kecil berarti \\(4k + 4b = 60\\). Kurangkan dari persamaan kedua:</p>\n\\[2b = 14\\]\n<p>Itulah 14 kursi yang kurang tadi. Setiap penukaran menutup 2 kursi, jadi \\(b = 7\\) dan \\(k = 8\\).</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Empat langkah"
+        },
+        {
+          "type": "alur",
+          "title": "Membaca soal cerita",
+          "items": [
+            {
+              "html": "<b>Beri nama</b> dua hal yang belum diketahui, lengkap dengan satuannya"
+            },
+            {
+              "html": "<b>Tulis</b> dua persamaan dari dua informasi"
+            },
+            {
+              "html": "<b>Hitung</b> dengan cara yang paling pendek"
+            },
+            {
+              "html": "<b>Jawab</b> yang ditanyakan, lalu cocokkan dengan ceritanya"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Langkah terakhir sering terlewat. Yang ditanyakan bisa jumlahnya, selisihnya, atau belanja lain, bukan \\(x\\) atau \\(y\\) saja.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Harga, jumlah, dan belanja baru",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Dua belanja di toko yang sama",
+              "question": "<p>Empat pensil warna dan 1 penghapus seharga Rp17.000. Dua pensil warna dan 3 penghapus seharga Rp16.000. Berapa harga 5 pensil warna dan 5 penghapus?</p>",
+              "steps": [
+                "<p>Misalkan \\(w\\) harga sebuah pensil warna dan \\(h\\) harga sebuah penghapus, dalam ribuan rupiah.</p>",
+                "<p>Persamaannya \\(4w + h = 17\\) dan \\(2w + 3h = 16\\).</p>",
+                "<p>Kalikan yang kedua dengan 2: \\(4w + 6h = 32\\). Kurangkan dengan yang pertama: \\(5h = 15\\), jadi \\(h = 3\\).</p>",
+                "<p>Masukkan ke \\(4w + h = 17\\): \\(4w = 14\\), jadi \\(w = 3{,}5\\).</p>",
+                "<p>Yang ditanyakan \\(5w + 5h = 5 \\times 3{,}5 + 5 \\times 3 = 32{,}5\\), yaitu Rp32.500.</p>"
+              ]
+            },
+            {
+              "judul": "Banyak barang dan uangnya",
+              "question": "<p>Sebuah kantin menjual 50 porsi, yaitu soto Rp12.000 dan nasi goreng Rp15.000. Uang yang terkumpul Rp660.000. Berapa porsi nasi goreng?</p>",
+              "steps": [
+                "<p>Banyak porsi: \\(s + n =\\) [[50]]</p>",
+                "<p>Uang dalam ribuan rupiah: \\(12s + 15n =\\) [[660]]</p>",
+                "<p>Kalikan yang pertama dengan 12: \\(12s + 12n =\\) [[600]]</p>",
+                "<p>Kurangkan: \\(3n = 60\\), jadi \\(n =\\) [[20]] porsi.</p>"
+              ]
+            },
+            {
+              "judul": "Hari berikutnya",
+              "question": "<p>Di kantin yang sama, besoknya terjual 40 porsi seharga Rp510.000. Lusa, soto terjual dua kali lebih banyak daripada besok dan nasi gorengnya sama. Berapa ribu rupiah pendapatan lusa?</p>",
+              "jawab": "870",
+              "satuan": "ribu rupiah",
+              "keliru": [
+                {
+                  "jawab": "30",
+                  "html": "Itu banyak soto besok. Hitung dulu banyaknya lusa, lalu kalikan dengan harganya."
+                },
+                {
+                  "jawab": "1020",
+                  "html": "Hanya sotonya yang dua kali lipat. Nasi gorengnya tetap."
+                },
+                {
+                  "jawab": "720",
+                  "html": "Itu uang dari soto saja. Tambahkan nasi gorengnya."
+                }
+              ],
+              "bahas": "Dari \\(s + n = 40\\) dan \\(12s + 15n = 510\\) didapat \\(3n = 30\\), jadi \\(n = 10\\) dan \\(s = 30\\). Lusa ada 60 soto dan 10 nasi goreng: \\(12 \\times 60 + 15 \\times 10 = 720 + 150 = 870\\)."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Bukan salah hitung"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Mencampur banyak dan harga",
+              "salah": "\\(12s + 15n = 50\\)",
+              "benar": "\\(12s + 15n = 660\\)",
+              "html": "<p>Ruas kiri menghitung uang, jadi ruas kanannya juga uang. Kedua ruas harus menghitung hal yang sama.</p>"
+            },
+            {
+              "judul": "Satuan yang bercampur",
+              "salah": "\\(4w + h = 17\\) dan \\(2w + 3h = 16.000\\)",
+              "benar": "Keduanya ribuan, atau keduanya rupiah",
+              "html": "<p>Pilih satu satuan di awal, lalu kembalikan saat menulis jawaban.</p>"
+            },
+            {
+              "judul": "Jawaban yang tidak masuk akal",
+              "salah": "Banyak perahu besar 7,5, selesai",
+              "benar": "Banyak perahu harus bilangan cacah, jadi periksa lagi",
+              "html": "<p>Pecahan boleh untuk berat, bukan untuk banyak perahu.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Kandang berisi ayam dan kambing. Ada 25 kepala dan 68 kaki. Dengan \\(a\\) banyak ayam dan \\(k\\) banyak kambing, sistemnya adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(a + k = 68\\) dan \\(2a + 4k = 25\\)",
+            "B": "\\(a + k = 25\\) dan \\(4a + 2k = 68\\)",
+            "C": "\\(a + k = 25\\) dan \\(2a + 4k = 68\\)",
+            "D": "\\(2a + 4k = 25\\) dan \\(a + k = 93\\)"
+          },
+          "answer": "C",
+          "hint": "Satu ayam punya 1 kepala dan 2 kaki.",
+          "explanation": "Kepala: \\(a + k = 25\\). Kaki: \\(2a + 4k = 68\\). Kalau dilanjutkan, \\(2k = 18\\), jadi ada 9 kambing dan 16 ayam."
+        },
+        {
+          "type": "check",
+          "question": "<p>Paket hemat berisi 3 tisu dan 2 sabun seharga Rp27.000. Paket keluarga berisi 3 tisu dan 5 sabun seharga Rp45.000. Harga satu tisu adalah&nbsp;…</p>",
+          "options": {
+            "A": "Rp6.000",
+            "B": "Rp12.000",
+            "C": "Rp15.000",
+            "D": "Rp5.000"
+          },
+          "answer": "D",
+          "hint": "Selisih kedua paket hanya 3 sabun.",
+          "explanation": "Selisihnya 3 sabun seharga Rp18.000, jadi satu sabun Rp6.000. Dua sabun Rp12.000, maka tiga tisu \\(27 - 12 = 15\\) ribu rupiah dan satu tisu Rp5.000."
+        },
+        {
+          "type": "check",
+          "question": "<p>Rombongan lain berisi 60 orang memakai 13 perahu yang sama jenisnya, terisi penuh. Berapa perahu besarnya?</p>",
+          "options": {
+            "A": "4",
+            "B": "8",
+            "C": "9",
+            "D": "6"
+          },
+          "answer": "A",
+          "hint": "Mulai dari semua perahu kecil. Berapa orang yang belum kebagian tempat?",
+          "explanation": "Kalau semuanya kecil, muat \\(13 \\times 4 = 52\\) orang. Kurang 8 tempat, dan setiap penukaran menambah 2, jadi 4 perahu besar."
+        }
+      ]
+    },
+    {
+      "id": "bilangan-umur-ukuran",
+      "title": "Bilangan, Umur, dan Ukuran",
+      "kind": "simulasi",
+      "duration": "13 menit",
+      "ringkas": "Pilih bilangan dua angka, tukar angkanya, lalu kurangkan. Hasilnya selalu bisa ditebak, dan alasannya ada di satu persamaan.",
+      "pola": "matematika",
+      "skrip": "spldv",
+      "soal": [
+        [
+          11,
+          12,
+          13,
+          16
+        ]
+      ],
+      "blocks": [
+        {
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Hasil yang selalu bisa ditebak"
+        },
+        {
+          "type": "tebak",
+          "id": "kelipatan",
+          "question": "<p>Tulis bilangan dua angka, misalnya 83. Tukar angkanya menjadi 38, lalu kurangkan. Hasilnya selalu kelipatan berapa?</p>",
+          "options": [
+            "5",
+            "7",
+            "9"
           ],
-          "answer": "Doni harus membayar sebesar Rp 14.000."
+          "benar": 2,
+          "terbukti": "\\(83 - 38 = 45\\), dan 45 adalah kelipatan 9. Coba bilangan lain di alat berikutnya.",
+          "meleset": "\\(83 - 38 = 45\\). Bilangan 45 memang kelipatan 5, tetapi coba 72: \\(72 - 27 = 45\\), dan 71: \\(71 - 17 = 54\\). Yang selalu cocok hanya 9."
+        },
+        {
+          "type": "alat",
+          "nama": "tukar",
+          "title": "Tukar angkanya",
+          "caption": "<p>Geser kedua angka, lalu baca selisihnya.</p>",
+          "misi": [
+            {
+              "k": "enam",
+              "t": "Temukan bilangan yang selisihnya 36"
+            },
+            {
+              "k": "teka",
+              "t": "Temukan bilangan yang jumlah angkanya 9 dan selisihnya 45"
+            }
+          ]
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Bagaimana menulis \"bilangan dua angka\" dengan huruf?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Angka dan nilainya berbeda"
+        },
+        {
+          "type": "text",
+          "html": "<p>Angka 8 di bilangan 83 bernilai 80. Jadi kalau angka puluhannya \\(p\\) dan satuannya \\(s\\):</p>\n\\[\\text{semula} = 10p + s\\]\n\\[\\text{ditukar} = 10s + p\\]\n<p>Selisihnya \\((10p + s) - (10s + p) = 9p - 9s = 9(p - s)\\). Itu sebabnya selalu kelipatan 9.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Umur bergerak bersama"
+        },
+        {
+          "type": "text",
+          "html": "<p>Setahun lagi semua orang bertambah satu tahun. Karena itu <b>selisih umur tidak pernah berubah</b>, tetapi perbandingannya berubah.</p>"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg class=\"gambar\" viewBox=\"0 0 360 204\" role=\"img\" aria-label=\"Umur anak 7, 14, dan 28 tahun; umur ibu 35, 42, dan 56 tahun. Selisihnya selalu 28 tahun\" font-family=\"var(--font)\">\n<rect x=\"62\" y=\"22\" width=\"30.800000000000004\" height=\"18\" rx=\"4\" fill=\"var(--warn)\"/><rect x=\"62\" y=\"43\" width=\"30.800000000000004\" height=\"18\" rx=\"4\" fill=\"var(--c)\"/><rect x=\"92.80000000000001\" y=\"43\" width=\"123.20000000000002\" height=\"18\" rx=\"4\" fill=\"var(--c)\" fill-opacity=\".4\"/><text x=\"56\" y=\"36\" text-anchor=\"end\" font-size=\"13\" font-weight=\"600\" fill=\"var(--ink)\">anak</text><text x=\"56\" y=\"57\" text-anchor=\"end\" font-size=\"13\" font-weight=\"600\" fill=\"var(--ink)\">ibu</text><text x=\"98.80000000000001\" y=\"36\" text-anchor=\"start\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">7</text><text x=\"222.0\" y=\"57\" text-anchor=\"start\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">35</text><text x=\"154.40000000000003\" y=\"57\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"600\" fill=\"var(--ink)\">selisih 28</text><text x=\"352\" y=\"36\" text-anchor=\"end\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">5 kali</text><rect x=\"62\" y=\"84\" width=\"61.60000000000001\" height=\"18\" rx=\"4\" fill=\"var(--warn)\"/><rect x=\"62\" y=\"105\" width=\"61.60000000000001\" height=\"18\" rx=\"4\" fill=\"var(--c)\"/><rect x=\"123.60000000000001\" y=\"105\" width=\"123.20000000000002\" height=\"18\" rx=\"4\" fill=\"var(--c)\" fill-opacity=\".4\"/><text x=\"56\" y=\"98\" text-anchor=\"end\" font-size=\"13\" font-weight=\"600\" fill=\"var(--ink)\">anak</text><text x=\"56\" y=\"119\" text-anchor=\"end\" font-size=\"13\" font-weight=\"600\" fill=\"var(--ink)\">ibu</text><text x=\"129.60000000000002\" y=\"98\" text-anchor=\"start\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">14</text><text x=\"252.8\" y=\"119\" text-anchor=\"start\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">42</text><text x=\"185.20000000000002\" y=\"119\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"600\" fill=\"var(--ink)\">selisih 28</text><text x=\"352\" y=\"98\" text-anchor=\"end\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">3 kali</text><rect x=\"62\" y=\"146\" width=\"123.20000000000002\" height=\"18\" rx=\"4\" fill=\"var(--warn)\"/><rect x=\"62\" y=\"167\" width=\"123.20000000000002\" height=\"18\" rx=\"4\" fill=\"var(--c)\"/><rect x=\"185.20000000000002\" y=\"167\" width=\"123.20000000000002\" height=\"18\" rx=\"4\" fill=\"var(--c)\" fill-opacity=\".4\"/><text x=\"56\" y=\"160\" text-anchor=\"end\" font-size=\"13\" font-weight=\"600\" fill=\"var(--ink)\">anak</text><text x=\"56\" y=\"181\" text-anchor=\"end\" font-size=\"13\" font-weight=\"600\" fill=\"var(--ink)\">ibu</text><text x=\"191.20000000000002\" y=\"160\" text-anchor=\"start\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">28</text><text x=\"314.40000000000003\" y=\"181\" text-anchor=\"start\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">56</text><text x=\"246.8\" y=\"181\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"600\" fill=\"var(--ink)\">selisih 28</text><text x=\"352\" y=\"160\" text-anchor=\"end\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">2 kali</text>\n</svg>",
+          "caption": "Contoh rekaan. Selisih umur ibu dan anak selalu 28 tahun, padahal perbandingannya turun dari 5 kali menjadi 3 kali, lalu 2 kali."
+        },
+        {
+          "type": "text",
+          "html": "<p>Umur \\(n\\) tahun lagi ditulis \\(u + n\\), dan umur \\(n\\) tahun yang lalu ditulis \\(u - n\\). <b>Semua</b> orang di soal ikut digeser.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Kamus kecil"
+        },
+        {
+          "type": "text",
+          "html": "<table><thead><tr><th>Kalimat</th><th>Persamaan</th></tr></thead><tbody><tr><td>Selisih dua bilangan 6</td><td>\\(x - y = 6\\), dengan \\(x\\) yang lebih besar</td></tr><tr><td>Bilangan pertama 5 lebihnya dari dua kali yang kedua</td><td>\\(x = 2y + 5\\)</td></tr><tr><td>Panjangnya 3&nbsp;cm lebih dari lebarnya</td><td>\\(p = l + 3\\)</td></tr><tr><td>Keliling persegi panjang 40&nbsp;cm</td><td>\\(2p + 2l = 40\\), atau \\(p + l = 20\\)</td></tr><tr><td>Empat tahun lagi, umur A dua kali umur B</td><td>\\(a + 4 = 2(b + 4)\\)</td></tr></tbody></table>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Tiga cerita, satu cara",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Umur ibu dan anak",
+              "question": "<p>Empat tahun yang lalu, umur Bu Ratna 7 kali umur Sinta. Sekarang jumlah umur mereka 48 tahun. Berapa umur mereka sekarang?</p>",
+              "steps": [
+                "<p>Misalkan umur sekarang \\(r\\) untuk Bu Ratna dan \\(s\\) untuk Sinta. Jumlahnya \\(r + s = 48\\).</p>",
+                "<p>Empat tahun yang lalu umur mereka \\(r - 4\\) dan \\(s - 4\\), jadi \\(r - 4 = 7(s - 4)\\).</p>",
+                "<p>Buka kurungnya: \\(r = 7s - 24\\).</p>",
+                "<p>Substitusi ke jumlahnya: \\(7s - 24 + s = 48\\), jadi \\(8s = 72\\) dan \\(s = 9\\).</p>",
+                "<p>Maka \\(r = 48 - 9 = 39\\). Periksa empat tahun yang lalu: 35 dan 5, tepat 7 kali.</p>"
+              ]
+            },
+            {
+              "judul": "Persegi panjang",
+              "question": "<p>Keliling sebuah taman 60&nbsp;m. Panjangnya dua kali lebarnya. Berapa luasnya?</p>",
+              "steps": [
+                "<p>Setengah keliling: \\(p + l =\\) [[30]]</p>",
+                "<p>Karena \\(p = 2l\\), maka \\(3l = 30\\) dan \\(l =\\) [[10]]</p>",
+                "<p>Panjangnya \\(p =\\) [[20]]</p>",
+                "<p>Yang ditanyakan luasnya: [[200]] m².</p>"
+              ]
+            },
+            {
+              "judul": "Dua bilangan",
+              "question": "<p>Jumlah dua bilangan 50. Bilangan yang besar 2 kurangnya dari tiga kali yang kecil. Berapa hasil kali keduanya?</p>",
+              "jawab": "481",
+              "keliru": [
+                {
+                  "jawab": "13",
+                  "html": "Itu bilangan yang kecil. Yang ditanyakan hasil kalinya."
+                },
+                {
+                  "jawab": "37",
+                  "html": "Itu bilangan yang besar. Yang ditanyakan hasil kalinya."
+                },
+                {
+                  "jawab": "24",
+                  "html": "Itu selisihnya."
+                }
+              ],
+              "bahas": "\\(x + y = 50\\) dan \\(x = 3y - 2\\). Substitusi: \\(4y - 2 = 50\\), jadi \\(y = 13\\) dan \\(x = 37\\). Hasil kalinya \\(13 \\times 37 = 481\\)."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Kalimat yang menipu"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Hanya satu orang yang bertambah tua",
+              "salah": "\\(a + 4 = 2b\\)",
+              "benar": "\\(a + 4 = 2(b + 4)\\)",
+              "html": "<p>Empat tahun lagi umur B juga bertambah 4.</p>"
+            },
+            {
+              "judul": "Bilangan dua angka ditulis berdampingan",
+              "salah": "Bilangannya \\(ps\\)",
+              "benar": "Bilangannya \\(10p + s\\)",
+              "html": "<p>\\(ps\\) berarti \\(p \\times s\\). Untuk 83, itu 24.</p>"
+            },
+            {
+              "judul": "Keliling dianggap satu panjang dan satu lebar",
+              "salah": "Keliling 60 berarti \\(p + l = 60\\)",
+              "benar": "Keliling 60 berarti \\(p + l = 30\\)",
+              "html": "<p>Persegi panjang punya dua panjang dan dua lebar.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Jumlah angka sebuah bilangan dua angka adalah 12. Kalau ditukar, bilangannya bertambah 18. Bilangan semula adalah&nbsp;…</p>",
+          "options": {
+            "A": "75",
+            "B": "57",
+            "C": "39",
+            "D": "66"
+          },
+          "answer": "B",
+          "hint": "Bertambah berarti angka satuannya lebih besar. Selisih kedua angkanya \\(18 : 9\\).",
+          "explanation": "\\(s - p = 2\\) dan \\(p + s = 12\\), jadi \\(s = 7\\) dan \\(p = 5\\). Bilangannya 57, dan \\(75 - 57 = 18\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Sekarang umur Pak Hadi 5 kali umur cucunya. Sepuluh tahun lagi umurnya 3 kali umur cucunya. Dengan \\(h\\) dan \\(c\\) umur sekarang, persamaan keduanya adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(h + 10 = 3c\\)",
+            "B": "\\(h = 3(c + 10)\\)",
+            "C": "\\(h + 10 = 3c + 10\\)",
+            "D": "\\(h + 10 = 3(c + 10)\\)"
+          },
+          "answer": "D",
+          "hint": "Sepuluh tahun lagi, siapa saja yang bertambah tua?",
+          "explanation": "Umur keduanya bertambah 10, dan yang dikali 3 adalah umur cucu saat itu: \\(h + 10 = 3(c + 10)\\). Bersama \\(h = 5c\\), hasilnya \\(c = 10\\) dan \\(h = 50\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Dua sudut saling berpelurus. Sudut yang besar 30° lebih dari dua kali yang kecil. Besar sudut yang kecil adalah&nbsp;…</p>",
+          "options": {
+            "A": "50°",
+            "B": "130°",
+            "C": "75°",
+            "D": "20°"
+          },
+          "answer": "A",
+          "hint": "Dua sudut berpelurus jumlahnya 180°.",
+          "explanation": "\\(b + k = 180\\) dan \\(b = 2k + 30\\). Substitusi: \\(3k + 30 = 180\\), jadi \\(k = 50\\) dan \\(b = 130\\). Pilihan 20° muncul kalau jumlahnya dianggap 90°."
         }
       ]
     },
     {
       "id": "ringkasan-peta-konsep",
-      "title": "Rangkuman Bab & Uji Kemahiran Mandiri",
-      "kind": "latihan",
-      "duration": "2 menit",
+      "title": "Rangkuman dan Latihan Campuran",
+      "kind": "simulasi",
+      "duration": "8 menit",
+      "ringkas": "Satu lembar untuk mengingat semuanya, latihan tanpa batas, lalu kuisnya.",
+      "pola": "rangkuman",
       "blocks": [
         {
-          "type": "callout",
-          "variant": "tips",
-          "title": "Strategi Pemecahan Masalah",
-          "html": "<p>Rangkuman metode penyelesaian SPLDV dan paket soal latihan terstruktur.</p>"
+          "type": "bagian",
+          "nama": "Peta konsep",
+          "ikon": "percabangan",
+          "judul": "Pilih cara yang paling pendek"
         },
         {
-          "type": "text",
-          "html": "<p>Setelah menyelesaikan semua pelajaran di bab ini, uji pemahamanmu dengan kuis bab di bawah ini.</p>"
+          "type": "alur",
+          "title": "Dari cerita sampai jawaban",
+          "items": [
+            {
+              "html": "Beri nama dua hal yang belum diketahui"
+            },
+            {
+              "html": "Tulis dua persamaan, lalu rapikan bilangannya"
+            },
+            {
+              "html": "Bandingkan koefisiennya, lalu pilih caranya",
+              "penting": true
+            }
+          ],
+          "cabang": [
+            "Ada huruf yang sendirian: substitusi",
+            "Koefisiennya sudah sama: eliminasi",
+            "Selain itu: campuran"
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Lembar rangkuman",
+          "ikon": "daftar",
+          "judul": "Bisa dicetak",
+          "utama": true
         },
         {
           "type": "cheatsheet",
-          "isMega": false,
-          "title": "Cheat Sheet: SPLDV & Pemodelan Matematika",
-          "subtitle": "Rangkuman metode substitusi, eliminasi, campuran, dan pemodelan soal cerita ekonomi/kehidupan sehari-hari.",
-          "html": "\n<div class=\"cs-grid\">\n  <div class=\"cs-box\">\n    <h4>1. Tiga Metode Penyelesaian SPLDV</h4>\n    <ul>\n      <li><b>Metode Grafik:</b> Menggambar kedua garis; titik perpotongannya adalah solusi \\((x, y)\\).</li>\n      <li><b>Metode Substitusi:</b> Menyatakan satu variabel dalam variabel lain (\\(y = ax + b\\)) lalu memasukkan ke persamaan kedua.</li>\n      <li><b>Metode Campuran (Paling Efisien):</b> Mengeliminasi salah satu variabel terlebih dahulu, lalu menyubstitusikan nilai yang didapat ke persamaan awal.</li>\n    </ul>\n  </div>\n  <div class=\"cs-box\">\n    <h4>2. Pemodelan Soal Cerita</h4>\n    <p>1. Tentukan dua hal yang belum diketahui sebagai variabel \\(x\\) dan \\(y\\).</p>\n    <p>2. Terjemahkan kalimat soal menjadi dua persamaan matematika aljabar.</p>\n    <p>3. Selesaikan dengan metode campuran, lalu kembalikan nilai ke pertanyaan kontekstual.</p>\n  </div>\n</div>\n"
+          "badge": "Lembar rangkuman",
+          "title": "Rangkuman Sistem Persamaan Linear Dua Variabel",
+          "subtitle": "Semua yang perlu diingat dari bab ini dalam satu lembar.",
+          "html": "<div class=\"cs-grid\">\n<div class=\"cs-box\"><h4>Satu persamaan</h4>\\[ax + by = c\\]\n<p>Penyelesaiannya pasangan \\((x, y)\\). Kalau pecahan boleh, banyaknya tak hingga dan membentuk garis lurus.</p></div>\n<div class=\"cs-box\"><h4>Dua persamaan</h4><p>Penyelesaiannya pasangan yang memenuhi <b>keduanya</b>, yaitu titik potong kedua garis.</p></div>\n<div class=\"cs-box\"><h4>Banyak penyelesaian</h4><ul><li>Berpotongan: satu</li><li>Sejajar: tidak ada</li><li>Berimpit: tak hingga</li></ul></div>\n<div class=\"cs-box\"><h4>Grafik</h4><p>Gambar tiap garis dari dua titik: isi \\(x = 0\\), lalu \\(y = 0\\). Baca titik potongnya dan periksa.</p></div>\n<div class=\"cs-box\"><h4>Substitusi</h4><p>Tulis satu huruf sendirian, lalu masukkan ke persamaan <b>satunya</b>. Jangan lupa kurung.</p></div>\n<div class=\"cs-box\"><h4>Eliminasi</h4><p>Samakan koefisiennya. Tanda sama dikurangkan, tanda berlawanan dijumlahkan.</p></div>\n<div class=\"cs-box\"><h4>Cerita</h4><ul><li>Bilangan dua angka: \\(10p + s\\)</li><li>Umur \\(n\\) tahun lagi: \\(u + n\\), untuk semua orang</li><li>Setengah keliling persegi panjang: \\(p + l\\)</li></ul></div>\n</div>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Periksa sebelum mengumpulkan"
+        },
+        {
+          "type": "text",
+          "html": "<table><thead><tr><th>Kesalahan</th><th>Cara menangkapnya</th></tr></thead><tbody><tr><td>Hanya satu huruf yang dijawab</td><td>Penyelesaian selalu sepasang</td></tr><tr><td>Ruas kanan lupa dikali</td><td>Periksa di persamaan asal</td></tr><tr><td>Tanda terbalik saat mengurangkan</td><td>Ubah semua tanda bawah, lalu jumlahkan</td></tr><tr><td>Menjawab \\(x\\), padahal yang ditanyakan jumlahnya</td><td>Baca lagi kalimat terakhir soal</td></tr></tbody></table>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Latihan campuran",
+          "ikon": "papan-cek",
+          "judul": "Berlatih sebanyak yang kamu mau"
+        },
+        {
+          "type": "sim",
+          "src": "sim/eliminasi.html",
+          "title": "Soal acak dengan langkahnya",
+          "height": 520,
+          "caption": "Kerjakan dulu di kertas, baru tekan <b>Langkah berikutnya</b>. Tekan <b>Soal baru</b> untuk soal lain."
+        },
+        {
+          "type": "check",
+          "question": "<p>Penyelesaian dari \\(3x + 5y = 1\\) dan \\(x - 2y = 4\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\((1, 2)\\)",
+            "B": "\\((-2, 1)\\)",
+            "C": "\\((2, -1)\\)",
+            "D": "\\((6, 1)\\)"
+          },
+          "answer": "C",
+          "hint": "Koefisien \\(x\\) di persamaan kedua adalah 1. Cara mana yang cocok?",
+          "explanation": "\\(x = 2y + 4\\), jadi \\(3(2y + 4) + 5y = 1\\) atau \\(11y = -11\\). Maka \\(y = -1\\) dan \\(x = 2\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Untuk nilai \\(k\\) berapa sistem \\(kx + 2y = 5\\) dan \\(6x + 4y = 3\\) <b>tidak</b> punya penyelesaian?</p>",
+          "options": {
+            "A": "12",
+            "B": "6",
+            "C": "4",
+            "D": "3"
+          },
+          "answer": "D",
+          "hint": "Koefisien \\(y\\) yang pertama setengah dari yang kedua.",
+          "explanation": "Supaya sejajar, ruas kiri pertama harus setengah ruas kiri kedua: \\(k = 6 : 2 = 3\\). Ruas kanannya 5, bukan setengah dari 3, jadi garisnya sejajar."
+        },
+        {
+          "type": "check",
+          "question": "<p>Tiket masuk 2 orang dewasa dan 3 anak Rp95.000. Tiket 1 orang dewasa dan 4 anak Rp85.000. Berapa tiket 1 orang dewasa dan 1 anak?</p>",
+          "options": {
+            "A": "Rp40.000",
+            "B": "Rp25.000",
+            "C": "Rp15.000",
+            "D": "Rp36.000"
+          },
+          "answer": "A",
+          "hint": "Kalikan persamaan kedua dengan 2, lalu kurangkan.",
+          "explanation": "\\(2d + 3a = 95\\) dan \\(2d + 8a = 170\\), jadi \\(5a = 75\\) dan \\(a = 15\\). Lalu \\(d = 85 - 4 \\times 15 = 25\\). Jumlahnya \\(25 + 15 = 40\\) ribu rupiah."
+        },
+        {
+          "type": "check",
+          "question": "<p>Perahu melaju 14&nbsp;km/jam searah arus dan 8&nbsp;km/jam melawan arus. Berapa kecepatan arusnya?</p>",
+          "options": {
+            "A": "6&nbsp;km/jam",
+            "B": "3&nbsp;km/jam",
+            "C": "11&nbsp;km/jam",
+            "D": "22&nbsp;km/jam"
+          },
+          "answer": "B",
+          "hint": "Searah arus kecepatannya \\(p + a\\), melawan arus \\(p - a\\).",
+          "explanation": "Kurangkan \\(p - a = 8\\) dari \\(p + a = 14\\): \\(2a = 6\\), jadi \\(a = 3\\). Kecepatan perahunya di air tenang 11&nbsp;km/jam."
         },
         {
           "type": "kuis",
-          "text": "20 soal tentang persamaan dan sistem persamaan linear dua variabel, metode grafik, substitusi, eliminasi, dan soal cerita. Setiap soal dilengkapi pembahasan."
+          "text": "20 soal tentang persamaan dan sistem persamaan linear dua variabel, lengkap dengan pembahasannya."
         }
       ]
     }
