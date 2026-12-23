@@ -1,489 +1,2607 @@
 {
   "title": "Transformasi Fungsi",
-  "summary": "Pergeseran, pencerminan, peregangan, dan pemampatan grafik fungsi linear, kuadrat, dan eksponensial, serta penggunaannya untuk pemodelan.",
+  "summary": "Menggeser, mencerminkan, dan meregangkan grafik fungsi, lalu memakainya untuk menulis rumus lintasan bola, sisa obat, dan suhu teh.",
   "status": "lengkap",
+  "versi": 2,
   "lessons": [
     {
       "id": "tinjauan-fungsi-induk",
-      "title": "Mengenal Keluarga Fungsi Induk (Parent Functions)",
+      "title": "Enam Fungsi Dasar",
       "kind": "simulasi",
-      "duration": "4 menit",
+      "duration": "12 menit",
+      "ringkas": "Enam bentuk kawat ini cukup untuk menggambarkan lintasan bola, tarif ojek, sampai pertumbuhan bakteri. Kenali dulu bentuk asalnya.",
+      "pola": "matematika",
+      "sampul": "gambar/kawat.webp",
+      "skrip": "transformasi",
       "blocks": [
         {
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Kawat mana yang cocok?"
+        },
+        {
+          "type": "image",
+          "src": "gambar/kawat.webp",
+          "alt": "Enam kawat berwarna di atas kertas berkisi, masing-masing dibengkokkan menjadi bentuk yang berbeda",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Bola basket yang dilempar bergerak melengkung: naik, lalu turun lagi.</p>"
+        },
+        {
+          "type": "tebak",
+          "id": "kawat",
+          "question": "<p>Kalau boleh dibalik dan digeser, kawat mana yang paling mirip dengan lintasan bola itu?</p>",
+          "options": [
+            "Kawat biru yang lurus",
+            "Kawat merah yang seperti mangkuk",
+            "Kawat hijau yang seperti huruf V",
+            "Kawat ungu yang makin lama makin curam"
+          ],
+          "benar": 1,
+          "terbukti": "Lintasan bola adalah mangkuk yang dibalik. Di bab ini kamu akan belajar membalik, menggeser, dan menarik grafik seperti itu.",
+          "meleset": "Lintasan bola melengkung halus di puncaknya, dan turunnya sama seperti naiknya. Di antara enam kawat, hanya yang merah begitu."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Telusuri satu per satu"
+        },
+        {
+          "type": "alat",
+          "nama": "keluarga",
+          "title": "Enam grafik dasar",
+          "caption": "<p>Pilih fungsinya, lalu geser \\(x\\). Ada fungsi yang tidak selalu punya nilai.</p>",
+          "misi": [
+            {
+              "k": "akar",
+              "t": "Cari nilai \\(x\\) yang membuat \\(\\sqrt{x}\\) tidak punya nilai"
+            },
+            {
+              "k": "nol",
+              "t": "Cari nilai \\(x\\) yang membuat \\(\\frac1x\\) tidak punya nilai"
+            },
+            {
+              "k": "kecil",
+              "t": "Lihat nilai \\(2^x\\) di \\(x = -4\\). Apakah negatif?"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Bentuknya datang dari rumusnya"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg class=\"gambar\" viewBox=\"0 0 360 276\" role=\"img\" aria-label=\"Enam grafik dasar: garis lurus y = x, parabola y = x², bentuk V y = |x|, akar y = √x yang mulai dari titik asal, eksponen y = 2 pangkat x, dan dua cabang y = 1/x\" font-family=\"var(--font)\">\n<path d=\"M11 113V11M28 113V11M45 113V11M62 113V11M79 113V11M96 113V11M113 113V11M11 113H113M11 96H113M11 79H113M11 62H113M11 45H113M11 28H113M11 11H113\" stroke=\"var(--line)\" fill=\"none\"/><path d=\"M7 62H121M62 117V3\" stroke=\"var(--ink)\" stroke-width=\"1.8\" fill=\"none\"/><path d=\"M11 113L12.1 111.9L13.3 110.7L14.4 109.6L15.5 108.5L16.7 107.3L17.8 106.2L18.9 105.1L20.1 103.9L21.2 102.8L22.3 101.7L23.5 100.5L24.6 99.4L25.7 98.3L26.9 97.1L28 96L29.1 94.9L30.3 93.7L31.4 92.6L32.5 91.5L33.7 90.3L34.8 89.2L35.9 88.1L37.1 86.9L38.2 85.8L39.3 84.7L40.5 83.5L41.6 82.4L42.7 81.3L43.9 80.1L45 79L46.1 77.9L47.3 76.7L48.4 75.6L49.5 74.5L50.7 73.3L51.8 72.2L52.9 71.1L54.1 69.9L55.2 68.8L56.3 67.7L57.5 66.5L58.6 65.4L59.7 64.3L60.9 63.1L62 62L63.1 60.9L64.3 59.7L65.4 58.6L66.5 57.5L67.7 56.3L68.8 55.2L69.9 54.1L71.1 52.9L72.2 51.8L73.3 50.7L74.5 49.5L75.6 48.4L76.7 47.3L77.9 46.1L79 45L80.1 43.9L81.3 42.7L82.4 41.6L83.5 40.5L84.7 39.3L85.8 38.2L86.9 37.1L88.1 35.9L89.2 34.8L90.3 33.7L91.5 32.5L92.6 31.4L93.7 30.3L94.9 29.1L96 28L97.1 26.9L98.3 25.7L99.4 24.6L100.5 23.5L101.7 22.3L102.8 21.2L103.9 20.1L105.1 18.9L106.2 17.8L107.3 16.7L108.5 15.5L109.6 14.4L110.7 13.3L111.9 12.1L113 11\" fill=\"none\" stroke=\"var(--w-d)\" stroke-width=\"3.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"62\" y=\"133\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">y = x</text><path d=\"M129 113V11M146 113V11M163 113V11M180 113V11M197 113V11M214 113V11M231 113V11M129 113H231M129 96H231M129 79H231M129 62H231M129 45H231M129 28H231M129 11H231\" stroke=\"var(--line)\" fill=\"none\"/><path d=\"M125 62H239M180 117V3\" stroke=\"var(--ink)\" stroke-width=\"1.8\" fill=\"none\"/><path d=\"M150.6 11L151.2 13.2L151.9 15.4L152.5 17.6L153.2 19.7L153.8 21.7L154.5 23.7L155.1 25.6L155.8 27.5L156.4 29.4L157.1 31.1L157.8 32.9L158.4 34.6L159.1 36.2L159.7 37.8L160.4 39.3L161 40.8L161.7 42.3L162.3 43.6L163 45L163.6 46.3L164.3 47.5L165 48.7L165.6 49.8L166.3 50.9L166.9 51.9L167.6 52.9L168.2 53.8L168.9 54.7L169.5 55.6L170.2 56.3L170.8 57.1L171.5 57.7L172.1 58.4L172.8 59L173.5 59.5L174.1 60L174.8 60.4L175.4 60.8L176.1 61.1L176.7 61.4L177.4 61.6L178 61.8L178.7 61.9L179.3 62L180 62L180.7 62L181.3 61.9L182 61.8L182.6 61.6L183.3 61.4L183.9 61.1L184.6 60.8L185.2 60.4L185.9 60L186.5 59.5L187.2 59L187.9 58.4L188.5 57.7L189.2 57.1L189.8 56.3L190.5 55.6L191.1 54.7L191.8 53.8L192.4 52.9L193.1 51.9L193.7 50.9L194.4 49.8L195 48.7L195.7 47.5L196.4 46.3L197 45L197.7 43.6L198.3 42.3L199 40.8L199.6 39.3L200.3 37.8L200.9 36.2L201.6 34.6L202.2 32.9L202.9 31.1L203.6 29.4L204.2 27.5L204.9 25.6L205.5 23.7L206.2 21.7L206.8 19.7L207.5 17.6L208.1 15.4L208.8 13.2L209.4 11\" fill=\"none\" stroke=\"var(--w-d)\" stroke-width=\"3.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"180\" y=\"133\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">y = x²</text><path d=\"M247 113V11M264 113V11M281 113V11M298 113V11M315 113V11M332 113V11M349 113V11M247 113H349M247 96H349M247 79H349M247 62H349M247 45H349M247 28H349M247 11H349\" stroke=\"var(--line)\" fill=\"none\"/><path d=\"M243 62H357M298 117V3\" stroke=\"var(--ink)\" stroke-width=\"1.8\" fill=\"none\"/><path d=\"M247 11L298 62L349 11\" fill=\"none\" stroke=\"var(--w-d)\" stroke-width=\"3.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"298\" y=\"133\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">y = |x|</text><path d=\"M11 251V149M28 251V149M45 251V149M62 251V149M79 251V149M96 251V149M113 251V149M11 251H113M11 234H113M11 217H113M11 200H113M11 183H113M11 166H113M11 149H113\" stroke=\"var(--line)\" fill=\"none\"/><path d=\"M7 200H121M62 255V141\" stroke=\"var(--ink)\" stroke-width=\"1.8\" fill=\"none\"/><path d=\"M62 200L62.6 196.9L63.1 195.6L63.7 194.6L64.3 193.8L64.8 193.1L65.4 192.4L66 191.8L66.5 191.2L67.1 190.7L67.7 190.2L68.2 189.7L68.8 189.2L69.4 188.8L69.9 188.4L70.5 188L71.1 187.6L71.6 187.2L72.2 186.8L72.8 186.5L73.3 186.1L73.9 185.8L74.5 185.4L75 185.1L75.6 184.8L76.2 184.5L76.7 184.2L77.3 183.9L77.9 183.6L78.4 183.3L79 183L79.6 182.7L80.1 182.4L80.7 182.2L81.3 181.9L81.8 181.6L82.4 181.4L83 181.1L83.5 180.9L84.1 180.6L84.7 180.4L85.2 180.1L85.8 179.9L86.4 179.6L86.9 179.4L87.5 179.2L88.1 178.9L88.6 178.7L89.2 178.5L89.8 178.3L90.3 178.1L90.9 177.8L91.5 177.6L92 177.4L92.6 177.2L93.2 177L93.7 176.8L94.3 176.6L94.9 176.4L95.4 176.2L96 176L96.6 175.8L97.1 175.6L97.7 175.4L98.3 175.2L98.8 175L99.4 174.8L100 174.6L100.5 174.4L101.1 174.2L101.7 174L102.2 173.8L102.8 173.7L103.4 173.5L103.9 173.3L104.5 173.1L105.1 172.9L105.6 172.8L106.2 172.6L106.8 172.4L107.3 172.2L107.9 172.1L108.5 171.9L109 171.7L109.6 171.6L110.2 171.4L110.7 171.2L111.3 171.1L111.9 170.9L112.4 170.7L113 170.6\" fill=\"none\" stroke=\"var(--w-d)\" stroke-width=\"3.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"62\" cy=\"200\" r=\"5\" fill=\"var(--w-j)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><text stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"62\" y=\"271\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">y = √x</text><path d=\"M129 251V149M146 251V149M163 251V149M180 251V149M197 251V149M214 251V149M231 251V149M129 251H231M129 234H231M129 217H231M129 200H231M129 183H231M129 166H231M129 149H231\" stroke=\"var(--line)\" fill=\"none\"/><path d=\"M125 200H239M180 255V141\" stroke=\"var(--ink)\" stroke-width=\"1.8\" fill=\"none\"/><path d=\"M129 200L231 200\" stroke=\"var(--w-s)\" stroke-width=\"3\" stroke-dasharray=\"6 5\" fill=\"none\"/><path d=\"M129 197.9L129.9 197.8L130.7 197.7L131.6 197.6L132.5 197.6L133.3 197.5L134.2 197.4L135.1 197.3L135.9 197.2L136.8 197.1L137.7 197L138.5 196.9L139.4 196.8L140.3 196.6L141.1 196.5L142 196.4L142.9 196.3L143.7 196.1L144.6 196L145.5 195.8L146.3 195.7L147.2 195.5L148.1 195.4L148.9 195.2L149.8 195L150.7 194.9L151.5 194.7L152.4 194.5L153.2 194.3L154.1 194.1L155 193.9L155.8 193.7L156.7 193.4L157.6 193.2L158.4 192.9L159.3 192.7L160.2 192.4L161 192.2L161.9 191.9L162.8 191.6L163.6 191.3L164.5 191L165.4 190.6L166.2 190.3L167.1 190L168 189.6L168.8 189.2L169.7 188.8L170.6 188.4L171.4 188L172.3 187.6L173.2 187.1L174 186.7L174.9 186.2L175.8 185.7L176.6 185.2L177.5 184.6L178.4 184.1L179.2 183.5L180.1 182.9L181 182.3L181.8 181.7L182.7 181L183.6 180.3L184.4 179.6L185.3 178.9L186.2 178.1L187 177.4L187.9 176.5L188.8 175.7L189.6 174.8L190.5 173.9L191.4 173L192.2 172L193.1 171L194 170L194.8 168.9L195.7 167.8L196.6 166.6L197.4 165.4L198.3 164.2L199.2 162.9L200 161.6L200.9 160.2L201.7 158.7L202.6 157.3L203.5 155.7L204.3 154.1L205.2 152.5L206.1 150.8L206.9 149\" fill=\"none\" stroke=\"var(--w-d)\" stroke-width=\"3.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"180\" y=\"271\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">y = 2ˣ</text><path d=\"M247 251V149M264 251V149M281 251V149M298 251V149M315 251V149M332 251V149M349 251V149M247 251H349M247 234H349M247 217H349M247 200H349M247 183H349M247 166H349M247 149H349\" stroke=\"var(--line)\" fill=\"none\"/><path d=\"M243 200H357M298 255V141\" stroke=\"var(--ink)\" stroke-width=\"1.8\" fill=\"none\"/><path d=\"M247 200L349 200\" stroke=\"var(--w-s)\" stroke-width=\"3\" stroke-dasharray=\"6 5\" fill=\"none\"/><path d=\"M298 251L298 149\" stroke=\"var(--w-s)\" stroke-width=\"3\" stroke-dasharray=\"6 5\" fill=\"none\"/><path d=\"M247 205.7L247.5 205.7L248 205.8L248.5 205.8L249 205.9L249.5 206L250 206L250.5 206.1L251 206.2L251.5 206.2L252 206.3L252.5 206.4L253 206.4L253.5 206.5L254.1 206.6L254.6 206.7L255.1 206.7L255.6 206.8L256.1 206.9L256.6 207L257.1 207.1L257.6 207.1L258.1 207.2L258.6 207.3L259.1 207.4L259.6 207.5L260.1 207.6L260.6 207.7L261.1 207.8L261.6 207.9L262.1 208.1L262.6 208.2L263.1 208.3L263.6 208.4L264.1 208.5L264.6 208.7L265.1 208.8L265.6 208.9L266.1 209.1L266.6 209.2L267.1 209.4L267.7 209.5L268.2 209.7L268.7 209.8L269.2 210L269.7 210.2L270.2 210.4L270.7 210.6L271.2 210.8L271.7 211L272.2 211.2L272.7 211.4L273.2 211.6L273.7 211.9L274.2 212.1L274.7 212.4L275.2 212.7L275.7 213L276.2 213.3L276.7 213.6L277.2 213.9L277.7 214.3L278.2 214.6L278.7 215L279.2 215.4L279.7 215.8L280.2 216.3L280.7 216.8L281.3 217.3L281.8 217.8L282.3 218.4L282.8 219L283.3 219.6L283.8 220.3L284.3 221.1L284.8 221.9L285.3 222.7L285.8 223.7L286.3 224.7L286.8 225.8L287.3 227L287.8 228.3L288.3 229.8L288.8 231.4L289.3 233.3L289.8 235.3L290.3 237.6L290.8 240.3L291.3 243.3L291.8 246.8L292.3 251\" fill=\"none\" stroke=\"var(--w-d)\" stroke-width=\"3.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M303.7 149L304.2 153.2L304.7 156.7L305.2 159.7L305.7 162.4L306.2 164.7L306.7 166.7L307.2 168.6L307.7 170.2L308.2 171.7L308.7 173L309.2 174.2L309.7 175.3L310.2 176.3L310.7 177.3L311.2 178.1L311.7 178.9L312.2 179.7L312.7 180.4L313.2 181L313.7 181.6L314.2 182.2L314.7 182.7L315.3 183.2L315.8 183.7L316.3 184.2L316.8 184.6L317.3 185L317.8 185.4L318.3 185.7L318.8 186.1L319.3 186.4L319.8 186.7L320.3 187L320.8 187.3L321.3 187.6L321.8 187.9L322.3 188.1L322.8 188.4L323.3 188.6L323.8 188.8L324.3 189L324.8 189.2L325.3 189.4L325.8 189.6L326.3 189.8L326.8 190L327.3 190.2L327.8 190.3L328.3 190.5L328.9 190.6L329.4 190.8L329.9 190.9L330.4 191.1L330.9 191.2L331.4 191.3L331.9 191.5L332.4 191.6L332.9 191.7L333.4 191.8L333.9 191.9L334.4 192.1L334.9 192.2L335.4 192.3L335.9 192.4L336.4 192.5L336.9 192.6L337.4 192.7L337.9 192.8L338.4 192.9L338.9 192.9L339.4 193L339.9 193.1L340.4 193.2L340.9 193.3L341.4 193.3L341.9 193.4L342.5 193.5L343 193.6L343.5 193.6L344 193.7L344.5 193.8L345 193.8L345.5 193.9L346 194L346.5 194L347 194.1L347.5 194.2L348 194.2L348.5 194.3L349 194.3\" fill=\"none\" stroke=\"var(--w-d)\" stroke-width=\"3.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"298\" y=\"271\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">y = 1/x</text>\n</svg>",
+          "caption": "Garis hijau putus-putus adalah garis yang terus didekati grafiknya."
+        },
+        {
+          "type": "text",
+          "html": "<p>Akar kuadrat hanya menerima bilangan yang tidak negatif, jadi grafiknya mulai dari \\(x = 0\\). Pembagian dengan nol tidak punya hasil, jadi grafik \\(\\frac1x\\) terputus di sana. Nilai \\(2^x\\) makin kecil ke kiri, tetapi tidak pernah nol.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Nilai yang boleh dan yang muncul"
+        },
+        {
           "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Bentuk Dasar di Balik Banyak Grafik",
-          "html": "<p>Lintasan bola basket, lengkung jembatan, dan antena parabola tampak berbeda, tetapi semuanya parabola y = x² yang digeser, dibalik, atau diregangkan. Dengan mengenali segelintir grafik dasar, kamu bisa membaca dan membuat model untuk banyak keadaan nyata.</p>"
+          "variant": "definisi",
+          "title": "Empat istilah",
+          "html": "<p><b>Fungsi dasar</b> atau fungsi induk adalah bentuk paling sederhana dari satu keluarga fungsi. <b>Daerah asal</b> berisi semua \\(x\\) yang boleh dimasukkan. <b>Daerah hasil</b> berisi semua \\(y\\) yang muncul. <b>Asimtot</b> adalah garis yang terus didekati grafik.</p>"
         },
         {
           "type": "text",
-          "html": "<p><b>Fungsi induk</b> adalah bentuk paling sederhana dari satu keluarga fungsi. Yang paling sering dipakai:</p><ul><li>linear \\(y = x\\): garis lurus melalui titik asal;</li><li>kuadrat \\(y = x^2\\): parabola dengan puncak (0, 0);</li><li>nilai mutlak \\(y = |x|\\): berbentuk V dengan titik sudut (0, 0);</li><li>akar \\(y = \\sqrt x\\): mulai dari (0, 0) ke kanan;</li><li>eksponen \\(y = 2^x\\): selalu positif, asimtot datar y = 0;</li><li>kebalikan \\(y = 1/x\\): dua cabang, asimtot x = 0 dan y = 0.</li></ul><p>Setiap grafik lain di bab ini diperoleh dengan menggeser, mencerminkan, atau meregangkan fungsi induk.</p>"
+          "html": "<table><thead><tr><th>Fungsi dasar</th><th>Daerah asal</th><th>Daerah hasil</th></tr></thead><tbody><tr><td>Linear, \\(x\\)</td><td>semua bilangan real</td><td>semua bilangan real</td></tr><tr><td>Kuadrat, \\(x^2\\)</td><td>semua bilangan real</td><td>\\(y \\ge 0\\)</td></tr><tr><td>Nilai mutlak, \\(\\lvert x\\rvert\\)</td><td>semua bilangan real</td><td>\\(y \\ge 0\\)</td></tr><tr><td>Akar kuadrat, \\(\\sqrt{x}\\)</td><td>\\(x \\ge 0\\)</td><td>\\(y \\ge 0\\)</td></tr><tr><td>Eksponen, \\(2^x\\)</td><td>semua bilangan real</td><td>\\(y &gt; 0\\)</td></tr><tr><td>Kebalikan, \\(\\frac1x\\)</td><td>\\(x \\neq 0\\)</td><td>\\(y \\neq 0\\)</td></tr></tbody></table>"
         },
         {
-          "type": "text",
-          "html": "<p>Untuk memodelkan data, pilih dahulu <b>fungsi dasar</b> yang bentuknya cocok, lalu atur transformasinya.</p><ul><li>Naik lalu turun (lemparan bola, lengkung jembatan): kuadrat dengan a &lt; 0, puncak (h, k).</li><li>Tumbuh atau meluruh dengan faktor tetap (bakteri, radioaktif): eksponensial.</li><li>Berubah dengan laju tetap: linear.</li></ul>"
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Pilih keluarganya",
+          "utama": true
         },
         {
-          "type": "sim",
-          "src": "sim/cocokkan-grafik.html",
-          "title": "Tantangan mencocokkan grafik",
-          "height": 560,
-          "caption": "Atur a, h, dan k sampai grafik biru melewati semua titik merah. Gunakan titik puncak atau asimtot sebagai petunjuk."
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Bertambah sama banyak",
+              "question": "<p>Ongkos ojek Rp2.500 untuk setiap kilometer. Fungsi dasar mana yang cocok?</p>",
+              "steps": [
+                "<p>Setiap jarak bertambah 1&nbsp;km, ongkosnya selalu bertambah Rp2.500.</p>",
+                "<p>Pertambahannya tetap, jadi grafiknya lurus.</p>",
+                "<p>Keluarganya linear: \\(y = 2.500x\\).</p>"
+              ]
+            },
+            {
+              "judul": "Luas ubin persegi",
+              "question": "<p>Panjang sisi ubin persegi adalah \\(x\\) cm. Fungsi dasar mana yang cocok untuk luasnya?</p>",
+              "steps": [
+                "<p>Ubin bersisi 3&nbsp;cm luasnya [[9]] cm².</p>",
+                "<p>Ubin bersisi 6&nbsp;cm luasnya [[36]] cm², jadi sisi dua kali membuat luasnya [[4]] kali.</p>",
+                "<p>Keluarganya [[kuadrat]]: \\(y = x^2\\).</p>"
+              ]
+            },
+            {
+              "judul": "Baca satu titik",
+              "question": "<p>Titik \\((-5, n)\\) terletak pada grafik \\(y = |x|\\). Berapa nilai \\(n\\)?</p>",
+              "jawab": "5",
+              "keliru": [
+                {
+                  "jawab": "-5",
+                  "html": "Nilai mutlak adalah jarak dari nol, jadi tidak pernah negatif."
+                }
+              ],
+              "bahas": "\\(\\lvert -5\\rvert = 5\\), jadi titiknya \\((-5, 5)\\)."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Bentuk yang dikira ada"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Akar dikira punya dua cabang",
+              "salah": "Grafik \\(y = \\sqrt{x}\\) melewati \\((9, 3)\\) dan \\((9, -3)\\)",
+              "benar": "Grafik \\(y = \\sqrt{x}\\) hanya melewati \\((9, 3)\\)",
+              "html": "<p>Tanda akar selalu berarti akar yang tidak negatif.</p>"
+            },
+            {
+              "judul": "Grafik eksponen dikira memotong sumbu x",
+              "salah": "Jauh di kiri, grafik \\(2^x\\) memotong sumbu \\(x\\)",
+              "benar": "Grafik \\(2^x\\) selalu di atas sumbu \\(x\\)",
+              "html": "<p>Nilai \\(2^{-10} = \\frac{1}{1.024}\\) sangat kecil, tetapi tetap positif.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Grafik berbentuk huruf V dengan titik sudut di titik asal adalah grafik fungsi induk ....",
+          "question": "<p>Grafik yang tidak punya titik di sebelah kiri sumbu \\(y\\) adalah&nbsp;…</p>",
           "options": {
-            "A": "y = x²",
-            "B": "y = √x",
-            "C": "y = |x|",
-            "D": "y = 1/x"
+            "A": "\\(y = x^2\\)",
+            "B": "\\(y = \\sqrt{x}\\)",
+            "C": "\\(y = 2^x\\)",
+            "D": "\\(y = \\frac1x\\)"
+          },
+          "answer": "B",
+          "hint": "Fungsi mana yang tidak menerima \\(x\\) negatif?",
+          "explanation": "Akar bilangan negatif bukan bilangan real, jadi grafik \\(y = \\sqrt{x}\\) baru mulai di \\(x = 0\\). Ketiga fungsi lain menerima \\(x\\) negatif."
+        },
+        {
+          "type": "check",
+          "question": "<p>Daerah hasil fungsi \\(y = 5^x\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "semua bilangan real",
+            "B": "\\(y \\ge 0\\)",
+            "C": "\\(y &gt; 0\\)",
+            "D": "\\(x &gt; 0\\)"
           },
           "answer": "C",
-          "explanation": "Nilai mutlak memantulkan bagian negatif ke atas, sehingga grafiknya berbentuk V."
+          "hint": "Bisakah \\(5^x\\) bernilai nol?",
+          "explanation": "\\(5^x\\) selalu positif dan tidak pernah nol. Pilihan \\(x &gt; 0\\) berbicara tentang daerah asal, bukan daerah hasil."
+        },
+        {
+          "type": "check",
+          "question": "<p>Jarak dua kota 240&nbsp;km. Waktu tempuhnya \\(t = \\frac{240}{v}\\) jam untuk kelajuan \\(v\\) km/jam. Fungsi dasarnya adalah&nbsp;…</p>",
+          "options": {
+            "A": "linear",
+            "B": "kuadrat",
+            "C": "eksponen",
+            "D": "kebalikan"
+          },
+          "answer": "D",
+          "hint": "Lihat letak \\(v\\) di rumusnya.",
+          "explanation": "Variabelnya menjadi penyebut, sama seperti \\(\\frac1x\\). Kelajuan dua kali membuat waktunya tinggal separuh."
         }
       ]
     },
     {
       "id": "translasi-vertikal-fungsi",
-      "title": "Translasi Vertikal: Efek Grafik y = f(x) + d",
-      "kind": "artikel",
-      "duration": "3 menit",
+      "title": "Menggeser ke Atas dan ke Bawah",
+      "kind": "simulasi",
+      "duration": "11 menit",
+      "ringkas": "Untaian lampu yang dipasang lebih tinggi tetap melengkung sama. Di rumusnya, yang berubah hanya satu bilangan di ujung.",
+      "pola": "matematika",
+      "sampul": "gambar/dua-untaian.webp",
+      "skrip": "transformasi",
+      "soal": [
+        [
+          2,
+          6
+        ]
+      ],
       "blocks": [
         {
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Dua untaian yang sama"
+        },
+        {
+          "type": "image",
+          "src": "gambar/dua-untaian.webp",
+          "alt": "Dua untaian lampu dengan lengkungan yang sama di halaman saat senja; yang satu dipasang lebih tinggi",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Kedua untaian lampu ini sama panjang dan sama lengkungnya. Bedanya hanya tinggi pemasangannya.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Kalau untaian bawah mengikuti \\(y = f(x)\\), apa rumus untaian atas?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Naikkan untaiannya"
+        },
+        {
+          "type": "alat",
+          "nama": "naik",
+          "title": "Pindahkan ke atas dan ke bawah",
+          "caption": "<p>Perhatikan titik jingga dan bilangan di ujung rumusnya.</p>",
+          "misi": [
+            {
+              "k": "tiga",
+              "t": "Buat titik terendah untaian setinggi 3"
+            },
+            {
+              "k": "satu",
+              "t": "Buat kedua ujung untaian setinggi 1"
+            },
+            {
+              "k": "asimtot",
+              "t": "Pada grafik \\(2^x\\), buat asimtotnya menjadi \\(y = -2\\)"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Setiap nilai berubah sama banyak"
+        },
+        {
+          "type": "text",
+          "html": "<table><thead><tr><th class=\"tengah\">\\(x\\)</th><th class=\"tengah\">\\(-2\\)</th><th class=\"tengah\">\\(-1\\)</th><th class=\"tengah\">\\(0\\)</th><th class=\"tengah\">\\(1\\)</th><th class=\"tengah\">\\(2\\)</th></tr></thead><tbody><tr><td class=\"tengah\">\\(x^2\\)</td><td class=\"tengah\">\\(4\\)</td><td class=\"tengah\">\\(1\\)</td><td class=\"tengah\">\\(0\\)</td><td class=\"tengah\">\\(1\\)</td><td class=\"tengah\">\\(4\\)</td></tr><tr><td class=\"tengah\">\\(x^2 - 2\\)</td><td class=\"tengah\">\\(2\\)</td><td class=\"tengah\">\\(-1\\)</td><td class=\"tengah\">\\(-2\\)</td><td class=\"tengah\">\\(-1\\)</td><td class=\"tengah\">\\(2\\)</td></tr></tbody></table>\n<p>Untuk \\(x\\) yang sama, setiap nilainya berkurang 2. Jadi setiap titik turun 2 satuan, dan bentuknya tidak berubah.</p>"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg class=\"gambar\" viewBox=\"0 0 360 228\" role=\"img\" aria-label=\"Parabola y = x² dan y = x² − 2. Lima anak panah tegak yang sama panjang, masing-masing 2 satuan ke bawah\" font-family=\"var(--font)\">\n<path d=\"M36 217V27M72 217V27M108 217V27M144 217V27M180 217V27M216 217V27M252 217V27M288 217V27M324 217V27M36 217H324M36 198H324M36 179H324M36 160H324M36 141H324M36 122H324M36 103H324M36 84H324M36 65H324M36 46H324M36 27H324\" stroke=\"var(--line)\" fill=\"none\"/><path d=\"M32 160H332M180 221V19\" stroke=\"var(--ink)\" stroke-width=\"1.8\" fill=\"none\"/><text stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"330\" y=\"153\" text-anchor=\"end\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">x</text><text stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"187\" y=\"30\" text-anchor=\"start\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">y</text><path d=\"M85 27.6L87.1 33.5L89.3 39.3L91.4 45L93.6 50.6L95.8 56L97.9 61.2L100.1 66.4L102.2 71.4L104.4 76.2L106.6 80.9L108.7 85.5L110.9 90L113 94.3L115.2 98.4L117.4 102.5L119.5 106.4L121.7 110.1L123.8 113.8L126 117.2L128.2 120.6L130.3 123.8L132.5 126.9L134.6 129.8L136.8 132.6L139 135.3L141.1 137.8L143.3 140.2L145.4 142.5L147.6 144.6L149.8 146.6L151.9 148.4L154.1 150.2L156.2 151.7L158.4 153.2L160.6 154.5L162.7 155.6L164.9 156.6L167 157.5L169.2 158.3L171.4 158.9L173.5 159.4L175.7 159.7L177.8 159.9L180 160L182.2 159.9L184.3 159.7L186.5 159.4L188.6 158.9L190.8 158.3L193 157.5L195.1 156.6L197.3 155.6L199.4 154.5L201.6 153.2L203.8 151.7L205.9 150.2L208.1 148.4L210.2 146.6L212.4 144.6L214.6 142.5L216.7 140.2L218.9 137.8L221 135.3L223.2 132.6L225.4 129.8L227.5 126.9L229.7 123.8L231.8 120.6L234 117.2L236.2 113.8L238.3 110.1L240.5 106.4L242.6 102.5L244.8 98.4L247 94.3L249.1 90L251.3 85.5L253.4 80.9L255.6 76.2L257.8 71.4L259.9 66.4L262.1 61.2L264.2 56L266.4 50.6L268.6 45L270.7 39.3L272.9 33.5L275 27.6\" fill=\"none\" stroke=\"var(--muted)\" stroke-width=\"2.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"6 5\"/><path d=\"M72 27L74.4 34.5L76.8 41.9L79.2 49L81.6 56L84 62.9L86.4 69.6L88.8 76.1L91.2 82.4L93.6 88.6L96 94.6L98.4 100.4L100.8 106L103.2 111.5L105.6 116.8L108 122L110.4 127L112.8 131.8L115.2 136.4L117.6 140.9L120 145.2L122.4 149.4L124.8 153.3L127.2 157.1L129.6 160.8L132 164.2L134.4 167.5L136.8 170.6L139.2 173.6L141.6 176.4L144 179L146.4 181.4L148.8 183.7L151.2 185.8L153.6 187.8L156 189.6L158.4 191.2L160.8 192.6L163.2 193.9L165.6 195L168 195.9L170.4 196.6L172.8 197.2L175.2 197.7L177.6 197.9L180 198L182.4 197.9L184.8 197.7L187.2 197.2L189.6 196.6L192 195.9L194.4 195L196.8 193.9L199.2 192.6L201.6 191.2L204 189.6L206.4 187.8L208.8 185.8L211.2 183.7L213.6 181.4L216 179L218.4 176.4L220.8 173.6L223.2 170.6L225.6 167.5L228 164.2L230.4 160.8L232.8 157.1L235.2 153.3L237.6 149.4L240 145.2L242.4 140.9L244.8 136.4L247.2 131.8L249.6 127L252 122L254.4 116.8L256.8 111.5L259.2 106L261.6 100.4L264 94.6L266.4 88.6L268.8 82.4L271.2 76.1L273.6 69.6L276 62.9L278.4 56L280.8 49L283.2 41.9L285.6 34.5L288 27\" fill=\"none\" stroke=\"var(--w-d)\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"72\" y=\"176\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"600\" fill=\"var(--muted)\">−3</text><text stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"108\" y=\"176\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"600\" fill=\"var(--muted)\">−2</text><text stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"252\" y=\"176\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"600\" fill=\"var(--muted)\">2</text><text stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"288\" y=\"176\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"600\" fill=\"var(--muted)\">3</text><text stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"174\" y=\"126.5\" text-anchor=\"end\" font-size=\"12\" font-weight=\"600\" fill=\"var(--muted)\">2</text><text stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"174\" y=\"88.5\" text-anchor=\"end\" font-size=\"12\" font-weight=\"600\" fill=\"var(--muted)\">4</text><text stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"174\" y=\"50.5\" text-anchor=\"end\" font-size=\"12\" font-weight=\"600\" fill=\"var(--muted)\">6</text><path d=\"M108 84L108 119\" stroke=\"var(--w-j)\" stroke-width=\"2.4\" fill=\"none\"/><path d=\"M108 127L103.6 119L112.4 119Z\" fill=\"var(--w-j)\"/><circle cx=\"108\" cy=\"84\" r=\"4.5\" fill=\"var(--muted)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><circle cx=\"108\" cy=\"122\" r=\"5.5\" fill=\"var(--w-j)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><path d=\"M144 141L144 176\" stroke=\"var(--w-j)\" stroke-width=\"2.4\" fill=\"none\"/><path d=\"M144 184L139.6 176L148.4 176Z\" fill=\"var(--w-j)\"/><circle cx=\"144\" cy=\"141\" r=\"4.5\" fill=\"var(--muted)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><circle cx=\"144\" cy=\"179\" r=\"5.5\" fill=\"var(--w-j)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><path d=\"M180 160L180 195\" stroke=\"var(--w-j)\" stroke-width=\"2.4\" fill=\"none\"/><path d=\"M180 203L175.6 195L184.4 195Z\" fill=\"var(--w-j)\"/><circle cx=\"180\" cy=\"160\" r=\"4.5\" fill=\"var(--muted)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><circle cx=\"180\" cy=\"198\" r=\"5.5\" fill=\"var(--w-j)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><path d=\"M216 141L216 176\" stroke=\"var(--w-j)\" stroke-width=\"2.4\" fill=\"none\"/><path d=\"M216 184L211.6 176L220.4 176Z\" fill=\"var(--w-j)\"/><circle cx=\"216\" cy=\"141\" r=\"4.5\" fill=\"var(--muted)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><circle cx=\"216\" cy=\"179\" r=\"5.5\" fill=\"var(--w-j)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><path d=\"M252 84L252 119\" stroke=\"var(--w-j)\" stroke-width=\"2.4\" fill=\"none\"/><path d=\"M252 127L247.6 119L256.4 119Z\" fill=\"var(--w-j)\"/><circle cx=\"252\" cy=\"84\" r=\"4.5\" fill=\"var(--muted)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><circle cx=\"252\" cy=\"122\" r=\"5.5\" fill=\"var(--w-j)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><text stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"260.6\" y=\"35.5\" text-anchor=\"end\" font-size=\"14\" font-weight=\"700\" fill=\"var(--muted)\">y = x²</text><text stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"354\" y=\"89.7\" text-anchor=\"end\" font-size=\"14\" font-weight=\"700\" fill=\"var(--w-d)\">y = x² − 2</text>\n</svg>",
+          "caption": "Semua garis jingganya sama panjang."
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Bilangan di luar"
+        },
+        {
           "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Termometer yang Salah Kalibrasi",
-          "html": "<p>Sebuah termometer selalu menunjukkan 2 °C lebih tinggi daripada suhu sebenarnya. Jika grafik suhu sebenarnya terhadap waktu digambar bersama grafik bacaan termometer, bentuknya sama persis, hanya bergeser 2 satuan ke atas. Menambah konstanta pada fungsi menggeser grafiknya secara vertikal.</p>"
+          "variant": "rumus",
+          "title": "Pergeseran vertikal",
+          "html": "\\[y = f(x) + k\\]\n<p>Kalau \\(k\\) positif, grafiknya naik \\(k\\) satuan. Kalau \\(k\\) negatif, grafiknya turun. Titik \\((p, q)\\) pindah ke \\((p, q + k)\\).</p>"
         },
         {
           "type": "text",
-          "html": "<p>Di kelas IX kamu menggeser bangun datar. Grafik fungsi pun dapat digeser tanpa mengubah bentuknya. Kita mulai dari <b>fungsi dasar</b> seperti y = x, y = x², dan y = 2ˣ.</p>"
+          "html": "<p>Pergeseran disebut juga <b>translasi</b>. Daerah asalnya tetap, sedangkan daerah hasil dan asimtot datarnya ikut naik atau turun.</p>"
         },
         {
-          "type": "text",
-          "html": "<p>Grafik \\(y = f(x) + k\\) adalah grafik \\(y = f(x)\\) yang digeser <b>k satuan ke atas</b> jika k &gt; 0, atau ke bawah jika k &lt; 0. Setiap titik (p, q) berpindah ke (p, q + k). Asimtot datar juga ikut bergeser k satuan.</p>"
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Tulis rumus barunya",
+          "utama": true
         },
         {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Gambarkan perubahan dari \\(y = x^2\\) ke \\(y = x^2 + 3\\). Ke mana titik (2, 4) berpindah?</p>",
-          "steps": [
-            "Setiap nilai y bertambah 3, jadi grafik bergeser 3 satuan ke atas.",
-            "Titik (2, 4) berpindah ke (2, 7); puncak (0, 0) ke (0, 3)."
-          ],
-          "answer": "Geser 3 ke atas; (2, 4) menjadi (2, 7)"
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Digeser ke atas",
+              "question": "<p>Grafik \\(y = 4^x\\) digeser 2 satuan ke atas. Tentukan rumus dan asimtotnya.</p>",
+              "steps": [
+                "<p>Naik 2 berarti \\(k = 2\\), dan ditulis di luar pangkat.</p>",
+                "<p>Rumusnya \\(y = 4^x + 2\\).</p>",
+                "<p>Asimtotnya ikut naik, dari \\(y = 0\\) ke \\(y = 2\\).</p>"
+              ]
+            },
+            {
+              "judul": "Digeser ke bawah",
+              "question": "<p>Grafik \\(y = \\frac1x\\) digeser 4 satuan ke bawah.</p>",
+              "steps": [
+                "<p>Turun 4 berarti \\(k =\\) [[-4]].</p>",
+                "<p>Rumusnya \\(y = \\frac1x - 4\\), dan asimtot datarnya \\(y =\\) [[-4]].</p>",
+                "<p>Titik \\((1, 1)\\) pindah ke \\((1,\\) [[-3]]\\()\\).</p>"
+              ]
+            },
+            {
+              "judul": "Ikuti satu titik",
+              "question": "<p>Titik \\((3, 7)\\) terletak pada grafik \\(y = f(x)\\). Pada grafik \\(y = f(x) - 9\\), titik itu pindah ke \\((3, n)\\). Berapa nilai \\(n\\)?</p>",
+              "jawab": "-2",
+              "keliru": [
+                {
+                  "jawab": "16",
+                  "html": "Tandanya kurang, jadi titiknya turun."
+                },
+                {
+                  "jawab": "2",
+                  "html": "\\(7 - 9\\) hasilnya negatif."
+                }
+              ],
+              "bahas": "\\(n = 7 - 9 = -2\\)."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Di luar atau di dalam"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Ditambahkan di dalam kurung",
+              "salah": "\\(x^2\\) digeser 3 ke atas menjadi \\((x + 3)^2\\)",
+              "benar": "\\(x^2\\) digeser 3 ke atas menjadi \\(x^2 + 3\\)",
+              "html": "<p>Yang bertambah adalah nilai \\(y\\), jadi bilangannya ditulis di luar.</p>"
+            },
+            {
+              "judul": "Bilangannya ada di ruas kiri",
+              "salah": "Grafik \\(y - 2 = x^2\\) didapat dengan menurunkan \\(x^2\\) sejauh 2",
+              "benar": "Grafik \\(y - 2 = x^2\\) didapat dengan menaikkan \\(x^2\\) sejauh 2",
+              "html": "<p>Sendirikan \\(y\\) dulu: \\(y = x^2 + 2\\).</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Grafik y = |x| digeser 5 satuan ke atas. Fungsi hasilnya adalah ....",
+          "question": "<p>Grafik \\(y = \\sqrt{x}\\) digeser 3 satuan ke bawah. Titik pangkalnya sekarang di&nbsp;…</p>",
           "options": {
-            "A": "y = |x + 5|",
-            "B": "y = |x| + 5",
-            "C": "y = |x − 5|",
-            "D": "y = 5|x|"
+            "A": "\\((-3, 0)\\)",
+            "B": "\\((3, 0)\\)",
+            "C": "\\((0, 3)\\)",
+            "D": "\\((0, -3)\\)"
+          },
+          "answer": "D",
+          "hint": "Pangkal \\(\\sqrt{x}\\) ada di \\((0, 0)\\), dan yang berubah hanya tingginya.",
+          "explanation": "Rumusnya menjadi \\(y = \\sqrt{x} - 3\\). Di \\(x = 0\\) nilainya \\(-3\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Grafik \\(y = x^2 - 1\\) digeser 6 satuan ke atas. Rumusnya menjadi&nbsp;…</p>",
+          "options": {
+            "A": "\\(y = x^2 + 5\\)",
+            "B": "\\(y = x^2 - 7\\)",
+            "C": "\\(y = (x + 6)^2 - 1\\)",
+            "D": "\\(y = x^2 + 6\\)"
+          },
+          "answer": "A",
+          "hint": "Tambahkan 6 ke seluruh rumusnya.",
+          "explanation": "\\(x^2 - 1 + 6 = x^2 + 5\\). Puncaknya naik dari \\(-1\\) ke 5."
+        },
+        {
+          "type": "check",
+          "question": "<p>Daerah hasil \\(y = |x| + 4\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(y \\ge 0\\)",
+            "B": "\\(y \\ge 4\\)",
+            "C": "\\(y \\ge -4\\)",
+            "D": "\\(x \\ge 4\\)"
           },
           "answer": "B",
-          "explanation": "Geser vertikal: tambahkan 5 pada f(x)."
+          "hint": "Nilai terkecil \\(|x|\\) adalah 0.",
+          "explanation": "Nilai terkecilnya \\(0 + 4 = 4\\), dan semua nilai di atasnya juga muncul."
         }
       ]
     },
     {
       "id": "translasi-horizontal-fungsi",
-      "title": "Translasi Horizontal: Efek Grafik y = f(x - c)",
-      "kind": "artikel",
-      "duration": "3 menit",
+      "title": "Menggeser ke Kanan dan ke Kiri",
+      "kind": "simulasi",
+      "duration": "12 menit",
+      "ringkas": "Kalau jam ramainya mundur satu jam, rumusnya justru memakai tanda kurang. Di sinilah tanda paling sering tertukar.",
+      "pola": "matematika",
+      "sampul": "gambar/stasiun.webp",
+      "skrip": "transformasi",
+      "soal": [
+        [
+          1
+        ]
+      ],
       "blocks": [
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Jadwal yang Mundur Satu Jam",
-          "html": "<p>Grafik banyak penumpang kereta terhadap jam pada hari kerja punya puncak pukul 7 pagi. Saat jam masuk kantor dimundurkan satu jam, bentuk grafiknya tetap, tetapi puncaknya bergeser ke pukul 8. Pergeseran pada sumbu mendatar ini ditulis dengan mengganti x menjadi x − 1.</p>"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Jadwal yang mundur satu jam"
+        },
+        {
+          "type": "image",
+          "src": "gambar/stasiun.webp",
+          "alt": "Peron pagi hari: penumpang mengantre di samping kereta, dan jam gantung menunjukkan pukul tujuh",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
         },
         {
           "type": "text",
-          "html": "<p>Grafik \\(y = f(x - h)\\) adalah grafik \\(y = f(x)\\) yang digeser <b>h satuan ke kanan</b> jika h &gt; 0, atau ke kiri jika h &lt; 0. Setiap titik (p, q) berpindah ke (p + h, q). Perhatikan tandanya: f(x − 2) bergeser ke kanan, f(x + 2) ke kiri. Asimtot tegak ikut bergeser h satuan.</p>"
+          "html": "<p>Banyak orang di sebuah stasiun pada pukul \\(t\\) adalah \\(f(t)\\), dan paling ramai pukul 7. Hari ini semua jadwal mundur satu jam, jadi paling ramai pukul 8.</p>"
+        },
+        {
+          "type": "tebak",
+          "id": "jam",
+          "question": "<p>Rumus mana yang cocok untuk hari ini?</p>",
+          "options": [
+            "\\(f(t) + 1\\)",
+            "\\(f(t + 1)\\)",
+            "\\(f(t - 1)\\)",
+            "\\(f(t) - 1\\)"
+          ],
+          "benar": 2,
+          "terbukti": "Keadaan pukul 8 hari ini sama dengan keadaan pukul 7 biasanya: \\(f(8 - 1) = f(7)\\).",
+          "meleset": "Coba masukkan \\(t = 8\\). Hasilnya harus sama dengan puncak biasanya, \\(f(7)\\), jadi rumusnya \\(f(t - 1)\\)."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Geser, lalu baca tandanya"
+        },
+        {
+          "type": "alat",
+          "nama": "samping",
+          "title": "Geser ke kanan dan ke kiri",
+          "caption": "<p>Perhatikan kapan isi kurungnya bernilai nol.</p>",
+          "misi": [
+            {
+              "k": "empat",
+              "t": "Pindahkan puncak parabola ke \\(x = 4\\)"
+            },
+            {
+              "k": "lewat",
+              "t": "Geser parabola sampai melewati titik \\((-5, 4)\\)"
+            },
+            {
+              "k": "akar",
+              "t": "Buat grafik \\(\\sqrt{x}\\) berpangkal di \\(x = -2\\)"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Nilai yang sama muncul belakangan"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg class=\"gambar\" viewBox=\"0 0 360 220\" role=\"img\" aria-label=\"Banyak orang di stasiun menurut jam. Kurva hari ini sama bentuknya, tetapi setiap titiknya satu jam lebih ke kanan\" font-family=\"var(--font)\">\n<path d=\"M30 176H350\" stroke=\"var(--ink)\" stroke-width=\"1.8\"/><path d=\"M40 172V180\" stroke=\"var(--ink)\" stroke-width=\"1.8\"/><text stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"40\" y=\"196\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">5</text><path d=\"M86 172V180\" stroke=\"var(--ink)\" stroke-width=\"1.8\"/><text stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"86\" y=\"196\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">6</text><path d=\"M132 172V180\" stroke=\"var(--ink)\" stroke-width=\"1.8\"/><text stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"132\" y=\"196\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">7</text><path d=\"M178 172V180\" stroke=\"var(--ink)\" stroke-width=\"1.8\"/><text stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"178\" y=\"196\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">8</text><path d=\"M224 172V180\" stroke=\"var(--ink)\" stroke-width=\"1.8\"/><text stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"224\" y=\"196\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">9</text><path d=\"M270 172V180\" stroke=\"var(--ink)\" stroke-width=\"1.8\"/><text stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"270\" y=\"196\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">10</text><path d=\"M316 172V180\" stroke=\"var(--ink)\" stroke-width=\"1.8\"/><text stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"316\" y=\"196\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">11</text><text stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"190\" y=\"214\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">pukul (t)</text><path d=\"M40 165.9L43.2 165.9L46.4 165.8L49.7 165.7L52.9 165.6L56.1 165.3L59.3 164.9L62.5 164.4L65.8 163.6L69 162.5L72.2 160.9L75.4 158.9L78.6 156.2L81.9 152.7L85.1 148.3L88.3 142.9L91.5 136.4L94.7 128.8L98 120.1L101.2 110.5L104.4 100.1L107.6 89.2L110.8 78.2L114.1 67.6L117.3 57.7L120.5 49L123.7 42L126.9 37L130.2 34.4L133.4 34.1L136.6 35L139.8 36.9L143 39.6L146.3 43.3L149.5 47.7L152.7 52.7L155.9 58.4L159.1 64.5L162.4 71L165.6 77.8L168.8 84.6L172 91.5L175.2 98.3L178.5 105L181.7 111.4L184.9 117.4L188.1 123.2L191.3 128.5L194.6 133.4L197.8 137.9L201 141.9L204.2 145.5L207.4 148.7L210.7 151.5L213.9 154L217.1 156.1L220.3 157.9L223.5 159.4L226.8 160.7L230 161.7L233.2 162.6L236.4 163.3L239.6 163.9L242.9 164.4L246.1 164.7L249.3 165L252.5 165.3L255.7 165.4L259 165.6L262.2 165.7L265.4 165.8L268.6 165.8L271.8 165.9L275.1 165.9L278.3 165.9L281.5 166L284.7 166L287.9 166L291.2 166L294.4 166L297.6 166L300.8 166L304 166L307.3 166L310.5 166L313.7 166L316.9 166L320.1 166L323.4 166L326.6 166L329.8 166\" fill=\"none\" stroke=\"var(--muted)\" stroke-width=\"2.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"6 5\"/><path d=\"M40 166L43.2 166L46.4 166L49.7 166L52.9 166L56.1 166L59.3 166L62.5 166L65.8 166L69 166L72.2 166L75.4 166L78.6 166L81.9 166L85.1 165.9L88.3 165.9L91.5 165.9L94.7 165.8L98 165.6L101.2 165.4L104.4 165.1L107.6 164.6L110.8 163.8L114.1 162.8L117.3 161.4L120.5 159.5L123.7 157L126.9 153.7L130.2 149.6L133.4 144.5L136.6 138.3L139.8 131.1L143 122.7L146.3 113.3L149.5 103.1L152.7 92.4L155.9 81.4L159.1 70.6L162.4 60.4L165.6 51.3L168.8 43.8L172 38.2L175.2 34.9L178.5 34L181.7 34.6L184.9 36.2L188.1 38.7L191.3 42.1L194.6 46.3L197.8 51.2L201 56.7L204.2 62.8L207.4 69.2L210.7 75.8L213.9 82.7L217.1 89.6L220.3 96.4L223.5 103.1L226.8 109.6L230 115.7L233.2 121.6L236.4 127L239.6 132L242.9 136.6L246.1 140.8L249.3 144.5L252.5 147.9L255.7 150.8L259 153.3L262.2 155.5L265.4 157.4L268.6 159L271.8 160.3L275.1 161.4L278.3 162.4L281.5 163.1L284.7 163.7L287.9 164.2L291.2 164.6L294.4 165L297.6 165.2L300.8 165.4L304 165.5L307.3 165.7L310.5 165.8L313.7 165.8L316.9 165.9L320.1 165.9L323.4 165.9L326.6 166L329.8 166\" fill=\"none\" stroke=\"var(--w-d)\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M107.1 107.6L133.1 107.6\" stroke=\"var(--w-j)\" stroke-width=\"2.4\" fill=\"none\"/><path d=\"M141.1 107.6L133.1 112L133.1 103.2Z\" fill=\"var(--w-j)\"/><circle cx=\"102.1\" cy=\"107.6\" r=\"5\" fill=\"var(--muted)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><circle cx=\"148.1\" cy=\"107.6\" r=\"6\" fill=\"var(--w-j)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><path d=\"M137 34L163 34\" stroke=\"var(--w-j)\" stroke-width=\"2.4\" fill=\"none\"/><path d=\"M171 34L163 38.4L163 29.6Z\" fill=\"var(--w-j)\"/><circle cx=\"132\" cy=\"34\" r=\"5\" fill=\"var(--muted)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><circle cx=\"178\" cy=\"34\" r=\"6\" fill=\"var(--w-j)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><path d=\"M185.3 108.7L211.3 108.7\" stroke=\"var(--w-j)\" stroke-width=\"2.4\" fill=\"none\"/><path d=\"M219.3 108.7L211.3 113.1L211.3 104.3Z\" fill=\"var(--w-j)\"/><circle cx=\"180.3\" cy=\"108.7\" r=\"5\" fill=\"var(--muted)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><circle cx=\"226.3\" cy=\"108.7\" r=\"6\" fill=\"var(--w-j)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><text stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"126\" y=\"22\" text-anchor=\"end\" font-size=\"14\" font-weight=\"700\" fill=\"var(--muted)\">biasanya f(t)</text><text stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"182\" y=\"22\" text-anchor=\"start\" font-size=\"14\" font-weight=\"700\" fill=\"var(--w-d)\">hari ini f(t − 1)</text>\n</svg>",
+          "caption": "Setiap keramaian terjadi satu jam lebih lambat, dengan banyak orang yang sama."
+        },
+        {
+          "type": "text",
+          "html": "<table><thead><tr><th class=\"tengah\">\\(x\\)</th><th class=\"tengah\">\\(-1\\)</th><th class=\"tengah\">\\(0\\)</th><th class=\"tengah\">\\(1\\)</th><th class=\"tengah\">\\(2\\)</th><th class=\"tengah\">\\(3\\)</th><th class=\"tengah\">\\(4\\)</th></tr></thead><tbody><tr><td class=\"tengah\">\\(x^2\\)</td><td class=\"tengah\">\\(1\\)</td><td class=\"tengah\">\\(0\\)</td><td class=\"tengah\">\\(1\\)</td><td class=\"tengah\">\\(4\\)</td><td class=\"tengah\">\\(9\\)</td><td class=\"tengah\">\\(16\\)</td></tr><tr><td class=\"tengah\">\\((x - 2)^2\\)</td><td class=\"tengah\">\\(9\\)</td><td class=\"tengah\">\\(4\\)</td><td class=\"tengah\">\\(1\\)</td><td class=\"tengah\">\\(0\\)</td><td class=\"tengah\">\\(1\\)</td><td class=\"tengah\">\\(4\\)</td></tr></tbody></table>\n<p>Nilai 0 yang semula di \\(x = 0\\) sekarang muncul di \\(x = 2\\), karena di sanalah isi kurungnya nol. Nilai lain juga pindah 2 satuan ke kanan.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Bilangan di dalam"
         },
         {
           "type": "callout",
-          "variant": "awas",
-          "title": "Tanda pada geser horizontal",
-          "html": "<p>y = (x − 2)² bergeser ke <b>kanan</b>, bukan ke kiri. Alasannya: agar nilai di dalam kurung sama dengan nilai di titik puncak lama (0), x harus 2.</p>"
+          "variant": "rumus",
+          "title": "Pergeseran horizontal",
+          "html": "\\[y = f(x - h)\\]\n<p>Kalau \\(h\\) positif, grafiknya pindah \\(h\\) satuan ke kanan. Kalau \\(h\\) negatif, ke kiri. Titik \\((p, q)\\) pindah ke \\((p + h, q)\\).</p>"
         },
         {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Fungsi y = 2ˣ digeser 3 satuan ke kiri dan 1 satuan ke bawah. Tentukan fungsinya dan asimtot datarnya.</p>",
-          "steps": [
-            "Ke kiri 3: ganti x dengan x + 3 → y = 2^(x + 3).",
-            "Ke bawah 1: y = 2^(x + 3) − 1.",
-            "Asimtot datar y = 0 ikut bergeser menjadi y = −1."
-          ],
-          "answer": "y = 2^(x + 3) − 1, asimtot y = −1"
+          "type": "text",
+          "html": "<p>Contohnya, \\(f(x + 6) = f(x - (-6))\\), jadi grafiknya pindah 6 satuan ke <b>kiri</b>. Daerah asal dan asimtot tegaknya ikut pindah, sedangkan daerah hasilnya tetap.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Ganti setiap x",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Ke kanan",
+              "question": "<p>Grafik \\(y = \\sqrt{x}\\) digeser 4 satuan ke kanan. Tentukan rumus dan daerah asalnya.</p>",
+              "steps": [
+                "<p>Ke kanan 4 berarti \\(h = 4\\), jadi ganti \\(x\\) dengan \\(x - 4\\).</p>",
+                "<p>Rumusnya \\(y = \\sqrt{x - 4}\\).</p>",
+                "<p>Isi akar tidak boleh negatif, jadi daerah asalnya \\(x \\ge 4\\).</p>"
+              ]
+            },
+            {
+              "judul": "Ke kiri",
+              "question": "<p>Grafik \\(y = \\frac1x\\) digeser 2 satuan ke kiri.</p>",
+              "steps": [
+                "<p>Ke kiri 2 berarti \\(h =\\) [[-2]].</p>",
+                "<p>\\(x - (-2) = x + 2\\), jadi rumusnya \\(y = \\frac{1}{x + 2}\\).</p>",
+                "<p>Asimtot tegaknya pindah dari \\(x = 0\\) ke \\(x =\\) [[-2]].</p>"
+              ]
+            },
+            {
+              "judul": "Ikuti satu titik",
+              "question": "<p>Titik \\((6, 1)\\) terletak pada grafik \\(y = f(x)\\). Pada grafik \\(y = f(x + 10)\\), titik itu pindah ke \\((n, 1)\\). Berapa nilai \\(n\\)?</p>",
+              "jawab": "-4",
+              "keliru": [
+                {
+                  "jawab": "16",
+                  "html": "Tanda tambah di dalam kurung menggeser ke kiri."
+                },
+                {
+                  "jawab": "4",
+                  "html": "\\(6 - 10\\) hasilnya negatif."
+                }
+              ],
+              "bahas": "Isi kurungnya harus 6 lagi: \\(n + 10 = 6\\), jadi \\(n = -4\\)."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Tanda yang tertukar"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Tandanya dibaca apa adanya",
+              "salah": "\\((x + 7)^2\\) adalah \\(x^2\\) yang digeser 7 ke kanan",
+              "benar": "\\((x + 7)^2\\) adalah \\(x^2\\) yang digeser 7 ke kiri",
+              "html": "<p>Puncaknya di tempat isi kurungnya nol, yaitu \\(x = -7\\).</p>"
+            },
+            {
+              "judul": "Hanya satu x yang diganti",
+              "salah": "\\(x^2 + 5x\\) digeser 1 ke kanan menjadi \\((x - 1)^2 + 5x\\)",
+              "benar": "\\(x^2 + 5x\\) digeser 1 ke kanan menjadi \\((x - 1)^2 + 5(x - 1)\\)"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Grafik y = x² digeser 2 satuan ke kiri. Fungsi hasilnya adalah ....",
+          "question": "<p>Grafik \\(y = 3^x\\) digeser 4 satuan ke kiri. Rumusnya menjadi&nbsp;…</p>",
           "options": {
-            "A": "y = (x − 2)²",
-            "B": "y = x² + 2",
-            "C": "y = (x + 2)²",
-            "D": "y = x² − 2"
+            "A": "\\(y = 3^x - 4\\)",
+            "B": "\\(y = 3^{x - 4}\\)",
+            "C": "\\(y = 3^{x + 4}\\)",
+            "D": "\\(y = 3^x + 4\\)"
           },
           "answer": "C",
-          "explanation": "Geser ke kiri 2: ganti x dengan x + 2."
+          "hint": "Ke kiri berarti \\(h\\) negatif.",
+          "explanation": "\\(h = -4\\), jadi \\(x\\) diganti dengan \\(x + 4\\). Pilihan yang bilangannya di luar pangkat menggeser ke atas atau ke bawah."
+        },
+        {
+          "type": "check",
+          "question": "<p>Grafik \\(y = |x + 8|\\) didapat dari \\(y = |x|\\) dengan menggeser 8 satuan ke&nbsp;…</p>",
+          "options": {
+            "A": "kiri",
+            "B": "kanan",
+            "C": "atas",
+            "D": "bawah"
+          },
+          "answer": "A",
+          "hint": "Di \\(x\\) berapa isi nilai mutlaknya nol?",
+          "explanation": "\\(x + 8 = 0\\) di \\(x = -8\\), jadi sudutnya pindah dari 0 ke \\(-8\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Suhu di Kota A pada pukul \\(t\\) adalah \\(S(t)\\). Kota B selalu mengalami suhu yang sama dua jam <b>lebih awal</b>. Suhu Kota B pada pukul \\(t\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(S(t - 2)\\)",
+            "B": "\\(S(t) - 2\\)",
+            "C": "\\(S(t) + 2\\)",
+            "D": "\\(S(t + 2)\\)"
+          },
+          "answer": "D",
+          "hint": "Suhu Kota B pada pukul 10 sama dengan suhu Kota A pada pukul berapa?",
+          "explanation": "Suhu Kota B pada pukul 10 sama dengan suhu Kota A pada pukul 12, yaitu \\(S(10 + 2)\\). Grafiknya bergeser 2 jam ke kiri."
         }
       ]
     },
     {
       "id": "kombinasi-translasi-dua-arah",
-      "title": "Kombinasi Translasi Vertikal dan Horizontal: y = f(x - c) + d",
-      "kind": "latihan",
-      "duration": "5 menit",
+      "title": "Dua Pergeseran Sekaligus",
+      "kind": "simulasi",
+      "duration": "12 menit",
+      "ringkas": "Satu cetakan gapura bisa dipasang di undakan mana pun. Dua bilangan cukup untuk memberi tahu letaknya.",
+      "pola": "matematika",
+      "sampul": "gambar/tiga-gapura.webp",
+      "skrip": "transformasi",
+      "soal": [
+        [
+          7
+        ]
+      ],
       "blocks": [
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Memindahkan Logo di Layar",
-          "html": "<p>Perancang grafis memindahkan logo 30 piksel ke kanan dan 20 piksel ke atas tanpa mengubah bentuknya. Program komputer melakukannya dengan menambah 30 pada setiap koordinat x dan 20 pada setiap koordinat y. Grafik fungsi dipindahkan dengan cara yang sama.</p>"
-        },
-        {
-          "type": "text",
-          "html": "<p>Grafik \\(y = f(x - h) + k\\) adalah grafik \\(y = f(x)\\) yang digeser h satuan mendatar dan k satuan tegak. Untuk parabola, \\(y = a(x - h)^2 + k\\) mempunyai puncak (h, k); bentuk ini disebut bentuk puncak dan sangat berguna untuk pemodelan.</p>"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Satu cetakan, tiga gapura"
         },
         {
           "type": "image",
-          "src": "gambar/pergeseran.svg",
-          "alt": "Parabola y = x² dan parabola y = (x − 2)² + 1 yang puncaknya di (2, 1)",
-          "width": 420,
-          "caption": "Parabola digeser 2 satuan ke kanan dan 1 satuan ke atas."
+          "src": "gambar/tiga-gapura.webp",
+          "alt": "Tiga gapura batu yang sama bentuknya di bukit berundak, makin ke kanan makin tinggi",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
         },
         {
-          "type": "example",
-          "title": "Contoh soal 1",
-          "question": "<p>Jelaskan transformasi dari \\(y = x^2\\) ke \\(y = -3(x + 2)^2 + 1\\), lalu tentukan titik puncaknya.</p>",
-          "steps": [
-            "Cerminkan terhadap sumbu x dan regangkan vertikal faktor 3: \\(y = -3x^2\\).",
-            "Geser 2 satuan ke kiri dan 1 satuan ke atas: \\(y = -3(x + 2)^2 + 1\\).",
-            "Puncak (0, 0) berpindah ke (−2, 1)."
-          ],
-          "answer": "Puncak (−2, 1)"
+          "type": "text",
+          "html": "<p>Ketiga gapura dibuat dari cetakan yang sama. Dari satu gapura ke gapura berikutnya, letaknya bergeser ke kanan dan ke atas.</p>"
         },
         {
-          "type": "example",
-          "title": "Contoh soal 2",
-          "question": "<p>Bola dilempar dari ketinggian 1 m dan mencapai tinggi maksimum 4,2 m pada jarak mendatar 4 m. Tentukan model lintasannya dan jarak mendatar saat bola menyentuh tanah.</p>",
-          "steps": [
-            "Puncak (4; 4,2): \\(y = a(x - 4)^2 + 4{,}2\\).",
-            "Melalui (0, 1): \\(16a + 4{,}2 = 1\\), jadi \\(a = -0{,}2\\).",
-            "Menyentuh tanah: \\(-0{,}2(x - 4)^2 + 4{,}2 = 0\\), \\((x - 4)^2 = 21\\), \\(x = 4 + \\sqrt{21} \\approx 8{,}6\\) m."
-          ],
-          "answer": "y = −0,2(x − 4)² + 4,2; sekitar 8,6 m"
+          "type": "tanya",
+          "html": "<p>Kalau gapura pertama mengikuti \\(y = f(x)\\), apa rumus dua gapura lainnya?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Pasang gapuranya"
+        },
+        {
+          "type": "alat",
+          "nama": "gapura",
+          "title": "Pindahkan ke tanda hijau",
+          "caption": "<p>Gapura asalnya \\(f(x) = 4 - x^2\\). Atur \\(h\\) dan \\(k\\).</p>",
+          "misi": [
+            {
+              "k": "satu",
+              "t": "Pasang gapura di tempat 1"
+            },
+            {
+              "k": "dua",
+              "t": "Pasang gapura di tempat 2"
+            },
+            {
+              "k": "tiga",
+              "t": "Pasang gapura di tempat 3, yang lebih rendah"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Keduanya tidak saling mengganggu"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg class=\"gambar\" viewBox=\"0 0 360 206\" role=\"img\" aria-label=\"Dua jalan dari puncak gapura asal ke puncak gapura baru: ke kanan 6 lalu naik 2, atau naik 2 lalu ke kanan 6. Keduanya berakhir di titik yang sama\" font-family=\"var(--font)\">\n<path d=\"M8 194V12M36 194V12M64 194V12M92 194V12M120 194V12M148 194V12M176 194V12M204 194V12M232 194V12M260 194V12M288 194V12M316 194V12M344 194V12M8 194H344M8 168H344M8 142H344M8 116H344M8 90H344M8 64H344M8 38H344M8 12H344\" stroke=\"var(--line)\" fill=\"none\"/><path d=\"M4 168H352M92 198V4\" stroke=\"var(--ink)\" stroke-width=\"1.8\" fill=\"none\"/><text stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"350\" y=\"161\" text-anchor=\"end\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">x</text><text stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"99\" y=\"15\" text-anchor=\"start\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">y</text><path d=\"M36 168L37.2 164.6L38.5 161.2L39.7 157.9L41 154.7L42.2 151.6L43.5 148.6L44.7 145.6L46 142.7L47.2 139.9L48.4 137.2L49.7 134.5L50.9 131.9L52.2 129.4L53.4 127L54.7 124.7L55.9 122.4L57.2 120.2L58.4 118.1L59.6 116L60.9 114.1L62.1 112.2L63.4 110.4L64.6 108.6L65.9 107L67.1 105.4L68.4 103.9L69.6 102.5L70.8 101.1L72.1 99.9L73.3 98.7L74.6 97.5L75.8 96.5L77.1 95.5L78.3 94.7L79.6 93.9L80.8 93.1L82 92.5L83.3 91.9L84.5 91.4L85.8 91L87 90.6L88.3 90.3L89.5 90.2L90.8 90L92 90L93.2 90L94.5 90.2L95.7 90.3L97 90.6L98.2 91L99.5 91.4L100.7 91.9L102 92.5L103.2 93.1L104.4 93.9L105.7 94.7L106.9 95.5L108.2 96.5L109.4 97.5L110.7 98.7L111.9 99.9L113.2 101.1L114.4 102.5L115.6 103.9L116.9 105.4L118.1 107L119.4 108.6L120.6 110.4L121.9 112.2L123.1 114.1L124.4 116L125.6 118.1L126.8 120.2L128.1 122.4L129.3 124.7L130.6 127L131.8 129.4L133.1 131.9L134.3 134.5L135.6 137.2L136.8 139.9L138 142.7L139.3 145.6L140.5 148.6L141.8 151.6L143 154.7L144.3 157.9L145.5 161.2L146.8 164.6L148 168\" fill=\"none\" stroke=\"var(--muted)\" stroke-width=\"2.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"6 5\"/><path d=\"M204 116L205.2 112.6L206.5 109.2L207.7 105.9L209 102.7L210.2 99.6L211.5 96.6L212.7 93.6L214 90.7L215.2 87.9L216.4 85.2L217.7 82.5L218.9 79.9L220.2 77.4L221.4 75L222.7 72.7L223.9 70.4L225.2 68.2L226.4 66.1L227.6 64L228.9 62.1L230.1 60.2L231.4 58.4L232.6 56.6L233.9 55L235.1 53.4L236.4 51.9L237.6 50.5L238.8 49.1L240.1 47.9L241.3 46.7L242.6 45.5L243.8 44.5L245.1 43.5L246.3 42.7L247.6 41.9L248.8 41.1L250 40.5L251.3 39.9L252.5 39.4L253.8 39L255 38.6L256.3 38.3L257.5 38.2L258.8 38L260 38L261.2 38L262.5 38.2L263.7 38.3L265 38.6L266.2 39L267.5 39.4L268.7 39.9L270 40.5L271.2 41.1L272.4 41.9L273.7 42.7L274.9 43.5L276.2 44.5L277.4 45.5L278.7 46.7L279.9 47.9L281.2 49.1L282.4 50.5L283.6 51.9L284.9 53.4L286.1 55L287.4 56.6L288.6 58.4L289.9 60.2L291.1 62.1L292.4 64L293.6 66.1L294.8 68.2L296.1 70.4L297.3 72.7L298.6 75L299.8 77.4L301.1 79.9L302.3 82.5L303.6 85.2L304.8 87.9L306 90.7L307.3 93.6L308.5 96.6L309.8 99.6L311 102.7L312.3 105.9L313.5 109.2L314.8 112.6L316 116\" fill=\"none\" stroke=\"var(--w-d)\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M92 90L245 90\" stroke=\"var(--w-j)\" stroke-width=\"2.4\" fill=\"none\"/><path d=\"M253 90L245 94.4L245 85.6Z\" fill=\"var(--w-j)\"/><path d=\"M260 84L260 54\" stroke=\"var(--w-j)\" stroke-width=\"2.4\" fill=\"none\"/><path d=\"M260 46L264.4 54L255.6 54Z\" fill=\"var(--w-j)\"/><path d=\"M92 90L92 38\" stroke=\"var(--w-j)\" stroke-width=\"2.4\" stroke-dasharray=\"5 4\" fill=\"none\"/><path d=\"M92 38H245\" stroke=\"var(--w-j)\" stroke-width=\"2.4\" stroke-dasharray=\"5 4\" fill=\"none\"/><path d=\"M253 38l-9 -5v10z\" fill=\"var(--w-j)\"/><circle cx=\"92\" cy=\"90\" r=\"6\" fill=\"var(--muted)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><circle cx=\"260\" cy=\"90\" r=\"4.5\" fill=\"var(--w-j)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><circle cx=\"92\" cy=\"38\" r=\"4.5\" fill=\"var(--w-j)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><circle cx=\"260\" cy=\"38\" r=\"7\" fill=\"var(--w-d)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><text stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"176\" y=\"30\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"var(--w-j)\">naik 2, kanan 6</text><text stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"155\" y=\"107\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"var(--w-j)\">kanan 6, naik 2</text><text stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"43\" y=\"116\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--muted)\">f(x)</text><text stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"352\" y=\"135.5\" text-anchor=\"end\" font-size=\"14\" font-weight=\"700\" fill=\"var(--w-d)\">f(x − 6) + 2</text>\n</svg>",
+          "caption": "Lewat jalan mana pun, titiknya sampai di tempat yang sama."
+        },
+        {
+          "type": "text",
+          "html": "<p>Pergeseran horizontal hanya mengubah \\(x\\). Pergeseran vertikal hanya mengubah \\(y\\). Karena itu, urutannya boleh ditukar.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Ke mana dan setinggi apa"
+        },
+        {
+          "type": "callout",
+          "variant": "rumus",
+          "title": "Dua pergeseran",
+          "html": "\\[y = f(x - h) + k\\]\n<p>Grafiknya pindah \\(h\\) satuan ke kanan dan \\(k\\) satuan ke atas. Titik \\((p, q)\\) pindah ke \\((p + h, q + k)\\).</p>"
+        },
+        {
+          "type": "text",
+          "html": "<p>Asimtot juga ikut pindah. Untuk \\(y = \\frac{1}{x + 5} - 2\\), asimtot tegaknya \\(x = -5\\) dan asimtot datarnya \\(y = -2\\).</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Baca pergeserannya",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Lengkapkan kuadratnya",
+              "question": "<p>Grafik \\(y = x^2 + 8x + 13\\) adalah \\(y = x^2\\) yang digeser. Ke mana?</p>",
+              "steps": [
+                "<p>Lengkapkan kuadratnya: \\(x^2 + 8x = (x + 4)^2 - 16\\).</p>",
+                "<p>Jadi \\(y = (x + 4)^2 - 16 + 13 = (x + 4)^2 - 3\\).</p>",
+                "<p>Grafiknya digeser 4 satuan ke kiri dan 3 satuan ke bawah.</p>"
+              ]
+            },
+            {
+              "judul": "Cari grafik asalnya",
+              "question": "<p>Sebuah grafik digeser 3 satuan ke kanan dan 1 satuan ke atas. Hasilnya \\(y = (x - 5)^2 + 6\\). Apa rumus asalnya?</p>",
+              "steps": [
+                "<p>Kembalikan: geser 3 satuan ke [[kiri]] dan 1 satuan ke [[bawah]].</p>",
+                "<p>Ganti \\(x\\) dengan \\(x + 3\\): \\((x + 3 - 5)^2 = (x - 2)^2\\).</p>",
+                "<p>Kurangi 1, jadi rumus asalnya \\(y = (x - 2)^2 +\\) [[5]].</p>"
+              ]
+            },
+            {
+              "judul": "Ikuti satu titik",
+              "question": "<p>Titik \\((-2, 9)\\) terletak pada grafik \\(y = f(x)\\). Pada grafik \\(y = f(x - 7) - 4\\), titik itu pindah ke \\((m, n)\\). Berapa \\(m + n\\)?</p>",
+              "jawab": "10",
+              "keliru": [
+                {
+                  "jawab": "-4",
+                  "html": "Tanda kurang di dalam kurung menggeser ke kanan."
+                },
+                {
+                  "jawab": "18",
+                  "html": "Bilangan \\(-4\\) di luar kurung menurunkan titiknya."
+                }
+              ],
+              "bahas": "\\(m = -2 + 7 = 5\\) dan \\(n = 9 - 4 = 5\\), jadi \\(m + n = 10\\)."
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "Catatan buku",
+          "html": "<p>Di halaman 142 nomor 1, \"\\(y - x^2\\)\" seharusnya \\(y = x^2\\). Di halaman 143 nomor 2b, \"\\(y = 2^x = 3\\)\" tampaknya \\(y = 2^x - 3\\). Di nomor 3 halaman yang sama, grafik asalnya terbuka ke bawah, jadi rumusnya \\(y = -x^2\\).</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Bilangan yang tertukar"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "h dan k tertukar",
+              "salah": "\\((x - 1)^2 + 6\\) digeser 6 ke kanan dan 1 ke atas",
+              "benar": "\\((x - 1)^2 + 6\\) digeser 1 ke kanan dan 6 ke atas",
+              "html": "<p>Bilangan yang menempel pada \\(x\\) mengatur kanan dan kiri.</p>"
+            },
+            {
+              "judul": "Dibaca sebelum kuadratnya dilengkapkan",
+              "salah": "\\(x^2 - 10x + 28\\) digeser 10 ke kanan dan 28 ke atas",
+              "benar": "\\(x^2 - 10x + 28 = (x - 5)^2 + 3\\) digeser 5 ke kanan dan 3 ke atas"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Sebuah parabola berpuncak di (−1, 2) dan melalui titik (1, 10). Fungsinya adalah ....",
+          "question": "<p>Grafik \\(y = \\sqrt{x}\\) digeser 6 satuan ke kiri dan 1 satuan ke atas. Rumusnya menjadi&nbsp;…</p>",
           "options": {
-            "A": "y = 2(x − 1)² + 2",
-            "B": "y = 2(x + 1)² + 2",
-            "C": "y = (x + 1)² + 2",
-            "D": "y = −2(x + 1)² + 2"
+            "A": "\\(y = \\sqrt{x - 6} + 1\\)",
+            "B": "\\(y = \\sqrt{x + 1} + 6\\)",
+            "C": "\\(y = \\sqrt{x + 6} + 1\\)",
+            "D": "\\(y = \\sqrt{x + 6} - 1\\)"
           },
-          "answer": "B",
-          "explanation": "y = a(x + 1)² + 2. Melalui (1, 10): 4a + 2 = 10, jadi a = 2."
+          "answer": "C",
+          "hint": "Ke kiri mengubah isi akar, ke atas menambah di luar.",
+          "explanation": "\\(h = -6\\) dan \\(k = 1\\), jadi \\(y = \\sqrt{x - (-6)} + 1 = \\sqrt{x + 6} + 1\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Asimtot datar grafik \\(y = 3^{x - 2} + 5\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(y = 5\\)",
+            "B": "\\(y = 2\\)",
+            "C": "\\(y = 3\\)",
+            "D": "\\(y = 0\\)"
+          },
+          "answer": "A",
+          "hint": "Asimtot \\(y = 3^x\\) adalah \\(y = 0\\). Pergeseran mana yang memindahkannya?",
+          "explanation": "Pergeseran ke kanan tidak mengubah garis mendatar. Naik 5 memindahkannya dari \\(y = 0\\) ke \\(y = 5\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Grafik \\(y = x^2\\) digeser sampai menjadi \\(y = x^2 - 4x + 9\\). Puncaknya pindah ke&nbsp;…</p>",
+          "options": {
+            "A": "\\((4, 9)\\)",
+            "B": "\\((-2, 5)\\)",
+            "C": "\\((2, 9)\\)",
+            "D": "\\((2, 5)\\)"
+          },
+          "answer": "D",
+          "hint": "Lengkapkan kuadratnya dulu.",
+          "explanation": "\\(x^2 - 4x + 9 = (x - 2)^2 + 5\\), jadi grafiknya digeser 2 ke kanan dan 5 ke atas."
         }
       ]
     },
     {
       "id": "refleksi-terhadap-sumbu-x",
-      "title": "Refleksi Vertikal: Efek Grafik y = -f(x)",
-      "kind": "artikel",
-      "duration": "4 menit",
+      "title": "Cermin Mendatar",
+      "kind": "simulasi",
+      "duration": "12 menit",
+      "ringkas": "Danau yang tenang membalik gunung tanpa mengubah bentuknya. Grafik juga bisa dibalik begitu, bahkan kalau cerminnya bukan sumbu x.",
+      "pola": "matematika",
+      "sampul": "gambar/danau.webp",
+      "skrip": "transformasi",
+      "soal": [
+        [
+          3,
+          11
+        ]
+      ],
       "blocks": [
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Bayangan di Permukaan Danau",
-          "html": "<p>Gunung yang terpantul di danau tampak terbalik: puncaknya di bawah, kakinya di atas, tetapi letak kiri-kanannya tetap. Pencerminan terhadap garis mendatar seperti ini membalik tanda setiap nilai y.</p>"
-        },
-        {
-          "type": "text",
-          "html": "<p>Grafik \\(y = -f(x)\\) adalah pencerminan grafik \\(y = f(x)\\) terhadap <b>sumbu x</b>: setiap titik (p, q) berpindah ke (p, −q). Seluruh f(x) dikalikan −1, bukan hanya suku x-nya. Untuk mencerminkan terhadap garis mendatar y = c, titik (p, q) berpindah ke (p, 2c − q), sehingga fungsinya menjadi \\(y = 2c - f(x)\\).</p>"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Gunung di dalam danau"
         },
         {
           "type": "image",
-          "src": "gambar/pencerminan.svg",
-          "alt": "Grafik y = 2ˣ, pencerminannya terhadap sumbu x yaitu y = −2ˣ, dan terhadap sumbu y yaitu y = 2⁻ˣ",
-          "width": 420,
-          "caption": "Dua pencerminan dasar."
+          "src": "gambar/danau.webp",
+          "alt": "Gunung bersalju dan pepohonan dengan bayangannya yang terbalik di danau yang tenang",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Permukaan danau bekerja seperti cermin mendatar. Puncak yang paling tinggi tampak paling dalam, dan tepi danau tetap di tempatnya.</p>"
+        },
+        {
+          "type": "tebak",
+          "id": "cermin",
+          "question": "<p>Sekarang cerminnya garis \\(y = 2\\). Berapa tinggi bayangan dari titik yang tingginya 5?</p>",
+          "options": [
+            "\\(-5\\)",
+            "\\(-3\\)",
+            "\\(-1\\)",
+            "1"
+          ],
+          "benar": 2,
+          "terbukti": "Titik itu 3 satuan di atas cermin, jadi bayangannya 3 satuan di bawah cermin: \\(2 - 3 = -1\\).",
+          "meleset": "Ukur jaraknya ke cermin, bukan ke sumbu \\(x\\). Titik itu 3 satuan di atas \\(y = 2\\), jadi bayangannya di \\(2 - 3 = -1\\)."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Pindahkan cerminnya"
+        },
+        {
+          "type": "alat",
+          "nama": "cermin",
+          "title": "Cermin mendatar",
+          "caption": "<p>Garis jingga di kedua sisi cermin selalu sama panjang.</p>",
+          "misi": [
+            {
+              "k": "sumbu",
+              "t": "Taruh cermin tepat di sumbu \\(x\\)"
+            },
+            {
+              "k": "sentuh",
+              "t": "Buat parabola dan bayangannya bersentuhan di satu titik"
+            },
+            {
+              "k": "asimtot",
+              "t": "Pada grafik \\(2^x\\), buat asimtot bayangannya menjadi \\(y = 6\\)"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Cermin ada di tengah"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg class=\"gambar\" viewBox=\"0 0 360 222\" role=\"img\" aria-label=\"Grafik asal di atas cermin dan bayangannya di bawah cermin. Jarak titik ke cermin sama dengan jarak bayangannya ke cermin\" font-family=\"var(--font)\">\n<path d=\"M24 85.7 L28 83.8 L32 81.9 L36 79.9 L40 78 L44 76.1 L48 74.1 L52 72.2 L56 70.3 L60 68.5 L64 66.6 L68 64.9 L72 63.1 L76 61.4 L80 59.8 L84 58.2 L88 56.8 L92 55.3 L96 54 L100 52.7 L104 51.6 L108 50.5 L112 49.5 L116 48.7 L120 47.9 L124 47.2 L128 46.7 L132 46.2 L136 45.9 L140 45.6 L144 45.5 L148 45.5 L152 45.6 L156 45.7 L160 46 L164 46.4 L168 46.9 L172 47.5 L176 48.2 L180 48.9 L184 49.8 L188 50.7 L192 51.7 L196 52.8 L200 53.9 L204 55.1 L208 56.4 L212 57.7 L216 59 L220 60.3 L224 61.7 L228 63.1 L232 64.5 L236 66 L240 67.4 L244 68.8 L248 70.2 L252 71.6 L256 72.9 L260 74.2 L264 75.5 L268 76.7 L272 77.8 L276 78.9 L280 80 L284 80.9 L288 81.8 L292 82.6 L296 83.3 L300 83.9 L304 84.5 L308 84.9 L312 85.2 L316 85.5 L320 85.6 L324 85.6 L328 85.5 L332 85.3 L336 85\" fill=\"none\" stroke=\"var(--muted)\" stroke-width=\"2.8\" stroke-dasharray=\"6 5\" stroke-linecap=\"round\"/><path d=\"M24 138.3 L28 140.2 L32 142.1 L36 144.1 L40 146 L44 147.9 L48 149.9 L52 151.8 L56 153.7 L60 155.5 L64 157.4 L68 159.1 L72 160.9 L76 162.6 L80 164.2 L84 165.8 L88 167.2 L92 168.7 L96 170 L100 171.3 L104 172.4 L108 173.5 L112 174.5 L116 175.3 L120 176.1 L124 176.8 L128 177.3 L132 177.8 L136 178.1 L140 178.4 L144 178.5 L148 178.5 L152 178.4 L156 178.3 L160 178 L164 177.6 L168 177.1 L172 176.5 L176 175.8 L180 175.1 L184 174.2 L188 173.3 L192 172.3 L196 171.2 L200 170.1 L204 168.9 L208 167.6 L212 166.3 L216 165 L220 163.7 L224 162.3 L228 160.9 L232 159.5 L236 158 L240 156.6 L244 155.2 L248 153.8 L252 152.4 L256 151.1 L260 149.8 L264 148.5 L268 147.3 L272 146.2 L276 145.1 L280 144 L284 143.1 L288 142.2 L292 141.4 L296 140.7 L300 140.1 L304 139.5 L308 139.1 L312 138.8 L316 138.5 L320 138.4 L324 138.4 L328 138.5 L332 138.7 L336 139\" fill=\"none\" stroke=\"var(--w-d)\" stroke-width=\"3.4\" stroke-linecap=\"round\"/><path d=\"M14 112L346 112\" stroke=\"var(--w-s)\" stroke-width=\"4\" fill=\"none\"/><path d=\"M124 109L124 63.2\" stroke=\"var(--w-j)\" stroke-width=\"2.4\" fill=\"none\"/><path d=\"M124 55.2L128.4 63.2L119.6 63.2Z\" fill=\"var(--w-j)\"/><path d=\"M124 115L124 160.8\" stroke=\"var(--w-j)\" stroke-width=\"2.4\" fill=\"none\"/><path d=\"M124 168.8L119.6 160.8L128.4 160.8Z\" fill=\"var(--w-j)\"/><circle cx=\"124\" cy=\"47.2\" r=\"6\" fill=\"var(--muted)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><circle cx=\"124\" cy=\"176.8\" r=\"6.5\" fill=\"var(--w-j)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><text stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"133\" y=\"86.6\" text-anchor=\"start\" font-size=\"15\" font-weight=\"700\" fill=\"var(--w-j)\">d</text><text stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"133\" y=\"147.4\" text-anchor=\"start\" font-size=\"15\" font-weight=\"700\" fill=\"var(--w-j)\">d</text><text stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"136\" y=\"37.2\" text-anchor=\"start\" font-size=\"14\" font-weight=\"700\" fill=\"var(--muted)\">tinggi f(x)</text><text stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"136\" y=\"196.8\" text-anchor=\"start\" font-size=\"14\" font-weight=\"700\" fill=\"var(--w-d)\">tinggi 2c − f(x)</text><text stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"340\" y=\"103\" text-anchor=\"end\" font-size=\"14\" font-weight=\"700\" fill=\"var(--w-s)\">cermin y = c</text>\n</svg>",
+          "caption": "Jarak titik ke cermin sama dengan jarak bayangannya ke cermin."
+        },
+        {
+          "type": "text",
+          "html": "<p>Karena cerminnya tepat di tengah, tinggi titik ditambah tinggi bayangannya selalu \\(2c\\). Jadi bayangan dari tinggi \\(f(x)\\) ada di tinggi \\(2c - f(x)\\).</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Sumbu x dan garis lain"
         },
         {
           "type": "callout",
-          "variant": "tips",
-          "title": "Geser – cerminkan – geser kembali",
-          "html": "<p>Untuk mencerminkan terhadap y = c: geser grafik dan garis ke bawah c satuan (garis menjadi sumbu x), cerminkan, lalu geser kembali ke atas c satuan. Hasilnya <b>y = 2c − f(x)</b>. Terhadap x = c hasilnya <b>y = f(2c − x)</b>.</p>"
+          "variant": "rumus",
+          "title": "Pencerminan terhadap garis mendatar",
+          "html": "<p>Terhadap sumbu \\(x\\):</p>\n\\[y = -f(x)\\]\n<p>Terhadap garis \\(y = c\\):</p>\n\\[y = 2c - f(x)\\]\n<p>Titik \\((p, q)\\) pindah ke \\((p, 2c - q)\\).</p>"
         },
         {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Cerminkan \\(y = x^2 + 3\\) terhadap garis \\(y = 1\\).</p>",
-          "steps": [
-            "Gunakan \\(y = 2c - f(x)\\) dengan c = 1: \\(y = 2 - (x^2 + 3)\\).",
-            "\\(y = -x^2 - 1\\).",
-            "Periksa: puncak (0, 3) berjarak 2 di atas garis, bayangannya (0, −1) berjarak 2 di bawah garis."
-          ],
-          "answer": "y = −x² − 1"
+          "type": "text",
+          "html": "<p>Pencerminan disebut juga <b>refleksi</b>. Sumbu \\(x\\) adalah garis \\(y = 0\\), jadi rumus pertama sama dengan rumus kedua untuk \\(c = 0\\). Titik yang tepat di cermin tidak pindah.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Balik semua nilainya",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Terhadap sumbu x",
+              "question": "<p>Cerminkan \\(y = x^2 - 4x + 1\\) terhadap sumbu \\(x\\).</p>",
+              "steps": [
+                "<p>Seluruh rumusnya dikali \\(-1\\): \\(y = -(x^2 - 4x + 1)\\).</p>",
+                "<p>Jadi \\(y = -x^2 + 4x - 1\\).</p>",
+                "<p>Periksa satu titik: \\((0, 1)\\) pindah ke \\((0, -1)\\). Cocok.</p>"
+              ]
+            },
+            {
+              "judul": "Terhadap garis lain",
+              "question": "<p>Cerminkan \\(y = (x - 2)^2 + 3\\) terhadap garis \\(y = 1\\).</p>",
+              "steps": [
+                "<p>\\(2c =\\) [[2]].</p>",
+                "<p>\\(y = 2 - \\left((x - 2)^2 + 3\\right)\\), jadi \\(y = -(x - 2)^2 + k\\) dengan \\(k =\\) [[-1]].</p>",
+                "<p>Puncaknya pindah dari \\((2, 3)\\) ke \\((2,\\) [[-1]]\\()\\).</p>"
+              ]
+            },
+            {
+              "judul": "Tinggi bayangan",
+              "question": "<p>Titik \\((4, 9)\\) dicerminkan terhadap garis \\(y = 5\\). Berapa tinggi bayangannya?</p>",
+              "jawab": "1",
+              "keliru": [
+                {
+                  "jawab": "-9",
+                  "html": "Itu bayangannya terhadap sumbu \\(x\\)."
+                },
+                {
+                  "jawab": "4",
+                  "html": "4 adalah jaraknya ke cermin. Turun 4 lagi dari 5."
+                },
+                {
+                  "jawab": "-4",
+                  "html": "\\(5 - 9\\) hanya selisihnya. Hitung dari cermin, di tinggi 5."
+                }
+              ],
+              "bahas": "\\(2 \\times 5 - 9 = 1\\). Titiknya 4 satuan di atas cermin, bayangannya 4 satuan di bawahnya."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Yang ikut dibalik"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Hanya suku pertama yang dibalik",
+              "salah": "Bayangan \\(x^2 + 7\\) terhadap sumbu \\(x\\) adalah \\(-x^2 + 7\\)",
+              "benar": "Bayangan \\(x^2 + 7\\) terhadap sumbu \\(x\\) adalah \\(-x^2 - 7\\)",
+              "html": "<p>Titik setinggi 7 harus menjadi titik setinggi \\(-7\\).</p>"
+            },
+            {
+              "judul": "Memakai c, bukan 2c",
+              "salah": "Bayangan \\(x^2\\) terhadap garis \\(y = 3\\) adalah \\(3 - x^2\\)",
+              "benar": "Bayangan \\(x^2\\) terhadap garis \\(y = 3\\) adalah \\(6 - x^2\\)",
+              "html": "<p>Puncaknya 3 satuan di bawah cermin, jadi bayangannya 3 satuan di atas cermin, di tinggi 6.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Hasil pencerminan \\(y = (x - 2)^2\\) terhadap sumbu x adalah ....",
+          "question": "<p>Bayangan \\(y = \\sqrt{x} - 2\\) terhadap sumbu \\(x\\) adalah&nbsp;…</p>",
           "options": {
-            "A": "y = (x + 2)²",
-            "B": "y = −(x − 2)²",
-            "C": "y = −(x + 2)²",
-            "D": "y = (−x − 2)²"
+            "A": "\\(y = -\\sqrt{x} - 2\\)",
+            "B": "\\(y = -\\sqrt{x} + 2\\)",
+            "C": "\\(y = \\sqrt{-x} - 2\\)",
+            "D": "\\(y = \\sqrt{x} + 2\\)"
           },
           "answer": "B",
-          "explanation": "Seluruh f(x) dikalikan −1."
+          "hint": "Kalikan seluruh rumusnya dengan \\(-1\\).",
+          "explanation": "\\(-(\\sqrt{x} - 2) = -\\sqrt{x} + 2\\). Pangkalnya pindah dari \\((0, -2)\\) ke \\((0, 2)\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Grafik \\(y = x^2 + 1\\) dicerminkan sehingga menjadi \\(y = -x^2 + 7\\). Cerminnya adalah garis&nbsp;…</p>",
+          "options": {
+            "A": "\\(y = 3\\)",
+            "B": "\\(y = 6\\)",
+            "C": "\\(y = 8\\)",
+            "D": "\\(y = 4\\)"
+          },
+          "answer": "D",
+          "hint": "Cermin ada tepat di tengah kedua puncaknya.",
+          "explanation": "Puncaknya di tinggi 1 dan 7, jadi cerminnya di \\(\\frac{1 + 7}{2} = 4\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Daerah hasil fungsi \\(f\\) adalah \\(y \\ge -3\\). Daerah hasil \\(y = -f(x)\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(y \\ge 3\\)",
+            "B": "\\(y \\le -3\\)",
+            "C": "\\(y \\le 3\\)",
+            "D": "\\(y \\ge -3\\)"
+          },
+          "answer": "C",
+          "hint": "Nilai terkecil berubah menjadi nilai terbesar.",
+          "explanation": "Nilai terkecilnya \\(-3\\) menjadi 3. Nilai lain yang lebih besar menjadi lebih kecil dari 3."
         }
       ]
     },
     {
       "id": "refleksi-terhadap-sumbu-y",
-      "title": "Refleksi Horizontal: Efek Grafik y = f(-x)",
-      "kind": "artikel",
-      "duration": "3 menit",
+      "title": "Cermin Tegak",
+      "kind": "simulasi",
+      "duration": "11 menit",
+      "ringkas": "Di cermin, layar kanan perahu menjadi layar kiri. Di rumusnya, yang berganti tanda bukan hasilnya, melainkan x-nya.",
+      "pola": "matematika",
+      "sampul": "gambar/cermin.webp",
+      "skrip": "transformasi",
+      "soal": [
+        [
+          4,
+          8
+        ]
+      ],
       "blocks": [
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Cermin di Ruang Rias",
-          "html": "<p>Saat bercermin, tangan kananmu tampak sebagai tangan kiri bayanganmu: kiri dan kanan bertukar, atas dan bawah tetap. Pencerminan terhadap garis tegak seperti ini membalik tanda setiap nilai x.</p>"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Layar yang pindah sisi"
+        },
+        {
+          "type": "image",
+          "src": "gambar/cermin.webp",
+          "alt": "Perahu mainan di samping cermin tegak; layar merahnya di kanan tiang, sedangkan di cermin layar merahnya di kiri tiang",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
         },
         {
           "type": "text",
-          "html": "<p>Grafik \\(y = f(-x)\\) adalah pencerminan grafik \\(y = f(x)\\) terhadap <b>sumbu y</b>: setiap titik (p, q) berpindah ke (−p, q). Fungsi yang grafiknya tidak berubah karena pencerminan ini, seperti x² dan |x|, disebut <b>fungsi genap</b>.</p>"
+          "html": "<p>Layar merah perahu ini ada di kanan tiang. Di bayangannya, layar itu ada di kiri tiang. Tingginya tidak berubah.</p>"
         },
         {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Tentukan hasil pencerminan \\(y = \\sqrt{x}\\) terhadap sumbu y beserta domainnya.</p>",
-          "steps": [
-            "Ganti x dengan −x: \\(y = \\sqrt{-x}\\).",
-            "Syarat akar: \\(-x \\ge 0\\), jadi domainnya \\(x \\le 0\\).",
-            "Grafiknya mulai dari (0, 0) ke kiri, bayangan cermin grafik √x."
-          ],
-          "answer": "y = √(−x), domain x ≤ 0"
+          "type": "tanya",
+          "html": "<p>Kalau tingginya tetap, bagian mana dari rumus \\(y = f(x)\\) yang harus diubah?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Geser cerminnya"
+        },
+        {
+          "type": "alat",
+          "nama": "cermin-tegak",
+          "title": "Cermin tegak",
+          "caption": "<p>Setiap titik pindah mendatar, sama jauh dari cermin.</p>",
+          "misi": [
+            {
+              "k": "turun",
+              "t": "Cerminkan \\(2^x\\) terhadap sumbu \\(y\\). Grafiknya naik atau turun?"
+            },
+            {
+              "k": "pangkal",
+              "t": "Buat bayangan \\(\\sqrt{x}\\) berpangkal di \\(x = 4\\)"
+            },
+            {
+              "k": "genap",
+              "t": "Cari grafik yang tidak berubah saat dicerminkan terhadap sumbu \\(y\\)"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Kiri mengambil nilai kanan"
+        },
+        {
+          "type": "text",
+          "html": "<p>Tinggi bayangan di \\(x = -4\\) harus sama dengan tinggi grafik asalnya di \\(x = 4\\). Jadi yang dimasukkan ke \\(f\\) adalah lawan dari \\(x\\), yaitu \\(-x\\).</p>"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg class=\"gambar\" viewBox=\"0 0 360 192\" role=\"img\" aria-label=\"Grafik akar x di kanan atas, minus akar x di kanan bawah sebagai bayangan terhadap sumbu x, dan akar minus x di kiri atas sebagai bayangan terhadap sumbu y\" font-family=\"var(--font)\">\n<path d=\"M30 182V26M60 182V26M90 182V26M120 182V26M150 182V26M180 182V26M210 182V26M240 182V26M270 182V26M300 182V26M330 182V26M30 182H330M30 156H330M30 130H330M30 104H330M30 78H330M30 52H330M30 26H330\" stroke=\"var(--line)\" fill=\"none\"/><path d=\"M26 104H338M180 186V18\" stroke=\"var(--ink)\" stroke-width=\"1.8\" fill=\"none\"/><text stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"336\" y=\"97\" text-anchor=\"end\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">x</text><text stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"187\" y=\"29\" text-anchor=\"start\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">y</text><path d=\"M30 45.9L31.7 46.2L33.3 46.5L35 46.8L36.7 47.2L38.3 47.5L40 47.8L41.7 48.2L43.3 48.5L45 48.8L46.7 49.2L48.3 49.5L50 49.9L51.7 50.2L53.3 50.6L55 50.9L56.7 51.3L58.3 51.6L60 52L61.7 52.4L63.3 52.7L65 53.1L66.7 53.5L68.3 53.8L70 54.2L71.7 54.6L73.3 55L75 55.4L76.7 55.7L78.3 56.1L80 56.5L81.7 56.9L83.3 57.3L85 57.7L86.7 58.1L88.3 58.6L90 59L91.7 59.4L93.3 59.8L95 60.2L96.7 60.7L98.3 61.1L100 61.5L101.7 62L103.3 62.4L105 62.9L106.7 63.3L108.3 63.8L110 64.3L111.7 64.8L113.3 65.2L115 65.7L116.7 66.2L118.3 66.7L120 67.2L121.7 67.7L123.3 68.3L125 68.8L126.7 69.3L128.3 69.9L130 70.4L131.7 71L133.3 71.6L135 72.2L136.7 72.8L138.3 73.4L140 74L141.7 74.6L143.3 75.3L145 75.9L146.7 76.6L148.3 77.3L150 78L151.7 78.7L153.3 79.5L155 80.3L156.7 81.1L158.3 81.9L160 82.8L161.7 83.7L163.3 84.6L165 85.6L166.7 86.7L168.3 87.8L170 89L171.7 90.3L173.3 91.7L175 93.4L176.7 95.3L178.3 97.9L180 104\" fill=\"none\" stroke=\"var(--w-d)\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M180 104L181.7 110.1L183.3 112.7L185 114.6L186.7 116.3L188.3 117.7L190 119L191.7 120.2L193.3 121.3L195 122.4L196.7 123.4L198.3 124.3L200 125.2L201.7 126.1L203.3 126.9L205 127.7L206.7 128.5L208.3 129.3L210 130L211.7 130.7L213.3 131.4L215 132.1L216.7 132.7L218.3 133.4L220 134L221.7 134.6L223.3 135.2L225 135.8L226.7 136.4L228.3 137L230 137.6L231.7 138.1L233.3 138.7L235 139.2L236.7 139.7L238.3 140.3L240 140.8L241.7 141.3L243.3 141.8L245 142.3L246.7 142.8L248.3 143.2L250 143.7L251.7 144.2L253.3 144.7L255 145.1L256.7 145.6L258.3 146L260 146.5L261.7 146.9L263.3 147.3L265 147.8L266.7 148.2L268.3 148.6L270 149L271.7 149.4L273.3 149.9L275 150.3L276.7 150.7L278.3 151.1L280 151.5L281.7 151.9L283.3 152.3L285 152.6L286.7 153L288.3 153.4L290 153.8L291.7 154.2L293.3 154.5L295 154.9L296.7 155.3L298.3 155.6L300 156L301.7 156.4L303.3 156.7L305 157.1L306.7 157.4L308.3 157.8L310 158.1L311.7 158.5L313.3 158.8L315 159.2L316.7 159.5L318.3 159.8L320 160.2L321.7 160.5L323.3 160.8L325 161.2L326.7 161.5L328.3 161.8L330 162.1\" fill=\"none\" stroke=\"var(--w-d)\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M180 104L181.7 97.9L183.3 95.3L185 93.4L186.7 91.7L188.3 90.3L190 89L191.7 87.8L193.3 86.7L195 85.6L196.7 84.6L198.3 83.7L200 82.8L201.7 81.9L203.3 81.1L205 80.3L206.7 79.5L208.3 78.7L210 78L211.7 77.3L213.3 76.6L215 75.9L216.7 75.3L218.3 74.6L220 74L221.7 73.4L223.3 72.8L225 72.2L226.7 71.6L228.3 71L230 70.4L231.7 69.9L233.3 69.3L235 68.8L236.7 68.3L238.3 67.7L240 67.2L241.7 66.7L243.3 66.2L245 65.7L246.7 65.2L248.3 64.8L250 64.3L251.7 63.8L253.3 63.3L255 62.9L256.7 62.4L258.3 62L260 61.5L261.7 61.1L263.3 60.7L265 60.2L266.7 59.8L268.3 59.4L270 59L271.7 58.6L273.3 58.1L275 57.7L276.7 57.3L278.3 56.9L280 56.5L281.7 56.1L283.3 55.7L285 55.4L286.7 55L288.3 54.6L290 54.2L291.7 53.8L293.3 53.5L295 53.1L296.7 52.7L298.3 52.4L300 52L301.7 51.6L303.3 51.3L305 50.9L306.7 50.6L308.3 50.2L310 49.9L311.7 49.5L313.3 49.2L315 48.8L316.7 48.5L318.3 48.2L320 47.8L321.7 47.5L323.3 47.2L325 46.8L326.7 46.5L328.3 46.2L330 45.9\" fill=\"none\" stroke=\"var(--muted)\" stroke-width=\"2.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"6 5\"/><path d=\"M300 59L300 140\" stroke=\"var(--w-j)\" stroke-width=\"2.4\" fill=\"none\"/><path d=\"M300 148L295.6 140L304.4 140Z\" fill=\"var(--w-j)\"/><path d=\"M293 52L76 52\" stroke=\"var(--w-j)\" stroke-width=\"2.4\" fill=\"none\"/><path d=\"M68 52L76 47.6L76 56.4Z\" fill=\"var(--w-j)\"/><circle cx=\"300\" cy=\"52\" r=\"6\" fill=\"var(--muted)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><circle cx=\"300\" cy=\"156\" r=\"6\" fill=\"var(--w-j)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><circle cx=\"60\" cy=\"52\" r=\"6\" fill=\"var(--w-j)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><text stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"262.5\" y=\"88.4\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--muted)\">y = √x</text><text stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"225\" y=\"162.5\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--w-d)\">y = −√x</text><text stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"91.5\" y=\"88.4\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--w-d)\">y = √(−x)</text><text stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"300\" y=\"40\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"var(--muted)\">(4, 2)</text><text stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"300\" y=\"177\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"var(--w-j)\">(4, −2)</text><text stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"60\" y=\"40\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"var(--w-j)\">(−4, 2)</text>\n</svg>",
+          "caption": "Tanda minus di luar akar membalik ke bawah. Tanda minus di dalam akar membalik ke kiri."
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Sumbu y dan garis lain"
+        },
+        {
+          "type": "callout",
+          "variant": "rumus",
+          "title": "Pencerminan terhadap garis tegak",
+          "html": "<p>Terhadap sumbu \\(y\\):</p>\n\\[y = f(-x)\\]\n<p>Terhadap garis \\(x = c\\):</p>\n\\[y = f(2c - x)\\]\n<p>Titik \\((p, q)\\) pindah ke \\((2c - p, q)\\).</p>"
+        },
+        {
+          "type": "text",
+          "html": "<p>Untuk eksponen, \\(5^{-x} = \\left(\\frac15\\right)^x\\). Jadi grafik \\(\\left(\\frac15\\right)^x\\) adalah bayangan \\(5^x\\) terhadap sumbu \\(y\\).</p>\n<p>Kalau \\(f(-x) = f(x)\\), grafiknya sama dengan bayangannya sendiri. Fungsi seperti ini, misalnya \\(x^2\\) dan \\(|x|\\), disebut <b>fungsi genap</b>.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Ganti x-nya",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Terhadap sumbu y",
+              "question": "<p>Cerminkan \\(y = (x - 3)^2 + 1\\) terhadap sumbu \\(y\\).</p>",
+              "steps": [
+                "<p>Ganti \\(x\\) dengan \\(-x\\): \\(y = (-x - 3)^2 + 1\\).</p>",
+                "<p>\\((-x - 3)^2 = (x + 3)^2\\), karena kuadrat sebuah bilangan sama dengan kuadrat lawannya.</p>",
+                "<p>Jadi \\(y = (x + 3)^2 + 1\\), dan puncaknya pindah dari \\((3, 1)\\) ke \\((-3, 1)\\).</p>"
+              ]
+            },
+            {
+              "judul": "Terhadap garis lain",
+              "question": "<p>Cerminkan \\(y = \\sqrt{x}\\) terhadap garis \\(x = 3\\).</p>",
+              "steps": [
+                "<p>\\(2c =\\) [[6]], jadi ganti \\(x\\) dengan \\(6 - x\\).</p>",
+                "<p>Rumusnya \\(y = \\sqrt{6 - x}\\).</p>",
+                "<p>Isi akar tidak boleh negatif, jadi daerah asalnya \\(x \\le\\) [[6]].</p>"
+              ]
+            },
+            {
+              "judul": "Letak bayangan",
+              "question": "<p>Titik \\((-7, 2)\\) dicerminkan terhadap garis \\(x = 1\\). Berapa koordinat \\(x\\) bayangannya?</p>",
+              "jawab": "9",
+              "keliru": [
+                {
+                  "jawab": "7",
+                  "html": "Itu bayangannya terhadap sumbu \\(y\\)."
+                },
+                {
+                  "jawab": "8",
+                  "html": "8 adalah jaraknya ke cermin. Hitung lagi dari \\(x = 1\\)."
+                }
+              ],
+              "bahas": "\\(2 \\times 1 - (-7) = 9\\). Tingginya tetap 2."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Letak tanda minus"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Minusnya ditaruh di luar",
+              "salah": "Bayangan \\(\\sqrt{x}\\) terhadap sumbu \\(y\\) adalah \\(-\\sqrt{x}\\)",
+              "benar": "Bayangan \\(\\sqrt{x}\\) terhadap sumbu \\(y\\) adalah \\(\\sqrt{-x}\\)",
+              "html": "<p>Grafik \\(\\sqrt{-x}\\) punya nilai untuk \\(x \\le 0\\), karena di sana \\(-x\\) tidak negatif.</p>"
+            },
+            {
+              "judul": "Konstantanya ikut dibalik",
+              "salah": "Bayangan \\(3x + 8\\) terhadap sumbu \\(y\\) adalah \\(-3x - 8\\)",
+              "benar": "Bayangan \\(3x + 8\\) terhadap sumbu \\(y\\) adalah \\(-3x + 8\\)",
+              "html": "<p>Hanya \\(x\\) yang diganti. Titik \\((0, 8)\\) ada di cermin, jadi tidak pindah.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Titik (3, −5) terletak pada grafik y = f(x). Bayangannya pada grafik y = f(−x) adalah ....",
+          "question": "<p>Bayangan \\(y = x^3 + x^2\\) terhadap sumbu \\(y\\) adalah&nbsp;…</p>",
           "options": {
-            "A": "(3, 5)",
-            "B": "(−3, 5)",
-            "C": "(−3, −5)",
-            "D": "(5, −3)"
+            "A": "\\(y = -x^3 - x^2\\)",
+            "B": "\\(y = x^3 - x^2\\)",
+            "C": "\\(y = -x^3 + x^2\\)",
+            "D": "\\(y = x^3 + x^2\\)"
           },
           "answer": "C",
-          "explanation": "Pencerminan terhadap sumbu y: (p, q) → (−p, q)."
+          "hint": "Hitung \\((-x)^3\\) dan \\((-x)^2\\).",
+          "explanation": "\\((-x)^3 = -x^3\\) dan \\((-x)^2 = x^2\\). Hanya suku berpangkat ganjil yang berganti tanda."
+        },
+        {
+          "type": "check",
+          "question": "<p>Yang <b>bukan</b> fungsi genap adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(y = x^2 + 5\\)",
+            "B": "\\(y = 2x + 1\\)",
+            "C": "\\(y = |x| - 1\\)",
+            "D": "\\(y = x^4\\)"
+          },
+          "answer": "B",
+          "hint": "Bandingkan nilainya di \\(x = 1\\) dan \\(x = -1\\).",
+          "explanation": "Untuk \\(2x + 1\\), nilainya 3 di \\(x = 1\\) dan \\(-1\\) di \\(x = -1\\). Ketiga fungsi lain bernilai sama di kedua sisi."
+        },
+        {
+          "type": "check",
+          "question": "<p>Parabola berpuncak di \\((2, -4)\\) dicerminkan terhadap garis \\(x = 5\\). Puncak bayangannya di&nbsp;…</p>",
+          "options": {
+            "A": "\\((8, -4)\\)",
+            "B": "\\((-2, -4)\\)",
+            "C": "\\((3, -4)\\)",
+            "D": "\\((8, 4)\\)"
+          },
+          "answer": "A",
+          "hint": "Jarak puncaknya ke cermin 3 satuan.",
+          "explanation": "Puncaknya 3 satuan di kiri cermin, jadi bayangannya 3 satuan di kanannya: \\(5 + 3 = 8\\). Tingginya tetap."
         }
       ]
     },
     {
       "id": "dilatasi-vertikal-fungsi",
-      "title": "Peregangan dan Penyempitan Vertikal: Efek Grafik y = a · f(x)",
-      "kind": "artikel",
-      "duration": "3 menit",
+      "title": "Meregangkan ke Atas dan ke Bawah",
+      "kind": "simulasi",
+      "duration": "11 menit",
+      "ringkas": "Kalau vas ditarik sampai dua kali tingginya, hiasannya ikut naik dua kali. Hanya bagian yang menempel di rak yang tidak pindah.",
+      "pola": "matematika",
+      "sampul": "gambar/tiga-vas.webp",
+      "skrip": "transformasi",
+      "soal": [
+        [
+          5
+        ]
+      ],
       "blocks": [
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Mengeraskan Suara",
-          "html": "<p>Saat volume pengeras suara dinaikkan, gelombang suaranya tetap berbentuk sama, hanya puncak dan lembahnya menjadi lebih tinggi dan lebih dalam. Mengalikan fungsi dengan sebuah faktor meregangkan grafiknya secara tegak.</p>"
-        },
-        {
-          "type": "text",
-          "html": "<p>Grafik \\(y = a\\,f(x)\\) dengan a &gt; 0 adalah grafik \\(y = f(x)\\) yang <b>diregangkan vertikal</b> dengan faktor a jika a &gt; 1, atau <b>dimampatkan</b> jika 0 &lt; a &lt; 1. Titik (p, q) berpindah ke (p, aq); titik potong dengan sumbu x tidak berubah. Jika a negatif, grafik juga dicerminkan terhadap sumbu x.</p>"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Vas yang ditarik ke atas"
         },
         {
           "type": "image",
-          "src": "gambar/regangan.svg",
-          "alt": "Grafik y = x², y = 3x² yang lebih sempit, dan y = ⅓x² yang lebih lebar",
-          "width": 420,
-          "caption": "Mengalikan f(x) dengan a meregangkan atau memampatkan secara vertikal."
+          "src": "gambar/tiga-vas.webp",
+          "alt": "Tiga vas dari cetakan yang sama di atas rak: pendek, sedang, dan tinggi, dengan garis hias yang ikut tertarik",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
         },
         {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Titik (4, 6) terletak pada grafik y = f(x). Tentukan bayangannya pada \\(y = 3f(x)\\) dan pada \\(y = \\tfrac12 f(x)\\).</p>",
-          "steps": [
-            "\\(y = 3f(x)\\): (4, 3 × 6) = (4, 18).",
-            "\\(y = \\tfrac12 f(x)\\): (4, ½ × 6) = (4, 3)."
+          "type": "text",
+          "html": "<p>Ketiga vas sama lebarnya. Vas jingga adalah vas biru yang ditarik ke atas sampai tingginya dua kali.</p>"
+        },
+        {
+          "type": "tebak",
+          "id": "vas",
+          "question": "<p>Garis hias terbawah di vas biru setinggi 8&nbsp;cm. Setinggi apa garis itu di vas jingga?</p>",
+          "options": [
+            "8&nbsp;cm",
+            "10&nbsp;cm",
+            "16&nbsp;cm",
+            "24&nbsp;cm"
           ],
-          "answer": "(4, 18) dan (4, 3)"
+          "benar": 2,
+          "terbukti": "Semua tinggi dikali 2, jadi garis itu naik ke \\(2 \\times 8 = 16\\) cm. Dasar vas tetap di tinggi 0.",
+          "meleset": "Yang dikali 2 bukan hanya tinggi vasnya, tetapi tinggi setiap bagiannya. Jadi garis itu naik ke 16&nbsp;cm."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Tarik dari sumbu x"
+        },
+        {
+          "type": "alat",
+          "nama": "regang",
+          "title": "Tarik grafiknya",
+          "caption": "<p>Perhatikan dua titik hijau di sumbu \\(x\\).</p>",
+          "misi": [
+            {
+              "k": "dalam",
+              "t": "Buat titik terendahnya di \\(-6\\)"
+            },
+            {
+              "k": "pipih",
+              "t": "Buat semua nilainya menjadi separuh"
+            },
+            {
+              "k": "balik",
+              "t": "Balik grafiknya, dan buat puncaknya setinggi 4"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Yang nol tetap nol"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg class=\"gambar\" viewBox=\"0 0 360 208\" role=\"img\" aria-label=\"Grafik f(x) dan 2f(x). Titik yang tinggi pindah jauh, titik yang rendah pindah sedikit, dan tiga titik di sumbu x tidak pindah\" font-family=\"var(--font)\">\n<path d=\"M24 195.8V12.2M63 195.8V12.2M102 195.8V12.2M141 195.8V12.2M180 195.8V12.2M219 195.8V12.2M258 195.8V12.2M297 195.8V12.2M336 195.8V12.2M24 172H336M24 138H336M24 104H336M24 70H336M24 36H336\" stroke=\"var(--line)\" fill=\"none\"/><path d=\"M20 104H344M180 199.8V4.2\" stroke=\"var(--ink)\" stroke-width=\"1.8\" fill=\"none\"/><text stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"342\" y=\"97\" text-anchor=\"end\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">x</text><text stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"187\" y=\"15.2\" text-anchor=\"start\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">y</text><path d=\"M45.4 66.2L48.4 73.7L51.4 80.7L54.4 87.4L57.4 93.5L60.4 99.3L63.4 104.7L66.4 109.6L69.4 114.2L72.4 118.4L75.3 122.2L78.3 125.7L81.3 128.8L84.3 131.6L87.3 134.1L90.3 136.2L93.3 138.1L96.3 139.6L99.3 140.9L102.3 141.9L105.2 142.6L108.2 143L111.2 143.2L114.2 143.2L117.2 143L120.2 142.5L123.2 141.9L126.2 141L129.2 139.9L132.2 138.7L135.1 137.4L138.1 135.8L141.1 134.1L144.1 132.3L147.1 130.4L150.1 128.4L153.1 126.2L156.1 124L159.1 121.7L162.1 119.3L165.1 116.8L168 114.3L171 111.8L174 109.2L177 106.6L180 104L183 101.4L186 98.8L189 96.2L192 93.7L194.9 91.2L197.9 88.7L200.9 86.3L203.9 84L206.9 81.8L209.9 79.6L212.9 77.6L215.9 75.7L218.9 73.9L221.9 72.2L224.8 70.6L227.8 69.3L230.8 68.1L233.8 67L236.8 66.1L239.8 65.5L242.8 65L245.8 64.8L248.8 64.8L251.8 65L254.7 65.4L257.7 66.1L260.7 67.1L263.7 68.4L266.7 69.9L269.7 71.8L272.7 73.9L275.7 76.4L278.7 79.2L281.7 82.3L284.6 85.8L287.6 89.6L290.6 93.8L293.6 98.4L296.6 103.3L299.6 108.7L302.6 114.5L305.6 120.6L308.6 127.3L311.6 134.3L314.6 141.8\" fill=\"none\" stroke=\"var(--muted)\" stroke-width=\"2.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"6 5\"/><path d=\"M49 45.9L51.9 59.5L54.8 72.3L57.7 84.2L60.6 95.4L63.5 105.8L66.4 115.4L69.3 124.4L72.3 132.5L75.2 140L78.1 146.9L81 153L83.9 158.5L86.8 163.4L89.7 167.7L92.6 171.4L95.6 174.5L98.5 177.1L101.4 179.2L104.3 180.7L107.2 181.8L110.1 182.4L113 182.5L115.9 182.2L118.8 181.5L121.8 180.4L124.7 178.9L127.6 177L130.5 174.9L133.4 172.4L136.3 169.5L139.2 166.5L142.1 163.1L145.1 159.5L148 155.7L150.9 151.6L153.8 147.4L156.7 143L159.6 138.5L162.5 133.8L165.4 129L168.4 124.1L171.3 119.1L174.2 114.1L177.1 109.1L180 104L182.9 98.9L185.8 93.9L188.7 88.9L191.6 83.9L194.6 79L197.5 74.2L200.4 69.5L203.3 65L206.2 60.6L209.1 56.4L212 52.3L214.9 48.5L217.9 44.9L220.8 41.5L223.7 38.5L226.6 35.6L229.5 33.1L232.4 31L235.3 29.1L238.2 27.6L241.2 26.5L244.1 25.8L247 25.5L249.9 25.6L252.8 26.2L255.7 27.3L258.6 28.8L261.5 30.9L264.4 33.5L267.4 36.6L270.3 40.3L273.2 44.6L276.1 49.5L279 55L281.9 61.1L284.8 68L287.7 75.5L290.7 83.6L293.6 92.6L296.5 102.2L299.4 112.6L302.3 123.8L305.2 135.7L308.1 148.5L311 162.1\" fill=\"none\" stroke=\"var(--w-d)\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M86.4 133.4L86.4 149.8\" stroke=\"var(--w-j)\" stroke-width=\"2.4\" fill=\"none\"/><path d=\"M86.4 157.8L82 149.8L90.8 149.8Z\" fill=\"var(--w-j)\"/><circle cx=\"86.4\" cy=\"133.4\" r=\"4\" fill=\"var(--muted)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><circle cx=\"86.4\" cy=\"162.8\" r=\"5.5\" fill=\"var(--w-j)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><path d=\"M112.5 143.3L112.5 169.5\" stroke=\"var(--w-j)\" stroke-width=\"2.4\" fill=\"none\"/><path d=\"M112.5 177.5L108.1 169.5L116.9 169.5Z\" fill=\"var(--w-j)\"/><circle cx=\"112.5\" cy=\"143.3\" r=\"4\" fill=\"var(--muted)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><circle cx=\"112.5\" cy=\"182.5\" r=\"5.5\" fill=\"var(--w-j)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><path d=\"M144.9 131.8L144.9 146.7\" stroke=\"var(--w-j)\" stroke-width=\"2.4\" fill=\"none\"/><path d=\"M144.9 154.7L140.5 146.7L149.3 146.7Z\" fill=\"var(--w-j)\"/><circle cx=\"144.9\" cy=\"131.8\" r=\"4\" fill=\"var(--muted)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><circle cx=\"144.9\" cy=\"159.7\" r=\"5.5\" fill=\"var(--w-j)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><path d=\"M215.1 76.2L215.1 61.3\" stroke=\"var(--w-j)\" stroke-width=\"2.4\" fill=\"none\"/><path d=\"M215.1 53.3L219.5 61.3L210.7 61.3Z\" fill=\"var(--w-j)\"/><circle cx=\"215.1\" cy=\"76.2\" r=\"4\" fill=\"var(--muted)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><circle cx=\"215.1\" cy=\"48.3\" r=\"5.5\" fill=\"var(--w-j)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><path d=\"M247.5 64.7L247.5 38.5\" stroke=\"var(--w-j)\" stroke-width=\"2.4\" fill=\"none\"/><path d=\"M247.5 30.5L251.9 38.5L243.1 38.5Z\" fill=\"var(--w-j)\"/><circle cx=\"247.5\" cy=\"64.7\" r=\"4\" fill=\"var(--muted)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><circle cx=\"247.5\" cy=\"25.5\" r=\"5.5\" fill=\"var(--w-j)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><path d=\"M273.6 74.6L273.6 58.2\" stroke=\"var(--w-j)\" stroke-width=\"2.4\" fill=\"none\"/><path d=\"M273.6 50.2L278 58.2L269.2 58.2Z\" fill=\"var(--w-j)\"/><circle cx=\"273.6\" cy=\"74.6\" r=\"4\" fill=\"var(--muted)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><circle cx=\"273.6\" cy=\"45.2\" r=\"5.5\" fill=\"var(--w-j)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><circle cx=\"63\" cy=\"104\" r=\"7\" fill=\"var(--w-s)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><circle cx=\"180\" cy=\"104\" r=\"7\" fill=\"var(--w-s)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><circle cx=\"297\" cy=\"104\" r=\"7\" fill=\"var(--w-s)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><text stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"279.4\" y=\"37.7\" text-anchor=\"start\" font-size=\"14\" font-weight=\"700\" fill=\"var(--w-d)\">2f(x)</text><text stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"247.5\" y=\"89.7\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--muted)\">f(x)</text>\n</svg>",
+          "caption": "Titik hijau tidak pindah, karena \\(2 \\times 0 = 0\\)."
+        },
+        {
+          "type": "text",
+          "html": "<p>Setiap nilai \\(y\\) dikali bilangan yang sama. Titik yang jauh dari sumbu \\(x\\) pindah banyak, dan titik yang dekat pindah sedikit. Karena itu bentuknya berubah, tidak seperti pergeseran.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Dikali di luar"
+        },
+        {
+          "type": "callout",
+          "variant": "rumus",
+          "title": "Peregangan vertikal dengan faktor a",
+          "html": "\\[y = a \\cdot f(x)\\]\n<p>Kalau \\(a &gt; 1\\), grafiknya <b>teregang</b> menjauhi sumbu \\(x\\). Kalau \\(0 &lt; a &lt; 1\\), grafiknya <b>termampatkan</b> ke sumbu \\(x\\). Titik \\((p, q)\\) pindah ke \\((p, aq)\\).</p>"
+        },
+        {
+          "type": "text",
+          "html": "<p>Kalau \\(a\\) negatif, grafiknya juga terbalik. Misalnya, \\(-2f(x)\\) berarti diregangkan dengan faktor 2, lalu dicerminkan terhadap sumbu \\(x\\).</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Kalikan semua nilainya",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Seluruh rumusnya dikali",
+              "question": "<p>Grafik \\(y = |x| - 3\\) diregangkan vertikal dengan faktor 2. Tentukan rumusnya.</p>",
+              "steps": [
+                "<p>Seluruh rumusnya dikali 2: \\(y = 2(|x| - 3)\\).</p>",
+                "<p>Jadi \\(y = 2|x| - 6\\).</p>",
+                "<p>Sudutnya pindah dari \\((0, -3)\\) ke \\((0, -6)\\), sedangkan \\((3, 0)\\) tetap.</p>"
+              ]
+            },
+            {
+              "judul": "Ikuti satu titik",
+              "question": "<p>Titik \\((-3, 8)\\) terletak pada grafik \\(y = f(x)\\).</p>",
+              "steps": [
+                "<p>Pada \\(y = \\frac14f(x)\\), titik itu pindah ke \\((-3,\\) [[2]]\\()\\).</p>",
+                "<p>Pada \\(y = -2f(x)\\), titik itu pindah ke \\((-3,\\) [[-16]]\\()\\).</p>",
+                "<p>Yang tetap adalah koordinat [[x]]-nya.</p>"
+              ]
+            },
+            {
+              "judul": "Cari faktornya",
+              "question": "<p>Grafik \\(y = a\\sqrt{x}\\) melewati titik \\((9, 12)\\). Berapa nilai \\(a\\)?</p>",
+              "jawab": "4",
+              "keliru": [
+                {
+                  "jawab": "3",
+                  "html": "3 adalah \\(\\sqrt{9}\\). Bagi 12 dengan bilangan itu."
+                },
+                {
+                  "jawab": "1,33",
+                  "html": "Bagi 12 dengan \\(\\sqrt{9}\\), bukan dengan 9."
+                }
+              ],
+              "bahas": "\\(12 = a\\sqrt{9} = 3a\\), jadi \\(a = 4\\)."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Dikali, bukan ditambah"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Konstantanya tertinggal",
+              "salah": "\\(x^2 - 5\\) diregangkan vertikal dengan faktor 3 menjadi \\(3x^2 - 5\\)",
+              "benar": "\\(x^2 - 5\\) diregangkan vertikal dengan faktor 3 menjadi \\(3x^2 - 15\\)",
+              "html": "<p>Titik \\((0, -5)\\) harus pindah ke \\((0, -15)\\).</p>"
+            },
+            {
+              "judul": "Memampatkan dikira menggeser",
+              "salah": "Grafik \\(\\frac12f(x)\\) adalah grafik \\(f(x)\\) yang turun \\(\\frac12\\) satuan",
+              "benar": "Grafik \\(\\frac12f(x)\\) membuat setiap nilai menjadi separuh",
+              "html": "<p>Pergeseran memindahkan semua titik sama jauh. Pemampatan tidak.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Asimtot datar grafik \\(y = 5 \\cdot 3^{x + 2} - 4\\) adalah ....",
+          "question": "<p>Grafik \\(y = \\frac13f(x)\\) didapat dari \\(y = f(x)\\) dengan&nbsp;…</p>",
           "options": {
-            "A": "y = 0",
-            "B": "y = 5",
-            "C": "x = −2",
-            "D": "y = −4"
+            "A": "pergeseran \\(\\frac13\\) satuan ke bawah",
+            "B": "pemampatan vertikal dengan faktor \\(\\frac13\\)",
+            "C": "peregangan vertikal dengan faktor 3",
+            "D": "pencerminan terhadap sumbu \\(x\\)"
+          },
+          "answer": "B",
+          "hint": "Nilai 6 menjadi berapa?",
+          "explanation": "Setiap nilai menjadi sepertiganya, misalnya 6 menjadi 2. Grafiknya makin dekat ke sumbu \\(x\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Daerah hasil \\(f\\) adalah \\(-2 \\le y \\le 4\\). Daerah hasil \\(y = 3f(x)\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(1 \\le y \\le 7\\)",
+            "B": "\\(-2 \\le y \\le 12\\)",
+            "C": "\\(-6 \\le y \\le 4\\)",
+            "D": "\\(-6 \\le y \\le 12\\)"
           },
           "answer": "D",
-          "explanation": "Asimtot y = 0 dari 3ˣ tidak terpengaruh regangan dan geser horizontal; hanya geser vertikal −4 yang memindahkannya."
+          "hint": "Kalikan kedua batasnya.",
+          "explanation": "\\(3 \\times (-2) = -6\\) dan \\(3 \\times 4 = 12\\). Pilihan \\(1 \\le y \\le 7\\) didapat kalau setiap nilai ditambah 3."
+        },
+        {
+          "type": "check",
+          "question": "<p>Titik berikut terletak pada grafik \\(y = f(x)\\). Yang pasti juga terletak pada grafik \\(y = 5f(x)\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\((7, 0)\\)",
+            "B": "\\((0, 7)\\)",
+            "C": "\\((5, 1)\\)",
+            "D": "\\((1, 5)\\)"
+          },
+          "answer": "A",
+          "hint": "Titik mana yang tidak pindah saat ditarik dari sumbu \\(x\\)?",
+          "explanation": "\\(5 \\times 0 = 0\\), jadi titik di sumbu \\(x\\) tidak pindah. Titik \\((0, 7)\\) pindah ke \\((0, 35)\\)."
         }
       ]
     },
     {
       "id": "dilatasi-horizontal-fungsi",
-      "title": "Peregangan dan Penyempitan Horizontal: Efek Grafik y = f(b · x)",
-      "kind": "latihan",
-      "duration": "5 menit",
+      "title": "Meregangkan ke Samping",
+      "kind": "simulasi",
+      "duration": "12 menit",
+      "ringkas": "Kalau x dikali 2, grafiknya bukan melebar, tetapi menyempit menjadi separuh. Dua pegas ini menunjukkan sebabnya.",
+      "pola": "matematika",
+      "sampul": "gambar/dua-pegas.webp",
+      "skrip": "transformasi",
+      "soal": [
+        [
+          9,
+          16
+        ]
+      ],
       "blocks": [
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Video yang Diputar Dua Kali Lebih Cepat",
-          "html": "<p>Video olahraga yang diputar dua kali lebih cepat menampilkan gerakan yang sama dalam separuh waktu. Jika grafik posisi pemain terhadap waktu digambar, grafik versi cepat adalah grafik asli yang dimampatkan secara mendatar dengan faktor ½.</p>"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Pita di dua pegas"
+        },
+        {
+          "type": "image",
+          "src": "gambar/dua-pegas.webp",
+          "alt": "Dua pegas berwarna pelangi yang terpasang di satu balok; pegas depan tertekan sampai setengah panjangnya dan pitanya ikut pindah",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
         },
         {
           "type": "text",
-          "html": "<p>Grafik \\(y = f(bx)\\) dengan b &gt; 0 adalah grafik \\(y = f(x)\\) yang <b>dimampatkan horizontal</b> dengan faktor 1/b jika b &gt; 1, atau diregangkan jika 0 &lt; b &lt; 1. Titik (p, q) berpindah ke (p/b, q). Arahnya berlawanan dengan dugaan: f(2x) membuat grafik lebih sempit, bukan lebih lebar.</p>"
+          "html": "<p>Kedua pegas ini sama. Pegas depan ditekan sampai panjangnya tinggal separuh.</p>"
         },
         {
-          "type": "example",
-          "title": "Contoh soal 1",
-          "question": "<p>Titik (3, 9) terletak pada \\(y = x^2\\). Tentukan bayangannya pada \\(y = f(3x)\\).</p>",
-          "steps": [
-            "Titik (p, q) berpindah ke (p/b, q) dengan b = 3: (1, 9).",
-            "Periksa: \\((3 \\times 1)^2 = 9\\). Benar."
+          "type": "tebak",
+          "id": "pita",
+          "question": "<p>Di pegas belakang, pitanya terikat 12&nbsp;cm dari balok. Berapa jarak pita itu dari balok di pegas depan?</p>",
+          "options": [
+            "4&nbsp;cm",
+            "6&nbsp;cm",
+            "10&nbsp;cm",
+            "12&nbsp;cm"
           ],
-          "answer": "(1, 9)"
+          "benar": 1,
+          "terbukti": "Semua jarak dari balok tinggal separuh. Pitanya tetap di lilitan yang sama.",
+          "meleset": "Pitanya tetap di lilitan yang sama, tetapi semua jarak dari balok tinggal separuh, jadi 6&nbsp;cm."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Tarik dan tekan"
+        },
+        {
+          "type": "alat",
+          "nama": "pegas",
+          "title": "Ubah nilai b",
+          "caption": "<p>Lengkung asalnya berakhir di \\(x = 4\\) dan berpuncak di \\(x = 2\\).</p>",
+          "misi": [
+            {
+              "k": "dua",
+              "t": "Buat lengkungnya berakhir di \\(x = 2\\)"
+            },
+            {
+              "k": "delapan",
+              "t": "Buat lengkungnya berakhir di \\(x = 8\\)"
+            },
+            {
+              "k": "setengah",
+              "t": "Buat puncaknya di \\(x = \\frac12\\)"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Nilainya tercapai lebih cepat"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg class=\"gambar\" viewBox=\"0 0 360 194\" role=\"img\" aria-label=\"Grafik f(x) dan f(2x). Setiap titik pindah mendatar sampai jaraknya dari sumbu y tinggal separuh, tingginya tetap\" font-family=\"var(--font)\">\n<path d=\"M30 168V24M68 168V24M106 168V24M144 168V24M182 168V24M220 168V24M258 168V24M296 168V24M334 168V24M30 168H341.6M30 128H341.6M30 88H341.6M30 48H341.6\" stroke=\"var(--line)\" fill=\"none\"/><path d=\"M26 168H349.6M30 172V16\" stroke=\"var(--ink)\" stroke-width=\"1.8\" fill=\"none\"/><text stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"347.6\" y=\"161\" text-anchor=\"end\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">x</text><text stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"37\" y=\"27\" text-anchor=\"start\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">y</text><path d=\"M30 168L33.4 163.8L36.8 159.6L40.1 155.5L43.5 151.3L46.9 147.2L50.3 143.1L53.6 139L57 134.9L60.4 130.9L63.8 127L67.2 123L70.5 119.2L73.9 115.4L77.3 111.7L80.7 108L84 104.4L87.4 100.9L90.8 97.5L94.2 94.1L97.6 90.9L100.9 87.7L104.3 84.6L107.7 81.7L111.1 78.8L114.4 76.1L117.8 73.4L121.2 70.9L124.6 68.5L128 66.2L131.3 64.1L134.7 62L138.1 60.1L141.5 58.4L144.8 56.7L148.2 55.2L151.6 53.9L155 52.6L158.4 51.6L161.7 50.6L165.1 49.8L168.5 49.2L171.9 48.7L175.2 48.3L178.6 48.1L182 48L185.4 48.1L188.8 48.3L192.1 48.7L195.5 49.2L198.9 49.8L202.3 50.6L205.6 51.6L209 52.6L212.4 53.9L215.8 55.2L219.2 56.7L222.5 58.4L225.9 60.1L229.3 62L232.7 64.1L236 66.2L239.4 68.5L242.8 70.9L246.2 73.4L249.6 76.1L252.9 78.8L256.3 81.7L259.7 84.6L263.1 87.7L266.4 90.9L269.8 94.1L273.2 97.5L276.6 100.9L280 104.4L283.3 108L286.7 111.7L290.1 115.4L293.5 119.2L296.8 123L300.2 127L303.6 130.9L307 134.9L310.4 139L313.7 143.1L317.1 147.2L320.5 151.3L323.9 155.5L327.2 159.6L330.6 163.8L334 168\" fill=\"none\" stroke=\"var(--muted)\" stroke-width=\"2.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"6 5\"/><path d=\"M30 168L31.7 163.8L33.4 159.6L35.1 155.5L36.8 151.3L38.4 147.2L40.1 143.1L41.8 139L43.5 134.9L45.2 130.9L46.9 127L48.6 123L50.3 119.2L52 115.4L53.6 111.7L55.3 108L57 104.4L58.7 100.9L60.4 97.5L62.1 94.1L63.8 90.9L65.5 87.7L67.2 84.6L68.8 81.7L70.5 78.8L72.2 76.1L73.9 73.4L75.6 70.9L77.3 68.5L79 66.2L80.7 64.1L82.4 62L84 60.1L85.7 58.4L87.4 56.7L89.1 55.2L90.8 53.9L92.5 52.6L94.2 51.6L95.9 50.6L97.6 49.8L99.2 49.2L100.9 48.7L102.6 48.3L104.3 48.1L106 48L107.7 48.1L109.4 48.3L111.1 48.7L112.8 49.2L114.4 49.8L116.1 50.6L117.8 51.6L119.5 52.6L121.2 53.9L122.9 55.2L124.6 56.7L126.3 58.4L128 60.1L129.6 62L131.3 64.1L133 66.2L134.7 68.5L136.4 70.9L138.1 73.4L139.8 76.1L141.5 78.8L143.2 81.7L144.8 84.6L146.5 87.7L148.2 90.9L149.9 94.1L151.6 97.5L153.3 100.9L155 104.4L156.7 108L158.4 111.7L160 115.4L161.7 119.2L163.4 123L165.1 127L166.8 130.9L168.5 134.9L170.2 139L171.9 143.1L173.6 147.2L175.2 151.3L176.9 155.5L178.6 159.6L180.3 163.8L182 168\" fill=\"none\" stroke=\"var(--w-d)\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"106\" y=\"184\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"600\" fill=\"var(--muted)\">2</text><text stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"182\" y=\"184\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"600\" fill=\"var(--muted)\">4</text><text stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"258\" y=\"184\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"600\" fill=\"var(--muted)\">6</text><text stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"334\" y=\"184\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"600\" fill=\"var(--muted)\">8</text><path d=\"M81 101.3L74.5 101.3\" stroke=\"var(--w-j)\" stroke-width=\"2.4\" fill=\"none\"/><path d=\"M66.5 101.3L74.5 96.9L74.5 105.7Z\" fill=\"var(--w-j)\"/><circle cx=\"87\" cy=\"101.3\" r=\"5\" fill=\"var(--muted)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><circle cx=\"58.5\" cy=\"101.3\" r=\"6\" fill=\"var(--w-j)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><path d=\"M176 48L122 48\" stroke=\"var(--w-j)\" stroke-width=\"2.4\" fill=\"none\"/><path d=\"M114 48L122 43.6L122 52.4Z\" fill=\"var(--w-j)\"/><circle cx=\"182\" cy=\"48\" r=\"5\" fill=\"var(--muted)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><circle cx=\"106\" cy=\"48\" r=\"6\" fill=\"var(--w-j)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><path d=\"M274.8 105.3L171.4 105.3\" stroke=\"var(--w-j)\" stroke-width=\"2.4\" fill=\"none\"/><path d=\"M163.4 105.3L171.4 100.9L171.4 109.7Z\" fill=\"var(--w-j)\"/><circle cx=\"280.8\" cy=\"105.3\" r=\"5\" fill=\"var(--muted)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><circle cx=\"155.4\" cy=\"105.3\" r=\"6\" fill=\"var(--w-j)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><path d=\"M328 168L198 168\" stroke=\"var(--w-j)\" stroke-width=\"2.4\" fill=\"none\"/><path d=\"M190 168L198 163.6L198 172.4Z\" fill=\"var(--w-j)\"/><circle cx=\"334\" cy=\"168\" r=\"5\" fill=\"var(--muted)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><circle cx=\"182\" cy=\"168\" r=\"6\" fill=\"var(--w-j)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><text stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"88.9\" y=\"35\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--w-d)\">f(2x)</text><text stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"227.6\" y=\"42\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--muted)\">f(x)</text>\n</svg>",
+          "caption": "Tinggi setiap titik tetap, tetapi jaraknya dari sumbu \\(y\\) tinggal separuh."
+        },
+        {
+          "type": "text",
+          "html": "<p>Pada \\(y = f(2x)\\), nilai \\(f(8)\\) sudah muncul di \\(x = 4\\), karena \\(2 \\times 4 = 8\\). Semua nilai muncul dua kali lebih cepat, jadi grafiknya menyempit.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Dikali di dalam"
         },
         {
           "type": "callout",
-          "variant": "tips",
-          "title": "Satu grafik, dua tafsiran",
-          "html": "<p>Untuk f(x) = x², f(3x) = 9x² = 9f(x). Pemampatan horizontal dengan faktor ⅓ menghasilkan grafik yang sama dengan peregangan vertikal faktor 9. Ini tidak berlaku untuk semua fungsi, misalnya 3ˣ.</p>"
+          "variant": "rumus",
+          "title": "Peregangan horizontal",
+          "html": "\\[y = f(bx), \\quad b &gt; 0\\]\n<p>Setiap jarak dari sumbu \\(y\\) dikali \\(\\frac1b\\), jadi faktornya \\(\\frac1b\\). Titik \\((p, q)\\) pindah ke \\(\\left(\\frac{p}{b}, q\\right)\\).</p>"
         },
         {
-          "type": "example",
-          "title": "Contoh soal 2",
-          "question": "<p>Kadar obat dalam darah mula-mula 120 mg dan waktu paruhnya 6 jam. Nyatakan kadarnya sebagai transformasi \\(y = (\\tfrac12)^x\\) dan tentukan kadarnya setelah 18 jam.</p>",
-          "steps": [
-            "Setiap 6 jam kadar menjadi setengah: \\(K(t) = 120 \\cdot (\\tfrac12)^{t/6}\\).",
-            "Ini regangan horizontal faktor 6 dan regangan vertikal faktor 120 dari \\(y = (\\tfrac12)^x\\).",
-            "\\(K(18) = 120 \\cdot (\\tfrac12)^3 = 15\\) mg."
+          "type": "text",
+          "html": "<p>Kalau \\(b &gt; 1\\), grafiknya termampatkan. Kalau \\(0 &lt; b &lt; 1\\), grafiknya teregang. Kadang satu grafik bisa diceritakan dengan dua cara:</p>\n<table><thead><tr><th>Rumus</th><th>Cerita pertama</th><th>Cerita kedua</th></tr></thead><tbody><tr><td>\\(9x^2 = (3x)^2\\)</td><td>diregangkan vertikal, faktor 9</td><td>dimampatkan horizontal, faktor \\(\\frac13\\)</td></tr><tr><td>\\(4 \\cdot 2^x = 2^{x + 2}\\)</td><td>diregangkan vertikal, faktor 4</td><td>digeser 2 ke kiri</td></tr></tbody></table>"
+        },
+        {
+          "type": "cerita",
+          "panel": [
+            {
+              "judul": "1884 · Meja penuh spesimen",
+              "src": "gambar/museum.webp",
+              "alt": "Cangkang berpilin, bintang laut, stoples berisi ikan, dan buku di meja peneliti hewan",
+              "ukuran": [
+                480,
+                320
+              ],
+              "html": "<p>D'Arcy Thompson menjadi profesor biologi di Dundee, Skotlandia. Ia yakin bentuk makhluk hidup bisa dijelaskan dengan matematika.</p>"
+            },
+            {
+              "judul": "1917 · Ikan di atas kisi",
+              "src": "gambar/ikan-kisi.webp",
+              "alt": "Dua ikan di atas kisi; kisi yang kedua ditarik melebar ke belakang bersama ikannya",
+              "ukuran": [
+                480,
+                320
+              ],
+              "html": "<p>Dalam buku <i>On Growth and Form</i>, ia menggambar seekor ikan di atas kisi koordinat. Kisinya ditarik dan dilengkungkan, dan gambarnya menjadi mirip ikan jenis lain.</p>"
+            },
+            {
+              "judul": "Sekarang · Paruh burung",
+              "src": "gambar/paruh.webp",
+              "alt": "Dua burung di dahan; paruh yang satu pendek dan tebal, paruh yang lain panjang dan ramping",
+              "ukuran": [
+                480,
+                320
+              ],
+              "html": "<p>Cara itu menjadi dasar ilmu pengukuran bentuk. Paruh burung finch Darwin terbagi menjadi tiga kelompok. Di dalam satu kelompok, bentuknya bisa disamakan cukup dengan meregangkan panjang dan tebalnya.</p>"
+            }
           ],
-          "answer": "K(t) = 120 · (½)^(t/6); 15 mg"
+          "sumber": "Sumber: <a href=\"https://mathshistory.st-andrews.ac.uk/DSB/Thompson_DArcy.pdf\">MacTutor, Universitas St Andrews</a>, <a href=\"https://embryo.asu.edu/pages/growth-and-form-1917-sir-darcy-thompson\">Embryo Project, Arizona State University</a>, dan <a href=\"https://journals.biologists.com/dev/article/144/23/4284/19222/The-old-and-new-faces-of-morphology-the-legacy-of\">jurnal Development, 2017</a>."
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Bagi jaraknya",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Dua arah",
+              "question": "<p>Titik \\((6, 5)\\) terletak pada grafik \\(y = f(x)\\). Di mana letaknya pada \\(y = f(3x)\\) dan \\(y = f\\left(\\frac12x\\right)\\)?</p>",
+              "steps": [
+                "<p>Pada \\(f(3x)\\), jaraknya dibagi 3: \\((2, 5)\\).</p>",
+                "<p>Pada \\(f\\left(\\frac12x\\right)\\), jaraknya dibagi \\(\\frac12\\), sama dengan dikali 2: \\((12, 5)\\).</p>",
+                "<p>Periksa: \\(f(3 \\times 2) = f(6) = 5\\). Cocok.</p>"
+              ]
+            },
+            {
+              "judul": "Satu grafik, dua cerita",
+              "question": "<p>Grafik \\(y = \\sqrt{4x}\\) bisa didapat dari \\(y = \\sqrt{x}\\) dengan dua cara.</p>",
+              "steps": [
+                "<p>Pemampatan horizontal dengan faktor [[1/4|0,25]].</p>",
+                "<p>Karena \\(\\sqrt{4x} = 2\\sqrt{x}\\), bisa juga peregangan vertikal dengan faktor [[2]].</p>",
+                "<p>Dengan kedua cara, grafiknya melewati \\((4,\\) [[4]]\\()\\).</p>"
+              ]
+            },
+            {
+              "judul": "Titik potong yang pindah",
+              "question": "<p>Grafik \\(y = f(x)\\) memotong sumbu \\(x\\) di \\(x = 15\\). Di mana grafik \\(y = f(5x)\\) memotong sumbu \\(x\\)?</p>",
+              "jawab": "3",
+              "keliru": [
+                {
+                  "jawab": "75",
+                  "html": "Dikali 5 di dalam kurung membuat jaraknya dibagi 5."
+                },
+                {
+                  "jawab": "10",
+                  "html": "Ini bukan pergeseran. Cari \\(x\\) supaya \\(5x = 15\\)."
+                }
+              ],
+              "bahas": "\\(f(5x) = 0\\) saat \\(5x = 15\\), jadi \\(x = 3\\)."
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "Catatan buku",
+          "html": "<p>Buku siswa menulis \\(y = f\\left(\\frac{x}{b}\\right)\\), jadi \\(b\\) di sana langsung menjadi faktornya. Di sini \\(f(3x)\\) berfaktor \\(\\frac13\\). Di halaman 163 nomor 11, \"secara vertikal dengan faktor \\(b\\)\" seharusnya \"secara horizontal\".</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Kebalikan dari dugaan"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Angka besar dikira melebarkan",
+              "salah": "Grafik \\(f(6x)\\) enam kali lebih lebar",
+              "benar": "Lebar grafik \\(f(6x)\\) tinggal seperenamnya"
+            },
+            {
+              "judul": "Kuadratnya tidak ikut",
+              "salah": "\\(x^2 + x\\) dimampatkan horizontal dengan faktor \\(\\frac12\\) menjadi \\(2x^2 + 2x\\)",
+              "benar": "\\(x^2 + x\\) dimampatkan horizontal dengan faktor \\(\\frac12\\) menjadi \\(4x^2 + 2x\\)",
+              "html": "<p>Setiap \\(x\\) diganti \\(2x\\), dan \\((2x)^2 = 4x^2\\).</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Grafik \\(y = f(\\tfrac12 x)\\) diperoleh dari grafik \\(y = f(x)\\) dengan ....",
+          "question": "<p>Titik \\((-8, 3)\\) terletak pada grafik \\(y = f(x)\\). Pada grafik \\(y = f(2x)\\), titik itu pindah ke&nbsp;…</p>",
           "options": {
-            "A": "peregangan horizontal faktor 2",
-            "B": "pemampatan horizontal faktor ½",
-            "C": "peregangan vertikal faktor 2",
-            "D": "pemampatan vertikal faktor ½"
+            "A": "\\((-16, 3)\\)",
+            "B": "\\((-8, 6)\\)",
+            "C": "\\((-6, 3)\\)",
+            "D": "\\((-4, 3)\\)"
           },
-          "answer": "A",
-          "explanation": "b = ½ < 1, jadi grafik diregangkan mendatar dengan faktor 1/b = 2: titik (p, q) berpindah ke (2p, q)."
+          "answer": "D",
+          "hint": "Supaya \\(2x = -8\\), berapa \\(x\\)?",
+          "explanation": "\\(2 \\times (-4) = -8\\), jadi nilai 3 sekarang muncul di \\(x = -4\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Untuk \\(f(x) = \\sqrt{x}\\), grafik \\(y = f(9x)\\) sama dengan grafik&nbsp;…</p>",
+          "options": {
+            "A": "\\(y = 9f(x)\\)",
+            "B": "\\(y = 3f(x)\\)",
+            "C": "\\(y = \\frac13f(x)\\)",
+            "D": "\\(y = f(x) + 3\\)"
+          },
+          "answer": "B",
+          "hint": "Tulis \\(\\sqrt{9x}\\) sebagai hasil kali.",
+          "explanation": "\\(\\sqrt{9x} = \\sqrt{9} \\cdot \\sqrt{x} = 3\\sqrt{x}\\). Pemampatan horizontal dengan faktor \\(\\frac19\\) sama dengan peregangan vertikal dengan faktor 3."
+        },
+        {
+          "type": "check",
+          "question": "<p>Satu lengkungan pada grafik \\(y = f(x)\\) selebar 12 satuan. Pada grafik \\(y = f\\left(\\frac14x\\right)\\), lebarnya&nbsp;…</p>",
+          "options": {
+            "A": "3 satuan",
+            "B": "8 satuan",
+            "C": "48 satuan",
+            "D": "16 satuan"
+          },
+          "answer": "C",
+          "hint": "Faktornya kebalikan dari \\(\\frac14\\).",
+          "explanation": "Setiap jarak dikali 4, jadi lebarnya \\(12 \\times 4 = 48\\) satuan."
         }
       ]
     },
     {
       "id": "hierarki-urutan-transformasi",
-      "title": "Hierarki Urutan Transformasi Gabungan: y = a · f(b(x - c)) + d",
-      "kind": "artikel",
-      "duration": "4 menit",
+      "title": "Urutan Transformasi",
+      "kind": "simulasi",
+      "duration": "12 menit",
+      "ringkas": "Kado yang dibungkus dulu lalu diberi pita berbeda dari kado yang diberi pita dulu. Pada grafik, urutan kadang juga mengubah hasilnya.",
+      "pola": "matematika",
+      "sampul": "gambar/kado.webp",
+      "skrip": "transformasi",
+      "soal": [
+        [
+          10,
+          13,
+          14,
+          15
+        ]
+      ],
       "blocks": [
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Urutan Langkah Itu Penting",
-          "html": "<p>Mengenakan kemeja lalu jaket berbeda hasilnya dengan jaket lalu kemeja. Transformasi grafik juga punya urutan: menggeser lalu meregangkan tidak selalu sama dengan meregangkan lalu menggeser. Bentuk umum transformasi membantu menjaga urutan itu.</p>"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Kertas dulu atau pita dulu?"
+        },
+        {
+          "type": "image",
+          "src": "gambar/kado.webp",
+          "alt": "Dua kado dengan kertas yang sama; pita kado kiri tampak di luar, pita kado kanan tertutup kertas",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
         },
         {
           "type": "text",
-          "html": "<p>Transformasi dapat digabungkan menjadi satu bentuk umum:</p>\\[y = a\\,f\\big(b(x - h)\\big) + k\\]"
+          "html": "<p>Langkahnya sama: membungkus dan memasang pita. Urutannya berbeda, jadi hasilnya berbeda.</p>"
         },
         {
-          "type": "text",
-          "html": "<p>Untuk \\(y = a\\,f(b(x - h)) + k\\), urutan yang aman: (1) regang/mampat horizontal dengan faktor 1/b dan cerminkan terhadap sumbu y jika b &lt; 0; (2) geser horizontal h; (3) regang/mampat vertikal dengan faktor |a| dan cerminkan terhadap sumbu x jika a &lt; 0; (4) geser vertikal k. Bayangan titik (p, q) adalah \\(\\left(\\dfrac{p}{b} + h,\\; aq + k\\right)\\).</p>"
-        },
-        {
-          "type": "text",
-          "html": "<table><tr><th>Bentuk</th><th>Transformasi</th><th>Titik (p, q) menjadi</th></tr><tr><td>f(x) + k</td><td>geser vertikal k</td><td>(p, q + k)</td></tr><tr><td>f(x − h)</td><td>geser horizontal h (h &gt; 0 ke kanan)</td><td>(p + h, q)</td></tr><tr><td>−f(x)</td><td>cermin sumbu x</td><td>(p, −q)</td></tr><tr><td>f(−x)</td><td>cermin sumbu y</td><td>(−p, q)</td></tr><tr><td>a·f(x)</td><td>regang/mampat vertikal</td><td>(p, aq)</td></tr><tr><td>f(bx)</td><td>regang/mampat horizontal</td><td>(p/b, q)</td></tr><tr><td>2c − f(x)</td><td>cermin garis y = c</td><td>(p, 2c − q)</td></tr></table>"
-        },
-        {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Titik (1, 4) terletak pada grafik y = f(x). Tentukan bayangannya pada \\(y = 3f(x + 2) - 1\\).</p>",
-          "steps": [
-            "Koordinat x: geser 2 ke kiri, 1 − 2 = −1.",
-            "Koordinat y: regang faktor 3 lalu geser ke bawah 1, 3 × 4 − 1 = 11."
+          "type": "tebak",
+          "id": "urutan",
+          "question": "<p>Sebuah titik digeser 3 ke atas, lalu diregangkan vertikal dengan faktor 2. Kalau tinggi awalnya 1, berapa tingginya sekarang?</p>",
+          "options": [
+            "5",
+            "6",
+            "7",
+            "8"
           ],
-          "answer": "(−1, 11)"
+          "benar": 3,
+          "terbukti": "\\(1 + 3 = 4\\), lalu \\(2 \\times 4 = 8\\).",
+          "meleset": "Kerjakan berurutan: \\(1 + 3 = 4\\), lalu \\(2 \\times 4 = 8\\). Hasil 5 didapat kalau diregangkan dulu, baru digeser."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Rakit urutannya"
+        },
+        {
+          "type": "alat",
+          "nama": "urutan",
+          "title": "Mesin transformasi",
+          "caption": "<p>Mulai dari \\(y = x^2\\). Pilih langkahnya satu per satu sampai grafiknya menimpa garis hijau.</p>",
+          "misi": [
+            {
+              "k": "satu",
+              "t": "Buat \\(y = 2x^2 + 6\\) dalam dua langkah"
+            },
+            {
+              "k": "dua",
+              "t": "Buat \\(y = -x^2 + 3\\)"
+            },
+            {
+              "k": "tiga",
+              "t": "Buat \\(y = (2x - 2)^2\\)"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Kapan urutan berpengaruh"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg class=\"gambar\" viewBox=\"0 0 360 212\" role=\"img\" aria-label=\"Tinggi 1 yang ditarik 2 kali lalu naik 3 menjadi 5. Tinggi 1 yang naik 3 lalu ditarik 2 kali menjadi 8\" font-family=\"var(--font)\">\n<text stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"92\" y=\"18\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"var(--ink)\">Tarik 2 kali, lalu naik 3</text><path d=\"M14 186H170\" stroke=\"var(--ink)\" stroke-width=\"1.8\"/><rect x=\"22\" y=\"169\" width=\"36\" height=\"17\" rx=\"4\" fill=\"var(--muted)\"/><text stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"40\" y=\"162\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"var(--ink)\">1</text><rect x=\"74\" y=\"152\" width=\"36\" height=\"34\" rx=\"4\" fill=\"var(--w-j)\"/><path d=\"M74 169H110\" stroke=\"var(--surface)\" stroke-width=\"1.6\"/><text stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"92\" y=\"145\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"var(--ink)\">2</text><rect x=\"126\" y=\"101\" width=\"36\" height=\"85\" rx=\"4\" fill=\"var(--w-d)\"/><path d=\"M126 169H162\" stroke=\"var(--surface)\" stroke-width=\"1.6\"/><path d=\"M126 152H162\" stroke=\"var(--surface)\" stroke-width=\"1.6\"/><path d=\"M126 135H162\" stroke=\"var(--surface)\" stroke-width=\"1.6\"/><path d=\"M126 118H162\" stroke=\"var(--surface)\" stroke-width=\"1.6\"/><text stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"144\" y=\"94\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"var(--w-d)\">5</text><text stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"66\" y=\"204\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--w-j)\">× 2</text><text stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"118\" y=\"204\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--w-j)\">+ 3</text><text stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"268\" y=\"18\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"var(--ink)\">Naik 3, lalu tarik 2 kali</text><path d=\"M190 186H346\" stroke=\"var(--ink)\" stroke-width=\"1.8\"/><rect x=\"198\" y=\"169\" width=\"36\" height=\"17\" rx=\"4\" fill=\"var(--muted)\"/><text stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"216\" y=\"162\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"var(--ink)\">1</text><rect x=\"250\" y=\"118\" width=\"36\" height=\"68\" rx=\"4\" fill=\"var(--w-j)\"/><path d=\"M250 169H286\" stroke=\"var(--surface)\" stroke-width=\"1.6\"/><path d=\"M250 152H286\" stroke=\"var(--surface)\" stroke-width=\"1.6\"/><path d=\"M250 135H286\" stroke=\"var(--surface)\" stroke-width=\"1.6\"/><text stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"268\" y=\"111\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"var(--ink)\">4</text><rect x=\"302\" y=\"50\" width=\"36\" height=\"136\" rx=\"4\" fill=\"var(--w-d)\"/><path d=\"M302 169H338\" stroke=\"var(--surface)\" stroke-width=\"1.6\"/><path d=\"M302 152H338\" stroke=\"var(--surface)\" stroke-width=\"1.6\"/><path d=\"M302 135H338\" stroke=\"var(--surface)\" stroke-width=\"1.6\"/><path d=\"M302 118H338\" stroke=\"var(--surface)\" stroke-width=\"1.6\"/><path d=\"M302 101H338\" stroke=\"var(--surface)\" stroke-width=\"1.6\"/><path d=\"M302 84H338\" stroke=\"var(--surface)\" stroke-width=\"1.6\"/><path d=\"M302 67H338\" stroke=\"var(--surface)\" stroke-width=\"1.6\"/><text stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"320\" y=\"43\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"var(--w-d)\">8</text><text stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"242\" y=\"204\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--w-j)\">+ 3</text><text stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"294\" y=\"204\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--w-j)\">× 2</text>\n</svg>",
+          "caption": "Kalau digeser dulu, hasil gesernya ikut diregangkan."
+        },
+        {
+          "type": "text",
+          "html": "<p>Dua langkah yang sama-sama mengubah \\(y\\) bisa saling memengaruhi. Begitu juga dua langkah yang sama-sama mengubah \\(x\\). Langkah pada \\(x\\) dan langkah pada \\(y\\) boleh ditukar.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Urutan yang selalu aman"
+        },
+        {
+          "type": "callout",
+          "variant": "rumus",
+          "title": "Semua transformasi sekaligus",
+          "html": "\\[y = a \\cdot f(b(x - h)) + k\\]\n<ol><li>Regangkan dan cerminkan dulu dengan \\(a\\) dan \\(b\\).</li><li>Baru geser \\(h\\) satuan ke kanan dan \\(k\\) satuan ke atas.</li></ol>\n<p>Titik \\((p, q)\\) pindah ke \\(\\left(\\frac{p}{b} + h, aq + k\\right)\\).</p>"
+        },
+        {
+          "type": "text",
+          "html": "<p>Keluarkan dulu bilangan di depan \\(x\\): \\(f(3x - 12) = f(3(x - 4))\\). Jadi geserannya 4, bukan 12. Kalau \\(b\\) negatif, grafiknya juga dicerminkan terhadap sumbu \\(y\\).</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Pisahkan x dan y",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Ikuti satu titik",
+              "question": "<p>Titik \\((6, -1)\\) terletak pada grafik \\(y = f(x)\\). Di mana letaknya pada \\(y = -3f(2x - 8) + 5\\)?</p>",
+              "steps": [
+                "<p>Keluarkan 2: \\(2x - 8 = 2(x - 4)\\), jadi \\(b = 2\\) dan \\(h = 4\\).</p>",
+                "<p>Horizontal: \\(\\frac62 + 4 = 7\\).</p>",
+                "<p>Vertikal: \\(-3 \\times (-1) + 5 = 8\\).</p>",
+                "<p>Titiknya pindah ke \\((7, 8)\\).</p>"
+              ]
+            },
+            {
+              "judul": "Baca langkahnya",
+              "question": "<p>Bagaimana mendapatkan \\(y = -\\frac12(x + 3)^2 + 4\\) dari \\(y = x^2\\)?</p>",
+              "steps": [
+                "<p>Mampatkan vertikal dengan faktor [[1/2|0,5]], lalu cerminkan terhadap sumbu [[x]].</p>",
+                "<p>Geser 3 satuan ke [[kiri]] dan 4 satuan ke [[atas]].</p>",
+                "<p>Puncaknya di \\((-3,\\) [[4]]\\()\\), dan grafiknya terbuka ke [[bawah]].</p>"
+              ]
+            },
+            {
+              "judul": "Cari asimtotnya",
+              "question": "<p>Asimtot datar grafik \\(y = -2 \\cdot 4^{x + 3} + 7\\) adalah garis \\(y = n\\). Berapa nilai \\(n\\)?</p>",
+              "jawab": "7",
+              "keliru": [
+                {
+                  "jawab": "0",
+                  "html": "Itu asimtot \\(4^x\\), sebelum digeser ke atas."
+                },
+                {
+                  "jawab": "-2",
+                  "html": "Faktor \\(-2\\) tidak memindahkan asimtot, karena \\(-2 \\times 0 = 0\\)."
+                },
+                {
+                  "jawab": "5",
+                  "html": "Bagian eksponennya mendekati 0, bukan 1."
+                }
+              ],
+              "bahas": "Asimtot \\(4^x\\) adalah \\(y = 0\\). Yang memindahkannya hanya geseran 7 ke atas, jadi \\(n = 7\\)."
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "Catatan buku",
+          "html": "<p>Di halaman 173 nomor 5, \"\\(y + 3^x + 1\\)\" seharusnya \\(y = 3^x + 1\\). Di halaman 174 nomor 8b dan 8c, \\(f(2x)\\) yang pertama seharusnya \\(f(2x - 6)\\).</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Dibaca terlalu cepat"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Bilangan di depan x belum dikeluarkan",
+              "salah": "\\(f(2x - 10)\\) berarti dimampatkan, lalu digeser 10 ke kanan",
+              "benar": "\\(f(2x - 10) = f(2(x - 5))\\) berarti dimampatkan, lalu digeser 5 ke kanan"
+            },
+            {
+              "judul": "Urutannya dianggap bebas",
+              "salah": "\\(x^2\\) digeser 1 ke atas, lalu diregangkan 5 kali, menjadi \\(5x^2 + 1\\)",
+              "benar": "\\(x^2\\) digeser 1 ke atas, lalu diregangkan 5 kali, menjadi \\(5x^2 + 5\\)",
+              "html": "<p>Yang diregangkan adalah seluruh \\(x^2 + 1\\).</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Titik (2, 3) pada y = f(x). Bayangannya pada \\(y = -f(x - 4) + 2\\) adalah ....",
+          "question": "<p>Titik \\((-1, 4)\\) terletak pada grafik \\(y = f(x)\\). Pada grafik \\(y = 2f(x + 3) - 5\\), titik itu pindah ke&nbsp;…</p>",
           "options": {
-            "A": "(6, −1)",
-            "B": "(−2, −1)",
-            "C": "(6, 5)",
-            "D": "(6, −5)"
+            "A": "\\((-4, 3)\\)",
+            "B": "\\((2, 3)\\)",
+            "C": "\\((-4, -2)\\)",
+            "D": "\\((-4, 13)\\)"
           },
           "answer": "A",
-          "explanation": "x: 2 + 4 = 6. y: −3 + 2 = −1."
+          "hint": "Hitung \\(x\\) dan \\(y\\) sendiri-sendiri.",
+          "explanation": "\\(x = -1 - 3 = -4\\) dan \\(y = 2 \\times 4 - 5 = 3\\). Pilihan \\((-4, -2)\\) didapat kalau digeser dulu, baru diregangkan."
+        },
+        {
+          "type": "check",
+          "question": "<p>Grafik \\(y = \\sqrt{-x} + 2\\) didapat dari \\(y = \\sqrt{x}\\) dengan&nbsp;…</p>",
+          "options": {
+            "A": "mencerminkan terhadap sumbu \\(x\\), lalu menggeser 2 ke atas",
+            "B": "menggeser 2 ke kiri, lalu mencerminkan terhadap sumbu \\(x\\)",
+            "C": "mencerminkan terhadap sumbu \\(y\\), lalu menggeser 2 ke atas",
+            "D": "mencerminkan terhadap sumbu \\(y\\), lalu menggeser 2 ke kanan"
+          },
+          "answer": "C",
+          "hint": "Tanda minusnya di dalam akar, dan angka 2 di luar.",
+          "explanation": "Minus di dalam akar mengubah \\(x\\) menjadi \\(-x\\), yaitu pencerminan terhadap sumbu \\(y\\). Angka 2 di luar menaikkan grafiknya."
+        },
+        {
+          "type": "check",
+          "question": "<p>Daerah hasil \\(y = -3|x + 1| + 6\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(y \\ge 6\\)",
+            "B": "\\(y \\ge -3\\)",
+            "C": "\\(y \\le -1\\)",
+            "D": "\\(y \\le 6\\)"
+          },
+          "answer": "D",
+          "hint": "Grafiknya V terbalik. Di mana sudutnya?",
+          "explanation": "Sudutnya di \\((-1, 6)\\) dan grafiknya terbuka ke bawah, jadi 6 adalah nilai terbesarnya."
+        }
+      ]
+    },
+    {
+      "id": "dari-grafik-ke-rumus",
+      "title": "Membaca Rumus dari Grafik",
+      "kind": "simulasi",
+      "duration": "11 menit",
+      "ringkas": "Puncak bola dan satu titik lain sudah cukup untuk menulis rumus lintasannya, lalu memperkirakan di mana bola itu jatuh.",
+      "pola": "matematika",
+      "sampul": "gambar/voli.webp",
+      "skrip": "transformasi",
+      "soal": [
+        [
+          12,
+          17,
+          18
+        ]
+      ],
+      "blocks": [
+        {
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Lintasan bola voli"
+        },
+        {
+          "type": "image",
+          "src": "gambar/voli.webp",
+          "alt": "Voli pantai: bola melambung melewati net, dan letaknya direkam beberapa kali sehingga tampak melengkung",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Letak bola direkam beberapa kali. Kalau dihubungkan, titik-titiknya membentuk parabola terbalik.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Bisakah rumus lintasannya ditulis hanya dari rekaman itu?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Cocokkan kurvanya"
+        },
+        {
+          "type": "alat",
+          "nama": "voli",
+          "title": "Parabola untuk setiap lemparan",
+          "caption": "<p>Taruh puncaknya dulu dengan \\(h\\) dan \\(k\\), lalu atur \\(a\\).</p>",
+          "misi": [
+            {
+              "k": "umpan",
+              "t": "Cocokkan lintasan umpan"
+            },
+            {
+              "k": "servis",
+              "t": "Cocokkan lintasan servis pelan"
+            },
+            {
+              "k": "kanan",
+              "t": "Cocokkan bola yang datang dari kanan"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Setiap titik membawa petunjuk"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg class=\"gambar\" viewBox=\"0 0 360 196\" role=\"img\" aria-label=\"Parabola terbuka ke bawah. Puncaknya memberi h dan k, dan satu titik lain memberi a\" font-family=\"var(--font)\">\n<path d=\"M54 170V20M88 170V20M122 170V20M156 170V20M190 170V20M224 170V20M258 170V20M292 170V20M326 170V20M54 170H339.6M54 140H339.6M54 110H339.6M54 80H339.6M54 50H339.6M54 20H339.6\" stroke=\"var(--line)\" fill=\"none\"/><path d=\"M50 170H347.6M54 174V12\" stroke=\"var(--ink)\" stroke-width=\"1.8\" fill=\"none\"/><text stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"345.6\" y=\"163\" text-anchor=\"end\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">x</text><text stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"61\" y=\"23\" text-anchor=\"start\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">y</text><path d=\"M54.7 169.3L57.7 163.7L60.7 158.2L63.7 152.8L66.7 147.6L69.7 142.5L72.7 137.5L75.7 132.6L78.6 127.9L81.6 123.3L84.6 118.8L87.6 114.4L90.6 110.2L93.6 106.1L96.6 102.1L99.6 98.2L102.6 94.5L105.6 90.9L108.6 87.4L111.6 84.1L114.6 80.8L117.6 77.7L120.6 74.8L123.6 71.9L126.6 69.2L129.6 66.6L132.6 64.1L135.6 61.8L138.6 59.5L141.6 57.4L144.6 55.5L147.5 53.6L150.5 51.9L153.5 50.3L156.5 48.8L159.5 47.5L162.5 46.3L165.5 45.2L168.5 44.2L171.5 43.4L174.5 42.7L177.5 42.1L180.5 41.6L183.5 41.3L186.5 41.1L189.5 41L192.5 41L195.5 41.2L198.5 41.5L201.5 41.9L204.5 42.5L207.5 43.1L210.5 43.9L213.5 44.9L216.5 45.9L219.4 47.1L222.4 48.4L225.4 49.8L228.4 51.4L231.4 53L234.4 54.8L237.4 56.8L240.4 58.8L243.4 61L246.4 63.3L249.4 65.7L252.4 68.3L255.4 71L258.4 73.8L261.4 76.7L264.4 79.8L267.4 83L270.4 86.3L273.4 89.7L276.4 93.3L279.4 97L282.4 100.8L285.4 104.7L288.4 108.8L291.3 113L294.3 117.3L297.3 121.7L300.3 126.3L303.3 131L306.3 135.8L309.3 140.8L312.3 145.8L315.3 151L318.3 156.4L321.3 161.8L324.3 167.4\" fill=\"none\" stroke=\"var(--w-d)\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M190 170L190 41\" stroke=\"var(--w-j)\" stroke-width=\"2\" stroke-dasharray=\"5 4\" fill=\"none\"/><path d=\"M54 41L190 41\" stroke=\"var(--w-j)\" stroke-width=\"2\" stroke-dasharray=\"5 4\" fill=\"none\"/><circle cx=\"190\" cy=\"41\" r=\"7\" fill=\"var(--w-j)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><circle cx=\"278.4\" cy=\"95.8\" r=\"7\" fill=\"var(--w-s)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><text stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"190\" y=\"29\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--w-j)\">puncak (h, k)</text><text stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"190\" y=\"187\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\" fill=\"var(--w-j)\">h</text><text stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"44\" y=\"46\" text-anchor=\"end\" font-size=\"15\" font-weight=\"700\" fill=\"var(--w-j)\">k</text><text stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"282.4\" y=\"83.8\" text-anchor=\"start\" font-size=\"14\" font-weight=\"700\" fill=\"var(--w-s)\">titik lain</text><text stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"292.4\" y=\"103.8\" text-anchor=\"start\" font-size=\"13\" font-weight=\"700\" fill=\"var(--w-s)\">(untuk a)</text>\n</svg>",
+          "caption": "Puncaknya memberi \\(h\\) dan \\(k\\). Satu titik lain memberi \\(a\\)."
+        },
+        {
+          "type": "text",
+          "html": "<p>Puncak \\(y = x^2\\) ada di \\((0, 0)\\). Kalau puncaknya sekarang di \\((h, k)\\), geserannya pasti sejauh itu. Yang belum diketahui tinggal seberapa kuat grafiknya diregangkan, dan satu titik lain cukup untuk menghitungnya.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Tiga langkah"
+        },
+        {
+          "type": "callout",
+          "variant": "rumus",
+          "title": "Dari grafik ke rumus",
+          "html": "\\[y = a \\cdot f(x - h) + k\\]\n<ol><li>Kenali fungsi dasar \\(f\\) dari bentuknya.</li><li>Baca \\(h\\) dan \\(k\\) dari titik istimewanya: puncak, sudut, atau pangkal.</li><li>Masukkan satu titik lain, lalu hitung \\(a\\).</li></ol>"
+        },
+        {
+          "type": "text",
+          "html": "<p>Titik hasil pengukuran jarang tepat di satu kurva. Pilih kurva yang paling dekat dengan semua titiknya, dan pakai hanya di sekitar data itu.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Dari titik ke rumus",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Lemparan bola",
+              "question": "<p>Bola dilempar dari ketinggian 2&nbsp;m. Titik tertingginya 4&nbsp;m, pada jarak mendatar 5&nbsp;m. Di jarak berapa bola menyentuh tanah?</p>",
+              "steps": [
+                "<p>Puncaknya \\((5, 4)\\), jadi \\(y = a(x - 5)^2 + 4\\).</p>",
+                "<p>Bola mulai di \\((0, 2)\\): \\(2 = 25a + 4\\), jadi \\(a = -0{,}08\\).</p>",
+                "<p>Di tanah \\(y = 0\\): \\((x - 5)^2 = \\frac{4}{0{,}08} = 50\\).</p>",
+                "<p>\\(x = 5 + \\sqrt{50} \\approx 12{,}1\\) m. Nilai \\(5 - \\sqrt{50}\\) negatif, jadi tidak dipakai.</p>"
+              ]
+            },
+            {
+              "judul": "Grafik berbentuk V",
+              "svg": "<svg class=\"gambar\" viewBox=\"0 0 360 216\" role=\"img\" aria-label=\"Grafik berbentuk V dengan sudut di (2, −3) dan melewati titik (6, 3)\" font-family=\"var(--font)\">\n<path d=\"M32 208V19M62 208V19M92 208V19M122 208V19M152 208V19M182 208V19M212 208V19M242 208V19M272 208V19M302 208V19M332 208V19M32 208H332M32 187H332M32 166H332M32 145H332M32 124H332M32 103H332M32 82H332M32 61H332M32 40H332M32 19H332\" stroke=\"var(--line)\" fill=\"none\"/><path d=\"M28 124H340M122 212V11\" stroke=\"var(--ink)\" stroke-width=\"1.8\" fill=\"none\"/><text stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"338\" y=\"117\" text-anchor=\"end\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">x</text><text stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"129\" y=\"22\" text-anchor=\"start\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">y</text><path d=\"M32 29.5L182 187L332 29.5\" fill=\"none\" stroke=\"var(--w-d)\" stroke-width=\"3.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"62\" y=\"140\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"600\" fill=\"var(--muted)\">−2</text><text stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"242\" y=\"140\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"600\" fill=\"var(--muted)\">4</text><text stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"302\" y=\"140\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"600\" fill=\"var(--muted)\">6</text><text stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"116\" y=\"170.5\" text-anchor=\"end\" font-size=\"12\" font-weight=\"600\" fill=\"var(--muted)\">−2</text><text stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"116\" y=\"86.5\" text-anchor=\"end\" font-size=\"12\" font-weight=\"600\" fill=\"var(--muted)\">2</text><text stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"116\" y=\"44.5\" text-anchor=\"end\" font-size=\"12\" font-weight=\"600\" fill=\"var(--muted)\">4</text><circle cx=\"182\" cy=\"187\" r=\"7\" fill=\"var(--w-j)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><circle cx=\"302\" cy=\"61\" r=\"7\" fill=\"var(--w-j)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><text stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"194\" y=\"200\" text-anchor=\"start\" font-size=\"14\" font-weight=\"700\" fill=\"var(--w-j)\">(2, −3)</text><text stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"291\" y=\"57\" text-anchor=\"end\" font-size=\"14\" font-weight=\"700\" fill=\"var(--w-j)\">(6, 3)</text>\n</svg>",
+              "question": "<p>Tentukan rumus grafik ini.</p>",
+              "steps": [
+                "<p>Sudutnya di \\((2, -3)\\), jadi \\(h =\\) [[2]] dan \\(k =\\) [[-3]].</p>",
+                "<p>Grafiknya melewati \\((6, 3)\\): \\(3 = a|6 - 2| - 3\\), jadi \\(4a =\\) [[6]].</p>",
+                "<p>\\(a =\\) [[1,5|3/2]], jadi \\(y = 1{,}5|x - 2| - 3\\).</p>"
+              ]
+            },
+            {
+              "judul": "Grafik akar",
+              "question": "<p>Grafik \\(y = a\\sqrt{x + 1} + 2\\) melewati titik \\((3, 8)\\). Berapa nilai \\(a\\)?</p>",
+              "jawab": "3",
+              "keliru": [
+                {
+                  "jawab": "4",
+                  "html": "Kurangkan 2 dulu dari 8, baru dibagi."
+                },
+                {
+                  "jawab": "1,5",
+                  "html": "\\(\\sqrt{3 + 1} = 2\\), bukan 4."
+                }
+              ],
+              "bahas": "\\(8 = a\\sqrt{4} + 2\\), jadi \\(2a = 6\\) dan \\(a = 3\\)."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Hampir benar"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Tanda h tertinggal",
+              "salah": "Puncak \\((-4, 1)\\) ditulis \\(y = a(x - 4)^2 + 1\\)",
+              "benar": "Puncak \\((-4, 1)\\) ditulis \\(y = a(x + 4)^2 + 1\\)"
+            },
+            {
+              "judul": "a dianggap selalu 1",
+              "salah": "Parabola berpuncak di \\((0, 0)\\) yang melewati \\((2, 12)\\) adalah \\(y = x^2\\)",
+              "benar": "Parabola berpuncak di \\((0, 0)\\) yang melewati \\((2, 12)\\) adalah \\(y = 3x^2\\)",
+              "html": "<p>Dari \\(12 = a \\times 2^2\\), didapat \\(a = 3\\).</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Parabola berpuncak di \\((3, 2)\\) dan melewati \\((5, 14)\\). Rumusnya&nbsp;…</p>",
+          "options": {
+            "A": "\\(y = 3(x + 3)^2 + 2\\)",
+            "B": "\\(y = 3(x - 3)^2 + 2\\)",
+            "C": "\\(y = 6(x - 3)^2 + 2\\)",
+            "D": "\\(y = (x - 3)^2 + 2\\)"
+          },
+          "answer": "B",
+          "hint": "Masukkan \\((5, 14)\\) ke \\(y = a(x - 3)^2 + 2\\).",
+          "explanation": "\\(14 = 4a + 2\\), jadi \\(a = 3\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Grafik \\(y = a\\sqrt{x + 2} + 5\\) melewati titik \\((7, 2)\\). Nilai \\(a\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(-1\\)",
+            "B": "1",
+            "C": "\\(-3\\)",
+            "D": "\\(\\frac23\\)"
+          },
+          "answer": "A",
+          "hint": "\\(\\sqrt{7 + 2} = 3\\).",
+          "explanation": "\\(2 = 3a + 5\\), jadi \\(3a = -3\\) dan \\(a = -1\\). Grafiknya terbalik, turun dari pangkalnya di \\((-2, 5)\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Air mancur mengikuti \\(y = -0{,}5(x - 2)^2 + 2\\), dengan \\(x\\) dan \\(y\\) dalam meter. Airnya keluar di \\(x = 0\\). Berapa jarak mendatarnya saat jatuh kembali ke tinggi 0?</p>",
+          "options": {
+            "A": "2&nbsp;m",
+            "B": "3&nbsp;m",
+            "C": "4&nbsp;m",
+            "D": "6&nbsp;m"
+          },
+          "answer": "C",
+          "hint": "Isi \\(y = 0\\), lalu cari \\((x - 2)^2\\).",
+          "explanation": "\\(0{,}5(x - 2)^2 = 2\\), jadi \\((x - 2)^2 = 4\\) dan \\(x = 0\\) atau \\(x = 4\\). Puncaknya di tengah, di \\(x = 2\\)."
+        }
+      ]
+    },
+    {
+      "id": "memodelkan-tumbuh-dan-meluruh",
+      "title": "Memodelkan Tumbuh dan Meluruh",
+      "kind": "simulasi",
+      "duration": "12 menit",
+      "ringkas": "Obat di dalam darah, teh yang mendingin, dan bakteri yang membelah memakai rumus yang sama. Yang berbeda hanya bilangannya.",
+      "pola": "matematika",
+      "sampul": "gambar/obat.webp",
+      "skrip": "transformasi",
+      "soal": [
+        [
+          19,
+          20
+        ]
+      ],
+      "blocks": [
+        {
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Sisa obat di dalam darah"
+        },
+        {
+          "type": "image",
+          "src": "gambar/obat.webp",
+          "alt": "Botol obat, segelas air, beberapa tablet, dan jam weker di meja samping tempat tidur",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Seseorang minum obat 200&nbsp;mg pada pukul 8. Misalkan jumlah obat di dalam tubuhnya tinggal separuh setiap 4 jam.</p>"
+        },
+        {
+          "type": "tebak",
+          "id": "obat",
+          "question": "<p>Berapa sisa obat itu setelah 8 jam?</p>",
+          "options": [
+            "0&nbsp;mg",
+            "50&nbsp;mg",
+            "100&nbsp;mg",
+            "150&nbsp;mg"
+          ],
+          "benar": 1,
+          "terbukti": "Setelah 4 jam tersisa 100&nbsp;mg. Setelah 8 jam tersisa separuhnya lagi, 50&nbsp;mg.",
+          "meleset": "Yang hilang selalu separuh dari sisanya: 200, lalu 100, lalu 50&nbsp;mg."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Atur tiga bilangannya"
+        },
+        {
+          "type": "alat",
+          "nama": "luruh",
+          "title": "Cocokkan dengan data",
+          "caption": "<p>Semua datanya contoh. Mulai dari nilai di \\(t = 0\\).</p>",
+          "misi": [
+            {
+              "k": "obat",
+              "t": "Cocokkan kurva dengan sisa obat"
+            },
+            {
+              "k": "teh",
+              "t": "Cocokkan kurva dengan suhu teh yang mendingin"
+            },
+            {
+              "k": "bakteri",
+              "t": "Cocokkan kurva dengan banyak bakteri"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Kurva dasar yang ditransformasi"
+        },
+        {
+          "type": "text",
+          "html": "<p>Kurva obat berasal dari \\(y = \\left(\\frac12\\right)^t\\). Kurva itu diregangkan vertikal dengan faktor 200, dan horizontal dengan faktor 4. Kurva teh juga digeser ke atas, karena teh tidak bisa lebih dingin daripada ruangannya.</p>"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg class=\"gambar\" viewBox=\"0 0 360 220\" role=\"img\" aria-label=\"Kurva peluruhan yang mulai dari A + k, selisihnya ke k tinggal separuh setelah T, dan mendekati garis y = k\" font-family=\"var(--font)\">\n<path d=\"M52 186H355.2M56 190V16\" stroke=\"var(--ink)\" stroke-width=\"1.8\" fill=\"none\"/><text stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"353.2\" y=\"179\" text-anchor=\"end\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">t</text><path d=\"M56 156L347.2 156\" stroke=\"var(--w-s)\" stroke-width=\"2.6\" stroke-dasharray=\"6 5\" fill=\"none\"/><path d=\"M56 36L59.2 39.4L62.5 42.7L65.7 45.9L68.9 49L72.2 52.1L75.4 55L78.6 57.9L81.9 60.7L85.1 63.4L88.4 66L91.6 68.5L94.8 71L98.1 73.4L101.3 75.8L104.5 78L107.8 80.2L111 82.4L114.2 84.5L117.5 86.5L120.7 88.5L123.9 90.4L127.2 92.3L130.4 94.1L133.7 95.8L136.9 97.5L140.1 99.2L143.4 100.8L146.6 102.4L149.8 103.9L153.1 105.4L156.3 106.8L159.5 108.2L162.8 109.5L166 110.9L169.2 112.1L172.5 113.4L175.7 114.6L179 115.8L182.2 116.9L185.4 118L188.7 119.1L191.9 120.1L195.1 121.1L198.4 122.1L201.6 123.1L204.8 124L208.1 124.9L211.3 125.8L214.5 126.7L217.8 127.5L221 128.3L224.2 129.1L227.5 129.9L230.7 130.6L234 131.3L237.2 132L240.4 132.7L243.7 133.4L246.9 134L250.1 134.6L253.4 135.2L256.6 135.8L259.8 136.4L263.1 136.9L266.3 137.5L269.5 138L272.8 138.5L276 139L279.3 139.5L282.5 140L285.7 140.4L289 140.9L292.2 141.3L295.4 141.7L298.7 142.1L301.9 142.5L305.1 142.9L308.4 143.3L311.6 143.6L314.8 144L318.1 144.3L321.3 144.6L324.6 145L327.8 145.3L331 145.6L334.3 145.9L337.5 146.2L340.7 146.4L344 146.7L347.2 147\" fill=\"none\" stroke=\"var(--w-d)\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M134 186L134 96\" stroke=\"var(--w-j)\" stroke-width=\"2\" stroke-dasharray=\"5 4\" fill=\"none\"/><path d=\"M59 198L125 198\" stroke=\"var(--w-j)\" stroke-width=\"2.4\" fill=\"none\"/><path d=\"M133 198L125 202.4L125 193.6Z\" fill=\"var(--w-j)\"/><text stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"95\" y=\"213\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\" fill=\"var(--w-j)\">T</text><circle cx=\"56\" cy=\"36\" r=\"7\" fill=\"var(--w-j)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><circle cx=\"134\" cy=\"96\" r=\"7\" fill=\"var(--w-j)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><text stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"69\" y=\"40\" text-anchor=\"start\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">nilai awal A + k</text><text stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"147\" y=\"95\" text-anchor=\"start\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">selisih ke k tinggal separuh</text><text stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"310.8\" y=\"175\" text-anchor=\"end\" font-size=\"14\" font-weight=\"700\" fill=\"var(--w-s)\">asimtot y = k</text><text stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"47\" y=\"161\" text-anchor=\"end\" font-size=\"15\" font-weight=\"700\" fill=\"var(--w-s)\">k</text>\n</svg>",
+          "caption": "Setelah setiap \\(T\\), selisihnya dengan \\(k\\) tinggal separuh."
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Arti setiap bilangan"
+        },
+        {
+          "type": "callout",
+          "variant": "rumus",
+          "title": "Tumbuh dan meluruh",
+          "html": "\\[y = A \\cdot c^{\\frac{t}{T}} + k\\]\n<p>Bagian eksponennya dikali \\(c\\) setiap \\(T\\) satuan waktu. Untuk yang berlipat dua, \\(c = 2\\). Untuk yang tinggal separuh, \\(c = \\frac12\\).</p>"
+        },
+        {
+          "type": "text",
+          "html": "<table><thead><tr><th>Bilangan</th><th>Transformasinya</th><th>Artinya</th></tr></thead><tbody><tr><td>\\(A\\)</td><td>peregangan vertikal</td><td>selisih nilai awal dengan \\(k\\)</td></tr><tr><td>\\(T\\)</td><td>peregangan horizontal</td><td>waktu untuk sekali dikali \\(c\\)</td></tr><tr><td>\\(k\\)</td><td>pergeseran vertikal</td><td>asimtot; untuk yang meluruh, nilai yang akhirnya didekati</td></tr></tbody></table>\n<p>Kalau kejadiannya baru mulai 5 jam kemudian, ganti \\(t\\) dengan \\(t - 5\\). Kurvanya bergeser 5 jam ke kanan.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Hitung berapa kali dikali",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Teh yang mendingin",
+              "question": "<p>Teh bersuhu 80&nbsp;°C berada di ruangan 30&nbsp;°C. Selisih suhunya tinggal separuh setiap 15 menit. Berapa suhunya setelah 45 menit?</p>",
+              "steps": [
+                "<p>Suhu ruangan adalah asimtotnya, jadi \\(k = 30\\) dan \\(A = 80 - 30 = 50\\).</p>",
+                "<p>Dalam 45 menit, selisihnya tinggal separuh sebanyak \\(\\frac{45}{15} = 3\\) kali.</p>",
+                "<p>\\(y = 50 \\times \\left(\\frac12\\right)^3 + 30 = 36{,}25\\) °C.</p>"
+              ]
+            },
+            {
+              "judul": "Bakteri yang membelah",
+              "question": "<p>Ada 40 ribu bakteri, dan banyaknya berlipat dua setiap 3 jam. Berapa banyaknya setelah 9 jam?</p>",
+              "steps": [
+                "<p>Banyaknya berlipat dua sebanyak \\(\\frac93 =\\) [[3]] kali.</p>",
+                "<p>\\(2^3 =\\) [[8]].</p>",
+                "<p>Jadi banyaknya [[320]] ribu.</p>"
+              ]
+            },
+            {
+              "judul": "Sisa obat",
+              "question": "<p>Obat sebanyak 240&nbsp;mg tinggal separuh setiap 6 jam. Berapa sisanya setelah 24 jam?</p>",
+              "jawab": "15",
+              "satuan": "mg",
+              "keliru": [
+                {
+                  "jawab": "60",
+                  "html": "24 jam berarti tinggal separuh sebanyak \\(\\frac{24}{6}\\) kali."
+                },
+                {
+                  "jawab": "30",
+                  "html": "Itu sisa setelah 18 jam."
+                },
+                {
+                  "jawab": "0",
+                  "html": "Separuh dari sisanya tidak pernah menjadi nol."
+                }
+              ],
+              "bahas": "\\(240 \\times \\left(\\frac12\\right)^4 = \\frac{240}{16} = 15\\) mg."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Arti yang tertukar"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Nilai awal dikira A",
+              "salah": "Nilai awal \\(45 \\cdot \\left(\\frac12\\right)^{\\frac{t}{20}} + 28\\) adalah 45",
+              "benar": "Nilai awal \\(45 \\cdot \\left(\\frac12\\right)^{\\frac{t}{20}} + 28\\) adalah 73",
+              "html": "<p>Di \\(t = 0\\), bagian eksponennya 1. Jadi nilainya \\(45 + 28 = 73\\).</p>"
+            },
+            {
+              "judul": "T dikira memampatkan",
+              "salah": "\\(2^{\\frac{t}{6}}\\) tumbuh lebih cepat daripada \\(2^t\\)",
+              "benar": "\\(2^{\\frac{t}{6}}\\) tumbuh lebih lambat daripada \\(2^t\\)",
+              "html": "<p>\\(2^{\\frac{t}{6}}\\) baru berlipat dua setelah 6 satuan waktu, karena grafiknya teregang horizontal dengan faktor 6.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Grafik \\(y = 500 \\cdot 2^{\\frac{t}{8}}\\) didapat dari \\(y = 2^t\\) dengan peregangan vertikal dengan faktor 500 dan&nbsp;…</p>",
+          "options": {
+            "A": "pemampatan horizontal dengan faktor \\(\\frac18\\)",
+            "B": "pergeseran 8 satuan ke kanan",
+            "C": "pergeseran 8 satuan ke atas",
+            "D": "peregangan horizontal dengan faktor 8"
+          },
+          "answer": "D",
+          "hint": "Berapa lama sampai \\(2^{\\frac{t}{8}}\\) berlipat dua?",
+          "explanation": "\\(2^t\\) berlipat dua setiap 1 satuan waktu, sedangkan \\(2^{\\frac{t}{8}}\\) setiap 8 satuan waktu. Jadi grafiknya 8 kali lebih lebar."
+        },
+        {
+          "type": "check",
+          "question": "<p>Suhu semangkuk sup setelah \\(t\\) menit adalah \\(y = 56 \\cdot \\left(\\frac12\\right)^{\\frac{t}{12}} + 26\\) derajat Celsius. Lama-lama suhunya mendekati&nbsp;…</p>",
+          "options": {
+            "A": "0&nbsp;°C",
+            "B": "26&nbsp;°C",
+            "C": "56&nbsp;°C",
+            "D": "82&nbsp;°C"
+          },
+          "answer": "B",
+          "hint": "Bagian eksponennya makin lama makin kecil.",
+          "explanation": "Bagian eksponennya mendekati 0, jadi suhunya mendekati 26&nbsp;°C, yaitu suhu ruangan. Suhu awalnya 82&nbsp;°C."
+        },
+        {
+          "type": "check",
+          "question": "<p>Sebanyak 96 gram zat radioaktif tinggal separuh setiap 8 hari. Sisanya setelah 32 hari adalah&nbsp;…</p>",
+          "options": {
+            "A": "6 gram",
+            "B": "12 gram",
+            "C": "24 gram",
+            "D": "3 gram"
+          },
+          "answer": "A",
+          "hint": "Hitung dulu berapa kali zat itu tinggal separuh.",
+          "explanation": "\\(\\frac{32}{8} = 4\\) kali, jadi sisanya \\(96 \\times \\left(\\frac12\\right)^4 = 6\\) gram."
         }
       ]
     },
     {
       "id": "ringkasan-peta-konsep",
-      "title": "Rangkuman Bab & Uji Kemahiran Transformasi Fungsi",
+      "title": "Rangkuman dan Latihan Campuran",
       "kind": "simulasi",
-      "duration": "6 menit",
+      "duration": "8 menit",
+      "ringkas": "Bilangan di luar kurung mengubah y. Bilangan di dalam kurung mengubah x, dan arahnya terasa terbalik.",
+      "pola": "rangkuman",
       "blocks": [
         {
-          "type": "sim",
-          "src": "sim/transformasi-fungsi.html",
-          "title": "Penjelajah transformasi fungsi",
-          "height": 600,
-          "caption": "Pilih fungsi dasar, lalu ubah satu parameter setiap kali. Perhatikan titik oranye: ke mana titik acuan berpindah?"
+          "type": "bagian",
+          "nama": "Peta konsep",
+          "ikon": "percabangan",
+          "judul": "Di luar atau di dalam?"
         },
         {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Grafik fungsi kuadrat \\(f(x) = x^2\\) digeser ke kanan sejauh 3 satuan, kemudian diregangkan secara vertikal dengan faktor skala 2, dan terakhir digeser ke atas sejauh 5 satuan. Tentukan rumus fungsi hasil transformasi \\(g(x)\\)!</p>",
-          "steps": [
-            "Langkah 1 (Pergeseran horizontal ke kanan 3 satuan): Ganti x dengan (x - 3)  ⇒ y = (x - 3)².",
-            "Langkah 2 (Peregangan vertikal faktor 2): Kalikan seluruh nilai fungsi dengan 2  ⇒ y = 2(x - 3)².",
-            "Langkah 3 (Pergeseran vertikal ke atas 5 satuan): Tambahkan 5 pada output fungsi  ⇒ g(x) = 2(x - 3)² + 5.",
-            "Bentuk umum jika dijabarkan: g(x) = 2(x² - 6x + 9) + 5 = 2x² - 12x + 23."
+          "type": "alur",
+          "title": "Membaca rumus hasil transformasi",
+          "items": [
+            {
+              "html": "Kenali fungsi dasarnya"
+            },
+            {
+              "html": "Keluarkan bilangan di depan x dari kurung"
+            },
+            {
+              "html": "Kerjakan yang dikali dulu, baru yang ditambah",
+              "penting": true
+            }
           ],
-          "answer": "Rumus fungsi hasil transformasi adalah g(x) = 2(x - 3)² + 5 (atau g(x) = 2x² - 12x + 23)."
+          "cabang": [
+            "Dikali di luar: regangkan vertikal",
+            "Dikali di dalam: regangkan horizontal, faktornya kebalikannya",
+            "Ditambah di luar: geser ke atas atau ke bawah",
+            "Ditambah di dalam: geser ke kiri, kalau dikurangi ke kanan"
+          ]
         },
         {
-          "type": "text",
-          "html": "<p>Setelah menyelesaikan semua pelajaran di bab ini, uji pemahamanmu dengan kuis bab di bawah ini.</p>"
+          "type": "alur",
+          "title": "Menulis rumus dari grafik",
+          "items": [
+            {
+              "html": "Kenali fungsi dasarnya dari bentuknya"
+            },
+            {
+              "html": "Baca h dan k dari puncak, sudut, pangkal, atau asimtotnya"
+            },
+            {
+              "html": "Masukkan satu titik lain untuk menghitung a"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Lembar rangkuman",
+          "ikon": "daftar",
+          "judul": "Satu halaman untuk dicetak",
+          "utama": true
         },
         {
           "type": "cheatsheet",
-          "isMega": false,
-          "title": "Cheat Sheet: Translasi, Refleksi, Dilatasi & Rotasi Fungsi",
-          "subtitle": "Kompilasi aturan pergeseran grafik vertikal-horizontal, pencerminan sumbu, regangan skala, dan matriks transformasi.",
-          "html": "\n<div class=\"cs-grid\">\n  <div class=\"cs-box\">\n    <h4>1. Pergeseran (Translasi) & Pencerminan (Refleksi)</h4>\n    <table class=\"var-table\">\n      <thead><tr><th>Transformasi</th><th>Persamaan Baru \\(y'\\)</th><th>Pengaruh Visual pada Kurva</th></tr></thead>\n      <tbody>\n        <tr><td>Translasi Vertikal</td><td>\\(y = f(x) + c\\)</td><td>Geser ke atas (\\(c>0\\)) atau ke bawah (\\(c<0\\)) sejauh \\(|c|\\)</td></tr>\n        <tr><td>Translasi Horizontal</td><td>\\(y = f(x - c)\\)</td><td>Geser ke kanan (\\(c>0\\)) atau ke kiri (\\(c<0\\)) sejauh \\(|c|\\)</td></tr>\n        <tr><td>Refleksi Sumbu X</td><td>\\(y = -f(x)\\)</td><td>Kurva dicerminkan vertikal (terbalik atas-bawah)</td></tr>\n        <tr><td>Refleksi Sumbu Y</td><td>\\(y = f(-x)\\)</td><td>Kurva dicerminkan horizontal (terbalik kiri-kanan)</td></tr>\n      </tbody>\n    </table>\n  </div>\n  <div class=\"cs-box\">\n    <h4>2. Penskalaan (Dilatasi) & Notasi Matriks</h4>\n    <ul>\n      <li><b>Dilatasi Vertikal (\\(y = k \\cdot f(x)\\)):</b> Kurva meregang menjauhi sumbu X jika \\(k > 1\\), dan termampatkan jika \\(0 < k < 1\\).</li>\n      <li><b>Dilatasi Horizontal (\\(y = f(k \\cdot x)\\)):</b> Kurva termampatkan horizontal jika \\(k > 1\\), meregang jika \\(0 < k < 1\\).</li>\n    </ul>\n    <p><b>Matriks Transformasi Titik \\(\\begin{pmatrix} x' \\\\ y' \\end{pmatrix} = M \\begin{pmatrix} x \\\\ y \\end{pmatrix}\\):</b></p>\n    <ul>\n      <li>Refleksi garis \\(y = x\\): \\(\\begin{pmatrix} 0 & 1 \\\\ 1 & 0 \\end{pmatrix}\\)</li>\n      <li>Rotasi pusat \\((0,0)\\) sudut \\(\\theta\\): \\(\\begin{pmatrix} \\cos\\theta & -\\sin\\theta \\\\ \\sin\\theta & \\cos\\theta \\end{pmatrix}\\)</li>\n    </ul>\n  </div>\n</div>\n"
+          "badge": "Lembar rangkuman",
+          "title": "Rangkuman Transformasi Fungsi",
+          "subtitle": "Semua yang perlu diingat dari bab ini dalam satu lembar. Titik \\((p, q)\\) terletak pada grafik \\(y = f(x)\\).",
+          "html": "<div class=\"cs-grid\">\n<div class=\"cs-box\"><h4>Enam fungsi dasar</h4><p>\\(x\\), \\(x^2\\), \\(|x|\\), \\(\\sqrt{x}\\), \\(2^x\\), dan \\(\\frac1x\\). Daerah asal berisi \\(x\\) yang boleh dimasukkan, daerah hasil berisi \\(y\\) yang muncul.</p></div>\n<div class=\"cs-box\"><h4>Pergeseran vertikal</h4><p>\\(y = f(x) + k\\) naik \\(k\\) satuan. Titiknya pindah ke \\((p, q + k)\\).</p></div>\n<div class=\"cs-box\"><h4>Pergeseran horizontal</h4><p>\\(y = f(x - h)\\) pindah \\(h\\) satuan ke kanan. Titiknya pindah ke \\((p + h, q)\\).</p></div>\n<div class=\"cs-box\"><h4>Cermin mendatar</h4><p>Terhadap sumbu \\(x\\): \\(y = -f(x)\\). Terhadap garis \\(y = c\\): \\(y = 2c - f(x)\\).</p></div>\n<div class=\"cs-box\"><h4>Cermin tegak</h4><p>Terhadap sumbu \\(y\\): \\(y = f(-x)\\). Terhadap garis \\(x = c\\): \\(y = f(2c - x)\\).</p></div>\n<div class=\"cs-box\"><h4>Peregangan vertikal</h4><p>\\(y = a f(x)\\). Titiknya pindah ke \\((p, aq)\\). Titik di sumbu \\(x\\) tetap.</p></div>\n<div class=\"cs-box\"><h4>Peregangan horizontal</h4><p>\\(y = f(bx)\\), faktornya \\(\\frac1b\\). Titiknya pindah ke \\(\\left(\\frac{p}{b}, q\\right)\\). Titik di sumbu \\(y\\) tetap.</p></div>\n<div class=\"cs-box\"><h4>Semuanya sekaligus</h4>\\[y = a f(b(x - h)) + k\\]\n<p>Regangkan dan cerminkan dulu, baru geser. Titiknya pindah ke \\(\\left(\\frac{p}{b} + h, aq + k\\right)\\).</p></div>\n<div class=\"cs-box\"><h4>Asimtot</h4><p>Kalau semula tepat di sumbu koordinat, asimtot datar hanya pindah karena \\(k\\), dan asimtot tegak hanya karena \\(h\\).</p></div>\n<div class=\"cs-box\"><h4>Tumbuh dan meluruh</h4>\\[y = A \\cdot c^{\\frac{t}{T}} + k\\]\n<p>Nilai awalnya \\(A + k\\). Bagian eksponennya dikali \\(c\\) setiap \\(T\\).</p></div>\n</div>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Cari yang pernah kamu lakukan"
         },
         {
           "type": "text",
-          "html": "<p class=\"muted\"><small>Materi bab ini disusun berdasarkan Buku Siswa <i>Matematika untuk SMA/SMK Kelas XI</i> (Kemendikbudristek), Bab 3 Transformasi Fungsi.</small></p>"
+          "html": "<table><thead><tr><th>Salah</th><th>Benar</th></tr></thead><tbody><tr><td>\\((x + 9)^2\\) digeser 9 ke kanan</td><td>\\((x + 9)^2\\) digeser 9 ke kiri</td></tr><tr><td>Bayangan \\(x^2 + 5\\) terhadap sumbu \\(x\\) adalah \\(-x^2 + 5\\)</td><td>\\(-x^2 - 5\\)</td></tr><tr><td>Bayangan \\(\\sqrt{x}\\) terhadap sumbu \\(y\\) adalah \\(-\\sqrt{x}\\)</td><td>\\(\\sqrt{-x}\\)</td></tr><tr><td>\\(f(3x)\\) tiga kali lebih lebar</td><td>Lebarnya tinggal sepertiga</td></tr><tr><td>\\(f(2x - 6)\\) digeser 6 ke kanan</td><td>\\(f(2(x - 3))\\) digeser 3 ke kanan</td></tr><tr><td>\\(x^2 + 4\\) diregangkan dengan faktor 2 menjadi \\(2x^2 + 4\\)</td><td>\\(2x^2 + 8\\)</td></tr></tbody></table>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Latihan campuran",
+          "ikon": "papan-cek",
+          "judul": "Caranya tidak diberi tahu"
+        },
+        {
+          "type": "sim",
+          "src": "sim/cocokkan-grafik.html",
+          "title": "Tantangan mencocokkan grafik",
+          "height": 640,
+          "caption": "Baca letak puncak atau asimtotnya dulu, baru geser. Tekan <b>Periksa</b> untuk melihat bilangan mana yang belum tepat, dan <b>Target baru</b> untuk tantangan lain."
+        },
+        {
+          "type": "check",
+          "question": "<p>Grafik \\(y = |x|\\) dicerminkan terhadap sumbu \\(x\\), lalu digeser 5 satuan ke kanan dan 2 satuan ke atas. Rumusnya menjadi&nbsp;…</p>",
+          "options": {
+            "A": "\\(y = -|x + 5| + 2\\)",
+            "B": "\\(y = \\lvert -x - 5\\rvert + 2\\)",
+            "C": "\\(y = -|x - 5| + 2\\)",
+            "D": "\\(y = -|x - 5| - 2\\)"
+          },
+          "answer": "C",
+          "hint": "Tulis hasil setiap langkahnya satu per satu.",
+          "explanation": "Setelah dicerminkan menjadi \\(-|x|\\), digeser ke kanan menjadi \\(-|x - 5|\\), lalu naik menjadi \\(-|x - 5| + 2\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Titik \\((8, -3)\\) terletak pada grafik \\(y = f(x)\\). Titik yang pasti terletak pada grafik \\(y = -f(4x) + 1\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\((2, 4)\\)",
+            "B": "\\((32, 4)\\)",
+            "C": "\\((2, -2)\\)",
+            "D": "\\((2, 2)\\)"
+          },
+          "answer": "A",
+          "hint": "Horizontal dibagi 4. Vertikal dibalik dulu, baru ditambah.",
+          "explanation": "\\(x = \\frac84 = 2\\) dan \\(y = -(-3) + 1 = 4\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Grafik \\(y = 6 \\cdot 2^x\\) sama dengan bayangan grafik \\(y = 2^x\\) yang&nbsp;…</p>",
+          "options": {
+            "A": "digeser 6 ke atas",
+            "B": "diregangkan vertikal dengan faktor 6",
+            "C": "dimampatkan horizontal dengan faktor \\(\\frac16\\)",
+            "D": "digeser 6 ke kiri"
+          },
+          "answer": "B",
+          "hint": "Berapa nilai kedua fungsi itu di \\(x = 0\\) dan \\(x = 1\\)?",
+          "explanation": "Di \\(x = 0\\) nilainya 1 menjadi 6, dan di \\(x = 1\\) nilainya 2 menjadi 12. Setiap nilai dikali 6."
         },
         {
           "type": "kuis",
-          "text": "20 soal tentang pergeseran, pencerminan, peregangan, pemampatan, dan pemodelan fungsi. Setiap soal dilengkapi pembahasan."
+          "text": "20 soal tentang menggeser, mencerminkan, dan meregangkan grafik, sampai membuat model dari cerita. Setiap soal dilengkapi pembahasan."
         }
       ]
     }

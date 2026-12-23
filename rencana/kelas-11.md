@@ -12,7 +12,7 @@ Keempat bab dikerjakan bersamaan di cloud. Setiap sesi hanya mengubah folder bab
 |---|---|---:|---|
 | ☐ | Matematika 1 Analisis Data Bivariat | – | `daftar-render-sma-11-mtk1.json` |
 | ☐ | Matematika 2 Komposisi Fungsi dan Fungsi Invers | – | `daftar-render-sma-11-mtk2.json` |
-| ☐ | Matematika 3 Transformasi Fungsi | – | `daftar-render-sma-11-mtk3.json` |
+| ☑ | Matematika 3 Transformasi Fungsi | 12 | `daftar-render-sma-11-mtk3.json` |
 | ☐ | Matematika 4 Lingkaran | – | `daftar-render-sma-11-mtk4.json` |
 
 Ganti ☐ menjadi ☑ saat babnya lolos semua pemeriksaan, isi banyak pelajarannya, dan tulis ✔ di belakang judulnya setelah masuk `main`.
