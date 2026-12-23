@@ -49,7 +49,7 @@ Revolusi adalah gerak Bumi mengelilingi Matahari. Satu putaran lamanya [365,2422
 
 :::svg gambar/empat-musim.svg
 latar: gambar/empat-musim.webp
-Poros Bumi selalu condong ke arah yang sama. Belahan yang condong ke Matahari mengalami musim panas.
+Bulatan merah menandai kutub utara. Poros Bumi selalu condong ke arah yang sama, dan belahan yang condong ke Matahari mengalami musim panas.
 :::
 
 Belahan yang condong ke Matahari disinari lebih lama dan lebih tegak, jadi lebih panas. Jarak bukan penyebabnya: Bumi [paling dekat dengan Matahari pada bulan Januari](https://spaceplace.nasa.gov/seasons/en).
@@ -57,8 +57,8 @@ Belahan yang condong ke Matahari disinari lebih lama dan lebih tegak, jadi lebih
 Sepanjang tahun, letak Matahari pada tengah hari bergeser antara 23,4° lintang utara dan 23,4° lintang selatan. Pergeseran ini disebut **gerak semu tahunan Matahari**.
 
 :::alat kabisat Untuk apa ada 29 Februari?
-Pilih seberapa sering 29 Februari ditambahkan, lalu biarkan tahun berlalu. Lihat apa yang terjadi dengan musim salju di Queenstown.
-misi: sebulan | Tidak ada: cari saat musimnya bergeser sebulan
+Pilih kapan 29 Februari ditambahkan: tidak pernah, tiap 4 tahun, atau menurut aturan sekarang. Lalu biarkan tahun berlalu.
+misi: sebulan | Tanpa 29 Februari: cari saat musimnya bergeser sebulan
 misi: empat | Tiap 4 tahun: cari saat musimnya bergeser 3 hari
 misi: tepat | Aturan sekarang: jalankan sampai 400 tahun
 :::
