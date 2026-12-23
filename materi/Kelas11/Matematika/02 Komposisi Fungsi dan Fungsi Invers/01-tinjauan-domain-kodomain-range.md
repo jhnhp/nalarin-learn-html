@@ -31,7 +31,7 @@ misi: kecil | Temukan masukan terkecil yang diterima $\sqrt{x + 4}$
 misi: besar | Temukan masukan terbesar yang diterima $\sqrt{6 - 2x}$
 :::
 
-Kumpulan semua masukan yang diterima disebut **domain**. Di ketiga mesin tadi, penyebab penolakannya hanya dua: pembaginya nol, atau bilangan di bawah akarnya negatif.
+Kumpulan semua masukan yang diterima disebut **domain**. Ketiga mesin tadi menolak karena pembaginya nol, atau karena bilangan di bawah akarnya negatif.
 
 ## Kenapa begitu | Satu masukan, satu keluaran
 
