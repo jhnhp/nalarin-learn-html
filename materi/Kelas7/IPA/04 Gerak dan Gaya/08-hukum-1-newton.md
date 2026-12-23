@@ -3,14 +3,14 @@ judul: Hukum I Newton
 soal: 12, 20
 ringkas: Dulu orang mengira benda hanya bergerak kalau didorong terus. Sebuah bola menunjukkan hal lain.
 pola: sains
-sampul: gambar/cerita-galileo.webp
+sampul: gambar/bola-lapangan.webp
 skrip: gaya
 ---
 ## Masalah | Apakah semua benda akhirnya berhenti?
 
-Bola yang menggelinding di lapangan lama-lama berhenti. Buku yang digeser di meja juga berhenti. Kelihatannya semua benda memang akan berhenti sendiri kalau tidak didorong terus.
-
 ![Bola sepak di atas rumput lapangan, dengan gawang dan pepohonan di belakangnya](gambar/bola-lapangan.webp)
+
+Bola yang menggelinding di lapangan lama-lama berhenti. Buku yang digeser di meja juga berhenti. Kelihatannya semua benda memang akan berhenti sendiri kalau tidak didorong terus.
 
 :::tanya
 Bola itu berhenti sendiri, atau ada yang menghentikannya?
@@ -119,4 +119,16 @@ Mobil melaju lurus dengan kecepatan tetap 80 km/jam. Resultan gaya pada mobil it
 
 Petunjuk: Apakah kecepatannya berubah?
 Pembahasan: Kecepatan dan arahnya tetap, jadi resultan gayanya nol. Dorongan mesin tepat diimbangi oleh gesekan dan hambatan udara.
+:::
+
+:::cek
+Bola besi dan bola plastik yang sama besar diletakkan diam di lantai. Mana yang lebih sulit digerakkan?
+
+- [ ] bola plastik, karena lebih ringan
+- [x] bola besi, karena massanya lebih besar
+- [ ] sama saja, karena ukurannya sama
+- [ ] sama saja, karena keduanya diam
+
+Petunjuk: Apa yang menentukan besarnya kelembaman?
+Pembahasan: Makin besar massanya, makin besar kelembamannya, jadi makin sulit gerak benda itu diubah. Ukurannya tidak menentukan.
 :::

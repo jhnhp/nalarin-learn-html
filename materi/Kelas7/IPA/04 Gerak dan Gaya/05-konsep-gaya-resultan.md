@@ -3,9 +3,12 @@ judul: Gaya dan Resultan Gaya
 soal: 1, 5, 10
 ringkas: Dua tim menarik sekuat tenaga, tetapi talinya diam. Atur tarikannya dan temukan sebabnya.
 pola: sains
+sampul: gambar/tarik-tambang-lapangan.webp
 skrip: gaya
 ---
 ## Masalah | Ditarik kuat, tetapi tidak bergerak
+
+![Dua tim menarik tambang di lapangan; pita merah di tengah talinya tidak bergeser](gambar/tarik-tambang-lapangan.webp)
 
 Dua tim tarik tambang menarik sekuat tenaga. Talinya tegang, tetapi pita di tengahnya tidak bergeser sedikit pun.
 
@@ -97,4 +100,16 @@ Dua anak mendorong lemari ke kiri, masing-masing 45 N. Dari sisi lain, seorang a
 
 Petunjuk: Yang mendorong ke kiri ada dua anak.
 Pembahasan: Ke kiri $45 + 45 = 90$ N, ke kanan 65 N. Resultannya $90 - 65 = 25$ N ke kiri. 20 N ke kanan muncul kalau hanya satu anak yang dihitung.
+:::
+
+:::cek
+Dua gaya, 12 N dan 9 N, bekerja segaris pada satu benda. Resultan terkecil yang mungkin adalah …
+
+- [ ] 0 N
+- [ ] 9 N
+- [x] 3 N
+- [ ] 21 N
+
+Petunjuk: Kapan dua gaya paling banyak saling mengurangi?
+Pembahasan: Resultannya paling kecil kalau arahnya berlawanan: $12 - 9 = 3$ N. Kalau searah, resultannya 21 N, dan itu yang terbesar.
 :::

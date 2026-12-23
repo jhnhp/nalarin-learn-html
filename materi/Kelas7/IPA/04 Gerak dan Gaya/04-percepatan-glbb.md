@@ -3,8 +3,11 @@ judul: Percepatan dan GLBB
 soal: 9, 18
 ringkas: Motor yang dipercepat menempuh jarak yang makin panjang setiap detiknya. Jalankan mobilnya dan lihat jejaknya.
 pola: sains
+sampul: gambar/lampu-hijau.webp
 ---
 ## Masalah | Lampu hijau menyala
+
+![Motor dan mobil mulai melaju dari garis henti saat lampu lalu lintas menyala hijau](gambar/lampu-hijau.webp)
 
 Motor yang tadinya diam melaju makin lama makin cepat. Dua motor bisa sama-sama mencapai 10 m/s, tetapi yang satu butuh 2 detik dan yang lain 5 detik.
 
@@ -116,4 +119,16 @@ Manakah ciri gerak lurus yang dipercepat beraturan?
 
 Petunjuk: Yang tetap pada GLBB adalah percepatannya.
 Pembahasan: Percepatan tetap berarti kecepatan bertambah sama banyak setiap detik. Tiga pilihan lainnya adalah ciri GLB.
+:::
+
+:::cek
+Bus melaju 12 m/s, lalu direm sampai berhenti dalam 4 s. Percepatannya adalah …
+
+- [ ] 3 m/s²
+- [x] –3 m/s²
+- [ ] –8 m/s²
+- [ ] –48 m/s²
+
+Petunjuk: Kecepatan akhirnya nol. Kurangi kecepatan akhir dengan kecepatan awal.
+Pembahasan: $a = \dfrac{0 - 12}{4} = -3$ m/s². Tanda negatif berarti kecepatannya berkurang.
 :::

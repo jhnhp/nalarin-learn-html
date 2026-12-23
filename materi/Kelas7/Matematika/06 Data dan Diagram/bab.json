@@ -1,339 +1,1807 @@
 {
   "title": "Data dan Diagram",
-  "summary": "Investigasi statistika, jenis data, diagram batang, garis, lingkaran, line plot, dan cara memilih diagram yang tepat.",
+  "summary": "Jenis data, tabel frekuensi, diagram batang, garis, lingkaran, titik, dan batang-daun, serta cara mengenali diagram yang menyesatkan.",
   "status": "lengkap",
+  "versi": 2,
   "lessons": [
     {
       "id": "konsep-data-dan-pengumpulan",
-      "title": "Apa itu Data? Data Kategorik vs Numerik & Cara Pengumpulannya",
-      "kind": "latihan",
-      "duration": "5 menit",
+      "title": "Pertanyaan yang Dijawab Data",
+      "kind": "simulasi",
+      "duration": "11 menit",
+      "ringkas": "Buku bisa dicacah, berat apel harus diukur. Bedanya menentukan diagram yang kamu pakai nanti.",
+      "pola": "matematika",
+      "sampul": "gambar/buku-dan-timbangan.webp",
+      "skrip": "data",
+      "soal": [
+        [
+          1,
+          2,
+          3,
+          14
+        ]
+      ],
       "blocks": [
         {
-          "type": "text",
-          "html": "<p><b>Apa itu Data? Data Kategorik vs Numerik & Cara Pengumpulannya</b>: Metode wawancara, kuesioner, observasi; data diskrit vs kontinu, data primer vs sekunder.</p>"
-        },
-        {
-          "type": "text",
-          "html": "<p>Lagu apa yang paling banyak didengar siswa SMP? Berapa lama rata-rata siswa memakai internet per hari? Untuk menjawab pertanyaan seperti ini, kita perlu <b>data</b>, bukan tebakan. Kegiatan mencari jawaban dari data disebut <b>investigasi statistika</b>.</p>"
-        },
-        {
-          "type": "text",
-          "html": "<table><tr><th>Jenis</th><th>Ciri</th><th>Contoh</th></tr><tr><td>Kategorik nominal</td><td>label tanpa urutan</td><td>nama provinsi, jenis media sosial</td></tr><tr><td>Kategorik ordinal</td><td>label dengan urutan</td><td>tingkat kepuasan (kurang, cukup, baik), juara 1–3, urutan kelas 7-1, 7-2</td></tr><tr><td>Numerik diskrit</td><td>hasil <b>membilang</b>, berupa bilangan cacah</td><td>banyak pengguna internet, banyak saudara</td></tr><tr><td>Numerik kontinu</td><td>hasil <b>mengukur</b>, bisa berupa desimal</td><td>tinggi badan, lama mengakses internet, suhu</td></tr></table>"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Dicacah atau diukur?"
         },
         {
           "type": "image",
-          "src": "gambar/jenis-data.svg",
-          "alt": "Klasifikasi data: kategorik terdiri atas nominal dan ordinal, numerik terdiri atas diskrit dan kontinu",
-          "width": 640,
-          "caption": "Klasifikasi jenis data."
+          "src": "gambar/buku-dan-timbangan.webp",
+          "alt": "Lima buku bertumpuk dan semangkuk apel di atas timbangan",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
         },
         {
-          "type": "callout",
-          "variant": "tips",
-          "title": "Hati-hati dengan angka",
-          "html": "<p>Nomor punggung pemain atau nomor telepon berupa angka, tetapi tidak dapat dijumlahkan atau dirata-rata secara bermakna. Data seperti ini termasuk kategorik.</p>"
+          "type": "text",
+          "html": "<p>Ada 5 buku di tumpukan ini. Timbangan di sebelahnya menunjukkan berat apel.</p>"
+        },
+        {
+          "type": "tebak",
+          "id": "buku-apel",
+          "question": "<p>Mana yang nilainya bisa berada di antara dua bilangan bulat, misalnya 1,37?</p>",
+          "options": [
+            "banyak buku",
+            "berat apel",
+            "keduanya"
+          ],
+          "benar": 1,
+          "terbukti": "Berat diukur, jadi nilainya bisa pecahan sekecil apa pun. Buku dicacah satu per satu.",
+          "meleset": "Tidak ada 1,37 buku di tumpukan. Berat apel diukur, jadi nilainya bisa 1,37&nbsp;kg."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Pilah jawabannya"
+        },
+        {
+          "type": "alat",
+          "nama": "pilah",
+          "title": "Masuk kelompok mana?",
+          "caption": "<p>Kalau pilihanmu belum tepat, kartunya tetap di sana. Coba lagi.</p>",
+          "misi": [
+            {
+              "k": "semua",
+              "t": "Pilah kedelapan data"
+            },
+            {
+              "k": "sempurna",
+              "t": "Pilah semuanya tanpa salah"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Tidak semua angka bisa dijumlahkan"
+        },
+        {
+          "type": "text",
+          "html": "<p>Nomor punggung pemain berupa angka, tetapi nomor 7 ditambah nomor 3 tidak berarti pemain nomor 10. Angka itu hanya <b>nama</b>. Karena itu nomor punggung termasuk data kategorik.</p>\n<p>Cobalah menjumlahkan atau mencari rata-ratanya. Kalau hasilnya masuk akal, datanya numerik.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Pohon jenis data"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 206\" role=\"img\" aria-label=\"Data terbagi menjadi kategorik dan numerik. Kategorik: nominal dan ordinal. Numerik: diskret yang dicacah dan kontinu yang diukur\"><style>.g-pohon-data text{font-size:14px;fill:var(--ink)}.g-pohon-data .b{font-weight:700}.g-pohon-data .m{fill:var(--muted);font-size:13px}.g-pohon-data .t{paint-order:stroke;stroke:#fffdf7;stroke-width:4px;fill:#14203f;font-weight:700}</style><g class=\"g-pohon-data\">\n<path d=\"M180.0 50.0L90.0 80.0\" stroke=\"var(--muted)\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n<path d=\"M180.0 50.0L270.0 80.0\" stroke=\"var(--muted)\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n<path d=\"M90.0 124.0L48.0 154.0\" stroke=\"var(--muted)\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n<path d=\"M90.0 124.0L132.0 154.0\" stroke=\"var(--muted)\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n<path d=\"M270.0 124.0L228.0 154.0\" stroke=\"var(--muted)\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n<path d=\"M270.0 124.0L314.0 154.0\" stroke=\"var(--muted)\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n<rect x=\"130\" y=\"6\" width=\"100\" height=\"44\" rx=\"10\" fill=\"var(--muted)\" fill-opacity=\".16\" stroke=\"var(--muted)\" stroke-width=\"2\"/><text x=\"180.0\" y=\"25.0\" text-anchor=\"middle\" class=\"b\">Data</text><text x=\"180.0\" y=\"42.0\" text-anchor=\"middle\" class=\"m\">jawaban survei</text>\n<rect x=\"24\" y=\"80\" width=\"132\" height=\"44\" rx=\"10\" fill=\"var(--w-d)\" fill-opacity=\".16\" stroke=\"var(--w-d)\" stroke-width=\"2\"/><text x=\"90.0\" y=\"99.0\" text-anchor=\"middle\" class=\"b\">Kategorik</text><text x=\"90.0\" y=\"116.0\" text-anchor=\"middle\" class=\"m\">nama kelompok</text>\n<rect x=\"204\" y=\"80\" width=\"132\" height=\"44\" rx=\"10\" fill=\"var(--w-j)\" fill-opacity=\".16\" stroke=\"var(--w-j)\" stroke-width=\"2\"/><text x=\"270.0\" y=\"99.0\" text-anchor=\"middle\" class=\"b\">Numerik</text><text x=\"270.0\" y=\"116.0\" text-anchor=\"middle\" class=\"m\">bisa dihitung</text>\n<rect x=\"6\" y=\"154\" width=\"82\" height=\"44\" rx=\"10\" fill=\"var(--w-d)\" fill-opacity=\".16\" stroke=\"var(--w-d)\" stroke-width=\"2\"/><text x=\"47.0\" y=\"173.0\" text-anchor=\"middle\" class=\"b\">Nominal</text><text x=\"47.0\" y=\"190.0\" text-anchor=\"middle\" class=\"m\">tak berurut</text>\n<rect x=\"94\" y=\"154\" width=\"82\" height=\"44\" rx=\"10\" fill=\"var(--w-d)\" fill-opacity=\".16\" stroke=\"var(--w-d)\" stroke-width=\"2\"/><text x=\"135.0\" y=\"173.0\" text-anchor=\"middle\" class=\"b\">Ordinal</text><text x=\"135.0\" y=\"190.0\" text-anchor=\"middle\" class=\"m\">berurut</text>\n<rect x=\"184\" y=\"154\" width=\"82\" height=\"44\" rx=\"10\" fill=\"var(--w-j)\" fill-opacity=\".16\" stroke=\"var(--w-j)\" stroke-width=\"2\"/><text x=\"225.0\" y=\"173.0\" text-anchor=\"middle\" class=\"b\">Diskret</text><text x=\"225.0\" y=\"190.0\" text-anchor=\"middle\" class=\"m\">dicacah</text>\n<rect x=\"272\" y=\"154\" width=\"82\" height=\"44\" rx=\"10\" fill=\"var(--w-j)\" fill-opacity=\".16\" stroke=\"var(--w-j)\" stroke-width=\"2\"/><text x=\"313.0\" y=\"173.0\" text-anchor=\"middle\" class=\"b\">Kontinu</text><text x=\"313.0\" y=\"190.0\" text-anchor=\"middle\" class=\"m\">diukur</text>\n</g></svg>",
+          "caption": "Ukuran baju S, M, L termasuk ordinal. Warna baju termasuk nominal."
+        },
+        {
+          "type": "text",
+          "html": "<p><b>Pertanyaan statistik</b> adalah pertanyaan yang jawabannya bisa berbeda-beda, sehingga perlu mengumpulkan data. \"Berapa lama siswa kelasku tidur?\" termasuk. \"Berapa jumlah hari dalam seminggu?\" tidak termasuk.</p>\n<table><thead><tr><th>Cara mengumpulkan</th><th>Cocok untuk</th></tr></thead><tbody><tr><td>Angket atau wawancara</td><td>pendapat dan kebiasaan</td></tr><tr><td>Pengamatan</td><td>kejadian yang bisa dilihat</td></tr><tr><td>Pengukuran</td><td>panjang, berat, waktu, suhu</td></tr><tr><td>Mencari dokumen</td><td>data yang sudah ada</td></tr></tbody></table>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Dari pertanyaan ke jenis data",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Kebun sekolah",
+              "question": "<p>Siswa mencatat jenis tanaman, banyak daun, dan tinggi tanaman di kebun. Apa jenis setiap datanya?</p>",
+              "steps": [
+                "<p>Jenis tanaman berupa nama, jadi kategorik nominal.</p>",
+                "<p>Banyak daun dicacah, jadi numerik diskret.</p>",
+                "<p>Tinggi tanaman diukur, jadi numerik kontinu.</p>"
+              ]
+            },
+            {
+              "judul": "Lomba lari",
+              "question": "<p>Panitia mencatat nomor dada, waktu tempuh, dan urutan sampai di garis akhir.</p>",
+              "steps": [
+                "<p>Nomor dada tidak bisa dijumlahkan, jadi datanya [[kategorik]].</p>",
+                "<p>Waktu tempuh diukur, jadi datanya numerik [[kontinu]].</p>",
+                "<p>Urutan sampai bisa diurutkan, jadi datanya kategorik [[ordinal]].</p>"
+              ]
+            },
+            {
+              "judul": "Hitung sendiri",
+              "question": "<p>Dari lima data ini, berapa yang numerik diskret? Banyak kursi, luas kelas, hari lahir, banyak lampu, suhu ruangan.</p>",
+              "jawab": "2",
+              "satuan": "data",
+              "keliru": [
+                {
+                  "jawab": "4",
+                  "html": "Luas dan suhu memang numerik, tetapi diukur. Yang ditanyakan yang dicacah."
+                },
+                {
+                  "jawab": "3",
+                  "html": "Periksa lagi hari lahir. Senin atau Selasa adalah nama, bukan banyaknya sesuatu."
+                }
+              ],
+              "bahas": "Yang dicacah hanya banyak kursi dan banyak lampu. Luas dan suhu kontinu, sedangkan hari lahir kategorik."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Angka yang menyamar"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Kode pos dan nomor telepon",
+              "salah": "Berisi angka, jadi numerik",
+              "benar": "Kategorik, karena angkanya hanya tanda pengenal",
+              "html": "<p>Rata-rata nomor telepon tidak berarti apa-apa.</p>"
+            },
+            {
+              "judul": "Angka yang dibulatkan",
+              "salah": "Tinggi badan ditulis 152&nbsp;cm, jadi diskret",
+              "benar": "Tetap kontinu, karena hasil mengukur",
+              "html": "<p>Tinggi sebenarnya bisa 152,3&nbsp;cm. Penulisannya saja yang dibulatkan.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Data lama waktu siswa mengakses internet setiap hari termasuk data ....",
+          "question": "<p>Seorang petugas mencatat lama antrean setiap pembeli. Data ini termasuk&nbsp;…</p>",
           "options": {
-            "A": "kategorik nominal",
-            "B": "kategorik ordinal",
-            "C": "numerik diskrit",
-            "D": "numerik kontinu"
+            "A": "numerik kontinu",
+            "B": "numerik diskret",
+            "C": "kategorik nominal",
+            "D": "kategorik ordinal"
+          },
+          "answer": "A",
+          "hint": "Lama antrean dicacah atau diukur?",
+          "explanation": "Waktu diukur dan bisa bernilai pecahan, misalnya 3,5 menit. Jadi datanya numerik kontinu."
+        },
+        {
+          "type": "check",
+          "question": "<p>Pertanyaan yang perlu dijawab dengan mengumpulkan data adalah&nbsp;…</p>",
+          "options": {
+            "A": "Berapa sisi segitiga?",
+            "B": "Siapa nama ketua kelasku?",
+            "C": "Berapa hasil 12 dikali 5?",
+            "D": "Berapa jam siswa SMP tidur setiap malam?"
           },
           "answer": "D",
-          "hint": "Apakah waktu diperoleh dengan membilang atau mengukur?",
-          "explanation": "Waktu diperoleh dengan mengukur dan bisa bernilai desimal (misalnya 2,5 jam), jadi termasuk numerik kontinu."
+          "hint": "Cari pertanyaan yang jawabannya berbeda untuk setiap orang.",
+          "explanation": "Lama tidur setiap siswa berbeda. Tiga pertanyaan lain hanya punya satu jawaban."
         },
         {
           "type": "check",
-          "question": "Data hasil survei \"kurang puas, cukup puas, puas, sangat puas\" termasuk data ....",
+          "question": "<p>Tingkat kepedasan sambal ditulis: tidak pedas, sedang, pedas, sangat pedas. Data ini termasuk&nbsp;…</p>",
           "options": {
-            "A": "kategorik nominal",
+            "A": "numerik diskret",
             "B": "kategorik ordinal",
-            "C": "numerik diskrit",
+            "C": "kategorik nominal",
             "D": "numerik kontinu"
           },
           "answer": "B",
-          "hint": "Apakah kategorinya punya urutan?",
-          "explanation": "Kategori kepuasan berupa label yang memiliki urutan, jadi termasuk kategorik ordinal."
-        },
-        {
-          "type": "example",
-          "title": "Contoh Terpandu: Pemecahan Masalah Apa itu Data? Data Kategorik vs Num",
-          "question": "<p>Diberikan permasalahan terkait konsep Apa itu Data? Data Kategorik vs Numerik & Cara Pengumpulannya. Bagaimanakah langkah analisis yang sistematis dan benar untuk memecahkan persoalan ini?</p>",
-          "steps": [
-            "Langkah 1 (Identifikasi Informasi): Tuliskan seluruh besaran atau variabel yang diketahui dari soal dan tetapkan target yang dicari.",
-            "Langkah 2 (Pilih Prinsip / Rumus Kunci): Gunakan persamaan Bentuk Baku Persamaan & Pertidaksamaan Linear Satu Variabel yang menghubungkan variabel-variabel tersebut.",
-            "Langkah 3 (Substitusi dan Komputasi): Masukkan nilai-nilai numerik ke dalam persamaan dan lakukan perhitungan aljabar secara cermat.",
-            "Langkah 4 (Evaluasi Fisis / Matematis): Verifikasi kebenaran satuan dan pastikan hasil akhir masuk akal secara logika nalar."
-          ],
-          "answer": "Dengan menerapkan prinsip dasar Definisi Konseptual: Variabel, Suku Sejenis & Persamaan Linear, solusi diperoleh secara terstruktur dan tepat."
+          "hint": "Apakah kelompoknya punya urutan?",
+          "explanation": "Isinya nama kelompok yang bisa diurutkan dari yang paling ringan, jadi kategorik ordinal."
         }
       ]
     },
     {
       "id": "tabel-distribusi-frekuensi",
-      "title": "Mengorganisir Data dengan Tabel Distribusi Frekuensi dan Turus",
-      "kind": "artikel",
-      "duration": "2 menit",
+      "title": "Turus dan Tabel Frekuensi",
+      "kind": "simulasi",
+      "duration": "11 menit",
+      "ringkas": "Kendaraan lewat tanpa menunggu kamu selesai menulis. Turus membuatmu tidak ketinggalan.",
+      "pola": "matematika",
+      "sampul": "gambar/mencatat-kendaraan.webp",
+      "skrip": "data",
       "blocks": [
         {
-          "type": "text",
-          "html": "<p><b>Mengorganisir Data dengan Tabel Distribusi Frekuensi dan Turus</b>: Membuat tabel baris-kolom, menghitung frekuensi dengan turus (tally), dan frekuensi relatif.</p>"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Catat tanpa ketinggalan"
         },
         {
-          "type": "h",
-          "text": "Coba sendiri"
+          "type": "image",
+          "src": "gambar/mencatat-kendaraan.webp",
+          "alt": "Seorang siswa mencatat bus, mobil, truk, dan sepeda yang lewat di depan sekolah",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Kamu mencatat jenis kendaraan di depan sekolah. Kendaraan terus lewat dan urutannya tidak bisa ditebak.</p>"
+        },
+        {
+          "type": "tebak",
+          "id": "cara-catat",
+          "question": "<p>Cara mana yang paling cepat dan mudah dijumlahkan?</p>",
+          "options": [
+            "menulis nama kendaraan satu per satu",
+            "membuat satu coretan di baris jenisnya",
+            "mengingat dulu, lalu menulis di akhir"
+          ],
+          "benar": 1,
+          "terbukti": "Satu coretan cukup sekejap, dan kelompok berisi lima mudah dijumlahkan.",
+          "meleset": "Coba catat 18 kendaraan di bawah. Satu coretan per kendaraan jauh lebih cepat."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Kendaraan pertama lewat"
+        },
+        {
+          "type": "alat",
+          "nama": "turus",
+          "title": "Catat 18 kendaraan",
+          "caption": "<p>Tekan jenis kendaraan yang lewat. Coretan kelima melintang di atas empat coretan sebelumnya.</p>",
+          "misi": [
+            {
+              "k": "lima",
+              "t": "Lengkapi satu kelompok berisi lima"
+            },
+            {
+              "k": "selesai",
+              "t": "Catat semua kendaraan"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Lima mudah dibaca sekilas"
+        },
+        {
+          "type": "text",
+          "html": "<p>Mata kita sulit menghitung sembilan garis yang berjajar. Kelompok lima bisa dikenali sekaligus, lalu dijumlahkan: 5, 10, 15, dan seterusnya.</p>"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 200\" role=\"img\" aria-label=\"Tabel turus: mobil 12, bus 5, sepeda 8, jumlah 25. Setiap turus kelima mencoret empat turus sebelumnya\"><style>.g-tabel-turus text{font-size:14px;fill:var(--ink)}.g-tabel-turus .b{font-weight:700}.g-tabel-turus .m{fill:var(--muted);font-size:13px}.g-tabel-turus .t{paint-order:stroke;stroke:#fffdf7;stroke-width:4px;fill:#14203f;font-weight:700}</style><g class=\"g-tabel-turus\">\n<text x=\"20.0\" y=\"24.0\" text-anchor=\"start\" class=\"b\">Jenis</text>\n<text x=\"130.0\" y=\"24.0\" text-anchor=\"start\" class=\"b\">Turus</text>\n<text x=\"340.0\" y=\"24.0\" text-anchor=\"end\" class=\"b\">Frekuensi</text>\n<path d=\"M12.0 34.0L348.0 34.0\" stroke=\"var(--line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text x=\"20.0\" y=\"66.0\" text-anchor=\"start\" class=\"n\">Mobil</text>\n<path d=\"M134.0 44.0L134.0 70.0\" stroke=\"var(--w-d)\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><path d=\"M142.0 44.0L142.0 70.0\" stroke=\"var(--w-d)\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><path d=\"M150.0 44.0L150.0 70.0\" stroke=\"var(--w-d)\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><path d=\"M158.0 44.0L158.0 70.0\" stroke=\"var(--w-d)\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><path d=\"M130.0 68.0L162.0 46.0\" stroke=\"var(--w-j)\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><path d=\"M178.0 44.0L178.0 70.0\" stroke=\"var(--w-d)\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><path d=\"M186.0 44.0L186.0 70.0\" stroke=\"var(--w-d)\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><path d=\"M194.0 44.0L194.0 70.0\" stroke=\"var(--w-d)\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><path d=\"M202.0 44.0L202.0 70.0\" stroke=\"var(--w-d)\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><path d=\"M174.0 68.0L206.0 46.0\" stroke=\"var(--w-j)\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><path d=\"M222.0 44.0L222.0 70.0\" stroke=\"var(--w-d)\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><path d=\"M230.0 44.0L230.0 70.0\" stroke=\"var(--w-d)\" stroke-width=\"2.6\" stroke-linecap=\"round\"/>\n<text x=\"340.0\" y=\"66.0\" text-anchor=\"end\" class=\"b\">12</text>\n<path d=\"M12.0 80.0L348.0 80.0\" stroke=\"var(--line)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<text x=\"20.0\" y=\"108.0\" text-anchor=\"start\" class=\"n\">Bus</text>\n<path d=\"M134.0 86.0L134.0 112.0\" stroke=\"var(--w-d)\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><path d=\"M142.0 86.0L142.0 112.0\" stroke=\"var(--w-d)\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><path d=\"M150.0 86.0L150.0 112.0\" stroke=\"var(--w-d)\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><path d=\"M158.0 86.0L158.0 112.0\" stroke=\"var(--w-d)\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><path d=\"M130.0 110.0L162.0 88.0\" stroke=\"var(--w-j)\" stroke-width=\"2.6\" stroke-linecap=\"round\"/>\n<text x=\"340.0\" y=\"108.0\" text-anchor=\"end\" class=\"b\">5</text>\n<path d=\"M12.0 122.0L348.0 122.0\" stroke=\"var(--line)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<text x=\"20.0\" y=\"150.0\" text-anchor=\"start\" class=\"n\">Sepeda</text>\n<path d=\"M134.0 128.0L134.0 154.0\" stroke=\"var(--w-d)\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><path d=\"M142.0 128.0L142.0 154.0\" stroke=\"var(--w-d)\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><path d=\"M150.0 128.0L150.0 154.0\" stroke=\"var(--w-d)\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><path d=\"M158.0 128.0L158.0 154.0\" stroke=\"var(--w-d)\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><path d=\"M130.0 152.0L162.0 130.0\" stroke=\"var(--w-j)\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><path d=\"M178.0 128.0L178.0 154.0\" stroke=\"var(--w-d)\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><path d=\"M186.0 128.0L186.0 154.0\" stroke=\"var(--w-d)\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><path d=\"M194.0 128.0L194.0 154.0\" stroke=\"var(--w-d)\" stroke-width=\"2.6\" stroke-linecap=\"round\"/>\n<text x=\"340.0\" y=\"150.0\" text-anchor=\"end\" class=\"b\">8</text>\n<path d=\"M12.0 164.0L348.0 164.0\" stroke=\"var(--line)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<text x=\"340.0\" y=\"190.0\" text-anchor=\"end\" class=\"b\">Jumlah 25</text>\n</g></svg>",
+          "caption": "Dua kelompok penuh dan 2 coretan berarti 12 mobil."
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Periksa jumlahnya"
+        },
+        {
+          "type": "text",
+          "html": "<p><b>Frekuensi</b> adalah banyaknya kemunculan suatu data. Tabel frekuensi yang benar memenuhi dua syarat:</p>\n<ol><li>setiap data masuk tepat satu baris, dan</li><li>jumlah semua frekuensi sama dengan banyak datanya.</li></ol>"
         },
         {
           "type": "callout",
-          "variant": "info",
-          "title": "Empat langkah investigasi statistika",
-          "html": "<ol><li><b>Merumuskan pertanyaan</b> yang jawabannya bervariasi, misalnya \"Berapa banyak huruf pada nama siswa kelas 7A?\".</li><li><b>Mengumpulkan data</b> melalui survei, pengamatan, atau percobaan.</li><li><b>Mengolah dan menyajikan data</b> dalam tabel atau diagram.</li><li><b>Menafsirkan hasil</b> untuk menjawab pertanyaan awal.</li></ol>"
+          "variant": "rumus",
+          "title": "Persentase suatu baris",
+          "html": "\\[\\text{persentase} = \\frac{\\text{frekuensi}}{\\text{banyak data}} \\times 100\\%\\]"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Membaca dan melengkapi tabel",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Dari turus ke persentase",
+              "question": "<p>Pada tabel di atas, berapa persen kendaraan yang berupa sepeda?</p>",
+              "steps": [
+                "<p>Frekuensi sepeda 8.</p>",
+                "<p>Banyak datanya \\(12 + 5 + 8 = 25\\).</p>",
+                "<p>Persentasenya \\(8 : 25 = 0{,}32\\), atau 32%.</p>"
+              ]
+            },
+            {
+              "judul": "Satu baris hilang",
+              "question": "<p>Dari 36 siswa, 11 membawa bekal nasi, 9 roti, dan 6 buah. Sisanya tidak membawa bekal.</p>",
+              "steps": [
+                "<p>Yang membawa bekal \\(11 + 9 + 6 =\\) [[26]].</p>",
+                "<p>Yang tidak membawa bekal \\(36 - 26 =\\) [[10]].</p>",
+                "<p>Turusnya terdiri atas [[2]] kelompok penuh.</p>"
+              ]
+            },
+            {
+              "judul": "Banyak saudara kandung",
+              "question": "<p>Tabel mencatat banyak saudara: 0 saudara 4 siswa, 1 saudara 10 siswa, 2 saudara 6 siswa. Berapa banyak semua saudara mereka?</p>",
+              "jawab": "22",
+              "keliru": [
+                {
+                  "jawab": "20",
+                  "html": "Itu banyak siswanya. Setiap baris harus dikali dulu dengan banyak saudaranya."
+                },
+                {
+                  "jawab": "3",
+                  "html": "Kamu menjumlahkan 0, 1, dan 2. Perhatikan berapa siswa di setiap baris."
+                }
+              ],
+              "bahas": "Jumlahnya \\(0 \\times 4 + 1 \\times 10 + 2 \\times 6 = 22\\) saudara."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Nilai dan frekuensi tertukar"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Yang paling besar atau yang paling sering?",
+              "salah": "Nilai 9 muncul 2 kali dan nilai 7 muncul 11 kali, jadi yang paling sering 9",
+              "benar": "Yang paling sering adalah 7",
+              "html": "<p>Kolom kiri berisi nilainya, kolom kanan berisi berapa kali muncul.</p>"
+            },
+            {
+              "judul": "Turus kelima",
+              "salah": "Lima coretan tegak, lalu satu coretan melintang",
+              "benar": "Empat coretan tegak, lalu coretan kelima melintang",
+              "html": "<p>Kalau salah, setiap kelompok berisi enam dan jumlahnya meleset.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Suatu baris turus berisi 4 kelompok penuh dan 1 coretan. Frekuensinya adalah&nbsp;…</p>",
+          "options": {
+            "A": "5",
+            "B": "17",
+            "C": "21",
+            "D": "25"
+          },
+          "answer": "C",
+          "hint": "Setiap kelompok penuh berisi lima.",
+          "explanation": "\\(4 \\times 5 + 1 = 21\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Tabel frekuensi 30 siswa berisi 8, 12, 7, dan 5. Kesimpulan yang tepat adalah&nbsp;…</p>",
+          "options": {
+            "A": "ada data yang tercatat dua kali atau salah hitung",
+            "B": "tabelnya sudah benar",
+            "C": "ada 2 siswa yang belum dicatat",
+            "D": "frekuensi terbesarnya harus 30"
+          },
+          "answer": "A",
+          "hint": "Jumlahkan semua frekuensinya, lalu bandingkan dengan banyak siswa.",
+          "explanation": "\\(8 + 12 + 7 + 5 = 32\\), padahal siswanya hanya 30. Jadi ada 2 catatan yang berlebih."
+        },
+        {
+          "type": "check",
+          "question": "<p>Dari 50 bibit yang ditanam, 14 bibit tidak tumbuh. Persentase bibit yang tumbuh adalah&nbsp;…</p>",
+          "options": {
+            "A": "14%",
+            "B": "28%",
+            "C": "36%",
+            "D": "72%"
+          },
+          "answer": "D",
+          "hint": "Hitung dulu berapa bibit yang tumbuh.",
+          "explanation": "Yang tumbuh \\(50 - 14 = 36\\) bibit. Persentasenya \\(36 : 50 = 0{,}72\\), atau 72%. 28% adalah yang tidak tumbuh."
         }
       ]
     },
     {
       "id": "diagram-batang",
-      "title": "Diagram Batang Tunggal dan Ganda: Konstruksi dan Interpretasi",
+      "title": "Diagram Batang",
       "kind": "simulasi",
-      "duration": "2 menit",
+      "duration": "11 menit",
+      "ringkas": "Susun buku menurut warnanya, dan kamu sudah membuat diagram batang.",
+      "pola": "matematika",
+      "sampul": "gambar/tumpukan-buku.webp",
+      "soal": [
+        [
+          4,
+          5,
+          12
+        ]
+      ],
       "blocks": [
         {
-          "type": "callout",
-          "variant": "info",
-          "title": "Diagram batang yang baik memiliki",
-          "html": "<ol><li>judul,</li><li>label pada sumbu mendatar dan tegak, dengan skala yang tetap dan dimulai dari 0,</li><li>lebar batang yang sama, dan</li><li>jarak antarbatang yang sama.</li></ol><p><b>Diagram batang ganda</b> menampilkan dua kelompok data berdampingan, misalnya pilihan olahraga kelas 7C dan 7D, lengkap dengan keterangan warna.</p>"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Diagram dari tumpukan buku"
+        },
+        {
+          "type": "image",
+          "src": "gambar/tumpukan-buku.webp",
+          "alt": "Empat tumpukan buku berwarna biru, jingga, hijau, dan merah dengan tinggi berbeda",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Buku perpustakaan kelas ditumpuk menurut warnanya.</p>"
+        },
+        {
+          "type": "tebak",
+          "id": "tumpukan-buku",
+          "question": "<p>Tanpa menghitung satu per satu, warna apa yang paling banyak?</p>",
+          "options": [
+            "biru",
+            "jingga",
+            "hijau"
+          ],
+          "benar": 1,
+          "terbukti": "Tumpukan jingga paling tinggi. Matamu membandingkan tingginya, bukan menghitung bukunya.",
+          "meleset": "Lihat tumpukan yang paling tinggi, yaitu jingga."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Ubah angkanya, lihat batangnya"
         },
         {
           "type": "sim",
           "src": "sim/diagram-data.html",
-          "title": "Pembuat diagram",
-          "height": 520,
-          "caption": "Ubah nilai pada tabel dan perhatikan diagramnya berubah. Lihat kolom kanan: persentase dan sudut pusat setiap kategori. Ganti jenis diagram dan contoh data. Diagram mana yang paling tepat untuk setiap data?"
+          "title": "Buat diagrammu sendiri",
+          "height": 700,
+          "caption": "Buat dua batang yang sama tinggi. Lalu ubah satu angka menjadi dua kali lipat. Apa yang terjadi dengan tinggi batangnya?"
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Tinggi mewakili banyaknya"
+        },
+        {
+          "type": "text",
+          "html": "<p>Semua batang sama lebar dan berdiri di garis nol yang sama. Jadi yang berbeda hanya tingginya. Batang yang dua kali lebih tinggi berarti datanya dua kali lebih banyak.</p>\n<p>Batangnya diberi jarak karena setiap batang mewakili kelompok yang terpisah.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Yang wajib ada"
+        },
+        {
+          "type": "text",
+          "html": "<ol><li>Judul diagram.</li><li>Nama setiap sumbu, dengan satuannya.</li><li>Skala yang dimulai dari 0 dan jaraknya sama.</li><li>Batang yang sama lebar.</li></ol>\n<p>Untuk membandingkan <b>dua kelompok</b> sekaligus, pakai diagram batang ganda. Keterangan warnanya disebut <b>legenda</b>.</p>"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 218\" role=\"img\" aria-label=\"Diagram batang ganda peminat ekstrakurikuler kelas 7E dan 7F: basket 12 dan 8, voli 7 dan 9, catur 5 dan 5, renang 4 dan 14\"><style>.g-batang-ganda text{font-size:14px;fill:var(--ink)}.g-batang-ganda .b{font-weight:700}.g-batang-ganda .m{fill:var(--muted);font-size:13px}.g-batang-ganda .t{paint-order:stroke;stroke:#fffdf7;stroke-width:4px;fill:#14203f;font-weight:700}</style><g class=\"g-batang-ganda\">\n<path d=\"M46.0 190.0L345.0 190.0\" stroke=\"var(--line)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<text x=\"38.0\" y=\"195.0\" text-anchor=\"end\" class=\"m\">0</text>\n<path d=\"M46.0 154.0L345.0 154.0\" stroke=\"var(--line)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<text x=\"38.0\" y=\"159.0\" text-anchor=\"end\" class=\"m\">4</text>\n<path d=\"M46.0 118.0L345.0 118.0\" stroke=\"var(--line)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<text x=\"38.0\" y=\"123.0\" text-anchor=\"end\" class=\"m\">8</text>\n<path d=\"M46.0 82.0L345.0 82.0\" stroke=\"var(--line)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<text x=\"38.0\" y=\"87.0\" text-anchor=\"end\" class=\"m\">12</text>\n<path d=\"M46.0 46.0L345.0 46.0\" stroke=\"var(--line)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<text x=\"38.0\" y=\"51.0\" text-anchor=\"end\" class=\"m\">16</text>\n<rect x=\"66\" y=\"82\" width=\"24\" height=\"108\" fill=\"var(--w-d)\"/>\n<text x=\"78.0\" y=\"77.0\" text-anchor=\"middle\" class=\"b\">12</text>\n<rect x=\"91\" y=\"118\" width=\"24\" height=\"72\" fill=\"var(--w-j)\"/>\n<text x=\"103.0\" y=\"113.0\" text-anchor=\"middle\" class=\"b\">8</text>\n<text x=\"91.0\" y=\"208.0\" text-anchor=\"middle\" class=\"m\">Basket</text>\n<rect x=\"140\" y=\"127\" width=\"24\" height=\"63\" fill=\"var(--w-d)\"/>\n<text x=\"152.0\" y=\"122.0\" text-anchor=\"middle\" class=\"b\">7</text>\n<rect x=\"165\" y=\"109\" width=\"24\" height=\"81\" fill=\"var(--w-j)\"/>\n<text x=\"177.0\" y=\"104.0\" text-anchor=\"middle\" class=\"b\">9</text>\n<text x=\"165.0\" y=\"208.0\" text-anchor=\"middle\" class=\"m\">Voli</text>\n<rect x=\"214\" y=\"145\" width=\"24\" height=\"45\" fill=\"var(--w-d)\"/>\n<text x=\"226.0\" y=\"140.0\" text-anchor=\"middle\" class=\"b\">5</text>\n<rect x=\"239\" y=\"145\" width=\"24\" height=\"45\" fill=\"var(--w-j)\"/>\n<text x=\"251.0\" y=\"140.0\" text-anchor=\"middle\" class=\"b\">5</text>\n<text x=\"239.0\" y=\"208.0\" text-anchor=\"middle\" class=\"m\">Catur</text>\n<rect x=\"288\" y=\"154\" width=\"24\" height=\"36\" fill=\"var(--w-d)\"/>\n<text x=\"300.0\" y=\"149.0\" text-anchor=\"middle\" class=\"b\">4</text>\n<rect x=\"313\" y=\"64\" width=\"24\" height=\"126\" fill=\"var(--w-j)\"/>\n<text x=\"325.0\" y=\"59.0\" text-anchor=\"middle\" class=\"b\">14</text>\n<text x=\"313.0\" y=\"208.0\" text-anchor=\"middle\" class=\"m\">Renang</text>\n<path d=\"M46.0 190.0L345.0 190.0\" stroke=\"var(--ink)\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n<rect x=\"46\" y=\"8\" width=\"13\" height=\"13\" fill=\"var(--w-d)\"/>\n<text x=\"65.0\" y=\"20.0\" text-anchor=\"start\" class=\"m\">Kelas 7E</text>\n<rect x=\"146\" y=\"8\" width=\"13\" height=\"13\" fill=\"var(--w-j)\"/>\n<text x=\"165.0\" y=\"20.0\" text-anchor=\"start\" class=\"m\">Kelas 7F</text>\n</g></svg>",
+          "caption": "Peminat ekstrakurikuler di dua kelas (data contoh)."
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Membaca batang ganda",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Selisih peminat",
+              "question": "<p>Pada diagram di atas, ekstrakurikuler apa yang selisih peminatnya paling besar?</p>",
+              "steps": [
+                "<p>Basket: \\(12 - 8 = 4\\).</p>",
+                "<p>Voli: \\(9 - 7 = 2\\). Catur: \\(5 - 5 = 0\\).</p>",
+                "<p>Renang: \\(14 - 4 = 10\\). Ini yang paling besar.</p>"
+              ]
+            },
+            {
+              "judul": "Jumlah siswa",
+              "question": "<p>Setiap siswa memilih satu ekstrakurikuler. Berapa banyak siswa kedua kelas?</p>",
+              "steps": [
+                "<p>Kelas 7E: \\(12 + 7 + 5 + 4 =\\) [[28]].</p>",
+                "<p>Kelas 7F: \\(8 + 9 + 5 + 14 =\\) [[36]].</p>",
+                "<p>Jumlahnya [[64]] siswa.</p>"
+              ]
+            },
+            {
+              "judul": "Membaca skala",
+              "question": "<p>Garis skala sebuah diagram bertuliskan 0, 15, 30, dan 45. Puncak sebuah batang tepat di tengah antara 30 dan 45. Berapa nilainya?</p>",
+              "jawab": "37,5",
+              "keliru": [
+                {
+                  "jawab": "35",
+                  "html": "Jarak kedua garis itu 15, bukan 10."
+                },
+                {
+                  "jawab": "32",
+                  "html": "Hitung titik tengah antara 30 dan 45."
+                }
+              ],
+              "bahas": "Titik tengahnya \\((30 + 45) : 2 = 37{,}5\\)."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Salah membaca batang"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Menghitung garis, bukan membaca skala",
+              "salah": "Batang setinggi 4 garis berarti 4 orang",
+              "benar": "Kalikan dulu dengan jarak skalanya",
+              "html": "<p>Kalau setiap garis bernilai 5, batang itu berarti 20 orang.</p>"
+            },
+            {
+              "judul": "Mengabaikan legenda",
+              "salah": "Batang tertinggi milik kelas 7E",
+              "benar": "Cocokkan dulu warnanya dengan legenda",
+              "html": "<p>Pada batang ganda, warna menunjukkan kelompoknya.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Diagram batang menunjukkan telur yang terjual: Senin 24, Selasa 36, Rabu 18, Kamis 30. Rata-rata telur yang terjual per hari adalah&nbsp;…</p>",
+          "options": {
+            "A": "24",
+            "B": "27",
+            "C": "30",
+            "D": "108"
+          },
+          "answer": "B",
+          "hint": "Jumlahkan keempatnya, lalu bagi dengan banyak hari.",
+          "explanation": "Jumlahnya \\(24 + 36 + 18 + 30 = 108\\). Dibagi 4 hari menjadi 27."
+        },
+        {
+          "type": "check",
+          "question": "<p>Seorang siswa menggambar batang dengan lebar yang berbeda-beda. Masalahnya adalah&nbsp;…</p>",
+          "options": {
+            "A": "skalanya tidak lagi mulai dari nol",
+            "B": "judulnya menjadi salah",
+            "C": "batang lebar tampak bernilai lebih besar",
+            "D": "datanya berubah"
+          },
+          "answer": "C",
+          "hint": "Apa yang dilihat mata selain tinggi batang?",
+          "explanation": "Mata ikut membandingkan luasnya, jadi batang yang lebar tampak bernilai lebih besar walaupun tingginya sama."
+        },
+        {
+          "type": "check",
+          "question": "<p>Peminat tari di kelas P 8 siswa dan di kelas Q 14 siswa. Peminat musik di kelas P 15 siswa dan di kelas Q 11 siswa. Pernyataan yang benar adalah&nbsp;…</p>",
+          "options": {
+            "A": "Selisih peminat tari lebih besar daripada musik",
+            "B": "Musik diminati lebih banyak di kelas Q",
+            "C": "Jumlah peminat tari lebih banyak daripada musik",
+            "D": "Kedua kelas punya peminat tari yang sama"
+          },
+          "answer": "A",
+          "hint": "Hitung selisih untuk tari dan untuk musik.",
+          "explanation": "Selisih tari \\(14 - 8 = 6\\) dan selisih musik \\(15 - 11 = 4\\). Jumlah peminat tari 22, sedangkan musik 26."
         }
       ]
     },
     {
       "id": "diagram-garis",
-      "title": "Diagram Garis: Menampilkan Tren Data terhadap Waktu",
-      "kind": "artikel",
-      "duration": "2 menit",
+      "title": "Diagram Garis",
+      "kind": "simulasi",
+      "duration": "11 menit",
+      "ringkas": "Kecambah tumbuh setiap hari. Kapan ia tumbuh paling cepat?",
+      "pola": "matematika",
+      "sampul": "gambar/deret-kecambah.webp",
+      "skrip": "data",
+      "soal": [
+        [
+          16
+        ]
+      ],
       "blocks": [
         {
-          "type": "text",
-          "html": "<p>Data hasil survei bisa berupa kata-kata (nama provinsi, warna favorit) atau bilangan (banyak saudara, tinggi badan). Jenis data menentukan diagram dan perhitungan yang tepat.</p>"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Kapan tumbuh paling cepat?"
+        },
+        {
+          "type": "image",
+          "src": "gambar/deret-kecambah.webp",
+          "alt": "Lima pot berderet berisi kecambah yang makin tinggi",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
         },
         {
           "type": "text",
-          "html": "<table><tr><th>Konsep</th><th>Inti</th></tr><tr><td>Investigasi statistika</td><td>Rumuskan pertanyaan → kumpulkan data → sajikan → tafsirkan.</td></tr><tr><td>Jenis data</td><td>Kategorik (nominal, ordinal) dan numerik (diskrit, kontinu).</td></tr><tr><td>Diagram batang</td><td>Membandingkan kategori. Sumbu dimulai dari 0.</td></tr><tr><td>Diagram garis</td><td>Perubahan dari waktu ke waktu.</td></tr><tr><td>Diagram lingkaran</td><td>Sudut pusat = nilai/total × 360°.</td></tr><tr><td>Line plot</td><td>Setiap data satu titik di atas garis bilangan.</td></tr></table>"
+          "html": "<p>Kecambah ini diukur setiap hari selama delapan hari.</p>"
+        },
+        {
+          "type": "tebak",
+          "id": "kecambah-cepat",
+          "question": "<p>Kapan tingginya bertambah paling banyak dalam sehari?</p>",
+          "options": [
+            "di hari pertama",
+            "di tengah-tengah",
+            "di hari terakhir, saat paling tinggi"
+          ],
+          "benar": 1,
+          "terbukti": "Pertambahan terbesarnya 5&nbsp;cm, dari hari ke-4 ke hari ke-5.",
+          "meleset": "Paling tinggi tidak berarti paling cepat bertambah. Pertambahan terbesarnya di tengah, dari hari ke-4 ke hari ke-5."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Majukan harinya"
+        },
+        {
+          "type": "alat",
+          "nama": "kecambah",
+          "title": "Tumbuh dan tercatat",
+          "caption": "<p>Setiap titik mencatat tinggi pada hari itu (data contoh).</p>",
+          "misi": [
+            {
+              "k": "tercepat",
+              "t": "Berhenti di hari yang pertambahannya paling besar"
+            },
+            {
+              "k": "akhir",
+              "t": "Majukan sampai hari ke-8"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Kemiringan bercerita"
+        },
+        {
+          "type": "text",
+          "html": "<p>Garis di antara dua titik menunjukkan perubahannya. Makin curam garisnya, makin besar perubahannya. Garis mendatar berarti tidak berubah, dan garis turun berarti berkurang.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Untuk data yang berjalan bersama waktu"
         },
         {
           "type": "callout",
-          "variant": "info",
-          "title": "Konsep Esensial",
-          "html": "<p>Memplot titik koordinat (waktu, nilai), menghubungkan segmen garis, membaca tren kenaikan/penurunan fluktuasi.</p>"
+          "variant": "rumus",
+          "title": "Perubahan",
+          "html": "\\[\\text{perubahan} = \\text{nilai sesudah} - \\text{nilai sebelum}\\]"
+        },
+        {
+          "type": "text",
+          "html": "<p>Waktu ditulis di sumbu mendatar dengan jarak yang sama. Diagram garis cocok untuk data yang <b>berubah menurut waktu</b>. Untuk kelompok yang tidak berurutan, misalnya warna atau hobi, garisnya tidak punya arti.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Naik, turun, dan menduga",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Isi celengan",
+              "question": "<p>Isi celengan setiap akhir minggu (ribu rupiah): 20, 35, 50, 45, 70. Kapan perubahannya paling besar?</p>",
+              "steps": [
+                "<p>Minggu 1 ke 2 dan 2 ke 3 sama-sama naik 15.</p>",
+                "<p>Minggu 3 ke 4 turun 5.</p>",
+                "<p>Minggu 4 ke 5 naik \\(70 - 45 = 25\\). Ini yang paling besar.</p>"
+              ]
+            },
+            {
+              "judul": "Air di ember",
+              "question": "<p>Air di ember bocor diukur setiap jam (liter): 18, 15, 11, 9.</p>",
+              "steps": [
+                "<p>Jam pertama berkurang [[3]] liter.</p>",
+                "<p>Jam kedua berkurang \\(15 - 11 =\\) [[4]] liter.</p>",
+                "<p>Garis paling curam ada di jam ke-[[2]].</p>"
+              ]
+            },
+            {
+              "judul": "Menduga nilai di antara dua titik",
+              "question": "<p>Pukul 08.00 suhu air 30 derajat dan pukul 10.00 suhunya 44 derajat. Kalau naiknya tetap, berapa suhunya pukul 09.00?</p>",
+              "jawab": "37",
+              "satuan": "derajat",
+              "keliru": [
+                {
+                  "jawab": "14",
+                  "html": "Itu kenaikan selama dua jam. Tambahkan setengahnya ke suhu awal."
+                }
+              ],
+              "bahas": "Kenaikan dua jam \\(44 - 30 = 14\\), jadi satu jam 7. Suhunya \\(30 + 7 = 37\\) derajat. Ini dugaan, bukan hasil pengukuran."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Tinggi atau curam?"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Titik tertinggi bukan kenaikan terbesar",
+              "salah": "Nilai tertinggi di bulan Mei, jadi kenaikan terbesar di Mei",
+              "benar": "Kenaikan terbesar dicari dari selisih dua titik berurutan",
+              "html": "<p>Lihat garis yang paling curam, bukan titik yang paling atas.</p>"
+            },
+            {
+              "judul": "Jarak waktu yang tidak sama",
+              "salah": "Tahun 2015, 2016, dan 2020 digambar berjarak sama",
+              "benar": "Jarak 2016 ke 2020 harus empat kali jarak 2015 ke 2016",
+              "html": "<p>Kalau tidak, kemiringannya tidak bisa dibandingkan.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Diagram yang paling tepat untuk menampilkan perubahan tinggi badan seorang anak dari umur 1 sampai 10 tahun adalah ....",
+          "question": "<p>Diagram garis isi baterai ponsel mendatar dari pukul 13.00 sampai 15.00. Artinya&nbsp;…</p>",
           "options": {
-            "A": "diagram lingkaran",
-            "B": "diagram garis",
-            "C": "line plot",
-            "D": "piktogram"
+            "A": "baterainya habis",
+            "B": "baterainya terisi penuh",
+            "C": "datanya hilang",
+            "D": "isi baterainya tidak berubah"
+          },
+          "answer": "D",
+          "hint": "Berapa perubahannya kalau garisnya mendatar?",
+          "explanation": "Garis mendatar berarti perubahannya nol. Isi baterainya bisa berapa saja, asalkan tetap."
+        },
+        {
+          "type": "check",
+          "question": "<p>Tinggi air sungai pada pukul 6, 9, 12, dan 15 berturut-turut 80, 95, 125, dan 140&nbsp;cm. Kenaikan terbesar terjadi pukul&nbsp;…</p>",
+          "options": {
+            "A": "6 sampai 9",
+            "B": "9 sampai 12",
+            "C": "12 sampai 15",
+            "D": "6 sampai 9 dan 12 sampai 15"
           },
           "answer": "B",
-          "hint": "Datanya berubah mengikuti waktu (umur).",
-          "explanation": "Perubahan dari waktu ke waktu paling jelas ditampilkan dengan diagram garis."
+          "hint": "Hitung selisih setiap dua titik yang berurutan.",
+          "explanation": "Kenaikannya 15, 30, dan 15&nbsp;cm. Yang terbesar pukul 9 sampai 12."
+        },
+        {
+          "type": "check",
+          "question": "<p>Data yang kurang tepat disajikan dengan diagram garis adalah&nbsp;…</p>",
+          "options": {
+            "A": "tinggi anak dari umur 1 sampai 10 tahun",
+            "B": "suhu pasien setiap jam",
+            "C": "jenis hewan peliharaan siswa",
+            "D": "harga cabai setiap minggu"
+          },
+          "answer": "C",
+          "hint": "Cari data yang tidak berubah menurut waktu.",
+          "explanation": "Jenis hewan adalah kelompok tanpa urutan. Garis dari kucing ke ikan tidak menunjukkan perubahan apa pun."
         }
       ]
     },
     {
       "id": "diagram-lingkaran-persen-derajat",
-      "title": "Diagram Lingkaran (Pie Chart): Menghitung Sudut Busur dan Persentase",
-      "kind": "latihan",
-      "duration": "4 menit",
+      "title": "Diagram Lingkaran",
+      "kind": "simulasi",
+      "duration": "11 menit",
+      "ringkas": "Satu lingkaran penuh mewakili semua data. Setiap potongannya punya persen dan derajat.",
+      "pola": "matematika",
+      "sampul": "gambar/pizza-sepotong.webp",
+      "skrip": "data",
+      "soal": [
+        [
+          7,
+          8,
+          11,
+          15,
+          17,
+          18,
+          19,
+          20
+        ]
+      ],
       "blocks": [
         {
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Berapa persen potongannya?"
+        },
+        {
+          "type": "image",
+          "src": "gambar/pizza-sepotong.webp",
+          "alt": "Pizza yang dibagi menjadi tiga bagian: dua bagian besar dan satu bagian kecil",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Pizza ini dibagi tiga. Sudut potongan paling kecil 72°.</p>"
+        },
+        {
+          "type": "tebak",
+          "id": "potongan-pizza",
+          "question": "<p>Berapa persen pizza potongan kecil itu?</p>",
+          "options": [
+            "72%",
+            "36%",
+            "20%"
+          ],
+          "benar": 2,
+          "terbukti": "Satu putaran 360°, dan 72° adalah seperlimanya.",
+          "meleset": "Derajat bukan persen. Satu putaran 360°, jadi 72° adalah seperlimanya, yaitu 20%."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Geser juringnya"
+        },
+        {
+          "type": "alat",
+          "nama": "juring",
+          "title": "Cara 20 siswa ke sekolah",
+          "caption": "<p>Atur banyak siswa yang berjalan kaki dan bersepeda. Sisanya diantar (data contoh).</p>",
+          "misi": [
+            {
+              "k": "seperempat",
+              "t": "Buat juring jalan kaki tepat 90°"
+            },
+            {
+              "k": "setengah",
+              "t": "Buat juring diantar tepat setengah lingkaran"
+            },
+            {
+              "k": "limabelas",
+              "t": "Buat juring sepeda tepat 15%"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Satu siswa, berapa derajat?"
+        },
+        {
+          "type": "text",
+          "html": "<p>Semua siswa bersama-sama mengisi 360°. Kalau ada 20 siswa, setiap siswa mendapat \\(360 : 20 = 18\\) derajat. Lima siswa mendapat \\(5 \\times 18 = 90\\) derajat, yaitu seperempat lingkaran atau 25%.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Tiga cara menulis bagian yang sama"
+        },
+        {
           "type": "callout",
-          "variant": "awas",
-          "title": "Kesalahan yang sering terjadi",
-          "html": "<ul><li>Membaca diagram tanpa melihat skala sumbunya.</li><li>Lupa membagi dengan total saat menghitung sudut pusat.</li><li>Memakai diagram lingkaran untuk data yang tidak membentuk satu keseluruhan.</li></ul>"
+          "variant": "rumus",
+          "title": "Juring diagram lingkaran",
+          "html": "\\[\\text{sudut} = \\frac{\\text{banyak bagian}}{\\text{banyak semua}} \\times 360^\\circ\\]\n\\[\\text{persen} = \\frac{\\text{banyak bagian}}{\\text{banyak semua}} \\times 100\\%\\]"
         },
         {
-          "type": "example",
-          "title": "Contoh soal 1",
-          "question": "<p>Penjualan kaus pada HUT RI: merah 40, putih 30, hitam 20, biru 30. Tentukan sudut pusat setiap warna pada diagram lingkaran.</p>",
-          "steps": [
-            "Total = 40 + 30 + 20 + 30 = 120.",
-            "Merah: 40/120 × 360° = 120°. Putih: 30/120 × 360° = 90°.",
-            "Hitam: 20/120 × 360° = 60°. Biru: 90°.",
-            "Periksa: 120 + 90 + 60 + 90 = 360°."
-          ],
-          "answer": "merah 120°, putih 90°, hitam 60°, biru 90°"
+          "type": "text",
+          "html": "<table><thead><tr><th>Pecahan</th><th>Persen</th><th>Derajat</th></tr></thead><tbody><tr><td>\\(\\frac12\\)</td><td>50%</td><td>180°</td></tr><tr><td>\\(\\frac14\\)</td><td>25%</td><td>90°</td></tr><tr><td>\\(\\frac15\\)</td><td>20%</td><td>72°</td></tr><tr><td>\\(\\frac1{10}\\)</td><td>10%</td><td>36°</td></tr></tbody></table>\n<p>Jumlah semua juring harus <b>360°</b> atau <b>100%</b>.</p>"
         },
         {
-          "type": "example",
-          "title": "Contoh soal 2",
-          "question": "<p>Pada diagram lingkaran pengeluaran keluarga, juring makan bersudut 150°. Jika total pengeluaran Rp4.800.000,00, berapa pengeluaran untuk makan?</p>",
-          "steps": [
-            "Bagian makan = 150/360 dari total.",
-            "150/360 × 4.800.000 = 2.000.000."
-          ],
-          "answer": "Rp2.000.000,00"
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Bolak-balik antara data dan sudut",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Dari data ke sudut",
+              "question": "<p>Kebun berisi 45 pohon mangga, 30 jambu, dan 15 rambutan. Berapa sudut juring jambu?</p>",
+              "steps": [
+                "<p>Banyak semua pohon \\(45 + 30 + 15 = 90\\).</p>",
+                "<p>Setiap pohon mendapat \\(360 : 90 = 4\\) derajat.</p>",
+                "<p>Juring jambu \\(30 \\times 4 = 120\\) derajat.</p>"
+              ]
+            },
+            {
+              "judul": "Dari sudut ke data",
+              "question": "<p>Diagram lingkaran menggambarkan 160 pengunjung museum. Juring anak-anak bersudut 135°.</p>",
+              "steps": [
+                "<p>Pecahannya \\(\\frac{135}{360} = \\frac38\\).</p>",
+                "<p>Seperdelapan pengunjung adalah \\(160 : 8 =\\) [[20]].</p>",
+                "<p>Banyak anak-anak \\(3 \\times 20 =\\) [[60]].</p>",
+                "<p>Pengunjung lainnya [[100]] orang.</p>"
+              ]
+            },
+            {
+              "judul": "Membandingkan dua juring",
+              "question": "<p>Juring A bersudut 40° dan mewakili 14 orang. Juring B bersudut 100°. Berapa orang yang diwakili juring B?</p>",
+              "jawab": "35",
+              "satuan": "orang",
+              "keliru": [
+                {
+                  "jawab": "74",
+                  "html": "Kamu menambah 60. Banyak orang sebanding dengan sudutnya, jadi harus dikali."
+                }
+              ],
+              "bahas": "Sudutnya \\(100 : 40 = 2{,}5\\) kali, jadi banyak orangnya \\(14 \\times 2{,}5 = 35\\)."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Persen dan derajat tertukar"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "30% tidak sama dengan 30°",
+              "salah": "Juring 30% digambar 30°",
+              "benar": "\\(30\\%\\) dari 360° adalah 108°",
+              "html": "<p>Setiap 1% sama dengan 3,6°.</p>"
+            },
+            {
+              "judul": "Lupa juring yang tidak diberi label",
+              "salah": "Juring yang kosong diabaikan",
+              "benar": "Hitung sisanya dari 360° atau 100%",
+              "html": "<p>Kalau sebagian data memakai persen dan sebagian memakai derajat, samakan dulu bentuknya.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Diagram lingkaran menunjukkan 200 siswa. Juring kelompok penyuka seni bersudut 72°. Banyak siswa penyuka seni adalah ....",
+          "question": "<p>Diagram lingkaran menunjukkan isi perpustakaan. Juring novel 126°. Persentase novel adalah&nbsp;…</p>",
           "options": {
-            "A": "20",
-            "B": "36",
-            "C": "40",
-            "D": "72"
+            "A": "35%",
+            "B": "36%",
+            "C": "42%",
+            "D": "126%"
           },
-          "answer": "C",
-          "hint": "Bagian = sudut : 360°.",
-          "explanation": "72/360 = 1/5, dan 1/5 × 200 = 40 siswa."
+          "answer": "A",
+          "hint": "Setiap 1% sama dengan 3,6°.",
+          "explanation": "\\(126 : 360 = 0{,}35\\), atau 35%."
+        },
+        {
+          "type": "check",
+          "question": "<p>Dari 600 tiket, 45% terjual pada hari Sabtu dan 108° pada juring hari Minggu. Sisanya terjual pada hari Jumat. Banyak tiket hari Jumat adalah&nbsp;…</p>",
+          "options": {
+            "A": "108",
+            "B": "120",
+            "C": "180",
+            "D": "150"
+          },
+          "answer": "D",
+          "hint": "Ubah 108° menjadi persen dulu.",
+          "explanation": "\\(108 : 360 = 30\\%\\). Jumat \\(100 - 45 - 30 = 25\\) persen, yaitu \\(600 : 4 = 150\\) tiket."
+        },
+        {
+          "type": "check",
+          "question": "<p>Juring sarapan 80° mewakili 20 siswa. Banyak semua siswa dalam diagram itu adalah&nbsp;…</p>",
+          "options": {
+            "A": "80",
+            "B": "90",
+            "C": "100",
+            "D": "160"
+          },
+          "answer": "B",
+          "hint": "Berapa derajat untuk satu siswa?",
+          "explanation": "Satu siswa mendapat \\(80 : 20 = 4\\) derajat. Banyak semua siswa \\(360 : 4 = 90\\)."
         }
       ]
     },
     {
       "id": "diagram-titik-batang-daun",
-      "title": "Diagram Titik (Dot Plot) dan Diagram Batang-Daun (Stem-and-Leaf)",
+      "title": "Diagram Titik dan Batang-Daun",
       "kind": "simulasi",
-      "duration": "3 menit",
+      "duration": "11 menit",
+      "ringkas": "Dua diagram ini tidak menyembunyikan data. Setiap nilainya masih bisa kamu baca.",
+      "pola": "matematika",
+      "sampul": "gambar/susunan-kelereng.webp",
+      "soal": [
+        [
+          9,
+          10
+        ]
+      ],
       "blocks": [
         {
-          "type": "h",
-          "text": "Line plot"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Satu kelereng, satu orang"
+        },
+        {
+          "type": "image",
+          "src": "gambar/susunan-kelereng.webp",
+          "alt": "Kelereng bersusun dalam empat kolom: 2, 5, 3, dan 1 kelereng",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
         },
         {
           "type": "text",
-          "html": "<p><b>Line plot</b> (diagram titik) menampilkan setiap data sebagai satu titik di atas garis bilangan. Diagram ini cocok untuk data yang tidak terlalu banyak, karena kita bisa melihat nilai yang paling sering muncul dan sebaran datanya.</p>"
+          "html": "<p>Setiap siswa memasukkan satu kelereng ke kolom yang sesuai dengan banyak adiknya. Dari kiri: 0, 1, 2, dan 3 adik.</p>"
         },
         {
-          "type": "text",
-          "html": "<table><tr><th>Diagram</th><th>Paling tepat untuk</th><th>Contoh</th></tr><tr><td>Batang</td><td>membandingkan banyaknya beberapa kategori</td><td>banyak pengguna tiap media sosial</td></tr><tr><td>Garis</td><td>melihat perubahan dari waktu ke waktu</td><td>suhu tiap jam, kasus harian</td></tr><tr><td>Lingkaran</td><td>melihat bagian dari keseluruhan (persentase)</td><td>komposisi pengeluaran keluarga</td></tr><tr><td>Line plot</td><td>melihat sebaran data numerik yang sedikit</td><td>panjang nama siswa satu kelas</td></tr></table>"
+          "type": "tebak",
+          "id": "kelereng-adik",
+          "question": "<p>Berapa siswa yang punya adik <b>lebih dari 1</b>?</p>",
+          "options": [
+            "4",
+            "9",
+            "3"
+          ],
+          "benar": 0,
+          "terbukti": "Kolom 2 adik berisi 3 kelereng dan kolom 3 adik berisi 1 kelereng.",
+          "meleset": "Lebih dari 1 berarti 2 atau 3. Kolomnya berisi 3 dan 1 kelereng, jadi 4 siswa."
         },
         {
-          "type": "callout",
-          "variant": "info",
-          "title": "Konsep Esensial",
-          "html": "<p>Menampilkan sebaran data tunggal tanpa kehilangan nilai asli, melihat pola tumpukan data dan nilai ekstrem.</p>"
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Panjang nama panggilan"
         },
         {
           "type": "sim",
           "src": "sim/line-plot.html",
-          "title": "Line plot panjang nama",
-          "height": 440,
-          "caption": "Ubah daftar nama atau tambahkan nama acak. Panjang nama berapa yang paling sering muncul? Berapa siswa yang namanya lebih dari 5 huruf?"
+          "title": "Panjang nama panggilan",
+          "height": 760,
+          "caption": "Tambahkan beberapa nama acak. Lalu tulis satu nama yang sangat panjang. Di mana titiknya muncul?"
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Bentuk tumpukannya bercerita"
+        },
+        {
+          "type": "text",
+          "html": "<p>Tumpukan yang tinggi menunjukkan nilai yang sering muncul. Titik yang jauh sendirian menunjukkan nilai yang tidak biasa. Diagram titik juga disebut <b>line plot</b>, dan tandanya bisa berupa titik atau X.</p>\n<p>Kalau nilainya puluhan dan beragam, garis bilangannya terlalu panjang. Untuk itu ada diagram batang-daun.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Puluhan di batang, satuan di daun"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 200\" role=\"img\" aria-label=\"Diagram batang-daun. Batang 2 berdaun 4, 7, 8; batang 3 berdaun 0, 3, 3, 6, 9; batang 4 berdaun 1, 5, 5; batang 5 berdaun 2\"><style>.g-batang-daun text{font-size:14px;fill:var(--ink)}.g-batang-daun .b{font-weight:700}.g-batang-daun .m{fill:var(--muted);font-size:13px}.g-batang-daun .t{paint-order:stroke;stroke:#fffdf7;stroke-width:4px;fill:#14203f;font-weight:700}</style><g class=\"g-batang-daun\">\n<text x=\"70.0\" y=\"26.0\" text-anchor=\"middle\" class=\"b\">Batang</text>\n<text x=\"82.0\" y=\"44.0\" text-anchor=\"middle\" class=\"m\">puluhan</text>\n<text x=\"190.0\" y=\"26.0\" text-anchor=\"middle\" class=\"b\">Daun</text>\n<text x=\"196.0\" y=\"44.0\" text-anchor=\"middle\" class=\"m\">satuan</text>\n<path d=\"M118.0 12.0L118.0 190.0\" stroke=\"var(--ink)\" stroke-width=\"2.5\" stroke-linecap=\"round\"/>\n<text x=\"90.0\" y=\"78.0\" text-anchor=\"middle\" class=\"b\">2</text>\n<text x=\"142.0\" y=\"78.0\" text-anchor=\"middle\" class=\"n\">4</text>\n<text x=\"168.0\" y=\"78.0\" text-anchor=\"middle\" class=\"n\">7</text>\n<text x=\"194.0\" y=\"78.0\" text-anchor=\"middle\" class=\"n\">8</text>\n<text x=\"90.0\" y=\"112.0\" text-anchor=\"middle\" class=\"b\">3</text>\n<text x=\"142.0\" y=\"112.0\" text-anchor=\"middle\" class=\"n\">0</text>\n<text x=\"168.0\" y=\"112.0\" text-anchor=\"middle\" class=\"n\">3</text>\n<text x=\"194.0\" y=\"112.0\" text-anchor=\"middle\" class=\"n\">3</text>\n<text x=\"220.0\" y=\"112.0\" text-anchor=\"middle\" class=\"n\">6</text>\n<text x=\"246.0\" y=\"112.0\" text-anchor=\"middle\" class=\"n\">9</text>\n<text x=\"90.0\" y=\"146.0\" text-anchor=\"middle\" class=\"b\">4</text>\n<text x=\"142.0\" y=\"146.0\" text-anchor=\"middle\" class=\"n\">1</text>\n<text x=\"168.0\" y=\"146.0\" text-anchor=\"middle\" class=\"n\">5</text>\n<text x=\"194.0\" y=\"146.0\" text-anchor=\"middle\" class=\"n\">5</text>\n<text x=\"90.0\" y=\"180.0\" text-anchor=\"middle\" class=\"b\">5</text>\n<text x=\"142.0\" y=\"180.0\" text-anchor=\"middle\" class=\"n\">2</text>\n<circle cx=\"90\" cy=\"73\" r=\"14\" fill=\"none\" stroke=\"var(--w-d)\" stroke-width=\"2.5\"/>\n<circle cx=\"142\" cy=\"73\" r=\"14\" fill=\"none\" stroke=\"var(--w-d)\" stroke-width=\"2.5\"/>\n<text x=\"255.0\" y=\"78.0\" text-anchor=\"start\" class=\"m\">dibaca 24</text>\n</g></svg>",
+          "caption": "Umur 12 pengunjung taman (data contoh). Batang 2 dengan daun 4 dibaca 24."
+        },
+        {
+          "type": "text",
+          "html": "<p>Daunnya ditulis <b>berurutan</b>. Nilai yang sama ditulis sebanyak kemunculannya, misalnya 33 muncul dua kali.</p>\n<table><thead><tr><th>Diagram</th><th>Cocok untuk</th></tr></thead><tbody><tr><td>Titik</td><td>nilai yang sedikit ragamnya, misalnya 0 sampai 10</td></tr><tr><td>Batang-daun</td><td>nilai puluhan yang beragam</td></tr></tbody></table>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Membaca kembali datanya",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Umur pengunjung",
+              "question": "<p>Pada diagram batang-daun di atas, berapa pengunjung yang umurnya 33 tahun atau lebih?</p>",
+              "steps": [
+                "<p>Di batang 3, daun yang memenuhi: 3, 3, 6, 9. Ada 4.</p>",
+                "<p>Batang 4 ada 3 dan batang 5 ada 1.</p>",
+                "<p>Jumlahnya \\(4 + 3 + 1 = 8\\) orang.</p>"
+              ]
+            },
+            {
+              "judul": "Termuda dan tertua",
+              "question": "<p>Pada diagram yang sama:</p>",
+              "steps": [
+                "<p>Umur termuda [[24]] tahun.</p>",
+                "<p>Umur tertua [[52]] tahun.</p>",
+                "<p>Selisihnya \\(52 - 24 =\\) [[28]] tahun.</p>"
+              ]
+            },
+            {
+              "judul": "Jumlah gol",
+              "question": "<p>Diagram titik gol dalam 10 pertandingan: 0 gol 3 titik, 1 gol 4 titik, 2 gol 2 titik, 4 gol 1 titik. Berapa jumlah golnya?</p>",
+              "jawab": "12",
+              "satuan": "gol",
+              "keliru": [
+                {
+                  "jawab": "10",
+                  "html": "Itu banyak pertandingannya. Kalikan setiap nilai dengan banyak titiknya."
+                },
+                {
+                  "jawab": "7",
+                  "html": "Kamu menjumlahkan angka di garis bilangan. Perhatikan banyak titik di atasnya."
+                }
+              ],
+              "bahas": "\\(0 \\times 3 + 1 \\times 4 + 2 \\times 2 + 4 \\times 1 = 12\\) gol."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Titik dan daun"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Lebih dari, atau paling sedikit?",
+              "salah": "\"Lebih dari 3\" ikut menghitung titik di angka 3",
+              "benar": "\"Lebih dari 3\" mulai dari 4",
+              "html": "<p>\"Paling sedikit 3\" dan \"3 atau lebih\" ikut menghitung angka 3.</p>"
+            },
+            {
+              "judul": "Daun yang kembar ditulis sekali",
+              "salah": "Data 41, 45, 45 ditulis 4 | 1 5",
+              "benar": "Ditulis 4 | 1 5 5",
+              "html": "<p>Banyak daun harus sama dengan banyak data.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Diagram titik mencatat banyak cangkir teh per hari: 1 cangkir 6 titik, 2 cangkir 9 titik, 3 cangkir 5 titik. Banyak orang yang dicatat adalah&nbsp;…</p>",
+          "options": {
+            "A": "6",
+            "B": "9",
+            "C": "20",
+            "D": "39"
+          },
+          "answer": "C",
+          "hint": "Setiap titik mewakili satu orang.",
+          "explanation": "\\(6 + 9 + 5 = 20\\) orang. 39 adalah banyak semua cangkirnya."
+        },
+        {
+          "type": "check",
+          "question": "<p>Data 58, 61, 61, 67, 70 dibuat diagram batang-daun. Daun pada batang 6 adalah&nbsp;…</p>",
+          "options": {
+            "A": "1 1 7",
+            "B": "1 7",
+            "C": "6 6 6",
+            "D": "0 1 1 7"
+          },
+          "answer": "A",
+          "hint": "Batangnya puluhan dan daunnya satuan.",
+          "explanation": "Nilai dengan puluhan 6 adalah 61, 61, dan 67, jadi daunnya 1 1 7."
+        },
+        {
+          "type": "check",
+          "question": "<p>Kelebihan diagram batang-daun dibandingkan diagram batang adalah&nbsp;…</p>",
+          "options": {
+            "A": "selalu lebih indah",
+            "B": "tidak perlu mengurutkan data",
+            "C": "bisa dipakai untuk data kategorik",
+            "D": "setiap nilai data masih bisa dibaca"
+          },
+          "answer": "D",
+          "hint": "Apa yang hilang kalau data dikelompokkan menjadi batang?",
+          "explanation": "Diagram batang hanya menunjukkan banyaknya. Di batang-daun, nilai aslinya tetap tertulis."
         }
       ]
     },
     {
       "id": "memilih-diagram-yang-tepat",
-      "title": "Memilih Diagram Terbaik Sesuai Karakteristik Data",
-      "kind": "latihan",
-      "duration": "3 menit",
+      "title": "Memilih Diagram yang Tepat",
+      "kind": "simulasi",
+      "duration": "11 menit",
+      "ringkas": "Satu data bisa digambar dengan empat cara. Yang benar tergantung pertanyaannya.",
+      "pola": "matematika",
+      "sampul": "gambar/kantin.webp",
+      "skrip": "data",
+      "soal": [
+        [
+          6
+        ]
+      ],
       "blocks": [
         {
-          "type": "text",
-          "html": "<p><b>Memilih Diagram Terbaik Sesuai Karakteristik Data</b>: Kapan harus memilih batang, garis, lingkaran, atau titik berdasarkan tujuan penyajian informasi.</p>"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Pertanyaannya dulu"
+        },
+        {
+          "type": "image",
+          "src": "gambar/kantin.webp",
+          "alt": "Kantin sekolah dengan deretan gelas es jeruk di mejanya",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
         },
         {
           "type": "text",
-          "html": "<p class=\"muted\"><small>Materi bab ini disusun berdasarkan Buku Siswa <i>Matematika untuk SMP/MTs Kelas VII</i> (Kemendikbudristek), Bab 6 Data dan Diagram.</small></p>"
+          "html": "<p>Kantin mencatat gelas es yang terjual: Senin 6, Selasa 9, Rabu 5, Kamis 8, Jumat 12.</p>"
         },
         {
-          "type": "callout",
-          "variant": "info",
-          "title": "Konsep Esensial",
-          "html": "<p>Kapan harus memilih batang, garis, lingkaran, atau titik berdasarkan tujuan penyajian informasi.</p>"
+          "type": "tebak",
+          "id": "es-kantin",
+          "question": "<p>Diagram apa yang paling tepat untuk data ini?</p>",
+          "options": [
+            "diagram batang, karena paling mudah",
+            "diagram garis, karena ada nama hari",
+            "tergantung apa yang ingin diketahui"
+          ],
+          "benar": 2,
+          "terbukti": "Setiap diagram menjawab pertanyaan yang berbeda.",
+          "meleset": "Datanya sama, tetapi setiap diagram menonjolkan hal yang berbeda. Coba ketiga pertanyaan di bawah."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Satu data, tiga pertanyaan"
+        },
+        {
+          "type": "alat",
+          "nama": "pilih-diagram",
+          "title": "Cocokkan diagramnya",
+          "caption": "<p>Pilih pertanyaannya, lalu pilih diagram yang paling cepat menjawabnya.</p>",
+          "misi": [
+            {
+              "k": "banding",
+              "t": "Jawab pertanyaan 1 dengan diagram yang tepat"
+            },
+            {
+              "k": "ubah",
+              "t": "Jawab pertanyaan 2 dengan diagram yang tepat"
+            },
+            {
+              "k": "bagian",
+              "t": "Jawab pertanyaan 3 dengan diagram yang tepat"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Setiap diagram punya keahlian"
+        },
+        {
+          "type": "text",
+          "html": "<p>Mata membandingkan <b>tinggi</b> dengan mudah, jadi batang cocok untuk mencari yang terbanyak. Mata mengikuti <b>kemiringan</b>, jadi garis cocok untuk perubahan. Lingkaran memperlihatkan <b>bagian dari keseluruhan</b>.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Tabel pilihan"
+        },
+        {
+          "type": "text",
+          "html": "<table><thead><tr><th>Yang ingin diketahui</th><th>Diagramnya</th></tr></thead><tbody><tr><td>Mana yang terbanyak?</td><td>batang</td></tr><tr><td>Bagaimana dua kelompok berbeda?</td><td>batang ganda</td></tr><tr><td>Bagaimana berubahnya dari waktu ke waktu?</td><td>garis</td></tr><tr><td>Berapa bagiannya dari seluruh data?</td><td>lingkaran</td></tr><tr><td>Nilai apa saja yang muncul dan seberapa sering?</td><td>titik</td></tr><tr><td>Bagaimana sebaran nilai puluhan?</td><td>batang-daun</td></tr></tbody></table>\n<p>Diagram lingkaran hanya boleh dipakai kalau <b>setiap data masuk tepat satu kelompok</b>, sehingga jumlahnya 100%.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Dari pertanyaan ke diagram",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Uang kas kelas",
+              "question": "<p>Bendahara ingin menunjukkan uang kas dari Januari sampai Juni. Diagram apa yang tepat?</p>",
+              "steps": [
+                "<p>Yang ingin dilihat adalah perubahan.</p>",
+                "<p>Datanya berurutan menurut waktu.</p>",
+                "<p>Jadi diagram garis.</p>"
+              ]
+            },
+            {
+              "judul": "Pembagian waktu sehari",
+              "question": "<p>Kamu ingin menunjukkan pembagian 24 jam: tidur 9 jam, sekolah 7 jam, lainnya 8 jam.</p>",
+              "steps": [
+                "<p>Jumlahnya \\(9 + 7 + 8 =\\) [[24]] jam, jadi lengkap.</p>",
+                "<p>Yang dilihat adalah bagian dari keseluruhan, jadi diagram [[lingkaran]].</p>",
+                "<p>Sudut juring tidur \\(9 : 24 \\times 360 =\\) [[135]] derajat.</p>"
+              ]
+            },
+            {
+              "judul": "Survei yang boleh memilih dua",
+              "question": "<p>Dari 50 siswa, 40 suka bakso dan 25 suka sate. Siswa boleh memilih keduanya. Kalau setiap siswa memilih paling sedikit satu, berapa siswa yang memilih keduanya?</p>",
+              "jawab": "15",
+              "satuan": "siswa",
+              "keliru": [
+                {
+                  "jawab": "65",
+                  "html": "Itu jumlah pilihannya, bukan jumlah siswanya. Siswanya hanya 50."
+                }
+              ],
+              "bahas": "Jumlah pilihannya \\(40 + 25 = 65\\), lebih 15 dari banyak siswa. Jadi 15 siswa memilih dua. Data seperti ini tidak boleh memakai diagram lingkaran."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Diagram yang salah tempat"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Garis untuk kelompok tanpa urutan",
+              "salah": "Diagram garis untuk warna favorit",
+              "benar": "Diagram batang",
+              "html": "<p>Garis dari merah ke biru seolah-olah menunjukkan perubahan.</p>"
+            },
+            {
+              "judul": "Lingkaran dengan terlalu banyak juring",
+              "salah": "Lingkaran untuk 15 kecamatan",
+              "benar": "Batang yang diurutkan dari yang terbesar",
+              "html": "<p>Juring yang tipis hampir mustahil dibandingkan.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Pertanyaan berikut yang merupakan <b>pertanyaan statistik</b> adalah ....",
+          "question": "<p>Sekolah ingin membandingkan banyak siswa laki-laki dan perempuan di lima ekstrakurikuler. Diagram yang tepat adalah&nbsp;…</p>",
           "options": {
-            "A": "Berapa lama siswa kelas 7 tidur setiap malam?",
-            "B": "Berapa umurku sekarang?",
-            "C": "Kapan Indonesia merdeka?",
-            "D": "Berapa jumlah provinsi di Pulau Jawa?"
+            "A": "garis",
+            "B": "batang ganda",
+            "C": "lingkaran",
+            "D": "batang-daun"
           },
-          "answer": "A",
-          "hint": "Pertanyaan statistik jawabannya bervariasi dan memerlukan pengumpulan data.",
-          "explanation": "Lama tidur siswa berbeda-beda, sehingga perlu data dari banyak siswa. Pertanyaan lain jawabannya hanya satu."
+          "answer": "B",
+          "hint": "Ada berapa kelompok yang dibandingkan di setiap ekstrakurikuler?",
+          "explanation": "Setiap ekstrakurikuler punya dua batang yang berdampingan, jadi diagram batang ganda."
         },
         {
-          "type": "example",
-          "title": "Contoh Terpandu: Pemecahan Masalah Memilih Diagram Terbaik Sesuai Kara",
-          "question": "<p>Diberikan permasalahan terkait konsep Memilih Diagram Terbaik Sesuai Karakteristik Data. Bagaimanakah langkah analisis yang sistematis dan benar untuk memecahkan persoalan ini?</p>",
-          "steps": [
-            "Langkah 1 (Identifikasi Informasi): Tuliskan seluruh besaran atau variabel yang diketahui dari soal dan tetapkan target yang dicari.",
-            "Langkah 2 (Pilih Prinsip / Rumus Kunci): Gunakan persamaan Bentuk Baku Persamaan & Pertidaksamaan Linear Satu Variabel yang menghubungkan variabel-variabel tersebut.",
-            "Langkah 3 (Substitusi dan Komputasi): Masukkan nilai-nilai numerik ke dalam persamaan dan lakukan perhitungan aljabar secara cermat.",
-            "Langkah 4 (Evaluasi Fisis / Matematis): Verifikasi kebenaran satuan dan pastikan hasil akhir masuk akal secara logika nalar."
-          ],
-          "answer": "Dengan menerapkan prinsip dasar Definisi Konseptual: Variabel, Suku Sejenis & Persamaan Linear, solusi diperoleh secara terstruktur dan tepat."
+          "type": "check",
+          "question": "<p>Guru mencatat nilai ulangan 24 siswa, antara 52 dan 98. Ia ingin setiap nilai tetap terbaca. Diagram yang tepat adalah&nbsp;…</p>",
+          "options": {
+            "A": "lingkaran",
+            "B": "garis",
+            "C": "batang-daun",
+            "D": "batang ganda"
+          },
+          "answer": "C",
+          "hint": "Nilainya puluhan dan beragam.",
+          "explanation": "Batang-daun menampilkan sebaran sekaligus setiap nilai aslinya."
+        },
+        {
+          "type": "check",
+          "question": "<p>Survei bertanya, \"Alat musik apa saja yang bisa kamu mainkan?\" Diagram lingkaran tidak cocok karena&nbsp;…</p>",
+          "options": {
+            "A": "satu siswa bisa masuk beberapa kelompok",
+            "B": "datanya kategorik",
+            "C": "alat musik tidak bisa dihitung",
+            "D": "diagram lingkaran hanya untuk waktu"
+          },
+          "answer": "A",
+          "hint": "Apakah jumlah persentasenya pasti 100%?",
+          "explanation": "Siswa boleh menyebut lebih dari satu alat, jadi jumlah persentasenya bisa lebih dari 100%."
         }
       ]
     },
     {
       "id": "analisis-diagram-menyesatkan",
-      "title": "Analisis Kritis: Mendeteksi Diagram yang Menyesatkan (Misleading Graphs)",
-      "kind": "artikel",
-      "duration": "2 menit",
+      "title": "Diagram yang Menipu",
+      "kind": "simulasi",
+      "duration": "12 menit",
+      "ringkas": "Angkanya benar, gambarnya tetap bisa menipu. Yang diubah hanya awal sumbunya.",
+      "pola": "matematika",
+      "sampul": "gambar/dua-botol.webp",
+      "skrip": "data",
+      "soal": [
+        [
+          13
+        ]
+      ],
       "blocks": [
         {
-          "type": "h",
-          "text": "Diagram yang menyesatkan"
-        },
-        {
-          "type": "text",
-          "html": "<p>Kedua diagram di atas memakai data yang sama, tetapi diagram kanan membuat Toko C tampak menjual tiga kali lebih banyak. Saat membaca diagram, selalu periksa <b>skala sumbu</b>, <b>judul</b>, dan <b>sumber data</b>.</p>"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Naik dua kali lipat?"
         },
         {
           "type": "image",
-          "src": "gambar/diagram-menyesatkan.svg",
-          "alt": "Dua diagram batang dari data yang sama; diagram kanan sumbunya mulai dari 90 sehingga perbedaan tampak besar",
-          "width": 640,
-          "caption": "Sumbu tegak yang tidak dimulai dari 0 dapat membesar-besarkan perbedaan."
+          "src": "gambar/dua-botol.webp",
+          "alt": "Botol jus kecil dan botol jus besar yang dua kali lebih tinggi dan dua kali lebih lebar",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Sebuah poster memakai gambar ini untuk menunjukkan penjualan jus yang naik dua kali lipat (contoh).</p>"
+        },
+        {
+          "type": "tebak",
+          "id": "dua-botol",
+          "question": "<p>Apakah gambarnya jujur?</p>",
+          "options": [
+            "ya, karena botolnya dua kali lebih tinggi",
+            "tidak, botol besarnya tampak jauh lebih dari dua kali",
+            "tidak, karena warnanya sama"
+          ],
+          "benar": 1,
+          "terbukti": "Botol kanan juga dua kali lebih lebar, jadi luas gambarnya empat kali.",
+          "meleset": "Botol kanan dua kali lebih tinggi <b>dan</b> dua kali lebih lebar, jadi luas gambarnya empat kali."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Geser awal sumbunya"
+        },
+        {
+          "type": "alat",
+          "nama": "sumbu",
+          "title": "Penjualan dua toko",
+          "caption": "<p>Toko A menjual 62 roti dan Toko B 68 roti (data contoh). Angka itu tidak pernah berubah.</p>",
+          "misi": [
+            {
+              "k": "dua",
+              "t": "Buat batang B tampak dua kali batang A"
+            },
+            {
+              "k": "empat",
+              "t": "Buat batang B tampak empat kali batang A"
+            },
+            {
+              "k": "jujur",
+              "t": "Kembalikan supaya diagramnya jujur"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Mata membandingkan panjang"
+        },
+        {
+          "type": "text",
+          "html": "<p>Diagram batang mengandalkan panjang batangnya. Kalau sumbunya dimulai dari 56, yang tergambar hanya sisanya: 6 untuk A dan 12 untuk B. Batang B tampak dua kali lebih tinggi, padahal penjualannya hanya lebih banyak sekitar 10%.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Lima hal yang diperiksa"
+        },
+        {
+          "type": "text",
+          "html": "<ol><li><b>Awal sumbu.</b> Batang harus mulai dari 0.</li><li><b>Jarak skala.</b> 0, 10, 20, 50 dengan jarak yang sama itu keliru.</li><li><b>Ukuran gambar.</b> Gambar yang membesar ke dua arah melebih-lebihkan.</li><li><b>Jumlah persen.</b> Diagram lingkaran harus berjumlah 100%.</li><li><b>Judul dan sumber.</b> Tanpa keduanya, datanya tidak bisa diperiksa.</li></ol>"
         },
         {
           "type": "callout",
-          "variant": "info",
-          "title": "Konsep Esensial",
-          "html": "<p>Sumbu terpotong (truncated axis), skala tidak proporsional, perbesaran 3D yang membiaskan persepsi data.</p>"
+          "variant": "rumus",
+          "title": "Kenaikan yang sebenarnya",
+          "html": "\\[\\text{kenaikan} = \\frac{\\text{baru} - \\text{lama}}{\\text{lama}} \\times 100\\%\\]"
+        },
+        {
+          "type": "text",
+          "html": "<p>Diagram garis boleh tidak dimulai dari 0, asalkan awal sumbunya ditulis jelas.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Tampak dan sebenarnya",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Pengunjung kolam",
+              "question": "<p>Pengunjung naik dari 400 menjadi 440. Sumbu diagram batangnya mulai dari 380. Berapa kali batangnya tampak lebih tinggi?</p>",
+              "steps": [
+                "<p>Tinggi batang pertama \\(400 - 380 = 20\\).</p>",
+                "<p>Tinggi batang kedua \\(440 - 380 = 60\\).</p>",
+                "<p>Tampaknya \\(60 : 20 = 3\\) kali.</p>",
+                "<p>Kenaikan sebenarnya \\(40 : 400 = 0{,}1\\), atau 10%.</p>"
+              ]
+            },
+            {
+              "judul": "Harga beras",
+              "question": "<p>Harga naik dari 12.500 menjadi 13.000 rupiah per kilogram. Sumbunya mulai dari 12.000.</p>",
+              "steps": [
+                "<p>Tinggi batang pertama mewakili [[500]] rupiah.</p>",
+                "<p>Tinggi batang kedua mewakili [[1000|1.000]] rupiah.</p>",
+                "<p>Batangnya tampak [[2]] kali lebih tinggi.</p>",
+                "<p>Kenaikan sebenarnya \\(500 : 12.500 = 0{,}04\\), atau [[4]]%.</p>"
+              ]
+            },
+            {
+              "judul": "Gambar yang membesar",
+              "question": "<p>Gambar pohon dibuat 3 kali lebih tinggi dan 3 kali lebih lebar. Berapa kali luas gambarnya?</p>",
+              "jawab": "9",
+              "satuan": "kali",
+              "keliru": [
+                {
+                  "jawab": "3",
+                  "html": "Lebarnya juga menjadi 3 kali."
+                },
+                {
+                  "jawab": "6",
+                  "html": "Kedua perbesaran dikalikan, bukan dijumlahkan."
+                }
+              ],
+              "bahas": "Luasnya \\(3 \\times 3 = 9\\) kali."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Terlalu percaya, terlalu curiga"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Melihat batang tanpa membaca sumbu",
+              "salah": "Batang B dua kali lebih tinggi, jadi dua kali lebih banyak",
+              "benar": "Baca angkanya, lalu hitung perbandingannya",
+              "html": "<p>Tinggi batang baru bisa dipercaya kalau sumbunya mulai dari 0.</p>"
+            },
+            {
+              "judul": "Menganggap angkanya palsu",
+              "salah": "Diagramnya menipu, jadi datanya pasti bohong",
+              "benar": "Datanya bisa benar, penyajiannya yang keliru",
+              "html": "<p>Gambar ulang datanya dengan sumbu dari 0, lalu nilai sendiri.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Diagram batang menunjukkan suara calon P 520 dan calon Q 560, dengan sumbu mulai dari 500. Batang Q tampak setinggi&nbsp;… batang P.</p>",
+          "options": {
+            "A": "1,08 kali",
+            "B": "1,5 kali",
+            "C": "2 kali",
+            "D": "3 kali"
+          },
+          "answer": "D",
+          "hint": "Kurangi setiap nilai dengan 500.",
+          "explanation": "Tinggi batangnya 20 dan 60, jadi tampak 3 kali. Sebenarnya hanya sekitar 1,08 kali."
+        },
+        {
+          "type": "check",
+          "question": "<p>Skala sebuah diagram bertuliskan 0, 5, 10, 50, 100 dengan jarak yang sama. Akibatnya&nbsp;…</p>",
+          "options": {
+            "A": "data kecil tidak tergambar",
+            "B": "tinggi batang tidak bisa dibandingkan",
+            "C": "semua batang sama tinggi",
+            "D": "diagramnya harus diubah menjadi lingkaran"
+          },
+          "answer": "B",
+          "hint": "Berapa nilai satu jarak di bagian bawah dan di bagian atas?",
+          "explanation": "Jarak yang sama kadang mewakili 5 dan kadang 50. Tinggi batang tidak lagi sebanding dengan nilainya."
+        },
+        {
+          "type": "check",
+          "question": "<p>Uang jajan naik dari 8.000 menjadi 10.000 rupiah. Kenaikannya adalah&nbsp;…</p>",
+          "options": {
+            "A": "2%",
+            "B": "20%",
+            "C": "25%",
+            "D": "80%"
+          },
+          "answer": "C",
+          "hint": "Bandingkan kenaikannya dengan nilai awal.",
+          "explanation": "Kenaikannya \\(2.000 : 8.000 = 0{,}25\\), atau 25%. 20% muncul kalau dibagi dengan nilai baru."
         }
       ]
     },
     {
       "id": "ringkasan-peta-konsep",
-      "title": "Rangkuman Bab & Uji Kemahiran Mandiri",
+      "title": "Rangkuman dan Latihan Campuran",
       "kind": "latihan",
-      "duration": "2 menit",
+      "duration": "4 menit",
+      "ringkas": "Mulai dari pertanyaan, kumpulkan datanya, pilih diagramnya, lalu baca dengan teliti.",
+      "pola": "rangkuman",
       "blocks": [
         {
-          "type": "text",
-          "html": "<p>Pertanyaan \"Berapa tinggi badanku?\" bukan pertanyaan statistik, karena jawabannya hanya satu angka. Pertanyaan \"Berapa tinggi badan siswa kelas 7?\" adalah pertanyaan statistik, karena jawabannya berbeda-beda untuk tiap siswa.</p>"
+          "type": "bagian",
+          "nama": "Peta konsep",
+          "ikon": "percabangan",
+          "judul": "Dari pertanyaan ke diagram"
         },
         {
-          "type": "text",
-          "html": "<p>Setelah menyelesaikan semua pelajaran di bab ini, uji pemahamanmu dengan kuis bab di bawah ini.</p>"
+          "type": "alur",
+          "title": "Apa yang ingin kamu ketahui?",
+          "items": [
+            {
+              "html": "Kumpulkan data dan catat dalam tabel frekuensi"
+            },
+            {
+              "html": "Pilih diagram menurut pertanyaannya",
+              "penting": true
+            }
+          ],
+          "cabang": [
+            "Membandingkan kelompok: batang",
+            "Perubahan menurut waktu: garis",
+            "Bagian dari keseluruhan: lingkaran",
+            "Sebaran nilai: titik atau batang-daun"
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Lembar rangkuman",
+          "ikon": "daftar",
+          "judul": "Satu halaman untuk dicetak",
+          "utama": true
         },
         {
           "type": "cheatsheet",
-          "isMega": true,
-          "title": "Mega Cheat Sheet: Ringkasan Lengkap Matematika Kelas 7",
-          "subtitle": "Kompilasi master seluruh rumus matematika Kelas 7: Bilangan Bulat, Pecahan, Perbandingan, Aljabar, Kesebangunan, Diagram Data.",
-          "html": "\n<div class=\"cs-grid\">\n  <div class=\"cs-box\">\n    <h4>1. Aritmetika & Aljabar Kelas 7</h4>\n    <ul>\n      <li>KPK & FPB: \\(a \\times b = \\text{FPB} \\times \\text{KPK}\\)</li>\n      <li>Perbandingan Senilai: \\(\\frac{a_1}{a_2} = \\frac{b_1}{b_2}\\); Berbalik Nilai: \\(a_1 b_1 = a_2 b_2\\)</li>\n      <li>Aljabar: \\((a+b)(a-b) = a^2 - b^2, \\quad (a\\pm b)^2 = a^2 \\pm 2ab + b^2\\)</li>\n    </ul>\n  </div>\n  <div class=\"cs-box\">\n    <h4>2. Geometri & Statistika Data</h4>\n    <ul>\n      <li>Kesebangunan Segitiga: \\(\\frac{a_1}{a_2} = \\frac{b_1}{b_2} = \\frac{c_1}{c_2}\\)</li>\n      <li>Diagram Lingkaran: \\(\\text{Sudut} = \\frac{\\text{frekuensi}}{\\Sigma f} \\times 360^\\circ, \\quad \\text{Persen} = \\frac{\\text{frekuensi}}{\\Sigma f} \\times 100\\%\\)</li>\n      <li>Mean (Rata-rata): \\(\\bar{x} = \\frac{\\Sigma x_i}{n}\\)</li>\n    </ul>\n  </div>\n</div>\n"
+          "badge": "Lembar rangkuman",
+          "title": "Rangkuman Data dan Diagram",
+          "subtitle": "Semua yang perlu diingat dari bab ini dalam satu lembar.",
+          "html": "<div class=\"cs-grid\">\n<div class=\"cs-box\"><h4>Jenis data</h4><p>Kategorik: nominal (tanpa urutan) dan ordinal (berurut). Numerik: diskret (dicacah) dan kontinu (diukur).</p></div>\n<div class=\"cs-box\"><h4>Tabel frekuensi</h4><p>Coretan kelima melintang. Jumlah frekuensi harus sama dengan banyak data.</p></div>\n<div class=\"cs-box\"><h4>Diagram batang</h4><p>Lebar batang sama, sumbu mulai dari 0. Batang ganda memakai legenda.</p></div>\n<div class=\"cs-box\"><h4>Diagram garis</h4><p>Waktu di sumbu mendatar. Makin curam garisnya, makin besar perubahannya.</p></div>\n<div class=\"cs-box\"><h4>Diagram lingkaran</h4>\\[\\text{sudut} = \\frac{\\text{bagian}}{\\text{semua}} \\times 360^\\circ\\]\n<p>Setiap 1% sama dengan 3,6°.</p></div>\n<div class=\"cs-box\"><h4>Titik dan batang-daun</h4><p>Satu titik mewakili satu data. Batangnya puluhan, daunnya satuan.</p></div>\n<div class=\"cs-box\"><h4>Memeriksa diagram</h4><p>Lihat awal sumbu, jarak skala, ukuran gambar, jumlah persen, judul, dan sumbernya.</p></div>\n</div>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Cari yang pernah kamu lakukan"
+        },
+        {
+          "type": "text",
+          "html": "<table><thead><tr><th>Salah</th><th>Benar</th></tr></thead><tbody><tr><td>Nomor punggung termasuk data numerik</td><td>Kategorik, karena hanya tanda pengenal</td></tr><tr><td>Juring 30% digambar 30°</td><td>Digambar 108°</td></tr><tr><td>Titik tertinggi berarti kenaikan terbesar</td><td>Kenaikan terbesar ada di garis paling curam</td></tr><tr><td>\"Lebih dari 3\" ikut menghitung 3</td><td>Mulai dari 4</td></tr><tr><td>Batang dua kali lebih tinggi berarti dua kali lebih banyak</td><td>Hanya kalau sumbunya mulai dari 0</td></tr></tbody></table>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Latihan campuran",
+          "ikon": "papan-cek",
+          "judul": "Caranya tidak diberi tahu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Dari 72 pasien, 18 datang karena batuk, 30 karena demam, dan sisanya sakit gigi. Sudut juring sakit gigi pada diagram lingkaran adalah&nbsp;…</p>",
+          "options": {
+            "A": "120°",
+            "B": "24°",
+            "C": "90°",
+            "D": "150°"
+          },
+          "answer": "A",
+          "hint": "Cari banyak pasien sakit gigi, lalu derajat untuk satu pasien.",
+          "explanation": "Sakit gigi \\(72 - 18 - 30 = 24\\) pasien. Setiap pasien \\(360 : 72 = 5\\) derajat, jadi \\(24 \\times 5 = 120\\) derajat."
+        },
+        {
+          "type": "check",
+          "question": "<p>Setiap siswa mencatat banyak gelas air yang diminumnya hari ini, antara 3 dan 9. Data dan diagram yang paling cocok adalah&nbsp;…</p>",
+          "options": {
+            "A": "kategorik, diagram garis",
+            "B": "numerik kontinu, diagram lingkaran",
+            "C": "kategorik, diagram batang-daun",
+            "D": "numerik diskret, diagram titik"
+          },
+          "answer": "D",
+          "hint": "Gelas dicacah, dan nilainya sedikit ragamnya.",
+          "explanation": "Banyak gelas dicacah, jadi numerik diskret. Nilai 3 sampai 9 pas untuk diagram titik."
+        },
+        {
+          "type": "check",
+          "question": "<p>Tinggi tanaman pada hari ke-0, 2, 4, dan 6 berturut-turut 5, 8, 14, dan 17&nbsp;cm. Rata-rata pertumbuhan per hari pada selang yang garisnya paling curam adalah&nbsp;…</p>",
+          "options": {
+            "A": "2&nbsp;cm",
+            "B": "3&nbsp;cm",
+            "C": "6&nbsp;cm",
+            "D": "14&nbsp;cm"
+          },
+          "answer": "B",
+          "hint": "Setiap selang lamanya dua hari.",
+          "explanation": "Kenaikan terbesar 6&nbsp;cm, dari hari ke-2 ke hari ke-4. Lamanya dua hari, jadi 3&nbsp;cm per hari."
         },
         {
           "type": "kuis",
-          "text": "20 soal tentang pertanyaan statistik, jenis data, membaca dan membuat diagram batang, garis, lingkaran, dan line plot. Setiap soal dilengkapi pembahasan."
+          "text": "20 soal tentang jenis data dan membaca diagram. Setiap soal dilengkapi pembahasan."
         }
       ]
     }

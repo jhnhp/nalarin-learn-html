@@ -3,9 +3,12 @@ judul: Gerak Lurus Beraturan dan Grafiknya
 soal: 17
 ringkas: Satu garis di grafik bisa menceritakan seluruh perjalanan. Atur gerakmu sampai garisnya berimpit dengan contoh.
 pola: sains
+sampul: gambar/jalan-taman.webp
 skrip: gerak
 ---
 ## Masalah | Perjalanan yang digambar dengan satu garis
+
+![Seseorang berjalan di jalan taman yang lurus menuju sebuah bangku](gambar/jalan-taman.webp)
 
 Seseorang berjalan di jalan lurus. Sebuah garis mencatat jaraknya dari detik ke detik. Garis itu naik dulu, lalu mendatar.
 
@@ -79,7 +82,7 @@ Jadwal kereta di Indonesia bernama Gapeka, singkatan dari Grafik Perjalanan Kere
 
 ## Cek | Perjalanan Raka
 
-Raka berangkat ke rumah temannya. Grafik ini dipakai untuk kedua pertanyaan di bawahnya.
+Raka berangkat ke rumah temannya. Grafik ini dipakai untuk ketiga pertanyaan di bawahnya.
 
 ![Grafik jarak terhadap waktu: naik lurus sampai 60 m pada detik ke-20, mendatar sampai detik ke-50, lalu naik lurus sampai 120 m pada detik ke-60](gambar/perjalanan-raka.svg "Perjalanan Raka."){520}
 
@@ -105,4 +108,16 @@ Kelajuan Raka pada 10 detik terakhir adalah …
 
 Petunjuk: Hitung kenaikan jaraknya dulu, baru bagi dengan waktunya.
 Pembahasan: Jaraknya naik dari 60 m ke 120 m dalam 10 s, jadi $v = \dfrac{120 - 60}{10} = 6$ m/s. 12 m/s muncul kalau 120 langsung dibagi 10.
+:::
+
+:::cek
+Kelajuan Raka pada 20 detik pertama adalah …
+
+- [x] 3 m/s
+- [ ] 6 m/s
+- [ ] 20 m/s
+- [ ] 60 m/s
+
+Petunjuk: Baca jaraknya pada detik ke-20, lalu bagi dengan waktunya.
+Pembahasan: Jaraknya naik dari 0 ke 60 m dalam 20 s, jadi $v = \dfrac{60}{20} = 3$ m/s. Garis bagian ini lebih landai daripada 10 detik terakhir, jadi kelajuannya memang lebih kecil.
 :::

@@ -118,6 +118,18 @@ python3 blender/render_akhir.py "Kelas7/IPA/04"        # laptop: satu bab
 
 Tiap jenjang menaruh adegannya di `blender/adegan_*.py` sendiri. Nama adegannya harus unik.
 
+### Gambar pembuka dan sampul
+
+Sama di semua jenjang (pemilik, 23 Desember 2026). Patokannya Matematika 5 dan 6 Kelas 10 di branch `SMA`.
+
+- Setiap pelajaran selain rangkuman dibuka dengan satu gambar Blender, tepat di bawah judul bagian pertamanya. Gambar yang sama dipakai untuk `sampul:`.
+- Ukurannya 1440 × 760, berlatar penuh (tempatnya kelihatan, bukan benda di latar kosong), dan menunjukkan kejadian yang ditanyakan di teka-teki atau masalahnya. Jawabannya jangan terbaca dari gambar.
+- Pengecualian: kalau teka-tekinya sendiri berupa diagram di atas render, misalnya jalan sejajar di Kesebangunan, diagram itu sudah menjadi pembukanya.
+- Setiap pelajaran punya 3 cek pemahaman.
+- Lalu lintasnya di kiri, seperti di Indonesia.
+
+Perkakas yang bisa dipakai lagi ada di `blender/adegan_pembuka7.py`: `_tokoh` (orang berdiri di lantai), `_motor`, `_aspal`, `_padang`, `_hutan`, `_siang`, dan `_dalam`.
+
 ## Di komputer cloud
 
 Untuk Claude Code di cloud: Linux tanpa GPU, dan CDN (`cdnjs`, `jsdelivr`) belum tentu bisa dibuka. Pembuat halamannya jalan tanpa internet. Yang perlu disiapkan hanya pengujinya:

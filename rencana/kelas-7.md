@@ -13,7 +13,7 @@ Bab semester genap didahulukan karena dipakai mulai Januari. Cakupannya menurut 
 | ☑ | 1 | Pasang gayanya ke Learn | – | – |
 | ☑ | 1 | IPA 4 Gerak dan Gaya | 11 | 111–134 |
 | ☑ | 2 | Matematika 5 Kesebangunan | 10 | 159–184 |
-| ☐ | 2 | Matematika 6 Data dan Diagram | 9 | 185–akhir |
+| ☑ | 2 | Matematika 6 Data dan Diagram | 9 | 185–akhir |
 | ☐ | 2 | IPA 6 Ekologi dan Pelestarian Lingkungan | 9 | 159–182 |
 | ☐ | 2 | IPA 7 Bumi dan Tata Surya | 10 | 183–akhir |
 | ☐ | 3 | Matematika 1 Bilangan Bulat | 12 | 1–34 |
@@ -98,6 +98,8 @@ Selesai 23 Desember 2026, 10 pelajaran. Gambarnya masih pratinjau; render akhirn
 
 ### Matematika 6 · Data dan Diagram
 
+Selesai 23 Desember 2026, 9 pelajaran. Gambarnya masih pratinjau; render akhirnya dengan `render_akhir.py "06 Data"`.
+
 | # | Pelajaran | Asal | Pembuka atau alat |
 |---:|---|---|---|
 | 1 | Pertanyaan yang Dijawab Data | 1 | Pilah data: kategori, diskret, atau kontinu |
@@ -109,8 +111,6 @@ Selesai 23 Desember 2026, 10 pelajaran. Gambarnya masih pratinjau; render akhirn
 | 7 | Memilih Diagram yang Tepat | 7 | Satu data, empat diagram. Mana yang menjawab pertanyaannya? |
 | 8 | Diagram yang Menipu | 8 | Geser awal sumbu, lihat selisihnya membesar |
 | 9 | Rangkuman | 9 | – |
-
-Belum diajarkan: data diskret dan bedanya dengan data kontinu (2:1, 3:1, 3:16).
 
 ### Matematika 1 · Bilangan Bulat
 

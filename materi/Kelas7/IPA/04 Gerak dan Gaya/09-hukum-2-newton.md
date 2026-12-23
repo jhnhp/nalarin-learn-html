@@ -3,9 +3,12 @@ judul: Hukum II Newton
 soal: 16
 ringkas: Kereta belanja kosong melesat, yang penuh hampir tidak bergerak. Atur gaya dan massanya, lalu temukan hubungannya.
 pola: sains
+sampul: gambar/dua-kereta-belanja.webp
 skrip: gaya
 ---
 ## Masalah | Kereta belanja kosong dan penuh
+
+![Seorang anak mendorong kereta belanja kosong dan seorang lagi mendorong kereta yang penuh](gambar/dua-kereta-belanja.webp)
 
 Kamu mendorong kereta belanja kosong, dan keretanya langsung melaju. Lalu kamu mendorong kereta yang penuh dengan tenaga yang sama. Kali ini keretanya bergerak pelan sekali.
 
@@ -101,4 +104,16 @@ Kotak 8 kg ditarik 50 N dan bergerak dengan percepatan 5 m/s². Gaya gesek pada 
 
 Petunjuk: Cari dulu resultan gayanya dari massa dan percepatan.
 Pembahasan: $\Sigma F = 8 \times 5 = 40$ N. Tarikannya 50 N, jadi gaya geseknya $50 - 40 = 10$ N. 40 N adalah resultannya, bukan gesekannya.
+:::
+
+:::cek
+Gaya pada sebuah benda dijadikan dua kali. Massanya juga dijadikan dua kali. Percepatannya menjadi …
+
+- [ ] dua kali
+- [ ] setengahnya
+- [x] tetap
+- [ ] empat kali
+
+Petunjuk: Bagi gaya yang baru dengan massa yang baru.
+Pembahasan: Percepatannya $\dfrac{2F}{2m} = \dfrac{F}{m}$, sama seperti semula.
 :::
