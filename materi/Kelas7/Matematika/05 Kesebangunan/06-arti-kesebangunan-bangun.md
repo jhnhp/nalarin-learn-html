@@ -3,11 +3,15 @@ judul: Sebangun
 soal: 5, 6, 12, 14, 19
 ringkas: Tarik sudut sebuah foto. Kadang hasilnya bagus, kadang gepeng. Apa bedanya?
 pola: matematika
-sampul: gambar/pemandangan.webp
+sampul: gambar/foto-dinding.webp
 skrip: bangun
 ---
 
 ## Teka-teki | Mana yang tidak gepeng?
+
+![Foto kecil berbingkai di meja dan cetakan besarnya di dinding](gambar/foto-dinding.webp)
+
+Foto di meja dicetak tiga kali lebih besar untuk dinding, dan bolanya tetap bulat. Tidak semua perbesaran berhasil seperti itu.
 
 :::alat tiga-foto Foto asli dan dua hasil perbesaran
 Foto A berukuran $5 \times 4$ cm.

@@ -3,9 +3,12 @@ judul: Kelajuan dan Kecepatan
 soal: 2, 4, 7, 15
 ringkas: Rambu memakai km/jam, soal IPA memakai m/s. Putar spidometernya dan lihat berapa meter yang lewat dalam satu detik.
 pola: sains
+sampul: gambar/motor-rambu.webp
 skrip: gerak
 ---
 ## Masalah | Angka di spidometer belum lengkap
+
+![Pengendara motor melewati rambu batas kelajuan 50 di jalan kota](gambar/motor-rambu.webp)
 
 Jarum spidometer motor menunjuk 40 km/jam. Kamu jadi tahu seberapa cepat motor itu, tetapi belum tahu ke mana perginya.
 
