@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Bengkel sel Volta · Simulasi Kimia</title>
+<script>document.documentElement.dataset.theme = (() => { try{ return localStorage.getItem('nalarin:theme'); }catch(e){} })() || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')</script>
+<link rel="icon" type="image/png" href="../aset/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../aset/learn.css">
+<link rel="stylesheet" href="../aset/mapel.css">
+<link rel="stylesheet" href="../aset/contoh.css">
+</head>
+<body class="simulasi" data-mapel="Kimia" data-lab="kimia">
+<header class="top"><div class="hbar"><a class="btn sm" data-kembali href="../kimia.html#simulasi" aria-label="Kembali ke pelajaran"><svg class="i" style="width:16px;height:16px" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg><span>Kembali ke pelajaran</span></a><b class="nama">Bengkel sel Volta</b><span class="grow"></span><button type="button" class="btn sm" id="ulang">Ulang</button><button class="icon-btn" id="theme" aria-label="Ganti tema terang/gelap"><svg class="i sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="i moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"/></svg></button></div></header>
+<main><div class="panggung" id="panggung"><div class="muat" role="status">Menyiapkan simulasi 3D…</div><div class="rayakan" role="status"></div></div>
+<aside class="panel-kendali"><div class="pembuka prose"><p>Pilih dua logam, hubungkan, lalu perhatikan tiga hal sekaligus: voltmeter, atom di permukaan lempeng, dan persamaan reaksinya.</p></div>
+<section class="misi-kotak"><h2>Misi</h2><ul class="misi"><li data-misi="volt"><span class="cek"><svg class="i" style="width:14px;height:14px" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>Buat sel yang tegangannya lebih dari 1 volt</span></li><li data-misi="tembaga"><span class="cek"><svg class="i" style="width:14px;height:14px" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>Jadikan tembaga sebagai logam yang menipis</span></li><li data-misi="garam"><span class="cek"><svg class="i" style="width:14px;height:14px" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>Cabut jembatan garam, lalu lihat voltmeternya</span></li></ul></section>
+<section class="tebakanku hidden" data-tebakanku="lempeng" data-benar="0" data-pilihan="[&quot;Seng menipis, tembaga menebal&quot;,&quot;Tembaga menipis, seng menebal&quot;,&quot;Keduanya menipis&quot;,&quot;Keduanya tidak berubah&quot;]"></section>
+<div id="kendali"></div><div id="catatan"></div><nav class="lanjut-sim" aria-label="Lanjut"><a data-berikutnya href="ubin.html?dari=main">Berikutnya: Tarik ubinnya</a><a href="../kimia.html#simulasi">Pelajarannya: Sel Volta: listrik dari dua logam</a><a href="../main.html">Semua simulasi</a></nav></aside></main>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/"}}</script>
+<script src="../aset/contoh.js"></script>
+<script src="kerangka.js"></script>
+<script src="kimia.js"></script>
+</body>
+</html>
