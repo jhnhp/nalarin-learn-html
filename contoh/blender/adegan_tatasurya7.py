@@ -110,6 +110,15 @@ def ts7_deret():
     _cahaya_planet(); kamera_datar(50, 0); return dict(tembus=True, terang=.1)
 
 # ---------- pembuka ----------
+SUSUN = dict(miring=27, orbit=(2.75, 4.0, 5.4, 6.8, 10.3, 12.5, 14.6, 16.5), sudut=(-38, 158, -72, 28, 205, -22, 146, 40), jari=(.30, .40, .44, .36, 1.12, .80, .60, .58))   # jari-jari orbit, sudut, dan besar planet di ts7_susunan
+def ts7_susunan():
+    """Matahari di pusat, delapan orbit, sabuk asteroid, dan planetnya. Besar dan jaraknya tidak sesuai skala. 36 x 18 satuan."""
+    o = pijar('orbit', '#6d8fd6', .75); _planet(0, 1.55)
+    for r in SUSUN['orbit']: g = pipa([(r * cos(a), r * sin(a), 0) for a in [2 * pi * i / 160 for i in range(160)]], .035, o, True); g.visible_shadow = False
+    for i, (r, a, b) in enumerate(zip(SUSUN['orbit'], SUSUN['sudut'], SUSUN['jari'])): _grup(lambda: _planet(i + 1, b), (r * cos(rad(a)), r * sin(rad(a)), 0))
+    random.seed(7); m = [mat(f'asteroid{i}', w, .9, benjol=.5, frek=12, jarak=.01) for i, w in enumerate(('#9a8f82', '#7f766b', '#b3a693'))]
+    for i in range(420): a = random.uniform(0, 2 * pi); r = 8.5 + random.gauss(0, .30); bola(random.uniform(.035, .10), (r * cos(a), r * sin(a), random.gauss(0, .07)), m[i % 3], (1.2, .9, .8), 10, (a, a, 0), .3)
+    _cahaya_planet(); kamera_datar(36, SUSUN['miring']); return dict(tembus=True, terang=.05)
 LEO = ((6.9, 3.0, 1.4), (9.7, -4.8, 2.0), (22.7, -5.5, 2.6), (22.8, -.4, 3.3), (31.2, .4, 2.1), (8.9, -8.4, 3.4), (3.2, -11.0, 3.9), (1.4, -8.8, 3.0), (6.6, -1.8, 3.5), (-3.0, 23.7, 2.0), (-29.1, 9.8, .4), (-27.7, -13.0, 1.2), (-30.3, -16.9, 1.6), (-13.1, 3.1, 3.9), (-13.5, -3.2, 4.7), (-13.1, -6.5, 4.0), (-8.6, 6.0, 4.3), (11.9, 5.7, 3.9), (22.6, 4.5, 4.0), (26.6, 8.9, 4.1))   # bintang terang di sekitar Leo: (derajat ke timur, derajat ke selatan, magnitudo), dari koordinat J2000
 MARS = ((-15.29, -4.79, 1.1), (-11.42, -3.9, 1.0), (-7.71, -2.97, 1.0), (-4.17, -2.02, .9), (-.81, -1.07, .8), (2.36, -.14, .7), (5.3, .76, .6), (8.01, 1.59, .5), (10.46, 2.33, .4), (12.61, 2.97, .3), (14.42, 3.47, .2), (15.84, 3.81, 0), (16.83, 3.97, -.1), (17.32, 3.9, -.3), (17.25, 3.61, -.5), (16.58, 3.09, -.7), (15.32, 2.35, -.8), (13.49, 1.44, -1), (11.2, .44, -1.1), (8.65, -.55, -1.1), (6.05, -1.44, -1.1), (3.64, -2.14, -1), (1.63, -2.61, -.8), (.17, -2.84, -.7), (-.7, -2.84, -.5), (-.97, -2.62, -.3), (-.67, -2.23, -.1), (.14, -1.67, 0), (1.4, -.97, .1), (3.03, -.14, .3), (4.99, .8, .4), (7.22, 1.85, .5), (9.67, 3.0, .6), (12.32, 4.24, .7), (15.13, 5.56, .8), (18.09, 6.96, .9), (21.17, 8.44, 1), (24.36, 9.98, 1))   # letak Mars tiap 7 hari, 10 Oktober 2026 sampai 26 Juni 2027 (dihitung dengan pustaka ephem)
 def _langit_malam(x0, z0, k, y=70, redup=420):
