@@ -28,7 +28,9 @@ nalarin-learn-html/
 ├── js/analitik.js        ← statistik pengunjung (Google Analytics 4); Measurement ID diisi di ID_GA
 ├── js/beranda.js         ← beranda, pencarian, halaman kursus
 ├── js/blok.js            ← bentuk semua jenis blok pelajaran, dipakai situs dan skrip bangun
-├── js/pelajaran.js       ← tombol di halaman pelajaran: langkah contoh, cek pemahaman, simulasi, cetak
+├── js/pelajaran.js       ← tombol di halaman pelajaran: langkah contoh, cek pemahaman, tebakan, simulasi, cetak
+├── js/alat.js            ← perkakas alat 2D, misi, dan catatan tebakan (hanya di perangkat siswa)
+├── js/sim3d.js           ← kerangka simulasi 3D (three.js)
 ├── js/bab.js             ← halaman bab yang membaca bab.json
 ├── js/sim.js             ← perkakas simulasi (bidang koordinat, panah, titik geser)
 ├── assets/               ← logo Nalarin dan ikon mapel serta bab (dibuat scripts/buat_ikon.py)
@@ -44,7 +46,9 @@ nalarin-learn-html/
 │       ├── 01-konsep-pangkat-bulat-positif.md   ← satu berkas per pelajaran
 │       ├── bab.json      ← dibuat otomatis dari berkas .md, jangan diubah
 │       ├── gambar/       ← gambar bab
-│       └── sim/          ← simulasi HTML bab
+│       ├── sim/          ← simulasi HTML bab
+│       ├── alat/         ← alat 2D untuk kotak :::alat
+│       └── uji-alat.js   ← langkah menyelesaikan misi, dijalankan contoh/uji/cek.js learn
 ├── _situs/               ← situs siap terbit (dibuat otomatis, tidak ikut git)
 └── Kuis/                 ← Nalarin Kuis (aplikasi terpisah, repositori git sendiri)
 ```
@@ -53,9 +57,9 @@ Bab yang belum punya `bab.md` masih memakai format lama: `bab.json`-nya ditulis 
 
 ## Menulis materi
 
-Gaya barunya ada di [halaman contoh](contoh/README.md), dan urutan kerjanya di [rencana](rencana/nalarin-learn.md). Yang dijelaskan di sini adalah yang sudah berlaku di Learn.
+Pelajaran baru ditulis dengan [gaya baru](#pelajaran-gaya-baru). Patokannya [halaman contoh](contoh/README.md), dan urutan kerjanya di [rencana](rencana/nalarin-learn.md).
 
-Contoh lengkap: `materi/Kelas8/Matematika/01 Bilangan Berpangkat/` dan `materi/Kelas7/IPA/04 Gerak dan Gaya/`.
+Contoh lengkap: `materi/Kelas7/IPA/04 Gerak dan Gaya/` (gaya baru) dan `materi/Kelas8/Matematika/01 Bilangan Berpangkat/` (sebelum gaya baru).
 
 ### Berkas bab dan pelajaran
 
@@ -145,6 +149,56 @@ Buka dengan `:::jenis Judul`, tutup dengan `:::` di baris sendiri. Kotak tidak b
 | `:::video https://youtu.be/… Judul` | video YouTube; nama kanalnya ditulis `Kanal: …` |
 | `:::kuis` | ajakan mengerjakan kuis dengan kalimat sendiri. Tanpa ini, kartunya tetap muncul di akhir bab |
 
+### Pelajaran gaya baru
+
+Pelajaran yang punya `pola:` di kepalanya memakai bagian, kotak, dan syarat gaya baru. Pelajaran tanpa `pola:` tidak berubah.
+
+```markdown
+---
+judul: Gerak Lurus Beraturan
+soal: 9 | 4
+ringkas: Satu atau dua kalimat yang membuat penasaran.
+pola: sains
+sampul: gambar/kereta.webp
+skrip: gerak
+lama: glb, gerak-konstan
+---
+## Masalah | Kereta ini selalu tiba tepat waktu
+
+…
+```
+
+| Kepala | Gunanya |
+|---|---|
+| `ringkas` | Kalimat di bawah judul. Wajib |
+| `pola` | Susunan bagian mapelnya, dari `scripts/pola.json` (`sains`, `matematika`, dan seterusnya; `rangkuman` untuk pelajaran terakhir) |
+| `sampul` | Gambar untuk kartu pelajaran |
+| `skrip` | Nama berkas alat 2D di folder `alat/`, tanpa `.js` |
+| `lama` | Alamat pelajaran lama yang isinya digabung ke sini. Siapa pun yang membuka alamat itu sampai ke pelajaran ini. Boleh juga dipakai tanpa `pola` |
+
+Setiap bagian ditulis `## Nama bagian | Judulnya`. Bagian yang tidak cocok boleh dilewati, tetapi urutannya tidak ditukar.
+
+| Kotak | Isinya |
+|---|---|
+| `tanya` | Pertanyaan besar yang dijawab halaman itu |
+| `tebak <id>` | Pertanyaan, pilihan `- …` dengan satu `- * …` yang benar, lalu `terbukti:` dan `meleset:` |
+| `cerita` | Tiap panel `### Tahun · Tempat`, baris `gambar: berkas teks alternatif`, lalu teksnya. Panel terakhir `### Sumber` |
+| `lab <id> <foto> <Judul>` | Kartu simulasi 3D: `alt:`, kalimat pembuka, beberapa `misi: kunci \| kalimat`, lalu `### Hasil` untuk yang tidak bisa membukanya |
+| `alat <nama> <Judul>` | Alat 2D di dalam halaman. Isinya satu kalimat petunjuk, dan boleh beberapa `misi: kunci \| kalimat` |
+| `nyata` | Kartu contoh sehari-hari: `### Judul`, `ikon:` atau `gambar:`, lalu teks |
+| `bertahap` | Tepat tiga `###`: contoh jadi (langkah `1.`), langkah rumpang (`[[jawaban\|jawaban lain]]`), dan soal sendiri (`jawab:`, `satuan:`, beberapa `keliru: angka \| petunjuk`, `bahas:`). Boleh `gambar: berkas.svg` |
+| `jebakan` | Tiap `### Judul` punya `salah:`, `benar:`, lalu alasannya |
+| `sisi` | Satu kejadian dari beberapa sisi, satu tab per `###`, boleh `gambar: berkas.svg` |
+| `svg <berkas>` | Diagram yang warnanya ikut tema, diikuti keterangan |
+
+Gambar `.webp` atau `.png` tampil selebar halaman; ukurannya dibaca otomatis.
+
+**Alat 2D** digambar `alat/<skrip>.js` dengan `Alat.buat('nama', isi => { … })`. Perkakasnya di `js/alat.js`. Kalau alatnya punya misi, laporkan keadaannya dengan `Alat.lapor(isi, {…})`, lalu tulis ujinya: `Alat.misi('nama', {kunci: k => k.gaya === 20})`.
+
+**Simulasi 3D** digambar `sim/<nama>.js` dengan `Sim(async S => { … })`. Halamannya, `sim/<nama>.html`, dibuat otomatis oleh `bangun.js`.
+
+Setiap misi harus bisa diselesaikan dan tidak boleh selesai sendiri saat halamannya dibuka. Tulis langkahnya di `uji-alat.js`, lalu jalankan `node contoh/uji/cek.js learn <alamat>`.
+
 ### Rumus dan satuan
 
 - Semua rumus ditulis dengan LaTeX di antara `$`. Yang diketik biasa, seperti `x²`, `√2`, atau `v = 10`, ditolak.
@@ -187,6 +241,17 @@ Diperiksa `scripts/cek_kualitas.py` untuk semua bab yang punya `bab.md`:
 | Kuis | semua soal di semua paket tercantum di `soal:`. Contoh dan cek tidak boleh sama dengan soalnya |
 
 \* Tidak berlaku untuk pelajaran yang memuat `:::rangkuman` atau `:::kuis`.
+
+Pelajaran yang punya `pola:` memakai syarat ini sebagai ganti baris yang bertanda *:
+
+| Bagian | Syarat |
+|---|---|
+| Panjang | 100–650 kata materi. Soal, contoh, cek, tebakan, dan hasil simulasi tidak dihitung |
+| Paragraf berturut-turut | paling banyak 50 kata sebelum ada gambar, alat, kotak, daftar, atau rumus |
+| Gambar, alat, dan latihan | paling sedikit 3, dan paling sedikit 1 bisa dicoba: alat, simulasi, tebakan, atau contoh bertahap |
+| Cek pemahaman | paling sedikit 2 |
+| Contoh berlangkah | ada kalau pelajarannya punya kartu rumus |
+| Cerita penemuan | satu per bab, kecuali mapel bahasa |
 
 ### Mengubah bab lama menjadi naskah
 

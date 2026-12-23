@@ -433,7 +433,7 @@ def teks(x):
         yield x
     elif isinstance(x, dict):
         for k, v in x.items():
-            if k not in ("src", "id", "type"):
+            if k not in ("src", "id", "type", "svg"):
                 yield from teks(v)
     elif isinstance(x, list):
         for v in x:
@@ -466,13 +466,18 @@ def main():
                 keluar.append(f"{'SALAH' if hasil == 'salah' else 'lihat'}  {alamat} · {tempat}\n       {isi.strip()}")
         for L in json.loads(p.read_text(encoding="utf-8")).get("lessons", []):
             for b in L.get("blocks", []):
-                pesan = periksa_kunci(b)
-                if pesan is not None:
-                    catat("salah" if "sama" in pesan else "lihat" if pesan else "benar", L["id"], f"{pesan}: {b.get('question', '')[:110]}")
+                # soal ketiga di contoh bertahap diperiksa seperti contoh: jawabannya harus muncul di pembahasannya
+                tahap = [{"type": "example", "question": t["question"], "steps": [t.get("bahas", "")],
+                          "answer": "\\(" + t["jawab"].split("|")[0].strip().replace(",", "{,}") + "\\)"} for t in b.get("tahap", []) if t.get("jawab")]
+                for x in [b, *tahap]:
+                    pesan = periksa_kunci(x)
+                    if pesan is not None:
+                        catat("salah" if "sama" in pesan else "lihat" if pesan else "benar", L["id"], f"{pesan}: {x.get('question', '')[:110]}")
+            jebakan = {x["salah"] for b in L.get("blocks", []) if b.get("type") == "jebakan" for x in b["items"]}
             for t in teks(L.get("blocks", [])):
                 sengaja = {m.group(0) for sel in kolom_salah(t) for m in RUMUS.finditer(sel)}
                 for m in RUMUS.finditer(t):
-                    keliru = m.group(0) in sengaja or re.match(r"[^.<]{0,20}\b(salah|keliru)\b", t[m.end():])
+                    keliru = t in jebakan or m.group(0) in sengaja or re.match(r"[^.<]{0,20}\b(salah|keliru)\b", t[m.end():])
                     for hasil in periksa(polos(m[1] or m[2])):
                         if keliru:
                             hasil = {"salah": "benar", "beda": "benar", "benar": "salah"}.get(hasil, hasil)

@@ -12,8 +12,15 @@ const Blok = (() => {
     bersih: x => x,      // penyaring HTML
     rumus: x => x,       // perapi rumus; di browser rumus dirapikan setelah halaman tampil
     ukuran: () => '',    // atribut width dan height gambar, supaya halaman tidak melompat saat dimuat
+    // empat berikut hanya diganti contoh/buat.js, karena halaman contoh tidak punya bab
+    aset: null,          // (src, b) → alamat gambar
+    ikon: null,          // nama → <svg> ikon berwarna
+    sim: null,           // (nama, b) → alamat halaman simulasi 3D
+    penuh: () => '',     // nama alat 2D → alamat halaman penuhnya, atau ''
+    kunci: (nama, b) => b.id + '/' + nama,   // nama tebakan, simulasi, dan alat di catatan siswa
   };
   const atur = o => Object.assign(K, o);
+  const kunci = (nama, b) => K.kunci(nama, b);
 
   const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   const enc = path => path.split('/').map(encodeURIComponent).join('/');
@@ -53,6 +60,9 @@ const Blok = (() => {
     alert: '<circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/>',
     sigma: '<path d="M18 5H6l6 7-6 7h12"/>',
     info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
+    centang: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+    kembali: '<path d="M19 12H5M11 18l-6-6 6-6"/>',
+    penuh: '<path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/>',
     menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
     max: '<path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>',
     clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
@@ -72,6 +82,7 @@ const Blok = (() => {
 
   // ikon berwarna dari assets/ikon.svg (lihat js/ikon.js)
   const ikonMapel = m => I.svg(I.mapel(m), K.akar + 'assets/ikon.svg');
+  const ikon = nama => K.ikon ? K.ikon(nama) : I.svg(nama, K.akar + 'assets/ikon.svg');
   const ikonGrup = nama => { const g = I.grup(nama); return g && {nama: g, svg: I.svg(g, K.akar + 'assets/ikon.svg')}; };
   const ikonBab = (b, kelas) => I.kotak(I.bab(b.title, b.mapel), K.akar + 'assets/ikon.svg', kelas);
 
@@ -96,7 +107,7 @@ const Blok = (() => {
       .replace(SEL, (semua, buka, isi, tutup) => /class="[^"]*\b(unit|sym)\b/.test(buka) ? bungkus(semua, buka, isi, tutup) : semua);
   }
   // Alamat relatif dihitung dari folder bab, tautan ke pelajaran lain mengikuti bentuk alamat situs, tautan luar dibuka di tab baru.
-  const asset = (src, b) => /^(https?:)?\/\//i.test(src) ? src : src.startsWith('/') ? K.akar + src.slice(1) : K.akar + 'materi/' + enc(b.id) + '/' + enc(src);
+  const asset = (src, b) => K.aset ? K.aset(src, b) : /^(https?:)?\/\//i.test(src) ? src : src.startsWith('/') ? K.akar + src.slice(1) : K.akar + 'materi/' + enc(b.id) + '/' + enc(src);
   function tautan(html, b){
     return html.replace(/(<a\b[^>]*?\shref=")([^"]*)("[^>]*>)/gi, (_, awal, h, akhir) => {
       h = h.replace(/&amp;/g, '&');
@@ -143,11 +154,52 @@ const Blok = (() => {
   };
   const kepala = (ikon, teks) => `<div class="ct">${ic(ikon, 'width:16px;height:16px')}<span>${judul(teks)}</span></div>`;
 
+  /* ---------- kotak gaya baru: hanya di pelajaran yang punya "pola" ----------
+     Tombolnya diurus js/pelajaran.js, isi alat 2D digambar lewat js/alat.js. */
+  const px = u => `width:${u}px;height:${u}px`;
+  const foto = (x, b, malas = true) => `<img src="${esc(asset(x.src, b))}" alt="${esc(x.alt)}"${x.ukuran ? ` width="${x.ukuran[0]}" height="${x.ukuran[1]}"` : K.ukuran(x.src, b)}${malas ? ' loading="lazy"' : ''}>`;
+  const daftarMisi = (misi, b) => `<ul class="misi">${misi.map(m => `<li data-misi="${esc(m.k)}"><span class="cek">${ic('centang', px(14))}</span><span>${isi(m.t, b)}</span></li>`).join('')}</ul>`;
+  // [[jawaban|jawaban lain]] menjadi kolom isian
+  const isian = (html, ket) => html.replace(/\[\[([^\]]+)\]\]/g, (_, j) => { const a = j.split('|').map(x => x.trim()); return `<input class="isian" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" style="--n:${Math.max(3, ...a.map(x => x.length))}" data-jawab="${esc(a.join('|'))}" aria-label="${esc(ket)}">`; });
+  const tab = nama => `<div class="tahap" role="tablist">${nama.map((n, i) => `<button type="button" role="tab" aria-selected="${!i}">${n}</button>`).join('')}</div>`;
+  const panel = (i, html) => `<div role="tabpanel"${i ? ' class="hidden"' : ''}>${html}</div>`;
+
+  const BARU = {
+    tanya: (bl, b) => `<div class="tanya">${isi(bl.html, b)}</div>`,
+    cerita: (bl, b) => `<div class="cerita">${bl.panel.map(x => `<article class="panel">${foto(x, b)}<div><small>${esc(x.judul)}</small>${isi(x.html, b)}</div></article>`).join('')}</div><p class="ket">Gambarnya ilustrasi, bukan foto. ${isi(bl.sumber, b)}</p>`,
+    // siswa menebak dulu; hasilnya baru terbuka setelah dibuktikan atau diminta
+    tebak: (bl, b) => `<section class="card tebak" data-tebak="${esc(K.kunci(bl.id, b))}" data-benar="${bl.benar}"><div class="ct">${ikon('target')}<span>Tebakanmu dulu</span></div><div class="qq prose">${isi(bl.question, b)}</div>
+      <div class="opts">${bl.options.map((t, i) => `<button type="button" class="opt" aria-pressed="false"><span class="k">${'ABCDEF'[i]}</span><span>${isi(t, b)}</span></button>`).join('')}</div>
+      <p class="simpan" aria-live="polite">Belum yakin juga tidak apa-apa. Pilih yang paling masuk akal.</p>
+      <div class="buka hidden"><div class="fb ok prose hidden" data-hasil="1"><b>Tebakanmu benar.</b> ${isi(bl.terbukti, b)}</div><div class="fb no prose hidden" data-hasil="0"><b>Ternyata bukan itu.</b> ${isi(bl.meleset, b)}</div></div></section>`,
+    lab: (bl, b) => `<section class="card lab" data-lab="${esc(K.kunci(bl.nama, b))}"><a class="lab-foto" href="${esc(K.sim ? K.sim(bl.nama, b) : asset('sim/' + bl.nama + '.html', b))}">${foto(bl, b)}<span class="btn primary">Buka simulasi ${ic('arrow', px(18))}</span></a>
+      <div class="lab-isi"><h3>${judul(bl.title)}</h3><div class="prose">${isi(bl.html, b)}</div>
+      ${daftarMisi(bl.misi, b)}
+      <details class="hasil"><summary>Tidak bisa membuka simulasinya? Ini yang akan kamu temukan</summary><div class="prose">${isi(bl.hasil, b)}</div></details></div></section>`,
+    alat(bl, b){
+      const penuh = K.penuh(bl.nama);
+      return `<section class="card alat" data-alat="${esc(bl.nama)}"${bl.misi ? ` data-lab="${esc(K.kunci(bl.nama, b))}"` : ''}><div class="alat-h"><b>${judul(bl.title)}</b>${penuh ? `<a class="penuh" href="${esc(penuh)}" aria-label="Buka di layar penuh, lengkap dengan misinya">${ic('penuh', px(16))}<span>Layar penuh</span></a>` : ''}</div><div class="alat-isi"><p class="muted">Bagian ini butuh JavaScript.</p></div>${bl.misi ? daftarMisi(bl.misi, b) : ''}${bl.caption ? `<div class="cap prose">${isi(bl.caption, b)}</div>` : ''}</section>`;
+    },
+    nyata: (bl, b) => `<div class="nyata">${bl.items.map(x => `<article class="card">${x.src ? foto(x, b) : `<span class="mp">${ikon(x.ikon)}</span>`}<div><h3>${isi(x.judul, b)}</h3>${isi(x.html, b)}</div></article>`).join('')}</div>`,
+    bertahap: (bl, b) => `<section class="card bertahap">${tab(['Lihat', 'Lengkapi', 'Coba sendiri'].map((n, i) => `<i>${i + 1}</i>${n}`))}${bl.tahap.map((x, i) => panel(i, `<h3>${isi(x.judul, b)}</h3>${x.svg || ''}<div class="qq prose">${isi(x.question, b)}</div>
+        ${x.steps ? `<ol class="steps">${x.steps.map(s => `<li><div class="prose">${isian(isi(s, b), 'Isi yang kosong')}</div></li>`).join('')}</ol>` : ''}
+        ${x.jawab ? `<div class="jawab"><label>Jawabanmu <input class="isian besar" type="text" inputmode="decimal" autocomplete="off" data-jawab="${esc(x.jawab)}"> ${esc(x.satuan)}</label><button type="button" class="btn primary sm" data-periksa>Periksa</button></div>
+          <div class="fb no prose hidden" aria-live="polite"><b>Belum tepat.</b> <span data-umum>Periksa lagi langkahmu, lalu coba sekali lagi.</span></div>${(x.keliru || []).map(k => `<template data-keliru="${esc(k.jawab)}">${isi(k.html, b)}</template>`).join('')}
+          <div class="fb ok prose hidden"><b>Benar!</b> ${isi(x.bahas, b)}</div>` : ''}
+        ${i < 2 ? `<button type="button" class="btn sm" data-lanjut-tahap>${i ? 'Sekarang kerjakan sendiri' : 'Lanjut: lengkapi langkahnya'} ${ic('arrow', px(16))}</button>` : ''}`)).join('')}</section>`,
+    jebakan: (bl, b) => `<div class="jebakan">${bl.items.map(x => `<article class="card"><h3>${isi(x.judul, b)}</h3><div class="dua"><div class="sal"><small>Salah</small>${isi(x.salah, b)}</div><div class="ben"><small>Benar</small>${isi(x.benar, b)}</div></div>${x.html ? `<div class="prose">${isi(x.html, b)}</div>` : ''}</article>`).join('')}</div>`,
+    sisi: (bl, b) => `<section class="card sisi-tab">${tab(bl.items.map(x => esc(x.judul)))}${bl.items.map((x, i) => panel(i, `${x.svg || ''}<div class="prose">${isi(x.html, b)}</div>`)).join('')}</section>`,
+    svg: (bl, b) => `<figure class="gbr">${bl.svg}${bl.caption ? `<figcaption>${isi(bl.caption, b)}</figcaption>` : ''}</figure>`,
+    mentah: bl => bl.html,   // kotak yang masih khusus contoh/, sudah menjadi HTML di buat.js
+  };
+
   const BLOK = {
+    ...BARU,
     h: bl => { const t = bl.level === 3 ? 'h3' : 'h2'; return `<${t}>${judul(bl.text)}</${t}>`; },
     heading: (bl, b) => BLOK.h(bl, b),
     text: (bl, b) => `<div class="prose">${isi(bl.html, b)}</div>`,
     image(bl, b){
+      if(bl.foto) return `<figure class="foto">${foto(bl, b, false)}${bl.caption ? `<figcaption>${isi(bl.caption, b)}</figcaption>` : ''}</figure>`;
       const lebar = bl.width ? ` style="width:${esc(typeof bl.width === 'number' ? bl.width + 'px' : bl.width)}"` : '';
       return `<figure class="img${bl.asli ? ' asli' : ''}"><img src="${esc(asset(bl.src, b))}" alt="${esc(bl.alt)}" loading="lazy"${K.ukuran(bl.src, b)}${lebar}>${bl.caption ? `<figcaption>${isi(bl.caption, b)}</figcaption>` : ''}</figure>`;
     },
@@ -217,24 +269,33 @@ const Blok = (() => {
   // Hanya menautkan ke PDF di server Kemendikdasmen; bukunya sendiri tidak boleh disebarluaskan.
   const tombolBuku = k => `<a class="btn sm unduh" href="${esc(k.url)}" target="_blank" rel="noopener" title="${esc(k.judul)}. PDF dari Kemendikdasmen, terbuka di tab baru.">${ic('download', 'width:16px;height:16px')}Unduh buku resmi<small>PDF ${esc(k.mb)} MB</small></a>`;
 
+  /* Pelajaran gaya baru: tautan ke tiap bagian, lalu isinya. Daftar bloknya tetap rata;
+     blok "bagian" menandai awal satu bagian. */
+  function isiBagian(L, b){
+    const bagian = []; for(const x of L.blocks || []) if(x.type === 'bagian') bagian.push({...x, id: slug(x.nama), isi: []}); else if(bagian.length) bagian[bagian.length - 1].isi.push(x);
+    return `<nav class="peta" aria-label="Bagian halaman">${bagian.map(x => `<a href="#${x.id}">${esc(x.nama)}</a>`).join('')}</nav>
+<div class="blocks">${bagian.map(x => `<section class="bagian${x.utama ? ' utama' : ''}" id="${x.id}"><p class="label"><span class="mp">${ikon(x.ikon)}</span>${esc(x.nama)}</p><h2>${isi(x.judul, b)}</h2>
+${x.isi.map(y => BLOK[y.type] ? BLOK[y.type](y, b) : '').join('\n')}</section>`).join('\n')}`;   // </div> ditutup pemanggilnya, sesudah kartu kuis
+  }
+
   // isi satu pelajaran
   function pelajaran(b, idx){
     const L = b.lessons[idx];
     if(!L) return '<p class="muted">Bab ini belum punya pelajaran.</p>';
     const jenis = kindOf(L.kind), bl = L.blocks || [], akhir = idx === b.lessons.length - 1;
-    const kepalaHalaman = `<div class="lesson-h"><small>${ic(jenis.icon, 'width:15px;height:15px')}<span>Bab ${esc(b.no)} · ${esc(b.title)} · Pelajaran ${idx + 1} dari ${b.lessons.length}</span></small><h1>${judul(L.title)}</h1><div class="meta"><span class="pill">${jenis.label}</span>${L.duration ? `<span class="pill">${ic('clock', 'width:13px;height:13px')}${esc(L.duration)}</span>` : ''}${b.buku ? tombolBuku(b.buku) : ''}</div></div>`;
+    const kepalaHalaman = `<div class="lesson-h"><small>${ic(jenis.icon, 'width:15px;height:15px')}<span>Bab ${esc(b.no)} · ${esc(b.title)} · Pelajaran ${idx + 1} dari ${b.lessons.length}</span></small><h1>${judul(L.title)}</h1>${L.pola ? `<p class="ringkas">${judul(L.ringkas)}</p>` : ''}<div class="meta"><span class="pill">${jenis.label}</span>${L.duration ? `<span class="pill">${ic('clock', 'width:13px;height:13px')}${esc(L.duration)}</span>` : ''}${b.buku ? tombolBuku(b.buku) : ''}</div></div>`;
     const draf = b.status === 'lengkap' ? '' : `<div class="draft" style="margin-bottom:20px">${ic('info')}<div><b>Materi masih draf.</b> Isi halaman ini adalah contoh sementara dan akan diganti. Kuis bab ini sudah bisa dikerjakan.</div></div>`;
-    let blok = bl.map(x => BLOK[x.type] ? BLOK[x.type](x, b) : '').join('\n');
+    let blok = L.pola ? isiBagian(L, b) : '<div class="blocks">' + bl.map(x => BLOK[x.type] ? BLOK[x.type](x, b) : '').join('\n');
     if(akhir && b.kuis.length && !bl.some(x => x.type === 'kuis')) blok += kartuKuis(b);   // akhir bab: ajak mengerjakan kuis
     const pindah = (l, cls, label) => `<a class="${cls}" href="${esc(babUrl(b.id, l.id))}"><small>${label}</small><b>${judul(l.title)}</b></a>`;
     const sebelum = idx > 0 ? pindah(b.lessons[idx - 1], 'prev', '← Sebelumnya') : '<span></span>';
     const sesudah = !akhir ? pindah(b.lessons[idx + 1], 'next', 'Berikutnya →')
       : b.kuis[0] ? `<a class="next" href="${esc(kuisLink(b.kuis))}"><small>Selesai membaca? →</small><b>${b.kuis.length > 1 ? 'Pilih ' + jenisIsi(b.kuis) + ' bab ini' : 'Kerjakan kuis bab ini'}</b></a>` : '';
-    return `${kepalaHalaman}${draf}<div class="blocks">${blok}</div><nav class="pager">${sebelum}${sesudah}</nav>`;
+    return `${kepalaHalaman}${draf}${blok}</div><nav class="pager">${sebelum}${sesudah}</nav>`;
   }
 
-  return {atur, esc, enc, slug, alamat, babUrl, courseUrl, kuisLink, jenisIsi, paketInfo, kelompokOf, kelasLabel,
-    IKON, ic, ikonMapel, ikonBab, ikonGrup, sprite, kindOf, JENIS: Object.keys(BLOK), KARTU: Object.keys(KARTU), bungkusSel, ruas, judulHalaman, samping, pelajaran};
+  return {atur, kunci, esc, enc, slug, alamat, babUrl, courseUrl, kuisLink, jenisIsi, paketInfo, kelompokOf, kelasLabel,
+    IKON, ic, px, ikonMapel, ikonBab, ikonGrup, sprite, kindOf, JENIS: Object.keys(BLOK), KARTU: Object.keys(KARTU), bungkusSel, ruas, judulHalaman, samping, isi, isian, foto, daftarMisi, isiBagian, pelajaran};
 })();
 
 if(typeof module !== 'undefined') module.exports = Blok;

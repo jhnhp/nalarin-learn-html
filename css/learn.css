@@ -453,3 +453,249 @@ footer.foot a{color:inherit}
   .var-table th,.var-table td{border:1px solid #ccc!important;background:#fff!important;color:#000!important;padding:4px 6px!important}
   .katex{color:#000!important}
 }
+
+/* ==================== pelajaran gaya baru ====================
+   Berlaku untuk pelajaran yang punya "pola:" di kepala naskahnya (body.baru) dan halaman simulasinya (body.baru.simulasi).
+   Dipakai juga oleh contoh/. Pelajaran lama tidak tersentuh. */
+:root:has(.baru){scroll-padding-top:76px}
+@media (prefers-reduced-motion:no-preference){
+  :root:has(.baru){scroll-behavior:smooth}
+}
+.baru h3{line-height:1.3}
+:is(.baru,.baru *)[data-mapel="IPA"]{--angka:color-mix(in srgb,var(--t) 80%,#000)}   /* hijau IPA terlalu terang untuk angka putih kecil */
+.baru .side .ctx{color:color-mix(in srgb,var(--c) 70%,var(--ink))}
+
+/* ---------- kerangka pelajaran ---------- */
+.baru .lesson-h small{color:color-mix(in srgb,var(--c) 70%,var(--ink))}
+.baru .lesson-h .ringkas{font-size:18px;color:var(--muted);line-height:1.55;margin:4px 0 0;max-width:62ch;text-wrap:pretty}
+.baru .lesson-h .ringkas + .meta{margin-top:14px}
+.baru .peta{display:none}
+@media (max-width:900px){
+  .baru .peta{display:flex;gap:6px;overflow-x:auto;margin:18px -16px 0;padding:2px 16px 6px;scrollbar-width:none}
+  .baru .peta::-webkit-scrollbar{display:none}
+  .baru .peta a{flex:none;padding:8px 13px;border-radius:999px;border:1px solid var(--line-2);background:var(--surface);color:var(--ink);font-size:14px;font-weight:600;text-decoration:none}
+}
+.baru .blocks > .bagian{margin:44px 0 0;scroll-margin-top:76px}
+.baru .blocks > .bagian:first-child{margin-top:26px}
+.baru .bagian > *{margin-bottom:20px}
+.baru .bagian > *:last-child{margin-bottom:0}
+.baru .bagian > h2{margin-top:0;margin-bottom:14px;font-size:clamp(23px,3.4vw,29px);line-height:1.18}
+.baru .label{display:flex;align-items:center;gap:9px;font-weight:700;font-size:14.5px;color:color-mix(in srgb,var(--c) 70%,var(--ink));margin-bottom:8px!important}
+.baru .label .mp{width:28px;height:28px;border-radius:9px}
+.baru .label .mp svg{width:18px;height:18px}
+.baru .bagian .katex{font-size:1.1em}
+.baru .lesson-h + .blocks{margin-top:0}
+
+/* ---------- gambar ---------- */
+.baru figure.foto{margin:0 0 20px}
+.baru figure.foto img{display:block;width:100%;height:auto;border-radius:18px}
+.baru figure.foto figcaption,.baru .gbr figcaption{font-size:14px;color:var(--muted);margin-top:8px}
+.baru figure.gbr{margin:0 0 20px}
+.baru .gbr svg,.baru .card svg.gambar{display:block;width:100%;height:auto;max-width:560px;margin:0 auto}
+.baru svg text{font-family:var(--font)}
+.baru .tanya{font-family:var(--display);font-weight:700;font-size:clamp(19px,2.6vw,22px);line-height:1.4;letter-spacing:-.01em;padding:18px 20px;border-radius:16px;background:color-mix(in srgb,var(--c) 11%,var(--surface));text-wrap:balance}
+.baru .tanya p{margin:0}
+
+/* ---------- cerita ---------- */
+.baru .cerita{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:12px!important}
+.baru .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.baru .panel img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.baru .panel > div{padding:14px 16px 16px;font-size:15.5px;line-height:1.55}
+.baru .panel small{display:block;font-weight:700;font-size:13.5px;color:color-mix(in srgb,var(--c) 82%,var(--ink));margin-bottom:4px}
+.baru .panel p{margin:0;text-wrap:pretty}
+.baru .ket{font-size:13.5px;color:var(--muted)}
+.baru .ket a{color:inherit;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent);text-underline-offset:2px}
+@media (max-width:640px){
+  .baru .cerita{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-16px;padding:2px 16px 14px;gap:12px}
+  .baru .panel{flex:0 0 82%;scroll-snap-align:center}
+}
+
+/* ---------- kotak umum ---------- */
+.baru .bagian .card{overflow:hidden}
+.baru .card > .ct{display:flex;align-items:center;gap:9px;font-weight:700;font-size:15px;margin-bottom:10px;color:var(--ink)}
+.baru .card > .ct svg.ik{width:20px;height:20px;color:var(--t);--i2:color-mix(in srgb,var(--t) 45%,#fff)}
+.baru :is(.tebak,.bertahap,.sisi-tab){padding:20px}
+.baru .qq{margin-bottom:14px}
+.baru .opt[aria-pressed="true"]{border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,var(--surface))}
+.baru .opt[aria-pressed="true"] .k{background:var(--angka,var(--t));color:#fff}
+.baru .simpan{font-size:14px;color:var(--muted);margin-top:12px}
+.baru .simpan button{font-weight:600;color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+.baru details.hasil{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.baru details.hasil summary{cursor:pointer;font-weight:600;font-size:15px;color:var(--accent)}
+.baru details.hasil[open] summary{margin-bottom:10px}
+.baru .isian{width:calc(var(--n,4)*.78ch + 30px);min-width:64px;height:38px;padding:0 10px;border-radius:10px;border:1.5px solid var(--line-2);background:var(--surface);color:var(--ink);font:inherit;font-weight:600;text-align:center;vertical-align:middle}
+.baru .isian.besar{width:110px;height:46px;font-size:18px;margin:0 6px}
+.baru .isian.ok{border-color:var(--ok);background:var(--ok-soft)}
+.baru .isian.no{border-color:var(--bad);background:var(--bad-soft)}
+
+/* ---------- simulasi: gambar + misi + tombol ---------- */
+.baru .lab-foto{position:relative;display:block;background:#0b1026}
+.baru .lab-foto img{display:block;width:100%;height:auto}
+.baru .lab-foto .btn{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);white-space:nowrap}
+.baru .lab-foto:hover .btn{background:var(--brand-hover)}
+.baru .lab-isi{padding:20px}
+.baru .lab-isi h3{font-family:var(--display);font-size:20px;font-weight:800;letter-spacing:-.01em;margin-bottom:6px}
+.baru .misi{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+.baru .misi li{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.45}
+.baru .misi .cek{width:22px;height:22px;border-radius:50%;border:2px solid var(--line-2);display:grid;place-items:center;flex:none;margin-top:0;color:transparent}
+.baru .misi .cek svg{stroke-width:3.4}
+.baru .misi li.sudah .cek{background:var(--ok);border-color:var(--ok);color:#fff}
+.baru .misi li.sudah > span:last-child{color:var(--muted)}
+
+/* ---------- alat 2D di halaman ---------- */
+.baru .alat-h{padding:16px 20px 0;font-size:16px}
+.baru .alat-isi{padding:12px 20px 18px}
+.baru .alat .cap{padding:14px 20px;border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
+.baru .alat svg.bidang{display:block;width:100%;height:auto;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.baru .geser{display:grid;gap:10px 22px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));margin-top:14px}
+.baru .geser label{display:grid;grid-template-columns:1fr auto;font-size:15px;font-weight:600;gap:2px 10px;align-items:baseline}
+.baru .geser output{font-variant-numeric:tabular-nums;font-weight:700}
+.baru input[type=range]{accent-color:var(--t);width:100%;height:28px;margin:0;grid-column:1/-1;cursor:pointer}
+:root[data-theme="dark"] .baru input[type=range]{accent-color:var(--c)}
+.baru .deret{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+.baru .angka{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:14px}
+.baru .angka > div{background:var(--surface-2);border-radius:12px;padding:10px 14px;font-size:14px;color:var(--muted)}
+.baru .angka b{display:block;font-family:var(--display);font-size:21px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.baru .tabel{width:100%;border-collapse:collapse;font-size:15px;margin-top:14px;font-variant-numeric:tabular-nums}
+.baru .tabel th{font-size:13.5px;color:var(--muted);text-align:left;font-weight:600}
+.baru .tabel :is(th,td){padding:7px 10px;border-bottom:1px solid var(--line)}
+.baru .tabel td:not(:first-child),.baru .tabel th:not(:first-child){text-align:right}
+.baru .kabar{margin-top:14px;padding:12px 14px;border-radius:12px;font-size:15px;background:var(--surface-2)}
+.baru .kabar.ok{background:var(--ok-soft)}
+.baru .kabar.no{background:var(--bad-soft)}
+.baru .segmen{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:12px;background:var(--surface-2)}
+.baru .segmen button{padding:8px 13px;border-radius:9px;font-weight:600;font-size:14.5px}
+.baru .segmen button[aria-pressed="true"]{background:var(--surface);box-shadow:0 1px 3px rgba(10,15,44,.16);color:color-mix(in srgb,var(--c) 85%,var(--ink))}
+
+/* ---------- dunia nyata ---------- */
+.baru .nyata{display:grid;gap:14px}
+.baru .nyata article{display:grid;grid-template-columns:auto 1fr;gap:16px;padding:18px;align-items:start}
+.baru .nyata .mp{width:44px;height:44px;border-radius:13px}
+.baru .nyata .mp svg{width:28px;height:28px}
+.baru .nyata h3{font-size:17px;margin-bottom:4px}
+.baru .nyata p{margin:0;font-size:15.5px}
+.baru .nyata p + p{margin-top:8px}
+
+/* ---------- contoh bertahap dan tab ---------- */
+.baru .tahap{display:flex;gap:6px;margin:-4px 0 18px;padding-bottom:14px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.baru .tahap button{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:11px;font-weight:700;font-size:15px;color:var(--muted);white-space:nowrap;flex:none}
+.baru .tahap button i{font-style:normal;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:13px;background:var(--surface-2)}
+.baru .tahap button[aria-selected="true"]{background:color-mix(in srgb,var(--c) 12%,transparent);color:color-mix(in srgb,var(--c) 68%,var(--ink))}
+.baru .tahap button[aria-selected="true"] i{background:var(--angka,var(--t));color:#fff}
+.baru .bertahap h3,.baru .sisi-tab h3{font-size:18px;margin:0 0 8px}
+.baru .bertahap svg.gambar,.baru .sisi-tab svg.gambar{margin-bottom:16px}
+.baru .bertahap .steps{margin-bottom:16px}
+.baru .bertahap .steps > li > div{overflow:visible}
+.baru .jawab{display:flex;flex-wrap:wrap;gap:12px;align-items:center;font-weight:600}
+
+/* ---------- jebakan ---------- */
+.baru .jebakan{display:grid;gap:14px}
+.baru .jebakan article{padding:18px 20px}
+.baru .jebakan h3{font-size:17px;margin-bottom:10px}
+.baru .dua{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.baru .dua > div{border-radius:12px;padding:10px 14px;font-size:16px}
+.baru .dua small{display:block;font-weight:700;font-size:13px;margin-bottom:2px}
+.baru .sal{background:var(--bad-soft)}
+.baru .ben{background:var(--ok-soft)}
+.baru .sal small{color:color-mix(in srgb,var(--bad) 80%,var(--ink))}
+.baru .ben small{color:color-mix(in srgb,var(--ok) 78%,var(--ink))}
+@media (max-width:480px){
+  .baru .dua{grid-template-columns:1fr}
+}
+
+/* jawaban yang salah bergoyang sebentar */
+.baru .goyang{animation:goyang .3s}
+@keyframes goyang{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+@media (prefers-reduced-motion:reduce){
+  .baru .goyang{animation:none}
+}
+
+/* ---------- halaman simulasi ---------- */
+.simulasi{height:100dvh;overflow:hidden}
+.simulasi .hbar{max-width:none}
+.simulasi .nama{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.simulasi main{flex:1;min-height:0;display:grid;grid-template-columns:1fr 380px}
+.baru .panggung{position:relative;min-width:0;min-height:0;overflow:hidden;background:#0b1026}
+.baru .panggung canvas{display:block;width:100%;height:100%;touch-action:none;outline:none}
+.baru .muat{position:absolute;inset:0;display:grid;place-items:center;color:#c9d2f5;font-weight:600;padding:24px;text-align:center;z-index:4}
+.baru .panel-kendali{border-left:1px solid var(--line);background:var(--surface);overflow:auto;padding:20px;display:grid;gap:20px;align-content:start}
+.baru .panel-kendali h2{font-size:16px;font-weight:700}
+.baru .panel-kendali .misi{margin-top:10px}
+.baru .panel-kendali .geser{grid-template-columns:1fr;margin-top:0}
+.baru .panel-kendali .pembuka{font-size:15px;color:var(--muted)}
+#kendali{display:grid;gap:16px}
+#kendali:empty,.baru #catatan:empty{display:none}
+.baru .tebakanku{font-size:15px;padding:14px 16px;border-radius:14px;background:var(--surface-2)}
+.baru .tebakanku.ok{background:var(--ok-soft)}
+.baru .tebakanku.no{background:var(--bad-soft)}
+.baru .label3d{position:absolute;left:0;top:0;z-index:3;pointer-events:none;font-size:13.5px;font-weight:600;line-height:1.25;color:#fff;background:rgba(8,12,34,.78);padding:4px 9px;border-radius:8px;white-space:nowrap;transform:translate(-50%,-50%)}
+.baru .label3d.tekan{pointer-events:auto;cursor:pointer}
+.baru .label3d.tekan::after{content:"";position:absolute;inset:-7px -5px}   /* daerah ketuknya lebih besar daripada kotaknya */
+.baru .petunjuk3d{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:3;color:#fff;background:rgba(8,12,34,.72);font-size:14px;font-weight:500;padding:8px 14px;border-radius:999px;pointer-events:none;transition:opacity .4s;white-space:nowrap}
+.baru .panggung .sisip{position:absolute;z-index:3;border-radius:16px;overflow:hidden;background:rgba(8,12,34,.82);color:#fff;font-size:13.5px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+@media (max-width:860px) and (orientation:portrait),(max-width:600px){
+  .simulasi{height:auto;overflow:auto;min-height:100dvh}
+  .simulasi main{display:block}
+  .baru .panggung{height:54dvh;min-height:320px;position:sticky;top:61px;z-index:5}
+  .baru .panel-kendali{border-left:0;overflow:visible;padding:16px 16px 40px;gap:18px}
+  .baru .panel-kendali .pembuka{display:none}
+  .simulasi .btn.sm span{display:none}
+  .simulasi .nama{font-size:15px}
+}
+
+/* judul di dalam kartu tidak memakai jarak atas milik .blocks h3 */
+.baru .blocks :is(.nyata,.lab-isi,.jebakan,.bertahap,.sisi-tab) h3{margin-top:0}
+@media (max-width:480px){
+  .baru .bertahap .tahap{gap:0}
+  .baru .bertahap .tahap button{padding:8px 7px;font-size:13.5px;gap:5px}
+  .baru .bertahap .tahap button i{width:21px;height:21px;font-size:12.5px}
+}
+
+/* ---------- grafik: warna garis (lolos pemeriksa buta warna di kedua tema) ---------- */
+:root{--w-d:#2447f9;--w-s:#0f8f7a;--w-h:#c2410c}
+:root[data-theme="dark"]{--w-d:#6b84ff;--w-s:#1fa38a;--w-h:#ea7a2f}
+.baru .kunci{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;font-weight:600;margin:12px 0 4px}
+.baru .kunci span{display:inline-flex;align-items:center;gap:7px}
+.baru .kunci i{width:20px;height:3px;border-radius:2px;background:var(--w)}
+.baru .saklar{display:inline-flex;align-items:center;gap:9px;font-size:15px;font-weight:600;cursor:pointer;min-height:32px}
+.baru .saklar input{width:20px;height:20px;accent-color:var(--t);margin:0}
+.baru .grafik{position:relative}
+
+/* tabel di HP */
+@media (max-width:480px){
+  .baru .prose :is(th,td){padding:7px 8px;font-size:14px}
+  .baru .prose table:has(th:nth-child(6)) :is(th,td){padding:7px 3px;font-size:12.5px}
+  .baru .sisi-tab .tahap{gap:0}
+  .baru .sisi-tab .tahap button{padding:8px;font-size:13.5px}
+}
+.baru .bagian .alat{overflow:clip}
+.baru .alat-h{display:flex;justify-content:space-between;align-items:baseline;gap:14px}
+
+/* kabar saat satu misi selesai, dan tautan di bawah panel */
+.baru .rayakan{position:fixed;left:calc(50vw - 190px);top:77px;z-index:6;display:flex;gap:11px;align-items:center;width:max-content;max-width:min(440px,calc(100vw - 28px));padding:11px 18px 11px 12px;border-radius:16px;background:var(--surface);color:var(--ink);border:1px solid var(--line-2);box-shadow:0 14px 40px rgba(6,10,40,.28);font-size:14.5px;line-height:1.4;opacity:0;visibility:hidden;transform:translate(-50%,-14px);transition:opacity .25s,transform .25s,visibility .25s}
+.baru .rayakan.tampak{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.baru .rayakan b{display:block;font-size:15px}
+.baru .rayakan .cek{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--ok);color:#fff;flex:none}
+.baru .rayakan .cek svg{width:18px!important;height:18px!important;stroke-width:3.2}
+@media (prefers-reduced-motion:reduce){
+  .baru .rayakan{transition:none}
+}
+.baru .lanjut-sim{display:grid;gap:2px;border-top:1px solid var(--line);padding-top:14px;font-size:15px;font-weight:600}
+.baru .lanjut-sim a{color:inherit;text-decoration:none;padding:7px 0}
+.baru .lanjut-sim a:hover{text-decoration:underline}
+.baru .lanjut-sim a:first-child{color:var(--accent)}
+@media (max-width:860px) and (orientation:portrait),(max-width:600px){
+  .baru .rayakan{left:50%;top:71px}
+}
+
+/* HP dipegang miring: gambar di kiri, misi dan tombol di kanan, kepala halaman lebih tipis */
+@media (min-width:601px) and (max-width:960px) and (orientation:landscape) and (max-height:520px){
+  .simulasi .hbar{padding-block:4px;min-height:0;height:48px}
+  .simulasi main{grid-template-columns:1fr 296px}
+  .simulasi .btn.sm span{display:none}
+  .baru .panel-kendali{padding:14px 14px 20px;gap:16px}
+  .baru .panel-kendali .pembuka{display:none}
+  .baru .panggung{min-height:0}
+  .baru .petunjuk3d{bottom:8px;font-size:13px;padding:6px 12px}
+  .baru .rayakan{left:calc(50vw - 148px);top:56px}
+}

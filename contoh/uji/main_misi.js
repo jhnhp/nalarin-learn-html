@@ -2,11 +2,11 @@
    Simulasi baru di aset/main.js wajib ditambah langkahnya di sini.
    Keadaan awal harus kosong, dan tombol contoh cepat tidak boleh langsung menyelesaikan misi. */
 const MAIN = require('../aset/main.js').map(x => x.id);
-const BANTU = `const tunggu=ms=>new Promise(r=>setTimeout(r,ms)),$=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
+const BANTU = `let akar=document,lab=document.body.dataset.lab;const tunggu=ms=>new Promise(r=>setTimeout(r,ms)),$=(s,e=akar)=>e.querySelector(s),$$=(s,e=akar)=>[...e.querySelectorAll(s)];
 const geser=(i,v)=>{const r=typeof i==='number'?$$('input[type=range]')[i]:$$('label').find(l=>l.textContent.includes(i)).querySelector('input');r.value=v;r.dispatchEvent(new Event('input',{bubbles:true}))};
 const tombol=(t,n=0)=>{const b=$$('button').filter(x=>x.textContent.trim().startsWith(t))[n];if(!b)throw new Error('tidak ada tombol '+t);b.click()};
 const centang=t=>$$('input[type=checkbox]').find(c=>c.closest('label').textContent.includes(t)).click();
-const misi=()=>((JSON.parse(localStorage.getItem('nalarin:contoh')||'{}').misi||{})[document.body.dataset.lab]||[]);
+const misi=()=>((JSON.parse(localStorage.getItem('nalarin:latihan')||'{}').misi||{})[lab]||[]);
 const L=[];const harap=async(n,...k)=>{for(let i=0;i<40&&!k.every(x=>misi().includes(x));i++)await tunggu(150);const kurang=k.filter(x=>!misi().includes(x));if(kurang.length)L.push(n+': belum tercentang '+kurang.join(', '))};
 const kosong=async n=>{await tunggu(600);if(misi().length)L.push(n+': sudah tercentang '+misi().join(', '))};`;
 const LANGKAH = {
@@ -26,5 +26,11 @@ const LANGKAH = {
   ipa: `geser(0,4);await harap('hari ke-4','sabit');geser(0,14.8);await harap('hari ke-14,8','purnama');geser(0,0);await harap('hari ke-0','gelap');`,
 };
 const alat = id => { if(!LANGKAH[id]) return `'langkah untuk "${id}" belum ditulis di uji/main_misi.js'`;
-  return `(async()=>{${BANTU} localStorage.removeItem('nalarin:contoh');await kosong('keadaan awal');try{${LANGKAH[id]}}catch(e){L.push('GALAT '+e.message)}const s=$$('.misi [data-misi]'),n=s.filter(x=>x.classList.contains('sudah')).length;L.push((L.length||n!==s.length?'KURANG ':'LENGKAP ')+n+' dari '+s.length);return L.join('\\n')})()`; };
-module.exports = {MAIN, alat};
+  return `(async()=>{${BANTU} localStorage.removeItem('nalarin:latihan');await kosong('keadaan awal');try{${LANGKAH[id]}}catch(e){L.push('GALAT '+e.message)}const s=$$('.misi [data-misi]'),n=s.filter(x=>x.classList.contains('sudah')).length;L.push((L.length||n!==s.length?'KURANG ':'LENGKAP ')+n+' dari '+s.length);return L.join('\\n')})()`; };
+/* Alat dan simulasi di pelajaran Learn. Langkahnya di materi/<bab>/uji-alat.js:
+   {'<id pelajaran>' atau 'sim/<nama>': {'<nama alat>': 'langkah'}}. Tiap halaman dibuka di peramban yang catatannya masih kosong. */
+const learn = langkah => `(async()=>{${BANTU}${Object.entries(langkah).map(([nama, js]) => `
+  {akar=document.querySelector('[data-alat="${nama}"]')||document;lab=akar===document?document.body.dataset.lab:akar.dataset.lab;await kosong('${nama}, keadaan awal');try{${js}}catch(e){L.push('GALAT ${nama} '+e.message)}
+  const s=$$('.misi [data-misi]'),n=s.filter(x=>x.classList.contains('sudah')).length;if(n!==s.length||!n)L.push('${nama}: '+n+' dari '+s.length+' misi');}`).join('')}
+  return L.length?L.join('\\n')+'\\nKURANG':'LENGKAP'})()`;
+module.exports = {MAIN, alat, learn};

@@ -1,6 +1,6 @@
 # Halaman contoh
 
-Sepuluh halaman pelajaran dan halaman **Main simulasi** yang gayanya sudah disetujui pemilik (23 Desember 2026). Halaman ini patokan untuk semua bab yang ditulis ulang. Gayanya belum dipasang ke Learn; langkahnya ada di [rencana Kelas 7](../rencana/kelas-7.md#tahap-1-pasang-gayanya-ke-learn).
+Sepuluh halaman pelajaran dan halaman **Main simulasi** yang gayanya sudah disetujui pemilik (23 Desember 2026). Halaman ini patokan untuk semua bab yang ditulis ulang. Naskahnya dibaca `scripts/markdown.js`, bloknya digambar `js/blok.js`, dan tampilannya `css/learn.css`, sama dengan pelajaran Learn. Jadi perubahan di sana langsung berlaku di sini setelah `node buat.js`.
 
 - Daftar contoh: <https://jhnhp.github.io/nalarin-learn-html/contoh/>
 - Main simulasi: <https://jhnhp.github.io/nalarin-learn-html/contoh/main.html>
@@ -12,13 +12,13 @@ Jalankan dari folder `contoh/`. Perlu Node.js 22 atau lebih baru.
 | Perintah | Gunanya |
 |---|---|
 | `node buat.js` | Mengubah naskah menjadi halaman. Salah tulis dilaporkan dengan nama berkas dan nomor baris |
-| `node buat.js --segarkan` | Sama, ditambah menyalin ulang CSS dan logo dari Learn |
 | `node uji/cek.js` | Membuka semua halaman di lebar HP dan laptop, tema terang dan gelap, lalu memainkan semua misi |
 | `node uji/cek.js halaman matematika` | Hanya tampilan, hanya halaman yang namanya mengandung "matematika" |
 | `node uji/cek.js misi lemari` | Hanya misi, hanya simulasi "lemari" |
+| `node uji/cek.js learn IPA/04` | Tampilan dan misi pelajaran gaya baru di Learn yang alamatnya mengandung "IPA/04" |
 | `node uji/potret.js tugas.json` | Mengambil tangkapan layar. Isi `tugas.json` dijelaskan di baris pertama skripnya |
 
-Yang ada di `*.html`, `simulasi/*.html`, `aset/learn.css`, dan `aset/mapel.css` adalah hasil. Ubah sumbernya, lalu jalankan `node buat.js`.
+Yang ada di `*.html` dan `simulasi/*.html` adalah hasil. Ubah sumbernya, lalu jalankan `node buat.js`.
 
 Pemeriksa tidak tahu apakah halamannya enak dilihat, jadi tangkapan layarnya tetap harus dilihat.
 
@@ -26,12 +26,12 @@ Pemeriksa tidak tahu apakah halamannya enak dilihat, jadi tangkapan layarnya tet
 
 | Letak | Isi |
 |---|---|
-| `naskah/<id>.md` | Teks halaman. `naskah/pola.json` berisi susunan bagian untuk 15 kelompok mapel dan urutan halamannya |
+| `naskah/<id>.md` | Teks halaman. Susunan bagian untuk 15 kelompok mapel dan urutan halamannya ada di `../scripts/pola.json` |
 | `aset/gambar/` | Ilustrasi `.webp` dan diagram `.svg` |
 | `aset/alat/<skrip>.js` | Alat 2D yang menempel di pelajaran |
-| `simulasi/<id>.js` | Simulasi 3D. Kerangka bersamanya `simulasi/kerangka.js` |
+| `simulasi/<id>.js` | Simulasi 3D. Kerangka bersamanya `../js/sim3d.js`, bingkai halamannya `../scripts/halaman_sim.js` |
 | `aset/main.js` | Daftar Main simulasi dan misi alat 2D. Misi simulasi 3D ditulis di naskahnya |
-| `aset/contoh.css`, `aset/contoh.js` | Tampilan dan tombol halaman contoh |
+| `aset/contoh.css`, `aset/contoh.js` | Hanya daftar contoh, Main simulasi, dan kotak bahasa serta ekonomi yang belum dipasang di Learn |
 | `blender/` | Adegan ilustrasi (`adegan_*.py`) dan perkakasnya (`kit.py`) |
 | `uji/` | Pemeriksa. Langkah menyelesaikan tiap misi ada di `uji/main_misi.js` |
 
@@ -58,20 +58,10 @@ skrip: pythagoras
 
 Bagian ditulis `## NamaBagian | Judulnya`. Nama bagian mengikuti pola mapelnya. Bagian yang tidak cocok boleh dilewati, tetapi urutannya tidak ditukar.
 
-Kotak tambahan, dibuka `:::nama` dan ditutup `:::`:
+Kotak pelajarannya (`tanya`, `tebak`, `cerita`, `lab`, `alat`, `nyata`, `bertahap`, `jebakan`, `sisi`, `svg`) sama dengan di Learn, dan dijelaskan di [README Learn](../README.md#pelajaran-gaya-baru). Yang masih khusus halaman contoh:
 
 | Kotak | Isinya |
 |---|---|
-| `tanya` | Pertanyaan besar yang dijawab halaman itu |
-| `tebak <id>` | Pertanyaan, pilihan `- …` dengan satu `- * …` yang benar, lalu `terbukti:` dan `meleset:` |
-| `cerita` | Tiap panel `### Tahun · Tempat`, baris `gambar: berkas teks alternatif`, lalu teksnya. Panel terakhir `### Sumber` |
-| `lab <id> <foto> <Judul>` | Kartu simulasi 3D: `alt:`, kalimat pembuka, beberapa `misi: kunci \| kalimat`, lalu `### Hasil` untuk yang tidak bisa membukanya |
-| `alat <nama> <Judul>` | Alat 2D di dalam halaman. Isinya satu kalimat petunjuk |
-| `nyata` | Kartu contoh sehari-hari: `### Judul`, `ikon:` atau `gambar:`, lalu teks |
-| `bertahap` | Tepat tiga `###`: contoh jadi (langkah `1.`), langkah rumpang (`[[jawaban\|jawaban lain]]`), dan soal sendiri (`jawab:`, `satuan:`, beberapa `keliru: angka \| petunjuk`, `bahas:`). Boleh `gambar: berkas.svg` |
-| `jebakan` | Tiap `### Judul` punya `salah:`, `benar:`, lalu alasannya |
-| `sisi` | Satu kejadian dari beberapa sisi, satu tab per `###`, boleh `gambar: berkas.svg` |
-| `svg <berkas>` | Diagram yang warnanya ikut tema, diikuti keterangan |
 | `bacaan <Judul>` | Teks yang diketuk: `label: kunci=Pertanyaan; …`, `perintah:`, `catatan: kunci \| teks`, lalu teks berisi `{kunci: potongan}` |
 | `banding`, `teks <Judul>` | Teks yang dibandingkan (`###`, `nilai: baik`), dan bacaan biasa |
 | `tulis <id>` | Tugas menulis: `mulai:`, beberapa `periksa:`, lalu `---` dan contoh jadinya |
@@ -81,7 +71,7 @@ Kotak tambahan, dibuka `:::nama` dan ditutup `:::`:
 
 ## Menambah alat 2D
 
-1. Tulis `Alat.buat('nama', isi => { … })` di `aset/alat/<skrip>.js`. Perkakasnya ada di `aset/contoh.js`: `Alat.svg`, `Alat.el`, `Alat.tulis` (angka Indonesia), `Alat.seret`, dan `Alat.lapor` untuk memberi tahu keadaan alat.
+1. Tulis `Alat.buat('nama', isi => { … })` di `aset/alat/<skrip>.js`. Perkakasnya ada di `../js/alat.js`: `Alat.svg`, `Alat.el`, `Alat.tulis` (angka Indonesia), `Alat.seret`, dan `Alat.lapor` untuk memberi tahu keadaan alat.
 2. Lebar gambarnya 360 satuan, huruf minimal 12, dan warnanya memakai variabel CSS (`var(--ink)`, `var(--c)`, `var(--surface)`, dan seterusnya) supaya ikut tema.
 3. Semua kendali bisa dipakai dengan jari dan papan ketik.
 4. Kalau alatnya masuk Main simulasi, tambahkan tiga misi di `aset/main.js` dan langkah penyelesaiannya di `uji/main_misi.js`. Tidak ada misi yang selesai dengan sendirinya saat halaman dibuka.

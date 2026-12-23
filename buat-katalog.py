@@ -16,7 +16,8 @@ import json, os, re, sys, datetime
 ROOT = os.path.dirname(os.path.abspath(__file__))
 KUIS = os.path.join(ROOT, "Kuis")
 MATERI = os.path.join(ROOT, "materi")
-BLOCKS = {"h", "heading", "text", "image", "callout", "video", "sim", "check", "example", "cheatsheet", "kuis", "alur"}
+BLOCKS = {"h", "heading", "text", "image", "callout", "video", "sim", "check", "example", "cheatsheet", "kuis", "alur",
+          "bagian", "tanya", "tebak", "cerita", "lab", "alat", "nyata", "bertahap", "jebakan", "sisi", "svg"}   # baris ini hanya untuk pelajaran yang punya "pola"
 KINDS = {"artikel", "video", "simulasi", "latihan"}
 
 
@@ -134,9 +135,9 @@ def main():
             "title": bab.get("title") or title,
             "summary": bab.get("summary", ""),
             "status": bab.get("status", "draf"),
-            "sims": sum(1 for l in lessons for b in l.get("blocks") or [] if b.get("type") == "sim"),
+            "sims": sum(1 for l in lessons for b in l.get("blocks") or [] if b.get("type") in ("sim", "lab", "alat")),
             "lessons": [{"id": l.get("id"), "title": l.get("title"), "kind": l.get("kind", "artikel"),
-                         "duration": l.get("duration", "")} for l in lessons],
+                         "duration": l.get("duration", ""), **({"lama": l["lama"]} if l.get("lama") else {})} for l in lessons],
             "kuis": [{"title": k["title"], "path": k["path"], "questions": k["questions"]} for k in c["kuis"]],
         })
 

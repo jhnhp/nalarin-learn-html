@@ -15,7 +15,10 @@ BOOKS = ROOT / "buku.json"
 ALLOWED_BLOCKS = {
     "h", "heading", "text", "image", "callout", "video", "sim",
     "check", "example", "cheatsheet", "kuis", "alur",
+    # hanya di pelajaran yang punya "pola"
+    "bagian", "tanya", "tebak", "cerita", "lab", "alat", "nyata", "bertahap", "jebakan", "sisi", "svg",
 }
+SVG_ACTIVE = re.compile(r"<\s*(script|foreignObject)\b|\son[a-z]+\s*=|javascript\s*:|\b(?:href|src)=\"(?!#)", re.IGNORECASE)
 VIDEO_ID = re.compile(r"^[A-Za-z0-9_-]{11}$")
 DANGEROUS_HTML = re.compile(
     r"<\s*(script|iframe|object|embed|form|input|button|base|meta)\b|"
@@ -94,6 +97,10 @@ class Validator:
                 else:
                     lesson_ids.add(lesson_id)
 
+                script = lesson.get("skrip")
+                if script and not (folder / "alat" / f"{script}.js").is_file():
+                    self.error(lesson_where, f"alat/{script}.js tidak ditemukan")
+
                 blocks = lesson.get("blocks", [])
                 if not isinstance(blocks, list):
                     self.error(lesson_where, '"blocks" harus berupa array')
@@ -142,6 +149,8 @@ class Validator:
                             elif not asset_path.is_file():
                                 self.error(block_where, f"aset tidak ditemukan: {src}")
 
+                    self.validate_box(block, block_where, folder, lesson)
+
                     for field in ("html", "question", "hint", "explanation", "answer", "caption", "note"):
                         value = block.get(field)
                         if isinstance(value, str) and DANGEROUS_HTML.search(value):
@@ -165,6 +174,22 @@ class Validator:
 
         self.validate_books(catalog["bab"])
         return self.finish()
+
+    def validate_box(self, block: dict, where: str, folder: Path, lesson: dict) -> None:
+        """Kotak gaya baru: gambar dan simulasinya ada, dan SVG yang ditanam tidak bisa menjalankan skrip."""
+        kind = block["type"]
+        if kind in {"tebak", "lab", "alat", "bertahap", "bagian"} and not lesson.get("pola"):
+            self.error(where, f'blok {kind!r} hanya untuk pelajaran yang punya "pola"')
+        parts = [block, *block.get("panel", []), *block.get("items", []), *block.get("tahap", [])]
+        for part in (x for x in parts if isinstance(x, dict)):
+            if SVG_ACTIVE.search(str(part.get("svg", ""))):
+                self.error(where, "SVG berisi skrip atau memuat berkas lain")
+            if kind in {"cerita", "nyata", "lab"} and part.get("src") and not (folder / part["src"]).is_file():
+                self.error(where, f"gambar tidak ditemukan: {part['src']}")
+        if kind == "tebak" and not (isinstance(block.get("benar"), int) and 0 <= block["benar"] < len(block.get("options") or [])):
+            self.error(where, '"benar" harus menunjuk salah satu pilihan')
+        if kind == "lab" and not (folder / "sim" / f"{block.get('nama')}.html").is_file():
+            self.error(where, f"sim/{block.get('nama')}.html belum dibuat; jalankan node scripts/bangun.js")
 
     def validate_books(self, chapters: list) -> None:
         """Halaman bab Kelas 7-12 wajib punya tombol unduh buku, jadi mapelnya harus ada di buku.json. Bab TKA tidak."""

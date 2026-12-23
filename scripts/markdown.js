@@ -14,7 +14,10 @@ const cuplik = s => { s = s.replace(/\s+/g, ' ').trim(); return s.length > 50 ? 
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 const KARTU = ['rumus', 'info', 'tips', 'awas', 'konteks', 'sejarah', 'definisi'];
-const WADAH = [...KARTU, 'contoh', 'cek', 'alur', 'sim', 'video', 'rangkuman', 'kuis'];
+const BARU = ['tanya', 'tebak', 'cerita', 'lab', 'alat', 'nyata', 'bertahap', 'jebakan', 'sisi', 'svg'];   // hanya untuk pelajaran yang punya "pola:"
+const WADAH = [...KARTU, 'contoh', 'cek', 'alur', 'sim', 'video', 'rangkuman', 'kuis', ...BARU];
+const POLA = JSON.parse(fs.readFileSync(path.join(__dirname, 'pola.json'), 'utf8'));   // susunan bagian tiap kelompok mapel
+const polaBernama = id => id === 'rangkuman' ? POLA.rangkuman : POLA.pola.find(p => p.id === id);
 
 /* ---------- teks di dalam baris ---------- */
 const TAG_BOLEH = /^(?:<\/?(?:sub|sup|u|mark|small)>|<br\s*\/?>)/i;
@@ -160,7 +163,7 @@ function urai(L, no0, ctx){
       while(i < L.length && !L[i].startsWith(':::')) i++;
       if(i >= L.length || L[i].trim() !== ':::') gagal(no, `:::${m[1]} belum ditutup dengan ::: di baris sendiri`);
       i++;
-      if(!WADAH.includes(m[1])) gagal(no, `:::${m[1]} tidak dikenal (yang ada: ${WADAH.join(', ')})`);
+      if(!WADAH.includes(m[1]) && !(ctx.kotak && ctx.kotak[m[1]])) gagal(no, `:::${m[1]} tidak dikenal (yang ada: ${WADAH.join(', ')})`);
       return {t: 'wadah', no, jenis: m[1], sisa: m[2].trim(), isi: L.slice(mulai, i - 1), noIsi: no0 + mulai};
     }
     if(b.startsWith('$$')){
@@ -320,7 +323,140 @@ const KOTAK = {
     return {type: 'kuis', ...(teks ? {text: teksJudul(teks, n.noIsi, ctx)} : {})};
   },
 };
+
+/* ---------- kotak gaya baru ----------
+   Kotak ini isinya beberapa bagian "### Judul" atau baris "kunci: isi". Bentuk HTML-nya di js/blok.js. */
+// "### Judul" memecah isi kotak
+function pecahBagian(L, no){
+  const o = []; let k = {judul: '', no, L: []};
+  const tutup = () => { if(k.judul || k.L.some(x => x.trim())) o.push(k); };
+  L.forEach((s, i) => { const m = s.match(/^###\s+(.*)$/); if(m){ tutup(); k = {judul: m[1].trim(), no: no + i + 1, L: []}; } else k.L.push(s); });
+  tutup(); return o;
+}
+// baris "kunci: isi" dikeluarkan; sisanya tetap teks. Nomor baris ikut disimpan untuk pesan galat.
+function ambilBaris(L, no, ...kunci){
+  const o = {sisa: L.map(s => s), no: {}};
+  L.forEach((s, i) => { const m = s.match(/^([a-z][a-z ]*):\s+(.*)$/); if(m && kunci.includes(m[1])){ (o[m[1]] = o[m[1]] || []).push(m[2].trim()); (o.no[m[1]] = o.no[m[1]] || []).push(no + i); o.sisa[i] = ''; } });
+  return o;
+}
+const satuBaris = (x, k, no) => x[k] ? x[k][0] : gagal(no, `kurang baris "${k}: …"`);
+const isiHtml = (L, no, ctx) => gabung(urai(L, no, ctx), ctx);
+const wajibHtml = (L, no, ctx, apa) => isiHtml(L, no, ctx) || gagal(no, `${apa} masih kosong`);
+const bagianWajib = (n, min, apa) => { const p = pecahBagian(n.isi, n.noIsi); if(p.length < min || p.some(x => !x.judul)) gagal(n.no, apa); return p; };
+const namaSah = (s, no, apa) => /^[a-z0-9][a-z0-9-]*$/.test(s || '') ? s : gagal(no, `${apa} ditulis dengan huruf kecil, angka, dan tanda hubung`);
+// "berkas teks alternatif" → {src, alt, ukuran}
+function gambarDari(s, no, ctx){
+  const m = s.match(/^(\S+)\s+(.+)$/); if(!m) gagal(no, 'gambar ditulis "gambar: berkas penjelasan gambarnya"');
+  return {src: ctx.aset(m[1], no), alt: m[2], ...ukuran(m[1], ctx)};
+}
+// lebar dan tinggi WebP, PNG, atau SVG, supaya halaman tidak melompat saat gambarnya dimuat
+function ukuranGambar(p){
+  const b = fs.readFileSync(p);
+  if(/\.svg$/i.test(p)){ const m = b.toString('utf8').match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/); return m ? [+m[1], +m[2]] : null; }
+  if(/\.png$/i.test(p)) return [b.readUInt32BE(16), b.readUInt32BE(20)];
+  const j = b.toString('latin1', 12, 16);
+  if(j === 'VP8X') return [1 + b.readUIntLE(24, 3), 1 + b.readUIntLE(27, 3)];
+  if(j === 'VP8 ') return [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff];
+  if(j === 'VP8L'){ const n = b.readUInt32LE(21); return [(n & 0x3fff) + 1, ((n >> 14) & 0x3fff) + 1]; }
+  return null;
+}
+const ukuran = (src, ctx) => { const u = ukuranGambar(ctx.letak(src)); return u ? {ukuran: u} : {}; };
+// SVG ditanam di halaman supaya warnanya ikut tema
+function svgSisip(src, no, ctx){
+  if(!/\.svg$/i.test(src)) gagal(no, `diagram harus .svg: ${src}`);
+  const s = fs.readFileSync(ctx.letak(ctx.aset(src, no)), 'utf8').replace(/\r\n/g, '\n').replace(/<\?xml[\s\S]*?\?>/, '').trim();
+  if(!/^<svg\b[^>]*\bviewBox=/.test(s) || !/<\/svg>$/.test(s)) gagal(no, `${src} harus berupa satu <svg viewBox="…">`);
+  if(/<script|<foreignObject|\son\w+\s*=|javascript:|\b(?:href|src)="(?!#)/i.test(s)) gagal(no, `${src} tidak boleh berisi skrip atau memuat berkas lain`);
+  if(!/\baria-label="[^"]+"|<title>/.test(s)) gagal(no, `${src} butuh aria-label untuk siswa yang memakai pembaca layar`);
+  return s;
+}
+function daftarMisi(x, ctx){
+  const misi = (x.misi || []).map((s, i) => { const [k, ...t] = s.split('|'), no = x.no.misi[i]; if(!t.length) gagal(no, 'misi ditulis "misi: kunci | kalimatnya"'); return {k: namaSah(k.trim(), no, 'kunci misi'), t: sebaris(t.join('|').trim(), no, ctx)}; });
+  if(new Set(misi.map(m => m.k)).size !== misi.length) gagal(x.no.misi[0], 'ada dua misi dengan kunci yang sama');
+  return misi;
+}
+
+const KOTAK_BARU = {
+  // pertanyaan besar yang dijawab halaman ini
+  tanya: (n, ctx) => ({type: 'tanya', html: wajibHtml(n.isi, n.noIsi, ctx, ':::tanya')}),
+
+  tebak(n, ctx){
+    const x = ambilBaris(n.isi, n.noIsi, 'terbukti', 'meleset'), pilihan = [], soal = [...x.sisa];
+    x.sisa.forEach((s, i) => { if(/^- /.test(s)){ pilihan.push({no: n.noIsi + i, benar: /^- \* /.test(s), t: s.replace(/^- (\* )?/, '')}); soal[i] = ''; } });
+    if(pilihan.length < 2) gagal(n.no, 'tebak butuh paling sedikit dua pilihan "- …"');
+    if(pilihan.filter(p => p.benar).length !== 1) gagal(n.no, 'tebak butuh tepat satu pilihan "- * …"');
+    return {type: 'tebak', id: namaSah(n.sisa, n.no, 'nama tebakan'), question: wajibHtml(soal, n.noIsi, ctx, 'pertanyaan tebakan'), options: pilihan.map(p => sebaris(p.t, p.no, ctx)), benar: pilihan.findIndex(p => p.benar),
+      terbukti: sebaris(satuBaris(x, 'terbukti', n.no), n.noIsi, ctx), meleset: sebaris(satuBaris(x, 'meleset', n.no), n.noIsi, ctx)};
+  },
+
+  cerita(n, ctx){
+    const p = bagianWajib(n, 3, 'cerita butuh paling sedikit dua panel "### Tahun · Tempat", lalu "### Sumber"'), s = p.pop();
+    if(s.judul !== 'Sumber') gagal(n.no, 'panel terakhir cerita harus "### Sumber"');
+    const sumber = sebaris(s.L.join('\n').trim(), s.no + 1, ctx); if(!/<a /.test(sumber)) gagal(s.no, 'sumber cerita butuh tautan');
+    return {type: 'cerita', panel: p.map(x => { const g = ambilBaris(x.L, x.no + 1, 'gambar'); return {judul: x.judul, ...gambarDari(satuBaris(g, 'gambar', x.no), x.no, ctx), html: wajibHtml(g.sisa, x.no + 1, ctx, 'panel cerita')}; }), sumber};
+  },
+
+  // kartu simulasi 3D; halamannya dibuat scripts/halaman_sim.js
+  lab(n, ctx){
+    const m = n.sisa.match(/^(\S+)\s+(\S+)\s+(.+)$/); if(!m) gagal(n.no, 'lab ditulis :::lab nama gambar/foto.webp Judul simulasi');
+    const x = ambilBaris(n.isi, n.noIsi, 'misi', 'alt'), p = pecahBagian(x.sisa, n.noIsi), misi = daftarMisi(x, ctx), hasil = p.find(b => b.judul === 'Hasil');
+    if(!p.length || p[0].judul) gagal(n.no, 'lab butuh satu kalimat pembuka');
+    if(!misi.length) gagal(n.no, 'lab butuh paling sedikit satu "misi: kunci | kalimatnya"');
+    if(!hasil) gagal(n.no, 'lab butuh "### Hasil" untuk siswa yang tidak bisa membuka simulasinya');
+    return {type: 'lab', nama: namaSah(m[1], n.no, 'nama simulasi'), title: m[3], src: ctx.aset(m[2], n.no), alt: satuBaris(x, 'alt', n.no), ...ukuran(m[2], ctx), html: isiHtml(p[0].L, p[0].no, ctx), misi, hasil: isiHtml(hasil.L, hasil.no + 1, ctx)};
+  },
+
+  // alat 2D di dalam pelajaran; isinya digambar skrip di folder alat/ (baris "skrip:" di kepala naskah)
+  alat(n, ctx){
+    const m = n.sisa.match(/^(\S+)\s+(.+)$/); if(!m) gagal(n.no, 'alat ditulis :::alat nama Judul alat');
+    if(!ctx.skrip) gagal(n.no, 'pelajaran yang memakai :::alat butuh "skrip:" di kepala naskahnya');
+    const nama = namaSah(m[1], n.no, 'nama alat'), x = ambilBaris(n.isi, n.noIsi, 'misi'), misi = daftarMisi(x, ctx), caption = isiHtml(x.sisa, n.noIsi, ctx);
+    if(ctx.adaAlat && !ctx.adaAlat(nama)) gagal(n.no, `alat/${ctx.skrip}.js tidak berisi Alat.buat('${nama}', …)`);
+    return {type: 'alat', nama, title: m[2], ...(caption ? {caption} : {}), ...(misi.length ? {misi} : {})};
+  },
+
+  nyata: (n, ctx) => ({type: 'nyata', items: bagianWajib(n, 1, 'nyata butuh paling sedikit satu "### Judul"').map(x => {
+    const g = ambilBaris(x.L, x.no + 1, 'ikon', 'gambar'), ikon = g.gambar ? '' : satuBaris(g, 'ikon', x.no);
+    if(ikon && !ctx.adaIkon(ikon)) gagal(x.no, `ikon tidak ada di assets/ikon.svg: ${ikon}`);
+    return {judul: sebaris(x.judul, x.no, ctx), ...(ikon ? {ikon} : gambarDari(g.gambar[0], x.no, ctx)), html: wajibHtml(g.sisa, x.no + 1, ctx, 'kartu ini')};
+  })}),
+
+  // tiga soal: langkahnya lengkap → sebagian dikosongkan → dikerjakan sendiri
+  bertahap(n, ctx){
+    const p = bagianWajib(n, 3, 'bertahap butuh tiga "### Judul"'); if(p.length !== 3) gagal(n.no, 'bertahap butuh tepat tiga "### Judul"');
+    return {type: 'bertahap', tahap: p.map((x, i) => {
+      const no = x.no + 1, g = ambilBaris(x.L, no, 'jawab', 'satuan', 'keliru', 'bahas', 'gambar'), k = g.sisa.findIndex(s => /^1\. /.test(s));
+      const steps = k < 0 ? [] : urai(g.sisa.slice(k), no + k, ctx).flatMap(s => s.t === 'ol' ? s.item.map(y => gabung(y.isi, ctx)) : gagal(s.no, 'sesudah langkah bernomor tidak boleh ada paragraf lain'));
+      if(i < 2 && !steps.length) gagal(x.no, 'tahap ini butuh langkah bernomor 1. 2. 3.');
+      if(i === 1 && !/\[\[[^\]]+\]\]/.test(steps.join())) gagal(x.no, 'tahap kedua butuh langkah rumpang [[jawaban]]');
+      if(i === 2 && !g.jawab) gagal(x.no, 'tahap ketiga butuh "jawab: …"');
+      const keliru = (g.keliru || []).map((s, j) => { const [a, ...t] = s.split('|'); if(!t.length) gagal(g.no.keliru[j], 'ditulis "keliru: angka | petunjuk"'); return {jawab: a.trim(), html: sebaris(t.join('|').trim(), g.no.keliru[j], ctx)}; });
+      return {judul: sebaris(x.judul, x.no, ctx), ...(g.gambar ? {svg: svgSisip(g.gambar[0], g.no.gambar[0], ctx)} : {}), question: wajibHtml(k < 0 ? g.sisa : g.sisa.slice(0, k), no, ctx, 'soal tahap ini'), ...(steps.length ? {steps} : {}),
+        ...(g.jawab ? {jawab: g.jawab[0], ...(g.satuan ? {satuan: g.satuan[0]} : {}), ...(keliru.length ? {keliru} : {}), bahas: sebaris(satuBaris(g, 'bahas', x.no), g.no.bahas[0], ctx)} : {})};
+    })};
+  },
+
+  jebakan: (n, ctx) => ({type: 'jebakan', items: bagianWajib(n, 1, 'jebakan butuh paling sedikit satu "### Judul"').map(x => {
+    const g = ambilBaris(x.L, x.no + 1, 'salah', 'benar'), html = isiHtml(g.sisa, x.no + 1, ctx);
+    return {judul: sebaris(x.judul, x.no, ctx), salah: sebaris(satuBaris(g, 'salah', x.no), x.no, ctx), benar: sebaris(satuBaris(g, 'benar', x.no), x.no, ctx), ...(html ? {html} : {})};
+  })}),
+
+  // satu kejadian dari beberapa sisi, satu tab per ###
+  sisi: (n, ctx) => ({type: 'sisi', items: bagianWajib(n, 2, 'sisi butuh paling sedikit dua "### Judul"').map(x => {
+    const g = ambilBaris(x.L, x.no + 1, 'gambar');
+    return {judul: x.judul, ...(g.gambar ? {svg: svgSisip(g.gambar[0], g.no.gambar[0], ctx)} : {}), html: wajibHtml(g.sisa, x.no + 1, ctx, 'tab ini')};
+  })}),
+
+  svg(n, ctx){
+    if(!n.sisa) gagal(n.no, 'diagram ditulis :::svg gambar/nama.svg');
+    const t = n.isi.join('\n').trim();
+    return {type: 'svg', svg: svgSisip(n.sisa, n.no, ctx), ...(t ? {caption: sebaris(t, n.noIsi, ctx)} : {})};
+  },
+};
+
 function kotak(n, ctx){
+  if(ctx.kotak && ctx.kotak[n.jenis]) return ctx.kotak[n.jenis](n, ctx);
+  if(KOTAK_BARU[n.jenis]) return ctx.pola ? KOTAK_BARU[n.jenis](n, ctx) : gagal(n.no, `:::${n.jenis} hanya untuk pelajaran yang punya "pola:" di kepala naskahnya`);
   if(KOTAK[n.jenis]) return KOTAK[n.jenis](n, ctx);
   const simpul = urai(n.isi, n.noIsi, ctx);
   if(!simpul.length) gagal(n.no, `:::${n.jenis} masih kosong`);
@@ -328,22 +464,34 @@ function kotak(n, ctx){
 }
 
 /* ---------- pelajaran ---------- */
+// "## Nama | Judulnya" membuka satu bagian; namanya dan urutannya mengikuti pola mapelnya
+function bagian(n, ctx, sudah){
+  const m = n.teks.match(/^([^|]+?)\s*\|\s*(.+)$/), susunan = ctx.pola.susunan;
+  if(!m) gagal(n.no, 'bagian ditulis "## Nama bagian | Judulnya"');
+  const i = susunan.indexOf(m[1]); if(i < 0) gagal(n.no, `bagian "${m[1]}" tidak ada di pola ini (yang ada: ${susunan.join(', ')})`);
+  if(sudah.length && i <= sudah[sudah.length - 1]) gagal(n.no, `bagian "${m[1]}" harus sebelum "${susunan[sudah[sudah.length - 1]]}", dan tidak boleh ditulis dua kali`);
+  sudah.push(i);
+  return {type: 'bagian', nama: m[1], ikon: POLA.ikonBagian[m[1]] || 'daftar', judul: sebaris(m[2], n.no, ctx), ...(ctx.pola.utama === m[1] ? {utama: true} : {})};
+}
 function keBlok(L, no0, ctx){
-  const out = []; let prosa = [];
+  const out = [], sudah = []; let prosa = [];
   const simpan = () => { if(prosa.length){ out.push({type: 'text', html: prosa.join('\n')}); prosa = []; } };
   for(const n of urai(L, no0, ctx)){
     try {
       if(n.t === 'judul'){
+        if(ctx.pola && n.level === 2){ const b = bagian(n, ctx, sudah); simpan(); out.push(b); continue; }
         if(n.level !== 2 && n.level !== 3) gagal(n.no, 'subjudul memakai ## atau ###; judul pelajaran ditulis di bagian atas berkas');
         simpan(); out.push({type: 'h', ...(n.level === 3 ? {level: 3} : {}), text: teksJudul(n.teks, n.no, ctx)});
       } else if(n.t === 'gambar'){
         ctx.aset(n.src, n.no); simpan();
-        out.push({type: 'image', src: n.src, alt: n.alt, ...(n.ket ? {caption: sebaris(n.ket, n.no, ctx)} : {}), ...(n.lebar ? {width: n.lebar} : {}), ...(n.asli ? {asli: true} : {})});
+        out.push({type: 'image', src: n.src, alt: n.alt, ...(n.ket ? {caption: sebaris(n.ket, n.no, ctx)} : {}), ...(n.lebar ? {width: n.lebar} : {}), ...(n.asli ? {asli: true} : {}),
+          ...(ctx.pola && !/\.svg$/i.test(n.src) ? {foto: true, ...ukuran(n.src, ctx)} : {})});
       } else if(n.t === 'wadah'){ const b = kotak(n, ctx); simpan(); out.push(b); }
       else prosa.push(keHtml(n, ctx));
     } catch(e){ ctx.catat(e); }
   }
   simpan();
+  if(ctx.pola && out.length && out[0].type !== 'bagian') ctx.catat(new Galat(no0, 'pelajaran yang punya "pola:" harus diawali bagian "## Nama | Judulnya"'));
   return out;
 }
 
@@ -354,11 +502,16 @@ const kata = v => teksDari(v).replace(/<[a-zA-Z/!][^>]*>/g, ' ').replace(/&nbsp;
 function hitungMeta(blok){
   const jenis = t => blok.filter(b => b.type === t), latih = [...jenis('example'), ...jenis('check')];
   const sims = jenis('sim').length, contoh = jenis('example').length;
-  const materi = ['text', 'callout', 'cheatsheet'].flatMap(jenis).reduce((n, b) => n + kata(b.html), 0) + jenis('alur').reduce((n, b) => n + kata([b.items, b.cabang]), 0);
-  const latihan = latih.reduce((n, {type, title, ...x}) => n + kata(x), 0);
-  const kind = sims ? 'simulasi' : jenis('video').length ? 'video'
+  // kotak gaya baru; di bab yang tidak memakainya semua angka ini nol
+  const alat = jenis('alat').length, lab = jenis('lab').length, tahap = jenis('bertahap').flatMap(b => b.tahap);
+  const baru = kata(jenis('tanya').map(b => b.html)) + kata(jenis('cerita').map(b => b.panel.map(x => x.html))) + kata(jenis('lab').map(b => [b.html, b.misi.map(m => m.t)])) + kata(jenis('alat').map(b => [b.caption, (b.misi || []).map(m => m.t)]))
+    + kata(jenis('nyata').map(b => b.items.map(x => [x.judul, x.html]))) + kata(jenis('jebakan').map(b => b.items.map(x => [x.judul, x.salah, x.benar, x.html]))) + kata(jenis('sisi').map(b => b.items.map(x => [x.judul, x.html]))) + kata(jenis('svg').map(b => b.caption));
+  const materi = baru + ['text', 'callout', 'cheatsheet'].flatMap(jenis).reduce((n, b) => n + kata(b.html), 0) + jenis('alur').reduce((n, b) => n + kata([b.items, b.cabang]), 0);
+  const latihan = latih.reduce((n, {type, title, ...x}) => n + kata(x), 0) + kata(jenis('tebak').map(b => [b.question, b.options])) + kata(tahap.map(x => [x.question, x.steps]));
+  const kind = sims || alat || lab ? 'simulasi' : jenis('video').length ? 'video'
     : jenis('kuis').length || (latih.length && materi < 60) ? 'latihan' : 'artikel';
-  const menit = (materi + latihan) / 120 + 2 * sims + contoh + 0.5 * jenis('check').length + 0.5 * jenis('image').length;
+  const menit = (materi + latihan) / 120 + 2 * sims + contoh + 0.5 * jenis('check').length + 0.5 * jenis('image').length
+    + 2 * (lab + alat) + tahap.length + 0.5 * jenis('tebak').length;
   return {kind, menit: Math.min(20, Math.max(2, Math.floor(menit + 0.5)))};
 }
 
@@ -392,6 +545,8 @@ function bacaBab(folder, idBab, opsi){
   const ids = pelajaran.map(p => p.id);
   const konteks = f => ({
     catat: e => { if(!(e instanceof Galat)) throw e; galat.push({berkas: f, no: e.no, pesan: e.message}); },
+    letak: src => path.resolve(folder, src),
+    adaIkon: opsi.adaIkon || (() => true),
     rumus(tex, display, no, mentah){
       tex = tex.replace(/(\d),(?=\d)/g, '$1{,}');                 // koma desimal tampil rapat
       const pesan = opsi.rumus(tex, display); if(pesan) gagal(no, `rumus gagal: ${pesan}`);
@@ -415,6 +570,7 @@ function bacaBab(folder, idBab, opsi){
       return this.aset(u, no);
     },
   });
+  const lamaTerpakai = new Map(), namaTerpakai = new Map();
   const data = {title: '', summary: '', status: 'draf', versi: 2, lessons: []};
   const coba = (f, kerja) => { const ctx = konteks(f); try { kerja(ctx); } catch(e){ ctx.catat(e); } };
   coba('bab.md', () => {
@@ -426,13 +582,43 @@ function bacaBab(folder, idBab, opsi){
   for(const {f, id} of pelajaran) coba(f, ctx => {
     if(!id) gagal(1, 'nama berkas pelajaran harus seperti 01-nama-pelajaran.md (huruf kecil, angka, dan tanda hubung)');
     if(ids.indexOf(id) !== ids.lastIndexOf(id)) gagal(1, `ada dua pelajaran bernama ${id}`);
-    const {depan, L, no0} = bacaBerkas(path.join(folder, f), ['judul', 'soal'], ['judul']);
+    const {depan, L, no0} = bacaBerkas(path.join(folder, f), ['judul', 'soal', 'ringkas', 'pola', 'sampul', 'skrip', 'lama'], ['judul']);
     if(/[$<]|\\\(/.test(depan.judul)) gagal(2, 'judul pelajaran berupa teks biasa, tanpa rumus');
+    const nomorBaris = k => 2 + Math.max(0, fs.readFileSync(path.join(folder, f), 'utf8').split(/\r?\n/).slice(1).findIndex(s => s.startsWith(k + ':')));
+    const kepala = {};
+    if(depan.pola){
+      ctx.pola = polaBernama(depan.pola); if(!ctx.pola) gagal(nomorBaris('pola'), `pola "${depan.pola}" tidak ada (yang ada: ${[...POLA.pola.map(p => p.id), 'rangkuman'].join(', ')})`);
+      if(!depan.ringkas) gagal(nomorBaris('pola'), 'pelajaran yang punya "pola:" wajib punya "ringkas:"');
+      Object.assign(kepala, {ringkas: teksJudul(depan.ringkas, nomorBaris('ringkas'), ctx), pola: depan.pola});
+      if(depan.sampul) kepala.sampul = ctx.aset(depan.sampul, nomorBaris('sampul'));
+      if(depan.skrip){
+        ctx.skrip = kepala.skrip = namaSah(depan.skrip, nomorBaris('skrip'), 'skrip');
+        const isi = fs.readFileSync(ctx.letak(ctx.aset(`alat/${depan.skrip}.js`, nomorBaris('skrip'))), 'utf8');
+        ctx.adaAlat = nama => new RegExp(`\\bbuat\\(\\s*['"]${nama}['"]`).test(isi);
+      }
+    } else for(const k of ['ringkas', 'sampul', 'skrip']) if(depan[k]) gagal(nomorBaris(k), `"${k}:" hanya untuk pelajaran yang punya "pola:"`);
+    if(depan.lama){
+      kepala.lama = depan.lama.split(',').map(x => x.trim()).filter(Boolean);
+      for(const x of kepala.lama){
+        namaSah(x, nomorBaris('lama'), 'alamat lama');
+        if(ids.includes(x)) gagal(nomorBaris('lama'), `"${x}" masih dipakai pelajaran di bab ini, jadi bukan alamat lama`);
+        if(lamaTerpakai.has(x)) gagal(nomorBaris('lama'), `alamat lama "${x}" sudah diteruskan ke ${lamaTerpakai.get(x)}`);
+        lamaTerpakai.set(x, id);
+      }
+    }
     const sebelum = galat.length, blocks = keBlok(L, no0, ctx), {kind, menit} = hitungMeta(blocks);
     if(!blocks.length && galat.length === sebelum) gagal(no0, 'pelajaran ini masih kosong');
-    data.lessons.push({id, title: depan.judul, kind, duration: menit + ' menit', ...(depan.soal ? {soal: bacaSoal(depan.soal)} : {}), blocks});
+    // tebakan, simulasi, dan alat dicatat di perangkat siswa memakai namanya, jadi harus berbeda di satu bab
+    for(const b of blocks){
+      const nama = {tebak: 'id', lab: 'nama', alat: 'nama'}[b.type]; if(!nama) continue;
+      const kunci = (b.type === 'tebak' ? 'tebak ' : 'alat ') + b[nama]; if(namaTerpakai.has(kunci)) ctx.catat(new Galat(no0, `nama "${b[nama]}" di :::${b.type} sudah dipakai di ${namaTerpakai.get(kunci)}`));
+      namaTerpakai.set(kunci, id);
+    }
+    data.lessons.push({id, title: depan.judul, kind, duration: menit + ' menit', ...kepala, ...(depan.soal ? {soal: bacaSoal(depan.soal)} : {}), blocks});
   });
   return {data, galat};
 }
 
-module.exports = {bacaBab, hitungMeta, keBlok, Galat, WADAH};
+// yang dipakai contoh/buat.js untuk kotak bahasa dan ekonomi, yang belum dipasang di Learn
+const bantu = {sebaris, isiHtml, pecahBagian, ambilBaris, satuBaris, ukuranGambar};
+module.exports = {bacaBab, bacaBerkas, hitungMeta, keBlok, Galat, WADAH, KOTAK_BARU: BARU, POLA, polaBernama, bantu};

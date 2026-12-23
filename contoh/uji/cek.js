@@ -3,17 +3,19 @@
      node uji/cek.js halaman        tampilan saja: HP 390 dan laptop 1280, terang dan gelap
      node uji/cek.js misi           memainkan semua misi di Main simulasi sampai tercentang
      node uji/cek.js halaman pasar  hanya halaman yang namanya mengandung "pasar"
+     node uji/cek.js learn IPA/04   pelajaran gaya baru di Learn yang alamatnya mengandung "IPA/04": tampilannya, lalu misi tiap alat
+                                    dan simulasinya. Langkah misinya ditulis di materi/<bab>/uji-alat.js
    Komputer Linux atau yang intinya 4 ke bawah diuji satu per satu dengan batas waktu lebih panjang (paksa dengan TANPA_GPU=1).
    Kalau CDN tidak bisa dibuka, pasang salinan npm-nya dulu: lihat ../scripts/pustaka.js.
    Yang dicetak hanya yang bermasalah. Pemeriksa ini tidak tahu apakah tampilannya enak dilihat, jadi tetap buka halamannya. */
 'use strict';
 const fs = require('fs'), http = require('http'), os = require('os'), path = require('path'), {spawn} = require('child_process'), Pustaka = require('../../scripts/pustaka.js');
-const AKAR = path.join(__dirname, '..'), [, , jenis = '', saring = ''] = process.argv, sementara = fs.mkdtempSync(path.join(os.tmpdir(), 'cek-contoh-'));
+const AKAR = path.join(__dirname, '..'), LEARN = path.join(AKAR, '..'), [, , jenis = '', saring = ''] = process.argv, sementara = fs.mkdtempSync(path.join(os.tmpdir(), 'cek-contoh-'));
 const LAMBAT = !!process.env.TANPA_GPU || process.platform === 'linux' || os.cpus().length <= 4, KALI = LAMBAT ? 4 : 1;
 const TIPE = {'.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png', '.json': 'application/json', '.woff2': 'font/woff2', '.wasm': 'application/wasm'};
 const server = http.createServer((m, r) => {
-  const a = decodeURIComponent(m.url.split(/[?#]/)[0]), pustaka = Pustaka.letak(a), f = pustaka || path.join(AKAR, a);
-  if(!pustaka && !f.startsWith(AKAR + path.sep) || !fs.existsSync(f) || fs.statSync(f).isDirectory()){ r.writeHead(404); return r.end(); }
+  const a = decodeURIComponent(m.url.split(/[?#]/)[0]), pustaka = Pustaka.letak(a), f = pustaka || path.join(LEARN, a);
+  if(!pustaka && !f.startsWith(LEARN + path.sep) || !fs.existsSync(f) || fs.statSync(f).isDirectory()){ r.writeHead(404); return r.end(); }
   r.writeHead(200, {'Content-Type': TIPE[path.extname(f)] || 'application/octet-stream'}); r.end(!pustaka && /\.(html|js)$/.test(f) ? Pustaka.lokal(fs.readFileSync(f, 'utf8')) : fs.readFileSync(f));
 });
 const TIGA_D = ['fisika', 'kimia', 'biologi', 'ipa'], SIAP = "document.querySelector('#kendali input,#kendali button') && !document.querySelector('.muat')";
@@ -54,8 +56,36 @@ async function misi(U){
   return h.length === T.length && !buruk.length;
 }
 
+// pelajaran Learn yang punya "pola", beserta halaman simulasi 3D-nya
+async function learn(U){
+  const audit = 'document.querySelectorAll("details").forEach(d=>d.open=true);' + fs.readFileSync(path.join(__dirname, 'audit.js'), 'utf8'), {learn: langkah} = require('./main_misi.js');
+  const bacaJson = f => JSON.parse(fs.readFileSync(f, 'utf8')), biasa = [], berat = [], main = []; let bolong = 0;
+  const TAMPIL = "document.querySelector('.bagian') && document.fonts.status === 'loaded' && [...document.images].every(i => i.complete || i.loading === 'lazy')";
+  for(const b of bacaJson(path.join(LEARN, 'katalog.json')).bab){
+    const d = path.join(LEARN, 'materi', b.id), berkas = path.join(d, 'uji-alat.js'), uji = fs.existsSync(berkas) ? require(berkas) : {};
+    for(const L of bacaJson(path.join(d, 'bab.json')).lessons){
+      if(!L.pola || !`${b.id}/${L.id}`.includes(saring)) continue;
+      const nama = t => L.blocks.filter(x => x.type === t && x.misi).map(x => x.nama), url = `${U}bab.html?bab=${encodeURIComponent(b.id)}&p=${L.id}`, sim = n => `${U}materi/${encodeURI(b.id)}/sim/${n}.html`;
+      for(const hp of [true, false]) for(const tema of ['light', 'dark']){
+        const layar = `${hp ? 'HP' : 'laptop'} ${tema === 'dark' ? 'gelap' : 'terang'}`, sama = {hp, tema, tunggu: 900, js: audit, batas: 45000 * KALI};
+        biasa.push({nama: `${L.id} ${layar}`, url, siap: TAMPIL, ...sama});
+        for(const s of nama('lab')) berat.push({nama: `sim/${s} ${layar}`, url: sim(s), siap: SIAP, ...sama});
+      }
+      const kurang = [...nama('alat').filter(n => !(uji[L.id] || {})[n]), ...nama('lab').map(n => 'sim/' + n).filter(n => !uji[n])];
+      if(kurang.length){ bolong++; console.log(`${L.id}\n   langkah misi belum ditulis di uji-alat.js: ${kurang.join(', ')}`); }
+      const mainkan = (nama, url, siap) => { if(uji[nama]) main.push({nama, url, w: 900, h: 640, tema: 'light', siap, tunggu: 900, batas: 60000 * KALI, js: langkah(uji[nama])}); };
+      mainkan(L.id, url, TAMPIL); for(const s of nama('lab')) mainkan('sim/' + s, sim(s), SIAP);
+    }
+  }
+  const h = await semuanya([['learn', biasa, 4], ['berat', berat, LAMBAT ? 1 : 2]]), buruk = h.filter(x => x.b.join() !== 'bersih'); buruk.forEach(x => console.log(`${x.k}\n   ${x.b.join('\n   ')}`));
+  const m = await semuanya(giliran(main, 2).map((t, i) => ['misi' + i, t, 2])), gagal = m.filter(x => x.b.join() !== 'LENGKAP'); gagal.forEach(x => console.log(`${x.k}\n   ${x.b.join('\n   ')}`));
+  console.log(`Learn: ${h.length} dari ${biasa.length + berat.length} pemeriksaan tampilan selesai, ${buruk.length} perlu dilihat. Misi: ${m.length - gagal.length} dari ${main.length} halaman tuntas.`);
+  return h.length === biasa.length + berat.length && !buruk.some(x => x.b.some(b => /^(MELEBAR|gambar rusak|id ganda|GALAT|GAGAL|\d{3} )/.test(b))) && m.length === main.length && !gagal.length && !bolong;
+}
+
 server.listen(0, '127.0.0.1', async () => {
-  const U = `http://localhost:${server.address().port}/`; let ya = true;
+  const U = `http://localhost:${server.address().port}/contoh/`; let ya = true;
+  if(jenis === 'learn') return process.exit(await learn(U.replace(/contoh\/$/, '')) ? 0 : 1);
   if(jenis !== 'misi') ya = await halaman(U) && ya;
   if(jenis !== 'halaman') ya = await misi(U) && ya;
   process.exit(ya ? 0 : 1);

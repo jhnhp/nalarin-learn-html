@@ -7,7 +7,7 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 const {cekRumus} = require('./bangun.js');
-const {bacaBab} = require('./markdown.js');
+const {bacaBab, KOTAK_BARU} = require('./markdown.js');
 
 const CEK = 'T\n\n- [x] a\n- [ ] b\n\nPetunjuk: x\nPembahasan: y';
 const kotak = (jenis, isi) => `:::${jenis}\n${isi}\n:::`;
@@ -50,11 +50,43 @@ const SALAH = [
   ['sim tanpa tinggi', ':::sim sim/x.html Judul\nx\n:::', 'tinggi'], ['sim hilang', ':::sim sim/y.html 500 Judul\nx\n:::', 'tidak ditemukan'], ['video salah', ':::video abc Judul\n:::', 'video ditulis'], ['alur satu langkah', ':::alur J\nsatu\n:::', 'dua langkah'], ['alur tanpa judul', ':::alur\na\nb\n:::', 'judul'],
 ];
 
+/* Kotak gaya baru, hanya di pelajaran yang punya "pola:". Setiap kotak wajib punya paling sedikit satu uji benar dan satu uji salah.
+   [kotak, apa yang diuji, naskahnya, potongan hasil atau pesan galat] */
+const SVG = '<svg viewBox=\"0 0 360 120\" aria-label=\"Balok\"><path d=\"M0 0\"/></svg>';
+const PANEL = '### 1600 · Pisa\ngambar: gambar/a.png Menara\nIa mengukur.\n### 1687 · London\ngambar: gambar/a.png Buku\nBukunya terbit.\n';
+const TEBAK = 'Mana yang lebih dulu?\n- Batu\n- * Sama saja\nterbukti: Benar, sama.\nmeleset: Keduanya sama.';
+const LAB = 'alt: Gambar simulasi\nPutar bolanya.\nmisi: penuh | Buat $x = 2$\n### Hasil\nBola berputar.';
+const TAHAP = '### Satu\nSoal satu.\n1. $1 + 1 = 2$\n### Dua\nSoal dua.\n1. Hasilnya [[4|empat]] meter.\n### Tiga\nSoal tiga.\njawab: 2,5\nsatuan: m\nkeliru: 5 | Bagi dua dulu.\nbahas: Hasilnya $2,5$ m.';
+const BENAR_BARU = [
+  ['tanya', 'teks', kotak('tanya', 'Ke mana $x$ pergi?'), '{"type":"tanya","html":"<p>Ke mana \\(x\\) pergi?</p>"}'],
+  ['tebak', 'satu pilihan benar', kotak('tebak jatuh', TEBAK), '{"type":"tebak","id":"jatuh","question":"<p>Mana yang lebih dulu?</p>","options":["Batu","Sama saja"],"benar":1,"terbukti":"Benar, sama.","meleset":"Keduanya sama."}'],
+  ['cerita', 'panel dan sumber', kotak('cerita', PANEL + '### Sumber\nSumber: [Arsip](https://contoh.id/a).'), '{"judul":"1600 · Pisa","src":"gambar/a.png","alt":"Menara","ukuran":[3,2],"html":"<p>Ia mengukur.</p>"}'],
+  ['lab', 'misi dan hasil', kotak('lab bola gambar/a.png Bola berputar', LAB), '"misi":[{"k":"penuh","t":"Buat \\(x = 2\\)"}],"hasil":"<p>Bola berputar.</p>"}'],
+  ['alat', 'keterangan dan misi', kotak('alat timbang Timbangan', 'Geser bebannya.\nmisi: imbang | Buat seimbang'), '{"type":"alat","nama":"timbang","title":"Timbangan","caption":"<p>Geser bebannya.</p>","misi":[{"k":"imbang","t":"Buat seimbang"}]}'],
+  ['nyata', 'ikon dan gambar', kotak('nyata', '### Sepeda\nikon: roda\nRemnya bergesek.\n### Menara\ngambar: gambar/a.png Menara miring\nMiring.'), '{"judul":"Sepeda","ikon":"roda","html":"<p>Remnya bergesek.</p>"}'],
+  ['bertahap', 'tiga tahap', kotak('bertahap', TAHAP), '"jawab":"2,5","satuan":"m","keliru":[{"jawab":"5","html":"Bagi dua dulu."}],"bahas":"Hasilnya \\(2{,}5\\) m."}'],
+  ['jebakan', 'salah dan benar', kotak('jebakan', '### Massa bukan berat\nsalah: berat 5 kg\nbenar: massa 5 kg\nBerat diukur dalam newton.'), '{"judul":"Massa bukan berat","salah":"berat 5&nbsp;kg","benar":"massa 5&nbsp;kg","html":"<p>Berat diukur dalam newton.</p>"}'],
+  ['sisi', 'dua tab', kotak('sisi', '### Dari samping\ngambar: gambar/b.svg\nTampak datar.\n### Dari atas\nTampak bulat.'), '{"judul":"Dari atas","html":"<p>Tampak bulat.</p>"}'],
+  ['svg', 'keterangan', kotak('svg gambar/b.svg', 'Balok *diam*.'), '"caption":"Balok <i>diam</i>."}'],
+];
+const SALAH_BARU = [
+  ['tanya', 'kosong', kotak('tanya', ''), 'kosong'],
+  ['tebak', 'tanpa pilihan benar', kotak('tebak jatuh', TEBAK.replace('* ', '')), 'tepat satu pilihan'], ['tebak', 'tanpa nama', kotak('tebak', TEBAK), 'nama tebakan'],
+  ['cerita', 'tanpa sumber', kotak('cerita', PANEL + '### 1700 · Roma\ngambar: gambar/a.png Kota\nSelesai.'), 'Sumber'], ['cerita', 'sumber tanpa tautan', kotak('cerita', PANEL + '### Sumber\nBuku lama.'), 'tautan'],
+  ['lab', 'tanpa misi', kotak('lab bola gambar/a.png Bola', LAB.replace(/misi.*\n/, '')), 'misi'], ['lab', 'tanpa hasil', kotak('lab bola gambar/a.png Bola', LAB.replace(/### Hasil[^]*/, '')), 'Hasil'],
+  ['alat', 'tidak ada di skripnya', kotak('alat neraca Neraca', 'Geser.'), "Alat.buat('neraca'"],
+  ['nyata', 'tanpa ikon atau gambar', kotak('nyata', '### Sepeda\nRemnya bergesek.'), 'ikon'], ['nyata', 'ikon tidak ada', kotak('nyata', '### Sepeda\nikon: tidak-ada\nx'), 'ikon tidak ada'],
+  ['bertahap', 'dua tahap saja', kotak('bertahap', TAHAP.replace(/### Dua[^]*(?=### Tiga)/, '')), 'tiga'], ['bertahap', 'tahap kedua tanpa rumpang', kotak('bertahap', TAHAP.replace('[[4|empat]]', '4')), 'rumpang'],
+  ['jebakan', 'tanpa yang benar', kotak('jebakan', '### Massa\nsalah: berat 5 kg'), 'benar'],
+  ['sisi', 'satu tab', kotak('sisi', '### Dari samping\nTampak datar.'), 'dua'],
+  ['svg', 'berisi skrip', kotak('svg gambar/jahat.svg', ''), 'skrip'], ['svg', 'tidak ada', kotak('svg gambar/tidak.svg', ''), 'tidak ditemukan'],
+];
+
 (async () => {
   const f = fs.mkdtempSync(path.join(os.tmpdir(), 'uji-markdown-')), opsi = {rumus: cekRumus, adaPelajaran: (bab, p) => bab === 'Lain/Bab' && p === 'c'};
   const tulis = (nama, isi) => { fs.mkdirSync(path.dirname(path.join(f, nama)), {recursive: true}); fs.writeFileSync(path.join(f, nama), isi); };
   const baca = isi => { tulis('01-a.md', `---\njudul: A\n---\n${isi}\n`); return bacaBab(f, 'Uji/Bab', opsi); };
-  let gagal = 0;
+  let gagal = 0, banyak = BENAR.length + SALAH.length + 1;
   const lapor = (benar, teks) => { if(!benar){ gagal++; console.log('✗ ' + teks); } };
   try {
     tulis('bab.md', '---\njudul: Uji\nringkasan: Uji.\nstatus: draf\n---\n'); tulis('02-b.md', '---\njudul: B\n---\nIsi.\n'); tulis('gambar/a.svg', '<svg/>'); tulis('sim/x.html', 'x');
@@ -66,9 +98,33 @@ const SALAH = [
       const {galat} = baca(isi);
       lapor(galat.some(g => g.no >= 4 && g.pesan.includes(pesan)), `${apa}: ${galat.map(g => g.no + ' ' + g.pesan).join('; ') || 'tidak ditolak'}`);
     }
+    // kotak gaya baru
+    tulis('gambar/b.svg', SVG); tulis('gambar/jahat.svg', SVG.replace('<path', '<script>x</script><path')); tulis('alat/ukur.js', "buat('timbang', isi => {});");
+    const png = Buffer.alloc(24); png.writeUInt32BE(3, 16); png.writeUInt32BE(2, 20); fs.writeFileSync(path.join(f, 'gambar/a.png'), png);
+    opsi.adaIkon = nama => nama === 'roda';
+    const bagian = '## Masalah | Kenapa?\n', bacaBaru = (isi, kepala = '') => { tulis('01-a.md', `---\njudul: A\nringkas: Pendek.\npola: sains\nskrip: ukur\n${kepala}---\n${isi}\n`); return bacaBab(f, 'Uji/Bab', opsi); };
+    for(const [nama, apa, isi, harap] of BENAR_BARU){
+      const {data, galat} = bacaBaru(bagian + isi), hasil = JSON.stringify((data.lessons[0] || {}).blocks || []).replace(/\\(["\\])/g, '$1').replace(/\\n/g, '\n');
+      lapor(!galat.length && hasil.includes(harap), `${nama}, ${apa}\n    hasil: ${galat.map(g => g.pesan).join('; ') || hasil}`);
+    }
+    for(const [nama, apa, isi, pesan] of SALAH_BARU){
+      const {galat} = bacaBaru(bagian + isi);
+      lapor(galat.some(g => g.no >= 8 && g.pesan.includes(pesan)), `${nama}, ${apa}: ${galat.map(g => g.no + ' ' + g.pesan).join('; ') || 'tidak ditolak'}`);
+    }
+    for(const nama of KOTAK_BARU) lapor(BENAR_BARU.some(x => x[0] === nama) && SALAH_BARU.some(x => x[0] === nama), `kotak ${nama} belum punya uji benar dan uji salah`);
+    // kepala naskah, bagian, dan alamat lama
+    const lama = bacaBaru(bagian + 'Isi.\n\n## Cek | Sudah paham?\nIsi.', 'lama: dulu, dulu-sekali\n');
+    lapor(!lama.galat.length && JSON.stringify(lama.data.lessons[0]).includes('"ringkas":"Pendek.","pola":"sains","skrip":"ukur","lama":["dulu","dulu-sekali"],"blocks":[{"type":"bagian","nama":"Masalah","ikon":"kaca-pembesar","judul":"Kenapa?"}'), 'kepala gaya baru: ' + JSON.stringify(lama));
+    const KEPALA_SALAH = [
+      ['bagian tidak dikenal', bacaBaru('## Pembuka | X\nIsi.'), 'tidak ada di pola'], ['urutan bagian', bacaBaru('## Cek | X\nIsi.\n\n## Masalah | Y\nIsi.'), 'harus sebelum'], ['tanpa bagian', bacaBaru('Isi.'), 'diawali bagian'],
+      ['kotak baru tanpa pola', baca(kotak('tanya', 'Apa?')), 'pola:'], ['alamat lama masih dipakai', bacaBaru(bagian + 'Isi.', 'lama: b\n'), 'masih dipakai'],
+    ];
+    for(const [apa, {galat}, pesan] of KEPALA_SALAH) lapor(galat.some(g => g.pesan.includes(pesan)), `${apa}: ${galat.map(g => g.no + ' ' + g.pesan).join('; ') || 'tidak ditolak'}`);
+    banyak += BENAR_BARU.length + SALAH_BARU.length + KOTAK_BARU.length + 1 + KEPALA_SALAH.length;
+
     const dua = baca('Ini **a\n\nItu $b\n\nBenar.').galat;      // semua kesalahan terlihat sekaligus
     lapor(dua.length === 2 && dua[0].no === 4 && dua[1].no === 6, `dua kesalahan: ${JSON.stringify(dua)}`);
   } finally { fs.rmSync(f, {recursive: true, force: true}); }
-  console.log(`${BENAR.length + SALAH.length + 1} uji, ${gagal ? gagal + ' gagal' : 'semua lolos'}.`);
+  console.log(`${banyak} uji, ${gagal ? gagal + ' gagal' : 'semua lolos'}.`);
   process.exit(gagal ? 1 : 0);
 })();

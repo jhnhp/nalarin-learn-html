@@ -42,6 +42,7 @@ function setTheme(t){
   document.documentElement.dataset.theme = t;
   const m = document.querySelector('meta[name="theme-color"]'); if(m) m.content = THEME_COLOR[t];
   document.querySelectorAll('iframe.simframe').forEach(f => { try{ if(f.contentWindow && new URL(f.src, location.href).origin === location.origin) f.contentWindow.postMessage({theme: t}, location.origin); }catch(e){} });
+  dispatchEvent(new CustomEvent('tema', {detail: t}));   // alat 2D yang menggambar dengan warna tema
 }
 (function(){
   let t = null; try{ t = localStorage.getItem('nalarin:theme'); }catch(e){}

@@ -10,8 +10,7 @@ loadKatalog().then(async kat => {
   const meta = (Array.isArray(kat.bab) ? kat.bab : []).find(x => x && x.id === BAB);
   if(!meta) throw new Error('ID bab tidak terdaftar');
   if('jadi' in document.documentElement.dataset){
-    const l = meta.lessons.find(x => x.id === P.get('p')) || meta.lessons[0];
-    return location.replace(babUrl(meta.id, l.id));
+    return location.replace(babUrl(meta.id, meta.lessons[letakPelajaran(meta.lessons)].id) + location.hash);
   }
   const [r, buku] = await Promise.all([
     fetch('materi/' + enc(meta.id) + '/bab.json', {cache: 'no-cache'}),
@@ -31,17 +30,27 @@ loadKatalog().then(async kat => {
   showError($('lesson'), 'Bab ini tidak ditemukan. <a href="index.html">Pilih bab dari beranda</a>.');
 });
 
+// nomor pelajaran dari alamatnya; alamat lama (baris "lama:" di naskah) menuju pelajaran penggantinya
+function letakPelajaran(pelajaran){
+  const p = P.get('p'), i = pelajaran.findIndex(l => l.id === p);
+  return Math.max(0, i < 0 && p ? pelajaran.findIndex(l => (l.lama || []).includes(p)) : i);
+}
+
 function render(b){
   b.lessons = Array.isArray(b.lessons) ? b.lessons : [];
-  const idx = Math.max(0, b.lessons.findIndex(l => l.id === P.get('p')));
+  const idx = letakPelajaran(b.lessons), L = b.lessons[idx] || {};
   document.body.dataset.mapel = b.mapel || '';
+  document.body.classList.toggle('baru', !!L.pola);
   document.title = Blok.judulHalaman(b, b.lessons[idx]);
   if(b.kuis[0]) $('nav-kuis').href = kuisLink(b.kuis);
   $('side').innerHTML = Blok.samping(b, idx);
   $('lesson').innerHTML = Blok.pelajaran(b, idx);
   pasangSimulasi();
+  pasangKotak();
   pasangJejak();
   rapikanRumus($('lesson'));
+  if(L.skrip){ const s = mk('script'); s.src = 'materi/' + enc(b.id) + '/alat/' + L.skrip + '.js'; document.body.append(s); }
+  const tuju = location.hash && document.getElementById(location.hash.slice(1)); if(tuju) tuju.scrollIntoView();   // isi halaman baru ada sekarang
 }
 
 // rumus: \( ... \) atau $ ... $ di dalam baris, \[ ... \] atau $$ ... $$ di baris sendiri

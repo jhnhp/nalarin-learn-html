@@ -1,8 +1,8 @@
 /* Tombol di halaman pelajaran: daftar pelajaran di HP, contoh berlangkah, cek pemahaman,
-   simulasi, video, dan cetak. HTML-nya dibuat js/blok.js. Berkas ini dipakai bab.html dan
+   simulasi, video, cetak, dan kotak gaya baru (tebakan, tab, contoh bertahap). HTML-nya dibuat js/blok.js. Berkas ini dipakai bab.html dan
    semua halaman jadi di belajar/ (dibuat scripts/bangun.js). */
 
-const tampil = (el, ya) => { if(el) el.classList.toggle('hidden', !ya); };
+const {tampil, goyang, cocok} = Alat;   // js/alat.js
 
 // contoh soal: buka langkah berikutnya; jawaban muncul bersama langkah terakhir
 function langkahBerikut(btn){
@@ -18,6 +18,7 @@ function pilihJawaban(opt){
   const kartu = opt.closest('.check'), benar = 'benar' in opt.dataset;
   if(kartu.querySelector('.opt.right')) return;
   opt.classList.add(benar ? 'right' : 'wrong');
+  if(!benar) goyang(opt);
   tampil(kartu.querySelector('.fb.no'), !benar);
   tampil(kartu.querySelector('.fb.ok'), benar);
 }
@@ -56,6 +57,50 @@ addEventListener('message', e => {
   document.querySelectorAll('iframe.simframe').forEach(f => { if(f.contentWindow === e.source) f.style.height = height + 'px'; });
 });
 
+/* ---------- kotak gaya baru ---------- */
+// tebakan disimpan, tetapi jawabannya baru terbuka setelah dibuktikan di simulasi atau diminta siswa
+function pasangTebak(kartu){
+  const id = kartu.dataset.tebak, pilihan = [...kartu.querySelectorAll('.opt')], ket = kartu.querySelector('.simpan');
+  const hasil = i => { tampil(kartu.querySelector('.buka'), true); kartu.querySelectorAll('[data-hasil]').forEach(h => tampil(h, h.dataset.hasil === String(+(i === +kartu.dataset.benar)))); tampil(ket, false); };
+  const pilih = i => {
+    pilihan.forEach((o, n) => o.setAttribute('aria-pressed', n === i));
+    if(Lab.ambil('buka', id)) return hasil(i);
+    ket.innerHTML = 'Tebakanmu disimpan. Buktikan di bagian berikutnya, atau <button type="button">lihat jawabannya sekarang</button>.';
+    ket.querySelector('button').onclick = () => { Lab.simpan('buka', id, 1); hasil(i); };
+  };
+  pilihan.forEach((o, i) => o.onclick = () => { if(Lab.ambil('buka', id)) return; Lab.simpan('tebak', id, i); pilih(i); });
+  const lama = Lab.ambil('tebak', id); if(pilihan[lama]) pilih(lama);
+  else if(Lab.ambil('buka', id)) Lab.simpan('buka', id, 0);   // simulasinya dibuka sebelum menebak
+}
+function pasangTab(baris){
+  const kartu = baris.parentElement, tab = [...baris.querySelectorAll('button')], isi = [...kartu.querySelectorAll(':scope > [role=tabpanel]')];
+  const ke = i => { tab.forEach((x, n) => x.setAttribute('aria-selected', n === i)); isi.forEach((x, n) => tampil(x, n === i)); };
+  tab.forEach((x, i) => x.onclick = () => ke(i));
+  kartu.querySelectorAll('[data-lanjut-tahap]').forEach((x, i) => x.onclick = () => { ke(i + 1); baris.scrollIntoView({block: 'nearest'}); });
+}
+// true atau false bila sudah diisi; kolom kosong hanya dihitung salah bila wajib
+function isianBenar(kolom, wajib){
+  const isi = kolom.value.trim();
+  if(!isi){ kolom.classList.remove('ok', 'no'); return wajib ? false : null; }
+  const ya = cocok(isi, kolom.dataset.jawab); kolom.classList.toggle('ok', ya); kolom.classList.toggle('no', !ya); return ya;
+}
+function pasangPeriksa(tombol){
+  const panel = tombol.closest('[role=tabpanel]'), kolom = panel.querySelector('.isian.besar'), belum = panel.querySelector('.fb.no'), petunjuk = belum.querySelector('[data-umum]'), umum = petunjuk.innerHTML;
+  const periksa = () => {
+    const ya = isianBenar(kolom, true), khusus = [...panel.querySelectorAll('[data-keliru]')].find(t => cocok(kolom.value, t.dataset.keliru));
+    petunjuk.innerHTML = khusus ? khusus.innerHTML : umum; if(khusus && typeof rapikanRumus === 'function') rapikanRumus(petunjuk);
+    tampil(belum, !ya); tampil(panel.querySelector('.fb.ok'), ya); if(!ya) goyang(kolom);
+  };
+  tombol.onclick = periksa; kolom.onkeydown = e => { if(e.key === 'Enter') periksa(); };
+}
+function pasangKotak(){
+  document.querySelectorAll('.tebak').forEach(pasangTebak);
+  document.querySelectorAll('.tahap').forEach(pasangTab);
+  document.querySelectorAll('.steps .isian').forEach(i => { i.onchange = () => { if(isianBenar(i) === false) goyang(i); }; i.oninput = () => i.classList.remove('no'); });
+  document.querySelectorAll('.bertahap [data-periksa]').forEach(pasangPeriksa);
+  Lab.tandaiMisi();
+}
+
 // jejak belajar: pelajaran selesai bila siswa sampai di bagian bawah, paling cepat 10 detik setelah halaman dibuka
 const DETIK_MINIMAL = 10;
 function pasangJejak(){
@@ -85,7 +130,7 @@ document.addEventListener('click', e => {
   if(e.target.closest('#menu-btn')) return samping.toggle('side-open');
   if(samping.contains('side-open') && !e.target.closest('.side')) samping.remove('side-open');
   const b = e.target.closest('button'); if(!b) return;
-  if(b.matches('.opt')) pilihJawaban(b);
+  if(b.matches('.check .opt')) pilihJawaban(b);
   else if('lanjut' in b.dataset) langkahBerikut(b);
   else if('video' in b.dataset) putarVideo(b);
   else if('cetak' in b.dataset) cetakRangkuman(b.closest('.cheatsheet-card'));
@@ -93,4 +138,5 @@ document.addEventListener('click', e => {
 });
 
 pasangSimulasi();
+pasangKotak();
 pasangJejak();

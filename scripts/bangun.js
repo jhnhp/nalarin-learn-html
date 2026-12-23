@@ -15,6 +15,7 @@ const http = require('http');
 const Blok = require('../js/blok.js');
 const {bacaBab} = require('./markdown.js');
 const Pustaka = require('./pustaka.js');
+const {halamanSim} = require('./halaman_sim.js');
 
 const AKAR = path.resolve(__dirname, '..');
 const MATERI = path.join(AKAR, 'materi');
@@ -53,13 +54,35 @@ function adaPelajaran(id, pel){
   }
   return _pelajaran.get(id).includes(pel);
 }
-const ubahBab = folder => bacaBab(folder, idBab(folder), {rumus: cekRumus, adaPelajaran});
+const IKON = baca(path.join(AKAR, 'assets', 'ikon.svg')), adaIkon = nama => IKON.includes(`id="${nama}"`);
+const ubahBab = folder => bacaBab(folder, idBab(folder), {rumus: cekRumus, adaPelajaran, adaIkon});
 const tulisGalat = (folder, galat) => galat.sort((a, b) => a.berkas.localeCompare(b.berkas, 'id', {numeric: true}) || a.no - b.no)
   .map(g => `materi/${idBab(folder)}/${g.berkas}:${g.no}\n    ${g.pesan}`).join('\n');
 
 // bagian katalog.json yang berasal dari isi bab; sisanya diurus buat-katalog.py
-const isiKatalog = d => ({title: d.title, summary: d.summary, status: d.status, sims: d.lessons.flatMap(l => l.blocks).filter(b => b.type === 'sim').length,
-  lessons: d.lessons.map(l => ({id: l.id, title: l.title, kind: l.kind, duration: l.duration}))});
+const isiKatalog = d => ({title: d.title, summary: d.summary, status: d.status, sims: d.lessons.flatMap(l => l.blocks).filter(b => ['sim', 'lab', 'alat'].includes(b.type)).length,
+  lessons: d.lessons.map(l => ({id: l.id, title: l.title, kind: l.kind, duration: l.duration, ...(l.lama ? {lama: l.lama} : {})}))});
+
+/* Halaman simulasi 3D untuk setiap kotak :::lab: sim/<nama>.html dibuat dari sim/<nama>.js. Halaman simulasi
+   yang ditulis tangan (kotak :::sim) tidak pernah ditimpa. Hasil: [{berkas, isi}] dan daftar galatnya. */
+const TANDA_SIM = '<!-- Dibuat scripts/bangun.js dari kotak :::lab. Ubah naskahnya atau berkas .js-nya, bukan berkas ini. -->\n';
+function simBab(folder, data, mapel){
+  const b = {...data, id: idBab(folder), kuis: []}, halaman = [], galat = [], akar = '../'.repeat(b.id.split('/').length + 2), depan = {bersih: saring, rumus: rapikanRumus, akar, jadi: true};
+  for(const L of data.lessons){
+    let bagian = '', tebak = null;
+    for(const x of L.blocks){
+      if(x.type === 'bagian') bagian = Blok.slug(x.nama); if(x.type === 'tebak') tebak = x; if(x.type !== 'lab') continue;
+      const skrip = path.join(folder, 'sim', x.nama + '.js'), berkas = path.join(folder, 'sim', x.nama + '.html'), model = `model-${x.nama}.js`;
+      if(!ada(skrip)){ galat.push(`materi/${b.id} › ${L.id}: sim/${x.nama}.js untuk :::lab belum ada`); continue; }
+      if(ada(berkas) && !baca(berkas).includes(TANDA_SIM)){ galat.push(`materi/${b.id} › ${L.id}: sim/${x.nama}.html ditulis tangan; pakai nama lain untuk :::lab`); continue; }
+      if(halaman.some(h => h.berkas === berkas)){ galat.push(`materi/${b.id} › ${L.id}: simulasi ${x.nama} sudah dipakai di pelajaran lain`); continue; }
+      Blok.atur(depan);
+      halaman.push({berkas, isi: halamanSim({lab: x, tebak, b, mapel, akar, kembali: `${akar}bab.html?bab=${encodeURIComponent(b.id)}&p=${L.id}#${bagian}`,
+        skrip: [...(ada(path.join(folder, 'sim', model)) ? [model] : []), x.nama + '.js']}).replace('<html lang="id">\n', m => m + TANDA_SIM)});
+    }
+  }
+  return {halaman, galat};
+}
 
 function ubahSemua(hanyaCek){
   const katalogBerkas = path.join(AKAR, 'katalog.json'), katalog = bacaJson(katalogBerkas), lama = JSON.stringify(katalog);
@@ -71,7 +94,11 @@ function ubahSemua(hanyaCek){
     const beda = !ada(tujuan) || baca(tujuan) !== keJson(data);
     if(beda && hanyaCek){ salah++; console.log(`materi/${id}: bab.json belum diperbarui; jalankan node scripts/bangun.js`); }
     if(beda && !hanyaCek){ fs.writeFileSync(tujuan, keJson(data)); ganti++; }
-    const k = katalog.bab.find(x => x.id === id);
+    const k = katalog.bab.find(x => x.id === id), sim = simBab(f, data, k ? k.mapel : id.split('/')[1]);
+    sim.galat.forEach(t => { salah++; console.log(t); });
+    for(const h of sim.halaman) if(!ada(h.berkas) || baca(h.berkas) !== h.isi){
+      if(hanyaCek){ salah++; console.log(`materi/${id}: ${path.basename(h.berkas)} belum diperbarui; jalankan node scripts/bangun.js`); } else fs.writeFileSync(h.berkas, h.isi);
+    }
     if(k) Object.assign(k, isiKatalog(data));
     else console.log(`materi/${id}: belum ada di katalog.json (bab ini tampil setelah punya kuis dan buat-katalog.py dijalankan)`);
   }
@@ -174,7 +201,7 @@ function ukuranGambar(src, b){
 
 const polos = html => lepasEntitas(html.replace(/\\[([][\s\S]*?\\[)\]]|\$[^$]*\$/g, ' … ').replace(/<[^>]*>/g, ' ')).replace(/\s+/g, ' ').replace(/ ([.,;:!?])/g, '$1').trim();
 function deskripsi(b, L){
-  const t = L.blocks.find(x => x.type === 'text' && polos(x.html).length > 60), s = t ? polos(t.html) : b.summary || '';
+  const t = L.blocks.find(x => x.type === 'text' && polos(x.html).length > 60), s = L.ringkas ? polos(L.ringkas) : t ? polos(t.html) : b.summary || '';
   return s.length <= 155 ? s : s.slice(0, 155).replace(/\s+\S*$/, '') + '…';
 }
 
@@ -186,7 +213,7 @@ function bangunSitus(){
   // Hanya yang disebut di sini yang ikut terbit. Buku di _Source/ tidak pernah ikut karena tidak boleh disebarluaskan.
   for(const f of ['css', 'js', 'assets', 'katalog.json']) fs.cpSync(path.join(AKAR, f), path.join(SITUS, f), {recursive: true});
   fs.cpSync(path.join(AKAR, 'Kuis'), path.join(SITUS, 'Kuis'), {recursive: true, filter: p => !/\.(py|md)$|[\\/](\.git|_template|__pycache__)(?=[\\/]|$)/.test(p)});
-  fs.cpSync(MATERI, path.join(SITUS, 'materi'), {recursive: true, filter: p => !/\.md$|[\\/]bab\.json$/.test(p)});
+  fs.cpSync(MATERI, path.join(SITUS, 'materi'), {recursive: true, filter: p => !/\.md$|[\\/](bab\.json|uji-alat\.js)$/.test(p)});
   const jadi = s => s.replace('<html lang="id">', '<html lang="id" data-jadi>');
   for(const f of ['index.html', 'bab.html', 'dukung.html', 'nalarin-class.html', 'privasi.html']){ const s = baca(path.join(AKAR, f)); if(jadi(s) === s) throw new Error(`${f}: <html lang="id"> tidak ditemukan`); fs.writeFileSync(path.join(SITUS, f), jadi(s)); }
 
@@ -215,11 +242,16 @@ function bangunSitus(){
       s = ganti(s, '<p class="muted">Memuat materi…</p>', isi);
       if(b.kuis[0]) s = ganti(s, `href="${naik}Kuis/index.html" id="nav-kuis"`, `href="${Blok.esc(Blok.kuisLink(b.kuis))}" id="nav-kuis"`);
       const ikon = [...new Set([...s.matchAll(/href="#i-(\w+)"/g)].map(m => m[1]))].sort();
-      s = ganti(s, '<body>', `<body data-mapel="${Blok.esc(b.mapel)}">\n${Blok.sprite(ikon)}`);
+      s = ganti(s, '<body>', `<body data-mapel="${Blok.esc(b.mapel)}"${L.pola ? ' class="baru"' : ''}>\n${Blok.sprite(ikon)}`);
+      if(L.skrip) s = ganti(s, '\n</body>', `\n<script src="${naik}materi/${Blok.enc(b.id)}/alat/${L.skrip}.js"></script>\n</body>`);
       const p = path.join(SITUS, ...alamat.split('/'));
       if(!i) fs.mkdirSync(path.dirname(p), {recursive: true});
       fs.writeFileSync(p, s); halaman++; ukuran += Buffer.byteLength(s);
       if(!i) fs.writeFileSync(path.join(path.dirname(p), 'index.html'), s.replace('</title>', `</title>\n<link rel="canonical" href="${L.id}.html">`));   // alamat bab saja membuka pelajaran pertama
+      for(const x of L.lama || []){      // alamat lama tetap hidup dan menuju pelajaran penggantinya
+        const lama = Blok.alamat(b.id, x); if(dipakai.has(lama)) throw new Error(`alamat lama ${lama} masih dipakai halaman lain`); dipakai.add(lama);
+        fs.writeFileSync(path.join(SITUS, ...lama.split('/')), `<!DOCTYPE html>\n<html lang="id">\n<head>\n<meta charset="UTF-8">\n<title>${judul}</title>\n<meta name="robots" content="noindex">\n<link rel="canonical" href="${L.id}.html">\n<meta http-equiv="refresh" content="0; url=${L.id}.html">\n<script>location.replace('${L.id}.html' + location.hash)</script>\n</head>\n<body><p>Pelajaran ini pindah ke <a href="${L.id}.html">${Blok.esc(L.title)}</a>.</p></body>\n</html>\n`);
+      }
     });
   }
   if(galatRumus) throw new Error(`${galatRumus} rumus gagal; jalankan python scripts/cek_kualitas.py untuk melihat letaknya`);
@@ -249,7 +281,7 @@ function lihat(port, folder){
 }
 
 /* ---------- perintah ---------- */
-if(require.main !== module) module.exports = {cekRumus, saring, rapikanRumus, deskripsi, ubahBab, cariBab, AKAR};
+if(require.main !== module) module.exports = {cekRumus, saring, rapikanRumus, deskripsi, ubahBab, simBab, cariBab, AKAR};
 else (async () => {
   const [perintah = '', nilai] = process.argv.slice(2);
   if(!['', '--cek', '--situs', '--lihat'].includes(perintah)){ console.log(baca(__filename).match(/\/\*([\s\S]*?)\*\//)[1].replace(/^ {3}/gm, '').trim()); process.exit(perintah === '--bantuan' ? 0 : 2); }
