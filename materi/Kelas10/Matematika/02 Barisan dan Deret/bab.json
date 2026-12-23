@@ -1,563 +1,2144 @@
 {
   "title": "Barisan dan Deret",
-  "summary": "Barisan dan deret aritmetika dan geometri, deret geometri tak hingga, bunga tunggal dan majemuk, serta pertumbuhan dan peluruhan.",
+  "summary": "Menemukan aturan di balik barisan bilangan, menjumlahkannya dengan cepat, dan memakainya untuk bunga, penyusutan, dan bola yang memantul.",
   "status": "lengkap",
+  "versi": 2,
   "lessons": [
     {
       "id": "pola-bilangan-dan-notasi",
-      "title": "Pola Bilangan, Konsep Barisan, dan Notasi Suku ke-n (Un)",
-      "kind": "artikel",
-      "duration": "4 menit",
+      "title": "Menebak Suku Berikutnya",
+      "kind": "simulasi",
+      "duration": "11 menit",
+      "ringkas": "Tiga susunan batu sudah jadi. Dari pola tambahannya, kamu bisa tahu isi susunan yang belum dibuat.",
+      "pola": "matematika",
+      "sampul": "gambar/pola-batu.webp",
+      "skrip": "barisan",
+      "soal": [
+        [
+          5
+        ]
+      ],
       "blocks": [
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Pola di Tumpukan Kaleng",
-          "html": "<p>Di supermarket, kaleng sering ditumpuk membentuk segitiga: 1 kaleng di puncak, 2 di bawahnya, lalu 3, 4, dan seterusnya. Petugas tidak perlu menghitung satu per satu untuk tahu berapa kaleng di baris ke-15, karena susunannya mengikuti pola. Pola yang teratur seperti ini adalah barisan, dan menghitung total kalengnya adalah menjumlahkan deret.</p>"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Batu di taman"
+        },
+        {
+          "type": "image",
+          "src": "gambar/pola-batu.webp",
+          "alt": "Tiga susunan batu putih berbentuk tanda tambah berisi 1, 5, dan 9 batu, lalu tempat kosong bertanda tanya",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
         },
         {
           "type": "text",
-          "html": "<p><b>Barisan</b> adalah bilangan yang disusun berurutan menurut suatu aturan. Setiap bilangannya disebut <b>suku</b>: suku pertama \\(U_1\\), suku kedua \\(U_2\\), sampai suku ke-n \\(U_n\\). <b>Deret</b> adalah jumlah suku-suku barisan, ditulis \\(S_n = U_1 + U_2 + \\dots + U_n\\).</p><p>Aturan barisan bisa ditulis dua cara. Rumus <b>eksplisit</b> langsung memberi suku mana pun: pada barisan 3, 7, 11, 15, …, \\(U_n = 4n - 1\\), jadi \\(U_{10} = 39\\). Rumus <b>rekursif</b> memberi suku berikutnya dari suku sebelumnya: \\(U_1 = 3\\) dan \\(U_{n+1} = U_n + 4\\). Rumus eksplisit lebih cepat untuk suku yang jauh, rumus rekursif lebih mudah untuk melihat polanya.</p>"
+          "html": "<p>Susunan pertama berisi 1 batu, lalu 5, lalu 9.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Berapa batu yang diperlukan untuk susunan keempat? Bagaimana dengan yang keseratus?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Lihat tambahannya"
+        },
+        {
+          "type": "alat",
+          "nama": "pola",
+          "title": "Tebak susunan ke-5",
+          "caption": "<p>Hitung selisih dari susunan ke susunan sebelum menebak.</p>",
+          "misi": [
+            {
+              "k": "tambah",
+              "t": "Tebak dengan tepat pola tanda tambah"
+            },
+            {
+              "k": "segitiga",
+              "t": "Tebak dengan tepat pola segitiga"
+            },
+            {
+              "k": "persegi",
+              "t": "Tebak dengan tepat pola persegi"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Nomor urut menentukan isinya"
         },
         {
           "type": "callout",
           "variant": "definisi",
-          "title": "Definisi Konseptual: Barisan sebagai Urutan Suku & Deret sebagai Akumulasi",
-          "html": "<p><b>Barisan Bilangan:</b> Urutan bilangan real teratur yang dibentuk mengikuti suatu aturan matematis eksplisit atau rekursif tertutup.</p><p><b>Barisan Aritmetika:</b> Selisih antar dua suku berurutan (beda, \\(b\\)) selalu konstan melalui operasi penjumlahan.</p><p><b>Barisan Geometri:</b> Perbandingan antar dua suku berurutan (rasio, \\(r\\)) selalu konstan melalui operasi perkalian.</p>"
+          "title": "Barisan bilangan",
+          "html": "<p>Bilangan yang diurutkan dengan aturan tertentu. Setiap bilangan disebut <b>suku</b>. Suku ke-\\(n\\) ditulis \\(U_n\\), jadi \\(U_1\\) adalah suku pertama.</p>"
         },
         {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Pola titik membentuk persegi: 1, 4, 9, 16, …. Tentukan rumus suku ke-n dan banyak titik pada pola ke-12.</p>",
-          "steps": [
-            "Perhatikan bahwa 1 = 1², 4 = 2², 9 = 3², 16 = 4²: suku ke-n adalah kuadrat dari n.",
-            "Rumus eksplisitnya \\(U_n = n^2\\).",
-            "\\(U_{12} = 12^2 = 144\\)."
+          "type": "text",
+          "html": "<p>Pada tanda tambah, setiap susunan mendapat 4 batu baru. Susunan ke-\\(n\\) sudah mendapat tambahan \\(n - 1\\) kali, jadi \\(U_n = 1 + 4(n - 1) = 4n - 3\\). Yang keseratus berisi 397 batu.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Tiga jenis aturan"
+        },
+        {
+          "type": "text",
+          "html": "<table><thead><tr><th>Barisan</th><th>Aturannya</th><th>Jenisnya</th></tr></thead><tbody><tr><td>7, 11, 15, 19,&nbsp;…</td><td>selalu ditambah 4</td><td><b>aritmetika</b></td></tr><tr><td>2, 10, 50, 250,&nbsp;…</td><td>selalu dikali 5</td><td><b>geometri</b></td></tr><tr><td>1, 4, 9, 16,&nbsp;…</td><td>\\(n^2\\)</td><td>bukan keduanya</td></tr></tbody></table>\n<p>Periksa <b>semua</b> selisihnya. Dua selisih pertama yang sama belum cukup.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Dari rumus ke suku, dan sebaliknya",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Rumusnya diketahui",
+              "question": "<p>Diketahui \\(U_n = n^2 + 2n\\). Tentukan \\(U_1\\), \\(U_2\\), dan \\(U_{10}\\).</p>",
+              "steps": [
+                "<p>\\(U_1 = 1 + 2 = 3\\).</p>",
+                "<p>\\(U_2 = 4 + 4 = 8\\).</p>",
+                "<p>\\(U_{10} = 100 + 20 = 120\\).</p>"
+              ]
+            },
+            {
+              "judul": "Mencari aturannya",
+              "question": "<p>Barisan 3, 5, 9, 15, 23,&nbsp;…</p>",
+              "steps": [
+                "<p>Selisihnya 2, 4, 6, lalu [[8]].</p>",
+                "<p>Selisih berikutnya [[10]].</p>",
+                "<p>Jadi suku ke-6 adalah [[33]].</p>"
+              ]
+            },
+            {
+              "judul": "Suku ke berapa?",
+              "question": "<p>Diketahui \\(U_n = 5n - 2\\). Suku ke berapa yang nilainya 73?</p>",
+              "jawab": "15",
+              "keliru": [
+                {
+                  "jawab": "363",
+                  "html": "Itu \\(U_{73}\\). Yang diketahui nilainya, bukan nomornya."
+                },
+                {
+                  "jawab": "14,2",
+                  "html": "Angka 2 ditambahkan ke 73, bukan dikurangkan."
+                }
+              ],
+              "bahas": "\\(5n - 2 = 73\\), jadi \\(5n = 75\\) dan \\(n = 15\\)."
+            }
+          ]
+        },
+        {
+          "type": "cerita",
+          "panel": [
+            {
+              "judul": "Masa kecil · Angka baru di pelabuhan",
+              "src": "gambar/kitab-angka.webp",
+              "alt": "Kitab tua berisi angka 0 sampai 9, keping perak, dan timbangan saudagar",
+              "ukuran": [
+                1440,
+                760
+              ],
+              "html": "<p>Leonardo dari Pisa, yang kini dikenal sebagai Fibonacci, belajar berhitung di Bugia, kota pelabuhan di Aljazair. Di sana ia mengenal angka Hindu-Arab yang jauh lebih mudah dipakai menghitung.</p>"
+            },
+            {
+              "judul": "1202 · Soal kelinci",
+              "src": "gambar/kelinci.webp",
+              "alt": "Sepasang kelinci dewasa dan sepasang anaknya di halaman berpagar batu",
+              "ukuran": [
+                1440,
+                760
+              ],
+              "html": "<p>Dalam buku <i>Liber abaci</i>, ia bertanya: dari sepasang kelinci, ada berapa pasang setelah setahun? Banyaknya setiap bulan membentuk 1, 1, 2, 3, 5, 8, 13. Setiap suku adalah jumlah dua suku sebelumnya.</p>"
+            },
+            {
+              "judul": "Sekarang · Di tengah bunga",
+              "src": "gambar/bunga-matahari.webp",
+              "alt": "Bunga matahari dari dekat, dengan biji yang tersusun dalam spiral",
+              "ukuran": [
+                1440,
+                760
+              ],
+              "html": "<p>Biji bunga matahari tersusun dalam spiral. Dalam penelitian yang melibatkan ratusan bunga, banyak spiralnya sering berupa bilangan Fibonacci, misalnya 34 dan 55.</p>"
+            }
           ],
-          "answer": "Uₙ = n², pola ke-12 berisi 144 titik"
+          "sumber": "Sumber: <a href=\"https://mathshistory.st-andrews.ac.uk/Biographies/Fibonacci/\">MacTutor, Universitas St Andrews</a> dan <a href=\"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4892450/\">Royal Society Open Science, 2016</a>."
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Terlalu cepat menyimpulkan"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Hanya melihat dua suku pertama",
+              "salah": "2, 4, 8,&nbsp;… pasti ditambah 2",
+              "benar": "2, 4, 8,&nbsp;… selisihnya 2 lalu 4, jadi bukan aritmetika"
+            },
+            {
+              "judul": "Nomor dan nilai tertukar",
+              "salah": "\\(U_3 = 9\\) berarti suku ke-9 nilainya 3",
+              "benar": "\\(U_3 = 9\\) berarti suku ke-3 nilainya 9"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Barisan didefinisikan secara rekursif \\(U_1 = 2\\) dan \\(U_{n+1} = 3U_n\\). Nilai \\(U_4\\) adalah ....",
+          "question": "<p>Barisan yang bedanya tetap adalah&nbsp;…</p>",
           "options": {
-            "A": "18",
-            "B": "24",
-            "C": "54",
-            "D": "162"
+            "A": "1, 3, 9, 27,&nbsp;…",
+            "B": "20, 17, 14, 11,&nbsp;…",
+            "C": "1, 2, 4, 7,&nbsp;…",
+            "D": "64, 32, 16, 8,&nbsp;…"
           },
-          "answer": "C",
-          "explanation": "U₁ = 2, U₂ = 6, U₃ = 18, U₄ = 54."
+          "answer": "B",
+          "hint": "Hitung selisih setiap dua suku yang berdekatan.",
+          "explanation": "20, 17, 14, 11 selalu berkurang 3. Selisih boleh negatif, asal tetap."
+        },
+        {
+          "type": "check",
+          "question": "<p>Suku ke-6 dari \\(U_n = 2^n - 1\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "11",
+            "B": "31",
+            "C": "64",
+            "D": "63"
+          },
+          "answer": "D",
+          "hint": "Ganti \\(n\\) dengan 6.",
+          "explanation": "\\(2^6 - 1 = 64 - 1 = 63\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Batang korek disusun menjadi deretan persegi yang bersambung: 4, 7, 10,&nbsp;… batang. Rumusnya adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(U_n = 3n + 1\\)",
+            "B": "\\(U_n = 4n\\)",
+            "C": "\\(U_n = n + 3\\)",
+            "D": "\\(U_n = 4n + 3\\)"
+          },
+          "answer": "A",
+          "hint": "Setiap persegi baru memerlukan 3 batang. Uji rumusnya untuk \\(n = 1\\).",
+          "explanation": "\\(U_1 = 3 + 1 = 4\\) dan \\(U_2 = 6 + 1 = 7\\). Keduanya cocok."
         }
       ]
     },
     {
       "id": "barisan-aritmetika-beda",
-      "title": "Barisan Aritmetika: Beda Konstan (b) dan Rumus Suku ke-n",
-      "kind": "artikel",
-      "duration": "5 menit",
+      "title": "Barisan Aritmetika",
+      "kind": "simulasi",
+      "duration": "10 menit",
+      "ringkas": "Setiap anak tangga naik sama tinggi. Kamu tidak perlu menaikinya satu per satu untuk tahu tinggi yang keseratus.",
+      "pola": "matematika",
+      "sampul": "gambar/anak-tangga.webp",
+      "skrip": "barisan",
+      "soal": [
+        [
+          1,
+          7
+        ]
+      ],
       "blocks": [
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Tarif Ojek Daring",
-          "html": "<p>Sebuah aplikasi ojek memasang tarif Rp8.000 untuk kilometer pertama dan Rp2.500 untuk setiap kilometer berikutnya. Tarif untuk 1, 2, 3, … km adalah 8.000, 10.500, 13.000, …: setiap suku bertambah dengan jumlah yang sama. Aplikasi menghitung tarif perjalanan 12 km tanpa menuliskan semua suku sebelumnya.</p>"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Setinggi apa anak tangga ke-20?"
+        },
+        {
+          "type": "image",
+          "src": "gambar/anak-tangga.webp",
+          "alt": "Tangga dengan tujuh anak tangga berpinggiran merah yang naiknya sama tinggi",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
         },
         {
           "type": "text",
-          "html": "<p>Kursi pada sebuah gedung pertunjukan disusun 20 kursi di baris pertama, 24 di baris kedua, 28 di baris ketiga, dan seterusnya. Banyak kursi setiap baris bertambah dengan jumlah yang sama. Susunan bilangan seperti ini disebut <b>barisan aritmetika</b>.</p>"
+          "html": "<p>Lantai anak tangga pertama setinggi 20&nbsp;cm dari tanah. Setiap anak tangga berikutnya naik 18&nbsp;cm.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Setinggi apa anak tangga ke-20 dari tanah?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Berapa kali naik?"
+        },
+        {
+          "type": "alat",
+          "nama": "tangga",
+          "title": "Atur tangganya",
+          "caption": "<p>Garis jingga menunjukkan tambahan di setiap langkah.</p>",
+          "misi": [
+            {
+              "k": "empatpuluh",
+              "t": "Mulai dari 5, buat suku ke-6 bernilai 40, lalu lihat sukunya"
+            },
+            {
+              "k": "turun",
+              "t": "Buat barisan yang sukunya makin kecil"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Satu kali lebih sedikit"
         },
         {
           "type": "text",
-          "html": "<p>Selisih dua suku berurutan pada barisan aritmetika selalu sama dan disebut <b>beda</b>: \\(b = U_n - U_{n-1}\\). Dari suku pertama \\(a\\), suku kedua \\(a + b\\), suku ketiga \\(a + 2b\\), dan seterusnya. Suku ke-n diperoleh setelah menambahkan beda sebanyak \\(n - 1\\) kali.</p><p>Pada contoh kursi, \\(a = 20\\) dan \\(b = 4\\), jadi baris ke-10 berisi \\(20 + 9 \\times 4 = 56\\) kursi.</p>"
+          "html": "<p>Suku pertama belum naik sama sekali. Suku kedua naik sekali, dan suku ke-20 naik <b>19 kali</b>. Jadi tingginya \\(20 + 19 \\times 18 = 362\\) cm.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Suku ke-n"
         },
         {
           "type": "callout",
           "variant": "rumus",
-          "title": "Rumus Suku ke-n Barisan Aritmetika",
-          "html": "<p>\\[U_n = a + (n - 1)b\\] dengan \\(a\\) suku pertama dan \\(b\\) beda. Jika dua suku diketahui, \\(b = \\dfrac{U_q - U_p}{q - p}\\).</p>"
+          "title": "Barisan aritmetika",
+          "html": "\\[U_n = a + (n - 1)b\\]\n<p>\\(a\\) suku pertama, dan \\(b\\) beda, yaitu \\(b = U_2 - U_1\\). Beda harus sama di sepanjang barisan.</p>"
         },
         {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Suku ke-3 sebuah barisan aritmetika 14 dan suku ke-7 adalah 30. Tentukan suku ke-20.</p>",
-          "steps": [
-            "U₇ − U₃ = 4b, sehingga 30 − 14 = 4b dan b = 4.",
-            "U₃ = a + 2b = 14, sehingga a = 6.",
-            "U₂₀ = 6 + 19 × 4 = 82."
-          ],
-          "answer": "82"
+          "type": "text",
+          "html": "<p>Kalau yang diketahui dua suku yang berjauhan, selisihnya terdiri dari beberapa beda:</p>\n\\[U_9 - U_4 = 5b\\]"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Cari beda, lalu suku pertama",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Langsung ke rumus",
+              "question": "<p>Tentukan suku ke-30 dari 9, 13, 17, 21,&nbsp;…</p>",
+              "steps": [
+                "<p>\\(a = 9\\) dan \\(b = 13 - 9 = 4\\).</p>",
+                "<p>\\(U_{30} = 9 + 29 \\times 4 = 9 + 116\\).</p>",
+                "<p>Jadi \\(U_{30} = 125\\).</p>"
+              ]
+            },
+            {
+              "judul": "Dua suku diketahui",
+              "question": "<p>Suku ke-4 adalah 17 dan suku ke-9 adalah 47. Tentukan suku ke-15.</p>",
+              "steps": [
+                "<p>Dari suku ke-4 ke suku ke-9 ada 5 beda, jadi \\(b = \\frac{30}{5} =\\) [[6]].</p>",
+                "<p>Suku pertamanya \\(17 - 3 \\times 6 =\\) [[-1]].</p>",
+                "<p>\\(U_{15} = -1 + 14 \\times 6 =\\) [[83]].</p>"
+              ]
+            },
+            {
+              "judul": "Banyak suku",
+              "question": "<p>Barisan 50, 47, 44,&nbsp;… berakhir di 5. Ada berapa suku?</p>",
+              "jawab": "16",
+              "keliru": [
+                {
+                  "jawab": "15",
+                  "html": "15 adalah banyak langkahnya. Suku pertamanya belum terhitung."
+                },
+                {
+                  "jawab": "45",
+                  "html": "45 baru selisih suku pertama dan terakhir."
+                }
+              ],
+              "bahas": "\\(5 = 50 + (n - 1)(-3)\\), jadi \\(n - 1 = 15\\) dan \\(n = 16\\)."
+            }
+          ]
+        },
+        {
+          "type": "nyata",
+          "items": [
+            {
+              "judul": "Tahun kabisat",
+              "ikon": "kalender",
+              "html": "<p>2024, 2028, 2032,&nbsp;… adalah barisan aritmetika dengan beda 4. Barisan ini terputus di tahun 2100, karena tahun abad yang tidak habis dibagi 400 bukan tahun kabisat.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Salah hitung langkah"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Memakai n, bukan n − 1",
+              "salah": "Suku ke-10 dari 4, 7, 10,&nbsp;… adalah \\(4 + 10 \\times 3\\)",
+              "benar": "Suku ke-10 dari 4, 7, 10,&nbsp;… adalah \\(4 + 9 \\times 3\\)"
+            },
+            {
+              "judul": "Beda yang terbalik",
+              "salah": "30, 26, 22,&nbsp;… bedanya 4",
+              "benar": "30, 26, 22,&nbsp;… bedanya \\(-4\\)",
+              "html": "<p>Beda adalah suku sesudah dikurangi suku sebelum.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "title": "Cek Pemahaman",
-          "question": "Diketahui barisan aritmetika dengan suku ke-3 adalah 11 dan suku ke-8 adalah 26. Nilai suku ke-20 dari barisan tersebut adalah ....",
+          "question": "<p>Suku ke-25 dari 6, 11, 16, 21,&nbsp;… adalah&nbsp;…</p>",
           "options": {
-            "A": "62",
-            "B": "59",
-            "C": "65",
-            "D": "56"
+            "A": "131",
+            "B": "125",
+            "C": "126",
+            "D": "150"
           },
-          "answer": "A",
-          "hint": "Gunakan Un = a + (n - 1)b. Beda b = (U8 - U3) / (8 - 3) = (26 - 11) / 5 = 3.",
-          "explanation": "b = 15 / 5 = 3. Dari U3 = a + 2(3) = 11 ⇒ a = 5. Maka U20 = 5 + 19(3) = 5 + 57 = 62."
+          "answer": "C",
+          "hint": "Dari suku pertama ke suku ke-25 ada 24 langkah.",
+          "explanation": "\\(6 + 24 \\times 5 = 126\\)."
         },
         {
           "type": "check",
-          "question": "Banyak kursi pada baris pertama 20, kedua 24, ketiga 28, dan seterusnya. Banyak kursi pada baris ke-15 adalah ....",
+          "question": "<p>Suku ke-5 adalah 22 dan suku ke-11 adalah 40. Bedanya adalah&nbsp;…</p>",
           "options": {
-            "A": "76",
-            "B": "80",
-            "C": "60",
-            "D": "84"
+            "A": "18",
+            "B": "3",
+            "C": "6",
+            "D": "1,8"
           },
-          "answer": "A",
-          "hint": "a = 20, b = 4.",
-          "explanation": "U₁₅ = 20 + 14 × 4 = 76."
+          "answer": "B",
+          "hint": "Ada \\(11 - 5\\) langkah di antara keduanya.",
+          "explanation": "\\(\\frac{40 - 22}{6} = 3\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Rumus suku ke-\\(n\\) dari 12, 9, 6, 3,&nbsp;… adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(U_n = 3n + 9\\)",
+            "B": "\\(U_n = 12 - 3n\\)",
+            "C": "\\(U_n = 9 - 3n\\)",
+            "D": "\\(U_n = 15 - 3n\\)"
+          },
+          "answer": "D",
+          "hint": "Mulai dari \\(12 + (n - 1)(-3)\\), lalu uraikan.",
+          "explanation": "\\(12 - 3n + 3 = 15 - 3n\\). Uji: \\(n = 1\\) menghasilkan 12."
         }
       ]
     },
     {
       "id": "suku-tengah-sisipan-aritmetika",
-      "title": "Suku Tengah dan Sisipan Bilangan pada Barisan Aritmetika",
-      "kind": "artikel",
-      "duration": "3 menit",
+      "title": "Tiga Suku Berurutan",
+      "kind": "simulasi",
+      "duration": "12 menit",
+      "ringkas": "Pindahkan buku dari tumpukan tinggi ke tumpukan rendah sampai rata. Tinggi ratanya adalah suku yang hilang di tengah.",
+      "pola": "matematika",
+      "sampul": "gambar/tumpukan-buku.webp",
+      "skrip": "barisan",
+      "soal": [
+        [
+          16
+        ]
+      ],
       "blocks": [
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Menyisipkan Tiang Lampu",
-          "html": "<p>Dua tiang lampu jalan berjarak 60 m. Petugas ingin menambah 5 tiang di antaranya dengan jarak yang sama. Posisi ketujuh tiang dari tiang pertama, 0, 10, 20, …, 60 m, membentuk barisan aritmetika. Menyisipkan bilangan di antara dua bilangan adalah soal yang sama.</p>"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Tumpukan yang hilang"
+        },
+        {
+          "type": "image",
+          "src": "gambar/tumpukan-buku.webp",
+          "alt": "Tumpukan 4 buku di kiri, tempat kosong bertanda tanya di tengah, dan tumpukan 10 buku di kanan",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
         },
         {
           "type": "text",
-          "html": "<p>Jika di antara bilangan \\(x\\) dan \\(y\\) disisipkan \\(k\\) bilangan sehingga terbentuk barisan aritmetika, barisan baru punya \\(k + 2\\) suku dan beda baru \\(b' = \\dfrac{y - x}{k + 1}\\). Pada contoh tiang, \\(b' = 60 : 6 = 10\\) m.</p><p>Jika banyak suku ganjil, ada satu <b>suku tengah</b>. Karena suku-suku aritmetika berjarak sama, suku tengah adalah rata-rata suku pertama dan suku terakhir.</p>"
+          "html": "<p>Ketiga tumpukan ini seharusnya naik dengan beda yang sama.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Berapa buku yang harus ada di tengah?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Ratakan keduanya"
+        },
+        {
+          "type": "alat",
+          "nama": "tengah",
+          "title": "Pindahkan baloknya",
+          "caption": "<p>Garis putus-putus adalah tinggi suku tengahnya.</p>",
+          "misi": [
+            {
+              "k": "rata",
+              "t": "Ratakan tumpukan 4 dan 10"
+            },
+            {
+              "k": "duabelas",
+              "t": "Atur dua suku yang berbeda dengan suku tengah 12"
+            },
+            {
+              "k": "koma",
+              "t": "Temukan suku tengah yang tidak bulat"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Bedanya saling menghapus"
+        },
+        {
+          "type": "text",
+          "html": "<p>Kalau suku tengahnya \\(m\\), tetangganya \\(m - b\\) dan \\(m + b\\). Jumlah kedua tetangga adalah \\(2m\\), karena \\(-b\\) dan \\(+b\\) hilang. Jadi suku tengah selalu <b>rata-rata</b> kedua tetangganya.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Tengah dan sisipan"
         },
         {
           "type": "callout",
           "variant": "rumus",
-          "title": "Suku Tengah dan Sisipan Aritmetika",
-          "html": "<p>\\[U_t = \\frac{a + U_n}{2}, \\qquad b' = \\frac{y - x}{k + 1}\\] dengan \\(k\\) banyak bilangan yang disisipkan di antara \\(x\\) dan \\(y\\).</p>"
+          "title": "Suku tengah",
+          "html": "\\[U_t = \\frac{U_1 + U_n}{2}\\]\n<p>Berlaku untuk barisan aritmetika yang banyak sukunya ganjil.</p>"
         },
         {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Di antara 5 dan 41 disisipkan 5 bilangan sehingga terbentuk barisan aritmetika. Tentukan bedanya, barisannya, dan suku tengahnya.</p>",
-          "steps": [
-            "\\(b' = \\dfrac{41 - 5}{5 + 1} = 6\\).",
-            "Barisannya 5, 11, 17, 23, 29, 35, 41 (7 suku).",
-            "Suku tengah \\(U_4 = \\dfrac{5 + 41}{2} = 23\\)."
-          ],
-          "answer": "b = 6; suku tengah 23"
+          "type": "text",
+          "html": "<p><b>Menyisipkan</b> \\(k\\) bilangan di antara dua suku berarti membagi jaraknya menjadi \\(k + 1\\) langkah.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Misalkan dari tengah",
+          "utama": true
+        },
+        {
+          "type": "text",
+          "html": "<p>Untuk tiga bilangan aritmetika, misalkan \\(m - b\\), \\(m\\), dan \\(m + b\\). Jumlahnya langsung \\(3m\\).</p>"
+        },
+        {
+          "type": "alat",
+          "nama": "tiga",
+          "title": "Tiga bilangan berjumlah 36",
+          "caption": "<p>Suku tengahnya pasti 12. Ubah bedanya.</p>",
+          "misi": [
+            {
+              "k": "cari",
+              "t": "Temukan beda yang hasil kalinya 1.428"
+            }
+          ]
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Jumlah dan hasil kali",
+              "question": "<p>Tiga bilangan aritmetika berjumlah 27, dan hasil kalinya 585. Tentukan ketiganya.</p>",
+              "steps": [
+                "<p>\\(3m = 27\\), jadi suku tengahnya 9.</p>",
+                "<p>\\(9(9 - b)(9 + b) = 585\\), jadi \\(81 - b^2 = 65\\).</p>",
+                "<p>\\(b^2 = 16\\), jadi \\(b = 4\\). Bilangannya 5, 9, dan 13.</p>"
+              ]
+            },
+            {
+              "judul": "Menyisipkan",
+              "question": "<p>Sisipkan tiga bilangan di antara 5 dan 29.</p>",
+              "steps": [
+                "<p>Tiga sisipan membuat [[4]] langkah.</p>",
+                "<p>Bedanya \\(\\frac{29 - 5}{4} =\\) [[6]].</p>",
+                "<p>Bilangannya 11, [[17]], dan 23.</p>"
+              ]
+            },
+            {
+              "judul": "Yang belum diketahui",
+              "question": "<p>Bilangan \\(x\\), \\(x + 7\\), dan 26 membentuk barisan aritmetika. Berapa nilai \\(x\\)?</p>",
+              "jawab": "12",
+              "keliru": [
+                {
+                  "jawab": "19",
+                  "html": "19 adalah suku tengahnya, \\(x + 7\\)."
+                },
+                {
+                  "jawab": "7",
+                  "html": "7 adalah bedanya."
+                }
+              ],
+              "bahas": "Bedanya 7, jadi suku ketiga \\(x + 14 = 26\\) dan \\(x = 12\\)."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Berapa langkahnya?"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Banyak sisipan dikira banyak langkah",
+              "salah": "4 sisipan di antara 3 dan 23, jadi \\(b = \\frac{20}{4}\\)",
+              "benar": "4 sisipan di antara 3 dan 23, jadi \\(b = \\frac{20}{5}\\)"
+            },
+            {
+              "judul": "Suku tengah dari banyak suku genap",
+              "salah": "2, 5, 8, 11 punya suku tengah 6,5",
+              "benar": "2, 5, 8, 11 tidak punya suku tengah",
+              "html": "<p>Rata-ratanya 6,5, tetapi bilangan itu tidak ada di barisannya.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Barisan aritmetika 3, …, 63 terdiri atas 11 suku. Suku tengahnya adalah ....",
+          "question": "<p>Suku tengah dari barisan 8,&nbsp;…, 50 yang terdiri dari 7 suku adalah&nbsp;…</p>",
           "options": {
-            "A": "30",
-            "B": "33",
-            "C": "36",
-            "D": "66"
+            "A": "29",
+            "B": "21",
+            "C": "25",
+            "D": "58"
+          },
+          "answer": "A",
+          "hint": "Rata-ratakan suku pertama dan suku terakhir.",
+          "explanation": "\\(\\frac{8 + 50}{2} = 29\\), yaitu suku ke-4."
+        },
+        {
+          "type": "check",
+          "question": "<p>Tiga bilangan aritmetika berjumlah 45, dan yang terbesar 22. Yang terkecil adalah&nbsp;…</p>",
+          "options": {
+            "A": "15",
+            "B": "7",
+            "C": "8",
+            "D": "1"
+          },
+          "answer": "C",
+          "hint": "Suku tengahnya sepertiga dari jumlahnya.",
+          "explanation": "Suku tengahnya 15, jadi bedanya 7 dan yang terkecil \\(15 - 7 = 8\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Lima bilangan disisipkan di antara 10 dan 34. Bedanya adalah&nbsp;…</p>",
+          "options": {
+            "A": "4,8",
+            "B": "4",
+            "C": "6",
+            "D": "24"
           },
           "answer": "B",
-          "explanation": "Suku tengah = (3 + 63) : 2 = 33."
+          "hint": "Lima sisipan membuat enam langkah.",
+          "explanation": "\\(\\frac{34 - 10}{6} = 4\\)."
         }
       ]
     },
     {
       "id": "deret-aritmetika-rumus-gauss",
-      "title": "Deret Aritmetika: Penjumlahan n Suku Pertama (Sn)",
-      "kind": "artikel",
-      "duration": "3 menit",
+      "title": "Deret Aritmetika",
+      "kind": "simulasi",
+      "duration": "10 menit",
+      "ringkas": "Menghitung kayu satu per satu itu lama. Balik tumpukannya, pasang di atas yang asli, dan jadilah persegi panjang.",
+      "pola": "matematika",
+      "sampul": "gambar/tumpukan-kayu.webp",
+      "skrip": "barisan",
+      "soal": [
+        [
+          4,
+          9,
+          17,
+          18
+        ]
+      ],
       "blocks": [
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Tabungan yang Naik Tiap Minggu",
-          "html": "<p>Dewi menabung Rp5.000 pada minggu pertama dan menambah Rp1.000 setiap minggu: 5.000, 6.000, 7.000, …. Berapa tabungannya setelah 10 minggu? Ia perlu menjumlahkan 10 suku barisan aritmetika, yaitu menghitung deret aritmetika. Jawabannya Rp95.000.</p>"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Berapa batang kayunya?"
+        },
+        {
+          "type": "image",
+          "src": "gambar/tumpukan-kayu.webp",
+          "alt": "Tumpukan kayu gelondong: delapan batang di baris bawah, berkurang satu setiap baris, sampai tiga di atas",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
         },
         {
           "type": "text",
-          "html": "<p><b>Deret</b> adalah jumlah suku-suku suatu barisan. Konon, Carl Friedrich Gauss kecil menjumlahkan 1 + 2 + … + 100 dalam sekejap: ia memasangkan 1 + 100, 2 + 99, …, sehingga ada 50 pasang yang masing-masing berjumlah 101. Hasilnya 5.050.</p>"
+          "html": "<p>Baris bawahnya 8 batang, lalu 7, 6, 5, 4, dan 3.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Bagaimana menghitung semuanya tanpa menjumlahkan satu per satu?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Pasangkan dengan kebalikannya"
+        },
+        {
+          "type": "alat",
+          "nama": "pasang",
+          "title": "Biru dan jingga",
+          "caption": "<p>Salinan jingga adalah batang biru yang dibalik.</p>",
+          "misi": [
+            {
+              "k": "satu",
+              "t": "Pasang salinannya sampai menjadi persegi panjang"
+            },
+            {
+              "k": "enampuluh",
+              "t": "Buat batang biru berjumlah tepat 60, lalu pasang salinannya"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Setiap pasangan sama besar"
         },
         {
           "type": "text",
-          "html": "<p>Cara Gauss berlaku untuk setiap deret aritmetika. Tulis deretnya maju dan mundur, lalu jumlahkan berpasangan:</p><p>\\(S_n = a + (a + b) + \\dots + U_n\\)<br>\\(S_n = U_n + (U_n - b) + \\dots + a\\)</p><p>Setiap pasangan berjumlah \\(a + U_n\\), dan ada \\(n\\) pasangan, jadi \\(2S_n = n(a + U_n)\\).</p>"
+          "html": "<p>Suku pertama berpasangan dengan suku terakhir, suku kedua dengan yang kedua dari belakang, dan seterusnya. Saat satu naik \\(b\\), pasangannya turun \\(b\\), jadi jumlahnya tetap. Untuk kayu tadi ada 6 pasangan, masing-masing 11. Isinya \\(\\frac{6 \\times 11}{2} = 33\\) batang.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Jumlah n suku pertama"
         },
         {
           "type": "callout",
           "variant": "rumus",
-          "title": "Jumlah n Suku Pertama Deret Aritmetika",
-          "html": "<p>\\[S_n = \\frac{n}{2}(a + U_n) = \\frac{n}{2}\\big(2a + (n - 1)b\\big)\\]</p>"
+          "title": "Deret aritmetika",
+          "html": "\\[S_n = \\frac n2 (a + U_n)\\]\n\\[S_n = \\frac n2 \\left(2a + (n - 1)b\\right)\\]\n<p>Pakai yang pertama kalau suku terakhirnya diketahui.</p>"
         },
         {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Hitung jumlah semua bilangan ganjil dari 1 sampai 49.</p>",
-          "steps": [
-            "Barisannya 1, 3, 5, …, 49 dengan \\(a = 1\\) dan \\(b = 2\\).",
-            "Banyak suku: \\(49 = 1 + (n - 1) \\times 2\\), jadi \\(n = 25\\).",
-            "\\(S_{25} = \\dfrac{25}{2}(1 + 49) = 625\\). Menarik: hasilnya \\(25^2\\)."
-          ],
-          "answer": "625"
+          "type": "text",
+          "html": "<p><b>Deret</b> adalah barisan yang sukunya dijumlahkan. Jumlah sebagian di tengah didapat dengan mengurangkan: suku ke-11 sampai ke-20 adalah \\(S_{20} - S_{10}\\).</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Cari n dulu",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Kelipatan",
+              "question": "<p>Hitung jumlah semua kelipatan 7 di antara 1 dan 150.</p>",
+              "steps": [
+                "<p>Yang pertama 7, dan yang terakhir 147.</p>",
+                "<p>Banyaknya \\(n = \\frac{147}{7} = 21\\).</p>",
+                "<p>\\(S_{21} = \\frac{21}{2}(7 + 147) = 21 \\times 77 = 1.617\\).</p>"
+              ]
+            },
+            {
+              "judul": "Kursi stadion",
+              "question": "<p>Baris pertama 30 kursi, dan setiap baris berikutnya bertambah 4. Ada 16 baris.</p>",
+              "steps": [
+                "<p>Baris terakhir berisi \\(30 + 15 \\times 4 =\\) [[90]] kursi.</p>",
+                "<p>Seluruhnya \\(\\frac{16}{2}(30 + 90) =\\) [[960]] kursi.</p>",
+                "<p>Delapan baris depan berisi \\(\\frac82(30 + 58) =\\) [[352]] kursi, jadi delapan baris belakang \\(960 - 352 = 608\\) kursi.</p>"
+              ]
+            },
+            {
+              "judul": "Dua harga",
+              "question": "<p>Pada stadion tadi, delapan baris depan berharga Rp50.000 dan sisanya Rp30.000 per kursi. Berapa juta rupiah pendapatannya kalau penuh?</p>",
+              "jawab": "35,84",
+              "satuan": "juta rupiah",
+              "keliru": [
+                {
+                  "jawab": "48",
+                  "html": "Tidak semua kursi berharga Rp50.000."
+                },
+                {
+                  "jawab": "28,8",
+                  "html": "Tidak semua kursi berharga Rp30.000."
+                }
+              ],
+              "bahas": "\\(352 \\times 50.000 = 17.600.000\\) dan \\(608 \\times 30.000 = 18.240.000\\). Jumlahnya 35.840.000, yaitu 35,84 juta."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Suku atau jumlah?"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Un dan Sn tertukar",
+              "salah": "Kursi di 16 baris adalah \\(U_{16}\\)",
+              "benar": "Kursi di 16 baris adalah \\(S_{16}\\), dan kursi di baris ke-16 adalah \\(U_{16}\\)"
+            },
+            {
+              "judul": "Mengurangi terlalu banyak",
+              "salah": "Suku ke-11 sampai ke-20 adalah \\(S_{20} - S_{11}\\)",
+              "benar": "Suku ke-11 sampai ke-20 adalah \\(S_{20} - S_{10}\\)",
+              "html": "<p>Suku ke-11 harus tetap ikut.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Jumlah 20 suku pertama deret \\(2 + 5 + 8 + \\dots\\) adalah ....",
+          "question": "<p>Jumlah 12 suku pertama dari \\(2 + 5 + 8 + \\dots\\) adalah&nbsp;…</p>",
           "options": {
-            "A": "590",
-            "B": "610",
-            "C": "620",
-            "D": "1.220"
+            "A": "35",
+            "B": "444",
+            "C": "210",
+            "D": "222"
           },
-          "answer": "B",
-          "explanation": "a = 2, b = 3, S₂₀ = 10 × (2·2 + 19·3) = 10 × 61 = 610."
+          "answer": "D",
+          "hint": "Suku ke-12 adalah \\(2 + 11 \\times 3 = 35\\).",
+          "explanation": "\\(\\frac{12}{2}(2 + 35) = 6 \\times 37 = 222\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Jumlah semua bilangan kelipatan 5 dari 5 sampai 200 adalah&nbsp;…</p>",
+          "options": {
+            "A": "4.000",
+            "B": "8.200",
+            "C": "4.100",
+            "D": "20.100"
+          },
+          "answer": "C",
+          "hint": "Ada \\(\\frac{200}{5} = 40\\) suku.",
+          "explanation": "\\(\\frac{40}{2}(5 + 200) = 20 \\times 205 = 4.100\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Diketahui \\(S_8 = 100\\) dan \\(S_7 = 77\\). Suku ke-8 adalah&nbsp;…</p>",
+          "options": {
+            "A": "23",
+            "B": "177",
+            "C": "12,5",
+            "D": "11"
+          },
+          "answer": "A",
+          "hint": "\\(S_8\\) hanya lebih satu suku dari \\(S_7\\).",
+          "explanation": "\\(U_8 = S_8 - S_7 = 100 - 77 = 23\\)."
         }
       ]
     },
     {
       "id": "barisan-geometri-rasio",
-      "title": "Barisan Geometri: Rasio Konstan (r) dan Rumus Suku ke-n",
-      "kind": "artikel",
-      "duration": "3 menit",
+      "title": "Barisan Geometri",
+      "kind": "simulasi",
+      "duration": "12 menit",
+      "ringkas": "Lipat selembar kertas, lalu lipat lagi. Pada lipatan ke-23, tebalnya sudah melebihi gedung tertinggi di dunia.",
+      "pola": "matematika",
+      "sampul": "gambar/kertas-lipat.webp",
+      "skrip": "barisan",
+      "lama": [
+        "suku-tengah-sisipan-geometri"
+      ],
+      "soal": [
+        [
+          2,
+          3,
+          8
+        ]
+      ],
       "blocks": [
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Bakteri yang Membelah",
-          "html": "<p>Satu bakteri E. coli dalam kondisi ideal bisa membelah menjadi dua kira-kira setiap 20 menit. Jumlahnya 1, 2, 4, 8, …: setiap suku adalah dua kali suku sebelumnya. Setelah 6 jam, atau 18 kali pembelahan, satu bakteri menjadi \\(2^{18} = 262.144\\) bakteri.</p>"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Kertas yang dilipat terus"
+        },
+        {
+          "type": "image",
+          "src": "gambar/kertas-lipat.webp",
+          "alt": "Kertas biru dengan bekas lipatan, dan kertas serupa yang sudah terlipat tebal",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
         },
         {
           "type": "text",
-          "html": "<p>Pada barisan geometri, perbandingan dua suku berurutan selalu sama dan disebut <b>rasio</b>: \\(r = \\dfrac{U_n}{U_{n-1}}\\). Dari suku pertama \\(a\\), suku berikutnya \\(ar\\), \\(ar^2\\), \\(ar^3\\), dan seterusnya, sehingga suku ke-n adalah \\(a\\) dikalikan \\(r\\) sebanyak \\(n - 1\\) kali.</p><p>Jika \\(r > 1\\), barisannya tumbuh makin cepat. Jika \\(0 < r < 1\\), barisannya menyusut menuju 0. Jika \\(r\\) negatif, tandanya berganti-ganti, misalnya 3, −6, 12, −24.</p>"
+          "html": "<p>Setiap kali kertas dilipat, banyak lapisnya menjadi dua kali semula. Tebal selembar kertas kira-kira 0,1&nbsp;mm.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Andaikan kertasnya bisa dilipat 14 kali, setebal apa jadinya?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Lipat satu per satu"
+        },
+        {
+          "type": "alat",
+          "nama": "lipat",
+          "title": "Lipat kertasnya",
+          "caption": "<p>Kertas sungguhan sulit dilipat lebih dari 7 kali. Di sini bisa.</p>",
+          "misi": [
+            {
+              "k": "seratus",
+              "t": "Cari lipatan pertama yang lapisannya lebih dari 100"
+            },
+            {
+              "k": "meter",
+              "t": "Cari lipatan pertama yang tebalnya lebih dari 1 meter"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Pengalinya tetap"
+        },
+        {
+          "type": "alat",
+          "nama": "rasio",
+          "title": "Ubah pengalinya",
+          "caption": "<p>Setiap suku adalah suku sebelumnya dikali rasio.</p>",
+          "misi": [
+            {
+              "k": "tujuhlapan",
+              "t": "Dengan rasio 2, buat suku ke-6 bernilai 160"
+            },
+            {
+              "k": "turun",
+              "t": "Dengan rasio kurang dari 1, buat suku ke-6 bernilai 3"
+            },
+            {
+              "k": "tetap",
+              "t": "Cari rasio yang membuat semua suku sama"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Pengali yang tetap itu disebut <b>rasio</b>. Suku ke-6 sudah dikali rasio sebanyak 5 kali, satu kali lebih sedikit dari nomornya.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Suku ke-n"
         },
         {
           "type": "callout",
           "variant": "rumus",
-          "title": "Rumus Suku ke-n Barisan Geometri",
-          "html": "<p>\\[U_n = a \\cdot r^{n - 1}\\] Jika dua suku diketahui, \\(r^{q - p} = \\dfrac{U_q}{U_p}\\).</p>"
+          "title": "Barisan geometri",
+          "html": "\\[U_n = a \\times r^{n-1} \\qquad r = \\frac{U_2}{U_1}\\]\n<p>Rasio harus sama di sepanjang barisan, dan \\(a\\) serta \\(r\\) tidak boleh nol.</p>"
         },
         {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Suku ke-3 sebuah barisan geometri 12 dan suku ke-6 adalah 96. Tentukan suku ke-8.</p>",
-          "steps": [
-            "\\(r^{6 - 3} = \\dfrac{96}{12} = 8\\), jadi \\(r = 2\\).",
-            "\\(U_3 = a r^2 = 4a = 12\\), jadi \\(a = 3\\).",
-            "\\(U_8 = 3 \\cdot 2^7 = 384\\)."
-          ],
-          "answer": "384"
+          "type": "text",
+          "html": "<p>Kalau dua suku berjauhan diketahui, bagilah: \\(\\frac{U_6}{U_3} = r^3\\). Untuk tiga suku berurutan, kuadrat suku tengah sama dengan hasil kali tetangganya: \\(U_2^2 = U_1 \\times U_3\\).</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Bagi, lalu akarkan",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Langsung ke rumus",
+              "question": "<p>Tentukan suku ke-7 dari 5, 10, 20, 40,&nbsp;…</p>",
+              "steps": [
+                "<p>\\(a = 5\\) dan \\(r = \\frac{10}{5} = 2\\).</p>",
+                "<p>\\(U_7 = 5 \\times 2^6 = 5 \\times 64\\).</p>",
+                "<p>Jadi \\(U_7 = 320\\).</p>"
+              ]
+            },
+            {
+              "judul": "Dua suku diketahui",
+              "question": "<p>Suku ke-3 adalah 45 dan suku ke-6 adalah 1.215. Tentukan suku ke-5.</p>",
+              "steps": [
+                "<p>\\(r^3 = \\frac{1.215}{45} =\\) [[27]].</p>",
+                "<p>Jadi \\(r =\\) [[3]].</p>",
+                "<p>\\(U_5 = U_6 : r =\\) [[405]].</p>"
+              ]
+            },
+            {
+              "judul": "Suku tengah",
+              "question": "<p>Bilangan 4, \\(x\\), dan 49 membentuk barisan geometri dengan suku positif. Berapa nilai \\(x\\)?</p>",
+              "jawab": "14",
+              "keliru": [
+                {
+                  "jawab": "26,5",
+                  "html": "Itu rata-ratanya, yaitu suku tengah aritmetika."
+                },
+                {
+                  "jawab": "196",
+                  "html": "196 adalah \\(x^2\\). Akarkan dulu."
+                }
+              ],
+              "bahas": "\\(x^2 = 4 \\times 49 = 196\\), jadi \\(x = 14\\)."
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "Catatan buku",
+          "html": "<p>Halaman 47 menghitung bakteri setelah 10 pembelahan sebagai \\(U_{10}\\). Kalau \\(U_1\\) adalah keadaan awal, sesudah 10 pembelahan yang dicari adalah \\(U_{11}\\).</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Dikali atau ditambah"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Rasio dihitung dengan mengurangkan",
+              "salah": "6, 18, 54,&nbsp;… rasionya 12",
+              "benar": "6, 18, 54,&nbsp;… rasionya 3"
+            },
+            {
+              "judul": "Pangkatnya kelebihan satu",
+              "salah": "Suku ke-4 dari 7, 14, 28,&nbsp;… adalah \\(7 \\times 2^4\\)",
+              "benar": "Suku ke-4 dari 7, 14, 28,&nbsp;… adalah \\(7 \\times 2^3\\)"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Suku ke-6 barisan 5, 15, 45, … adalah ....",
+          "question": "<p>Rasio barisan 81, 54, 36, 24,&nbsp;… adalah&nbsp;…</p>",
           "options": {
-            "A": "405",
-            "B": "1.215",
-            "C": "3.645",
-            "D": "90"
+            "A": "\\(-27\\)",
+            "B": "\\(\\frac32\\)",
+            "C": "\\(\\frac13\\)",
+            "D": "\\(\\frac23\\)"
+          },
+          "answer": "D",
+          "hint": "Bagi suku kedua dengan suku pertama.",
+          "explanation": "\\(\\frac{54}{81} = \\frac23\\). Sukunya makin kecil, jadi rasionya kurang dari 1."
+        },
+        {
+          "type": "check",
+          "question": "<p>Suku ke-5 dari 3, 6, 12,&nbsp;… adalah&nbsp;…</p>",
+          "options": {
+            "A": "96",
+            "B": "48",
+            "C": "24",
+            "D": "15"
           },
           "answer": "B",
-          "explanation": "a = 5, r = 3, U₆ = 5 · 3⁵ = 1.215."
-        }
-      ]
-    },
-    {
-      "id": "suku-tengah-sisipan-geometri",
-      "title": "Suku Tengah dan Sisipan Bilangan pada Barisan Geometri",
-      "kind": "artikel",
-      "duration": "3 menit",
-      "blocks": [
-        {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Dua Belas Nada dalam Satu Oktaf",
-          "html": "<p>Nada A di tengah piano bergetar 440 kali per detik, dan nada A satu oktaf di atasnya 880 kali per detik. Di antaranya ada 11 nada lain. Pada penalaan piano modern, frekuensi setiap nada adalah frekuensi nada sebelumnya dikali bilangan yang sama, \\(\\sqrt[12]{2} \\approx 1{,}0595\\). Jadi 11 nada itu adalah sisipan barisan geometri antara 440 dan 880.</p>"
-        },
-        {
-          "type": "text",
-          "html": "<p>Jika di antara \\(x\\) dan \\(y\\) disisipkan \\(k\\) bilangan sehingga terbentuk barisan geometri, suku terakhir \\(y = x \\cdot r'^{\\,k+1}\\), jadi rasio barunya adalah akar pangkat \\(k + 1\\) dari \\(y/x\\).</p><p>Pada barisan geometri bersuku positif dengan banyak suku ganjil, suku tengahnya adalah <b>rata-rata geometri</b> suku pertama dan suku terakhir: akar dari hasil kali keduanya.</p>"
-        },
-        {
-          "type": "callout",
-          "variant": "rumus",
-          "title": "Suku Tengah dan Sisipan Geometri",
-          "html": "<p>\\[U_t = \\sqrt{a \\cdot U_n}, \\qquad r' = \\sqrt[k+1]{\\frac{y}{x}}\\]</p>"
-        },
-        {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Di antara 3 dan 768 disisipkan 3 bilangan sehingga terbentuk barisan geometri. Tentukan rasio, barisan, dan suku tengahnya.</p>",
-          "steps": [
-            "\\(r'^{\\,4} = \\dfrac{768}{3} = 256\\), jadi \\(r' = 4\\).",
-            "Barisannya 3, 12, 48, 192, 768.",
-            "Suku tengah \\(\\sqrt{3 \\times 768} = \\sqrt{2.304} = 48\\)."
-          ],
-          "answer": "r = 4; suku tengah 48"
+          "hint": "Dari suku pertama, dikali rasio 4 kali.",
+          "explanation": "\\(3 \\times 2^4 = 48\\)."
         },
         {
           "type": "check",
-          "question": "Suku tengah barisan geometri 4, …, 324 yang semua sukunya positif dan banyak sukunya ganjil adalah ....",
+          "question": "<p>Suku ke-2 barisan geometri adalah 20 dan suku ke-4 adalah 500. Kalau rasionya positif, suku pertamanya adalah&nbsp;…</p>",
           "options": {
-            "A": "36",
-            "B": "164",
-            "C": "81",
-            "D": "18"
+            "A": "5",
+            "B": "10",
+            "C": "4",
+            "D": "100"
           },
-          "answer": "A",
-          "explanation": "Uₜ = √(4 × 324) = √1.296 = 36."
+          "answer": "C",
+          "hint": "\\(\\frac{U_4}{U_2} = r^2\\).",
+          "explanation": "\\(r^2 = 25\\), jadi \\(r = 5\\) dan \\(a = \\frac{20}{5} = 4\\)."
         }
       ]
     },
     {
       "id": "deret-geometri-berhingga",
-      "title": "Deret Geometri Berhingga: Rumus Sn untuk r > 1 dan r < 1",
-      "kind": "artikel",
-      "duration": "3 menit",
+      "title": "Deret Geometri",
+      "kind": "simulasi",
+      "duration": "10 menit",
+      "ringkas": "Satu butir beras di petak pertama, dua di petak kedua, dan terus berlipat dua. Permintaan sederhana ini tidak sanggup dipenuhi siapa pun.",
+      "pola": "matematika",
+      "sampul": "gambar/papan-catur.webp",
+      "skrip": "barisan",
+      "soal": [
+        [
+          10
+        ]
+      ],
       "blocks": [
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Legenda Papan Catur",
-          "html": "<p>Sebuah legenda bercerita tentang penemu catur yang meminta hadiah gandum: 1 butir di petak pertama, 2 di petak kedua, 4 di petak ketiga, dan seterusnya sampai petak ke-64. Raja mengira itu permintaan kecil. Totalnya \\(2^{64} - 1\\), sekitar \\(1{,}8 \\times 10^{19}\\) butir, jauh melebihi panen gandum seluruh dunia.</p>"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Hadiah di papan catur"
+        },
+        {
+          "type": "image",
+          "src": "gambar/papan-catur.webp",
+          "alt": "Papan catur dengan butir beras yang berlipat dua dari petak ke petak di baris depan",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
         },
         {
           "type": "text",
-          "html": "<p>Untuk menjumlahkan \\(S_n = a + ar + ar^2 + \\dots + ar^{n-1}\\), kalikan kedua ruas dengan \\(r\\), lalu kurangkan:</p><p>\\(rS_n - S_n = ar^n - a\\)</p><p>Hampir semua suku saling menghapus, sehingga \\(S_n(r - 1) = a(r^n - 1)\\). Pada legenda catur, \\(a = 1\\), \\(r = 2\\), \\(n = 64\\), jadi \\(S_{64} = 2^{64} - 1\\). Bentuk kedua lebih nyaman saat \\(r < 1\\), karena penyebutnya positif.</p>"
+          "html": "<p>Menurut <a href=\"https://en.wikipedia.org/wiki/Wheat_and_chessboard_problem\">legenda</a>, penemu catur meminta hadiah gandum kepada raja: 1 butir untuk petak pertama, 2 untuk petak kedua, 4 untuk petak ketiga, dan seterusnya sampai petak ke-64. Di gambar ini kita pakai beras.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Cukupkah satu karung? Satu gudang?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Isi petaknya"
+        },
+        {
+          "type": "alat",
+          "nama": "catur",
+          "title": "Isi papan caturnya",
+          "caption": "<p>Bandingkan jumlah seluruhnya dengan isi petak berikutnya.</p>",
+          "misi": [
+            {
+              "k": "seribu",
+              "t": "Cari petak pertama yang membuat jumlah seluruhnya lebih dari 1.000"
+            },
+            {
+              "k": "penuh",
+              "t": "Penuhi seluruh papan"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Kalikan, geser, lalu kurangkan"
+        },
+        {
+          "type": "text",
+          "html": "<p>Tulis jumlahnya, lalu tulis lagi setelah dikali rasionya:</p>\n\\[S = 1 + 2 + 4 + 8\\]\n\\[2S = 2 + 4 + 8 + 16\\]\n<p>Kalau dikurangkan, semua yang di tengah hilang. Sisanya \\(S = 16 - 1 = 15\\).</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Jumlah n suku pertama"
         },
         {
           "type": "callout",
           "variant": "rumus",
-          "title": "Jumlah n Suku Pertama Deret Geometri",
-          "html": "<p>\\[S_n = \\frac{a(r^n - 1)}{r - 1} \\;(r > 1), \\qquad S_n = \\frac{a(1 - r^n)}{1 - r} \\;(r < 1)\\]</p>"
+          "title": "Deret geometri",
+          "html": "\\[S_n = \\frac{a(r^n - 1)}{r - 1}, \\quad r \\neq 1\\]\n<p>Untuk \\(r &lt; 1\\), lebih mudah memakai \\(S_n = \\frac{a(1 - r^n)}{1 - r}\\). Hasilnya sama.</p>"
         },
         {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Hitung jumlah 8 suku pertama deret \\(3 + 6 + 12 + \\dots\\).</p>",
-          "steps": [
-            "\\(a = 3\\), \\(r = 2\\), \\(n = 8\\).",
-            "\\(S_8 = \\dfrac{3(2^8 - 1)}{2 - 1} = 3 \\times 255 = 765\\)."
-          ],
-          "answer": "765"
+          "type": "text",
+          "html": "<p>Kalau \\(r = 1\\), semua sukunya sama, jadi \\(S_n = n \\times a\\).</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Hitung pangkatnya dulu",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Rasio lebih dari 1",
+              "question": "<p>Hitung jumlah 6 suku pertama dari \\(5 + 15 + 45 + \\dots\\)</p>",
+              "steps": [
+                "<p>\\(a = 5\\), \\(r = 3\\), dan \\(n = 6\\).</p>",
+                "<p>\\(3^6 = 729\\).</p>",
+                "<p>\\(S_6 = \\frac{5 \\times 728}{2} = 1.820\\).</p>"
+              ]
+            },
+            {
+              "judul": "Rasio kurang dari 1",
+              "question": "<p>Hitung jumlah 5 suku pertama dari \\(80 + 40 + 20 + \\dots\\)</p>",
+              "steps": [
+                "<p>\\(r^5 = \\left(\\frac12\\right)^5 = \\frac{1}{32}\\).</p>",
+                "<p>\\(80\\left(1 - \\frac{1}{32}\\right) =\\) [[77,5]].</p>",
+                "<p>Dibagi \\(1 - \\frac12\\), hasilnya [[155]].</p>"
+              ]
+            },
+            {
+              "judul": "Mencari banyak suku",
+              "question": "<p>Jumlah \\(3 + 6 + 12 + \\dots\\) adalah 381. Ada berapa suku?</p>",
+              "jawab": "7",
+              "keliru": [
+                {
+                  "jawab": "128",
+                  "html": "128 adalah \\(2^n\\), bukan \\(n\\)."
+                },
+                {
+                  "jawab": "127",
+                  "html": "\\(2^n - 1 = 127\\). Tambahkan 1, lalu cari pangkatnya."
+                }
+              ],
+              "bahas": "\\(3(2^n - 1) = 381\\), jadi \\(2^n = 128\\) dan \\(n = 7\\)."
+            }
+          ]
+        },
+        {
+          "type": "nyata",
+          "items": [
+            {
+              "judul": "Pesan berantai",
+              "ikon": "globe",
+              "html": "<p>Kalau setiap orang meneruskan pesan ke 5 orang baru, enam putaran pertama menjangkau \\(5 + 25 + \\dots + 5^6 = 19.530\\) orang. Inilah sebabnya kabar bohong sulit dikejar setelah menyebar.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Kurung dan pangkat"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Yang dipangkatkan rasionya",
+              "salah": "\\(S_4 = \\frac{(2 \\times 3)^4 - 1}{3 - 1}\\)",
+              "benar": "\\(S_4 = \\frac{2(3^4 - 1)}{3 - 1}\\)"
+            },
+            {
+              "judul": "Memakai rumus aritmetika",
+              "salah": "\\(2 + 6 + 18 + 54 = 112\\), dari dua kali \\(2 + 54\\)",
+              "benar": "\\(2 + 6 + 18 + 54 = 80\\)",
+              "html": "<p>Pasangannya tidak sama besar: \\(2 + 54\\) berbeda dari \\(6 + 18\\).</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Jumlah 5 suku pertama deret \\(81 + 27 + 9 + \\dots\\) adalah ....",
+          "question": "<p>Jumlah 5 suku pertama dari \\(4 + 12 + 36 + \\dots\\) adalah&nbsp;…</p>",
           "options": {
-            "A": "117",
-            "B": "120",
-            "C": "121",
-            "D": "243"
+            "A": "484",
+            "B": "324",
+            "C": "972",
+            "D": "160"
           },
-          "answer": "C",
-          "explanation": "a = 81, r = ⅓: S₅ = 81(1 − (⅓)⁵) : (1 − ⅓) = 81 + 27 + 9 + 3 + 1 = 121."
+          "answer": "A",
+          "hint": "\\(3^5 = 243\\).",
+          "explanation": "\\(\\frac{4(243 - 1)}{2} = 2 \\times 242 = 484\\). Pilihan 324 hanya suku ke-5."
+        },
+        {
+          "type": "check",
+          "question": "<p>Nilai \\(1 + 2 + 4 + \\dots + 512\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "1.024",
+            "B": "511",
+            "C": "5.130",
+            "D": "1.023"
+          },
+          "answer": "D",
+          "hint": "Jumlahnya satu kurang dari suku berikutnya.",
+          "explanation": "Suku berikutnya 1.024, jadi jumlahnya 1.023."
+        },
+        {
+          "type": "check",
+          "question": "<p>Seorang pelari berlatih 2&nbsp;km di minggu pertama, lalu 1,5 kali jarak minggu sebelumnya. Jarak selama 4 minggu adalah&nbsp;…</p>",
+          "options": {
+            "A": "6,75&nbsp;km",
+            "B": "16,25&nbsp;km",
+            "C": "17,5&nbsp;km",
+            "D": "11&nbsp;km"
+          },
+          "answer": "B",
+          "hint": "Tulis keempat sukunya, atau hitung \\(1{,}5^4 = 5{,}0625\\).",
+          "explanation": "\\(2 + 3 + 4{,}5 + 6{,}75 = 16{,}25\\) km."
         }
       ]
     },
     {
       "id": "deret-geometri-tak-hingga",
-      "title": "Deret Geometri Tak Hingga: Konsep Konvergen vs Divergen",
-      "kind": "artikel",
-      "duration": "4 menit",
+      "title": "Menjumlahkan Tanpa Akhir",
+      "kind": "simulasi",
+      "duration": "11 menit",
+      "ringkas": "Potong persegi menjadi dua, lalu potong sisanya, dan jangan pernah berhenti. Jumlahnya tetap tidak melewati satu persegi.",
+      "pola": "matematika",
+      "sampul": "gambar/persegi-potong.webp",
+      "skrip": "barisan",
+      "soal": [
+        [
+          6
+        ]
+      ],
       "blocks": [
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Berjalan Setengah Jarak",
-          "html": "<p>Kamu berdiri 2 m dari tembok. Langkah pertama menempuh setengah jarak (1 m), langkah kedua setengah sisa jarak (½ m), lalu ¼ m, dan seterusnya. Langkahmu tidak pernah berhenti, tetapi jarak total yang kamu tempuh tidak pernah melebihi 2 m. Deret yang sukunya makin kecil seperti ini punya jumlah yang terbatas.</p>"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Persegi yang tidak pernah habis"
+        },
+        {
+          "type": "image",
+          "src": "gambar/persegi-potong.webp",
+          "alt": "Persegi yang tersusun dari potongan setengah, seperempat, seperdelapan, dan seterusnya, di sebelah gunting",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
         },
         {
           "type": "text",
-          "html": "<p>Pada deret geometri dengan \\(-1 < r < 1\\), suku \\(r^n\\) makin mendekati 0 ketika \\(n\\) makin besar. Akibatnya \\(S_n = \\dfrac{a(1 - r^n)}{1 - r}\\) mendekati \\(\\dfrac{a}{1 - r}\\). Deret seperti ini disebut <b>konvergen</b>. Jika \\(|r| \\ge 1\\), sukunya tidak mengecil dan jumlahnya tidak menuju satu bilangan; deretnya <b>divergen</b>.</p><p>Contoh menarik: \\(0{,}333\\ldots = 0{,}3 + 0{,}03 + 0{,}003 + \\dots\\) adalah deret geometri dengan \\(a = 0{,}3\\) dan \\(r = 0{,}1\\), jadi jumlahnya \\(\\dfrac{0{,}3}{0{,}9} = \\dfrac13\\).</p>"
+          "html": "<p>Potong persegi menjadi dua. Simpan satu, lalu potong yang lain menjadi dua lagi. Lakukan terus.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Kalau potongannya ditambahkan tanpa akhir, apakah jumlahnya juga menjadi tak terhingga?</p>"
+        },
+        {
+          "type": "tebak",
+          "id": "jumlah",
+          "question": "<p>Jumlah \\(\\frac12 + \\frac14 + \\frac18 + \\dots\\) adalah&nbsp;…</p>",
+          "options": [
+            "tak terhingga, karena sukunya tidak pernah habis",
+            "tepat 1, yaitu seluruh perseginya",
+            "tidak bisa dihitung"
+          ],
+          "benar": 1,
+          "terbukti": "Benar. Semua potongan berasal dari satu persegi, dan sisanya makin mendekati nol.",
+          "meleset": "Semua potongan berasal dari satu persegi, jadi jumlahnya tidak mungkin lebih dari 1."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Mendekati batas"
+        },
+        {
+          "type": "alat",
+          "nama": "sisa",
+          "title": "Tambahkan sukunya",
+          "caption": "<p>Suku pertamanya 1. Garis hijau adalah batas jumlahnya.</p>",
+          "misi": [
+            {
+              "k": "dekat",
+              "t": "Dengan rasio 0,5, tambahkan suku sampai sisanya kurang dari 0,01"
+            },
+            {
+              "k": "lima",
+              "t": "Cari rasio yang batas jumlahnya 5"
+            },
+            {
+              "k": "lepas",
+              "t": "Cari rasio yang jumlahnya tidak punya batas, lalu jumlahkan 20 suku"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Pangkatnya habis menjadi nol"
+        },
+        {
+          "type": "text",
+          "html": "<p>Lihat rumus \\(S_n = \\frac{a(1 - r^n)}{1 - r}\\). Kalau \\(r = \\frac12\\), maka \\(r^{10}\\) sudah kurang dari seperseribu. Makin besar \\(n\\), makin dekat \\(r^n\\) ke nol, jadi yang tersisa hanya \\(\\frac{a}{1 - r}\\).</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Hanya kalau sukunya mengecil"
         },
         {
           "type": "callout",
           "variant": "rumus",
-          "title": "Jumlah Deret Geometri Tak Hingga",
-          "html": "<p>\\[S_\\infty = \\frac{a}{1 - r}, \\qquad \\text{hanya jika } -1 < r < 1\\]</p>"
+          "title": "Deret geometri tak hingga",
+          "html": "\\[S_\\infty = \\frac{a}{1 - r}\\]\n<p>Hanya berlaku untuk \\(-1 &lt; r &lt; 1\\) (<b>konvergen</b>). Kalau tidak, deretnya <b>divergen</b> dan tidak punya jumlah.</p>"
         },
         {
-          "type": "callout",
-          "variant": "awas",
-          "title": "Kesalahan yang sering terjadi",
-          "html": "<ul><li>Memakai (n − 1) pada rumus suku, tetapi lupa pada rumus jumlah aritmetika.</li><li>Mengira r = 1,5 menghasilkan deret tak hingga yang konvergen.</li><li>Memakai bunga tunggal untuk soal bunga majemuk.</li></ul>"
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Periksa rasionya dulu",
+          "utama": true
         },
         {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Nyatakan \\(0{,}777\\ldots\\) sebagai pecahan dengan deret geometri tak hingga.</p>",
-          "steps": [
-            "\\(0{,}777\\ldots = 0{,}7 + 0{,}07 + 0{,}007 + \\dots\\), dengan \\(a = 0{,}7\\) dan \\(r = 0{,}1\\).",
-            "\\(S_\\infty = \\dfrac{0{,}7}{1 - 0{,}1} = \\dfrac{0{,}7}{0{,}9} = \\dfrac{7}{9}\\)."
-          ],
-          "answer": "7/9"
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Rasio positif",
+              "question": "<p>Hitung \\(18 + 6 + 2 + \\dots\\)</p>",
+              "steps": [
+                "<p>\\(r = \\frac{6}{18} = \\frac13\\), jadi deretnya konvergen.</p>",
+                "<p>\\(S_\\infty = \\dfrac{18}{1 - \\frac13} = 18 \\times \\frac32 = 27\\).</p>"
+              ]
+            },
+            {
+              "judul": "Rasio negatif",
+              "question": "<p>Hitung \\(20 - 10 + 5 - \\dots\\)</p>",
+              "steps": [
+                "<p>Rasionya [[-0,5]].</p>",
+                "<p>\\(1 - r = 1 + 0{,}5 =\\) [[1,5]].</p>",
+                "<p>\\(S_\\infty = \\frac{20}{1{,}5}\\), kira-kira [[13,3]].</p>"
+              ]
+            },
+            {
+              "judul": "Rasionya dicari",
+              "question": "<p>Suku pertama deret tak hingga adalah 15, dan jumlahnya 60. Berapa rasionya? Tulis dalam bentuk desimal.</p>",
+              "jawab": "0,75",
+              "keliru": [
+                {
+                  "jawab": "0,25",
+                  "html": "0,25 adalah \\(1 - r\\)."
+                },
+                {
+                  "jawab": "4",
+                  "html": "Yang dicari \\(1 - r = \\frac{15}{60}\\), bukan kebalikannya."
+                }
+              ],
+              "bahas": "\\(1 - r = \\frac{15}{60} = 0{,}25\\), jadi \\(r = 0{,}75\\)."
+            }
+          ]
+        },
+        {
+          "type": "nyata",
+          "items": [
+            {
+              "judul": "Desimal yang berulang",
+              "ikon": "kalkulator",
+              "html": "<p>\\(0{,}777\\dots = 0{,}7 + 0{,}07 + 0{,}007 + \\dots\\) adalah deret geometri dengan \\(a = 0{,}7\\) dan \\(r = 0{,}1\\). Jumlahnya \\(\\frac{0{,}7}{0{,}9} = \\frac79\\), jadi desimal berulang selalu bisa ditulis sebagai pecahan.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Rumus yang dipaksakan"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Rasionya lebih dari 1",
+              "salah": "Jumlah \\(1 + 2 + 4 + \\dots\\) adalah \\(-1\\), dari \\(\\frac{1}{1 - 2}\\)",
+              "benar": "\\(1 + 2 + 4 + \\dots\\) divergen",
+              "html": "<p>Jumlah bilangan positif tidak mungkin negatif.</p>"
+            },
+            {
+              "judul": "Rasionya terbalik",
+              "salah": "\\(24 + 18 + \\dots\\) rasionya \\(\\frac{24}{18}\\)",
+              "benar": "\\(24 + 18 + \\dots\\) rasionya \\(\\frac{18}{24} = \\frac34\\)"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Jumlah deret geometri tak hingga 12 + 6 + 3 + 1,5 + … adalah ....",
+          "question": "<p>Jumlah \\(10 + 8 + 6{,}4 + \\dots\\) adalah&nbsp;…</p>",
           "options": {
-            "A": "22,5",
-            "B": "36",
-            "C": "tak hingga",
-            "D": "24"
+            "A": "24,4",
+            "B": "12,5",
+            "C": "50",
+            "D": "tak terhingga"
+          },
+          "answer": "C",
+          "hint": "Rasionya 0,8.",
+          "explanation": "\\(\\frac{10}{1 - 0{,}8} = \\frac{10}{0{,}2} = 50\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Deret yang konvergen adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(2 + 3 + 4{,}5 + \\dots\\)",
+            "B": "\\(5 + 5 + 5 + \\dots\\)",
+            "C": "\\(1 - 2 + 4 - \\dots\\)",
+            "D": "\\(9 - 3 + 1 - \\dots\\)"
           },
           "answer": "D",
-          "hint": "a = 12, r = ½.",
-          "explanation": "S∞ = 12 / (1 − ½) = 24."
+          "hint": "Rasionya harus di antara \\(-1\\) dan 1.",
+          "explanation": "Rasio \\(9 - 3 + 1 - \\dots\\) adalah \\(-\\frac13\\). Yang lain rasionya 1,5, lalu 1, lalu \\(-2\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Bentuk pecahan dari \\(0{,}454545\\dots\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(\\frac{5}{11}\\)",
+            "B": "\\(\\frac{9}{20}\\)",
+            "C": "\\(\\frac{4}{9}\\)",
+            "D": "\\(\\frac{45}{100}\\)"
+          },
+          "answer": "A",
+          "hint": "Suku pertamanya 0,45 dan rasionya 0,01.",
+          "explanation": "\\(\\frac{0{,}45}{0{,}99} = \\frac{45}{99} = \\frac{5}{11}\\)."
         }
       ]
     },
     {
       "id": "aplikasi-bola-memantul",
-      "title": "Aplikasi Geometri Tak Hingga: Menghitung Panjang Lintasan Bola Memantul",
-      "kind": "artikel",
-      "duration": "4 menit",
+      "title": "Bola yang Memantul",
+      "kind": "simulasi",
+      "duration": "11 menit",
+      "ringkas": "Bola memantul tak terhitung banyaknya sebelum diam, tetapi seluruh lintasannya bisa dihitung dalam satu baris.",
+      "pola": "matematika",
+      "sampul": "gambar/bola-pantul.webp",
+      "skrip": "barisan",
+      "soal": [
+        [
+          14,
+          15
+        ]
+      ],
       "blocks": [
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Lintasan yang Panjangnya Terbatas",
-          "html": "<p>Bola basket yang dijatuhkan tidak pernah memantul setinggi semula, karena sebagian energinya hilang setiap kali menyentuh lantai. Secara teori bola memantul tanpa henti, tetapi lintasannya punya panjang yang terbatas. Deret geometri tak hingga bisa menghitungnya.</p>"
-        },
-        {
-          "type": "text",
-          "html": "<p>Sebuah bola dijatuhkan dari ketinggian 8 m dan setiap memantul tingginya tinggal ¾ tinggi sebelumnya: 8, 6, 4,5, …. Kali ini setiap suku diperoleh dengan <b>mengalikan</b> bilangan yang sama.</p>"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Sejauh apa bola bergerak?"
         },
         {
           "type": "image",
-          "src": "gambar/bola-memantul.svg",
-          "alt": "Bola memantul dengan tinggi pantulan yang makin rendah",
-          "width": 640,
-          "caption": "Tinggi pantulan bola membentuk barisan geometri."
+          "src": "gambar/bola-pantul.webp",
+          "alt": "Kedudukan bola tenis yang direkam berkali-kali; setiap lengkungan pantulannya lebih rendah",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
         },
         {
           "type": "text",
-          "html": "<p>Setelah dijatuhkan dari tinggi \\(h\\), bola naik lalu turun lagi pada setiap pantulan, jadi setiap tinggi pantulan ditempuh dua kali. Jika tinggi pantulan selalu \\(r\\) kali tinggi sebelumnya, panjang lintasan seluruhnya \\(h + 2 \\cdot \\dfrac{hr}{1 - r} = h\\cdot\\dfrac{1 + r}{1 - r}\\). Untuk \\(h = 8\\) m dan \\(r = \\tfrac34\\), hasilnya \\(8 \\cdot \\dfrac{1{,}75}{0{,}25} = 56\\) m.</p>"
+          "html": "<p>Bola dijatuhkan dari ketinggian 5&nbsp;m. Setiap pantulan mencapai 0,6 kali tinggi sebelumnya.</p>"
         },
         {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Bola dijatuhkan dari ketinggian 8 m dan memantul ¾ tinggi sebelumnya terus-menerus. Berapa panjang seluruh lintasan bola sampai berhenti?</p>",
-          "steps": [
-            "Lintasan turun: 8 + 6 + 4,5 + … = 8 / (1 − ¾) = 32 m.",
-            "Lintasan naik: 6 + 4,5 + … = 6 / (1 − ¾) = 24 m.",
-            "Total = 32 + 24 = 56 m."
-          ],
-          "answer": "56 m"
+          "type": "tanya",
+          "html": "<p>Berapa meter seluruh jarak naik dan turunnya sampai bola diam?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Pisahkan turun dan naik"
+        },
+        {
+          "type": "alat",
+          "nama": "pantul",
+          "title": "Jatuhkan bolanya",
+          "caption": "<p>Angka jingga adalah tinggi setiap pantulan.</p>",
+          "misi": [
+            {
+              "k": "duapuluh",
+              "t": "Jatuhkan dari 5&nbsp;m dan buat lintasannya 20&nbsp;m"
+            },
+            {
+              "k": "setengah",
+              "t": "Coba bola yang memantul setengah tinggi sebelumnya"
+            },
+            {
+              "k": "jauh",
+              "t": "Buat lintasan lebih dari 50&nbsp;m"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Setiap pantulan dilewati dua kali"
+        },
+        {
+          "type": "text",
+          "html": "<p>Turun pertama sejauh 5&nbsp;m hanya terjadi sekali. Sesudah itu, setiap ketinggian dilewati dua kali: naik, lalu turun.</p>"
+        },
+        {
+          "type": "sisi",
+          "items": [
+            {
+              "judul": "Turun",
+              "html": "\\[5 + 3 + 1{,}8 + \\dots = \\frac{5}{1 - 0{,}6} = 12{,}5\\]\n<p>Bola turun sejauh 12,5&nbsp;m.</p>"
+            },
+            {
+              "judul": "Naik",
+              "html": "\\[3 + 1{,}8 + \\dots = \\frac{3}{1 - 0{,}6} = 7{,}5\\]\n<p>Bola naik sejauh 7,5&nbsp;m, yaitu 5&nbsp;m lebih sedikit.</p>"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Seluruhnya \\(12{,}5 + 7{,}5 = 20\\) m.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Tinggi dan panjang lintasan"
+        },
+        {
+          "type": "callout",
+          "variant": "rumus",
+          "title": "Bola memantul",
+          "html": "\\[h_n = h \\times r^n\\]\n\\[L = \\frac{h}{1 - r} + \\frac{hr}{1 - r}\\]\n<p>\\(h\\) tinggi awal, \\(h_n\\) tinggi pantulan ke-\\(n\\), dan \\(r\\) perbandingan tingginya.</p>"
+        },
+        {
+          "type": "text",
+          "html": "<p>Di sini pangkatnya \\(n\\), bukan \\(n - 1\\), karena pantulan pertama sudah dikali \\(r\\) satu kali.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Turun dulu, lalu naik",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Dari 6 meter",
+              "question": "<p>Bola dijatuhkan dari 6&nbsp;m dan memantul \\(\\frac23\\) tinggi sebelumnya. Berapa panjang lintasannya?</p>",
+              "steps": [
+                "<p>Turun: \\(\\dfrac{6}{1 - \\frac23} = 6 \\times 3 = 18\\) m.</p>",
+                "<p>Naik: \\(18 - 6 = 12\\) m.</p>",
+                "<p>Seluruhnya \\(18 + 12 = 30\\) m.</p>"
+              ]
+            },
+            {
+              "judul": "Pantulan keempat",
+              "question": "<p>Bola dijatuhkan dari 10&nbsp;m dengan perbandingan 0,5.</p>",
+              "steps": [
+                "<p>Tinggi pantulan pertama [[5]] m.</p>",
+                "<p>Tinggi pantulan keempat \\(10 \\times 0{,}5^4 =\\) [[0,625]] m.</p>",
+                "<p>Seluruh lintasannya \\(20 + 10 =\\) [[30]] m.</p>"
+              ]
+            },
+            {
+              "judul": "Sampai pantulan ketiga saja",
+              "question": "<p>Bola dijatuhkan dari 4&nbsp;m dengan perbandingan 0,5. Berapa jarak yang ditempuh sampai menyentuh tanah untuk ketiga kalinya?</p>",
+              "jawab": "10",
+              "satuan": "m",
+              "keliru": [
+                {
+                  "jawab": "12",
+                  "html": "12&nbsp;m adalah seluruh lintasan sampai diam."
+                },
+                {
+                  "jawab": "7",
+                  "html": "Setiap pantulan dilewati dua kali, naik dan turun."
+                }
+              ],
+              "bahas": "\\(4 + 2 \\times 2 + 2 \\times 1 = 10\\) m."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Yang terlewat dan yang berlebih"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Hanya menghitung turunnya",
+              "salah": "Lintasannya 12,5&nbsp;m, yaitu \\(\\frac{5}{1 - 0{,}6}\\)",
+              "benar": "\\(L = 12{,}5 + 7{,}5 = 20\\) m"
+            },
+            {
+              "judul": "Tinggi awal dihitung dua kali",
+              "salah": "Lintasannya 25&nbsp;m, yaitu \\(2 \\times 12{,}5\\)",
+              "benar": "\\(L = 2 \\times 12{,}5 - 5 = 20\\) m",
+              "html": "<p>Bola dijatuhkan, jadi tidak pernah naik ke 5&nbsp;m.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Tinggi pantulan bola: 8 m, 6 m, 4,5 m, …. Tinggi pantulan keempat (suku ke-4) adalah ....",
+          "question": "<p>Bola dijatuhkan dari 9&nbsp;m dan memantul \\(\\frac13\\) tinggi sebelumnya. Tinggi pantulan kedua adalah&nbsp;…</p>",
           "options": {
-            "A": "3 m",
-            "B": "3,5 m",
-            "C": "2,25 m",
-            "D": "3,375 m"
+            "A": "3&nbsp;m",
+            "B": "1&nbsp;m",
+            "C": "\\(\\frac13\\) m",
+            "D": "6&nbsp;m"
+          },
+          "answer": "B",
+          "hint": "Pantulan kedua sudah dikali \\(\\frac13\\) dua kali.",
+          "explanation": "\\(9 \\times \\left(\\frac13\\right)^2 = 1\\) m."
+        },
+        {
+          "type": "check",
+          "question": "<p>Bola dari ketinggian 9&nbsp;m memantul \\(\\frac13\\) tinggi sebelumnya. Panjang seluruh lintasannya sampai diam adalah&nbsp;…</p>",
+          "options": {
+            "A": "13,5&nbsp;m",
+            "B": "27&nbsp;m",
+            "C": "22,5&nbsp;m",
+            "D": "18&nbsp;m"
           },
           "answer": "D",
-          "hint": "r = 6/8 = 0,75.",
-          "explanation": "U₄ = 8 × 0,75³ = 8 × 0,421875 = 3,375 m. 3 m diperoleh jika barisannya dianggap aritmetika (berkurang 1,5)."
+          "hint": "Hitung turunnya, lalu naiknya.",
+          "explanation": "Turun \\(\\dfrac{9}{1 - \\frac13} = 13{,}5\\) m dan naik \\(13{,}5 - 9 = 4{,}5\\) m. Seluruhnya 18&nbsp;m."
+        },
+        {
+          "type": "check",
+          "question": "<p>Ayunan bergerak sejauh 120&nbsp;cm, lalu setiap ayunan berikutnya 0,9 kali sebelumnya. Jarak seluruhnya sampai diam adalah&nbsp;…</p>",
+          "options": {
+            "A": "2.400&nbsp;cm",
+            "B": "228&nbsp;cm",
+            "C": "1.200&nbsp;cm",
+            "D": "2.280&nbsp;cm"
+          },
+          "answer": "C",
+          "hint": "Setiap ayunan hanya dihitung sekali.",
+          "explanation": "\\(\\frac{120}{1 - 0{,}9} = 1.200\\) cm. Di sini tidak ada naik dan turun yang dihitung terpisah."
         }
       ]
     },
     {
       "id": "aplikasi-finansial-bunga-pertumbuhan",
-      "title": "Aplikasi Masalah Nyata: Bunga Tunggal, Bunga Majemuk, dan Pertumbuhan",
+      "title": "Bunga dan Penyusutan",
       "kind": "simulasi",
-      "duration": "7 menit",
+      "duration": "10 menit",
+      "ringkas": "Dua tabungan dengan bunga yang sama-sama 6%. Setelah 30 tahun, selisihnya hampir tiga kali uang awalnya.",
+      "pola": "matematika",
+      "sampul": "gambar/dua-tabungan.webp",
+      "skrip": "barisan",
+      "soal": [
+        [
+          11,
+          12,
+          13,
+          19,
+          20
+        ]
+      ],
       "blocks": [
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Bunga yang Menghasilkan Bunga",
-          "html": "<p>Albert Einstein konon menyebut bunga majemuk sebagai <i>'keajaiban dunia kedelapan'</i>. Jika kamu menabung uang di instrumen investasi dengan imbal hasil majemuk berkala, bunga yang diperoleh akan ikut menghasilkan bunga baru pada periode berikutnya.</p><p>Pertambahan tabunganmu tidak berjalan konstan secara mendatar, melainkan membentuk pola deret bertingkat yang melipatgandakan kekayaan secara spektakuler seiring berjalannya waktu.</p>"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Dua cara bertambah"
+        },
+        {
+          "type": "image",
+          "src": "gambar/dua-tabungan.webp",
+          "alt": "Dua baris tumpukan koin: baris depan bertambah sama banyak, baris belakang bertambah makin banyak",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
         },
         {
           "type": "text",
-          "html": "<p>Barisan aritmetika dan geometri dipakai untuk menghitung bunga tabungan, pinjaman, pertumbuhan penduduk, dan penyusutan nilai barang.</p>"
+          "html": "<p>Baris depan bertambah 2 keping terus. Baris belakang dikali kira-kira 1,5 terus.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Mana yang seperti barisan aritmetika, dan mana yang geometri?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Tunggal dan majemuk"
+        },
+        {
+          "type": "alat",
+          "nama": "bunga",
+          "title": "Bandingkan dua tabungan",
+          "caption": "<p>Garis biru bunga tunggal, garis jingga bunga majemuk.</p>",
+          "misi": [
+            {
+              "k": "sama",
+              "t": "Cari waktu saat kedua tabungan masih sama besar"
+            },
+            {
+              "k": "dua",
+              "t": "Dengan bunga 6%, cari tahun pertama tabungan majemuk melewati dua kali lipat"
+            },
+            {
+              "k": "jauh",
+              "t": "Buat selisih keduanya lebih dari dua juta rupiah"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Bunga dari mana?"
+        },
+        {
+          "type": "text",
+          "html": "<p><b>Bunga tunggal</b> selalu dihitung dari uang awal, jadi tambahannya tetap. <b>Bunga majemuk</b> dihitung dari uang yang sudah bertambah, jadi bunganya ikut berbunga.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Tambah atau kali"
         },
         {
           "type": "callout",
           "variant": "rumus",
-          "title": "Pertumbuhan dan peluruhan",
-          "html": "<p>Besaran yang naik r% per periode: \\(P_n = P_0(1 + r)^n\\). Yang turun r% per periode: \\(P_n = P_0(1 - r)^n\\). Contoh: penduduk naik 2% per tahun, nilai mobil menyusut 15% per tahun.</p>"
+          "title": "Uang setelah n tahun",
+          "html": "\\[\\text{Tunggal: } M_n = M(1 + n \\times i)\\]\n\\[\\text{Majemuk: } M_n = M(1 + i)^n\\]\n<p>\\(M\\) uang awal, dan \\(i\\) bunga per tahun dalam desimal.</p>"
         },
         {
           "type": "text",
-          "html": "<table><tr><th></th><th>Aritmetika</th><th>Geometri</th></tr><tr><td>Ciri</td><td>beda b tetap (ditambah)</td><td>rasio r tetap (dikali)</td></tr><tr><td>Suku ke-n</td><td>\\(a + (n-1)b\\)</td><td>\\(a r^{n-1}\\)</td></tr><tr><td>Jumlah n suku</td><td>\\(\\tfrac n2(a + U_n)\\)</td><td>\\(\\dfrac{a(r^n - 1)}{r - 1}\\)</td></tr><tr><td>Tak hingga</td><td>—</td><td>\\(S_\\infty = \\dfrac{a}{1-r}\\), |r| &lt; 1</td></tr><tr><td>Penerapan</td><td>bunga tunggal</td><td>bunga majemuk, pertumbuhan, peluruhan</td></tr></table>"
+          "html": "<table><thead><tr><th>Yang dihitung</th><th class=\"tengah\">Pengalinya setiap tahun</th></tr></thead><tbody><tr><td>Bunga majemuk 7%</td><td class=\"tengah\">1,07</td></tr><tr><td>Penduduk bertambah 3%</td><td class=\"tengah\">1,03</td></tr><tr><td>Nilai barang susut 25%</td><td class=\"tengah\">0,75</td></tr></tbody></table>"
         },
         {
-          "type": "sim",
-          "src": "sim/bunga.html",
-          "title": "Bunga tunggal dan majemuk",
-          "height": 470,
-          "caption": "Ubah suku bunga dan lama menabung. Kapan selisih kedua jenis bunga mulai terasa besar?"
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Baca kata kuncinya",
+          "utama": true
         },
         {
-          "type": "example",
-          "title": "Contoh soal 1",
-          "question": "<p>Modal Rp5.000.000,00 disimpan dengan bunga majemuk 8% per tahun. Berapa saldonya setelah 3 tahun?</p>",
-          "steps": [
-            "M₃ = 5.000.000 × 1,08³ = 5.000.000 × 1,259712.",
-            "M₃ = Rp6.298.560,00."
-          ],
-          "answer": "Rp6.298.560,00"
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Tunggal dan majemuk",
+              "question": "<p>Uang Rp4.000.000 disimpan 2 tahun dengan bunga 10%. Bandingkan kedua caranya.</p>",
+              "steps": [
+                "<p>Tunggal: \\(4.000.000 \\times (1 + 2 \\times 0{,}1) = 4.800.000\\).</p>",
+                "<p>Majemuk: \\(4.000.000 \\times 1{,}1^2 = 4.840.000\\).</p>",
+                "<p>Selisihnya Rp40.000, yaitu bunga dari bunga tahun pertama.</p>"
+              ]
+            },
+            {
+              "judul": "Penduduk desa",
+              "question": "<p>Penduduk 50.000 jiwa bertambah 4% per tahun.</p>",
+              "steps": [
+                "<p>Pengalinya [[1,04]].</p>",
+                "<p>Setelah 1 tahun: [[52000]] jiwa.</p>",
+                "<p>Setelah 2 tahun: [[54080]] jiwa.</p>"
+              ]
+            },
+            {
+              "judul": "Motor bekas",
+              "question": "<p>Motor seharga 24 juta rupiah susut 25% per tahun. Setelah berapa tahun harganya pertama kali di bawah 8 juta?</p>",
+              "jawab": "4",
+              "satuan": "tahun",
+              "keliru": [
+                {
+                  "jawab": "3",
+                  "html": "Setelah 3 tahun masih 10,125 juta."
+                },
+                {
+                  "jawab": "2,7",
+                  "html": "Susutnya bukan 6 juta setiap tahun, karena dihitung dari nilai yang sudah turun."
+                }
+              ],
+              "bahas": "Urutannya 18, lalu 13,5, lalu 10,125, lalu kira-kira 7,6 juta. Jadi setelah 4 tahun."
+            }
+          ]
+        },
+        {
+          "type": "nyata",
+          "items": [
+            {
+              "judul": "Pinjaman juga berlipat",
+              "ikon": "bank",
+              "html": "<p>Utang dengan bunga 10% per bulan yang tidak dibayar menjadi \\(1{,}1^{12} \\approx 3{,}1\\) kali semula dalam setahun. Sebelum meminjam, tanyakan dulu apakah bunganya per bulan atau per tahun.</p>"
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "Catatan buku",
+          "html": "<p>Tabel di halaman 65 menulis bunga \\(50\\%\\). Yang benar \\(5\\%\\), karena \\(5\\% \\times 1.000.000 = 50.000\\).</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Persen yang salah pakai"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Majemuk dihitung seperti tunggal",
+              "salah": "Majemuk 5% selama 10 tahun menjadi 1,5 kali, dari \\(1 + 10 \\times 0{,}05\\)",
+              "benar": "Majemuk 5% selama 10 tahun menjadi \\(1{,}05^{10} \\approx 1{,}63\\) kali"
+            },
+            {
+              "judul": "Naik lalu turun dikira kembali",
+              "salah": "Naik 20% lalu turun 20% kembali ke semula",
+              "benar": "\\(1{,}2 \\times 0{,}8 = 0{,}96\\), jadi tersisa 96%"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Tabungan Rp2.000.000,00 dengan bunga tunggal 6% per tahun. Saldo setelah 5 tahun adalah ....",
+          "question": "<p>Uang Rp3.000.000 mendapat bunga tunggal 4% per tahun. Saldo setelah 5 tahun adalah&nbsp;…</p>",
           "options": {
-            "A": "Rp2.676.451,00",
-            "B": "Rp2.120.000,00",
-            "C": "Rp2.600.000,00",
-            "D": "Rp2.300.000,00"
+            "A": "Rp3.600.000",
+            "B": "Rp3.120.000",
+            "C": "Rp3.649.959",
+            "D": "Rp600.000"
           },
-          "answer": "C",
-          "hint": "Bunga tunggal: bunga setiap tahun selalu 6% dari modal awal.",
-          "explanation": "Bunga per tahun Rp120.000,00. Setelah 5 tahun: 2.000.000 + 5 × 120.000 = Rp2.600.000,00. Rp2.676.451,00 adalah hasil bunga majemuk."
+          "answer": "A",
+          "hint": "Bunganya sama setiap tahun.",
+          "explanation": "Bunga setahun Rp120.000, jadi 5 tahun Rp600.000. Saldonya Rp3.600.000."
         },
         {
-          "type": "example",
-          "title": "Contoh soal 2",
-          "question": "<p>Penduduk sebuah kota 200.000 jiwa dan bertambah 2% per tahun. Berapa jumlah penduduknya setelah 2 tahun?</p>",
-          "steps": [
-            "P₂ = 200.000 × 1,02² = 200.000 × 1,0404 = 208.080 jiwa."
-          ],
-          "answer": "208.080 jiwa"
+          "type": "check",
+          "question": "<p>Uang Rp10.000.000 dengan bunga majemuk 5% per tahun menjadi&nbsp;… setelah 2 tahun.</p>",
+          "options": {
+            "A": "Rp11.000.000",
+            "B": "Rp10.500.000",
+            "C": "Rp11.025.000",
+            "D": "Rp12.500.000"
+          },
+          "answer": "C",
+          "hint": "Kalikan 1,05 dua kali.",
+          "explanation": "\\(10.000.000 \\times 1{,}1025 = 11.025.000\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Mesin seharga 80 juta rupiah susut 50% per tahun. Nilainya pertama kali di bawah 6 juta setelah&nbsp;…</p>",
+          "options": {
+            "A": "2 tahun",
+            "B": "3 tahun",
+            "C": "5 tahun",
+            "D": "4 tahun"
+          },
+          "answer": "D",
+          "hint": "Tulis nilainya tahun demi tahun.",
+          "explanation": "40, 20, 10, lalu 5 juta. Jadi setelah 4 tahun."
         }
       ]
     },
     {
       "id": "ringkasan-peta-konsep",
-      "title": "Rangkuman Bab & Uji Kemahiran Barisan-Deret",
-      "kind": "simulasi",
-      "duration": "3 menit",
+      "title": "Rangkuman dan Latihan Campuran",
+      "kind": "latihan",
+      "duration": "5 menit",
+      "ringkas": "Kalau ditambah terus, itu aritmetika. Kalau dikali terus, itu geometri. Kalau dijumlahkan, itu deret.",
+      "pola": "rangkuman",
       "blocks": [
         {
-          "type": "text",
-          "html": "<p class=\"muted\"><small>Materi bab ini disusun berdasarkan Buku Siswa <i>Matematika untuk SMA/SMK Kelas X</i> (Kemendikbudristek), Bab 2 Barisan dan Deret.</small></p>"
+          "type": "bagian",
+          "nama": "Peta konsep",
+          "ikon": "percabangan",
+          "judul": "Dua pertanyaan sebelum menghitung"
         },
         {
-          "type": "sim",
-          "src": "sim/barisan.html",
-          "title": "Barisan aritmetika dan geometri",
-          "height": 470,
-          "caption": "Mulai dari mode aritmetika: ubah a dan b. Kapan barisannya naik, turun, atau tetap? Lalu bandingkan dengan mode geometri."
+          "type": "alur",
+          "title": "Mengenali barisannya",
+          "items": [
+            {
+              "html": "Tulis beberapa suku pertamanya"
+            },
+            {
+              "html": "Ditambah atau dikali bilangan tetap?",
+              "penting": true
+            }
+          ],
+          "cabang": [
+            "Ditambah: aritmetika",
+            "Dikali: geometri"
+          ]
         },
         {
-          "type": "text",
-          "html": "<p>Setelah menyelesaikan semua pelajaran di bab ini, uji pemahamanmu dengan kuis bab di bawah ini.</p>"
+          "type": "alur",
+          "title": "Memilih yang dihitung",
+          "items": [
+            {
+              "html": "Baca lagi yang ditanyakan"
+            },
+            {
+              "html": "Satu suku atau jumlahnya?",
+              "penting": true
+            }
+          ],
+          "cabang": [
+            "Suku tertentu: rumus suku ke-n",
+            "Jumlah beberapa suku: rumus deret",
+            "Jumlah tanpa akhir: rumus tak hingga, kalau rasionya di antara −1 dan 1"
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Lembar rangkuman",
+          "ikon": "daftar",
+          "judul": "Satu halaman untuk dicetak",
+          "utama": true
         },
         {
           "type": "cheatsheet",
-          "isMega": false,
-          "title": "Cheat Sheet: Barisan & Deret Aritmetika serta Geometri",
-          "subtitle": "Kumpulan rumus suku ke-n, jumlah suku, sisipan, suku tengah, dan deret geometri tak hingga.",
-          "html": "\n<div class=\"cs-grid\">\n  <div class=\"cs-box\">\n    <h4>1. Barisan & Deret Aritmetika</h4>\n    <p>Pola pertambahan konstan dengan beda \\(b = U_n - U_{n-1}\\):</p>\n    \\[ U_n = a + (n-1)b, \\quad S_n = \\frac{n}{2}(2a + (n-1)b) = \\frac{n}{2}(a + U_n) \\]\n    \\[ U_t = \\frac{a + U_n}{2} \\quad (n \\text{ ganjil}), \\quad U_n = S_n - S_{n-1} \\]\n    <p>Sisipan \\(k\\) bilangan: Beda baru \\(b' = \\frac{b}{k+1}\\).</p>\n  </div>\n  <div class=\"cs-box\">\n    <h4>2. Barisan & Deret Geometri</h4>\n    <p>Pola perkalian konstan dengan rasio \\(r = \\frac{U_n}{U_{n-1}}\\):</p>\n    \\[ U_n = a \\cdot r^{n-1}, \\quad S_n = \\frac{a(r^n - 1)}{r - 1} \\; (r > 1) \\quad \\text{atau} \\quad \\frac{a(1 - r^n)}{1 - r} \\; (r < 1) \\]\n    \\[ U_t = \\sqrt{a \\cdot U_n} \\quad (n \\text{ ganjil}), \\quad r' = \\sqrt[k+1]{r} \\]\n    <p><b>Deret Geometri Tak Hingga (\\(|r| < 1\\)):</b></p>\n    \\[ S_\\infty = \\frac{a}{1 - r}, \\quad S_{\\text{ganjil}} = \\frac{a}{1 - r^2}, \\quad r = \\frac{S_{\\text{genap}}}{S_{\\text{ganjil}}} \\]\n  </div>\n</div>\n"
+          "badge": "Lembar rangkuman",
+          "title": "Rangkuman Barisan dan Deret",
+          "subtitle": "Semua yang perlu diingat dari bab ini dalam satu lembar.",
+          "html": "<div class=\"cs-grid\">\n<div class=\"cs-box\"><h4>Barisan aritmetika</h4>\\[U_n = a + (n - 1)b\\]\n<p>Beda \\(b = U_2 - U_1\\).</p></div>\n<div class=\"cs-box\"><h4>Suku tengah aritmetika</h4>\\[U_t = \\frac{U_1 + U_n}{2}\\]\n<p>Tiga suku: misalkan \\(m - b\\), \\(m\\), \\(m + b\\).</p></div>\n<div class=\"cs-box\"><h4>Sisipan</h4><p>\\(k\\) bilangan disisipkan berarti \\(k + 1\\) langkah.</p></div>\n<div class=\"cs-box\"><h4>Deret aritmetika</h4>\\[S_n = \\frac n2(a + U_n)\\]\n\\[S_n = \\frac n2\\left(2a + (n - 1)b\\right)\\]</div>\n<div class=\"cs-box\"><h4>Barisan geometri</h4>\\[U_n = a \\times r^{n-1}\\]\n<p>Rasio \\(r = \\frac{U_2}{U_1}\\). Suku tengah: \\(U_2^2 = U_1 \\times U_3\\).</p></div>\n<div class=\"cs-box\"><h4>Deret geometri</h4>\\[S_n = \\frac{a(r^n - 1)}{r - 1}\\]</div>\n<div class=\"cs-box\"><h4>Tak hingga</h4>\\[S_\\infty = \\frac{a}{1 - r}\\]\n<p>Hanya untuk \\(-1 &lt; r &lt; 1\\).</p></div>\n<div class=\"cs-box\"><h4>Bola memantul</h4><ul><li>Pantulan ke-\\(n\\): \\(h \\times r^n\\)</li><li>Turun: \\(\\frac{h}{1 - r}\\)</li><li>Naik: turun dikurangi \\(h\\)</li></ul></div>\n<div class=\"cs-box\"><h4>Uang dan penduduk</h4><ul><li>Bunga tunggal: \\(M(1 + n \\times i)\\)</li><li>Bunga majemuk dan pertumbuhan: \\(M(1 + i)^n\\)</li><li>Penyusutan: \\(M(1 - i)^n\\)</li></ul></div>\n</div>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Cari yang pernah kamu lakukan"
+        },
+        {
+          "type": "text",
+          "html": "<table><thead><tr><th>Salah</th><th>Benar</th></tr></thead><tbody><tr><td>Suku ke-10 adalah \\(a + 10b\\)</td><td>\\(a + 9b\\)</td></tr><tr><td>Beda 9, 7, 5 adalah 2</td><td>\\(-2\\)</td></tr><tr><td>Rasio 4, 12, 36 adalah 8</td><td>3</td></tr><tr><td>3 sisipan berarti 3 langkah</td><td>4 langkah</td></tr><tr><td>\\(S_\\infty\\) berlaku untuk semua rasio</td><td>Hanya di antara \\(-1\\) dan 1</td></tr><tr><td>Lintasan bola sama dengan jarak turunnya</td><td>Turun ditambah naik</td></tr></tbody></table>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Latihan campuran",
+          "ikon": "papan-cek",
+          "judul": "Caranya tidak diberi tahu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Sebuah aula punya 12 baris. Baris pertama 15 kursi, dan setiap baris bertambah 3. Seluruh kursinya&nbsp;…</p>",
+          "options": {
+            "A": "48",
+            "B": "756",
+            "C": "378",
+            "D": "180"
+          },
+          "answer": "C",
+          "hint": "Baris terakhir berisi \\(15 + 11 \\times 3 = 48\\) kursi.",
+          "explanation": "\\(\\frac{12}{2}(15 + 48) = 6 \\times 63 = 378\\) kursi."
+        },
+        {
+          "type": "check",
+          "question": "<p>Suku ke-3 barisan geometri adalah 28 dan suku ke-5 adalah 112. Kalau rasionya positif, suku pertamanya&nbsp;…</p>",
+          "options": {
+            "A": "7",
+            "B": "14",
+            "C": "2",
+            "D": "\\(-14\\)"
+          },
+          "answer": "A",
+          "hint": "Dari suku ke-3 ke suku ke-5 ada dua kali perkalian.",
+          "explanation": "\\(r^2 = 4\\), jadi \\(r = 2\\) dan \\(a = \\frac{28}{4} = 7\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Gaji pertama Rp3.000.000 dan naik Rp150.000 setiap tahun. Gaji di tahun ke-9 adalah&nbsp;…</p>",
+          "options": {
+            "A": "Rp4.350.000",
+            "B": "Rp4.200.000",
+            "C": "Rp4.050.000",
+            "D": "Rp4.432.366"
+          },
+          "answer": "B",
+          "hint": "Kenaikannya tetap dalam rupiah, bukan persen.",
+          "explanation": "Di tahun ke-9 sudah naik 8 kali: \\(3.000.000 + 8 \\times 150.000 = 4.200.000\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Air di tangki berkurang setengahnya setiap jam. Awalnya 640 liter. Air yang keluar selama 5 jam pertama adalah&nbsp;…</p>",
+          "options": {
+            "A": "20 liter",
+            "B": "320 liter",
+            "C": "1.240 liter",
+            "D": "620 liter"
+          },
+          "answer": "D",
+          "hint": "Cari dulu sisanya setelah 5 jam.",
+          "explanation": "Sisanya \\(640 \\times \\left(\\frac12\\right)^5 = 20\\) liter, jadi yang keluar 620 liter. Sama dengan \\(320 + 160 + 80 + 40 + 20\\)."
         },
         {
           "type": "kuis",
-          "text": "20 soal tentang barisan dan deret aritmetika, geometri, deret tak hingga, bunga, pertumbuhan, dan peluruhan. Setiap soal dilengkapi pembahasan."
+          "text": "20 soal tentang barisan, deret, bola yang memantul, dan bunga. Setiap soal dilengkapi pembahasan."
         }
       ]
     }
