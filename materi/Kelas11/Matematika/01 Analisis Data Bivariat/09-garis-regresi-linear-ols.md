@@ -118,7 +118,7 @@ Data $(2, 7)$, $(4, 6)$, $(6, 2)$ punya $\bar{x} = 4$ dan $\bar{y} = 5$. Kemirin
 - [ ] $1,25$
 
 Petunjuk: Hitung $SS_{xy}$ dan $SS_{xx}$ dari simpangannya.
-Pembahasan: $SS_{xy} = (-2)(2) + (0)(1) + (2)(-3) = -10$ dan $SS_{xx} = 4 + 0 + 4 = 8$. Jadi $b = \frac{-10}{8} = -1,25$.
+Pembahasan: $SS_{xy} = -4 + 0 - 6 = -10$ dan $SS_{xx} = 4 + 0 + 4 = 8$. Jadi $b = \frac{-10}{8} = -1,25$.
 :::
 
 :::cek
