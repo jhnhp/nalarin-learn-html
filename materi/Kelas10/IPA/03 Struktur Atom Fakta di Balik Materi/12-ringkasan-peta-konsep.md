@@ -28,19 +28,24 @@ Semua yang perlu diingat dari bab ini dalam satu lembar.
 
 ### Lambang atom
 $$^{A}_{Z}\mathrm{X}$$
-$Z$ = proton. $A$ = proton + neutron.
-Elektron = $Z$ dikurangi muatan.
+- $Z$ = proton
+- $A$ = proton + neutron
+- Elektron = $Z$ dikurangi muatan
 
 ### Ion dan isotop
-Elektron berubah: ion. Neutron berubah: isotop. Proton berubah: unsur lain.
+- Elektron berubah: ion
+- Neutron berubah: isotop
+- Proton berubah: unsur lain
+
 Massa rata-rata = kelimpahan tiap isotop dikali massanya, lalu dijumlahkan.
 
 ### Warna nyala
 Elektron naik menyerap energi, turun memancarkan cahaya yang khas untuk tiap unsur.
 
 ### Kulit elektron
-Kulit ke-$n$ muat $2n^2$, dan kulit terluar paling banyak 8.
-Banyak kulit = periode. Elektron valensi = golongan A.
+- Kulit ke-$n$ muat $2n^2$, dan kulit terluar paling banyak 8
+- Banyak kulit = periode
+- Elektron valensi = golongan A
 
 ### Semilogam
 B, Si, Ge, As, Sb, Te, Po.

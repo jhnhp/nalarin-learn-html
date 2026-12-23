@@ -22,9 +22,10 @@ Semua yang perlu diingat dari bab ini dalam satu lembar.
 Panjang (m), massa (kg), waktu (s), kuat arus listrik (A), suhu mutlak (K), intensitas cahaya (cd), dan jumlah zat (mol). Selain itu besaran turunan.
 
 ### Awalan dan volume
-mili $10^{-3}$, mikro $10^{-6}$, nano $10^{-9}$.
-1 mL = 1 cm³ = $10^{-6}$ m³. 1 L = $10^{-3}$ m³.
-1 g/mL = 1.000 kg/m³.
+- mili $10^{-3}$, mikro $10^{-6}$, nano $10^{-9}$
+- 1 mL = 1 cm³ = $10^{-6}$ m³
+- 1 L = $10^{-3}$ m³
+- 1 g/mL = 1.000 kg/m³
 
 ### Dimensi
 Massa $[\mathrm{M}]$, panjang $[\mathrm{L}]$, waktu $[\mathrm{T}]$. Gaya $[\mathrm{M}][\mathrm{L}][\mathrm{T}]^{-2}$. Kedua ruas persamaan harus sama satuannya.
@@ -35,9 +36,9 @@ Massa $[\mathrm{M}]$, panjang $[\mathrm{L}]$, waktu $[\mathrm{T}]$. Gaya $[\math
 - Silinder ukur: mata sejajar, baca dasar lengkungan
 
 ### Angka penting
-Nol di depan tidak dihitung. Nol di tengah dan di belakang koma dihitung.
-Tambah dan kurang: ikuti angka di belakang koma paling sedikit.
-Kali dan bagi: ikuti angka penting paling sedikit.
+- Nol di depan tidak dihitung, nol di tengah dan di belakang koma dihitung
+- Tambah dan kurang: ikuti angka di belakang koma paling sedikit
+- Kali dan bagi: ikuti angka penting paling sedikit
 
 ### Ketidakpastian
 Sekali ukur: $\Delta x = \frac12 \times$ skala terkecil. Berulang:
