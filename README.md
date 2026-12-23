@@ -12,7 +12,7 @@ Materi ditulis sebagai teks biasa (`.md`) dengan rumus LaTeX. Skrip `scripts/ban
 | `node scripts/bangun.js` | Mengubah semua naskah menjadi `bab.json` dan memperbarui `katalog.json`. Jalankan sebelum commit |
 | `node scripts/bangun.js --situs` | Membuat situs siap terbit di `_situs/` |
 
-Perlu Node.js 20 dan Python 3.12 atau yang lebih baru. Tidak ada pustaka yang perlu dipasang; KaTeX untuk memeriksa rumus diunduh sendiri dari cdnjs saat pertama kali dijalankan. Di Windows, ganti `python3` di panduan ini dengan `python -X utf8`.
+Perlu Node.js 20 dan Python 3.12 atau yang lebih baru. Tidak ada pustaka yang perlu dipasang; KaTeX untuk memeriksa rumus sudah ada di `scripts/pustaka/`. Di Windows, ganti `python3` di panduan ini dengan `python -X utf8`.
 
 ## Struktur
 
@@ -36,6 +36,8 @@ nalarin-learn-html/
 ├── buku.json             ← tautan PDF buku resmi untuk tombol unduh di halaman bab
 ├── buat-katalog.py       ← menyamakan bab dengan kuis dan menulis katalog.json
 ├── scripts/              ← skrip bangun dan pemeriksa, lihat "Memeriksa materi"
+├── contoh/               ← 10 halaman contoh dengan gaya baru, dan halaman Main simulasi
+├── rencana/              ← rencana penulisan ulang, mulai dari Kelas 7
 ├── materi/               ← isi materi, folder sama persis dengan Kuis/
 │   └── Kelas8/Matematika/01 Bilangan Berpangkat/
 │       ├── bab.md        ← judul dan ringkasan bab
@@ -50,6 +52,8 @@ nalarin-learn-html/
 Bab yang belum punya `bab.md` masih memakai format lama: `bab.json`-nya ditulis langsung ([lihat di bawah](#format-babjson-bab-lama)).
 
 ## Menulis materi
+
+Gaya barunya ada di [halaman contoh](contoh/README.md), dan urutan kerjanya di [rencana](rencana/nalarin-learn.md). Yang dijelaskan di sini adalah yang sudah berlaku di Learn.
 
 Contoh lengkap: `materi/Kelas8/Matematika/01 Bilangan Berpangkat/` dan `materi/Kelas7/IPA/04 Gerak dan Gaya/`.
 
@@ -282,7 +286,7 @@ python3 scripts/cek_hitungan.py       # hitung ulang persamaan di semua bab nask
 node scripts/uji_markdown.js          # hanya perlu setelah mengubah scripts/markdown.js
 ```
 
-Semuanya juga dijalankan GitHub Actions di setiap push ke `main` dan setiap pull request. Angka "rem" di `cek_kualitas.py` tidak boleh naik; setelah masalah lama berkurang, simpan angka barunya dengan `--perbarui-baseline`.
+Semuanya juga dijalankan GitHub Actions di setiap push ke `main`, `SD`, `SMP`, `SMA`, dan `SMK`, dan di setiap pull request. Angka "rem" di `cek_kualitas.py` tidak boleh naik; setelah masalah lama berkurang, simpan angka barunya dengan `--perbarui-baseline`.
 
 `cek_hitungan.py` menampilkan persamaan yang tidak bisa dipastikan kalau diberi `--rinci`. `scripts/audit_content.py` mencari contoh dan pembahasan yang tampak generik. Skrip tidak menggantikan tinjauan guru atas kebenaran materi.
 
