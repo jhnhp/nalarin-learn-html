@@ -62,8 +62,8 @@
     function segar(){
       const x = g.v, P = 60 * x, C = 35 * x + 300, L = P - C, w = L < 0 ? SALAH : H; lewat.add(x); let o = '';
       for(let i = 0; i < 30; i++) o += gambar('kaus', 12 + 22.6 * (i % 15), i < 15 ? 0 : 20, 21, 18, i < x ? '' : 'opacity=".16"');
-      o += A.o + A.label + A.kurva(v => 60 * v, D) + A.kurva(v => 35 * v + 300, J) + B.o + B.label; for(const v of lewat) o += `<circle cx="${B.X(v)}" cy="${B.Y(25 * v - 300)}" r="3" fill="${25 * v < 300 ? SALAH : H}"/>`;
-      o += teks(A.X(24.6), A.Y(1720), 'P(x)', warna(D, 'text-anchor:end')) + teks(A.X(29.6), A.Y(1010), 'B(x)', warna(J, 'text-anchor:end')) + garis(`M${A.X(x)} ${A.Y(Math.min(P, C))}V${B.Y(L)}`, SAMAR, 1.4, 'stroke-dasharray="4 4"') + garis(`M${A.X(x)} ${A.Y(C)}V${A.Y(P)}`, w, 7) + A.titik(x, P, D) + A.titik(x, C, J) + garis(`M${B.X(x)} ${B.Y(0)}V${B.Y(L)}`, w, 7) + B.titik(x, L, w, 7);
+      o += A.o + A.kurva(v => 60 * v, D) + A.kurva(v => 35 * v + 300, J) + B.o; for(const v of lewat) o += `<circle cx="${B.X(v)}" cy="${B.Y(25 * v - 300)}" r="3" fill="${25 * v < 300 ? SALAH : H}"/>`;
+      o += garis(`M${A.X(x)} ${A.Y(Math.min(P, C))}V${B.Y(L)}`, SAMAR, 1.4, 'stroke-dasharray="4 4"') + A.label + B.label + teks(A.X(24.6), A.Y(1720), 'P(x)', warna(D, 'text-anchor:end')) + teks(A.X(29.6), A.Y(1010), 'B(x)', warna(J, 'text-anchor:end')) + garis(`M${A.X(x)} ${A.Y(C)}V${A.Y(P)}`, w, 7) + A.titik(x, P, D) + A.titik(x, C, J) + garis(`M${B.X(x)} ${B.Y(0)}V${B.Y(L)}`, w, 7) + B.titik(x, L, w, 7);
       s.innerHTML = o; angka(rupiah(P), rupiah(C), rupiah(L)); kata(L < 0 ? `Masih rugi ${rupiah(-L)}. Pendapatannya di bawah biaya.` : L ? `Untung ${rupiah(L)}.` : 'Pas balik modal. Kedua garis berpotongan, dan labanya nol.', L < 0 ? 'no' : 'ok'); lapor(isi, {x, L});
     }
     segar();
@@ -92,8 +92,9 @@
     function segar(){
       const n = g.v, T = 1200 + 25 * n, u = T / n; let o = gambar('denah-bus', 0, 0, 360, 96);
       for(let i = 0; i < n; i++){ const x = 66 + 28 * (i >> 2), y = [19, 37, 61, 79][i % 4]; o += `<ellipse cx="${x + 1}" cy="${y}" rx="5.5" ry="7.6" fill="${BAJU[(i * 7 + (i >> 2)) % 5]}"/><circle cx="${x}" cy="${y}" r="4.6" fill="#2a1d18"/>`; }
-      o += A.o + A.label + teks(A.X(40), A.Y(300) + 3, 'ribu rupiah per orang', warna(SAMAR, 'text-anchor:end;font-size:13px;font-weight:600')) + garis(`M44 ${A.Y(25)}H344`, J, 2, 'stroke-dasharray="6 5"') + teks(A.X(2), A.Y(25) - 7, 'tiket masuk 25', warna(J, 'text-anchor:start;font-size:13px')) + A.kurva(v => 1200 / v + 25, D, '', 3, 40);
-      if(n) o += u <= 300 ? garis(`M${A.X(n)} ${A.Y(0)}V${A.Y(u)}H${A.X(0)}`, SAMAR, 1.4, 'stroke-dasharray="4 4"') + A.titik(n, u, H, 7) : ''; s.innerHTML = o;
+      o += A.o + A.label + teks(A.X(40), A.Y(300) + 3, 'ribu rupiah per orang', warna(SAMAR, 'text-anchor:end;font-size:13px;font-weight:600')) + garis(`M44 ${A.Y(25)}H344`, J, 2, 'stroke-dasharray="6 5"') + A.kurva(v => 1200 / v + 25, D, '', 3, 40);
+      const tampak = n && u <= 300; if(tampak) o += garis(`M${A.X(n)} ${A.Y(0)}V${A.Y(u)}H${A.X(0)}`, SAMAR, 1.4, 'stroke-dasharray="4 4"');
+      s.innerHTML = o + teks(A.X(2), A.Y(25) - 7, 'tiket masuk 25', warna(J, 'text-anchor:start;font-size:13px')) + (tampak ? A.titik(n, u, H, 7) : '');
       const pas = Number.isInteger(u); angka(tulis(T * 1000), n ? (pas ? '' : '≈ ') + tulis(Math.round(u) * 1000) : 'tidak ada'); kata(!n ? 'Rp1.200.000 : 0 tidak punya hasil. Jadi n = 0 harus dikeluarkan dari domainnya.' : u > 300 ? 'Titiknya di luar gambar. Tambah pesertanya.' : `${rupiah(T)} : ${n} ${pas ? '=' : '≈'} <b>${rupiah(Math.round(u))}</b> per orang.`, n ? '' : 'no'); lapor(isi, {n});
     }
     segar();
@@ -141,13 +142,13 @@
   buat('sambung', isi => {
     const G = [['x² + 1', x => x * x + 1], ['3x − 6', x => 3 * x - 6], ['−x² − 2', x => -x * x - 2]]; let n = 1; const coba = G.map(() => new Map()), pilih = segmen(isi, 'Pilih g(x)', G.map(g => g[0]), i => { n = i; segar(); }), s = bidang(isi, 232, 'Tiga garis bilangan: masukan x, keluaran g, dan keluaran f. Keluaran g yang negatif ditolak f.'), k = kendali(isi), g = geser(k, 'Masukan x', [-4, 4, .5, -1], v => desimal(v), segar), kata = kabar(isi); s.style.marginTop = '12px';
     function segar(){
-      const x = g.v, m = G[n][1](x), ya = m >= 0, X = v => 180 + 38 * v, M = v => 180 + 9 * v, Y = v => 20 + 74 * v; coba[n].set(x, ya);
-      const sumbu = (y, dari, sampai, L, langkah, label) => { let o = `<path d="M${L(dari) - 8} ${y}H${L(sampai) + 8}" stroke="var(--ink)" stroke-width="1.8"/>`; for(let v = dari; v <= sampai; v += langkah) o += `<path d="M${r1(L(v))} ${y - 4}v8" stroke="var(--ink)"/>` + (label(v) ? teks(L(v), y + 20, tulis(v), warna(SAMAR, 'font-size:13px;font-weight:600')) : ''); return o; };
-      let o = `<rect x="${M(-19)}" y="104" width="${19 * 9}" height="22" fill="${SALAH}" opacity=".16"/><rect x="180" y="104" width="${19 * 9}" height="22" fill="${H}" opacity=".22"/>` + sumbu(28, -4, 4, X, 1, () => 1) + sumbu(115, -18, 18, M, 3, v => v % 6 === 0) + sumbu(206, 0, 4.5, Y, .5, v => Number.isInteger(v));
+      const x = g.v, m = G[n][1](x), ya = m >= 0, X = v => 160 + 34 * v, M = v => 160 + 7.6 * v, Y = v => 24 + 60 * v; coba[n].set(x, ya);
+      let angka = ''; const sumbu = (y, dari, sampai, L, langkah, label) => { let o = `<path d="M${L(dari) - 8} ${y}H${L(sampai) + 8}" stroke="var(--ink)" stroke-width="1.8"/>`; for(let v = dari; v <= sampai; v += langkah) o += `<path d="M${r1(L(v))} ${y - 4}v8" stroke="var(--ink)"/>`, angka += label(v) ? teks(L(v), y + 20, tulis(v), warna(SAMAR, 'font-size:13px;font-weight:600')) : ''; return o; };
+      let o = `<rect x="${M(-19)}" y="104" width="${19 * 7.6}" height="22" fill="${SALAH}" opacity=".16"/><rect x="${M(0)}" y="104" width="${19 * 7.6}" height="22" fill="${H}" opacity=".22"/>` + sumbu(28, -4, 4, X, 1, () => 1) + sumbu(115, -18, 18, M, 3, v => v % 6 === 0) + sumbu(206, 0, 4.5, Y, .5, v => Number.isInteger(v));
       for(const [v, b] of coba[n]) o += b ? `<circle cx="${r1(X(v))}" cy="28" r="4.6" fill="${H}"/>` : garis(`M${r1(X(v)) - 4} 24l8 8m0 -8l-8 8`, SALAH, 2.6);
-      o += teks(8, 12, 'x', warna(SAMAR, 'text-anchor:start')) + teks(8, 98, 'g(x)', warna(D, 'text-anchor:start')) + teks(352, 98, 'diterima f', warna(H, 'text-anchor:end;font-size:13px')) + teks(8, 192, 'f(g(x))', warna(J, 'text-anchor:start'));
-      o += Alat.panahTepi(X(x), 36, M(m) + (X(x) - M(m)) * .06, 102, D, 3.4) + bulat(X(x), 28, 'var(--ink)', 6.5);
-      if(ya){ const h = Math.sqrt(m); o += Alat.panahTepi(M(m), 123, Y(h) + (M(m) - Y(h)) * .06, 195, J, 3.4) + bulat(M(m), 115, D, 6.5) + bulat(Y(h), 206, J, 6.5); }else o += bulat(M(m), 115, SALAH, 8) + garis(`M${r1(M(m)) - 3.4} 111.6l6.8 6.8m0 -6.8l-6.8 6.8`, '#fff', 2.2);
+      o += teks(314, 33, 'x', warna(SAMAR, 'text-anchor:start')) + teks(314, 120, 'g(x)', warna(D, 'text-anchor:start')) + teks(359, 97, 'diterima f', warna(H, 'text-anchor:end;font-size:13px')) + teks(314, 211, 'f(g(x))', warna(J, 'text-anchor:start'));
+      o += Alat.panahTepi(X(x), 36, M(m) + (X(x) - M(m)) * .06, 102, D, 3.4) + (ya ? Alat.panahTepi(M(m), 123, Y(Math.sqrt(m)) + (M(m) - Y(Math.sqrt(m))) * .06, 195, J, 3.4) : '') + angka + bulat(X(x), 28, 'var(--ink)', 6.5);
+      if(ya) o += bulat(M(m), 115, D, 6.5) + bulat(Y(Math.sqrt(m)), 206, J, 6.5); else o += bulat(M(m), 115, SALAH, 8) + garis(`M${r1(M(m)) - 3.4} 111.6l6.8 6.8m0 -6.8l-6.8 6.8`, '#fff', 2.2);
       s.innerHTML = o; const h = Math.sqrt(m); kata(ya ? `g(${desimal(x)}) = ${desimal(m)}, lalu f(${desimal(m)}) = √${desimal(m)} ${kira(h)} <b>${desimal(h)}</b>.` : `g(${desimal(x)}) = ${desimal(m)}. Mesin f menolaknya, karena √${kurung(m)} tidak ada.`, ya ? 'ok' : 'no'); lapor(isi, {n, x, banyak: coba[n].size});
     }
     pilih(1); segar();

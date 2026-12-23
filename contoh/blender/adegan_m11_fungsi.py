@@ -102,23 +102,23 @@ def _roti(x, y, z, w='#c98338', s=1):
     m = mat('roti ' + w, w, .7, benjol=.15, frek=14, ragam=.25, gelap=campur(w, '#5a2c0a', .4)); bola(1, (x, y, z + .42 * s), m, (.78 * s, .5 * s, .42 * s), 40)
     if w != '#f3e2bf': [bola(1, (x + q * .3 * s, y, z + .74 * s), mat('belah', '#eac58a', .85), (.05 * s, .3 * s, .1 * s), 16, (0, 0, .5)) for q in (-1, 0, 1)]
 def m11f_roti():
-    """Adonan, oven, roti matang, mesin bungkus, dan roti dalam plastik di satu ban berjalan."""
-    _ban(-8.2, 8.2); _mesin(-5.0, HIJAU, l=2.1); _mesin(0, MERAH, l=2.3, t=2.8); _mesin(5.0, BIRU, l=2.1)
-    for i in range(3): bola(.33, (-7.6 + .5 * i, .2 * (i % 2), 1.25), mat('tepung', '#fbf3df', .95), (1.1, 1, .7), 24, goyang=.15)
-    _roti(-3.2, 0, 1, '#f3e2bf'); _roti(-1.75, 0, 1, '#f3e2bf', .95); _roti(1.8, 0, 1); _roti(3.3, 0, 1)
-    x = 7.2; _roti(x, 0, 1); o = bola(1, (x, 0, 1.45), mat('plastik', '#eaf4ff', .08, alfa=.22, lapis=1), (.92, .6, .52), 40); tanpa_bayang(o); jala('ikat', [(x + .85, 0, 1.45), (x + 1.25, .22, 1.62), (x + 1.25, -.22, 1.3)], [(0, 1, 2)], mat('ikat', MERAH, .5), halus=False)
-    _ruang('#f3e9da'); kamera((-1.0, -15.2, 5.8), (0, 0, 1.8), 42); return dict(terang=.1)
+    """Adonan, oven, roti matang, mesin bungkus, dan roti terbungkus di satu ban berjalan."""
+    _ban(-10.2, 10.2); _mesin(-4.4, HIJAU, l=2.1); _mesin(0, MERAH, l=2.3, t=2.8); _mesin(4.4, BIRU, l=2.1)
+    for i in range(3): bola(.33, (-7.0 + .55 * i, .2 * (i % 2), 1.25), mat('tepung', '#fbf3df', .95), (1.1, 1, .7), 24, goyang=.15)
+    _roti(-2.85, 0, 1, '#f3e2bf', .82); _roti(-1.65, 0, 1, '#f3e2bf', .78); _roti(1.65, 0, 1, s=.82); _roti(2.85, 0, 1, s=.82)
+    x = 6.35; b = _cat('#fbf6ea', .5); kubus((1.75, 1.0, .95), (x, 0, 1.5), b, .2, seg=5); kubus((1.77, 1.02, .3), (x, 0, 1.5), _cat(MERAH), .1); _angka('ROTI', .3, (x, -.53, 1.5), '#ffffff', (pi / 2, 0, 0), tebal=.01); kubus((.5, .08, .3), (x, 0, 2.05), b, .03)
+    _ruang('#f3e9da'); kamera((-.8, -17.6, 6.4), (.1, 0, 2.05), 42); return dict(terang=.1)
 
 # ---------- 6. mesin yang tertutup kain ----------
 def m11f_tertutup():
     """Satu mesin tertutup kain bertanda tanya, satu mesin terlihat; masukan dan keluarannya diketahui."""
-    _ban(-7.6, 7.6); _mesin(2.7, JINGGA)
+    _ban(-8.6, 8.6); _mesin(2.5, JINGGA)
     def kain(u, v):
         a = 2 * pi * u; k = max(abs(cos(a)), abs(sin(a))) ** .82; r = min(1, v * 2.1); q = max(0, (v - .47) / .53); x, y = cos(a) / k * 1.45 * r, sin(a) / k * 1.45 * r; g = 1 + q * (.12 + .07 * sin(a * 14)); return (x * g, y * g, 3.62 - .06 * r - q * 2.75)
-    lembar(kain, 220, 60, mat('kain ungu', '#6d53c9', .85, benjol=.1, frek=40, sss=.04), (-2.7, 0, 0), tebal=.03); _angka('?', 1.7, (-2.7, -1.78, 2.2), '#ffd75e', (pi / 2 - .06, 0, 0), tebal=.05)
+    lembar(kain, 220, 60, mat('kain ungu', '#6d53c9', .85, benjol=.1, frek=40, sss=.04), (-2.5, 0, 0), tebal=.03); _angka('?', 1.7, (-2.5, -1.78, 2.2), '#ffd75e', (pi / 2 - .06, 0, 0), tebal=.05)
     def keping(x, t, w): silinder(.62, .24, (x, -.05, 1.35), _cat(w), .05, (pi / 2 - .5, 0, 0)); _angka(t, .66, (x, -.275, 1.47), '#ffffff', (pi / 2 - .5, 0, 0), tebal=.01)
-    keping(-6.1, '2', BIRU); keping(.0, '?', UNGU); keping(6.1, '11', HIJAU)
-    _ruang('#e9e6f5'); kamera((-.8, -13.6, 5.2), (0, 0, 1.85), 42); return dict(terang=.1)
+    keping(-5.05, '2', BIRU); keping(.15, '?', UNGU); keping(4.95, '11', HIJAU)
+    _ruang('#e9e6f5'); kamera((-.6, -15.2, 5.7), (0, 0, 2.05), 42); return dict(terang=.1)
 
 # ---------- 7. penitipan helm ----------
 def _helm(x, y, z, w):
@@ -127,7 +127,7 @@ def m11f_helm():
     """Rak penitipan helm. Setiap helm punya nomor, tetapi dua helm mendapat nomor yang sama, dan satu petak kosong."""
     k = kayu('rak', '#d3a468', '#a97a43'); W = (MERAH, BIRU, '#f4f4f0', '#ffcf3f', HIJAU, None); N = '125245'
     kubus((9.4, 2.4, .2), (0, 0, .1), k, .03); kubus((9.4, 2.4, .2), (0, 0, 3.0), k, .03); kubus((9.4, 2.4, .2), (0, 0, 5.9), k, .03); kubus((9.4, .1, 6), (0, 1.2, 3), mat('belakang', '#b98d55', .8), 0)
-    for x in (-4.6, -1.55, 1.55, 4.6): kubus((.2, 2.4, 5.9), (x, 0, 2.95), k, .03)
+    for x in (-4.6, -1.55, 1.55, 4.6): kubus((.2, 2.34, 5.7), (x, 0, 3.0), k, .03)
     for i, w in enumerate(W):
         x, z = -3.07 + 3.07 * (i % 3), 3.1 if i < 3 else .2
         if w:
@@ -183,7 +183,7 @@ def _kauskaki(x, y, putar, w='#f6f3ea', g_=BIRU):
     return induk(g.isi, (x, y, 0), (0, 0, putar))
 def m11f_sepatu():
     """Sepasang sepatu dan sepasang kaus kaki di lantai kayu."""
-    _sepatu(1.6, .75, -.35); _sepatu(2.2, -1.25, -.2); _kauskaki(-3.6, -1.5, .12); _kauskaki(-3.0, .7, .3)
+    _sepatu(1.05, .8, -.35); _sepatu(1.45, -1.2, -.2); _kauskaki(-3.6, -1.5, .12); _kauskaki(-3.0, .7, .3)
     for j in range(12): kubus((40, 1.35, .2), (random.uniform(-3, 3), -6 + 1.4 * j, -.1), kayu(f'lantai{j % 3}', ('#d9ab72', '#cf9e64', '#e0b67f')[j % 3], ('#b98850', '#ab7a45', '#c4955c')[j % 3], .5, 'X', .45, .3), .02)
     kubus((9, 5.4, .06), (-.6, -.2, .0), mat('karpet', '#8fb8a8', .98, benjol=.6, frek=40, jarak=.02), .03); langit([(-1, '#c9b8a5'), (0, '#fff1de'), (1, '#e6f0ff')], .6); lampu((-7, -5, 10), 1200, 3, '#fff0d8', (0, 0, 0)); lampu((8, -3, 6), 260, 5, '#dbe8ff', (0, 0, 0)); kamera((-.6, -8.6, 6.0), (-.5, -.1, .3), 42, 7, (0, -.5, .4)); return dict(terang=.1)
 def _enigma(x, y, putar=0, s=1):
