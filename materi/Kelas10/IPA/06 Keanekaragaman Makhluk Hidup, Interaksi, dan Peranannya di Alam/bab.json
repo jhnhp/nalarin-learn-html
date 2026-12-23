@@ -1,433 +1,1788 @@
 {
   "title": "Keanekaragaman Makhluk Hidup, Interaksi, dan Peranannya di Alam",
-  "summary": "Tingkat keanekaragaman hayati, persebaran dan pelestariannya di Indonesia, sistem klasifikasi dan lima kingdom, bakteri dan fungi, serta aliran energi dan interaksi dalam ekosistem.",
+  "summary": "Dari kebun pisang yang habis oleh satu penyakit, garis Wallace, pewarnaan Gram, sampai energi yang mengalir di kolam.",
   "status": "lengkap",
+  "versi": 2,
   "lessons": [
     {
       "id": "tiga-tingkat-keanekaragaman",
-      "title": "Tiga Tingkatan Keanekaragaman Hayati: Gen, Spesies, dan Ekosistem",
-      "kind": "artikel",
-      "duration": "11 menit",
+      "title": "Tiga Tingkat Keanekaragaman",
+      "kind": "simulasi",
+      "duration": "9 menit",
+      "ringkas": "Kebun yang isinya sama semua terlihat rapi, sampai satu penyakit datang.",
+      "pola": "sains",
+      "sampul": "gambar/kebun-pisang.webp",
+      "skrip": "hayati",
+      "soal": [
+        [
+          1,
+          20
+        ]
+      ],
       "blocks": [
         {
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Dua kebun, satu penyakit"
+        },
+        {
+          "type": "image",
+          "src": "gambar/kebun-pisang.webp",
+          "alt": "Kebun kiri berisi pisang yang semuanya layu, kebun kanan berisi pisang beraneka warna dan hanya satu yang layu",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
+        },
+        {
           "type": "text",
-          "html": "<p><b>Tiga Tingkatan Keanekaragaman Hayati: Gen, Spesies, dan Ekosistem</b>: Variasi alel dalam satu spesies (varietas mangga/kucing), keragaman jenis antarspesies satu genus, keragaman ekosistem (hutan hujan tropis, sabana, terumbu karang, tundra).</p>"
+          "html": "<p>Penyakit yang sama masuk ke dua kebun pisang. Di kebun kiri, semua tanaman berasal dari satu induk. Di kebun kanan, varietasnya bermacam-macam.</p>"
         },
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Jaring Makanan Hutan Hujan Tropis Nusantara dan Piramida Energi 10%",
-          "html": "<p>Mengapa di alam bebas jumlah populasi hewan predator buas seperti harimau sumatera selalu jauh lebih sedikit dibandingkan jumlah rusa dan sapi pemakan rumput? Mengapa harimau tidak bisa sebanyak kijang?</p><p>Karena setiap kali energi berpindah dari produsen rumput ke herbivora dan ke karnivora puncak, <b>sekitar 90% energi hilang terbuang sebagai panas metabolisme</b>, menyisakan hanya 10% energi untuk tingkat trofik di atasnya: <b>Hukum Piramida Energi Ekologi</b>!</p>"
+          "type": "tanya",
+          "html": "<p>Kenapa kebun kiri habis, sedangkan kebun kanan hampir utuh?</p>"
         },
         {
-          "type": "callout",
-          "variant": "sejarah",
-          "title": "Kilas Balik Sejarah: Ernst Haeckel Menciptakan Istilah Ekologi dari Bahasa Yunani 'Rumah'",
-          "html": "<div class=\"history-meta\">\n  <span class=\"h-tag\">Tokoh: Ernst Haeckel & Arthur Tansley</span>\n  <span class=\"h-tag\">Tahun: 1866 – 1935 M (Jena, Jerman & Oxford, Inggris)</span>\n  <span class=\"h-tag\">Krisis: Pemusnahan predator puncak serigala di Taman Nasional Yellowstone AS memicu ledakan hama rusa yang memakan habis bibit pohon hutan, mengikis tebing sungai, dan mengubah aliran sungai secara drastis (Trophic Cascade).</span>\n</div>\n<p>Pada tahun 1866 di Jerman, ahli biologi evolusioner <b>Ernst Haeckel</b> mencetuskan kata <b>Oekologie (Ekologi)</b> dari bahasa Yunani: <i>oikos</i> (rumah tangga/tempat tinggal) dan <i>logos</i> (ilmu), mendefinisikannya sebagai studi tentang hubungan timbal balik antara makhluk hidup dengan lingkungan alam tempat tinggalnya.</p><p>Pada tahun 1935, ahli botani Inggris <b>Arthur Tansley</b> menyempurnakannya dengan menciptakan istilah <b>Ekosistem</b>: kesatuan fungsional antara komunitas biotik dengan faktor-faktor abiotik tanah, air, dan udara yang saling mendaur ulang nutrisi.</p>"
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Anakan dari satu induk"
+        },
+        {
+          "type": "tebak",
+          "id": "anakan",
+          "question": "<p>Pisang diperbanyak dari tunas di pangkal batangnya. Gen tunas itu&nbsp;…</p>",
+          "options": [
+            "campuran dari dua induk",
+            "sama dengan gen induknya",
+            "berubah setiap kali ditanam"
+          ],
+          "benar": 1,
+          "terbukti": "Karena itu semua tunas dari satu induk punya kelemahan yang sama.",
+          "meleset": "Sama dengan induknya. Tunas bukan hasil penyerbukan, jadi tidak ada campuran gen."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Berapa varietas yang aman?",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "kebun",
+          "title": "Tiga puluh tanaman pisang",
+          "caption": "<p>Setiap penyakit di sini hanya menyerang satu varietas. Ini model yang disederhanakan.</p>",
+          "misi": [
+            {
+              "k": "habis",
+              "t": "Buat satu penyakit menghabiskan seluruh kebun"
+            },
+            {
+              "k": "separuh",
+              "t": "Dengan paling banyak 3 varietas, selamatkan paling sedikit separuh kebun"
+            },
+            {
+              "k": "aman",
+              "t": "Selamatkan paling sedikit 24 tanaman"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Gen, spesies, ekosistem"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg class=\"gambar\" viewBox=\"0 0 360 340\" role=\"img\" aria-label=\"Tiga tongkol jagung berbeda warna, tiga jenis burung, dan tiga ekosistem\" font-family=\"var(--font)\">\n<text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" stroke-linejoin=\"round\" x=\"6\" y=\"16\" text-anchor=\"start\" font-size=\"16\" font-weight=\"700\" fill=\"var(--w-d)\">Gen</text><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" stroke-linejoin=\"round\" x=\"64\" y=\"96\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">kuning</text><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" stroke-linejoin=\"round\" x=\"180\" y=\"96\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">ungu</text><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" stroke-linejoin=\"round\" x=\"296\" y=\"96\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">putih</text><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" stroke-linejoin=\"round\" x=\"6\" y=\"130\" text-anchor=\"start\" font-size=\"16\" font-weight=\"700\" fill=\"var(--w-j)\">Spesies</text><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" stroke-linejoin=\"round\" x=\"64\" y=\"206\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">ayam</text><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" stroke-linejoin=\"round\" x=\"180\" y=\"206\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">bebek</text><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" stroke-linejoin=\"round\" x=\"296\" y=\"206\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">bangau</text><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" stroke-linejoin=\"round\" x=\"6\" y=\"240\" text-anchor=\"start\" font-size=\"16\" font-weight=\"700\" fill=\"var(--w-s)\">Ekosistem</text><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" stroke-linejoin=\"round\" x=\"64\" y=\"332\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">hutan</text><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" stroke-linejoin=\"round\" x=\"180\" y=\"332\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">sabana</text><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" stroke-linejoin=\"round\" x=\"296\" y=\"332\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">bakau</text>\n</svg>",
+          "src": "gambar/tingkat.webp",
+          "ukuran": [
+            720,
+            680
+          ],
+          "caption": "Baris atas satu spesies, baris tengah beberapa spesies, dan baris bawah beberapa ekosistem."
         },
         {
           "type": "callout",
           "variant": "definisi",
-          "title": "Definisi Konseptual: Satuan Makhluk Hidup, Rantai Makanan & Daur Biogeokimia",
-          "html": "<p><b>Ekosistem:</b> Sistem interaksi timbal balik yang dinamis antara seluruh komunitas makhluk hidup (biotik) dengan komponen lingkungan tak hidup (abiotik: tanah, air, cahaya matahari, suhu).</p><p><b>Tingkatan Trofik & Piramida Makanan:</b></p><ul><li><b>Produsen (Autotrof):</b> Tumbuhan hijau dan fitoplankton pengubah foton matahari menjadi biomassa.</li><li><b>Konsumen Primer (Herbivora):</b> Hewan pemakan produsen.</li><li><b>Konsumen Sekunder/Tersier (Karnivora):</b> Predator pemangsa hewan lain.</li><li><b>Dekomposer (Pengurai):</b> Bakteri dan jamur tanah pengurai bahan organik mati menjadi unsur hara kembali ke tanah.</li></ul><p><b>Daur Biogeokimia:</b> Sirkulasi unsur-unsur kimia vital (karbon, nitrogen, fosfor, air) melalui biosfer, litosfer, hidrosfer, dan atmosfer bumi secara berkelanjutan.</p>"
+          "title": "Tiga tingkat keanekaragaman hayati",
+          "html": "<p><b>Gen:</b> perbedaan di dalam satu spesies, misalnya warna biji jagung. <b>Spesies:</b> perbedaan antarspesies di satu tempat. <b>Ekosistem:</b> perbedaan antartempat, beserta makhluk dan lingkungannya.</p>"
         },
         {
-          "type": "callout",
-          "variant": "rumus",
-          "title": "Formulasi Efisiensi Trofik Lindeman & Model Pertumbuhan Logistik Ekosistem",
-          "html": "<div class=\"fc-display\">\n\\[ E_{n+1} \\approx 10\\% \\times E_n, \\qquad \\frac{dN}{dt} = r N \\left(1 - \\frac{N}{K}\\right), \\qquad H' = -\\sum_{i=1}^S p_i \\ln p_i \\]\n</div>\n<table class=\"var-table\">\n  <thead><tr><th>Simbol</th><th>Besaran / Keterangan</th><th>Satuan / Domain</th></tr></thead>\n  <tbody>\n    <tr><td class=\"sym\">\\(E_{n+1}\\)</td><td>Energi yang tersimpan pada tingkat trofik berikutnya di atasnya</td><td class=\"unit\">\\(\\text{Joule / kkal}\\)</td></tr>\n    <tr><td class=\"sym\">\\(E_n\\)</td><td>Energi yang tersedia pada tingkat trofik di bawahnya (Hukum 10% Lindeman)</td><td class=\"unit\">\\(\\text{Joule / kkal}\\)</td></tr>\n    <tr><td class=\"sym\"><i>N</i></td><td>Ukuran jumlah populasi individu spesies dalam ekosistem</td><td class=\"unit\">individu</td></tr>\n    <tr><td class=\"sym\"><i>K</i></td><td>Daya dukung lingkungan maksimum (Carrying Capacity)</td><td class=\"unit\">kapasitas batas lingkungan</td></tr>\n    <tr><td class=\"sym\"><i>r</i></td><td>Laju pertumbuhan intrinsik per kapita populasi</td><td class=\"unit\">laju reproduksi</td></tr>\n    <tr><td class=\"sym\">H'</td><td>Indeks Keanekaragaman Hayati Shannon-Wiener</td><td class=\"unit\">keanekaragaman spesies</td></tr>\n  </tbody>\n</table>\n<p style=\"margin-top:10px;\"><small><b>Catatan Kunci:</b> Daya dukung lingkungan (K) adalah batas maksimum populasi yang sanggup ditopang oleh sumber daya makanan, air, dan ruang suatu ekosistem tanpa merusak daya lentur kelestarian ekosistem tersebut.</small></p>"
-        },
-        {
-          "type": "text",
-          "html": "<p><b>Keanekaragaman hayati</b> adalah keberagaman makhluk hidup akibat faktor genetik (keturunan) dan faktor lingkungan. Keanekaragaman ini dibedakan menjadi tiga tingkat.</p>"
-        },
-        {
-          "type": "text",
-          "html": "<table><tr><th>Tingkat</th><th>Pengertian</th><th>Contoh</th></tr><tr><td>Gen</td><td>variasi di dalam <b>satu spesies</b></td><td>mangga arumanis, gadung, dan manalagi; kucing anggora dan kucing kampung</td></tr><tr><td>Jenis (spesies)</td><td>variasi <b>antarspesies</b>, biasanya dalam satu genus/famili</td><td>pisang mas (<i>Musa acuminata</i>) dan pisang klutuk (<i>Musa balbisiana</i>); harimau dan kucing</td></tr><tr><td>Ekosistem</td><td>variasi <b>antarekosistem</b> karena perbedaan faktor biotik dan abiotik</td><td>hutan hujan tropis, hutan bakau, sabana, terumbu karang</td></tr></table>"
+          "type": "example",
+          "title": "Ayam di satu kampung",
+          "question": "<p>Di sebuah kampung ada ayam berbulu hitam, cokelat, dan putih. Ada juga bebek dan angsa. Keanekaragaman tingkat apa saja yang terlihat?</p>",
+          "steps": [
+            "Ayam hitam, cokelat, dan putih masih satu spesies. Perbedaannya di tingkat gen.",
+            "Ayam, bebek, dan angsa adalah spesies yang berbeda. Perbedaannya di tingkat spesies."
+          ],
+          "answer": "tingkat gen dan tingkat spesies"
         },
         {
           "type": "text",
-          "html": "<p>Indonesia (6° LU–11° LS, 95°–141° BT) beriklim tropis dengan curah hujan tinggi dan sinar matahari sepanjang tahun, sehingga menjadi salah satu negara dengan keanekaragaman hayati tertinggi di dunia. Sekitar 77% wilayahnya berupa lautan.</p>"
+          "html": "<p>Bibit hasil perbanyakan dari satu induk punya gen yang sama. Jumlahnya bisa ribuan, tetapi keanekaragaman gennya tetap rendah.</p>"
         },
         {
-          "type": "text",
-          "html": "<p>Keanekaragaman hayati menjaga <b>keseimbangan ekosistem</b>. Di hutan hujan tropis, banyaknya jenis tumbuhan dan hewan mencegah satu jenis meledak populasinya, dan serasah diuraikan jamur serta mikroorganisme sehingga tanah tetap subur tanpa pupuk. Sebaliknya, sawah <b>monokultur</b> yang hanya berisi padi tanpa predator alami mudah terserang ledakan wereng.</p><p>Keanekaragaman hayati juga merupakan sumber pangan, sandang, papan, obat (kunyit, kina), bahan kosmetik, ilmu pengetahuan, dan <b>plasma nutfah</b> untuk merakit varietas unggul.</p>"
+          "type": "bagian",
+          "nama": "Di dunia nyata",
+          "ikon": "globe",
+          "judul": "Pisang yang pernah hilang"
         },
         {
-          "type": "text",
-          "html": "<table><tr><th>Sistem</th><th>Dasar</th><th>Kelemahan</th></tr><tr><td>Buatan</td><td>satu atau beberapa ciri yang dipilih bebas (misalnya \"bersayap dan dapat terbang\": kelelawar, merpati, capung)</td><td>tidak menunjukkan hubungan kekerabatan/evolusi</td></tr><tr><td>Alami</td><td>persamaan banyak ciri (morfologi, anatomi)</td><td>berubah jika ditemukan informasi baru</td></tr><tr><td>Filogenetik</td><td>hubungan kekerabatan evolusi, termasuk kesamaan urutan DNA</td><td>memerlukan data genetik</td></tr></table>"
-        },
-        {
-          "type": "text",
-          "html": "<p>Takson dari besar ke kecil: kingdom – filum/divisi – kelas – ordo – famili – genus – spesies. Nama ilmiah ditulis dengan <b>tata nama ganda</b> (binomial nomenklatur, Linnaeus): nama genus diawali huruf kapital, nama spesies huruf kecil, dicetak miring, misalnya <i>Oryza sativa</i>.</p>"
-        },
-        {
-          "type": "text",
-          "html": "<p><b>Ekosistem</b> (istilah dari Tansley, 1935) adalah kesatuan makhluk hidup (komponen <b>biotik</b>) dan lingkungannya (komponen <b>abiotik</b>: air, tanah, suhu, cahaya, udara) yang saling berinteraksi. Dalam ekosistem, <b>materi berdaur</b> (air, karbon, nitrogen), sedangkan <b>energi mengalir</b> satu arah dan tidak kembali.</p>"
-        },
-        {
-          "type": "text",
-          "html": "<table><tr><th>Konsep</th><th>Inti</th></tr><tr><td>Keanekaragaman hayati</td><td>tingkat gen, jenis, ekosistem; fauna asiatis, peralihan, australis</td></tr><tr><td>Pelestarian</td><td>in situ dan ex situ; kultur jaringan (bibit seragam secara genetik)</td></tr><tr><td>Klasifikasi</td><td>buatan, alami, filogenetik; lima kingdom; binomial nomenklatur</td></tr><tr><td>Bakteri</td><td>prokariotik; kokus, basil, spirilum; Gram positif/negatif</td></tr><tr><td>Fungi</td><td>hifa, miselium, kitin, spora; pengurai</td></tr><tr><td>Ekosistem</td><td>materi berdaur, energi mengalir (±10%); predasi, kompetisi, simbiosis, antibiosis</td></tr></table>"
-        },
-        {
-          "type": "text",
-          "html": "<p class=\"muted\"><small>Materi bab ini disusun berdasarkan Buku Siswa <i>Ilmu Pengetahuan Alam untuk SMA Kelas X</i> (Kemendikbudristek), Bab 6 Keanekaragaman Makhluk Hidup, Interaksi, dan Peranannya di Alam.</small></p>"
-        },
-        {
-          "type": "callout",
-          "variant": "awas",
-          "title": "Kelemahan kultur jaringan",
-          "html": "<p>Semua bibit hasil kultur jaringan identik secara genetik dengan induknya. Jika seluruhnya ditanam kembali, <b>keanekaragaman genetiknya rendah</b>: satu jenis penyakit dapat menyerang semuanya sekaligus.</p>"
+          "type": "nyata",
+          "items": [
+            {
+              "judul": "Gros Michel",
+              "ikon": "pohon",
+              "html": "<p>Pada 1950-an, jamur tanah penyebab penyakit Panama <a href=\"https://en.wikipedia.org/wiki/Panama_disease\">hampir menghabiskan perkebunan pisang Gros Michel</a>. Penggantinya, Cavendish, juga ditanam sebagai klon. Sekarang Cavendish terancam jenis jamur yang baru.</p>"
+            }
+          ]
         },
         {
           "type": "callout",
           "variant": "info",
-          "title": "Pengendalian hayati",
-          "html": "<p>Racun tikus juga membunuh ular dan burung pemangsa yang memakan tikus beracun. Akibatnya pemangsa alami hilang dan tikus kembali melonjak. Memasang rumah burung hantu (<i>Tyto alba</i>) di sawah adalah contoh pengendalian hayati yang menjaga keseimbangan ekosistem.</p>"
+          "title": "Catatan buku",
+          "html": "<p>Halaman 176–177 memakai pisang tanduk untuk contoh tingkat gen, lalu juga untuk tingkat spesies. Satu contoh tidak bisa menjadi keduanya. Pisang budi daya memang membingungkan, karena banyak yang berasal dari persilangan dua spesies liar.</p>"
         },
         {
-          "type": "callout",
-          "variant": "awas",
-          "title": "Kesalahan yang sering terjadi",
-          "html": "<ul><li>Menganggap varietas berbeda sebagai spesies berbeda.</li><li>Menyebut ragi sebagai bakteri.</li><li>Mengira energi berdaur seperti materi.</li></ul>"
-        },
-        {
-          "type": "example",
-          "title": "Contoh soal 1",
-          "question": "<p>Pada kultur jaringan, setiap 6 minggu satu tunas menjadi 4 tunas. Berapa tunas dari 5 eksplan setelah 18 minggu?</p>",
-          "steps": [
-            "18 minggu = 3 kali periode 6 minggu.",
-            "Jumlah = 5 × 4 × 4 × 4 = 5 × 4³."
-          ],
-          "answer": "320 tunas"
-        },
-        {
-          "type": "example",
-          "title": "Contoh soal 2",
-          "question": "<p>Kesamaan urutan DNA spesies X dengan K = 82%, L = 96%, M = 74%, N = 89%. Urutkan dari yang paling dekat kekerabatannya dengan X.</p>",
-          "steps": [
-            "Makin besar persentase kesamaan, makin dekat kekerabatan."
-          ],
-          "answer": "L, N, K, M"
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Mangga arumanis, gadung, dan manalagi termasuk satu spesies tetapi berbeda bentuk dan rasa. Ini contoh keanekaragaman tingkat ....",
+          "question": "<p>Hutan mangrove, padang lamun, dan terumbu karang di satu teluk menunjukkan keanekaragaman tingkat&nbsp;…</p>",
           "options": {
             "A": "gen",
-            "B": "jenis",
+            "B": "spesies",
             "C": "ekosistem",
-            "D": "genus"
+            "D": "individu"
+          },
+          "answer": "C",
+          "hint": "Apakah yang dibandingkan makhluknya atau tempat hidupnya?",
+          "explanation": "Setiap tempat punya air, dasar, dan penghuni yang berbeda, jadi perbandingannya antarekosistem."
+        },
+        {
+          "type": "check",
+          "question": "<p>Padi pandan wangi, rojolele, dan ketan hitam termasuk spesies yang sama. Perbedaannya menunjukkan keanekaragaman tingkat&nbsp;…</p>",
+          "options": {
+            "A": "gen",
+            "B": "spesies",
+            "C": "ekosistem",
+            "D": "populasi"
           },
           "answer": "A",
-          "hint": "Masih satu spesies.",
-          "explanation": "Variasi di dalam satu spesies adalah keanekaragaman tingkat gen."
+          "hint": "Spesiesnya satu.",
+          "explanation": "Kalau spesiesnya sama tetapi sifatnya berbeda, yang berbeda adalah gennya."
+        },
+        {
+          "type": "check",
+          "question": "<p>Pemerintah menyimpan ribuan varietas padi lokal di bank benih, walaupun petani hanya menanam beberapa. Alasan yang paling tepat adalah&nbsp;…</p>",
+          "options": {
+            "A": "benih lama selalu lebih enak",
+            "B": "varietas lokal pasti lebih banyak hasilnya",
+            "C": "benihnya bisa dijual lebih mahal",
+            "D": "varietas itu mungkin punya gen tahan terhadap penyakit baru"
+          },
+          "answer": "D",
+          "hint": "Ingat apa yang terjadi kalau kebunnya hanya satu varietas.",
+          "explanation": "Keanekaragaman gen adalah cadangan. Saat penyakit baru datang, sifat tahan bisa dicari di varietas yang disimpan."
         }
       ]
     },
     {
       "id": "biogeografi-biodiversitas-indonesia",
-      "title": "Kekayaan Biogeografi Indonesia: Zona Asiatis, Peralihan, dan Australis",
+      "title": "Garis yang Memisahkan Hewan",
       "kind": "simulasi",
-      "duration": "5 menit",
+      "duration": "10 menit",
+      "ringkas": "Bali dan Lombok hanya terpisah sekitar 35 km, tetapi hewannya seperti dari dua benua.",
+      "pola": "sains",
+      "sampul": "gambar/kakatua.webp",
+      "skrip": "hayati",
+      "soal": [
+        [
+          2
+        ]
+      ],
       "blocks": [
         {
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Menyeberang ke dunia lain"
+        },
+        {
+          "type": "image",
+          "src": "gambar/kakatua.webp",
+          "alt": "Dua burung kakatua putih berjambul kuning bertengger di dahan, dengan laut dan pulau bergunung di belakangnya",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
+        },
+        {
           "type": "text",
-          "html": "<table><tr><th>Wilayah fauna</th><th>Daerah</th><th>Ciri dan contoh</th></tr><tr><td>Barat (asiatis)</td><td>Sumatra, Jawa, Kalimantan, Bali</td><td>mamalia besar: gajah, badak jawa, orang utan, harimau</td></tr><tr><td>Tengah (peralihan)</td><td>Sulawesi, Nusa Tenggara, Maluku</td><td>komodo, anoa, maleo, tarsius</td></tr><tr><td>Timur (australis)</td><td>Papua dan sekitarnya</td><td>mamalia kecil berkantung (kuskus, walabi), burung berbulu indah (cendrawasih)</td></tr></table><p>Batas wilayah barat dan tengah dikenal sebagai <b>garis Wallace</b>, sedangkan batas wilayah tengah dan timur dikenal sebagai <b>garis Weber</b>. Spesies yang hanya hidup di suatu daerah disebut <b>endemik</b>, misalnya anoa (Sulawesi), komodo (NTT), dan ulin (Kalimantan).</p>"
+          "html": "<p>Pada abad ke-19 kakatua banyak ditemukan di Lombok, tetapi tidak ada di Bali. Padahal dari Bali, Lombok terlihat jelas di hari yang cerah.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Apa yang menghentikan hewan-hewan itu di tengah selat?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Cerita penemuannya",
+          "ikon": "cerita",
+          "judul": "Dari satu penyeberangan"
+        },
+        {
+          "type": "cerita",
+          "panel": [
+            {
+              "judul": "1856 · Bali ke Lombok",
+              "src": "gambar/cerita-perahu.webp",
+              "alt": "Perahu layar bercadik mendekati pulau bergunung",
+              "ukuran": [
+                480,
+                320
+              ],
+              "html": "<p>Alfred Russel Wallace, penjelajah alam dari Inggris, menyeberangi Selat Lombok. Di Bali ia melihat burung pelatuk dan manyar. Di Lombok ia bertemu kakatua.</p>"
+            },
+            {
+              "judul": "1859 · Sebuah garis",
+              "src": "gambar/cerita-peta.webp",
+              "alt": "Peta kertas Indonesia dengan garis merah di antara Kalimantan dan Sulawesi",
+              "ukuran": [
+                480,
+                320
+              ],
+              "html": "<p>Wallace menarik garis batas di peta: antara Bali dan Lombok, lalu antara Kalimantan dan Sulawesi. Di baratnya hidup hewan seperti di Asia.</p>"
+            },
+            {
+              "judul": "1868 · Garis Wallace",
+              "src": "gambar/kakatua.webp",
+              "alt": "Dua burung kakatua putih di dahan",
+              "ukuran": [
+                1440,
+                760
+              ],
+              "html": "<p>Ahli biologi Thomas Henry Huxley memberi nama garis itu <i>Wallace's Line</i>. Namanya masih dipakai sampai sekarang.</p>"
+            }
+          ],
+          "sumber": "Sumber: <a href=\"https://en.wikipedia.org/wiki/Wallace_Line\">Wikipedia</a> dan <a href=\"https://www.yahoo.com/news/articles/wallace-line-climate-change-shaped-150259594.html\">A-Z Animals</a>."
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Penghalangnya"
+        },
+        {
+          "type": "tebak",
+          "id": "penghalang",
+          "question": "<p>Kenapa harimau pernah hidup di Bali, tetapi tidak pernah sampai ke Lombok?</p>",
+          "options": [
+            "Lombok terlalu panas",
+            "Laut di antaranya selalu dalam",
+            "Tidak ada mangsa di Lombok"
+          ],
+          "benar": 1,
+          "terbukti": "Bahkan saat permukaan laut turun, selat itu tidak pernah kering.",
+          "meleset": "Lautnya selalu dalam. Bahkan saat permukaan laut turun lebih dari 100&nbsp;m, selat itu tidak pernah kering."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Turunkan permukaan lautnya",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "zaman-es",
+          "title": "Indonesia di zaman es",
+          "caption": "<p>Saat es di kutub paling tebal, permukaan laut <a href=\"https://en.wikipedia.org/wiki/Wallace_Line\">lebih dari 110&nbsp;m lebih rendah</a>. Batas paparannya digambar kira-kira.</p>",
+          "misi": [
+            {
+              "k": "surut",
+              "t": "Turunkan laut sampai Sumatra, Jawa, dan Kalimantan menyatu"
+            },
+            {
+              "k": "garis",
+              "t": "Tampilkan garis Wallace saat laut paling surut"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Tiga wilayah fauna"
+        },
+        {
+          "type": "text",
+          "html": "<table><thead><tr><th>Wilayah</th><th>Tipe</th><th>Cirinya</th></tr></thead><tbody><tr><td>Barat: Sumatra, Jawa, Kalimantan</td><td>Asiatis</td><td>Mamalia besar: gajah, badak, harimau, orang utan</td></tr><tr><td>Tengah: Sulawesi, Nusa Tenggara</td><td>Peralihan</td><td>Banyak yang endemik: anoa, komodo, maleo</td></tr><tr><td>Timur: Papua dan sekitarnya</td><td>Australis</td><td>Hewan berkantung dan burung berbulu indah: walabi, kuskus, cendrawasih</td></tr></tbody></table>"
         },
         {
           "type": "callout",
-          "variant": "awas",
-          "title": "Peringatan & Miskonsepsi Umum",
-          "html": "<p>Garis Wallace, Garis Weber, dan Garis Lydekker; karakteristik fauna Asiatis (mamalia besar berkantong tidak ada), fauna Wallacea (endemik komodo, anoa, babirusa), fauna Australis (burung cendrawasih, kanguru pohon).</p>"
+          "variant": "definisi",
+          "title": "Endemik",
+          "html": "<p>Hewan atau tumbuhan yang hidup alami di satu wilayah saja. Anoa hanya ada di Sulawesi dan Buton.</p>"
         },
         {
-          "type": "sim",
-          "src": "sim/piramida-energi.html",
-          "title": "Piramida energi",
-          "height": 520,
-          "caption": "Ubah efisiensi dan bandingkan rantai makanan sawah dan laut. Berapa energi yang sampai ke puncak?"
+          "type": "alat",
+          "nama": "fauna",
+          "title": "Dari wilayah mana?",
+          "misi": [
+            {
+              "k": "tiga",
+              "t": "Tempatkan 3 hewan dengan benar"
+            },
+            {
+              "k": "semua",
+              "t": "Tempatkan ke-9 hewan dengan benar"
+            }
+          ]
         },
         {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Rantai makanan rumput → belalang → katak → ular. Energi pada rumput 50.000 kJ. Dengan efisiensi 10%, berapa energi yang diterima ular?</p>",
-          "steps": [
-            "Rumput → belalang: 5.000 kJ.",
-            "Belalang → katak: 500 kJ.",
-            "Katak → ular: 50 kJ."
-          ],
-          "answer": "50 kJ"
+          "type": "callout",
+          "variant": "info",
+          "title": "Catatan buku",
+          "html": "<p>Halaman 179 memisahkan kuskus dari \"hewan berkantung\". Kuskus juga hewan berkantung, sama seperti walabi.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Ikan remora menempel pada hiu dan memakan sisa makanannya, sedangkan hiu tidak dirugikan. Interaksi ini adalah ....",
+          "question": "<p>Di sebuah pulau ditemukan banyak hewan endemik yang tidak mirip hewan Asia maupun Australia, termasuk babirusa dan anoa. Pulau itu paling mungkin&nbsp;…</p>",
           "options": {
-            "A": "mutualisme",
-            "B": "komensalisme",
-            "C": "parasitisme",
-            "D": "predasi"
+            "A": "Kalimantan",
+            "B": "Sulawesi",
+            "C": "Papua",
+            "D": "Sumatra"
           },
           "answer": "B",
-          "hint": "Satu pihak untung, pihak lain tidak terpengaruh.",
-          "explanation": "Komensalisme menguntungkan satu pihak tanpa merugikan pihak lain."
+          "hint": "Wilayah mana yang selalu dikelilingi laut dalam?",
+          "explanation": "Sulawesi tidak pernah menyatu dengan Asia atau Australia, sehingga banyak hewannya berkembang sendiri."
+        },
+        {
+          "type": "check",
+          "question": "<p>Gajah dan badak ada di Sumatra dan juga di daratan Asia. Penjelasan yang paling tepat adalah&nbsp;…</p>",
+          "options": {
+            "A": "keduanya bisa berenang menyeberangi samudra",
+            "B": "keduanya dibawa pedagang",
+            "C": "iklim Sumatra sama dengan iklim Australia",
+            "D": "Sumatra pernah menyatu dengan Asia saat laut surut"
+          },
+          "answer": "D",
+          "hint": "Lihat alat saat permukaan laut 100&nbsp;m lebih rendah.",
+          "explanation": "Laut di antara Sumatra, Jawa, Kalimantan, dan Asia dangkal. Saat zaman es laut itu menjadi daratan yang bisa dilalui."
+        },
+        {
+          "type": "check",
+          "question": "<p>Hewan berikut yang paling mungkin hidup alami di sebelah timur garis Wallace adalah&nbsp;…</p>",
+          "options": {
+            "A": "komodo",
+            "B": "harimau",
+            "C": "orang utan",
+            "D": "badak bercula satu"
+          },
+          "answer": "A",
+          "hint": "Nusa Tenggara ada di sebelah mana garisnya?",
+          "explanation": "Komodo hidup di Nusa Tenggara Timur, di sebelah timur garis. Tiga lainnya hewan asiatis."
         }
       ]
     },
     {
       "id": "manfaat-dan-ancaman-biodiversitas",
-      "title": "Manfaat Keanekaragaman Hayati dan Faktor Pemicu Kepunahan Spesies",
-      "kind": "latihan",
-      "duration": "2 menit",
+      "title": "Kenapa Spesies Hilang",
+      "kind": "simulasi",
+      "duration": "8 menit",
+      "ringkas": "Hutannya masih luas, tetapi harimaunya hilang. Bentuk hutan ternyata sama pentingnya dengan luasnya.",
+      "pola": "sains",
+      "sampul": "gambar/hutan-terpotong.webp",
+      "skrip": "hayati",
+      "soal": [
+        [
+          8
+        ]
+      ],
       "blocks": [
         {
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Hutan yang dibelah jalan"
+        },
+        {
+          "type": "image",
+          "src": "gambar/hutan-terpotong.webp",
+          "alt": "Hutan lebat dilihat dari udara, dibelah jalan dan dua petak kebun",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
+        },
+        {
           "type": "text",
-          "html": "<p><b>Manfaat Keanekaragaman Hayati dan Faktor Pemicu Kepunahan Spesies</b>: Nilai ekonomi, farmasi, ekologis (regulator iklim/air); ancaman HIPPO (Habitat loss, Invasive species, Pollution, Population growth, Overharvesting).</p>"
+          "html": "<p>Dari udara, hutan ini masih terlihat luas. Yang dibuka hanya satu jalan dan dua petak kebun.</p>"
+        },
+        {
+          "type": "tebak",
+          "id": "potong",
+          "question": "<p>Hutannya masih tersisa sekitar 70%, tetapi terpotong menjadi enam bagian. Hewan apa yang paling dulu hilang?</p>",
+          "options": [
+            "Kupu-kupu",
+            "Harimau",
+            "Semut"
+          ],
+          "benar": 1,
+          "terbukti": "Harimau butuh wilayah yang luas dan tersambung.",
+          "meleset": "Harimau. Hewan besar butuh wilayah yang luas dan tersambung untuk mencari mangsa dan pasangan."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Luas atau tersambung?",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "habitat",
+          "title": "Buka hutannya sedikit demi sedikit",
+          "caption": "<p>Luas yang dibutuhkan tiap hewan hanya perbandingan, bukan data lapangan.</p>",
+          "misi": [
+            {
+              "k": "luas",
+              "t": "Tanpa jalan, buka hutan sampai harimau tidak bisa bertahan"
+            },
+            {
+              "k": "potong",
+              "t": "Buat harimau hilang padahal hutannya masih lebih dari 60%"
+            },
+            {
+              "k": "koridor",
+              "t": "Selamatkan harimau tanpa menghapus jalannya"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Yang mengurangi keanekaragaman"
+        },
+        {
+          "type": "text",
+          "html": "<p>Laporan dunia IPBES menyebut sekitar <a href=\"https://www.ipbes.net/news/Media-Release-Global-Assessment\">1 juta spesies terancam punah</a>. Penyebabnya, diurutkan dari yang terbesar:</p>\n<table><thead><tr><th>Penyebab</th><th>Contohnya</th></tr></thead><tbody><tr><td>Perubahan lahan dan laut</td><td>Hutan menjadi kebun atau perumahan</td></tr><tr><td>Pengambilan langsung</td><td>Perburuan, penangkapan ikan berlebihan</td></tr><tr><td>Perubahan iklim</td><td>Karang memutih karena laut memanas</td></tr><tr><td>Pencemaran</td><td>Pestisida dan plastik</td></tr><tr><td>Spesies asing yang menyebar</td><td>Eceng gondok menutupi danau</td></tr></tbody></table>\n<p>Menyeragamkan tanaman juga termasuk. Saat semua petani hanya menanam satu varietas, varietas lokal hilang bersama gennya.</p>"
         },
         {
           "type": "callout",
-          "variant": "info",
-          "title": "Konsep Esensial",
-          "html": "<p>Nilai ekonomi, farmasi, ekologis (regulator iklim/air); ancaman HIPPO (Habitat loss, Invasive species, Pollution, Population growth, Overharvesting).</p>"
+          "variant": "definisi",
+          "title": "Koridor hutan",
+          "html": "<p>Jalur hutan yang menghubungkan dua bagian yang terpisah, supaya hewan bisa berpindah dengan aman.</p>"
         },
         {
-          "type": "example",
-          "title": "Contoh Terpandu: Pemecahan Masalah Manfaat Keanekaragaman Hayati dan F",
-          "question": "<p>Diberikan permasalahan terkait konsep Manfaat Keanekaragaman Hayati dan Faktor Pemicu Kepunahan Spesies. Bagaimanakah langkah analisis yang sistematis dan benar untuk memecahkan persoalan ini?</p>",
-          "steps": [
-            "Langkah 1 (Identifikasi Informasi): Tuliskan seluruh besaran atau variabel yang diketahui dari soal dan tetapkan target yang dicari.",
-            "Langkah 2 (Pilih Prinsip / Rumus Kunci): Gunakan persamaan Hukum Efisiensi Energi Trofik Lindeman (Aturan 10%) yang menghubungkan variabel-variabel tersebut.",
-            "Langkah 3 (Substitusi dan Komputasi): Masukkan nilai-nilai numerik ke dalam persamaan dan lakukan perhitungan aljabar secara cermat.",
-            "Langkah 4 (Evaluasi Fisis / Matematis): Verifikasi kebenaran satuan dan pastikan hasil akhir masuk akal secara logika nalar."
-          ],
-          "answer": "Dengan menerapkan prinsip dasar Definisi Konseptual: Rantai Makanan & Aliran Energi Ekosistem, solusi diperoleh secara terstruktur dan tepat."
+          "type": "bagian",
+          "nama": "Di dunia nyata",
+          "ikon": "globe",
+          "judul": "Diburu dan ditolong"
+        },
+        {
+          "type": "nyata",
+          "items": [
+            {
+              "judul": "Trenggiling",
+              "ikon": "jejak",
+              "html": "<p>Trenggiling sunda diburu untuk <a href=\"https://en.wikipedia.org/wiki/Sunda_pangolin\">kulit, sisik, dan dagingnya</a>. Statusnya kritis, satu tingkat sebelum punah di alam.</p>"
+            },
+            {
+              "judul": "Yang kita dapat dari alam",
+              "ikon": "tunas",
+              "html": "<p>Pangan, kayu, serat, bahan obat, dan penyerbukan tanaman. Gen dari kerabat liar juga dipakai untuk membuat varietas unggul.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Kegiatan yang justru membantu menjaga keanekaragaman hayati adalah&nbsp;…</p>",
+          "options": {
+            "A": "mengganti semua kebun campuran dengan satu varietas unggul",
+            "B": "melepas ikan dari negara lain ke danau",
+            "C": "menangkap burung liar untuk dilombakan",
+            "D": "menanam beberapa varietas lokal di samping varietas unggul"
+          },
+          "answer": "D",
+          "hint": "Cari yang menambah atau mempertahankan variasi.",
+          "explanation": "Varietas lokal menyimpan gen yang berbeda. Ikan asing bisa memangsa atau menyaingi ikan asli danau."
+        },
+        {
+          "type": "check",
+          "question": "<p>Dua hutan sama luas. Hutan A satu blok, hutan B terdiri atas delapan potongan yang dipisahkan jalan. Pernyataan yang tepat adalah&nbsp;…</p>",
+          "options": {
+            "A": "keduanya menampung hewan yang sama banyak",
+            "B": "hewan besar lebih mungkin bertahan di hutan A",
+            "C": "hewan besar lebih mungkin bertahan di hutan B",
+            "D": "hanya jumlah pohonnya yang berbeda"
+          },
+          "answer": "B",
+          "hint": "Bandingkan petak terbesar yang tersambung.",
+          "explanation": "Hewan besar butuh wilayah luas yang tersambung. Potongan kecil hanya cukup untuk hewan kecil."
+        },
+        {
+          "type": "check",
+          "question": "<p>Jembatan yang ditanami pohon di atas jalan tol dibuat terutama supaya&nbsp;…</p>",
+          "options": {
+            "A": "hewan di kedua sisi jalan tetap bisa bertemu",
+            "B": "pengendara mendapat tempat teduh",
+            "C": "air hujan tidak masuk ke jalan",
+            "D": "pohonnya lebih mudah ditebang"
+          },
+          "answer": "A",
+          "hint": "Fungsinya sama dengan koridor.",
+          "explanation": "Jembatan itu menyambung dua potongan hutan, sehingga hewan bisa mencari makan dan pasangan tanpa menyeberang jalan."
         }
       ]
     },
     {
       "id": "strategi-konservasi-biodiversitas",
-      "title": "Strategi Konservasi Hayati: Pelestarian In-Situ vs Ex-Situ",
+      "title": "Menjaga di Tempatnya atau di Luar",
       "kind": "simulasi",
-      "duration": "4 menit",
+      "duration": "9 menit",
+      "ringkas": "Sepotong kecil jaringan anggrek bisa menjadi ratusan tanaman di dalam botol.",
+      "pola": "sains",
+      "sampul": "gambar/kultur-jaringan.webp",
+      "skrip": "hayati",
+      "soal": [
+        [
+          19
+        ]
+      ],
       "blocks": [
         {
-          "type": "text",
-          "html": "<p><b>Strategi Konservasi Hayati: Pelestarian In-Situ vs Ex-Situ</b>: Taman Nasional, Cagar Alam, Suaka Margasatwa vs Kebun Raya Bogor, Bank Benih, Penangkaran Satwa; status kelangkaan IUCN Red List.</p>"
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Anggrek yang tinggal beberapa"
+        },
+        {
+          "type": "image",
+          "src": "gambar/kultur-jaringan.webp",
+          "alt": "Rak berisi delapan botol dengan tanaman kecil di atas agar, dan anggrek merah muda yang sudah berbunga di pot",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
         },
         {
           "type": "text",
-          "html": "<table><tr><th>Ancaman</th><th>Upaya pelestarian</th></tr><tr><td>alih fungsi hutan menjadi perkebunan dan permukiman</td><td><b>in situ</b> (di habitat asli): taman nasional, cagar alam, suaka margasatwa, hutan lindung</td></tr><tr><td>perburuan dan perdagangan satwa (misalnya trenggiling)</td><td><b>ex situ</b> (di luar habitat): kebun raya, kebun binatang, bank benih, penangkaran</td></tr><tr><td>penyeragaman varietas dan ras budi daya; pestisida berlebihan</td><td>kultur jaringan dan teknologi reproduksi untuk spesies langka; penegakan hukum</td></tr></table>"
+          "html": "<p>Bayangkan sebuah anggrek liar yang tinggal beberapa batang di hutan. Bijinya sulit tumbuh, dan hutannya terus menyempit.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Lebih baik menjaga hutannya, atau memperbanyak anggreknya di laboratorium?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Dari satu potong jaringan"
+        },
+        {
+          "type": "tebak",
+          "id": "siklus",
+          "question": "<p>Satu potong jaringan menjadi 2 tunas setiap bulan. Setiap tunas dipotong dan ditumbuhkan lagi. Berapa tunas setelah 5 bulan?</p>",
+          "options": [
+            "10",
+            "25",
+            "32"
+          ],
+          "benar": 2,
+          "terbukti": "Setiap bulan jumlahnya menjadi dua kali lipat.",
+          "meleset": "Ada 32. Setiap bulan jumlahnya menjadi dua kali lipat: 2, 4, 8, 16, 32."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Perbanyak di dalam botol",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "kultur",
+          "title": "Kultur jaringan",
+          "caption": "<p>Potongan jaringan yang ditanam disebut eksplan. Satu botol mewakili satu tunas.</p>",
+          "misi": [
+            {
+              "k": "enampuluh",
+              "t": "Buat tepat 64 tunas"
+            },
+            {
+              "k": "seratus",
+              "t": "Dalam 3 siklus, buat lebih dari 100 tunas"
+            },
+            {
+              "k": "satu",
+              "t": "Dari 1 eksplan, buat paling sedikit 500 tunas"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "In situ dan ex situ"
+        },
+        {
+          "type": "text",
+          "html": "<table><thead><tr><th></th><th>In situ</th><th>Ex situ</th></tr></thead><tbody><tr><td>Artinya</td><td>Dijaga di habitat aslinya</td><td>Dijaga di luar habitatnya</td></tr><tr><td>Contohnya</td><td>Taman nasional, cagar alam, suaka margasatwa</td><td>Kebun raya, kebun binatang, bank benih, kultur jaringan</td></tr><tr><td>Kelebihannya</td><td>Seluruh ekosistemnya ikut terjaga</td><td>Aman dari perburuan, bisa diperbanyak cepat</td></tr><tr><td>Kekurangannya</td><td>Perlu wilayah luas dan penjagaan</td><td>Mahal, dan perilaku alaminya bisa berubah</td></tr></tbody></table>"
         },
         {
           "type": "callout",
-          "variant": "tips",
-          "title": "Strategi Pemecahan Masalah",
-          "html": "<p>Taman Nasional, Cagar Alam, Suaka Margasatwa vs Kebun Raya Bogor, Bank Benih, Penangkaran Satwa; status kelangkaan IUCN Red List.</p>"
+          "variant": "rumus",
+          "title": "Banyak tunas",
+          "html": "\\[N = a \\times k^s\\]\n<p>\\(a\\) banyak eksplan awal, \\(k\\) banyak tunas dari satu tunas setiap siklus, dan \\(s\\) banyak siklus.</p>"
         },
         {
-          "type": "sim",
-          "src": "../../../Kelas7/IPA/06 Ekologi dan Pelestarian Lingkungan/sim/mangsa-pemangsa.html",
-          "title": "Populasi mangsa dan pemangsa",
-          "height": 480,
-          "caption": "Apa yang terjadi pada populasi tikus jika pemangsanya (ular, burung hantu) ikut mati karena racun?"
+          "type": "example",
+          "title": "Menghitung siklusnya dulu",
+          "question": "<p>Laboratorium memulai dengan 5 eksplan kantong semar. Setiap 3 minggu, satu tunas menjadi 2 tunas. Berapa tunas setelah 12 minggu?</p>",
+          "steps": [
+            "Banyak siklus: \\(12 : 3 = 4\\).",
+            "Setiap siklus dikali 2, jadi \\(2^4 = 16\\).",
+            "Banyak tunas: \\(5 \\times 16 = 80\\)."
+          ],
+          "answer": "80 tunas"
+        },
+        {
+          "type": "callout",
+          "variant": "awas",
+          "title": "Banyak belum tentu beragam",
+          "html": "<p>Semua tunas dari satu induk punya gen yang sama. Untuk dikembalikan ke alam, sebaiknya eksplannya diambil dari banyak induk.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Di dunia nyata",
+          "ikon": "globe",
+          "judul": "Kembali ke langit Bali"
+        },
+        {
+          "type": "nyata",
+          "items": [
+            {
+              "judul": "Jalak bali",
+              "ikon": "jejak",
+              "html": "<p>Di alam, burung ini hampir punah karena ditangkap dan diperdagangkan. Pada 2006–2007, <a href=\"https://en.wikipedia.org/wiki/Bali_myna\">64 ekor hasil penangkaran dilepas</a> di Nusa Penida. Jumlahnya sempat lebih dari 100, tetapi penangkapan liar masih mengancam.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Kegiatan berikut yang menurunkan keanekaragaman hayati adalah ....",
+          "question": "<p>Contoh pelestarian ex situ adalah&nbsp;…</p>",
           "options": {
-            "A": "mendirikan taman nasional",
-            "B": "menanam satu varietas padi di seluruh daerah",
-            "C": "mendirikan bank benih",
-            "D": "menangkarkan satwa langka"
+            "A": "menetapkan hutan sebagai cagar alam",
+            "B": "melarang penebangan di taman nasional",
+            "C": "menyimpan benih tanaman langka di bank benih",
+            "D": "menjaga pantai tempat penyu bertelur"
+          },
+          "answer": "C",
+          "hint": "Mana yang dilakukan di luar habitat aslinya?",
+          "explanation": "Benih di bank benih disimpan jauh dari habitatnya. Tiga pilihan lain menjaga makhluknya di tempat asalnya."
+        },
+        {
+          "type": "check",
+          "question": "<p>Dari 3 eksplan, setiap tunas menjadi 4 tunas per siklus. Banyak tunas setelah 2 siklus adalah&nbsp;…</p>",
+          "options": {
+            "A": "24",
+            "B": "12",
+            "C": "36",
+            "D": "48"
+          },
+          "answer": "D",
+          "hint": "Hitung \\(4^2\\) dulu.",
+          "explanation": "\\(3 \\times 4^2 = 48\\). Angka 24 muncul kalau 4 hanya dikali 2, bukan dipangkatkan."
+        },
+        {
+          "type": "check",
+          "question": "<p>Hewan hasil penangkaran sebaiknya dilepas setelah&nbsp;…</p>",
+          "options": {
+            "A": "jumlahnya tepat 100 ekor",
+            "B": "penyebab kepunahannya di alam diatasi",
+            "C": "hewannya jinak kepada manusia",
+            "D": "kandangnya penuh"
           },
           "answer": "B",
-          "hint": "Penyeragaman.",
-          "explanation": "Penyeragaman varietas menghilangkan varietas lokal sehingga keanekaragaman gen menurun."
+          "hint": "Apa yang terjadi kalau perburuannya masih berlangsung?",
+          "explanation": "Kalau hutannya masih hilang atau perburuannya masih terjadi, hewan yang dilepas akan hilang lagi."
         }
       ]
     },
     {
       "id": "sistem-klasifikasi-tiga-domain",
-      "title": "Sistem Klasifikasi Tiga Domain dan Enam Kingdom Modern",
+      "title": "Mengelompokkan Makhluk Hidup",
       "kind": "simulasi",
-      "duration": "3 menit",
+      "duration": "11 menit",
+      "ringkas": "Paus berenang seperti hiu, tetapi gennya lebih mirip dengan sapi.",
+      "pola": "sains",
+      "sampul": "gambar/paus-hiu-sapi.webp",
+      "skrip": "hayati",
+      "soal": [
+        [
+          9,
+          10,
+          15
+        ]
+      ],
       "blocks": [
         {
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Siapa kerabatnya paus?"
+        },
+        {
+          "type": "image",
+          "src": "gambar/paus-hiu-sapi.webp",
+          "alt": "Tiga hewan mainan di meja: hiu, paus biru, dan sapi cokelat",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
+        },
+        {
           "type": "text",
-          "html": "<table><tr><th>Kingdom</th><th>Tipe sel</th><th>Ciri</th><th>Contoh</th></tr><tr><td>Monera</td><td>prokariotik</td><td>uniseluler, dinding sel peptidoglikan</td><td>bakteri, sianobakteria</td></tr><tr><td>Protista</td><td>eukariotik</td><td>sebagian besar uniseluler atau sederhana tanpa jaringan</td><td>Amoeba, Plasmodium, Chlorella, alga</td></tr><tr><td>Fungi</td><td>eukariotik</td><td>dinding sel kitin, heterotrof menyerap makanan, hifa/spora</td><td>Rhizopus, Saccharomyces, jamur tiram</td></tr><tr><td>Plantae</td><td>eukariotik</td><td>multiseluler, berklorofil, dinding selulosa</td><td>lumut, paku, tumbuhan berbiji</td></tr><tr><td>Animalia</td><td>eukariotik</td><td>multiseluler, heterotrof, tanpa dinding sel</td><td>porifera sampai chordata</td></tr></table>"
+          "html": "<p>Paus dan hiu sama-sama hidup di laut, bersirip, dan bertubuh ramping. Sapi berkaki empat dan makan rumput.</p>"
+        },
+        {
+          "type": "tebak",
+          "id": "kerabat",
+          "question": "<p>Kerabat paus yang lebih dekat adalah&nbsp;…</p>",
+          "options": [
+            "hiu",
+            "sapi",
+            "keduanya sama jauh"
+          ],
+          "benar": 1,
+          "terbukti": "Paus menyusui dan bernapas dengan paru-paru, dan gennya dekat dengan hewan berkuku genap.",
+          "meleset": "Sapi. Paus menyusui, bernapas dengan paru-paru, dan gennya dekat dengan hewan berkuku genap."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Bandingkan hurufnya",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "dna",
+          "title": "Dua puluh huruf DNA",
+          "caption": "<p>Urutannya contoh, tetapi urutan kedekatannya sesuai <a href=\"https://en.wikipedia.org/wiki/Evolution_of_cetaceans\">hasil penelitian</a>.</p>",
+          "misi": [
+            {
+              "k": "dekat",
+              "t": "Cari kerabat paus yang paling dekat"
+            },
+            {
+              "k": "jauh",
+              "t": "Cari yang paling jauh"
+            },
+            {
+              "k": "semua",
+              "t": "Bandingkan paus dengan keempat hewan"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Tiga cara mengelompokkan"
+        },
+        {
+          "type": "text",
+          "html": "<table><thead><tr><th>Cara</th><th>Dasarnya</th><th>Kelemahannya</th></tr></thead><tbody><tr><td>Buatan</td><td>Satu ciri yang dipilih bebas, misalnya \"punya sirip\"</td><td>Tidak menunjukkan kekerabatan. Paus bisa masuk kelompok ikan</td></tr><tr><td>Alami</td><td>Banyak kemiripan bentuk dan susunan tubuh</td><td>Bisa berubah saat ada informasi baru</td></tr><tr><td>Filogenetik</td><td>Kesamaan urutan DNA</td><td>Perlu data gen dari laboratorium</td></tr></tbody></table>"
+        },
+        {
+          "type": "example",
+          "title": "Mengurutkan kekerabatan",
+          "question": "<p>Kesamaan gen spesies W dengan empat spesies lain: P 91%, Q 63%, R 97%, dan S 78%. Urutkan dari yang paling dekat.</p>",
+          "steps": [
+            "Makin besar kesamaannya, makin dekat kekerabatannya.",
+            "Urutkan dari yang terbesar: 97, 91, 78, 63."
+          ],
+          "answer": "R, P, S, lalu Q"
+        },
+        {
+          "type": "h",
+          "level": 3,
+          "text": "Lima kingdom"
+        },
+        {
+          "type": "alat",
+          "nama": "kingdom",
+          "title": "Kenali dari cirinya",
+          "misi": [
+            {
+              "k": "dua",
+              "t": "Kenali 2 makhluk hidup"
+            },
+            {
+              "k": "semua",
+              "t": "Kenali kelima makhluk hidup"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<table><thead><tr><th>Kingdom</th><th class=\"tengah\">Membran inti</th><th>Dinding sel</th><th>Cara mendapat makanan</th></tr></thead><tbody><tr><td>Monera</td><td class=\"tengah\">Tidak ada</td><td>Peptidoglikan</td><td>Beragam</td></tr><tr><td>Protista</td><td class=\"tengah\">Ada</td><td>Beragam</td><td>Beragam</td></tr><tr><td>Fungi</td><td class=\"tengah\">Ada</td><td>Kitin</td><td>Menyerap dari lingkungan</td></tr><tr><td>Plantae</td><td class=\"tengah\">Ada</td><td>Selulosa</td><td>Fotosintesis</td></tr><tr><td>Animalia</td><td class=\"tengah\">Ada</td><td>Tidak ada</td><td>Memakan makhluk lain</td></tr></tbody></table>"
         },
         {
           "type": "callout",
           "variant": "info",
-          "title": "Konsep Esensial",
-          "html": "<p>Filogeni molekuler Carl Woese: Domain Archaea, Domain Bacteria, Domain Eukarya (Protista, Fungi, Plantae, Animalia) berdasarkan RNA ribosom.</p>"
+          "title": "Prokariotik dan eukariotik",
+          "html": "<p>Sel <b>prokariotik</b> tidak punya membran inti. Sel <b>eukariotik</b> punya. Buku lain memecah Monera menjadi dua kelompok, Bacteria dan Archaea, karena gennya sangat berbeda.</p>"
         },
         {
-          "type": "sim",
-          "src": "sim/lima-kingdom.html",
-          "title": "Kunci lima kingdom",
-          "height": 470,
-          "caption": "Gunakan ciri pada kartu untuk menjawab pertanyaan kunci. Perhatikan ragi: uniseluler tetapi termasuk Fungi."
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Mengelompokkan kelelawar, merpati, dan capung karena sama-sama bersayap merupakan klasifikasi ....",
+          "question": "<p>Seseorang mengelompokkan tomat, stroberi, dan kepiting rebus karena sama-sama merah. Pengelompokan ini termasuk&nbsp;…</p>",
           "options": {
-            "A": "alami",
-            "B": "filogenetik",
-            "C": "buatan",
-            "D": "molekuler"
+            "A": "klasifikasi buatan, dan tidak menunjukkan kekerabatan",
+            "B": "klasifikasi filogenetik, dan memakai DNA",
+            "C": "klasifikasi alami, dan memakai banyak ciri",
+            "D": "klasifikasi alami, dan tidak pernah berubah"
+          },
+          "answer": "A",
+          "hint": "Berapa ciri yang dipakai, dan siapa yang memilihnya?",
+          "explanation": "Hanya satu ciri yang dipilih bebas, yaitu warna. Tumbuhan dan hewan ikut tercampur."
+        },
+        {
+          "type": "check",
+          "question": "<p>Makhluk ini bersel satu, punya membran inti, bergerak dengan rambut getar, dan belum punya jaringan. Ia termasuk kingdom&nbsp;…</p>",
+          "options": {
+            "A": "Monera",
+            "B": "Fungi",
+            "C": "Protista",
+            "D": "Animalia"
           },
           "answer": "C",
-          "hint": "Satu ciri dipilih bebas.",
-          "explanation": "Klasifikasi buatan tidak menunjukkan hubungan kekerabatan; kelelawar adalah mamalia, capung serangga."
+          "hint": "Membran inti menyingkirkan satu kingdom. Belum punya jaringan menyingkirkan yang lain.",
+          "explanation": "Monera tidak punya membran inti, dan Animalia bersel banyak. Cirinya cocok dengan Protista, misalnya <i>Paramecium</i>."
+        },
+        {
+          "type": "check",
+          "question": "<p>Dulu orang utan ditempatkan di famili yang berbeda dari manusia. Sekarang keduanya satu famili, Hominidae. Perubahan ini terjadi karena&nbsp;…</p>",
+          "options": {
+            "A": "orang utan berubah menjadi lebih mirip manusia",
+            "B": "ada informasi baru tentang kekerabatannya",
+            "C": "nama famili lama sulit diucapkan",
+            "D": "klasifikasi buatan lebih mudah dipakai"
+          },
+          "answer": "B",
+          "hint": "Apa kelemahan klasifikasi alami?",
+          "explanation": "Klasifikasi mengikuti bukti. Data gen menunjukkan kekerabatan yang lebih dekat, sehingga kelompoknya disusun ulang."
         }
       ]
     },
     {
       "id": "dunia-bakteri-dan-archaea",
-      "title": "Bakteri (Eubacteria) dan Archaebakteri: Struktur dan Peranan Ekologis",
-      "kind": "artikel",
-      "duration": "2 menit",
+      "title": "Bakteri dan Archaea",
+      "kind": "simulasi",
+      "duration": "7 menit",
+      "ringkas": "Empat tetes pewarna bisa menunjukkan antibiotik mana yang mungkin berhasil.",
+      "pola": "sains",
+      "sampul": "gambar/cawan-petri.webp",
+      "skrip": "hayati",
+      "soal": [
+        [
+          3,
+          11,
+          12
+        ]
+      ],
       "blocks": [
         {
-          "type": "text",
-          "html": "<table><tr><th></th><th>Gram positif</th><th>Gram negatif</th></tr><tr><td>Peptidoglikan</td><td>tebal</td><td>tipis</td></tr><tr><td>Membran luar</td><td>tidak ada</td><td>ada; mengandung lipopolisakarida yang dapat menimbulkan demam</td></tr><tr><td>Warna pewarnaan Gram</td><td>ungu</td><td>merah muda</td></tr><tr><td>Antibiotik</td><td>umumnya lebih mudah ditembus</td><td>lebih resisten karena membran luar menghalangi antibiotik masuk</td></tr></table>"
-        },
-        {
-          "type": "text",
-          "html": "<p>Peranan bakteri: <b>merugikan</b> (penyebab TBC <i>Mycobacterium tuberculosis</i>, tifus <i>Salmonella typhi</i>); <b>menguntungkan</b> (yogurt <i>Lactobacillus</i>, keju, nata de coco <i>Acetobacter xylinum</i>, insulin rekombinan dari <i>E. coli</i>, tanaman transgenik dengan gen Bt dari <i>Bacillus thuringiensis</i>, vaksin, bioremediasi).</p>"
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Bakteri yang mana?"
         },
         {
           "type": "image",
-          "src": "gambar/bentuk-bakteri.svg",
-          "alt": "Bentuk bakteri: monokokus, diplokokus, streptokokus, stafilokokus, basil, streptobasil, vibrio, spirilum",
-          "width": 520,
-          "caption": "Bentuk-bentuk bakteri."
+          "src": "gambar/cawan-petri.webp",
+          "alt": "Dua cawan petri berisi koloni bakteri kuning, putih, dan merah muda, dengan ose di depannya",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Setiap bintik di cawan ini adalah jutaan bakteri. Dokter perlu tahu jenisnya sebelum memilih antibiotik.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Bagaimana membedakan makhluk yang hampir tidak berwarna dan sangat kecil?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Dinding yang tebal"
+        },
+        {
+          "type": "tebak",
+          "id": "dinding",
+          "question": "<p>Dua bakteri diwarnai ungu, lalu dibilas alkohol. Bakteri mana yang tetap ungu?</p>",
+          "options": [
+            "Yang dinding selnya tebal",
+            "Yang dinding selnya tipis",
+            "Keduanya luntur"
+          ],
+          "benar": 0,
+          "terbukti": "Dinding tebal menahan warna ungunya.",
+          "meleset": "Yang dindingnya tebal. Lapisan peptidoglikan yang tebal menahan warna ungunya."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Empat langkah Gram",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "gram",
+          "title": "Dua bakteri di bawah mikroskop",
+          "caption": "<p>Hans Christian Gram menemukan <a href=\"https://en.wikipedia.org/wiki/Gram_stain\">cara ini di Berlin pada 1884</a>.</p>",
+          "misi": [
+            {
+              "k": "luntur",
+              "t": "Buat salah satu bakteri kehilangan warna ungunya"
+            },
+            {
+              "k": "selesai",
+              "t": "Selesaikan keempat langkahnya"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Bentuk, dinding, dan peran"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg class=\"gambar\" viewBox=\"0 0 360 200\" role=\"img\" aria-label=\"Delapan bentuk bakteri: empat bulat, dua batang, dan dua lengkung\" font-family=\"var(--font)\">\n<text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" stroke-linejoin=\"round\" x=\"45\" y=\"84\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"var(--w-d)\">monokokus</text><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" stroke-linejoin=\"round\" x=\"135\" y=\"84\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"var(--w-d)\">diplokokus</text><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" stroke-linejoin=\"round\" x=\"225\" y=\"84\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"var(--w-d)\">streptokokus</text><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" stroke-linejoin=\"round\" x=\"315\" y=\"84\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"var(--w-d)\">stafilokokus</text><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" stroke-linejoin=\"round\" x=\"45\" y=\"184\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"var(--w-s)\">basilus</text><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" stroke-linejoin=\"round\" x=\"135\" y=\"184\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"var(--w-s)\">streptobasilus</text><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" stroke-linejoin=\"round\" x=\"225\" y=\"184\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"var(--w-j)\">vibrio</text><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" stroke-linejoin=\"round\" x=\"315\" y=\"184\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"var(--w-j)\">spirilum</text>\n</svg>",
+          "src": "gambar/bentuk-bakteri.webp",
+          "ukuran": [
+            720,
+            400
+          ],
+          "caption": "Bulat disebut kokus, batang disebut basilus. <i>Strepto</i> berarti rantai, <i>stafilo</i> berarti bergerombol seperti anggur."
+        },
+        {
+          "type": "text",
+          "html": "<table><thead><tr><th></th><th>Gram positif</th><th>Gram negatif</th></tr></thead><tbody><tr><td>Peptidoglikan</td><td>Tebal</td><td>Tipis</td></tr><tr><td>Membran luar</td><td>Tidak ada</td><td>Ada</td></tr><tr><td>Warna akhirnya</td><td>Ungu</td><td>Merah muda</td></tr><tr><td>Antibiotik</td><td>Lebih mudah masuk</td><td>Terhalang membran luar, jadi cenderung lebih kebal</td></tr></tbody></table>"
         },
         {
           "type": "callout",
           "variant": "info",
-          "title": "Konsep Esensial",
-          "html": "<p>Bakteri gram positif vs negatif, endospora, kemosintesis; Archaea ekstremofil (metanogen, halofil, termofil); peran bakteri nitrifikasi dalam siklus nitrogen.</p>"
+          "title": "Archaea",
+          "html": "<p>Archaea juga prokariotik, tetapi dindingnya tidak mengandung peptidoglikan. Sebagian hidup di tempat ekstrem, misalnya mata air mendidih dan danau yang sangat asin.</p>"
+        },
+        {
+          "type": "text",
+          "html": "<table><thead><tr><th>Dibuat bakteri</th><th>Dibuat jamur</th></tr></thead><tbody><tr><td>Yogurt, keju, nata de coco</td><td>Tempe, tapai, roti</td></tr><tr><td>Insulin untuk penderita diabetes</td><td>Antibiotik penisilin</td></tr></tbody></table>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Di dunia nyata",
+          "ikon": "globe",
+          "judul": "Pabrik yang sangat kecil"
+        },
+        {
+          "type": "nyata",
+          "items": [
+            {
+              "judul": "Insulin dari bakteri",
+              "ikon": "pil",
+              "html": "<p>Gen insulin manusia disisipkan ke dalam bakteri <i>E. coli</i>. Bakterinya lalu membuat insulin dalam jumlah besar. Obatnya <a href=\"https://en.wikipedia.org/wiki/Insulin_(medication)\">dijual sejak 1982</a>.</p>"
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "awas",
+          "title": "Jangan dibiakkan di rumah",
+          "html": "<p>Buku punya kegiatan menumbuhkan bakteri dari keringat atau air selokan (halaman 190). Kerjakan hanya di laboratorium bersama guru. Cawannya jangan dibuka lagi, dan disterilkan sebelum dibuang.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Produk berikut yang pembuatannya memanfaatkan bakteri adalah ....",
+          "question": "<p>Di bawah mikroskop tampak bakteri bulat yang tersusun seperti kalung panjang. Bentuk ini disebut&nbsp;…</p>",
           "options": {
-            "A": "tempe dan tapai",
-            "B": "roti dan tapai",
-            "C": "tempe dan roti",
-            "D": "yogurt dan insulin rekombinan"
+            "A": "stafilokokus",
+            "B": "diplokokus",
+            "C": "basilus",
+            "D": "streptokokus"
           },
           "answer": "D",
-          "hint": "Tempe, tapai, roti memakai jamur.",
-          "explanation": "Yogurt memakai Lactobacillus; insulin dibuat oleh bakteri E. coli rekombinan."
+          "hint": "<i>Strepto</i> berarti rantai.",
+          "explanation": "Bulat berarti kokus, dan susunan rantai berarti strepto. Stafilokokus bergerombol seperti anggur."
+        },
+        {
+          "type": "check",
+          "question": "<p>Setelah pewarnaan Gram selesai, sebuah bakteri tampak ungu. Kesimpulan yang tepat adalah&nbsp;…</p>",
+          "options": {
+            "A": "dinding peptidoglikannya tebal",
+            "B": "membran luarnya menahan safranin",
+            "C": "bakteri itu tidak punya dinding sel",
+            "D": "bakteri itu pasti tidak berbahaya"
+          },
+          "answer": "A",
+          "hint": "Warna ungu bertahan setelah dibilas alkohol.",
+          "explanation": "Warna ungu bertahan karena peptidoglikannya tebal, ciri Gram positif. Warna tidak menunjukkan berbahaya atau tidak."
+        },
+        {
+          "type": "check",
+          "question": "<p>Pasangan produk dan mikroorganisme pembuatnya yang tepat adalah&nbsp;…</p>",
+          "options": {
+            "A": "tempe dan bakteri",
+            "B": "tapai dan bakteri",
+            "C": "nata de coco dan bakteri",
+            "D": "yogurt dan jamur"
+          },
+          "answer": "C",
+          "hint": "Tempe dan tapai dibuat kelompok yang sama.",
+          "explanation": "Nata de coco adalah selulosa yang dibuat bakteri di air kelapa. Tempe dan tapai dibuat jamur, dan yogurt dibuat bakteri."
         }
       ]
     },
     {
       "id": "dunia-fungi-mikoriza-liken",
-      "title": "Peranan Vital Fungi: Jamur Dekomposer, Mikoriza, dan Lumut Kerak (Liken)",
-      "kind": "artikel",
-      "duration": "3 menit",
+      "title": "Jamur",
+      "kind": "simulasi",
+      "duration": "9 menit",
+      "ringkas": "Hutan tidak pernah dipupuk. Pekerjanya ada di bawah daun yang gugur.",
+      "pola": "sains",
+      "sampul": "gambar/tempe.webp",
+      "skrip": "hayati",
+      "soal": [
+        [
+          4,
+          13
+        ]
+      ],
       "blocks": [
         {
-          "type": "h",
-          "text": "Fungi (jamur)"
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Bagian putih pada tempe"
+        },
+        {
+          "type": "image",
+          "src": "gambar/tempe.webp",
+          "alt": "Tempe di atas talenan, dengan kedelai yang terikat lapisan putih",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
         },
         {
           "type": "text",
-          "html": "<p><b>Bakteri</b> adalah organisme uniseluler prokariotik (tanpa membran inti) berukuran sekitar 0,1–100 µm. Strukturnya: dinding sel, membran sel, sitoplasma, ribosom, nukleoid (DNA), dan pada sebagian bakteri terdapat kapsul serta flagel.</p>"
+          "html": "<p>Kedelai rebus tidak saling menempel. Setelah satu atau dua hari diberi ragi tempe, kedelainya terikat rapat oleh sesuatu yang putih.</p>"
         },
         {
-          "type": "text",
-          "html": "<p>Fungi adalah eukariotik heterotrof yang <b>menyerap</b> (absorpsi) nutrien dari lingkungan. Kebanyakan multiseluler dengan tubuh berupa benang <b>hifa</b>; anyaman hifa disebut <b>miselium</b>. Dinding selnya mengandung <b>kitin</b>. Fungi berkembang biak dengan spora. Ada juga yang uniseluler, misalnya ragi <i>Saccharomyces cerevisiae</i> untuk tapai dan roti.</p><p>Peranan: pengurai (dekomposer) yang mengembalikan karbon dan nitrogen ke tanah; bahan pangan (tempe dengan <i>Rhizopus</i>, jamur tiram); antibiotik penisilin dari <i>Penicillium</i>; bersimbiosis membentuk <b>liken</b> (dengan alga) dan <b>mikoriza</b> (dengan akar tumbuhan); tetapi juga penyebab penyakit seperti panu, kurap, dan kandidiasis (<i>Candida albicans</i>).</p>"
+          "type": "tebak",
+          "id": "putih",
+          "question": "<p>Bagian putih itu adalah&nbsp;…</p>",
+          "options": [
+            "tepung kedelai yang mengeras",
+            "tubuh jamur",
+            "kotoran bakteri"
+          ],
+          "benar": 1,
+          "terbukti": "Yang mengikat kedelai adalah benang-benang jamur Rhizopus.",
+          "meleset": "Tubuh jamur. Benang-benang jamur <a href=\"https://en.wikipedia.org/wiki/Tempeh\"><i>Rhizopus</i></a> tumbuh di sela kedelai dan mengikatnya."
         },
         {
-          "type": "text",
-          "html": "<table><tr><th>Interaksi</th><th>Keterangan</th><th>Contoh</th></tr><tr><td>Predasi</td><td>pemangsa memakan mangsa</td><td>burung hantu dan tikus</td></tr><tr><td>Kompetisi</td><td>bersaing memperebutkan sumber daya</td><td>pohon dan rumput memperebutkan air dan hara</td></tr><tr><td>Netral</td><td>tidak saling memengaruhi</td><td>kambing dan ayam di satu halaman</td></tr><tr><td>Mutualisme</td><td>keduanya untung</td><td>lebah dan bunga; mikoriza</td></tr><tr><td>Komensalisme</td><td>satu untung, lainnya tidak untung dan tidak rugi</td><td>ikan remora dan hiu; anggrek di pohon</td></tr><tr><td>Parasitisme</td><td>satu untung, lainnya rugi</td><td>benalu dan inang; cacing pita</td></tr><tr><td>Antibiosis</td><td>satu organisme menghambat yang lain dengan zat kimia</td><td><i>Penicillium</i> dan bakteri</td></tr></table>"
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Daun yang jatuh di hutan",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "serasah",
+          "title": "Ikuti selembar daun",
+          "caption": "<p>Kecepatannya angka contoh. Di hutan sungguhan bergantung pada jenis daun, suhu, dan air.</p>",
+          "misi": [
+            {
+              "k": "habis",
+              "t": "Biarkan jamur bekerja sampai hanya tersisa tulang daunnya"
+            },
+            {
+              "k": "steril",
+              "t": "Lihat daun yang sama setelah 24 minggu di tanah steril"
+            },
+            {
+              "k": "separuh",
+              "t": "Cari waktu saat daunnya tersisa kira-kira separuh"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Hifa, miselium, tubuh buah"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg class=\"gambar\" viewBox=\"0 0 360 230\" role=\"img\" aria-label=\"Jamur berpayung merah di atas serasah, dengan anyaman miselium putih di dalam tanah\" font-family=\"var(--font)\">\n<path d=\"M292 40L262 52\" stroke=\"var(--surface)\" stroke-width=\"5\"/><path d=\"M292 40L262 52\" stroke=\"var(--ink)\" stroke-width=\"2\"/><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" stroke-linejoin=\"round\" x=\"296\" y=\"34\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">tubuh buah</text><path d=\"M196 118L150 112\" stroke=\"var(--surface)\" stroke-width=\"5\"/><path d=\"M196 118L150 112\" stroke=\"var(--ink)\" stroke-width=\"2\"/><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" stroke-linejoin=\"round\" x=\"230\" y=\"122\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">miselium</text><path d=\"M222 204L240 176\" stroke=\"var(--surface)\" stroke-width=\"5\"/><path d=\"M222 204L240 176\" stroke=\"var(--ink)\" stroke-width=\"2\"/><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" stroke-linejoin=\"round\" x=\"206\" y=\"217\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">satu hifa</text><path d=\"M326 72L318 86\" stroke=\"var(--surface)\" stroke-width=\"5\"/><path d=\"M326 72L318 86\" stroke=\"var(--ink)\" stroke-width=\"2\"/><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" stroke-linejoin=\"round\" x=\"326\" y=\"66\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">serasah</text>\n</svg>",
+          "src": "gambar/jamur.webp",
+          "ukuran": [
+            720,
+            460
+          ],
+          "caption": "Yang terlihat di atas tanah hanya sebagian kecil dari tubuh jamur."
         },
         {
           "type": "callout",
-          "variant": "info",
-          "title": "Konsep Esensial",
-          "html": "<p>Mikoriza meningkatkan luas penyerapan air dan fosfat akar pohon 100 kali lipat; liken sebagai organisme pionir dan bioindikator pencemaran udara sulfur dioksida.</p>"
+          "variant": "definisi",
+          "title": "Tubuh jamur",
+          "html": "<p><b>Hifa</b> adalah benang halus dengan dinding sel dari kitin. Hifa yang bercabang-cabang membentuk anyaman yang disebut <b>miselium</b>. Payungnya disebut tubuh buah, tempat spora dibuat.</p>"
+        },
+        {
+          "type": "text",
+          "html": "<p>Jamur tidak berfotosintesis. Ia mengeluarkan enzim ke makanannya, lalu menyerap hasilnya lewat hifa. Miselium yang luas membuat penyerapannya cepat.</p>"
+        },
+        {
+          "type": "example",
+          "title": "Kenapa hutan tidak perlu pupuk?",
+          "question": "<p>Sawah harus dipupuk setiap musim. Hutan tetap subur tanpa pupuk. Apa bedanya?</p>",
+          "steps": [
+            "Di hutan, daun dan ranting jatuh ke tanah, lalu diuraikan jamur dan mikroba menjadi zat hara.",
+            "Zat hara itu diserap lagi oleh akar pohon di tempat yang sama.",
+            "Di sawah, padi dipanen dan dibawa pergi, jadi zat haranya ikut keluar."
+          ],
+          "answer": "di hutan zat haranya berputar, di sawah sebagian besar dibawa keluar"
+        },
+        {
+          "type": "bagian",
+          "nama": "Di dunia nyata",
+          "ikon": "globe",
+          "judul": "Jamur yang bekerja sama"
+        },
+        {
+          "type": "nyata",
+          "items": [
+            {
+              "judul": "Mikoriza",
+              "ikon": "pohon",
+              "html": "<p>Jamur yang menempel di akar. Jamur membantu akar mencapai air dan zat hara, dan akar memberi gula. Keduanya untung.</p>"
+            },
+            {
+              "judul": "Lumut kerak",
+              "ikon": "tunas",
+              "html": "<p>Bukan lumut, tetapi jamur dan alga yang hidup bersama. Alganya membuat makanan, jamurnya menahan air.</p>"
+            },
+            {
+              "judul": "Jamur seluas kota kecil",
+              "ikon": "globe",
+              "html": "<p>Satu jamur <i>Armillaria</i> di Oregon, Amerika Serikat, tersebar di bawah tanah seluas <a href=\"https://en.wikipedia.org/wiki/Armillaria_ostoyae\">sekitar 9&nbsp;km²</a>. Umurnya diperkirakan ribuan tahun.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "title": "Cek Pemahaman",
-          "question": "Interaksi antara jamur mikoriza dengan akar tanaman pinus di mana jamur membantu penyerapan fosfat dan mineral tanah sedangkan tanaman memberikan karbohidrat hasil fotosintesis merupakan bentuk simbiosis ....",
+          "question": "<p>Dinding sel jamur tersusun dari zat yang juga ada di kulit keras serangga, yaitu&nbsp;…</p>",
           "options": {
-            "A": "Mutualisme",
-            "B": "Komensalisme",
-            "C": "Parasitisme",
-            "D": "Amensalisme"
+            "A": "selulosa",
+            "B": "kitin",
+            "C": "peptidoglikan",
+            "D": "kapur"
+          },
+          "answer": "B",
+          "hint": "Selulosa milik tumbuhan, peptidoglikan milik bakteri.",
+          "explanation": "Kitin membuat dinding sel jamur kuat dan lentur."
+        },
+        {
+          "type": "check",
+          "question": "<p>Kalau semua jamur dan mikroba pengurai di hutan mati, yang paling mungkin terjadi adalah&nbsp;…</p>",
+          "options": {
+            "A": "tanahnya makin subur karena daunnya makin banyak",
+            "B": "daun berhenti gugur",
+            "C": "hewan pemangsa langsung bertambah",
+            "D": "daun menumpuk dan zat hara di tanah lama-lama habis"
+          },
+          "answer": "D",
+          "hint": "Lihat hasil di tanah steril.",
+          "explanation": "Zat haranya terkunci di daun yang tidak terurai. Akar terus menyerap yang tersisa sampai tanahnya miskin hara."
+        },
+        {
+          "type": "check",
+          "question": "<p>Petani mencampurkan jamur mikoriza ke bibit pinus. Tujuannya supaya&nbsp;…</p>",
+          "options": {
+            "A": "akar lebih mudah menyerap air dan zat hara",
+            "B": "daun pinus menghasilkan kitin",
+            "C": "bibitnya tidak perlu cahaya matahari",
+            "D": "jamurnya bisa dipanen dan dimakan"
           },
           "answer": "A",
-          "hint": "Kedua pihak sama-sama memperoleh keuntungan metabolik langsung.",
-          "explanation": "Simbiosis mutualisme adalah interaksi timbal balik yang saling menguntungkan: jamur memperoleh nutrisi organik, sedangkan akar tanaman menyerap air dan hara mineral jauh lebih efisien berkat perluasan miselium jamur."
+          "hint": "Apa yang ditukar jamur dan akar?",
+          "explanation": "Hifa menjangkau tanah yang lebih luas daripada akar. Pinus tetap berfotosintesis dan membagi gulanya."
         }
       ]
     },
     {
       "id": "interaksi-komunitas-dinamis",
-      "title": "Dinamika Komunitas: Prinsip Eksklusi Kompetitif (Gause), Niche, dan Suksesi",
-      "kind": "artikel",
-      "duration": "2 menit",
+      "title": "Hidup Bersama",
+      "kind": "simulasi",
+      "duration": "9 menit",
+      "ringkas": "Sawah disemprot, werengnya mati. Sebulan kemudian werengnya justru lebih banyak.",
+      "pola": "sains",
+      "sampul": "gambar/sawah-wereng.webp",
+      "skrip": "hayati",
+      "soal": [
+        [
+          5,
+          6,
+          7,
+          17,
+          18
+        ]
+      ],
       "blocks": [
+        {
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Obat yang memperparah"
+        },
+        {
+          "type": "image",
+          "src": "gambar/sawah-wereng.webp",
+          "alt": "Wereng cokelat menempel di batang padi, dan seekor laba-laba di dekatnya",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Wereng mengisap cairan batang padi sampai tanamannya kering. Laba-laba di sawah memangsa wereng.</p>"
+        },
+        {
+          "type": "tebak",
+          "id": "semprot",
+          "question": "<p>Sawah disemprot insektisida yang membunuh hampir semua serangga dan laba-laba. Sebulan kemudian werengnya&nbsp;…</p>",
+          "options": [
+            "habis",
+            "kembali seperti semula",
+            "jauh lebih banyak daripada semula"
+          ],
+          "benar": 2,
+          "terbukti": "Laba-labanya pulih lebih lambat, jadi wereng bertambah tanpa hambatan.",
+          "meleset": "Jauh lebih banyak. Laba-labanya ikut mati dan pulih lebih lambat, jadi wereng bertambah tanpa hambatan."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Pemangsa dan mangsa",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "wereng",
+          "title": "Satu petak sawah",
+          "caption": "<p>Modelnya disederhanakan. Setelah 60 hari, kamu bisa menyemprot lalu menjalankannya lagi.</p>",
+          "misi": [
+            {
+              "k": "tanpa",
+              "t": "Jalankan 60 hari tanpa menyemprot"
+            },
+            {
+              "k": "meledak",
+              "t": "Semprot, jalankan lagi, dan lihat puncak jumlah werengnya"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Siapa untung, siapa rugi"
+        },
+        {
+          "type": "text",
+          "html": "<p>Di sebuah ekosistem ada komponen <b>biotik</b>, yaitu semua makhluk hidup, dan <b>abiotik</b>, yaitu air, tanah, udara, suhu, dan cahaya. Keduanya saling memengaruhi.</p>"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg class=\"gambar\" viewBox=\"0 0 360 116\" role=\"img\" aria-label=\"Ikan badut di anemon, benalu di dahan, dan anggrek di batang pohon\" font-family=\"var(--font)\">\n<text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" stroke-linejoin=\"round\" x=\"60\" y=\"113\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--w-s)\">mutualisme</text><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" stroke-linejoin=\"round\" x=\"180\" y=\"113\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--bad)\">parasitisme</text><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" stroke-linejoin=\"round\" x=\"296\" y=\"113\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--w-d)\">komensalisme</text>\n</svg>",
+          "src": "gambar/simbiosis.webp",
+          "ukuran": [
+            720,
+            232
+          ],
+          "caption": "Ikan badut dan anemon, benalu dan pohon inangnya, serta anggrek dan pohon tempatnya menempel."
+        },
+        {
+          "type": "text",
+          "html": "<table><thead><tr><th>Hubungan</th><th class=\"tengah\">Yang satu</th><th class=\"tengah\">Yang lain</th><th>Contohnya</th></tr></thead><tbody><tr><td>Mutualisme</td><td class=\"tengah\">untung</td><td class=\"tengah\">untung</td><td>Ikan badut dan anemon</td></tr><tr><td>Komensalisme</td><td class=\"tengah\">untung</td><td class=\"tengah\">tidak terpengaruh</td><td>Anggrek di batang pohon</td></tr><tr><td>Parasitisme</td><td class=\"tengah\">untung</td><td class=\"tengah\">rugi</td><td>Benalu di dahan pohon</td></tr><tr><td>Predasi</td><td class=\"tengah\">untung</td><td class=\"tengah\">dimangsa</td><td>Laba-laba dan wereng</td></tr><tr><td>Kompetisi</td><td class=\"tengah\">rugi</td><td class=\"tengah\">rugi</td><td>Padi dan gulma berebut hara</td></tr><tr><td>Antibiosis</td><td class=\"tengah\">menghambat</td><td class=\"tengah\">terhambat</td><td>Jamur <i>Penicillium</i> dan bakteri</td></tr></tbody></table>"
+        },
+        {
+          "type": "example",
+          "title": "Menghitung penurunan",
+          "question": "<p>Belalang di perangkap: minggu ke-1 ada 200 ekor, minggu ke-2 150, minggu ke-3 120, dan minggu ke-4 100. Berapa persen turunnya dari minggu ke-1 sampai ke-4?</p>",
+          "steps": [
+            "Penurunannya \\(200 - 100 = 100\\) ekor.",
+            "Bandingkan dengan jumlah awal: \\(\\frac{100}{200} \\times 100\\% = 50\\%\\).",
+            "Tiap minggu turunnya 50, 30, lalu 20 ekor, jadi makin kecil."
+          ],
+          "answer": "turun 50%, dan penurunannya makin kecil"
+        },
         {
           "type": "callout",
           "variant": "info",
-          "title": "Konsep Esensial",
-          "html": "<p>Dua spesies dengan relung (niche) ekologi identik tidak dapat hidup bersama di tempat yang sama; partisi sumber daya; tahapan suksesi primer vs sekunder.</p>"
+          "title": "Satu jenis tanaman, banyak masalah",
+          "html": "<p>Sawah hanya berisi padi, jadi makanan wereng melimpah dan tempat hidup pemangsanya sedikit. Di hutan, makanannya beragam dan pemangsanya banyak, sehingga satu jenis hewan sulit meledak jumlahnya.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Di dunia nyata",
+          "ikon": "globe",
+          "judul": "Pelajaran dari sawah Indonesia"
+        },
+        {
+          "type": "nyata",
+          "items": [
+            {
+              "judul": "Pengendalian hama terpadu",
+              "ikon": "perisai",
+              "html": "<p>Pada 1986 Indonesia <a href=\"https://en.wikipedia.org/wiki/Integrated_pest_management\">melarang 57 pestisida</a> untuk padi dan menghentikan subsidinya. Petani dilatih mengamati sawah dan menjaga musuh alami hama lebih dulu.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Burung jalak bertengger di punggung kerbau dan memakan kutunya. Hubungan jalak dan kerbau adalah&nbsp;…</p>",
+          "options": {
+            "A": "komensalisme",
+            "B": "parasitisme",
+            "C": "mutualisme",
+            "D": "kompetisi"
+          },
+          "answer": "C",
+          "hint": "Apakah kerbaunya juga mendapat sesuatu?",
+          "explanation": "Jalak mendapat makanan, dan kutu kerbau berkurang. Hubungan kutu dengan kerbau barulah parasitisme."
+        },
+        {
+          "type": "check",
+          "question": "<p>Pasangan yang keduanya merupakan komponen abiotik kolam adalah&nbsp;…</p>",
+          "options": {
+            "A": "ganggang dan lumpur",
+            "B": "suhu air dan cahaya matahari",
+            "C": "ikan dan oksigen terlarut",
+            "D": "bakteri dan batu"
+          },
+          "answer": "B",
+          "hint": "Abiotik berarti bukan makhluk hidup.",
+          "explanation": "Ganggang, ikan, dan bakteri adalah makhluk hidup, jadi termasuk biotik."
+        },
+        {
+          "type": "check",
+          "question": "<p>Kebun apel sering diserang tungau setelah disemprot. Tindakan yang paling membantu dalam jangka panjang adalah&nbsp;…</p>",
+          "options": {
+            "A": "menyemprot dua kali lebih sering",
+            "B": "mengganti semua tanaman di sekitarnya dengan apel",
+            "C": "membuang semua serangga dari kebun",
+            "D": "menanam bunga yang menarik pemangsa tungau"
+          },
+          "answer": "D",
+          "hint": "Siapa yang menahan jumlah tungau secara alami?",
+          "explanation": "Pemangsa yang punya tempat hidup akan terus menahan jumlah tungau. Menyemprot lagi membunuh pemangsa itu lebih dulu."
+        }
+      ]
+    },
+    {
+      "id": "aliran-energi",
+      "title": "Aliran Energi",
+      "kind": "simulasi",
+      "duration": "11 menit",
+      "ringkas": "Kolamnya penuh tumbuhan, tetapi bangaunya hanya seekor.",
+      "pola": "sains",
+      "sampul": "gambar/kolam.webp",
+      "skrip": "hayati",
+      "soal": [
+        [
+          14,
+          16
+        ]
+      ],
+      "blocks": [
+        {
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Kenapa bangaunya sedikit?"
+        },
+        {
+          "type": "image",
+          "src": "gambar/kolam.webp",
+          "alt": "Kolam dengan teratai, katak, beberapa ikan, dan seekor bangau di tepinya",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Di kolam ini ada ribuan tumbuhan air, ratusan udang, puluhan ikan, dan seekor bangau.</p>"
+        },
+        {
+          "type": "tebak",
+          "id": "sampai",
+          "question": "<p>Udang memakan tumbuhan air. Dari seluruh energi yang dimakannya, kira-kira berapa yang tersimpan di tubuh udang?</p>",
+          "options": [
+            "Semuanya",
+            "Separuh",
+            "Sepersepuluh"
+          ],
+          "benar": 2,
+          "terbukti": "Sebagian besar lepas sebagai panas atau terbuang bersama kotoran.",
+          "meleset": "Kira-kira sepersepuluh. Sisanya lepas sebagai panas atau terbuang bersama kotoran."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Empat tingkat makan",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "piramida",
+          "title": "Piramida energi kolam",
+          "caption": "<p>Angka 10% adalah rata-rata kasar. Kenyataannya <a href=\"https://en.wikipedia.org/wiki/Ecological_efficiency\">sangat beragam</a>.</p>",
+          "misi": [
+            {
+              "k": "delapanpuluh",
+              "t": "Dengan perpindahan 10%, buat 80&nbsp;kJ sampai ke bangau"
+            },
+            {
+              "k": "delapan",
+              "t": "Dengan perpindahan 20%, buat 640&nbsp;kJ sampai ke bangau"
+            },
+            {
+              "k": "kecil",
+              "t": "Buat energi yang sampai ke bangau kurang dari 5&nbsp;kJ"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Energi mengalir, materi berputar"
+        },
+        {
+          "type": "callout",
+          "variant": "definisi",
+          "title": "Tingkat trofik",
+          "html": "<p>Kedudukan makhluk hidup dalam rantai makanan. Tingkat I adalah <b>produsen</b>, tingkat II <b>konsumen I</b> yang memakan produsen, tingkat III <b>konsumen II</b>, dan seterusnya.</p>"
+        },
+        {
+          "type": "text",
+          "html": "<p>Energi masuk dari Matahari dan keluar sebagai panas, jadi tidak pernah kembali. Materi seperti karbon dan nitrogen berputar, karena pengurai mengembalikannya ke tanah dan air.</p>"
+        },
+        {
+          "type": "example",
+          "title": "Sampai ke burung hantu",
+          "question": "<p>Rantainya jagung → ulat → burung kecil → burung hantu. Energi jagung 60.000&nbsp;kJ, dan yang berpindah 10% setiap tingkat. Berapa yang sampai ke burung hantu?</p>",
+          "steps": [
+            "Ulat: \\(10\\% \\times 60000 = 6000\\) kJ.",
+            "Burung kecil: \\(10\\% \\times 6000 = 600\\) kJ.",
+            "Burung hantu: \\(10\\% \\times 600 = 60\\) kJ."
+          ],
+          "answer": "60&nbsp;kJ"
+        },
+        {
+          "type": "h",
+          "level": 3,
+          "text": "Rantai yang saling bertaut"
+        },
+        {
+          "type": "alat",
+          "nama": "jaring",
+          "title": "Ketuk satu makhluk untuk menghilangkannya",
+          "caption": "<p>Panah menuju ke pemakannya, searah aliran energi.</p>",
+          "misi": [
+            {
+              "k": "udang",
+              "t": "Bayangkan udangnya hilang"
+            },
+            {
+              "k": "puncak",
+              "t": "Bayangkan pemangsa teratasnya hilang"
+            },
+            {
+              "k": "dasar",
+              "t": "Bayangkan sumber energinya hilang"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Satu makhluk bisa menempati lebih dari satu tingkat. Bangau di tingkat III kalau memakan ikan kecil, dan di tingkat IV kalau memakan ikan besar.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Di dunia nyata",
+          "ikon": "globe",
+          "judul": "Memilih makanan"
+        },
+        {
+          "type": "nyata",
+          "items": [
+            {
+              "judul": "Dari ladang ke piring",
+              "ikon": "tunas",
+              "html": "<p>Jagung yang dimakan langsung memberi energi dari tingkat pertama. Kalau jagungnya diberikan ke ayam dulu, sebagian besar energinya dipakai ayam untuk bergerak dan menjaga suhu tubuh.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Rumput → belalang → katak → ular. Energi yang tersimpan pada belalang 5.000&nbsp;kJ. Kalau yang berpindah 10%, energi yang sampai ke ular adalah&nbsp;…</p>",
+          "options": {
+            "A": "50&nbsp;kJ",
+            "B": "5&nbsp;kJ",
+            "C": "500&nbsp;kJ",
+            "D": "4.500&nbsp;kJ"
+          },
+          "answer": "A",
+          "hint": "Dari belalang ke ular ada dua perpindahan.",
+          "explanation": "Katak 500&nbsp;kJ, lalu ular 50&nbsp;kJ. Hitungannya mulai dari belalang, bukan dari rumput."
+        },
+        {
+          "type": "check",
+          "question": "<p>Di sebuah danau, ikan nila memakan ganggang dan juga jentik yang memakan ganggang. Ikan nila berperan sebagai&nbsp;…</p>",
+          "options": {
+            "A": "produsen dan konsumen I",
+            "B": "konsumen II saja",
+            "C": "konsumen I dan konsumen II",
+            "D": "pengurai dan konsumen I"
+          },
+          "answer": "C",
+          "hint": "Lihat makanannya satu per satu.",
+          "explanation": "Saat memakan ganggang, nila konsumen I. Saat memakan jentik, nila konsumen II."
+        },
+        {
+          "type": "check",
+          "question": "<p>Rantai makanan jarang lebih dari lima tingkat karena&nbsp;…</p>",
+          "options": {
+            "A": "hewan besar tidak suka hewan kecil",
+            "B": "energi yang tersisa di ujungnya terlalu sedikit",
+            "C": "materinya habis di tingkat ketiga",
+            "D": "produsennya selalu lebih kecil daripada konsumennya"
+          },
+          "answer": "B",
+          "hint": "Hitung sisa energinya setelah lima perpindahan.",
+          "explanation": "Setiap tingkat hanya menerima sebagian kecil energi. Setelah beberapa tingkat, sisanya tidak cukup untuk menghidupi satu populasi lagi."
         }
       ]
     },
     {
       "id": "ringkasan-peta-konsep",
-      "title": "Rangkuman Bab & Uji Pemahaman Mandiri",
+      "title": "Rangkuman dan Latihan Campuran",
       "kind": "latihan",
-      "duration": "3 menit",
+      "duration": "5 menit",
+      "ringkas": "Dari gen sampai ekosistem, dalam satu lembar.",
+      "pola": "rangkuman",
       "blocks": [
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Megabiodiversitas Nusantara: Garis Wallace, Garis Weber, dan Hutan Hujan Tropis",
-          "html": "<p>Indonesia menempati kurang dari 1,3% luas daratan Bumi, namun menjadi rumah bagi lebih dari 17% spesies flora dan fauna dunia. Dari orangutan Sumatra, komodo di Nusa Tenggara, hingga burung cendrawasih di Papua, bagaimana bentang kepulauan Nusantara membentuk keanekaragaman hayati yang tiada duanya di dunia?</p>"
+          "type": "bagian",
+          "nama": "Peta konsep",
+          "ikon": "percabangan",
+          "judul": "Dari ciri ke kelompok"
         },
         {
-          "type": "callout",
-          "variant": "sejarah",
-          "title": "Kilas Balik Sejarah: Alfred Russel Wallace dan Garis Biogeografi Wallace 1859",
-          "html": "<p>Naturalis Inggris Alfred Russel Wallace menjelajahi Kepulauan Melayu (Nusantara) selama 8 tahun dan menemukan batas biogeografi imajiner yang memisahkan fauna tipe Asiatis di barat dengan fauna tipe Australis di timur melalui Selat Lombok dan Selat Makassar (Garis Wallace).</p>"
+          "type": "alur",
+          "title": "Termasuk kingdom apa?",
+          "items": [
+            {
+              "html": "Periksa selnya"
+            },
+            {
+              "html": "Punya membran inti?",
+              "penting": true
+            }
+          ],
+          "cabang": [
+            "Tidak: Monera",
+            "Ya, belum punya jaringan: Protista",
+            "Ya, dinding selnya kitin: Fungi",
+            "Ya, punya kloroplas dan jaringan: Plantae",
+            "Ya, tidak punya dinding sel: Animalia"
+          ]
         },
         {
-          "type": "callout",
-          "variant": "definisi",
-          "title": "Definisi Konseptual: Tiga Tingkatan Keanekaragaman Hayati dan Pembagian Zona Fauna Indonesia",
-          "html": "<ol><li>Tiga Tingkat Biodiversitas:<ul><li>Keanekaragaman Gen: Variasi susunan basa nitrogen dalam satu spesies (contoh: varietas mangga golek, mangga manalagi, mangga arumanis).</li><li>Keanekaragaman Spesies: Variasi antar-spesies berbeda dalam satu famili/genus (contoh: harimau, singa, kucing dalam famili Felidae).</li><li>Keanekaragaman Ekosistem: Variasi interaksi biotik-abiotik bentang alam (hutan hujan tropis, sabana, mangrove, terumbu karang).</li></ul></li><li>Tiga Wilayah Fauna Indonesia: Zona Asiatis/Oriental (barat Garis Wallace: mamalia besar berplasenta), Zona Peralihan/Wallacea (endemik unik: komodo, anoa, babirusa), dan Zona Australis (timur Garis Weber: mamalia berkantong/marsupialia, burung berbulu indah).</li></ol>"
+          "type": "alur",
+          "title": "Hubungan apa ini?",
+          "items": [
+            {
+              "html": "Lihat dua makhluk yang berinteraksi"
+            },
+            {
+              "html": "Siapa yang untung, siapa yang rugi?",
+              "penting": true
+            }
+          ],
+          "cabang": [
+            "Keduanya untung: mutualisme",
+            "Satu untung, satu tidak terpengaruh: komensalisme",
+            "Satu untung, satu rugi: parasitisme atau predasi",
+            "Keduanya rugi: kompetisi"
+          ]
         },
         {
-          "type": "callout",
-          "variant": "rumus",
-          "title": "Matriks Wilayah Biogeografi Fauna Indonesia",
-          "html": "<table class=\"var-table\"><thead><tr><th>Zona Fauna</th><th>Batas Geografis</th><th>Karakteristik Fauna Utama</th><th>Contoh Spesies Ikonik</th></tr></thead><tbody><tr><td>Asiatis (Oriental)</td><td>Sebelah barat Garis Wallace</td><td>Mamalia besar, kera/primata, ikan air tawar kaya</td><td>Gajah sumatra, badak bercula satu, orangutan</td></tr><tr><td>Peralihan (Wallacea)</td><td>Antara Garis Wallace &amp; Weber</td><td>Satwa endemik khas, tidak ada di Asia/Australia</td><td>Komodo, anoa, babi rusa, burung maleo</td></tr><tr><td>Australis</td><td>Sebelah timur Garis Weber</td><td>Mamalia berkantong (marsupial), burung berbulu warna-warni</td><td>Kanguru pohon, burung cendrawasih, kasuari</td></tr></tbody></table>"
-        },
-        {
-          "type": "text",
-          "html": "<p>Setelah menyelesaikan semua pelajaran di bab ini, uji pemahamanmu dengan kuis bab di bawah ini.</p>"
+          "type": "bagian",
+          "nama": "Lembar rangkuman",
+          "ikon": "daftar",
+          "judul": "Satu halaman untuk dicetak",
+          "utama": true
         },
         {
           "type": "cheatsheet",
-          "isMega": false,
-          "title": "Cheat Sheet: Biodiversitas Indonesia & Garis Biogeografi",
-          "subtitle": "Rangkuman keanekaragaman tingkat gen/spesies/ekosistem, garis Wallace-Weber, dan konservasi in-situ/ex-situ.",
-          "html": "\n<div class=\"cs-grid\">\n  <div class=\"cs-box\">\n    <h4>1. Tiga Tingkat Keanekaragaman Hayati</h4>\n    <ul>\n      <li><b>Tingkat Gen:</b> Variasi dalam 1 spesies yang sama (contoh: mangga gadung, mangga manalagi; kelapa gading, kelapa kopyor).</li>\n      <li><b>Tingkat Jenis (Spesies):</b> Perbedaan antarspesies dalam satu famili (contoh: harimau, singa, kucing dalam famili Felidae).</li>\n      <li><b>Tingkat Ekosistem:</b> Variasi lingkungan interaksi (hutan hujan tropis, sabana, terumbu karang).</li>\n    </ul>\n  </div>\n  <div class=\"cs-box\">\n    <h4>2. Pembagian Fauna Indonesia</h4>\n    <ul>\n      <li><b>Asiatis (Barat):</b> Mamalia besar, kera, burung berkicau (Gajah, Badak, Orangutan). Dibatasi <b>Garis Wallace</b>.</li>\n      <li><b>Peralihan (Tengah/Wallacea):</b> Satwa endemik khas (Komodo, Anoa, Babirusa, Maleo). Antara Garis Wallace dan <b>Garis Weber</b>.</li>\n      <li><b>Australis (Timur):</b> Mamalia berkantong, burung berbulu indah (Kuskus, Kanguru pohon, Cendrawasih).</li>\n    </ul>\n  </div>\n</div>\n"
+          "badge": "Lembar rangkuman",
+          "title": "Rangkuman Keanekaragaman Makhluk Hidup",
+          "subtitle": "Semua yang perlu diingat dari bab ini dalam satu lembar.",
+          "html": "<div class=\"cs-grid\">\n<div class=\"cs-box\"><h4>Tiga tingkat</h4><p>Gen: beda di dalam satu spesies. Spesies: beda spesies. Ekosistem: beda tempat.</p></div>\n<div class=\"cs-box\"><h4>Fauna Indonesia</h4><p>Barat asiatis, tengah peralihan, timur australis. Batasnya garis Wallace, di antara Bali dan Lombok.</p></div>\n<div class=\"cs-box\"><h4>Pelestarian</h4><p>In situ di habitatnya, ex situ di luar habitatnya.</p></div>\n<div class=\"cs-box\"><h4>Kultur jaringan</h4>\\[N = a \\times k^s\\]</div>\n<div class=\"cs-box\"><h4>Klasifikasi</h4><p>Buatan: satu ciri. Alami: banyak ciri. Filogenetik: DNA.</p></div>\n<div class=\"cs-box\"><h4>Pewarnaan Gram</h4><p>Positif ungu, dinding tebal. Negatif merah muda, dinding tipis dan ada membran luar.</p></div>\n<div class=\"cs-box\"><h4>Jamur</h4><p>Hifa bercabang menjadi miselium. Dinding selnya kitin.</p></div>\n<div class=\"cs-box\"><h4>Ekosistem</h4><p>Biotik makhluk hidup, abiotik bukan. Energi mengalir, materi berputar.</p></div>\n<div class=\"cs-box\"><h4>Piramida energi</h4><p>Yang berpindah ke tingkat berikutnya kira-kira 10%.</p></div>\n</div>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Cari yang pernah kamu lakukan"
+        },
+        {
+          "type": "text",
+          "html": "<table><thead><tr><th>Salah</th><th>Benar</th></tr></thead><tbody><tr><td>Mangga manis dan mangga asam beda spesies</td><td>Bisa satu spesies dengan gen yang berbeda</td></tr><tr><td>Tempe dibuat bakteri</td><td>Tempe dibuat jamur</td></tr><tr><td>Menyemprot lebih banyak pasti mengurangi hama</td><td>Pemangsa hama ikut mati, lalu hamanya meledak</td></tr><tr><td>Energi di ekosistem berputar</td><td>Energi mengalir dan lepas sebagai panas</td></tr><tr><td>Paus termasuk ikan karena bersirip</td><td>Paus mamalia</td></tr></tbody></table>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Latihan campuran",
+          "ikon": "papan-cek",
+          "judul": "Caranya tidak diberi tahu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Peneliti menemukan makhluk di tanah: bersel satu, tanpa membran inti, dan dinding selnya mengandung peptidoglikan. Makhluk itu&nbsp;…</p>",
+          "options": {
+            "A": "jamur bersel satu",
+            "B": "protista",
+            "C": "tumbuhan lumut",
+            "D": "bakteri"
+          },
+          "answer": "D",
+          "hint": "Dua ciri terakhir hanya dimiliki satu kelompok.",
+          "explanation": "Tanpa membran inti berarti prokariotik, dan peptidoglikan adalah ciri dinding sel bakteri."
+        },
+        {
+          "type": "check",
+          "question": "<p>Dua ribu bibit jati ditanam dari satu pohon induk lewat kultur jaringan. Risiko terbesarnya adalah&nbsp;…</p>",
+          "options": {
+            "A": "satu penyakit bisa menyerang semuanya",
+            "B": "sebagian bibit tumbuh menjadi spesies lain",
+            "C": "bibitnya tidak bisa berfotosintesis",
+            "D": "keanekaragaman gennya terlalu tinggi"
+          },
+          "answer": "A",
+          "hint": "Bagaimana gen kedua ribu bibit itu?",
+          "explanation": "Gennya sama semua, jadi kelemahannya juga sama."
+        },
+        {
+          "type": "check",
+          "question": "<p>Di sebuah pulau, ular pemakan tikus diburu sampai hampir habis. Yang paling mungkin terjadi lebih dulu adalah&nbsp;…</p>",
+          "options": {
+            "A": "tikus berkurang karena tidak ada yang mengejarnya",
+            "B": "padi bertambah karena ularnya hilang",
+            "C": "tikus bertambah dan padi berkurang",
+            "D": "elang langsung bertambah"
+          },
+          "answer": "C",
+          "hint": "Urutkan rantainya: padi, tikus, ular, elang.",
+          "explanation": "Tanpa ular, tikus lebih sedikit dimangsa, jadi jumlahnya naik dan padi lebih banyak dimakan. Elang justru kehilangan salah satu makanannya."
         },
         {
           "type": "kuis",
-          "text": "20 soal tentang keanekaragaman hayati, pelestarian, klasifikasi, bakteri dan fungi, serta interaksi dalam ekosistem. Setiap soal dilengkapi pembahasan."
+          "text": "20 soal tentang keanekaragaman, klasifikasi, bakteri, jamur, dan ekosistem. Setiap soal dilengkapi pembahasan."
         }
       ]
     }

@@ -43,3 +43,27 @@ def kepulan(x, y, z, tinggi, r=.5, w='#8d9096', n=9, arah=(.5, 0), pekat=.5, ben
         q = i / max(1, n - 1); o = bola(r * (.6 + 1.5 * q) * a.uniform(.85, 1.15), (x + arah[0] * tinggi * q ** 1.3 + a.uniform(-.2, .2) * r, y + arah[1] * tinggi * q + a.uniform(-.2, .2) * r, z + tinggi * q), m, goyang=.35, frek=1.6, seg=32); o.visible_shadow = False; isi.append(o)
     return isi
 def cairan(nama, w, alfa=.6, kasar=.05): return mat(nama, w, kasar, lapis=.8, alfa=alfa)
+
+# ---------- tubuh hewan: kapsul-kapsul yang dilebur menjadi satu kulit ----------
+def lebur(ruas, m, voksel=.05, halus=10, nama='tubuh'):
+    """ruas: [(p, q, r1, r2)] kapsul dari p ke q. Semuanya dilebur (remesh) lalu dihaluskan, jadi sambungannya tidak terlihat."""
+    bm = bmesh.new()
+    for p, q, a, b in ruas:
+        p, q = Vector(p), Vector(q); n = max(2, int((q - p).length / max(.08, min(a, b) * .45)) + 1)
+        for i in range(n + 1):
+            t = i / n; r = a + (b - a) * t; bmesh.ops.create_icosphere(bm, subdivisions=3, radius=r, matrix=Matrix.Translation(p.lerp(q, t)))
+    o = dari_bm(nama, bm, m, (0, 0, 0), (0, 0, 0), True, 0); k = o.modifiers.new('lebur', 'REMESH'); k.mode = 'VOXEL'; k.voxel_size = voksel; k.use_smooth_shade = True
+    h = o.modifiers.new('halus', 'SMOOTH'); h.factor = .5; h.iterations = halus; return o
+def pasang(ruas):
+    """Menggandakan ruas ke sisi seberangnya (y dibalik)."""
+    return ruas + [((p[0], -p[1], p[2]), (q[0], -q[1], q[2]), a, b) for p, q, a, b in ruas]
+def loreng(nama, dasar, garis, skala=2.2, tebal=.42, kasar=.7, arah='X', distorsi=3.5):
+    """Bahan bergaris seperti harimau."""
+    m, n, l, p = _dasar_sma(nama); k = n.new('ShaderNodeTexCoord'); w = n.new('ShaderNodeTexWave'); w.wave_type = 'BANDS'; w.bands_direction = arah; w.inputs['Scale'].default_value = skala; w.inputs['Distortion'].default_value = distorsi; w.inputs['Detail'].default_value = 2; w.inputs['Detail Scale'].default_value = 1.2
+    l.new(k.outputs['Object'], w.inputs['Vector']); r = n.new('ShaderNodeValToRGB'); r.color_ramp.elements[0].position = tebal - .06; r.color_ramp.elements[0].color = warna(garis); r.color_ramp.elements[1].position = tebal + .06; r.color_ramp.elements[1].color = warna(dasar); l.new(w.outputs['Fac'], r.inputs[0]); l.new(r.outputs[0], p.inputs['Base Color']); p.inputs['Roughness'].default_value = kasar; return m
+def _dasar_sma(nama):
+    m = bpy.data.materials.new(nama); m.use_nodes = True; return m, m.node_tree.nodes, m.node_tree.links, m.node_tree.nodes['Principled BSDF']
+def dua_warna(nama, atas, bawah, z=0, lebar=.15, kasar=.5, lapis=.3):
+    """Punggung satu warna, perut warna lain, menurut tinggi di benda itu."""
+    m, n, l, p = _dasar_sma(nama); k = n.new('ShaderNodeTexCoord'); s = n.new('ShaderNodeSeparateXYZ'); q = n.new('ShaderNodeMapRange'); q.inputs[1].default_value = z - lebar; q.inputs[2].default_value = z + lebar; r = n.new('ShaderNodeValToRGB'); r.color_ramp.elements[0].color = warna(bawah); r.color_ramp.elements[1].color = warna(atas)
+    l.new(k.outputs['Object'], s.inputs[0]); l.new(s.outputs['Z'], q.inputs[0]); l.new(q.outputs[0], r.inputs[0]); l.new(r.outputs[0], p.inputs['Base Color']); p.inputs['Roughness'].default_value = kasar; p.inputs['Coat Weight'].default_value = lapis; return m
