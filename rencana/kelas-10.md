@@ -10,7 +10,7 @@ Yang tidak berubah: soal dan kunci kuis, nama folder bab, dan alamat pelajaran l
 
 Bab yang diduga semester genap didahulukan. Ubah kalau sekolahmu berbeda.
 
-**Pembagian kerja (23 Desember 2026):** beberapa sesi Claude Code di laptop bekerja di branch `SMA`, dan masing-masing hanya mengubah folder babnya sendiri. Sesi pertama: Matematika 5–7 dan IPA 5–7, gambarnya didaftarkan di `contoh/blender/daftar-render-sma.json`. Sesi kedua: IPA 1–4 dan Matematika 1–2, di `daftar-render-sma-ipa.json`. Sesi ketiga: Matematika 3–4, di `daftar-render-sma-mtk.json`. IPA 8 diserahterimakan lewat [catatan ini](serah-terima-ipa-8.md), gambarnya di `daftar-render-sma.json`. Daftarnya dipisah supaya tidak bentrok.
+**Pembagian kerja (23 Desember 2026):** beberapa sesi Claude Code di laptop bekerja di branch `SMA`, dan masing-masing hanya mengubah folder babnya sendiri. Sesi pertama: Matematika 5–7 dan IPA 5–7, gambarnya didaftarkan di `contoh/blender/daftar-render-sma.json`. Sesi kedua: IPA 1–4 dan Matematika 1–2, di `daftar-render-sma-ipa.json`. Sesi ketiga: Matematika 3–4, di `daftar-render-sma-mtk.json`. IPA 8 dikerjakan di cloud, gambarnya di `daftar-render-sma.json`. Daftarnya dipisah supaya tidak bentrok.
 
 | | Urutan | Bab | Pelajaran | Halaman buku |
 |---|---:|---|---:|---|
@@ -20,7 +20,7 @@ Bab yang diduga semester genap didahulukan. Ubah kalau sekolahmu berbeda.
 | ☑ | 4 | IPA 5 Kimia Hijau | 10 | 149–172 |
 | ☑ | 5 | IPA 6 Keanekaragaman Makhluk Hidup | 10 | 173–206 |
 | ☑ | 6 | IPA 7 Energi Terbarukan | 12 | 207–230 |
-| ☑ | 7 | IPA 8 Perubahan Iklim ([catatan serah terima](serah-terima-ipa-8.md)) | 11 | 231–272 |
+| ☑ | 7 | IPA 8 Perubahan Iklim | 11 | 231–272 |
 | ☑ | 8 | Matematika 1 Eksponen dan Logaritma | 13 | 1–34 |
 | ☑ | 9 | Matematika 2 Barisan dan Deret | 10 | 35–70 |
 | ☑ | 10 | Matematika 3 Perbandingan Trigonometri | 11 | 71–106 |
@@ -206,7 +206,7 @@ Setiap bab IPA punya satu cerita penemuan yang bersumber.
 
 ### IPA 8 · Perubahan Iklim
 
-Daftar pelajaran, isi buku, dan fakta yang sudah dicek ada di [catatan serah terima](serah-terima-ipa-8.md).
+Sudah selesai. Kekeliruan buku, sumber angka, dan susunannya ada di [`bab.md`](<../materi/Kelas10/IPA/08 Perubahan Iklim/bab.md>).
 
 ### IPA 1 · Sistem Pengukuran
 
