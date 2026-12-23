@@ -233,7 +233,7 @@ Keduanya dibuat sebelum gayanya diputuskan. Isi, peta soal, dan hitungannya dipa
 | 1 | **Kelas 7** ([rencananya](kelas-7.md)), didahului memasang gaya barunya ke Learn | 13 | `SMP` |
 | 2 | Kelas 8 ([rencananya](kelas-8.md)) | 13 | `SMP` |
 | 3 | Kelas 9 | 10 | `SMP` |
-| 4 | TKA SMP Matematika, versi ringkas | 8 | `SMP` |
+| 4 | TKA SMP Matematika, versi ringkas ([rencananya](tka-smp.md)) | 8 | `SMP` |
 | 5 | Kelas 10: Matematika, IPA | 15 | `SMA` |
 | 6 | Kelas 11: Matematika, Fisika, Kimia, Biologi | 28 | `SMA` |
 | 7 | Kelas 12: Matematika, Fisika, Kimia, Biologi | 35 | `SMA` |
