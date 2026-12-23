@@ -15,14 +15,13 @@ Pakai:
   python3 scripts/cek_kualitas.py --perbarui-baseline  simpan jumlah sekarang sebagai baseline
   python3 scripts/cek_kualitas.py --daftar hiperbola   kalimat untuk ditinjau (hiperbola, seru)
 
-Rumus diperiksa dengan node dan KaTeX 0.16.9 (versi yang dimuat situs). Berkas KaTeX diambil
-sekali dari cdnjs ke ~/.cache/nalarin, atau dibaca dari variabel lingkungan KATEX_JS.
+Rumus diperiksa dengan node dan salinan KaTeX di scripts/pustaka/ (versi yang dimuat situs),
+atau yang ditunjuk variabel lingkungan KATEX_JS.
 """
 
 from __future__ import annotations
 
 import argparse
-import hashlib
 import html
 import json
 import math
@@ -31,7 +30,6 @@ import re
 import shutil
 import subprocess
 import sys
-import urllib.request
 from collections import Counter, defaultdict
 from datetime import date
 from html.parser import HTMLParser
@@ -41,9 +39,7 @@ ROOT = Path(__file__).resolve().parent.parent
 MATERI = ROOT / "materi"
 CATALOG = ROOT / "katalog.json"
 BASELINE = ROOT / "scripts" / "baseline-kualitas.json"
-KATEX_VERSION = "0.16.9"
-KATEX_URL = f"https://cdnjs.cloudflare.com/ajax/libs/KaTeX/{KATEX_VERSION}/katex.min.js"
-KATEX_SHA256 = "dc84b296ec3e884de093158f760fd9d45b6c7abe58b5381557f4e138f46a58ae"
+KATEX_JS = os.environ.get("KATEX_JS") or str(ROOT / "scripts" / "pustaka" / "katex-0.16.9.min.js")
 
 TIPIS = 60  # kata materi minimum sebelum pelajaran dianggap tipis
 FRAME = ("konteks", "sejarah", "definisi", "rumus")
@@ -419,37 +415,13 @@ def periksa_standar(bab: str, data: dict, kuis_bab: dict) -> list[str]:
     return out
 
 
-def katex_js(wajib: bool, catatan: list[str]) -> str | None:
-    """Path katex.min.js: dari KATEX_JS, cache, atau diunduh sekali dari cdnjs (sha256 dicek)."""
-    if os.environ.get("KATEX_JS"):
-        return os.environ["KATEX_JS"]
-    cache = Path.home() / ".cache" / "nalarin" / f"katex-{KATEX_VERSION}.min.js"
-    if cache.is_file() and hashlib.sha256(cache.read_bytes()).hexdigest() == KATEX_SHA256:
-        return str(cache)
-    try:
-        with urllib.request.urlopen(KATEX_URL, timeout=30) as r:
-            data = r.read()
-    except OSError as exc:
-        catatan.append(f"KaTeX tidak dapat diunduh ({exc}); rumus tidak diperiksa.")
-        return None
-    if hashlib.sha256(data).hexdigest() != KATEX_SHA256:
-        catatan.append("KaTeX yang diunduh tidak cocok dengan sha256 yang dikunci; rumus tidak diperiksa.")
-        return None
-    cache.parent.mkdir(parents=True, exist_ok=True)
-    cache.write_bytes(data)
-    return str(cache)
-
-
-def periksa_katex(rumus: list[tuple[str, str, bool]], wajib: bool, catatan: list[str]) -> list[tuple[str, str]]:
+def periksa_katex(rumus: list[tuple[str, str, bool]], catatan: list[str]) -> list[tuple[str, str]]:
     """rumus: (lokasi, tex, display). Kembali: (lokasi, pesan) untuk rumus yang gagal."""
     node = shutil.which("node")
     if not node:
         catatan.append("node tidak ditemukan; rumus tidak diperiksa.")
         return []
-    js = katex_js(wajib, catatan)
-    if not js:
-        return []
-    proses = subprocess.run([node, str(ROOT / "scripts" / "cek_katex.js"), js],
+    proses = subprocess.run([node, str(ROOT / "scripts" / "cek_katex.js"), KATEX_JS],
                             input=json.dumps([[t, d] for _, t, d in rumus]), capture_output=True, text=True)
     if proses.returncode:
         catatan.append(f"cek_katex.js gagal: {proses.stderr.strip()[:200]}")
@@ -569,7 +541,7 @@ def kumpulkan(wajib_katex: bool = False):
     for isi, babs in cheatsheet.items():
         if len(babs) > 1:
             temuan["cheatsheet_kembar"].append(" ; ".join(sorted(babs)))
-    for lok, pesan in periksa_katex(semua_rumus, wajib_katex, catatan):
+    for lok, pesan in periksa_katex(semua_rumus, catatan):
         temuan["katex"].append(f"{lok}: {pesan}")
     if wajib_katex and catatan:
         temuan["katex"].extend(catatan)

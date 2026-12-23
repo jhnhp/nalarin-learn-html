@@ -7,21 +7,19 @@
    node scripts/bangun.js --cek      hanya memeriksa: gagal bila ada galat atau bab.json belum diperbarui
 
    Naskah ada di folder bab: bab.md dan satu berkas per pelajaran (01-nama.md, 02-nama.md, …).
-   Bab lama yang belum punya bab.md tetap memakai bab.json-nya. Tidak ada pustaka yang perlu dipasang;
-   KaTeX memakai salinan yang sama dengan scripts/cek_kualitas.py. */
+   Bab lama yang belum punya bab.md tetap memakai bab.json-nya. Tidak ada pustaka yang perlu dipasang. */
 'use strict';
 const fs = require('fs');
 const path = require('path');
-const os = require('os');
 const http = require('http');
-const crypto = require('crypto');
 const Blok = require('../js/blok.js');
 const {bacaBab} = require('./markdown.js');
+const Pustaka = require('./pustaka.js');
 
 const AKAR = path.resolve(__dirname, '..');
 const MATERI = path.join(AKAR, 'materi');
 const SITUS = path.join(AKAR, '_situs');
-const KATEX = {versi: '0.16.9', sha256: 'dc84b296ec3e884de093158f760fd9d45b6c7abe58b5381557f4e138f46a58ae'};
+const KATEX = process.env.KATEX_JS || path.join(__dirname, 'pustaka', 'katex-0.16.9.min.js');   // versi yang dimuat situs
 
 const baca = p => fs.readFileSync(p, 'utf8').replace(/^\uFEFF/, '').replace(/\r\n/g, '\n');
 const bacaJson = p => JSON.parse(baca(p));
@@ -29,19 +27,7 @@ const keJson = d => JSON.stringify(d, null, 2) + '\n';
 const ada = p => fs.existsSync(p);
 
 /* ---------- KaTeX ---------- */
-let katex = null;
-async function muatKatex(){
-  const simpanan = process.env.KATEX_JS || path.join(os.homedir(), '.cache', 'nalarin', `katex-${KATEX.versi}.min.js`);
-  const cocok = b => crypto.createHash('sha256').update(b).digest('hex') === KATEX.sha256;
-  if(!process.env.KATEX_JS && !(ada(simpanan) && cocok(fs.readFileSync(simpanan)))){
-    const alamat = `https://cdnjs.cloudflare.com/ajax/libs/KaTeX/${KATEX.versi}/katex.min.js`;
-    const r = await fetch(alamat).catch(e => { throw new Error(`KaTeX belum tersimpan dan tidak bisa diunduh (${e.message})`); });
-    const isi = Buffer.from(await r.arrayBuffer());
-    if(!r.ok || !cocok(isi)) throw new Error('KaTeX yang diunduh tidak cocok dengan versi yang dikunci');
-    fs.mkdirSync(path.dirname(simpanan), {recursive: true}); fs.writeFileSync(simpanan, isi);
-  }
-  katex = require(simpanan);
-}
+const katex = require(KATEX);
 // pesan galat KaTeX, atau '' bila rumusnya benar
 const cekRumus = (tex, displayMode) => {
   if(/(^|[^\\])%/.test(tex)) return 'tulis \\% (tanpa \\, tanda % dan semua teks setelahnya hilang)';
@@ -245,8 +231,8 @@ const TIPE = {html: 'text/html', js: 'text/javascript', css: 'text/css', json: '
 function lihat(port, folder){
   const server = http.createServer((req, res) => {
     const kirim = (kode, tipe, isi) => { res.writeHead(kode, {'Content-Type': tipe + (/^(text|application)/.test(tipe) ? '; charset=utf-8' : ''), 'Cache-Control': 'no-store'}); res.end(isi); };
-    let p; try { p = path.normalize(path.join(folder, decodeURIComponent(new URL(req.url, 'http://localhost').pathname))); } catch(e){ return kirim(400, 'text/plain', 'Alamat tidak sah'); }
-    if(p !== folder && !p.startsWith(folder + path.sep)) return kirim(403, 'text/plain', 'Di luar folder situs');
+    let p, pustaka; try { const a = decodeURIComponent(new URL(req.url, 'http://localhost').pathname); pustaka = Pustaka.letak(a); p = pustaka || path.normalize(path.join(folder, a)); } catch(e){ return kirim(400, 'text/plain', 'Alamat tidak sah'); }
+    if(!pustaka && p !== folder && !p.startsWith(folder + path.sep)) return kirim(403, 'text/plain', 'Di luar folder situs');
     const d = path.dirname(p);
     if(path.basename(p) === 'bab.json' && folder === AKAR && ada(path.join(d, 'bab.md'))){      // naskah diubah saat halamannya dibuka
       _pelajaran.clear();
@@ -256,18 +242,17 @@ function lihat(port, folder){
     }
     if(ada(p) && fs.statSync(p).isDirectory()) p = path.join(p, 'index.html');
     if(!ada(p)) return kirim(404, 'text/html', '<p>Tidak ditemukan. <a href="/">Beranda</a></p>');
-    kirim(200, TIPE[path.extname(p).slice(1).toLowerCase()] || 'application/octet-stream', fs.readFileSync(p));
+    kirim(200, TIPE[path.extname(p).slice(1).toLowerCase()] || 'application/octet-stream', !pustaka && /\.(html|js)$/.test(p) ? Pustaka.lokal(fs.readFileSync(p, 'utf8')) : fs.readFileSync(p));
   });
   server.on('error', e => { console.error(e.code === 'EADDRINUSE' ? `Port ${port} sedang dipakai. Coba: node scripts/bangun.js --lihat ${port + 1}` : e.message); process.exit(1); });
   server.listen(port, '127.0.0.1', () => console.log(`Buka http://localhost:${port} (hentikan dengan Ctrl+C).\n${folder === AKAR ? 'Ubah naskah .md, simpan, lalu muat ulang halamannya.' : 'Yang tampil adalah situs jadi di _situs/.'}`));
 }
 
 /* ---------- perintah ---------- */
-if(require.main !== module) module.exports = {muatKatex, cekRumus, saring, rapikanRumus, deskripsi, ubahBab, cariBab, AKAR};
+if(require.main !== module) module.exports = {cekRumus, saring, rapikanRumus, deskripsi, ubahBab, cariBab, AKAR};
 else (async () => {
   const [perintah = '', nilai] = process.argv.slice(2);
   if(!['', '--cek', '--situs', '--lihat'].includes(perintah)){ console.log(baca(__filename).match(/\/\*([\s\S]*?)\*\//)[1].replace(/^ {3}/gm, '').trim()); process.exit(perintah === '--bantuan' ? 0 : 2); }
-  await muatKatex();
   if(perintah === '--lihat') return lihat(+nilai || 8000, nilai === 'situs' ? SITUS : AKAR);
   if(ubahSemua(perintah === '--cek')) process.exit(1);
   if(perintah === '--situs') bangunSitus();

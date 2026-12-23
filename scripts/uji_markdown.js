@@ -6,7 +6,7 @@
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
-const {muatKatex, cekRumus} = require('./bangun.js');
+const {cekRumus} = require('./bangun.js');
 const {bacaBab} = require('./markdown.js');
 
 const CEK = 'T\n\n- [x] a\n- [ ] b\n\nPetunjuk: x\nPembahasan: y';
@@ -51,7 +51,6 @@ const SALAH = [
 ];
 
 (async () => {
-  await muatKatex();
   const f = fs.mkdtempSync(path.join(os.tmpdir(), 'uji-markdown-')), opsi = {rumus: cekRumus, adaPelajaran: (bab, p) => bab === 'Lain/Bab' && p === 'c'};
   const tulis = (nama, isi) => { fs.mkdirSync(path.dirname(path.join(f, nama)), {recursive: true}); fs.writeFileSync(path.join(f, nama), isi); };
   const baca = isi => { tulis('01-a.md', `---\njudul: A\n---\n${isi}\n`); return bacaBab(f, 'Uji/Bab', opsi); };
