@@ -1,608 +1,1932 @@
 {
   "title": "Sistem Pengukuran dalam Kerja Ilmiah",
-  "summary": "Alat ukur dan cara membacanya, besaran pokok dan turunan, satuan SI, dimensi, notasi ilmiah, angka penting, ketidakpastian pengukuran tunggal dan berulang, serta jenis kesalahan pengukuran.",
+  "summary": "Besaran dan satuan, dimensi, membaca alat ukur, angka penting, ketidakpastian, dan cara mengenali kesalahan pengukuran.",
   "status": "lengkap",
+  "versi": 2,
   "lessons": [
     {
       "id": "sains-dan-pengukuran",
-      "title": "Pengukuran sebagai Fondasi Sains dan Kerja Ilmiah",
-      "kind": "artikel",
+      "title": "Kenapa Harus Mengukur",
+      "kind": "simulasi",
       "duration": "7 menit",
+      "ringkas": "Satu papan bisa menjadi 8 jengkal atau 11 jengkal. Dari masalah seperti ini lahirlah meter.",
+      "pola": "sains",
+      "sampul": "gambar/tongkat.webp",
+      "skrip": "ukur",
       "blocks": [
         {
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Papannya sama, hasilnya berbeda"
+        },
+        {
+          "type": "image",
+          "src": "gambar/tongkat.webp",
+          "alt": "Satu papan kayu dan tiga deret tongkat berwarna yang panjang satuannya berbeda",
+          "caption": "Ilustrasi. Papan yang sama: lima tongkat merah, empat tongkat biru, atau tiga tongkat hijau.",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
+        },
+        {
           "type": "text",
-          "html": "<h3>Pengukuran sebagai Jantung Metode Ilmiah</h3>\n<p>Fisika dan sains alam adalah ilmu empiris yang berakar pada pengamatan kuantitatif. Lord Kelvin pernah menegaskan: <i>\"Ketika kamu dapat mengukur apa yang sedang kamu bicarakan, dan menyatakannya dalam angka-angka, kamu mengetahui sesuatu tentangnya; tetapi ketika kamu tidak dapat mengukurnya dalam angka, pengetahuanmu masih remang-remang dan tidak memuaskan.\"</i></p>\n<p>Pengukuran adalah proses membandingkan suatu besaran fisis objek dengan besaran baku sejenis yang telah disepakati secara internasional sebagai satuan standar.</p>"
+          "html": "<p>Kamu memesan papan sepanjang delapan jengkal. Tukang kayunya mengukur dengan jengkalnya sendiri, dan papannya datang terlalu pendek. Tidak ada yang salah hitung.</p>"
         },
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Tragedi Mars Climate Orbiter (125 Juta Dolar AS Hilang Akibat Satuan)",
-          "html": "<p>Pada 23 September 1999, wahana antariksa NASA senilai 125 juta dolar AS, <b>Mars Climate Orbiter</b>, meluncur mendekati atmosfer planet Mars untuk memulai misi pemetaan iklim. Namun beberapa saat kemudian, sinyal komunikasi terputus total; wahana tersebut menabrak atmosfer Mars terlalu dekat dan terbakar hangus menjadi abu.</p>\n<p>Penyelidikan resmi NASA mengungkap fakta mencengangkan: tim insinyur Lockheed Martin memprogram perangkat lunak pendorong menggunakan satuan Imperial Inggris (<b>pound-force-seconds</b>), sementara tim navigasi di JPL NASA membaca data tersebut dalam satuan internasional metrik (<b>newton-seconds</b>). Perbedaan konversi sederhana ini membuktikan bahwa standarisasi pengukuran bukan sekadar teori di kelas, melainkan penentu keselamatan teknologi peradaban manusia.</p>"
+          "type": "tanya",
+          "html": "<p>Apa yang harus disepakati supaya hasil ukur dua orang bisa dibandingkan?</p>"
         },
         {
-          "type": "callout",
-          "variant": "sejarah",
-          "title": "Kilas Balik Sejarah: Revolusi Prancis dan Kelahiran Sistem Metrik",
-          "html": "<div class=\"history-meta\">\n  <span class=\"h-tag\">Tokoh: Akademi Ilmu Pengetahuan Prancis (Lavoisier, Delambre, Méchain)</span>\n  <span class=\"h-tag\">Tahun: 1791 – 1799 M</span>\n  <span class=\"h-tag\">Masalah: Lebih dari 250.000 jenis satuan pengukuran berbeda di Eropa yang menyuburkan kecurangan perdagangan</span>\n</div>\n<p>Sebelum abad ke-18, ukuran panjang didasarkan pada anggota tubuh raja (seperti hasta, kaki, atau jengkal) yang berbeda dari satu kota ke kota lain. Pada tahun 1791, ilmuwan Prancis mengusulkan satuan universal yang bersumber dari ukuran alam semesta: <b>Satu Meter</b> didefinisikan sebagai sepersepuluh juta (\\(10^{-7}\\)) jarak dari Kutub Utara ke Khatulistiwa melewati meridian Paris.</p>\n<p>Setelah ekspedisi pengukuran triangulasi meridian selama 7 tahun penuh rintangan oleh Jean-Baptiste Delambre dan Pierre Méchain, batang platina-iridium standar meter pertama diresmikan di Paris pada 1799 dengan semboyan: <i>'A tous les temps, à tous les peuples'</i> (Untuk segala zaman, bagi segenap umat manusia).</p>"
+          "type": "bagian",
+          "nama": "Cerita penemuannya",
+          "ikon": "cerita",
+          "judul": "Satu ukuran untuk semua orang"
+        },
+        {
+          "type": "cerita",
+          "panel": [
+            {
+              "judul": "1792 · Prancis dan Spanyol",
+              "src": "gambar/cerita-survei.webp",
+              "alt": "Alat ukur sudut kuningan di atas bukit, menghadap menara gereja",
+              "ukuran": [
+                960,
+                640
+              ],
+              "html": "<p>Meter dirancang sebagai sepersepuluh juta jarak dari Kutub Utara ke khatulistiwa. Pierre Méchain dan Jean-Baptiste Delambre berangkat mengukur jarak Dunkirk–Barcelona untuk menghitungnya.</p>"
+            },
+            {
+              "judul": "1799 · Paris",
+              "src": "gambar/cerita-platina.webp",
+              "alt": "Batang logam mengilap di dalam kotak kayu berlapis beludru biru",
+              "ukuran": [
+                960,
+                640
+              ],
+              "html": "<p>Hasilnya diwujudkan sebagai batang platina. Belakangan diketahui batang itu 0,2&nbsp;mm lebih pendek dari rancangannya, tetapi tetap dipakai supaya semua orang punya patokan yang sama.</p>"
+            },
+            {
+              "judul": "1983 · Sekarang",
+              "src": "gambar/cerita-laser.webp",
+              "alt": "Berkas laser merah dipantulkan tiga cermin di atas meja berlubang",
+              "ukuran": [
+                960,
+                640
+              ],
+              "html": "<p>Patokannya bukan batang lagi. Satu meter adalah jarak yang ditempuh cahaya di ruang hampa selama 1/299.792.458 sekon, jadi bisa dibuat ulang di laboratorium mana pun.</p>"
+            }
+          ],
+          "sumber": "Sumber: <a href=\"https://www.nist.gov/si-redefinition/meter\">NIST</a>, <a href=\"https://www.bipm.org/en/history-si/metre\">BIPM</a>, dan <a href=\"https://en.wikipedia.org/wiki/History_of_the_metre\">Wikipedia</a>."
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Jengkal yang lebih panjang"
+        },
+        {
+          "type": "tebak",
+          "id": "jengkal",
+          "question": "<p>Papan yang sama diukur oleh orang yang jengkalnya lebih panjang. Angka hasil ukurnya menjadi&nbsp;…</p>",
+          "options": [
+            "lebih besar",
+            "lebih kecil",
+            "tetap sama"
+          ],
+          "benar": 1,
+          "terbukti": "Satuannya lebih panjang, jadi lebih sedikit jengkal yang muat di papan itu.",
+          "meleset": "Papannya tidak berubah. Kalau satuannya lebih panjang, yang muat lebih sedikit, jadi angkanya mengecil."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Ukur dengan jengkalmu",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "tongkat",
+          "title": "Ganti panjang jengkalnya",
+          "caption": "<p>Papannya selalu 184&nbsp;cm.</p>",
+          "misi": [
+            {
+              "k": "sepuluh",
+              "t": "Buat hasil ukurnya lebih dari 10 jengkal"
+            },
+            {
+              "k": "delapan",
+              "t": "Cari jengkal yang pas 8 kali"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Mengukur adalah membandingkan"
         },
         {
           "type": "callout",
           "variant": "definisi",
-          "title": "Definisi Konseptual: Besaran, Satuan, dan Pelaporan Ilmiah",
-          "html": "<p><b>Besaran Fisis:</b> Sifat benda atau gejala alam yang dapat diukur secara objektif dan dinyatakan dengan angka serta satuan.</p>\n<p><b>Satuan Baku:</b> Nilai standar pembanding yang disepakati secara internasional dan tidak berubah oleh pengaruh lingkungan (sistem SI - <i>Système International d'Unités</i>).</p>\n<p><b>Pelaporan Ilmiah Pengukuran:</b> Setiap hasil ukur fisis selalu memiliki batas ketelitian dan wajib dilaporkan dalam format:</p>\n<div class=\"fc-display\">\n\\[ x = (x_0 \\pm \\Delta x) \\text{ Satuan} \\]\n</div>"
+          "title": "Mengukur",
+          "html": "<p>Membandingkan sesuatu dengan <b>satuan</b> yang sudah disepakati. Hasilnya selalu berupa angka dan satuan.</p>"
         },
         {
-          "type": "example",
-          "title": "Contoh Terpandu: Mendiagnosis Akibat Ketidakcocokan Satuan",
-          "question": "Sebuah eksperimen aerodinamika membutuhkan gaya dorong roket sebesar \\(F = 450 \\text{ N}\\). Seorang teknisi mengimpor aktuator yang menghasilkan gaya \\(100 \\text{ lbf}\\) (pound-force). Jika diketahui \\(1 \\text{ lbf} \\approx 4{,}448 \\text{ N}\\), apakah gaya aktuator tersebut mencukupi kebutuhan eksperimen?",
-          "steps": [
-            "Langkah 1 (Identifikasi Besaran dan Konversi): Gaya yang dibutuhkan adalah 450 N. Gaya aktuator adalah 100 lbf dengan faktor konversi \\(1\\text{ lbf} = 4{,}448\\text{ N}\\).",
-            "Langkah 2 (Lakukan Konversi Satuan ke SI): \\(F_{\\text{aktuator}} = 100 \\times 4{,}448\\text{ N} = 444{,}8\\text{ N}\\).",
-            "Langkah 3 (Bandingkan Nilai Fisis): Kebutuhan adalah 450 N, sedangkan aktuator hanya mampu memberikan 444,8 N (kurang 5,2 N).",
-            "Langkah 4 (Evaluasi Ilmiah): Aktuator tidak mencukupi kebutuhan eksperimen karena adanya defisit gaya sebesar 5,2 N."
-          ],
-          "answer": "Gaya aktuator adalah 444,8 N, sehingga TIDAK mencukupi kebutuhan eksperimen (kurang 5,2 N)."
+          "type": "text",
+          "html": "<p>Tulisan \"panjangnya 184\" belum berarti apa-apa. 184&nbsp;cm dan 184&nbsp;mm berbeda sepuluh kali lipat.</p>"
+        },
+        {
+          "type": "alur",
+          "title": "Dari benda sampai hasil ukur",
+          "items": [
+            {
+              "html": "Tentukan apa yang diukur, misalnya panjang"
+            },
+            {
+              "html": "Pilih alat yang satuannya baku"
+            },
+            {
+              "html": "Bandingkan benda dengan skala alat",
+              "penting": true
+            },
+            {
+              "html": "Tulis angka beserta satuannya"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Di dunia nyata",
+          "ikon": "globe",
+          "judul": "Satuan yang disepakati"
+        },
+        {
+          "type": "nyata",
+          "items": [
+            {
+              "judul": "Sekrup dan mur",
+              "ikon": "gir",
+              "html": "<p>Mur dari satu pabrik pas dengan baut dari pabrik lain karena keduanya dibuat dengan ukuran baku yang sama.</p>"
+            },
+            {
+              "judul": "Tera ulang di pasar",
+              "ikon": "timbangan",
+              "html": "<p>Timbangan pedagang diperiksa petugas secara berkala dengan anak timbangan baku. Dengan begitu satu kilogram di dua lapak berarti sama.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Mengapa definisi satuan standar SI di era modern (sejak redefinisi SI 2019) tidak lagi menggunakan artefak fisik buatan manusia (seperti batang silinder platina-iridium di Paris), melainkan dikaitkan dengan konstanta fundamental alam semesta?",
+          "question": "<p>Dua orang mengukur meja yang sama. Yang satu mendapat 6 jengkal, yang lain 7 jengkal. Penjelasan yang paling tepat adalah&nbsp;…</p>",
           "options": {
-            "A": "Karena artefak fisik mudah teroksidasi dan massanya dapat berubah sedikit seiring waktu akibat kontaminasi mikroskopis, sedangkan konstanta alam bernilai mutlak tetap di mana pun di alam semesta.",
-            "B": "Karena biaya perawatan artefak platina di brankas bawah tanah terlalu mahal bagi lembaga metrologi dunia.",
-            "C": "Karena batang platina hanya bisa diukur menggunakan sinar laser ultraviolet berdaya tinggi.",
-            "D": "Karena pemerintah Prancis menarik kembali hak pinjam pakai artefak internasional tersebut.",
-            "E": "Karena satuan SI modern hanya diperuntukkan bagi pengukuran fisika partikel subatomik."
+            "A": "salah satu pasti salah menghitung",
+            "B": "panjang mejanya berubah",
+            "C": "jengkal orang kedua lebih pendek",
+            "D": "jengkal orang kedua lebih panjang"
+          },
+          "answer": "C",
+          "hint": "Mejanya tetap. Apa yang berbeda?",
+          "explanation": "Makin pendek satuannya, makin banyak yang muat. Orang yang mendapat 7 punya jengkal lebih pendek."
+        },
+        {
+          "type": "check",
+          "question": "<p>Kelebihan meter berdasarkan cahaya dibandingkan batang platina adalah&nbsp;…</p>",
+          "options": {
+            "A": "bisa dibuat ulang di mana saja tanpa membawa batang aslinya",
+            "B": "satu meternya menjadi lebih panjang",
+            "C": "tidak memerlukan alat apa pun",
+            "D": "hanya berlaku di Prancis"
           },
           "answer": "A",
-          "explanation": "Jawaban yang tepat adalah A. Artefak fisik seperti purwarupa kilogram standar (IPK) terbukti mengalami fluktuasi massa sekitar 50 mikrogram selama 100 tahun akibat penyerapan gas atmosfer dan pembersihan kimia. Sejak Mei 2019, seluruh satuan SI (termasuk kilogram, meter, sekon, ampere, kelvin) didefinisikan berdasarkan konstanta fundamental alam (seperti kecepatan cahaya c, konstanta Planck h, muatan elementer e) yang nilainya kekal dan dapat direproduksi di laboratorium mana pun tanpa bergantung pada objek fisik tunggal. Opsi B, C, D, dan E tidak benar.",
-          "hint": "Pikirkan stabilitas jangka panjang: apakah logam buatan manusia bisa berubah massanya dibandingkan sifat dasar atom alam semesta?"
+          "hint": "Batang platina hanya ada di satu tempat dan bisa rusak.",
+          "explanation": "Kelajuan cahaya di ruang hampa sama di mana pun. Panjang satu meternya sengaja dipertahankan sedekat mungkin dengan batang lama."
         }
       ]
     },
     {
       "id": "besaran-satuan-dimensi",
-      "title": "Besaran Pokok, Besaran Turunan, dan Analisis Dimensi",
-      "kind": "artikel",
-      "duration": "6 menit",
+      "title": "Besaran dan Satuan",
+      "kind": "simulasi",
+      "duration": "13 menit",
+      "ringkas": "Sebuah wahana antariksa hilang di Mars karena dua tim memakai satuan yang berbeda.",
+      "pola": "sains",
+      "sampul": "gambar/orbiter.webp",
+      "skrip": "ukur",
+      "soal": [
+        [
+          1,
+          2,
+          14
+        ]
+      ],
       "blocks": [
         {
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Hilang karena satuan"
+        },
+        {
+          "type": "image",
+          "src": "gambar/orbiter.webp",
+          "alt": "Wahana antariksa dengan panel surya melintas di atas planet Mars",
+          "caption": "Ilustrasi. Bentuk wahananya disederhanakan.",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
+        },
+        {
           "type": "text",
-          "html": "<h3>Tujuh Besaran Pokok dan Arsitektur Dimensi</h3>\n<p>Seluruh fenomena mekanika, termodinamika, elektromagnetisme, dan optika di alam semesta dapat diuraikan menjadi kombinasi dari <b>tujuh besaran pokok</b> independen dalam Sistem Internasional (SI).</p>\n<p><b>Analisis Dimensi</b> adalah metode matematika kuat untuk menguji keabsahan rumus fisika, menemukan hubungan kesebandingan antarvariabel, dan menurunkan persamaan fisis baru tanpa harus melakukan eksperimen berulang-ulang.</p>"
+          "html": "<p>Pada September 1999, Mars Climate Orbiter hilang saat tiba di Mars. Sebagian perintahnya dikirim dalam satuan Inggris dan tidak diubah ke satuan metrik. Wahana itu seharusnya lewat 140–150&nbsp;km di atas Mars, tetapi masuk sampai sekitar <a href=\"https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1998-073A\">57&nbsp;km</a>.</p>"
         },
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Mengapa Satuan Standar Menyelamatkan Misi Antariksa?",
-          "html": "<p>Pada 23 September 1999, wahana antariksa <i>Mars Climate Orbiter</i> milik NASA senilai 125 juta dolar AS hancur berkeping-keping saat memasuki atmosfer Mars. Investigasi menemukan penyebab konyol: tim pendorong menggunakan satuan imperial (<i>pound-force</i>) sementara sistem navigasi membaca satuan metrik (<i>Newton</i>). Besaran dan analisis dimensi bukan sekadar hafalan tabel, melainkan bahasa universal sains agar setiap insinyur di dunia berbicara dalam parameter fisika yang persis sama.</p>"
+          "type": "tanya",
+          "html": "<p>Satuan apa yang dipakai bersama supaya hal ini tidak terulang?</p>"
         },
         {
-          "type": "callout",
-          "variant": "sejarah",
-          "title": "Kilas Balik Sejarah: Joseph Fourier dan Asas Homogenitas Dimensi",
-          "html": "<div class=\"history-meta\">\n  <span class=\"h-tag\">Tokoh: Joseph Fourier</span>\n  <span class=\"h-tag\">Tahun: 1822 M</span>\n  <span class=\"h-tag\">Krisis: Insiden bencana teknik di mana para ilmuwan mencampurkan satuan yang berbeda tanpa hukum konversi yang konsisten, berisiko fatal pada perhitungan jembatan dan kapal.</span>\n</div>\n<p>Fisikawan dan matematikawan Prancis <b>Joseph Fourier</b> menerbitkan mahakaryanya <i>Théorie analytique de la chaleur</i> pada tahun 1822. Fourier menyadari bahwa rumus fisika hanya dapat dianggap valid secara fisis jika kedua ruas persamaan memiliki dimensi dasar yang identik (<i>Asas Homogenitas Dimensi</i>). Prinsip ini memungkinkan fisikawan memeriksa kebenaran turunan rumus baru bahkan sebelum melakukan eksperimen laboratorium.</p>"
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Seberapa besar satu meter kubik?"
         },
         {
-          "type": "callout",
-          "variant": "definisi",
-          "title": "Definisi Konseptual: Tujuh Besaran Pokok SI dan Analisis Dimensi",
-          "html": "<p><b>Besaran Pokok</b> adalah besaran yang satuannya telah ditetapkan secara internasional melalui Sistem Satuan Internasional (SI) dan tidak diturunkan dari besaran lain (Panjang [L], Massa [M], Waktu [T], Kuat Arus Listrik [I], Suhu Termodinamika [\\(\\Theta\\)], Jumlah Zat [N], dan Intensitas Cahaya [J]). <b>Besaran Turunan</b> adalah besaran yang tersusun dari kombinasi perkalian atau pembagian besaran-besaran pokok. <b>Analisis Dimensi</b> adalah metode aljabar untuk menguji konsistensi persamaan fisis dan menurunkan hubungan antaranomali fisis.</p>"
+          "type": "tebak",
+          "id": "kubik",
+          "question": "<p>Kubus berisi 1 liter punya rusuk 10&nbsp;cm. Berapa liter air yang mengisi kubus dengan rusuk 1&nbsp;m?</p>",
+          "options": [
+            "10 liter",
+            "100 liter",
+            "1.000 liter"
+          ],
+          "benar": 2,
+          "terbukti": "Sepuluh kubus kecil ke kanan, sepuluh ke belakang, dan sepuluh ke atas: \\(10 \\times 10 \\times 10 = 1.000\\).",
+          "meleset": "Panjang, lebar, dan tingginya masing-masing memuat 10 kubus kecil, jadi \\(10 \\times 10 \\times 10 = 1.000\\) liter."
         },
         {
-          "type": "callout",
-          "variant": "rumus",
-          "title": "Formulasi Dimensi Besaran Turunan dan Asas Homogenitas",
-          "html": "<div class=\"fc-display\">\n\\[ [X] = [M]^a [L]^b [T]^c [I]^d [\\Theta]^e [N]^f [J]^g \\]\n</div>\n<table class=\"var-table\">\n  <thead><tr><th>Simbol</th><th>Besaran / Parameter</th><th>Satuan / Domain</th></tr></thead>\n  <tbody>\n    <tr><td class=\"sym\">[X]</td><td>Dimensi besaran turunan fisika</td><td class=\"unit\">Tanpa satuan (simbol dimensi)</td></tr>\n    <tr><td class=\"sym\">[M], [L], [T]</td><td>Dimensi pokok massa (kg), panjang (m), dan waktu (s)</td><td class=\"unit\">SI Fundamental</td></tr>\n    <tr><td class=\"sym\">a, b, c</td><td>Eksponen pangkat dimensi</td><td class=\"unit\">Bilangan rasional</td></tr>\n  </tbody>\n</table>\n<p style=\"margin-top:10px;\"><small><b>Catatan Kunci:</b> Suatu persamaan fisika A = B + C hanya sah secara fisis jika dan hanya jika [A] = [B] = [C].</small></p>"
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Pilah besarannya",
+          "utama": true
+        },
+        {
+          "type": "text",
+          "html": "<p><b>Besaran</b> adalah sesuatu yang bisa diukur. Ada yang satuannya berdiri sendiri, ada yang tersusun dari satuan lain.</p>"
+        },
+        {
+          "type": "alat",
+          "nama": "pilah",
+          "title": "Pokok atau turunan?",
+          "misi": [
+            {
+              "k": "habis",
+              "t": "Kelompokkan kedelapan besaran"
+            },
+            {
+              "k": "bersih",
+              "t": "Kelompokkan semuanya tanpa salah sekali pun"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Tujuh besaran pokok"
+        },
+        {
+          "type": "text",
+          "html": "<p>Dunia sains memakai Satuan Internasional, disingkat <b>SI</b>. Dasarnya <a href=\"https://www.bipm.org/en/measurement-units/si-base-units\">tujuh besaran pokok</a>.</p>\n<table><thead><tr><th>Besaran pokok</th><th>Satuan SI</th><th class=\"tengah\">Lambang</th></tr></thead><tbody><tr><td>Panjang</td><td>meter</td><td class=\"tengah\">m</td></tr><tr><td>Massa</td><td>kilogram</td><td class=\"tengah\">kg</td></tr><tr><td>Waktu</td><td>sekon</td><td class=\"tengah\">s</td></tr><tr><td>Kuat arus listrik</td><td>ampere</td><td class=\"tengah\">A</td></tr><tr><td>Suhu mutlak</td><td>kelvin</td><td class=\"tengah\">K</td></tr><tr><td>Intensitas cahaya</td><td>candela</td><td class=\"tengah\">cd</td></tr><tr><td>Jumlah zat</td><td>mol</td><td class=\"tengah\">mol</td></tr></tbody></table>\n<p>Selain ketujuhnya disebut <b>besaran turunan</b>. Satuannya tersusun dari satuan pokok, misalnya luas (m²), kecepatan (m/s), gaya (newton, yaitu kg·m/s²), tekanan, dan tegangan listrik.</p>"
+        },
+        {
+          "type": "h",
+          "level": 3,
+          "text": "Awalan satuan"
+        },
+        {
+          "type": "text",
+          "html": "<table><thead><tr><th>Awalan</th><th class=\"tengah\">Lambang</th><th class=\"tengah\">Artinya</th></tr></thead><tbody><tr><td>kilo</td><td class=\"tengah\">k</td><td class=\"tengah\">\\(10^{3}\\)</td></tr><tr><td>senti</td><td class=\"tengah\">c</td><td class=\"tengah\">\\(10^{-2}\\)</td></tr><tr><td>mili</td><td class=\"tengah\">m</td><td class=\"tengah\">\\(10^{-3}\\)</td></tr><tr><td>mikro</td><td class=\"tengah\">\\(\\mu\\)</td><td class=\"tengah\">\\(10^{-6}\\)</td></tr><tr><td>nano</td><td class=\"tengah\">n</td><td class=\"tengah\">\\(10^{-9}\\)</td></tr></tbody></table>"
+        },
+        {
+          "type": "h",
+          "level": 3,
+          "text": "Notasi ilmiah"
+        },
+        {
+          "type": "text",
+          "html": "<p>Bilangan yang sangat kecil atau sangat besar ditulis \\(a \\times 10^n\\), dengan satu angka bukan nol di depan koma.</p>"
+        },
+        {
+          "type": "alat",
+          "nama": "koma",
+          "title": "Geser komanya",
+          "caption": "<p>Setiap komanya bergeser satu langkah, pangkat sepuluhnya ikut berubah supaya nilainya tetap.</p>",
+          "misi": [
+            {
+              "k": "rambut",
+              "t": "Tulis tebal rambut dalam notasi ilmiah"
+            },
+            {
+              "k": "bumi",
+              "t": "Tulis jari-jari Bumi dalam notasi ilmiah"
+            },
+            {
+              "k": "kertas",
+              "t": "Tulis tebal kertas dalam notasi ilmiah"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Sumber angkanya: <a href=\"https://hypertextbook.com/facts/1999/BrianLey.shtml\">tebal rambut</a> (17–181 \\(\\mu\\)m, tergantung orangnya) dan <a href=\"https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html\">jari-jari Bumi</a>.</p>"
         },
         {
           "type": "example",
-          "title": "Contoh Terpandu: Membuktikan Kesetaraan Dimensi Usaha dan Energi Kinetik",
-          "question": "Buktikan melalui analisis dimensi bahwa besaran Usaha (\\(W = F \\cdot s\\)) memiliki dimensi yang setara dengan Energi Kinetik (\\(E_k = \\frac{1}{2} m v^2\\))!",
+          "title": "Contoh soal",
+          "question": "<p>Sebuah bakteri panjangnya 1.200 nm. Tulis dalam meter dengan notasi ilmiah.</p>",
           "steps": [
-            "Langkah 1 (Dimensi Usaha): Usaha = Gaya \\(\\times\\) Perpindahan. Gaya \\(F = m \\cdot a \\to [M][L][T]^{-2}\\). Perpindahan \\(s \\to [L]\\). Maka: \\([W] = [M][L][T]^{-2} \\cdot [L] = [M][L]^2[T]^{-2}\\).",
-            "Langkah 2 (Dimensi Energi Kinetik): Konstanta angka \\(\\frac{1}{2}\\) tidak berdimensi (tak bersatuan). Massa \\(m \\to [M]\\). Kecepatan \\(v \\to [L][T]^{-1}\\). Maka: \\([E_k] = [M] \\cdot ([L][T]^{-1})^2 = [M][L]^2[T]^{-2}\\).",
-            "Langkah 3 (Simpulan): Karena \\([W] = [E_k] = [M][L]^2[T]^{-2}\\), terbukti bahwa Usaha dan Energi adalah besaran fisika sejenis yang setara (Teorema Usaha-Energi)."
+            "Nano berarti \\(10^{-9}\\), jadi panjangnya \\(1.200 \\times 10^{-9}\\) m.",
+            "Tulis 1.200 sebagai \\(1{,}2 \\times 10^{3}\\).",
+            "Jumlahkan pangkatnya: \\(1{,}2 \\times 10^{3} \\times 10^{-9} = 1{,}2 \\times 10^{-6}\\)."
           ],
-          "answer": "Kedua besaran terbukti memiliki dimensi yang identik, yaitu \\([M][L]^2[T]^{-2}\\) dengan satuan joule (\\(\\text{kg}\\cdot\\text{m}^2/\\text{s}^2\\))."
+          "answer": "\\(1{,}2 \\times 10^{-6}\\) m"
+        },
+        {
+          "type": "example",
+          "title": "Contoh soal",
+          "question": "<p>Sebuah gelas berisi 200&nbsp;mL air. Berapa meter kubik?</p>",
+          "steps": [
+            "Satu liter sama dengan \\(10^{-3}\\) m³, dan satu mililiter sama dengan \\(10^{-6}\\) m³.",
+            "\\(200 \\times 10^{-6} = 2 \\times 10^{-4}\\)."
+          ],
+          "answer": "\\(2 \\times 10^{-4}\\) m³"
+        },
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "Catatan buku",
+          "html": "<p>Tabel 1.1 di halaman 7 menulis lambang candela dengan Cd. Lambang yang benar cd, huruf kecil semua.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Sebuah pegas bergetar dengan periode \\(T\\). Diberikan rumus \\(T = 2\\pi \\sqrt{\\frac{m}{k}}\\), di mana \\(m\\) adalah massa beban ([M]) dan \\(T\\) adalah waktu ([T]). Manakah dimensi dari konstanta pegas \\(k\\)?",
+          "question": "<p>Kelompok yang semuanya besaran turunan adalah&nbsp;…</p>",
           "options": {
-            "A": "[M][L][T]^-2",
-            "B": "[M][T]^-2",
-            "C": "[M][L]^-1[T]^-2",
-            "D": "[M][L]^2[T]^-1",
-            "E": "[L][T]^-1"
+            "A": "volume, gaya, dan kecepatan",
+            "B": "panjang, luas, dan volume",
+            "C": "massa, waktu, dan gaya",
+            "D": "suhu mutlak, jumlah zat, dan kecepatan"
+          },
+          "answer": "A",
+          "hint": "Satu besaran pokok saja sudah menggugurkan pilihannya.",
+          "explanation": "Volume (m³), gaya (kg·m/s²), dan kecepatan (m/s) tersusun dari satuan lain. Panjang, massa, waktu, suhu mutlak, dan jumlah zat adalah besaran pokok."
+        },
+        {
+          "type": "check",
+          "question": "<p>Tebal selembar plastik 45 \\(\\mu\\)m. Dalam meter dengan notasi ilmiah, tebalnya&nbsp;…</p>",
+          "options": {
+            "A": "\\(4{,}5 \\times 10^{-7}\\) m",
+            "B": "\\(4{,}5 \\times 10^{-6}\\) m",
+            "C": "\\(4{,}5 \\times 10^{-5}\\) m",
+            "D": "\\(45 \\times 10^{-5}\\) m"
+          },
+          "answer": "C",
+          "hint": "Mikro berarti \\(10^{-6}\\), dan 45 sama dengan \\(4{,}5 \\times 10^{1}\\).",
+          "explanation": "\\(45 \\times 10^{-6} = 4{,}5 \\times 10^{1} \\times 10^{-6} = 4{,}5 \\times 10^{-5}\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Botol minum berisi 600&nbsp;mL. Isinya sama dengan&nbsp;…</p>",
+          "options": {
+            "A": "\\(6 \\times 10^{-1}\\) m³",
+            "B": "\\(6 \\times 10^{-2}\\) m³",
+            "C": "\\(6 \\times 10^{-3}\\) m³",
+            "D": "\\(6 \\times 10^{-4}\\) m³"
+          },
+          "answer": "D",
+          "hint": "Satu mililiter sama dengan \\(10^{-6}\\) m³.",
+          "explanation": "\\(600 \\times 10^{-6} = 6 \\times 10^{2} \\times 10^{-6} = 6 \\times 10^{-4}\\). Pilihan \\(6 \\times 10^{-1}\\) adalah nilainya dalam liter."
+        }
+      ]
+    },
+    {
+      "id": "dimensi",
+      "title": "Dimensi",
+      "kind": "simulasi",
+      "duration": "10 menit",
+      "ringkas": "Tanpa menghitung apa pun, kamu bisa menemukan rumus yang pasti salah.",
+      "pola": "sains",
+      "sampul": "gambar/balok-mlt.webp",
+      "skrip": "ukur",
+      "soal": [
+        [
+          12,
+          16
+        ]
+      ],
+      "blocks": [
+        {
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Rumus mana yang pasti salah?"
+        },
+        {
+          "type": "image",
+          "src": "gambar/balok-mlt.webp",
+          "alt": "Balok kayu bertanda M dan L di atas papan, dengan dua balok T di bawahnya",
+          "caption": "Ilustrasi. Massa kali panjang, dibagi waktu dua kali.",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Kamu lupa rumus jarak untuk benda yang dipercepat dari keadaan diam. Di catatanmu ada dua coretan: \\(s = \\frac12 at\\) dan \\(s = \\frac12 at^2\\).</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Bisakah yang salah ditemukan tanpa percobaan?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Periksa satuannya"
+        },
+        {
+          "type": "tebak",
+          "id": "satuan-rumus",
+          "question": "<p>Percepatan \\(a\\) bersatuan m/s² dan waktu \\(t\\) bersatuan s. Satuan \\(at\\) adalah&nbsp;…</p>",
+          "options": [
+            "m",
+            "m/s",
+            "m/s³"
+          ],
+          "benar": 1,
+          "terbukti": "Satu s mencoret satu s di penyebut. Hasilnya m/s, satuan kecepatan. Jadi \\(\\frac12 at\\) tidak mungkin sebuah jarak.",
+          "meleset": "\\(\\text{m/s}^2 \\times \\text{s} = \\text{m/s}\\). Itu satuan kecepatan, jadi \\(\\frac12 at\\) tidak mungkin sebuah jarak."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Susun dimensinya",
+          "utama": true
+        },
+        {
+          "type": "text",
+          "html": "<p>Dimensi menunjukkan sebuah besaran tersusun dari besaran pokok apa saja. Massa ditulis \\([\\mathrm{M}]\\), panjang \\([\\mathrm{L}]\\), dan waktu \\([\\mathrm{T}]\\).</p>"
+        },
+        {
+          "type": "alat",
+          "nama": "dimensi",
+          "title": "Dari rumus ke dimensi",
+          "caption": "<p>Kecepatan adalah jarak dibagi waktu, jadi dimensinya \\([\\mathrm{L}][\\mathrm{T}]^{-1}\\). Lanjutkan dari sana.</p>",
+          "misi": [
+            {
+              "k": "percepatan",
+              "t": "Susun dimensi percepatan"
+            },
+            {
+              "k": "gaya",
+              "t": "Susun dimensi gaya"
+            },
+            {
+              "k": "daya",
+              "t": "Susun dimensi daya"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Tulis rumusnya, ganti dengan dimensi"
+        },
+        {
+          "type": "text",
+          "html": "<table><thead><tr><th>Besaran</th><th>Rumus</th><th>Satuan SI</th><th>Dimensi</th></tr></thead><tbody><tr><td>Luas</td><td>panjang dikali lebar</td><td>m²</td><td>\\([\\mathrm{L}]^{2}\\)</td></tr><tr><td>Massa jenis</td><td>massa : volume</td><td>kg/m³</td><td>\\([\\mathrm{M}][\\mathrm{L}]^{-3}\\)</td></tr><tr><td>Kecepatan</td><td>jarak : waktu</td><td>m/s</td><td>\\([\\mathrm{L}][\\mathrm{T}]^{-1}\\)</td></tr><tr><td>Percepatan</td><td>kecepatan : waktu</td><td>m/s²</td><td>\\([\\mathrm{L}][\\mathrm{T}]^{-2}\\)</td></tr><tr><td>Gaya</td><td>massa dikali percepatan</td><td>kg·m/s²</td><td>\\([\\mathrm{M}][\\mathrm{L}][\\mathrm{T}]^{-2}\\)</td></tr><tr><td>Usaha</td><td>gaya dikali jarak</td><td>\\(\\text{kg}\\cdot\\text{m}^2/\\text{s}^2\\)</td><td>\\([\\mathrm{M}][\\mathrm{L}]^{2}[\\mathrm{T}]^{-2}\\)</td></tr></tbody></table>"
+        },
+        {
+          "type": "example",
+          "title": "Contoh soal",
+          "question": "<p>Tentukan dimensi momentum, yaitu massa dikali kecepatan.</p>",
+          "steps": [
+            "Dimensi massa \\([\\mathrm{M}]\\), dan dimensi kecepatan \\([\\mathrm{L}][\\mathrm{T}]^{-1}\\).",
+            "Kalikan keduanya: \\([\\mathrm{M}][\\mathrm{L}][\\mathrm{T}]^{-1}\\)."
+          ],
+          "answer": "\\([\\mathrm{M}][\\mathrm{L}][\\mathrm{T}]^{-1}\\)"
+        },
+        {
+          "type": "text",
+          "html": "<p>Kalau penyebutnya punya pangkat, pangkatnya dikurangkan. Misalnya \\([\\mathrm{L}]\\) dibagi \\([\\mathrm{L}]^{3}\\) menjadi \\([\\mathrm{L}]^{-2}\\).</p>"
+        },
+        {
+          "type": "h",
+          "level": 3,
+          "text": "Mencari satuan sebuah konstanta"
+        },
+        {
+          "type": "text",
+          "html": "<p>Dua ruas persamaan harus punya satuan yang sama. Jadi satuan yang belum diketahui bisa dicari.</p>"
+        },
+        {
+          "type": "example",
+          "title": "Contoh soal",
+          "question": "<p>Gaya pegas memenuhi \\(F = kx\\), dengan \\(F\\) gaya (N) dan \\(x\\) pertambahan panjang (m). Apa satuan \\(k\\) dalam satuan pokok SI?</p>",
+          "steps": [
+            "Sendirikan konstantanya: \\(k = \\dfrac{F}{x}\\).",
+            "Tulis newton sebagai kg·m/s².",
+            "Bagi dengan m. Satu m tercoret, sisanya kg/s²."
+          ],
+          "answer": "kg/s²"
+        },
+        {
+          "type": "callout",
+          "variant": "awas",
+          "title": "Dimensi benar belum tentu rumusnya benar",
+          "html": "<p>Analisis dimensi tidak bisa memeriksa bilangan seperti \\(\\frac12\\). Rumus \\(s = at^2\\) dimensinya cocok, padahal angka setengahnya hilang.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Energi kinetik dirumuskan \\(E = \\frac12 mv^2\\). Bentuk dimensinya adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\([\\mathrm{M}][\\mathrm{L}][\\mathrm{T}]^{-1}\\)",
+            "B": "\\([\\mathrm{M}][\\mathrm{L}][\\mathrm{T}]^{-2}\\)",
+            "C": "\\([\\mathrm{M}][\\mathrm{L}]^{2}[\\mathrm{T}]^{-2}\\)",
+            "D": "\\([\\mathrm{M}][\\mathrm{L}]^{2}[\\mathrm{T}]^{-3}\\)"
+          },
+          "answer": "C",
+          "hint": "Kuadratkan dimensi kecepatan, lalu kalikan dengan \\([\\mathrm{M}]\\).",
+          "explanation": "Kuadrat dari \\([\\mathrm{L}][\\mathrm{T}]^{-1}\\) adalah \\([\\mathrm{L}]^{2}[\\mathrm{T}]^{-2}\\). Dikali \\([\\mathrm{M}]\\) menjadi \\([\\mathrm{M}][\\mathrm{L}]^{2}[\\mathrm{T}]^{-2}\\), sama dengan dimensi usaha. Bilangan \\(\\frac12\\) tidak punya dimensi."
+        },
+        {
+          "type": "check",
+          "question": "<p>Hambatan pada bola kecil yang bergerak pelan di dalam minyak memenuhi \\(F = bv\\), dengan \\(F\\) gaya dan \\(v\\) kecepatan. Satuan \\(b\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "kg·m",
+            "B": "kg/s",
+            "C": "kg/m",
+            "D": "kg·m/s"
           },
           "answer": "B",
-          "explanation": "Jawaban yang tepat adalah B. Dari rumus \\(T = 2\\pi \\sqrt{\\frac{m}{k}}\\), kuadratkan kedua ruas: \\(T^2 = 4\\pi^2 \\frac{m}{k} \\to k = 4\\pi^2 \\frac{m}{T^2}\\). Karena \\(4\\pi^2\\) tidak berdimensi, maka dimensi \\([k] = \\frac{[m]}{[T^2]} = \\frac{[M]}{[T]^2} = [M][T]^{-2}\\). Opsi A adalah dimensi gaya, opsi C adalah dimensi tekanan, dan opsi E adalah kecepatan.",
-          "hint": "Kuadratkan rumus periode terlebih dahulu untuk mengisolasi k, lalu masukkan lambang dimensi massa dan waktu."
+          "hint": "\\(b = F : v\\). Tulis newton dalam satuan pokok.",
+          "explanation": "kg·m/s² dibagi m/s sama dengan kg/s. Meternya tercoret, dan satu sekon juga tercoret."
+        },
+        {
+          "type": "check",
+          "question": "<p>Di antara rumus luas permukaan bola berikut, yang pasti salah menurut dimensinya adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(A = 4\\pi r^2\\)",
+            "B": "\\(A = \\pi r^2\\)",
+            "C": "\\(A = 2\\pi r^2\\)",
+            "D": "\\(A = 4\\pi r^3\\)"
+          },
+          "answer": "D",
+          "hint": "Luas berdimensi \\([\\mathrm{L}]^{2}\\).",
+          "explanation": "\\(r^3\\) berdimensi \\([\\mathrm{L}]^{3}\\), yaitu volume. Rumus kedua dan ketiga juga keliru untuk bola, tetapi analisis dimensi tidak bisa menunjukkannya."
         }
       ]
     },
     {
       "id": "alat-ukur-panjang-presisi",
-      "title": "Membaca Alat Ukur Panjang: Jangka Sorong dan Mikrometer Sekrup",
-      "kind": "artikel",
-      "duration": "7 menit",
+      "title": "Jangka Sorong dan Mikrometer",
+      "kind": "simulasi",
+      "duration": "12 menit",
+      "ringkas": "Mistar berhenti di satu milimeter. Dua alat ini membaca sepersepuluh sampai seperseratusnya.",
+      "pola": "sains",
+      "sampul": "gambar/bengkel.webp",
+      "skrip": "ukur",
+      "soal": [
+        [
+          3,
+          7,
+          19
+        ]
+      ],
       "blocks": [
         {
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Selisih yang tidak terlihat mistar"
+        },
+        {
+          "type": "image",
+          "src": "gambar/bengkel.webp",
+          "alt": "Jangka sorong menjepit baut di meja kerja, dengan mikrometer di belakangnya",
+          "caption": "Ilustrasi. Jangka sorong di depan, mikrometer sekrup di belakang.",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
+        },
+        {
           "type": "text",
-          "html": "<h3>Pengukuran Panjang Presisi Tinggi</h3>\n<p>Mistar kayu biasa hanya memiliki batas ketelitian 1 mm (skala terkecil 1 mm dengan ketidakpastian 0,5 mm). Untuk pekerjaan rekayasa mesin, optik, dan fisika presisi, kita membutuhkan alat ukur dengan resolusi jauh lebih tinggi: <b>Jangka Sorong (Vernier Caliper)</b> dan <b>Mikrometer Sekrup (Micrometer Screw Gauge)</b>.</p>"
+          "html": "<p>Sebuah baut terasa longgar di lubangnya. Dengan mistar, diameter keduanya sama-sama terbaca 9&nbsp;mm.</p>"
         },
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Celah Mikro Piston Silinder Mesin Mobil Balap",
-          "html": "<p>Pada mesin mobil Formula 1, celah antara dinding piston dan silinder mesin hanya boleh berjarak sekitar 0,02 mm (seperempat tebal rambut manusia). Jika celah terlalu besar 0,05 mm saja, tekanan kompresi bocor dan tenaga mesin hilang drastis. Jika terlalu sempit, mesin akan macet terkunci saat memuai akibat panas. Membaca jangka sorong dan mikrometer sekrup dengan teliti adalah kompetensi mutlak yang membedakan rakitan mesin awam dengan mesin presisi tingkat tinggi.</p>"
+          "type": "tanya",
+          "html": "<p>Bagaimana membaca bagian yang lebih kecil dari satu milimeter?</p>"
         },
         {
-          "type": "callout",
-          "variant": "sejarah",
-          "title": "Kilas Balik Sejarah: Penemuan Skala Nonius Pierre Vernier dan Mikrometer Sekrup",
-          "html": "<div class=\"history-meta\">\n  <span class=\"h-tag\">Tokoh: Pierre Vernier & William Gascoigne</span>\n  <span class=\"h-tag\">Tahun: 1631–1638 M</span>\n  <span class=\"h-tag\">Krisis: Mistar kayu biasa hanya memiliki skala terkecil 1 mm, membuat para perajin senjata dan insinyur mesin tidak dapat membuat komponen mekanik presisi yang kedap gas atau uap.</span>\n</div>\n<p>Pada tahun 1631, matematikawan Prancis <b>Pierre Vernier</b> menemukan skala geser pembagi fraksi (dikenal sebagai <i>Vernier caliper</i> atau jangka sorong) yang memanfaatkan perbedaan selisih pembagian garis mata. Tujuh tahun kemudian (1638), astronom Inggris <b>William Gascoigne</b> menciptakan mikrometer dengan memanfaatkan ulir sekrup presisi untuk mengukur diameter sudut bintang-bintang di teleskop.</p>"
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Garis yang berimpit"
         },
         {
-          "type": "callout",
-          "variant": "definisi",
-          "title": "Definisi Konseptual: Prinsip Nonius Geser dan Ulir Diferensial",
-          "html": "<p>Pengukuran presisi menggunakan jangka sorong memadukan <b>Skala Utama (SU)</b> yang menunjukkan milimeter utuh dan <b>Skala Nonius (SN)</b> yang menunjukkan fraksi milimeter terkecil yang berimpit tegak lurus dengan garis skala utama. Ketelitian jangka sorong bernilai 0,05 mm atau 0,02 mm, sedangkan mikrometer sekrup menggunakan prinsip kemajuan ulir pitch 0,5 mm per putaran penuh dengan 50 skala putar (ketelitian 0,01 mm).</p>"
+          "type": "tebak",
+          "id": "nonius",
+          "question": "<p>Skala nonius punya 10 bagian yang panjang seluruhnya 9&nbsp;mm. Berapa panjang satu bagiannya?</p>",
+          "options": [
+            "1&nbsp;mm",
+            "0,9&nbsp;mm",
+            "0,1&nbsp;mm"
+          ],
+          "benar": 1,
+          "terbukti": "Tiap bagian nonius 0,1&nbsp;mm lebih pendek dari satu milimeter. Selisih kecil itulah yang dipakai untuk membaca.",
+          "meleset": "\\(9 : 10 = 0{,}9\\) mm. Jadi tiap bagian nonius 0,1&nbsp;mm lebih pendek dari satu milimeter, dan selisih itulah yang dibaca."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Jepit, lalu baca",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "sorong",
+          "title": "Jangka sorong",
+          "caption": "<p>Rapatkan rahangnya, lalu cari garis nonius yang lurus dengan garis di atasnya.</p>",
+          "misi": [
+            {
+              "k": "baut",
+              "t": "Ukur diameter baut"
+            },
+            {
+              "k": "kelereng",
+              "t": "Ukur diameter kelereng"
+            },
+            {
+              "k": "pipa",
+              "t": "Ukur diameter luar pipa"
+            }
+          ]
+        },
+        {
+          "type": "alat",
+          "nama": "mikrometer",
+          "title": "Mikrometer sekrup",
+          "caption": "<p>Perhatikan garis di bawah garis tengah: itu setengah milimeter.</p>",
+          "misi": [
+            {
+              "k": "kawat",
+              "t": "Ukur diameter kawat"
+            },
+            {
+              "k": "pelat",
+              "t": "Ukur tebal pelat"
+            },
+            {
+              "k": "mur",
+              "t": "Ukur tebal mur"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Skala utama ditambah skala kecil"
         },
         {
           "type": "callout",
           "variant": "rumus",
-          "title": "Formulasi Pembacaan Hasil Pengukuran Presisi",
-          "html": "<div class=\"fc-display\">\n\\[ x = x_{\\text{utama}} + (n_{\\text{nonius}} \\times \\Delta x_{\\text{instrumen}}) \\]\n</div>\n<table class=\"var-table\">\n  <thead><tr><th>Simbol</th><th>Besaran / Parameter</th><th>Satuan / Domain</th></tr></thead>\n  <tbody>\n    <tr><td class=\"sym\"><i>x</i></td><td>Hasil total pembacaan besaran panjang</td><td class=\"unit\">milimeter (mm)</td></tr>\n    <tr><td class=\"sym\">\\(x_{\\text{utama}}\\)</td><td>Nilai skala utama sebelum titik nol nonius</td><td class=\"unit\">milimeter (mm)</td></tr>\n    <tr><td class=\"sym\">\\(n_{\\text{nonius}}\\)</td><td>Garis skala nonius yang berimpit lurus dengan skala utama</td><td class=\"unit\">Skala integer</td></tr>\n    <tr><td class=\"sym\">\\(\\Delta x_{\\text{instrumen}}\\)</td><td>Nilai skala terkecil (ketelitian) alat ukur</td><td class=\"unit\">mm (0,05 mm / 0,01 mm)</td></tr>\n  </tbody>\n</table>\n<p style=\"margin-top:10px;\"><small><b>Catatan Kunci:</b> Selalu periksa dan kurangkan kesalahan titik nol (zero error) sebelum mencatat hasil akhir pembacaan.</small></p>"
+          "title": "Membaca hasilnya",
+          "html": "\\[\\text{jangka sorong} = \\text{utama} + n \\times 0{,}1 \\text{ mm}\\]\n\\[\\text{mikrometer} = \\text{utama} + n \\times 0{,}01 \\text{ mm}\\]\n<p>\\(n\\) adalah nomor garis nonius yang berimpit, atau angka skala putar yang segaris dengan garis tengah.</p>"
+        },
+        {
+          "type": "text",
+          "html": "<ul><li><b>Jangka sorong:</b> skala utamanya dibaca tepat <i>sebelum</i> angka nol nonius.</li><li><b>Mikrometer:</b> satu putaran penuh 50 bagian, sama dengan 0,5&nbsp;mm. Skala utamanya dibaca sampai garis terakhir yang sudah terlewati, termasuk garis setengah milimeter.</li></ul>"
         },
         {
           "type": "example",
-          "title": "Contoh Terpandu: Membaca Hasil Ukur Jangka Sorong",
-          "question": "Pengukuran diameter sebuah silinder logam dengan jangka sorong (NST = 0,1 mm) menunjukkan: garis nol skala nonius berada setelah angka 3,4 cm pada skala utama. Garis skala nonius yang berimpit tegak lurus dengan garis skala utama adalah garis ke-6. Tentukan hasil pembacaan diameter silinder beserta nilai ketidakpastiannya!",
+          "title": "Contoh soal",
+          "question": "<p>Nol nonius jangka sorong berada di antara 3,4&nbsp;cm dan 3,5&nbsp;cm. Garis nonius ke-8 berimpit. Berapa hasilnya?</p>",
           "steps": [
-            "Langkah 1 (Baca Skala Utama): Garis 0 nonius berada setelah 3,4 cm \\(\\to\\) Skala Utama = 3,4 cm = 34,0 mm.",
-            "Langkah 2 (Baca Skala Nonius): Garis yang berimpit tegak lurus adalah ke-6 \\(\\to\\) Skala Nonius = \\(6 \\times 0{,}1\\text{ mm} = 0{,}6\\text{ mm} = 0{,}06\\text{ cm}\\).",
-            "Langkah 3 (Jumlahkan Hasil Pengukuran): \\(x_0 = 3{,}4\\text{ cm} + 0{,}06\\text{ cm} = 3{,}46\\text{ cm} = 34{,}6\\text{ mm}\\).",
-            "Langkah 4 (Hitung Ketidakpastian): \\(\\Delta x = \\frac{1}{2} \\times 0{,}1\\text{ mm} = 0{,}05\\text{ mm} = 0{,}005\\text{ cm}\\)."
+            "Skala utama: 3,4&nbsp;cm = 34&nbsp;mm.",
+            "Skala nonius: \\(8 \\times 0{,}1 = 0{,}8\\) mm.",
+            "Jumlahkan: \\(34 + 0{,}8 = 34{,}8\\) mm."
           ],
-          "answer": "Hasil pengukuran dilaporkan sebagai: \\(x = (3{,}460 \\pm 0{,}005) \\text{ cm}\\) atau \\(x = (34{,}60 \\pm 0{,}05) \\text{ mm}\\)."
+          "answer": "34,8&nbsp;mm atau 3,48&nbsp;cm"
+        },
+        {
+          "type": "example",
+          "title": "Contoh soal",
+          "question": "<p>Tepi selubung mikrometer sudah melewati garis 5&nbsp;mm dan garis setengah sesudahnya. Angka 12 segaris dengan garis tengah. Berapa hasilnya?</p>",
+          "steps": [
+            "Skala utama: \\(5 + 0{,}5 = 5{,}5\\) mm.",
+            "Skala putar: \\(12 \\times 0{,}01 = 0{,}12\\) mm.",
+            "Jumlahkan: \\(5{,}5 + 0{,}12 = 5{,}62\\) mm."
+          ],
+          "answer": "5,62&nbsp;mm"
+        },
+        {
+          "type": "h",
+          "level": 3,
+          "text": "Alat mana yang dipilih?"
+        },
+        {
+          "type": "text",
+          "html": "<table><thead><tr><th>Alat</th><th class=\"tengah\">Ketelitian</th><th>Cocok untuk</th></tr></thead><tbody><tr><td>Meteran pita</td><td class=\"tengah\">1&nbsp;mm</td><td>Panjang ruangan, lingkar badan</td></tr><tr><td>Mistar</td><td class=\"tengah\">1&nbsp;mm</td><td>Panjang buku</td></tr><tr><td>Jangka sorong</td><td class=\"tengah\">0,1&nbsp;mm</td><td>Diameter luar, diameter dalam, dan kedalaman lubang</td></tr><tr><td>Mikrometer</td><td class=\"tengah\">0,01&nbsp;mm</td><td>Tebal benda tipis yang bisa dijepit</td></tr></tbody></table>\n<p>Batang tipis di ujung jangka sorong keluar saat rahangnya dibuka. Batang itulah yang dimasukkan ke lubang untuk mengukur kedalamannya. Sebagian jangka sorong punya nonius lebih rapat, dengan ketelitian 0,05 atau 0,02&nbsp;mm.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Sebuah mikrometer sekrup menunjukkan skala utama pada selubung tetap sebesar 4,5 mm. Pada skala putar (thimble), garis ke-38 berimpit lurus dengan garis horizontal skala utama. Berapakah hasil pembacaan tebal pelat logam tersebut?",
+          "question": "<p>Kamu perlu mengetahui diameter bagian dalam sebuah cincin sampai 0,1&nbsp;mm. Alat yang tepat adalah&nbsp;…</p>",
           "options": {
-            "A": "4,38 mm",
-            "B": "4,538 mm",
-            "C": "4,88 mm",
-            "D": "5,38 mm",
-            "E": "4,038 mm"
+            "A": "jangka sorong",
+            "B": "mikrometer sekrup",
+            "C": "mistar",
+            "D": "meteran pita"
           },
-          "answer": "C",
-          "explanation": "Jawaban yang tepat adalah C. Skala Utama = 4,50 mm. Skala Putar = 38 bagian \\(\\times\\) 0,01 mm = 0,38 mm. Hasil pembacaan total = 4,50 mm + 0,38 mm = 4,88 mm. Opsi A keliru karena mengabaikan skala setengah milimeter (0,5 mm) pada skala utama. Opsi B dan E adalah kesalahan perhitungan tempat desimal.",
-          "hint": "Jumlahkan skala utama (4,5 mm) dengan hasil perkalian skala putar (38 x 0,01 mm = 0,38 mm)."
+          "answer": "A",
+          "hint": "Alatnya harus bisa menekan dinding cincin dari dalam.",
+          "explanation": "Rahang atas jangka sorong bisa dimasukkan ke dalam cincin. Mikrometer lebih teliti, tetapi hanya bisa menjepit dari luar."
+        },
+        {
+          "type": "check",
+          "question": "<p>Skala utama mikrometer menunjukkan 7&nbsp;mm, dan garis setengah sesudahnya belum terlihat. Skala putarnya 38. Hasilnya&nbsp;…</p>",
+          "options": {
+            "A": "7,038&nbsp;mm",
+            "B": "7,38&nbsp;mm",
+            "C": "7,88&nbsp;mm",
+            "D": "10,8&nbsp;mm"
+          },
+          "answer": "B",
+          "hint": "Satu bagian skala putar bernilai 0,01&nbsp;mm.",
+          "explanation": "\\(7 + 38 \\times 0{,}01 = 7{,}38\\) mm. Jawaban 7,88&nbsp;mm muncul kalau setengah milimeter ditambahkan, padahal garisnya belum terlewati."
+        },
+        {
+          "type": "check",
+          "question": "<p>Nol nonius jangka sorong sedikit melewati garis 5,2&nbsp;cm, dan garis nonius ke-3 berimpit. Hasilnya&nbsp;…</p>",
+          "options": {
+            "A": "5,20&nbsp;cm",
+            "B": "5,5&nbsp;cm",
+            "C": "8,2&nbsp;cm",
+            "D": "5,23&nbsp;cm"
+          },
+          "answer": "D",
+          "hint": "Satu bagian nonius bernilai 0,1&nbsp;mm, atau 0,01&nbsp;cm.",
+          "explanation": "\\(5{,}2 + 3 \\times 0{,}01 = 5{,}23\\) cm. Jawaban 5,5&nbsp;cm menganggap satu bagian nonius bernilai 0,1&nbsp;cm."
         }
       ]
     },
     {
       "id": "alat-ukur-massa-waktu",
-      "title": "Alat Ukur Massa, Waktu, dan Arus Listrik",
-      "kind": "artikel",
-      "duration": "5 menit",
+      "title": "Mengukur Volume, Massa, dan Suhu",
+      "kind": "simulasi",
+      "duration": "8 menit",
+      "ringkas": "Airnya tidak bertambah, tetapi hasil bacanya bisa naik. Coba ubah letak matamu.",
+      "pola": "sains",
+      "sampul": "gambar/alat-lab.webp",
+      "skrip": "ukur",
+      "soal": [
+        [
+          4,
+          5
+        ]
+      ],
       "blocks": [
         {
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Satu gelas, tiga hasil"
+        },
+        {
+          "type": "image",
+          "src": "gambar/alat-lab.webp",
+          "alt": "Silinder ukur, labu ukur, neraca digital, dan termometer di meja laboratorium",
+          "caption": "Ilustrasi. Dari kiri: silinder ukur, labu ukur, neraca digital, dan termometer.",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
+        },
+        {
           "type": "text",
-          "html": "<table><tr><th>Besaran</th><th>Alat ukur</th><th>Skala terkecil / rentang</th></tr><tr><td>Panjang</td><td>mistar</td><td>1 mm</td></tr><tr><td>Panjang, diameter dalam/luar, kedalaman</td><td>jangka sorong</td><td>0,1 mm (0,01 cm)</td></tr><tr><td>Tebal benda tipis, diameter kawat</td><td>mikrometer sekrup</td><td>0,01 mm</td></tr><tr><td>Massa</td><td>neraca empat lengan, neraca digital</td><td>0,1 g / sesuai alat</td></tr><tr><td>Suhu</td><td>termometer klinis; termometer laboratorium</td><td>32–42 °C; umumnya −10 sampai 150 °C</td></tr><tr><td>Volume cairan</td><td>silinder ukur, labu ukur, pipet volumetrik, piknometer</td><td>sesuai kapasitas</td></tr><tr><td>Waktu</td><td>stopwatch</td><td>0,01 s (digital)</td></tr></table>"
+          "html": "<p>Tiga siswa membaca silinder ukur yang sama. Yang berdiri mendapat 22&nbsp;mL, yang membungkuk 21&nbsp;mL, dan yang duduk di lantai 20&nbsp;mL.</p>"
         },
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Takaran Obat Farmasi dan Sinkronisasi Sinyal Satelit GPS",
-          "html": "<p>Di laboratorium farmasi, kelebihan 0,5 miligram senyawa aktif pada obat antibiotik anak dapat memicu toksisitas ginjal. Begitu pula di luar angkasa: satelit GPS meluncurkan sinyal dengan penanda waktu berketelitian nanodetik (sepermiliar detik); selisih satu mikrodetik saja akan menyebabkan estimasi posisi peta navigasi di ponselmu melenceng sejauh 300 meter! Pengukuran massa analitis, waktu presisi, dan arus listrik merupakan pilar dari seluruh instrumen modern.</p>"
+          "type": "tanya",
+          "html": "<p>Siapa yang benar, dan kenapa yang lain meleset?</p>"
         },
         {
-          "type": "callout",
-          "variant": "sejarah",
-          "title": "Kilas Balik Sejarah: Neraca Hikmah Al-Khazini dan Kelahiran Alat Ukur Listrik",
-          "html": "<div class=\"history-meta\">\n  <span class=\"h-tag\">Tokoh: Al-Khazini & Charles-Augustin de Coulomb</span>\n  <span class=\"h-tag\">Tahun: 1121–1820 M</span>\n  <span class=\"h-tag\">Krisis: Perdagangan logam mulia dan eksperimen kimia awal sering dicurangi akibat timbangan bandul kasar dan jam pendulum mekanik yang terpengaruh suhu ruangan.</span>\n</div>\n<p>Pada tahun 1121 M, ilmuwan Muslim <b>Al-Khazini</b> menulis <i>Kitab Mizan al-Hikma</i> (Buku Neraca Kebijaksanaan), merancang neraca hidrostatik dengan lima piringan berketelitian seperseratus gram untuk menguji kemurnian emas dan perak. Berabad-abad kemudian, penemuan hubungan elektromagnetik oleh Oersted dan Coulomb memungkinkan diciptakannya galvanometer dan multimeter untuk mengukur arus listrik tanpa merusak rangkaian.</p>"
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Bagian air yang mana?"
         },
         {
-          "type": "callout",
-          "variant": "definisi",
-          "title": "Definisi Konseptual: Kalibrasi Instrumen Pengukuran Massa, Waktu, dan Arus",
-          "html": "<p>Pengukuran <b>Massa</b> bertumpu pada kesetimbangan torsi neraca mekanik (Ohaus) atau sensor piezoelektrik/strain-gauge pada timbangan digital. Pengukuran <b>Waktu</b> bertumpu pada osilasi periodik yang stabil (osilasi kristal kuarsa hingga transisi energi jam atom sesium-133). Pengukuran <b>Arus Listrik</b> dilakukan menggunakan ammeter/multimeter yang dipasang secara <i>seri</i> pada cabang rangkaian agar seluruh muatan per satuan waktu mengalir menembus alat ukur.</p>"
+          "type": "tebak",
+          "id": "meniskus",
+          "question": "<p>Permukaan air di tabung kaca melengkung: tepinya naik sedikit di dinding. Bagian mana yang dibaca?</p>",
+          "options": [
+            "Tepi yang menempel di dinding",
+            "Dasar lengkungannya",
+            "Tengah-tengah antara keduanya"
+          ],
+          "benar": 1,
+          "terbukti": "Skalanya memang dibuat untuk dasar lengkungan, yang disebut <b>meniskus</b>.",
+          "meleset": "Tepi yang naik hanya lapisan tipis di dinding. Skalanya dibuat untuk dasar lengkungan, yang disebut <b>meniskus</b>."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Naik turunkan matamu",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "mata",
+          "title": "Di mana matamu seharusnya?",
+          "caption": "<p>Garis putus-putus adalah garis pandang. Titiknya menunjukkan angka yang terbaca.</p>",
+          "misi": [
+            {
+              "k": "besar",
+              "t": "Buat hasil bacanya 1,5&nbsp;mL terlalu besar"
+            },
+            {
+              "k": "kecil",
+              "t": "Buat hasil bacanya 1,5&nbsp;mL terlalu kecil"
+            },
+            {
+              "k": "tepat",
+              "t": "Cari letak mata yang tepat"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Sejajar dengan yang dibaca"
+        },
+        {
+          "type": "text",
+          "html": "<p>Kesalahan karena letak mata disebut <b>kesalahan paralaks</b>. Terjadi karena skala ada di dinding, sedangkan yang dibaca ada di belakangnya. Hal yang sama terjadi pada jarum speedometer dan mistar yang tebal.</p>"
+        },
+        {
+          "type": "alur",
+          "title": "Membaca volume cairan",
+          "items": [
+            {
+              "html": "Letakkan silinder ukur di meja yang datar"
+            },
+            {
+              "html": "Turunkan badan sampai mata sejajar permukaan"
+            },
+            {
+              "html": "Baca skala di dasar lengkungan",
+              "penting": true
+            },
+            {
+              "html": "Tulis angka beserta satuannya"
+            }
+          ]
+        },
+        {
+          "type": "h",
+          "level": 3,
+          "text": "Alat dan batasnya"
+        },
+        {
+          "type": "text",
+          "html": "<table><thead><tr><th>Alat</th><th>Yang diukur</th><th>Perhatikan</th></tr></thead><tbody><tr><td>Silinder ukur</td><td>Volume cairan</td><td>Kelipatan skalanya</td></tr><tr><td>Labu ukur</td><td>Satu volume tertentu</td><td>Isi tepat sampai tanda garis</td></tr><tr><td>Piknometer</td><td>Massa jenis cairan</td><td>Volumenya tetap, misalnya 25&nbsp;mL</td></tr><tr><td>Neraca</td><td>Massa</td><td>Nolkan dulu sebelum dipakai</td></tr><tr><td>Termometer klinis</td><td>Suhu tubuh</td><td>Hanya sekitar 32–42&nbsp;°C</td></tr><tr><td>Termometer laboratorium</td><td>Suhu cairan</td><td>Umumnya −10 sampai 150&nbsp;°C</td></tr></tbody></table>\n<p>Setiap alat punya <b>rentang ukur</b>. Benda di luar rentangnya tidak bisa diukur, bahkan bisa merusak alatnya.</p>"
+        },
+        {
+          "type": "h",
+          "level": 3,
+          "text": "Massa jenis dengan piknometer"
         },
         {
           "type": "callout",
           "variant": "rumus",
-          "title": "Formulasi Arus Listrik dan Hukum Kekekalan Pengukuran",
-          "html": "<div class=\"fc-display\">\n\\[ I = \\frac{\\Delta Q}{\\Delta t}, \\quad m_{\\text{total}} = \\sum m_i \\]\n</div>\n<table class=\"var-table\">\n  <thead><tr><th>Simbol</th><th>Besaran / Parameter</th><th>Satuan / Domain</th></tr></thead>\n  <tbody>\n    <tr><td class=\"sym\"><i>I</i></td><td>Kuat arus listrik yang mengalir pada cabang instrumen</td><td class=\"unit\">Ampere (A)</td></tr>\n    <tr><td class=\"sym\">\\(\\Delta Q\\)</td><td>Jumlah muatan listrik yang melintasi penampang</td><td class=\"unit\">Coulomb (C)</td></tr>\n    <tr><td class=\"sym\">\\(\\Delta t\\)</td><td>Selang waktu pengukuran</td><td class=\"unit\">sekon (s)</td></tr>\n    <tr><td class=\"sym\">\\(m_{\\text{total}}\\)</td><td>Massa total terukur pada lengan neraca</td><td class=\"unit\">gram / kilogram (kg)</td></tr>\n  </tbody>\n</table>\n<p style=\"margin-top:10px;\"><small><b>Catatan Kunci:</b> Ammeter ideal memiliki resistansi dalam nol (R_in = 0) agar tidak mendistorsi arus asli rangkaian.</small></p>"
+          "title": "Massa jenis",
+          "html": "\\[\\rho = \\frac{m}{V}\\]\n<p>\\(m\\) massa zat dan \\(V\\) volumenya. Satuan SI-nya kg/m³.</p>"
         },
         {
           "type": "text",
-          "html": "<table><tr><th>Besaran pokok</th><th>Satuan SI</th><th>Dimensi</th></tr><tr><td>Panjang</td><td>meter (m)</td><td>[L]</td></tr><tr><td>Massa</td><td>kilogram (kg)</td><td>[M]</td></tr><tr><td>Waktu</td><td>sekon (s)</td><td>[T]</td></tr><tr><td>Kuat arus listrik</td><td>ampere (A)</td><td>[I]</td></tr><tr><td>Suhu mutlak</td><td>kelvin (K)</td><td>[θ]</td></tr><tr><td>Intensitas cahaya</td><td>kandela (cd)</td><td>[J]</td></tr><tr><td>Jumlah zat</td><td>mol (mol)</td><td>[N]</td></tr></table>"
-        },
-        {
-          "type": "callout",
-          "variant": "info",
-          "title": "Konsep Esensial",
-          "html": "<p>Prinsip kerja neraca Ohaus tiga/empat lengan, stopwatch analog/digital, amperemeter/voltmeter analog, dan pembacaan batas ukur.</p>"
+          "html": "<p>Cairannya tidak bisa ditimbang tanpa wadah. Jadi piknometer ditimbang dua kali, kosong dan penuh, lalu dikurangkan.</p>"
         },
         {
           "type": "example",
           "title": "Contoh soal",
-          "question": "<p>Logam bermassa 54,30 g bervolume 20,1 cm³. Tentukan massa jenisnya.</p>",
+          "question": "<p>Piknometer 50&nbsp;mL kosong bermassa 31&nbsp;g. Setelah penuh larutan gula, massanya 86&nbsp;g. Berapa massa jenis larutannya?</p>",
           "steps": [
-            "54,30 → 4 AP; 20,1 → 3 AP.",
-            "\\(\\rho = 54{,}30/20{,}1 = 2{,}7014\\dots\\)",
-            "Dibulatkan ke 3 AP."
+            "Massa larutan: \\(86 - 31 = 55\\) g.",
+            "Massa jenis: \\(\\rho = \\dfrac{55}{50} = 1{,}1\\) g/mL."
           ],
-          "answer": "2,70 g/cm³"
+          "answer": "1,1&nbsp;g/mL"
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Kelompok berikut yang seluruhnya besaran pokok adalah ....",
+          "question": "<p>Kamu akan mengukur suhu es yang sedang mencair. Termometer klinis tidak cocok karena&nbsp;…</p>",
           "options": {
-            "A": "massa, gaya, waktu",
-            "B": "panjang, luas, volume",
-            "C": "massa, suhu mutlak, intensitas cahaya",
-            "D": "kecepatan, kuat arus, jumlah zat"
+            "A": "es terlalu keras untuk termometer",
+            "B": "suhunya di bawah batas terendah skalanya",
+            "C": "termometer klinis hanya untuk benda cair",
+            "D": "satuannya berbeda dengan termometer laboratorium"
           },
-          "answer": "C",
-          "hint": "Ada tujuh besaran pokok.",
-          "explanation": "Gaya, luas, volume, dan kecepatan adalah besaran turunan."
+          "answer": "B",
+          "hint": "Berapa suhu es yang mencair? Bandingkan dengan rentang termometer klinis.",
+          "explanation": "Es mencair pada 0&nbsp;°C, jauh di bawah 32&nbsp;°C. Yang dipakai termometer laboratorium."
+        },
+        {
+          "type": "check",
+          "question": "<p>Seorang siswa membaca silinder ukur dari atas, dengan mata lebih tinggi daripada permukaan air. Hasil bacanya&nbsp;…</p>",
+          "options": {
+            "A": "lebih besar dari volume sebenarnya",
+            "B": "lebih kecil dari volume sebenarnya",
+            "C": "tetap tepat, asal membaca meniskus",
+            "D": "tidak bisa diperkirakan arahnya"
+          },
+          "answer": "A",
+          "hint": "Ingat letak titik jingga di alat tadi saat matanya dinaikkan.",
+          "explanation": "Garis pandang yang miring ke bawah memotong skala lebih tinggi daripada permukaan air, jadi angkanya terlalu besar."
         }
       ]
     },
     {
       "id": "aturan-angka-penting",
-      "title": "Aturan Angka Penting (Significant Figures) dan Notasi Ilmiah",
-      "kind": "artikel",
-      "duration": "7 menit",
+      "title": "Angka Penting",
+      "kind": "simulasi",
+      "duration": "13 menit",
+      "ringkas": "Kalkulator memberi sepuluh angka di belakang koma. Berapa yang boleh dipercaya?",
+      "pola": "sains",
+      "sampul": "gambar/timbangan-dapur.webp",
+      "skrip": "ukur",
+      "soal": [
+        [
+          9,
+          10,
+          11,
+          17,
+          18,
+          20
+        ]
+      ],
       "blocks": [
         {
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Terlalu teliti untuk dipercaya"
+        },
+        {
+          "type": "image",
+          "src": "gambar/timbangan-dapur.webp",
+          "alt": "Mangkuk tepung di timbangan digital dapur yang menunjukkan 250,4 gram",
+          "caption": "Ilustrasi. Timbangan ini berhenti di sepersepuluh gram.",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
+        },
+        {
           "type": "text",
-          "html": "<p><b>Notasi ilmiah</b> menulis bilangan sebagai \\(a \\times 10^n\\) dengan \\(1 \\le a &lt; 10\\). Contoh: massa elektron 0,000…911 kg = \\(9{,}11\\times10^{-31}\\) kg.</p>"
+          "html": "<p>Tepung 250,4&nbsp;g dibagi rata ke tiga adonan. Kalkulator menulis 83,466666667&nbsp;g. Timbanganmu hanya bisa menunjukkan sampai sepersepuluh gram.</p>"
         },
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Jebakan Layar Kalkulator 10 Digit",
-          "html": "<p>Ketika kamu mengukur panjang meja dengan meteran kayu berketelitian 1 mm (misal 1,2 m) dan lebarnya 0,7 m, kalkulator ponselmu akan menampilkan luas meja sebesar 0,84000000 m². Apakah digit nol berderet-deret itu nyata? Tentu tidak! Mengklaim angka di luar kemampuan baca alat ukur adalah pelanggaran integritas ilmiah. Aturan Angka Penting hadir untuk memastikan bahwa hasil perhitungan tidak pernah mengklaim tingkat kepastian yang lebih tinggi daripada data mentah yang diukur.</p>"
+          "type": "tanya",
+          "html": "<p>Angka mana yang benar-benar kamu ketahui?</p>"
         },
         {
-          "type": "callout",
-          "variant": "sejarah",
-          "title": "Kilas Balik Sejarah: John Napier dan Notasi Desimal Ilmiah",
-          "html": "<div class=\"history-meta\">\n  <span class=\"h-tag\">Tokoh: René Descartes & John Napier</span>\n  <span class=\"h-tag\">Tahun: 1614–1637 M</span>\n  <span class=\"h-tag\">Krisis: Para ilmuwan menuliskan puluhan digit angka di belakang koma hasil pembagian kalkulator, menciptakan ilusi kepalsuan bahwa eksperimen mereka jauh lebih teliti daripada kemampuan instrumen sebenarnya.</span>\n</div>\n<p>Sebelum abad ke-17, para astronom kewalahan mengalikan angka-angka astronomis antarbintang yang memiliki puluhan digit nol. <b>John Napier</b> (1614) dan <b>René Descartes</b> (1637) mempelopori pemisahan bilangan basis rasional dan eksponen basis 10, yang kemudian berkembang menjadi konvensi baku <i>Notasi Ilmiah</i> dan standarisasi angka penting dalam publikasi ilmiah internasional.</p>"
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "5 dan 5,0"
         },
         {
-          "type": "callout",
-          "variant": "definisi",
-          "title": "Definisi Konseptual: Integritas Angka Penting dan Notasi Ilmiah",
-          "html": "<p><b>Angka Penting (AP)</b> adalah seluruh angka yang diperoleh dari pembacaan alat ukur, mencakup semua angka pasti ditambah satu angka terakhir yang merupakan taksiran. Semua angka bukan nol adalah AP; angka nol di antara angka bukan nol adalah AP; angka nol di sebelah kiri angka bukan nol bukan AP. Pada operasi perkalian/pembagian, hasil akhir dibulatkan mengikuti <i>jumlah AP tersedikit</i> dari data yang dioperasikan. Pada penjumlahan/pengurangan, hasil mengikuti <i>angka taksiran paling tidak teliti</i>.</p>"
+          "type": "tebak",
+          "id": "lima-nol",
+          "question": "<p>Apa beda hasil ukur 5&nbsp;cm dan 5,0&nbsp;cm?</p>",
+          "options": [
+            "Tidak ada bedanya",
+            "5,0&nbsp;cm diukur lebih teliti",
+            "5,0&nbsp;cm lebih panjang"
+          ],
+          "benar": 1,
+          "terbukti": "Angka 0 itu hasil ukur. Artinya sepersepuluh sentimeternya sudah diperiksa dan memang nol.",
+          "meleset": "Nilainya sama, tetapi 0 di belakang koma memberi tahu bahwa sepersepuluh sentimeternya sudah diperiksa."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Ketuk yang penting",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "penting",
+          "title": "Mana yang termasuk angka penting?",
+          "misi": [
+            {
+              "k": "dua",
+              "t": "Tandai dua bilangan dengan benar"
+            },
+            {
+              "k": "semua",
+              "t": "Tandai keempat bilangan dengan benar"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Aturan angka nol"
+        },
+        {
+          "type": "text",
+          "html": "<p>Angka penting adalah semua angka hasil mengukur, termasuk satu angka terakhir yang ditaksir. Angka bukan nol selalu penting. Yang perlu diperiksa hanya nolnya.</p>\n<table><thead><tr><th>Letak angka nol</th><th class=\"tengah\">Penting?</th><th>Contoh</th></tr></thead><tbody><tr><td>Di antara angka bukan nol</td><td class=\"tengah\">ya</td><td>1,004 → 4 angka penting</td></tr><tr><td>Di belakang koma, setelah angka bukan nol</td><td class=\"tengah\">ya</td><td>0,150 → 3 angka penting</td></tr><tr><td>Di depan angka bukan nol</td><td class=\"tengah\">tidak</td><td>0,0026 → 2 angka penting</td></tr><tr><td>Di akhir bilangan tanpa koma</td><td class=\"tengah\">tidak</td><td>1.000 → 1 angka penting</td></tr></tbody></table>\n<p>Pada notasi ilmiah, yang dihitung hanya bagian depannya: \\(3{,}14 \\times 10^{-5}\\) punya tiga angka penting. Tulisan ini juga menghilangkan keraguan. \\(1{,}00 \\times 10^{3}\\) jelas punya tiga angka penting.</p>"
+        },
+        {
+          "type": "h",
+          "level": 3,
+          "text": "Menghitung dengan angka penting"
         },
         {
           "type": "callout",
           "variant": "rumus",
-          "title": "Bentuk Baku Notasi Ilmiah",
-          "html": "<div class=\"fc-display\">\n\\[ x = a \\times 10^n \\quad (1 \\le a < 10, \\, n \\in \\mathbb{Z}) \\]\n</div>\n<table class=\"var-table\">\n  <thead><tr><th>Simbol</th><th>Besaran / Parameter</th><th>Satuan / Domain</th></tr></thead>\n  <tbody>\n    <tr><td class=\"sym\"><i>x</i></td><td>Nilai besaran fisika terukur</td><td class=\"unit\">Satuan terkait</td></tr>\n    <tr><td class=\"sym\"><i>a</i></td><td>Mantissa / bilangan utama (menentukan jumlah angka penting)</td><td class=\"unit\">1 <= a < 10</td></tr>\n    <tr><td class=\"sym\"><i>n</i></td><td>Orde magnitudo (pangkat basis 10)</td><td class=\"unit\">Bilangan bulat</td></tr>\n  </tbody>\n</table>\n<p style=\"margin-top:10px;\"><small><b>Catatan Kunci:</b> Pada notasi ilmiah a x 10^n, hanya angka-angka pada nilai mantissa 'a' yang dihitung sebagai angka penting.</small></p>"
+          "title": "Dua aturan",
+          "html": "<p><b>Tambah dan kurang:</b> banyak angka di belakang koma mengikuti yang <i>paling sedikit</i>.</p>\n<p><b>Kali dan bagi:</b> banyak angka penting mengikuti yang <i>paling sedikit</i>.</p>"
         },
         {
           "type": "text",
-          "html": "<p>Hasil pengukuran terdiri atas <b>angka pasti</b> dan satu <b>angka taksiran</b> (angka terakhir). Semua angka itu disebut <b>angka penting</b>.</p>"
-        },
-        {
-          "type": "text",
-          "html": "<table><tr><th>Aturan</th><th>Contoh</th></tr><tr><td>Semua angka bukan nol penting</td><td>3,25 cm → 3 AP</td></tr><tr><td>Nol di antara angka bukan nol penting</td><td>1,004 cm → 4 AP</td></tr><tr><td>Nol di belakang angka bukan nol setelah koma penting</td><td>31,00 cm → 4 AP; 0,150 kg → 3 AP</td></tr><tr><td>Nol di depan angka bukan nol tidak penting</td><td>0,0026 kg → 2 AP</td></tr><tr><td>Nol di belakang bilangan bulat tanpa koma tidak penting (kecuali diberi garis bawah)</td><td>1.000 m → 1 AP</td></tr><tr><td>Pada notasi ilmiah, hanya bagian a yang dihitung</td><td>3,14 × 10⁻⁵ m → 3 AP</td></tr></table>"
-        },
-        {
-          "type": "text",
-          "html": "<table><tr><th>Konsep</th><th>Inti</th></tr><tr><td>Alat ukur</td><td>mistar 1 mm, jangka sorong 0,1 mm, mikrometer 0,01 mm</td></tr><tr><td>Besaran</td><td>7 besaran pokok; turunan; dimensi [M], [L], [T], …</td></tr><tr><td>Notasi ilmiah</td><td>\\(a\\times10^n\\), \\(1 \\le a &lt; 10\\)</td></tr><tr><td>Angka penting</td><td>tambah/kurang: satu angka taksiran; kali/bagi: AP paling sedikit</td></tr><tr><td>Ketidakpastian</td><td>tunggal ½ nst; berulang simpangan baku rata-rata; KR menentukan AP</td></tr><tr><td>Kesalahan</td><td>sistematik, acak, kekeliruan</td></tr></table>"
-        },
-        {
-          "type": "callout",
-          "variant": "awas",
-          "title": "Catatan buku",
-          "html": "<p>Pada contoh mikrometer, buku menulis hasil (16,94 ± 0,01) cm; seharusnya satuannya <b>mm</b>. Buku juga memakai Δx = 0,01 mm untuk mikrometer, padahal rumus yang dipakai buku (½ nst) memberikan 0,005 mm. Kedua cara masih ditemui di berbagai buku; yang penting konsisten dengan aturan yang dipakai.</p>"
+          "html": "<p>Bilangan tetap seperti \\(\\pi\\) atau \\(\\frac14\\) tidak ikut menentukan. Bulatkan sekali saja, di akhir. Kalau angka yang dibuang 5 atau lebih, angka di depannya naik satu.</p>"
         },
         {
           "type": "example",
           "title": "Contoh soal",
-          "question": "<p>Nyatakan 550 nm dan 250 mL dalam satuan SI dengan notasi ilmiah.</p>",
+          "question": "<p>Pipa 24,36&nbsp;cm disambung dengan pipa 8,2&nbsp;cm. Berapa panjangnya?</p>",
           "steps": [
-            "\\(550\\ \\text{nm} = 550\\times10^{-9}\\ \\text{m} = 5{,}5\\times10^{-7}\\ \\text{m}\\).",
-            "\\(1\\ \\text{mL} = 1\\ \\text{cm}^3 = 10^{-6}\\ \\text{m}^3\\), jadi \\(250\\ \\text{mL} = 2{,}5\\times10^{-4}\\ \\text{m}^3\\)."
+            "Jumlahkan: \\(24{,}36 + 8{,}2 = 32{,}56\\) cm.",
+            "Yang paling sedikit satu angka di belakang koma, jadi dibulatkan menjadi 32,6&nbsp;cm."
           ],
-          "answer": "\\(5{,}5\\times10^{-7}\\) m dan \\(2{,}5\\times10^{-4}\\) m³"
+          "answer": "32,6&nbsp;cm"
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Luas uang logam",
+              "question": "<p>Diameter sebuah uang logam 2,42&nbsp;cm. Berapa luas mukanya? Gunakan \\(\\pi \\approx 3{,}14\\).</p>",
+              "steps": [
+                "<p>Luas lingkaran: \\(A = \\frac14 \\pi d^2\\).</p>",
+                "<p>\\(\\frac14 \\times 3{,}14 \\times 2{,}42^2 = 4{,}597274\\) cm².</p>",
+                "<p>Diameternya tiga angka penting, jadi \\(A \\approx 4{,}60\\) cm². Nol di akhir harus ditulis.</p>"
+              ]
+            },
+            {
+              "judul": "Massa jenis madu",
+              "question": "<p>Wadah kosong 18,30&nbsp;g, dan 53,80&nbsp;g setelah diisi 25,0&nbsp;mL madu. Berapa massa jenis madunya?</p>",
+              "steps": [
+                "<p>Massa madu \\(53{,}80 - 18{,}30 =\\) [[35,50|35,5]] g, empat angka penting.</p>",
+                "<p>\\(35{,}50 : 25{,}0 = 1{,}42\\). Volumenya punya [[3]] angka penting, jadi hasilnya juga.</p>",
+                "<p>Dalam SI, 1&nbsp;g/mL = 1.000&nbsp;kg/m³. Jadi massa jenisnya \\(1{,}42 \\times 10^n\\) kg/m³ dengan \\(n =\\) [[3]].</p>"
+              ]
+            },
+            {
+              "judul": "Sebongkah batu",
+              "question": "<p>Batu bermassa 86,0&nbsp;g volumenya 32,5&nbsp;cm³. Berapa massa jenisnya dalam g/cm³, dengan aturan angka penting?</p>",
+              "jawab": "2,65",
+              "satuan": "g/cm³",
+              "keliru": [
+                {
+                  "jawab": "2,6",
+                  "html": "Itu dua angka penting. Kedua data punya tiga."
+                },
+                {
+                  "jawab": "2,646",
+                  "html": "Itu empat angka penting. Bulatkan menjadi tiga."
+                },
+                {
+                  "jawab": "0,378",
+                  "html": "Terbalik. Massa dibagi volume."
+                }
+              ],
+              "bahas": "\\(86{,}0 : 32{,}5 \\approx 2{,}646\\). Kedua data punya tiga angka penting, jadi ditulis 2,65&nbsp;g/cm³."
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "Catatan buku",
+          "html": "<p>Halaman 26 menulis 7,64&nbsp;cm² sama dengan 0,0000764&nbsp;m². Nolnya kelebihan satu: yang benar 0,000764&nbsp;m², atau \\(7{,}64 \\times 10^{-4}\\) m².</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "title": "Cek Pemahaman",
-          "question": "Berdasarkan aturan angka penting, hasil penjumlahan antara 24,562 gram dan 1,3 gram dilaporkan sebagai ....",
+          "question": "<p>Hasil ukur yang punya tiga angka penting adalah&nbsp;…</p>",
           "options": {
-            "A": "25,9 gram",
-            "B": "25,862 gram",
-            "C": "25,86 gram",
-            "D": "26 gram"
+            "A": "0,05&nbsp;kg",
+            "B": "12,06&nbsp;cm",
+            "C": "2.300&nbsp;m",
+            "D": "0,0410&nbsp;L"
+          },
+          "answer": "D",
+          "hint": "Abaikan nol di depan, lalu periksa nol di belakang koma.",
+          "explanation": "Pada 0,0410 yang penting 4, 1, dan 0 terakhir. Bilangan 0,05 punya satu, 12,06 punya empat, dan 2.300 punya dua angka penting."
+        },
+        {
+          "type": "check",
+          "question": "<p>Air sebanyak 48,75&nbsp;mL dituang ke gelas yang berisi 6,3&nbsp;mL. Volume seluruhnya, menurut aturan angka penting, adalah&nbsp;…</p>",
+          "options": {
+            "A": "55&nbsp;mL",
+            "B": "55,1&nbsp;mL",
+            "C": "55,05&nbsp;mL",
+            "D": "55,0&nbsp;mL"
+          },
+          "answer": "B",
+          "hint": "Untuk penjumlahan, yang dilihat banyak angka di belakang koma.",
+          "explanation": "\\(48{,}75 + 6{,}3 = 55{,}05\\). Data 6,3 hanya punya satu angka di belakang koma, jadi hasilnya 55,1&nbsp;mL."
+        },
+        {
+          "type": "check",
+          "question": "<p>Kertas punya panjang 12,5&nbsp;cm dan lebar 4,3&nbsp;cm. Luasnya menurut aturan angka penting adalah&nbsp;…</p>",
+          "options": {
+            "A": "54&nbsp;cm²",
+            "B": "53,8&nbsp;cm²",
+            "C": "53,75&nbsp;cm²",
+            "D": "50&nbsp;cm²"
           },
           "answer": "A",
-          "hint": "Pada penjumlahan/pengurangan, hasil akhir mengikuti angka taksiran paling sedikit di belakang koma.",
-          "explanation": "24,562 memiliki 3 desimal, sedangkan 1,3 memiliki 1 desimal. Hasil penjumlahan 25,862 gram dibulatkan menjadi satu desimal di belakang koma: 25,9 gram."
+          "hint": "Berapa angka penting pada 4,3?",
+          "explanation": "\\(12{,}5 \\times 4{,}3 = 53{,}75\\). Data 4,3 punya dua angka penting, jadi hasilnya dibulatkan menjadi 54&nbsp;cm²."
         }
       ]
     },
     {
       "id": "teori-ketidakpastian-pengukuran",
-      "title": "Teori Ketidakpastian Pengukuran Tunggal dan Berulang",
+      "title": "Ketidakpastian",
       "kind": "simulasi",
-      "duration": "8 menit",
+      "duration": "10 menit",
+      "ringkas": "Ukur waktu satu ayunan lima kali dengan jarimu sendiri. Hasilnya tidak akan sama persis.",
+      "pola": "sains",
+      "sampul": "gambar/bandul.webp",
+      "skrip": "ukur",
+      "soal": [
+        [
+          6,
+          8,
+          15
+        ]
+      ],
       "blocks": [
         {
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Tidak pernah tepat sama"
+        },
+        {
+          "type": "image",
+          "src": "gambar/bandul.webp",
+          "alt": "Bandul merah berayun di statif, dengan stopwatch di depannya",
+          "caption": "Ilustrasi. Bayangan merahnya menunjukkan lintasan bandul.",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
+        },
+        {
           "type": "text",
-          "html": "<table><tr><th>Awalan</th><th>Nilai</th><th>Awalan</th><th>Nilai</th></tr><tr><td>kilo (k)</td><td>10³</td><td>mili (m)</td><td>10⁻³</td></tr><tr><td>mega (M)</td><td>10⁶</td><td>mikro (µ)</td><td>10⁻⁶</td></tr><tr><td>giga (G)</td><td>10⁹</td><td>nano (n)</td><td>10⁻⁹</td></tr><tr><td>tera (T)</td><td>10¹²</td><td>piko (p)</td><td>10⁻¹²</td></tr></table>"
+          "html": "<p>Kamu mengukur waktu ayunan bandul dua kali. Yang pertama 1,83&nbsp;s, yang kedua 1,76&nbsp;s. Bandulnya tidak berubah.</p>"
         },
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Mengapa Tidak Ada Pengukuran yang 100% Sempurna?",
-          "html": "<p>Jika kamu mengukur waktu jatuhnya sebuah bola dari ketinggian 2 meter sebanyak lima kali dengan stopwatch, kamu akan mendapatkan angka: 0,63 s; 0,65 s; 0,62 s; 0,66 s; dan 0,64 s. Mengapa nilainya berfluktuasi padahal bola dan ketinggiannya sama? Karena reaksi manusia, hambatan udara, dan getaran instrumen selalu menimbulkan ketidakpastian. Dalam sains dan keteknikan, melaporkan hasil ukur tanpa ketidakpastian adalah tindakan cacat logika; ketidakpastian adalah ukuran kejujuran ilmiah.</p>"
+          "type": "tanya",
+          "html": "<p>Hasil mana yang ditulis di laporan?</p>"
         },
         {
-          "type": "callout",
-          "variant": "sejarah",
-          "title": "Kilas Balik Sejarah: Carl Friedrich Gauss dan Kurva Lonceng Distribusi Normal",
-          "html": "<div class=\"history-meta\">\n  <span class=\"h-tag\">Tokoh: Carl Friedrich Gauss</span>\n  <span class=\"h-tag\">Tahun: 1809 M</span>\n  <span class=\"h-tag\">Krisis: Setiap kali astronom mengukur posisi orbit asteroid Ceres, hasilnya selalu sedikit berbeda satu sama lain, memicu perdebatan sengit tentang orbit mana yang sesungguhnya benar.</span>\n</div>\n<p>Pada tahun 1809, matematikawan dan fisikawan jenius Jerman <b>Carl Friedrich Gauss</b> merumuskan <i>Teori Kesalahan Pengamatan</i> (Theoria Motus Corporum Coelestium). Gauss membuktikan bahwa galat acak dalam eksperimen berulang akan selalu terdistribusi secara simetris membentuk kurva lonceng (<i>Kurva Distribusi Gaussian</i>), dan nilai estimasi terbaik adalah nilai rata-rata hitung dengan deviasi standar sebagai batas ketidakpastiannya.</p>"
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Setengah dari yang terkecil"
         },
         {
-          "type": "callout",
-          "variant": "definisi",
-          "title": "Definisi Konseptual: Ketidakpastian Mutlak, Relatif, dan Pelaporan",
-          "html": "<p>Pada <b>Pengukuran Tunggal</b>, ketidakpastian mutlak diambil setengah dari Nilai Skala Terkecil (\\(\\Delta x = \\frac{1}{2} \\times \\text{NST}\\)). Pada <b>Pengukuran Berulang</b>, nilai terbaik dinyatakan oleh rata-rata hitung (\\(\\bar{x}\\)) dan ketidakpastian mutlak dinyatakan oleh simpangan baku nilai rata-rata (\\(S_{\\bar{x}}\\)). <b>Ketidakpastian Relatif</b> (\\(\\frac{\\Delta x}{\\bar{x}} \\times 100\\%\\)) menentukan ketelitian eksperimen dan jumlah angka penting yang berhak dilaporkan.</p>"
+          "type": "tebak",
+          "id": "setengah-skala",
+          "question": "<p>Jarak dua garis terdekat di sebuah termometer 2&nbsp;°C. Untuk sekali baca, seberapa jauh hasilmu bisa meleset?</p>",
+          "options": [
+            "Sekitar 1&nbsp;°C",
+            "Sekitar 2&nbsp;°C",
+            "Tidak mungkin meleset"
+          ],
+          "benar": 0,
+          "terbukti": "Kamu bisa memilih garis yang paling dekat, jadi melesetnya paling banyak setengah jarak antargaris.",
+          "meleset": "Kamu selalu bisa memilih garis yang paling dekat. Jadi melesetnya paling banyak setengah jarak antargaris, yaitu 1&nbsp;°C."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Jadi pengukur waktu",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "stopwatch",
+          "title": "Ukur satu ayunan",
+          "caption": "<p>Tekan Mulai saat bandul di garis putus-putus, lalu Berhenti saat bandul kembali ke sana.</p>",
+          "misi": [
+            {
+              "k": "lima",
+              "t": "Kumpulkan paling sedikit lima data"
+            },
+            {
+              "k": "rapat",
+              "t": "Dengan lima data atau lebih, buat ketidakpastiannya paling besar 0,05&nbsp;s"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Hasil ukur punya rentang"
+        },
+        {
+          "type": "text",
+          "html": "<p>Hasil ukur ditulis \\(x \\pm \\Delta x\\). Tulisan (12,0 ± 0,5) cm berarti panjangnya diperkirakan antara 11,5&nbsp;cm dan 12,5&nbsp;cm.</p>"
         },
         {
           "type": "callout",
           "variant": "rumus",
-          "title": "Formulasi Ketidakpastian Pengukuran Berulang",
-          "html": "<div class=\"fc-display\">\n\\[ \\bar{x} = \\frac{\\sum x_i}{N}, \\quad S_{\\bar{x}} = \\frac{1}{\\sqrt{N}} \\sqrt{\\frac{N\\sum x_i^2 - (\\sum x_i)^2}{N - 1}} \\]\n</div>\n<table class=\"var-table\">\n  <thead><tr><th>Simbol</th><th>Besaran / Parameter</th><th>Satuan / Domain</th></tr></thead>\n  <tbody>\n    <tr><td class=\"sym\">\\(\\bar{x}\\)</td><td>Nilai rata-rata hitung pengukuran berulang</td><td class=\"unit\">Satuan besaran</td></tr>\n    <tr><td class=\"sym\">\\(S_{\\bar{x}}\\)</td><td>Simpangan baku rata-rata (ketidakpastian mutlak Delta x)</td><td class=\"unit\">Satuan besaran</td></tr>\n    <tr><td class=\"sym\">\\(x_i\\)</td><td>Hasil pembacaan pengukuran ke-i</td><td class=\"unit\">Satuan besaran</td></tr>\n    <tr><td class=\"sym\"><i>N</i></td><td>Banyaknya kali pengulangan eksperimen</td><td class=\"unit\">Frekuensi integer (N >= 3)</td></tr>\n  </tbody>\n</table>\n<p style=\"margin-top:10px;\"><small><b>Catatan Kunci:</b> Format pelaporan baku: x = (x_bar +- S_x) [satuan] dengan persentase ketidakpastian relatif.</small></p>"
-        },
-        {
-          "type": "text",
-          "html": "<p>Pengukuran tunggal berisiko besar meleset. Untuk mengurangi kesalahan, pengukuran diulang (minimal lima kali). Hasil terbaik adalah rata-rata \\(\\bar x\\), dan ketidakpastiannya adalah simpangan baku rata-rata:</p><p>\\[\\Delta x = \\frac{1}{N}\\sqrt{\\frac{N\\sum x_i^2 - \\left(\\sum x_i\\right)^2}{N-1}}\\]</p>"
-        },
-        {
-          "type": "sim",
-          "src": "sim/ketidakpastian.html",
-          "title": "Ketidakpastian pengukuran berulang",
-          "height": 520,
-          "caption": "Ubah satu data menjadi sangat berbeda dari yang lain. Bagaimana pengaruhnya pada Δx dan banyaknya angka penting?"
+          "title": "Sekali mengukur",
+          "html": "\\[\\Delta x = \\frac12 \\times \\text{skala terkecil}\\]"
         },
         {
           "type": "example",
-          "title": "Contoh Soal: Menghitung Ketidakpastian Pengukuran Berulang Tebal Pelat",
-          "question": "<p>Seorang siswa mengukur tebal pelat aluminium sebanyak 5 kali menggunakan mikrometer sekrup dan memperoleh data: 2,42 mm; 2,44 mm; 2,43 mm; 2,45 mm; dan 2,41 mm. Tentukan nilai rata-rata tebal pelat, ketidakpastian mutlaknya (simpangan baku rata-rata), dan laporkan hasil pengukuran sesuai kaidah ilmiah!</p>",
+          "title": "Contoh soal",
+          "question": "<p>Silinder ukur punya skala terkecil 2&nbsp;mL. Meniskusnya tepat di garis 46&nbsp;mL. Tulis hasilnya.</p>",
           "steps": [
-            "Hitung rata-rata tebal pelat: \\(\\bar{x} = \\dfrac{2{,}42 + 2{,}44 + 2{,}43 + 2{,}45 + 2{,}41}{5} = \\dfrac{12{,}15}{5} = 2{,}430\\text{ mm}\\).",
-            "Hitung jumlah kuadrat simpangan: \\(\\Sigma (x_i - \\bar{x})^2 = (-0{,}01)^2 + (0{,}01)^2 + (0{,}00)^2 + (0{,}02)^2 + (-0{,}02)^2 = 0{,}0010\\text{ mm}^2\\).",
-            "Hitung ketidakpastian mutlak: \\(\\Delta x = \\sqrt{\\dfrac{\\Sigma (x_i - \\bar{x})^2}{N(N-1)}} = \\sqrt{\\dfrac{0{,}0010}{5 \\times 4}} = \\sqrt{0{,}00005} \\approx 0{,}007\\text{ mm}\\).",
-            "Tuliskan laporan pengukuran: \\(x = \\bar{x} \\pm \\Delta x = (2{,}430 \\pm 0{,}007)\\text{ mm}\\)."
+            "Ketidakpastian: \\(\\Delta x = \\frac12 \\times 2 = 1\\) mL.",
+            "Banyak angka di belakang koma disamakan: keduanya tanpa koma."
           ],
-          "answer": "Tebal pelat aluminium dilaporkan sebagai \\((2{,}430 \\pm 0{,}007)\\text{ mm}\\) dengan ketidakpastian relatif sekitar 0,29%."
+          "answer": "(46 ± 1) mL"
+        },
+        {
+          "type": "h",
+          "level": 3,
+          "text": "Mengukur berulang"
+        },
+        {
+          "type": "text",
+          "html": "<p>Kalau diukur \\(N\\) kali, yang ditulis rata-ratanya. Ketidakpastiannya dihitung dari sebaran data:</p>"
+        },
+        {
+          "type": "callout",
+          "variant": "rumus",
+          "title": "Berulang kali mengukur",
+          "html": "\\[\\Delta x = \\frac{1}{N}\\sqrt{\\frac{N\\Sigma x^2 - (\\Sigma x)^2}{N - 1}}\\]\n<p>\\(\\Sigma x^2\\) jumlah kuadrat data, dan \\((\\Sigma x)^2\\) kuadrat dari jumlah data.</p>"
+        },
+        {
+          "type": "example",
+          "title": "Contoh soal",
+          "question": "<p>Panjang daun diukur lima kali: 4,1; 4,3; 4,2; 4,4; dan 4,0&nbsp;cm. Tulis hasilnya.</p>",
+          "steps": [
+            "Jumlah data: \\(\\Sigma x = 21{,}0\\), jadi rata-ratanya \\(21{,}0 : 5 = 4{,}2\\) cm.",
+            "Jumlah kuadrat: \\(\\Sigma x^2 = 88{,}30\\).",
+            "Isi akarnya: \\(\\dfrac{5 \\times 88{,}30 - 21{,}0^2}{4} = \\dfrac{0{,}5}{4} = 0{,}125\\).",
+            "\\(\\Delta x = \\frac15 \\sqrt{0{,}125} \\approx 0{,}07\\) cm."
+          ],
+          "answer": "(4,20 ± 0,07) cm"
+        },
+        {
+          "type": "text",
+          "html": "<p>Rata-rata dan ketidakpastiannya ditulis dengan banyak angka di belakang koma yang sama.</p>"
+        },
+        {
+          "type": "h",
+          "level": 3,
+          "text": "Seberapa besar dibandingkan hasilnya?"
+        },
+        {
+          "type": "text",
+          "html": "<p>Ketidakpastian relatif adalah \\(\\dfrac{\\Delta x}{x} \\times 100\\%\\). Pada daun tadi \\(0{,}07 : 4{,}2 \\approx 0{,}017\\), atau kira-kira 1,7%. Buku memakai patokan ini:</p>\n<table><thead><tr><th class=\"tengah\">Ketidakpastian relatif</th><th class=\"tengah\">Angka penting</th></tr></thead><tbody><tr><td class=\"tengah\">sekitar 10%</td><td class=\"tengah\">2</td></tr><tr><td class=\"tengah\">sekitar 1%</td><td class=\"tengah\">3</td></tr><tr><td class=\"tengah\">sekitar 0,1%</td><td class=\"tengah\">4</td></tr></tbody></table>"
+        },
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "Catatan buku",
+          "html": "<p>Halaman 16 menulis hasil mikrometer (16,94 ± 0,01) cm. Satuannya seharusnya mm. Skala terkecilnya 0,01&nbsp;mm, jadi menurut rumus di atas ketidakpastiannya 0,005&nbsp;mm.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Sebuah mistar memiliki skala terkecil 1 mm. Ketidakpastian pengukuran tunggalnya adalah ....",
+          "question": "<p>Neraca pegas punya skala terkecil 0,2&nbsp;N. Ketidakpastian untuk sekali baca adalah&nbsp;…</p>",
           "options": {
-            "A": "0,1 mm",
-            "B": "0,5 mm",
-            "C": "1 mm",
-            "D": "2 mm"
+            "A": "0,02&nbsp;N",
+            "B": "0,1&nbsp;N",
+            "C": "0,2&nbsp;N",
+            "D": "0,4&nbsp;N"
           },
           "answer": "B",
-          "hint": "½ × nst.",
-          "explanation": "½ × 1 mm = 0,5 mm."
+          "hint": "Ambil setengah dari skala terkecil.",
+          "explanation": "\\(\\frac12 \\times 0{,}2 = 0{,}1\\) N."
+        },
+        {
+          "type": "check",
+          "question": "<p>Tebal buku diukur berulang. Rata-ratanya 2,4&nbsp;cm, dan ketidakpastiannya 0,05&nbsp;cm. Penulisan yang tepat adalah&nbsp;…</p>",
+          "options": {
+            "A": "(2,4 ± 0,05) cm",
+            "B": "(2,4 ± 0,1) cm",
+            "C": "(2,40 ± 0,05) cm",
+            "D": "(2,400 ± 0,05) cm"
+          },
+          "answer": "C",
+          "hint": "Samakan banyak angka di belakang komanya.",
+          "explanation": "Ketidakpastiannya punya dua angka di belakang koma, jadi rata-ratanya juga ditulis dua angka: 2,40."
+        },
+        {
+          "type": "check",
+          "question": "<p>Tiga data waktu: 2,0&nbsp;s; 2,2&nbsp;s; dan 2,4&nbsp;s, dengan \\(\\Sigma x^2 = 14{,}60\\). Nilai \\(\\Delta x\\) kira-kira&nbsp;…</p>",
+          "options": {
+            "A": "0,12&nbsp;s",
+            "B": "0,20&nbsp;s",
+            "C": "0,35&nbsp;s",
+            "D": "0,40&nbsp;s"
+          },
+          "answer": "A",
+          "hint": "\\(\\Sigma x = 6{,}6\\) dan \\(N = 3\\). Jangan lupa membagi akarnya dengan \\(N\\).",
+          "explanation": "\\(3 \\times 14{,}60 - 6{,}6^2 = 0{,}24\\). Dibagi 2 menjadi 0,12, akarnya kira-kira 0,346, lalu dibagi 3 menjadi 0,12. Jawaban 0,35 muncul kalau pembagian terakhir terlupa."
         }
       ]
     },
     {
       "id": "sumber-kesalahan-sains",
-      "title": "Klasifikasi Kesalahan Pengukuran: Kesalahan Sistematis vs Acak",
-      "kind": "artikel",
-      "duration": "7 menit",
+      "title": "Kesalahan Sistematis dan Acak",
+      "kind": "simulasi",
+      "duration": "9 menit",
+      "ringkas": "Menimbang sepuluh kali belum tentu lebih benar. Tergantung kesalahannya jenis apa.",
+      "pola": "sains",
+      "sampul": "gambar/timbangan-pasar.webp",
+      "skrip": "ukur",
+      "soal": [
+        [
+          13
+        ]
+      ],
       "blocks": [
         {
-          "type": "text",
-          "html": "<p><b>Klasifikasi Kesalahan Pengukuran: Kesalahan Sistematis vs Acak</b>: Kesalahan titik nol, kalibrasi alat, efek paralaks mata, fluktuasi lingkungan, dan teknik mengurangi bias pengukuran.</p>"
-        },
-        {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Pemanah Jitu yang Meleset dari Titik Pusat Target",
-          "html": "<p>Bayangkan seorang pemanah yang menembakkan 10 anak panah, dan semuanya menancap sangat rapat satu sama lain di pojok kanan atas papan sasaran, jauh dari titik pusat tengah merah (<i>bullseye</i>). Apakah pemanah itu hebat? Tembakannya memiliki <b>presisi tinggi</b> (sangat konsisten dan rapat), tetapi <b>akurasi rendah</b> (jauh dari nilai benar) karena bidikan teropongnya miring secara konstan! Inilah perbedaan fundamental antara Kesalahan Sistematis dan Kesalahan Acak dalam laboratorium.</p>"
-        },
-        {
-          "type": "callout",
-          "variant": "sejarah",
-          "title": "Kilas Balik Sejarah: Quetelet dan Pemisahan Galat Deterministik vs Stokastik",
-          "html": "<div class=\"history-meta\">\n  <span class=\"h-tag\">Tokoh: Adolphe Quetelet & Carl Friedrich Gauss</span>\n  <span class=\"h-tag\">Tahun: 1835 M</span>\n  <span class=\"h-tag\">Krisis: Banyak praktikan mengira bahwa mengulang eksperimen ratusan kali dapat menghilangkan seluruh kesalahan, padahal timbangan mereka sendiri tidak pernah dikalibrasi sejak awal.</span>\n</div>\n<p>Astronom Belgia <b>Adolphe Quetelet</b> memisahkan secara formal antara <i>constant bias</i> (kesalahan sistematis) dan <i>random fluctuation</i> (kesalahan acak) pada tahun 1835. Pemisahan ini menyadarkan komunitas sains bahwa pengulangan berkali-kali hanya mengecilkan galat acak, tetapi sama sekali tidak dapat menyembuhkan galat sistematis kecuali instrumen dikalibrasi ulang dari awal.</p>"
-        },
-        {
-          "type": "callout",
-          "variant": "definisi",
-          "title": "Definisi Konseptual: Akurasi vs Presisi dan Klasifikasi Galat",
-          "html": "<p><b>Kesalahan Sistematis</b> adalah kesalahan yang disebabkan oleh kerusakan/cacat instrumen (seperti titik nol tidak pas / <i>zero error</i>), kalibrasi buruk, kondisi lingkungan konstan, atau kesalahan paralaks sudut pandang mata; kesalahan ini menggeser seluruh data ke satu arah secara konsisten dan memengaruhi <b>Akurasi</b>. <b>Kesalahan Acak</b> adalah kesalahan akibat fluktuasi halus yang tidak dapat dikendalikan (arus angin mikro, getaran fondasi tanah, noise elektronik); memengaruhi <b>Presisi</b> dan dapat diminimalkan dengan pengulangan.</p>"
-        },
-        {
-          "type": "callout",
-          "variant": "rumus",
-          "title": "Kuantifikasi Akurasi dan Presisi",
-          "html": "<div class=\"fc-display\">\n\\[ \\text{Galat Relatif (Akurasi)} = \\left| \\frac{\\bar{x} - x_{\\text{sebenarnya}}}{x_{\\text{sebenarnya}}} \\right| \\times 100\\%, \\quad \\text{Presisi} = \\left( 1 - \\frac{S_{\\bar{x}}}{\\bar{x}} \\right) \\times 100\\% \\]\n</div>\n<table class=\"var-table\">\n  <thead><tr><th>Simbol</th><th>Besaran / Parameter</th><th>Satuan / Domain</th></tr></thead>\n  <tbody>\n    <tr><td class=\"sym\">\\(\\bar{x}\\)</td><td>Nilai rata-rata dari seluruh pembacaan eksperimen</td><td class=\"unit\">Satuan besaran</td></tr>\n    <tr><td class=\"sym\">\\(x_{\\text{sebenarnya}}\\)</td><td>Nilai standar / nilai teoritis acuan baku</td><td class=\"unit\">Satuan besaran</td></tr>\n    <tr><td class=\"sym\">\\(S_{\\bar{x}}\\)</td><td>Deviasi standar rata-rata data</td><td class=\"unit\">Satuan besaran</td></tr>\n  </tbody>\n</table>\n<p style=\"margin-top:10px;\"><small><b>Catatan Kunci:</b> Eksperimen yang ideal menuntut akurasi tinggi (mendekati nilai benar) sekaligus presisi tinggi (data rapat konsisten).</small></p>"
-        },
-        {
-          "type": "text",
-          "html": "<table><tr><th>Jenis kesalahan</th><th>Penyebab</th><th>Cara mengurangi</th></tr><tr><td>Sistematik</td><td>alat tidak dikalibrasi, titik nol bergeser (neraca menunjukkan 2,0 g saat kosong), paralaks yang selalu sama</td><td>kalibrasi, koreksi titik nol, posisi mata benar</td></tr><tr><td>Acak</td><td>getaran, perubahan suhu, reaksi pengamat (menekan stopwatch)</td><td>mengulang pengukuran dan mengambil rata-rata</td></tr><tr><td>Kekeliruan (human error)</td><td>salah baca atau salah catat</td><td>teliti, cek ulang</td></tr></table>"
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Jeruknya selalu kurang"
         },
         {
           "type": "image",
-          "src": "gambar/meniskus.svg",
-          "alt": "Membaca volume air dalam silinder ukur: mata sejajar dengan dasar meniskus",
-          "width": 620,
-          "caption": "Mata harus sejajar dengan dasar meniskus agar tidak terjadi kesalahan paralaks."
+          "src": "gambar/timbangan-pasar.webp",
+          "alt": "Timbangan dua lengan di lapak buah, sisi jeruknya lebih rendah",
+          "caption": "Ilustrasi. Lengannya miring ke sisi jeruk.",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
         },
         {
-          "type": "callout",
-          "variant": "awas",
-          "title": "Peringatan & Miskonsepsi Umum",
-          "html": "<p>Kesalahan titik nol, kalibrasi alat, efek paralaks mata, fluktuasi lingkungan, dan teknik mengurangi bias pengukuran.</p>"
+          "type": "text",
+          "html": "<p>Seorang pedagang menimbang satu keranjang jeruk lima kali. Hasilnya selalu sama. Setelah diperiksa petugas, semua hasilnya ternyata 20&nbsp;g lebih besar.</p>"
         },
         {
-          "type": "check",
-          "question": "Neraca digital menunjukkan 2,0 g sebelum diberi beban, lalu langsung dipakai. Kesalahan ini termasuk ....",
-          "options": {
-            "A": "kesalahan acak",
-            "B": "kesalahan sistematik karena titik nol tidak tepat",
-            "C": "kekeliruan membaca",
-            "D": "bukan kesalahan"
-          },
-          "answer": "B",
-          "hint": "Kesalahannya selalu sama besar.",
-          "explanation": "Setiap hasil akan lebih besar 2,0 g; ini kesalahan sistematik yang harus dikoreksi dengan tombol tara/nol."
+          "type": "tanya",
+          "html": "<p>Kalau hasilnya selalu sama, bagaimana mungkin salah?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Diulang sepuluh kali"
+        },
+        {
+          "type": "tebak",
+          "id": "ulang-timbang",
+          "question": "<p>Sebuah neraca menunjukkan 1,5&nbsp;g saat kosong. Apa yang terjadi kalau kamu menimbang benda sepuluh kali lalu mengambil rata-ratanya?</p>",
+          "options": [
+            "Rata-ratanya menjadi benar",
+            "Rata-ratanya tetap 1,5&nbsp;g terlalu besar",
+            "Kesalahannya menjadi 15&nbsp;g"
+          ],
+          "benar": 1,
+          "terbukti": "Semua data bergeser ke arah yang sama, jadi rata-ratanya ikut bergeser.",
+          "meleset": "Setiap data kelebihan 1,5&nbsp;g. Rata-rata dari angka yang semuanya kelebihan tetap kelebihan 1,5&nbsp;g."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Geser nolnya, goyangkan hasilnya",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "timbang",
+          "title": "Benda 50 gram",
+          "caption": "<p>Setiap titik biru adalah satu kali menimbang.</p>",
+          "misi": [
+            {
+              "k": "sistematik",
+              "t": "Tanpa goyangan, buat semua hasil meleset dengan paling sedikit 5 kali menimbang"
+            },
+            {
+              "k": "acak",
+              "t": "Nolkan angka kosongnya, beri goyangan, lalu timbang 10 kali"
+            },
+            {
+              "k": "nol",
+              "t": "Dengan goyangan, buat rata-ratanya tepat 50&nbsp;g"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Dua jenis kesalahan"
+        },
+        {
+          "type": "text",
+          "html": "<table><thead><tr><th></th><th>Sistematis</th><th>Acak</th></tr></thead><tbody><tr><td>Arahnya</td><td>Selalu ke satu sisi</td><td>Kadang lebih, kadang kurang</td></tr><tr><td>Penyebabnya</td><td>Titik nol bergeser, alat berkarat, cara baca yang selalu miring</td><td>Getaran, angin, waktu tekan yang tidak sama</td></tr><tr><td>Diulang lalu dirata-rata</td><td>Tidak membantu</td><td>Membantu</td></tr><tr><td>Cara mengatasinya</td><td>Nolkan atau kalibrasi alat</td><td>Ulangi pengukuran</td></tr></tbody></table>\n<p><b>Kalibrasi</b> berarti mencocokkan alat dengan ukuran baku yang sudah diketahui nilainya.</p>"
         },
         {
           "type": "example",
-          "title": "Penerapan Konsep",
-          "question": "Bagaimana prinsip Adolphe Quetelet & Carl Friedrich Gauss diterapkan untuk menyelesaikan studi kasus kuantitatif dan penalaran pada materi 'Klasifikasi Kesalahan Pengukuran: Kesalahan Sistematis vs Acak'?",
+          "title": "Contoh soal",
+          "question": "<p>Mikrometer yang tertutup rapat menunjukkan 0,03&nbsp;mm. Tebal pelat terbaca 2,47&nbsp;mm. Berapa tebal sebenarnya?</p>",
           "steps": [
-            "<b>Identifikasi Variabel dan Parameter yang Diketahui</b>: Tuliskan seluruh data besaran, kondisi batas, atau premis ekonomi yang relevan pada kasus Klasifikasi Kesalahan Pengukuran: Kesalahan Sistematis vs Acak beserta satuannya.",
-            "<b>Substitusi ke Persamaan / Model Hubungan Fisis</b>: Gunakan kaidah matematis yang mendasari Definisi Konseptual: Akurasi vs Presisi dan Klasifikasi Galat untuk menyusun perhitungan yang sistematis.",
-            "<b>Interpretasi Makna dan Validasi Hasil</b>: Periksa apakah hasil perhitungan rasional secara ekonomi/fisis dan selaras dengan prinsip keseimbangan yang digagas Adolphe Quetelet & Carl Friedrich Gauss."
+            "Saat tertutup seharusnya 0, jadi setiap hasil kelebihan 0,03&nbsp;mm.",
+            "Kurangkan: \\(2{,}47 - 0{,}03 = 2{,}44\\) mm."
           ],
-          "answer": "Berdasarkan analisis model bertahap, permasalahan pada materi Klasifikasi Kesalahan Pengukuran: Kesalahan Sistematis vs Acak dapat dipecahkan secara presisi dengan dasar penalaran yang kokoh."
+          "answer": "2,44&nbsp;mm"
+        },
+        {
+          "type": "text",
+          "html": "<p>Istilah <b>akurat</b> berarti dekat dengan nilai sebenarnya, dan <b>presisi</b> berarti hasilnya saling berdekatan. Timbangan jeruk tadi presisi tetapi tidak akurat.</p>"
+        },
+        {
+          "type": "sisi",
+          "items": [
+            {
+              "judul": "Keduanya",
+              "html": "<p>Akurat dan presisi. Hasilnya 49,9; 50,0; 50,1&nbsp;g. Berkumpul, dan pusatnya tepat.</p>"
+            },
+            {
+              "judul": "Presisi",
+              "html": "<p>Presisi saja. Hasilnya 52,9; 53,0; 53,1&nbsp;g. Berkumpul, tetapi pusatnya bergeser 3&nbsp;g.</p>"
+            },
+            {
+              "judul": "Akurat",
+              "html": "<p>Akurat rata-ratanya. Hasilnya 47; 50; 53&nbsp;g. Menyebar, tetapi rata-ratanya 50&nbsp;g.</p>"
+            },
+            {
+              "judul": "Tidak",
+              "html": "<p>Tidak akurat, tidak presisi. Hasilnya 51; 54; 57&nbsp;g. Menyebar, dan rata-ratanya 54&nbsp;g.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Di dunia nyata",
+          "ikon": "globe",
+          "judul": "Mencari sumbernya"
+        },
+        {
+          "type": "nyata",
+          "items": [
+            {
+              "judul": "Termometer tembak",
+              "ikon": "target",
+              "html": "<p>Kalau jaraknya terlalu jauh, benda di sekitar dahi ikut terukur. Hasilnya cenderung lebih rendah terus, jadi termasuk kesalahan sistematis.</p>"
+            },
+            {
+              "judul": "Lari 100 meter",
+              "ikon": "jam",
+              "html": "<p>Jari penekan stopwatch kadang terlalu cepat, kadang terlambat. Karena itu dipakai beberapa pencatat waktu, atau pencatat otomatis.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Ujung mistar patah, sehingga skalanya mulai dari 1&nbsp;cm. Siswa menempelkan ujung itu ke benda dan langsung membaca angka di ujung lainnya. Kesalahan ini&nbsp;…</p>",
+          "options": {
+            "A": "acak, karena mistarnya patah tanpa disengaja",
+            "B": "acak, dan hilang kalau diulang",
+            "C": "paralaks, karena matanya miring",
+            "D": "sistematis, karena semua hasil kelebihan 1&nbsp;cm"
+          },
+          "answer": "D",
+          "hint": "Apakah kelebihannya berubah-ubah?",
+          "explanation": "Setiap hasil kelebihan 1&nbsp;cm ke arah yang sama. Mengulang tidak menolong; kurangkan 1&nbsp;cm atau ganti mistarnya."
+        },
+        {
+          "type": "check",
+          "question": "<p>Hasil menimbang satu benda berulang kali: 20,3; 19,8; 20,1; 19,9; dan 20,2&nbsp;g. Cara terbaik memperkecil pengaruh kesalahannya adalah&nbsp;…</p>",
+          "options": {
+            "A": "menambah banyak pengukuran, lalu merata-ratanya",
+            "B": "mengurangi semua data dengan angka yang sama",
+            "C": "memakai data yang terbesar saja",
+            "D": "menimbang satu kali saja"
+          },
+          "answer": "A",
+          "hint": "Datanya bergeser ke satu arah, atau menyebar ke dua arah?",
+          "explanation": "Datanya naik turun tanpa arah, jadi kesalahannya acak. Kelebihan dan kekurangannya saling mengimbangi di rata-rata."
         }
       ]
     },
     {
       "id": "penyajian-data-regresi-linear",
-      "title": "Pelaporan Hasil Pengukuran, Grafik, dan Analisis Regresi Linear Sederhana",
-      "kind": "artikel",
-      "duration": "5 menit",
+      "title": "Membaca Grafik Percobaan",
+      "kind": "simulasi",
+      "duration": "8 menit",
+      "ringkas": "Lima titik tidak pernah tepat di satu garis. Tarik garis terbaiknya, lalu pakai untuk meramal.",
+      "pola": "sains",
+      "sampul": "gambar/pegas-beban.webp",
+      "skrip": "ukur",
       "blocks": [
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Bagaimana Garis Terbaik Menemukan Konstanta Fisika Alam?",
-          "html": "<p>Saat menguji elastisitas kabel baja jembatan gantung atau mengukur hambatan resistor, para insinyur tidak hanya mengambil satu titik data lalu selesai. Mereka mengambil sepuluh titik dengan berbagai tegangan dan memplot kurvanya pada grafik. Dari kemiringan (gradien) garis lurus itulah nilai fisis fundamental—seperti modulus elastisitas atau nilai resistansi murni—dapat diekstrak secara kokoh dan bebas dari fluktuasi acak titik individual.</p>"
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Titik yang tidak lurus"
         },
         {
-          "type": "callout",
-          "variant": "sejarah",
-          "title": "Kilas Balik Sejarah: Adrien-Marie Legendre dan Metode Kuadrat Terkecil",
-          "html": "<div class=\"history-meta\">\n  <span class=\"h-tag\">Tokoh: Adrien-Marie Legendre</span>\n  <span class=\"h-tag\">Tahun: 1805 M</span>\n  <span class=\"h-tag\">Krisis: Ketika memplot grafik hubungan antara gaya tarik pegas dan pertambahan panjangnya, titik-titik data eksperimen tidak membentuk garis lurus sempurna, membuat ilmuwan menarik garis sembarangan dengan perkiraan mata yang subjektif.</span>\n</div>\n<p>Pada tahun 1805, matematikawan Prancis <b>Adrien-Marie Legendre</b> menerbitkan lampiran buku <i>Nouvelles méthodes pour la détermination des orbites des comètes</i> yang memperkenalkan metode matematis eksak: <i>Méthode des Moindres Carrés</i> (Metode Kuadrat Terkecil). Metode ini meminimalkan jumlah kuadrat selisih vertikal antara titik eksperimen dan garis lurus teoretis, menghilangkan seluruh subjektivitas manusia dalam menarik garis tren grafik.</p>"
+          "type": "image",
+          "src": "gambar/pegas-beban.webp",
+          "alt": "Lima pegas tergantung di palang dengan beban yang makin banyak, dan pegasnya makin panjang",
+          "caption": "Ilustrasi. Beban ditambah satu per satu.",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
         },
         {
-          "type": "callout",
-          "variant": "definisi",
-          "title": "Definisi Konseptual: Analisis Regresi Linear dan Gradien Fisis",
-          "html": "<p><b>Grafik Hubungan Fisika</b> memplot variabel bebas (yang diubah-ubah oleh peneliti) pada sumbu horizontal (\\(X\\)) dan variabel terikat (yang merespons perubahan) pada sumbu vertikal (\\(Y\\)). <b>Regresi Linear Kuadrat Terkecil</b> menghasilkan persamaan garis tren \\(y = mx + c\\), di mana kemiringan garis \\(m\\) merepresentasikan parameter fisis esensial (seperti massa jenis \\(\\rho = m/V\\), konstanta pegas \\(k = F/\\Delta x\\), atau hambatan \\(R = V/I\\)).</p>"
+          "type": "text",
+          "html": "<p>Sebuah pegas digantungi beban yang makin berat. Pertambahan panjangnya dicatat (angka contoh).</p>\n<table><thead><tr><th>Massa (g)</th><th class=\"tengah\">50</th><th class=\"tengah\">100</th><th class=\"tengah\">150</th><th class=\"tengah\">200</th><th class=\"tengah\">250</th></tr></thead><tbody><tr><td>Pertambahan panjang (cm)</td><td class=\"tengah\">2,1</td><td class=\"tengah\">3,8</td><td class=\"tengah\">6,3</td><td class=\"tengah\">7,9</td><td class=\"tengah\">10,2</td></tr></tbody></table>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Berapa pertambahan panjangnya kalau bebannya 120&nbsp;g?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Hubungkan atau lewati?"
+        },
+        {
+          "type": "tebak",
+          "id": "garis-terbaik",
+          "question": "<p>Bagaimana sebaiknya garis digambar pada data percobaan seperti ini?</p>",
+          "options": [
+            "Menghubungkan titik satu per satu dengan garis patah",
+            "Satu garis lurus yang lewat di tengah titik-titiknya",
+            "Garis dari titik pertama ke titik terakhir"
+          ],
+          "benar": 1,
+          "terbukti": "Titik yang sedikit di atas dan di bawah garis berasal dari kesalahan acak. Garis lurusnya menunjukkan hubungan yang sebenarnya.",
+          "meleset": "Garis patah ikut menggambar kesalahan acaknya. Satu garis lurus di tengah titik-titik lebih mendekati hubungan yang sebenarnya."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Cari garis terbaiknya",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "garis",
+          "title": "Garis untuk lima titik",
+          "misi": [
+            {
+              "k": "pas",
+              "t": "Atur kemiringannya sampai garisnya lewat di tengah titik-titik"
+            },
+            {
+              "k": "baca",
+              "t": "Dengan garis itu, baca pertambahan panjang untuk 120&nbsp;g"
+            },
+            {
+              "k": "ramal",
+              "t": "Dengan garis itu, perkirakan untuk 300&nbsp;g"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Arti kemiringan"
         },
         {
           "type": "callout",
           "variant": "rumus",
-          "title": "Formulasi Gradien Regresi Linear Metode Kuadrat Terkecil",
-          "html": "<div class=\"fc-display\">\n\\[ m = \\frac{N \\sum(xy) - (\\sum x)(\\sum y)}{N \\sum(x^2) - (\\sum x)^2}, \\quad c = \\frac{(\\sum y) - m(\\sum x)}{N} \\]\n</div>\n<table class=\"var-table\">\n  <thead><tr><th>Simbol</th><th>Besaran / Parameter</th><th>Satuan / Domain</th></tr></thead>\n  <tbody>\n    <tr><td class=\"sym\"><i>m</i></td><td>Kemiringan gradien garis lurus (parameter fisis terukur)</td><td class=\"unit\">[Satuan Y] / [Satuan X]</td></tr>\n    <tr><td class=\"sym\"><i>c</i></td><td>Titik potong sumbu vertikal (intercept, indikator zero error)</td><td class=\"unit\">[Satuan Y]</td></tr>\n    <tr><td class=\"sym\"><i>N</i></td><td>Jumlah pasangan titik koordinat data eksperimen (x, y)</td><td class=\"unit\">Integer sampel</td></tr>\n    <tr><td class=\"sym\">x, y</td><td>Variabel bebas (sumbu horizontal) dan variabel terikat (sumbu vertikal)</td><td class=\"unit\">Satuan terkait</td></tr>\n  </tbody>\n</table>\n<p style=\"margin-top:10px;\"><small><b>Catatan Kunci:</b> Jika teori fisika menyatakan y = mx murni tanpa konstanta (c = 0), keberadaan nilai c yang signifikan menandakan adanya kesalahan sistematis pada alat ukur.</small></p>"
+          "title": "Kemiringan garis",
+          "html": "\\[m = \\frac{\\Delta y}{\\Delta x}\\]\n<p>Besaran yang kamu atur ditaruh di sumbu mendatar, yang kamu ukur di sumbu tegak.</p>"
         },
         {
-          "type": "callout",
-          "variant": "info",
-          "title": "Konsep Esensial",
-          "html": "<p>Menuliskan hasil dalam format (x ± Δx) [satuan], memplot grafik eksperimen, menentukan gradien garis terbaik (best-fit line) secara ilmiah.</p>"
+          "type": "text",
+          "html": "<p>Kemiringan garis pegas kira-kira 0,041&nbsp;cm/g. Artinya setiap tambahan 1&nbsp;g membuat pegas bertambah panjang 0,041&nbsp;cm. Satuannya selalu satuan tegak dibagi satuan mendatar.</p>"
         },
         {
           "type": "example",
           "title": "Contoh soal",
-          "question": "<p>Gaya hambat udara \\(F = kv^2\\). Tentukan satuan k.</p>",
+          "question": "<p>Garis terbaik pada grafik massa terhadap volume minyak melewati titik (0&nbsp;mL, 0&nbsp;g) dan (50&nbsp;mL, 45&nbsp;g). Apa arti kemiringannya?</p>",
           "steps": [
-            "\\(k = F/v^2\\), satuannya \\(\\dfrac{\\text{kg}\\cdot\\text{m/s}^2}{\\text{m}^2/\\text{s}^2}\\).",
-            "\\(= \\text{kg/m}\\)."
+            "\\(m = \\dfrac{45 - 0}{50 - 0} = 0{,}9\\).",
+            "Satuannya g/mL, yaitu satuan massa jenis."
           ],
-          "answer": "kg/m"
+          "answer": "massa jenis minyaknya 0,9&nbsp;g/mL."
+        },
+        {
+          "type": "text",
+          "html": "<p>Membaca di antara data, seperti 120&nbsp;g, cukup aman. Memperkirakan di luar data, seperti 300&nbsp;g, lebih berisiko karena pegasnya bisa saja sudah tidak kembali ke bentuk semula.</p>"
+        },
+        {
+          "type": "h",
+          "level": 3,
+          "text": "Variabel di balik grafik"
+        },
+        {
+          "type": "text",
+          "html": "<ul><li><b>Variabel bebas:</b> yang sengaja diubah, yaitu massa beban.</li><li><b>Variabel terikat:</b> yang diukur akibatnya, yaitu pertambahan panjang.</li><li><b>Variabel kontrol:</b> yang dijaga tetap, misalnya pegas yang sama.</li></ul>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "title": "Cek Pemahaman",
-          "question": "Pada grafik hubungan antara gaya tarik pegas F (sumbu-Y) terhadap pertambahan panjang pegas Δx (sumbu-X) yang membentuk garis lurus, gradien kemiringan garis tersebut secara fisik menyatakan nilai ....",
+          "question": "<p>Kamu menyelidiki pengaruh suhu air terhadap waktu larutnya gula. Di sumbu mendatar grafiknya ditulis&nbsp;…</p>",
           "options": {
-            "A": "Konstanta pegas (k) sesuai Hukum Hooke",
-            "B": "Energi potensial pegas maksimum",
-            "C": "Massa jenis bahan pegas",
-            "D": "Percepatan gravitasi bumi"
+            "A": "waktu larut",
+            "B": "suhu air",
+            "C": "massa gula",
+            "D": "volume air"
           },
-          "answer": "A",
-          "hint": "Hukum Hooke: F = k · Δx. Gradien m = ΔF / Δ(Δx).",
-          "explanation": "Berdasarkan persamaan F = k · Δx, kemiringan grafik (gradien m = dy/dx = dF/d(Δx)) berbanding lurus dengan konstanta elastisitas pegas k dalam satuan N/m."
+          "answer": "B",
+          "hint": "Mana yang kamu atur sendiri?",
+          "explanation": "Suhu air sengaja diubah, jadi variabel bebas dan ditaruh di sumbu mendatar. Massa gula dan volume air dijaga tetap."
+        },
+        {
+          "type": "check",
+          "question": "<p>Grafik jarak (m) terhadap waktu (s) sebuah sepeda melewati (0, 0) dan (8, 36). Kemiringannya&nbsp;…</p>",
+          "options": {
+            "A": "0,22&nbsp;s/m",
+            "B": "4,5&nbsp;s",
+            "C": "4,5&nbsp;m/s",
+            "D": "288&nbsp;m·s"
+          },
+          "answer": "C",
+          "hint": "Satuan tegak dibagi satuan mendatar.",
+          "explanation": "\\(36 : 8 = 4{,}5\\), satuannya m/s. Jadi kemiringannya adalah kecepatan sepeda."
         }
       ]
     },
     {
       "id": "ringkasan-peta-konsep",
-      "title": "Rangkuman Bab & Uji Kemahiran Pengukuran",
+      "title": "Rangkuman dan Latihan Campuran",
       "kind": "latihan",
-      "duration": "5 menit",
+      "duration": "8 menit",
+      "ringkas": "Satu lembar untuk seluruh bab, lalu latihan yang mencampur beberapa pelajaran.",
+      "pola": "rangkuman",
       "blocks": [
         {
-          "type": "callout",
-          "variant": "tips",
-          "title": "Strategi Pemecahan Masalah",
-          "html": "<p>Rangkuman visual metode pengukuran presisi dan latihan soal perhitungan angka penting/ketidakpastian.</p>"
+          "type": "bagian",
+          "nama": "Peta konsep",
+          "ikon": "percabangan",
+          "judul": "Dari alat ukur sampai laporan"
         },
         {
-          "type": "example",
-          "title": "Contoh soal 1",
-          "question": "<p>Diameter tutup botol 3,12 cm. Hitung luasnya dan nyatakan dalam m².</p>",
-          "steps": [
-            "\\(A = \\tfrac14\\pi d^2 = \\tfrac14(3{,}14)(3{,}12)^2 = 7{,}6414\\dots\\ \\text{cm}^2\\).",
-            "Diameter 3 AP → 7,64 cm².",
-            "\\(7{,}64\\ \\text{cm}^2 = 7{,}64\\times10^{-4}\\ \\text{m}^2\\) (angka penting tetap 3)."
-          ],
-          "answer": "\\(7{,}64\\times10^{-4}\\) m²"
+          "type": "alur",
+          "title": "Urutan gagasannya",
+          "items": [
+            {
+              "html": "Tentukan besaran dan satuannya"
+            },
+            {
+              "html": "Pilih alat yang rentang dan ketelitiannya cocok"
+            },
+            {
+              "html": "Baca skalanya, ulangi kalau perlu"
+            },
+            {
+              "html": "Tulis hasilnya beserta ketidakpastiannya",
+              "penting": true
+            },
+            {
+              "html": "Hitung dengan aturan angka penting"
+            }
+          ]
         },
         {
-          "type": "example",
-          "title": "Contoh soal 2",
-          "question": "<p>Waktu 10 ayunan bandul diukur lima kali: 15,9; 15,3; 15,7; 15,5; 15,6 s. Tuliskan hasilnya.</p>",
-          "steps": [
-            "\\(\\bar x = 78{,}0/5 = 15{,}6\\) s.",
-            "Selisih terhadap rata-rata: 0,3; −0,3; 0,1; −0,1; 0 → jumlah kuadrat 0,20.",
-            "\\(\\Delta x = \\sqrt{\\dfrac{0{,}20}{5\\times4}} = 0{,}1\\) s (rumus ini setara dengan rumus di atas).",
-            "KR = 0,1/15,6 ≈ 0,6% → 3 angka penting."
-          ],
-          "answer": "(15,6 ± 0,1) s"
-        },
-        {
-          "type": "check",
-          "question": "Hasil pengukuran yang memiliki empat angka penting adalah ....",
-          "options": {
-            "A": "0,0045 m",
-            "B": "1.200 g",
-            "C": "2,5 × 10³ kg",
-            "D": "30,05 cm"
-          },
-          "answer": "D",
-          "hint": "Hitung setiap pilihan.",
-          "explanation": "0,0045 → 2 AP; 30,05 → 4 AP; 1.200 → 2 AP; 2,5 × 10³ → 2 AP."
-        },
-        {
-          "type": "text",
-          "html": "<p>Setelah menyelesaikan semua pelajaran di bab ini, uji pemahamanmu dengan kuis bab di bawah ini.</p>"
+          "type": "bagian",
+          "nama": "Lembar rangkuman",
+          "ikon": "daftar",
+          "judul": "Satu lembar untuk satu bab",
+          "utama": true
         },
         {
           "type": "cheatsheet",
-          "isMega": false,
-          "title": "Cheat Sheet: Pengukuran Ilmiah, Dimensi & Angka Penting",
-          "subtitle": "Rangkuman 7 besaran pokok, analisis dimensi, aturan angka penting, dan ketidakpastian mistar/jangka sorong/mikrometer.",
-          "html": "\n<div class=\"cs-grid\">\n  <div class=\"cs-box\">\n    <h4>1. Tujuh Dimensi Besaran Pokok</h4>\n    <p>Panjang [L], Massa [M], Waktu [T], Kuat Arus [I], Suhu [\\(\\theta\\)], Jumlah Zat [N], Intensitas Cahaya [J].</p>\n    <p>Contoh Dimensi Besaran Turunan:</p>\n    <ul>\n      <li>Gaya (\\(F = ma\\)): \\([M][L][T]^{-2}\\)</li>\n      <li>Usaha/Energi (\\(W = F \\cdot s\\)): \\([M][L]^2[T]^{-2}\\)</li>\n      <li>Tekanan (\\(P = F/A\\)): \\([M][L]^{-1}[T]^{-2}\\)</li>\n    </ul>\n  </div>\n  <div class=\"cs-box\">\n    <h4>2. Nilai Skala Terkecil & Ketidakpastian (\\(\\Delta x\\))</h4>\n    <p>Ketidakpastian Pengukuran Tunggal: \\(\\Delta x = \\frac{1}{2} \\times \\text{nst}\\)</p>\n    <ul>\n      <li><b>Mistar:</b> \\(\\text{nst} = 1\\text{ mm} \\implies \\Delta x = 0.5\\text{ mm} = 0.05\\text{ cm}\\)</li>\n      <li><b>Jangka Sorong:</b> \\(\\text{nst} = 0.1\\text{ mm} \\implies \\Delta x = 0.05\\text{ mm}\\)</li>\n      <li><b>Mikrometer Sekrup:</b> \\(\\text{nst} = 0.01\\text{ mm} \\implies \\Delta x = 0.005\\text{ mm}\\)</li>\n    </ul>\n  </div>\n</div>\n"
+          "badge": "Lembar rangkuman",
+          "title": "Rangkuman Sistem Pengukuran",
+          "subtitle": "Semua yang perlu diingat dari bab ini dalam satu lembar.",
+          "html": "<div class=\"cs-grid\">\n<div class=\"cs-box\"><h4>Tujuh besaran pokok</h4><p>Panjang (m), massa (kg), waktu (s), kuat arus listrik (A), suhu mutlak (K), intensitas cahaya (cd), dan jumlah zat (mol). Selain itu besaran turunan.</p></div>\n<div class=\"cs-box\"><h4>Awalan dan volume</h4><p>mili \\(10^{-3}\\), mikro \\(10^{-6}\\), nano \\(10^{-9}\\). 1&nbsp;mL = 1&nbsp;cm³ = \\(10^{-6}\\) m³. 1&nbsp;L = \\(10^{-3}\\) m³. 1&nbsp;g/mL = 1.000&nbsp;kg/m³.</p></div>\n<div class=\"cs-box\"><h4>Dimensi</h4><p>Massa \\([\\mathrm{M}]\\), panjang \\([\\mathrm{L}]\\), waktu \\([\\mathrm{T}]\\). Gaya \\([\\mathrm{M}][\\mathrm{L}][\\mathrm{T}]^{-2}\\). Kedua ruas persamaan harus sama satuannya.</p></div>\n<div class=\"cs-box\"><h4>Membaca alat</h4><ul><li>Jangka sorong: skala utama ditambah nonius dikali 0,1&nbsp;mm</li><li>Mikrometer: skala utama ditambah skala putar dikali 0,01&nbsp;mm, periksa garis setengah</li><li>Silinder ukur: mata sejajar, baca dasar lengkungan</li></ul></div>\n<div class=\"cs-box\"><h4>Angka penting</h4><p>Nol di depan tidak dihitung. Nol di tengah dan di belakang koma dihitung. Tambah dan kurang: ikuti angka di belakang koma paling sedikit. Kali dan bagi: ikuti angka penting paling sedikit.</p></div>\n<div class=\"cs-box\"><h4>Ketidakpastian</h4><p>Sekali ukur: \\(\\Delta x = \\frac12 \\times\\) skala terkecil. Berulang:</p>\n\\[\\Delta x = \\frac{1}{N}\\sqrt{\\frac{N\\Sigma x^2 - (\\Sigma x)^2}{N - 1}}\\]</div>\n<div class=\"cs-box\"><h4>Kesalahan</h4><p>Sistematis: selalu ke satu arah, atasi dengan kalibrasi. Acak: naik turun, atasi dengan mengulang.</p></div>\n</div>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Kesalahan yang sering terjadi"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Garis setengah pada mikrometer",
+              "salah": "Hanya membaca garis milimeter yang utuh.",
+              "benar": "Tambahkan 0,5&nbsp;mm kalau garis setengahnya sudah terlewati."
+            },
+            {
+              "judul": "Mililiter ke meter kubik",
+              "salah": "1&nbsp;mL sama dengan \\(10^{-3}\\) m³.",
+              "benar": "1&nbsp;mL sama dengan \\(10^{-6}\\) m³. Yang \\(10^{-3}\\) adalah liter."
+            },
+            {
+              "judul": "Membulatkan penjumlahan",
+              "salah": "Penjumlahan mengikuti banyak angka penting paling sedikit.",
+              "benar": "Penjumlahan mengikuti banyak angka di belakang koma."
+            },
+            {
+              "judul": "Mengulang pengukuran",
+              "salah": "Mengulang menghilangkan semua kesalahan.",
+              "benar": "Mengulang hanya memperkecil kesalahan acak."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Latihan campuran",
+          "ikon": "papan-cek",
+          "judul": "Gabungkan beberapa pelajaran"
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Massa jenis kubus logam",
+              "question": "<p>Kubus logam berusuk 2,0&nbsp;cm bermassa 62,8&nbsp;g. Berapa massa jenisnya dalam g/cm³?</p>",
+              "steps": [
+                "<p>Volume: \\(2{,}0^3 = 8{,}0\\) cm³, dua angka penting.</p>",
+                "<p>Massa jenis: \\(62{,}8 : 8{,}0 = 7{,}85\\), dibulatkan menjadi dua angka penting: 7,9&nbsp;g/cm³.</p>"
+              ]
+            },
+            {
+              "judul": "Kawat tembaga",
+              "question": "<p>Skala utama mikrometer 1,5&nbsp;mm dan skala putarnya 24. Berapa diameter kawat itu?</p>",
+              "steps": [
+                "<p>Skala putar: \\(24 \\times 0{,}01 =\\) [[0,24]] mm.</p>",
+                "<p>Diameternya [[1,74]] mm.</p>"
+              ]
+            },
+            {
+              "judul": "Kelereng",
+              "question": "<p>Skala utama jangka sorong 1,5&nbsp;cm, dan garis nonius ke-7 berimpit. Berapa diameternya dalam mm?</p>",
+              "jawab": "15,7",
+              "satuan": "mm",
+              "keliru": [
+                {
+                  "jawab": "1,57",
+                  "html": "Itu dalam cm. Ubah ke mm."
+                },
+                {
+                  "jawab": "22",
+                  "html": "Satu bagian nonius bernilai 0,1&nbsp;mm, bukan 1&nbsp;mm."
+                }
+              ],
+              "bahas": "\\(15 + 7 \\times 0{,}1 = 15{,}7\\) mm."
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "question": "<p>Mistar berskala 1&nbsp;mm menunjukkan panjang pensil 14,2&nbsp;cm. Penulisan yang tepat adalah&nbsp;…</p>",
+          "options": {
+            "A": "(14,2 ± 0,1) cm",
+            "B": "(14,20 ± 0,05) cm",
+            "C": "(14,2 ± 0,5) cm",
+            "D": "(14,20 ± 0,50) cm"
+          },
+          "answer": "B",
+          "hint": "Setengah skala terkecil 0,5&nbsp;mm. Ubah dulu ke cm.",
+          "explanation": "\\(\\frac12 \\times 1 \\text{ mm} = 0{,}5 \\text{ mm} = 0{,}05 \\text{ cm}\\). Banyak angka di belakang komanya disamakan: 14,20 dan 0,05."
+        },
+        {
+          "type": "check",
+          "question": "<p>Kelajuan bunyi di udara kira-kira 340&nbsp;m/s. Bentuk dimensi kelajuan dikali waktu adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\([\\mathrm{L}][\\mathrm{T}]^{-1}\\)",
+            "B": "\\([\\mathrm{L}][\\mathrm{T}]^{-2}\\)",
+            "C": "\\([\\mathrm{T}]\\)",
+            "D": "\\([\\mathrm{L}]\\)"
+          },
+          "answer": "D",
+          "hint": "Dimensi kelajuan \\([\\mathrm{L}][\\mathrm{T}]^{-1}\\).",
+          "explanation": "\\([\\mathrm{L}][\\mathrm{T}]^{-1}\\) dikali \\([\\mathrm{T}]\\) menjadi \\([\\mathrm{L}]\\). Kelajuan dikali waktu memang menghasilkan jarak."
+        },
+        {
+          "type": "check",
+          "question": "<p>Satu tetes air bervolume 0,05&nbsp;mL. Dalam meter kubik, volumenya&nbsp;…</p>",
+          "options": {
+            "A": "\\(5 \\times 10^{-8}\\) m³",
+            "B": "\\(5 \\times 10^{-6}\\) m³",
+            "C": "\\(5 \\times 10^{-5}\\) m³",
+            "D": "\\(5 \\times 10^{-2}\\) m³"
+          },
+          "answer": "A",
+          "hint": "Tulis 0,05 sebagai \\(5 \\times 10^{-2}\\), lalu kalikan \\(10^{-6}\\).",
+          "explanation": "\\(5 \\times 10^{-2} \\times 10^{-6} = 5 \\times 10^{-8}\\)."
         },
         {
           "type": "kuis",
-          "text": "20 soal tentang alat ukur, besaran dan satuan, dimensi, angka penting, dan ketidakpastian pengukuran. Setiap soal dilengkapi pembahasan."
+          "text": "20 soal tentang besaran, alat ukur, angka penting, dan ketidakpastian. Setiap soal dilengkapi pembahasan."
         }
       ]
     }

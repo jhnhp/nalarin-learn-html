@@ -25,7 +25,7 @@ Bab yang diduga semester genap didahulukan. Ubah kalau sekolahmu berbeda.
 | ☐ | 9 | Matematika 2 Barisan dan Deret | 10 | 35–70 |
 | ☐ | 10 | Matematika 3 Perbandingan Trigonometri | 11 | 71–106 |
 | ☐ | 11 | Matematika 4 Sistem Persamaan dan Pertidaksamaan Linear | 9 | 107–128 |
-| ☐ | 12 | IPA 1 Sistem Pengukuran | 10 | 1–40 |
+| ☑ | 12 | IPA 1 Sistem Pengukuran | 10 | 1–40 |
 | ☐ | 13 | IPA 2 Virus dan Peranannya | 9 | 41–66 |
 | ☐ | 14 | IPA 3 Struktur Atom | 12 | 67–114 |
 | ☐ | 15 | IPA 4 Hukum Dasar Kimia | 9 | 115–148 |
