@@ -13,7 +13,7 @@ Matematika didahulukan supaya bahan TKA SMP siap lebih awal ([keputusan 3](nalar
 | ☑ | 1 | Matematika 1 Bilangan Berpangkat (gambarnya masih pratinjau) | 10 | 1–44 |
 | ☑ | 2 | Matematika 4 Relasi dan Fungsi (gambarnya masih pratinjau) | 9 | 137–206 |
 | ☑ | 2 | Matematika 5 Persamaan Garis Lurus (gambarnya masih pratinjau) | 11 | 207–254 |
-| ☐ | 2 | Matematika 6 Statistika | 8 | 255–288 |
+| ☑ | 2 | Matematika 6 Statistika (gambarnya masih pratinjau) | 8 | 255–288 |
 | ☐ | 3 | Matematika 2 Teorema Pythagoras | 10 | 45–96 |
 | ☐ | 3 | Matematika 3 Persamaan dan Pertidaksamaan Linear | 10 | 97–136 |
 | ☐ | 4 | IPA 5 Gelombang dan Cahaya | 11 | 135–162 |
@@ -87,6 +87,10 @@ Sepuluh pelajaran, soal, dan hitungannya tetap ([petanya](nalarin-learn.md#7-dua
 | 6 | Diagram Kotak Garis | `diagram-kotak-garis-boxplot` | 12, 13 | Simulasi lama `kuartil` |
 | 7 | Membandingkan Dua Data | `interpretasi-pengambilan-keputusan` | 19, 20 | Pilih pemain dari datanya |
 | 8 | Rangkuman | `ringkasan-peta-konsep` | – | – |
+
+**Gambar Blender:** 4 adegan alat di `adegan_kelas8.py` dan 7 gambar pembuka di `adegan_sampul8.py`, baru pratinjau. Render akhirnya: `python3 contoh/blender/render_akhir.py "Kelas8/Matematika/06"`, lalu `node scripts/bangun.js`.
+
+**Pola bab:** setiap pelajaran selain rangkuman dibuka dengan gambar pemandangan 1440 x 760 yang juga menjadi `sampul`, dan punya 3 cek pemahaman. Ini mengikuti materi SMA.
 
 ### Matematika 2 · Teorema Pythagoras
 
