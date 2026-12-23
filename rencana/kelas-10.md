@@ -10,7 +10,7 @@ Yang tidak berubah: soal dan kunci kuis, nama folder bab, dan alamat pelajaran l
 
 Bab yang diduga semester genap didahulukan. Ubah kalau sekolahmu berbeda.
 
-**Pembagian kerja (23 Desember 2026):** dua sesi Claude Code di laptop bekerja di branch `SMA`, dan masing-masing hanya mengubah folder babnya sendiri. Sesi pertama: Matematika 1, 2, 5, 6, 7 dan IPA 5–8. Sesi kedua: IPA 1–4, gambarnya didaftarkan di `contoh/blender/daftar-render-sma-ipa.json`. Matematika 3 dan 4 dikerjakan sesi yang diberi promptnya oleh pemilik, gambarnya di `contoh/blender/daftar-render-sma-mtk.json`. Daftarnya dipisah supaya tidak bentrok.
+**Pembagian kerja (23 Desember 2026):** beberapa sesi Claude Code di laptop bekerja di branch `SMA`, dan masing-masing hanya mengubah folder babnya sendiri. Sesi pertama: Matematika 5, 6, 7 dan IPA 5–8. Sesi kedua: IPA 1–4, gambarnya didaftarkan di `contoh/blender/daftar-render-sma-ipa.json`. Matematika 1–4 dikerjakan sesi yang diberi promptnya oleh pemilik, gambarnya di `contoh/blender/daftar-render-sma-mtk.json`. Daftarnya dipisah supaya tidak bentrok.
 
 | | Urutan | Bab | Pelajaran | Halaman buku |
 |---|---:|---|---:|---|
@@ -18,12 +18,12 @@ Bab yang diduga semester genap didahulukan. Ubah kalau sekolahmu berbeda.
 | ☑ | 2 | Matematika 6 Representasi dan Interpretasi Data | 12 | 177–238 |
 | ☑ | 3 | Matematika 7 Peluang | 11 | 239–270 |
 | ☑ | 4 | IPA 5 Kimia Hijau | 10 | 149–172 |
-| ☐ | 5 | IPA 6 Keanekaragaman Makhluk Hidup | 10 | 173–206 |
-| ☐ | 6 | IPA 7 Energi Terbarukan | 10 | 207–238 |
-| ☐ | 7 | IPA 8 Perubahan Iklim | 10 | 239–akhir |
+| ☑ | 5 | IPA 6 Keanekaragaman Makhluk Hidup | 10 | 173–206 |
+| ☐ | 6 | IPA 7 Energi Terbarukan | 11 | 207–230 |
+| ☐ | 7 | IPA 8 Perubahan Iklim | 10 | 231–akhir |
 | ☐ | 8 | Matematika 1 Eksponen dan Logaritma | 13 | 1–34 |
 | ☐ | 9 | Matematika 2 Barisan dan Deret | 10 | 35–70 |
-| ☐ | 10 | Matematika 3 Perbandingan Trigonometri | 11 | 71–106 |
+| ☑ | 10 | Matematika 3 Perbandingan Trigonometri | 11 | 71–106 |
 | ☐ | 11 | Matematika 4 Sistem Persamaan dan Pertidaksamaan Linear | 9 | 107–128 |
 | ☑ | 12 | IPA 1 Sistem Pengukuran | 10 | 1–40 |
 | ☑ | 13 | IPA 2 Virus dan Peranannya | 9 | 41–66 |

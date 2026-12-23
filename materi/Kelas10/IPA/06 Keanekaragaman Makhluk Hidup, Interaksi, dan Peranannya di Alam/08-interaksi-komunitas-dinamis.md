@@ -39,14 +39,14 @@ latar: gambar/simbiosis.webp
 Ikan badut dan anemon, benalu dan pohon inangnya, serta anggrek dan pohon tempatnya menempel.
 :::
 
-| Hubungan | Yang satu | Yang lain | Contohnya |
-|---|:--:|:--:|---|
-| Mutualisme | untung | untung | Ikan badut dan anemon |
-| Komensalisme | untung | tidak terpengaruh | Anggrek di batang pohon |
-| Parasitisme | untung | rugi | Benalu di dahan pohon |
-| Predasi | untung | dimangsa | Laba-laba dan wereng |
-| Kompetisi | rugi | rugi | Padi dan gulma berebut hara |
-| Antibiosis | menghambat | terhambat | Jamur *Penicillium* dan bakteri |
+| Hubungan | Siapa yang untung | Contohnya |
+|---|---|---|
+| Mutualisme | Keduanya | Ikan badut dan anemon |
+| Komensalisme | Satu, yang lain tidak terpengaruh | Anggrek di batang pohon |
+| Parasitisme | Satu, yang lain rugi | Benalu di dahan pohon |
+| Predasi | Pemangsa, mangsanya mati | Laba-laba dan wereng |
+| Kompetisi | Tidak ada, keduanya rugi | Padi dan gulma berebut hara |
+| Antibiosis | Yang mengeluarkan racun | Jamur *Penicillium* dan bakteri |
 
 :::contoh Menghitung penurunan
 Belalang di perangkap: minggu ke-1 ada 200 ekor, minggu ke-2 150, minggu ke-3 120, dan minggu ke-4 100. Berapa persen turunnya dari minggu ke-1 sampai ke-4?

@@ -164,7 +164,7 @@ def s10k_petri():
     langit([(-1, '#c6d0de'), (0, '#f4f8ff'), (1, '#ffffff')], .6); lampu((-6, -5, 9), 1000, 3, '#ffffff', (0, 0, 0)); lampu((8, -3, 6), 260, 5, '#dbe8ff', (0, 1, 0)); kamera((.2, -10.4, 8.6), (.2, -.35, .1), 40); return dict(terang=.08)
 def s10k_rak():
     """Tiga hewan mainan di meja: paus, hiu, dan sapi."""
-    kubus((40, 30, .4), (0, 4, -.2), kayu('meja kerja', '#d9b184', '#b98d5c', .5, 'X', .4, .25), .05); layar('#dbe7ee', 40, 9, 20, 3, -.2, mat('dinding', '#dbe7ee', .95)); hewan('paus', (-.1, .3, -.42), .92, -.35); hewan('hiu', (-6.5, -.4, -.66), .9, -.3); hewan('sapi', (6.1, -.2, .0), .8, -.45)
+    kubus((40, 30, .4), (0, 4, -.2), kayu('meja kerja', '#d9b184', '#b98d5c', .5, 'X', .4, .25), .05); layar('#dbe7ee', 40, 9, 20, 3, -.2, mat('dinding', '#dbe7ee', .95)); hewan('paus', (-.1, .3, -.42), .92, -.35); hewan('hiu', (-6.5, -.4, -.66), .9, -.3); hewan('sapi', (5.6, -.2, .0), .8, -.45)
     langit([(-1, '#c9b8a5'), (0, '#ffffff'), (1, '#ffffff')], .7); lampu((-6, -6, 9), 1300, 3, '#fff0d8', (0, 0, 1.2)); lampu((8, -4, 6), 380, 5, '#dbe8ff', (0, 0, 1.2)); kamera((-.2, -21.2, 5.6), (-.25, 0, 1.5), 42); return dict(terang=.1)
 
 # ---------- tempe, sawah, kolam ----------

@@ -55,13 +55,15 @@ misi: dua | Kenali 2 makhluk hidup
 misi: semua | Kenali kelima makhluk hidup
 :::
 
-| Kingdom | Membran inti | Dinding sel | Cara mendapat makanan |
-|---|:--:|---|---|
-| Monera | Tidak ada | Peptidoglikan | Beragam |
-| Protista | Ada | Beragam | Beragam |
-| Fungi | Ada | Kitin | Menyerap dari lingkungan |
-| Plantae | Ada | Selulosa | Fotosintesis |
-| Animalia | Ada | Tidak ada | Memakan makhluk lain |
+| Kingdom | Dinding sel | Makanannya |
+|---|---|---|
+| Monera | Peptidoglikan | Beragam |
+| Protista | Beragam | Beragam |
+| Fungi | Kitin | Diserap dari lingkungan |
+| Plantae | Selulosa | Dibuat sendiri lewat fotosintesis |
+| Animalia | Tidak ada | Memakan makhluk lain |
+
+Hanya Monera yang selnya tidak punya membran inti.
 
 :::info Prokariotik dan eukariotik
 Sel **prokariotik** tidak punya membran inti. Sel **eukariotik** punya. Buku lain memecah Monera menjadi dua kelompok, Bacteria dan Archaea, karena gennya sangat berbeda.
