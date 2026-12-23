@@ -1,5 +1,6 @@
 """Matematika Kelas 11 bab 4, Lingkaran. Gambar untuk alat: 1 satuan Blender = 10 satuan SVG.
 Yang dilihat dari atas memakai _atas(): titik SVG (x, y) ada di (x/10 - 18, H/20 - y/10)."""
+import kit
 from kit import *
 from adegan_fisika import pohon, cemara, rumah, buku, lilin
 from adegan_gerak import _selesai, _di, cakram, orang, bumi, ban, DIAM
@@ -146,18 +147,25 @@ def m11l_meja_atas():
     _meja_bundar(12, 0, '#dcae78', '#bf8a55'); return _atas()
 
 # ---------- pelajaran 5: satelit ----------
+def _bumi(x, z, r):
+    """Bumi berjari-jari r dari bumi(), tetapi awannya selapis tipis dari derau, bukan gumpalan."""
+    with Kumpul() as g: bumi(x, z, r / 1.02)
+    for o in g.isi:
+        if o.active_material.name.startswith('awan'): bpy.data.objects.remove(o)
+    m = mat('awan tipis', '#ffffff', .95); n, l = m.node_tree.nodes, m.node_tree.links; t = kit._tekstur(n, l, 2.1 / r, 9, (1, 1, 2.1), False, .9); j = kit._jenjang(n, [(.5, '#000000'), (.68, '#ffffff')])
+    l.new(t.outputs['Fac'], j.inputs[0]); l.new(j.outputs[0], n['Principled BSDF'].inputs['Alpha']); bola(r * 1.012, (x, 0, z), m, seg=128)
 def _satelit(s=1):
     b, p, e = mat('badan satelit', '#e6ebf1', .3, logam=.3, lapis=.5), mat('sel surya', '#1d3f8f', .15, lapis=1), mat('emas', '#d9a63a', .3, logam=1); kubus((1.1, 1.1, 1.3), (0, 0, 0), e, .06); kubus((1.14, 1.14, .3), (0, 0, .3), b, .04)
     for q in (-1, 1): antara((0, .5 * q, 0), (0, .9 * q, 0), .06, b); kubus((.9, 2.7, .06), (0, 2.25 * q, 0), p, .01); [kubus((.92, .03, .07), (0, (1.1 + .55 * i) * q, 0), b, 0) for i in range(5)]
     bubut([(0, 0), (.3, .05), (.6, .25), (.62, .27), (.3, .1), (0, .05)], b, (-.65, 0, 0), rot=(0, -pi / 2, 0)); antara((-.65, 0, 0), (-1.15, 0, 0), .03, b)
 def m11l_satelit():
     """Satelit di atas Bumi (ilustrasi, ukurannya tidak sebanding)."""
-    bumi(-3.5, 0, 3.15)
+    _bumi(-3.5, 0, 3.15)
     with Kumpul() as g: _satelit()
     induk(g.isi, (4.3, -1.2, 1.2), (.5, .25, .5), .78); bintang(500, 200, .32, 3); langit([(-1, '#04060f'), (1, '#0a1024')], .35); matahari((-.55, .75, -.35), 4.5, '#fff6e8', .6); kamera((0, -14, .8), (.4, 0, .2), 38); return dict(terang=.1)
 def m11l_bumi():
     """Bumi untuk alat, 160 x 160; jari-jarinya 70 dan pusatnya di tengah."""
-    bumi(0, 0, 7); return _selesai(16, 0)
+    _bumi(0, 0, 7); return _selesai(16, 0)
 def m11l_satelit_kecil():
     """Satelit untuk alat, 60 x 60, antenanya menghadap ke kiri."""
     with Kumpul() as g: _satelit(1)

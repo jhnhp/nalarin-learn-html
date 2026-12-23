@@ -271,7 +271,7 @@
       if(n === b){ jadi = true; kata(`Benar. (${tulis(x)} − 2)² + (${tulis(y)} + 1)² = ${v}, dan ${v} ${v < 25 ? '<' : v > 25 ? '>' : '='} 25, jadi rumahnya ${N[b]}.`, 'ok'); lagi.textContent = i === S.length - 1 ? 'Ulangi dari awal' : 'Berikutnya'; Alat.tampil(lagi.parentNode, true); Alat.tampil(wadah, true); }else{ salah++; kata('Belum tepat. Hitung ruas kirinya, lalu bandingkan dengan 25.', 'no'); } lapor(isi, {habis: jadi && i === S.length - 1, salah}); }
     function segar(){
       const [x, y] = S[i], P = K(x, y), O = K(2, -1); soal(`Rumah ${i + 1} dari ${S.length}: (${tulis(x)}, ${tulis(y)})`); s.innerHTML = gambar('peta-atas', 0, 0, 360, 320) + petak + `<circle cx="${O[0]}" cy="${O[1]}" r="100" fill="${D}" fill-opacity=".2" stroke="${D}" stroke-width="3.4"/>` + garisTepi(O, P, INK, 2.4, 'stroke-dasharray="6 5"') + bulat(O, D, 7) + bulat(P, J, 9);
-      kata('Jangkauan menaranya (x − 2)² + (y + 1)² = 25. Masukkan koordinat rumahnya, lalu pilih.'); Alat.tampil(lagi.parentNode, false); Alat.tampil(wadah, false);
+      kata('Jangkauan menaranya <span style="white-space:nowrap">(x − 2)² + (y + 1)² = 25</span>. Masukkan koordinat rumahnya, lalu pilih.'); Alat.tampil(lagi.parentNode, false); Alat.tampil(wadah, false);
     }
     segar();
   });
