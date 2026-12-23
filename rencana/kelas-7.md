@@ -15,7 +15,7 @@ Bab semester genap didahulukan karena dipakai mulai Januari. Cakupannya menurut 
 | ☑ | 2 | Matematika 5 Kesebangunan | 10 | 159–184 |
 | ☑ | 2 | Matematika 6 Data dan Diagram | 9 | 185–akhir |
 | ☑ | 2 | IPA 6 Ekologi dan Pelestarian Lingkungan | 9 | 159–182 |
-| ☐ | 2 | IPA 7 Bumi dan Tata Surya | 10 | 183–akhir |
+| ☑ | 2 | IPA 7 Bumi dan Tata Surya | 10 | 183–akhir |
 | ☐ | 3 | Matematika 1 Bilangan Bulat | 12 | 1–34 |
 | ☐ | 3 | Matematika 2 Bilangan Rasional | 10 | 35–82 |
 | ☐ | 3 | Matematika 3 Rasio dan Perbandingan | 9 | 83–122 |
@@ -206,22 +206,24 @@ Simulasi lama `jaring-makanan` dan `mangsa-pemangsa` tidak dipakai lagi di bab i
 
 ### IPA 7 · Bumi dan Tata Surya
 
+Selesai 23 Desember 2026, 10 pelajaran.
+
 | # | Pelajaran | Asal | Pembuka atau alat |
 |---:|---|---|---|
-| 1 | Dari Bumi di Pusat ke Matahari di Pusat | 1 | Cerita penemuannya, dan simulasi lama `tata-surya` |
-| 2 | Planet | 2 | Kalau Bumi sebesar kelereng, sebesar apa Jupiter dan sejauh apa? |
-| 3 | Komet, Asteroid, dan Meteor | 3 | Batu yang sama, tiga nama |
-| 4 | Rotasi dan Zona Waktu | 4 | Putar Bumi, lihat jam di tiga kota |
-| 5 | Revolusi dan Musim | 4 | Simulasi 3D sumbu Bumi yang miring |
-| 6 | Fase Bulan | 5 | Sudah jadi di `contoh/naskah/ipa.md` dan `contoh/simulasi/ipa.js` |
-| 7 | Gerhana dan Pasang Surut | 6 | Lanjutan simulasi 3D Bulan, ditambah simulasi lama `fase-bulan` bila masih perlu |
-| 8 | Lapisan Bumi dan Lempeng | 7, 8 | Belah Bumi, lalu geser dua lempeng |
-| 9 | Gempa, Gunung Api, dan Siaga Bencana | 8, 9 | Dari mana kita tahu pusat gempanya? |
+| 1 | Dari Bumi di Pusat ke Matahari di Pusat | 1 | Mars yang berjalan mundur: Bumi menyalip Mars, lalu Venus di teleskop Galileo. Cerita: Ptolemaeus, Copernicus, Galileo |
+| 2 | Kalau Bumi Sebesar Kelereng | 2 | Bola mana yang jadi Jupiter? Umurmu di planet lain |
+| 3 | Batu dari Langit | 3 | Meteorit yang menembus atap di Kolang. Batu yang masuk atmosfer, ekor komet |
+| 4 | Bumi Berputar, Jam Berbeda | 4 | Panggilan video Jayapura dan Banda Aceh. Simulasi 3D `rotasi` |
+| 5 | Salju di Bulan Juli | 4 | Simulasi 3D `musim`, dan untuk apa ada 29 Februari |
+| 6 | Kenapa Bentuk Bulan Berubah? | 5 | Dari `contoh/naskah/ipa.md`. Simulasi 3D `bulan`, dan Bulan pada tanggal pilihan |
+| 7 | Siang yang Mendadak Gelap | 6 | Palu, 9 Maret 2016. Simulasi 3D `gerhana` sepanjang 2028, dan pasang di dermaga |
+| 8 | Perjalanan ke Pusat Bumi | 7, 8 | Lubang bor Kola. Turun ke pusat Bumi, lalu tiga gerakan lempeng |
+| 9 | Saat Bumi Berguncang | 8, 9 | Mencari pusat gempa dari tiga stasiun, belahan gunung api, dan dua puluh menit sebelum tsunami |
 | 10 | Rangkuman | 10 | – |
 
-Belum diajarkan: seismograf (2:6, 3:15), hiposentrum (2:12), dan tahun kabisat (2:18).
+Simulasi lama `tata-surya` dan `fase-bulan` sudah diganti dan dihapus. Alamat lama `lempeng-tektonik-gempa` diarahkan ke pelajaran 8.
 
-Lapisan Bumi, gempa, dan gunung api hampir tidak dibahas di buku resmi Kelas 7, tetapi 12 soal menanyakannya: 2:5, 2:6, 2:11, 2:12, 2:15, 2:20, 3:5, 3:6, 3:10, 3:12, 3:15, dan 3:19. Karena itu materinya tetap ada, dipadatkan menjadi dua pelajaran, dan butuh rujukan lain yang bersumber.
+Lapisan Bumi, gempa, dan gunung api hampir tidak dibahas di buku resmi Kelas 7, tetapi 12 soal menanyakannya: 2:5, 2:6, 2:11, 2:12, 2:15, 2:20, 3:5, 3:6, 3:10, 3:12, 3:15, dan 3:19. Karena itu materinya dipadatkan menjadi dua pelajaran, dengan sumber yang ditautkan di pelajarannya. Seismograf (2:6, 3:15), hiposentrum (2:12), dan tahun kabisat (2:18), yang dulu belum diajarkan, sekarang ada.
 
 ### IPA 1 · Hakikat Ilmu Sains dan Metode Ilmiah
 

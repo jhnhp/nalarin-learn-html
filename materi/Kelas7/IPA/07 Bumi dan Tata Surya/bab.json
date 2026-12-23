@@ -1,616 +1,2191 @@
 {
   "title": "Bumi dan Tata Surya",
-  "summary": "Sistem tata surya, rotasi dan revolusi Bumi beserta akibatnya, fase Bulan, gerhana, pasang surut, serta pengaruh benda langit terhadap iklim.",
+  "summary": "Matahari dan planet-planetnya, komet dan meteor, rotasi dan zona waktu, revolusi dan musim, fase Bulan, gerhana dan pasang surut, lapisan Bumi, gempa, gunung api, dan tsunami.",
   "status": "lengkap",
+  "versi": 2,
   "lessons": [
     {
       "id": "sistem-tata-surya",
-      "title": "Model Tata Surya: Dari Geosentris ke Heliosentris & Gravitasi",
+      "title": "Dari Bumi di Pusat ke Matahari di Pusat",
       "kind": "simulasi",
-      "duration": "7 menit",
+      "duration": "11 menit",
+      "ringkas": "Kira-kira dua tahun sekali, Mars tampak berjalan mundur di langit. Salip Mars dari jalur dalam, lalu lihat Venus lewat teleskop Galileo.",
+      "pola": "sains",
+      "sampul": "gambar/langit-mars.webp",
+      "skrip": "tatasurya",
+      "soal": [
+        [
+          1
+        ]
+      ],
       "blocks": [
         {
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Mars berjalan mundur"
+        },
+        {
+          "type": "image",
+          "src": "gambar/langit-mars.webp",
+          "alt": "Dua orang menunjuk langit malam di dekat rumah; deretan titik merah membentuk simpul di antara bintang",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
+        },
+        {
           "type": "text",
-          "html": "<p><b>Model Tata Surya: Dari Geosentris ke Heliosentris & Gravitasi</b>: Hukum gravitasi Newton mengikat orbit planet, matahari sebagai bintang pusat tata surya.</p>"
+          "html": "<p>Semua titik merah itu planet yang sama, yaitu Mars, digambar seminggu sekali dari Oktober 2026 sampai Juni 2027. Mars bergerak ke kanan, berhenti, berbalik ke kiri, lalu maju lagi.</p>"
         },
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Mengapa Semua Planet Mengitari Matahari dan Tidak Melayang Bebas ke Luar Angkasa?",
-          "html": "<p>Di ruang hampa kosmik yang maha luas dan gelap, delapan planet, ratusan bulan, dan jutaan asteroid beredar secara teratur tanpa pernah bertubrukan selama lebih dari 4,5 miliar tahun. Apa kekuatan tak terlihat yang menahan Bumi kita pada jarak yang tepat 150 juta kilometer dari Matahari sehingga air tetap cair dan kehidupan bisa berkembang? Gravitasi Matahari adalah jangkar semesta tata surya kita.</p>"
+          "type": "tanya",
+          "html": "<p>Planet tidak punya rem atau setir. Kenapa Mars tampak berjalan mundur?</p>"
         },
         {
-          "type": "callout",
-          "variant": "sejarah",
-          "title": "Kilas Balik Sejarah: Nicolaus Copernicus dan Revolusi Heliosentris 1543",
-          "html": "<p>Selama lebih dari 1.400 tahun, peradaban manusia mempercayai model geosentris Claudius Ptolemaeus yang menganggap Bumi diam di pusat alam semesta. Pada tahun 1543, astronom Polandia Nicolaus Copernicus menerbitkan De revolutionibus orbium coelestium, meruntuhkan dogma kuno dengan membuktikan bahwa Matahari-lah yang menjadi pusat peredaran planet-planet (heliosentris).</p>"
+          "type": "bagian",
+          "nama": "Cerita penemuannya",
+          "ikon": "cerita",
+          "judul": "Siapa yang ada di tengah?"
+        },
+        {
+          "type": "cerita",
+          "panel": [
+            {
+              "judul": "Abad ke-2 · Aleksandria",
+              "src": "gambar/ptolemaeus.webp",
+              "alt": "Ilustrasi meja di Aleksandria dengan gulungan papirus bergambar lingkaran-lingkaran yang berpusat di Bumi",
+              "ukuran": [
+                1200,
+                800
+              ],
+              "html": "<p>Claudius Ptolemaeus menaruh Bumi di tengah. Supaya cocok dengan Mars yang mundur, tiap planet diberi lingkaran kecil tambahan. Hitungannya cukup tepat, dan dipakai sekitar 1.400 tahun.</p>"
+            },
+            {
+              "judul": "1543 · Nürnberg",
+              "src": "gambar/copernicus.webp",
+              "alt": "Ilustrasi buku terbuka di percetakan dengan gambar lingkaran-lingkaran yang berpusat di Matahari",
+              "ukuran": [
+                1200,
+                800
+              ],
+              "html": "<p>Nicolaus Copernicus menerbitkan buku yang menaruh Matahari di tengah. Bumi hanya salah satu planet yang mengelilinginya. Waktu itu belum ada bukti yang memastikan siapa yang benar.</p>"
+            },
+            {
+              "judul": "Januari 1610 · Padua",
+              "src": "gambar/galileo.webp",
+              "alt": "Ilustrasi teleskop di balkon pada malam hari, mengarah ke Jupiter dan empat titik di dekatnya",
+              "ukuran": [
+                1200,
+                800
+              ],
+              "html": "<p>Galileo Galilei mengarahkan teleskopnya ke Jupiter. Di dekatnya ada empat titik yang berpindah dari malam ke malam. Keempatnya bulan yang mengelilingi Jupiter.</p>"
+            }
+          ],
+          "sumber": "Sumber: <a href=\"https://physics.weber.edu/Schroeder/Ua/BeforeCopernicus.html\">Universitas Weber</a> dan <a href=\"https://www.nasa.gov/history/410-years-ago-galileo-discovers-jupiters-moons\">NASA</a>."
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Bumi dan Mars sama-sama berjalan"
+        },
+        {
+          "type": "tebak",
+          "id": "mundur",
+          "question": "<p>Andaikan Copernicus benar: Bumi dan Mars mengelilingi Matahari ke arah yang sama. Kapan Mars tampak mundur?</p>",
+          "options": [
+            "Saat Mars berbalik arah di orbitnya",
+            "Saat Bumi menyalip Mars",
+            "Saat Mars berada paling jauh dari Bumi"
+          ],
+          "benar": 1,
+          "terbukti": "Bumi lebih cepat dan jalurnya lebih dalam. Waktu menyalip, kita melihat Mars tertinggal ke belakang.",
+          "meleset": "Mars tidak pernah berbalik. Bumi lebih cepat dan jalurnya lebih dalam, jadi waktu Bumi menyalip, Mars tampak tertinggal ke belakang."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Salip Mars, lalu tengok Venus",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "mundur",
+          "title": "Bumi menyalip Mars",
+          "caption": "<p>Geser tanggalnya dan perhatikan garis pandang dari Bumi.</p>",
+          "misi": [
+            {
+              "k": "mundur",
+              "t": "Temukan tanggal saat Mars mundur"
+            },
+            {
+              "k": "dekat",
+              "t": "Cari saat Bumi dan Mars paling dekat"
+            },
+            {
+              "k": "maju",
+              "t": "Teruskan sampai Mars maju lagi"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Lingkaran kecil Ptolemaeus juga bisa membuat Mars tampak mundur. Jadi Mars belum cukup untuk menentukan siapa yang benar. Galileo lalu mengamati Venus.</p>"
+        },
+        {
+          "type": "alat",
+          "nama": "venus",
+          "title": "Venus di teleskop",
+          "caption": "<p>Pilih yang ada di pusat, lalu jalankan Venus satu putaran penuh.</p>",
+          "misi": [
+            {
+              "k": "sabit",
+              "t": "Matahari di pusat: temukan Venus yang besar dan berbentuk sabit"
+            },
+            {
+              "k": "penuh",
+              "t": "Matahari di pusat: temukan Venus yang hampir penuh"
+            },
+            {
+              "k": "buntu",
+              "t": "Bumi di pusat: jalankan Venus satu putaran penuh"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Galileo melihat Venus <a href=\"https://science.nasa.gov/solar-system/galileos-observations-of-the-moon-jupiter-venus-and-the-sun/\">berubah dari sabit sampai hampir penuh</a>. Di model Ptolemaeus, bagian terangnya tidak pernah lebih dari setengah. Jadi Venus pasti mengelilingi Matahari.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Keluarga Matahari"
         },
         {
           "type": "callout",
           "variant": "definisi",
-          "title": "Definisi Konseptual: Sistem Tata Surya, Gravitasi Pengikat, dan Anggota Tata Surya",
-          "html": "<p>Tata Surya adalah susunan benda-benda langit yang terdiri atas Matahari sebagai pusatnya, dikelilingi oleh 8 planet, planet kerdil (dwarf planets), satelit alami, asteroid, komet, dan meteoroid yang terikat oleh gaya gravitasi Matahari. Matahari menyumbang 99,86% dari total massa seluruh tata surya.</p>"
-        },
-        {
-          "type": "callout",
-          "variant": "rumus",
-          "title": "Hierarki Urutan Delapan Planet Berdasarkan Jarak dari Matahari",
-          "html": "<ol><li>Planet Dalam (Terestrial / Batuan): Merkurius \\(\\to\\) Venus \\(\\to\\) Bumi \\(\\to\\) Mars.</li></ol><p><i>(Dipisahkan oleh Sabuk Asteroid Utama)</i></p><ol><li>Planet Luar (Jovian / Raksasa Gas &amp; Es): Yupiter \\(\\to\\) Saturnus \\(\\to\\) Uranus \\(\\to\\) Neptunus.</li></ol><p>Mnemonic hafalan: <b>M</b>ereka <b>V</b>okal, <b>B</b>umi <b>M</b>ilik <b>Y</b>ang <b>S</b>elalu <b>U</b>tamakan <b>N</b>alar.</p>"
-        },
-        {
-          "type": "text",
-          "html": "<p><b>Tata surya</b> terdiri atas Matahari sebagai pusat dan benda-benda langit yang mengelilinginya karena gaya gravitasi: 8 planet, planet kerdil (misalnya Pluto), lebih dari 200 satelit, asteroid, dan komet.</p>"
-        },
-        {
-          "type": "text",
-          "html": "<p class=\"muted\"><small>Materi bab ini disusun berdasarkan Buku Siswa <i>Ilmu Pengetahuan Alam untuk SMP Kelas VII</i> (Kemendikbudristek), Bab VII Bumi dan Tata Surya.</small></p>"
-        },
-        {
-          "type": "callout",
-          "variant": "info",
-          "title": "Faktor alami",
-          "html": "<ul><li><b>Pergerakan lempeng</b> membentuk pegunungan yang mengubah pola angin dan hujan (berlangsung jutaan tahun).</li><li><b>Perubahan orbit, kemiringan, dan putaran Bumi</b> dalam ribuan tahun mengubah jumlah sinar Matahari yang diterima.</li><li><b>Aktivitas Matahari</b> (bintik dan radiasi Matahari) sedikit naik-turun.</li></ul>"
-        },
-        {
-          "type": "callout",
-          "variant": "awas",
-          "title": "Penyebab utama saat ini",
-          "html": "<p>Buku siswa mengaitkan kenaikan suhu sekitar 1 °C sejak 1880 dengan kenaikan radiasi Matahari 0,1%. Pengukuran satelit menunjukkan radiasi Matahari tidak meningkat sejak pertengahan abad ke-20, sementara suhu terus naik. Para ilmuwan menyimpulkan pemanasan saat ini terutama disebabkan gas rumah kaca dari aktivitas manusia (pembakaran bahan bakar fosil dan penebangan hutan).</p>"
-        },
-        {
-          "type": "sim",
-          "src": "sim/tata-surya.html",
           "title": "Tata surya",
-          "height": 560,
-          "caption": "Percepat waktu dan bandingkan berapa kali Merkurius mengelilingi Matahari selama Bumi berevolusi sekali. Klik setiap planet untuk melihat datanya."
+          "html": "<p>Tata surya adalah Matahari bersama semua benda yang mengelilinginya: planet dan bulannya, planet kerdil, asteroid, dan komet.</p>\n<ul><li><b>Geosentris:</b> pandangan lama, Bumi di pusat.</li><li><b>Heliosentris:</b> Matahari di pusat. Inilah yang cocok dengan pengamatan.</li></ul>"
         },
         {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Dua kota berbeda bujur 45°. Berapa selisih waktunya?</p>",
-          "steps": [
-            "Setiap 15° = 1 jam.",
-            "45° : 15° = 3 jam."
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 180\" role=\"img\" aria-label=\"Matahari di tengah, dikelilingi berurutan oleh Merkurius, Venus, Bumi, Mars, sabuk asteroid, Jupiter, Saturnus, Uranus, dan Neptunus\"><style>.g-susunan text{font-size:12.5px;font-weight:600;fill:var(--ink);paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round}.g-susunan .m{fill:var(--muted);font-weight:400}</style><g class=\"g-susunan\" text-anchor=\"middle\"><text x=\"180\" y=\"71\" font-size=\"12\">Matahari</text><text x=\"207\" y=\"103\" text-anchor=\"start\">Merkurius</text><text x=\"136\" y=\"87\" text-anchor=\"end\">Venus</text><text x=\"191\" y=\"129\">Bumi</text><text x=\"246\" y=\"80\" text-anchor=\"start\">Mars</text><text x=\"87\" y=\"134\">Jupiter</text><text x=\"296\" y=\"137\">Saturnus</text><text x=\"59\" y=\"43\">Uranus</text><text x=\"306\" y=\"32\">Neptunus</text><text class=\"m\" x=\"180\" y=\"47\">sabuk asteroid</text></g></svg>",
+          "src": "gambar/susunan-tata-surya.webp",
+          "ukuran": [
+            1440,
+            720
           ],
-          "answer": "3 jam"
+          "caption": "Merkurius sampai Mars berupa batuan. Jupiter sampai Neptunus jauh lebih besar dan tersusun dari gas dan es. Ukuran dan jaraknya tidak sesuai skala."
+        },
+        {
+          "type": "text",
+          "html": "<p>Yang menahan semuanya adalah gravitasi Matahari. Massa Matahari sekitar <a href=\"https://science.nasa.gov/sun/facts\">99,8% massa tata surya</a>, sehingga tarikannya terus membelokkan gerak planet. Tanpa tarikan itu, planet melesat lurus.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Di dunia nyata",
+          "ikon": "globe",
+          "judul": "Buktikan sendiri"
+        },
+        {
+          "type": "nyata",
+          "items": [
+            {
+              "judul": "Mars mundur, awal 2027",
+              "ikon": "kalender",
+              "html": "<p>Mars mundur dari sekitar <a href=\"https://earthsky.org/astronomy-essentials/what-is-retrograde-motion/\">10 Januari</a> sampai awal April 2027. Catat letaknya terhadap bintang di dekatnya seminggu sekali.</p>"
+            },
+            {
+              "judul": "Dari mobil yang menyalip",
+              "ikon": "spidometer",
+              "html": "<p>Saat mobilmu menyalip truk di jalan tol, truk itu tampak bergerak mundur, padahal ia tetap melaju ke depan.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Pada tanggal 21 Juni, Matahari tampak berada di atas ....",
+          "question": "<p>Empat titik di dekat Jupiter berpindah dari malam ke malam. Pendapat mana yang langsung terbantah?</p>",
           "options": {
-            "A": "khatulistiwa",
-            "B": "23,5° LU",
-            "C": "23,5° LS",
-            "D": "kutub selatan"
+            "A": "Jupiter mengelilingi Matahari",
+            "B": "Bulan mengelilingi Bumi",
+            "C": "Semua benda langit mengelilingi Bumi",
+            "D": "Jupiter lebih jauh daripada Mars"
           },
-          "answer": "B",
-          "hint": "Lihat gambar revolusi.",
-          "explanation": "Pada 21 Juni belahan bumi utara condong ke Matahari; Matahari di atas 23,5° LU."
+          "answer": "C",
+          "hint": "Benda apa yang dikelilingi keempat titik itu?",
+          "explanation": "Keempatnya mengelilingi Jupiter. Jadi ada benda langit yang tidak mengelilingi Bumi."
+        },
+        {
+          "type": "check",
+          "question": "<p>Kamu berlari di lintasan paling dalam dan menyalip temanmu di lintasan luar. Mengapa teman itu, menurut penglihatanmu, bergeser ke belakang?</p>",
+          "options": {
+            "A": "Karena kamu lebih cepat, walaupun ia tetap maju",
+            "B": "Karena ia berhenti saat kamu lewat",
+            "C": "Karena ia berbalik arah sebentar",
+            "D": "Karena lintasan luar lebih pendek"
+          },
+          "answer": "A",
+          "hint": "Ganti kamu dengan Bumi dan temanmu dengan Mars.",
+          "explanation": "Keduanya maju. Yang lebih cepat melihat yang lebih lambat tertinggal ke belakang, seperti Bumi melihat Mars."
+        },
+        {
+          "type": "check",
+          "question": "<p>Andaikan gravitasi Matahari tiba-tiba hilang. Apa yang terjadi pada Bumi?</p>",
+          "options": {
+            "A": "Langsung berhenti di tempatnya",
+            "B": "Jatuh ke arah Matahari",
+            "C": "Tetap berkeliling seperti biasa",
+            "D": "Bergerak lurus menjauh dari Matahari"
+          },
+          "answer": "D",
+          "hint": "Apa yang selama ini membelokkan gerak Bumi?",
+          "explanation": "Gravitasi Matahari yang membelokkan Bumi. Tanpa tarikan itu, Bumi meneruskan geraknya lurus."
         }
       ]
     },
     {
       "id": "karakteristik-planet",
-      "title": "Planet Terestrial (Kebumian) vs Planet Jovian (Raksasa Gas)",
-      "kind": "artikel",
-      "duration": "3 menit",
+      "title": "Kalau Bumi Sebesar Kelereng",
+      "kind": "simulasi",
+      "duration": "12 menit",
+      "ringkas": "Kecilkan Bumi sampai sebesar kelereng, lalu ukur planet lain dan jaraknya. Hitung juga umurmu di Jupiter.",
+      "pola": "sains",
+      "sampul": "gambar/kelereng-bumi.webp",
+      "skrip": "tatasurya",
+      "soal": [
+        [
+          2,
+          6,
+          19,
+          20
+        ]
+      ],
       "blocks": [
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Mengapa Venus Lebih Panas Membara daripada Merkurius yang Paling Dekat dengan Matahari?",
-          "html": "<p>Logika sederhana mengatakan bahwa planet yang paling dekat dengan api unggun pasti paling panas. Namun di tata surya, Merkurius yang berada paling dekat dengan Matahari bersuhu 430°C di siang hari, kalah panas dari Venus yang berjarak dua kali lipat lebih jauh dengan suhu neraka 465°C yang mampu melelehkan timbal! Mengapa demikian? Venus diselimuti atmosfer karbon dioksida supertebal yang memicu efek rumah kaca tak terkendali.</p>"
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Mencari bola untuk Jupiter"
         },
         {
-          "type": "callout",
-          "variant": "sejarah",
-          "title": "Kilas Balik Sejarah: Johannes Kepler dan Tiga Hukum Gerak Orbit Planet",
-          "html": "<p>Johannes Kepler (1609) menggunakan data pengamatan presisi Tycho Brahe untuk mematahkan mitos bahwa orbit planet berbentuk lingkaran bulat sempurna. Hukum I Kepler membuktikan bahwa orbit semua planet berbentuk elips dengan Matahari berada di salah satu titik fokusnya, sedangkan Hukum III Kepler membuktikan bahwa semakin jauh planet dari Matahari, semakin lambat periode revolusinya.</p>"
+          "type": "image",
+          "src": "gambar/kelereng-bumi.webp",
+          "alt": "Kelereng bercorak Bumi di lantai teras; di belakangnya ada bola pingpong, bola tenis, semangka kecil, dan bola voli",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Lebar Bumi 12.756&nbsp;km. Andaikan Bumi dikecilkan sampai sebesar kelereng, 1,5&nbsp;cm. Semua planet lain ikut dikecilkan dengan perbandingan yang sama.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Benda mana di teras ini yang pantas menjadi Jupiter? Seberapa jauh Neptunus harus ditaruh?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Sebesar apa Jupiter?"
+        },
+        {
+          "type": "tebak",
+          "id": "jupiter",
+          "question": "<p>Kelereng itu Bumi. Benda mana yang ukurannya paling dekat dengan Jupiter?</p>",
+          "options": [
+            "Bola pingpong, 4&nbsp;cm",
+            "Bola tenis, hampir 7&nbsp;cm",
+            "Semangka kecil, 17&nbsp;cm"
+          ],
+          "benar": 2,
+          "terbukti": "Jupiter sekitar 11 kali selebar Bumi, jadi hampir 17&nbsp;cm.",
+          "meleset": "Jupiter lebih besar lagi. Lebarnya sekitar 11 kali lebar Bumi, jadi hampir 17&nbsp;cm."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Tata surya di halamanmu",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "skala",
+          "title": "Kecilkan tata surya",
+          "caption": "<p>Tekan planetnya, lalu lihat lebarnya dan jaraknya dari Matahari.</p>",
+          "misi": [
+            {
+              "k": "jupiter",
+              "t": "Bumi sebesar kelereng: ukur Jupiter"
+            },
+            {
+              "k": "matahari",
+              "t": "Bumi sebesar kelereng: temukan yang setinggi orang dewasa"
+            },
+            {
+              "k": "jauh",
+              "t": "Bumi sebesar kelereng: temukan yang jaraknya lebih dari 5&nbsp;km"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Empat planet pertama berkumpul dekat Matahari. Setelah itu jaraknya makin lebar. Sebagian besar tata surya hanya ruang kosong.</p>\n<p>Satu tahun adalah waktu sebuah planet mengelilingi Matahari satu kali. Karena jauhnya berbeda, lamanya juga berbeda.</p>"
+        },
+        {
+          "type": "alat",
+          "nama": "umur",
+          "title": "Umurmu di planet lain",
+          "caption": "<p>Geser umurmu di Bumi. Setiap kali planetnya kembali ke atas, umurmu di sana bertambah satu tahun.</p>",
+          "misi": [
+            {
+              "k": "jupiter",
+              "t": "Cari ulang tahun pertamamu di Jupiter"
+            },
+            {
+              "k": "saturnus",
+              "t": "Cari ulang tahun pertamamu di Saturnus"
+            },
+            {
+              "k": "uranus",
+              "t": "Cari ulang tahun pertamamu di Uranus"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Planet dalam dan planet luar"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 90\" role=\"img\" aria-label=\"Delapan planet berjajar dengan skala ukuran yang sama: Merkurius, Venus, Bumi, dan Mars kecil sekali di samping Jupiter dan Saturnus; Uranus dan Neptunus berukuran sedang\"><style>.g-deret text{font-size:12.5px;font-weight:600;fill:var(--ink);paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round}.g-deret .p{fill:#fff;stroke:rgba(30,22,16,.75);stroke-width:3px}.g-deret path{stroke:var(--muted);stroke-width:1.2}</style><g class=\"g-deret\" text-anchor=\"middle\"><path d=\"M7.2 48V68M17 50V54M29 40V37M39 42V20\"/><text x=\"1\" y=\"80\" text-anchor=\"start\">Merkurius</text><text x=\"13\" y=\"65\" text-anchor=\"start\">Venus</text><text x=\"21\" y=\"35\">Bumi</text><text x=\"40\" y=\"17\">Mars</text><text class=\"p\" x=\"91\" y=\"49\">Jupiter</text><text class=\"p\" x=\"207\" y=\"49\">Saturnus</text><text x=\"299\" y=\"25\">Uranus</text><text x=\"358\" y=\"75\" text-anchor=\"end\">Neptunus</text></g></svg>",
+          "src": "gambar/deret-planet.webp",
+          "ukuran": [
+            2160,
+            540
+          ],
+          "caption": "Ukuran delapan planet dengan skala yang sama. Jaraknya tidak sesuai skala."
         },
         {
           "type": "callout",
           "variant": "definisi",
-          "title": "Definisi Konseptual: Klasifikasi Karakteristik Planet Terestrial vs Planet Jovian",
-          "html": "<ol><li>Planet Terestrial (Kebumian): Merkurius, Venus, Bumi, Mars. Memiliki permukaan padat berbatu, kerapatan massa tinggi, ukuran relatif kecil, atmosfer tipis/sedang, dan sedikit atau tanpa satelit alami.</li><li>Planet Jovian (Raksasa Gas): Yupiter, Saturnus, Uranus, Neptunus. Tidak memiliki permukaan padat berpijak, tersusun atas hidrogen, helium, dan es amonia, kerapatan rendah, ukuran raksasa, cincin planet, dan puluhan satelit alami.</li></ol>"
+          "title": "Dua kelompok planet",
+          "html": "<ul><li><b>Planet dalam:</b> Merkurius, Venus, Bumi, dan Mars. Letaknya di antara Matahari dan sabuk asteroid, kecil, dan berbatu.</li><li><b>Planet luar:</b> Jupiter, Saturnus, Uranus, dan Neptunus. Letaknya di seberang sabuk asteroid, besar, tersusun dari gas dan es, dan bercincin.</li></ul>"
         },
         {
-          "type": "callout",
-          "variant": "rumus",
-          "title": "Matriks Komparasi Planet Terestrial vs Planet Jovian",
-          "html": "<table class=\"var-table\"><thead><tr><th>Parameter Pembeda</th><th>Planet Terestrial (Dalam)</th><th>Planet Jovian (Luar)</th></tr></thead><tbody><tr><td>Komposisi Utama</td><td>Batuan silikat dan logam besi</td><td>Gas hidrogen, helium, dan metana</td></tr><tr><td>Ukuran &amp; Massa</td><td>Kecil (Diameter Bumi = 12.742 km)</td><td>Raksasa (Diameter Yupiter = 11x Bumi)</td></tr><tr><td>Kerapatan Massa</td><td>Tinggi (\\(&gt; 3{,}9 \\text{ g/cm}^3\\))</td><td>Rendah (\\(&lt; 1{,}7 \\text{ g/cm}^3\\), Saturnus \\(&lt; 1\\))</td></tr><tr><td>Jumlah Satelit Alami</td><td>Sedikit (Bumi: 1, Mars: 2, Merkurius/Venus: 0)</td><td>Sangat banyak (Yupiter &amp; Saturnus \\(&gt; 80\\) bulan)</td></tr><tr><td>Cincin Planet</td><td>Tidak memiliki cincin</td><td>Seluruhnya memiliki sistem cincin</td></tr></tbody></table>"
+          "type": "text",
+          "html": "<table><thead><tr><th>Planet</th><th class=\"kanan\">Lebar (Bumi = 1)</th><th class=\"kanan\">Setahun</th><th class=\"kanan\">Berputar sekali</th><th class=\"kanan\">Bulan</th></tr></thead><tbody><tr><td>Merkurius</td><td class=\"kanan\">0,38</td><td class=\"kanan\">88 hari</td><td class=\"kanan\">59 hari</td><td class=\"kanan\">0</td></tr><tr><td>Venus</td><td class=\"kanan\">0,95</td><td class=\"kanan\">225 hari</td><td class=\"kanan\">243 hari</td><td class=\"kanan\">0</td></tr><tr><td>Bumi</td><td class=\"kanan\">1</td><td class=\"kanan\">365 hari</td><td class=\"kanan\">24 jam</td><td class=\"kanan\">1</td></tr><tr><td>Mars</td><td class=\"kanan\">0,53</td><td class=\"kanan\">687 hari</td><td class=\"kanan\">25 jam</td><td class=\"kanan\">2</td></tr><tr><td>Jupiter</td><td class=\"kanan\">11,2</td><td class=\"kanan\">12 tahun</td><td class=\"kanan\">10 jam</td><td class=\"kanan\">95</td></tr><tr><td>Saturnus</td><td class=\"kanan\">9,4</td><td class=\"kanan\">29 tahun</td><td class=\"kanan\">11 jam</td><td class=\"kanan\">274</td></tr><tr><td>Uranus</td><td class=\"kanan\">4,0</td><td class=\"kanan\">84 tahun</td><td class=\"kanan\">17 jam</td><td class=\"kanan\">28</td></tr><tr><td>Neptunus</td><td class=\"kanan\">3,9</td><td class=\"kanan\">164 tahun</td><td class=\"kanan\">16 jam</td><td class=\"kanan\">16</td></tr></tbody></table>\n<p>Angkanya dari <a href=\"https://nssdc.gsfc.nasa.gov/planetary/factsheet/index.html\">NASA</a>, dibulatkan. Jumlah bulan bisa bertambah kalau ada yang baru ditemukan.</p>\n<p>Makin jauh sebuah planet dari Matahari, makin panjang lintasannya dan makin lambat geraknya. Jadi satu tahunnya makin lama.</p>"
+        },
+        {
+          "type": "example",
+          "title": "Umur di Mars",
+          "question": "<p>Umurmu 13 tahun. Satu tahun di Mars lamanya 687 hari. Berapa umurmu di sana?</p>",
+          "steps": [
+            "Ubah umurmu menjadi hari: \\(13 \\times 365{,}25 \\approx 4.748\\) hari.",
+            "Bagi dengan lama satu tahun di Mars: \\(4.748 : 687 \\approx 6{,}9\\)."
+          ],
+          "answer": "Sekitar 6,9 tahun. Kamu baru enam kali berulang tahun di Mars."
         },
         {
           "type": "callout",
           "variant": "info",
-          "title": "Pengelompokan planet",
-          "html": "<ul><li><b>Planet dalam</b> (di dalam sabuk asteroid): Merkurius, Venus, Bumi, Mars. Berukuran kecil, berbatu.</li><li><b>Planet luar</b>: Jupiter, Saturnus, Uranus, Neptunus. Berukuran besar, sebagian besar gas.</li></ul>"
+          "title": "Catatan buku",
+          "html": "<p>Di Tabel 7.9 halaman 197, jarak Merkurius sampai Mars pada model ditulis dalam milimeter. Seharusnya meter. Di halaman 195, Uranus ditulis berputar dari barat ke timur seperti Venus. Keduanya berputar dari timur ke barat.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Di dunia nyata",
+          "ikon": "globe",
+          "judul": "Venus yang aneh"
+        },
+        {
+          "type": "nyata",
+          "items": [
+            {
+              "judul": "Lebih panas daripada Merkurius",
+              "ikon": "api",
+              "html": "<p>Suhu permukaan Venus sekitar <a href=\"https://science.nasa.gov/venus/facts\">467&nbsp;°C</a>. Udaranya tebal dan penuh karbon dioksida, sehingga panas dari Matahari terperangkap.</p>"
+            },
+            {
+              "judul": "Sehari lebih lama daripada setahun",
+              "ikon": "putaran",
+              "html": "<p>Venus berputar satu kali dalam 243 hari, padahal mengelilingi Matahari hanya 225 hari. Arah putarnya terbalik, jadi di sana Matahari terbit di barat.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Planet yang tergolong planet luar adalah ....",
+          "question": "<p>Sebuah planet punya cincin dan puluhan bulan, dan tidak punya permukaan padat untuk didarati. Di mana letaknya?</p>",
           "options": {
-            "A": "Mars",
-            "B": "Venus",
-            "C": "Saturnus",
-            "D": "Merkurius"
+            "A": "Di antara Merkurius dan Bumi",
+            "B": "Lebih jauh daripada sabuk asteroid",
+            "C": "Di antara Bumi dan Mars",
+            "D": "Di tengah sabuk asteroid"
           },
-          "answer": "C",
-          "hint": "Planet luar berada di luar sabuk asteroid.",
-          "explanation": "Jupiter, Saturnus, Uranus, dan Neptunus adalah planet luar."
+          "answer": "B",
+          "hint": "Planet berbatu atau planet gas?",
+          "explanation": "Cincin, banyak bulan, dan tubuh dari gas adalah ciri planet luar. Letaknya di seberang sabuk asteroid."
+        },
+        {
+          "type": "check",
+          "question": "<p>Andaikan seluruh udara Venus hilang. Apa yang paling mungkin terjadi pada suhunya?</p>",
+          "options": {
+            "A": "Naik, karena Matahari menyinari langsung",
+            "B": "Tetap, karena jaraknya tidak berubah",
+            "C": "Naik, karena udaranya tadi mendinginkan",
+            "D": "Turun, karena panasnya mudah lepas"
+          },
+          "answer": "D",
+          "hint": "Apa yang selama ini menahan panas di Venus?",
+          "explanation": "Udara Venus yang tebal menahan panas. Tanpa udara itu, panasnya lepas ke angkasa dan suhunya turun."
+        },
+        {
+          "type": "check",
+          "question": "<p>Seseorang tepat berulang tahun kedua di Jupiter. Kira-kira berapa umurnya di Bumi?</p>",
+          "options": {
+            "A": "24 tahun",
+            "B": "12 tahun",
+            "C": "2 tahun",
+            "D": "6 tahun"
+          },
+          "answer": "A",
+          "hint": "Satu tahun di Jupiter sekitar 12 tahun di Bumi.",
+          "explanation": "Dua putaran Jupiter lamanya \\(2 \\times 12 = 24\\) tahun di Bumi."
         }
       ]
     },
     {
       "id": "benda-langit-lain",
-      "title": "Komet, Asteroid, Meteoroid, Meteor, dan Meteorit",
-      "kind": "artikel",
-      "duration": "5 menit",
+      "title": "Batu dari Langit",
+      "kind": "simulasi",
+      "duration": "11 menit",
+      "ringkas": "Sebongkah batu menembus atap rumah di Sumatra Utara. Lepaskan batu dari angkasa, lalu ikuti komet mengelilingi Matahari.",
+      "pola": "sains",
+      "sampul": "gambar/atap-bolong.webp",
+      "skrip": "tatasurya",
+      "soal": [
+        [
+          4,
+          13
+        ]
+      ],
       "blocks": [
         {
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Batu yang menembus atap"
+        },
+        {
+          "type": "image",
+          "src": "gambar/atap-bolong.webp",
+          "alt": "Atap seng berlubang, dan tepat di bawahnya sebuah batu hitam terbenam di tanah",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
+        },
+        {
           "type": "text",
-          "html": "<p><b>Komet, Asteroid, Meteoroid, Meteor, dan Meteorit</b>: Struktur komet (koma dan ekor menjauhi matahari), sabuk Kuiper, dan hujan meteor.</p>"
+          "html": "<p>Pada <a href=\"https://meteorites.asu.edu/news/kolang\">1 Agustus 2020</a>, batu seberat 2,1&nbsp;kg menembus atap seng sebuah rumah di Kolang, Sumatra Utara. Batu itu terbenam 15&nbsp;cm di tanah dan <a href=\"https://www.thejakartapost.com/news/2020/11/19/n-sumatra-man-disappointed-after-selling-million-dollar-space-rock-for-rp-200m\">masih hangat</a> saat digali. Rumah di gambar ini rekaan.</p>"
         },
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Ekor Komet yang Selalu Menjauhi Matahari dan Hujan Bintang Jatuh",
-          "html": "<p>Pernahkah kamu melihat kilatan 'bintang jatuh' di langit malam? Bintang tersebut sesungguhnya sama sekali bukan bintang sejati yang jatuh, melainkan sebutir debu atau batu angkasa (meteoroid) sekecil biji pasir yang terbakar menyala saat menembus lapisan mesosfer Bumi pada kecepatan puluhan kilometer per detik. Bagaimana pula dengan komet yang ekornya selalu berkibar menjauhi arah Matahari?</p>"
+          "type": "tanya",
+          "html": "<p>Batu itu datang dari angkasa. Kenapa kebanyakan batu angkasa tidak pernah sampai ke tanah?</p>"
         },
         {
-          "type": "callout",
-          "variant": "sejarah",
-          "title": "Kilas Balik Sejarah: Edmond Halley dan Pembuktian Komet Berkala 1705",
-          "html": "<p>Edmond Halley menerapkan hukum gravitasi sahabatnya, Isaac Newton, untuk menghitung lintasan komet yang muncul pada tahun 1531, 1607, dan 1682. Halley meramalkan secara berani bahwa ketiga komet tersebut sesungguhnya adalah objek yang sama dengan periode orbit elips 76 tahun, dan memprediksi komet itu akan kembali pada tahun 1758. Ramalan tepat ini membuktikan mekanika langit Newton secara gilang-gemilang.</p>"
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Mana yang selamat?"
+        },
+        {
+          "type": "tebak",
+          "id": "jatuh",
+          "question": "<p>Tiga batu masuk ke udara Bumi dengan kecepatan 18&nbsp;km/s. Mana yang masih bersisa saat sampai di tanah?</p>",
+          "options": [
+            "Butir pasir, karena sangat ringan",
+            "Kerikil 5&nbsp;cm",
+            "Bongkah 1,5&nbsp;m"
+          ],
+          "benar": 2,
+          "terbukti": "Dua yang kecil habis menguap di udara. Bongkah besar juga menguap, tetapi masih ada sisanya.",
+          "meleset": "Yang kecil justru habis menguap lebih dulu. Dari bongkah besar masih ada sisanya."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Dari angkasa ke tanah",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "jatuh",
+          "title": "Batu masuk ke atmosfer",
+          "caption": "<p>Pilih batunya, lalu turunkan. Angkanya dari perhitungan sederhana.</p>",
+          "misi": [
+            {
+              "k": "nyala",
+              "t": "Pasir: temukan ketinggian saat ia menyala"
+            },
+            {
+              "k": "habis",
+              "t": "Kerikil: turunkan sampai habis"
+            },
+            {
+              "k": "sampai",
+              "t": "Temukan batu yang sisanya sampai ke tanah"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Yang menyalakan meteor bukan gesekan, melainkan <a href=\"https://www.scientificamerican.com/article/the-science-of-shooting-stars/\">udara yang termampatkan</a> di depannya. Udara itu menjadi sangat panas, seperti pompa sepeda yang hangat saat dipakai.</p>"
+        },
+        {
+          "type": "alat",
+          "nama": "komet",
+          "title": "Ekor komet",
+          "caption": "<p>Komet adalah bongkahan es, debu, dan batu. Jalankan satu putaran, lalu perhatikan arah ekornya.</p>",
+          "misi": [
+            {
+              "k": "beku",
+              "t": "Cari letak saat komet belum berekor"
+            },
+            {
+              "k": "panjang",
+              "t": "Cari letak saat ekornya paling panjang"
+            },
+            {
+              "k": "depan",
+              "t": "Cari saat ekornya berada di depan komet"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Ekor komet selalu menjauhi Matahari, bukan selalu di belakang geraknya. Yang mendorongnya <a href=\"https://spaceplace.nasa.gov/comets/en/\">cahaya dan angin Matahari</a>.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Penghuni kecil tata surya"
         },
         {
           "type": "callout",
           "variant": "definisi",
-          "title": "Definisi Konseptual: Distingsi Asteroid, Komet, Meteoroid, Meteor, dan Meteorit",
-          "html": "<ol><li>Asteroid: Bongkahan batuan dan logam sisa pembentukan tata surya yang sebagian besar terkonsentrasi di Sabuk Asteroid (antara Mars dan Yupiter).</li><li>Komet: 'Bola salju kotor' tersusun dari es, debu, dan gas beku yang berasal dari Sabuk Kuiper dan Awan Oort. Saat mendekati Matahari, angin matahari menguapkan es membentuk koma dan ekor yang selalu menjauhi Matahari.</li><li>Rantai Meteor: Meteoroid (batu di angkasa luar) \\(\\to\\) Meteor (kilatan cahaya saat terbakar di atmosfer) \\(\\to\\) Meteorit (sisa pecahan yang selamat mendarat di permukaan Bumi).</li></ol>"
-        },
-        {
-          "type": "callout",
-          "variant": "rumus",
-          "title": "Bagan Alir Identifikasi Benda Langit Minor Tata Surya",
-          "html": "<p>\\[ \\text{Batu Angkasa Luar} \\longrightarrow \\begin{cases} \\text{Ukuran Besar di Sabuk Mars-Yupiter} &amp; \\implies \\text{Asteroid} \\\\ \\text{Mengandung Es dan Mengorbit Sangat Lonjong} &amp; \\implies \\text{Komet} \\\\ \\text{Batu Kecil Melayang Bebas} &amp; \\implies \\text{Meteoroid} \\end{cases} \\] \\[ \\text{Meteoroid Menembus Mesosfer} \\implies \\text{Terbakar Menyala (Meteor)} \\implies \\text{Jatuh ke Tanah (Meteorit)} \\]</p>"
+          "title": "Tiga nama untuk satu batu",
+          "html": "<ul><li><b>Meteoroid:</b> batu kecil yang masih melayang di angkasa.</li><li><b>Meteor:</b> cahaya saat batu itu melesat di atmosfer. Orang menyebutnya bintang jatuh.</li><li><b>Meteorit:</b> sisa batu yang sampai ke permukaan Bumi.</li></ul>"
         },
         {
           "type": "text",
-          "html": "<table><tr><th>Benda langit</th><th>Ciri</th></tr><tr><td>Satelit</td><td>mengelilingi planet, misalnya Bulan</td></tr><tr><td>Asteroid</td><td>batuan kecil, kebanyakan di sabuk asteroid antara Mars dan Jupiter</td></tr><tr><td>Komet</td><td>bola es dan debu; saat dekat Matahari membentuk ekor yang selalu menjauhi Matahari</td></tr><tr><td>Meteoroid, meteor, meteorit</td><td>batuan di angkasa; terbakar di atmosfer tampak sebagai “bintang jatuh” (meteor); yang sampai ke permukaan disebut meteorit</td></tr></table>"
+          "html": "<table><thead><tr><th>Benda</th><th>Ciri</th><th>Contoh</th></tr></thead><tbody><tr><td>Asteroid</td><td>batu atau logam, kebanyakan di <a href=\"https://science.nasa.gov/solar-system/asteroids/facts/\">antara Mars dan Jupiter</a></td><td>Vesta</td></tr><tr><td>Komet</td><td>es, debu, dan batu; orbitnya lonjong</td><td>Encke</td></tr><tr><td>Planet kerdil</td><td>bulat, tetapi jalurnya masih dipenuhi benda lain</td><td>Pluto, Ceres</td></tr><tr><td>Satelit</td><td>mengelilingi planet atau planet kerdil</td><td>Bulan</td></tr></tbody></table>\n<p>Pluto dulu disebut planet. Sejak <a href=\"https://science.nasa.gov/dwarf-planets\">2006</a> Pluto termasuk planet kerdil, karena jalurnya dipakai bersama banyak benda es lain.</p>"
         },
         {
           "type": "callout",
           "variant": "info",
-          "title": "Konsep Esensial",
-          "html": "<p>Struktur komet (koma dan ekor menjauhi matahari), sabuk Kuiper, dan hujan meteor.</p>"
+          "title": "Catatan buku",
+          "html": "<p>Di halaman 204, bulan Pluto disebut lebih besar daripada Pluto. Semua bulannya lebih kecil. Di halaman 206, Eris disebut sedikit lebih besar daripada Pluto. Eris sedikit lebih kecil, tetapi <a href=\"https://science.nasa.gov/image-article/apod-2007-june-19-eris-more-massive-than-pluto/\">27% lebih berat</a>.</p>"
         },
         {
-          "type": "example",
-          "title": "Contoh Terpandu: Pemecahan Masalah Komet, Asteroid, Meteoroid, Meteor,",
-          "question": "<p>Diberikan permasalahan terkait konsep Komet, Asteroid, Meteoroid, Meteor, dan Meteorit. Bagaimanakah langkah analisis yang sistematis dan benar untuk memecahkan persoalan ini?</p>",
-          "steps": [
-            "Langkah 1 (Identifikasi Informasi): Tuliskan seluruh besaran atau variabel yang diketahui dari soal dan tetapkan target yang dicari.",
-            "Langkah 2 (Pilih Prinsip / Rumus Kunci): Gunakan persamaan Formulasi Pelaporan Hasil Pengukuran Ilmiah yang menghubungkan variabel-variabel tersebut.",
-            "Langkah 3 (Substitusi dan Komputasi): Masukkan nilai-nilai numerik ke dalam persamaan dan lakukan perhitungan aljabar secara cermat.",
-            "Langkah 4 (Evaluasi Fisis / Matematis): Verifikasi kebenaran satuan dan pastikan hasil akhir masuk akal secara logika nalar."
-          ],
-          "answer": "Dengan menerapkan prinsip dasar Definisi Konseptual: Nilai Skala Terkecil & Ketidakpastian Pengukuran, solusi diperoleh secara terstruktur dan tepat."
+          "type": "bagian",
+          "nama": "Di dunia nyata",
+          "ikon": "globe",
+          "judul": "Bumi dan batu angkasa"
+        },
+        {
+          "type": "nyata",
+          "items": [
+            {
+              "judul": "44 ton setiap hari",
+              "ikon": "timbangan",
+              "html": "<p>Bahan dari angkasa yang jatuh ke Bumi sekitar <a href=\"https://science.nasa.gov/solar-system/meteors-meteorites/facts/\">44 ton sehari</a>. Hampir semuanya menguap di udara menjadi debu.</p>"
+            },
+            {
+              "judul": "Asteroid yang dibelokkan",
+              "ikon": "target",
+              "html": "<p>Pada 26 September 2022, pesawat DART milik NASA sengaja menabrak Dimorphos, asteroid kecil yang mengelilingi asteroid lain. Waktu sekali putarannya berubah dari <a href=\"https://www.nasa.gov/news-release/nasa-confirms-dart-mission-impact-changed-asteroids-motion-in-space\">11 jam 55 menit menjadi 11 jam 23 menit</a>.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Batu P ditemukan di sawah setelah jatuh dari langit. Batu Q masih mengelilingi Matahari. Apa sebutan yang tepat?</p>",
+          "options": {
+            "A": "P meteor, Q meteorit",
+            "B": "P meteorit, Q meteoroid",
+            "C": "P meteoroid, Q meteor",
+            "D": "P komet, Q meteorit"
+          },
+          "answer": "B",
+          "hint": "Mana yang sudah sampai di tanah?",
+          "explanation": "Yang sampai di permukaan Bumi disebut meteorit. Yang masih di angkasa disebut meteoroid."
+        },
+        {
+          "type": "check",
+          "question": "<p>Sebuah komet sudah melewati Matahari dan sekarang menuju Jupiter. Ke mana arah ekornya?</p>",
+          "options": {
+            "A": "Ke belakang, seperti asap knalpot",
+            "B": "Kembali ke arah Matahari",
+            "C": "Ke depan, searah geraknya",
+            "D": "Ke bawah, karena berat"
+          },
+          "answer": "C",
+          "hint": "Dari komet itu, di mana Matahari berada?",
+          "explanation": "Matahari ada di belakang komet, dan ekornya menjauhi Matahari. Jadi ekornya mengarah ke depan."
+        },
+        {
+          "type": "check",
+          "question": "<p>Bulan tidak punya udara. Apa yang terjadi pada butir pasir angkasa yang menuju ke Bulan?</p>",
+          "options": {
+            "A": "Menghantam permukaannya tanpa menyala",
+            "B": "Menyala lebih terang daripada di Bumi",
+            "C": "Melambat sampai berhenti di atas permukaan",
+            "D": "Menguap sebelum sampai"
+          },
+          "answer": "A",
+          "hint": "Apa yang menyalakan meteor di Bumi?",
+          "explanation": "Meteor menyala karena udara di depannya termampatkan. Tanpa udara, butir itu terus melesat sampai menghantam permukaan."
         }
       ]
     },
     {
       "id": "rotasi-revolusi-bumi",
-      "title": "Gerak Rotasi dan Revolusi Bumi serta Konsekuensinya",
-      "kind": "artikel",
-      "duration": "7 menit",
+      "title": "Bumi Berputar, Jam Berbeda",
+      "kind": "simulasi",
+      "duration": "10 menit",
+      "ringkas": "Di Jayapura sudah malam, di Banda Aceh masih terang. Putar Bumi dan temukan sendiri penyebab siang, malam, dan zona waktu.",
+      "pola": "sains",
+      "sampul": "gambar/panggilan-video.webp",
+      "soal": [
+        [
+          3,
+          7,
+          8,
+          9,
+          15
+        ]
+      ],
       "blocks": [
         {
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Satu panggilan, dua langit"
+        },
+        {
+          "type": "image",
+          "src": "gambar/panggilan-video.webp",
+          "alt": "Kamar pada malam hari dengan jam dinding pukul setengah tujuh; di layar laptop, seorang teman melambai di pantai yang masih terang",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
+        },
+        {
           "type": "text",
-          "html": "<p><b>Revolusi</b> adalah peredaran Bumi mengelilingi Matahari, satu kali dalam sekitar 365¼ hari. Sumbu Bumi miring 23,5° terhadap garis tegak lurus bidang orbit, dan arah kemiringannya tetap.</p>"
+          "html": "<p>Kamu di Jayapura. Jam dinding menunjukkan pukul 18.30 dan di luar sudah gelap. Temanmu di Banda Aceh melambai dari pantai yang masih terang. Di sana baru pukul 16.30.</p>"
         },
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Mengapa Saat Siang Terik di Jakarta, Sahabat Kita di New York Sedang Tidur Lelap?",
-          "html": "<p>Bila kamu menelepon kerabat di Amerika Serikat pada pukul 12.00 siang Waktu Indonesia Barat, mereka akan menjawab dengan suara mengantuk karena di sana masih tengah malam pukul 00.00. Mengapa waktu di berbagai belahan dunia tidak serempak? Dan mengapa negara-negara di Eropa memiliki empat musim yang berbeda sementara Indonesia selalu hangat sepanjang tahun? Dinamika rotasi dan kemiringan revolusi Bumi memegang kuncinya.</p>"
+          "type": "tanya",
+          "html": "<p>Kalian bicara pada saat yang sama. Kenapa langitnya berbeda?</p>"
         },
         {
-          "type": "callout",
-          "variant": "sejarah",
-          "title": "Kilas Balik Sejarah: Léon Foucault dan Pendulum Pembukti Rotasi Bumi 1851",
-          "html": "<p>Fisikawan Prancis Jean Bernard Léon Foucault menggantungkan bola kuningan seberat 28 kg dengan kawat baja sepanjang 67 meter di kubah Panthéon Paris pada tahun 1851. Foucault membuktikan secara visual kepada publik bahwa bidang ayunan pendulum perlahan berputar searah jarum jam: bukan pendulumnya yang memutar, melainkan lantai Bumi di bawahnya yang sedang berputar pada porosnya!</p>"
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Kenapa Jayapura lebih dulu gelap?"
+        },
+        {
+          "type": "tebak",
+          "id": "gelap",
+          "question": "<p>Pilih penjelasan yang menurutmu paling masuk akal.</p>",
+          "options": [
+            "Papua lebih jauh dari Matahari",
+            "Matahari berjalan mengelilingi Bumi",
+            "Bumi berputar, dan Papua lebih dulu masuk ke sisi gelap"
+          ],
+          "benar": 2,
+          "terbukti": "Matahari hanya menerangi separuh Bumi. Bumi berputar ke timur, jadi tempat di timur lebih dulu masuk ke sisi gelap.",
+          "meleset": "Yang bergerak Bumi, bukan Matahari. Bumi berputar ke timur, jadi tempat di timur lebih dulu masuk ke sisi gelap."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Putar Bumi",
+          "utama": true
+        },
+        {
+          "type": "lab",
+          "nama": "rotasi",
+          "title": "Satu hari di Bumi",
+          "src": "gambar/sim-rotasi.webp",
+          "alt": "Tampilan simulasi: bola Bumi dengan sisi siang dan malam, tiga penanda kota di Indonesia, dan tiga jendela kecil berisi langit di kota itu",
+          "ukuran": [
+            1200,
+            675
+          ],
+          "html": "<p>Ubah jamnya untuk memutar Bumi. Tiga jendela kecil menunjukkan langit di tiga kota; B artinya barat, T artinya timur.</p>",
+          "misi": [
+            {
+              "k": "terbit",
+              "t": "Cari saat Matahari terbit di Jayapura"
+            },
+            {
+              "k": "beda",
+              "t": "Cari saat Jayapura sudah gelap, tetapi Jakarta masih terang"
+            },
+            {
+              "k": "barat",
+              "t": "Balik arah putaran Bumi, lalu cari Matahari terbit"
+            }
+          ],
+          "hasil": "<ul><li>Matahari terbit di Jayapura dulu, lalu Makassar, lalu Jakarta.</li><li>Bumi berputar dari barat ke timur. Karena itu Matahari tampak terbit di timur.</li><li>Kalau putarannya dibalik, Matahari terbit di barat.</li></ul>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Rotasi dan zona waktu"
         },
         {
           "type": "callout",
           "variant": "definisi",
-          "title": "Definisi Konseptual: Akibat Rotasi Bumi vs Akibat Revolusi Bumi dan Kemiringan Sumbu 23,5°",
-          "html": "<ol><li>Rotasi Bumi (23 jam 56 menit pada porosnya):<ul><li>Pergantian siang dan malam.</li><li>Gerak semu harian benda langit dari timur ke barat.</li><li>Pembagian 24 zona waktu dunia (setiap \\(15^\\circ\\) bujur = selisih 1 jam).</li><li>Pembelokan arah angin dan arus laut (Efek Coriolis).</li></ul></li><li>Revolusi Bumi (365,25 hari mengitari Matahari dengan kemiringan sumbu \\(23{,}5^\\circ\\)):<ul><li>Pergantian empat musim di belahan bumi utara dan selatan.</li><li>Perubahan lamanya waktu siang dan malam.</li><li>Gerak semu tahunan Matahari antara \\(23{,}5^\\circ\\) LU sampai \\(23{,}5^\\circ\\) LS.</li><li>Terlihatnya rasi bintang yang berbeda setiap bulan.</li></ul></li></ol>"
-        },
-        {
-          "type": "callout",
-          "variant": "rumus",
-          "title": "Matriks Pembeda Efek Rotasi vs Revolusi Bumi",
-          "html": "<table class=\"var-table\"><thead><tr><th>Fenomena Alam</th><th>Gerak Penyebab Utama</th><th>Parameter Kunci</th></tr></thead><tbody><tr><td>Siang dan Malam Berganti</td><td>ROTASI Bumi</td><td>Periode 24 jam</td></tr><tr><td>Pembagian Zona Waktu (WIB, WITA, WIT)</td><td>ROTASI Bumi</td><td>Tiap \\(15^\\circ\\) garis bujur = 1 jam</td></tr><tr><td>Pergantian 4 Musim (Semi, Panas, Gugur, Dingin)</td><td>REVOLUSI Bumi</td><td>Kemiringan sumbu rotasi \\(23{,}5^\\circ\\)</td></tr><tr><td>Gerak Semu Tahunan Matahari</td><td>REVOLUSI Bumi</td><td>Posisi balik \\(23{,}5^\\circ\\) LU dan LS</td></tr><tr><td>Rasi Bintang Berubah Tiap Bulan</td><td>REVOLUSI Bumi</td><td>Posisi pandang Bumi terhadap zodiak</td></tr></tbody></table>"
+          "title": "Rotasi Bumi",
+          "html": "<p>Rotasi adalah perputaran Bumi pada porosnya, dari barat ke timur. Satu putaran lamanya sekitar 24 jam, dan itulah satu hari.</p>"
         },
         {
           "type": "text",
-          "html": "<p>Bulan tidak memancarkan cahaya sendiri; ia memantulkan cahaya Matahari. Bulan beredar mengelilingi Bumi sekitar 29,5 hari dari bulan baru ke bulan baru berikutnya, dan selama itu bagian terang yang tampak dari Bumi berubah-ubah (<b>fase Bulan</b>).</p>"
+          "html": "<p>Karena Bumi berotasi:</p>\n<ul><li>siang dan malam bergantian;</li><li>Matahari, Bulan, dan bintang tampak bergerak dari timur ke barat;</li><li>jam di tiap tempat berbeda.</li></ul>"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 158.5\" role=\"img\" aria-label=\"Peta Indonesia dengan tiga zona waktu. WIB di barat pukul 12.00, WITA di tengah pukul 13.00, dan WIT di timur pukul 14.00\"><style>.g-zona text{font-size:12.5px;font-weight:600;fill:#fff;paint-order:stroke;stroke:rgba(8,38,66,.72);stroke-width:3px;stroke-linejoin:round}.g-zona .b{font-size:15px;font-weight:800}</style><g class=\"g-zona\" text-anchor=\"middle\"><path d=\"M93.6 17V134M201.6 17V134M309.6 17V134\" stroke=\"#fff\" stroke-width=\"1.3\" stroke-dasharray=\"4 4\" opacity=\".85\"/><text x=\"93.6\" y=\"12.5\">105°</text><text x=\"201.6\" y=\"12.5\">120°</text><text x=\"309.6\" y=\"12.5\">135°</text><g fill=\"#fff\" stroke=\"#0d2f4d\" stroke-width=\"1.2\"><circle cx=\"23.8\" cy=\"24.8\" r=\"2.6\"/><circle cx=\"106.6\" cy=\"109.4\" r=\"2.6\"/><circle cx=\"197.3\" cy=\"101.5\" r=\"2.6\"/><circle cx=\"350\" cy=\"82.8\" r=\"2.6\"/></g><text x=\"4\" y=\"44\" text-anchor=\"start\">Banda Aceh</text><text x=\"128\" y=\"105\">Jakarta</text><text x=\"192\" y=\"117\">Makassar</text><text x=\"357\" y=\"76\" text-anchor=\"end\">Jayapura</text><text class=\"b\" x=\"88\" y=\"151\">WIB 12.00</text><text class=\"b\" x=\"196\" y=\"151\">WITA 13.00</text><text class=\"b\" x=\"304\" y=\"151\">WIT 14.00</text></g></svg>",
+          "src": "gambar/peta-zona.webp",
+          "ukuran": [
+            1440,
+            634
+          ],
+          "caption": "Tiga zona waktu Indonesia. Pukul 12.00 di setiap zona mengikuti garis bujur <a href=\"https://peraturan.bpk.go.id/Download/54711/KEPPRES%20NO%2041%20TH%201987.pdf\">105°, 120°, dan 135° BT</a>."
         },
         {
           "type": "text",
-          "html": "<table><tr><th>Konsep</th><th>Inti</th></tr><tr><td>Tata surya</td><td>Matahari, 4 planet dalam, 4 planet luar, satelit, asteroid, komet, meteoroid</td></tr><tr><td>Rotasi</td><td>24 jam; siang–malam, gerak semu harian, beda waktu (15° = 1 jam)</td></tr><tr><td>Revolusi</td><td>365¼ hari; musim, gerak semu tahunan, beda lama siang–malam</td></tr><tr><td>Bulan</td><td>fase 29,5 hari; gerhana Matahari (bulan baru), gerhana Bulan (purnama); pasang surut</td></tr><tr><td>Iklim</td><td>faktor alami dan aktivitas manusia</td></tr></table>"
-        },
-        {
-          "type": "image",
-          "src": "gambar/zona-waktu.svg",
-          "alt": "Tiga zona waktu Indonesia: WIB UTC+7, WITA UTC+8, WIT UTC+9",
-          "width": 600,
-          "caption": "Ketika di Jakarta pukul 10.00 WIB, di Makassar pukul 11.00 WITA dan di Jayapura pukul 12.00 WIT."
-        },
-        {
-          "type": "image",
-          "src": "gambar/revolusi-musim.svg",
-          "alt": "Posisi Bumi pada 21 Maret, 21 Juni, 23 September, dan 21 Desember dengan sumbu miring",
-          "width": 600,
-          "caption": "Kemiringan sumbu menyebabkan Matahari tampak bergeser antara 23,5° LU dan 23,5° LS.",
-          "asli": true
-        },
-        {
-          "type": "callout",
-          "variant": "awas",
-          "title": "Miskonsepsi musim",
-          "html": "<p>Musim panas bukan terjadi karena Bumi lebih dekat ke Matahari. Penyebabnya adalah kemiringan sumbu: belahan bumi yang condong ke Matahari menerima sinar lebih tegak dan siang lebih panjang. Indonesia di sekitar khatulistiwa hanya mengenal musim hujan dan kemarau.</p>"
-        },
-        {
-          "type": "callout",
-          "variant": "awas",
-          "title": "Kesalahan yang sering terjadi",
-          "html": "<ul><li>Menyebut musim terjadi karena jarak Bumi–Matahari.</li><li>Tertukar urutan benda saat gerhana Matahari dan gerhana Bulan.</li><li>Menghitung waktu di timur lebih lambat daripada di barat.</li></ul>"
+          "html": "<p>Satu putaran adalah 360° dan lamanya 24 jam. Jadi dalam satu jam Bumi berputar \\(360 : 24 = 15\\) derajat. Setiap selisih bujur 15° sama dengan selisih satu jam, dan tempat yang lebih timur jamnya lebih dulu.</p>"
         },
         {
           "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Pesawat berangkat dari Jakarta pukul 07.00 WIB dan tiba di Jayapura setelah terbang 5 jam. Pukul berapa waktu setempat ketika tiba?</p>",
+          "title": "Matahari terbit dari Aceh sampai Papua",
+          "question": "<p>Banda Aceh terletak di 95,3° BT, Jayapura di 140,7° BT. Berapa lama Matahari terbit di Banda Aceh sesudah di Jayapura?</p>",
           "steps": [
-            "Tiba pukul 12.00 WIB.",
-            "Jayapura (WIT) 2 jam lebih awal dari WIB.",
-            "12.00 WIB = 14.00 WIT."
+            "Selisih bujurnya \\(140{,}7 - 95{,}3 = 45{,}4\\) derajat.",
+            "Setiap 15° sama dengan satu jam: \\(45{,}4 : 15 \\approx 3{,}03\\) jam."
           ],
-          "answer": "14.00 WIT"
+          "answer": "Sekitar 3 jam. Jam resminya hanya berbeda 2 jam, karena satu zona dipakai bersama oleh daerah yang luas."
+        },
+        {
+          "type": "bagian",
+          "nama": "Di dunia nyata",
+          "ikon": "globe",
+          "judul": "Kamu juga ikut berputar"
+        },
+        {
+          "type": "nyata",
+          "items": [
+            {
+              "judul": "Lebih cepat daripada pesawat",
+              "ikon": "spidometer",
+              "html": "<p>Di khatulistiwa, permukaan Bumi bergerak sekitar <a href=\"https://www.scientificamerican.com/article/how-fast-is-the-earth-mov/\">460&nbsp;m/s</a>. Kamu tidak merasakannya, karena udara dan semua benda di sekitarmu bergerak bersamamu dengan kecepatan yang tetap.</p>"
+            },
+            {
+              "judul": "Angin yang membelok",
+              "ikon": "putaran",
+              "html": "<p>Rotasi juga <a href=\"https://www.nesdis.noaa.gov/about/k-12-education/atmosphere/what-the-coriolis-effect\">membelokkan angin</a>: ke kanan di belahan Bumi utara, ke kiri di belahan Bumi selatan.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Matahari tampak terbit di timur dan terbenam di barat karena ....",
+          "question": "<p>Siaran sepak bola dimulai pukul 20.30 WIB. Pukul berapa penonton di Ambon harus menyalakan televisi?</p>",
           "options": {
-            "A": "Matahari mengelilingi Bumi",
-            "B": "Bumi berotasi dari barat ke timur",
-            "C": "Bumi berevolusi",
-            "D": "Bulan mengelilingi Bumi"
+            "A": "18.30 WIT",
+            "B": "19.30 WIT",
+            "C": "21.30 WIT",
+            "D": "22.30 WIT"
+          },
+          "answer": "D",
+          "hint": "Ambon memakai WIT. Jamnya lebih dulu atau lebih lambat daripada WIB?",
+          "explanation": "WIT dua jam lebih dulu daripada WIB, jadi pukul 20.30 WIB sama dengan 22.30 WIT."
+        },
+        {
+          "type": "check",
+          "question": "<p>Pada hari yang sama, Matahari terbit di kota P satu jam sebelum di kota Q. Keduanya di khatulistiwa. Apa yang bisa kamu simpulkan?</p>",
+          "options": {
+            "A": "P lebih dekat ke Matahari daripada Q",
+            "B": "P sekitar 15° di sebelah timur Q",
+            "C": "P sekitar 15° di sebelah barat Q",
+            "D": "P berputar lebih cepat daripada Q"
           },
           "answer": "B",
-          "hint": "Gerak Matahari ini semu.",
-          "explanation": "Bumi berputar dari barat ke timur sehingga Matahari tampak bergerak sebaliknya."
+          "hint": "Tempat mana yang lebih dulu masuk ke sisi terang?",
+          "explanation": "Bumi berputar ke timur, jadi tempat yang lebih timur lebih dulu disinari. Satu jam sama dengan 15°."
+        },
+        {
+          "type": "check",
+          "question": "<p>Andaikan Bumi berputar dua kali lebih cepat, tetapi tetap mengelilingi Matahari seperti biasa. Apa yang berubah?</p>",
+          "options": {
+            "A": "Satu tahun menjadi 12 bulan yang lebih pendek",
+            "B": "Matahari terbit di barat",
+            "C": "Satu hari hanya sekitar 12 jam",
+            "D": "Siang dan malam tidak ada lagi"
+          },
+          "answer": "C",
+          "hint": "Satu hari adalah lama satu putaran Bumi pada porosnya.",
+          "explanation": "Kalau putarannya dua kali lebih cepat, satu putaran selesai dalam separuh waktu, yaitu sekitar 12 jam."
+        }
+      ]
+    },
+    {
+      "id": "revolusi-musim",
+      "title": "Salju di Bulan Juli",
+      "kind": "simulasi",
+      "duration": "12 menit",
+      "ringkas": "Juli di Jepang panas, Juli di Selandia Baru bersalju. Bawa Bumi mengelilingi Matahari dan temukan penyebab musim.",
+      "pola": "sains",
+      "sampul": "gambar/salju-juli.webp",
+      "skrip": "bumi",
+      "soal": [
+        [
+          5,
+          11,
+          17,
+          18
+        ]
+      ],
+      "blocks": [
+        {
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Main salju di bulan Juli"
+        },
+        {
+          "type": "image",
+          "src": "gambar/salju-juli.webp",
+          "alt": "Pondok kayu dan orang-orangan salju di lereng bersalju, dengan papan kayu bertuliskan Juli",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Di Queenstown, Selandia Baru, orang bermain ski dari <a href=\"https://cardrona-treblecone.com/blog/queenstown-ski-season\">pertengahan Juni sampai awal Oktober</a>. Pada bulan yang sama, Jepang justru sedang musim panas.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Mataharinya sama. Kenapa musimnya bisa berlawanan?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Apa yang membuat musim?"
+        },
+        {
+          "type": "tebak",
+          "id": "musim",
+          "question": "<p>Pilih penjelasan yang cocok untuk Selandia Baru dan Jepang sekaligus.</p>",
+          "options": [
+            "Bulan Juli Bumi menjauh dari Matahari",
+            "Poros Bumi miring, jadi hanya satu belahan yang condong ke Matahari",
+            "Bulan Juli Matahari bersinar lebih redup"
+          ],
+          "benar": 1,
+          "terbukti": "Kalau penyebabnya jarak atau redupnya Matahari, kedua negara akan dingin bersamaan. Porosnya yang miring membuat musimnya berlawanan.",
+          "meleset": "Kalau begitu, kedua negara akan dingin bersamaan. Porosnya yang miring membuat musim di utara dan selatan berlawanan."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Satu tahun mengelilingi Matahari",
+          "utama": true
+        },
+        {
+          "type": "lab",
+          "nama": "musim",
+          "title": "Bumi mengelilingi Matahari",
+          "src": "gambar/sim-musim.webp",
+          "alt": "Tampilan simulasi: Bumi dengan poros miring di orbitnya, dan tiga jendela kecil berisi lama siang di Sapporo, Jakarta, dan Queenstown",
+          "ukuran": [
+            1200,
+            675
+          ],
+          "html": "<p>Ubah tanggalnya. Tiga jendela kecil menunjukkan tinggi Matahari pada tengah hari dan lama siang di tiga kota.</p>",
+          "misi": [
+            {
+              "k": "pendek",
+              "t": "Cari tanggal saat siang di Queenstown paling pendek"
+            },
+            {
+              "k": "sama",
+              "t": "Cari tanggal saat lama siang di ketiga kota sama"
+            },
+            {
+              "k": "tegak",
+              "t": "Tegakkan poros Bumi, lalu jalankan setahun"
+            }
+          ],
+          "hasil": "<ul><li>Juni: belahan utara condong ke Matahari. Siang di Sapporo panjang, di Queenstown pendek. Desember kebalikannya.</li><li>Sekitar 21 Maret dan 23 September, siang di semua tempat sekitar 12 jam.</li><li>Kalau porosnya tegak, lama siang selalu 12 jam dan musim tidak berganti.</li></ul>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Revolusi dan akibatnya"
+        },
+        {
+          "type": "callout",
+          "variant": "definisi",
+          "title": "Revolusi Bumi",
+          "html": "<p>Revolusi adalah gerak Bumi mengelilingi Matahari. Satu putaran lamanya <a href=\"https://www.jpl.nasa.gov/edu/news/doing-the-math-on-why-we-have-leap-day/\">365,2422 hari</a>, kira-kira 365¼ hari. Selama itu poros Bumi tetap miring 23,4° ke arah yang sama.</p>"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 200\" role=\"img\" aria-label=\"Empat letak Bumi mengelilingi Matahari. Porosnya selalu condong ke kanan. Juni: belahan utara condong ke Matahari. Desember: belahan selatan. Maret dan September: kedua belahan disinari sama banyak.\"><style>.g-musim text{font-size:12.5px;font-weight:600;fill:var(--ink);paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round}.g-musim .b{font-weight:800;font-size:13.5px}</style><g class=\"g-musim\"><path d=\"M94.3 149.1L81.1 148.6L86.1 138.8ZM278.2 142.8L269.9 153.1L265.0 143.3ZM265.7 50.9L278.9 51.4L273.9 61.2ZM81.8 57.2L90.1 46.9L95.0 56.7Z\" fill=\"#6d8fd6\"/><g text-anchor=\"start\"><text class=\"b\" x=\"80\" y=\"92\">Juni</text><text x=\"80\" y=\"107\">utara panas</text><text x=\"80\" y=\"122\">selatan dingin</text><text class=\"b\" x=\"209\" y=\"14\">Maret</text><text x=\"209\" y=\"29\">siang 12 jam</text><text class=\"b\" x=\"209\" y=\"181\">September</text><text x=\"209\" y=\"196\">siang 12 jam</text></g><g text-anchor=\"end\"><text class=\"b\" x=\"280\" y=\"92\">Desember</text><text x=\"280\" y=\"107\">utara dingin</text><text x=\"280\" y=\"122\">selatan panas</text></g></g></svg>",
+          "src": "gambar/empat-musim.webp",
+          "ukuran": [
+            720,
+            400
+          ],
+          "caption": "Bulatan merah menandai kutub utara. Poros Bumi selalu condong ke arah yang sama, dan belahan yang condong ke Matahari mengalami musim panas."
+        },
+        {
+          "type": "text",
+          "html": "<p>Belahan yang condong ke Matahari disinari lebih lama dan lebih tegak, jadi lebih panas. Jarak bukan penyebabnya: Bumi <a href=\"https://spaceplace.nasa.gov/seasons/en\">paling dekat dengan Matahari pada bulan Januari</a>.</p>\n<p>Sepanjang tahun, letak Matahari pada tengah hari bergeser antara 23,4° lintang utara dan 23,4° lintang selatan. Pergeseran ini disebut <b>gerak semu tahunan Matahari</b>.</p>"
+        },
+        {
+          "type": "alat",
+          "nama": "kabisat",
+          "title": "Untuk apa ada 29 Februari?",
+          "caption": "<p>Pilih kapan 29 Februari ditambahkan: tidak pernah, tiap 4 tahun, atau menurut aturan sekarang. Lalu biarkan tahun berlalu.</p>",
+          "misi": [
+            {
+              "k": "sebulan",
+              "t": "Tanpa 29 Februari: cari saat musimnya bergeser sebulan"
+            },
+            {
+              "k": "empat",
+              "t": "Tiap 4 tahun: cari saat musimnya bergeser 3 hari"
+            },
+            {
+              "k": "tepat",
+              "t": "Aturan sekarang: jalankan sampai 400 tahun"
+            }
+          ]
+        },
+        {
+          "type": "example",
+          "title": "Mengejar sisa hari",
+          "question": "<p>Berapa sisa hari yang terkumpul dalam 4 tahun?</p>",
+          "steps": [
+            "Setiap tahun tersisa \\(365{,}2422 - 365 = 0{,}2422\\) hari.",
+            "Dalam 4 tahun: \\(4 \\times 0{,}2422 = 0{,}9688\\) hari."
+          ],
+          "answer": "Hampir satu hari. Karena itu setiap 4 tahun ditambahkan 29 Februari."
+        },
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "Catatan buku",
+          "html": "<p>Halaman 215 menulis poros Bumi miring 23° terhadap sumbu rotasinya. Poros itu sendiri sumbu rotasinya. Miringnya 23,4° terhadap garis tegak lurus bidang orbit.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Di dunia nyata",
+          "ikon": "globe",
+          "judul": "Musim di Indonesia"
+        },
+        {
+          "type": "nyata",
+          "items": [
+            {
+              "judul": "Kemarau dari Australia",
+              "ikon": "awan-matahari",
+              "html": "<p>Juli adalah musim dingin di Australia. Udaranya yang dingin dan kering <a href=\"https://www.bmkg.go.id/siaran-pers/suhu-udara-bikin-menggigil-ternyata-ini-penyebabnya\">bertiup ke Indonesia</a>, sehingga kita mengalami kemarau.</p>"
+            },
+            {
+              "judul": "Bintang penanda tanam",
+              "ikon": "tunas",
+              "html": "<p>Bumi berpindah tempat, jadi bintang yang tampak pada malam hari berganti. Petani Jawa memakai <a href=\"https://www.detik.com/jogja/budaya/d-7337799/mengenal-lintang-waluku-rasi-bintang-fenomenal-yang-menjadi-pranata-mangsa\">Lintang Waluku</a>, yaitu rasi Orion, sebagai tanda mulai menanam padi.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Bulan Januari, Bumi paling dekat dengan Matahari, tetapi Jepang sedang musim dingin. Apa kesimpulannya?</p>",
+          "options": {
+            "A": "Jarak ke Matahari bukan penyebab musim",
+            "B": "Matahari lebih redup pada bulan Januari",
+            "C": "Jepang lebih jauh dari Matahari daripada Indonesia",
+            "D": "Bumi berhenti berputar pada bulan Januari"
+          },
+          "answer": "A",
+          "hint": "Kalau jarak penyebabnya, musim apa yang seharusnya dialami Jepang?",
+          "explanation": "Kalau jarak menentukan musim, Januari harus panas di seluruh Bumi. Kenyataannya belahan utara dingin karena condong menjauhi Matahari."
+        },
+        {
+          "type": "check",
+          "question": "<p>Kalender tanpa tahun kabisat dipakai selama 40 tahun. Kira-kira berapa hari musimnya bergeser?</p>",
+          "options": {
+            "A": "1 hari",
+            "B": "10 hari",
+            "C": "40 hari",
+            "D": "100 hari"
+          },
+          "answer": "B",
+          "hint": "Setiap tahun tersisa 0,2422 hari.",
+          "explanation": "Geserannya \\(40 \\times 0{,}2422 \\approx 9{,}7\\) hari, jadi sekitar 10 hari."
+        },
+        {
+          "type": "check",
+          "question": "<p>Sebuah planet porosnya tegak lurus terhadap bidang orbitnya. Apa yang dialami penduduk di lintang 45°?</p>",
+          "options": {
+            "A": "Musim panas sepanjang tahun",
+            "B": "Siang yang jauh lebih panjang pada bulan Juni",
+            "C": "Lama siang yang hampir sama setiap hari",
+            "D": "Malam yang tidak pernah berakhir"
+          },
+          "answer": "C",
+          "hint": "Belahan mana yang condong ke bintangnya?",
+          "explanation": "Tidak ada belahan yang condong. Jadi lama siang tetap sekitar setengah putaran, dan musim tidak berganti."
         }
       ]
     },
     {
       "id": "karakteristik-fase-bulan",
-      "title": "Bulan: Gerak, Fase-Fase Bulan, dan Pasang Surut Air Laut",
-      "kind": "artikel",
-      "duration": "4 menit",
+      "title": "Kenapa Bentuk Bulan Berubah?",
+      "kind": "simulasi",
+      "duration": "12 menit",
+      "ringkas": "Malam ini sabit, dua minggu lagi bulat penuh. Putar Bulan mengelilingi Bumi dan temukan sendiri sebabnya.",
+      "pola": "sains",
+      "sampul": "gambar/bulan-enam-malam.webp",
+      "skrip": "bumi",
+      "soal": [
+        [
+          12
+        ]
+      ],
       "blocks": [
         {
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Bulan selalu bulat, tetapi tampak berubah tiap malam"
+        },
+        {
+          "type": "image",
+          "src": "gambar/bulan-enam-malam.webp",
+          "alt": "Langit senja di atas sawah dengan Bulan pada enam malam berturut-turut, dari sabit sampai purnama",
+          "caption": "Ilustrasi: Bulan pada enam malam digabung dalam satu gambar.",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
+        },
+        {
           "type": "text",
-          "html": "<p><b>Perubahan iklim</b> adalah perubahan suhu dan pola cuaca dalam jangka panjang. Dampaknya antara lain kenaikan suhu global, kekeringan atau banjir, mencairnya es di kutub, dan naiknya permukaan laut.</p>"
+          "html": "<p>Coba lihat Bulan malam ini, lalu lihat lagi seminggu kemudian. Bentuknya sudah lain. Padahal Bulan adalah bola batu, dan tidak ada yang memotongnya.</p>"
         },
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Mengapa Kita Selalu Melihat Sisi Wajah Bulan yang Sama Setiap Malam?",
-          "html": "<p>Pernahkah kamu memperhatikan bercak abu-abu gelap di permukaan Bulan yang menyerupai kelinci atau wanita menenun? Hebatnya, bercak tersebut posisinya tidak pernah berubah dari generasi ke generasi; kita tidak pernah bisa melihat sisi belakang Bulan dari Bumi! Mengapa Bulan mengunci wajahnya ke arah kita? Dan mengapa bentuk Bulan tampak membesar dari sabit tipis menjadi purnama bulat lalu menyusut kembali?</p>"
+          "type": "tanya",
+          "html": "<p>Ke mana perginya bagian Bulan yang tidak kelihatan?</p>"
         },
         {
-          "type": "callout",
-          "variant": "sejarah",
-          "title": "Kilas Balik Sejarah: Galileo Galilei dan Observasi Permukaan Bulan 1609",
-          "html": "<p>Galileo Galilei mengarahkan teleskop buatannya ke arah Bulan pada tahun 1609 dan meruntuhkan dogma Aristoteles bahwa benda langit adalah bola mulus sempurna. Galileo menemukan kawah tumbukan, pegunungan terjal, dan dataran basal vulkanik gelap (maria). Isaac Newton kemudian membuktikan bahwa fenomena penguncian pasang surut (Tidal Locking) membuat periode rotasi Bulan sama persis dengan periode revolusinya mengitari Bumi.</p>"
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Apa yang membuat Bulan tampak sabit?"
+        },
+        {
+          "type": "tebak",
+          "id": "sabit",
+          "question": "<p>Pilih penjelasan yang menurutmu paling masuk akal.</p>",
+          "options": [
+            "Bayangan Bumi menutupi sebagian Bulan",
+            "Dari Bumi, kita hanya melihat sebagian sisi Bulan yang terang",
+            "Sebagian Bulan tertutup awan"
+          ],
+          "benar": 1,
+          "terbukti": "Separuh Bulan selalu disinari Matahari. Saat sabit, kita melihat sisi terang itu dari samping sehingga hanya pinggirnya yang tampak.",
+          "meleset": "Separuh Bulan selalu disinari Matahari, dan saat sabit kita melihatnya dari samping. Bayangan Bumi baru mengenai Bulan saat gerhana."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Putar Bulan mengelilingi Bumi",
+          "utama": true
+        },
+        {
+          "type": "lab",
+          "nama": "bulan",
+          "title": "Fase Bulan",
+          "src": "gambar/sim-bulan.webp",
+          "alt": "Tampilan simulasi: Bumi dan Bulan dilihat dari luar angkasa dengan lingkaran kecil berisi Bulan dilihat dari Bumi",
+          "ukuran": [
+            1200,
+            675
+          ],
+          "html": "<p>Geser Bulan hari demi hari. Di pojok layar kamu melihat Bulan persis seperti dari Bumi.</p>",
+          "misi": [
+            {
+              "k": "sabit",
+              "t": "Buat Bulan tampak sabit muda"
+            },
+            {
+              "k": "purnama",
+              "t": "Buat Bulan purnama, lalu perhatikan letak Matahari, Bumi, dan Bulan"
+            },
+            {
+              "k": "gelap",
+              "t": "Cari letak Bulan yang tidak terlihat dari Bumi"
+            },
+            {
+              "k": "jauh",
+              "t": "Hentikan putaran Bulan, lalu lihat sisi jauhnya"
+            }
+          ],
+          "hasil": "<ul><li>Sabit muda tampak beberapa hari sesudah Bulan baru, saat sisi terangnya hampir seluruhnya membelakangi kita.</li><li>Purnama terjadi saat Bumi berada di antara Matahari dan Bulan.</li><li>Bulan tidak terlihat (Bulan baru) saat Bulan berada di antara Bumi dan Matahari.</li><li>Kalau Bulan tidak berputar, sisi jauhnya akan terlihat dari Bumi.</li></ul>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Separuh Bulan selalu terang"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 372\" role=\"img\" aria-label=\"Bumi di tengah, delapan letak Bulan mengelilinginya, dan bentuk Bulan yang tampak dari Bumi di setiap letak. Cahaya Matahari datang dari kanan.\"><style>.g-fase text{font-size:12.5px;font-weight:600;fill:var(--ink);paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round}</style><g class=\"g-fase\" text-anchor=\"middle\"><path d=\"M240.0 186.0L257.0 186.0M215.4 126.6L227.4 114.6M156.0 102.0L156.0 85.0M96.6 126.6L84.6 114.6M72.0 186.0L55.0 186.0M96.6 245.4L84.6 257.4M156.0 270.0L156.0 287.0M215.4 245.4L227.4 257.4\" stroke=\"var(--line-2)\" stroke-width=\"1.6\"/><path d=\"M355 102H334\" stroke=\"var(--w-j)\" stroke-width=\"2.8\" stroke-linecap=\"round\"/><path d=\"M325 102l12 -5v10z\" fill=\"var(--w-j)\"/><path d=\"M355 136H334\" stroke=\"var(--w-j)\" stroke-width=\"2.8\" stroke-linecap=\"round\"/><path d=\"M325 136l12 -5v10z\" fill=\"var(--w-j)\"/><path d=\"M355 236H334\" stroke=\"var(--w-j)\" stroke-width=\"2.8\" stroke-linecap=\"round\"/><path d=\"M325 236l12 -5v10z\" fill=\"var(--w-j)\"/><path d=\"M355 270H334\" stroke=\"var(--w-j)\" stroke-width=\"2.8\" stroke-linecap=\"round\"/><path d=\"M325 270l12 -5v10z\" fill=\"var(--w-j)\"/><text x=\"280\" y=\"222\">Bulan baru</text><text x=\"262\" y=\"70\">Sabit muda</text><text x=\"156\" y=\"36\">Separuh awal</text><text x=\"58\" y=\"70\">Cembung awal</text><text x=\"32\" y=\"222\">Purnama</text><text x=\"58\" y=\"312\">Cembung akhir</text><text x=\"156\" y=\"346\">Separuh akhir</text><text x=\"262\" y=\"312\">Sabit tua</text><text x=\"156\" y=\"222\">Bumi</text><text x=\"330\" y=\"70\">cahaya</text><text x=\"330\" y=\"86\">Matahari</text></g></svg>",
+          "src": "gambar/fase-bulan.webp",
+          "ukuran": [
+            720,
+            744
+          ],
+          "caption": "Dilihat dari atas kutub utara Bumi. Sisi Bulan yang menghadap Matahari selalu terang. Lingkaran luar menunjukkan Bulan yang kita lihat dari Bumi."
         },
         {
           "type": "callout",
           "variant": "definisi",
-          "title": "Definisi Konseptual: Tidal Locking, Siklus 8 Fase Bulan, dan Pasang Surut Air Laut",
-          "html": "<ol><li>Rotasi Sinkron (Tidal Locking): Periode rotasi Bulan pada porosnya tepat sama dengan periode revolusinya mengitari Bumi (27,3 hari), sehingga sisi yang menghadap Bumi selalu sama.</li><li>Delapan Fase Bulan: Bulan Baru (New Moon) \\(\\to\\) Sabit Awal \\(\\to\\) Kuartir Pertama \\(\\to\\) Cembung Awal \\(\\to\\) Purnama (Full Moon) \\(\\to\\) Cembung Akhir \\(\\to\\) Kuartir Akhir \\(\\to\\) Sabit Akhir.</li><li>Pasang Surut Gravitasi Bulan:<ul><li>Pasang Purnama (Spring Tide): Pasang maksimum saat Matahari, Bumi, dan Bulan sejajar.</li><li>Pasang Perbani (Neap Tide): Pasang minimum saat posisi Matahari dan Bulan tegak lurus (\\(90^\\circ\\)).</li></ul></li></ol>"
+          "title": "Fase Bulan",
+          "html": "<p>Fase Bulan adalah bentuk bagian terang Bulan yang tampak dari Bumi. Bentuknya berubah karena letak Bulan terhadap Bumi dan Matahari berubah. Bulan sendiri tidak bersinar; ia memantulkan cahaya Matahari.</p>"
         },
         {
-          "type": "callout",
-          "variant": "rumus",
-          "title": "Siklus Geometris Delapan Fase Bulan",
-          "html": "<p>\\[ \\text{Bulan Baru (Konjungsi)} \\longrightarrow \\text{Sabit Awal} \\longrightarrow \\text{Kuartir I } (90^\\circ) \\longrightarrow \\text{Purnama (Oposisi } 180^\\circ) \\longrightarrow \\text{Kuartir Akhir } (270^\\circ) \\longrightarrow \\text{Bulan Baru} \\] Periode sinodis (fase berulang dari purnama ke purnama berikutnya) membutuhkan waktu <b>29,5 hari</b> (dasar penanggalan Hijriah/Komariah).</p>"
+          "type": "text",
+          "html": "<p>Dari satu Bulan baru ke Bulan baru berikutnya dibutuhkan sekitar <b>29,5 hari</b>. Karena itu satu bulan di kalender Hijriah berisi 29 atau 30 hari.</p>"
+        },
+        {
+          "type": "alat",
+          "nama": "malam",
+          "title": "Bulan pada malam pilihanmu",
+          "caption": "<p>Pilih tanggalnya, lalu maju hari demi hari. Cocokkan Bulan malam ini dengan yang ada di langit.</p>",
+          "misi": [
+            {
+              "k": "purnama",
+              "t": "Cari malam purnama berikutnya"
+            },
+            {
+              "k": "baru",
+              "t": "Cari malam tanpa Bulan"
+            },
+            {
+              "k": "lahir",
+              "t": "Lihat Bulan pada malam kamu lahir"
+            }
+          ]
+        },
+        {
+          "type": "example",
+          "title": "Menghitung hari",
+          "question": "<p>Malam ini Bulan purnama. Kira-kira berapa hari lagi Bulan tampak separuh, dan berapa hari lagi Bulan baru?</p>",
+          "steps": [
+            "Dari purnama ke Bulan baru setengah putaran: \\(29{,}5 : 2 = 14{,}75\\) hari.",
+            "Dari purnama ke Bulan separuh seperempat putaran: \\(29{,}5 : 4 \\approx 7{,}4\\) hari."
+          ],
+          "answer": "Bulan separuh sekitar 7 hari lagi, Bulan baru sekitar 15 hari lagi."
         },
         {
           "type": "callout",
           "variant": "info",
-          "title": "Pasang surut dan penanggalan",
-          "html": "<ul><li>Gravitasi Bulan (dan Matahari) menarik air laut sehingga terjadi pasang dan surut. Pasang tertinggi terjadi saat bulan baru dan purnama.</li><li>Penanggalan Hijriah berdasarkan peredaran Bulan (sekitar 354 hari setahun).</li><li>Nelayan dan petambak memanfaatkan jadwal pasang surut.</li></ul>"
+          "title": "Catatan buku",
+          "html": "<p>Halaman 200–201 menulis revolusi Bulan 29,5 hari. Itu lama satu putaran fase. Bulan mengelilingi Bumi dan berputar pada porosnya sama-sama dalam <a href=\"https://science.nasa.gov/moon/top-moon-questions/\">27,3 hari</a>. Karena lamanya sama, wajah Bulan yang kita lihat selalu sama.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Di dunia nyata",
+          "ikon": "globe",
+          "judul": "Bulan di sekitar kita"
+        },
+        {
+          "type": "nyata",
+          "items": [
+            {
+              "judul": "Menentukan awal Ramadan",
+              "ikon": "kalender",
+              "html": "<p>Bulan baru di kalender Hijriah dimulai saat hilal, sabit yang sangat tipis, terlihat. Kementerian Agama memakai syarat <a href=\"https://www.cnnindonesia.com/nasional/20220223192803-20-763150/kriteria-baru-kemenag-untuk-awal-bulan-hijriah-tinggi-hilal-3-derajat\">tinggi minimal 3 derajat</a> dan jarak sudut 6,4 derajat dari Matahari.</p>"
+            },
+            {
+              "judul": "Sisi yang tak pernah terlihat",
+              "ikon": "gambar",
+              "html": "<p>Sisi jauh Bulan pertama kali difoto wahana <a href=\"https://nssdc.gsfc.nasa.gov/imgcat/html/object_page/lu3_27.html\">Luna 3 pada 7 Oktober 1959</a>. Sisi itu tidak selalu gelap. Saat Bulan baru, justru sisi itu yang terang.</p>"
+            },
+            {
+              "judul": "Bulan di siang hari",
+              "ikon": "awan-matahari",
+              "html": "<p>Seminggu setelah Bulan baru, Bulan sudah terbit sejak tengah hari. Coba cari di langit sore: bentuknya separuh.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "title": "Cek Pemahaman",
-          "question": "Fenomena gerhana matahari total terjadi ketika konfigurasi posisi benda langit berada pada urutan lurus ....",
+          "question": "<p>Malam ini Bulan tampak sabit. Berapa bagian Bulan yang sedang disinari Matahari?</p>",
           "options": {
-            "A": "Matahari – Bulan – Bumi, dan bayangan umbra Bulan jatuh ke permukaan Bumi",
-            "B": "Matahari – Bumi – Bulan, dan Bulan tertutup bayangan inti Bumi",
-            "C": "Bumi – Matahari – Bulan pada saat fase bulan purnama",
-            "D": "Matahari – Bulan – Bumi, dan Bumi memasuki bayangan penumbra Bulan saja"
+            "A": "Hanya bagian yang tampak sabit itu",
+            "B": "Setengahnya, sama seperti malam-malam lain",
+            "C": "Seluruhnya",
+            "D": "Tidak ada"
           },
-          "answer": "A",
-          "hint": "Gerhana matahari terjadi saat Bulan berada di antara Matahari dan Bumi pada fase bulan baru.",
-          "explanation": "Pada gerhana matahari total, piringan Bulan berada tepat di antara Matahari dan Bumi (Matahari-Bulan-Bumi) sehingga bayangan inti (umbra) Bulan menutupi bagian sempit di permukaan Bumi pada siang hari."
+          "answer": "B",
+          "hint": "Bandingkan Bulan dari luar angkasa dan dari Bumi di simulasi.",
+          "explanation": "Matahari selalu menyinari setengah Bulan. Yang berubah adalah berapa banyak dari sisi terang itu yang menghadap ke kita."
+        },
+        {
+          "type": "check",
+          "question": "<p>Kenapa dari Bumi kita selalu melihat wajah Bulan yang sama?</p>",
+          "options": {
+            "A": "Bulan tidak berputar pada porosnya",
+            "B": "Bumi berputar lebih cepat daripada Bulan",
+            "C": "Sisi Bulan yang lain selalu gelap",
+            "D": "Bulan berputar sekali dalam waktu yang sama dengan satu kali mengelilingi Bumi"
+          },
+          "answer": "D",
+          "hint": "Apa yang terjadi di simulasi saat putaran Bulan dihentikan?",
+          "explanation": "Bulan berputar pada porosnya dalam 27,3 hari, sama dengan lama revolusinya. Kalau tidak berputar, sisi jauhnya akan terlihat."
+        },
+        {
+          "type": "check",
+          "question": "<p>Hari ini Bulan baru. Dita ingin memotret Bulan yang hampir bulat penuh. Kapan waktu yang tepat?</p>",
+          "options": {
+            "A": "3 hari lagi",
+            "B": "7 hari lagi",
+            "C": "13 hari lagi",
+            "D": "22 hari lagi"
+          },
+          "answer": "C",
+          "hint": "Purnama terjadi setengah putaran sesudah Bulan baru.",
+          "explanation": "Purnama jatuh sekitar hari ke-15, jadi pada hari ke-13 Bulan sudah hampir bulat penuh."
         }
       ]
     },
     {
       "id": "gerhana-matahari-bulan",
-      "title": "Geometri Gerhana: Gerhana Bulan dan Gerhana Matahari",
+      "title": "Siang yang Mendadak Gelap",
       "kind": "simulasi",
-      "duration": "6 menit",
+      "duration": "13 menit",
+      "ringkas": "Matahari lenyap di pagi hari, dan laut naik lebih tinggi dua kali sebulan. Keduanya ulah Bulan.",
+      "pola": "sains",
+      "sampul": "gambar/gerhana-pantai.webp",
+      "skrip": "bumi",
+      "soal": [
+        [
+          10,
+          14,
+          16
+        ]
+      ],
       "blocks": [
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Bagaimana Bulan yang 400 Kali Lebih Kecil Bisa Menutupi Seluruh Piringan Matahari?",
-          "html": "<p>Matahari berukuran raksasa dengan diameter 400 kali lebih besar daripada Bulan. Namun saat Gerhana Matahari Total terjadi, piringan Bulan mampu menutupi seluruh cahaya Matahari dengan presisi luar biasa hingga siang hari mendadak gelap gulita seperti malam. Bagaimana kebetulan kosmik yang menakjubkan ini bisa terjadi? Jawabannya terletak pada rasio perbandingan jarak dan ukuran sudut pandang optik.</p>"
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Pagi di Palu yang mendadak gelap"
         },
         {
-          "type": "callout",
-          "variant": "sejarah",
-          "title": "Kilas Balik Sejarah: Thales dari Miletus dan Prediksi Gerhana 585 SM",
-          "html": "<p>Filsuf Yunani Kuno Thales dari Miletus tercatat dalam sejarah sebagai manusia pertama yang berhasil memprediksi terjadinya gerhana matahari total pada 28 Mei 585 SM menggunakan siklus pengamatan astronomi Babilonia (Siklus Saros). Terjadinya gerhana di tengah pertempuran antara bangsa Media dan Lydia begitu menggetarkan hati kedua kubu hingga mereka langsung menghentikan perang dan menyepakati perdamaian.</p>"
+          "type": "image",
+          "src": "gambar/gerhana-pantai.webp",
+          "alt": "Pantai saat gerhana Matahari total: Matahari tampak seperti lingkaran hitam bercahaya di langit gelap, dan empat orang menontonnya di dekat teropong",
+          "caption": "Ilustrasi suasana gerhana Matahari total di pantai.",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Palu, 9 Maret 2016, pukul <b>08.37</b>. Matahari sudah tinggi, tetapi langit mendadak gelap. Setelah <a href=\"https://news.detik.com/berita/d-3115369/catat-ini-daerah-dan-waktu-terjadinya-gerhana-matahari-total-9-maret-2016\">2 menit 4 detik</a>, pagi kembali terang.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Garis tengah Matahari sekitar 400 kali garis tengah Bulan. Bagaimana Bulan yang sekecil itu bisa menutupinya?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Seberapa sering Bulan menutup Matahari?"
+        },
+        {
+          "type": "tebak",
+          "id": "sering",
+          "question": "<p>Selama tahun 2028, Bulan lewat di arah Matahari 12 kali, yaitu setiap Bulan baru. Berapa kali terjadi gerhana Matahari?</p>",
+          "options": [
+            "12 kali",
+            "6 kali",
+            "2 kali"
+          ],
+          "benar": 2,
+          "terbukti": "Hanya pada 26 Januari dan 22 Juli. Pada sepuluh Bulan baru yang lain tidak ada gerhana. Cari sebabnya di simulasi.",
+          "meleset": "Hanya 2 kali, yaitu 26 Januari dan 22 Juli. Pada sepuluh Bulan baru yang lain tidak ada gerhana. Cari sebabnya di simulasi."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Cari gerhana sepanjang 2028",
+          "utama": true
+        },
+        {
+          "type": "lab",
+          "nama": "gerhana",
+          "title": "Gerhana 2028",
+          "src": "gambar/sim-gerhana.webp",
+          "alt": "Tampilan simulasi: Bumi dengan bayangannya yang memanjang menjauhi Matahari, dan Bulan di jalurnya yang miring",
+          "ukuran": [
+            1200,
+            675
+          ],
+          "html": "<p>Lompat dari satu Bulan baru atau purnama ke yang berikutnya. Perhatikan bayangannya kena atau meleset.</p>",
+          "misi": [
+            {
+              "k": "surya",
+              "t": "Temukan gerhana Matahari"
+            },
+            {
+              "k": "bulan",
+              "t": "Temukan gerhana Bulan"
+            },
+            {
+              "k": "lolos",
+              "t": "Temukan Bulan baru atau purnama tanpa gerhana, lalu lihat letak Bulan"
+            },
+            {
+              "k": "datar",
+              "t": "Buat jalur Bulan tidak miring, lalu lihat apa yang berubah"
+            }
+          ],
+          "hasil": "<ul><li>Gerhana Matahari terjadi saat bayangan Bulan jatuh di Bumi.</li><li>Gerhana Bulan terjadi saat Bulan masuk ke bayangan Bumi.</li><li>Biasanya Bulan lewat di atas atau di bawah garis Matahari–Bumi, jadi bayangannya meleset.</li><li>Kalau jalurnya tidak miring, gerhana terjadi setiap Bulan baru dan setiap purnama.</li></ul>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Bayangan dan tarikan Bulan"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 270\" role=\"img\" aria-label=\"Dua susunan gerhana. Gerhana Matahari: Bulan di antara Matahari dan Bumi, bayangan Bulan jatuh di Bumi. Gerhana Bulan: Bumi di antara Matahari dan Bulan, Bulan berada di bayangan inti Bumi.\"><style>.g-bayangan text{font-weight:600;fill:#fff;paint-order:stroke;stroke:#0f1a44;stroke-width:4px;stroke-linejoin:round}</style><g class=\"g-bayangan\"><g stroke=\"#fff\" stroke-width=\"1.4\" fill=\"none\"><path d=\"M140 43V59\"/><path d=\"M140 91V69\"/><path d=\"M120 243V228\"/></g><g fill=\"#fff\"><circle cx=\"140\" cy=\"59.5\" r=\"2.2\"/><circle cx=\"140\" cy=\"68\" r=\"2.2\"/><circle cx=\"120\" cy=\"227.5\" r=\"2.2\"/></g><text x=\"12\" y=\"21\" text-anchor=\"start\" font-size=\"14.5\" font-weight=\"800\">Gerhana Matahari</text><text x=\"12\" y=\"152\" text-anchor=\"start\" font-size=\"14.5\" font-weight=\"800\">Gerhana Bulan</text><text x=\"70\" y=\"110\" text-anchor=\"middle\" font-size=\"13\">Bumi</text><text x=\"210\" y=\"93\" text-anchor=\"middle\" font-size=\"13\">Bulan</text><text x=\"328\" y=\"139\" text-anchor=\"middle\" font-size=\"13\">Matahari</text><text x=\"210\" y=\"245\" text-anchor=\"middle\" font-size=\"13\">Bumi</text><text x=\"70\" y=\"228\" text-anchor=\"middle\" font-size=\"13\">Bulan</text><text x=\"140\" y=\"38\" text-anchor=\"middle\" font-size=\"12.5\">bayangan luar</text><text x=\"140\" y=\"104\" text-anchor=\"middle\" font-size=\"12.5\">bayangan inti</text><text x=\"142\" y=\"206\" text-anchor=\"middle\" font-size=\"12.5\">bayangan inti</text><text x=\"120\" y=\"256\" text-anchor=\"middle\" font-size=\"12.5\">bayangan luar</text></g></svg>",
+          "src": "gambar/bayangan.webp",
+          "ukuran": [
+            720,
+            540
+          ],
+          "caption": "Di tempat yang terkena bayangan inti, gerhananya total. Di bayangan luar, gerhananya hanya sebagian. Ukuran dan jaraknya tidak sesuai skala."
         },
         {
           "type": "callout",
           "variant": "definisi",
-          "title": "Definisi Konseptual: Geometri Gerhana: Umbra, Penumbra, Gerhana Matahari vs Gerhana Bulan",
-          "html": "<p>Gerhana terjadi ketika tiga benda langit (Matahari, Bumi, Bulan) berada pada satu garis lurus sempurna (Syzygy):</p><ol><li>Umbra: Daerah bayangan inti yang sangat gelap di mana seluruh cahaya matahari terhalang total.</li><li>Penumbra: Daerah bayangan kabur/samar di mana sebagian cahaya matahari masih terlihat.</li><li>Gerhana Matahari: Posisi BULAN berada di antara Matahari dan Bumi (terjadi saat fase Bulan Baru).</li><li>Gerhana Bulan: Posisi BUMI berada di antara Matahari dan Bulan (terjadi saat fase Bulan Purnama).</li></ol>"
+          "title": "Gerhana",
+          "html": "<p><b>Gerhana Matahari:</b> Bulan berada di antara Matahari dan Bumi, jadi bayangan Bulan jatuh di Bumi. Terjadinya saat Bulan baru.</p>\n<p><b>Gerhana Bulan:</b> Bumi berada di antara Matahari dan Bulan, jadi Bulan masuk ke bayangan Bumi. Terjadinya saat purnama.</p>"
         },
         {
-          "type": "callout",
-          "variant": "rumus",
-          "title": "Matriks Perbandingan Gerhana Matahari vs Gerhana Bulan",
-          "html": "<table class=\"var-table\"><thead><tr><th>Parameter Pembeda</th><th>Gerhana Matahari</th><th>Gerhana Bulan</th></tr></thead><tbody><tr><td>Urutan Konfigurasi</td><td>Matahari - BULAN - Bumi</td><td>Matahari - BUMI - Bulan</td></tr><tr><td>Fase Bulan Terjadinya</td><td>Bulan Baru (New Moon)</td><td>Bulan Purnama (Full Moon)</td></tr><tr><td>Waktu Terjadinya</td><td>Pagi / Siang / Sore hari</td><td>Malam hari</td></tr><tr><td>Durasi Gerhana Total</td><td>Sangat singkat (maksimal \\(\\approx 7{,}5\\) menit)</td><td>Cukup lama (bisa mencapai \\(&gt; 1{,}5\\) jam)</td></tr><tr><td>Area Pengamatan Bumi</td><td>Jalur sempit di permukaan bumi</td><td>Seluruh belahan bumi yang mengalami malam</td></tr></tbody></table>"
+          "type": "text",
+          "html": "<p>Matahari 400 kali lebih besar daripada Bulan, tetapi juga <a href=\"https://science.nasa.gov/eclipses/geometry\">400 kali lebih jauh</a>, jadi keduanya tampak hampir sama besar. Jalur Bulan miring 5° terhadap jalur Bumi, sehingga ketiganya jarang tepat segaris.</p>\n<p>Bulan juga menarik air laut, sehingga laut menonjol di dua sisi Bumi. Pengaruh Matahari kira-kira <a href=\"https://oceanservice.noaa.gov/education/tutorial_tides/tides06_variations.html\">setengahnya</a>.</p>"
         },
         {
-          "type": "image",
-          "src": "gambar/gerhana.svg",
-          "alt": "Gerhana Matahari: Bulan di antara Matahari dan Bumi; gerhana Bulan: Bumi di antara Matahari dan Bulan",
-          "width": 600,
-          "caption": "Gerhana terjadi saat Matahari, Bumi, dan Bulan segaris.",
-          "asli": true
+          "type": "alat",
+          "nama": "pasang",
+          "title": "Air laut di dermaga",
+          "caption": "<p>Dermaga ini rekaan. Di laut sungguhan, bentuk pantai ikut menentukan. Di sebelah barat Kalimantan, misalnya, air pasang hanya <a href=\"https://os.copernicus.org/articles/12/517/2016/\">sekali sehari</a>.</p>",
+          "misi": [
+            {
+              "k": "dua",
+              "t": "Jalankan satu hari penuh dan hitung air pasangnya"
+            },
+            {
+              "k": "tinggi",
+              "t": "Cari hari dengan pasang paling tinggi"
+            },
+            {
+              "k": "rendah",
+              "t": "Cari hari dengan pasang paling lemah"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Saat Bulan baru dan purnama, Matahari, Bumi, dan Bulan segaris. Pasangnya paling tinggi, disebut <b>pasang purnama</b>. Saat Bulan tampak separuh, pasangnya paling lemah, disebut <b>pasang perbani</b>.</p>"
+        },
+        {
+          "type": "example",
+          "title": "Kapan air pasang lagi?",
+          "question": "<p>Di sebuah dermaga, air pasang pukul 05.10. Jarak dua pasang berurutan <a href=\"https://oceanservice.noaa.gov/education/tutorial_tides/tides05_lunarday.html\">12 jam 25 menit</a>. Kapan pasang berikutnya, dan kapan surutnya?</p>",
+          "steps": [
+            "Pasang berikutnya: 05.10 ditambah 12 jam 25 menit, yaitu pukul 17.35.",
+            "Surutnya di tengah-tengah, sekitar 6 jam 12 menit sesudah pasang: pukul 11.22."
+          ],
+          "answer": "Surut pukul 11.22, pasang lagi pukul 17.35."
         },
         {
           "type": "callout",
           "variant": "info",
-          "title": "Konsep Esensial",
-          "html": "<p>Bayangan umbra dan penumbra, gerhana total, parsial, dan cincin, serta cara aman mengamati gerhana.</p>"
+          "title": "Catatan buku",
+          "html": "<p>Halaman 218 menulis gerhana Bulan terjadi 3 kali setahun. Jumlahnya berubah-ubah, <a href=\"https://www.eclipsewise.com/lunar/LEhelp/LEstatistics.html\">2 sampai 5 kali setahun</a>.</p>"
         },
         {
-          "type": "sim",
-          "src": "sim/fase-bulan.html",
-          "title": "Fase Bulan dan gerhana",
-          "height": 480,
-          "caption": "Putar Bulan mengelilingi Bumi. Pada fase apa gerhana Matahari dan gerhana Bulan dapat terjadi? Centang orbit miring untuk melihat mengapa gerhana tidak terjadi setiap bulan."
+          "type": "bagian",
+          "nama": "Di dunia nyata",
+          "ikon": "globe",
+          "judul": "Tandai kalendermu"
+        },
+        {
+          "type": "nyata",
+          "items": [
+            {
+              "judul": "22 Juli 2028, gerhana Matahari",
+              "ikon": "kalender",
+              "html": "<p>Di Jakarta, sekitar <a href=\"https://orbitalradar.com/eclipse/2028-july-22/jakarta\">89% luas Matahari tertutup</a> menjelang pukul 9 pagi. Jangan menatapnya langsung. Pakai <a href=\"https://science.nasa.gov/eclipses/future-eclipses/total-solar-eclipse-on-august-12-2026/\">kacamata gerhana berstandar ISO 12312-2</a>; kacamata hitam biasa tidak cukup.</p>"
+            },
+            {
+              "judul": "31 Desember 2028, gerhana Bulan total",
+              "ikon": "jam",
+              "html": "<p>Puncaknya <a href=\"https://eclipse.gsfc.nasa.gov/LEdecade/LEdecade2021.html\">pukul 23.52 WIB</a>, delapan menit sebelum tahun baru. Gerhana Bulan aman dilihat tanpa alat.</p>"
+            },
+            {
+              "judul": "Banjir rob",
+              "ikon": "gelombang",
+              "html": "<p>Saat Bulan baru dan purnama, BMKG sering memperingatkan <a href=\"https://www.bmkg.go.id/berita/utama/bmkg-imbau-masyarakat-pesisir-waspada-dan-siaga-hadapi-potensi-banjir-rob\">banjir rob</a>, yaitu air laut pasang yang masuk ke daratan.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Gerhana Bulan terjadi ketika ....",
+          "question": "<p>Saat gerhana Matahari total, langit gelap di Palu. Pada saat yang sama, di Jakarta Matahari hanya tertutup sebagian. Kenapa?</p>",
           "options": {
-            "A": "Bulan berada di antara Matahari dan Bumi",
-            "B": "Matahari berada di antara Bumi dan Bulan",
-            "C": "Bulan pada fase kuartal pertama",
-            "D": "Bumi berada di antara Matahari dan Bulan"
+            "A": "Palu terkena bayangan inti Bulan, Jakarta hanya bayangan luarnya",
+            "B": "Palu lebih dekat dengan Matahari daripada Jakarta",
+            "C": "Di Jakarta sedang tidak Bulan baru",
+            "D": "Jakarta terkena bayangan Bumi"
+          },
+          "answer": "A",
+          "hint": "Lihat lagi gambar bayangan inti dan bayangan luar.",
+          "explanation": "Bayangan inti Bulan sangat sempit di permukaan Bumi. Tempat di sekitarnya hanya terkena bayangan luar, jadi Mataharinya tertutup sebagian."
+        },
+        {
+          "type": "check",
+          "question": "<p>Hari ini Bulan tampak separuh. Mungkinkah terjadi gerhana Matahari?</p>",
+          "options": {
+            "A": "Mungkin, asalkan langitnya cerah",
+            "B": "Mungkin, asalkan Bulan dekat dengan Bumi",
+            "C": "Tidak, karena gerhana Matahari hanya terjadi saat purnama",
+            "D": "Tidak, karena saat itu Bulan tidak berada di arah Matahari"
           },
           "answer": "D",
-          "hint": "Bulan masuk ke bayangan Bumi.",
-          "explanation": "Bumi menghalangi cahaya Matahari ke Bulan saat purnama."
+          "hint": "Di mana letak Bulan saat tampak separuh?",
+          "explanation": "Saat Bulan tampak separuh, arah Bulan dan arah Matahari membentuk sudut kira-kira 90°. Bayangannya tidak mungkin jatuh ke Bumi."
+        },
+        {
+          "type": "check",
+          "question": "<p>Di sebuah dermaga, beda tinggi pasang dan surut minggu ini hanya 50&nbsp;cm. Minggu lalu bedanya 140&nbsp;cm. Apa penjelasan yang tepat?</p>",
+          "options": {
+            "A": "Minggu ini Bulan berhenti menarik air laut",
+            "B": "Minggu ini tarikan Matahari menyamping terhadap tarikan Bulan",
+            "C": "Minggu ini Bumi lebih jauh dari Matahari",
+            "D": "Minggu ini Bulan sedang purnama"
+          },
+          "answer": "B",
+          "hint": "Coba lagi hari ke-7 dan ke-15 di alat pasang surut.",
+          "explanation": "Saat Bulan tampak separuh, tarikan Matahari menyamping sehingga melemahkan pasangnya. Seminggu sebelumnya keduanya segaris, jadi bedanya besar."
         }
       ]
     },
     {
       "id": "struktur-lapisan-bumi",
-      "title": "Struktur Lapisan Bumi: Kerak, Mantel, dan Inti Bumi",
-      "kind": "artikel",
-      "duration": "4 menit",
+      "title": "Perjalanan ke Pusat Bumi",
+      "kind": "simulasi",
+      "duration": "12 menit",
+      "ringkas": "Lubang terdalam di dunia belum menembus kulit Bumi. Turun sampai ke pusatnya, lalu lihat kenapa permukaannya terus bergerak.",
+      "pola": "sains",
+      "sampul": "gambar/tutup-kola.webp",
+      "skrip": "bumi",
+      "lama": [
+        "lempeng-tektonik-gempa"
+      ],
       "blocks": [
         {
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Lubang terdalam di dunia"
+        },
+        {
+          "type": "image",
+          "src": "gambar/tutup-kola.webp",
+          "alt": "Tutup besi berkarat dengan baut-baut besar di atas lantai beton, di antara reruntuhan bangunan pengeboran",
+          "caption": "Ilustrasi penutup lubang bor Kola di Rusia. Helm di sampingnya untuk perbandingan ukuran.",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
+        },
+        {
           "type": "text",
-          "html": "<p><b>Struktur Lapisan Bumi: Kerak, Mantel, dan Inti Bumi</b>: Litosfer, astenosfer, inti luar cair (medan magnet bumi), inti dalam padat.</p>"
+          "html": "<p>Di bawah tutup besi ini ada lubang sedalam <a href=\"https://www.scientificamerican.com/article/how-deep-is-the-deepest-hole-in-the-world/\">12.262 meter</a>. Mengebornya makan waktu sekitar 20 tahun, lalu dihentikan karena batuannya terlalu panas: 180&nbsp;°C.</p>"
         },
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Mengapa Manusia Belum Pernah Berhasil Mengebor Menembus Mantel Bumi?",
-          "html": "<p>Manusia telah berhasil mengirim wahana antariksa Voyager sejauh 24 miliar kilometer ke luar tata surya. Namun ke dalam perut planet kita sendiri, lubang bor terdalam yang pernah digali manusia (Kola Superdeep Borehole di Rusia) hanya mencapai kedalaman 12,2 kilometer—bahkan belum menggores 0,2% dari radius Bumi yang mencapai 6.371 kilometer! Bagaimana kita bisa tahu apa yang ada di inti Bumi jika belum pernah ada yang melihatnya langsung?</p>"
+          "type": "tanya",
+          "html": "<p>Jari-jari Bumi 6.371&nbsp;km. Sudah sejauh mana lubang ini menuju pusat Bumi?</p>"
         },
         {
-          "type": "callout",
-          "variant": "sejarah",
-          "title": "Kilas Balik Sejarah: Inge Lehmann dan Penemuan Inti Dalam Padat Bumi 1936",
-          "html": "<p>Seismolog perempuan asal Denmark, Inge Lehmann (1936), menganalisis rekaman seismogram gempa bumi di Selandia Baru. Lehmann menemukan bahwa gelombang seismik P (primer) dibiaskan dan dipantulkan oleh batas diskontinuitas di dalam inti Bumi, membuktikan bahwa inti Bumi terbagi menjadi dua: Inti Luar yang berwujud cair dan Inti Dalam yang berwujud padat besi-nikel membara bertekanan luar biasa.</p>"
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Kalau Bumi sebesar telur rebus"
+        },
+        {
+          "type": "tebak",
+          "id": "telur",
+          "question": "<p>Bayangkan Bumi sebesar telur rebus. Sampai di bagian mana lubang Kola?</p>",
+          "options": [
+            "Sampai di kuning telurnya",
+            "Sampai di putih telurnya",
+            "Belum menembus kulitnya"
+          ],
+          "benar": 2,
+          "terbukti": "Kerak Bumi setipis kulit telur, dan lubang Kola belum menembusnya. Dalamnya hanya 0,2% dari jari-jari Bumi.",
+          "meleset": "Lubang Kola belum menembus kulitnya. Dalamnya hanya 0,2% dari jari-jari Bumi. Sisanya bisa kamu jelajahi di bawah."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Turun sampai ke pusat",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "turun",
+          "title": "Turun ke pusat Bumi",
+          "caption": "<p>Turunkan penunjuknya sendiri, atau tekan Jalankan dan tunggu sampai di pusat.</p>",
+          "misi": [
+            {
+              "k": "kola",
+              "t": "Turun ke dasar lubang Kola, lalu lihat seberapa jauh penunjuknya bergeser"
+            },
+            {
+              "k": "mantel",
+              "t": "Berhenti di lapisan yang paling tebal"
+            },
+            {
+              "k": "cair",
+              "t": "Berhenti di lapisan yang cair"
+            },
+            {
+              "k": "pusat",
+              "t": "Sampai di pusat Bumi"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Lapisan yang diam-diam bergerak"
+        },
+        {
+          "type": "text",
+          "html": "<table><thead><tr><th>Lapisan</th><th>Tebal</th><th>Keadaan</th></tr></thead><tbody><tr><td>Kerak</td><td><a href=\"https://pubs.usgs.gov/gip/dynamic/inside.html\">5&nbsp;km di bawah laut, rata-rata 30&nbsp;km di bawah benua</a></td><td>Batuan padat</td></tr><tr><td>Mantel</td><td><a href=\"https://education.nationalgeographic.org/resource/mantle/\">2.900&nbsp;km</a></td><td>Batuan padat yang mengalir sangat pelan</td></tr><tr><td>Inti luar</td><td><a href=\"https://education.nationalgeographic.org/resource/core/\">2.200&nbsp;km</a></td><td>Besi dan nikel cair</td></tr><tr><td>Inti dalam</td><td><a href=\"https://education.nationalgeographic.org/resource/core/\">1.220&nbsp;km</a></td><td>Besi dan nikel padat</td></tr></tbody></table>"
         },
         {
           "type": "callout",
           "variant": "definisi",
-          "title": "Definisi Konseptual: Tiga Lapisan Utama Bumi: Kerak, Mantel, dan Inti (Luar & Dalam)",
-          "html": "<ol><li>Kerak Bumi (Crust, tebal 5-70 km): Lapisan terluar tempat kehidupan berada, terbagi atas Kerak Benua (granitis, kaya Si-Al) dan Kerak Samudera (basaltis, lebih tipis tapi lebih padat, kaya Si-Ma).</li><li>Mantel Bumi (Mantle, kedalaman hingga 2.900 km): Menyumbang 84% volume Bumi, tersusun atas batuan silikat kaya besi-magnesium. Bagian atasnya berupa Astenosfer bersifat semi-plastis tempat lempeng mengapung.</li><li>Inti Bumi (Core, kedalaman 2.900-6.371 km):<ul><li>Inti Luar: Besi-nikel cair bersuhu 4.000°C; konveksi logam cair menghasilkan medan magnet Bumi (geodinamo).</li><li>Inti Dalam: Besi-nikel padat bersuhu 5.500°C (sepanas permukaan Matahari) akibat tekanan maha dahsyat.</li></ul></li></ol>"
+          "title": "Lempeng tektonik",
+          "html": "<p>Kerak dan bagian teratas mantel membentuk lapisan keras bernama <b>litosfer</b>. Litosfer terpecah menjadi beberapa <b>lempeng tektonik</b> yang bergerak pelan di atas mantel.</p>"
         },
         {
-          "type": "callout",
-          "variant": "rumus",
-          "title": "Profil Penampang Lapisan Bumi Berdasarkan Sifat Fisik dan Kimia",
-          "html": "<p>\\[ \\begin{aligned} \\text{Litosfer (Kerak + Mantel Atas Padat)} &amp; \\quad (0 - 100 \\text{ km}) \\\\ \\text{Astenosfer (Mantel Semi-Plastis Konveksi)} &amp; \\quad (100 - 350 \\text{ km}) \\\\ \\text{Mesosfer (Mantel Bawah Padat)} &amp; \\quad (350 - 2.900 \\text{ km}) \\\\ \\text{Inti Luar (Cair, Sumber Medan Magnet)} &amp; \\quad (2.900 - 5.150 \\text{ km}) \\\\ \\text{Inti Dalam (Padat Besi-Nikel)} &amp; \\quad (5.150 - 6.371 \\text{ km}) \\end{aligned} \\]</p>"
+          "type": "alat",
+          "nama": "lempeng",
+          "title": "Tiga gerakan lempeng",
+          "caption": "<p>Pilih gerakannya, lalu biarkan waktu berlalu. Gambarnya tidak sesuai skala.</p>",
+          "misi": [
+            {
+              "k": "gunung",
+              "t": "Buat gunung api"
+            },
+            {
+              "k": "dasar",
+              "t": "Buat dasar laut baru"
+            },
+            {
+              "k": "sesar",
+              "t": "Putuskan jalan dan sungainya"
+            }
+          ]
         },
         {
-          "type": "callout",
-          "variant": "info",
-          "title": "Konsep Esensial",
-          "html": "<p>Litosfer, astenosfer, inti luar cair (medan magnet bumi), inti dalam padat.</p>"
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 158.5\" role=\"img\" aria-label=\"Peta Indonesia dengan batas lempeng dan gunung api. Lempeng Indo-Australia bergerak ke utara di sebelah selatan Sumatra dan Jawa, Lempeng Pasifik bergerak ke barat di sebelah utara Papua. Gunung apinya berderet di sepanjang batas itu dari Sumatra sampai Maluku, dan di Sulawesi Utara.\"><style>.g-lempeng text{font-weight:700;fill:#fff;paint-order:stroke;stroke:#123a5c;stroke-width:4px;stroke-linejoin:round}</style><g class=\"g-lempeng\"><g fill=\"none\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M338.2 76.4L339.9 79.9L341.6 83.4L344.2 87.7L346.1 91.0L348.0 93.9L349.7 97.8L351.3 101.6M306.2 14.5L312.6 15.2L318.1 14.5L322.3 11.8L325.0 9.9L327.8 8.1L331.1 3.4L333.4 -1.4L333.8 -2.7M333.8 -2.7L335.3 -6.9M2.0 14.8L2.7 19.2L3.9 23.7L4.8 28.8L6.5 33.2L8.8 38.0L12.6 42.9L17.3 47.1L21.5 49.7M251.1 47.9L255.2 48.1L259.8 48.3L260.5 50.6L264.6 53.1L267.8 57.2M251.1 47.9L247.9 52.5M247.9 52.5L245.8 57.6L244.6 63.4M226.3 50.4L224.8 50.2L219.5 47.7L213.6 48.2L207.5 48.2L203.0 48.9L199.4 50.2L196.6 53.4L196.2 59.7L197.8 65.4M197.8 65.4L200.9 71.0L204.4 75.3L207.4 77.1L210.5 78.9L214.0 80.3L217.6 81.7L221.9 83.5L226.3 85.3L228.0 87.1L228.3 93.2L226.5 97.8L230.8 98.6L235.2 99.5L239.6 99.3L244.1 99.0L247.9 97.0L251.7 95.0L254.3 91.6M254.3 91.6L255.7 87.6L256.8 82.4L256.8 77.5M244.6 66.8L244.6 63.4L245.8 57.6L247.9 52.5M197.8 65.4L196.5 69.7L194.7 75.5L193.6 78.8L192.4 82.1L191.4 88.2L193.1 90.8M193.1 90.8L198.5 93.4L201.3 95.8L204.1 98.2L205.3 102.8L206.1 108.9L205.5 115.0L205.5 121.0M256.8 77.5L253.7 74.8L250.7 72.1L247.6 69.5L244.6 66.8M256.8 77.5L262.0 81.3M262.0 81.3L268.3 82.2L274.4 82.9L277.8 84.2L281.3 85.5L284.3 87.5L287.4 89.5L290.3 93.1L293.2 96.8M293.2 96.8L297.4 98.1L301.7 99.4M208.0 147.5L208.8 142.8L209.0 138.0L207.5 133.8L206.0 129.7L205.7 125.3L205.5 121.0M205.5 121.0L210.6 122.3L215.2 122.8L220.8 121.3L226.0 120.8L232.1 120.8L235.8 119.8L239.5 118.8L243.1 118.3L246.7 117.4L250.2 116.5L254.8 116.5L258.1 115.1L261.5 113.7L264.8 112.1L268.1 110.4L272.4 111.8L276.8 113.2L280.9 112.9L285.0 112.6L289.0 112.8L293.0 112.9M291.7 64.7L290.7 64.6L286.1 63.7L281.5 62.9L277.5 61.4L273.5 59.9L267.8 57.2M338.2 76.4L334.7 77.4L331.2 78.5L328.6 79.8L326.0 81.3L323.5 82.7L320.8 84.9L318.0 87.1L315.2 89.3L311.5 92.5L309.4 95.7M16.0 -5.2L17.4 -1.9L14.3 -0.1L15.6 2.3L17.5 5.0L20.0 8.3L17.7 10.1L20.8 13.4L18.0 15.6L21.2 19.7L24.7 23.7L28.9 28.0L32.9 31.4L33.1 37.6L33.8 43.4L34.4 49.1L34.1 52.1L30.3 55.1M2.0 14.8L-0.7 9.6L-1.6 6.0L-2.5 2.5L-2.9 -0.9L-3.4 -4.3M244.6 63.4L242.0 65.7L239.5 68.0M239.5 68.0L236.6 66.7L233.4 64.7L230.5 61.7L228.6 58.7L227.1 55.1L226.4 51.8L226.3 50.4M-9.9 68.0L-4.1 65.6L1.7 63.2L7.5 60.8L13.3 58.5L17.4 54.1L21.5 49.7M306.2 14.5L304.3 17.2L302.3 19.2L300.1 20.5L298.3 21.9L297.4 23.5L296.9 26.3L296.6 28.7L295.4 30.3L294.6 32.7L293.7 35.1L293.3 38.2L293.7 41.0L294.1 43.9L293.9 46.5L293.5 48.6L293.3 52.4L293.2 56.4L292.7 59.0L291.7 64.7M333.8 -2.7L339.8 -0.5L344.8 1.0L349.8 2.4L353.1 4.4L356.5 6.4L361.9 10.0L364.8 11.6L367.7 13.2M361.8 84.2L362.8 82.5L364.5 78.6L366.6 75.3L369.1 73.1M336.9 73.1L338.2 76.4\" stroke=\"#fff\" stroke-width=\"1.1\" stroke-dasharray=\"3 3\" opacity=\".8\"/><path d=\"M90.5 123.6L93.5 126.5L97.8 129.1L101.7 131.3L103.3 132.3L106.8 134.4L110.7 136.0L114.0 137.2L117.8 138.1L122.9 139.2L126.9 139.5L130.7 140.0L134.0 140.2L136.9 140.2L140.6 141.0L145.2 141.5L148.1 142.3L152.7 143.1L156.6 143.7L161.4 144.6L165.7 145.1L169.7 145.6L174.1 146.0L178.9 146.4L184.1 146.4L188.9 146.8L192.6 146.6L196.3 146.8L200.5 147.3L204.8 147.8L208.0 147.5M208.0 147.5L209.6 147.5L214.4 147.0L220.5 145.4L224.8 144.0L230.1 141.9L235.7 139.6L238.7 137.9L241.1 136.7L243.9 135.2L247.2 133.9L250.9 132.4L255.1 131.2L258.5 130.6L261.9 130.3L267.2 129.7L272.6 129.1L277.5 127.6L280.3 126.4L283.8 124.3M283.8 124.3L287.0 120.0L291.1 115.1L293.0 112.9M351.3 101.6L351.7 101.8L356.3 106.0L361.7 107.9L366.9 110.1M21.5 49.7L25.5 51.3L29.4 54.1L30.3 55.1M30.3 55.1L31.5 56.7L33.6 59.3L36.1 64.0L38.7 68.7L41.5 73.8L43.5 76.6L45.4 79.4L49.5 84.0L53.1 88.6L55.3 91.6L57.5 94.6L60.2 98.3L63.3 103.0L67.3 107.9L71.0 112.0L75.3 116.6L80.5 119.7L84.7 121.4L90.5 123.6M250.7 -3.2L252.4 1.8L253.6 6.2L253.7 12.3L253.8 18.4L255.3 22.3L255.6 25.4L258.0 27.2L260.3 30.5L262.0 33.6L264.1 38.2L266.4 42.4L268.0 45.6L268.2 50.9L267.8 57.2M293.0 112.9L296.6 111.7L300.1 110.5L302.3 105.4L298.4 103.3L301.7 99.4M336.9 73.1L336.1 70.7L331.6 70.0L327.1 69.2L323.6 67.8L320.0 66.4L314.3 65.0L309.2 61.8L305.8 62.9L301.7 64.4L297.6 65.8L293.9 65.1L291.7 64.7M351.3 101.6L347.5 100.3L343.7 99.0L338.1 97.5L334.7 96.8L331.3 96.0L325.3 95.2L321.6 95.0L318.0 94.9L312.9 95.2L309.4 95.7M309.4 95.7L305.9 96.7L301.7 99.4M336.9 73.1L340.3 74.8L344.2 76.0L347.2 77.5L351.6 78.4L354.2 80.4L357.1 81.2L359.0 82.1L361.8 84.2M361.8 84.2L363.2 85.1L364.6 85.9L366.7 86.5L368.4 86.8\" stroke=\"#fff\" stroke-width=\"5\"/><path d=\"M90.5 123.6L93.5 126.5L97.8 129.1L101.7 131.3L103.3 132.3L106.8 134.4L110.7 136.0L114.0 137.2L117.8 138.1L122.9 139.2L126.9 139.5L130.7 140.0L134.0 140.2L136.9 140.2L140.6 141.0L145.2 141.5L148.1 142.3L152.7 143.1L156.6 143.7L161.4 144.6L165.7 145.1L169.7 145.6L174.1 146.0L178.9 146.4L184.1 146.4L188.9 146.8L192.6 146.6L196.3 146.8L200.5 147.3L204.8 147.8L208.0 147.5M208.0 147.5L209.6 147.5L214.4 147.0L220.5 145.4L224.8 144.0L230.1 141.9L235.7 139.6L238.7 137.9L241.1 136.7L243.9 135.2L247.2 133.9L250.9 132.4L255.1 131.2L258.5 130.6L261.9 130.3L267.2 129.7L272.6 129.1L277.5 127.6L280.3 126.4L283.8 124.3M283.8 124.3L287.0 120.0L291.1 115.1L293.0 112.9M351.3 101.6L351.7 101.8L356.3 106.0L361.7 107.9L366.9 110.1M21.5 49.7L25.5 51.3L29.4 54.1L30.3 55.1M30.3 55.1L31.5 56.7L33.6 59.3L36.1 64.0L38.7 68.7L41.5 73.8L43.5 76.6L45.4 79.4L49.5 84.0L53.1 88.6L55.3 91.6L57.5 94.6L60.2 98.3L63.3 103.0L67.3 107.9L71.0 112.0L75.3 116.6L80.5 119.7L84.7 121.4L90.5 123.6M250.7 -3.2L252.4 1.8L253.6 6.2L253.7 12.3L253.8 18.4L255.3 22.3L255.6 25.4L258.0 27.2L260.3 30.5L262.0 33.6L264.1 38.2L266.4 42.4L268.0 45.6L268.2 50.9L267.8 57.2M293.0 112.9L296.6 111.7L300.1 110.5L302.3 105.4L298.4 103.3L301.7 99.4M336.9 73.1L336.1 70.7L331.6 70.0L327.1 69.2L323.6 67.8L320.0 66.4L314.3 65.0L309.2 61.8L305.8 62.9L301.7 64.4L297.6 65.8L293.9 65.1L291.7 64.7M351.3 101.6L347.5 100.3L343.7 99.0L338.1 97.5L334.7 96.8L331.3 96.0L325.3 95.2L321.6 95.0L318.0 94.9L312.9 95.2L309.4 95.7M309.4 95.7L305.9 96.7L301.7 99.4M336.9 73.1L340.3 74.8L344.2 76.0L347.2 77.5L351.6 78.4L354.2 80.4L357.1 81.2L359.0 82.1L361.8 84.2M361.8 84.2L363.2 85.1L364.6 85.9L366.7 86.5L368.4 86.8\" stroke=\"#d9281e\" stroke-width=\"2.8\"/></g><path d=\"M169.3 121.5l3.3 6h-6.6ZM233.4 56.0l3.3 6h-6.6ZM148.2 117.0l3.3 6h-6.6ZM241.2 35.0l3.3 6h-6.6ZM241.1 38.8l3.3 6h-6.6ZM168.3 120.7l3.3 6h-6.6ZM84.0 93.3l3.3 6h-6.6ZM118.1 111.0l3.3 6h-6.6ZM213.2 62.6l3.3 6h-6.6ZM80.1 90.4l3.3 6h-6.6ZM129.0 113.2l3.3 6h-6.6ZM258.3 49.3l3.3 6h-6.6ZM210.1 124.8l3.3 6h-6.6ZM219.2 123.8l3.3 6h-6.6ZM115.6 113.6l3.3 6h-6.6ZM254.3 55.6l3.3 6h-6.6ZM255.7 51.5l3.3 6h-6.6ZM107.9 110.2l3.3 6h-6.6ZM114.0 112.7l3.3 6h-6.6ZM256.6 50.8l3.3 6h-6.6ZM160.1 119.4l3.3 6h-6.6ZM225.1 121.5l3.3 6h-6.6ZM227.4 122.9l3.3 6h-6.6ZM208.7 124.3l3.3 6h-6.6ZM213.3 125.3l3.3 6h-6.6ZM76.5 86.7l3.3 6h-6.6ZM241.1 41.4l3.3 6h-6.6ZM214.8 124.5l3.3 6h-6.6ZM146.2 118.5l3.3 6h-6.6ZM66.7 74.5l3.3 6h-6.6ZM105.5 109.9l3.3 6h-6.6ZM96.6 105.3l3.3 6h-6.6ZM153.7 119.0l3.3 6h-6.6ZM222.1 121.6l3.3 6h-6.6ZM221.6 122.8l3.3 6h-6.6ZM221.6 123.1l3.3 6h-6.6ZM226.8 121.0l3.3 6h-6.6ZM236.1 51.6l3.3 6h-6.6ZM236.6 51.6l3.3 6h-6.6ZM254.9 59.1l3.3 6h-6.6ZM61.0 64.1l3.3 6h-6.6ZM132.8 115.7l3.3 6h-6.6ZM132.7 115.0l3.3 6h-6.6ZM213.9 121.3l3.3 6h-6.6ZM113.3 114.1l3.3 6h-6.6ZM31.2 26.0l3.3 6h-6.6ZM205.3 123.5l3.3 6h-6.6ZM158.7 119.9l3.3 6h-6.6ZM176.2 122.0l3.3 6h-6.6ZM240.7 45.0l3.3 6h-6.6ZM106.1 109.8l3.3 6h-6.6ZM194.8 120.3l3.3 6h-6.6ZM150.6 119.8l3.3 6h-6.6ZM26.3 22.2l3.3 6h-6.6ZM46.9 38.4l3.3 6h-6.6ZM231.5 122.7l3.3 6h-6.6ZM123.9 113.5l3.3 6h-6.6ZM235.6 53.4l3.3 6h-6.6ZM54.3 56.5l3.3 6h-6.6ZM70.0 78.8l3.3 6h-6.6ZM130.0 114.5l3.3 6h-6.6ZM129.5 114.0l3.3 6h-6.6ZM88.3 99.2l3.3 6h-6.6ZM62.5 68.4l3.3 6h-6.6ZM187.2 120.8l3.3 6h-6.6ZM59.9 64.5l3.3 6h-6.6ZM112.3 110.1l3.3 6h-6.6ZM227.4 117.5l3.3 6h-6.6ZM34.6 27.1l3.3 6h-6.6ZM150.8 118.6l3.3 6h-6.6ZM239.0 50.5l3.3 6h-6.6ZM264.1 112.7l3.3 6h-6.6Z\" fill=\"#ffd23c\" stroke=\"#7a1408\" stroke-width=\"1\"/><path d=\"M98 155L103.6 139.6\" stroke=\"#fff\" stroke-width=\"4\" fill=\"none\"/><path d=\"M106 133L108.3 145.6L96.1 141.1Z\" fill=\"#fff\"/><path d=\"M354 54L324.7 45.9\" stroke=\"#fff\" stroke-width=\"4\" fill=\"none\"/><path d=\"M318 44L330.3 40.7L326.9 53.2Z\" fill=\"#fff\"/><text x=\"168\" y=\"16\" text-anchor=\"middle\" font-size=\"12.5\">Lempeng Eurasia</text><text x=\"49\" y=\"136\" text-anchor=\"middle\" font-size=\"12.5\">Lempeng</text><text x=\"49\" y=\"150\" text-anchor=\"middle\" font-size=\"12.5\">Indo-Australia</text><text x=\"326\" y=\"18\" text-anchor=\"middle\" font-size=\"12.5\">Lempeng</text><text x=\"326\" y=\"32\" text-anchor=\"middle\" font-size=\"12.5\">Pasifik</text></g></svg>",
+          "src": "gambar/peta-lempeng.webp",
+          "ukuran": [
+            1440,
+            634
+          ],
+          "caption": "Garis merah batas lempeng besar, garis putus-putus batas lempeng kecil (<a href=\"https://github.com/fraxen/tectonicplates\">Bird, 2003</a>). Segitiga menandai gunung api yang letusannya tercatat dalam sejarah."
         },
         {
           "type": "example",
-          "title": "Contoh Terpandu: Pemecahan Masalah Struktur Lapisan Bumi: Kerak, Mante",
-          "question": "<p>Diberikan permasalahan terkait konsep Struktur Lapisan Bumi: Kerak, Mantel, dan Inti Bumi. Bagaimanakah langkah analisis yang sistematis dan benar untuk memecahkan persoalan ini?</p>",
+          "title": "Sejuta tahun lagi",
+          "question": "<p>Di barat Sumatra, lempeng samudra menyusup sekitar <a href=\"https://tectonics.caltech.edu/outreach/highlights/sumatra/why.html\">4,5&nbsp;cm setahun</a>. Sejauh apa dalam sejuta tahun?</p>",
           "steps": [
-            "Langkah 1 (Identifikasi Informasi): Tuliskan seluruh besaran atau variabel yang diketahui dari soal dan tetapkan target yang dicari.",
-            "Langkah 2 (Pilih Prinsip / Rumus Kunci): Gunakan persamaan Formulasi Pelaporan Hasil Pengukuran Ilmiah yang menghubungkan variabel-variabel tersebut.",
-            "Langkah 3 (Substitusi dan Komputasi): Masukkan nilai-nilai numerik ke dalam persamaan dan lakukan perhitungan aljabar secara cermat.",
-            "Langkah 4 (Evaluasi Fisis / Matematis): Verifikasi kebenaran satuan dan pastikan hasil akhir masuk akal secara logika nalar."
+            "Jaraknya \\(4{,}5 \\times 1.000.000 = 4.500.000\\) cm.",
+            "Dibagi 100.000 supaya menjadi km: \\(4.500.000 : 100.000 = 45\\) km."
           ],
-          "answer": "Dengan menerapkan prinsip dasar Definisi Konseptual: Nilai Skala Terkecil & Ketidakpastian Pengukuran, solusi diperoleh secara terstruktur dan tepat."
-        }
-      ]
-    },
-    {
-      "id": "lempeng-tektonik-gempa",
-      "title": "Lempeng Tektonik, Batas Lempeng, dan Gempa Bumi",
-      "kind": "artikel",
-      "duration": "3 menit",
-      "blocks": [
-        {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Mengapa Peta Garis Pantai Amerika Selatan dan Afrika Cocok Seperti Kepingan Puzzle?",
-          "html": "<p>Jika kamu mengamati peta dunia, lekukan pantai timur Amerika Selatan tampak sangat pas bila dirapatkan dengan cekungan pantai barat Afrika. Lebih mencengangkan lagi, fosil tanaman dan reptil purba yang identik ditemukan di kedua benua yang kini terpisah oleh Samudera Atlantik sejauh ribuan kilometer. Apakah benua-benua raksasa ini dulunya menyatu dan kini terus bergerak mengarungi perut Bumi?</p>"
+          "answer": "45&nbsp;km. Gerak yang tidak terasa ini, kalau cukup lama, bisa membangun gunung."
         },
         {
-          "type": "callout",
-          "variant": "sejarah",
-          "title": "Kilas Balik Sejarah: Alfred Wegener dan Teori Hanyutan Benua (Continental Drift 1912)",
-          "html": "<p>Meteorolog Jerman Alfred Wegener pada tahun 1912 mencetuskan gagasan radikal bahwa 250 juta tahun lalu seluruh daratan di Bumi menyatu dalam satu superbenua raksasa bernama Pangaea. Meskipun sempat dicemooh pada masanya, teori Wegener terbukti benar pada era 1960-an setelah penemuan bukti pemekaran dasar samudera (seafloor spreading) yang mematangkan Teori Tektonik Lempeng modern.</p>"
+          "type": "bagian",
+          "nama": "Di dunia nyata",
+          "ikon": "globe",
+          "judul": "Dari mana kita tahu?"
         },
         {
-          "type": "callout",
-          "variant": "definisi",
-          "title": "Definisi Konseptual: Tiga Jenis Batas Lempeng Tektonik dan Mekanisme Gempa Bumi",
-          "html": "<p>Litosfer Bumi terpecah menjadi belasan lempeng tektonik besar yang mengapung dan bergerak lambat (2-10 cm/tahun) di atas astenosfer akibat arus konveksi panas magma. Tiga tipe pergerakan batas lempeng:</p><ol><li>Konvergen (Saling Bertumbukan): Membentuk zona subduksi (penunjaman lempeng samudera di bawah benua), palung laut dalam, busur gunung api, dan gempa bumi megathrust (contoh: pertemuan Lempeng Indo-Australia dan Eurasia di barat Sumatra/selatan Jawa).</li><li>Divergen (Saling Menjauh): Membentuk pemekaran dasar samudera dan punggung tengah laut (Mid-Atlantic Ridge).</li><li>Transform / Sesar Geser (Saling Berpapasan): Menghasilkan gesekan mendatar yang memicu gempa dangkal merusak (contoh: Sesar San Andreas dan Sesar Semangko di Sumatra).</li></ol>"
+          "type": "nyata",
+          "items": [
+            {
+              "judul": "Bumi diperiksa dengan gempa",
+              "ikon": "gelombang",
+              "html": "<p>Belum ada yang pernah sampai ke inti. Isinya diketahui dari getaran gempa. Ada getaran yang <a href=\"https://opentextbc.ca/geology/chapter/9-1-understanding-earth-through-seismology/\">tidak bisa lewat cairan</a>, dan getaran itu berhenti di inti luar.</p>"
+            },
+            {
+              "judul": "Secepat kukumu",
+              "ikon": "penggaris",
+              "html": "<p>Lempeng bergerak kira-kira <a href=\"https://www.usgs.gov/faqs/how-fast-do-tectonic-plates-move\">secepat tumbuhnya kuku</a>. Kecepatannya berbeda-beda untuk setiap lempeng.</p>"
+            },
+            {
+              "judul": "Sesar Palu-Koro",
+              "ikon": "lintasan",
+              "html": "<p>Dua sisi Sulawesi berpapasan <a href=\"https://link.springer.com/article/10.1186/s40562-020-0150-2\">sekitar 3,5&nbsp;cm setahun</a>. Pada gempa tahun 2018, keduanya bergeser sampai 4 meter sekaligus.</p>"
+            }
+          ]
         },
         {
-          "type": "callout",
-          "variant": "rumus",
-          "title": "Matriks Analisis Tiga Tipe Batas Lempeng Tektonik",
-          "html": "<table class=\"var-table\"><thead><tr><th>Tipe Batas Lempeng</th><th>Arah Gerak Relatif</th><th>Bentang Alam yang Terbentuk</th><th>Contoh Nyata di Bumi</th></tr></thead><tbody><tr><td>Konvergen (Subduksi)</td><td>Saling mendekat / bertubrukan</td><td>Palung laut, busur pulau vulkanik, pegunungan lipatan</td><td>Jalur Ring of Fire Indonesia, Pegunungan Himalaya</td></tr><tr><td>Divergen</td><td>Saling menjauh / memisah</td><td>Punggung tengah samudera, rift valley</td><td>Mid-Atlantic Ridge, Lembah Retakan Afrika Timur</td></tr><tr><td>Transform (Sesar)</td><td>Saling bergesekan mendatar</td><td>Patahan sesar mendatar, gempa dangkal</td><td>Sesar Semangko (Sumatra), Sesar Palu-Koro, San Andreas</td></tr></tbody></table>"
-        },
-        {
-          "type": "callout",
-          "variant": "info",
-          "title": "Konsep Esensial",
-          "html": "<p>Batas konvergen, divergen, transform; subduksi busur vulkanik Indonesia (Ring of Fire), skala Richter.</p>"
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Faktor alami yang memengaruhi iklim dalam jangka sangat panjang adalah ....",
+          "question": "<p>Sebuah lift khayalan turun 100&nbsp;km setiap jam dari permukaan sampai ke pusat Bumi. Di lapisan mana lift itu paling lama berada?</p>",
           "options": {
-            "A": "pembakaran batu bara",
-            "B": "penggunaan AC",
-            "C": "pergerakan lempeng tektonik",
-            "D": "penebangan hutan"
+            "A": "Kerak",
+            "B": "Inti luar",
+            "C": "Inti dalam",
+            "D": "Mantel"
+          },
+          "answer": "D",
+          "hint": "Bandingkan tebal keempat lapisan di tabel.",
+          "explanation": "Mantel tebalnya 2.900&nbsp;km, jadi lift perlu 29 jam untuk melewatinya. Keraknya lewat dalam 18 menit."
+        },
+        {
+          "type": "check",
+          "question": "<p>Suhu inti dalam sekitar 5.200&nbsp;°C. Di permukaan, besi sudah meleleh pada 1.538&nbsp;°C. Kenapa inti dalam tetap padat?</p>",
+          "options": {
+            "A": "Tekanan di sana sangat besar",
+            "B": "Inti dalam tidak mengandung besi",
+            "C": "Panasnya diserap habis oleh inti luar",
+            "D": "Inti dalam berputar terlalu cepat"
+          },
+          "answer": "A",
+          "hint": "Baca lagi keterangan alat saat penunjuknya sampai di pusat.",
+          "explanation": "Inti dalam ditekan oleh berat seluruh lapisan di atasnya. Tekanan sebesar itu menahan besi dan nikel tetap padat walaupun sangat panas."
+        },
+        {
+          "type": "check",
+          "question": "<p>Dua patok ditanam berseberangan di kedua sisi sebuah sesar. Sisi-sisinya berpapasan 3,5&nbsp;cm setahun. Berapa jauh patoknya terpisah setelah 20 tahun?</p>",
+          "options": {
+            "A": "7&nbsp;cm",
+            "B": "35&nbsp;cm",
+            "C": "70&nbsp;cm",
+            "D": "7&nbsp;m"
           },
           "answer": "C",
-          "hint": "Faktor alami bukan buatan manusia.",
-          "explanation": "Pergerakan lempeng terjadi secara alami dalam jutaan tahun."
+          "hint": "Kalikan geseran setahun dengan lamanya.",
+          "explanation": "\\(3{,}5 \\times 20 = 70\\) cm. Kalau batuannya macet, geseran sebesar itu bisa terjadi sekaligus saat gempa."
         }
       ]
     },
     {
       "id": "gunung-api-mitigasi",
-      "title": "Gunung Api dan Manajemen Mitigasi Bencana Alam",
-      "kind": "artikel",
-      "duration": "4 menit",
+      "title": "Saat Bumi Berguncang",
+      "kind": "simulasi",
+      "duration": "13 menit",
+      "ringkas": "Cari pusat gempa dari coretan seismograf, bedah gunung api, lalu hitung berapa menit yang kamu punya sebelum tsunami tiba.",
+      "pola": "sains",
+      "sampul": "gambar/seismograf.webp",
+      "skrip": "bumi",
       "blocks": [
         {
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Coretan di kertas seismograf"
+        },
+        {
+          "type": "image",
+          "src": "gambar/seismograf.webp",
+          "alt": "Seismograf di pos pengamatan: kertas di tabung yang berputar penuh garis biru, dan salah satu garisnya bergoyang hebat. Di luar jendela tampak gunung api berasap",
+          "caption": "Ilustrasi seismograf di pos pengamatan gunung api.",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
+        },
+        {
           "type": "text",
-          "html": "<p><b>Gunung Api dan Manajemen Mitigasi Bencana Alam</b>: Erupsi vulkanik, tanda-tanda letusan, jalur evakuasi, dan langkah tanggap darurat gempa & tsunami.</p>"
+          "html": "<p>Alat ini bernama <b>seismograf</b>. Tabungnya berputar terus, dan jarumnya mencatat setiap getaran tanah. Biasanya garisnya tenang. Kali ini jarumnya bergoyang hebat.</p>"
         },
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Mengapa Lereng Gunung Berapi Selalu Ramai Pemukiman Meski Menyimpan Ancaman Erupsi?",
-          "html": "<p>Indonesia memiliki lebih dari 120 gunung api aktif—terbanyak di dunia. Lereng gunung seperti Merapi, Sinabung, dan Semeru dihuni oleh jutaan warga yang bertani sayur dan kopi. Mengapa masyarakat bersikeras hidup berdampingan dengan bahaya maut? Karena abu vulkanik kaya unsur hara mineral yang menyuburkan tanah pertanian secara luar biasa. Menghadapi risiko ini, pemahaman mitigasi bencana menjadi kunci keselamatan hidup.</p>"
+          "type": "tanya",
+          "html": "<p>Ada gempa. Tetapi di mana pusatnya?</p>"
         },
         {
-          "type": "callout",
-          "variant": "sejarah",
-          "title": "Kilas Balik Sejarah: Katia dan Maurice Krafft: Dedikasi Vulkanologi Lapangan Modern",
-          "html": "<p>Pasangan vulkanolog legendaris Prancis Katia dan Maurice Krafft mendedikasikan hidup mereka merekam rekaman video letusan gunung api dari jarak beberapa meter. Dokumentasi dramatis mereka mengenai awan panas (pyroclastic flow) letusan Gunung Nevado del Ruiz 1985 menyadarkan pemerintah dunia akan pentingnya peta bahaya bencana dan sistem evakuasi cepat yang menyelamatkan puluhan ribu nyawa saat letusan Gunung Pinatubo 1991.</p>"
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Cukupkah satu stasiun?"
+        },
+        {
+          "type": "tebak",
+          "id": "stasiun",
+          "question": "<p>Dari rekamannya, petugas tahu gempa itu terjadi 180&nbsp;km dari stasiun. Arahnya tidak diketahui. Di mana pusat gempanya?</p>",
+          "options": [
+            "Pasti di laut sebelah selatan",
+            "Di mana saja pada lingkaran berjari-jari 180&nbsp;km",
+            "Tepat di bawah stasiun"
+          ],
+          "benar": 1,
+          "terbukti": "Satu stasiun hanya memberi jarak. Semua titik yang jaraknya 180&nbsp;km mungkin menjadi pusatnya.",
+          "meleset": "Satu stasiun hanya memberi jarak, bukan arah. Jadi pusatnya bisa di mana saja pada lingkaran berjari-jari 180&nbsp;km."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Temukan pusat gempanya",
+          "utama": true
+        },
+        {
+          "type": "text",
+          "html": "<p>Gempa mengirim dua gelombang utama. Gelombang P merambat <a href=\"https://earthquakes.bgs.ac.uk/education/eq_guide/eq_booklet_seismic_waves.htm\">6–7&nbsp;km setiap detik</a> dan tiba lebih dulu. Gelombang S lebih lambat. Makin jauh pusatnya, makin lama jedanya.</p>"
+        },
+        {
+          "type": "alat",
+          "nama": "gempa",
+          "title": "Tiga stasiun, satu gempa",
+          "caption": "<p>Gempa ini rekaan. Geser jari-jarinya sampai garis jingga tepat di awal gelombang S, lalu pindah stasiun.</p>",
+          "misi": [
+            {
+              "k": "satu",
+              "t": "Atur lingkaran satu stasiun sampai cocok dengan rekamannya"
+            },
+            {
+              "k": "dua",
+              "t": "Atur lingkaran kedua, lalu lihat di mana keduanya bertemu"
+            },
+            {
+              "k": "pusat",
+              "t": "Temukan pusat gempanya dengan lingkaran ketiga"
+            }
+          ]
+        },
+        {
+          "type": "example",
+          "title": "Jarak dari selisih waktu",
+          "question": "<p>Gelombang S tiba 12 detik sesudah P. Setiap detik berarti jarak kira-kira 9&nbsp;km. Berapa jarak pusat gempanya?</p>",
+          "steps": [
+            "Selisih waktunya 12 detik.",
+            "Jaraknya \\(12 \\times 9 = 108\\) km."
+          ],
+          "answer": "Sekitar 108&nbsp;km dari stasiun."
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Gempa, gunung api, dan tsunami"
         },
         {
           "type": "callout",
           "variant": "definisi",
-          "title": "Definisi Konseptual: Tipe Erupsi Gunung Api, Material Vulkanik, dan Empat Tingkat Status Kebencanaan",
-          "html": "<ol><li>Sifat Erupsi:<ul><li>Erupsi Eksplosif: Ledakan dahsyat akibat magma asam kental dengan kandungan gas tinggi (tekanan besar).</li><li>Erupsi Efusif: Lelehan lava cair akibat magma basa encer dengan gas rendah.</li></ul></li><li>Bahaya Primer: Awan panas (wedhus gembel, kecepatan \\(&gt; 100\\) km/jam suhu \\(800^\\circ\\)C), lontaran batu pijar (bom vulkanik), hujan abu lebat, dan gas beracun (\\(SO_2, CO_2\\)).</li><li>Bahaya Sekunder: Lahar dingin (banjir material vulkanik terbawa air hujan lebat di sungai).</li><li>Empat Tingkatan Status Gunung Api PVMBG: Normal (Level I) \\(\\to\\) Waspada (Level II) \\(\\to\\) Siaga (Level III) \\(\\to\\) Awas (Level IV - evakuasi radius bahaya).</li></ol>"
+          "title": "Pusat dan kekuatan gempa",
+          "html": "<p><b>Hiposentrum</b> adalah pusat gempa di dalam Bumi. <b>Episentrum</b> adalah titik di permukaan tepat di atasnya. Kekuatannya dinyatakan dengan <b>magnitudo (M)</b>; dulu orang menyebutnya <a href=\"https://indonesiabaik.id/infografis/magnitudo-ukuran-kekuatan-gempa-yang-dipakai-indonesia\">Skala Richter</a>.</p>"
         },
         {
-          "type": "callout",
-          "variant": "rumus",
-          "title": "Pedoman Protokol Mitigasi Kesiapsiagaan Erupsi Gunung Berapi",
-          "html": "<table class=\"var-table\"><thead><tr><th>Tahap Kebencanaan</th><th>Tindakan Mitigasi yang Wajib Dilakukan</th></tr></thead><tbody><tr><td>Pra-Bencana (Kesiapsiagaan)</td><td>Mengetahui jalur evakuasi resmi &amp; titik kumpul aman, menyiapkan tas siaga bencana (dokumen, senter, P3K, masker)</td></tr><tr><td>Saat Terjadi Erupsi</td><td>Menggunakan masker/kain basah &amp; kacamata pelindung, jauhi lembah sungai rawan lahar, evakuasi keluar zona bahaya rekomendasi PVMBG</td></tr><tr><td>Pasca-Bencana</td><td>Membersihkan atap rumah dari timbunan abu vulkanik agar tidak runtuh, ikuti instruksi resmi BPBD/BNPB sebelum kembali ke rumah</td></tr></tbody></table>"
-        },
-        {
-          "type": "callout",
-          "variant": "tips",
-          "title": "Strategi Pemecahan Masalah",
-          "html": "<p>Erupsi vulkanik, tanda-tanda letusan, jalur evakuasi, dan langkah tanggap darurat gempa & tsunami.</p>"
-        },
-        {
-          "type": "example",
-          "title": "Contoh Terpandu: Pemecahan Masalah Gunung Api dan Manajemen Mitigasi B",
-          "question": "<p>Diberikan permasalahan terkait konsep Gunung Api dan Manajemen Mitigasi Bencana Alam. Bagaimanakah langkah analisis yang sistematis dan benar untuk memecahkan persoalan ini?</p>",
-          "steps": [
-            "Langkah 1 (Identifikasi Informasi): Tuliskan seluruh besaran atau variabel yang diketahui dari soal dan tetapkan target yang dicari.",
-            "Langkah 2 (Pilih Prinsip / Rumus Kunci): Gunakan persamaan Formulasi Pelaporan Hasil Pengukuran Ilmiah yang menghubungkan variabel-variabel tersebut.",
-            "Langkah 3 (Substitusi dan Komputasi): Masukkan nilai-nilai numerik ke dalam persamaan dan lakukan perhitungan aljabar secara cermat.",
-            "Langkah 4 (Evaluasi Fisis / Matematis): Verifikasi kebenaran satuan dan pastikan hasil akhir masuk akal secara logika nalar."
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 260\" role=\"img\" aria-label=\"Potongan gunung api yang sedang meletus. Magma dari dapur magma naik lewat pipa ke kawah. Lava mengalir di lereng kiri, awan panas meluncur di lereng kanan, abu vulkanik mengepul ke atas, dan lahar mengalir di lembah.\"><style>.g-gunung text{font-size:13px;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:var(--surface);stroke-width:4.5px;stroke-linejoin:round}.g-gunung .d{fill:#fff;stroke:#9c2f0c}</style><g class=\"g-gunung\"><path d=\"M247 14L222 22M115 57L168 72M87 90L140 108M288 97L262 122M42 139L58 152M229 192L186 190\" stroke=\"var(--surface)\" stroke-width=\"4\"/><path d=\"M247 14L222 22M115 57L168 72M87 90L140 108M288 97L262 122M42 139L58 152M229 192L186 190\" stroke=\"var(--ink)\" stroke-width=\"1.6\"/><g fill=\"var(--ink)\" stroke=\"var(--surface)\" stroke-width=\"1.2\"><circle cx=\"222\" cy=\"22\" r=\"2.6\"/><circle cx=\"168\" cy=\"72\" r=\"2.6\"/><circle cx=\"140\" cy=\"108\" r=\"2.6\"/><circle cx=\"262\" cy=\"122\" r=\"2.6\"/><circle cx=\"58\" cy=\"152\" r=\"2.6\"/><circle cx=\"186\" cy=\"190\" r=\"2.6\"/></g><text x=\"250\" y=\"17\" text-anchor=\"start\">abu vulkanik</text><text x=\"112\" y=\"60\" text-anchor=\"end\">kawah</text><text x=\"84\" y=\"92\" text-anchor=\"end\">lava</text><text x=\"276\" y=\"92\" text-anchor=\"start\">awan panas</text><text x=\"40\" y=\"134\" text-anchor=\"middle\">lahar</text><text x=\"232\" y=\"196\" text-anchor=\"start\">pipa magma</text><text x=\"181\" y=\"236\" text-anchor=\"middle\" class=\"d\">dapur magma</text></g></svg>",
+          "src": "gambar/belah-gunung.webp",
+          "ukuran": [
+            1440,
+            1040
           ],
-          "answer": "Dengan menerapkan prinsip dasar Definisi Konseptual: Nilai Skala Terkecil & Ketidakpastian Pengukuran, solusi diperoleh secara terstruktur dan tepat."
+          "caption": "Magma yang keluar ke permukaan disebut lava. Awan panas adalah campuran gas dan abu panas yang meluncur cepat. Lahar adalah campuran air dan batuan. Kata \"lahar\" <a href=\"https://pubs.usgs.gov/gip/volcus/page42.html\">dipakai ilmuwan di seluruh dunia</a>."
+        },
+        {
+          "type": "text",
+          "html": "<p>Sebelum meletus, gunung api biasanya memberi tanda: gempa kecil makin sering, suhunya naik, dan hewan turun dari lereng. Dari tanda-tanda itu petugas menetapkan <a href=\"https://news.detik.com/berita/d-7072955/4-macam-status-gunung-berapi-simak-penjelasannya\">statusnya</a>.</p>\n<table><thead><tr><th>Status</th><th>Artinya</th><th>Yang dilakukan warga</th></tr></thead><tbody><tr><td>I Normal</td><td>Tidak ada perubahan</td><td>Beraktivitas seperti biasa</td></tr><tr><td>II Waspada</td><td>Aktivitasnya mulai naik</td><td>Menjauhi kawah</td></tr><tr><td>III Siaga</td><td>Bisa meletus dalam 2 minggu</td><td>Bersiap mengungsi</td></tr><tr><td>IV Awas</td><td>Meletus, atau bisa dalam 24 jam</td><td>Mengungsi</td></tr></tbody></table>\n<p>Gempa kuat di bawah laut bisa menimbulkan <b>tsunami</b>. Airnya bisa tiba <a href=\"https://www.bmkg.go.id/siaran-pers/penelitian-untuk-perkuat-mitigasi-agar-masyarakat-tidak-panik\">sekitar 20 menit</a> sesudah gempa.</p>"
+        },
+        {
+          "type": "alat",
+          "nama": "evakuasi",
+          "title": "Dua puluh menit di pantai",
+          "caption": "<p>Pantai ini rekaan. Berjalan sampai ke tempat yang cukup tinggi perlu 14 menit.</p>",
+          "misi": [
+            {
+              "k": "surut",
+              "t": "Temukan tanda bahaya dari laut"
+            },
+            {
+              "k": "selamat",
+              "t": "Lewati batas aman sebelum air datang"
+            },
+            {
+              "k": "batas",
+              "t": "Cari paling lama berapa menit kamu boleh menunda"
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "awas",
+          "title": "Kalau gempa terjadi saat kamu di dalam ruangan",
+          "html": "<p>Lindungi kepala dan <a href=\"https://www.bnpb.go.id/storage/app/media/uploads/migration/pubs/478.pdf\">berlindung di bawah meja yang kuat</a>. Jauhi kaca. Keluar setelah guncangannya berhenti.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Di dunia nyata",
+          "ikon": "globe",
+          "judul": "Cerita yang menyelamatkan"
+        },
+        {
+          "type": "nyata",
+          "items": [
+            {
+              "judul": "Smong di Simeulue",
+              "ikon": "megafon",
+              "html": "<p>Orang Simeulue mewariskan cerita <i>smong</i> sejak tsunami 1907: kalau gempa kuat lalu laut surut, lari ke bukit. Pada tsunami 2004, <a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC7660313\">hanya 7 dari hampir 80.000 penduduknya</a> yang meninggal.</p>"
+            },
+            {
+              "judul": "Tinggal di negeri gunung api",
+              "ikon": "api",
+              "html": "<p>Indonesia punya <a href=\"https://www.cnnindonesia.com/nasional/20251220091715-20-1308907/badan-geologi-127-gunung-berapi-di-indonesia-berstatus-aktif\">127 gunung api aktif</a>. Cari tahu gunung terdekat dari rumahmu dan jalur evakuasinya.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Di stasiun X, gelombang S tiba 10 detik sesudah P. Di stasiun Y, selisihnya 25 detik. Mana yang lebih dekat dengan pusat gempa?</p>",
+          "options": {
+            "A": "Stasiun X, karena jeda kedua gelombangnya lebih singkat",
+            "B": "Stasiun Y, karena gelombangnya lebih lama terasa",
+            "C": "Sama dekatnya, karena gempanya sama",
+            "D": "Tidak bisa diketahui tanpa stasiun ketiga"
+          },
+          "answer": "A",
+          "hint": "Apa yang terjadi pada jeda P dan S saat lingkaran di alat diperbesar?",
+          "explanation": "Makin jauh pusat gempanya, makin tertinggal gelombang S. Jeda 10 detik berarti sekitar 90&nbsp;km, sedangkan 25 detik sekitar 225&nbsp;km."
+        },
+        {
+          "type": "check",
+          "question": "<p>Seminggu setelah sebuah gunung meletus, hujan deras turun di puncaknya. Bahaya apa yang paling mungkin datang ke desa di tepi sungai yang berhulu di gunung itu?</p>",
+          "options": {
+            "A": "Lava pijar",
+            "B": "Awan panas",
+            "C": "Lahar",
+            "D": "Tsunami"
+          },
+          "answer": "C",
+          "hint": "Apa yang terjadi kalau air bercampur dengan abu dan batu di lereng?",
+          "explanation": "Hujan menghanyutkan abu dan batuan hasil letusan menjadi lahar. Lahar mengalir mengikuti sungai, jadi warga perlu menjauhi tepinya."
+        },
+        {
+          "type": "check",
+          "question": "<p>Status gunung api di dekat rumah Raka naik dari Waspada menjadi Siaga. Apa yang sebaiknya dilakukan keluarganya?</p>",
+          "options": {
+            "A": "Tetap mendaki, karena gunungnya belum meletus",
+            "B": "Menunggu sampai terlihat lava",
+            "C": "Mendekati kawah untuk memeriksa keadaannya",
+            "D": "Menyiapkan tas dan jalur mengungsi, lalu mengikuti arahan petugas"
+          },
+          "answer": "D",
+          "hint": "Lihat lagi tabel status gunung api.",
+          "explanation": "Siaga berarti letusan bisa terjadi dalam dua minggu. Persiapan dilakukan sekarang, supaya bisa langsung berangkat kalau diperintahkan."
         }
       ]
     },
     {
       "id": "ringkasan-peta-konsep",
-      "title": "Rangkuman Bab & Uji Konsep Mandiri",
+      "title": "Rangkuman dan Latihan Campuran",
       "kind": "latihan",
-      "duration": "3 menit",
+      "duration": "10 menit",
+      "ringkas": "Semua yang perlu diingat dari Bumi dan Tata Surya dalam satu lembar, lalu latihan yang mencampur beberapa pelajaran.",
+      "pola": "rangkuman",
       "blocks": [
         {
-          "type": "callout",
-          "variant": "info",
-          "title": "Konsep Esensial",
-          "html": "<p>Rangkuman astronomi & geologi bumi serta kuis evaluasi.</p>"
-        },
-        {
-          "type": "example",
-          "title": "Contoh Soal Evaluasi",
-          "question": "<p>Bumi mengitari Matahari (revolusi) dengan poros rotasi yang miring sebesar 23,5° terhadap bidang ekliptika. Jelaskan dua dampak nyata fenomena astronomi ini terhadap kehidupan di permukaan bumi!</p>",
-          "steps": [
-            "Analisis posisi insolasi matahari: Karena sumbu rotasi bumi miring 23,5°, titik zenit matahari bergeser secara periodik antara 23,5° LU (Tropic of Cancer) dan 23,5° LS (Tropic of Capricorn) sepanjang 365,25 hari.",
-            "Dampak 1 (Pergantian 4 Musim): Belahan bumi utara dan selatan mengalami perbedaan intensitas penerimaan sinar matahari yang memicu pergantian musim (panas, gugur, dingin, semi).",
-            "Dampak 2 (Perubahan Lamanya Siang dan Malam): Saat kutub utara condong ke matahari, belahan utara mengalami siang lebih panjang daripada malam, bahkan di lingkar Arktik terjadi fenomena <i>midnight sun</i> (24 jam siang)."
-          ],
-          "answer": "Dampaknya meliputi pergantian 4 musim di wilayah subtropis serta perubahan durasi panjang siang dan malam di berbagai belahan bumi sepanjang tahun."
+          "type": "bagian",
+          "nama": "Peta konsep",
+          "ikon": "percabangan",
+          "judul": "Dari Matahari sampai ke bawah kakimu"
         },
         {
           "type": "text",
-          "html": "<p>Setelah menyelesaikan semua pelajaran di bab ini, uji pemahamanmu dengan kuis bab di bawah ini.</p>"
+          "html": "<p>Bab ini dimulai dari seluruh tata surya, lalu mendekat ke Bumi dan Bulan, dan berakhir di dalam Bumi.</p>"
+        },
+        {
+          "type": "alur",
+          "title": "Urutan gagasannya",
+          "items": [
+            {
+              "html": "Matahari: gravitasinya menahan planet, planet kerdil, asteroid, dan komet"
+            },
+            {
+              "html": "Bumi: rotasinya membuat siang dan malam, porosnya yang miring membuat musim"
+            },
+            {
+              "html": "Bulan: letaknya menentukan fase, gerhana, dan pasang air laut"
+            },
+            {
+              "html": "Di bawah kakimu: lempeng bergerak, lalu muncul gunung api, gempa, dan tsunami",
+              "penting": true
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Lembar rangkuman",
+          "ikon": "daftar",
+          "judul": "Satu lembar untuk satu bab",
+          "utama": true
         },
         {
           "type": "cheatsheet",
-          "isMega": false,
-          "title": "Cheat Sheet: Tata Surya, Rotasi-Revolusi & Gerhana",
-          "subtitle": "Rangkuman karakteristik planet, dampak rotasi/revolusi bumi, pasang surut air laut, dan fase bulan.",
-          "html": "\n<div class=\"cs-grid\">\n  <div class=\"cs-box\">\n    <h4>1. Akibat Gerakan Bumi</h4>\n    <ul>\n      <li><b>Rotasi Bumi (24 jam):</b> Pergantian siang dan malam, gerak semu harian matahari/bintang, perbedaan zona waktu dunia, pembelokan arah angin (gaya Coriolis).</li>\n      <li><b>Revolusi Bumi (365.25 hari):</b> Pergantian 4 musim di subtropis, gerak semu tahunan matahari, perbedaan durasi siang dan malam di berbagai belahan bumi.</li>\n    </ul>\n  </div>\n  <div class=\"cs-box\">\n    <h4>2. Gerhana & Urutan Planet</h4>\n    <ul>\n      <li><b>Gerhana Matahari:</b> Matahari – <b>Bulan</b> – Bumi (Bulan di tengah saat fase Bulan Baru).</li>\n      <li><b>Gerhana Bulan:</b> Matahari – <b>Bumi</b> – Bulan (Bumi di tengah saat fase Bulan Purnama).</li>\n      <li><b>Planet Dalam (Terestrial):</b> Merkurius, Venus, Bumi, Mars.</li>\n      <li><b>Planet Luar (Jovian):</b> Yupiter, Saturnus, Uranus, Neptunus. Dibatasi sabuk asteroid antara Mars dan Yupiter.</li>\n    </ul>\n  </div>\n</div>\n"
+          "badge": "Lembar rangkuman",
+          "title": "Rangkuman Bumi dan Tata Surya",
+          "subtitle": "Semua yang perlu diingat dari bab ini dalam satu lembar.",
+          "html": "<div class=\"cs-grid\">\n<div class=\"cs-box\"><h4>Planet</h4><ul><li>Planet dalam: Merkurius, Venus, Bumi, Mars. Kecil dan berbatu.</li><li>Planet luar: Jupiter, Saturnus, Uranus, Neptunus. Besar, dari gas dan es, bercincin.</li></ul>\n<p>Makin jauh dari Matahari, makin lama satu tahunnya.</p></div>\n<div class=\"cs-box\"><h4>Batu dan es dari angkasa</h4><p>Meteoroid masih di angkasa, meteor menyala di udara, meteorit sampai di tanah. Ekor komet selalu menjauhi Matahari.</p></div>\n<div class=\"cs-box\"><h4>Rotasi Bumi</h4><p>Berputar ke timur, satu putaran 24 jam. Tempat yang lebih timur jamnya lebih dulu.</p>\n\\[15^\\circ \\text{ bujur} = 1 \\text{ jam}\\]</div>\n<div class=\"cs-box\"><h4>Revolusi Bumi</h4><p>Satu putaran sekitar 365¼ hari. Belahan yang condong ke Matahari mengalami musim panas.</p></div>\n<div class=\"cs-box\"><h4>Fase Bulan</h4><p>Separuh Bulan selalu terang. Dari Bulan baru ke Bulan baru lagi 29,5 hari, dan purnama di tengahnya.</p></div>\n<div class=\"cs-box\"><h4>Gerhana</h4><ul><li>Gerhana Matahari: Bulan di tengah, saat Bulan baru.</li><li>Gerhana Bulan: Bumi di tengah, saat purnama.</li></ul></div>\n<div class=\"cs-box\"><h4>Pasang air laut</h4><p>Paling tinggi saat Bulan baru dan purnama. Paling lemah saat Bulan tampak separuh.</p></div>\n<div class=\"cs-box\"><h4>Lapisan dan lempeng</h4><p>Dari luar: kerak, mantel, inti luar yang cair, inti dalam yang padat. Lempeng saling mendekat, saling menjauh, atau berpapasan.</p></div>\n<div class=\"cs-box\"><h4>Gempa dan tsunami</h4><p>Hiposentrum di dalam Bumi, episentrum di permukaan tepat di atasnya. Kalau di pantai terasa gempa kuat, segera naik ke tempat tinggi.</p></div>\n</div>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Kesalahan yang sering terjadi"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Musim",
+              "salah": "Musim panas terjadi karena Bumi dekat dengan Matahari.",
+              "benar": "Penyebabnya poros Bumi yang miring. Bumi paling dekat dengan Matahari pada bulan Januari."
+            },
+            {
+              "judul": "Bulan sabit",
+              "salah": "Bulan menjadi sabit karena tertutup bayangan Bumi.",
+              "benar": "Kita melihat sisi terangnya dari samping. Bayangan Bumi baru mengenai Bulan saat gerhana."
+            },
+            {
+              "judul": "Sisi jauh Bulan",
+              "salah": "Sisi Bulan yang tidak terlihat selalu gelap.",
+              "benar": "Sisi itu juga kena sinar Matahari. Saat Bulan baru, seluruhnya terang."
+            },
+            {
+              "judul": "Mantel",
+              "salah": "Di bawah kerak ada lautan batu cair.",
+              "benar": "Mantel berupa batuan padat yang mengalir sangat pelan. Yang cair adalah inti luar."
+            },
+            {
+              "judul": "Pusat gempa",
+              "salah": "Episentrum adalah pusat gempa di dalam Bumi.",
+              "benar": "Pusatnya disebut hiposentrum. Episentrum berada di permukaan."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Latihan campuran",
+          "ikon": "papan-cek",
+          "judul": "Gabungkan beberapa pelajaran"
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Pasang bulan ini",
+              "question": "<p>Tanggal 3 Bulan purnama, dan pasangnya paling tinggi. Kira-kira tanggal berapa pasangnya paling lemah? Tanggal berapa paling tinggi lagi?</p>",
+              "steps": [
+                "<p>Paling lemah saat Bulan tampak separuh, seperempat putaran kemudian: \\(29{,}5 : 4 \\approx 7\\) hari. Jadi tanggal 10.</p>",
+                "<p>Paling tinggi lagi saat Bulan baru, setengah putaran kemudian: \\(29{,}5 : 2 \\approx 15\\) hari. Jadi tanggal 18.</p>"
+              ]
+            },
+            {
+              "judul": "Satu tahun di Neptunus",
+              "question": "<p>Satu tahun di Neptunus lamanya 164 tahun di Bumi. Lempeng di barat Sumatra menyusup 4,5&nbsp;cm setahun. Sejauh apa lempeng itu bergerak selama satu tahun Neptunus?</p>",
+              "steps": [
+                "<p>Dalam sentimeter: \\(164 \\times 4{,}5 =\\) [[738]] cm.</p>",
+                "<p>Dalam meter: dibagi 100, yaitu [[7,38]] m.</p>"
+              ]
+            },
+            {
+              "judul": "Dari gempa ke tsunami",
+              "question": "<p>Di stasiun dekat pantai, gelombang S tiba 40 detik sesudah P. Satu detik berarti jarak 9&nbsp;km. Andaikan tsunaminya melaju rata-rata 720&nbsp;km/jam ke pantai itu. Berapa menit sesudah gempa airnya tiba?</p>",
+              "jawab": "30",
+              "satuan": "menit",
+              "keliru": [
+                {
+                  "jawab": "360",
+                  "html": "Itu jaraknya dalam km. Bagi dengan kecepatan tsunaminya."
+                },
+                {
+                  "jawab": "0,5",
+                  "html": "Itu masih dalam jam. Kalikan dengan 60."
+                },
+                {
+                  "jawab": "120",
+                  "html": "Terbalik. Jaraknya yang dibagi kecepatan."
+                }
+              ],
+              "bahas": "Jaraknya \\(40 \\times 9 = 360\\) km. Waktunya \\(360 : 720 = 0{,}5\\) jam, sama dengan 30 menit."
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "question": "<p>Malam ini Bulan purnama. Kira-kira kapan Bulan itu terbit?</p>",
+          "options": {
+            "A": "Tengah hari, saat Matahari paling tinggi",
+            "B": "Bersamaan dengan Matahari terbit",
+            "C": "Tengah malam, saat langit paling gelap",
+            "D": "Bersamaan dengan Matahari terbenam"
+          },
+          "answer": "D",
+          "hint": "Saat purnama, Bulan dan Matahari berada di sisi yang sama atau berseberangan?",
+          "explanation": "Saat purnama, Bumi berada di antara Matahari dan Bulan. Jadi ketika Matahari terbenam di barat, Bulan muncul di timur."
+        },
+        {
+          "type": "check",
+          "question": "<p>Sebuah planet porosnya tegak dan tidak punya udara. Jalur satu-satunya bulan di sana tidak miring. Apa yang terjadi di planet itu?</p>",
+          "options": {
+            "A": "Musim panas dan musim dingin bergantian",
+            "B": "Gerhana setiap bulan baru dan setiap purnama",
+            "C": "Bintang jatuh menyala hampir setiap malam",
+            "D": "Siang makin panjang menjelang bulan Juni"
+          },
+          "answer": "B",
+          "hint": "Periksa satu per satu: apa akibat poros yang tegak, tanpa udara, dan jalur yang tidak miring?",
+          "explanation": "Karena jalur bulannya tidak miring, bayangannya selalu kena. Poros yang tegak berarti tidak ada musim, dan tanpa udara tidak ada meteor."
+        },
+        {
+          "type": "check",
+          "question": "<p>Di peta, sebuah palung, yaitu parit yang sangat dalam di dasar laut, memanjang di depan pantai. Di daratannya berderet gunung api. Apa artinya bagi penduduk pantai itu?</p>",
+          "options": {
+            "A": "Lempengnya saling mendekat, jadi rawan gempa dan tsunami",
+            "B": "Lempengnya saling menjauh, jadi pantainya makin lebar",
+            "C": "Lempengnya hanya berpapasan, jadi tidak akan ada gempa",
+            "D": "Lempengnya sudah berhenti, jadi daerahnya aman"
+          },
+          "answer": "A",
+          "hint": "Gerakan lempeng mana yang membuat gunung api?",
+          "explanation": "Palung terbentuk di tempat satu lempeng menyusup ke bawah lempeng lain. Di tempat seperti itu juga lahir gunung api, gempa besar, dan tsunami."
         },
         {
           "type": "kuis",
-          "text": "20 soal tentang tata surya, rotasi, revolusi, Bulan, gerhana, dan perubahan iklim. Setiap soal dilengkapi pembahasan."
+          "text": "20 soal tentang planet, gerak Bumi dan Bulan, musim, gerhana, dan pasang air laut. Setiap soal dilengkapi pembahasan."
         }
       ]
     }
