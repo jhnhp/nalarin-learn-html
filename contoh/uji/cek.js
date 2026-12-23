@@ -71,7 +71,7 @@ async function learn(U){
         biasa.push({nama: `${L.id} ${layar}`, url, siap: TAMPIL, ...sama});
         for(const s of nama('lab')) berat.push({nama: `sim/${s} ${layar}`, url: sim(s), siap: SIAP, ...sama});
       }
-      const kurang = [...nama('alat').filter(n => !(uji[L.id] || {})[n]), ...nama('lab').map(n => 'sim/' + n).filter(n => !uji[n])];
+      const kurang = [...[...nama('alat'), ...nama('sim')].filter(n => !(uji[L.id] || {})[n]), ...nama('lab').map(n => 'sim/' + n).filter(n => !uji[n])];
       if(kurang.length){ bolong++; console.log(`${L.id}\n   langkah misi belum ditulis di uji-alat.js: ${kurang.join(', ')}`); }
       const mainkan = (nama, url, siap) => { if(uji[nama]) main.push({nama, url, w: 900, h: 640, tema: 'light', siap, tunggu: 900, batas: 60000 * KALI, js: langkah(uji[nama])}); };
       mainkan(L.id, url, TAMPIL); for(const s of nama('lab')) mainkan('sim/' + s, sim(s), SIAP);

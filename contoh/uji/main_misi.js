@@ -30,7 +30,8 @@ const alat = id => { if(!LANGKAH[id]) return `'langkah untuk "${id}" belum ditul
 /* Alat dan simulasi di pelajaran Learn. Langkahnya di materi/<bab>/uji-alat.js:
    {'<id pelajaran>' atau 'sim/<nama>': {'<nama alat>': 'langkah'}}. Tiap halaman dibuka di peramban yang catatannya masih kosong. */
 const learn = langkah => `(async()=>{${BANTU}${Object.entries(langkah).map(([nama, js]) => `
-  {akar=document.querySelector('[data-alat="${nama}"]')||document;lab=akar===document?document.body.dataset.lab:akar.dataset.lab;await kosong('${nama}, keadaan awal');try{${js}}catch(e){L.push('GALAT ${nama} '+e.message)}
-  const s=$$('.misi [data-misi]'),n=s.filter(x=>x.classList.contains('sudah')).length;if(n!==s.length||!n)L.push('${nama}: '+n+' dari '+s.length+' misi');}`).join('')}
+  {const kotak=document.querySelector('[data-alat="${nama}"],.sim[data-lab$="/${nama}"]');lab=(kotak||document.body).dataset.lab;akar=kotak||document;
+  const bingkai=kotak&&kotak.querySelector('iframe');if(bingkai){bingkai.scrollIntoView();for(let i=0;i<60&&!(bingkai.contentDocument&&bingkai.contentDocument.querySelector('.read *'));i++)await tunggu(150);akar=bingkai.contentDocument}await kosong('${nama}, keadaan awal');try{${js}}catch(e){L.push('GALAT ${nama} '+e.message)}
+  const s=[...(kotak||document).querySelectorAll('.misi [data-misi]')],n=s.filter(x=>x.classList.contains('sudah')).length;if(n!==s.length||!n)L.push('${nama}: '+n+' dari '+s.length+' misi');}`).join('')}
   return L.length?L.join('\\n')+'\\nKURANG':'LENGKAP'})()`;
 module.exports = {MAIN, alat, learn};

@@ -58,6 +58,33 @@
     lapor: (isi, k) => isi.dispatchEvent(new CustomEvent('keadaan', {bubbles: true, detail: k})),
     // uji: {kunci misi: keadaan => benar atau tidak}. Dipanggil sesudah buat(). Yang sekadar lewat saat menggeser tidak dihitung.
     misi(nama, uji){ $$(`[data-alat="${nama}"][data-lab]`).forEach(c => { let tunda; c.addEventListener('keadaan', e => { clearTimeout(tunda); tunda = setTimeout(() => { for(const k in uji) if(uji[k](e.detail)) Lab.misi(k, c.dataset.lab); }, 420); }); }); },
+    // bidang gambar 360 satuan; isinya diganti lewat innerHTML setiap keadaannya berubah
+    bidang(isi, tinggi, label){ const e = Alat.svg('svg', {viewBox: `0 0 360 ${tinggi}`, class: 'bidang', role: 'img', 'aria-label': label}); e.style.cssText = 'max-width:520px;margin:0 auto'; isi.appendChild(e); return e; },
+    // panah gaya atau kecepatan sebagai teks SVG; yang terlalu pendek tidak digambar
+    panah(x1, y1, x2, y2, warna, tebal = 5){
+      const L = Math.hypot(x2 - x1, y2 - y1); if(L < 3) return '';
+      const p = Math.min(tebal * 2.6, L * .6), ux = (x2 - x1) / L, uy = (y2 - y1) / L, bx = x2 - ux * p, by = y2 - uy * p, t = p * .62, n = v => v.toFixed(1);
+      return `<path d="M${n(x1)} ${n(y1)}L${n(bx + ux * 2)} ${n(by + uy * 2)}" stroke="${warna}" stroke-width="${tebal}"/><path d="M${n(x2)} ${n(y2)}L${n(bx - uy * t)} ${n(by + ux * t)}L${n(bx + uy * t)} ${n(by - ux * t)}Z" fill="${warna}"/>`;
+    },
+    // penggeser berlabel; kata(nilai) menulis keterangannya, ubah() dipanggil saat digeser
+    geser(wadah, nama, [min, max, langkah, nilai], kata, ubah){
+      const g = Alat.el(`<label><span>${nama}</span><output></output><input type="range" min="${min}" max="${max}" step="${langkah}" value="${nilai}"></label>`), r = $1('input', g), o = $1('output', g), tulis = () => { o.textContent = kata(+r.value); };
+      wadah.appendChild(g); tulis(); r.oninput = () => { tulis(); ubah(); };
+      return {g, r, get v(){ return +r.value; }, set v(x){ r.value = x; tulis(); }};
+    },
+    // sederet tombol pilihan; pilih(i) dipanggil saat ditekan. Mengembalikan fungsi untuk menandai pilihan yang aktif.
+    segmen(isi, label, nama, pilih){
+      const d = Alat.el(`<div class="deret" style="margin-top:0"><span class="segmen" role="group" aria-label="${label}">${nama.map(n => `<button type="button">${n}</button>`).join('')}</span></div>`), b = $$('button', d);
+      isi.appendChild(d); const tandai = i => b.forEach((x, j) => x.setAttribute('aria-pressed', i === j)); b.forEach((x, i) => { x.onclick = () => { tandai(i); pilih(i); }; }); return tandai;
+    },
+    // kotak-kotak angka hasil; mengembalikan fungsi pengisi
+    hasil(isi, nama){ const d = Alat.el(`<div class="angka">${nama.map(n => `<div>${n}<b></b></div>`).join('')}</div>`), b = $$('b', d); isi.appendChild(d); return (...t) => t.forEach((x, i) => { b[i].textContent = x; }); },
+    // jalankan gerak: fn(detik) setiap gambar baru sampai "lama" detik, lalu selesai(). Mengembalikan fungsi untuk menghentikannya.
+    gerakkan(lama, fn, selesai = () => {}){
+      let nomor, awal = null; if(matchMedia('(prefers-reduced-motion: reduce)').matches){ fn(lama); selesai(); return () => {}; }
+      const detak = kini => { awal ??= kini; const t = Math.min(lama, (kini - awal) / 1000); fn(t); if(t < lama) nomor = requestAnimationFrame(detak); else selesai(); };
+      nomor = requestAnimationFrame(detak); return () => cancelAnimationFrame(nomor);
+    },
     // seret titik di SVG: fn(x, y) dalam satuan viewBox
     seret(svg, e, fn){ const p = svg.createSVGPoint(), ke = ev => { p.x = ev.clientX; p.y = ev.clientY; const q = p.matrixTransform(svg.getScreenCTM().inverse()); fn(q.x, q.y); };
       e.style.cursor = 'grab'; e.style.touchAction = 'none'; e.addEventListener('pointerdown', ev => { ev.preventDefault(); e.setPointerCapture(ev.pointerId); e.focus && e.focus(); const g = m => ke(m), s = () => { e.removeEventListener('pointermove', g); }; e.addEventListener('pointermove', g); e.addEventListener('pointerup', s, {once: true}); e.addEventListener('pointercancel', s, {once: true}); }); },
