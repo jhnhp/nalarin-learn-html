@@ -44,7 +44,8 @@ Kalau faktornya dicoret, sisanya $\frac{1}{2 \times 2 \times 2}$. Jadi $2^{-3} =
 ## Rumus dan syaratnya | Dua aturan baru
 
 :::rumus Pangkat nol dan negatif
-$$a^0 = 1 \qquad a^{-n} = \frac{1}{a^n}$$
+$$a^0 = 1$$
+$$a^{-n} = \frac{1}{a^n}$$
 
 Keduanya berlaku untuk $a \neq 0$, karena tidak ada pembagian dengan nol.
 :::

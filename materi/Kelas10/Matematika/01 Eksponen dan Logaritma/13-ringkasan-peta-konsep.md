@@ -33,7 +33,8 @@ $$(a^m)^n = a^{mn}$$
 $$(ab)^n = a^nb^n$$
 
 ### Nol, negatif, pecahan
-$$a^0 = 1 \qquad a^{-n} = \frac{1}{a^n}$$
+$$a^0 = 1$$
+$$a^{-n} = \frac{1}{a^n}$$
 $$a^{\frac mn} = \left(\sqrt[n]{a}\right)^m$$
 
 ### Akar

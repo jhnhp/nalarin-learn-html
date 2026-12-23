@@ -46,7 +46,8 @@ Bilangan yang dikalikan dirinya sendiri menjadi 4 adalah $\sqrt4 = 2$. Jadi **pa
 ## Rumus dan syaratnya | Penyebut menjadi akar
 
 :::rumus Pangkat pecahan
-$$a^{\frac1n} = \sqrt[n]{a} \qquad a^{\frac{m}{n}} = \left(\sqrt[n]{a}\right)^m$$
+$$a^{\frac1n} = \sqrt[n]{a}$$
+$$a^{\frac{m}{n}} = \left(\sqrt[n]{a}\right)^m$$
 
 Berlaku untuk $a > 0$. Penyebutnya menjadi akar, pembilangnya tetap pangkat.
 :::

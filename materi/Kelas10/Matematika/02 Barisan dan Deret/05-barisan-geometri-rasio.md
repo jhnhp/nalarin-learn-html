@@ -40,7 +40,8 @@ Pengali yang tetap itu disebut **rasio**. Suku ke-6 sudah dikali rasio sebanyak 
 ## Rumus dan syaratnya | Suku ke-n
 
 :::rumus Barisan geometri
-$$U_n = a \times r^{n-1} \qquad r = \frac{U_2}{U_1}$$
+$$U_n = a \times r^{n-1}$$
+$$r = \frac{U_2}{U_1}$$
 
 Rasio harus sama di sepanjang barisan, dan $a$ serta $r$ tidak boleh nol.
 :::
