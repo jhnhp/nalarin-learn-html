@@ -7,21 +7,21 @@
   const r1 = v => +v.toFixed(1), desimal = (v, maks = 2) => { const t = +v.toFixed(maks); return tulis(t, (String(Math.abs(t)).split('.')[1] || '').length); };
   const gambar = (nama, x, y, w, h, a = '') => `<image href="${GAMBAR}${nama}.webp" x="${r1(x)}" y="${r1(y)}" width="${r1(w)}" height="${r1(h)}" ${a}/>`;
   const warna = (w, lain = '') => `style="fill:${w};${lain}"`, teks = (x, y, t, a = '') => `<text x="${r1(x)}" y="${r1(y)}" font-size="14" font-weight="700" text-anchor="middle" fill="var(--ink)" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke" ${a}>${t}</text>`;
-  const kabar = isi => { const k = el('<div class="kabar" aria-live="polite"></div>'); isi.appendChild(k); return (t, jenis = '') => { k.className = 'kabar ' + jenis; k.innerHTML = t; }; };
+  const kabar = isi => { const k = el('<div class="kabar" aria-live="polite"></div>'); isi.appendChild(k); return (t, jenis = '') => { k.className = 'kabar ' + jenis; k.innerHTML = t.replace(/ = /g, '\u00a0=\u00a0'); }; };
   const kendali = isi => { const k = el('<div class="geser"></div>'); isi.appendChild(k); return k; };
   const judul = isi => { const j = el('<div style="font:800 20px var(--display);margin:10px 0 8px;min-height:1.3em"></div>'); isi.appendChild(j); return j; };
-  const suku = k => k ? (k < 0 ? ' − ' : ' + ') + desimal(Math.abs(k)) : '', dalam = h => h ? `x${suku(-h)}` : 'x', kurung = h => h ? `(${dalam(h)})` : 'x', titikT = (x, y) => `(${desimal(x)}${Number.isInteger(x) && Number.isInteger(y) ? ',' : ';'} ${desimal(y)})`;
+  const suku = k => k ? (k < 0 ? ' − ' : ' + ') + desimal(Math.abs(k)) : '', dalam = h => h ? `x${suku(-h)}` : 'x', kurung = h => h ? `(${dalam(h)})` : 'x', titikT = (x, y) => `(${desimal(x)}${Number.isInteger(x) && Number.isInteger(y) ? ',' : ';'}\u00a0${desimal(y)})`;
   const arah = (v, plus, minus) => v ? `${desimal(Math.abs(v))} satuan ke ${v > 0 ? plus : minus}` : '';
 
   // bidang koordinat: (cx, cy) letak titik asal, ux dan uy panjang satu satuan. Kurvanya terputus di tempat fungsinya tidak punya nilai.
-  const kisi = ({cx, cy, ux, uy = ux, x: [x0, x1], y: [y0, y1], lx = 1, ly = 1, lt = lx, nx = 'x', ny = 'y'}) => {
+  const kisi = ({cx, cy, ux, uy = ux, x: [x0, x1], y: [y0, y1], lx = 1, ly = 1, lt = lx, nx = 'x', ny = 'y', dy = -8}) => {
     const X = a => r1(cx + a * ux), Y = b => r1(cy - b * uy), T = (x, y, t, a = 'middle') => teks(x, y, t, warna(SAMAR, `font-size:13px;font-weight:600;text-anchor:${a}`)); let o = '', label = '';
     for(let i = Math.ceil(x0 / lx) * lx; i <= x1 + 1e-9; i += lx) o += `<path d="M${X(i)} ${Y(y0)}V${Y(y1)}" stroke="var(--line-2)"/>`;
     for(let j = Math.ceil(y0 / ly) * ly; j <= y1 + 1e-9; j += ly) o += `<path d="M${X(x0)} ${Y(j)}H${X(x1)}" stroke="var(--line-2)"/>`;
     o += `<path d="M${X(x0)} ${Y(0)}H${X(x1) + 8}M${X(0)} ${Y(y0)}V${Y(y1) - 8}" stroke="var(--ink)" stroke-width="1.8"/>`;
     for(let i = Math.ceil(x0 / lt) * lt; i <= x1 + 1e-9; i += lt) if(i || x0 >= 0) label += T(X(i), Y(0) + 16, tulis(i));
     for(let j = Math.ceil(y0 / ly) * ly; j <= y1 + 1e-9; j += ly) if(j && (ly > 1 || uy >= 17 || j % 2 === 0)) label += T(X(0) - 6, Y(j) + 4.5, tulis(j), 'end');
-    label += T(X(x1) + 7, Y(0) - 8, nx, 'end') + T(X(0) + 8, Y(y1) + 3, ny, 'start');
+    label += T(X(x1) + 7, Y(0) + dy, nx, 'end') + T(X(0) + 8, Y(y1) + 3, ny, 'start');
     const potong = isi => { const u = X(x0), v = Y(y1), l = r1(X(x1) - u), t = r1(Y(y0) - v); return `<svg x="${u}" y="${v}" width="${l}" height="${t}" viewBox="${u} ${v} ${l} ${t}">${isi}</svg>`; };
     const kurva = (f, w, a = '', p = x0, q = x1) => { let d = '', pena = false; for(let i = 0; i <= 480; i++){ const x = p + (q - p) * i / 480, y = f(x); if(!Number.isFinite(y) || Math.abs(y) > 60){ pena = false; continue; } d += (pena ? 'L' : 'M') + (cx + x * ux).toFixed(1) + ' ' + (cy - y * uy).toFixed(1); pena = true; } return potong(`<path d="${d}" fill="none" stroke="${w}" stroke-width="3.6" stroke-linejoin="round" ${a}/>`); };
     const di = (a, b) => a >= x0 - .01 && a <= x1 + .01 && b >= y0 - .01 && b <= y1 + .01;
@@ -96,9 +96,9 @@
 
   /* ---------- 6. cermin tegak x = c ---------- */
   buat('cermin-tegak', isi => {
-    const S = [['√x', akar, c => `√(${c ? desimal(2 * c) + ' − x' : '−x'})`, [1, 4]], ['2ˣ', x => 2 ** x, c => c ? `2^(${desimal(2 * c)} − x)` : '2⁻ˣ', [1, 2]], ['x² − 3', x => x * x - 3, c => c ? `(${desimal(2 * c)} − x)² − 3` : '(−x)² − 3', [1, 2]]], K = kisi({cx: 180, cy: 128, ux: 24, x: [-7, 7], y: [-4, 5]}); let n = 0; const pilih = segmen(isi, 'Pilih fungsi', S.map(q => 'y = ' + q[0]), i => { n = i; segar(); }), j = judul(isi), s = bidang(isi, 232, 'Grafik dan bayangannya terhadap cermin tegak'), k = kendali(isi), g = geser(k, 'Letak cermin (c)', [-3, 3, 1, 1], v => 'x = ' + tulis(v), segar), kata = kabar(isi);
+    const S = [['√x', akar, c => `√(${c ? desimal(2 * c) + ' − x' : '−x'})`, [1, 4]], ['2ˣ', x => 2 ** x, c => c ? `2<sup>${desimal(2 * c)} − x</sup>` : '2⁻ˣ', [1, 2]], ['x² − 3', x => x * x - 3, c => c ? `(${desimal(2 * c)} − x)² − 3` : '(−x)² − 3', [1, 2]]], K = kisi({cx: 180, cy: 128, ux: 24, x: [-7, 7], y: [-4, 5]}); let n = 0; const pilih = segmen(isi, 'Pilih fungsi', S.map(q => 'y = ' + q[0]), i => { n = i; segar(); }), j = judul(isi), s = bidang(isi, 232, 'Grafik dan bayangannya terhadap cermin tegak'), k = kendali(isi), g = geser(k, 'Letak cermin (c)', [-3, 3, 1, 1], v => 'x = ' + tulis(v), segar), kata = kabar(isi);
     function segar(){
-      const [, f, tulisan, P] = S[n], c = g.v, b = x => f(2 * c - x), sama = n === 2 && !c; j.textContent = 'y = ' + tulisan(c);
+      const [, f, tulisan, P] = S[n], c = g.v, b = x => f(2 * c - x), sama = n === 2 && !c; j.innerHTML = 'y = ' + tulisan(c);
       s.innerHTML = K.o + K.kurva(b, D) + K.kurva(f, sama ? 'var(--ink)' : SAMAR, ASAL) + K.tegak(c, H, 'stroke-width="4"') + K.label + P.map(x => K.di(2 * c - x, f(x)) ? `<path d="M${K.X(x)} ${K.Y(f(x))}H${K.X(2 * c - x)}" stroke="${J}" stroke-width="2" ${PUTUS}/>` + K.titik(x, f(x), SAMAR, 5) + K.titik(2 * c - x, f(x), J, 6.5) : '').join('');
       kata(sama ? 'Bayangannya <b>menimpa grafik asalnya</b>. Fungsi seperti ini disebut fungsi genap.' : `Titik ${titikT(P[0], f(P[0]))} pindah ke <b>${titikT(2 * c - P[0], f(P[0]))}</b>. Tingginya tetap.`, sama ? 'ok' : ''); lapor(isi, {n, c});
     }
@@ -123,7 +123,7 @@
     const S = [['½', .5], ['1', 1], ['2', 2], ['4', 4]], K = kisi({cx: 26, cy: 118, ux: 36, uy: 36, x: [0, 8.6], y: [0, 2.6]}), f = x => x < 0 || x > 4.0001 ? NaN : 2 * x - x * x / 2; let n = 1; const pilih = segmen(isi, 'Pilih b', S.map(q => 'b = ' + q[0]), i => { n = i; segar(); }), j = judul(isi), s = bidang(isi, 190, 'Lengkung yang ditarik atau dimampatkan mendatar, dengan pegas di bawahnya'), kata = kabar(isi);
     function segar(){
       const [nama, b] = S[n], L = 4 / b; j.textContent = `y = f(${b === 1 ? '' : nama}x)`;
-      s.innerHTML = K.o + K.kurva(f, SAMAR, ASAL, 0, 4) + K.kurva(x => f(b * x), D, '', 0, L) + K.label + gambar('pegas', K.X(0), 146, L * 36, 36, 'preserveAspectRatio="none"') + `<path d="M${K.X(L)} ${K.Y(0)}V186" stroke="${J}" stroke-width="2" ${PUTUS}/>` + K.titik(2, 2, SAMAR, 5) + K.titik(L / 2, 2, J, 7) + K.titik(L, 0, J, 7) + K.nama(L / 2, 2, titikT(L / 2, 2), J);
+      s.innerHTML = K.o + K.kurva(f, SAMAR, ASAL, 0, 4) + K.kurva(x => f(b * x), D, '', 0, L) + K.label + gambar('pegas', K.X(0), 146, L * 36, 36, 'preserveAspectRatio="none"') + `<path d="M${K.X(L)} ${K.Y(0)}V186" stroke="${J}" stroke-width="2" ${PUTUS}/>` + K.titik(2, 2, SAMAR, 5) + K.titik(L / 2, 2, J, 7) + K.titik(L, 0, J, 7) + K.nama(b === 4 ? 1.35 : L / 2, 2, titikT(L / 2, 2), J);
       kata(b === 1 ? 'Ini panjang asalnya. Ujungnya di x = 4 dan puncaknya di (2, 2).' : `Setiap x menjadi <b>${b > 1 ? 'x : ' + nama : '2 kali x'}</b>, jadi lengkungnya ${b > 1 ? 'lebih sempit' : 'lebih lebar'}. Tingginya tetap 2.`); lapor(isi, {b});
     }
     pilih(1); segar();
@@ -149,6 +149,8 @@
   /* ---------- 10. lintasan bola voli; 1 m = 26 satuan, net di x = 6 ---------- */
   buat('voli', isi => {
     const S = [['Umpan', -.25, 4, 5, [0, 1, 2, 4, 6, 8]], ['Servis pelan', -.1, 5, 4, [0, 2, 4, 6, 8, 10]], ['Dari kanan', -.2, 8, 4, [4, 5, 6, 8, 10, 11]]], K = kisi({cx: 26, cy: 178, ux: 26, x: [0, 12], y: [0, 6], nx: 'x (m)', ny: 'y (m)'}); let n = 0; const pilih = segmen(isi, 'Pilih lemparan', S.map(q => q[0]), i => { n = i; segar(); }), j = judul(isi), s = bidang(isi, 204, 'Lapangan voli dari samping, dengan titik-titik letak bola dan parabola yang bisa diatur'), [, atas] = lapis(s, gambar('lapangan', 0, 0, 360, 204)), k = kendali(isi), a = geser(k, 'a', [-.5, 0, .05, -.05], v => desimal(v), segar), h = geser(k, 'h', [0, 10, 1, 2], v => tulis(v), segar), t = geser(k, 'k', [0, 6, 1, 3], v => tulis(v), segar), kata = kabar(isi);
+    // latarnya foto siang hari, jadi warna grafiknya tetap warna terang walaupun temanya gelap
+    atas.style.cssText = '--ink:#0a0f2c;--muted:#3f4768;--surface:#fff;--line-2:rgba(10,15,44,.15);--w-d:#2447f9;--w-s:#0f8f7a;--w-j:#d98200';
     function segar(){
       const [p, q, r] = [a.v, h.v, t.v], [, A, B, C, P] = S[n], pas = Math.abs(p - A) < 1e-9 && q === B && r === C; j.textContent = `y = ${Math.abs(p) < 1e-9 ? tulis(r) : `${desimal(p)}${q ? `(x${suku(-q)})²` : 'x²'}${suku(r)}`}`;
       atas.innerHTML = K.o + K.kurva(x => p * (x - q) ** 2 + r, pas ? H : D) + K.label + P.map(x => `<circle cx="${K.X(x)}" cy="${K.Y(A * (x - B) ** 2 + C)}" r="6.5" fill="#f7d154" stroke="#2f62d9" stroke-width="2.4"/>`).join('') + K.titik(q, r, J, 6);
@@ -160,13 +162,13 @@
 
   /* ---------- 11. meluruh dan tumbuh: y = A · c^(t/T) + k; datanya rekaan ---------- */
   buat('luruh', isi => {
-    const S = [{nama: 'Obat', c: .5, A: 200, T: 4, k: 0, G: {cx: 44, cy: 176, ux: 14.8, uy: .64, x: [0, 20], y: [0, 240], lx: 4, ly: 40, nx: 't (jam)', ny: 'mg'}}, {nama: 'Teh', c: .5, A: 50, T: 15, k: 30, G: {cx: 44, cy: 176, ux: 4.93, uy: 1.7, x: [0, 60], y: [0, 90], lx: 15, ly: 10, nx: 't (menit)', ny: '°C'}}, {nama: 'Bakteri', c: 2, A: 40, T: 3, k: 0, G: {cx: 44, cy: 176, ux: 24.6, uy: .22, x: [0, 12], y: [0, 700], lx: 3, ly: 100, nx: 't (jam)', ny: 'ribu sel'}}];
-    let n = 0; const pilih = segmen(isi, 'Pilih data', S.map(q => q.nama), i => { n = i; segar(); }), j = judul(isi), s = bidang(isi, 204, 'Titik data dan kurva eksponen yang bisa diatur'), k = kendali(isi), a = geser(k, 'A (tarik tegak)', [10, 240, 10, 100], v => tulis(v), segar), T = geser(k, 'T (tarik mendatar)', [1, 20, 1, 8], v => tulis(v), segar), u = geser(k, 'k (geser tegak)', [0, 40, 10, 0], v => tulis(v), segar), kata = kabar(isi);
+    const S = [{nama: 'Obat', c: .5, A: 200, T: 4, k: 0, G: {cx: 44, cy: 176, ux: 14.8, uy: .64, x: [0, 20], y: [0, 240], lx: 4, ly: 40, nx: 't (jam)', ny: 'mg', dy: 34}}, {nama: 'Teh', c: .5, A: 50, T: 15, k: 30, G: {cx: 44, cy: 176, ux: 4.93, uy: 1.7, x: [0, 60], y: [0, 90], lx: 15, ly: 10, nx: 't (menit)', ny: '°C', dy: 34}}, {nama: 'Bakteri', c: 2, A: 40, T: 3, k: 0, G: {cx: 44, cy: 176, ux: 24.6, uy: .22, x: [0, 12], y: [0, 700], lx: 3, ly: 100, nx: 't (jam)', ny: 'ribu sel', dy: 34}}];
+    let n = 0; const pilih = segmen(isi, 'Pilih data', S.map(q => q.nama), i => { n = i; segar(); }), j = judul(isi), s = bidang(isi, 218, 'Titik data dan kurva eksponen yang bisa diatur'), k = kendali(isi), a = geser(k, 'A (tarik tegak)', [10, 240, 10, 100], v => tulis(v), segar), T = geser(k, 'T (tarik mendatar)', [1, 20, 1, 8], v => tulis(v), segar), u = geser(k, 'k (geser tegak)', [0, 40, 10, 0], v => tulis(v), segar), kata = kabar(isi);
     function segar(){
       const q = S[n], K = kisi(q.G), f = (A, B, C) => t => A * q.c ** (t / B) + C, g = f(a.v, T.v, u.v), benar = f(q.A, q.T, q.k), pas = a.v === q.A && T.v === q.T && u.v === q.k; j.innerHTML = `y = ${tulis(a.v)} · ${q.c === 2 ? '2' : '(½)'}<sup>t/${tulis(T.v)}</sup>${suku(u.v)}`;
       // kurvanya dipotong kisi pada |y| > 60, jadi di sini digambar dalam satuan ly
       const L = kisi({...q.G, uy: q.G.uy * q.G.ly, y: q.G.y.map(v => v / q.G.ly), ly: 1}); s.innerHTML = K.o + (u.v ? K.datar(u.v, H, PUTUS) : '') + L.kurva(t => g(t) / q.G.ly, pas ? H : D) + K.label + [0, 1, 2, 3, 4].map(i => i * q.G.lx).map(t => K.titik(t, benar(t), J, 6.5)).join('');
-      kata(pas ? 'Kurvanya melewati semua titik data.' : `Di t = 0 kurvamu bernilai <b>${desimal(g(0))}</b>, datanya <b>${desimal(benar(0))}</b>. Bagian pangkatnya ${q.c === 2 ? 'berlipat dua' : 'tinggal separuh'} setiap ${tulis(T.v)} ${q.nama === 'Teh' ? 'menit' : 'jam'}.`, pas ? 'ok' : ''); lapor(isi, {n, pas});
+      kata(pas ? 'Kurvanya melewati semua titik data.' : `Di t = 0 kurvamu bernilai <b>${desimal(g(0))}</b>, datanya <b>${desimal(benar(0))}</b>. Bagian eksponennya ${q.c === 2 ? 'berlipat dua' : 'tinggal separuh'} setiap ${tulis(T.v)} ${q.nama === 'Teh' ? 'menit' : 'jam'}.`, pas ? 'ok' : ''); lapor(isi, {n, pas});
     }
     pilih(0); segar();
   });
