@@ -190,3 +190,68 @@ def k8_roda_sandi():
     silinder(14.4, 1, (0, 0, -1), a, .3, seg=128); silinder(10.4, 1, (0, 0, -.2), b, .3, seg=128); silinder(1.2, .7, (0, 0, .8), k, .2)
     bubut([(14.0, 0), (14.4, 0), (14.4, .12), (14.0, .12)], k, (0, 0, 0), seg=128)
     _siang(); kamera_datar(30, 89.9); return dict(tembus=True)
+
+# ---------- Matematika 5 Persamaan Garis Lurus ----------
+def k8_lilin_baris():
+    """Lilin yang sama setelah 0-4 jam, 36 x 19 satuan. Kakinya di y = 170 dan tingginya 120, 100, 80, 60, 40 satuan SVG, sumbunya di x = 60, 120, ..., 300."""
+    l = mat('lilin', '#f3ead6', .45, sss=.4); s = mat('sumbu', '#2a2420', .9); a = mat('api', '#ffb02e', .4, pijar=4); t = mat('tatakan', '#d9a83c', .25, logam=1)
+    for i in range(5):
+        x, h = -12 + 6 * i, 12 - 2 * i; silinder(1.9, .35, (x, 0, -7.85), t, .1); silinder(.95, h, (x, 0, -7.5), l, .22)
+        antara((x, 0, -7.6 + h), (x, 0, -6.9 + h), .07, s); bubut([(0, 0), (.22, .16), (.27, .4), (.14, .85), (0, 1.2)], a, (x, 0, -7.1 + h))
+    _siang(1.9); kamera_datar(36, 3); return dict(tembus=True)
+
+def k8_kursi_roda():
+    """Kursi roda dari samping menghadap ke kanan, 8 x 8 satuan. Rodanya menyentuh tanah di tepi bawah gambar."""
+    b = mat('ban', '#23252c', .7); s = mat('jeruji', '#cfd5df', .25, logam=1); r = mat('rangka', '#3f69e8', .3, lapis=.6); k = mat('jok', '#2b3350', .8)
+    for y in (-1.3, 1.3):
+        pipa([(-.9 + 2.45 * cos(2 * pi * i / 48), y, -1.3 + 2.45 * sin(2 * pi * i / 48)) for i in range(48)], .2, b, siklik=True)
+        pipa([(-.9 + 2.05 * cos(2 * pi * i / 48), y - .25 * (y < 0) + .25 * (y > 0), -1.3 + 2.05 * sin(2 * pi * i / 48)) for i in range(48)], .07, s, siklik=True)
+        for i in range(12): q = 2 * pi * i / 12; antara((-.9, y, -1.3), (-.9 + 2.3 * cos(q), y, -1.3 + 2.3 * sin(q)), .035, s, tumpul=0)
+        silinder(.35, .3, (-.9, y + .15, -1.3), s, .05, (pi / 2, 0, 0)); silinder(.72, .3, (2.3, y * .8 + .15, -3.05), b, .1, (pi / 2, 0, 0))
+        for p, q in (((-1.7, 3.2), (-1.5, -.4)), ((-1.5, -.1), (1.8, -.1)), ((-1.6, 1.3), (1.2, 1.3)), ((1.2, 1.3), (1.4, -.1)), ((1.8, -.1), (2.7, -2.2)), ((2.7, -2.2), (3.5, -2.2)), ((2.1, -.9), (2.3, -2.6))): antara((p[0], y * .85, p[1]), (q[0], y * .85, q[1]), .13, r)
+        antara((-1.7, y * .85, 3.2), (-2.5, y * .85, 3.3), .15, k)
+    kubus((3.1, 2.1, .4), (.1, 0, .15), k, .15); kubus((.35, 2.1, 2.7), (-1.6, 0, 1.75), k, .15); kubus((1.1, 1.9, .16), (3.1, 0, -2.2), k, .05); kubus((1.7, .4, .22), (.1, -1.1, 1.45), k, .1)
+    _siang(); kamera_datar(8.2, 5); return dict(tembus=True)
+
+def k8_paku():
+    """Paku payung dari depan, 4 x 4 satuan, berpusat di tengah gambar."""
+    m = mat('payung', '#e0493b', .25, lapis=.6); silinder(1.5, .4, (0, 0, 0), m, .18); silinder(.75, .9, (0, 0, .8), m, .2); silinder(1.05, .3, (0, 0, 1.05), m, .14)
+    _siang(); kamera_datar(4, 80); return dict(tembus=True)
+
+def k8_cucian():
+    """Keranjang berisi 3 dan 5 lipatan pakaian, 36 x 19 satuan, berpusat di x = 90 dan 270 satuan SVG."""
+    k = mat('keranjang', '#e9edf5', .5, lapis=.2); W = ('#4b72ee', '#f0a63a', '#2fae9f', '#f6f1e6', '#d9634f')
+    for x, n in ((-9, 3), (9, 5)):
+        for z in range(4): kubus((11, 6, .85), (x, 0, -4 + z * 1.15), k, .3)
+        for a in (-5.1, 0, 5.1): kubus((.8, 6.3, 4.4), (x + a, 0, -2.3), k, .25)
+        for i in range(n): kubus((8.6 - .3 * (i % 2), 4.4, 1.25), (x + .15 * (i % 2), 0, .4 + i * 1.3), mat('kain%d' % i, W[i], .95, benjol=.25, frek=5, jarak=.04), .55, seg=5)
+    _siang(); kamera_datar(36, 12); return dict(tembus=True)
+
+def k8_rel():
+    """Rel lurus dilihat tepat dari atas, 36 x 14 satuan, sampai ke tepi gambar. Kedua batang relnya di y = 40 dan 100 satuan SVG."""
+    kubus((60, 30, .4), (0, 0, -.8), mat('kerikil', '#8d8a86', .95, ragam=1, gelap='#5f5c59', frek2=3, benjol=.9, frek=6, jarak=.25), 0)
+    b = kayu('bantalan', '#7a5636', '#553a22', .8, 'Y', .5, .4); s = mat('baja', '#c3c9d3', .25, logam=1); g = mat('kaki', '#6d5a50', .7)
+    for i in range(-5, 6): kubus((1.7, 10.6, .5), (i * 3.6, 0, -.4), b, .1)
+    for y in (-3, 3): kubus((60, 1.1, .2), (0, y, 0), g, .05); kubus((60, .5, .6), (0, y, .3), s, .12)
+    _siang(); kamera_datar(36, 89.9); return dict()
+
+def _sepeda(x, z, w):
+    f, b = mat('rangka' + w, w, .3, lapis=.6), mat('ban', '#23252c', .7); s = mat('jeruji', '#c9ced8', .3, logam=1); P = lambda a, c: (x + a, 0, z + c)
+    for a in (-1.25, 1.25):
+        pipa([(x + a + .74 * cos(2 * pi * i / 40), 0, z + .8 + .74 * sin(2 * pi * i / 40)) for i in range(40)], .07, b, siklik=True)
+        for i in range(10): t = 2 * pi * i / 10; antara(P(a, .8), P(a + .7 * cos(t), .8 + .7 * sin(t)), .014, s, tumpul=0)
+    for p, q in (((-1.25, .8), (-.1, .72)), ((-.1, .72), (-.45, 1.85)), ((-.45, 1.7), (.85, 1.75)), ((-.1, .72), (.85, 1.65)), ((-1.25, .8), (-.42, 1.65)), ((1.25, .8), (.8, 2.05))): antara(P(*p), P(*q), .06, f)
+    antara((x + .9, -.35, z + 2.1), (x + .9, .35, z + 2.1), .05, b); kubus((.6, .3, .12), P(-.48, 1.92), b, .05); silinder(.24, .1, (x - .1, .05, z + .72), s, .02, (pi / 2, 0, 0))
+def k8_dua_sepeda():
+    """Sepeda biru dan sepeda jingga dalam dua kotak 5 x 3 satuan."""
+    _sepeda(-2.5, -1.2, '#3f69e8'); _sepeda(2.5, -1.2, '#f0962e'); _siang(); kamera_datar(10, 4); return dict(tembus=True)
+
+def k8_tandon():
+    """Tangki berjendela 16 x 18 satuan. Isi tangkinya terlihat di antara x = 28 dan 132, y = 40 dan 160 satuan SVG (lebar 160); airnya digambar kode."""
+    r = mat('rangka', '#8fa0ba', .35, logam=.7); d = mat('dasar', '#24304f', .6); k = mat('kran', '#d9a83c', .25, logam=1); X = lambda x: (x - 80) / 10; Z = lambda y: (90 - y) / 10
+    kubus((11.6, .4, 13.2), (0, .5, Z(100)), d, .1)
+    for x in (22, 138): kubus((1.2, 1.3, 12.6), (X(x), 0, Z(100)), r, .2)
+    for y in (34, 166): kubus((12.8, 1.4, 1.2), (0, 0, Z(y)), r, .25)
+    pipa([(X(80), .3, Z(2)), (X(80), .3, Z(28))], .55, k); silinder(.95, .5, (X(80), .3, Z(22)), k, .1); pipa([(X(140), .3, Z(152)), (X(152), .3, Z(152)), (X(154), .3, Z(158)), (X(154), .3, Z(168))], .45, k)
+    for x in (34, 126): kubus((1, 1.2, 1), (X(x), 0, Z(175)), r, .1)
+    _siang(); kamera_datar(16, 2); return dict(tembus=True)
