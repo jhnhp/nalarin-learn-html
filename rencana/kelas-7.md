@@ -14,7 +14,7 @@ Bab semester genap didahulukan karena dipakai mulai Januari. Cakupannya menurut 
 | ☑ | 1 | IPA 4 Gerak dan Gaya | 11 | 111–134 |
 | ☑ | 2 | Matematika 5 Kesebangunan | 10 | 159–184 |
 | ☑ | 2 | Matematika 6 Data dan Diagram | 9 | 185–akhir |
-| ☐ | 2 | IPA 6 Ekologi dan Pelestarian Lingkungan | 9 | 159–182 |
+| ☑ | 2 | IPA 6 Ekologi dan Pelestarian Lingkungan | 9 | 159–182 |
 | ☐ | 2 | IPA 7 Bumi dan Tata Surya | 10 | 183–akhir |
 | ☐ | 3 | Matematika 1 Bilangan Bulat | 12 | 1–34 |
 | ☐ | 3 | Matematika 2 Bilangan Rasional | 10 | 35–82 |
@@ -192,17 +192,17 @@ Sebelas pelajaran, soal, dan hitungannya tetap ([petanya](nalarin-learn.md#7-dua
 
 | # | Pelajaran | Asal | Pembuka atau alat |
 |---:|---|---|---|
-| 1 | Penghuni Ekosistem | 1 | Ketuk satu kolam: mana yang hidup, mana yang tidak? |
-| 2 | Rantai dan Jaring Makanan | 2 | Simulasi lama `jaring-makanan`. Cerita: perburuan burung pipit di Tiongkok tahun 1958 (cari sumbernya) |
+| 1 | Penghuni Ekosistem | 1 | Ketuk satu kolam: mana yang hidup, mana yang tidak? Lalu tutup kolamnya sampai gelap |
+| 2 | Rantai dan Jaring Makanan | 2 | Hilangkan satu makhluk dari jaring makanan. Cerita: perburuan burung gereja di Tiongkok tahun 1958 |
 | 3 | Energi yang Hilang di Tiap Tingkat | 3 | Piramida yang digeser dari bawah |
 | 4 | Hubungan Antarmakhluk | 4 | Siapa untung, siapa rugi? |
 | 5 | Daur Air, Karbon, dan Nitrogen | 5 | Ikuti perjalanan satu atom karbon |
-| 6 | Naik Turunnya Populasi | 6 | Simulasi lama `mangsa-pemangsa` |
+| 6 | Naik Turunnya Populasi | 6 | 29 rusa di pulau tanpa pemangsa, 1944–1966 |
 | 7 | Pencemaran | 7 | Lacak sumbernya dari hilir ke hulu |
 | 8 | Menjaga Lingkungan | 8 | Pilih tindakan, lihat akibatnya beberapa tahun kemudian |
 | 9 | Rangkuman | 9 | – |
 
-Belum diajarkan: lumut kerak sebagai penanda udara bersih (2:13), karbon monoksida (2:14), adaptasi kaktus (2:16), bakteri *Rhizobium* (3:9), kepadatan populasi (3:18), dan hutan di hulu yang mencegah banjir (3:20).
+Simulasi lama `jaring-makanan` dan `mangsa-pemangsa` tidak dipakai lagi di bab ini, tetapi berkasnya tetap ada karena `mangsa-pemangsa` masih dipakai Kelas 10 IPA bab 6.
 
 ### IPA 7 · Bumi dan Tata Surya
 

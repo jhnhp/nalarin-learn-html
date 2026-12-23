@@ -1,342 +1,1771 @@
 {
   "title": "Ekologi dan Pelestarian Lingkungan",
-  "summary": "Komponen ekosistem, rantai dan jaring-jaring makanan, aliran energi, interaksi antarmakhluk hidup, daur biogeokimia, pencemaran, dan konservasi.",
+  "summary": "Penghuni ekosistem, jaring makanan, aliran energi, hubungan antarmakhluk hidup, daur air, karbon, dan nitrogen, perubahan populasi, pencemaran, dan pelestarian.",
   "status": "lengkap",
+  "versi": 2,
   "lessons": [
     {
       "id": "komponen-ekosistem",
-      "title": "Tingkat Organisasi Ekosistem & Komponen Biotik-Abiotik",
+      "title": "Penghuni Ekosistem",
       "kind": "simulasi",
-      "duration": "6 menit",
+      "duration": "10 menit",
+      "ringkas": "Sebuah kolam tidak hanya berisi ikan. Ketuk isinya satu per satu, lalu lihat siapa bergantung pada siapa.",
+      "pola": "sains",
+      "sampul": "gambar/kolam.webp",
+      "skrip": "ekologi",
+      "soal": [
+        [
+          1,
+          3
+        ]
+      ],
       "blocks": [
         {
-          "type": "text",
-          "html": "<p><b>Tingkat Organisasi Ekosistem & Komponen Biotik-Abiotik</b>: Individu, populasi, komunitas, ekosistem, biosfer; peran produsen, konsumen (herbivora, karnivora, omnivora), dekomposer, detritivor.</p>"
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Ikannya dipindah, airnya sama"
+        },
+        {
+          "type": "image",
+          "src": "gambar/kolam.webp",
+          "alt": "Kolam di tepi kebun dengan ikan, katak, capung, siput, teratai, batu, dan alang-alang",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
         },
         {
           "type": "text",
-          "html": "<table><tr><th>Tingkat organisasi</th><th>Arti</th><th>Contoh di kolam</th></tr><tr><td>Individu</td><td>satu makhluk hidup</td><td>seekor ikan mas</td></tr><tr><td>Populasi</td><td>sekelompok individu sejenis di suatu tempat</td><td>semua ikan mas di kolam</td></tr><tr><td>Komunitas</td><td>berbagai populasi yang hidup bersama</td><td>ikan, katak, ganggang, eceng gondok</td></tr><tr><td>Ekosistem</td><td>komunitas + lingkungan abiotiknya</td><td>kolam beserta air, lumpur, dan cahaya</td></tr><tr><td>Bioma</td><td>ekosistem luas dengan iklim khas</td><td>hutan hujan tropis</td></tr></table>"
+          "html": "<p>Seekor ikan dari kolam ini dipindahkan ke ember berisi air jernih. Beberapa hari kemudian ikannya lemas, padahal ia tetap di dalam air.</p>"
         },
         {
-          "type": "text",
-          "html": "<table><tr><th>Konsep</th><th>Inti</th></tr><tr><td>Ekosistem</td><td>biotik + abiotik; individu → populasi → komunitas → ekosistem → bioma</td></tr><tr><td>Rantai makanan</td><td>produsen → konsumen → pengurai; energi berkurang 90% tiap tingkat</td></tr><tr><td>Interaksi</td><td>kompetisi, predasi, herbivori, simbiosis (mutualisme, komensalisme, parasitisme)</td></tr><tr><td>Daur</td><td>air, karbon–oksigen</td></tr><tr><td>Pelestarian</td><td>kurangi pencemaran; konservasi in situ dan ex situ; 3R</td></tr></table>"
+          "type": "tanya",
+          "html": "<p>Apa saja yang ada di kolam, tetapi tidak ada di ember?</p>"
         },
         {
-          "type": "sim",
-          "src": "sim/mangsa-pemangsa.html",
-          "title": "Populasi mangsa dan pemangsa",
-          "height": 480,
-          "caption": "Amati naik-turunnya populasi tikus dan ular. Lalu aktifkan perburuan ular: apa yang terjadi pada tikus?"
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Yang paling penting bagi kolam"
         },
         {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Petani memburu ular di sawah secara besar-besaran. Apa dampaknya?</p>",
-          "steps": [
-            "Pemangsa tikus berkurang.",
-            "Populasi tikus meningkat dan merusak padi (hama).",
-            "Keseimbangan ekosistem terganggu."
+          "type": "tebak",
+          "id": "tanpa-cahaya",
+          "question": "<p>Kolam itu ditutup rapat sampai gelap selama berbulan-bulan. Apa yang paling mungkin terjadi?</p>",
+          "options": [
+            "Hanya teratainya yang terganggu",
+            "Teratai, siput, sampai ikan ikut terganggu",
+            "Tidak ada yang berubah, karena airnya masih ada"
           ],
-          "answer": "tikus meledak, panen terancam"
+          "benar": 1,
+          "terbukti": "Tumbuhan butuh cahaya untuk membuat makanan. Kalau tumbuhan mati, hewan pemakannya kekurangan makanan dan oksigen.",
+          "meleset": "Cahaya tidak hidup, tetapi tumbuhan membutuhkannya. Kalau tumbuhan mati, hewan di kolam ikut kekurangan makanan dan oksigen."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Pilah isi kolamnya",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "kolam",
+          "title": "Hidup atau tidak hidup?",
+          "caption": "<p>Pilih yang kamu cari, lalu tekan titik di gambar.</p>",
+          "misi": [
+            {
+              "k": "hidup",
+              "t": "Temukan keenam makhluk hidup"
+            },
+            {
+              "k": "mati",
+              "t": "Temukan keempat benda tak hidup"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Sekarang buktikan tebakanmu. Tutup kolamnya dan perhatikan siapa yang terganggu lebih dulu.</p>"
+        },
+        {
+          "type": "alat",
+          "nama": "gelap",
+          "title": "Kolam tanpa cahaya",
+          "caption": "<p>Lama waktunya contoh. Yang perlu dilihat urutannya.</p>",
+          "misi": [
+            {
+              "k": "pertama",
+              "t": "Berhenti saat baru tumbuhannya yang terganggu"
+            },
+            {
+              "k": "semua",
+              "t": "Geser sampai semua penghuninya terganggu"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Yang hidup dan yang tidak, saling memengaruhi"
+        },
+        {
+          "type": "callout",
+          "variant": "definisi",
+          "title": "Ekosistem",
+          "html": "<p>Ekosistem adalah makhluk hidup di suatu tempat bersama lingkungan tak hidupnya, yang saling memengaruhi.</p>\n<ul><li><b>Komponen biotik:</b> semua makhluk hidup, termasuk jamur dan bakteri yang tidak kelihatan.</li><li><b>Komponen abiotik:</b> cahaya, suhu, air, udara, tanah, dan mineral.</li></ul>"
+        },
+        {
+          "type": "text",
+          "html": "<p>Isi ekosistem bisa dilihat dari yang paling kecil sampai yang paling lengkap.</p>"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 110\" role=\"img\" aria-label=\"Satu ikan, sekawanan ikan, ikan bersama katak, siput, dan tumbuhan, lalu semuanya beserta air, batu, dan lumpurnya\"><style>.g-tingkat-organisasi text{font-size:13px;fill:var(--ink);paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round}.g-tingkat-organisasi .b{font-weight:700}.g-tingkat-organisasi .m{fill:var(--muted)}</style><g class=\"g-tingkat-organisasi\">\n<text x=\"45\" y=\"104\" text-anchor=\"middle\" class=\"b\">Individu</text>\n<text x=\"135\" y=\"104\" text-anchor=\"middle\" class=\"b\">Populasi</text>\n<text x=\"225\" y=\"104\" text-anchor=\"middle\" class=\"b\">Komunitas</text>\n<text x=\"315\" y=\"104\" text-anchor=\"middle\" class=\"b\">Ekosistem</text>\n</g></svg>",
+          "src": "gambar/tingkat-organisasi.webp",
+          "ukuran": [
+            1080,
+            330
+          ],
+          "caption": "Seekor ikan, sekumpulan ikan sejenis, beberapa populasi yang hidup bersama, lalu komunitas beserta air, batu, dan lumpurnya."
+        },
+        {
+          "type": "text",
+          "html": "<p>Beberapa ekosistem darat dengan iklim dan tumbuhan yang mirip membentuk <b>bioma</b>, misalnya hutan hujan tropis dan gurun. Semua ekosistem di Bumi disebut <b>biosfer</b>. Tempat tinggal satu jenis makhluk hidup disebut <b>habitat</b>.</p>"
+        },
+        {
+          "type": "callout",
+          "variant": "awas",
+          "html": "<p>Populasi hanya berisi satu jenis. Ikan mas dan ikan nila di satu kolam adalah dua populasi, walaupun sama-sama ikan.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Di dunia nyata",
+          "ikon": "globe",
+          "judul": "Bentuk tubuh mengikuti tempatnya"
+        },
+        {
+          "type": "nyata",
+          "items": [
+            {
+              "judul": "Kaktus di gurun",
+              "ikon": "surya",
+              "html": "<p>Gurun sangat panas dan kering. Daun kaktus berbentuk duri, jadi air yang menguap lebih sedikit. Batangnya yang tebal menyimpan air.</p>"
+            },
+            {
+              "judul": "Teratai di kolam",
+              "ikon": "tetes",
+              "html": "<p>Di kolam, air tidak pernah kurang. Daun teratai justru lebar dan terapung, jadi menangkap banyak cahaya.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Semua burung pipit yang hidup di sebuah sawah membentuk ....",
+          "question": "<p>Di sebuah kebun ada 12 ayam, 5 kambing, 30 pohon pisang, dan 1 sumur. Banyak populasi hewan yang disebutkan adalah&nbsp;…</p>",
           "options": {
-            "A": "individu",
-            "B": "populasi",
-            "C": "komunitas",
-            "D": "ekosistem"
+            "A": "1",
+            "B": "2",
+            "C": "3",
+            "D": "17"
           },
           "answer": "B",
-          "hint": "Sejenis dan di tempat yang sama.",
-          "explanation": "Kumpulan individu sejenis di satu tempat adalah populasi."
+          "hint": "Satu populasi berisi satu jenis makhluk hidup.",
+          "explanation": "Hewannya dua jenis, ayam dan kambing, jadi ada dua populasi. Angka 17 adalah jumlah individunya, bukan jumlah populasinya."
         },
         {
           "type": "check",
-          "question": "Pada rantai makanan rumput → belalang → katak → ular, katak berperan sebagai ....",
+          "question": "<p>Manakah yang menunjukkan komponen abiotik memengaruhi komponen biotik?</p>",
           "options": {
-            "A": "produsen",
-            "B": "konsumen I",
-            "C": "konsumen II",
-            "D": "konsumen III"
+            "A": "Ulat memakan daun sampai berlubang",
+            "B": "Cacing membuat tanah menjadi gembur",
+            "C": "Kucing mengejar cicak di dinding",
+            "D": "Kecambah tumbuh pucat di tempat gelap"
           },
-          "answer": "C",
-          "hint": "Hitung dari produsen.",
-          "explanation": "Rumput produsen, belalang konsumen I, katak konsumen II, ular konsumen III."
+          "answer": "D",
+          "hint": "Cari penyebab yang tidak hidup dan akibat pada yang hidup.",
+          "explanation": "Cahaya tidak hidup, sedangkan kecambah hidup. Cacing dan tanah arahnya terbalik: yang hidup memengaruhi yang tidak hidup."
+        },
+        {
+          "type": "check",
+          "question": "<p>Semua ikan, kepiting, siput, dan lamun di sebuah teluk dihitung, tetapi suhu dan kadar garamnya tidak dicatat. Yang sedang dipelajari adalah&nbsp;…</p>",
+          "options": {
+            "A": "komunitas teluk",
+            "B": "populasi teluk",
+            "C": "ekosistem teluk",
+            "D": "bioma teluk"
+          },
+          "answer": "A",
+          "hint": "Jenisnya banyak, tetapi lingkungan tak hidupnya tidak ikut.",
+          "explanation": "Beberapa populasi yang hidup bersama adalah komunitas. Kalau suhu dan kadar garamnya ikut dipelajari, barulah disebut ekosistem."
         }
       ]
     },
     {
       "id": "rantai-jaring-makanan",
-      "title": "Rantai Makanan dan Jaring-Jaring Makanan",
+      "title": "Rantai dan Jaring Makanan",
       "kind": "simulasi",
-      "duration": "5 menit",
+      "duration": "10 menit",
+      "ringkas": "Burung pemakan gabah diusir supaya panen bertambah. Yang terjadi justru sebaliknya. Cari sebabnya di jaring makanan.",
+      "pola": "sains",
+      "sampul": "gambar/ladang-gandum.webp",
+      "skrip": "ekologi",
+      "soal": [
+        [
+          2,
+          4,
+          7,
+          10,
+          16,
+          19
+        ]
+      ],
       "blocks": [
         {
-          "type": "text",
-          "html": "<p>Ikan di kolam memerlukan air, oksigen, cahaya, dan makanan. Setiap makhluk hidup bergantung pada lingkungannya. <b>Ekosistem</b> adalah sistem tempat terjadi hubungan timbal balik antara makhluk hidup dan lingkungannya; ilmu yang mempelajarinya disebut <b>ekologi</b>.</p>"
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Burung kecil yang dianggap hama"
+        },
+        {
+          "type": "image",
+          "src": "gambar/ladang-gandum.webp",
+          "alt": "Kawanan burung gereja di pagar dan di atas ladang gandum yang siap panen",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
         },
         {
           "type": "text",
-          "html": "<p><b>Rantai makanan</b> adalah peristiwa makan dan dimakan dengan urutan tertentu, misalnya padi → tikus → ular → elang. Beberapa rantai makanan yang saling berhubungan membentuk <b>jaring-jaring makanan</b>. Panah menunjukkan arah aliran energi.</p>"
+          "html": "<p>Burung gereja memakan biji gandum. Kelihatannya mudah: tanpa burung, panen bertambah. Sebuah negara pernah mencobanya.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Mengapa mengusir satu jenis burung bisa mengubah seluruh ladang?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Cerita penemuannya",
+          "ikon": "cerita",
+          "judul": "Ketika burung gereja diburu"
+        },
+        {
+          "type": "cerita",
+          "panel": [
+            {
+              "judul": "1958 · Tiongkok",
+              "src": "gambar/cerita-usir.webp",
+              "alt": "Ilustrasi dua orang memukul panci di tepi ladang sementara kawanan burung terbang",
+              "ukuran": [
+                600,
+                400
+              ],
+              "html": "<p>Burung gereja masuk daftar hama. Warga diminta memburunya bersama-sama, dan sekitar dua miliar ekor mati.</p>"
+            },
+            {
+              "judul": "1959 · Tiongkok",
+              "src": "gambar/cerita-belalang.webp",
+              "alt": "Ilustrasi belalang di batang gandum yang bulirnya tinggal sedikit",
+              "ukuran": [
+                600,
+                400
+              ],
+              "html": "<p>Kelaparan besar mulai terjadi dan berlangsung sampai 1961. Burung gereja memang makan biji, tetapi anak-anaknya diberi makan serangga hama. Menurut sebuah penelitian, hilangnya burung ini menjelaskan hampir seperlima penurunan panen.</p>"
+            },
+            {
+              "judul": "1960 · Tiongkok",
+              "src": "gambar/ladang-gandum.webp",
+              "alt": "Ilustrasi burung gereja kembali di pagar ladang gandum",
+              "ukuran": [
+                720,
+                380
+              ],
+              "html": "<p>Burung gereja dicoret dari daftar hama.</p>"
+            }
+          ],
+          "sumber": "Sumber: <a href=\"https://epic.uchicago.edu/insights/campaigning-for-extinction-eradication-of-sparrows-and-the-great-famine-in-china/\">Institut Kebijakan Energi Universitas Chicago</a>. Kelaparan itu punya beberapa penyebab lain."
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Kalau elangnya yang hilang"
+        },
+        {
+          "type": "tebak",
+          "id": "tanpa-elang",
+          "question": "<p>Elang memangsa burung gereja, tikus, dan ular. Kalau elang hilang dari ladang, jumlah burung gereja mula-mula akan&nbsp;…</p>",
+          "options": [
+            "bertambah",
+            "berkurang",
+            "tetap"
+          ],
+          "benar": 0,
+          "terbukti": "Pemangsanya hilang, jadi lebih banyak burung gereja yang bertahan hidup.",
+          "meleset": "Elang tidak memberi makan burung gereja, tetapi memangsanya. Tanpa elang, lebih banyak burung gereja yang bertahan hidup."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Hilangkan satu, lihat yang lain",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "jaring",
+          "title": "Jaring makanan di ladang",
+          "caption": "<p>Segitiga hijau berarti cenderung bertambah, jingga berarti berkurang. Ini perkiraan akibat awalnya.</p>",
+          "misi": [
+            {
+              "k": "gereja",
+              "t": "Hilangkan burung gereja, lalu lihat belalangnya"
+            },
+            {
+              "k": "tikus",
+              "t": "Cari makhluk yang kalau hilang membuat tikus bertambah"
+            },
+            {
+              "k": "ulat",
+              "t": "Cari makhluk yang kalau hilang membuat ulat kehilangan semua makanannya"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Panahnya mengikuti energi"
         },
         {
           "type": "callout",
-          "variant": "awas",
-          "title": "Ketika daur terganggu",
-          "html": "<p>Pembakaran bahan bakar fosil dan penebangan hutan menambah CO₂ di udara lebih cepat daripada yang dapat diserap tumbuhan. Inilah salah satu penyebab pemanasan global.</p>"
+          "variant": "definisi",
+          "title": "Siapa makan siapa",
+          "html": "<p><b>Rantai makanan</b> adalah satu jalur makan. <b>Jaring makanan</b> adalah banyak rantai yang saling bersambung. Panahnya mengarah ke yang memakan.</p>"
+        },
+        {
+          "type": "text",
+          "html": "<table><thead><tr><th>Peran</th><th>Cara mendapat makanan</th><th>Contoh</th></tr></thead><tbody><tr><td>Produsen</td><td>Membuat sendiri dengan cahaya</td><td>Gandum, ganggang</td></tr><tr><td>Konsumen I</td><td>Makan produsen</td><td>Belalang, tikus</td></tr><tr><td>Konsumen II</td><td>Makan konsumen I</td><td>Laba-laba, kadal</td></tr><tr><td>Detritivor</td><td>Makan sisa dan bangkai</td><td>Cacing tanah</td></tr><tr><td>Pengurai</td><td>Menguraikan sisa menjadi mineral</td><td>Jamur, bakteri</td></tr></tbody></table>\n<p>Hewan pemakan tumbuhan disebut <b>herbivor</b>, pemakan hewan <b>karnivor</b>, dan pemakan keduanya <b>omnivor</b>. Mineral dari pengurai diserap lagi oleh akar tumbuhan.</p>"
+        },
+        {
+          "type": "example",
+          "title": "Peran yang bisa berubah",
+          "question": "<p>Di ladang tadi, burung gereja makan gandum, serangga, dan laba-laba. Konsumen tingkat berapa burung itu?</p>",
+          "steps": [
+            "Di rantai gandum → burung gereja, ia konsumen I.",
+            "Di rantai gandum → belalang → burung gereja, ia konsumen II.",
+            "Di rantai gandum → belalang → laba-laba → burung gereja, ia konsumen III."
+          ],
+          "answer": "Tergantung rantainya. Karena makan tumbuhan dan hewan, burung gereja omnivor."
+        },
+        {
+          "type": "text",
+          "html": "<p>Makin banyak pilihan makanan, makin mudah penghuni ekosistem bertahan saat satu jenis hilang.</p>"
         },
         {
           "type": "callout",
           "variant": "info",
-          "title": "Racun yang menumpuk di rantai makanan",
-          "html": "<p>Pestisida yang tidak terurai ikut termakan dari satu tingkat trofik ke tingkat berikutnya dan menumpuk di tubuh konsumen puncak (biomagnifikasi). Karena itu elang atau manusia dapat terkena dampak terbesar.</p>"
+          "title": "Catatan buku",
+          "html": "<p>Gambar 6.4 halaman 166 menaruh <b>tikus</b> di antara belalang dan ular, sedangkan teks halaman 167 menyebut <b>katak</b>. Keduanya bisa terjadi: tikus dan katak sama-sama bisa makan belalang dan dimakan ular.</p>"
         },
         {
-          "type": "callout",
-          "variant": "awas",
-          "title": "Kesalahan yang sering terjadi",
-          "html": "<ul><li>Panah rantai makanan dibalik (dari pemakan ke yang dimakan).</li><li>Menyamakan populasi dengan komunitas.</li><li>Menganggap energi didaur seperti materi (energi mengalir satu arah dan hilang sebagai panas).</li></ul>"
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
-          "type": "sim",
-          "src": "sim/jaring-makanan.html",
-          "title": "Jaring-jaring makanan",
-          "height": 520,
-          "caption": "Hilangkan ular, lalu hilangkan tikus. Makhluk hidup mana yang paling terdampak? Mengapa jaring-jaring lebih stabil daripada satu rantai makanan?"
+          "type": "check",
+          "question": "<p>Di halaman rumah: bunga sepatu → kupu-kupu → belalang sembah → tokek. Konsumen II di rantai ini adalah&nbsp;…</p>",
+          "options": {
+            "A": "bunga sepatu",
+            "B": "kupu-kupu",
+            "C": "belalang sembah",
+            "D": "tokek"
+          },
+          "answer": "C",
+          "hint": "Yang pertama makan adalah konsumen I.",
+          "explanation": "Kupu-kupu mengisap madu bunga, jadi konsumen I. Belalang sembah memangsa kupu-kupu, jadi konsumen II. Tokek konsumen III."
         },
         {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Energi pada padi 50.000 kJ. Berapa energi yang sampai ke ular pada rantai padi → tikus → ular?</p>",
-          "steps": [
-            "Tikus: 10% × 50.000 = 5.000 kJ.",
-            "Ular: 10% × 5.000 = 500 kJ."
-          ],
-          "answer": "500 kJ"
+          "type": "check",
+          "question": "<p>Di jaring makanan ladang tadi, semua belalang mati karena penyakit. Yang paling terancam adalah&nbsp;…</p>",
+          "options": {
+            "A": "laba-laba",
+            "B": "burung gereja",
+            "C": "tikus",
+            "D": "elang"
+          },
+          "answer": "A",
+          "hint": "Cari hewan yang hanya punya satu panah masuk, yaitu dari belalang.",
+          "explanation": "Di jaring itu, laba-laba hanya makan belalang. Burung gereja masih punya gandum, ulat, dan laba-laba, sedangkan tikus dan elang tidak makan belalang."
+        },
+        {
+          "type": "check",
+          "question": "<p>Semua jamur dan bakteri di sebuah hutan dibayangkan berhenti bekerja. Yang akan terjadi adalah&nbsp;…</p>",
+          "options": {
+            "A": "daun gugur lebih cepat menjadi tanah",
+            "B": "tumbuhan mendapat lebih banyak mineral",
+            "C": "tidak ada perubahan karena ukurannya kecil",
+            "D": "sisa makhluk hidup menumpuk dan tanah kekurangan mineral"
+          },
+          "answer": "D",
+          "hint": "Pikirkan apa yang biasanya mereka kerjakan pada daun gugur.",
+          "explanation": "Pengurai mengembalikan mineral ke tanah. Tanpa mereka, mineral terkunci di dalam sisa yang menumpuk."
         }
       ]
     },
     {
       "id": "piramida-ekologi-aliran-energi",
-      "title": "Piramida Ekologi dan Efisiensi Aliran Energi 10%",
-      "kind": "latihan",
-      "duration": "3 menit",
+      "title": "Energi yang Hilang di Tiap Tingkat",
+      "kind": "simulasi",
+      "duration": "11 menit",
+      "ringkas": "Ikan kecil ada ribuan, ikan besar hanya beberapa. Geser energinya dan cari sebabnya.",
+      "pola": "sains",
+      "sampul": "gambar/laut.webp",
+      "skrip": "ekologi",
+      "soal": [
+        [
+          9,
+          17,
+          18
+        ]
+      ],
       "blocks": [
         {
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Mengapa ikan besar selalu sedikit?"
+        },
+        {
           "type": "image",
-          "src": "gambar/piramida-energi.svg",
-          "alt": "Piramida energi 10.000 kJ pada produsen menjadi 1.000, 100, lalu 10 kJ pada konsumen III",
-          "width": 560,
-          "caption": "Energi berkurang di setiap tingkat trofik."
+          "src": "gambar/laut.webp",
+          "alt": "Seekor tongkol besar dan kawanan ratusan ikan kecil di laut",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Penyelam sering melihat kawanan teri yang tidak terhitung. Tongkol yang memangsanya jauh lebih jarang, padahal makanannya kelihatan melimpah.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Kalau makanannya sebanyak itu, mengapa tongkolnya tidak ikut banyak?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Energi yang diteruskan"
+        },
+        {
+          "type": "tebak",
+          "id": "energi-sampai",
+          "question": "<p>Teri memakan zooplankton. Dari energi yang tersimpan di zooplankton, kira-kira berapa yang akhirnya tersimpan di tubuh teri?</p>",
+          "options": [
+            "Hampir semuanya",
+            "Kira-kira separuh",
+            "Kira-kira sepersepuluh"
+          ],
+          "benar": 2,
+          "terbukti": "Rata-rata hanya sekitar 10% yang tersimpan di tingkat berikutnya. Sisanya terpakai atau terbuang.",
+          "meleset": "Jauh lebih sedikit. Rata-rata hanya sekitar 10%, karena sebagian besar energi terpakai untuk hidup atau terbuang."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Susun piramidanya",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "piramida",
+          "title": "Dari fitoplankton sampai tongkol",
+          "caption": "<p>Panjang batang sebanding dengan energinya. Ukuran hewannya tidak sebanding.</p>",
+          "misi": [
+            {
+              "k": "sepuluh",
+              "t": "Buat 10% energi diteruskan di setiap tingkat"
+            },
+            {
+              "k": "banyak",
+              "t": "Buat lebih dari 300&nbsp;kJ sampai ke tongkol"
+            },
+            {
+              "k": "sedikit",
+              "t": "Buat kurang dari 5&nbsp;kJ sampai ke tongkol"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Sepersepuluh setiap naik satu tingkat"
         },
         {
           "type": "callout",
-          "variant": "info",
-          "title": "Konsep Esensial",
-          "html": "<p>Piramida jumlah, piramida biomassa, dan piramida energi; mengapa energi berkurang 90% di tiap tingkatan trofik.</p>"
+          "variant": "rumus",
+          "title": "Aturan 10%",
+          "html": "\\[\\text{energi tingkat berikutnya} \\approx \\frac{10}{100} \\times \\text{energi tingkat ini}\\]\n<p>Ini nilai <a href=\"https://education.nationalgeographic.org/resource/energy-flow-and-10-percent-rule/\">rata-rata</a>. Di alam angkanya berbeda-beda.</p>"
+        },
+        {
+          "type": "text",
+          "html": "<p>Urutan makan disebut <b>tingkat trofik</b>. Produsen ada di tingkat 1, konsumen I di tingkat 2, dan seterusnya. Bila digambar bertumpuk, energinya membentuk <b>piramida energi</b> yang selalu mengecil ke atas.</p>\n<p>Ke mana energi yang lain?</p>\n<ul><li>Ada bagian yang tidak dimakan, misalnya tulang.</li><li>Ada yang tidak tercerna dan menjadi kotoran.</li><li>Banyak yang terpakai untuk hidup dan bergerak, lalu keluar sebagai panas.</li></ul>"
         },
         {
           "type": "example",
-          "title": "Contoh Soal: Aliran Energi pada Piramida Biomassa dan Rantai Makanan",
-          "question": "<p>Dalam suatu ekosistem padang rumput, produsen (rumput) mengikat energi matahari sebesar 20.000 kJ. Berdasarkan hukum efisiensi transfer energi Lindeman (hukum 10%), hitung energi yang diterima oleh konsumen primer (belalang) dan konsumen tersier (elang)!</p>",
+          "title": "Contoh soal",
+          "question": "<p>Lamun di sebuah teluk menyimpan 80.000&nbsp;kJ. Lamun dimakan penyu, dan penyu dimakan hiu. Dengan aturan 10%, berapa energi yang sampai ke hiu?</p>",
           "steps": [
-            "Pahami hukum transfer energi 10%: Rata-rata hanya sekitar 10% energi dari suatu tingkat trofik yang berhasil ditransfer dan diubah menjadi biomassa pada tingkat trofik berikutnya (90% hilang sebagai panas respirasi dan ekskresi).",
-            "Tingkat Trofik 1 (Produsen - Rumput): Energi = 20.000 kJ.",
-            "Tingkat Trofik 2 (Konsumen Primer - Belalang): Energi = 10% × 20.000 kJ = 2.000 kJ.",
-            "Tingkat Trofik 3 (Konsumen Sekunder - Katak): Energi = 10% × 2.000 kJ = 200 kJ.",
-            "Tingkat Trofik 4 (Konsumen Tersier - Elang): Energi = 10% × 200 kJ = 20 kJ."
+            "Ke penyu: \\(80.000 \\times \\dfrac{10}{100} = 8.000\\) kJ.",
+            "Ke hiu: \\(8.000 \\times \\dfrac{10}{100} = 800\\) kJ."
           ],
-          "answer": "Konsumen primer (belalang) menerima 2.000 kJ dan konsumen tersier (elang) hanya menerima 20 kJ energi."
+          "answer": "800&nbsp;kJ, seperseratus energi di lamun."
+        },
+        {
+          "type": "example",
+          "title": "Contoh soal",
+          "question": "<p>Laba-laba di kebun teh menerima 45&nbsp;kJ dari belalang. Berapa energi yang harus ada di daun teh?</p>",
+          "steps": [
+            "Turun satu tingkat berarti dikali 10. Di belalang: \\(45 \\times 10 = 450\\) kJ.",
+            "Di daun teh: \\(450 \\times 10 = 4.500\\) kJ."
+          ],
+          "answer": "4.500&nbsp;kJ."
+        },
+        {
+          "type": "callout",
+          "variant": "awas",
+          "html": "<p>Energi yang \"hilang\" tidak lenyap. Sisa dan kotoran masih dimakan pengurai, dan akhirnya semuanya menjadi panas. Panas tidak bisa dipakai tumbuhan untuk membuat makanan, jadi ekosistem terus membutuhkan cahaya Matahari.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Di dunia nyata",
+          "ikon": "globe",
+          "judul": "Makan lebih rendah, lebih hemat"
+        },
+        {
+          "type": "nyata",
+          "items": [
+            {
+              "judul": "Jagung dan daging",
+              "ikon": "keranjang",
+              "html": "<p>Energi dari ladang jagung yang dimakan langsung bisa memberi makan lebih banyak orang daripada kalau jagungnya dipakai memberi makan ternak dulu.</p>"
+            },
+            {
+              "judul": "Rantai yang pendek",
+              "ikon": "rantai",
+              "html": "<p>Kebanyakan ekosistem hanya sanggup menghidupi <a href=\"https://education.nationalgeographic.org/resource/energy-flow-and-10-percent-rule/\">paling banyak lima tingkat</a>, karena energinya sudah terlalu sedikit untuk satu tingkat lagi.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Produsen di sebuah danau menyimpan 70.000&nbsp;kJ. Dengan aturan 10%, energi di konsumen I adalah&nbsp;…</p>",
+          "options": {
+            "A": "700&nbsp;kJ",
+            "B": "7.000&nbsp;kJ",
+            "C": "63.000&nbsp;kJ",
+            "D": "70.000&nbsp;kJ"
+          },
+          "answer": "B",
+          "hint": "Dari produsen ke konsumen I hanya naik satu tingkat.",
+          "explanation": "\\(70.000 \\times \\dfrac{10}{100} = 7.000\\) kJ. Angka 63.000&nbsp;kJ adalah yang tidak diteruskan."
+        },
+        {
+          "type": "check",
+          "question": "<p>Rantai mana yang memberi elang laut energi paling banyak, kalau energi produsennya sama?</p>",
+          "options": {
+            "A": "Ganggang → udang kecil → ikan kecil → ikan besar → elang laut",
+            "B": "Ganggang → udang kecil → ikan kecil → elang laut",
+            "C": "Ganggang → ikan pemakan ganggang → elang laut",
+            "D": "Semua rantai memberi energi yang sama"
+          },
+          "answer": "C",
+          "hint": "Hitung berapa kali energinya dibagi sepuluh.",
+          "explanation": "Di rantai terpendek energinya hanya dibagi sepuluh dua kali. Di rantai lain tiga dan empat kali."
+        },
+        {
+          "type": "check",
+          "question": "<p>Kuda laut memakan udang kecil. Sebagian energi dari udang itu keluar sebagai panas. Panas itu berasal dari&nbsp;…</p>",
+          "options": {
+            "A": "gerak dan pernapasan tubuh kuda laut",
+            "B": "cahaya yang dipantulkan sisiknya",
+            "C": "bagian udang yang menjadi tubuh kuda laut",
+            "D": "air laut yang diminumnya"
+          },
+          "answer": "A",
+          "hint": "Untuk apa tubuh memakai energi makanan setiap hari?",
+          "explanation": "Bernapas, bergerak, dan menjaga tubuh tetap hidup memakai energi, dan akhirnya energi itu keluar sebagai panas."
         }
       ]
     },
     {
       "id": "interaksi-simbiosis",
-      "title": "Pola Interaksi Antarorganisme: Simbiosis, Predasi, dan Kompetisi",
-      "kind": "artikel",
-      "duration": "2 menit",
+      "title": "Hubungan Antarmakhluk",
+      "kind": "simulasi",
+      "duration": "9 menit",
+      "ringkas": "Ikan badut tinggal di antara tentakel beracun. Tentukan siapa untung dan siapa rugi di enam pasangan lain.",
+      "pola": "sains",
+      "sampul": "gambar/anemon.webp",
+      "skrip": "ekologi",
+      "soal": [
+        [
+          5,
+          8,
+          12
+        ]
+      ],
       "blocks": [
         {
-          "type": "text",
-          "html": "<p><b>Pola Interaksi Antarorganisme: Simbiosis, Predasi, dan Kompetisi</b>: Simbiosis mutualisme, komensalisme, parasitisme, antibiosis; kompetisi intraspesifik vs interspesifik.</p>"
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Rumah yang menyengat"
+        },
+        {
+          "type": "image",
+          "src": "gambar/anemon.webp",
+          "alt": "Ikan badut di antara tentakel anemon, dan ikan yang lebih besar di kejauhan",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
         },
         {
           "type": "text",
-          "html": "<table><tr><th>Interaksi</th><th>Arti</th><th>Contoh</th></tr><tr><td>Kompetisi</td><td>bersaing memperebutkan sumber daya yang sama dan terbatas</td><td>padi dan rumput liar berebut hara</td></tr><tr><td>Predasi</td><td>pemangsa memakan mangsa</td><td>ular memangsa tikus</td></tr><tr><td>Herbivori</td><td>hewan memakan tumbuhan</td><td>belalang memakan daun</td></tr><tr><td>Mutualisme</td><td>saling menguntungkan</td><td>kupu-kupu dan bunga</td></tr><tr><td>Komensalisme</td><td>satu untung, lainnya tidak untung dan tidak rugi</td><td>anggrek menempel pada pohon</td></tr><tr><td>Parasitisme</td><td>satu untung, inangnya rugi</td><td>benalu pada pohon, cacing perut pada manusia</td></tr></table>"
+          "html": "<p>Tentakel anemon laut menyengat ikan yang menyentuhnya. Ikan badut justru tinggal di sana, dan bertelur tepat di sampingnya.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Apa yang didapat ikan badut, dan apa yang didapat anemon?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Untung sebelah atau untung berdua?"
+        },
+        {
+          "type": "tebak",
+          "id": "badut-anemon",
+          "question": "<p>Bagaimana hubungan ikan badut dan anemon?</p>",
+          "options": [
+            "Hanya ikan badut yang untung",
+            "Ikan badut untung, anemon dirugikan",
+            "Keduanya untung"
+          ],
+          "benar": 2,
+          "terbukti": "Anemon melindungi ikan badut. Ikan badut mengusir ikan pemakan anemon, dan kotorannya menjadi pupuk bagi anemon.",
+          "meleset": "Anemon juga untung. Ikan badut mengusir ikan pemakan anemon, dan kotorannya menjadi pupuk bagi anemon."
+        },
+        {
+          "type": "text",
+          "html": "<p>Ikan badut tidak tersengat karena tubuhnya <a href=\"https://marinesanctuary.org/blog/sea-anemone-and-clownfish/\">dilapisi lendir pelindung</a>.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Siapa untung, siapa rugi?",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "hubungan",
+          "title": "Enam pasangan",
+          "caption": "<p>Pilih akibatnya bagi masing-masing. Nama hubungannya muncul setelah keduanya tepat.</p>",
+          "misi": [
+            {
+              "k": "satu",
+              "t": "Selesaikan satu pasangan"
+            },
+            {
+              "k": "semua",
+              "t": "Selesaikan keenam pasangan"
+            },
+            {
+              "k": "sempurna",
+              "t": "Selesaikan semuanya tanpa meleset"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Beri tanda untuk setiap pihak"
+        },
+        {
+          "type": "text",
+          "html": "<p>Hubungan dua makhluk hidup bisa dikenali dari akibatnya. Tanda tambah berarti untung, minus berarti rugi, dan nol berarti tidak terpengaruh.</p>\n<table><thead><tr><th>Hubungan</th><th>Tanda</th><th>Contoh</th></tr></thead><tbody><tr><td>Mutualisme</td><td>\\(+\\ +\\)</td><td>Jalak dan kerbau</td></tr><tr><td>Komensalisme</td><td>\\(+\\ 0\\)</td><td>Paku sarang burung di pohon</td></tr><tr><td>Parasitisme</td><td>\\(+\\ -\\)</td><td>Kutu daun di cabai</td></tr><tr><td>Predasi</td><td>\\(+\\ -\\)</td><td>Kadal memangsa belalang</td></tr><tr><td>Kompetisi</td><td>\\(-\\ -\\)</td><td>Dua bibit di pot sempit</td></tr></tbody></table>\n<p>Tiga yang pertama disebut <b>simbiosis</b>, karena keduanya hidup bersama dalam waktu lama.</p>"
         },
         {
           "type": "callout",
-          "variant": "info",
-          "title": "Konsep Esensial",
-          "html": "<p>Simbiosis mutualisme, komensalisme, parasitisme, antibiosis; kompetisi intraspesifik vs interspesifik.</p>"
+          "variant": "awas",
+          "html": "<p>Parasitisme dan predasi sama-sama \\(+\\ -\\). Bedanya, parasit menumpang dan biasanya tidak langsung membunuh inangnya. Pemangsa membunuh lalu memakannya.</p>"
+        },
+        {
+          "type": "text",
+          "html": "<p>Kompetisi terjadi kalau yang dibutuhkan sama dan jumlahnya terbatas. Pesaingnya bisa sejenis, misalnya dua ayam jago berebut kandang. Bisa juga berbeda jenis, misalnya kambing dan kelinci di padang yang sama.</p>"
+        },
+        {
+          "type": "example",
+          "title": "Menentukan hubungan",
+          "question": "<p>Tali putri melilit tanaman pagar dan mengisap makanannya. Tanaman pagarnya menguning. Apa hubungan keduanya?</p>",
+          "steps": [
+            "Tali putri mendapat makanan: untung.",
+            "Tanaman pagar kehilangan makanan: rugi.",
+            "Tali putri menempel lama dan tidak memakan habis inangnya."
+          ],
+          "answer": "Parasitisme."
+        },
+        {
+          "type": "bagian",
+          "nama": "Di dunia nyata",
+          "ikon": "globe",
+          "judul": "Pupuk dari bakteri"
+        },
+        {
+          "type": "nyata",
+          "items": [
+            {
+              "judul": "Rhizobium di akar kacang",
+              "ikon": "tunas",
+              "html": "<p>Bintil di akar kacang tanah berisi bakteri <i>Rhizobium</i>. Bakteri mengikat nitrogen udara menjadi bentuk yang bisa dipakai tanaman, dan tanaman memberinya gula.</p>"
+            },
+            {
+              "judul": "Kacang sebagai tanaman selingan",
+              "ikon": "kalender",
+              "html": "<p>Petani sering menanam kacang bergantian dengan jagung. Sisa akar kacang membuat tanahnya lebih kaya nitrogen.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Hubungan antara lebah dan bunga merupakan simbiosis ....",
+          "question": "<p>Semut menjaga kutu daun dari kumbang pemangsa, lalu menjilat cairan manis yang dikeluarkan kutu. Hubungan semut dan kutu daun adalah&nbsp;…</p>",
           "options": {
-            "A": "parasitisme",
-            "B": "komensalisme",
-            "C": "mutualisme",
-            "D": "kompetisi"
+            "A": "predasi",
+            "B": "parasitisme",
+            "C": "komensalisme",
+            "D": "mutualisme"
+          },
+          "answer": "D",
+          "hint": "Tulis tanda untuk semut, lalu untuk kutu daun.",
+          "explanation": "Semut mendapat cairan manis dan kutu daun terlindungi. Keduanya untung. Hubungan kutu daun dengan tanamannya tetap parasitisme."
+        },
+        {
+          "type": "check",
+          "question": "<p>Dua hubungan ini sama-sama bertanda \\(+\\ -\\): nyamuk mengisap darah sapi, dan cicak memakan nyamuk. Yang membedakannya adalah&nbsp;…</p>",
+          "options": {
+            "A": "nyamuk lebih kecil daripada sapi",
+            "B": "sapi tetap hidup, sedangkan nyamuknya mati dimakan",
+            "C": "sapi juga mendapat untung dari nyamuk",
+            "D": "cicak dan nyamuk hidup bersama dalam waktu lama"
+          },
+          "answer": "B",
+          "hint": "Bandingkan nasib pihak yang rugi.",
+          "explanation": "Nyamuk mengambil sedikit darah tanpa membunuh sapi, seperti parasit. Cicak membunuh dan memakan nyamuk, jadi itu predasi."
+        },
+        {
+          "type": "check",
+          "question": "<p>Kompetisi paling mungkin terjadi antara&nbsp;…</p>",
+          "options": {
+            "A": "burung hantu yang makan malam hari dan elang yang makan siang hari di hutan berbeda",
+            "B": "ulat pemakan daun dan jamur pengurai kayu",
+            "C": "dua jenis burung yang memakan biji yang sama di kebun kecil",
+            "D": "kupu-kupu pengisap madu dan bunga yang dikunjunginya"
           },
           "answer": "C",
-          "hint": "Siapa yang diuntungkan?",
-          "explanation": "Lebah mendapat nektar, bunga terbantu penyerbukannya: saling menguntungkan."
+          "hint": "Cari dua makhluk yang membutuhkan hal yang sama di tempat yang sama.",
+          "explanation": "Biji di kebun kecil terbatas dan kedua burung membutuhkannya, jadi masing-masing mendapat lebih sedikit."
         }
       ]
     },
     {
       "id": "daur-biogeokimia-dasar",
-      "title": "Daur Biogeokimia: Daur Air dan Daur Karbon-Oksigen",
-      "kind": "latihan",
-      "duration": "2 menit",
+      "title": "Daur Air, Karbon, dan Nitrogen",
+      "kind": "simulasi",
+      "duration": "9 menit",
+      "ringkas": "Setumpuk kayu bakar tinggal segenggam abu. Ikuti satu atom karbonnya sampai ke tubuh hewan.",
+      "pola": "sains",
+      "sampul": "gambar/api-unggun.webp",
+      "skrip": "ekologi",
+      "soal": [
+        [
+          11
+        ]
+      ],
       "blocks": [
         {
-          "type": "text",
-          "html": "<p>Zat-zat di alam seperti air, karbon, oksigen, dan nitrogen terus berputar antara makhluk hidup dan lingkungannya. Perputaran ini disebut <b>daur biogeokimia</b>.</p>"
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Kayunya pergi ke mana?"
         },
         {
           "type": "image",
-          "src": "gambar/daur-karbon.svg",
-          "alt": "Tumbuhan menyerap CO2 dan melepas O2; hewan dan manusia bernapas mengeluarkan CO2; pengurai dan pembakaran juga melepas CO2",
-          "width": 560,
-          "caption": "Daur karbon dan oksigen saling berkaitan."
+          "src": "gambar/api-unggun.webp",
+          "alt": "Dua anak duduk di dekat api unggun saat senja, dengan tumpukan kayu di samping mereka",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Malam itu setumpuk kayu habis dibakar. Paginya yang tersisa hanya segenggam abu, jauh lebih ringan daripada kayunya.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Sebagian besar kayu itu ada di mana sekarang?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Dari mana kayu itu berasal?"
+        },
+        {
+          "type": "tebak",
+          "id": "asal-kayu",
+          "question": "<p>Kayu tersusun terutama dari karbon, hidrogen, dan oksigen. Dari mana pohon mendapat karbonnya?</p>",
+          "options": [
+            "Dari tanah, lewat akar",
+            "Dari udara, lewat daun",
+            "Dari cahaya Matahari"
+          ],
+          "benar": 1,
+          "terbukti": "Daun menyerap karbon dioksida dari udara. Saat kayunya dibakar, karbon itu kembali ke udara.",
+          "meleset": "Daun menyerap karbon dioksida dari udara. Cahaya memberi energi, bukan bahan. Saat kayu dibakar, karbonnya kembali ke udara."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Ikuti satu atom karbon",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "karbon",
+          "title": "Perjalanan karbon",
+          "caption": "<p>Pilih langkah berikutnya. Atomnya tidak pernah hilang, hanya berpindah tempat.</p>",
+          "misi": [
+            {
+              "k": "hewan",
+              "t": "Dari udara, lewat tumbuhan dan hewan, lalu kembali ke udara"
+            },
+            {
+              "k": "pengurai",
+              "t": "Kembali ke udara lewat bakteri dan jamur"
+            },
+            {
+              "k": "fosil",
+              "t": "Kembali ke udara lewat batu bara yang dibakar"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Berputar, tidak habis"
+        },
+        {
+          "type": "text",
+          "html": "<p>Jadi, sebagian besar kayu bakar itu sekarang ada di udara sebagai karbon dioksida dan uap air. Yang tertinggal hanya mineralnya, yaitu abu.</p>"
+        },
+        {
+          "type": "callout",
+          "variant": "definisi",
+          "title": "Daur karbon dan oksigen",
+          "html": "<p>Fotosintesis mengambil karbon dioksida dari udara dan melepas oksigen. Pernapasan, penguraian, dan pembakaran melakukan kebalikannya: memakai oksigen dan mengembalikan karbon dioksida.</p>"
+        },
+        {
+          "type": "text",
+          "html": "<p>Batu bara dan minyak bumi menyimpan karbon selama jutaan tahun. Manusia melepasnya dalam waktu singkat.</p>"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 240\" role=\"img\" aria-label=\"Air menguap dari laut, uap keluar dari daun, uap mengembun menjadi awan, hujan turun, lalu air mengalir dan meresap kembali ke laut\"><style>.g-daur-air text{font-size:13px;fill:var(--ink);paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round}.g-daur-air .b{font-weight:700}.g-daur-air .m{fill:var(--muted)}</style><g class=\"g-daur-air\">\n<path d=\"M60 50a12 12 0 0 1 4-23a17 17 0 0 1 32-6a13 13 0 0 1 22 9a10 10 0 0 1 2 20z\" fill=\"#fff\" stroke=\"#8fa3b8\" stroke-width=\"2\"/>\n<path d=\"M262 44a12 12 0 0 1 4-23a17 17 0 0 1 32-6a13 13 0 0 1 22 9a10 10 0 0 1 2 20z\" fill=\"#fff\" stroke=\"#8fa3b8\" stroke-width=\"2\"/>\n<path d=\"M262 50l-4 12\" stroke=\"var(--w-d)\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M275 55l-4 12\" stroke=\"var(--w-d)\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M288 50l-4 12\" stroke=\"var(--w-d)\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M301 55l-4 12\" stroke=\"var(--w-d)\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M314 50l-4 12\" stroke=\"var(--w-d)\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<path d=\"M40 108L44.6 72.9\" fill=\"none\" stroke=\"var(--surface)\" stroke-width=\"8\"/><path d=\"M46 62L50.5 73.7L38.6 72.1Z\" fill=\"var(--surface)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\"/><path d=\"M40 108L44.6 72.9\" fill=\"none\" stroke=\"var(--w-d)\" stroke-width=\"4\"/><path d=\"M46 62L50.5 73.7L38.6 72.1Z\" fill=\"var(--w-d)\"/>\n<path d=\"M66 108L73.7 72.7\" fill=\"none\" stroke=\"var(--surface)\" stroke-width=\"8\"/><path d=\"M76 62L79.5 74.0L67.8 71.5Z\" fill=\"var(--surface)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\"/><path d=\"M66 108L73.7 72.7\" fill=\"none\" stroke=\"var(--w-d)\" stroke-width=\"4\"/><path d=\"M76 62L79.5 74.0L67.8 71.5Z\" fill=\"var(--w-d)\"/>\n<path d=\"M128 56L122.6 44.0\" fill=\"none\" stroke=\"var(--surface)\" stroke-width=\"8\"/><path d=\"M118 34L128.0 41.5L117.1 46.5Z\" fill=\"var(--surface)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\"/><path d=\"M128 56L122.6 44.0\" fill=\"none\" stroke=\"var(--w-d)\" stroke-width=\"4\"/><path d=\"M118 34L128.0 41.5L117.1 46.5Z\" fill=\"var(--w-d)\"/>\n<path d=\"M142 22Q196 8 237.6 22.4\" fill=\"none\" stroke=\"var(--surface)\" stroke-width=\"8\"/><path d=\"M248 26L235.6 28.1L239.6 16.7Z\" fill=\"var(--surface)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\"/><path d=\"M142 22Q196 8 237.6 22.4\" fill=\"none\" stroke=\"var(--w-d)\" stroke-width=\"4\"/><path d=\"M248 26L235.6 28.1L239.6 16.7Z\" fill=\"var(--w-d)\"/>\n<path d=\"M250 132Q190 150 109.0 146.5\" fill=\"none\" stroke=\"var(--surface)\" stroke-width=\"8\"/><path d=\"M98 146L109.3 140.5L108.7 152.5Z\" fill=\"var(--surface)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\"/><path d=\"M250 132Q190 150 109.0 146.5\" fill=\"none\" stroke=\"var(--w-d)\" stroke-width=\"4\"/><path d=\"M98 146L109.3 140.5L108.7 152.5Z\" fill=\"var(--w-d)\"/>\n<text x=\"52\" y=\"126\" text-anchor=\"middle\" class=\"b\">1 menguap</text>\n<text x=\"140\" y=\"66\" text-anchor=\"middle\" class=\"b\">2 transpirasi</text>\n<text x=\"92\" y=\"14\" text-anchor=\"middle\" class=\"b\">3 mengembun</text>\n<text x=\"300\" y=\"82\" text-anchor=\"middle\" class=\"b\">4 hujan</text>\n<text x=\"196\" y=\"166\" text-anchor=\"middle\" class=\"b\">5 meresap dan mengalir</text>\n</g></svg>",
+          "src": "gambar/bentang.webp",
+          "ukuran": [
+            720,
+            480
+          ],
+          "caption": "Daur air. Panas Matahari menguapkan air, dan uap yang mendingin mengembun menjadi awan."
+        },
+        {
+          "type": "text",
+          "html": "<table><thead><tr><th>Tahap daur air</th><th>Nama lainnya</th></tr></thead><tbody><tr><td>Air laut, sungai, dan danau menguap</td><td>Evaporasi</td></tr><tr><td>Uap air keluar dari daun</td><td>Transpirasi</td></tr><tr><td>Uap air mendingin menjadi titik-titik awan</td><td>Kondensasi</td></tr><tr><td>Air turun sebagai hujan</td><td>Presipitasi</td></tr><tr><td>Air meresap ke tanah</td><td>Infiltrasi</td></tr></tbody></table>"
+        },
+        {
+          "type": "alur",
+          "title": "Daur nitrogen",
+          "items": [
+            {
+              "html": "Nitrogen mengisi sekitar <a href=\"https://scied.ucar.edu/nitrogen\">78% udara</a>, tetapi tumbuhan tidak bisa menyerapnya langsung"
+            },
+            {
+              "html": "Bakteri tanah dan petir mengubahnya menjadi senyawa yang larut di tanah",
+              "penting": true
+            },
+            {
+              "html": "Akar menyerapnya untuk membuat protein, lalu tumbuhan dimakan hewan"
+            },
+            {
+              "html": "Pengurai dan bakteri lain mengembalikannya ke tanah dan udara"
+            }
+          ]
         },
         {
           "type": "callout",
           "variant": "info",
-          "title": "Daur air",
-          "html": "<p>Air menguap (evaporasi) dari laut dan danau serta dari tumbuhan (transpirasi), mengembun menjadi awan (kondensasi), turun sebagai hujan (presipitasi), lalu mengalir kembali ke laut atau meresap ke tanah (infiltrasi).</p>"
+          "title": "Catatan buku",
+          "html": "<p>Halaman 168 menulis bahwa air menguap menjadi awan, lalu awan mengalami kondensasi. Yang mengembun adalah <b>uap air</b>, dan hasilnya awan. Halaman 175 menyebut karbon dioksida menahan \"energi cahaya Matahari\". Lebih tepatnya, gas itu menahan sebagian <b>panas yang dipancarkan Bumi</b>.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Di dunia nyata",
+          "ikon": "globe",
+          "judul": "Karbon di udara bertambah"
+        },
+        {
+          "type": "nyata",
+          "items": [
+            {
+              "judul": "Dari 280 menjadi 425",
+              "ikon": "diagram-batang",
+              "html": "<p>Sebelum zaman industri, ada sekitar <a href=\"https://www.climate.gov/news-features/understanding-climate/climate-change-atmospheric-carbon-dioxide\">280 molekul karbon dioksida</a> di setiap satu juta molekul udara. Pada September 2026 angkanya <a href=\"https://gml.noaa.gov/ccgg/trends/global.html\">sekitar 425</a> (data sementara). Penyebab utamanya pembakaran batu bara, minyak, dan gas bumi.</p>"
+            },
+            {
+              "judul": "Hutan yang hilang",
+              "ikon": "pohon",
+              "html": "<p>Kalau hutan ditebang, penyerap karbonnya berkurang. Kalau kayunya dibakar, karbonnya sekaligus lepas ke udara.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Proses yang mengurangi kadar karbon dioksida di udara adalah ....",
+          "question": "<p>Atom karbon di nasi yang kamu makan bisa kembali ke udara lewat&nbsp;…</p>",
           "options": {
-            "A": "fotosintesis tumbuhan",
-            "B": "respirasi hewan",
-            "C": "pembakaran kayu",
-            "D": "pembusukan sampah"
+            "A": "napas yang kamu embuskan",
+            "B": "cahaya yang diserap tubuhmu",
+            "C": "air putih yang kamu minum",
+            "D": "keringat yang menjadi garam"
           },
           "answer": "A",
-          "hint": "Proses yang menyerap CO₂.",
-          "explanation": "Fotosintesis menyerap CO₂ dan melepas O₂."
+          "hint": "Gas apa yang keluar saat kamu mengembuskan napas?",
+          "explanation": "Tubuh mengolah makanan untuk mendapat energi dan menghasilkan karbon dioksida, yang keluar bersama napas."
+        },
+        {
+          "type": "check",
+          "question": "<p>Titik-titik air muncul di bagian luar gelas es. Tahap daur air yang mirip dengan kejadian ini adalah&nbsp;…</p>",
+          "options": {
+            "A": "hujan yang turun ke tanah",
+            "B": "air laut yang menguap",
+            "C": "air yang meresap ke tanah",
+            "D": "terbentuknya awan"
+          },
+          "answer": "D",
+          "hint": "Dari wujud apa titik air itu berasal?",
+          "explanation": "Uap air di udara mendingin di permukaan gelas lalu menjadi titik air. Awan juga terbentuk dari uap air yang mendingin."
+        },
+        {
+          "type": "check",
+          "question": "<p>Tanaman di pot kekurangan nitrogen, padahal udara di sekitarnya penuh nitrogen. Penyebabnya adalah&nbsp;…</p>",
+          "options": {
+            "A": "nitrogen udara terlalu sedikit",
+            "B": "tanaman tidak bisa memakai gas nitrogen langsung",
+            "C": "nitrogen hanya dibutuhkan hewan",
+            "D": "daun menutup jalan masuk nitrogen"
+          },
+          "answer": "B",
+          "hint": "Siapa yang harus mengubah nitrogen udara lebih dulu?",
+          "explanation": "Gas nitrogen harus diubah dulu menjadi senyawa yang larut, misalnya oleh bakteri tanah. Karena itu tanaman pot sering diberi pupuk."
         }
       ]
     },
     {
       "id": "dinamika-populasi",
-      "title": "Dinamika Populasi dan Daya Dukung Lingkungan (Carrying Capacity)",
-      "kind": "artikel",
-      "duration": "2 menit",
+      "title": "Naik Turunnya Populasi",
+      "kind": "simulasi",
+      "duration": "11 menit",
+      "ringkas": "Dua puluh sembilan rusa dilepas di pulau penuh makanan tanpa pemangsa. Coba tebak berapa jumlahnya dua puluh tahun kemudian.",
+      "pola": "sains",
+      "sampul": "gambar/pulau-rusa.webp",
+      "skrip": "ekologi",
       "blocks": [
         {
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Pulau tanpa pemangsa"
+        },
+        {
+          "type": "image",
+          "src": "gambar/pulau-rusa.webp",
+          "alt": "Beberapa rusa kutub di pulau berlumut dengan sisa salju dan laut di kejauhan",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
           "type": "text",
-          "html": "<p><b>Dinamika Populasi dan Daya Dukung Lingkungan (Carrying Capacity)</b>: Faktor mortalitas, natalitas, migrasi, dan pembatas pertumbuhan populasi.</p>"
+          "html": "<p>Tahun 1944, 29 rusa kutub dilepas di Pulau St. Matthew, Alaska. Lumut kerak yang mereka makan tumbuh sampai setebal 10&nbsp;cm, dan tidak ada serigala.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Apakah pulau tanpa pemangsa adalah surga bagi rusa?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Dua puluh dua tahun kemudian"
+        },
+        {
+          "type": "tebak",
+          "id": "rusa-pulau",
+          "question": "<p>Tahun 1963 jumlah rusanya sekitar 6.000 ekor. Berapa yang tersisa pada tahun 1966?</p>",
+          "options": [
+            "Sekitar 12.000 ekor",
+            "Sekitar 6.000 ekor",
+            "Sekitar 42 ekor"
+          ],
+          "benar": 2,
+          "terbukti": "Lumut keraknya hampir habis dimakan, lalu datang musim dingin yang sangat berat.",
+          "meleset": "Hanya 42 ekor. Lumut keraknya hampir habis dimakan, lalu datang musim dingin yang sangat berat."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Bagaimana kalau ada pemangsa?",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "pulau",
+          "title": "Rusa dan lumut keraknya",
+          "caption": "<p>Satu gambar rusa mewakili 300 ekor. Garis biru adalah model sederhana, dan pemangsanya hanya pengandaian.</p>",
+          "misi": [
+            {
+              "k": "runtuh",
+              "t": "Putar tanpa pemangsa sampai rusanya hampir habis"
+            },
+            {
+              "k": "sedang",
+              "t": "Dengan pemangsa, buat rusanya masih 500 ekor atau lebih pada tahun 1984"
+            },
+            {
+              "k": "turun",
+              "t": "Cari besar pemangsaan yang membuat rusanya tidak pernah bertambah"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Ada batas yang bisa ditanggung"
         },
         {
           "type": "callout",
-          "variant": "info",
-          "title": "Konsep Esensial",
-          "html": "<p>Faktor mortalitas, natalitas, migrasi, dan pembatas pertumbuhan populasi.</p>"
+          "variant": "definisi",
+          "title": "Daya dukung lingkungan",
+          "html": "<p>Daya dukung adalah jumlah terbesar suatu populasi yang bisa terus dihidupi oleh makanan, air, dan ruang di tempatnya. Kalau dilewati, sumber dayanya rusak dan populasinya turun.</p>"
+        },
+        {
+          "type": "text",
+          "html": "<p>Di Pulau St. Matthew, yang tersisa 41 betina dan hanya seekor jantan. Pada tahun 1980-an <a href=\"https://www.gi.alaska.edu/alaska-science-forum/when-reindeer-paradise-turned-purgatory-0\">tidak ada lagi rusa</a> di sana.</p>\n<p>Jumlah populasi berubah karena empat hal: lahir dan datang menambah, mati dan pergi mengurangi.</p>"
+        },
+        {
+          "type": "example",
+          "title": "Contoh soal",
+          "question": "<p>Di danau ada 80 itik liar. Selama setahun 25 ekor menetas, 10 mati, 5 datang, dan 12 pergi. Berapa jumlahnya sekarang?</p>",
+          "steps": [
+            "Yang menambah: \\(25 + 5 = 30\\) ekor.",
+            "Yang mengurangi: \\(10 + 12 = 22\\) ekor.",
+            "Jumlah akhir: \\(80 + 30 - 22 = 88\\) ekor."
+          ],
+          "answer": "88 itik."
+        },
+        {
+          "type": "callout",
+          "variant": "rumus",
+          "title": "Kepadatan populasi",
+          "html": "\\[\\text{kepadatan} = \\frac{\\text{banyak individu}}{\\text{luas tempatnya}}\\]"
+        },
+        {
+          "type": "example",
+          "title": "Contoh soal",
+          "question": "<p>Ada 360 bibit bakau di lahan yang panjangnya 60&nbsp;m dan lebarnya 30&nbsp;m. Berapa kepadatannya per hektare? Satu hektare sama dengan 10.000&nbsp;m².</p>",
+          "steps": [
+            "Luas lahan: \\(60 \\times 30 = 1.800\\) m².",
+            "Dalam hektare: \\(\\dfrac{1.800}{10.000} = 0{,}18\\) ha.",
+            "Kepadatan: \\(\\dfrac{360}{0{,}18} = 2.000\\) bibit per hektare."
+          ],
+          "answer": "2.000 bibit/ha."
+        },
+        {
+          "type": "text",
+          "html": "<p>Kalau ada pemangsa, jumlah keduanya sering naik turun bergantian.</p>"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 204\" role=\"img\" aria-label=\"Grafik jumlah tikus dan ular selama sepuluh tahun; puncak ular selalu datang sesudah puncak tikus\"><style>.g-mangsa-pemangsa text{font-size:13px;fill:var(--ink);paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round}.g-mangsa-pemangsa .b{font-weight:700}.g-mangsa-pemangsa .m{fill:var(--muted)}</style><g class=\"g-mangsa-pemangsa\">\n<path d=\"M40 30V170H350\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"2\"/>\n<path d=\"M40.0 73.4L42.5 70.0L45.1 66.5L47.6 63.1L50.2 59.8L52.8 56.6L55.3 53.6L57.8 50.8L60.4 48.2L63.0 45.9L65.5 44.0L68.0 42.4L70.6 41.1L73.2 40.4L75.7 40.0L78.2 40.1L80.8 40.6L83.3 41.6L85.9 43.0L88.4 44.8L91.0 46.9L93.5 49.4L96.1 52.2L98.7 55.1L101.2 58.2L103.8 61.5L106.3 64.8L108.8 68.1L111.4 71.3L113.9 74.5L116.5 77.6L119.0 80.5L121.6 83.3L124.1 85.9L126.7 88.3L129.2 90.5L131.8 92.5L134.3 94.2L136.9 95.8L139.4 97.2L142.0 98.4L144.6 99.4L147.1 100.2L149.6 100.8L152.2 101.2L154.8 101.5L157.3 101.6L159.8 101.6L162.4 101.4L164.9 101.0L167.5 100.5L170.0 99.9L172.6 99.2L175.1 98.3L177.7 97.3L180.2 96.2L182.8 95.0L185.3 93.8L187.9 92.4L190.4 90.9L193.0 89.4L195.5 87.8L198.1 86.1L200.6 84.4L203.2 82.7L205.8 81.0L208.3 79.2L210.8 77.5L213.4 75.7L215.9 74.0L218.5 72.4L221.0 70.8L223.6 69.3L226.1 67.9L228.7 66.6L231.2 65.5L233.8 64.4L236.3 63.6L238.9 62.8L241.4 62.3L244.0 61.9L246.5 61.7L249.1 61.7L251.6 61.8L254.2 62.2L256.8 62.7L259.3 63.3L261.9 64.1L264.4 65.0L266.9 66.1L269.5 67.3L272.0 68.5L274.6 69.9L277.1 71.2L279.7 72.6L282.2 74.1L284.8 75.5L287.4 76.9L289.9 78.3L292.4 79.7L295.0 81.0L297.5 82.3L300.1 83.4L302.6 84.5L305.2 85.6L307.8 86.5L310.3 87.3L312.8 88.1L315.4 88.7L317.9 89.3L320.5 89.7L323.0 90.1L325.6 90.4L328.1 90.5L330.7 90.6L333.2 90.6L335.8 90.5L338.3 90.3L340.9 90.1L343.4 89.7L346.0 89.3\" fill=\"none\" stroke=\"var(--w-j)\" stroke-width=\"3\"/>\n<path d=\"M40.0 109.8L42.5 109.3L45.1 108.7L47.6 107.8L50.2 106.7L52.8 105.3L55.3 103.7L57.8 101.9L60.4 99.9L63.0 97.6L65.5 95.1L68.0 92.3L70.6 89.4L73.2 86.2L75.7 82.9L78.2 79.4L80.8 75.8L83.3 72.1L85.9 68.5L88.4 64.8L91.0 61.2L93.5 57.8L96.1 54.5L98.7 51.5L101.2 48.8L103.8 46.4L106.3 44.3L108.8 42.6L111.4 41.4L113.9 40.5L116.5 40.1L119.0 40.0L121.6 40.3L124.1 40.9L126.7 41.9L129.2 43.1L131.8 44.6L134.3 46.4L136.9 48.2L139.4 50.3L142.0 52.4L144.6 54.7L147.1 57.0L149.6 59.3L152.2 61.7L154.8 64.0L157.3 66.3L159.8 68.6L162.4 70.8L164.9 72.9L167.5 74.9L170.0 76.9L172.6 78.7L175.1 80.5L177.7 82.1L180.2 83.6L182.8 85.0L185.3 86.2L187.9 87.4L190.4 88.4L193.0 89.2L195.5 90.0L198.1 90.6L200.6 91.0L203.2 91.4L205.8 91.6L208.3 91.6L210.8 91.5L213.4 91.3L215.9 91.0L218.5 90.5L221.0 89.9L223.6 89.1L226.1 88.2L228.7 87.2L231.2 86.1L233.8 84.9L236.3 83.6L238.9 82.2L241.4 80.7L244.0 79.2L246.5 77.6L249.1 75.9L251.6 74.2L254.2 72.6L256.8 70.9L259.3 69.2L261.9 67.6L264.4 66.1L266.9 64.7L269.5 63.3L272.0 62.1L274.6 61.0L277.1 60.0L279.7 59.1L282.2 58.5L284.8 57.9L287.4 57.6L289.9 57.4L292.4 57.3L295.0 57.4L297.5 57.6L300.1 58.0L302.6 58.5L305.2 59.1L307.8 59.8L310.3 60.6L312.8 61.5L315.4 62.5L317.9 63.5L320.5 64.5L323.0 65.6L325.6 66.7L328.1 67.9L330.7 69.0L333.2 70.1L335.8 71.2L338.3 72.3L340.9 73.3L343.4 74.3L346.0 75.3\" fill=\"none\" stroke=\"var(--w-d)\" stroke-width=\"3\" stroke-dasharray=\"7 5\"/>\n<circle cx=\"75.7\" cy=\"40\" r=\"5\" fill=\"var(--w-j)\"/><circle cx=\"119.0\" cy=\"40\" r=\"5\" fill=\"var(--w-d)\"/>\n<text x=\"82\" y=\"26\" text-anchor=\"middle\" class=\"b\">tikus</text>\n<text x=\"127\" y=\"26\" text-anchor=\"middle\" class=\"b\">ular</text>\n<text x=\"12\" y=\"16\" class=\"m\">jumlah</text>\n\n<text x=\"195\" y=\"196\" text-anchor=\"middle\" class=\"m\">waktu</text>\n<text x=\"40\" y=\"186\" text-anchor=\"middle\" class=\"m\">0 th</text>\n<text x=\"162\" y=\"186\" text-anchor=\"middle\" class=\"m\">4 th</text>\n<text x=\"285\" y=\"186\" text-anchor=\"middle\" class=\"m\">8 th</text>\n</g></svg>",
+          "caption": "Tikus bertambah lebih dulu. Ular menyusul karena makanannya banyak, lalu tikusnya berkurang lagi. Angkanya contoh, dan kedua garis memakai skala sendiri."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Pada model tadi, pemangsa memakan 20% rusa setiap tahun dan rusanya justru bertahan. Alasannya adalah&nbsp;…</p>",
+          "options": {
+            "A": "pemangsa membuat rusa beranak lebih banyak",
+            "B": "pemangsa memberi makan rusa yang lemah",
+            "C": "rusanya tidak sampai menghabiskan makanannya",
+            "D": "lumut kerak tumbuh lebih cepat karena ada pemangsa"
+          },
+          "answer": "C",
+          "hint": "Bandingkan lumut kerak yang tersisa dengan dan tanpa pemangsa.",
+          "explanation": "Karena sebagian dimakan, jumlah rusa tidak meledak. Lumut keraknya sempat tumbuh lagi, jadi selalu ada makanan untuk tahun berikutnya."
+        },
+        {
+          "type": "check",
+          "question": "<p>Kolam P luasnya 50&nbsp;m² dan berisi 150 ikan. Kolam Q luasnya 80&nbsp;m² dan berisi 200 ikan. Pernyataan yang benar adalah&nbsp;…</p>",
+          "options": {
+            "A": "Kolam Q lebih padat karena ikannya lebih banyak",
+            "B": "Kolam P lebih padat, yaitu 3 ikan per m²",
+            "C": "Keduanya sama padat",
+            "D": "Kolam Q lebih padat, yaitu 4 ikan per m²"
+          },
+          "answer": "B",
+          "hint": "Bagi banyak ikan dengan luas kolamnya masing-masing.",
+          "explanation": "P: \\(\\dfrac{150}{50} = 3\\) ikan per m². Q: \\(\\dfrac{200}{80} = 2{,}5\\) ikan per m². Jadi P lebih padat."
+        },
+        {
+          "type": "check",
+          "question": "<p>Selama setahun, burung di sebuah rawa bertambah dari 60 menjadi 75 ekor. Yang menetas 22, yang mati 9, dan tidak ada yang pergi. Berapa yang datang dari tempat lain?</p>",
+          "options": {
+            "A": "13 ekor",
+            "B": "15 ekor",
+            "C": "6 ekor",
+            "D": "2 ekor"
+          },
+          "answer": "D",
+          "hint": "Hitung dulu jumlahnya kalau tidak ada yang datang.",
+          "explanation": "Tanpa yang datang jumlahnya \\(60 + 22 - 9 = 73\\) ekor. Supaya menjadi 75, harus datang \\(75 - 73 = 2\\) ekor."
         }
       ]
     },
     {
       "id": "pencemaran-lingkungan",
-      "title": "Pencemaran Air, Udara, dan Tanah serta Indikator Lingkungan",
-      "kind": "artikel",
-      "duration": "2 menit",
+      "title": "Pencemaran",
+      "kind": "simulasi",
+      "duration": "9 menit",
+      "ringkas": "Ikan di hilir mati, tetapi di tepi sungai ada empat kemungkinan sumber. Cari dari mana limbahnya masuk.",
+      "pola": "sains",
+      "sampul": "gambar/sungai-berbusa.webp",
+      "skrip": "ekologi",
+      "soal": [
+        [
+          14,
+          15,
+          20
+        ]
+      ],
       "blocks": [
         {
-          "type": "text",
-          "html": "<p><b>Pencemaran Air, Udara, dan Tanah serta Indikator Lingkungan</b>: Eutrofikasi akibat limbah fosfat, polutan udara (CO, SO2, NOx, partikulat), akumulasi bioakumulasi logam berat/plastik.</p>"
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Ikan mati di hilir"
+        },
+        {
+          "type": "image",
+          "src": "gambar/sungai-berbusa.webp",
+          "alt": "Sungai keruh berbusa dengan ikan mengambang, dan dua warga yang melihat dari tepinya",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
         },
         {
           "type": "text",
-          "html": "<table><tr><th>Pencemaran</th><th>Penyebab</th><th>Dampak</th></tr><tr><td>Air</td><td>limbah pabrik dan rumah tangga, sampah, pupuk berlebih</td><td>ikan mati; ledakan ganggang (eutrofikasi); penyakit</td></tr><tr><td>Udara</td><td>asap kendaraan dan pabrik, pembakaran hutan</td><td>gangguan pernapasan, hujan asam, pemanasan global</td></tr><tr><td>Tanah</td><td>sampah plastik, pestisida berlebih</td><td>tanah tidak subur, racun masuk rantai makanan</td></tr></table>"
+          "html": "<p>Pagi ini ikan-ikan mengambang di sungai dekat rumah. Ke arah hulu ada kandang ternak, sawah, kampung, dan pabrik tahu.</p>"
         },
         {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Pupuk dari sawah terbawa ke danau dan danau tertutup ganggang. Mengapa ikan kemudian banyak yang mati?</p>",
-          "steps": [
-            "Pupuk menyuburkan ganggang sehingga tumbuh sangat cepat (eutrofikasi).",
-            "Ganggang menutupi permukaan sehingga cahaya terhalang; saat ganggang mati, pengurai memakai banyak oksigen.",
-            "Kadar oksigen dalam air turun drastis."
+          "type": "tanya",
+          "html": "<p>Bagaimana cara mengetahui sumbernya tanpa menuduh?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Titik yang pertama diperiksa"
+        },
+        {
+          "type": "tebak",
+          "id": "titik-pertama",
+          "question": "<p>Kamu hanya punya dua botol untuk mengambil contoh air. Titik pertama yang paling berguna ada di&nbsp;…</p>",
+          "options": [
+            "hilir, dekat ikan yang mati",
+            "tengah, di antara semua kemungkinan sumber",
+            "hulu, sebelum semua kemungkinan sumber"
           ],
-          "answer": "kekurangan oksigen"
+          "benar": 1,
+          "terbukti": "Hasil di tengah langsung menyingkirkan separuh kemungkinan.",
+          "meleset": "Di hilir airnya pasti buruk, dan di hulu pasti baik. Titik tengah langsung menyingkirkan separuh kemungkinan."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Lacak ke arah hulu",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "lacak",
+          "title": "Dari mana limbahnya?",
+          "caption": "<p>Air yang sehat bagi ikan di contoh ini punya lebih dari 5&nbsp;mg oksigen per liter. Angkanya data contoh.</p>",
+          "misi": [
+            {
+              "k": "temukan",
+              "t": "Temukan sumber limbahnya"
+            },
+            {
+              "k": "hemat",
+              "t": "Temukan sumbernya dengan paling banyak dua contoh air"
+            },
+            {
+              "k": "dua",
+              "t": "Temukan sumber limbah di dua kejadian"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Zat di tempat dan jumlah yang salah"
+        },
+        {
+          "type": "callout",
+          "variant": "definisi",
+          "title": "Pencemaran",
+          "html": "<p>Pencemaran terjadi saat zat, energi, atau makhluk hidup masuk ke lingkungan sampai merusak fungsinya. Zat penyebabnya disebut <b>polutan</b>.</p>"
+        },
+        {
+          "type": "alur",
+          "title": "Mengapa limbah membuat ikan mati?",
+          "items": [
+            {
+              "html": "Sisa pupuk menyuburkan ganggang sampai menutupi permukaan air"
+            },
+            {
+              "html": "Ganggang di bawahnya mati, lalu diuraikan bakteri"
+            },
+            {
+              "html": "Bakteri menghabiskan oksigen di air",
+              "penting": true
+            },
+            {
+              "html": "Ikan kekurangan oksigen"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Ledakan ganggang karena kelebihan pupuk atau sabun itu disebut <b>eutrofikasi</b>. Limbah tahu dan kotoran ternak bekerja lebih langsung: bakteri menguraikannya dan menghabiskan oksigen. Untuk memulihkannya, hentikan dulu limbah yang masuk, baru bersihkan airnya.</p>\n<table><thead><tr><th>Tempat</th><th>Contoh polutan</th><th>Akibatnya</th></tr></thead><tbody><tr><td>Udara</td><td>Karbon monoksida dari pembakaran tidak sempurna</td><td><a href=\"https://ww2.arb.ca.gov/resources/carbon-monoxide-and-health\">Terikat pada hemoglobin</a>, jadi darah membawa lebih sedikit oksigen</td></tr><tr><td>Udara</td><td>Belerang dioksida dan nitrogen oksida</td><td>Hujan asam, yang merusak tumbuhan dan bangunan</td></tr><tr><td>Tanah</td><td>Plastik</td><td>Sangat sulit terurai, jadi terus menumpuk</td></tr></tbody></table>"
+        },
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "Racun yang menumpuk ke atas",
+          "html": "<p>DDT tidak mudah terurai dan tersimpan di lemak. Di sebuah muara di Long Island, Amerika Serikat, kadarnya <a href=\"https://web.stanford.edu/group/stanfordbirds/text/essays/DDT_and_Birds\">kurang dari 0,1 ppm</a> (bagian per sejuta) di tumbuhan air dan plankton, tetapi 3–25 ppm di burung seperti camar dan kuntul. Cangkang telur beberapa jenis burung menjadi tipis. Penumpukan ini disebut <b>biomagnifikasi</b>.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Di dunia nyata",
+          "ikon": "globe",
+          "judul": "Penanda yang hidup"
+        },
+        {
+          "type": "image",
+          "src": "gambar/lumut-kerak.webp",
+          "alt": "Lumut kerak putih kehijauan dan kuning di batang pohon",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Lumut kerak mendapat zat yang dibutuhkannya <a href=\"https://www.nps.gov/articles/lichen-and-our-air.htm\">langsung dari udara</a>, jadi ia sangat peka terhadap udara kotor. Pohon yang penuh lumut kerak menandakan udaranya relatif bersih.</p>"
+        },
+        {
+          "type": "nyata",
+          "items": [
+            {
+              "judul": "Paus di Wakatobi",
+              "ikon": "tetes",
+              "html": "<p>Pada November 2018, paus sperma yang mati terdampar di Pulau Kapota. Di perutnya ada <a href=\"https://www.npr.org/2018/11/20/669685624/researchers-find-115-plastic-cups-in-dead-whales-stomach\">115 gelas plastik, 25 kantong plastik, dan 2 sandal</a>. Penyebab kematiannya tidak bisa dipastikan.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Oksigen di sebuah sungai 7,8&nbsp;mg/L sebelum pasar, 2,4&nbsp;mg/L tepat sesudah pasar, dan 4,9&nbsp;mg/L lebih jauh ke hilir. Kesimpulan yang paling tepat adalah&nbsp;…</p>",
+          "options": {
+            "A": "limbah masuk di sekitar pasar, lalu sungai mulai pulih",
+            "B": "limbah masuk di bagian hilir yang paling jauh",
+            "C": "air sungai sudah buruk sejak hulu",
+            "D": "pasar menambah oksigen ke sungai"
+          },
+          "answer": "A",
+          "hint": "Cari tempat angkanya turun paling tajam.",
+          "explanation": "Turunnya terjadi di antara dua titik di sekitar pasar. Ke hilir, angkanya naik lagi karena air mendapat oksigen dari udara."
+        },
+        {
+          "type": "check",
+          "question": "<p>Raksa yang sulit terurai masuk ke teluk. Kadar tertingginya paling mungkin ditemukan pada&nbsp;…</p>",
+          "options": {
+            "A": "fitoplankton",
+            "B": "udang pemakan plankton",
+            "C": "hiu pemakan ikan besar",
+            "D": "ikan kecil pemakan udang"
+          },
+          "answer": "C",
+          "hint": "Siapa yang ada di ujung rantai makanannya?",
+          "explanation": "Setiap pemakan mengumpulkan racun dari semua mangsanya, jadi kadarnya paling tinggi di ujung rantai."
+        },
+        {
+          "type": "check",
+          "question": "<p>Mesin motor tidak boleh dinyalakan lama di garasi tertutup, karena&nbsp;…</p>",
+          "options": {
+            "A": "karbon monoksida berbau tajam sehingga mengganggu",
+            "B": "gas buangnya membuat garasi kelebihan oksigen",
+            "C": "karbon monoksida langsung berubah menjadi hujan asam",
+            "D": "karbon monoksida menumpuk dan membuat darah kekurangan oksigen"
+          },
+          "answer": "D",
+          "hint": "Gas ini tidak berwarna dan tidak berbau.",
+          "explanation": "Karbon monoksida terikat pada hemoglobin. Orang di dalamnya bisa keracunan tanpa menyadarinya."
         }
       ]
     },
     {
       "id": "konservasi-keanekaragaman",
-      "title": "Upaya Konservasi Lingkungan, Prinsip 3R, dan Etika Lingkungan",
-      "kind": "latihan",
-      "duration": "2 menit",
+      "title": "Menjaga Lingkungan",
+      "kind": "simulasi",
+      "duration": "9 menit",
+      "ringkas": "Pada 2012, jalak bali yang terhitung di alam liarnya tinggal 15 ekor. Pilih tiga tindakan untuk menyelamatkannya.",
+      "pola": "sains",
+      "sampul": "gambar/jalak-bali.webp",
+      "skrip": "ekologi",
+      "soal": [
+        [
+          6,
+          13
+        ]
+      ],
       "blocks": [
         {
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Lima belas ekor yang tersisa"
+        },
+        {
+          "type": "image",
+          "src": "gambar/jalak-bali.webp",
+          "alt": "Tiga jalak bali putih dengan kulit biru di sekitar mata, di dahan dan di atas kotak sarang",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
           "type": "text",
-          "html": "<p><b>Upaya Konservasi Lingkungan, Prinsip 3R, dan Etika Lingkungan</b>: Konservasi in-situ dan ex-situ, reboisasi, pengolahan limbah ramah lingkungan, dan gaya hidup berkelanjutan.</p>"
+          "html": "<p>Jalak bali hanya hidup liar di Bali. Burungnya indah, jadi banyak yang ditangkap untuk dijual. Pada tahun 2012 petugas Taman Nasional Bali Barat hanya menghitung 15 ekor.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Kalau burungnya tinggal sedikit, apakah cukup dengan melepas burung baru?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Sepuluh tahun kemudian"
+        },
+        {
+          "type": "tebak",
+          "id": "jalak-2021",
+          "question": "<p>Setelah berbagai upaya, berapa jalak bali yang terhitung di sana pada Oktober 2021?</p>",
+          "options": [
+            "Tidak ada lagi",
+            "Tetap sekitar 15 ekor",
+            "Sekitar 420 ekor"
+          ],
+          "benar": 2,
+          "terbukti": "Burung tangkaran dilepas setiap tahun, sarangnya ditambah, dan warga diajak ikut menangkarkan.",
+          "meleset": "Jumlahnya naik menjadi 420 ekor. Burung tangkaran dilepas setiap tahun, sarangnya ditambah, dan warga ikut menangkarkan."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Uangnya cukup untuk tiga tindakan",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "pulih",
+          "title": "Selamatkan burungnya",
+          "caption": "<p>Satu gambar burung mewakili 10 ekor. Angka kelahiran dan penangkapannya contoh, bukan data taman nasional.</p>",
+          "misi": [
+            {
+              "k": "lepas",
+              "t": "Coba hanya melepas burung tangkaran"
+            },
+            {
+              "k": "ratus",
+              "t": "Buat sedikitnya 200 burung hidup di alam sesudah 10 tahun"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Di rumahnya, atau di tempat yang aman"
+        },
+        {
+          "type": "callout",
+          "variant": "definisi",
+          "title": "Konservasi",
+          "html": "<p>Konservasi adalah usaha melindungi dan memakai alam dengan bijak supaya tetap ada untuk masa depan.</p>"
+        },
+        {
+          "type": "text",
+          "html": "<table><thead><tr><th></th><th>In situ</th><th>Ex situ</th></tr></thead><tbody><tr><td>Tempatnya</td><td>Di habitat aslinya</td><td>Di luar habitat aslinya</td></tr><tr><td>Contoh</td><td>Taman nasional, cagar alam</td><td>Penangkaran, kebun binatang, bank benih</td></tr><tr><td>Kelebihan</td><td>Makanan dan pasangannya alami</td><td>Aman saat habitatnya berbahaya</td></tr></tbody></table>\n<p>Penyelamatan jalak bali memakai keduanya. Burung ditangkarkan dulu, lalu <a href=\"https://www.cambridge.org/core/journals/oryx/article/road-to-recovery-conservation-management-for-the-critically-endangered-bali-myna-shows-signs-of-success/F804B2368C5BFADFC697D48194001458\">376 ekor dilepas</a> ke alam selama 2012–2021.</p>"
+        },
+        {
+          "type": "alur",
+          "title": "Mengurangi sampah, dari yang paling berpengaruh",
+          "items": [
+            {
+              "html": "<b>Reduce: kurangi pemakaiannya</b>, misalnya membawa botol minum sendiri"
+            },
+            {
+              "html": "Reuse: pakai lagi barangnya, misalnya stoples selai untuk menyimpan bumbu"
+            },
+            {
+              "html": "Recycle: olah menjadi bahan baru, misalnya koran bekas menjadi kertas daur ulang"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Sampah organik, misalnya sisa makanan, dipisahkan dari yang anorganik, misalnya plastik dan logam. Tanpa dipilah, keduanya sulit diolah lagi.</p>\n<p>Hama di sawah bisa dikendalikan dengan pemangsa alaminya. Cara ini tidak meninggalkan racun yang ikut naik di rantai makanan.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Di dunia nyata",
+          "ikon": "globe",
+          "judul": "Hutan di hulu, air di hilir"
+        },
+        {
+          "type": "nyata",
+          "items": [
+            {
+              "judul": "Hutan sebagai penahan air",
+              "ikon": "pohon",
+              "html": "<p>Di hutan alami Kalimantan dan Sumatra, hanya <a href=\"https://ugm.ac.id/id/berita/bencana-banjir-bandang-sumatra-pakar-ugm-sebut-akibat-kerusakan-ekosistem-hutan-di-hulu-das/\">10–20% air hujan</a> yang mengalir di permukaan. Sisanya tertahan di tajuk atau meresap. Air yang meresap keluar pelan-pelan saat kemarau. Kalau hulunya gundul, hilirnya lebih mudah kebanjiran saat hujan dan kekurangan air saat kemarau.</p>"
+            },
+            {
+              "judul": "Sampah kita",
+              "ikon": "keranjang",
+              "html": "<p>Pada tahun 2025, <a href=\"https://data.goodstats.id/statistic/komposisi-sampah-nasional-2025-didominasi-sisa-makanan-pgp9R\">sisa makanan 40,77% dan plastik 20,52%</a> dari sampah yang tercatat secara nasional. Menghabiskan makanan juga menjaga lingkungan.</p>"
+            },
+            {
+              "judul": "Badak jawa",
+              "ikon": "perisai",
+              "html": "<p>Badak jawa hanya hidup di <a href=\"https://www.goodnewsfromindonesia.id/2026/09/14/badak-jawa-ujung-kulon\">Ujung Kulon</a>, sekitar 80–100 ekor. Satu bencana atau penyakit di satu tempat bisa mengancam semuanya.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Pelestarian badak jawa di Taman Nasional Ujung Kulon termasuk konservasi ....",
+          "question": "<p>Manakah yang termasuk konservasi ex situ?</p>",
           "options": {
-            "A": "ex situ",
-            "B": "in situ",
-            "C": "penangkaran",
-            "D": "kebun raya"
+            "A": "Melarang perahu melewati tempat bertelur penyu di pantai aslinya",
+            "B": "Menyimpan benih padi langka di ruang beku",
+            "C": "Menjaga hutan tempat orangutan liar mencari makan",
+            "D": "Menutup jalur pendakian saat elang jawa bersarang di gunung"
           },
           "answer": "B",
-          "hint": "Apakah di habitat aslinya?",
-          "explanation": "Ujung Kulon adalah habitat asli badak jawa: in situ."
+          "hint": "Cari yang dipindahkan dari tempat hidup alaminya.",
+          "explanation": "Benih di ruang beku tidak berada di habitatnya, jadi ex situ. Tiga yang lain melindungi makhluknya di tempat asalnya."
+        },
+        {
+          "type": "check",
+          "question": "<p>Kantin ingin mengurangi sampah gelas plastik. Tindakan yang mencegah sampah sejak awal adalah&nbsp;…</p>",
+          "options": {
+            "A": "memberi potongan harga bagi yang membawa gelas sendiri",
+            "B": "mengumpulkan gelas bekas untuk didaur ulang",
+            "C": "memakai gelas bekas untuk menyemai bibit",
+            "D": "menambah jumlah tempat sampah"
+          },
+          "answer": "A",
+          "hint": "Pilih yang membuat gelas plastiknya tidak jadi dipakai.",
+          "explanation": "Itu reduce, karena gelasnya tidak dipakai sama sekali. Mendaur ulang dan memakai lagi tetap baik, tetapi sampahnya sudah ada."
+        },
+        {
+          "type": "check",
+          "question": "<p>Penyu tangkaran dilepas setiap tahun, tetapi jumlah penyu di pantai itu tidak bertambah. Langkah berikutnya yang paling masuk akal adalah&nbsp;…</p>",
+          "options": {
+            "A": "melepas penyu di pantai yang sama dua kali sehari",
+            "B": "berhenti melindungi pantai itu",
+            "C": "mencari penyebab penyu hilang, misalnya jaring dan pencurian telur",
+            "D": "memelihara semua penyu di kolam selamanya"
+          },
+          "answer": "C",
+          "hint": "Ingat hasil simulasi yang hanya melepas burung.",
+          "explanation": "Selama penyebab hilangnya belum diatasi, yang dilepas akan hilang juga. Melepas satwa perlu disertai menghilangkan ancamannya."
         }
       ]
     },
     {
       "id": "ringkasan-peta-konsep",
-      "title": "Rangkuman Bab & Uji Konsep Mandiri",
+      "title": "Rangkuman dan Latihan Campuran",
       "kind": "latihan",
-      "duration": "3 menit",
+      "duration": "9 menit",
+      "ringkas": "Semua yang perlu diingat dari Ekologi dalam satu lembar, lalu latihan yang mencampur beberapa pelajaran.",
+      "pola": "rangkuman",
       "blocks": [
         {
-          "type": "text",
-          "html": "<p class=\"muted\"><small>Materi bab ini disusun berdasarkan Buku Siswa <i>Ilmu Pengetahuan Alam untuk SMP Kelas VII</i> (Kemendikbudristek), Bab VI Ekologi dan Pelestarian Lingkungan.</small></p>"
-        },
-        {
-          "type": "callout",
-          "variant": "info",
-          "title": "Konsep Esensial",
-          "html": "<p>Rangkuman jaring ekologi dan latihan studi kasus keseimbangan ekosistem.</p>"
-        },
-        {
-          "type": "example",
-          "title": "Contoh Soal Evaluasi",
-          "question": "<p>Bedakan antara strategi konservasi In-Situ dan Ex-Situ bagi satwa langka yang terancam punah di Indonesia, serta berikan masing-masing dua contoh lokasinya!</p>",
-          "steps": [
-            "Konservasi In-Situ: Upaya pelestarian keanekaragaman hayati flora/fauna yang dilakukan di dalam <b>habitat asli alaminya</b> agar proses seleksi alam dan rantai makanan ekologis tetap berlangsung alami.",
-            "Contoh In-Situ: Taman Nasional Ujung Kulon (badak jawa bercula satu) dan Taman Nasional Komodo (komodo di habitat alaminya).",
-            "Konservasi Ex-Situ: Upaya pelestarian yang dilakukan dengan mengambil spesies dari habitat aslinya yang terancam rusak untuk dipelihara dan dikembangbiakkan di <b>luar habitat aslinya</b> di bawah pengawasan manusia.",
-            "Contoh Ex-Situ: Taman Safari Indonesia / Kebun Binatang Ragunan dan Kebun Raya Bogor (koleksi tumbuhan langka)."
-          ],
-          "answer": "In-situ melestarikan satwa di habitat aslinya (contoh: TN Ujung Kulon), sedangkan ex-situ melestarikan satwa di luar habitat aslinya (contoh: Taman Safari dan Kebun Raya)."
+          "type": "bagian",
+          "nama": "Peta konsep",
+          "ikon": "percabangan",
+          "judul": "Dari satu kolam sampai seluruh Bumi"
         },
         {
           "type": "text",
-          "html": "<p>Setelah menyelesaikan semua pelajaran di bab ini, uji pemahamanmu dengan kuis bab di bawah ini.</p>"
+          "html": "<p>Bab ini dimulai dari <i>siapa</i> yang ada di ekosistem, lalu <i>apa</i> yang mengalir di antara mereka, dan akhirnya <i>apa</i> yang membuatnya rusak atau pulih.</p>"
+        },
+        {
+          "type": "alur",
+          "title": "Urutan gagasannya",
+          "items": [
+            {
+              "html": "Penghuninya: komponen biotik dan abiotik"
+            },
+            {
+              "html": "Hubungannya: siapa makan siapa, siapa untung siapa rugi"
+            },
+            {
+              "html": "Yang mengalir dan berputar: energi, air, karbon, dan nitrogen"
+            },
+            {
+              "html": "Keseimbangannya bisa terganggu, dan bisa dijaga",
+              "penting": true
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Lembar rangkuman",
+          "ikon": "daftar",
+          "judul": "Satu lembar untuk satu bab",
+          "utama": true
         },
         {
           "type": "cheatsheet",
-          "isMega": false,
-          "title": "Cheat Sheet: Ekologi, Rantai Makanan & Siklus Biogeokimia",
-          "subtitle": "Rangkuman komponen biotik-abiotik, rantai/jaring makanan, piramida energi, dan simbiosis.",
-          "html": "\n<div class=\"cs-grid\">\n  <div class=\"cs-box\">\n    <h4>1. Rantai Makanan & Aliran Energi</h4>\n    <p>Produsen (Tumbuhan hijau) \\(\\to\\) Konsumen I (Herbivora) \\(\\to\\) Konsumen II (Karnivora) \\(\\to\\) Pengurai (Dekomposer).</p>\n    <p><b>Hukum 10% Aliran Energi Lindeman:</b> Hanya sekitar 10% energi dari suatu tingkatan trofik yang berpindah ke tingkatan trofik di atasnya; sisanya hilang sebagai panas metabolisme.</p>\n  </div>\n  <div class=\"cs-box\">\n    <h4>2. Tiga Jenis Simbiosis Pokok</h4>\n    <ul>\n      <li><b>Mutualisme:</b> Kedua pihak saling diuntungkan (contoh: lebah dan bunga, bakteri <i>E. coli</i> di usus).</li>\n      <li><b>Komensalisme:</b> Satu pihak untung, pihak lain tidak dirugikan (contoh: ikan remora dan hiu, anggrek pada pohon).</li>\n      <li><b>Parasitisme:</b> Satu pihak untung, pihak inang dirugikan (contoh: benalu pada pohon mangga, cacing pita).</li>\n    </ul>\n  </div>\n</div>\n"
+          "badge": "Lembar rangkuman",
+          "title": "Rangkuman Ekologi dan Pelestarian Lingkungan",
+          "subtitle": "Semua yang perlu diingat dari bab ini dalam satu lembar.",
+          "html": "<div class=\"cs-grid\">\n<div class=\"cs-box\"><h4>Tingkatannya</h4><p>Individu, populasi (satu jenis), komunitas (beberapa populasi), ekosistem (ditambah komponen abiotik), bioma, biosfer.</p></div>\n<div class=\"cs-box\"><h4>Peran makan</h4><p>Produsen membuat makanan. Konsumen memakan yang lain. Detritivor memakan sisa. Pengurai mengembalikan mineral ke tanah.</p></div>\n<div class=\"cs-box\"><h4>Energi</h4><p>Rata-rata 10% diteruskan ke tingkat berikutnya. Naik satu tingkat dibagi 10, turun satu tingkat dikali 10.</p></div>\n<div class=\"cs-box\"><h4>Hubungan</h4><ul><li>Mutualisme: \\(+\\ +\\)</li><li>Komensalisme: \\(+\\ 0\\)</li><li>Parasitisme dan predasi: \\(+\\ -\\)</li><li>Kompetisi: \\(-\\ -\\)</li></ul></div>\n<div class=\"cs-box\"><h4>Daur</h4><p>Karbon diambil lewat fotosintesis, dikembalikan lewat pernapasan, penguraian, dan pembakaran. Air: menguap, mengembun, hujan, meresap dan mengalir. Nitrogen udara harus diubah dulu, misalnya oleh bakteri.</p></div>\n<div class=\"cs-box\"><h4>Populasi</h4><p>Lahir dan datang menambah, mati dan pergi mengurangi.</p>\n\\[\\text{kepadatan} = \\frac{\\text{banyak individu}}{\\text{luas}}\\]\n<p>Daya dukung adalah batas yang bisa terus dihidupi.</p></div>\n<div class=\"cs-box\"><h4>Pencemaran</h4><p>Pupuk berlebih menyebabkan eutrofikasi. Racun yang sulit terurai menumpuk di ujung rantai makanan. Karbon monoksida mengurangi oksigen di darah.</p></div>\n<div class=\"cs-box\"><h4>Menjaga</h4><p>In situ di habitat aslinya, ex situ di luarnya. Reduce, reuse, recycle.</p></div>\n</div>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Kesalahan yang sering terjadi"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Arah panah",
+              "salah": "Panah di rantai makanan mengarah ke yang dimakan.",
+              "benar": "Panahnya mengarah ke yang memakan, mengikuti energi."
+            },
+            {
+              "judul": "Populasi",
+              "salah": "Semua ikan di laut adalah satu populasi.",
+              "benar": "Satu populasi hanya berisi satu jenis di satu tempat."
+            },
+            {
+              "judul": "Energi dan bahan",
+              "salah": "Energi berputar seperti air dan karbon.",
+              "benar": "Bahan berputar, tetapi energi hanya lewat sekali lalu menjadi panas."
+            },
+            {
+              "judul": "Pemangsa",
+              "salah": "Ekosistem lebih baik tanpa pemangsa.",
+              "benar": "Pemangsa ikut menjaga jumlah mangsanya."
+            },
+            {
+              "judul": "Tumbuhan",
+              "salah": "Tumbuhan hanya berfotosintesis dan tidak bernapas.",
+              "benar": "Tumbuhan juga bernapas, siang dan malam."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Latihan campuran",
+          "ikon": "papan-cek",
+          "judul": "Gabungkan beberapa pelajaran"
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Energi di hutan bakau",
+              "question": "<p>Daun bakau menyimpan 60.000&nbsp;kJ. Daun dimakan kepiting, dan kepiting dimakan burung. Dengan aturan 10%, berapa energi yang sampai ke burung?</p>",
+              "steps": [
+                "<p>Ke kepiting: \\(60.000 \\times \\dfrac{10}{100} = 6.000\\) kJ.</p>",
+                "<p>Ke burung: \\(6.000 \\times \\dfrac{10}{100} = 600\\) kJ.</p>"
+              ]
+            },
+            {
+              "judul": "Mundur dari konsumen",
+              "question": "<p>Konsumen I di sebuah padang rumput menyimpan 3.200&nbsp;kJ. Berapa energi di atas dan di bawahnya?</p>",
+              "steps": [
+                "<p>Di produsen: dikali 10, yaitu [[32.000]] kJ.</p>",
+                "<p>Di konsumen II: dibagi 10, yaitu [[320]] kJ.</p>"
+              ]
+            },
+            {
+              "judul": "Itik di danau",
+              "question": "<p>Ada 120 itik di danau seluas 7 ha. Selama setahun 35 menetas, 20 mati, 8 datang, dan 3 pergi. Berapa kepadatannya sekarang?</p>",
+              "jawab": "20",
+              "satuan": "ekor/ha",
+              "keliru": [
+                {
+                  "jawab": "140",
+                  "html": "Itu jumlah itiknya. Bagi dengan luas danaunya."
+                }
+              ],
+              "bahas": "Jumlahnya \\(120 + 35 + 8 - 20 - 3 = 140\\) ekor. Kepadatannya \\(\\dfrac{140}{7} = 20\\) ekor/ha."
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "question": "<p>Di sebuah teluk, bulu babi memakan lamun dan ikan buntal memakan bulu babi. Ikan buntal ditangkap besar-besaran. Yang paling mungkin terjadi pada lamun adalah&nbsp;…</p>",
+          "options": {
+            "A": "bertambah, karena pemakannya ikut hilang",
+            "B": "tetap, karena lamun tidak dimakan ikan buntal",
+            "C": "bertambah, karena airnya lebih tenang",
+            "D": "berkurang, karena bulu babinya bertambah"
+          },
+          "answer": "D",
+          "hint": "Ikuti akibatnya satu langkah demi satu langkah.",
+          "explanation": "Tanpa ikan buntal, bulu babi bertambah. Bulu babi yang banyak menghabiskan lamun."
+        },
+        {
+          "type": "check",
+          "question": "<p>Anak sungai membawa pupuk dari kebun ke sebuah waduk. Permukaannya menjadi hijau, lalu ikannya mati. Yang langsung membuat ikan mati adalah&nbsp;…</p>",
+          "options": {
+            "A": "pupuk meracuni sisik ikan",
+            "B": "ganggang memakan ikan",
+            "C": "oksigen di air habis dipakai bakteri pengurai",
+            "D": "air waduk menjadi terlalu dingin"
+          },
+          "answer": "C",
+          "hint": "Apa yang terjadi pada ganggang yang mati?",
+          "explanation": "Bakteri menguraikan ganggang mati dan memakai oksigen di air, jadi ikan kekurangan oksigen."
+        },
+        {
+          "type": "check",
+          "question": "<p>Manakah yang memindahkan karbon dari udara ke makhluk hidup?</p>",
+          "options": {
+            "A": "Fotosintesis di daun mangga",
+            "B": "Pembakaran batu bara di pembangkit listrik",
+            "C": "Jamur yang menguraikan kayu lapuk",
+            "D": "Kambing yang bernapas"
+          },
+          "answer": "A",
+          "hint": "Tiga pilihan melepas karbon ke udara.",
+          "explanation": "Hanya fotosintesis yang mengambil karbon dioksida dari udara. Pembakaran, penguraian, dan pernapasan melepaskannya."
         },
         {
           "type": "kuis",
-          "text": "20 soal tentang ekosistem, rantai makanan, interaksi, daur biogeokimia, pencemaran, dan konservasi. Setiap soal dilengkapi pembahasan."
+          "text": "20 soal tentang ekosistem, rantai makanan, daur zat, pencemaran, dan pelestarian. Setiap soal dilengkapi pembahasan."
         }
       ]
     }
