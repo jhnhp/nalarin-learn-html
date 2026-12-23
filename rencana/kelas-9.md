@@ -47,6 +47,20 @@ Semua bab punya satu paket kuis berisi 20 soal, kecuali Matematika 3 yang punya 
 
 Persamaan dengan pemisalan $u = 1/x$ dilepas: tidak ada di buku maupun di kuis.
 
+### Benda Blender untuk Matematika 1
+
+Masukan pemilik (23 Desember 2026): gambar 2D dan 3D terlalu jomplang. Usulnya, benda dan latar dirender di Blender (pratinjau di cloud, render akhir di laptop), sedangkan grafik, label, dan angka tetap digambar kode. Daftar ini belum dikerjakan; tunggu contoh gayanya disetujui.
+
+| Pelajaran | Sekarang | Diganti dengan render | Tetap digambar kode |
+|---|---|---|---|
+| 4, alat `timbang` | Timbangan, buah, dan anak timbangan datar | Tiang, lengan, piringan, melon, jeruk, dan anak timbangan, dari adegan `timbangan.webp` | Persamaan dan tulisan beratnya |
+| 7, alat `perahu` | 15 perahu datar di kotak biru | Latar danau, perahu kecil isi 4 orang, dan perahu besar isi 6 orang | Banyak perahu dan tempat duduk |
+| 2, alat `susul` | Dua titik di jalan | Latar jalan, adik berjalan, dan kakak bersepeda, dilihat dari samping | Grafik jarak dan waktu di bawahnya |
+| 1, alat `belanja` | Hanya titik di kisi | Tambahan: gelas jus dan roti yang muncul sesuai isi keranjang, dari adegan `warung.webp` | Kisi dan titiknya |
+| 5, gambar `dua-struk.svg` | Struk datar | Dua kertas struk kosong di meja warung | Isi dan jumlah struk |
+
+Tetap 2D karena yang dipelajari garis, angka, atau perbandingannya: alat `titik`, `dua-garis`, `eliminasi`, `penyebut`, dan `tukar`; gambar `tangga-garis`, `dua-titik`, `grafik-contoh`, `berpotongan`, `sejajar`, `berimpit`, dan `umur`.
+
 ### Matematika 4 · Peluang dan Pemilihan Sampel
 
 | # | Pelajaran | Asal | Soal | Pembuka atau alat |
