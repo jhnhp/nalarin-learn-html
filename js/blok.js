@@ -189,7 +189,7 @@ const Blok = (() => {
         ${i < 2 ? `<button type="button" class="btn sm" data-lanjut-tahap>${i ? 'Sekarang kerjakan sendiri' : 'Lanjut: lengkapi langkahnya'} ${ic('arrow', px(16))}</button>` : ''}`)).join('')}</section>`,
     jebakan: (bl, b) => `<div class="jebakan">${bl.items.map(x => `<article class="card"><h3>${isi(x.judul, b)}</h3><div class="dua"><div class="sal"><small>Salah</small>${isi(x.salah, b)}</div><div class="ben"><small>Benar</small>${isi(x.benar, b)}</div></div>${x.html ? `<div class="prose">${isi(x.html, b)}</div>` : ''}</article>`).join('')}</div>`,
     sisi: (bl, b) => `<section class="card sisi-tab">${tab(bl.items.map(x => esc(x.judul)))}${bl.items.map((x, i) => panel(i, `${x.svg || ''}<div class="prose">${isi(x.html, b)}</div>`)).join('')}</section>`,
-    svg: (bl, b) => `<figure class="gbr">${bl.svg}${bl.caption ? `<figcaption>${isi(bl.caption, b)}</figcaption>` : ''}</figure>`,
+    svg: (bl, b) => `<figure class="gbr">${bl.src ? `<div class="tumpuk">${foto({...bl, alt: ''}, b)}${bl.svg}</div>` : bl.svg}${bl.caption ? `<figcaption>${isi(bl.caption, b)}</figcaption>` : ''}</figure>`,
     mentah: bl => bl.html,   // kotak yang masih khusus contoh/, sudah menjadi HTML di buat.js
   };
 

@@ -184,7 +184,7 @@ class Validator:
         for part in (x for x in parts if isinstance(x, dict)):
             if SVG_ACTIVE.search(str(part.get("svg", ""))):
                 self.error(where, "SVG berisi skrip atau memuat berkas lain")
-            if kind in {"cerita", "nyata", "lab"} and part.get("src") and not (folder / part["src"]).is_file():
+            if kind in {"cerita", "nyata", "lab", "svg"} and part.get("src") and not (folder / part["src"]).is_file():
                 self.error(where, f"gambar tidak ditemukan: {part['src']}")
         if kind == "tebak" and not (isinstance(block.get("benar"), int) and 0 <= block["benar"] < len(block.get("options") or [])):
             self.error(where, '"benar" harus menunjuk salah satu pilihan')

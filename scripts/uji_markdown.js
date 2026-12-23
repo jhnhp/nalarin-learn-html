@@ -69,6 +69,7 @@ const BENAR_BARU = [
   ['jebakan', 'salah dan benar', kotak('jebakan', '### Massa bukan berat\nsalah: berat 5 kg\nbenar: massa 5 kg\nBerat diukur dalam newton.'), '{"judul":"Massa bukan berat","salah":"berat 5&nbsp;kg","benar":"massa 5&nbsp;kg","html":"<p>Berat diukur dalam newton.</p>"}'],
   ['sisi', 'dua tab', kotak('sisi', '### Dari samping\ngambar: gambar/b.svg\nTampak datar.\n### Dari atas\nTampak bulat.'), '{"judul":"Dari atas","html":"<p>Tampak bulat.</p>"}'],
   ['svg', 'keterangan', kotak('svg gambar/b.svg', 'Balok *diam*.'), '"caption":"Balok <i>diam</i>."}'],
+  ['svg', 'latar', kotak('svg gambar/b.svg', 'latar: gambar/latar.png\nBalok.'), '"src":"gambar/latar.png","ukuran":[720,240],"caption":"Balok."}'],
 ];
 const SALAH_BARU = [
   ['tanya', 'kosong', kotak('tanya', ''), 'kosong'],
@@ -81,7 +82,7 @@ const SALAH_BARU = [
   ['bertahap', 'dua tahap saja', kotak('bertahap', TAHAP.replace(/### Dua[^]*(?=### Tiga)/, '')), 'tiga'], ['bertahap', 'tahap kedua tanpa rumpang', kotak('bertahap', TAHAP.replace('[[4|empat]]', '4')), 'rumpang'],
   ['jebakan', 'tanpa yang benar', kotak('jebakan', '### Massa\nsalah: berat 5 kg'), 'benar'],
   ['sisi', 'satu tab', kotak('sisi', '### Dari samping\nTampak datar.'), 'dua'],
-  ['svg', 'berisi skrip', kotak('svg gambar/jahat.svg', ''), 'skrip'], ['svg', 'tidak ada', kotak('svg gambar/tidak.svg', ''), 'tidak ditemukan'],
+  ['svg', 'berisi skrip', kotak('svg gambar/jahat.svg', ''), 'skrip'], ['svg', 'tidak ada', kotak('svg gambar/tidak.svg', ''), 'tidak ditemukan'], ['svg', 'latar tidak sebanding', kotak('svg gambar/b.svg', 'latar: gambar/a.png'), 'tidak sebanding'],
 ];
 
 (async () => {
@@ -102,7 +103,7 @@ const SALAH_BARU = [
     }
     // kotak gaya baru
     tulis('gambar/b.svg', SVG); tulis('gambar/jahat.svg', SVG.replace('<path', '<script>x</script><path')); tulis('alat/ukur.js', "buat('timbang', isi => {});");
-    const png = Buffer.alloc(24); png.writeUInt32BE(3, 16); png.writeUInt32BE(2, 20); fs.writeFileSync(path.join(f, 'gambar/a.png'), png);
+    const png = Buffer.alloc(24); png.writeUInt32BE(3, 16); png.writeUInt32BE(2, 20); fs.writeFileSync(path.join(f, 'gambar/a.png'), png); png.writeUInt32BE(720, 16); png.writeUInt32BE(240, 20); fs.writeFileSync(path.join(f, 'gambar/latar.png'), png);
     opsi.adaIkon = nama => nama === 'roda';
     const bagian = '## Masalah | Kenapa?\n', bacaBaru = (isi, kepala = '') => { tulis('01-a.md', `---\njudul: A\nringkas: Pendek.\npola: sains\nskrip: ukur\n${kepala}---\n${isi}\n`); return bacaBab(f, 'Uji/Bab', opsi); };
     for(const [nama, apa, isi, harap] of BENAR_BARU){

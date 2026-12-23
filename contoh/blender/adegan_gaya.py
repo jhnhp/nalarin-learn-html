@@ -1,5 +1,5 @@
 from kit import *
-from adegan_fisika import cemara, lilin, kertas, buku
+from adegan_fisika import cemara, lilin, kertas, buku, pohon
 from adegan_ipa import kolom
 
 def roda(x, y, r, m, t=.11):
@@ -93,3 +93,71 @@ def gaya_3():
         jala('bulu', v, [(2 * i, 2 * i + 1, 2 * i + 3, 2 * i + 2) for i in range(24)], bl, sudut=0)
     lilin((-1.22, .55, 0), .42, 3.2); buku((-1.35, -.35, 0), (.46, .62, .13), '#2f4f45', .25); buku((1.5, 1.05, 0), (.60, .44, .14), '#7b3b2e', -.1); buku((1.48, 1.06, .14), (.54, .40, .10), '#54452c', .08)
     langit([(-1, '#20180f'), (0, '#4a3c2c'), (1, '#8a93a0')], .5); lampu((-2.6, -1.2, 2.6), 120, .9, '#ffd9a4', (0, 0, 0)); lampu((2.8, -1.8, 2.8), 70, 1.6, '#bcd2f5', (0, 0, 0)); lampu((0, 1.7, 2.6), 40, 1.2, '#ffe9cc', (0, 0, 0)); kamera((.10, -2.95, 2.25), (.08, .14, .16), 41, 8, (0, 0, .1)); return dict(terang=.3)
+
+# ---------- benda di alat dan diagram pelajaran 8: latarnya tembus, 1 satuan Blender = 10 satuan gambar ----------
+def _lampu_benda():
+    langit([(-1, '#b9bfd0'), (0, '#e8ecf6'), (1, '#ffffff')], .55); matahari((.5, .8, -.75), 2.3, '#fff3e0', 9)
+
+def gaya_putaran():
+    """24 sikap bola saat menggelinding ke kanan, 15 derajat tiap langkah; 24 kotak selebar 4 satuan, tinggi 3,8. Bayangannya digambar kode."""
+    for i in range(24): bola_kaki(1.4, (-46 + 4 * i, 0, 1.4), 2 * pi * i / 24, 200)
+    _lampu_benda(); kamera_datar(96, 20, (0, 0, 1.4)); return dict(tembus=True, terang=.1)
+
+def _lintasan(sisi, atas, terang=0):
+    kubus((35.4, 3.0, .85), (0, .1, -.435), sisi, .10); kubus((35.42, 3.02, .12), (0, .1, -.06), atas, .05); _lampu_benda(); kamera_datar(36, 20); return dict(tembus=True, terang=terang)
+def gaya_rumput():
+    rumput(-17.5, 17.5, -1.35, 1.5, 15000, mat('helai', '#6aa544', .8, ragam=.6, gelap='#3f7a2c', frek=.9), (.22, .55), -.02, .045)
+    return _lintasan(mat('tanah', '#7a5236', .95, benjol=1, frek=6, jarak=.08, ragam=.6), mat('dasar rumput', '#4f8436', .95))
+def gaya_lantai():
+    k = [kayu(f'papan {i}', a, b, .8, 'X', .3, .3) for i, (a, b) in enumerate((('#d9a363', '#b07a42'), ('#cf9654', '#a46d38'), ('#dfae72', '#b9854b')))]; x = -17.7
+    for j in range(5):
+        x = -17.7
+        while x < 17.6: w = min(random.uniform(4, 7), 17.7 - x); w = 17.7 - x if 17.7 - x - w < 1.5 else w; kubus((w - .04, .58, .12), (x + w / 2, -1.12 + j * .605, .0), random.choice(k), .025); x += w
+    return _lintasan(kayu('sisi', '#a56f3c', '#7c4e27', 1, 'X', .5), kayu('alas', '#8f5d31', '#6c4322', 1, 'X', .5))
+def gaya_es():
+    s = mat('salju', '#f3f8fd', .9, benjol=.6, frek=5, jarak=.05)
+    for x in [-17.2 + i * .62 for i in range(56)]: bola(random.uniform(.16, .34), (x, 1.5, .0), s, (1.4, .7, .7), 24, goyang=.2)
+    return _lintasan(mat('es sisi', '#7fc0ea', .12, lapis=.8, ragam=.5, gelap='#4f9bd2', frek=1.2), mat('es', '#d9f1ff', .05, lapis=1, ragam=.45, gelap='#a8dcfb', frek=.8), .45)
+def gaya_licin():
+    b = mat('garis', '#8fa2ff', .3, pijar=.8)
+    for y in (-1.25, 1.42): kubus((35.2, .07, .03), (0, y, .005), b, .01)
+    return _lintasan(mat('sisi licin', '#3b4470', .3, lapis=.6), mat('licin', '#5d6aa8', .04, logam=.7, lapis=1))
+
+def gaya_nol():
+    """Buku di meja dan peti di lantai, 36 x 20,6 satuan; panah dan tulisannya di resultan-nol.svg."""
+    m = kayu('meja', '#b9793f', '#83502a', .7, 'X', .42, .25); a = rad(12); zt = -2.6; x0 = -9.6
+    for j in range(5): kubus((13.2, .98, .5), (x0, -2 + j, zt - .25), m, .06)
+    kubus((12.2, 4.2, .8), (x0, 0, zt - .85), m, .05); mk = kayu('kaki', '#a56a36', '#744522', .7, 'Z', .45, .2)
+    for x in (-5.7, 5.7):
+        for y in (-1.9, 1.9): kubus((.7, .7, 4.4), (x0 + x, y, zt - 2.7), mk, .06)
+    with Kumpul() as g:
+        s = mat('sampul', '#2f6f8f', .45, lapis=.3, benjol=.15, frek=20); kubus((5.3, 3.5, 1.0), (.08, 0, .6), mat('kertas', '#f4ead2', .9, benjol=.5, frek=30, jarak=.03), .03)
+        for z in (.06, 1.14): kubus((5.7, 3.8, .12), (0, 0, z), s, .05)
+        kubus((.14, 3.8, 1.2), (-2.82, 0, .6), s, .05); kubus((3.0, 1.0, .02), (.1, .3, 1.205), mat('label', '#f0d9a0', .6), .005)
+    induk(g.isi, (x0, 0, zt), (0, 0, rad(7)))
+    # lantai dan peti
+    x1, zl = 8.7, -4.3; k = [kayu(f'lantai {i}', p, q, .8, 'X', .45, .2) for i, (p, q) in enumerate((('#cfa06a', '#a87843'), ('#c5945c', '#9b6c3a'), ('#d8ad79', '#b28450')))]
+    for j in range(6):
+        x = -8.1
+        while x < 8.0: w = min(random.uniform(3, 6), 8.1 - x); w = 8.1 - x if 8.1 - x - w < 1 else w; kubus((w - .05, .98, .45), (x1 + x + w / 2, -2.5 + j, zl - .225), random.choice(k), .04); x += w
+    z = zl; L = 4.8; p = kayu('peti', '#d8a262', '#a9733c', .8, 'X', .5, .1); pt = kayu('peti tegak', '#c98f50', '#96622f', .8, 'Z', .5, .1); c = z + L / 2; xc = 8.4; pk = mat('paku', '#5a5f6b', .35, logam=1)
+    for i in range(5):
+        for y in (-1, 1): kubus((L - .1, .22, L / 5 - .05), (xc, y * (L / 2 - .15), z + L / 5 * (i + .5)), p, .03)
+        for s in (-1, 1): kubus((.22, L - .5, L / 5 - .05), (xc + s * (L / 2 - .15), 0, z + L / 5 * (i + .5)), p, .03)
+        kubus((L - .1, L / 5 - .05, .22), (xc, -L / 2 + L / 5 * (i + .5), z + L - .1), p, .03)
+    for s in (-1, 1):
+        kubus((.62, .2, L), (xc + s * (L / 2 - .31), -L / 2 - .05, c), pt, .04); kubus((L - 1.2, .2, .62), (xc, -L / 2 - .05, c + s * (L / 2 - .31)), p, .04)
+        for t in (-1, 1): silinder(.09, .06, (xc + s * (L / 2 - .31), -L / 2 - .12, c + t * (L / 2 - .3)), pk, .02, (pi / 2, 0, 0))
+    _lampu_benda(); kamera_datar(36, 12); return dict(tembus=True, terang=0)
+
+def gaya_bola():
+    """Bola di lapangan pada sore hari."""
+    kubus((160, 120, .2), (0, 50, -.1), mat('lapangan', '#4d8033', .95, ragam=.5, frek=.4), 0); h = mat('helai', '#78b04a', .7, ragam=.6, gelap='#447f2d', frek=.5)
+    rumput(-2.6, 2.6, -3.0, 1.5, 42000, h, (.05, .13), 0, .007); rumput(-8, 8, 1.5, 9, 60000, h, (.07, .16), 0, .012); rumput(-22, 22, 9, 30, 50000, h, (.1, .22), 0, .035)
+    bola_kaki(.22, (.42, -.55, .215), .9, 420); g = mat('gawang', '#f6f6f2', .4)
+    for x in (-3.4, 1.6): antara((x, 13, 0), (x, 13, 2.3), .06, g)
+    antara((-3.45, 13, 2.3), (1.65, 13, 2.3), .06, g)
+    for i in range(11): kubus((.012, .012, 2.3), (-3.4 + i * .5, 13.6, 1.15), g, 0)
+    for i in range(6): kubus((5, .012, .012), (-.9, 13.6, i * .45), g, 0)
+    for x, y, s in [(-13, 30, 2.4), (-7, 34, 2.9), (2, 36, 2.6), (9, 31, 2.3), (15, 33, 2.8), (-20, 35, 2.9), (21, 34, 2.6)]: pohon(x, y, 0, s, random.choice(('#5f9a4a', '#79a847', '#4f8a45')))
+    langit([(-1, '#7f8f5a'), (0, '#ffe7c2'), (.2, '#bfdcf2'), (1, '#6ba6e2')], .8, ([(-1, '#ffe7c2'), (0, '#ffe9c8'), (.12, '#d3e5f2'), (.5, '#7fb4e8'), (1, '#5b98d8')], 1)); matahari((.75, .35, -.42), 4.4, '#ffdca6', 1.2); kamera((-.35, -2.75, .42), (.02, .4, .30), 42, 3.5, (.42, -.55, .2)); return dict(terang=0)

@@ -66,6 +66,11 @@
       const p = Math.min(tebal * 2.6, L * .6), ux = (x2 - x1) / L, uy = (y2 - y1) / L, bx = x2 - ux * p, by = y2 - uy * p, t = p * .62, n = v => v.toFixed(1);
       return `<path d="M${n(x1)} ${n(y1)}L${n(bx + ux * 2)} ${n(by + uy * 2)}" stroke="${warna}" stroke-width="${tebal}"/><path d="M${n(x2)} ${n(y2)}L${n(bx - uy * t)} ${n(by + ux * t)}L${n(bx + uy * t)} ${n(by - ux * t)}Z" fill="${warna}"/>`;
     },
+    // panah dengan tepi sewarna kartu, supaya terbaca di atas gambar Blender
+    panahTepi(x1, y1, x2, y2, warna, tebal = 5){
+      const p = Alat.panah(x1, y1, x2, y2, warna, tebal), tepi = 'var(--surface)';
+      return p.replace(/ stroke="[^"]*" stroke-width="[^"]*"/, ` stroke="${tepi}" stroke-width="${tebal + 4}"`).replace(/ fill="[^"]*"/, ` fill="${tepi}" stroke="${tepi}" stroke-width="4" stroke-linejoin="round"`) + p;
+    },
     // penggeser berlabel; kata(nilai) menulis keterangannya, ubah() dipanggil saat digeser
     geser(wadah, nama, [min, max, langkah, nilai], kata, ubah){
       const g = Alat.el(`<label><span>${nama}</span><output></output><input type="range" min="${min}" max="${max}" step="${langkah}" value="${nilai}"></label>`), r = $1('input', g), o = $1('output', g), tulis = () => { o.textContent = kata(+r.value); };

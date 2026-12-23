@@ -450,8 +450,10 @@ const KOTAK_BARU = {
 
   svg(n, ctx){
     if(!n.sisa) gagal(n.no, 'diagram ditulis :::svg gambar/nama.svg');
-    const t = n.isi.join('\n').trim();
-    return {type: 'svg', svg: svgSisip(n.sisa, n.no, ctx), ...(t ? {caption: sebaris(t, n.noIsi, ctx)} : {})};
+    // "latar:" = render Blender di bawah diagramnya; ukurannya harus sebanding dengan viewBox supaya panahnya jatuh di tempat yang benar
+    const svg = svgSisip(n.sisa, n.no, ctx), x = ambilBaris(n.isi, n.noIsi, 'latar'), t = x.sisa.join('\n').trim(), latar = x.latar && ctx.aset(x.latar[0], n.no), u = latar && ukuranGambar(ctx.letak(latar)), v = latar && ukuranGambar(ctx.letak(n.sisa));
+    if(latar && (!u || !v || Math.abs(u[0] / u[1] / (v[0] / v[1]) - 1) > .01)) gagal(n.no, `ukuran ${latar} tidak sebanding dengan viewBox ${n.sisa}`);
+    return {type: 'svg', svg, ...(latar ? {src: latar, ukuran: u} : {}), ...(t ? {caption: sebaris(t, n.noIsi, ctx)} : {})};
   },
 };
 
