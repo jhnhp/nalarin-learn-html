@@ -44,7 +44,10 @@ misi: pulang | Berjalan paling sedikit 80 m, lalu buat perpindahanmu nol
 - **Jarak** adalah panjang seluruh lintasan yang dilalui.
 - **Perpindahan** adalah garis lurus dari posisi awal ke posisi akhir, lengkap dengan arahnya.
 
-![Peta berpetak: dari rumah 120 m ke timur, lalu 50 m ke utara sampai di sekolah; garis lurus dari rumah ke sekolah panjangnya 130 m](gambar/jarak-perpindahan.svg "Satu petak mewakili 10 m. Lewat jalan jaraknya 170 m, padahal perpindahannya cuma 130 m."){520}
+:::svg gambar/jarak-perpindahan.svg
+latar: gambar/jarak-perpindahan.webp
+Satu petak mewakili 10 m. Lewat jalan jaraknya 170 m, padahal perpindahannya cuma 130 m.
+:::
 
 :::tips Kalau lintasannya berbelok siku-siku
 Kuadratkan kedua sisinya, jumlahkan, lalu tarik akarnya:

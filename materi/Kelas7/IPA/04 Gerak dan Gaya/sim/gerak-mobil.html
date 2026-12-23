@@ -67,14 +67,16 @@ function grafik(x0, isi, skala, judul, warna){
   let d = ''; for(let k = 0; k <= 60; k++){ const w1 = k / 60 * t; d += (k ? 'L' : 'M') + X(w1).toFixed(1) + ' ' + Y(isi(w1)).toFixed(1); }
   return s + `<path d="${d}" fill="none" style="stroke:var(--${warna})" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${X(t)}" cy="${Y(isi(t))}" r="4.5" style="fill:var(--${warna})"/>`;
 }
+// jalan dan mobil dari Blender dipasang sekali; sumbu, titik, dan grafiknya ditulis ulang di atasnya
+$('svg').innerHTML = '<image href="../gambar/lintasan-jalan.webp" y="65" width="360" height="34"/><image id="mobil" href="../gambar/mobil.webp" y="59.6" width="44" height="26"/><g id="atas"></g>';
 function gambar(){
   $('abox').hidden = !mode; $('vout').textContent = $('v').value; $('aout').textContent = fmt(percepatan(), 1);
   const ls = langkah(Math.max(5, keadaan(TMAX).s)), lv = langkah(Math.max(5, keadaan(0).v, keadaan(TMAX).v)), kini = keadaan(t), X = s => KIRI + s / (ls * 5) * LEBAR;
-  let s = '<text class="j" x="12" y="17">Posisi setiap 1 detik (m)</text><line x1="8" y1="82" x2="352" y2="82" style="stroke:var(--axis)" stroke-width="2"/>';
-  for(let k = 0; k <= 5; k++) s += `<line x1="${X(k * ls)}" y1="82" x2="${X(k * ls)}" y2="88" style="stroke:var(--axis)" stroke-width="2"/><text x="${X(k * ls)}" y="104" text-anchor="middle">${k * ls}</text>`;
+  let s = '<text class="j" x="12" y="17">Posisi setiap 1 detik (m)</text>';
+  for(let k = 0; k <= 5; k++) s += `<line x1="${X(k * ls)}" y1="95" x2="${X(k * ls)}" y2="101" style="stroke:var(--axis)" stroke-width="2"/><text x="${X(k * ls)}" y="115" text-anchor="middle">${k * ls}</text>`;
   for(let k = 0; k <= Math.floor(t + 1e-9); k++) s += `<circle cx="${X(keadaan(k).s)}" cy="36" r="4.5" style="fill:var(--comp)"/>`;
-  s += `<g transform="translate(${X(kini.s)} 81)"><path d="M-17 -5v-6q0 -2 3 -3l4 -1 4 -6q1 -1 3 -1h7q2 0 3 1l4 6 4 1q2 1 2 3v6z" style="fill:var(--a)"/><circle cx="-9" cy="-4.5" r="4.4" style="fill:var(--ink);stroke:var(--bg)" stroke-width="1.4"/><circle cx="9" cy="-4.5" r="4.4" style="fill:var(--ink);stroke:var(--bg)" stroke-width="1.4"/></g>`;
-  $('svg').innerHTML = s + grafik(34, w => keadaan(w).s, ls, 'jarak (m)', 'a') + grafik(216, w => keadaan(w).v, lv, 'kecepatan (m/s)', 'k');
+  $('mobil').setAttribute('x', X(kini.s) - 22);
+  $('atas').innerHTML = s + grafik(34, w => keadaan(w).s, ls, 'jarak (m)', 'a') + grafik(216, w => keadaan(w).v, lv, 'kecepatan (m/s)', 'k');
   const baris = [['Waktu', fmt(t, 1) + ' s'], ['Jarak tempuh', fmt(kini.s, 1) + ' m'], ['Kecepatan sekarang', fmt(kini.v, 1) + ' m/s'], ['Kelajuan rata-rata', t ? fmt(kini.s / t, 1) + ' m/s' : '–']];
   $('read').innerHTML = baris.map(([a, b]) => `<div><span>${a}</span><b>${b}</b></div>`).join('');
 }

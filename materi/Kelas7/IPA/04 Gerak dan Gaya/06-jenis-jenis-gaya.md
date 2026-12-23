@@ -37,7 +37,10 @@ misi: sama | Tas 25 kg di Bulan beratnya 40 N. Cari massa tas yang beratnya sama
 
 Gaya **sentuh** bekerja kalau dua benda bersentuhan. Gaya **tak sentuh** bekerja dari jauh, seperti gravitasi pada mangga.
 
-![Gaya sentuh: otot, pegas, gesek, dan normal. Gaya tak sentuh: gravitasi, magnet, dan listrik](gambar/jenis-gaya.svg "Panah jingga menunjukkan gaya yang dimaksud."){520}
+:::svg gambar/jenis-gaya.svg
+latar: gambar/jenis-gaya.webp
+Panah jingga menunjukkan gaya yang dimaksud.
+:::
 
 Dorongan mesin motor juga termasuk gaya sentuh. Gaya *normal* adalah dorongan permukaan pada benda yang menempel padanya. Arahnya selalu tegak lurus permukaan itu, dan inilah yang menahan buku supaya tidak jatuh menembus meja.
 
@@ -52,7 +55,10 @@ $$w = m \times g$$
 $g$ adalah percepatan gravitasi. Di permukaan Bumi nilainya sekitar 9,8 m/s² dan sering dibulatkan menjadi 10 m/s².
 :::
 
-![Tas 5 kg beratnya 50 N di Bumi, 18,5 N di Mars, dan 8 N di Bulan](gambar/massa-berat.svg "Massa tas tetap 5 kg, tetapi beratnya berbeda di tiap tempat."){520}
+:::svg gambar/massa-berat.svg
+latar: gambar/massa-berat.webp
+Massa tas tetap 5 kg, tetapi beratnya berbeda di tiap tempat.
+:::
 
 :::contoh
 Koper bermassa 18 kg dibawa dari Bumi ke Mars. Berapa beratnya di kedua tempat itu? Pakai $g = 10$ m/s² di Bumi dan $g = 3,7$ m/s² di Mars.

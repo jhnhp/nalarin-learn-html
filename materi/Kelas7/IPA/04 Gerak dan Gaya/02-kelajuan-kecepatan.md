@@ -47,7 +47,10 @@ Dengan lambang, kelajuan ditulis $v = \dfrac{s}{t}$.
 
 ### Mengubah satuan
 
-![Lima batang: dalam satu detik orang berjalan menempuh 1,4 m, sepeda 5 m, sepeda motor 15 m, mobil di jalan tol 25 m, dan kereta cepat Whoosh 97 m](gambar/satu-detik.svg "Jarak yang ditempuh dalam satu detik."){520}
+:::svg gambar/satu-detik.svg
+latar: gambar/satu-detik.webp
+Jarak yang ditempuh dalam satu detik. Kendaraannya tidak seskala dengan batangnya.
+:::
 
 Ganti 1 km dengan 1.000 m dan 1 jam dengan 3.600 s:
 

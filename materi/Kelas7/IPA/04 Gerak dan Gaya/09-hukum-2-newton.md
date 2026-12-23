@@ -41,7 +41,10 @@ $$a = \frac{\Sigma F}{m}$$
 Percepatan sebanding dengan resultan gaya dan berbanding terbalik dengan massa. Arahnya sama dengan arah resultan gaya.
 :::
 
-![Gerobak 2 kg ditarik 8 N percepatannya 4 m/s kuadrat; ditarik 16 N menjadi 8 m/s kuadrat; gerobak 4 kg ditarik 8 N menjadi 2 m/s kuadrat](gambar/gaya-massa-percepatan.svg "Gaya dua kali lipat, percepatannya dua kali lipat. Massa dua kali lipat, percepatannya tinggal setengah."){520}
+:::svg gambar/gaya-massa-percepatan.svg
+latar: gambar/gaya-massa-percepatan.webp
+Gaya dua kali lipat, percepatannya dua kali lipat. Massa dua kali lipat, percepatannya tinggal setengah.
+:::
 
 Rumus ini sering ditulis $\Sigma F = m \times a$. Dari sini juga arti satu newton: gaya yang memberi percepatan 1 m/s² pada benda 1 kg, jadi $1 \text{ N} = 1 \text{ kg}\cdot\text{m/s}^2$.
 
