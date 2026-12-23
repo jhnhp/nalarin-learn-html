@@ -3,8 +3,13 @@ judul: Kemiringan dari Dua Titik
 soal: 4
 ringkas: Dua titik sudah cukup untuk menentukan seberapa miring sebuah garis, asalkan urutannya tidak tertukar di tengah jalan.
 pola: matematika
+sampul: gambar/buka-bukit.webp
 ---
 ## Teka-teki | Titik mana yang duluan?
+
+![Anak berjalan di lereng dari bendera P di bawah ke bendera Q di atas](gambar/buka-bukit.webp)
+
+Dari P ke Q jalannya naik. Dari Q ke P jalannya turun.
 
 :::tebak urutan
 Kemiringan garis dihitung dari P ke Q. Kalau dihitung dari Q ke P, apakah hasilnya berubah?
@@ -101,4 +106,16 @@ Garis melalui $(a, 2)$ dan $(5, 10)$ mempunyai kemiringan 4. Nilai $a$ adalah â€
 
 Petunjuk: Perubahan tegaknya 8. Perubahan mendatarnya berapa supaya hasil baginya 4?
 Pembahasan: $\frac{10 - 2}{5 - a} = 4$, jadi $5 - a = 2$ dan $a = 3$.
+:::
+
+:::cek
+Titik $(1, 2)$, $(3, 8)$, dan $(5, p)$ terletak pada satu garis. Nilai $p$ adalah â€¦
+
+- [ ] $10$
+- [ ] $12$
+- [x] $14$
+- [ ] $16$
+
+Petunjuk: Setiap 2 ke kanan, garis itu naik berapa?
+Pembahasan: Dari 1 ke 3 garisnya naik 6. Dari 3 ke 5 juga naik 6, jadi $p = 8 + 6 = 14$.
 :::

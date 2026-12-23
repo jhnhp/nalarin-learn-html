@@ -2,9 +2,12 @@
 judul: Grafik Fungsi Linear
 ringkas: Titik yang jarang, titik yang rapat, lalu garis. Yang berubah bukan rumusnya, tetapi bilangan mana saja yang boleh masuk.
 pola: matematika
+sampul: gambar/buka-pin.webp
 skrip: fungsi
 ---
 ## Teka-teki | Titik atau garis?
+
+![Dua papan gabus. Yang kiri berisi lima paku payung, yang kanan paku payung yang sama dihubungkan benang](gambar/buka-pin.webp)
 
 :::svg gambar/titik-dan-garis.svg
 Rumus kedua gambar ini sama, yaitu $f(x) = 2x - 1$.
@@ -97,4 +100,16 @@ Grafik $f(x) = -4x + 8$ …
 
 Petunjuk: Lihat tanda $a$, lalu cari $x$ yang membuat hasilnya 0.
 Pembahasan: $a = -4$ negatif, jadi garisnya turun. $-4x + 8 = 0$ memberi $x = 2$. Bilangan 8 adalah titik potong dengan sumbu $y$.
+:::
+
+:::cek
+Grafik $f(x) = 3x - 6$ memotong sumbu $x$ di titik …
+
+- [ ] $(0, -6)$
+- [x] $(2, 0)$
+- [ ] $(-2, 0)$
+- [ ] $(0, 2)$
+
+Petunjuk: Di sumbu $x$, nilai fungsinya 0.
+Pembahasan: $3x - 6 = 0$, jadi $x = 2$. Titik $(0, -6)$ ada di sumbu $y$.
 :::

@@ -3,9 +3,12 @@ judul: Garis dari Dua Titik
 soal: 8, 9
 ringkas: Dua struk cucian menyimpan rahasia yang sama. Dari keduanya kamu bisa tahu harga per kilogram dan biaya antarnya.
 pola: matematika
+sampul: gambar/buka-binatu.webp
 skrip: garis
 ---
 ## Teka-teki | Bongkar tarif cucian
+
+![Tiga mesin cuci dan dua keranjang berisi pakaian terlipat](gambar/buka-binatu.webp)
 
 :::svg gambar/dua-struk.svg
 latar: gambar/cucian.webp
@@ -107,4 +110,16 @@ Garis yang memotong sumbu $x$ di 3 dan sumbu $y$ di $-6$ adalah …
 
 Petunjuk: Titiknya $(3, 0)$ dan $(0, -6)$.
 Pembahasan: $m = \frac{-6 - 0}{0 - 3} = 2$ dan $c = -6$. Periksa: $2 \times 3 - 6 = 0$.
+:::
+
+:::cek
+Tukang listrik menagih 90 ribu rupiah untuk 2 jam dan 180 ribu rupiah untuk 5 jam. Kalau tagihannya mengikuti garis lurus, persamaannya (ribu rupiah) …
+
+- [ ] $y = 30x + 90$
+- [x] $y = 30x + 30$
+- [ ] $y = 45x$
+- [ ] $y = 36x$
+
+Petunjuk: Cari dulu kenaikan tagihan setiap jam.
+Pembahasan: Kemiringannya $\frac{180 - 90}{5 - 2} = 30$. Dari $90 = 30 \times 2 + c$, $c = 30$. Persamaan $y = 45x$ hanya cocok untuk 2 jam.
 :::

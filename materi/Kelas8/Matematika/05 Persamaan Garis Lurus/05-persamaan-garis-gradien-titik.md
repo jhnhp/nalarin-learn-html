@@ -3,9 +3,14 @@ judul: Garis dari Satu Titik dan Kemiringan
 soal: 7
 ringkas: Satu paku saja belum cukup menahan sebuah garis, karena garisnya masih bisa berputar. Yang menguncinya adalah kemiringan.
 pola: matematika
+sampul: gambar/buka-paku.webp
 skrip: garis
 ---
 ## Teka-teki | Garis yang masih bisa berputar
+
+![Penggaris kayu ditahan satu paku payung di tengahnya sehingga bisa berputar](gambar/buka-paku.webp)
+
+Penggaris ini hanya ditahan satu paku.
 
 :::tebak banyak
 Ada berapa garis lurus yang melalui satu titik?
@@ -115,4 +120,16 @@ Garis $y - 8 = 3(x + 4)$ pasti melalui titik …
 
 Petunjuk: Cocokkan dengan $y - y_1 = m(x - x_1)$. Kapan isi kurungnya menjadi 0?
 Pembahasan: $x + 4 = x - (-4)$, jadi $x_1 = -4$ dan $y_1 = 8$. Saat $x = -4$, ruas kanan 0 dan $y = 8$.
+:::
+
+:::cek
+Garis mendatar melalui $(-2, 5)$ mempunyai persamaan …
+
+- [x] $y = 5$
+- [ ] $x = -2$
+- [ ] $y = 5x$
+- [ ] $y = -2x$
+
+Petunjuk: Di garis mendatar, nilai mana yang tidak berubah?
+Pembahasan: Kemiringannya 0, jadi $y$ selalu 5. Garis $x = -2$ juga melalui titik itu, tetapi tegak.
 :::

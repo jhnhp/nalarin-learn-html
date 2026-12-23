@@ -3,9 +3,12 @@ judul: Korespondensi Satu-satu
 soal: 5, 6, 16
 ringkas: Tiga kunci, tiga loker, dan tidak boleh berebut. Ada berapa cara membaginya?
 pola: matematika
+sampul: gambar/buka-loker.webp
 skrip: fungsi
 ---
 ## Teka-teki | Tiga kunci untuk tiga loker
+
+![Tiga loker A, B, dan C serta kunci biru, jingga, dan hijau di bangku](gambar/buka-loker.webp)
 
 Setiap kunci harus masuk ke satu loker, dan setiap loker hanya menerima satu kunci.
 
@@ -120,4 +123,16 @@ $P$ punya 3 anggota dan $Q$ punya 7 anggota. Banyak korespondensi satu-satu dari
 
 Petunjuk: Apakah semua anggota $Q$ bisa kebagian pasangan?
 Pembahasan: $P$ hanya punya 3 anggota, jadi paling sedikit 4 anggota $Q$ tidak kebagian. Korespondensi satu-satu tidak bisa dibuat. $343 = 7^3$ adalah banyak semua fungsinya.
+:::
+
+:::cek
+Banyak korespondensi satu-satu dari $K$ ke $L$ adalah 720. Berapa anggota $K$?
+
+- [ ] $5$
+- [ ] $7$
+- [ ] $360$
+- [x] $6$
+
+Petunjuk: Kalikan $1 \times 2 \times 3 \times \dots$ sampai hasilnya 720.
+Pembahasan: $1 \times 2 \times 3 \times 4 \times 5 \times 6 = 720$, jadi $K$ dan $L$ masing-masing punya 6 anggota.
 :::

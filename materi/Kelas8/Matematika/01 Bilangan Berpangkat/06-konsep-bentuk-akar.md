@@ -3,9 +3,12 @@ judul: Akar dan Pangkat Pecahan
 soal: 8
 ringkas: Kalau luas lantainya 9, sisinya 3. Kalau luasnya 13? Kamu bisa makin dekat, tetapi angkanya tidak pernah selesai.
 pola: matematika
+sampul: gambar/buka-lantai.webp
 skrip: berpangkat
 ---
 ## Teka-teki | Berapa sisi lantai seluas 13 m²?
+
+![Tiga lantai persegi seluas 9, 13, dan 16 meter persegi. Lantai yang tengah tidak berpetak](gambar/buka-lantai.webp)
 
 Lantai seluas 9 m² berbentuk persegi sisinya 3 m, karena $3 \times 3 = 9$. Lantai seluas 16 m² sisinya 4 m.
 
@@ -110,4 +113,16 @@ Nilai dari $32^{\frac25}$ adalah …
 
 Petunjuk: Bilangan berapa yang dipangkatkan 5 menghasilkan 32?
 Pembahasan: $\sqrt[5]{32} = 2$ karena $2^5 = 32$. Lalu $2^2 = 4$. Pilihan $2$ lupa dikuadratkan, dan $12,8$ berasal dari $32 \times \frac25$.
+:::
+
+:::cek
+Sebuah persegi luasnya 0,49 m². Panjang sisinya …
+
+- [ ] 0,07 m
+- [ ] 0,245 m
+- [x] 0,7 m
+- [ ] 7 m
+
+Petunjuk: Bilangan mana yang dikalikan dengan dirinya sendiri menghasilkan 0,49?
+Pembahasan: $0,7 \times 0,7 = 0,49$. Hasil 0,245 muncul kalau luasnya dibagi dua.
 :::
