@@ -22,6 +22,10 @@ module.exports = {
   'gerhana-matahari-bulan': {
     pasang: `await kosong('hari ke-4 pukul 03.00');geser(1,23.75);await harap('sampai 23.45','dua');geser(0,15);await harap('hari ke-15','tinggi');geser(0,22);await harap('hari ke-22','rendah');`,
   },
+  'struktur-lapisan-bumi': {
+    turun: `await kosong('di permukaan');tombol('Ke dasar lubang Kola');await harap('12 km','kola');geser(0,1500);await harap('1.500 km','mantel');geser(0,4000);await harap('4.000 km','cair');geser(0,6371);await harap('pusat Bumi','pusat');`,
+    lempeng: `await kosong('mendekat, 0 tahun');geser(0,10);await harap('mendekat 10 juta tahun','gunung');tombol('Menjauh');geser(0,10);await harap('menjauh 10 juta tahun','dasar');tombol('Berpapasan');geser(0,10);await harap('berpapasan 10 juta tahun','sesar');`,
+  },
   'sim/rotasi': {rotasi: `geser('Jam di Jakarta',3.75);await harap('03.45 WIB','terbit');geser('Jam di Jakarta',17);await harap('17.00 WIB','beda');centang('terbalik');geser('Jam di Jakarta',6.5);await harap('terbalik, 06.30 WIB','barat');`},
   'sim/musim': {musim: `geser('Tanggal',172);await harap('22 Juni','pendek');geser('Tanggal',79);await harap('21 Maret','sama');tombol('Tegak');await tunggu(900);for(let i=0;i<8;i++){geser('Tanggal',20+31*i);await tunggu(80);}await harap('poros tegak, delapan bulan','tegak');`},
   'sim/bulan': {bulan: `geser('Hari sejak Bulan baru',4);await harap('hari ke-4','sabit');geser('Hari sejak Bulan baru',14.7);await harap('hari ke-14,7','purnama');geser('Hari sejak Bulan baru',0);await harap('hari ke-0','gelap');centang('tidak berputar');geser('Hari sejak Bulan baru',16);await harap('tidak berputar, hari ke-16','jauh');`},
