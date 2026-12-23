@@ -3,22 +3,22 @@ judul: Mean sebagai Titik Seimbang
 soal: 1, 6, 7, 9, 15
 ringkas: Rata-rata bukan sekadar hasil bagi. Di papan jungkat-jungkit, rata-rata adalah tempat papannya seimbang.
 pola: matematika
+sampul: gambar/gelas-sirup.webp
 skrip: data
 ---
 ## Teka-teki | Kalau dibagi rata, dapat berapa?
 
-:::svg gambar/koin-lima.svg
-latar: gambar/koin.webp
-Lima tumpuk koin. Koin dipindah dari tumpukan tinggi ke yang rendah sampai semuanya sama.
-:::
+![Lima gelas berisi sirup dengan tinggi yang berbeda](gambar/gelas-sirup.webp)
 
-:::tebak setiap-tumpuk
-Setelah semua tumpukan sama tinggi, berapa isi setiap tumpukan?
-- 3 koin
-- * 4 koin
-- 5 koin
-terbukti: Ada 20 koin untuk 5 tumpukan. Memindahkan koin tidak mengubah jumlahnya.
-meleset: Jumlah koinnya tetap 20. Dibagi ke 5 tumpukan, setiap tumpukan berisi 4.
+Tinggi sirup di lima gelas ini 2, 6, 3, 5, dan 4 garis. Sirupnya dituang dari gelas ke gelas sampai semuanya sama tinggi.
+
+:::tebak sama-tinggi
+Berapa garis tinggi sirup di setiap gelas?
+- 3 garis
+- * 4 garis
+- 5 garis
+terbukti: Seluruhnya 20 garis untuk 5 gelas. Menuang tidak mengubah jumlahnya.
+meleset: Jumlahnya tetap 20 garis. Dibagi ke 5 gelas, setiap gelas berisi 4 garis.
 :::
 
 ## Cari polanya | Seimbangkan papannya
@@ -113,4 +113,16 @@ Mean dari 1, 4, 4, 7, dan 9 adalah 5. Bilangan mana yang bisa ditambahkan tanpa 
 
 Petunjuk: Di papan jungkat-jungkit, di mana beban baru tidak membuat papan miring?
 Pembahasan: Beban tepat di atas tumpuan tidak memiringkan papan. Periksa: $(25 + 5) : 6 = 5$.
+:::
+
+:::cek
+Dua siswa mendapat nilai 7, lima siswa mendapat 8, dan tiga siswa mendapat 10. Mean nilainya …
+
+- [x] 8,4
+- [ ] 8,3
+- [ ] 8
+- [ ] 28
+
+Petunjuk: Kalikan setiap nilai dengan banyak siswanya. Ada berapa siswa?
+Pembahasan: $(2 \times 7 + 5 \times 8 + 3 \times 10) : 10 = 84 : 10 = 8,4$. Hasil 8,3 muncul kalau banyak siswanya diabaikan.
 :::

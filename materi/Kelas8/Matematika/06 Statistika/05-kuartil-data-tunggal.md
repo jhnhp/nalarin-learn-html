@@ -3,13 +3,18 @@ judul: Kuartil dan Jangkauan Antarkuartil
 soal: 10, 11
 ringkas: Tiga potongan membagi data terurut menjadi empat bagian sama banyak. Separuh yang di tengah tidak terganggu pencilan.
 pola: matematika
+sampul: gambar/cokelat.webp
 skrip: data
 lama: jangkauan-interkuartil-iqr
 ---
 ## Teka-teki | Berapa kali memotong?
 
+![Sebatang cokelat panjang di talenan dan sebilah pisau](gambar/cokelat.webp)
+
+Cokelat ini akan dibagi menjadi empat bagian sama panjang.
+
 :::tebak potongan
-Sebatang cokelat ingin dibagi menjadi empat bagian sama panjang. Berapa kali cokelat itu dipotong?
+Berapa kali cokelat itu dipotong melintang?
 - 2 kali
 - * 3 kali
 - 4 kali
@@ -107,4 +112,16 @@ Sekumpulan data mempunyai $Q_1 = 18$, $Q_3 = 30$, dan jangkauan 40. Simpangan ku
 
 Petunjuk: Jangkauan tidak dipakai di sini.
 Pembahasan: Jangkauan antarkuartilnya $30 - 18 = 12$. Simpangan kuartil separuhnya, yaitu 6.
+:::
+
+:::cek
+Data terurut: 2, 5, 7, 8, 10, 13, 16, 20. Angka 20 diganti menjadi 90. Jangkauan antarkuartilnya …
+
+- [ ] bertambah 70
+- [ ] bertambah 35
+- [x] tetap
+- [ ] berkurang
+
+Petunjuk: Apakah angka terbesar dipakai untuk menghitung $Q_1$ atau $Q_3$?
+Pembahasan: $Q_1 = 6$ dan $Q_3 = 14,5$ sebelum dan sesudah diganti. Yang bertambah 70 adalah jangkauannya.
 :::

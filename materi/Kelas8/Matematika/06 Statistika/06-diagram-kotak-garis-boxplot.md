@@ -3,11 +3,16 @@ judul: Diagram Kotak Garis
 soal: 12, 13
 ringkas: Lima angka cukup untuk menggambar sebaran data. Kotaknya memuat separuh data yang di tengah.
 pola: matematika
+sampul: gambar/model-kotak.webp
 ---
 ## Teka-teki | Bagian mana yang paling banyak isinya?
 
+![Model kayu diagram kotak garis di atas penggaris 0 sampai 20: batang, dua tiang, kotak biru, dan satu garis jingga](gambar/model-kotak.webp)
+
+Model kayu ini menyimpan data satu kelas dalam lima angka saja.
+
 :::svg gambar/bagian-kotak.svg
-Diagram kotak garis. Panjang keempat bagiannya berbeda.
+Model yang sama dalam bentuk gambar. Panjang keempat bagiannya berbeda.
 :::
 
 :::tebak isi
@@ -103,4 +108,16 @@ Ringkasan lima angka suatu data: 10, 15, 22, 28, 40. Pernyataan yang benar adala
 
 Petunjuk: Urutannya terkecil, $Q_1$, median, $Q_3$, terbesar.
 Pembahasan: $Q_1 = 15$ dan $Q_3 = 28$ membatasi separuh data di tengah. Angka 30 adalah jangkauannya, sedangkan 22 adalah median.
+:::
+
+:::cek
+Diagram kotak garis dibuat dari tinggi 60 siswa. Kira-kira berapa siswa yang tingginya di antara $Q_1$ dan $Q_3$?
+
+- [ ] 15
+- [ ] 20
+- [ ] 45
+- [x] 30
+
+Petunjuk: Di antara $Q_1$ dan $Q_3$ ada dua bagian.
+Pembahasan: Dua dari empat bagian adalah 50%, jadi $\frac12 \times 60 = 30$ siswa.
 :::

@@ -3,12 +3,17 @@ judul: Memilih dengan Data
 soal: 19, 20
 ringkas: Rata-rata yang sama belum tentu berarti pilihan yang sama. Tujuanmu menentukan ukuran mana yang dilihat.
 pola: matematika
+sampul: gambar/lapangan-basket.webp
 skrip: data
 ---
 ## Teka-teki | Pilih pemain yang mana?
 
+![Dua pemain basket memegang bola di dekat ring](gambar/lapangan-basket.webp)
+
+Hanya satu dari dua pemain ini yang bisa masuk tim. Rata-rata keduanya sama, 10 poin per pertandingan.
+
 :::tebak pemain
-Dua pemain basket sama-sama mencetak rata-rata 10 poin per pertandingan. Apakah pelatih bebas memilih siapa saja?
+Apakah pelatih bebas memilih siapa saja?
 - Ya, kemampuannya sama
 - * Belum tentu, lihat sebarannya
 terbukti: Yang satu bisa selalu dekat 10, yang lain kadang 2 dan kadang 20.
@@ -100,4 +105,16 @@ Peserta lompat jauh lolos kalau satu lompatannya mencapai 5,8 m. Lompatan U: 5,5
 
 Petunjuk: Tujuannya satu lompatan terbaik, bukan hasil yang ajek.
 Pembahasan: Mean U 5,55 m dan V 5,5 m, tetapi U belum pernah mencapai 5,8 m. V sudah dua kali.
+:::
+
+:::cek
+Lampu merek E bertahan rata-rata 900 jam dengan jangkauan 50 jam. Merek F rata-rata 950 jam dengan jangkauan 600 jam. Sebuah gedung mengganti semua lampunya setiap 850 jam. Merek mana yang lebih cocok?
+
+- [x] E, karena semua lampunya bertahan paling sedikit 850 jam
+- [ ] F, karena rata-ratanya lebih besar
+- [ ] F, karena jangkauannya lebih besar
+- [ ] Sama saja, karena selisih rata-ratanya kecil
+
+Petunjuk: Dengan jangkauan 50 jam, mungkinkah ada lampu E yang mati jauh sebelum 850 jam?
+Pembahasan: Rata-rata E 900 dan data terjauhnya berselisih paling banyak 50 jam, jadi tidak ada yang kurang dari 850 jam. Lampu F bisa mati jauh lebih awal.
 :::

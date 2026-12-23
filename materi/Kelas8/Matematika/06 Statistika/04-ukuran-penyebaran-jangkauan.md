@@ -3,21 +3,21 @@ judul: Jangkauan
 soal: 4
 ringkas: Dua kelompok bisa punya rata-rata yang sama, tetapi datanya sangat berbeda. Yang membedakan adalah sebarannya.
 pola: matematika
+sampul: gambar/bibit.webp
 skrip: data
 ---
-## Teka-teki | Siapa yang lebih ajek?
+## Teka-teki | Bak mana yang lebih seragam?
 
-:::svg gambar/dua-pemanah.svg
-latar: gambar/sasaran.webp
-Dua pemanah, masing-masing lima anak panah. Letaknya rekaan.
-:::
+![Bak jingga berisi lima bibit yang hampir sama tinggi dan bak biru berisi lima bibit yang tingginya berbeda-beda](gambar/bibit.webp)
 
-:::tebak ajek
-Pemanah mana yang hasilnya lebih ajek, atau hampir sama setiap kali?
-- * Pemanah A
-- Pemanah B
-terbukti: Kelima anak panahnya berdekatan. Dalam data, ini disebut sebaran yang kecil.
-meleset: Anak panah B berjauhan. Yang hasilnya hampir sama setiap kali adalah A.
+Rata-rata tinggi bibit di kedua bak ini sama.
+
+:::tebak seragam
+Apakah rata-rata cukup untuk membedakan kedua bak?
+- Ya, rata-rata sudah menjelaskan semuanya
+- * Tidak, perlu tahu seberapa menyebar tingginya
+terbukti: Rata-ratanya sama, tetapi tinggi bibit di bak biru jauh lebih beragam.
+meleset: Rata-ratanya sama, padahal tinggi bibit di bak biru jauh lebih beragam. Rata-rata saja tidak menunjukkannya.
 :::
 
 ## Cari polanya | Lebarkan tanpa menggeser rata-ratanya
@@ -32,6 +32,11 @@ misi: lebar | Buat jangkauan B sebesar 80
 ## Kenapa begitu | Pusat dan sebaran menjawab hal berbeda
 
 Mean memberi tahu di mana pusat datanya. Jangkauan memberi tahu seberapa jauh datanya terbentang. Data dengan jangkauan nol berarti semua nilainya sama.
+
+:::svg gambar/dua-pemanah.svg
+latar: gambar/sasaran.webp
+Kedua pemanah sama-sama mengarah ke tengah. Anak panah A rapat, anak panah B menyebar.
+:::
 
 ## Rumus dan syaratnya | Terbesar dikurangi terkecil
 
@@ -98,4 +103,16 @@ Dua mesin mengisi kantong tepung 500 gram. Hasil mesin K: 498, 503, 500, 499, 50
 
 Petunjuk: Hitung mean dan jangkauan setiap mesin.
 Pembahasan: Mean keduanya 500 gram. Jangkauan K $503 - 498 = 5$ dan L $530 - 470 = 60$. Isi kantong dari K hampir selalu sama.
+:::
+
+:::cek
+Data terbesar bertambah 5 dan data terkecil berkurang 3. Data lainnya tetap. Jangkauannya …
+
+- [ ] bertambah 2
+- [x] bertambah 8
+- [ ] bertambah 5
+- [ ] tetap
+
+Petunjuk: Kedua ujungnya bergerak ke arah mana?
+Pembahasan: Kedua ujungnya saling menjauh, jadi jaraknya bertambah $5 + 3 = 8$.
 :::

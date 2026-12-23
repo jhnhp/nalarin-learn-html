@@ -3,13 +3,13 @@ judul: Median dan Modus
 soal: 2, 3, 5, 8, 16, 17
 ringkas: Median adalah data yang duduk di tengah. Modus adalah data yang paling sering muncul. Keduanya menjawab pertanyaan yang berbeda.
 pola: matematika
+sampul: gambar/kelereng-kantong.webp
 ---
 ## Teka-teki | Rata-rata warna?
 
-:::svg gambar/kelereng-hitung.svg
-latar: gambar/kelereng.webp
-Kelereng dalam satu kantong, dikelompokkan menurut warnanya.
-:::
+![Kantong kain dan kelereng biru, jingga, hijau, dan merah di meja](gambar/kelereng-kantong.webp)
+
+Kelereng ini datanya, dan yang dicatat adalah warnanya.
 
 :::tebak warna
 Ukuran mana yang bisa dipakai untuk data warna ini?
@@ -44,6 +44,11 @@ $n$ genap: rata-rata data ke-$\frac{n}{2}$ dan data sesudahnya
 
 :::definisi Modus
 Nilai yang paling sering muncul. Sebuah data bisa punya satu modus, lebih dari satu, atau tidak punya.
+:::
+
+:::svg gambar/kelereng-hitung.svg
+latar: gambar/kelereng.webp
+Kelereng tadi dikelompokkan menurut warnanya. Modusnya biru.
 :::
 
 :::info Catatan buku
@@ -110,4 +115,16 @@ Tinggi delapan tanaman (cm): 12, 9, 15, 11, 20, 14, 9, 18. Mediannya …
 
 Petunjuk: Urutkan dulu, lalu ambil data ke-4 dan ke-5.
 Pembahasan: Urutannya 9, 9, 11, 12, 14, 15, 18, 20. Mediannya $(12 + 14) : 2 = 13$. Hasil 15,5 muncul kalau datanya belum diurutkan.
+:::
+
+:::cek
+Banyak saudara siswa di satu kelas: 0 saudara ada 4 siswa, 1 saudara ada 7 siswa, 2 saudara ada 6 siswa, dan 3 saudara ada 2 siswa. Mediannya …
+
+- [ ] 1,5
+- [ ] 2
+- [ ] 7
+- [x] 1
+
+Petunjuk: Ada 19 siswa. Siswa ke berapa yang di tengah?
+Pembahasan: Yang di tengah siswa ke-10. Data ke-1 sampai ke-4 bernilai 0 dan data ke-5 sampai ke-11 bernilai 1. Hasil 1,5 muncul kalau banyak siswanya diabaikan.
 :::

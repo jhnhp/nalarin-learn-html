@@ -8,9 +8,10 @@
       "id": "ukuran-pemusatan-mean",
       "title": "Mean sebagai Titik Seimbang",
       "kind": "simulasi",
-      "duration": "10 menit",
+      "duration": "12 menit",
       "ringkas": "Rata-rata bukan sekadar hasil bagi. Di papan jungkat-jungkit, rata-rata adalah tempat papannya seimbang.",
       "pola": "matematika",
+      "sampul": "gambar/gelas-sirup.webp",
       "skrip": "data",
       "soal": [
         [
@@ -29,27 +30,31 @@
           "judul": "Kalau dibagi rata, dapat berapa?"
         },
         {
-          "type": "svg",
-          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 140\" role=\"img\" aria-label=\"Lima tumpuk koin berisi 2, 6, 3, 5, dan 4 keping\"><text x=\"50\" y=\"136\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"var(--ink)\">2</text><text x=\"115\" y=\"136\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"var(--ink)\">6</text><text x=\"180\" y=\"136\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"var(--ink)\">3</text><text x=\"245\" y=\"136\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"var(--ink)\">5</text><text x=\"310\" y=\"136\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"var(--ink)\">4</text></svg>",
-          "src": "gambar/koin.webp",
+          "type": "image",
+          "src": "gambar/gelas-sirup.webp",
+          "alt": "Lima gelas berisi sirup dengan tinggi yang berbeda",
+          "foto": true,
           "ukuran": [
-            1080,
-            420
-          ],
-          "caption": "Lima tumpuk koin. Koin dipindah dari tumpukan tinggi ke yang rendah sampai semuanya sama."
+            720,
+            380
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Tinggi sirup di lima gelas ini 2, 6, 3, 5, dan 4 garis. Sirupnya dituang dari gelas ke gelas sampai semuanya sama tinggi.</p>"
         },
         {
           "type": "tebak",
-          "id": "setiap-tumpuk",
-          "question": "<p>Setelah semua tumpukan sama tinggi, berapa isi setiap tumpukan?</p>",
+          "id": "sama-tinggi",
+          "question": "<p>Berapa garis tinggi sirup di setiap gelas?</p>",
           "options": [
-            "3 koin",
-            "4 koin",
-            "5 koin"
+            "3 garis",
+            "4 garis",
+            "5 garis"
           ],
           "benar": 1,
-          "terbukti": "Ada 20 koin untuk 5 tumpukan. Memindahkan koin tidak mengubah jumlahnya.",
-          "meleset": "Jumlah koinnya tetap 20. Dibagi ke 5 tumpukan, setiap tumpukan berisi 4."
+          "terbukti": "Seluruhnya 20 garis untuk 5 gelas. Menuang tidak mengubah jumlahnya.",
+          "meleset": "Jumlahnya tetap 20 garis. Dibagi ke 5 gelas, setiap gelas berisi 4 garis."
         },
         {
           "type": "bagian",
@@ -205,6 +210,19 @@
           "answer": "B",
           "hint": "Di papan jungkat-jungkit, di mana beban baru tidak membuat papan miring?",
           "explanation": "Beban tepat di atas tumpuan tidak memiringkan papan. Periksa: \\((25 + 5) : 6 = 5\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Dua siswa mendapat nilai 7, lima siswa mendapat 8, dan tiga siswa mendapat 10. Mean nilainya&nbsp;…</p>",
+          "options": {
+            "A": "8,4",
+            "B": "8,3",
+            "C": "8",
+            "D": "28"
+          },
+          "answer": "A",
+          "hint": "Kalikan setiap nilai dengan banyak siswanya. Ada berapa siswa?",
+          "explanation": "\\((2 \\times 7 + 5 \\times 8 + 3 \\times 10) : 10 = 84 : 10 = 8{,}4\\). Hasil 8,3 muncul kalau banyak siswanya diabaikan."
         }
       ]
     },
@@ -212,9 +230,10 @@
       "id": "ukuran-pemusatan-median-modus",
       "title": "Median dan Modus",
       "kind": "simulasi",
-      "duration": "10 menit",
+      "duration": "11 menit",
       "ringkas": "Median adalah data yang duduk di tengah. Modus adalah data yang paling sering muncul. Keduanya menjawab pertanyaan yang berbeda.",
       "pola": "matematika",
+      "sampul": "gambar/kelereng-kantong.webp",
       "soal": [
         [
           2,
@@ -233,14 +252,18 @@
           "judul": "Rata-rata warna?"
         },
         {
-          "type": "svg",
-          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 160\" role=\"img\" aria-label=\"Kelereng menurut warna: biru 5, jingga 3, hijau 4, dan merah 2\"><text x=\"92\" y=\"25\" text-anchor=\"end\" font-size=\"15\" font-weight=\"700\" fill=\"var(--ink)\">biru</text><text x=\"318\" y=\"25\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"800\" fill=\"var(--w-r)\">5</text><text x=\"92\" y=\"65\" text-anchor=\"end\" font-size=\"15\" font-weight=\"700\" fill=\"var(--ink)\">jingga</text><text x=\"318\" y=\"65\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"800\" fill=\"var(--muted)\">3</text><text x=\"92\" y=\"105\" text-anchor=\"end\" font-size=\"15\" font-weight=\"700\" fill=\"var(--ink)\">hijau</text><text x=\"318\" y=\"105\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"800\" fill=\"var(--muted)\">4</text><text x=\"92\" y=\"145\" text-anchor=\"end\" font-size=\"15\" font-weight=\"700\" fill=\"var(--ink)\">merah</text><text x=\"318\" y=\"145\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"800\" fill=\"var(--muted)\">2</text></svg>",
-          "src": "gambar/kelereng.webp",
+          "type": "image",
+          "src": "gambar/kelereng-kantong.webp",
+          "alt": "Kantong kain dan kelereng biru, jingga, hijau, dan merah di meja",
+          "foto": true,
           "ukuran": [
-            1080,
-            480
-          ],
-          "caption": "Kelereng dalam satu kantong, dikelompokkan menurut warnanya."
+            720,
+            380
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Kelereng ini datanya, dan yang dicatat adalah warnanya.</p>"
         },
         {
           "type": "tebak",
@@ -300,6 +323,16 @@
           "variant": "definisi",
           "title": "Modus",
           "html": "<p>Nilai yang paling sering muncul. Sebuah data bisa punya satu modus, lebih dari satu, atau tidak punya.</p>"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 160\" role=\"img\" aria-label=\"Kelereng menurut warna: biru 5, jingga 3, hijau 4, dan merah 2\"><text x=\"92\" y=\"25\" text-anchor=\"end\" font-size=\"15\" font-weight=\"700\" fill=\"var(--ink)\">biru</text><text x=\"318\" y=\"25\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"800\" fill=\"var(--w-r)\">5</text><text x=\"92\" y=\"65\" text-anchor=\"end\" font-size=\"15\" font-weight=\"700\" fill=\"var(--ink)\">jingga</text><text x=\"318\" y=\"65\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"800\" fill=\"var(--muted)\">3</text><text x=\"92\" y=\"105\" text-anchor=\"end\" font-size=\"15\" font-weight=\"700\" fill=\"var(--ink)\">hijau</text><text x=\"318\" y=\"105\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"800\" fill=\"var(--muted)\">4</text><text x=\"92\" y=\"145\" text-anchor=\"end\" font-size=\"15\" font-weight=\"700\" fill=\"var(--ink)\">merah</text><text x=\"318\" y=\"145\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"800\" fill=\"var(--muted)\">2</text></svg>",
+          "src": "gambar/kelereng.webp",
+          "ukuran": [
+            1080,
+            480
+          ],
+          "caption": "Kelereng tadi dikelompokkan menurut warnanya. Modusnya biru."
         },
         {
           "type": "callout",
@@ -407,6 +440,19 @@
           "answer": "A",
           "hint": "Urutkan dulu, lalu ambil data ke-4 dan ke-5.",
           "explanation": "Urutannya 9, 9, 11, 12, 14, 15, 18, 20. Mediannya \\((12 + 14) : 2 = 13\\). Hasil 15,5 muncul kalau datanya belum diurutkan."
+        },
+        {
+          "type": "check",
+          "question": "<p>Banyak saudara siswa di satu kelas: 0 saudara ada 4 siswa, 1 saudara ada 7 siswa, 2 saudara ada 6 siswa, dan 3 saudara ada 2 siswa. Mediannya&nbsp;…</p>",
+          "options": {
+            "A": "1,5",
+            "B": "2",
+            "C": "7",
+            "D": "1"
+          },
+          "answer": "D",
+          "hint": "Ada 19 siswa. Siswa ke berapa yang di tengah?",
+          "explanation": "Yang di tengah siswa ke-10. Data ke-1 sampai ke-4 bernilai 0 dan data ke-5 sampai ke-11 bernilai 1. Hasil 1,5 muncul kalau banyak siswanya diabaikan."
         }
       ]
     },
@@ -414,9 +460,10 @@
       "id": "pengaruh-pencilan-outlier",
       "title": "Saat Satu Data Jauh Sendiri",
       "kind": "simulasi",
-      "duration": "10 menit",
+      "duration": "12 menit",
       "ringkas": "Satu angka yang sangat besar bisa menarik rata-rata sampai tidak mewakili siapa pun. Median hampir tidak terganggu.",
       "pola": "matematika",
+      "sampul": "gambar/rumah-besar.webp",
       "skrip": "data",
       "soal": [
         [
@@ -429,20 +476,34 @@
           "type": "bagian",
           "nama": "Teka-teki",
           "ikon": "kaca-pembesar",
-          "judul": "Gaji satu orang naik tajam"
+          "judul": "Satu rumah makin mahal"
+        },
+        {
+          "type": "image",
+          "src": "gambar/rumah-besar.webp",
+          "alt": "Enam rumah kecil di tepi jalan dan satu rumah besar bertingkat tiga",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Enam rumah di jalan ini harganya hampir sama. Satu rumah jauh lebih mahal.</p>"
         },
         {
           "type": "tebak",
           "id": "naik",
-          "question": "<p>Tujuh orang bekerja di satu toko. Gaji orang yang tertinggi naik dari 8 juta menjadi 36 juta. Gaji enam orang lain tetap. Apa yang terjadi?</p>",
+          "question": "<p>Harga rumah besar itu naik lagi menjadi dua kali lipat. Harga enam rumah lain tetap. Apa yang terjadi pada ketujuh harga itu?</p>",
           "options": [
             "Mean dan median naik",
             "Mean naik, median tetap",
             "Keduanya tetap"
           ],
           "benar": 1,
-          "terbukti": "Jumlah gajinya bertambah, jadi mean naik. Orang yang duduk di tengah tetap orang yang sama.",
-          "meleset": "Jumlah gajinya bertambah, jadi mean naik. Urutannya tidak berubah, jadi orang di tengah tetap sama."
+          "terbukti": "Jumlah harganya bertambah, jadi mean naik. Rumah di urutan tengah tetap rumah yang sama.",
+          "meleset": "Jumlah harganya bertambah, jadi mean naik. Urutannya tidak berubah, jadi rumah di tengah tetap sama."
         },
         {
           "type": "bagian",
@@ -608,6 +669,19 @@
           "answer": "D",
           "hint": "Cari pencilannya, lalu pilih ukuran yang tidak mudah tertarik.",
           "explanation": "Urutannya 18, 19, 20, 20, 21, 22, 65, jadi mediannya 20 menit. Mean sekitar 26 menit lebih lama daripada enam hari lainnya."
+        },
+        {
+          "type": "check",
+          "question": "<p>Untuk data 3, 48, 50, 51, 53, pernyataan yang benar adalah&nbsp;…</p>",
+          "options": {
+            "A": "Pencilannya 53, dan mean lebih besar daripada median",
+            "B": "Tidak ada pencilan, karena tidak ada data yang sangat besar",
+            "C": "Pencilannya 3, dan mean lebih kecil daripada median",
+            "D": "Pencilannya 3, tetapi mean dan median sama"
+          },
+          "answer": "C",
+          "hint": "Bandingkan mean dengan data ke-3.",
+          "explanation": "Mean \\(205 : 5 = 41\\) dan mediannya 50. Angka 3 menarik mean ke bawah."
         }
       ]
     },
@@ -615,9 +689,10 @@
       "id": "ukuran-penyebaran-jangkauan",
       "title": "Jangkauan",
       "kind": "simulasi",
-      "duration": "10 menit",
+      "duration": "11 menit",
       "ringkas": "Dua kelompok bisa punya rata-rata yang sama, tetapi datanya sangat berbeda. Yang membedakan adalah sebarannya.",
       "pola": "matematika",
+      "sampul": "gambar/bibit.webp",
       "skrip": "data",
       "soal": [
         [
@@ -629,29 +704,33 @@
           "type": "bagian",
           "nama": "Teka-teki",
           "ikon": "kaca-pembesar",
-          "judul": "Siapa yang lebih ajek?"
+          "judul": "Bak mana yang lebih seragam?"
         },
         {
-          "type": "svg",
-          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 216\" role=\"img\" aria-label=\"Lima panah pemanah A rapat di tengah. Lima panah pemanah B tersebar\"><circle cx=\"81\" cy=\"98\" r=\"5.4\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><circle cx=\"98\" cy=\"87\" r=\"5.4\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><circle cx=\"94\" cy=\"104\" r=\"5.4\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><circle cx=\"84\" cy=\"82\" r=\"5.4\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><circle cx=\"102\" cy=\"95\" r=\"5.4\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><text x=\"90\" y=\"190\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"var(--ink)\">Pemanah A</text><text x=\"90\" y=\"208\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"var(--muted)\">rapat</text><circle cx=\"218\" cy=\"110\" r=\"5.4\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><circle cx=\"314\" cy=\"58\" r=\"5.4\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><circle cx=\"282\" cy=\"150\" r=\"5.4\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><circle cx=\"250\" cy=\"44\" r=\"5.4\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><circle cx=\"286\" cy=\"98\" r=\"5.4\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><text x=\"270\" y=\"190\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"var(--ink)\">Pemanah B</text><text x=\"270\" y=\"208\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"var(--muted)\">menyebar</text></svg>",
-          "src": "gambar/sasaran.webp",
+          "type": "image",
+          "src": "gambar/bibit.webp",
+          "alt": "Bak jingga berisi lima bibit yang hampir sama tinggi dan bak biru berisi lima bibit yang tingginya berbeda-beda",
+          "foto": true,
           "ukuran": [
-            1080,
-            648
-          ],
-          "caption": "Dua pemanah, masing-masing lima anak panah. Letaknya rekaan."
+            720,
+            380
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Rata-rata tinggi bibit di kedua bak ini sama.</p>"
         },
         {
           "type": "tebak",
-          "id": "ajek",
-          "question": "<p>Pemanah mana yang hasilnya lebih ajek, atau hampir sama setiap kali?</p>",
+          "id": "seragam",
+          "question": "<p>Apakah rata-rata cukup untuk membedakan kedua bak?</p>",
           "options": [
-            "Pemanah A",
-            "Pemanah B"
+            "Ya, rata-rata sudah menjelaskan semuanya",
+            "Tidak, perlu tahu seberapa menyebar tingginya"
           ],
-          "benar": 0,
-          "terbukti": "Kelima anak panahnya berdekatan. Dalam data, ini disebut sebaran yang kecil.",
-          "meleset": "Anak panah B berjauhan. Yang hasilnya hampir sama setiap kali adalah A."
+          "benar": 1,
+          "terbukti": "Rata-ratanya sama, tetapi tinggi bibit di bak biru jauh lebih beragam.",
+          "meleset": "Rata-ratanya sama, padahal tinggi bibit di bak biru jauh lebih beragam. Rata-rata saja tidak menunjukkannya."
         },
         {
           "type": "bagian",
@@ -688,6 +767,16 @@
         {
           "type": "text",
           "html": "<p>Mean memberi tahu di mana pusat datanya. Jangkauan memberi tahu seberapa jauh datanya terbentang. Data dengan jangkauan nol berarti semua nilainya sama.</p>"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 216\" role=\"img\" aria-label=\"Lima panah pemanah A rapat di tengah. Lima panah pemanah B tersebar\"><circle cx=\"81\" cy=\"98\" r=\"5.4\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><circle cx=\"98\" cy=\"87\" r=\"5.4\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><circle cx=\"94\" cy=\"104\" r=\"5.4\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><circle cx=\"84\" cy=\"82\" r=\"5.4\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><circle cx=\"102\" cy=\"95\" r=\"5.4\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><text x=\"90\" y=\"190\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"var(--ink)\">Pemanah A</text><text x=\"90\" y=\"208\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"var(--muted)\">rapat</text><circle cx=\"218\" cy=\"110\" r=\"5.4\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><circle cx=\"314\" cy=\"58\" r=\"5.4\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><circle cx=\"282\" cy=\"150\" r=\"5.4\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><circle cx=\"250\" cy=\"44\" r=\"5.4\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><circle cx=\"286\" cy=\"98\" r=\"5.4\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/><text x=\"270\" y=\"190\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"var(--ink)\">Pemanah B</text><text x=\"270\" y=\"208\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"var(--muted)\">menyebar</text></svg>",
+          "src": "gambar/sasaran.webp",
+          "ukuran": [
+            1080,
+            648
+          ],
+          "caption": "Kedua pemanah sama-sama mengarah ke tengah. Anak panah A rapat, anak panah B menyebar."
         },
         {
           "type": "bagian",
@@ -804,6 +893,19 @@
           "answer": "C",
           "hint": "Hitung mean dan jangkauan setiap mesin.",
           "explanation": "Mean keduanya 500 gram. Jangkauan K \\(503 - 498 = 5\\) dan L \\(530 - 470 = 60\\). Isi kantong dari K hampir selalu sama."
+        },
+        {
+          "type": "check",
+          "question": "<p>Data terbesar bertambah 5 dan data terkecil berkurang 3. Data lainnya tetap. Jangkauannya&nbsp;…</p>",
+          "options": {
+            "A": "bertambah 2",
+            "B": "bertambah 8",
+            "C": "bertambah 5",
+            "D": "tetap"
+          },
+          "answer": "B",
+          "hint": "Kedua ujungnya bergerak ke arah mana?",
+          "explanation": "Kedua ujungnya saling menjauh, jadi jaraknya bertambah \\(5 + 3 = 8\\)."
         }
       ]
     },
@@ -811,9 +913,10 @@
       "id": "kuartil-data-tunggal",
       "title": "Kuartil dan Jangkauan Antarkuartil",
       "kind": "simulasi",
-      "duration": "10 menit",
+      "duration": "11 menit",
       "ringkas": "Tiga potongan membagi data terurut menjadi empat bagian sama banyak. Separuh yang di tengah tidak terganggu pencilan.",
       "pola": "matematika",
+      "sampul": "gambar/cokelat.webp",
       "skrip": "data",
       "lama": [
         "jangkauan-interkuartil-iqr"
@@ -832,9 +935,23 @@
           "judul": "Berapa kali memotong?"
         },
         {
+          "type": "image",
+          "src": "gambar/cokelat.webp",
+          "alt": "Sebatang cokelat panjang di talenan dan sebilah pisau",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Cokelat ini akan dibagi menjadi empat bagian sama panjang.</p>"
+        },
+        {
           "type": "tebak",
           "id": "potongan",
-          "question": "<p>Sebatang cokelat ingin dibagi menjadi empat bagian sama panjang. Berapa kali cokelat itu dipotong?</p>",
+          "question": "<p>Berapa kali cokelat itu dipotong melintang?</p>",
           "options": [
             "2 kali",
             "3 kali",
@@ -1010,6 +1127,19 @@
           "answer": "B",
           "hint": "Jangkauan tidak dipakai di sini.",
           "explanation": "Jangkauan antarkuartilnya \\(30 - 18 = 12\\). Simpangan kuartil separuhnya, yaitu 6."
+        },
+        {
+          "type": "check",
+          "question": "<p>Data terurut: 2, 5, 7, 8, 10, 13, 16, 20. Angka 20 diganti menjadi 90. Jangkauan antarkuartilnya&nbsp;…</p>",
+          "options": {
+            "A": "bertambah 70",
+            "B": "bertambah 35",
+            "C": "tetap",
+            "D": "berkurang"
+          },
+          "answer": "C",
+          "hint": "Apakah angka terbesar dipakai untuk menghitung \\(Q_1\\) atau \\(Q_3\\)?",
+          "explanation": "\\(Q_1 = 6\\) dan \\(Q_3 = 14{,}5\\) sebelum dan sesudah diganti. Yang bertambah 70 adalah jangkauannya."
         }
       ]
     },
@@ -1017,9 +1147,10 @@
       "id": "diagram-kotak-garis-boxplot",
       "title": "Diagram Kotak Garis",
       "kind": "simulasi",
-      "duration": "10 menit",
+      "duration": "11 menit",
       "ringkas": "Lima angka cukup untuk menggambar sebaran data. Kotaknya memuat separuh data yang di tengah.",
       "pola": "matematika",
+      "sampul": "gambar/model-kotak.webp",
       "soal": [
         [
           12,
@@ -1034,9 +1165,23 @@
           "judul": "Bagian mana yang paling banyak isinya?"
         },
         {
+          "type": "image",
+          "src": "gambar/model-kotak.webp",
+          "alt": "Model kayu diagram kotak garis di atas penggaris 0 sampai 20: batang, dua tiang, kotak biru, dan satu garis jingga",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Model kayu ini menyimpan data satu kelas dalam lima angka saja.</p>"
+        },
+        {
           "type": "svg",
           "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 182\" role=\"img\" aria-label=\"Diagram kotak garis: terkecil 2, kuartil bawah 6, median 9, kuartil atas 14, terbesar 20\"><line x1=\"30.0\" y1=\"150.0\" x2=\"330.0\" y2=\"150.0\" stroke=\"var(--ink)\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"30.0\" y1=\"145.0\" x2=\"30.0\" y2=\"155.0\" stroke=\"var(--ink)\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"30\" y=\"172\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">0</text><line x1=\"105.0\" y1=\"145.0\" x2=\"105.0\" y2=\"155.0\" stroke=\"var(--ink)\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"105\" y=\"172\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">5</text><line x1=\"180.0\" y1=\"145.0\" x2=\"180.0\" y2=\"155.0\" stroke=\"var(--ink)\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"180\" y=\"172\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">10</text><line x1=\"255.0\" y1=\"145.0\" x2=\"255.0\" y2=\"155.0\" stroke=\"var(--ink)\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"255\" y=\"172\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">15</text><line x1=\"330.0\" y1=\"145.0\" x2=\"330.0\" y2=\"155.0\" stroke=\"var(--ink)\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"330\" y=\"172\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">20</text><line x1=\"60.0\" y1=\"80.0\" x2=\"120.0\" y2=\"80.0\" stroke=\"var(--ink)\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"240.0\" y1=\"80.0\" x2=\"330.0\" y2=\"80.0\" stroke=\"var(--ink)\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"60.0\" y1=\"67.0\" x2=\"60.0\" y2=\"93.0\" stroke=\"var(--ink)\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"330.0\" y1=\"67.0\" x2=\"330.0\" y2=\"93.0\" stroke=\"var(--ink)\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><rect x=\"120\" y=\"54\" width=\"120\" height=\"52\" fill=\"var(--w-d)\" fill-opacity=\".14\" stroke=\"var(--w-d)\" stroke-width=\"2.4\"/><line x1=\"165.0\" y1=\"54.0\" x2=\"165.0\" y2=\"106.0\" stroke=\"var(--w-r)\" stroke-width=\"3.6\" stroke-linecap=\"round\"/><text x=\"60\" y=\"56\" text-anchor=\"middle\" font-size=\"13.5\" font-weight=\"800\" fill=\"var(--ink)\">terkecil</text><text x=\"120\" y=\"40\" text-anchor=\"middle\" font-size=\"13.5\" font-weight=\"800\" fill=\"var(--w-d)\">Q1</text><text x=\"165\" y=\"40\" text-anchor=\"middle\" font-size=\"13.5\" font-weight=\"800\" fill=\"var(--w-r)\">median</text><text x=\"240\" y=\"40\" text-anchor=\"middle\" font-size=\"13.5\" font-weight=\"800\" fill=\"var(--w-d)\">Q3</text><text x=\"336\" y=\"56\" text-anchor=\"end\" font-size=\"13.5\" font-weight=\"800\" fill=\"var(--ink)\">terbesar</text></svg>",
-          "caption": "Diagram kotak garis. Panjang keempat bagiannya berbeda."
+          "caption": "Model yang sama dalam bentuk gambar. Panjang keempat bagiannya berbeda."
         },
         {
           "type": "tebak",
@@ -1191,6 +1336,19 @@
           "answer": "A",
           "hint": "Urutannya terkecil, \\(Q_1\\), median, \\(Q_3\\), terbesar.",
           "explanation": "\\(Q_1 = 15\\) dan \\(Q_3 = 28\\) membatasi separuh data di tengah. Angka 30 adalah jangkauannya, sedangkan 22 adalah median."
+        },
+        {
+          "type": "check",
+          "question": "<p>Diagram kotak garis dibuat dari tinggi 60 siswa. Kira-kira berapa siswa yang tingginya di antara \\(Q_1\\) dan \\(Q_3\\)?</p>",
+          "options": {
+            "A": "15",
+            "B": "20",
+            "C": "45",
+            "D": "30"
+          },
+          "answer": "D",
+          "hint": "Di antara \\(Q_1\\) dan \\(Q_3\\) ada dua bagian.",
+          "explanation": "Dua dari empat bagian adalah 50%, jadi \\(\\frac12 \\times 60 = 30\\) siswa."
         }
       ]
     },
@@ -1198,9 +1356,10 @@
       "id": "interpretasi-pengambilan-keputusan",
       "title": "Memilih dengan Data",
       "kind": "simulasi",
-      "duration": "10 menit",
+      "duration": "12 menit",
       "ringkas": "Rata-rata yang sama belum tentu berarti pilihan yang sama. Tujuanmu menentukan ukuran mana yang dilihat.",
       "pola": "matematika",
+      "sampul": "gambar/lapangan-basket.webp",
       "skrip": "data",
       "soal": [
         [
@@ -1216,9 +1375,23 @@
           "judul": "Pilih pemain yang mana?"
         },
         {
+          "type": "image",
+          "src": "gambar/lapangan-basket.webp",
+          "alt": "Dua pemain basket memegang bola di dekat ring",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Hanya satu dari dua pemain ini yang bisa masuk tim. Rata-rata keduanya sama, 10 poin per pertandingan.</p>"
+        },
+        {
           "type": "tebak",
           "id": "pemain",
-          "question": "<p>Dua pemain basket sama-sama mencetak rata-rata 10 poin per pertandingan. Apakah pelatih bebas memilih siapa saja?</p>",
+          "question": "<p>Apakah pelatih bebas memilih siapa saja?</p>",
           "options": [
             "Ya, kemampuannya sama",
             "Belum tentu, lihat sebarannya"
@@ -1380,6 +1553,19 @@
           "answer": "C",
           "hint": "Tujuannya satu lompatan terbaik, bukan hasil yang ajek.",
           "explanation": "Mean U 5,55&nbsp;m dan V 5,5&nbsp;m, tetapi U belum pernah mencapai 5,8&nbsp;m. V sudah dua kali."
+        },
+        {
+          "type": "check",
+          "question": "<p>Lampu merek E bertahan rata-rata 900 jam dengan jangkauan 50 jam. Merek F rata-rata 950 jam dengan jangkauan 600 jam. Sebuah gedung mengganti semua lampunya setiap 850 jam. Merek mana yang lebih cocok?</p>",
+          "options": {
+            "A": "E, karena semua lampunya bertahan paling sedikit 850 jam",
+            "B": "F, karena rata-ratanya lebih besar",
+            "C": "F, karena jangkauannya lebih besar",
+            "D": "Sama saja, karena selisih rata-ratanya kecil"
+          },
+          "answer": "A",
+          "hint": "Dengan jangkauan 50 jam, mungkinkah ada lampu E yang mati jauh sebelum 850 jam?",
+          "explanation": "Rata-rata E 900 dan data terjauhnya berselisih paling banyak 50 jam, jadi tidak ada yang kurang dari 850 jam. Lampu F bisa mati jauh lebih awal."
         }
       ]
     },

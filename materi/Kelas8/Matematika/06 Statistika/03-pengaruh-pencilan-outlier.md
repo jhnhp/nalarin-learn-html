@@ -3,17 +3,22 @@ judul: Saat Satu Data Jauh Sendiri
 soal: 14, 18
 ringkas: Satu angka yang sangat besar bisa menarik rata-rata sampai tidak mewakili siapa pun. Median hampir tidak terganggu.
 pola: matematika
+sampul: gambar/rumah-besar.webp
 skrip: data
 ---
-## Teka-teki | Gaji satu orang naik tajam
+## Teka-teki | Satu rumah makin mahal
+
+![Enam rumah kecil di tepi jalan dan satu rumah besar bertingkat tiga](gambar/rumah-besar.webp)
+
+Enam rumah di jalan ini harganya hampir sama. Satu rumah jauh lebih mahal.
 
 :::tebak naik
-Tujuh orang bekerja di satu toko. Gaji orang yang tertinggi naik dari 8 juta menjadi 36 juta. Gaji enam orang lain tetap. Apa yang terjadi?
+Harga rumah besar itu naik lagi menjadi dua kali lipat. Harga enam rumah lain tetap. Apa yang terjadi pada ketujuh harga itu?
 - Mean dan median naik
 - * Mean naik, median tetap
 - Keduanya tetap
-terbukti: Jumlah gajinya bertambah, jadi mean naik. Orang yang duduk di tengah tetap orang yang sama.
-meleset: Jumlah gajinya bertambah, jadi mean naik. Urutannya tidak berubah, jadi orang di tengah tetap sama.
+terbukti: Jumlah harganya bertambah, jadi mean naik. Rumah di urutan tengah tetap rumah yang sama.
+meleset: Jumlah harganya bertambah, jadi mean naik. Urutannya tidak berubah, jadi rumah di tengah tetap sama.
 :::
 
 ## Cari polanya | Geser satu gaji
@@ -110,4 +115,16 @@ Waktu perjalanan ke sekolah selama tujuh hari (menit): 18, 20, 21, 19, 22, 20, 6
 
 Petunjuk: Cari pencilannya, lalu pilih ukuran yang tidak mudah tertarik.
 Pembahasan: Urutannya 18, 19, 20, 20, 21, 22, 65, jadi mediannya 20 menit. Mean sekitar 26 menit lebih lama daripada enam hari lainnya.
+:::
+
+:::cek
+Untuk data 3, 48, 50, 51, 53, pernyataan yang benar adalah …
+
+- [ ] Pencilannya 53, dan mean lebih besar daripada median
+- [ ] Tidak ada pencilan, karena tidak ada data yang sangat besar
+- [x] Pencilannya 3, dan mean lebih kecil daripada median
+- [ ] Pencilannya 3, tetapi mean dan median sama
+
+Petunjuk: Bandingkan mean dengan data ke-3.
+Pembahasan: Mean $205 : 5 = 41$ dan mediannya 50. Angka 3 menarik mean ke bawah.
 :::
