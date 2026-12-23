@@ -1,429 +1,2141 @@
 {
   "title": "Kesebangunan",
-  "summary": "Hubungan antarsudut dan garis sejajar, arti kesebangunan, serta kesebangunan segitiga dan penerapannya.",
+  "summary": "Hubungan antarsudut pada garis dan segitiga, bangun yang kongruen dan sebangun, serta cara mengukur tinggi dan jarak yang tidak terjangkau.",
   "status": "lengkap",
+  "versi": 2,
   "lessons": [
     {
       "id": "pengantar-sudut-geometri",
-      "title": "Garis, Sinar Garis, Ruas Garis, dan Pengukuran Sudut",
-      "kind": "artikel",
-      "duration": "5 menit",
+      "title": "Garis dan Jenis Sudut",
+      "kind": "simulasi",
+      "duration": "14 menit",
+      "ringkas": "Pukul 3 tepat jarum jam membentuk siku-siku. Bagaimana dengan pukul setengah empat?",
+      "pola": "matematika",
+      "sampul": "gambar/jam-setengah-empat.webp",
+      "skrip": "sudut",
       "blocks": [
         {
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Setengah empat, masih siku-siku?"
+        },
+        {
+          "type": "image",
+          "src": "gambar/jam-setengah-empat.webp",
+          "alt": "Jam dinding di atas meja belajar menunjukkan pukul 3.30",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
           "type": "text",
-          "html": "<p><b>Garis, Sinar Garis, Ruas Garis, dan Pengukuran Sudut</b>: Definisi sudut, sudut lancip, siku-siku, tumpul, lurus, dan refleks, menggunakan busur derajat.</p>"
+          "html": "<p>Pukul 3.00 kedua jarum jam membentuk sudut siku-siku. Tiga puluh menit kemudian jarum panjangnya sudah di angka 6.</p>"
         },
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Layar TV Layar Lebar dan Rangka Atap Kuda-Kuda Rumah",
-          "html": "<p>Saat kamu membeli televisi berukuran '55 inci', angka tersebut bukan panjang horizontal maupun tinggi vertikal layar, melainkan panjang garis diagonal miring layar dari sudut kiri atas ke sudut kanan bawah!</p><p>Para tukang kayu dan arsitek konstruksi atap kuda-kuda selalu menggunakan tali tripel 3-4-5 untuk menjamin sudut siku-siku bangunan presisi melalui <b>Teorema Pythagoras</b>.</p>"
+          "type": "tebak",
+          "id": "setengah-empat",
+          "question": "<p>Pada pukul 3.30, sudut di antara kedua jarumnya&nbsp;…</p>",
+          "options": [
+            "lebih besar dari siku-siku",
+            "tetap siku-siku",
+            "lebih kecil dari siku-siku"
+          ],
+          "benar": 2,
+          "terbukti": "Jarum pendeknya ikut maju ke tengah angka 3 dan 4, jadi sudutnya tinggal 75°.",
+          "meleset": "Jarum pendeknya ikut bergerak. Lihat letaknya di jam di bawah."
         },
         {
-          "type": "callout",
-          "variant": "sejarah",
-          "title": "Kilas Balik Sejarah: Persaudaraan Pythagoras dan Rahasia Segitiga Siku-Siku",
-          "html": "<div class=\"history-meta\">\n  <span class=\"h-tag\">Tokoh: Pythagoras dari Samos & Thales dari Miletus</span>\n  <span class=\"h-tag\">Tahun: 570 – 600 SM (Yunani Kuno & Mesir)</span>\n  <span class=\"h-tag\">Krisis: Para pembangun kuil batu kuno membutuhkan cara praktis memastikan dinding bangunan tegak lurus sempurna 90 derajat tanpa melenceng roboh.</span>\n</div>\n<p>Filsuf dan matematikawan Yunani <b>Pythagoras dari Samos</b> mendirikan perkumpulan ilmuwan di Kroton (Italia selatan). Pythagoras membuktikan secara deduktif geometris bahwa luas bujur sangkar yang dibangun di atas sisi miring (hipotenusa) suatu segitiga siku-siku tepat sama dengan jumlah luas bujur sangkar pada kedua sisi tegaknya.</p><p>Gurunya, <b>Thales dari Miletus</b>, sebelumnya telah menunjukkan bahwa tinggi piramida Cheops dapat diukur hanya dengan mengamati panjang bayangan tongkat kecil menggunakan konsep <b>Kesebangunan Segitiga</b>.</p>"
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Putar, lalu baca bukaannya"
         },
         {
-          "type": "callout",
-          "variant": "definisi",
-          "title": "Definisi Konseptual: Hubungan Kuadrat Sisi Siku-Siku & Kesebangunan Geometris",
-          "html": "<p><b>Teorema Pythagoras:</b> Pada setiap segitiga siku-siku, kuadrat panjang sisi miring (hipotenusa) sama dengan jumlah kuadrat panjang kedua sisi siku-sikunya: \\(a^2 + b^2 = c^2\\).</p><p><b>Kesebangunan Dua Bangun:</b> Dua segitiga dikatakan sebangun jika sudut-sudut yang bersesuaian sama besar dan perbandingan panjang sisi-sisi yang bersesuaian selalu senilai sebanding.</p>"
+          "type": "alat",
+          "nama": "jarum-jam",
+          "title": "Majukan waktunya",
+          "caption": "<p>Sudut yang diwarnai selalu yang lebih kecil dari dua sudut di antara jarumnya.</p>",
+          "misi": [
+            {
+              "k": "setengah",
+              "t": "Cari besar sudutnya pada pukul 3.30"
+            },
+            {
+              "k": "lurus",
+              "t": "Buat kedua jarum membentuk garis lurus"
+            },
+            {
+              "k": "sama",
+              "t": "Cari waktu lain yang sudutnya sama dengan pukul 3.30"
+            }
+          ]
         },
         {
-          "type": "callout",
-          "variant": "rumus",
-          "title": "Formulasi Utama Teorema Pythagoras & Rasio Kesebangunan",
-          "html": "<div class=\"fc-display\">\n\\[ c^2 = a^2 + b^2 \\iff c = \\sqrt{a^2 + b^2}, \\qquad \\frac{AB}{DE} = \\frac{BC}{EF} = \\frac{AC}{DF} = k \\]\n</div>\n<table class=\"var-table\">\n  <thead><tr><th>Simbol</th><th>Besaran / Keterangan</th><th>Satuan / Domain</th></tr></thead>\n  <tbody>\n    <tr><td class=\"sym\">a, b</td><td>Panjang sisi-sisi siku-siku segitiga yang saling tegak lurus</td><td class=\"unit\">satuan panjang > 0</td></tr>\n    <tr><td class=\"sym\"><i>c</i></td><td>Panjang sisi miring hipotenusa segitiga siku-siku</td><td class=\"unit\">satuan panjang > 0</td></tr>\n    <tr><td class=\"sym\"><i>k</i></td><td>Faktor skala perbandingan kesebangunan antar sisi bersesuaian</td><td class=\"unit\">rasio positif</td></tr>\n  </tbody>\n</table>\n<p style=\"margin-top:10px;\"><small><b>Catatan Kunci:</b> Tripel Pythagoras bilangan bulat populer: (3, 4, 5), (5, 12, 13), (7, 24, 25), (8, 15, 17), dan seluruh kelipatannya.</small></p>"
+          "type": "alat",
+          "nama": "busur",
+          "title": "Busur satu putaran penuh",
+          "caption": "<p>Seret bilah jingga, atau pakai penggesernya. Bilah biru tetap diam.</p>",
+          "misi": [
+            {
+              "k": "siku",
+              "t": "Buat sudut siku-siku"
+            },
+            {
+              "k": "tumpul",
+              "t": "Buat sudut 125°"
+            },
+            {
+              "k": "refleks",
+              "t": "Buat sudut refleks yang sisa putarannya 90°"
+            }
+          ]
         },
         {
-          "type": "callout",
-          "variant": "info",
-          "title": "Konsep Esensial",
-          "html": "<p>Definisi sudut, sudut lancip, siku-siku, tumpul, lurus, dan refleks, menggunakan busur derajat.</p>"
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Sudut mengukur putaran"
+        },
+        {
+          "type": "text",
+          "html": "<p>Sudut terbentuk dari dua <b>sinar garis</b> yang pangkalnya sama. Titik pangkal itu disebut <b>titik sudut</b>, dan kedua sinarnya disebut <b>kaki sudut</b>.</p>"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 200\" role=\"img\" aria-label=\"Pensil dari A sampai B seperti ruas garis, cahaya senter dari C melewati D seperti sinar garis, dan garis melalui E dan F yang terus ke dua arah\"><style>.g-ruas-sinar-garis text{font-size:13px;fill:var(--ink)}.g-ruas-sinar-garis .b{font-weight:700;font-size:14px}.g-ruas-sinar-garis .m{fill:var(--muted)}</style><g class=\"g-ruas-sinar-garis\">\n<path d=\"M60 44H240\" stroke=\"var(--w-d)\" stroke-width=\"3.5\" stroke-linecap=\"round\" fill=\"none\"/>\n<circle cx=\"60\" cy=\"44\" r=\"4.5\" fill=\"var(--w-d)\"/><text x=\"60\" y=\"63\" text-anchor=\"middle\">A</text>\n<circle cx=\"240\" cy=\"44\" r=\"4.5\" fill=\"var(--w-d)\"/><text x=\"240\" y=\"63\" text-anchor=\"middle\">B</text>\n<text x=\"262\" y=\"32\" class=\"b\">Ruas garis</text><text x=\"262\" y=\"49\" class=\"m\">dua ujung</text>\n<path d=\"M62 103L250 74V134L62 115Z\" fill=\"#ffd34d\" opacity=\".32\"/>\n<path d=\"M60 109H248\" stroke=\"var(--w-d)\" stroke-width=\"3.5\" stroke-linecap=\"round\" fill=\"none\"/>\n<path d=\"M248 109l-9 -6m9 6l-9 6\" stroke=\"var(--w-d)\" stroke-width=\"3.5\" stroke-linecap=\"round\" fill=\"none\"/>\n<circle cx=\"60\" cy=\"109\" r=\"4.5\" fill=\"var(--w-d)\"/><text x=\"74\" y=\"133\" text-anchor=\"middle\">C</text>\n<circle cx=\"170\" cy=\"109\" r=\"4.5\" fill=\"var(--w-d)\"/><text x=\"170\" y=\"133\" text-anchor=\"middle\">D</text>\n<text x=\"262\" y=\"102\" class=\"b\">Sinar garis</text><text x=\"262\" y=\"119\" class=\"m\">satu pangkal</text>\n<path d=\"M14 166H248\" stroke=\"var(--w-d)\" stroke-width=\"3.5\" stroke-linecap=\"round\" fill=\"none\"/><path d=\"M14 166l9 -6m-9 6l9 6\" stroke=\"var(--w-d)\" stroke-width=\"3.5\" stroke-linecap=\"round\" fill=\"none\"/>\n<path d=\"M248 166l-9 -6m9 6l-9 6\" stroke=\"var(--w-d)\" stroke-width=\"3.5\" stroke-linecap=\"round\" fill=\"none\"/>\n<circle cx=\"90\" cy=\"166\" r=\"4.5\" fill=\"var(--w-d)\"/><text x=\"90\" y=\"185\" text-anchor=\"middle\">E</text>\n<circle cx=\"190\" cy=\"166\" r=\"4.5\" fill=\"var(--w-d)\"/><text x=\"190\" y=\"185\" text-anchor=\"middle\">F</text>\n<text x=\"262\" y=\"160\" class=\"b\">Garis</text><text x=\"262\" y=\"177\" class=\"m\">tanpa ujung</text>\n</g></svg>",
+          "src": "gambar/ruas-sinar-garis.webp",
+          "ukuran": [
+            1080,
+            600
+          ],
+          "caption": "Pensil punya dua ujung. Cahaya senter punya pangkal, lalu terus menjauh."
+        },
+        {
+          "type": "text",
+          "html": "<p>Satu putaran penuh dibagi menjadi 360 bagian yang sama. Satu bagiannya disebut satu <b>derajat</b>, ditulis 1°. Jadi setengah putaran \\(360 : 2 = 180\\) derajat, dan seperempat putaran \\(360 : 4 = 90\\) derajat.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Lima jenis sudut"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 262\" role=\"img\" aria-label=\"Lima laptop dari samping: layarnya terbuka 50 derajat (lancip), 90 derajat (siku-siku), 125 derajat (tumpul), 180 derajat (lurus), dan 240 derajat (refleks)\"><style>.g-lima-sudut text{font-size:13px;fill:var(--ink)}.g-lima-sudut .b{font-weight:700;font-size:14px}.g-lima-sudut .m{fill:var(--muted)}</style><g class=\"g-lima-sudut\">\n<path d=\"M58.0 100.0A20 20 0 0 0 50.9 84.7\" fill=\"none\" stroke=\"var(--surface)\" stroke-width=\"8\"/><path d=\"M58.0 100.0A20 20 0 0 0 50.9 84.7\" fill=\"none\" stroke=\"var(--w-j)\" stroke-width=\"4\"/>\n<text x=\"66\" y=\"126\" text-anchor=\"middle\" class=\"b\">Lancip</text>\n<text x=\"66\" y=\"142\" text-anchor=\"middle\" class=\"m\">50°</text>\n<path d=\"M172 100V86H158\" fill=\"none\" stroke=\"var(--surface)\" stroke-width=\"8\"/><path d=\"M172 100V86H158\" fill=\"none\" stroke=\"var(--w-j)\" stroke-width=\"4\"/>\n<text x=\"186\" y=\"126\" text-anchor=\"middle\" class=\"b\">Siku-siku</text>\n<text x=\"186\" y=\"142\" text-anchor=\"middle\" class=\"m\">90°</text>\n<path d=\"M304.0 100.0A20 20 0 0 0 272.5 83.6\" fill=\"none\" stroke=\"var(--surface)\" stroke-width=\"8\"/><path d=\"M304.0 100.0A20 20 0 0 0 272.5 83.6\" fill=\"none\" stroke=\"var(--w-j)\" stroke-width=\"4\"/>\n<text x=\"312\" y=\"126\" text-anchor=\"middle\" class=\"b\">Tumpul</text>\n<text x=\"312\" y=\"142\" text-anchor=\"middle\" class=\"m\">125°</text>\n<path d=\"M112.0 196.0A20 20 0 0 0 72.0 196.0\" fill=\"none\" stroke=\"var(--surface)\" stroke-width=\"8\"/><path d=\"M112.0 196.0A20 20 0 0 0 72.0 196.0\" fill=\"none\" stroke=\"var(--w-j)\" stroke-width=\"4\"/>\n<text x=\"92\" y=\"224\" text-anchor=\"middle\" class=\"b\">Lurus</text>\n<text x=\"92\" y=\"240\" text-anchor=\"middle\" class=\"m\">180°</text>\n<path d=\"M256.0 196.0A20 20 0 1 0 226.0 213.3\" fill=\"none\" stroke=\"var(--surface)\" stroke-width=\"8\"/><path d=\"M256.0 196.0A20 20 0 1 0 226.0 213.3\" fill=\"none\" stroke=\"var(--w-j)\" stroke-width=\"4\"/>\n<text x=\"290\" y=\"224\" text-anchor=\"middle\" class=\"b\">Refleks</text>\n<text x=\"290\" y=\"240\" text-anchor=\"middle\" class=\"m\">240°</text>\n</g></svg>",
+          "src": "gambar/lima-sudut.webp",
+          "ukuran": [
+            1080,
+            786
+          ],
+          "caption": "Makin jauh layarnya diputar, makin besar sudutnya."
+        },
+        {
+          "type": "text",
+          "html": "<table><thead><tr><th>Jenis</th><th>Besarnya</th></tr></thead><tbody><tr><td>Lancip</td><td>antara 0° dan 90°</td></tr><tr><td>Siku-siku</td><td>tepat 90°</td></tr><tr><td>Tumpul</td><td>antara 90° dan 180°</td></tr><tr><td>Lurus</td><td>tepat 180°</td></tr><tr><td>Refleks</td><td>antara 180° dan 360°</td></tr></tbody></table>\n<p>Sudut dengan titik sudut \\(B\\) dan kaki yang melewati \\(A\\) dan \\(C\\) ditulis \\(\\angle ABC\\). Huruf titik sudutnya selalu di tengah.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Menghitung sudut jarum jam",
+          "utama": true
+        },
+        {
+          "type": "text",
+          "html": "<p>Dalam 1 jam jarum pendek berputar 30°, jadi dalam setengah jam 15°. Semua sudut di bawah dihitung dari angka 12.</p>"
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Pukul 2.30",
+              "question": "<p>Berapa sudut di antara kedua jarum pada pukul 2.30, dan apa jenisnya?</p>",
+              "steps": [
+                "<p>Jarum panjang di angka 6, jadi letaknya 180° dari angka 12.</p>",
+                "<p>Jarum pendek sudah berjalan 2,5 jam: \\(2{,}5 \\times 30 = 75\\) derajat.</p>",
+                "<p>Selisihnya \\(180 - 75 = 105\\) derajat.</p>",
+                "<p>Besarnya antara 90° dan 180°, jadi sudutnya tumpul.</p>"
+              ]
+            },
+            {
+              "judul": "Pukul 5.30",
+              "question": "<p>Berapa sudut di antara kedua jarum pada pukul 5.30?</p>",
+              "steps": [
+                "<p>Jarum panjang di angka 6, letaknya [[180]]° dari angka 12.</p>",
+                "<p>Jarum pendek sudah berjalan 5,5 jam, jadi letaknya [[165]]°.</p>",
+                "<p>Selisihnya [[15]]°, jadi sudutnya [[lancip]].</p>"
+              ]
+            },
+            {
+              "judul": "Pukul 7.30",
+              "question": "<p>Berapa sudut di antara kedua jarum pada pukul 7.30?</p>",
+              "jawab": "45",
+              "satuan": "derajat",
+              "keliru": [
+                {
+                  "jawab": "30",
+                  "html": "Jarum pendeknya tidak tepat di angka 7. Dalam setengah jam ia maju 15° lagi."
+                },
+                {
+                  "jawab": "225",
+                  "html": "Itu letak jarum pendek dari angka 12. Kurangi dengan letak jarum panjang."
+                }
+              ],
+              "bahas": "Jarum pendek di \\(7{,}5 \\times 30 = 225\\) derajat dan jarum panjang di 180 derajat. Selisihnya \\(225 - 180 = 45\\) derajat."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Yang sering salah dibaca"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Kaki yang panjang tidak membuat sudut besar",
+              "salah": "Kakinya lebih panjang, jadi sudutnya lebih besar",
+              "benar": "Besar sudut hanya bergantung pada bukaannya",
+              "html": "<p>Kaki sudut adalah sinar garis, jadi boleh digambar sepanjang apa pun.</p>"
+            },
+            {
+              "judul": "Busur setengah lingkaran punya dua deret angka",
+              "salah": "Sudut lancip dibaca 130°",
+              "benar": "Baca deret yang mulai dari 0 di kaki sudutnya",
+              "html": "<p>Periksa dengan mata: kalau sudutnya lebih kecil dari siku-siku, angkanya pasti kurang dari 90.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Pelurus dari sudut 112° adalah ....",
+          "question": "<p>Sebuah busur diletakkan miring. Satu kaki sudut menunjuk angka 25 dan kaki lainnya menunjuk angka 150 di deret yang sama. Besar sudut itu adalah&nbsp;…</p>",
           "options": {
-            "A": "22°",
-            "B": "68°",
-            "C": "78°",
-            "D": "248°"
+            "A": "125°",
+            "B": "150°",
+            "C": "155°",
+            "D": "175°"
           },
-          "answer": "B",
-          "hint": "Berpelurus: jumlahnya 180°.",
-          "explanation": "180° − 112° = 68°. 22° adalah hasil dari 112° − 90°, yang bukan pelurus."
+          "answer": "A",
+          "hint": "Kakinya tidak mulai dari 0.",
+          "explanation": "Besar sudut adalah selisih kedua angkanya: \\(150 - 25 = 125\\) derajat."
         },
         {
-          "type": "example",
-          "title": "Contoh Terpandu: Pemecahan Masalah Garis, Sinar Garis, Ruas Garis, dan",
-          "question": "<p>Diberikan permasalahan terkait konsep Garis, Sinar Garis, Ruas Garis, dan Pengukuran Sudut. Bagaimanakah langkah analisis yang sistematis dan benar untuk memecahkan persoalan ini?</p>",
-          "steps": [
-            "Langkah 1 (Identifikasi Informasi): Tuliskan seluruh besaran atau variabel yang diketahui dari soal dan tetapkan target yang dicari.",
-            "Langkah 2 (Pilih Prinsip / Rumus Kunci): Gunakan persamaan Bentuk Baku Persamaan & Pertidaksamaan Linear Satu Variabel yang menghubungkan variabel-variabel tersebut.",
-            "Langkah 3 (Substitusi dan Komputasi): Masukkan nilai-nilai numerik ke dalam persamaan dan lakukan perhitungan aljabar secara cermat.",
-            "Langkah 4 (Evaluasi Fisis / Matematis): Verifikasi kebenaran satuan dan pastikan hasil akhir masuk akal secara logika nalar."
-          ],
-          "answer": "Dengan menerapkan prinsip dasar Definisi Konseptual: Variabel, Suku Sejenis & Persamaan Linear, solusi diperoleh secara terstruktur dan tepat."
+          "type": "check",
+          "question": "<p>Sepotong piza lingkaran diambil, dan sisa pizanya membentuk sudut 310° di pusatnya. Sudut potongan yang diambil termasuk sudut&nbsp;…</p>",
+          "options": {
+            "A": "refleks",
+            "B": "tumpul",
+            "C": "siku-siku",
+            "D": "lancip"
+          },
+          "answer": "D",
+          "hint": "Satu putaran penuh besarnya 360°.",
+          "explanation": "Sudut potongannya \\(360 - 310 = 50\\) derajat. Kurang dari 90°, jadi lancip."
+        },
+        {
+          "type": "check",
+          "question": "<p>Kamu menggambar \\(\\angle PQR\\) sebesar 40° dengan kaki 3&nbsp;cm. Temanmu menyalinnya dengan kaki 9&nbsp;cm dan bukaan yang sama. Besar sudut di gambar temanmu adalah&nbsp;…</p>",
+          "options": {
+            "A": "13°",
+            "B": "40°",
+            "C": "46°",
+            "D": "120°"
+          },
+          "answer": "B",
+          "hint": "Yang diukur bukaannya, bukan panjang kakinya.",
+          "explanation": "Bukaannya sama, jadi besar sudutnya tetap 40° walaupun kakinya tiga kali lebih panjang."
         }
       ]
     },
     {
       "id": "hubungan-sudut-khusus",
-      "title": "Sudut Berpenyiku (Komplementer) dan Sudut Berpelurus (Suplementer)",
-      "kind": "latihan",
-      "duration": "4 menit",
+      "title": "Penyiku, Pelurus, dan Bertolak Belakang",
+      "kind": "simulasi",
+      "duration": "13 menit",
+      "ringkas": "Buka gunting selebar apa pun. Dua sudut yang berseberangan selalu sama besar.",
+      "pola": "matematika",
+      "sampul": "gambar/gunting-terbuka.webp",
+      "skrip": "sudut",
+      "soal": [
+        [
+          1,
+          2,
+          3
+        ]
+      ],
       "blocks": [
         {
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Gagang dibuka, bilahnya ikut"
+        },
+        {
           "type": "image",
-          "src": "gambar/jenis-sudut.svg",
-          "alt": "Contoh sudut berpenyiku 35 dan 55 derajat, sudut berpelurus 65 dan 115 derajat, dan sudut bertolak belakang 105 derajat",
-          "width": 640,
-          "caption": "Tiga hubungan sudut dasar."
+          "src": "gambar/gunting-terbuka.webp",
+          "alt": "Gunting terbuka di atas meja kayu",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
         },
         {
-          "type": "callout",
-          "variant": "info",
-          "title": "Pasangan sudut",
-          "html": "<ul><li><b>Berpenyiku</b>: jumlahnya 90°. Penyiku 35° adalah 55°.</li><li><b>Berpelurus</b>: jumlahnya 180° (membentuk garis lurus). Pelurus 65° adalah 115°.</li><li><b>Bertolak belakang</b>: sudut yang berhadapan di titik potong dua garis selalu <b>sama besar</b>.</li></ul>"
+          "type": "text",
+          "html": "<p>Sudut di antara kedua gagang gunting ini 50°.</p>"
         },
         {
-          "type": "example",
-          "title": "Contoh Soal: Menghitung Besar Sudut Berpenyiku dan Berpelurus",
-          "question": "<p>Besar sebuah sudut \\(A\\) adalah 4 kali dari sudut penyikunya (komplemennya). Berapakah besar sudut pelurus (suplemen) dari sudut \\(A\\) tersebut?</p>",
-          "steps": [
-            "Definisi sudut berpenyiku: Dua sudut berjumlah 90°. Misalkan penyiku sudut A adalah x, maka sudut A = 4x.",
-            "Susun persamaan sudut berpenyiku: A + x = 90°  ⇒ 4x + x = 90°  ⇒ 5x = 90°  ⇒ x = 18°.",
-            "Hitung besar sudut A: Sudut A = 4x = 4(18°) = 72°.",
-            "Definisi sudut berpelurus: Dua sudut berjumlah 180°. Pelurus sudut A = 180° - A = 180° - 72° = 108°."
+          "type": "tebak",
+          "id": "bilah-gunting",
+          "question": "<p>Berapa sudut di antara kedua bilahnya?</p>",
+          "options": [
+            "kurang dari 50°, karena bilahnya lebih panjang",
+            "tepat 50°",
+            "lebih dari 50°, karena ujungnya lebih jauh"
           ],
-          "answer": "Besar sudut A adalah 72° dan besar sudut pelurusnya adalah 108°."
+          "benar": 1,
+          "terbukti": "Kedua belahannya lurus dan berpotongan di satu poros, jadi sudut di seberangnya selalu sama.",
+          "meleset": "Panjang bilah tidak berpengaruh. Buka gunting di bawah dan bandingkan kedua sudutnya."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Empat sudut di satu poros"
+        },
+        {
+          "type": "alat",
+          "nama": "gunting",
+          "title": "Buka guntingnya",
+          "caption": "<p>Garis putus-putus meneruskan arah setiap belahan. Perhatikan sudut yang warnanya sama.</p>",
+          "misi": [
+            {
+              "k": "empatpuluh",
+              "t": "Buat salah satu sudut biru 40°, lalu lihat sudut di seberangnya"
+            },
+            {
+              "k": "lima",
+              "t": "Buat sudut jingga lima kali sudut biru"
+            },
+            {
+              "k": "sama",
+              "t": "Buat keempat sudutnya sama besar"
+            }
+          ]
+        },
+        {
+          "type": "alat",
+          "nama": "pasangan",
+          "title": "Satu bilah membagi dua",
+          "caption": "<p>Bilah jingga membagi sudut siku-siku atau sudut lurus menjadi dua bagian.</p>",
+          "misi": [
+            {
+              "k": "penyiku",
+              "t": "Bagi sudut siku-siku supaya satu bagian dua kali bagian lainnya"
+            },
+            {
+              "k": "pelurus",
+              "t": "Bagi sudut lurus supaya satu bagian empat kali bagian lainnya"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Dua garis lurus, satu alasan"
+        },
+        {
+          "type": "text",
+          "html": "<p>Di setiap garis lurus, dua sudut yang bersebelahan berjumlah 180°. Misalkan sudut biru \\(a\\) dan sudut jingga \\(b\\).</p>\n<ul><li>Pada garis pertama: \\(a + b = 180\\), jadi \\(a = 180 - b\\).</li><li>Pada garis kedua, sudut biru di seberangnya juga bersebelahan dengan \\(b\\). Besarnya juga \\(180 - b\\).</li></ul>\n<p>Jadi kedua sudut biru pasti sama besar.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Tiga pasangan sudut"
+        },
+        {
+          "type": "text",
+          "html": "<table><thead><tr><th>Pasangan</th><th>Hubungannya</th></tr></thead><tbody><tr><td>Berpenyiku</td><td>jumlahnya 90°</td></tr><tr><td>Berpelurus</td><td>jumlahnya 180°</td></tr><tr><td>Bertolak belakang</td><td>sama besar</td></tr></tbody></table>\n<p>Sudut bertolak belakang hanya ada kalau <b>dua garis lurus berpotongan</b>. Penyiku dan pelurus boleh berjauhan, asalkan jumlahnya tepat.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Mencari sudut yang belum diketahui",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Dua garis berpotongan",
+              "question": "<p>Dua garis berpotongan. Salah satu sudutnya 37°. Berapa tiga sudut lainnya?</p>",
+              "steps": [
+                "<p>Sudut yang bertolak belakang dengannya sama besar, yaitu 37°.</p>",
+                "<p>Sudut di sebelahnya adalah pelurusnya: \\(180 - 37 = 143\\) derajat.</p>",
+                "<p>Sudut terakhir bertolak belakang dengan 143°, jadi besarnya 143°.</p>"
+              ]
+            },
+            {
+              "judul": "Pelurus dengan huruf",
+              "question": "<p>Dua sudut berpelurus besarnya \\(3x\\) derajat dan \\((x + 20)\\) derajat. Berapa besar keduanya?</p>",
+              "steps": [
+                "<p>Jumlahnya 180, jadi \\(4x + 20 =\\) [[180]].</p>",
+                "<p>\\(4x = 160\\), jadi \\(x =\\) [[40]].</p>",
+                "<p>Kedua sudutnya [[120]]° dan [[60]]°.</p>"
+              ]
+            },
+            {
+              "judul": "Penyiku dengan huruf",
+              "question": "<p>Dua sudut berpenyiku besarnya \\((x + 12)\\) derajat dan \\(2x\\) derajat. Berapa nilai \\(x\\)?</p>",
+              "jawab": "26",
+              "keliru": [
+                {
+                  "jawab": "56",
+                  "html": "Itu kalau jumlahnya 180. Sudut berpenyiku jumlahnya 90."
+                },
+                {
+                  "jawab": "12",
+                  "html": "Kedua sudutnya tidak sama besar. Jumlahkan dulu, lalu samakan dengan 90."
+                }
+              ],
+              "bahas": "\\((x + 12) + 2x = 90\\), jadi \\(3x = 78\\) dan \\(x = 26\\). Sudutnya 38° dan 52°."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Tertukar namanya"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Penyiku atau pelurus?",
+              "salah": "Penyiku dari 70° adalah 110°",
+              "benar": "Penyiku dari 70° adalah 20°",
+              "html": "<p>Penyiku membentuk <b>siku</b>-siku (90°). Pelurus membentuk garis <b>lurus</b> (180°).</p>"
+            },
+            {
+              "judul": "Tidak semua sudut yang berhadapan sama besar",
+              "salah": "Dua sudut yang berhadapan pasti bertolak belakang",
+              "benar": "Kedua kakinya harus membentuk dua garis lurus",
+              "html": "<p>Kalau salah satu garisnya patah di titik potong, kedua sudutnya bisa berbeda.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "title": "Cek Pemahaman",
-          "question": "Dua sudut saling berpelurus. Jika perbandingan besar kedua sudut tersebut adalah 7 : 11, maka besar sudut yang lebih kecil adalah ....",
+          "question": "<p>Sebuah tangga lipat dibuka dan kedua kakinya bersilangan di engsel seperti huruf X. Sudut bagian atasnya 28°. Sudut bagian sampingnya adalah&nbsp;…</p>",
           "options": {
-            "A": "70°",
-            "B": "110°",
-            "C": "35°",
-            "D": "55°"
+            "A": "28°",
+            "B": "62°",
+            "C": "152°",
+            "D": "332°"
+          },
+          "answer": "C",
+          "hint": "Sudut atas dan sudut samping terletak pada satu garis lurus.",
+          "explanation": "Keduanya berpelurus, jadi \\(180 - 28 = 152\\) derajat. 62° adalah penyikunya."
+        },
+        {
+          "type": "check",
+          "question": "<p>Tiga sudut terletak di satu sisi sebuah garis lurus dan berbagi titik sudut yang sama. Dua di antaranya 58° dan 71°. Sudut ketiganya adalah&nbsp;…</p>",
+          "options": {
+            "A": "51°",
+            "B": "61°",
+            "C": "129°",
+            "D": "231°"
           },
           "answer": "A",
-          "hint": "Jumlah sudut berpelurus adalah 180°. Total bagian perbandingan = 7 + 11 = 18.",
-          "explanation": "Sudut terkecil = (7 / 18) × 180° = 7 × 10° = 70°. Sudut yang lebih besar = (11 / 18) × 180° = 110°."
+          "hint": "Ketiganya bersama-sama membentuk sudut lurus.",
+          "explanation": "\\(180 - 58 - 71 = 51\\) derajat. 129° baru jumlah kedua sudut yang diketahui."
+        },
+        {
+          "type": "check",
+          "question": "<p>Dua garis berpotongan. Jumlah dua sudut yang bertolak belakang adalah 130°. Salah satu sudut lainnya adalah&nbsp;…</p>",
+          "options": {
+            "A": "50°",
+            "B": "65°",
+            "C": "90°",
+            "D": "115°"
+          },
+          "answer": "D",
+          "hint": "Bagi dua dulu, karena kedua sudut itu sama besar.",
+          "explanation": "Setiap sudutnya \\(130 : 2 = 65\\) derajat. Sudut di sebelahnya \\(180 - 65 = 115\\) derajat."
         }
       ]
     },
     {
       "id": "sudut-dua-garis-sejajar",
-      "title": "Sudut pada Dua Garis Sejajar yang Dipotong Garis Transversal",
+      "title": "Garis Sejajar yang Dipotong",
       "kind": "simulasi",
-      "duration": "6 menit",
+      "duration": "11 menit",
+      "ringkas": "Satu jalan miring memotong dua jalan sejajar. Ukur satu sudut, dan tujuh sudut lainnya langsung diketahui.",
+      "pola": "matematika",
+      "sampul": "gambar/jalan-sejajar.webp",
+      "soal": [
+        [
+          7,
+          8,
+          16
+        ]
+      ],
       "blocks": [
         {
-          "type": "h",
-          "text": "Dua garis sejajar dipotong garis lain"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Satu sudut diukur, sisanya?"
         },
         {
-          "type": "h",
-          "text": "Garis sejajar di dalam segitiga"
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 240\" role=\"img\" aria-label=\"Dua jalan sejajar dipotong satu jalan miring. Sudut di persimpangan atas 60 derajat, sudut di persimpangan bawah ditanyakan\"><style>.g-sudut-jalan text{font-size:14px;fill:var(--ink)}.g-sudut-jalan .b{font-weight:700}.g-sudut-jalan .m{fill:var(--muted);font-size:13px}.g-sudut-jalan .t{paint-order:stroke;stroke:#fffdf7;stroke-width:4px;fill:#14203f;font-weight:700}</style><g class=\"g-sudut-jalan\">\n<path d=\"M206.0 75.0L240.0 75.0A34 34 0 0 0 223.0 45.6Z\" fill=\"#2f62d9\" fill-opacity=\"0.85\" stroke=\"#fffdf7\" stroke-width=\"2\"/>\n<path d=\"M154.0 165.0L188.0 165.0A34 34 0 0 0 171.0 135.6Z\" fill=\"#e08a1e\" fill-opacity=\"0.85\" stroke=\"#fffdf7\" stroke-width=\"2\"/>\n<text x=\"258.0\" y=\"62.0\" text-anchor=\"middle\" class=\"t\">60°</text>\n<text x=\"204.0\" y=\"152.0\" text-anchor=\"middle\" class=\"t\">?</text>\n<text x=\"330.0\" y=\"57.0\" text-anchor=\"middle\" class=\"t\">garis k</text>\n<text x=\"330.0\" y=\"192.0\" text-anchor=\"middle\" class=\"t\">garis l</text>\n</g></svg>",
+          "src": "gambar/jalan-sejajar.webp",
+          "ukuran": [
+            1080,
+            720
+          ],
+          "caption": "Garis k dan garis l sejajar. Jalan yang memotong keduanya disebut garis transversal."
         },
         {
-          "type": "text",
-          "html": "<p>Jika dua garis sejajar k dan l dipotong garis ketiga (garis transversal), terbentuk delapan sudut. Beberapa pasangan di antaranya selalu sama besar.</p>"
+          "type": "tebak",
+          "id": "jalan-miring",
+          "question": "<p>Sudut di persimpangan atas 60°. Berapa sudut di persimpangan bawah?</p>",
+          "options": [
+            "kurang dari 60°",
+            "tepat 60°",
+            "tidak bisa diketahui sebelum diukur"
+          ],
+          "benar": 1,
+          "terbukti": "Kedua jalan searah, jadi jalan miring memotongnya dengan kemiringan yang sama.",
+          "meleset": "Kedua jalan searah. Geser persimpangan atas menyusuri jalan miring, dan ia tepat menutup persimpangan bawah: 60°."
         },
         {
-          "type": "text",
-          "html": "<p>Jika DE sejajar BC, maka ∠ADE = ∠ABC dan ∠AED = ∠ACB (sudut sehadap), dan ∠A dimiliki bersama. Menurut syarat Sd-Sd, ΔADE ∼ ΔABC, sehingga</p>\\[\\frac{AD}{AB} = \\frac{AE}{AC} = \\frac{DE}{BC}\\]<p>Hati-hati: yang dibandingkan adalah AD dengan <b>AB</b> (seluruh sisi), bukan dengan DB.</p>"
-        },
-        {
-          "type": "text",
-          "html": "<table><tr><th>Konsep</th><th>Inti</th></tr><tr><td>Berpenyiku, berpelurus</td><td>Jumlahnya 90° dan 180°.</td></tr><tr><td>Bertolak belakang</td><td>Sama besar.</td></tr><tr><td>Garis sejajar dan transversal</td><td>Sehadap dan berseberangan sama besar; sepihak jumlahnya 180°.</td></tr><tr><td>Jumlah sudut segitiga</td><td>180°.</td></tr><tr><td>Sebangun</td><td>Sudut bersesuaian sama besar dan sisi bersesuaian sebanding.</td></tr><tr><td>Segitiga sebangun</td><td>Cukup Sd-Sd, S-S-S, atau S-Sd-S.</td></tr><tr><td>Kongruen</td><td>Sebangun dengan faktor skala 1.</td></tr></table>"
-        },
-        {
-          "type": "image",
-          "src": "gambar/segitiga-sejajar.svg",
-          "alt": "Segitiga ABC dengan garis DE sejajar BC",
-          "width": 480,
-          "caption": "Jika DE ∥ BC, maka ΔADE ∼ ΔABC."
-        },
-        {
-          "type": "callout",
-          "variant": "tips",
-          "title": "Jumlah sudut segitiga 180°",
-          "html": "<p>Tarik garis melalui puncak segitiga yang sejajar alasnya. Kedua sudut alas berpindah ke puncak sebagai sudut dalam berseberangan, sehingga ketiga sudut segitiga membentuk garis lurus: jumlahnya 180°.</p>"
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Miringkan garis potongnya"
         },
         {
           "type": "sim",
           "src": "sim/sudut-sejajar.html",
           "title": "Sudut pada garis sejajar",
-          "height": 470,
-          "caption": "Pilih jenis pasangan sudut, lalu klik gambar untuk melihat pasangan lainnya. Ubah kemiringan garis potong. Hilangkan centang <b>Kedua garis sejajar</b>: sifat mana yang masih berlaku?"
+          "height": 660,
+          "caption": "Ubah kemiringannya dan bandingkan setiap pasangan sudut. Setelah itu matikan \"Kedua garis sejajar\". Pasangan mana yang masih sama besar?"
         },
         {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Garis k ∥ l dipotong transversal. Salah satu sudut dalam sepihak besarnya (3x + 15)° dan yang lain (2x − 5)°. Tentukan x.</p>",
-          "steps": [
-            "Sudut dalam sepihak jumlahnya 180°: (3x + 15) + (2x − 5) = 180.",
-            "5x + 10 = 180, sehingga 5x = 170 dan x = 34."
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Persimpangan yang sama, digeser"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 240\" role=\"img\" aria-label=\"Delapan sudut di dua persimpangan, diberi nomor 1 sampai 4 di atas dan 5 sampai 8 di bawah. Sudut 1, 3, 5, 7 sama besar; sudut 2, 4, 6, 8 sama besar\"><style>.g-delapan-sudut text{font-size:14px;fill:var(--ink)}.g-delapan-sudut .b{font-weight:700}.g-delapan-sudut .m{fill:var(--muted);font-size:13px}.g-delapan-sudut .t{paint-order:stroke;stroke:#fffdf7;stroke-width:4px;fill:#14203f;font-weight:700}</style><g class=\"g-delapan-sudut\">\n<path d=\"M206.0 75.0L230.0 75.0A24 24 0 0 0 218.0 54.2Z\" fill=\"#2f62d9\" fill-opacity=\"0.85\" stroke=\"#fffdf7\" stroke-width=\"2\"/>\n<text x=\"243.2\" y=\"58.5\" text-anchor=\"middle\" class=\"t\">1</text>\n<path d=\"M206.0 75.0L218.0 54.2A24 24 0 0 0 182.0 75.0Z\" fill=\"#e08a1e\" fill-opacity=\"0.85\" stroke=\"#fffdf7\" stroke-width=\"2\"/>\n<text x=\"184.5\" y=\"42.8\" text-anchor=\"middle\" class=\"t\">2</text>\n<path d=\"M206.0 75.0L182.0 75.0A24 24 0 0 0 194.0 95.8Z\" fill=\"#2f62d9\" fill-opacity=\"0.85\" stroke=\"#fffdf7\" stroke-width=\"2\"/>\n<text x=\"168.8\" y=\"101.5\" text-anchor=\"middle\" class=\"t\">3</text>\n<path d=\"M206.0 75.0L194.0 95.8A24 24 0 0 0 230.0 75.0Z\" fill=\"#e08a1e\" fill-opacity=\"0.85\" stroke=\"#fffdf7\" stroke-width=\"2\"/>\n<text x=\"227.5\" y=\"117.2\" text-anchor=\"middle\" class=\"t\">4</text>\n<path d=\"M154.0 165.0L178.0 165.0A24 24 0 0 0 166.0 144.2Z\" fill=\"#2f62d9\" fill-opacity=\"0.85\" stroke=\"#fffdf7\" stroke-width=\"2\"/>\n<text x=\"191.2\" y=\"148.5\" text-anchor=\"middle\" class=\"t\">5</text>\n<path d=\"M154.0 165.0L166.0 144.2A24 24 0 0 0 130.0 165.0Z\" fill=\"#e08a1e\" fill-opacity=\"0.85\" stroke=\"#fffdf7\" stroke-width=\"2\"/>\n<text x=\"132.5\" y=\"132.8\" text-anchor=\"middle\" class=\"t\">6</text>\n<path d=\"M154.0 165.0L130.0 165.0A24 24 0 0 0 142.0 185.8Z\" fill=\"#2f62d9\" fill-opacity=\"0.85\" stroke=\"#fffdf7\" stroke-width=\"2\"/>\n<text x=\"116.8\" y=\"191.5\" text-anchor=\"middle\" class=\"t\">7</text>\n<path d=\"M154.0 165.0L142.0 185.8A24 24 0 0 0 178.0 165.0Z\" fill=\"#e08a1e\" fill-opacity=\"0.85\" stroke=\"#fffdf7\" stroke-width=\"2\"/>\n<text x=\"175.5\" y=\"207.2\" text-anchor=\"middle\" class=\"t\">8</text>\n</g></svg>",
+          "src": "gambar/jalan-sejajar.webp",
+          "ukuran": [
+            1080,
+            720
           ],
-          "answer": "x = 34"
+          "caption": "Warna yang sama berarti besarnya sama. Satu biru dan satu jingga berjumlah 180°."
+        },
+        {
+          "type": "text",
+          "html": "<p>Garis k dan l searah. Kalau persimpangan atas digeser menyusuri jalan miring, ia tepat menutup persimpangan bawah. Karena itu sudut 1 sama dengan sudut 5.</p>\n<p>Pasangan lainnya mengikuti. Sudut 3 bertolak belakang dengan sudut 1, jadi sudut 3 juga sama dengan sudut 5.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Nama setiap pasangan"
+        },
+        {
+          "type": "text",
+          "html": "<table><thead><tr><th>Pasangan</th><th>Contoh</th><th>Hubungannya</th></tr></thead><tbody><tr><td>Sehadap</td><td>1 dan 5</td><td>sama besar</td></tr><tr><td>Dalam berseberangan</td><td>3 dan 5</td><td>sama besar</td></tr><tr><td>Luar berseberangan</td><td>1 dan 7</td><td>sama besar</td></tr><tr><td>Dalam sepihak</td><td>4 dan 5</td><td>jumlahnya 180°</td></tr><tr><td>Luar sepihak</td><td>1 dan 8</td><td>jumlahnya 180°</td></tr></tbody></table>\n<p><b>Syaratnya kedua garis harus sejajar.</b> \"Dalam\" berarti di antara kedua garis sejajar. \"Sepihak\" berarti di sisi yang sama dari garis transversal.</p>"
+        },
+        {
+          "type": "callout",
+          "variant": "awas",
+          "title": "Catatan buku",
+          "html": "<p>Tabel 5.2 di halaman 167 memberi contoh luar berseberangan yang sama dengan contoh luar sepihak. Pada Gambar 5.7, pasangan luar berseberangan yang benar adalah \\(\\alpha\\) dengan \\(\\eta\\), dan \\(\\beta\\) dengan \\(\\theta\\).</p>"
+        },
+        {
+          "type": "h",
+          "level": 3,
+          "text": "Garisnya patah? Tambah garis bantu"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 200\" role=\"img\" aria-label=\"Garis k dan l sejajar dengan garis patah di antaranya. Garis bantu sejajar lewat titik tekuk membelah sudut x menjadi 30 dan 50 derajat\"><style>.g-garis-bantu text{font-size:14px;fill:var(--ink)}.g-garis-bantu .b{font-weight:700}.g-garis-bantu .m{fill:var(--muted);font-size:13px}.g-garis-bantu .t{paint-order:stroke;stroke:#fffdf7;stroke-width:4px;fill:#14203f;font-weight:700}</style><g class=\"g-garis-bantu\">\n<path d=\"M20.0 30.0L340.0 30.0\" stroke=\"var(--ink)\" stroke-width=\"2.5\" stroke-linecap=\"round\"/>\n<path d=\"M20.0 170.0L340.0 170.0\" stroke=\"var(--ink)\" stroke-width=\"2.5\" stroke-linecap=\"round\"/>\n<path d=\"M200.0 100.0L20.0 100.0\" stroke=\"var(--w-j)\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-dasharray=\"6 6\"/>\n<path d=\"M78.8 30.0L108.2 47.0A34 34 0 0 0 112.8 30.0Z\" fill=\"var(--w-d)\" fill-opacity=\"0.3\" stroke=\"var(--w-d)\" stroke-width=\"2\"/>\n<path d=\"M141.3 170.0L171.3 170.0A30 30 0 0 0 160.5 147.0Z\" fill=\"var(--w-s)\" fill-opacity=\"0.3\" stroke=\"var(--w-s)\" stroke-width=\"2\"/>\n<path d=\"M200.0 100.0L160.2 77.0A46 46 0 0 0 154.0 100.0Z\" fill=\"var(--w-d)\" fill-opacity=\"0.3\" stroke=\"var(--w-d)\" stroke-width=\"2\"/>\n<path d=\"M200.0 100.0L162.0 100.0A38 38 0 0 0 175.6 129.1Z\" fill=\"var(--w-s)\" fill-opacity=\"0.3\" stroke=\"var(--w-s)\" stroke-width=\"2\"/>\n<path d=\"M78.8 30.0L200.0 100.0\" stroke=\"var(--w-d)\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<path d=\"M200.0 100.0L141.3 170.0\" stroke=\"var(--w-d)\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<text x=\"136.8\" y=\"48.0\" text-anchor=\"middle\" class=\"b\">30°</text>\n<text x=\"191.3\" y=\"158.0\" text-anchor=\"middle\" class=\"b\">50°</text>\n<text x=\"134.0\" y=\"92.0\" text-anchor=\"middle\" class=\"b\">30°</text>\n<text x=\"140.0\" y=\"124.0\" text-anchor=\"middle\" class=\"b\">50°</text>\n<text x=\"222.0\" y=\"105.0\" text-anchor=\"middle\" class=\"b\">x</text>\n<text x=\"330.0\" y=\"22.0\" text-anchor=\"middle\" class=\"b\">k</text>\n<text x=\"330.0\" y=\"162.0\" text-anchor=\"middle\" class=\"b\">l</text>\n<text x=\"26.0\" y=\"92.0\" text-anchor=\"start\" class=\"m\">garis bantu</text>\n</g></svg>",
+          "caption": "Garis bantu lewat titik tekuk membelah x menjadi dua sudut dalam berseberangan: 30° dan 50°. Jumlahnya 80°."
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Dari satu sudut ke sudut lain",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Mengisi delapan sudut",
+              "question": "<p>Pada gambar delapan sudut di atas, misalkan sudut 1 besarnya 72°. Berapa sudut 4, 5, dan 6?</p>",
+              "steps": [
+                "<p>Sudut 4 berpelurus dengan sudut 1: \\(180 - 72 = 108\\) derajat.</p>",
+                "<p>Sudut 5 sehadap dengan sudut 1, jadi 72°.</p>",
+                "<p>Sudut 6 berpelurus dengan sudut 5, jadi 108°.</p>"
+              ]
+            },
+            {
+              "judul": "Dalam sepihak",
+              "question": "<p>Dua sudut dalam sepihak besarnya \\(4x\\) derajat dan \\((x + 30)\\) derajat. Berapa besar keduanya?</p>",
+              "steps": [
+                "<p>Sudut dalam sepihak berjumlah [[180]]°.</p>",
+                "<p>\\(5x + 30 = 180\\), jadi \\(x =\\) [[30]].</p>",
+                "<p>Sudutnya [[120]]° dan [[60]]°.</p>"
+              ]
+            },
+            {
+              "judul": "Dalam berseberangan",
+              "question": "<p>Dua sudut dalam berseberangan besarnya \\((2x + 24)\\) derajat dan \\((4x - 16)\\) derajat. Berapa nilai \\(x\\)?</p>",
+              "jawab": "20",
+              "keliru": [
+                {
+                  "jawab": "28,67",
+                  "html": "28,7 | Sudut dalam berseberangan sama besar, bukan berjumlah 180."
+                },
+                {
+                  "jawab": "64",
+                  "html": "Itu besar sudutnya. Yang ditanyakan nilai x."
+                }
+              ],
+              "bahas": "Keduanya sama besar: \\(2x + 24 = 4x - 16\\), jadi \\(2x = 40\\) dan \\(x = 20\\). Besar sudutnya 64°."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Lihat dulu garisnya"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Sejajar atau hanya kelihatan sejajar?",
+              "salah": "Sudut sehadap selalu sama besar",
+              "benar": "Sudut sehadap sama besar <b>kalau garisnya sejajar</b>",
+              "html": "<p>Tanpa garis sejajar, yang tetap berlaku hanya bertolak belakang dan berpelurus.</p>"
+            },
+            {
+              "judul": "Sepihak tidak sama besar",
+              "salah": "Dalam sepihak 70°, jadi pasangannya 70°",
+              "benar": "Pasangannya 110°",
+              "html": "<p>Periksa dengan mata: satu lancip dan satu tumpul tidak mungkin sama besar.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Dua garis sejajar dipotong transversal. Jika salah satu sudut dalam berseberangan besarnya 48°, maka pasangannya ....",
+          "question": "<p>Anak tangga dipasang sejajar. Tiang tangga membentuk sudut 82° dengan anak tangga paling bawah. Sudut sehadapnya di anak tangga paling atas adalah&nbsp;…</p>",
           "options": {
-            "A": "42°",
-            "B": "48°",
-            "C": "132°",
-            "D": "96°"
+            "A": "8°",
+            "B": "82°",
+            "C": "90°",
+            "D": "98°"
           },
           "answer": "B",
-          "hint": "Sudut dalam berseberangan pada garis sejajar sama besar.",
-          "explanation": "Pasangan sudut dalam berseberangan sama besar: 48°."
+          "hint": "Semua anak tangga sejajar, dan tiangnya memotong semuanya.",
+          "explanation": "Sudut sehadap pada garis sejajar sama besar, jadi 82°. 98° adalah pelurusnya."
+        },
+        {
+          "type": "check",
+          "question": "<p>Dua garis dipotong sebuah garis lain. Sepasang sudut dalam berseberangan besarnya 47° dan 52°. Kesimpulan yang tepat adalah&nbsp;…</p>",
+          "options": {
+            "A": "kedua garis sejajar karena sudutnya hampir sama",
+            "B": "kedua garis tegak lurus",
+            "C": "kedua garis tidak sejajar",
+            "D": "salah satu sudut pasti salah diukur"
+          },
+          "answer": "C",
+          "hint": "Apa yang harus terjadi kalau kedua garisnya sejajar?",
+          "explanation": "Kalau sejajar, kedua sudut itu harus tepat sama besar. Karena berbeda, garisnya tidak sejajar."
+        },
+        {
+          "type": "check",
+          "question": "<p>Garis patah berada di antara dua garis sejajar, seperti pada gambar garis bantu. Sudutnya dengan garis atas 25° dan dengan garis bawah 38°. Sudut di titik tekuknya adalah&nbsp;…</p>",
+          "options": {
+            "A": "63°",
+            "B": "117°",
+            "C": "143°",
+            "D": "155°"
+          },
+          "answer": "A",
+          "hint": "Tarik garis bantu yang sejajar lewat titik tekuk.",
+          "explanation": "Garis bantu membelah sudutnya menjadi 25° dan 38°. Jumlahnya 63°."
+        }
+      ]
+    },
+    {
+      "id": "sudut-dalam-luar-segitiga",
+      "title": "Sudut Dalam dan Luar Segitiga",
+      "kind": "simulasi",
+      "duration": "11 menit",
+      "ringkas": "Sobek ketiga sudut segitiga dan jajarkan. Hasilnya selalu sama, apa pun bentuk segitiganya.",
+      "pola": "matematika",
+      "sampul": "gambar/sudut-disobek.webp",
+      "skrip": "sudut",
+      "soal": [
+        [
+          4,
+          13
+        ]
+      ],
+      "blocks": [
+        {
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Tiga sudut, satu garis"
+        },
+        {
+          "type": "image",
+          "src": "gambar/sudut-disobek.webp",
+          "alt": "Segitiga kertas dengan tiga sudut berwarna, dan ketiga sudut itu disobek lalu dijajarkan di tepi penggaris",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Ketiga sudut segitiga ini disobek, lalu dijajarkan. Tepinya lurus mengikuti penggaris.</p>"
+        },
+        {
+          "type": "tebak",
+          "id": "sobek-segitiga",
+          "question": "<p>Kalau segitiganya jauh lebih runcing, apakah tepinya masih lurus?</p>",
+          "options": [
+            "ya, selalu lurus",
+            "hanya kalau segitiganya sama sisi",
+            "hanya kalau segitiganya punya sudut siku-siku"
+          ],
+          "benar": 0,
+          "terbukti": "Jumlah ketiga sudut segitiga selalu 180°.",
+          "meleset": "Coba dengan segitiga apa pun di bawah. Jumlahnya selalu 180°."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Ubah segitiganya, sobek lagi"
+        },
+        {
+          "type": "alat",
+          "nama": "sobek",
+          "title": "Sobek dan susun",
+          "caption": "<p>Seret titik C untuk mengubah bentuknya, lalu geser sobekannya.</p>",
+          "misi": [
+            {
+              "k": "dalam",
+              "t": "Susun ketiga sudut menjadi garis lurus"
+            },
+            {
+              "k": "tumpul",
+              "t": "Ulangi dengan segitiga yang punya sudut tumpul"
+            },
+            {
+              "k": "luar",
+              "t": "Pilih Sudut luar, lalu tutup sudut luar di B dengan dua sudut lainnya"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Garis sejajar menjawabnya"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 190\" role=\"img\" aria-label=\"Segitiga ABC dengan garis lewat C yang sejajar AB. Di titik C, sudut A, C, dan B berjajar membentuk garis lurus\"><style>.g-bukti-segitiga text{font-size:14px;fill:var(--ink)}.g-bukti-segitiga .b{font-weight:700}.g-bukti-segitiga .m{fill:var(--muted);font-size:13px}.g-bukti-segitiga .t{paint-order:stroke;stroke:#fffdf7;stroke-width:4px;fill:#14203f;font-weight:700}</style><g class=\"g-bukti-segitiga\">\n<path d=\"M60.0 50.0L330.0 50.0\" stroke=\"var(--w-j)\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-dasharray=\"6 6\"/>\n<polygon points=\"70.0,160.0 280.0,160.0 200.0,50.0\" fill=\"var(--w-d)\" fill-opacity=\"0.1\" stroke=\"var(--w-d)\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/>\n<path d=\"M70.0 160.0L100.0 160.0A30 30 0 0 0 92.9 140.6Z\" fill=\"var(--w-d)\" fill-opacity=\"0.3\" stroke=\"var(--w-d)\" stroke-width=\"2\"/>\n<path d=\"M280.0 160.0L262.4 135.7A30 30 0 0 0 250.0 160.0Z\" fill=\"var(--w-s)\" fill-opacity=\"0.3\" stroke=\"var(--w-s)\" stroke-width=\"2\"/>\n<path d=\"M200.0 50.0L170.0 50.0A30 30 0 0 0 177.1 69.4Z\" fill=\"var(--w-d)\" fill-opacity=\"0.3\" stroke=\"var(--w-d)\" stroke-width=\"2\"/>\n<path d=\"M200.0 50.0L177.1 69.4A30 30 0 0 0 217.6 74.3Z\" fill=\"var(--w-j)\" fill-opacity=\"0.3\" stroke=\"var(--w-j)\" stroke-width=\"2\"/>\n<path d=\"M200.0 50.0L217.6 74.3A30 30 0 0 0 230.0 50.0Z\" fill=\"var(--w-s)\" fill-opacity=\"0.3\" stroke=\"var(--w-s)\" stroke-width=\"2\"/>\n<text x=\"58.0\" y=\"172.0\" text-anchor=\"middle\" class=\"b\">A</text>\n<text x=\"292.0\" y=\"172.0\" text-anchor=\"middle\" class=\"b\">B</text>\n<text x=\"200.0\" y=\"36.0\" text-anchor=\"middle\" class=\"b\">C</text>\n<text x=\"326.0\" y=\"38.0\" text-anchor=\"end\" class=\"m\">sejajar AB</text>\n</g></svg>",
+          "caption": "Garis putus-putus lewat C dan sejajar AB. Warna yang sama berarti sudutnya sama besar."
+        },
+        {
+          "type": "text",
+          "html": "<p>Dua sudut biru dalam berseberangan, begitu juga dua sudut hijau. Di titik C, ketiga warna berjajar pada satu garis lurus. Jadi jumlahnya 180°.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Dalam dan luar"
+        },
+        {
+          "type": "callout",
+          "variant": "rumus",
+          "title": "Sudut segitiga",
+          "html": "\\[\\angle A + \\angle B + \\angle C = 180^\\circ\\]\n\\[\\text{sudut luar di } B = \\angle A + \\angle C\\]"
+        },
+        {
+          "type": "text",
+          "html": "<p><b>Sudut luar</b> terbentuk kalau salah satu sisi diperpanjang. Ia berpelurus dengan sudut dalam di sebelahnya. Karena itu besarnya sama dengan jumlah dua sudut dalam yang lain.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Mencari sudut segitiga",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Dua sudut diketahui",
+              "question": "<p>Dua sudut sebuah segitiga 48° dan 67°. Berapa sudut ketiganya?</p>",
+              "steps": [
+                "<p>Jumlah yang sudah diketahui: \\(48 + 67 = 115\\).</p>",
+                "<p>Sisanya \\(180 - 115 = 65\\) derajat.</p>"
+              ]
+            },
+            {
+              "judul": "Sudutnya memakai huruf",
+              "question": "<p>Sudut sebuah segitiga adalah \\(x\\), \\(x + 20\\), dan \\(2x\\) derajat. Berapa sudut terbesarnya?</p>",
+              "steps": [
+                "<p>Jumlahkan: \\(4x + 20 =\\) [[180]].</p>",
+                "<p>Jadi \\(x =\\) [[40]].</p>",
+                "<p>Ketiga sudutnya 40°, 60°, dan [[80]]°. Yang terakhir paling besar.</p>"
+              ]
+            },
+            {
+              "judul": "Sudut luar",
+              "question": "<p>Sudut luar di titik B sebuah segitiga 118°. Sudut A besarnya 45°. Berapa sudut C?</p>",
+              "jawab": "73",
+              "satuan": "derajat",
+              "keliru": [
+                {
+                  "jawab": "62",
+                  "html": "Itu sudut dalam di B. Yang ditanyakan sudut C."
+                },
+                {
+                  "jawab": "17",
+                  "html": "Sudut luar sama dengan jumlah sudut A dan C, bukan 180 dikurangi keduanya."
+                }
+              ],
+              "bahas": "Sudut luar di B sama dengan \\(\\angle A + \\angle C\\). Jadi \\(\\angle C = 118 - 45 = 73\\) derajat."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Dua hal yang sering terlewat"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Nilai x belum tentu jawabannya",
+              "salah": "\\(x = 40\\), jadi sudut terbesarnya 40°",
+              "benar": "Masukkan \\(x\\) ke setiap sudut dulu",
+              "html": "<p>Baca lagi pertanyaannya sebelum menulis jawaban.</p>"
+            },
+            {
+              "judul": "Sudut luar tidak menjumlah sudut di sebelahnya",
+              "salah": "Sudut luar di B adalah jumlah sudut A dan B",
+              "benar": "Sudut luar di B adalah jumlah sudut A dan C",
+              "html": "<p>Yang dijumlahkan adalah dua sudut yang <b>jauh</b> darinya.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Atap rumah berbentuk segitiga sama kaki. Sudut puncaknya 110°. Setiap sudut di kakinya adalah&nbsp;…</p>",
+          "options": {
+            "A": "15°",
+            "B": "20°",
+            "C": "25°",
+            "D": "35°"
+          },
+          "answer": "D",
+          "hint": "Kedua sudut kaki segitiga sama kaki sama besar.",
+          "explanation": "Sisa sudutnya \\(180 - 110 = 70\\) derajat, dibagi dua menjadi 35°."
+        },
+        {
+          "type": "check",
+          "question": "<p>Mungkinkah sebuah segitiga punya dua sudut tumpul?</p>",
+          "options": {
+            "A": "Mungkin, kalau segitiganya besar",
+            "B": "Tidak, karena jumlah dua sudut tumpul sudah lebih dari 180°",
+            "C": "Mungkin, kalau sudut ketiganya lancip",
+            "D": "Tidak, karena segitiga harus punya sudut siku-siku"
+          },
+          "answer": "B",
+          "hint": "Jumlahkan dua sudut yang masing-masing lebih dari 90°.",
+          "explanation": "Dua sudut tumpul berjumlah lebih dari 180°, padahal ketiga sudutnya harus tepat 180°."
+        },
+        {
+          "type": "check",
+          "question": "<p>Pada segitiga PQR, sudut luar di R besarnya 124° dan sudut P sama dengan sudut Q. Besar sudut P adalah&nbsp;…</p>",
+          "options": {
+            "A": "28°",
+            "B": "56°",
+            "C": "62°",
+            "D": "124°"
+          },
+          "answer": "C",
+          "hint": "Sudut luar di R sama dengan jumlah sudut P dan Q.",
+          "explanation": "\\(\\angle P + \\angle Q = 124\\) derajat dan keduanya sama besar, jadi \\(\\angle P = 62\\) derajat."
         }
       ]
     },
     {
       "id": "konsep-kongruensi",
-      "title": "Konsep Kongruensi (Kekongruenan): Sama Bentuk dan Sama Ukuran",
-      "kind": "latihan",
-      "duration": "2 menit",
+      "title": "Kongruen",
+      "kind": "simulasi",
+      "duration": "12 menit",
+      "ringkas": "Kunci duplikat harus sama persis dengan aslinya. Bagaimana memastikannya tanpa penggaris?",
+      "pola": "matematika",
+      "sampul": "gambar/dua-kunci.webp",
+      "skrip": "bangun",
       "blocks": [
         {
-          "type": "image",
-          "src": "gambar/pas-foto.svg",
-          "alt": "Pas foto 2 kali 3, 3 kali 4, dan 4 kali 6 cm; 2 kali 3 dan 4 kali 6 sebangun",
-          "width": 640,
-          "caption": "Ukuran 2 × 3 dan 4 × 6 sebangun, sedangkan 3 × 4 tidak."
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Masih sama persis?"
         },
         {
-          "type": "callout",
-          "variant": "info",
-          "title": "Sebangun dan kongruen",
-          "html": "<p>Jika faktor skalanya 1, kedua bangun memiliki bentuk <b>dan</b> ukuran yang sama, dan disebut <b>kongruen</b>. Jadi bangun yang kongruen pasti sebangun, tetapi bangun yang sebangun belum tentu kongruen.</p>"
+          "type": "image",
+          "src": "gambar/dua-kunci.webp",
+          "alt": "Kunci kuningan dan kunci perak yang terbalik di atas meja",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Kunci perak ini dibuat dari kunci kuningan, tetapi sekarang tergeletak terbalik dan miring.</p>"
+        },
+        {
+          "type": "tebak",
+          "id": "kunci-duplikat",
+          "question": "<p>Apakah bentuk kedua kunci masih sama persis?</p>",
+          "options": [
+            "tidak, karena giginya menghadap arah lain",
+            "ya, karena bisa ditumpuk sampai tepat menutup",
+            "tidak bisa dipastikan dari letaknya"
+          ],
+          "benar": 1,
+          "terbukti": "Arah dan letak tidak mengubah bentuk maupun ukuran.",
+          "meleset": "Balik dan putar kuncinya di bawah. Bentuk dan ukurannya tidak berubah."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Geser, putar, balik"
+        },
+        {
+          "type": "alat",
+          "nama": "tumpuk",
+          "title": "Tutup bayangannya",
+          "caption": "<p>Pilih satu bayangan, lalu tutup dengan kunci sampai pas.</p>",
+          "misi": [
+            {
+              "k": "satu",
+              "t": "Tutup bayangan 1 dengan menggeser dan memutar"
+            },
+            {
+              "k": "dua",
+              "t": "Tutup bayangan 2"
+            },
+            {
+              "k": "tiga",
+              "t": "Putar dan geser kunci sampai searah bayangan 3. Apakah pas?"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Gerakannya tidak mengubah ukuran"
+        },
+        {
+          "type": "text",
+          "html": "<p>Menggeser, memutar, dan membalik hanya mengubah <b>letak dan arah</b>. Panjang setiap sisi dan besar setiap sudut tetap. Karena itu dua bangun yang bisa saling menutup pasti punya sisi dan sudut yang sama.</p>"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 160\" role=\"img\" aria-label=\"Segitiga ABC dan PQR. AB sama dengan PQ, BC sama dengan QR, CA sama dengan RP; segitiga kedua adalah kebalikan yang pertama\"><style>.g-segitiga-kongruen text{font-size:14px;fill:var(--ink)}.g-segitiga-kongruen .b{font-weight:700}.g-segitiga-kongruen .m{fill:var(--muted);font-size:13px}.g-segitiga-kongruen .t{paint-order:stroke;stroke:#fffdf7;stroke-width:4px;fill:#14203f;font-weight:700}</style><g class=\"g-segitiga-kongruen\">\n<polygon points=\"30.0,130.0 150.0,130.0 60.0,40.0\" fill=\"var(--w-d)\" fill-opacity=\"0.16\" stroke=\"var(--w-d)\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/>\n<path d=\"M90.0 136.0L90.0 124.0\" stroke=\"var(--ink)\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n<path d=\"M111.0 82.5L102.5 91.0\" stroke=\"var(--ink)\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M107.5 79.0L99.0 87.5\" stroke=\"var(--ink)\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n<path d=\"M40.9 78.4L52.3 82.2\" stroke=\"var(--ink)\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M39.3 83.1L50.7 86.9\" stroke=\"var(--ink)\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M37.7 87.8L49.1 91.6\" stroke=\"var(--ink)\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n<path d=\"M30.0 130.0L50.0 130.0A20 20 0 0 0 36.3 111.0Z\" fill=\"var(--w-d)\" fill-opacity=\"0.3\" stroke=\"var(--w-d)\" stroke-width=\"2\"/>\n<path d=\"M150.0 130.0L131.6 111.6A26 26 0 0 0 124.0 130.0Z\" fill=\"var(--w-s)\" fill-opacity=\"0.3\" stroke=\"var(--w-s)\" stroke-width=\"2\"/>\n<path d=\"M60.0 40.0L54.3 57.1A18 18 0 0 0 72.7 52.7Z\" fill=\"var(--w-j)\" fill-opacity=\"0.3\" stroke=\"var(--w-j)\" stroke-width=\"2\"/>\n<text x=\"30.0\" y=\"148.0\" text-anchor=\"middle\" class=\"b\">A</text>\n<text x=\"150.0\" y=\"148.0\" text-anchor=\"middle\" class=\"b\">B</text>\n<text x=\"60.0\" y=\"32.0\" text-anchor=\"middle\" class=\"b\">C</text>\n<polygon points=\"330.0,130.0 210.0,130.0 300.0,40.0\" fill=\"var(--w-j)\" fill-opacity=\"0.16\" stroke=\"var(--w-j)\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/>\n<path d=\"M270.0 124.0L270.0 136.0\" stroke=\"var(--ink)\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n<path d=\"M257.5 91.0L249.0 82.5\" stroke=\"var(--ink)\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M261.0 87.5L252.5 79.0\" stroke=\"var(--ink)\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n<path d=\"M307.7 82.2L319.1 78.4\" stroke=\"var(--ink)\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M309.3 86.9L320.7 83.1\" stroke=\"var(--ink)\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M310.9 91.6L322.3 87.8\" stroke=\"var(--ink)\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n<path d=\"M330.0 130.0L323.7 111.0A20 20 0 0 0 310.0 130.0Z\" fill=\"var(--w-d)\" fill-opacity=\"0.3\" stroke=\"var(--w-d)\" stroke-width=\"2\"/>\n<path d=\"M210.0 130.0L236.0 130.0A26 26 0 0 0 228.4 111.6Z\" fill=\"var(--w-s)\" fill-opacity=\"0.3\" stroke=\"var(--w-s)\" stroke-width=\"2\"/>\n<path d=\"M300.0 40.0L287.3 52.7A18 18 0 0 0 305.7 57.1Z\" fill=\"var(--w-j)\" fill-opacity=\"0.3\" stroke=\"var(--w-j)\" stroke-width=\"2\"/>\n<text x=\"330.0\" y=\"148.0\" text-anchor=\"middle\" class=\"b\">P</text>\n<text x=\"210.0\" y=\"148.0\" text-anchor=\"middle\" class=\"b\">Q</text>\n<text x=\"300.0\" y=\"32.0\" text-anchor=\"middle\" class=\"b\">R</text>\n</g></svg>",
+          "caption": "Coretan yang sama banyak berarti sisinya sama panjang. Warna yang sama berarti sudutnya sama besar."
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Sama bentuk dan sama ukuran"
+        },
+        {
+          "type": "text",
+          "html": "<p>Dua bangun <b>kongruen</b> kalau:</p>\n<ol><li>semua sisi yang bersesuaian sama panjang, dan</li><li>semua sudut yang bersesuaian sama besar.</li></ol>\n<p>Lambangnya \\(\\cong\\). Urutan hurufnya menunjukkan pasangannya. Pada \\(\\triangle ABC \\cong \\triangle PQR\\), titik A berpasangan dengan P, B dengan Q, dan C dengan R. Jadi \\(AB = PQ\\), \\(BC = QR\\), dan \\(\\angle C = \\angle R\\).</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Membaca pasangan dari urutan huruf",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Urutan huruf yang sama",
+              "question": "<p>\\(\\triangle KLM \\cong \\triangle RST\\), dengan \\(KL = 6\\) cm, \\(LM = 10\\) cm, dan \\(\\angle L = 55^\\circ\\). Tentukan RS, ST, dan \\(\\angle S\\).</p>",
+              "steps": [
+                "<p>Pasangannya K dengan R, L dengan S, dan M dengan T.</p>",
+                "<p>\\(RS = KL = 6\\) cm dan \\(ST = LM = 10\\) cm.</p>",
+                "<p>\\(\\angle S = \\angle L = 55^\\circ\\).</p>"
+              ]
+            },
+            {
+              "judul": "Urutannya tidak sesuai abjad",
+              "question": "<p>\\(\\triangle ABC \\cong \\triangle DFE\\), dengan \\(AB = 4\\) cm, \\(BC = 7\\) cm, dan \\(AC = 5\\) cm. Tentukan DE dan EF.</p>",
+              "steps": [
+                "<p>Huruf kedua berpasangan: B dengan [[F]].</p>",
+                "<p>Huruf ketiga berpasangan: C dengan [[E]].</p>",
+                "<p>\\(DE = AC =\\) [[5]] cm dan \\(EF = CB =\\) [[7]] cm.</p>"
+              ]
+            },
+            {
+              "judul": "Dua persegi panjang",
+              "question": "<p>Dua persegi panjang kongruen. Keliling yang pertama 34&nbsp;cm. Lebar yang kedua 7&nbsp;cm. Berapa panjang yang kedua?</p>",
+              "jawab": "10",
+              "satuan": "cm",
+              "keliru": [
+                {
+                  "jawab": "27",
+                  "html": "Keliling memuat dua panjang dan dua lebar."
+                },
+                {
+                  "jawab": "20",
+                  "html": "Itu jumlah kedua sisi panjangnya. Bagi dua lagi."
+                }
+              ],
+              "bahas": "Kelilingnya sama, jadi panjang ditambah lebar \\(34 : 2 = 17\\) cm. Panjangnya \\(17 - 7 = 10\\) cm."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Mirip belum tentu kongruen"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Luasnya sama belum cukup",
+              "salah": "Persegi panjang \\(6 \\times 2\\) dan \\(4 \\times 3\\) kongruen karena luasnya sama",
+              "benar": "Sisinya berbeda, jadi tidak kongruen",
+              "html": "<p>Coba bayangkan menumpuknya. Salah satu ujungnya pasti keluar.</p>"
+            },
+            {
+              "judul": "Sisinya sama, sudutnya belum tentu",
+              "salah": "Dua belah ketupat bersisi 5&nbsp;cm pasti kongruen",
+              "benar": "Sudutnya juga harus sama",
+              "html": "<p>Belah ketupat bisa dibuat makin pipih tanpa mengubah panjang sisinya.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "title": "Cek Pemahaman",
-          "question": "Dua segitiga dikatakan kongruen (sama dan sebangun) jika memenuhi salah satu kriteria berikut, KECUALI ....",
+          "question": "<p>Sebuah stiker dibalik, diputar, lalu ditempel di dinding. Dibandingkan sebelum ditempel, stiker itu&nbsp;…</p>",
           "options": {
-            "A": "Ketiga pasang sudut yang bersesuaian sama besar (Sudut-Sudut-Sudut / AAA)",
-            "B": "Ketiga sisi yang bersesuaian sama panjang (Sisi-Sisi-Sisi / SSS)",
-            "C": "Dua sisi dan satu sudut apit bersesuaian sama (Sisi-Sudut-Sisi / SAS)",
-            "D": "Dua sudut dan satu sisi yang terletak di antaranya sama (Sudut-Sisi-Sudut / ASA)"
+            "A": "tetap kongruen",
+            "B": "menjadi lebih kecil",
+            "C": "sudutnya berubah",
+            "D": "sebagian sisinya berubah"
           },
           "answer": "A",
-          "hint": "Kriteria Sudut-Sudut-Sudut (AAA) hanya menjamin kesebangunan bentuk, bukan kekongruenan ukuran.",
-          "explanation": "Kriteria AAA hanya membuktikan bahwa dua bangun memiliki bentuk yang sama (sebangun), tetapi ukurannya dapat berbeda (misal segitiga sama sisi kecil dan segitiga sama sisi besar). Untuk kongruen, minimal harus ada satu ukuran sisi yang sama panjang."
+          "hint": "Apa saja yang berubah saat benda dibalik dan diputar?",
+          "explanation": "Membalik dan memutar hanya mengubah arah. Panjang sisi dan besar sudutnya tetap."
+        },
+        {
+          "type": "check",
+          "question": "<p>Segi empat \\(ABCD \\cong KLMN\\). Sisi yang sama panjang dengan CD adalah&nbsp;…</p>",
+          "options": {
+            "A": "KL",
+            "B": "LM",
+            "C": "NK",
+            "D": "MN"
+          },
+          "answer": "D",
+          "hint": "C adalah huruf ketiga dan D huruf keempat.",
+          "explanation": "C berpasangan dengan M dan D dengan N, jadi \\(CD = MN\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Sebuah persegi panjang dipotong menurut salah satu diagonalnya. Kedua potongannya&nbsp;…</p>",
+          "options": {
+            "A": "kongruen hanya kalau persegi panjangnya persegi",
+            "B": "selalu kongruen",
+            "C": "tidak pernah kongruen",
+            "D": "luasnya sama, tetapi sisinya berbeda"
+          },
+          "answer": "B",
+          "hint": "Putar salah satu potongan setengah putaran.",
+          "explanation": "Sisi-sisi keduanya sama: panjang, lebar, dan diagonal. Salah satunya tepat menutup yang lain setelah diputar setengah putaran."
         }
       ]
     },
     {
       "id": "arti-kesebangunan-bangun",
-      "title": "Konsep Kesebangunan Bangun Datar: Simbol ~, Sudut Sama, Sisi Sebanding",
-      "kind": "latihan",
-      "duration": "5 menit",
+      "title": "Sebangun",
+      "kind": "simulasi",
+      "duration": "13 menit",
+      "ringkas": "Tarik sudut sebuah foto. Kadang hasilnya bagus, kadang gepeng. Apa bedanya?",
+      "pola": "matematika",
+      "sampul": "gambar/pemandangan.webp",
+      "skrip": "bangun",
+      "soal": [
+        [
+          5,
+          6,
+          12,
+          14,
+          19
+        ]
+      ],
       "blocks": [
         {
-          "type": "text",
-          "html": "<p>Perhatikan persimpangan jalan. Dua jalan lurus yang berpotongan membentuk empat sudut, dan pasangan-pasangan sudut itu ternyata memiliki hubungan yang tetap. Hubungan inilah yang nanti kita pakai untuk memahami bangun yang sebangun.</p>"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Mana yang tidak gepeng?"
         },
         {
-          "type": "text",
-          "html": "<p>Pas foto bisa dicetak 2 × 3 cm, 3 × 4 cm, atau 4 × 6 cm. Maket gedung, peta, dan gambar yang diperbesar di layar ponsel tampak <i>sama bentuknya</i> dengan aslinya walaupun ukurannya berbeda. Bangun seperti ini disebut <b>sebangun</b>.</p>"
+          "type": "alat",
+          "nama": "tiga-foto",
+          "title": "Foto asli dan dua hasil perbesaran",
+          "caption": "<p>Foto A berukuran \\(5 \\times 4\\) cm.</p>"
         },
         {
-          "type": "text",
-          "html": "<p>Semua persegi pasti sebangun, karena semua sudutnya 90° dan perbandingan sisinya selalu sama. Tetapi dua persegi panjang belum tentu sebangun: 2 × 3 dan 3 × 4 sama-sama bersudut siku-siku, tetapi 2 : 3 ≠ 3 : 4. Dua belah ketupat bersisi sama juga belum tentu sebangun, karena sudutnya bisa berbeda.</p>"
-        },
-        {
-          "type": "callout",
-          "variant": "awas",
-          "title": "Kesalahan yang sering terjadi",
-          "html": "<ul><li>Membandingkan sisi yang tidak bersesuaian. Pasangkan sisi menurut sudut di hadapannya.</li><li>Pada DE ∥ BC, menulis AD : DB = DE : BC. Yang benar AD : AB = DE : BC.</li><li>Menganggap semua persegi panjang sebangun.</li></ul>"
-        },
-        {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Persegi panjang ABCD berukuran 8 cm × 12 cm sebangun dengan PQRS yang lebarnya 6 cm. Tentukan panjang PQRS.</p>",
-          "steps": [
-            "Faktor skala = 6 : 8 = 0,75.",
-            "Panjang PQRS = 0,75 × 12 = 9 cm.",
-            "Periksa: 8 : 12 = 2 : 3 dan 6 : 9 = 2 : 3. Sama."
+          "type": "tebak",
+          "id": "foto-gepeng",
+          "question": "<p>Foto mana yang bentuknya masih sama dengan foto A?</p>",
+          "options": [
+            "foto B",
+            "foto C",
+            "keduanya"
           ],
-          "answer": "9 cm"
+          "benar": 1,
+          "terbukti": "Lebar dan tinggi foto C sama-sama menjadi 1,8 kali.",
+          "meleset": "Lihat bolanya. Di foto B bolanya menjadi lonjong, sedangkan di foto C tetap bulat."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Tarik sudut fotonya"
+        },
+        {
+          "type": "alat",
+          "nama": "foto",
+          "title": "Ubah ukurannya",
+          "caption": "<p>Seret titik di sudut foto, atau pakai penggesernya. Foto aslinya \\(5 \\times 4\\) cm.</p>",
+          "misi": [
+            {
+              "k": "gepeng",
+              "t": "Buat fotonya gepeng, lalu bandingkan kedua kalinya"
+            },
+            {
+              "k": "dua",
+              "t": "Buat foto yang lebarnya 10&nbsp;cm dan tidak gepeng"
+            },
+            {
+              "k": "koma",
+              "t": "Buat foto yang lebarnya 7,5&nbsp;cm dan tidak gepeng"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Semua sisi dikali bilangan yang sama"
+        },
+        {
+          "type": "text",
+          "html": "<p>Foto tetap mirip aslinya kalau lebar dan tingginya <b>dikali</b> bilangan yang sama. Bilangan itu disebut <b>faktor skala</b>. Kalau kedua sisi hanya <b>ditambah</b> sama banyak, bentuknya berubah.</p>\n<table><thead><tr><th>Asli \\(5 \\times 4\\)</th><th>Lebar</th><th>Tinggi</th><th>Bentuknya</th></tr></thead><tbody><tr><td>dikali 2</td><td>10</td><td>8</td><td>tetap</td></tr><tr><td>ditambah 5</td><td>10</td><td>9</td><td>berubah</td></tr></tbody></table>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Dua syarat, dua-duanya wajib"
+        },
+        {
+          "type": "text",
+          "html": "<p>Dua bangun <b>sebangun</b> kalau:</p>\n<ol><li>sudut-sudut yang bersesuaian sama besar, dan</li><li>sisi-sisi yang bersesuaian sebanding.</li></ol>"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 250\" role=\"img\" aria-label=\"Persegi dan persegi panjang sudutnya sama tetapi sisinya tidak sebanding. Persegi dan belah ketupat sisinya sebanding tetapi sudutnya berbeda\"><style>.g-hampir-sebangun text{font-size:14px;fill:var(--ink)}.g-hampir-sebangun .b{font-weight:700}.g-hampir-sebangun .m{fill:var(--muted);font-size:13px}.g-hampir-sebangun .t{paint-order:stroke;stroke:#fffdf7;stroke-width:4px;fill:#14203f;font-weight:700}</style><g class=\"g-hampir-sebangun\">\n<polygon points=\"30.0,20.0 100.0,20.0 100.0,90.0 30.0,90.0\" fill=\"var(--w-d)\" fill-opacity=\"0.16\" stroke=\"var(--w-d)\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/>\n<polygon points=\"190.0,20.0 330.0,20.0 330.0,90.0 190.0,90.0\" fill=\"var(--w-j)\" fill-opacity=\"0.16\" stroke=\"var(--w-j)\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/>\n<text x=\"65.0\" y=\"60.0\" text-anchor=\"middle\" class=\"b\">2 × 2</text>\n<text x=\"260.0\" y=\"60.0\" text-anchor=\"middle\" class=\"b\">4 × 2</text>\n<text x=\"180.0\" y=\"114.0\" text-anchor=\"middle\" class=\"m\">Sudutnya sama, sisinya tidak sebanding</text>\n<polygon points=\"30.0,140.0 100.0,140.0 100.0,210.0 30.0,210.0\" fill=\"var(--w-d)\" fill-opacity=\"0.16\" stroke=\"var(--w-d)\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/>\n<polygon points=\"215.0,140.0 285.0,140.0 250.0,210.0 180.0,210.0\" fill=\"var(--w-j)\" fill-opacity=\"0.16\" stroke=\"var(--w-j)\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/>\n<text x=\"65.0\" y=\"180.0\" text-anchor=\"middle\" class=\"b\">2 × 2</text>\n<text x=\"232.0\" y=\"180.0\" text-anchor=\"middle\" class=\"b\">2 × 2</text>\n<text x=\"180.0\" y=\"236.0\" text-anchor=\"middle\" class=\"m\">Sisinya sebanding, sudutnya tidak sama</text>\n</g></svg>",
+          "caption": "Kedua pasangan ini tidak sebangun, karena hanya memenuhi satu syarat."
+        },
+        {
+          "type": "text",
+          "html": "<p>Lambang sebangun adalah \\(\\sim\\). Seperti pada kongruen, urutan hurufnya menunjukkan pasangannya. Bangun yang kongruen juga sebangun, dengan faktor skala 1.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Memeriksa dan menghitung",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Sebangun atau tidak?",
+              "question": "<p>Apakah persegi panjang \\(8 \\times 5\\) cm sebangun dengan persegi panjang \\(20 \\times 12{,}5\\) cm?</p>",
+              "steps": [
+                "<p>Semua sudutnya siku-siku, jadi sudutnya sama.</p>",
+                "<p>Bandingkan panjangnya: \\(20 : 8 = 2{,}5\\).</p>",
+                "<p>Bandingkan lebarnya: \\(12{,}5 : 5 = 2{,}5\\).</p>",
+                "<p>Hasilnya sama, jadi keduanya sebangun dengan faktor skala 2,5.</p>"
+              ]
+            },
+            {
+              "judul": "Maket rumah",
+              "question": "<p>Rumah setinggi 4&nbsp;m dan selebar 6&nbsp;m dibuat maketnya. Tinggi maket 8&nbsp;cm. Berapa lebarnya?</p>",
+              "steps": [
+                "<p>Samakan satuannya: tinggi rumah [[400]] cm.</p>",
+                "<p>Faktor skalanya \\(400 : 8 =\\) [[50]].</p>",
+                "<p>Lebar rumah 600&nbsp;cm, jadi lebar maketnya \\(600 : 50 =\\) [[12]] cm.</p>"
+              ]
+            },
+            {
+              "judul": "Bingkai yang sebangun",
+              "question": "<p>Persegi panjang \\(14 \\times 9\\) cm sebangun dengan persegi panjang yang panjangnya 35&nbsp;cm. Berapa lebarnya?</p>",
+              "jawab": "22,5",
+              "satuan": "cm",
+              "keliru": [
+                {
+                  "jawab": "30",
+                  "html": "Kamu menambah 21&nbsp;cm di kedua sisi. Sisinya harus dikali, bukan ditambah."
+                }
+              ],
+              "bahas": "Faktor skalanya \\(35 : 14 = 2{,}5\\). Lebarnya \\(9 \\times 2{,}5 = 22{,}5\\) cm."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Tambah atau kali?"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Bingkai dengan tepi yang sama lebar",
+              "salah": "Foto \\(5 \\times 4\\) diberi tepi 1&nbsp;cm di setiap sisi, hasilnya sebangun",
+              "benar": "Hasilnya \\(7 \\times 6\\), dan 7 : 5 tidak sama dengan 6 : 4",
+              "html": "<p>Tepi yang sama lebar menambah kedua ukuran sama banyak.</p>"
+            },
+            {
+              "judul": "Persegi panjang tidak otomatis sebangun",
+              "salah": "Semua sudutnya 90°, jadi pasti sebangun",
+              "benar": "Sisinya juga harus sebanding",
+              "html": "<p>Yang pasti sebangun adalah bangun yang bentuknya hanya satu, misalnya dua persegi atau dua segitiga sama sisi.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Pasangan bangun berikut yang <b>pasti</b> sebangun adalah ....",
+          "question": "<p>Layar ponsel \\(7 \\times 15\\) cm menampilkan gambar yang sebangun dengan layarnya. Ukuran gambar yang mungkin adalah&nbsp;…</p>",
           "options": {
-            "A": "dua persegi panjang",
-            "B": "dua belah ketupat",
-            "C": "dua persegi",
-            "D": "dua segitiga sama kaki"
+            "A": "\\(5 \\times 13\\) cm",
+            "B": "\\(6 \\times 14\\) cm",
+            "C": "\\(4{,}2 \\times 9\\) cm",
+            "D": "\\(3 \\times 7{,}5\\) cm"
           },
           "answer": "C",
-          "hint": "Pikirkan contoh pasangan yang tidak sebangun untuk setiap pilihan.",
-          "explanation": "Semua persegi bersudut 90° dan sisinya sama panjang, jadi perbandingannya selalu sama. Persegi panjang, belah ketupat, dan segitiga sama kaki bisa berbeda bentuk."
+          "hint": "Cari pasangan yang kedua sisinya dikali bilangan yang sama.",
+          "explanation": "\\(4{,}2 : 7 = 0{,}6\\) dan \\(9 : 15 = 0{,}6\\). Pilihan lain kedua hasil baginya berbeda."
         },
         {
           "type": "check",
-          "question": "Segitiga dengan sisi 6 cm, 8 cm, dan 10 cm sebangun dengan segitiga bersisi 9 cm, 12 cm, dan x cm. Nilai x adalah ....",
+          "question": "<p>Persegi K bersisi 3&nbsp;cm. Belah ketupat L bersisi 6&nbsp;cm dan salah satu sudutnya 70°. Pernyataan yang tepat adalah&nbsp;…</p>",
           "options": {
-            "A": "11",
-            "B": "13",
-            "C": "15",
-            "D": "16"
+            "A": "Tidak sebangun, karena sudutnya berbeda",
+            "B": "Sebangun, karena semua sisinya sebanding",
+            "C": "Sebangun, dengan faktor skala 2",
+            "D": "Kongruen, karena keempat sisinya sama panjang"
           },
-          "answer": "C",
-          "hint": "Hitung faktor skala dari pasangan sisi terpendek.",
-          "explanation": "Faktor skala = 9 : 6 = 1,5. x = 1,5 × 10 = 15 cm."
+          "answer": "A",
+          "hint": "Periksa kedua syaratnya, bukan hanya sisinya.",
+          "explanation": "Sisinya memang sebanding, yaitu 2 kali. Namun, sudut persegi 90° dan sudut belah ketupat itu 70°, jadi keduanya tidak sebangun."
+        },
+        {
+          "type": "check",
+          "question": "<p>Pada peta, sebuah taman berbentuk persegi panjang \\(3 \\times 2\\) cm. Panjang taman sebenarnya 120&nbsp;m. Keliling taman sebenarnya adalah&nbsp;…</p>",
+          "options": {
+            "A": "80&nbsp;m",
+            "B": "200&nbsp;m",
+            "C": "320&nbsp;m",
+            "D": "400&nbsp;m"
+          },
+          "answer": "D",
+          "hint": "Cari dulu lebar sebenarnya.",
+          "explanation": "Setiap 1&nbsp;cm di peta mewakili \\(120 : 3 = 40\\) m, jadi lebarnya 80&nbsp;m. Kelilingnya \\(2 \\times (120 + 80) = 400\\) m."
         }
       ]
     },
     {
       "id": "syarat-kesebangunan-segitiga-aa",
-      "title": "Kriteria Kesebangunan Segitiga 1: Sudut-Sudut (AA)",
+      "title": "Segitiga Sebangun",
       "kind": "simulasi",
-      "duration": "4 menit",
+      "duration": "11 menit",
+      "ringkas": "Untuk segitiga, cukup dua sudut yang sama. Sisanya mengikuti.",
+      "pola": "matematika",
+      "sampul": "gambar/dua-penggaris-segitiga.webp",
+      "lama": [
+        "syarat-kesebangunan-segitiga-sss-sas"
+      ],
+      "soal": [
+        [
+          9,
+          11
+        ]
+      ],
       "blocks": [
         {
-          "type": "image",
-          "src": "gambar/bayangan-pohon.svg",
-          "alt": "Pohon dan orang dengan bayangan masing-masing membentuk dua segitiga siku-siku yang sebangun",
-          "width": 600,
-          "caption": "Pohon, orang, dan bayangannya membentuk dua segitiga sebangun."
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Besar dan kecil, sudutnya?"
         },
         {
-          "type": "callout",
-          "variant": "info",
-          "title": "Konsep Esensial",
-          "html": "<p>Mengapa cukup membuktikan dua sudut bersesuaian sama besar untuk menyatakan dua segitiga sebangun.</p>"
+          "type": "image",
+          "src": "gambar/dua-penggaris-segitiga.webp",
+          "alt": "Penggaris segitiga besar berwarna biru dan penggaris segitiga kecil berwarna jingga di atas meja",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Kedua penggaris ini punya sudut 90° dan 60°.</p>"
+        },
+        {
+          "type": "tebak",
+          "id": "dua-penggaris",
+          "question": "<p>Apakah keduanya pasti sebangun?</p>",
+          "options": [
+            "belum tentu, sisinya harus diukur dulu",
+            "pasti, karena sudut ketiganya juga sama",
+            "tidak, karena ukurannya berbeda"
+          ],
+          "benar": 1,
+          "terbukti": "Sudut ketiganya sama-sama 30°, dan segitiga dengan sudut yang sama pasti sebangun.",
+          "meleset": "Sudut ketiganya pasti 30° di kedua penggaris. Segitiga dengan sudut yang sama selalu sebangun."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Ubah satu, bandingkan keduanya"
         },
         {
           "type": "sim",
           "src": "sim/segitiga-sebangun.html",
-          "title": "Segitiga sebangun",
-          "height": 480,
-          "caption": "Geser titik A, B, dan C, lalu ubah faktor skala. Perhatikan tabel: perbandingan sisi selalu sama dan sudutnya sama besar. Lalu regangkan PQR ke samping. Apa yang berubah?"
+          "title": "Dua segitiga",
+          "height": 740,
+          "caption": "Ubah faktor skalanya dan lihat kolom terakhir. Lalu regangkan segitiga PQR ke samping. Apa yang berubah lebih dulu, sisinya atau sudutnya?"
         },
         {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Seorang siswa setinggi 1,6 m memiliki bayangan 1,2 m. Pada saat yang sama, bayangan sebuah pohon 9 m. Berapa tinggi pohon?</p>",
-          "steps": [
-            "Sinar matahari datang dengan sudut yang sama, dan orang serta pohon tegak lurus tanah. Kedua segitiga sebangun (Sd-Sd).",
-            "\\(\\dfrac{t}{1{,}6} = \\dfrac{9}{1{,}2}\\), sehingga t = 1,6 × 7,5 = 12 m."
-          ],
-          "answer": "12 m"
-        }
-      ]
-    },
-    {
-      "id": "syarat-kesebangunan-segitiga-sss-sas",
-      "title": "Kriteria Kesebangunan Segitiga 2: Sisi-Sisi-Sisi (SSS) dan Sisi-Sudut-Sisi (SAS)",
-      "kind": "latihan",
-      "duration": "2 menit",
-      "blocks": [
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Tiga sudut mengunci bentuknya"
+        },
         {
           "type": "text",
-          "html": "<p>Untuk segitiga, kita tidak perlu memeriksa semua sudut dan sisinya. Karena jumlah sudut segitiga selalu 180°, jika dua pasang sudut sama besar, pasangan ketiga pasti sama besar juga.</p>"
+          "html": "<p>Jumlah sudut segitiga selalu 180°. Kalau dua pasang sudut sudah sama, pasangan ketiganya pasti sama. Segitiga dengan tiga sudut tertentu hanya punya satu bentuk, jadi yang bisa berbeda hanya ukurannya.</p>\n<p>Ini <b>hanya berlaku untuk segitiga</b>. Persegi panjang bisa sama semua sudutnya, tetapi berbeda bentuk.</p>"
         },
         {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Pada ΔDEF, dua sudutnya 55° dan 50°. Tentukan sudut ketiga.</p>",
-          "steps": [
-            "Jumlah sudut segitiga 180°.",
-            "Sudut ketiga = 180° − 55° − 50° = 75°."
-          ],
-          "answer": "75°"
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Cukup salah satu"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 300\" role=\"img\" aria-label=\"Tiga cara memastikan dua segitiga sebangun: sudut-sudut, sisi-sisi-sisi, dan sisi-sudut-sisi\"><style>.g-tiga-syarat text{font-size:14px;fill:var(--ink)}.g-tiga-syarat .b{font-weight:700}.g-tiga-syarat .m{fill:var(--muted);font-size:13px}.g-tiga-syarat .t{paint-order:stroke;stroke:#fffdf7;stroke-width:4px;fill:#14203f;font-weight:700}</style><g class=\"g-tiga-syarat\">\n<polygon points=\"18.0,72.0 82.0,72.0 36.0,30.0\" fill=\"var(--w-d)\" fill-opacity=\"0.16\" stroke=\"var(--w-d)\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/>\n<path d=\"M18.0 72.0L32.0 72.0A14 14 0 0 0 23.5 59.1Z\" fill=\"var(--w-s)\" fill-opacity=\"0.3\" stroke=\"var(--w-s)\" stroke-width=\"2\"/>\n<path d=\"M82.0 72.0L70.2 61.2A16 16 0 0 0 66.0 72.0Z\" fill=\"var(--w-j)\" fill-opacity=\"0.3\" stroke=\"var(--w-j)\" stroke-width=\"2\"/>\n<polygon points=\"102.0,72.0 191.6,72.0 127.2,13.2\" fill=\"var(--w-j)\" fill-opacity=\"0.16\" stroke=\"var(--w-j)\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/>\n<path d=\"M102.0 72.0L116.0 72.0A14 14 0 0 0 107.5 59.1Z\" fill=\"var(--w-s)\" fill-opacity=\"0.3\" stroke=\"var(--w-s)\" stroke-width=\"2\"/>\n<path d=\"M191.6 72.0L179.8 61.2A16 16 0 0 0 175.6 72.0Z\" fill=\"var(--w-d)\" fill-opacity=\"0.3\" stroke=\"var(--w-d)\" stroke-width=\"2\"/>\n<text x=\"208.0\" y=\"44.0\" text-anchor=\"start\" class=\"b\">Sudut–Sudut</text>\n<text x=\"208.0\" y=\"63.0\" text-anchor=\"start\" class=\"m\">dua pasang</text>\n<text x=\"208.0\" y=\"80.0\" text-anchor=\"start\" class=\"m\">sudut sama</text>\n<polygon points=\"18.0,172.0 82.0,172.0 36.0,130.0\" fill=\"var(--w-d)\" fill-opacity=\"0.16\" stroke=\"var(--w-d)\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/>\n<text x=\"50.0\" y=\"187.0\" text-anchor=\"middle\" class=\"m\">6</text>\n<text x=\"23.0\" y=\"151.0\" text-anchor=\"end\" class=\"m\">4</text>\n<text x=\"64.0\" y=\"151.0\" text-anchor=\"start\" class=\"m\">5</text>\n<polygon points=\"102.0,172.0 191.6,172.0 127.2,113.2\" fill=\"var(--w-j)\" fill-opacity=\"0.16\" stroke=\"var(--w-j)\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/>\n<text x=\"146.8\" y=\"187.0\" text-anchor=\"middle\" class=\"m\">9</text>\n<text x=\"110.6\" y=\"142.6\" text-anchor=\"end\" class=\"m\">6</text>\n<text x=\"164.4\" y=\"142.6\" text-anchor=\"start\" class=\"m\">7,5</text>\n<text x=\"208.0\" y=\"144.0\" text-anchor=\"start\" class=\"b\">Sisi–Sisi–Sisi</text>\n<text x=\"208.0\" y=\"163.0\" text-anchor=\"start\" class=\"m\">ketiga sisi</text>\n<text x=\"208.0\" y=\"180.0\" text-anchor=\"start\" class=\"m\">sebanding</text>\n<polygon points=\"18.0,272.0 82.0,272.0 36.0,230.0\" fill=\"var(--w-d)\" fill-opacity=\"0.16\" stroke=\"var(--w-d)\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/>\n<text x=\"50.0\" y=\"287.0\" text-anchor=\"middle\" class=\"m\">6</text>\n<text x=\"23.0\" y=\"251.0\" text-anchor=\"end\" class=\"m\">4</text>\n<path d=\"M18.0 272.0L32.0 272.0A14 14 0 0 0 23.5 259.1Z\" fill=\"var(--w-s)\" fill-opacity=\"0.3\" stroke=\"var(--w-s)\" stroke-width=\"2\"/>\n<polygon points=\"102.0,272.0 191.6,272.0 127.2,213.2\" fill=\"var(--w-j)\" fill-opacity=\"0.16\" stroke=\"var(--w-j)\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/>\n<text x=\"146.8\" y=\"287.0\" text-anchor=\"middle\" class=\"m\">9</text>\n<text x=\"110.6\" y=\"242.6\" text-anchor=\"end\" class=\"m\">6</text>\n<path d=\"M102.0 272.0L116.0 272.0A14 14 0 0 0 107.5 259.1Z\" fill=\"var(--w-s)\" fill-opacity=\"0.3\" stroke=\"var(--w-s)\" stroke-width=\"2\"/>\n<text x=\"208.0\" y=\"244.0\" text-anchor=\"start\" class=\"b\">Sisi–Sudut–Sisi</text>\n<text x=\"208.0\" y=\"263.0\" text-anchor=\"start\" class=\"m\">dua sisi sebanding,</text>\n<text x=\"208.0\" y=\"280.0\" text-anchor=\"start\" class=\"m\">sudut apitnya sama</text>\n</g></svg>",
+          "caption": "Kalau salah satu syarat terpenuhi, kedua segitiga pasti sebangun."
+        },
+        {
+          "type": "h",
+          "level": 3,
+          "text": "Garis yang sejajar dengan salah satu sisi"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 210\" role=\"img\" aria-label=\"Segitiga ABC dengan ruas DE sejajar BC. AD 6 cm, DB 3 cm, DE 8 cm\"><style>.g-garis-sejajar-sisi text{font-size:14px;fill:var(--ink)}.g-garis-sejajar-sisi .b{font-weight:700}.g-garis-sejajar-sisi .m{fill:var(--muted);font-size:13px}.g-garis-sejajar-sisi .t{paint-order:stroke;stroke:#fffdf7;stroke-width:4px;fill:#14203f;font-weight:700}</style><g class=\"g-garis-sejajar-sisi\">\n<polygon points=\"150.0,24.0 50.0,184.0 290.0,184.0\" fill=\"var(--w-d)\" fill-opacity=\"0.08\" stroke=\"var(--w-d)\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/>\n<polygon points=\"150.0,24.0 83.3,130.7 243.3,130.7\" fill=\"var(--w-j)\" fill-opacity=\"0.22\" stroke=\"var(--w-j)\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/>\n<path d=\"M50.0 184.0L74.0 184.0A24 24 0 0 0 62.7 163.6Z\" fill=\"var(--w-s)\" fill-opacity=\"0.3\" stroke=\"var(--w-s)\" stroke-width=\"2\"/>\n<path d=\"M83.3 130.7L107.3 130.7A24 24 0 0 0 96.1 110.3Z\" fill=\"var(--w-s)\" fill-opacity=\"0.3\" stroke=\"var(--w-s)\" stroke-width=\"2\"/>\n<text x=\"150.0\" y=\"16.0\" text-anchor=\"middle\" class=\"b\">A</text>\n<text x=\"36.0\" y=\"192.0\" text-anchor=\"middle\" class=\"b\">B</text>\n<text x=\"304.0\" y=\"192.0\" text-anchor=\"middle\" class=\"b\">C</text>\n<text x=\"69.3\" y=\"132.7\" text-anchor=\"middle\" class=\"b\">D</text>\n<text x=\"257.3\" y=\"132.7\" text-anchor=\"middle\" class=\"b\">E</text>\n<text x=\"92.0\" y=\"74.0\" text-anchor=\"end\" class=\"m\">6 cm</text>\n<text x=\"52.0\" y=\"160.0\" text-anchor=\"end\" class=\"m\">3 cm</text>\n<text x=\"177.3\" y=\"123.7\" text-anchor=\"middle\" class=\"m\">8 cm</text>\n<text x=\"170.0\" y=\"204.0\" text-anchor=\"middle\" class=\"b\">BC = ?</text>\n</g></svg>",
+          "caption": "DE sejajar BC, jadi sudut hijaunya sehadap dan sama besar. Sudut A dipakai bersama."
+        },
+        {
+          "type": "text",
+          "html": "<p>Jadi \\(\\triangle ADE \\sim \\triangle ABC\\), dan \\(\\dfrac{AD}{AB} = \\dfrac{AE}{AC} = \\dfrac{DE}{BC}\\).</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Mencari sisi yang belum diketahui",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Garis sejajar di dalam segitiga",
+              "question": "<p>Pada gambar di atas, \\(AD = 6\\) cm, \\(DB = 3\\) cm, dan \\(DE = 8\\) cm. Berapa BC?</p>",
+              "steps": [
+                "<p>Sisi segitiga besarnya \\(AB = 6 + 3 = 9\\) cm.</p>",
+                "<p>Faktor skalanya \\(9 : 6 = 1{,}5\\).</p>",
+                "<p>\\(BC = 8 \\times 1{,}5 = 12\\) cm.</p>"
+              ]
+            },
+            {
+              "judul": "Tiga sisi diketahui",
+              "question": "<p>Apakah segitiga bersisi 10, 14, 20&nbsp;cm sebangun dengan segitiga bersisi 30, 15, 21&nbsp;cm?</p>",
+              "steps": [
+                "<p>Urutkan dulu dari yang terpendek: 15, 21, [[30]].</p>",
+                "<p>Bandingkan: \\(15 : 10 = 1{,}5\\) dan \\(21 : 14 =\\) [[1,5]].</p>",
+                "<p>\\(30 : 20 =\\) [[1,5]]. Semuanya sama, jadi kedua segitiga sebangun.</p>"
+              ]
+            },
+            {
+              "judul": "Sisi yang bersesuaian",
+              "question": "<p>\\(\\triangle ABC \\sim \\triangle KLM\\), dengan \\(AB = 9\\) cm, \\(BC = 15\\) cm, dan \\(KL = 12\\) cm. Berapa LM?</p>",
+              "jawab": "20",
+              "satuan": "cm",
+              "keliru": [
+                {
+                  "jawab": "18",
+                  "html": "Kamu menambah 3&nbsp;cm. Sisi yang bersesuaian dikali, bukan ditambah."
+                },
+                {
+                  "jawab": "11,25",
+                  "html": "Faktor skalanya terbalik. Segitiga KLM lebih besar."
+                }
+              ],
+              "bahas": "AB berpasangan dengan KL, jadi faktor skalanya \\(\\dfrac{12}{9} = \\dfrac43\\). Maka \\(LM = 15 \\times \\dfrac43 = 20\\) cm."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Pasangannya harus tepat"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Memakai DB sebagai sisi segitiga",
+              "salah": "\\(\\dfrac{AD}{DB} = \\dfrac{DE}{BC}\\)",
+              "benar": "\\(\\dfrac{AD}{AB} = \\dfrac{DE}{BC}\\)",
+              "html": "<p>DB bukan sisi segitiga mana pun. Sisi segitiga besar adalah AB, yaitu AD ditambah DB.</p>"
+            },
+            {
+              "judul": "Sudutnya harus diapit",
+              "salah": "Dua sisi sebanding dan satu sudut mana pun sama, pasti sebangun",
+              "benar": "Sudutnya harus berada di antara kedua sisi itu",
+              "html": "<p>Sudut di tempat lain masih bisa menghasilkan dua segitiga yang berbeda bentuk.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Segitiga pertama bersudut 35° dan 85°. Segitiga kedua bersudut 60° dan 35°. Kedua segitiga itu&nbsp;…</p>",
+          "options": {
+            "A": "tidak sebangun, karena 85° tidak sama dengan 60°",
+            "B": "sebangun, karena ketiga pasang sudutnya sama",
+            "C": "kongruen, karena sudutnya sama",
+            "D": "sebangun hanya kalau sisinya sama panjang"
+          },
+          "answer": "B",
+          "hint": "Hitung sudut ketiga masing-masing segitiga.",
+          "explanation": "Sudut ketiga segitiga pertama 60°, dan segitiga kedua 85°. Jadi keduanya bersudut 35°, 60°, dan 85°."
+        },
+        {
+          "type": "check",
+          "question": "<p>Segitiga manakah yang sebangun dengan segitiga bersisi 5&nbsp;cm, 12&nbsp;cm, dan 13&nbsp;cm?</p>",
+          "options": {
+            "A": "8&nbsp;cm, 15&nbsp;cm, 16&nbsp;cm",
+            "B": "10&nbsp;cm, 17&nbsp;cm, 18&nbsp;cm",
+            "C": "12,5&nbsp;cm, 30&nbsp;cm, 32,5&nbsp;cm",
+            "D": "15&nbsp;cm, 36&nbsp;cm, 40&nbsp;cm"
+          },
+          "answer": "C",
+          "hint": "Bagi setiap sisi dengan pasangannya, mulai dari yang terpendek.",
+          "explanation": "\\(12{,}5 : 5 = 2{,}5\\), \\(30 : 12 = 2{,}5\\), dan \\(32{,}5 : 13 = 2{,}5\\). Pada pilihan terakhir, \\(40 : 13\\) bukan 3."
+        },
+        {
+          "type": "check",
+          "question": "<p>Pada segitiga PQR, titik S di PQ dan T di PR, dengan ST sejajar QR. Diketahui \\(PS = 4\\) cm, \\(PQ = 10\\) cm, dan \\(QR = 15\\) cm. Panjang ST adalah&nbsp;…</p>",
+          "options": {
+            "A": "6&nbsp;cm",
+            "B": "9&nbsp;cm",
+            "C": "10&nbsp;cm",
+            "D": "37,5&nbsp;cm"
+          },
+          "answer": "A",
+          "hint": "Segitiga kecilnya PST dan segitiga besarnya PQR.",
+          "explanation": "\\(\\dfrac{ST}{QR} = \\dfrac{PS}{PQ} = \\dfrac{4}{10}\\), jadi \\(ST = 15 \\times 0{,}4 = 6\\) cm."
         }
       ]
     },
     {
       "id": "perhitungan-panjang-sudut-sebangun",
-      "title": "Menghitung Panjang Sisi dan Besar Sudut pada Bangun Sebangun",
-      "kind": "artikel",
-      "duration": "2 menit",
+      "title": "Sisi, Garis Tinggi, dan Luas",
+      "kind": "simulasi",
+      "duration": "13 menit",
+      "ringkas": "Pizza yang garis tengahnya dua kali lipat isinya bukan dua kali lipat.",
+      "pola": "matematika",
+      "sampul": "gambar/dua-pizza.webp",
+      "skrip": "bangun",
+      "soal": [
+        [
+          15,
+          20
+        ]
+      ],
       "blocks": [
         {
-          "type": "h",
-          "text": "Coba sendiri"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Berapa pizza kecil?"
+        },
+        {
+          "type": "image",
+          "src": "gambar/dua-pizza.webp",
+          "alt": "Pizza kecil dan pizza besar dilihat dari atas; garis tengah pizza besar dua kali pizza kecil",
+          "foto": true,
+          "ukuran": [
+            1080,
+            630
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Garis tengah pizza besar dua kali pizza kecil. Tebalnya sama.</p>"
+        },
+        {
+          "type": "tebak",
+          "id": "dua-pizza",
+          "question": "<p>Pizza besar sama banyaknya dengan berapa pizza kecil?</p>",
+          "options": [
+            "2",
+            "3",
+            "4"
+          ],
+          "benar": 2,
+          "terbukti": "Lebarnya dua kali dan panjangnya juga dua kali, jadi luasnya empat kali.",
+          "meleset": "Panjang <b>dan</b> lebarnya sama-sama dua kali, jadi luasnya \\(2 \\times 2 = 4\\) kali."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Hitung ubin segitiganya"
+        },
+        {
+          "type": "alat",
+          "nama": "luas",
+          "title": "Perbesar segitiganya",
+          "caption": "<p>Setiap ubin sama besar dengan segitiga aslinya.</p>",
+          "misi": [
+            {
+              "k": "tiga",
+              "t": "Buat sisinya 3 kali dan hitung ubinnya"
+            },
+            {
+              "k": "enambelas",
+              "t": "Cari faktor skala yang luasnya 16 kali"
+            }
+          ]
+        },
+        {
+          "type": "alat",
+          "nama": "garis-tinggi",
+          "title": "Satu garis, tiga segitiga",
+          "caption": "<p>Segitiga ABC siku-siku di A. Garis AD tegak lurus BC, dan BC selalu 20&nbsp;cm.</p>",
+          "misi": [
+            {
+              "k": "sama",
+              "t": "Buat AD sama panjang dengan BD"
+            },
+            {
+              "k": "delapan",
+              "t": "Cari letak D supaya AD 8&nbsp;cm"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Segitiga kecilnya kembar bentuk"
+        },
+        {
+          "type": "text",
+          "html": "<p>Garis tinggi dari sudut siku-siku membelah segitiga menjadi dua. Segitiga ABD memakai sudut B bersama segitiga ABC, dan keduanya punya sudut siku-siku. Dua sudutnya sama, jadi keduanya sebangun. Hal yang sama berlaku untuk segitiga ACD di titik C.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Sisi dan luas"
+        },
+        {
+          "type": "text",
+          "html": "<p>Kalau faktor skala sisinya \\(k\\):</p>\n<table><thead><tr><th>Yang dihitung</th><th>Menjadi</th></tr></thead><tbody><tr><td>Sisi, tinggi, keliling</td><td>\\(k\\) kali</td></tr><tr><td>Luas</td><td>\\(k^2\\) kali</td></tr><tr><td>Sudut</td><td>tetap</td></tr></tbody></table>"
+        },
+        {
+          "type": "callout",
+          "variant": "rumus",
+          "title": "Garis tinggi ke sisi miring",
+          "html": "\\[AD = \\frac{AB \\times AC}{BC}\\]\n\\[AD^2 = BD \\times DC\\]\n\\[AB^2 = BD \\times BC\\]"
+        },
+        {
+          "type": "text",
+          "html": "<p>Rumus garis tinggi ini hanya berlaku kalau <b>sudut A siku-siku</b>.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Garis tinggi dan luas",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Panjang garis tinggi",
+              "question": "<p>Segitiga ABC siku-siku di A, dengan \\(AB = 15\\) cm, \\(AC = 20\\) cm, dan \\(BC = 25\\) cm. Berapa garis tinggi AD?</p>",
+              "steps": [
+                "<p>Luasnya \\(\\frac12 \\times 15 \\times 20 = 150\\) cm².</p>",
+                "<p>Dengan alas BC, luasnya juga \\(\\frac12 \\times 25 \\times AD\\).</p>",
+                "<p>Jadi \\(AD = \\dfrac{15 \\times 20}{25} = 12\\) cm.</p>"
+              ]
+            },
+            {
+              "judul": "Potongan sisi miring",
+              "question": "<p>Pada segitiga yang sama, berapa BD dan DC?</p>",
+              "steps": [
+                "<p>Segitiga DBA sebangun dengan segitiga ABC, jadi \\(\\dfrac{BD}{AB} = \\dfrac{AB}{BC}\\).</p>",
+                "<p>\\(BD = \\dfrac{15 \\times 15}{25} =\\) [[9]] cm.</p>",
+                "<p>\\(DC = 25 - 9 =\\) [[16]] cm.</p>",
+                "<p>Periksa: \\(9 \\times 16 = 144 =\\) [[12]]\\(^2\\). Cocok.</p>"
+              ]
+            },
+            {
+              "judul": "Perbandingan luas",
+              "question": "<p>Dua segitiga sebangun, dan sisi-sisinya berbanding 3 : 5. Luas yang kecil 18&nbsp;cm². Berapa luas yang besar?</p>",
+              "jawab": "50",
+              "satuan": "cm²",
+              "keliru": [
+                {
+                  "jawab": "30",
+                  "html": "Itu memakai perbandingan sisi. Luas memakai kuadratnya, 9 : 25."
+                }
+              ],
+              "bahas": "Perbandingan luasnya \\(3^2 : 5^2 = 9 : 25\\). Jadi luas yang besar \\(18 : 9 \\times 25 = 50\\) cm²."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Sisi dan luas berbeda aturan"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Luas ikut faktor skala sisi",
+              "salah": "Sisinya 3 kali, jadi luasnya 3 kali",
+              "benar": "Luasnya 9 kali",
+              "html": "<p>Luas punya dua arah, dan keduanya membesar.</p>"
+            },
+            {
+              "judul": "Dari luas kembali ke sisi",
+              "salah": "Luasnya 25 kali, jadi sisinya 25 kali",
+              "benar": "Sisinya 5 kali",
+              "html": "<p>Cari bilangan yang dikali dirinya sendiri menghasilkan 25.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Sebuah poster diperbesar sehingga lebar dan tingginya menjadi 1,5 kali. Tinta yang dibutuhkan sebanding dengan luasnya, yaitu&nbsp;…</p>",
+          "options": {
+            "A": "1,5 kali",
+            "B": "2 kali",
+            "C": "3 kali",
+            "D": "2,25 kali"
+          },
+          "answer": "D",
+          "hint": "Luas bertambah menurut kuadrat faktor skalanya.",
+          "explanation": "\\(1{,}5 \\times 1{,}5 = 2{,}25\\) kali."
+        },
+        {
+          "type": "check",
+          "question": "<p>Segitiga siku-siku dengan sisi miring 26&nbsp;cm dibagi oleh garis tinggi ke sisi miring. Salah satu potongan sisi miringnya 8&nbsp;cm. Garis tingginya adalah&nbsp;…</p>",
+          "options": {
+            "A": "9&nbsp;cm",
+            "B": "12&nbsp;cm",
+            "C": "13&nbsp;cm",
+            "D": "18&nbsp;cm"
+          },
+          "answer": "B",
+          "hint": "Potongan lainnya \\(26 - 8 = 18\\) cm.",
+          "explanation": "\\(AD^2 = 8 \\times 18 = 144\\), jadi \\(AD = 12\\) cm."
+        },
+        {
+          "type": "check",
+          "question": "<p>Dua kebun berbentuk segitiga yang sebangun luasnya 40&nbsp;m² dan 360&nbsp;m². Keliling kebun kecil 30&nbsp;m. Keliling kebun besar adalah&nbsp;…</p>",
+          "options": {
+            "A": "33&nbsp;m",
+            "B": "60&nbsp;m",
+            "C": "90&nbsp;m",
+            "D": "270&nbsp;m"
+          },
+          "answer": "C",
+          "hint": "Cari faktor skala sisinya dari perbandingan luas.",
+          "explanation": "Luasnya \\(360 : 40 = 9\\) kali, jadi sisinya 3 kali. Keliling mengikuti sisi: \\(30 \\times 3 = 90\\) m."
         }
       ]
     },
     {
       "id": "penerapan-kesebangunan-nyata",
-      "title": "Aplikasi Kesebangunan: Menaksir Tinggi Pohon dan Lebar Sungai",
-      "kind": "latihan",
-      "duration": "2 menit",
+      "title": "Mengukur yang Tak Terjangkau",
+      "kind": "simulasi",
+      "duration": "14 menit",
+      "ringkas": "Tinggi pohon dan lebar sungai bisa dihitung tanpa memanjat dan tanpa menyeberang.",
+      "pola": "matematika",
+      "sampul": "gambar/pohon-dan-tongkat.webp",
+      "skrip": "bangun",
+      "soal": [
+        [
+          10,
+          17,
+          18
+        ]
+      ],
       "blocks": [
         {
-          "type": "h",
-          "text": "Mengukur yang tinggi dengan bayangan"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Pohon ini setinggi apa?"
         },
         {
-          "type": "callout",
-          "variant": "tips",
-          "title": "Strategi Pemecahan Masalah",
-          "html": "<p>Metode bayangan cermin, metode tongkat bayangan matahari, dan trigonometri dasar berbasis kesebangunan.</p>"
+          "type": "image",
+          "src": "gambar/pohon-dan-tongkat.webp",
+          "alt": "Pohon di lapangan dengan bayangan di sampingnya, dan sebuah tongkat merah di depannya",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
         },
         {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Seorang siswa dengan tinggi badan 150 cm berdiri pada jarak 8 meter dari pangkal sebatang pohon cemara. Pada saat yang sama, panjang bayangan siswa di tanah adalah 2 meter. Tentukan tinggi pohon cemara tersebut!</p>",
-          "steps": [
-            "Identifikasi kesebangunan dua segitiga siku-siku yang dibentuk oleh tinggi objek dan panjang bayangannya (sinar matahari sejajar membentuk sudut elevasi yang sama).",
-            "Samakan satuan: Tinggi siswa = 1,5 m; panjang bayangan siswa = 2 m.",
-            "Perhatikan panjang bayangan pohon di tanah: Dari pohon ke ujung bayangan siswa = jarak pohon ke siswa + panjang bayangan siswa = 8 m + 2 m = 10 m.",
-            "Gunakan perbandingan senilai sisi bersesuaian: Tinggi Pohon / Tinggi Siswa = Bayangan Pohon / Bayangan Siswa.",
-            "Hitung tinggi pohon: Tinggi Pohon = 1,5 × (10 / 2) = 1,5 × 5 = 7,5 meter."
+          "type": "text",
+          "html": "<p>Kamu punya sebuah tongkat 1,5&nbsp;m dan sebuah meteran. Cuacanya cerah.</p>"
+        },
+        {
+          "type": "tebak",
+          "id": "ukur-pohon",
+          "question": "<p>Apa yang perlu kamu ukur untuk mengetahui tinggi pohon?</p>",
+          "options": [
+            "jarak tongkat ke pohon",
+            "bayangan tongkat dan bayangan pohon",
+            "cukup bayangan pohonnya"
           ],
-          "answer": "Tinggi pohon cemara tersebut adalah 7,5 meter."
+          "benar": 1,
+          "terbukti": "Sinar matahari datang searah, jadi tongkat dan pohon membentuk dua segitiga yang sebangun.",
+          "meleset": "Kuncinya kedua bayangan. Sinar matahari datang searah, jadi tongkat dan pohon membentuk dua segitiga yang sebangun."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Dua cara tanpa memanjat"
+        },
+        {
+          "type": "alat",
+          "nama": "bayangan",
+          "title": "Bayangan dari pagi ke siang",
+          "caption": "<p>Tongkatnya 1,5&nbsp;m. Geser untuk mengubah tinggi matahari.</p>",
+          "misi": [
+            {
+              "k": "satu",
+              "t": "Buat bayangan tongkat 1&nbsp;m, lalu hitung tinggi pohon"
+            },
+            {
+              "k": "sama",
+              "t": "Buat bayangan tongkat sama panjang dengan tongkatnya. Berapa bayangan pohon?"
+            }
+          ]
+        },
+        {
+          "type": "alat",
+          "nama": "cermin",
+          "title": "Mencari puncak di cermin",
+          "caption": "<p>Cermin diletakkan di tanah, 8&nbsp;m dari tiang bendera. Tinggi mata pengamat 1,5&nbsp;m.</p>",
+          "misi": [
+            {
+              "k": "tepat",
+              "t": "Geser pengamat sampai ia melihat puncak tiang di cermin"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Selalu ada dua sudut yang sama"
+        },
+        {
+          "type": "text",
+          "html": "<p>Pohon dan tongkat sama-sama tegak, jadi keduanya punya sudut siku-siku. Sinar matahari datang searah, jadi sudut di ujung bayangannya sama. Dua sudut sama berarti kedua segitiganya sebangun.</p>\n<p>Pada cermin, sinar datang dan sinar pantul membentuk sudut yang sama dengan tanah. Segitiga di kiri dan di kanan cermin juga sebangun.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Pilih menurut keadaannya"
+        },
+        {
+          "type": "text",
+          "html": "<table><thead><tr><th>Yang diukur</th><th>Persamaannya</th></tr></thead><tbody><tr><td>Bayangan</td><td>tinggi benda : bayangannya = tinggi tongkat : bayangannya</td></tr><tr><td>Cermin</td><td>tinggi benda : jaraknya ke cermin = tinggi mata : jarak mata ke cermin</td></tr><tr><td>Lebar sungai</td><td>\\(\\dfrac{AP}{CD} = \\dfrac{AB}{BC}\\)</td></tr></tbody></table>\n<p>Bayangan harus diukur <b>pada waktu yang sama</b>, di tanah yang datar.</p>"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 240\" role=\"img\" aria-label=\"Sungai dari atas. P pohon di seberang, A tepat di hadapannya, B dan C di tepi yang sama, D menjauhi sungai sehingga P, B, D segaris\"><style>.g-lebar-sungai text{font-size:14px;fill:var(--ink)}.g-lebar-sungai .b{font-weight:700}.g-lebar-sungai .m{fill:var(--muted);font-size:13px}.g-lebar-sungai .t{paint-order:stroke;stroke:#fffdf7;stroke-width:4px;fill:#14203f;font-weight:700}</style><g class=\"g-lebar-sungai\">\n<polygon points=\"80.0,55.0 80.0,165.0 224.0,165.0\" fill=\"#ffffff\" fill-opacity=\"0.35\" stroke=\"#2f62d9\" stroke-width=\"3\" stroke-linejoin=\"round\"/>\n<polygon points=\"268.0,198.6 268.0,165.0 224.0,165.0\" fill=\"#ffd9a8\" fill-opacity=\"0.6\" stroke=\"#b4510a\" stroke-width=\"3\" stroke-linejoin=\"round\"/>\n<circle cx=\"80\" cy=\"55\" r=\"4.5\" fill=\"#14203f\" stroke=\"#fffdf7\" stroke-width=\"1.5\"/>\n<circle cx=\"80\" cy=\"165\" r=\"4.5\" fill=\"#14203f\" stroke=\"#fffdf7\" stroke-width=\"1.5\"/>\n<circle cx=\"224\" cy=\"165\" r=\"4.5\" fill=\"#14203f\" stroke=\"#fffdf7\" stroke-width=\"1.5\"/>\n<circle cx=\"268\" cy=\"165\" r=\"4.5\" fill=\"#14203f\" stroke=\"#fffdf7\" stroke-width=\"1.5\"/>\n<circle cx=\"268\" cy=\"198.6\" r=\"4.5\" fill=\"#14203f\" stroke=\"#fffdf7\" stroke-width=\"1.5\"/>\n<text x=\"62.0\" y=\"52.0\" text-anchor=\"middle\" class=\"t\">P</text>\n<text x=\"64.0\" y=\"178.0\" text-anchor=\"middle\" class=\"t\">A</text>\n<text x=\"224.0\" y=\"155.0\" text-anchor=\"middle\" class=\"t\">B</text>\n<text x=\"282.0\" y=\"163.0\" text-anchor=\"middle\" class=\"t\">C</text>\n<text x=\"284.0\" y=\"208.0\" text-anchor=\"middle\" class=\"t\">D</text>\n<text x=\"66.0\" y=\"115.0\" text-anchor=\"middle\" class=\"t\">?</text>\n<text x=\"152.0\" y=\"183.0\" text-anchor=\"middle\" class=\"t\">20 m</text>\n<text x=\"246.0\" y=\"155.0\" text-anchor=\"middle\" class=\"t\"></text>\n<text x=\"250.0\" y=\"150.0\" text-anchor=\"start\" class=\"t\">5 m</text>\n<text x=\"276.0\" y=\"186.0\" text-anchor=\"start\" class=\"t\">6 m</text>\n</g></svg>",
+          "src": "gambar/sungai.webp",
+          "ukuran": [
+            1080,
+            720
+          ],
+          "caption": "P, B, dan D segaris. Sudut di A dan C siku-siku, dan sudut di B bertolak belakang."
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Dari ukuran ke jawaban",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Tinggi menara dari bayangan",
+              "question": "<p>Tongkat 1,2&nbsp;m berbayangan 0,8&nbsp;m. Pada saat yang sama bayangan menara 14&nbsp;m. Berapa tinggi menara?</p>",
+              "steps": [
+                "<p>Tinggi tongkat dibagi bayangannya: \\(1{,}2 : 0{,}8 = 1{,}5\\).</p>",
+                "<p>Menara memakai perbandingan yang sama.</p>",
+                "<p>Tingginya \\(14 \\times 1{,}5 = 21\\) m.</p>"
+              ]
+            },
+            {
+              "judul": "Tinggi tembok dari cermin",
+              "question": "<p>Mata pengamat 1,4&nbsp;m di atas tanah dan 2&nbsp;m dari cermin. Jarak cermin ke tembok 9&nbsp;m. Berapa tinggi tembok?</p>",
+              "steps": [
+                "<p>Tinggi mata dibagi jaraknya: \\(1{,}4 : 2 =\\) [[0,7]].</p>",
+                "<p>Jarak tembok ke cermin [[9]] m.</p>",
+                "<p>Tinggi tembok \\(9 \\times 0{,}7 =\\) [[6,3]] m.</p>"
+              ]
+            },
+            {
+              "judul": "Lebar sungai",
+              "question": "<p>Pada gambar sungai, \\(AB = 20\\) m, \\(BC = 5\\) m, dan \\(CD = 6\\) m. Berapa lebar sungai AP?</p>",
+              "jawab": "24",
+              "satuan": "m",
+              "keliru": [
+                {
+                  "jawab": "1,5",
+                  "html": "Pasangannya terbalik. AP berpasangan dengan CD, dan AB dengan BC."
+                },
+                {
+                  "jawab": "21",
+                  "html": "Sisi yang bersesuaian dikali, bukan ditambah."
+                }
+              ],
+              "bahas": "Segitiga ABP sebangun dengan segitiga CBD. Faktor skalanya \\(20 : 5 = 4\\), jadi \\(AP = 6 \\times 4 = 24\\) m."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Kesalahan di lapangan"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Bayangan dari jam yang berbeda",
+              "salah": "Bayangan tongkat diukur pagi, bayangan pohon diukur siang",
+              "benar": "Keduanya diukur pada saat yang sama",
+              "html": "<p>Kalau waktunya berubah, tinggi benda tetap, tetapi perbandingannya harus dihitung lagi.</p>"
+            },
+            {
+              "judul": "Satuannya belum sama",
+              "salah": "Tongkat 150&nbsp;cm dan bayangan 2&nbsp;m, jadi 150 dibagi 2",
+              "benar": "\\(1{,}5 : 2 = 0{,}75\\)",
+              "html": "<p>Ubah semua ukuran ke satuan yang sama sebelum membagi.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Pukul 8.00, tiang setinggi 3&nbsp;m berbayangan 4&nbsp;m. Pada saat yang sama, papan reklame di dekatnya setinggi 9&nbsp;m. Panjang bayangannya adalah&nbsp;…</p>",
+          "options": {
+            "A": "12&nbsp;m",
+            "B": "10&nbsp;m",
+            "C": "6,75&nbsp;m",
+            "D": "6&nbsp;m"
+          },
+          "answer": "A",
+          "hint": "Papan reklame tiga kali lebih tinggi dari tiang.",
+          "explanation": "Tingginya 3 kali, jadi bayangannya juga 3 kali: \\(4 \\times 3 = 12\\) m."
+        },
+        {
+          "type": "check",
+          "question": "<p>Pengamat menggeser cermin lebih jauh dari dirinya, tetapi tetap ingin melihat puncak tiang yang sama. Alasan caranya tetap bisa dipakai adalah&nbsp;…</p>",
+          "options": {
+            "A": "tinggi mata pengamat ikut berubah",
+            "B": "cermin memperbesar bayangan tiang",
+            "C": "jarak pengamat selalu sama dengan jarak tiang",
+            "D": "sudut sinar datang dan sinar pantulnya tetap sama besar"
+          },
+          "answer": "D",
+          "hint": "Apa yang membuat kedua segitiganya sebangun?",
+          "explanation": "Sinar datang dan sinar pantul selalu membentuk sudut yang sama dengan cermin. Jadi kedua segitiganya tetap sebangun di mana pun cerminnya."
+        },
+        {
+          "type": "check",
+          "question": "<p>Seorang siswa setinggi 160&nbsp;cm berdiri di dekat lampu jalan. Bayangannya 2&nbsp;m, dan ujung bayangannya 7,5&nbsp;m dari kaki tiang lampu. Tinggi lampunya adalah&nbsp;…</p>",
+          "options": {
+            "A": "5,5&nbsp;m",
+            "B": "6&nbsp;m",
+            "C": "7,1&nbsp;m",
+            "D": "9,4&nbsp;m"
+          },
+          "answer": "B",
+          "hint": "Kedua segitiganya bertemu di ujung bayangan.",
+          "explanation": "Segitiga besarnya beralas 7,5&nbsp;m dan segitiga kecilnya 2&nbsp;m. Tinggi lampu \\(7{,}5 : 2 \\times 1{,}6 = 6\\) m."
         }
       ]
     },
     {
       "id": "ringkasan-peta-konsep",
-      "title": "Rangkuman Bab & Uji Kemahiran Mandiri",
+      "title": "Rangkuman dan Latihan Campuran",
       "kind": "latihan",
-      "duration": "2 menit",
+      "duration": "5 menit",
+      "ringkas": "Semua hitungan di bab ini dimulai dari satu pertanyaan: sudut mana yang sama?",
+      "pola": "rangkuman",
       "blocks": [
         {
-          "type": "text",
-          "html": "<p class=\"muted\"><small>Materi bab ini disusun berdasarkan Buku Siswa <i>Matematika untuk SMP/MTs Kelas VII</i> (Kemendikbudristek), Bab 5 Kesebangunan.</small></p>"
+          "type": "bagian",
+          "nama": "Peta konsep",
+          "ikon": "percabangan",
+          "judul": "Mulai dari yang diketahui"
         },
         {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Pada ΔABC, DE ∥ BC dengan AD = 4 cm, DB = 2 cm, dan DE = 6 cm. Tentukan BC.</p>",
-          "steps": [
-            "AB = AD + DB = 6 cm.",
-            "\\(\\dfrac{AD}{AB} = \\dfrac{DE}{BC}\\), sehingga \\(\\dfrac{4}{6} = \\dfrac{6}{BC}\\).",
-            "BC = 6 × 6 : 4 = 9 cm."
+          "type": "alur",
+          "title": "Apa yang ditanyakan?",
+          "items": [
+            {
+              "html": "Tandai sudut yang sama besar pada gambarnya"
+            },
+            {
+              "html": "Lihat yang dicari",
+              "penting": true
+            }
           ],
-          "answer": "9 cm"
+          "cabang": [
+            "Sudut pada garis: pelurus, bertolak belakang, atau sehadap",
+            "Sudut segitiga: jumlahnya 180°",
+            "Panjang sisi: cari dua segitiga sebangun, lalu faktor skalanya",
+            "Luas: kuadratkan faktor skalanya"
+          ]
         },
         {
-          "type": "text",
-          "html": "<p>Setelah menyelesaikan semua pelajaran di bab ini, uji pemahamanmu dengan kuis bab di bawah ini.</p>"
+          "type": "bagian",
+          "nama": "Lembar rangkuman",
+          "ikon": "daftar",
+          "judul": "Satu halaman untuk dicetak",
+          "utama": true
         },
         {
           "type": "cheatsheet",
-          "isMega": false,
-          "title": "Cheat Sheet: Kesebangunan & Kekongruenan Bangun Datar",
-          "subtitle": "Rangkuman syarat kongruen, syarat sebangun, dan perbandingan sisi segitiga sebangun.",
-          "html": "\n<div class=\"cs-grid\">\n  <div class=\"cs-box\">\n    <h4>1. Kongruen vs Sebangun</h4>\n    <ul>\n      <li><b>Kongruen (\\(\\cong\\)):</b> Bentuk dan ukuran persis sama (sudut-sudut bersesuaian sama besar, sisi-sisi bersesuaian sama panjang). Syarat segitiga kongruen: sisi-sisi-sisi, sisi-sudut-sisi, sudut-sisi-sudut.</li>\n      <li><b>Sebangun (\\(\\sim\\)):</b> Bentuk sama tetapi ukuran proporsional (sudut-sudut bersesuaian sama besar, perbandingan sisi bersesuaian senilai).</li>\n    </ul>\n  </div>\n  <div class=\"cs-box\">\n    <h4>2. Segitiga Sebangun dengan Garis Sejajar</h4>\n    <p>Jika garis \\(DE \\parallel BC\\) memotong segitiga \\(ABC\\):</p>\n    \\[ \\frac{AD}{AB} = \\frac{AE}{AC} = \\frac{DE}{BC} \\]\n  </div>\n</div>\n"
+          "badge": "Lembar rangkuman",
+          "title": "Rangkuman Kesebangunan",
+          "subtitle": "Semua yang perlu diingat dari bab ini dalam satu lembar.",
+          "html": "<div class=\"cs-grid\">\n<div class=\"cs-box\"><h4>Jenis sudut</h4><p>Lancip kurang dari 90°, siku-siku 90°, tumpul antara 90° dan 180°, lurus 180°, refleks lebih dari 180°.</p></div>\n<div class=\"cs-box\"><h4>Pasangan sudut</h4><p>Berpenyiku berjumlah 90°. Berpelurus berjumlah 180°. Bertolak belakang sama besar.</p></div>\n<div class=\"cs-box\"><h4>Dua garis sejajar</h4><p>Sehadap, dalam berseberangan, dan luar berseberangan sama besar. Sepihak berjumlah 180°.</p></div>\n<div class=\"cs-box\"><h4>Sudut segitiga</h4>\\[\\angle A + \\angle B + \\angle C = 180^\\circ\\]\n<p>Sudut luar sama dengan jumlah dua sudut dalam yang jauh darinya.</p></div>\n<div class=\"cs-box\"><h4>Kongruen dan sebangun</h4><p>Kongruen: bentuk dan ukurannya sama. Sebangun: sudutnya sama dan sisinya sebanding.</p></div>\n<div class=\"cs-box\"><h4>Segitiga sebangun</h4><p>Cukup salah satu: dua sudut sama, tiga sisi sebanding, atau dua sisi sebanding dengan sudut apit yang sama.</p></div>\n<div class=\"cs-box\"><h4>Faktor skala k</h4><p>Sisi dan keliling menjadi \\(k\\) kali. Luas menjadi \\(k^2\\) kali.</p></div>\n<div class=\"cs-box\"><h4>Garis tinggi ke sisi miring</h4>\\[AD = \\frac{AB \\times AC}{BC}\\]\n\\[AD^2 = BD \\times DC\\]</div>\n</div>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Cari yang pernah kamu lakukan"
+        },
+        {
+          "type": "text",
+          "html": "<table><thead><tr><th>Salah</th><th>Benar</th></tr></thead><tbody><tr><td>Penyiku 70° adalah 110°</td><td>Penyiku 70° adalah 20°</td></tr><tr><td>Dalam sepihak sama besar</td><td>Dalam sepihak berjumlah 180°</td></tr><tr><td>Sisi ditambah sama banyak, tetap sebangun</td><td>Sisi harus dikali bilangan yang sama</td></tr><tr><td>Sisi 3 kali, luas 3 kali</td><td>Sisi 3 kali, luas 9 kali</td></tr><tr><td>\\(\\frac{AD}{DB} = \\frac{DE}{BC}\\)</td><td>\\(\\frac{AD}{AB} = \\frac{DE}{BC}\\)</td></tr></tbody></table>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Latihan campuran",
+          "ikon": "papan-cek",
+          "judul": "Caranya tidak diberi tahu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Pada segitiga ABC, garis DE sejajar BC dengan D di AB dan E di AC. Sudut A besarnya 52° dan sudut ADE besarnya 61°. Besar sudut C adalah&nbsp;…</p>",
+          "options": {
+            "A": "52°",
+            "B": "61°",
+            "C": "67°",
+            "D": "113°"
+          },
+          "answer": "C",
+          "hint": "Sudut ADE sehadap dengan sudut B.",
+          "explanation": "\\(\\angle B = 61\\) derajat, jadi \\(\\angle C = 180 - 52 - 61 = 67\\) derajat."
+        },
+        {
+          "type": "check",
+          "question": "<p>Taman berbentuk segitiga digambar dengan skala 1&nbsp;cm mewakili 5&nbsp;m. Luas gambarnya 12&nbsp;cm². Luas taman sebenarnya adalah&nbsp;…</p>",
+          "options": {
+            "A": "300&nbsp;m²",
+            "B": "60&nbsp;m²",
+            "C": "144&nbsp;m²",
+            "D": "1.500&nbsp;m²"
+          },
+          "answer": "A",
+          "hint": "Setiap 1&nbsp;cm² pada gambar mewakili persegi \\(5 \\times 5\\) m.",
+          "explanation": "1&nbsp;cm² mewakili 25&nbsp;m², jadi luasnya \\(12 \\times 25 = 300\\) m². 60 muncul kalau hanya dikali 5."
+        },
+        {
+          "type": "check",
+          "question": "<p>Tangga bersandar pada tembok dan membentuk sudut 65° dengan lantai. Sebatang kayu dipasang mendatar, sejajar lantai, di tengah tangga. Sudut tumpul antara kayu dan tangga adalah&nbsp;…</p>",
+          "options": {
+            "A": "25°",
+            "B": "65°",
+            "C": "105°",
+            "D": "115°"
+          },
+          "answer": "D",
+          "hint": "Kayu dan lantai adalah dua garis sejajar yang dipotong tangga.",
+          "explanation": "Sudut sehadapnya 65°, jadi sudut tumpulnya \\(180 - 65 = 115\\) derajat."
         },
         {
           "type": "kuis",
-          "text": "20 soal tentang hubungan antarsudut, sudut pada garis sejajar, arti kesebangunan, dan segitiga sebangun. Setiap soal dilengkapi pembahasan."
+          "text": "20 soal tentang sudut, kongruen, dan sebangun. Setiap soal dilengkapi pembahasan."
         }
       ]
     }
