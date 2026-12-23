@@ -1,7 +1,8 @@
 /* Alat untuk pelajaran 5, 6, 8, 9, dan 10 Gerak dan Gaya. Arti warnanya sama di semua gambar bab ini:
    biru gaya, jingga gaya lawan, hijau kecepatan atau percepatan, ungu resultan. */
 (() => {
-  const {el, tulis, buat, lapor, misi, bidang, panah, geser, segmen, hasil, gerakkan} = Alat;
+  const {el, tulis, buat, lapor, misi, bidang, panah, panahTepi, geser, segmen, hasil, gerakkan} = Alat;
+  const GAMBAR = document.currentScript.src.replace(/alat\/[^/]*$/, 'gambar/');   // render Blender, adegannya di contoh/blender/adegan_gaya.py
   const BIRU = 'var(--w-d)', JINGGA = 'var(--w-j)', HIJAU = 'var(--w-s)', UNGU = 'var(--w-r)';
   const teks = (x, y, t, a = '') => `<text x="${x}" y="${y}" font-size="13" fill="var(--ink)" ${a}>${t}</text>`, tengah = 'text-anchor="middle"';
   const orang = (x, y, warna, miring = 0) => `<g transform="translate(${x} ${y}) rotate(${miring})" stroke="${warna}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="0" cy="-54" r="8" fill="${warna}" stroke="none"/><path d="M0 -44V-22L-8 0M0 -22L8 0"/></g>`;
@@ -55,22 +56,27 @@
 
   /* ---------- 8. bola digelindingkan di empat permukaan; perlambatannya angka contoh ---------- */
   buat('gelinding', isi => {
-    const JALUR = [['Rumput', 1, '#5f9a4a'], ['Lantai', .3, '#b5793f'], ['Es', .1, '#6fb5e0'], ['Tanpa gesekan', 0, '#8b93b0']], V0 = 3, LAMA = 40, jauh = [0, 0, 0, 0], sudah = [0, 0, 0, 0]; let aktif = -1, henti = () => {}, kini = {v: V0, t: 0};
+    const JALUR = [['Rumput', 1, 'rumput'], ['Lantai', .3, 'lantai'], ['Es', .1, 'es'], ['Tanpa gesekan', 0, 'licin']], V0 = 3, LAMA = 40, jauh = [0, 0, 0, 0], sudah = [0, 0, 0, 0]; let aktif = -1, henti = () => {}, kini = {v: V0, t: 0};
     isi.appendChild(el('<p style="margin:0 0 10px;font-size:15px">Semua bola dilepas dengan kecepatan 3&nbsp;m/s. Pilih permukaannya.</p>'));
     const tandai = segmen(isi, 'Permukaan', JALUR.map(x => x[0]), i => { henti(); aktif = i; jauh[i] = sudah[i] = 0; henti = gerakkan(i === 3 ? 8 : Math.max(1.2, V0 / JALUR[i][1] / 5), (w) => { const a = JALUR[i][1], lama = a ? V0 / a : LAMA, t = lama * w / (i === 3 ? 8 : Math.max(1.2, lama / 5)); kini = {v: V0 - a * t, t}; jauh[i] = V0 * t - a * t * t / 2; gambar(); }, () => { sudah[i] = 1; gambar(); lapor(isi, {i}); }); });
-    const s = bidang(isi, 268, 'Empat jalur sepanjang 50 meter dengan bola yang menggelinding. Jaraknya tertulis di tiap jalur.'); s.style.marginTop = '12px';
+    const s = bidang(isi, 276, 'Empat jalur sepanjang 50 meter dengan bola yang menggelinding. Jaraknya tertulis di tiap jalur.'); s.style.marginTop = '12px';
+    // lintasan dan bola dari Blender dipasang sekali; yang diganti hanya letak dan sikap bolanya. Bola digambar lebih besar daripada skala jaraknya
+    const X = m => 42 + m * 292 / 50, Y = i => 48 + i * 64, LANGKAH = 24, dasar = Alat.svg('g'), atas = Alat.svg('g');
+    dasar.innerHTML = JALUR.map(([, , nama], i) => `<image href="${GAMBAR}lintasan-${nama}.webp" x="0" y="${Y(i) - 17}" width="360" height="34"/><g><ellipse cx="4" cy="1" rx="14" ry="3.5" fill="#0a0f2c" opacity=".35"/><svg x="-20" y="-32.2" width="40" height="38" viewBox="0 0 40 38"><image href="${GAMBAR}bola-menggelinding.webp" width="960" height="38"/></svg></g>`).join('');
+    s.append(dasar, atas); const bola = [...dasar.querySelectorAll('g')].map(g => ({g, sikap: g.querySelector('svg')}));
     const isiAngka = hasil(isi, ['Waktu', 'Kecepatan', 'Jarak']), kabar = el('<div class="kabar" aria-live="polite"></div>'); isi.appendChild(kabar);
-    const X = m => 20 + m * 320 / 50;
     function gambar(){
       let o = '';
-      JALUR.forEach(([nama, a, warna], i) => {
-        const y = 48 + i * 60, d = jauh[i], x = X(d), luar = d > 50; o += `<rect x="0" y="${y}" width="360" height="8" fill="${warna}"/>` + teks(12, y - 30, nama, i === aktif ? 'font-weight="700"' : '');
-        if(d || i === aktif) o += teks(348, y - 30, (luar ? 'keluar layar, ' : '') + tulis(d, d % 1 ? 1 : 0) + ' m', 'text-anchor="end" font-weight="700"');
-        o += luar ? panah(318, y - 11, 350, y - 11, HIJAU, 5) : `<circle cx="${x}" cy="${y - 11}" r="10" fill="var(--surface)" stroke="var(--ink)" stroke-width="2.5"/><path d="M${x} ${y - 11}l${(9 * Math.cos(d * 2)).toFixed(1)} ${(9 * Math.sin(d * 2)).toFixed(1)}" stroke="var(--ink)" stroke-width="2.5"/>`;
-        if(i === aktif && !luar && !sudah[i]) o += panah(x + 13, y - 11, x + 13 + kini.v * 13, y - 11, HIJAU, 4) + (a ? panah(x - 13, y - 6, x - 13 - 8 - a * 14, y - 6, JINGGA, 4) : '');
+      JALUR.forEach(([nama, a], i) => {
+        const y = Y(i), d = jauh[i], x = X(d), luar = d > 50, putar = Math.round((x - X(0)) / 14 / (2 * Math.PI) * LANGKAH) % LANGKAH;
+        bola[i].g.setAttribute('transform', `translate(${x} ${y})`); bola[i].g.style.display = luar ? 'none' : ''; bola[i].sikap.setAttribute('viewBox', `${putar * 40} 0 40 38`);
+        o += teks(8, y - 32, nama, i === aktif ? 'font-weight="700"' : '');
+        if(d || i === aktif) o += teks(352, y - 32, (luar ? 'keluar layar, ' : '') + tulis(d, d % 1 ? 1 : 0) + ' m', 'text-anchor="end" font-weight="700"');
+        if(luar) o += panahTepi(312, y - 13, 350, y - 13, HIJAU, 4);
+        else if(i === aktif && !sudah[i]) o += panahTepi(x + 17, y - 13, x + 17 + kini.v * 13, y - 13, HIJAU, 4) + (a ? panahTepi(x - 17, y - 2, x - 17 - 12 - a * 14, y - 2, JINGGA, 4) : '');
       });
-      for(let m = 0; m <= 50; m += 10) o += `<text x="${X(m)}" y="260" font-size="13" fill="var(--muted)" text-anchor="middle">${m}${m === 50 ? ' m' : ''}</text>`;
-      s.innerHTML = o; if(aktif < 0){ isiAngka('0 s', '3 m/s', '0 m'); kabar.textContent = 'Permukaan mana yang membuat bola paling cepat berhenti?'; return; }
+      for(let m = 0; m <= 50; m += 10) o += `<text x="${X(m)}" y="270" font-size="13" fill="var(--muted)" text-anchor="middle">${m}${m === 50 ? ' m' : ''}</text>`;
+      atas.innerHTML = o; if(aktif < 0){ isiAngka('0 s', '3 m/s', '0 m'); kabar.textContent = 'Permukaan mana yang membuat bola paling cepat berhenti?'; return; }
       isiAngka(tulis(kini.t, 0) + ' s', tulis(Math.max(0, kini.v), 1) + ' m/s', tulis(jauh[aktif], 1) + ' m');
       kabar.innerHTML = !sudah[aktif] ? 'Panah hijau kecepatan, panah jingga gaya gesek.' : aktif === 3 ? '<b>Setelah 40 detik kecepatannya masih 3 m/s.</b> Tidak ada gaya yang mengubahnya, jadi bola terus bergerak lurus.' : `<b>Berhenti setelah ${tulis(kini.t, 0)} s.</b> Gaya gesek mengurangi kecepatannya sampai nol.`;
     }

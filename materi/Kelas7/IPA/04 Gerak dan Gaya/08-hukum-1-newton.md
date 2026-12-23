@@ -10,6 +10,8 @@ skrip: gaya
 
 Bola yang menggelinding di lapangan lama-lama berhenti. Buku yang digeser di meja juga berhenti. Kelihatannya semua benda memang akan berhenti sendiri kalau tidak didorong terus.
 
+![Bola sepak di atas rumput lapangan, dengan gawang dan pepohonan di belakangnya](gambar/bola-lapangan.webp)
+
 :::tanya
 Bola itu berhenti sendiri, atau ada yang menghentikannya?
 :::
@@ -58,7 +60,10 @@ $$\Sigma F = 0$$
 Kalau resultan gayanya nol, benda yang diam akan tetap diam, dan benda yang bergerak akan terus bergerak lurus dengan kecepatan tetap.
 :::
 
-![Buku diam di meja: gaya normal sama besar dengan berat. Kotak bergerak dengan kecepatan tetap: dorongan sama besar dengan gesekan](gambar/resultan-nol.svg "Dua keadaan dengan resultan gaya nol."){520}
+:::svg gambar/resultan-nol.svg
+latar: gambar/resultan-nol.webp
+Dua keadaan dengan resultan gaya nol.
+:::
 
 Kotak di kanan bergerak, tetapi dorongannya tidak lebih besar daripada gesekannya. Untuk *mempertahankan* kecepatan, dorongan cukup sama besar dengan gesekan.
 
