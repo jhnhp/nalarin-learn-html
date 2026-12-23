@@ -30,3 +30,23 @@ def belah(o, titik=(0, 0, 0), arah=(0, -1, 0), m=None):
     for f in t['geom']:
         if isinstance(f, bmesh.types.BMFace): f.material_index = i; f.smooth = False; f.normal_update(); (f.normal_flip() if f.normal.dot(n) < 0 else None)
     bm.to_mesh(o.data); bm.free(); o.location = (0, 0, 0); o.rotation_euler = (0, 0, 0); o.scale = (1, 1, 1); return o
+
+SILUET = [(.8, 4.3, 2.3), (2.0, 4.42, 2.4), (3.6, 4.2, 2.3), (5.4, 3.75, 2.1), (6.9, 3.6, 2.05), (8.6, 3.8, 2.15), (10.6, 4.2, 2.3), (12.0, 4.5, 2.3), (13.1, 4.45, 2.0), (13.9, 3.3, 1.75), (14.5, 2.2, 1.6), (15.1, 1.62, 1.5), (15.8, 1.42, 1.42), (16.6, 1.38, 1.42), (17.2, 1.42, 1.65), (17.9, 1.62, 2.0), (18.9, 1.86, 2.25), (20.1, 1.96, 2.35), (21.2, 1.75, 2.1), (22.0, 1.2, 1.45), (22.4, .55, .7)]   # z, setengah lebar, setengah tebal
+def _badan(k=0, m=None, lengan=True):
+    """Badan boneka dari SILUET; k = pengecilan ke dalam (untuk rongganya)."""
+    Q = [SILUET[0], *SILUET, SILUET[-1]]; H = []
+    for a, b, c, d in zip(Q, Q[1:], Q[2:], Q[3:]):
+        for i in range(5): t = i / 5; H.append(tuple(.5 * (2 * b[j] + (c[j] - a[j]) * t + (2 * a[j] - 5 * b[j] + 4 * c[j] - d[j]) * t * t + (3 * b[j] - a[j] - 3 * c[j] + d[j]) * t ** 3) for j in range(3)))
+    H.append(SILUET[-1]); n = 64; v = [(max(w - k, .05) * cos(2 * pi * i / n), max(d - k, .05) * sin(2 * pi * i / n), min(max(z, .8 + k), 22.45 - k)) for z, w, d in H for i in range(n)]
+    f = [(j * n + i, j * n + (i + 1) % n, (j + 1) * n + (i + 1) % n, (j + 1) * n + i) for j in range(len(H) - 1) for i in range(n)] + [tuple(range(n))[::-1], tuple((len(H) - 1) * n + i for i in range(n))]
+    b = [jala('badan', v, f, m)]
+    if lengan: b += [pipa([(s * 3.4, 0, 12.75), (s * 4.5, 0, 12.35), (s * 5.05, 0, 11.0), (s * 5.3, 0, 9.4), (s * 5.42, 0, 8.0)], 1.12 - k, m or mat('x', '#ffffff')) for s in (-1, 1)]
+    return b
+def torso(kulit='#e6b893', rongga='#fff1e4', y=0, tebal=.34, lengan=True):
+    """Torso boneka polos seperti alat peraga sekolah: bagian depannya dibuka sampai bidang y, rongganya dangkal, dan organ ditaruh di dalamnya (y antara -1,2 dan 1).
+    1 satuan = 4 cm pada tubuh setinggi 170 cm; tengah tubuh di x = 0, selangkangan di z = 0, potongan bawahnya di z = 0,8.
+    Letak penting (z): pusar 5,5; puncak diafragma 10; ujung bawah tulang dada 9,8; lekuk leher 14,7; jakun 16,5; dagu 17; mulut 18,2; hidung 19,2; mata 20; ubun-ubun 22,5.
+    Lebar bahu 13 (dengan lengan), pinggang 7,2, pinggul 8,8. Kiri pemilik tubuh ada di x positif."""
+    a = mat('kulit torso', kulit, .55, sss=.12, lapis=.15); b = mat('rongga torso', rongga, .8, pijar=.42)
+    o = belah(lebur(_badan(0, a, lengan), a, .14, 6, 'torso'), (0, y, 0), (0, -1, 0), a)
+    d = belah(lebur(_badan(tebal, b, lengan), b, .14, 6, 'rongga'), (0, y, 0), (0, -1, 0), b); d.scale = (1, .35, 1); d.location = (0, y * .65 - .02, 0); return o
