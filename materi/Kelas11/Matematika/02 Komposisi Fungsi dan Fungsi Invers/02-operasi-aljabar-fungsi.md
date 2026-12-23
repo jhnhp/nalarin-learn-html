@@ -76,11 +76,11 @@ Sebelum pengemudi sempat mengerem, mobil masih melaju $S(v) = v$ meter. Setelah 
 2. Pada 20 m/s, jarak berhentinya $20 + 40 =$ [[60]] m.
 3. Kecepatannya dua kali, jarak berhentinya [[3]] kali.
 ### Dari nilai fungsinya
-Diketahui $f(2) = 9$ dan $(f + g)(2) = 4$. Berapa $g(2)$?
-jawab: -5
-keliru: 5 | Periksa tandanya: 9 ditambah berapa menjadi 4?
-keliru: 13 | Angka 4 sudah hasil penjumlahannya, jadi 9 dikurangkan darinya.
-bahas: $9 + g(2) = 4$, jadi $g(2) = 4 - 9 = -5$.
+Diketahui $f(2) = -3$ dan $(f + g)(2) = 4$. Berapa $g(2)$?
+jawab: 7
+keliru: 1 | Angka 4 sudah hasil penjumlahannya. $-3$ ditambah berapa menjadi 4?
+keliru: -7 | Periksa tandanya: $-3 + (-7) = -10$, bukan 4.
+bahas: $-3 + g(2) = 4$, jadi $g(2) = 4 + 3 = 7$.
 :::
 
 ## Jebakan umum | Kurung yang hilang

@@ -76,11 +76,11 @@ Tentukan domain $\frac{f}{g}$ dengan $f(x) = \sqrt{x}$ dan $g(x) = x^2 - 25$.
 2. Pembaginya nol saat $x = 5$ atau $x =$ [[-5]].
 3. $-5$ sudah ditolak akar, jadi domainnya $x \geq 0$ kecuali $x =$ [[5]].
 ### Dari nilai fungsinya
-Diketahui $f(4) = -6$ dan $g(4) = 3$. Berapa $(f \cdot g)(4) + \left(\frac{f}{g}\right)(4)$?
-jawab: -20
-keliru: -16 | Hasil baginya $-2$, bukan 2.
-keliru: 20 | Bilangan negatif dikali positif hasilnya negatif.
-bahas: $-6 \times 3 = -18$ dan $-6 : 3 = -2$. Jumlahnya $-20$.
+Diketahui $f(4) = -6$ dan $g(4) = -3$. Berapa $(f \cdot g)(4) + \left(\frac{f}{g}\right)(4)$?
+jawab: 20
+keliru: 16 | Hasil baginya 2, bukan $-2$.
+keliru: -20 | Negatif dikali negatif hasilnya positif. Begitu juga kalau dibagi.
+bahas: $-6 \times (-3) = 18$ dan $-6 : (-3) = 2$. Jumlahnya 20.
 :::
 
 ## Jebakan umum | Disederhanakan dulu, syaratnya hilang

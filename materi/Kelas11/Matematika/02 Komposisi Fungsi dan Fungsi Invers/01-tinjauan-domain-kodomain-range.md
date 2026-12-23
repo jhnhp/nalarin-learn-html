@@ -73,13 +73,12 @@ Tentukan domain $f(x) = \sqrt{x - 1} + \frac{4}{x - 7}$.
 1. Syarat akar: $x - 1 \geq 0$, jadi $x \geq$ [[1]].
 2. Syarat pembagi: $x - 7 \neq 0$, jadi $x \neq$ [[7]].
 3. Di antara 0, 4, dan 7, yang boleh hanya [[4]].
-### Batasnya negatif
-Berapa bilangan bulat terkecil yang diterima $f(x) = \sqrt{2x + 9}$?
-jawab: -4
-keliru: -5 | $2(-5) + 9 = -1$, jadi $-5$ ditolak.
-keliru: -4,5 | Itu batasnya. Yang ditanya bilangan bulat terkecil.
-keliru: 4 | Periksa tandanya: $2x \geq -9$.
-bahas: $2x + 9 \geq 0$, jadi $x \geq -4,5$. Bilangan bulat terkecil yang memenuhi adalah $-4$.
+### Batasnya bukan bilangan bulat
+Berapa bilangan bulat terbesar yang diterima $f(x) = \sqrt{19 - 4x}$?
+jawab: 4
+keliru: 5 | $19 - 4(5) = -1$, jadi 5 ditolak.
+keliru: 4,75 | Itu batasnya. Yang ditanya bilangan bulat terbesar.
+bahas: $19 - 4x \geq 0$, jadi $x \leq 4,75$. Bilangan bulat terbesar yang memenuhi adalah 4.
 :::
 
 ## Jebakan umum | Tanda yang tidak dibalik
