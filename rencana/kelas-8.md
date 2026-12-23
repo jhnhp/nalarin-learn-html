@@ -12,7 +12,7 @@ Matematika didahulukan supaya bahan TKA SMP siap lebih awal ([keputusan 3](nalar
 |---|---|---|---:|---|
 | ☑ | 1 | Matematika 1 Bilangan Berpangkat (gambarnya masih pratinjau) | 10 | 1–44 |
 | ☑ | 2 | Matematika 4 Relasi dan Fungsi (gambarnya masih pratinjau) | 9 | 137–206 |
-| ☐ | 2 | Matematika 5 Persamaan Garis Lurus | 11 | 207–254 |
+| ☑ | 2 | Matematika 5 Persamaan Garis Lurus (gambarnya masih pratinjau) | 11 | 207–254 |
 | ☐ | 2 | Matematika 6 Statistika | 8 | 255–288 |
 | ☐ | 3 | Matematika 2 Teorema Pythagoras | 10 | 45–96 |
 | ☐ | 3 | Matematika 3 Persamaan dan Pertidaksamaan Linear | 10 | 97–136 |
@@ -72,6 +72,8 @@ Sepuluh pelajaran, soal, dan hitungannya tetap ([petanya](nalarin-learn.md#7-dua
 | 9 | Titik Potong Dua Garis | `titik-potong-dua-garis` | – | Kapan dua tarif sama mahal? |
 | 10 | Garis dalam Kehidupan | `penerapan-pgl-kontekstual` | 17, 18, 19, 20 | Arti kemiringan dan titik awal di dunia nyata |
 | 11 | Rangkuman | `ringkasan-peta-konsep` | – | – |
+
+**Gambar Blender:** 7 adegan di `contoh/blender/adegan_kelas8.py`, baru pratinjau. Render akhirnya: `python3 contoh/blender/render_akhir.py "Kelas8/Matematika/05"`, lalu `node scripts/bangun.js`.
 
 ### Matematika 6 · Statistika
 

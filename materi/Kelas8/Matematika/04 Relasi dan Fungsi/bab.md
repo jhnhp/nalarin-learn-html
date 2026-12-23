@@ -8,7 +8,7 @@ Catatan untuk penulis. Bagian ini tidak tampil di situs.
 Sumber: buku siswa Matematika Kelas VIII (Kemendikbudristek, 2022), Bab 4, halaman 137–206.
 Kuis: satu paket, 20 soal. Pembagiannya ada di baris "soal:" tiap berkas. Soal 5 (banyak fungsi) dijawab dengan rumus di pelajaran 2, dan diulang di pelajaran 6.
 
-Kekeliruan buku yang diluruskan di pelajaran:
+Kekeliruan buku yang diluruskan di pelajaran (sudah dicocokkan dengan PDF resminya):
 - Halaman 149–151: pesanan di cerita berbeda dengan pasangan berurutannya (pelajaran 1).
 - Halaman 167: anggota S tanpa pasangan ditulis 6 dan 7, seharusnya 5 dan 6 (pelajaran 2).
 - Halaman 173, Contoh 4.7: pasangannya memakai t, padahal t bukan anggota himpunan kawannya (pelajaran 2).

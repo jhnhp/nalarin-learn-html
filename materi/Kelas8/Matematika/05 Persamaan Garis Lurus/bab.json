@@ -1,376 +1,2109 @@
 {
   "title": "Persamaan Garis Lurus",
-  "summary": "Grafik persamaan garis lurus, kemiringan, menentukan persamaan garis, garis sejajar dan tegak lurus, serta penerapannya.",
+  "summary": "Grafik garis lurus, kemiringan, cara menyusun persamaan garis, garis sejajar dan tegak lurus, titik potong, serta artinya di dunia nyata.",
   "status": "lengkap",
+  "versi": 2,
   "lessons": [
     {
       "id": "bentuk-umum-grafik-pgl",
-      "title": "Bentuk Umum Persamaan Garis Lurus dan Cara Menggambar Grafiknya",
+      "title": "Persamaan Garis Lurus dan Grafiknya",
       "kind": "simulasi",
-      "duration": "12 menit",
+      "duration": "10 menit",
+      "ringkas": "Lilin yang menyala memendek sama banyak setiap jam. Kalau ujung-ujungnya dihubungkan, bentuk apa yang muncul?",
+      "pola": "matematika",
+      "skrip": "garis",
+      "soal": [
+        [
+          3,
+          6,
+          14
+        ]
+      ],
       "blocks": [
         {
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Ujung lilin yang berbaris"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 190\" role=\"img\" aria-label=\"Lilin yang sama diukur setiap jam. Tingginya 12, 10, 8, 6, lalu 4 cm. Garis putus-putus melewati semua ujungnya\"><line x1=\"30.0\" y1=\"40.0\" x2=\"330.0\" y2=\"140.0\" stroke=\"var(--w-r)\" stroke-width=\"2.6\" stroke-dasharray=\"7 5\" stroke-linecap=\"round\"/><rect x=\"46\" y=\"98\" width=\"28\" height=\"22\" rx=\"11\" fill=\"#1a1204\" fill-opacity=\".78\"/><text x=\"60\" y=\"114\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#fff\">12</text><text x=\"60\" y=\"186\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--ink)\">0 jam</text><rect x=\"106\" y=\"108\" width=\"28\" height=\"22\" rx=\"11\" fill=\"#1a1204\" fill-opacity=\".78\"/><text x=\"120\" y=\"124\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#fff\">10</text><text x=\"120\" y=\"186\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--ink)\">1 jam</text><rect x=\"166\" y=\"118\" width=\"28\" height=\"22\" rx=\"11\" fill=\"#1a1204\" fill-opacity=\".78\"/><text x=\"180\" y=\"134\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#fff\">8</text><text x=\"180\" y=\"186\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--ink)\">2 jam</text><rect x=\"226\" y=\"128\" width=\"28\" height=\"22\" rx=\"11\" fill=\"#1a1204\" fill-opacity=\".78\"/><text x=\"240\" y=\"144\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#fff\">6</text><text x=\"240\" y=\"186\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--ink)\">3 jam</text><rect x=\"286\" y=\"138\" width=\"28\" height=\"22\" rx=\"11\" fill=\"#1a1204\" fill-opacity=\".78\"/><text x=\"300\" y=\"154\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#fff\">4</text><text x=\"300\" y=\"186\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--ink)\">4 jam</text></svg>",
+          "src": "gambar/lilin-baris.webp",
+          "ukuran": [
+            1080,
+            570
+          ],
+          "caption": "Lilin yang sama, dilihat setiap jam. Angkanya tinggi dalam sentimeter (contoh)."
+        },
+        {
+          "type": "tebak",
+          "id": "lilin",
+          "question": "<p>Berapa tinggi lilin setelah 5 jam?</p>",
+          "options": [
+            "3&nbsp;cm",
+            "2&nbsp;cm",
+            "1&nbsp;cm",
+            "0&nbsp;cm"
+          ],
+          "benar": 1,
+          "terbukti": "Setiap jam lilin berkurang 2&nbsp;cm, jadi dari 4&nbsp;cm menjadi 2&nbsp;cm.",
+          "meleset": "Setiap jam lilin berkurang 2&nbsp;cm. Dari 4&nbsp;cm menjadi 2&nbsp;cm."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Titik mana yang cocok?"
+        },
+        {
+          "type": "alat",
+          "nama": "cari-titik",
+          "title": "Uji titiknya",
+          "caption": "<p>Titik \\((x, y)\\) memenuhi persamaan kalau angkanya cocok saat dimasukkan.</p>",
+          "misi": [
+            {
+              "k": "satu",
+              "t": "Temukan 4 titik yang memenuhi \\(x + y = 5\\)"
+            },
+            {
+              "k": "dua",
+              "t": "Temukan 4 titik yang memenuhi \\(y = 2x - 3\\)"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Naik sama banyak, jadi lurus"
+        },
+        {
           "type": "text",
-          "html": "<p>Persamaan seperti \\(y = 2x + 1\\) atau \\(4x - y = 5\\) disebut <b>persamaan garis lurus</b>, karena semua titik (x, y) yang memenuhinya terletak pada satu garis lurus. Bentuk umumnya:</p>\\[y = mx + c \\qquad \\text{atau} \\qquad ax + by = c\\]"
+          "html": "<p>Pada \\(y = 2x - 3\\), setiap \\(x\\) bertambah 1, \\(y\\) selalu bertambah 2. Karena langkahnya selalu sama, titik-titiknya berbaris lurus. Semua titik di garis itu memenuhi persamaannya.</p>"
         },
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Tanjakan Ekstrem Pegunungan dan Tarif Taksi Online",
-          "html": "<p>Pernahkah kamu melihat rambu lalu lintas bertuliskan 'Tanjakan Curam 12%' di jalur pegunungan? Angka persentase tersebut menunjukkan <b>Kemiringan Lereng (Gradien)</b>: setiap jalan maju mendatar 100 meter, ketinggian jalan menanjak naik 12 meter.</p><p>Prinsip garis lurus ini juga dipakai dalam tarif taksi online: tarif dasar buka pintu ditambah biaya tetap per kilometer perjalanan.</p>"
-        },
-        {
-          "type": "callout",
-          "variant": "sejarah",
-          "title": "Kilas Balik Sejarah: Seekor Lalat di Langit-Langit Kamar Tidur René Descartes",
-          "html": "<div class=\"history-meta\">\n  <span class=\"h-tag\">Tokoh: René Descartes</span>\n  <span class=\"h-tag\">Tahun: 1637 M (La Haye, Prancis)</span>\n  <span class=\"h-tag\">Krisis: Aljabar simbolik dan geometri gambar terpisah menjadi dua dunia matematika berbeda tanpa jembatan penghubung sistemik.</span>\n</div>\n<p>Konon saat berbaring lemah di ranjang kamarnya pada pagi hari, filsuf dan matematikawan Prancis <b>René Descartes</b> mengamati seekor lalat yang merayap di langit-langit kamar tidur. Descartes menyadari bahwa posisi lalat tersebut dapat dipastikan secara tunggal hanya dengan mengukur jaraknya ke dua dinding yang saling tegak lurus.</p><p>Kisah ini melahirkan <b>Sistem Koordinat Kartesius</b> dalam lampiran bukunya <i>La Géométrie</i> (1637). Untuk pertama kalinya dalam sejarah, sebuah garis lurus dapat diekspresikan sebagai persamaan aljabar sederhana: \\(y = mx + c\\).</p>"
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Dua bentuk yang sering dipakai"
         },
         {
           "type": "callout",
           "variant": "definisi",
-          "title": "Definisi Konseptual: Kemiringan Laju Perubahan Gradien & Persamaan Titik",
-          "html": "<p><b>Garis Lurus:</b> Himpunan titik-titik koordinat \\((x, y)\\) pada bidang datar yang memiliki nilai perbandingan perubahan ordinat terhadap absis (<b>Gradien / Kemiringan, \\(m\\)</b>) yang selalu tetap konstan.</p><p><b>Sifat Hubungan Dua Garis:</b></p><ul><li>Dua garis saling <b>sejajar</b> jika memiliki gradien sama besar: \\(m_1 = m_2\\).</li><li>Dua garis saling <b>tegak lurus</b> jika hasil kali kedua gradiennya bernilai \\(-1\\): \\(m_1 \\cdot m_2 = -1\\).</li></ul>"
-        },
-        {
-          "type": "callout",
-          "variant": "rumus",
-          "title": "Formulasi Utama Persamaan Garis Lurus",
-          "html": "<div class=\"fc-display\">\n\\[ y = mx + c, \\qquad m = \\frac{y_2 - y_1}{x_2 - x_1}, \\qquad y - y_1 = m(x - x_1) \\]\n</div>\n<table class=\"var-table\">\n  <thead><tr><th>Simbol</th><th>Besaran / Keterangan</th><th>Satuan / Domain</th></tr></thead>\n  <tbody>\n    <tr><td class=\"sym\"><i>m</i></td><td>Gradien kemiringan garis (tangen sudut arah terhadap sumbu X positif)</td><td class=\"unit\">bilangan real</td></tr>\n    <tr><td class=\"sym\"><i>c</i></td><td>Titik potong garis pada sumbu vertikal Y (saat x = 0)</td><td class=\"unit\">ordinat real</td></tr>\n    <tr><td class=\"sym\">\\((x_1, y_1)\\)</td><td>Koordinat titik acuan yang dilalui oleh garis lurus</td><td class=\"unit\">bidang Kartesius</td></tr>\n    <tr><td class=\"sym\">(x, y)</td><td>Koordinat sebarang titik linier sepanjang garis</td><td class=\"unit\">bidang Kartesius</td></tr>\n  </tbody>\n</table>\n<p style=\"margin-top:10px;\"><small><b>Catatan Kunci:</b> Persamaan garis yang melalui dua titik \\((x_1, y_1)\\) dan \\((x_2, y_2)\\) dirumuskan: \\(\\frac{y - y_1}{y_2 - y_1} = \\frac{x - x_1}{x_2 - x_1}\\).</small></p>"
+          "title": "Persamaan garis lurus",
+          "html": "<ul><li>Bentuk \\(y = mx + c\\), misalnya \\(y = 2x - 3\\).</li><li>Bentuk \\(ax + by = c\\), misalnya \\(x + y = 5\\).</li></ul>\n<p>Pangkat \\(x\\) dan \\(y\\) paling tinggi 1, dan keduanya tidak saling dikalikan.</p>"
         },
         {
           "type": "text",
-          "html": "<p class=\"muted\"><small>Materi bab ini disusun berdasarkan Buku Siswa <i>Matematika untuk SMP/MTs Kelas VIII</i> (Kemendikbudristek), Bab 5 Persamaan Garis Lurus.</small></p>"
+          "html": "<p>Untuk menggambar garis, dua titik sudah cukup. Yang paling mudah adalah titik potong dengan sumbu:</p>\n<ul><li>Sumbu \\(y\\): masukkan \\(x = 0\\).</li><li>Sumbu \\(x\\): masukkan \\(y = 0\\).</li></ul>"
         },
         {
-          "type": "callout",
-          "variant": "tips",
-          "title": "Cara cepat menggambar",
-          "html": "<ol><li>Cari dua titik pada garis. Paling mudah: titik potong dengan sumbu x (y = 0) dan sumbu y (x = 0).</li><li>Gambar kedua titik pada bidang koordinat.</li><li>Tarik garis lurus melalui keduanya.</li></ol>"
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 206\" role=\"img\" aria-label=\"Garis y = x + 2 melalui titik (−2, 0), (0, 2), dan (2, 4)\"><line x1=\"78.0\" y1=\"198.0\" x2=\"78.0\" y2=\"30.0\" stroke=\"var(--line-2)\" stroke-width=\"0.9\" stroke-linecap=\"round\"/><line x1=\"102.0\" y1=\"198.0\" x2=\"102.0\" y2=\"30.0\" stroke=\"var(--line-2)\" stroke-width=\"0.9\" stroke-linecap=\"round\"/><line x1=\"126.0\" y1=\"198.0\" x2=\"126.0\" y2=\"30.0\" stroke=\"var(--line-2)\" stroke-width=\"0.9\" stroke-linecap=\"round\"/><line x1=\"150.0\" y1=\"198.0\" x2=\"150.0\" y2=\"30.0\" stroke=\"var(--line-2)\" stroke-width=\"0.9\" stroke-linecap=\"round\"/><line x1=\"174.0\" y1=\"198.0\" x2=\"174.0\" y2=\"30.0\" stroke=\"var(--line-2)\" stroke-width=\"0.9\" stroke-linecap=\"round\"/><line x1=\"198.0\" y1=\"198.0\" x2=\"198.0\" y2=\"30.0\" stroke=\"var(--line-2)\" stroke-width=\"0.9\" stroke-linecap=\"round\"/><line x1=\"222.0\" y1=\"198.0\" x2=\"222.0\" y2=\"30.0\" stroke=\"var(--line-2)\" stroke-width=\"0.9\" stroke-linecap=\"round\"/><line x1=\"246.0\" y1=\"198.0\" x2=\"246.0\" y2=\"30.0\" stroke=\"var(--line-2)\" stroke-width=\"0.9\" stroke-linecap=\"round\"/><line x1=\"78.0\" y1=\"198.0\" x2=\"246.0\" y2=\"198.0\" stroke=\"var(--line-2)\" stroke-width=\"0.9\" stroke-linecap=\"round\"/><line x1=\"78.0\" y1=\"174.0\" x2=\"246.0\" y2=\"174.0\" stroke=\"var(--line-2)\" stroke-width=\"0.9\" stroke-linecap=\"round\"/><line x1=\"78.0\" y1=\"150.0\" x2=\"246.0\" y2=\"150.0\" stroke=\"var(--line-2)\" stroke-width=\"0.9\" stroke-linecap=\"round\"/><line x1=\"78.0\" y1=\"126.0\" x2=\"246.0\" y2=\"126.0\" stroke=\"var(--line-2)\" stroke-width=\"0.9\" stroke-linecap=\"round\"/><line x1=\"78.0\" y1=\"102.0\" x2=\"246.0\" y2=\"102.0\" stroke=\"var(--line-2)\" stroke-width=\"0.9\" stroke-linecap=\"round\"/><line x1=\"78.0\" y1=\"78.0\" x2=\"246.0\" y2=\"78.0\" stroke=\"var(--line-2)\" stroke-width=\"0.9\" stroke-linecap=\"round\"/><line x1=\"78.0\" y1=\"54.0\" x2=\"246.0\" y2=\"54.0\" stroke=\"var(--line-2)\" stroke-width=\"0.9\" stroke-linecap=\"round\"/><line x1=\"78.0\" y1=\"30.0\" x2=\"246.0\" y2=\"30.0\" stroke=\"var(--line-2)\" stroke-width=\"0.9\" stroke-linecap=\"round\"/><line x1=\"74.0\" y1=\"150.0\" x2=\"251.0\" y2=\"150.0\" stroke=\"var(--ink)\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><polygon points=\"258.0,150.0 248.0,155.0 248.0,145.0\" fill=\"var(--ink)\"/><line x1=\"150.0\" y1=\"202.0\" x2=\"150.0\" y2=\"25.0\" stroke=\"var(--ink)\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><polygon points=\"150.0,18.0 155.0,28.0 145.0,28.0\" fill=\"var(--ink)\"/><text x=\"266\" y=\"155\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">x</text><text x=\"161\" y=\"22\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">y</text><text x=\"78\" y=\"165\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"600\" fill=\"var(--muted)\">−3</text><text x=\"102\" y=\"165\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"600\" fill=\"var(--muted)\">−2</text><text x=\"126\" y=\"165\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"600\" fill=\"var(--muted)\">−1</text><text x=\"174\" y=\"165\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"600\" fill=\"var(--muted)\">1</text><text x=\"198\" y=\"165\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"600\" fill=\"var(--muted)\">2</text><text x=\"222\" y=\"165\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"600\" fill=\"var(--muted)\">3</text><text x=\"246\" y=\"165\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"600\" fill=\"var(--muted)\">4</text><text x=\"140\" y=\"202.5\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"600\" fill=\"var(--muted)\">−2</text><text x=\"140\" y=\"178.5\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"600\" fill=\"var(--muted)\">−1</text><text x=\"140\" y=\"130.5\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"600\" fill=\"var(--muted)\">1</text><text x=\"140\" y=\"106.5\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"600\" fill=\"var(--muted)\">2</text><text x=\"140\" y=\"82.5\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"600\" fill=\"var(--muted)\">3</text><text x=\"140\" y=\"58.5\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"600\" fill=\"var(--muted)\">4</text><text x=\"140\" y=\"34.5\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"600\" fill=\"var(--muted)\">5</text><line x1=\"66.0\" y1=\"186.0\" x2=\"229.2\" y2=\"22.8\" stroke=\"var(--w-d)\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle cx=\"102.0\" cy=\"150.0\" r=\"5.5\" fill=\"var(--w-j)\"/><text x=\"93\" y=\"141\" text-anchor=\"end\" font-size=\"13\" font-weight=\"700\" fill=\"var(--ink)\">(−2, 0)</text><circle cx=\"150.0\" cy=\"102.0\" r=\"5.5\" fill=\"var(--w-j)\"/><text x=\"161\" y=\"107\" text-anchor=\"start\" font-size=\"13\" font-weight=\"700\" fill=\"var(--ink)\">(0, 2)</text><circle cx=\"198.0\" cy=\"54.0\" r=\"5.5\" fill=\"var(--w-j)\"/><text x=\"209\" y=\"59\" text-anchor=\"start\" font-size=\"13\" font-weight=\"700\" fill=\"var(--ink)\">(2, 4)</text></svg>",
+          "caption": "Garis \\(y = x + 2\\). Titik ketiga dipakai untuk memeriksa."
         },
         {
-          "type": "callout",
-          "variant": "info",
-          "title": "Kemiringan dari persamaan",
-          "html": "<ul><li>\\(y = mx + c\\): kemiringannya langsung m.</li><li>\\(ax + by = c\\): ubah dulu ke bentuk y = …, atau pakai \\(m = -\\dfrac{a}{b}\\). Contoh: 2x + 4y = 8 memiliki m = −2/4 = −½.</li></ul>"
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Dari melihat sampai bisa sendiri",
+          "utama": true
         },
         {
-          "type": "callout",
-          "variant": "awas",
-          "title": "Kesalahan yang sering terjadi",
-          "html": "<ul><li>Menghitung Δx/Δy, padahal yang benar Δy/Δx.</li><li>Mengambil m = a pada ax + by = c tanpa mengubah ke bentuk y = ….</li><li>Lupa membalik tanda saat mencari kemiringan garis tegak lurus.</li></ul>"
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Titik potong dengan kedua sumbu",
+              "question": "<p>Tentukan titik potong garis \\(2x + 5y = 20\\) dengan kedua sumbu.</p>",
+              "steps": [
+                "<p>Sumbu \\(x\\): masukkan \\(y = 0\\). Didapat \\(2x = 20\\), jadi \\(x = 10\\). Titiknya \\((10, 0)\\).</p>",
+                "<p>Sumbu \\(y\\): masukkan \\(x = 0\\). Didapat \\(5y = 20\\), jadi \\(y = 4\\). Titiknya \\((0, 4)\\).</p>",
+                "<p>Hubungkan \\((10, 0)\\) dan \\((0, 4)\\) dengan garis lurus.</p>"
+              ]
+            },
+            {
+              "judul": "Periksa sebuah titik",
+              "question": "<p>Apakah \\((4, -1)\\) terletak pada garis \\(3x + 2y = 10\\)? Lengkapi.</p>",
+              "steps": [
+                "<p>\\(3 \\times 4 =\\) [[12]]</p>",
+                "<p>\\(2 \\times (-1) =\\) [[-2]]</p>",
+                "<p>Jumlahnya [[10]], sama dengan ruas kanan. Jadi titik itu terletak pada garis.</p>"
+              ]
+            },
+            {
+              "judul": "Giliranmu",
+              "question": "<p>Garis \\(5x - 2y = 30\\) memotong sumbu \\(y\\) di \\(y\\) berapa?</p>",
+              "jawab": "-15",
+              "keliru": [
+                {
+                  "jawab": "6",
+                  "html": "Itu titik potong dengan sumbu \\(x\\). Untuk sumbu \\(y\\), masukkan \\(x = 0\\)."
+                },
+                {
+                  "jawab": "15",
+                  "html": "Perhatikan tandanya: \\(-2y = 30\\)."
+                },
+                {
+                  "jawab": "30",
+                  "html": "Bagi dulu dengan \\(-2\\)."
+                }
+              ],
+              "bahas": "Masukkan \\(x = 0\\): \\(-2y = 30\\), jadi \\(y = -15\\)."
+            }
+          ]
         },
         {
-          "type": "sim",
-          "src": "sim/garis-mc.html",
-          "title": "Grafik y = mx + c",
-          "height": 520,
-          "caption": "Ubah m dan c. Apa pengaruh m? Apa pengaruh c? Centang <b>garis sejajar dan tegak lurus</b> dan amati kemiringan ketiga garis."
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Sumbu dan urutan tertukar"
         },
         {
-          "type": "example",
-          "title": "Contoh soal 1",
-          "question": "<p>Gambarlah grafik \\(4x - y = 5\\).</p>",
-          "steps": [
-            "Titik potong sumbu y (x = 0): \\(-y = 5\\), sehingga titik (0, −5).",
-            "Titik potong sumbu x (y = 0): \\(4x = 5\\), sehingga titik (1¼, 0).",
-            "Sebagai pemeriksaan, x = 2 memberi y = 3, jadi (2, 3) juga di garis itu.",
-            "Tarik garis melalui (0, −5) dan (2, 3)."
-          ],
-          "answer": "garis melalui (0, −5), (1¼, 0), dan (2, 3)"
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Nol dimasukkan ke huruf yang salah",
+              "salah": "Titik potong sumbu \\(y\\) dicari dengan \\(y = 0\\)",
+              "benar": "Titik potong sumbu \\(y\\) dicari dengan \\(x = 0\\)",
+              "html": "<p>Semua titik di sumbu \\(y\\) jaraknya 0 ke kanan dan ke kiri.</p>"
+            },
+            {
+              "judul": "Urutan koordinat terbalik",
+              "salah": "Garis memotong sumbu \\(y\\) di 4, ditulis \\((4, 0)\\)",
+              "benar": "Garis memotong sumbu \\(y\\) di 4, ditulis \\((0, 4)\\)",
+              "html": "<p>Bilangan pertama selalu \\(x\\).</p>"
+            }
+          ]
         },
         {
-          "type": "example",
-          "title": "Contoh soal 2",
-          "question": "<p>Tentukan persamaan garis melalui (−1, 4) dan (3, −4).</p>",
-          "steps": [
-            "\\(m = \\dfrac{-4 - 4}{3 - (-1)} = \\dfrac{-8}{4} = -2\\).",
-            "\\(y - 4 = -2(x + 1)\\), sehingga \\(y = -2x + 2\\).",
-            "Periksa dengan (3, −4): −2(3) + 2 = −4. Benar."
-          ],
-          "answer": "\\(y = -2x + 2\\)"
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Titik berikut yang terletak pada garis \\(y = 2x - 1\\) adalah ....",
+          "question": "<p>Titik yang terletak pada garis \\(y = 4 - 3x\\) adalah&nbsp;…</p>",
           "options": {
-            "A": "(1, 3)",
-            "B": "(3, 5)",
-            "C": "(0, 1)",
-            "D": "(−1, 1)"
+            "A": "\\((1, 7)\\)",
+            "B": "\\((2, -2)\\)",
+            "C": "\\((-1, 1)\\)",
+            "D": "\\((4, 0)\\)"
           },
           "answer": "B",
-          "hint": "Substitusikan x, lalu cocokkan y.",
-          "explanation": "Untuk x = 3: y = 2(3) − 1 = 5. Jadi (3, 5) terletak pada garis."
+          "hint": "Masukkan bilangan pertama sebagai \\(x\\), lalu lihat apakah hasilnya sama dengan bilangan kedua.",
+          "explanation": "\\(4 - 3 \\times 2 = -2\\), jadi \\((2, -2)\\) cocok. Untuk \\(x = 1\\) hasilnya 1, untuk \\(x = -1\\) hasilnya 7, dan untuk \\(x = 4\\) hasilnya \\(-8\\)."
         },
         {
           "type": "check",
-          "question": "Persamaan garis yang melalui (0, −1) dan tegak lurus dengan \\(y = \\tfrac{1}{2}x + 3\\) adalah ....",
+          "question": "<p>Mana yang <b>bukan</b> persamaan garis lurus?</p>",
           "options": {
-            "A": "\\(y = \\tfrac12 x - 1\\)",
-            "B": "\\(y = -2x - 1\\)",
-            "C": "\\(y = 2x - 1\\)",
-            "D": "\\(y = -\\tfrac12 x - 1\\)"
+            "A": "\\(y = 7x\\)",
+            "B": "\\(x + 6y = 0\\)",
+            "C": "\\(2y - 9 = x\\)",
+            "D": "\\(y = x^2 + 1\\)"
           },
-          "answer": "B",
-          "hint": "Kemiringan garis tegak lurus adalah kebalikan negatif dari ½.",
-          "explanation": "m = −2 dan titik potong sumbu y −1, jadi \\(y = -2x - 1\\)."
-        },
-        {
-          "type": "check",
-          "question": "Tarif air PDAM: biaya tetap Rp15.000,00 ditambah Rp4.000,00 per m³. Pada persamaan y = 4.000x + 15.000, angka 4.000 menyatakan ....",
-          "options": {
-            "A": "biaya tetap bulanan",
-            "B": "total tagihan",
-            "C": "biaya setiap 1 m³ air",
-            "D": "banyak air yang dipakai"
-          },
-          "answer": "C",
-          "hint": "Kemiringan = perubahan y untuk setiap kenaikan 1 pada x.",
-          "explanation": "4.000 adalah kemiringan: tagihan naik Rp4.000,00 untuk setiap 1 m³. 15.000 adalah biaya tetap (nilai awal)."
+          "answer": "D",
+          "hint": "Lihat pangkat \\(x\\) dan \\(y\\).",
+          "explanation": "Pada \\(y = x^2 + 1\\), pangkat \\(x\\) adalah 2. Untuk \\(x = 0, 1, 2\\) hasilnya 1, 2, 5. Kenaikannya tidak sama, jadi titiknya tidak berbaris lurus."
         }
       ]
     },
     {
       "id": "pengertian-kemiringan-gradien",
-      "title": "Konsep Kemiringan / Gradien (m = Perubahan Tegak / Perubahan Mendatar)",
-      "kind": "artikel",
-      "duration": "4 menit",
+      "title": "Kemiringan (Gradien)",
+      "kind": "simulasi",
+      "duration": "10 menit",
+      "ringkas": "Jalur kursi roda yang terlalu curam berbahaya. Seberapa curam yang masih boleh? Kemiringan memberi angkanya.",
+      "pola": "matematika",
+      "skrip": "garis",
+      "soal": [
+        [
+          5,
+          12,
+          13
+        ]
+      ],
       "blocks": [
         {
-          "type": "text",
-          "html": "<p>Jalan menanjak, atap rumah, dan tangga yang bersandar memiliki <b>kemiringan</b>. Semakin curam, semakin besar kemiringannya. Dalam matematika, kemiringan garis disebut juga <b>gradien</b> dan dilambangkan m.</p>"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Seberapa panjang jalurnya?"
         },
         {
           "type": "text",
-          "html": "<table><tr><th>Konsep</th><th>Inti</th></tr><tr><td>Persamaan garis</td><td>\\(y = mx + c\\) atau \\(ax + by = c\\).</td></tr><tr><td>Kemiringan</td><td>\\(m = \\dfrac{y_2 - y_1}{x_2 - x_1}\\); dari ax + by = c: \\(m = -\\tfrac{a}{b}\\).</td></tr><tr><td>Tanda m</td><td>positif naik, negatif turun, nol mendatar, garis tegak tidak terdefinisi.</td></tr><tr><td>Melalui satu titik</td><td>\\(y - y_1 = m(x - x_1)\\).</td></tr><tr><td>Sejajar, tegak lurus</td><td>\\(m_1 = m_2\\); \\(m_1 m_2 = -1\\).</td></tr><tr><td>Konteks</td><td>m = laju perubahan, c = nilai awal.</td></tr></table>"
+          "html": "<p>Sebuah teras tingginya 90&nbsp;cm dari tanah. Pengguna kursi roda perlu jalur miring untuk naik ke sana.</p>"
         },
         {
-          "type": "image",
-          "src": "gambar/tangga.svg",
-          "alt": "Tangga bersandar dengan tinggi 3 m dan jarak mendatar 1,5 m, kemiringannya 2",
-          "width": 520,
-          "caption": "Kemiringan tangga = tinggi : jarak mendatar."
-        },
-        {
-          "type": "image",
-          "src": "gambar/jenis-kemiringan.svg",
-          "alt": "Empat garis: naik ke kanan, turun ke kanan, mendatar, dan tegak",
-          "width": 640,
-          "caption": "Tanda kemiringan menunjukkan arah garis."
-        },
-        {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Jalan menanjak naik 15 m untuk setiap jarak mendatar 200 m. Berapa kemiringannya dalam persen?</p>",
-          "steps": [
-            "m = 15 : 200 = 0,075.",
-            "Dalam persen: 0,075 × 100% = 7,5%. Rambu jalan biasanya menulis \"tanjakan 7,5%\"."
+          "type": "tebak",
+          "id": "panjang",
+          "question": "<p>Supaya jalurnya lebih landai, apa yang harus dilakukan?</p>",
+          "options": [
+            "Jalurnya dipendekkan",
+            "Jalurnya dipanjangkan"
           ],
-          "answer": "0,075 atau 7,5%"
+          "benar": 1,
+          "terbukti": "Tinggi yang sama dibagi ke jarak yang lebih panjang.",
+          "meleset": "Kalau dipendekkan, jalurnya makin curam. Coba di alat."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Bangun jalurnya"
+        },
+        {
+          "type": "alat",
+          "nama": "jalur",
+          "title": "Jalur kursi roda",
+          "caption": "<p>Geser panjang mendatarnya dan perhatikan kemiringannya.</p>",
+          "misi": [
+            {
+              "k": "aman",
+              "t": "Buat jalur yang tidak lebih curam dari 1 : 12"
+            },
+            {
+              "k": "pendek",
+              "t": "Temukan jalur terpendek yang masih memenuhi batas itu"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Batas 1 : 12 untuk jalur di luar bangunan berasal dari <a href=\"https://spi.unej.ac.id/wp-content/uploads/2021/10/Lamp2-PermenPUPR14-2017.pdf\">Permen PUPR 14/2017, Lampiran II</a>.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Tegak dibagi mendatar"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 184\" role=\"img\" aria-label=\"Tanjakan naik 2 meter untuk jarak mendatar 5 meter. Kemiringannya 0,4\"><polygon points=\"50,150 290,150 290,54\" fill=\"var(--w-d)\" fill-opacity=\".12\"/><line x1=\"50.0\" y1=\"150.0\" x2=\"290.0\" y2=\"54.0\" stroke=\"var(--w-d)\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"50.0\" y1=\"150.0\" x2=\"290.0\" y2=\"150.0\" stroke=\"var(--w-j)\" stroke-width=\"3\" stroke-dasharray=\"7 5\" stroke-linecap=\"round\"/><line x1=\"290.0\" y1=\"150.0\" x2=\"290.0\" y2=\"54.0\" stroke=\"var(--w-s)\" stroke-width=\"3\" stroke-dasharray=\"7 5\" stroke-linecap=\"round\"/><text x=\"170\" y=\"172\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"var(--w-j)\">mendatar 5 m</text><text x=\"302\" y=\"99\" text-anchor=\"start\" font-size=\"15\" font-weight=\"800\" fill=\"var(--w-s)\">tegak</text><text x=\"302\" y=\"117\" text-anchor=\"start\" font-size=\"15\" font-weight=\"800\" fill=\"var(--w-s)\">2 m</text><text x=\"140\" y=\"58\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"var(--w-d)\">kemiringan = 2 : 5 = 0,4</text></svg>",
+          "caption": "Tanjakan ini naik 0,4&nbsp;m untuk setiap 1&nbsp;m mendatar."
+        },
+        {
+          "type": "text",
+          "html": "<p>Kemiringan menjawab satu pertanyaan: kalau maju 1 satuan mendatar, naiknya berapa? Makin besar angkanya, makin curam garisnya.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Tanda juga punya arti"
+        },
+        {
+          "type": "callout",
+          "variant": "rumus",
+          "title": "Kemiringan atau gradien",
+          "html": "\\[m = \\frac{\\text{perubahan tegak}}{\\text{perubahan mendatar}}\\]\n<p>Dalam persen, hasilnya dikalikan 100%.</p>"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 140\" role=\"img\" aria-label=\"Empat jenis kemiringan: positif naik ke kanan, negatif turun ke kanan, nol mendatar, dan garis tegak tidak punya kemiringan\"><line x1=\"12.0\" y1=\"76.0\" x2=\"80.0\" y2=\"76.0\" stroke=\"var(--line-2)\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"46.0\" y1=\"42.0\" x2=\"46.0\" y2=\"110.0\" stroke=\"var(--line-2)\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"16.0\" y1=\"102.0\" x2=\"76.0\" y2=\"50.0\" stroke=\"var(--w-d)\" stroke-width=\"3.6\" stroke-linecap=\"round\"/><text x=\"46\" y=\"24\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"var(--w-d)\">positif</text><text x=\"46\" y=\"130\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--ink)\">naik</text><line x1=\"101.0\" y1=\"76.0\" x2=\"169.0\" y2=\"76.0\" stroke=\"var(--line-2)\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"135.0\" y1=\"42.0\" x2=\"135.0\" y2=\"110.0\" stroke=\"var(--line-2)\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"105.0\" y1=\"50.0\" x2=\"165.0\" y2=\"102.0\" stroke=\"var(--w-j)\" stroke-width=\"3.6\" stroke-linecap=\"round\"/><text x=\"135\" y=\"24\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"var(--w-j)\">negatif</text><text x=\"135\" y=\"130\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--ink)\">turun</text><line x1=\"190.0\" y1=\"76.0\" x2=\"258.0\" y2=\"76.0\" stroke=\"var(--line-2)\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"224.0\" y1=\"42.0\" x2=\"224.0\" y2=\"110.0\" stroke=\"var(--line-2)\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"194.0\" y1=\"64.0\" x2=\"254.0\" y2=\"64.0\" stroke=\"var(--w-s)\" stroke-width=\"3.6\" stroke-linecap=\"round\"/><text x=\"224\" y=\"24\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"var(--w-s)\">nol</text><text x=\"224\" y=\"130\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--ink)\">mendatar</text><line x1=\"279.0\" y1=\"76.0\" x2=\"347.0\" y2=\"76.0\" stroke=\"var(--line-2)\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"313.0\" y1=\"42.0\" x2=\"313.0\" y2=\"110.0\" stroke=\"var(--line-2)\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"327.0\" y1=\"44.0\" x2=\"327.0\" y2=\"108.0\" stroke=\"var(--w-r)\" stroke-width=\"3.6\" stroke-linecap=\"round\"/><text x=\"313\" y=\"24\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"var(--w-r)\">tidak ada</text><text x=\"313\" y=\"130\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--ink)\">tegak</text></svg>",
+          "caption": "Garis dibaca dari kiri ke kanan."
+        },
+        {
+          "type": "text",
+          "html": "<ul><li>Garis mendatar tidak naik, jadi \\(m = 0\\).</li><li>Garis tegak perubahan mendatarnya 0. Pembagian dengan 0 tidak ada artinya, jadi garis tegak <b>tidak punya kemiringan</b>.</li></ul>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Dari melihat sampai bisa sendiri",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Atap rumah",
+              "question": "<p>Contoh: sebuah atap naik 1,8&nbsp;m untuk jarak mendatar 4&nbsp;m. Tentukan kemiringannya.</p>",
+              "steps": [
+                "<p>Perubahan tegaknya 1,8&nbsp;m dan perubahan mendatarnya 4&nbsp;m.</p>",
+                "<p>\\(m = \\frac{1{,}8}{4} = 0{,}45\\).</p>",
+                "<p>Artinya, setiap 1&nbsp;m mendatar, atap naik 0,45&nbsp;m, atau 45%.</p>"
+              ]
+            },
+            {
+              "judul": "Garis yang turun",
+              "question": "<p>Dari titik A ke titik B, garis bergerak 6 satuan ke kanan dan turun 3 satuan. Lengkapi.</p>",
+              "steps": [
+                "<p>Turun ditulis negatif, jadi perubahan tegaknya [[-3]].</p>",
+                "<p>Perubahan mendatarnya [[6]].</p>",
+                "<p>\\(m =\\) [[-0,5]]</p>"
+              ]
+            },
+            {
+              "judul": "Giliranmu",
+              "question": "<p>Contoh: sebuah jalan naik dengan kemiringan 8%. Berapa meter naiknya untuk jarak mendatar 350&nbsp;m?</p>",
+              "jawab": "28",
+              "satuan": "meter",
+              "keliru": [
+                {
+                  "jawab": "2800",
+                  "html": "8% berarti 8 dibagi 100, yaitu 0,08."
+                },
+                {
+                  "jawab": "43,75",
+                  "html": "Kemiringan dikali jarak mendatar, bukan jarak dibagi kemiringan."
+                },
+                {
+                  "jawab": "280",
+                  "html": "Periksa letak koma: 8% adalah 0,08, bukan 0,8."
+                }
+              ],
+              "bahas": "\\(0{,}08 \\times 350 = 28\\), jadi jalannya naik 28 meter."
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "Catatan buku",
+          "html": "<p>Halaman 227 dan 228 memakai batas kemiringan 0,15 untuk jalur kursi roda, dan menyebut 6&nbsp;m cukup untuk teras 90&nbsp;cm. Batas itu jauh lebih curam dari aturan di Indonesia. Dengan batas 1 : 12, jalurnya perlu \\(0{,}9 \\times 12 = 10{,}8\\) m.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Pembagian terbalik"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Mendatar dibagi tegak",
+              "salah": "Naik 2&nbsp;m, mendatar 5&nbsp;m, jadi \\(m = 5 : 2\\)",
+              "benar": "Naik 2&nbsp;m, mendatar 5&nbsp;m, jadi \\(m = 2 : 5\\)",
+              "html": "<p>Yang tegak selalu di atas.</p>"
+            },
+            {
+              "judul": "Nol dan tidak ada dianggap sama",
+              "salah": "Garis tegak kemiringannya 0",
+              "benar": "Garis tegak tidak punya kemiringan",
+              "html": "<p>Kemiringan 0 milik garis mendatar.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "title": "Cek Pemahaman",
-          "question": "Gradien garis yang melalui titik A(-2, 5) dan titik B(4, -7) adalah ....",
+          "question": "<p>Tanjakan P naik 3&nbsp;m untuk jarak mendatar 8&nbsp;m. Tanjakan Q naik 2&nbsp;m untuk jarak mendatar 5&nbsp;m. Manakah yang lebih curam?</p>",
           "options": {
-            "A": "-2",
-            "B": "2",
-            "C": "-1/2",
-            "D": "1/2"
+            "A": "Q, karena \\(0{,}4 &gt; 0{,}375\\)",
+            "B": "P, karena naiknya lebih tinggi",
+            "C": "P, karena jaraknya lebih panjang",
+            "D": "Sama curam"
           },
           "answer": "A",
-          "hint": "Gunakan rumus gradien m = (y2 - y1) / (x2 - x1).",
-          "explanation": "m = (-7 - 5) / (4 - (-2)) = -12 / 6 = -2."
+          "hint": "Hitung kemiringan masing-masing, jangan hanya membandingkan tingginya.",
+          "explanation": "Kemiringan P \\(3 : 8 = 0{,}375\\) dan Q \\(2 : 5 = 0{,}4\\). Q sedikit lebih curam walaupun naiknya lebih rendah."
+        },
+        {
+          "type": "check",
+          "question": "<p>Garis yang melalui \\((4, 1)\\) dan \\((4, 9)\\)&nbsp;…</p>",
+          "options": {
+            "A": "kemiringannya 0",
+            "B": "kemiringannya 8",
+            "C": "tidak punya kemiringan",
+            "D": "kemiringannya 4"
+          },
+          "answer": "C",
+          "hint": "Berapa perubahan mendatarnya?",
+          "explanation": "\\(x\\) tetap 4, jadi perubahan mendatarnya 0. Garisnya tegak dan pembagian \\(8 : 0\\) tidak ada artinya."
         }
       ]
     },
     {
       "id": "menghitung-gradien-dua-titik",
-      "title": "Menghitung Gradien Garis Melalui Dua Titik (m = (y2-y1)/(x2-x1))",
-      "kind": "latihan",
-      "duration": "2 menit",
+      "title": "Kemiringan dari Dua Titik",
+      "kind": "simulasi",
+      "duration": "9 menit",
+      "ringkas": "Dua titik sudah cukup untuk menentukan seberapa miring sebuah garis, asalkan urutannya tidak tertukar di tengah jalan.",
+      "pola": "matematika",
+      "soal": [
+        [
+          4
+        ]
+      ],
       "blocks": [
+        {
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Titik mana yang duluan?"
+        },
+        {
+          "type": "tebak",
+          "id": "urutan",
+          "question": "<p>Kemiringan garis dihitung dari P ke Q. Kalau dihitung dari Q ke P, apakah hasilnya berubah?</p>",
+          "options": [
+            "Ya, tandanya terbalik",
+            "Tidak, hasilnya sama"
+          ],
+          "benar": 1,
+          "terbukti": "Kedua selisihnya sama-sama berganti tanda, jadi hasil baginya tetap.",
+          "meleset": "Kedua selisihnya memang berganti tanda. Karena keduanya berganti, hasil baginya tetap."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Geser kedua titiknya"
+        },
+        {
+          "type": "sim",
+          "src": "sim/dua-titik.html",
+          "title": "Dua titik, satu kemiringan",
+          "height": 640,
+          "caption": "Seret kedua titiknya. Buat garis dengan kemiringan 0, lalu buat garis yang tidak punya kemiringan."
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Selisih adalah jarak yang ditempuh"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 236\" role=\"img\" aria-label=\"Dari P(2, 1) ke Q(8, 4), mendatar berubah 6 dan tegak berubah 3, jadi kemiringannya 0,5\"><line x1=\"56.0\" y1=\"225.0\" x2=\"56.0\" y2=\"51.0\" stroke=\"var(--line-2)\" stroke-width=\"0.9\" stroke-linecap=\"round\"/><line x1=\"85.0\" y1=\"225.0\" x2=\"85.0\" y2=\"51.0\" stroke=\"var(--line-2)\" stroke-width=\"0.9\" stroke-linecap=\"round\"/><line x1=\"114.0\" y1=\"225.0\" x2=\"114.0\" y2=\"51.0\" stroke=\"var(--line-2)\" stroke-width=\"0.9\" stroke-linecap=\"round\"/><line x1=\"143.0\" y1=\"225.0\" x2=\"143.0\" y2=\"51.0\" stroke=\"var(--line-2)\" stroke-width=\"0.9\" stroke-linecap=\"round\"/><line x1=\"172.0\" y1=\"225.0\" x2=\"172.0\" y2=\"51.0\" stroke=\"var(--line-2)\" stroke-width=\"0.9\" stroke-linecap=\"round\"/><line x1=\"201.0\" y1=\"225.0\" x2=\"201.0\" y2=\"51.0\" stroke=\"var(--line-2)\" stroke-width=\"0.9\" stroke-linecap=\"round\"/><line x1=\"230.0\" y1=\"225.0\" x2=\"230.0\" y2=\"51.0\" stroke=\"var(--line-2)\" stroke-width=\"0.9\" stroke-linecap=\"round\"/><line x1=\"259.0\" y1=\"225.0\" x2=\"259.0\" y2=\"51.0\" stroke=\"var(--line-2)\" stroke-width=\"0.9\" stroke-linecap=\"round\"/><line x1=\"288.0\" y1=\"225.0\" x2=\"288.0\" y2=\"51.0\" stroke=\"var(--line-2)\" stroke-width=\"0.9\" stroke-linecap=\"round\"/><line x1=\"317.0\" y1=\"225.0\" x2=\"317.0\" y2=\"51.0\" stroke=\"var(--line-2)\" stroke-width=\"0.9\" stroke-linecap=\"round\"/><line x1=\"56.0\" y1=\"225.0\" x2=\"317.0\" y2=\"225.0\" stroke=\"var(--line-2)\" stroke-width=\"0.9\" stroke-linecap=\"round\"/><line x1=\"56.0\" y1=\"196.0\" x2=\"317.0\" y2=\"196.0\" stroke=\"var(--line-2)\" stroke-width=\"0.9\" stroke-linecap=\"round\"/><line x1=\"56.0\" y1=\"167.0\" x2=\"317.0\" y2=\"167.0\" stroke=\"var(--line-2)\" stroke-width=\"0.9\" stroke-linecap=\"round\"/><line x1=\"56.0\" y1=\"138.0\" x2=\"317.0\" y2=\"138.0\" stroke=\"var(--line-2)\" stroke-width=\"0.9\" stroke-linecap=\"round\"/><line x1=\"56.0\" y1=\"109.0\" x2=\"317.0\" y2=\"109.0\" stroke=\"var(--line-2)\" stroke-width=\"0.9\" stroke-linecap=\"round\"/><line x1=\"56.0\" y1=\"80.0\" x2=\"317.0\" y2=\"80.0\" stroke=\"var(--line-2)\" stroke-width=\"0.9\" stroke-linecap=\"round\"/><line x1=\"56.0\" y1=\"51.0\" x2=\"317.0\" y2=\"51.0\" stroke=\"var(--line-2)\" stroke-width=\"0.9\" stroke-linecap=\"round\"/><line x1=\"52.0\" y1=\"196.0\" x2=\"322.0\" y2=\"196.0\" stroke=\"var(--ink)\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><polygon points=\"329.0,196.0 319.0,201.0 319.0,191.0\" fill=\"var(--ink)\"/><line x1=\"56.0\" y1=\"229.0\" x2=\"56.0\" y2=\"46.0\" stroke=\"var(--ink)\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><polygon points=\"56.0,39.0 61.0,49.0 51.0,49.0\" fill=\"var(--ink)\"/><text x=\"337\" y=\"201\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">x</text><text x=\"67\" y=\"43\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">y</text><text x=\"85\" y=\"211\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"600\" fill=\"var(--muted)\">1</text><text x=\"143\" y=\"211\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"600\" fill=\"var(--muted)\">3</text><text x=\"201\" y=\"211\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"600\" fill=\"var(--muted)\">5</text><text x=\"259\" y=\"211\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"600\" fill=\"var(--muted)\">7</text><text x=\"317\" y=\"211\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"600\" fill=\"var(--muted)\">9</text><text x=\"46\" y=\"171.5\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"600\" fill=\"var(--muted)\">1</text><text x=\"46\" y=\"142.5\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"600\" fill=\"var(--muted)\">2</text><text x=\"46\" y=\"113.5\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"600\" fill=\"var(--muted)\">3</text><text x=\"46\" y=\"84.5\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"600\" fill=\"var(--muted)\">4</text><text x=\"46\" y=\"55.5\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"600\" fill=\"var(--muted)\">5</text><line x1=\"56.0\" y1=\"196.0\" x2=\"325.7\" y2=\"61.1\" stroke=\"var(--w-d)\" stroke-width=\"3\" stroke-linecap=\"round\"/><line x1=\"114.0\" y1=\"167.0\" x2=\"288.0\" y2=\"167.0\" stroke=\"var(--w-j)\" stroke-width=\"2.6\" stroke-dasharray=\"6 5\" stroke-linecap=\"round\"/><line x1=\"288.0\" y1=\"167.0\" x2=\"288.0\" y2=\"80.0\" stroke=\"var(--w-s)\" stroke-width=\"2.6\" stroke-dasharray=\"6 5\" stroke-linecap=\"round\"/><circle cx=\"114.0\" cy=\"167.0\" r=\"5.5\" fill=\"var(--w-d)\"/><circle cx=\"288.0\" cy=\"80.0\" r=\"5.5\" fill=\"var(--w-d)\"/><text x=\"112\" y=\"155\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"var(--ink)\">P(2, 1)</text><text x=\"282\" y=\"67\" text-anchor=\"end\" font-size=\"14\" font-weight=\"800\" fill=\"var(--ink)\">Q(8, 4)</text><text x=\"192.3\" y=\"159\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"var(--w-j)\">8 − 2 = 6</text><text x=\"295\" y=\"126.4\" text-anchor=\"start\" font-size=\"14\" font-weight=\"800\" fill=\"var(--w-s)\">4 − 1</text><text x=\"295\" y=\"143.4\" text-anchor=\"start\" font-size=\"14\" font-weight=\"800\" fill=\"var(--w-s)\">= 3</text></svg>",
+          "caption": "Dari P ke Q: 6 ke kanan dan 3 ke atas."
+        },
+        {
+          "type": "text",
+          "html": "<p>Perubahan mendatar adalah selisih kedua nilai \\(x\\). Perubahan tegak adalah selisih kedua nilai \\(y\\). Jadi segitiganya tidak perlu digambar.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Selisih \\(y\\) dibagi selisih \\(x\\)"
+        },
+        {
+          "type": "callout",
+          "variant": "rumus",
+          "title": "Kemiringan garis melalui \\((x_1, y_1)\\) dan \\((x_2, y_2)\\)",
+          "html": "\\[m = \\frac{y_2 - y_1}{x_2 - x_1}\\]\n<p>Syaratnya \\(x_1 \\ne x_2\\). Kalau sama, garisnya tegak.</p>"
+        },
+        {
+          "type": "text",
+          "html": "<p>Kurangkan dengan urutan yang sama di atas dan di bawah.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Dari melihat sampai bisa sendiri",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Ada koordinat negatif",
+              "question": "<p>Tentukan kemiringan garis melalui \\((-3, 5)\\) dan \\((1, -7)\\).</p>",
+              "steps": [
+                "<p>Selisih \\(y\\): \\(-7 - 5 = -12\\).</p>",
+                "<p>Selisih \\(x\\): \\(1 - (-3) = 4\\).</p>",
+                "<p>\\(m = \\frac{-12}{4} = -3\\). Negatif, jadi garisnya turun ke kanan.</p>"
+              ]
+            },
+            {
+              "judul": "Tiga titik segaris?",
+              "question": "<p>Apakah \\((0, 1)\\), \\((4, 3)\\), dan \\((10, 6)\\) terletak pada satu garis?</p>",
+              "steps": [
+                "<p>Dari titik pertama ke kedua: \\(\\frac{3 - 1}{4 - 0} =\\) [[0,5]]</p>",
+                "<p>Dari titik kedua ke ketiga: \\(\\frac{6 - 3}{10 - 4} =\\) [[0,5]]</p>",
+                "<p>Kemiringannya sama dan titik \\((4, 3)\\) dipakai bersama. Jadi ketiganya segaris.</p>"
+              ]
+            },
+            {
+              "judul": "Giliranmu",
+              "question": "<p>Garis melalui \\((2, 3)\\) dan \\((6, k)\\) mempunyai kemiringan \\(\\frac{5}{2}\\). Berapa nilai \\(k\\)?</p>",
+              "jawab": "13",
+              "keliru": [
+                {
+                  "jawab": "10",
+                  "html": "Itu baru selisih \\(y\\)-nya. Tambahkan 3."
+                },
+                {
+                  "jawab": "7",
+                  "html": "Selisih \\(x\\) adalah 4, jadi \\(k - 3 = \\frac{5}{2} \\times 4\\)."
+                },
+                {
+                  "jawab": "-7",
+                  "html": "Urutannya sama di atas dan di bawah: \\(k - 3\\) dibagi \\(6 - 2\\)."
+                }
+              ],
+              "bahas": "\\(\\frac{k - 3}{6 - 2} = \\frac{5}{2}\\), jadi \\(k - 3 = 10\\) dan \\(k = 13\\)."
+            }
+          ]
+        },
         {
           "type": "callout",
           "variant": "info",
-          "title": "Arti m dan c dalam konteks",
-          "html": "<p>Pada \\(y = mx + c\\): <b>m</b> adalah laju perubahan (berapa y berubah untuk setiap 1 satuan x), dan <b>c</b> adalah nilai awal (nilai y ketika x = 0).</p>"
+          "title": "Catatan buku",
+          "html": "<p>Tabel 5.1 di halaman 225 menulis kemiringan garis \\(y = -2x + 6\\) sebagai \\(\\frac{8 - 0}{-1 - 2}\\), padahal hasilnya bukan \\(-2\\). Garis itu memotong sumbu \\(x\\) di \\((3, 0)\\), jadi seharusnya \\(\\frac{8 - 0}{-1 - 3} = -2\\).</p>"
         },
         {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Nilai sebuah truk baru Rp400 juta dan turun Rp30 juta setiap tahun. Tulis rumus nilai truk, lalu tentukan nilainya setelah 6 tahun.</p>",
-          "steps": [
-            "Nilai awal c = 400 dan laju m = −30 (turun), dalam juta rupiah.",
-            "V(t) = −30t + 400.",
-            "V(6) = −180 + 400 = 220 juta rupiah."
-          ],
-          "answer": "Rp220 juta"
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Urutan dan tanda"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Urutan di atas dan di bawah berbeda",
+              "salah": "Dari \\((2, 1)\\) dan \\((8, 4)\\): \\(m = \\frac{4 - 1}{2 - 8}\\)",
+              "benar": "Dari \\((2, 1)\\) dan \\((8, 4)\\): \\(m = \\frac{4 - 1}{8 - 2}\\)",
+              "html": "<p>Titik yang disebut dulu di atas, disebut dulu juga di bawah.</p>"
+            },
+            {
+              "judul": "Mengurangi bilangan negatif",
+              "salah": "\\(1 - (-3) = -2\\)",
+              "benar": "\\(1 - (-3) = 4\\)",
+              "html": "<p>Mengurangi bilangan negatif sama dengan menambah.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Kemiringan garis melalui \\((-2, -1)\\) dan \\((6, 5)\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(\\frac43\\)",
+            "B": "\\(-\\frac34\\)",
+            "C": "\\(1\\)",
+            "D": "\\(\\frac34\\)"
+          },
+          "answer": "D",
+          "hint": "Selisih \\(y\\) adalah \\(5 - (-1)\\) dan selisih \\(x\\) adalah \\(6 - (-2)\\).",
+          "explanation": "\\(m = \\frac{6}{8} = \\frac34\\). Hasil \\(\\frac43\\) muncul kalau pembagiannya terbalik."
+        },
+        {
+          "type": "check",
+          "question": "<p>Garis melalui \\((a, 2)\\) dan \\((5, 10)\\) mempunyai kemiringan 4. Nilai \\(a\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(7\\)",
+            "B": "\\(3\\)",
+            "C": "\\(2\\)",
+            "D": "\\(-3\\)"
+          },
+          "answer": "B",
+          "hint": "Perubahan tegaknya 8. Perubahan mendatarnya berapa supaya hasil baginya 4?",
+          "explanation": "\\(\\frac{10 - 2}{5 - a} = 4\\), jadi \\(5 - a = 2\\) dan \\(a = 3\\)."
         }
       ]
     },
     {
       "id": "menentukan-gradien-dari-persamaan",
-      "title": "Menentukan Gradien dari Persamaan Garis",
-      "kind": "artikel",
-      "duration": "2 menit",
+      "title": "Membaca Kemiringan dari Persamaan",
+      "kind": "simulasi",
+      "duration": "9 menit",
+      "ringkas": "Kemiringan sudah tertulis di dalam persamaannya. Kamu hanya perlu tahu bentuk yang membuatnya terlihat.",
+      "pola": "matematika",
+      "soal": [
+        [
+          1,
+          2
+        ]
+      ],
       "blocks": [
         {
-          "type": "h",
-          "text": "Coba sendiri"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Angka mana yang membuat garis miring?"
+        },
+        {
+          "type": "tebak",
+          "id": "angka",
+          "question": "<p>Pada \\(y = 5x + 2\\), angka mana yang mengatur kemiringan?</p>",
+          "options": [
+            "5",
+            "2",
+            "7"
+          ],
+          "benar": 0,
+          "terbukti": "Setiap \\(x\\) naik 1, \\(5x\\) naik 5.",
+          "meleset": "Angka 2 hanya menggeser garis ke atas. Setiap \\(x\\) naik 1, yang membuat \\(y\\) berubah adalah \\(5x\\)."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Ubah \\(m\\), lalu ubah \\(c\\)"
+        },
+        {
+          "type": "sim",
+          "src": "sim/garis-mc.html",
+          "title": "Grafik y = mx + c",
+          "height": 640,
+          "caption": "Geser \\(m\\) dan \\(c\\) satu per satu. Yang mana memutar garis, dan yang mana menggesernya?"
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "\\(m\\) memutar, \\(c\\) menggeser"
+        },
+        {
+          "type": "text",
+          "html": "<p>Saat \\(x = 0\\), bagian \\(mx\\) hilang dan tersisa \\(c\\). Jadi garis memotong sumbu \\(y\\) di \\(c\\). Setelah itu, setiap \\(x\\) naik 1, \\(y\\) berubah sebesar \\(m\\).</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Buat \\(y\\) sendirian dulu"
+        },
+        {
+          "type": "callout",
+          "variant": "rumus",
+          "title": "Membaca \\(y = mx + c\\)",
+          "html": "<ul><li>Kemiringannya \\(m\\), yaitu angka di depan \\(x\\).</li><li>Titik potong dengan sumbu \\(y\\) adalah \\((0, c)\\).</li></ul>\n<p>Syaratnya, \\(y\\) sendirian di satu ruas dan angka di depannya 1.</p>"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 184\" role=\"img\" aria-label=\"Persamaan 6x + 3y = 12 diubah menjadi 3y = −6x + 12, lalu y = −2x + 4. Kemiringannya −2 dan c = 4\"><rect x=\"60\" y=\"10\" width=\"164\" height=\"36\" rx=\"12\" fill=\"var(--ink)\" fill-opacity=\".09\" stroke=\"var(--ink)\" stroke-width=\"1.8\"/><text x=\"142\" y=\"34\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"800\" fill=\"var(--ink)\">6x + 3y = 12</text><line x1=\"142.0\" y1=\"49.0\" x2=\"142.0\" y2=\"63.0\" stroke=\"var(--ink)\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><polygon points=\"142.0,70.0 137.0,60.0 147.0,60.0\" fill=\"var(--ink)\"/><text x=\"154\" y=\"65\" text-anchor=\"start\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">pindahkan 6x</text><rect x=\"60\" y=\"72\" width=\"164\" height=\"36\" rx=\"12\" fill=\"var(--ink)\" fill-opacity=\".09\" stroke=\"var(--ink)\" stroke-width=\"1.8\"/><text x=\"142\" y=\"96\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"800\" fill=\"var(--ink)\">3y = −6x + 12</text><line x1=\"142.0\" y1=\"111.0\" x2=\"142.0\" y2=\"125.0\" stroke=\"var(--ink)\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><polygon points=\"142.0,132.0 137.0,122.0 147.0,122.0\" fill=\"var(--ink)\"/><text x=\"154\" y=\"127\" text-anchor=\"start\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">bagi semua dengan 3</text><rect x=\"60\" y=\"134\" width=\"164\" height=\"36\" rx=\"12\" fill=\"var(--w-d)\" fill-opacity=\".09\" stroke=\"var(--w-d)\" stroke-width=\"1.8\"/><text x=\"142\" y=\"158\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"800\" fill=\"var(--w-d)\">y = −2x + 4</text><text x=\"236\" y=\"150\" text-anchor=\"start\" font-size=\"15\" font-weight=\"800\" fill=\"var(--w-s)\">m = −2</text><text x=\"236\" y=\"170\" text-anchor=\"start\" font-size=\"15\" font-weight=\"800\" fill=\"var(--w-j)\">c = 4</text></svg>",
+          "caption": "Kemiringan \\(6x + 3y = 12\\) baru terlihat setelah \\(y\\) sendirian."
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Dari melihat sampai bisa sendiri",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "\\(y\\) bertanda negatif",
+              "question": "<p>Tentukan kemiringan garis \\(7x - y = 4\\).</p>",
+              "steps": [
+                "<p>Pindahkan \\(7x\\): \\(-y = -7x + 4\\).</p>",
+                "<p>Kalikan semuanya dengan \\(-1\\): \\(y = 7x - 4\\).</p>",
+                "<p>Kemiringannya 7, dan garis memotong sumbu \\(y\\) di \\(-4\\).</p>"
+              ]
+            },
+            {
+              "judul": "Hasilnya pecahan",
+              "question": "<p>Tentukan kemiringan garis \\(3x - 5y = 15\\). Lengkapi.</p>",
+              "steps": [
+                "<p>\\(-5y = -3x +\\) [[15]]</p>",
+                "<p>Bagi semua dengan \\(-5\\): \\(y = \\frac35 x -\\) [[3]]</p>",
+                "<p>Kemiringannya \\(\\frac35\\), atau [[0,6]] dalam desimal.</p>"
+              ]
+            },
+            {
+              "judul": "Giliranmu",
+              "question": "<p>Berapa kemiringan garis \\(8x + 2y - 10 = 0\\)?</p>",
+              "jawab": "-4",
+              "keliru": [
+                {
+                  "jawab": "8",
+                  "html": "\\(y\\) belum sendirian. Pindahkan \\(8x\\), lalu bagi 2."
+                },
+                {
+                  "jawab": "4",
+                  "html": "Saat \\(8x\\) pindah ruas, tandanya berubah."
+                },
+                {
+                  "jawab": "5",
+                  "html": "Itu titik potong dengan sumbu \\(y\\)."
+                }
+              ],
+              "bahas": "\\(2y = -8x + 10\\), jadi \\(y = -4x + 5\\). Kemiringannya \\(-4\\)."
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "Catatan buku",
+          "html": "<p>Langkah terakhir Contoh 5.1 di halaman 214 tertulis \\(4y = 9\\). Dari \\(-y = 9\\), kalikan kedua ruas dengan \\(-1\\), sehingga yang benar \\(y = -9\\).</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Terlalu cepat membaca"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Angka di depan \\(x\\) langsung diambil",
+              "salah": "Kemiringan \\(6x + 3y = 12\\) adalah 6",
+              "benar": "Kemiringan \\(6x + 3y = 12\\) adalah \\(-2\\)",
+              "html": "<p>Ubah dulu menjadi \\(y = -2x + 4\\).</p>"
+            },
+            {
+              "judul": "Urutan \\(y = 5 - 3x\\) menipu",
+              "salah": "Kemiringan \\(y = 5 - 3x\\) adalah 5",
+              "benar": "Kemiringan \\(y = 5 - 3x\\) adalah \\(-3\\)",
+              "html": "<p>Yang dilihat angka di depan \\(x\\), bukan angka yang ditulis pertama.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Kemiringan garis \\(4x - 6y = 9\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(4\\)",
+            "B": "\\(-\\frac23\\)",
+            "C": "\\(\\frac23\\)",
+            "D": "\\(\\frac32\\)"
+          },
+          "answer": "C",
+          "hint": "Pindahkan \\(4x\\), lalu bagi semua suku dengan \\(-6\\).",
+          "explanation": "\\(-6y = -4x + 9\\), jadi \\(y = \\frac{4}{6}x - \\frac{9}{6}\\). Kemiringannya \\(\\frac46 = \\frac23\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Garis mana yang paling curam?</p>",
+          "options": {
+            "A": "\\(y = -6x + 1\\)",
+            "B": "\\(y = 4x + 9\\)",
+            "C": "\\(x + y = 20\\)",
+            "D": "\\(2y = 10x\\)"
+          },
+          "answer": "A",
+          "hint": "Curamnya garis dilihat dari besar angkanya, tanpa memedulikan tanda.",
+          "explanation": "Kemiringannya berturut-turut \\(-6\\), \\(4\\), \\(-1\\), dan \\(5\\). Tanpa tanda, 6 yang paling besar. Tanda negatif hanya berarti garisnya turun."
         }
       ]
     },
     {
       "id": "persamaan-garis-gradien-titik",
-      "title": "Menentukan Persamaan Garis dengan Gradien m Melalui Titik (x1, y1)",
-      "kind": "latihan",
-      "duration": "2 menit",
+      "title": "Garis dari Satu Titik dan Kemiringan",
+      "kind": "simulasi",
+      "duration": "11 menit",
+      "ringkas": "Satu paku saja belum cukup menahan sebuah garis, karena garisnya masih bisa berputar. Yang menguncinya adalah kemiringan.",
+      "pola": "matematika",
+      "skrip": "garis",
+      "soal": [
+        [
+          7
+        ]
+      ],
       "blocks": [
         {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Tentukan persamaan garis lurus yang melalui titik \\(P(3, -2)\\) dan tegak lurus terhadap garis \\(2x - 4y + 8 = 0\\)!</p>",
-          "steps": [
-            "Tentukan gradien garis pertama (m₁): Ubah 2x - 4y + 8 = 0 ke bentuk y = mx + c  ⇒ 4y = 2x + 8  ⇒ y = (1/2)x + 2. Maka m₁ = 1/2.",
-            "Gunakan syarat garis saling tegak lurus: m₁ × m₂ = -1  ⇒ (1/2) × m₂ = -1  ⇒ m₂ = -2.",
-            "Gunakan rumus persamaan garis melalui titik (x₁, y₁) dengan gradien m₂: y - y₁ = m₂(x - x₁).",
-            "Substitusikan P(3, -2) dan m₂ = -2: y - (-2) = -2(x - 3)  ⇒ y + 2 = -2x + 6.",
-            "Pindahkan ke bentuk umum: 2x + y - 4 = 0 atau y = -2x + 4."
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Garis yang masih bisa berputar"
+        },
+        {
+          "type": "tebak",
+          "id": "banyak",
+          "question": "<p>Ada berapa garis lurus yang melalui satu titik?</p>",
+          "options": [
+            "1",
+            "2",
+            "Tak terhingga"
           ],
-          "answer": "Persamaan garis tersebut adalah 2x + y - 4 = 0 (atau y = -2x + 4)."
+          "benar": 2,
+          "terbukti": "Garisnya bisa diputar sesuka hati. Tiap kemiringan memberi garis yang berbeda.",
+          "meleset": "Coba putar garisnya di alat. Semua garis itu melalui paku yang sama."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Putar garis pada paku"
+        },
+        {
+          "type": "alat",
+          "nama": "paku",
+          "title": "Garis pada satu paku",
+          "caption": "<p>Pakunya di titik (2, 1). Atur kemiringannya sampai garis melewati titik jingga.</p>",
+          "misi": [
+            {
+              "k": "a",
+              "t": "Lewatkan garis ke titik A"
+            },
+            {
+              "k": "b",
+              "t": "Lewatkan garis ke titik B"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Kemiringan dihitung dari paku"
+        },
+        {
+          "type": "text",
+          "html": "<p>Ambil titik \\((x, y)\\) mana pun di garis itu. Kemiringannya dari paku \\((2, 1)\\) harus selalu \\(m\\):</p>\n\\[\\frac{y - 1}{x - 2} = m\\]\n<p>Kalikan kedua ruas dengan \\(x - 2\\), maka \\(y - 1 = m(x - 2)\\). Itulah persamaan garisnya.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Satu titik dan satu kemiringan"
+        },
+        {
+          "type": "callout",
+          "variant": "rumus",
+          "title": "Garis melalui \\((x_1, y_1)\\) dengan kemiringan \\(m\\)",
+          "html": "\\[y - y_1 = m(x - x_1)\\]"
+        },
+        {
+          "type": "text",
+          "html": "<p>Cara lain: tulis \\(y = mx + c\\), masukkan titiknya, lalu cari \\(c\\). Hasilnya sama.</p>"
+        },
+        {
+          "type": "example",
+          "title": "Cara mencari \\(c\\)",
+          "question": "<p>Tentukan persamaan garis melalui \\((4, -3)\\) dengan kemiringan 2.</p>",
+          "steps": [
+            "Tulis \\(y = 2x + c\\).",
+            "Masukkan titiknya: \\(-3 = 2 \\times 4 + c\\).",
+            "\\(-3 = 8 + c\\), jadi \\(c = -11\\).",
+            "Persamaannya \\(y = 2x - 11\\)."
+          ],
+          "answer": "\\(y = 2x - 11\\)"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Dari melihat sampai bisa sendiri",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Pakai rumus",
+              "question": "<p>Tentukan persamaan garis melalui \\((3, 4)\\) dengan kemiringan 5.</p>",
+              "steps": [
+                "<p>Masukkan ke rumus: \\(y - 4 = 5(x - 3)\\).</p>",
+                "<p>Kalikan ke dalam kurung: \\(y - 4 = 5x - 15\\).</p>",
+                "<p>Tambah 4 di kedua ruas: \\(y = 5x - 11\\).</p>",
+                "<p>Periksa: untuk \\(x = 3\\), \\(y = 15 - 11 = 4\\).</p>"
+              ]
+            },
+            {
+              "judul": "Koordinat negatif",
+              "question": "<p>Garis melalui \\((-2, 6)\\) dengan kemiringan \\(-3\\). Lengkapi \\(y = mx + c\\).</p>",
+              "steps": [
+                "<p>\\(y - 6 = -3(x + 2)\\)</p>",
+                "<p>\\(y - 6 = -3x -\\) [[6]]</p>",
+                "<p>\\(y = -3x +\\) [[0]]</p>"
+              ]
+            },
+            {
+              "judul": "Giliranmu",
+              "question": "<p>Garis dengan kemiringan \\(\\frac12\\) melalui \\((6, 5)\\). Di \\(y\\) berapa garis itu memotong sumbu \\(y\\)?</p>",
+              "jawab": "2",
+              "keliru": [
+                {
+                  "jawab": "8",
+                  "html": "Periksa tandanya: \\(5 = 3 + c\\)."
+                },
+                {
+                  "jawab": "5",
+                  "html": "Itu nilai \\(y\\) saat \\(x = 6\\), bukan saat \\(x = 0\\)."
+                },
+                {
+                  "jawab": "-1",
+                  "html": "Masukkan \\(x = 6\\) ke \\(\\frac12 x\\), hasilnya 3."
+                }
+              ],
+              "bahas": "\\(5 = \\frac12 \\times 6 + c\\), jadi \\(c = 2\\). Garisnya \\(y = \\frac12 x + 2\\)."
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "Catatan buku",
+          "html": "<p>Tabel 5.2 di halaman 229 mencantumkan garis melalui \\((1, 1)\\) dengan kemiringan 0 sebagai \\(y = -1\\). Garis itu mendatar setinggi 1, jadi yang benar \\(y = 1\\).</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Tanda di dalam kurung"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Tanda koordinat negatif",
+              "salah": "Melalui \\((-2, 6)\\): \\(y - 6 = m(x - 2)\\)",
+              "benar": "Melalui \\((-2, 6)\\): \\(y - 6 = m(x + 2)\\)",
+              "html": "<p>\\(x - (-2)\\) menjadi \\(x + 2\\).</p>"
+            },
+            {
+              "judul": "Kemiringan hanya dikalikan ke \\(x\\)",
+              "salah": "\\(5(x - 3) = 5x - 3\\)",
+              "benar": "\\(5(x - 3) = 5x - 15\\)",
+              "html": "<p>Semua yang di dalam kurung ikut dikalikan.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Persamaan garis melalui \\((5, 2)\\) dengan kemiringan \\(-1\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(y = -x - 3\\)",
+            "B": "\\(y = -x + 7\\)",
+            "C": "\\(y = -x + 3\\)",
+            "D": "\\(y = x - 3\\)"
+          },
+          "answer": "B",
+          "hint": "Masukkan \\((5, 2)\\) ke \\(y = -x + c\\).",
+          "explanation": "\\(2 = -5 + c\\), jadi \\(c = 7\\). Periksa: \\(-5 + 7 = 2\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Garis \\(y - 8 = 3(x + 4)\\) pasti melalui titik&nbsp;…</p>",
+          "options": {
+            "A": "\\((4, 8)\\)",
+            "B": "\\((4, -8)\\)",
+            "C": "\\((8, -4)\\)",
+            "D": "\\((-4, 8)\\)"
+          },
+          "answer": "D",
+          "hint": "Cocokkan dengan \\(y - y_1 = m(x - x_1)\\). Kapan isi kurungnya menjadi 0?",
+          "explanation": "\\(x + 4 = x - (-4)\\), jadi \\(x_1 = -4\\) dan \\(y_1 = 8\\). Saat \\(x = -4\\), ruas kanan 0 dan \\(y = 8\\)."
         }
       ]
     },
     {
       "id": "persamaan-garis-dua-titik",
-      "title": "Menentukan Persamaan Garis Melalui Dua Titik (x1, y1) dan (x2, y2)",
-      "kind": "artikel",
-      "duration": "2 menit",
-      "blocks": []
-    },
-    {
-      "id": "hubungan-garis-sejajar",
-      "title": "Hubungan Garis-Garis Sejajar (m1 = m2)",
+      "title": "Garis dari Dua Titik",
       "kind": "simulasi",
-      "duration": "5 menit",
+      "duration": "10 menit",
+      "ringkas": "Dua struk cucian menyimpan rahasia yang sama. Dari keduanya kamu bisa tahu harga per kilogram dan biaya antarnya.",
+      "pola": "matematika",
+      "skrip": "garis",
+      "soal": [
+        [
+          8,
+          9
+        ]
+      ],
       "blocks": [
+        {
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Bongkar tarif cucian"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 190\" role=\"img\" aria-label=\"Struk pertama: 3 kg cucian Rp20.000. Struk kedua: 5 kg cucian Rp30.000\"><text x=\"90\" y=\"162\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"var(--ink)\">3 kg</text><text x=\"90\" y=\"182\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"var(--w-d)\">Rp20.000</text><text x=\"270\" y=\"162\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"var(--ink)\">5 kg</text><text x=\"270\" y=\"182\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"var(--w-d)\">Rp30.000</text></svg>",
+          "src": "gambar/cucian.webp",
+          "ukuran": [
+            1080,
+            570
+          ],
+          "caption": "Contoh dua struk dari tempat cuci yang sama."
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Tarifnya harga per kilogram ditambah biaya antar yang tetap. Berapa masing-masing?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Lewatkan satu garis ke kedua struk"
+        },
+        {
+          "type": "alat",
+          "nama": "struk",
+          "title": "Cari tarifnya",
+          "caption": "<p>Setiap struk menjadi satu titik. Atur harga dan biaya antarnya.</p>",
+          "misi": [
+            {
+              "k": "satu",
+              "t": "Buat garis yang hanya melewati satu struk"
+            },
+            {
+              "k": "dua",
+              "t": "Buat garis yang melewati kedua struk"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Melewati satu titik bisa dengan banyak cara. Melewati keduanya hanya ada satu cara.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Selisih struk menghapus biaya antar"
+        },
+        {
+          "type": "text",
+          "html": "<p>Kedua struk sama-sama memuat biaya antar. Saat dikurangkan, biaya itu hilang. Sisanya, 2&nbsp;kg seharga 10 ribu, atau 5 ribu per kilogram. Itulah kemiringannya.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Cari \\(m\\), lalu \\(c\\)"
+        },
+        {
+          "type": "callout",
+          "variant": "rumus",
+          "title": "Garis melalui dua titik",
+          "html": "<ol><li>Hitung kemiringannya: \\(m = \\dfrac{y_2 - y_1}{x_2 - x_1}\\).</li><li>Pakai salah satu titik: \\(y - y_1 = m(x - x_1)\\).</li></ol>\n<p>Keduanya bisa ditulis sekaligus:</p>\n\\[\\frac{y - y_1}{y_2 - y_1} = \\frac{x - x_1}{x_2 - x_1}\\]"
+        },
+        {
+          "type": "text",
+          "html": "<p>Rumus gabungan ini tidak bisa dipakai kalau garisnya mendatar atau tegak, karena ada pembagian dengan 0. Garis mendatar cukup ditulis \\(y = y_1\\), dan garis tegak \\(x = x_1\\).</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Dari melihat sampai bisa sendiri",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Dua langkah",
+              "question": "<p>Tentukan persamaan garis melalui \\((2, 1)\\) dan \\((5, 10)\\).</p>",
+              "steps": [
+                "<p>\\(m = \\frac{10 - 1}{5 - 2} = 3\\).</p>",
+                "<p>Pakai \\((2, 1)\\): \\(y - 1 = 3(x - 2)\\).</p>",
+                "<p>\\(y - 1 = 3x - 6\\), jadi \\(y = 3x - 5\\).</p>",
+                "<p>Periksa titik lainnya: \\(3 \\times 5 - 5 = 10\\).</p>"
+              ]
+            },
+            {
+              "judul": "Dari titik potong sumbu",
+              "question": "<p>Garis memotong sumbu \\(x\\) di \\((6, 0)\\) dan sumbu \\(y\\) di \\((0, 2)\\). Lengkapi.</p>",
+              "steps": [
+                "<p>\\(m = \\frac{2 - 0}{0 - 6} = -\\frac13\\), dan \\(c =\\) [[2]]</p>",
+                "<p>Persamaannya \\(y = -\\frac13 x + 2\\). Kalikan semua dengan 3: \\(3y = -x +\\) [[6]]</p>",
+                "<p>Jadi \\(x + 3y =\\) [[6]]</p>"
+              ]
+            },
+            {
+              "judul": "Giliranmu",
+              "question": "<p>Garis melalui \\((-1, 7)\\) dan \\((3, -5)\\). Berapa nilai \\(y\\) di garis itu saat \\(x = 10\\)?</p>",
+              "jawab": "-26",
+              "keliru": [
+                {
+                  "jawab": "34",
+                  "html": "Garisnya turun, jadi kemiringannya \\(-3\\)."
+                },
+                {
+                  "jawab": "-30",
+                  "html": "Jangan lupa menambahkan \\(c\\)."
+                },
+                {
+                  "jawab": "-34",
+                  "html": "Periksa \\(c\\): \\(7 = -3 \\times (-1) + c\\)."
+                }
+              ],
+              "bahas": "\\(m = \\frac{-5 - 7}{3 - (-1)} = -3\\). Dari \\((-1, 7)\\), \\(7 = 3 + c\\) sehingga \\(c = 4\\). Untuk \\(x = 10\\), \\(y = -30 + 4 = -26\\)."
+            }
+          ]
+        },
         {
           "type": "callout",
           "variant": "info",
-          "title": "Konsep Esensial",
-          "html": "<p>Dua garis tidak pernah berpotongan karena memiliki kemiringan yang identik; menentukan garis sejajar garis lain melalui suatu titik.</p>"
+          "title": "Catatan buku",
+          "html": "<p>Dua baris di Tabel 5.4, halaman 241, tidak cocok dengan titiknya. Garis melalui \\((2, -4)\\) dan \\((-1, 1)\\) bukan \\(y = -3x - 2\\), tetapi \\(3y = -5x - 2\\). Garis melalui \\((-2, 2)\\) dan \\((1, 0)\\) bukan \\(y = -2x - 2\\), tetapi \\(3y = -2x + 2\\).</p>"
         },
         {
-          "type": "sim",
-          "src": "sim/dua-titik.html",
-          "title": "Kemiringan dari dua titik",
-          "height": 480,
-          "caption": "Geser A dan B. Perhatikan tanda Δx dan Δy. Buat garis mendatar dan garis tegak. Berapa kemiringannya?"
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Hanya satu titik yang diperiksa"
         },
         {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Tentukan persamaan garis yang melalui (1, 2) dan sejajar dengan \\(3x - y = 5\\).</p>",
-          "steps": [
-            "\\(3x - y = 5\\) sama dengan \\(y = 3x - 5\\), jadi m = 3.",
-            "Garis sejajar juga memiliki m = 3: \\(y - 2 = 3(x - 1)\\).",
-            "\\(y = 3x - 1\\)."
-          ],
-          "answer": "\\(y = 3x - 1\\)"
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Tidak memeriksa titik kedua",
+              "salah": "\\(y = 4x - 7\\) melalui \\((2, 1)\\) dan \\((5, 10)\\)",
+              "benar": "\\(y = 3x - 5\\) melalui \\((2, 1)\\) dan \\((5, 10)\\)",
+              "html": "<p>\\(y = 4x - 7\\) cocok untuk \\((2, 1)\\), tetapi untuk \\(x = 5\\) hasilnya 13.</p>"
+            },
+            {
+              "judul": "Selisih \\(y\\) dianggap kemiringan",
+              "salah": "Dari 3&nbsp;kg ke 5&nbsp;kg naik 10 ribu, jadi 10 ribu per kg",
+              "benar": "Dari 3&nbsp;kg ke 5&nbsp;kg naik 10 ribu, jadi 5 ribu per kg",
+              "html": "<p>Kenaikan 10 ribu itu untuk 2&nbsp;kg.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Kemiringan garis yang melalui titik (1, 2) dan (4, 11) adalah ....",
+          "question": "<p>Persamaan garis melalui \\((-2, 1)\\) dan \\((4, 4)\\) adalah&nbsp;…</p>",
           "options": {
-            "A": "3",
-            "B": "⅓",
-            "C": "−3",
-            "D": "9"
+            "A": "\\(y = \\frac12 x + 2\\)",
+            "B": "\\(y = 2x + 5\\)",
+            "C": "\\(y = \\frac12 x - 2\\)",
+            "D": "\\(y = -\\frac12 x\\)"
           },
           "answer": "A",
-          "hint": "Δy = 11 − 2, Δx = 4 − 1.",
-          "explanation": "m = 9 / 3 = 3."
+          "hint": "Kemiringannya \\(\\frac{4 - 1}{4 - (-2)}\\).",
+          "explanation": "\\(m = \\frac36 = \\frac12\\). Dari \\((4, 4)\\), \\(4 = 2 + c\\) sehingga \\(c = 2\\). Untuk \\((-2, 1)\\), \\(-1 + 2 = 1\\) juga cocok."
         },
         {
           "type": "check",
-          "question": "Kemiringan garis 3x − 6y = 12 adalah ....",
+          "question": "<p>Garis yang memotong sumbu \\(x\\) di 3 dan sumbu \\(y\\) di \\(-6\\) adalah&nbsp;…</p>",
           "options": {
-            "A": "3",
-            "B": "−½",
-            "C": "½",
-            "D": "−2"
+            "A": "\\(y = -2x - 6\\)",
+            "B": "\\(y = 3x - 6\\)",
+            "C": "\\(y = 2x - 6\\)",
+            "D": "\\(y = \\frac12 x - 6\\)"
           },
           "answer": "C",
-          "hint": "Ubah ke bentuk y = mx + c.",
-          "explanation": "−6y = −3x + 12, sehingga y = ½x − 2. Kemiringannya ½. Rumus cepat: m = −a/b = −3/(−6) = ½."
+          "hint": "Titiknya \\((3, 0)\\) dan \\((0, -6)\\).",
+          "explanation": "\\(m = \\frac{-6 - 0}{0 - 3} = 2\\) dan \\(c = -6\\). Periksa: \\(2 \\times 3 - 6 = 0\\)."
+        }
+      ]
+    },
+    {
+      "id": "hubungan-garis-sejajar",
+      "title": "Garis Sejajar",
+      "kind": "simulasi",
+      "duration": "10 menit",
+      "ringkas": "Dua rel kereta tidak pernah bertemu, sejauh apa pun memanjang. Angka apa yang harus sama supaya dua garis begitu?",
+      "pola": "matematika",
+      "skrip": "garis",
+      "soal": [
+        [
+          10,
+          15
+        ]
+      ],
+      "blocks": [
+        {
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Rel yang tidak pernah bertemu"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 140\" role=\"img\" aria-label=\"Rel dilihat dari atas. Jarak kedua batangnya sama di tiga tempat\"><line x1=\"72.0\" y1=\"46.0\" x2=\"72.0\" y2=\"94.0\" stroke=\"#fff\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><path d=\"M66 53L72 44L78 53M66 87L72 96L78 87\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><line x1=\"180.0\" y1=\"46.0\" x2=\"180.0\" y2=\"94.0\" stroke=\"#fff\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><path d=\"M174 53L180 44L186 53M174 87L180 96L186 87\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><line x1=\"288.0\" y1=\"46.0\" x2=\"288.0\" y2=\"94.0\" stroke=\"#fff\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><path d=\"M282 53L288 44L294 53M282 87L288 96L294 87\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>",
+          "src": "gambar/rel.webp",
+          "ukuran": [
+            1080,
+            420
+          ],
+          "caption": "Jarak kedua batang rel selalu sama."
+        },
+        {
+          "type": "tebak",
+          "id": "sama",
+          "question": "<p>Dua garis berbeda ditulis \\(y = mx + c\\). Supaya tidak pernah bertemu, apa yang harus sama?</p>",
+          "options": [
+            "\\(m\\) saja",
+            "\\(c\\) saja",
+            "\\(m\\) dan \\(c\\)"
+          ],
+          "benar": 0,
+          "terbukti": "Kalau miringnya sama, jaraknya tidak pernah berubah.",
+          "meleset": "Kalau \\(c\\) yang sama, keduanya bertemu di sumbu \\(y\\). Kalau keduanya sama, garisnya hanya satu. Coba di alat."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Atur garis jingga"
+        },
+        {
+          "type": "alat",
+          "nama": "sejajar",
+          "title": "Tiga kemungkinan dua garis",
+          "caption": "<p>Garis biru tetap \\(y = 0{,}5x + 1\\).</p>",
+          "misi": [
+            {
+              "k": "sejajar",
+              "t": "Buat garis jingga sejajar dengan garis biru"
+            },
+            {
+              "k": "impit",
+              "t": "Buat keduanya berimpit"
+            },
+            {
+              "k": "sumbu",
+              "t": "Buat keduanya bertemu tepat di sumbu \\(y\\)"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Naiknya sama cepat"
+        },
+        {
+          "type": "text",
+          "html": "<p>Kalau kemiringannya sama, setiap \\(x\\) naik 1 kedua garis naik sama banyak. Selisih tingginya tetap, jadi keduanya tidak pernah bertemu. Kalau berbeda, selisihnya terus berubah dan suatu saat menjadi 0.</p>"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 226\" role=\"img\" aria-label=\"Kiri: dua garis sejajar dengan kemiringan sama. Kanan: dua garis berpotongan dengan kemiringan berbeda\"><line x1=\"20.0\" y1=\"188.0\" x2=\"20.0\" y2=\"52.0\" stroke=\"var(--line-2)\" stroke-width=\"0.9\" stroke-linecap=\"round\"/><line x1=\"37.0\" y1=\"188.0\" x2=\"37.0\" y2=\"52.0\" stroke=\"var(--line-2)\" stroke-width=\"0.9\" stroke-linecap=\"round\"/><line x1=\"54.0\" y1=\"188.0\" x2=\"54.0\" y2=\"52.0\" stroke=\"var(--line-2)\" stroke-width=\"0.9\" stroke-linecap=\"round\"/><line x1=\"71.0\" y1=\"188.0\" x2=\"71.0\" y2=\"52.0\" stroke=\"var(--line-2)\" stroke-width=\"0.9\" stroke-linecap=\"round\"/><line x1=\"88.0\" y1=\"188.0\" x2=\"88.0\" y2=\"52.0\" stroke=\"var(--line-2)\" stroke-width=\"0.9\" stroke-linecap=\"round\"/><line x1=\"105.0\" y1=\"188.0\" x2=\"105.0\" y2=\"52.0\" stroke=\"var(--line-2)\" stroke-width=\"0.9\" stroke-linecap=\"round\"/><line x1=\"122.0\" y1=\"188.0\" x2=\"122.0\" y2=\"52.0\" stroke=\"var(--line-2)\" stroke-width=\"0.9\" stroke-linecap=\"round\"/><line x1=\"139.0\" y1=\"188.0\" x2=\"139.0\" y2=\"52.0\" stroke=\"var(--line-2)\" stroke-width=\"0.9\" stroke-linecap=\"round\"/><line x1=\"156.0\" y1=\"188.0\" x2=\"156.0\" y2=\"52.0\" stroke=\"var(--line-2)\" stroke-width=\"0.9\" stroke-linecap=\"round\"/><line x1=\"20.0\" y1=\"188.0\" x2=\"156.0\" y2=\"188.0\" stroke=\"var(--line-2)\" stroke-width=\"0.9\" stroke-linecap=\"round\"/><line x1=\"20.0\" y1=\"171.0\" x2=\"156.0\" y2=\"171.0\" stroke=\"var(--line-2)\" stroke-width=\"0.9\" stroke-linecap=\"round\"/><line x1=\"20.0\" y1=\"154.0\" x2=\"156.0\" y2=\"154.0\" stroke=\"var(--line-2)\" stroke-width=\"0.9\" stroke-linecap=\"round\"/><line x1=\"20.0\" y1=\"137.0\" x2=\"156.0\" y2=\"137.0\" stroke=\"var(--line-2)\" stroke-width=\"0.9\" stroke-linecap=\"round\"/><line x1=\"20.0\" y1=\"120.0\" x2=\"156.0\" y2=\"120.0\" stroke=\"var(--line-2)\" stroke-width=\"0.9\" stroke-linecap=\"round\"/><line x1=\"20.0\" y1=\"103.0\" x2=\"156.0\" y2=\"103.0\" stroke=\"var(--line-2)\" stroke-width=\"0.9\" stroke-linecap=\"round\"/><line x1=\"20.0\" y1=\"86.0\" x2=\"156.0\" y2=\"86.0\" stroke=\"var(--line-2)\" stroke-width=\"0.9\" stroke-linecap=\"round\"/><line x1=\"20.0\" y1=\"69.0\" x2=\"156.0\" y2=\"69.0\" stroke=\"var(--line-2)\" stroke-width=\"0.9\" stroke-linecap=\"round\"/><line x1=\"20.0\" y1=\"52.0\" x2=\"156.0\" y2=\"52.0\" stroke=\"var(--line-2)\" stroke-width=\"0.9\" stroke-linecap=\"round\"/><line x1=\"16.0\" y1=\"120.0\" x2=\"161.0\" y2=\"120.0\" stroke=\"var(--ink)\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><polygon points=\"168.0,120.0 158.0,125.0 158.0,115.0\" fill=\"var(--ink)\"/><line x1=\"88.0\" y1=\"192.0\" x2=\"88.0\" y2=\"47.0\" stroke=\"var(--ink)\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><polygon points=\"88.0,40.0 93.0,50.0 83.0,50.0\" fill=\"var(--ink)\"/><text x=\"176\" y=\"125\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">x</text><text x=\"99\" y=\"44\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">y</text><line x1=\"16.6\" y1=\"121.7\" x2=\"159.4\" y2=\"50.3\" stroke=\"var(--w-d)\" stroke-width=\"3\" stroke-linecap=\"round\"/><line x1=\"16.6\" y1=\"181.2\" x2=\"159.4\" y2=\"109.8\" stroke=\"var(--w-j)\" stroke-width=\"3\" stroke-linecap=\"round\"/><text x=\"88\" y=\"18\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"var(--w-s)\">Sejajar</text><line x1=\"200.0\" y1=\"188.0\" x2=\"200.0\" y2=\"52.0\" stroke=\"var(--line-2)\" stroke-width=\"0.9\" stroke-linecap=\"round\"/><line x1=\"217.0\" y1=\"188.0\" x2=\"217.0\" y2=\"52.0\" stroke=\"var(--line-2)\" stroke-width=\"0.9\" stroke-linecap=\"round\"/><line x1=\"234.0\" y1=\"188.0\" x2=\"234.0\" y2=\"52.0\" stroke=\"var(--line-2)\" stroke-width=\"0.9\" stroke-linecap=\"round\"/><line x1=\"251.0\" y1=\"188.0\" x2=\"251.0\" y2=\"52.0\" stroke=\"var(--line-2)\" stroke-width=\"0.9\" stroke-linecap=\"round\"/><line x1=\"268.0\" y1=\"188.0\" x2=\"268.0\" y2=\"52.0\" stroke=\"var(--line-2)\" stroke-width=\"0.9\" stroke-linecap=\"round\"/><line x1=\"285.0\" y1=\"188.0\" x2=\"285.0\" y2=\"52.0\" stroke=\"var(--line-2)\" stroke-width=\"0.9\" stroke-linecap=\"round\"/><line x1=\"302.0\" y1=\"188.0\" x2=\"302.0\" y2=\"52.0\" stroke=\"var(--line-2)\" stroke-width=\"0.9\" stroke-linecap=\"round\"/><line x1=\"319.0\" y1=\"188.0\" x2=\"319.0\" y2=\"52.0\" stroke=\"var(--line-2)\" stroke-width=\"0.9\" stroke-linecap=\"round\"/><line x1=\"336.0\" y1=\"188.0\" x2=\"336.0\" y2=\"52.0\" stroke=\"var(--line-2)\" stroke-width=\"0.9\" stroke-linecap=\"round\"/><line x1=\"200.0\" y1=\"188.0\" x2=\"336.0\" y2=\"188.0\" stroke=\"var(--line-2)\" stroke-width=\"0.9\" stroke-linecap=\"round\"/><line x1=\"200.0\" y1=\"171.0\" x2=\"336.0\" y2=\"171.0\" stroke=\"var(--line-2)\" stroke-width=\"0.9\" stroke-linecap=\"round\"/><line x1=\"200.0\" y1=\"154.0\" x2=\"336.0\" y2=\"154.0\" stroke=\"var(--line-2)\" stroke-width=\"0.9\" stroke-linecap=\"round\"/><line x1=\"200.0\" y1=\"137.0\" x2=\"336.0\" y2=\"137.0\" stroke=\"var(--line-2)\" stroke-width=\"0.9\" stroke-linecap=\"round\"/><line x1=\"200.0\" y1=\"120.0\" x2=\"336.0\" y2=\"120.0\" stroke=\"var(--line-2)\" stroke-width=\"0.9\" stroke-linecap=\"round\"/><line x1=\"200.0\" y1=\"103.0\" x2=\"336.0\" y2=\"103.0\" stroke=\"var(--line-2)\" stroke-width=\"0.9\" stroke-linecap=\"round\"/><line x1=\"200.0\" y1=\"86.0\" x2=\"336.0\" y2=\"86.0\" stroke=\"var(--line-2)\" stroke-width=\"0.9\" stroke-linecap=\"round\"/><line x1=\"200.0\" y1=\"69.0\" x2=\"336.0\" y2=\"69.0\" stroke=\"var(--line-2)\" stroke-width=\"0.9\" stroke-linecap=\"round\"/><line x1=\"200.0\" y1=\"52.0\" x2=\"336.0\" y2=\"52.0\" stroke=\"var(--line-2)\" stroke-width=\"0.9\" stroke-linecap=\"round\"/><line x1=\"196.0\" y1=\"120.0\" x2=\"341.0\" y2=\"120.0\" stroke=\"var(--ink)\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><polygon points=\"348.0,120.0 338.0,125.0 338.0,115.0\" fill=\"var(--ink)\"/><line x1=\"268.0\" y1=\"192.0\" x2=\"268.0\" y2=\"47.0\" stroke=\"var(--ink)\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><polygon points=\"268.0,40.0 273.0,50.0 263.0,50.0\" fill=\"var(--ink)\"/><text x=\"356\" y=\"125\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">x</text><text x=\"279\" y=\"44\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">y</text><line x1=\"196.6\" y1=\"138.7\" x2=\"339.4\" y2=\"67.3\" stroke=\"var(--w-d)\" stroke-width=\"3\" stroke-linecap=\"round\"/><line x1=\"196.6\" y1=\"57.1\" x2=\"332.6\" y2=\"193.1\" stroke=\"var(--w-j)\" stroke-width=\"3\" stroke-linecap=\"round\"/><text x=\"268\" y=\"18\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"var(--muted)\">Berpotongan</text><text x=\"88\" y=\"218\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--ink)\">m sama, c berbeda</text><text x=\"268\" y=\"218\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--ink)\">m berbeda</text></svg>",
+          "caption": "Miringnya menentukan bertemu atau tidak."
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "\\(m\\) sama, \\(c\\) berbeda"
+        },
+        {
+          "type": "callout",
+          "variant": "rumus",
+          "title": "Syarat dua garis sejajar",
+          "html": "\\[m_1 = m_2\\]\n<ul><li>\\(c_1 \\ne c_2\\): sejajar.</li><li>\\(c_1 = c_2\\): berimpit, sebenarnya satu garis.</li></ul>\n<p>Dua garis tegak juga sejajar, walaupun tidak punya kemiringan.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Dari melihat sampai bisa sendiri",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Garis sejajar melalui sebuah titik",
+              "question": "<p>Tentukan garis yang melalui \\((2, 5)\\) dan sejajar dengan \\(4x + y = 9\\).</p>",
+              "steps": [
+                "<p>Ubah bentuknya: \\(y = -4x + 9\\), jadi \\(m = -4\\).</p>",
+                "<p>Garis baru punya kemiringan sama: \\(y = -4x + c\\).</p>",
+                "<p>Masukkan \\((2, 5)\\): \\(5 = -8 + c\\), jadi \\(c = 13\\).</p>",
+                "<p>Garisnya \\(y = -4x + 13\\).</p>"
+              ]
+            },
+            {
+              "judul": "Sejajar atau tidak?",
+              "question": "<p>Periksa \\(2x - 4y = 7\\) dan \\(y = \\frac12 x + 3\\).</p>",
+              "steps": [
+                "<p>\\(-4y = -2x + 7\\), jadi kemiringannya [[0,5]].</p>",
+                "<p>Kemiringan garis kedua [[0,5]].</p>",
+                "<p>\\(c\\) garis pertama \\(-1{,}75\\) dan garis kedua [[3]]. Berbeda, jadi keduanya sejajar.</p>"
+              ]
+            },
+            {
+              "judul": "Giliranmu",
+              "question": "<p>Garis \\(kx - 3y = 6\\) sejajar dengan \\(y = 4x + 1\\). Berapa nilai \\(k\\)?</p>",
+              "jawab": "12",
+              "keliru": [
+                {
+                  "jawab": "4",
+                  "html": "Kemiringan garis pertama \\(\\frac{k}{3}\\), bukan \\(k\\)."
+                },
+                {
+                  "jawab": "-12",
+                  "html": "\\(-3y = -kx + 6\\), lalu dibagi \\(-3\\). Kemiringannya positif."
+                },
+                {
+                  "jawab": "1,33",
+                  "html": "Dari \\(\\frac{k}{3} = 4\\), kalikan kedua ruas dengan 3."
+                }
+              ],
+              "bahas": "\\(y = \\frac{k}{3}x - 2\\). Supaya sejajar, \\(\\frac{k}{3} = 4\\), jadi \\(k = 12\\)."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Bentuknya belum sama"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Membandingkan angka di depan \\(x\\) terlalu cepat",
+              "salah": "\\(2x + y = 1\\) dan \\(2x - y = 1\\) sejajar karena sama-sama \\(2x\\)",
+              "benar": "\\(2x + y = 1\\) dan \\(2x - y = 1\\) berpotongan",
+              "html": "<p>Kemiringannya \\(-2\\) dan \\(2\\).</p>"
+            },
+            {
+              "judul": "Lupa memeriksa \\(c\\)",
+              "salah": "\\(y = 3x + 1\\) dan \\(2y = 6x + 2\\) sejajar",
+              "benar": "\\(y = 3x + 1\\) dan \\(2y = 6x + 2\\) berimpit",
+              "html": "<p>Garis kedua dibagi 2 menjadi \\(y = 3x + 1\\) juga.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Garis yang sejajar dengan \\(3x + 2y = 8\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(2x + 3y = 8\\)",
+            "B": "\\(3x - 2y = 1\\)",
+            "C": "\\(y = \\frac32 x + 5\\)",
+            "D": "\\(6x + 4y = 5\\)"
+          },
+          "answer": "D",
+          "hint": "Kemiringan \\(3x + 2y = 8\\) adalah \\(-\\frac32\\).",
+          "explanation": "\\(6x + 4y = 5\\) menjadi \\(y = -\\frac32 x + \\frac54\\). Kemiringannya sama dan \\(c\\)-nya berbeda dengan 4."
+        },
+        {
+          "type": "check",
+          "question": "<p>Garis melalui \\((-3, 2)\\) dan sejajar dengan \\(y = -2x + 5\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(y = -2x - 4\\)",
+            "B": "\\(y = -2x + 8\\)",
+            "C": "\\(y = 2x + 8\\)",
+            "D": "\\(y = -2x + 2\\)"
+          },
+          "answer": "A",
+          "hint": "Masukkan \\((-3, 2)\\) ke \\(y = -2x + c\\).",
+          "explanation": "\\(2 = -2 \\times (-3) + c = 6 + c\\), jadi \\(c = -4\\)."
         }
       ]
     },
     {
       "id": "hubungan-garis-tegak-lurus",
-      "title": "Hubungan Garis-Garis Tegak Lurus (m1 · m2 = -1)",
-      "kind": "artikel",
-      "duration": "2 menit",
+      "title": "Garis Tegak Lurus",
+      "kind": "simulasi",
+      "duration": "10 menit",
+      "ringkas": "Putar sebuah garis 90 derajat. Kemiringannya bukan sekadar berganti tanda, dan segitiga kecil bisa menunjukkan kenapa.",
+      "pola": "matematika",
+      "skrip": "garis",
+      "soal": [
+        [
+          11,
+          16
+        ]
+      ],
       "blocks": [
         {
-          "type": "h",
-          "text": "Garis sejajar dan tegak lurus"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Diputar seperempat lingkaran"
+        },
+        {
+          "type": "tebak",
+          "id": "putar",
+          "question": "<p>Garis dengan kemiringan 2 diputar \\(90^\\circ\\). Berapa kemiringan barunya?</p>",
+          "options": [
+            "\\(-2\\)",
+            "\\(\\frac12\\)",
+            "\\(-\\frac12\\)"
+          ],
+          "benar": 2,
+          "terbukti": "Angkanya terbalik dan tandanya berganti.",
+          "meleset": "Yang benar \\(-\\frac12\\). Angkanya terbalik <b>dan</b> tandanya berganti. Buktikan di alat."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Putar segitiganya"
+        },
+        {
+          "type": "alat",
+          "nama": "siku",
+          "title": "Segitiga yang diputar",
+          "caption": "<p>Atur segitiga biru, lalu putar salinannya sampai \\(90^\\circ\\).</p>",
+          "misi": [
+            {
+              "k": "tiga",
+              "t": "Mulai dari kemiringan 3"
+            },
+            {
+              "k": "negatif",
+              "t": "Mulai dari kemiringan \\(-\\frac32\\)"
+            },
+            {
+              "k": "datar",
+              "t": "Mulai dari garis mendatar"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Mendatar menjadi tegak"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 196\" role=\"img\" aria-label=\"Segitiga dengan sisi mendatar 3 dan tegak 2 diputar 90 derajat menjadi mendatar −2 dan tegak 3. Kemiringannya berubah dari 2/3 menjadi −3/2\"><line x1=\"68.0\" y1=\"180.0\" x2=\"68.0\" y2=\"24.0\" stroke=\"var(--line-2)\" stroke-width=\"0.9\" stroke-linecap=\"round\"/><line x1=\"94.0\" y1=\"180.0\" x2=\"94.0\" y2=\"24.0\" stroke=\"var(--line-2)\" stroke-width=\"0.9\" stroke-linecap=\"round\"/><line x1=\"120.0\" y1=\"180.0\" x2=\"120.0\" y2=\"24.0\" stroke=\"var(--line-2)\" stroke-width=\"0.9\" stroke-linecap=\"round\"/><line x1=\"146.0\" y1=\"180.0\" x2=\"146.0\" y2=\"24.0\" stroke=\"var(--line-2)\" stroke-width=\"0.9\" stroke-linecap=\"round\"/><line x1=\"172.0\" y1=\"180.0\" x2=\"172.0\" y2=\"24.0\" stroke=\"var(--line-2)\" stroke-width=\"0.9\" stroke-linecap=\"round\"/><line x1=\"198.0\" y1=\"180.0\" x2=\"198.0\" y2=\"24.0\" stroke=\"var(--line-2)\" stroke-width=\"0.9\" stroke-linecap=\"round\"/><line x1=\"224.0\" y1=\"180.0\" x2=\"224.0\" y2=\"24.0\" stroke=\"var(--line-2)\" stroke-width=\"0.9\" stroke-linecap=\"round\"/><line x1=\"250.0\" y1=\"180.0\" x2=\"250.0\" y2=\"24.0\" stroke=\"var(--line-2)\" stroke-width=\"0.9\" stroke-linecap=\"round\"/><line x1=\"276.0\" y1=\"180.0\" x2=\"276.0\" y2=\"24.0\" stroke=\"var(--line-2)\" stroke-width=\"0.9\" stroke-linecap=\"round\"/><line x1=\"68.0\" y1=\"180.0\" x2=\"276.0\" y2=\"180.0\" stroke=\"var(--line-2)\" stroke-width=\"0.9\" stroke-linecap=\"round\"/><line x1=\"68.0\" y1=\"154.0\" x2=\"276.0\" y2=\"154.0\" stroke=\"var(--line-2)\" stroke-width=\"0.9\" stroke-linecap=\"round\"/><line x1=\"68.0\" y1=\"128.0\" x2=\"276.0\" y2=\"128.0\" stroke=\"var(--line-2)\" stroke-width=\"0.9\" stroke-linecap=\"round\"/><line x1=\"68.0\" y1=\"102.0\" x2=\"276.0\" y2=\"102.0\" stroke=\"var(--line-2)\" stroke-width=\"0.9\" stroke-linecap=\"round\"/><line x1=\"68.0\" y1=\"76.0\" x2=\"276.0\" y2=\"76.0\" stroke=\"var(--line-2)\" stroke-width=\"0.9\" stroke-linecap=\"round\"/><line x1=\"68.0\" y1=\"50.0\" x2=\"276.0\" y2=\"50.0\" stroke=\"var(--line-2)\" stroke-width=\"0.9\" stroke-linecap=\"round\"/><line x1=\"68.0\" y1=\"24.0\" x2=\"276.0\" y2=\"24.0\" stroke=\"var(--line-2)\" stroke-width=\"0.9\" stroke-linecap=\"round\"/><line x1=\"64.0\" y1=\"128.0\" x2=\"281.0\" y2=\"128.0\" stroke=\"var(--ink)\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><polygon points=\"288.0,128.0 278.0,133.0 278.0,123.0\" fill=\"var(--ink)\"/><line x1=\"172.0\" y1=\"184.0\" x2=\"172.0\" y2=\"19.0\" stroke=\"var(--ink)\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><polygon points=\"172.0,12.0 177.0,22.0 167.0,22.0\" fill=\"var(--ink)\"/><text x=\"296\" y=\"133\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">x</text><text x=\"183\" y=\"16\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">y</text><text x=\"68\" y=\"143\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"600\" fill=\"var(--muted)\">−4</text><text x=\"94\" y=\"143\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"600\" fill=\"var(--muted)\">−3</text><text x=\"120\" y=\"143\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"600\" fill=\"var(--muted)\">−2</text><text x=\"146\" y=\"143\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"600\" fill=\"var(--muted)\">−1</text><text x=\"198\" y=\"143\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"600\" fill=\"var(--muted)\">1</text><text x=\"224\" y=\"143\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"600\" fill=\"var(--muted)\">2</text><text x=\"250\" y=\"143\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"600\" fill=\"var(--muted)\">3</text><text x=\"276\" y=\"143\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"600\" fill=\"var(--muted)\">4</text><polygon points=\"172,128 250,128 250,76\" fill=\"var(--w-d)\" fill-opacity=\".16\"/><polygon points=\"172,128 172,50 120,50\" fill=\"var(--w-j)\" fill-opacity=\".2\"/><line x1=\"104.4\" y1=\"173.1\" x2=\"276.0\" y2=\"58.7\" stroke=\"var(--w-d)\" stroke-width=\"3\" stroke-linecap=\"round\"/><line x1=\"203.2\" y1=\"174.8\" x2=\"107.0\" y2=\"30.5\" stroke=\"var(--w-j)\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M181.1 121.9L175.0 112.9L165.9 118.9\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"2\"/><text x=\"213.6\" y=\"158\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"var(--w-d)\">3</text><text x=\"260\" y=\"105.9\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"var(--w-d)\">2</text><text x=\"182\" y=\"73.4\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"var(--w-j)\">3</text><text x=\"146\" y=\"44\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"var(--w-j)\">2</text><text x=\"282\" y=\"52.66666666666667\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"var(--w-d)\">m = 2/3</text><text x=\"101.8\" y=\"39.60000000000001\" text-anchor=\"end\" font-size=\"14\" font-weight=\"800\" fill=\"var(--w-j)\">m = −3/2</text></svg>",
+          "caption": "Sisi mendatar 3 menjadi sisi tegak 3. Sisi tegak 2 menjadi mendatar 2 ke kiri."
         },
         {
           "type": "text",
-          "html": "<p>Banyak hubungan sehari-hari berbentuk garis lurus: nilai truk yang turun dengan jumlah tetap setiap tahun, tarif air yang terdiri atas biaya tetap dan biaya per meter kubik, atau suhu yang naik secara teratur.</p>"
+          "html": "<p>Sisi mendatar dan sisi tegak bertukar peran, jadi pecahannya terbalik. Salah satu arahnya juga berbalik, jadi tandanya berganti. Dari \\(\\frac{2}{3}\\) menjadi \\(-\\frac{3}{2}\\).</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Hasil kalinya \\(-1\\)"
+        },
+        {
+          "type": "callout",
+          "variant": "rumus",
+          "title": "Syarat dua garis tegak lurus",
+          "html": "\\[m_1 \\times m_2 = -1\\]\n\\[m_2 = -\\frac{1}{m_1}\\]\n<p>Garis mendatar tegak lurus dengan garis tegak. Rumus ini tidak dipakai untuk pasangan itu, karena garis tegak tidak punya kemiringan.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Dari melihat sampai bisa sendiri",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Garis tegak lurus melalui sebuah titik",
+              "question": "<p>Tentukan garis melalui \\((6, 1)\\) yang tegak lurus dengan \\(y = 3x - 4\\).</p>",
+              "steps": [
+                "<p>Kemiringan garis yang diketahui 3, jadi kemiringan garis baru \\(-\\frac13\\).</p>",
+                "<p>Tulis \\(y = -\\frac13 x + c\\) dan masukkan \\((6, 1)\\).</p>",
+                "<p>\\(1 = -2 + c\\), jadi \\(c = 3\\).</p>",
+                "<p>Garisnya \\(y = -\\frac13 x + 3\\).</p>"
+              ]
+            },
+            {
+              "judul": "Periksa sudutnya",
+              "question": "<p>Diketahui \\(A(1, 2)\\), \\(B(5, 4)\\), dan \\(C(3, 8)\\). Apakah sudut di \\(B\\) siku-siku?</p>",
+              "steps": [
+                "<p>Kemiringan \\(AB\\): \\(\\frac{4 - 2}{5 - 1} =\\) [[0,5]]</p>",
+                "<p>Kemiringan \\(BC\\): \\(\\frac{8 - 4}{3 - 5} =\\) [[-2]]</p>",
+                "<p>Hasil kalinya [[-1]], jadi \\(AB\\) dan \\(BC\\) tegak lurus. Sudut \\(B\\) siku-siku.</p>"
+              ]
+            },
+            {
+              "judul": "Giliranmu",
+              "question": "<p>Garis \\(5x + ky = 10\\) tegak lurus dengan \\(y = \\frac35 x\\). Berapa nilai \\(k\\)?</p>",
+              "jawab": "3",
+              "keliru": [
+                {
+                  "jawab": "-3",
+                  "html": "Kemiringan garis pertama \\(-\\frac{5}{k}\\). Tandanya sudah negatif."
+                },
+                {
+                  "jawab": "25",
+                  "html": "Hasil kali kedua kemiringan harus \\(-1\\), bukan \\(\\frac{3}{25}\\)."
+                },
+                {
+                  "jawab": "0,33",
+                  "html": "Dari \\(\\frac{5}{k} = \\frac{5}{3}\\), didapat \\(k = 3\\)."
+                }
+              ],
+              "bahas": "Garis kedua punya kemiringan \\(\\frac35\\), jadi garis pertama harus \\(-\\frac53\\). Kemiringan \\(5x + ky = 10\\) adalah \\(-\\frac{5}{k}\\), sehingga \\(k = 3\\)."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Hanya satu yang diubah"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Hanya tandanya yang diganti",
+              "salah": "Garis yang tegak lurus dengan \\(m = 4\\) punya \\(m = -4\\)",
+              "benar": "Garis yang tegak lurus dengan \\(m = 4\\) punya \\(m = -\\frac14\\)",
+              "html": "<p>\\(4 \\times (-4) = -16\\), bukan \\(-1\\).</p>"
+            },
+            {
+              "judul": "Hanya pecahannya yang dibalik",
+              "salah": "Garis yang tegak lurus dengan \\(m = \\frac25\\) punya \\(m = \\frac52\\)",
+              "benar": "Garis yang tegak lurus dengan \\(m = \\frac25\\) punya \\(m = -\\frac52\\)",
+              "html": "<p>Dua garis yang sama-sama naik ke kanan tidak mungkin tegak lurus.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Garis yang tegak lurus dengan \\(x - 4y = 8\\) mempunyai kemiringan&nbsp;…</p>",
+          "options": {
+            "A": "\\(\\frac14\\)",
+            "B": "\\(4\\)",
+            "C": "\\(-4\\)",
+            "D": "\\(-\\frac14\\)"
+          },
+          "answer": "C",
+          "hint": "Cari dulu kemiringan \\(x - 4y = 8\\).",
+          "explanation": "\\(y = \\frac14 x - 2\\), jadi kemiringannya \\(\\frac14\\). Garis yang tegak lurus punya \\(m = -4\\), karena \\(\\frac14 \\times (-4) = -1\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Garis \\(k\\) melalui \\((0, 3)\\) dan \\((2, 9)\\). Garis yang tegak lurus dengan \\(k\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(y = 3x + 1\\)",
+            "B": "\\(x + 3y = 6\\)",
+            "C": "\\(y = -3x + 2\\)",
+            "D": "\\(x - 3y = 6\\)"
+          },
+          "answer": "B",
+          "hint": "Kemiringan \\(k\\) adalah \\(\\frac{9 - 3}{2 - 0}\\).",
+          "explanation": "Kemiringan \\(k\\) adalah 3, jadi yang dicari \\(-\\frac13\\). \\(x + 3y = 6\\) menjadi \\(y = -\\frac13 x + 2\\)."
         }
       ]
     },
     {
       "id": "titik-potong-dua-garis",
-      "title": "Menentukan Titik Potong Dua Garis Lurus",
-      "kind": "artikel",
-      "duration": "2 menit",
+      "title": "Titik Potong Dua Garis",
+      "kind": "simulasi",
+      "duration": "9 menit",
+      "ringkas": "Dua tempat sewa sepeda memasang tarif berbeda. Pada jam ke berapa biayanya sama? Jawabannya ada di pertemuan dua garis.",
+      "pola": "matematika",
+      "skrip": "garis",
       "blocks": [
         {
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Biru atau jingga?"
+        },
+        {
+          "type": "text",
+          "html": "<p>Contoh tarif: sepeda biru Rp6.000 per jam ditambah Rp2.000. Sepeda jingga Rp4.000 per jam ditambah Rp10.000.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Untuk sewa sebentar pilih yang mana? Kalau sewa seharian?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Geser lama sewanya"
+        },
+        {
+          "type": "alat",
+          "nama": "dua-tarif",
+          "title": "Kapan sama mahal?",
+          "caption": "<p>Lihat jarak kedua titik saat waktunya digeser.</p>",
+          "misi": [
+            {
+              "k": "sama",
+              "t": "Temukan lama sewa yang biayanya sama"
+            },
+            {
+              "k": "jingga",
+              "t": "Temukan lama sewa yang lebih murah dengan sepeda jingga"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Satu titik, dua persamaan"
+        },
+        {
+          "type": "text",
+          "html": "<p>Titik potong terletak di kedua garis. Jadi \\(x\\) dan \\(y\\)-nya memenuhi kedua persamaan sekaligus. Di titik itu, ruas kanan keduanya pasti sama besar.</p>"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 214\" role=\"img\" aria-label=\"Garis y = x + 1 dan y = 5 − x berpotongan di titik (2, 3)\"><line x1=\"60.0\" y1=\"195.0\" x2=\"60.0\" y2=\"45.0\" stroke=\"var(--line-2)\" stroke-width=\"0.9\" stroke-linecap=\"round\"/><line x1=\"85.0\" y1=\"195.0\" x2=\"85.0\" y2=\"45.0\" stroke=\"var(--line-2)\" stroke-width=\"0.9\" stroke-linecap=\"round\"/><line x1=\"110.0\" y1=\"195.0\" x2=\"110.0\" y2=\"45.0\" stroke=\"var(--line-2)\" stroke-width=\"0.9\" stroke-linecap=\"round\"/><line x1=\"135.0\" y1=\"195.0\" x2=\"135.0\" y2=\"45.0\" stroke=\"var(--line-2)\" stroke-width=\"0.9\" stroke-linecap=\"round\"/><line x1=\"160.0\" y1=\"195.0\" x2=\"160.0\" y2=\"45.0\" stroke=\"var(--line-2)\" stroke-width=\"0.9\" stroke-linecap=\"round\"/><line x1=\"185.0\" y1=\"195.0\" x2=\"185.0\" y2=\"45.0\" stroke=\"var(--line-2)\" stroke-width=\"0.9\" stroke-linecap=\"round\"/><line x1=\"210.0\" y1=\"195.0\" x2=\"210.0\" y2=\"45.0\" stroke=\"var(--line-2)\" stroke-width=\"0.9\" stroke-linecap=\"round\"/><line x1=\"235.0\" y1=\"195.0\" x2=\"235.0\" y2=\"45.0\" stroke=\"var(--line-2)\" stroke-width=\"0.9\" stroke-linecap=\"round\"/><line x1=\"260.0\" y1=\"195.0\" x2=\"260.0\" y2=\"45.0\" stroke=\"var(--line-2)\" stroke-width=\"0.9\" stroke-linecap=\"round\"/><line x1=\"285.0\" y1=\"195.0\" x2=\"285.0\" y2=\"45.0\" stroke=\"var(--line-2)\" stroke-width=\"0.9\" stroke-linecap=\"round\"/><line x1=\"60.0\" y1=\"195.0\" x2=\"285.0\" y2=\"195.0\" stroke=\"var(--line-2)\" stroke-width=\"0.9\" stroke-linecap=\"round\"/><line x1=\"60.0\" y1=\"170.0\" x2=\"285.0\" y2=\"170.0\" stroke=\"var(--line-2)\" stroke-width=\"0.9\" stroke-linecap=\"round\"/><line x1=\"60.0\" y1=\"145.0\" x2=\"285.0\" y2=\"145.0\" stroke=\"var(--line-2)\" stroke-width=\"0.9\" stroke-linecap=\"round\"/><line x1=\"60.0\" y1=\"120.0\" x2=\"285.0\" y2=\"120.0\" stroke=\"var(--line-2)\" stroke-width=\"0.9\" stroke-linecap=\"round\"/><line x1=\"60.0\" y1=\"95.0\" x2=\"285.0\" y2=\"95.0\" stroke=\"var(--line-2)\" stroke-width=\"0.9\" stroke-linecap=\"round\"/><line x1=\"60.0\" y1=\"70.0\" x2=\"285.0\" y2=\"70.0\" stroke=\"var(--line-2)\" stroke-width=\"0.9\" stroke-linecap=\"round\"/><line x1=\"60.0\" y1=\"45.0\" x2=\"285.0\" y2=\"45.0\" stroke=\"var(--line-2)\" stroke-width=\"0.9\" stroke-linecap=\"round\"/><line x1=\"56.0\" y1=\"170.0\" x2=\"290.0\" y2=\"170.0\" stroke=\"var(--ink)\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><polygon points=\"297.0,170.0 287.0,175.0 287.0,165.0\" fill=\"var(--ink)\"/><line x1=\"110.0\" y1=\"199.0\" x2=\"110.0\" y2=\"40.0\" stroke=\"var(--ink)\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><polygon points=\"110.0,33.0 115.0,43.0 105.0,43.0\" fill=\"var(--ink)\"/><text x=\"305\" y=\"175\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">x</text><text x=\"121\" y=\"37\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">y</text><text x=\"60\" y=\"185\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"600\" fill=\"var(--muted)\">−2</text><text x=\"85\" y=\"185\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"600\" fill=\"var(--muted)\">−1</text><text x=\"135\" y=\"185\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"600\" fill=\"var(--muted)\">1</text><text x=\"160\" y=\"185\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"600\" fill=\"var(--muted)\">2</text><text x=\"185\" y=\"185\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"600\" fill=\"var(--muted)\">3</text><text x=\"210\" y=\"185\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"600\" fill=\"var(--muted)\">4</text><text x=\"235\" y=\"185\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"600\" fill=\"var(--muted)\">5</text><text x=\"260\" y=\"185\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"600\" fill=\"var(--muted)\">6</text><text x=\"285\" y=\"185\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"600\" fill=\"var(--muted)\">7</text><text x=\"100\" y=\"149.5\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"600\" fill=\"var(--muted)\">1</text><text x=\"100\" y=\"124.5\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"600\" fill=\"var(--muted)\">2</text><text x=\"100\" y=\"99.5\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"600\" fill=\"var(--muted)\">3</text><text x=\"100\" y=\"74.5\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"600\" fill=\"var(--muted)\">4</text><text x=\"100\" y=\"49.5\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"600\" fill=\"var(--muted)\">5</text><line x1=\"75.0\" y1=\"180.0\" x2=\"217.5\" y2=\"37.5\" stroke=\"var(--w-d)\" stroke-width=\"3\" stroke-linecap=\"round\"/><line x1=\"102.5\" y1=\"37.5\" x2=\"265.0\" y2=\"200.0\" stroke=\"var(--w-j)\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle cx=\"160.0\" cy=\"95.0\" r=\"7\" fill=\"var(--w-r)\"/><text x=\"174\" y=\"100\" text-anchor=\"start\" font-size=\"15\" font-weight=\"800\" fill=\"var(--w-r)\">(2, 3)</text><text x=\"224.0\" y=\"42.500000000000014\" text-anchor=\"start\" font-size=\"14\" font-weight=\"800\" fill=\"var(--w-d)\">y = x + 1</text><text x=\"233.0\" y=\"150.0\" text-anchor=\"start\" font-size=\"14\" font-weight=\"800\" fill=\"var(--w-j)\">y = 5 − x</text></svg>",
+          "caption": "Titik \\((2, 3)\\) cocok untuk kedua persamaan."
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Samakan ruas kanannya"
+        },
+        {
           "type": "callout",
-          "variant": "info",
-          "title": "Konsep Esensial",
-          "html": "<p>Penyelesaian aljabar titik potong sebagai solusi persekutuan (pengantar SPLDV).</p>"
+          "variant": "rumus",
+          "title": "Titik potong \\(y = m_1x + c_1\\) dan \\(y = m_2x + c_2\\)",
+          "html": "<ol><li>Samakan: \\(m_1x + c_1 = m_2x + c_2\\).</li><li>Selesaikan untuk \\(x\\).</li><li>Masukkan \\(x\\) ke salah satu persamaan untuk mendapat \\(y\\).</li></ol>\n<p>Titik potongnya hanya satu kalau \\(m_1 \\ne m_2\\).</p>"
+        },
+        {
+          "type": "text",
+          "html": "<p>Kalau salah satu persamaan belum berbentuk \\(y = \\dots\\), ubah dulu atau gantikan \\(y\\) langsung.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Dari melihat sampai bisa sendiri",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Kedua ruas disamakan",
+              "question": "<p>Tentukan titik potong \\(y = 3x - 4\\) dan \\(y = x + 6\\).</p>",
+              "steps": [
+                "<p>\\(3x - 4 = x + 6\\).</p>",
+                "<p>\\(2x = 10\\), jadi \\(x = 5\\).</p>",
+                "<p>\\(y = 5 + 6 = 11\\).</p>",
+                "<p>Periksa di garis lain: \\(3 \\times 5 - 4 = 11\\). Titiknya \\((5, 11)\\).</p>"
+              ]
+            },
+            {
+              "judul": "Gantikan \\(y\\)",
+              "question": "<p>Tentukan titik potong \\(y = 2x + 1\\) dan \\(3x + y = 16\\). Lengkapi.</p>",
+              "steps": [
+                "<p>Ganti \\(y\\): \\(3x + 2x + 1 = 16\\).</p>",
+                "<p>\\(5x =\\) [[15]], jadi \\(x =\\) [[3]]</p>",
+                "<p>\\(y = 2 \\times 3 + 1 =\\) [[7]]</p>"
+              ]
+            },
+            {
+              "judul": "Giliranmu",
+              "question": "<p>Garis \\(y = -x + 9\\) dan \\(y = \\frac12 x + 3\\) berpotongan. Berapa nilai \\(y\\) di titik potongnya?</p>",
+              "jawab": "5",
+              "keliru": [
+                {
+                  "jawab": "4",
+                  "html": "Itu nilai \\(x\\). Masukkan ke salah satu persamaan."
+                },
+                {
+                  "jawab": "13",
+                  "html": "Periksa: \\(y = -4 + 9\\)."
+                },
+                {
+                  "jawab": "6",
+                  "html": "Kumpulkan \\(x\\): \\(1{,}5x = 6\\)."
+                }
+              ],
+              "bahas": "\\(-x + 9 = \\frac12 x + 3\\), jadi \\(6 = 1{,}5x\\) dan \\(x = 4\\). Lalu \\(y = -4 + 9 = 5\\)."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Berhenti di \\(x\\)"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Hanya menulis \\(x\\)",
+              "salah": "Titik potong \\(y = 3x - 4\\) dan \\(y = x + 6\\) adalah 5",
+              "benar": "Titik potong \\(y = 3x - 4\\) dan \\(y = x + 6\\) adalah \\((5, 11)\\)",
+              "html": "<p>Sebuah titik butuh dua bilangan.</p>"
+            },
+            {
+              "judul": "Hanya memeriksa satu garis",
+              "salah": "\\((1, 7)\\) titik potongnya, karena cocok dengan \\(y = x + 6\\)",
+              "benar": "\\((1, 7)\\) bukan titik potongnya, karena \\(3 \\times 1 - 4 = -1\\)",
+              "html": "<p>Titik potong harus memenuhi kedua persamaan.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Titik potong garis \\(y = 4x - 1\\) dan \\(y = 2x + 5\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\((3, 11)\\)",
+            "B": "\\((2, 7)\\)",
+            "C": "\\((3, 5)\\)",
+            "D": "\\((1, 7)\\)"
+          },
+          "answer": "A",
+          "hint": "Samakan kedua ruas kanannya.",
+          "explanation": "\\(4x - 1 = 2x + 5\\), jadi \\(2x = 6\\) dan \\(x = 3\\). Lalu \\(y = 4 \\times 3 - 1 = 11\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Garis \\(y = 2x + 3\\) dan \\(4x - 2y = 1\\)&nbsp;…</p>",
+          "options": {
+            "A": "berpotongan di satu titik",
+            "B": "berimpit",
+            "C": "tegak lurus",
+            "D": "tidak punya titik potong"
+          },
+          "answer": "D",
+          "hint": "Bandingkan kemiringan keduanya.",
+          "explanation": "\\(4x - 2y = 1\\) menjadi \\(y = 2x - \\frac12\\). Kemiringannya sama dan \\(c\\)-nya berbeda, jadi keduanya sejajar."
         }
       ]
     },
     {
       "id": "penerapan-pgl-kontekstual",
-      "title": "Aplikasi PGL dalam Masalah Nyata (Laju Perubahan Konstan)",
-      "kind": "artikel",
-      "duration": "2 menit",
+      "title": "Membaca Garis di Dunia Nyata",
+      "kind": "simulasi",
+      "duration": "10 menit",
+      "ringkas": "Tangki yang bocor, tagihan, dan harga barang bekas bisa ditulis sebagai garis. Dua angkanya selalu bercerita.",
+      "pola": "matematika",
+      "skrip": "garis",
+      "soal": [
+        [
+          17,
+          18,
+          19,
+          20
+        ]
+      ],
       "blocks": [
         {
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Kapan tangkinya habis?"
+        },
+        {
+          "type": "text",
+          "html": "<p>Sebuah tangki berisi 80 liter. Setiap menit airnya berkurang 10 liter.</p>"
+        },
+        {
+          "type": "tebak",
+          "id": "menit",
+          "question": "<p>Pada menit ke berapa tangkinya kosong?</p>",
+          "options": [
+            "7",
+            "8",
+            "10"
+          ],
+          "benar": 1,
+          "terbukti": "80 liter dibagi 10 liter per menit adalah 8 menit.",
+          "meleset": "80 liter dibagi 10 liter per menit adalah 8 menit. Buktikan di alat."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Atur tangkinya"
+        },
+        {
+          "type": "alat",
+          "nama": "tandon",
+          "title": "Isi tangki dan grafiknya",
+          "caption": "<p>Titik jingga menunjukkan isi awal. Titik hijau menunjukkan isi sekarang.</p>",
+          "misi": [
+            {
+              "k": "habis",
+              "t": "Buat tangki habis tepat pada menit ke-8"
+            },
+            {
+              "k": "naik",
+              "t": "Mulai dari 20 liter, lalu buat isinya 80 liter pada menit ke-6"
+            },
+            {
+              "k": "tetap",
+              "t": "Buat isinya tidak berubah sampai menit ke-10"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Dua angka, dua cerita"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 192\" role=\"img\" aria-label=\"Di grafik y = mx + c, c adalah tinggi garis saat x = 0 dan m adalah perubahan y setiap x naik 1\"><line x1=\"66.0\" y1=\"160.0\" x2=\"331.0\" y2=\"160.0\" stroke=\"var(--ink)\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><polygon points=\"338.0,160.0 328.0,165.0 328.0,155.0\" fill=\"var(--ink)\"/><line x1=\"66.0\" y1=\"166.0\" x2=\"66.0\" y2=\"23.0\" stroke=\"var(--ink)\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><polygon points=\"66.0,16.0 71.0,26.0 61.0,26.0\" fill=\"var(--ink)\"/><line x1=\"66.0\" y1=\"120.0\" x2=\"310.0\" y2=\"40.0\" stroke=\"var(--w-d)\" stroke-width=\"3.6\" stroke-linecap=\"round\"/><circle cx=\"66.0\" cy=\"120.0\" r=\"7\" fill=\"var(--w-j)\"/><line x1=\"150.0\" y1=\"92.5\" x2=\"220.0\" y2=\"92.5\" stroke=\"var(--w-j)\" stroke-width=\"2.4\" stroke-dasharray=\"6 5\" stroke-linecap=\"round\"/><line x1=\"220.0\" y1=\"92.5\" x2=\"220.0\" y2=\"69.5\" stroke=\"var(--w-s)\" stroke-width=\"2.4\" stroke-dasharray=\"6 5\" stroke-linecap=\"round\"/><text x=\"56\" y=\"125\" text-anchor=\"end\" font-size=\"17\" font-weight=\"800\" fill=\"var(--w-j)\">c</text><text x=\"80\" y=\"140\" text-anchor=\"start\" font-size=\"13.5\" font-weight=\"700\" fill=\"var(--w-j)\">nilai saat x = 0</text><text x=\"228\" y=\"90\" text-anchor=\"start\" font-size=\"13.5\" font-weight=\"700\" fill=\"var(--w-s)\">m = perubahan</text><text x=\"228\" y=\"107\" text-anchor=\"start\" font-size=\"13.5\" font-weight=\"700\" fill=\"var(--w-s)\">tiap x naik 1</text><text x=\"330\" y=\"180\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"var(--muted)\">x</text><text x=\"52\" y=\"24\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"var(--muted)\">y</text></svg>",
+          "caption": "\\(c\\) bercerita tentang awalnya, \\(m\\) tentang perubahannya."
+        },
+        {
+          "type": "text",
+          "html": "<p>Satuan \\(m\\) selalu berbentuk \"per\". Kalau \\(y\\) dalam liter dan \\(x\\) dalam menit, satuan \\(m\\) liter per menit. Tanda negatif berarti berkurang.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Arti \\(m\\) dan \\(c\\)"
+        },
+        {
           "type": "callout",
-          "variant": "info",
-          "title": "Konsep Esensial",
-          "html": "<p>Model depresiasi harga kendaraan terhadap umur, kecepatan konstan, biaya sewa harian.</p>"
+          "variant": "rumus",
+          "title": "Garis dalam cerita",
+          "html": "\\[y = mx + c\\]\n<ul><li>\\(m\\): perubahan \\(y\\) untuk setiap \\(x\\) bertambah 1.</li><li>\\(c\\): nilai \\(y\\) di awal, saat \\(x = 0\\).</li></ul>\n<p>Rumusnya hanya berlaku selama perubahannya tetap dan nilainya masuk akal.</p>"
+        },
+        {
+          "type": "text",
+          "html": "<p>Isi tangki tidak bisa negatif. Setelah menit ke-8, garisnya berhenti bercerita.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Dari melihat sampai bisa sendiri",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Menyusun persamaan",
+              "question": "<p>Contoh: tinggi sebuah tanaman 12&nbsp;cm, lalu bertambah 1,5&nbsp;cm setiap minggu. Kapan tingginya 30&nbsp;cm?</p>",
+              "steps": [
+                "<p>Awalnya 12 dan perubahannya 1,5, jadi \\(y = 1{,}5x + 12\\).</p>",
+                "<p>Tingginya 30: \\(1{,}5x + 12 = 30\\).</p>",
+                "<p>\\(1{,}5x = 18\\), jadi \\(x = 12\\). Setelah 12 minggu.</p>"
+              ]
+            },
+            {
+              "judul": "Dari dua catatan",
+              "question": "<p>Contoh: baterai ponsel 86% pada menit ke-10 dan 74% pada menit ke-40, dengan laju tetap. Lengkapi.</p>",
+              "steps": [
+                "<p>Perubahannya \\(74 - 86 =\\) [[-12]] persen dalam 30 menit.</p>",
+                "<p>\\(m = -12 : 30 =\\) [[-0,4]] persen per menit.</p>",
+                "<p>Di menit ke-0, baterainya \\(86 + 10 \\times 0{,}4 =\\) [[90]] persen.</p>"
+              ]
+            },
+            {
+              "judul": "Giliranmu",
+              "question": "<p>Contoh: harga sebuah laptop baru 9 juta rupiah dan dianggap turun 1,2 juta setiap tahun. Setelah berapa tahun harganya 4,2 juta rupiah?</p>",
+              "jawab": "4",
+              "satuan": "tahun",
+              "keliru": [
+                {
+                  "jawab": "3,5",
+                  "html": "Itu \\(4{,}2 : 1{,}2\\). Yang dibagi adalah penurunannya, \\(9 - 4{,}2\\)."
+                },
+                {
+                  "jawab": "11",
+                  "html": "Harganya turun, jadi \\(4{,}2\\) dikurangkan dari 9."
+                },
+                {
+                  "jawab": "7,5",
+                  "html": "Itu waktu sampai harganya 0."
+                }
+              ],
+              "bahas": "\\(-1{,}2x + 9 = 4{,}2\\), jadi \\(1{,}2x = 4{,}8\\) dan \\(x = 4\\)."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Awal dan laju tertukar"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Letak \\(m\\) dan \\(c\\) terbalik",
+              "salah": "Tinggi awal 12, naik 1,5 per minggu: \\(y = 12x + 1{,}5\\)",
+              "benar": "Tinggi awal 12, naik 1,5 per minggu: \\(y = 1{,}5x + 12\\)",
+              "html": "<p>Yang berulang setiap minggu dikalikan \\(x\\).</p>"
+            },
+            {
+              "judul": "Berkurang ditulis positif",
+              "salah": "Isi 80 liter, berkurang 10 per menit: \\(y = 10x + 80\\)",
+              "benar": "Isi 80 liter, berkurang 10 per menit: \\(y = -10x + 80\\)",
+              "html": "<p>Kalau nilainya turun, kemiringannya negatif.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Suhu air mengikuti \\(T = 6t + 25\\), dengan \\(T\\) dalam °C dan \\(t\\) dalam menit. Arti angka 25 adalah&nbsp;…</p>",
+          "options": {
+            "A": "kenaikan suhu tiap menit",
+            "B": "suhu air saat mulai diukur",
+            "C": "waktu sampai air mendidih",
+            "D": "suhu tertinggi air"
+          },
+          "answer": "B",
+          "hint": "Berapa \\(T\\) saat \\(t = 0\\)?",
+          "explanation": "Saat \\(t = 0\\), \\(T = 25\\). Jadi 25&nbsp;°C adalah suhu awalnya, dan kenaikannya 6&nbsp;°C per menit."
+        },
+        {
+          "type": "check",
+          "question": "<p>Seorang anak punya tabungan Rp150.000 dan mengambil Rp12.000 setiap minggu. Setelah berapa minggu tabungannya tersisa Rp54.000?</p>",
+          "options": {
+            "A": "4,5 minggu",
+            "B": "12,5 minggu",
+            "C": "8 minggu",
+            "D": "17 minggu"
+          },
+          "answer": "C",
+          "hint": "Persamaannya \\(y = -12.000x + 150.000\\).",
+          "explanation": "\\(12.000x = 150.000 - 54.000 = 96.000\\), jadi \\(x = 8\\). Hasil 12,5 adalah waktu sampai tabungannya habis."
         }
       ]
     },
     {
       "id": "ringkasan-peta-konsep",
-      "title": "Rangkuman Bab & Uji Kemahiran Mandiri",
+      "title": "Rangkuman dan Latihan Campuran",
       "kind": "latihan",
-      "duration": "2 menit",
+      "duration": "5 menit",
+      "ringkas": "Hampir semua soal bab ini selesai dengan dua pertanyaan. Berapa kemiringannya, dan titik mana yang dilaluinya?",
+      "pola": "rangkuman",
       "blocks": [
         {
+          "type": "bagian",
+          "nama": "Peta konsep",
+          "ikon": "percabangan",
+          "judul": "Mulai dari yang diketahui"
+        },
+        {
+          "type": "alur",
+          "title": "Apa yang kamu punya?",
+          "items": [
+            {
+              "html": "Cari kemiringan \\(m\\) dulu"
+            },
+            {
+              "html": "Dari mana \\(m\\) didapat?",
+              "penting": true
+            }
+          ],
+          "cabang": [
+            "Dua titik: selisih \\(y\\) dibagi selisih \\(x\\)",
+            "Persamaan garis: buat \\(y\\) sendirian, lalu baca angka di depan \\(x\\)",
+            "Sejajar dengan garis lain: \\(m\\) sama",
+            "Tegak lurus dengan garis lain: balik pecahannya dan ganti tandanya"
+          ]
+        },
+        {
           "type": "text",
-          "html": "<p>Setelah menyelesaikan semua pelajaran di bab ini, uji pemahamanmu dengan kuis bab di bawah ini.</p>"
+          "html": "<p>Setelah \\(m\\) didapat, masukkan satu titik ke \\(y = mx + c\\) untuk mencari \\(c\\).</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Lembar rangkuman",
+          "ikon": "daftar",
+          "judul": "Satu halaman untuk dicetak",
+          "utama": true
         },
         {
           "type": "cheatsheet",
-          "isMega": false,
-          "title": "Cheat Sheet: Persamaan Garis Lurus & Gradien (Kemiringan)",
-          "subtitle": "Rangkuman rumus gradien m, garis sejajar, tegak lurus, dan membentuk persamaan garis.",
-          "html": "\n<div class=\"cs-grid\">\n  <div class=\"cs-box\">\n    <h4>1. Menghitung Gradien (\\(m\\))</h4>\n    <ul>\n      <li>Melalui dua titik \\((x_1, y_1)\\) dan \\((x_2, y_2)\\): \\[ m = \\frac{y_2 - y_1}{x_2 - x_1} \\]</li>\n      <li>Dari bentuk implisit \\(Ax + By + C = 0 \\implies m = -\\frac{A}{B}\\)</li>\n      <li>Dari bentuk eksplisit \\(y = mx + c \\implies \\text{gradien} = m\\)</li>\n    </ul>\n  </div>\n  <div class=\"cs-box\">\n    <h4>2. Hubungan Dua Garis & Persamaan Garis</h4>\n    <ul>\n      <li><b>Sejajar:</b> \\(m_1 = m_2\\)</li>\n      <li><b>Tegak Lurus:</b> \\(m_1 \\cdot m_2 = -1 \\implies m_2 = -\\frac{1}{m_1}\\)</li>\n      <li>Persamaan Garis Melalui Satu Titik \\((x_1, y_1)\\) bergradien \\(m\\): \\[ y - y_1 = m(x - x_1) \\]</li>\n    </ul>\n  </div>\n</div>\n"
+          "badge": "Lembar rangkuman",
+          "title": "Rangkuman Persamaan Garis Lurus",
+          "subtitle": "Semua yang perlu diingat dari bab ini dalam satu lembar.",
+          "html": "<div class=\"cs-grid\">\n<div class=\"cs-box\"><h4>Titik potong sumbu</h4><p>Sumbu \\(y\\): masukkan \\(x = 0\\). Sumbu \\(x\\): masukkan \\(y = 0\\).</p></div>\n<div class=\"cs-box\"><h4>Kemiringan</h4>\\[m = \\frac{y_2 - y_1}{x_2 - x_1}\\]\n<p>Garis mendatar \\(m = 0\\). Garis tegak tidak punya kemiringan.</p></div>\n<div class=\"cs-box\"><h4>Membaca persamaan</h4>\\[y = mx + c\\]\n<p>\\(m\\) kemiringan, \\((0, c)\\) titik potong dengan sumbu \\(y\\).</p></div>\n<div class=\"cs-box\"><h4>Menyusun persamaan</h4>\\[y - y_1 = m(x - x_1)\\]</div>\n<div class=\"cs-box\"><h4>Hubungan dua garis</h4>\\[\\text{sejajar: } m_1 = m_2\\]\n\\[\\text{tegak lurus: } m_1 \\times m_2 = -1\\]</div>\n<div class=\"cs-box\"><h4>Titik potong dua garis</h4><p>Samakan kedua ruas kanannya, cari \\(x\\), lalu cari \\(y\\).</p></div>\n</div>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Cari yang pernah kamu lakukan"
+        },
+        {
+          "type": "text",
+          "html": "<table><thead><tr><th>Salah</th><th>Benar</th></tr></thead><tbody><tr><td>Kemiringan \\(5x + y = 2\\) adalah 5</td><td>Kemiringannya \\(-5\\)</td></tr><tr><td>Garis tegak kemiringannya 0</td><td>Garis tegak tidak punya kemiringan</td></tr><tr><td>Tegak lurus dengan \\(m = 3\\) berarti \\(m = -3\\)</td><td>\\(m = -\\frac13\\)</td></tr><tr><td>\\(m\\) sama pasti sejajar</td><td>Bisa juga berimpit</td></tr><tr><td>Titik potong cukup ditulis \\(x\\)-nya</td><td>Tulis \\((x, y)\\)</td></tr></tbody></table>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Latihan campuran",
+          "ikon": "papan-cek",
+          "judul": "Caranya tidak diberi tahu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Garis \\(g\\) melalui \\((0, 6)\\) dan \\((4, 4)\\). Garis \\(h\\) melalui \\((1, 5)\\) dan tegak lurus dengan \\(g\\). Persamaan \\(h\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(y = -\\frac12 x + \\frac{11}{2}\\)",
+            "B": "\\(y = 2x + 6\\)",
+            "C": "\\(y = 2x + 3\\)",
+            "D": "\\(y = -2x + 7\\)"
+          },
+          "answer": "C",
+          "hint": "Kemiringan \\(g\\) adalah \\(\\frac{4 - 6}{4 - 0}\\).",
+          "explanation": "Kemiringan \\(g\\) adalah \\(-\\frac12\\), jadi kemiringan \\(h\\) adalah 2. Dari \\((1, 5)\\), \\(5 = 2 + c\\) sehingga \\(c = 3\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Tiga garis \\(y = x + 4\\), \\(y = -2x + 10\\), dan \\(y = kx\\) melalui satu titik yang sama. Nilai \\(k\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(3\\)",
+            "B": "\\(2\\)",
+            "C": "\\(6\\)",
+            "D": "\\(\\frac13\\)"
+          },
+          "answer": "A",
+          "hint": "Cari dulu titik potong dua garis pertama.",
+          "explanation": "\\(x + 4 = -2x + 10\\), jadi \\(x = 2\\) dan \\(y = 6\\). Dari \\(6 = 2k\\), \\(k = 3\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Lilin merah tingginya 20&nbsp;cm dan memendek 3&nbsp;cm per jam. Lilin putih tingginya 14&nbsp;cm dan memendek 1&nbsp;cm per jam. Keduanya dinyalakan bersamaan. Kapan tingginya sama?</p>",
+          "options": {
+            "A": "Setelah 2 jam",
+            "B": "Setelah 3 jam",
+            "C": "Setelah 6 jam",
+            "D": "Tidak pernah"
+          },
+          "answer": "B",
+          "hint": "Tulis dua persamaan garis, lalu samakan.",
+          "explanation": "\\(20 - 3x = 14 - x\\), jadi \\(6 = 2x\\) dan \\(x = 3\\). Saat itu tinggi keduanya 11&nbsp;cm."
         },
         {
           "type": "kuis",
-          "text": "20 soal tentang grafik garis lurus, kemiringan, persamaan garis, garis sejajar dan tegak lurus, serta penerapannya. Setiap soal dilengkapi pembahasan."
+          "text": "20 soal tentang grafik, kemiringan, dan persamaan garis. Setiap soal dilengkapi pembahasan."
         }
       ]
     }
