@@ -90,7 +90,7 @@ satuan: menit
 keliru: 360 | Itu jaraknya dalam km. Bagi dengan kecepatan tsunaminya.
 keliru: 0,5 | Itu masih dalam jam. Kalikan dengan 60.
 keliru: 120 | Terbalik. Jaraknya yang dibagi kecepatan.
-bahas: Jaraknya $40 \times 9 = 360$ km. Waktunya $360 : 720 = 0{,}5$ jam, sama dengan 30 menit.
+bahas: Jaraknya $40 \times 9 = 360$ km. Waktunya $360 : 720 = 0{,}5$ jam, yaitu $0{,}5 \times 60 = 30$ menit.
 :::
 
 :::cek
