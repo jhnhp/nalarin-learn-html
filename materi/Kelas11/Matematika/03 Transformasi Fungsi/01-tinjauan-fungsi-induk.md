@@ -71,7 +71,7 @@ Panjang sisi ubin persegi adalah $x$ cm. Fungsi dasar mana yang cocok untuk luas
 Titik $(-5, n)$ terletak pada grafik $y = |x|$. Berapa nilai $n$?
 jawab: 5
 keliru: -5 | Nilai mutlak adalah jarak dari nol, jadi tidak pernah negatif.
-bahas: $|-5| = 5$, jadi titiknya $(-5, 5)$.
+bahas: $\lvert -5\rvert = 5$, jadi titiknya $(-5, 5)$.
 :::
 
 ## Jebakan umum | Bentuk yang dikira ada

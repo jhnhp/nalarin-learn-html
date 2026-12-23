@@ -53,7 +53,7 @@ $$y = a f(b(x - h)) + k$$
 Regangkan dan cerminkan dulu, baru geser. Titiknya pindah ke $\left(\frac{p}{b} + h, aq + k\right)$.
 
 ### Asimtot
-Asimtot datar hanya pindah karena $k$, asimtot tegak hanya karena $h$, kalau semula di sumbu.
+Kalau semula tepat di sumbu koordinat, asimtot datar hanya pindah karena $k$, dan asimtot tegak hanya karena $h$.
 
 ### Tumbuh dan meluruh
 $$y = A \cdot c^{\frac{t}{T}} + k$$
@@ -73,11 +73,15 @@ Nilai awalnya $A + k$. Bagian eksponennya dikali $c$ setiap $T$.
 
 ## Latihan campuran | Caranya tidak diberi tahu
 
+:::sim sim/cocokkan-grafik.html 640 Tantangan mencocokkan grafik
+Baca letak puncak atau asimtotnya dulu, baru geser. Tekan **Periksa** untuk melihat bilangan mana yang belum tepat, dan **Target baru** untuk tantangan lain.
+:::
+
 :::cek
 Grafik $y = |x|$ dicerminkan terhadap sumbu $x$, lalu digeser 5 satuan ke kanan dan 2 satuan ke atas. Rumusnya menjadi …
 
 - [ ] $y = -|x + 5| + 2$
-- [ ] $y = |-x - 5| + 2$
+- [ ] $y = \lvert -x - 5\rvert + 2$
 - [x] $y = -|x - 5| + 2$
 - [ ] $y = -|x - 5| - 2$
 

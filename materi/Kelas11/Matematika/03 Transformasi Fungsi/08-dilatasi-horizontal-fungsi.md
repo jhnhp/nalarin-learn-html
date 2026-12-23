@@ -66,7 +66,7 @@ Dalam buku *On Growth and Form*, ia menggambar seekor ikan di atas kisi koordina
 gambar: gambar/paruh.webp Dua burung di dahan; paruh yang satu pendek dan tebal, paruh yang lain panjang dan ramping
 Cara itu menjadi dasar ilmu pengukuran bentuk. Paruh burung finch Darwin terbagi menjadi tiga kelompok. Di dalam satu kelompok, bentuknya bisa disamakan cukup dengan meregangkan panjang dan tebalnya.
 ### Sumber
-Sumber: [MacTutor, Universitas St Andrews](https://mathshistory.st-andrews.ac.uk/DSB/Thompson_DArcy.pdf), [Embryo Project, Arizona State University](https://embryo.asu.edu/pages/growth-and-form-1917-sir-darcy-thompson), dan [jurnal Development, 2017](https://journals.biologists.com/dev/article/144/23/4284/19222/The-old-and-new-faces-of-morphology-the-legacy-of). Gambarnya ilustrasi.
+Sumber: [MacTutor, Universitas St Andrews](https://mathshistory.st-andrews.ac.uk/DSB/Thompson_DArcy.pdf), [Embryo Project, Arizona State University](https://embryo.asu.edu/pages/growth-and-form-1917-sir-darcy-thompson), dan [jurnal Development, 2017](https://journals.biologists.com/dev/article/144/23/4284/19222/The-old-and-new-faces-of-morphology-the-legacy-of).
 :::
 
 ## Contoh bertahap | Bagi jaraknya

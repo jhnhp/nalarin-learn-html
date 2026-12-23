@@ -38,10 +38,10 @@ misi: akar | Buat grafik $\sqrt{x}$ berpangkal di $x = -2$
 Setiap keramaian terjadi satu jam lebih lambat, dengan banyak orang yang sama.
 :::
 
-| $x$ | $-1$ | 0 | 1 | 2 | 3 | 4 |
+| $x$ | $-1$ | $0$ | $1$ | $2$ | $3$ | $4$ |
 |:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| $x^2$ | 1 | 0 | 1 | 4 | 9 | 16 |
-| $(x - 2)^2$ | 9 | 4 | 1 | 0 | 1 | 4 |
+| $x^2$ | $1$ | $0$ | $1$ | $4$ | $9$ | $16$ |
+| $(x - 2)^2$ | $9$ | $4$ | $1$ | $0$ | $1$ | $4$ |
 
 Nilai 0 yang semula di $x = 0$ sekarang muncul di $x = 2$, karena di sanalah isi kurungnya nol. Nilai lain juga pindah 2 satuan ke kanan.
 

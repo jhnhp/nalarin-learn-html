@@ -28,15 +28,15 @@ misi: asimtot | Pada grafik $2^x$, buat asimtotnya menjadi $y = -2$
 
 ## Kenapa begitu | Setiap nilai berubah sama banyak
 
-| $x$ | $-2$ | $-1$ | 0 | 1 | 2 |
+| $x$ | $-2$ | $-1$ | $0$ | $1$ | $2$ |
 |:--:|:--:|:--:|:--:|:--:|:--:|
-| $x^2$ | 4 | 1 | 0 | 1 | 4 |
-| $x^2 - 2$ | 2 | $-1$ | $-2$ | $-1$ | 2 |
+| $x^2$ | $4$ | $1$ | $0$ | $1$ | $4$ |
+| $x^2 - 2$ | $2$ | $-1$ | $-2$ | $-1$ | $2$ |
 
 Untuk $x$ yang sama, setiap nilainya berkurang 2. Jadi setiap titik turun 2 satuan, dan bentuknya tidak berubah.
 
 :::svg gambar/naik-turun.svg
-Semua anak panahnya sama panjang.
+Semua garis jingganya sama panjang.
 :::
 
 ## Rumus dan syaratnya | Bilangan di luar
