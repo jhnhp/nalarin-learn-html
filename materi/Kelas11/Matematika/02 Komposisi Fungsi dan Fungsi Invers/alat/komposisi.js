@@ -216,18 +216,18 @@
   misi('helm', {satu: k => k.satu && !k.pada, pada: k => k.pada && !k.satu, dua: k => k.satu && k.pada});
 
   /* ---------- 9 dan 11. dua baris: mesin ke kanan, lalu mesin pembalik ke kiri ---------- */
-  const duaBaris = (s, [a, b], [c, d], x) => {   // a, b mesin atas; c, d mesin bawah dari kanan ke kiri: [warna, tulisan, fungsi]
+  const duaBaris = (s, [a, b], [c, d], x) => {   // a, b mesin atas; c, d mesin bawah dari kanan ke kiri: [warna, tulisan, fungsi, nama]
     const W = 86, y1 = 0, y2 = 92, T1 = lubang(y1, W), T2 = lubang(y2, W), m = a[2](x), y = b[2](m), p = c[2](y), q = d[2](p), t = v => desimal(v), w = i => [D, J, R][i], pas = Math.abs(q - x) < 1e-9;
-    s.innerHTML = ban(T1) + ban(T2) + mesin(a[0], 46, y1, W, a[1], 15) + mesin(b[0], 206, y1, W, b[1], 15) + mesin(d[0], 46, y2, W, d[1], 15) + mesin(c[0], 206, y2, W, c[1], 15) + keping(22, T1, t(x)) + keping(169, T1, t(m), w(a[0]), 14) + keping(328, T1, t(y), w(b[0]), 14) + keping(328, T2, t(y), w(b[0]), 14) + keping(169, T2, t(p), w(c[0]), 14) + keping(22, T2, t(q), pas ? H : SALAH, 14) + Alat.panah(328, T1 + 24, 328, T2 - 17, SAMAR, 3) + teks(312, T1 + 50, 'balik', warna(SAMAR, 'font-size:13px;font-weight:600;text-anchor:end'));
+    const alat = ([i, tulisan,, nama], x0, y0) => mesin(i, x0, y0, W, tulisan, 15) + (nama ? teks(x0 - 1, y0 + 28, nama, warna(w(i), 'font-size:17px;text-anchor:end')) : ''); s.innerHTML = ban(T1) + ban(T2) + alat(a, 46, y1) + alat(b, 206, y1) + alat(d, 46, y2) + alat(c, 206, y2) + keping(22, T1, t(x)) + keping(169, T1, t(m), w(a[0]), 14) + keping(328, T1, t(y), w(b[0]), 14) + keping(328, T2, t(y), w(b[0]), 14) + keping(169, T2, t(p), w(c[0]), 14) + keping(22, T2, t(q), pas ? H : SALAH, 14) + Alat.panah(328, T1 + 24, 328, T2 - 17, SAMAR, 3) + teks(318, T1 + 37, 'balik', warna(SAMAR, 'font-size:13px;font-weight:600;text-anchor:end'));
     return {m, y, p, q, pas};
   };
   buat('pembalik', isi => {
-    const O = {t2: ['+ 2', x => x + 2], k2: ['− 2', x => x - 2], l5: ['× 5', x => 5 * x], b5: ['÷ 5', x => x / 5], t4: ['+ 4', x => x + 4], k4: ['− 4', x => x - 4], l3: ['× 3', x => 3 * x], b3: ['÷ 3', x => x / 3], t1: ['+ 1', x => x + 1], k1: ['− 1', x => x - 1], p3: ['pangkat 3', x => x ** 3], a3: ['akar 3', x => Math.cbrt(x)]};
-    const S = [['5x + 2', 'l5', 't2', ['t2', 'k2', 'l5', 'b5']], ['(x − 4) ÷ 3', 'k4', 'b3', ['t4', 'k4', 'l3', 'b3']], ['x³ − 1', 'p3', 'k1', ['t1', 'k1', 'p3', 'a3']]], LAWAN = {t2: 'k2', k2: 't2', l5: 'b5', b5: 'l5', t4: 'k4', k4: 't4', l3: 'b3', b3: 'l3', t1: 'k1', k1: 't1', p3: 'a3', a3: 'p3'};
+    const O = {t2: ['+ 2', x => x + 2], k2: ['− 2', x => x - 2], l5: ['× 5', x => 5 * x], b5: [': 5', x => x / 5], t4: ['+ 4', x => x + 4], k4: ['− 4', x => x - 4], l3: ['× 3', x => 3 * x], b3: [': 3', x => x / 3], t1: ['+ 1', x => x + 1], k1: ['− 1', x => x - 1], p3: ['pangkat 3', x => x ** 3], a3: ['akar 3', x => Math.cbrt(x)]};
+    const S = [['5x + 2', 'l5', 't2', ['t2', 'k2', 'l5', 'b5']], ['(x − 4) : 3', 'k4', 'b3', ['t4', 'k4', 'l3', 'b3']], ['x³ − 1', 'p3', 'k1', ['t1', 'k1', 'p3', 'a3']]], LAWAN = {t2: 'k2', k2: 't2', l5: 'b5', b5: 'l5', t4: 'k4', k4: 't4', l3: 'b3', b3: 'l3', t1: 'k1', k1: 't1', p3: 'a3', a3: 'p3'};
     let n = 0, u = [0, 2]; const pilih = segmen(isi, 'Pilih fungsi', S.map(f => f[0]), i => { n = i; u = [0, 2]; pasang(); segar(); }), s = bidang(isi, 172, 'Baris atas: x melewati dua mesin menjadi y. Baris bawah: y melewati dua mesin pembalik.'), k = kendali(isi), g = geser(k, 'Masukan x', [-2, 4, 1, 1], v => tulis(v), segar), wadah = el('<div style="display:grid;gap:8px;margin-top:12px"></div>'), kata = kabar(isi); s.style.marginTop = '12px'; isi.insertBefore(wadah, isi.lastChild);
     function pasang(){ wadah.innerHTML = ''; ['Pembalik pertama', 'Pembalik kedua'].forEach((t, i) => { const d = el(`<div style="display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-weight:600;font-size:15px"><span style="min-width:132px">${t}</span></div>`); wadah.appendChild(d); segmen(d, t, S[n][3].map(o => O[o][0]), j => { u[i] = j; segar(); })(u[i]); }); }
     function segar(){
-      const [, a, b, P] = S[n], c = P[u[0]], d = P[u[1]], benar = c === LAWAN[b] && d === LAWAN[a], h = duaBaris(s, [[0, ...O[a]], [1, ...O[b]]], [[2, ...O[c]], [2, ...O[d]]], g.v);
+      const [, a, b, P] = S[n], c = P[u[0]], d = P[u[1]], benar = c === LAWAN[b] && d === LAWAN[a], layar = (i, k) => [i, k === 'p3' ? 'x³' : O[k][0], O[k][1]], h = duaBaris(s, [layar(0, a), layar(1, b)], [layar(2, c), layar(2, d)], g.v);
       kata(benar ? `Berhasil. ${tulis(g.v)} kembali menjadi ${tulis(g.v)}, untuk masukan apa pun.` : h.pas ? 'Kembali untuk masukan ini saja. Coba masukan lain.' : `${tulis(g.v)} berubah menjadi ${desimal(h.y)}, tetapi kembalinya ${desimal(h.q)}. Apa yang terakhir dilakukan mesin atas?`, benar ? 'ok' : ''); lapor(isi, {n, benar});
     }
     pilih(0); pasang(); segar();
@@ -240,7 +240,7 @@
     const A = kisi({cx: 122, cy: 220, ux: 26, x: [-4, 8], y: [-4, 8], lx: 2, ly: 2});
     function segar(){
       const x = g.v, y = C[n][1](x), L = jejak[n]; L.push(x); const p = Math.min(...L), q = Math.max(...L), tetap = Math.abs(x - y) < 1e-9, t = v => (kira(v) === '≈' ? '≈ ' : '') + desimal(v); let d = ''; for(let i = 0; i <= 80; i++){ const v = p + (q - p) * i / 80, w = C[n][1](v); d += (i ? 'L' : 'M') + A.X(w) + ' ' + A.Y(v); }
-      s.innerHTML = A.o + garis(`M${A.X(-4)} ${A.Y(-4)}L${A.X(8)} ${A.Y(8)}`, SAMAR, 2, 'stroke-dasharray="7 6"') + A.label + teks(A.X(6.9), A.Y(7.55), 'y = x', warna(SAMAR, 'text-anchor:end;font-size:13px')) + A.kurva(C[n][1], D, '', n === 1 ? 0 : -4, 8) + (p < q ? garis(d, J, 3.2, 'stroke-linejoin="round" stroke-linecap="round"') : '') + garis(`M${A.X(x)} ${A.Y(y)}L${A.X(y)} ${A.Y(x)}`, SAMAR, 1.6, 'stroke-dasharray="4 4"') + A.titik(y, x, J, 7) + A.titik(x, y, D, 7);
+      s.innerHTML = A.o + garis(`M${A.X(-4)} ${A.Y(-4)}L${A.X(8)} ${A.Y(8)}`, SAMAR, 2, 'stroke-dasharray="7 6"') + A.label + teks(A.X(-3.9), A.Y(-2.4), 'y = x', warna(SAMAR, 'text-anchor:start;font-size:13px')) + A.kurva(C[n][1], D, '', n === 1 ? 0 : -4, 8) + (p < q ? garis(d, J, 3.2, 'stroke-linejoin="round" stroke-linecap="round"') : '') + garis(`M${A.X(x)} ${A.Y(y)}L${A.X(y)} ${A.Y(x)}`, SAMAR, 1.6, 'stroke-dasharray="4 4"') + A.titik(y, x, J, 7) + A.titik(x, y, D, 7);
       angka(`(${desimal(x)}; ${desimal(y)})`, `(${desimal(y)}; ${desimal(x)})`); kata(tetap ? 'Titiknya tepat di garis cermin, jadi tidak berpindah.' : `f(${desimal(x)}) ${kira(y)} ${desimal(y)}, jadi f⁻¹(${desimal(y)}) ${kira(y)} ${desimal(x)}. Angkanya hanya bertukar tempat.`, tetap ? 'ok' : ''); lapor(isi, {n, x, tetap});
     }
     pilih(0); segar();
@@ -252,7 +252,7 @@
     const s = bidang(isi, 268, 'Parabola dan garis mendatar. Bagian kiri parabola bisa dipotong.'), k = kendali(isi), h = geser(k, 'Tinggi garis mendatar', [-4, 6, 1, -4], v => 'y = ' + tulis(v), segar), p = geser(k, 'Batas kiri domain', [-3, 3, .5, -3], v => 'x ≥ ' + desimal(v), segar), kata = kabar(isi), A = kisi({cx: 142, cy: 160, ux: 30, uy: 23, x: [-4, 6], y: [-4, 6], lx: 1, ly: 2}), F = x => (x - 1) ** 2 - 3;
     function segar(){
       const y = h.v, b = p.v, d = y + 3, X = (d < 0 ? [] : d ? [1 - Math.sqrt(d), 1 + Math.sqrt(d)] : [1]).filter(x => x >= b - 1e-9);
-      s.innerHTML = A.o + A.label + (b > -3 ? A.kurva(F, SAMAR, 'stroke-dasharray="3 7" stroke-opacity=".7"', -4, b) : '') + A.kurva(F, D, '', b > -3 ? b : -4, 6) + garis(`M${A.X(-4)} ${A.Y(y)}H${A.X(6)}`, J, 3) + (b > -3 ? A.titik(b, F(b), D, 5) : '') + X.map(x => A.titik(x, y, J, 7)).join('');
+      s.innerHTML = A.o + (b > -3 ? A.kurva(F, SAMAR, 'stroke-dasharray="3 7" stroke-opacity=".7"', -4, b) : '') + A.kurva(F, D, '', b > -3 ? b : -4, 6) + garis(`M${A.X(-4)} ${A.Y(y)}H${A.X(6)}`, J, 3) + A.label + (b > -3 ? A.titik(b, F(b), D, 5) : '') + X.map(x => A.titik(x, y, J, 7)).join('');
       kata((X.length > 1 ? `Dua titik potong: x ${kira(X[0])} ${desimal(X[0])} dan x ${kira(X[1])} ${desimal(X[1])} sama-sama menghasilkan ${tulis(y)}.` : X.length ? 'Satu titik potong.' : 'Tidak ada titik potong.') + (b >= 1 ? ' Dengan domain ini, tidak ada garis mendatar yang memotong dua kali, jadi fungsinya bisa dibalik.' : ''), X.length > 1 ? 'no' : b >= 1 ? 'ok' : ''); lapor(isi, {b, banyak: X.length, y});
     }
     segar();
@@ -263,7 +263,7 @@
   buat('lepas', isi => {
     let fDulu = false; const s = bidang(isi, 172, 'Baris atas: x melewati g lalu f. Baris bawah: hasilnya melewati kedua mesin pembalik.'), k = kendali(isi), g = geser(k, 'Masukan x', [-3, 9, 1, 4], v => tulis(v), segar), kata = kabar(isi); deret(isi, ['Tukar mesin pembaliknya', () => { fDulu = !fDulu; segar(); }]);
     function segar(){
-      const f1 = [1, 'f⁻¹: − 6', x => x - 6], g1 = [0, 'g⁻¹: ÷ 2', x => x / 2], x = g.v, h = duaBaris(s, [[0, 'g: × 2', v => 2 * v], [1, 'f: + 6', v => v + 6]], fDulu ? [f1, g1] : [g1, f1], x);
+      const f1 = [1, 'x − 6', x => x - 6, 'f⁻¹'], g1 = [0, 'x : 2', x => x / 2, 'g⁻¹'], x = g.v, h = duaBaris(s, [[0, '2x', v => 2 * v, 'g'], [1, 'x + 6', v => v + 6, 'f']], fDulu ? [f1, g1] : [g1, f1], x);
       kata(h.pas ? `f⁻¹ dulu, lalu g⁻¹: ${tulis(h.y)} kembali menjadi <b>${tulis(x)}</b>.` : `g⁻¹ dulu, lalu f⁻¹: ${tulis(h.y)} menjadi ${desimal(h.q)}, bukan ${tulis(x)}.`, h.pas ? 'ok' : 'no'); lapor(isi, {pas: h.pas});
     }
     segar();
@@ -281,8 +281,8 @@
       for(let i = 0; i < 8; i++) o += kawat(i, 'var(--line-2)', 2.4); for(let i = 0; i < 8; i++) if(PANTUL[i] > i) o += busur(i, 'var(--line-2)', 2.4);
       if(awal != null){ const m = maju(awal); o += kawat(akhir, J, 5) + busur(m, R, 5) + kawat(awal, D, 5) + bulat(218, Y(m), D) + bulat(218, Y(PANTUL[m]), J); }
       for(let i = 0; i < 8; i++){ const w = i === awal ? D : i === akhir ? J : 'var(--surface-2)'; o += `<circle cx="46" cy="${Y(i)}" r="13" fill="${w}"/><text x="46" y="${Y(i) + 5}" font-size="14" font-weight="700" text-anchor="middle" fill="${i === awal ? 'var(--surface)' : i === akhir ? '#0a0f2c' : 'var(--ink)'}">${A[i]}</text>`; }
-      s.innerHTML = o + teks(140, 226, 'cakram g', warna(SAMAR, 'font-size:13px')) + teks(306, 226, 'pemantul r', warna(SAMAR, 'font-size:13px')); if(awal != null) s.innerHTML += teks(18, Y(awal) + 5, 'masuk', warna(D, 'font-size:12.5px;text-anchor:middle')) + teks(16, Y(akhir) + 5, 'keluar', warna(J, 'font-size:12.5px'));
-      kata(awal == null ? 'Ketik satu huruf di papan.' : `Diketik: <b>${masuk.slice(-12)}</b><br>Hasilnya: <b>${pita.slice(-12)}</b>`); lapor(isi, {balik: Object.keys(balik).length, pita});
+      s.innerHTML = o + teks(140, 226, 'cakram g', warna(SAMAR, 'font-size:13px')) + teks(306, 226, 'pemantul r', warna(SAMAR, 'font-size:13px')); if(awal != null) s.innerHTML += Alat.panah(4, Y(awal), 31, Y(awal), D, 3.6) + Alat.panah(31, Y(akhir), 4, Y(akhir), J, 3.6);
+      kata(awal == null ? 'Ketik satu huruf di papan. Anak panah biru menunjukkan huruf yang masuk, jingga yang keluar.' : `Diketik: <b>${masuk.slice(-12)}</b><br>Hasilnya: <b>${pita.slice(-12)}</b>`); lapor(isi, {balik: Object.keys(balik).length, pita});
     }
     segar();
   });

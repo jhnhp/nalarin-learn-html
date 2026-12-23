@@ -1,7 +1,7 @@
 ---
 judul: Komposisi Fungsi dan Fungsi Invers
 ringkasan: Menggabungkan dua fungsi, memeriksa kapan keduanya bisa disambung, dan membalik fungsi untuk mencari masukannya.
-status: draf
+status: lengkap
 ---
 Catatan untuk penulis. Bagian ini tidak tampil di situs.
 
@@ -34,4 +34,4 @@ Peredam bising (pelajaran 2): BBC Science Focus.
 
 Alat 2D ada di alat/komposisi.js, langkah misinya di uji-alat.js. Gambar benda dan latarnya dirender dari contoh/blender/adegan_m11_fungsi.py (ilustrasi), daftarnya di daftar-render-sma-11-mtk2.json.
 
-Angka contoh, bukan data: harga dan biaya kaus, sewa bus, tarif taksi, jarak berhenti mobil (waktu reaksi 1 detik dan perlambatan 5 m/s²), peredam motor, serta pengisian mobil listrik (20% di awal, 1,5% per menit, 4 km per 1%). Percepatan gravitasi dibulatkan menjadi 10 m/s².
+Angka contoh, bukan data: harga dan biaya kaus, sewa bus, tarif taksi, jarak berhenti mobil (waktu reaksi 1 detik dan perlambatan 5 m/s²), peredam motor, diskon 15% dan potongan Rp40.000, pengisian mobil listrik (20% di awal, 1,5% per menit, 4 km per 1%), serta suhu jalur pendakian (27 °C di kaki gunung, turun 6 °C per km). Percepatan gravitasi dibulatkan menjadi 10 m/s².

@@ -1,7 +1,7 @@
 {
   "title": "Komposisi Fungsi dan Fungsi Invers",
   "summary": "Menggabungkan dua fungsi, memeriksa kapan keduanya bisa disambung, dan membalik fungsi untuk mencari masukannya.",
-  "status": "draf",
+  "status": "lengkap",
   "versi": 2,
   "lessons": [
     {
@@ -1880,6 +1880,1107 @@
           "answer": "D",
           "hint": "Hilangkan dulu keluaran kembar, lalu buang anggota kodomain yang kosong.",
           "explanation": "Dengan \\(x \\geq 0\\), tidak ada lagi keluaran kembar. Dengan kodomain \\(y \\geq 0\\), tidak ada lagi yang kosong."
+        }
+      ]
+    },
+    {
+      "id": "langkah-aljabar-menentukan-invers",
+      "title": "Membalik Fungsi",
+      "kind": "simulasi",
+      "duration": "12 menit",
+      "ringkas": "Dari jarak ke ongkos sudah biasa. Fungsi invers menghitung arah sebaliknya, dari ongkos ke jarak.",
+      "pola": "matematika",
+      "sampul": "gambar/taksi.webp",
+      "skrip": "komposisi",
+      "soal": [
+        [
+          3,
+          11,
+          15
+        ]
+      ],
+      "blocks": [
+        {
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Dari ongkos ke jarak"
+        },
+        {
+          "type": "image",
+          "src": "gambar/taksi.webp",
+          "alt": "Taksi kuning di jalan kota, di sampingnya rambu hijau bertuliskan 8 km",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Ongkos taksi ini Rp8.000 di awal, ditambah Rp5.000 per km. Untuk 8&nbsp;km, ongkosnya Rp48.000.</p>"
+        },
+        {
+          "type": "tebak",
+          "id": "uang-taksi",
+          "question": "<p>Uangmu Rp33.000. Sejauh apa kamu bisa naik taksi itu?</p>",
+          "options": [
+            "5&nbsp;km",
+            "6,6&nbsp;km",
+            "8,2&nbsp;km"
+          ],
+          "benar": 0,
+          "terbukti": "Rp33.000 dikurangi Rp8.000 menjadi Rp25.000, lalu dibagi Rp5.000 menjadi 5&nbsp;km.",
+          "meleset": "Kurangi dulu ongkos awalnya: sisanya Rp25.000. Dibagi Rp5.000, hasilnya 5&nbsp;km."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Kembalikan ke asalnya"
+        },
+        {
+          "type": "alat",
+          "nama": "pembalik",
+          "title": "Susun mesin pembaliknya",
+          "caption": "<p>Pilih dua mesin untuk baris bawah, sampai setiap masukan kembali ke angka asalnya.</p>",
+          "misi": [
+            {
+              "k": "satu",
+              "t": "Balikkan \\(5x + 2\\)"
+            },
+            {
+              "k": "dua",
+              "t": "Balikkan \\((x - 4) : 3\\)"
+            },
+            {
+              "k": "tiga",
+              "t": "Balikkan \\(x^3 - 1\\)"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Setiap operasi diganti lawannya, dan yang dikerjakan terakhir dibalik lebih dulu.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Dua arah"
+        },
+        {
+          "type": "text",
+          "html": "<p>Fungsi \\(f\\) membawa \\(x\\) ke \\(y\\). Fungsi inversnya, \\(f^{-1}\\), membawa \\(y\\) kembali ke \\(x\\).</p>"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg class=\"gambar\" viewBox=\"0 0 360 212\" role=\"img\" aria-label=\"Anak panah f dari x di domain ke y di range, dan anak panah f invers dari y kembali ke x\" font-family=\"var(--font)\">\n<ellipse cx=\"70\" cy=\"104\" rx=\"42\" ry=\"70\" fill=\"var(--surface-2)\" stroke=\"var(--w-d)\" stroke-width=\"2.6\"/><ellipse cx=\"290\" cy=\"104\" rx=\"42\" ry=\"70\" fill=\"var(--surface-2)\" stroke=\"var(--w-j)\" stroke-width=\"2.6\"/><circle cx=\"70\" cy=\"104\" r=\"8\" fill=\"var(--w-d)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><circle cx=\"290\" cy=\"104\" r=\"8\" fill=\"var(--w-j)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><path d=\"M80 92Q180 34 270.2 86.9\" fill=\"none\" stroke=\"var(--w-d)\" stroke-width=\"3.8\"/><path d=\"M279 92L264.7 92.4L272.3 79.3Z\" fill=\"var(--w-d)\"/><text x=\"180\" y=\"50\" text-anchor=\"middle\" font-size=\"19\" font-weight=\"700\" fill=\"var(--w-d)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">f</text><path d=\"M280 116Q180 174 89.8 121.1\" fill=\"none\" stroke=\"var(--w-r)\" stroke-width=\"3.8\"/><path d=\"M81 116L95.3 115.6L87.7 128.7Z\" fill=\"var(--w-r)\"/><text x=\"180\" y=\"170\" text-anchor=\"middle\" font-size=\"19\" font-weight=\"700\" fill=\"var(--w-r)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">f⁻¹</text><text x=\"70\" y=\"84\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"var(--ink)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">x</text><text x=\"290\" y=\"84\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"var(--ink)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">y</text><text x=\"4\" y=\"16\" text-anchor=\"start\" font-size=\"14\" font-weight=\"700\" fill=\"var(--w-d)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">domain f</text><text x=\"4\" y=\"202\" text-anchor=\"start\" font-size=\"14\" font-weight=\"700\" fill=\"var(--w-r)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">range f⁻¹</text><text x=\"356\" y=\"16\" text-anchor=\"end\" font-size=\"14\" font-weight=\"700\" fill=\"var(--w-j)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">range f</text><text x=\"356\" y=\"202\" text-anchor=\"end\" font-size=\"14\" font-weight=\"700\" fill=\"var(--w-r)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">domain f⁻¹</text>\n</svg>",
+          "caption": "Domain dan range bertukar tempat."
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Tiga langkah"
+        },
+        {
+          "type": "callout",
+          "variant": "rumus",
+          "title": "Mencari rumus invers",
+          "html": "<ol><li>Tulis \\(y = f(x)\\).</li><li>Selesaikan sampai \\(x\\) sendirian di satu ruas.</li><li>Tukar namanya: \\(x\\) menjadi \\(f^{-1}(x)\\), dan \\(y\\) menjadi \\(x\\).</li></ol>\n<p>Untuk memeriksa, gabungkan keduanya. Hasilnya harus kembali ke \\(x\\):</p>\n\\[f(f^{-1}(x)) = x\\]\n\\[f^{-1}(f(x)) = x\\]"
+        },
+        {
+          "type": "text",
+          "html": "<p>Buku halaman 121 menukar \\(x\\) dan \\(y\\) di awal, baru menyelesaikannya. Hasilnya sama.</p>\n<p>Tidak semua rumus bisa dibalik. Fungsi \\(f(x) = \\frac{6x + 3}{2x + 1}\\) selalu bernilai 3, jadi masukannya tidak bisa dilacak lagi.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Dari pecahan sampai satu angka",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Fungsi pecahan",
+              "question": "<p>Diketahui \\(f(x) = \\frac{3x + 2}{x - 4}\\) dengan \\(x \\neq 4\\). Tentukan \\(f^{-1}(x)\\).</p>",
+              "steps": [
+                "<p>Kalikan silang: \\(y(x - 4) = 3x + 2\\), jadi \\(xy - 4y = 3x + 2\\).</p>",
+                "<p>Kumpulkan suku yang memuat \\(x\\): \\(xy - 3x = 4y + 2\\).</p>",
+                "<p>Keluarkan \\(x\\): \\(x(y - 3) = 4y + 2\\), jadi \\(x = \\frac{4y + 2}{y - 3}\\).</p>",
+                "<p>Tukar namanya: \\(f^{-1}(x) = \\frac{4x + 2}{x - 3}\\) dengan \\(x \\neq 3\\).</p>"
+              ]
+            },
+            {
+              "judul": "Fungsi linear",
+              "question": "<p>Diketahui \\(f(x) = 4x + 10\\). Tentukan \\(f^{-1}(x)\\), lalu periksa.</p>",
+              "steps": [
+                "<p>Tulis \\(y = 4x + 10\\), jadi \\(4x = y -\\) [[10]].</p>",
+                "<p>Bagi dengan [[4]], lalu tukar namanya: \\(f^{-1}(x) = \\frac{x - 10}{4}\\).</p>",
+                "<p>Periksa: \\(f(1) = 14\\), dan \\(f^{-1}(14) =\\) [[1]].</p>"
+              ]
+            },
+            {
+              "judul": "Masukannya bukan x",
+              "question": "<p>Diketahui \\(f(x - 3) = 5x + 2\\). Berapa \\(f^{-1}(22)\\)?</p>",
+              "jawab": "1",
+              "keliru": [
+                {
+                  "jawab": "4",
+                  "html": "Itu baru nilai \\(x\\). Masukan \\(f\\) di sini adalah \\(x - 3\\)."
+                },
+                {
+                  "jawab": "112",
+                  "html": "Angka 22 adalah keluaran \\(f\\), jadi jangan dimasukkan sebagai \\(x\\)."
+                }
+              ],
+              "bahas": "\\(5x + 2 = 22\\) saat \\(x = 4\\), dan masukan \\(f\\) saat itu \\(4 - 3 = 1\\). Jadi \\(f(1) = 22\\). Rumusnya \\(f(x) = 5(x + 3) + 2 = 5x + 17\\), dan \\(f^{-1}(x) = \\frac{x - 17}{5}\\)."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Lambang dan urutan"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Dikira pangkat",
+              "salah": "\\(f(x) = 2x\\), jadi \\(f^{-1}(x) = \\frac{1}{2x}\\)",
+              "benar": "\\(f^{-1}(x) = \\frac{x}{2}\\)",
+              "html": "<p>Tanda \\(-1\\) di sini bukan pangkat. Artinya fungsi yang membalik \\(f\\).</p>"
+            },
+            {
+              "judul": "Urutannya tidak dibalik",
+              "salah": "\\(f(x) = 5x + 2\\), jadi \\(f^{-1}(x) = \\frac{x}{5} - 2\\)",
+              "benar": "\\(f^{-1}(x) = \\frac{x - 2}{5}\\)",
+              "html": "<p>Coba \\(f(1) = 7\\). Rumus yang benar mengembalikan 7 menjadi 1.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Invers dari \\(f(x) = 8 - 2x\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(f^{-1}(x) = \\frac{x - 8}{2}\\)",
+            "B": "\\(f^{-1}(x) = \\frac{1}{8 - 2x}\\)",
+            "C": "\\(f^{-1}(x) = \\frac{8 - x}{2}\\)",
+            "D": "\\(f^{-1}(x) = 8 + 2x\\)"
+          },
+          "answer": "C",
+          "hint": "Dari \\(y = 8 - 2x\\), pindahkan \\(2x\\) ke kiri dan \\(y\\) ke kanan.",
+          "explanation": "\\(2x = 8 - y\\), jadi \\(x = \\frac{8 - y}{2}\\). Periksa: \\(f(1) = 6\\), dan \\(\\frac{8 - 6}{2} = 1\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Diketahui \\(f(x) = \\frac{x + 5}{3}\\). Nilai \\(f^{-1}(4)\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "3",
+            "B": "17",
+            "C": "\\(\\frac{1}{3}\\)",
+            "D": "7"
+          },
+          "answer": "D",
+          "hint": "Masukan apa yang membuat \\(f(x) = 4\\)?",
+          "explanation": "\\(\\frac{x + 5}{3} = 4\\), jadi \\(x + 5 = 12\\) dan \\(x = 7\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Fungsi \\(f\\) punya domain \\(1 \\leq x \\leq 6\\) dan range \\(10 \\leq y \\leq 40\\). Domain \\(f^{-1}\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(1 \\leq x \\leq 6\\)",
+            "B": "\\(10 \\leq x \\leq 40\\)",
+            "C": "\\(-6 \\leq x \\leq -1\\)",
+            "D": "semua bilangan real"
+          },
+          "answer": "B",
+          "hint": "Masukan \\(f^{-1}\\) adalah keluaran \\(f\\).",
+          "explanation": "Domain dan range bertukar tempat, jadi domain \\(f^{-1}\\) sama dengan range \\(f\\)."
+        }
+      ]
+    },
+    {
+      "id": "grafik-fungsi-invers",
+      "title": "Grafik yang Dicerminkan",
+      "kind": "simulasi",
+      "duration": "14 menit",
+      "ringkas": "Grafik fungsi invers adalah bayangan cermin grafik asalnya. Cerminnya garis miring y = x.",
+      "pola": "matematika",
+      "sampul": "gambar/danau.webp",
+      "skrip": "komposisi",
+      "soal": [
+        [
+          6
+        ]
+      ],
+      "blocks": [
+        {
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Gunung di dalam danau"
+        },
+        {
+          "type": "image",
+          "src": "gambar/danau.webp",
+          "alt": "Gunung bersalju dan deretan pohon di tepi danau, bayangannya terbalik di permukaan air",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Danau mencerminkan gunung ke bawah. Grafik fungsi juga punya bayangan, tetapi cerminnya miring.</p>"
+        },
+        {
+          "type": "tebak",
+          "id": "letak-bayangan",
+          "question": "<p>Titik \\((1, 5)\\) ada di grafik \\(f\\). Titik mana yang pasti ada di grafik \\(f^{-1}\\)?</p>",
+          "options": [
+            "\\((-1, 5)\\)",
+            "\\((1, -5)\\)",
+            "\\((5, 1)\\)"
+          ],
+          "benar": 2,
+          "terbukti": "\\(f\\) membawa 1 ke 5, jadi \\(f^{-1}\\) membawa 5 kembali ke 1.",
+          "meleset": "\\(f\\) membawa 1 ke 5. Fungsi inversnya membawa 5 kembali ke 1, jadi titiknya \\((5, 1)\\)."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Gambar bayangannya"
+        },
+        {
+          "type": "alat",
+          "nama": "cermin",
+          "title": "Titik dan bayangannya",
+          "caption": "<p>Titik biru ada di grafik \\(f\\). Geser titiknya, dan bayangannya menggambar grafik \\(f^{-1}\\).</p>",
+          "misi": [
+            {
+              "k": "tetap",
+              "t": "Dengan \\(f(x) = 2x - 4\\), cari titik yang tidak berpindah"
+            },
+            {
+              "k": "akar",
+              "t": "Dengan \\(f(x) = x^2\\), buat bayangan di \\((4, 2)\\)"
+            },
+            {
+              "k": "log",
+              "t": "Dengan \\(f(x) = 2^x\\), cari bayangan yang menunjukkan \\({}^2\\!\\log 8 = 3\\)"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Invers fungsi kuadrat adalah fungsi akar. Invers fungsi eksponen adalah fungsi logaritma.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Kedua angkanya ditukar"
+        },
+        {
+          "type": "text",
+          "html": "<p>Titik \\((a, b)\\) di grafik \\(f\\) menjadi \\((b, a)\\) di grafik \\(f^{-1}\\). Jarak keduanya ke garis \\(y = x\\) sama, seperti benda dan bayangannya.</p>"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg class=\"gambar\" viewBox=\"0 0 360 226\" role=\"img\" aria-label=\"Grafik f naik melewati 1, 1; 3, 2; dan 5, 3. Anak panah mendatar dari y sama dengan 3 ke grafik, lalu turun ke x sama dengan 5.\" font-family=\"var(--font)\">\n<path d=\"M52 196V36\" fill=\"none\" stroke=\"var(--line)\" stroke-width=\"1\"/><path d=\"M92 196V36\" fill=\"none\" stroke=\"var(--line)\" stroke-width=\"1\"/><path d=\"M132 196V36\" fill=\"none\" stroke=\"var(--line)\" stroke-width=\"1\"/><path d=\"M172 196V36\" fill=\"none\" stroke=\"var(--line)\" stroke-width=\"1\"/><path d=\"M212 196V36\" fill=\"none\" stroke=\"var(--line)\" stroke-width=\"1\"/><path d=\"M252 196V36\" fill=\"none\" stroke=\"var(--line)\" stroke-width=\"1\"/><path d=\"M292 196V36\" fill=\"none\" stroke=\"var(--line)\" stroke-width=\"1\"/><path d=\"M332 196V36\" fill=\"none\" stroke=\"var(--line)\" stroke-width=\"1\"/><path d=\"M52 196H332\" fill=\"none\" stroke=\"var(--line)\" stroke-width=\"1\"/><path d=\"M52 156H332\" fill=\"none\" stroke=\"var(--line)\" stroke-width=\"1\"/><path d=\"M52 116H332\" fill=\"none\" stroke=\"var(--line)\" stroke-width=\"1\"/><path d=\"M52 76H332\" fill=\"none\" stroke=\"var(--line)\" stroke-width=\"1\"/><path d=\"M52 36H332\" fill=\"none\" stroke=\"var(--line)\" stroke-width=\"1\"/><path d=\"M48 196H340M52 200V28\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"1.8\"/><text x=\"92\" y=\"212\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">1</text><text x=\"132\" y=\"212\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">2</text><text x=\"172\" y=\"212\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">3</text><text x=\"212\" y=\"212\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">4</text><text x=\"252\" y=\"212\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">5</text><text x=\"292\" y=\"212\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">6</text><text x=\"332\" y=\"212\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">7</text><text x=\"46\" y=\"160.5\" text-anchor=\"end\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">1</text><text x=\"46\" y=\"120.5\" text-anchor=\"end\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">2</text><text x=\"46\" y=\"80.5\" text-anchor=\"end\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">3</text><text x=\"46\" y=\"40.5\" text-anchor=\"end\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">4</text><text x=\"340\" y=\"188\" text-anchor=\"end\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">x</text><text x=\"60\" y=\"38\" text-anchor=\"start\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">y</text><path d=\"M52 176C58.7 172.7 72 166 92 156C112 146 145.3 129.3 172 116C198.7 102.7 225.3 86.7 252 76C278.7 65.3 318.7 56 332 52\" fill=\"none\" stroke=\"var(--w-d)\" stroke-width=\"3.4\" stroke-linecap=\"round\"/><text x=\"320\" y=\"42\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"var(--w-d)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">f</text><path d=\"M55 76L235.4 76\" fill=\"none\" stroke=\"var(--w-j)\" stroke-width=\"3\"/><path d=\"M243 76L233.4 82L233.4 70Z\" fill=\"var(--w-j)\"/><path d=\"M252 85L252 185.4\" fill=\"none\" stroke=\"var(--w-r)\" stroke-width=\"3\"/><path d=\"M252 193L246 183.4L258 183.4Z\" fill=\"var(--w-r)\"/><circle cx=\"252\" cy=\"76\" r=\"7\" fill=\"var(--w-d)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><text x=\"140\" y=\"67\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--w-j)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">mulai dari y = 3</text><text x=\"262\" y=\"142\" text-anchor=\"start\" font-size=\"14\" font-weight=\"700\" fill=\"var(--w-r)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">turun ke x = 5</text>\n</svg>",
+          "caption": "Tanpa mencerminkan pun, \\(f^{-1}(3)\\) bisa dibaca dari grafik \\(f\\): mulai dari \\(y = 3\\), lalu turun ke \\(x = 5\\)."
+        },
+        {
+          "type": "text",
+          "html": "<p>Bayangan itu belum tentu fungsi. Grafik \\(f\\) sendiri bisa memberi tahu.</p>"
+        },
+        {
+          "type": "alat",
+          "nama": "mendatar",
+          "title": "Uji garis mendatar",
+          "caption": "<p>Naikkan garis jingganya, lalu potong bagian kiri grafiknya.</p>",
+          "misi": [
+            {
+              "k": "dua",
+              "t": "Buat garis yang memotong grafik di dua titik"
+            },
+            {
+              "k": "puncak",
+              "t": "Tanpa memotong grafiknya, buat garis yang bertemu grafik di satu titik"
+            },
+            {
+              "k": "potong",
+              "t": "Cari domain terluas yang lolos uji untuk setiap garis mendatar"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Cermin miring"
+        },
+        {
+          "type": "callout",
+          "variant": "rumus",
+          "title": "Grafik fungsi invers",
+          "html": "<p>Grafik \\(f^{-1}\\) adalah bayangan grafik \\(f\\) terhadap garis</p>\n\\[y = x\\]\n<p>Syaratnya, setiap garis mendatar memotong grafik \\(f\\) paling banyak sekali. Ini disebut <b>uji garis mendatar</b>.</p>"
+        },
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "Catatan buku",
+          "html": "<p>Halaman 118 menulis bahwa invers suatu fungsi pasti fungsi juga. Halaman 114 menunjukkan contoh yang bukan, yaitu invers \\(y = \\frac{1}{2}x^2 - 8\\). Yang selalu ada hanya <b>relasi inversnya</b>.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Dari rumus dan dari titik",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Parabola yang dipotong",
+              "question": "<p>Diketahui \\(f(x) = x^2 + 2x - 8\\) dengan domain \\(x \\geq -1\\). Tentukan \\(f^{-1}(x)\\).</p>",
+              "steps": [
+                "<p>Lengkapkan kuadratnya: \\(y = (x + 1)^2 - 9\\), jadi \\(y + 9 = (x + 1)^2\\).</p>",
+                "<p>Karena \\(x \\geq -1\\), \\(x + 1\\) tidak negatif. Jadi \\(x + 1 = \\sqrt{y + 9}\\).</p>",
+                "<p>Tukar namanya: \\(f^{-1}(x) = -1 + \\sqrt{x + 9}\\) dengan \\(x \\geq -9\\).</p>"
+              ]
+            },
+            {
+              "judul": "Membaca dari titik",
+              "question": "<p>Grafik \\(f\\) melewati \\((2, 7)\\), \\((3, 3)\\), dan \\((5, 11)\\).</p>",
+              "steps": [
+                "<p>\\(f^{-1}(7) =\\) [[2]].</p>",
+                "<p>\\(f^{-1}(11) =\\) [[5]].</p>",
+                "<p>Titik \\((3, 3)\\) ada di garis cermin, jadi \\(f^{-1}(3) =\\) [[3]].</p>"
+              ]
+            },
+            {
+              "judul": "Domain terluas",
+              "question": "<p>Fungsi \\(f(x) = (x - 6)^2 + 2\\) diberi domain \\(x \\geq p\\). Berapa \\(p\\) terkecil supaya \\(f\\) bisa dibalik?</p>",
+              "jawab": "6",
+              "keliru": [
+                {
+                  "jawab": "2",
+                  "html": "Itu tinggi puncaknya. Yang dipotong adalah nilai \\(x\\)."
+                },
+                {
+                  "jawab": "-6",
+                  "html": "Cari \\(x\\) yang membuat isi kurungnya nol."
+                }
+              ],
+              "bahas": "Puncaknya di \\(x = 6\\). Kalau \\(p\\) lebih kecil dari 6, masih ada garis mendatar yang memotong dua kali."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Cermin dan tanda akar"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Cerminnya tertukar",
+              "salah": "Grafik \\(f^{-1}\\) adalah bayangan grafik \\(f\\) terhadap sumbu \\(x\\)",
+              "benar": "Bayangannya terhadap garis \\(y = x\\)",
+              "html": "<p>Sumbu \\(x\\) mengubah \\((1, 5)\\) menjadi \\((1, -5)\\), bukan \\((5, 1)\\).</p>"
+            },
+            {
+              "judul": "Kedua tanda akar dipakai",
+              "salah": "Invers \\(f(x) = x^2\\) adalah \\(\\pm\\sqrt{x}\\)",
+              "benar": "Dengan domain \\(x \\geq 0\\), inversnya \\(\\sqrt{x}\\) saja",
+              "html": "<p>Domain \\(f\\) tidak memuat bilangan negatif, jadi range \\(f^{-1}\\) juga tidak.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg class=\"gambar\" viewBox=\"0 0 360 244\" role=\"img\" aria-label=\"Grafik g turun melewati titik 0, 5; 1, 3; 4, 1; dan 6, 0.\" font-family=\"var(--font)\">\n<path d=\"M52 216V46\" fill=\"none\" stroke=\"var(--line)\" stroke-width=\"1\"/><path d=\"M92 216V46\" fill=\"none\" stroke=\"var(--line)\" stroke-width=\"1\"/><path d=\"M132 216V46\" fill=\"none\" stroke=\"var(--line)\" stroke-width=\"1\"/><path d=\"M172 216V46\" fill=\"none\" stroke=\"var(--line)\" stroke-width=\"1\"/><path d=\"M212 216V46\" fill=\"none\" stroke=\"var(--line)\" stroke-width=\"1\"/><path d=\"M252 216V46\" fill=\"none\" stroke=\"var(--line)\" stroke-width=\"1\"/><path d=\"M292 216V46\" fill=\"none\" stroke=\"var(--line)\" stroke-width=\"1\"/><path d=\"M332 216V46\" fill=\"none\" stroke=\"var(--line)\" stroke-width=\"1\"/><path d=\"M52 216H332\" fill=\"none\" stroke=\"var(--line)\" stroke-width=\"1\"/><path d=\"M52 182H332\" fill=\"none\" stroke=\"var(--line)\" stroke-width=\"1\"/><path d=\"M52 148H332\" fill=\"none\" stroke=\"var(--line)\" stroke-width=\"1\"/><path d=\"M52 114H332\" fill=\"none\" stroke=\"var(--line)\" stroke-width=\"1\"/><path d=\"M52 80H332\" fill=\"none\" stroke=\"var(--line)\" stroke-width=\"1\"/><path d=\"M52 46H332\" fill=\"none\" stroke=\"var(--line)\" stroke-width=\"1\"/><path d=\"M48 216H340M52 220V38\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"1.8\"/><text x=\"92\" y=\"232\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">1</text><text x=\"132\" y=\"232\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">2</text><text x=\"172\" y=\"232\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">3</text><text x=\"212\" y=\"232\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">4</text><text x=\"252\" y=\"232\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">5</text><text x=\"292\" y=\"232\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">6</text><text x=\"332\" y=\"232\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">7</text><text x=\"46\" y=\"186.5\" text-anchor=\"end\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">1</text><text x=\"46\" y=\"152.5\" text-anchor=\"end\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">2</text><text x=\"46\" y=\"118.5\" text-anchor=\"end\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">3</text><text x=\"46\" y=\"84.5\" text-anchor=\"end\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">4</text><text x=\"46\" y=\"50.5\" text-anchor=\"end\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">5</text><text x=\"340\" y=\"208\" text-anchor=\"end\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">x</text><text x=\"60\" y=\"48\" text-anchor=\"start\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">y</text><path d=\"M52 46C58.7 57.3 65.3 91.3 92 114C118.7 136.7 178.7 165 212 182C245.3 199 278.7 210.3 292 216\" fill=\"none\" stroke=\"var(--w-d)\" stroke-width=\"3.4\" stroke-linecap=\"round\"/><circle cx=\"52\" cy=\"46\" r=\"6.5\" fill=\"var(--w-d)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><circle cx=\"92\" cy=\"114\" r=\"6.5\" fill=\"var(--w-d)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><circle cx=\"212\" cy=\"182\" r=\"6.5\" fill=\"var(--w-d)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><circle cx=\"292\" cy=\"216\" r=\"6.5\" fill=\"var(--w-d)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><text x=\"114\" y=\"110.6\" text-anchor=\"start\" font-size=\"18\" font-weight=\"700\" fill=\"var(--w-d)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">g</text>\n</svg>",
+          "caption": "Grafik \\(g\\) melewati empat titik yang ditandai."
+        },
+        {
+          "type": "check",
+          "question": "<p>Dari grafik di atas, nilai \\(g^{-1}(1)\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "4",
+            "B": "3",
+            "C": "1",
+            "D": "0"
+          },
+          "answer": "A",
+          "hint": "Mulai dari \\(y = 1\\), bukan dari \\(x = 1\\).",
+          "explanation": "Grafiknya setinggi 1 di \\(x = 4\\), jadi \\(g(4) = 1\\) dan \\(g^{-1}(1) = 4\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Grafik \\(f\\) melewati \\((-2, 6)\\). Grafik \\(f^{-1}\\) pasti melewati&nbsp;…</p>",
+          "options": {
+            "A": "\\((2, 6)\\)",
+            "B": "\\((-2, -6)\\)",
+            "C": "\\((-6, 2)\\)",
+            "D": "\\((6, -2)\\)"
+          },
+          "answer": "D",
+          "hint": "Tukar kedua angkanya, tandanya tetap.",
+          "explanation": "\\(f(-2) = 6\\), jadi \\(f^{-1}(6) = -2\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Fungsi mana yang punya invers tanpa domainnya dibatasi?</p>",
+          "options": {
+            "A": "\\(f(x) = x^2 + 5\\)",
+            "B": "\\(f(x) = x^3\\)",
+            "C": "\\(f(x) = (x - 2)^2\\)",
+            "D": "\\(f(x) = 4\\)"
+          },
+          "answer": "B",
+          "hint": "Bayangkan grafiknya, lalu lakukan uji garis mendatar.",
+          "explanation": "Grafik \\(x^3\\) selalu naik, jadi setiap garis mendatar memotongnya sekali. Parabola dipotong dua kali, dan grafik \\(f(x) = 4\\) berimpit dengan satu garis mendatar."
+        }
+      ]
+    },
+    {
+      "id": "sifat-invers-fungsi-komposisi",
+      "title": "Membalik Dua Proses",
+      "kind": "simulasi",
+      "duration": "14 menit",
+      "ringkas": "Yang dipakai terakhir dilepas lebih dulu. Mesin sandi terkenal bekerja dengan aturan yang sama.",
+      "pola": "matematika",
+      "sampul": "gambar/sepatu.webp",
+      "skrip": "komposisi",
+      "soal": [
+        [
+          12
+        ]
+      ],
+      "blocks": [
+        {
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Kaus kaki dan sepatu"
+        },
+        {
+          "type": "image",
+          "src": "gambar/sepatu.webp",
+          "alt": "Sepasang kaus kaki putih bergaris biru dan sepasang sepatu merah di atas alas hijau",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Kaus kaki dipakai dulu, baru sepatu. Melepasnya terbalik: sepatu dulu, baru kaus kaki.</p>"
+        },
+        {
+          "type": "tebak",
+          "id": "dua-langkah",
+          "question": "<p>Sebuah angka ditambah 3, lalu dikalikan 4. Hasilnya 28. Bagaimana mendapatkan angka awalnya?</p>",
+          "options": [
+            "Kurangi 3, lalu bagi 4",
+            "Bagi 4, lalu kurangi 3",
+            "Urutannya bebas"
+          ],
+          "benar": 1,
+          "terbukti": "28 dibagi 4 menjadi 7, lalu dikurangi 3 menjadi 4. Periksa: \\((4 + 3) \\times 4 = 28\\).",
+          "meleset": "Perkaliannya dikerjakan terakhir, jadi dibalik lebih dulu: \\(28 : 4 = 7\\), lalu \\(7 - 3 = 4\\)."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Jalan pulang"
+        },
+        {
+          "type": "alat",
+          "nama": "lepas",
+          "title": "Urutkan mesin pembaliknya",
+          "caption": "<p>Baris bawah harus mengembalikan angkanya ke masukan semula.</p>",
+          "misi": [
+            {
+              "k": "pulang",
+              "t": "Tukar mesin pembaliknya sampai angkanya kembali"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Mundur dari ujung"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg class=\"gambar\" viewBox=\"0 0 360 210\" role=\"img\" aria-label=\"Berangkat: x melewati g lalu f. Pulang: f invers dikerjakan lebih dulu, lalu g invers.\" font-family=\"var(--font)\">\n<rect x=\"12\" y=\"85\" width=\"36\" height=\"38\" rx=\"12\" fill=\"var(--surface-2)\" stroke=\"var(--muted)\" stroke-width=\"2.2\"/><text x=\"30\" y=\"110\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"var(--ink)\">x</text><rect x=\"142\" y=\"85\" width=\"64\" height=\"38\" rx=\"12\" fill=\"var(--surface-2)\" stroke=\"var(--w-d)\" stroke-width=\"2.2\"/><text x=\"174\" y=\"110\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"var(--w-d)\">g(x)</text><rect x=\"280\" y=\"85\" width=\"76\" height=\"38\" rx=\"12\" fill=\"var(--surface-2)\" stroke=\"var(--w-j)\" stroke-width=\"2.2\"/><text x=\"318\" y=\"110\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"var(--w-j)\">f(g(x))</text><path d=\"M36 81Q99 26 152.9 73.7\" fill=\"none\" stroke=\"var(--w-d)\" stroke-width=\"3.6\"/><path d=\"M160 80L146.6 77.7L156.1 67Z\" fill=\"var(--w-d)\"/><text x=\"98\" y=\"38\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"var(--w-d)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">g</text><path d=\"M186 81Q246 26 295.1 73.4\" fill=\"none\" stroke=\"var(--w-j)\" stroke-width=\"3.6\"/><path d=\"M302 80L288.7 77.1L298.7 66.9Z\" fill=\"var(--w-j)\"/><text x=\"244\" y=\"38\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"var(--w-j)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">f</text><path d=\"M304 127Q246 182 195 134.5\" fill=\"none\" stroke=\"var(--w-r)\" stroke-width=\"3.6\"/><path d=\"M188 128L201.3 130.6L191.6 141.1Z\" fill=\"var(--w-r)\"/><text x=\"247\" y=\"176\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"var(--w-r)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">1. f⁻¹</text><path d=\"M160 127Q99 182 47 134.4\" fill=\"none\" stroke=\"var(--w-r)\" stroke-width=\"3.6\"/><path d=\"M40 128L53.3 130.5L43.7 141Z\" fill=\"var(--w-r)\"/><text x=\"100\" y=\"176\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"var(--w-r)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">2. g⁻¹</text><text x=\"4\" y=\"16\" text-anchor=\"start\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">berangkat</text><text x=\"356\" y=\"202\" text-anchor=\"end\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">pulang</text>\n</svg>",
+          "caption": "Angka di ujung kanan keluar dari \\(f\\). Hanya \\(f^{-1}\\) yang bisa mengembalikannya ke \\(g(x)\\)."
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Urutannya terbalik"
+        },
+        {
+          "type": "callout",
+          "variant": "rumus",
+          "title": "Invers fungsi komposisi",
+          "html": "\\[(f \\circ g)^{-1} = g^{-1} \\circ f^{-1}\\]\n<p>Syaratnya, \\(f\\) dan \\(g\\) sama-sama punya invers.</p>"
+        },
+        {
+          "type": "text",
+          "html": "<p>Mesin sandi memakai jalan pulang ini. Huruf melewati cakram \\(g\\), dipantulkan \\(r\\), lalu melewati cakram yang sama dari arah sebaliknya:</p>\n\\[e = g^{-1} \\circ r \\circ g\\]"
+        },
+        {
+          "type": "alat",
+          "nama": "sandi",
+          "title": "Mesin sandi delapan huruf",
+          "caption": "<p>Model kecil buatan sendiri, dengan satu cakram. Ketik satu huruf, lalu ketik hasilnya.</p>",
+          "misi": [
+            {
+              "k": "balik",
+              "t": "Ketik satu huruf, lalu ketik hasilnya. Huruf apa yang keluar?"
+            },
+            {
+              "k": "putar",
+              "t": "Ulangi di posisi cakram yang lain"
+            },
+            {
+              "k": "pesan",
+              "t": "Di posisi 3, baca pesan DHAGE"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Pemantulnya menukar huruf dua-dua, jadi \\(r^{-1} = r\\). Karena itu \\(e^{-1} = e\\): mesin yang menulis sandi juga bisa membacanya.</p>"
+        },
+        {
+          "type": "cerita",
+          "panel": [
+            {
+              "judul": "1932 · Warsawa",
+              "src": "gambar/mesin-sandi.webp",
+              "alt": "Mesin mirip mesin ketik di meja kayu, satu lampu hurufnya menyala, di sampingnya kertas berisi sandi",
+              "ukuran": [
+                480,
+                320
+              ],
+              "html": "<p>Marian Rejewski mulai bekerja di Biro Sandi Polandia bersama dua matematikawan muda, Jerzy Różycki dan Henryk Zygalski. Sasarannya Enigma, mesin sandi Jerman.</p>"
+            },
+            {
+              "judul": "1933 · Huruf yang ditukar",
+              "src": "gambar/cakram-sandi.webp",
+              "alt": "Tiga cakram berhuruf pada satu poros, dengan jarum-jarum kontak di sisinya",
+              "ukuran": [
+                480,
+                320
+              ],
+              "html": "<p>Setiap cakram menukar 26 huruf, jadi bisa ditulis sebagai fungsi bijektif. Dengan teori itu, sandinya terpecahkan. Pada Juli 1939 caranya dibagikan kepada Inggris dan Prancis.</p>"
+            }
+          ],
+          "sumber": "Sumber: <a href=\"https://mathshistory.st-andrews.ac.uk/Biographies/Rejewski/\">MacTutor, Universitas St Andrews</a>, dan <a href=\"https://www.ams.org/samplings/feature-column/fcarc-enigma\">American Mathematical Society</a>."
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Satu per satu",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Balik masing-masing",
+              "question": "<p>Diketahui \\(f(x) = 5x - 1\\) dan \\(g(x) = x + 6\\). Tentukan \\((f \\circ g)^{-1}(x)\\).</p>",
+              "steps": [
+                "<p>Balik satu per satu: \\(f^{-1}(x) = \\frac{x + 1}{5}\\) dan \\(g^{-1}(x) = x - 6\\).</p>",
+                "<p>Kerjakan \\(f^{-1}\\) dulu, lalu \\(g^{-1}\\): \\(\\frac{x + 1}{5} - 6\\).</p>",
+                "<p>Sederhanakan: \\((f \\circ g)^{-1}(x) = \\frac{x - 29}{5}\\).</p>",
+                "<p>Periksa lewat jalan lain: \\((f \\circ g)(x) = 5x + 29\\), dan inversnya sama.</p>"
+              ]
+            },
+            {
+              "judul": "Dengan angka",
+              "question": "<p>Diketahui \\(f(x) = x^3\\) dan \\(g(x) = 4x - 5\\). Hitung \\((f \\circ g)^{-1}(27)\\).</p>",
+              "steps": [
+                "<p>\\(f^{-1}\\) dulu: akar pangkat tiga dari 27 adalah [[3]].</p>",
+                "<p>Lalu \\(g^{-1}\\): \\(4x - 5 = 3\\), jadi \\(x =\\) [[2]].</p>",
+                "<p>Periksa: \\(g(2) = 3\\), dan \\(f(3) =\\) [[27]].</p>"
+              ]
+            },
+            {
+              "judul": "Inversnya sudah diketahui",
+              "question": "<p>Diketahui \\(f^{-1}(x) = x - 8\\) dan \\(g^{-1}(x) = \\frac{x}{2}\\). Berapa \\((f \\circ g)^{-1}(20)\\)?</p>",
+              "jawab": "6",
+              "keliru": [
+                {
+                  "jawab": "2",
+                  "html": "Itu \\(g^{-1}\\) dulu. Di \\(f \\circ g\\), yang dikerjakan terakhir adalah \\(f\\)."
+                },
+                {
+                  "jawab": "12",
+                  "html": "Itu baru \\(f^{-1}(20)\\). Lanjutkan dengan \\(g^{-1}\\)."
+                }
+              ],
+              "bahas": "\\(f^{-1}(20) = 12\\), lalu \\(g^{-1}(12) = 6\\)."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Urutannya tetap"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Tandanya dibagikan begitu saja",
+              "salah": "Invers \\(f \\circ g\\) adalah \\(f^{-1} \\circ g^{-1}\\)",
+              "benar": "Inversnya \\(g^{-1} \\circ f^{-1}\\)",
+              "html": "<p>Seperti melepas kaus kaki sebelum sepatu: langkah pertamanya sudah buntu.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Diketahui \\(f(x) = 3x\\) dan \\(g(x) = x - 7\\). Rumus \\((f \\circ g)^{-1}(x)\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(\\frac{x}{3} - 7\\)",
+            "B": "\\(\\frac{x + 7}{3}\\)",
+            "C": "\\(3x + 21\\)",
+            "D": "\\(\\frac{x}{3} + 7\\)"
+          },
+          "answer": "D",
+          "hint": "Balik \\(f\\) dulu, lalu balik \\(g\\).",
+          "explanation": "\\(f^{-1}(x) = \\frac{x}{3}\\) dan \\(g^{-1}(x) = x + 7\\), jadi hasilnya \\(\\frac{x}{3} + 7\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Diketahui \\(f^{-1}(10) = 4\\) dan \\(g^{-1}(4) = -1\\). Nilai \\((f \\circ g)(-1)\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(-1\\)",
+            "B": "10",
+            "C": "4",
+            "D": "40"
+          },
+          "answer": "B",
+          "hint": "\\(g^{-1}(4) = -1\\) berarti \\(g(-1) = 4\\).",
+          "explanation": "\\(g(-1) = 4\\) dan \\(f(4) = 10\\), jadi \\((f \\circ g)(-1) = 10\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Tiga proses dikerjakan berurutan: \\(h\\), lalu \\(g\\), lalu \\(f\\). Urutan membaliknya adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(f^{-1}\\), lalu \\(g^{-1}\\), lalu \\(h^{-1}\\)",
+            "B": "\\(h^{-1}\\), lalu \\(g^{-1}\\), lalu \\(f^{-1}\\)",
+            "C": "\\(f^{-1}\\), lalu \\(h^{-1}\\), lalu \\(g^{-1}\\)",
+            "D": "\\(g^{-1}\\), lalu \\(f^{-1}\\), lalu \\(h^{-1}\\)"
+          },
+          "answer": "A",
+          "hint": "Mulai dari proses yang paling akhir.",
+          "explanation": "Yang terakhir dikerjakan adalah \\(f\\), jadi \\(f^{-1}\\) lebih dulu, dan \\(h^{-1}\\) paling akhir."
+        }
+      ]
+    },
+    {
+      "id": "pemodelan-kontekstual-fungsi",
+      "title": "Merangkai Fungsi Sehari-hari",
+      "kind": "simulasi",
+      "duration": "12 menit",
+      "ringkas": "Dari menit ke baterai, dari baterai ke jarak. Rantainya bisa dijalankan maju dan mundur.",
+      "pola": "matematika",
+      "sampul": "gambar/isi-daya.webp",
+      "skrip": "komposisi",
+      "soal": [
+        [
+          19,
+          20
+        ]
+      ],
+      "blocks": [
+        {
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Sepuluh menit mengisi daya"
+        },
+        {
+          "type": "image",
+          "src": "gambar/isi-daya.webp",
+          "alt": "Mobil biru tersambung kabel ke alat pengisi daya yang layarnya menunjukkan 20%",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Baterai mobil listrik ini terisi 20%. Setiap menit bertambah 1,5%, dan setiap 1% cukup untuk 4&nbsp;km.</p>"
+        },
+        {
+          "type": "tebak",
+          "id": "sepuluh-menit",
+          "question": "<p>Setelah diisi 10 menit, sejauh apa mobil itu bisa berjalan?</p>",
+          "options": [
+            "60&nbsp;km",
+            "80&nbsp;km",
+            "140&nbsp;km"
+          ],
+          "benar": 2,
+          "terbukti": "Baterainya menjadi 20 + 15, yaitu 35%. Jaraknya \\(35 \\times 4 = 140\\) km.",
+          "meleset": "Isi awalnya ikut dipakai. Baterainya menjadi 20 + 15, yaitu 35%, dan jaraknya \\(35 \\times 4 = 140\\) km."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Maju, lalu mundur"
+        },
+        {
+          "type": "alat",
+          "nama": "isi-daya",
+          "title": "Dari menit ke kilometer",
+          "caption": "<p>Geser lama mengisinya. Setelah itu tukar arahnya: tentukan jaraknya, lalu baca menitnya.</p>",
+          "misi": [
+            {
+              "k": "maju",
+              "t": "Isi sampai mobilnya bisa menempuh 200&nbsp;km"
+            },
+            {
+              "k": "penuh",
+              "t": "Isi sampai baterainya 80%"
+            },
+            {
+              "k": "mundur",
+              "t": "Tentukan jarak 260&nbsp;km, lalu baca lama mengisinya"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Dua rumus menjadi satu"
+        },
+        {
+          "type": "text",
+          "html": "<p>Baterainya \\(P(t) = 20 + 1{,}5t\\) persen, dan jaraknya \\(J(P) = 4P\\) km. Masukkan yang pertama ke yang kedua:</p>\n\\[J(P(t)) = 4(20 + 1{,}5t)\\]\n\\[J(P(t)) = 80 + 6t\\]\n<p>Artinya, 80&nbsp;km sudah tersedia sebelum diisi, dan setiap menit menambah 6&nbsp;km.</p>\n<p>Untuk mundur, balik satu per satu dari ujung: jarak dibagi 4, dikurangi 20, lalu dibagi 1,5.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Merangkai dan membalik"
+        },
+        {
+          "type": "callout",
+          "variant": "rumus",
+          "title": "Model berantai",
+          "html": "\\[y = f(g(x))\\]\n\\[x = g^{-1}(f^{-1}(y))\\]\n<p>Satuan keluaran \\(g\\) harus sama dengan satuan masukan \\(f\\).</p>"
+        },
+        {
+          "type": "text",
+          "html": "<p>Domainnya mengikuti keadaan. Model mobil ini hanya dipakai sampai baterainya 80%, jadi \\(0 \\leq t \\leq 40\\).</p>"
+        },
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "Catatan buku",
+          "html": "<p>Halaman 127 nomor 10 memakai \\(h = \\frac{1}{2}gt^2\\) untuk lama di udara. Waktu \\(t\\) di rumus itu hanya waktu turunnya. Lama di udara \\(T\\) dua kalinya, jadi</p>\n\\[h = \\frac{1}{8}gT^2\\]"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Termometer pendaki",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Dari ketinggian ke Fahrenheit",
+              "question": "<p>Suhu di kaki gunung 27&nbsp;°C dan turun 6&nbsp;°C setiap naik 1&nbsp;km: \\(C(h) = 27 - 6h\\). Termometernya memakai \\(F(C) = 1{,}8C + 32\\). Tulis suhunya sebagai fungsi ketinggian.</p>",
+              "steps": [
+                "<p>Masukkan \\(C(h)\\) ke \\(F\\): \\(1{,}8(27 - 6h) + 32\\).</p>",
+                "<p>Buka kurungnya: \\(48{,}6 - 10{,}8h + 32\\).</p>",
+                "<p>Jadi \\(F(C(h)) = 80{,}6 - 10{,}8h\\).</p>"
+              ]
+            },
+            {
+              "judul": "Dari Fahrenheit ke ketinggian",
+              "question": "<p>Termometer itu menunjukkan 59 °F. Berapa ketinggian pendakinya?</p>",
+              "steps": [
+                "<p>Balik \\(F\\) dulu: \\(59 - 32 = 27\\), lalu dibagi 1,8 menjadi [[15]] °C.</p>",
+                "<p>Suhunya sudah turun \\(27 - 15 =\\) [[12]] °C.</p>",
+                "<p>Dibagi 6, ketinggiannya [[2]] km.</p>"
+              ]
+            },
+            {
+              "judul": "Mengisi bak",
+              "question": "<p>Bak berisi \\(V(t) = 40 + 12t\\) liter setelah \\(t\\) menit. Tinggi airnya \\(h(V) = \\frac{V}{20}\\) cm. Berapa menit sampai airnya setinggi 17&nbsp;cm?</p>",
+              "jawab": "25",
+              "satuan": "menit",
+              "keliru": [
+                {
+                  "jawab": "340",
+                  "html": "Itu isi baknya dalam liter. Masih ada satu langkah mundur lagi."
+                },
+                {
+                  "jawab": "300",
+                  "html": "Itu tambahan airnya dalam liter. Bagi lagi dengan 12."
+                }
+              ],
+              "bahas": "\\(V = 20 \\times 17 = 340\\) liter. Tambahannya \\(340 - 40 = 300\\) liter, jadi \\(t = 300 : 12 = 25\\) menit."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Rantai yang terputus"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Satu mesin terlewat",
+              "salah": "Jaraknya langsung 4 kali lama mengisi",
+              "benar": "Menit diubah menjadi persen baterai dulu",
+              "html": "<p>Angka 4 dipakai per 1% baterai, bukan per menit.</p>"
+            },
+            {
+              "judul": "Mundur dengan urutan maju",
+              "salah": "Dari 260&nbsp;km, dikurangi 20 dulu, lalu dibagi 1,5",
+              "benar": "Dibagi 4 dulu, dikurangi 20, lalu dibagi 1,5",
+              "html": "<p>Angka 20 satuannya persen, jadi tidak bisa dikurangkan dari kilometer.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Satu kaus memerlukan 1,5&nbsp;m kain, dan harga kain Rp30.000 per meter. Biaya kain untuk \\(n\\) kaus adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(20.000n\\) rupiah",
+            "B": "\\(45.000n\\) rupiah",
+            "C": "\\(30.000n + 1{,}5\\) rupiah",
+            "D": "\\(31.500n\\) rupiah"
+          },
+          "answer": "B",
+          "hint": "Ubah banyak kaus menjadi meter kain dulu.",
+          "explanation": "Kainnya \\(1{,}5n\\) meter, jadi biayanya \\(30.000 \\times 1{,}5n = 45.000n\\) rupiah."
+        },
+        {
+          "type": "check",
+          "question": "<p>Dari model mobil tadi, \\(J(P(t)) = 80 + 6t\\). Apa arti angka 80?</p>",
+          "options": {
+            "A": "Batas pengisian baterainya, dalam persen",
+            "B": "Lama mengisi baterainya, dalam menit",
+            "C": "Tambahan jarak setiap menit",
+            "D": "Jarak yang bisa ditempuh sebelum diisi, dalam km"
+          },
+          "answer": "D",
+          "hint": "Masukkan \\(t = 0\\).",
+          "explanation": "Saat \\(t = 0\\), baterainya 20% dan jaraknya \\(4 \\times 20 = 80\\) km."
+        },
+        {
+          "type": "check",
+          "question": "<p>Air dipanaskan. Suhunya \\(C(t) = 25 + 3t\\) °C setelah \\(t\\) menit, dan suhu Kelvinnya \\(K(C) = C + 273\\). Kapan suhunya 343&nbsp;K?</p>",
+          "options": {
+            "A": "Setelah 15 menit",
+            "B": "Setelah 23 menit",
+            "C": "Setelah 45 menit",
+            "D": "Setelah 106 menit"
+          },
+          "answer": "A",
+          "hint": "Mundur dua langkah: ubah ke Celsius dulu.",
+          "explanation": "\\(343 - 273 = 70\\) °C. Lalu \\(3t = 70 - 25 = 45\\), jadi \\(t = 15\\) menit."
+        }
+      ]
+    },
+    {
+      "id": "ringkasan-peta-konsep",
+      "title": "Rangkuman dan Latihan Campuran",
+      "kind": "latihan",
+      "duration": "6 menit",
+      "ringkas": "Komposisi menyambung dua fungsi. Fungsi invers menempuh jalan pulangnya.",
+      "pola": "rangkuman",
+      "blocks": [
+        {
+          "type": "bagian",
+          "nama": "Peta konsep",
+          "ikon": "percabangan",
+          "judul": "Pilih jalannya dari lambangnya"
+        },
+        {
+          "type": "alur",
+          "title": "Menggabungkan dua fungsi",
+          "items": [
+            {
+              "html": "Catat domain setiap fungsi"
+            },
+            {
+              "html": "Lihat lambangnya",
+              "penting": true
+            }
+          ],
+          "cabang": [
+            "Tambah, kurang, kali: hitung keduanya di x yang sama",
+            "Bagi: sama, lalu buang x yang membuat pembaginya nol",
+            "Bundaran: kerjakan yang kanan dulu, hasilnya masuk ke yang kiri"
+          ]
+        },
+        {
+          "type": "alur",
+          "title": "Membalik fungsi",
+          "items": [
+            {
+              "html": "Periksa dulu: apakah fungsinya bijektif?"
+            },
+            {
+              "html": "Lihat bentuknya",
+              "penting": true
+            }
+          ],
+          "cabang": [
+            "Linear atau pecahan: tulis y, lalu sendirikan x",
+            "Kuadrat: potong domainnya di puncak, lalu akarkan",
+            "Komposisi: balik satu per satu dari yang terakhir",
+            "Grafik: tukar kedua angka setiap titiknya"
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Lembar rangkuman",
+          "ikon": "daftar",
+          "judul": "Satu halaman untuk dicetak",
+          "utama": true
+        },
+        {
+          "type": "cheatsheet",
+          "badge": "Lembar rangkuman",
+          "title": "Rangkuman Komposisi Fungsi dan Fungsi Invers",
+          "subtitle": "Semua yang perlu diingat dari bab ini dalam satu lembar.",
+          "html": "<div class=\"cs-grid\">\n<div class=\"cs-box\"><h4>Domain dan range</h4><p>Domain: semua masukan yang diterima. Range: semua keluaran yang muncul. Penyebut tidak boleh nol, dan isi akar kuadrat tidak boleh negatif.</p></div>\n<div class=\"cs-box\"><h4>Operasi fungsi</h4><p>\\((f \\pm g)(x) = f(x) \\pm g(x)\\) dan \\((f \\cdot g)(x) = f(x) \\cdot g(x)\\). Domainnya \\(D_f \\cap D_g\\). Untuk \\(\\frac{f}{g}\\), buang \\(x\\) yang membuat \\(g(x) = 0\\).</p></div>\n<div class=\"cs-box\"><h4>Fungsi komposisi</h4>\\[(f \\circ g)(x) = f(g(x))\\]\n<p>Kerjakan \\(g\\) dulu. Di rumus \\(f\\), setiap \\(x\\) diganti \\(g(x)\\).</p></div>\n<div class=\"cs-box\"><h4>Domain komposisi</h4><p>\\(x\\) harus diterima \\(g\\), dan \\(g(x)\\) harus diterima \\(f\\).</p></div>\n<div class=\"cs-box\"><h4>Sifat komposisi</h4><p>Tidak komutatif. Asosiatif: \\((f \\circ g) \\circ h = f \\circ (g \\circ h)\\). Identitas: \\(f \\circ I = I \\circ f = f\\) dengan \\(I(x) = x\\).</p></div>\n<div class=\"cs-box\"><h4>Fungsi yang belum diketahui</h4><p>\\(f\\) diketahui: selesaikan persamaannya untuk \\(g(x)\\). \\(g\\) diketahui: misalkan \\(t = g(x)\\), lalu ganti \\(x\\).</p></div>\n<div class=\"cs-box\"><h4>Syarat punya invers</h4><p>Bijektif: setiap keluaran hanya punya satu masukan (injektif), dan range sama dengan kodomain (surjektif).</p></div>\n<div class=\"cs-box\"><h4>Mencari rumus invers</h4><p>Tulis \\(y = f(x)\\), sendirikan \\(x\\), lalu tukar namanya. Periksa dengan \\(f(f^{-1}(x)) = x\\).</p></div>\n<div class=\"cs-box\"><h4>Grafik invers</h4><p>Bayangan terhadap garis \\(y = x\\). Titik \\((a, b)\\) menjadi \\((b, a)\\). Domain dan range bertukar.</p></div>\n<div class=\"cs-box\"><h4>Invers komposisi</h4>\\[(f \\circ g)^{-1} = g^{-1} \\circ f^{-1}\\]</div>\n</div>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Cari yang pernah kamu lakukan"
+        },
+        {
+          "type": "text",
+          "html": "<table><thead><tr><th>Salah</th><th>Benar</th></tr></thead><tbody><tr><td>\\((f \\circ g)(x)\\) dimulai dari \\(f\\)</td><td>Mulai dari \\(g\\), yang dekat dengan \\(x\\)</td></tr><tr><td>Domain dibaca dari rumus yang sudah disederhanakan</td><td>Domain dibaca dari fungsi asalnya</td></tr><tr><td>\\(f^{-1}(x)\\) sama dengan \\(\\frac{1}{f(x)}\\)</td><td>\\(f^{-1}\\) adalah fungsi yang membalik \\(f\\)</td></tr><tr><td>\\(f \\circ g\\) sama dengan \\(g \\circ f\\)</td><td>Umumnya berbeda</td></tr><tr><td>Invers \\(f \\circ g\\) adalah \\(f^{-1} \\circ g^{-1}\\)</td><td>\\(g^{-1} \\circ f^{-1}\\)</td></tr></tbody></table>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Latihan campuran",
+          "ikon": "papan-cek",
+          "judul": "Caranya tidak diberi tahu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Diketahui \\(f(x) = \\sqrt{x + 1}\\) dan \\(g(x) = 8 - x\\). Domain \\((f \\circ g)(x)\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(x \\geq -1\\)",
+            "B": "\\(x \\leq 8\\)",
+            "C": "\\(x \\leq 9\\)",
+            "D": "\\(x \\geq 9\\)"
+          },
+          "answer": "C",
+          "hint": "Susun dulu \\(f(g(x))\\), lalu periksa isi akarnya.",
+          "explanation": "Isi akarnya \\(8 - x + 1 = 9 - x\\). Supaya tidak negatif, \\(x \\leq 9\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Diketahui \\(f(x) = 4 - x\\) dan \\((f \\circ g)(x) = x^2 - 2x\\). Rumus \\(g(x)\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(-x^2 + 2x + 4\\)",
+            "B": "\\(x^2 - 2x - 4\\)",
+            "C": "\\(x^2 - 2x + 4\\)",
+            "D": "\\(-x^2 + 2x - 4\\)"
+          },
+          "answer": "A",
+          "hint": "Tulis \\(4 - g(x) = x^2 - 2x\\).",
+          "explanation": "\\(g(x) = 4 - (x^2 - 2x) = -x^2 + 2x + 4\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Diketahui \\(f(x) = ax - 5\\) dan \\(f^{-1}(9) = 2\\). Nilai \\(a\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "2",
+            "B": "\\(\\frac{7}{9}\\)",
+            "C": "4",
+            "D": "7"
+          },
+          "answer": "D",
+          "hint": "\\(f^{-1}(9) = 2\\) berarti \\(f(2) = 9\\).",
+          "explanation": "\\(2a - 5 = 9\\), jadi \\(2a = 14\\) dan \\(a = 7\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Fungsi \\(f(x) = 7\\) untuk semua bilangan real tidak punya fungsi invers. Alasannya&nbsp;…</p>",
+          "options": {
+            "A": "\\(f\\) bukan fungsi",
+            "B": "semua masukan memberi keluaran yang sama",
+            "C": "rangenya kosong",
+            "D": "domainnya terlalu luas untuk dicari rangenya"
+          },
+          "answer": "B",
+          "hint": "Kalau keluarannya 7, bisakah kamu menebak masukannya?",
+          "explanation": "Dari keluaran 7, masukannya bisa bilangan apa saja. Fungsi ini tidak injektif."
+        },
+        {
+          "type": "kuis",
+          "text": "20 soal tentang domain, operasi fungsi, komposisi, dan fungsi invers. Setiap soal dilengkapi pembahasan."
         }
       ]
     }
