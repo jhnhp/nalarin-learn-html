@@ -12,7 +12,7 @@ Percepatan gravitasi Bumi dibulatkan menjadi 10 m/s², sama seperti di soal kuis
 Batas kelajuan di jalan (pelajaran 2) dari infografik resmi yang merujuk Permenhub PM 111/2015. Gapeka (pelajaran 3) dari kantor berita Antara.
 Angka di pelajaran gaya gesek sama dengan simulasinya: kotak 20 kg di lantai kayu, batas gesek statis 80 N, gesek kinetis 60 N.
 
-Kekeliruan buku yang diluruskan di pelajaran:
+Kekeliruan buku yang diluruskan di pelajaran (dicocokkan dengan PDF resmi, 23 Desember 2026):
 - Halaman 118: kelajuan tetap disebut "laju sesaat" (pelajaran 2).
 - Halaman 120: Δx pada rumus kecepatan disebut "selisih jarak yang ditempuh", seharusnya perpindahan (pelajaran 2).
 - Halaman 123, Tabel 4.1: "Berat Mobil (gram)", padahal gram satuan massa (pelajaran 6).

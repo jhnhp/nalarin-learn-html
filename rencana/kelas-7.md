@@ -12,7 +12,7 @@ Bab semester genap didahulukan karena dipakai mulai Januari. Cakupannya menurut 
 |---|---|---|---:|---|
 | ☑ | 1 | Pasang gayanya ke Learn | – | – |
 | ☑ | 1 | IPA 4 Gerak dan Gaya | 11 | 111–134 |
-| ☐ | 2 | Matematika 5 Kesebangunan | 10 | 159–184 |
+| ☑ | 2 | Matematika 5 Kesebangunan | 10 | 159–184 |
 | ☐ | 2 | Matematika 6 Data dan Diagram | 9 | 185–akhir |
 | ☐ | 2 | IPA 6 Ekologi dan Pelestarian Lingkungan | 9 | 159–182 |
 | ☐ | 2 | IPA 7 Bumi dan Tata Surya | 10 | 183–akhir |
@@ -81,7 +81,7 @@ Branch lain baru mulai setelah tahap ini masuk `main`, supaya semuanya memakai m
 
 ### Matematika 5 · Kesebangunan
 
-Pelajaran 1 sudah ditulis (23 Desember 2026) dan menunggu persetujuan pemilik. Naskahnya belum tayang: `bab.md` baru dibuat setelah semua pelajaran selesai, supaya bab lama tidak terganti oleh bab yang belum lengkap.
+Selesai 23 Desember 2026, 10 pelajaran. Gambarnya masih pratinjau; render akhirnya dengan `render_akhir.py Kesebangunan`.
 
 | # | Pelajaran | Asal | Pembuka atau alat |
 |---:|---|---|---|
@@ -95,8 +95,6 @@ Pelajaran 1 sudah ditulis (23 Desember 2026) dan menunggu persetujuan pemilik. N
 | 8 | Sisi, Garis Tinggi, dan Luas | 8 | Sisinya dua kali lipat, luasnya jadi berapa? |
 | 9 | Mengukur yang Tak Terjangkau | 9 | Tinggi pohon dari bayangan, cermin di tanah, dan lebar sungai |
 | 10 | Rangkuman | 10 | – |
-
-Belum diajarkan: garis tinggi segitiga siku-siku (1:15, 2:17, 3:17), perbandingan luas (1:20, 2:16, 3:19), sudut luar segitiga (2:8, 3:13), lebar sungai (2:18), dan foto yang ditempel di karton (2:20). Pelajaran lama nomor 8 kosong.
 
 ### Matematika 6 · Data dan Diagram
 

@@ -21,6 +21,6 @@ Kekeliruan lain, tidak dipakai di pelajaran:
 - Halaman 262–263: kasus bulan Mei 1.988 di grafik, 1.938 di tabel.
 - Halaman 276 nomor 5: nama anaknya berbeda di soal dan pertanyaannya.
 
-Gaya baru dipasang 23 Desember 2026. Alat ada di alat/data.js, langkah misinya di uji-alat.js. Benda di gambar dan alatnya dirender dari contoh/blender/adegan_kelas8.py (ilustrasi). Simulasi lama tetap: pusat-data (pelajaran 2) dan kuartil (pelajaran 6). Data awal kuartil diganti karena sama dengan soal kuis nomor 11.
+Gaya baru dipasang 23 Desember 2026. Alat ada di alat/data.js, langkah misinya di uji-alat.js. Benda di gambar dan alatnya dirender dari contoh/blender/adegan_kelas8.py, dan gambar pembukanya dari adegan_sampul8.py (ilustrasi). Simulasi lama tetap: pusat-data (pelajaran 2) dan kuartil (pelajaran 6). Data awal kuartil diganti karena sama dengan soal kuis nomor 11.
 
 Semua data di bab ini adalah contoh rekaan.
