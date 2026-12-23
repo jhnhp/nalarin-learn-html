@@ -20,3 +20,9 @@ jobs:
         run: python3 scripts/validate_content.py
       - name: Pemeriksaan kualitas
         run: python3 scripts/cek_kualitas.py --wajib-katex
+      - name: Uji pengubah naskah
+        run: node scripts/uji_markdown.js
+      - name: Naskah .md sudah diubah menjadi bab.json
+        run: node scripts/bangun.js --cek
+      - name: Hitung ulang persamaan
+        run: python3 scripts/cek_hitungan.py

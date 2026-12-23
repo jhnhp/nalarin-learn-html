@@ -24,7 +24,7 @@ loadKatalog().then(d => {
   else renderHome(bab, d);
 }).catch(() => {
   const m = $('home'); m.classList.remove('hidden');
-  showError($('levels'), 'Katalog materi belum bisa dimuat.');
+  showError($('levels'), 'Daftar materi belum bisa dimuat. Periksa koneksimu, lalu muat ulang halaman ini.');
 });
 
 /* ---------- beranda ---------- */

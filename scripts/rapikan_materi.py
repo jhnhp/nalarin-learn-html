@@ -42,6 +42,8 @@ def tulis(path, data, raw: str) -> None:
 
 def semua_bab():
     for f in sorted(MATERI.glob("**/bab.json")):
+        if (f.parent / "bab.md").is_file():  # dibuat dari naskah .md; yang diubah naskahnya, bukan bab.json
+            continue
         raw = f.read_text(encoding="utf-8")
         yield str(f.parent.relative_to(MATERI)), f, raw, json.loads(raw)
 

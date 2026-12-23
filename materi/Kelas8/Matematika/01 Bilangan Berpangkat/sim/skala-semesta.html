@@ -7,15 +7,16 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../../../../css/sim.css">
 <style>
-  .obj{font-family:var(--display);font-weight:800;font-size:20px}
-  .lbl{font-family:var(--font);font-size:12px;fill:var(--muted)}
+  .obj{font-family:var(--display);font-weight:800;font-size:19px;fill:var(--ink)}
+  .lbl{font-family:var(--font);font-size:14px;fill:var(--muted)}
+  .lbl tspan{font-size:11px}
   input[type=text]{font:inherit;font-size:16px;font-weight:700;width:100%;padding:8px 10px;border-radius:10px;border:1px solid var(--line-2);background:var(--surface);color:var(--ink)}
-  .big{font-family:var(--display);font-weight:800;font-size:20px;text-align:center;padding:8px;border-radius:12px;background:var(--surface-2)}
+  .big{font-family:var(--display);font-weight:800;font-size:18px;text-align:center;padding:8px;border-radius:12px;background:var(--surface-2)}
 </style>
 </head>
 <body>
 <div class="sim">
-  <div class="stage"><svg id="svg" viewBox="0 0 460 330" role="img" aria-label="Penggaris skala dari sangat kecil sampai sangat besar"></svg></div>
+  <div class="stage"><svg id="svg" viewBox="0 0 360 236" role="img" aria-label="Penggaris skala dari sangat kecil sampai sangat besar"></svg></div>
   <div class="panel">
     <h3 class="t">Jelajahi ukuran benda</h3>
     <input type="range" id="e" min="-10" max="13" step="1" value="0" aria-label="Pangkat sepuluh">
@@ -42,18 +43,20 @@ const sup = n => String(n).replace('-', '⁻').split('').map(c => '⁰¹²³⁴�
 $('e').oninput = draw; $('num').oninput = conv;
 Sim.onTheme(draw);
 function draw(){
-  const e = +$('e').value, X = k => 30 + (k + 10) / 23 * 400;
-  let s = `<line x1="20" y1="250" x2="440" y2="250" style="stroke:var(--ink)" stroke-width="2"/>`;
-  for(let k = -10; k <= 13; k++) s += `<line x1="${X(k)}" y1="${250 - (k % 5 === 0 ? 8 : 4)}" x2="${X(k)}" y2="${250 + (k % 5 === 0 ? 8 : 4)}" style="stroke:var(--ink)"/>` + (k % 5 === 0 ? `<text class="lbl" x="${X(k)}" y="274" text-anchor="middle">10${sup(k)}</text>` : '');
-  s += `<text class="lbl" x="230" y="300" text-anchor="middle">ukuran dalam meter (setiap garis = 10 kali lipat)</text>`;
-  OBJ.forEach(([k, n]) => s += `<circle cx="${X(k)}" cy="250" r="${k === e ? 8 : 4}" style="fill:${k === e ? 'var(--b)' : 'var(--a)'}"/>`);
-  s += `<polygon points="${X(e)},238 ${X(e) - 8},224 ${X(e) + 8},224" style="fill:var(--b)"/>`;
+  const e = +$('e').value, X = k => 22 + (k + 10) / 23 * 316, Y = 184;
+  let s = `<line x1="12" y1="${Y}" x2="348" y2="${Y}" style="stroke:var(--axis)" stroke-width="2"/>`;
+  for(let k = -10; k <= 13; k++){
+    const besar = k % 5 === 0, t = besar ? 7 : 4;
+    s += `<line x1="${X(k)}" y1="${Y - t}" x2="${X(k)}" y2="${Y + t}" style="stroke:var(--axis)" stroke-width="1.5"/>` + (besar ? `<text class="lbl" x="${X(k)}" y="${Y + 25}" text-anchor="middle">10<tspan dy="-6">${String(k).replace('-', '−')}</tspan></text>` : '');
+  }
+  s += `<text class="lbl" x="180" y="230" text-anchor="middle">meter, setiap garis 10 kali lipat</text>`;
+  OBJ.forEach(([k]) => { if(k !== e) s += `<circle cx="${X(k)}" cy="${Y}" r="4" style="fill:var(--a)"/>`; });
+  s += `<circle cx="${X(e)}" cy="${Y}" r="7.5" style="fill:var(--b)"/><polygon points="${X(e)},${Y - 12} ${X(e) - 7},${Y - 24} ${X(e) + 7},${Y - 24}" style="fill:var(--b)"/>`;
   const near = OBJ.reduce((b, o) => Math.abs(o[0] - e) < Math.abs(b[0] - e) ? o : b);
-  const r = 22 + (e + 10) * 3.5;
-  s += `<circle cx="230" cy="110" r="${Math.min(95, r)}" style="fill:var(--a)" fill-opacity=".15"/><text class="obj" x="230" y="116" text-anchor="middle" style="fill:var(--ink)">${near[0] === e ? near[1] : ''}</text>`;
+  s += `<circle cx="180" cy="80" r="${16 + (e + 10) * 2.5}" style="fill:var(--a)" fill-opacity=".15"/><text class="obj" x="180" y="86" text-anchor="middle">${near[0] === e ? near[1] : ''}</text>`;
   svg.innerHTML = s;
   const full = e >= 0 ? '1' + '0'.repeat(e) : '0,' + '0'.repeat(-e - 1) + '1';
-  $('cur').innerHTML = `10${sup(e)} m = ${full.replace(/\B(?=(\d{3})+(?!\d))/g, e >= 0 ? '.' : '')} m`;
+  $('cur').innerHTML = `10${sup(e)}&nbsp;m = ${full.replace(/\B(?=(\d{3})+(?!\d))/g, e >= 0 ? '.' : '')}&nbsp;m`;
   $('desc').innerHTML = near[0] === e ? near[2] : 'Geser untuk menemukan benda yang ukurannya sekitar 10' + sup(e) + ' m.';
 }
 function conv(){

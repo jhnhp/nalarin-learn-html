@@ -3,7 +3,9 @@
 
 Dua jenis pemeriksaan:
 - "nol": harus selalu kosong. Card tanpa html, card/contoh/cek yang sama di dua tempat,
-  rumus yang gagal di KaTeX, karakter kontrol, pembatas rumus bersarang atau tanpa pasangan.
+  rumus yang gagal di KaTeX, karakter kontrol, pembatas rumus bersarang atau tanpa pasangan,
+  kode LaTeX di luar pembatas rumus, koma desimal tanpa kurung kurawal.
+  Bab yang ditulis di naskah .md juga harus memenuhi standar pelajaran baru.
 - "rem": jumlahnya tidak boleh naik dari scripts/baseline-kualitas.json. Dipakai untuk
   masalah lama yang sedang dicicil (pelajaran tipis, kunci cek menumpuk, dan seterusnya).
 
@@ -54,6 +56,9 @@ CEK = {
     "pembatas_bersarang": ("nol", "\\( atau \\[ di dalam rumus lain, atau tanpa penutup"),
     "pembatas_tanpa_pasangan": ("nol", "pembuka rumus ($, \\(, \\[) tanpa penutup di satu potong teks"),
     "rumus_berisi_kata": ("nol", "rumus berisi kata biasa di luar \\text (tanda pembatas salah pasang)"),
+    "latex_mentah": ("nol", "kode LaTeX di luar pembatas rumus (tampil sebagai kode di layar siswa)"),
+    "koma_desimal": ("nol", "koma desimal di rumus ditulis 0,5 (tampil renggang \"0, 5\"); tulis 0{,}5"),
+    "standar_baru": ("nol", "bab dari naskah .md yang belum memenuhi standar pelajaran baru (lihat README.md)"),
     "kunci_menumpuk": ("rem", "bab yang kunci cek-nya menumpuk di satu huruf"),
     "jenis_tidak_sesuai": ("rem", "kind pelajaran tidak sesuai isinya"),
     "durasi_tidak_sesuai": ("rem", "durasi pelajaran jauh dari perkiraan isinya"),
@@ -91,6 +96,11 @@ HIPERBOLA = re.compile(r"\b(luar biasa|mutlak|revolusioner|tak terbantahkan|mema
                        r"sangat dahsyat|legendaris|abadi|jenius|ajaib|keajaiban)\b", re.I)
 KONTROL = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f]|\t(?=[A-Za-z])|\r")
 PEMBATAS = re.compile(r"(?<!\\)\\[()\[\]]")
+LATEX_MENTAH = re.compile(r"\\[A-Za-z]{2,}|\\[()\[\]%]|\$\$|\b(?:lim|log)_\{")
+SEL = re.compile(r"(<td\b[^>]*>)(.*?)(</td>)", re.S | re.I)
+TABEL_VARIABEL = re.compile(r"<table\b[^>]*\bvar-table\b.*?</table>", re.S | re.I)
+KOMA_DESIMAL = re.compile(r"(?<![\d,])\d+,\d+(?![\d,])")
+PASANGAN = re.compile(r"(?:_\{|\\\{|[(\[])\s*-?\d+(?:\s*,\s*-?\d+)+\s*(?:\\\}|[)\]}])")  # (2,3), x_{1,2}, \{1,2,3\}: bukan desimal
 KIRI = re.compile(r"\\\[|\$\$|\\\(|\$")
 KANAN = {"\\[": "\\]", "$$": "$$", "\\(": "\\)", "$": "$"}
 LEWATI = {"type", "variant", "src", "youtube", "id"}
@@ -177,6 +187,28 @@ def potongan_teks(s: str) -> list[str]:
     return p.potongan
 
 
+def bungkus_sel(s: str) -> str:
+    """Sel tabel satuan dan simbol dibungkus \\( \\) otomatis oleh js/bab.js; di sini ditiru supaya ikut diperiksa."""
+    def bungkus(m: re.Match) -> str:
+        isi = m.group(2).strip()
+        perlu = any(x in isi for x in "\\^_") and not any(x in isi for x in ("\\(", "\\[", "$"))
+        return f"{m.group(1)}\\({isi}\\){m.group(3)}" if perlu else m.group(0)
+    s = TABEL_VARIABEL.sub(lambda t: SEL.sub(bungkus, t.group(0)), s)
+    return SEL.sub(lambda m: bungkus(m) if re.search(r"class=[\"'][^\"']*\b(unit|sym)\b", m.group(1)) else m.group(0), s)
+
+
+def di_luar_rumus(potong: str) -> str:
+    """Sisa teks setelah semua rumus dibuang, seperti yang tampil apa adanya di layar."""
+    sisa = []
+    while True:
+        m = KIRI.search(potong)
+        akhir = _akhir_rumus(KANAN[m.group(0)], potong, m.end()) if m else -1
+        if akhir < 0:
+            return " ".join(sisa + [potong])
+        sisa.append(potong[:m.start()])
+        potong = potong[akhir + len(KANAN[m.group(0)]):]
+
+
 def _akhir_rumus(kanan: str, s: str, mulai: int) -> int:
     i, kurung = mulai, 0
     while i < len(s):
@@ -232,31 +264,34 @@ def batas_kunci(n: int) -> int:
 def kata_materi(pelajaran: dict) -> int:
     total = 0
     for b in pelajaran.get("blocks", []):
-        if b.get("type") not in ("text", "callout") or b.get("title") == "Konsep Esensial":
+        if b.get("type") not in ("text", "callout", "alur") or b.get("title") == "Konsep Esensial":
             continue
-        isi = polos(b.get("html"))
+        isi = polos([b.get("html"), b.get("items"), b.get("cabang")])
         if any(p in isi.lower() for p in PEMBUKA_MATERI):
             continue
         total += len(isi.split())
     return total
 
 
-def hitung_meta(pelajaran: dict) -> tuple[str, int]:
-    """Jenis (kind) dan durasi dalam menit, dihitung dari isi pelajaran."""
+def hitung_meta(pelajaran: dict, versi: int = 1) -> tuple[str, int]:
+    """Jenis (kind) dan durasi dalam menit, dihitung dari isi pelajaran.
+
+    Untuk bab versi 2 rumusnya sama dengan hitungMeta() di scripts/markdown.js: pelajaran yang
+    punya materi tetap "artikel", berapa pun banyak contoh dan ceknya."""
     bl = pelajaran.get("blocks", [])
     sims = sum(b.get("type") == "sim" for b in bl)
     videos = sum(b.get("type") == "video" for b in bl)
     gambar = sum(b.get("type") == "image" for b in bl)
     contoh = [b for b in bl if b.get("type") == "example"]
     cek = [b for b in bl if b.get("type") == "check"]
-    materi = sum(kata(b.get("html")) for b in bl if b.get("type") in ("text", "callout", "cheatsheet"))
+    materi = sum(kata([b.get("html"), b.get("items"), b.get("cabang")]) for b in bl if b.get("type") in ("text", "callout", "cheatsheet", "alur"))
     latihan = sum(kata({k: v for k, v in b.items() if k not in ("type", "title")}) for b in contoh + cek)
     kuis = any(b.get("type") == "kuis" for b in bl)
     if sims:
         jenis = "simulasi"
     elif videos:
         jenis = "video"
-    elif kuis or ((contoh or cek) and materi < TIPIS) or (len(contoh) + len(cek) >= 3 and latihan > materi):
+    elif kuis or ((contoh or cek) and materi < TIPIS) or (versi < 2 and len(contoh) + len(cek) >= 3 and latihan > materi):
         jenis = "latihan"
     else:
         jenis = "artikel"
@@ -292,6 +327,96 @@ def jumlah_soal_katalog() -> dict[str, set[int]]:
     except (OSError, json.JSONDecodeError):
         return {}
     return {b["id"]: {k.get("questions") for k in b.get("kuis", []) if isinstance(k, dict)} for b in katalog.get("bab", [])}
+
+
+def muat_kuis() -> dict[str, list[list[str]]]:
+    """Teks soal tiap paket kuis per bab, urut seperti di katalog."""
+    try:
+        katalog = json.loads(CATALOG.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return {}
+    out = {}
+    for b in katalog.get("bab", []):
+        out[b["id"]] = [[q.get("question", "") for q in json.loads((ROOT / "Kuis" / k["path"]).read_text(encoding="utf-8"))["questions"]]
+                        for k in b.get("kuis", []) if isinstance(k, dict)]
+    return out
+
+
+# ---------- standar pelajaran baru (bab versi 2, ditulis di naskah .md) ----------
+KATA_MIN, KATA_MAKS, KARTU_MAKS = 100, 400, 4
+SUPER = {**dict(zip("⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺⁽⁾", "0123456789−+()")), "ⁿ": "n", "ˣ": "x"}
+
+
+def baku(s: str) -> str:
+    """Soal di pelajaran memakai LaTeX dan soal kuis memakai karakter Unicode; keduanya ditulis dengan cara yang sama."""
+    s = html.unescape(TAG.sub(" ", s)).replace("{,}", ",")
+    s = re.sub("[" + "".join(SUPER) + "]+", lambda m: "^" + "".join(SUPER[c] for c in m.group(0)), s)
+    for _ in range(3):
+        s = re.sub(r"\\[dt]?frac\s*(\{[^{}]*\}|\d)\s*(\{[^{}]*\}|\d)", r"\1/\2", s)
+        s = re.sub(r"\\(?:text|mathrm|left|right)\b", " ", s)
+    s = re.sub(r"\\sqrt(?:\[(\d)\])?", lambda m: {"3": "∛", "4": "∜"}.get(m.group(1), "√"), s).replace("\\times", "×").replace("\\cdot", "×")
+    return re.sub(r"\s+", " ", re.sub(r"\\[()\[\]]|\\[a-zA-Z]+|[{}$]", " ", s).replace("-", "−").replace("–", "−")).strip().lower()
+
+
+def soal_sama(a: str, b: str) -> bool:
+    """Benar bila dua soal memakai hitungan yang sama, atau hampir semua katanya sama."""
+    a, b = baku(a), baku(b)
+    pola = r"([√∛∜^×:/+−]?)\s*\(?\s*(\d+(?:[.,]\d+)*)"
+    x, y = re.findall(pola, a), re.findall(pola, b)
+    if x != y:
+        return False
+    if len(x) >= 2 or (x and x[0][0]):
+        return True
+    p, q = set(re.findall(r"\w+", a)), set(re.findall(r"\w+", b))
+    return len(p & q) / max(1, len(p | q)) >= 0.8
+
+
+def periksa_standar(bab: str, data: dict, kuis_bab: dict) -> list[str]:
+    out = []
+    paket = kuis_bab.get(bab, [])
+    terpakai = [set() for _ in paket]
+    bahasa = "/Bahasa " in bab
+    for p in data.get("lessons", []):
+        bl, lok = p.get("blocks", []), f"{bab} › {p.get('id')}"
+        jenis = Counter(b.get("type") for b in bl)
+        kartu = [b for b in bl if b.get("type") == "callout"]
+        for i, nomor in enumerate(p.get("soal", [])):
+            if i >= len(paket):
+                out.append(f"{lok}: soal menunjuk paket ke-{i + 1}, padahal bab ini punya {len(paket)} paket")
+                break
+            salah = [n for n in nomor if not 1 <= n <= len(paket[i])]
+            if salah:
+                out.append(f"{lok}: soal nomor {salah} tidak ada di paket ke-{i + 1}")
+            terpakai[i].update(nomor)
+        for b in bl:
+            if b.get("type") in ("example", "check"):
+                for i, semua in enumerate(paket, start=1):
+                    for n, q in enumerate(semua, start=1):
+                        if soal_sama(b.get("question", ""), q):
+                            out.append(f"{lok}: {'contoh' if b['type'] == 'example' else 'cek'} \"{polos(b.get('question'))[:50]}\" sama dengan soal kuis nomor {n} paket ke-{i}")
+            if b.get("type") == "callout" and b.get("variant") == "sejarah" and "<a " not in b.get("html", ""):
+                out.append(f"{lok}: kartu sejarah butuh tautan sumber")
+        if len(kartu) > KARTU_MAKS:
+            out.append(f"{lok}: {len(kartu)} kartu, paling banyak {KARTU_MAKS}")
+        if len({b.get("variant") for b in kartu} & set(FRAME)) > 2:
+            out.append(f"{lok}: paling banyak dua jenis kartu dari konteks, sejarah, definisi, dan rumus")
+        if jenis["cheatsheet"] or jenis["kuis"]:  # pelajaran rangkuman
+            continue
+        n = kata_materi(p)
+        if not KATA_MIN <= n <= KATA_MAKS:
+            out.append(f"{lok}: {n} kata materi, seharusnya {KATA_MIN}–{KATA_MAKS}")
+        if not (jenis["image"] or jenis["sim"] or jenis["alur"] or (bahasa and any("<table" in b.get("html", "") for b in bl))):
+            out.append(f"{lok}: belum punya gambar, simulasi, atau bagan alir")
+        if not jenis["check"]:
+            out.append(f"{lok}: belum punya cek pemahaman")
+        if not jenis["example"] and any(b.get("variant") == "rumus" for b in kartu):
+            out.append(f"{lok}: ada rumus, tetapi belum ada contoh berlangkah")
+    if data.get("status") == "lengkap":
+        for i, semua in enumerate(paket):
+            kurang = sorted(set(range(1, len(semua) + 1)) - terpakai[i])
+            if kurang:
+                out.append(f"{bab}: soal nomor {kurang} di paket ke-{i + 1} belum diajarkan di pelajaran mana pun (baris \"soal:\")")
+    return out
 
 
 def katex_js(wajib: bool, catatan: list[str]) -> str | None:
@@ -338,11 +463,14 @@ def kumpulkan(wajib_katex: bool = False):
     catatan: list[str] = []
     tinjau = {"hiperbola": [], "seru": []}
     soal = jumlah_soal_katalog()
+    kuis_bab = muat_kuis()
     tempat = defaultdict(list)
     cheatsheet = defaultdict(set)
     semua_rumus: list[tuple[str, str, bool]] = []
 
     for bab, _, data in muat_bab():
+        if data.get("versi", 1) >= 2:
+            temuan["standar_baru"].extend(periksa_standar(bab.replace(os.sep, "/"), data, kuis_bab))
         kunci = Counter()
         for p in data.get("lessons", []):
             pid = p.get("id", "?")
@@ -354,7 +482,7 @@ def kumpulkan(wajib_katex: bool = False):
                 temuan["tanpa_latihan"].append(lok_p)
             if len({b.get("variant") for b in bl if b.get("type") == "callout"} & set(FRAME)) >= 3:
                 temuan["tumpukan_card"].append(lok_p)
-            jenis, menit = hitung_meta(p)
+            jenis, menit = hitung_meta(p, data.get("versi", 1))
             if p.get("kind") != jenis:
                 temuan["jenis_tidak_sesuai"].append(f"{lok_p}: {p.get('kind')} → {jenis}")
             tertulis = durasi_menit(p.get("duration"))
@@ -402,12 +530,17 @@ def kumpulkan(wajib_katex: bool = False):
                         temuan["karakter_kontrol"].append(f"{lok} {jalur}")
                     if "\\" in s and pembatas_salah(s):
                         temuan["pembatas_bersarang"].append(f"{lok} {jalur}")
-                    for potong in potongan_teks(s):
+                    for potong in potongan_teks(bungkus_sel(s)):
                         rumus, yatim = rumus_di(potong)
                         if yatim:
                             temuan["pembatas_tanpa_pasangan"].append(f"{lok} {jalur}: {yatim} … {potong.strip()[:60]}")
                         semua_rumus.extend((f"{lok} {jalur}", tex, disp) for tex, disp in rumus)
+                        mentah = LATEX_MENTAH.search(di_luar_rumus(potong)) if not yatim else None
+                        if mentah:
+                            temuan["latex_mentah"].append(f"{lok} {jalur}: {di_luar_rumus(potong)[max(0, mentah.start() - 20):][:80].strip()}")
                         for tex, _ in rumus:
+                            if KOMA_DESIMAL.search(PASANGAN.sub("", re.sub(r"\\text(?:bf|it)?\{[^{}]*\}", "", tex))):
+                                temuan["koma_desimal"].append(f"{lok} {jalur}: {tex[:70]}")
                             if KATA_DI_RUMUS.search(TEKS_RUMUS.sub("", tex)):
                                 temuan["rumus_berisi_kata"].append(f"{lok} {jalur}: {tex[:70]}")
                     isi = polos(s)

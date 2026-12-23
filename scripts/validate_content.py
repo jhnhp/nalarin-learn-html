@@ -14,7 +14,7 @@ CATALOG = ROOT / "katalog.json"
 BOOKS = ROOT / "buku.json"
 ALLOWED_BLOCKS = {
     "h", "heading", "text", "image", "callout", "video", "sim",
-    "check", "example", "cheatsheet", "kuis",
+    "check", "example", "cheatsheet", "kuis", "alur",
 }
 VIDEO_ID = re.compile(r"^[A-Za-z0-9_-]{11}$")
 DANGEROUS_HTML = re.compile(
@@ -116,6 +116,16 @@ class Validator:
                             self.error(block_where, "jawaban tidak cocok dengan kunci pada options")
                         if not isinstance(block.get("question"), str):
                             self.error(block_where, '"question" wajib berupa string')
+
+                    if kind == "example":
+                        steps = block.get("steps", [])
+                        if not isinstance(steps, list) or not all(isinstance(s, str) for s in steps):
+                            self.error(block_where, '"steps" harus berupa array teks; objek tampil sebagai "[object Object]"')
+
+                    if kind == "alur":
+                        items = block.get("items")
+                        if not isinstance(items, list) or len(items) < 2 or not all(isinstance(x, dict) and isinstance(x.get("html"), str) for x in items):
+                            self.error(block_where, '"items" harus berupa array berisi paling sedikit dua {"html": …}')
 
                     if kind == "video" and not VIDEO_ID.fullmatch(str(block.get("youtube", ""))):
                         self.error(block_where, "ID video YouTube harus terdiri dari 11 karakter valid")

@@ -234,6 +234,8 @@ Asesmen bukanlah tujuan akhir, melainkan cermin dari pemahaman mendalam. Nalarin
 
 ## 6. Standar Teknis JSON dan Validasi Kode
 
+Materi baru ditulis sebagai naskah `.md` dengan rumus LaTeX; cara menulis dan syaratnya ada di `README.md` bagian "Menulis materi". Bagian ini berlaku untuk bab lama yang masih memakai `bab.json` langsung.
+
 Setiap perubahan materi kurikulum pada file `bab.json` harus memenuhi standar kualitas berikut:
 
 1. **Format Blok yang Sah (*Allowed Blocks*)**:

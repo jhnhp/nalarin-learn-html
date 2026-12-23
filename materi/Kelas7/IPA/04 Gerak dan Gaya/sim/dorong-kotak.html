@@ -3,56 +3,68 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gaya, Gesekan, dan Hukum Newton</title>
+<title>Gaya, Gesekan, dan Gerak Kotak</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../../../../css/sim.css">
-<style>.c{font-family:var(--display);font-weight:800;font-size:12.5px;paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}</style>
+<style>text{font-family:var(--font);font-size:14px;fill:var(--ink)}text.j{font-weight:700;font-size:16px}text.m{fill:var(--muted);font-size:13px}</style>
 </head>
 <body>
 <div class="sim">
-  <div class="stage"><svg id="svg" viewBox="0 0 460 300" role="img" aria-label="Kotak didorong di atas lantai dengan gaya dorong dan gaya gesek"></svg></div>
+  <div class="stage"><svg id="svg" viewBox="0 0 360 262" role="img" aria-label="Kotak didorong ke kanan di atas lantai, dengan panah gaya dorong, gaya gesek, gaya normal, dan berat"></svg></div>
   <div class="panel">
-    <div><div class="lab"><span>Gaya dorong (N)</span><b id="fout"></b></div><input type="range" id="f" min="0" max="200" step="5" value="60"></div>
-    <div><div class="lab"><span>Massa kotak (kg)</span><b id="mout"></b></div><input type="range" id="m" min="5" max="40" step="5" value="20"></div>
-    <div class="seg" id="surf"><button data-s="0">Es</button><button data-s="1" class="on">Lantai kayu</button><button data-s="2">Karpet</button></div>
-    <div class="row"><button class="btn" id="reset">Ulang posisi</button></div>
+    <div><div class="lab"><span>Gaya dorong (N)</span><b id="fout"></b></div><input type="range" id="f" min="0" max="200" step="5" value="40" aria-label="Gaya dorong"></div>
+    <div><div class="lab"><span>Massa kotak (kg)</span><b id="mout"></b></div><input type="range" id="m" min="5" max="40" step="5" value="20" aria-label="Massa kotak"></div>
+    <div class="seg" id="lantai"><button data-s="0">Es</button><button data-s="1" class="on">Lantai kayu</button><button data-s="2">Karpet</button></div>
+    <div class="row"><button class="btn" id="reset">Hentikan kotak</button></div>
     <div class="read" id="read"></div>
-    <p class="note">Gaya gesek statis menahan kotak sampai gaya dorong melebihi batasnya. Setelah bergerak, gaya gesek kinetis sedikit lebih kecil. Percepatan a = ΣF/m (Hukum II Newton). Berat w = m × g, dengan g = 10 m/s².</p>
   </div>
 </div>
 <script src="../../../../../js/sim.js"></script>
 <script>
 const {fmt} = Sim;
 const $ = id => document.getElementById(id);
-const svg = $('svg');
-const SURF = [['es', .05, .03], ['lantai kayu', .4, .3], ['karpet', .7, .55]];
-let si = 1, x = 0, v = 0, last = performance.now();
-$('surf').onclick = e => { const b = e.target.closest('button'); if(!b) return; si = +b.dataset.s; document.querySelectorAll('#surf button').forEach(q => q.classList.toggle('on', q === b)); };
-$('reset').onclick = () => { x = 0; v = 0; };
-Sim.onTheme(() => {});
-function forces(){ const F = +$('f').value, m = +$('m').value, [, us, uk] = SURF[si], N = m * 10;
-  if(v < 1e-6){ if(F <= us * N) return {fr: F, net: 0, type: 'statis', max: us * N}; return {fr: uk * N, net: F - uk * N, type: 'kinetis', max: us * N}; }
-  return {fr: uk * N, net: F - uk * N, type: 'kinetis', max: us * N}; }
-function loop(now){
-  const dt = Math.min(.05, (now - last) / 1000); last = now;
-  const m = +$('m').value, fo = forces();
-  let a = fo.net / m; v += a * dt; if(v < 0){ v = 0; a = 0; } x += v * dt * 30; if(x > 300){ x = 0; }
-  const F = +$('f').value, bx = 120 + x, s = 50 + m * 1.2, cy = 210 - s / 2, k = .5;
-  let g = `<rect x="0" y="210" width="460" height="16" style="fill:${si === 0 ? 'var(--a)' : si === 1 ? '#b5651d' : 'var(--r)'}" fill-opacity=".35"/>`;
-  g += `<rect x="${bx}" y="${210 - s}" width="${s}" height="${s}" rx="4" style="fill:var(--k);stroke:var(--ink)" stroke-width="2"/><text class="c" x="${bx + s - 6}" y="${210 - s + 18}" text-anchor="end">${m} kg</text>`;
-  const ar = (x1, y1, x2, y2, col, lab, lx, ly) => { const L = Math.hypot(x2 - x1, y2 - y1); if(L < 2) return ''; const ux = (x2 - x1) / L, uy = (y2 - y1) / L;
-    return `<line x1="${x1}" y1="${y1}" x2="${x2 - ux * 10}" y2="${y2 - uy * 10}" style="stroke:${col}" stroke-width="5"/><path d="M${x2} ${y2} L${x2 - ux * 14 - uy * 8} ${y2 - uy * 14 + ux * 8} L${x2 - ux * 14 + uy * 8} ${y2 - uy * 14 - ux * 8}Z" style="fill:${col}"/><text class="c" x="${lx}" y="${ly}" text-anchor="middle" style="fill:${col}">${lab}</text>`; };
-  g += ar(bx - F * k - 2, cy, bx - 2, cy, 'var(--a)', `dorong ${F} N`, bx - F * k / 2 - 2, cy - 12);
-  g += ar(bx + s / 2, 212, bx + s / 2 - fo.fr * k, 212, 'var(--b)', `gesek ${fmt(fo.fr, 0)} N`, bx + s / 2 - fo.fr * k / 2, 246);
-  g += ar(bx + s / 2 + 14, 210 - s, bx + s / 2 + 14, 210 - s - m * 10 * .15, 'var(--ok)', `N = ${m * 10} N`, bx + s / 2 + 60, 210 - s - 10);
-  g += ar(bx + s / 2 - 14, cy, bx + s / 2 - 14, cy + m * 10 * .15, 'var(--comp)', `w = ${m * 10} N`, bx + s + 40, cy + 30);
-  svg.innerHTML = g;
-  $('fout').textContent = F; $('mout').textContent = m;
-  $('read').innerHTML = `<div><span>Berat w = m·g</span><b>${m * 10} N</b></div><div><span>Batas gesek statis</span><b>${fmt(fo.max, 0)} N</b></div><div><span>Jenis gesekan</span><b>${fo.type}</b></div>` +
-    `<div><span>Resultan gaya ΣF</span><b>${fmt(Math.max(0, fo.net), 1)} N</b></div><div><span>Percepatan a = ΣF/m</span><b>${fmt(Math.max(0, fo.net) / m, 2)} m/s²</b></div><div><span>Kelajuan</span><b>${fmt(v, 2)} m/s</b></div>`;
-  requestAnimationFrame(loop);
+const LANTAI = [['var(--a)', .05, .03], ['#b5651d', .4, .3], ['var(--r)', .7, .55]];      // warna, koefisien gesek statis, kinetis
+const G = 10, DASAR = 168, X = 180, SKALA = .52;                                          // g; permukaan lantai; tengah kotak; satuan gambar per newton
+let jenis = 1, v = 0, jarak = 0, lalu = 0, hidup = false;
+const F = () => +$('f').value, M = () => +$('m').value;
+
+function gesek(){                                                                         // gaya gesek menurut keadaan geraknya
+  const [, s, k] = LANTAI[jenis], batas = s * M() * G, kinetis = k * M() * G;
+  return v < 1e-6 && F() <= batas + 1e-9 ? {f: F(), batas, diam: true} : {f: kinetis, batas, diam: false};
 }
-requestAnimationFrame(loop);
+function detak(kini){
+  const dt = Math.min(.05, (kini - lalu) / 1000), g = gesek(); lalu = kini;
+  if(!g.diam){ v = Math.max(0, v + (F() - g.f) / M() * dt); jarak += v * dt; }
+  gambar();
+  if(gesek().diam) hidup = false; else requestAnimationFrame(detak);                       // berhenti menggambar kalau kotaknya diam
+}
+const ubah = () => { gambar(); if(!hidup && !gesek().diam){ hidup = true; lalu = performance.now(); requestAnimationFrame(detak); } };
+$('lantai').onclick = e => { const b = e.target.closest('button'); if(!b) return; jenis = +b.dataset.s; document.querySelectorAll('#lantai button').forEach(q => q.classList.toggle('on', q === b)); ubah(); };
+$('f').oninput = $('m').oninput = ubah;
+$('reset').onclick = () => { v = 0; jarak = 0; $('f').value = 0; ubah(); };
+Sim.onTheme(() => gambar());
+
+function panah(x1, y1, x2, y2, warna){
+  const L = Math.hypot(x2 - x1, y2 - y1); if(L < 3) return '';
+  const p = Math.min(13, L * .6), ux = (x2 - x1) / L, uy = (y2 - y1) / L, bx = x2 - ux * p, by = y2 - uy * p, t = p * .62;
+  return `<line x1="${x1}" y1="${y1}" x2="${bx + ux * 2}" y2="${by + uy * 2}" style="stroke:var(--${warna})" stroke-width="5"/><path d="M${x2} ${y2}L${bx - uy * t} ${by + ux * t}L${bx + uy * t} ${by - ux * t}Z" style="fill:var(--${warna})"/>`;
+}
+function gambar(){
+  const g = gesek(), berat = M() * G, s = 44 + M() * .8, kiri = X - s / 2, kanan = X + s / 2, atas = DASAR - s, warna = LANTAI[jenis][0];
+  let o = `<text class="j" x="12" y="24">${g.diam ? F() ? 'Diam: gesekan menyamai dorongan' : 'Diam: belum ada dorongan' : F() > g.f ? 'Bergerak makin cepat' : F() < g.f ? 'Bergerak makin lambat' : 'Bergerak dengan kecepatan tetap'}</text>`;
+  o += `<rect x="0" y="${DASAR}" width="360" height="14" style="fill:${warna}" fill-opacity=".3"/>`;
+  for(let x = -((jarak * 40) % 40); x < 360; x += 40) o += `<rect x="${x}" y="${DASAR}" width="14" height="14" style="fill:${warna}" fill-opacity=".45"/>`;   // garis lantai bergeser saat kotak bergerak
+  o += panah(X, atas, X, atas - berat * .1, 'axis') + panah(X, DASAR + 14, X, DASAR + 14 + berat * .1, 'axis');
+  o += `<text class="m" x="${X + 12}" y="${atas - 8}">normal ${berat} N</text><text class="m" x="${X + 12}" y="${DASAR + 34}">berat ${berat} N</text>`;
+  o += `<rect x="${kiri}" y="${atas}" width="${s}" height="${s}" rx="6" style="fill:var(--surface-2);stroke:var(--ink)" stroke-width="2.4"/><text x="${X}" y="${DASAR - s / 2 + 5}" text-anchor="middle" font-weight="700">${M()} kg</text>`;
+  if(F()) o += panah(kanan, DASAR - s / 2, kanan + F() * SKALA, DASAR - s / 2, 'a') + `<text x="${kanan + 7}" y="${DASAR - s / 2 - 12}">dorong ${F()} N</text>`;
+  if(g.f) o += panah(kiri, DASAR - 9, kiri - g.f * SKALA, DASAR - 9, 'comp') + `<text x="${kiri - 7}" y="${DASAR - 22}" text-anchor="end">gesek ${fmt(g.f, 0)} N</text>`;
+  $('svg').innerHTML = o; $('fout').textContent = F(); $('mout').textContent = M();
+  const total = g.diam ? 0 : F() - g.f;
+  const baris = [['Batas gesek statis', fmt(g.batas, 0) + ' N'], ['Gaya gesek ' + (g.diam ? 'statis' : 'kinetis'), fmt(g.f, 0) + ' N'], ['Resultan gaya', fmt(total, 0) + ' N'], ['Percepatan', fmt(total / M(), 2) + ' m/s²'], ['Kecepatan', fmt(v, 1) + ' m/s']];
+  $('read').innerHTML = baris.map(([a, b]) => `<div><span>${a}</span><b>${b}</b></div>`).join('');
+}
+gambar();
 </script>
 </body>
 </html>

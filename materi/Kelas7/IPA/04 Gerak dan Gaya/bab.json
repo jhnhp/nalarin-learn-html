@@ -1,320 +1,1065 @@
 {
   "title": "Gerak dan Gaya",
-  "summary": "Jarak dan perpindahan, kelajuan dan kecepatan, percepatan dan grafik gerak, jenis gaya dan resultannya, gaya gesek, serta Hukum Newton.",
+  "summary": "Jarak dan perpindahan, kelajuan dan kecepatan, percepatan dan grafik gerak, jenis gaya dan resultannya, gaya gesek, serta tiga Hukum Newton.",
   "status": "lengkap",
+  "versi": 2,
   "lessons": [
     {
       "id": "titik-acuan-jarak-perpindahan",
-      "title": "Posisi, Titik Acuan, Jarak, dan Perpindahan",
-      "kind": "latihan",
-      "duration": "3 menit",
+      "title": "Titik Acuan, Jarak, dan Perpindahan",
+      "kind": "artikel",
+      "duration": "7 menit",
+      "soal": [
+        [
+          8
+        ]
+      ],
       "blocks": [
         {
           "type": "text",
-          "html": "<p>Sebuah benda dikatakan <b>bergerak</b> jika kedudukannya berubah terhadap suatu <b>titik acuan</b>. Penumpang yang duduk di bus bergerak terhadap pohon di pinggir jalan, tetapi diam terhadap sopir.</p>"
+          "html": "<p>Kamu duduk di kereta yang sedang melaju. Penumpang di sebelahmu bilang kamu diam. Orang di peron bilang kamu bergerak cepat. Siapa yang benar?</p>\n<p>Dua-duanya benar, karena <b>titik acuan</b> mereka berbeda. Titik acuan adalah benda atau tempat yang dijadikan patokan untuk menentukan posisi. Sebuah benda bergerak kalau posisinya berubah terhadap titik acuan itu. Terhadap kursi kereta posisimu tetap, sedangkan terhadap peron posisimu terus berubah.</p>\n<p>Jadi, gerak itu <i>relatif</i>. Sebutkan dulu titik acuannya, baru katakan bergerak atau diam.</p>"
+        },
+        {
+          "type": "h",
+          "text": "Jarak dan perpindahan"
+        },
+        {
+          "type": "text",
+          "html": "<p>Ada dua cara mengukur seberapa jauh benda berpindah tempat.</p>\n<ul><li><b>Jarak</b> adalah panjang seluruh lintasan yang dilalui.</li><li><b>Perpindahan</b> adalah garis lurus dari posisi awal ke posisi akhir, lengkap dengan arahnya.</li></ul>"
         },
         {
           "type": "image",
           "src": "gambar/jarak-perpindahan.svg",
-          "alt": "Lintasan dari rumah ke sekolah 400 m ke timur lalu 300 m ke utara; perpindahan lurus 500 m",
-          "width": 580,
-          "caption": "Jarak tempuh bergantung lintasan; perpindahan hanya bergantung posisi awal dan akhir."
+          "alt": "Peta berpetak: dari rumah 120 m ke timur, lalu 50 m ke utara sampai di sekolah; garis lurus dari rumah ke sekolah panjangnya 130 m",
+          "caption": "Satu petak mewakili 10&nbsp;m. Lewat jalan jaraknya 170&nbsp;m, padahal perpindahannya cuma 130&nbsp;m.",
+          "width": 520
+        },
+        {
+          "type": "text",
+          "html": "<p>Jarak menghitung semua yang dilalui, sedangkan perpindahan hanya melihat awal dan akhirnya. Karena itu, kalau kamu kembali ke tempat semula, perpindahanmu nol, sejauh apa pun kamu berjalan.</p>"
+        },
+        {
+          "type": "callout",
+          "variant": "tips",
+          "title": "Kalau lintasannya berbelok siku-siku",
+          "html": "<p>Kuadratkan kedua sisinya, jumlahkan, lalu tarik akarnya:</p>\n\\[\\sqrt{120^2 + 50^2} = \\sqrt{16.900} = 130 \\text{ m}\\]\n<p>Cara ini bernama teorema Pythagoras dan dibahas di <a href=\"bab.html?bab=Kelas8%2FMatematika%2F02%20Teorema%20Pythagoras&amp;p=menghitung-hipotenusa-sisi-tegak\">Matematika Kelas 8</a>. Belum sampai ke sana? Gambar rutenya di kertas berpetak memakai skala, lalu ukur garis lurusnya dengan penggaris.</p>"
         },
         {
           "type": "example",
           "title": "Contoh soal",
-          "question": "<p>Kamu berlari 50 m ke utara lalu kembali 50 m ke selatan dalam 25 s. Tentukan kelajuan rata-rata dan kecepatan rata-ratamu.</p>",
+          "question": "<p>Rani berjalan 35&nbsp;m ke timur, lalu berbalik 20&nbsp;m ke barat. Tentukan jarak dan perpindahannya.</p>",
           "steps": [
-            "Jarak total 100 m; kelajuan rata-rata = 100/25 = 4 m/s.",
-            "Perpindahan 0 m (kembali ke titik awal); kecepatan rata-rata = 0 m/s."
+            "Jarak menjumlahkan semua lintasan: \\(35 + 20 = 55\\) m.",
+            "Barat berlawanan dengan timur, jadi untuk perpindahan keduanya dikurangkan: \\(35 - 20 = 15\\) m.",
+            "Posisi akhirnya masih di sebelah timur titik awal."
           ],
-          "answer": "kelajuan 4 m/s, kecepatan 0 m/s"
+          "answer": "Jarak 55&nbsp;m, perpindahan 15&nbsp;m ke timur."
+        },
+        {
+          "type": "example",
+          "title": "Contoh soal",
+          "question": "<p>Perahu nelayan bergerak 60&nbsp;m ke utara, lalu 80&nbsp;m ke timur. Tentukan jarak dan besar perpindahannya.</p>",
+          "steps": [
+            "Jarak: \\(60 + 80 = 140\\) m.",
+            "Kedua arah itu saling tegak lurus, jadi besar perpindahannya \\(\\sqrt{60^2 + 80^2} = \\sqrt{10.000} = 100\\) m."
+          ],
+          "answer": "Jarak 140&nbsp;m, perpindahan 100&nbsp;m."
         },
         {
           "type": "check",
-          "question": "Benda bermassa 60 kg di Bumi (g = 10 m/s²) beratnya ....",
+          "question": "<p>Sari duduk di dalam bus yang melaju melewati sebuah halte. Terhadap benda mana Sari dikatakan diam?</p>",
           "options": {
-            "A": "6 N",
-            "B": "60 N",
-            "C": "600 N",
-            "D": "6.000 N"
+            "A": "kursi yang ia duduki",
+            "B": "halte",
+            "C": "pohon di tepi jalan",
+            "D": "orang yang berdiri di trotoar"
+          },
+          "answer": "A",
+          "hint": "Cari benda yang letaknya terhadap Sari tidak berubah.",
+          "explanation": "Kursi ikut bergerak bersama bus, jadi letak Sari terhadap kursinya tetap. Terhadap halte, pohon, dan orang di trotoar, posisinya terus berubah."
+        },
+        {
+          "type": "check",
+          "question": "<p>Dimas berenang dari ujung A ke ujung B kolam sepanjang 25&nbsp;m, lalu kembali ke ujung A. Jarak dan perpindahannya berturut-turut adalah&nbsp;…</p>",
+          "options": {
+            "A": "25&nbsp;m dan 25&nbsp;m",
+            "B": "50&nbsp;m dan 25&nbsp;m",
+            "C": "50&nbsp;m dan 0&nbsp;m",
+            "D": "0&nbsp;m dan 50&nbsp;m"
           },
           "answer": "C",
-          "hint": "w = m × g.",
-          "explanation": "60 × 10 = 600 N."
+          "hint": "Bandingkan posisi awal dan posisi akhirnya.",
+          "explanation": "Lintasannya \\(25 + 25 = 50\\) m. Posisi akhirnya sama dengan posisi awal, yaitu ujung A, jadi perpindahannya 0&nbsp;m."
         }
       ]
     },
     {
       "id": "kelajuan-kecepatan",
-      "title": "Kelajuan vs Kecepatan (Rata-rata dan Sesaat)",
-      "kind": "latihan",
-      "duration": "3 menit",
+      "title": "Kelajuan dan Kecepatan",
+      "kind": "artikel",
+      "duration": "8 menit",
+      "soal": [
+        [
+          2,
+          4,
+          7,
+          15
+        ]
+      ],
       "blocks": [
         {
           "type": "text",
-          "html": "<p><b>Kelajuan vs Kecepatan (Rata-rata dan Sesaat)</b>: Perbedaan kelajuan (odometer) vs kecepatan (spedometer arah), definisi laju perubahan posisi.</p>"
+          "html": "<p>Jarum speedometer motor menunjuk angka 40&nbsp;km/jam. Kamu jadi tahu seberapa cepat motor itu, tetapi belum tahu ke mana perginya. Dalam IPA, dua hal ini dibedakan.</p>\n<ul><li><b>Kelajuan</b> adalah jarak yang ditempuh setiap satuan waktu. Cukup nilai dan satuannya: 40&nbsp;km/jam. Besaran seperti ini disebut <i>besaran skalar</i>.</li><li><b>Kecepatan</b> adalah perpindahan setiap satuan waktu, jadi arahnya ikut disebut: 40&nbsp;km/jam ke utara. Besaran yang punya nilai dan arah disebut <i>besaran vektor</i>.</li></ul>"
+        },
+        {
+          "type": "callout",
+          "variant": "rumus",
+          "title": "Kelajuan dan kecepatan rata-rata",
+          "html": "\\[\\text{kelajuan} = \\frac{\\text{jarak total}}{\\text{waktu total}}\\]\n\\[\\text{kecepatan} = \\frac{\\text{perpindahan}}{\\text{waktu total}}\\]\n<p>Dengan lambang, kelajuan ditulis \\(v = \\dfrac{s}{t}\\).</p>"
+        },
+        {
+          "type": "h",
+          "text": "Satuan m/s dan km/jam"
+        },
+        {
+          "type": "text",
+          "html": "<p>Kelajuan 5&nbsp;m/s berarti benda menempuh 5 meter setiap detik.</p>"
+        },
+        {
+          "type": "image",
+          "src": "gambar/satu-detik.svg",
+          "alt": "Lima batang: dalam satu detik orang berjalan menempuh 1,4 m, sepeda 5 m, sepeda motor 15 m, mobil di jalan tol 25 m, dan kereta cepat Whoosh 97 m",
+          "caption": "Jarak yang ditempuh dalam satu detik.",
+          "width": 520
+        },
+        {
+          "type": "text",
+          "html": "<p>Untuk mengubah km/jam menjadi m/s, ganti 1&nbsp;km dengan 1.000&nbsp;m dan 1 jam dengan 3.600&nbsp;s:</p>\n\\[90 \\text{ km/jam} = \\frac{90 \\times 1.000 \\text{ m}}{3.600 \\text{ s}} = 25 \\text{ m/s}\\]\n<p>Cara singkatnya, bagi dengan 3,6. Dari m/s ke km/jam, kalikan dengan 3,6.</p>"
+        },
+        {
+          "type": "callout",
+          "variant": "awas",
+          "title": "Jangan merata-ratakan kelajuan",
+          "html": "<p>Kelajuan rata-rata bukan jumlah dua kelajuan dibagi dua. Hitung jarak totalnya, lalu bagi dengan waktu total, termasuk waktu berhenti.</p>"
+        },
+        {
+          "type": "example",
+          "title": "Contoh soal",
+          "question": "<p>Rombongan pesepeda menempuh 24&nbsp;km dalam 2 jam. Lalu jalannya menurun, dan 18&nbsp;km berikutnya ditempuh dalam 1 jam. Berapa kelajuan rata-ratanya?</p>",
+          "steps": [
+            "Jarak total: \\(24 + 18 = 42\\) km.",
+            "Waktu total: \\(2 + 1 = 3\\) jam.",
+            "Kelajuan rata-rata: \\(v = \\dfrac{42}{3} = 14\\) km/jam."
+          ],
+          "answer": "14&nbsp;km/jam, bukan 15&nbsp;km/jam (rata-rata dari 12 dan 18)."
+        },
+        {
+          "type": "example",
+          "title": "Contoh soal",
+          "question": "<p>Nadia berlari 40&nbsp;m ke utara, lalu 10&nbsp;m ke selatan. Semuanya memakan waktu 10&nbsp;s. Tentukan kelajuan rata-rata dan kecepatan rata-ratanya.</p>",
+          "steps": [
+            "Jarak: \\(40 + 10 = 50\\) m, jadi kelajuannya \\(\\dfrac{50}{10} = 5\\) m/s.",
+            "Perpindahan: \\(40 - 10 = 30\\) m ke utara, jadi kecepatannya \\(\\dfrac{30}{10} = 3\\) m/s ke utara."
+          ],
+          "answer": "Kelajuan rata-rata 5&nbsp;m/s, kecepatan rata-rata 3&nbsp;m/s ke utara."
         },
         {
           "type": "callout",
           "variant": "info",
-          "title": "Konsep Esensial",
-          "html": "<p>Perbedaan kelajuan (odometer) vs kecepatan (spedometer arah), definisi laju perubahan posisi.</p>"
+          "title": "Catatan buku",
+          "html": "<ul><li>Halaman 118 menyebut kelajuan tetap sebagai \"laju sesaat\". Keduanya berbeda. Kelajuan sesaat adalah kelajuan pada satu saat, seperti angka di speedometer, dan nilainya bisa berubah-ubah.</li><li>Halaman 120 menyebut \\(\\Delta x\\) sebagai \"selisih jarak yang ditempuh\". Untuk kecepatan, \\(\\Delta x\\) adalah perpindahan: posisi akhir dikurangi posisi awal.</li></ul>"
         },
         {
-          "type": "example",
-          "title": "Contoh soal 1",
-          "question": "<p>Bus menempuh 60 km dalam 1 jam, lalu 40 km dalam 1,5 jam. Berapa kelajuan rata-ratanya?</p>",
-          "steps": [
-            "Jarak total 100 km, waktu total 2,5 jam.",
-            "v̄ = 100/2,5 = 40 km/jam (bukan rata-rata dari 60 dan 26,7)."
-          ],
-          "answer": "40 km/jam"
+          "type": "check",
+          "question": "<p>Batas kelajuan di sebuah jalan tol 100&nbsp;km/jam. Sebuah mobil melaju 30&nbsp;m/s. Pernyataan yang benar adalah&nbsp;…</p>",
+          "options": {
+            "A": "Mobil itu jauh di bawah batas, karena 30 lebih kecil dari 100.",
+            "B": "Mobil itu di bawah batas, karena 30&nbsp;m/s sekitar 8&nbsp;km/jam.",
+            "C": "Mobil itu tepat di batas.",
+            "D": "Mobil itu melebihi batas, karena 30&nbsp;m/s sama dengan 108&nbsp;km/jam."
+          },
+          "answer": "D",
+          "hint": "Samakan satuannya dulu, baru bandingkan.",
+          "explanation": "\\(30 \\times 3{,}6 = 108\\) km/jam, lebih besar dari 100&nbsp;km/jam. Angka 8 muncul kalau 30 dibagi 3,6, padahal dari m/s ke km/jam harus dikalikan."
         },
         {
-          "type": "example",
-          "title": "Contoh soal 2",
-          "question": "<p>Motor yang mula-mula diam mencapai kelajuan 20 m/s dalam 5 s. Berapa percepatannya?</p>",
-          "steps": [
-            "a = (20 − 0)/5.",
-            "a = 4 m/s²."
-          ],
-          "answer": "4 m/s²"
+          "type": "check",
+          "question": "<p>Manakah yang menyatakan kecepatan?</p>",
+          "options": {
+            "A": "8&nbsp;m/s ke selatan",
+            "B": "60&nbsp;km/jam",
+            "C": "100&nbsp;m ke timur",
+            "D": "20 sekon"
+          },
+          "answer": "A",
+          "hint": "Kecepatan punya nilai, satuan, dan arah.",
+          "explanation": "Hanya 8&nbsp;m/s ke selatan yang berisi perpindahan per waktu beserta arahnya. 60&nbsp;km/jam adalah kelajuan, 100&nbsp;m ke timur adalah perpindahan, dan 20 sekon adalah waktu."
+        },
+        {
+          "type": "check",
+          "question": "<p>Truk menempuh 40&nbsp;km dalam 1 jam, lalu 20&nbsp;km di jalan rusak dalam 2 jam. Kelajuan rata-ratanya adalah&nbsp;…</p>",
+          "options": {
+            "A": "13,3&nbsp;km/jam",
+            "B": "20&nbsp;km/jam",
+            "C": "25&nbsp;km/jam",
+            "D": "30&nbsp;km/jam"
+          },
+          "answer": "B",
+          "hint": "Jumlahkan dulu semua jarak dan semua waktu.",
+          "explanation": "\\(v = \\dfrac{40 + 20}{1 + 2} = \\dfrac{60}{3} = 20\\) km/jam. 25&nbsp;km/jam muncul kalau yang dirata-ratakan kelajuannya, yaitu 40 dan 10."
         }
       ]
     },
     {
       "id": "gerak-lurus-beraturan",
-      "title": "Gerak Lurus Beraturan (GLB) dan Analisis Grafik s-t & v-t",
-      "kind": "simulasi",
-      "duration": "3 menit",
+      "title": "Gerak Lurus Beraturan dan Grafiknya",
+      "kind": "artikel",
+      "duration": "6 menit",
+      "soal": [
+        [
+          17
+        ]
+      ],
       "blocks": [
         {
-          "type": "sim",
-          "src": "sim/gerak-mobil.html",
-          "title": "Gerak lurus dan grafiknya",
-          "height": 560,
-          "caption": "Bandingkan ketiga jenis gerak. Perhatikan jarak antartitik jejak setiap 1 sekon dan bentuk grafiknya."
+          "type": "text",
+          "html": "<p>Benda yang bergerak di lintasan lurus dengan kecepatan tetap disebut melakukan <b>gerak lurus beraturan</b> (GLB). Cirinya mudah dikenali: dalam selang waktu yang sama, jarak yang ditempuh selalu sama.</p>"
+        },
+        {
+          "type": "image",
+          "src": "gambar/grafik-glb.svg",
+          "alt": "Jejak mobil setiap detik berjarak 4 m; grafik jarak terhadap waktu berupa garis lurus miring dan grafik kelajuan terhadap waktu berupa garis mendatar di 4 m/s",
+          "caption": "Mobil ini maju 4&nbsp;m setiap detik. Grafik jaraknya naik lurus, grafik kelajuannya mendatar.",
+          "width": 520
+        },
+        {
+          "type": "text",
+          "html": "<p>Karena kelajuannya tetap, jaraknya tinggal dikalikan:</p>\n\\[s = v \\times t\\]\n<p>Samakan satuannya dulu. Kalau \\(v\\) dalam m/s, \\(t\\) harus dalam sekon.</p>"
+        },
+        {
+          "type": "h",
+          "text": "Membaca grafik jarak terhadap waktu"
+        },
+        {
+          "type": "text",
+          "html": "<p>Pada grafik jarak terhadap waktu (grafik \\(s\\)-\\(t\\)), bentuk garisnya menceritakan geraknya.</p>"
+        },
+        {
+          "type": "image",
+          "src": "gambar/bentuk-grafik.svg",
+          "alt": "Empat grafik jarak terhadap waktu: mendatar berarti diam, lurus miring berarti kelajuan tetap, makin curam berarti makin cepat, makin landai berarti makin lambat",
+          "caption": "Makin curam garisnya, makin besar kelajuannya.",
+          "width": 520
+        },
+        {
+          "type": "text",
+          "html": "<p>Kelajuan dibaca dari kecuraman garis, yaitu kenaikan jarak dibagi selang waktunya. Pada gambar mobil di atas, jarak naik 20&nbsp;m dalam 5&nbsp;s, jadi kelajuannya \\(\\dfrac{20}{5} = 4\\) m/s.</p>"
+        },
+        {
+          "type": "callout",
+          "variant": "awas",
+          "title": "Grafik bukan gambar jalannya",
+          "html": "<p>Garis yang naik bukan berarti bendanya menanjak. Artinya, jarak yang sudah ditempuh makin besar.</p>"
         },
         {
           "type": "example",
           "title": "Contoh soal",
-          "question": "<p>Andi mendorong meja ke kanan dengan 50 N dan Budi dengan 30 N, sedangkan Cici menarik ke kiri dengan 60 N. Tentukan resultannya.</p>",
+          "question": "<p>Grafik \\(s\\)-\\(t\\) sebuah sepeda berupa garis lurus dari titik nol sampai 48&nbsp;m pada detik ke-8. Berapa kelajuannya? Kalau terus begitu, berapa jaraknya setelah 15&nbsp;s?</p>",
           "steps": [
-            "Ke kanan: 50 + 30 = 80 N. Ke kiri: 60 N.",
-            "R = 80 − 60 = 20 N ke kanan."
+            "Kelajuan: \\(v = \\dfrac{48}{8} = 6\\) m/s.",
+            "Jarak setelah 15&nbsp;s: \\(s = 6 \\times 15 = 90\\) m."
           ],
-          "answer": "20 N ke kanan"
+          "answer": "6&nbsp;m/s dan 90&nbsp;m."
+        },
+        {
+          "type": "h",
+          "text": "Coba baca grafik ini"
+        },
+        {
+          "type": "text",
+          "html": "<p>Raka berangkat ke rumah temannya. Grafik berikut dipakai untuk kedua pertanyaan di bawahnya.</p>"
+        },
+        {
+          "type": "image",
+          "src": "gambar/perjalanan-raka.svg",
+          "alt": "Grafik jarak terhadap waktu: naik lurus sampai 60 m pada detik ke-20, mendatar sampai detik ke-50, lalu naik lurus sampai 120 m pada detik ke-60",
+          "caption": "Perjalanan Raka.",
+          "width": 520
+        },
+        {
+          "type": "check",
+          "question": "<p>Berapa lama Raka berhenti?</p>",
+          "options": {
+            "A": "20&nbsp;s",
+            "B": "30&nbsp;s",
+            "C": "50&nbsp;s",
+            "D": "60&nbsp;s"
+          },
+          "answer": "B",
+          "hint": "Cari bagian garis yang mendatar.",
+          "explanation": "Garisnya mendatar dari detik ke-20 sampai detik ke-50, jadi Raka berhenti selama \\(50 - 20 = 30\\) s."
+        },
+        {
+          "type": "check",
+          "question": "<p>Kelajuan Raka pada 10 detik terakhir adalah&nbsp;…</p>",
+          "options": {
+            "A": "2&nbsp;m/s",
+            "B": "3&nbsp;m/s",
+            "C": "6&nbsp;m/s",
+            "D": "12&nbsp;m/s"
+          },
+          "answer": "C",
+          "hint": "Hitung kenaikan jaraknya dulu, baru bagi dengan waktunya.",
+          "explanation": "Jaraknya naik dari 60&nbsp;m ke 120&nbsp;m dalam 10&nbsp;s, jadi \\(v = \\dfrac{120 - 60}{10} = 6\\) m/s. 12&nbsp;m/s muncul kalau 120 langsung dibagi 10."
         }
       ]
     },
     {
       "id": "percepatan-glbb",
-      "title": "Percepatan dan Gerak Lurus Berubah Beraturan (GLBB)",
-      "kind": "latihan",
-      "duration": "2 menit",
+      "title": "Percepatan dan GLBB",
+      "kind": "simulasi",
+      "duration": "8 menit",
+      "soal": [
+        [
+          9,
+          18
+        ]
+      ],
       "blocks": [
         {
           "type": "text",
-          "html": "<table><tr><th>Jenis gerak</th><th>Grafik s–t</th><th>Grafik v–t</th></tr><tr><td>Kelajuan tetap</td><td>garis lurus miring</td><td>garis mendatar</td></tr><tr><td>Dipercepat beraturan</td><td>melengkung ke atas</td><td>garis naik</td></tr><tr><td>Diperlambat beraturan</td><td>melengkung lalu mendatar</td><td>garis turun</td></tr><tr><td>Diam</td><td>garis mendatar</td><td>berimpit sumbu t</td></tr></table>"
+          "html": "<p>Lampu hijau menyala. Motor yang tadinya diam melaju makin lama makin cepat. Seberapa cepat kecepatannya bertambah? Ukurannya disebut <b>percepatan</b>, yaitu perubahan kecepatan setiap satuan waktu.</p>"
+        },
+        {
+          "type": "image",
+          "src": "gambar/percepatan.svg",
+          "alt": "Posisi mobil setiap detik makin berjauhan dan kecepatannya 2, 5, 8, 11, lalu 14 m/s; grafik kecepatan terhadap waktu berupa garis lurus miring",
+          "caption": "Kecepatan mobil ini bertambah 3&nbsp;m/s setiap detik, jadi percepatannya 3&nbsp;m/s².",
+          "width": 520
+        },
+        {
+          "type": "callout",
+          "variant": "rumus",
+          "title": "Percepatan",
+          "html": "\\[a = \\frac{v - v_0}{t}\\]\n<table class=\"var-table\"><thead><tr><th>Lambang</th><th>Arti</th><th>Satuan</th></tr></thead><tbody><tr><td>\\(a\\)</td><td>percepatan</td><td>m/s²</td></tr><tr><td>\\(v_0\\)</td><td>kecepatan awal</td><td>m/s</td></tr><tr><td>\\(v\\)</td><td>kecepatan akhir</td><td>m/s</td></tr><tr><td>\\(t\\)</td><td>selang waktu</td><td>s</td></tr></tbody></table>"
+        },
+        {
+          "type": "text",
+          "html": "<p>Gerak lurus dengan percepatan tetap disebut <b>gerak lurus berubah beraturan</b> (GLBB). Kalau kecepatannya bertambah, geraknya <i>dipercepat</i>. Kalau berkurang, geraknya <i>diperlambat</i> dan nilai \\(a\\) negatif.</p>\n<p>Pada gerak dipercepat, jarak yang ditempuh makin panjang dari detik ke detik. Akibatnya, grafik \\(s\\)-\\(t\\) melengkung makin curam, sedangkan grafik \\(v\\)-\\(t\\) berupa garis lurus miring.</p>"
+        },
+        {
+          "type": "sim",
+          "src": "sim/gerak-mobil.html",
+          "title": "Gerak lurus dan grafiknya",
+          "height": 640,
+          "caption": "Jalankan ketiga jenis gerak. Perhatikan jarak antartitik jejaknya dan bentuk kedua grafiknya."
+        },
+        {
+          "type": "h",
+          "text": "Jarak pada GLBB"
+        },
+        {
+          "type": "text",
+          "html": "<p>Kecepatannya terus berubah, jadi pakai nilai tengah antara kecepatan awal dan kecepatan akhir:</p>\n\\[s = \\frac{v_0 + v}{2} \\times t\\]\n<p>Mobil pada gambar menempuh \\(\\dfrac{2 + 14}{2} \\times 4 = 32\\) m dalam 4&nbsp;s.</p>"
         },
         {
           "type": "example",
           "title": "Contoh soal",
-          "question": "<p>Mobil melaju 15 m/s lalu direm hingga berhenti dalam 3 s. Berapa percepatannya?</p>",
+          "question": "<p>Motor melaju 6&nbsp;m/s, lalu dipercepat hingga 18&nbsp;m/s dalam 4&nbsp;s. Berapa percepatannya?</p>",
           "steps": [
-            "a = (0 − 15)/3 = −5 m/s².",
-            "Tanda negatif berarti perlambatan 5 m/s²."
+            "Perubahan kecepatan: \\(18 - 6 = 12\\) m/s.",
+            "Bagi dengan waktunya: \\(a = \\dfrac{12}{4} = 3\\) m/s²."
           ],
-          "answer": "−5 m/s²"
+          "answer": "3&nbsp;m/s²"
+        },
+        {
+          "type": "example",
+          "title": "Contoh soal",
+          "question": "<p>Mobil melaju 12&nbsp;m/s, lalu direm hingga berhenti dalam 3&nbsp;s. Tentukan percepatannya dan jarak yang ditempuh selama direm.</p>",
+          "steps": [
+            "Kecepatan akhirnya 0, jadi \\(a = \\dfrac{0 - 12}{3} = -4\\) m/s². Tanda minus berarti diperlambat.",
+            "Jarak: \\(s = \\dfrac{12 + 0}{2} \\times 3 = 18\\) m."
+          ],
+          "answer": "\\(-4\\) m/s² dan 18&nbsp;m."
         },
         {
           "type": "check",
-          "question": "Benda jatuh bebas termasuk gerak ....",
+          "question": "<p>Kereta mainan melaju 1&nbsp;m/s. Tiga detik kemudian kecepatannya 7&nbsp;m/s. Percepatannya adalah&nbsp;…</p>",
           "options": {
-            "A": "lurus dengan kelajuan tetap",
-            "B": "lurus dipercepat",
-            "C": "lurus diperlambat",
-            "D": "melingkar"
+            "A": "2&nbsp;m/s²",
+            "B": "2,3&nbsp;m/s²",
+            "C": "2,7&nbsp;m/s²",
+            "D": "6&nbsp;m/s²"
           },
-          "answer": "B",
-          "hint": "Kelajuannya bertambah karena gravitasi.",
-          "explanation": "Benda jatuh makin cepat dengan percepatan gravitasi sekitar 10 m/s²."
+          "answer": "A",
+          "hint": "Hitung dulu perubahan kecepatannya.",
+          "explanation": "\\(a = \\dfrac{7 - 1}{3} = 2\\) m/s². Jawaban 2,3 muncul kalau kecepatan awalnya tidak dikurangkan, dan 6 muncul kalau lupa membagi dengan waktu."
+        },
+        {
+          "type": "check",
+          "question": "<p>Manakah ciri gerak lurus yang dipercepat beraturan?</p>",
+          "options": {
+            "A": "Grafik \\(s\\)-\\(t\\) berupa garis lurus miring.",
+            "B": "Grafik \\(v\\)-\\(t\\) berupa garis mendatar.",
+            "C": "Jarak yang ditempuh setiap detik selalu sama.",
+            "D": "Kecepatan bertambah sama banyak setiap detik."
+          },
+          "answer": "D",
+          "hint": "Yang tetap pada GLBB adalah percepatannya.",
+          "explanation": "Percepatan tetap berarti kecepatan bertambah sama banyak setiap detik. Tiga pilihan lainnya adalah ciri GLB."
         }
       ]
     },
     {
       "id": "konsep-gaya-resultan",
-      "title": "Konsep Gaya, Mengukur Gaya, dan Resultan Gaya Sejajar",
+      "title": "Gaya dan Resultan Gaya",
       "kind": "artikel",
-      "duration": "2 menit",
+      "duration": "6 menit",
+      "soal": [
+        [
+          1,
+          5,
+          10
+        ]
+      ],
       "blocks": [
         {
           "type": "text",
-          "html": "<p><b>Gaya</b> adalah tarikan atau dorongan. Gaya dapat mengubah gerak benda (dari diam menjadi bergerak, mempercepat, memperlambat, membelokkan) dan mengubah bentuk benda. Satuan gaya adalah newton (N); alat ukurnya dinamometer (neraca pegas).</p>"
+          "html": "<p>Mendorong pintu, menarik laci, meremas botol plastik. Semuanya memberi <b>gaya</b>, yaitu dorongan atau tarikan. Gaya bisa membuat benda bergerak, berhenti, berbelok, makin cepat, makin lambat, atau berubah bentuk.</p>\n<p>Satuan gaya dalam SI adalah <b>newton</b> (N), dan alat ukurnya <b>dinamometer</b> atau neraca pegas.</p>"
+        },
+        {
+          "type": "image",
+          "src": "gambar/dinamometer.svg",
+          "alt": "Dinamometer berisi pegas, penunjuk, dan skala 0 sampai 5 newton, dengan beban tergantung di kaitnya",
+          "caption": "Makin besar tarikannya, makin panjang pegasnya meregang.",
+          "width": 440
         },
         {
           "type": "text",
-          "html": "<table><tr><th>Konsep</th><th>Inti</th></tr><tr><td>Jarak vs perpindahan</td><td>panjang lintasan vs selisih posisi awal–akhir</td></tr><tr><td>Kelajuan, kecepatan</td><td>v = s/t; kecepatan memiliki arah</td></tr><tr><td>Percepatan</td><td>a = (v − v₀)/t</td></tr><tr><td>Resultan gaya</td><td>searah dijumlah, berlawanan dikurang</td></tr><tr><td>Berat</td><td>w = m·g</td></tr><tr><td>Newton</td><td>I kelembaman; II a = ΣF/m; III aksi = −reaksi</td></tr></table>"
+          "html": "<p>Gaya punya nilai dan arah, jadi gaya termasuk besaran vektor. Karena itu gaya digambar sebagai panah: panjangnya menunjukkan besar gaya, ujungnya menunjukkan arah.</p>"
+        },
+        {
+          "type": "h",
+          "text": "Resultan gaya"
+        },
+        {
+          "type": "text",
+          "html": "<p>Sering kali beberapa gaya bekerja sekaligus pada satu benda. Gabungannya disebut <b>resultan gaya</b>, dengan lambang \\(R\\) atau \\(\\Sigma F\\) (dibaca \"sigma F\", artinya jumlah gaya).</p>"
+        },
+        {
+          "type": "image",
+          "src": "gambar/resultan-gaya.svg",
+          "alt": "Tiga keadaan: 30 N dan 20 N searah menghasilkan 50 N; 45 N ke kanan dan 15 N ke kiri menghasilkan 30 N ke kanan; 35 N ke kanan dan 35 N ke kiri menghasilkan 0 N",
+          "caption": "Arah resultan selalu mengikuti gaya yang lebih besar.",
+          "width": 520
+        },
+        {
+          "type": "text",
+          "html": "<ul><li>Gaya yang searah dijumlahkan.</li><li>Gaya yang berlawanan arah dikurangkan.</li><li>Dua gaya berlawanan yang sama besar menghasilkan resultan nol.</li></ul>"
+        },
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "Catatan buku",
+          "html": "<p>Halaman 125 menulis bahwa meja yang didorong dari dua arah tetapi tetap diam \"memiliki nilai gaya sebesar nol\". Yang nol adalah <i>resultannya</i>. Kedua dorongan itu tetap ada, hanya saling meniadakan.</p>"
+        },
+        {
+          "type": "example",
+          "title": "Contoh soal",
+          "question": "<p>Dalam tarik tambang, dua orang di tim kiri menarik 250&nbsp;N dan 310&nbsp;N. Dua orang di tim kanan menarik 280&nbsp;N dan 240&nbsp;N. Tentukan resultan gayanya.</p>",
+          "steps": [
+            "Jumlahkan gaya ke kiri: \\(250 + 310 = 560\\) N.",
+            "Jumlahkan gaya ke kanan: \\(280 + 240 = 520\\) N.",
+            "Arahnya berlawanan, jadi kurangkan: \\(560 - 520 = 40\\) N. Gaya ke kiri lebih besar."
+          ],
+          "answer": "40&nbsp;N ke kiri."
+        },
+        {
+          "type": "check",
+          "question": "<p>Perhatikan lagi gambar dinamometer di atas. Berat bebannya adalah&nbsp;…</p>",
+          "options": {
+            "A": "3&nbsp;N",
+            "B": "3,05&nbsp;N",
+            "C": "3,1&nbsp;N",
+            "D": "3,5&nbsp;N"
+          },
+          "answer": "D",
+          "hint": "Ada satu garis kecil di antara angka 3 dan 4. Berapa nilainya?",
+          "explanation": "Dari 3 ke 4 terbagi menjadi dua bagian, jadi satu garis kecil bernilai 0,5&nbsp;N. Penunjuknya tepat di garis kecil setelah 3, yaitu 3,5&nbsp;N."
+        },
+        {
+          "type": "check",
+          "question": "<p>Dua anak mendorong lemari ke kiri, masing-masing 45&nbsp;N. Dari sisi lain, seorang anak mendorong ke kanan 65&nbsp;N. Resultan gayanya adalah&nbsp;…</p>",
+          "options": {
+            "A": "25&nbsp;N ke kiri",
+            "B": "20&nbsp;N ke kanan",
+            "C": "25&nbsp;N ke kanan",
+            "D": "155&nbsp;N ke kiri"
+          },
+          "answer": "A",
+          "hint": "Yang mendorong ke kiri ada dua anak.",
+          "explanation": "Ke kiri \\(45 + 45 = 90\\) N, ke kanan 65&nbsp;N. Resultannya \\(90 - 65 = 25\\) N ke kiri. 20&nbsp;N ke kanan muncul kalau hanya satu anak yang dihitung."
         }
       ]
     },
     {
       "id": "jenis-jenis-gaya",
-      "title": "Gaya Gesek, Gaya Normal, dan Gaya Berat",
+      "title": "Jenis Gaya, Massa, dan Berat",
       "kind": "artikel",
-      "duration": "2 menit",
+      "duration": "6 menit",
+      "soal": [
+        [
+          3,
+          11
+        ]
+      ],
       "blocks": [
         {
           "type": "text",
-          "html": "<p><b>Gaya Gesek, Gaya Normal, dan Gaya Berat</b>: Perbedaan massa (kg) dan berat (N = m·g), gaya gesek statis vs kinetis, peran gaya gesek menguntungkan vs merugikan.</p>"
+          "html": "<p>Untuk menendang bola, kakimu harus menyentuhnya. Tetapi Bumi menarik mangga yang lepas dari dahannya tanpa menyentuhnya lebih dulu. Itulah beda <b>gaya sentuh</b> dan <b>gaya tak sentuh</b>.</p>"
+        },
+        {
+          "type": "image",
+          "src": "gambar/jenis-gaya.svg",
+          "alt": "Gaya sentuh: otot, pegas, gesek, dan normal. Gaya tak sentuh: gravitasi, magnet, dan listrik",
+          "caption": "Panah jingga menunjukkan gaya yang dimaksud.",
+          "width": 520
         },
         {
           "type": "text",
-          "html": "<p><b>Gaya gesek</b> timbul antara dua permukaan yang bersentuhan dan arahnya berlawanan dengan arah gerak. Besarnya dipengaruhi kekasaran permukaan dan berat benda. Gaya gesek saat benda belum bergerak disebut <b>gesek statis</b>; setelah bergerak, <b>gesek kinetis</b> (biasanya lebih kecil).</p>"
+          "html": "<p>Dorongan mesin motor juga termasuk gaya sentuh. Sementara itu, gaya <i>normal</i> adalah dorongan permukaan pada benda yang menempel padanya. Arahnya selalu tegak lurus permukaan itu, dan inilah yang menahan buku agar tidak jatuh menembus meja.</p>"
+        },
+        {
+          "type": "h",
+          "text": "Massa bukan berat"
         },
         {
           "type": "text",
-          "html": "<table><tr><th>Gesekan menguntungkan</th><th>Gesekan merugikan</th></tr><tr><td>alas sepatu dan ban berulir agar tidak tergelincir; rem sepeda</td><td>gir dan rantai aus; mesin panas; menghambat gerak (dikurangi dengan pelumas atau bantalan peluru)</td></tr></table>"
+          "html": "<p>Kamu naik ke timbangan dan layarnya menunjukkan 45&nbsp;kg. Yang kamu baca itu <i>massa</i>, bukan berat.</p>\n<ul><li><b>Massa</b> adalah banyaknya materi dalam benda. Satuannya kilogram, dan nilainya sama di mana pun.</li><li><b>Berat</b> adalah gaya gravitasi pada benda. Satuannya newton, arahnya menuju pusat Bumi, dan nilainya bergantung pada tempat.</li></ul>"
+        },
+        {
+          "type": "callout",
+          "variant": "rumus",
+          "title": "Berat",
+          "html": "\\[w = m \\times g\\]\n<p>\\(g\\) adalah percepatan gravitasi. Di permukaan Bumi nilainya sekitar 9,8&nbsp;m/s² dan sering dibulatkan menjadi 10&nbsp;m/s².</p>"
+        },
+        {
+          "type": "image",
+          "src": "gambar/massa-berat.svg",
+          "alt": "Tas 5 kg beratnya 50 N di Bumi, 18,5 N di Mars, dan 8 N di Bulan",
+          "caption": "Massa tas tetap 5&nbsp;kg, tetapi beratnya berbeda di tiap tempat.",
+          "width": 520
         },
         {
           "type": "callout",
           "variant": "info",
-          "title": "Jenis gaya",
-          "html": "<ul><li><b>Gaya sentuh</b>: gaya otot, gaya pegas, gaya gesek, gaya mesin.</li><li><b>Gaya tak sentuh</b>: gaya gravitasi (berat), gaya magnet, gaya listrik.</li></ul>"
+          "title": "Catatan buku",
+          "html": "<p>Tabel 4.1 di halaman 123 memakai judul kolom \"Berat Mobil (gram)\". Gram adalah satuan massa. Kalau yang dimaksud berat, satuannya newton.</p>"
         },
         {
           "type": "example",
           "title": "Contoh soal",
-          "question": "<p>Kotak 20 kg didorong 100 N dengan gaya gesek kinetis 60 N. Berapa percepatannya?</p>",
+          "question": "<p>Koper bermassa 18&nbsp;kg dibawa dari Bumi ke Mars. Berapa beratnya di kedua tempat itu? Pakai \\(g = 10\\) m/s² di Bumi dan \\(g = 3{,}7\\) m/s² di Mars.</p>",
           "steps": [
-            "ΣF = 100 − 60 = 40 N.",
-            "a = 40/20 = 2 m/s²."
+            "Di Bumi: \\(w = 18 \\times 10 = 180\\) N.",
+            "Di Mars massanya tetap 18&nbsp;kg, jadi \\(w = 18 \\times 3{,}7 = 66{,}6\\) N."
           ],
-          "answer": "2 m/s²"
+          "answer": "180&nbsp;N di Bumi dan 66,6&nbsp;N di Mars."
+        },
+        {
+          "type": "check",
+          "question": "<p>Penggaris plastik digosokkan ke rambut kering, lalu didekatkan ke sobekan kertas kecil. Kertasnya tertarik sebelum tersentuh. Gaya yang bekerja adalah&nbsp;…</p>",
+          "options": {
+            "A": "gaya gesek, termasuk gaya sentuh",
+            "B": "gaya pegas, termasuk gaya sentuh",
+            "C": "gaya magnet, termasuk gaya tak sentuh",
+            "D": "gaya listrik, termasuk gaya tak sentuh"
+          },
+          "answer": "D",
+          "hint": "Penggaris menjadi bermuatan setelah digosok, dan ia menarik kertas dari jauh.",
+          "explanation": "Menggosok membuat penggaris bermuatan listrik. Tarikannya bekerja walaupun kertasnya belum tersentuh, jadi termasuk gaya tak sentuh. Magnet tidak menarik kertas maupun plastik."
+        },
+        {
+          "type": "check",
+          "question": "<p>Berat seekor kucing di Bumi 45&nbsp;N (\\(g = 10\\) m/s²). Massa kucing itu di Bulan adalah&nbsp;…</p>",
+          "options": {
+            "A": "0,75&nbsp;kg",
+            "B": "4,5&nbsp;kg",
+            "C": "45&nbsp;kg",
+            "D": "450&nbsp;kg"
+          },
+          "answer": "B",
+          "hint": "Cari massanya dari berat di Bumi. Apakah massa berubah di Bulan?",
+          "explanation": "Massanya \\(m = \\dfrac{w}{g} = \\dfrac{45}{10} = 4{,}5\\) kg, dan massa tidak berubah di mana pun. Yang mengecil di Bulan adalah beratnya."
+        }
+      ]
+    },
+    {
+      "id": "gaya-gesek",
+      "title": "Gaya Gesek",
+      "kind": "simulasi",
+      "duration": "8 menit",
+      "soal": [
+        [
+          6,
+          14,
+          19
+        ]
+      ],
+      "blocks": [
+        {
+          "type": "text",
+          "html": "<p>Geser sebuah buku di atas meja, lalu lepaskan. Bukunya melambat dan berhenti. Yang menghentikannya adalah <b>gaya gesek</b>, gaya yang muncul saat dua permukaan bergesekan. Arahnya berlawanan dengan gerak benda: buku bergeser ke kanan, gaya geseknya ke kiri.</p>\n<p>Gaya gesek makin besar kalau permukaannya makin kasar, atau kalau kedua permukaan makin kuat saling menekan. Karena itu, menggeser lemari penuh lebih berat daripada menggeser lemari kosong.</p>"
+        },
+        {
+          "type": "h",
+          "text": "Saat diam dan saat bergerak"
+        },
+        {
+          "type": "text",
+          "html": "<p>Pernah mendorong lemari yang tidak mau bergeser? Selama lemari diam, lantai menahannya dengan <b>gaya gesek statis</b>. Besarnya menyesuaikan dorongan: didorong 40&nbsp;N, gesekannya juga 40&nbsp;N.</p>\n<p>Tetapi gaya gesek statis punya batas. Kalau doronganmu melewati batas itu, lemari mulai bergerak. Sejak saat itu yang bekerja <b>gaya gesek kinetis</b>, yang biasanya lebih kecil dari batas tadi. Itulah sebabnya mendorong terasa lebih ringan setelah lemarinya bergerak.</p>"
+        },
+        {
+          "type": "image",
+          "src": "gambar/gesek-statis-kinetis.svg",
+          "alt": "Kotak 20 kg: didorong 40 N gesekannya 40 N dan diam; didorong 80 N gesekannya 80 N dan masih diam; didorong 90 N gesekannya 60 N dan bergerak",
+          "caption": "Kotak 20&nbsp;kg di lantai kayu. Batas gesek statisnya 80&nbsp;N dan gesek kinetisnya 60&nbsp;N.",
+          "width": 520
+        },
+        {
+          "type": "sim",
+          "src": "sim/dorong-kotak.html",
+          "title": "Gaya, gesekan, dan gerak kotak",
+          "height": 640,
+          "caption": "Naikkan gaya dorong sedikit demi sedikit. Pada berapa newton kotaknya mulai bergerak? Bandingkan lantai kayu, es, dan karpet."
+        },
+        {
+          "type": "h",
+          "text": "Menguntungkan atau merugikan"
+        },
+        {
+          "type": "text",
+          "html": "<table><thead><tr><th>Menguntungkan</th><th>Merugikan</th></tr></thead><tbody><tr><td>Sol sepatu mencengkeram lantai</td><td>Rantai dan gir menjadi aus</td></tr><tr><td>Kampas rem memperlambat roda</td><td>Mesin menjadi panas</td></tr><tr><td>Pensil meninggalkan bekas di kertas</td><td>Hambatan udara memboroskan bahan bakar</td></tr></tbody></table>\n<p>Gesekan yang merugikan dikurangi dengan oli, bantalan peluru, atau bentuk yang ramping.</p>"
+        },
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "Catatan buku",
+          "html": "<p>Halaman 127 menulis bahwa Shinkansen berjalan di atas rel magnet. Shinkansen yang beroperasi sekarang memakai roda di atas rel. Kereta Jepang yang <a href=\"https://www.japan.go.jp/tomodachi/2017/spring2017/the_japanese_technology.html\">melayang dengan magnet</a> dikembangkan untuk jalur baru yang masih dibangun.</p>"
+        },
+        {
+          "type": "example",
+          "title": "Contoh soal",
+          "question": "<p>Sebuah meja punya batas gesek statis 120&nbsp;N dan gaya gesek kinetis 90&nbsp;N. Berapa gaya geseknya kalau meja itu didorong (a) 70&nbsp;N, (b) 130&nbsp;N?</p>",
+          "steps": [
+            "Dorongan 70&nbsp;N belum melewati 120&nbsp;N, jadi meja tetap diam. Gaya gesek statisnya menyamai dorongan, yaitu 70&nbsp;N.",
+            "Dorongan 130&nbsp;N melewati 120&nbsp;N, jadi meja bergerak. Yang bekerja sekarang gaya gesek kinetis, yaitu 90&nbsp;N."
+          ],
+          "answer": "(a) 70&nbsp;N, (b) 90&nbsp;N."
+        },
+        {
+          "type": "check",
+          "question": "<p>Sebuah mobil direm. Bannya terkunci dan terseret ke arah utara. Gaya gesek jalan pada ban mengarah ke&nbsp;…</p>",
+          "options": {
+            "A": "utara",
+            "B": "timur",
+            "C": "selatan",
+            "D": "bawah"
+          },
+          "answer": "C",
+          "hint": "Ke mana ban itu bergeser di atas jalan?",
+          "explanation": "Ban bergeser ke utara, jadi gaya geseknya ke selatan, berlawanan dengan arah geraknya. Karena itulah mobil melambat."
+        },
+        {
+          "type": "check",
+          "question": "<p>Kampas rem sepeda terkena oli. Akibatnya&nbsp;…</p>",
+          "options": {
+            "A": "gaya gesek bertambah, sepeda lebih cepat berhenti",
+            "B": "gaya gesek berkurang, sepeda lebih sulit berhenti",
+            "C": "gaya gesek tetap, karena beratnya tidak berubah",
+            "D": "gaya gesek hilang, sepeda langsung berhenti"
+          },
+          "answer": "B",
+          "hint": "Oli membuat permukaan lebih licin. Rem bekerja dengan apa?",
+          "explanation": "Rem memperlambat roda dengan gesekan. Oli membuat permukaannya licin sehingga gaya geseknya berkurang dan rem kurang pakem."
         }
       ]
     },
     {
       "id": "hukum-1-newton",
-      "title": "Hukum I Newton: Inersia / Kelembaman Benda",
-      "kind": "simulasi",
-      "duration": "3 menit",
+      "title": "Hukum I Newton",
+      "kind": "artikel",
+      "duration": "6 menit",
+      "soal": [
+        [
+          12,
+          20
+        ]
+      ],
       "blocks": [
         {
-          "type": "sim",
-          "src": "sim/dorong-kotak.html",
-          "title": "Gaya, gesekan, dan Hukum Newton",
-          "height": 520,
-          "caption": "Naikkan gaya dorong sedikit demi sedikit: pada berapa newton kotak mulai bergerak? Bandingkan es, lantai kayu, dan karpet."
+          "type": "text",
+          "html": "<p>Bola yang menggelinding di lapangan lama-lama berhenti. Kelihatannya semua benda memang akan berhenti sendiri. Padahal bola itu dihentikan oleh gesekan rumput dan udara. Di permukaan yang makin licin, bola menggelinding makin jauh. Kalau tidak ada gesekan sama sekali, bola tidak akan berhenti.</p>"
+        },
+        {
+          "type": "callout",
+          "variant": "rumus",
+          "title": "Hukum I Newton",
+          "html": "\\[\\Sigma F = 0\\]\n<p>Kalau resultan gayanya nol, benda yang diam akan tetap diam, dan benda yang bergerak akan terus bergerak lurus dengan kecepatan tetap.</p>"
+        },
+        {
+          "type": "image",
+          "src": "gambar/resultan-nol.svg",
+          "alt": "Buku diam di meja: gaya normal sama besar dengan berat. Kotak bergerak dengan kecepatan tetap: dorongan sama besar dengan gesekan",
+          "caption": "Dua keadaan dengan resultan gaya nol.",
+          "width": 520
+        },
+        {
+          "type": "text",
+          "html": "<p>Perhatikan kotak di sebelah kanan. Kotak itu bergerak, tetapi gaya dorongnya tidak lebih besar dari gaya geseknya. Untuk <i>mempertahankan</i> kecepatan, dorongan cukup sama besar dengan gesekan. Dorongan yang lebih besar akan membuatnya makin cepat.</p>"
+        },
+        {
+          "type": "h",
+          "text": "Kelembaman"
+        },
+        {
+          "type": "text",
+          "html": "<p>Kecenderungan benda untuk mempertahankan keadaan geraknya disebut <b>kelembaman</b> atau <i>inersia</i>. Makin besar massanya, makin besar kelembamannya. Itu sebabnya truk bermuatan penuh sulit digerakkan dan juga sulit dihentikan.</p>"
+        },
+        {
+          "type": "callout",
+          "variant": "konteks",
+          "title": "Penerapan Konsep di Dunia Nyata: Sabuk Pengaman",
+          "html": "<p>Saat mobil berhenti mendadak, tubuhmu cenderung tetap bergerak maju dengan kecepatan semula. Sabuk pengaman memberi gaya yang menahan tubuhmu, supaya bukan dasbor yang menghentikannya.</p>"
+        },
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "Catatan buku",
+          "html": "<p>Gambar 4.13 di halaman 129 memasukkan pendulum yang berayun, roket yang meluncur, dan kereta luncur sebagai contoh Hukum I. Kecepatan ketiganya terus berubah, jadi resultan gayanya tidak nol. Contoh yang tepat adalah mobil yang berhenti di lampu merah dan bola yang diam.</p>"
+        },
+        {
+          "type": "example",
+          "title": "Contoh soal",
+          "question": "<p>Penerjun beserta perlengkapannya punya berat 800&nbsp;N. Setelah payungnya terbuka, ia turun dengan kecepatan tetap. Berapa gaya hambat udaranya?</p>",
+          "steps": [
+            "Kecepatannya tetap, jadi resultan gayanya nol.",
+            "Ada dua gaya: berat ke bawah dan hambatan udara ke atas. Supaya resultannya nol, keduanya harus sama besar."
+          ],
+          "answer": "800&nbsp;N ke atas."
         },
         {
           "type": "check",
-          "question": "Mobil menempuh 72 km dalam 1 jam. Kelajuannya dalam m/s adalah ....",
+          "question": "<p>Sebuah kardus diletakkan di bak truk yang licin. Ketika truk mulai melaju, kardus bergeser ke bagian belakang bak. Penyebabnya adalah&nbsp;…</p>",
           "options": {
-            "A": "20 m/s",
-            "B": "7,2 m/s",
-            "C": "72 m/s",
-            "D": "259 m/s"
+            "A": "truk mendorong kardus ke belakang",
+            "B": "berat kardus berkurang saat truk melaju",
+            "C": "kardus cenderung tetap diam ketika truk maju",
+            "D": "kardus bergerak lebih cepat daripada truk"
+          },
+          "answer": "C",
+          "hint": "Sebelum truk melaju, bagaimana keadaan gerak kardusnya?",
+          "explanation": "Kardus semula diam dan cenderung tetap diam. Truknya maju, sedangkan bak yang licin hampir tidak menarik kardus, sehingga kardus tertinggal ke belakang."
+        },
+        {
+          "type": "check",
+          "question": "<p>Mobil melaju lurus dengan kecepatan tetap 80&nbsp;km/jam. Resultan gaya pada mobil itu&nbsp;…</p>",
+          "options": {
+            "A": "nol",
+            "B": "searah dengan gerak mobil",
+            "C": "berlawanan dengan gerak mobil",
+            "D": "sama dengan berat mobil"
           },
           "answer": "A",
-          "hint": "72 km = 72.000 m dan 1 jam = 3.600 s.",
-          "explanation": "72.000/3.600 = 20 m/s."
+          "hint": "Apakah kecepatannya berubah?",
+          "explanation": "Kecepatan dan arahnya tetap, jadi resultan gayanya nol. Dorongan mesin tepat diimbangi oleh gesekan dan hambatan udara."
         }
       ]
     },
     {
       "id": "hukum-2-newton",
-      "title": "Hukum II Newton: Hubungan Gaya, Massa, dan Percepatan (F = m·a)",
-      "kind": "latihan",
-      "duration": "2 menit",
+      "title": "Hukum II Newton",
+      "kind": "artikel",
+      "duration": "7 menit",
+      "soal": [
+        [
+          16
+        ]
+      ],
       "blocks": [
         {
+          "type": "text",
+          "html": "<p>Kalau resultan gayanya tidak nol, kecepatan benda berubah. Benda itu mendapat percepatan. Seberapa besar? Bayangkan mendorong kereta belanja yang kosong, lalu yang penuh, dengan tenaga yang sama.</p>"
+        },
+        {
+          "type": "image",
+          "src": "gambar/gaya-massa-percepatan.svg",
+          "alt": "Gerobak 2 kg ditarik 8 N percepatannya 4 m/s kuadrat; ditarik 16 N menjadi 8 m/s kuadrat; gerobak 4 kg ditarik 8 N menjadi 2 m/s kuadrat",
+          "caption": "Gaya dua kali lipat, percepatannya dua kali lipat. Massa dua kali lipat, percepatannya tinggal setengah.",
+          "width": 520
+        },
+        {
+          "type": "callout",
+          "variant": "rumus",
+          "title": "Hukum II Newton",
+          "html": "\\[a = \\frac{\\Sigma F}{m}\\]\n<p>Percepatan sebanding dengan resultan gaya dan berbanding terbalik dengan massa. Arahnya sama dengan arah resultan gaya.</p>"
+        },
+        {
+          "type": "text",
+          "html": "<p>Rumus ini sering ditulis \\(\\Sigma F = m \\times a\\). Dari sini juga arti satu newton: gaya yang memberi percepatan 1&nbsp;m/s² pada benda 1&nbsp;kg, jadi \\(1 \\text{ N} = 1 \\text{ kg}\\cdot\\text{m/s}^2\\).</p>"
+        },
+        {
+          "type": "alur",
+          "title": "Mencari percepatan",
+          "items": [
+            {
+              "html": "Catat semua gaya beserta arahnya"
+            },
+            {
+              "html": "Hitung resultannya, \\(\\Sigma F\\)"
+            },
+            {
+              "html": "Bagi dengan massa: \\(a = \\Sigma F : m\\)",
+              "penting": true
+            },
+            {
+              "html": "Arah percepatan mengikuti arah resultan"
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "Catatan buku",
+          "html": "<p>Halaman 131 menulis \\(F = m \\cdot a\\) dan menyebut \\(F\\) \"gaya\". Yang dimaksud adalah <i>resultan</i> gaya. Kalau ada gesekan, kurangkan dulu sebelum dibagi massa.</p>"
+        },
+        {
+          "type": "example",
+          "title": "Contoh soal",
+          "question": "<p>Kereta belanja bermassa 15&nbsp;kg didorong 75&nbsp;N. Gaya geseknya 30&nbsp;N. Berapa percepatannya?</p>",
+          "steps": [
+            "Resultan gaya: \\(\\Sigma F = 75 - 30 = 45\\) N.",
+            "Percepatan: \\(a = \\dfrac{45}{15} = 3\\) m/s²."
+          ],
+          "answer": "3&nbsp;m/s², searah dorongan."
+        },
+        {
+          "type": "example",
+          "title": "Contoh soal",
+          "question": "<p>Motor dan pengendaranya bermassa 150&nbsp;kg melaju 12&nbsp;m/s, lalu direm hingga berhenti dalam 3&nbsp;s. Berapa gaya pengeremannya?</p>",
+          "steps": [
+            "Percepatan: \\(a = \\dfrac{0 - 12}{3} = -4\\) m/s².",
+            "Gaya: \\(\\Sigma F = 150 \\times (-4) = -600\\) N. Tanda minus berarti berlawanan dengan arah gerak."
+          ],
+          "answer": "600&nbsp;N, berlawanan dengan arah gerak."
+        },
+        {
+          "type": "callout",
+          "variant": "sejarah",
+          "title": "Tiga Hukum dalam Satu Buku",
+          "html": "<p>Isaac Newton menerbitkan ketiga hukum geraknya pada tahun 1687 dalam buku <i>Philosophiæ Naturalis Principia Mathematica</i>. Buku miliknya sendiri, penuh coretan perbaikan, disimpan di Universitas Cambridge dan <a href=\"https://cudl.lib.cam.ac.uk/view/PR-ADV-B-00039-00001\">bisa dibuka secara daring</a>.</p>"
+        },
+        {
           "type": "check",
-          "question": "Ketika bus yang melaju tiba-tiba mengerem, penumpang terdorong ke depan. Peristiwa ini sesuai dengan ....",
+          "question": "<p>Dua kotak di lantai licin didorong dengan gaya yang sama besar. Massa kotak P 4&nbsp;kg dan massa kotak Q 12&nbsp;kg. Percepatan P adalah&nbsp;…</p>",
           "options": {
-            "A": "Hukum II Newton",
-            "B": "Hukum III Newton",
-            "C": "hukum kekekalan massa",
-            "D": "Hukum I Newton"
+            "A": "sepertiga percepatan Q",
+            "B": "sama dengan percepatan Q",
+            "C": "dua kali percepatan Q",
+            "D": "tiga kali percepatan Q"
           },
           "answer": "D",
-          "hint": "Benda cenderung mempertahankan keadaannya.",
-          "explanation": "Tubuh penumpang cenderung tetap bergerak (kelembaman) saat bus berhenti."
+          "hint": "Gayanya sama. Kotak mana yang lebih mudah dipercepat?",
+          "explanation": "Massa Q tiga kali massa P. Percepatan berbanding terbalik dengan massa, jadi percepatan P tiga kali percepatan Q. Misalnya dengan gaya 24&nbsp;N, \\(\\dfrac{24}{4} = 6\\) m/s² dan \\(\\dfrac{24}{12} = 2\\) m/s²."
+        },
+        {
+          "type": "check",
+          "question": "<p>Kotak 8&nbsp;kg ditarik 50&nbsp;N dan bergerak dengan percepatan 5&nbsp;m/s². Gaya gesek pada kotak itu adalah&nbsp;…</p>",
+          "options": {
+            "A": "10&nbsp;N",
+            "B": "40&nbsp;N",
+            "C": "50&nbsp;N",
+            "D": "90&nbsp;N"
+          },
+          "answer": "A",
+          "hint": "Cari dulu resultan gayanya dari massa dan percepatan.",
+          "explanation": "\\(\\Sigma F = 8 \\times 5 = 40\\) N. Tarikannya 50&nbsp;N, jadi gaya geseknya \\(50 - 40 = 10\\) N. 40&nbsp;N adalah resultannya, bukan gesekannya."
         }
       ]
     },
     {
       "id": "hukum-3-newton",
-      "title": "Hukum III Newton: Pasangan Gaya Aksi-Reaksi",
-      "kind": "latihan",
-      "duration": "2 menit",
+      "title": "Hukum III Newton",
+      "kind": "artikel",
+      "duration": "6 menit",
+      "soal": [
+        [
+          13
+        ]
+      ],
       "blocks": [
         {
           "type": "text",
-          "html": "<p><b>Hukum III Newton: Pasangan Gaya Aksi-Reaksi</b>: Syarat aksi-reaksi (sama besar, berlawanan arah, bekerja pada DUA benda berbeda), roket, mendayung perahu.</p>"
+          "html": "<p>Dorong dinding dengan telapak tanganmu. Tanganmu terasa tertekan, karena dinding mendorong balik. Gaya tidak pernah muncul sendirian. Gaya selalu datang berpasangan.</p>"
+        },
+        {
+          "type": "callout",
+          "variant": "rumus",
+          "title": "Hukum III Newton",
+          "html": "\\[F_{\\text{aksi}} = -F_{\\text{reaksi}}\\]\n<p>Kalau benda A memberi gaya pada benda B, benda B memberi gaya yang sama besar dan berlawanan arah pada benda A. Tanda minus menunjukkan arah yang berlawanan.</p>"
+        },
+        {
+          "type": "image",
+          "src": "gambar/aksi-reaksi.svg",
+          "alt": "Sinta dan Tio berdiri di papan luncur dan saling mendorong; Sinta terdorong ke kiri 120 N dan Tio ke kanan 120 N",
+          "caption": "Sinta mendorong Tio, tetapi Sinta sendiri ikut terdorong mundur.",
+          "width": 520
+        },
+        {
+          "type": "text",
+          "html": "<p>Aksi dan reaksi bekerja pada dua benda yang berbeda, jadi keduanya tidak pernah saling meniadakan. Gaya yang bisa saling meniadakan hanyalah gaya-gaya pada benda yang sama.</p>\n<p>Kamu memakai hukum ini setiap hari. Saat berjalan, kakimu mendorong lantai ke belakang dan lantai mendorongmu ke depan. Saat berenang, tanganmu mendorong air ke belakang dan air mendorongmu ke depan.</p>"
+        },
+        {
+          "type": "callout",
+          "variant": "konteks",
+          "title": "Penerapan Konsep di Dunia Nyata: Roket di Luar Angkasa",
+          "html": "<p>Roket menyemburkan gas ke bawah dengan sangat kuat, dan gas itu mendorong roket ke atas sama kuatnya. Yang mendorong adalah gas dari roket itu sendiri, bukan udara di sekitarnya. Karena itu roket tetap bisa melaju di luar angkasa yang hampa.</p>"
         },
         {
           "type": "callout",
           "variant": "awas",
-          "title": "Kesalahan yang sering terjadi",
-          "html": "<ul><li>Menyamakan massa (kg) dengan berat (N).</li><li>Menghitung kelajuan rata-rata dengan merata-ratakan kelajuan.</li><li>Menganggap aksi–reaksi saling meniadakan (padahal bekerja pada benda berbeda).</li></ul>"
+          "title": "Berat dan gaya normal bukan pasangan aksi-reaksi",
+          "html": "<p>Pada buku di atas meja, berat dan gaya normal sama-sama bekerja pada buku. Pasangan dari berat buku adalah gaya tarik buku pada Bumi. Pasangan dari gaya normal adalah dorongan buku pada meja.</p>"
         },
         {
           "type": "example",
-          "title": "Contoh Terpandu: Pemecahan Masalah Hukum III Newton: Pasangan Gaya Aks",
-          "question": "<p>Diberikan permasalahan terkait konsep Hukum III Newton: Pasangan Gaya Aksi-Reaksi. Bagaimanakah langkah analisis yang sistematis dan benar untuk memecahkan persoalan ini?</p>",
+          "title": "Contoh soal",
+          "question": "<p>Sinta (40&nbsp;kg) dan Tio (60&nbsp;kg) berdiri di papan luncur. Sinta mendorong Tio dengan gaya 120&nbsp;N. Berapa percepatan masing-masing kalau gesekannya diabaikan?</p>",
           "steps": [
-            "Langkah 1 (Identifikasi Informasi): Tuliskan seluruh besaran atau variabel yang diketahui dari soal dan tetapkan target yang dicari.",
-            "Langkah 2 (Pilih Prinsip / Rumus Kunci): Gunakan persamaan Hukum Utama Dinamika Partikel Newton yang menghubungkan variabel-variabel tersebut.",
-            "Langkah 3 (Substitusi dan Komputasi): Masukkan nilai-nilai numerik ke dalam persamaan dan lakukan perhitungan aljabar secara cermat.",
-            "Langkah 4 (Evaluasi Fisis / Matematis): Verifikasi kebenaran satuan dan pastikan hasil akhir masuk akal secara logika nalar."
+            "Gaya pada Tio 120&nbsp;N. Menurut Hukum III, gaya pada Sinta juga 120&nbsp;N dengan arah berlawanan.",
+            "Percepatan Tio: \\(a = \\dfrac{120}{60} = 2\\) m/s².",
+            "Percepatan Sinta: \\(a = \\dfrac{120}{40} = 3\\) m/s²."
           ],
-          "answer": "Dengan menerapkan prinsip dasar Definisi Konseptual: Tiga Hukum Gerak Newton, solusi diperoleh secara terstruktur dan tepat."
+          "answer": "Tio 2&nbsp;m/s² dan Sinta 3&nbsp;m/s², berlawanan arah. Gayanya sama, tetapi percepatannya berbeda karena massanya berbeda."
+        },
+        {
+          "type": "check",
+          "question": "<p>Palu memukul paku dengan gaya 300&nbsp;N ke bawah. Gaya paku pada palu adalah&nbsp;…</p>",
+          "options": {
+            "A": "0&nbsp;N, karena paku hanya menerima pukulan",
+            "B": "300&nbsp;N ke atas",
+            "C": "300&nbsp;N ke bawah",
+            "D": "kurang dari 300&nbsp;N ke atas, karena paku lebih ringan"
+          },
+          "answer": "B",
+          "hint": "Besarnya sama. Arahnya bagaimana?",
+          "explanation": "Pasangan gaya selalu sama besar dan berlawanan arah, seringan apa pun pakunya. Palu mendorong paku 300&nbsp;N ke bawah, jadi paku mendorong palu 300&nbsp;N ke atas."
+        },
+        {
+          "type": "check",
+          "question": "<p>Sebuah truk menabrak sepeda yang sedang diparkir. Bandingkan gaya truk pada sepeda dengan gaya sepeda pada truk.</p>",
+          "options": {
+            "A": "Gaya truk lebih besar, karena massa truk lebih besar.",
+            "B": "Gaya sepeda lebih besar, karena sepeda yang rusak.",
+            "C": "Kedua gaya itu sama besar.",
+            "D": "Sepeda tidak memberi gaya, karena sepedanya diam."
+          },
+          "answer": "C",
+          "hint": "Kedua gaya itu pasangan aksi dan reaksi.",
+          "explanation": "Kedua gaya sama besar menurut Hukum III. Akibatnya berbeda karena massanya berbeda: sepeda yang ringan mendapat percepatan jauh lebih besar."
         }
       ]
     },
     {
       "id": "ringkasan-peta-konsep",
-      "title": "Rangkuman Bab & Uji Konsep Mandiri",
+      "title": "Rangkuman dan Latihan Campuran",
       "kind": "latihan",
-      "duration": "3 menit",
+      "duration": "5 menit",
       "blocks": [
         {
           "type": "text",
-          "html": "<p class=\"muted\"><small>Materi bab ini disusun berdasarkan Buku Siswa <i>Ilmu Pengetahuan Alam untuk SMP Kelas VII</i> (Kemendikbudristek), Bab IV Gerak dan Gaya.</small></p>"
+          "html": "<p>Bab ini dimulai dari <i>bagaimana</i> benda bergerak, lalu sampai ke <i>mengapa</i> geraknya berubah.</p>"
         },
         {
-          "type": "callout",
-          "variant": "awas",
-          "title": "Peringatan & Miskonsepsi Umum",
-          "html": "<p>Peta konsep gerak dan gaya, tips menghindari miskonsepsi gaya aksi-reaksi.</p>"
-        },
-        {
-          "type": "example",
-          "title": "Contoh Soal Evaluasi",
-          "question": "<p>Pada redefinisi SI tahun 2019, satuan standar massa (1 kilogram) tidak lagi didefinisikan berdasarkan silinder platinum-iridium di Paris, melainkan berbasis konstanta fundamental alam yaitu konstanta Planck \\(h = 6,62607015 \\times 10^{-34}\\) kg·m²·s⁻¹. Jelaskan mengapa standarisasi berbasis konstanta alam ini jauh lebih unggul dan reliabel!</p>",
-          "steps": [
-            "Analisis kelemahan standar fisik artifisial: Silinder prototipe kilogram internasional (IPK) di Paris rentan mengalami perubahan massa mikro seiring waktu akibat kontaminasi permukaan atau pembersihan kimiawi.",
-            "Keunggulan konstanta fundamental alam: Nilai konstanta Planck (h), kelajuan cahaya (c), dan frekuensi transisi sesium bersifat invarian dan universal di seluruh alam semesta.",
-            "Presisi dan reproduksibilitas: Laboratorium metrologi di negara mana pun di dunia dapat mereproduksi standar massa 1 kilogram secara independen menggunakan neraca Kibble tanpa harus terbang ke Paris membandingkan dengan silinder artefak."
-          ],
-          "answer": "Standarisasi berbasis konstanta Planck menjamin nilai 1 kg invarian, tidak terdegradasi waktu, dan dapat direproduksi di laboratorium mana pun di dunia."
-        },
-        {
-          "type": "text",
-          "html": "<p>Setelah menyelesaikan semua pelajaran di bab ini, uji pemahamanmu dengan kuis bab di bawah ini.</p>"
+          "type": "alur",
+          "title": "Dari posisi sampai gaya",
+          "items": [
+            {
+              "html": "Posisi berubah: jarak dan perpindahan"
+            },
+            {
+              "html": "Dibagi waktu: kelajuan dan kecepatan"
+            },
+            {
+              "html": "Kecepatan berubah: percepatan"
+            },
+            {
+              "html": "Penyebabnya: resultan gaya",
+              "penting": true
+            }
+          ]
         },
         {
           "type": "cheatsheet",
-          "isMega": false,
-          "title": "Cheat Sheet: Kinematika Gerak Lurus & Hukum Newton SMP",
-          "subtitle": "Rangkuman kelajuan, kecepatan, GLB, percepatan, dan Hukum I, II, III Newton.",
-          "html": "\n<div class=\"cs-grid\">\n  <div class=\"cs-box\">\n    <h4>1. GLB & Percepatan</h4>\n    <p>Kelajuan / Kecepatan Tetap: \\[ v = \\frac{s}{t} \\implies s = v \\cdot t \\]</p>\n    <p>Percepatan (Perubahan Kecepatan per Satuan Waktu):</p>\n    \\[ a = \\frac{v_t - v_0}{t} = \\frac{\\Delta v}{\\Delta t} \\]\n  </div>\n  <div class=\"cs-box\">\n    <h4>2. Tiga Hukum Newton tentang Gerak</h4>\n    <ul>\n      <li><b>Hukum I (Inersia):</b> \\(\\Sigma F = 0 \\implies\\) Benda diam tetap diam, benda bergerak tetap GLB.</li>\n      <li><b>Hukum II:</b> \\(\\Sigma F = m \\cdot a \\implies a = \\frac{\\Sigma F}{m}\\)</li>\n      <li><b>Hukum III (Aksi-Reaksi):</b> \\(F_{\\text{aksi}} = -F_{\\text{reaksi}}\\) (bekerja pada dua benda berbeda).</li>\n      <li><b>Gaya Berat:</b> \\(w = m \\cdot g\\) (\\(g \\approx 10\\text{ m/s}^2\\)).</li>\n    </ul>\n  </div>\n</div>\n"
+          "badge": "Lembar rangkuman",
+          "title": "Rangkuman Gerak dan Gaya",
+          "subtitle": "Semua yang perlu diingat dari bab ini dalam satu lembar.",
+          "html": "<div class=\"cs-grid\">\n<div class=\"cs-box\"><h4>Gerak</h4><p>Jarak adalah panjang lintasan. Perpindahan adalah garis lurus dari awal ke akhir, beserta arahnya.</p>\n\\[\\text{kelajuan} = \\frac{\\text{jarak}}{\\text{waktu}}\\]\n\\[\\text{kecepatan} = \\frac{\\text{perpindahan}}{\\text{waktu}}\\]</div>\n<div class=\"cs-box\"><h4>Satuan</h4><p>km/jam ke m/s dibagi 3,6. m/s ke km/jam dikalikan 3,6.</p></div>\n<div class=\"cs-box\"><h4>GLB dan GLBB</h4><p>Kecepatan tetap:</p>\n\\[s = v \\times t\\]\n<p>Percepatan tetap:</p>\n\\[a = \\frac{v - v_0}{t}\\]\n\\[s = \\frac{v_0 + v}{2} \\times t\\]</div>\n<div class=\"cs-box\"><h4>Grafik jarak terhadap waktu</h4><ul><li>Mendatar: diam</li><li>Lurus miring: kelajuan tetap</li><li>Makin curam: dipercepat</li><li>Makin landai: diperlambat</li></ul></div>\n<div class=\"cs-box\"><h4>Gaya</h4><p>Searah dijumlahkan, berlawanan dikurangkan. Arah resultannya mengikuti yang lebih besar.</p>\n\\[w = m \\times g\\]\n<p>Massa tetap di mana pun, berat bergantung pada tempat.</p></div>\n<div class=\"cs-box\"><h4>Gaya gesek</h4><p>Arahnya melawan gerak. Selama benda diam, gesek statis menyamai dorongan sampai batasnya. Setelah bergerak, yang bekerja gesek kinetis.</p></div>\n<div class=\"cs-box\"><h4>Hukum Newton</h4><p><b>I.</b> Kalau \\(\\Sigma F = 0\\), benda tetap diam atau bergerak lurus dengan kecepatan tetap.</p>\n<p><b>II.</b> Percepatan \\(a = \\dfrac{\\Sigma F}{m}\\).</p>\n<p><b>III.</b> Aksi dan reaksi sama besar, berlawanan arah, pada dua benda yang berbeda.</p></div>\n</div>"
+        },
+        {
+          "type": "h",
+          "text": "Kesalahan yang sering terjadi"
+        },
+        {
+          "type": "text",
+          "html": "<table><thead><tr><th>Salah</th><th>Benar</th></tr></thead><tbody><tr><td>Kelajuan dan kecepatan itu sama.</td><td>Kecepatan punya arah, kelajuan tidak.</td></tr><tr><td>Benda yang bergerak pasti didorong.</td><td>Benda bisa terus bergerak walaupun resultan gayanya nol.</td></tr><tr><td>Massa berubah di Bulan.</td><td>Yang berubah beratnya.</td></tr><tr><td>Gaya gesek statis selalu sebesar batasnya.</td><td>Gaya gesek statis menyamai dorongan.</td></tr><tr><td>Aksi dan reaksi saling meniadakan.</td><td>Keduanya bekerja pada benda yang berbeda.</td></tr></tbody></table>"
+        },
+        {
+          "type": "h",
+          "text": "Latihan campuran"
+        },
+        {
+          "type": "check",
+          "question": "<p>Kotak 10&nbsp;kg yang semula diam ditarik 70&nbsp;N. Gaya geseknya 40&nbsp;N. Kecepatannya setelah 4&nbsp;s adalah&nbsp;…</p>",
+          "options": {
+            "A": "3&nbsp;m/s",
+            "B": "12&nbsp;m/s",
+            "C": "28&nbsp;m/s",
+            "D": "44&nbsp;m/s"
+          },
+          "answer": "B",
+          "hint": "Cari percepatannya dengan Hukum II, lalu hitung pertambahan kecepatannya selama 4&nbsp;s.",
+          "explanation": "\\(\\Sigma F = 70 - 40 = 30\\) N, jadi \\(a = \\dfrac{30}{10} = 3\\) m/s². Setelah 4&nbsp;s, \\(v = 3 \\times 4 = 12\\) m/s. 28&nbsp;m/s muncul kalau gesekannya diabaikan."
+        },
+        {
+          "type": "check",
+          "question": "<p>Bus melaju 20&nbsp;m/s selama 30&nbsp;s, lalu direm beraturan hingga berhenti dalam 10&nbsp;s. Jarak seluruhnya adalah&nbsp;…</p>",
+          "options": {
+            "A": "100&nbsp;m",
+            "B": "600&nbsp;m",
+            "C": "700&nbsp;m",
+            "D": "800&nbsp;m"
+          },
+          "answer": "C",
+          "hint": "Hitung kedua bagian secara terpisah. Saat direm, pakai kecepatan rata-ratanya.",
+          "explanation": "Bagian pertama \\(20 \\times 30 = 600\\) m. Saat direm, \\(\\dfrac{20 + 0}{2} \\times 10 = 100\\) m. Jumlahnya \\(600 + 100 = 700\\) m."
+        },
+        {
+          "type": "check",
+          "question": "<p>Kelapa bermassa 2&nbsp;kg tergantung diam di pohonnya (\\(g = 10\\) m/s²). Gaya tangkai pada kelapa itu adalah&nbsp;…</p>",
+          "options": {
+            "A": "0&nbsp;N, karena kelapanya diam",
+            "B": "2&nbsp;N ke atas",
+            "C": "20&nbsp;N ke bawah",
+            "D": "20&nbsp;N ke atas"
+          },
+          "answer": "D",
+          "hint": "Kelapanya diam, jadi resultan gayanya nol.",
+          "explanation": "Berat kelapa \\(w = 2 \\times 10 = 20\\) N ke bawah. Supaya resultannya nol, tangkai harus menarik 20&nbsp;N ke atas."
         },
         {
           "type": "kuis",
-          "text": "20 soal tentang gerak, kelajuan, percepatan, gaya, gesekan, dan Hukum Newton. Setiap soal dilengkapi pembahasan."
+          "text": "20 soal tentang gerak, gaya, dan Hukum Newton. Setiap soal dilengkapi pembahasan."
         }
       ]
     }

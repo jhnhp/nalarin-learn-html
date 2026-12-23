@@ -7,6 +7,7 @@ let input = '';
 process.stdin.on('data', (chunk) => { input += chunk; });
 process.stdin.on('end', () => {
   const result = JSON.parse(input).map(([tex, display]) => {
+    if (/(^|[^\\])%/.test(tex)) return 'tanda % harus ditulis \\%; tanpa itu teks setelahnya hilang';
     try {
       katex.renderToString(tex, { displayMode: display, throwOnError: true, strict: 'ignore' });
       return null;

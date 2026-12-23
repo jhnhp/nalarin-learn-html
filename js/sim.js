@@ -9,9 +9,13 @@ const Sim = (() => {
   setTheme(qs.get('theme') || saved || 'light');
   addEventListener('message', e => { if(e.data && e.data.theme) setTheme(e.data.theme); });
   addEventListener('storage', e => { if(e.key === 'nalarin:theme' && e.newValue) setTheme(e.newValue); });
+  let temaLayar = 'light';                                    // kertas selalu memakai tema terang, seperti di js/umum.js
+  addEventListener('beforeprint', () => { temaLayar = document.documentElement.dataset.theme; setTheme('light'); });
+  addEventListener('afterprint', () => setTheme(temaLayar));
 
   /* laporkan tinggi ke halaman induk agar iframe pas */
   if(parent !== window && window.ResizeObserver){
+    document.documentElement.style.scrollbarWidth = 'none';   // tingginya selalu pas, batang gulir hanya menyempitkan isinya
     let last = 0;
     new ResizeObserver(() => {
       const h = Math.ceil(document.body.getBoundingClientRect().height);
