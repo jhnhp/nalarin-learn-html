@@ -16,8 +16,8 @@ Matematika didahulukan supaya bahan TKA SMP siap lebih awal ([keputusan 3](nalar
 | ☑ | 2 | Matematika 6 Statistika | 8 | 255–288 |
 | ☑ | 3 | Matematika 2 Teorema Pythagoras | 10 | 45–96 |
 | ☑ | 3 | Matematika 3 Persamaan dan Pertidaksamaan Linear | 10 | 97–136 |
-| ☑ | 4 | IPA 5 Gelombang dan Cahaya (gambarnya masih pratinjau) | 11 | 135–162 |
-| ☐ | 4 | IPA 6 Pemisahan Campuran | 10 | 163–190 |
+| ☑ | 4 | IPA 5 Gelombang dan Cahaya | 11 | 135–162 |
+| ☑ | 4 | IPA 6 Pemisahan Campuran (gambarnya masih pratinjau) | 10 | 163–190 |
 | ☐ | 4 | IPA 7 Tanah bagi Kehidupan Berkelanjutan | 9 | 191–226 |
 | ☐ | 5 | IPA 1 Sistem Pencernaan dan Peredaran Darah | 10 | 1–48 |
 | ☐ | 5 | IPA 2 Sistem Pernapasan dan Ekskresi | 11 | 49–74 |
@@ -142,22 +142,24 @@ Setiap bab IPA punya satu cerita penemuan yang bersumber. Kolom terakhir hanya u
 | 10 | Mata dan Alat Optik | `mata-alat-optik` | 6, 12, 14, 16 | Pasang kacamata yang tepat |
 | 11 | Rangkuman | `ringkasan-peta-konsep` | – | – |
 
-**Gambar Blender:** 32 gambar dari `contoh/blender/adegan_gelombang8.py`, baru pratinjau. Render akhirnya: `python3 contoh/blender/render_akhir.py "Kelas8/IPA/05"`, lalu `node scripts/bangun.js`.
+**Gambar Blender:** 32 gambar dari `contoh/blender/adegan_gelombang8.py`, sudah dirender ukuran akhir.
 
 ### IPA 6 · Pemisahan Campuran
 
 | # | Pelajaran | Alamat | Soal | Pembuka atau alat |
 |---:|---|---|---|---|
 | 1 | Larutan, Koloid, dan Suspensi | `campuran-larutan-suspensi` | 1, 2, 5, 12 | Senter menembus tiga gelas |
-| 2 | Melarutkan | `melarutkan-zat` *baru* | 7, 11 | Ke mana hilangnya gula? Timbang sebelum dan sesudah |
-| 3 | Menyaring dan Magnet | `filtrasi-penyaringan` | 3, 6, 19, 20 | Saringan dengan lubang yang bisa diubah |
-| 4 | Penguapan dan Kristalisasi | `kristalisasi-evaporasi` | 4 | Tambak garam |
-| 5 | Distilasi | `distilasi-penyulingan` | 8, 9, 15, 17, 18 | Baca termometernya: zat apa yang sedang keluar? |
-| 6 | Sublimasi | `sublimasi` | – | Padat menjadi gas tanpa mencair |
-| 7 | Kromatografi | `kromatografi-kertas` | 10 | Simulasi lama `kromatografi` |
-| 8 | Dekantasi, Corong Pisah, dan Sentrifugasi | `ekstraksi-dekantasi-sentrifugasi` | 13, 14 | Putar tabungnya |
-| 9 | Memilih dan Mengurutkan Cara | `pengolahan-limbah-air` | 16 | Simulasi lama `pilih-metode`, lalu pengolahan air |
+| 2 | Melarutkan Zat | `melarutkan-zat` *baru* | 7, 11 | Lomba melarutkan gula, lalu garam di atas timbangan |
+| 3 | Mengayak, Memakai Magnet, dan Menyaring | `filtrasi-penyaringan` | 3, 6, 19, 20 | Ayakan dengan lubang yang bisa diubah, lalu dua koin dan satu magnet |
+| 4 | Menguapkan dan Mengkristalkan | `kristalisasi-evaporasi` | 4 | Tambak garam, lalu dua larutan yang didinginkan |
+| 5 | Distilasi (Penyulingan) | `distilasi-penyulingan` | 8, 9, 15, 17, 18 | Suling minyak nilam, lalu ganti labu saat suhunya naik |
+| 6 | Menyublim dan Menghablur | `sublimasi` | – | Kapur barus yang mengecil, lalu tiga cawan di udara terbuka |
+| 7 | Kromatografi Kertas | `kromatografi-kertas` | 10 | Pena siapa yang menulis surat?; **cerita**: dari tabung kapur ke kertas saring |
+| 8 | Dekantasi, Sentrifugasi, dan Ekstraksi | `ekstraksi-dekantasi-sentrifugasi` | 13, 14 | Putar tabung darah, lalu tutup keran corong pisah tepat waktu |
+| 9 | Menyusun Urutan dan Mengolah Air | `pengolahan-limbah-air` | 16 | Dari sungai ke keran, lalu empat zat di satu mangkuk |
 | 10 | Rangkuman | `ringkasan-peta-konsep` | – | – |
+
+**Gambar Blender:** 41 gambar dari `contoh/blender/adegan_campuran8.py`, baru pratinjau. Render akhirnya: `python3 contoh/blender/render_akhir.py "Kelas8/IPA/06"`, lalu `node scripts/bangun.js`.
 
 ### IPA 7 · Tanah bagi Kehidupan Berkelanjutan
 

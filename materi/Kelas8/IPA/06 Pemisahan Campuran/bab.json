@@ -1,359 +1,2117 @@
 {
   "title": "Pemisahan Campuran",
-  "summary": "Zat tunggal dan campuran, larutan, koloid, dan suspensi, serta metode pemisahan campuran berdasarkan ukuran, massa, sifat magnet, titik didih, dan kelarutan.",
+  "summary": "Larutan, koloid, dan suspensi, lalu cara memisahkannya: mengayak, menyaring, mengkristalkan, menyuling, menyublim, kromatografi, dan memutar.",
   "status": "lengkap",
+  "versi": 2,
   "lessons": [
     {
       "id": "campuran-larutan-suspensi",
-      "title": "Klasifikasi Campuran: Larutan, Koloid, dan Suspensi",
-      "kind": "artikel",
-      "duration": "6 menit",
+      "title": "Larutan, Koloid, dan Suspensi",
+      "kind": "simulasi",
+      "duration": "10 menit",
+      "ringkas": "Es sirup bening, susu keruh, dan kopi tubruk berampas. Satu senter cukup untuk membedakan ketiganya.",
+      "pola": "sains",
+      "sampul": "gambar/minuman.webp",
+      "skrip": "campuran",
+      "soal": [
+        [
+          1,
+          2,
+          5,
+          12
+        ]
+      ],
       "blocks": [
         {
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Tiga minuman di satu meja"
+        },
+        {
+          "type": "image",
+          "src": "gambar/minuman.webp",
+          "alt": "Meja warung dengan segelas es sirup, segelas susu, secangkir kopi tubruk, dan kaleng kerupuk",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
           "type": "text",
-          "html": "<p><b>Klasifikasi Campuran: Larutan, Koloid, dan Suspensi</b>: Ukuran partikel fase terdispersi, kestabilan, kejernihan, efek Tyndall, dan alasan mengapa campuran dapat dipisahkan secara fisika.</p>"
+          "html": "<p>Es sirup bening sampai ke dasar gelas. Susu putih dan tidak tembus pandang. Kopi tubruk meninggalkan ampas di dasar cangkir.</p>"
         },
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Pemurnian Air Bersih PDAM dan Distilasi Fraksional Minyak Bumi",
-          "html": "<p>Bagaimana air sungai keruh yang bercampur lumpur, pasir, dan bakteri dapat disulap oleh instalasi pengolahan PDAM menjadi air jernih segar yang aman dialirkan ke keran rumahmu? Melalui tahapan koagulasi, filtrasi pasir silika, dan klorinasi!</p><p>Di kilang minyak Pertamina, minyak mentah hitam pekat dipanaskan di menara distilasi fraksional untuk memisahkan bensin, minyak tanah, solar, dan aspal berdasarkan perbedaan titik didih molekulnya: aplikasi nyata dari <b>Pemisahan Campuran dan Sifat Zat</b>.</p>"
+          "type": "tanya",
+          "html": "<p>Mengapa ampas kopi turun ke dasar, sedangkan gula dan susu tidak?</p>"
         },
         {
-          "type": "callout",
-          "variant": "sejarah",
-          "title": "Kilas Balik Sejarah: Robert Boyle Meruntuhkan Alkimia Mistis Menjadi Sains Modern",
-          "html": "<div class=\"history-meta\">\n  <span class=\"h-tag\">Tokoh: Robert Boyle & Antoine Lavoisier</span>\n  <span class=\"h-tag\">Tahun: 1661 – 1789 M (Inggris & Prancis)</span>\n  <span class=\"h-tag\">Krisis: Keyakinan alkimia mistis kuno bahwa logam timbal dapat diubah menjadi emas murni dengan mantra dan batu filsuf.</span>\n</div>\n<p>Pada tahun 1661, ilmuwan Irlandia <b>Robert Boyle</b> menerbitkan mahakaryanya <i>The Sceptical Chymist</i>. Boyle dengan tegas menolak teori klasik empat elemen Aristoteles (tanah, air, udara, api) dan mendefinisikan <b>Unsur</b> sebagai zat murni sederhana yang tidak dapat diuraikan lagi menjadi zat lain melalui reaksi kimiawi.</p><p>Boyle menuntut agar setiap klaim kimiawi diuji melalui eksperimen laboratorium kuantitatif yang transparan, mengubah alkimia takhayul menjadi sains kimia empiris modern.</p>"
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Air gula disorot senter"
+        },
+        {
+          "type": "tebak",
+          "id": "senter",
+          "question": "<p>Di ruangan gelap, segelas air gula disorot senter dari kiri. Kamu melihatnya dari depan. Apa yang terlihat di dalam gelas?</p>",
+          "options": [
+            "berkas cahaya yang terang",
+            "hampir tidak ada apa-apa",
+            "airnya menjadi putih"
+          ],
+          "benar": 1,
+          "terbukti": "Gula yang larut terlalu kecil untuk membelokkan cahaya ke matamu.",
+          "meleset": "Cahayanya lewat begitu saja. Gula yang larut terlalu kecil untuk membelokkan cahaya ke matamu."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Tiga gelas di ruang gelap",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "senter",
+          "title": "Uji tiga campuran",
+          "caption": "<p>Gelas pertama berisi gula, gelas kedua susu, dan gelas ketiga lumpur. Uji dengan tiga cara.</p>",
+          "misi": [
+            {
+              "k": "senter",
+              "t": "Sorot ketiga gelas dengan senter"
+            },
+            {
+              "k": "endap",
+              "t": "Diamkan ketiganya selama 1 jam"
+            },
+            {
+              "k": "saring",
+              "t": "Saring ketiganya"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Yang membedakan adalah ukuran butirnya"
         },
         {
           "type": "callout",
           "variant": "definisi",
-          "title": "Definisi Konseptual: Materi, Perubahan Fisika-Kimia & Metode Pemisahan",
-          "html": "<p><b>Materi:</b> Segala sesuatu yang memiliki massa inersia dan menempati volume ruang tertentu.</p><p><b>Perubahan Fisika:</b> Perubahan yang hanya mengubah wujud, bentuk, atau ukuran materi tanpa menghasilkan zat baru (contoh: es mencair, pelarutan garam dapur).</p><p><b>Perubahan Kimia (Reaksi Kimia):</b> Perubahan materi yang menghasilkan zat baru dengan komposisi dan sifat kimia berbeda, disertai perubahan warna, pembentukan gas, endapan, atau perubahan kalor.</p>"
+          "title": "Zat tunggal dan campuran",
+          "html": "<ul><li><b>Zat tunggal</b> hanya berisi satu jenis zat, yaitu unsur atau senyawa.</li><li><b>Campuran</b> berisi dua zat atau lebih yang masih bisa dipisahkan tanpa mengubah zatnya.</li></ul>"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 110\" role=\"img\" aria-label=\"Gulungan kawat tembaga, semangkuk gula, gembok kuningan, dan bongkahan beton\"><text x=\"46\" y=\"104\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">tembaga</text><text x=\"135\" y=\"104\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">gula</text><text x=\"225\" y=\"104\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">kuningan</text><text x=\"317\" y=\"104\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">beton</text></svg>",
+          "src": "gambar/zat.webp",
+          "ukuran": [
+            720,
+            220
+          ],
+          "caption": "Tembaga dan gula adalah zat tunggal. Kuningan dan beton adalah campuran."
+        },
+        {
+          "type": "text",
+          "html": "<table><thead><tr><th>Benda</th><th>Isinya</th><th>Termasuk</th></tr></thead><tbody><tr><td>Tembaga</td><td>tembaga saja</td><td><b>unsur</b>, tidak bisa diurai menjadi zat lain</td></tr><tr><td>Gula</td><td>karbon, hidrogen, dan oksigen yang menyatu</td><td><b>senyawa</b>, sifatnya beda dari unsur penyusunnya</td></tr><tr><td>Kuningan</td><td>tembaga dan seng, tercampur rata</td><td>campuran <b>serbasama</b> (homogen)</td></tr><tr><td>Beton</td><td>semen, pasir, dan kerikil</td><td>campuran <b>serbaneka</b> (heterogen)</td></tr></tbody></table>\n<p>Campuran dengan air dibedakan lagi menurut ukuran butir di dalamnya.</p>"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 192\" role=\"img\" aria-label=\"Garis ukuran butir: larutan di bawah 1 nanometer, koloid 1 nanometer sampai 1 mikrometer, suspensi lebih besar dari 1 mikrometer. Lubang kertas saring 11 mikrometer dan tebal rambut 70 mikrometer ada di daerah suspensi\"><rect x=\"17.5\" y=\"44\" width=\"44\" height=\"50\" rx=\"8\" fill=\"var(--w-d)\" opacity=\".16\"/><text x=\"14\" y=\"32\" text-anchor=\"start\" font-size=\"16\" font-weight=\"800\" fill=\"var(--w-d)\">larutan</text><rect x=\"64.5\" y=\"44\" width=\"138\" height=\"50\" rx=\"8\" fill=\"var(--w-j)\" opacity=\".16\"/><text x=\"133.5\" y=\"32\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"var(--w-j)\">koloid</text><rect x=\"205.5\" y=\"44\" width=\"138\" height=\"50\" rx=\"8\" fill=\"var(--w-s)\" opacity=\".16\"/><text x=\"274.5\" y=\"32\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"var(--w-s)\">suspensi</text><circle cx=\"23\" cy=\"56\" r=\"0.9\" fill=\"var(--w-d)\"/><circle cx=\"39\" cy=\"56\" r=\"0.9\" fill=\"var(--w-d)\"/><circle cx=\"55\" cy=\"56\" r=\"0.9\" fill=\"var(--w-d)\"/><circle cx=\"28\" cy=\"69\" r=\"0.9\" fill=\"var(--w-d)\"/><circle cx=\"44\" cy=\"69\" r=\"0.9\" fill=\"var(--w-d)\"/><circle cx=\"60\" cy=\"69\" r=\"0.9\" fill=\"var(--w-d)\"/><circle cx=\"23\" cy=\"82\" r=\"0.9\" fill=\"var(--w-d)\"/><circle cx=\"39\" cy=\"82\" r=\"0.9\" fill=\"var(--w-d)\"/><circle cx=\"55\" cy=\"82\" r=\"0.9\" fill=\"var(--w-d)\"/><circle cx=\"76\" cy=\"56\" r=\"1.5\" fill=\"var(--w-j)\"/><circle cx=\"84\" cy=\"80\" r=\"1.5\" fill=\"var(--w-j)\"/><circle cx=\"98\" cy=\"64\" r=\"1.8\" fill=\"var(--w-j)\"/><circle cx=\"112\" cy=\"83\" r=\"2\" fill=\"var(--w-j)\"/><circle cx=\"121\" cy=\"55\" r=\"2.2\" fill=\"var(--w-j)\"/><circle cx=\"137\" cy=\"74\" r=\"2.5\" fill=\"var(--w-j)\"/><circle cx=\"152\" cy=\"58\" r=\"2.8\" fill=\"var(--w-j)\"/><circle cx=\"168\" cy=\"80\" r=\"3.1\" fill=\"var(--w-j)\"/><circle cx=\"184\" cy=\"60\" r=\"3.4\" fill=\"var(--w-j)\"/><circle cx=\"76\" cy=\"72\" r=\"1.3\" fill=\"var(--w-j)\"/><circle cx=\"194\" cy=\"81\" r=\"3.6\" fill=\"var(--w-j)\"/><circle cx=\"218\" cy=\"60\" r=\"4.4\" fill=\"var(--w-s)\"/><circle cx=\"222\" cy=\"81\" r=\"4.6\" fill=\"var(--w-s)\"/><circle cx=\"243\" cy=\"69\" r=\"6\" fill=\"var(--w-s)\"/><circle cx=\"268\" cy=\"72\" r=\"8.5\" fill=\"var(--w-s)\"/><circle cx=\"295\" cy=\"69\" r=\"11\" fill=\"var(--w-s)\"/><circle cx=\"326\" cy=\"69\" r=\"14\" fill=\"var(--w-s)\"/><line x1=\"16\" y1=\"106\" x2=\"345\" y2=\"106\" stroke=\"var(--ink)\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"16\" y1=\"104\" x2=\"16\" y2=\"108\" stroke=\"var(--ink)\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"63\" y1=\"102\" x2=\"63\" y2=\"111\" stroke=\"var(--ink)\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"110\" y1=\"104\" x2=\"110\" y2=\"108\" stroke=\"var(--ink)\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"157\" y1=\"104\" x2=\"157\" y2=\"108\" stroke=\"var(--ink)\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"204\" y1=\"102\" x2=\"204\" y2=\"111\" stroke=\"var(--ink)\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"251\" y1=\"104\" x2=\"251\" y2=\"108\" stroke=\"var(--ink)\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"298\" y1=\"104\" x2=\"298\" y2=\"108\" stroke=\"var(--ink)\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"345\" y1=\"102\" x2=\"345\" y2=\"111\" stroke=\"var(--ink)\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"63\" y=\"128\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">1 nm</text><text x=\"204\" y=\"128\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">1 µm</text><text x=\"349\" y=\"128\" text-anchor=\"end\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">1 mm</text><line x1=\"252.9\" y1=\"108\" x2=\"252.9\" y2=\"146\" stroke=\"var(--muted)\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-dasharray=\"3 4\"/><circle cx=\"252.9\" cy=\"106\" r=\"3.4\" fill=\"var(--ink)\"/><text x=\"258.9\" y=\"160\" text-anchor=\"end\" font-size=\"14\" font-weight=\"700\" fill=\"var(--muted)\">lubang kertas saring 11 µm</text><line x1=\"290.7\" y1=\"108\" x2=\"290.7\" y2=\"169\" stroke=\"var(--muted)\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-dasharray=\"3 4\"/><circle cx=\"290.7\" cy=\"106\" r=\"3.4\" fill=\"var(--ink)\"/><text x=\"354\" y=\"183\" text-anchor=\"end\" font-size=\"14\" font-weight=\"700\" fill=\"var(--muted)\">tebal rambut 70 µm</text></svg>",
+          "caption": "Setiap garis kecil ke kanan berarti sepuluh kali lebih besar. 1 nm adalah sepersejuta milimeter, dan 1&nbsp;µm seperseribu milimeter. Sumber: <a href=\"https://mail.goldbook.iupac.org/terms/view/C01172\">IUPAC</a>, <a href=\"https://www.sigmaaldrich.com/US/en/product/aldrich/wha1001110\">Whatman</a>, <a href=\"https://www.epa.gov/pm-pollution/particulate-matter-pm-basics\">EPA</a>."
+        },
+        {
+          "type": "text",
+          "html": "<table><thead><tr><th></th><th>Larutan</th><th>Koloid</th><th>Suspensi</th></tr></thead><tbody><tr><td>Contoh</td><td>air gula, cuka</td><td>susu, santan</td><td>air lumpur, kopi tubruk</td></tr><tr><td>Disorot senter</td><td>berkasnya tidak terlihat</td><td>berkasnya terlihat</td><td>cahayanya terhalang</td></tr><tr><td>Didiamkan</td><td>tetap</td><td>tetap</td><td>mengendap</td></tr><tr><td>Disaring kertas</td><td>lolos</td><td>lolos</td><td>tertahan</td></tr></tbody></table>\n<p>Butir koloid cukup besar untuk membelokkan cahaya ke segala arah, sehingga berkasnya terlihat dari samping. Gejala ini disebut <a href=\"https://intro.chem.okstate.edu/ChemSource/Solutions/demo2.html\">efek Tyndall</a>.</p>"
+        },
+        {
+          "type": "example",
+          "title": "Botol tanpa label",
+          "question": "<p>Sebuah botol berisi cairan kekuningan. Setelah semalam tidak ada endapan. Saat disaring, kertas saringnya tetap bersih. Saat disorot di ruangan gelap, berkas cahayanya terlihat. Termasuk apa cairan itu?</p>",
+          "steps": [
+            "Tidak mengendap dan lolos dari kertas saring, jadi bukan suspensi.",
+            "Berkas cahayanya terlihat, jadi bukan larutan."
+          ],
+          "answer": "koloid."
+        },
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "Catatan buku",
+          "html": "<p>Halaman 177 memasukkan cat minyak ke suspensi, lalu tabel di halaman 178 memasukkannya ke koloid. Pakai saja ujinya: cat yang lama didiamkan mengendap, jadi kalengnya harus diaduk sebelum dipakai.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Di dunia nyata",
+          "ikon": "globe",
+          "judul": "Butir halus di sekitarmu"
+        },
+        {
+          "type": "nyata",
+          "items": [
+            {
+              "judul": "Tongkat cahaya di kamar",
+              "ikon": "awan-matahari",
+              "html": "<p>Sinar matahari yang masuk lewat celah jendela kadang terlihat seperti tongkat. Yang kamu lihat sebenarnya debu halus yang melayang dan membelokkan cahaya itu ke matamu.</p>"
+            },
+            {
+              "judul": "Lumpur yang menunggu laut",
+              "ikon": "gelombang",
+              "html": "<p>Butir lempung sungai begitu halus sehingga sulit mengendap. Begitu bertemu air laut yang asin, butir-butir itu <a href=\"https://www.soest.hawaii.edu/krubin/GG325/lect21.pdf\">menggumpal lalu turun</a>. Itu salah satu sebab lumpur menumpuk di muara.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Cincin emas 18 karat berisi 75% emas. Sisanya perak dan tembaga yang dilebur rata bersamanya. Cincin itu termasuk&nbsp;…</p>",
+          "options": {
+            "A": "unsur",
+            "B": "senyawa",
+            "C": "campuran serbasama",
+            "D": "campuran serbaneka"
+          },
+          "answer": "C",
+          "hint": "Ada berapa zat di cincin itu, dan apakah tersebar rata?",
+          "explanation": "Isinya tiga logam yang tercampur rata, jadi campuran serbasama. Emas murni barulah unsur."
+        },
+        {
+          "type": "check",
+          "question": "<p>Dua gelas sama-sama tampak bening. Satu berisi air garam, satu lagi air yang ditetesi sedikit susu. Cara tercepat membedakannya tanpa mencicipi adalah&nbsp;…</p>",
+          "options": {
+            "A": "menyorotnya dengan senter di ruangan gelap",
+            "B": "mendiamkannya selama satu jam",
+            "C": "menuangnya lewat kertas saring",
+            "D": "memindahkannya ke gelas yang lebih besar"
+          },
+          "answer": "A",
+          "hint": "Uji mana yang hasilnya berbeda untuk larutan dan koloid?",
+          "explanation": "Larutan dan koloid sama-sama tidak mengendap dan sama-sama lolos dari kertas saring. Yang berbeda adalah berkas cahayanya: terlihat di koloid, tidak terlihat di larutan."
+        },
+        {
+          "type": "check",
+          "question": "<p>Di botol obat sirup tertulis \"kocok dahulu sebelum diminum\". Obat seperti itu biasanya&nbsp;…</p>",
+          "options": {
+            "A": "larutan, karena obatnya harus dilarutkan lagi",
+            "B": "koloid, karena berkas cahayanya harus terlihat",
+            "C": "zat tunggal, karena isinya hanya obat",
+            "D": "suspensi, karena obatnya mengendap saat didiamkan"
+          },
+          "answer": "D",
+          "hint": "Apa yang terjadi pada isinya kalau botol itu berdiri lama di lemari?",
+          "explanation": "Butir obatnya cukup besar untuk turun ke dasar. Botolnya dikocok supaya obatnya tersebar rata lagi dan takarannya tepat."
+        }
+      ]
+    },
+    {
+      "id": "melarutkan-zat",
+      "title": "Melarutkan Zat",
+      "kind": "simulasi",
+      "duration": "13 menit",
+      "ringkas": "Gula di es teh sering tertinggal di dasar gelas. Apakah gula itu tidak bisa larut, atau hanya lambat?",
+      "pola": "sains",
+      "sampul": "gambar/es-teh.webp",
+      "skrip": "campuran",
+      "soal": [
+        [
+          7,
+          11
+        ]
+      ],
+      "blocks": [
+        {
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Gula yang tertinggal"
+        },
+        {
+          "type": "image",
+          "src": "gambar/es-teh.webp",
+          "alt": "Segelas teh panas yang beruap dan segelas es teh dengan gula menumpuk di dasarnya",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Kedua gelas ini diberi gula sama banyak pada saat yang sama. Di teh panas gulanya sudah habis. Di es teh gulanya masih menumpuk.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Apakah gula di es teh tidak bisa larut, atau hanya lambat?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Ditimbang sebelum dan sesudah"
+        },
+        {
+          "type": "tebak",
+          "id": "massa",
+          "question": "<p>Segelas air dan sesendok garam ditimbang bersama. Garamnya lalu dimasukkan dan diaduk sampai tidak kelihatan lagi. Angka timbangannya&nbsp;…</p>",
+          "options": [
+            "turun",
+            "tetap",
+            "naik"
+          ],
+          "benar": 1,
+          "terbukti": "Tidak ada yang hilang. Garamnya hanya terpecah menjadi terlalu kecil untuk dilihat.",
+          "meleset": "Angkanya tetap. Garamnya tidak hilang, hanya terpecah menjadi terlalu kecil untuk dilihat."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Cepat larut dan banyak yang larut",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "larut",
+          "title": "Lomba melarutkan gula",
+          "caption": "<p>Ubah satu hal saja setiap kali mencoba. Waktunya angka contoh.</p>",
+          "misi": [
+            {
+              "k": "bentuk",
+              "t": "Bandingkan dua bentuk gula pada suhu yang sama"
+            },
+            {
+              "k": "suhu",
+              "t": "Bandingkan dua suhu dengan bentuk gula yang sama"
+            },
+            {
+              "k": "kilat",
+              "t": "Larutkan gula dalam waktu kurang dari 10 detik"
+            }
+          ]
+        },
+        {
+          "type": "alat",
+          "nama": "timbang",
+          "title": "Garam di atas timbangan",
+          "caption": "<p>Tambahkan garam sedikit demi sedikit. Aduk setiap kali, lalu baca timbangannya.</p>",
+          "misi": [
+            {
+              "k": "tetap",
+              "t": "Larutkan garam sampai habis, lalu baca timbangannya"
+            },
+            {
+              "k": "jenuh",
+              "t": "Tambah terus sampai ada garam yang tidak mau larut"
+            },
+            {
+              "k": "panas",
+              "t": "Cari batasnya untuk air 80&nbsp;°C"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Dua pertanyaan yang berbeda"
+        },
+        {
+          "type": "text",
+          "html": "<p>Gula disebut <b>zat terlarut</b>, dan air disebut <b>pelarut</b>. Setelah tercampur rata, keduanya menjadi <b>larutan</b>.</p>"
         },
         {
           "type": "callout",
           "variant": "rumus",
-          "title": "Formulasi Utama Massa Jenis & Pemisahan Zat",
-          "html": "<div class=\"fc-display\">\n\\[ \\rho = \\frac{m}{V}, \\qquad \\%\\text{Massa Komponen} = \\frac{m_{\\text{zat}}}{m_{\\text{total}}} \\times 100\\%, \\qquad \\Sigma m_{\\text{reaktan}} = \\Sigma m_{\\text{produk}} \\]\n</div>\n<table class=\"var-table\">\n  <thead><tr><th>Simbol</th><th>Besaran / Keterangan</th><th>Satuan / Domain</th></tr></thead>\n  <tbody>\n    <tr><td class=\"sym\">\\(\\rho\\)</td><td>Massa jenis kerapatan materi</td><td class=\"unit\">\\(\\text{kg/m}^3 \\text{ atau g/cm}^3\\)</td></tr>\n    <tr><td class=\"sym\"><i>m</i></td><td>Massa materi zat yang ditimbang</td><td class=\"unit\">\\(\\text{kilogram (kg) atau gram (g)}\\)</td></tr>\n    <tr><td class=\"sym\"><i>V</i></td><td>Volume ruang yang ditempati materi</td><td class=\"unit\">\\(\\text{m}^3 \\text{ atau cm}^3 \\text{ (mL)}\\)</td></tr>\n    <tr><td class=\"sym\">\\(m_{\\text{zat}}, m_{\\text{total}}\\)</td><td>Massa zat terlarut dan massa campuran total</td><td class=\"unit\">\\(\\text{gram (g)}\\)</td></tr>\n  </tbody>\n</table>\n<p style=\"margin-top:10px;\"><small><b>Catatan Kunci:</b> Pemisahan filtrasi memisahkan zat berdasarkan perbedaan ukuran partikel, sedangkan distilasi memisahkan cairan berdasarkan perbedaan titik didih komponen.</small></p>"
-        },
-        {
-          "type": "text",
-          "html": "<p><b>Campuran homogen</b>: komponennya tercampur merata sehingga setiap bagian sama (larutan gula, udara). <b>Campuran heterogen</b>: komponennya tidak merata dan masih dapat dibedakan (air dan pasir, minyak dan air).</p>"
-        },
-        {
-          "type": "text",
-          "html": "<table><tr><th></th><th>Larutan</th><th>Koloid</th><th>Suspensi</th></tr><tr><td>Jenis</td><td>homogen</td><td>tampak homogen</td><td>heterogen</td></tr><tr><td>Ukuran partikel</td><td>sangat kecil</td><td>sedang</td><td>besar</td></tr><tr><td>Didiamkan</td><td>tidak mengendap</td><td>tidak/lama mengendap</td><td>mengendap</td></tr><tr><td>Disaring kertas saring</td><td>tidak dapat</td><td>tidak dapat</td><td>dapat</td></tr><tr><td>Disinari (efek Tyndall)</td><td>tembus, berkas tidak tampak</td><td>berkas cahaya tampak</td><td>keruh</td></tr><tr><td>Contoh</td><td>air gula, air garam, sirup</td><td>susu, santan, tinta, kabut</td><td>air dan pasir, air kopi tubruk</td></tr></table>"
-        },
-        {
-          "type": "check",
-          "question": "Campuran minyak dan air paling tepat dipisahkan dengan ....",
-          "options": {
-            "A": "penyaringan",
-            "B": "corong pisah",
-            "C": "evaporasi",
-            "D": "magnet"
-          },
-          "answer": "B",
-          "hint": "Keduanya cair dan tidak bercampur.",
-          "explanation": "Air yang lebih rapat berada di bawah dan dikeluarkan melalui keran corong pisah."
+          "title": "Massa larutan",
+          "html": "\\[m_{\\text{larutan}} = m_{\\text{pelarut}} + m_{\\text{terlarut}}\\]\n<p>Massanya tetap, walaupun zat terlarutnya tidak kelihatan lagi.</p>"
         },
         {
           "type": "example",
-          "title": "Contoh Terpandu: Pemecahan Masalah Klasifikasi Campuran: Larutan, Kolo",
-          "question": "<p>Diberikan permasalahan terkait konsep Klasifikasi Campuran: Larutan, Koloid, dan Suspensi. Bagaimanakah langkah analisis yang sistematis dan benar untuk memecahkan persoalan ini?</p>",
+          "title": "Garam di air laut",
+          "question": "<p>Setiap 1.000&nbsp;g air laut mengandung sekitar <a href=\"https://oceanservice.noaa.gov/facts/whysalty.html\">35&nbsp;g garam</a>. Berapa gram airnya, dan berapa persen garamnya?</p>",
           "steps": [
-            "Langkah 1 (Identifikasi Informasi): Tuliskan seluruh besaran atau variabel yang diketahui dari soal dan tetapkan target yang dicari.",
-            "Langkah 2 (Pilih Prinsip / Rumus Kunci): Gunakan persamaan Formulasi Pelaporan Hasil Pengukuran Ilmiah yang menghubungkan variabel-variabel tersebut.",
-            "Langkah 3 (Substitusi dan Komputasi): Masukkan nilai-nilai numerik ke dalam persamaan dan lakukan perhitungan aljabar secara cermat.",
-            "Langkah 4 (Evaluasi Fisis / Matematis): Verifikasi kebenaran satuan dan pastikan hasil akhir masuk akal secara logika nalar."
+            "Massa air: \\(1.000 - 35 = 965\\) g.",
+            "Kadar garam: \\(\\dfrac{35}{1.000} \\times 100\\% = 3{,}5\\%\\)."
           ],
-          "answer": "Dengan menerapkan prinsip dasar Definisi Konseptual: Nilai Skala Terkecil & Ketidakpastian Pengukuran, solusi diperoleh secara terstruktur dan tepat."
+          "answer": "965&nbsp;g air, dengan kadar garam 3,5%."
+        },
+        {
+          "type": "text",
+          "html": "<p>Seberapa <b>cepat</b> zat larut dan seberapa <b>banyak</b> yang bisa larut adalah dua hal yang berbeda.</p>\n<table><thead><tr><th></th><th>Kecepatan melarut</th><th>Kelarutan</th></tr></thead><tbody><tr><td>Artinya</td><td>berapa lama sampai habis</td><td>berapa banyak yang sanggup larut</td></tr><tr><td>Dipengaruhi</td><td>suhu, ukuran butir, dan adukan</td><td>suhu, jenis zat, dan jenis pelarut</td></tr><tr><td>Contohnya</td><td>gula halus lebih cepat larut daripada gula batu</td><td>100&nbsp;g air 20&nbsp;°C sanggup melarutkan <a href=\"https://sigmaaldrich.com/support/calculators-and-apps/solubility-table-compounds-water-temperature\">35,8&nbsp;g garam</a></td></tr></tbody></table>\n<p>Larutan yang sudah tidak sanggup melarutkan lagi disebut <b>larutan jenuh</b>. Gula di es teh belum sampai ke sana. Pada 25&nbsp;°C, 100&nbsp;mL air sanggup melarutkan <a href=\"https://www.alloprof.qc.ca/en/students/vl/sciences/solubility-s1018\">sekitar 190&nbsp;g gula</a>. Jadi gulanya hanya lambat: aduk saja.</p>"
+        },
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "Catatan buku",
+          "html": "<ul><li>Halaman 175 menyebut larutan pekat sudah tidak dapat melarutkan lagi. Itu ciri larutan jenuh. Larutan pekat berisi banyak zat terlarut, tetapi mungkin masih bisa ditambah.</li><li>Halaman 175–177 menulis bahwa luas permukaan memengaruhi kelarutan. Yang dipengaruhinya adalah kecepatan melarut.</li><li>Halaman 174 menyebut karamel sebagai larutan jenuh. Karamel adalah gula yang <a href=\"https://annex.exploratorium.edu/cooking/candy/caramels-story.html\">terurai karena panas</a>.</li></ul>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Di dunia nyata",
+          "ikon": "globe",
+          "judul": "Gas juga bisa larut"
+        },
+        {
+          "type": "nyata",
+          "items": [
+            {
+              "judul": "Ikan di kolam yang panas",
+              "ikon": "tetes",
+              "html": "<p>Oksigen larut di air, dan ikan bernapas dengannya. Makin hangat airnya, <a href=\"https://www.usgs.gov/special-topics/water-science-school/science/dissolved-oxygen-and-water\">makin sedikit oksigen</a> yang bisa larut. Karena itu ikan di kolam dangkal bisa kehabisan napas saat cuaca panas.</p>"
+            },
+            {
+              "judul": "Soda hangat menyembur",
+              "ikon": "gelas",
+              "html": "<p>Gelembung soda adalah karbon dioksida yang tadinya larut. Di minuman yang hangat, gas itu lebih mudah keluar. Karena itu botol yang hangat menyembur lebih hebat saat dibuka.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Dua gelas berisi air 200&nbsp;mL. Gelas pertama diberi 10&nbsp;g gula batu, gelas kedua 10&nbsp;g gula halus. Keduanya diaduk sampai semua gulanya habis. Rasanya&nbsp;…</p>",
+          "options": {
+            "A": "gelas kedua lebih manis, karena gulanya lebih halus",
+            "B": "sama manis, karena gula yang larut sama banyak",
+            "C": "gelas pertama lebih manis, karena butirnya lebih besar",
+            "D": "gelas pertama lebih manis, karena diaduk lebih lama"
+          },
+          "answer": "B",
+          "hint": "Yang berbeda hanya waktunya. Berapa gram gula di setiap gelas pada akhirnya?",
+          "explanation": "Gula halus lebih cepat habis, tetapi jumlahnya sama-sama 10&nbsp;g di 200&nbsp;mL air. Manisnya ditentukan banyaknya gula yang larut."
+        },
+        {
+          "type": "check",
+          "question": "<p>Larutan garam 20&nbsp;°C sudah jenuh. Kamu memasukkan 5&nbsp;g garam lagi, lalu mengaduknya selama satu jam. Garam itu&nbsp;…</p>",
+          "options": {
+            "A": "larut, karena diaduk sangat lama",
+            "B": "larut separuhnya",
+            "C": "tetap ada di dasar",
+            "D": "menguap bersama airnya"
+          },
+          "answer": "C",
+          "hint": "Mengaduk memengaruhi kecepatan melarut atau kelarutan?",
+          "explanation": "Larutan jenuh sudah menampung garam sebanyak yang ia sanggup. Mengaduk hanya mempercepat, tidak menambah banyaknya yang bisa larut."
+        },
+        {
+          "type": "check",
+          "question": "<p>Sirup dibuat dari 300&nbsp;g air dan 450&nbsp;g gula. Massa sirup dan kadar gulanya adalah&nbsp;…</p>",
+          "options": {
+            "A": "750&nbsp;g dan 40%",
+            "B": "750&nbsp;g dan 60%",
+            "C": "300&nbsp;g dan 60%",
+            "D": "450&nbsp;g dan 40%"
+          },
+          "answer": "B",
+          "hint": "Kadar gula dihitung dari massa sirupnya, bukan dari massa airnya.",
+          "explanation": "Massa sirup \\(300 + 450 = 750\\) g. Kadar gulanya \\(\\dfrac{450}{750} \\times 100\\% = 60\\%\\)."
         }
       ]
     },
     {
       "id": "filtrasi-penyaringan",
-      "title": "Filtrasi (Penyaringan): Prinsip Ukuran Partikel",
-      "kind": "artikel",
-      "duration": "2 menit",
+      "title": "Mengayak, Memakai Magnet, dan Menyaring",
+      "kind": "simulasi",
+      "duration": "12 menit",
+      "ringkas": "Tukang memisahkan pasir dari kerikil tanpa memungutnya satu per satu. Kuncinya, cari satu sifat yang berbeda.",
+      "pola": "sains",
+      "sampul": "gambar/ayakan.webp",
+      "skrip": "campuran",
+      "soal": [
+        [
+          3,
+          6,
+          19,
+          20
+        ]
+      ],
       "blocks": [
         {
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Sekali lempar, langsung terpisah"
+        },
+        {
+          "type": "image",
+          "src": "gambar/ayakan.webp",
+          "alt": "Pekerja melempar pasir bercampur kerikil ke ayakan kawat yang dipasang miring",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
           "type": "text",
-          "html": "<table><tr><th>Metode</th><th>Dasar pemisahan</th><th>Contoh</th></tr><tr><td>Dekantasi</td><td>zat padat berat mengendap; cairan dituang perlahan</td><td>air dan kerikil</td></tr><tr><td>Pengayakan dan penyaringan (filtrasi)</td><td>ukuran partikel; partikel besar tertahan saringan</td><td>mengayak pasir, menyaring kopi, penjernihan air</td></tr><tr><td>Sentrifugasi</td><td>massa partikel; diputar cepat sehingga partikel berat ke dasar</td><td>memisahkan sel darah dari plasma, pengering mesin cuci</td></tr><tr><td>Pemisahan magnetis</td><td>sifat magnet</td><td>serbuk besi dari pasir, memilah sampah logam</td></tr></table>"
+          "html": "<p>Pasirnya tembus ke belakang ayakan. Kerikilnya meluncur ke depan. Tidak ada yang perlu dipungut satu per satu.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Apa yang harus diketahui dulu sebelum memisahkan sebuah campuran?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Dua koin dan satu magnet"
+        },
+        {
+          "type": "tebak",
+          "id": "koin",
+          "question": "<p>Magnet didekatkan ke koin Rp500 dan koin Rp1.000 keluaran 2016. Keduanya logam berwarna perak. Mana yang tertarik?</p>",
+          "options": [
+            "keduanya, karena sama-sama logam",
+            "hanya koin Rp500",
+            "hanya koin Rp1.000"
+          ],
+          "benar": 2,
+          "terbukti": "Koin Rp1.000 terbuat dari baja, koin Rp500 dari aluminium. Tidak semua logam tertarik magnet.",
+          "meleset": "Hanya koin Rp1.000, karena terbuat dari baja. Koin Rp500 dari aluminium, dan aluminium tidak tertarik."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Pilih lubangnya, lalu pilih bendanya",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "ayak",
+          "title": "Ayakan di dapur",
+          "caption": "<p>Butir yang lebih kecil dari lubangnya jatuh ke nampan. Ukuran butirnya angka contoh.</p>",
+          "misi": [
+            {
+              "k": "jagung",
+              "t": "Pisahkan biji jagung dari tiga bahan lainnya"
+            },
+            {
+              "k": "tepung",
+              "t": "Pisahkan tepung dari tiga bahan lainnya"
+            },
+            {
+              "k": "hijau",
+              "t": "Dapatkan kacang hijau saja, dengan dua kali mengayak"
+            }
+          ]
+        },
+        {
+          "type": "alat",
+          "nama": "magnet",
+          "title": "Tertarik atau tidak?",
+          "caption": "<p>Bahan koinnya menurut <a href=\"https://www.bi.go.id/id/rupiah/gambar-uang/Detail-Uang.aspx?Bahan=Logam&amp;ID=1\">Bank Indonesia</a>.</p>",
+          "misi": [
+            {
+              "k": "empat",
+              "t": "Temukan keempat benda yang tertarik magnet"
+            },
+            {
+              "k": "koin",
+              "t": "Uji kedua koinnya"
+            },
+            {
+              "k": "logam",
+              "t": "Temukan tiga logam yang tidak tertarik"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Cari satu sifat yang berbeda"
+        },
+        {
+          "type": "text",
+          "html": "<p>Setiap cara memisahkan campuran memanfaatkan satu sifat yang tidak sama.</p>\n<table><thead><tr><th>Cara</th><th>Sifat yang berbeda</th><th>Contohnya</th></tr></thead><tbody><tr><td>Mengayak</td><td>ukuran butir padatan</td><td>kerikil dan pasir</td></tr><tr><td>Memakai magnet</td><td>tertarik magnet atau tidak</td><td>paku dan serbuk gergaji</td></tr><tr><td>Menyaring (<b>filtrasi</b>)</td><td>ukuran butir di dalam cairan</td><td>ampas dan air kopi</td></tr></tbody></table>"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 240\" role=\"img\" aria-label=\"Air lumpur dituang ke corong berlapis kertas saring. Lumpurnya tertahan sebagai residu, airnya menetes ke gelas sebagai filtrat\"><text x=\"196\" y=\"16\" text-anchor=\"start\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">air lumpur</text><line x1=\"180\" y1=\"6\" x2=\"180\" y2=\"32\" stroke=\"var(--w-j)\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><polygon points=\"180,40 175.5,31 184.5,31\" fill=\"var(--w-j)\"/><line x1=\"217\" y1=\"54\" x2=\"248\" y2=\"46\" stroke=\"var(--muted)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"253\" y=\"51\" text-anchor=\"start\" font-size=\"14\" font-weight=\"800\" fill=\"var(--ink)\">kertas saring</text><line x1=\"196\" y1=\"78\" x2=\"248\" y2=\"80\" stroke=\"var(--muted)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"253\" y=\"85\" text-anchor=\"start\" font-size=\"14\" font-weight=\"800\" fill=\"var(--ink)\">residu</text><text x=\"253\" y=\"102\" text-anchor=\"start\" font-size=\"13\" font-weight=\"700\" fill=\"var(--muted)\">yang tertahan</text><line x1=\"214\" y1=\"184\" x2=\"248\" y2=\"176\" stroke=\"var(--muted)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"253\" y=\"181\" text-anchor=\"start\" font-size=\"14\" font-weight=\"800\" fill=\"var(--ink)\">filtrat</text><text x=\"253\" y=\"198\" text-anchor=\"start\" font-size=\"13\" font-weight=\"700\" fill=\"var(--muted)\">yang lolos</text></svg>",
+          "src": "gambar/saringan.webp",
+          "ukuran": [
+            720,
+            480
+          ],
+          "caption": "Lumpur lebih besar dari lubang kertas saring, jadi tertahan. Airnya lolos."
+        },
+        {
+          "type": "text",
+          "html": "<p>Kertas saring laboratorium menahan butir yang lebih besar dari sekitar <a href=\"https://www.sigmaaldrich.com/US/en/product/aldrich/wha1001110\">11 mikrometer</a>. Gula, garam, dan sebagian besar kuman lebih kecil dari itu. Karena itu, air yang sudah disaring sampai jernih tetap harus direbus sebelum diminum.</p>"
+        },
+        {
+          "type": "example",
+          "title": "Memilah biji kopi",
+          "question": "<p>Mesin pemilah kopi memakai <a href=\"https://epublikasi.pertanian.go.id/berkala/wartabun/article/download/3666/3733\">tiga ayakan bertingkat</a>. Lubangnya 7,5&nbsp;mm di atas, 6,5&nbsp;mm di tengah, dan 5,5&nbsp;mm di bawah. Di mana biji selebar 7&nbsp;mm tertahan?</p>",
+          "steps": [
+            "Ayakan atas: 7&nbsp;mm lebih kecil dari 7,5&nbsp;mm, jadi bijinya lolos.",
+            "Ayakan tengah: 7&nbsp;mm lebih besar dari 6,5&nbsp;mm, jadi bijinya tertahan."
+          ],
+          "answer": "di ayakan tengah. Biji yang lebih kecil dari 5,5&nbsp;mm lolos dari ketiganya."
         },
         {
           "type": "callout",
-          "variant": "info",
-          "title": "Konsep Esensial",
-          "html": "<p>Filtrat vs residu, media filter (kertas saring, pasir, karbon aktif), dan teknologi penyaringan air bersih sederhana.</p>"
+          "variant": "tips",
+          "title": "Lapisan kasar lebih dulu",
+          "html": "<p>Saringan air biasanya berlapis. Kerikil di depan menahan daun dan ranting, pasir di belakangnya menahan lumpur. Kalau dibalik, lapisan yang halus cepat tersumbat.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Di dunia nyata",
+          "ikon": "globe",
+          "judul": "Rongsokan yang memilah diri"
+        },
+        {
+          "type": "nyata",
+          "items": [
+            {
+              "judul": "Kaleng baja diangkat magnet",
+              "ikon": "magnet",
+              "html": "<p>Di tempat daur ulang, magnet besar mengangkat kaleng baja dari tumpukan rongsokan. Kaleng aluminium tertinggal bersama plastik dan kaca.</p>"
+            },
+            {
+              "judul": "Kaleng aluminium dilontarkan",
+              "ikon": "gir",
+              "html": "<p>Magnet yang berputar cepat menimbulkan <a href=\"https://doitpoms.ac.uk/tlplib/recycling-metals/eddy_current.php\">arus pusar</a> di dalam aluminium. Arus itu membuat kalengnya terlempar ke depan, sedangkan plastik jatuh begitu saja.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Berikut yang termasuk senyawa adalah ....",
+          "question": "<p>Air laut yang agak keruh disaring dengan kertas saring. Filtratnya&nbsp;…</p>",
           "options": {
-            "A": "besi",
-            "B": "oksigen",
-            "C": "air (H₂O)",
-            "D": "udara"
+            "A": "jernih, tetapi tetap asin",
+            "B": "jernih dan tawar",
+            "C": "tetap keruh, tetapi tawar",
+            "D": "tetap keruh dan asin"
           },
-          "answer": "C",
-          "hint": "Senyawa tersusun atas dua unsur atau lebih.",
-          "explanation": "Air tersusun atas hidrogen dan oksigen. Besi dan oksigen unsur; udara campuran."
+          "answer": "A",
+          "hint": "Bandingkan ukuran butir lumpur dan garam yang larut dengan lubang kertasnya.",
+          "explanation": "Lumpurnya tertahan, jadi airnya jernih. Garam yang larut jauh lebih kecil dari lubang kertas, jadi ikut lolos."
         },
         {
           "type": "check",
-          "question": "Susu termasuk koloid karena ....",
+          "question": "<p>Kelereng kaca dan bola baja yang sama besar tercampur di satu kotak. Cara yang tepat dan alasannya adalah&nbsp;…</p>",
           "options": {
-            "A": "partikelnya mengendap jika didiamkan",
-            "B": "tampak homogen, tidak mengendap, dan menghamburkan berkas cahaya",
-            "C": "dapat dipisahkan dengan kertas saring",
-            "D": "partikelnya sama kecil dengan air"
+            "A": "ayakan, karena bola baja lebih berat",
+            "B": "ayakan, karena ukurannya sama",
+            "C": "kertas saring, karena keduanya padat",
+            "D": "magnet, karena hanya bola baja yang tertarik"
+          },
+          "answer": "D",
+          "hint": "Sifat mana yang sama, dan sifat mana yang berbeda?",
+          "explanation": "Ukurannya sama, jadi ayakan tidak bisa membedakannya. Yang berbeda adalah sifat magnetnya."
+        },
+        {
+          "type": "check",
+          "question": "<p>Dua kaleng minuman tampak mirip. Magnet menempel di kaleng P, tetapi tidak di kaleng Q. Kesimpulan yang tepat adalah&nbsp;…</p>",
+          "options": {
+            "A": "kaleng Q pasti bukan logam",
+            "B": "kaleng P mengandung besi, dan kaleng Q bisa jadi aluminium",
+            "C": "kaleng P lebih berat dari kaleng Q",
+            "D": "kedua kaleng terbuat dari bahan yang sama"
           },
           "answer": "B",
-          "hint": "Lihat ciri koloid pada tabel.",
-          "explanation": "Koloid tampak homogen, stabil, dan menunjukkan efek Tyndall."
+          "hint": "Ingat hasil ujimu pada kaleng aluminium dan kawat tembaga.",
+          "explanation": "Magnet menarik besi dan baja. Aluminium dan tembaga juga logam, tetapi tidak tertarik. Jadi tidak tertarik magnet belum tentu bukan logam."
         }
       ]
     },
     {
       "id": "kristalisasi-evaporasi",
-      "title": "Evaporasi dan Kristalisasi: Prinsip Perbedaan Titik Didih dan Kelarutan",
-      "kind": "artikel",
-      "duration": "5 menit",
+      "title": "Menguapkan dan Mengkristalkan",
+      "kind": "simulasi",
+      "duration": "12 menit",
+      "ringkas": "Jadi petani garam selama lima menit. Kapan kristal pertamanya muncul, dan mengapa hujan ditakuti?",
+      "pola": "sains",
+      "sampul": "gambar/tambak.webp",
+      "skrip": "campuran",
+      "soal": [
+        [
+          4
+        ]
+      ],
       "blocks": [
         {
-          "type": "text",
-          "html": "<p>Air sungai yang keruh, udara, susu, dan es teh manis semuanya adalah <b>campuran</b>. Untuk memanfaatkannya, sering kali kita perlu memisahkan komponen-komponennya.</p>"
-        },
-        {
-          "type": "text",
-          "html": "<table><tr><th>Metode</th><th>Dasar pemisahan</th><th>Contoh</th></tr><tr><td>Evaporasi (penguapan)</td><td>pelarut diuapkan, zat terlarut tertinggal</td><td>garam dari air laut di tambak</td></tr><tr><td>Kristalisasi</td><td>zat terlarut membentuk kristal saat larutan jenuh didinginkan atau diuapkan</td><td>gula pasir dari tebu</td></tr><tr><td>Distilasi</td><td>perbedaan titik didih; uap diembunkan kembali</td><td>alkohol dari air, air tawar dari air laut, minyak atsiri</td></tr><tr><td>Kromatografi</td><td>perbedaan kecepatan zat terbawa pelarut</td><td>memisahkan zat warna tinta, uji makanan berpewarna</td></tr><tr><td>Corong pisah</td><td>cairan yang tidak bercampur dengan massa jenis berbeda</td><td>minyak dan air</td></tr><tr><td>Sublimasi</td><td>zat yang dapat menyublim</td><td>kapur barus atau iodin dari pengotornya</td></tr></table>"
-        },
-        {
-          "type": "text",
-          "html": "<table><tr><th>Konsep</th><th>Inti</th></tr><tr><td>Materi</td><td>zat tunggal (unsur, senyawa) dan campuran</td></tr><tr><td>Campuran</td><td>homogen (larutan) dan heterogen (suspensi); koloid di antaranya</td></tr><tr><td>Ukuran/massa/magnet</td><td>dekantasi, penyaringan, sentrifugasi, magnet</td></tr><tr><td>Titik didih/kelarutan</td><td>evaporasi, kristalisasi, distilasi, kromatografi, corong pisah, sublimasi</td></tr></table>"
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Menjemur air laut"
         },
         {
           "type": "image",
-          "src": "gambar/distilasi.svg",
-          "alt": "Rangkaian distilasi: labu dipanaskan, uap mengalir melalui kondensor berpendingin air, distilat ditampung",
-          "width": 600,
-          "caption": "Distilasi memisahkan cairan berdasarkan titik didih."
+          "src": "gambar/tambak.webp",
+          "alt": "Tambak garam dengan petak-petak air dangkal, tumpukan garam putih, dan matahari pagi",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Petani garam mengalirkan air laut ke petak yang dangkal, lalu menunggu matahari bekerja. Airnya menghilang sedikit demi sedikit.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Mengapa garamnya tidak ikut menghilang bersama airnya?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Kristal yang pertama"
+        },
+        {
+          "type": "tebak",
+          "id": "kristal",
+          "question": "<p>Satu petak berisi 100&nbsp;L air laut dijemur berhari-hari. Kapan kristal garam mulai muncul?</p>",
+          "options": [
+            "sejak hari pertama",
+            "saat airnya tinggal separuh",
+            "saat airnya tinggal sekitar sepersepuluh"
+          ],
+          "benar": 2,
+          "terbukti": "Garam sangat mudah larut, jadi airnya harus hampir habis dulu.",
+          "meleset": "Garam sangat mudah larut. Kristalnya baru muncul saat airnya tinggal sekitar <a href=\"https://www.fao.org/4/w3732e/w3732e0q.htm\">sepersepuluh</a>."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Dijemur atau didinginkan",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "tambak",
+          "title": "Satu petak garam",
+          "caption": "<p>Lewati hari demi hari, lalu perhatikan kadar garam di sisa airnya. Laju penguapannya angka contoh.</p>",
+          "misi": [
+            {
+              "k": "asin",
+              "t": "Buat airnya dua kali lebih asin dari air laut"
+            },
+            {
+              "k": "kristal",
+              "t": "Tunggu sampai kristal pertama muncul"
+            },
+            {
+              "k": "hujan",
+              "t": "Turunkan hujan setelah ada kristal"
+            }
+          ]
+        },
+        {
+          "type": "alat",
+          "nama": "dingin",
+          "title": "Dua larutan panas",
+          "caption": "<p>Kedua larutannya sudah jenuh pada 80&nbsp;°C, masing-masing dalam 100&nbsp;g air.</p>",
+          "misi": [
+            {
+              "k": "tawas",
+              "t": "Dapatkan lebih dari 50&nbsp;g kristal tawas"
+            },
+            {
+              "k": "garam",
+              "t": "Dinginkan sampai 20&nbsp;°C, lalu bandingkan kedua gelas"
+            },
+            {
+              "k": "panas",
+              "t": "Larutkan lagi semua kristalnya"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Dua cara mengeluarkan zat terlarut"
+        },
+        {
+          "type": "callout",
+          "variant": "definisi",
+          "title": "Evaporasi dan kristalisasi",
+          "html": "<ul><li><b>Evaporasi</b> menguapkan pelarutnya. Zat terlarut yang tidak ikut menguap tertinggal.</li><li><b>Kristalisasi</b> membuat zat terlarut keluar dari larutan jenuh sebagai kristal. Caranya, airnya dikurangi atau larutannya didinginkan.</li></ul>"
+        },
+        {
+          "type": "text",
+          "html": "<p>Mendinginkan larutan hanya berguna kalau kelarutannya banyak berubah oleh suhu.</p>"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 238\" role=\"img\" aria-label=\"Grafik kelarutan. Tawas naik dari 3 gram pada 0 derajat menjadi 72 gram pada 80 derajat. Garam dapur hampir mendatar, dari 35,6 menjadi 38 gram\"><line x1=\"44\" y1=\"196\" x2=\"338\" y2=\"196\" stroke=\"var(--line-2)\" stroke-width=\"1\" stroke-linecap=\"round\"/><text x=\"38\" y=\"201\" text-anchor=\"end\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">0</text><line x1=\"44\" y1=\"166\" x2=\"338\" y2=\"166\" stroke=\"var(--line-2)\" stroke-width=\"1\" stroke-linecap=\"round\"/><text x=\"38\" y=\"171\" text-anchor=\"end\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">20</text><line x1=\"44\" y1=\"136\" x2=\"338\" y2=\"136\" stroke=\"var(--line-2)\" stroke-width=\"1\" stroke-linecap=\"round\"/><text x=\"38\" y=\"141\" text-anchor=\"end\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">40</text><line x1=\"44\" y1=\"106\" x2=\"338\" y2=\"106\" stroke=\"var(--line-2)\" stroke-width=\"1\" stroke-linecap=\"round\"/><text x=\"38\" y=\"111\" text-anchor=\"end\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">60</text><line x1=\"44\" y1=\"76\" x2=\"338\" y2=\"76\" stroke=\"var(--line-2)\" stroke-width=\"1\" stroke-linecap=\"round\"/><text x=\"38\" y=\"81\" text-anchor=\"end\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">80</text><line x1=\"44\" y1=\"46\" x2=\"338\" y2=\"46\" stroke=\"var(--line-2)\" stroke-width=\"1\" stroke-linecap=\"round\"/><text x=\"38\" y=\"51\" text-anchor=\"end\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">100</text><text x=\"44\" y=\"214\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">0</text><text x=\"104\" y=\"214\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">20</text><text x=\"164\" y=\"214\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">40</text><text x=\"224\" y=\"214\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">60</text><text x=\"284\" y=\"214\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">80</text><text x=\"344\" y=\"214\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">100</text><line x1=\"44\" y1=\"196\" x2=\"338\" y2=\"196\" stroke=\"var(--ink)\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><path d=\"M44 191.6C54 190.8 84 189.6 104 187C124 184.3 144 182.4 164 175.6C184 168.8 204 160.7 224 146.1C244 131.5 269 106.9 284 88C299 69.1 309 41.8 314 32.5\" fill=\"none\" stroke=\"var(--w-j)\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle cx=\"44\" cy=\"191.6\" r=\"3.6\" fill=\"var(--w-j)\"/><circle cx=\"104\" cy=\"187\" r=\"3.6\" fill=\"var(--w-j)\"/><circle cx=\"164\" cy=\"175.6\" r=\"3.6\" fill=\"var(--w-j)\"/><circle cx=\"224\" cy=\"146.1\" r=\"3.6\" fill=\"var(--w-j)\"/><circle cx=\"284\" cy=\"88\" r=\"3.6\" fill=\"var(--w-j)\"/><path d=\"M44 142.6C54 142.6 84 142.5 104 142.3C124 142.1 144 141.7 164 141.4C184 141.1 204 140.8 224 140.4C244 140 269 139.3 284 138.9C299 138.6 309 138.4 314 138.2\" fill=\"none\" stroke=\"var(--w-d)\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle cx=\"44\" cy=\"142.6\" r=\"3.6\" fill=\"var(--w-d)\"/><circle cx=\"104\" cy=\"142.3\" r=\"3.6\" fill=\"var(--w-d)\"/><circle cx=\"164\" cy=\"141.4\" r=\"3.6\" fill=\"var(--w-d)\"/><circle cx=\"224\" cy=\"140.4\" r=\"3.6\" fill=\"var(--w-d)\"/><circle cx=\"284\" cy=\"138.9\" r=\"3.6\" fill=\"var(--w-d)\"/><text x=\"272\" y=\"70\" text-anchor=\"end\" font-size=\"15\" font-weight=\"800\" fill=\"var(--w-j)\">tawas</text><text x=\"56\" y=\"131.5\" text-anchor=\"start\" font-size=\"15\" font-weight=\"800\" fill=\"var(--w-d)\">garam dapur</text><text x=\"44\" y=\"12\" text-anchor=\"start\" font-size=\"13\" font-weight=\"700\" fill=\"var(--muted)\">gram dalam 100 g air</text><text x=\"338\" y=\"232\" text-anchor=\"end\" font-size=\"13\" font-weight=\"700\" fill=\"var(--muted)\">suhu (°C)</text></svg>",
+          "caption": "Tawas cocok didinginkan. Garam dapur hampir tidak terpengaruh suhu, jadi airnya harus diuapkan. Data: <a href=\"https://sigmaaldrich.com/support/calculators-and-apps/solubility-table-compounds-water-temperature\">Sigma-Aldrich</a>."
+        },
+        {
+          "type": "example",
+          "title": "Berapa gram kristalnya?",
+          "question": "<p>Dalam 100&nbsp;g air, kalium nitrat bisa larut 110&nbsp;g pada 60&nbsp;°C dan 32&nbsp;g pada 20&nbsp;°C. Larutan jenuh berisi 200&nbsp;g air didinginkan dari 60&nbsp;°C ke 20&nbsp;°C. Berapa kristal yang keluar?</p>",
+          "steps": [
+            "Pada 60&nbsp;°C terlarut \\(2 \\times 110 = 220\\) g.",
+            "Pada 20&nbsp;°C yang sanggup larut tinggal \\(2 \\times 32 = 64\\) g.",
+            "Sisanya mengkristal: \\(220 - 64 = 156\\) g."
+          ],
+          "answer": "156&nbsp;g kristal."
         },
         {
           "type": "callout",
           "variant": "info",
-          "title": "Zat terlarut tidak hilang",
-          "html": "<p>Gula yang dilarutkan dalam air seolah lenyap, tetapi massanya tetap ada: massa larutan = massa pelarut + massa zat terlarut. Contoh: 200 g air + 20 g gula = 220 g larutan, dan larutannya tetap terasa manis.</p>"
+          "title": "Catatan buku",
+          "html": "<p>Halaman 165 menyebut garis pantai Indonesia terpanjang di dunia. Yang terpanjang adalah Kanada, <a href=\"https://www150.statcan.gc.ca/n1/pub/11-402-x/2012000/chap/geo/geo-eng.htm\">243.042&nbsp;km</a>.</p>"
         },
         {
-          "type": "callout",
-          "variant": "awas",
-          "title": "Kesalahan yang sering terjadi",
-          "html": "<ul><li>Menyaring larutan gula untuk mengambil gulanya (gula ikut lolos).</li><li>Tertukar evaporasi dan distilasi.</li><li>Menganggap zat terlarut hilang saat larut.</li></ul>"
+          "type": "bagian",
+          "nama": "Di dunia nyata",
+          "ikon": "globe",
+          "judul": "Garam gunung dan kristal raksasa"
         },
         {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Mengapa air laut tidak cukup diuapkan saja (evaporasi) jika yang ingin diperoleh adalah air tawarnya?</p>",
-          "steps": [
-            "Evaporasi menguapkan air ke udara sehingga yang tertinggal hanya garam.",
-            "Untuk mendapatkan airnya, uap harus diembunkan kembali di kondensor: itulah distilasi."
-          ],
-          "answer": "gunakan distilasi"
+          "type": "nyata",
+          "items": [
+            {
+              "judul": "Garam dari pegunungan",
+              "ikon": "awan-matahari",
+              "html": "<p>Di Krayan, Kalimantan Utara, garam dibuat <a href=\"https://www.antaranews.com/mata-indonesia/15/eksotisme-garam-tradisional-indonesia\">900&nbsp;m di atas laut</a>. Air asinnya keluar dari mata air, lalu direbus berjam-jam sampai tinggal garamnya.</p>"
+            },
+            {
+              "judul": "Kristal setinggi rumah",
+              "ikon": "penggaris",
+              "html": "<p>Gua Naica di Meksiko menyimpan kristal sepanjang <a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC3179101\">11&nbsp;m</a>. Kristal itu tumbuh sangat pelan, sekitar sejuta tahun. Makin pelan tumbuhnya, makin besar kristalnya.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "title": "Cek Pemahaman",
-          "question": "Metode pemisahan campuran yang paling tepat digunakan untuk memisahkan dan mengidentifikasi zat pewarna makanan sintetis dalam permen berdasarkan perbedaan kecepatan migrasi zat terlarut pada fase diam kertas serap adalah ....",
+          "question": "<p>Sebanyak 10&nbsp;L air laut mengandung 350&nbsp;g garam. Airnya dijemur sampai tinggal 5&nbsp;L, dan belum ada kristal. Garam yang terlarut sekarang&nbsp;…</p>",
           "options": {
-            "A": "Kromatografi kertas",
-            "B": "Distilasi sederhana",
-            "C": "Filtrasi gravitasi",
-            "D": "Sublimasi"
+            "A": "175&nbsp;g, karena airnya tinggal separuh",
+            "B": "350&nbsp;g, dan airnya makin asin",
+            "C": "350&nbsp;g, dan asinnya tetap",
+            "D": "700&nbsp;g, karena airnya makin pekat"
+          },
+          "answer": "B",
+          "hint": "Apakah garam ikut menguap?",
+          "explanation": "Yang menguap hanya airnya. Garamnya tetap 350&nbsp;g, tetapi sekarang berada di 5&nbsp;L air, jadi asinnya dua kali semula."
+        },
+        {
+          "type": "check",
+          "question": "<p>Air laut yang jenuh dan panas didinginkan ke suhu ruang. Garam yang keluar hanya sedikit. Sebabnya&nbsp;…</p>",
+          "options": {
+            "A": "garam ikut menguap saat panas",
+            "B": "garam tidak bisa membentuk kristal",
+            "C": "air dingin melarutkan garam jauh lebih banyak",
+            "D": "kelarutan garam hampir sama pada suhu tinggi dan rendah"
+          },
+          "answer": "D",
+          "hint": "Lihat lagi garis biru pada grafik.",
+          "explanation": "Pada 80&nbsp;°C larut sekitar 38&nbsp;g dan pada 20&nbsp;°C sekitar 36&nbsp;g dalam 100&nbsp;g air. Yang keluar hanya sekitar 2&nbsp;g, jadi garam lebih baik didapat dengan menguapkan airnya."
+        },
+        {
+          "type": "check",
+          "question": "<p>Kamu ingin membuat kristal tawas yang besar untuk pameran sains. Larutan panasnya sebaiknya&nbsp;…</p>",
+          "options": {
+            "A": "didinginkan perlahan tanpa diganggu",
+            "B": "didinginkan cepat di dalam freezer",
+            "C": "ditambah air sampai encer",
+            "D": "disaring berkali-kali"
           },
           "answer": "A",
-          "hint": "Pemisahan zat warna berbasis fase gerak pelarut dan fase diam kertas.",
-          "explanation": "Kromatografi kertas memanfaatkan perbedaan afinitas zat terlarut terhadap fase diam (kertas selulosa) dan kelarutan dalam fase gerak (pelarut/eluen) untuk memisahkan pigmen warna."
+          "hint": "Ingat cerita kristal di gua Naica.",
+          "explanation": "Kristal yang tumbuh perlahan sempat tersusun besar. Kalau didinginkan cepat, yang terbentuk banyak kristal kecil."
         }
       ]
     },
     {
       "id": "distilasi-penyulingan",
-      "title": "Distilasi Sederhana dan Distilasi Bertingkat (Fraksinasi)",
-      "kind": "artikel",
-      "duration": "2 menit",
+      "title": "Distilasi (Penyulingan)",
+      "kind": "simulasi",
+      "duration": "10 menit",
+      "ringkas": "Minyak nilam diambil dari daun kering lewat uapnya. Jalankan alat sulingmu, dan putuskan kapan labunya diganti.",
+      "pola": "sains",
+      "sampul": "gambar/nilam.webp",
+      "skrip": "campuran",
+      "soal": [
+        [
+          8,
+          9,
+          15,
+          17,
+          18
+        ]
+      ],
       "blocks": [
         {
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Minyak wangi dari daun kering"
+        },
+        {
+          "type": "image",
+          "src": "gambar/nilam.webp",
+          "alt": "Ketel berisi daun nilam di atas tungku, pipa uapnya masuk ke bak pendingin, dan minyaknya mengapung di atas air di wadah penampung",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
           "type": "text",
-          "html": "<p>Metode pemisahan dipilih berdasarkan <b>perbedaan sifat</b> komponen campuran: ukuran partikel, massa jenis, sifat magnet, titik didih, atau kelarutan.</p>"
+          "html": "<p>Sekitar <a href=\"https://journal.ipb.ac.id/jurnaltin/article/download/70381/34042/416616\">95% minyak nilam dunia</a> berasal dari Indonesia. Daunnya tidak diperas. Daun kering dikukus 6 sampai 8 jam, lalu uapnya didinginkan.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Bagaimana minyak bisa berpindah dari daun ke botol lewat uap?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Suhu tetesan pertama"
+        },
+        {
+          "type": "tebak",
+          "id": "suhu",
+          "question": "<p>Campuran aseton (titik didih 56&nbsp;°C) dan air (100&nbsp;°C) dipanaskan. Saat tetes pertama jatuh, termometer di jalur uapnya menunjuk&nbsp;…</p>",
+          "options": [
+            "sekitar 100&nbsp;°C",
+            "sekitar 78&nbsp;°C, tepat di tengahnya",
+            "mendekati 56&nbsp;°C"
+          ],
+          "benar": 2,
+          "terbukti": "Aseton lebih mudah menguap, jadi uap yang pertama hampir semuanya aseton.",
+          "meleset": "Mendekati 56&nbsp;°C. Aseton lebih mudah menguap, jadi uap yang pertama hampir semuanya aseton."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Tampung di labu yang tepat",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "suling",
+          "title": "Pisahkan aseton dari air",
+          "caption": "<p>Suhu uapnya tergambar di grafik. Labu pertama harus berisi hampir hanya aseton.</p>",
+          "misi": [
+            {
+              "k": "aseton",
+              "t": "Tampung aseton, lalu ganti labunya sebelum airnya ikut"
+            },
+            {
+              "k": "air",
+              "t": "Tampung airnya di labu kedua"
+            },
+            {
+              "k": "lepas",
+              "t": "Matikan air pendinginnya, lalu lihat ke mana uapnya pergi"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Diuapkan, lalu ditangkap lagi"
         },
         {
           "type": "callout",
-          "variant": "info",
-          "title": "Konsep Esensial",
-          "html": "<p>Prinsip pemisahan berdasarkan perbedaan titik didih volatil; penyulingan minyak bumi, distilasi minyak atsiri.</p>"
+          "variant": "definisi",
+          "title": "Distilasi",
+          "html": "<p><b>Distilasi</b> memisahkan cairan dengan menguapkannya, lalu mengembunkan uapnya di tempat lain. Cairan yang titik didihnya lebih rendah keluar lebih dulu. Cairan hasilnya disebut <b>distilat</b>.</p>"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 270\" role=\"img\" aria-label=\"Alat distilasi. Campuran di labu didih dipanaskan, uapnya melewati termometer lalu pendingin yang dialiri air, dan cairannya menetes sebagai distilat\"><path d=\"M36.4 188A31.4 31.4 0 0 0 34.1 206.6H95.9A31.4 31.4 0 0 0 93.6 188Z\" fill=\"#c79a5e\" opacity=\".5\"/><path d=\"M242.5 259L250 243H282L289.6 259Z\" fill=\"#f0a04a\" opacity=\".6\"/><circle cx=\"272\" cy=\"236\" r=\"2.4\" fill=\"#f0a04a\"/><circle cx=\"52\" cy=\"200\" r=\"2.4\" fill=\"#fff\" opacity=\".8\"/><circle cx=\"63\" cy=\"195\" r=\"2.4\" fill=\"#fff\" opacity=\".8\"/><circle cx=\"74\" cy=\"202\" r=\"2.4\" fill=\"#fff\" opacity=\".8\"/><circle cx=\"58\" cy=\"192\" r=\"2.4\" fill=\"#fff\" opacity=\".8\"/><circle cx=\"82\" cy=\"197\" r=\"2.4\" fill=\"#fff\" opacity=\".8\"/><line x1=\"70\" y1=\"60\" x2=\"94\" y2=\"44\" stroke=\"var(--muted)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"98\" y=\"49\" text-anchor=\"start\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">termometer</text><text x=\"98\" y=\"65\" text-anchor=\"start\" font-size=\"13\" font-weight=\"700\" fill=\"var(--muted)\">mengukur suhu uap</text><line x1=\"168\" y1=\"162\" x2=\"176\" y2=\"108\" stroke=\"var(--muted)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"150\" y=\"102\" text-anchor=\"start\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">pendingin (kondensor)</text><text x=\"119\" y=\"124\" text-anchor=\"end\" font-size=\"13\" font-weight=\"700\" fill=\"var(--w-d)\">air</text><text x=\"119\" y=\"139\" text-anchor=\"end\" font-size=\"13\" font-weight=\"700\" fill=\"var(--w-d)\">keluar</text><text x=\"186\" y=\"244\" text-anchor=\"end\" font-size=\"13\" font-weight=\"700\" fill=\"var(--w-d)\">air masuk</text><line x1=\"96\" y1=\"204\" x2=\"112\" y2=\"209\" stroke=\"var(--muted)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"116\" y=\"214\" text-anchor=\"start\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">labu didih</text><text x=\"66\" y=\"229\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#fff\">pemanas</text><line x1=\"270\" y1=\"248\" x2=\"296\" y2=\"196\" stroke=\"var(--muted)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"286\" y=\"190\" text-anchor=\"start\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">distilat</text></svg>",
+          "src": "gambar/distilasi.webp",
+          "ukuran": [
+            720,
+            540
+          ],
+          "caption": "Ujung termometer sejajar dengan pipa uap, jadi yang diukurnya uap yang akan keluar. Air pendingin masuk dari bawah supaya selubungnya selalu penuh."
+        },
+        {
+          "type": "text",
+          "html": "<p>Menguapkan air laut di tambak dan menyulingnya di labu kelihatan mirip. Bedanya ada pada nasib uapnya.</p>\n<table><thead><tr><th></th><th>Evaporasi</th><th>Distilasi</th></tr></thead><tbody><tr><td>Uapnya</td><td>dibiarkan pergi</td><td>ditangkap dan diembunkan</td></tr><tr><td>Yang dicari</td><td>zat yang tertinggal</td><td>zat yang menguap, atau keduanya</td></tr><tr><td>Dari air laut</td><td>mendapat garam</td><td>mendapat air tawar</td></tr></tbody></table>"
+        },
+        {
+          "type": "example",
+          "title": "Membaca suhu uap",
+          "question": "<p>Saat menyuling aseton dan air, suhu uapnya dicatat. Menit ke-5: 57&nbsp;°C. Menit ke-10: 57&nbsp;°C. Menit ke-15: 59&nbsp;°C. Menit ke-20: 88&nbsp;°C. Menit ke-25: 100&nbsp;°C. Kapan labu penampungnya diganti?</p>",
+          "steps": [
+            "Sampai menit ke-15 suhunya bertahan dekat 56&nbsp;°C. Yang keluar terutama aseton.",
+            "Setelah itu suhunya naik cepat. Asetonnya hampir habis, dan air mulai ikut menguap.",
+            "Pada menit ke-25 suhunya 100&nbsp;°C, jadi yang keluar tinggal air."
+          ],
+          "answer": "sekitar menit ke-15, begitu suhunya mulai naik cepat."
+        },
+        {
+          "type": "bagian",
+          "nama": "Di dunia nyata",
+          "ikon": "globe",
+          "judul": "Dari kilang sampai luar angkasa"
+        },
+        {
+          "type": "nyata",
+          "items": [
+            {
+              "judul": "Menara kilang minyak",
+              "ikon": "api",
+              "html": "<p>Minyak mentah berisi banyak zat dengan titik didih berbeda. Kilang memanaskannya, lalu <a href=\"https://www.eia.gov/todayinenergy/detail.php?id=6970\">menampung hasilnya menurut suhu</a>. Bahan bensin keluar pada suhu paling rendah, solar pada suhu yang lebih tinggi.</p>"
+            },
+            {
+              "judul": "Air minum astronaut",
+              "ikon": "tetes",
+              "html": "<p>Di Stasiun Luar Angkasa Internasional, keringat, uap napas, dan urine diolah menjadi air minum lagi. <a href=\"https://www.nasa.gov/missions/station/iss-research/nasa-achieves-water-recovery-milestone-on-international-space-station\">Sekitar 98%</a> airnya bisa dipakai kembali. Urinenya disuling lebih dulu.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Dua cairan mendidih pada 80&nbsp;°C dan 81&nbsp;°C. Kalau campurannya disuling, hasilnya&nbsp;…</p>",
+          "options": {
+            "A": "terpisah sempurna, karena titik didihnya berbeda",
+            "B": "tidak keluar sama sekali, karena uapnya bereaksi",
+            "C": "sulit terpisah, karena keduanya menguap hampir bersamaan",
+            "D": "cairan 81&nbsp;°C keluar lebih dulu"
+          },
+          "answer": "C",
+          "hint": "Bandingkan dengan aseton dan air. Seberapa jauh beda titik didihnya?",
+          "explanation": "Distilasi bekerja baik kalau titik didihnya jauh berbeda. Dengan selisih 1&nbsp;°C, uap keduanya keluar hampir bersamaan dan tetap bercampur."
+        },
+        {
+          "type": "check",
+          "question": "<p>Seorang siswa hanya membutuhkan garam dari segelas air garam. Cara yang paling sederhana adalah&nbsp;…</p>",
+          "options": {
+            "A": "menguapkan airnya di wadah terbuka",
+            "B": "menyulingnya sampai airnya tertampung",
+            "C": "menyaringnya dengan kertas saring",
+            "D": "mendinginkannya sampai suhu ruang"
+          },
+          "answer": "A",
+          "hint": "Apakah airnya juga dibutuhkan?",
+          "explanation": "Airnya tidak dibutuhkan, jadi uapnya boleh dibiarkan pergi. Alat suling baru diperlukan kalau airnya juga ingin diambil."
+        },
+        {
+          "type": "check",
+          "question": "<p>Saat menyuling, uap keluar deras dari ujung pipa, tetapi hampir tidak ada cairan yang menetes. Perbaikan yang tepat adalah&nbsp;…</p>",
+          "options": {
+            "A": "memperbesar apinya",
+            "B": "mengganti labu penampungnya",
+            "C": "mencabut termometernya",
+            "D": "memeriksa aliran air pendinginnya"
+          },
+          "answer": "D",
+          "hint": "Uapnya sudah ada. Apa yang belum terjadi?",
+          "explanation": "Uapnya belum mengembun, berarti pendinginnya tidak bekerja. Memperbesar api hanya menambah uap yang terbuang."
         }
       ]
     },
     {
       "id": "sublimasi",
-      "title": "Sublimasi: Pemurnian Zat Padat Menyublim",
-      "kind": "artikel",
-      "duration": "2 menit",
+      "title": "Menyublim dan Menghablur",
+      "kind": "simulasi",
+      "duration": "10 menit",
+      "ringkas": "Kapur barus di lemari makin kecil, padahal tidak pernah meleleh. Ke mana perginya?",
+      "pola": "sains",
+      "sampul": "gambar/lemari.webp",
+      "skrip": "pisah",
       "blocks": [
         {
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Kapur barus yang menghilang"
+        },
+        {
+          "type": "image",
+          "src": "gambar/lemari.webp",
+          "alt": "Piring kiri berisi tiga kapur barus baru, piring kanan berisi tiga kapur barus yang sudah mengecil",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Kapur barus di piring kanan sudah tiga bulan di dalam lemari. Ukurannya jauh berkurang, tetapi piringnya tetap kering.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Ke mana perginya bagian yang hilang?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Setelah es keringnya habis"
+        },
+        {
+          "type": "tebak",
+          "id": "kering",
+          "question": "<p>Es kering adalah karbon dioksida padat yang sangat dingin. Sebongkah es kering dibiarkan di cawan sampai habis. Cawannya menjadi&nbsp;…</p>",
+          "options": [
+            "penuh air",
+            "kering",
+            "penuh serbuk putih"
+          ],
+          "benar": 1,
+          "terbukti": "Es kering langsung menjadi gas, jadi tidak ada cairan yang tertinggal.",
+          "meleset": "Cawannya kering. Es kering langsung menjadi gas, jadi tidak ada cairan yang tertinggal."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Tiga cawan, tiga cerita",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "sublim",
+          "title": "Biarkan di udara terbuka",
+          "caption": "<p>Geser waktunya dari beberapa menit sampai tiga bulan. Lama waktunya angka contoh.</p>",
+          "misi": [
+            {
+              "k": "basah",
+              "t": "Temukan cawan yang menjadi basah"
+            },
+            {
+              "k": "hilang",
+              "t": "Temukan waktu saat es keringnya baru saja habis"
+            },
+            {
+              "k": "lambat",
+              "t": "Tunggu sampai kapur barusnya tinggal separuh"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Dari padat langsung menjadi gas"
+        },
+        {
           "type": "callout",
-          "variant": "info",
-          "title": "Konsep Esensial",
-          "html": "<p>Pemisahan zat yang dapat berubah langsung dari padat ke gas tanpa mencair; pemurnian kapur barus dan iodin.</p>"
+          "variant": "definisi",
+          "title": "Menyublim dan menghablur",
+          "html": "<ul><li><b>Menyublim</b> adalah perubahan dari padat langsung menjadi gas.</li><li><b>Menghablur</b> adalah kebalikannya, dari gas langsung menjadi padat. Nama lainnya mengkristal.</li></ul>"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 222\" role=\"img\" aria-label=\"Enam perubahan wujud. Menyublim adalah dari padat langsung ke gas, menghablur dari gas langsung ke padat\"><line x1=\"98\" y1=\"180\" x2=\"253\" y2=\"180\" stroke=\"var(--muted)\" stroke-width=\"2\" stroke-linecap=\"round\"/><polygon points=\"262,180 252,185 252,175\" fill=\"var(--muted)\"/><line x1=\"262\" y1=\"192\" x2=\"107\" y2=\"192\" stroke=\"var(--muted)\" stroke-width=\"2\" stroke-linecap=\"round\"/><polygon points=\"98,192 108,187 108,197\" fill=\"var(--muted)\"/><line x1=\"286.6\" y1=\"157.3\" x2=\"210.3\" y2=\"62.2\" stroke=\"var(--muted)\" stroke-width=\"2\" stroke-linecap=\"round\"/><polygon points=\"204.7,55.2 214.9,59.9 207.1,66.1\" fill=\"var(--muted)\"/><line x1=\"195.4\" y1=\"62.7\" x2=\"271.7\" y2=\"157.8\" stroke=\"var(--muted)\" stroke-width=\"2\" stroke-linecap=\"round\"/><polygon points=\"277.3,164.8 267.1,160.1 274.9,153.9\" fill=\"var(--muted)\"/><line x1=\"72.6\" y1=\"156.7\" x2=\"148.9\" y2=\"61.6\" stroke=\"var(--w-j)\" stroke-width=\"3.4\" stroke-linecap=\"round\"/><polygon points=\"154.5,54.6 152.2,65.5 144.4,59.2\" fill=\"var(--w-j)\"/><line x1=\"165.4\" y1=\"63.3\" x2=\"89.1\" y2=\"158.4\" stroke=\"var(--w-d)\" stroke-width=\"3.4\" stroke-linecap=\"round\"/><polygon points=\"83.5,165.4 85.8,154.5 93.6,160.8\" fill=\"var(--w-d)\"/><rect x=\"24\" y=\"168\" width=\"68\" height=\"36\" rx=\"11\" fill=\"var(--surface-2)\" stroke=\"var(--line-2)\" stroke-width=\"2\"/><text x=\"58\" y=\"192\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"800\" fill=\"var(--ink)\">padat</text><rect x=\"268\" y=\"168\" width=\"68\" height=\"36\" rx=\"11\" fill=\"var(--surface-2)\" stroke=\"var(--line-2)\" stroke-width=\"2\"/><text x=\"302\" y=\"192\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"800\" fill=\"var(--ink)\">cair</text><rect x=\"146\" y=\"16\" width=\"68\" height=\"36\" rx=\"11\" fill=\"var(--surface-2)\" stroke=\"var(--line-2)\" stroke-width=\"2\"/><text x=\"180\" y=\"40\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"800\" fill=\"var(--ink)\">gas</text><text x=\"100\" y=\"104\" text-anchor=\"end\" font-size=\"15\" font-weight=\"800\" fill=\"var(--w-j)\">menyublim</text><text x=\"180.6\" y=\"123\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"var(--w-d)\">menghablur</text><text x=\"180\" y=\"170\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"var(--muted)\">mencair</text><text x=\"180\" y=\"212\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"var(--muted)\">membeku</text><text x=\"258\" y=\"104\" text-anchor=\"start\" font-size=\"13\" font-weight=\"700\" fill=\"var(--muted)\">menguap</text><text x=\"249\" y=\"148\" text-anchor=\"end\" font-size=\"13\" font-weight=\"700\" fill=\"var(--muted)\">mengembun</text></svg>",
+          "caption": "Es kering dan kapur barus melewati panah jingga, tanpa menjadi cairan dulu."
+        },
+        {
+          "type": "text",
+          "html": "<p>Sifat ini bisa dipakai untuk memurnikan zat. Zat yang mudah menyublim dipanaskan perlahan bersama kotorannya, lalu uapnya ditangkap di permukaan yang dingin.</p>"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 220\" role=\"img\" aria-label=\"Zat kotor dipanaskan di dasar gelas. Uapnya naik lalu menjadi kristal murni di dasar labu yang berisi air es\"><path d=\"M158 166q-7 -8 0 -16t0 -16\" fill=\"none\" stroke=\"var(--w-j)\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><polygon points=\"158,124 153.5,134 162.5,134\" fill=\"var(--w-j)\"/><path d=\"M180 166q-7 -8 0 -16t0 -16\" fill=\"none\" stroke=\"var(--w-j)\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><polygon points=\"180,124 175.5,134 184.5,134\" fill=\"var(--w-j)\"/><path d=\"M202 166q-7 -8 0 -16t0 -16\" fill=\"none\" stroke=\"var(--w-j)\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><polygon points=\"202,124 197.5,134 206.5,134\" fill=\"var(--w-j)\"/><line x1=\"222\" y1=\"62\" x2=\"250\" y2=\"50\" stroke=\"var(--muted)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"255\" y=\"55\" text-anchor=\"start\" font-size=\"14\" font-weight=\"800\" fill=\"var(--ink)\">air es</text><line x1=\"214\" y1=\"108\" x2=\"250\" y2=\"102\" stroke=\"var(--muted)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"255\" y=\"107\" text-anchor=\"start\" font-size=\"14\" font-weight=\"800\" fill=\"var(--ink)\">kristal murni</text><line x1=\"208\" y1=\"146\" x2=\"250\" y2=\"142\" stroke=\"var(--muted)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"255\" y=\"147\" text-anchor=\"start\" font-size=\"14\" font-weight=\"800\" fill=\"var(--ink)\">uap</text><line x1=\"210\" y1=\"180\" x2=\"250\" y2=\"178\" stroke=\"var(--muted)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"255\" y=\"183\" text-anchor=\"start\" font-size=\"14\" font-weight=\"800\" fill=\"var(--ink)\">zat kotor</text><text x=\"177\" y=\"212\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#fff\">pemanas</text></svg>",
+          "src": "gambar/sublim-alat.webp",
+          "ukuran": [
+            720,
+            440
+          ],
+          "caption": "Kapur barusnya menyublim, lalu menghablur di dasar labu yang dingin. Kotorannya tidak menyublim, jadi tertinggal di bawah."
+        },
+        {
+          "type": "example",
+          "title": "Kapur barus jatuh ke garam",
+          "question": "<p>Serpihan kapur barus tercampur dengan garam dapur. Tunjukkan dua cara memisahkannya.</p>",
+          "steps": [
+            "Cari sifat yang berbeda. Kapur barus mudah menyublim, garam tidak. Garam larut di air, kapur barus hampir tidak.",
+            "Cara pertama: panaskan perlahan. Kapur barusnya menyublim, lalu menghablur di permukaan yang dingin.",
+            "Cara kedua: beri air, lalu saring. Kapur barusnya tertahan, garamnya lolos bersama air."
+          ],
+          "answer": "disublimkan, atau dilarutkan lalu disaring."
+        },
+        {
+          "type": "callout",
+          "variant": "awas",
+          "title": "Mirip permen, tetapi beracun",
+          "html": "<p>Banyak kapur barus sekarang dibuat dari <b>naftalena</b>. Zat ini <a href=\"https://www.atsdr.cdc.gov/toxfaqs/tfacts67.pdf\">beracun kalau tertelan</a>. Jauhkan dari makanan dan anak kecil, dan jangan memanaskannya di rumah.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Di dunia nyata",
+          "ikon": "globe",
+          "judul": "Es yang tidak pernah mencair"
+        },
+        {
+          "type": "nyata",
+          "items": [
+            {
+              "judul": "Makanan astronaut",
+              "ikon": "gelas",
+              "html": "<p>Makanan dibekukan, lalu ditaruh di ruang hampa supaya esnya menyublim. Beratnya tinggal <a href=\"https://spinoff.nasa.gov/node/9531\">20%, tetapi 98% gizinya</a> masih ada.</p>"
+            },
+            {
+              "judul": "Ekor komet",
+              "ikon": "planet",
+              "html": "<p>Inti komet berisi es dan debu. Saat komet mendekati Matahari, <a href=\"https://science.nasa.gov/missions/hubble/hubble-snaps-close-up-of-celebrity-comet-neowise/\">esnya menyublim</a> dan melepaskan debu. Itulah ekor yang terlihat dari Bumi.</p>"
+            },
+            {
+              "judul": "Nama yang berasal dari Barus",
+              "ikon": "kompas",
+              "html": "<p>Kata kapur barus diambil dari <a href=\"https://en.wikipedia.org/wiki/Camphor\">Barus</a>, pelabuhan tua di pantai barat Sumatra. Dari sana kamper diperdagangkan ke negeri-negeri jauh.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Ikan beku dikirim dengan es kering, bukan es batu. Keuntungannya adalah&nbsp;…</p>",
+          "options": {
+            "A": "es kering mencair lebih lambat",
+            "B": "es kering menambah rasa asin pada ikan",
+            "C": "es keringnya menjadi gas, jadi kotaknya tidak kebanjiran",
+            "D": "es kering lebih hangat, jadi ikannya tidak rusak"
+          },
+          "answer": "C",
+          "hint": "Apa yang tertinggal di cawan es kering pada simulasi?",
+          "explanation": "Es kering menyublim menjadi gas karbon dioksida. Tidak ada air yang menggenangi kotak dan ikannya. Kotaknya harus punya celah supaya gasnya bisa keluar."
+        },
+        {
+          "type": "check",
+          "question": "<p>Di dinding freezer sering muncul bunga es, padahal tidak ada yang menyiramkan air. Uap air di udara langsung menjadi es. Perubahan ini disebut&nbsp;…</p>",
+          "options": {
+            "A": "membeku",
+            "B": "menghablur",
+            "C": "menyublim",
+            "D": "mengembun"
+          },
+          "answer": "B",
+          "hint": "Mulainya dari gas dan berakhirnya padat.",
+          "explanation": "Dari gas langsung menjadi padat disebut menghablur. Membeku dimulai dari cairan, dan mengembun berakhir sebagai cairan."
+        },
+        {
+          "type": "check",
+          "question": "<p>Iodin tercampur pasir. Campuran itu dipanaskan perlahan di gelas, dan di atasnya dipasang labu berisi air es. Yang menempel di dasar labu adalah&nbsp;…</p>",
+          "options": {
+            "A": "kristal iodin",
+            "B": "pasir yang sangat halus",
+            "C": "campuran iodin dan pasir",
+            "D": "cairan iodin"
+          },
+          "answer": "A",
+          "hint": "Iodin mudah menyublim. Bagaimana dengan pasir?",
+          "explanation": "Iodin menjadi gas, lalu menghablur begitu menyentuh labu yang dingin. Pasir tidak menyublim, jadi tetap di dasar gelas."
         }
       ]
     },
     {
       "id": "kromatografi-kertas",
-      "title": "Kromatografi: Prinsip Perbedaan Kecepatan Rambat Partikel",
+      "title": "Kromatografi Kertas",
       "kind": "simulasi",
-      "duration": "2 menit",
+      "duration": "10 menit",
+      "ringkas": "Setitik tinta hitam ternyata menyimpan beberapa warna. Pakai itu untuk mencari pena yang menulis surat.",
+      "pola": "sains",
+      "sampul": "gambar/permen.webp",
+      "skrip": "pisah",
+      "soal": [
+        [
+          10
+        ]
+      ],
       "blocks": [
+        {
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Hijau yang bukan hijau"
+        },
+        {
+          "type": "image",
+          "src": "gambar/permen.webp",
+          "alt": "Permen berwarna-warni di meja, dengan permen hijau dan ungu di barisan depan",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Permen hijau tidak selalu memakai pewarna hijau. Pabriknya bisa mencampur pewarna kuning dan biru. Dari luar, keduanya tampak sama.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Bagaimana membongkar warna yang sudah tercampur?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Cerita penemuannya",
+          "ikon": "cerita",
+          "judul": "Dari tabung kapur ke kertas saring"
+        },
+        {
+          "type": "cerita",
+          "panel": [
+            {
+              "judul": "1903–1906 · Warsawa",
+              "src": "gambar/cerita-kolom.webp",
+              "alt": "Tabung kaca sempit berisi bubuk putih dengan pita kuning dan hijau, di samping daun dan labu",
+              "ukuran": [
+                600,
+                400
+              ],
+              "html": "<p>Mikhail Tswett menuangkan larutan warna daun ke tabung sempit berisi bubuk kapur. Warnanya terpisah menjadi pita-pita. Ia menamai cara ini <b>kromatografi</b>, dari kata Yunani untuk warna dan menulis.</p>"
+            },
+            {
+              "judul": "1944 · Leeds",
+              "src": "gambar/cerita-kertas.webp",
+              "alt": "Selembar kertas saring tergantung di dalam wadah kaca dengan beberapa noda berwarna",
+              "ukuran": [
+                600,
+                400
+              ],
+              "html": "<p>Raphael Consden, Hugh Gordon, dan Archer Martin menerbitkan cara menganalisis protein dengan kertas saring. Setetes campuran sudah cukup.</p>"
+            },
+            {
+              "judul": "1952 · Stockholm",
+              "src": "gambar/cerita-medali.webp",
+              "alt": "Medali emas di atas kotak beludru, di samping selembar kertas saring bernoda",
+              "ukuran": [
+                600,
+                400
+              ],
+              "html": "<p>Archer Martin dan Richard Synge menerima Hadiah Nobel Kimia untuk kromatografi partisi. Cara ini ikut membongkar susunan insulin.</p>"
+            }
+          ],
+          "sumber": "Sumber: <a href=\"https://www.chromatographyonline.com/view/centenary-chromatography\">LCGC</a>, <a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC1258072\">Biochemical Journal</a>, <a href=\"https://www.nobelprize.org/prizes/chemistry/1952/ceremony-speech/\">Hadiah Nobel</a>."
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Setitik tinta hitam"
+        },
+        {
+          "type": "tebak",
+          "id": "tinta",
+          "question": "<p>Setitik tinta hitam dibuat di dekat ujung kertas saring. Ujung kertasnya dicelupkan ke air, dan airnya merambat naik melewati titik itu. Yang terjadi&nbsp;…</p>",
+          "options": [
+            "titiknya tetap hitam di tempatnya",
+            "titiknya naik, tetapi tetap hitam",
+            "titiknya terpecah menjadi beberapa warna"
+          ],
+          "benar": 2,
+          "terbukti": "Banyak tinta hitam adalah campuran beberapa zat warna.",
+          "meleset": "Titiknya terpecah menjadi beberapa warna. Banyak tinta hitam adalah campuran beberapa zat warna."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Pena siapa yang menulis surat?",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "kroma",
+          "title": "Tinta surat dan tiga pena",
+          "caption": "<p>Tinta suratnya dibandingkan dengan tiga pena hitam. Tinta dan zat warnanya rekaan.</p>",
+          "misi": [
+            {
+              "k": "pisah",
+              "t": "Tunggu sampai semua warnanya terpisah"
+            },
+            {
+              "k": "cocok",
+              "t": "Temukan pena yang menulis surat"
+            },
+            {
+              "k": "mirip",
+              "t": "Temukan pena yang juga punya tiga warna, tetapi bukan pena itu"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Terbawa air atau menempel di kertas"
+        },
+        {
+          "type": "callout",
+          "variant": "definisi",
+          "title": "Kromatografi",
+          "html": "<p><b>Kromatografi</b> memisahkan zat berdasarkan perbedaan kecepatannya terbawa pelarut. Airnya disebut <b>fase gerak</b>, dan kertasnya <b>fase diam</b>.</p>"
+        },
+        {
+          "type": "text",
+          "html": "<p>Zat warna yang mudah larut dan tidak suka menempel di kertas terbawa jauh. Zat yang lebih suka menempel tertinggal di bawah. Jauhnya dibandingkan dengan tinggi air, namanya <b>nilai Rf</b>.</p>"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 270\" role=\"img\" aria-label=\"Noda biru naik 6,3 cm dari garis awal, sedangkan airnya naik 9 cm\"><line x1=\"84\" y1=\"200\" x2=\"276\" y2=\"200\" stroke=\"#0a0f2c\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"84\" y1=\"60\" x2=\"276\" y2=\"60\" stroke=\"#4f86ad\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-dasharray=\"6 5\"/><circle cx=\"120\" cy=\"200\" r=\"4\" fill=\"none\" stroke=\"#0a0f2c\" stroke-width=\"1.6\"/><ellipse cx=\"120\" cy=\"102\" rx=\"10\" ry=\"11\" fill=\"#2458c9\" opacity=\".9\" style=\"filter:blur(1px)\"/><line x1=\"134\" y1=\"102\" x2=\"158\" y2=\"102\" stroke=\"#2458c9\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-dasharray=\"3 4\"/><line x1=\"152\" y1=\"190\" x2=\"152\" y2=\"110\" stroke=\"#2458c9\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><polygon points=\"152,102 156.5,111 147.5,111\" fill=\"#2458c9\"/><polygon points=\"152,198 147.5,189 156.5,189\" fill=\"#2458c9\"/><line x1=\"228\" y1=\"190\" x2=\"228\" y2=\"68\" stroke=\"#35708f\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><polygon points=\"228,60 232.5,69 223.5,69\" fill=\"#35708f\"/><polygon points=\"228,198 223.5,189 232.5,189\" fill=\"#35708f\"/><text x=\"160\" y=\"158\" text-anchor=\"start\" font-size=\"14\" font-weight=\"800\" fill=\"#2458c9\">6,3 cm</text><text x=\"236\" y=\"136\" text-anchor=\"start\" font-size=\"14\" font-weight=\"800\" fill=\"#2b617e\">9 cm</text><text x=\"180\" y=\"52\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#2b617e\">batas air</text><text x=\"180\" y=\"217\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#0a0f2c\">garis awal</text></svg>",
+          "src": "gambar/kroma.webp",
+          "ukuran": [
+            720,
+            540
+          ],
+          "caption": "Kedua jarak diukur dari garis awal."
+        },
+        {
+          "type": "callout",
+          "variant": "rumus",
+          "title": "Nilai Rf",
+          "html": "\\[R_f = \\frac{\\text{jarak noda}}{\\text{jarak air}}\\]\n<p>Nilainya antara 0 dan 1, dan tidak punya satuan.</p>"
+        },
+        {
+          "type": "example",
+          "title": "Noda biru",
+          "question": "<p>Pada gambar di atas, noda biru naik 6,3&nbsp;cm dan airnya naik 9&nbsp;cm. Berapa nilai Rf-nya?</p>",
+          "steps": [
+            "\\(R_f = \\dfrac{6{,}3}{9} = 0{,}7\\).",
+            "Zat biru lain yang Rf-nya bukan 0,7 pada kertas dan pelarut yang sama pasti zat yang berbeda."
+          ],
+          "answer": "0,7."
+        },
         {
           "type": "callout",
           "variant": "info",
-          "title": "Konsep Esensial",
-          "html": "<p>Fase diam vs fase gerak, pemisahan pigmen tinta warna pada kromatografi kertas, menghitung nilai Rf (Retention Factor).</p>"
+          "title": "Catatan buku",
+          "html": "<p>Halaman 186 menyebut kertasnya kertas minyak. Kertas minyak tidak menyerap air, jadi airnya tidak akan merambat naik. Yang dipakai adalah kertas saring.</p>"
         },
         {
-          "type": "sim",
-          "src": "sim/kromatografi.html",
-          "title": "Kromatografi kertas",
-          "height": 480,
-          "caption": "Jalankan kromatografi dan amati zat warna penyusun setiap tinta. Tinta mana yang mengandung zat warna yang sama?"
+          "type": "bagian",
+          "nama": "Di dunia nyata",
+          "ikon": "globe",
+          "judul": "Warna yang tersembunyi"
+        },
+        {
+          "type": "nyata",
+          "items": [
+            {
+              "judul": "Pewarna yang dilarang",
+              "ikon": "tabung",
+              "html": "<p>Rhodamin B adalah pewarna merah untuk tekstil dan kertas, dan <a href=\"https://www.pom.go.id/berita/bahan-berbahaya-yang-dilarang-untuk-pangan\">dilarang dipakai di makanan</a>. Dengan kromatografi, pewarna di kerupuk bisa dipisahkan lalu dicocokkan dengan Rhodamin B murni.</p>"
+            },
+            {
+              "judul": "Kuning di dalam daun hijau",
+              "ikon": "pohon",
+              "html": "<p>Daun hijau juga menyimpan warna kuning, hanya <a href=\"https://hgic.clemson.edu/factsheet/color-changes-in-autumn-leaves/\">tertutup oleh hijaunya</a>. Kertas saring bisa memperlihatkannya, seperti yang dilihat Tswett.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Garis awal di kertas kromatografi harus dibuat dengan pensil, bukan pulpen. Alasannya&nbsp;…</p>",
+          "options": {
+            "A": "garis pensil lebih lurus",
+            "B": "pensil membuat air naik lebih cepat",
+            "C": "tinta pulpen mencegah kertas menyerap air",
+            "D": "tinta pulpen ikut larut dan naik bersama airnya"
+          },
+          "answer": "D",
+          "hint": "Apa yang terjadi pada tinta kalau dilewati air?",
+          "explanation": "Tinta pulpen juga campuran zat warna. Kalau ikut terbawa air, nodanya mengacaukan hasil. Grafit pensil tidak larut."
+        },
+        {
+          "type": "check",
+          "question": "<p>Noda merah naik 4,2&nbsp;cm, sedangkan airnya naik 7&nbsp;cm. Nilai Rf noda merah adalah&nbsp;…</p>",
+          "options": {
+            "A": "1,67",
+            "B": "2,8",
+            "C": "0,6",
+            "D": "0,42"
+          },
+          "answer": "C",
+          "hint": "Yang dibagi adalah jarak nodanya.",
+          "explanation": "\\(R_f = \\dfrac{4{,}2}{7} = 0{,}6\\). Hasil 1,67 tidak mungkin, karena noda tidak bisa naik lebih tinggi dari airnya."
+        },
+        {
+          "type": "check",
+          "question": "<p>Kertas dicelupkan terlalu dalam, sampai titik tintanya terendam air di gelas. Akibatnya&nbsp;…</p>",
+          "options": {
+            "A": "nodanya naik lebih tinggi dan lebih jelas",
+            "B": "tintanya larut ke air di gelas, bukan naik di kertas",
+            "C": "tintanya menjadi satu warna",
+            "D": "airnya tidak bisa merambat naik"
+          },
+          "answer": "B",
+          "hint": "Ke mana zat warna pergi kalau langsung bersentuhan dengan banyak air?",
+          "explanation": "Titik tintanya harus berada di atas permukaan air. Kalau terendam, zat warnanya larut ke gelas dan hampir tidak ada yang terbawa naik."
         }
       ]
     },
     {
       "id": "ekstraksi-dekantasi-sentrifugasi",
-      "title": "Ekstraksi, Dekantasi, dan Sentrifugasi",
-      "kind": "latihan",
-      "duration": "3 menit",
+      "title": "Dekantasi, Sentrifugasi, dan Ekstraksi",
+      "kind": "simulasi",
+      "duration": "11 menit",
+      "ringkas": "Darah di dalam tabung bisa memisah sendiri kalau ditunggu berjam-jam. Mesin pemutar melakukannya dalam 10 menit.",
+      "pola": "sains",
+      "sampul": "gambar/sentrifus.webp",
+      "skrip": "pisah",
+      "soal": [
+        [
+          13,
+          14
+        ]
+      ],
       "blocks": [
         {
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Tabung yang memisah sendiri"
+        },
+        {
+          "type": "image",
+          "src": "gambar/sentrifus.webp",
+          "alt": "Lima tabung darah di depan mesin sentrifus, tiga di antaranya sudah terpisah menjadi cairan kuning dan bagian merah",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
           "type": "text",
-          "html": "<p><b>Ekstraksi, Dekantasi, dan Sentrifugasi</b>: Pemisahan berdasarkan perbedaan kelarutan (ekstraksi teh/kopi), pemisahan endapan cepat (sentrifugasi darah).</p>"
+          "html": "<p>Tiga tabung sudah terpisah: cairan kuning di atas, sel darah merah di bawah. Dua tabung lainnya masih merah seluruhnya, padahal isinya darah yang sama.</p>"
         },
         {
-          "type": "callout",
-          "variant": "info",
-          "title": "Konsep Esensial",
-          "html": "<p>Pemisahan berdasarkan perbedaan kelarutan (ekstraksi teh/kopi), pemisahan endapan cepat (sentrifugasi darah).</p>"
+          "type": "tanya",
+          "html": "<p>Apa yang membuat sel darahnya turun, dan bagaimana mempercepatnya?</p>"
         },
         {
-          "type": "check",
-          "question": "Petugas laboratorium memisahkan sel darah dari plasma darah dengan metode ....",
-          "options": {
-            "A": "penyaringan",
-            "B": "distilasi",
-            "C": "kromatografi",
-            "D": "sentrifugasi"
-          },
-          "answer": "D",
-          "hint": "Partikel sel darah lebih berat.",
-          "explanation": "Putaran cepat sentrifus mengumpulkan sel darah di dasar tabung."
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Ditunggu satu jam"
+        },
+        {
+          "type": "tebak",
+          "id": "endap",
+          "question": "<p>Setabung darah didiamkan berdiri tegak selama satu jam. Seberapa jauh sel darah merahnya turun?</p>",
+          "options": [
+            "kurang dari 2&nbsp;cm",
+            "sekitar 5&nbsp;cm",
+            "sampai ke dasar tabung"
+          ],
+          "benar": 0,
+          "terbukti": "Pada orang sehat yang belum berumur 50 tahun, turunnya <a href=\"https://medlineplus.gov/ency/article/003638.htm\">kurang dari 20&nbsp;mm per jam</a>.",
+          "meleset": "Kurang dari 2&nbsp;cm. Pada orang sehat yang belum berumur 50 tahun, turunnya <a href=\"https://medlineplus.gov/ency/article/003638.htm\">kurang dari 20&nbsp;mm per jam</a>."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Memutar tabung dan menutup keran",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "putar",
+          "title": "Ditunggu atau diputar?",
+          "caption": "<p>Tulisan \\(500 \\times g\\) berarti dorongannya 500 kali gravitasi. Kecepatan turunnya angka contoh.</p>",
+          "misi": [
+            {
+              "k": "diam",
+              "t": "Diamkan tabungnya selama 60 menit"
+            },
+            {
+              "k": "cepat",
+              "t": "Pisahkan seluruhnya dalam 10 menit"
+            },
+            {
+              "k": "lima",
+              "t": "Pisahkan seluruhnya dengan putaran yang lebih pelan"
+            }
+          ]
+        },
+        {
+          "type": "alat",
+          "nama": "corong",
+          "title": "Minyak nilam dan air",
+          "caption": "<p>Buka kerannya, lalu tutup tepat saat batas kedua cairan sampai di bawah.</p>",
+          "misi": [
+            {
+              "k": "air",
+              "t": "Keluarkan airnya tanpa membawa minyak"
+            },
+            {
+              "k": "minyak",
+              "t": "Tampung minyaknya di gelas kedua"
+            },
+            {
+              "k": "lewat",
+              "t": "Ulangi, lalu tutup kerannya terlambat"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Yang lebih rapat turun"
+        },
+        {
+          "type": "text",
+          "html": "<p>Benda yang massa jenisnya lebih besar turun, dan yang lebih kecil naik. Tiga cara ini memanfaatkannya.</p>\n<table><thead><tr><th>Cara</th><th>Yang dipisahkan</th><th>Contohnya</th></tr></thead><tbody><tr><td><b>Dekantasi</b></td><td>cairan dari endapannya</td><td>air cucian beras</td></tr><tr><td><b>Sentrifugasi</b></td><td>butir halus yang terlalu lama mengendap</td><td>sel darah dan plasma</td></tr><tr><td><b>Corong pisah</b></td><td>dua cairan yang tidak bercampur</td><td>minyak nilam dan air</td></tr></tbody></table>"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 200\" role=\"img\" aria-label=\"Gelas dimiringkan. Cairan jernih mengalir lewat batang pengaduk ke gelas lain, endapannya tertinggal\"><line x1=\"106\" y1=\"132\" x2=\"66\" y2=\"150\" stroke=\"var(--muted)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"28\" y=\"166\" text-anchor=\"start\" font-size=\"14\" font-weight=\"800\" fill=\"var(--ink)\">endapan</text><line x1=\"120\" y1=\"100\" x2=\"74\" y2=\"60\" stroke=\"var(--muted)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"20\" y=\"52\" text-anchor=\"start\" font-size=\"14\" font-weight=\"800\" fill=\"var(--ink)\">cairan jernih</text><text x=\"224\" y=\"40\" text-anchor=\"start\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">batang pengaduk</text><text x=\"224\" y=\"56\" text-anchor=\"start\" font-size=\"13\" font-weight=\"700\" fill=\"var(--muted)\">supaya tidak tumpah</text></svg>",
+          "src": "gambar/dekantasi.webp",
+          "ukuran": [
+            720,
+            400
+          ],
+          "caption": "Tuang perlahan, lalu berhenti sebelum endapannya ikut."
+        },
+        {
+          "type": "text",
+          "html": "<p>Cara yang keempat tidak memakai massa jenis. <b>Ekstraksi</b> menarik zat yang mudah larut dengan pelarut yang cocok. Air panas menarik rasa dan warna dari daun teh, sedangkan daunnya tertinggal.</p>"
         },
         {
           "type": "example",
-          "title": "Contoh Terpandu: Pemecahan Masalah Ekstraksi, Dekantasi, dan Sentrifug",
-          "question": "<p>Diberikan permasalahan terkait konsep Ekstraksi, Dekantasi, dan Sentrifugasi. Bagaimanakah langkah analisis yang sistematis dan benar untuk memecahkan persoalan ini?</p>",
+          "title": "Berapa kali lebih cepat?",
+          "question": "<p>Di sebuah tabung, sel darahnya harus turun 60&nbsp;mm. Kalau didiamkan, turunnya 15&nbsp;mm per jam. Sentrifus menyelesaikannya dalam 10 menit. Berapa kali lebih cepat?</p>",
           "steps": [
-            "Langkah 1 (Identifikasi Informasi): Tuliskan seluruh besaran atau variabel yang diketahui dari soal dan tetapkan target yang dicari.",
-            "Langkah 2 (Pilih Prinsip / Rumus Kunci): Gunakan persamaan Formulasi Pelaporan Hasil Pengukuran Ilmiah yang menghubungkan variabel-variabel tersebut.",
-            "Langkah 3 (Substitusi dan Komputasi): Masukkan nilai-nilai numerik ke dalam persamaan dan lakukan perhitungan aljabar secara cermat.",
-            "Langkah 4 (Evaluasi Fisis / Matematis): Verifikasi kebenaran satuan dan pastikan hasil akhir masuk akal secara logika nalar."
+            "Kalau didiamkan: \\(\\dfrac{60}{15} = 4\\) jam, yaitu 240 menit.",
+            "Dibandingkan dengan sentrifus: \\(\\dfrac{240}{10} = 24\\)."
           ],
-          "answer": "Dengan menerapkan prinsip dasar Definisi Konseptual: Nilai Skala Terkecil & Ketidakpastian Pengukuran, solusi diperoleh secara terstruktur dan tepat."
+          "answer": "24 kali lebih cepat."
+        },
+        {
+          "type": "bagian",
+          "nama": "Di dunia nyata",
+          "ikon": "globe",
+          "judul": "Darah, susu, dan mainan kertas"
+        },
+        {
+          "type": "nyata",
+          "items": [
+            {
+              "judul": "Setengah lebih adalah plasma",
+              "ikon": "jantung",
+              "html": "<p>Sekitar <a href=\"https://www.hematology.org/education/patients/blood-basics\">55% darah</a> adalah plasma, cairan kekuningan yang membawa sari makanan. Sisanya sel darah. Dokter memeriksa keduanya secara terpisah.</p>"
+            },
+            {
+              "judul": "Sentrifus dari kertas dan tali",
+              "ikon": "putaran",
+              "html": "<p>Peneliti di Stanford membuat <a href=\"https://news.stanford.edu/stories/2017/01/whirligig-toy-bioengineers-develop-20-cent-hand-powered-blood-centrifuge\">sentrifus dari kertas</a> yang diputar dengan menarik talinya. Harganya sekitar 20 sen dolar AS. Darah terpisah dalam 1,5 menit tanpa listrik.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Cairan P bermassa jenis 0,8&nbsp;g/cm³ dan cairan Q 1,2&nbsp;g/cm³. Keduanya tidak bercampur dan dituang ke corong pisah. Saat kerannya dibuka, yang keluar lebih dulu adalah&nbsp;…</p>",
+          "options": {
+            "A": "Q, karena lebih rapat dan berada di bawah",
+            "B": "P, karena lebih ringan sehingga lebih cepat mengalir",
+            "C": "P, karena berada di bawah",
+            "D": "keduanya bersamaan"
+          },
+          "answer": "A",
+          "hint": "Cairan mana yang tenggelam di bawah cairan lainnya?",
+          "explanation": "Cairan dengan massa jenis lebih besar berada di bawah, dekat keran. Jadi Q keluar lebih dulu."
+        },
+        {
+          "type": "check",
+          "question": "<p>Air sumur yang keruh dibiarkan semalam di dalam drum. Paginya, air di bagian atas dituang perlahan ke ember lain. Cara ini disebut&nbsp;…</p>",
+          "options": {
+            "A": "filtrasi",
+            "B": "ekstraksi",
+            "C": "evaporasi",
+            "D": "dekantasi"
+          },
+          "answer": "D",
+          "hint": "Tidak ada saringan, tidak ada pemanasan. Lumpurnya dibiarkan turun sendiri.",
+          "explanation": "Lumpurnya mengendap, lalu cairan jernihnya dituang. Itulah dekantasi."
+        },
+        {
+          "type": "check",
+          "question": "<p>Bubuk kopi diseduh dengan air panas, lalu dituang lewat kertas saring. Dua cara yang dipakai berturut-turut adalah&nbsp;…</p>",
+          "options": {
+            "A": "filtrasi, lalu ekstraksi",
+            "B": "kristalisasi, lalu dekantasi",
+            "C": "ekstraksi, lalu filtrasi",
+            "D": "distilasi, lalu filtrasi"
+          },
+          "answer": "C",
+          "hint": "Apa yang dilakukan air panas pada bubuk kopi sebelum ampasnya tertahan?",
+          "explanation": "Air panas melarutkan rasa dan warna kopi, itulah ekstraksi. Setelah itu kertas menahan ampasnya, itulah filtrasi."
         }
       ]
     },
     {
       "id": "pengolahan-limbah-air",
-      "title": "Aplikasi Industri: Desalinasi Air Laut dan IPAL",
-      "kind": "artikel",
-      "duration": "2 menit",
+      "title": "Menyusun Urutan dan Mengolah Air",
+      "kind": "simulasi",
+      "duration": "12 menit",
+      "ringkas": "Satu cara saja sering tidak cukup. Kalau urutannya salah, saringannya malah tersumbat.",
+      "pola": "sains",
+      "sampul": "gambar/instalasi.webp",
+      "skrip": "pisah",
+      "soal": [
+        [
+          16
+        ]
+      ],
       "blocks": [
         {
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Sungai cokelat, air bening"
+        },
+        {
+          "type": "image",
+          "src": "gambar/instalasi.webp",
+          "alt": "Instalasi pengolahan air: sungai cokelat di satu sisi, lalu kolam pengendap bundar, bak saringan pasir, dan bak berisi air bening",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
           "type": "text",
-          "html": "<p><b>Aplikasi Industri: Desalinasi Air Laut dan IPAL</b>: Reverse osmosis (osmosis balik), tahapan instalasi pengolahan air limbah (IPAL) industri ramah lingkungan.</p>"
+          "html": "<p>Air sungai yang cokelat masuk dari satu sisi. Di sisi lain, airnya sudah bening. Di antaranya ada beberapa bak yang dilewati berurutan.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Mengapa tidak langsung disaring saja sekali?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Langsung ke saringan pasir"
+        },
+        {
+          "type": "tebak",
+          "id": "sumbat",
+          "question": "<p>Air sungai yang penuh sampah dan lumpur dialirkan langsung ke saringan pasir. Yang terjadi&nbsp;…</p>",
+          "options": [
+            "airnya langsung jernih",
+            "saringannya cepat tersumbat",
+            "kumannya mati"
+          ],
+          "benar": 1,
+          "terbukti": "Karena itu sampah dan sebagian besar lumpurnya dibuang lebih dulu.",
+          "meleset": "Saringannya cepat tersumbat. Karena itu sampah dan sebagian besar lumpurnya dibuang lebih dulu."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Susun urutannya",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "jernih",
+          "title": "Dari sungai ke keran",
+          "caption": "<p>Pilih langkahnya satu per satu. Kalau urutannya salah, kamu diberi tahu sebabnya.</p>",
+          "misi": [
+            {
+              "k": "jernih",
+              "t": "Jernihkan air sungainya"
+            },
+            {
+              "k": "aman",
+              "t": "Buat airnya jernih dan bebas kuman"
+            },
+            {
+              "k": "tawar",
+              "t": "Ganti ke air laut di muara, lalu hilangkan garamnya"
+            }
+          ]
+        },
+        {
+          "type": "alat",
+          "nama": "urut",
+          "title": "Empat zat di satu mangkuk",
+          "caption": "<p>Pisahkan semuanya. Setiap langkah dihitung.</p>",
+          "misi": [
+            {
+              "k": "besi",
+              "t": "Ambil serbuk besinya"
+            },
+            {
+              "k": "garam",
+              "t": "Dapatkan garam yang kering"
+            },
+            {
+              "k": "semua",
+              "t": "Pisahkan keempat zatnya"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Yang kasar dulu, yang halus belakangan"
+        },
+        {
+          "type": "alur",
+          "title": "Mengolah air sungai menjadi air bersih",
+          "items": [
+            {
+              "html": "Saringan kasar menahan daun, ranting, dan sampah"
+            },
+            {
+              "html": "Tawas membuat lumpur halus menggumpal"
+            },
+            {
+              "html": "Gumpalannya diendapkan di kolam"
+            },
+            {
+              "html": "Saringan pasir menahan sisa lumpur"
+            },
+            {
+              "html": "Apakah airnya asin?",
+              "penting": true
+            }
+          ],
+          "cabang": [
+            "Tidak: diberi klorin untuk membunuh kuman",
+            "Ya: didorong menembus membran, lalu diberi klorin"
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Tahap menggumpalkan, mengendapkan, menyaring, dan membunuh kuman juga dipakai <a href=\"https://cdc.gov/drinking-water/about/how-water-treatment-works.html\">instalasi air minum</a> di kota-kota besar.</p>"
+        },
+        {
+          "type": "callout",
+          "variant": "tips",
+          "title": "Cara menyusun urutan",
+          "html": "<ul><li>Tulis semua zatnya, lalu cari sifat yang hanya dimiliki satu zat.</li><li>Dahulukan cara kering, seperti magnet dan ayakan.</li><li>Tambahkan air belakangan, karena airnya nanti harus diuapkan lagi.</li></ul>"
+        },
+        {
+          "type": "example",
+          "title": "Tiga zat, tiga langkah",
+          "question": "<p>Serpihan kapur barus, garam, dan pasir tercampur. Bagaimana urutan memisahkannya?</p>",
+          "steps": [
+            "Hanya kapur barus yang mudah menyublim. Panaskan perlahan, lalu tangkap uapnya di permukaan yang dingin.",
+            "Garam larut di air, pasir tidak. Beri air, lalu saring. Pasirnya tertahan.",
+            "Yang tersisa air garam. Uapkan airnya sampai tinggal garam."
+          ],
+          "answer": "disublimkan, dilarutkan dan disaring, lalu diuapkan."
         },
         {
           "type": "callout",
           "variant": "info",
-          "title": "Konsep Esensial",
-          "html": "<p>Reverse osmosis (osmosis balik), tahapan instalasi pengolahan air limbah (IPAL) industri ramah lingkungan.</p>"
+          "title": "Catatan buku",
+          "html": "<p>Halaman 185 menulis bahwa zat terlarut tidak bisa ditangkap filter apa pun. Itu benar untuk kertas saring. Membran osmosis balik <a href=\"https://cdc.gov/drinking-water/about/about-home-water-treatment-systems.html\">bisa menahan garam</a>.</p>"
+        },
+        {
+          "type": "callout",
+          "variant": "awas",
+          "title": "Jernih belum tentu aman",
+          "html": "<p>Kuman terlalu kecil untuk dilihat. Kalau ragu, didihkan airnya paling sedikit <a href=\"https://cdc.gov/water-emergency/about\">1 menit</a> sebelum diminum.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Di dunia nyata",
+          "ikon": "globe",
+          "judul": "Air tawar dari laut, air limbah yang dibersihkan"
+        },
+        {
+          "type": "nyata",
+          "items": [
+            {
+              "judul": "Pulau yang minum air laut",
+              "ikon": "gelombang",
+              "html": "<p>Air tanah di Kepulauan Seribu banyak yang payau. Di sana sudah dibangun <a href=\"https://m.beritajakarta.id/en/read/39858/sda-has-built-7-swro-plants-in-thousand-islands\">tujuh instalasi</a> yang mendorong air laut menembus membran.</p>"
+            },
+            {
+              "judul": "Biji kelor pengganti tawas",
+              "ikon": "tunas",
+              "html": "<p>Serbuk biji kelor juga bisa menggumpalkan lumpur. Dalam penelitian, kekeruhan airnya turun <a href=\"https://pubmed.ncbi.nlm.nih.gov/20131221\">80 sampai 99,5%</a>.</p>"
+            },
+            {
+              "judul": "Bakteri pembersih air limbah",
+              "ikon": "virus",
+              "html": "<p>Air limbah diolah sebelum dibuang ke sungai. Setelah kotorannya diendapkan, bakteri memakan <a href=\"https://www3.epa.gov:443/npdes/pubs/bastre.pdf\">sekitar 85%</a> zat organik yang tersisa.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Di sebuah instalasi, tawas baru diberikan setelah airnya melewati saringan pasir. Akibatnya&nbsp;…</p>",
+          "options": {
+            "A": "airnya menjadi asin",
+            "B": "kumannya bertambah banyak",
+            "C": "airnya lebih cepat jernih",
+            "D": "lumpur halusnya telanjur menyumbat pasir atau lolos"
+          },
+          "answer": "D",
+          "hint": "Apa tugas tawas, dan butir seperti apa yang mudah ditahan pasir?",
+          "explanation": "Tawas membuat lumpur halus menggumpal supaya mudah diendapkan dan ditahan pasir. Kalau diberikan belakangan, lumpurnya sudah telanjur lewat atau menyumbat."
+        },
+        {
+          "type": "check",
+          "question": "<p>Klorin kurang manjur kalau dimasukkan ke air yang masih keruh. Sebabnya&nbsp;…</p>",
+          "options": {
+            "A": "klorin hanya bekerja di air asin",
+            "B": "klorin langsung menguap di air keruh",
+            "C": "kuman terlindung di balik butir lumpur",
+            "D": "lumpur membuat airnya lebih dingin"
+          },
+          "answer": "C",
+          "hint": "Klorin harus menyentuh kumannya.",
+          "explanation": "Butir lumpur melindungi kuman dari klorin. Karena itu airnya dijernihkan dulu, baru kumannya dibunuh."
+        },
+        {
+          "type": "check",
+          "question": "<p>Serbuk kapur tulis, gula pasir, dan klip kertas tercampur. Klipnya sudah diambil dengan magnet. Langkah berikutnya yang tepat adalah&nbsp;…</p>",
+          "options": {
+            "A": "memanaskannya sampai gulanya menyublim",
+            "B": "memberinya air, mengaduk, lalu menyaringnya",
+            "C": "memakai magnet yang lebih kuat",
+            "D": "membiarkannya sampai salah satunya mengendap"
+          },
+          "answer": "B",
+          "hint": "Di antara kapur tulis dan gula, mana yang larut di air?",
+          "explanation": "Gula larut dan lolos bersama air. Serbuk kapur tidak larut, jadi tertahan di kertas saring. Setelah itu gulanya didapat dengan menguapkan airnya."
         }
       ]
     },
     {
       "id": "ringkasan-peta-konsep",
-      "title": "Rangkuman Bab & Uji Pemahaman Mandiri",
-      "kind": "simulasi",
-      "duration": "6 menit",
+      "title": "Rangkuman dan Latihan Campuran",
+      "kind": "latihan",
+      "duration": "10 menit",
+      "ringkas": "Semua cara memisahkan campuran dalam satu lembar, lalu latihan memilih cara yang tepat.",
+      "pola": "rangkuman",
       "blocks": [
         {
-          "type": "text",
-          "html": "<p class=\"muted\"><small>Materi bab ini disusun berdasarkan Buku Siswa <i>Ilmu Pengetahuan Alam untuk SMP Kelas VIII</i> (Kemendikbudristek), Bab VI Pemisahan Campuran di Sekitar Kita.</small></p>"
-        },
-        {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Bagaimana Memperoleh Air Murni dari Air Laut Asin?",
-          "html": "<p>Kapal selam militer atau instalasi desalinasi di Timur Tengah bisa mengolah air laut yang asin pekat menjadi air tawar yang segar dan aman diminum para prajurit. Bagaimana cara memisahkan garam dapur yang larut sempurna dari molekul air tanpa reaksi kimia yang rumit?</p>"
-        },
-        {
-          "type": "callout",
-          "variant": "sejarah",
-          "title": "Kilas Balik Sejarah: Mikhail Tswett dan Penemuan Kromatografi Kertas",
-          "html": "<div class=\"history-meta\">\n  <span class=\"h-tag\">Tokoh: Mikhail Tswett & Nicolas Leblanc</span>\n  <span class=\"h-tag\">Tahun: 1900 M</span>\n  <span class=\"h-tag\">Krisis: Siswa menghafalkan nama metode pemisahan campuran tanpa memahami prinsip dasar perbedaan sifat fisika (titik didih, ukuran partikel, kelarutan).</span>\n</div>\n<p>Ahli botani Rusia <b>Mikhail Tswett</b> (1900) meneliti pigmen klorofil daun tanaman. Ia meloloskan ekstrak daun melewati kolom kapur dan menemukan bahwa pigmen terpisah menjadi pita-pita warna warni yang indah. Ia menamakannya <b>Kromatografi</b> (dari bahasa Yunani: <i>chroma</i> = warna, <i>graphein</i> = menulis), yang kini menjadi teknik pemisahan analitis terpenting di dunia farmasi dan forensik.</p>"
-        },
-        {
-          "type": "callout",
-          "variant": "definisi",
-          "title": "Definisi Konseptual: Prinsip Pemisahan Campuran Berdasarkan Sifat Fisika",
-          "html": "<p><b>Pemisahan Campuran:</b> Proses fisika untuk memisahkan komponen penyusun campuran menjadi zat murni berdasarkan perbedaan sifat fisika zat (seperti titik didih, ukuran partikel, kelarutan, titik beku, atau daya serap fase diam vs fase gerak).</p>"
-        },
-        {
-          "type": "callout",
-          "variant": "tips",
-          "title": "Matriks Dasar Metode Pemisahan Campuran",
-          "html": "<div class=\"fc-display\" style=\"font-family:var(--display);font-size:1.1em;font-weight:700;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:12px 16px;background:var(--bg-card, #f8fafc);border-radius:8px;border:1px solid var(--border-color, #e2e8f0);color:var(--text-primary, #0f172a);margin-bottom:12px;\">\n<span>Identifikasi Wujud Campuran</span> <span style=\"color:var(--accent, #6366f1);font-weight:900;\">&rarr;</span> <span>Analisis Perbedaan Sifat Fisika Komponen</span> <span style=\"color:var(--accent, #6366f1);font-weight:900;\">&rarr;</span> <span>Pilih Metode Pemisahan Tepat</span> <span style=\"color:var(--accent, #6366f1);font-weight:900;\">&rarr;</span> <span>Peroleh Zat Murni</span>\n</div>\n<table class=\"var-table\">\n  <thead>\n    <tr><th>Tahap / Komponen</th><th>Fungsi Retoris / Makna</th><th>Ciri Kebahasaan / Contoh Penerapan</th></tr>\n  </thead>\n  <tbody>\n    <tr><td class=\"sym\"><b>1. Filtrasi (Penyaringan)</b></td><td>Berdasarkan perbedaan ukuran partikel zat</td><td class=\"unit\">Memisahkan endapan padat dari cairan (contoh: menyaring pasir dari air keruh).</td></tr>\n<tr><td class=\"sym\"><b>2. Distilasi (Penyulingan)</b></td><td>Berdasarkan perbedaan titik didih yang signifikan</td><td class=\"unit\">Memisahkan campuran cair-cair homogen (contoh: memisahkan fraksi minyak bumi, air murni dari air laut).</td></tr>\n<tr><td class=\"sym\"><b>3. Kristalisasi</b></td><td>Berdasarkan perbedaan kelarutan pada suhu berbeda</td><td class=\"unit\">Memperoleh kristal garam dapur murni dari penguapan air laut di tambak.</td></tr>\n<tr><td class=\"sym\"><b>4. Sublimasi</b></td><td>Berdasarkan kemampuan zat padat berubah langsung ke gas</td><td class=\"unit\">Memurnikan kapur barus (kamper) atau iodin dari pengotor tanah.</td></tr>\n<tr><td class=\"sym\"><b>5. Kromatografi</b></td><td>Berdasarkan perbedaan kecepatan migrasi zat pada fase diam & fase gerak</td><td class=\"unit\">Uji doping atlet, identifikasi zat aditif pewarna makanan berbahaya.</td></tr>\n\n  </tbody>\n</table>\n<p style=\"margin-top:10px;\"><small><b>Pedagogical Note:</b> Kunci menjawab soal pemisahan campuran: selalu kenali sifat fisika apa yang membedakan zat terlarut dari pelarutnya!</small></p>"
-        },
-        {
-          "type": "callout",
-          "variant": "tips",
-          "title": "Strategi Pemecahan Masalah",
-          "html": "<p>Peta konsep teknik pemisahan campuran dan latihan identifikasi metode pemisahan yang tepat.</p>"
-        },
-        {
-          "type": "sim",
-          "src": "sim/pilih-metode.html",
-          "title": "Tantangan memilih metode pemisahan",
-          "height": 520,
-          "caption": "Untuk setiap campuran, tentukan perbedaan sifat komponennya, lalu pilih metode yang tepat."
+          "type": "bagian",
+          "nama": "Peta konsep",
+          "ikon": "percabangan",
+          "judul": "Satu pertanyaan untuk semua campuran"
         },
         {
           "type": "text",
-          "html": "<p>Setelah menyelesaikan semua pelajaran di bab ini, uji pemahamanmu dengan kuis bab di bawah ini.</p>"
+          "html": "<p>Cara memisahkan campuran selalu dimulai dari pertanyaan yang sama.</p>"
+        },
+        {
+          "type": "alur",
+          "title": "Memilih cara memisahkan",
+          "items": [
+            {
+              "html": "Tulis zat apa saja yang tercampur"
+            },
+            {
+              "html": "Sifat apa yang berbeda?",
+              "penting": true
+            }
+          ],
+          "cabang": [
+            "Ukuran butir: diayak atau disaring",
+            "Sifat magnet: ditarik magnet",
+            "Massa jenis: dekantasi, sentrifugasi, corong pisah",
+            "Titik didih: evaporasi atau distilasi",
+            "Kelarutan: kristalisasi, ekstraksi, kromatografi",
+            "Mudah menyublim: sublimasi"
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Lembar rangkuman",
+          "ikon": "daftar",
+          "judul": "Satu lembar untuk satu bab",
+          "utama": true
         },
         {
           "type": "cheatsheet",
-          "isMega": false,
-          "title": "Cheat Sheet: Metode Pemisahan Campuran & Perubahan Materi",
-          "subtitle": "Rangkuman filtrasi, sentrifugasi, distilasi, kromatografi, dan sublimasi.",
-          "html": "\n<div class=\"cs-grid\">\n  <div class=\"cs-box\">\n    <h4>1. Metode Pemisahan Campuran</h4>\n    <ul>\n      <li><b>Filtrasi (Penyaringan):</b> Berdasarkan perbedaan ukuran partikel zat padat dari cairan.</li>\n      <li><b>Sentrifugasi:</b> Pemisahan partikel padat halus dalam suspensi dengan putaran cepat (contoh: sel darah dari plasma).</li>\n      <li><b>Distilasi (Penyulingan):</b> Berdasarkan perbedaan <b>titik didih</b> komponen cairan (contoh: minyak bumi, air murni).</li>\n      <li><b>Sublimasi:</b> Untuk zat yang menyublim (padat ke gas), contoh: kapur barus kotor dan iodin.</li>\n      <li><b>Kromatografi:</b> Berdasarkan perbedaan kecepatan merambat zat pada medium diam (contoh: zat warna tinta).</li>\n    </ul>\n  </div>\n  <div class=\"cs-box\">\n    <h4>2. Asam, Basa & Garam</h4>\n    <ul>\n      <li><b>Asam (\\(pH < 7\\)):</b> Memerahkan lakmus biru, rasa masam, menghasilkan ion \\(H^+\\).</li>\n      <li><b>Basa (\\(pH > 7\\)):</b> Membirukan lakmus merah, rasa pahit, licin, menghasilkan ion \\(OH^-\\).</li>\n      <li><b>Reaksi Netralisasi:</b> \\(\\text{Asam} + \\text{Basa} \\to \\text{Garam} + \\text{Air}\\).</li>\n    </ul>\n  </div>\n</div>\n"
+          "badge": "Lembar rangkuman",
+          "title": "Rangkuman Pemisahan Campuran",
+          "subtitle": "Semua yang perlu diingat dari bab ini dalam satu lembar.",
+          "html": "<div class=\"cs-grid\">\n<div class=\"cs-box\"><h4>Zat tunggal</h4><p>Unsur tidak bisa diurai lagi, misalnya tembaga. Senyawa tersusun dari beberapa unsur yang menyatu, misalnya gula.</p></div>\n<div class=\"cs-box\"><h4>Tiga jenis campuran</h4><p><b>Larutan</b>: di bawah 1 nm, bening, tidak mengendap. <b>Koloid</b>: 1 nm sampai 1&nbsp;µm, berkas senter terlihat (efek Tyndall). <b>Suspensi</b>: di atas 1&nbsp;µm, mengendap, dan bisa disaring.</p></div>\n<div class=\"cs-box\"><h4>Melarutkan</h4>\\[m_{\\text{larutan}} = m_{\\text{pelarut}} + m_{\\text{terlarut}}\\]\n<p>Suhu, ukuran butir, dan adukan memengaruhi kecepatannya. Larutan jenuh sudah tidak sanggup melarutkan lagi.</p></div>\n<div class=\"cs-box\"><h4>Mengayak, magnet, menyaring</h4><p>Yang tertahan disebut residu, yang lolos filtrat. Zat yang larut ikut lolos dari kertas saring.</p></div>\n<div class=\"cs-box\"><h4>Evaporasi dan kristalisasi</h4><p>Evaporasi menguapkan pelarutnya. Kristalisasi mengeluarkan zat terlarut dari larutan jenuh.</p></div>\n<div class=\"cs-box\"><h4>Distilasi</h4><p>Diuapkan, lalu diembunkan lagi. Titik didih yang lebih rendah keluar lebih dulu.</p></div>\n<div class=\"cs-box\"><h4>Sublimasi</h4><p>Menyublim: padat langsung menjadi gas. Menghablur: gas langsung menjadi padat.</p></div>\n<div class=\"cs-box\"><h4>Kromatografi</h4>\\[R_f = \\frac{\\text{jarak noda}}{\\text{jarak air}}\\]\n<p>Zat yang mudah larut dan tidak suka menempel naik lebih jauh.</p></div>\n<div class=\"cs-box\"><h4>Memakai massa jenis</h4><p>Dekantasi: cairan dituang dari endapannya. Sentrifugasi: diputar supaya cepat terpisah. Corong pisah: untuk dua cairan yang tidak bercampur.</p></div>\n<div class=\"cs-box\"><h4>Mengolah air</h4><p>Saring kasar, beri tawas, endapkan, saring pasir, beri klorin. Air asin memerlukan membran.</p></div>\n</div>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Kesalahan yang sering terjadi"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Gula yang hilang",
+              "salah": "Gula yang larut hilang, jadi massanya berkurang.",
+              "benar": "Massanya tetap. Massa larutan adalah massa air ditambah massa gula."
+            },
+            {
+              "judul": "Semua logam tertarik magnet",
+              "salah": "Kaleng aluminium tertarik magnet karena terbuat dari logam.",
+              "benar": "Aluminium dan tembaga tidak tertarik. Yang tertarik besi dan baja."
+            },
+            {
+              "judul": "Menyaring air garam",
+              "salah": "Kertas saring menahan garam yang sudah larut.",
+              "benar": "Garamnya ikut lolos. Airnya harus diuapkan."
+            },
+            {
+              "judul": "Evaporasi dan distilasi",
+              "salah": "Keduanya sama, karena sama-sama menguapkan air.",
+              "benar": "Evaporasi melepas uapnya. Distilasi menangkapnya lagi sebagai cairan."
+            },
+            {
+              "judul": "Lebih cepat bukan lebih banyak",
+              "salah": "Gula halus bisa larut lebih banyak daripada gula batu.",
+              "benar": "Gula halus hanya lebih cepat larut. Banyaknya yang sanggup larut sama."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Latihan campuran",
+          "ikon": "papan-cek",
+          "judul": "Gabungkan beberapa pelajaran"
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Membuat larutan gula",
+              "question": "<p>Kamu perlu 500&nbsp;g larutan gula berkadar 12%. Berapa gram gula dan airnya?</p>",
+              "steps": [
+                "<p>Gulanya \\(12\\% \\times 500 = 60\\) g.</p>",
+                "<p>Airnya \\(500 - 60 = 440\\) g.</p>"
+              ]
+            },
+            {
+              "judul": "Membuat larutan garam",
+              "question": "<p>Kamu perlu 250&nbsp;g larutan garam berkadar 8%. Berapa gram garam dan airnya?</p>",
+              "steps": [
+                "<p>Garamnya \\(8\\% \\times 250 =\\) [[20]] g.</p>",
+                "<p>Airnya [[230]] g.</p>"
+              ]
+            },
+            {
+              "judul": "Setelah sebagian airnya menguap",
+              "question": "<p>Larutan garam 400&nbsp;g berkadar 5% dijemur sampai massanya tinggal 200&nbsp;g. Belum ada kristal. Berapa persen kadar garamnya sekarang?</p>",
+              "jawab": "10",
+              "satuan": "%",
+              "keliru": [
+                {
+                  "jawab": "5",
+                  "html": "Garamnya tetap, tetapi larutannya berkurang. Hitung lagi kadarnya."
+                },
+                {
+                  "jawab": "2,5",
+                  "html": "Kadarnya naik, bukan turun. Yang pergi hanya airnya."
+                }
+              ],
+              "bahas": "Garamnya \\(5\\% \\times 400 = 20\\) g dan tidak ikut menguap. Kadarnya menjadi \\(\\dfrac{20}{200} \\times 100\\% = 10\\%\\)."
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "question": "<p>Minyak, air, dan pasir dituang ke corong pisah, lalu didiamkan. Urutannya dari atas ke bawah adalah&nbsp;…</p>",
+          "options": {
+            "A": "minyak, air, pasir",
+            "B": "air, minyak, pasir",
+            "C": "pasir, minyak, air",
+            "D": "minyak, pasir, air"
+          },
+          "answer": "A",
+          "hint": "Yang paling kecil massa jenisnya berada paling atas.",
+          "explanation": "Minyak lebih renggang daripada air, jadi mengapung. Pasir lebih rapat daripada keduanya, jadi turun ke dasar."
+        },
+        {
+          "type": "check",
+          "question": "<p>Sebuah cairan disaring, dan kertasnya tetap bersih. Filtratnya disorot senter, dan berkas cahayanya terlihat jelas. Butir di dalamnya bisa ditahan dengan&nbsp;…</p>",
+          "options": {
+            "A": "ayakan berlubang 0,5&nbsp;mm",
+            "B": "membran yang lubangnya lebih kecil dari butirnya",
+            "C": "kertas saring yang sama, dua kali",
+            "D": "magnet"
+          },
+          "answer": "B",
+          "hint": "Cairan itu koloid. Bandingkan ukuran butirnya dengan lubang kertas saring.",
+          "explanation": "Butir koloid lebih kecil dari lubang kertas saring, jadi lolos berapa kali pun disaring. Yang bisa menahannya hanya saringan berlubang lebih kecil lagi, yaitu membran."
+        },
+        {
+          "type": "check",
+          "question": "<p>Larutan tawas yang jenuh dan panas didinginkan sampai suhu ruang, lalu disaring. Yang didapat adalah&nbsp;…</p>",
+          "options": {
+            "A": "kertasnya kosong, karena semua tawas tetap larut",
+            "B": "semua tawas di kertas, dan air murni di gelas",
+            "C": "kristal tawas di kertas, dan larutan tawas di gelas",
+            "D": "larutan tawas di kertas, dan kristal di gelas"
+          },
+          "answer": "C",
+          "hint": "Berapa gram tawas yang masih sanggup larut pada 20&nbsp;°C?",
+          "explanation": "Sebagian besar tawas mengkristal dan tertahan di kertas. Pada 20&nbsp;°C, 100&nbsp;g air masih menahan sekitar 6&nbsp;g tawas, jadi filtratnya tetap larutan tawas."
         },
         {
           "type": "kuis",
-          "text": "20 soal tentang zat tunggal dan campuran, larutan, koloid, suspensi, serta metode pemisahan campuran. Setiap soal dilengkapi pembahasan."
+          "text": "20 soal tentang jenis campuran, melarutkan, dan cara memisahkannya. Setiap soal dilengkapi pembahasan."
         }
       ]
     }
