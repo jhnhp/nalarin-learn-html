@@ -375,14 +375,14 @@ def k8_tiga_saring():
 
 def _kotak_sel(n, w): return [(i - (n - 1) / 2) * w for i in range(n)]
 def k8_zat():
-    """Kawat tembaga, gula pasir, gembok kuningan, dan bongkahan beton. Empat kotak 9 x 10."""
+    """Kawat tembaga, gula pasir, gembok kuningan, dan bongkahan beton. Empat kotak 9 x 11; 1,7 satuan paling bawah kosong untuk namanya."""
     X = _kotak_sel(4, 9); t = mat('tembaga', '#d5804a', .22, logam=1); N = 7
     pipa([(X[0] + (2.7 + .06 * sin(a * 3)) * cos(a), (2.7) * sin(a) * .9, -3.1 + a / (2 * pi) * .62) for a in [2 * pi * N * i / 260 for i in range(261)]] + [(X[0] + 3.1, .4, 1.6), (X[0] + 3.6, 1.0, 2.6)], .29, t)
     bubut([(0, -3.6), (1.7, -3.6), (1.9, -3.3), (2.9, -2.2), (3.5, -.4), (3.55, -.2), (3.35, -.2), (2.7, -1.9), (1.6, -2.9), (0, -3.0)], _keramik('#5b86d6'), (X[1], 0, 0)); _gundukan(X[1], 0, -.75, 3.2, 2.0, mat('gula', '#ffffff', .8, sss=.3, benjol=.8, frek=7, jarak=.12), .1, 6)
     k = mat('kuningan', '#d9ab45', .22, logam=1); kubus((4.6, 1.9, 3.9), (X[2], 0, -1.6), k, .45, seg=5); pipa([(X[2] - 1.45, 0, .2), (X[2] - 1.45, 0, 1.6), (X[2] - 1.35, 0, 2.9), (X[2], 0, 3.7), (X[2] + 1.35, 0, 2.9), (X[2] + 1.45, 0, 1.6), (X[2] + 1.45, 0, .2)], .36, _besi('#d3d8e0', .15)); silinder(.5, .08, (X[2], -.97, -1.5), mat('lubang kunci', '#5a4118', .6), .02, (pi / 2, 0, 0)); kubus((.3, .1, .9), (X[2], -.99, -1.95), mat('lubang kunci', '#5a4118', .6), .02)
     r = _acak(6); b = mat('beton', '#b9b5ab', .95, benjol=.8, frek=4, jarak=.08, ragam=.4, gelap='#97938a', frek2=1.2); bola(3.1, (X[3], 0, -.6), b, (1.12, .9, .95), 64, goyang=.34, frek=1.3)
     for i in range(26): a, c = r.uniform(-1.1, 1.1), r.uniform(-1.0, 1.0); d = Vector((sin(a) * cos(c), -cos(a) * cos(c), sin(c))); p = Vector((d.x * 3.45, d.y * 2.75, d.z * 2.9)) * r.uniform(.9, 1.0); bola(r.uniform(.28, .62), (X[3] + p.x, p.y, p.z - .6), mat('batu beton%d' % (i % 3), ('#6f7480', '#8a6a4e', '#d8d2c4')[i % 3], .7, benjol=.3, frek=4), (1.2, .7, .9), 20, (r.uniform(0, 3), r.uniform(0, 3), 0), .25)
-    _terang(2.6); kamera_datar(36, 16, (0, 0, -.4)); return dict(tembus=True)
+    _terang(2.6); kamera_datar(36, 16, (0, 0, -.9)); return dict(tembus=True)
 
 def k8_gelas_besar():
     """Gelas kimia besar kosong, 16 x 16 satuan. Dasarnya di y = 15, bibirnya di y = 2, dinding dalamnya x = 2,3 sampai 13,7."""
