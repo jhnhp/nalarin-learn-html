@@ -10,6 +10,8 @@ Yang tidak berubah: soal dan kunci kuis, nama folder bab, dan alamat pelajaran l
 
 Bab yang diduga semester genap didahulukan. Ubah kalau sekolahmu berbeda.
 
+**Pembagian kerja (23 Desember 2026):** IPA 1–4 dikerjakan chat lain. Matematika dan IPA 5–8 dikerjakan Claude Code di laptop. Keduanya di branch `SMA`, dan masing-masing hanya mengubah folder babnya sendiri. Gambar IPA 1–4 didaftarkan di `contoh/blender/daftar-render-sma-ipa.json`, supaya tidak bentrok dengan `daftar-render-sma.json`.
+
 | | Urutan | Bab | Pelajaran | Halaman buku |
 |---|---:|---|---:|---|
 | ☑ | 1 | Matematika 5 Persamaan dan Fungsi Kuadrat | 12 | 129–176 |
