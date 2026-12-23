@@ -213,7 +213,7 @@ def m11b_jangka():
     random.seed(12); kertas, tinta = mat('kertas', '#f8eed6', .9, ragam=.3, gelap='#ecdcb6', frek=2), '#3a2a1c'
     with Kumpul() as g:
         kubus((8.6, 5.9, .16), (0, 0, .08), mat('sampul kulit', '#6b3a22', .5, lapis=.3), .06)
-        for s in (-1, 1): lembar(lambda u, v, s=s: (s * 4.1 * u, (v - .5) * 5.6, .18 + .17 * sin(pi * min(1, u * 1.15)) * (1 - u * .55)), 40, 2, kertas); [tulis(f'{random.uniform(60, 74):.1f}'.replace('.', ','), .33, (s * (1.0 + 1.0 * j), 2.0 - .5 * i, .385 - .035 * abs(1 - j)), tinta, (0, 0, 0)) for i in range(9) for j in range(3)]
+        for s in (-1, 1): lembar(lambda u, v, s=s: (s * 4.1 * u, (v - .5) * 5.6, .18 + .17 * sin(pi * min(1, u * 1.15)) * (1 - u * .55)), 40, 2, kertas); tanpa_bayang(*[tulis(f'{random.uniform(60, 74):.1f}'.replace('.', ','), .33, (s * (1.0 + 1.0 * j), 2.0 - .5 * i, .385 - .035 * abs(1 - j)), tinta, (0, 0, 0)) for i in range(9) for j in range(3)])
         [kubus((.018, 4.7, .004), (s * (1.5 + j), .05, .372), mat('garis kolom', '#b0693f', .9), 0) for s in (-1, 1) for j in range(2)]
     induk(g.isi, (0, .1, 0), (0, 0, .07)); q = mat('kuningan', '#d6a546', .24, logam=1)
     def lengan(s):
