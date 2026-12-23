@@ -81,6 +81,8 @@ Branch lain baru mulai setelah tahap ini masuk `main`, supaya semuanya memakai m
 
 ### Matematika 5 · Kesebangunan
 
+Pelajaran 1 sudah ditulis (23 Desember 2026) dan menunggu persetujuan pemilik. Naskahnya belum tayang: `bab.md` baru dibuat setelah semua pelajaran selesai, supaya bab lama tidak terganti oleh bab yang belum lengkap.
+
 | # | Pelajaran | Asal | Pembuka atau alat |
 |---:|---|---|---|
 | 1 | Garis dan Jenis Sudut | 1 | Busur yang diputar |
