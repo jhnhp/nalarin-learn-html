@@ -119,6 +119,43 @@ def ts7_susunan():
     random.seed(7); m = [mat(f'asteroid{i}', w, .9, benjol=.5, frek=12, jarak=.01) for i, w in enumerate(('#9a8f82', '#7f766b', '#b3a693'))]
     for i in range(420): a = random.uniform(0, 2 * pi); r = 8.5 + random.gauss(0, .30); bola(random.uniform(.035, .10), (r * cos(a), r * sin(a), random.gauss(0, .07)), m[i % 3], (1.2, .9, .8), 10, (a, a, 0), .3)
     _cahaya_planet(); kamera_datar(36, SUSUN['miring']); return dict(tembus=True, terang=.05)
+def ts7_orbit_musim():
+    """Empat letak Bumi di orbitnya. Porosnya selalu condong ke kanan; sisi siang dan malamnya hasil cahaya Matahari di tengah. 36 x 20 satuan."""
+    o = pijar('orbit', '#6d8fd6', .75); p = pijar('poros', '#ff5a2e', 1.0); g = pipa([(13 * cos(a), 13 * sin(a), 0) for a in [2 * pi * i / 160 for i in range(160)]], .05, o, True); g.visible_shadow = False
+    for q in _planet(0, 1.5),: q.visible_shadow = False
+    for a, b in ((180, 82), (270, 128), (0, 178), (90, 140)):   # sudut di orbit dan bujur yang menghadap kita
+        c = (13 * cos(rad(a)), 13 * sin(rad(a)), 0); _bumi(2.25, c, b, 4, -23.4, awan=False); d = Vector((sin(rad(23.4)), 0, cos(rad(23.4)))); [antara(tuple(Vector(c) + d * s * 2.2), tuple(Vector(c) + d * s * 3.15), .075, p) for s in (-1, 1)]; bola(.17, tuple(Vector(c) + d * 3.2), p, seg=20)
+    titik((0, 0, 0), 21000, '#fff3dc', 1.4); langit([(-1, '#7285b8'), (1, '#a8badf')], .42); kamera_datar(36, 30); return dict(tembus=True, terang=.05)
+def _pohon_musim(x, y, daun=None, salju=None, s=1, benih=4):
+    """Pohon bercabang yang sama di setiap musim; daunnya gumpalan di ujung ranting, atau salju di atas rantingnya."""
+    random.seed(benih); k = mat('kulit pohon', '#6f4c33', .9, benjol=.6, frek=8, jarak=.03, ragam=.4); ujung = []
+    def cabang(p, d, r, n):
+        q = p + d; antara(tuple(p), tuple(q), r, k, r * .68); bola(r * .69, tuple(q), k, seg=14)
+        if salju and n < 3 and abs(d.normalized().z) < .93: antara(tuple(p + Vector((0, 0, r * .8))), tuple(q + Vector((0, 0, r * .7))), r * .75, salju, r * .55)
+        if n == 0: ujung.append(q); return
+        for i in range(3 if n > 1 else 2): a = 2 * pi * (i + random.random() * .5) / 3; t = Vector((cos(a) * .82, sin(a) * .62, .55 + .35 * random.random())); cabang(q, (d.normalized() * .55 + t).normalized() * d.length * .70, r * .62, n - 1)
+    cabang(Vector((x, y, -.2)), Vector((.05, 0, 1.55)) * s, .20 * s, 3)
+    if daun: [bola(random.uniform(.42, .58) * s, tuple(u + Vector((0, 0, .08))), daun[i % len(daun)], (1, 1, .86), 22, goyang=.22, frek=2.6) for i, u in enumerate(ujung)]
+    if salju: [bola(.13 * s, tuple(u), salju, (1.2, 1, .7), 12) for u in ujung]
+def ts7_pohon_musim():
+    """Lima kotak 10 x 6,2: musim dingin, semi, panas, gugur, dan daerah tropis. Rumah dan pohonnya sama, langitnya tembus."""
+    w = mat('salju', '#f4f8ff', .75, sss=.3, benjol=.3, frek=4, jarak=.04); D = [(w, '#dfe9f6'), ('#8fbf5a', '#9cc58c'), ('#5d9f3c', '#6fa06c'), ('#c2a052', '#b98f5c'), ('#68ab42', '#5f9f78')]
+    H = [None, [mat(f'mekar{i}', c, .85, benjol=.7, frek=7, jarak=.06, ragam=.4) for i, c in enumerate(('#f6b3cf', '#f9cfe0', '#ef9cc0'))], [mat(f'hijau{i}', c, .85, benjol=.7, frek=7, jarak=.06, ragam=.5) for i, c in enumerate(('#4f9440', '#5fa64a', '#438237'))], [mat(f'gugur{i}', c, .85, benjol=.7, frek=7, jarak=.06, ragam=.5) for i, c in enumerate(('#e07b2a', '#d3541f', '#ecab35'))]]
+    for i, (t, bukit) in enumerate(D):
+        x = -20 + 10 * i; m = t if i == 0 else mat(f'padang{i}', t, .95, benjol=.8, frek=9, jarak=.05, ragam=.45); lembar(lambda a, b: (x - 5 + 10 * a, -14 + 25 * b, .14 * noise.noise(Vector((a * 5 + i, b * 5, 2))) + .05 * noise.noise(Vector((a * 16, b * 12, i)))), 90, 60, m)
+        lembar(lambda a, b: (x - 5 + 10 * a, 11.2, -.4 + b * (1.15 + .5 * sin(a * 5.2 + 1.7 * i) * sin(a * 2 + 1) + .22 * noise.noise(Vector((a * 7, i, 0))))), 60, 1, mat(f'bukit{i}', bukit, 1))
+        with Kumpul() as g:
+            if i < 4:
+                rumah(0, 0, 0, dinding='#b5814f', atap='#6b4634'); [kubus((1.05, .02, .95), (dx, -2.31, 1.65), pijar('jendela', '#ffc05a', 1.6), 0) for dx in (-2, 1.7) if i == 0]
+                if i == 0: [lembar(lambda a, b: (-3.5 + 7 * a, s * 2.75 * (1 - b), 3.02 + 1.74 * b + .26 * (sin(pi * min(1, max(0, a))) ** .16) * (.75 + .25 * b)), 40, 12, w, tebal=.0) for s in (-1, 1)]
+            else: rumah(0, 0, 0, dinding='#f0dfc0', atap='#c25d3c')
+        induk(g.isi, (x - 2.55, 1.6, .02), (0, 0, .22), .47)
+        if i < 4: _pohon_musim(x + 2.75, .4, H[i], w if i == 0 else None, .78)
+        else: random.seed(12); _kelapa(x + 2.2, 1.6, 0, 3.1, .55, .60); _kelapa(x + 3.9, 3.0, 0, 2.4, -.35, .52)
+        random.seed(30 + i)
+        if i in (1, 3): B = [mat(f'bunga{i}{j}', c, .8) for j, c in enumerate((('#ffffff', '#ffd23c', '#f08ab0'), ('#e07b2a', '#c94f1e', '#ecab35'))[i == 3])]; [bola(random.uniform(.05, .085), (x + random.uniform(-4.7, 4.7), random.uniform(-9, 3), .08), B[j % 3], (1, 1, .5), 8) for j in range(130)]
+        if i in (1, 2, 4): rumput(x - 4.9, x + 4.9, -12, 5, 3400, mat(f'helai{i}', ('#7fb54c', '#4f9236', '#5ba03c')[(1, 2, 4).index(i)], .9, ragam=.5), (.10, .26), .0, .035)
+    langit([(-1, '#b8c4ae'), (0, '#fdf0dc'), (.4, '#b9d8f4'), (1, '#7fb4ea')], .75); matahari((.35, .55, -.75), 3.1, '#fff0d6', 3); kamera_datar(50, 7, (0, 0, 2.05)); return dict(tembus=True, terang=.1)
 LEO = ((6.9, 3.0, 1.4), (9.7, -4.8, 2.0), (22.7, -5.5, 2.6), (22.8, -.4, 3.3), (31.2, .4, 2.1), (8.9, -8.4, 3.4), (3.2, -11.0, 3.9), (1.4, -8.8, 3.0), (6.6, -1.8, 3.5), (-3.0, 23.7, 2.0), (-29.1, 9.8, .4), (-27.7, -13.0, 1.2), (-30.3, -16.9, 1.6), (-13.1, 3.1, 3.9), (-13.5, -3.2, 4.7), (-13.1, -6.5, 4.0), (-8.6, 6.0, 4.3), (11.9, 5.7, 3.9), (22.6, 4.5, 4.0), (26.6, 8.9, 4.1))   # bintang terang di sekitar Leo: (derajat ke timur, derajat ke selatan, magnitudo), dari koordinat J2000
 MARS = ((-15.29, -4.79, 1.1), (-11.42, -3.9, 1.0), (-7.71, -2.97, 1.0), (-4.17, -2.02, .9), (-.81, -1.07, .8), (2.36, -.14, .7), (5.3, .76, .6), (8.01, 1.59, .5), (10.46, 2.33, .4), (12.61, 2.97, .3), (14.42, 3.47, .2), (15.84, 3.81, 0), (16.83, 3.97, -.1), (17.32, 3.9, -.3), (17.25, 3.61, -.5), (16.58, 3.09, -.7), (15.32, 2.35, -.8), (13.49, 1.44, -1), (11.2, .44, -1.1), (8.65, -.55, -1.1), (6.05, -1.44, -1.1), (3.64, -2.14, -1), (1.63, -2.61, -.8), (.17, -2.84, -.7), (-.7, -2.84, -.5), (-.97, -2.62, -.3), (-.67, -2.23, -.1), (.14, -1.67, 0), (1.4, -.97, .1), (3.03, -.14, .3), (4.99, .8, .4), (7.22, 1.85, .5), (9.67, 3.0, .6), (12.32, 4.24, .7), (15.13, 5.56, .8), (18.09, 6.96, .9), (21.17, 8.44, 1), (24.36, 9.98, 1))   # letak Mars tiap 7 hari, 10 Oktober 2026 sampai 26 Juni 2027 (dihitung dengan pustaka ephem)
 def _langit_malam(x0, z0, k, y=70, redup=420):
