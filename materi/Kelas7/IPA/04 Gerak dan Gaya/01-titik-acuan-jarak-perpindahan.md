@@ -1,23 +1,50 @@
 ---
 judul: Titik Acuan, Jarak, dan Perpindahan
 soal: 8
+ringkas: Seberapa jauh kamu berjalan dan seberapa jauh kamu berpindah bisa sangat berbeda. Coba sendiri di peta berpetak.
+pola: sains
+skrip: gerak
 ---
-Kamu duduk di kereta yang sedang melaju. Penumpang di sebelahmu bilang kamu diam. Orang di peron bilang kamu bergerak cepat. Siapa yang benar?
+## Masalah | Kamu diam atau bergerak?
 
-Dua-duanya benar, karena **titik acuan** mereka berbeda. Titik acuan adalah benda atau tempat yang dijadikan patokan untuk menentukan posisi. Sebuah benda bergerak kalau posisinya berubah terhadap titik acuan itu. Terhadap kursi kereta posisimu tetap, sedangkan terhadap peron posisimu terus berubah.
+Kamu duduk di kereta yang sedang melaju. Penumpang di sebelahmu bilang kamu diam. Orang di peron bilang kamu bergerak cepat.
 
-Jadi, gerak itu *relatif*. Sebutkan dulu titik acuannya, baru katakan bergerak atau diam.
+:::tanya
+Siapa yang benar?
+:::
 
-## Jarak dan perpindahan
+Dua-duanya benar, karena patokannya berbeda. Terhadap kursi kereta posisimu tetap, sedangkan terhadap peron posisimu terus berubah.
 
-Ada dua cara mengukur seberapa jauh benda berpindah tempat.
+:::definisi Titik acuan
+Benda atau tempat yang dijadikan patokan untuk menentukan posisi. Benda dikatakan bergerak kalau posisinya berubah terhadap titik acuan itu, jadi gerak bersifat *relatif*.
+:::
+
+## Tebak dulu | Dua cara mengukur "seberapa jauh"
+
+:::tebak lebih-jauh
+**Jarak** dihitung sepanjang jalan yang kamu lalui. **Perpindahan** diukur lurus dari tempat awal ke tempat akhir. Mungkinkah perpindahan lebih besar daripada jarak?
+- Ya, kalau jalannya berbelok-belok
+- Ya, kalau jalannya lurus
+- * Tidak pernah
+terbukti: Garis lurus adalah lintasan terpendek. Paling besar, perpindahan hanya bisa sama dengan jarak.
+meleset: Garis lurus adalah lintasan terpendek. Kalau jalannya lurus keduanya sama besar, dan kalau berbelok jaraknya yang lebih besar.
+:::
+
+## Simulasi | Melangkah di peta
+
+:::alat jejak Satu petak 10 m
+Garis biru adalah jalan yang kamu lalui. Panah jingga adalah perpindahanmu.
+misi: lurus | Berjalan paling sedikit 30 m dengan jarak dan perpindahan sama besar
+misi: lima | Buat jaraknya 70 m, tetapi perpindahannya 50 m
+misi: pulang | Berjalan paling sedikit 80 m, lalu buat perpindahanmu nol
+:::
+
+## Konsep dan contoh | Jarak dan perpindahan
 
 - **Jarak** adalah panjang seluruh lintasan yang dilalui.
 - **Perpindahan** adalah garis lurus dari posisi awal ke posisi akhir, lengkap dengan arahnya.
 
 ![Peta berpetak: dari rumah 120 m ke timur, lalu 50 m ke utara sampai di sekolah; garis lurus dari rumah ke sekolah panjangnya 130 m](gambar/jarak-perpindahan.svg "Satu petak mewakili 10 m. Lewat jalan jaraknya 170 m, padahal perpindahannya cuma 130 m."){520}
-
-Jarak menghitung semua yang dilalui, sedangkan perpindahan hanya melihat awal dan akhirnya. Karena itu, kalau kamu kembali ke tempat semula, perpindahanmu nol, sejauh apa pun kamu berjalan.
 
 :::tips Kalau lintasannya berbelok siku-siku
 Kuadratkan kedua sisinya, jumlahkan, lalu tarik akarnya:
@@ -45,6 +72,19 @@ Perahu nelayan bergerak 60 m ke utara, lalu 80 m ke timur. Tentukan jarak dan be
 
 Jawaban: Jarak 140 m, perpindahan 100 m.
 :::
+
+## Di dunia nyata | Dipakai setiap hari
+
+:::nyata
+### Odometer sepeda motor
+ikon: spidometer
+Angka kilometer di bawah spidometer mencatat jarak. Angkanya terus bertambah, walaupun motornya pulang lagi ke rumah.
+### Aplikasi peta
+ikon: globe
+Rute di aplikasi peta mengikuti belokan jalan, jadi yang tertulis jarak. Garis lurus antara dua titik menunjukkan besar perpindahannya.
+:::
+
+## Cek | Uji pemahamanmu
 
 :::cek
 Sari duduk di dalam bus yang melaju melewati sebuah halte. Terhadap benda mana Sari dikatakan diam?

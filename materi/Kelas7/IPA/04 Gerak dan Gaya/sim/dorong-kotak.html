@@ -36,9 +36,17 @@ function detak(kini){
   const dt = Math.min(.05, (kini - lalu) / 1000), g = gesek(); lalu = kini;
   if(!g.diam){ v = Math.max(0, v + (F() - g.f) / M() * dt); jarak += v * dt; }
   gambar();
+  if(g.diam !== gesek().diam) periksa();
   if(gesek().diam) hidup = false; else requestAnimationFrame(detak);                       // berhenti menggambar kalau kotaknya diam
 }
-const ubah = () => { gambar(); if(!hidup && !gesek().diam){ hidup = true; lalu = performance.now(); requestAnimationFrame(detak); } };
+// misi di pelajaran; dinilai setelah penggesernya berhenti digerakkan
+let tunda; const periksa = () => { clearTimeout(tunda); tunda = setTimeout(() => {
+  const g = gesek(); if(!F()) return;
+  if(jenis === 1 && M() === 20 && !g.diam && F() > g.batas && F() <= g.batas + 5) Sim.misi('batas');
+  if(jenis === 2 && g.diam && F() >= 120) Sim.misi('karpet');
+  if(!g.diam && Math.abs(F() - g.f) < 1e-9) Sim.misi('tetap');
+}, 500); };
+const ubah = () => { gambar(); periksa(); if(!hidup && !gesek().diam){ hidup = true; lalu = performance.now(); requestAnimationFrame(detak); } };
 $('lantai').onclick = e => { const b = e.target.closest('button'); if(!b) return; jenis = +b.dataset.s; document.querySelectorAll('#lantai button').forEach(q => q.classList.toggle('on', q === b)); ubah(); };
 $('f').oninput = $('m').oninput = ubah;
 $('reset').onclick = () => { v = 0; jarak = 0; $('f').value = 0; ubah(); };

@@ -1,24 +1,58 @@
 ---
 judul: Gaya Gesek
 soal: 6, 14, 19
+ringkas: Lemari yang berat menolak bergeser, lalu tiba-tiba terasa ringan. Dorong kotaknya sedikit demi sedikit.
+pola: sains
 ---
-Geser sebuah buku di atas meja, lalu lepaskan. Bukunya melambat dan berhenti. Yang menghentikannya adalah **gaya gesek**, gaya yang muncul saat dua permukaan bergesekan. Arahnya berlawanan dengan gerak benda: buku bergeser ke kanan, gaya geseknya ke kiri.
+## Masalah | Lemari yang tidak mau bergeser
 
-Gaya gesek makin besar kalau permukaannya makin kasar, atau kalau kedua permukaan makin kuat saling menekan. Karena itu, menggeser lemari penuh lebih berat daripada menggeser lemari kosong.
+Kamu mendorong lemari pelan-pelan, dan lemarinya diam. Kamu dorong lebih kuat, masih diam. Tiba-tiba lemari itu bergeser, dan setelah itu mendorongnya justru terasa lebih ringan.
 
-## Saat diam dan saat bergerak
+:::tanya
+Apa yang menahan lemari itu, dan kenapa tahanannya berubah?
+:::
 
-Pernah mendorong lemari yang tidak mau bergeser? Selama lemari diam, lantai menahannya dengan **gaya gesek statis**. Besarnya menyesuaikan dorongan: didorong 40 N, gesekannya juga 40 N.
+## Tebak dulu | Kapan dorongannya paling berat?
 
-Tetapi gaya gesek statis punya batas. Kalau doronganmu melewati batas itu, lemari mulai bergerak. Sejak saat itu yang bekerja **gaya gesek kinetis**, yang biasanya lebih kecil dari batas tadi. Itulah sebabnya mendorong terasa lebih ringan setelah lemarinya bergerak.
+:::tebak lemari-terberat
+Kapan kamu harus mendorong lemari paling kuat?
+- * Tepat sebelum lemarinya bergeser
+- Saat lemarinya sudah bergeser
+- Sama saja, karena beratnya tidak berubah
+terbukti: Lantai bisa menahan lemari yang diam lebih kuat daripada lemari yang sudah bergeser.
+meleset: Beratnya memang tetap, tetapi tahanan lantainya berubah. Lantai menahan paling kuat tepat sebelum lemari bergeser.
+:::
+
+## Simulasi | Dorong sedikit demi sedikit
+
+:::sim sim/dorong-kotak.html 640 Gaya, gesekan, dan gerak kotak
+Panah biru dorongan, panah jingga gesekan. Untuk misi terakhir, kotaknya harus dibuat bergerak dulu.
+misi: batas | Kotak 20 kg di lantai kayu: cari dorongan terkecil yang membuatnya bergerak
+misi: karpet | Dorong kotak di karpet dengan 120 N atau lebih tanpa membuatnya bergerak
+misi: tetap | Buat kotak bergerak dengan kecepatan tetap
+:::
+
+## Konsep dan contoh | Dua macam gaya gesek
+
+:::definisi Gaya gesek
+Gaya yang muncul saat dua permukaan bergesekan atau hampir bergeser. Arahnya berlawanan dengan gerak benda. Makin kasar permukaannya dan makin kuat keduanya saling menekan, makin besar gesekannya.
+:::
+
+- **Gaya gesek statis** bekerja selama benda diam. Besarnya menyamai dorongan, tetapi ada batasnya.
+- **Gaya gesek kinetis** bekerja setelah benda bergerak. Biasanya lebih kecil daripada batas tadi, jadi mendorongnya terasa lebih ringan.
 
 ![Kotak 20 kg: didorong 40 N gesekannya 40 N dan diam; didorong 80 N gesekannya 80 N dan masih diam; didorong 90 N gesekannya 60 N dan bergerak](gambar/gesek-statis-kinetis.svg "Kotak 20 kg di lantai kayu. Batas gesek statisnya 80 N dan gesek kinetisnya 60 N."){520}
 
-:::sim sim/dorong-kotak.html 640 Gaya, gesekan, dan gerak kotak
-Naikkan gaya dorong sedikit demi sedikit. Pada berapa newton kotaknya mulai bergerak? Bandingkan lantai kayu, es, dan karpet.
+:::contoh
+Sebuah meja punya batas gesek statis 120 N dan gaya gesek kinetis 90 N. Berapa gaya geseknya kalau meja itu didorong (a) 70 N, (b) 130 N?
+
+1. Dorongan 70 N belum melewati 120 N, jadi meja tetap diam. Gaya gesek statisnya menyamai dorongan, yaitu 70 N.
+2. Dorongan 130 N melewati 120 N, jadi meja bergerak. Yang bekerja sekarang gaya gesek kinetis, yaitu 90 N.
+
+Jawaban: (a) 70 N, (b) 90 N.
 :::
 
-## Menguntungkan atau merugikan
+## Di dunia nyata | Kadang dicari, kadang dihindari
 
 | Menguntungkan | Merugikan |
 |---|---|
@@ -32,14 +66,7 @@ Gesekan yang merugikan dikurangi dengan oli, bantalan peluru, atau bentuk yang r
 Halaman 127 menulis bahwa Shinkansen berjalan di atas rel magnet. Shinkansen yang beroperasi sekarang memakai roda di atas rel. Kereta Jepang yang [melayang dengan magnet](https://www.japan.go.jp/tomodachi/2017/spring2017/the_japanese_technology.html) dikembangkan untuk jalur baru yang masih dibangun.
 :::
 
-:::contoh
-Sebuah meja punya batas gesek statis 120 N dan gaya gesek kinetis 90 N. Berapa gaya geseknya kalau meja itu didorong (a) 70 N, (b) 130 N?
-
-1. Dorongan 70 N belum melewati 120 N, jadi meja tetap diam. Gaya gesek statisnya menyamai dorongan, yaitu 70 N.
-2. Dorongan 130 N melewati 120 N, jadi meja bergerak. Yang bekerja sekarang gaya gesek kinetis, yaitu 90 N.
-
-Jawaban: (a) 70 N, (b) 90 N.
-:::
+## Cek | Uji pemahamanmu
 
 :::cek
 Sebuah mobil direm. Bannya terkunci dan terseret ke arah utara. Gaya gesek jalan pada ban mengarah ke …

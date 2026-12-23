@@ -1,14 +1,20 @@
 ---
 judul: Rangkuman dan Latihan Campuran
+ringkas: Semua yang perlu diingat dari Gerak dan Gaya dalam satu lembar, lalu latihan yang mencampur beberapa pelajaran.
+pola: rangkuman
 ---
+## Peta konsep | Dari posisi sampai gaya
+
 Bab ini dimulai dari *bagaimana* benda bergerak, lalu sampai ke *mengapa* geraknya berubah.
 
-:::alur Dari posisi sampai gaya
+:::alur Urutan gagasannya
 Posisi berubah: jarak dan perpindahan
 Dibagi waktu: kelajuan dan kecepatan
 Kecepatan berubah: percepatan
 **Penyebabnya: resultan gaya**
 :::
+
+## Lembar rangkuman | Satu lembar untuk satu bab
 
 :::rangkuman Rangkuman Gerak dan Gaya
 Semua yang perlu diingat dari bab ini dalam satu lembar.
@@ -50,17 +56,46 @@ Arahnya melawan gerak. Selama benda diam, gesek statis menyamai dorongan sampai 
 **III.** Aksi dan reaksi sama besar, berlawanan arah, pada dua benda yang berbeda.
 :::
 
-## Kesalahan yang sering terjadi
+## Jebakan umum | Kesalahan yang sering terjadi
 
-| Salah | Benar |
-|---|---|
-| Kelajuan dan kecepatan itu sama. | Kecepatan punya arah, kelajuan tidak. |
-| Benda yang bergerak pasti didorong. | Benda bisa terus bergerak walaupun resultan gayanya nol. |
-| Massa berubah di Bulan. | Yang berubah beratnya. |
-| Gaya gesek statis selalu sebesar batasnya. | Gaya gesek statis menyamai dorongan. |
-| Aksi dan reaksi saling meniadakan. | Keduanya bekerja pada benda yang berbeda. |
+:::jebakan
+### Benda yang bergerak
+salah: Benda yang bergerak pasti sedang didorong.
+benar: Benda bisa terus bergerak walaupun resultan gayanya nol.
+Dorongan yang lebih besar daripada gesekan membuat benda makin cepat, bukan sekadar bergerak.
+### Kelajuan dan kecepatan
+salah: Kelajuan dan kecepatan itu sama.
+benar: Kecepatan punya arah, kelajuan tidak.
+### Di Bulan
+salah: Massa benda mengecil di Bulan.
+benar: Yang mengecil beratnya. Massanya tetap.
+### Gaya gesek statis
+salah: Gaya gesek statis selalu sebesar batasnya.
+benar: Selama benda diam, gaya gesek statis menyamai dorongan.
+### Aksi dan reaksi
+salah: Aksi dan reaksi saling meniadakan.
+benar: Keduanya bekerja pada dua benda yang berbeda.
+:::
 
-## Latihan campuran
+## Latihan campuran | Gabungkan beberapa pelajaran
+
+:::bertahap
+### Mencari percepatan sepeda
+Sepeda dan pengendaranya 80 kg. Kayuhannya memberi dorongan 100 N, hambatannya 20 N. Berapa percepatannya?
+1. Resultan gaya: $100 - 20 = 80$ N.
+2. Percepatan: $a = \dfrac{80}{80} = 1$ m/s².
+### Troli bandara
+Troli berisi koper 40 kg didorong 90 N. Gesekannya 30 N. Berapa percepatannya?
+1. Resultan gaya: $90 - 30 =$ [[60]] N.
+2. Percepatan: resultan dibagi massa, yaitu [[1,5]] m/s².
+### Gerobak pasir
+Gerobak 50 kg yang semula diam didorong 95 N. Gesekannya 20 N. Berapa kecepatannya setelah 4 s?
+jawab: 6
+satuan: m/s
+keliru: 1,5 | Itu percepatannya. Kalikan dengan waktunya.
+keliru: 7,6 | Gesekannya belum dikurangkan.
+bahas: Resultannya $95 - 20 = 75$ N, jadi $a = \dfrac{75}{50} = 1,5$ m/s². Setelah 4 s kecepatannya $1,5 \times 4 = 6$ m/s.
+:::
 
 :::cek
 Kotak 10 kg yang semula diam ditarik 70 N. Gaya geseknya 40 N. Kecepatannya setelah 4 s adalah …

@@ -1,8 +1,43 @@
 ---
 judul: Gerak Lurus Beraturan dan Grafiknya
 soal: 17
+ringkas: Satu garis di grafik bisa menceritakan seluruh perjalanan. Atur gerakmu sampai garisnya berimpit dengan contoh.
+pola: sains
+skrip: gerak
 ---
-Benda yang bergerak di lintasan lurus dengan kecepatan tetap disebut melakukan **gerak lurus beraturan** (GLB). Cirinya mudah dikenali: dalam selang waktu yang sama, jarak yang ditempuh selalu sama.
+## Masalah | Perjalanan yang digambar dengan satu garis
+
+Seseorang berjalan di jalan lurus. Sebuah garis mencatat jaraknya dari detik ke detik. Garis itu naik dulu, lalu mendatar.
+
+:::tanya
+Apa yang sedang dilakukan orang itu saat garisnya mendatar?
+:::
+
+## Tebak dulu | Naik, lalu mendatar
+
+:::tebak garis-datar
+Grafik jarak terhadap waktunya naik lurus, lalu mendatar. Cerita mana yang cocok?
+- Ia mendaki bukit, lalu berjalan di tempat datar
+- * Ia berjalan, lalu berhenti
+- Ia berjalan cepat, lalu berjalan pelan
+terbukti: Garis mendatar berarti jaraknya tidak bertambah walaupun waktu terus berjalan.
+meleset: Grafik ini mencatat jarak, bukan bentuk jalannya. Garis mendatar berarti jaraknya tidak bertambah, jadi orangnya berhenti.
+:::
+
+## Simulasi | Tiru grafiknya dengan gerakmu
+
+:::alat tiru-grafik Atur kelajuan setiap 4 detik
+Kalau garisnya sudah berimpit, tekan Jalankan dan lihat titik jejaknya setiap detik.
+misi: satu | Tiru Grafik 1, lalu jalankan
+misi: dua | Tiru Grafik 2, lalu jalankan
+misi: tiga | Tiru Grafik 3, lalu jalankan
+:::
+
+## Konsep dan contoh | Kecepatan tetap, garisnya lurus
+
+:::definisi Gerak lurus beraturan (GLB)
+Gerak di lintasan lurus dengan kecepatan tetap. Dalam selang waktu yang sama, jarak yang ditempuh selalu sama.
+:::
 
 ![Jejak mobil setiap detik berjarak 4 m; grafik jarak terhadap waktu berupa garis lurus miring dan grafik kelajuan terhadap waktu berupa garis mendatar di 4 m/s](gambar/grafik-glb.svg "Mobil ini maju 4 m setiap detik. Grafik jaraknya naik lurus, grafik kelajuannya mendatar."){520}
 
@@ -12,9 +47,7 @@ $$s = v \times t$$
 
 Samakan satuannya dulu. Kalau $v$ dalam m/s, $t$ harus dalam sekon.
 
-## Membaca grafik jarak terhadap waktu
-
-Pada grafik jarak terhadap waktu (grafik $s$-$t$), bentuk garisnya menceritakan geraknya.
+### Membaca grafik jarak terhadap waktu
 
 ![Empat grafik jarak terhadap waktu: mendatar berarti diam, lurus miring berarti kelajuan tetap, makin curam berarti makin cepat, makin landai berarti makin lambat](gambar/bentuk-grafik.svg "Makin curam garisnya, makin besar kelajuannya."){520}
 
@@ -33,9 +66,17 @@ Grafik $s$-$t$ sebuah sepeda berupa garis lurus dari titik nol sampai 48 m pada 
 Jawaban: 6 m/s dan 90 m.
 :::
 
-## Coba baca grafik ini
+## Di dunia nyata | Kereta memakai grafik ini
 
-Raka berangkat ke rumah temannya. Grafik berikut dipakai untuk kedua pertanyaan di bawahnya.
+:::nyata
+### Jadwal kereta api
+ikon: penggaris
+Jadwal kereta di Indonesia bernama Gapeka, singkatan dari Grafik Perjalanan Kereta Api. Isinya [stasiun, waktu, jarak, dan posisi perjalanan setiap kereta](https://www.antaranews.com/berita/4583690/apa-itu-gapeka-2025-jadwal-baru-perjalanan-kereta-api-per-1-februari).
+:::
+
+## Cek | Perjalanan Raka
+
+Raka berangkat ke rumah temannya. Grafik ini dipakai untuk kedua pertanyaan di bawahnya.
 
 ![Grafik jarak terhadap waktu: naik lurus sampai 60 m pada detik ke-20, mendatar sampai detik ke-50, lalu naik lurus sampai 120 m pada detik ke-60](gambar/perjalanan-raka.svg "Perjalanan Raka."){520}
 

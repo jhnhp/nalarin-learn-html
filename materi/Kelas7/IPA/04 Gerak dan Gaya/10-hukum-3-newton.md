@@ -1,8 +1,39 @@
 ---
 judul: Hukum III Newton
 soal: 13
+ringkas: Dorong temanmu di atas papan luncur, dan kamu ikut terdorong mundur. Siapa yang menerima gaya lebih besar?
+pola: sains
+skrip: gaya
 ---
-Dorong dinding dengan telapak tanganmu. Tanganmu terasa tertekan, karena dinding mendorong balik. Gaya tidak pernah muncul sendirian. Gaya selalu datang berpasangan.
+## Masalah | Mendorong, tetapi ikut terdorong
+
+Dorong dinding dengan telapak tanganmu. Tanganmu terasa tertekan, seolah-olah dinding mendorong balik. Kalau kamu melakukannya sambil berdiri di papan luncur, kamu malah meluncur mundur.
+
+:::tanya
+Siapa yang mendorongmu mundur?
+:::
+
+## Tebak dulu | Ringan melawan berat
+
+:::tebak dorong-teman
+Dua orang di papan luncur, 50 kg dan 75 kg. Yang ringan mendorong yang berat. Siapa yang menerima gaya lebih besar?
+- Yang ringan
+- Yang berat
+- * Sama besar
+terbukti: Gayanya selalu sama besar. Yang ringan terpental lebih cepat karena massanya lebih kecil.
+meleset: Gayanya selalu sama besar. Yang berbeda percepatannya: yang ringan terpental lebih cepat karena massanya lebih kecil.
+:::
+
+## Simulasi | Saling mendorong di papan luncur
+
+:::alat papan-luncur Dorong dan lihat keduanya
+Selama didorong, panahnya menunjukkan gaya. Sesudah itu, panah hijau menunjukkan kecepatan.
+misi: sama | Buat keduanya melaju sama cepat
+misi: dua | Buat orang kiri melaju dua kali lebih cepat daripada orang kanan
+misi: dinding | Dorong dinding
+:::
+
+## Konsep dan contoh | Aksi dan reaksi
 
 :::rumus Hukum III Newton
 $$F_{\text{aksi}} = -F_{\text{reaksi}}$$
@@ -14,16 +45,6 @@ Kalau benda A memberi gaya pada benda B, benda B memberi gaya yang sama besar da
 
 Aksi dan reaksi bekerja pada dua benda yang berbeda, jadi keduanya tidak pernah saling meniadakan. Gaya yang bisa saling meniadakan hanyalah gaya-gaya pada benda yang sama.
 
-Kamu memakai hukum ini setiap hari. Saat berjalan, kakimu mendorong lantai ke belakang dan lantai mendorongmu ke depan. Saat berenang, tanganmu mendorong air ke belakang dan air mendorongmu ke depan.
-
-:::konteks Penerapan Konsep di Dunia Nyata: Roket di Luar Angkasa
-Roket menyemburkan gas ke bawah dengan sangat kuat, dan gas itu mendorong roket ke atas sama kuatnya. Yang mendorong adalah gas dari roket itu sendiri, bukan udara di sekitarnya. Karena itu roket tetap bisa melaju di luar angkasa yang hampa.
-:::
-
-:::awas Berat dan gaya normal bukan pasangan aksi-reaksi
-Pada buku di atas meja, berat dan gaya normal sama-sama bekerja pada buku. Pasangan dari berat buku adalah gaya tarik buku pada Bumi. Pasangan dari gaya normal adalah dorongan buku pada meja.
-:::
-
 :::contoh
 Sinta (40 kg) dan Tio (60 kg) berdiri di papan luncur. Sinta mendorong Tio dengan gaya 120 N. Berapa percepatan masing-masing kalau gesekannya diabaikan?
 
@@ -33,6 +54,23 @@ Sinta (40 kg) dan Tio (60 kg) berdiri di papan luncur. Sinta mendorong Tio denga
 
 Jawaban: Tio 2 m/s² dan Sinta 3 m/s², berlawanan arah. Gayanya sama, tetapi percepatannya berbeda karena massanya berbeda.
 :::
+
+:::awas Berat dan gaya normal bukan pasangan aksi-reaksi
+Pada buku di atas meja, berat dan gaya normal sama-sama bekerja pada buku. Pasangan dari berat buku adalah gaya tarik buku pada Bumi. Pasangan dari gaya normal adalah dorongan buku pada meja.
+:::
+
+## Di dunia nyata | Bergerak dengan mendorong ke belakang
+
+:::nyata
+### Berjalan dan berenang
+ikon: jejak
+Kakimu mendorong lantai ke belakang, dan lantai mendorongmu ke depan. Saat berenang, tanganmu mendorong air ke belakang dan air mendorongmu ke depan.
+### Roket di luar angkasa
+ikon: planet
+Roket menyemburkan gas ke bawah, dan gas itu mendorong roket ke atas sama kuatnya. Yang mendorong adalah gasnya sendiri, bukan udara, jadi roket tetap bisa dipercepat di ruang hampa.
+:::
+
+## Cek | Uji pemahamanmu
 
 :::cek
 Palu memukul paku dengan gaya 300 N ke bawah. Gaya paku pada palu adalah …

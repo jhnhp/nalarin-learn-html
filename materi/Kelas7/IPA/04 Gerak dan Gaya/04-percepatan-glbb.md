@@ -1,12 +1,44 @@
 ---
 judul: Percepatan dan GLBB
 soal: 9, 18
+ringkas: Motor yang dipercepat menempuh jarak yang makin panjang setiap detiknya. Jalankan mobilnya dan lihat jejaknya.
+pola: sains
 ---
-Lampu hijau menyala. Motor yang tadinya diam melaju makin lama makin cepat. Seberapa cepat kecepatannya bertambah? Ukurannya disebut **percepatan**, yaitu perubahan kecepatan setiap satuan waktu.
+## Masalah | Lampu hijau menyala
+
+Motor yang tadinya diam melaju makin lama makin cepat. Dua motor bisa sama-sama mencapai 10 m/s, tetapi yang satu butuh 2 detik dan yang lain 5 detik.
+
+:::tanya
+Bagaimana mengukur seberapa cepat kecepatan itu bertambah?
+:::
+
+## Tebak dulu | Detik kedua
+
+:::tebak detik-kedua
+Sebuah mobil mulai dari diam dan dipercepat dengan tetap. Pada detik pertama ia maju 1 m. Berapa meter ia maju selama detik kedua saja?
+- 1 m
+- 2 m
+- * 3 m
+terbukti: Posisinya 1 m pada detik ke-1 dan 4 m pada detik ke-2, jadi selama detik kedua ia maju 3 m.
+meleset: Posisinya 1 m pada detik ke-1 dan 4 m pada detik ke-2. Selama detik kedua saja ia maju 3 m. Coba di simulasi dengan kecepatan awal 0 dan percepatan 2 m/s².
+:::
+
+## Simulasi | Jejak mobil setiap detik
+
+:::sim sim/gerak-mobil.html 640 Gerak lurus dan grafiknya
+Perhatikan jarak antartitik jejaknya dan bentuk kedua grafiknya. Misi dinilai setelah mobilnya berjalan sampai detik ke-6.
+misi: tetap | Gerak tetap: buat mobil menempuh 42 m dalam 6 s
+misi: cepat | Gerak dipercepat: buat kecepatannya naik dari 2 m/s menjadi 14 m/s dalam 6 s
+misi: berhenti | Gerak diperlambat: buat mobil berhenti tepat pada detik ke-4
+:::
+
+## Konsep dan contoh | Percepatan
 
 ![Posisi mobil setiap detik makin berjauhan dan kecepatannya 2, 5, 8, 11, lalu 14 m/s; grafik kecepatan terhadap waktu berupa garis lurus miring](gambar/percepatan.svg "Kecepatan mobil ini bertambah 3 m/s setiap detik, jadi percepatannya 3 m/s²."){520}
 
 :::rumus Percepatan
+Percepatan adalah perubahan kecepatan setiap satuan waktu.
+
 $$a = \frac{v - v_0}{t}$$
 
 | Lambang | Arti | Satuan |
@@ -17,21 +49,11 @@ $$a = \frac{v - v_0}{t}$$
 | $t$ | selang waktu | s |
 :::
 
-Gerak lurus dengan percepatan tetap disebut **gerak lurus berubah beraturan** (GLBB). Kalau kecepatannya bertambah, geraknya *dipercepat*. Kalau berkurang, geraknya *diperlambat* dan nilai $a$ negatif.
-
-Pada gerak dipercepat, jarak yang ditempuh makin panjang dari detik ke detik. Akibatnya, grafik $s$-$t$ melengkung makin curam, sedangkan grafik $v$-$t$ berupa garis lurus miring.
-
-:::sim sim/gerak-mobil.html 640 Gerak lurus dan grafiknya
-Jalankan ketiga jenis gerak. Perhatikan jarak antartitik jejaknya dan bentuk kedua grafiknya.
+:::definisi Gerak lurus berubah beraturan (GLBB)
+Gerak lurus dengan percepatan tetap. Kalau kecepatannya bertambah, geraknya *dipercepat*. Kalau berkurang, geraknya *diperlambat* dan nilai $a$ negatif.
 :::
 
-## Jarak pada GLBB
-
-Kecepatannya terus berubah, jadi pakai nilai tengah antara kecepatan awal dan kecepatan akhir:
-
-$$s = \frac{v_0 + v}{2} \times t$$
-
-Mobil pada gambar menempuh $\dfrac{2 + 14}{2} \times 4 = 32$ m dalam 4 s.
+Pada gerak dipercepat, grafik $s$-$t$ melengkung makin curam, sedangkan grafik $v$-$t$ berupa garis lurus miring.
 
 :::contoh
 Motor melaju 6 m/s, lalu dipercepat hingga 18 m/s dalam 4 s. Berapa percepatannya?
@@ -42,6 +64,14 @@ Motor melaju 6 m/s, lalu dipercepat hingga 18 m/s dalam 4 s. Berapa percepatanny
 Jawaban: 3 m/s²
 :::
 
+### Jarak pada GLBB
+
+Kecepatannya terus berubah, jadi pakai nilai tengah antara kecepatan awal dan kecepatan akhir:
+
+$$s = \frac{v_0 + v}{2} \times t$$
+
+Mobil pada gambar menempuh $\dfrac{2 + 14}{2} \times 4 = 32$ m dalam 4 s.
+
 :::contoh
 Mobil melaju 12 m/s, lalu direm hingga berhenti dalam 3 s. Tentukan percepatannya dan jarak yang ditempuh selama direm.
 
@@ -50,6 +80,16 @@ Mobil melaju 12 m/s, lalu direm hingga berhenti dalam 3 s. Tentukan percepatanny
 
 Jawaban: $-4$ m/s² dan 18 m.
 :::
+
+## Di dunia nyata | Kenapa harus menjaga jarak
+
+:::nyata
+### Jarak aman di jalan
+ikon: spidometer
+Rem tidak menghentikan motor seketika. Dengan rem yang sama, kecepatan dua kali lipat membuat waktu berhentinya dua kali lipat dan jarak berhentinya empat kali lipat.
+:::
+
+## Cek | Uji pemahamanmu
 
 :::cek
 Kereta mainan melaju 1 m/s. Tiga detik kemudian kecepatannya 7 m/s. Percepatannya adalah …
