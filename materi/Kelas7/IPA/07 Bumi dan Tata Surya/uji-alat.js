@@ -16,6 +16,10 @@ module.exports = {
   'revolusi-musim': {
     kabisat: `await kosong('tahun 0');geser(0,124);await harap('124 tahun tanpa kabisat','sebulan');tombol('Tiap 4 tahun');geser(0,200);await tunggu(600);geser(0,385);await harap('385 tahun, tiap 4 tahun','empat');tombol('Sekarang');geser(0,400);await harap('400 tahun aturan sekarang','tepat');`,
   },
+  'karakteristik-fase-bulan': {
+    malam: `const cari=async(n,k)=>{for(let v=1;v<=30;v++){geser(0,v);if([...document.querySelectorAll('[data-alat="malam"] b')].some(b=>b.textContent===n)){await harap(n,k);return}}throw Error('tidak ketemu '+n)};await kosong('malam ini');await cari('Purnama','purnama');await cari('Bulan baru','baru');const i=document.querySelector('[data-alat="malam"] input[type=date]');i.value='2013-08-17';i.dispatchEvent(new Event('input',{bubbles:true}));await harap('17 Agustus 2013','lahir');`,
+  },
   'sim/rotasi': {rotasi: `geser('Jam di Jakarta',3.75);await harap('03.45 WIB','terbit');geser('Jam di Jakarta',17);await harap('17.00 WIB','beda');centang('terbalik');geser('Jam di Jakarta',6.5);await harap('terbalik, 06.30 WIB','barat');`},
   'sim/musim': {musim: `geser('Tanggal',172);await harap('22 Juni','pendek');geser('Tanggal',79);await harap('21 Maret','sama');tombol('Tegak');await tunggu(900);for(let i=0;i<8;i++){geser('Tanggal',20+31*i);await tunggu(80);}await harap('poros tegak, delapan bulan','tegak');`},
+  'sim/bulan': {bulan: `geser('Hari sejak Bulan baru',4);await harap('hari ke-4','sabit');geser('Hari sejak Bulan baru',14.7);await harap('hari ke-14,7','purnama');geser('Hari sejak Bulan baru',0);await harap('hari ke-0','gelap');centang('tidak berputar');geser('Hari sejak Bulan baru',16);await harap('tidak berputar, hari ke-16','jauh');`},
 };

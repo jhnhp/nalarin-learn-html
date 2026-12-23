@@ -35,4 +35,27 @@
     pilih(0); gambar();
   });
   misi('kabisat', {sebulan: k => k.aturan === 0 && k.d > 28.5 && k.d < 31.6, empat: k => k.aturan === 1 && k.d < -2.9 && k.d > -3.2, tepat: k => k.aturan === 2 && k.n >= 400});
+
+  /* ---------- 6. fase Bulan pada tanggal pilihan, pukul 19.00 WIB. Letaknya dari suku-suku utama gerak Bulan (Meeus), melesetnya kurang dari 1° ---------- */
+  function faseBulan(jd){   // sudut Bulan dari Matahari dilihat dari Bumi: 0 Bulan baru, 180 purnama
+    const T = (jd - 2451545) / 36525, s = (a, b) => (a + b * T) * RAD, D = s(297.8501921, 445267.1114034), M = s(357.5291092, 35999.0502909), B = s(134.9633964, 477198.8675055);
+    return ((D / RAD + 6.289 * Math.sin(B) - 2.1 * Math.sin(M) + 1.274 * Math.sin(2 * D - B) + .658 * Math.sin(2 * D) + .214 * Math.sin(2 * B) + .11 * Math.sin(D)) % 360 + 360) % 360;
+  }
+  buat('malam', isi => {
+    const HARI = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'], R = 64, C = [104, 104], P = [276, 104], kini = new Date(), dua = n => String(n).padStart(2, '0'), hariIni = `${kini.getFullYear()}-${dua(kini.getMonth() + 1)}-${dua(kini.getDate())}`; let sentuh = false;
+    const s = bidang(isi, 220, 'Kiri: Bulan seperti yang terlihat dari Bumi. Kanan: letak Bulan di jalurnya, dilihat dari atas.'), foto = (x, y, r) => `<image href="${GAMBAR}purnama.webp" x="${(x - r / .96).toFixed(2)}" y="${(y - r / .96).toFixed(2)}" width="${(2 * r / .96).toFixed(2)}" height="${(2 * r / .96).toFixed(2)}"/>`;
+    const [, atas] = lapis(s, `<defs><clipPath id="malam-bulat"><circle cx="${C[0]}" cy="${C[1]}" r="${R + .6}"/></clipPath><filter id="malam-lembut" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.4"/></filter></defs><rect width="360" height="212" rx="10" fill="${LANGIT}"/>${bintik(0, 0, 360, 212, 80, 31)}<circle cx="${P[0]}" cy="${P[1]}" r="44" fill="none" stroke="#5a75b8" stroke-width="1.6"/>${planet(3, ...P, 34)}${[72, 104, 136].map(y => Alat.panah(355, y, 333, y, '#ffcf5c', 3)).join('')}` + kata(C[0], 24, 'Dilihat dari Bumi', {w: TINTA, b: 700}) + kata(P[0], 24, 'Dilihat dari atas', {w: TINTA, b: 700}) + kata(P[0], 174, 'panah: cahaya Matahari', {w: REDUP}) + foto(...C, R));
+    const wadah = kotakGeser(isi), pilihan = el(`<label><span>Mulai dari tanggal</span><input type="date" min="1950-01-01" max="2099-12-31" value="${hariIni}" style="font:inherit;padding:8px 12px;border:1px solid var(--line-2);border-radius:10px;background:var(--surface);color:var(--ink)"></label>`), masuk = pilihan.querySelector('input'); wadah.appendChild(pilihan);
+    const g = geser(wadah, 'Maju berapa hari', [0, 30, 1, 0], v => v + ' hari', () => { sentuh = true; gambar(); }), kabar = kabarBaru(isi), isiAngka = hasil(isi, ['Bentuknya', 'Bagian terang']); masuk.oninput = () => { if(masuk.value){ sentuh = true; g.v = 0; gambar(); } };
+    function gambar(){
+      const [th, bl, tg] = (masuk.value || hariIni).split('-').map(Number), t = Date.UTC(th, bl - 1, tg + g.v, 12), d = new Date(t), e = faseBulan(t / 864e5 + 2440587.5), a = e * RAD, terang = (1 - Math.cos(a)) / 2, dekat = x => Math.abs((e - x + 540) % 360 - 180) < 6.1, n = q => q.toFixed(2);
+      const nama = dekat(0) ? 'Bulan baru' : e < 90 && !dekat(90) ? 'Sabit muda' : dekat(90) ? 'Separuh awal' : dekat(180) ? 'Purnama' : e < 180 ? 'Cembung awal' : dekat(270) ? 'Separuh akhir' : e < 270 ? 'Cembung akhir' : 'Sabit tua', naik = e < 180, x = (naik ? 1 : -1) * Math.cos(a), [cx, cy] = C;
+      const gelap = `M${cx} ${cy - R}A${R} ${R} 0 0 ${naik ? 0 : 1} ${cx} ${cy + R}A${n(Math.max(.02, Math.abs(x) * R))} ${R} 0 0 ${x > 0 ? 0 : 1} ${cx} ${cy - R}Z`, bx = P[0] + 44 * Math.cos(a), by = P[1] - 44 * Math.sin(a), jam = q => dua(Math.round(q + 24) % 24) + '.00';
+      atas.innerHTML = `<g clip-path="url(#malam-bulat)"><path d="${gelap}" fill="#060b1c" opacity=".94" filter="url(#malam-lembut)"/></g>${foto(bx, by, 9)}<path d="M${n(bx)} ${n(by - 9.3)}A9.3 9.3 0 0 0 ${n(bx)} ${n(by + 9.3)}Z" fill="#060b1c" opacity=".88"/>` + kata(180, 201, `${HARI[d.getUTCDay()]}, ${d.getUTCDate()} ${BULAN[d.getUTCMonth()]} ${d.getUTCFullYear()}`, {w: '#fff', b: 800, u: 15});
+      kabar.textContent = nama === 'Bulan baru' ? 'Bulan terbit dan terbenam bersama Matahari. Sisi terangnya membelakangi kita, jadi malam ini tidak ada Bulan.' : `Bulan terbit sekitar pukul ${jam(6 + e / 15)} dan terbenam sekitar pukul ${jam(18 + e / 15)} waktu setempat.`;
+      isiAngka(nama, Math.round(terang * 100) + '%'); lapor(isi, {nama, sentuh, lama: (Date.now() - t) / 31557600000});
+    }
+    gambar();
+  });
+  misi('malam', {purnama: k => k.sentuh && k.nama === 'Purnama', baru: k => k.sentuh && k.nama === 'Bulan baru', lahir: k => k.sentuh && k.lama > 4});
 })();

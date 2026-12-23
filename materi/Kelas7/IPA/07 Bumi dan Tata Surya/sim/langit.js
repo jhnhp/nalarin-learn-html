@@ -1,6 +1,6 @@
 /* Benda langit yang dipakai bersama oleh simulasi rotasi, musim, bulan, dan gerhana.
    Di bola Bumi: kutub utara di sumbu y, bujur 0° di sumbu x, bujur timur ke arah z negatif. Jadi memutar rotation.y ke arah positif
-   sama dengan memutar Bumi dari barat ke timur. Peta permukaan, lampu kota, dan peta Bulan dari NASA (domain publik); awannya buatan. */
+   sama dengan memutar Bumi dari barat ke timur. Peta permukaan, lampu kota, dan peta Bulan (CGI Moon Kit) dari NASA; awannya buatan. */
 export async function langit(S, {pakaiBulan = false} = {}){
   const {T, dunia} = S, RAD = Math.PI / 180, letak = f => new URL(f, import.meta.url).href;
   const muat = (f, warna) => new T.TextureLoader().loadAsync(letak(f)).then(t => { if(warna) t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; t.wrapS = T.RepeatWrapping; return t; });
@@ -44,7 +44,16 @@ export async function langit(S, {pakaiBulan = false} = {}){
     const g = new T.Group(), m = new T.MeshBasicMaterial({color: 0xffcf5c, toneMapped: false}), q = new T.Quaternion().setFromUnitVectors(new T.Vector3(0, 1, 0), arah.clone().normalize());
     P.forEach(p => { const a = new T.Group(), b = new T.Mesh(new T.CylinderGeometry(tebal, tebal, panjang * .76, 12), m), u = new T.Mesh(new T.ConeGeometry(tebal * 3.5, panjang * .26, 20), m); b.position.y = -panjang * .13; u.position.y = panjang * .37; a.add(b, u); a.position.copy(p); a.quaternion.copy(q); g.add(a); }); return g;
   }
-  function bulan(r = .27, rinci = 96){ const m = new T.Mesh(new T.SphereGeometry(r, rinci, rinci * .75), new T.MeshStandardMaterial({map: petaBulan, normalMap: arahBulan, normalScale: new T.Vector2(1.2, 1.2), roughness: 1})); return m; }
+  /* Bulan: peta warna dan arah permukaannya dari NASA. Terangnya hampir rata sampai ke tepi, seperti Bulan yang sebenarnya.
+     bumi (pusat dan jari-jari) dan payung (jari-jari umbra dan penumbra di jarak Bulan) hanya dipakai saat gerhana. */
+  function bulan(r = .27, {rinci = 96, redup = .02} = {}){
+    const u = {peta: {value: petaBulan}, arah: {value: arahBulan}, surya, redup: {value: redup}, bumi: {value: new T.Vector4(0, 0, 0, 0)}, payung: {value: new T.Vector2(1, 1)}};
+    const m = new T.Mesh(new T.SphereGeometry(r, rinci, rinci * .75), new T.ShaderMaterial({uniforms: u, vertexShader: 'varying vec2 u; varying vec3 l, p; varying mat3 M; void main(){ u = uv; l = normalize(position); M = mat3(modelMatrix); vec4 w = modelMatrix * vec4(position, 1.); p = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }', fragmentShader: `uniform sampler2D peta, arah; uniform vec3 surya; uniform float redup; uniform vec4 bumi; uniform vec2 payung; varying vec2 u; varying vec3 l, p; varying mat3 M;
+      void main(){ vec3 N = normalize(l), E = normalize(vec3(N.z, 0., -N.x) + 1e-5), U = cross(N, E), a = texture2D(arah, u).xyz * 2. - 1., n = normalize(M * (a.x * E + a.y * U + a.z * N)), V = normalize(cameraPosition - p), d = texture2D(peta, u).rgb;
+        float c = max(0., dot(n, surya)), rata = smoothstep(-.02, .06, dot(normalize(M * N), surya)), v = max(.12, dot(normalize(M * N), V)), t = mix(c * 1.25, 1.9 * c / (c + v), .62) * rata; vec3 w = d * (t * 1.12 + redup * vec3(.7, .85, 1.3));
+        if(bumi.w > 0.){ vec3 q = p - bumi.xyz; float s = -dot(q, surya), x = length(q + surya * s), k = s > 0. ? smoothstep(payung.x, payung.y, x) : 1., g = s > 0. ? smoothstep(payung.x * 1.02, payung.x * .97, x) : 0.; w = d * t * mix(vec3(.02), vec3(1.12), k) + d * g * mix(vec3(.62, .17, .07), vec3(.34, .075, .035), smoothstep(payung.x, 0., x)) * max(0., dot(normalize(M * N), surya)); }
+        gl_FragColor = vec4(w, 1.);${AKHIR}`})); m.seting = u; return m;
+  }
 
   return {surya, bumi, titik, jalur, garisBujur, garisLintang, paku, bintang, pendar, matahari, panahCahaya, bulan, acak, RAD};
 }
