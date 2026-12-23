@@ -115,7 +115,7 @@ def m11f_gapura_alat():
     induk(q.isi, (0, 0, -4.4)); return _selesai(13.2, 0)
 
 # ---------- pelajaran 5: gunung dan danau ----------
-def m11f_danau():
+def m11t_danau():
     """Gunung bersalju dan bayangannya di danau yang tenang."""
     def tinggi(x, y):
         a = 0
