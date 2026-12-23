@@ -20,7 +20,7 @@ Bab yang diduga semester genap didahulukan. Ubah kalau sekolahmu berbeda.
 | ☑ | 4 | IPA 5 Kimia Hijau | 10 | 149–172 |
 | ☑ | 5 | IPA 6 Keanekaragaman Makhluk Hidup | 10 | 173–206 |
 | ☑ | 6 | IPA 7 Energi Terbarukan | 12 | 207–230 |
-| ☐ | 7 | IPA 8 Perubahan Iklim ([catatan serah terima](serah-terima-ipa-8.md)) | 11 | 231–272 |
+| ☑ | 7 | IPA 8 Perubahan Iklim ([catatan serah terima](serah-terima-ipa-8.md)) | 11 | 231–272 |
 | ☑ | 8 | Matematika 1 Eksponen dan Logaritma | 13 | 1–34 |
 | ☑ | 9 | Matematika 2 Barisan dan Deret | 10 | 35–70 |
 | ☑ | 10 | Matematika 3 Perbandingan Trigonometri | 11 | 71–106 |

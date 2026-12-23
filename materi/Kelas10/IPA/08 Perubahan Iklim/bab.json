@@ -1,376 +1,2190 @@
 {
   "title": "Perubahan Iklim",
-  "summary": "Gejala dan dampak perubahan iklim, El Nino dan La Nina, peningkatan CO₂ dan efek rumah kaca, penyebab dari aktivitas manusia, penipisan ozon, serta mitigasi, adaptasi, dan kerja sama global.",
+  "summary": "Dari dua tabung kaca tahun 1856 sampai rencana sebuah kota pesisir, tentang gas yang menghangatkan Bumi dan cara menghadapinya.",
   "status": "lengkap",
+  "versi": 2,
   "lessons": [
     {
       "id": "cuaca-vs-iklim-dan-atmosfer",
-      "title": "Perbedaan Cuaca vs Iklim dan Struktur Dinamika Atmosfer Bumi",
-      "kind": "artikel",
-      "duration": "5 menit",
+      "title": "Cuaca atau Iklim?",
+      "kind": "simulasi",
+      "duration": "9 menit",
+      "ringkas": "Hari ini dingin. Apakah itu berarti Bumi tidak memanas?",
+      "pola": "sains",
+      "sampul": "gambar/stasiun-cuaca.webp",
+      "skrip": "iklim",
+      "soal": [
+        [
+          1,
+          2
+        ]
+      ],
       "blocks": [
         {
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Pagi yang dingin"
+        },
+        {
+          "type": "image",
+          "src": "gambar/stasiun-cuaca.webp",
+          "alt": "Stasiun cuaca kecil di padang rumput dengan kotak termometer putih, penakar hujan, dan baling-baling angin",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
           "type": "text",
-          "html": "<p><b>Perbedaan Cuaca vs Iklim dan Struktur Dinamika Atmosfer Bumi</b>: Skala waktu dan wilayah; sirkulasi atmosfer sel Hadley, Ferrel, Polar; peran atmosfer menjaga suhu layak huni rata-rata bumi 15°C.</p>"
+          "html": "<p>Di tengah kemarau panjang, suatu pagi kamu bangun kedinginan. Temanmu berkata, \"Katanya Bumi memanas. Mana buktinya?\"</p>"
         },
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Mengapa kamu Menyiapkan Payung karena Cuaca Hari Ini, tapi Petani Menanam Padi Berdasarkan Musim?",
-          "html": "<p>Pagi hari di kotamu cerah terik, namun sore hari tiba-tiba diguyur hujan deras disertai petir. Ini adalah dinamika cuaca yang bisa berubah dalam hitungan jam. Sementara itu, para petani di pedesaan selalu memulai masa tanam padi pada bulan Oktober hingga April mengikuti pola musim hujan yang ajek selama puluhan tahun. Mengapa skala waktu dan ruang cuaca berbeda dari iklim?</p>"
+          "type": "tanya",
+          "html": "<p>Bisakah satu hari yang dingin membantah pemanasan Bumi?</p>"
         },
         {
-          "type": "callout",
-          "variant": "sejarah",
-          "title": "Kilas Balik Sejarah: Wladimir Köppen dan Sistem Klasifikasi Iklim Global 1884",
-          "html": "<p>Klimatolog Rusia-Jerman Wladimir Köppen menerbitkan peta klasifikasi iklim dunia pertama pada tahun 1884. Köppen mengelompokkan iklim global berdasarkan kombinasi rata-rata curah hujan bulanan, fluktuasi suhu tahunan, dan tipe vegetasi alami yang tumbuh (seperti iklim tropis basah Af di sebagian besar Indonesia).</p>"
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Berapa lama?"
+        },
+        {
+          "type": "tebak",
+          "id": "lama",
+          "question": "<p>Untuk mengetahui iklim sebuah kota, suhunya perlu dicatat selama&nbsp;…</p>",
+          "options": [
+            "satu minggu",
+            "satu tahun",
+            "sekitar 30 tahun"
+          ],
+          "benar": 2,
+          "terbukti": "Tiga puluh tahun cukup panjang untuk meredam tahun yang kebetulan panas atau dingin.",
+          "meleset": "Sekitar 30 tahun. Catatan yang pendek mudah tertipu oleh tahun yang kebetulan panas atau dingin."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Dua kota, 40 tahun",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "cuaca",
+          "title": "Potong catatannya",
+          "caption": "<p>Setiap titik adalah suhu rata-rata satu tahun. Kedua kota ini rekaan.</p>",
+          "misi": [
+            {
+              "k": "tetap",
+              "t": "Lihat 30 tahun penuh di Kota A"
+            },
+            {
+              "k": "naik",
+              "t": "Lihat 30 tahun penuh di Kota B"
+            },
+            {
+              "k": "tipu",
+              "t": "Cari potongan 3–10 tahun di Kota B yang garisnya justru turun"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Hari ini dan 30 tahun"
         },
         {
           "type": "callout",
           "variant": "definisi",
-          "title": "Definisi Konseptual: Distingsi Cuaca vs Iklim dan Struktur Lima Lapisan Atmosfer Bumi",
-          "html": "<ol><li>Cuaca: Keadaan fisik udara (suhu, kelembapan, tekanan, angin, awan, presipitasi) pada waktu tertentu dan di wilayah yang relatif sempit (berubah cepat harian).</li><li>Iklim: Rata-rata statistik kondisi cuaca dalam rentang waktu yang sangat panjang (standar WMO minimal 30 tahun) di wilayah geografis yang luas.</li><li>Lima Lapisan Atmosfer Bumi:<ul><li>Troposfer (0-12 km): Tempat seluruh fenomena cuaca (awan, hujan, badai) berlangsung; suhu turun seiring ketinggian (lapisan lapse rate).</li><li>Stratosfer (12-50 km): Mengandung lapisan gas ozon (\\(O_3\\)) penyerap sinar UV berbahaya.</li><li>Mesosfer (50-85 km): Tempat terbakarnya meteoroid luar angkasa; lapisan terdingin (\\(-90^\\circ\\)C).</li><li>Termosfer (85-600 km): Mengandung ionosfer pemantul gelombang radio dan tempat munculnya aurora.</li><li>Eksosfer (&gt; 600 km): Batas terluar berangsur membaur dengan ruang hampa antarplanet.</li></ul></li></ol>"
-        },
-        {
-          "type": "callout",
-          "variant": "rumus",
-          "title": "Matriks Analisis Pembeda Cuaca vs Iklim",
-          "html": "<table class=\"var-table\"><thead><tr><th>Parameter Pembeda</th><th>Cuaca</th><th>Iklim</th></tr></thead><tbody><tr><td>Skala Waktu</td><td>Sangat singkat (menit, jam, hari)</td><td>Sangat panjang (minimal 30 tahun)</td></tr><tr><td>Cakupan Wilayah</td><td>Sempit dan lokal (satu kota/kecamatan)</td><td>Luas (regional, kontinental, zona iklim global)</td></tr><tr><td>Sifat Keteraturan</td><td>Sangat dinamis dan cepat berubah-ubah</td><td>Stabil dengan siklus tahunan yang terpola</td></tr><tr><td>Cabang Ilmu</td><td>Meteorologi (prediksi harian BMKG)</td><td>Klimatologi (analisis tren perubahan iklim)</td></tr></tbody></table>"
+          "title": "Cuaca dan iklim",
+          "html": "<p><b>Cuaca</b> adalah keadaan udara di suatu tempat dalam waktu singkat. <b>Iklim</b> adalah pola cuaca di suatu daerah, biasanya dirata-ratakan selama <a href=\"https://wmo.int/media/news/its-warmer-average-what-average\">30 tahun</a>.</p>"
         },
         {
           "type": "text",
-          "html": "<p><b>Cuaca</b> adalah keadaan atmosfer di suatu tempat dalam waktu singkat (jam, hari). <b>Iklim</b> adalah pola rata-rata cuaca (suhu, curah hujan, angin, tekanan udara) di suatu daerah dalam jangka panjang (umumnya ≥ 30 tahun). Menurut PBB, <b>perubahan iklim</b> adalah perubahan suhu dan pola cuaca dalam jangka panjang.</p>"
-        },
-        {
-          "type": "text",
-          "html": "<table><tr><th>Gejala</th><th>Data</th></tr><tr><td>Suhu rata-rata permukaan bumi naik</td><td>lebih dari 1 °C sejak 1880 (NASA GISS)</td></tr><tr><td>Suhu permukaan laut naik</td><td>± 0,14 °C per dekade sejak 1901 (NOAA)</td></tr><tr><td>Es mencair</td><td>es laut Arktik musim panas menyusut ± 12,2% per dekade; es Puncak Jaya di Papua tinggal sekitar 1% dari luas semula</td></tr><tr><td>Muka air laut naik</td><td>rata-rata global ± 3,3 mm per tahun</td></tr><tr><td>Cuaca ekstrem</td><td>kemarau panjang (El Nino) dan hujan ekstrem (La Nina) lebih sering dan kuat</td></tr></table>"
+          "html": "<p><b>Perubahan iklim</b> berarti suhu dan pola cuaca bergeser dalam jangka panjang. Potongan pendek di Kota B tadi bisa turun, padahal iklimnya memanas.</p>\n<table><thead><tr><th>Kalimat</th><th>Tentang</th></tr></thead><tbody><tr><td>Sore ini hujan petir</td><td>Cuaca</td></tr><tr><td>Januari biasanya basah di sini</td><td>Iklim</td></tr><tr><td>Kemarau makin panjang sejak 1990-an</td><td>Perubahan iklim</td></tr></tbody></table>"
         },
         {
           "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Heptana terbakar sempurna: C₇H₁₆ + 11O₂ → 7CO₂ + 8H₂O. Berapa gram CO₂ dari 50 g heptana? (Ar C = 12, H = 1, O = 16)</p>",
+          "title": "Satu hari dan satu dekade",
+          "question": "<p>Suhu rata-rata Juli di sebuah desa selama 30 tahun 24,0&nbsp;°C (contoh). Sepuluh Juli terakhir rata-ratanya 24,8&nbsp;°C, dan pagi ini 19&nbsp;°C. Mana yang menunjukkan perubahan?</p>",
           "steps": [
-            "Mr C₇H₁₆ = 100 → mol = 50/100 = 0,5 mol.",
-            "mol CO₂ = 7 × 0,5 = 3,5 mol.",
-            "Massa CO₂ = 3,5 × 44."
+            "Pagi ini \\(24{,}0 - 19 = 5\\) °C lebih dingin, tetapi itu hanya satu pagi.",
+            "Sepuluh Juli terakhir \\(24{,}8 - 24{,}0 = 0{,}8\\) °C lebih hangat, dan itu rata-rata dari sekitar 310 hari."
           ],
-          "answer": "154 g"
+          "answer": "Rata-rata sepuluh tahun itu. Selisihnya kecil, tetapi bertahan lama."
+        },
+        {
+          "type": "bagian",
+          "nama": "Di dunia nyata",
+          "ikon": "globe",
+          "judul": "Tanda-tandanya"
+        },
+        {
+          "type": "nyata",
+          "items": [
+            {
+              "judul": "Udara",
+              "ikon": "termometer",
+              "html": "<p>Suhu rata-rata Bumi pada 2025 sudah <a href=\"https://science.nasa.gov/earth/explore/earth-indicators/global-temperature/\">1,19&nbsp;°C di atas</a> rata-rata 1951–1980.</p>"
+            },
+            {
+              "judul": "Es Papua",
+              "ikon": "salju",
+              "html": "<p>Gletser di Puncak Jaya tinggal <a href=\"https://en.wikipedia.org/wiki/Puncak_Jaya\">0,165&nbsp;km²</a> pada 2024. Sekitar 99% sudah hilang sejak 1850.</p>"
+            },
+            {
+              "judul": "Laut",
+              "ikon": "gelombang",
+              "html": "<p>Muka laut naik sekitar <a href=\"https://www.jpl.nasa.gov/news/nasa-analysis-shows-la-nina-limited-sea-level-rise-in-2025/\">10&nbsp;cm sejak 1993</a>.</p>"
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "awas",
+          "title": "Bukan semua bencana",
+          "html": "<p>Gempa bumi dan letusan gunung api berasal dari dalam Bumi. Keduanya bukan akibat perubahan iklim.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Kalimat yang menjelaskan iklim adalah&nbsp;…</p>",
+          "options": {
+            "A": "Angin kencang merobohkan pohon tadi malam",
+            "B": "Besok pagi diperkirakan berkabut",
+            "C": "Pesisir utara rata-rata lebih kering daripada pegunungan di selatannya",
+            "D": "Siang ini suhunya 34&nbsp;°C"
+          },
+          "answer": "C",
+          "hint": "Cari kalimat yang berbicara tentang pola, bukan satu kejadian.",
+          "explanation": "Kata \"rata-rata\" menunjukkan pola yang dikumpulkan dalam waktu lama. Tiga kalimat lain tentang satu waktu tertentu."
+        },
+        {
+          "type": "check",
+          "question": "<p>Grafik suhu sebuah kota turun dari tahun 2021 ke 2024. Kesimpulan yang paling tepat&nbsp;…</p>",
+          "options": {
+            "A": "kota itu mendingin untuk seterusnya",
+            "B": "termometernya pasti rusak",
+            "C": "perubahan iklim sudah berhenti",
+            "D": "empat tahun terlalu pendek untuk menyimpulkan iklimnya"
+          },
+          "answer": "D",
+          "hint": "Ingat potongan pendek di Kota B.",
+          "explanation": "Suhu naik turun dari tahun ke tahun. Arah jangka panjangnya baru terlihat dari catatan puluhan tahun."
+        },
+        {
+          "type": "check",
+          "question": "<p>Data yang paling berguna untuk memeriksa perubahan iklim di daerahmu adalah&nbsp;…</p>",
+          "options": {
+            "A": "curah hujan bulanan dari 1980 sampai sekarang",
+            "B": "foto awan hari ini dari sepuluh kecamatan",
+            "C": "suhu setiap jam selama satu minggu",
+            "D": "ramalan cuaca untuk besok"
+          },
+          "answer": "A",
+          "hint": "Yang dicari perubahan pola, jadi catatannya harus panjang.",
+          "explanation": "Catatan lebih dari 40 tahun bisa dibandingkan antara masa lalu dan sekarang. Data satu minggu hanya menunjukkan cuaca."
         }
       ]
     },
     {
       "id": "fisika-efek-rumah-kaca-antropogenik",
-      "title": "Gas Rumah Kaca (GRK) dan Mekanisme Pemanasan Atmosfer",
+      "title": "Selimut Bumi",
       "kind": "simulasi",
-      "duration": "3 menit",
+      "duration": "10 menit",
+      "ringkas": "Tanpa gas rumah kaca, lautan akan membeku. Terlalu banyak juga menjadi masalah.",
+      "pola": "sains",
+      "sampul": "gambar/dua-planet.webp",
+      "skrip": "iklim",
+      "soal": [
+        [
+          8
+        ]
+      ],
       "blocks": [
         {
-          "type": "text",
-          "html": "<p>Charles David Keeling mulai mengukur CO₂ di Mauna Loa, Hawaii, pada 1958. Konsentrasinya terus naik dari ± 315 ppm (1960) menjadi ± 419 ppm (2023). <b>ppm</b> (<i>parts per million</i>) untuk gas di udara berarti banyaknya molekul CO₂ dalam sejuta molekul udara.</p>"
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Dua planet"
+        },
+        {
+          "type": "image",
+          "src": "gambar/dua-planet.webp",
+          "alt": "Dua planet berdampingan di ruang gelap, yang kiri putih membeku, yang kanan biru hijau berselubung awan",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
         },
         {
           "type": "text",
-          "html": "<table><tr><th></th><th>Mitigasi</th><th>Adaptasi</th></tr><tr><td>Tujuan</td><td>mengurangi dan menstabilkan gas rumah kaca (mengatasi penyebab)</td><td>menyesuaikan diri untuk mengurangi dampak yang sudah atau akan terjadi</td></tr><tr><td>Contoh</td><td>menanam pohon beragam jenis; beralih ke energi terbarukan; hemat listrik; transportasi umum; mengolah sampah organik; ecobrick dan daur ulang plastik</td><td>varietas tanaman tahan kering atau tahan rendaman; tanggul dan rumah panggung di pesisir; sistem peringatan dini; mengatur pola tanam</td></tr></table>"
+          "html": "<p>Kedua planet ini mendapat cahaya Matahari sama banyak. Yang kiri tidak punya gas rumah kaca, dan <a href=\"https://en.wikipedia.org/wiki/Greenhouse_effect\">suhu rata-ratanya −18&nbsp;°C</a>. Yang kanan sekitar 15&nbsp;°C.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Bagaimana gas yang tidak terlihat bisa menghangatkan satu planet?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Cerita penemuannya",
+          "ikon": "cerita",
+          "judul": "Gas yang menahan panas"
+        },
+        {
+          "type": "cerita",
+          "panel": [
+            {
+              "judul": "1856 · Amerika Serikat",
+              "src": "gambar/cerita-1856.webp",
+              "alt": "Dua tabung kaca berisi termometer di bawah sinar Matahari, dengan pompa udara di sampingnya",
+              "ukuran": [
+                480,
+                320
+              ],
+              "html": "<p>Eunice Foote menjemur dua tabung kaca berisi gas yang berbeda. Tabung karbon dioksida paling panas. Ia menulis bahwa udara yang kaya gas itu akan membuat Bumi panas.</p>"
+            },
+            {
+              "judul": "1859 · London, Inggris",
+              "src": "gambar/cerita-1859.webp",
+              "alt": "Tabung kuningan panjang di antara sumber panas dan alat ukur",
+              "ukuran": [
+                480,
+                320
+              ],
+              "html": "<p>John Tyndall mengalirkan panas melewati tabung berisi gas. Uap air dan karbon dioksida menyerapnya. Oksigen dan nitrogen hampir tidak.</p>"
+            },
+            {
+              "judul": "1958 · Mauna Loa, Hawaii",
+              "src": "gambar/cerita-1958.webp",
+              "alt": "Pos pengamatan dan menara kecil di lereng gunung api yang tandus",
+              "ukuran": [
+                480,
+                320
+              ],
+              "html": "<p>Charles Keeling mulai mengukur karbon dioksida di udara gunung yang bersih. Angka pertamanya 313 ppm. Pengukurannya masih berjalan sampai sekarang.</p>"
+            }
+          ],
+          "sumber": "Sumber: Wikipedia (<a href=\"https://en.wikipedia.org/wiki/Eunice_Newton_Foote\">Foote</a>, <a href=\"https://en.wikipedia.org/wiki/John_Tyndall\">Tyndall</a>, <a href=\"https://en.wikipedia.org/wiki/Keeling_Curve\">kurva Keeling</a>)."
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Gas yang mana?"
+        },
+        {
+          "type": "tebak",
+          "id": "gas",
+          "question": "<p>Udara berisi 78% nitrogen dan hanya sekitar 0,04% karbon dioksida. Yang menahan panas Bumi&nbsp;…</p>",
+          "options": [
+            "nitrogen, karena paling banyak",
+            "karbon dioksida, meskipun sangat sedikit",
+            "keduanya sama kuat"
+          ],
+          "benar": 1,
+          "terbukti": "Nitrogen meneruskan panas begitu saja. Yang penting jenis gasnya, bukan hanya banyaknya.",
+          "meleset": "Karbon dioksida. Nitrogen meneruskan panas begitu saja, seperti yang diukur Tyndall."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Tebalkan selimutnya",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "selimut",
+          "title": "Panas masuk, panas keluar",
+          "caption": "<p>Model sederhana: suhu naik 3&nbsp;°C setiap karbon dioksida menjadi dua kali lipat.</p>",
+          "misi": [
+            {
+              "k": "beku",
+              "t": "Lihat Bumi tanpa gas rumah kaca"
+            },
+            {
+              "k": "timbun",
+              "t": "Tambah karbon dioksida sampai panas yang tertinggal lebih dari 2&nbsp;W/m²"
+            },
+            {
+              "k": "seimbang",
+              "t": "Pasang 560 ppm, lalu tunggu sampai panas masuk dan keluar sama lagi"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Diserap, lalu dipancarkan"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg class=\"gambar\" viewBox=\"0 0 360 200\" role=\"img\" aria-label=\"Molekul karbon dioksida menyerap panas dari Bumi, lalu memancarkannya lagi ke segala arah\" font-family=\"var(--font)\">\n<path d=\"M0 172H360V200H0Z\" fill=\"var(--w-s)\" fill-opacity=\".35\"/><text x=\"180\" y=\"191\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"var(--ink)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">permukaan Bumi</text><path d=\"M70.0 160.0L70.0 122.2\" stroke=\"var(--w-j)\" stroke-width=\"4\" fill=\"none\"/><path d=\"M70.0 112.0L76.7 123.2L63.3 123.2Z\" fill=\"var(--w-j)\"/><circle cx=\"53\" cy=\"88\" r=\"10\" fill=\"#d9453a\" stroke=\"var(--ink)\" stroke-width=\"1.2\"/><circle cx=\"87\" cy=\"88\" r=\"10\" fill=\"#d9453a\" stroke=\"var(--ink)\" stroke-width=\"1.2\"/><circle cx=\"70\" cy=\"88\" r=\"12\" fill=\"#5b6470\" stroke=\"var(--ink)\" stroke-width=\"1.2\"/><text x=\"70\" y=\"20\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"var(--ink)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">1. Diserap</text><text x=\"70\" y=\"40\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">panas masuk ke CO₂</text><circle cx=\"245\" cy=\"88\" r=\"10\" fill=\"#d9453a\" stroke=\"var(--ink)\" stroke-width=\"1.2\"/><circle cx=\"279\" cy=\"88\" r=\"10\" fill=\"#d9453a\" stroke=\"var(--ink)\" stroke-width=\"1.2\"/><circle cx=\"262\" cy=\"88\" r=\"12\" fill=\"#5b6470\" stroke=\"var(--ink)\" stroke-width=\"1.2\"/><path d=\"M296.0 88.0L321.5 88.0\" stroke=\"var(--w-j)\" stroke-width=\"3.4\" fill=\"none\"/><path d=\"M330.0 88.0L320.5 93.7L320.5 82.3Z\" fill=\"var(--w-j)\"/><path d=\"M286.0 105.0L303.5 119.4\" stroke=\"var(--w-j)\" stroke-width=\"3.4\" fill=\"none\"/><path d=\"M310.1 124.8L299.1 123.1L306.4 114.3Z\" fill=\"var(--w-j)\"/><path d=\"M262.0 112.0L262.0 131.5\" stroke=\"var(--w-j)\" stroke-width=\"3.4\" fill=\"none\"/><path d=\"M262.0 140.0L256.3 130.5L267.7 130.5Z\" fill=\"var(--w-j)\"/><path d=\"M238.0 105.0L220.5 119.4\" stroke=\"var(--w-j)\" stroke-width=\"3.4\" fill=\"none\"/><path d=\"M213.9 124.8L217.6 114.3L224.9 123.1Z\" fill=\"var(--w-j)\"/><path d=\"M228.0 88.0L202.5 88.0\" stroke=\"var(--w-j)\" stroke-width=\"3.4\" fill=\"none\"/><path d=\"M194.0 88.0L203.5 82.3L203.5 93.7Z\" fill=\"var(--w-j)\"/><path d=\"M238.0 71.0L220.5 56.6\" stroke=\"var(--w-j)\" stroke-width=\"3.4\" fill=\"none\"/><path d=\"M213.9 51.2L224.9 52.9L217.6 61.7Z\" fill=\"var(--w-j)\"/><path d=\"M262.0 64.0L262.0 44.5\" stroke=\"var(--w-j)\" stroke-width=\"3.4\" fill=\"none\"/><path d=\"M262.0 36.0L267.7 45.5L256.3 45.5Z\" fill=\"var(--w-j)\"/><path d=\"M286.0 71.0L303.5 56.6\" stroke=\"var(--w-j)\" stroke-width=\"3.4\" fill=\"none\"/><path d=\"M310.1 51.2L306.4 61.7L299.1 52.9Z\" fill=\"var(--w-j)\"/><text x=\"262\" y=\"20\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"var(--ink)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">2. Dipancarkan</text><text x=\"120\" y=\"158\" text-anchor=\"start\" font-size=\"13\" font-weight=\"700\" fill=\"var(--w-j)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">panas</text><path d=\"M142.0 88.0L170.6 88.0\" stroke=\"var(--ink)\" stroke-width=\"3\" fill=\"none\"/><path d=\"M178.0 88.0L169.6 93.0L169.6 83.0Z\" fill=\"var(--ink)\"/>\n</svg>",
+          "caption": "Bumi melepas panas sebagai inframerah. Gas rumah kaca menyerapnya, lalu memancarkannya ke segala arah. Sebagian kembali ke Bumi."
         },
         {
           "type": "callout",
-          "variant": "awas",
-          "title": "Catatan buku",
-          "html": "<ul><li>Buku menyebut belerang dioksida dan nitrogen oksida sebagai gas rumah kaca. Gas rumah kaca yang penting adalah CO₂, CH₄, <b>N₂O</b>, uap air, dan CFC/HFC; SO₂ justru membentuk aerosol yang sedikit mendinginkan.</li><li>Gas rumah kaca tidak \"memantulkan\" inframerah, tetapi <b>menyerap lalu memancarkannya kembali</b> ke segala arah.</li><li>Freon-22 adalah CHClF₂ (klorodifluorometana), bukan CHClF₃.</li></ul>"
-        },
-        {
-          "type": "callout",
-          "variant": "awas",
-          "title": "Catatan buku",
-          "html": "<p>Buku menyebut HFC meningkatkan gas CO₂. Lebih tepat: HFC sendiri adalah <b>gas rumah kaca</b> yang daya pemanasannya ratusan hingga ribuan kali CO₂.</p>"
-        },
-        {
-          "type": "sim",
-          "src": "../../../Kelas9/IPA/06 Isu-Isu Lingkungan/sim/efek-rumah-kaca.html",
+          "variant": "definisi",
           "title": "Efek rumah kaca",
-          "height": 520,
-          "caption": "Bandingkan suhu bumi tanpa gas rumah kaca, tahun 1750, dan sekarang."
+          "html": "<p>Penghangatan permukaan Bumi oleh gas yang menyerap dan memancarkan inframerah. Gas utamanya uap air, \\(\\mathrm{CO_2}\\), metana, \\(\\mathrm{N_2O}\\), dan ozon.</p>"
+        },
+        {
+          "type": "text",
+          "html": "<p>Efek rumah kaca itu wajar dan perlu. Masalahnya muncul ketika gasnya <b>bertambah cepat</b>.</p>"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg class=\"gambar\" viewBox=\"0 0 360 202\" role=\"img\" aria-label=\"Rata-rata tahunan karbon dioksida di Mauna Loa naik dari 317 ppm pada 1960 menjadi 421 ppm pada 2023\" font-family=\"var(--font)\">\n<path d=\"M46 176.0H352\" stroke=\"var(--line)\" stroke-width=\"1.2\"/><text x=\"40\" y=\"180.5\" text-anchor=\"end\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">300</text><path d=\"M46 128.8H352\" stroke=\"var(--line)\" stroke-width=\"1.2\"/><text x=\"40\" y=\"133.3\" text-anchor=\"end\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">340</text><path d=\"M46 81.6H352\" stroke=\"var(--line)\" stroke-width=\"1.2\"/><text x=\"40\" y=\"86.1\" text-anchor=\"end\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">380</text><path d=\"M46 34.4H352\" stroke=\"var(--line)\" stroke-width=\"1.2\"/><text x=\"40\" y=\"38.9\" text-anchor=\"end\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">420</text><path d=\"M46 24V176H352\" stroke=\"var(--ink)\" stroke-width=\"1.8\" fill=\"none\"/><text x=\"6\" y=\"16\" text-anchor=\"start\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">CO₂ (ppm)</text><text x=\"55.0\" y=\"194\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">1960</text><text x=\"145.0\" y=\"194\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">1980</text><text x=\"235.0\" y=\"194\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">2000</text><text x=\"325.0\" y=\"194\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">2020</text><path d=\"M55.0 156.0L100.0 145.7L145.0 130.3L190.0 111.7L235.0 93.7L280.0 69.7L325.0 41.2L338.5 33.1\" stroke=\"var(--w-j)\" stroke-width=\"3.6\" fill=\"none\" stroke-linejoin=\"round\"/><circle cx=\"55.0\" cy=\"156.0\" r=\"4.6\" fill=\"var(--w-j)\" stroke=\"var(--surface)\" stroke-width=\"1.6\"/><circle cx=\"100.0\" cy=\"145.7\" r=\"4.6\" fill=\"var(--w-j)\" stroke=\"var(--surface)\" stroke-width=\"1.6\"/><circle cx=\"145.0\" cy=\"130.3\" r=\"4.6\" fill=\"var(--w-j)\" stroke=\"var(--surface)\" stroke-width=\"1.6\"/><circle cx=\"190.0\" cy=\"111.7\" r=\"4.6\" fill=\"var(--w-j)\" stroke=\"var(--surface)\" stroke-width=\"1.6\"/><circle cx=\"235.0\" cy=\"93.7\" r=\"4.6\" fill=\"var(--w-j)\" stroke=\"var(--surface)\" stroke-width=\"1.6\"/><circle cx=\"280.0\" cy=\"69.7\" r=\"4.6\" fill=\"var(--w-j)\" stroke=\"var(--surface)\" stroke-width=\"1.6\"/><circle cx=\"325.0\" cy=\"41.2\" r=\"4.6\" fill=\"var(--w-j)\" stroke=\"var(--surface)\" stroke-width=\"1.6\"/><circle cx=\"338.5\" cy=\"33.1\" r=\"4.6\" fill=\"var(--w-j)\" stroke=\"var(--surface)\" stroke-width=\"1.6\"/><text x=\"50\" y=\"132\" text-anchor=\"start\" font-size=\"13\" font-weight=\"700\" fill=\"var(--ink)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">1960: 317</text><text x=\"300\" y=\"38\" text-anchor=\"end\" font-size=\"13\" font-weight=\"700\" fill=\"var(--ink)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">2023: 421</text>\n</svg>",
+          "caption": "Rata-rata tahunan di Mauna Loa, dari <a href=\"https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_annmean_mlo.txt\">data NOAA</a>."
+        },
+        {
+          "type": "example",
+          "title": "Udara di kelasmu",
+          "question": "<p>Kadar \\(\\mathrm{CO_2}\\) 425 ppm berarti 425 dari setiap sejuta molekul udara. Berapa liter \\(\\mathrm{CO_2}\\) di ruang kelas kosong bervolume 200&nbsp;m³?</p>",
+          "steps": [
+            "\\(200\\) m³ sama dengan \\(200.000\\) liter.",
+            "\\(\\dfrac{425}{1.000.000} \\times 200.000 = 85\\) liter."
+          ],
+          "answer": "85 liter, lebih banyak daripada isi empat galon air minum"
+        },
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "Catatan buku",
+          "html": "<p>Halaman 247 menjelaskan ppm sebagai mg per kg. Untuk gas, ppm menghitung <b>banyak molekul</b>. Halaman 248 menyebut panas \"dipantulkan dan tidak bisa keluar\". Yang terjadi: panasnya <b>diserap lalu dipancarkan</b>, dan sebagian tetap lepas ke angkasa.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Bulan berjarak sama dari Matahari dengan Bumi, tetapi malamnya sangat dingin. Penyebab utamanya&nbsp;…</p>",
+          "options": {
+            "A": "hampir tidak ada gas yang menahan panas di sekitarnya",
+            "B": "cahaya Matahari tidak sampai ke Bulan",
+            "C": "batuan Bulan terbuat dari es",
+            "D": "Bulan memantulkan semua cahaya Matahari"
+          },
+          "answer": "A",
+          "hint": "Apa yang dimiliki Bumi, tetapi tidak dimiliki Bulan?",
+          "explanation": "Panas dari permukaan Bulan langsung lepas ke angkasa. Di Bumi, sebagian panas itu diserap udara dan dipancarkan kembali."
+        },
+        {
+          "type": "check",
+          "question": "<p>Kadar \\(\\mathrm{CO_2}\\) naik, lalu bertahan di angka baru. Lama-lama suhu Bumi akan&nbsp;…</p>",
+          "options": {
+            "A": "kembali seperti semula",
+            "B": "naik terus tanpa batas",
+            "C": "naik, lalu berhenti di suhu yang lebih tinggi",
+            "D": "turun karena panasnya tertahan di atas"
+          },
+          "answer": "C",
+          "hint": "Ingat yang terjadi setelah kamu menekan \"Biarkan waktu berjalan\".",
+          "explanation": "Permukaan yang lebih hangat melepas lebih banyak panas. Pada suhu tertentu, panas yang keluar menyamai yang masuk lagi."
+        },
+        {
+          "type": "check",
+          "question": "<p>Dua botol sama besar disinari lampu yang sama. Botol A berisi udara biasa, botol B berisi udara dengan banyak \\(\\mathrm{CO_2}\\). Percobaan ini meniru&nbsp;…</p>",
+          "options": {
+            "A": "pencairan es di kutub",
+            "B": "lubang ozon",
+            "C": "pergantian siang dan malam",
+            "D": "percobaan Eunice Foote"
+          },
+          "answer": "D",
+          "hint": "Siapa yang membandingkan suhu dua tabung berisi gas berbeda?",
+          "explanation": "Foote menjemur dua tabung kaca dengan isi yang berbeda, lalu membaca termometernya."
         }
       ]
     },
     {
       "id": "penyebab-antropogenik-utama",
-      "title": "Aktivitas Manusia Pemicu Utama Emisi Karbon Global",
-      "kind": "artikel",
-      "duration": "4 menit",
+      "title": "Dari Mana Gasnya",
+      "kind": "simulasi",
+      "duration": "10 menit",
+      "ringkas": "Hutan yang dibakar merugikan dua kali. Sampah dapur pun ikut menghangatkan Bumi.",
+      "pola": "sains",
+      "sampul": "gambar/lahan-terbakar.webp",
+      "skrip": "iklim",
+      "soal": [
+        [
+          5,
+          12,
+          13
+        ]
+      ],
       "blocks": [
         {
-          "type": "text",
-          "html": "<p><b>Aktivitas Manusia Pemicu Utama Emisi Karbon Global</b>: Sektor energi listrik (batu bara), transportasi berbahan bakar minyak, deforestasi hutan tropis, industri semen, dan peternakan sapi penghasil metana.</p>"
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Kebun baru"
+        },
+        {
+          "type": "image",
+          "src": "gambar/lahan-terbakar.webp",
+          "alt": "Lahan yang baru dibakar dengan tunggul hitam dan asap, di tepi hutan yang masih hijau",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
         },
         {
           "type": "text",
-          "html": "<p><b>Efek rumah kaca</b> alami menjaga suhu rata-rata bumi sekitar 15 °C (tanpanya ±−18 °C). Gas rumah kaca utama: CO₂, CH₄ (metana), N₂O, uap air, dan CFC. Aktivitas manusia menambah gas-gas ini sehingga efeknya berlebihan:</p><ul><li><b>Alih fungsi lahan</b>: pembakaran hutan melepas CO₂ dan CO, serta mengurangi pohon penyerap CO₂.</li><li><b>Kendaraan bermotor dan pembangkit fosil</b>: pembakaran hidrokarbon menghasilkan CO₂.</li><li><b>Plastik</b>: bahan bakunya minyak bumi, gas alam, dan batu bara; ekstraksi dan pengolahannya padat karbon.</li><li><b>Sampah organik di TPA</b>: penguraian anaerob menghasilkan metana (CH₄).</li><li><b>Freon (CFC)</b>: menipiskan ozon sekaligus gas rumah kaca kuat.</li></ul>"
+          "html": "<p>Hutan ini dibakar untuk dijadikan kebun. Dalam beberapa hari, karbon yang dikumpulkan pohonnya selama puluhan tahun naik ke udara.</p>"
         },
         {
-          "type": "callout",
-          "variant": "info",
-          "title": "Konsep Esensial",
-          "html": "<p>Sektor energi listrik (batu bara), transportasi berbahan bakar minyak, deforestasi hutan tropis, industri semen, dan peternakan sapi penghasil metana.</p>"
+          "type": "tanya",
+          "html": "<p>Setelah apinya padam, apakah kerugiannya selesai?</p>"
         },
         {
-          "type": "check",
-          "title": "Cek Pemahaman",
-          "question": "Gas rumah kaca yang memiliki potensi pemanasan global (Global Warming Potential / GWP) sekitar 28 kali lebih tinggi daripada karbon dioksida dalam jangka waktu 100 tahun dan banyak dihasilkan dari sektor peternakan ruminansia serta tempat pembuangan akhir (TPA) sampah adalah ....",
-          "options": {
-            "A": "Metana (CH₄)",
-            "B": "Dinitrogen oksida (N₂O)",
-            "C": "Ozon troposfer (O₃)",
-            "D": "Uap air (H₂O)"
-          },
-          "answer": "A",
-          "hint": "Gas hidrokarbon paling sederhana hasil dekomposisi anaerobik bahan organik.",
-          "explanation": "Gas metana (CH₄) dihasilkan oleh bakteri metanogen dalam saluran pencernaan ruminansia dan timbunan sampah organik anaerobik. Meskipun umurnya di atmosfer lebih singkat dari CO₂, daya serap radiasi inframerahnya (GWP) 28 kali lipat lebih kuat."
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Sumber terbesar"
+        },
+        {
+          "type": "tebak",
+          "id": "sumber",
+          "question": "<p>Dari semua \\(\\mathrm{CO_2}\\) yang dilepas manusia pada 2025, bagian terbesarnya dari&nbsp;…</p>",
+          "options": [
+            "pembukaan hutan",
+            "bahan bakar fosil",
+            "napas manusia"
+          ],
+          "benar": 1,
+          "terbukti": "Kira-kira 9 dari setiap 10 ton berasal dari bahan bakar fosil dan industri.",
+          "meleset": "Bahan bakar fosil, kira-kira 9 dari setiap 10 ton. Karbon dari napas berasal dari makanan, yang baru saja diserap tanaman dari udara."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Masuk dan keluar",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "karbon",
+          "title": "Neraca karbon Bumi",
+          "caption": "<p>Angka awalnya mendekati keadaan sekarang. Penyerapan laut dan darat dianggap tetap.</p>",
+          "misi": [
+            {
+              "k": "hutan",
+              "t": "Hentikan pembukaan hutan dan tanam sebanyak mungkin, tanpa mengubah bahan bakar fosil"
+            },
+            {
+              "k": "seimbang",
+              "t": "Buat karbon dioksida di udara berhenti bertambah"
+            },
+            {
+              "k": "turun",
+              "t": "Buat karbon dioksida di udara mulai turun"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Setengahnya tertinggal"
+        },
+        {
+          "type": "text",
+          "html": "<p>Hutan dan laut hanya menyerap sekitar <a href=\"https://www.carbonbrief.org/analysis-fossil-fuel-co2-emissions-to-set-new-record-in-2025-as-land-sink-recovers/\">setengah</a> dari yang kita lepas. Sisanya menumpuk di udara dari tahun ke tahun.</p>"
         },
         {
           "type": "example",
-          "title": "Contoh Terpandu: Pemecahan Masalah Aktivitas Manusia Pemicu Utama Emis",
-          "question": "<p>Diberikan permasalahan terkait konsep Aktivitas Manusia Pemicu Utama Emisi Karbon Global. Bagaimanakah langkah analisis yang sistematis dan benar untuk memecahkan persoalan ini?</p>",
+          "title": "Kenaikan setahun",
+          "question": "<p>Pada 2025, bahan bakar fosil melepas 38,1 miliar ton \\(\\mathrm{CO_2}\\) dan pembukaan lahan 4,1 miliar ton. Kalau setengahnya tertinggal, berapa ppm kenaikannya? (1 ppm = 7,8 miliar ton)</p>",
           "steps": [
-            "Langkah 1 (Identifikasi Informasi): Tuliskan seluruh besaran atau variabel yang diketahui dari soal dan tetapkan target yang dicari.",
-            "Langkah 2 (Pilih Prinsip / Rumus Kunci): Gunakan persamaan Batas Efisiensi Betz Turbin Angin & Daya Radiasi Stefan-Boltzmann yang menghubungkan variabel-variabel tersebut.",
-            "Langkah 3 (Substitusi dan Komputasi): Masukkan nilai-nilai numerik ke dalam persamaan dan lakukan perhitungan aljabar secara cermat.",
-            "Langkah 4 (Evaluasi Fisis / Matematis): Verifikasi kebenaran satuan dan pastikan hasil akhir masuk akal secara logika nalar."
+            "Jumlahnya: \\(38{,}1 + 4{,}1 = 42{,}2\\) miliar ton.",
+            "Yang tertinggal: \\(42{,}2 \\div 2 = 21{,}1\\) miliar ton.",
+            "Kenaikannya: \\(21{,}1 \\div 7{,}8 \\approx 2{,}7\\) ppm."
           ],
-          "answer": "Dengan menerapkan prinsip dasar Definisi Konseptual: Efek Rumah Kaca & Energi Terbarukan, solusi diperoleh secara terstruktur dan tepat."
+          "answer": "Sekitar 2,7 ppm dalam setahun"
+        },
+        {
+          "type": "callout",
+          "variant": "definisi",
+          "title": "Padat karbon",
+          "html": "<p>Kegiatan yang melepas banyak \\(\\mathrm{CO_2}\\) untuk setiap hasilnya. Contohnya membuat plastik: bahannya minyak dan gas bumi, dan pabriknya memakai banyak energi fosil.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Di dunia nyata",
+          "ikon": "globe",
+          "judul": "Bukan hanya knalpot"
+        },
+        {
+          "type": "nyata",
+          "items": [
+            {
+              "judul": "Hutan yang dibakar",
+              "ikon": "pohon",
+              "html": "<p>Rugi dua kali: karbonnya lepas, dan penyerapnya hilang.</p>"
+            },
+            {
+              "judul": "Sampah dapur",
+              "ikon": "toples",
+              "html": "<p>Di tumpukan yang tertutup, mikroba mengurainya tanpa udara dan menghasilkan <b>metana</b>, \\(\\mathrm{CH_4}\\).</p>"
+            },
+            {
+              "judul": "Kompos",
+              "ikon": "tunas",
+              "html": "<p>Kalau tumpukannya dibolak-balik supaya kena udara, sampah yang sama menjadi pupuk dan hampir tidak menghasilkan metana.</p>"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Satu ton metana menahan panas <a href=\"https://www.epa.gov/ghgemissions/understanding-global-warming-potentials\">27–30 kali</a> satu ton \\(\\mathrm{CO_2}\\) dalam 100 tahun.</p>"
+        },
+        {
+          "type": "example",
+          "title": "Metana dari satu pasar",
+          "question": "<p>Sampah sebuah pasar menghasilkan 5 ton metana setahun (contoh). Setara dengan berapa ton \\(\\mathrm{CO_2}\\)? Pakai angka 28.</p>",
+          "steps": [
+            "Setiap ton metana setara dengan 28 ton \\(\\mathrm{CO_2}\\).",
+            "\\(5 \\times 28 = 140\\) ton."
+          ],
+          "answer": "140 ton \\(\\mathrm{CO_2}\\)"
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Hutan 100 hektare ditebang, dan kayunya dipakai untuk membangun rumah. Tidak ada yang dibakar. Pengaruhnya pada udara&nbsp;…</p>",
+          "options": {
+            "A": "tidak ada, karena kayunya tidak terbakar",
+            "B": "oksigennya langsung habis",
+            "C": "metananya hilang",
+            "D": "penyerap \\(\\mathrm{CO_2}\\) berkurang selama hutannya belum tumbuh lagi"
+          },
+          "answer": "D",
+          "hint": "Hutan punya dua peran, yaitu menyimpan dan menyerap karbon.",
+          "explanation": "Sebagian karbonnya masih tersimpan di kayu rumah. Namun, pohon yang setiap tahun menyerap \\(\\mathrm{CO_2}\\) sudah tidak ada."
+        },
+        {
+          "type": "check",
+          "question": "<p>Cara terbaik supaya sisa sayur di dapurmu tidak menghasilkan metana adalah&nbsp;…</p>",
+          "options": {
+            "A": "mengikatnya rapat di kantong plastik",
+            "B": "mengomposkannya di wadah yang kena udara",
+            "C": "menimbunnya paling bawah di tempat sampah",
+            "D": "merendamnya di ember tertutup"
+          },
+          "answer": "B",
+          "hint": "Metana terbentuk kalau tidak ada udara.",
+          "explanation": "Di kompos yang berudara, mikrobanya memakai oksigen sehingga hampir tidak terbentuk metana. Tiga cara lain justru menutup jalan udara."
+        },
+        {
+          "type": "check",
+          "question": "<p>Sebuah negara melepas 600 juta ton \\(\\mathrm{CO_2}\\) setahun, dan hutannya menyerap 250 juta ton. Supaya nol bersih tanpa hutan baru, emisinya harus turun&nbsp;…</p>",
+          "options": {
+            "A": "250 juta ton",
+            "B": "600 juta ton",
+            "C": "350 juta ton",
+            "D": "850 juta ton"
+          },
+          "answer": "C",
+          "hint": "Nol bersih berarti yang dilepas sama dengan yang diserap.",
+          "explanation": "Emisinya harus menjadi 250 juta ton, jadi turun \\(600 - 250 = 350\\) juta ton."
         }
       ]
     },
     {
-      "id": "dampak-oseanografi-pengasaman-laut",
-      "title": "Dampak Perubahan Iklim pada Lautan: Pengasaman Laut dan Coral Bleaching",
+      "id": "satu-liter-bensin",
+      "title": "Satu Liter Bensin",
       "kind": "simulasi",
-      "duration": "7 menit",
+      "duration": "11 menit",
+      "ringkas": "Satu liter bensin tidak sampai 1 kg. Gas yang keluar dari knalpotnya lebih dari 2 kg.",
+      "pola": "sains",
+      "sampul": "gambar/lampu-merah.webp",
+      "skrip": "iklim",
+      "soal": [
+        [
+          10,
+          19,
+          20
+        ]
+      ],
       "blocks": [
         {
-          "type": "text",
-          "html": "<table><tr><th>Bidang</th><th>Dampak</th></tr><tr><td>Bencana</td><td>El Nino: kekeringan, kebakaran hutan dan lahan gambut (asap → ISPA). La Nina: banjir, longsor, rob.</td></tr><tr><td>Pertanian dan pangan</td><td>pola tanam bergeser; kekeringan atau tanaman terendam dan membusuk; hama meledak; harga pangan naik</td></tr><tr><td>Kesehatan</td><td>siklus hidup nyamuk lebih pendek dan daerah sebarannya meluas → kasus DBD dan malaria naik; dehidrasi; penyakit pascabanjir (diare, kolera)</td></tr><tr><td>Laut</td><td>terumbu karang memutih (<i>bleaching</i>) lalu mati sehingga biota yang bergantung padanya kehilangan habitat; krill berkurang; anakan penyu didominasi betina pada suhu hangat</td></tr><tr><td>Daratan dan kutub</td><td>beruang kutub kehilangan tempat berburu; spesies yang tidak mampu beradaptasi terancam punah</td></tr></table>"
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Menunggu lampu hijau"
         },
         {
           "type": "image",
-          "src": "gambar/keeling.svg",
-          "alt": "Kurva Keeling: kenaikan konsentrasi CO2 dari sekitar 317 ppm pada 1960 menjadi sekitar 420 ppm pada 2023",
-          "width": 560,
-          "caption": "Kurva Keeling (data tahunan, dibulatkan)."
+          "src": "gambar/lampu-merah.webp",
+          "alt": "Mobil dan sepeda motor berhenti di lampu merah, asap tipis keluar dari knalpotnya",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Kendaraan ini berhenti, tetapi mesinnya terus membakar bensin. Hasilnya keluar dari knalpot, dan sebagian besar tidak terlihat.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Ke mana perginya bensin yang sudah terbakar?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Lebih ringan atau lebih berat?"
+        },
+        {
+          "type": "tebak",
+          "id": "berat",
+          "question": "<p>Satu liter bensin massanya sekitar 0,75&nbsp;kg. Massa \\(\\mathrm{CO_2}\\) yang dihasilkannya&nbsp;…</p>",
+          "options": [
+            "jauh lebih kecil, karena bensinnya habis",
+            "sama, 0,75&nbsp;kg",
+            "sekitar 2,3&nbsp;kg"
+          ],
+          "benar": 2,
+          "terbukti": "Setiap atom karbon mengikat dua atom oksigen dari udara. Oksigen itulah yang menambah massanya.",
+          "meleset": "Sekitar <a href=\"https://www.epa.gov/greenvehicles/greenhouse-gas-emissions-typical-passenger-vehicle\">2,3&nbsp;kg</a>. Setiap atom karbon mengikat dua atom oksigen dari udara."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Atomnya harus sama",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "setara",
+          "title": "Setarakan pembakarannya",
+          "caption": "<p>Atur banyak molekulnya sampai jumlah setiap atom di kiri dan kanan sama.</p>",
+          "misi": [
+            {
+              "k": "heptana",
+              "t": "Setarakan pembakaran heptana, salah satu isi bensin"
+            },
+            {
+              "k": "pentana",
+              "t": "Setarakan pembakaran pentana"
+            },
+            {
+              "k": "etanol",
+              "t": "Setarakan pembakaran etanol"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Dari gram ke gram"
         },
         {
           "type": "callout",
-          "variant": "awas",
-          "title": "Catatan buku",
-          "html": "<p>Buku menyebut daun anggur dipotong untuk mengurangi kebutuhan air dengan <i>meningkatkan</i> laju transpirasi. Yang benar, pemangkasan daun <b>mengurangi</b> transpirasi sehingga tanaman lebih hemat air.</p>"
+          "variant": "rumus",
+          "title": "Pembakaran sempurna",
+          "html": "<p>Bahan bakar yang mengandung karbon dan hidrogen bereaksi dengan oksigen:</p>\n\\[\\text{bahan bakar} + \\mathrm{O_2} \\rightarrow \\mathrm{CO_2} + \\mathrm{H_2O}\\]\n<p>Banyak mol dihitung dari massa dan massa molekul relatifnya:</p>\n\\[n = \\frac{m}{M_r}\\]"
         },
         {
-          "type": "sim",
-          "src": "sim/enso.html",
-          "title": "El Nino dan La Nina",
-          "height": 480,
-          "caption": "Bandingkan tiga fase. Di mana kolam air hangat dan awan hujan berada pada saat El Nino?"
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Heptana",
+              "question": "<p>\\(\\mathrm{C_7H_{16} + 11O_2 \\rightarrow 7CO_2 + 8H_2O}\\). Berapa gram \\(\\mathrm{CO_2}\\) dari 25&nbsp;g heptana? (\\(A_r\\) C 12, H 1, O 16)</p>",
+              "steps": [
+                "<p>\\(M_r\\) heptana \\(7 \\times 12 + 16 = 100\\), jadi \\(25 \\div 100 = 0{,}25\\) mol.</p>",
+                "<p>Satu mol heptana menghasilkan 7&nbsp;mol \\(\\mathrm{CO_2}\\), jadi \\(7 \\times 0{,}25 = 1{,}75\\) mol.</p>",
+                "<p>\\(M_r\\) \\(\\mathrm{CO_2}\\) 44, jadi massanya \\(1{,}75 \\times 44 = 77\\) g.</p>"
+              ]
+            },
+            {
+              "judul": "Etanol",
+              "question": "<p>\\(\\mathrm{C_2H_5OH + 3O_2 \\rightarrow 2CO_2 + 3H_2O}\\). Berapa gram \\(\\mathrm{CO_2}\\) dari 23&nbsp;g etanol?</p>",
+              "steps": [
+                "<p>\\(M_r\\) etanol [[46]], jadi 23&nbsp;g sama dengan 0,5&nbsp;mol.</p>",
+                "<p>\\(\\mathrm{CO_2}\\) yang terbentuk [[1]] mol.</p>",
+                "<p>Massanya [[44]] g.</p>"
+              ]
+            },
+            {
+              "judul": "Pentana",
+              "question": "<p>\\(\\mathrm{C_5H_{12} + 8O_2 \\rightarrow 5CO_2 + 6H_2O}\\). Berapa gram \\(\\mathrm{CO_2}\\) dari 18&nbsp;g pentana?</p>",
+              "jawab": "55",
+              "satuan": "g",
+              "keliru": [
+                {
+                  "jawab": "11",
+                  "html": "Itu kalau 1&nbsp;mol pentana hanya menghasilkan 1&nbsp;mol \\(\\mathrm{CO_2}\\). Lihat koefisiennya."
+                },
+                {
+                  "jawab": "220",
+                  "html": "Itu untuk 1&nbsp;mol pentana. Hitung dulu molnya dari 18&nbsp;g."
+                }
+              ],
+              "bahas": "\\(M_r\\) pentana 72, jadi \\(18 \\div 72 = 0{,}25\\) mol. \\(\\mathrm{CO_2}\\)-nya \\(5 \\times 0{,}25 = 1{,}25\\) mol, atau \\(1{,}25 \\times 44 = 55\\) g."
+            }
+          ]
         },
         {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Muka air laut di sebuah kota pesisir naik 1,5 cm per tahun, sedangkan tanahnya turun 6 cm per tahun. Berapa kenaikan muka laut relatif terhadap daratan dalam 10 tahun?</p>",
-          "steps": [
-            "Kenaikan relatif per tahun = 1,5 + 6 = 7,5 cm.",
-            "Dalam 10 tahun = 75 cm."
-          ],
-          "answer": "75 cm"
+          "type": "bagian",
+          "nama": "Di dunia nyata",
+          "ikon": "globe",
+          "judul": "Alat di balik knalpot"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg class=\"gambar\" viewBox=\"0 0 360 158\" role=\"img\" aria-label=\"Karbon monoksida, nitrogen dioksida, dan sisa bensin masuk ke katalitik konverter, lalu keluar sebagai karbon dioksida, nitrogen, uap air, dan oksigen\" font-family=\"var(--font)\">\n<path d=\"M118 62L142 34H218L242 62V98L218 126H142L118 98Z\" fill=\"#aab2bf\" stroke=\"var(--ink)\" stroke-width=\"1.6\"/><rect x=\"146\" y=\"44\" width=\"68\" height=\"72\" rx=\"6\" fill=\"#7d8796\"/><path d=\"M152 48V112\" stroke=\"#d9dee6\" stroke-width=\"2\"/><path d=\"M160 48V112\" stroke=\"#d9dee6\" stroke-width=\"2\"/><path d=\"M168 48V112\" stroke=\"#d9dee6\" stroke-width=\"2\"/><path d=\"M176 48V112\" stroke=\"#d9dee6\" stroke-width=\"2\"/><path d=\"M184 48V112\" stroke=\"#d9dee6\" stroke-width=\"2\"/><path d=\"M192 48V112\" stroke=\"#d9dee6\" stroke-width=\"2\"/><path d=\"M200 48V112\" stroke=\"#d9dee6\" stroke-width=\"2\"/><path d=\"M208 48V112\" stroke=\"#d9dee6\" stroke-width=\"2\"/><text x=\"50\" y=\"58\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--bad)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">CO</text><text x=\"50\" y=\"84\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--bad)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">NO₂</text><text x=\"50\" y=\"110\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--bad)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">sisa bensin</text><text x=\"306\" y=\"58\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--w-j)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">CO₂</text><text x=\"306\" y=\"84\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--w-s)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">N₂</text><text x=\"306\" y=\"110\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--w-s)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">H₂O, O₂</text><path d=\"M92.0 80.0L105.5 80.0\" stroke=\"var(--ink)\" stroke-width=\"3.4\" fill=\"none\"/><path d=\"M114.0 80.0L104.5 85.7L104.5 74.3Z\" fill=\"var(--ink)\"/><path d=\"M246.0 80.0L259.5 80.0\" stroke=\"var(--ink)\" stroke-width=\"3.4\" fill=\"none\"/><path d=\"M268.0 80.0L258.5 85.7L258.5 74.3Z\" fill=\"var(--ink)\"/><text x=\"50\" y=\"24\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">dari mesin</text><text x=\"306\" y=\"24\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">ke udara</text><text x=\"180\" y=\"148\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"var(--ink)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">lapisan logam katalis</text>\n</svg>",
+          "caption": "Katalitik konverter mengubah gas beracun menjadi gas yang tidak beracun."
+        },
+        {
+          "type": "text",
+          "html": "<p>Karbon monoksida menjadi \\(\\mathrm{CO_2}\\), dan nitrogen dioksida menjadi \\(\\mathrm{N_2}\\). Udara di jalan lebih aman dihirup, tetapi \\(\\mathrm{CO_2}\\)-nya <b>tetap keluar</b>.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Peristiwa berikut yang bukan gejala perubahan iklim adalah ....",
+          "question": "<p>Etana di gas alam terbakar: \\(\\mathrm{2C_2H_6 + 7O_2 \\rightarrow \\ldots CO_2 + \\ldots H_2O}\\). Koefisien yang tepat berturut-turut&nbsp;…</p>",
           "options": {
-            "A": "mencairnya es di kutub",
-            "B": "naiknya muka air laut",
-            "C": "gempa bumi tektonik",
-            "D": "meningkatnya cuaca ekstrem"
-          },
-          "answer": "C",
-          "hint": "Gempa disebabkan pergerakan lempeng.",
-          "explanation": "Gempa tektonik disebabkan pergerakan lempeng bumi, bukan perubahan iklim."
-        },
-        {
-          "type": "check",
-          "question": "Kenaikan suhu air laut menyebabkan terumbu karang memutih. Dampak lanjutannya adalah ....",
-          "options": {
-            "A": "karang tumbuh lebih cepat",
-            "B": "karang rentan penyakit dan mati, biota laut kehilangan habitat",
-            "C": "jumlah ikan bertambah",
-            "D": "air laut menjadi tawar"
+            "A": "2 dan 3",
+            "B": "4 dan 6",
+            "C": "4 dan 3",
+            "D": "2 dan 6"
           },
           "answer": "B",
-          "hint": "Karang adalah habitat banyak biota.",
-          "explanation": "Karang yang memutih kehilangan alga simbionnya, sulit tumbuh, dan dapat mati massal."
+          "hint": "Hitung atom karbon dan hidrogen di dalam dua molekul etana.",
+          "explanation": "Ada 4 atom C, jadi \\(\\mathrm{4CO_2}\\). Ada 12 atom H, jadi \\(\\mathrm{6H_2O}\\). Oksigennya \\(8 + 6 = 14\\), cocok dengan \\(\\mathrm{7O_2}\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Motor menempuh 24&nbsp;km setiap hari sekolah dan menghabiskan 1 liter bensin untuk 40&nbsp;km. Selama 20 hari sekolah, \\(\\mathrm{CO_2}\\)-nya sekitar&nbsp;… (1 liter bensin menghasilkan 2,3&nbsp;kg)</p>",
+          "options": {
+            "A": "12&nbsp;kg",
+            "B": "46&nbsp;kg",
+            "C": "55&nbsp;kg",
+            "D": "28&nbsp;kg"
+          },
+          "answer": "D",
+          "hint": "Hitung dulu jarak seluruhnya, lalu banyak bensinnya.",
+          "explanation": "Jaraknya \\(24 \\times 20 = 480\\) km, bensinnya \\(480 \\div 40 = 12\\) liter. \\(\\mathrm{CO_2}\\)-nya \\(12 \\times 2{,}3 = 27{,}6\\) kg."
+        },
+        {
+          "type": "check",
+          "question": "<p>Semua mobil di sebuah kota dipasangi katalitik konverter. Yang paling terasa berubah adalah&nbsp;…</p>",
+          "options": {
+            "A": "karbon monoksida di jalan berkurang, tetapi gas rumah kaca tetap dilepas",
+            "B": "kota itu tidak lagi menghasilkan karbon dioksida",
+            "C": "mobilnya tidak lagi memerlukan oksigen",
+            "D": "bensin yang terbakar menjadi nitrogen"
+          },
+          "answer": "A",
+          "hint": "CO berubah menjadi apa?",
+          "explanation": "Konverter mengurangi gas beracun seperti CO dan \\(\\mathrm{NO_2}\\). Karbon dari bensinnya tetap keluar sebagai \\(\\mathrm{CO_2}\\)."
         }
       ]
     },
     {
       "id": "feedback-loop-iklim-albedo",
-      "title": "Umpan Balik Positif Iklim (Climate Feedback Loops)",
-      "kind": "latihan",
-      "duration": "2 menit",
+      "title": "Es yang Memantulkan",
+      "kind": "simulasi",
+      "duration": "9 menit",
+      "ringkas": "Es yang hilang membuat es berikutnya lebih cepat hilang.",
+      "pola": "sains",
+      "sampul": "gambar/beruang-kutub.webp",
+      "skrip": "iklim",
+      "soal": [
+        [
+          7
+        ]
+      ],
       "blocks": [
         {
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Bongkah terakhir"
+        },
+        {
+          "type": "image",
+          "src": "gambar/beruang-kutub.webp",
+          "alt": "Beruang kutub berdiri di bongkah es kecil di tengah laut yang gelap",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Beruang kutub berburu dari atas es laut. Di akhir musim panas, es laut Arktik menyusut <a href=\"https://science.nasa.gov/earth/explore/earth-indicators/arctic-sea-ice-minimum-extent/\">12,2% setiap dekade</a>.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Apakah es yang hilang hanya masalah beruang kutub?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Putih dan gelap"
+        },
+        {
+          "type": "tebak",
+          "id": "serap",
+          "question": "<p>Dari 100 bagian cahaya, laut terbuka hanya memantulkan sekitar 6. Es putih memantulkan sekitar&nbsp;…</p>",
+          "options": [
+            "6 juga",
+            "25",
+            "50 sampai 70"
+          ],
+          "benar": 2,
+          "terbukti": "Warna putih memantulkan cahaya. Laut yang gelap menyerapnya menjadi panas.",
+          "meleset": "Sekitar <a href=\"https://arktikos.uwaterloo.ca/index.php/node/37\">50 sampai 70</a>, dan bisa 90 kalau tertutup salju. Laut yang gelap menyerap hampir semuanya."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Enam musim panas",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "albedo",
+          "title": "Laut Arktik kecil",
+          "caption": "<p>Angkanya contoh. Es di sini memantulkan 65% cahaya, dan laut terbuka 6%.</p>",
+          "misi": [
+            {
+              "k": "biasa",
+              "t": "Abaikan panas tambahan. Beri pemanasan awal 1&nbsp;°C, lalu lewati minimal 5 musim panas"
+            },
+            {
+              "k": "balik",
+              "t": "Hitung panas tambahannya. Ulangi dengan 1&nbsp;°C dan minimal 5 musim panas"
+            },
+            {
+              "k": "separuh",
+              "t": "Buat esnya tersisa kurang dari 50%"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Lingkaran yang menguat"
+        },
+        {
           "type": "callout",
-          "variant": "info",
-          "title": "Mengapa hilangnya es mempercepat pemanasan?",
-          "html": "<p>Es yang putih memantulkan sebagian besar cahaya matahari kembali ke angkasa. Jika es mencair, permukaan yang lebih gelap (laut, batuan) menyerap lebih banyak panas sehingga suhu makin naik. Ini disebut umpan balik positif.</p>"
+          "variant": "definisi",
+          "title": "Albedo",
+          "html": "<p>Bagian cahaya yang dipantulkan suatu permukaan. Albedo 0,65 berarti 65% dipantulkan dan 35% diserap.</p>"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg class=\"gambar\" viewBox=\"0 0 360 204\" role=\"img\" aria-label=\"Suhu naik, es mencair, laut gelap meluas, panas yang terserap bertambah, lalu suhu naik lagi\" font-family=\"var(--font)\">\n<rect x=\"104\" y=\"8\" width=\"152\" height=\"40\" rx=\"10\" fill=\"var(--bad)\" fill-opacity=\"0.14\" stroke=\"var(--bad)\" stroke-width=\"1.6\"/><text x=\"180\" y=\"33\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">Suhu naik</text><rect x=\"212\" y=\"82\" width=\"142\" height=\"40\" rx=\"10\" fill=\"var(--w-d)\" fill-opacity=\"0.14\" stroke=\"var(--w-d)\" stroke-width=\"1.6\"/><text x=\"283\" y=\"107\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">Es mencair</text><rect x=\"104\" y=\"156\" width=\"152\" height=\"40\" rx=\"10\" fill=\"var(--w-d)\" fill-opacity=\"0.14\" stroke=\"var(--w-d)\" stroke-width=\"1.6\"/><text x=\"180\" y=\"181\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">Laut gelap meluas</text><rect x=\"6\" y=\"82\" width=\"142\" height=\"40\" rx=\"10\" fill=\"var(--w-j)\" fill-opacity=\"0.14\" stroke=\"var(--w-j)\" stroke-width=\"1.6\"/><text x=\"77\" y=\"107\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">Panas terserap</text><path d=\"M262.0 32.0L285.4 68.8\" stroke=\"var(--ink)\" stroke-width=\"3.4\" fill=\"none\"/><path d=\"M290.0 76.0L280.1 71.0L289.7 64.9Z\" fill=\"var(--ink)\"/><path d=\"M290.0 128.0L266.6 164.8\" stroke=\"var(--ink)\" stroke-width=\"3.4\" fill=\"none\"/><path d=\"M262.0 172.0L262.3 160.9L271.9 167.0Z\" fill=\"var(--ink)\"/><path d=\"M98.0 172.0L74.6 135.2\" stroke=\"var(--ink)\" stroke-width=\"3.4\" fill=\"none\"/><path d=\"M70.0 128.0L79.9 133.0L70.3 139.1Z\" fill=\"var(--ink)\"/><path d=\"M70.0 76.0L93.4 39.2\" stroke=\"var(--ink)\" stroke-width=\"3.4\" fill=\"none\"/><path d=\"M98.0 32.0L97.7 43.1L88.1 37.0Z\" fill=\"var(--ink)\"/><text x=\"180\" y=\"108\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"var(--ink)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">berulang</text>\n</svg>",
+          "caption": "Akibatnya memperkuat penyebabnya. Ini disebut <b>umpan balik positif</b>, meskipun hasilnya buruk."
+        },
+        {
+          "type": "example",
+          "title": "Satu meter persegi laut",
+          "question": "<p>Cahaya 200&nbsp;W/m² jatuh di es beralbedo 0,65. Setelah esnya mencair, yang tersisa laut beralbedo 0,06. Berapa tambahan panas yang diserap?</p>",
+          "steps": [
+            "Es menyerap \\(200 \\times (1 - 0{,}65) = 70\\) W/m².",
+            "Laut menyerap \\(200 \\times (1 - 0{,}06) = 188\\) W/m².",
+            "Tambahannya \\(188 - 70 = 118\\) W/m²."
+          ],
+          "answer": "118&nbsp;W/m². Penyerapannya menjadi hampir 2,7 kali semula."
+        },
+        {
+          "type": "bagian",
+          "nama": "Di dunia nyata",
+          "ikon": "globe",
+          "judul": "Lingkaran lain"
+        },
+        {
+          "type": "nyata",
+          "items": [
+            {
+              "judul": "Tanah beku",
+              "ikon": "salju",
+              "html": "<p>Tanah yang membeku ribuan tahun menyimpan sisa tumbuhan. Saat mencair, mikroba mengurainya dan melepas \\(\\mathrm{CO_2}\\) serta metana.</p>"
+            },
+            {
+              "judul": "Uap air",
+              "ikon": "awan-matahari",
+              "html": "<p>Udara yang lebih hangat menampung lebih banyak uap air, dan uap air juga gas rumah kaca.</p>"
+            },
+            {
+              "judul": "Atap putih",
+              "ikon": "gedung",
+              "html": "<p>Albedo bisa dipakai untuk mendinginkan. Atap yang dicat putih menyerap lebih sedikit panas daripada atap gelap.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Membuka lahan dengan membakar hutan meningkatkan suhu bumi karena ....",
+          "question": "<p>Lapangan aspal memantulkan 10% cahaya. Setelah dicat terang, ia memantulkan 40%. Cahaya yang diserap berubah dari 90% menjadi&nbsp;…</p>",
           "options": {
-            "A": "menghasilkan oksigen",
-            "B": "melepaskan CO₂ dan mengurangi pohon penyerap CO₂",
-            "C": "membuat awan lebih banyak",
-            "D": "menurunkan kadar CO₂"
+            "A": "10%",
+            "B": "40%",
+            "C": "60%",
+            "D": "50%"
+          },
+          "answer": "C",
+          "hint": "Yang tidak dipantulkan akan diserap.",
+          "explanation": "\\(100\\% - 40\\% = 60\\%\\). Itu sebabnya lapangannya terasa lebih sejuk."
+        },
+        {
+          "type": "check",
+          "question": "<p>Contoh lain umpan balik positif adalah&nbsp;…</p>",
+          "options": {
+            "A": "hutan mengering, mudah terbakar, lalu \\(\\mathrm{CO_2}\\)-nya membuat udara makin panas dan kering",
+            "B": "kipas menyala saat ruangan panas, lalu ruangannya mendingin",
+            "C": "badan berkeringat, lalu suhunya turun",
+            "D": "keran bak menutup sendiri setelah airnya penuh"
+          },
+          "answer": "A",
+          "hint": "Cari akibat yang memperkuat penyebabnya.",
+          "explanation": "Kebakaran menambah panas, dan panas menambah kebakaran. Tiga contoh lain justru mengurangi penyebabnya."
+        },
+        {
+          "type": "check",
+          "question": "<p>Debu gelap jatuh di atas gletser. Yang terjadi pada gletser itu&nbsp;…</p>",
+          "options": {
+            "A": "mencair lebih lambat karena debunya melindungi dari cahaya",
+            "B": "tidak berubah karena debunya tipis",
+            "C": "memantulkan lebih banyak cahaya",
+            "D": "mencair lebih cepat karena menyerap lebih banyak cahaya"
+          },
+          "answer": "D",
+          "hint": "Apa yang terjadi pada albedo kalau permukaannya menggelap?",
+          "explanation": "Albedonya turun, sehingga cahaya yang diserap bertambah dan esnya lebih cepat mencair."
+        }
+      ]
+    },
+    {
+      "id": "dampak-oseanografi-pengasaman-laut",
+      "title": "Laut yang Memanas dan Naik",
+      "kind": "simulasi",
+      "duration": "14 menit",
+      "ringkas": "Karang memutih karena panas 1 °C. Rumah di pantai kebanjiran meskipun tidak hujan.",
+      "pola": "sains",
+      "sampul": "gambar/karang-memutih.webp",
+      "skrip": "iklim",
+      "soal": [
+        [
+          14,
+          16
+        ]
+      ],
+      "blocks": [
+        {
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Karang yang kehilangan warna"
+        },
+        {
+          "type": "image",
+          "src": "gambar/karang-memutih.webp",
+          "alt": "Terumbu karang yang separuhnya berwarna dan separuhnya sudah putih, dengan beberapa ikan",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Sejak awal 2023 sampai pertengahan 2025, panas yang cukup untuk memutihkan karang melanda <a href=\"https://www.nesdis.noaa.gov/news/worlds-fourth-mass-coral-bleaching-event-likely-ended-2025\">84% terumbu dunia</a>.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Karang yang memutih itu sudah mati atau belum?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Warna karang"
+        },
+        {
+          "type": "tebak",
+          "id": "putih",
+          "question": "<p>Karang memutih karena&nbsp;…</p>",
+          "options": [
+            "tertutup garam",
+            "mengusir alga yang memberinya warna dan makanan",
+            "warnanya terkikis ombak"
+          ],
+          "benar": 1,
+          "terbukti": "Tanpa alga, kerangka putihnya terlihat. Karangnya masih hidup, tetapi kelaparan.",
+          "meleset": "Karang <a href=\"https://oceanservice.noaa.gov/facts/coral_bleach.html\">mengusir alganya</a> saat kepanasan. Kerangka putihnya jadi terlihat. Ia masih hidup, tetapi kelaparan."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Panas dan naiknya air",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "karang",
+          "title": "Berapa lama karang bertahan?",
+          "caption": "<p>Panas dihitung kalau suhunya minimal 1&nbsp;°C di atas maksimum bulanan yang biasa.</p>",
+          "misi": [
+            {
+              "k": "tahan",
+              "t": "Beri panas 0,5&nbsp;°C selama 12 minggu"
+            },
+            {
+              "k": "putih",
+              "t": "Buat karangnya memutih, tetapi belum mati"
+            },
+            {
+              "k": "cepat",
+              "t": "Buat banyak karang mati dalam 4 minggu atau kurang"
+            }
+          ]
+        },
+        {
+          "type": "alat",
+          "nama": "rob",
+          "title": "Rumah di tepi pantai",
+          "caption": "<p>Lantai rumahnya 1&nbsp;m di atas muka laut awal. Laju naik dan turunnya dianggap tetap.</p>",
+          "misi": [
+            {
+              "k": "laut",
+              "t": "Tanpa penurunan tanah, pasang laju laut tercepat selama 30 tahun"
+            },
+            {
+              "k": "lantai",
+              "t": "Buat air masuk ke dalam rumah"
+            },
+            {
+              "k": "sepuluh",
+              "t": "Buat pengaruh tanah lebih dari 10 kali pengaruh laut"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Dua ukuran"
+        },
+        {
+          "type": "callout",
+          "variant": "rumus",
+          "title": "Derajat-minggu",
+          "html": "\\[\\text{panas terkumpul} = \\text{kelebihan suhu} \\times \\text{lama (minggu)}\\]\n<p>Mulai <a href=\"https://coralreefwatch.noaa.gov/product/5km/tutorial/crw10a_dhw_product.php\">4&nbsp;°C-minggu</a> karang memutih. Mulai 8, banyak yang mati.</p>"
+        },
+        {
+          "type": "text",
+          "html": "<p>Kalau karangnya mati, ikan kehilangan tempat berlindung dan bertelur. Nelayan ikut kehilangan tangkapan.</p>"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg class=\"gambar\" viewBox=\"0 0 360 204\" role=\"img\" aria-label=\"Muka laut naik karena air yang hangat memuai dan karena es di darat mencair ke laut. Garis putus-putus adalah muka air semula\" font-family=\"var(--font)\">\n<rect x=\"22\" y=\"92\" width=\"130\" height=\"84\" fill=\"var(--w-d)\" fill-opacity=\".45\"/><path d=\"M22 60V176H152V60\" stroke=\"var(--ink)\" stroke-width=\"2.2\" fill=\"none\"/><text x=\"87\" y=\"20\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">Air memuai</text><rect x=\"208\" y=\"92\" width=\"82\" height=\"84\" fill=\"var(--w-d)\" fill-opacity=\".45\"/><path d=\"M208 60V176H290V60\" stroke=\"var(--ink)\" stroke-width=\"2.2\" fill=\"none\"/><text x=\"273\" y=\"20\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">Es darat mencair</text><path d=\"M22 112H152\" stroke=\"var(--ink)\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\"/><path d=\"M208 112H290\" stroke=\"var(--ink)\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\"/><circle cx=\"52\" cy=\"132\" r=\"7\" fill=\"var(--w-j)\"/><circle cx=\"87\" cy=\"132\" r=\"7\" fill=\"var(--w-j)\"/><circle cx=\"122\" cy=\"132\" r=\"7\" fill=\"var(--w-j)\"/><circle cx=\"52\" cy=\"160\" r=\"7\" fill=\"var(--w-j)\"/><circle cx=\"87\" cy=\"160\" r=\"7\" fill=\"var(--w-j)\"/><circle cx=\"122\" cy=\"160\" r=\"7\" fill=\"var(--w-j)\"/><path d=\"M87.0 128.0L87.0 106.5\" stroke=\"var(--w-j)\" stroke-width=\"3.4\" fill=\"none\"/><path d=\"M87.0 98.0L92.7 107.5L81.3 107.5Z\" fill=\"var(--w-j)\"/><path d=\"M262 60L300 60L344 60V34Q318 24 296 38Z\" fill=\"#dff1fb\" stroke=\"var(--ink)\" stroke-width=\"1.4\"/><rect x=\"290\" y=\"60\" width=\"66\" height=\"116\" fill=\"#9a8468\"/><path d=\"M338 60\" /><path d=\"M280 66q-5 8 0 11q5 -3 0 -11Z\" fill=\"var(--w-d)\"/><path d=\"M280 82q-5 8 0 11q5 -3 0 -11Z\" fill=\"var(--w-d)\"/><text x=\"87\" y=\"196\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">± 1 mm per tahun</text><text x=\"272\" y=\"196\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">± 2 mm per tahun</text>\n</svg>",
+          "caption": "<a href=\"https://sealevel.nasa.gov/faq/12/what-causes-sea-level-rise/\">Dua sebab</a> laut naik. Es yang sudah mengapung hampir tidak menaikkan muka laut saat mencair."
+        },
+        {
+          "type": "callout",
+          "variant": "rumus",
+          "title": "Kenaikan yang dirasakan warga",
+          "html": "\\[\\text{kenaikan} = (\\text{laju laut} + \\text{laju tanah turun}) \\times \\text{waktu}\\]\n<p>Samakan dulu satuannya: 10&nbsp;mm = 1&nbsp;cm.</p>"
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Pelabuhan lama",
+              "question": "<p>Laut naik 4&nbsp;mm per tahun dan tanahnya turun 6&nbsp;cm per tahun. Berapa kenaikan air terhadap daratan setelah 15 tahun?</p>",
+              "steps": [
+                "<p>Samakan satuannya: 4&nbsp;mm = 0,4&nbsp;cm.</p>",
+                "<p>Jumlahkan: \\(0{,}4 + 6 = 6{,}4\\) cm per tahun.</p>",
+                "<p>Selama 15 tahun: \\(6{,}4 \\times 15 = 96\\) cm.</p>"
+              ]
+            },
+            {
+              "judul": "Kampung nelayan",
+              "question": "<p>Laut naik 3&nbsp;mm per tahun dan tanahnya turun 2&nbsp;cm per tahun, selama 20 tahun.</p>",
+              "steps": [
+                "<p>3&nbsp;mm sama dengan 0,3&nbsp;cm, jadi jumlahnya [[2,3]] cm per tahun.</p>",
+                "<p>Selama 20 tahun kenaikannya [[46]] cm.</p>"
+              ]
+            },
+            {
+              "judul": "Kawasan industri",
+              "question": "<p>Laut naik 6&nbsp;mm per tahun dan tanahnya turun 9&nbsp;cm per tahun. Berapa cm kenaikannya setelah 5 tahun?</p>",
+              "jawab": "48",
+              "satuan": "cm",
+              "keliru": [
+                {
+                  "jawab": "75",
+                  "html": "Satuannya belum sama. Ubah 6&nbsp;mm menjadi cm."
+                },
+                {
+                  "jawab": "45",
+                  "html": "Itu baru dari tanah yang turun. Tambahkan kenaikan lautnya."
+                },
+                {
+                  "jawab": "3",
+                  "html": "Itu baru dari laut yang naik. Tambahkan penurunan tanahnya."
+                }
+              ],
+              "bahas": "6&nbsp;mm = 0,6&nbsp;cm, jadi \\((0{,}6 + 9) \\times 5 = 48\\) cm."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Di dunia nyata",
+          "ikon": "globe",
+          "judul": "Laut Indonesia"
+        },
+        {
+          "type": "nyata",
+          "items": [
+            {
+              "judul": "Semarang",
+              "ikon": "gelombang",
+              "html": "<p>Di timur laut kota, tanahnya turun <a href=\"https://www.mdpi.com/2073-4441/14/2/201\">lebih dari 8&nbsp;cm per tahun</a>, jauh lebih cepat daripada kenaikan laut.</p>"
+            },
+            {
+              "judul": "Laut yang mengasam",
+              "ikon": "tabung",
+              "html": "<p>Laut menyerap \\(\\mathrm{CO_2}\\) dan menjadi lebih asam. pH-nya sudah <a href=\"https://www.noaa.gov/education/resource-collections/ocean-coasts/ocean-acidification\">turun 0,1</a>. Kerang dan karang jadi lebih sulit membuat kerangka.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Air di sebuah teluk 2&nbsp;°C di atas maksimum bulanannya selama 5 minggu. Yang paling mungkin terjadi pada karangnya&nbsp;…</p>",
+          "options": {
+            "A": "tetap sehat",
+            "B": "banyak yang mati",
+            "C": "tumbuh dua kali lebih cepat",
+            "D": "warnanya makin gelap"
           },
           "answer": "B",
-          "hint": "Dua efek sekaligus.",
-          "explanation": "Pembakaran melepas CO₂, dan hilangnya pohon mengurangi penyerapan CO₂ melalui fotosintesis."
+          "hint": "Hitung derajat-minggunya, lalu bandingkan dengan 4 dan 8.",
+          "explanation": "\\(2 \\times 5 = 10\\) °C-minggu, sudah melewati 8."
+        },
+        {
+          "type": "check",
+          "question": "<p>Es batu mengapung di gelas yang airnya penuh sampai bibir. Setelah semua esnya mencair, airnya&nbsp;…</p>",
+          "options": {
+            "A": "tumpah separuhnya",
+            "B": "turun jauh",
+            "C": "tumpah sebanyak isi es batunya",
+            "D": "hampir tidak berubah tingginya"
+          },
+          "answer": "D",
+          "hint": "Es yang mengapung sudah mendesak air sebanyak beratnya.",
+          "explanation": "Air dari es yang mencair mengisi ruang yang tadi didesak esnya. Karena itu es laut hampir tidak menaikkan muka laut, sedangkan es di darat menaikkannya."
+        },
+        {
+          "type": "check",
+          "question": "<p>Sebuah kota berhenti memompa air tanah sehingga penurunan tanahnya berkurang dari 8&nbsp;cm menjadi 1&nbsp;cm per tahun. Laut tetap naik 4&nbsp;mm per tahun. Kenaikan air terhadap daratan dalam 10 tahun menjadi&nbsp;…</p>",
+          "options": {
+            "A": "14&nbsp;cm",
+            "B": "84&nbsp;cm",
+            "C": "50&nbsp;cm",
+            "D": "5&nbsp;cm"
+          },
+          "answer": "A",
+          "hint": "4&nbsp;mm = 0,4&nbsp;cm.",
+          "explanation": "\\((0{,}4 + 1) \\times 10 = 14\\) cm. Sebelumnya \\((0{,}4 + 8) \\times 10 = 84\\) cm."
+        }
+      ]
+    },
+    {
+      "id": "el-nino-dan-la-nina",
+      "title": "El Niño dan La Niña",
+      "kind": "simulasi",
+      "duration": "11 menit",
+      "ringkas": "Air hangat yang bergeser di Pasifik menentukan sawahmu retak atau terendam.",
+      "pola": "sains",
+      "sampul": "gambar/dua-sawah.webp",
+      "skrip": "iklim",
+      "soal": [
+        [
+          17,
+          18
+        ]
+      ],
+      "blocks": [
+        {
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Sawah yang sama, tahun yang berbeda"
+        },
+        {
+          "type": "image",
+          "src": "gambar/dua-sawah.webp",
+          "alt": "Sawah yang retak dan kering di sebelah kiri, dan sawah yang terendam air di sebelah kanan",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Musim kemarau tahun ini sawahnya retak. Dua tahun kemudian, pada bulan yang sama, sawah itu terendam.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Apa yang berubah di antara kedua tahun itu?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Awan hujan"
+        },
+        {
+          "type": "tebak",
+          "id": "awan",
+          "question": "<p>Awan hujan paling mudah terbentuk di atas laut yang&nbsp;…</p>",
+          "options": [
+            "hangat",
+            "dingin",
+            "dalam"
+          ],
+          "benar": 0,
+          "terbukti": "Laut yang hangat menguapkan banyak air, dan udaranya naik membentuk awan.",
+          "meleset": "Hangat. Laut yang hangat menguapkan banyak air, dan udaranya naik membentuk awan."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Angin di atas Pasifik",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "enso",
+          "title": "Dari Indonesia sampai Amerika Selatan",
+          "caption": "<p>Atur anginnya, lalu ikuti air hangat dan awannya.</p>",
+          "misi": [
+            {
+              "k": "el",
+              "t": "Buat hujan di Indonesia jauh berkurang"
+            },
+            {
+              "k": "la",
+              "t": "Buat hujan di Indonesia jauh bertambah"
+            },
+            {
+              "k": "netral",
+              "t": "Setelah mencoba keduanya, kembalikan ke keadaan biasa"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Tiga keadaan"
+        },
+        {
+          "type": "text",
+          "html": "<table><thead><tr><th>Keadaan</th><th>Air hangat</th><th>Indonesia</th></tr></thead><tbody><tr><td>El Niño</td><td>Bergeser ke timur</td><td>Lebih kering</td></tr><tr><td>Netral</td><td>Dekat Indonesia</td><td>Biasa</td></tr><tr><td>La Niña</td><td>Menumpuk di barat</td><td>Lebih basah</td></tr></tbody></table>\n<p>Keduanya datang bergantian, <a href=\"https://oceanservice.noaa.gov/facts/ninonina.html\">setiap 2 sampai 7 tahun</a>, dan biasanya berlangsung 9–12 bulan. Peristiwanya alami, tetapi terjadi di Bumi yang makin hangat.</p>"
+        },
+        {
+          "type": "callout",
+          "variant": "rumus",
+          "title": "Perubahan curah hujan",
+          "html": "\\[\\text{perubahan} = \\frac{H - H_0}{H_0} \\times 100\\%\\]\n<p>\\(H\\) hujan tahun itu dan \\(H_0\\) rata-rata hujan pada tahun netral.</p>"
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Tahun yang basah",
+              "question": "<p>Hujan kemarau pada tiga tahun netral 240, 260, dan 250&nbsp;mm. Pada tahun La Niña 325&nbsp;mm. Berapa persen kenaikannya?</p>",
+              "steps": [
+                "<p>Rata-rata netral: \\((240 + 260 + 250) \\div 3 = 250\\) mm.</p>",
+                "<p>Selisihnya: \\(325 - 250 = 75\\) mm.</p>",
+                "<p>Kenaikannya: \\(75 \\div 250 \\times 100\\% = 30\\%\\).</p>"
+              ]
+            },
+            {
+              "judul": "Tahun yang kering",
+              "question": "<p>Di tempat yang sama, hujan pada tahun El Niño 150&nbsp;mm.</p>",
+              "steps": [
+                "<p>Selisihnya dari rata-rata netral [[100]] mm.</p>",
+                "<p>Penurunannya [[40]]%.</p>"
+              ]
+            },
+            {
+              "judul": "Desa sebelah",
+              "question": "<p>Rata-rata netralnya 480&nbsp;mm, dan pada tahun La Niña 600&nbsp;mm. Berapa persen kenaikannya?</p>",
+              "jawab": "25",
+              "satuan": "%",
+              "keliru": [
+                {
+                  "jawab": "20",
+                  "html": "Pembaginya rata-rata netral, bukan hujan tahun La Niña."
+                },
+                {
+                  "jawab": "120",
+                  "html": "Itu selisihnya dalam mm. Bagi dengan rata-rata netral."
+                },
+                {
+                  "jawab": "125",
+                  "html": "Itu perbandingannya. Kenaikannya dihitung dari selisih."
+                }
+              ],
+              "bahas": "\\((600 - 480) \\div 480 \\times 100\\% = 25\\%\\)."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Di dunia nyata",
+          "ikon": "globe",
+          "judul": "Kering dan basah"
+        },
+        {
+          "type": "nyata",
+          "items": [
+            {
+              "judul": "Tahun kering",
+              "ikon": "api",
+              "html": "<p>El Niño 2015 membuat Indonesia kekeringan. <a href=\"https://science.nasa.gov/earth/earth-observatory/el-nino-brought-drought-and-fire-to-indonesia-87204/\">Kebakaran hutan dan gambut</a> meluas dan sulit dipadamkan.</p>"
+            },
+            {
+              "judul": "Tahun basah",
+              "ikon": "tetes",
+              "html": "<p>La Niña menaikkan risiko banjir. Akar tanaman yang terendam kekurangan oksigen, lalu membusuk.</p>"
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "Catatan buku",
+          "html": "<p>Halaman 243 menyebut tanaman yang busuk terendam sebagai akibat El Niño. Di Indonesia, itu akibat <b>La Niña</b>.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Petani mendapat kabar bahwa El Niño kuat akan datang. Persiapan yang paling cocok adalah&nbsp;…</p>",
+          "options": {
+            "A": "memperdalam saluran pembuangan air",
+            "B": "menanam padi yang tahan terendam",
+            "C": "mengisi embung dan memilih tanaman yang hemat air",
+            "D": "memindahkan gabah ke tempat yang tinggi"
+          },
+          "answer": "C",
+          "hint": "Di Indonesia, El Niño membawa kering atau basah?",
+          "explanation": "El Niño membuat Indonesia lebih kering, jadi airnya perlu disimpan dan dihemat. Tiga pilihan lain disiapkan untuk banjir."
+        },
+        {
+          "type": "check",
+          "question": "<p>Rata-rata hujan netral di sebuah kabupaten 500&nbsp;mm. Tahun ini 325&nbsp;mm. Perubahannya dan keadaan yang paling mungkin&nbsp;…</p>",
+          "options": {
+            "A": "turun 175%, La Niña",
+            "B": "turun 35%, El Niño",
+            "C": "turun 65%, El Niño",
+            "D": "turun 35%, La Niña"
+          },
+          "answer": "B",
+          "hint": "Bagi selisihnya dengan rata-rata netral.",
+          "explanation": "Selisihnya 175&nbsp;mm, dan \\(175 \\div 500 = 35\\%\\). Hujan yang berkurang cocok dengan El Niño."
+        },
+        {
+          "type": "check",
+          "question": "<p>Saat El Niño, pantai Peru yang biasanya kering justru sering banjir. Penyebabnya&nbsp;…</p>",
+          "options": {
+            "A": "air hangat dan awan hujannya bergeser ke arah sana",
+            "B": "angin pasat bertiup lebih kencang ke Indonesia",
+            "C": "es di Kutub Selatan mencair ke Peru",
+            "D": "air laut di dekat Peru menjadi lebih dingin"
+          },
+          "answer": "A",
+          "hint": "Lihat letak awan saat anginnya sangat lemah.",
+          "explanation": "Angin pasat melemah, air hangat bergeser ke timur, dan awan hujan mengikutinya."
         }
       ]
     },
     {
       "id": "dampak-cuaca-ekstrem-dan-sosial",
-      "title": "Konsekuensi Sosio-Ekologis: Kegagalan Panen, Krisis Air, dan Pengungsi Iklim",
-      "kind": "artikel",
-      "duration": "2 menit",
+      "title": "Panen, Air, dan Penyakit",
+      "kind": "simulasi",
+      "duration": "9 menit",
+      "ringkas": "Nyamuk tidak perlu diundang. Cukup beberapa derajat lebih hangat, ia naik ke gunung.",
+      "pola": "sains",
+      "sampul": "gambar/nyamuk-ember.webp",
+      "skrip": "iklim",
+      "soal": [
+        [
+          11
+        ]
+      ],
       "blocks": [
         {
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Ember di belakang rumah"
+        },
+        {
+          "type": "image",
+          "src": "gambar/nyamuk-ember.webp",
+          "alt": "Nyamuk besar di atas ember biru di halaman rumah pegunungan",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
           "type": "text",
-          "html": "<p><b>Konsekuensi Sosio-Ekologis: Kegagalan Panen, Krisis Air, dan Pengungsi Iklim</b>: Pola monsun tak menentu di Indonesia, kekeringan berkepanjangan El Niño, curah hujan ekstrem La Niña, banjir rob di pesisir utara Jawa.</p>"
+          "html": "<p>Desa di pegunungan ini dulu terlalu dingin untuk malaria. Di <a href=\"https://news.umich.edu/warmer-temperatures-push-malaria-to-higher-elevations\">Kolombia dan Ethiopia</a>, malaria naik ke tempat yang lebih tinggi pada tahun-tahun hangat.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Kenapa suhu bisa menentukan letak penyakit?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Nyamuk yang kepanasan"
+        },
+        {
+          "type": "tebak",
+          "id": "nyamuk",
+          "question": "<p>Kalau airnya lebih hangat, telur nyamuk <i>Aedes</i> menjadi dewasa&nbsp;…</p>",
+          "options": [
+            "lebih lambat",
+            "sama saja",
+            "lebih cepat"
+          ],
+          "benar": 2,
+          "terbukti": "Dalam sebuah percobaan, 11–12 hari pada 28&nbsp;°C menjadi 7–11 hari pada 38&nbsp;°C.",
+          "meleset": "Lebih cepat. Dalam sebuah <a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC11495923/\">percobaan</a>, 11–12 hari pada 28&nbsp;°C menjadi 7–11 hari pada 38&nbsp;°C."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Empat desa di lereng",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "nyamuk",
+          "title": "Batas malaria naik",
+          "caption": "<p>Contoh: suhu di pantai 27&nbsp;°C dan turun 0,6&nbsp;°C setiap naik 100&nbsp;m. Di bawah <a href=\"https://www.cdc.gov/malaria/data-research\">20&nbsp;°C</a>, parasit malaria yang paling berbahaya tidak bisa menyelesaikan daur hidupnya.</p>",
+          "misi": [
+            {
+              "k": "tiga",
+              "t": "Naikkan suhu sampai tepat tiga desa berisiko"
+            },
+            {
+              "k": "cari",
+              "t": "Dengan pemanasan 2&nbsp;°C, cari ketinggian yang suhunya tepat 20&nbsp;°C"
+            },
+            {
+              "k": "semua",
+              "t": "Buat keempat desa berisiko"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Rantai yang panjang"
+        },
+        {
+          "type": "alur",
+          "title": "Dari suhu ke sakit",
+          "items": [
+            {
+              "html": "Udara dan air lebih hangat"
+            },
+            {
+              "html": "Nyamuk lebih cepat dewasa"
+            },
+            {
+              "html": "Parasit atau virus lebih cepat berkembang di tubuh nyamuk"
+            },
+            {
+              "html": "Daerah yang cukup hangat meluas ke tempat tinggi"
+            },
+            {
+              "html": "Lebih banyak orang berisiko tertular",
+              "penting": true
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Nyamuk adalah <b>vektor</b>: pembawa penyakit dari satu orang ke orang lain. Virus dan parasitnya tidak menyebar sendiri lewat udara panas.</p>"
         },
         {
           "type": "callout",
-          "variant": "awas",
-          "title": "Catatan buku",
-          "html": "<p>Pada bagian dampak pertanian, buku menyebut El Nino menyebabkan tanaman membusuk karena terendam air. Yang menyebabkan tanaman terendam adalah <b>La Nina</b> (hujan berlebih); El Nino menyebabkan kekeringan.</p>"
+          "variant": "rumus",
+          "title": "Suhu di ketinggian",
+          "html": "\\[T = T_0 - 0{,}6 \\times \\frac{h}{100}\\]\n<p>\\(T_0\\) suhu di pantai (°C) dan \\(h\\) ketinggian (m). Angka 0,6 adalah perkiraan umum.</p>"
+        },
+        {
+          "type": "example",
+          "title": "Desa di 1.300 m",
+          "question": "<p>Suhu rata-rata di pantai 27&nbsp;°C. Berapa suhu di desa setinggi 1.300&nbsp;m sekarang, dan setelah pemanasan 1,5&nbsp;°C?</p>",
+          "steps": [
+            "Penurunannya \\(0{,}6 \\times \\dfrac{1.300}{100} = 7{,}8\\) °C.",
+            "Sekarang \\(27 - 7{,}8 = 19{,}2\\) °C, masih di bawah 20&nbsp;°C.",
+            "Setelah pemanasan \\(19{,}2 + 1{,}5 = 20{,}7\\) °C, sudah melewati 20&nbsp;°C."
+          ],
+          "answer": "19,2&nbsp;°C sekarang dan 20,7&nbsp;°C nanti, jadi desanya mulai berisiko"
+        },
+        {
+          "type": "bagian",
+          "nama": "Di dunia nyata",
+          "ikon": "globe",
+          "judul": "Yang ikut terdampak"
+        },
+        {
+          "type": "nyata",
+          "items": [
+            {
+              "judul": "Panen",
+              "ikon": "tunas",
+              "html": "<p>Kemarau yang panjang membuat tanaman kekurangan air. Hujan yang datang di luar musimnya merusak bunga dan menunda tanam.</p>"
+            },
+            {
+              "judul": "Air bersih",
+              "ikon": "tetes",
+              "html": "<p>Saat kering sumur menyusut, dan saat banjir airnya tercemar. Diare mudah menyebar pada keduanya.</p>"
+            },
+            {
+              "judul": "Penyu",
+              "ikon": "termometer",
+              "html": "<p>Suhu pasir menentukan jenis kelaminnya. Di bawah <a href=\"https://oceanservice.noaa.gov/facts/temperature-dependent.html\">27,7&nbsp;°C</a> menetas jantan, dan di atas 31&nbsp;°C menetas betina.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Suhu rata-rata di pantai 28&nbsp;°C. Dengan penurunan 0,6&nbsp;°C setiap 100&nbsp;m, suhu di kota setinggi 700&nbsp;m adalah&nbsp;…</p>",
+          "options": {
+            "A": "27,4&nbsp;°C",
+            "B": "23,8&nbsp;°C",
+            "C": "21,0&nbsp;°C",
+            "D": "32,2&nbsp;°C"
+          },
+          "answer": "B",
+          "hint": "Hitung banyak ratusan meternya.",
+          "explanation": "\\(28 - 0{,}6 \\times 7 = 28 - 4{,}2 = 23{,}8\\) °C."
+        },
+        {
+          "type": "check",
+          "question": "<p>Tindakan yang paling langsung memutus penularan demam berdarah di kampung adalah&nbsp;…</p>",
+          "options": {
+            "A": "menyalakan kipas angin di jalan",
+            "B": "memakai jaket tebal saat siang",
+            "C": "menguras dan menutup tempat penampungan air",
+            "D": "merebus air minum lebih lama"
+          },
+          "answer": "C",
+          "hint": "Di mana nyamuknya bertelur?",
+          "explanation": "<i>Aedes</i> bertelur di air yang tergenang. Tanpa tempat bertelur, vektornya berkurang."
+        },
+        {
+          "type": "check",
+          "question": "<p>Pasir di sebuah pantai peneluran makin hangat, rata-rata 32&nbsp;°C. Masalah untuk penyunya dalam puluhan tahun&nbsp;…</p>",
+          "options": {
+            "A": "telurnya menjadi lebih besar",
+            "B": "penyunya berhenti berenang",
+            "C": "semua penyu menjadi jantan",
+            "D": "hampir tidak ada penyu jantan baru"
+          },
+          "answer": "D",
+          "hint": "Lihat batas 31&nbsp;°C.",
+          "explanation": "Di atas 31&nbsp;°C yang menetas betina. Tanpa cukup jantan, telur berikutnya makin sedikit yang dibuahi."
         }
       ]
     },
     {
       "id": "lapisan-ozon-dan-protokol-montreal",
-      "title": "Penipisan Lapisan Ozon di Stratosfer dan Kisah Sukses Protokol Montreal",
+      "title": "Lubang Ozon",
       "kind": "simulasi",
-      "duration": "4 menit",
+      "duration": "9 menit",
+      "ringkas": "Satu atom dari kaleng semprot bisa merusak puluhan ribu molekul pelindung kita.",
+      "pola": "sains",
+      "sampul": "gambar/kaleng-semprot.webp",
+      "skrip": "iklim",
+      "soal": [
+        [
+          3,
+          4,
+          9
+        ]
+      ],
       "blocks": [
         {
-          "type": "text",
-          "html": "<p>Sekitar 90% ozon (O₃) berada di <b>stratosfer</b> (15–30 km). Ozon ini disebut \"ozon baik\" karena menyaring sebagian besar sinar <b>ultraviolet tipe-B (UV-B)</b> yang dapat menyebabkan kanker kulit, katarak, dan gangguan sistem imun. Ozon di permukaan tanah (troposfer) justru polutan.</p>"
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Kaleng tahun 1970-an"
+        },
+        {
+          "type": "image",
+          "src": "gambar/kaleng-semprot.webp",
+          "alt": "Empat kaleng semprot bergaya lama di samping kulkas hijau, salah satunya menyemburkan kabut halus",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
         },
         {
           "type": "text",
-          "html": "<p><b>CFC</b> (freon) dahulu dipakai pada AC, kulkas, dan aerosol. Penggunaannya dibatasi melalui <b>Protokol Montreal</b> (1987). Penggantinya, HFC, tidak merusak ozon tetapi merupakan gas rumah kaca yang sangat kuat, sehingga dibatasi pula melalui <b>Amandemen Kigali</b> (berlaku 2019). Lapisan ozon kini perlahan pulih.</p>"
+          "html": "<p>Gas pendorong di kaleng ini CFC, atau <b>freon</b>. Tidak berbau, tidak beracun, dan tidak mudah terbakar. Kulkas dan AC juga memakainya.</p>"
         },
         {
-          "type": "text",
-          "html": "<table><tr><th>Konsep</th><th>Inti</th></tr><tr><td>Perubahan iklim</td><td>perubahan suhu dan pola cuaca jangka panjang</td></tr><tr><td>Gejala</td><td>suhu darat dan laut naik, es mencair, muka laut naik, cuaca ekstrem (El Nino/La Nina)</td></tr><tr><td>Penyebab</td><td>gas rumah kaca dari bahan bakar fosil, alih fungsi lahan, plastik, sampah organik, CFC</td></tr><tr><td>Ozon</td><td>menyaring UV-B; dirusak CFC (Cl sebagai katalis); Protokol Montreal</td></tr><tr><td>Respons</td><td>mitigasi dan adaptasi; Perjanjian Paris (&lt; 2 °C, upaya 1,5 °C)</td></tr></table>"
+          "type": "tanya",
+          "html": "<p>Bagaimana gas seaman ini bisa berbahaya bagi seluruh Bumi?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Satu lawan berapa?"
+        },
+        {
+          "type": "tebak",
+          "id": "satu",
+          "question": "<p>Di lapisan atas udara, satu atom klorin dari CFC bisa merusak&nbsp;…</p>",
+          "options": [
+            "satu molekul ozon, lalu habis",
+            "sekitar 100 molekul ozon",
+            "lebih dari 100.000 molekul ozon"
+          ],
+          "benar": 2,
+          "terbukti": "Klorinnya tidak habis. Setelah merusak satu ozon, ia bebas lagi.",
+          "meleset": "<a href=\"https://19january2025snapshot.epa.gov/ozone-layer-protection/basic-ozone-layer-science\">Lebih dari 100.000</a>. Klorinnya tidak habis dipakai, dan simulasi berikut menunjukkan sebabnya."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Ikuti satu atom klorin",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "ozon",
+          "title": "Klorin dan 40 ozon",
+          "caption": "<p>Merah: oksigen. Hijau: klorin.</p>",
+          "misi": [
+            {
+              "k": "satu",
+              "t": "Selesaikan satu putaran sampai klorinnya bebas lagi"
+            },
+            {
+              "k": "sepuluh",
+              "t": "Rusak minimal 10 ozon"
+            },
+            {
+              "k": "habis",
+              "t": "Habiskan semua ozonnya"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Pelindung di ketinggian"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg class=\"gambar\" viewBox=\"0 0 360 196\" role=\"img\" aria-label=\"Lapisan ozon berada di stratosfer, sekitar 15 sampai 30 kilometer di atas tanah, dan menahan sebagian besar sinar ultraviolet\" font-family=\"var(--font)\">\n<rect x=\"0\" y=\"15.0\" width=\"360\" height=\"133.0\" fill=\"var(--w-d)\" fill-opacity=\".13\"/><rect x=\"0\" y=\"148.0\" width=\"360\" height=\"42.0\" fill=\"var(--w-s)\" fill-opacity=\".2\"/><rect x=\"0\" y=\"85.0\" width=\"360\" height=\"52.5\" fill=\"var(--w-d)\" fill-opacity=\".38\"/><text x=\"6\" y=\"152.5\" text-anchor=\"start\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">12 km</text><text x=\"6\" y=\"89.5\" text-anchor=\"start\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">30 km</text><text x=\"6\" y=\"19.5\" text-anchor=\"start\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">50 km</text><path d=\"M96.0 8.0L96.0 109.8\" stroke=\"#8b5cf6\" stroke-width=\"4\" fill=\"none\"/><path d=\"M96.0 120.0L89.3 108.8L102.7 108.8Z\" fill=\"#8b5cf6\"/><path d=\"M132.0 8.0L132.0 109.8\" stroke=\"#8b5cf6\" stroke-width=\"4\" fill=\"none\"/><path d=\"M132.0 120.0L125.3 108.8L138.7 108.8Z\" fill=\"#8b5cf6\"/><path d=\"M114.0 123.5L114.0 182.0\" stroke=\"#8b5cf6\" stroke-width=\"1.8\" fill=\"none\"/><path d=\"M114.0 186.0L111.0 181.0L117.0 181.0Z\" fill=\"#8b5cf6\"/><text x=\"228\" y=\"116.5\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">lapisan ozon</text><text x=\"228\" y=\"57.0\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"var(--ink)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">stratosfer</text><text x=\"228\" y=\"174.25\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"var(--ink)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">troposfer, tempat cuaca</text><text x=\"150\" y=\"22\" text-anchor=\"start\" font-size=\"13\" font-weight=\"700\" fill=\"#8b5cf6\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">ultraviolet</text>\n</svg>",
+          "caption": "Sekitar <a href=\"https://en.wikipedia.org/wiki/Ozone_layer\">90% ozon</a> berada di stratosfer. Lapisan ini menahan hampir semua sinar <b>ultraviolet-B</b>, yang bisa merusak kulit dan mata."
+        },
+        {
+          "type": "callout",
+          "variant": "rumus",
+          "title": "Dua langkah yang berulang",
+          "html": "\\[\\mathrm{Cl + O_3 \\rightarrow ClO + O_2}\\]\n\\[\\mathrm{ClO + O \\rightarrow Cl + O_2}\\]"
+        },
+        {
+          "type": "example",
+          "title": "Siapa yang habis?",
+          "question": "<p>Jumlahkan kedua reaksi itu. Zat apa yang benar-benar habis?</p>",
+          "steps": [
+            "Kiri: \\(\\mathrm{Cl + O_3 + ClO + O}\\). Kanan: \\(\\mathrm{ClO + O_2 + Cl + O_2}\\).",
+            "Coret yang ada di kedua sisi: Cl dan ClO.",
+            "Sisanya \\(\\mathrm{O_3 + O \\rightarrow 2O_2}\\)."
+          ],
+          "answer": "Ozon dan atom oksigen. Klorinnya muncul lagi, jadi ia bekerja sebagai <b>katalis</b>."
         },
         {
           "type": "callout",
           "variant": "awas",
-          "title": "Kesalahan yang sering terjadi",
-          "html": "<ul><li>Menyamakan cuaca dengan iklim.</li><li>Menganggap lubang ozon sebagai penyebab utama pemanasan global.</li><li>Mengira katalitik konverter menghilangkan CO₂.</li></ul>"
+          "title": "Dua masalah yang berbeda",
+          "html": "<p>Lubang ozon meloloskan ultraviolet. Pemanasan Bumi terjadi karena panas tertahan. Menutup lubang ozon tidak menghentikan pemanasan.</p>"
         },
         {
-          "type": "sim",
-          "src": "sim/ozon.html",
-          "title": "Penipisan ozon oleh CFC",
-          "height": 460,
-          "caption": "Ikuti tahap reaksinya, lalu jalankan 100 siklus. Mengapa satu atom Cl dapat menguraikan banyak ozon?"
+          "type": "bagian",
+          "nama": "Di dunia nyata",
+          "ikon": "globe",
+          "judul": "Dunia yang sepakat"
+        },
+        {
+          "type": "nyata",
+          "items": [
+            {
+              "judul": "Protokol Montreal, 1987",
+              "ikon": "globe",
+              "html": "<p>Negara-negara sepakat <a href=\"https://en.wikipedia.org/wiki/Montreal_Protocol\">menghentikan CFC</a>. Lapisan ozon diperkirakan pulih sekitar 2040, dan di atas Antarktika sekitar 2066.</p>"
+            },
+            {
+              "judul": "Amendemen Kigali, 2016",
+              "ikon": "salju",
+              "html": "<p>Pengganti CFC, yaitu HFC, tidak merusak ozon, tetapi menahan panas sampai <a href=\"https://en.wikipedia.org/wiki/Kigali_Amendment\">ribuan kali</a> \\(\\mathrm{CO_2}\\). HFC pun dikurangi.</p>"
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "Catatan buku",
+          "html": "<p>Halaman 251 menulis Freon 22 sebagai \\(\\mathrm{CHClF_3}\\). Yang benar \\(\\mathrm{CHClF_2}\\). Halaman 252 menyebut HFC menaikkan \\(\\mathrm{CO_2}\\). Sebenarnya HFC <b>sendiri</b> gas rumah kaca.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Atom Cl dapat menguraikan banyak molekul ozon karena ....",
+          "question": "<p>Kalau lapisan ozon menipis di atas sebuah negara, warganya paling perlu&nbsp;…</p>",
           "options": {
-            "A": "Cl sangat berat",
-            "B": "Cl adalah gas mulia",
-            "C": "Cl berubah menjadi ozon",
-            "D": "Cl terbentuk kembali pada akhir siklus sehingga dapat bereaksi lagi"
+            "A": "melindungi kulit dan mata saat siang",
+            "B": "memakai masker karena oksigennya berkurang",
+            "C": "menyalakan pemanas di rumah",
+            "D": "mengungsi dari pantai"
           },
-          "answer": "D",
-          "hint": "Perhatikan tahap 3 dan 4.",
-          "explanation": "Cl + O₃ → ClO + O₂ lalu ClO + O → Cl + O₂; Cl kembali bebas seperti katalis."
+          "answer": "A",
+          "hint": "Sinar apa yang ditahan lapisan ozon?",
+          "explanation": "Ultraviolet-B yang sampai ke tanah bertambah. Sinar ini bisa menyebabkan kulit terbakar, kanker kulit, dan katarak."
+        },
+        {
+          "type": "check",
+          "question": "<p>Dalam percobaan, 1 atom klorin dan 50 molekul ozon bereaksi di tempat yang banyak atom oksigennya. Setelah semua ozon rusak, atom klorinnya&nbsp;…</p>",
+          "options": {
+            "A": "menjadi 50",
+            "B": "habis",
+            "C": "tetap 1",
+            "D": "berubah menjadi ozon"
+          },
+          "answer": "C",
+          "hint": "Lihat hasil reaksi langkah kedua.",
+          "explanation": "Klorin terikat di ClO, lalu lepas lagi pada langkah kedua. Jumlahnya tidak berkurang."
+        },
+        {
+          "type": "check",
+          "question": "<p>CFC sudah lama dilarang, tetapi ozon belum pulih sepenuhnya. Alasan yang paling tepat&nbsp;…</p>",
+          "options": {
+            "A": "ozon tidak bisa terbentuk lagi",
+            "B": "CFC yang telanjur dilepas bertahan puluhan tahun di udara",
+            "C": "semua kulkas masih memakai CFC",
+            "D": "sinar ultraviolet sudah berhenti datang"
+          },
+          "answer": "B",
+          "hint": "CFC tidak mudah bereaksi. Itu kelebihannya, dan juga masalahnya.",
+          "explanation": "Karena sulit bereaksi, CFC lama yang melayang masih terus sampai ke stratosfer dan melepas klorin."
         }
       ]
     },
     {
       "id": "mitigasi-adaptasi-dan-kebijakan-paris",
-      "title": "Mitigasi, Adaptasi, dan Kesepakatan Iklim Global (Paris Agreement)",
-      "kind": "artikel",
-      "duration": "2 menit",
+      "title": "Mitigasi dan Adaptasi",
+      "kind": "simulasi",
+      "duration": "9 menit",
+      "ringkas": "Menutup keran atau mengepel lantai? Kota pesisir perlu melakukan keduanya.",
+      "pola": "sains",
+      "sampul": "gambar/kota-pesisir.webp",
+      "skrip": "iklim",
+      "soal": [
+        [
+          6,
+          15
+        ]
+      ],
       "blocks": [
         {
-          "type": "text",
-          "html": "<p><b>Mitigasi, Adaptasi, dan Kesepakatan Iklim Global (Paris Agreement)</b>: Target menahan kenaikan suhu bumi di bawah 1,5°C; instrumen pajak karbon dan perdagangan karbon (carbon trade); teknologi penangkapan karbon (CCUS); adaptasi tata ruang tahan iklim.</p>"
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Rapat di balai kota"
+        },
+        {
+          "type": "image",
+          "src": "gambar/kota-pesisir.webp",
+          "alt": "Rumah-rumah berpanel surya di tepi laut, dengan hutan bakau di depannya dan gedung di belakangnya",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
         },
         {
           "type": "text",
-          "html": "<table><tr><th>Kerja sama global</th><th>Isi</th></tr><tr><td>UNFCCC (1992)</td><td>konvensi kerangka PBB tentang perubahan iklim; forum negosiasi tahunan (COP)</td></tr><tr><td>Protokol Kyoto (1997)</td><td>target pengurangan emisi negara maju</td></tr><tr><td>Perjanjian Paris (2015)</td><td>menahan kenaikan suhu rata-rata global di bawah 2 °C dan mengupayakan 1,5 °C di atas era pra-industri; Indonesia ikut menandatangani</td></tr><tr><td>IPCC</td><td>panel ilmuwan yang menilai pengetahuan ilmiah tentang perubahan iklim</td></tr></table>"
+          "html": "<p>Kota ini sering kebanjiran air laut. Anggarannya terbatas. Sebagian warga ingin tanggul, sebagian lagi ingin panel surya.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Mana yang harus didahulukan?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Bak yang meluap"
+        },
+        {
+          "type": "tebak",
+          "id": "bak",
+          "question": "<p>Air bak mandi meluap ke lantai. Mengepel lantainya mirip dengan&nbsp;…</p>",
+          "options": [
+            "mitigasi, karena menghentikan penyebabnya",
+            "adaptasi, karena menangani akibatnya"
+          ],
+          "benar": 1,
+          "terbukti": "Menutup kerannya barulah mitigasi. Tanpa itu, kamu akan mengepel terus.",
+          "meleset": "Adaptasi. Mengepel menangani akibatnya, sedangkan menutup keran menghentikan penyebabnya."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Susun rencana kotamu",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "kota",
+          "title": "Anggaran 10",
+          "caption": "<p>Biaya dan hasilnya angka contoh. Ketuk rencana untuk memilih atau membatalkan.</p>",
+          "misi": [
+            {
+              "k": "emisi",
+              "t": "Turunkan emisi minimal 30%"
+            },
+            {
+              "k": "lindung",
+              "t": "Kurangi kerugian banjir minimal 45%"
+            },
+            {
+              "k": "lengkap",
+              "t": "Dengan anggaran yang sama, turunkan keduanya minimal 25%"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Memotong rantainya"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg class=\"gambar\" viewBox=\"0 0 360 176\" role=\"img\" aria-label=\"Mitigasi memotong rantai di bagian gas rumah kaca, sedangkan adaptasi bekerja di bagian dampaknya\" font-family=\"var(--font)\">\n<rect x=\"4\" y=\"64\" width=\"78\" height=\"48\" rx=\"10\" fill=\"var(--muted)\" fill-opacity=\"0.14\" stroke=\"var(--muted)\" stroke-width=\"1.6\"/><text x=\"43\" y=\"84\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"var(--ink)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">Kegiatan</text><text x=\"43\" y=\"102\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"var(--ink)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">manusia</text><path d=\"M83.0 88.0L88.4 88.0\" stroke=\"var(--ink)\" stroke-width=\"2.6\" fill=\"none\"/><path d=\"M94.0 88.0L87.4 92.0L87.4 84.0Z\" fill=\"var(--ink)\"/><rect x=\"94\" y=\"64\" width=\"78\" height=\"48\" rx=\"10\" fill=\"var(--w-j)\" fill-opacity=\"0.14\" stroke=\"var(--w-j)\" stroke-width=\"1.6\"/><text x=\"133\" y=\"84\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"var(--ink)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">Gas rumah</text><text x=\"133\" y=\"102\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"var(--ink)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">kaca naik</text><path d=\"M173.0 88.0L178.4 88.0\" stroke=\"var(--ink)\" stroke-width=\"2.6\" fill=\"none\"/><path d=\"M184.0 88.0L177.4 92.0L177.4 84.0Z\" fill=\"var(--ink)\"/><rect x=\"184\" y=\"64\" width=\"78\" height=\"48\" rx=\"10\" fill=\"var(--bad)\" fill-opacity=\"0.14\" stroke=\"var(--bad)\" stroke-width=\"1.6\"/><text x=\"223\" y=\"84\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"var(--ink)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">Suhu</text><text x=\"223\" y=\"102\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"var(--ink)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">naik</text><path d=\"M263.0 88.0L268.4 88.0\" stroke=\"var(--ink)\" stroke-width=\"2.6\" fill=\"none\"/><path d=\"M274.0 88.0L267.4 92.0L267.4 84.0Z\" fill=\"var(--ink)\"/><rect x=\"274\" y=\"64\" width=\"78\" height=\"48\" rx=\"10\" fill=\"var(--w-d)\" fill-opacity=\"0.14\" stroke=\"var(--w-d)\" stroke-width=\"1.6\"/><text x=\"313\" y=\"84\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"var(--ink)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">Banjir,</text><text x=\"313\" y=\"102\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"var(--ink)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">kekeringan</text><rect x=\"4\" y=\"8\" width=\"168\" height=\"30\" rx=\"10\" fill=\"var(--w-s)\" fill-opacity=\"0.25\" stroke=\"var(--w-s)\" stroke-width=\"1.6\"/><text x=\"88\" y=\"28\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"var(--ink)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">Mitigasi: kurangi gasnya</text><path d=\"M88.0 40.0L88.0 51.8\" stroke=\"var(--w-s)\" stroke-width=\"4\" fill=\"none\"/><path d=\"M88.0 62.0L81.3 50.8L94.7 50.8Z\" fill=\"var(--w-s)\"/><rect x=\"188\" y=\"140\" width=\"168\" height=\"30\" rx=\"10\" fill=\"var(--w-d)\" fill-opacity=\"0.25\" stroke=\"var(--w-d)\" stroke-width=\"1.6\"/><text x=\"272\" y=\"160\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"var(--ink)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">Adaptasi: siap hadapi</text><path d=\"M313.0 138.0L313.0 124.2\" stroke=\"var(--w-d)\" stroke-width=\"4\" fill=\"none\"/><path d=\"M313.0 114.0L319.7 125.2L306.3 125.2Z\" fill=\"var(--w-d)\"/>\n</svg>",
+          "caption": "Mitigasi bekerja di pangkal, adaptasi di ujungnya."
+        },
+        {
+          "type": "callout",
+          "variant": "definisi",
+          "title": "Mitigasi dan adaptasi",
+          "html": "<p><b>Mitigasi</b> mengurangi gas rumah kaca, atau menambah penyerapnya. <b>Adaptasi</b> menyesuaikan diri supaya dampaknya lebih ringan.</p>"
+        },
+        {
+          "type": "text",
+          "html": "<table><thead><tr><th>Upaya</th><th>Termasuk</th></tr></thead><tbody><tr><td>Naik bus listrik</td><td>Mitigasi</td></tr><tr><td>Sirene peringatan banjir</td><td>Adaptasi</td></tr><tr><td>Hutan bakau</td><td>Keduanya</td></tr></tbody></table>"
+        },
+        {
+          "type": "example",
+          "title": "Ombak dan bakau",
+          "question": "<p>Hutan bakau selebar 100&nbsp;m mengurangi tinggi gelombang <a href=\"https://elaw.org/resource/reduction-of-wind-and-swell-waves-by-mangroves\">13–66%</a>. Gelombang 1,5&nbsp;m datang, dan bakaunya mengurangi 40%. Berapa tinggi yang sampai ke darat?</p>",
+          "steps": [
+            "Yang hilang: \\(40\\% \\times 1{,}5 = 0{,}6\\) m.",
+            "Yang tersisa: \\(1{,}5 - 0{,}6 = 0{,}9\\) m."
+          ],
+          "answer": "0,9&nbsp;m. Bakaunya juga menyerap \\(\\mathrm{CO_2}\\) selama tumbuh."
+        },
+        {
+          "type": "bagian",
+          "nama": "Di dunia nyata",
+          "ikon": "globe",
+          "judul": "Janji bersama"
+        },
+        {
+          "type": "nyata",
+          "items": [
+            {
+              "judul": "Rio de Janeiro, 1992",
+              "ikon": "surat",
+              "html": "<p>Negara-negara menyepakati UNFCCC, kerangka kerja sama tentang iklim.</p>"
+            },
+            {
+              "judul": "Paris, 2015",
+              "ikon": "target",
+              "html": "<p><a href=\"https://en.wikipedia.org/wiki/Paris_Agreement\">Perjanjian Paris</a> menargetkan kenaikan suhu jauh di bawah 2&nbsp;°C dari masa sebelum industri, dan mengupayakan 1,5&nbsp;°C.</p>"
+            },
+            {
+              "judul": "IPCC",
+              "ikon": "globe",
+              "html": "<p>Kelompok ilmuwan yang merangkum ribuan penelitian iklim untuk pemerintah di seluruh dunia.</p>"
+            }
+          ]
         },
         {
           "type": "callout",
           "variant": "info",
-          "title": "Konsep Esensial",
-          "html": "<p>Target menahan kenaikan suhu bumi di bawah 1,5°C; instrumen pajak karbon dan perdagangan karbon (carbon trade); teknologi penangkapan karbon (CCUS); adaptasi tata ruang tahan iklim.</p>"
+          "title": "Catatan buku",
+          "html": "<p>Halaman 235 dan 263 menulis targetnya \"di bawah 1,5&nbsp;°C\". Batas utamanya <b>jauh di bawah 2&nbsp;°C</b>. Angka 1,5&nbsp;°C adalah batas yang diupayakan.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Menanam pohon di lahan gundul dan mengembangkan varietas padi tahan kering berturut-turut termasuk ....",
+          "question": "<p>Yang termasuk adaptasi adalah&nbsp;…</p>",
           "options": {
-            "A": "mitigasi dan adaptasi",
-            "B": "adaptasi dan mitigasi",
-            "C": "keduanya mitigasi",
-            "D": "keduanya adaptasi"
+            "A": "mengganti lampu pijar dengan LED",
+            "B": "mengubah kotoran sapi menjadi biogas",
+            "C": "bersepeda ke sekolah",
+            "D": "meninggikan lantai rumah di daerah banjir"
+          },
+          "answer": "D",
+          "hint": "Cari yang tidak mengurangi gas rumah kaca, tetapi mengurangi kerugian.",
+          "explanation": "Rumahnya menjadi lebih siap menghadapi banjir. Tiga pilihan lain mengurangi emisi, jadi termasuk mitigasi."
+        },
+        {
+          "type": "check",
+          "question": "<p>Sebuah kota hanya membangun tanggul dan terus menambah pembangkit batu bara. Dalam jangka panjang&nbsp;…</p>",
+          "options": {
+            "A": "lautnya berhenti naik karena ada tanggul",
+            "B": "tanggulnya perlu terus ditinggikan",
+            "C": "emisinya turun karena warganya aman",
+            "D": "tanggulnya menyerap karbon dioksida"
+          },
+          "answer": "B",
+          "hint": "Apakah penyebabnya sudah dihentikan?",
+          "explanation": "Tanpa mitigasi, suhu dan muka laut terus naik. Perlindungan yang sekarang cukup nantinya tidak cukup lagi."
+        },
+        {
+          "type": "check",
+          "question": "<p>Kebun atap sekolah mendinginkan ruangan sehingga AC jarang dipakai, dan menahan air hujan supaya halaman tidak tergenang. Kebun ini&nbsp;…</p>",
+          "options": {
+            "A": "mitigasi sekaligus adaptasi",
+            "B": "hanya mitigasi",
+            "C": "hanya adaptasi",
+            "D": "bukan keduanya"
           },
           "answer": "A",
-          "hint": "Mitigasi = kurangi penyebab.",
-          "explanation": "Pohon menyerap CO₂ (mitigasi); varietas tahan kering membantu bertahan dari dampak (adaptasi)."
+          "hint": "Periksa satu per satu: listriknya, lalu genangannya.",
+          "explanation": "Listrik yang dihemat mengurangi emisi, jadi mitigasi. Genangan yang dicegah membuat sekolah lebih siap, jadi adaptasi."
         }
       ]
     },
     {
       "id": "ringkasan-peta-konsep",
-      "title": "Rangkuman Bab & Aksi Iklim Nyata",
+      "title": "Rangkuman dan Latihan Campuran",
       "kind": "latihan",
-      "duration": "4 menit",
+      "duration": "5 menit",
+      "ringkas": "Dari dua tabung kaca sampai rencana sebuah kota, dalam satu lembar.",
+      "pola": "rangkuman",
       "blocks": [
         {
-          "type": "text",
-          "html": "<p class=\"muted\"><small>Materi bab ini disusun berdasarkan Buku Siswa <i>Ilmu Pengetahuan Alam untuk SMA Kelas X</i> (Kemendikbudristek), Bab 8 Perubahan Iklim.</small></p>"
+          "type": "bagian",
+          "nama": "Peta konsep",
+          "ikon": "percabangan",
+          "judul": "Penyebab, akibat, dan tindakan"
         },
         {
-          "type": "example",
-          "title": "Contoh Soal Evaluasi",
-          "question": "<p>Jelaskan secara saintifik mengapa gas-gas rumah kaca seperti CO₂ dan CH₄ mampu memerangkap panas di atmosfer bumi, sedangkan gas O₂ dan N₂ tidak menimbulkan efek pemanasan yang sama!</p>",
-          "steps": [
-            "Analisis spektrum radiasi: Sinar matahari masuk ke atmosfer dalam bentuk radiasi gelombang pendek (cahaya tampak dan UV). Permukaan bumi menyerap energi ini lalu memancarkannya kembali ke angkasa dalam bentuk radiasi inframerah gelombang panjang (termal).",
-            "Sifat molekuler gas diatomik (N₂ dan O₂): Molekul simetris diatomik tidak memiliki momen dipol listrik yang berubah saat bergetar, sehingga transparan terhadap radiasi inframerah.",
-            "Sifat gas rumah kaca (CO₂, H₂O, CH₄): Merupakan molekul poliatomik dengan ikatan yang lentur bergetar (vibrasi asimetris dan tekuk) pada frekuensi yang persis cocok dengan energi foton inframerah termal.",
-            "Pelepasan energi kembali: Molekul GRK menyerap radiasi inframerah termal tersebut dan memancarkannya kembali ke segala arah, termasuk kembali ke permukaan bumi (efek isolator termal)."
+          "type": "alur",
+          "title": "Bagaimana Bumi memanas?",
+          "items": [
+            {
+              "html": "Bahan bakar fosil, hutan yang dibakar, dan sampah melepas gas rumah kaca"
+            },
+            {
+              "html": "Gasnya menyerap panas, lalu memancarkannya ke segala arah"
+            },
+            {
+              "html": "Suhu rata-rata Bumi naik",
+              "penting": true
+            }
           ],
-          "answer": "Gas rumah kaca menyerap dan memancarkan kembali radiasi inframerah termal karena memiliki mode getaran molekuler poliatomik yang cocok dengan panjang gelombang termal bumi."
+          "cabang": [
+            "Es mencair: laut gelap menyerap lebih banyak panas",
+            "Laut menghangat: karang memutih dan muka laut naik",
+            "Hujan bergeser: kekeringan dan banjir",
+            "Tempat tinggi menghangat: penyakit meluas"
+          ]
         },
         {
-          "type": "text",
-          "html": "<p>Setelah menyelesaikan semua pelajaran di bab ini, uji pemahamanmu dengan kuis bab di bawah ini.</p>"
+          "type": "alur",
+          "title": "Mitigasi atau adaptasi?",
+          "items": [
+            {
+              "html": "Baca apa yang dilakukan"
+            },
+            {
+              "html": "Apa yang berubah karena tindakan itu?",
+              "penting": true
+            }
+          ],
+          "cabang": [
+            "Gas rumah kacanya berkurang: mitigasi",
+            "Kerugiannya berkurang: adaptasi",
+            "Dua-duanya: mitigasi sekaligus adaptasi"
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Lembar rangkuman",
+          "ikon": "daftar",
+          "judul": "Satu halaman untuk dicetak",
+          "utama": true
         },
         {
           "type": "cheatsheet",
-          "isMega": true,
-          "title": "Mega Cheat Sheet: Ringkasan Lengkap IPA Terpadu Kelas 10",
-          "subtitle": "Kompilasi master seluruh konsep IPA Kelas 10: Pengukuran, Virus, Struktur Atom, Stoikiometri Dasar, Kimia Hijau, Biodiversitas, dan Energi Terbarukan.",
-          "html": "\n<div class=\"cs-grid\">\n  <div class=\"cs-box\">\n    <h4>1. Fisika & Kimia Terpadu Kelas 10</h4>\n    <ul>\n      <li>Pengukuran: Ketidakpastian \\(\\Delta x = \\frac{1}{2}\\text{nst}\\). Dimensi gaya \\([M][L][T]^{-2}\\).</li>\n      <li>Struktur Atom: Proton (\\(Z\\)), Neutron (\\(A - Z\\)). Jari-jari atom: kiri ke kanan mengecil, atas ke bawah membesar.</li>\n      <li>Hukum Kimia: Lavoisier, Proust, Dalton, Gay-Lussac, Avogadro.</li>\n      <li>Konsep Mol: \\(n = \\frac{m}{M_r} = \\frac{V_{\\text{STP}}}{22.4} = \\frac{N}{6.02 \\times 10^{23}}\\).</li>\n      <li>Ekonomi Atom: \\(\\% \\text{ Atom Economy} = \\frac{M_r \\text{ produk target}}{\\Sigma M_r \\text{ reaktan}} \\times 100\\%\\).</li>\n    </ul>\n  </div>\n  <div class=\"cs-box\">\n    <h4>2. Biologi & Lingkungan Kelas 10</h4>\n    <ul>\n      <li>Virus: Aseluler, DNA atau RNA, kapsid; Daur Litik (lisis inang) vs Daur Lisogenik (profag).</li>\n      <li>Biodiversitas: Gen (1 spesies) vs Jenis (beda spesies). Fauna: Asiatis (Garis Wallace) \\(\\to\\) Peralihan \\(\\to\\) Australis (Garis Weber).</li>\n      <li>Energi: Daya Hidro \\(P = \\rho Q g h\\), Efisiensi \\(\\eta = \\frac{P_{\\text{out}}}{P_{\\text{in}}} \\times 100\\%\\).</li>\n      <li>Perubahan Iklim: Gas rumah kaca (\\(CO_2, CH_4, N_2O\\)) memerangkap radiasi inframerah.</li>\n    </ul>\n  </div>\n</div>\n"
+          "badge": "Lembar rangkuman",
+          "title": "Rangkuman Perubahan Iklim",
+          "subtitle": "Semua yang perlu diingat dari bab ini dalam satu lembar.",
+          "html": "<div class=\"cs-grid\">\n<div class=\"cs-box\"><h4>Cuaca dan iklim</h4><p>Cuaca: keadaan sesaat. Iklim: pola selama sekitar 30 tahun.</p></div>\n<div class=\"cs-box\"><h4>Efek rumah kaca</h4><p>Tanpa gasnya −18&nbsp;°C, sekarang sekitar 15&nbsp;°C. Yang bermasalah gasnya yang bertambah.</p></div>\n<div class=\"cs-box\"><h4>Gas rumah kaca</h4><p>Uap air, \\(\\mathrm{CO_2}\\), metana, \\(\\mathrm{N_2O}\\), ozon, dan HFC.</p></div>\n<div class=\"cs-box\"><h4>Pembakaran</h4>\\[n = \\frac{m}{M_r}\\]\n<p>Kalikan dengan koefisien, lalu dengan \\(M_r\\) \\(\\mathrm{CO_2}\\), yaitu 44.</p></div>\n<div class=\"cs-box\"><h4>Umpan balik es</h4><p>Es memantulkan 50–70% cahaya, laut hanya sekitar 6%.</p></div>\n<div class=\"cs-box\"><h4>Muka laut</h4><p>Jumlahkan laju laut dan laju tanah turun, lalu kalikan waktunya.</p></div>\n<div class=\"cs-box\"><h4>El Niño dan La Niña</h4><p>El Niño: Indonesia lebih kering. La Niña: lebih basah.</p></div>\n<div class=\"cs-box\"><h4>Ozon</h4><p>Menahan ultraviolet-B. Dirusak klorin dari CFC. Dilindungi Protokol Montreal, 1987.</p></div>\n<div class=\"cs-box\"><h4>Perjanjian Paris</h4><p>Jauh di bawah 2&nbsp;°C, dan diupayakan 1,5&nbsp;°C.</p></div>\n</div>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Cari yang pernah kamu lakukan"
+        },
+        {
+          "type": "text",
+          "html": "<table><thead><tr><th>Salah</th><th>Benar</th></tr></thead><tbody><tr><td>Hari ini dingin, jadi Bumi tidak memanas</td><td>Satu hari adalah cuaca, bukan iklim</td></tr><tr><td>Efek rumah kaca selalu buruk</td><td>Tanpanya Bumi membeku</td></tr><tr><td>Lubang ozon penyebab pemanasan</td><td>Itu dua masalah yang berbeda</td></tr><tr><td>4&nbsp;mm + 6&nbsp;cm = 10</td><td>Samakan dulu satuannya</td></tr><tr><td>Karang memutih berarti mati</td><td>Masih bisa pulih kalau airnya cepat mendingin</td></tr></tbody></table>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Latihan campuran",
+          "ikon": "papan-cek",
+          "judul": "Caranya tidak diberi tahu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Bus menghabiskan 30 liter bahan bakar untuk 40 penumpang. Kalau semuanya naik motor, setiap orang menghabiskan 2 liter. Satu liter menghasilkan 2,3&nbsp;kg \\(\\mathrm{CO_2}\\). Dengan bus, \\(\\mathrm{CO_2}\\) yang dihemat&nbsp;…</p>",
+          "options": {
+            "A": "69&nbsp;kg",
+            "B": "184&nbsp;kg",
+            "C": "115&nbsp;kg",
+            "D": "50&nbsp;kg"
+          },
+          "answer": "C",
+          "hint": "Hitung selisih bahan bakarnya, lalu kalikan.",
+          "explanation": "Motor memerlukan \\(40 \\times 2 = 80\\) liter, bus 30 liter. Selisihnya 50 liter, jadi \\(50 \\times 2{,}3 = 115\\) kg."
+        },
+        {
+          "type": "check",
+          "question": "<p>Pulau yang puncaknya 1,2&nbsp;m di atas laut mengalami kenaikan laut 6&nbsp;mm per tahun, dan tanahnya turun 1,4&nbsp;cm per tahun. Puncaknya sejajar muka laut setelah&nbsp;…</p>",
+          "options": {
+            "A": "16 tahun",
+            "B": "86 tahun",
+            "C": "200 tahun",
+            "D": "60 tahun"
+          },
+          "answer": "D",
+          "hint": "Ubah semuanya menjadi cm.",
+          "explanation": "Lajunya \\(0{,}6 + 1{,}4 = 2\\) cm per tahun. \\(120 \\div 2 = 60\\) tahun."
+        },
+        {
+          "type": "check",
+          "question": "<p>Kulkas tua dibongkar, dan gas HFC-nya lepas ke udara. Akibat yang paling tepat&nbsp;…</p>",
+          "options": {
+            "A": "lapisan ozonnya langsung berlubang",
+            "B": "panas yang tertahan bertambah, karena HFC gas rumah kaca yang kuat",
+            "C": "tidak ada, karena HFC pengganti CFC",
+            "D": "lautnya menjadi lebih asam"
+          },
+          "answer": "B",
+          "hint": "Bedakan CFC dan HFC.",
+          "explanation": "HFC tidak mengandung klorin, jadi tidak merusak ozon. Namun, HFC menahan panas sampai ribuan kali \\(\\mathrm{CO_2}\\)."
         },
         {
           "type": "kuis",
-          "text": "20 soal tentang gejala, dampak, dan penyebab perubahan iklim, efek rumah kaca, penipisan ozon, serta mitigasi dan adaptasi. Setiap soal dilengkapi pembahasan."
+          "text": "20 soal tentang gejala, penyebab, dan dampak perubahan iklim, pembakaran bensin, lapisan ozon, serta mitigasi dan adaptasi. Setiap soal dilengkapi pembahasan."
         }
       ]
     }
