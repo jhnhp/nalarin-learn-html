@@ -2,429 +2,2310 @@
   "title": "Gelombang dan Cahaya",
   "summary": "Getaran, gelombang transversal dan longitudinal, bunyi dan pemantulannya, sifat cahaya, cermin dan lensa, mata, serta alat optik.",
   "status": "lengkap",
+  "versi": 2,
   "lessons": [
     {
       "id": "getaran-frekuensi-periode",
-      "title": "Konsep Getaran: Titik Keseimbangan, Amplitudo, Periode, dan Frekuensi",
-      "kind": "artikel",
-      "duration": "6 menit",
+      "title": "Getaran, Periode, dan Frekuensi",
+      "kind": "simulasi",
+      "duration": "9 menit",
+      "ringkas": "Dua ayunan di taman, dua irama yang berbeda. Ukur sendiri apa yang menentukannya.",
+      "pola": "sains",
+      "sampul": "gambar/ayunan.webp",
+      "skrip": "gelombang",
+      "soal": [
+        [
+          1,
+          7
+        ]
+      ],
       "blocks": [
         {
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Dua ayunan, dua irama"
+        },
+        {
+          "type": "image",
+          "src": "gambar/ayunan.webp",
+          "alt": "Dua ayunan di taman, yang satu bertali panjang dan yang satu bertali pendek",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
           "type": "text",
-          "html": "<p>Senar gitar yang dipetik, ayunan bandul, dan pegas yang ditarik lalu dilepas bergerak bolak-balik melalui titik keseimbangannya. Gerak bolak-balik secara teratur ini disebut <b>getaran</b>.</p>"
+          "html": "<p>Dua anak mulai berayun bersamaan. Sebentar kemudian irama mereka sudah berbeda, padahal tidak ada yang mendorong.</p>"
         },
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Serat Optik Internet Cepat Gigabit dan Lensa Kamera Smartphone",
-          "html": "<p>Bagaimana data internet gigabit dari server di Amerika Serikat dapat tiba di layarmu di Indonesia hanya dalam waktu beberapa puluh milidetik? Sinyal data dikonversi menjadi pulsa sinar laser dan ditembakkan menembus kabel serat optik bawah laut yang melintasi ribuan kilometer samudra luas tanpa bocor keluar!</p><p>Cahaya terperangkap di dalam kabel kaca via fenomena <b>Pemantulan Internal Sempurna</b>, prinsip optik yang sama yang digunakan dokter untuk endoskopi lambung dan lensa kamera autofocus smartphone.</p>"
+          "type": "tanya",
+          "html": "<p>Apa yang menentukan irama sebuah ayunan?</p>"
         },
         {
-          "type": "callout",
-          "variant": "sejarah",
-          "title": "Kilas Balik Sejarah: Kamar Gelap Ibn al-Haytham dan Hukum Pembiasan Snellius",
-          "html": "<div class=\"history-meta\">\n  <span class=\"h-tag\">Tokoh: Ibn al-Haytham & Willebrord Snellius</span>\n  <span class=\"h-tag\">Tahun: 1021 – 1621 M (Kairo, Mesir & Leiden, Belanda)</span>\n  <span class=\"h-tag\">Krisis: Teori penglihatan bangsa Yunani kuno (Euclid & Ptolemy) menyatakan mata manusia memancarkan berkas sinar keluar untuk meraba benda di depannya.</span>\n</div>\n<p>Di Kairo pada tahun 1021, ilmuwan polimatik Islam <b>Alhazen (Ibn al-Haytham)</b> menulis mahakarya <i>Kitab al-Manazir</i> (Buku Optika). Lewat eksperimen <i>camera obscura</i> di kamar gelap, Alhazen membuktikan bahwa penglihatan terjadi karena cahaya dari luar terpantul masuk ke mata kita, bukan sebaliknya! Alhazen diakui sebagai Bapak Optika Modern.</p><p>Enam abad kemudian di Leiden, profesor <b>Willebrord Snellius</b> merumuskan hukum pembiasan sinar cahaya saat melewati dua medium berbeda kerapatan optik (<b>Hukum Snellius</b>).</p>"
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Bolanya diganti besi"
+        },
+        {
+          "type": "tebak",
+          "id": "berat",
+          "question": "<p>Bola kayu berayun di ujung tali. Bolanya lalu diganti besi yang delapan kali lebih berat, dan panjang talinya tetap. Ayunannya menjadi&nbsp;…</p>",
+          "options": [
+            "lebih cepat",
+            "lebih lambat",
+            "sama saja"
+          ],
+          "benar": 2,
+          "terbukti": "Berat bolanya tidak berpengaruh. Buktikan dengan alat di bawah.",
+          "meleset": "Banyak yang menebak begitu. Ukur sendiri di alat di bawah: bola kayu dan bola besi berayun dengan irama yang sama."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Hitung lima ayunan",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "bandul",
+          "title": "Bandul sederhana",
+          "caption": "<p>Ubah satu hal saja setiap kali mengukur, supaya kamu tahu mana penyebabnya.</p>",
+          "misi": [
+            {
+              "k": "berat",
+              "t": "Ukur bola kayu dan bola besi dengan panjang tali yang sama"
+            },
+            {
+              "k": "panjang",
+              "t": "Ukur dua panjang tali dengan bola yang sama"
+            },
+            {
+              "k": "dua",
+              "t": "Buat bandul yang satu ayunannya 2 detik"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Bolak-balik melewati titik setimbang"
+        },
+        {
+          "type": "text",
+          "html": "<p><b>Getaran</b> adalah gerak bolak-balik melewati titik setimbang. Titik setimbang adalah tempat benda itu diam kalau tidak diganggu.</p>"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 220\" role=\"img\" aria-label=\"Bandul berayun dari A lewat O ke B, lalu kembali lewat O ke A. Amplitudo adalah jarak O ke B\"><path d=\"M146.1 118.3A104 104 0 0 0 210.4 119.5\" fill=\"none\" stroke=\"var(--w-d)\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><polygon points=\"219.0,116.8 212.0,124.7 208.8,114.2\" fill=\"var(--w-d)\"/><path d=\"M206.7 97.5A82 82 0 0 1 156.0 98.4\" fill=\"none\" stroke=\"var(--w-j)\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><polygon points=\"147.4,95.8 157.6,93.2 154.4,103.7\" fill=\"var(--w-j)\"/><text x=\"268\" y=\"66\" text-anchor=\"start\" font-size=\"14\" font-weight=\"700\" fill=\"var(--w-d)\">pergi</text><line x1=\"262.0\" y1=\"62.0\" x2=\"214.0\" y2=\"104.0\" stroke=\"var(--w-d)\" stroke-width=\"1.4\" stroke-dasharray=\"3 4\" stroke-linecap=\"round\"/><text x=\"92\" y=\"58\" text-anchor=\"end\" font-size=\"14\" font-weight=\"700\" fill=\"var(--w-j)\">pulang</text><line x1=\"97.0\" y1=\"56.0\" x2=\"160.0\" y2=\"97.0\" stroke=\"var(--w-j)\" stroke-width=\"1.4\" stroke-dasharray=\"3 4\" stroke-linecap=\"round\"/><text x=\"98\" y=\"152\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"var(--ink)\">A</text><text x=\"262\" y=\"152\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"var(--ink)\">B</text><text x=\"180\" y=\"192\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"var(--ink)\">O</text><line x1=\"180.0\" y1=\"197.0\" x2=\"180.0\" y2=\"216.0\" stroke=\"var(--muted)\" stroke-width=\"1.5\" stroke-dasharray=\"3 4\" stroke-linecap=\"round\"/><line x1=\"237.0\" y1=\"166.0\" x2=\"237.0\" y2=\"216.0\" stroke=\"var(--muted)\" stroke-width=\"1.5\" stroke-dasharray=\"3 4\" stroke-linecap=\"round\"/><line x1=\"186.0\" y1=\"209.0\" x2=\"231.0\" y2=\"209.0\" stroke=\"var(--w-r)\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><polygon points=\"237.0,209.0 228.0,213.5 228.0,204.5\" fill=\"var(--w-r)\"/><polygon points=\"180.0,209.0 189.0,213.5 189.0,204.5\" fill=\"var(--w-r)\"/><text x=\"246\" y=\"214\" text-anchor=\"start\" font-size=\"14\" font-weight=\"700\" fill=\"var(--w-r)\">amplitudo</text></svg>",
+          "src": "gambar/ayun.webp",
+          "ukuran": [
+            720,
+            440
+          ],
+          "caption": "Titik setimbangnya O. Satu getaran adalah A, O, B, lalu kembali ke O dan A."
         },
         {
           "type": "callout",
           "variant": "definisi",
-          "title": "Definisi Konseptual: Pembiasan Indeks Bias, Pembentukan Bayangan & Kekuatan Lensa",
-          "html": "<p><b>Pembiasan Cahaya (Refraksi):</b> Pembelokan arah rambat berkas cahaya saat melintasi batas antardua medium yang memiliki indeks bias (kerapatan optik) berbeda karena kelajuan cahaya melambat di medium yang lebih rapat.</p><p><b>Hukum Snellius:</b> Sinar datang, sinar bias, dan garis normal terletak pada satu bidang datar yang sama; perbandingan sinus sudut datang terhadap sinus sudut bias selalu konstan.</p><p><b>Kekuatan Lensa (\\(P\\)):</b> Kemampuan lensa untuk membelokkan atau memfokuskan berkas sinar, berbanding terbalik dengan jarak fokus lensa.</p>"
+          "title": "Tiga ukuran getaran",
+          "html": "<ul><li><b>Amplitudo</b> adalah simpangan terjauh dari titik setimbang.</li><li><b>Periode</b> (\\(T\\)) adalah waktu untuk satu getaran, dalam sekon (s).</li><li><b>Frekuensi</b> (\\(f\\)) adalah banyaknya getaran tiap sekon, dalam hertz (Hz).</li></ul>"
         },
         {
           "type": "callout",
           "variant": "rumus",
-          "title": "Formulasi Utama Pembiasan Snellius & Rumus Lensa Tipis",
-          "html": "<div class=\"fc-display\">\n\\[ n_1 \\sin\\theta_1 = n_2 \\sin\\theta_2, \\qquad \\frac{1}{f} = \\frac{1}{s} + \\frac{1}{s'}, \\qquad M = \\left|\\frac{s'}{s}\\right| = \\left|\\frac{h'}{h}\\right|, \\qquad P = \\frac{1}{f} \\]\n</div>\n<table class=\"var-table\">\n  <thead><tr><th>Simbol</th><th>Besaran / Keterangan</th><th>Satuan / Domain</th></tr></thead>\n  <tbody>\n    <tr><td class=\"sym\">\\(n_1, n_2\\)</td><td>Indeks bias medium asal dan medium tujuan perambatan cahaya</td><td class=\"unit\">tanpa satuan >= 1</td></tr>\n    <tr><td class=\"sym\">\\(\\theta_1, \\theta_2\\)</td><td>Sudut datang dan sudut bias diukur terhadap garis normal tegak lurus</td><td class=\"unit\">derajat</td></tr>\n    <tr><td class=\"sym\"><i>f</i></td><td>Jarak titik fokus cermin atau lensa (positif untuk lensa cembung/konvergen)</td><td class=\"unit\">\\(\\text{meter (m)}\\)</td></tr>\n    <tr><td class=\"sym\">s, s'</td><td>Jarak benda dan jarak bayangan terhadap lensa (bayangan nyata: s' > 0, maya: s' < 0)</td><td class=\"unit\">\\(\\text{meter (m)}\\)</td></tr>\n    <tr><td class=\"sym\"><i>M</i></td><td>Perbesaran linier ukuran bayangan</td><td class=\"unit\">\\(\\text{kali lipat (}\\times\\text{)}\\)</td></tr>\n    <tr><td class=\"sym\"><i>P</i></td><td>Kekuatan lensa optik pembesar</td><td class=\"unit\">\\(\\text{Dioptri (D)}\\)</td></tr>\n  </tbody>\n</table>\n<p style=\"margin-top:10px;\"><small><b>Catatan Kunci:</b> Pemantulan internal sempurna (prinsip kabel serat optik) terjadi hanya jika cahaya merambat dari medium rapat ke kurang rapat dengan sudut datang melebihi sudut kritis: \\(\\sin\\theta_k = \\frac{n_2}{n_1}\\).</small></p>"
-        },
-        {
-          "type": "callout",
-          "variant": "tips",
-          "title": "Satu getaran penuh",
-          "html": "<p>Pada bandul A–B–C (B titik keseimbangan), satu getaran penuh adalah A → B → C → B → A, bukan hanya A → C.</p>"
-        },
-        {
-          "type": "callout",
-          "variant": "awas",
-          "title": "Kesalahan yang sering terjadi",
-          "html": "<ul><li>Lupa membagi 2 pada perhitungan jarak dengan pantulan.</li><li>Menyebut satu getaran bandul dari A ke C saja.</li><li>Tertukar lensa untuk rabun jauh dan rabun dekat.</li></ul>"
+          "title": "Periode dan frekuensi",
+          "html": "\\[T = \\frac{t}{n} \\qquad f = \\frac{n}{t} \\qquad f = \\frac{1}{T}\\]\n<p>\\(n\\) adalah banyaknya getaran dan \\(t\\) adalah lamanya.</p>"
         },
         {
           "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Bandul berayun 30 kali dalam 15 sekon. Tentukan periode dan frekuensinya.</p>",
+          "title": "Penggaris di tepi meja",
+          "question": "<p>Penggaris plastik dijepit di tepi meja, lalu ujungnya disentil. Ujung itu bergetar 45 kali dalam 3 sekon. Berapa frekuensi dan periodenya?</p>",
           "steps": [
-            "T = 15/30 = 0,5 s.",
-            "f = 30/15 = 2 Hz."
+            "Frekuensinya \\(f = \\dfrac{45}{3} = 15\\) Hz.",
+            "Periodenya \\(T = \\dfrac{1}{15} \\approx 0{,}067\\) s."
           ],
-          "answer": "T = 0,5 s; f = 2 Hz"
+          "answer": "15&nbsp;Hz dan sekitar 0,067&nbsp;s."
+        },
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "Catatan buku",
+          "html": "<p>Tabel 5.2 di halaman 145 menulis periode sebagai banyaknya gelombang dibagi waktu. Itu terbalik, karena banyaknya dibagi waktu adalah frekuensi. Periode adalah waktu dibagi banyaknya.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Di dunia nyata",
+          "ikon": "globe",
+          "judul": "Bandul yang bekerja"
+        },
+        {
+          "type": "nyata",
+          "items": [
+            {
+              "judul": "Bola 660 ton di puncak gedung",
+              "ikon": "gedung",
+              "html": "<p>Gedung Taipei 101 menggantung bandul 660 ton di antara <a href=\"https://www.guinnessworldrecords.com/world-records/774616-largest-tuned-mass-damper\">lantai 87 dan 92</a>. Saat angin menggoyang gedung, bandul itu tertinggal dan mendorong ke arah sebaliknya, sehingga goyangannya cepat reda.</p>"
+            },
+            {
+              "judul": "Jam bandul",
+              "ikon": "jam",
+              "html": "<p>Bandul sepanjang hampir 1&nbsp;m membutuhkan 2 sekon untuk satu ayunan. Kalau jamnya terlambat, bandulnya dipendekkan sedikit supaya ayunannya lebih cepat.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Frekuensi suatu getaran 4 Hz. Periodenya adalah ....",
+          "question": "<p>Bandul dilepas dari P, melewati titik setimbang Q, sampai di R, lalu kembali. Bandul itu sudah menempuh P–Q–R–Q–P–Q. Banyak getarannya adalah&nbsp;…</p>",
           "options": {
-            "A": "0,25 s",
-            "B": "4 s",
-            "C": "2 s",
-            "D": "40 s"
+            "A": "1 getaran",
+            "B": "\\(1\\frac{1}{4}\\) getaran",
+            "C": "\\(1\\frac{1}{2}\\) getaran",
+            "D": "5 getaran"
+          },
+          "answer": "B",
+          "hint": "Satu getaran terdiri dari empat bagian. Hitung ada berapa bagian.",
+          "explanation": "P–Q–R–Q–P adalah satu getaran, terdiri dari empat bagian. Setelah itu masih ada satu bagian lagi, P–Q. Jadi semuanya \\(1\\frac{1}{4}\\) getaran."
+        },
+        {
+          "type": "check",
+          "question": "<p>Jarum mesin jahit naik turun 720 kali dalam 1 menit. Frekuensi dan periodenya adalah&nbsp;…</p>",
+          "options": {
+            "A": "12&nbsp;Hz dan sekitar 0,083&nbsp;s",
+            "B": "12&nbsp;Hz dan 12&nbsp;s",
+            "C": "720&nbsp;Hz dan sekitar 0,0014&nbsp;s",
+            "D": "0,083&nbsp;Hz dan 12&nbsp;s"
           },
           "answer": "A",
-          "hint": "T = 1/f.",
-          "explanation": "T = 1/4 = 0,25 s."
+          "hint": "Ubah 1 menit menjadi sekon dulu.",
+          "explanation": "\\(f = \\dfrac{720}{60} = 12\\) Hz, lalu \\(T = \\dfrac{1}{12} \\approx 0{,}083\\) s. Angka 720 adalah banyaknya getaran tiap menit, bukan tiap sekon."
+        },
+        {
+          "type": "check",
+          "question": "<p>Sebuah ayunan di taman terasa terlalu cepat. Perubahan yang paling memperlambat iramanya adalah&nbsp;…</p>",
+          "options": {
+            "A": "mengganti dudukannya dengan yang lebih berat",
+            "B": "menarik ayunannya sedikit lebih jauh sebelum dilepas",
+            "C": "memanjangkan talinya",
+            "D": "memendekkan talinya"
+          },
+          "answer": "C",
+          "hint": "Ingat hasil pengukuranmu di alat bandul.",
+          "explanation": "Makin panjang tali, makin besar periodenya. Berat dudukan tidak berpengaruh, dan simpangan yang sedikit lebih besar hampir tidak mengubah periodenya."
         }
       ]
     },
     {
       "id": "karakteristik-gelombang",
-      "title": "Gelombang Mekanik: Transversal vs Longitudinal",
+      "title": "Gelombang Transversal dan Longitudinal",
       "kind": "simulasi",
-      "duration": "3 menit",
+      "duration": "8 menit",
+      "ringkas": "Ombak terus berjalan ke pantai, tetapi bola yang terapung tidak ikut. Kirim gelombang di tali dan slinki untuk tahu sebabnya.",
+      "pola": "sains",
+      "sampul": "gambar/ombak.webp",
+      "skrip": "gelombang",
+      "soal": [
+        [
+          2
+        ]
+      ],
       "blocks": [
         {
-          "type": "text",
-          "html": "<p><b>Gelombang</b> adalah getaran yang merambat. Yang dipindahkan oleh gelombang adalah energi, bukan zat perantaranya: daun di kolam hanya naik-turun ketika riak air lewat.</p>"
-        },
-        {
-          "type": "text",
-          "html": "<p class=\"muted\"><small>Materi bab ini disusun berdasarkan Buku Siswa <i>Ilmu Pengetahuan Alam untuk SMP Kelas VIII</i> (Kemendikbudristek), Bab V Manfaat Gelombang dan Cahaya bagi Manusia.</small></p>"
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Bola di tengah ombak"
         },
         {
           "type": "image",
-          "src": "gambar/gelombang-transversal.svg",
-          "alt": "Gelombang transversal dengan puncak, lembah, panjang gelombang 0,4 m, dan amplitudo",
-          "width": 560,
-          "caption": "Bagian-bagian gelombang transversal."
+          "src": "gambar/ombak.webp",
+          "alt": "Seorang anak di pantai melihat bola yang terapung di antara ombak",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Bola pantai jatuh ke laut. Ombak terus berjalan ke arah pantai dan lewat di bawah bola itu.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Apakah ombak akan mengantar bolanya kembali?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Ke mana bolanya?"
+        },
+        {
+          "type": "tebak",
+          "id": "bola",
+          "question": "<p>Ombaknya belum pecah, dan tidak ada angin maupun arus. Apa yang terjadi pada bola itu?</p>",
+          "options": [
+            "Terbawa ombak sampai ke pantai",
+            "Bergerak naik turun di sekitar tempatnya",
+            "Diam, tidak bergerak sama sekali"
+          ],
+          "benar": 1,
+          "terbukti": "Yang berjalan ke pantai adalah gelombangnya. Air dan bolanya hanya bergerak di sekitar tempatnya.",
+          "meleset": "Yang berjalan ke pantai adalah gelombangnya. Air dan bolanya hanya bergerak di sekitar tempatnya, lalu kembali."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Ikuti satu titik",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "gelombang",
+          "title": "Tali dan slinki",
+          "caption": "<p>Satu manik dan satu ulir diberi warna jingga. Ikuti geraknya saat gelombang lewat.</p>",
+          "misi": [
+            {
+              "k": "naik",
+              "t": "Kirim denyut di tali, lalu lihat gerak manik jingga"
+            },
+            {
+              "k": "maju",
+              "t": "Kirim denyut di slinki, lalu lihat gerak ulir jingga"
+            },
+            {
+              "k": "rapat",
+              "t": "Getarkan tali terus-menerus dengan 1,25&nbsp;Hz atau lebih"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Getaran yang merambat"
+        },
+        {
+          "type": "text",
+          "html": "<p><b>Gelombang</b> adalah getaran yang merambat. Yang berpindah adalah energinya. Bahan yang dilewatinya, disebut <b>medium</b>, hanya bergetar di tempat.</p>"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 220\" role=\"img\" aria-label=\"Atas: gelombang transversal di tali dengan puncak, lembah, amplitudo, dan panjang gelombang. Bawah: gelombang longitudinal di slinki dengan rapatan dan renggangan\"><line x1=\"10.0\" y1=\"56.0\" x2=\"350.0\" y2=\"56.0\" stroke=\"var(--muted)\" stroke-width=\"1.4\" stroke-dasharray=\"4 5\" stroke-linecap=\"round\"/><line x1=\"66.0\" y1=\"13.0\" x2=\"214.0\" y2=\"13.0\" stroke=\"var(--w-d)\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><polygon points=\"220.0,13.0 211.0,17.5 211.0,8.5\" fill=\"var(--w-d)\"/><polygon points=\"60.0,13.0 69.0,17.5 69.0,8.5\" fill=\"var(--w-d)\"/><rect x=\"126\" y=\"2\" width=\"28\" height=\"22\" rx=\"4\" fill=\"var(--surface)\"/><text x=\"140\" y=\"19\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"var(--w-d)\">λ</text><line x1=\"60.0\" y1=\"13.0\" x2=\"60.0\" y2=\"28.0\" stroke=\"var(--w-d)\" stroke-width=\"1.3\" stroke-dasharray=\"2 3\" stroke-linecap=\"round\"/><line x1=\"220.0\" y1=\"13.0\" x2=\"220.0\" y2=\"28.0\" stroke=\"var(--w-d)\" stroke-width=\"1.3\" stroke-dasharray=\"2 3\" stroke-linecap=\"round\"/><text x=\"272\" y=\"30\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">puncak</text><text x=\"140\" y=\"106\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">lembah</text><line x1=\"300.0\" y1=\"61.0\" x2=\"300.0\" y2=\"76.0\" stroke=\"var(--w-r)\" stroke-width=\"2\" stroke-linecap=\"round\"/><polygon points=\"300.0,82.0 295.5,73.0 304.5,73.0\" fill=\"var(--w-r)\"/><polygon points=\"300.0,55.0 295.5,64.0 304.5,64.0\" fill=\"var(--w-r)\"/><text x=\"300\" y=\"106\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--w-r)\">amplitudo</text><line x1=\"43.0\" y1=\"127.0\" x2=\"161.0\" y2=\"127.0\" stroke=\"var(--w-d)\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><polygon points=\"167.0,127.0 158.0,131.5 158.0,122.5\" fill=\"var(--w-d)\"/><polygon points=\"37.0,127.0 46.0,131.5 46.0,122.5\" fill=\"var(--w-d)\"/><rect x=\"88\" y=\"116\" width=\"28\" height=\"22\" rx=\"4\" fill=\"var(--surface)\"/><text x=\"102\" y=\"133\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"var(--w-d)\">λ</text><line x1=\"37.0\" y1=\"127.0\" x2=\"37.0\" y2=\"140.0\" stroke=\"var(--w-d)\" stroke-width=\"1.3\" stroke-dasharray=\"2 3\" stroke-linecap=\"round\"/><line x1=\"167.0\" y1=\"127.0\" x2=\"167.0\" y2=\"140.0\" stroke=\"var(--w-d)\" stroke-width=\"1.3\" stroke-dasharray=\"2 3\" stroke-linecap=\"round\"/><text x=\"42\" y=\"206\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">rapatan</text><text x=\"232\" y=\"206\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">renggangan</text><line x1=\"37.0\" y1=\"192.0\" x2=\"37.0\" y2=\"187.0\" stroke=\"var(--ink)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"232.0\" y1=\"192.0\" x2=\"232.0\" y2=\"187.0\" stroke=\"var(--ink)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/></svg>",
+          "src": "gambar/tali-slinki.webp",
+          "ukuran": [
+            720,
+            440
+          ],
+          "caption": "Atas: gelombang transversal. Bawah: gelombang longitudinal. Panjang satu gelombang ditulis \\(\\lambda\\), dibaca lambda."
+        },
+        {
+          "type": "text",
+          "html": "<table><thead><tr><th></th><th>Transversal</th><th>Longitudinal</th></tr></thead><tbody><tr><td>Arah getarnya</td><td>tegak lurus arah rambat</td><td>sejajar arah rambat</td></tr><tr><td>Bentuknya</td><td>puncak dan lembah</td><td>rapatan dan renggangan</td></tr><tr><td>Contohnya</td><td>tali, cahaya</td><td>bunyi</td></tr></tbody></table>"
         },
         {
           "type": "callout",
-          "variant": "info",
-          "title": "Konsep Esensial",
-          "html": "<p>Gelombang sebagai rambatan energi tanpa memindahkan materi; bukit-lembah transversal vs rapatan-renggangan longitudinal.</p>"
+          "variant": "awas",
+          "title": "Ombak laut campuran keduanya",
+          "html": "<p>Air di permukaan laut naik turun sekaligus maju mundur, sehingga <a href=\"https://oceanservice.noaa.gov/facts/wavesinocean.html\">geraknya melingkar</a>. Jadi ombak laut bukan gelombang transversal murni.</p>"
         },
         {
-          "type": "sim",
-          "src": "sim/gelombang.html",
-          "title": "Gelombang transversal dan longitudinal",
-          "height": 480,
-          "caption": "Perhatikan partikel merah. Ubah frekuensi dan panjang gelombang, lalu periksa v = λ × f."
+          "type": "h",
+          "level": 3,
+          "text": "Perlu medium atau tidak"
+        },
+        {
+          "type": "text",
+          "html": "<ul><li><b>Gelombang mekanik</b> perlu medium. Contohnya bunyi, gelombang tali, dan gempa.</li><li><b>Gelombang elektromagnetik</b> tidak perlu medium. Contohnya cahaya dan gelombang radio.</li></ul>\n<p>Ruang antara Matahari dan Bumi hampir kosong. Cahaya Matahari tetap bisa melewatinya dan sampai ke sini dalam <a href=\"https://howthingsfly.si.edu/ask-an-explainer/how-long-does-it-take-light-sun-get-earth\">sekitar 8 menit</a>.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Di dunia nyata",
+          "ikon": "globe",
+          "judul": "Dua gelombang dari satu gempa"
+        },
+        {
+          "type": "nyata",
+          "items": [
+            {
+              "judul": "Gelombang P dan gelombang S",
+              "ikon": "gelombang",
+              "html": "<p>Gempa mengirim gelombang P yang longitudinal dan gelombang S yang transversal. Laju gelombang S hanya <a href=\"https://earthquake.usgs.gov/earthquakes/events/1906calif/18april/earthwaves.php\">sekitar 60 persen</a> laju gelombang P, jadi selalu datang belakangan. Dari selisih waktunya, jarak pusat gempa bisa dihitung.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Penonton stadion membuat \"ombak\": setiap orang berdiri lalu duduk lagi, bergiliran ke arah kanan. \"Ombak\" ini mirip gelombang&nbsp;…</p>",
+          "options": {
+            "A": "longitudinal, karena orangnya berpindah ke kanan",
+            "B": "longitudinal, karena orangnya duduk rapat",
+            "C": "transversal, karena orangnya ikut berputar",
+            "D": "transversal, karena orangnya naik turun sedangkan ombaknya ke kanan"
+          },
+          "answer": "D",
+          "hint": "Bandingkan arah gerak orangnya dengan arah jalannya ombak.",
+          "explanation": "Setiap orang bergerak naik turun, sedangkan ombaknya berjalan ke kanan. Kedua arah itu tegak lurus, jadi mirip gelombang transversal. Tidak ada orang yang berpindah kursi."
+        },
+        {
+          "type": "check",
+          "question": "<p>Ledakan besar sering terjadi di Matahari. Cahayanya sampai ke Bumi, tetapi bunyinya tidak pernah terdengar. Sebabnya&nbsp;…</p>",
+          "options": {
+            "A": "Matahari terlalu panas untuk menghasilkan bunyi",
+            "B": "bunyi perlu medium, sedangkan ruang di antaranya hampir kosong",
+            "C": "bunyi lebih lambat, jadi belum sampai",
+            "D": "cahaya menutupi bunyinya"
+          },
+          "answer": "B",
+          "hint": "Mana yang termasuk gelombang mekanik?",
+          "explanation": "Bunyi adalah gelombang mekanik, jadi tidak bisa melewati ruang yang hampir kosong. Cahaya adalah gelombang elektromagnetik dan tidak perlu medium."
+        },
+        {
+          "type": "check",
+          "question": "<p>Pada gelombang tali, jarak mendatar dari sebuah puncak ke lembah kedua sesudahnya adalah 60&nbsp;cm. Panjang gelombangnya&nbsp;…</p>",
+          "options": {
+            "A": "40&nbsp;cm",
+            "B": "30&nbsp;cm",
+            "C": "60&nbsp;cm",
+            "D": "90&nbsp;cm"
+          },
+          "answer": "A",
+          "hint": "Dari puncak ke lembah pertama ada setengah gelombang. Berapa gelombang sampai lembah kedua?",
+          "explanation": "Puncak ke lembah pertama 0,5 gelombang, dan ke lembah kedua 1,5 gelombang. Jadi \\(\\lambda = 60 : 1{,}5 = 40\\) cm."
         }
       ]
     },
     {
       "id": "besaran-kecepatan-gelombang",
-      "title": "Besaran Gelombang dan Cepat Rambat (v = λ · f = λ / T)",
-      "kind": "latihan",
-      "duration": "2 menit",
+      "title": "Cepat Rambat Gelombang",
+      "kind": "simulasi",
+      "duration": "12 menit",
+      "ringkas": "Tali digetarkan lebih cepat. Apakah gelombangnya sampai lebih dulu? Ukur waktunya, lalu temukan rumusnya.",
+      "pola": "sains",
+      "sampul": "gambar/tali-ombak.webp",
+      "skrip": "gelombang",
+      "soal": [
+        [
+          8,
+          15,
+          17,
+          18
+        ]
+      ],
       "blocks": [
         {
-          "type": "text",
-          "html": "<p>Bunyi adalah gelombang longitudinal yang dihasilkan benda bergetar dan memerlukan <b>medium</b> (padat, cair, atau gas). Di ruang hampa bunyi tidak dapat merambat. Bunyi merambat paling cepat di zat padat.</p>"
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Mengirim gelombang ke seberang"
         },
         {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Gelombang pada gambar merambat 2 panjang gelombang dalam 0,5 s. Tentukan frekuensi dan cepat rambatnya.</p>",
-          "steps": [
-            "f = 2/0,5 = 4 Hz.",
-            "v = λ × f = 0,4 × 4 = 1,6 m/s."
+          "type": "image",
+          "src": "gambar/tali-ombak.webp",
+          "alt": "Dua anak memegang kedua ujung tali yang bergelombang",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Seorang anak menggetarkan ujung tali. Beberapa saat kemudian, temannya di ujung lain merasakan tarikannya.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Bagaimana supaya gelombangnya lebih cepat sampai?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Tangan digetarkan lebih cepat"
+        },
+        {
+          "type": "tebak",
+          "id": "cepat",
+          "question": "<p>Di tali yang sama, tangan digetarkan dua kali lebih cepat. Kapan gelombang pertamanya sampai di seberang?</p>",
+          "options": [
+            "Dalam separuh waktu semula",
+            "Dalam waktu yang sama",
+            "Lebih lama daripada semula"
           ],
-          "answer": "4 Hz; 1,6 m/s"
+          "benar": 1,
+          "terbukti": "Gelombangnya hanya menjadi lebih rapat. Cepat rambatnya ditentukan oleh talinya.",
+          "meleset": "Getaran yang lebih cepat hanya membuat gelombangnya lebih rapat. Cepat rambatnya ditentukan oleh talinya, jadi waktu sampainya sama."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Ukur di tali 4 meter",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "tali",
+          "title": "Longgar atau tegang",
+          "caption": "<p>Ukur waktu sampainya, lalu bandingkan hasil kali \\(\\lambda\\) dan \\(f\\).</p>",
+          "misi": [
+            {
+              "k": "sama",
+              "t": "Di tali yang sama, kirim gelombang dengan dua frekuensi berbeda"
+            },
+            {
+              "k": "cepat",
+              "t": "Kirim gelombang di tali longgar, lalu di tali tegang"
+            },
+            {
+              "k": "rapat",
+              "t": "Buat gelombang yang panjangnya 0,5&nbsp;m"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Satu getaran, satu gelombang"
+        },
+        {
+          "type": "text",
+          "html": "<p>Selama satu getaran tangan (\\(T\\)), gelombangnya maju sejauh satu panjang gelombang (\\(\\lambda\\)). Jarak dibagi waktu adalah kelajuan, jadi:</p>"
+        },
+        {
+          "type": "callout",
+          "variant": "rumus",
+          "title": "Cepat rambat gelombang",
+          "html": "\\[v = \\frac{\\lambda}{T} = \\lambda \\times f\\]\n<p>\\(v\\) dalam m/s, \\(\\lambda\\) dalam meter, \\(f\\) dalam hertz.</p>"
+        },
+        {
+          "type": "text",
+          "html": "<p>Cepat rambat ditentukan oleh mediumnya. Selama mediumnya sama, frekuensi yang naik membuat panjang gelombangnya turun.</p>"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 164\" role=\"img\" aria-label=\"Kiri: grafik simpangan terhadap jarak, jarak dua puncaknya panjang gelombang. Kanan: grafik simpangan terhadap waktu, jarak dua puncaknya periode\"><text x=\"88\" y=\"18\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"var(--ink)\">Bentuknya pada satu saat</text><line x1=\"16.0\" y1=\"142.0\" x2=\"16.0\" y2=\"41.0\" stroke=\"var(--ink)\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><polygon points=\"16.0,34.0 21.0,44.0 11.0,44.0\" fill=\"var(--ink)\"/><line x1=\"12.0\" y1=\"96.0\" x2=\"159.0\" y2=\"96.0\" stroke=\"var(--ink)\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><polygon points=\"166.0,96.0 156.0,101.0 156.0,91.0\" fill=\"var(--ink)\"/><text x=\"166\" y=\"154\" text-anchor=\"end\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">jarak (m)</text><path d=\"M16.0 96.0L18.0 89.4L20.0 83.0L22.0 77.1L24.0 72.0L26.0 67.7L28.0 64.6L30.0 62.7L32.0 62.0L34.0 62.7L36.0 64.6L38.0 67.7L40.0 72.0L42.0 77.1L44.0 83.0L46.0 89.4L48.0 96.0L50.0 102.6L52.0 109.0L54.0 114.9L56.0 120.0L58.0 124.3L60.0 127.4L62.0 129.3L64.0 130.0L66.0 129.3L68.0 127.4L70.0 124.3L72.0 120.0L74.0 114.9L76.0 109.0L78.0 102.6L80.0 96.0L82.0 89.4L84.0 83.0L86.0 77.1L88.0 72.0L90.0 67.7L92.0 64.6L94.0 62.7L96.0 62.0L98.0 62.7L100.0 64.6L102.0 67.7L104.0 72.0L106.0 77.1L108.0 83.0L110.0 89.4L112.0 96.0L114.0 102.6L116.0 109.0L118.0 114.9L120.0 120.0L122.0 124.3L124.0 127.4L126.0 129.3L128.0 130.0L130.0 129.3L132.0 127.4L134.0 124.3L136.0 120.0L138.0 114.9L140.0 109.0L142.0 102.6L144.0 96.0L146.0 89.4L148.0 83.0L150.0 77.1L152.0 72.0L154.0 67.7\" fill=\"none\" stroke=\"var(--w-s)\" stroke-width=\"2.6\" stroke-linejoin=\"round\" /><line x1=\"32.0\" y1=\"62.0\" x2=\"32.0\" y2=\"46.0\" stroke=\"var(--w-d)\" stroke-width=\"1.4\" stroke-dasharray=\"3 3\" stroke-linecap=\"round\"/><line x1=\"96.0\" y1=\"62.0\" x2=\"96.0\" y2=\"46.0\" stroke=\"var(--w-d)\" stroke-width=\"1.4\" stroke-dasharray=\"3 3\" stroke-linecap=\"round\"/><line x1=\"38.0\" y1=\"49.0\" x2=\"90.0\" y2=\"49.0\" stroke=\"var(--w-d)\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><polygon points=\"96.0,49.0 87.0,53.5 87.0,44.5\" fill=\"var(--w-d)\"/><polygon points=\"32.0,49.0 41.0,53.5 41.0,44.5\" fill=\"var(--w-d)\"/><text x=\"64\" y=\"42\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"var(--w-d)\">λ</text><text x=\"270\" y=\"18\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"var(--ink)\">Gerak satu titik</text><line x1=\"198.0\" y1=\"142.0\" x2=\"198.0\" y2=\"41.0\" stroke=\"var(--ink)\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><polygon points=\"198.0,34.0 203.0,44.0 193.0,44.0\" fill=\"var(--ink)\"/><line x1=\"194.0\" y1=\"96.0\" x2=\"341.0\" y2=\"96.0\" stroke=\"var(--ink)\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><polygon points=\"348.0,96.0 338.0,101.0 338.0,91.0\" fill=\"var(--ink)\"/><text x=\"348\" y=\"154\" text-anchor=\"end\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">waktu (s)</text><path d=\"M198.0 96.0L200.0 89.4L202.0 83.0L204.0 77.1L206.0 72.0L208.0 67.7L210.0 64.6L212.0 62.7L214.0 62.0L216.0 62.7L218.0 64.6L220.0 67.7L222.0 72.0L224.0 77.1L226.0 83.0L228.0 89.4L230.0 96.0L232.0 102.6L234.0 109.0L236.0 114.9L238.0 120.0L240.0 124.3L242.0 127.4L244.0 129.3L246.0 130.0L248.0 129.3L250.0 127.4L252.0 124.3L254.0 120.0L256.0 114.9L258.0 109.0L260.0 102.6L262.0 96.0L264.0 89.4L266.0 83.0L268.0 77.1L270.0 72.0L272.0 67.7L274.0 64.6L276.0 62.7L278.0 62.0L280.0 62.7L282.0 64.6L284.0 67.7L286.0 72.0L288.0 77.1L290.0 83.0L292.0 89.4L294.0 96.0L296.0 102.6L298.0 109.0L300.0 114.9L302.0 120.0L304.0 124.3L306.0 127.4L308.0 129.3L310.0 130.0L312.0 129.3L314.0 127.4L316.0 124.3L318.0 120.0L320.0 114.9L322.0 109.0L324.0 102.6L326.0 96.0L328.0 89.4L330.0 83.0L332.0 77.1L334.0 72.0L336.0 67.7\" fill=\"none\" stroke=\"var(--w-s)\" stroke-width=\"2.6\" stroke-linejoin=\"round\" /><line x1=\"214.0\" y1=\"62.0\" x2=\"214.0\" y2=\"46.0\" stroke=\"var(--w-j)\" stroke-width=\"1.4\" stroke-dasharray=\"3 3\" stroke-linecap=\"round\"/><line x1=\"278.0\" y1=\"62.0\" x2=\"278.0\" y2=\"46.0\" stroke=\"var(--w-j)\" stroke-width=\"1.4\" stroke-dasharray=\"3 3\" stroke-linecap=\"round\"/><line x1=\"220.0\" y1=\"49.0\" x2=\"272.0\" y2=\"49.0\" stroke=\"var(--w-j)\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><polygon points=\"278.0,49.0 269.0,53.5 269.0,44.5\" fill=\"var(--w-j)\"/><polygon points=\"214.0,49.0 223.0,53.5 223.0,44.5\" fill=\"var(--w-j)\"/><text x=\"246\" y=\"42\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"var(--w-j)\">T</text></svg>",
+          "caption": "Gelombang yang sama digambar dengan dua cara. Periksa dulu sumbu mendatarnya sebelum membaca grafik."
+        },
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "Catatan buku",
+          "html": "<p>Gambar 5.6(a) di halaman 142 memberi tanda \\(\\lambda\\) di sumbu waktu. Jarak dua puncak di sumbu waktu adalah periode. Panjang gelombang dibaca di sumbu jarak.</p>"
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Riak di kolam",
+              "question": "<p>Riak di kolam berfrekuensi 4&nbsp;Hz. Jarak antara dua puncaknya 0,15&nbsp;m. Berapa cepat rambatnya?</p>",
+              "steps": [
+                "<p>Yang diketahui \\(\\lambda = 0{,}15\\) m dan \\(f = 4\\) Hz.</p>",
+                "<p>\\(v = \\lambda \\times f = 0{,}15 \\times 4 = 0{,}6\\) m/s.</p>"
+              ]
+            },
+            {
+              "judul": "Mencari panjang gelombang",
+              "question": "<p>Gelombang di tali jemuran merambat 12&nbsp;m/s. Tali itu bergetar 40 kali dalam 5&nbsp;s. Berapa panjang gelombangnya?</p>",
+              "steps": [
+                "<p>Frekuensinya \\(40 : 5 =\\) [[8]] Hz.</p>",
+                "<p>Rumusnya dibalik menjadi \\(\\lambda = v : f\\).</p>",
+                "<p>Jadi \\(\\lambda =\\) [[1,5]] m.</p>"
+              ]
+            },
+            {
+              "judul": "Giliranmu",
+              "question": "<p>Dalam 10&nbsp;s, lima ombak lewat di bawah perahu. Jarak antara dua puncaknya 16&nbsp;m. Berapa cepat rambat ombak itu?</p>",
+              "jawab": "8",
+              "satuan": "m/s",
+              "keliru": [
+                {
+                  "jawab": "80",
+                  "html": "Kamu mengalikan 16 dengan 5. Lima ombak itu lewat dalam 10&nbsp;s, jadi frekuensinya bukan 5&nbsp;Hz."
+                },
+                {
+                  "jawab": "32",
+                  "html": "Kamu memakai 2 sebagai frekuensi. Frekuensi adalah banyaknya ombak dibagi waktu, \\(5 : 10\\)."
+                },
+                {
+                  "jawab": "1,6",
+                  "html": "Kamu membagi 16 dengan 10. Dalam 10&nbsp;s yang lewat ada lima ombak, bukan satu."
+                }
+              ],
+              "bahas": "\\(f = 5 : 10 = 0{,}5\\) Hz, jadi \\(v = 16 \\times 0{,}5 = 8\\) m/s."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Di dunia nyata",
+          "ikon": "globe",
+          "judul": "Gelombang yang melintasi samudra"
+        },
+        {
+          "type": "nyata",
+          "items": [
+            {
+              "judul": "Tsunami di laut dalam",
+              "ikon": "gelombang",
+              "html": "<p>Di laut dalam, tsunami melaju <a href=\"https://noaa.gov/jetstream/tsunamis/tsunami-propagation\">lebih dari 800&nbsp;km per jam</a>, tetapi tingginya jarang lebih dari 1&nbsp;m. Mendekati pantai, lajunya turun menjadi 30 sampai 50&nbsp;km per jam dan gelombangnya meninggi.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Gelombang dengan frekuensi 50 Hz dan panjang gelombang 2 m merambat dengan kecepatan ....",
+          "question": "<p>Riak di ember berfrekuensi 2&nbsp;Hz. Riak itu menempuh 3&nbsp;m dalam 5&nbsp;s. Panjang gelombangnya&nbsp;…</p>",
           "options": {
-            "A": "25 m/s",
-            "B": "52 m/s",
-            "C": "100 m/s",
-            "D": "0,04 m/s"
+            "A": "1,2&nbsp;m",
+            "B": "0,6&nbsp;m",
+            "C": "0,3&nbsp;m",
+            "D": "7,5&nbsp;m"
           },
           "answer": "C",
-          "hint": "v = λ × f.",
-          "explanation": "2 × 50 = 100 m/s."
+          "hint": "Cari cepat rambatnya dulu dari jarak dan waktu.",
+          "explanation": "\\(v = \\dfrac{3}{5} = 0{,}6\\) m/s, lalu \\(\\lambda = \\dfrac{v}{f} = \\dfrac{0{,}6}{2} = 0{,}3\\) m. Angka 0,6 adalah cepat rambatnya."
+        },
+        {
+          "type": "check",
+          "question": "<p>Seutas tali digetarkan tiga kali lebih cepat, dan tegangannya tidak diubah. Yang terjadi pada gelombangnya&nbsp;…</p>",
+          "options": {
+            "A": "cepat rambatnya tiga kali lebih besar",
+            "B": "cepat rambat dan panjang gelombangnya tetap",
+            "C": "panjang gelombangnya tiga kali lebih besar",
+            "D": "panjang gelombangnya menjadi sepertiga, cepat rambatnya tetap"
+          },
+          "answer": "D",
+          "hint": "Apa yang menentukan cepat rambat di sebuah tali?",
+          "explanation": "Tali dan tegangannya tidak berubah, jadi \\(v\\) tetap. Karena \\(v = \\lambda \\times f\\), frekuensi yang menjadi tiga kali membuat \\(\\lambda\\) menjadi sepertiganya."
+        },
+        {
+          "type": "check",
+          "question": "<p>Grafik simpangan terhadap waktu menunjukkan jarak antara dua puncak 0,2&nbsp;s. Gelombang itu merambat 5&nbsp;m/s. Panjang gelombangnya&nbsp;…</p>",
+          "options": {
+            "A": "25&nbsp;m",
+            "B": "1&nbsp;m",
+            "C": "0,2&nbsp;m",
+            "D": "0,04&nbsp;m"
+          },
+          "answer": "B",
+          "hint": "Di sumbu waktu, jarak dua puncak adalah periode.",
+          "explanation": "Jarak dua puncak di sumbu waktu adalah periode, \\(T = 0{,}2\\) s. Jadi \\(\\lambda = v \\times T = 5 \\times 0{,}2 = 1\\) m."
         }
       ]
     },
     {
       "id": "karakteristik-bunyi",
-      "title": "Karakteristik Bunyi: Nada, Desah, Kuat Bunyi, dan Resonansi",
-      "kind": "latihan",
-      "duration": "2 menit",
+      "title": "Bunyi: Nada, Kuat Bunyi, dan Pendengaran",
+      "kind": "simulasi",
+      "duration": "11 menit",
+      "ringkas": "Pukul delapan pipa bambu dan lihat getarannya. Lalu cari bunyi yang didengar kucing, tetapi tidak didengar olehmu.",
+      "pola": "sains",
+      "sampul": "gambar/angklung.webp",
+      "skrip": "gelombang",
+      "soal": [
+        [
+          3,
+          19
+        ]
+      ],
       "blocks": [
         {
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Bambu besar, bambu kecil"
+        },
+        {
+          "type": "image",
+          "src": "gambar/angklung.webp",
+          "alt": "Tujuh angklung berjajar dari yang paling besar sampai yang paling kecil",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
           "type": "text",
-          "html": "<table><tr><th>Jenis bunyi</th><th>Frekuensi</th><th>Dapat didengar oleh</th></tr><tr><td>Infrasonik</td><td>&lt; 20 Hz</td><td>gajah, jangkrik, paus</td></tr><tr><td>Audiosonik</td><td>20–20.000 Hz</td><td>manusia</td></tr><tr><td>Ultrasonik</td><td>&gt; 20.000 Hz</td><td>kelelawar, lumba-lumba, anjing</td></tr></table>"
+          "html": "<p>Semua angklung ini terbuat dari bambu. Yang besar bernada rendah, yang kecil bernada tinggi. <a href=\"https://ich.unesco.org/en/RL/00393\">UNESCO</a> mencatat angklung sebagai warisan budaya dunia sejak 2010.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Apa bedanya getaran nada rendah dan nada tinggi?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Dipukul lebih keras"
+        },
+        {
+          "type": "tebak",
+          "id": "keras",
+          "question": "<p>Satu pipa bambu dipukul pelan, lalu dipukul keras. Nadanya menjadi&nbsp;…</p>",
+          "options": [
+            "lebih tinggi",
+            "lebih rendah",
+            "sama, hanya lebih keras"
+          ],
+          "benar": 2,
+          "terbukti": "Pukulan yang keras memperbesar simpangannya, bukan mempercepat getarannya.",
+          "meleset": "Pukulan yang keras hanya memperbesar simpangannya. Banyaknya getaran tiap detik tetap, jadi nadanya sama."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Pukul delapan pipa",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "nada",
+          "title": "Pipa bambu",
+          "caption": "<p>Grafiknya menunjukkan getaran udara di dalam pipa selama 0,02 detik.</p>",
+          "misi": [
+            {
+              "k": "rendah",
+              "t": "Bunyikan nada yang getarannya paling renggang"
+            },
+            {
+              "k": "tinggi",
+              "t": "Bunyikan nada yang getarannya paling rapat"
+            },
+            {
+              "k": "keras",
+              "t": "Pukul satu pipa dua kali dengan kuat yang berbeda"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Tinggi tidak sama dengan keras"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 206\" role=\"img\" aria-label=\"Empat grafik getaran bunyi. Nada tinggi lebih rapat daripada nada rendah. Bunyi keras simpangannya lebih besar daripada bunyi pelan\"><rect x=\"8\" y=\"8\" width=\"162\" height=\"64\" rx=\"10\" fill=\"var(--surface-2)\"/><line x1=\"14.0\" y1=\"40.0\" x2=\"164.0\" y2=\"40.0\" stroke=\"var(--line-2)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><path d=\"M14.0 40.0L16.0 35.8L18.0 31.9L20.0 28.2L22.0 25.1L24.0 22.7L26.0 21.0L28.0 20.1L30.0 20.1L32.0 21.0L34.0 22.7L36.0 25.1L38.0 28.2L40.0 31.9L42.0 35.8L44.0 40.0L46.0 44.2L48.0 48.1L50.0 51.8L52.0 54.9L54.0 57.3L56.0 59.0L58.0 59.9L60.0 59.9L62.0 59.0L64.0 57.3L66.0 54.9L68.0 51.8L70.0 48.1L72.0 44.2L74.0 40.0L76.0 35.8L78.0 31.9L80.0 28.2L82.0 25.1L84.0 22.7L86.0 21.0L88.0 20.1L90.0 20.1L92.0 21.0L94.0 22.7L96.0 25.1L98.0 28.2L100.0 31.9L102.0 35.8L104.0 40.0L106.0 44.2L108.0 48.1L110.0 51.8L112.0 54.9L114.0 57.3L116.0 59.0L118.0 59.9L120.0 59.9L122.0 59.0L124.0 57.3L126.0 54.9L128.0 51.8L130.0 48.1L132.0 44.2L134.0 40.0L136.0 35.8L138.0 31.9L140.0 28.2L142.0 25.1L144.0 22.7L146.0 21.0L148.0 20.1L150.0 20.1L152.0 21.0L154.0 22.7L156.0 25.1L158.0 28.2L160.0 31.9L162.0 35.8L164.0 40.0\" fill=\"none\" stroke=\"var(--w-d)\" stroke-width=\"2.8\" stroke-linejoin=\"round\" /><text x=\"89\" y=\"91\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--w-d)\">nada rendah</text><rect x=\"190\" y=\"8\" width=\"162\" height=\"64\" rx=\"10\" fill=\"var(--surface-2)\"/><line x1=\"196.0\" y1=\"40.0\" x2=\"346.0\" y2=\"40.0\" stroke=\"var(--line-2)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><path d=\"M196.0 40.0L198.0 30.0L200.0 22.7L202.0 20.0L204.0 22.7L206.0 30.0L208.0 40.0L210.0 50.0L212.0 57.3L214.0 60.0L216.0 57.3L218.0 50.0L220.0 40.0L222.0 30.0L224.0 22.7L226.0 20.0L228.0 22.7L230.0 30.0L232.0 40.0L234.0 50.0L236.0 57.3L238.0 60.0L240.0 57.3L242.0 50.0L244.0 40.0L246.0 30.0L248.0 22.7L250.0 20.0L252.0 22.7L254.0 30.0L256.0 40.0L258.0 50.0L260.0 57.3L262.0 60.0L264.0 57.3L266.0 50.0L268.0 40.0L270.0 30.0L272.0 22.7L274.0 20.0L276.0 22.7L278.0 30.0L280.0 40.0L282.0 50.0L284.0 57.3L286.0 60.0L288.0 57.3L290.0 50.0L292.0 40.0L294.0 30.0L296.0 22.7L298.0 20.0L300.0 22.7L302.0 30.0L304.0 40.0L306.0 50.0L308.0 57.3L310.0 60.0L312.0 57.3L314.0 50.0L316.0 40.0L318.0 30.0L320.0 22.7L322.0 20.0L324.0 22.7L326.0 30.0L328.0 40.0L330.0 50.0L332.0 57.3L334.0 60.0L336.0 57.3L338.0 50.0L340.0 40.0L342.0 30.0L344.0 22.7L346.0 20.0\" fill=\"none\" stroke=\"var(--w-d)\" stroke-width=\"2.8\" stroke-linejoin=\"round\" /><text x=\"271\" y=\"91\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--w-d)\">nada tinggi</text><rect x=\"8\" y=\"114\" width=\"162\" height=\"64\" rx=\"10\" fill=\"var(--surface-2)\"/><line x1=\"14.0\" y1=\"146.0\" x2=\"164.0\" y2=\"146.0\" stroke=\"var(--line-2)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><path d=\"M14.0 146.0L16.0 143.5L18.0 141.3L20.0 139.5L22.0 138.4L24.0 138.0L26.0 138.4L28.0 139.5L30.0 141.3L32.0 143.5L34.0 146.0L36.0 148.5L38.0 150.7L40.0 152.5L42.0 153.6L44.0 154.0L46.0 153.6L48.0 152.5L50.0 150.7L52.0 148.5L54.0 146.0L56.0 143.5L58.0 141.3L60.0 139.5L62.0 138.4L64.0 138.0L66.0 138.4L68.0 139.5L70.0 141.3L72.0 143.5L74.0 146.0L76.0 148.5L78.0 150.7L80.0 152.5L82.0 153.6L84.0 154.0L86.0 153.6L88.0 152.5L90.0 150.7L92.0 148.5L94.0 146.0L96.0 143.5L98.0 141.3L100.0 139.5L102.0 138.4L104.0 138.0L106.0 138.4L108.0 139.5L110.0 141.3L112.0 143.5L114.0 146.0L116.0 148.5L118.0 150.7L120.0 152.5L122.0 153.6L124.0 154.0L126.0 153.6L128.0 152.5L130.0 150.7L132.0 148.5L134.0 146.0L136.0 143.5L138.0 141.3L140.0 139.5L142.0 138.4L144.0 138.0L146.0 138.4L148.0 139.5L150.0 141.3L152.0 143.5L154.0 146.0L156.0 148.5L158.0 150.7L160.0 152.5L162.0 153.6L164.0 154.0\" fill=\"none\" stroke=\"var(--w-j)\" stroke-width=\"2.8\" stroke-linejoin=\"round\" /><text x=\"89\" y=\"197\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--w-j)\">pelan</text><rect x=\"190\" y=\"114\" width=\"162\" height=\"64\" rx=\"10\" fill=\"var(--surface-2)\"/><line x1=\"196.0\" y1=\"146.0\" x2=\"346.0\" y2=\"146.0\" stroke=\"var(--line-2)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><path d=\"M196.0 146.0L198.0 138.3L200.0 131.3L202.0 125.8L204.0 122.2L206.0 121.0L208.0 122.2L210.0 125.8L212.0 131.3L214.0 138.3L216.0 146.0L218.0 153.7L220.0 160.7L222.0 166.2L224.0 169.8L226.0 171.0L228.0 169.8L230.0 166.2L232.0 160.7L234.0 153.7L236.0 146.0L238.0 138.3L240.0 131.3L242.0 125.8L244.0 122.2L246.0 121.0L248.0 122.2L250.0 125.8L252.0 131.3L254.0 138.3L256.0 146.0L258.0 153.7L260.0 160.7L262.0 166.2L264.0 169.8L266.0 171.0L268.0 169.8L270.0 166.2L272.0 160.7L274.0 153.7L276.0 146.0L278.0 138.3L280.0 131.3L282.0 125.8L284.0 122.2L286.0 121.0L288.0 122.2L290.0 125.8L292.0 131.3L294.0 138.3L296.0 146.0L298.0 153.7L300.0 160.7L302.0 166.2L304.0 169.8L306.0 171.0L308.0 169.8L310.0 166.2L312.0 160.7L314.0 153.7L316.0 146.0L318.0 138.3L320.0 131.3L322.0 125.8L324.0 122.2L326.0 121.0L328.0 122.2L330.0 125.8L332.0 131.3L334.0 138.3L336.0 146.0L338.0 153.7L340.0 160.7L342.0 166.2L344.0 169.8L346.0 171.0\" fill=\"none\" stroke=\"var(--w-j)\" stroke-width=\"2.8\" stroke-linejoin=\"round\" /><text x=\"271\" y=\"197\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--w-j)\">keras</text></svg>",
+          "caption": "Tinggi nada dilihat dari rapatnya, kuat bunyi dilihat dari besar simpangannya."
+        },
+        {
+          "type": "text",
+          "html": "<ul><li><b>Tinggi nada</b> ditentukan oleh frekuensi.</li><li><b>Kuat bunyi</b> ditentukan oleh amplitudo. Tingkatnya diukur dalam desibel (dB).</li></ul>\n<p>Bunyi adalah gelombang longitudinal yang memerlukan medium. Di zat padat, bunyi biasanya paling cepat merambat.</p>\n<table><thead><tr><th>Medium</th><th>Cepat rambat bunyi</th></tr></thead><tbody><tr><td>udara 20&nbsp;°C</td><td>343&nbsp;m/s</td></tr><tr><td>air tawar</td><td>1.480&nbsp;m/s</td></tr><tr><td>baja</td><td>5.960&nbsp;m/s</td></tr></tbody></table>\n<p>Sumber: <a href=\"https://openstax.org/books/university-physics-volume-1/pages/17-2-speed-of-sound\">OpenStax</a>.</p>"
+        },
+        {
+          "type": "h",
+          "level": 3,
+          "text": "Bunyi yang tidak kamu dengar"
+        },
+        {
+          "type": "alat",
+          "nama": "dengar",
+          "title": "Siapa yang mendengar?",
+          "caption": "<p>Geser frekuensinya. Rentang pendengaran hewan diambil dari <a href=\"https://lsu.edu/deafness/HearingRange.html\">Louisiana State University</a>.</p>",
+          "misi": [
+            {
+              "k": "gajah",
+              "t": "Cari bunyi yang didengar gajah, tetapi tidak didengar manusia"
+            },
+            {
+              "k": "kucing",
+              "t": "Cari bunyi yang didengar kucing, tetapi tidak didengar manusia"
+            },
+            {
+              "k": "lawar",
+              "t": "Cari bunyi yang hanya didengar kelelawar"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<ul><li><b>Infrasonik</b>: di bawah 20&nbsp;Hz.</li><li><b>Audiosonik</b>: 20 sampai 20.000&nbsp;Hz, yang bisa didengar manusia.</li><li><b>Ultrasonik</b>: di atas 20.000&nbsp;Hz.</li></ul>"
         },
         {
           "type": "callout",
           "variant": "info",
-          "title": "Konsep Esensial",
-          "html": "<p>Syarat terdengarnya bunyi (sumber, medium, pendengar), infrasonik, audiosonik, ultrasonik; resonansi tabung udara.</p>"
+          "title": "Catatan buku",
+          "html": "<p>Halaman 147 menyebut daun jatuh tidak terdengar karena frekuensinya di bawah 20&nbsp;Hz. Sebabnya bukan itu: bunyinya terlalu pelan. Halaman yang sama menyebut anjing mendengar infrasonik, padahal pendengaran anjing baru mulai dari sekitar 67&nbsp;Hz.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Di dunia nyata",
+          "ikon": "globe",
+          "judul": "Menghitung dan menjaga"
+        },
+        {
+          "type": "nyata",
+          "items": [
+            {
+              "judul": "Jarak petir",
+              "ikon": "petir",
+              "html": "<p>Kilat terlihat seketika, sedangkan gunturnya merambat sekitar 340&nbsp;m tiap detik. Hitung jeda keduanya, lalu bagi tiga. Hasilnya kira-kira jarak petir dalam kilometer.</p>"
+            },
+            {
+              "judul": "Volume di telingamu",
+              "ikon": "megafon",
+              "html": "<p>Menurut <a href=\"https://who.int/news-room/questions-and-answers/item/deafness-and-hearing-loss-safe-listening\">WHO</a>, bunyi 80 dB aman didengar sampai 40 jam seminggu. Pada 90 dB, batasnya tinggal 4 jam. Pasang volume paling tinggi 60 persen.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Bunyi tidak dapat merambat di ....",
+          "question": "<p>Garpu tala 256&nbsp;Hz dan 512&nbsp;Hz dibunyikan bersamaan di lapangan. Bunyi mana yang lebih dulu sampai ke telingamu?</p>",
           "options": {
-            "A": "air",
-            "B": "udara",
-            "C": "besi",
-            "D": "ruang hampa"
+            "A": "Keduanya bersamaan, karena sama-sama merambat di udara",
+            "B": "Yang 512&nbsp;Hz, karena getarannya lebih cepat",
+            "C": "Yang 256&nbsp;Hz, karena gelombangnya lebih panjang",
+            "D": "Yang dipukul lebih keras"
+          },
+          "answer": "A",
+          "hint": "Ingat hasil pengukuranmu di tali. Apa yang menentukan cepat rambat?",
+          "explanation": "Cepat rambat ditentukan oleh mediumnya. Keduanya merambat di udara yang sama, jadi sampai bersamaan. Kalau tidak, musik dari kejauhan akan terdengar kacau."
+        },
+        {
+          "type": "check",
+          "question": "<p>Kilat terlihat, lalu 6&nbsp;s kemudian gunturnya terdengar. Cepat rambat bunyi di udara 343&nbsp;m/s. Jarak petir itu&nbsp;…</p>",
+          "options": {
+            "A": "sekitar 57&nbsp;m",
+            "B": "1.029&nbsp;m",
+            "C": "2.058&nbsp;m",
+            "D": "6.000&nbsp;m"
+          },
+          "answer": "C",
+          "hint": "Bunyinya hanya berjalan satu arah, dari petir ke telingamu.",
+          "explanation": "\\(s = v \\times t = 343 \\times 6 = 2.058\\) m. Hasilnya tidak dibagi dua, karena bunyi guntur tidak pergi lalu kembali."
+        },
+        {
+          "type": "check",
+          "question": "<p>Dibanding bunyi P, grafik bunyi Q lebih rapat dan simpangannya lebih kecil. Dibanding P, bunyi Q terdengar&nbsp;…</p>",
+          "options": {
+            "A": "lebih rendah dan lebih keras",
+            "B": "lebih rendah dan lebih pelan",
+            "C": "lebih tinggi dan lebih keras",
+            "D": "lebih tinggi dan lebih pelan"
           },
           "answer": "D",
-          "hint": "Bunyi memerlukan medium.",
-          "explanation": "Ruang hampa tidak memiliki partikel untuk merambatkan getaran."
+          "hint": "Rapatnya menunjukkan apa? Simpangannya menunjukkan apa?",
+          "explanation": "Getaran yang lebih rapat berarti frekuensinya lebih besar, jadi nadanya lebih tinggi. Simpangan yang lebih kecil berarti bunyinya lebih pelan."
         }
       ]
     },
     {
       "id": "pemantulan-bunyi",
-      "title": "Pemantulan Gelombang Bunyi: Gema vs Gaung dan Sonar",
-      "kind": "artikel",
-      "duration": "2 menit",
+      "title": "Gema, Gaung, dan Sonar",
+      "kind": "simulasi",
+      "duration": "10 menit",
+      "ringkas": "Kapal mengukur dalamnya laut tanpa menyentuh dasarnya. Kirim bunyinya dan hitung sendiri.",
+      "pola": "sains",
+      "sampul": "gambar/sonar.webp",
+      "skrip": "gelombang",
+      "soal": [
+        [
+          4,
+          9,
+          10,
+          20
+        ]
+      ],
       "blocks": [
         {
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Mengukur laut tanpa menyelam"
+        },
+        {
+          "type": "image",
+          "src": "gambar/sonar.webp",
+          "alt": "Kapal di atas laut yang dibelah, dasar lautnya jauh di bawah",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
           "type": "text",
-          "html": "<p><b>Pemantulan Gelombang Bunyi: Gema vs Gaung dan Sonar</b>: Hukum pemantulan bunyi, mengukur kedalaman laut dan jarak tebing (s = v·t / 2), USG dalam medis.</p>"
+          "html": "<p>Titik terdalam Palung Jawa berada <a href=\"https://www.bgs.ac.uk/?p=72154\">7.187&nbsp;m</a> di bawah permukaan laut. Tidak ada orang yang turun ke sana untuk mengukurnya dengan tali.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Bagaimana sebuah kapal bisa tahu dalamnya?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Pantulan setelah 4 detik"
+        },
+        {
+          "type": "tebak",
+          "id": "pantulan",
+          "question": "<p>Kapal mengirim bunyi ke bawah. Pantulannya terdengar 4&nbsp;s kemudian. Bunyi menempuh 1.500&nbsp;m tiap detik di air laut. Berapa dalam lautnya?</p>",
+          "options": [
+            "6.000&nbsp;m",
+            "3.000&nbsp;m",
+            "1.500&nbsp;m"
+          ],
+          "benar": 1,
+          "terbukti": "Dalam 4&nbsp;s itu bunyinya turun lalu naik lagi. Perjalanan turunnya hanya 2&nbsp;s.",
+          "meleset": "Dalam 4&nbsp;s itu bunyinya turun lalu naik lagi. Perjalanan turunnya hanya 2&nbsp;s, jadi dalamnya 3.000&nbsp;m."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Petakan dasar laut",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "sonar",
+          "title": "Kapal pengukur laut",
+          "caption": "<p>Dasar laut di sini rekaan. Kirim bunyi, tunggu pantulannya, lalu hitung dalamnya.</p>",
+          "misi": [
+            {
+              "k": "hitung",
+              "t": "Hitung kedalaman laut di satu titik"
+            },
+            {
+              "k": "palung",
+              "t": "Temukan titik yang paling dalam"
+            },
+            {
+              "k": "peta",
+              "t": "Ukur sedikitnya lima titik"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Bunyi yang kembali"
+        },
+        {
+          "type": "text",
+          "html": "<p>Bunyi memantul kalau mengenai permukaan yang keras. Alat yang mengukur jarak dengan pantulan bunyi disebut <b>sonar</b>.</p>"
         },
         {
           "type": "callout",
-          "variant": "info",
-          "title": "Pemantulan bunyi",
-          "html": "<ul><li><b>Gema</b>: bunyi pantul terdengar setelah bunyi asli selesai (dinding jauh, misalnya tebing).</li><li><b>Gaung</b>: bunyi pantul terdengar bersamaan dengan bunyi asli sehingga tidak jelas; dicegah dengan peredam di gedung.</li><li><b>Ekolokasi</b>: kelelawar dan lumba-lumba mengenali lingkungan dari pantulan ultrasonik; manusia memakai prinsip ini pada sonar dan USG.</li></ul>"
+          "variant": "rumus",
+          "title": "Jarak dari pantulan",
+          "html": "\\[s = \\frac{v \\times t}{2}\\]\n<p>Dibagi 2 karena \\(t\\) adalah waktu pergi dan pulang.</p>"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 180\" role=\"img\" aria-label=\"Teriakan pergi ke tebing sejauh 170 m selama 0,5 sekon, lalu pantulannya kembali selama 0,5 sekon\"><line x1=\"68.0\" y1=\"98.0\" x2=\"279.0\" y2=\"84.4\" stroke=\"var(--w-d)\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><polygon points=\"286.0,84.0 276.3,89.6 275.7,79.7\" fill=\"var(--w-d)\"/><line x1=\"286.0\" y1=\"46.0\" x2=\"74.9\" y2=\"73.1\" stroke=\"var(--w-j)\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><polygon points=\"68.0,74.0 77.3,67.8 78.6,77.7\" fill=\"var(--w-j)\"/><g transform=\"rotate(-7.3 178 54)\"><text x=\"178\" y=\"54\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--w-j)\">pulang 0,5 s</text></g><g transform=\"rotate(-3.7 178 86)\"><text x=\"178\" y=\"86\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--w-d)\">pergi 0,5 s</text></g><line x1=\"66.0\" y1=\"24.0\" x2=\"284.0\" y2=\"24.0\" stroke=\"var(--ink)\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><polygon points=\"290.0,24.0 281.0,28.5 281.0,19.5\" fill=\"var(--ink)\"/><polygon points=\"60.0,24.0 69.0,28.5 69.0,19.5\" fill=\"var(--ink)\"/><line x1=\"60.0\" y1=\"24.0\" x2=\"60.0\" y2=\"92.0\" stroke=\"var(--muted)\" stroke-width=\"1.4\" stroke-dasharray=\"3 5\" stroke-linecap=\"round\"/><rect x=\"146\" y=\"13\" width=\"58\" height=\"22\" rx=\"4\" fill=\"var(--surface)\"/><text x=\"175\" y=\"29\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"var(--ink)\">170 m</text></svg>",
+          "src": "gambar/tebing.webp",
+          "ukuran": [
+            720,
+            360
+          ],
+          "caption": "Teriakan kembali setelah 1&nbsp;s. Dengan cepat rambat 340&nbsp;m/s, tebingnya sejauh \\(340 \\times 1 : 2 = 170\\) m."
+        },
+        {
+          "type": "text",
+          "html": "<table><thead><tr><th></th><th>Gema</th><th>Gaung</th></tr></thead><tbody><tr><td>Datangnya</td><td>setelah bunyi asli selesai</td><td>saat bunyi asli belum selesai</td></tr><tr><td>Terdengarnya</td><td>seperti diulang</td><td>kata-katanya kabur</td></tr><tr><td>Tempatnya</td><td>tebing, lembah</td><td>ruang besar berdinding keras</td></tr></tbody></table>\n<p>Telinga baru mendengar pantulan sebagai bunyi terpisah kalau jedanya <a href=\"https://en.wikipedia.org/wiki/Echo\">sekitar 0,1&nbsp;s</a> atau lebih. Karena itu, dinding yang jaraknya kurang dari 17&nbsp;m tidak menghasilkan gema.</p>"
         },
         {
           "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Sonar kapal memancarkan ultrasonik ke dasar laut; pantulannya diterima 2 s kemudian. Jika cepat rambat bunyi di air 1.500 m/s, berapa kedalaman laut?</p>",
+          "title": "Lebar lembah",
+          "question": "<p>Pendaki berdiri di tengah lembah, di antara dua tebing. Ia bertepuk tangan, lalu mendengar gema pertama setelah 0,8&nbsp;s dan gema kedua setelah 1,2&nbsp;s. Berapa lebar lembah itu? Pakai \\(v = 340\\) m/s.</p>",
           "steps": [
-            "s = 1.500 × 2/2.",
-            "s = 1.500 m."
+            "Tebing terdekat: \\(s_1 = \\dfrac{340 \\times 0{,}8}{2} = 136\\) m.",
+            "Tebing seberangnya: \\(s_2 = \\dfrac{340 \\times 1{,}2}{2} = 204\\) m.",
+            "Lebar lembah: \\(136 + 204 = 340\\) m."
           ],
-          "answer": "1.500 m"
+          "answer": "340&nbsp;m."
+        },
+        {
+          "type": "bagian",
+          "nama": "Di dunia nyata",
+          "ikon": "globe",
+          "judul": "Melihat dengan bunyi"
+        },
+        {
+          "type": "nyata",
+          "items": [
+            {
+              "judul": "Memeriksa bayi dalam kandungan",
+              "ikon": "jantung",
+              "html": "<p>Alat USG mengirim ultrasonik berfrekuensi <a href=\"https://radiopaedia.org/articles/ultrasound-frequencies?lang=gb\">2 sampai sekitar 15 MHz</a> ke dalam tubuh. Pantulan dari setiap lapisan jaringan diubah komputer menjadi gambar.</p>"
+            },
+            {
+              "judul": "Dinding studio yang empuk",
+              "ikon": "megafon",
+              "html": "<p>Studio rekaman melapisi dindingnya dengan busa. Busa menyerap bunyi, sehingga hampir tidak ada gaung yang ikut terekam.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Di aula yang kosong, suara pembicara terdengar kabur. Setelah aula penuh penonton, suaranya menjadi lebih jelas. Sebabnya&nbsp;…</p>",
+          "options": {
+            "A": "penonton membuat udara lebih dingin",
+            "B": "bunyi merambat lebih cepat di antara penonton",
+            "C": "penonton memantulkan bunyi ke panggung",
+            "D": "tubuh dan pakaian penonton menyerap bunyi, jadi gaungnya berkurang"
+          },
+          "answer": "D",
+          "hint": "Apa yang membuat suara di aula kosong menjadi kabur?",
+          "explanation": "Suara yang kabur berasal dari gaung, yaitu pantulan dinding yang bertumpuk dengan suara asli. Tubuh dan pakaian menyerap bunyi, sehingga pantulannya melemah."
+        },
+        {
+          "type": "check",
+          "question": "<p>Perahu nelayan mengirim bunyi ke bawah. Pantulan dari kawanan ikan kembali setelah 0,08&nbsp;s. Cepat rambat bunyi di air laut 1.500&nbsp;m/s. Kedalaman ikan itu&nbsp;…</p>",
+          "options": {
+            "A": "120&nbsp;m",
+            "B": "60&nbsp;m",
+            "C": "30&nbsp;m",
+            "D": "18,75&nbsp;m"
+          },
+          "answer": "B",
+          "hint": "Waktu 0,08&nbsp;s adalah waktu pergi dan pulang.",
+          "explanation": "\\(s = \\dfrac{1.500 \\times 0{,}08}{2} = 60\\) m. Angka 120&nbsp;m adalah jarak pergi dan pulangnya."
+        },
+        {
+          "type": "check",
+          "question": "<p>Kamu bertepuk tangan 10&nbsp;m dari dinding sekolah. Cepat rambat bunyi 340&nbsp;m/s. Apakah kamu mendengar gema yang terpisah?</p>",
+          "options": {
+            "A": "Tidak, karena pantulannya kembali hanya sekitar 0,06&nbsp;s kemudian",
+            "B": "Tidak, karena dinding sekolah menyerap semua bunyi",
+            "C": "Ya, karena pantulannya kembali setelah 0,1&nbsp;s",
+            "D": "Ya, karena dinding sekolah keras"
+          },
+          "answer": "A",
+          "hint": "Hitung waktu pergi dan pulangnya, lalu bandingkan dengan 0,1&nbsp;s.",
+          "explanation": "Bunyinya menempuh 20&nbsp;m dalam \\(\\dfrac{20}{340} \\approx 0{,}06\\) s. Itu kurang dari 0,1&nbsp;s, jadi pantulannya menyatu dengan tepukan aslinya."
         }
       ]
     },
     {
       "id": "sifat-cahaya-cermin-datar",
-      "title": "Sifat Cahaya dan Hukum Pemantulan pada Cermin Datar",
-      "kind": "artikel",
-      "duration": "2 menit",
+      "title": "Cahaya, Warna, dan Cermin Datar",
+      "kind": "simulasi",
+      "duration": "12 menit",
+      "ringkas": "Danau yang tenang bisa bercermin, danau yang beriak tidak. Arahkan sinar ke cermin, lalu ganti warna lampunya.",
+      "pola": "sains",
+      "sampul": "gambar/danau.webp",
+      "skrip": "cahaya",
+      "soal": [
+        [
+          13
+        ]
+      ],
       "blocks": [
         {
-          "type": "text",
-          "html": "<p>Warna benda adalah warna cahaya yang dipantulkannya. Daun tampak hijau karena memantulkan cahaya hijau dan menyerap warna lain.</p>"
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Separuh danau menjadi cermin"
+        },
+        {
+          "type": "image",
+          "src": "gambar/danau.webp",
+          "alt": "Gunung di tepi danau. Di air yang tenang pantulannya jelas, di air yang beriak pantulannya hilang",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
         },
         {
           "type": "text",
-          "html": "<table><tr><th>Alat</th><th>Sifat</th><th>Contoh pemakaian</th></tr><tr><td>Cermin datar</td><td>bayangan maya, tegak, sama besar</td><td>cermin rias</td></tr><tr><td>Cermin cekung</td><td>mengumpulkan cahaya</td><td>lampu senter, reflektor</td></tr><tr><td>Cermin cembung</td><td>menyebarkan cahaya; bayangan maya, tegak, diperkecil, pandangan luas</td><td>spion kendaraan</td></tr><tr><td>Lensa cembung (konvergen)</td><td>mengumpulkan cahaya</td><td>lup, kamera, kacamata rabun dekat</td></tr><tr><td>Lensa cekung (divergen)</td><td>menyebarkan cahaya</td><td>kacamata rabun jauh</td></tr></table>"
+          "html": "<p>Air di sebelah kiri tenang, dan gunungnya terpantul jelas. Di sebelah kanan airnya beriak, dan pantulan gunungnya hilang.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Kenapa air yang sama tidak lagi bisa bercermin?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Cerita penemuannya",
+          "ikon": "cerita",
+          "judul": "Cahaya keluar dari mata?"
+        },
+        {
+          "type": "cerita",
+          "panel": [
+            {
+              "judul": "Sekitar 300 SM · Aleksandria",
+              "src": "gambar/cerita-euclid.webp",
+              "alt": "Gulungan papirus bergambar mata dengan garis lurus menuju sebuah kendi",
+              "ukuran": [
+                600,
+                400
+              ],
+              "html": "<p>Euclid menulis bahwa kita melihat karena ada sinar yang keluar dari mata, lurus menuju benda.</p>"
+            },
+            {
+              "judul": "1011–1021 · Kairo",
+              "src": "gambar/cerita-kamar.webp",
+              "alt": "Ruang gelap berlubang kecil dengan dua lentera di luar dan dua bercak cahaya di dinding",
+              "ukuran": [
+                600,
+                400
+              ],
+              "html": "<p>Ibn al-Haytham berdiri di ruang gelap yang dindingnya berlubang kecil. Di luar ada dua lentera, dan di dalam muncul dua bercak cahaya. Saat satu lentera ditutup, bercaknya padam. Jadi cahaya datang dari benda, dan jalannya lurus.</p>"
+            },
+            {
+              "judul": "1604 · Praha",
+              "src": "gambar/cerita-kepler.webp",
+              "alt": "Lilin, bola kaca berisi air, dan bayangan api yang terbalik di selembar kertas",
+              "ukuran": [
+                600,
+                400
+              ],
+              "html": "<p>Johannes Kepler menjelaskan bahwa mata bekerja seperti ruang gelap itu. Cahaya dari benda membentuk bayangan terbalik di bagian belakang mata.</p>"
+            }
+          ],
+          "sumber": "Sumber: <a href=\"https://micro.magnet.fsu.edu/optics/timeline/people/euclid.html\">Florida State University</a>, <a href=\"https://www.nature.com/articles/518164a\">Nature</a>, <a href=\"https://www.visionlearning.com/en/library/Hidden/59//170/\">Visionlearning</a>, <a href=\"https://ethos.lps.library.cmu.edu/article/id/629/\">Carnegie Mellon University</a>, <a href=\"https://plato.stanford.edu/ENTRIES/kepler/\">Stanford</a>."
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Apel merah, lampu hijau"
+        },
+        {
+          "type": "tebak",
+          "id": "apel",
+          "question": "<p>Di kamar yang gelap, sebuah apel merah hanya disinari lampu hijau. Apel itu tampak&nbsp;…</p>",
+          "options": [
+            "merah",
+            "hijau",
+            "hampir hitam"
+          ],
+          "benar": 2,
+          "terbukti": "Kulit apel hanya memantulkan cahaya merah, dan lampu hijau tidak mengirim cahaya merah.",
+          "meleset": "Kulit apel hanya memantulkan cahaya merah. Lampu hijau tidak mengirim cahaya merah, jadi hampir tidak ada yang dipantulkan."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Ganti lampunya",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "lampu",
+          "title": "Buah di bawah lampu berwarna",
+          "caption": "<p>Perhatikan juga mejanya yang putih.</p>",
+          "misi": [
+            {
+              "k": "gelap",
+              "t": "Buat apelnya tampak hampir hitam"
+            },
+            {
+              "k": "merah",
+              "t": "Buat meja dan pisangnya tampak merah"
+            },
+            {
+              "k": "hijau",
+              "t": "Buat pisangnya tampak hijau"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Cahaya yang memantul"
+        },
+        {
+          "type": "text",
+          "html": "<p>Kita melihat benda karena cahaya dari benda itu masuk ke mata. Benda <b>memantulkan</b> warnanya sendiri dan <b>menyerap</b> warna lain. Benda putih memantulkan hampir semua warna, benda hitam menyerap hampir semuanya.</p>"
+        },
+        {
+          "type": "h",
+          "level": 3,
+          "text": "Arah pantulannya"
+        },
+        {
+          "type": "alat",
+          "nama": "cermin",
+          "title": "Laser dan cermin datar",
+          "caption": "<p>Putar cerminnya, lalu bandingkan kedua sudutnya.</p>",
+          "misi": [
+            {
+              "k": "satu",
+              "t": "Kenai sasaran 1"
+            },
+            {
+              "k": "dua",
+              "t": "Kenai sasaran 2"
+            },
+            {
+              "k": "pulang",
+              "t": "Buat sinarnya kembali ke laser"
+            }
+          ]
         },
         {
           "type": "callout",
-          "variant": "info",
-          "title": "Sifat-sifat cahaya",
-          "html": "<ul><li>Merambat lurus (bayangan benda terbentuk).</li><li>Dapat dipantulkan: pemantulan teratur pada permukaan rata (cermin) dan baur pada permukaan kasar.</li><li>Dapat dibiaskan (dibelokkan) saat berpindah medium, misalnya pensil tampak patah di gelas air dan kolam tampak lebih dangkal.</li><li>Dapat diuraikan (dispersi): cahaya putih terurai menjadi warna pelangi oleh prisma atau tetes hujan.</li></ul>"
+          "variant": "definisi",
+          "title": "Hukum pemantulan",
+          "html": "<ul><li>Sudut pantul sama besar dengan sudut datang.</li><li>Kedua sudut diukur dari <b>garis normal</b>, yaitu garis yang tegak lurus permukaan.</li><li>Sinar datang, garis normal, dan sinar pantul terletak di satu bidang.</li></ul>"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 160\" role=\"img\" aria-label=\"Di cermin yang rata, sinar sejajar dipantulkan tetap sejajar. Di permukaan kasar, sinar sejajar dipantulkan ke segala arah\"><text x=\"88\" y=\"18\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"var(--ink)\">cermin: teratur</text><text x=\"272\" y=\"18\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"var(--ink)\">kertas atau batu: baur</text><line x1=\"10.0\" y1=\"36.0\" x2=\"54.0\" y2=\"134.0\" stroke=\"var(--w-d)\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><polygon points=\"30.5,81.7 21.9,74.6 31.0,70.6\" fill=\"var(--w-d)\"/><line x1=\"54.0\" y1=\"134.0\" x2=\"98.0\" y2=\"36.0\" stroke=\"var(--w-j)\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><polygon points=\"83.3,68.7 83.8,79.8 74.7,75.8\" fill=\"var(--w-j)\"/><line x1=\"44.0\" y1=\"36.0\" x2=\"88.0\" y2=\"134.0\" stroke=\"var(--w-d)\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><polygon points=\"64.5,81.7 55.9,74.6 65.0,70.6\" fill=\"var(--w-d)\"/><line x1=\"88.0\" y1=\"134.0\" x2=\"132.0\" y2=\"36.0\" stroke=\"var(--w-j)\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><polygon points=\"117.3,68.7 117.8,79.8 108.7,75.8\" fill=\"var(--w-j)\"/><line x1=\"78.0\" y1=\"36.0\" x2=\"122.0\" y2=\"134.0\" stroke=\"var(--w-d)\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><polygon points=\"98.5,81.7 89.9,74.6 99.0,70.6\" fill=\"var(--w-d)\"/><line x1=\"122.0\" y1=\"134.0\" x2=\"166.0\" y2=\"36.0\" stroke=\"var(--w-j)\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><polygon points=\"151.3,68.7 151.8,79.8 142.7,75.8\" fill=\"var(--w-j)\"/><line x1=\"194.0\" y1=\"36.0\" x2=\"246.0\" y2=\"133.0\" stroke=\"var(--w-d)\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><polygon points=\"225.0,93.8 215.8,87.3 224.6,82.6\" fill=\"var(--w-d)\"/><line x1=\"246.0\" y1=\"133.0\" x2=\"192.3\" y2=\"53.4\" stroke=\"var(--w-j)\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><polygon points=\"213.7,85.1 223.4,90.6 215.1,96.2\" fill=\"var(--w-j)\"/><line x1=\"220.0\" y1=\"36.0\" x2=\"272.0\" y2=\"130.0\" stroke=\"var(--w-d)\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><polygon points=\"251.0,92.1 241.8,85.7 250.6,80.9\" fill=\"var(--w-d)\"/><line x1=\"272.0\" y1=\"130.0\" x2=\"297.4\" y2=\"41.6\" stroke=\"var(--w-j)\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><polygon points=\"287.3,76.6 289.4,87.5 279.8,84.8\" fill=\"var(--w-j)\"/><line x1=\"246.0\" y1=\"36.0\" x2=\"298.0\" y2=\"132.0\" stroke=\"var(--w-d)\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><polygon points=\"277.0,93.2 267.8,86.8 276.6,82.0\" fill=\"var(--w-d)\"/><line x1=\"298.0\" y1=\"132.0\" x2=\"351.0\" y2=\"103.8\" stroke=\"var(--w-j)\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><polygon points=\"331.6,114.2 325.1,123.3 320.4,114.4\" fill=\"var(--w-j)\"/></svg>",
+          "src": "gambar/permukaan.webp",
+          "ukuran": [
+            720,
+            320
+          ],
+          "caption": "Setiap sinar tetap mengikuti hukum pemantulan. Di permukaan yang kasar, arah garis normalnya berbeda-beda."
+        },
+        {
+          "type": "text",
+          "html": "<p>Air yang beriak adalah permukaan yang kasar, jadi pantulan gunungnya berantakan.</p>"
+        },
+        {
+          "type": "h",
+          "level": 3,
+          "text": "Bayangan di cermin datar"
+        },
+        {
+          "type": "text",
+          "html": "<p>Bayangan di cermin datar tegak, sama besar dengan bendanya, dan kiri-kanannya tertukar. Jaraknya ke cermin sama dengan jarak benda ke cermin. Bayangan ini <b>maya</b>: tampak di belakang cermin, padahal tidak ada cahaya di sana.</p>"
+        },
+        {
+          "type": "example",
+          "title": "Memotret bayangan sendiri",
+          "question": "<p>Kamu berdiri 1,5&nbsp;m di depan cermin dan memotret bayanganmu. Kameranya harus fokus ke jarak berapa?</p>",
+          "steps": [
+            "Bayanganmu berada 1,5&nbsp;m di belakang cermin.",
+            "Jarak kamera ke bayangan: \\(1{,}5 + 1{,}5 = 3\\) m."
+          ],
+          "answer": "3&nbsp;m, bukan 1,5&nbsp;m."
+        },
+        {
+          "type": "bagian",
+          "nama": "Di dunia nyata",
+          "ikon": "globe",
+          "judul": "Cermin di Bulan"
+        },
+        {
+          "type": "nyata",
+          "items": [
+            {
+              "judul": "Mengukur jarak Bulan dengan laser",
+              "ikon": "planet",
+              "html": "<p>Pada 1969 astronaut Apollo 11 meninggalkan cermin khusus di Bulan. Laser yang ditembakkan dari Bumi <a href=\"https://www.nist.gov/history/moon-and-back-25-seconds\">kembali setelah 2,5&nbsp;s</a>. Hasilnya teliti sampai beberapa milimeter, dan dari situ diketahui Bulan <a href=\"https://www.jpl.nasa.gov/news/the-apollo-experiment-that-keeps-on-giving/\">menjauh 3,8&nbsp;cm tiap tahun</a>.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Kaca spion kendaraan menggunakan cermin cembung karena ....",
+          "question": "<p>Sinar laser mengenai cermin datar. Sudut antara sinar datang dan permukaan cermin 35°. Sudut pantulnya&nbsp;…</p>",
           "options": {
-            "A": "bayangannya diperbesar",
-            "B": "bayangannya maya, tegak, dan pandangannya luas",
-            "C": "bayangannya nyata",
-            "D": "dapat mengumpulkan cahaya"
+            "A": "35°",
+            "B": "45°",
+            "C": "55°",
+            "D": "70°"
           },
-          "answer": "B",
-          "hint": "Pengemudi perlu melihat area yang luas.",
-          "explanation": "Cermin cembung menghasilkan bayangan maya, tegak, diperkecil dengan sudut pandang luas."
+          "answer": "C",
+          "hint": "Sudut datang tidak diukur dari permukaan cermin. Diukur dari mana?",
+          "explanation": "Sudut datang diukur dari garis normal: \\(90^\\circ - 35^\\circ = 55^\\circ\\). Sudut pantulnya sama besar, 55°."
+        },
+        {
+          "type": "check",
+          "question": "<p>Kertas putih memantulkan banyak cahaya, tetapi kamu tidak bisa bercermin di kertas. Sebabnya&nbsp;…</p>",
+          "options": {
+            "A": "permukaannya kasar, jadi sinarnya terpantul ke segala arah",
+            "B": "kertas menyerap hampir semua cahaya",
+            "C": "kertas tidak mengikuti hukum pemantulan",
+            "D": "cahaya tidak bisa memantul di benda padat"
+          },
+          "answer": "A",
+          "hint": "Bandingkan arah garis normal di cermin dan di permukaan yang kasar.",
+          "explanation": "Serat kertas membuat permukaannya kasar. Setiap sinar tetap mengikuti hukum pemantulan, tetapi arahnya berantakan, sehingga tidak terbentuk bayangan."
+        },
+        {
+          "type": "check",
+          "question": "<p>Bayangan jam dinding di cermin datar tampak menunjukkan pukul 03.00. Pukul berapa sebenarnya?</p>",
+          "options": {
+            "A": "Pukul 03.00",
+            "B": "Pukul 06.00",
+            "C": "Pukul 12.00",
+            "D": "Pukul 09.00"
+          },
+          "answer": "D",
+          "hint": "Kiri dan kanan tertukar. Ke mana jarum pendeknya menunjuk?",
+          "explanation": "Di bayangan, jarum pendek menunjuk ke kanan. Karena kiri dan kanan tertukar, jarum yang sebenarnya menunjuk ke kiri, yaitu ke angka 9."
         }
       ]
     },
     {
       "id": "cermin-cekung-cembung",
-      "title": "Pembentukan Bayangan pada Cermin Cekung dan Cermin Cembung",
-      "kind": "latihan",
-      "duration": "3 menit",
+      "title": "Cermin Cekung dan Cembung",
+      "kind": "simulasi",
+      "duration": "10 menit",
+      "ringkas": "Di satu sisi sendok wajahmu terbalik, di sisi lain tegak. Geser lilin di depan cermin lengkung untuk tahu sebabnya.",
+      "pola": "sains",
+      "sampul": "gambar/sendok.webp",
+      "skrip": "cahaya",
+      "soal": [
+        [
+          11
+        ]
+      ],
       "blocks": [
         {
-          "type": "example",
-          "title": "Contoh Soal: Menentukan Letak dan Sifat Bayangan Cermin Cekung",
-          "question": "<p>Sebuah lilin setinggi 4 cm diletakkan pada jarak 15 cm di depan cermin cekung yang memiliki jari-jari kelengkungan \\(R = 20\\) cm. Tentukan jarak bayangan (s'), perbesaran bayangan (M), dan tinggi bayangan (h')!</p>",
-          "steps": [
-            "Tentukan jarak fokus cermin cekung: \\(f = \\dfrac{R}{2} = \\dfrac{20}{2} = +10\\) cm. Fokus cermin cekung bernilai positif.",
-            "Gunakan rumus cermin: \\(\\dfrac{1}{f} = \\dfrac{1}{s} + \\dfrac{1}{s'}\\), sehingga \\(\\dfrac{1}{s'} = \\dfrac{1}{f} - \\dfrac{1}{s}\\).",
-            "Masukkan angkanya: \\(\\dfrac{1}{s'} = \\dfrac{1}{10} - \\dfrac{1}{15} = \\dfrac{3 - 2}{30} = \\dfrac{1}{30}\\), sehingga \\(s' = +30\\) cm.",
-            "Hitung perbesarannya: \\(M = \\left|\\dfrac{s'}{s}\\right| = \\dfrac{30}{15} = 2\\) kali.",
-            "Hitung tinggi bayangan: \\(h' = M \\times h = 2 \\times 4 = 8\\) cm.",
-            "Tentukan sifatnya: karena \\(s'\\) positif, bayangan <b>nyata, terbalik, dan diperbesar</b> (terletak di ruang III)."
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Dua sisi sebuah sendok"
+        },
+        {
+          "type": "image",
+          "src": "gambar/sendok.webp",
+          "alt": "Dua sendok mengilap. Pantulan di punggung sendok tegak, pantulan di cekungannya terbalik",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Di punggung sendok, pantulanmu tegak dan kecil. Di sisi cekungnya, pantulanmu terbalik. Padahal logamnya sama.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Apa yang dilakukan lengkungan itu pada cahaya?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Jari didekatkan ke sendok"
+        },
+        {
+          "type": "tebak",
+          "id": "jari",
+          "question": "<p>Jarimu tampak terbalik di sisi cekung sendok. Jari itu lalu didekatkan sampai hampir menyentuh sendok. Pantulannya&nbsp;…</p>",
+          "options": [
+            "tetap terbalik",
+            "berubah menjadi tegak",
+            "hilang"
           ],
-          "answer": "Jarak bayangan adalah 30 cm di depan cermin (nyata, terbalik), dengan perbesaran 2× dan tinggi bayangan 8 cm."
+          "benar": 1,
+          "terbukti": "Ada satu jarak tempat pantulannya berbalik. Cari jarak itu di alat di bawah.",
+          "meleset": "Ada satu jarak tempat pantulannya berbalik menjadi tegak. Cari di alat di bawah, lalu coba dengan sendok sungguhan."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Geser lilinnya",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "lengkung",
+          "title": "Lilin di depan cermin lengkung",
+          "caption": "<p>Titik fokus (F) kedua cermin ini berjarak 10&nbsp;cm dari cerminnya.</p>",
+          "misi": [
+            {
+              "k": "balik",
+              "t": "Di cermin cekung, buat bayangan yang terbalik dan lebih besar"
+            },
+            {
+              "k": "rias",
+              "t": "Di cermin cekung, buat bayangan yang tegak"
+            },
+            {
+              "k": "cembung",
+              "t": "Di cermin cembung, geser lilin dari paling dekat sampai paling jauh"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Mengumpulkan atau menyebarkan"
+        },
+        {
+          "type": "text",
+          "html": "<ul><li><b>Cermin cekung</b> mengumpulkan sinar. Sinar yang sejajar sumbunya dipantulkan ke titik fokus.</li><li><b>Cermin cembung</b> menyebarkan sinar. Sinar pantulnya seolah datang dari titik fokus di belakang cermin.</li></ul>"
+        },
+        {
+          "type": "callout",
+          "variant": "definisi",
+          "title": "Bayangan nyata dan maya",
+          "html": "<ul><li><b>Nyata</b>: sinar pantulnya benar-benar bertemu. Bayangannya bisa ditangkap layar.</li><li><b>Maya</b>: yang bertemu hanya perpanjangan sinarnya. Bayangannya hanya terlihat di dalam cermin.</li></ul>"
+        },
+        {
+          "type": "text",
+          "html": "<table><thead><tr><th>Cermin</th><th>Letak benda</th><th>Bayangannya</th></tr></thead><tbody><tr><td>Cekung</td><td>lebih dekat dari F</td><td>maya, tegak, diperbesar</td></tr><tr><td>Cekung</td><td>di antara F dan 2F</td><td>nyata, terbalik, diperbesar</td></tr><tr><td>Cekung</td><td>lebih jauh dari 2F</td><td>nyata, terbalik, diperkecil</td></tr><tr><td>Cembung</td><td>di mana saja</td><td>maya, tegak, diperkecil</td></tr></tbody></table>"
+        },
+        {
+          "type": "h",
+          "level": 3,
+          "text": "Menghitung letaknya"
+        },
+        {
+          "type": "callout",
+          "variant": "rumus",
+          "title": "Rumus cermin lengkung",
+          "html": "\\[\\frac{1}{f} = \\frac{1}{s} + \\frac{1}{s'} \\qquad M = \\left|\\frac{s'}{s}\\right|\\]\n<p>\\(s\\) jarak benda, \\(s'\\) jarak bayangan, \\(f\\) jarak fokus, \\(M\\) perbesaran. Untuk cermin cembung, \\(f\\) bernilai negatif. Kalau \\(s'\\) negatif, bayangannya maya.</p>"
+        },
+        {
+          "type": "example",
+          "title": "Periksa dengan alat di atas",
+          "question": "<p>Lilin berdiri 15&nbsp;cm di depan cermin cekung yang jarak fokusnya 10&nbsp;cm. Di mana bayangannya, dan berapa kali lebih besar?</p>",
+          "steps": [
+            "\\(\\dfrac{1}{s'} = \\dfrac{1}{10} - \\dfrac{1}{15} = \\dfrac{3 - 2}{30} = \\dfrac{1}{30}\\), jadi \\(s' = 30\\) cm.",
+            "\\(M = \\dfrac{30}{15} = 2\\)."
+          ],
+          "answer": "30&nbsp;cm di depan cermin, terbalik, dan dua kali lebih besar."
+        },
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "Di luar buku",
+          "html": "<p>Rumus ini tidak ada di buku Kelas 8 edisi revisi. Tabelnya sudah cukup untuk menjawab sebagian besar soal, dan rumusnya dipakai kalau gurumu memintanya.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Di dunia nyata",
+          "ikon": "globe",
+          "judul": "Dua cermin, dua tugas"
+        },
+        {
+          "type": "nyata",
+          "items": [
+            {
+              "judul": "Api Olimpiade",
+              "ikon": "api",
+              "html": "<p>Obor Olimpiade dinyalakan di Olympia dengan <a href=\"https://olympics.com/en/news/stage-presentation-lighting-ceremony\">cermin cekung</a>. Cahaya Matahari dikumpulkan di satu titik sampai obornya terbakar.</p>"
+            },
+            {
+              "judul": "Cermin di tikungan sempit",
+              "ikon": "cermin",
+              "html": "<p>Cermin cembung mengecilkan bayangan, sehingga jalan yang terlihat di dalamnya lebih luas. Karena bayangannya kecil, kendaraan di cermin itu sebenarnya lebih dekat daripada kelihatannya.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "title": "Cek Pemahaman",
-          "question": "Cermin cembung yang banyak digunakan sebagai kaca spion kendaraan bermotor selalu menghasilkan bayangan benda yang bersifat ....",
+          "question": "<p>Lampu kecil di dalam senter dipasang tepat di titik fokus cermin cekung. Sinar yang keluar dari senter itu&nbsp;…</p>",
           "options": {
-            "A": "Maya, tegak, dan diperkecil",
-            "B": "Nyata, terbalik, dan diperbesar",
-            "C": "Maya, terbalik, dan sama besar",
-            "D": "Nyata, tegak, dan diperkecil"
+            "A": "berkumpul di satu titik di depan senter",
+            "B": "kurang lebih sejajar",
+            "C": "menyebar ke segala arah",
+            "D": "kembali ke lampunya"
           },
-          "answer": "A",
-          "hint": "Fokus cermin cembung berada di belakang cermin (fokus negatif).",
-          "explanation": "Cermin cembung selalu membiaskan berkas sinar menyebar (divergen) sehingga perpotongan perpanjangan sinar di belakang cermin selalu menghasilkan bayangan maya, tegak, dan diperkecil, memberikan bidang pandang yang jauh lebih luas bagi pengemudi."
+          "answer": "B",
+          "hint": "Balikkan arah sinar yang sejajar sumbu.",
+          "explanation": "Sinar sejajar yang datang ke cermin cekung berkumpul di titik fokus. Kalau arahnya dibalik, sinar dari titik fokus keluar kurang lebih sejajar, sehingga sorotnya jauh."
+        },
+        {
+          "type": "check",
+          "question": "<p>Di cekungan sendok sayur, ujung jarimu tampak terbalik. Letak jari itu&nbsp;…</p>",
+          "options": {
+            "A": "tepat di titik fokus",
+            "B": "lebih dekat daripada titik fokus",
+            "C": "menempel di sendok",
+            "D": "lebih jauh daripada titik fokus"
+          },
+          "answer": "D",
+          "hint": "Lihat tabelnya. Kapan cermin cekung menghasilkan bayangan terbalik?",
+          "explanation": "Cermin cekung menghasilkan bayangan terbalik kalau bendanya lebih jauh daripada titik fokus. Kalau lebih dekat, bayangannya tegak."
+        },
+        {
+          "type": "check",
+          "question": "<p>Sebuah benda berada 6&nbsp;cm di depan cermin cekung yang jarak fokusnya 8&nbsp;cm. Bayangannya&nbsp;…</p>",
+          "options": {
+            "A": "nyata, terbalik, diperbesar",
+            "B": "nyata, terbalik, diperkecil",
+            "C": "maya, tegak, diperbesar",
+            "D": "maya, tegak, diperkecil"
+          },
+          "answer": "C",
+          "hint": "Bandingkan 6&nbsp;cm dengan jarak fokusnya.",
+          "explanation": "Benda lebih dekat daripada titik fokus, jadi bayangannya maya, tegak, dan diperbesar. Cermin rias memakai sifat ini."
         }
       ]
     },
     {
       "id": "pembiasan-hukum-snellius",
-      "title": "Pembiasan Cahaya (Refraksi) dan Indeks Bias Medium",
-      "kind": "latihan",
-      "duration": "4 menit",
+      "title": "Pembiasan Cahaya",
+      "kind": "simulasi",
+      "duration": "10 menit",
+      "ringkas": "Sedotan yang lurus tampak patah di gelas. Tembakkan sinar ke air, kaca, dan intan untuk melihat sebabnya.",
+      "pola": "sains",
+      "sampul": "gambar/sedotan.webp",
+      "skrip": "cahaya",
+      "soal": [
+        [
+          5
+        ]
+      ],
       "blocks": [
         {
-          "type": "example",
-          "title": "Contoh Soal: Pembiasan Cahaya Hukum Snellius dan Sudut Kritis",
-          "question": "<p>Sebekas sinar laser merambat dari dalam air (indeks bias \\(n_1 = 1{,}33\\)) menuju udara (\\(n_2 = 1{,}00\\)). Tentukan besar sudut kritis (\\(\\theta_c\\)) agar terjadi peristiwa pemantulan internal total (total internal reflection)! (sin 48,75° ≈ 0,752)</p>",
-          "steps": [
-            "Definisi Sudut Kritis: Sudut datang dari medium rapat ke renggang yang menghasilkan sudut bias tepat 90° sepanjang batas medium.",
-            "Gunakan Hukum Snellius: n₁ · sin θc = n₂ · sin 90°.",
-            "Substitusikan nilai indeks bias: 1,33 · sin θc = 1,00 · 1  ⇒ sin θc = 1 / 1,33 = 3/4 = 0,75.",
-            "Cari sudut kritis: sin θc = 0,75  ⇒ θc = arcsin(0,75) ≈ 48,75°.",
-            "Interpretasi: Jika sudut datang cahaya melebihi 48,75°, tidak ada cahaya yang dibiaskan ke udara; seluruh sinar dipantulkan sempurna kembali ke dalam air (prinsip kabel serat optik)."
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Sedotan yang tidak patah"
+        },
+        {
+          "type": "image",
+          "src": "gambar/sedotan.webp",
+          "alt": "Sedotan di gelas berisi air, tampak patah tepat di permukaan air",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Angkat sedotannya, dan ia ternyata lurus. Masukkan lagi, dan ia tampak patah tepat di permukaan air.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Apa yang terjadi pada cahaya di permukaan air?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Sedalam apa kolam itu?"
+        },
+        {
+          "type": "tebak",
+          "id": "kolam",
+          "question": "<p>Kamu berdiri di tepi kolam dan melihat bola di dasarnya. Dibanding kedalaman yang sebenarnya, kolam itu tampak&nbsp;…</p>",
+          "options": [
+            "lebih dalam",
+            "lebih dangkal",
+            "sama dalamnya"
           ],
-          "answer": "Sudut kritis pada batas air-udara adalah 48,75°; sudut datang lebih besar akan memicu pemantulan internal total."
+          "benar": 1,
+          "terbukti": "Karena itu kolam yang tampak dangkal bisa berbahaya. Alasannya ada di bawah.",
+          "meleset": "Kolam selalu tampak lebih dangkal dari sebenarnya. Karena itu jangan melompat hanya karena dasarnya kelihatan dekat."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Laser ke air, kaca, dan intan",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "bias",
+          "title": "Laser dan bahan bening",
+          "caption": "<p>Ubah bahan, sudut, dan asal sinarnya.</p>",
+          "misi": [
+            {
+              "k": "lurus",
+              "t": "Buat sinarnya masuk tanpa membelok"
+            },
+            {
+              "k": "intan",
+              "t": "Kirim sinar ke intan dengan sudut datang 40° atau lebih"
+            },
+            {
+              "k": "pantul",
+              "t": "Kirim sinar dari dalam bahan sampai tidak ada yang keluar"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Melambat, lalu membelok"
+        },
+        {
+          "type": "callout",
+          "variant": "definisi",
+          "title": "Pembiasan",
+          "html": "<p>Pembiasan adalah pembelokan cahaya saat berpindah ke bahan lain, karena kelajuannya berubah.</p>\n<ul><li>Ke bahan yang memperlambat cahaya, misalnya udara ke air: sinarnya <b>mendekati</b> garis normal.</li><li>Ke bahan yang mempercepat cahaya, misalnya air ke udara: sinarnya <b>menjauhi</b> garis normal.</li></ul>"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 200\" role=\"img\" aria-label=\"Sinar dari bola di dasar kolam membelok saat keluar ke udara lalu masuk ke mata. Mata mengira sinarnya lurus, sehingga bola tampak lebih dangkal\"><line x1=\"199.6\" y1=\"51.0\" x2=\"199.6\" y2=\"139.0\" stroke=\"var(--muted)\" stroke-width=\"1.5\" stroke-dasharray=\"4 4\" stroke-linecap=\"round\"/><line x1=\"260.0\" y1=\"171.0\" x2=\"199.6\" y2=\"95.0\" stroke=\"var(--w-d)\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><polygon points=\"223.7,125.3 233.8,130.0 226.0,136.2\" fill=\"var(--w-d)\"/><line x1=\"199.6\" y1=\"95.0\" x2=\"103.0\" y2=\"30.0\" stroke=\"var(--w-d)\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><polygon points=\"142.3,56.5 153.4,57.9 147.8,66.2\" fill=\"var(--w-d)\"/><line x1=\"199.6\" y1=\"95.0\" x2=\"260.0\" y2=\"135.7\" stroke=\"var(--w-j)\" stroke-width=\"2.2\" stroke-dasharray=\"5 4\" stroke-linecap=\"round\"/><circle cx=\"260\" cy=\"135.7\" r=\"6.2\" fill=\"none\" stroke=\"var(--w-j)\" stroke-width=\"2.4\" stroke-dasharray=\"3 2.4\"/><text x=\"272\" y=\"140.67132558990738\" text-anchor=\"start\" font-size=\"13.5\" font-weight=\"700\" fill=\"#0a0f2c\">yang tampak</text><text x=\"272\" y=\"164\" text-anchor=\"start\" font-size=\"13.5\" font-weight=\"700\" fill=\"#0a0f2c\">yang asli</text></svg>",
+          "src": "gambar/kolam.webp",
+          "ukuran": [
+            720,
+            400
+          ],
+          "caption": "Otakmu mengira cahaya selalu lurus. Bolanya jadi tampak di ujung garis putus-putus, lebih dangkal dari aslinya."
+        },
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "Catatan buku",
+          "html": "<p>Halaman 152 menyebut garis normal sebagai \"garis vertikal\". Garis normal selalu tegak lurus permukaan. Arahnya vertikal hanya kalau permukaannya mendatar.</p>"
+        },
+        {
+          "type": "callout",
+          "variant": "rumus",
+          "title": "Indeks bias",
+          "html": "\\[n = \\frac{c}{v}\\]\n<p>\\(c\\) adalah laju cahaya di ruang hampa, sekitar 300.000&nbsp;km/s. \\(v\\) adalah laju cahaya di bahan itu.</p>"
+        },
+        {
+          "type": "text",
+          "html": "<table><thead><tr><th>Bahan</th><th>Indeks bias</th><th>Laju cahaya</th></tr></thead><tbody><tr><td>Udara</td><td>1,00</td><td>300.000&nbsp;km/s</td></tr><tr><td>Air</td><td>1,33</td><td>225.000&nbsp;km/s</td></tr><tr><td>Kaca</td><td>1,52</td><td>197.000&nbsp;km/s</td></tr><tr><td>Intan</td><td>2,42</td><td>124.000&nbsp;km/s</td></tr></tbody></table>\n<p>Sumber indeks bias: <a href=\"https://openstax.org/books/physics/pages/16-2-refraction\">OpenStax</a>.</p>"
+        },
+        {
+          "type": "example",
+          "title": "Cahaya di dalam es",
+          "question": "<p>Indeks bias es 1,31. Berapa laju cahaya di dalam es?</p>",
+          "steps": [
+            "Rumusnya dibalik menjadi \\(v = \\dfrac{c}{n}\\).",
+            "\\(v = \\dfrac{300.000}{1{,}31} \\approx 229.000\\) km/s."
+          ],
+          "answer": "sekitar 229.000&nbsp;km/s."
+        },
+        {
+          "type": "h",
+          "level": 3,
+          "text": "Cahaya putih terurai"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 180\" role=\"img\" aria-label=\"Cahaya putih masuk ke prisma lalu terurai menjadi merah, jingga, kuning, hijau, biru, dan ungu. Ungu paling banyak dibelokkan\"><line x1=\"18.0\" y1=\"128.0\" x2=\"154.8\" y2=\"86.2\" stroke=\"#cfd6e6\" stroke-width=\"8\" stroke-linecap=\"round\"/><line x1=\"18.0\" y1=\"128.0\" x2=\"154.8\" y2=\"86.2\" stroke=\"#ffffff\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M154.8 86.2L205.2 86.1L297.2 113.9\" fill=\"none\" stroke=\"#e5342b\" stroke-width=\"3.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M154.8 86.2L205.5 86.7L297.5 119.0\" fill=\"none\" stroke=\"#ef8a1d\" stroke-width=\"3.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M154.8 86.2L205.9 87.3L297.9 124.5\" fill=\"none\" stroke=\"#e9c21a\" stroke-width=\"3.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M154.8 86.2L206.2 87.8L298.2 130.5\" fill=\"none\" stroke=\"#2fa84f\" stroke-width=\"3.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M154.8 86.2L206.5 88.5L298.5 138.3\" fill=\"none\" stroke=\"#2f6fe0\" stroke-width=\"3.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M154.8 86.2L206.9 89.1L298.9 147.4\" fill=\"none\" stroke=\"#8a45d6\" stroke-width=\"3.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"20\" y=\"150\" text-anchor=\"start\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">cahaya putih</text><text x=\"303.1846777925477\" y=\"115.85603864865138\" text-anchor=\"start\" font-size=\"14\" font-weight=\"800\" fill=\"var(--bad)\">merah</text><text x=\"304.88980495756846\" y=\"155.43835852401395\" text-anchor=\"start\" font-size=\"14\" font-weight=\"800\" fill=\"var(--w-r)\">ungu</text></svg>",
+          "src": "gambar/prisma.webp",
+          "ukuran": [
+            720,
+            360
+          ],
+          "caption": "Cahaya putih berisi banyak warna. Ungu paling banyak dibelokkan, merah paling sedikit. Sebarannya digambar lebih lebar dari aslinya."
+        },
+        {
+          "type": "bagian",
+          "nama": "Di dunia nyata",
+          "ikon": "globe",
+          "judul": "Cahaya yang dibelokkan"
+        },
+        {
+          "type": "nyata",
+          "items": [
+            {
+              "judul": "Pelangi",
+              "ikon": "awan-matahari",
+              "html": "<p>Tetes hujan membiaskan, menguraikan, dan <a href=\"https://weather.metoffice.gov.uk/learn-about/weather/optical-effects/rainbows/how-are-rainbows-formed\">memantulkan cahaya Matahari</a>. Karena itu pelangi dicari dengan membelakangi Matahari.</p>"
+            },
+            {
+              "judul": "Internet di dasar laut",
+              "ikon": "globe",
+              "html": "<p><a href=\"https://www.itu.int/en/mediacentre/backgrounders/Pages/submarine-cable-resilience.aspx\">Sekitar 99 persen</a> lalu lintas internet antarnegara lewat kabel bawah laut. Isinya serat kaca. Cahaya terus terpantul di dalamnya, seperti saat tidak ada sinar yang keluar di alat tadi.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "title": "Cek Pemahaman",
-          "question": "Fenomena pemantulan internal total (Total Internal Reflection) HANYA dapat terjadi jika terpenuhi dua syarat, yaitu ....",
+          "question": "<p>Lampu di dasar kolam menyorot miring ke atas. Saat keluar ke udara, sinarnya&nbsp;…</p>",
           "options": {
-            "A": "Sinar merambat dari udara ke kaca dengan sudut datang sembarang",
-            "B": "Indeks bias medium pertama lebih kecil dari indeks bias medium kedua",
-            "C": "Sinar merambat dari medium lebih rapat ke medium kurang rapat (n1 > n2) dan sudut datang lebih besar dari sudut kritis (θ > θc)",
-            "D": "Frekuensi cahaya penyinar berada di luar spektrum tampak"
+            "A": "mendekati garis normal, karena cahaya lebih lambat di udara",
+            "B": "menjauhi garis normal, karena cahaya lebih cepat di udara",
+            "C": "lurus terus, karena berasal dari dalam air",
+            "D": "berhenti di permukaan air"
           },
-          "answer": "C",
-          "hint": "Sinar harus bergerak dari medium berkerapatan optik tinggi ke rendah agar sinar terbiaskan menjauhi garis normal.",
-          "explanation": "Pemantulan total hanya terjadi saat berkas merambat dari medium optik lebih rapat ke medium optik kurang rapat (n₁ > n₂) dan sudut datang melebihi sudut kritis (θ > θ_c), seperti prinsip transmisi data pada serat optik (fiber optic)."
+          "answer": "B",
+          "hint": "Di mana cahaya lebih cepat, di air atau di udara?",
+          "explanation": "Cahaya lebih cepat di udara daripada di air, jadi sinarnya membelok menjauhi garis normal."
+        },
+        {
+          "type": "check",
+          "question": "<p>Laju cahaya di dalam plastik bening 200.000&nbsp;km/s. Indeks bias plastik itu&nbsp;…</p>",
+          "options": {
+            "A": "0,67",
+            "B": "1,33",
+            "C": "2,0",
+            "D": "1,5"
+          },
+          "answer": "D",
+          "hint": "Laju cahaya di ruang hampa 300.000&nbsp;km/s.",
+          "explanation": "\\(n = \\dfrac{c}{v} = \\dfrac{300.000}{200.000} = 1{,}5\\). Angka 0,67 muncul kalau pembagiannya terbalik. Indeks bias bahan bening biasa tidak kurang dari 1."
+        },
+        {
+          "type": "check",
+          "question": "<p>Dari atas perahu, kamu melihat ikan di titik P. Supaya jaringmu mengenai ikan itu, arahkan jaring ke&nbsp;…</p>",
+          "options": {
+            "A": "bawah titik P, karena ikannya lebih dalam dari kelihatannya",
+            "B": "atas titik P, karena ikannya lebih dangkal dari kelihatannya",
+            "C": "tepat titik P, karena cahaya merambat lurus",
+            "D": "mana saja, karena ikannya hanya bayangan"
+          },
+          "answer": "A",
+          "hint": "Ingat bola di dasar kolam.",
+          "explanation": "Cahaya dari ikan membelok saat keluar ke udara, sehingga ikan tampak lebih dangkal dari aslinya. Jadi ikan yang sebenarnya ada di bawah titik P."
         }
       ]
     },
     {
       "id": "lensa-cembung-cekung",
-      "title": "Pembentukan Bayangan pada Lensa Cembung dan Cekung",
+      "title": "Lensa Cembung dan Cekung",
       "kind": "simulasi",
-      "duration": "5 menit",
+      "duration": "12 menit",
+      "ringkas": "Segelas air bisa membalik arah panah. Geser lilin dan layar sampai bayangannya tajam, lalu tutup separuh lensanya.",
+      "pola": "sains",
+      "sampul": "gambar/panah.webp",
+      "skrip": "cahaya",
       "blocks": [
         {
-          "type": "sim",
-          "src": "sim/lensa.html",
-          "title": "Pembentukan bayangan oleh lensa",
-          "height": 480,
-          "caption": "Geser benda mendekati lensa cembung. Kapan bayangan berubah dari nyata terbalik menjadi maya tegak (prinsip lup)? Lalu bandingkan dengan lensa cekung."
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Panah yang berbalik arah"
         },
         {
-          "type": "example",
-          "title": "Contoh Soal: Menghitung Kekuatan Lensa Kacamata Penderita Rabun Dekat (Hipermetropi)",
-          "question": "<p>Pak Budi hanya dapat membaca tulisan buku dengan jelas jika diletakkan paling dekat pada jarak 50 cm di depan matanya (titik dekat PP = 50 cm). Agar Pak Budi dapat membaca nyaman pada jarak normal (Sn = 25 cm), tentukan kekuatan lensa kacamata yang harus digunakannya!</p>",
-          "steps": [
-            "Kenali cacat matanya: pada hipermetropi (rabun dekat), bayangan benda dekat jatuh di belakang retina. Lensa cembung (positif) memajukan bayangan itu.",
-            "Catat datanya: jarak baca yang diinginkan \\(s = 25\\) cm dan titik dekat penderita \\(s' = -50\\) cm. Tandanya negatif karena bayangan dari kacamata bersifat maya di depan mata.",
-            "Gunakan rumus kekuatan lensa kacamata: \\(P = \\dfrac{100}{s} - \\dfrac{100}{\\text{PP}}\\).",
-            "Masukkan angkanya: \\(P = \\dfrac{100}{25} - \\dfrac{100}{50} = 4 - 2 = +2\\) dioptri."
+          "type": "image",
+          "src": "gambar/panah.webp",
+          "alt": "Dua kartu bergambar panah ke kanan. Di belakang gelas berisi air, panahnya tampak menghadap ke kiri",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Kedua kartu bergambar panah ke kanan. Di belakang gelas berisi air, panahnya menghadap ke kiri. Coba sendiri dengan gelas yang bulat dan bening.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Bagaimana air bisa membalik arah panah?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Separuh lensa ditutup"
+        },
+        {
+          "type": "tebak",
+          "id": "tutup",
+          "question": "<p>Lensa cembung membentuk bayangan lilin yang tajam di layar. Separuh lensanya lalu ditutup kertas. Bayangan lilinnya&nbsp;…</p>",
+          "options": [
+            "tinggal separuh",
+            "hilang",
+            "tetap utuh, tetapi lebih redup"
           ],
-          "answer": "Pak Budi harus menggunakan kacamata berlensa cembung dengan kekuatan +2 Dioptri."
+          "benar": 2,
+          "terbukti": "Setiap titik lilin mengirim sinar ke seluruh lensa, jadi separuh lensa pun cukup untuk membentuk bayangan utuh.",
+          "meleset": "Setiap titik lilin mengirim sinar ke seluruh lensa. Separuh lensa cukup untuk membentuk bayangan utuh, hanya cahayanya berkurang. Buktikan di alat di bawah."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Cari bayangan yang tajam",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "lensa",
+          "title": "Lilin, lensa, dan layar",
+          "caption": "<p>Jarak fokus lensa ini 8&nbsp;cm. Kotak di bawah menunjukkan apa yang jatuh di layar.</p>",
+          "misi": [
+            {
+              "k": "tajam",
+              "t": "Geser layar sampai bayangan lilinnya tajam"
+            },
+            {
+              "k": "besar",
+              "t": "Buat bayangan tajam yang lebih besar daripada lilinnya"
+            },
+            {
+              "k": "tutup",
+              "t": "Tutup separuh lensa saat bayangannya tajam"
+            },
+            {
+              "k": "maya",
+              "t": "Dekatkan lilin sampai tidak ada bayangan yang bisa ditangkap layar"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Mengumpulkan atau menyebarkan"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 150\" role=\"img\" aria-label=\"Sinar sejajar masuk ke lensa cembung lalu bertemu di titik fokus. Di lensa cekung, sinarnya menyebar seolah berasal dari titik fokus di depan lensa\"><line x1=\"6.0\" y1=\"75.0\" x2=\"174.0\" y2=\"75.0\" stroke=\"var(--muted)\" stroke-width=\"1.4\" stroke-dasharray=\"4 4\" stroke-linecap=\"round\"/><line x1=\"8.0\" y1=\"41.0\" x2=\"90.0\" y2=\"41.0\" stroke=\"var(--w-d)\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><polygon points=\"49.9,41.0 39.9,46.0 39.9,36.0\" fill=\"var(--w-d)\"/><line x1=\"90.0\" y1=\"41.0\" x2=\"172.0\" y2=\"90.8\" stroke=\"var(--w-d)\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><polygon points=\"127.1,63.5 115.9,62.6 121.1,54.0\" fill=\"var(--w-d)\"/><line x1=\"8.0\" y1=\"75.0\" x2=\"90.0\" y2=\"75.0\" stroke=\"var(--w-d)\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><polygon points=\"49.9,75.0 39.9,80.0 39.9,70.0\" fill=\"var(--w-d)\"/><line x1=\"90.0\" y1=\"75.0\" x2=\"172.0\" y2=\"75.0\" stroke=\"var(--w-d)\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><polygon points=\"127.8,75.0 117.8,80.0 117.8,70.0\" fill=\"var(--w-d)\"/><line x1=\"8.0\" y1=\"109.0\" x2=\"90.0\" y2=\"109.0\" stroke=\"var(--w-d)\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><polygon points=\"49.9,109.0 39.9,114.0 39.9,104.0\" fill=\"var(--w-d)\"/><line x1=\"90.0\" y1=\"109.0\" x2=\"172.0\" y2=\"59.2\" stroke=\"var(--w-d)\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><polygon points=\"127.1,86.5 121.1,96.0 115.9,87.4\" fill=\"var(--w-d)\"/><circle cx=\"146.0\" cy=\"75\" r=\"4.6\" fill=\"var(--ink)\"/><text x=\"146\" y=\"94\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"var(--ink)\">F</text><text x=\"90\" y=\"146\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"var(--ink)\">lensa cembung</text><line x1=\"186.0\" y1=\"75.0\" x2=\"354.0\" y2=\"75.0\" stroke=\"var(--muted)\" stroke-width=\"1.4\" stroke-dasharray=\"4 4\" stroke-linecap=\"round\"/><line x1=\"188.0\" y1=\"41.0\" x2=\"270.0\" y2=\"41.0\" stroke=\"var(--w-d)\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><polygon points=\"229.9,41.0 219.9,46.0 219.9,36.0\" fill=\"var(--w-d)\"/><line x1=\"270.0\" y1=\"41.0\" x2=\"324.0\" y2=\"8.2\" stroke=\"var(--w-d)\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><polygon points=\"306.7,18.7 300.7,28.2 295.5,19.6\" fill=\"var(--w-d)\"/><line x1=\"270.0\" y1=\"41.0\" x2=\"214.0\" y2=\"75.0\" stroke=\"var(--w-j)\" stroke-width=\"1.8\" stroke-dasharray=\"5 4\" stroke-linecap=\"round\"/><line x1=\"188.0\" y1=\"75.0\" x2=\"270.0\" y2=\"75.0\" stroke=\"var(--w-d)\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><polygon points=\"229.9,75.0 219.9,80.0 219.9,70.0\" fill=\"var(--w-d)\"/><line x1=\"270.0\" y1=\"75.0\" x2=\"352.0\" y2=\"75.0\" stroke=\"var(--w-d)\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><polygon points=\"324.2,75.0 314.2,80.0 314.2,70.0\" fill=\"var(--w-d)\"/><line x1=\"188.0\" y1=\"109.0\" x2=\"270.0\" y2=\"109.0\" stroke=\"var(--w-d)\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><polygon points=\"229.9,109.0 219.9,114.0 219.9,104.0\" fill=\"var(--w-d)\"/><line x1=\"270.0\" y1=\"109.0\" x2=\"324.0\" y2=\"141.8\" stroke=\"var(--w-d)\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><polygon points=\"306.7,131.3 295.5,130.4 300.7,121.8\" fill=\"var(--w-d)\"/><line x1=\"270.0\" y1=\"109.0\" x2=\"214.0\" y2=\"75.0\" stroke=\"var(--w-j)\" stroke-width=\"1.8\" stroke-dasharray=\"5 4\" stroke-linecap=\"round\"/><circle cx=\"214.0\" cy=\"75\" r=\"4.6\" fill=\"var(--ink)\"/><text x=\"214\" y=\"94\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"var(--ink)\">F</text><text x=\"248\" y=\"146\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"var(--ink)\">lensa cekung</text></svg>",
+          "src": "gambar/dua-lensa.webp",
+          "ukuran": [
+            720,
+            300
+          ],
+          "caption": "Lensa cembung mengumpulkan sinar di titik fokus. Lensa cekung menyebarkannya seolah dari titik fokus."
+        },
+        {
+          "type": "text",
+          "html": "<p>Gelas bulat berisi air bekerja seperti lensa cembung. Sinar dari ujung kiri dan ujung kanan panah menyilang di belakang gelas, sehingga panahnya terbalik.</p>\n<table><thead><tr><th>Lensa</th><th>Letak benda</th><th>Bayangannya</th></tr></thead><tbody><tr><td>Cembung</td><td>lebih dekat dari F</td><td>maya, tegak, diperbesar</td></tr><tr><td>Cembung</td><td>di antara F dan 2F</td><td>nyata, terbalik, diperbesar</td></tr><tr><td>Cembung</td><td>lebih jauh dari 2F</td><td>nyata, terbalik, diperkecil</td></tr><tr><td>Cekung</td><td>di mana saja</td><td>maya, tegak, diperkecil</td></tr></tbody></table>\n<p>Polanya sama dengan cermin lengkung, tetapi tertukar: yang mengumpulkan cahaya adalah lensa <b>cembung</b> dan cermin <b>cekung</b>.</p>"
+        },
+        {
+          "type": "h",
+          "level": 3,
+          "text": "Menghitung letak bayangan"
+        },
+        {
+          "type": "text",
+          "html": "<p>Rumusnya sama dengan cermin lengkung, \\(\\dfrac{1}{f} = \\dfrac{1}{s} + \\dfrac{1}{s'}\\). Lensa cembung memakai \\(f\\) positif, lensa cekung negatif.</p>"
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Lilin 12&nbsp;cm di depan lensa",
+              "question": "<p>Jarak fokus lensanya 8&nbsp;cm. Di mana layarnya harus dipasang?</p>",
+              "steps": [
+                "<p>\\(\\dfrac{1}{s'} = \\dfrac{1}{8} - \\dfrac{1}{12} = \\dfrac{3 - 2}{24} = \\dfrac{1}{24}\\)</p>",
+                "<p>Jadi \\(s' = 24\\) cm. Bayangannya \\(24 : 12 = 2\\) kali lebih besar.</p>"
+              ]
+            },
+            {
+              "judul": "Lilin digeser ke 24&nbsp;cm",
+              "question": "<p>Lensanya tetap, \\(f = 8\\) cm. Ke mana layarnya harus digeser?</p>",
+              "steps": [
+                "<p>\\(\\dfrac{1}{s'} = \\dfrac{1}{8} - \\dfrac{1}{24} = \\dfrac{3 - 1}{24}\\)</p>",
+                "<p>Pembilangnya [[2]], jadi \\(s' = 24 : 2 =\\) [[12]] cm.</p>",
+                "<p>Perbesarannya \\(12 : 24 =\\) [[0,5]]</p>"
+              ]
+            },
+            {
+              "judul": "Giliranmu",
+              "question": "<p>Gambar kecil di dalam proyektor berjarak 21&nbsp;cm dari lensa. Jarak fokus lensanya 20&nbsp;cm. Berapa jarak layar dari lensa supaya gambarnya tajam?</p>",
+              "jawab": "420",
+              "satuan": "cm",
+              "keliru": [
+                {
+                  "jawab": "20",
+                  "html": "Itu jarak fokusnya. Benda ada di antara F dan 2F, jadi layarnya jauh lebih jauh dari itu."
+                },
+                {
+                  "jawab": "41",
+                  "html": "Jarak tidak dijumlahkan langsung. Yang dikurangkan adalah kebalikannya, \\(\\dfrac{1}{20} - \\dfrac{1}{21}\\)."
+                },
+                {
+                  "jawab": "1",
+                  "html": "Kamu mengurangkan 21 dengan 20. Yang dikurangkan adalah kebalikannya."
+                }
+              ],
+              "bahas": "\\(\\dfrac{1}{s'} = \\dfrac{1}{20} - \\dfrac{1}{21} = \\dfrac{21 - 20}{420} = \\dfrac{1}{420}\\), jadi \\(s' = 420\\) cm atau 4,2&nbsp;m."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Di dunia nyata",
+          "ikon": "globe",
+          "judul": "Lensa seukuran biji pasir"
+        },
+        {
+          "type": "nyata",
+          "items": [
+            {
+              "judul": "Mikroskop dari kertas",
+              "ikon": "kaca-pembesar",
+              "html": "<p>Foldscope adalah mikroskop lipat dari kertas. Biaya bahannya <a href=\"https://everyone.plos.org/2014/06/19/magnifying-power-people\">kurang dari 1 dolar AS</a>, dan lensanya bola kaca yang sangat kecil. Makin lengkung lensanya, makin pendek jarak fokusnya. Perbesarannya bisa lebih dari 2.000 kali.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "title": "Cek Pemahaman",
-          "question": "Seorang penderita rabun jauh (miopi) memiliki titik jauh (Punctum Remotum / PR) sejauh 2 meter (200 cm). Kekuatan kacamata lensa cekung yang dibutuhkannya agar dapat melihat benda di tak hingga dengan jelas adalah ....",
+          "question": "<p>Lensa cembung dipakai untuk memusatkan cahaya Matahari di selembar daun kering. Titik paling terang terbentuk 15&nbsp;cm dari lensa. Jarak fokus lensa itu kira-kira&nbsp;…</p>",
           "options": {
-            "A": "-2 Dioptri",
-            "B": "+0,5 Dioptri",
-            "C": "-1 Dioptri",
-            "D": "-0,5 Dioptri"
+            "A": "7,5&nbsp;cm",
+            "B": "30&nbsp;cm",
+            "C": "15&nbsp;cm",
+            "D": "tidak bisa diketahui"
           },
-          "answer": "D",
-          "hint": "Rumus kacamata miopi: P = -100 / PR (dalam cm).",
-          "explanation": "P = -100 / PR = -100 / 200 = -0,5 Dioptri. Lensa negatif (cekung) menyebarkan berkas cahaya sehingga bayangan benda jauh tepat difokuskan jatuh di retina."
+          "answer": "C",
+          "hint": "Matahari sangat jauh, jadi sinarnya datang hampir sejajar.",
+          "explanation": "Sinar sejajar dikumpulkan lensa cembung di titik fokusnya. Titik paling terang itu adalah titik fokus, jadi jarak fokusnya 15&nbsp;cm. Jangan lakukan tanpa pengawasan, karena daunnya bisa terbakar."
+        },
+        {
+          "type": "check",
+          "question": "<p>Lewat sebuah lensa, tulisan di buku selalu tampak tegak dan lebih kecil, sejauh apa pun lensanya digeser. Lensa itu adalah&nbsp;…</p>",
+          "options": {
+            "A": "lensa cekung",
+            "B": "lensa cembung",
+            "C": "lensa cembung yang separuhnya ditutup",
+            "D": "kaca datar"
+          },
+          "answer": "A",
+          "hint": "Cari di tabel: lensa mana yang bayangannya selalu diperkecil dan tegak?",
+          "explanation": "Hanya lensa cekung yang bayangannya selalu maya, tegak, dan diperkecil. Lensa cembung bisa memperbesar atau membalik, bergantung pada jaraknya."
+        },
+        {
+          "type": "check",
+          "question": "<p>Bayangan lilin di layar tajam, terbalik, dan lebih kecil daripada lilinnya. Letak lilin itu&nbsp;…</p>",
+          "options": {
+            "A": "lebih dekat daripada F",
+            "B": "lebih jauh daripada 2F",
+            "C": "tepat di F",
+            "D": "di antara F dan 2F"
+          },
+          "answer": "B",
+          "hint": "Baris mana di tabel yang cocok dengan ketiga sifat itu?",
+          "explanation": "Bayangan nyata, terbalik, dan diperkecil terbentuk kalau bendanya lebih jauh daripada 2F. Kamera dan mata bekerja dengan cara ini."
         }
       ]
     },
     {
       "id": "mata-alat-optik",
-      "title": "Mata Manusia, Cacat Mata (Miopi, Hipermetropi), dan Alat Optik (Lup, Mikroskop)",
-      "kind": "artikel",
-      "duration": "3 menit",
+      "title": "Mata dan Alat Optik",
+      "kind": "simulasi",
+      "duration": "9 menit",
+      "ringkas": "Papan huruf yang kabur menjadi tajam lewat kacamata. Pasang lensanya dan lihat ke mana cahayanya jatuh.",
+      "pola": "sains",
+      "sampul": "gambar/kacamata.webp",
+      "skrip": "cahaya",
+      "soal": [
+        [
+          6,
+          12,
+          14,
+          16
+        ]
+      ],
       "blocks": [
         {
-          "type": "text",
-          "html": "<table><tr><th>Bagian</th><th>Fungsi</th></tr><tr><td>Kornea</td><td>lapisan bening terdepan, membiaskan cahaya</td></tr><tr><td>Iris dan pupil</td><td>iris (berwarna) mengatur lebar pupil sesuai terang-gelap</td></tr><tr><td>Lensa mata</td><td>memfokuskan bayangan; kecembungannya diatur otot siliar (daya akomodasi)</td></tr><tr><td>Retina</td><td>tempat bayangan terbentuk; sel batang (terang-gelap) dan sel kerucut (warna)</td></tr><tr><td>Saraf optik</td><td>mengirim informasi ke otak</td></tr></table>"
-        },
-        {
-          "type": "text",
-          "html": "<table><tr><th>Konsep</th><th>Inti</th></tr><tr><td>Getaran</td><td>T = t/n, f = n/t, T = 1/f</td></tr><tr><td>Gelombang</td><td>transversal, longitudinal; v = λf</td></tr><tr><td>Bunyi</td><td>perlu medium; infra &lt; 20 Hz &lt; audio &lt; 20.000 Hz &lt; ultra; s = vt/2</td></tr><tr><td>Cahaya</td><td>lurus, dipantulkan, dibiaskan, diuraikan</td></tr><tr><td>Lensa</td><td>cembung mengumpulkan, cekung menyebarkan</td></tr><tr><td>Mata</td><td>miopi–cekung, hipermetropi–cembung, presbiopi–rangkap</td></tr></table>"
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Kabur, lalu tajam"
         },
         {
           "type": "image",
-          "src": "gambar/mata.svg",
-          "alt": "Bagian mata: kornea, pupil, iris, lensa mata, retina, saraf optik",
-          "width": 560,
-          "caption": "Cahaya masuk melalui kornea dan pupil, dibiaskan lensa, lalu jatuh di retina."
+          "src": "gambar/kacamata.webp",
+          "alt": "Papan huruf yang kabur, tetapi tampak tajam lewat lensa kacamata",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
         },
         {
-          "type": "callout",
-          "variant": "awas",
-          "title": "Gangguan penglihatan",
-          "html": "<ul><li><b>Miopi (rabun jauh)</b>: bayangan benda jauh jatuh di depan retina; ditolong lensa cekung.</li><li><b>Hipermetropi (rabun dekat)</b>: bayangan benda dekat jatuh di belakang retina; ditolong lensa cembung.</li><li><b>Presbiopi (mata tua)</b>: daya akomodasi melemah; ditolong kacamata rangkap.</li><li><b>Astigmatisme</b>: kelengkungan kornea tidak rata; ditolong lensa silindris.</li></ul>"
+          "type": "text",
+          "html": "<p>Papan huruf itu tidak berubah. Lewat lensa kacamata, hurufnya mendadak tajam.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Apa yang diperbaiki oleh lensa itu?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Kapan mata bekerja paling keras?"
+        },
+        {
+          "type": "tebak",
+          "id": "otot",
+          "question": "<p>Di dalam mata ada otot yang mengubah tebal lensamu. Kapan otot itu paling banyak bekerja?</p>",
+          "options": [
+            "Saat melihat gunung yang jauh",
+            "Saat membaca layar HP dari dekat",
+            "Saat mata terpejam"
+          ],
+          "benar": 1,
+          "terbukti": "Untuk melihat dekat, otot itu menegang supaya lensa mata lebih cembung.",
+          "meleset": "Untuk melihat dekat, otot itu menegang supaya lensa mata lebih cembung. Saat melihat jauh, otot itu justru rileks."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Pasang kacamata yang tepat",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "kacamata",
+          "title": "Mata dan kacamata",
+          "caption": "<p>Titik merah atau hijau menunjukkan tempat sinarnya bertemu.</p>",
+          "misi": [
+            {
+              "k": "jauh",
+              "t": "Perbaiki mata rabun jauh supaya papan tulisnya tajam"
+            },
+            {
+              "k": "dekat",
+              "t": "Perbaiki mata rabun dekat supaya bukunya tajam"
+            },
+            {
+              "k": "salah",
+              "t": "Pasang kacamata yang keliru, lalu lihat akibatnya"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Dari kornea sampai otak"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 240\" role=\"img\" aria-label=\"Mata dibelah dari samping. Dari depan ke belakang: kornea, pupil di tengah iris, lensa mata dengan otot siliar, retina, bintik buta, dan saraf optik\"><line x1=\"52.6\" y1=\"57.0\" x2=\"65.0\" y2=\"98.0\" stroke=\"var(--ink)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><circle cx=\"65\" cy=\"98\" r=\"3\" fill=\"#0a0f2c\" stroke=\"#fff\" stroke-width=\"1\"/><text x=\"4\" y=\"62\" text-anchor=\"start\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">kornea</text><line x1=\"45.0\" y1=\"119.0\" x2=\"98.0\" y2=\"120.0\" stroke=\"var(--ink)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><circle cx=\"98\" cy=\"120\" r=\"3\" fill=\"#0a0f2c\" stroke=\"#fff\" stroke-width=\"1\"/><text x=\"4\" y=\"124\" text-anchor=\"start\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">pupil</text><line x1=\"37.4\" y1=\"181.0\" x2=\"98.0\" y2=\"150.0\" stroke=\"var(--ink)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><circle cx=\"98\" cy=\"150\" r=\"3\" fill=\"#0a0f2c\" stroke=\"#fff\" stroke-width=\"1\"/><text x=\"4\" y=\"186\" text-anchor=\"start\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">iris</text><line x1=\"95.8\" y1=\"21.0\" x2=\"112.0\" y2=\"54.0\" stroke=\"var(--ink)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><circle cx=\"112\" cy=\"54\" r=\"3\" fill=\"#0a0f2c\" stroke=\"#fff\" stroke-width=\"1\"/><text x=\"40\" y=\"16\" text-anchor=\"start\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">otot siliar</text><line x1=\"307.4\" y1=\"35.0\" x2=\"256.0\" y2=\"84.0\" stroke=\"var(--ink)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><circle cx=\"256\" cy=\"84\" r=\"3\" fill=\"#0a0f2c\" stroke=\"#fff\" stroke-width=\"1\"/><text x=\"356\" y=\"40\" text-anchor=\"end\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">retina</text><line x1=\"269.4\" y1=\"105.0\" x2=\"253.0\" y2=\"145.0\" stroke=\"var(--ink)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><circle cx=\"253\" cy=\"145\" r=\"3\" fill=\"#0a0f2c\" stroke=\"#fff\" stroke-width=\"1\"/><text x=\"356\" y=\"110\" text-anchor=\"end\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">bintik buta</text><line x1=\"314.2\" y1=\"217.0\" x2=\"312.0\" y2=\"172.0\" stroke=\"var(--ink)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><circle cx=\"312\" cy=\"172\" r=\"3\" fill=\"#0a0f2c\" stroke=\"#fff\" stroke-width=\"1\"/><text x=\"356\" y=\"232\" text-anchor=\"end\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">saraf optik</text><line x1=\"150.0\" y1=\"124.0\" x2=\"126.0\" y2=\"122.0\" stroke=\"#0a0f2c\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><circle cx=\"124\" cy=\"122\" r=\"3\" fill=\"#0a0f2c\" stroke=\"#fff\" stroke-width=\"1\"/><text x=\"154\" y=\"129\" text-anchor=\"start\" font-size=\"14\" font-weight=\"700\" fill=\"#0a0f2c\">lensa mata</text></svg>",
+          "src": "gambar/mata-belah.webp",
+          "ukuran": [
+            720,
+            480
+          ],
+          "caption": "Mata dibelah dari samping. Cahaya masuk dari kiri."
+        },
+        {
+          "type": "text",
+          "html": "<table><thead><tr><th>Bagian</th><th>Tugasnya</th></tr></thead><tbody><tr><td>Kornea</td><td>membelokkan cahaya yang masuk</td></tr><tr><td>Iris</td><td>mengatur lebar pupil</td></tr><tr><td>Pupil</td><td>celah tempat cahaya masuk</td></tr><tr><td>Lensa mata</td><td>menajamkan bayangan di retina</td></tr><tr><td>Retina</td><td>mengubah cahaya menjadi sinyal</td></tr><tr><td>Saraf optik</td><td>membawa sinyal ke otak</td></tr></tbody></table>\n<p>Tugas bagian mata dicocokkan dengan <a href=\"https://www.nei.nih.gov/eye-health-information/healthy-vision/how-eyes-work\">National Eye Institute</a>. Kemampuan lensa mata untuk menebal dan menipis disebut <b>daya akomodasi</b>.</p>"
+        },
+        {
+          "type": "h",
+          "level": 3,
+          "text": "Temukan bintik butamu"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 96\" role=\"img\" aria-label=\"Tanda tambah di kiri dan bulatan hitam di kanan\"><rect x=\"1\" y=\"1\" width=\"358\" height=\"94\" rx=\"12\" fill=\"#fff\" stroke=\"var(--line-2)\"/><line x1=\"16.0\" y1=\"48.0\" x2=\"44.0\" y2=\"48.0\" stroke=\"#0a0f2c\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"30.0\" y1=\"34.0\" x2=\"30.0\" y2=\"62.0\" stroke=\"#0a0f2c\" stroke-width=\"5\" stroke-linecap=\"round\"/><circle cx=\"326\" cy=\"48\" r=\"13\" fill=\"#0a0f2c\"/></svg>",
+          "caption": "Tutup mata kiri. Tatap tanda tambah dengan mata kanan, lalu dekatkan layar pelan-pelan dari sejauh lengan. Di satu jarak, bulatannya hilang."
+        },
+        {
+          "type": "text",
+          "html": "<p>Di tempat saraf optik keluar, retina <a href=\"https://staff.washington.edu/chudler/blindspot.html\">tidak punya sel penerima cahaya</a>. Otakmu biasanya mengisi bagian yang kosong itu.</p>"
+        },
+        {
+          "type": "h",
+          "level": 3,
+          "text": "Saat titik temunya meleset"
+        },
+        {
+          "type": "text",
+          "html": "<table><thead><tr><th>Gangguan</th><th>Sinar bertemu</th><th>Lensa kacamata</th></tr></thead><tbody><tr><td>Rabun jauh (miopi)</td><td>di depan retina</td><td>cekung</td></tr><tr><td>Rabun dekat (hipermetropi)</td><td>di belakang retina</td><td>cembung</td></tr><tr><td>Mata tua (presbiopi)</td><td>di belakang retina saat melihat dekat</td><td>cembung untuk membaca</td></tr></tbody></table>"
+        },
+        {
+          "type": "h",
+          "level": 3,
+          "text": "Alat yang menambah kemampuan mata"
+        },
+        {
+          "type": "text",
+          "html": "<ul><li><b>Lup</b>: satu lensa cembung yang memperbesar benda kecil.</li><li><b>Mikroskop</b>: lensa objektif membuat bayangan yang besar, lalu lensa okuler memperbesarnya lagi.</li><li><b>Teleskop</b>: cermin atau lensa yang lebar mengumpulkan cahaya dari benda jauh.</li><li><b>Kamera</b>: lensanya menjatuhkan bayangan terbalik di sensor, mirip mata dan retina.</li></ul>"
         },
         {
           "type": "callout",
           "variant": "info",
-          "title": "Alat optik lain",
-          "html": "<p><b>Kamera</b> bekerja seperti mata: lensa membentuk bayangan nyata terbalik pada sensor. <b>Teleskop</b> sederhana memakai dua lensa cembung: lensa objektif membentuk bayangan benda jauh, lalu diperbesar lensa okuler.</p>"
+          "title": "Catatan buku",
+          "html": "<p>Halaman 159 menyebut kamera menangkap \"pantulan cahaya\" Galaksi Andromeda. Cahaya itu bukan pantulan, karena dipancarkan sendiri oleh bintang-bintangnya. Di halaman 157, bagian yang diberi label \"sel optik\" adalah saraf optik.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Di dunia nyata",
+          "ikon": "globe",
+          "judul": "Melihat lebih jauh, melihat berbeda"
+        },
+        {
+          "type": "nyata",
+          "items": [
+            {
+              "judul": "Teleskop raksasa di Timor",
+              "ikon": "planet",
+              "html": "<p>Teleskop di Gunung Timau, Nusa Tenggara Timur, bercermin 3,8&nbsp;m. Pada <a href=\"https://itb.ac.id/berita/detail/63372/engineering-first-light-teleskop-timau-38-meter-menggunakan-kamera-trioptika-pita-rgi\">27 Maret 2026</a> cahaya dari Bulan dan Jupiter ditangkapnya saat uji pertama.</p>"
+            },
+            {
+              "judul": "Warna yang tidak sama bagi semua orang",
+              "ikon": "dna",
+              "html": "<p>Sel kerucut di retina mengenali warna. Buta warna merah-hijau dialami <a href=\"https://medlineplus.gov/genetics/condition/color-vision-deficiency\">sekitar 1 dari 12 laki-laki</a> keturunan Eropa Utara, tetapi hanya 1 dari 200 perempuan.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Penderita rabun jauh (miopi) dapat ditolong dengan kacamata berlensa ....",
+          "question": "<p>Kamu masuk dari halaman yang terik ke kamar yang gelap. Yang terjadi di matamu adalah&nbsp;…</p>",
           "options": {
-            "A": "cembung",
-            "B": "cekung",
-            "C": "silindris",
-            "D": "rangkap"
+            "A": "lensa mata menipis supaya kamar tampak dekat",
+            "B": "iris melebarkan pupil supaya lebih banyak cahaya masuk",
+            "C": "retina bergeser ke depan",
+            "D": "kornea menutup sebagian"
           },
           "answer": "B",
-          "hint": "Bayangan jatuh di depan retina.",
-          "explanation": "Lensa cekung menyebarkan cahaya sehingga bayangan mundur tepat di retina."
+          "hint": "Bagian mana yang mengatur banyaknya cahaya yang masuk?",
+          "explanation": "Iris mengatur lebar pupil. Di tempat gelap, pupil melebar supaya cahaya yang masuk lebih banyak."
+        },
+        {
+          "type": "check",
+          "question": "<p>Seseorang memakai kacamata berlensa cekung. Tanpa kacamata, benda yang sulit ia lihat dengan jelas adalah&nbsp;…</p>",
+          "options": {
+            "A": "buku di tangannya",
+            "B": "semua benda yang berwarna",
+            "C": "papan pengumuman yang jauh",
+            "D": "benda di samping tubuhnya"
+          },
+          "answer": "C",
+          "hint": "Lensa cekung menyebarkan sinar. Gangguan apa yang memerlukannya?",
+          "explanation": "Lensa cekung memundurkan titik temu sinar ke retina, jadi dipakai untuk rabun jauh. Orang rabun jauh sulit melihat benda yang jauh."
+        },
+        {
+          "type": "check",
+          "question": "<p>Bayangan di retina terbalik, tetapi kita melihat dunia tegak. Sebabnya&nbsp;…</p>",
+          "options": {
+            "A": "lensa mata membalik bayangannya sekali lagi",
+            "B": "retina memutar bayangannya",
+            "C": "cahaya membalik sendiri di saraf optik",
+            "D": "otak yang mengolah sinyal dari retina"
+          },
+          "answer": "D",
+          "hint": "Yang dikirim ke otak bukan gambar, melainkan sinyal.",
+          "explanation": "Retina mengubah bayangan menjadi sinyal listrik. Otak mengolah sinyal itu menjadi penglihatan yang tegak. Tidak ada bagian mata yang membalik bayangannya lagi."
         }
       ]
     },
     {
       "id": "ringkasan-peta-konsep",
-      "title": "Rangkuman Bab & Uji Pemahaman Mandiri",
+      "title": "Rangkuman dan Latihan Campuran",
       "kind": "latihan",
-      "duration": "2 menit",
+      "duration": "9 menit",
+      "ringkas": "Dari ayunan sampai kacamata dalam satu lembar, lalu latihan yang mencampur beberapa pelajaran.",
+      "pola": "rangkuman",
       "blocks": [
         {
-          "type": "callout",
-          "variant": "info",
-          "title": "Konsep Esensial",
-          "html": "<p>Rangkuman optik dan gelombang serta bank soal sinar istimewa.</p>"
+          "type": "bagian",
+          "nama": "Peta konsep",
+          "ikon": "percabangan",
+          "judul": "Satu gagasan, dua kelompok"
         },
         {
           "type": "text",
-          "html": "<p>Setelah menyelesaikan semua pelajaran di bab ini, uji pemahamanmu dengan kuis bab di bawah ini.</p>"
+          "html": "<p>Bunyi dan cahaya kelihatan berbeda, tetapi keduanya sama-sama gelombang.</p>"
+        },
+        {
+          "type": "alur",
+          "title": "Urutan gagasannya",
+          "items": [
+            {
+              "html": "Getaran: gerak bolak-balik yang punya periode dan frekuensi"
+            },
+            {
+              "html": "Gelombang: getaran yang merambat dan membawa energi"
+            },
+            {
+              "html": "Perlu medium atau tidak?",
+              "penting": true
+            }
+          ],
+          "cabang": [
+            "Perlu, misalnya bunyi: memantul menjadi gema, dipakai sonar dan USG",
+            "Tidak perlu, misalnya cahaya: memantul di cermin, membelok di air dan lensa"
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Lembar rangkuman",
+          "ikon": "daftar",
+          "judul": "Satu lembar untuk satu bab",
+          "utama": true
         },
         {
           "type": "cheatsheet",
-          "isMega": false,
-          "title": "Cheat Sheet: Gelombang, Bunyi & Optik Cermin-Lensa",
-          "subtitle": "Rangkuman cepat rambat v = λ·f, resonansi bunyi, hukum pemantulan, dan rumus cermin/lensa.",
-          "html": "\n<div class=\"cs-grid\">\n  <div class=\"cs-box\">\n    <h4>1. Getaran, Gelombang & Bunyi</h4>\n    <p>Frekuensi & Periode: \\[ f = \\frac{n}{t}, \\quad T = \\frac{t}{n} \\implies T = \\frac{1}{f} \\]</p>\n    <p>Cepat Rambat Gelombang: \\[ v = \\lambda \\cdot f = \\frac{\\lambda}{T} \\]</p>\n    <p>Kedalaman Laut dengan Gelombang Ultrasonik: \\[ s = \\frac{v \\cdot t}{2} \\]</p>\n  </div>\n  <div class=\"cs-box\">\n    <h4>2. Cermin & Lensa Tipis</h4>\n    \\[ \\frac{1}{f} = \\frac{1}{s} + \\frac{1}{s'}, \\quad M = \\left|\\frac{s'}{s}\\right| = \\left|\\frac{h'}{h}\\right| \\]\n    <ul>\n      <li>Cermin Cekung / Lensa Cembung (Konvergen): \\(f\\) bernilai positif (\\(+\\)).</li>\n      <li>Cermin Cembung / Lensa Cekung (Divergen): \\(f\\) bernilai negatif (\\(-\\)).</li>\n    </ul>\n  </div>\n</div>\n"
+          "badge": "Lembar rangkuman",
+          "title": "Rangkuman Gelombang dan Cahaya",
+          "subtitle": "Semua yang perlu diingat dari bab ini dalam satu lembar.",
+          "html": "<div class=\"cs-grid\">\n<div class=\"cs-box\"><h4>Getaran</h4>\\[T = \\frac{t}{n} \\qquad f = \\frac{n}{t} = \\frac{1}{T}\\]\n<p>Periode bandul ditentukan panjang talinya, bukan berat bolanya.</p></div>\n<div class=\"cs-box\"><h4>Jenis gelombang</h4><p>Transversal: getarnya tegak lurus arah rambat, punya puncak dan lembah. Longitudinal: getarnya sejajar arah rambat, punya rapatan dan renggangan.</p></div>\n<div class=\"cs-box\"><h4>Cepat rambat</h4>\\[v = \\lambda \\times f = \\frac{\\lambda}{T}\\]\n<p>Cepat rambat ditentukan mediumnya.</p></div>\n<div class=\"cs-box\"><h4>Bunyi</h4><p>Frekuensi menentukan tinggi nada. Amplitudo menentukan kuat bunyi. Manusia mendengar 20 sampai 20.000&nbsp;Hz. Di bawahnya infrasonik, di atasnya ultrasonik.</p></div>\n<div class=\"cs-box\"><h4>Pantulan bunyi</h4>\\[s = \\frac{v \\times t}{2}\\]\n<p>Gema terdengar setelah bunyi asli selesai. Gaung bertumpuk dengan bunyi asli.</p></div>\n<div class=\"cs-box\"><h4>Cahaya dan cermin datar</h4><p>Sudut pantul sama dengan sudut datang, diukur dari garis normal. Bayangannya maya, tegak, sama besar, dan sama jauhnya.</p></div>\n<div class=\"cs-box\"><h4>Yang mengumpulkan cahaya</h4><p>Cermin <b>cekung</b> dan lensa <b>cembung</b>. Bayangannya terbalik kalau benda lebih jauh dari F, tegak dan besar kalau lebih dekat.</p></div>\n<div class=\"cs-box\"><h4>Yang menyebarkan cahaya</h4><p>Cermin <b>cembung</b> dan lensa <b>cekung</b>. Bayangannya selalu maya, tegak, dan diperkecil.</p></div>\n<div class=\"cs-box\"><h4>Pembiasan</h4>\\[n = \\frac{c}{v}\\]\n<p>Cahaya yang melambat mendekati garis normal, yang bertambah cepat menjauhinya.</p></div>\n<div class=\"cs-box\"><h4>Mata</h4><p>Rabun jauh memakai lensa cekung, rabun dekat memakai lensa cembung.</p></div>\n</div>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Kesalahan yang sering terjadi"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Berat bola",
+              "salah": "Bandul yang lebih berat berayun lebih cepat.",
+              "benar": "Periodenya sama, selama panjang talinya sama."
+            },
+            {
+              "judul": "Getaran lebih cepat",
+              "salah": "Kalau frekuensinya naik, gelombangnya lebih cepat sampai.",
+              "benar": "Di medium yang sama cepat rambatnya tetap. Yang berubah panjang gelombangnya."
+            },
+            {
+              "judul": "Jarak dari pantulan",
+              "salah": "Jarak dasar laut sama dengan cepat rambat dikali waktu pantulan.",
+              "benar": "Hasilnya dibagi 2, karena bunyinya pergi lalu kembali."
+            },
+            {
+              "judul": "Sudut datang",
+              "salah": "Sudut datang diukur dari permukaan cermin.",
+              "benar": "Sudut datang diukur dari garis normal."
+            },
+            {
+              "judul": "Menutup separuh lensa",
+              "salah": "Bayangannya tinggal separuh.",
+              "benar": "Bayangannya tetap utuh, hanya lebih redup."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Latihan campuran",
+          "ikon": "papan-cek",
+          "judul": "Gabungkan beberapa pelajaran"
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Bunyi dari kapal",
+              "question": "<p>Sonar memancarkan bunyi 25.000&nbsp;Hz ke laut. Cepat rambatnya 1.500&nbsp;m/s. Berapa panjang gelombangnya?</p>",
+              "steps": [
+                "<p>\\(\\lambda = \\dfrac{v}{f} = \\dfrac{1.500}{25.000} = 0{,}06\\) m.</p>",
+                "<p>Jadi panjang gelombangnya 6&nbsp;cm. Bunyi setinggi itu termasuk ultrasonik.</p>"
+              ]
+            },
+            {
+              "judul": "Pantulannya kembali",
+              "question": "<p>Pantulan bunyi tadi diterima setelah 0,6&nbsp;s. Berapa dalam lautnya?</p>",
+              "steps": [
+                "<p>Jarak pergi dan pulang: \\(1.500 \\times 0{,}6 =\\) [[900]] m.</p>",
+                "<p>Dalam laut: [[450]] m.</p>"
+              ]
+            },
+            {
+              "judul": "Garpu tala di dua tempat",
+              "question": "<p>Garpu tala 680&nbsp;Hz dibunyikan di udara. Cepat rambat bunyinya 340&nbsp;m/s. Berapa panjang gelombangnya dalam cm?</p>",
+              "jawab": "50",
+              "satuan": "cm",
+              "keliru": [
+                {
+                  "jawab": "0,5",
+                  "html": "Itu dalam meter. Yang ditanya dalam cm."
+                },
+                {
+                  "jawab": "2",
+                  "html": "Pembagiannya terbalik. Panjang gelombang adalah cepat rambat dibagi frekuensi."
+                }
+              ],
+              "bahas": "\\(\\lambda = \\dfrac{340}{680} = 0{,}5\\) m \\(= 50\\) cm."
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "question": "<p>Di sebuah kapal, bunyi dari tabrakan terdengar dua kali: pertama lewat badan kapal yang terbuat dari baja, lalu lewat udara. Sebabnya&nbsp;…</p>",
+          "options": {
+            "A": "bunyi merambat lebih cepat di baja daripada di udara",
+            "B": "bunyi di udara berfrekuensi lebih rendah",
+            "C": "baja memantulkan semua bunyi",
+            "D": "bunyi di udara menempuh jarak yang lebih pendek"
+          },
+          "answer": "A",
+          "hint": "Bandingkan cepat rambat bunyi di baja dan di udara.",
+          "explanation": "Bunyi merambat sekitar 5.960&nbsp;m/s di baja dan hanya 343&nbsp;m/s di udara. Jaraknya sama, jadi bunyi lewat baja sampai lebih dulu."
+        },
+        {
+          "type": "check",
+          "question": "<p>Dokter gigi memakai cermin kecil yang membuat gigi tampak tegak dan lebih besar. Cermin itu adalah&nbsp;…</p>",
+          "options": {
+            "A": "cermin datar",
+            "B": "cermin cembung",
+            "C": "cermin cekung, giginya lebih dekat dari titik fokus",
+            "D": "cermin cekung, giginya lebih jauh dari titik fokus"
+          },
+          "answer": "C",
+          "hint": "Bayangannya tegak dan diperbesar. Cermin mana yang bisa?",
+          "explanation": "Hanya cermin cekung yang bisa memperbesar. Bayangannya tegak kalau bendanya lebih dekat dari titik fokus."
+        },
+        {
+          "type": "check",
+          "question": "<p>Di bawah lampu kuning, yang berisi cahaya merah dan hijau, sebuah kaus biru tampak&nbsp;…</p>",
+          "options": {
+            "A": "hampir hitam",
+            "B": "biru",
+            "C": "hijau",
+            "D": "putih"
+          },
+          "answer": "A",
+          "hint": "Warna apa yang bisa dipantulkan kaus biru? Apakah lampunya mengirim warna itu?",
+          "explanation": "Kaus biru hanya memantulkan cahaya biru. Lampu itu tidak mengirim cahaya biru, jadi hampir tidak ada yang dipantulkan."
         },
         {
           "type": "kuis",
-          "text": "20 soal tentang getaran, gelombang, bunyi, sifat cahaya, lensa, mata, dan alat optik. Setiap soal dilengkapi pembahasan."
+          "text": "20 soal tentang getaran, gelombang, bunyi, cahaya, cermin, lensa, dan mata. Setiap soal dilengkapi pembahasan."
         }
       ]
     }

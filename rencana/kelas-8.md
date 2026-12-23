@@ -10,13 +10,13 @@ Matematika didahulukan supaya bahan TKA SMP siap lebih awal ([keputusan 3](nalar
 
 | | Tahap | Bab | Pelajaran | Halaman buku |
 |---|---|---|---:|---|
-| ☑ | 1 | Matematika 1 Bilangan Berpangkat (gambarnya masih pratinjau) | 10 | 1–44 |
-| ☑ | 2 | Matematika 4 Relasi dan Fungsi (gambarnya masih pratinjau) | 9 | 137–206 |
-| ☑ | 2 | Matematika 5 Persamaan Garis Lurus (gambarnya masih pratinjau) | 11 | 207–254 |
-| ☑ | 2 | Matematika 6 Statistika (gambarnya masih pratinjau) | 8 | 255–288 |
-| ☑ | 3 | Matematika 2 Teorema Pythagoras (gambarnya masih pratinjau) | 10 | 45–96 |
-| ☑ | 3 | Matematika 3 Persamaan dan Pertidaksamaan Linear (gambarnya masih pratinjau) | 10 | 97–136 |
-| ☐ | 4 | IPA 5 Gelombang dan Cahaya | 11 | 135–162 |
+| ☑ | 1 | Matematika 1 Bilangan Berpangkat | 10 | 1–44 |
+| ☑ | 2 | Matematika 4 Relasi dan Fungsi | 9 | 137–206 |
+| ☑ | 2 | Matematika 5 Persamaan Garis Lurus | 11 | 207–254 |
+| ☑ | 2 | Matematika 6 Statistika | 8 | 255–288 |
+| ☑ | 3 | Matematika 2 Teorema Pythagoras | 10 | 45–96 |
+| ☑ | 3 | Matematika 3 Persamaan dan Pertidaksamaan Linear | 10 | 97–136 |
+| ☑ | 4 | IPA 5 Gelombang dan Cahaya (gambarnya masih pratinjau) | 11 | 135–162 |
 | ☐ | 4 | IPA 6 Pemisahan Campuran | 10 | 163–190 |
 | ☐ | 4 | IPA 7 Tanah bagi Kehidupan Berkelanjutan | 9 | 191–226 |
 | ☐ | 5 | IPA 1 Sistem Pencernaan dan Peredaran Darah | 10 | 1–48 |
@@ -39,7 +39,7 @@ Ganti ☐ menjadi ☑ saat babnya lolos semua pemeriksaan, dan tulis ✔ di bela
 
 Sepuluh pelajaran, soal, dan hitungannya tetap ([petanya](nalarin-learn.md#7-dua-bab-percontohan)). Yang ditambah: teka-teki pembuka, satu alat di setiap pelajaran, dan contoh bertahap. Simulasi lama `pola-pangkat` (pelajaran 4) dan `skala-semesta` (pelajaran 5) tetap.
 
-**Gambar Blender:** 13 adegan `k8_*` di `contoh/blender/adegan_kelas8.py`. Di cloud baru pratinjaunya. Render akhirnya di laptop: `python3 contoh/blender/render_akhir.py "Kelas8/Matematika/01"`, lalu `node scripts/bangun.js`. Garis bilangan, tangga pangkat, geseran koma, dan simulasi `skala-semesta` tetap digambar kode.
+**Gambar Blender:** 13 adegan `k8_*` di `contoh/blender/adegan_kelas8.py`, sudah dirender ukuran akhir. Garis bilangan, tangga pangkat, geseran koma, dan simulasi `skala-semesta` tetap digambar kode.
 
 ### Matematika 4 · Relasi dan Fungsi
 
@@ -55,7 +55,7 @@ Sepuluh pelajaran, soal, dan hitungannya tetap ([petanya](nalarin-learn.md#7-dua
 | 8 | Fungsi dalam Kehidupan | `penerapan-fungsi-kehidupan` | 12, 17, 18, 19, 20 | Tarif, ongkos kirim, dan pesan sandi yang dibalik |
 | 9 | Rangkuman | `ringkasan-peta-konsep` | – | – |
 
-**Gambar Blender:** 7 adegan di `contoh/blender/adegan_kelas8.py`, baru pratinjau. Render akhirnya di laptop: `python3 contoh/blender/render_akhir.py "Kelas8/Matematika/04"`, lalu `node scripts/bangun.js`.
+**Gambar Blender:** 7 adegan di `contoh/blender/adegan_kelas8.py`, sudah dirender ukuran akhir.
 
 ### Matematika 5 · Persamaan Garis Lurus
 
@@ -73,7 +73,7 @@ Sepuluh pelajaran, soal, dan hitungannya tetap ([petanya](nalarin-learn.md#7-dua
 | 10 | Garis dalam Kehidupan | `penerapan-pgl-kontekstual` | 17, 18, 19, 20 | Arti kemiringan dan titik awal di dunia nyata |
 | 11 | Rangkuman | `ringkasan-peta-konsep` | – | – |
 
-**Gambar Blender:** 7 adegan di `contoh/blender/adegan_kelas8.py`, baru pratinjau. Render akhirnya: `python3 contoh/blender/render_akhir.py "Kelas8/Matematika/05"`, lalu `node scripts/bangun.js`.
+**Gambar Blender:** 7 adegan di `contoh/blender/adegan_kelas8.py`, sudah dirender ukuran akhir.
 
 ### Matematika 6 · Statistika
 
@@ -88,7 +88,7 @@ Sepuluh pelajaran, soal, dan hitungannya tetap ([petanya](nalarin-learn.md#7-dua
 | 7 | Membandingkan Dua Data | `interpretasi-pengambilan-keputusan` | 19, 20 | Pilih pemain dari datanya |
 | 8 | Rangkuman | `ringkasan-peta-konsep` | – | – |
 
-**Gambar Blender:** 4 adegan alat di `adegan_kelas8.py` dan 7 gambar pembuka di `adegan_sampul8.py`, baru pratinjau. Render akhirnya: `python3 contoh/blender/render_akhir.py "Kelas8/Matematika/06"`, lalu `node scripts/bangun.js`.
+**Gambar Blender:** 4 adegan alat di `adegan_kelas8.py` dan 7 gambar pembuka di `adegan_sampul8.py`, sudah dirender ukuran akhir.
 
 **Pola bab:** setiap pelajaran selain rangkuman dibuka dengan gambar pemandangan 1440 x 760 yang juga menjadi `sampul`, dan punya 3 cek pemahaman. Ini mengikuti materi SMA.
 
@@ -130,17 +130,19 @@ Setiap bab IPA punya satu cerita penemuan yang bersumber. Kolom terakhir hanya u
 
 | # | Pelajaran | Alamat | Soal | Pembuka atau alat |
 |---:|---|---|---|---|
-| 1 | Getaran | `getaran-frekuensi-periode` | 1, 7 | Ayunan: apa yang mengubah periodenya? |
-| 2 | Gelombang Transversal dan Longitudinal | `karakteristik-gelombang` | 2 | Simulasi lama `gelombang` |
-| 3 | Cepat Rambat Gelombang | `besaran-kecepatan-gelombang` | 8, 15, 17, 18 | Hitung bukitnya dalam satu detik |
-| 4 | Bunyi | `karakteristik-bunyi` | 3, 19 | Dengarkan nada tinggi dan rendah |
-| 5 | Gema, Gaung, dan Sonar | `pemantulan-bunyi` | 4, 9, 10, 20 | Seberapa dalam laut itu? |
-| 6 | Cahaya, Warna, dan Cermin Datar | `sifat-cahaya-cermin-datar` | 13 | Arahkan sinar ke sasaran lewat cermin |
-| 7 | Cermin Cekung dan Cembung | `cermin-cekung-cembung` | 11 | Dua sisi sendok, dua bayangan |
-| 8 | Pembiasan | `pembiasan-hukum-snellius` | 5 | Pensil patah di gelas |
-| 9 | Lensa | `lensa-cembung-cekung` | – | Simulasi lama `lensa` |
+| 1 | Getaran | `getaran-frekuensi-periode` | 1, 7 | Dua ayunan di taman, lalu bandul: apa yang mengubah periodenya? |
+| 2 | Gelombang Transversal dan Longitudinal | `karakteristik-gelombang` | 2 | Bola di tengah ombak, lalu tali bermanik dan slinki |
+| 3 | Cepat Rambat Gelombang | `besaran-kecepatan-gelombang` | 8, 15, 17, 18 | Kirim gelombang di tali longgar dan tali tegang |
+| 4 | Bunyi | `karakteristik-bunyi` | 3, 19 | Pukul delapan pipa bambu, lalu cari bunyi yang tidak kita dengar |
+| 5 | Gema, Gaung, dan Sonar | `pemantulan-bunyi` | 4, 9, 10, 20 | Petakan dasar laut dengan pantulan bunyi |
+| 6 | Cahaya, Warna, dan Cermin Datar | `sifat-cahaya-cermin-datar` | 13 | Buah di bawah lampu berwarna, lalu sinar laser ke sasaran; **cerita**: dari mana cahaya penglihatan datang |
+| 7 | Cermin Cekung dan Cembung | `cermin-cekung-cembung` | 11 | Dua sisi sendok, lalu geser lilin di depan cermin |
+| 8 | Pembiasan | `pembiasan-hukum-snellius` | 5 | Sedotan patah di gelas, lalu laser ke air, kaca, dan intan |
+| 9 | Lensa | `lensa-cembung-cekung` | – | Panah yang berbalik, lalu lilin, lensa, dan layar |
 | 10 | Mata dan Alat Optik | `mata-alat-optik` | 6, 12, 14, 16 | Pasang kacamata yang tepat |
 | 11 | Rangkuman | `ringkasan-peta-konsep` | – | – |
+
+**Gambar Blender:** 32 gambar dari `contoh/blender/adegan_gelombang8.py`, baru pratinjau. Render akhirnya: `python3 contoh/blender/render_akhir.py "Kelas8/IPA/05"`, lalu `node scripts/bangun.js`.
 
 ### IPA 6 · Pemisahan Campuran
 
