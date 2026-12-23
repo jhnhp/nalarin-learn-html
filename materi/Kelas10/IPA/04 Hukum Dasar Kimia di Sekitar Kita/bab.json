@@ -1,408 +1,1784 @@
 {
   "title": "Hukum Dasar Kimia di Sekitar Kita",
-  "summary": "Ciri reaksi kimia, persamaan reaksi setara, mol, Ar dan Mr, serta hukum kekekalan massa, perbandingan tetap, perbandingan berganda, dan perbandingan volume.",
+  "summary": "Mengenali reaksi kimia, menyetarakan persamaannya, menghitung dengan mol, dan memakai empat hukum dasar tentang massa dan volume.",
   "status": "lengkap",
+  "versi": 2,
   "lessons": [
     {
       "id": "tanda-reaksi-dan-persamaan-kimia",
-      "title": "Ciri-Ciri Reaksi Kimia dan Menuliskan Persamaan Reaksi Kimia",
+      "title": "Tanda-Tanda Reaksi",
       "kind": "simulasi",
-      "duration": "11 menit",
+      "duration": "8 menit",
+      "ringkas": "Empat gelas berisi cairan yang diaduk. Tidak semuanya mengalami reaksi kimia.",
+      "pola": "sains",
+      "sampul": "gambar/empat-gelas.webp",
+      "skrip": "hukum",
+      "soal": [
+        [
+          1
+        ]
+      ],
       "blocks": [
         {
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Mana yang bereaksi?"
+        },
+        {
+          "type": "image",
+          "src": "gambar/empat-gelas.webp",
+          "alt": "Empat gelas: gula di dasar air, tablet berbusa, butiran kuning yang mengendap, dan larutan ungu",
+          "caption": "Ilustrasi. Dari kiri: gula, tablet berbusa, endapan, dan larutan yang berganti warna.",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
+        },
+        {
           "type": "text",
-          "html": "<p><b>Ciri-Ciri Reaksi Kimia dan Menuliskan Persamaan Reaksi Kimia</b>: 4 indikator makroskopis reaksi kimia; reaktan (zat pereaksi) -> produk (zat hasil); wujud zat (s, l, g, aq); hukum tidak terciptanya atom baru.</p>"
+          "html": "<p>Gula di gelas pertama menghilang saat diaduk. Tablet di gelas kedua juga menghilang, sambil berbusa. Keduanya tampak mirip, tetapi hanya satu yang reaksi kimia.</p>"
         },
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Takaran Presisi Obat Parasetamol dan Kantung Udara Mobil",
-          "html": "<p>Saat pabrik farmasi memproduksi jutaan tablet parasetamol per hari, ahli kimia tidak boleh mencampurkan bahan reaktan secara 'kira-kira'. Kelebihan sedikit saja bahan baku dapat menghasilkan produk samping beracun atau pemborosan bernilai miliaran rupiah.</p><p>Begitu pula kantung udara (airbag) mobil yang mengembang dalam 30 milidetik berkat reaksi penguraian senyawa <i>sodium azide</i>. Volume gas nitrogen yang dihasilkan wajib dihitung sangat presisi melalui <b>Stoikiometri Kimia</b> agar airbag tidak kurang mengembang atau meledak terlalu kencang!</p>"
+          "type": "tanya",
+          "html": "<p>Bagaimana cara membedakannya?</p>"
         },
         {
-          "type": "callout",
-          "variant": "sejarah",
-          "title": "Kilas Balik Sejarah: Neraca Tertutup Antoine Lavoisier Membantah Teori Phlogiston",
-          "html": "<div class=\"history-meta\">\n  <span class=\"h-tag\">Tokoh: Antoine Lavoisier, Joseph Proust, & Amedeo Avogadro</span>\n  <span class=\"h-tag\">Tahun: 1789 – 1811 M (Prancis & Italia)</span>\n  <span class=\"h-tag\">Krisis: Industri farmasi dan metalurgi tidak mampu memprediksi berapa gram obat yang terbentuk dari campuran bahan baku tanpa membuang reaktan berlebih secara boros.</span>\n</div>\n<p>Kimiawan Prancis <b>Antoine Lavoisier</b> merancang bejana kaca tertutup rapat dan menggunakan neraca analitik paling presisi di zamannya untuk menimbang reaktan dan produk sebelum dan sesudah pembakaran.</p><p>Lavoisier membuktikan bahwa total massa tidak pernah berkurang atau bertambah: <b>Hukum Kekekalan Massa</b> (<i>'Rien ne se perd, rien ne se crée, tout se transforme'</i>). Pada tahun 1811, <b>Amedeo Avogadro</b> memperkenalkan konsep <b>Mol</b> sebagai jembatan penghubung dunia atom mikroskopis dengan massa gram makroskopis.</p>"
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Yang bisa kembali"
+        },
+        {
+          "type": "tebak",
+          "id": "gula",
+          "question": "<p>Air di gelas gula diuapkan sampai kering. Apa yang tersisa?</p>",
+          "options": [
+            "Tidak ada, gulanya sudah habis",
+            "Gula yang sama",
+            "Zat baru yang tidak manis"
+          ],
+          "benar": 1,
+          "terbukti": "Gulanya hanya tersebar di dalam air. Tidak terbentuk zat baru, jadi itu bukan reaksi kimia.",
+          "meleset": "Gulanya masih ada, hanya tersebar di dalam air. Tidak terbentuk zat baru, jadi itu bukan reaksi kimia."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Cari tandanya",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "gejala",
+          "title": "Tanda apa yang terlihat?",
+          "misi": [
+            {
+              "k": "habis",
+              "t": "Kelompokkan keenam peristiwa"
+            },
+            {
+              "k": "bersih",
+              "t": "Kelompokkan semuanya tanpa salah sekali pun"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Empat tanda reaksi kimia"
         },
         {
           "type": "callout",
           "variant": "definisi",
-          "title": "Definisi Konseptual: Konsep Mol, Massa Molar & Pereaksi Pembatas",
-          "html": "<p><b>Mol:</b> Satuan Sistem Internasional (SI) untuk jumlah zat, di mana 1 mol zat mengandung tepat \\(6{,}022 \\times 10^{23}\\) partikel (Bilangan Avogadro, \\(N_A\\)).</p><p><b>Massa Molar (\\(M_r\\)):</b> Massa satu mol zat dalam satuan gram per mol (g/mol), bernilai sama secara numerik dengan massa molekul relatifnya.</p><p><b>Pereaksi Pembatas:</b> Reaktan yang habis bereaksi terlebih dahulu dalam suatu reaksi kimia, sehingga membatasi jumlah maksimum produk yang dapat terbentuk.</p>"
-        },
-        {
-          "type": "callout",
-          "variant": "rumus",
-          "title": "Formulasi Utama Jembatan Konsep Mol & Pereaksi Pembatas",
-          "html": "<div class=\"fc-display\">\n\\[ n = \\frac{m}{M_r} = \\frac{N}{N_A} = \\frac{V_{\\text{STP}}}{22{,}4} = M \\times V_{\\text{larutan}}, \\qquad \\frac{n_A}{\\text{koef}_A} = \\frac{n_B}{\\text{koef}_B} \\]\n</div>\n<table class=\"var-table\">\n  <thead><tr><th>Simbol</th><th>Besaran / Keterangan</th><th>Satuan / Domain</th></tr></thead>\n  <tbody>\n    <tr><td class=\"sym\"><i>n</i></td><td>Jumlah zat kimia dalam satuan mol</td><td class=\"unit\">\\(\\text{mol}\\)</td></tr>\n    <tr><td class=\"sym\"><i>m</i></td><td>Massa zat dalam gram</td><td class=\"unit\">\\(\\text{gram (g)}\\)</td></tr>\n    <tr><td class=\"sym\">\\(M_r\\)</td><td>Massa molekul relatif zat kimia</td><td class=\"unit\">\\(\\text{g/mol}\\)</td></tr>\n    <tr><td class=\"sym\">\\(N_A\\)</td><td>Bilangan tetapan Avogadro (\\(6{,}022 \\times 10^{23}\\text{ partikel/mol}\\))</td><td class=\"unit\">\\(\\text{mol}^{-1}\\)</td></tr>\n    <tr><td class=\"sym\">\\(V_{\\text{STP}}\\)</td><td>Volume gas pada kondisi Standar (0 deg C, 1 atm)</td><td class=\"unit\">\\(\\text{Liter (L)}\\)</td></tr>\n    <tr><td class=\"sym\"><i>M</i></td><td>Konsentrasi kemolaran larutan (Molaritas)</td><td class=\"unit\">\\(\\text{mol/Liter (M)}\\)</td></tr>\n  </tbody>\n</table>\n<p style=\"margin-top:10px;\"><small><b>Catatan Kunci:</b> Pereaksi pembatas ditentukan dengan membagi mol masing-masing reaktan dengan koefisien reaksinya: reaktan dengan rasio \\(\\frac{\\text{mol}}{\\text{koefisien}}\\) terkecil adalah pereaksi pembatas yang habis duluan.</small></p>"
+          "title": "Reaksi kimia",
+          "html": "<p>Perubahan yang menghasilkan <b>zat baru</b> dengan sifat yang berbeda dari zat semula.</p>"
         },
         {
           "type": "text",
-          "html": "<p><b>Reaksi kimia</b> adalah perubahan yang menghasilkan zat baru dengan sifat berbeda dari zat asalnya. Atom-atom tidak hilang atau berubah jenis; atom hanya disusun ulang (teori atom Dalton).</p>"
+          "html": "<table><thead><tr><th>Tanda</th><th>Contoh</th></tr></thead><tbody><tr><td>Terbentuk gas</td><td>Adonan roti mengembang karena ragi menghasilkan karbon dioksida</td></tr><tr><td>Terbentuk endapan</td><td>Kerak putih di dasar ketel</td></tr><tr><td>Warna berubah</td><td>Besi mengilap menjadi karat cokelat</td></tr><tr><td>Panas atau cahaya berubah</td><td>Kayu terbakar</td></tr></tbody></table>\n<p><b>Endapan</b> adalah padatan tidak larut yang terbentuk dari cairan. Cairannya mula-mula tampak keruh, lalu padatannya turun ke dasar.</p>"
         },
         {
-          "type": "image",
-          "src": "gambar/persamaan-reaksi.svg",
-          "alt": "Bagian-bagian persamaan reaksi: koefisien, indeks, wujud zat, pereaksi, dan hasil reaksi",
-          "width": 600,
-          "caption": "Bagian-bagian persamaan reaksi."
+          "type": "h",
+          "level": 3,
+          "text": "Contoh endapan putih"
         },
         {
-          "type": "callout",
-          "variant": "info",
-          "title": "Mol dan bilangan Avogadro",
-          "html": "<p>1 mol zat mengandung \\(6{,}022\\times10^{23}\\) partikel (bilangan Avogadro), sebanyak atom dalam tepat 12 g karbon-12. Massa 1 mol zat dalam gram sama dengan Ar atau Mr-nya.</p>"
+          "type": "text",
+          "html": "<p>Air kapur adalah larutan kalsium hidroksida, \\(\\mathrm{Ca(OH)_2}\\), yang bening. Kalau bertemu karbon dioksida, terbentuk kalsium karbonat, \\(\\mathrm{CaCO_3}\\), yang putih dan tidak larut:</p>\n\\[\\mathrm{Ca(OH)_2 + CO_2}\\]\n\\[\\rightarrow \\mathrm{CaCO_3 + H_2O}\\]\n<p>Kekeruhan air kapur dipakai untuk menguji ada tidaknya karbon dioksida, misalnya di dalam napas.</p>"
         },
         {
           "type": "callout",
           "variant": "awas",
-          "title": "Catatan buku",
-          "html": "<ul><li>Persamaan fermentasi glukosa di buku tertulis C₆H₁₂O₆ → C₂H₅OH + 2CO₂, yang belum setara. Yang benar: <b>C₆H₁₂O₆ → 2C₂H₅OH + 2CO₂</b>.</li><li>P₂O₅ hasil pembakaran fosfor berwujud padat (s), bukan gas.</li></ul>"
-        },
-        {
-          "type": "sim",
-          "src": "sim/setarakan.html",
-          "title": "Menyetarakan persamaan reaksi",
-          "height": 470,
-          "caption": "Pilih reaksi dan atur koefisiennya sampai semua baris berwarna hijau."
-        },
-        {
-          "type": "sim",
-          "src": "sim/kekekalan-massa.html",
-          "title": "Neraca dan reaksi kimia",
-          "height": 520,
-          "caption": "Bandingkan empat percobaan. Mengapa massa terbaca bisa berkurang atau bertambah, padahal hukum kekekalan massa selalu berlaku?"
-        },
-        {
-          "type": "check",
-          "question": "Pada persamaan setara N₂(g) + 3H₂(g) → 2NH₃(g), angka 3 di depan H₂ menyatakan ....",
-          "options": {
-            "A": "jumlah atom H dalam satu molekul",
-            "B": "jumlah mol (molekul) H₂ yang bereaksi",
-            "C": "massa H₂ dalam gram",
-            "D": "wujud zat"
-          },
-          "answer": "B",
-          "hint": "Itu koefisien, bukan indeks.",
-          "explanation": "Koefisien menyatakan perbandingan jumlah molekul atau mol zat."
+          "title": "Tanda bukan bukti",
+          "html": "<p>Air mendidih juga mengeluarkan gelembung, dan sirop mengubah warna air. Keduanya bukan reaksi kimia. Pastikan ada zat baru, bukan hanya melihat tandanya.</p>"
         },
         {
           "type": "example",
-          "title": "Contoh Terpandu: Pemecahan Masalah Ciri-Ciri Reaksi Kimia dan Menulisk",
-          "question": "<p>Diberikan permasalahan terkait konsep Ciri-Ciri Reaksi Kimia dan Menuliskan Persamaan Reaksi Kimia. Bagaimanakah langkah analisis yang sistematis dan benar untuk memecahkan persoalan ini?</p>",
+          "title": "Contoh soal",
+          "question": "<p>Kawat nikrom di pemanggang roti menyala merah, lalu kembali seperti semula setelah dingin. Apakah ini reaksi kimia?</p>",
           "steps": [
-            "Langkah 1 (Identifikasi Informasi): Tuliskan seluruh besaran atau variabel yang diketahui dari soal dan tetapkan target yang dicari.",
-            "Langkah 2 (Pilih Prinsip / Rumus Kunci): Gunakan persamaan Jembatan Konversi Mol & Penentuan Pereaksi Pembatas yang menghubungkan variabel-variabel tersebut.",
-            "Langkah 3 (Substitusi dan Komputasi): Masukkan nilai-nilai numerik ke dalam persamaan dan lakukan perhitungan aljabar secara cermat.",
-            "Langkah 4 (Evaluasi Fisis / Matematis): Verifikasi kebenaran satuan dan pastikan hasil akhir masuk akal secara logika nalar."
+            "Tandanya ada: panas dan cahaya.",
+            "Setelah dingin kawatnya sama seperti semula, jadi tidak ada zat baru."
           ],
-          "answer": "Dengan menerapkan prinsip dasar Definisi Konseptual: Mol, Massa Molar & Pereaksi Pembatas, solusi diperoleh secara terstruktur dan tepat."
+          "answer": "bukan reaksi kimia."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Peristiwa yang termasuk reaksi kimia dengan tanda terbentuknya gas adalah&nbsp;…</p>",
+          "options": {
+            "A": "air mendidih di panci",
+            "B": "botol minuman bersoda dibuka",
+            "C": "kulit telur berbuih di dalam larutan asam",
+            "D": "balon ditiup sampai mengembang"
+          },
+          "answer": "C",
+          "hint": "Gasnya harus zat yang baru terbentuk.",
+          "explanation": "Kulit telur bereaksi dengan asam dan menghasilkan karbon dioksida. Pada tiga pilihan lain, gasnya sudah ada sebelumnya atau hanya air yang berubah wujud."
+        },
+        {
+          "type": "check",
+          "question": "<p>Larutan perak nitrat yang bening diteteskan ke air garam yang bening. Muncul padatan putih yang turun ke dasar. Tandanya adalah&nbsp;…</p>",
+          "options": {
+            "A": "terbentuk gas",
+            "B": "terbentuk endapan",
+            "C": "terjadi pelelehan",
+            "D": "terjadi pelarutan"
+          },
+          "answer": "B",
+          "hint": "Padatan yang muncul dari dua cairan bening disebut apa?",
+          "explanation": "Padatan putih itu perak klorida, zat baru yang tidak larut. Jadi tandanya terbentuk endapan."
         }
       ]
     },
     {
       "id": "penyetaraan-persamaan-reaksi",
-      "title": "Penyetaraan Persamaan Reaksi Kimia: Metode Inspeksi dan Aljabar",
-      "kind": "latihan",
-      "duration": "2 menit",
+      "title": "Menyetarakan Reaksi",
+      "kind": "simulasi",
+      "duration": "10 menit",
+      "ringkas": "Atom tidak hilang dan tidak muncul begitu saja. Susun molekulnya sampai kedua sisi cocok.",
+      "pola": "sains",
+      "sampul": "gambar/model-reaksi.webp",
+      "skrip": "hukum",
+      "soal": [
+        [
+          2,
+          7,
+          19
+        ]
+      ],
       "blocks": [
         {
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Satu atom oksigen yang hilang"
+        },
+        {
+          "type": "image",
+          "src": "gambar/model-reaksi.webp",
+          "alt": "Model dua molekul hidrogen dan satu molekul oksigen di kiri, dua molekul air di kanan",
+          "caption": "Ilustrasi. Putih hidrogen, merah oksigen.",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
+        },
+        {
           "type": "text",
-          "html": "<p>Persamaan reaksi <b>setara</b> jika jumlah setiap jenis atom di ruas kiri sama dengan ruas kanan. Yang boleh diubah hanya <b>koefisien</b>. Koefisien menyatakan perbandingan jumlah partikel atau mol: pada N₂ + 3H₂ → 2NH₃, 1 mol N₂ bereaksi dengan 3 mol H₂ menghasilkan 2 mol NH₃.</p>"
+          "html": "<p>Hidrogen dan oksigen bereaksi menjadi air. Kalau ditulis apa adanya, di kiri ada dua atom O, tetapi di kanan hanya satu:</p>\n\\[\\mathrm{H_2 + O_2 \\rightarrow H_2O}\\]"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Ke mana perginya satu atom oksigen itu?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Mengubah angkanya"
+        },
+        {
+          "type": "tebak",
+          "id": "ubah-rumus",
+          "question": "<p>Bagaimana cara membetulkan persamaan itu?</p>",
+          "options": [
+            "Ubah \\(\\mathrm{H_2O}\\) menjadi \\(\\mathrm{H_2O_2}\\)",
+            "Tulis angka 2 di depan \\(\\mathrm{H_2O}\\) dan di depan \\(\\mathrm{H_2}\\)",
+            "Hapus satu atom O di kiri"
+          ],
+          "benar": 1,
+          "terbukti": "Angka di depan mengubah banyak molekulnya, bukan jenis zatnya.",
+          "meleset": "Mengubah rumus berarti mengganti zatnya. \\(\\mathrm{H_2O_2}\\) bukan air. Yang boleh diubah hanya angka di depan, yaitu banyak molekulnya."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Samakan jumlah atomnya",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "setara",
+          "title": "Atur koefisiennya",
+          "caption": "<p>Angka di bawah gambar membandingkan jumlah atom kiri dan kanan.</p>",
+          "misi": [
+            {
+              "k": "air",
+              "t": "Setarakan pembentukan air"
+            },
+            {
+              "k": "metana",
+              "t": "Setarakan pembakaran metana"
+            },
+            {
+              "k": "karat",
+              "t": "Setarakan pembentukan karat"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Koefisien dan indeks"
+        },
+        {
+          "type": "text",
+          "html": "<p>Pada \\(\\mathrm{2H_2O}\\), angka 2 di depan disebut <b>koefisien</b>: ada dua molekul air. Angka 2 yang kecil disebut <b>indeks</b>: setiap molekul punya dua atom H.</p>\n<table><thead><tr><th class=\"tengah\">Lambang</th><th>Artinya</th></tr></thead><tbody><tr><td class=\"tengah\">(s)</td><td>padat</td></tr><tr><td class=\"tengah\">(l)</td><td>cair</td></tr><tr><td class=\"tengah\">(g)</td><td>gas</td></tr><tr><td class=\"tengah\">(aq)</td><td>larut dalam air</td></tr></tbody></table>"
+        },
+        {
+          "type": "alur",
+          "title": "Urutan menyetarakan",
+          "items": [
+            {
+              "html": "Tulis rumus semua zat dengan benar"
+            },
+            {
+              "html": "Setarakan unsur yang hanya muncul di satu zat di tiap sisi"
+            },
+            {
+              "html": "Kerjakan H, lalu O paling akhir",
+              "penting": true
+            },
+            {
+              "html": "Kalau ada pecahan, kalikan semuanya"
+            },
+            {
+              "html": "Hitung ulang setiap atom"
+            }
+          ]
         },
         {
           "type": "example",
           "title": "Contoh soal",
-          "question": "<p>Setarakan C₃H₈ + O₂ → CO₂ + H₂O.</p>",
+          "question": "<p>Setarakan pembakaran etana: \\(\\mathrm{C_2H_6 + O_2 \\rightarrow CO_2 + H_2O}\\).</p>",
           "steps": [
-            "Atom C: 3 di kiri → beri koefisien 3 pada CO₂.",
-            "Atom H: 8 di kiri → beri koefisien 4 pada H₂O.",
-            "Atom O di kanan: 3(2) + 4(1) = 10 → koefisien O₂ = 5."
+            "Karbon: 2 di kiri, jadi \\(\\mathrm{2CO_2}\\).",
+            "Hidrogen: 6 di kiri, jadi \\(\\mathrm{3H_2O}\\).",
+            "Oksigen di kanan: \\(2 \\times 2 + 3 = 7\\), jadi \\(\\frac72\\,\\mathrm{O_2}\\).",
+            "Kalikan semuanya dengan 2 supaya tidak ada pecahan."
           ],
-          "answer": "C₃H₈ + 5O₂ → 3CO₂ + 4H₂O"
+          "answer": "\\(\\mathrm{2C_2H_6 + 7O_2 \\rightarrow 4CO_2 + 6H_2O}\\)"
+        },
+        {
+          "type": "h",
+          "level": 3,
+          "text": "Membaca koefisien"
+        },
+        {
+          "type": "text",
+          "html": "<p>Karena molekul terlalu kecil untuk dihitung satu per satu, kimiawan memakai satuan <b>mol</b>. Satu mol adalah sejumlah besar partikel yang sudah disepakati.</p>\n<p>Jadi \\(\\mathrm{2H_2 + O_2 \\rightarrow 2H_2O}\\) bisa dibaca: 2&nbsp;mol hidrogen bereaksi dengan 1&nbsp;mol oksigen menjadi 2&nbsp;mol air. Koefisien <i>tidak</i> menyatakan gram.</p>"
+        },
+        {
+          "type": "example",
+          "title": "Contoh soal",
+          "question": "<p>Setarakan pengolahan bijih besi dengan karbon: \\(\\mathrm{Fe_2O_3 + C \\rightarrow Fe + CO_2}\\).</p>",
+          "steps": [
+            "Oksigen: 3 di kiri dan 2 di kanan. Kelipatan yang sama adalah 6.",
+            "Jadi \\(\\mathrm{2Fe_2O_3}\\) di kiri dan \\(\\mathrm{3CO_2}\\) di kanan.",
+            "Besi di kiri menjadi 4, jadi \\(\\mathrm{4Fe}\\). Karbon di kanan 3, jadi \\(\\mathrm{3C}\\)."
+          ],
+          "answer": "\\(\\mathrm{2Fe_2O_3 + 3C \\rightarrow 4Fe + 3CO_2}\\)"
+        },
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "Catatan buku",
+          "html": "<p>Halaman 141 menulis reaksi dolomit dengan asam tanpa koefisien di depan air, sehingga atom H dan O-nya belum setara. Koefisien air seharusnya 2. Tanah asam juga berarti pH-nya rendah, bukan keasamannya rendah.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Persamaan \\(\\mathrm{Al + Cl_2 \\rightarrow AlCl_3}\\) setara dengan koefisien berturut-turut&nbsp;…</p>",
+          "options": {
+            "A": "1, 3, 2",
+            "B": "2, 2, 3",
+            "C": "1, 1, 1",
+            "D": "2, 3, 2"
+          },
+          "answer": "D",
+          "hint": "Klorin 2 di kiri dan 3 di kanan. Cari kelipatan yang sama.",
+          "explanation": "Dengan 6 atom Cl, perlu \\(\\mathrm{3Cl_2}\\) dan \\(\\mathrm{2AlCl_3}\\). Aluminiumnya menjadi 2."
+        },
+        {
+          "type": "check",
+          "question": "<p>Pada \\(\\mathrm{4Fe + 3O_2 \\rightarrow 2Fe_2O_3}\\), angka 4 menyatakan&nbsp;…</p>",
+          "options": {
+            "A": "4&nbsp;mol besi yang bereaksi",
+            "B": "4 gram besi yang bereaksi",
+            "C": "4 atom besi dalam satu molekul",
+            "D": "nomor atom besi"
+          },
+          "answer": "A",
+          "hint": "Angka itu di depan, jadi koefisien.",
+          "explanation": "Koefisien menyatakan perbandingan banyaknya partikel atau mol, bukan massa."
+        },
+        {
+          "type": "check",
+          "question": "<p>Jumlah atom oksigen pada \\(\\mathrm{3Ca(NO_3)_2}\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "6",
+            "B": "9",
+            "C": "18",
+            "D": "5"
+          },
+          "answer": "C",
+          "hint": "Indeks di luar kurung mengalikan semua yang di dalamnya.",
+          "explanation": "Satu satuan punya \\(3 \\times 2 = 6\\) atom O. Tiga satuan punya \\(3 \\times 6 = 18\\)."
         }
       ]
     },
     {
       "id": "hukum-lavoisier-kekekalan-massa",
-      "title": "Hukum Kekekalan Massa (Lavoisier): Massa Sebelum = Massa Sesudah Reaksi",
-      "kind": "artikel",
-      "duration": "4 menit",
+      "title": "Massa yang Tidak Hilang",
+      "kind": "simulasi",
+      "duration": "11 menit",
+      "ringkas": "Besi yang dibakar menjadi lebih berat, tablet berbusa menjadi lebih ringan. Tutup wadahnya, dan keduanya tetap.",
+      "pola": "sains",
+      "sampul": "gambar/sabut-besi.webp",
+      "skrip": "hukum",
+      "soal": [
+        [
+          3,
+          4,
+          8,
+          13,
+          17
+        ]
+      ],
       "blocks": [
         {
-          "type": "text",
-          "html": "<table><tr><th>Ciri</th><th>Contoh</th></tr><tr><td>Perubahan suhu, panas, atau cahaya</td><td>pembakaran fosfor pada kembang api, pembakaran gas elpiji</td></tr><tr><td>Perubahan warna</td><td>besi berkarat menjadi cokelat kemerahan (Fe₂O₃·xH₂O)</td></tr><tr><td>Terbentuk endapan</td><td>air kapur menjadi keruh putih (CaCO₃) saat ditiup</td></tr><tr><td>Terbentuk gas</td><td>cuka + soda kue menghasilkan gelembung CO₂; fermentasi</td></tr></table>"
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Dibakar, malah lebih berat"
+        },
+        {
+          "type": "image",
+          "src": "gambar/sabut-besi.webp",
+          "alt": "Dua neraca digital: sabut besi 5,0 gram, dan sabut besi yang sudah dibakar 6,4 gram",
+          "caption": "Ilustrasi. Kiri sebelum dibakar, kanan sesudah dibakar. Angkanya contoh.",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
         },
         {
           "type": "text",
-          "html": "<p>Sebelum abad ke-18, ilmuwan memercayai <b>teori flogiston</b> (Becher, Stahl): zat yang terbakar melepaskan \"flogiston\" sehingga sisa pembakarannya lebih ringan. Teori ini runtuh karena <b>logam yang dibakar justru bertambah massanya</b>. Priestley (1774) memanaskan merkuri oksida dan memperoleh gas yang kemudian dinamai <b>oksigen</b> oleh Lavoisier.</p>"
+          "html": "<p>Kertas yang dibakar menjadi abu yang ringan. Sabut besi yang dibakar justru bertambah berat.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Apakah massa bisa muncul dan hilang?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Cerita penemuannya",
+          "ikon": "cerita",
+          "judul": "Runtuhnya flogiston"
+        },
+        {
+          "type": "cerita",
+          "panel": [
+            {
+              "judul": "Abad ke-18 · Teori lama",
+              "src": "gambar/cerita-bejana.webp",
+              "alt": "Bejana kaca tertutup dipanaskan di atas tungku bata berisi bara",
+              "ukuran": [
+                960,
+                640
+              ],
+              "html": "<p>Orang percaya zat yang terbakar melepaskan <i>flogiston</i>, jadi sisanya harus lebih ringan. Teori ini cocok untuk kayu, tetapi logam yang dibakar malah bertambah berat.</p>"
+            },
+            {
+              "judul": "1774 · Paris",
+              "src": "gambar/cerita-neraca.webp",
+              "alt": "Neraca kuningan yang seimbang, dengan bejana tertutup di satu sisi",
+              "ukuran": [
+                960,
+                640
+              ],
+              "html": "<p>Antoine Lavoisier memanaskan timah di dalam bejana tertutup, lalu menimbangnya. Dari percobaan itu ia menyimpulkan bahwa sebagian udara bergabung dengan timah, dan tidak ada apa pun dari api yang masuk.</p>"
+            },
+            {
+              "judul": "1789 · Kimia baru",
+              "src": "gambar/cerita-buku.webp",
+              "alt": "Buku terbuka dengan gambar bejana, pena bulu, dan lilin",
+              "ukuran": [
+                960,
+                640
+              ],
+              "html": "<p>Bagian udara yang bergabung itu ia namai <b>oksigen</b>. Dalam bukunya, <i>Traité Élémentaire de Chimie</i>, pembakaran dijelaskan sebagai penggabungan dengan oksigen, tanpa flogiston.</p>"
+            }
+          ],
+          "sumber": "Sumber: <a href=\"https://web.lemoyne.edu/GIUNTA/classicalcs/lavoisiernote.html\">arsip Le Moyne College</a>, <a href=\"https://www.sciencehistory.org/education/scientific-biographies/antoine-laurent-lavoisier/\">Science History Institute</a>, dan <a href=\"https://en.wikipedia.org/wiki/Phlogiston_theory\">Wikipedia</a>."
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Di dalam wadah tertutup"
+        },
+        {
+          "type": "tebak",
+          "id": "wadah-tertutup",
+          "question": "<p>Tablet berbusa dilarutkan di stoples yang tertutup rapat. Setelah busanya habis, massa seluruhnya&nbsp;…</p>",
+          "options": [
+            "berkurang, karena tabletnya habis",
+            "tetap",
+            "bertambah, karena ada gas baru"
+          ],
+          "benar": 1,
+          "terbukti": "Gasnya terkurung, jadi semua atomnya masih ikut tertimbang.",
+          "meleset": "Tabletnya berubah menjadi zat lain, tetapi semua atomnya masih di dalam stoples. Jadi massanya tetap."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Terbuka atau tertutup",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "wadah",
+          "title": "Timbang sebelum dan sesudah",
+          "caption": "<p>Massanya angka contoh.</p>",
+          "misi": [
+            {
+              "k": "naik",
+              "t": "Buat massanya bertambah"
+            },
+            {
+              "k": "turun",
+              "t": "Buat massanya berkurang"
+            },
+            {
+              "k": "tetap",
+              "t": "Buat massanya tetap pada kedua reaksi"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Hukum kekekalan massa"
         },
         {
           "type": "callout",
-          "variant": "awas",
-          "title": "Catatan buku",
-          "html": "<p>Buku menyebut Boyle meminta rekannya, Lomonosov, mengulangi percobaannya. Ini tidak mungkin: Boyle wafat tahun 1691, sedangkan Lomonosov lahir tahun 1711. Lomonosov (1756) memanaskan logam dalam wadah tertutup dan menunjukkan massanya tetap, sejalan dengan temuan Lavoisier kemudian.</p>"
+          "variant": "rumus",
+          "title": "Hukum Lavoisier",
+          "html": "\\[m_{\\text{sebelum}} = m_{\\text{sesudah}}\\]\n<p>Massa semua zat sebelum reaksi sama dengan massa semua zat sesudah reaksi, asalkan tidak ada yang masuk atau keluar.</p>"
         },
         {
-          "type": "callout",
-          "variant": "awas",
-          "title": "Kesalahan yang sering terjadi",
-          "html": "<ul><li>Mengubah indeks rumus kimia saat menyetarakan reaksi.</li><li>Menganggap massa berkurang pada reaksi yang melepaskan gas di wadah terbuka sebagai pelanggaran hukum kekekalan massa.</li><li>Menerapkan hukum Gay-Lussac pada zat cair atau padat.</li></ul>"
+          "type": "text",
+          "html": "<p>Alasannya sederhana: pada reaksi kimia, atom hanya berganti pasangan. Tidak ada atom yang dibuat atau dimusnahkan.</p>\n<table><thead><tr><th>Di wadah terbuka</th><th>Yang terbaca</th><th>Sebabnya</th></tr></thead><tbody><tr><td>Logam dibakar</td><td>Massa bertambah</td><td>Oksigen dari udara ikut bergabung</td></tr><tr><td>Reaksi yang menghasilkan gas</td><td>Massa berkurang</td><td>Gasnya keluar ke udara</td></tr></tbody></table>\n<p>Hukumnya tetap berlaku di wadah terbuka. Hanya saja, sebagian zatnya tidak ikut tertimbang.</p>"
         },
         {
           "type": "example",
           "title": "Contoh soal",
-          "question": "<p>10 g serbuk Zn dipanaskan dengan 2 g serbuk S, terbentuk 6,08 g ZnS dan sisa Zn 5,92 g. Buktikan hukum kekekalan massa.</p>",
+          "question": "<p>Sebanyak 5,4&nbsp;g aluminium dibakar sempurna dan menghasilkan 10,2&nbsp;g aluminium oksida. Berapa massa oksigen yang bereaksi?</p>",
           "steps": [
-            "Zn yang bereaksi = 10 − 5,92 = 4,08 g.",
-            "Massa sebelum (yang bereaksi) = 4,08 + 2 = 6,08 g = massa ZnS."
+            "Massa sebelum sama dengan massa sesudah: aluminium ditambah oksigen sama dengan 10,2&nbsp;g.",
+            "Oksigen: \\(10{,}2 - 5{,}4 = 4{,}8\\) g."
           ],
-          "answer": "terbukti"
+          "answer": "4,8&nbsp;g"
+        },
+        {
+          "type": "example",
+          "title": "Contoh soal",
+          "question": "<p>Sebanyak 84&nbsp;g soda kue dipanaskan di wadah terbuka sampai massanya tidak berubah lagi. Padatan yang tersisa 53&nbsp;g. Berapa massa gas dan uap yang lepas?</p>",
+          "steps": [
+            "Yang tidak ada lagi di wadah sudah keluar ke udara.",
+            "Massanya \\(84 - 53 = 31\\) g."
+          ],
+          "answer": "31&nbsp;g. Massa itu tidak musnah, hanya pindah ke udara."
+        },
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "Catatan buku",
+          "html": "<p>Halaman 123 menulis bahwa Robert Boyle membakar magnesium lalu meminta Mikhail Lomonosov mengulanginya. Boyle wafat sebelum Lomonosov lahir, dan logam magnesium baru dipisahkan pada <a href=\"https://en.wikipedia.org/wiki/Magnesium\">1808</a>. Lomonosov mengulang percobaan Boyle sendiri, pada <a href=\"https://en.wikipedia.org/wiki/Conservation_of_mass\">1756</a>.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Teori flogiston dipatahkan karena ternyata ....",
+          "question": "<p>Lilin 20&nbsp;g dibakar di ruang terbuka sampai tersisa 12&nbsp;g. Penjelasan yang tepat adalah&nbsp;…</p>",
           "options": {
-            "A": "massa logam berkurang setelah dibakar",
-            "B": "pembakaran tidak memerlukan udara",
-            "C": "abu kayu lebih ringan dari kayu",
-            "D": "massa logam bertambah setelah dibakar karena bergabung dengan oksigen"
+            "A": "8&nbsp;g lilin musnah menjadi cahaya",
+            "B": "8&nbsp;g lilin berubah menjadi panas",
+            "C": "hukum kekekalan massa tidak berlaku untuk lilin",
+            "D": "lilinnya berubah menjadi gas yang keluar ke udara"
           },
           "answer": "D",
-          "hint": "Lavoisier menimbang dengan teliti.",
-          "explanation": "Logam bergabung dengan oksigen dari udara sehingga massanya bertambah."
+          "hint": "Hasil pembakaran lilin adalah karbon dioksida dan uap air.",
+          "explanation": "Kedua gas itu tidak ikut tertimbang. Kalau semua gasnya ditampung, massanya malah lebih dari 8&nbsp;g, karena ditambah oksigen dari udara."
         },
         {
           "type": "check",
-          "question": "Massa 0,5 mol glukosa (Mr = 180) adalah ....",
+          "question": "<p>Sebanyak 6&nbsp;g karbon bereaksi habis dengan oksigen menjadi 22&nbsp;g karbon dioksida. Massa oksigen yang bereaksi adalah&nbsp;…</p>",
           "options": {
-            "A": "45 g",
-            "B": "180 g",
-            "C": "90 g",
-            "D": "360 g"
+            "A": "16&nbsp;g",
+            "B": "22&nbsp;g",
+            "C": "28&nbsp;g",
+            "D": "6&nbsp;g"
+          },
+          "answer": "A",
+          "hint": "Massa hasil sama dengan jumlah massa bahan.",
+          "explanation": "\\(22 - 6 = 16\\) g. Jawaban 28&nbsp;g muncul kalau keduanya dijumlahkan."
+        },
+        {
+          "type": "check",
+          "question": "<p>Pengamatan yang tidak bisa dijelaskan teori flogiston adalah&nbsp;…</p>",
+          "options": {
+            "A": "kayu yang terbakar menjadi abu yang ringan",
+            "B": "lilin yang habis setelah menyala lama",
+            "C": "tembaga yang bertambah berat setelah dibakar",
+            "D": "api yang padam di wadah tertutup"
           },
           "answer": "C",
-          "hint": "massa = mol × Mr.",
-          "explanation": "0,5 × 180 = 90 g."
+          "hint": "Menurut teori itu, pembakaran selalu melepaskan sesuatu.",
+          "explanation": "Kalau ada yang dilepaskan, massanya harus berkurang. Tembaga bertambah berat karena bergabung dengan oksigen."
         }
       ]
     },
     {
       "id": "massa-atom-relatif-ar-mr",
-      "title": "Konsep Massa Atom Relatif (Ar) dan Massa Molekul Relatif (Mr)",
-      "kind": "latihan",
-      "duration": "2 menit",
+      "title": "Massa Atom, Molekul, dan Mol",
+      "kind": "simulasi",
+      "duration": "13 menit",
+      "ringkas": "Penjual paku tidak menghitung satu per satu. Kimiawan memakai cara yang sama untuk atom.",
+      "pola": "sains",
+      "sampul": "gambar/paku.webp",
+      "skrip": "hukum",
+      "soal": [
+        [
+          6,
+          14,
+          15
+        ]
+      ],
       "blocks": [
         {
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Menghitung tanpa menghitung"
+        },
+        {
+          "type": "image",
+          "src": "gambar/paku.webp",
+          "alt": "Stoples berisi paku di atas neraca digital yang menunjukkan 600 gram",
+          "caption": "Ilustrasi.",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
+        },
+        {
           "type": "text",
-          "html": "<p><b>Massa atom relatif (Ar)</b> adalah massa satu atom dibandingkan dengan 1/12 massa atom C-12. <b>Massa molekul relatif (Mr)</b> adalah jumlah Ar semua atom dalam rumus.</p>"
+          "html": "<p>Kamu butuh 300 paku. Penjualnya tahu satu paku 2&nbsp;g, jadi ia cukup menimbang 600&nbsp;g. Tidak ada yang dihitung satu per satu.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Bisakah atom, yang jauh lebih kecil, dihitung dengan cara yang sama?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Sama banyak, sama berat?"
+        },
+        {
+          "type": "tebak",
+          "id": "sama-banyak",
+          "question": "<p>Satu mol karbon dan satu mol besi berisi atom yang sama banyak. Massanya&nbsp;…</p>",
+          "options": [
+            "sama",
+            "berbeda, besi lebih berat",
+            "berbeda, karbon lebih berat"
+          ],
+          "benar": 1,
+          "terbukti": "Satu atom besi lebih berat daripada satu atom karbon, seperti sekotak baut dan sekotak paku yang isinya sama banyak.",
+          "meleset": "Banyaknya sama, tetapi satu atom besi lebih berat daripada satu atom karbon. Bayangkan sekotak baut dan sekotak paku yang isinya sama banyak."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Susun molekul, lalu timbang",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "mr",
+          "title": "Berapa massa satu molekul?",
+          "misi": [
+            {
+              "k": "air",
+              "t": "Susun molekul air"
+            },
+            {
+              "k": "karbon",
+              "t": "Susun molekul karbon dioksida"
+            },
+            {
+              "k": "amonia",
+              "t": "Susun molekul amonia: satu N dan tiga H"
+            }
+          ]
+        },
+        {
+          "type": "alat",
+          "nama": "mol",
+          "title": "Berapa gram satu mol?",
+          "misi": [
+            {
+              "k": "karbon",
+              "t": "Timbang 0,5&nbsp;mol karbon"
+            },
+            {
+              "k": "air",
+              "t": "Timbang 54&nbsp;g air"
+            },
+            {
+              "k": "garam",
+              "t": "Timbang 117&nbsp;g garam dapur"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Dari atom sampai gram"
+        },
+        {
+          "type": "text",
+          "html": "<p>Massa satu atom terlalu kecil untuk ditulis dalam gram. Jadi massanya dibandingkan dengan \\(\\frac{1}{12}\\) massa atom karbon-12. Hasilnya disebut <b>massa atom relatif</b>, \\(A_r\\), tanpa satuan.</p>"
         },
         {
           "type": "callout",
-          "variant": "info",
-          "title": "Konsep Esensial",
-          "html": "<p>Standar pembanding 1/12 massa atom isotop C-12; menjumlahkan Ar unsur-unsur pembentuk molekul/senyawa.</p>"
+          "variant": "rumus",
+          "title": "Massa molekul relatif",
+          "html": "\\[M_r = \\text{jumlah semua } A_r\\]\n<p>\\(M_r\\) adalah jumlah \\(A_r\\) semua atom di dalam rumus kimianya.</p>"
         },
         {
           "type": "example",
-          "title": "Contoh Soal: Pembuktian Hukum Perbandingan Tetap (Proust)",
-          "question": "<p>Dalam senyawa magnesium oksida (MgO), perbandingan massa magnesium dan oksigen adalah selalu 3 : 2. Jika 18 gram magnesium direaksikan dengan 16 gram gas oksigen, tentukan massa magnesium oksida yang terbentuk dan massa zat yang tersisa!</p>",
+          "title": "Contoh soal",
+          "question": "<p>Tentukan \\(M_r\\) kalsium hidroksida, \\(\\mathrm{Ca(OH)_2}\\). Diketahui \\(A_r\\) Ca 40, O 16, dan H 1.</p>",
           "steps": [
-            "Tentukan perbandingan massa tetap Mg : O = 3 : 2.",
-            "Uji ketersediaan reaktan:\n- Jika semua 18 gram Mg bereaksi, dibutuhkan Oksigen = (2/3) × 18 g = 12 gram. Oksigen tersedia 16 g (CUKUP, sisa 16 - 12 = 4 g).\n- Maka Magnesium bertindak sebagai pereaksi pembatas (habis bereaksi).",
-            "Hitung massa magnesium oksida (MgO) terbentuk: Massa MgO = Massa Mg bereaksi + Massa O bereaksi = 18 g + 12 g = 30 gram.",
-            "Hitung sisa pereaksi: Massa gas oksigen tersisa = 16 g - 12 g = 4 gram."
+            "Atomnya: 1 Ca, 2 O, dan 2 H.",
+            "\\(40 + 2 \\times 16 + 2 \\times 1 = 74\\)."
           ],
-          "answer": "Terbentuk 30 gram magnesium oksida (MgO) dan tersisa 4 gram gas oksigen."
+          "answer": "74"
+        },
+        {
+          "type": "h",
+          "level": 3,
+          "text": "Mol"
+        },
+        {
+          "type": "text",
+          "html": "<p><b>Satu mol</b> berisi kira-kira \\(6{,}02 \\times 10^{23}\\) partikel, yang disebut bilangan Avogadro. Angka ini dipilih supaya massa satu mol, dalam gram, sama dengan \\(A_r\\) atau \\(M_r\\)-nya.</p>"
+        },
+        {
+          "type": "callout",
+          "variant": "rumus",
+          "title": "Massa dan mol",
+          "html": "\\[m = n \\times M_r\\]\n<p>\\(m\\) massa dalam gram dan \\(n\\) banyaknya mol. Untuk unsur, pakai \\(A_r\\).</p>"
+        },
+        {
+          "type": "example",
+          "title": "Contoh soal",
+          "question": "<p>Berapa massa 0,25&nbsp;mol natrium hidroksida, \\(\\mathrm{NaOH}\\)? \\(A_r\\) Na 23, O 16, H 1.</p>",
+          "steps": [
+            "\\(M_r = 23 + 16 + 1 = 40\\).",
+            "\\(m = 0{,}25 \\times 40 = 10\\) g."
+          ],
+          "answer": "10&nbsp;g"
+        },
+        {
+          "type": "h",
+          "level": 3,
+          "text": "Bagian unsur di dalam senyawa"
+        },
+        {
+          "type": "text",
+          "html": "<p>Dari \\(M_r\\) juga terlihat berapa bagian massa sebuah unsur. Pada air, oksigennya \\(\\frac{16}{18}\\) bagian dari massanya.</p>"
+        },
+        {
+          "type": "example",
+          "title": "Contoh soal",
+          "question": "<p>Bijih besi 200&nbsp;g mengandung 60% \\(\\mathrm{Fe_2O_3}\\), dan sisanya batuan tanpa besi. Berapa massa besinya? \\(A_r\\) Fe 56, O 16.</p>",
+          "steps": [
+            "Massa \\(\\mathrm{Fe_2O_3}\\): \\(0{,}60 \\times 200 = 120\\) g.",
+            "\\(M_r = 2 \\times 56 + 3 \\times 16 = 160\\). Bagian besinya \\(\\dfrac{112}{160}\\).",
+            "Massa besi: \\(\\dfrac{112}{160} \\times 120 = 84\\) g."
+          ],
+          "answer": "84&nbsp;g"
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>\\(M_r\\) amonium sulfat, \\(\\mathrm{(NH_4)_2SO_4}\\), adalah&nbsp;… (\\(A_r\\) N 14, H 1, S 32, O 16)</p>",
+          "options": {
+            "A": "114",
+            "B": "118",
+            "C": "132",
+            "D": "146"
+          },
+          "answer": "C",
+          "hint": "Indeks 2 di luar kurung berlaku untuk N dan H.",
+          "explanation": "\\(2 \\times 14 + 8 \\times 1 + 32 + 4 \\times 16 = 132\\). Jawaban 118 muncul kalau hanya satu N yang dihitung."
+        },
+        {
+          "type": "check",
+          "question": "<p>Massa 1,5&nbsp;mol gas oksigen, \\(\\mathrm{O_2}\\), adalah&nbsp;… (\\(A_r\\) O 16)</p>",
+          "options": {
+            "A": "48&nbsp;g",
+            "B": "24&nbsp;g",
+            "C": "32&nbsp;g",
+            "D": "21,3&nbsp;g"
+          },
+          "answer": "A",
+          "hint": "Satu molekul oksigen terdiri dari dua atom.",
+          "explanation": "\\(M_r = 32\\), jadi \\(1{,}5 \\times 32 = 48\\) g. Jawaban 24&nbsp;g memakai \\(A_r\\) satu atom saja."
+        },
+        {
+          "type": "check",
+          "question": "<p>Pupuk urea, \\(\\mathrm{CO(NH_2)_2}\\), punya \\(M_r\\) 60. Massa nitrogen di dalam 30&nbsp;kg urea murni adalah&nbsp;… (\\(A_r\\) N 14)</p>",
+          "options": {
+            "A": "7&nbsp;kg",
+            "B": "28&nbsp;kg",
+            "C": "15&nbsp;kg",
+            "D": "14&nbsp;kg"
+          },
+          "answer": "D",
+          "hint": "Satu molekul urea punya dua atom N.",
+          "explanation": "Bagian nitrogennya \\(\\dfrac{28}{60}\\), jadi \\(\\dfrac{28}{60} \\times 30 = 14\\) kg. Jawaban 7&nbsp;kg menghitung satu atom N saja."
         }
       ]
     },
     {
       "id": "hukum-proust-perbandingan-tetap",
-      "title": "Hukum Perbandingan Tetap (Proust): Komposisi Massa Unsur Selalu Konstan",
+      "title": "Perbandingan Tetap",
       "kind": "simulasi",
-      "duration": "7 menit",
+      "duration": "11 menit",
+      "ringkas": "Besi dan belerang punya resep yang tidak bisa ditawar. Kelebihan bahan hanya menjadi sisa.",
+      "pola": "sains",
+      "sampul": "gambar/besi-belerang.webp",
+      "skrip": "hukum",
+      "soal": [
+        [
+          9,
+          10
+        ]
+      ],
       "blocks": [
         {
-          "type": "sim",
-          "src": "sim/perbandingan.html",
-          "title": "Perbandingan tetap dan pereaksi pembatas",
-          "height": 500,
-          "caption": "Ubah massa pereaksi. Pereaksi mana yang habis lebih dulu? Coba pilih juga reaksi gas (Gay-Lussac)."
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Resep yang tidak bisa ditawar"
+        },
+        {
+          "type": "image",
+          "src": "gambar/besi-belerang.webp",
+          "alt": "Tiga cawan: serbuk besi abu-abu, serbuk belerang kuning, dan hasilnya yang hitam",
+          "caption": "Ilustrasi. Besi ditambah belerang menjadi besi(II) sulfida.",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Untuk membuat teh yang lebih manis, kamu tinggal menambah gula. Untuk membuat senyawa, tidak bisa begitu.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Apa yang terjadi kalau salah satu bahannya kebanyakan?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Belerangnya ditambah"
+        },
+        {
+          "type": "tebak",
+          "id": "lebih-belerang",
+          "question": "<p>Besi 7&nbsp;g tepat habis dengan belerang 4&nbsp;g. Kalau belerangnya 10&nbsp;g dan besinya tetap 7&nbsp;g, hasilnya&nbsp;…</p>",
+          "options": [
+            "17&nbsp;g senyawa",
+            "tetap 11&nbsp;g senyawa, dan ada belerang yang tersisa",
+            "senyawa baru yang lebih kuning"
+          ],
+          "benar": 1,
+          "terbukti": "Setiap atom besi hanya berpasangan dengan satu atom belerang. Sisanya tidak punya pasangan.",
+          "meleset": "Besinya sudah habis, jadi belerang tambahannya tidak punya pasangan. Hasilnya tetap 11&nbsp;g, dengan 6&nbsp;g belerang tersisa."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Campur dan lihat sisanya",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "tetap",
+          "title": "Besi dan belerang",
+          "caption": "<p>Batang bergaris putus-putus adalah bahan yang tersisa.</p>",
+          "misi": [
+            {
+              "k": "pas",
+              "t": "Buat keduanya habis tanpa sisa"
+            },
+            {
+              "k": "sisa",
+              "t": "Buat tersisa tepat 7&nbsp;g besi"
+            },
+            {
+              "k": "besar",
+              "t": "Hasilkan 44&nbsp;g besi(II) sulfida"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Hukum Proust"
+        },
+        {
+          "type": "callout",
+          "variant": "rumus",
+          "title": "Hukum perbandingan tetap",
+          "html": "<p>Perbandingan massa unsur-unsur di dalam suatu senyawa <b>selalu tetap</b>, dari mana pun senyawa itu berasal.</p>\n\\[\\mathrm{Fe} : \\mathrm{S} = 7 : 4\\]"
+        },
+        {
+          "type": "text",
+          "html": "<p>Joseph Proust mengemukakannya pada <a href=\"https://en.wikipedia.org/wiki/Law_of_definite_proportions\">1797</a>. Air dari sungai, laut, atau laboratorium selalu terdiri dari 1 bagian massa hidrogen dan 8 bagian massa oksigen.</p>"
+        },
+        {
+          "type": "h",
+          "level": 3,
+          "text": "Dari rumus kimia ke perbandingan massa"
+        },
+        {
+          "type": "text",
+          "html": "<p>Kalikan \\(A_r\\) setiap unsur dengan jumlah atomnya, lalu sederhanakan.</p>"
         },
         {
           "type": "example",
-          "title": "Contoh soal 1",
-          "question": "<p>2,4 g pita magnesium dibakar sempurna menghasilkan 4,0 g magnesium oksida. Berapa massa oksigen yang bereaksi?</p>",
+          "title": "Contoh soal",
+          "question": "<p>Tentukan perbandingan massa karbon dan oksigen di dalam \\(\\mathrm{CO_2}\\). \\(A_r\\) C 12, O 16.</p>",
           "steps": [
-            "Massa Mg + massa O₂ = massa MgO.",
-            "Massa O₂ = 4,0 − 2,4."
+            "Karbon: \\(1 \\times 12 = 12\\).",
+            "Oksigen: \\(2 \\times 16 = 32\\).",
+            "Sederhanakan \\(12 : 32\\) menjadi \\(3 : 8\\)."
           ],
-          "answer": "1,6 g"
+          "answer": "3 : 8"
+        },
+        {
+          "type": "h",
+          "level": 3,
+          "text": "Mencari yang habis lebih dulu"
+        },
+        {
+          "type": "alur",
+          "title": "Langkah menghitungnya",
+          "items": [
+            {
+              "html": "Bagi massa tiap bahan dengan angka perbandingannya"
+            },
+            {
+              "html": "Hasil bagi yang terkecil: bahan itu habis lebih dulu",
+              "penting": true
+            },
+            {
+              "html": "Kalikan hasil bagi itu dengan perbandingan bahan lainnya"
+            },
+            {
+              "html": "Selisihnya adalah sisa"
+            }
+          ]
         },
         {
           "type": "example",
-          "title": "Contoh soal 2",
-          "question": "<p>Tentukan perbandingan massa S : O dalam SO₃ (Ar S = 32, O = 16).</p>",
+          "title": "Contoh soal",
+          "question": "<p>Perbandingan massa kalsium dan oksigen di dalam kalsium oksida 5 : 2. Sebanyak 20&nbsp;g kalsium direaksikan dengan 10&nbsp;g oksigen. Berapa hasilnya dan apa yang tersisa?</p>",
           "steps": [
-            "S : O = 32 : 3(16) = 32 : 48."
+            "Kalsium: \\(20 : 5 = 4\\). Oksigen: \\(10 : 2 = 5\\). Kalsium habis lebih dulu.",
+            "Oksigen yang terpakai: \\(4 \\times 2 = 8\\) g.",
+            "Hasil: \\(20 + 8 = 28\\) g. Sisa oksigen: \\(10 - 8 = 2\\) g."
           ],
-          "answer": "2 : 3"
+          "answer": "28&nbsp;g kalsium oksida, tersisa 2&nbsp;g oksigen"
         },
         {
-          "type": "example",
-          "title": "Contoh soal 3",
-          "question": "<p>Perbandingan massa Mg : O dalam MgO adalah 3 : 2. Jika 9 g Mg direaksikan dengan 8 g O₂, berapa MgO yang terbentuk dan zat apa yang bersisa?</p>",
-          "steps": [
-            "9 g Mg memerlukan O = 9 × 2/3 = 6 g (tersedia 8 g, cukup).",
-            "MgO = 9 + 6 = 15 g; sisa O₂ = 8 − 6 = 2 g."
-          ],
-          "answer": "15 g MgO, sisa 2 g oksigen"
+          "type": "callout",
+          "variant": "info",
+          "title": "Catatan buku",
+          "html": "<p>Halaman 133 menyimpulkan perbandingan kalsium dan oksigen 1 : 1, karena kedua percobaannya sama-sama menghasilkan 2,5. Angka 2,5 itu justru perbandingannya: 2,5 : 1, atau 5 : 2.</p>"
         },
         {
-          "type": "example",
-          "title": "Contoh soal 4",
-          "question": "<p>N₂ + 3H₂ → 2NH₃. Berapa liter N₂ yang diperlukan untuk mereaksikan 30 L H₂, dan berapa NH₃ yang terbentuk (P, T sama)?</p>",
-          "steps": [
-            "V N₂ = 1/3 × 30 = 10 L.",
-            "V NH₃ = 2/3 × 30 = 20 L."
-          ],
-          "answer": "10 L N₂ dan 20 L NH₃"
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Perbandingan massa nitrogen dan hidrogen di dalam \\(\\mathrm{NH_3}\\) adalah&nbsp;… (\\(A_r\\) N 14, H 1)</p>",
+          "options": {
+            "A": "1 : 3",
+            "B": "14 : 3",
+            "C": "14 : 1",
+            "D": "3 : 14"
+          },
+          "answer": "B",
+          "hint": "Kalikan \\(A_r\\) dengan jumlah atomnya.",
+          "explanation": "Nitrogen \\(1 \\times 14\\) dan hidrogen \\(3 \\times 1\\), jadi 14 : 3. Pilihan 1 : 3 adalah perbandingan jumlah atomnya, bukan massanya."
+        },
+        {
+          "type": "check",
+          "question": "<p>Perbandingan massa hidrogen dan oksigen di dalam air 1 : 8. Kalau 3&nbsp;g hidrogen direaksikan dengan 16&nbsp;g oksigen, massa air yang terbentuk adalah&nbsp;…</p>",
+          "options": {
+            "A": "19&nbsp;g",
+            "B": "27&nbsp;g",
+            "C": "16&nbsp;g",
+            "D": "18&nbsp;g"
+          },
+          "answer": "D",
+          "hint": "Berapa gram hidrogen yang diperlukan untuk menghabiskan 16&nbsp;g oksigen?",
+          "explanation": "Untuk 16&nbsp;g oksigen perlu 2&nbsp;g hidrogen, jadi airnya 18&nbsp;g dan tersisa 1&nbsp;g hidrogen. Jawaban 19&nbsp;g menganggap semuanya bereaksi."
+        },
+        {
+          "type": "check",
+          "question": "<p>Dua contoh garam dapur murni, dari Madura dan dari tambang di Eropa, dianalisis. Perbandingan massa natrium dan klorinnya&nbsp;…</p>",
+          "options": {
+            "A": "sama",
+            "B": "lebih besar pada garam Madura",
+            "C": "lebih besar pada garam tambang",
+            "D": "tergantung massa contohnya"
+          },
+          "answer": "A",
+          "hint": "Apakah asal zat memengaruhi susunannya?",
+          "explanation": "Menurut hukum Proust, senyawa yang sama selalu punya perbandingan massa yang sama, berapa pun massanya dan dari mana pun asalnya."
         }
       ]
     },
     {
       "id": "hukum-dalton-perbandingan-berganda",
-      "title": "Hukum Perbandingan Berganda (Dalton): Rasio Bilangan Bulat Sederhana",
-      "kind": "artikel",
-      "duration": "3 menit",
+      "title": "Perbandingan Berganda",
+      "kind": "simulasi",
+      "duration": "8 menit",
+      "ringkas": "Karbon dan oksigen membentuk dua gas. Yang satu ada di napasmu, yang lain mematikan.",
+      "pola": "sains",
+      "sampul": "gambar/dua-oksida.webp",
+      "skrip": "hukum",
+      "soal": [
+        [
+          11
+        ]
+      ],
       "blocks": [
         {
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Dua gas dari dua unsur yang sama"
+        },
+        {
+          "type": "image",
+          "src": "gambar/dua-oksida.webp",
+          "alt": "Model molekul karbon monoksida dengan dua bola, dan karbon dioksida dengan tiga bola",
+          "caption": "Ilustrasi. Hitam karbon, merah oksigen.",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
+        },
+        {
           "type": "text",
-          "html": "<table><tr><th>Hukum</th><th>Isi</th><th>Contoh</th></tr><tr><td>Lavoisier</td><td>massa sebelum = massa sesudah (sistem tertutup)</td><td>2,4 g Mg + 1,6 g O₂ = 4,0 g MgO</td></tr><tr><td>Proust</td><td>perbandingan massa unsur dalam senyawa tetap</td><td>H : O dalam air = 1 : 8</td></tr><tr><td>Dalton</td><td>perbandingan massa unsur pada senyawa berbeda = bilangan bulat sederhana</td><td>O dalam H₂O : H₂O₂ = 1 : 2</td></tr><tr><td>Gay-Lussac</td><td>perbandingan volume gas = perbandingan koefisien</td><td>N₂ : H₂ : NH₃ = 1 : 3 : 2</td></tr></table>"
+          "html": "<p>Karbon dioksida keluar setiap kali kamu mengembuskan napas. Karbon monoksida, dari knalpot dan arang yang kurang udara, bisa membuat orang pingsan. Keduanya hanya berisi karbon dan oksigen.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Bagaimana Dalton menemukan pola di antara keduanya, hanya dengan menimbang?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Karbonnya sama banyak"
+        },
+        {
+          "type": "tebak",
+          "id": "dua-kali",
+          "question": "<p>Ambil CO dan \\(\\mathrm{CO_2}\\) yang massa karbonnya sama. Massa oksigen di dalam \\(\\mathrm{CO_2}\\) adalah&nbsp;…</p>",
+          "options": [
+            "sama dengan di dalam CO",
+            "dua kali di dalam CO",
+            "satu setengah kali di dalam CO"
+          ],
+          "benar": 1,
+          "terbukti": "Untuk setiap atom karbon, \\(\\mathrm{CO_2}\\) punya dua atom oksigen dan CO satu.",
+          "meleset": "Untuk setiap atom karbon, \\(\\mathrm{CO_2}\\) punya dua atom oksigen, sedangkan CO satu. Jadi oksigennya dua kali."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Samakan dulu yang satu",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "berganda",
+          "title": "Bandingkan dua senyawa",
+          "caption": "<p>Garis putus-putus menunjukkan massa unsur pertama di senyawa I.</p>",
+          "misi": [
+            {
+              "k": "nitrogen",
+              "t": "Samakan massa nitrogennya, lalu baca perbandingan oksigennya"
+            },
+            {
+              "k": "karbon",
+              "t": "Samakan massa karbonnya, lalu baca perbandingan oksigennya"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Hukum Dalton"
+        },
+        {
+          "type": "callout",
+          "variant": "rumus",
+          "title": "Hukum perbandingan berganda",
+          "html": "<p>Kalau dua unsur membentuk lebih dari satu senyawa, dan massa salah satu unsurnya dibuat sama, maka massa unsur yang lain berbanding sebagai <b>bilangan bulat sederhana</b>.</p>"
+        },
+        {
+          "type": "text",
+          "html": "<p>Hasilnya bulat karena atom tidak bisa dipakai setengah. Tidak ada senyawa dengan satu setengah atom oksigen. Ini salah satu bukti pertama bahwa materi tersusun dari atom.</p>"
+        },
+        {
+          "type": "alur",
+          "title": "Cara menghitungnya",
+          "items": [
+            {
+              "html": "Pilih satu unsur untuk disamakan"
+            },
+            {
+              "html": "Kalikan <i>seluruh</i> data salah satu senyawa sampai massanya sama"
+            },
+            {
+              "html": "Bandingkan massa unsur yang lain",
+              "penting": true
+            },
+            {
+              "html": "Sederhanakan menjadi bilangan bulat"
+            }
+          ]
         },
         {
           "type": "example",
-          "title": "Contoh soal 1",
-          "question": "<p>Hidrogen dan oksigen membentuk H₂O dan H₂O₂. Dengan 2 g hidrogen, H₂O mengandung 16 g O dan H₂O₂ mengandung 32 g O. Buktikan hukum Dalton.</p>",
+          "title": "Contoh soal",
+          "question": "<p>Belerang dan oksigen membentuk dua senyawa. Senyawa I berisi 16&nbsp;g belerang dan 16&nbsp;g oksigen. Senyawa II berisi 8&nbsp;g belerang dan 12&nbsp;g oksigen. Buktikan hukum Dalton.</p>",
           "steps": [
-            "Massa H dibuat sama (2 g).",
-            "Perbandingan massa O = 16 : 32."
+            "Samakan belerangnya: kalikan senyawa II dengan 2. Hasilnya 16&nbsp;g belerang dan 24&nbsp;g oksigen.",
+            "Bandingkan oksigennya: \\(16 : 24 = 2 : 3\\)."
           ],
-          "answer": "1 : 2 (bilangan bulat sederhana)"
+          "answer": "2 : 3, bilangan bulat sederhana. Senyawanya \\(\\mathrm{SO_2}\\) dan \\(\\mathrm{SO_3}\\)."
         },
         {
-          "type": "example",
-          "title": "Contoh soal 2",
-          "question": "<p>Senyawa I: 12,7 g tembaga + 1,6 g oksigen. Senyawa II: 6,35 g tembaga + 1,6 g oksigen. Tentukan perbandingan massa tembaga pada kedua senyawa untuk massa oksigen yang sama.</p>",
-          "steps": [
-            "Massa O sama (1,6 g).",
-            "Cu I : Cu II = 12,7 : 6,35 = 2 : 1."
-          ],
-          "answer": "2 : 1 (senyawa Cu₂O dan CuO)"
+          "type": "callout",
+          "variant": "awas",
+          "title": "Jangan bandingkan data mentah",
+          "html": "<p>Pada contoh tadi, data mentah oksigennya \\(16 : 12 = 4 : 3\\). Angka itu tidak berarti apa-apa, karena massa belerangnya belum sama.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Nitrogen dan oksigen membentuk dua senyawa. Senyawa P: 14&nbsp;g N dan 16&nbsp;g O. Senyawa Q: 7&nbsp;g N dan 16&nbsp;g O. Untuk massa N yang sama, perbandingan massa O pada P dan Q adalah&nbsp;…</p>",
+          "options": {
+            "A": "1 : 1",
+            "B": "2 : 1",
+            "C": "1 : 2",
+            "D": "1 : 4"
+          },
+          "answer": "C",
+          "hint": "Kalikan data Q supaya nitrogennya 14&nbsp;g.",
+          "explanation": "Q dikali 2 menjadi 14&nbsp;g N dan 32&nbsp;g O. Jadi \\(16 : 32 = 1 : 2\\). Jawaban 1 : 1 membandingkan data mentahnya."
+        },
+        {
+          "type": "check",
+          "question": "<p>Pada massa hidrogen yang sama, perbandingan massa oksigen di dalam \\(\\mathrm{H_2O}\\) dan \\(\\mathrm{H_2O_2}\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "2 : 1",
+            "B": "1 : 2",
+            "C": "1 : 8",
+            "D": "8 : 9"
+          },
+          "answer": "B",
+          "hint": "Banyak atom H-nya sudah sama.",
+          "explanation": "Untuk dua atom H, air punya satu atom O dan hidrogen peroksida dua. Perbandingannya 1 : 2."
         }
       ]
     },
     {
       "id": "hukum-gay-lussac-perbandingan-volume",
-      "title": "Hukum Perbandingan Volume (Gay-Lussac): Volume Gas pada P dan T Sama",
-      "kind": "latihan",
-      "duration": "2 menit",
+      "title": "Volume Gas",
+      "kind": "simulasi",
+      "duration": "11 menit",
+      "ringkas": "Tiga balon berisi gas berbeda, tetapi jumlah molekulnya sama. Dari sini volume bisa dihitung dengan koefisien.",
+      "pola": "sains",
+      "sampul": "gambar/tiga-balon.webp",
+      "skrip": "hukum",
+      "lama": [
+        "hipotesis-avogadro-molekul-gas"
+      ],
+      "soal": [
+        [
+          5,
+          12,
+          16
+        ]
+      ],
       "blocks": [
+        {
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Balon mana yang isinya paling banyak?"
+        },
+        {
+          "type": "image",
+          "src": "gambar/tiga-balon.webp",
+          "alt": "Tiga balon biru, merah, dan hijau yang sama besar, masing-masing diikat pada pemberat",
+          "caption": "Ilustrasi.",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Tiga balon sama besar diisi hidrogen, oksigen, dan karbon dioksida pada suhu dan tekanan yang sama. Molekul karbon dioksida 22 kali lebih berat daripada molekul hidrogen.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Balon mana yang berisi molekul paling banyak?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Berat dan banyaknya"
+        },
+        {
+          "type": "tebak",
+          "id": "isi-balon",
+          "question": "<p>Bagaimana jumlah molekul di ketiga balon itu?</p>",
+          "options": [
+            "Hidrogen paling banyak, karena molekulnya kecil",
+            "Karbon dioksida paling banyak, karena berat",
+            "Sama banyak"
+          ],
+          "benar": 2,
+          "terbukti": "Ini hipotesis Avogadro. Di dalam gas, jarak antarmolekul jauh lebih besar daripada molekulnya, jadi ukuran molekul hampir tidak berpengaruh.",
+          "meleset": "Ketiganya sama banyak. Di dalam gas, jarak antarmolekul jauh lebih besar daripada molekulnya, jadi ukuran molekul hampir tidak berpengaruh."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Hidrogen, oksigen, dan uap air",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "gas",
+          "title": "Satu kotak 10 mL",
+          "caption": "<p>Setiap kotak berisi molekul yang sama banyak. Semua gas diukur pada suhu dan tekanan yang sama.</p>",
+          "misi": [
+            {
+              "k": "pas",
+              "t": "Buat kedua gas habis tanpa sisa"
+            },
+            {
+              "k": "sisa",
+              "t": "Buat tersisa tepat 20&nbsp;mL oksigen"
+            },
+            {
+              "k": "uap",
+              "t": "Hasilkan 60&nbsp;mL uap air"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Dua hukum tentang gas"
+        },
+        {
+          "type": "callout",
+          "variant": "rumus",
+          "title": "Hukum Gay-Lussac",
+          "html": "<p>Pada suhu dan tekanan yang sama, volume gas-gas yang bereaksi dan hasil reaksinya berbanding sebagai bilangan bulat sederhana.</p>\n\\[V_1 : V_2 = \\text{koefisien}_1 : \\text{koefisien}_2\\]"
+        },
+        {
+          "type": "text",
+          "html": "<p>Joseph Louis Gay-Lussac mengumumkannya pada <a href=\"https://en.wikipedia.org/wiki/Gay-Lussac%27s_law\">akhir 1808</a>. Amedeo Avogadro menjelaskan sebabnya: pada suhu dan tekanan yang sama, gas dengan volume sama berisi <b>jumlah molekul yang sama</b>.</p>\n<p>Hukum ini hanya untuk <b>gas</b>. Satu mol air cair volumenya hanya 18&nbsp;mL, sedangkan satu mol uapnya lebih dari 20 liter.</p>"
+        },
         {
           "type": "example",
           "title": "Contoh soal",
-          "question": "<p>20 mL CH₄ direaksikan dengan 50 mL O₂: CH₄ + 2O₂ → CO₂ + 2H₂O(g). Berapa volume gas setelah reaksi?</p>",
+          "question": "<p>Gas hidrogen bereaksi dengan gas klorin: \\(\\mathrm{H_2 + Cl_2 \\rightarrow 2HCl}\\). Berapa liter HCl yang dihasilkan dari 15&nbsp;L hidrogen, dan berapa liter klorin yang diperlukan?</p>",
           "steps": [
-            "20 mL CH₄ memerlukan 40 mL O₂ → O₂ bersisa 10 mL.",
-            "Terbentuk 20 mL CO₂ dan 40 mL H₂O(g).",
-            "Total = 10 + 20 + 40 = 70 mL."
+            "Koefisiennya 1 : 1 : 2.",
+            "Klorin: \\(1 \\times 15 = 15\\) L.",
+            "HCl: \\(2 \\times 15 = 30\\) L."
           ],
-          "answer": "70 mL"
+          "answer": "15&nbsp;L klorin dan 30&nbsp;L HCl"
+        },
+        {
+          "type": "h",
+          "level": 3,
+          "text": "Kalau salah satunya bersisa"
+        },
+        {
+          "type": "example",
+          "title": "Contoh soal",
+          "question": "<p>Sebanyak 30&nbsp;mL karbon monoksida direaksikan dengan 25&nbsp;mL oksigen: \\(\\mathrm{2CO + O_2 \\rightarrow 2CO_2}\\). Berapa volume seluruh gas sesudah reaksi?</p>",
+          "steps": [
+            "Bagi volume dengan koefisien: CO \\(30 : 2 = 15\\), oksigen \\(25 : 1 = 25\\). CO habis lebih dulu.",
+            "Oksigen yang terpakai 15&nbsp;mL, jadi sisanya \\(25 - 15 = 10\\) mL.",
+            "\\(\\mathrm{CO_2}\\) yang terbentuk \\(2 \\times 15 = 30\\) mL.",
+            "Seluruhnya \\(30 + 10 = 40\\) mL."
+          ],
+          "answer": "40&nbsp;mL"
+        },
+        {
+          "type": "text",
+          "html": "<p>Volume gas boleh berkurang, seperti pada contoh ini dari 55&nbsp;mL menjadi 40&nbsp;mL. Yang tidak boleh berubah adalah massanya.</p>"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Volume tidak kekal",
+              "salah": "2&nbsp;L hidrogen dan 1&nbsp;L oksigen menjadi 3&nbsp;L uap air.",
+              "benar": "Hasilnya 2&nbsp;L uap air. Ikuti koefisiennya, bukan penjumlahannya."
+            },
+            {
+              "judul": "Lupa sisanya",
+              "salah": "Volume akhir hanya volume hasil reaksi.",
+              "benar": "Gas yang tidak bereaksi masih ada di dalam wadah."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Hukum Gay-Lussac hanya berlaku untuk zat ....",
+          "question": "<p>Untuk reaksi \\(\\mathrm{2SO_2 + O_2 \\rightarrow 2SO_3}\\), semuanya gas, 40&nbsp;L \\(\\mathrm{SO_2}\\) memerlukan oksigen sebanyak&nbsp;…</p>",
           "options": {
-            "A": "gas yang diukur pada suhu dan tekanan yang sama",
-            "B": "padat pada suhu tetap",
-            "C": "cair pada tekanan tetap",
-            "D": "semua wujud zat"
+            "A": "10&nbsp;L",
+            "B": "20&nbsp;L",
+            "C": "40&nbsp;L",
+            "D": "80&nbsp;L"
+          },
+          "answer": "B",
+          "hint": "Bandingkan koefisien oksigen dan \\(\\mathrm{SO_2}\\).",
+          "explanation": "Perbandingannya 1 : 2, jadi \\(\\frac12 \\times 40 = 20\\) L."
+        },
+        {
+          "type": "check",
+          "question": "<p>Hukum Gay-Lussac tidak bisa dipakai untuk menghitung&nbsp;…</p>",
+          "options": {
+            "A": "volume uap air dari hidrogen dan oksigen",
+            "B": "volume amonia dari nitrogen dan hidrogen",
+            "C": "volume karat dari besi dan oksigen",
+            "D": "volume \\(\\mathrm{SO_3}\\) dari \\(\\mathrm{SO_2}\\) dan oksigen"
+          },
+          "answer": "C",
+          "hint": "Periksa wujud semua zatnya.",
+          "explanation": "Besi dan karat berwujud padat. Hukum ini hanya berlaku untuk zat berwujud gas."
+        },
+        {
+          "type": "check",
+          "question": "<p>Sebanyak 10&nbsp;mL \\(\\mathrm{H_2}\\) dan 10&nbsp;mL \\(\\mathrm{Cl_2}\\) bereaksi habis menjadi HCl. Volume gas sesudah reaksi adalah&nbsp;…</p>",
+          "options": {
+            "A": "20&nbsp;mL",
+            "B": "10&nbsp;mL",
+            "C": "40&nbsp;mL",
+            "D": "0&nbsp;mL"
           },
           "answer": "A",
-          "hint": "Perbandingan volume.",
-          "explanation": "Hanya volume gas yang sebanding dengan jumlah partikel pada P dan T yang sama."
-        }
-      ]
-    },
-    {
-      "id": "hipotesis-avogadro-molekul-gas",
-      "title": "Hipotesis Avogadro: Volume Gas Sebanding dengan Jumlah Molekul",
-      "kind": "artikel",
-      "duration": "2 menit",
-      "blocks": [
-        {
-          "type": "callout",
-          "variant": "info",
-          "title": "Konsep Esensial",
-          "html": "<p>Pada suhu dan tekanan sama, gas bervolume sama memiliki jumlah molekul sama; hubungan koefisien reaksi = perbandingan volume = perbandingan molekul.</p>"
+          "hint": "Setarakan dulu: \\(\\mathrm{H_2 + Cl_2 \\rightarrow 2HCl}\\).",
+          "explanation": "Koefisien HCl 2, jadi volumenya \\(2 \\times 10 = 20\\) mL. Tidak ada gas yang tersisa."
         }
       ]
     },
     {
       "id": "aplikasi-terpadu-hukum-dasar",
-      "title": "Aplikasi Terpadu Hukum Dasar Kimia dalam Perhitungan Sehari-Hari",
-      "kind": "latihan",
-      "duration": "3 menit",
+      "title": "Hitungan di Pabrik",
+      "kind": "simulasi",
+      "duration": "12 menit",
+      "ringkas": "Berapa ton bijih untuk satu jembatan? Perbandingan di atas kertas berlaku juga di tanur raksasa.",
+      "pola": "sains",
+      "sampul": "gambar/besi-cair.webp",
+      "skrip": "hukum",
+      "soal": [
+        [
+          18,
+          20
+        ]
+      ],
       "blocks": [
         {
-          "type": "example",
-          "title": "Contoh soal 1",
-          "question": "<p>Hitung Mr CaCO₃ dan C₆H₁₂O₆ (Ar Ca = 40, C = 12, H = 1, O = 16).</p>",
-          "steps": [
-            "Mr CaCO₃ = 40 + 12 + 3(16) = 100.",
-            "Mr C₆H₁₂O₆ = 6(12) + 12(1) + 6(16) = 180."
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Memesan bijih untuk pabrik"
+        },
+        {
+          "type": "image",
+          "src": "gambar/besi-cair.webp",
+          "alt": "Besi cair yang menyala dituang dari kuali besar ke cetakan",
+          "caption": "Ilustrasi.",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Sebuah pabrik mendapat pesanan 56 ton besi. Besinya dibuat dari bijih, \\(\\mathrm{Fe_2O_3}\\), yang direaksikan dengan karbon monoksida di dalam <a href=\"https://en.wikipedia.org/wiki/Blast_furnace\">tanur</a>.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Berapa ton bijih yang harus dipesan?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Gram menjadi ton"
+        },
+        {
+          "type": "tebak",
+          "id": "gram-ton",
+          "question": "<p>Menurut hitungan, 160&nbsp;g \\(\\mathrm{Fe_2O_3}\\) menghasilkan 112&nbsp;g besi. Berapa hasil dari 160 <i>ton</i> \\(\\mathrm{Fe_2O_3}\\)?</p>",
+          "options": [
+            "112&nbsp;g",
+            "112 ton",
+            "Tidak bisa dihitung dari data itu"
           ],
-          "answer": "100 dan 180"
+          "benar": 1,
+          "terbukti": "Perbandingan massanya tetap, berapa pun banyaknya. Ganti saja satuannya di kedua sisi.",
+          "meleset": "Perbandingan massanya tetap, berapa pun banyaknya. Jadi 160 ton menghasilkan 112 ton."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Atur pesanannya",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "tanur",
+          "title": "Tanur besi",
+          "caption": "<p>Garis hijau menunjukkan bahwa massa bahan dan hasilnya sama tinggi.</p>",
+          "misi": [
+            {
+              "k": "limaenam",
+              "t": "Penuhi pesanan 56 ton besi"
+            },
+            {
+              "k": "bijih",
+              "t": "Habiskan tepat 200 ton bijih"
+            },
+            {
+              "k": "gas",
+              "t": "Temukan pesanan yang menghasilkan 264 ton karbon dioksida"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Dari persamaan ke massa"
+        },
+        {
+          "type": "text",
+          "html": "\\[\\mathrm{Fe_2O_3 + 3CO}\\]\n\\[\\rightarrow \\mathrm{2Fe + 3CO_2}\\]"
+        },
+        {
+          "type": "alur",
+          "title": "Menghitung massa dari persamaan",
+          "items": [
+            {
+              "html": "Setarakan persamaannya"
+            },
+            {
+              "html": "Hitung \\(M_r\\) setiap zat yang ditanyakan"
+            },
+            {
+              "html": "Kalikan \\(M_r\\) dengan koefisiennya: itu perbandingan massanya",
+              "penting": true
+            },
+            {
+              "html": "Samakan dengan massa yang diketahui"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Untuk tanur tadi, \\(\\mathrm{Fe_2O_3}\\) \\(1 \\times 160 = 160\\) dan besi \\(2 \\times 56 = 112\\). Jadi perbandingan massanya 160 : 112, atau 10 : 7.</p>"
         },
         {
           "type": "example",
-          "title": "Contoh soal 2",
-          "question": "<p>Batu kapur 50 g mengandung 80% CaCO₃. Berapa massa kalsium di dalamnya?</p>",
+          "title": "Contoh soal",
+          "question": "<p>Berapa ton \\(\\mathrm{Fe_2O_3}\\) yang diperlukan untuk 56 ton besi?</p>",
           "steps": [
-            "Massa CaCO₃ = 0,80 × 50 = 40 g.",
-            "Kadar Ca dalam CaCO₃ = 40/100.",
-            "Massa Ca = 40/100 × 40 g."
+            "Perbandingan massa bijih dan besi 160 : 112.",
+            "Massa bijih: \\(\\dfrac{160}{112} \\times 56 = 80\\) ton."
           ],
-          "answer": "16 g"
+          "answer": "80 ton \\(\\mathrm{Fe_2O_3}\\) murni"
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Hidrogen peroksida",
+              "question": "<p>Cairan antiseptik terurai: \\(\\mathrm{2H_2O_2 \\rightarrow 2H_2O + O_2}\\). Berapa gram oksigen dari 34&nbsp;g \\(\\mathrm{H_2O_2}\\)? (\\(A_r\\) H 1, O 16)</p>",
+              "steps": [
+                "<p>\\(M_r\\) \\(\\mathrm{H_2O_2}\\) 34 dan \\(\\mathrm{O_2}\\) 32.</p>",
+                "<p>Kalikan dengan koefisien: \\(2 \\times 34 = 68\\) dan \\(1 \\times 32 = 32\\).</p>",
+                "<p>Massa oksigen: \\(\\dfrac{32}{68} \\times 34 = 16\\) g.</p>"
+              ]
+            },
+            {
+              "judul": "Membakar metana",
+              "question": "<p>\\(\\mathrm{CH_4 + 2O_2 \\rightarrow CO_2 + 2H_2O}\\). Berapa kg \\(\\mathrm{CO_2}\\) dari 8&nbsp;kg metana? (\\(A_r\\) C 12, H 1, O 16)</p>",
+              "steps": [
+                "<p>\\(M_r\\) metana [[16]] dan karbon dioksida [[44]].</p>",
+                "<p>Koefisien keduanya 1, jadi \\(\\mathrm{CO_2}\\) yang dihasilkan [[22]] kg.</p>"
+              ]
+            },
+            {
+              "judul": "Aluminium",
+              "question": "<p>\\(\\mathrm{4Al + 3O_2 \\rightarrow 2Al_2O_3}\\). Berapa gram \\(\\mathrm{Al_2O_3}\\) dari 54&nbsp;g aluminium? (\\(A_r\\) Al 27, O 16)</p>",
+              "jawab": "102",
+              "satuan": "g",
+              "keliru": [
+                {
+                  "jawab": "204",
+                  "html": "Koefisien aluminium 4, bukan 2. Periksa perbandingannya."
+                },
+                {
+                  "jawab": "51",
+                  "html": "Koefisien \\(\\mathrm{Al_2O_3}\\) 2. Kalikan \\(M_r\\)-nya."
+                },
+                {
+                  "jawab": "54",
+                  "html": "Massa oksigen belum ditambahkan."
+                }
+              ],
+              "bahas": "Perbandingan massanya \\(4 \\times 27 = 108\\) banding \\(2 \\times 102 = 204\\). Jadi \\(\\dfrac{204}{108} \\times 54 = 102\\) g."
+            }
+          ]
+        },
+        {
+          "type": "nyata",
+          "items": [
+            {
+              "judul": "Kantong udara mobil",
+              "ikon": "perisai",
+              "html": "<p>Kantong udara mengembang karena sebuah padatan terurai menjadi gas dalam sekejap. Perancangnya menghitung massa padatan itu dari persamaan reaksinya, supaya gasnya pas: cukup keras untuk menahan, tetapi tidak meledakkan kantongnya.</p>"
+            },
+            {
+              "judul": "Karbon dari pabrik",
+              "ikon": "gedung",
+              "html": "<p>Hitungan yang sama menunjukkan gas buangnya. Setiap 112 ton besi dari reaksi tadi menghasilkan 132 ton karbon dioksida.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Magnesium dibakar: \\(\\mathrm{2Mg + O_2 \\rightarrow 2MgO}\\). Massa MgO dari 12&nbsp;kg magnesium adalah&nbsp;… (\\(A_r\\) Mg 24, O 16)</p>",
+          "options": {
+            "A": "12&nbsp;kg",
+            "B": "28&nbsp;kg",
+            "C": "40&nbsp;kg",
+            "D": "20&nbsp;kg"
+          },
+          "answer": "D",
+          "hint": "Perbandingan massa Mg dan MgO \\(2 \\times 24 : 2 \\times 40\\).",
+          "explanation": "\\(48 : 80 = 3 : 5\\), jadi \\(\\dfrac{5}{3} \\times 12 = 20\\) kg."
+        },
+        {
+          "type": "check",
+          "question": "<p>Soda kue terurai saat kue dipanggang: \\(\\mathrm{2NaHCO_3 \\rightarrow Na_2CO_3 + H_2O + CO_2}\\). Massa \\(\\mathrm{CO_2}\\) dari 42&nbsp;g \\(\\mathrm{NaHCO_3}\\) adalah&nbsp;… (\\(M_r\\) \\(\\mathrm{NaHCO_3}\\) = 84, \\(\\mathrm{CO_2}\\) = 44)</p>",
+          "options": {
+            "A": "11&nbsp;g",
+            "B": "22&nbsp;g",
+            "C": "44&nbsp;g",
+            "D": "42&nbsp;g"
+          },
+          "answer": "A",
+          "hint": "Koefisien \\(\\mathrm{NaHCO_3}\\) adalah 2.",
+          "explanation": "Perbandingannya \\(168 : 44\\), jadi \\(\\dfrac{44}{168} \\times 42 = 11\\) g. Jawaban 22&nbsp;g muncul kalau koefisien 2 terlupa."
         }
       ]
     },
     {
       "id": "ringkasan-peta-konsep",
-      "title": "Rangkuman Bab & Uji Kemahiran Perhitungan Kimia",
+      "title": "Rangkuman dan Latihan Campuran",
       "kind": "latihan",
-      "duration": "2 menit",
+      "duration": "9 menit",
+      "ringkas": "Satu lembar untuk seluruh bab, lalu latihan yang mencampur beberapa pelajaran.",
+      "pola": "rangkuman",
       "blocks": [
         {
-          "type": "text",
-          "html": "<p class=\"muted\"><small>Materi bab ini disusun berdasarkan Buku Siswa <i>Ilmu Pengetahuan Alam untuk SMA Kelas X</i> (Kemendikbudristek), Bab 4 Hukum Dasar Kimia di Sekitar Kita.</small></p>"
+          "type": "bagian",
+          "nama": "Peta konsep",
+          "ikon": "percabangan",
+          "judul": "Satu gagasan, empat hukum"
         },
         {
-          "type": "text",
-          "html": "<p>Setelah menyelesaikan semua pelajaran di bab ini, uji pemahamanmu dengan kuis bab di bawah ini.</p>"
+          "type": "alur",
+          "title": "Urutan gagasannya",
+          "items": [
+            {
+              "html": "Reaksi menghasilkan zat baru"
+            },
+            {
+              "html": "Atom hanya berganti pasangan",
+              "penting": true
+            },
+            {
+              "html": "Jumlah atom tetap: persamaannya setara"
+            },
+            {
+              "html": "Massa total tetap: hukum Lavoisier"
+            },
+            {
+              "html": "Perbandingannya tetap dan bulat: Proust, Dalton, Gay-Lussac"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Lembar rangkuman",
+          "ikon": "daftar",
+          "judul": "Satu lembar untuk satu bab",
+          "utama": true
         },
         {
           "type": "cheatsheet",
-          "isMega": false,
-          "title": "Cheat Sheet: Hukum Dasar Kimia & Konsep Mol Dasar",
-          "subtitle": "Rangkuman hukum Lavoisier, Proust, Dalton, Gay-Lussac, Avogadro, dan jembatan mol.",
-          "html": "\n<div class=\"cs-grid\">\n  <div class=\"cs-box\">\n    <h4>1. Lima Hukum Dasar Kimia</h4>\n    <ul>\n      <li><b>Lavoisier (Kekekalan Massa):</b> Massa zat sebelum reaksi = massa sesudah reaksi.</li>\n      <li><b>Proust (Perbandingan Tetap):</b> Perbandingan massa unsur penyusun suatu senyawa selalu tetap.</li>\n      <li><b>Dalton (Kelipatan Berganda):</b> Jika 2 unsur membentuk >1 senyawa, perbandingan massa unsur kedua bernilai bulat sederhana.</li>\n      <li><b>Gay-Lussac:</b> Pada P dan T sama, volume gas pereaksi dan hasil reaksi berbanding sebagai bilangan bulat sederhana.</li>\n      <li><b>Avogadro:</b> Pada P dan T sama, gas-gas bervolume sama memiliki jumlah molekul yang sama.</li>\n    </ul>\n  </div>\n  <div class=\"cs-box\">\n    <h4>2. Jembatan Konsep Mol Pokok</h4>\n    \\[ n = \\frac{\\text{massa (g)}}{M_r} = \\frac{\\text{Jumlah Partikel}}{6.02 \\times 10^{23}} = \\frac{V_{\\text{gas STP}}}{22.4\\text{ L}} = M \\times V\\text{ (L)} \\]\n  </div>\n</div>\n"
+          "badge": "Lembar rangkuman",
+          "title": "Rangkuman Hukum Dasar Kimia",
+          "subtitle": "Semua yang perlu diingat dari bab ini dalam satu lembar.",
+          "html": "<div class=\"cs-grid\">\n<div class=\"cs-box\"><h4>Tanda reaksi</h4><p>Terbentuk gas, terbentuk endapan, warna berubah, atau panas dan cahaya berubah. Pastikan ada zat baru.</p></div>\n<div class=\"cs-box\"><h4>Persamaan setara</h4><p>Ubah koefisien, bukan indeks. Koefisien menyatakan perbandingan mol, bukan gram.</p></div>\n<div class=\"cs-box\"><h4>Lavoisier</h4><p>Massa sebelum sama dengan massa sesudah, di wadah tertutup.</p></div>\n<div class=\"cs-box\"><h4>Massa dan mol</h4><p>\\(M_r\\) = jumlah semua \\(A_r\\).</p>\n\\[m = n \\times M_r\\]</div>\n<div class=\"cs-box\"><h4>Proust</h4><p>Perbandingan massa unsur di dalam satu senyawa selalu tetap. Bahan yang hasil baginya terkecil habis lebih dulu.</p></div>\n<div class=\"cs-box\"><h4>Dalton</h4><p>Samakan massa satu unsur. Massa unsur lainnya berbanding bilangan bulat sederhana.</p></div>\n<div class=\"cs-box\"><h4>Gay-Lussac dan Avogadro</h4><p>Hanya untuk gas, pada suhu dan tekanan yang sama. Perbandingan volume sama dengan perbandingan koefisien.</p></div>\n<div class=\"cs-box\"><h4>Massa dari persamaan</h4><p>Perbandingan massa = koefisien dikali \\(M_r\\). Berlaku untuk gram, kilogram, maupun ton.</p></div>\n</div>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Kesalahan yang sering terjadi"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Koefisien bukan gram",
+              "salah": "\\(\\mathrm{2H_2 + O_2}\\) berarti 2&nbsp;g hidrogen dan 1&nbsp;g oksigen.",
+              "benar": "2&nbsp;mol hidrogen (4&nbsp;g) dan 1&nbsp;mol oksigen (32&nbsp;g)."
+            },
+            {
+              "judul": "Massa yang berkurang",
+              "salah": "Zatnya musnah saat dipanaskan.",
+              "benar": "Sebagian zat menjadi gas dan keluar dari wadah terbuka."
+            },
+            {
+              "judul": "Data mentah",
+              "salah": "Hukum Dalton membandingkan angka yang tertulis di soal.",
+              "benar": "Samakan dulu massa salah satu unsurnya."
+            },
+            {
+              "judul": "Menjumlahkan volume",
+              "salah": "Volume gas selalu kekal seperti massa.",
+              "benar": "Volume mengikuti koefisien. Yang kekal hanya massa."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Latihan campuran",
+          "ikon": "papan-cek",
+          "judul": "Gabungkan beberapa pelajaran"
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Membakar karbon",
+              "question": "<p>Sebanyak 24&nbsp;g karbon dibakar dengan 80&nbsp;g oksigen: \\(\\mathrm{C + O_2 \\rightarrow CO_2}\\). Apa yang tersisa? (\\(A_r\\) C 12, O 16)</p>",
+              "steps": [
+                "<p>Perbandingan massa C dan \\(\\mathrm{O_2}\\) \\(12 : 32 = 3 : 8\\).</p>",
+                "<p>Karbon: \\(24 : 3 = 8\\). Oksigen: \\(80 : 8 = 10\\). Karbon habis lebih dulu.</p>",
+                "<p>Oksigen terpakai \\(8 \\times 8 = 64\\) g, jadi tersisa 16&nbsp;g oksigen.</p>"
+              ]
+            },
+            {
+              "judul": "Tembaga dan belerang",
+              "question": "<p>Perbandingan massa tembaga dan belerang di dalam CuS 2 : 1. Sebanyak 10&nbsp;g tembaga dicampur 8&nbsp;g belerang.</p>",
+              "steps": [
+                "<p>Yang habis lebih dulu tembaga, dan belerang yang terpakai [[5]] g.</p>",
+                "<p>Massa CuS [[15]] g, dan sisa belerang [[3]] g.</p>"
+              ]
+            },
+            {
+              "judul": "Dari mol ke massa",
+              "question": "<p>Berapa gram oksigen yang diperlukan untuk membakar habis 0,5&nbsp;mol metana? \\(\\mathrm{CH_4 + 2O_2 \\rightarrow CO_2 + 2H_2O}\\), \\(M_r\\) \\(\\mathrm{O_2}\\) = 32.</p>",
+              "jawab": "32",
+              "satuan": "g",
+              "keliru": [
+                {
+                  "jawab": "16",
+                  "html": "Satu mol metana memerlukan dua mol oksigen."
+                },
+                {
+                  "jawab": "64",
+                  "html": "Itu untuk 1&nbsp;mol metana."
+                }
+              ],
+              "bahas": "Oksigennya \\(2 \\times 0{,}5 = 1\\) mol, massanya \\(1 \\times 32 = 32\\) g."
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "question": "<p>Dua percobaan: (1) kertas dibakar di piring, (2) kertas dibakar di wadah tertutup rapat. Massa yang terbaca sesudahnya&nbsp;…</p>",
+          "options": {
+            "A": "berkurang di keduanya",
+            "B": "tetap di keduanya",
+            "C": "berkurang di (1), tetap di (2)",
+            "D": "tetap di (1), berkurang di (2)"
+          },
+          "answer": "C",
+          "hint": "Hasil pembakaran kertas sebagian besar berupa gas.",
+          "explanation": "Di piring terbuka gasnya keluar, jadi yang tertimbang berkurang. Di wadah tertutup semuanya tetap di dalam."
+        },
+        {
+          "type": "check",
+          "question": "<p>Persamaan \\(\\mathrm{C_4H_{10} + O_2 \\rightarrow CO_2 + H_2O}\\) setara dengan koefisien&nbsp;…</p>",
+          "options": {
+            "A": "1, 6, 4, 5",
+            "B": "2, 13, 8, 10",
+            "C": "1, 13, 4, 5",
+            "D": "2, 9, 8, 5"
+          },
+          "answer": "B",
+          "hint": "Setarakan C, lalu H, lalu O. Hilangkan pecahannya.",
+          "explanation": "Dengan satu \\(\\mathrm{C_4H_{10}}\\): \\(\\mathrm{4CO_2}\\) dan \\(\\mathrm{5H_2O}\\), sehingga O-nya 13 dan perlu \\(\\frac{13}{2}\\,\\mathrm{O_2}\\). Kalikan 2 menjadi 2, 13, 8, 10."
+        },
+        {
+          "type": "check",
+          "question": "<p>Senyawa X berisi 28&nbsp;g besi dan 8&nbsp;g oksigen. Senyawa Y berisi 14&nbsp;g besi dan 6&nbsp;g oksigen. Untuk massa besi yang sama, perbandingan oksigennya&nbsp;…</p>",
+          "options": {
+            "A": "4 : 3",
+            "B": "1 : 2",
+            "C": "3 : 2",
+            "D": "2 : 3"
+          },
+          "answer": "D",
+          "hint": "Kalikan data Y dengan 2.",
+          "explanation": "Y menjadi 28&nbsp;g besi dan 12&nbsp;g oksigen. Jadi \\(8 : 12 = 2 : 3\\). Senyawanya FeO dan \\(\\mathrm{Fe_2O_3}\\)."
         },
         {
           "type": "kuis",
-          "text": "20 soal tentang ciri dan persamaan reaksi kimia, serta hukum Lavoisier, Proust, Dalton, dan Gay-Lussac. Setiap soal dilengkapi pembahasan."
+          "text": "20 soal tentang reaksi kimia, persamaan setara, mol, dan empat hukum dasar. Setiap soal dilengkapi pembahasan."
         }
       ]
     }

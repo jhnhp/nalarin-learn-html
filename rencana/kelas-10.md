@@ -28,7 +28,7 @@ Bab yang diduga semester genap didahulukan. Ubah kalau sekolahmu berbeda.
 | ☑ | 12 | IPA 1 Sistem Pengukuran | 10 | 1–40 |
 | ☑ | 13 | IPA 2 Virus dan Peranannya | 9 | 41–66 |
 | ☑ | 14 | IPA 3 Struktur Atom | 12 | 67–114 |
-| ☐ | 15 | IPA 4 Hukum Dasar Kimia | 9 | 115–148 |
+| ☑ | 15 | IPA 4 Hukum Dasar Kimia | 9 | 115–148 |
 
 Ganti ☐ menjadi ☑ saat babnya lolos semua pemeriksaan, dan tulis ✔ di belakang judulnya setelah masuk `main`.
 
