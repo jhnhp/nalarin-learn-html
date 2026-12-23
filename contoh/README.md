@@ -128,10 +128,10 @@ Kecepatan rendernya diukur di laptop dengan 4 inti CPU: 7–18 detik untuk 600 �
 |---|---|
 | `bangun.js`, `validate_content.py`, `cek_kualitas.py --wajib-katex`, `uji_markdown.js` | Lolos |
 | `cek_hitungan.py` | 297 hitungan: 289 benar, 0 salah, 8 perlu dilihat |
-| `node uji/cek.js halaman ipa` dengan perintah di atas | **Gagal** di `simulasi/ipa`, 4 dari 8 pemeriksaan |
-| `node uji/cek.js misi ipa` dengan perintah di atas | **Gagal**, 0 dari 3 misi |
-| Semua halaman dan misi, setelah penyebab di bawah diakali di folder sementara | 100 dari 100 pemeriksaan tampilan dan 13 dari 13 simulasi lolos, masing-masing sekitar 1,5 menit |
+| `node uji/cek.js halaman` | 100 dari 100 pemeriksaan lolos, sekitar 1,5 menit |
+| `node uji/cek.js misi` | 13 dari 13 simulasi lolos, sekitar 1,5 menit |
 | Blender lewat `bpy` 4.5.10, `ipa_bulan` 480 × 320 dengan 24 sampel | Lolos, 5 detik render. Gambar ukuran akhir belum dicoba |
-| CDN (`cdnjs`, `jsdelivr`) dan server buku resmi (`static-sc.cloudapp.web.id`) | Diblokir pengaturan jaringan cloud |
+| Server buku resmi (`static-sc.cloudapp.web.id`) | Bisa dibuka setelah diizinkan di pengaturan jaringan cloud. PDF-nya disimpan di `/tmp`, jangan di repo |
+| CDN (`cdnjs`, `jsdelivr`) | Diblokir, jadi `PUSTAKA` wajib dipakai |
 
-Penyebab gagalnya: halaman 3D meminta `three/build/three.module.min.js`, padahal paket npm `three@0.188.0` hanya memuat `three.module.js`. Yang terkena `fisika`, `kimia`, `biologi`, dan `ipa`. **Belum dibetulkan di repo.** Yang sudah terbukti cukup: menyalin `three.module.js` menjadi `three.module.min.js` di dalam folder `PUSTAKA`.
+Paket npm `three` tidak memuat `three.module.min.js` (di situs, berkas itu dibuat jsDelivr). `scripts/pustaka.js` memakai `three.module.js` sebagai gantinya, jadi simulasi 3D juga jalan di cloud.
