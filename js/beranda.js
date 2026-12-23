@@ -31,9 +31,13 @@ loadKatalog().then(d => {
 function renderHome(bab, d){
   $('home').classList.remove('hidden');
 
+  // siswa yang sudah pernah belajar melihat "Lanjutkan belajar"; yang baru datang melihat bab unggulan
+  const lanjut = kartuLanjut(bab);
+  if(lanjut) $('featured').appendChild(lanjut);
+
   // bab unggulan: dari "unggulan" di katalog, atau bab lengkap pertama
   const f = bab.find(b => b.id === d.unggulan) || bab.find(b => b.status === 'lengkap');
-  if(f){
+  if(f && !lanjut){
     const a = mk('a', 'card feat'); a.href = babUrl(f.id); a.dataset.mapel = f.mapel;
     a.innerHTML = `<div class="art" style="color:var(--ink)">${FEAT_ART}</div>
       <div class="txt"><span class="eb">Bab unggulan · ${kelasLabel(f.kelas, f.mapel)} · ${f.mapel}</span><h3></h3><p class="muted"></p>
@@ -106,6 +110,36 @@ function renderHome(bab, d){
   });
 }
 
+// pelajaran berikutnya di bab yang terakhir dibuka
+function kartuLanjut(bab){
+  const t = Jejak.baca().terakhir, b = t && bab.find(x => x.id === t.bab);
+  if(!b || !b.lessons.length) return null;
+  const ids = b.lessons.map(l => l.id), sudah = Jejak.selesai(b.id, ids), sisa = berikutnya(b, t.p);
+  const e = mk('section', 'card lanjut'); e.dataset.mapel = b.mapel;
+  e.innerHTML = '<div class="txt"><small></small><h2></h2><p></p></div><div class="aksi"></div><button type="button" class="hapus">Hapus jejak belajar</button>';
+  e.querySelector('small').textContent = `${kelasLabel(b.kelas, b.mapel)} · ${b.mapel} · Bab ${b.no}`;
+  e.querySelector('h2').textContent = b.title;
+  e.querySelector('p').textContent = sisa ? (sudah.length || ids.indexOf(t.p) > 0 ? 'Berikutnya: ' : 'Mulai dari: ') + sisa.title : 'Semua pelajaran di bab ini sudah selesai kamu baca.';
+  e.querySelector('.txt').appendChild(bilahMaju(sudah.length, ids.length));
+  const tombol = (href, teks, utama) => { const a = mk('a', utama ? 'btn primary' : 'btn'); a.href = href; a.innerHTML = `<span></span> ${ic('arrow')}`; a.firstChild.textContent = teks; e.querySelector('.aksi').appendChild(a); };
+  if(sisa) tombol(babUrl(b.id, sisa.id), 'Lanjutkan belajar', true);
+  else {
+    const teman = bab.filter(x => x.kelas === b.kelas && x.mapel === b.mapel), next = teman[teman.indexOf(b) + 1];
+    if(b.kuis.length) tombol(kuisLink(b.kuis), 'Kerjakan kuis bab ini', true);
+    if(next) tombol(babUrl(next.id), 'Bab berikutnya', !b.kuis.length);
+  }
+  e.querySelector('.hapus').onclick = () => { if(confirm('Hapus semua tanda selesai di perangkat ini?')){ Jejak.hapus(); location.reload(); } };
+  return e;
+}
+// pelajaran p bila belum selesai, lalu yang belum selesai sesudahnya, lalu yang terlewat
+function berikutnya(b, p){
+  const sudah = Jejak.selesai(b.id, b.lessons.map(l => l.id)), i = Math.max(0, b.lessons.findIndex(l => l.id === p));
+  return [...b.lessons.slice(i), ...b.lessons.slice(0, i)].find(l => !sudah.includes(l.id));
+}
+// kembali lewat tombol Back: halaman lama ditampilkan lagi, jadi muat ulang bila jejaknya berubah
+const jejakAwal = Jejak.mentah();
+addEventListener('pageshow', e => { if(e.persisted && Jejak.mentah() !== jejakAwal) location.reload(); });
+
 /* ---------- kursus ---------- */
 function renderCourse(bab){
   $('course').classList.remove('hidden');
@@ -155,6 +189,7 @@ function renderCourse(bab){
     const anchor = 'bab-' + (i + 1);
     const t = mk('a'); t.href = '#' + anchor; t.innerHTML = `<small>Bab ${b.no || i + 1}</small>`; t.append(b.title); toc.appendChild(t);
 
+    const sudah = Jejak.selesai(b.id, b.lessons.map(l => l.id)), tamat = sudah.length > 0 && sudah.length === b.lessons.length;
     const u = mk('section', 'card unit'); u.id = anchor;
     u.innerHTML = `<div class="unit-h"><div><small>Bab ${b.no || i + 1}</small><h2><a></a></h2></div>
       <span class="pill ${b.status === 'lengkap' ? 'ok' : 'draf'}">${b.status === 'lengkap' ? ic('check', 'width:13px;height:13px') + 'Materi lengkap' : 'Draf'}</span></div>
@@ -165,10 +200,15 @@ function renderCourse(bab){
     b.lessons.forEach(l => {
       const li = mk('li'), a = mk('a'); a.href = babUrl(b.id, l.id);
       a.innerHTML = `<span class="kind" title="${kindOf(l.kind).label}">${ic(kindOf(l.kind).icon)}</span><span></span>`;
-      a.lastChild.textContent = l.title; li.appendChild(a); ul.appendChild(li);
+      a.lastChild.textContent = l.title; if(sudah.includes(l.id)) centang(a);
+      li.appendChild(a); ul.appendChild(li);
     });
+    if(sudah.length){
+      ul.before(bilahMaju(sudah.length, b.lessons.length));
+      t.appendChild(mk('small', 'maju-toc', tamat ? '✓ Selesai' : `${sudah.length} dari ${b.lessons.length} selesai`));
+    }
     const f = u.querySelector('.unit-f');
-    const go = mk('a', 'btn primary sm'); go.href = babUrl(b.id); go.innerHTML = `Mulai belajar ${ic('arrow', 'width:16px;height:16px')}`;
+    const go = mk('a', 'btn primary sm'); go.href = babUrl(b.id, sudah.length && !tamat ? berikutnya(b, sudah[sudah.length - 1]).id : ''); go.innerHTML = `${tamat ? 'Baca lagi' : sudah.length ? 'Lanjutkan belajar' : 'Mulai belajar'} ${ic('arrow', 'width:16px;height:16px')}`;
     f.appendChild(go);
     if(b.kuis.length){
       const q = mk('a', 'quizlink'); q.href = kuisLink(b.kuis);

@@ -203,9 +203,9 @@ const Blok = (() => {
 
   // daftar pelajaran di samping
   function samping(b, idx){
-    const li = b.lessons.map((l, i) => `<li><a href="${esc(babUrl(b.id, l.id))}"${i === idx ? ' class="on" aria-current="page"' : ''} title="${esc(l.title + ' · ' + kindOf(l.kind).label)}"><span class="kind">${ic(kindOf(l.kind).icon)}</span><span class="jd">${esc(l.title)}</span>${l.duration ? `<small>${esc(String(l.duration).replace(/\s*menit$/, ' mnt'))}</small>` : ''}</a></li>`).join('');
+    const li = b.lessons.map((l, i) => `<li><a href="${esc(babUrl(b.id, l.id))}" data-p="${esc(l.id)}"${i === idx ? ' class="on" aria-current="page"' : ''} title="${esc(l.title + ' · ' + kindOf(l.kind).label)}"><span class="kind">${ic(kindOf(l.kind).icon)}</span><span class="jd">${esc(l.title)}</span>${l.duration ? `<small>${esc(String(l.duration).replace(/\s*menit$/, ' mnt'))}</small>` : ''}</a></li>`).join('');
     const kuis = b.kuis.length ? `<div class="q"><a href="${esc(kuisLink(b.kuis))}">${ic('quiz')}<div>Uji pemahaman<small>${esc((b.kuis.length > 1 ? paketInfo(b.kuis) : b.kuis[0].questions + ' soal') + ' di Nalarin Kuis')}</small></div></a></div>` : '';
-    return `<a class="up" href="${esc(b.kelas ? courseUrl(b.kelas, b.mapel, kelompokOf(b.kelas, b.mapel)) : K.akar + 'index.html')}">${ic('left', 'width:15px;height:15px')}${esc((b.mapel || '') + ' ' + (b.kelas ? kelasLabel(b.kelas, b.mapel) : ''))}</a><div class="ctx">Bab ${esc(b.no)}</div><h2>${esc(b.title)}</h2><ol>${li}</ol>${kuis}`;
+    return `<a class="up" href="${esc(b.kelas ? courseUrl(b.kelas, b.mapel, kelompokOf(b.kelas, b.mapel)) : K.akar + 'index.html')}">${ic('left', 'width:15px;height:15px')}${esc((b.mapel || '') + ' ' + (b.kelas ? kelasLabel(b.kelas, b.mapel) : ''))}</a><div class="ctx">Bab ${esc(b.no)}</div><h2>${esc(b.title)}</h2><ol data-bab="${esc(b.id)}">${li}</ol>${kuis}`;
   }
 
   // Hanya menautkan ke PDF di server Kemendikdasmen; bukunya sendiri tidak boleh disebarluaskan.

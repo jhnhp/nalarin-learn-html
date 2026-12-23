@@ -40,6 +40,7 @@ function render(b){
   $('side').innerHTML = Blok.samping(b, idx);
   $('lesson').innerHTML = Blok.pelajaran(b, idx);
   pasangSimulasi();
+  pasangJejak();
   rapikanRumus($('lesson'));
 }
 

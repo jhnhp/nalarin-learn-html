@@ -23,7 +23,7 @@ nalarin-learn-html/
 ├── dukung.html           ← cara mendukung Nalarin lewat donasi (trakteer.id/nalarin-edu)
 ├── css/learn.css         ← tampilan situs (warna sama dengan Nalarin Kuis, warna per mapel)
 ├── css/sim.css           ← tampilan bersama untuk simulasi
-├── js/umum.js            ← tema, penyaring HTML, pemuat katalog
+├── js/umum.js            ← tema, penyaring HTML, jejak belajar (hanya di perangkat siswa), pemuat katalog
 ├── js/beranda.js         ← beranda, pencarian, halaman kursus
 ├── js/blok.js            ← bentuk semua jenis blok pelajaran, dipakai situs dan skrip bangun
 ├── js/pelajaran.js       ← tombol di halaman pelajaran: langkah contoh, cek pemahaman, simulasi, cetak

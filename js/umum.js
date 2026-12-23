@@ -62,6 +62,43 @@ addEventListener('afterprint', () => setTheme(temaLayar));
 
 if(!$('ikon')) document.body.insertAdjacentHTML('afterbegin', Blok.sprite());   // halaman jadi sudah membawa ikonnya sendiri
 
+/* ---------- jejak belajar ----------
+   Disimpan di perangkat siswa saja, dengan id bab dan id pelajaran (bukan alamat halaman):
+   {selesai: {"Kelas7/IPA/04 Gerak dan Gaya": ["gaya-gesek", …]}, terakhir: {bab, p}}
+   Id yang sudah tidak ada di materi dibiarkan tersimpan, tetapi tidak dihitung. */
+const Jejak = (() => {
+  const KUNCI = 'nalarin:belajar';
+  const mentah = () => { try{ return localStorage.getItem(KUNCI) || ''; }catch(e){ return ''; } };
+  function baca(){
+    let d = null; try{ d = JSON.parse(mentah()); }catch(e){}
+    const objek = x => x && typeof x === 'object' && !Array.isArray(x);
+    const o = {selesai: Object.create(null), terakhir: null}; if(!objek(d)) return o;
+    if(objek(d.selesai)) Object.keys(d.selesai).forEach(k => { if(Array.isArray(d.selesai[k])) o.selesai[k] = d.selesai[k]; });
+    if(objek(d.terakhir) && d.terakhir.bab) o.terakhir = d.terakhir;
+    return o;
+  }
+  const simpan = d => { try{ localStorage.setItem(KUNCI, JSON.stringify(d)); }catch(e){} };
+  return {
+    mentah, baca,
+    buka(bab, p){ const d = baca(); d.terakhir = {bab, p}; simpan(d); },
+    tandai(bab, p){ const d = baca(), s = d.selesai[bab] = d.selesai[bab] || []; if(!s.includes(p)){ s.push(p); simpan(d); } },
+    // id pelajaran yang sudah selesai, hanya dari daftar yang masih ada
+    selesai(bab, ids){ const s = baca().selesai[bab] || []; return ids.filter(p => s.includes(p)); },
+    hapus(){ try{ localStorage.removeItem(KUNCI); }catch(e){} },
+  };
+})();
+// tautan pelajaran diberi centang, juga untuk pembaca layar
+function centang(a){
+  if(a.classList.contains('selesai')) return;
+  a.classList.add('selesai'); a.appendChild(mk('span', 'sr', ' (selesai dibaca)'));
+}
+function bilahMaju(n, total){
+  const e = mk('div', 'maju'); e.innerHTML = '<span class="bilah"><i></i></span><small></small>';
+  e.querySelector('i').style.width = (total ? n / total * 100 : 0) + '%';
+  e.querySelector('small').textContent = `${n} dari ${total} pelajaran selesai`;
+  return e;
+}
+
 /* ---------- katalog ---------- */
 let _katalog = null;
 function loadKatalog(){
