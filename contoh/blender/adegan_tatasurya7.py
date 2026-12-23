@@ -165,6 +165,19 @@ def ts7_fase():
     x0 = -2.4; _bumi(2.2, (x0, 9, 0), 120, 89.9, awan=False); o = pijar('jalur', '#6d8fd6', .75); pipa([(x0 + 7 * cos(a), 0, 7 * sin(a)) for a in [2 * pi * i / 120 for i in range(120)]], .06, o, True)
     for i in range(8): a = 2 * pi * i / 8; _bulan_fase(1.15, (x0 + 7 * cos(a), -.5, 7 * sin(a)), (1, 0, 0), 1.35, .07); _bulan_fase(1.95, (x0 + 12.4 * cos(a), -.5, 12.4 * sin(a)), (sin(a), cos(a), 0), 1.35, .07)
     matahari((-1, .001, 0), 4.2, '#fff6e8', .6); langit([(-1, '#7285b8'), (1, '#a8badf')], .25); kamera_datar(36, 0); return dict(tembus=True, terang=.05)
+def ts7_bayangan():
+    """Gerhana Matahari (atas) dan gerhana Bulan (bawah) dilihat dari samping, Matahari di kanan. Besar dan jaraknya tidak sesuai skala.
+    Cahayanya datang agak dari depan supaya noda bayangan di Indonesia tampak. 36 x 27 satuan."""
+    A, B, t, c = 6.8, -6.7, .0507, Vector((1, -.5, 0)).normalized()   # t: tangen setengah lebar Matahari; c: arah ke Matahari
+    kipas = lambda nama, w, P, y: tanpa_bayang(jala(nama, [(a, y, b) for a, b in P], [tuple(range(len(P)))], pijar(nama, w, 1), halus=False))
+    with Kumpul() as g: [_grup(lambda: _planet(0, 5.2), (17.6, 0, z)) for z in (A, B)]
+    tanpa_bayang(*g.isi)
+    for x, z, r, x1 in ((3, A, .9, -11), (3, B, 2.6, -19)):
+        d = (x - x1) * t; kipas('luar', '#33448c', [(x, z + r), (x1, z + r + d), (x1, z - r - d), (x, z - r)], 4); kipas('inti', '#03050c', [(x, z + r), (x1, z + r - d), (x1, z - r + d), (x, z - r)], 3.9)
+    _bumi(2.6, (-11, 0, A), 57, 2); _bulan_fase(.9, (3, 14 * c.y / c.x, A), c, 1.35, .07); _bumi(2.6, (3, 0, B), 165, 2)
+    m = _bulan_fase(.9, (-11, 0, B), (.7, -.7, 0), 1.5, .35).data.materials[0].node_tree; e = next(n for n in m.nodes if n.type == 'EMISSION'); w = m.nodes.new('ShaderNodeMix'); w.data_type = 'RGBA'; w.blend_type = 'MULTIPLY'; w.inputs[0].default_value = 1; m.links.new(e.inputs[0].links[0].from_socket, w.inputs[6]); w.inputs[7].default_value = warna('#e8683a'); m.links.new(w.outputs[2], e.inputs[0])
+    random.seed(12); b = pijar('bintang', '#dfe8ff', 1.2); [tanpa_bayang(bola(.025 + .05 * random.random() ** 4, (random.uniform(-18, 18), 9, random.uniform(-14, 14)), b, seg=8)) for _ in range(150)]
+    matahari(-c, 12, '#fff6e8', 5.8); langit([(-1, '#7285b8'), (1, '#a8badf')], .10, ([(-1, '#121d47'), (1, '#1a2758')], 1)); kamera_datar(36, 0); return dict(terang=.05)
 def ts7_purnama():
     """Sisi Bulan yang selalu menghadap Bumi, disinari penuh; utaranya di atas. Garis tengahnya 0,96 lebar gambar."""
     _bulan_fase(2.4, (0, 0, 0), (0, -1, 0), 1.3); kamera_datar(5, 0); return dict(tembus=True, terang=.05)
