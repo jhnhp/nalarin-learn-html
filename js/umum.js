@@ -4,7 +4,7 @@ const $ = id => document.getElementById(id);
 const P = new URLSearchParams(location.search);
 const mk = (tag, cls, text) => { const e = document.createElement(tag); if(cls) e.className = cls; if(text != null) e.textContent = text; return e; };
 const nat = (a, b) => a.localeCompare(b, 'id', {numeric: true});
-const {esc, enc, babUrl, courseUrl, kuisLink, jenisIsi, paketInfo, kelompokOf, kelasLabel, ic, kindOf} = Blok;
+const {esc, enc, babUrl, courseUrl, kuisLink, jenisIsi, paketInfo, kelompokOf, kelasLabel, ic, ikonMapel, ikonBab, ikonGrup, kindOf} = Blok;
 
 // Sanitasi HTML konten sebelum dimasukkan ke DOM. Konten tetap mendukung
 // markup materi, tetapi elemen aktif dan atribut/event berbahaya dibuang.

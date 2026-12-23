@@ -70,14 +70,14 @@ function renderHome(bab, d){
     });
     cardDefs.forEach(def => {
       const c = mk('section', 'card kelas');
-      const h = mk('h3'); h.innerHTML = `<span class="n"></span>`; h.firstChild.textContent = def.kp ? def.kp[0] : tileOf(def.label);
+      const h = mk('h3'); const g = ikonGrup(def.label); h.innerHTML = g ? `<span class="mp" data-grup="${g.nama}">${g.svg}</span>` : '<span class="n"></span>'; if(!g) h.firstChild.textContent = tileOf(def.label);
       const ha = mk('a', '', def.label); ha.href = courseUrl(def.kelas, '', def.kp); ha.style.cssText = 'color:inherit;text-decoration:none'; h.appendChild(ha);
       c.appendChild(h);
       const ul = mk('ul');
       def.subjects.forEach(m => {
         const list = groups[j][def.kelas][m];
         const li = mk('li'), a = mk('a'); a.href = courseUrl(def.kelas, m); a.dataset.mapel = m;
-        a.innerHTML = `<span class="dot"></span><span></span><small>${list.length} bab</small>`;
+        a.innerHTML = `<span class="mp">${ikonMapel(m)}</span><span></span><small>${list.length} bab</small>`;
         a.children[1].textContent = m;
         li.appendChild(a); ul.appendChild(li);
       });
@@ -102,7 +102,7 @@ function renderHome(bab, d){
     if(!hits.length){ res.appendChild(mk('p', 'muted', 'Tidak ada materi yang cocok.')); return; }
     hits.slice(0, 30).forEach(({b, l}) => {
       const a = mk('a', 'card'); a.href = babUrl(b.id, l && l.id); a.dataset.mapel = b.mapel;
-      a.innerHTML = `<span class="kind">${ic(l ? kindOf(l.kind).icon : 'book')}</span><div><b></b><small></small></div>`;
+      a.innerHTML = `${l ? `<span class="kind">${ic(kindOf(l.kind).icon)}</span>` : ikonBab(b)}<div><b></b><small></small></div>`;
       a.querySelector('b').textContent = l ? l.title : 'Bab: ' + b.title;
       a.querySelector('small').textContent = kelasLabel(b.kelas, b.mapel) + ' · ' + b.mapel + (l ? ' · ' + b.title : '');
       res.appendChild(a);
@@ -116,7 +116,7 @@ function kartuLanjut(bab){
   if(!b || !b.lessons.length) return null;
   const ids = b.lessons.map(l => l.id), sudah = Jejak.selesai(b.id, ids), sisa = berikutnya(b, t.p);
   const e = mk('section', 'card lanjut'); e.dataset.mapel = b.mapel;
-  e.innerHTML = '<div class="txt"><small></small><h2></h2><p></p></div><div class="aksi"></div><button type="button" class="hapus">Hapus jejak belajar</button>';
+  e.innerHTML = ikonBab(b, 'mp') + '<div class="txt"><small></small><h2></h2><p></p></div><div class="aksi"></div><button type="button" class="hapus">Hapus jejak belajar</button>';
   e.querySelector('small').textContent = `${kelasLabel(b.kelas, b.mapel)} · ${b.mapel} · Bab ${b.no}`;
   e.querySelector('h2').textContent = b.title;
   e.querySelector('p').textContent = sisa ? (sudah.length || ids.indexOf(t.p) > 0 ? 'Berikutnya: ' : 'Mulai dari: ') + sisa.title : 'Semua pelajaran di bab ini sudah selesai kamu baca.';
@@ -155,8 +155,8 @@ function renderCourse(bab){
   const lessons = list.reduce((n, b) => n + b.lessons.length, 0);
   const sims = list.reduce((n, b) => n + simCount(b), 0);
   const quizzes = list.reduce((n, b) => n + b.kuis.length, 0);
-  const bn = $('banner');
-  bn.innerHTML = `<h1></h1><p></p><div class="stats"><span><b>${list.length}</b>bab</span><span><b>${lessons}</b>pelajaran</span><span><b>${sims}</b>simulasi</span><span><b>${quizzes}</b>kuis latihan</span></div>`;
+  const bn = $('banner'), grup = !MAPEL && ikonGrup(KELAS_LABEL); if(grup) bn.dataset.grup = grup.nama;
+  bn.innerHTML = `<h1></h1><p></p><div class="stats"><span><b>${list.length}</b>bab</span><span><b>${lessons}</b>pelajaran</span><span><b>${sims}</b>simulasi</span><span><b>${quizzes}</b>kuis latihan</span></div>${MAPEL || grup ? `<span class="bi">${grup ? grup.svg : ikonMapel(MAPEL)}</span>` : ''}`;
   bn.querySelector('h1').textContent = MAPEL ? MAPEL + ' · ' + KELAS_LABEL : KELAS_LABEL;
   bn.querySelector('p').textContent = MAPEL ? 'Kurikulum Merdeka. Pelajari tiap bab, lalu uji pemahamanmu lewat kuis.' : 'Pilih mata pelajaran.';
 
@@ -170,12 +170,11 @@ function renderCourse(bab){
     [...new Set(list.map(b => b.mapel))].sort(nat).forEach(m => {
       const c = mk('section', 'card kelas'); c.dataset.mapel = m;
       const items = list.filter(b => b.mapel === m);
-      c.innerHTML = `<h3><span class="n" style="background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--c)"></span><a style="color:inherit;text-decoration:none"></a></h3><ul></ul>`;
-      c.querySelector('.n').textContent = m.slice(0, 2);
+      c.innerHTML = `<h3><span class="mp">${ikonMapel(m)}</span><a style="color:inherit;text-decoration:none"></a></h3><ul></ul>`;
       const h = c.querySelector('h3 a'); h.textContent = m; h.href = courseUrl(KELAS, m, KELOMPOK);
       items.forEach(b => {
         const li = mk('li'), a = mk('a'); a.href = babUrl(b.id);
-        a.innerHTML = `<span class="dot"></span><span></span>`; a.children[1].textContent = b.title;
+        a.innerHTML = `${ikonBab(b)}<span></span>`; a.children[1].textContent = b.title;
         li.appendChild(a); c.querySelector('ul').appendChild(li);
       });
       grid.appendChild(c);
@@ -184,14 +183,14 @@ function renderCourse(bab){
     return;
   }
 
-  toc.appendChild(mk('div', 'muted', 'Daftar bab')).style.cssText = 'font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:6px 10px';
+  toc.appendChild(mk('div', 'muted', 'Daftar bab')).style.cssText = 'font-size:14px;font-weight:700;padding:6px 10px';
   list.forEach((b, i) => {
     const anchor = 'bab-' + (i + 1);
-    const t = mk('a'); t.href = '#' + anchor; t.innerHTML = `<small>Bab ${b.no || i + 1}</small>`; t.append(b.title); toc.appendChild(t);
+    const t = mk('a'); t.href = '#' + anchor; t.innerHTML = `${ikonBab(b)}<span><small>Bab ${b.no || i + 1}</small></span>`; t.lastChild.append(b.title); toc.appendChild(t);
 
     const sudah = Jejak.selesai(b.id, b.lessons.map(l => l.id)), tamat = sudah.length > 0 && sudah.length === b.lessons.length;
     const u = mk('section', 'card unit'); u.id = anchor;
-    u.innerHTML = `<div class="unit-h"><div><small>Bab ${b.no || i + 1}</small><h2><a></a></h2></div>
+    u.innerHTML = `<div class="unit-h">${ikonBab(b)}<div class="jd"><small>Bab ${b.no || i + 1}</small><h2><a></a></h2></div>
       <span class="pill ${b.status === 'lengkap' ? 'ok' : 'draf'}">${b.status === 'lengkap' ? ic('check', 'width:13px;height:13px') + 'Materi lengkap' : 'Draf'}</span></div>
       <p class="sum"></p><ul class="lessons"></ul><div class="unit-f"></div>`;
     const h = u.querySelector('h2 a'); h.textContent = b.title; h.href = babUrl(b.id);
@@ -205,7 +204,7 @@ function renderCourse(bab){
     });
     if(sudah.length){
       ul.before(bilahMaju(sudah.length, b.lessons.length));
-      t.appendChild(mk('small', 'maju-toc', tamat ? '✓ Selesai' : `${sudah.length} dari ${b.lessons.length} selesai`));
+      t.lastChild.appendChild(mk('small', 'maju-toc', tamat ? '✓ Selesai' : `${sudah.length} dari ${b.lessons.length} selesai`));
     }
     const f = u.querySelector('.unit-f');
     const go = mk('a', 'btn primary sm'); go.href = babUrl(b.id, sudah.length && !tamat ? berikutnya(b, sudah[sudah.length - 1]).id : ''); go.innerHTML = `${tamat ? 'Baca lagi' : sudah.length ? 'Lanjutkan belajar' : 'Mulai belajar'} ${ic('arrow', 'width:16px;height:16px')}`;

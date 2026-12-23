@@ -29,7 +29,7 @@ nalarin-learn-html/
 ├── js/pelajaran.js       ← tombol di halaman pelajaran: langkah contoh, cek pemahaman, simulasi, cetak
 ├── js/bab.js             ← halaman bab yang membaca bab.json
 ├── js/sim.js             ← perkakas simulasi (bidang koordinat, panah, titik geser)
-├── assets/               ← logo Nalarin
+├── assets/               ← logo Nalarin dan ikon mapel serta bab (dibuat scripts/buat_ikon.py)
 ├── katalog.json          ← daftar semua bab (dibuat otomatis)
 ├── buku.json             ← tautan PDF buku resmi untuk tombol unduh di halaman bab
 ├── buat-katalog.py       ← menyamakan bab dengan kuis dan menulis katalog.json

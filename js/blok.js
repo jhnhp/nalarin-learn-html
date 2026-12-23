@@ -3,6 +3,7 @@
    scripts/bangun.js saat membuat halaman siap terbit. Karena itu berkas ini hanya mengolah
    teks dan tidak boleh menyentuh document atau window. Tombolnya diurus js/pelajaran.js. */
 const Blok = (() => {
+  const I = typeof Ikon !== 'undefined' ? Ikon : require('./ikon.js');   // Node memuatnya sendiri
 
   // diisi pemakainya lewat Blok.atur({...})
   const K = {
@@ -68,6 +69,11 @@ const Blok = (() => {
   const ic = (name, style) => `<svg class="i"${style ? ` style="${style}"` : ''}><use href="#i-${name}"/></svg>`;
   // gambar semua ikon (atau hanya yang disebut); ditaruh sekali di awal <body>
   const sprite = nama => `<svg id="ikon" width="0" height="0" style="position:absolute" aria-hidden="true">${(nama || Object.keys(IKON)).map(n => `<symbol id="i-${n}" viewBox="0 0 24 24">${IKON[n]}</symbol>`).join('')}</svg>`;
+
+  // ikon berwarna dari assets/ikon.svg (lihat js/ikon.js)
+  const ikonMapel = m => I.svg(I.mapel(m), K.akar + 'assets/ikon.svg');
+  const ikonGrup = nama => { const g = I.grup(nama); return g && {nama: g, svg: I.svg(g, K.akar + 'assets/ikon.svg')}; };
+  const ikonBab = (b, kelas) => I.kotak(I.bab(b.title, b.mapel), K.akar + 'assets/ikon.svg', kelas);
 
   // jenis pelajaran: ikon dan label
   const KIND = {
@@ -205,7 +211,7 @@ const Blok = (() => {
   function samping(b, idx){
     const li = b.lessons.map((l, i) => `<li><a href="${esc(babUrl(b.id, l.id))}" data-p="${esc(l.id)}"${i === idx ? ' class="on" aria-current="page"' : ''} title="${esc(l.title + ' · ' + kindOf(l.kind).label)}"><span class="kind">${ic(kindOf(l.kind).icon)}</span><span class="jd">${esc(l.title)}</span>${l.duration ? `<small>${esc(String(l.duration).replace(/\s*menit$/, ' mnt'))}</small>` : ''}</a></li>`).join('');
     const kuis = b.kuis.length ? `<div class="q"><a href="${esc(kuisLink(b.kuis))}">${ic('quiz')}<div>Uji pemahaman<small>${esc((b.kuis.length > 1 ? paketInfo(b.kuis) : b.kuis[0].questions + ' soal') + ' di Nalarin Kuis')}</small></div></a></div>` : '';
-    return `<a class="up" href="${esc(b.kelas ? courseUrl(b.kelas, b.mapel, kelompokOf(b.kelas, b.mapel)) : K.akar + 'index.html')}">${ic('left', 'width:15px;height:15px')}${esc((b.mapel || '') + ' ' + (b.kelas ? kelasLabel(b.kelas, b.mapel) : ''))}</a><div class="ctx">Bab ${esc(b.no)}</div><h2>${esc(b.title)}</h2><ol data-bab="${esc(b.id)}">${li}</ol>${kuis}`;
+    return `<a class="up" href="${esc(b.kelas ? courseUrl(b.kelas, b.mapel, kelompokOf(b.kelas, b.mapel)) : K.akar + 'index.html')}">${ic('left', 'width:15px;height:15px')}${esc((b.mapel || '') + ' ' + (b.kelas ? kelasLabel(b.kelas, b.mapel) : ''))}</a><div class="ctx">${ikonBab(b)}Bab ${esc(b.no)}</div><h2>${esc(b.title)}</h2><ol data-bab="${esc(b.id)}">${li}</ol>${kuis}`;
   }
 
   // Hanya menautkan ke PDF di server Kemendikdasmen; bukunya sendiri tidak boleh disebarluaskan.
@@ -228,7 +234,7 @@ const Blok = (() => {
   }
 
   return {atur, esc, enc, slug, alamat, babUrl, courseUrl, kuisLink, jenisIsi, paketInfo, kelompokOf, kelasLabel,
-    IKON, ic, sprite, kindOf, JENIS: Object.keys(BLOK), KARTU: Object.keys(KARTU), bungkusSel, ruas, judulHalaman, samping, pelajaran};
+    IKON, ic, ikonMapel, ikonBab, ikonGrup, sprite, kindOf, JENIS: Object.keys(BLOK), KARTU: Object.keys(KARTU), bungkusSel, ruas, judulHalaman, samping, pelajaran};
 })();
 
 if(typeof module !== 'undefined') module.exports = Blok;
