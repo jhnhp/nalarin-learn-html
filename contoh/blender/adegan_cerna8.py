@@ -7,7 +7,7 @@ from adegan_fisika import pohon, cemara, rumah, buku, lilin
 from adegan_gerak import kapsul
 from adegan_kesebangunan import lempeng
 from adegan_gelombang8 import _cerah, _meja_tua, _terang
-from adegan_campuran8 import _lengkung, _piring, _acak, _butiran, _gundukan, _uap, _keramik, _besi, _gelas, _sendok
+from adegan_campuran8 import _lengkung, _piring, _acak, _butiran, _gundukan, _uap, _keramik, _besi, _gelas, _sendok, _kotak_sel, _kc, _kaca_tembus, _selubung
 
 V = Vector
 
@@ -201,13 +201,13 @@ def _lembar_bentuk(P, langkah, angkat, m, tebal=0, nama='lembar bentuk'):
     v, _, f, *_ = delaunay_2d_cdt(T, [(i, (i + 1) % n) for i in range(n)], [], 1, 1e-6); o = jala(nama, [angkat(*q) for q in v], [tuple(q) for q in f], m, sudut=0)
     if tebal: t = o.modifiers.new('t', 'SOLIDIFY'); t.thickness = tebal; t.offset = 0
     return o
-def _jonjot(daftar, m, sisi=6, nama='jonjot'):
-    """Banyak jari kecil dalam satu jala. daftar: [(pangkal, arah, panjang, jari-jari)]."""
-    v, f = [], []; C = ((0, 1), (.55, 1.0), (.82, .86), (.96, .5))
+def _jonjot(daftar, m, sisi=6, nama='jonjot', C=((0, 1), (.55, 1.0), (.82, .86), (.96, .5))):
+    """Banyak jari kecil dalam satu jala. daftar: [(pangkal, arah, panjang, jari-jari)]. C: bentuk jarinya (bagian panjang, bagian jari-jari)."""
+    v, f = [], []; K = len(C) - 1
     for p, d, l, r in daftar:
         p, d = V(p), V(d).normalized(); a = d.orthogonal().normalized(); b = d.cross(a); i = len(v)
         for t, k in C: v += [tuple(p + d * l * t + (a * cos(2 * pi * j / sisi) + b * sin(2 * pi * j / sisi)) * r * k) for j in range(sisi)]
-        v.append(tuple(p + d * l)); f += [(i + q * sisi + j, i + q * sisi + (j + 1) % sisi, i + (q + 1) * sisi + (j + 1) % sisi, i + (q + 1) * sisi + j) for q in range(3) for j in range(sisi)] + [(i + 3 * sisi + j, i + 3 * sisi + (j + 1) % sisi, i + 4 * sisi) for j in range(sisi)]
+        v.append(tuple(p + d * l)); f += [(i + q * sisi + j, i + q * sisi + (j + 1) % sisi, i + (q + 1) * sisi + (j + 1) % sisi, i + (q + 1) * sisi + j) for q in range(K) for j in range(sisi)] + [(i + K * sisi + j, i + K * sisi + (j + 1) % sisi, i + (K + 1) * sisi) for j in range(sisi)]
     return jala(nama, v, f, m, sudut=0)
 def _campur_letak(m, basah, sumbu, a, b, goyang=.3, frek=1.2, kasar=None):
     """Mengubah warna bahan m menjadi `basah` di sisi a dan tetap kering di sisi b sepanjang sumbu (0 x, 1 y, 2 z); batasnya bergelombang."""
@@ -758,3 +758,416 @@ def _usus_besar(P, r, m, pita, n=None, N=26, dalam=.17, ujung=.012, tebal=.045):
     """Usus besar berkantong-kantong di sepanjang P dengan pita otot memanjang di depannya."""
     H = _mulus(P, n or 14 * N); j = lambda t, a: r * _tumpul(t, ujung) * (1 - dalam + dalam * 1.45 * abs(sin(pi * N * t)) ** .55 * (.62 + .38 * min(1, abs(sin(a)) * 2.2)))
     o = _tabung(H, j, m, 40, nama='usus besar'); L = len(H); pipa([tuple(H[i] + V((0, -1, 0)) * (j(i / (L - 1), 0) - .012)) for i in range(4, L - 4)], tebal, pita, sisi=4); return o
+def _mulut(x=0, z=18.0, u=1):
+    """Mulut terbuka dilihat dari depan: bibir, rongga gelap, dua deret gigi, dan lidah. Lebarnya 2,2 u."""
+    with Kumpul() as g:
+        bola(1, (0, .12, 0), mat('rongga mulut', '#8a2b33', .5), (.98, .30, .60), 40); pipa([(1.0 * cos(a), -.10, .62 * sin(a)) for a in [2 * pi * i / 28 for i in range(28)]], .15, mat('bibir', '#d9736c', .42, sss=.2, lapis=.4), siklik=True, sisi=5)
+        gg = mat('gigi', '#fffdf4', .22, lapis=.7); [kubus((w, .16, .27), (.96 * sin(q) * .86, -.18, s * (.47 * cos(q) - .055)), gg, .07, (0, s * q * .5, 0)) for s in (1, -1) for q, w in ((-1.02, .17), (-.66, .20), (-.36, .21), (-.12, .22), (.12, .22), (.36, .21), (.66, .20), (1.02, .17))]
+        bola(.5, (0, -.12, -.20), mat('lidah', '#ec7f88', .4, sss=.2, lapis=.4), (1.02, .5, .52), 36); pipa([(0, -.385, -.02), (0, -.40, -.20), (0, -.33, -.38)], .018, mat('alur lidah', '#c9565f', .5), sisi=3)
+    return induk(g.isi, (x, 0, z), (0, 0, 0), u)
+def _tinggi_kembung(P, langkah=.06):
+    """Fungsi f(x, z) = 0 di tepi P dan 1 di bagian paling lebar, tanpa lipatan (akar penyelesaian Poisson di dalam P)."""
+    import numpy as np
+    x0, x1, z0, z1 = min(q[0] for q in P), max(q[0] for q in P), min(q[1] for q in P), max(q[1] for q in P); h = max(langkah, max(x1 - x0, z1 - z0) / 110); xs, zs = np.arange(x0 - 2 * h, x1 + 2.5 * h, h), np.arange(z0 - 2 * h, z1 + 2.5 * h, h); X, Z = np.meshgrid(xs, zs, indexing='ij'); D = np.zeros(X.shape, bool)
+    for (a, b), (c, d) in zip(P, list(P[1:]) + [P[0]]):
+        if b != d: D ^= ((b > Z) != (d > Z)) & (X < (c - a) * (Z - b) / (d - b) + a)
+    u = np.zeros(X.shape)
+    for _ in range(int(1.2 * max(X.shape) ** 2 / 2)): u[1:-1, 1:-1] = np.where(D[1:-1, 1:-1], (u[2:, 1:-1] + u[:-2, 1:-1] + u[1:-1, 2:] + u[1:-1, :-2]) / 4 + 1, 0)
+    u /= u.max()
+    def f(x, z):
+        i, j = min(max((x - xs[0]) / h, 0), len(xs) - 1.001), min(max((z - zs[0]) / h, 0), len(zs) - 1.001); a, b = int(i), int(j); p, q = i - a, j - b
+        return float((u[a, b] * (1 - p) * (1 - q) + u[a + 1, b] * p * (1 - q) + u[a, b + 1] * (1 - p) * q + u[a + 1, b + 1] * p * q)) ** .5
+    return f
+def _kembung(P, tebal, m, langkah=.1, y=0, belakang=.3, tambah=None, nama='kembung', halus_=4):
+    """Bentuk menggembung dari garis tepi P (x, z), misalnya hati atau otot. Muka depannya setinggi `tebal` ke arah kamera di bagian paling lebar. Mengembalikan benda dan f(x, z) = letak y muka depannya."""
+    f = _tinggi_kembung(P); g = lambda x, z: y - tebal * f(x, z) - (tambah(x, z) if tambah else 0)
+    a = _lembar_bentuk(P, langkah, lambda x, z: (x, g(x, z), z), m, nama=nama); T = [v.co.copy() for v in a.data.vertices]; F = [tuple(q.vertices) for q in a.data.polygons]; bpy.data.objects.remove(a, do_unlink=True); n = len(P)
+    v = [tuple(q) for q in T] + [(q.x, y + tebal * belakang * f(q.x, q.z), q.z) for q in T[n:]]; k = lambda i: i if i < n else i + len(T) - n
+    o = jala(nama, v, F + [tuple(k(i) for i in reversed(q)) for q in F], m, sudut=0); s = o.modifiers.new('s', 'SMOOTH'); s.iterations = halus_; return o, g
+def _garis(g, P, r, m, n=40, angkat=.4, **w): """Garis atau pembuluh tipis yang menempel di muka g(x, z), lewat titik-titik P (x, z)."""; return pipa([(q.x, g(q.x, q.z) - r * angkat, q.z) for q in _mulus([(x, 0, z) for x, z in P], n)], r, m, sisi=4, **w)
+USUS_HALUS = [(1.45, 4.95), (2.02, 4.46), (1.5, 4.12), (.9, 4.38), (.3, 4.12), (-.3, 4.38), (-.9, 4.12), (-1.5, 4.36), (-2.06, 4.06), (-1.78, 3.60), (-1.2, 3.76), (-.6, 3.50), (0, 3.76), (.6, 3.50), (1.2, 3.76), (1.82, 3.62), (2.06, 3.20), (1.5, 2.90), (.9, 3.14), (.3, 2.90), (-.3, 3.12), (-.85, 2.92), (-1.32, 2.98), (-1.42, 2.56), (-.9, 2.34), (-.3, 2.50), (.3, 2.28), (.9, 2.50), (1.45, 2.28), (1.3, 1.80), (.6, 1.72), (-.1, 1.88), (-.8, 1.70), (-1.45, 1.78), (-1.80, 2.22), (-1.98, 2.72), (-2.45, 3.02)]
+USUS_BESAR = [(-2.72, 1.98), (-2.82, 3.0), (-2.98, 4.4), (-3.0, 5.55), (-2.62, 6.16), (-1.9, 5.74), (-1.05, 5.22), (0, 4.98), (1.0, 5.24), (1.85, 5.95), (2.5, 6.9), (3.0, 7.25), (3.18, 6.5), (3.18, 5.1), (3.15, 3.8), (3.05, 2.75), (2.55, 1.98), (1.80, 1.72), (1.10, 1.98), (.50, 2.36), (.02, 2.20)]
+HATI = [(-3.28, 8.5), (-3.12, 9.45), (-2.45, 10.12), (-1.45, 10.34), (-.35, 10.18), (.55, 10.08), (1.45, 10.12), (2.20, 10.02), (2.42, 9.74), (2.05, 9.42), (1.15, 9.08), (.45, 8.62), (-.25, 7.98), (-1.05, 7.52), (-1.85, 7.10), (-2.55, 6.78), (-3.02, 7.05), (-3.22, 7.75)]
+def c8_torso_cerna():
+    """Torso peraga tanpa lengan dengan saluran pencernaan, 18 x 22,5 satuan: x_svg = 20 (x + 9), y_svg = 20 (22,9 - z). Letak organnya dicatat di rancangan.md."""
+    torso(lengan=False, rongga='#ffeede'); X = lambda P, y: [(x, y, z) for x, z in P]
+    kr = _organ('kerongkongan', '#e8a06f'); lm = _organ('lambung', '#ef8f94', '#e47f86'); ht = _organ('hati', '#93392c', '#7d2d23', kasar=.28, lapis=.7); em = _organ('empedu', '#5c9c3d'); dj = _organ('dua belas jari', '#f0943c'); pk = _organ('pankreas', '#f2c94c', benjol=.7, frek=5, jarak=.07); uh = _organ('usus halus', '#f6b19f', '#ee9d8b'); ub = _organ('usus besar', '#bf6f55', '#ad6049'); pt = _organ('pita otot', '#e0a184'); rk = _organ('rektum', '#a9525a', '#97464e'); lu = _organ('kelenjar ludah', '#f3c95f', benjol=.6, frek=7, jarak=.05)
+    _mulut(); [lebur([bola(.40, (s * 1.32, -.10, 18.35), None, (.72, .7, 1.2), 24, goyang=.3, frek=3), bola(.2, (s * 1.12, -.15, 18.0), None, seg=20)], lu, .03, 4) for s in (-1, 1)]; [bola(.30, (s * .72, -.15, 17.08), lu, (1.25, .7, .85), 28, goyang=.3, frek=3) for s in (-1, 1)]
+    _tabung(_mulus([(0, .05, 17.35), (0, .05, 16.4), (.05, .05, 14.5), (.10, .0, 12.0), (.18, -.05, 10.7), (.50, -.10, 9.85), (1.05, -.15, 9.45)], 90), lambda t, a: .30 + .22 * max(0, 1 - t / .10) ** 1.5, kr)
+    # lambung: dasar di atas kiri tubuh, badan, lalu menyempit ke pilorus
+    L = [(1.65, -.35, 9.85), (1.98, -.4, 9.2), (2.08, -.45, 8.45), (1.80, -.5, 7.75), (1.12, -.55, 7.32), (.35, -.55, 7.25), (-.3, -.5, 7.42), (-.78, -.45, 7.50)]; J = [.78, .95, 1.02, .94, .78, .58, .40, .30]
+    lebur([pipa(L, 1, mat('x', '#ffffff'), ujung=lambda t: J[round(t * 7)]), bola(.90, (1.72, -.36, 9.72), None, (1, .9, 1), 32), antara((.85, -.18, 9.62), (1.5, -.3, 9.2), .30, None, .5)], lm, .06, 9, 'lambung')
+    _, h = _kembung(_tutup(HATI, 6), 1.0, ht, .075, -.42, .5, lambda x, z: .55 * max(0, min(1, (x + .2) / 1.6)), 'hati', 14); _garis(h, [(-.30, 10.12), (-.44, 9.5), (-.54, 8.8), (-.60, 8.2), (-.62, 7.84)], .04, _organ('ligamen hati', '#d9a08c'))
+    lebur([bola(.31, (-1.98, -.95, 6.92), None, (.95, .8, 1.25), 28), antara((-1.95, -.9, 7.1), (-1.72, -.6, 7.7), .23, None, .10)], em, .03, 5, 'empedu')
+    _tabung(_mulus([(-.74, -.42, 7.50), (-1.22, -.40, 7.40), (-1.60, -.34, 6.92), (-1.64, -.25, 6.1), (-1.30, -.1, 5.42), (-.5, .05, 5.2), (.5, .05, 5.25), (1.45, -.1, 4.95)], 80), lambda t, a: .35, dj)
+    lebur([bola(.58, (-.78, .0, 6.22), None, (1, .6, 1.0), 28), bola(.32, (-.82, .0, 5.75), None, (1, .6, 1), 20), pipa([(-.8, .05, 6.24), (0, .08, 6.36), (1.0, .12, 6.52), (2.1, .2, 6.95), (2.85, .2, 7.55)], .46, mat('x', '#ffffff'), ujung=lambda t: 1 - .50 * t), *[bola(.17, (-1.05 + .30 * i, -.26 + .02 * i, 6.20 + .055 * i + (.27 if i % 2 else -.23) * (1 - i * .05)), None, seg=16) for i in range(11)]], pk, .04, 9, 'pankreas')
+    _tabung(_mulus([(x, -.40 + (.20 * sin(i * 2.4) if i < 33 else -.12), z) for i, (x, z) in enumerate(USUS_HALUS)], 340), lambda t, a: .315 * _tumpul(t, .01), uh, 28)
+    _usus_besar(X(USUS_BESAR, -.75), .50, ub, pt, N=33, ujung=.032); _tabung(_mulus([(.30, -.72, 2.32), (.03, -.74, 2.02), (0, -.74, 1.6), (0, -.74, 1.2), (0, -.74, .90)], 50), lambda t, a: .43 - .20 * max(0, (t - .55) / .45) ** 1.5 + .05 * sin(pi * min(1, t / .8)), rk); bola(.15, (0, -.80, .92), mat('lubang anus', '#6d2b33', .5), (1, 1, .35), 20)
+    _tabung(_mulus([(-2.60, -.80, 2.22), (-2.34, -.90, 1.92), (-2.28, -.92, 1.60), (-2.06, -.92, 1.38), (-1.74, -.90, 1.40)], 40), lambda t, a: .15 * _tumpul(t, .08), ub, 20)
+    _terang(2.6); lampu((-10, -30, 24), 5200, 12, '#fff4e6', (0, 0, 9)); kamera_datar(22.5, 4, (0, 0, 11.65)); return dict(tembus=True)
+def _mosaik(nama, w, garis, skala=1.6, dalam=.5, jarak=.06, **k):
+    """Bahan permukaan yang tersusun dari sel-sel: petak Voronoi dengan garis tepi yang lebih gelap dan cekung."""
+    m = mat(nama, w, **{**dict(kasar=.42, lapis=.4, sss=.15), **k}); n, l = m.node_tree.nodes, m.node_tree.links; p = n['Principled BSDF']; c = n.new('ShaderNodeTexCoord'); t = n.new('ShaderNodeTexVoronoi'); t.feature = 'DISTANCE_TO_EDGE'; t.inputs['Scale'].default_value = skala; l.new(c.outputs['Object'], t.inputs['Vector'])
+    from kit import _jenjang
+    r = _jenjang(n, [(0, garis), (.045, garis), (.12, w), (1, w)]); l.new(t.outputs['Distance'], r.inputs[0]); l.new(r.outputs[0], p.inputs['Base Color']); q = n.new('ShaderNodeMapRange'); q.interpolation_type = 'SMOOTHSTEP'; q.inputs[2].default_value = .22; l.new(t.outputs['Distance'], q.inputs[0]); b = n.new('ShaderNodeBump'); b.inputs['Strength'].default_value = dalam; b.inputs['Distance'].default_value = jarak; l.new(q.outputs[0], b.inputs['Height']); l.new(b.outputs['Normal'], p.inputs['Normal']); return m
+def _gradasi_sumbu(nama, daftar, a, b, sumbu='X', **k):
+    """Bahan yang warnanya berubah menurut letaknya di dunia: daftar [(0..1, warna)] dari a sampai b."""
+    from kit import _jenjang
+    m = mat(nama, daftar[0][1], **{**dict(kasar=.3, lapis=.6, sss=.1), **k}); n, l = m.node_tree.nodes, m.node_tree.links; g = n.new('ShaderNodeNewGeometry'); s = n.new('ShaderNodeSeparateXYZ'); q = n.new('ShaderNodeMapRange'); q.inputs[1].default_value = a; q.inputs[2].default_value = b; l.new(g.outputs['Position'], s.inputs[0]); l.new(s.outputs[sumbu], q.inputs[0]); r = _jenjang(n, daftar); l.new(q.outputs[0], r.inputs[0]); l.new(r.outputs[0], n['Principled BSDF'].inputs['Base Color']); return m
+def _sel_epitel(p, sudut, u, m, inti, sikat=None, mekar=0, seg=2):
+    """Satu sel tiang: pangkalnya di p, ujung bebasnya ke arah `sudut` (0 = ke atas). u = (lebar, tebal, tinggi); mekar: ujungnya lebih lebar sekian kali (di lengkungan)."""
+    a, b, h = u; d = V((sin(sudut), 0, cos(sudut))); o = kubus((a * .95, b, h), tuple(V(p) + d * h / 2), m, min(a, b) * .26, (0, sudut, 0), seg)
+    for v in o.data.vertices: v.co.x *= 1 + mekar * (v.co.z / h + .5)
+    bola(a * .27, tuple(V(p) + d * h * .34 + V((0, -b / 2 - .01, 0))), inti, (1, .45, 1.35), 16, (0, sudut, 0))
+    if sikat: kubus((a * .95 * (1 + mekar), b * .96, h * .14), tuple(V(p) + d * h * 1.03), sikat, a * .08, (0, sudut, 0), 1)
+def _jari_vilus(x, y, z, t, r, m, miring=0): return bubut([(0, -.4), (r * 1.75, -.4), (r * 1.62, .10), (r * 1.18, .75), (r * 1.0, 1.7)] + [(r * (1.0 + .06 * sin(pi * q)), 1.7 + (t - r * 1.7 - 1.7) * q) for q in (.25, .5, .75, 1)] + [(r * cos(a) * 1.02, t - r * 1.05 + r * 1.05 * sin(a)) for a in [pi / 2 * i / 10 for i in range(1, 11)]], m, (x, y, z), seg=64, rot=(0, miring, 0), sudut=0)
+VILUS = [(-18.6, 0, 6.6), (-13, 0, 6.6), (-8, 0, 6.6), (-5.4, 0, 6.8), (-4.0, 0, 8.4), (-3.55, 0, 11), (-3.45, 0, 15), (-3.5, 0, 19), (-3.2, 0, 21.8), (-1.9, 0, 23.6), (0, 0, 24.2), (1.9, 0, 23.6), (3.2, 0, 21.8), (3.5, 0, 19), (3.45, 0, 15), (3.55, 0, 11), (4.0, 0, 8.4), (5.4, 0, 6.8), (8, 0, 6.6), (13, 0, 6.6), (18.6, 0, 6.6)]
+def c8_vilus():
+    """Potongan dinding usus halus, 36 x 28 satuan. Vilus tengah dibelah: tepi luarnya x 13,2 sampai 22,8, puncaknya y 2,4; satu lapis sel di x 13,8 dan 22,2.
+    Arteri kecil x 15,8, vena kecil x 20,2 (y 7 sampai 22), pembuluh limfa x 18 dari y 7,5; di alasnya arteri keluar kiri dan vena keluar kanan di y 23,8, limfa keluar kanan di y 25,8. Bidang x 0-12 dan 24-36 di atas y 8,5 kosong untuk nama."""
+    lu = _mosaik('epitel', '#f3a58f', '#e08f7a', 2.1, .45, .05); lb = _mosaik('epitel jauh', '#f7bdab', '#ecab98', 2.1, .35, .05); sl = mat('sel epitel', '#f6ab92', .38, lapis=.45, sss=.2); sl2 = mat('sel epitel 2', '#f09d85', .38, lapis=.45, sss=.2); it = mat('inti sel', '#7a4a86', .4, lapis=.4); sk = mat('mikrovili', '#ffe4d6', .6); ja = mat('jaringan dalam', '#ffdccf', .7, sss=.2, benjol=.12, frek=3, pijar=.22); ot = mat('otot polos', '#dd7d70', .5, lapis=.25, benjol=.5, frek=2.2, jarak=.10)
+    H = _mulus(VILUS, 96); N = len(H); T = [(H[min(i + 1, N - 1)] - H[max(i - 1, 0)]).normalized() for i in range(N)]; A = [math.atan2(-t.z, t.x) for t in T]; ds = (H[1] - H[0]).length
+    for i, p in enumerate(H): _sel_epitel(tuple(p), A[i], (.80, 1.5, 1.25), sl if i % 2 else sl2, it, sk, 1.25 * (A[min(i + 1, N - 1)] - A[max(i - 1, 0)]) / (2 * ds) if 0 < i < N - 1 else 0)
+    lempeng([(-18.6, 1.2)] + [(p.x, p.z - .05) for p in H] + [(18.6, 1.2)], 7, ja, (0, 4.0, 0), (pi / 2, 0, 0), tumpul=.03); kubus((37.2, 7.4, 1.6), (0, 3.7, .55), ot, .05)
+    for x, y, t, r, q in ((-8.6, 3.4, 11.4, 2.05, -.03), (-13.0, 3.2, 9.6, 1.95, .02), (-17.2, 3.5, 11.0, 2.0, .03), (8.6, 3.4, 10.6, 2.05, .03), (13.0, 3.2, 11.6, 2.0, -.02), (17.2, 3.5, 9.8, 1.95, -.03)): _jari_vilus(x, y, 6.9, t, r, lu, q)
+    for x, t in ((-15.2, 11.6), (-10.9, 11.0), (-6.4, 9.6), (6.4, 9.8), (10.9, 11.2), (15.2, 11.0)): _jari_vilus(x, 9.0, 6.9, t, 1.9, lb)
+    kubus((37.2, 10, .9), (0, 6.1, 7.1), lu, .3)
+    # pembuluh: arteri kecil naik di kiri, jaring kapiler, vena kecil turun di kanan, pembuluh limfa di tengah
+    g = _gradasi_sumbu('kapiler', [(0, '#dc2f38'), (.30, '#d43546'), (.52, '#8a4a9c'), (.74, '#3f68cc'), (1, '#2f5fc9')], -2.4, 2.4); y = -.22; lf = mat('limfa', '#2fb59c', .3, lapis=.6, sss=.1); P = lambda *q: [(a, y + c, b) for a, b, c in q]
+    pipa(P((-18.6, 4.2, 0), (-9, 4.25, 0), (-4.2, 4.2, 0), (-2.5, 4.9, 0), (-2.2, 7.5, 0), (-2.25, 11, 0), (-2.1, 15, 0), (-2.2, 18.5, 0), (-2.0, 20.6, 0)), .36, g, ujung=lambda t: 1.25 - .62 * t); pipa(P((2.0, 20.6, 0), (2.2, 18.5, 0), (2.1, 15, 0), (2.25, 11, 0), (2.2, 7.5, 0), (2.5, 4.9, 0), (4.2, 4.2, 0), (9, 4.25, 0), (18.6, 4.2, 0)), .36, g, ujung=lambda t: .63 + .62 * t)
+    for k in range(6): z = 8.8 + 2.05 * k; q = (-1) ** k; pipa(P((-2.15, z, 0), (-1.7, z + .95, -.05), (-1.25, z + .35, -.12), (-.75, z + 1.25, -.55), (0, z + .75 + .3 * q, -.70), (.75, z + 1.25, -.55), (1.25, z + .35, -.12), (1.7, z + .95, -.05), (2.15, z, 0)), .15, g, sisi=5)
+    for s_ in (-1, 1): pipa(P(*[(s_ * (1.28 + .22 * sin(k * 2.3)), 9.3 + .82 * k, -.14) for k in range(15)]), .13, g, sisi=5)
+    pipa(P((-2.0, 20.4, 0), (-1.75, 21.5, 0), (-1.0, 22.35, 0), (0, 22.6, 0), (1.0, 22.35, 0), (1.75, 21.5, 0), (2.0, 20.4, 0)), .20, g); pipa(P((-2.05, 19.8, 0), (-1.1, 21.0, -.1), (0, 21.5, -.1), (1.1, 21.0, -.1), (2.05, 19.8, 0)), .15, g)
+    pipa(P((0, 20.0, .05), (0, 17, .05), (0, 12, .05), (0, 7, .05), (.02, 3.9, .05), (.5, 2.3, .05), (3, 2.2, .05), (10, 2.2, .05), (18.6, 2.2, .05)), .52, lf); bola(.52, (0, y + .05, 20.0), lf, seg=32)
+    _terang(2.7); lampu((-14, -34, 30), 5200, 12, '#fff4e6', (0, 0, 12)); kamera_datar(36, 6, (0, 0, 14)); return dict(tembus=True, terang=.05)
+def _pipa_terbuka(R, tebal, L, m, a0=285, a1=535, lipat=0, jarak=1.35, seg=80):
+    """Pipa mendatar (sumbu x) sepanjang L yang bagian depan-atasnya dibuang. Dindingnya setebal `tebal`; lipat: tinggi lipatan melingkar di dinding dalamnya."""
+    zs = [-L / 2 + L * i / 160 for i in range(161)]; n = int(L / jarak); d = [(i - (n - 1) / 2) * jarak for i in range(n)]; q = lambda z: R - tebal - lipat * sum(math.exp(-((z - k) / .21) ** 2) for k in d)
+    o = bubut([(R, zs[0]), (R, zs[-1])] + [(q(z), z) for z in reversed(zs)] + [(R, zs[0])], m, a0=rad(a0), a1=rad(a1), seg=seg, sudut=50); o.rotation_euler = (0, pi / 2, 0); return o
+def c8_usus_lapis():
+    """Enam kotak 11 x 11 satuan: pipa, lempeng, dan sel yang rata (baris atas), lalu berlipat, bervili, dan bermikrovili (baris bawah). Isinya memenuhi lingkaran r 5 di pusat kotak."""
+    X = _kotak_sel(3, 11); mr = 18; c = cos(rad(mr)); Z = (5.5 / c, -5.5 / c); ot = mat('otot usus', '#cf6b60', .45, lapis=.35, sss=.1, benjol=.15, frek=5); sb = mat('jaringan ikat', '#ffd9cb', .6, sss=.2, pijar=.12); mk = mat('selaput lendir', '#f39f8a', .32, lapis=.6, sss=.2, benjol=.06, frek=4, pijar=.08)
+    sl = mat('sel usus', '#f6ab92', .36, lapis=.5, sss=.2); sl2 = mat('sel usus 2', '#f09d85', .36, lapis=.5, sss=.2); it = mat('inti sel usus', '#7a4a86', .35, lapis=.5); mv = mat('mikrovili', '#ffd3bf', .5, sss=.2, lapis=.2); a = _acak(5)
+    for b, z in enumerate(Z):
+        mundur = lambda isi, d: induk(isi, (0, (d + 90 * (1 - b)) * c, -(d + 90 * (1 - b)) * sin(rad(mr))))     # digeser searah pandangan supaya tidak saling membayangi
+        with Kumpul() as g: _pipa_terbuka(3.2, .40, 8.0, ot); _pipa_terbuka(2.8, .52, 8.0, mk, 283, 537, .80 if b else 0, 1.28)
+        mundur([induk(g.isi, (X[0], 0, z), (0, 0, rad(-14)))], 60)
+        with Kumpul() as g:
+            x = X[1]; h = -2.7; [kubus((10.9, 18.5, t), (x, 4.75, z + h + q), k, w) for t, q, k, w in ((1.0, -1.5, ot, .06), (.8, -.6, sb, .04), (.55, .02, mk, .12))]
+            if b: _jonjot([((x - 4.9 + 1.09 * i + (.54 if j % 2 else 0) * .9 + a.uniform(-.10, .10), -3.95 + .98 * j, z + h + .1), (a.uniform(-.08, .08), a.uniform(-.08, .08), 1), 3.1 * a.uniform(.90, 1.08), .46) for j in range(18) for i in range(10)], mk, 16, 'vili', ((0, 1.25), (.08, 1.02), (.4, 1), (.72, 1.04), (.82, .99), (.90, .82), (.955, .58), (.988, .30)))
+        mundur(g.isi, 30)
+        with Kumpul() as g:
+            x = X[2]; h = -4.2; t = 6.2
+            for j in range(3):
+                for i in range(5): _sel_epitel((x - 4.36 + 2.18 * i, 1.0 + 2.1 * j, z + h), 0, (2.18, 2.1, t), sl if (i + j) % 2 else sl2, it, None, 0, 4)
+            kubus((10.9, 6.6, .5), (x, 3.1, z + h - .2), sb, .05)
+            if b: _jonjot([((x - 5.3 + .265 * i + (.13 if j % 2 else 0), .12 + .30 * j, z + h + t - .05), (a.uniform(-.05, .05), a.uniform(-.05, .05), 1), 1.35 * a.uniform(.94, 1.05), .098) for j in range(20) for i in range(40)], mv, 6)
+        mundur(g.isi, 0)
+    _terang(2.6); lampu((-14, -34, 26), 4600, 12, '#fff4e6', (0, 0, 0)); kamera_datar(33, mr, (0, 0, 0)); return dict(tembus=True, terang=.05)
+def _palung(H, luar, tebal, m, buka=56, sisi=30, tutup=(True, True), nama='palung'):
+    """Tabung di sepanjang H yang dinding depannya dibuang selebar 2 x buka derajat. luar(t, a) = jari-jari luar, tebal(t) = tebal dinding; m = (luar, dalam, tepi potongan)."""
+    n = len(H); v, f, w = [], [], []; b = rad(buka)
+    for i in range(n):
+        T = (H[min(i + 1, n - 1)] - H[max(i - 1, 0)]).normalized(); u = V((0, -1, 0)); u = (u - T * T.dot(u)).normalized(); s = T.cross(u); t = i / (n - 1)
+        for dl in (0, 1):
+            for k in range(sisi + 1): a = b + (2 * pi - 2 * b) * k / sisi; r = max(luar(t, a) - dl * tebal(t), .02); v.append(H[i] + (u * cos(a) + s * sin(a)) * r)
+    K = sisi + 1; p = lambda i, dl, k: (2 * i + dl) * K + k
+    for i in range(n - 1):
+        for k in range(sisi): f += [(p(i, 0, k), p(i, 0, k + 1), p(i + 1, 0, k + 1), p(i + 1, 0, k)), (p(i, 1, k), p(i + 1, 1, k), p(i + 1, 1, k + 1), p(i, 1, k + 1))]; w += [0, 1]
+        f += [(p(i, 0, 0), p(i + 1, 0, 0), p(i + 1, 1, 0), p(i, 1, 0)), (p(i, 0, sisi), p(i, 1, sisi), p(i + 1, 1, sisi), p(i + 1, 0, sisi))]; w += [2, 2]
+    for i, ya in zip((0, n - 1), tutup):
+        if ya: f += [(p(i, 0, k), p(i, 1, k), p(i, 1, k + 1), p(i, 0, k + 1)) for k in range(sisi)]; w += [2] * sisi
+    o = jala(nama, v, f, m[0], sudut=50); [o.data.materials.append(q) for q in m[1:]]
+    for q, j in zip(o.data.polygons, w): q.material_index = j
+    return o
+KOLON = [(72, 232), (72, 205), (72, 160), (72, 108), (82, 76), (110, 62), (148, 72), (184, 82), (220, 74), (254, 60), (281, 76), (290, 106), (290, 150), (289, 192), (278, 226), (249, 243), (221, 230), (203, 211), (178, 212), (164, 234), (161, 262), (161, 296)]
+def _dari_svg(P, w=36, h=30, y=0): """Titik SVG (x, y) menjadi titik dunia untuk kamera tanpa kemiringan; satu satuan = 10."""; return [(a / 10 - w / 2, y, h - b / 10) for a, b in P]
+def c8_kolon():
+    """Usus besar sendirian, dinding depannya terbuka, 36 x 30 satuan. Garis tengah salurannya persis KOLON (satuan SVG), jari-jari dalamnya sekitar 2,1; usus halus masuk di (8,8; 20,3), apendiks (7,8; 22,6) sampai (11,7; 27,1)."""
+    ub = _organ('usus besar', '#bf6f55', '#ad6049'); dl = mat('selaput usus besar', '#fac9b6', .32, lapis=.55, sss=.2, benjol=.12, frek=2.5); tp = mat('tepi potongan', '#cf7a62', .4, lapis=.45); uh = _organ('usus halus', '#f6b19f', '#ee9d8b')
+    H = _mulus(_dari_svg(KOLON), 640); N = 31; akhir = .80; kan = lambda t: abs(sin(pi * N * t)) ** .5 if t < akhir else 1
+    def luar(t, a): k = max(0, min(1, (t - akhir) / .02)); r = 2.72 * (.84 + .16 * kan(t)) * (1 - k) + 2.35 * k; return r * _tumpul(min(t, .5), .040) * (1 - .60 * max(0, (t - .945) / .055) ** 1.5)
+    _palung(H, luar, lambda t: .40 + (.40 * (1 - kan(t)) ** 1.6 if t < akhir else .04), (ub, dl, tp), 60)
+    o = _tabung(_mulus(_dari_svg([(127, 232), (121, 219), (112, 209), (95, 203)], y=.2), 60), lambda t, a: .95 - .12 * t, uh, 32, False); bola(.98, (8.72 - 18, 1.55, 30 - 20.3), mat('bibir muara', '#ee9d88', .35, lapis=.5), (.62, .45, 1.0), 32, (0, 0, .7)); bola(.62, (8.58 - 18, 1.22, 30 - 20.3), mat('muara', '#8e3f36', .6), (.55, .45, 1.05), 28, (0, 0, .7)); bola(.82, (12.7 - 18, .2, 30 - 23.15), mat('lubang usus', '#8e3f36', .6), (1, 1, .35), 24, (0, .38, 0))
+    _tabung(_mulus(_dari_svg([(78, 226), (86, 243), (89, 260), (101, 272), (117, 271)], y=-.2), 50), lambda t, a: .55 * _tumpul(max(t, .5), .1), ub, 24)
+    _terang(2.6); lampu((-14, -34, 30), 5200, 12, '#fff4e6', (0, 0, 14)); kamera_datar(36, 0, (0, 0, 15)); return dict(tembus=True, terang=.05)
+def _sel_merah(r, m, pos=(0, 0, 0), hadap=(0, -1, 0), seg=56, tebal=1):
+    """Sel darah merah berjari-jari r: cakram cekung di kedua sisinya, bentuknya dari persamaan Evans dan Fung. hadap: arah muka lebarnya."""
+    t = lambda q: .5 * tebal * max(1 - q * q, 0) ** .5 * (.207 + 2.003 * q * q - 1.123 * q ** 4); Q = [sin(pi / 2 * i / 22) for i in range(23)]
+    o = bubut([(q * r, t(q) * r) for q in Q] + [(q * r, -t(q) * r) for q in reversed(Q[:-1])], m, pos, seg=seg, sudut=0, nama='sel darah merah'); o.rotation_euler = V(hadap).to_track_quat('Z', 'Y').to_euler(); return o
+def _daun_katup(R, H, n, t, x0, buka, m, tebal=.09, maju=1.0):
+    """Satu daun katup berbentuk kantong di dalam pipa berjari-jari R (sumbu x), menghadap arah aliran +x. n: arah dinding tempatnya menempel, t: arah melintang; buka: jarak tepi bebasnya dari tengah pipa (0 = tertutup)."""
+    n, t = V(n), V(t)
+    def f(i, j):
+        a = (i - .5) * pi; w = t * sin(a) * R + n * cos(a) * R; b = t * sin(a) * R * .97 + n * (buka + (R - buka) * (1 - cos(a)) * .12); q = w.lerp(b, j ** .85) - n * sin(pi * j) * .10 * R * cos(a) * 0; x = x0 - H * cos(a) ** .8 * (1 - j) + maju * j * cos(a) ** .5 if cos(a) > 0 else x0
+        return x, q.y, q.z
+    return lembar(f, 40, 20, m, tebal=tebal, nama='daun katup')
+def c8_pembuluh():
+    """Arteri, kapiler, dan vena yang dinding depannya dibuka, 36 x 16 satuan; pusatnya (7; 8), (18; 8), (29; 8). Arteri y 3,4 sampai 12,6, kapiler y 5 sampai 11, vena y 4 sampai 12."""
+    X = (-11, 0, 11); buka = 56; a0, a1 = 270 + buka, 270 - buka + 360; L = 7.7
+    def pipa_(R, t, m): return _pipa_terbuka(R, t, L, m, a0, a1)
+    lu = mat('selubung arteri', '#ee9a8e', .5, lapis=.3, sss=.15, benjol=.2, frek=6); ot = mat('otot arteri', '#cf3a3c', .42, lapis=.4, sss=.12, benjol=.25, frek=7); dl = mat('lapisan dalam arteri', '#ffb3a2', .28, lapis=.7, sss=.15)
+    with Kumpul() as g: pipa_(4.40, .36, lu); pipa_(4.05, 1.10, ot); pipa_(2.96, .26, dl)
+    induk(g.isi, (X[0], 0, 0), (0, 0, rad(-24)))
+    kp = _mosaik('sel kapiler', '#ec8f8a', '#c05c66', .55, .4, .08); it = mat('inti sel kapiler', '#7a4a86', .35, lapis=.5); sm = mat('sel darah merah', '#d7262b', .42, lapis=.30, sss=.15)
+    with Kumpul() as g:
+        pipa_(2.75, .28, kp); [_sel_merah(2.0, sm, (-2.95 + 1.97 * i, .15, -.02), (.80, -.58, .12 + .05 * (-1) ** i)) for i in range(4)]
+        for x, a in ((-2.6, 214), (-.4, 206), (1.9, 214), (-1.7, 330), (.8, 334), (3.0, 329), (.2, 100), (-2.8, 130), (2.8, 90)): r = 2.73; bola(.38, (x, r * sin(rad(a)), -r * cos(rad(a))), it, (1.5, .75, .55), 24, (rad(a) - pi, 0, 0))
+    induk(g.isi, (X[1], 0, 0), (0, 0, rad(-24)))
+    vl = mat('selubung vena', '#7f9ad6', .5, lapis=.3, sss=.1, benjol=.2, frek=6); vo = mat('otot vena', '#4f70bd', .42, lapis=.4, benjol=.2, frek=7); vd = mat('lapisan dalam vena', '#cfdcf7', .28, lapis=.7, sss=.1); kt = mat('daun katup', '#fff3e6', .4, lapis=.5, sss=.3)
+    with Kumpul() as g:
+        pipa_(4.35, .20, vl); pipa_(4.16, .26, vo); pipa_(3.91, .16, vd); [_daun_katup(3.75, 2.5, (0, 0, s), (0, s, 0), -.5, .42, kt, tebal=.12, maju=1.7) for s in (-1, 1)]
+    o = induk(g.isi, (X[2], 0, 0), (0, 0, rad(-24))); o.scale = (1, 1, .88)
+    _terang(2.6); lampu((-14, -34, 26), 4200, 12, '#fff4e6', (0, 0, 0)); kamera_datar(36, 8, (0, 0, 0)); return dict(tembus=True, terang=.05)
+def _dalam_pipa(o, R):
+    """Menarik titik-titik benda yang keluar dari pipa berjari-jari R (sumbu x) kembali ke dindingnya."""
+    for v in o.data.vertices:
+        r = math.hypot(v.co.y, v.co.z)
+        if r > R: v.co.y *= R / r; v.co.z *= R / r
+    return o
+def c8_arteri_plak():
+    """Tiga arteri terbelah memanjang, 36 x 13 satuan; pusatnya x 6,2, 18, dan 29,8, masing-masing selebar 10,8. Dinding y 2,8 sampai 10,2, rongga y 4 sampai 9. Di arteri kedua celahnya y 4,8 sampai 6,4 (x 17,5)."""
+    X = (-11.8, 0, 11.8); L = 10.8; a0, a1 = 362, 538; lu = mat('selubung arteri', '#ee9a8e', .5, lapis=.3, sss=.15, benjol=.2, frek=6); ot = mat('otot arteri', '#cf3a3c', .42, lapis=.4, sss=.12, benjol=.25, frek=7); dl = mat('lapisan dalam arteri', '#ffcabb', .3, lapis=.6, sss=.15, pijar=.06)
+    pk = _organ('plak', '#f5c84a', '#e3ab35', benjol=.4, frek=3, jarak=.05); pb = mat('plak terbelah', '#ffdc72', .5, lapis=.3, benjol=.6, frek=4, jarak=.06, ragam=.5, gelap='#eeb033', frek2=1.5, pijar=.10); bk = mat('gumpalan darah', '#8a1c22', .32, lapis=.55, sss=.1, benjol=.4, frek=3, jarak=.08); bb = mat('gumpalan terbelah', '#9c262c', .5, lapis=.3, benjol=.9, frek=3.2, jarak=.1, ragam=.5, gelap='#6b131a', frek2=1.8)
+    e = lambda x, z, a, c, b=2.4: bola(1, (x, .2, z), None, (a, b, c), 40, goyang=.06, frek=3)
+    for n, x in enumerate(X):
+        with Kumpul() as g: _pipa_terbuka(3.78, .30, L, lu, a0, a1); _pipa_terbuka(3.49, .75, L, ot, a0, a1); _pipa_terbuka(2.75, .25, L, dl, a0, a1)
+        induk(g.isi, (x, 0, 0))
+        if n == 1: A = [e(x + .1, -2.75, 3.9, 2.0), e(x - .5, -2.4, 2.2, 2.55), e(x + 1.1, -2.6, 1.9, 2.3), e(x - .2, 2.9, 3.0, 1.05), e(x + .6, 2.8, 1.6, 1.15)]
+        if n == 2: A = [e(x + .1, -2.75, 4.1, 2.3), e(x - .5, -2.3, 2.3, 2.75), e(x + 1.1, -2.5, 2.0, 2.5), e(x - .2, 2.9, 3.4, 1.35), e(x + .5, 2.75, 1.9, 1.55)]
+        if n: belah(_dalam_pipa(lebur(A, pk, .07, 5, 'plak'), 2.6), (0, .14, 0), (0, -1, 0), pb)
+        if n == 2: belah(lebur([e(x - .3, .75, 2.4, 1.15), e(x - 2.0, .25, 1.8, 1.75), e(x + 1.5, .65, 1.6, 1.25), e(x - 3.0, -.35, 1.2, 1.35), e(x + 2.6, .30, 1.0, 1.1)], bk, .06, 5, 'gumpalan'), (0, .22, 0), (0, -1, 0), bb)
+    _terang(2.6); lampu((-14, -34, 26), 4200, 12, '#fff4e6', (0, 0, 0)); kamera_datar(36, 10, (0, 0, 0)); return dict(tembus=True, terang=.08)
+def _otot(nama, a='#c9474a', b='#a12f36', arah='Z', skala=1.1): """Bahan otot dengan serat memanjang."""; return kayu(nama, a, b, skala, arah, .42, .35)
+def _susut(P, d):
+    """Garis tepi tertutup P (x, z) yang dimundurkan ke dalam sejauh d."""
+    n = len(P); L = sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(P, P[1:] + P[:1])); s = 1 if L > 0 else -1; H = []
+    for i in range(n): a, b = V(P[i - 1]), V(P[(i + 1) % n]); t = (b - a).normalized(); H.append((P[i][0] - s * t.y * d, P[i][1] + s * t.x * d))
+    return H
+def c8_betis():
+    """Tungkai bawah terpotong memanjang dari samping, dua kotak 18 x 30 satuan: otot lemas dengan telapak menapak, lalu otot menguncup dengan tumit terangkat.
+    Saluran vena kosong lurus di x 9 kotaknya: lebar 2,6 dari y 0 sampai 21 (kiri); di kanan menyempit menjadi 1,4 di y 4 sampai 11 dan kembali 2,6 mulai y 15, berakhir di y 19."""
+    kl = mat('kulit betis', '#e6b893', .55, sss=.12, lapis=.15); lk = mat('lemak betis', '#ffe9cf', .7, sss=.2, pijar=.18); tl = mat('tulang', '#f3e8cb', .45, lapis=.3, benjol=.2, frek=5); ur = mat('urat', '#fbf7f0', .35, lapis=.5, benjol=.3, frek=9); sl = mat('saluran vena', '#fffaf4', .6, pijar=.4); lt = kayu('lantai', '#d9a566', '#a9743f', .6, 'X', .45, .25)
+    LUAR = ([(46, -30), (40, 20), (36, 70), (38, 115), (48, 165), (58, 205), (62, 240), (56, 262), (50, 280), (56, 293), (76, 296), (110, 294), (140, 296), (163, 296), (172, 289), (168, 279), (150, 270), (128, 258), (118, 240), (116, 210), (124, 160), (134, 100), (140, 50), (138, 10), (138, -30)],
+            [(42, -30), (34, 10), (26, 50), (26, 85), (36, 130), (50, 170), (58, 200), (54, 218), (50, 234), (58, 246), (76, 254), (100, 272), (122, 288), (140, 296), (163, 296), (172, 289), (168, 279), (152, 268), (136, 248), (124, 222), (117, 200), (122, 165), (132, 110), (139, 60), (139, 20), (138, -30)])
+    OTOT = ([(66, -34), (52, 0), (45, 50), (44, 95), (52, 145), (62, 188), (66, 196), (72, 186), (76, 150), (77, 100), (77, 40), (77, 0), (76, -34)], [(64, -34), (46, -4), (34, 35), (31, 75), (40, 120), (52, 152), (57, 162), (66, 156), (77, 135), (83, 110), (83, 50), (80, 15), (77, -10), (76, -34)])
+    DALAM = ([(103, -34), (103, 60), (103, 150), (100, 205), (104, 214), (111, 190), (117, 140), (121, 80), (122, 20), (121, -34)], [(103, -34), (101, 0), (97, 45), (97, 110), (101, 145), (101, 180), (105, 186), (112, 165), (118, 125), (122, 70), (123, 20), (121, -34)])
+    TULANG = ([(129, -34), (128, 50), (122, 140), (109, 215), (101, 238)], [(129, -34), (128, 40), (121, 125), (109, 182), (102, 204)]); TUMIT = (((93, 255), (88, 262), (67, 278)), ((92, 221), (86, 226), (65, 236))); KAKI = (((104, 260), (138, 283)), ((103, 229), (138, 280))); URAT = ([(64, 150, .9), (66, 178, .55), (67, 200, .2), (67, 232, .1), (63, 262, .1), (61, 276, .2)], [(52, 125, 1.0), (56, 148, .55), (59, 168, .2), (62, 196, .1), (59, 222, .1), (59, 233, .2)])
+    for n, x0 in enumerate(_kotak_sel(2, 18)):
+        T = lambda P: [(x0 + (x - 90) / 10, 30 - y / 10) for x, y in P]; T3 = lambda P, y: [(x, y, z) for x, z in T(P)]; W = _tutup(T(LUAR[n]), 6)
+        lempeng(W, 3.0, kl, (0, 1.7, 0), (pi / 2, 0, 0), tumpul=.30); lempeng(_susut(W, .52), 1.0, lk, (0, .62, 0), (pi / 2, 0, 0), tumpul=.05); lempeng(T([(77, -34), (77, 0), (78, 60), (78, 190), (82, 222 - 26 * n), (100, 222 - 26 * n), (103, 180), (103, 0), (103, -34)]), .4, sl, (0, .24, 0), (pi / 2, 0, 0), tumpul=.02)
+        m1, m2 = (_otot('otot betis kuat', '#d8393e', '#ab262f'), _otot('otot dalam kuat', '#c93a42', '#9a2530')) if n else (_otot('otot betis', '#d4605c', '#b0434a'), _otot('otot betis dalam', '#c4555a', '#9f3d47'))
+        pipa([(x0 + (x - 90) / 10, y, 30 - z / 10) for x, z, y in URAT[n]], .42, ur, ujung=lambda t: 1.35 - .55 * sin(pi * t) ** .7); _kembung(_tutup(T(OTOT[n]), 5), 1.9 if n else 1.3, m1, .12, .15, .1, halus_=8); _kembung(_tutup(T(DALAM[n]), 5), 1.2 if n else .9, m2, .12, .15, .1, halus_=8)
+        u = T3(TULANG[n], .15); lebur([pipa(u, .62, tl, ujung=lambda t: 1 + .35 * max(0, (t - .6) / .4) ** 2), bola(.98, u[-1], None, (1, .9, .8), 28), bola(.62, (u[-1][0] + .55, u[-1][1], u[-1][2] - .55), None, (.8, .8, 1), 24)], tl, .06, 6); a, b, c = T3(TUMIT[n], .1); lebur([bola(.95, a, None, seg=24), bola(.75, b, None, seg=24), antara(b, c, .72, None, .95), bola(.98, c, None, seg=24)], tl, .06, 6); a, b = T3(KAKI[n], .1); lebur([bola(.72, a, None, seg=24), antara(a, b, .50, None, .42), bola(.55, b, None, seg=24)], tl, .06, 4); a, b = T3([(145, 287), (163, 289.5)], .1); lebur([antara(a, b, .36, None, .28), bola(.42, a, None, seg=20), bola(.33, b, None, seg=20)], tl, .05, 3)
+        kubus((16.8, 5, .5), (x0, 1.7, .08), lt, .06)
+    _terang(2.6); lampu((-14, -34, 30), 4200, 12, '#fff4e6', (0, 0, 14)); kamera_datar(36, 0, (0, 0, 15)); return dict(tembus=True, terang=.05)
+# ---------- jantung terbelah: satu permukaan yang ketinggiannya dihitung dari jarak ke tepi setiap ruang ----------
+JAN = dict(
+    ra=[(-5.6, 13.5), (-4.2, 13.5), (-3.05, 12.7), (-2.6, 11.4), (-2.65, 10.3), (-3.3, 9.6), (-4.6, 9.0), (-6.0, 9.1), (-7.1, 10.0), (-7.4, 11.4), (-6.9, 12.8)],
+    rv=[(-4.7, 8.35), (-3.6, 8.75), (-2.4, 9.25), (-1.6, 9.6), (-.5, 9.6), (-.05, 8.6), (.15, 7.4), (.62, 5.8), (1.12, 4.3), (1.25, 3.25), (.5, 2.8), (-1.1, 3.4), (-3.0, 4.6), (-4.35, 6.0), (-4.9, 7.4)],
+    lv=[(1.75, 9.3), (1.5, 8.2), (1.75, 6.9), (2.25, 5.4), (2.9, 4.1), (3.6, 3.35), (4.3, 3.8), (5.0, 5.0), (5.5, 6.7), (5.55, 8.2), (5.1, 9.2), (4.0, 9.45), (2.7, 9.5)],
+    la=[(3.3, 13.4), (2.7, 12.5), (2.65, 11.2), (3.0, 10.3), (4.0, 9.95), (5.3, 9.95), (6.2, 10.4), (6.75, 11.5), (6.5, 12.8), (5.6, 13.5), (4.4, 13.65)])
+KATUP = dict(tri=((-3.5, 9.05), (.45, -1), 1.30), mit=((4.1, 9.65), (-.1, -1), 1.30), pul=((-1.05, 10.1), (.35, 1), .95), aor=((1.6, 10.3), (-.3, 1), .95))     # pusat, arah aliran, jari-jari
+def _lembut(t): t = max(0, min(1, t)); return t * t * (3 - 2 * t)
+def _ciut(P, s, c, w): return [(x + (1 - s) * w(x, z) * (c[0] - x), z + (1 - s) * w(x, z) * (c[1] - z)) for x, z in P]
+def _ruang_jantung(sa, sv):
+    """Garis tepi keempat ruang kalau serambinya tinggal sa dan biliknya tinggal sv dari ukuran penuh; lubang katupnya tetap di tempat."""
+    return dict(ra=_ciut(JAN['ra'], sa, (-5.5, 11.3), lambda x, z: _lembut((z - 8.9) / 1.4)), la=_ciut(JAN['la'], sa, (4.5, 11.7), lambda x, z: _lembut((z - 9.7) / 1.4)), rv=_ciut(JAN['rv'], sv, (-.25, 7.0), lambda x, z: _lembut((9.0 - z) / 2.0)), lv=_ciut(JAN['lv'], sv, (3.55, 7.2), lambda x, z: _lembut((9.3 - z) / 2.0)))
+def _jarak_bertanda(P, X, Z):
+    """Jarak bertanda dari titik-titik (X, Z) ke garis tepi tertutup P; negatif di dalam."""
+    import numpy as np
+    m = np.full(X.shape, 1e9); d = np.zeros(X.shape, bool)
+    for (a, b), (c, e) in zip(P, P[1:] + P[:1]):
+        u, v = c - a, e - b; t = np.clip(((X - a) * u + (Z - b) * v) / (u * u + v * v + 1e-12), 0, 1); m = np.minimum(m, (X - a - t * u) ** 2 + (Z - b - t * v) ** 2)
+        if b != e: d ^= ((b > Z) != (e > Z)) & (X < u * (Z - b) / v + a)
+    return np.sqrt(m) * np.where(d, -1, 1)
+def _jarak_kotak(c, arah, R, l0, l1, X, Z, bulat=.15):
+    """Jarak bertanda ke saluran lurus: berpusat di c, searah `arah`, setengah lebarnya R, dari l0 sampai l1."""
+    import numpy as np
+    k = math.hypot(*arah); ex, ez = arah[0] / k, arah[1] / k; u = (X - c[0]) * ex + (Z - c[1]) * ez - (l0 + l1) / 2; w = (X - c[0]) * ez - (Z - c[1]) * ex; a, b = abs(u) - (l1 - l0) / 2 + bulat, abs(w) - R + bulat; return np.hypot(np.maximum(a, 0), np.maximum(b, 0)) + np.minimum(np.maximum(a, b), 0) - bulat
+def _satu(a, b, k=.3):
+    import numpy as np
+    h = np.maximum(k - abs(a - b), 0) / k; return np.minimum(a, b) - h * h * k / 4
+def _bahan_jantung():
+    """Dinding merah muda (makin tua kalau menguncup), tepi rongga terang, rongga kanan kebiruan dan rongga kiri kemerahan; dibaca dari atribut dalam, sisi, dan tegang."""
+    from kit import _jenjang
+    m = mat('jantung terbelah', '#e98f87', .36, lapis=.45, sss=.12, benjol=.10, frek=3); n, l = m.node_tree.nodes, m.node_tree.links; p = n['Principled BSDF']
+    def baca(q): a = n.new('ShaderNodeAttribute'); a.attribute_name = q; return a.outputs['Fac']
+    def aduk(f, a, b):
+        x = n.new('ShaderNodeMix'); x.data_type = 'RGBA'; l.new(f, x.inputs[0])
+        for i, c in ((6, a), (7, b)):
+            if isinstance(c, str): x.inputs[i].default_value = warna(c)
+            else: l.new(c, x.inputs[i])
+        return x.outputs[2]
+    d = baca('dalam'); q = n.new('ShaderNodeMapRange'); q.inputs[2].default_value = 1.9; l.new(d, q.inputs[0]); R = []
+    for dft in ([(0, '#dfe6fb'), (.10, '#dfe6fb'), (.17, '#8fa9e2'), (.6, '#5f82d2'), (1, '#4a6fc6')], [(0, '#ffe0d6'), (.10, '#ffe0d6'), (.17, '#ef8078'), (.6, '#dd4a4e'), (1, '#c93640')]): r = _jenjang(n, dft); l.new(q.outputs[0], r.inputs[0]); R.append(r.outputs[0])
+    b = n.new('ShaderNodeMapRange'); b.interpolation_type = 'SMOOTHSTEP'; b.inputs[1].default_value = .03; b.inputs[2].default_value = .10; l.new(d, b.inputs[0]); l.new(aduk(b.outputs[0], aduk(baca('tegang'), '#f4948a', '#cf5450'), aduk(baca('sisi'), R[0], R[1])), p.inputs['Base Color']); return m
+def _permukaan_rongga(kn, kr, lr, X, Z, h, tegang, m, dalam=1.75, halus=55):
+    """Permukaan organ terbelah dari tiga medan jarak bertanda: rongga kanan kn, rongga kiri kr, dan batas luar lr. Rongganya cekung, tepi luarnya membulat, dan nilai tegang (0-1) menuakan warna dindingnya."""
+    import numpy as np
+    cv = np.minimum(kn, kr); t = np.clip(-cv / dalam, 0, 1); d = 1.085 * dalam * np.sqrt(1 - (1 - t) ** 2); w = np.clip((-cv - .25) / .3, 0, 1)
+    for _ in range(halus): e = d.copy(); e[1:-1, 1:-1] = (d[2:, 1:-1] + d[:-2, 1:-1] + d[1:-1, 2:] + d[1:-1, :-2]) / 4; d = d + w * (e - d)
+    r = .55; e = np.clip(-lr, 0, r); y = d + r - np.sqrt(np.maximum(r * r - (r - e) ** 2, 0)) - .22 * np.clip(-lr / 2.5, 0, 1) ** .5 * (cv > 0) * np.clip(cv / .5, 0, 1)
+    gx, gz = np.gradient(lr, h); g = gx ** 2 + gz ** 2 + 1e-9; dl = lr < 0; tetangga = dl.copy(); tetangga[1:] |= dl[:-1]; tetangga[:-1] |= dl[1:]; u = tetangga.copy(); tetangga[:, 1:] |= u[:, :-1]; tetangga[:, :-1] |= u[:, 1:]; tepi = tetangga & ~dl; X2, Z2 = np.where(tepi, X - lr * gx / g, X), np.where(tepi, Z - lr * gz / g, Z)
+    no = -np.ones(X.shape, int); no[tetangga] = np.arange(tetangga.sum()); a, b, c, e = no[:-1, :-1], no[1:, :-1], no[1:, 1:], no[:-1, 1:]; ada = (a >= 0) & (b >= 0) & (c >= 0) & (e >= 0) & (dl[:-1, :-1] | dl[1:, :-1] | dl[1:, 1:] | dl[:-1, 1:]); f = np.stack([a[ada], b[ada], c[ada], e[ada]], 1)
+    o = jala('organ terbelah', np.stack([X2[tetangga], y[tetangga], Z2[tetangga]], 1).tolist(), f.tolist(), m, sudut=0)
+    for nama, v in (('dalam', d), ('sisi', (kr < kn).astype(float)), ('tegang', tegang * np.ones(X.shape))): o.data.attributes.new(nama, 'FLOAT', 'POINT').data.foreach_set('value', v[tetangga].astype('f'))
+    return o
+def _petak_titik(x0, x1, z0, z1, h): import numpy as np; return np.meshgrid(np.arange(x0, x1, h), np.arange(z0, z1, h), indexing='ij')
+def _permukaan_jantung(R, sa, sv, ta, tv, m, h=.06):
+    import numpy as np
+    X, Z = _petak_titik(-9, 9, .6, 15.4, h); D = {k: _jarak_bertanda(_tutup(P, 6), X, Z) for k, P in R.items()}; K = KATUP
+    tri, mit = _jarak_kotak(*K['tri'], -.7, .6, X, Z), _jarak_kotak(*K['mit'], -.6, .6, X, Z); pul, aor = _jarak_kotak(*K['pul'], -1.0, 1.25, X, Z), _jarak_kotak(*K['aor'], -1.2, 1.25, X, Z)
+    vka, vkb = _jarak_kotak((-4.9, 13.6), (0, 1), .84, -1.6, .7, X, Z), _jarak_kotak((-6.4, 9.0), (0, 1), .80, -.7, 1.7, X, Z); p1, p2 = _jarak_kotak((6.5, 12.35), (1, .12), .46, -1.4, .85, X, Z), _jarak_kotak((6.5, 10.95), (1, -.10), .46, -1.4, .85, X, Z)
+    kn = _satu(_satu(_satu(D['ra'], vka), vkb, .7), _satu(_satu(tri, D['ra'], .2), _satu(D['rv'], pul, .5), .2)); kr = _satu(_satu(_satu(D['la'], p1), p2), _satu(_satu(mit, D['la'], .2), _satu(D['lv'], aor, .5), .2))
+    lr = D['ra'] - .40 - .45 * (1 - sa)
+    for a, k in ((D['la'] - .40 - .45 * (1 - sa), .6), (D['rv'] - .54 - .75 * (1 - sv), .6), (D['lv'] - 1.5 - 1.3 * (1 - sv), .8), (pul - .38, .5), (aor - .38, .5), (vka - .32, .4), (vkb - .32, .4), (p1 - .28, .3), (p2 - .28, .3), (tri - .5, .5), (mit - .6, .5)): lr = _satu(lr, a, k)
+    at = np.minimum(D['ra'] - .4, D['la'] - .4); bl = np.minimum(D['rv'] - .5, D['lv'] - 1.5); q = np.clip(.5 + (at - bl) / 1.2, 0, 1); return _permukaan_rongga(kn, kr, lr, X, Z, h, tv * q + ta * (1 - q), m)
+def _katup(c, arah, R, buka, maju, H, kubah, m, tebal=.13, dalam=1.15, takik=.55, lebar=1):
+    """Separuh belakang katup berdaun dua di saluran berjari-jari R yang berpusat di c. buka: jarak tepi bebasnya dari tengah, maju: letak tepi bebasnya searah aliran, H: dalamnya kantong, kubah: gembungan (negatif = melawan aliran), lebar: bagian setengah lingkaran yang ditutup tiap daun (1 = sampai bertemu di belakang)."""
+    k = math.hypot(*arah); e, s = V((arah[0] / k, 0, arah[1] / k)), V((arah[1] / k, 0, -arah[0] / k)); c = V((c[0], 0, c[1])); O = []
+    for q in (-1, 1):
+        def f(i, j): a = pi / 2 * i * lebar; u = j ** .9; w = R * cos(a) * (1 - u) + buka * cos(a) * u; h = -H * cos(a) ** .8 * (1 - j) + maju * (1 - takik * sin(a) ** 2 if lebar == 1 else 1 - .85 * i ** 2.2) * j + kubah * sin(pi * j) * (.35 + .65 * cos(a)); return tuple(c + s * q * w + e * h + V((0, dalam * R * sin(a) * (1 - .06 * j) - .03, 0)))
+        O.append(lembar(f, 22, 18, m, tebal=tebal, nama='daun katup'))
+    return O
+def _cincin(R, r, pos, arah, m, seg=56):
+    """Cincin bulat berjari-jari R setebal r di pos, menghadap `arah`."""
+    o = bubut([(R + r * cos(2 * pi * i / 16), r * sin(2 * pi * i / 16)) for i in range(17)], m, tuple(pos), seg=seg); o.rotation_euler = V(arah).to_track_quat('Z', 'Y').to_euler(); return o
+def _buluh(P, r, m, rim, lumen, n=70, terbuka=(0, 1), y=0, kerah=None):
+    """Pembuluh utuh lewat titik-titik P (x, y, z); ujung yang disebut di `terbuka` (0 pangkal, 1 ujung) terlihat terpotong dan berongga."""
+    H = _mulus([(a, b + y, c) for a, b, c in P], n); _tabung(H, lambda t, a: r, m, 32, nama='pembuluh')
+    if kerah: _cincin(r * .97, .17, H[0], H[1] - H[0], kerah)
+    for q in terbuka: p, d = (H[-1], H[-1] - H[-3]) if q else (H[0], H[0] - H[2]); d.normalize(); k = d.to_track_quat('Z', 'Y').to_euler(); bubut([(r * 1.03, -.10), (r * 1.06, .0), (r * .98, .07), (r * .80, .05), (r * .76, -.12)], rim, tuple(p), seg=40).rotation_euler = k; o = silinder(r * .80, .05, tuple(p - d * .02), lumen, .01, seg=40); o.rotation_euler = k
+SIKAP_JANTUNG = [(1.0, .85, 1, 0, 0, 0), (.70, 1.0, 1, 0, 1, 0), (.75, 1.0, 0, 0, .3, .45), (.85, .80, 0, 1, 0, .8), (.95, .55, 0, 1, 0, 1), (1.0, .55, 0, 0, 0, .6), (.90, .70, 1, 0, 0, 0), (.95, .78, 1, 0, 0, 0)]     # serambi, bilik, katup serambi-bilik terbuka, katup arteri terbuka, tegang serambi, tegang bilik
+def _jantung(n):
+    """Jantung terbelah pada sikap n (0-7), tampak depan; x -10 sampai 10, z 0 sampai 22. Letak dalam sel 200 x 220 satuan SVG: serambi kanan (50, 107), bilik kanan (87, 160), serambi kiri (146, 102), bilik kiri (136, 152), sekat (111, 155), vena kava atas (51, 60) dan bawah (35, 165), aorta (122, 43), arteri pulmonalis (124, 74), vena pulmonalis (182, 94) dan (182, 113); katup kanan (65, 130), katup kiri (141, 124), pangkal arteri pulmonalis (90, 119), pangkal aorta (116, 117)."""
+    sa, sv, av, sl, ta, tv = SIKAP_JANTUNG[n]; kt = mat('daun katup jantung', '#fff6ec', .4, lapis=.5, sss=.25); pp = mat('otot penegang', '#ee9f94', .4, lapis=.4, sss=.1); tl = mat('tali katup', '#fffaf2', .5, lapis=.3); _permukaan_jantung(_ruang_jantung(sa, sv), sa, sv, ta, tv, _bahan_jantung())
+    mr, bi = _organ('arteri merah', '#d93a40', '#c42f36', kasar=.3), _organ('vena biru', '#5580d8', '#4871c8', kasar=.3); rm, rb = mat('tepi merah', '#f7a89c', .4, lapis=.4), mat('tepi biru', '#b9c9f2', .4, lapis=.4); kr = mat('kerah jantung', '#f7a89f', .4, lapis=.4, sss=.1); lm, lb = mat('lubang merah', '#8c1f27', .6), mat('lubang biru', '#2f4a92', .6)
+    _katup(*KATUP['tri'], *((.80, 2.0, 0, .0) if av else (.02, .35, 0, -.42)), kt, lebar=.68 if av else 1); _katup(*KATUP['mit'], *((.80, 2.0, 0, .0) if av else (.02, .35, 0, -.42)), kt, lebar=.68 if av else 1)
+    [_katup(*KATUP[k], *((.80, 1.05, .30, .02) if sl else (.02, .22, .50, -.34)), kt, .11, takik=.0, lebar=.62 if sl else 1) for k in ('pul', 'aor')]
+    # otot penegang dan tali katup ikut bergerak bersama dinding bilik
+    for g, c, w0, pasang in (('tri', (-.25, 7.0), 9.0, (((-2.6, 4.9), (-2.95, 6.2), -1), ((-.15, 4.5), (-.95, 5.9), 1))), ('mit', (3.55, 7.2), 9.3, (((2.55, 4.55), (3.0, 6.0), -1), ((4.75, 4.75), (4.55, 6.1), 1)))):
+        (cx, cz), ar, R = KATUP[g]; k = math.hypot(*ar); ex, ez = ar[0] / k, ar[1] / k
+        for p, q, sisi in pasang:
+            (px, pz), (qx, qz) = _ciut([p, q], sv, c, lambda x, z: _lembut((w0 - z) / 2.0)); lebur([antara((px, .75, pz), (qx, .55, qz), .42, None, .26), bola(.26, (qx, .55, qz), None, seg=16)], pp, .05, 4); sx, sz = ez * -sisi, -ex * -sisi; bk, mj = (.80, 1.9) if av else (.32, .40)
+            for d in (-.22, .22): u = (cx + sx * (bk + d * (.5 if av else 1)) + ex * mj, cz + sz * (bk + d * (.5 if av else 1)) + ez * mj); antara((qx + sx * d * .5, .50, qz + .15), (u[0], .22, u[1]), .035, tl, seg=8)
+    _buluh([(-4.9, .15, 13.9), (-4.9, .15, 15.6), (-4.75, .05, 17.3), (-4.6, -.9, 18.6)], 1.13, bi, rb, lb, terbuka=(1,), kerah=kr); _buluh([(-6.45, .25, 8.6), (-6.5, .3, 6.5), (-6.55, .2, 4.4), (-6.55, -.8, 3.0)], 1.15, bi, rb, lb, terbuka=(1,), kerah=kr)
+    _buluh([(6.9, .15, 12.40), (8.0, .1, 12.62), (9.1, -.55, 12.85)], .74, mr, rm, lm, 40, (1,), kerah=kr); _buluh([(6.9, .15, 10.92), (8.0, .1, 10.75), (9.1, -.55, 10.55)], .74, mr, rm, lm, 40, (1,), kerah=kr)
+    _buluh([(1.28, .15, 11.35), (.98, .15, 12.3), (.35, .6, 13.7), (-.12, .9, 15.0), (.0, 1.0, 16.4), (.9, 1.1, 17.5), (2.6, 1.3, 17.75), (4.1, 1.7, 16.7), (4.6, 2.2, 15.0), (4.6, 2.6, 13.4)], 1.24, mr, rm, lm, 120, (), kerah=kr)
+    for P, r in (([(.35, 1.0, 17.2), (.0, .8, 18.6), (-.35, .0, 19.9)], .48), ([(1.6, 1.1, 17.9), (1.65, .8, 19.2), (1.7, .0, 20.4)], .42), ([(2.9, 1.3, 17.8), (3.3, .9, 18.9), (3.7, .1, 20.0)], .44)): _buluh(P, r, mr, rm, lm, 30, (1,))
+    _buluh([(-.62, -.05, 11.25), (-.10, -.75, 12.4), (.95, -1.0, 13.6), (2.4, -.6, 14.6), (4.2, -.1, 15.1), (6.0, -.1, 15.15), (7.6, -.8, 15.0)], 1.10, bi, rb, lb, 110, (1,), kerah=kr); _buluh([(1.3, -.5, 14.0), (.4, 1.4, 14.7), (-1.6, 2.7, 14.85), (-4.6, 2.7, 14.7), (-6.6, 1.9, 14.6), (-8.0, .8, 14.5)], .98, bi, rb, lb, 90, (1,))
+def c8_jantung_sikap():
+    """Delapan sikap jantung terbelah dalam satu denyut, 4 x 2 sel 20 x 22 satuan."""
+    for n in range(8):
+        with Kumpul() as g: _jantung(n)
+        induk(g.isi, (-30 + 20 * (n % 4), 0, 0 if n < 4 else -22))
+    _cahaya_jantung(); kamera_datar(80, 0, (0, 0, 0)); return dict(tembus=True, terang=.05)
+def _cahaya_jantung(): _terang(2.2); matahari((.42, 1, -.62), 2.6, '#fff4e6', 9)
+def c8_jantung_belah():
+    """Jantung terbelah saat beristirahat, 36 x 30 satuan; letaknya sama dengan _jantung ditambah (80, 40) satuan SVG."""
+    with Kumpul() as g: _jantung(0)
+    induk(g.isi, (0, 0, 4)); _cahaya_jantung(); kamera_datar(36, 0, (0, 0, 15)); return dict(tembus=True, terang=.05)
+# ---------- lembar organ untuk peta peredaran darah: lima sel 12 x 12 satuan, titik asalnya di tengah sel ----------
+def _skema_jantung():
+    """Jantung empat ruang yang disederhanakan, terbelah, 12 x 12 satuan. Letak dalam sel 120 x 120 satuan SVG: serambi kanan (27, 35), bilik kanan (40, 78), serambi kiri (93, 35), bilik kiri (85, 78), katup (29, 56) dan (89, 56), katup pangkal arteri (53, 51) dan (69, 51). Mulut pembuluh selebar 11: vena kava (0, 36), vena pulmonalis (120, 36), arteri pulmonalis (53, 5), aorta (69, 5)."""
+    import numpy as np
+    X, Z = _petak_titik(-6, 6, -6, 6, .045); D = lambda P: _jarak_bertanda(_tutup(P, 6), X, Z)
+    ra = D([(-4.3, 4.0), (-3.0, 4.15), (-2.0, 3.5), (-1.8, 2.3), (-2.1, 1.2), (-3.2, .75), (-4.4, .95), (-5.05, 1.9), (-5.0, 3.2)]); la = D([(4.2, 4.0), (3.0, 4.15), (2.05, 3.5), (1.85, 2.3), (2.1, 1.2), (3.1, .75), (4.2, .95), (4.85, 1.9), (4.8, 3.2)])
+    rv = D([(-4.35, -.2), (-3.0, .1), (-1.6, .2), (-.75, -.1), (-.6, -1.4), (-.3, -2.9), (.05, -4.2), (-.4, -4.75), (-1.6, -4.2), (-3.2, -2.9), (-4.3, -1.4)]); lv = D([(1.15, -.1), (2.3, .1), (3.4, -.1), (3.75, -1.2), (3.45, -2.6), (2.55, -3.85), (1.75, -3.5), (1.2, -2.2), (1.0, -1.0)])
+    tri, mit = _jarak_kotak((-3.1, .4), (0, 1), .95, -.9, .9, X, Z), _jarak_kotak((2.9, .4), (0, 1), .90, -.9, .9, X, Z); pul, aor = _jarak_kotak((-.72, 2.2), (-.02, 1), .56, -3.2, 3.6, X, Z), _jarak_kotak((.92, 2.2), (.02, 1), .56, -3.0, 3.6, X, Z); vk, vp = _jarak_kotak((-5.2, 2.4), (1, 0), .56, -2.0, 1.2, X, Z), _jarak_kotak((5.0, 2.4), (1, 0), .56, -1.2, 2.0, X, Z)
+    kn = _satu(_satu(_satu(ra, vk, .5), tri, .3), _satu(rv, pul, .5), .3); kr = _satu(_satu(_satu(la, vp, .5), mit, .3), _satu(lv, aor, .5), .3); lr = ra - .42
+    for a, k in ((la - .42, .7), (rv - .5, .7), (lv - 1.15, .8), (pul - .34, .5), (aor - .34, .5), (vk - .34, .5), (vp - .34, .5), (tri - .5, .5), (mit - .6, .5)): lr = _satu(lr, a, k)
+    batas = np.maximum(np.maximum(abs(X) - 5.92, Z - 5.55), -Z - 5.9); lr = np.maximum(lr, batas); _permukaan_rongga(kn, kr, lr, X, Z, .045, .25, _bahan_jantung(), 1.2, 40)
+    kt = mat('daun katup jantung', '#fff6ec', .4, lapis=.5, sss=.25); [_katup((c, .55), (0, -1), .95, .50, 1.55, 0, .10, kt, .13, lebar=.36) for c in (-3.1, 2.9)]; [_katup((c, .9), (0, 1), .56, .02, .16, .38, -.22, kt, .10, takik=0) for c in (-.70, .94)]
+def _dekat_garis(P):
+    """Fungsi jarak dari titik (x, z) ke garis patah P."""
+    T = list(zip(P, P[1:]))
+    def f(x, z):
+        r = 1e9
+        for (a, b), (c, e) in T: u, v = c - a, e - b; t = max(0, min(1, ((x - a) * u + (z - b) * v) / (u * u + v * v))); r = min(r, math.hypot(x - a - t * u, z - b - t * v))
+        return r
+    return f
+def _paru():
+    """Sepasang paru-paru dengan batang tenggorokan, tampak depan: paru kanan (kiri gambar) tiga gelambir, paru kiri dua gelambir dengan lekuk tempat jantung."""
+    a = _organ('paru', '#f0988f', '#e27f79', kasar=.40, lapis=.4); tr = mat('batang tenggorokan', '#f6e6d2', .5, lapis=.25, sss=.1); cc = mat('cincin tenggorokan', '#dcbf9f', .5, lapis=.2); K = lambda G: (lambda x, z: -.62 * sum(math.exp(-(q(x, z) / .13) ** 2) for q in G))
+    for P, G in (([(-.85, 2.9), (-1.0, 3.9), (-1.75, 4.75), (-2.75, 4.65), (-3.85, 3.6), (-4.75, 1.9), (-5.3, -.4), (-5.6, -2.9), (-5.65, -4.9), (-5.1, -5.05), (-3.9, -4.35), (-2.4, -3.95), (-1.1, -3.95), (-.72, -3.3), (-.75, -.5), (-1.15, .9), (-1.05, 2.0)], ([(-.2, 1.35), (-2.4, 1.05), (-6, 1.0)], [(-6, .75), (-3.6, -.7), (-2.2, -2.2), (-1.5, -4.4)])),
+                 ([(.85, 2.9), (1.0, 3.9), (1.75, 4.75), (2.75, 4.65), (3.85, 3.6), (4.75, 1.9), (5.3, -.4), (5.6, -2.9), (5.65, -4.9), (5.1, -5.05), (3.9, -4.4), (2.7, -4.0), (2.0, -3.4), (1.95, -2.4), (2.05, -1.4), (1.5, -.4), (1.15, .9), (1.05, 2.0)], ([(.6, 2.2), (2.3, 1.2), (3.8, -.6), (4.5, -2.6), (4.6, -5.2)],))): _kembung(_tutup(P, 6), 1.9, a, .055, tambah=K([_dekat_garis(q) for q in G]), halus_=3)
+    _tabung(_mulus([(0, -.5, 5.8), (0, -.45, 4.4), (0, -.4, 3.0)], 30), lambda t, a: .60, tr, 28); [_tabung(_mulus([(0, -.4, 3.25), (s * .45, -.45, 2.6), (s * 1.1, -.55, 2.05), (s * 1.6, .2, 1.6)], 30), lambda t, a: .46 - .06 * t, tr, 24) for s in (-1, 1)]; [_cincin(.59, .10, (0, -.47, 5.5 - .40 * i), (0, 0, 1), cc, 40) for i in range(6)]
+def _otak():
+    """Otak dari samping, dahinya ke kiri gambar: otak besar berlipat, otak kecil, dan batang otak."""
+    from mathutils import noise
+    m = mat('otak besar', '#f6b2a6', .36, lapis=.5, sss=.2, ragam=.2, gelap='#ea9a92', frek2=1.6); q = mat('otak kecil', '#e58f88', .40, lapis=.4, sss=.15); bt = mat('batang otak', '#f7d3bd', .4, lapis=.4, sss=.2)
+    o = lebur([bola(1, (-.2, 0, 1.55), None, (5.1, 3.2, 3.35)), bola(1, (-3.0, 0, .85), None, (2.6, 2.7, 2.4)), bola(1, (3.1, 0, .9), None, (2.35, 2.6, 2.3))], None, .07, 10); t = lebur([bola(1, (-1.35, -1.75, -1.35), None, (2.75, 1.55, 1.25), rot=(0, rad(-14), 0)), bola(1, (1.0, -1.7, -.75), None, (2.1, 1.5, 1.15), rot=(0, rad(-20), 0))], None, .07, 12); o = lebur([o, t], m, .055, 5, nama='otak besar'); o.data.update(); N = [v.normal.copy() for v in o.data.vertices]
+    for v, n in zip(o.data.vertices, N): p = v.co * .40; f = noise.noise(p + V((3, 0, 5))) + .30 * noise.noise(p * 2.3 + V((7, 3, 1))); v.co -= n * .46 * (1 - abs(sin(9.5 * f)) ** .62)
+    c = bola(1, (0, 0, 0), q, (1, 1, 1), 200)
+    for v in c.data.vertices: x, y, z = v.co; v.co = V((2.0 * x, 2.0 * y, 1.45 * z)); v.co += v.normal * .16 * (abs(sin(5.2 * (v.co.z + .12 * v.co.x ** 2))) ** .6 - 1)
+    c.location = (2.95, 0, -2.45); c.rotation_euler = (0, rad(16), 0); _tabung(_mulus([(.9, 0, -.9), (1.0, 0, -2.3), (1.3, 0, -3.7), (1.75, 0, -5.4)], 40), lambda t, a: .82 - .36 * t + .30 * math.exp(-((t - .36) / .13) ** 2), bt, 36)
+def _usus_potong():
+    """Sepotong usus halus berkelok lima, kedua ujungnya terpotong dan berongga."""
+    P = [(-5.0, 3.9), (-3.4, 4.35), (0, 4.35), (3.1, 4.35), (4.35, 3.3), (3.1, 2.25), (0, 2.25), (-3.1, 2.25), (-4.35, 1.2), (-3.1, .15), (0, .15), (3.1, .15), (4.35, -.9), (3.1, -1.95), (0, -1.95), (-3.1, -1.95), (-4.35, -3.0), (-3.1, -4.05), (0, -4.05), (3.4, -4.05), (5.0, -3.6)]
+    H = _mulus([(x, .12 * sin(1.3 * x + z) - (1.5 if i in (0, len(P) - 1) else 0), z) for i, (x, z) in enumerate(P)], 520); m = _organ('usus potong', '#f3a283', '#e08367'); dl = mat('dalam usus potong', '#b5494b', .45, lapis=.4); tp = mat('tepi usus potong', '#f8c6b6', .4, lapis=.4)
+    _tabung(H, lambda t, a: 1.0 * (1 + .045 * sin(2 * pi * t * 62) + .02 * sin(a * 3 + t * 40)), m, 40)
+    for p, d in ((H[0], H[0] - H[3]), (H[-1], H[-1] - H[-4])): d.normalize(); _cincin(.80, .20, p, d, tp); o = silinder(.70, .06, tuple(p + d * .06), dl, .01, seg=40); o.rotation_euler = d.to_track_quat('Z', 'Y').to_euler()
+def _tungkai_otot():
+    """Tungkai dari samping, telapaknya ke kanan gambar: kulit tinggal di tepi dan di kaki, di dalamnya otot paha depan dan belakang, otot betis dengan urat putih ke tumit, dan tempurung lutut."""
+    k = mat('kulit tungkai', '#d39a70', .5, lapis=.15, sss=.15); l = mat('dasar tungkai', '#f3c9a6', .6, sss=.1); m, m2 = _otot('otot tungkai', '#dc5a5c', '#ad353b', 'Z', 1.5), _otot('otot tungkai belakang', '#c64549', '#98292f', 'Z', 1.5); u = mat('urat tungkai', '#fff6e8', .4, lapis=.4, sss=.15)
+    A = [(-3.6, 5.85), (-1.2, 5.92), (1.75, 5.85), (2.05, 4.0), (2.2, 2.4), (2.3, 1.3), (2.5, .5), (2.25, -.5), (1.95, -1.7), (1.55, -3.1), (1.4, -4.0)]; B = [(-1.05, -4.0), (-1.45, -3.0), (-2.15, -1.7), (-2.1, -.6), (-1.6, .3), (-1.95, 1.4), (-2.7, 3.0), (-3.4, 4.6)]
+    lempeng(_tutup(A + [(2.1, -4.5), (3.3, -4.78), (4.4, -4.92), (4.95, -5.25), (4.85, -5.72), (4.3, -5.9), (1.5, -5.9), (-.8, -5.9), (-1.55, -5.6), (-1.5, -4.9)] + B, 6), .9, k, (0, .25, 0), (pi / 2, 0, 0), tumpul=.28); lempeng(_susut(_tutup(A + [(.3, -4.6), (-.25, -5.45), (-1.35, -5.55), (-1.4, -4.8)] + B, 6), .30), .12, l, (0, -.24, 0), (pi / 2, 0, 0), tumpul=.03)
+    for P, t, b in (([(-.80, 5.70), (1.50, 5.70), (1.82, 4.0), (1.98, 2.5), (1.92, 1.45), (1.05, 1.15), (.15, 2.4), (-.50, 4.1)], 1.0, m), ([(-3.35, 5.70), (-.85, 5.70), (-.62, 4.1), (0, 2.4), (.62, 1.15), (.15, .55), (-1.35, .45), (-1.75, 1.45), (-2.5, 3.1), (-3.2, 4.6)], .95, m2), ([(-1.5, .50), (-.1, .70), (.42, -.5), (.25, -1.9), (-.35, -3.2), (-.85, -3.6), (-1.22, -2.9), (-1.95, -1.7), (-1.92, -.5)], 1.1, m), ([(1.32, -.15), (2.05, -.45), (1.75, -1.8), (1.35, -3.1), (1.15, -4.05), (.70, -3.9), (.88, -2.1), (1.12, -.95)], .7, m), ([(.35, .35), (1.25, .10), (1.05, -1.2), (.80, -2.4), (.68, -4.05), (-.15, -4.1), (-.10, -2.8), (.38, -1.3)], .7, m2)): _kembung(_tutup(P, 6), t, b, .06, -.24, halus_=2)
+    _tabung(_mulus([(-.82, -.75, -2.9), (-.74, -.60, -3.7), (-.80, -.52, -4.5), (-.95, -.45, -5.3)], 30), lambda t, a: .25 + .08 * t, u, 24); bola(.62, (1.72, -.52, .62), u, (.80, .75, 1.1)); _tabung(_mulus([(1.72, -.6, .3), (1.76, -.6, -.3), (1.72, -.5, -.85)], 20), lambda t, a: .25 - .06 * t, u, 20); _tabung(_mulus([(1.35, -.85, 2.0), (1.6, -.75, 1.35), (1.72, -.6, .9)], 20), lambda t, a: .2 + .08 * t, u, 20)
+def c8_organ_peta():
+    """Lima organ untuk peta peredaran darah: paru-paru, jantung skema, otak, usus halus, dan otot tungkai. Lima sel 12 x 12 satuan."""
+    for i, f in enumerate((_paru, _skema_jantung, _otak, _usus_potong, _tungkai_otot)):
+        with Kumpul() as g: f()
+        induk(g.isi, (-24 + 12 * i, 0, 0))
+    _cahaya_jantung(); kamera_datar(60, 0, (0, 0, 0)); return dict(tembus=True, terang=.05)
+# ---------- darah: sel darah, kartu uji golongan, kantong darah, dan pengukuran tekanan darah ----------
+def _kotak_bulat(l, t, r, n=10): return [(sx * (l / 2 - r) + r * cos(a0 + pi / 2 * i / n), sz * (t / 2 - r) + r * sin(a0 + pi / 2 * i / n)) for sx, sz, a0 in ((1, 1, 0), (-1, 1, pi / 2), (-1, -1, pi), (1, -1, 1.5 * pi)) for i in range(n + 1)]
+def c8_sel_darah():
+    """Sel darah merah dari depan, miring 45 derajat, dan dari samping; sel darah putih, keping darah, dan gumpalan enam sel darah merah. Sel 6 x 6 satuan, 3 x 2."""
+    X, Z = (-6, 0, 6), (3, -3); m = mat('sel darah merah besar', '#d3262c', .36, lapis=.45, sss=.22, benjol=.12, frek=5, ragam=.25, gelap='#b51c25', frek2=2)
+    _sel_merah(2.62, m, (X[0], 0, Z[0]), (.06, -1, -.05), 96, 1.45); _sel_merah(2.62, m, (X[1], 0, Z[0]), (-.60, -.74, .30), 96, 1.25); _sel_merah(2.62, m, (X[2], 0, Z[0]), (1, -.10, .10), 96)
+    b = mat('sel darah putih', '#e9defb', .28, lapis=.6, sss=.3, pijar=.10, benjol=.5, frek=8, jarak=.05, ragam=.45, gelap='#c9b4ee', frek2=4); it = mat('inti sel darah putih', '#7446a8', .34, lapis=.55, sss=.15, benjol=.3, frek=6, ragam=.35, gelap='#5b338c', frek2=2.2)
+    bola(2.55, (X[0], 0, Z[1]), b, (1, .8, 1), 160, goyang=.12, frek=1.2); L = ((-1.02, .62, 1.02), (.30, 1.18, .92), (1.12, .02, .86), (.36, -1.12, .92)); lebur([bola(1, (X[0] + a, -1.42, Z[1] + c), None, (r, .62, r * .94), rot=(c * .30, 0, a * .28)) for a, c, r in L] + [antara((X[0] + a, -1.55, Z[1] + c), (X[0] + a2, -1.55, Z[1] + c2), .46, None) for (a, c, r), (a2, c2, r2) in zip(L, L[1:])], it, .05, 14)
+    k = mat('keping darah', '#f8dc86', .38, lapis=.45, sss=.25, pijar=.05, benjol=.3, frek=5, ragam=.35, gelap='#e9bf5c', frek2=1.8); q = lambda a: .13 * sin(9 * a) + .09 * sin(14 * a + 1) + .12 * sin(5 * a + 2) + .14 * sin(2 * a + .6); P = [((1.95 + q(a)) * cos(a), (1.80 + q(a)) * sin(a)) for a in [2 * pi * i / 140 for i in range(140)]]; o, g = _kembung(P, 1.05, k, .06, halus_=2); o.location = (X[1], 0, Z[1]); o.visible_glossy = False
+    r = 1.32
+    for x, y, z, h in ((-1.05, .35, 1.0, (-.35, -.9, .3)), (.95, .55, 1.12, (.45, -.8, .5)), (1.32, .1, -.55, (.7, -.7, -.2)), (-1.3, .0, -.75, (-.7, -.75, -.25)), (.05, .25, -1.35, (.1, -.85, -.6)), (.02, -.85, .05, (.12, -1, .14))): _sel_merah(r, m, (X[2] + x, y, Z[1] + z), h, 72)
+    _terang(2.2); matahari((.42, 1, -.62), 2.6, '#fff4e6', 9); kamera_datar(18, 0, (0, 0, 0)); return dict(tembus=True, terang=.05)
+def c8_kartu_uji():
+    """Kartu uji golongan darah, 30 x 12 satuan: tiga lekukan kosong berjari-jari 4 di x -9, 0, dan 9."""
+    p, d, b = mat('kartu uji', '#ffffff', .35, lapis=.4, pijar=.35), mat('lekuk kartu uji', '#eef4fc', .25, lapis=.6, pijar=.18), mat('garis kartu uji', '#7f9cc6', .45, pijar=.1); X = (-9, 0, 9); L = [[(x + 3.98 * cos(2 * pi * i / 96), 3.98 * sin(2 * pi * i / 96)) for i in range(96)] for x in X]
+    lempeng(_kotak_bulat(29.3, 11.3, 1.1), .5, p, (0, 0, 0), (pi / 2, 0, 0), L, .10)
+    for x in X: bubut([(4.0 * sin(pi / 2 * q), -.80 * cos(pi / 2 * q) ** 1.15) for q in [i / 24 for i in range(24)]] + [(4.0, 0), (4.10, .30), (4.0, .20), (3.9, -.9), (0, -1.05)], d, (x, .10, 0), seg=120, rot=(pi / 2, 0, 0), sudut=0); bubut([(4.17, 0), (4.17, .03), (4.28, .03), (4.28, 0)], b, (x, -.248, 0), seg=120, rot=(pi / 2, 0, 0))
+    _terang(2.1); matahari((.55, 1, -.75), 2.5, '#fff6ea', 6); kamera_datar(30, 0, (0, 0, 0)); return dict(tembus=True, terang=.40)
+def c8_kantong():
+    """Kantong darah tergantung, 10 x 14 satuan; labelnya kosong di x -2,8 sampai 2,8 dan z -2,5 sampai 2,5."""
+    pl = mat('plastik kantong bening', '#eaf1f8', .18, lapis=1, alfa=.62); d = mat('isi kantong', '#7c0e1a', .14, lapis=1, sss=.05); l = mat('label kantong', '#ffffff', .55, lapis=.2, pijar=.28); sl = mat('selang kantong', '#8c1420', .2, lapis=.9); tp = mat('tutup selang', '#f3f6fa', .3, lapis=.5)
+    U = [(x, z + .15) for x, z in _kotak_bulat(8.9, 11.5, 1.5)]
+    lempeng(U, .22, pl, (0, .1, 0), (pi / 2, 0, 0), ([(1.0 * cos(a), 5.28 + .24 * sin(a)) for a in [2 * pi * i / 32 for i in range(32)]], [(-3.55 + .22 * cos(a), 5.28 + .22 * sin(a)) for a in [2 * pi * i / 24 for i in range(24)]], [(3.55 + .22 * cos(a), 5.28 + .22 * sin(a)) for a in [2 * pi * i / 24 for i in range(24)]]), .09)
+    o, g = _kembung(_tutup([(-3.75, 3.6), (-3.2, 4.45), (-1.6, 4.62), (0, 4.6), (1.6, 4.62), (3.2, 4.45), (3.75, 3.6), (3.95, 1.0), (3.98, -1.8), (3.8, -4.0), (3.0, -4.95), (1.4, -5.15), (0, -5.18), (-1.4, -5.15), (-3.0, -4.95), (-3.8, -4.0), (-3.98, -1.8), (-3.95, 1.0)], 6), 1.75, d, .08)
+    def muka(i, j): x, z = -2.8 + 5.6 * i, -2.5 + 5.0 * j; return x, g(x, z) - .07, z
+    lembar(muka, 40, 36, l, tebal=.04)
+    for x, r, t in ((-1.9, .34, 1.15), (0, .30, 1.35), (1.9, .34, 1.15)): antara((x, -.05, -4.9), (x, -.05, -5.35 - t * .45), r, pl if x else sl, r); antara((x, -.05, -5.35 - t * .45), (x, -.05, -5.35 - t), r * 1.18, tp if x else sl, r * 1.18 if x else r)
+    _terang(2.1); matahari((.42, 1, -.62), 2.4, '#fff4e6', 9); kamera_datar(14, 0, (0, 0, 0)); return dict(tembus=True, terang=.03)
+def c8_lengan_manset():
+    """Mengukur tekanan darah, dilihat dari atas meja, 36 x 20 satuan: manset x 40-150, kepala stetoskop (195, 112), bola pompa (265, 160), piringan putih r 34 di (312, 58) tanpa angka dan jarum."""
+    kl = mat('kulit lengan', '#c98d62', .5, lapis=.12, sss=.2, benjol=.12, frek=10, ragam=.15, gelap='#b87b52', frek2=.6); lempeng(_kotak_bulat(35.8, 19.8, 1.1), .8, mat('meja periksa', '#c3e2ea', .45, lapis=.25), (0, 3.6, 0), (pi / 2, 0, 0), tumpul=.15)
+    H = _mulus([(-17.8, 0, -.8), (-10, 0, -.9), (-3, 0, -1.05), (1.5, .1, -1.2), (6, .35, -1.55), (9.4, .7, -2.0), (12.3, .9, -2.5)], 140)
+    def r_(t, a): x = -17.8 + 30.1 * t; k = ((-17.8, 2.75), (-9, 2.95), (-2, 2.60), (1.3, 2.45), (4.6, 2.50), (8.3, 1.76), (10.6, 1.36), (11.5, 1.36), (12.3, .55)); i = next(i for i in range(8) if x <= k[i + 1][0] + 1e-6); u = _lembut((x - k[i][0]) / (k[i + 1][0] - k[i][0])); return (k[i][1] * (1 - u) + k[i + 1][1] * u) * (1 - .14 * abs(cos(a)) ** 2 * _lembut((x - 5) / 6))
+    _tabung(H, r_, kl, 56, nama='lengan'); _telapak((13.55, .85, -2.80), (1, .02, -.10), (-.03, -1, 0), kl, 1, (.16, .14, .17, .22), 12.4, .30, .010, None, .05)
+    for x0, a, b in ((.95, 1.5, .10), (1.75, 1.2, -.05)): pipa([(x0 + .35 * (1 - (q / a) ** 2) + b * q, .1 - (2.43 ** 2 - q * q) ** .5 + .02, -1.2 + q) for q in [-a + 2 * a * i / 14 for i in range(15)]], .045, mat('lipatan siku', '#a96f49', .7, sss=.1))
+    # lengan baju, manset, dan dua selang karetnya
+    bj = mat('lengan baju pasien', '#f6b84a', .8, benjol=.3, frek=8); _tabung(_mulus([(-17.95, 0, -.8), (-16.4, 0, -.82), (-15.2, 0, -.84)], 30), lambda t, a: 3.25 + .12 * sin(5 * a + 2) * t + .1 * t, bj, 56); _tabung(_mulus([(-15.75, 0, -.83), (-15.0, 0, -.84)], 12), lambda t, a: 3.40 + .12 * sin(5 * a + 2), bj, 56)
+    mb, mt, mp = mat('manset', '#26407f', .72, benjol=.35, frek=28, jarak=.02), mat('tepi manset', '#5f7fc4', .6), mat('perekat manset', '#1b2f63', .85, benjol=.5, frek=40); M = _mulus([(-14.0, 0, -.86), (-8.5, 0, -.94), (-3.0, 0, -1.05)], 90); R = lambda t: 3.30 + .42 * (1 - (2 * t - 1) ** 4); _tabung(M, lambda t, a: R(t) * (1 if .012 < t < .988 else .93), mb, 72, nama='manset')
+    for t in (.03, .97): i = round(t * 89); _cincin(R(t) + .02, .09, M[i], (1, 0, -.02), mt, 72)
+    lembar(lambda i, j: (lambda t, a: (M[round(t * 89)].x, M[round(t * 89)].y - (R(t) + .07) * cos(a), M[round(t * 89)].z + (R(t) + .07) * sin(a)))(.10 + .80 * i, .15 + .55 * j), 60, 16, mp, tebal=.10)
+    pipa([(M[round((.10 + .80 * i / 30) * 89)].x, M[round((.10 + .80 * i / 30) * 89)].y - (R(.10 + .80 * i / 30) + .13) * cos(.15), M[round((.10 + .80 * i / 30) * 89)].z + (R(.10 + .80 * i / 30) + .13) * sin(.15)) for i in range(31)], .035, mt)
+    kr = mat('selang karet', '#2c3140', .4, lapis=.4); besi = _besi('#dfe4ec', .16); pipa([(-4.6, -.6, 1.9), (-4.2, .6, 3.4), (-2.4, 2.4, 4.9), (1.5, 2.85, 5.6), (6, 2.85, 5.0), (8.4, 2.8, 4.5), (9.6, 2.6, 4.3)], .27, kr, sisi=5); pipa([(-6.0, -.6, -4.1), (-5.6, .8, -5.3), (-3.6, 2.6, -6.9), (-.2, 2.85, -7.5), (3.4, 2.7, -6.8), (5.6, 2.2, -6.15), (6.2, 2.0, -6.05)], .27, kr, sisi=5)
+    bubut([(0, -2.2), (.55, -2.2), (.62, -1.95), (1.0, -1.6), (1.36, -.8), (1.45, 0), (1.32, .9), (.85, 1.65), (.35, 1.95), (0, 2.0)], mat('bola pompa', '#30384a', .38, lapis=.5), (8.5, 1.75, -6.0), rot=(0, pi / 2, .0), seg=64, sudut=0); silinder(.42, .75, (6.02, 1.85, -6.03), besi, .08, (0, pi / 2, 0), 32); silinder(.30, .55, (6.35, 1.4, -5.55), besi, .10, (0, 0, 0), 24)
+    # piringan pengukur: muka putih kosong
+    silinder(3.80, .9, (13.2, 3.2, 4.2), mat('badan pengukur besar', '#22314f', .35, lapis=.6), .22, (pi / 2, 0, 0), 96); bubut([(3.40, 0), (3.74, 0), (3.74, .16), (3.56, .26), (3.40, .10), (3.40, 0)], besi, (13.2, 2.31, 4.2), rot=(pi / 2, 0, 0), seg=128); silinder(3.45, .02, (13.2, 2.30, 4.2), mat('muka pengukur besar', '#ffffff', .55, pijar=.30), .004, (pi / 2, 0, 0), 128); silinder(.42, .8, (9.55, 2.85, 4.3), besi, .08, (0, pi / 2, 0), 32)
+    # stetoskop
+    st = mat('selang stetoskop besar', '#7c2a4a', .35, lapis=.5); pipa([(1.62, -3.05, -1.9), (2.1, -2.7, -3.0), (2.75, -.4, -4.6), (2.7, 1.6, -6.3), (2.0, 2.3, -8.0), (1.5, 2.75, -9.75)], .30, st, sisi=5)
+    with Kumpul() as g: silinder(1.32, .36, (0, 0, 0), besi, .10, seg=72); silinder(1.02, .10, (0, 0, .33), mat('muka stetoskop', '#c3cad6', .25, logam=.9), .03, seg=64); silinder(.62, .42, (0, 0, .36), besi, .14, seg=48); antara((0, -.1, .55), (.10, -.95, .52), .27, besi)
+    induk(g.isi, (1.5, -2.42, -1.2), (pi / 2, 0, 0))
+    _terang(2.0); matahari((.38, 1, -.55), 2.7, '#fff4e6', 6); kamera_datar(36, 0, (0, 0, 0)); return dict(tembus=True, terang=.03)
