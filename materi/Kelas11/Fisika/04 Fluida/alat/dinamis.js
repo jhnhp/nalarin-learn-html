@@ -1,5 +1,5 @@
 /* Alat bab Fluida, pelajaran 13-17: fluida yang mengalir. Bendanya render Blender, adegannya di contoh/blender/adegan_f11_fluida.py.
-   pipa, bernoulli. */
+   pipa, bernoulli, tangki. */
 (() => {
   const {el, tulis, buat, lapor, misi, bidang, geser, segmen, hasil, gerakkan, panahTepi, lapis} = Alat;
   const GAMBAR = document.currentScript.src.replace(/alat\/[^/]*$/, 'gambar/'), D = 'var(--w-d)', J = 'var(--w-j)', H = 'var(--w-s)', U = 'var(--w-r)', SAMAR = 'var(--muted)', BURUK = 'var(--bad)', TINTA = 'var(--ink)', AIR = '#4fa6d8', PEWARNA = '#c2185b', G = 10;
@@ -62,5 +62,25 @@
     }
     segar(); hidup(s, d => { T = d; alir(); });
   });
-  misi('bernoulli', {sempit: k => k.A <= 8 && !k.h, naik: k => k.A === 12 && k.h === 15, lebih: k => k.beda > .005});
+  misi('bernoulli', {sempit: k => k.A <= 8 && !k.h, naik: k => k.A === 12 && k.h === 15, lebih: k => k.beda > .005});  /* ---------- 15. tangki berlubang: 1 m = 100 satuan, dasar tangki dan papan tempat air jatuh di y = 264, lubangnya di x = 103 ---------- */
+  buat('tangki', isi => {
+    const X0 = 103, LT = 264, HIJAU = 'var(--w-s)'; let jejak = new Map(), tinggi = null, T = 0, jalur = null;
+    const s = bidang(isi, 312, 'Tangki kaca berisi air dengan satu lubang di dindingnya. Air memancar dari lubang itu lalu jatuh di papan berskala'), [dasar] = lapis(s, ''), [, atas] = lapis(s, gambar('tangki', 2, 34, 110, 250)), [pancar] = lapis(s, ''), k = kendali(isi), b = geser(k, 'Tinggi lubang', [.1, 1.9, .1, .3], v => desimal(v, 1) + ' m', segar), a = geser(k, 'Tinggi air', [1.2, 2, .2, 2], v => desimal(v, 1) + ' m', segar), angka = hasil(isi, ['Laju keluar', 'Jatuh sejauh']), kata = kabar(isi);
+    s.setAttribute('viewBox', '0 32 360 276');
+    const alur = (h, x) => `M${X0} ${r1(LT - 100 * h)}Q${r1(X0 + 50 * x)} ${r1(LT - 100 * h)} ${r1(X0 + 100 * x)} ${LT}`;
+    function alir(){ if(jalur) pancar.innerHTML = garis(jalur, AIR, 6.5, 'stroke-linecap="round"') + garis(jalur, '#fff', 2.4, `stroke-dasharray="9 15" stroke-dashoffset="${r1(-T * 70 % 24)}" stroke-opacity=".85"`); else pancar.innerHTML = ''; }
+    function segar(){
+      if(!a) return; const H = a.v, h2 = b.v, h1 = +(H - h2).toFixed(2), keluar = h1 > .001, v = keluar ? Math.sqrt(2 * G * h1) : 0, x = keluar ? 2 * Math.sqrt(h1 * h2) : 0, Y = LT - 100 * h2, M = LT - 100 * H; if(tinggi !== H){ jejak = new Map(); tinggi = H; }
+      dasar.innerHTML = kotak(14, M, 86, 100 * H, AIR, 'fill-opacity=".5"') + garis(`M14 ${M}H100`, AIR, 2.4); let o = kotak(2, LT, 356, 17, '#c98d55', 'rx="3" stroke="#8f5f36" stroke-width="1.2"') + garis('M8 270H352M8 275H352', '#a8723f', .9);
+      for(let m = 0; m <= 2; m += .5) o += garis(`M${X0 + 100 * m} ${LT}v8`, TINTA, 1.8) + kecil(X0 + 100 * m, 299, desimal(m, 1) + (m === 2 ? ' m' : ''), 'middle', TINTA);
+      for(const [h, q] of jejak) if(h !== h2) o += garis(alur(h, q), AIR, 2.4, 'stroke-opacity=".5"') + `<circle cx="${X0}" cy="${r1(LT - 100 * h)}" r="3" fill="${SAMAR}"/>`;
+      const ukur = (p, q, w, t) => q - p < 9 ? '' : panahTepi(38, (p + q) / 2, 38, p + 1, w, 2) + panahTepi(38, (p + q) / 2, 38, q - 1, w, 2) + teks(45, (p + q) / 2 + 5, t, warna(w, 'font-size:13px;text-anchor:start')); if(keluar) o += ukur(M, Y, D, desimal(h1, 1) + ' m'); o += ukur(Y, LT, J, desimal(h2, 1) + ' m') + garis(`M20 ${r1(Y)}H100`, TINTA, 1.2, 'stroke-dasharray="3 3"') + `<circle cx="${X0 - 1}" cy="${r1(Y)}" r="4.6" fill="${TINTA}"/>`;
+      if(keluar) o += panahTepi(X0 + 8, Y - 13, X0 + 14 + 9 * v, Y - 13, HIJAU, 4.5) + teks(X0 + 22 + 9 * v, Y - 8, desimal(v, 1) + ' m/s', warna(HIJAU, 'text-anchor:start')) + `<ellipse cx="${r1(X0 + 100 * x)}" cy="${LT}" rx="11" ry="3.4" fill="${AIR}"/>`; atas.innerHTML = o; jalur = keluar ? alur(h2, x) : null; alir();
+      if(keluar) jejak.set(h2, x); const pasangan = keluar && Math.abs(H - 2 * h2) > .01 && [...jejak.keys()].some(h => Math.abs(h + h2 - H) < .001), tengah = Math.abs(H - 2 * h2) < .01, n = jejak.size;
+      angka(keluar ? desimal(v, 1) + ' m/s' : '0', keluar ? desimal(x, 2) + ' m' : '–');
+      kata(!keluar ? 'Lubangnya tidak lebih rendah dari muka air, jadi tidak ada air yang keluar.' : tengah && n >= 3 ? `<b>Ini yang paling jauh.</b> Lubangnya tepat di tengah tinggi air.` : pasangan ? `<b>Jatuh di tempat yang sama</b> dengan air dari lubang ${desimal(H - h2, 1)} m.` : h2 < H / 2 ? 'Lubangnya dalam, jadi airnya deras. Namun, air ini cepat sampai di papan.' : 'Lubangnya dangkal, jadi airnya pelan. Namun, air ini lama di udara.', keluar && (pasangan || tengah && n >= 3) ? 'ok' : ''); lapor(isi, {v: keluar ? v : 0, jauh: tengah && n >= 3, sama: pasangan});
+    }
+    segar(); hidup(s, t => { T = t; alir(); });
+  });
+  misi('tangki', {jauh: k => k.jauh, sama: k => k.sama, enam: k => Math.abs(k.v - 6) < 1e-6});
 })();
