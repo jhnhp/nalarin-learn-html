@@ -174,4 +174,22 @@
     segar();
   });
   misi('bayangan', {diam: k => k.q === 90, sama: k => k.q === 45, setengah: k => k.q === 60});
+
+  /* ---------- 6. mencari kapal mogok dari dua komponennya: 1 km = 5,2 satuan, pelabuhannya di (180, 150) ---------- */
+  buat('kuadran', isi => {
+    let tambah = 0, t = 0, henti = () => {}; const K = 5.2, sisi = (v, a, b) => v ? `${Math.abs(v)} km ${v > 0 ? a : b}` : '0 km', s = bidang(isi, 300, 'Peta laut dengan pelabuhan di tengah, kapal yang mogok, dan rute kapal penolong'), k = kendali(isi), gx = geser(k, 'Timur atau barat', [-24, 24, 1, 12], v => sisi(v, 'timur', 'barat'), ulang), gy = geser(k, 'Utara atau selatan', [-24, 24, 1, 9], v => sisi(v, 'utara', 'selatan'), ulang);
+    const pilih = segmen(isi, 'Arah kapal penolong', ['Ikut kalkulator', '+180°', '+360°'], i => { tambah = i * 180; ulang(); }), [kirim] = deret(isi, ['Kirim penolong', () => { henti(); henti = gerakkan(2, q => { t = q / 2; segar(); }); }]), angka = hasil(isi, ['Kalkulator', 'Arah penolong']), kata = kabar(isi);
+    lapisan(s, latar('laut-peta', 360, 300)); const bawah = lapisan(s), kapal = benda(s, 'kapal-atas', 44, 20), penolong = benda(s, 'penolong', 44, 20), atas = lapisan(s); isi.querySelector('.segmen').parentNode.style.marginTop = '14px';
+    function ulang(){ henti(); t = 0; segar(); }
+    function segar(){
+      const x = gx.v, y = gy.v, d = Math.hypot(x, y), X = 180 + x * K, Y = 150 - y * K, kal = x ? der(Math.atan(y / x)) : null, rute = kal === null ? null : kal + tambah, benar = arah(x, y), pas = rute !== null && Math.abs((rute - benar + 540) % 360 - 180) < .01, px = 180 + d * K * cos(rute), py = 150 - d * K * sin(rute), tiba = t === 1;
+      let o = garis('M8 150H352M180 8V292', 'var(--surface)', 1.6, 'opacity=".7" stroke-dasharray="3 5"'); if(rute !== null && !pas) o += putus(`M180 150L${r1(px)} ${r1(py)}`, BURUK, 2.4);
+      o += (x ? panahTepi(180, 150, X, 150, J, 5) : '') + (y ? panahTepi(X, 150, X, Y, H, 5) : '') + (x && y ? panahTepi(180, 150, X, Y, U, 5) : ''); bawah.innerHTML = o; kapal(X, Y - (d ? 0 : 34)); penolong(180 + (px - 180) * t, 150 + (py - 150) * t, rute ?? 0).style.display = t ? '' : 'none';
+      const kecil = 'font-size:13px;font-weight:600'; atas.innerHTML = teks(336, 144, 'timur', warna(TINTA, kecil)) + teks(206, 15, 'utara', warna(TINTA, kecil)) + (rute !== null && !pas && d * K > 60 ? teks(180 + (px - 180) * .6 + (px < 180 ? -54 : 54), 155 + (py - 150) * .6, 'rute penolong', warna(BURUK, 'font-size:13px')) : '');
+      kirim.disabled = rute === null; kirim.textContent = tiba ? 'Kirim lagi' : 'Kirim penolong'; angka(kal === null ? 'galat' : desimal(kal) + '°', rute === null ? 'tidak ada' : desimal(rute) + '°');
+      kata(!d ? 'Kapalnya masih di pelabuhan. Geser dulu posisinya.' : kal === null ? `Kalkulator menjawab galat, karena ${Math.abs(y)} tidak bisa dibagi 0. Kapalnya tepat di ${y > 0 ? 'utara, jadi arahnya 90°' : 'selatan, jadi arahnya 270°'}.` : tiba ? (pas ? `Penolong <b>tiba di kapal itu</b> setelah ${desimal(d)} km.` : `Penolong <b>salah arah</b>. Sekarang jaraknya ${desimal(2 * d)} km dari kapal itu.`) : `Kapalnya ${desimal(d)} km dari pelabuhan. Kalkulator menghitung tan⁻¹(${tulis(y)} : ${tulis(x)}) = ${desimal(kal)}°.`, tiba ? (pas ? 'ok' : 'no') : ''); lapor(isi, {x, y, pas, tiba, lapor: x === -7 && y === 24});
+    }
+    pilih(0); segar();
+  });
+  misi('kuadran', {tersesat: k => k.lapor && k.tiba && !k.pas, selamat: k => k.lapor && k.tiba && k.pas, kembar: k => k.x < 0 && k.x === k.y});
 })();

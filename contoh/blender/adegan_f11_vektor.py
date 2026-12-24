@@ -276,9 +276,15 @@ def f11v_laut_peta():
     kubus((38, 32, .2), (0, 0, -.5), mat('laut peta', '#7cc3df', .25, lapis=.6, benjol=.35, frek=2.2, jarak=.06, ragam=.2, gelap='#6ab7d6'), 0); n = 60; T = lambda k: [((k + .22 * k * noise.noise(Vector((cos(2 * pi * i / n) * 1.3, sin(2 * pi * i / n) * 1.3, 4)))) * cos(2 * pi * i / n), (k + .22 * k * noise.noise(Vector((cos(2 * pi * i / n) * 1.3, sin(2 * pi * i / n) * 1.3, 4)))) * sin(2 * pi * i / n)) for i in range(n)]
     [lempeng(T(k), .2, mat(f'pulau {k}', w, .9), (0, 0, z), tumpul=.05) for k, w, z in ((2.5, '#a9dfe2', -.42), (2.0, '#efdcae', -.32), (1.6, '#9ccb7f', -.22))]; silinder(.42, .3, (0, 0, -.1), mat('suar peta', '#f7f4ea', .6), .04); silinder(.3, .3, (0, 0, .1), mat('suar merah peta', '#d9493a', .5), .04); bola(.17, (0, 0, .45), pijar('lampu suar', '#ffe9a8', 2)); [_rumah_atas(x, y, w, .3, q) for x, y, w, q in ((-.95, .5, '#c9643f', .3), (.85, .75, '#8f9fc0', -.4), (.75, -.75, '#d9775a', .5))]; [bola(.22, (x, y, 0), mat('daun peta', '#5f9f4c', .85, benjol=.6, frek=4), seg=20, goyang=.2) for x, y in ((-.5, 1.05), (-1.0, -.5), (.1, -1.1), (1.2, .05))]
     return _atas(tembus=False)
-def f11v_kapal_atas():
-    """Kapal nelayan dari atas, haluannya ke kanan; 44 x 20."""
-    S = lambda k: [(-1.9 * k, -.62 * k), (.5 * k, -.72 * k), (1.35 * k, -.45 * k), (2.05 * k, 0), (1.35 * k, .45 * k), (.5 * k, .72 * k), (-1.9 * k, .62 * k)]; lempeng(S(1), .4, mat('lambung atas', '#2f7fd0', .4, lapis=.5), tumpul=.08); lempeng(S(.86), .4, kayu('geladak atas', '#e0b47c', '#b3834c', 1, 'X'), (0, 0, .07), tumpul=.03); kubus((1.15, .92, .5), (-.85, 0, .5), mat('kabin atas', '#fbfaf5', .5), .1); kubus((.8, .62, .1), (-.85, 0, .8), mat('atap atas', '#e8562c', .5), .04); [bola(.2, (x, y, .35), mat('jala', '#3f8f7a', .95, benjol=1, frek=16), (1.2, 1, .5), 20) for x, y in ((.35, -.2), (.7, .18))]; return _atas(4.4)
+def _cincin_pelampung(x, y):
+    """Pelampung penolong berbelang di geladak."""
+    [_potongan_cincin(x, y, a, w) for a, w in ((0, '#ffffff'), (45, '#e8562c'), (90, '#ffffff'), (135, '#e8562c'), (180, '#ffffff'), (225, '#e8562c'), (270, '#ffffff'), (315, '#e8562c'))]
+def _potongan_cincin(x, y, a, w): lembar(lambda u, v: (x + (.27 + .085 * cos(2 * pi * v)) * cos(rad(a) + u * pi / 4), y + (.27 + .085 * cos(2 * pi * v)) * sin(rad(a) + u * pi / 4), .42 + .085 * sin(2 * pi * v)), 12, 16, mat('pelampung' + w, w, .5, lapis=.3))
+def _kapal_atas(w, atap, jala_=True):
+    """Kapal kecil dari atas, haluannya ke kanan; 44 x 20."""
+    S = lambda k: [(-1.9 * k, -.62 * k), (.5 * k, -.72 * k), (1.35 * k, -.45 * k), (2.05 * k, 0), (1.35 * k, .45 * k), (.5 * k, .72 * k), (-1.9 * k, .62 * k)]; lempeng(S(1), .4, mat('lambung atas', w, .4, lapis=.5), tumpul=.08); lempeng(S(.86), .4, kayu('geladak atas', '#e0b47c', '#b3834c', 1, 'X'), (0, 0, .07), tumpul=.03); kubus((1.15, .92, .5), (-.85, 0, .5), mat('kabin atas', '#fbfaf5', .5), .1); kubus((.8, .62, .1), (-.85, 0, .8), mat('atap atas', atap, .5), .04); [bola(.2, (x, y, .35), mat('jala', '#3f8f7a', .95, benjol=1, frek=16), (1.2, 1, .5), 20) for x, y in ((.35, -.2), (.7, .18)) if jala_]; jala_ or _cincin_pelampung(.55, 0); return _atas(4.4)
+def f11v_kapal_atas(): return _kapal_atas('#2f7fd0', '#e8562c')
+def f11v_penolong(): return _kapal_atas('#e8562c', '#2f5fb0', False)
 
 # ---------- pelajaran 7: vektor di ruang ----------
 def _plus(x, z, r, t): return [(x + a, z + b) for a, b in ((-t, -r), (t, -r), (t, -t), (r, -t), (r, t), (t, t), (t, r), (-t, r), (-t, t), (-r, t), (-r, -t), (-t, -t))]
