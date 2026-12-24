@@ -91,4 +91,53 @@
     pilih(0); segar();
   });
   misi('balap', {energi: k => k.gas === 0 && k.a === k.b, laju: k => k.gas === 1 && k.sama, dobel: k => k.a === 800});
+
+  /* sumbu grafik di kotak (x0, y0)-(x1, y1); fx dan fy mengubah nilai menjadi letak. cx dan cy: angka di sumbunya */
+  const sumbu = ({x0, y0, x1, y1, fx, fy, cx = [], cy = [], nx = '', ny = ''}) => cx.map(v => `<path d="M${r1(fx(v))} ${y0}v5" stroke="var(--ink)" stroke-width="1.5"/>` + kecil(fx(v), y0 + 18, tulis(v))).join('') + cy.map(v => `<path d="M${x0} ${r1(fy(v))}h-5" stroke="var(--ink)" stroke-width="1.5"/>` + kecil(x0 - 8, fy(v) + 4.5, tulis(v), 'end')).join('')
+    + `<path d="M${x0} ${y1}V${y0}H${x1}" fill="none" stroke="var(--ink)" stroke-width="1.8"/><path d="M${x0 - 4} ${y1 + 6}L${x0} ${y1 - 2}L${x0 + 4} ${y1 + 6}ZM${x1 - 6} ${y0 - 4}L${x1 + 2} ${y0}L${x1 - 6} ${y0 + 4}Z" fill="var(--ink)"/>` + kecil(x1, y0 + 34, nx, 'end', 'var(--ink)') + kecil(x0 + 9, y1 + 8, ny, 'start', 'var(--ink)');
+  const jejak = (P, w, lain = '') => `<path d="M${P.map(([x, y]) => r1(x) + ' ' + r1(y)).join('L')}" fill="none" stroke="${w}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" ${lain}/>`;
+  const rentang = (a, b, n) => Array.from({length: n + 1}, (_, i) => a + (b - a) * i / n);
+
+  /* ---------- 3. suntikan tertutup ---------- */
+  buat('boyle', isi => {
+    const s = bidang(isi, 270, 'Suntikan tertutup berisi udara, terhubung ke manometer. Di atasnya grafik tekanan terhadap volume'), kc = id(), bk = id(), grafik = Alat.svg('g', {}, s), alat = Alat.svg('g', {}, s);
+    const X = 80, Y = 218, L = 2, T = 23, skala = {x0: 134, y0: 142, x1: 350, y1: 8, fx: v => 134 + 3.35 * v, fy: p => 142 - .36 * p}, tercatat = new Set();
+    alat.innerHTML = `<defs><linearGradient id="${kc}" x2="0" y2="1"><stop offset="0" stop-color="#6f93ab" stop-opacity=".5"/><stop offset=".12" stop-color="#fff" stop-opacity=".55"/><stop offset=".25" stop-color="#cfe2ee" stop-opacity=".12"/><stop offset=".8" stop-color="#9fc0d2" stop-opacity=".08"/><stop offset="1" stop-color="#6f93ab" stop-opacity=".5"/></linearGradient>${bolaIsi(bk, '#a9c8ff', '#1f55c9')}</defs><path d="M46 156V190Q46 ${Y} 70 ${Y}" fill="none" stroke="#5b6472" stroke-width="7" stroke-linecap="round"/><path d="M46 156V190Q46 ${Y} 70 ${Y}" fill="none" stroke="#8f9aa9" stroke-width="2.4" stroke-linecap="round"/><path d="M66 ${Y - 5}L${X - 2} ${Y - 9}V${Y + 9}L66 ${Y + 5}Z" fill="#dfe7ee" stroke="#8fa3b3" stroke-width="1.2"/><g></g><g></g><g style="cursor:ew-resize;touch-action:none"></g><g></g><g></g>`;
+    const [udara, titik, tongkat, tabung, jarum] = [...alat.children].slice(4), molekul = kerumunan(s, titik, {n: 18, r: 3.2, isi: `url(#${bk})`, benih: 5});
+    tongkat.innerHTML = gambar('tongkat', 0, Y - 33.8, 154.4, 67.5);
+    tabung.innerHTML = `<path d="M${X - 3} ${Y - T}H222V${Y + T}H${X - 3}Z" fill="url(#${kc})" stroke="#8fa3b3" stroke-width="1.4"/><rect x="221" y="${Y - 33}" width="5" height="66" rx="2.5" fill="#e6edf3" stroke="#8fa3b3" stroke-width="1.2"/>` + rentang(10, 60, 5).map(v => `<path d="M${X + L * v} ${Y + T}v${v % 20 ? -7 : -11}" stroke="#3c4654" stroke-width="1.4"/>` + (v % 20 ? '' : kecil(X + L * v, Y + T + 17, v))).join('') + kecil(X + 156, Y + T + 17, 'mL');
+    const k = kendali(isi), g = geser(k, 'Volume udara', [10, 60, 1, 30], v => v + ' mL', segar), angka = hasil(isi, ['Tekanan', 'p × V']), kata = kabar(isi);
+    Alat.seret(s, tongkat, x => { g.r.value = jepit(Math.round((x - X - 70) / L), 10, 60); g.r.dispatchEvent(new Event('input', {bubbles: true})); });
+    function segar(){
+      const V = g.v, p = 3000 / V, x = X + L * V; tercatat.add(V); const {fx, fy} = skala, banyak = tercatat.size;
+      tongkat.setAttribute('transform', `translate(${r1(x - 3.9)} 0)`); udara.innerHTML = `<rect x="${X - 2}" y="${Y - T + 1}" width="${r1(L * V + 2)}" height="${2 * T - 2}" fill="#3f8fe8" fill-opacity="${r1(100 * jepit(3.6 / V + .02, .06, .5)) / 100}"/>`; molekul.atur([X, Y - T + 1, x, Y + T - 1], 62);
+      jarum.innerHTML = manometer(0, 64, .92, p, 400, 'kPa');
+      grafik.innerHTML = (banyak > 4 ? jejak(rentang(10, 60, 40).map(v => [fx(v), fy(3000 / v)]), D, 'opacity=".45"') : '') + `<path d="M${r1(fx(V))} 142V${r1(fy(p))}H134" fill="none" stroke="${J}" stroke-width="1.6" stroke-dasharray="4 4"/>` + sumbu({...skala, cx: [20, 40, 60], cy: [100, 200, 300], nx: 'volume (mL)', ny: 'tekanan (kPa)'}) + [...tercatat].map(v => `<circle cx="${r1(fx(v))}" cy="${r1(fy(3000 / v))}" r="3.2" fill="${D}"/>`).join('') + `<circle cx="${r1(fx(V))}" cy="${r1(fy(p))}" r="6" fill="${J}" stroke="var(--surface)" stroke-width="2"/>`;
+      angka(desimal(p, 0) + ' kPa', '3.000'); const KATA = {30: 'Ujungnya tertutup, jadi udaranya tidak bisa keluar. Tarik atau tekan penghisapnya.', 15: 'Volumenya setengah, tekanannya dua kali.', 10: 'Volumenya sepertiga, tekanannya tiga kali.', 60: 'Volumenya dua kali, tekanannya setengah.'};
+      kata(KATA[V] || (V < 30 ? 'Makin sempit, makin sering dindingnya ditumbuk. Tetapi p × V tetap 3.000.' : 'Makin luas, makin jarang dindingnya ditumbuk. Tetapi p × V tetap 3.000.'), V !== 30 && KATA[V] ? 'ok' : ''); lapor(isi, {V});
+    }
+    segar();
+  });
+  misi('boyle', {dua: k => k.V === 15, setengah: k => k.V === 60, cari: k => k.V === 12});
+
+  /* ---------- 3b. paru-paru dari botol ---------- */
+  buat('napas', isi => {
+    const s = bidang(isi, 262, 'Model paru-paru: botol berisi balon, bagian bawahnya ditutup karet yang bisa ditarik'), a = id(), b = id(), c = id(), kaca = id(), latar = Alat.svg('g', {}, s), gerak = Alat.svg('g', {}, s), depan = Alat.svg('g', {}, s);
+    const k = kendali(isi), g = geser(k, 'Karet ditarik', [0, 10, .5, 0], v => v ? desimal(v, 1) : 'lepas', () => { if(!jalan){ jalan = true; lalu = performance.now(); requestAnimationFrame(detak); } }), kata = kabar(isi); let paru = 0, jalan = false, lalu = 0, terakhir = '';
+    latar.innerHTML = `<defs>${bolaIsi(a, '#ffb3bd', '#d8455f')}<linearGradient id="${b}" x2="0" y2="1"><stop offset="0" stop-color="#ffcf8a"/><stop offset="1" stop-color="#e08a1e"/></linearGradient><linearGradient id="${kaca}"><stop offset="0" stop-color="#6f93ab" stop-opacity=".5"/><stop offset=".1" stop-color="#fff" stop-opacity=".6"/><stop offset=".2" stop-color="#cfe2ee" stop-opacity=".14"/><stop offset=".85" stop-color="#9fc0d2" stop-opacity=".1"/><stop offset="1" stop-color="#6f93ab" stop-opacity=".5"/></linearGradient></defs>`;
+    depan.innerHTML = `<path d="M100 40V62Q100 76 78 86Q50 98 50 126V202H190V126Q190 98 162 86Q140 76 140 62V40Z" fill="url(#${kaca})" stroke="#8fa3b3" stroke-width="2" stroke-linejoin="round"/><rect x="96" y="32" width="48" height="16" rx="4" fill="#b98a5a" stroke="#8a6137" stroke-width="1.4"/><rect x="114" y="10" width="12" height="80" rx="3" fill="#dfe9f2" fill-opacity=".75" stroke="#7f93a6" stroke-width="1.4"/>`;
+    const label = (x, y, t, X, Y) => `<path d="M${x - 4} ${y - 4}L${X} ${Y}" stroke="var(--muted)" stroke-width="1.4"/><circle cx="${X}" cy="${Y}" r="2.6" fill="var(--muted)"/>` + kecil(x, y, t, 'start', 'var(--ink)');
+    const lukis = () => {
+      const d = g.v, p = 760 + jepit((paru - d) / 3, -1, 1), y = 206 + 3.6 * d, q = 15 + 2.5 * paru, arus = Math.abs(p - 760) > .06, masuk = p < 760;
+      gerak.innerHTML = `<path d="M50 202Q52 ${r1(y + 8)} 120 ${r1(y + 8)}Q188 ${r1(y + 8)} 190 202Z" fill="url(#${b})" stroke="#b5690f" stroke-width="1.6" fill-opacity=".9"/><path d="M50 203Q120 ${r1(203 - 6)} 190 203" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.6"/><circle cx="120" cy="${r1(y + 14)}" r="6" fill="#d9831a" stroke="#b5690f" stroke-width="1.4"/><path d="M116.5 86C${r1(120 - q * 1.5)} ${r1(90 + q * .2)} ${r1(120 - q * 1.35)} ${r1(92 + q * 2.2)} 120 ${r1(92 + q * 2.2)}C${r1(120 + q * 1.35)} ${r1(92 + q * 2.2)} ${r1(120 + q * 1.5)} ${r1(90 + q * .2)} 123.5 86Z" fill="url(#${a})" stroke="#b22f49" stroke-width="1.4"/>`
+        + label(214, 60, 'udara luar: 760\u00a0mmHg', 214, 60).replace(/<path.*?<circle.*?\/>/, '') + label(214, 118, 'balon = paru-paru', 119 + q * .97, 94 + q * .9) + label(214, 226, 'karet = diafragma', 184, 206)
+        + `<rect x="208" y="136" width="146" height="54" rx="10" fill="${arus ? masuk ? D : J : SAMAR}" fill-opacity=".14"/>` + kecil(281, 156, 'di dalam balon') + teks(281, 180, desimal(p, 1) + '\u00a0mmHg', 'style="font-size:17px"')
+        + (arus ? Alat.panahTepi(156, masuk ? 6 : 34, 156, masuk ? 34 : 6, masuk ? D : J, 5) + kecil(170, 24, masuk ? 'udara masuk' : 'udara keluar', 'start', masuk ? D : J) : '');
+      kata(arus ? masuk ? 'Ruangnya membesar, tekanannya turun di bawah 760 mmHg. Udara luar terdorong masuk.' : 'Ruangnya mengecil, tekanannya naik di atas 760 mmHg. Udara terdorong keluar.' : d > 8.9 ? 'Balonnya penuh dan tekanannya sudah sama dengan udara luar. Udaranya berhenti mengalir.' : 'Tekanan di dalam dan di luar sama. Tidak ada udara yang mengalir.', arus ? 'ok' : '');
+      const kini = (arus ? masuk ? 'masuk' : 'keluar' : '') + d; if(kini !== terakhir){ terakhir = kini; lapor(isi, {arus: arus ? masuk ? 'masuk' : 'keluar' : '', d}); }
+    };
+    function detak(w){ const dt = Math.min(.05, (w - lalu) / 1000 || 0); lalu = w; paru += (g.v - paru) * (1 - Math.exp(-dt / .7)); if(Math.abs(g.v - paru) < .04){ paru = g.v; jalan = false; } lukis(); if(jalan) requestAnimationFrame(detak); }
+    lukis();
+  });
+  misi('napas', {tarik: k => k.arus === 'masuk', embus: k => k.arus === 'keluar', tahan: k => !k.arus && k.d > 8.9});
 })();
