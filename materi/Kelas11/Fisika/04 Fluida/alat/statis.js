@@ -1,5 +1,5 @@
 /* Alat bab Fluida, pelajaran 1-11: fluida diam dan fluida kental. Bendanya render Blender, adegannya di contoh/blender/adegan_f11_fluida.py.
-   paku, menyelam. */
+   paku, menyelam, sedotan. */
 (() => {
   const {el, tulis, buat, lapor, misi, bidang, geser, segmen, hasil, gerakkan, panahTepi, lapis} = Alat;
   const GAMBAR = document.currentScript.src.replace(/alat\/[^/]*$/, 'gambar/'), D = 'var(--w-d)', J = 'var(--w-j)', H = 'var(--w-s)', SAMAR = 'var(--muted)', BURUK = 'var(--bad)', TINTA = 'var(--ink)', AIR = '#4fa6d8', G = 10, P0 = 1e5;
@@ -51,4 +51,22 @@
     pilih(0); segar();
   });
   misi('menyelam', {tiga: k => k.p === 3e5, buih: k => k.tiba && k.dari >= 30, garam: k => k.m === 40 && k.dua});
+
+  /* ---------- 4. sedotan setinggi 12 m: muka minuman di y = 264, 1 m = 19,25 satuan, mulut anak di (147, 33); gelasnya diperbesar ---------- */
+  buat('sedotan', isi => {
+    const Z = [['Air', 'air', 1000, '#3f9df0'], ['Minyak', 'minyak', 900, '#f0ae22'], ['Madu', 'madu', 1400, '#c96a1c']], coba = {}; let j = 0;
+    const pilih = segmen(isi, 'Minuman', Z.map(z => z[0]), i => { j = i; segar(); }), s = bidang(isi, 300, 'Anak di balkon lantai empat menyedot minuman dari gelas di halaman lewat sedotan setinggi 12 meter'), [, atas] = lapis(s, gambar('gedung', 0, 0, 360, 300)), k = kendali(isi), p = geser(k, 'Tekanan di mulut', [0, 100, 1, 100], v => v + ' kPa', segar), angka = hasil(isi, ['Selisih tekanan', 'Tinggi minuman']), kata = kabar(isi);
+    s.style.marginTop = '12px'; const Y = m => 264 - 19.25 * m, PIPA = 'M147 33L156 26Q176 14 176 40V279';
+    function segar(){
+      if(!p) return; const [, nama, rho, w] = Z[j], d = 100 - p.v, h = d * 1000 / (rho * G), y = Y(h); if(d) (coba[d] = coba[d] || new Set()).add(j); let o = '';
+      o += `<path d="M157 246L160 282Q160 285 163 285H189Q192 285 192 282L195 246Z" fill="#fff" fill-opacity=".45"/><path d="M158.6 264L160.3 281Q160.6 284 163.6 284H188.4Q191.4 284 191.7 281L193.4 264Z" fill="${w}" fill-opacity=".85"/>` + garis('M157 246L160 282Q160 285 163 285H189Q192 285 192 282L195 246', '#3c5468', 1.8);
+      o += garis(PIPA, '#3c5468', 11) + garis(PIPA, '#eef7fc', 8.4) + (d ? garis(`M176 279V${r1(y)}`, w, 8.4) : garis('M176 279V264', w, 8.4)) + garis('M173.4 40V276', '#fff', 1.4, 'stroke-opacity=".7"');
+      for(let m = 0; m <= 12; m++) o += garis(`M${m % 2 ? 187 : 185} ${r1(Y(m))}H${m % 2 ? 193 : 197}`, TINTA, 1.6); for(const m of [2, 4, 6, 8, 10, 12]) o += teks(202, Y(m) + 5, m + ' m', 'style="font-size:13px;text-anchor:start"');
+      if(d) o += `<path d="M184 ${r1(y)}l9 -5.5v11z" fill="${w}" stroke="#fff" stroke-width="1.4"/>`;
+      o += panahTepi(150, 238, 150, 262, J, 5) + panahTepi(202, 238, 202, 262, J, 5) + teks(142, 246, 'udara luar', warna(J, 'font-size:13px;text-anchor:end')) + teks(142, 262, '100 kPa', warna(J, 'font-size:13px;text-anchor:end')); atas.innerHTML = o; angka(d + ' kPa', desimal(h, 2) + ' m');
+      kata(!d ? 'Tekanan di mulut sama dengan di luar, jadi tidak ada yang mendorong minumannya naik.' : !p.v ? `<b>Hampa.</b> Isapannya tidak bisa lebih kuat lagi. Yang mendorong hanya udara luar, dan ${nama} berhenti di ${desimal(h, 1)} m.` : `Udara luar menekan ${d} kPa lebih kuat, jadi ${nama} terdorong naik ${desimal(h, 2)} m.`, !d ? '' : !p.v ? 'no' : 'ok'); lapor(isi, {p: p.v, j, h, dua: d >= 10 && coba[d].has(0) && coba[d].has(2)});
+    }
+    pilih(0); segar();
+  });
+  misi('sedotan', {tiga: k => k.j === 0 && Math.abs(k.h - 3) < .01, hampa: k => k.j === 0 && k.p === 0, dua: k => k.dua});
 })();
