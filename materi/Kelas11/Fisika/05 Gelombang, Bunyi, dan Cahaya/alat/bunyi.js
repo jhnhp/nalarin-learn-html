@@ -122,4 +122,55 @@
     ujung(0); const d = el('<div class="deret"></div>'); isi.appendChild(d); dengarkan(d, () => bunyikan(nada(f(), TIUP), 1.6, .14)); ubah(); jalan(isi, d, dt => { fase += dt * (.6 + f() / 1500); gambarkan(); });
   });
   misi('pipa', {buka: k => !k.tutup && k.n === 0 && k.L === 40, tutup: k => k.tutup && k.n === 0 && k.L === 40, atas: k => k.tutup && k.n === 1});
+
+  /* ---------- 9a. tiga bandul kecil dan satu bandul pendorong pada tali yang sama; 3,3 satuan = 1 cm. Geraknya 1,7 kali lebih cepat daripada aslinya. ---------- */
+  buat('bandul', isi => {
+    const Y0 = 30, C = 3.3, KECIL = [['A', 15], ['B', 25], ['C', 42]], XK = [142, 208, 286], XD = 66, PILIHAN = [15, 20, 25, 32, 42], LAMA = 9, s = bidang(isi, 206, 'Bandul pendorong dan tiga bandul kecil yang digantung pada satu tali'), k = kendali(isi), kata = kabar(isi), MULAI = 'Tekan Lepaskan, lalu lihat bandul biru mana yang ikut berayun lebar.';
+    let henti = () => {}, t = 0, a = 0, kecil = []; const L = geser(k, 'Panjang bandul pendorong', [0, 4, 1, 2], v => PILIHAN[v] + ' cm', () => { henti(); mulai(); gambarkan(); kata(MULAI); }); deret(isi, [['Lepaskan', () => lepas()]]);
+    function mulai(){ t = 0; a = -.30; kecil = KECIL.map(() => ({q: 0, w: 0, luas: 0})); }
+    // tiap bandul kecil didorong lemah oleh goyangan tali; langkah waktunya tetap supaya hasilnya selalu sama
+    function maju(sampai){ const dt = 1 / 240, wd = Math.sqrt(980 / PILIHAN[L.v]); while(t < sampai){ t += dt; a = -.30 * Math.cos(wd * t) * Math.exp(-.012 * t); kecil.forEach((b, i) => { const w = Math.sqrt(980 / KECIL[i][1]); b.w += (-w * w * b.q - .10 * b.w + .22 * w * a) * dt; b.q += b.w * dt; b.luas = Math.max(b.luas, Math.abs(b.q)); }); } }
+    const tali = x => Y0 + 5 * Math.sin(Math.PI * (x - 16) / 328);
+    function bandul(x, l, q, r, w, nama, luas){
+      const y0 = tali(x), P = l * C, X = u => x + P * Math.sin(u), YY = u => y0 + P * Math.cos(u); let o = '';
+      if(luas > .03) o += `<path d="M${r1(X(-luas))} ${r1(YY(luas))}A${P} ${P} 0 0 0 ${r1(X(luas))} ${r1(YY(luas))}" fill="none" stroke="${w}" stroke-width="${r * 1.5}" stroke-opacity=".22" stroke-linecap="round"/>`;
+      o += `<path d="M${x} ${r1(y0)}L${r1(X(q))} ${r1(YY(q))}" stroke="${SAMAR}" stroke-width="2"/><circle cx="${r1(X(q))}" cy="${r1(YY(q))}" r="${r}" fill="${w}" stroke="var(--surface)" stroke-width="1.5"/><circle cx="${r1(X(q) - r * .3)}" cy="${r1(YY(q) - r * .35)}" r="${r1(r * .26)}" fill="#fff" fill-opacity=".7"/>`;
+      return o + teks(x, 18, nama, w, 'middle', 14) + teks(x, 202, l + ' cm', SAMAR, 'middle', 13);
+    }
+    function gambarkan(){ s.innerHTML = `<path d="M14 ${Y0 - 14}V186M346 ${Y0 - 14}V186" stroke="#a87b3a" stroke-width="7" stroke-linecap="round"/><path d="${lintas(14, 346, tali)}" fill="none" stroke="${INK}" stroke-width="3"/>` + bandul(XD, PILIHAN[L.v], a, 13, J, 'pendorong', 0) + KECIL.map(([n, l], i) => bandul(XK[i], l, kecil[i].q, 9, D, n, kecil[i].luas)).join(''); }
+    function lepas(){
+      henti(); mulai(); let sudah = false; const i = KECIL.findIndex(b => b[1] === PILIHAN[L.v]); kata('Perhatikan ayunan yang terus membesar.');
+      henti = Alat.gerakkan(LAMA, d => { maju(d * 1.7); gambarkan(); if(d >= 4.5 && !sudah){ sudah = true; kata(i >= 0 ? `<b>Bandul ${KECIL[i][0]}</b> berayun paling lebar. Panjangnya sama dengan bandul pendorong, jadi frekuensinya juga sama.` : 'Semua hanya bergoyang sedikit. Tidak ada yang frekuensinya sama dengan bandul pendorong.', i >= 0 ? 'ok' : ''); lapor(isi, {ikut: i >= 0 ? KECIL[i][0] : ''}); } });
+    }
+    mulai(); gambarkan(); kata(MULAI);
+  });
+  misi('bandul', {c: k => k.ikut === 'C', a: k => k.ikut === 'A', tidak: k => k.ikut === ''});
+
+  /* ---------- 9b. garpu tala di atas tabung berisi air; 2,5 satuan = 1 cm. Di sebelah tabung, kerasnya bunyi di setiap letak yang sudah dilewati. ---------- */
+  buat('kolom-udara', isi => {
+    const Y0 = 62, C = 2.5, XT = 52, LT = 46, XG = 150, F = [500, 680], s = bidang(isi, 268, 'Garpu tala di atas tabung kaca berisi air, dan kerasnya bunyi untuk setiap panjang kolom udara'), garpu = segmen(isi, 'Garpu tala', ['Garpu 500 Hz', 'Garpu 680 Hz'], i => { m = i; garpu(i); ubah(); }), k = kendali(isi), kata = kabar(isi);
+    let m = 0, tunda = 0, vol = null; const jejak = [new Map(), new Map()], temu = [new Set(), new Set()], L = geser(k, 'Panjang kolom udara', [6, 72, .5, 6], v => desimal(v, 1) + ' cm', () => ubah());
+    const lamda = () => 34000 / F[m], keras = l => .13 / Math.hypot(Math.cos(TAU * l / lamda()), .13), puncak = () => { const q = L.v / (lamda() / 4); return sama(q, Math.round(q)) && Math.round(q) % 2 ? Math.round(q) : 0; };
+    function gambarkan(){
+      const ya = Y0 + L.v * C, YB = Y0 + 74 * C, K = keras(L.v), X = v => XG + 14 + v * 132; let o = '';
+      o += `<rect x="${XT}" y="${r1(ya)}" width="${LT}" height="${r1(YB - ya)}" fill="${D}" fill-opacity=".45"/><path d="M${XT} ${r1(ya)}h${LT}" stroke="${D}" stroke-width="3"/>`;
+      const lebar = y => 19 * K * Math.abs(Math.sin(TAU * (ya - y) / C / lamda())); if(K > .2) for(const a of [1, -1]){ let d = ''; for(let y = Y0; y <= ya; y += 2) d += (d ? 'L' : 'M') + r1(XT + LT / 2 + a * lebar(y)) + ' ' + r1(y); o += `<path d="${d}" fill="none" stroke="${U}" stroke-width="3" stroke-linecap="round" stroke-opacity="${r1(Math.min(1, K * 1.4))}"/>`; }
+      o += `<path d="M${XT} ${Y0 - 4}V${YB + 6}q0 6 6 6H${XT + LT - 6}q6 0 6 -6V${Y0 - 4}" fill="none" stroke="#8fa3c4" stroke-width="4" stroke-linecap="round"/>`;
+      // garpu tala di atas mulut tabung, dan bunyi yang keluar
+      o += `<g transform="translate(${XT + LT / 2} 40)"><path d="M-46 0H-10" stroke="#5b6780" stroke-width="6" stroke-linecap="round"/><path d="M30 -9H-2q-8 0 -8 9t8 9H30" fill="none" stroke="#5b6780" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+      for(let i = 0; i < 3; i++) if(K > .25 + i * .25) o += `<path d="M${XT - 14 - i * 9} ${Y0 + 8 - i * 4}q-7 ${10 + i * 4} 0 ${20 + i * 8}" fill="none" stroke="${J}" stroke-width="3" stroke-linecap="round"/>`;
+      // grafik di sebelah tabung, sumbu tegaknya sejajar dengan tabung
+      o += `<path d="M${XG} ${Y0}V${YB}" stroke="${SAMAR}" stroke-width="1.8"/>`; for(let v = 0; v <= 70; v += 10) o += `<path d="M${XG - 5} ${Y0 + v * C}h5" stroke="${SAMAR}" stroke-width="1.6"/>` + (v % 20 ? '' : teks(XG - 9, Y0 + v * C + 5, v, SAMAR, 'end', 13)); o += teks(XG - 9, Y0 - 12, 'cm', SAMAR, 'end', 13) + teks(XG + 14, Y0 - 12, 'kerasnya bunyi', SAMAR, 'start', 13);
+      for(const [l, v] of jejak[m]) o += `<path d="M${XG + 3} ${r1(Y0 + l * C)}H${r1(X(v))}" stroke="${v > .9 ? U : D}" stroke-width="2.2" stroke-opacity="${v > .9 ? 1 : .5}"/>`;
+      o += `<path d="M${XT + LT + 4} ${r1(ya)}H${r1(X(K) + 4)}" stroke="${J}" stroke-width="1.8" stroke-dasharray="4 4"/>` + bulat(X(K), ya, J, 6); for(const q of temu[m]) o += teks(XG + 154, Y0 + q * lamda() / 4 * C + (sama(q * lamda() / 4, L.v) ? 20 : 5), desimal(q * lamda() / 4, 1) + ' cm', U, 'start', 13); s.innerHTML = o;
+    }
+    function ubah(){
+      const K = keras(L.v), q = puncak(); jejak[m].set(L.v, K); if(vol) vol.gain.setTargetAtTime(K, ac.currentTime, .05); gambarkan(); clearTimeout(tunda); const T = temu[m], isiQ = ['', '¼λ', '', '¾λ', '', '1¼λ'];
+      kata(q ? `<b>Bunyinya paling keras.</b> Kolom udaranya memuat ${isiQ[q]}.` : K > .45 ? 'Mulai keras. Geser sedikit lagi.' : 'Bunyinya pelan. Geser permukaan airnya perlahan.', q ? 'ok' : '');
+      tunda = setTimeout(() => { if(q) T.add(q); gambarkan(); if(T.size > 1 && q){ const [a, b] = [...T].sort((x, y) => x - y), h = lamda() / 4; kata(`Jarak dua letak terdekat ${desimal(h * 2, 1)} cm. Itu ½λ, jadi λ = ${desimal(h * 4, 1)} cm dan<br>v = ${desimal(h * 4 / 100)} × ${F[m]} = <b>340 m/s</b>.`, 'ok'); } lapor(isi, {m, satu: temu[0].has(1), dua: temu[0].has(3), lain: temu[1].size > 1}); }, 260);
+    }
+    garpu(0); const d = el('<div class="deret"></div>'); isi.appendChild(d);
+    dengarkan(d, () => bunyikan((ac, g, t) => { vol = ac.createGain(); vol.gain.value = keras(L.v); vol.connect(g); return nada(F[m], [[1, 1, 0], [2, .06, 0]])(ac, vol, t); }, 8, .2), 'Bunyikan garpu tala'); ubah();
+  });
+  misi('kolom-udara', {satu: k => k.satu, dua: k => k.dua, lain: k => k.lain});
 })();

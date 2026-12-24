@@ -8,4 +8,5 @@ module.exports = {
   'gelombang-bunyi-cepat-rambat': {'cari-retak': `geser(0,19);await harap('di atas retak besi','letak');geser(1,5);tombol('Bor di sini');await harap('bor 5 cm','bor');tombol('Balok plastik');geser(0,9);geser(1,4);tombol('Bor di sini');await harap('bor plastik 4 cm','plastik');`},
   'dawai': {dawai: `geser(0,40);await harap('dipendekkan ke 40 cm','pendek');geser(0,80);geser(1,8);await harap('dikencangkan ke 128 N','tegang');geser(1,4);geser(2,3);await harap('tiga perut','perut');`},
   'pipa-organa': {pipa: `geser(0,40);await harap('terbuka 40 cm','buka');tombol('Ujung tertutup');await harap('ditutup','tutup');geser(1,1);await harap('nada atas ke-1','atas');`},
+  'resonansi': {bandul: `geser(0,4);tombol('Lepaskan');await harap('pendorong 42 cm','c');geser(0,0);tombol('Lepaskan');await harap('pendorong 15 cm','a');geser(0,1);tombol('Lepaskan');await harap('pendorong 20 cm','tidak');`, 'kolom-udara': `geser(0,17);await harap('17 cm','satu');geser(0,51);await harap('51 cm','dua');tombol('Garpu 680');geser(0,12.5);await tunggu(600);geser(0,37.5);await harap('dua letak di 680 Hz','lain');`},
 };
