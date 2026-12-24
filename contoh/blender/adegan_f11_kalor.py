@@ -117,6 +117,51 @@ def f11k_joule():
     kubus((40, .3, 12), (0, 4.5, 6), mat('adukan', '#5d5145', .95), 0); kubus((40, 30, .4), (0, 4, -.2), mat('lantai bawah tanah', '#8a7a68', .9, benjol=.4, frek=2.5, ragam=.4, gelap='#695c4d'), .02); kubus((1.3, 1.6, .14), (-2.6, 3.4, 3.1), mat('rak', '#6d4526', .6), .03); antara((-2.6, 3.1, 3.15), (-2.6, 3.1, 4.0), .17, mat('lilin tua', '#f4ecd6', .5, sss=.4)); bola(.1, (-2.6, 3.1, 4.22), pijar('api lilin', '#ffc45a', 14), (1, 1, 2)); titik((-2.6, 2.6, 4.5), 170, '#ffb65a', .1)
     langit([(-1, '#3a2f26'), (0, '#8a7a64'), (1, '#d9cbb0')], .4); lampu((-6, -8, 10), 1700, 2.6, '#ffe2b0', (0, 0, 3)); lampu((9, -7, 7), 360, 4, '#cfdcf5', (1, 0, 3)); kamera((0, -17.6, 6.2), (0, 0, 3.55), 42); return dict(terang=.16)
 
+# ---------- pelajaran 5: asas Black ----------
+def _cangkir(x, y, r, w, isi, tinggi=1.15, z=0, pegang=0):
+    """Cangkir keramik setinggi `tinggi` x r berisi minuman, dengan pegangan ke arah sudut `pegang`."""
+    h = tinggi * r; m = mat('cangkir' + w, w, .2, lapis=.9); bubut([(0, .06 * r), (.5 * r, .06 * r), (.52 * r, 0), (.6 * r, 0), (.64 * r, .1 * r), (.86 * r, .4 * h), (.97 * r, h * .97), (.95 * r, h), (.9 * r, h * .97), (.8 * r, .42 * h), (.55 * r, .16 * r), (0, .14 * r)], m, (x, y, z), seg=112); silinder(r * .875, .03, (x, y, z + h * .8), isi, .01, seg=96)
+    c, d = cos(pegang), sin(pegang); pipa([(x + q * r * c, y + q * r * d, z + v * h) for q, v in ((.92, .82), (1.3, .86), (1.48, .6), (1.3, .3), (.82, .26))], .085 * r, m); return z + h * .8
+def f11k_kopi():
+    """Secangkir kopi panas dan kendi kecil berisi susu dingin."""
+    z = _cangkir(-1.7, 0, 1.75, '#f3efe6', mat('kopi', '#1c0c05', .35, lapis=.25), pegang=pi * 1.12); bubut([(0, .05), (1.3, .05), (2.5, .28), (2.62, .3), (2.55, .22), (1.4, -.02), (0, -.02)], mat('tatakan', '#f3efe6', .2, lapis=.9), (-1.7, 0, .02), seg=112); [bola(q, (-1.7 + r * cos(a), r * sin(a), z + .02), mat('busa kopi', '#8a5a34', .5), (1, 1, .4), seg=12) for r, a, q in [(1.42, i * .33, .05 + .03 * (i % 3)) for i in range(19)]]; [kepulan(-1.7 + x, y, z + .1, 2.9, .34, '#ffffff', 10, (.12, 0), .24, b) for x, y, b in ((-.45, 0, 3), (.5, .2, 7))]
+    # kendi susu dari baja
+    k = _baja('#c9ced8', .16); bubut([(0, 0), (1.12, 0), (1.2, .08), (1.16, .9), (.86, 1.7), (.84, 2.0), (1.0, 2.42), (.94, 2.42), (.79, 2.02), (.8, 1.7), (1.08, .9), (1.1, .12), (0, .1)], k, (3.1, -.35, 0), seg=112); silinder(.9, .03, (3.1, -.35, 2.22), mat('susu', '#fffdf6', .25, lapis=.6, sss=.2), .01); lembar(lambda u, v: (3.1 + (1.0 + .34 * u) * cos(pi + (v - .5) * .9 * (1 - .75 * u)), -.35 + (1.0 + .34 * u) * sin(pi + (v - .5) * .9 * (1 - .75 * u)), 2.4 + .16 * u), 10, 12, k, tebal=.04); pipa([(3.98, -.35, 2.1), (4.75, -.35, 2.2), (4.9, -.35, 1.6), (4.7, -.35, .7), (4.22, -.35, .5)], .12, k)
+    a = random.Random(6); [bola(a.uniform(.025, .06), (3.1 + (1.0 + .19 * (1 - z_ / 1.7)) * cos(q), -.35 + (1.0 + .19 * (1 - z_ / 1.7)) * sin(q), z_), mat('embun', '#eaf6fb', .05, lapis=1, alfa=.7), (1, .5, 1.1), seg=10) for q, z_ in [(a.uniform(pi * 1.05, pi * 1.95), a.uniform(.2, 1.5)) for _ in range(46)]]
+    antara((-4.3, -1.7, .1), (-1.9, -2.3, .12), .07, k); bola(.34, (-4.55, -1.63, .1), k, (1.35, .9, .35), rot=(0, 0, -.24)); [bubut([(0, 0), (.62, 0), (.68, .1), (.6, .24), (0, .3)], mat('kukis', '#c98a48', .85, benjol=.5, frek=10), p_, rot=r_) for p_, r_ in (((6.0, 1.3, 0), (0, 0, 0)), ((6.5, 2.4, 0), (0, 0, 1)), ((6.15, 1.75, .3), (.12, -.1, .4)))]; [bola(.09, (6.0 + dx, 1.3 + dy, .29), mat('cip', '#3a2014', .5)) for dx, dy in ((-.3, .1), (.1, -.25), (.25, .2))]
+    kubus((40, 30, .4), (0, 4, -.2), kayu('meja kopi', '#a8703f', '#6b4123', .5, 'X', .42, .3), .05); layar('#e7ddd0', 40, 9, 20, 3, -.2, mat('dinding kopi', '#dccfbd', .95)); _dalam(); lampu((-6, -6, 9), 1050, 2.8, '#ffe9c8', (0, 0, .8)); lampu((8, -4, 6), 280, 5, '#dbe8ff', (1, 0, .8)); lampu((0, 6, 7), 480, 3, '#ffffff', (-1, 0, 2.2)); kamera((.6, -14.4, 7.6), (.75, 0, 1.35), 43); return dict(terang=.1)
+
+# ---------- pelajaran 6: perubahan wujud ----------
+def _termo_digital(x, y, z, angka, w='#2b303b', layar_='#cfe6c8', skala=1, rot=0):
+    """Termometer digital kecil yang berdiri di meja."""
+    with Kumpul() as g: kubus((2.5, .6, 1.7), (0, 0, .85), mat('badan termo' + w, w, .45, lapis=.4), .16); kubus((2.05, .06, .95), (0, -.3, 1.05), mat('layar termo' + layar_, layar_, .3, lapis=.6), .06); tulis(angka, .62, (0, -.345, 1.05), '#1d2a1f'); [kubus((.34, .08, .18), (dx, -.31, .32), mat('tombol termo', '#5b6374', .5), .04) for dx in (-.6, 0, .6)]
+    return induk(g.isi, (x, y, z), (0, 0, rot), skala)
+def f11k_didih():
+    """Panci kaca berisi air mendidih di atas api besar; termometernya menunjuk 100 derajat Celsius."""
+    kubus((30, 12, .6), (0, 1, -.3), mat('kaca kompor', '#1d2027', .12, lapis=1), .1); _dinding_ubin(6.4, '#c9dcd2', 11, 6); h, k = mat('besi kompor', '#2b2e36', .55, logam=.4), mat('kuningan kompor', '#c9a04c', .3, logam=1); x = -1.4
+    silinder(2.5, .12, (x, 0, 0), mat('alas kompor', '#8d949f', .25, logam=1), .05); silinder(1.25, .42, (x, 0, .1), k, .06); silinder(1.08, .14, (x, 0, .5), h, .05)
+    for i in range(4): q = pi / 4 + i * pi / 2; kubus((2.6, .17, .17), (x + 1.75 * cos(q), 1.75 * sin(q), 1.0), h, .04, (0, 0, q)); kubus((.17, .17, 1.0), (x + 2.95 * cos(q), 2.95 * sin(q), .5), h, .04, (0, 0, q))
+    luar, dalam = nyala_bahan('api biru', '#2f7dff', 5, .85, 1.1, False), nyala_bahan('api biru dalam', '#9fd8ff', 7, .8, 1.2)
+    for i in range(34):
+        q = 2 * pi * i / 34; t = 1.75 + .3 * sin(i * 2.4); P = [(0, 0), (.1, .05), (.14, .22 * t), (.115, .5 * t), (.055, .78 * t), (0, t)]
+        for m, u in ((luar, 1), (dalam, .55)): o = bubut([(r * u, z * u) for r, z in P], m, (x + 1.24 * cos(q), 1.24 * sin(q), .42), seg=16, rot=(0, 1.12, q)); o.visible_shadow = False
+    titik((x, 0, .9), 110, '#5f9bff', .6); R, zp = 2.25, 1.1; wadah(R, 2.9, .07, kaca_jernih('kaca panci', '#9cc3d4', .55), (x, 0, zp), bulat=.35); silinder(R - .1, 2.05, (x, 0, zp + .09), cairan('air didih', '#a9d9ee', .4), .3); cincin_datar(x, 0, zp + 2.9, R, _baja(), .07); [pipa([(x + s * R, -.55, zp + 2.5), (x + s * (R + .62), -.5, zp + 2.5), (x + s * (R + .62), .5, zp + 2.5), (x + s * R, .55, zp + 2.5)], .13, h) for s in (-1, 1)]
+    a = random.Random(9); g = mat('gelembung', '#f4fbff', .04, lapis=1, alfa=.55); [bola(a.uniform(.05, .2) * (.6 + .5 * z_), (x + q * cos(t), q * sin(t) - .2, zp + .2 + 1.75 * z_), g, (1, 1, .85), seg=20) for q, t, z_ in [(a.uniform(0, 1.95), a.uniform(0, 2 * pi), a.random()) for _ in range(120)]]; [bola(a.uniform(.12, .34), (x + q * cos(t), q * sin(t), zp + 2.12), g, (1, 1, .55), seg=20) for q, t in [(a.uniform(0, 1.9), a.uniform(0, 2 * pi)) for _ in range(46)]]
+    [kepulan(x + dx, dy, zp + 2.5, 3.6, .5, '#ffffff', 11, (.15, 0), .26, b) for dx, dy, b in ((-1.1, 0, 1), (0, .3, 4), (1.1, 0, 9))]; _termo_digital(4.6, -.6, 0, '100 °C', skala=1.35, rot=-.12); pipa([(4.6, -.35, 2.2), (4.2, -.1, 4.9), (2.0, 0, 5.4), (.35, 0, 4.7), (.0, 0, 3.4), (-.05, 0, 2.0)], .05, mat('kabel termo', '#d9493a', .5))
+    langit([(-1, '#1c2030'), (0, '#8b97b5'), (1, '#dfe8f7')], .4); lampu((-7, -8, 9), 900, 4, '#fff0d8', (0, 0, 2)); lampu((8, -6, 6), 300, 5, '#cfe0ff', (0, 0, 2)); lampu((0, 5.5, 7), 420, 4, '#ffffff', (-1, 0, 5)); kamera((.8, -15.6, 5.2), (.75, 0, 2.95), 42); return dict(terang=.12)
+
+# ---------- pelajaran 7: campuran es dan air ----------
+def f11k_esteh():
+    """Segelas es teh berembun di teras, di samping teko teh dan mangkuk es."""
+    z = 0; R, H = 1.15, 3.3; wadah(R, H, .06, kaca_jernih('gelas es teh', '#b5d3dd', .6), (-1.6, -.4, z), bulat=.12); silinder(R - .09, H * .84, (-1.6, -.4, z + .12), cairan('teh', '#b5561a', .72, .04), .08); a = random.Random(12)
+    [_es(-1.6 + x, -.4 + y, z + .12 + H * .84 - dz, u, 30 + i, .62) for i, (x, y, dz, u) in enumerate(((-.4, -.3, .02, .62), (.35, -.35, .06, .58), (.05, .35, .0, .6), (-.35, .3, .5, .55), (.45, .2, .55, .56), (-.1, -.5, .62, .56), (.3, -.1, 1.1, .5), (-.45, -.05, 1.15, .52)))]
+    [bola(a.uniform(.014, .042), (-1.6 + (R + .005) * cos(q), -.4 + (R + .005) * sin(q), zz), mat('embun halus', '#dfeef5', .03, lapis=1, alfa=.42), (1, .5, 1.2), seg=10) for q, zz in [(a.uniform(pi * 1.02, pi * 1.98), a.uniform(.15, 2.8)) for _ in range(260)]]; antara((-1.75, -.3, .4), (-.35, .1, 4.7), .085, mat('sedotan teh', '#d9493a', .5)); cakram(-2.72, -.55, 3.3, .62, .12, mat('kulit lemon', '#f0c22e', .5), .03); cakram(-2.72, -.63, 3.3, .53, .02, mat('daging lemon', '#fbe88e', .5), .01); [antara((-2.72, -.66, 3.3), (-2.72 + .48 * cos(q), -.66, 3.3 + .48 * sin(q)), .012, mat('sekat lemon', '#fffbe0', .6), seg=8) for q in [pi * i / 4 for i in range(8)]]
+    # teko teh di kiri, mangkuk es di kanan
+    kr = mat('teko teh', '#3f7f86', .22, lapis=.9); bubut([(0, .05), (.95, .05), (1.0, 0), (1.12, .02), (1.62, .75), (1.72, 1.35), (1.42, 2.1), (.82, 2.42), (.8, 2.5), (0, 2.5)], kr, (-6.0, .9, 0), seg=112); bubut([(0, 0), (.86, 0), (.84, .12), (.4, .34), (.16, .42), (0, .42)], kr, (-6.0, .9, 2.48)); bola(.2, (-6.0, .9, 3.05), kr); pipa([(-4.5, .7, .95), (-3.95, .6, 1.3), (-3.75, .55, 2.0), (-3.35, .5, 2.35)], .23, kr); pipa([(-7.4, 1.0, 1.9), (-8.4, 1.05, 2.2), (-8.6, 1.05, 1.2), (-7.55, 1.0, .75)], .14, kr); [kepulan(-3.25, .5, 2.45, 1.7, .16, '#ffffff', 8, (.3, 0), .22, 4)]
+    zm = _mangkuk(3.6, .4, 1.9, '#e9e2d2', '#cfe8f2', .5, .5); [_es(3.6 + x, .4 + y, zm + dz, u, 60 + i) for i, (x, y, dz, u) in enumerate(((-.8, -.2, .1, .75), (.1, -.7, .12, .7), (.75, .1, .1, .74), (-.2, .5, .12, .72), (.05, -.05, .55, .72), (-.65, .4, .5, .6), (.6, -.5, .5, .62)))]
+    kubus((40, 30, .4), (0, 4, -.2), kayu('meja teras', '#c39a6b', '#8f673e', .5, 'X', .55, .15), .05); layar('#dcebe0', 40, 9, 20, 3, -.2, mat('dinding teras', '#cfe3d6', .95)); _dalam()
+    lampu((-7, -7, 10), 1200, 3, '#fff2d8', (0, 0, 1.5)); lampu((8, -5, 6), 300, 5, '#e2efff', (0, 0, 1.5)); lampu((2, 6, 7), 700, 3, '#ffffff', (-1, 0, 2)); kamera((-.9, -14.6, 5.4), (-1.0, 0, 1.85), 42, 1.6, (-1.6, -.4, 2)); return dict(terang=.05)
+
 # ---------- gambar untuk alat ----------
 def f11k_termometer():
     """Papan termometer kosong, 82 x 250; cairan, garis, dan angkanya digambar kode. Pusat bola cairannya 22 dari kiri, 226 dari atas."""
@@ -148,3 +193,25 @@ def f11k_kincir():
 def f11k_beban():
     """Beban timah berkait, 40 x 46; kaitnya di (20, 3)."""
     t = mat('timah alat', '#717986', .4, logam=.75); silinder(1.75, 3.1, (0, 0, -2.1), t, .2); silinder(1.2, .4, (0, 0, 1.0), t, .08); cincin(0, 0, 1.85, .42, .13, _baja('#9aa2b0', .3)); _cahaya_gambar(2.4); kamera_datar(4.6, 5); return dict(tembus=True)
+
+def _bejana(x0, x1, z0, z1, t, m, dalam=3, bibir=0):
+    """Bejana terbelah berbentuk U dari depan; dindingnya setebal t."""
+    return lempeng([(x0 - bibir, z1), (x0, z1 - bibir), (x0, z0), (x1, z0), (x1, z1 - bibir), (x1 + bibir, z1), (x1 - t, z1), (x1 - t, z0 + t), (x0 + t, z0 + t), (x0 + t, z1)], dalam, m, (0, 0, 0), (pi / 2, 0, 0), tumpul=.05)
+def f11k_statif():
+    """Statif untuk bejana, 150 x 210."""
+    b, h = _baja('#a4acba', .28), mat('alas statif', '#3f4654', .5, logam=.3); kubus((14.4, 3.4, .8), (0, .4, -9.9), h, .2); [antara((s * 6.7, 1.2, -9.6), (s * 6.7, 1.2, 9.4), .22, b) for s in (-1, 1)]; antara((-7.1, 1.2, 9.4), (7.1, 1.2, 9.4), .24, b); [bola(.4, (s * 6.7, 1.2, 9.4), h) for s in (-1, 1)]; _cahaya_gambar(2.4); kamera_datar(21, 0); return dict(tembus=True)
+def f11k_tangki():
+    """Tangki kaca berkeran, 150 x 96. Bagian dalamnya x 25-125, y 8-68; mulut kerannya di (75, 93)."""
+    b, k = _baja('#a4acba', .28), mat('keran', '#c99a45', .28, logam=1); _bejana(-5.5, 5.5, -2.5, 4.2, .45, mat('kaca tangki', '#a9cddd', .1, lapis=1, alfa=.6)); kubus((14.2, 3.2, .4), (0, .3, -2.75), b, .1); [kubus((1.1, 1.3, 1.0), (s * 6.7, .7, -2.75), mat('klem tangki', '#3f4654', .5, logam=.3), .15) for s in (-1, 1)]; silinder(.55, .5, (0, -.4, -3.45), k, .06); antara((0, -.4, -3.4), (0, -.4, -4.45), .32, k); antara((-1.0, -.9, -3.75), (1.0, -.9, -3.75), .16, k); bola(.36, (0, -.6, -3.75), k); _cahaya_gambar(2.4); kamera_datar(15, 0); return dict(tembus=True)
+def f11k_wadah():
+    """Kalorimeter terbelah berdinding busa, 130 x 90. Bagian dalamnya x 16-114, y 4-76."""
+    _bejana(-6.1, 6.1, -4.2, 4.1, 1.2, mat('busa kalorimeter', '#fff4da', .95, benjol=.5, frek=26)); _bejana(-5.05, 5.05, -3.2, 4.1, .16, _baja('#c9ced8', .2), 3.1); _cahaya_gambar(2.4); kamera_datar(13, 0); return dict(tembus=True)
+def f11k_logam_hitam():
+    """Balok logam dicat hitam dengan pengait, 44 x 50; pengaitnya di (22, 5)."""
+    kubus((3.4, 3.2, 3.4), (0, 0, -.6), mat('logam cat', '#2f3440', .38, lapis=.5), .25, (0, 0, .28)); cincin(0, 0, 1.75, .42, .12, _baja('#9aa2b0', .3)); _cahaya_gambar(2.8); kamera_datar(5, 8); return dict(tembus=True)
+def f11k_gelas_kimia():
+    """Gelas kimia terbelah, 110 x 120. Bagian dalamnya x 14-96, y 8-112."""
+    m = mat('kaca gelas kimia', '#a9cddd', .1, lapis=1, alfa=.6); _bejana(-4.55, 4.55, -5.6, 5.5, .45, m); [kubus((.75, 3.1, .3), (s * 4.45, 0, 5.5), m, .12) for s in (-1, 1)]; _cahaya_gambar(2.4); kamera_datar(12, 0); return dict(tembus=True)
+def f11k_es_kotak():
+    """Es batu, 4 sikap berukuran 40 x 40."""
+    e = mat('es alat', '#b4e2fa', .06, lapis=1, alfa=.82, benjol=.12, frek=5); a = random.Random(8); [kubus((2.6, 2.6, 2.6), (-6 + 4 * i, 0, 0), e, .42, (a.uniform(-.4, .4), a.uniform(-.3, .3), a.uniform(.1, .7))) for i in range(4)]; _cahaya_gambar(2.7); kamera_datar(16, 10); return dict(tembus=True)
