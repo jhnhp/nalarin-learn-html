@@ -531,3 +531,40 @@ def f11f_selang():
     _pisang((14.5, 17, -5), 2.3, benih=2); _pisang((-12, 20, -5), 2.2, benih=5); k = kayu('pagar', '#d9b98a', '#a98456', .6, 'Z'); [kubus((1.5, .3, 6.2), (x, 25, -2.2), k, .08) for x in [-30 + 1.9 * i for i in range(33)]]; [kubus((64, .3, .5), (0, 25.3, z), k, .05) for z in (-3.4, -.6)]
     [bola(a.uniform(2.2, 3.6), (x, 34 + a.uniform(0, 4), -2.4), mat('rimbun taman', '#5f9f4c', .9, ragam=.6, gelap='#3f7a34', benjol=.8, frek=2), (1.2, 1, 1.1), 24, goyang=.25) for x in range(-34, 38, 4)]
     langit([(-1, '#a9c090'), (0, '#e8f4fb'), (.2, '#a9d6f5'), (1, '#4f9fe2')], .8, ([(-1, '#8cc9f5'), (0, '#c4e8ff'), (.16, '#8fcdf8'), (1, '#3f9fee')], 1.35)); matahari((.45, .62, -.75), 3.3, '#fff0d4', 1.5); kamera((.35, -9.8, 1.9), (.4, 0, .5), 37, 3.2, (-1.4, 0, .8)); return dict(terang=.05)
+
+# ---------- pelajaran 14: Bernoulli ----------
+def _denah_kapal(L, B, n=28):
+    """Denah lambung menghadap +x: haluannya runcing, buritannya membulat."""
+    f = lambda t: B * ((1 - ((.16 - t) / .16) ** 2) ** .5 * .82 if t < .16 else .82 + .18 * min(1, (t - .16) / .2) if t < .55 else 1 - ((t - .55) / .45) ** 2.1); T = [i / n for i in range(n + 1)]; return [(-L / 2 + L * t, -max(.02, f(t))) for t in T] + [(-L / 2 + L * t, max(.02, f(t))) for t in T[::-1]]
+def _cerobong(x, z, r, t, w, ujung='#1c1f26', miring=-.1): antara((x, 0, z), (x + miring * t, 0, z + t), r, mat('cerobong ' + w, w, .5, lapis=.3), tumpul=.02); antara((x + miring * t * .74, 0, z + t * .74), (x + miring * t * 1.01, 0, z + t * 1.01), r * 1.05, mat('ujung cerobong', ujung, .6), tumpul=.02)
+def _kapal_uap():
+    """Kapal penumpang bercerobong empat sepanjang 18 satuan, menghadap +x, garis airnya di z = 0."""
+    h, p, k, j, g = mat('lambung hitam', '#1e2430', .35, lapis=.6), mat('dek putih', '#f7f5ee', .5, lapis=.3), kayu('geladak uap', '#d2a56c', '#a87a45', 1.2, 'X'), mat('jendela uap', '#2a3c52', .2, lapis=.8), mat('garis emas', '#e0b24a', .4)
+    lempeng(_denah_kapal(18, 1.45), 1.5, h, (0, 0, .25), tumpul=.04); lempeng(_denah_kapal(18.05, 1.47), .08, g, (0, 0, .92), tumpul=.01); lempeng(_denah_kapal(17.9, 1.42), .3, p, (0, 0, 1.12), tumpul=.02); lempeng(_denah_kapal(17.7, 1.36), .05, k, (0, 0, 1.26), tumpul=0)
+    for i, (L, B, z, t) in enumerate(((12.6, 1.2, 1.3, .5), (11.4, 1.08, 1.8, .46), (10.0, .92, 2.26, .4))):
+        kubus((L, 2 * B, t), (-.3 - .1 * i, 0, z + t / 2), p, .06); n = int(L / .36); [kubus((.2, .04, t * .46), (-.3 - .1 * i - L / 2 + .3 + (L - .6) * a / (n - 1), s * (B + .005), z + t * .52), j, .01) for a in range(n) for s in (-1, 1)]
+    [cakram_(-7.6 + .36 * i, -1.36 + .02 * max(0, i - 24) ** 1.4 * .4, .55, .05, j) for i in range(34)]; [_cerobong(x, 2.6, .42, 2.0, '#e3b04b') for x in (-4.1, -1.7, .7, 3.1)]; [antara((x, 0, 1.2), (x - .25, 0, 6.2), .06, k, .03) for x in (7.0, -7.2)]
+    [kapsul((x, s * 1.22, 2.42), (x + .75, s * 1.22, 2.42), .15, p) for x in [-4.9 + 1.15 * i for i in range(9)] for s in (-1, 1)]; kubus((1.1, 1.9, .5), (4.6, 0, 2.5), p, .05); kubus((.05, 1.7, .2), (5.16, 0, 2.55), j, .01)
+def _kapal_perang():
+    """Kapal perang abu-abu bercerobong dua sepanjang 9 satuan, menghadap +x."""
+    a, b, k, j = mat('abu kapal', '#8d99a8', .5, lapis=.3), mat('abu gelap', '#5f6b7c', .5, lapis=.3), kayu('geladak perang', '#bfa27a', '#94784f', 1.4, 'X'), mat('jendela uap', '#2a3c52', .2, lapis=.8)
+    lempeng(_denah_kapal(9, .92), 1.1, b, (0, 0, .14), tumpul=.03); lempeng(_denah_kapal(8.8, .86), .05, k, (0, 0, .7), tumpul=0); kubus((4.0, 1.1, .45), (-.2, 0, .95), a, .06); kubus((1.0, .9, .6), (1.5, 0, 1.4), a, .06); kubus((.05, .8, .18), (2.01, 0, 1.5), j, .01); [_cerobong(x, 1.1, .27, 1.35, '#a9b4c2') for x in (-1.1, .35)]
+    for x, q in ((2.9, 0), (-3.0, pi)):
+        silinder(.42, .34, (x, 0, .74), a, .08); [antara((x + .3 * cos(q), y, .95), (x + 1.3 * cos(q), y, 1.02), .07, b) for y in (-.14, .14)]
+    antara((1.5, 0, 1.6), (1.45, 0, 3.9), .05, b, .025); antara((1.47, -.4, 3.2), (1.47, .4, 3.2), .025, b); antara((-2.0, 0, .8), (-2.05, 0, 3.0), .04, b, .02)
+def _buih_kapal(pos, putar, L, B, benih):
+    """Ombak haluan dan jejak buih di belakang kapal."""
+    a = random.Random(benih); m = mat('buih kapal', '#ffffff', .8, alfa=.75)
+    with Kumpul() as g:
+        [bola(a.uniform(.03, .06 + .09 * (1 - u)), (L / 2 - .15 - L * 1.02 * u, s_ * (B * min(1, .12 + (1 - (1 - min(1, u / .45)) ** 2.0)) + .02 + a.uniform(0, .1 + .5 * u ** 1.5)), .02), m, (2.4, 1, .3), 10) for u in [a.random() ** 1.2 for _ in range(round(46 * L))] for s_ in (-1, 1)]
+        [bola(a.uniform(.05, .17), (-L / 2 - 9 * u ** 1.3 * L / 14, a.gauss(0, .33) * B * (1 + 1.3 * u), .02), m, (2.2, 1, .25), 10) for u in [a.random() for _ in range(260)]]
+    return induk(g.isi, pos, (0, 0, putar))
+def f11f_dua_kapal():
+    """Kapal penumpang besar dan kapal perang berlayar sejajar dan berdekatan; haluan kapal perang mulai berbelok ke arah kapal besar."""
+    kubus((1200, 900, .3), (0, 400, -.15), mat('laut', '#2f86b8', .08, lapis=1, benjol=.7, frek=1.3, jarak=.14), 0)
+    with Kumpul() as g: _kapal_uap()
+    induk(g.isi, (0, 2.3, 0)); _buih_kapal((0, 2.3, 0), 0, 18, 1.45, 2)
+    with Kumpul() as g: _kapal_perang()
+    induk(g.isi, (-2.6, -1.9, 0), (0, 0, .16)); _buih_kapal((-2.6, -1.9, 0), .16, 9, .92, 5)
+    [_gunung(x, 120, r, t, w, -.5, i) for i, (x, r, t, w) in enumerate(((-60, 46, 9, '#6f9f6a'), (0, 52, 7, '#7ba872'), (64, 50, 10, '#6b9a68')))]; [_awan(x, 110, z, s, '#ffffff', i) for i, (x, z, s) in enumerate(((-42, 27, 5), (10, 33, 6), (56, 25, 4.5)))]
+    langit([(-1, '#6fa8c4'), (0, '#e6f3fb'), (.2, '#a9d6f5'), (1, '#4f9fe2')], .8, ([(-1, '#8cc9f5'), (0, '#c4e8ff'), (.16, '#8fcdf8'), (1, '#3f9fee')], 1.35)); matahari((.5, .55, -.7), 3.4, '#fff0d4', 1.5); kamera((10.5, -20.5, 6.6), (-.7, 1.6, 2.1), 38); return dict(terang=.05)
