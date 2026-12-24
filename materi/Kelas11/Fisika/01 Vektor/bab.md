@@ -7,6 +7,7 @@ Catatan untuk penulis. Bagian ini tidak tampil di situs.
 
 Sumber: buku siswa Fisika Kelas XI (Kemendikbudristek, 2022), Bab 1, halaman 1–26. Seluruh bab dibaca di PDF resmi sebelum daftar pelajarannya disusun.
 Kuis: paket 1 (20 soal), lihat baris "soal:" di tiap berkas. Paket 2 dan 3 ada di repo Kuis dan belum disalin ke sini saat bab ini ditulis.
+Ke-60 soal dari ketiga paket sudah dikerjakan dengan rumus di pelajaran bab ini, dan semuanya cocok dengan kuncinya.
 
 Pelajaran yang menjawab soal paket 2 dan 3:
 
