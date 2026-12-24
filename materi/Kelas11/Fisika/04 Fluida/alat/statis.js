@@ -1,5 +1,5 @@
 /* Alat bab Fluida, pelajaran 1-11: fluida diam dan fluida kental. Bendanya render Blender, adegannya di contoh/blender/adegan_f11_fluida.py.
-   paku, menyelam, sedotan, pipa-u, manometer, dongkrak. */
+   paku, menyelam, sedotan, pipa-u, manometer, dongkrak, timbang. */
 (() => {
   const {el, tulis, buat, lapor, misi, bidang, geser, segmen, hasil, gerakkan, panahTepi, lapis} = Alat;
   const GAMBAR = document.currentScript.src.replace(/alat\/[^/]*$/, 'gambar/'), D = 'var(--w-d)', J = 'var(--w-j)', H = 'var(--w-s)', SAMAR = 'var(--muted)', BURUK = 'var(--bad)', TINTA = 'var(--ink)', AIR = '#4fa6d8', G = 10, P0 = 1e5;
@@ -132,4 +132,29 @@
     segar();
   });
   misi('dongkrak', {mobil: k => k.naik && k.j === 1 && k.F <= 250, dua: k => k.naik && !k.j && k.h2 === 2, kecil: k => k.naik && !k.j && k.F === 30});
+
+  /* ---------- 7. menimbang benda di dalam zat cair: 1 cm = 5 satuan, muka air semula di y = 215, bejana x = 100-200, gelas x = 240-292 ---------- */
+  buat('timbang', isi => {
+    // nama, volume (cm³), massa jenis, gambar, lebar dan tinggi gambar, simpul tali, atas dan bawah badannya, skala
+    const B = [['Batu kecil', 400, 2600, 'batu', 64, 56, 5, 8, 53, .93], ['Batu besar', 800, 2600, 'batu', 64, 56, 5, 8, 53, 1.17], ['Besi', 400, 7800, 'besi', 48, 56, 4, 12, 54, 1.02]], Z = [['Air', 1000, BIRU], ['Air garam', 1200, '#38b0a8'], ['Minyak', 800, MINYAK]], coba = new Set(); let b = 0, c = 0, tumpah = 0, henti = null, alir = false;
+    segmen(isi, 'Benda', B.map(x => x[0]), i => { b = i; ulang(); })(0); segmen(isi, 'Zat cair', Z.map(x => x[0]), i => { c = i; ulang(); })(0); isi.lastElementChild.style.marginTop = '8px';
+    const s = bidang(isi, 360, 'Benda digantung di neraca pegas dan diturunkan ke bejana berpancuran; zat cair yang terdesak tumpah ke gelas'), [, atas] = lapis(s, ''), k = kendali(isi), d = geser(k, 'Turunkan benda', [0, 20, 1, 0], v => v + ' cm', segar), angka = hasil(isi, ['Bacaan neraca', 'Cairan tumpah']), kata = kabar(isi);
+    s.style.marginTop = '12px'; const N = v => desimal(v, 1) + ' N';
+    function ulang(){ if(henti) henti(); alir = false; tumpah = 0; segar(); }
+    function segar(){
+      const [nama, V, rho, img, iw, ih, simpul, dari, sampai, q] = B[b], [cair, rc, w] = Z[c], dasar = 215 + 5 * d.v, tinggi = (sampai - dari) * q, W = rho * V * 1e-5; if(!d.v){ tumpah = 0; alir = false; }
+      // muka air turun sedikit kalau bendanya diangkat lagi, karena sebagian isinya sudah tumpah
+      let muka = 215, celup = 0; for(let i = 0; i < 12; i++){ const t = Math.min(1, Math.max(0, (dasar - muka) / tinggi)); celup = V * (img === 'besi' ? t : t * t * (3 - 2 * t)); muka = 215 + Math.max(0, tumpah - celup) / 314 * 5; }
+      if(celup > tumpah + 1){ tumpah = celup; alir = true; if(henti) henti(); henti = gerakkan(.6, () => {}, () => { alir = false; segar(); }); }
+      const FA = rc * celup * 1e-5, T = W - FA, FT = rc * tumpah * 1e-5, penuh = celup >= V - .5, x = 150, y0 = dasar - sampai * q, ys = y0 + simpul * q, kait = ys - 48, yn = kait - 106, yg = 325 - tumpah / 91.6 * 5;
+      let o = garis(`M${x} 0V${r1(yn + 4)}M${x} ${r1(kait)}V${r1(ys)}`, '#b98a58', 1.8) + gambar('neraca-pegas', x - 22, yn, 44, 112); for(let i = 0; i <= 7; i++) o += garis(`M${x + 4} ${r1(yn + 26 + i * 60 / 7)}h${i % 2 ? 4 : 7}`, '#59606e', 1.2); const yj = yn + 26 + T / 35 * 60; o += garis(`M${x - 9} ${r1(yj)}H${x + 5}`, '#d6322b', 3, 'stroke-linecap="round"') + teks(x + 27, yn + 62, N(T), 'style="font-size:16px;text-anchor:start"');
+      o += gambar(img, x - iw * q / 2, y0, iw * q, ih * q) + kotak(100, muka, 100, 325 - muka, w, 'fill-opacity=".45"') + garis(`M100 ${r1(muka)}H200`, w, 2.4) + (tumpah > 1 ? kotak(240.5, yg, 51, 325 - yg, w, 'fill-opacity=".6"') + garis(`M240.5 ${r1(yg)}H291.5`, w, 2.2) : '') + (alir ? garis(`M243 227Q256 232 258 ${r1(yg)}`, w, 5, 'stroke-linecap="round" stroke-opacity=".85"') : '') + gambar('bejana-pancur', 0, 190, 360, 160);
+      const yt = (y0 + dari * q + dasar) / 2; if(FA > .05) o += panahTepi(x, yt + 6 + 1.6 * FA, x, yt - 6 - 1.6 * FA, D, 6);
+      const S = 3.1, h1 = W * S, h2 = T * S; o += kotak(12, 324 - h1, 24, h1, J, 'rx="2"') + kotak(54, 324 - h2, 24, h2, '#9aa3b0', 'rx="2"') + kotak(54, 324 - h1, 24, h1 - h2, D, 'rx="2"') + teks(24, 356, 'berat', warna(J, 'font-size:13px')) + kecil(68, 356, 'neraca') + (FA > .05 ? teks(66, 317 - h1, 'apung', warna(D, 'font-size:13px')) : '');
+      if(tumpah > 1) o += teks(298, 296, N(FT), warna(D, 'font-size:15px;text-anchor:start')) + kecil(298, 314, tulis(Math.round(tumpah)) + ' cm³', 'start'); atas.innerHTML = o; angka(N(T), N(FT)); if(penuh && !c) coba.add(b);
+      kata(!d.v ? `Di udara, neraca menunjukkan berat ${nama.toLowerCase()}: ${N(W)}.` : FT - FA > .05 ? `${nama} sebagian terangkat lagi. Yang tercelup tinggal ${tulis(Math.round(celup))} cm³, jadi gaya apungnya ${N(FA)}.` : penuh ? `<b>Tercelup seluruhnya.</b> Bacaannya berkurang ${N(FA)}, sama dengan berat ${tulis(V)} cm³ ${cair.toLowerCase()} yang tumpah.` : `Baru sebagian yang tercelup. Bacaannya berkurang ${N(FA)}, sama dengan berat ${cair.toLowerCase()} yang tumpah.`, penuh ? 'ok' : ''); lapor(isi, {b, c, penuh, sama: coba.has(0) && coba.has(2), FA: Math.round(FA * 10) / 10});
+    }
+    segar();
+  });
+  misi('timbang', {tumpah: k => k.penuh && !k.c, sama: k => k.sama, garam: k => k.penuh && k.FA === 9.6});
 })();
