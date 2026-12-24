@@ -81,4 +81,69 @@
     s.style.overflow = 'hidden'; awal();
   });
   misi('tenggorok', {silia: k => k.silia, telan: k => k.telan, tersedak: k => k.tersedak});
+
+  /* ---------- 2. paru: botol sebagai rongga dada ---------- */
+  buat('paru', isi => {
+    /* d = tarikan karet, 0 sampai 1. V = ruang (liter) dan S = banyaknya udara di dalam balon, dihitung dalam liter pada 760 mmHg.
+       Tekanan di dalam balon P = 760 S / V - R dV/dt, dengan tahanan jalan napas R = 2,55 mmHg per (L/detik). Pada napas biasa hasilnya 759 sampai 761 mmHg.
+       2,40 L udara tersisa sesudah embusan biasa, dan 0,50 L sekali napas biasa. */
+    const LUAR = 760, R = 2.55, V = d => 2.4 + .5 * d, X0 = 90, Y0 = 22, PUTAR = 4, LAMA = 8;
+    const s = bidang(isi, 392, 'Model paru-paru: botol bening dengan pipa, dua balon di dalamnya, dan lembar karet di dasarnya. Di sampingnya ada ukuran ruang, tekanan, dan arah udara.');
+    s.innerHTML = `<g data-g="botol"></g><g data-g="atas"></g><circle data-g="pegang" cx="${X0 + 70}" r="25" fill="transparent" tabindex="-1"/>`;
+    const [gB, atas, pegang] = ['botol', 'atas', 'pegang'].map(n => s.querySelector(`[data-g="${n}"]`));
+    const gT = geser((k => (isi.appendChild(k), k))(el('<div class="geser"></div>')), 'Tarik karetnya', [0, 100, 1, 0], v => v < 12 ? 'santai, melengkung' : v < 55 ? 'mulai mendatar' : 'ditarik, mendatar', () => tarik(gT.v / 100));
+    const tombol = deret(isi, ['Napas otomatis', 'Tutup pipa', 'Lubangi botol'], i => [otomatis, jari, lubang][i]()), kata = kabar(isi), jejak = {};
+    let d = 0, laju = 0, tuju = 0, S = V(0), P = LUAR, Q = 0, detik = 0, sejak = 0, sendiri = false, tutup = false, akanTutup = false, bocor = false, awal = 0, ekstrem = [LUAR, LUAR], rekam = [[0, 0]], disentuh = false, lepasJari = false, ruangLalu = 0;
+
+    const kotak = k => [140 * (k % 8), 270 * Math.floor(k / 8)], potong = (k, sisi = '') => { const [x, y] = kotak(k); return `<g${sisi && ` mask="url(#paru-${sisi})"`}><svg x="${X0}" y="${Y0}" width="140" height="270" viewBox="${x} ${y} 140 270"><image href="${GAMBAR}botol-paru.webp" width="1120" height="540"/></svg></g>`; };
+    // balon dan karet bisa berasal dari dua gambar yang berbeda; sambungannya memudar di ketinggian 181 sampai 186 supaya tidak ada garis di kaca
+    const LAPIS = '<defs>' + [['atas', 1, 0], ['bawah', 0, 1]].map(([n, a, b]) => `<linearGradient id="paru-g-${n}" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="${Y0 + 181}" y2="${Y0 + 186}"><stop stop-color="#fff" stop-opacity="${a}"/><stop offset="1" stop-color="#fff" stop-opacity="${b}"/></linearGradient><mask id="paru-${n}" maskUnits="userSpaceOnUse" x="${X0}" y="${Y0}" width="140" height="270"><rect x="${X0}" y="${Y0}" width="140" height="270" fill="url(#paru-g-${n})"/></mask>`).join('') + '</defs>';
+    const isiBalon = () => bocor ? 0 : jepit(0, 15 * ((S - 2.4) / .5 + .16 * (V(d) - S) / .5), 15);
+    let lama = ''; const botol = () => { const kb = Math.round(isiBalon()), kr = Math.round(15 * d), nama = kb + ',' + kr; if(nama === lama) return; lama = nama; gB.innerHTML = kb === kr ? potong(kb) : LAPIS + potong(kr, 'bawah') + potong(kb, 'atas'); };
+    const PIPA = ['160,34 160,107 153,113 141,121 133,129 132.5,150', '160,34 160,107 167,113 179,121 187,129 187.5,150'].map(lintas);
+    const JARI = '<defs><linearGradient id="kulitjari" x2="0" y2="1"><stop stop-color="#dda27a"/><stop offset=".55" stop-color="#c98a5f"/><stop offset="1" stop-color="#a96a45"/></linearGradient></defs><path d="M160 31.5C149 31.5 144 25 145 17.5C146 9 154 5.5 165 5.5C182 5 192 8 207 7C240 4 290 -3 362 -14V30C310 29 268 32 232 32C206 33 188 30 160 31.5Z" fill="url(#kulitjari)" stroke="#8a5637" stroke-width="1.3"/><path d="M147.5 12C150 5.5 158 3.8 168 4.6C171 6 171 10 168.5 12C161 13.5 153 13.5 147.5 12Z" fill="#f6d5bf" stroke="#a96d48" stroke-width=".9"/><path d="M203 9.5q3 9 0 19M208 9q3 10 0 20M262 7q3 11 0 22" fill="none" stroke="#a96d48" stroke-width="1.1" opacity=".8"/>';
+    const kotakAngka = (y, no, nama, nilai, nyala, arah = '') => `<g transform="translate(238 ${y})"><rect width="119" height="58" rx="11" fill="${nyala ? 'var(--surface)' : 'var(--surface-2)'}" stroke="${nyala ? 'var(--ink)' : 'var(--line-2)'}" stroke-width="${nyala ? 2.4 : 1.2}"/><circle cx="16" cy="17" r="9.5" fill="${nyala ? 'var(--ink)' : 'var(--muted)'}"/><text x="16" y="22.4" font-size="15" font-weight="800" text-anchor="middle" fill="var(--surface)">${no}</text><text x="31" y="22.4" font-size="15" font-weight="700" fill="var(--ink)">${nama}</text><text x="9" y="47" font-size="17" font-weight="800" fill="var(--ink)" style="font-variant-numeric:tabular-nums">${nilai}</text>${arah}</g>`;
+    const segitiga = (x, y, naik, w) => `<path d="M${x - 6} ${naik ? y + 5 : y - 5}h12l-6 ${naik ? -10 : 10}z" fill="${w}"/>`;
+    const grafik = () => { const x = t => 350 - (detik - t) * 306 / LAMA, y = v => 358 - 20 * jepit(-1.6, v, 1.6), R_ = rekam.filter(p => p[0] > detik - LAMA), luas = f => `M${n1(x(R_[0][0]))} 358` + R_.map(([t, v]) => `L${n1(x(t))} ${n1(y(f(v)))}`).join('') + `L${n1(x(R_.at(-1)[0]))} 358Z`;
+      return `<text x="4" y="317" font-size="15" font-weight="600" fill="var(--muted)">Tekanan di dalam balon (mmHg)</text><rect x="44" y="326" width="306" height="64" rx="6" fill="var(--surface-2)"/>` + (R_.length > 1 ? `<path d="${luas(v => Math.min(0, v))}" fill="${BIRU}" opacity=".45"/><path d="${luas(v => Math.max(0, v))}" fill="${JINGGA}" opacity=".5"/><path d="M${R_.map(([t, v]) => n1(x(t)) + ' ' + n1(y(v))).join('L')}" fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round"/>` : '') +
+        `<path d="M44 358H350" stroke="var(--muted)" stroke-width="1.3" stroke-dasharray="4 4"/><g font-size="15" font-weight="600" fill="var(--muted)" text-anchor="end">${[761, 760, 759].map((t, i) => `<text x="38" y="${343.4 + 20 * i}">${t}</text>`).join('')}</g>` + (P < 757 || P > 763 ? label(346, P < 757 ? 385 : 341, (P < 757 ? '↓ ' : '↑ ') + tulis(P), 'text-anchor="end"', 'var(--ink)', 'var(--surface-2)') : ''); };
+    const lukis = () => { const dV = .5 * laju, beda = P - LUAR, arah = Math.abs(Q) < .02 ? 0 : Math.sign(Q), yG = Y0 + 225.5 + 36 * d; botol(); pegang.setAttribute('cy', n1(yG));
+      const butir = arah ? PIPA.flatMap(p => Array.from({length: 7}, (_, i) => { const u = ((i / 7 + arah * detik * jepit(.35, Math.abs(Q) * 1.6, 1.6)) % 1 + 1) % 1, [x, y] = p(u); return `<circle cx="${n1(x + 1.6 * Math.sin(i * 2.6))}" cy="${n1(y)}" r="2.5" fill="${arah > 0 ? BIRU : JINGGA}" stroke="#fff" stroke-width=".9" opacity="${Math.min(1, 6 * u, 5 * (1 - u)).toFixed(2)}"/>`; })).join('') : '';
+      const masukLubang = bocor && Math.abs(dV) > .02, LB = [Y0 + 162, dV > 0];
+      atas.innerHTML = label(4, 17, 'udara luar', '', 'var(--muted)') + label(4, 36, '760 mmHg', '', 'var(--muted)') + penunjuk(56, 92, 157, 92) + label(4, 97, 'trakea') + penunjuk(80, 170, 120, 170) + label(4, 175, 'paru-paru') + penunjuk(84, 232, 106, 232) + label(4, 237, 'diafragma') + butir +
+        (tutup || akanTutup ? JARI : arah > 0 ? panahTepi(160, 1, 160, 29, BIRU, 5) : arah < 0 ? panahTepi(160, 30, 160, 1, JINGGA, 5) : '') +
+        (bocor ? `<ellipse cx="222.6" cy="${LB[0]}" rx="4.6" ry="9.5" fill="var(--surface)" stroke="var(--ink)" stroke-width="2.2"/>` + (masukLubang ? (LB[1] ? panahTepi(253, LB[0], 199, LB[0], BIRU, 5) : panahTepi(199, LB[0], 253, LB[0], JINGGA, 5)) + `<path d="M222.6 ${LB[0] - 9.5}a4.6 9.5 0 0 1 0 19" fill="none" stroke="var(--ink)" stroke-width="2.2"/>` : '') + label(193, LB[0] + 5.4, 'lubang', 'text-anchor="end"') : '') +
+        (disentuh ? '' : `<path d="M181 ${n1(yG - 13)}v20" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round"/><path d="M175 ${n1(yG + 3)}h12l-6 11z" fill="var(--ink)"/>` + label(193, yG + 6, 'tarik')) +
+        kotakAngka(38, 1, 'Ruang', tulis(V(d), 2) + ' L', Math.abs(dV) > .02, Math.abs(dV) > .02 ? segitiga(103, 41, dV > 0, 'var(--ink)') : '') + `<path d="M297 100v12m-5 -5l5 6l5 -6" fill="none" stroke="var(--muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>` +
+        kotakAngka(116, 2, 'Tekanan', tulis(P, Math.abs(beda) > 20 ? 0 : 1) + '<tspan font-size="15" font-weight="600"> mmHg</tspan>', Math.abs(beda) > .08, Math.abs(beda) > .08 ? segitiga(106, 17, beda > 0, beda > 0 ? JINGGA : BIRU) : '') + `<path d="M297 178v12m-5 -5l5 6l5 -6" fill="none" stroke="var(--muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>` +
+        kotakAngka(194, 3, 'Udara', arah ? arah > 0 ? 'masuk' : 'keluar' : tutup && Math.abs(beda) > 5 ? 'terhalang' : masukLubang ? 'lewat lubang' : 'diam', arah !== 0, arah ? segitiga(103, 41, arah < 0, arah > 0 ? BIRU : JINGGA) : '') + grafik(); };
+
+    const catat = k => { if(!jejak[k]){ jejak[k] = true; lapor(isi, {...jejak}); } };
+    // karet mengikuti tujuannya dengan percepatan yang mulus, jadi tekanannya berubah wajar walaupun penggesernya dilompatkan
+    const langkah = h => { const n = Math.ceil(h / .004), q = h / n; for(let i = 0; i < n; i++){ detik += q;
+        if(sendiri){ const a = 2 * Math.PI * (detik - sejak) / PUTAR, baru = (1 - Math.cos(a)) / 2, cari = .5 * Math.sin(a) * 2 * Math.PI / PUTAR; d += (baru - d) * Math.min(1, 6 * q) + cari * q * (1 - Math.min(1, 6 * q)); laju = cari; d = jepit(0, d, 1); } else { laju += (11.6 * (tuju - d) - 6.8 * laju) * q; d = jepit(0, d + laju * q, 1); }
+        const v = V(d), dV = .5 * laju;
+        if(bocor){ S = 2.4; P = LUAR; Q = 0; } else if(tutup){ P = LUAR * S / v; Q = 0; } else { const kurang = v - S - dV * q, isap = kurang * Math.min(1, q / .3); S = Math.abs(kurang) < 1e-4 ? v : S + dV * q + isap; P = LUAR * S / v - R * dV; Q = dV + isap / q; } }
+      if(!rekam.length || detik - rekam.at(-1)[0] > .03) rekam.push([detik, P - LUAR]); if(rekam.length > 400) rekam.splice(0, 100); if(!bocor && !tutup) ekstrem = [Math.min(ekstrem[0], P), Math.max(ekstrem[1], P)]; };
+    const tenang = () => !sendiri && Math.abs(tuju - d) < .003 && Math.abs(laju) < .006 && (tutup || bocor || Math.abs(V(d) - S) < .002);
+    const gelung = putaran(h => { langkah(h);
+      if(sendiri){ gT.v = Math.round(100 * d); if(!bocor && !tutup && detik - sejak > PUTAR + .1 && !jejak.otomatis && ekstrem[0] > 758.5){ kata(`Satu putaran selesai. Paling rendah <b>${tulis(ekstrem[0], 1)} mmHg</b> saat udara masuk, paling tinggi <b>${tulis(ekstrem[1], 1)} mmHg</b> saat udara keluar. Beda 1 mmHg saja sudah memindahkan setengah liter udara.`, 'ok'); catat('otomatis'); } }
+      if(tenang()){ laju = 0; d = tuju; Q = 0; if(!tutup && !bocor){ S = V(d); P = LUAR; } if(akanTutup){ akanTutup = false; tutup = true; kata('Jarimu menutup ujung pipanya. Sekarang tarik karetnya sampai penuh.'); } else berhenti(); rekam.push([detik, P - LUAR]); gelung.henti(); }
+      lukis(); });
+    const berhenti = () => { const jauh = d - awal, dalam = tulis(ekstrem[0], 1), tinggi = tulis(ekstrem[1], 1);
+      if(tutup){ if(d > .6 && P < 700) kata(`Ruangnya sudah membesar, tetapi belum ada udara yang masuk. Udara yang lama merenggang, jadi tekanannya turun menjadi <b>${tulis(P)} mmHg</b>. Sekarang lepaskan jarimu.`); }
+      else if(bocor){ if(jauh > .5){ kata('Ruangnya membesar, tetapi udara luar masuk lewat lubang dan mengisi ruang di sekeliling balon. Tekanannya tidak turun, jadi balonnya diam saja.', 'no'); catat('bocor'); } }
+      else if(lepasJari){ lepasJari = false; kata('Begitu jarinya lepas, udara luar yang tekanannya lebih tinggi langsung mengalir masuk. Jadi urutannya: <b>ruang membesar, tekanan turun, baru udara masuk</b>.', 'ok'); catat('urutan'); }
+      else if(jauh > .25) kata(`Karetnya mendatar, jadi ruangnya membesar. Tekanannya turun sampai <b>${dalam} mmHg</b>, di bawah udara luar. Udara mengalir masuk sampai tekanannya sama lagi.`);
+      else if(jauh < -.25) kata(`Karetnya melengkung lagi, jadi ruangnya mengecil. Tekanannya naik sampai <b>${tinggi} mmHg</b>, di atas udara luar. Udara mengalir keluar sampai tekanannya sama lagi.`); };
+    const mulai = () => { if(!gelung.jalan){ awal = d; ekstrem = [LUAR, LUAR]; gelung.mulai(); } };
+    const tarik = v => { disentuh = true; if(sendiri) henti(); if(akanTutup) return; if((v - tuju) * (tuju - awal) < 0){ awal = d; ekstrem = [LUAR, LUAR]; } tuju = v; mulai(); };
+    const henti = () => { sendiri = false; tuju = d; tombol[0].textContent = 'Napas otomatis'; };
+    const otomatis = () => { disentuh = true; if(sendiri){ henti(); tuju = 0; gT.v = 0; return; } sendiri = true; sejak = detik; ekstrem = [LUAR, LUAR]; tombol[0].textContent = 'Hentikan napas'; kata(tutup ? 'Pipanya masih tertutup jari, jadi udaranya tidak bisa lewat.' : bocor ? 'Botolnya masih berlubang. Perhatikan balonnya.' : 'Satu tarikan dan satu embusan memakan waktu 4 detik. Perhatikan garis tekanannya.'); mulai(); };
+    const jari = () => { disentuh = true; if(tutup || akanTutup){ akanTutup = false; tombol[1].textContent = 'Tutup pipa'; if(tutup && P < 700 && !bocor) lepasJari = true; else kata('Pipanya terbuka lagi.'); tutup = false; awal = d; mulai(); return; } if(sendiri) henti(); tombol[1].textContent = 'Lepaskan jari'; tuju = 0; gT.v = 0; akanTutup = true; kata('Karetnya dikembalikan dulu, lalu pipanya ditutup.'); mulai(); };
+    const lubang = () => { disentuh = true; bocor = !bocor; tombol[2].textContent = bocor ? 'Tutup lubang' : 'Lubangi botol'; if(!sendiri){ tuju = 0; gT.v = 0; awal = d; } lama = ''; kata(bocor ? 'Sekarang ada lubang di dinding botolnya. Tarik karetnya, lalu perhatikan balonnya.' : 'Lubangnya sudah ditutup. Balonnya bisa mengembang lagi.'); if(!bocor) S = V(d); mulai(); lukis(); };
+    Alat.seret(s, pegang, (x, y) => { const v = jepit(0, (y - Y0 - 225.5) / 36, 1); gT.v = Math.round(100 * v); tarik(v); });
+    kata('Botol ini seperti rongga dadamu. Balonnya paru-paru, dan karetnya otot diafragma. Tarik karetnya ke bawah.'); lukis();
+  });
+  misi('paru', {urutan: k => k.urutan, otomatis: k => k.otomatis, bocor: k => k.bocor});
 })();

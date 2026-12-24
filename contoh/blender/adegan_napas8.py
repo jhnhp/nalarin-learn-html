@@ -1422,15 +1422,17 @@ def _botol_paru(d):
     for s in (-1, 1):
         g_ = lambda t: .50 + (r - .50) * (lambda a: a * a * (3 - 2 * a))(min(1, t / .52)); prof = [(g_(t), -L * t) for t in [.60 * i / 24 for i in range(25)]] + [(r * cos(a), -L * (.60 + .40 * sin(a))) for a in [pi / 2 * i / 16 for i in range(1, 17)]]; prof[-1] = (0, prof[-1][1]); o = bubut(prof, bl, (s * 2.75, 0, zc - 2.75), seg=64, sudut=0); o.visible_glossy = False; o.rotation_euler = (0, s * (.03 + .05 * d), 0); pipa([(s * 2.75 + .56 * cos(a), .56 * sin(a), zc - 2.95) for a in [2 * pi * i / 20 for i in range(20)]], .11, mat('ikat balon', '#c9505f', .4, lapis=.3), siklik=True)
 def n8_botol():
-    """Model paru-paru dari botol, delapan sikap karet ditarik k/7 (k = 0..7), empat kolom dan dua baris, tiap kotak 250 x 270 satuan SVG. Di dalam kotaknya x = 125 + 10 x, y = 135 - 10 z.
-    Sikap k ada di kolom k mod 4 dan baris k div 4: kotaknya mulai dari (250 (k mod 4); 270 (k div 4)).
-    Botol x 62-188, y 35-216 (lehernya x 102-148 di y 43-58, badan lurusnya mulai y 118); mulut pipa (125; 9); simpang pipa (125; 87); pangkal balon (97,5; 114,5) dan (152,5; 114,5).
-    Puncak karet y = 187,5 + 5,14 k, pinggirannya y 204-217, pegangannya (125; 225,5 + 5,14 k). Balon: lebar 24,4 + 3,14 k, paling lebar di y = 136 + 2,1 k, ujung bawah y = 150,5 + 3,57 k. Tempat lubang di botol: (188; 140)."""
-    for k in range(8):
-        with Kumpul() as g: _botol_paru(k / 7)
+    """Model paru-paru dari botol, enam belas sikap karet ditarik k/15 (k = 0..15), delapan kolom dan dua baris, tiap kotak 140 x 270 satuan SVG. Di dalam kotaknya x = 70 + 10 x, y = 135 - 10 z.
+    Sikap k ada di kolom k mod 8 dan baris k div 8: kotaknya mulai dari (140 (k mod 8); 270 (k div 8)).
+    Botol x 7-133, y 35-216 (lehernya x 47-93 di y 43-58, badan lurusnya mulai y 118); mulut pipa (70; 9); simpang pipa (70; 87); pangkal balon (42,5; 114,5) dan (97,5; 114,5).
+    Puncak karet y = 187,5 + 2,4 k, pinggirannya y 204-217, pegangannya (70; 225,5 + 2,4 k). Balon: lebar 24,4 + 1,467 k, paling lebar di y = 136 + 0,98 k, ujung bawah y = 150,5 + 1,667 k. Tempat lubang di botol: (133; 140).
+    Balon dan karet tidak pernah melewati y = 183, jadi balon dari satu sikap boleh dipasang di atas karet dari sikap lain (dipotong di y = 183)."""
+    X = _kotak_sel(8, 14)
+    for k in range(16):
+        with Kumpul() as g: _botol_paru(k / 15)
         for o in g.isi[1:]: o.visible_glossy = False   # tanpa pantulan merah di bahu kacanya
-        induk(g.isi, (_kotak_sel(4, 25)[k % 4], 0, 13.5 - 27 * (k // 4)))
-    _studio(2.2, .7); _kaca_tembus(); kamera_datar(100, 0, (0, 0, 0)); return dict(tembus=True)
+        induk(g.isi, (X[k % 8], 0, 13.5 - 27 * (k // 8)))
+    _studio(2.2, .7); _kaca_tembus(); kamera_datar(112, 0, (0, 0, 0)); return dict(tembus=True)
 def _spiro(lapis_, V=0):
     """Satu lapis spirometer bak air. 0 rangka kayu, katrol, dan papan skala; 1 lonceng; 2 bak air, selang, dan corong tiup; 3 beban penyeimbang. V = udara di dalam lonceng (liter)."""
     ky, kn, lg = kayu('kayu spiro', '#a8703f', '#6b4123'), mat('kuningan spiro', '#e0b04c', .24, logam=.85, lapis=.3), mat('lonceng', '#d9dee6', .26, logam=.8, lapis=.4); h = .3 + 1.0125 * V; ling = lambda r, z, n=48: [(r * cos(a), r * sin(a), z) for a in [2 * pi * i / n for i in range(n)]]

@@ -13,15 +13,17 @@
   const kendali = isi => { const k = el('<div class="geser"></div>'); isi.appendChild(k); return k; };
   const deret = (isi, nama, tekan) => { const d = el('<div class="deret"></div>'); isi.appendChild(d); return nama.map((n, i) => { const b = el(`<button type="button" class="btn sm">${n}</button>`); d.appendChild(b); b.onclick = () => tekan(i); return b; }); };
   // sederet pilihan dengan namanya di kiri, atau di atasnya kalau layarnya sempit
-  const pilihan = (isi, nama, daftar, pilih, atas = 0) => { const d = el(`<div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:${atas}px"><span style="font-size:15px;font-weight:600">${nama}</span></div>`); isi.appendChild(d); return segmen(d, nama, daftar, pilih); };
+  const pilihan = (isi, nama, daftar, pilih, atas = 0) => { const d = el(`<div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:${atas}px"><span style="font-size:15px;font-weight:600">${nama}</span></div>`); isi.appendChild(d); const tandai = segmen(d, nama, daftar, pilih); d.querySelector('.segmen').classList.add('rapat'); return tandai; };
   const utuh = t => String(t).replace(/ /g, '&nbsp;'), n1 = v => v.toFixed(1), jepit = (a, x, b) => Math.max(a, Math.min(b, x)), mulus = t => t * t * (3 - 2 * t), atur = (e, a) => { for(const k in a) e.setAttribute(k, a[k]); };
+  // menyeret benda di dalam SVG; mulai(x, y) dipanggil saat disentuh. touch-action tidak berlaku untuk isi SVG, jadi gulir halamannya dicegah lewat touchstart
+  const pegang = (s, e, fn, mulai = () => {}) => { e.addEventListener('pointerdown', ev => { const q = new DOMPoint(ev.clientX, ev.clientY).matrixTransform(s.getScreenCTM().inverse()); mulai(q.x, q.y); }); e.addEventListener('touchstart', ev => ev.preventDefault(), {passive: false}); seret(s, e, fn); };
   // gerakan air yang berulang dimatikan kalau perangkatnya meminta sedikit gerakan
   const GERAK = !matchMedia('(prefers-reduced-motion: reduce)').matches;
   const acak = benih => () => { benih = (benih * 16807) % 2147483647; return benih / 2147483647; };
   const catatan = (isi, kepala, banyak = 4) => { const t = el(`<div class="tabel" style="margin-top:14px;display:none"><table style="width:100%;font-size:14.5px;border-collapse:collapse"><thead><tr>${kepala.map(k => `<th>${k}</th>`).join('')}</tr></thead><tbody></tbody></table></div>`), b = t.querySelector('tbody'); isi.appendChild(t); return r => { t.style.display = r.length ? '' : 'none'; b.innerHTML = r.slice(-banyak).reverse().map(k => `<tr>${k.map(x => `<td>${utuh(x)}</td>`).join('')}</tr>`).join(''); }; };
 
   // tombol yang mati terlihat redup; kalau matinya hanya sekejap selama gerakan pendek, tampilannya tidak berkedip
-  document.head.appendChild(el('<style>.baru .alat .btn:disabled{opacity:.42;cursor:default;transition:opacity .2s .45s}.baru .alat .segmen.rapat button{padding:8px}.baru .alat .tabel :is(th,td){padding:7px 5px}</style>'));
+  document.head.appendChild(el('<style>.baru .alat .btn:disabled{opacity:.42;cursor:default;transition:opacity .2s .45s}.baru .alat .segmen.rapat button{padding:8px 10px}@media(max-width:375px){.baru .alat .segmen.rapat button{padding:8px 7px}}.baru .alat .tabel :is(th,td){padding:7px 5px}</style>'));
 
   /* ---------- 1. paku: gaya yang sama dibagi ke sedikit atau banyak ujung ---------- */
   buat('paku', isi => {
@@ -111,4 +113,39 @@
     segar();
   });
   misi('botol', {semua: k => k.semua, kering: k => k.kering, ganjal: k => k.ganjal});
+
+  /* ---------- 3. selam: tekanan air di berbagai kedalaman dan cairan ---------- */
+  buat('selam', isi => {
+    // P = massa jenis x 10 x kedalaman. Grafiknya sejajar dengan lautnya: 1 m = 3 satuan ke bawah, 1 juta Pa = 138 satuan ke kanan
+    const AIR = [['tawar', 1000, '#1f9fc4', 'air tawar'], ['laut', 1025, 'var(--w-d)', 'air laut'], ['Laut Mati', 1240, 'var(--w-j)', 'air Laut Mati']], TEKAN = (c, h) => AIR[c][1] * 10 * h, Y = h => 40 + 3 * h, X0 = 212, X = P => X0 + P * 138 / 1e6, XP = 130, U = .66;
+    let c = 1, catat = [], jejak = {}, geserAwal = 0; const kecil = w => `<i style="display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:${w}"></i>`;
+    const tA = pilihan(isi, 'Jenis air', AIR.map(a => kecil(a[2]) + a[0]), i => { c = i; tA(i); segar(); }), s = bidang(isi, 300, 'Penyelam di dalam laut dengan alat ukur tekanan di pergelangannya. Di kanannya ada grafik tekanan terhadap kedalaman.'); s.style.marginTop = '10px';
+    s.innerHTML = `<defs><clipPath id="sl-laut"><rect width="200" height="300" rx="14"/></clipPath></defs><g clip-path="url(#sl-laut)">${gambar('laut-dalam', 360, 300, -70)}<rect data-g="warna" y="40" width="200" height="260" opacity="0"/></g><g data-g="belakang"></g><g data-g="orang">${potong('laut-benda', 240, 60, 0, 0, 120, 60, -70, -50, 120)}<circle cx="-12" cy="-20" r="46" fill="#000" fill-opacity="0"/></g><g data-g="depan"></g>`;
+    const G = k => s.querySelector(`[data-g="${k}"]`), warna = G('warna'), belakang = G('belakang'), orang = G('orang'), depan = G('depan');
+    const k = kendali(isi), gD = geser(k, 'Kedalaman', [0, 80, 1, 0], v => v + ' m', () => segar()), [bCatat, bHapus] = deret(isi, ['Catat', 'Hapus catatan'], i => i ? hapus() : tulisCatatan()), kata = kabar(isi), tabel = catatan(isi, ['Air', 'Kedalaman', 'Tekanan'], 5);
+    const LAUT = 'paint-order="stroke" stroke="#06315e" stroke-width="3.6" stroke-linejoin="round" fill="#fff"';
+    pegang(s, orang, (x, y) => { const h = jepit(0, Math.round((y - geserAwal - 40) / 3), 80); if(h !== gD.v){ gD.v = h; segar(); } }, (x, y) => { geserAwal = y - Y(gD.v); });
+    // panah kecil yang menekan dari segala arah; panjangnya mengikuti tekanannya
+    const dorong = (h, P) => h < 9 ? '' : Array.from({length: 10}, (_, i) => { const a = (i * 36 + 18) * Math.PI / 180, ux = Math.cos(a), uy = Math.sin(a), px = XP - 7 + ux * 47, py = Y(h) - 14 + uy * 31, L = 5 + 17 * P / 1e6; return `<path d="M${n1(px + ux * L)} ${n1(py + uy * L)}L${n1(px + ux * 3)} ${n1(py + uy * 3)}" stroke="#d9f3ff" stroke-width="2"/><path d="M${n1(px)} ${n1(py)}L${n1(px + ux * 6 - uy * 3.4)} ${n1(py + uy * 6 + ux * 3.4)}L${n1(px + ux * 6 + uy * 3.4)} ${n1(py + uy * 6 - ux * 3.4)}Z" fill="#d9f3ff"/>`; }).join('');
+    const segar = (kataBaru = '') => { const h = gD.v, P = TEKAN(c, h), y = Y(h), miring = -43 * mulus(1 - Math.min(1, h / 8)), w = AIR[c][2];
+      atur(warna, {fill: ['#2fd0b0', '#000', '#f0b45a'][c], opacity: [.16, 0, .16][c]}); atur(orang, {transform: `translate(${XP} ${n1(y)}) rotate(${n1(miring)}) scale(${U})`, style: `cursor:grab;touch-action:none;filter:brightness(${(1 - .3 * h / 80).toFixed(2)})`});
+      belakang.innerHTML = [0, 20, 40, 60, 80].map(m => `<path d="M0 ${Y(m)}h9" stroke="#fff" stroke-width="2.4"/><path d="M${X0} ${Y(m)}H350" stroke="var(--line-2)" stroke-width="1.2"/>`).join('') + `<path d="M58 ${y}H200" stroke="#fff" stroke-width="1.6" stroke-dasharray="4 5" opacity=".85"/><path d="M200 ${y}H${X0}" stroke="var(--muted)" stroke-width="1.6" stroke-dasharray="4 5"/><path d="M${X0} 40V282" stroke="var(--muted)" stroke-width="1.6"/>` + (P ? `<rect x="${X0}" y="${y - 3.5}" width="${n1(X(P) - X0)}" height="7" rx="2" fill="${w}" opacity=".85"/>` : '') + dorong(h, P);
+      // garis lurus lewat nol untuk setiap jenis air yang sudah punya dua catatan di kedalaman berbeda
+      const garis = AIR.map((a, i) => { const q = catat.filter(r => r.c === i && r.h), dalam = Math.max(0, ...q.map(r => r.h)); return new Set(q.map(r => r.h)).size > 1 ? `<path d="M${X0} 40L${n1(X(TEKAN(i, dalam)))} ${Y(dalam)}" stroke="${a[2]}" stroke-width="2" stroke-dasharray="6 4"/>` : ''; }).join('');
+      const naik = h < 13, yN = naik ? y + 22 : y - 11, yR = naik ? y + 41 : y + 21;
+      depan.innerHTML = [0, 20, 40, 60, 80].map(m => `<text x="13" y="${Y(m) + (m ? 5 : 15)}" ${LAUT} font-size="14.5" font-weight="700">${m} m</text>`).join('') + garis + catat.map(r => `<circle cx="${n1(X(r.P))}" cy="${Y(r.h)}" r="5" fill="${AIR[r.c][2]}" stroke="var(--surface)" stroke-width="1.8"/>`).join('') +
+        `<path d="M${X(5e5)} 40v-5M${X(1e6)} 40v-5M${X0} 40v-5" stroke="var(--muted)" stroke-width="1.4"/>` + teks(X0, 31, '0', 'font-size="14" fill="var(--muted)"') + teks(352, 31, '1 juta Pa', 'text-anchor="end" font-size="14" fill="var(--muted)"') + teks(X0 + 1, 13, 'tekanan air', 'text-anchor="start" font-size="14" fill="var(--muted)"') +
+        teks(283, yN, tulis(P) + ' Pa', `font-size="19" font-weight="800" ${TEPI}`) + teks(283, yR, `${tulis(AIR[c][1])} × 10 × ${h}`, `font-size="14.5" fill="var(--muted)" ${TEPI}`);
+      const bajo = c === 1 && Math.abs(h - 70) <= 1; if(bajo) jejak.bajo = true; bCatat.disabled = !h || catat.some(r => r.c === c && r.h === h); bHapus.disabled = !catat.length;
+      kata(kataBaru || (!h ? 'Alat ukurnya masih di permukaan. Belum ada air di atasnya, jadi tekanan airnya nol. Bawa penyelamnya turun.' : bajo ? `Penyelam Bajo pernah sampai di kedalaman ini, hanya dengan pemberat dan kacamata. Di sini air laut mendorong setiap ${utuh('1 cm²')} kulit dengan gaya ${utuh(tulis(P / 1e4) + ' N')}, sebesar berat ${utuh(tulis(P / 1e5) + ' kg')}.` : `Sekarang ada ${AIR[c][3]} setinggi ${utuh(h + ' m')} di atas alat ukurnya. Air itu menekan dari segala arah.`), kataBaru || bajo ? 'ok' : ''); tabel(catat.map(r => [AIR[r.c][0], r.h + ' m', tulis(r.P) + ' Pa'])); lapor(isi, {...jejak}); };
+    const tulisCatatan = () => { const h = gD.v, P = TEKAN(c, h), lama = [...catat]; catat.push({c, h, P}); const dua = lama.find(r => r.c === c && (r.h === 2 * h || 2 * r.h === h)), sama = lama.filter(r => r.h === h && r.c !== c).at(-1); let t;
+      if(sama && [sama.c, c].sort().join() === '0,2') jejak.cair = true; if(dua) jejak.dua = true;
+      if(sama){ const [a, b] = [{c, P}, sama].sort((p, q) => q.P - p.P); t = `Kedalamannya sama, ${utuh(h + ' m')}. ${AIR[a.c][3].replace('air', 'Air')} lebih rapat daripada ${AIR[b.c][3]}, jadi tekanannya lebih besar: <b>${utuh(tulis(a.P) + ' Pa')}</b>, bukan ${utuh(tulis(b.P) + ' Pa')}.`; }
+      else if(dua){ const [a, b] = [{h, P}, dua].sort((p, q) => p.h - q.h); t = `Dari ${utuh(a.h + ' m')} ke ${utuh(b.h + ' m')}, kedalamannya dua kali. Tekanannya juga <b>dua kali</b>: dari ${utuh(tulis(a.P) + ' Pa')} menjadi ${utuh(tulis(b.P) + ' Pa')}.`; }
+      else { const q = catat.filter(r => r.c === c).length; t = q > 1 ? `Titik-titik ${AIR[c][3]} berbaris lurus sampai ke nol. Coba catat juga di kedalaman yang tepat dua kalinya.` : `Tercatat di ${utuh(h + ' m')}: ${utuh(tulis(P) + ' Pa')}. ${2 * h <= 80 ? `Sekarang turun sampai ${utuh(2 * h + ' m')}, lalu catat lagi.` : `Sekarang naik sampai setengahnya, lalu catat lagi.`}`; }
+      segar(t); };
+    const hapus = () => { catat = []; segar('Catatannya sudah dihapus. Pilih kedalaman, lalu catat lagi.'); };
+    tA(1); segar();
+  });
+  misi('selam', {dua: k => k.dua, cair: k => k.cair, bajo: k => k.bajo});
 })();
