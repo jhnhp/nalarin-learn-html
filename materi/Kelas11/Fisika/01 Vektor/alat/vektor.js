@@ -234,4 +234,40 @@
     segar();
   });
   misi('tunda', {siku: k => k.q === 90, kecil: k => k.R < k.g, sama: k => k.g === 300 && k.R === 300});
+
+  /* ---------- 10a. tas di tengah tali: talinya dari (38, 34) ke (322, 34), 1 N = 0,28 satuan, putus kalau tegangannya lebih dari 450 N ---------- */
+  buat('tali-kemah', isi => {
+    const W = 100, KUAT = 450, K = .28, Y0 = 34, T = q => W / 2 / sin(q), gx = q => 52 + q * 9.7, gy = v => 322 - Math.min(v, 520) * .19, s = bidang(isi, 342, 'Tas digantung di tengah tali di antara dua pohon, dan grafik tegangan tali terhadap sudutnya'), k = kendali(isi), a = geser(k, 'Sudut tali dari mendatar', [1, 30, 1, 20], v => v + '°', segar), angka = hasil(isi, ['Berat tas', 'Tegangan tiap sisi']), kata = kabar(isi);
+    lapisan(s, latar('dua-pohon', 360, 200)); const bawah = lapisan(s), tas = benda(s, 'tas', 48, 56), atas = lapisan(s);
+    let kurva = ''; for(let q = 5.52; q < 30.2; q += .5) kurva += (kurva ? 'L' : 'M') + r1(gx(Math.min(q, 30))) + ' ' + r1(gy(T(Math.min(q, 30))));
+    const tambang = d => garis(d, '#6d5426', 4.2, 'stroke-linecap="round"') + garis(d, '#ecd3a0', 2.4, 'stroke-linecap="round"');
+    function segar(){
+      const q = a.v, t = T(q), putusnya = t > KUAT, y = Y0 + 142 * Math.tan(rad(q)), [px, py] = [142 * cos(q), 142 * sin(q)], d = t * K;
+      bawah.innerHTML = putusnya ? tambang('M38 34C46 62 44 88 50 112') + tambang('M322 34C314 58 318 92 309 118') : tambang(`M38 34L180 ${r1(y)}L322 34`); if(putusnya) tas(180, 160, 8); else tas(180, y + 23);
+      let o = putusnya ? '' : garis(`M116 ${r1(y)}H244`, 'var(--surface)', 1.6, 'stroke-dasharray="4 4" opacity=".8"') + panahTepi(180, y, 180 - d * cos(q), y - d * sin(q), D, 5) + panahTepi(180, y, 180 + d * cos(q), y - d * sin(q), J, 5) + panahTepi(180, y, 180, y + W * K, BURUK, 5) + panahTepi(180, y, 180, y - W * K, U, 5) + bulat(180, y, TINTA, 4) + teks(206, y + W * K + 4, '100 N', warna(BURUK)) + (px && q > 4 ? teks(180 - Math.max(56, d * .62) * cos(q) - 4, y - Math.max(56, d * .62) * sin(q) - 11, desimal(t, 0) + ' N', warna(D)) + teks(180 + Math.max(56, d * .62) * cos(q) + 4, y - Math.max(56, d * .62) * sin(q) - 11, desimal(t, 0) + ' N', warna(J)) : '');
+      const kecil = 'font-size:13px;font-weight:600'; o += garis(`M52 ${r1(gy(200))}H343M52 ${r1(gy(400))}H343`, 'var(--line)', 1.2) + putus(`M52 ${r1(gy(KUAT))}H343`, BURUK, 1.8) + teks(296, gy(KUAT) - 6, 'batas tali', warna(BURUK, kecil)) + garis('M52 222V322H348', TINTA, 1.8) + [100, 200, 400].map(v => teks(46, gy(v) + 4.5, v, warna(SAMAR, kecil + ';text-anchor:end'))).join('') + [10, 20, 30].map(v => teks(gx(v), 338, v + '°', warna(SAMAR, kecil))).join('') + teks(20, 225, 'N', warna(SAMAR, kecil)) + garis(kurva, U, 3) + (t < 520 ? putus(`M${r1(gx(q))} 322V${r1(gy(t))}`, TINTA, 1.6) : '') + bulat(gx(q), gy(t), putusnya ? BURUK : U, 7);
+      atas.innerHTML = o; angka(W + ' N', desimal(t, 0) + ' N'); kata(putusnya ? `<b>Talinya putus.</b> Pada ${q}°, tegangannya harus ${desimal(t, 0)} N, padahal tali ini hanya kuat ${KUAT} N.` : `Komponen tegak tiap sisi tetap 50 N. Pada ${q}°, untuk itu tegangannya harus 50 : sin ${q}° ${Math.abs(t - Math.round(t)) < 1e-6 ? '=' : '≈'} ${desimal(t, 0)} N.`, putusnya ? 'no' : ''); lapor(isi, {q, t: Math.round(t), putus: putusnya});
+    }
+    segar();
+  });
+  misi('tali-kemah', {sama: k => k.t === 100, putus: k => k.putus, batas: k => k.q === 7});
+
+  /* ---------- 10b. meja gaya: pusatnya (180, 135), jari-jarinya 112, 1 N = 5 satuan ---------- */
+  buat('meja-gaya', isi => {
+    const SOAL = [[[8, 0], [6, 90]], [[12, 0], [12, 120]], [[15, 0], [9, 180]]], X0 = 180, Y0 = 135, K = 5; let n = 0;
+    const s = bidang(isi, 270, 'Meja gaya dari atas: cincin ditarik tiga tali lewat katrol di tepi meja'), pilih = segmen(isi, 'Pilih soal', ['Soal 1', 'Soal 2', 'Soal 3'], i => { n = i; segar(); }), k = kendali(isi), G = geser(k, 'Gaya ketiga', [1, 16, 1, 4], v => v + ' N', segar), A = geser(k, 'Arahnya', [0, 359, 1, 270], v => v + '°', segar), angka = hasil(isi, ['Jumlah x', 'Jumlah y']), kata = kabar(isi); isi.querySelector('.segmen').parentNode.style.marginTop = '12px';
+    let skala = ''; for(let a = 0; a < 360; a += 10) skala += garis(`M${r1(X0 + 110 * cos(a))} ${r1(Y0 - 110 * sin(a))}L${r1(X0 + (a % 30 ? 104 : 99) * cos(a))} ${r1(Y0 - (a % 30 ? 104 : 99) * sin(a))}`, '#5a6072', a % 30 ? 1 : 1.8);
+    lapisan(s, latar('meja-gaya', 360, 270) + skala); const tali = lapisan(s); lapisan(s, [0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330].map(a => `<text x="${r1(X0 + 86 * cos(a))}" y="${r1(Y0 - 86 * sin(a) + 4.5)}" font-size="13" font-weight="600" text-anchor="middle" fill="#4a5165" stroke="#dcdbd9" stroke-width="5" paint-order="stroke">${a}°</text>`).join('')); const roda = [0, 1, 2].map(() => benda(s, 'katrol', 40, 24)), atas = lapisan(s);
+    function segar(){
+      const F = [...SOAL[n], [G.v, A.v]], x = F.reduce((j, [g, a]) => j + g * cos(a), 0), y = F.reduce((j, [g, a]) => j + g * sin(a), 0), r = Math.hypot(x, y), pas = r < .2, l = pas ? 0 : Math.min(40, 8 + r * 4), cx = X0 + l * x / (r || 1), cy = Y0 - l * y / (r || 1);
+      tali.innerHTML = F.map(([, a]) => { const d = `M${r1(cx)} ${r1(cy)}L${r1(X0 + 122 * cos(a))} ${r1(Y0 - 122 * sin(a))}`; return garis(d, '#8a93a6', 3) + garis(d, '#f4f4ef', 1.6); }).join(''); F.forEach(([, a], i) => roda[i](X0 + 116 * cos(a), Y0 - 116 * sin(a), a));
+      const W = [D, J, H]; let o = `<circle cx="${r1(cx)}" cy="${r1(cy)}" r="9" fill="none" stroke="#3f4a63" stroke-width="4"/>`;
+      F.forEach(([g, a], i) => { const x1 = cx + 9 * cos(a), y1 = cy - 9 * sin(a), x2 = x1 + g * K * cos(a), y2 = y1 - g * K * sin(a); o += panahTepi(x1, y1, x2, y2, W[i], 5) + teks((x1 + x2) / 2 - (i === 2 ? -17 : 17) * sin(a), (y1 + y2) / 2 - (i === 2 ? -14 : 14) * cos(a) + 5, g + ' N', warna(W[i])); });
+      atas.innerHTML = (l > 16 ? panahTepi(X0, Y0, cx - 10 * x / r, cy + 10 * y / r, U, 5) : '') + o + bulat(X0, Y0, BURUK, 4);
+      const nol = v => Math.abs(v) < .1 ? '0' : desimal(v), [p, q] = SOAL[n], rx = p[0] * cos(p[1]) + q[0] * cos(q[1]), ry = p[0] * sin(p[1]) + q[0] * sin(q[1]); angka(nol(x) + ' N', nol(y) + ' N');
+      kata(pas ? `<b>Setimbang.</b> Resultan biru dan jingga ${desimal(Math.hypot(rx, ry), 0)} N dengan arah ${desimal(arah(rx, ry), 0)}°. Gaya ketiga sama besar dan arahnya berlawanan.` : `Cincinnya masih tertarik ke ${desimal(arah(x, y), 0)}° oleh resultan ${desimal(r)} N. Atur gaya hijau.`, pas ? 'ok' : ''); lapor(isi, {n, pas});
+    }
+    pilih(0); segar();
+  });
+  misi('meja-gaya', {satu: k => k.n === 0 && k.pas, dua: k => k.n === 1 && k.pas, tiga: k => k.n === 2 && k.pas});
 })();

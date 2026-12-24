@@ -369,3 +369,40 @@ def f11v_kapal_besar_atas():
 def f11v_tunda_atas():
     """Kapal tunda dari atas, haluannya ke kanan, 40 x 20."""
     S = lambda k: [(-1.8 * k, -.68 * k), (.6 * k, -.74 * k), (1.35 * k, -.5 * k), (1.8 * k, 0), (1.35 * k, .5 * k), (.6 * k, .74 * k), (-1.8 * k, .68 * k)]; lempeng(S(1), .4, mat('ban bantalan', '#17191f', .9), tumpul=.12); lempeng(S(.86), .42, mat('geladak tunda', '#4f8f86', .8), (0, 0, .05), tumpul=.03); kubus((1.25, .95, .5), (.35, 0, .5), mat('kabin tunda', '#fbfaf5', .45, lapis=.4), .1); kubus((.85, .78, .14), (.45, 0, .85), mat('atap tunda', '#e8762c', .5, lapis=.3), .05); [silinder(.13, .4, (-.5, e * .28, .5), mat('atap tunda', '#e8762c', .5, lapis=.3), .02) for e in (-1, 1)]; silinder(.12, .25, (-1.2, 0, .3), mat('bolar', '#2b2e36', .5), .02); return _atas(4.0)
+
+# ---------- pelajaran 10: kesetimbangan dan tegangan tali ----------
+def _kulit(): return mat('kulit kayu', '#7a5638', .95, benjol=1, frek=5, jarak=.08, ragam=.5, gelap='#553823')
+def _batang_besar(x, y, z0, z1, r):
+    """Batang pohon besar dengan akar yang melebar."""
+    bubut([(0, z0)] + [(r * (1 + .75 * max(0, 1 - (z - z0) / (1.6 * r)) ** 2) * (1 - .12 * (z - z0) / (z1 - z0)), z) for z in [z0 + (z1 - z0) * i / 24 for i in range(25)]] + [(0, z1)], _kulit(), (x, y, 0), seg=40)
+def _rimbun(x, y, z, s, benih=1):
+    a = random.Random(benih); d = mat('daun kemah', '#5f9a4a', .85, benjol=.8, frek=3, jarak=.2, ragam=.7, gelap='#46803a', frek2=1.2); [bola(s * a.uniform(.75, 1.1), (x + s * a.uniform(-1.5, 1.5), y + s * a.uniform(-.8, .8), z + s * a.uniform(-.35, .9)), d, goyang=.16, frek=2.4, seg=40) for _ in range(9)]
+def _ransel(w='#e8762c'):
+    """Ransel yang digantung dari gelang di atasnya; gelangnya di (0, 0, 0)."""
+    m, g, h = mat('ransel', w, .85, benjol=.15, frek=60), mat('ransel gelap', '#2b3f63', .85, benjol=.15, frek=60), mat('gesper', '#d7dbe4', .35, logam=.6); kubus((1.9, 1.05, 2.3), (0, 0, -1.75), m, .34, seg=6); kubus((1.96, 1.15, .62), (0, -.02, -.72), g, .22, seg=6); kubus((1.35, .4, .95), (0, -.62, -2.25), m, .16, seg=5); kubus((1.38, .42, .2), (0, -.64, -1.82), g, .06); [kubus((.42, .8, 1.0), (e * 1.1, 0, -2.3), g, .14, seg=5) for e in (-1, 1)]; [kubus((.14, .06, .9), (e * .5, -.6, -1.15), g, .02) for e in (-1, 1)]; [kubus((.22, .1, .16), (e * .5, -.64, -1.5), h, .03) for e in (-1, 1)]; [pipa([(e * .45, .55, -.9), (e * .62, .95, -1.4), (e * .62, .95, -2.2), (e * .5, .55, -2.7)], .09, g) for e in (-1, 1)]; pipa([(-.28, 0, -.45), (-.2, 0, -.05), (0, 0, .06), (.2, 0, -.05), (.28, 0, -.45)], .06, g)
+def _tenda_kemah(x, y, putar, s=1, w='#3f8f8a'):
+    def isi():
+        m = mat('kain tenda', w, .8, benjol=.1, frek=40); lembar(lambda u, v: (2.6 - 5.2 * u, (2 * v - 1) * 2.0, 2.7 * (1 - abs(2 * v - 1)) - .12 * sin(pi * u) * (1 - abs(2 * v - 1))), 24, 24, m, tebal=.05); [jala('pintu tenda', [(e * 2.58, -1.95, .02), (e * 2.58, 1.95, .02), (e * 2.58, 0, 2.66)], [(0, 1, 2)], mat('pintu tenda', '#2c6a68', .85), halus=False) for e in (-1, 1)]; [jala('bukaan', [(e * 2.6, -.8, .02), (e * 2.6, .8, .02), (e * 2.6, 0, 2.0)], [(0, 1, 2)], mat('dalam tenda', '#1f3440', .95), halus=False) for e in (-1, 1)]; p = mat('tali tenda', '#e8dcc0', .8); [antara((e * 2.55, 0, 2.68), (e * 4.0, 0, .02), .025, p) for e in (-1, 1)]
+    return _grup(isi, (x, y, 0), putar, s)
+def f11v_perkemahan():
+    """Tas makanan digantung di tengah tali di antara dua pohon; seorang anak mengencangkan talinya."""
+    _padang(); [_batang_besar(x, .4, 0, 9.6, .62) for x in (-5.6, 5.6)]; [_rimbun(x, 1.4, 8.9, 1.6, b) for x, b in ((-6.2, 1), (6.2, 4))]; t = mat('tali kemah', '#e8cf9a', .9, benjol=.8, frek=9, jarak=.03); q = (0, .2, 4.35); antara((-5.0, .2, 5.0), q, .055, t); antara(q, (5.0, .2, 5.0), .055, t); [pipa([(x + .68 * cos(2 * pi * i / 20), .4 + .68 * sin(2 * pi * i / 20), 5.0 + .07 * k) for i in range(20)], .055, t, siklik=True) for x in (-5.6, 5.6) for k in range(3)]; _grup(lambda: _ransel(), (0, .2, 4.35), 0, .86)
+    antara((6.0, -.25, 5.0), (4.62, -2.2, 2.1), .05, t); _anak(4.0, -3.1, 0, .5, .98, dict(leher=(-.75, 1.85), tunduk=-.1, siku=((.35, 1.55), (.45, 1.6)), tangan=((1.05, 2.15), (1.15, 2.05)), lutut=((.55, -.85), (.05, -1.0)), kaki=((.85, -1.95), (.35, -2.05))), baju='#f0b429', celana='#33415c', rambut='#17130f'); _tenda_kemah(-2.6, 7.6, .32, 1.05)
+    a = random.Random(3); b = mat('batu api', '#8d929c', .9, benjol=.5, frek=5, ragam=.3); [bola(.2, (-3.3 + .62 * cos(q_), -2.4 + .62 * sin(q_), .1), b, (1, 1, .75), 20, goyang=.2) for q_ in [2 * pi * i / 11 for i in range(11)]]; [antara((-3.3 + .55 * cos(q_), -2.4 + .55 * sin(q_), .08), (-3.3 - .12 * cos(q_), -2.4 - .12 * sin(q_), .5), .08, _kulit()) for q_ in (0.3, 1.5, 2.6, 3.9, 5.2)]
+    [bubut([(0, 0)] + [(r * sin(pi * min(1, k / 10) ** .55) * (1 - .25 * k / 10), h * k / 10) for k in range(1, 10)] + [(0, h)], pijar(f'api {i}', w, 2.6), (-3.3 + dx, -2.4 + dy, .22), seg=24) for i, (r, h, w, dx, dy) in enumerate(((.26, 1.0, '#ff8a2a', 0, 0), (.18, .75, '#ffb23a', .16, -.1), (.16, .62, '#ffd35a', -.15, -.08)))]; _helai(-9, 9, -6, 4, 7000); [_semak(x, y, r) for x, y, r in ((-7.8, 1.6, .6), (7.9, 1.2, .65), (3.4, 5.2, .7), (-6.4, 5.4, .6))]; _belakang(17); langit([(-1, '#a9c0a0'), (0, '#dcecf5'), (.2, '#a9d2f5'), (1, '#5b9fe2')], .75); matahari((.5, .6, -.75), 3.2, '#ffe9c4', 2); kamera((0, -14.6, 4.3), (0, 0, 3.05), 33); return dict(terang=.1)
+def f11v_dua_pohon():
+    """Dua pohon dari samping, 360 x 200: sisi dalam batangnya di x = 38 dan 322, permukaan tanahnya di y = 186."""
+    _langit_datar(200); z = -8.6; [_awan(x, 10, h, s) for x, h, s in ((-4.5, 7.4, 1.3), (6.2, 8.2, 1.0))]; [lembar(lambda u, v, k=k: (-20 + 40 * u, 13 - k, z - 1 + v * (1 + (3.4 - k) * (.75 + .5 * noise.noise(Vector((u * 4 + 7 * k, k, 2)))))), 120, 3, mat(f'bukit {k}', w, .95)) for k, w in enumerate(('#a8cbb0', '#8dbd84'))]
+    with Kumpul() as jauh: [cemara(x, 6, z - .1, t) for x, t in ((-10.6, 2.4), (-8.9, 1.9), (-6.8, 2.2), (4.8, 2.0), (7.6, 2.6), (9.6, 2.1))]
+    tanpa_bayang(*jauh.isi)
+    kubus((38, 6, 3), (0, 1, z - 1.5), mat('tanah kemah', '#8a6240', .95, benjol=.4, frek=5, ragam=.3, gelap='#6f4b2f'), .04); kubus((38.02, 6.02, .3), (0, 1, z - .12), mat('rumput kemah', '#74ad55', .95, ragam=.3, gelap='#5f9645'), .04); rumput(-18, 18, -2.2, .4, 5000, mat('helai kemah', '#79ab54', .8, ragam=.5, gelap='#548a38'), (.12, .32), z, lebar=.03)
+    [_batang_besar(x, 0, z, 11, 1.15) for x in (-15.35, 15.35)]; [_rimbun(x, .4, 9.7, 1.75, b) for x, b in ((-16.2, 2), (16.2, 5))]; return _selesai(36, 0, terang=.1) | dict(tembus=False)
+def f11v_tas():
+    """Ransel dari depan, 48 x 56; gelang gantungannya 5 satuan di bawah tepi atas."""
+    _ransel(); return _selesai(3.6, 4, (0, 0, -1.4))
+def f11v_meja_gaya():
+    """Meja gaya dari atas, 360 x 270: pusatnya di (180, 135), jari-jarinya 112."""
+    kubus((38, 29, .2), (0, 0, -.6), kayu('meja kerja', '#d9b183', '#b98a58', .5, 'X', .5, .2), 0); silinder(11.2, .5, (0, 0, -.5), mat('piringan gaya', '#f3f5f9', .4, lapis=.3), .1); [cincin_tanah(0, 0, r, t, mat('alur piringan', '#b9c1cf', .6), 0) for r, t in ((10.9, .05), (7.2, .025), (3.6, .025))]; silinder(.16, .5, (0, 0, 0), mat('pasak', '#5a6072', .3, logam=.8), .04); return _atas(tembus=False)
+def f11v_katrol():
+    """Katrol penjepit di tepi meja gaya, dari atas; talinya datang dari kiri lewat tengahnya, 40 x 24."""
+    m, g = mat('penjepit', '#3f4a63', .4, logam=.5), mat('roda katrol', '#c9cfda', .3, logam=.7); kubus((1.5, 1.7, .5), (-.35, 0, 0), m, .12); [kubus((1.7, .22, .6), (.75, e * .42, .3), m, .06) for e in (-1, 1)]; silinder(.62, .34, (1.0, .17, .45), g, .06, rot=(pi / 2, 0, 0)); antara((1.0, -.62, .45), (1.0, .62, .45), .1, g); silinder(.32, .3, (-.55, 0, .25), mat('sekrup penjepit', '#d9a441', .3, logam=.6), .06); return _atas(4.0)
