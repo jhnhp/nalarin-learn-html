@@ -8,8 +8,6 @@
   const r1 = v => +v.toFixed(1), rad = a => a * Math.PI / 180, der = a => a * 180 / Math.PI, cos = a => Math.cos(rad(a)), sin = a => Math.sin(rad(a)), arah = (x, y) => (der(Math.atan2(y, x)) + 360) % 360;
   const desimal = (v, maks = 1) => { const t = +v.toFixed(maks); return tulis(t, (String(Math.abs(t)).split('.')[1] || '').length); };
   const gambar = (n, x, y, w, h, a = '') => `<image href="${GAMBAR}${n}.webp" x="${r1(x)}" y="${r1(y)}" width="${r1(w)}" height="${r1(h)}" ${a}/>`;
-  // gambar yang dipusatkan di (x, y) lalu diputar sejauh a derajat berlawanan arah jarum jam
-  const putar = (n, x, y, w, h, a, lain = '') => `<g transform="translate(${r1(x)} ${r1(y)}) rotate(${r1(-a)})">${gambar(n, -w / 2, -h / 2, w, h, lain)}</g>`;
   const teks = (x, y, t, a = '') => `<text x="${r1(x)}" y="${r1(y)}" font-size="14" font-weight="700" text-anchor="middle" fill="var(--ink)" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke" ${a}>${t}</text>`;
   const warna = (w, lain = '') => `style="fill:${w};${lain}"`, bulat = (x, y, w, r = 5) => `<circle cx="${r1(x)}" cy="${r1(y)}" r="${r}" fill="${w}" stroke="var(--surface)" stroke-width="2"/>`;
   const garis = (d, w, tebal = 2, a = '') => `<path d="${d}" fill="none" stroke="${w}" stroke-width="${tebal}" ${a}/>`, putus = (d, w, tebal = 2) => garis(d, 'var(--surface)', tebal + 3, 'opacity=".75"') + garis(d, w, tebal, 'stroke-dasharray="6 5"');
@@ -21,15 +19,17 @@
   const kendali = isi => { const k = el('<div class="geser"></div>'); isi.appendChild(k); return k; };
   const deret = (isi, ...T) => { const d = el(`<div class="deret">${T.map(([t]) => `<button type="button" class="btn sm">${t}</button>`).join('')}</div>`); isi.appendChild(d); T.forEach(([, fn], i) => { d.children[i].onclick = fn; }); return [...d.children]; };
   const latar = (n, w, h) => gambar(n, 0, 0, w, h, 'preserveAspectRatio="none"');
+  // gambar render dipasang sekali: lapisan(s, isi) menambah satu lapis, dan benda() mengembalikan fungsi untuk memindah serta memutarnya
+  const lapisan = (s, isi = '') => { const g = Alat.svg('g'); g.innerHTML = isi; s.appendChild(g); return g; }, benda = (s, n, w, h) => { const g = lapisan(s, gambar(n, -w / 2, -h / 2, w, h)); return (x, y, a = 0) => { g.setAttribute('transform', `translate(${r1(x)} ${r1(y)}) rotate(${r1(-a)})`); return g; }; };
 
   /* ---------- 1a. dari tugu ke warung: 1 m = 0,3 satuan, tugunya di (180, 135) ---------- */
   buat('petunjuk', isi => {
-    let mode = 0; const T = [['Warung bakso', 300, 140, 0, -23], ['Masjid', 400, 30, 0, -24], ['Lapangan', 350, 250, 0, 28], ['Sekolah', 500, 325, 0, 27]], pilih = segmen(isi, 'Isi pesan', ['Hanya jarak', 'Jarak dan arah'], i => { mode = i; segar(); }), s = bidang(isi, 270, 'Peta kampung dari atas dengan tugu di tengahnya'), k = kendali(isi), r = geser(k, 'Jarak', [50, 550, 50, 200], v => v + ' m', segar), a = geser(k, 'Arah', [0, 355, 5, 60], v => v + '°', segar), kata = kabar(isi); s.style.marginTop = '12px';
+    let mode = 0; const T = [['Warung bakso', 300, 140, 0, -23], ['Masjid', 400, 30, 0, -24], ['Lapangan', 350, 250, 0, 28], ['Sekolah', 500, 325, 0, 27]], pilih = segmen(isi, 'Isi pesan', ['Hanya jarak', 'Jarak dan arah'], i => { mode = i; segar(); }), s = bidang(isi, 270, 'Peta kampung dari atas dengan tugu di tengahnya'), k = kendali(isi), r = geser(k, 'Jarak', [50, 550, 50, 200], v => v + ' m', segar), a = geser(k, 'Arah', [0, 355, 5, 60], v => v + '°', segar), kata = kabar(isi); s.style.marginTop = '12px'; lapisan(s, latar('kampung-atas', 360, 270)); const g = lapisan(s);
     function segar(){
-      const R = r.v * .3, x = 180 + R * cos(a.v), y = 135 - R * sin(a.v), kena = mode && T.find(t => t[1] === r.v && t[2] === a.v); let o = latar('kampung-atas', 360, 270);
+      const R = r.v * .3, x = 180 + R * cos(a.v), y = 135 - R * sin(a.v), kena = mode && T.find(t => t[1] === r.v && t[2] === a.v); let o = '';
       if(mode) o += putus('M180 135H262', TINTA) + busur(180, 135, 34, 0, a.v) + panahTepi(180, 135, x, y, J, 5) + teks(180 + 54 * cos(a.v / 2), 140 - 54 * sin(a.v / 2), a.v + '°') + teks(286, 140, 'timur 0°', warna(TINTA, 'font-size:13px'));
       else o += `<circle cx="180" cy="135" r="${r1(R)}" fill="none" stroke="var(--surface)" stroke-width="7" opacity=".8"/><circle cx="180" cy="135" r="${r1(R)}" fill="none" stroke="${J}" stroke-width="4"/>` + putus(`M180 135V${r1(135 - R)}`, TINTA) + teks(180, Math.max(16, 135 - R / 2), r.v + ' m');
-      s.innerHTML = o + bulat(180, 135, TINTA, 5) + T.map(([n, jr, ar, dx, dy]) => teks(180 + jr * .3 * cos(ar) + dx, 139 - jr * .3 * sin(ar) + dy, n, warna(kena && kena[0] === n ? J : TINTA, 'font-size:13px'))).join('');
+      g.innerHTML = o + bulat(180, 135, TINTA, 5) + T.map(([n, jr, ar, dx, dy]) => teks(180 + jr * .3 * cos(ar) + dx, 139 - jr * .3 * sin(ar) + dy, n, warna(kena && kena[0] === n ? J : TINTA, 'font-size:13px'))).join('');
       tampil(a.g, mode === 1);
       kata(!mode ? `Semua titik di lingkaran ini berjarak ${r.v} m dari tugu.` : kena ? `${r.v} m dengan arah ${a.v}°: <b>tepat di ${kena[0].toLowerCase()}</b>.` : `${r.v} m dengan arah ${a.v}°. Belum sampai di tempat yang bernama.`, kena ? 'ok' : ''); lapor(isi, {mode, r: r.v, a: a.v});
     }
@@ -76,12 +76,12 @@
 
   /* ---------- 2b. lima drone, satu perintah: A = 10 m dengan arah 37 derajat, 1 m = 5 satuan ---------- */
   buat('formasi', isi => {
-    const F = [[104, 110], [141, 134], [178, 110], [215, 134], [252, 110]], s = bidang(isi, 250, 'Lima drone di langit malam yang bergeser bersama'), k = kendali(isi), g = geser(k, 'Pengali k', [-2, 2, .5, 1], v => desimal(v), segar), angka = hasil(isi, ['Jauhnya', 'Arahnya']); 
-    const drone = (x, y, a = '') => gambar('drone', x - 17, y - 9, 34, 17, a);
+    const F = [[104, 110], [141, 134], [178, 110], [215, 134], [252, 110]], s = bidang(isi, 250, 'Lima drone di langit malam yang bergeser bersama'), k = kendali(isi), g = geser(k, 'Pengali k', [-2, 2, .5, 1], v => desimal(v), segar), angka = hasil(isi, ['Jauhnya', 'Arahnya']);
+    lapisan(s, latar('langit-malam', 360, 250)); const asal = lapisan(s, F.map(([x, y]) => gambar('drone', x - 17, y - 9, 34, 17, 'opacity=".38"')).join('')), bawah = lapisan(s), drone = F.map(() => benda(s, 'drone', 34, 17)), atas = lapisan(s);
     function segar(){
-      const q = g.v, dx = 40 * q, dy = -30 * q; let o = latar('langit-malam', 360, 250);
-      if(q) F.forEach(([x, y]) => { o += drone(x, y, 'opacity=".38"') + panahTepi(x, y, x + dx, y + dy, J, 4); }); F.forEach(([x, y]) => { o += drone(x + dx, y + dy); });
-      s.innerHTML = o + panahTepi(20, 62, 60, 32, D, 5) + teks(66, 58, 'A = 10 m', warna('#fff', 'text-anchor:start;stroke:#0b1230;font-size:15px')); angka(desimal(Math.abs(q) * 10) + ' m', q > 0 ? '37°' : q < 0 ? '217°' : 'tidak ada'); lapor(isi, {q});
+      const q = g.v, dx = 40 * q, dy = -30 * q; asal.style.display = q ? '' : 'none';
+      bawah.innerHTML = q ? F.map(([x, y]) => panahTepi(x, y, x + dx, y + dy, J, 4)).join('') : ''; F.forEach(([x, y], i) => drone[i](x + dx, y + dy));
+      atas.innerHTML = panahTepi(20, 62, 60, 32, D, 5) + teks(66, 58, 'A = 10 m', warna('#fff', 'text-anchor:start;stroke:#0b1230;font-size:15px')); angka(desimal(Math.abs(q) * 10) + ' m', q > 0 ? '37°' : q < 0 ? '217°' : 'tidak ada'); lapor(isi, {q});
     }
     segar();
   });
@@ -90,14 +90,14 @@
   /* ---------- 3a. menyeberangi sungai selebar 80 m: 1 m = 2 satuan, 1 m/s = 22 satuan panah ---------- */
   buat('sungai', isi => {
     let gaya = 0, jalan = null, henti = () => {}, tiba = null; const lurus = new Map(), pilih = segmen(isi, 'Cara menggambar', ['Segitiga', 'Jajar genjang'], i => { gaya = i; segar(); }), s = bidang(isi, 240, 'Sungai dari atas. Perahu berangkat dari dermaga bawah ke dermaga di seberangnya'), k = kendali(isi), v = geser(k, 'Kecepatan perahu', [3, 5, .5, 4], x => desimal(x) + ' m/s', ulang), a = geser(k, 'Arah haluan', [75, 120, 1, 90], x => x + '°', ulang), w = geser(k, 'Kecepatan arus', [0, 3, .5, 1.5], x => desimal(x) + ' m/s', ulang); s.style.marginTop = '12px';
-    const [mulai] = deret(isi, ['Seberangkan', () => { henti(); tiba = null; const t = 80 / (v.v * sin(a.v)); henti = gerakkan(2.4, q => { jalan = q / 2.4; segar(); }, () => { tiba = {geser: (v.v * cos(a.v) + w.v) * t, t}; if(a.v === 90){ const m = lurus.get(v.v) || new Set(); m.add(w.v); lurus.set(v.v, m); } segar(); }); }]), kata = kabar(isi), X0 = 110, Y0 = 200, K = 22;
+    const [mulai] = deret(isi, ['Seberangkan', () => { henti(); tiba = null; const t = 80 / (v.v * sin(a.v)); henti = gerakkan(2.4, q => { jalan = q / 2.4; segar(); }, () => { tiba = {geser: (v.v * cos(a.v) + w.v) * t, t}; if(a.v === 90){ const m = lurus.get(v.v) || new Set(); m.add(w.v); lurus.set(v.v, m); } segar(); }); }]), kata = kabar(isi), X0 = 110, Y0 = 200, K = 22; lapisan(s, latar('sungai-atas', 360, 240)); const bawah = lapisan(s), perahu = benda(s, 'perahu-atas', 44, 20), atas = lapisan(s);
     function ulang(){ henti(); jalan = tiba = null; segar(); }
     function segar(){
-      const px = v.v * cos(a.v) * K, py = v.v * sin(a.v) * K, ax = w.v * K, t = 80 / (v.v * sin(a.v)), dx = (v.v * cos(a.v) + w.v) * t * 2, q = jalan ?? 0, x = X0 + dx * q, y = Y0 - 160 * q; let o = latar('sungai-atas', 360, 240);
-      if(jalan !== null) o += garis(`M${X0} ${Y0}L${r1(x)} ${r1(y)}`, 'var(--surface)', 3, 'stroke-dasharray="2 7" stroke-linecap="round"');
-      o += putar('perahu-atas', x, y, 44, 20, a.v);
+      const px = v.v * cos(a.v) * K, py = v.v * sin(a.v) * K, ax = w.v * K, t = 80 / (v.v * sin(a.v)), dx = (v.v * cos(a.v) + w.v) * t * 2, q = jalan ?? 0, x = X0 + dx * q, y = Y0 - 160 * q; let o = '';
+      bawah.innerHTML = jalan === null ? '' : garis(`M${X0} ${Y0}L${r1(x)} ${r1(y)}`, 'var(--surface)', 3, 'stroke-dasharray="2 7" stroke-linecap="round"');
+      perahu(x, y, a.v);
       if(gaya) o += putus(`M${r1(X0 + px)} ${r1(Y0 - py)}h${r1(ax)}M${r1(X0 + ax)} ${Y0}l${r1(px)} ${r1(-py)}`, TINTA, 1.8) + panahTepi(X0, Y0, X0 + ax, Y0, J, 5); else o += panahTepi(X0 + px, Y0 - py, X0 + px + ax, Y0 - py, J, 5);
-      o += panahTepi(X0, Y0, X0 + px, Y0 - py, H, 5) + (w.v ? panahTepi(X0, Y0, X0 + px + ax, Y0 - py, U, 5) : ''); s.innerHTML = o + teks(X0 + px / 2 - 34, Y0 - py / 2 + 4, 'perahu', warna(H)) + (w.v ? teks(gaya ? X0 + ax + 24 : X0 + px + ax / 2, gaya ? Y0 + 5 : Y0 - py - 10, 'arus', warna(J)) + teks(X0 + (px + ax) * (gaya ? 1 : .62) + (gaya ? 28 : 32), Y0 - py * (gaya ? 1 : .62) + (gaya ? 2 : 8), 'hasil', warna(U)) : '');
+      o += panahTepi(X0, Y0, X0 + px, Y0 - py, H, 5) + (w.v ? panahTepi(X0, Y0, X0 + px + ax, Y0 - py, U, 5) : ''); atas.innerHTML = o + teks(X0 + px / 2 - 34, Y0 - py / 2 + 4, 'perahu', warna(H)) + (w.v ? teks(gaya ? X0 + ax + 24 : X0 + px + ax / 2, gaya ? Y0 + 5 : Y0 - py - 10, 'arus', warna(J)) + teks(X0 + (px + ax) * (gaya ? 1 : .62) + (gaya ? 28 : 32), Y0 - py * (gaya ? 1 : .62) + (gaya ? 2 : 8), 'hasil', warna(U)) : '');
       const g = tiba && Math.round(tiba.geser), pas = tiba && Math.abs(tiba.geser) <= 3; mulai.textContent = tiba ? 'Seberangkan lagi' : 'Seberangkan';
       kata(!tiba ? 'Panah ungu menunjukkan ke mana perahu benar-benar bergerak.' : (pas ? 'Mendarat <b>tepat di dermaga</b>' : `Mendarat <b>${tulis(Math.abs(g))} m ke ${g > 0 ? 'hilir' : 'hulu'}</b> dari dermaga`) + ` setelah ${desimal(tiba.t)} s.`, pas ? 'ok' : ''); lapor(isi, {tiba: !!tiba, pas, a: a.v, w: w.v, sama: [...lurus.values()].some(m => m.size > 1)});
     }
@@ -109,11 +109,12 @@
   buat('urutan', isi => {
     const V = [['A', 4, 1, D, '4 timur, 1 utara'], ['B', 1, 3, J, '1 timur, 3 utara'], ['C', -2, 1, H, '2 barat, 1 utara'], ['D', 3, -2, TINTA, '3 timur, 2 selatan']], s = bidang(isi, 300, 'Pulau dari atas dengan petak-petak dan titik mulai'); let jalur = [], lama = null; const sudah = new Set();
     const tombol = deret(isi, ...V.map((v, i) => [`${v[0]}: ${v[4]}`, () => { jalur.push(i); segar(); }])), [lagi] = deret(isi, ['Coba urutan lain', () => { if(jalur.length === 4) lama = jalur; jalur = []; segar(); }]), kata = kabar(isi), X = v => 96 + v * 28, Y = v => 194 - v * 28; tombol.forEach((b, i) => { b.style.borderLeft = `5px solid ${V[i][3]}`; });
+    let petak = ''; for(let i = -2; i <= 8; i++) petak += `M${X(i)} ${Y(-2)}V${Y(5)}`; for(let j = -2; j <= 5; j++) petak += `M${X(-2)} ${Y(j)}H${X(8)}`; lapisan(s, latar('pulau', 360, 300) + garis(petak, 'var(--surface)', 1, 'opacity=".55"')); const g = lapisan(s);
     function segar(){
-      let o = latar('pulau', 360, 300); for(let i = -2; i <= 8; i++) o += garis(`M${X(i)} ${Y(-2)}V${Y(5)}`, 'var(--surface)', 1, 'opacity=".55"'); for(let j = -2; j <= 5; j++) o += garis(`M${X(-2)} ${Y(j)}H${X(8)}`, 'var(--surface)', 1, 'opacity=".55"');
+      let o = '';
       const gambarJalur = (J_, samar) => { let x = 0, y = 0, t = ''; J_.forEach(i => { const [n, a, b, w] = V[i]; t += samar ? garis(`M${X(x)} ${Y(y)}L${X(x + a)} ${Y(y + b)}`, 'var(--surface)', 5, 'opacity=".7"') + garis(`M${X(x)} ${Y(y)}L${X(x + a)} ${Y(y + b)}`, w, 2.5, 'stroke-dasharray="3 5"') : panahTepi(X(x), Y(y), X(x + a), Y(y + b), w, 5); x += a; y += b; }); return t; }, usai = jalur.length === 4;
       if(lama) o += gambarJalur(lama, 1); if(usai || sudah.size) o += gambar('peti-harta', X(6) - 19, Y(3) - 32, 38, 32); if(usai){ sudah.add(jalur.join('')); o += panahTepi(X(0), Y(0), X(6), Y(3), U, 5); } o += gambarJalur(jalur) + bulat(X(0), Y(0), TINTA, 6) + teks(X(0), Y(0) + 22, 'Mulai');
-      s.innerHTML = o; tombol.forEach((b, i) => { b.disabled = jalur.includes(i); b.style.opacity = b.disabled ? .45 : 1; }); tampil(lagi, usai);
+      g.innerHTML = o; tombol.forEach((b, i) => { b.disabled = jalur.includes(i); b.style.opacity = b.disabled ? .45 : 1; }); tampil(lagi, usai);
       kata(usai ? (sudah.size > 1 ? `Urutannya berbeda, ujungnya sama. ${sudah.size} urutan sudah kamu coba.` : 'Harta karunnya ketemu. Panah ungu adalah jumlah keempatnya: 6 petak ke timur dan 3 petak ke utara.') : jalur.length ? `Sudah ${jalur.length} dari 4 petunjuk. Pangkal panah berikutnya di ujung panah sebelumnya.` : 'Tekan keempat petunjuk dengan urutan yang kamu suka.', usai ? 'ok' : ''); lapor(isi, {n: usai ? sudah.size : 0});
     }
     segar();
@@ -123,16 +124,17 @@
   /* ---------- 4a. dua anak menarik ban, 90 N dan 60 N: 1 N = 0,85 satuan, bannya di (180, 172) ---------- */
   buat('ban', isi => {
     const X0 = 180, Y0 = 172, K = .85, s = bidang(isi, 344, 'Ban dilihat dari atas, ditarik dua anak, dan grafik tarikan gabungannya terhadap sudut di antara kedua tali'), k = kendali(isi), a = geser(k, 'Sudut di antara dua tali', [0, 180, 5, 60], v => v + '°', segar), angka = hasil(isi, ['Tarikan gabungan']), R = q => Math.sqrt(11700 + 10800 * cos(q)), gx = q => 54 + q * 1.55, gy = v => 322 - v * .5;
+    lapisan(s, latar('rumput-atas', 360, 230) + gambar('ban-atas', X0 - 25, Y0 - 25, 50, 50)); const bawah = lapisan(s), biru = benda(s, 'penarik-biru', 44, 30), jingga = benda(s, 'penarik-jingga', 44, 30), atas = lapisan(s);
     function segar(){
-      const q = a.v, lipat = Math.max(0, (30 - q) / 30) * 15, balik = Math.max(0, (q - 150) / 30) * 15, tarik = (sudut, geser_) => { const nx = sin(sudut) * geser_, ny = cos(sudut) * geser_; return d => [X0 + d * cos(sudut) + nx, Y0 - d * sin(sudut) + ny]; }, p1 = tarik(0, lipat + balik), p2 = tarik(q, -lipat - balik); let o = latar('rumput-atas', 360, 230) + gambar('ban-atas', X0 - 25, Y0 - 25, 50, 50);
-      const tali = f => garis(`M${f(18).map(r1).join(' ')}L${f(100).map(r1).join(' ')}`, '#8a6a35', 4.5) + garis(`M${f(18).map(r1).join(' ')}L${f(100).map(r1).join(' ')}`, '#e8cf9a', 2.6), anak = (n, f, sudut) => { const [x, y] = f(120); return putar(n, x, y, 44, 30, sudut); };
-      o += tali(p1) + tali(p2) + anak('penarik-biru', p1, 0) + anak('penarik-jingga', p2, q); const r = R(q), ar = der(Math.atan2(60 * sin(q), 90 + 60 * cos(q))), A = p1(0), Au = p1(90 * K), B = p2(0), Bu = p2(60 * K);
+      const q = a.v, lipat = Math.max(0, (30 - q) / 30) * 15, balik = Math.max(0, (q - 150) / 30) * 15, tarik = (sudut, geser_) => { const nx = sin(sudut) * geser_, ny = cos(sudut) * geser_; return d => [X0 + d * cos(sudut) + nx, Y0 - d * sin(sudut) + ny]; }, p1 = tarik(0, lipat + balik), p2 = tarik(q, -lipat - balik); let o = '';
+      const tali = f => garis(`M${f(18).map(r1).join(' ')}L${f(100).map(r1).join(' ')}`, '#8a6a35', 4.5) + garis(`M${f(18).map(r1).join(' ')}L${f(100).map(r1).join(' ')}`, '#e8cf9a', 2.6);
+      bawah.innerHTML = tali(p1) + tali(p2); biru(...p1(120), 0); jingga(...p2(120), q); const r = R(q), ar = der(Math.atan2(60 * sin(q), 90 + 60 * cos(q))), A = p1(0), Au = p1(90 * K), B = p2(0), Bu = p2(60 * K);
       if(q > 25 && q < 155) o += putus(`M${r1(Au[0])} ${r1(Au[1])}l${r1(60 * K * cos(q))} ${r1(-60 * K * sin(q))}l${r1(-90 * K)} 0`, TINTA, 1.8);
       o += panahTepi(...A, ...Au, D, 5) + panahTepi(...B, ...Bu, J, 5) + panahTepi(X0, Y0, X0 + r * K * cos(ar), Y0 - r * K * sin(ar), U, 6) + bulat(X0, Y0, TINTA, 4) + teks(Au[0] - 14, Au[1] + 21, '90 N', warna(D)) + teks(Bu[0] + (q < 100 ? -6 : 0) - 24 * sin(q), Bu[1] - (q < 25 || q > 155 ? 12 : 2), '60 N', warna(J));
       // grafik tarikan gabungan
       let d = ''; for(let i = 0; i <= 90; i++) d += (i ? 'L' : 'M') + r1(gx(i * 2)) + ' ' + r1(gy(R(i * 2)));
       o += garis(`M54 ${gy(150)}H333M54 ${gy(90)}H333M54 ${gy(30)}H333`, 'var(--line)', 1.2) + garis('M54 240V322H342', TINTA, 1.8) + [30, 90, 150].map(v => teks(44, gy(v) + 4.5, v + ' N', warna(SAMAR, 'text-anchor:end;font-size:13px;font-weight:600'))).join('') + [0, 90, 180].map(v => teks(gx(v), 339, v + '°', warna(SAMAR, 'font-size:13px;font-weight:600'))).join('') + garis(d, U, 3) + putus(`M${r1(gx(q))} 322V${r1(gy(r))}`, TINTA, 1.6) + bulat(gx(q), gy(r), U, 7);
-      s.innerHTML = o; angka(desimal(r, 0) + ' N'); lapor(isi, {q, r});
+      atas.innerHTML = o; angka(desimal(r, 0) + ' N'); lapor(isi, {q, r});
     }
     segar();
   });
@@ -156,4 +158,20 @@
     segar();
   });
   misi('tiga-gaya', {tutup: k => k.sisa < 0 && k.ab, garis: k => k.sisa === 0, besar: k => k.sisa > 0 && k.c > 10});
+
+  /* ---------- 5. pesawat menanjak dan bayangannya: kecepatannya 60 m/s, 1 m = 2,6 satuan, mulai di (96, 198) ---------- */
+  buat('bayangan', isi => {
+    const V = 60, K = 2.6, X0 = 96, Y0 = 198, TANAH = 218, s = bidang(isi, 272, 'Pesawat menanjak di atas landasan dengan bayangan di bawahnya'), k = kendali(isi), a = geser(k, 'Sudut tanjakan', [0, 90, 5, 30], v => v + '°', () => { henti(); t = 0; segar(); }), [mulai] = deret(isi, ['Terbangkan 1 detik', () => { henti(); henti = gerakkan(1.9, q => { t = q / 1.9; segar(); }); }]), angka = hasil(isi, ['Laju bayangan', 'Laju naik']), kata = kabar(isi); let t = 0, henti = () => {};
+    lapisan(s, latar('landasan', 360, 250)); const bawah = lapisan(s), pesawat = benda(s, 'pesawat', 78, 39), atas = lapisan(s);
+    function segar(){
+      const q = a.v, vx = V * cos(q), vy = V * sin(q), x1 = X0 + vx * K, y1 = Y0 - vy * K, x = X0 + vx * K * t, y = Y0 - vy * K * t, bawahnya = q > 5 && q < 25; let o = '';
+      if(q > 5) o += putus(`M${r1(x1)} ${r1(y1)}V${TANAH}`, TINTA, 1.6); if(q > 5 && q < 85) o += putus(`M${r1(x1)} ${r1(y1)}H24`, TINTA, 1.6);
+      o += `<ellipse cx="${r1(x)}" cy="${TANAH + 2}" rx="${r1(6 + 30 * cos(q))}" ry="3.4" fill="#10131c" opacity=".55"/>`; if(vx > 1) o += panahTepi(X0, 237, x1, 237, J, 5); if(vy > 1) o += panahTepi(24, Y0, 24, y1, H, 5); bawah.innerHTML = o + panahTepi(X0, Y0, x1, y1, U, 5); pesawat(x, y, q);
+      atas.innerHTML = (bawahnya ? teks((X0 + x1) / 2 + 18, (Y0 + y1) / 2 + 22, '60 m/s', warna(U)) : teks(X0 + (x1 - X0) * .5 - sin(q) * (12 + 26 * sin(q)) - 8 * cos(q), Y0 + (y1 - Y0) * .5 - cos(q) * 14, '60 m/s', warna(U))) + teks(Math.max(62, (X0 + x1) / 2), 266, vx > 1 ? 'bayangan' : 'bayangan diam', warna(J)) + (vy > 1 ? teks(34, Y0 - 6, 'naik', warna(H, 'text-anchor:start')) : '');
+      mulai.textContent = t === 1 ? 'Terbangkan lagi' : 'Terbangkan 1 detik'; angka(desimal(vx) + ' m/s', desimal(vy) + ' m/s');
+      kata(q === 0 ? 'Pesawat terbang mendatar. Bayangannya melaju <b>secepat pesawatnya</b>.' : q === 90 ? 'Pesawat naik tegak lurus. Bayangannya <b>diam di tempat</b>.' : `Dalam 1 detik pesawat menempuh 60 m. Bayangannya maju <b>${desimal(vx)} m</b>, dan pesawatnya naik <b>${desimal(vy)} m</b>.`); lapor(isi, {q});
+    }
+    segar();
+  });
+  misi('bayangan', {diam: k => k.q === 90, sama: k => k.q === 45, setengah: k => k.q === 60});
 })();
