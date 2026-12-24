@@ -1,6 +1,6 @@
 ---
 judul: Kecepatan Sesaat
-ringkas: Rekor lari 100 m rata-ratanya 10,4 m/s, tetapi pelarinya sempat melaju lebih dari 12 m/s. Perkecil selang waktunya untuk melihat kecepatan di satu saat.
+ringkas: Rekor lari 100 m rata-ratanya 10,4 m/s, tetapi pelarinya sempat melaju lebih dari 12 m/s. Perkecil selang waktunya untuk melihat kecepatan di satu saat.
 pola: sains
 sampul: gambar/pelari.webp
 skrip: kinematika
@@ -10,19 +10,19 @@ skrip: kinematika
 
 ![Tiga pelari cepat di lintasan merah, dengan tribun penuh penonton di belakangnya](gambar/pelari.webp)
 
-Rekor dunia lari 100 m adalah 9,58 detik. Rata-ratanya 10,4 m/s.
+Rekor dunia lari 100 m adalah 9,58 detik. Rata-ratanya 10,4 m/s.
 
 :::tebak rekor-lari
-Saat melewati garis 70 m, kelajuan pelari itu kira-kira …
-- 10,4 m/s, sama dengan rata-ratanya
-- 8 m/s, karena sudah lelah
-- * 12,4 m/s
-terbukti: Antara 60 m dan 80 m rata-ratanya 12,4 m/s. Rata-rata seluruh lomba turun karena pelarinya mulai dari diam.
-meleset: Antara 60 m dan 80 m rata-ratanya 12,4 m/s. Yang paling lambat justru 20 m pertama.
+Saat melewati garis 70 m, kelajuan pelari itu kira-kira …
+- 10,4 m/s, sama dengan rata-ratanya
+- 8 m/s, karena sudah lelah
+- * 12,4 m/s
+terbukti: Antara 60 m dan 80 m rata-ratanya 12,4 m/s. Rata-rata seluruh lomba turun karena pelarinya mulai dari diam.
+meleset: Antara 60 m dan 80 m rata-ratanya 12,4 m/s. Yang paling lambat justru 20 m pertama.
 :::
 
 :::svg gambar/lari-100.svg
-Kelajuan rata-rata di setiap 20 m, dihitung dari [catatan waktunya](https://trackandfieldnews.com/wp-content/uploads/2019/08/Bolt-Berlin-WRs.pdf).
+Kelajuan rata-rata di setiap 20 m, dihitung dari [catatan waktunya](https://trackandfieldnews.com/wp-content/uploads/2019/08/Bolt-Berlin-WRs.pdf).
 :::
 
 Makin pendek potongannya, makin dekat hasilnya ke kecepatan di satu saat.
@@ -31,8 +31,8 @@ Makin pendek potongannya, makin dekat hasilnya ke kecepatan di satu saat.
 
 :::alat perbesar Grafik posisi dan kaca pembesarnya
 Garis hijau melewati dua titik di kurva. Kemiringannya adalah kecepatan rata-rata di antara kedua titik itu.
-misi: kecil | Di 3 s, perkecil selangnya sampai 0,01 s. Hasilnya mendekati angka berapa?
-misi: tujuh | Cari saat mobil itu melaju 7 m/s
+misi: kecil | Di 3 s, perkecil selangnya sampai 0,01 s. Hasilnya mendekati angka berapa?
+misi: tujuh | Cari saat mobil itu melaju 7 m/s
 misi: diam | Pilih bola, lalu cari saat bola itu berhenti sesaat
 :::
 
@@ -102,23 +102,23 @@ Pembahasan: Kemiringan garis singgung adalah kecepatan sesaat. Garis mendatar ke
 :::cek
 Posisi sebuah partikel $x = 2t^3 - 3t + 1$ dalam meter. Kecepatannya saat $t = 2$ s adalah …
 
-- [ ] 11 m/s
-- [ ] 24 m/s
-- [ ] 5,5 m/s
-- [x] 21 m/s
+- [ ] 11 m/s
+- [ ] 24 m/s
+- [ ] 5,5 m/s
+- [x] 21 m/s
 
 Petunjuk: Turunkan dulu, baru masukkan waktunya.
 Pembahasan: $v = 6t^2 - 3$. Saat $t = 2$ s nilainya $6 \times 2^2 - 3 = 21$ m/s. Angka 11 adalah posisinya, bukan kecepatannya.
 :::
 
 :::cek
-Sebuah mobil menempuh 40 km dalam 30 menit. Pernyataan yang pasti benar adalah …
+Sebuah mobil menempuh 40 km dalam 30 menit. Pernyataan yang pasti benar adalah …
 
-- [x] Ada saat ketika kelajuannya tepat 80 km/jam
-- [ ] Kelajuannya selalu 80 km/jam
-- [ ] Kelajuannya tidak pernah lebih dari 80 km/jam
-- [ ] Kelajuannya 80 km/jam saat tiba
+- [x] Ada saat ketika kelajuannya tepat 80 km/jam
+- [ ] Kelajuannya selalu 80 km/jam
+- [ ] Kelajuannya tidak pernah lebih dari 80 km/jam
+- [ ] Kelajuannya 80 km/jam saat tiba
 
-Petunjuk: Mungkinkah rata-ratanya 80 kalau kelajuannya selalu di bawah 80?
-Pembahasan: Rata-ratanya $\frac{40}{0,5} = 80$ km/jam. Mobil mulai dari diam, jadi kadang di bawah 80 dan kadang di atasnya. Saat berpindah dari bawah ke atas, kelajuannya pasti melewati tepat 80 km/jam.
+Petunjuk: Mungkinkah rata-ratanya 80 kalau kelajuannya selalu di bawah 80?
+Pembahasan: Rata-ratanya $\frac{40}{0,5} = 80$ km/jam. Mobil mulai dari diam, jadi kadang di bawah 80 dan kadang di atasnya. Saat berpindah dari bawah ke atas, kelajuannya pasti melewati tepat 80 km/jam.
 :::

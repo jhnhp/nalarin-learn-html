@@ -36,11 +36,11 @@ meleset: Kedua posisi ikut berubah. Yang tetap selisihnya, yaitu perpindahan. Li
 
 ## Simulasi | Antar penumpang di peta
 
-:::alat acuan Satu petak 100 m
+:::alat acuan Satu petak 100 m
 Jalankan ojeknya, lalu ganti titik acuannya.
 misi: ganti | Setelah berjalan, lihat perjalanan yang sama dari ketiga titik acuan
 misi: lima | Buat perpindahannya $-300\hat{i} + 400\hat{j}$ meter
-misi: pulang | Tempuh paling sedikit 800 m dengan perpindahan nol
+misi: pulang | Tempuh paling sedikit 800 m dengan perpindahan nol
 :::
 
 ## Konsep dan contoh | Selisih dua posisi
@@ -81,10 +81,10 @@ bahas: $\Delta\vec{r} = 7\hat{i} - 24\hat{j}$, jadi besarnya $\sqrt{7^2 + 24^2} 
 **Jarak** adalah panjang seluruh lintasan. Jarak tidak punya arah dan tidak pernah berkurang.
 
 :::svg gambar/jarak-perpindahan.svg
-Pelari menempuh setengah lingkaran berjari-jari 7 m.
+Pelari menempuh setengah lingkaran berjari-jari 7 m.
 :::
 
-Jaraknya $\pi r \approx \frac{22}{7} \times 7 = 22$ m, dan perpindahannya hanya 14 m.
+Jaraknya $\pi r \approx \frac{22}{7} \times 7 = 22$ m, dan perpindahannya hanya 14 m.
 
 :::info Catatan buku
 Buku (halaman 30) menulis bahwa benda bergerak jika posisi awalnya berbeda dengan posisi akhirnya. Pelari yang kembali ke garis start tetap bergerak, walaupun kedua posisinya sama. Yang penting, posisinya berubah **selama** ia berlari.
@@ -118,23 +118,23 @@ Pembahasan: Kedua posisi berubah sama besar, jadi selisihnya tetap. Selisih itul
 :::cek
 Bola menggelinding dari $(9\hat{i} + 3\hat{j})$ m ke $(-11\hat{i} + 24\hat{j})$ m. Besar perpindahannya …
 
-- [ ] 41 m
-- [x] 29 m
-- [ ] 1 m
-- [ ] 27 m
+- [ ] 41 m
+- [x] 29 m
+- [ ] 1 m
+- [ ] 27 m
 
 Petunjuk: Kurangkan dulu tiap komponennya, baru cari besarnya.
-Pembahasan: $\Delta\vec{r} = -20\hat{i} + 21\hat{j}$, jadi besarnya $\sqrt{20^2 + 21^2} = 29$ m. Hasil 41 m menjumlahkan kedua komponennya begitu saja.
+Pembahasan: $\Delta\vec{r} = -20\hat{i} + 21\hat{j}$, jadi besarnya $\sqrt{20^2 + 21^2} = 29$ m. Hasil 41 m menjumlahkan kedua komponennya begitu saja.
 :::
 
 :::cek
-Seorang anak bersepeda satu putaran penuh di taman melingkar yang kelilingnya 300 m. Jarak dan besar perpindahannya adalah …
+Seorang anak bersepeda satu putaran penuh di taman melingkar yang kelilingnya 300 m. Jarak dan besar perpindahannya adalah …
 
-- [ ] 0 m dan 300 m
-- [ ] 300 m dan 300 m
-- [x] 300 m dan 0 m
-- [ ] 300 m dan 150 m
+- [ ] 0 m dan 300 m
+- [ ] 300 m dan 300 m
+- [x] 300 m dan 0 m
+- [ ] 300 m dan 150 m
 
 Petunjuk: Di mana ia berhenti?
-Pembahasan: Panjang lintasannya 300 m. Ia berhenti di tempat semula, jadi perpindahannya 0 m.
+Pembahasan: Panjang lintasannya 300 m. Ia berhenti di tempat semula, jadi perpindahannya 0 m.
 :::

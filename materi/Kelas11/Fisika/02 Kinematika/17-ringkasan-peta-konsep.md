@@ -85,7 +85,7 @@ Rumus GLBB dengan $\theta$, $\omega$, $\alpha$. Di tepinya $a_t = \alpha r$ dan 
 
 | Salah | Benar |
 |---|---|
-| Pergi 40 km/jam, pulang 60 km/jam, jadi rata-ratanya 50 km/jam | 48 km/jam, karena waktu perginya lebih lama |
+| Pergi 40 km/jam, pulang 60 km/jam, jadi rata-ratanya 50 km/jam | 48 km/jam, karena waktu perginya lebih lama |
 | Percepatan negatif berarti melambat | Melambat kalau $a$ berlawanan arah dengan $v$ |
 | Di titik tertinggi percepatannya nol | Percepatannya tetap $g$ ke bawah |
 | Kelajuan dua kali, jarak pengereman dua kali | Empat kali |
@@ -97,39 +97,39 @@ Rumus GLBB dengan $\theta$, $\omega$, $\alpha$. Di tepinya $a_t = \alpha r$ dan 
 ## Latihan campuran | Caranya tidak diberi tahu
 
 :::cek
-Lift dipercepat dari keadaan diam sampai 4 m/s dalam 3 s. Setelah melaju tetap 6 s, lift melambat dan berhenti dalam 2 s. Tinggi yang ditempuhnya …
+Lift dipercepat dari keadaan diam sampai 4 m/s dalam 3 s. Setelah melaju tetap 6 s, lift melambat dan berhenti dalam 2 s. Tinggi yang ditempuhnya …
 
-- [ ] 24 m
-- [x] 34 m
-- [ ] 44 m
-- [ ] 22 m
+- [ ] 24 m
+- [x] 34 m
+- [ ] 44 m
+- [ ] 22 m
 
 Petunjuk: Gambar grafik kecepatannya, lalu hitung luasnya.
-Pembahasan: Luasnya $\frac12 \times 3 \times 4 + 6 \times 4 + \frac12 \times 2 \times 4 = 34$ m. Hasil 44 m muncul kalau lift dianggap melaju 4 m/s sejak awal.
+Pembahasan: Luasnya $\frac12 \times 3 \times 4 + 6 \times 4 + \frac12 \times 2 \times 4 = 34$ m. Hasil 44 m muncul kalau lift dianggap melaju 4 m/s sejak awal.
 :::
 
 :::cek
-Dua mobil remot berhadapan sejauh 22,5 m. Keduanya mulai dari diam dan saling mendekat dengan percepatan 3 m/s² dan 2 m/s². Keduanya bertemu setelah …
+Dua mobil remot berhadapan sejauh 22,5 m. Keduanya mulai dari diam dan saling mendekat dengan percepatan 3 m/s² dan 2 m/s². Keduanya bertemu setelah …
 
-- [x] 3 s
-- [ ] 2,1 s
-- [ ] 4,5 s
-- [ ] 9 s
+- [x] 3 s
+- [ ] 2,1 s
+- [ ] 4,5 s
+- [ ] 9 s
 
-Petunjuk: Jarak yang ditempuh keduanya berjumlah 22,5 m.
+Petunjuk: Jarak yang ditempuh keduanya berjumlah 22,5 m.
 Pembahasan: Jarak keduanya $\frac12 \times 3 \times t^2 + \frac12 \times 2 \times t^2$, yaitu $2,5t^2$. Dari $2,5t^2 = 22,5$ diperoleh $t^2 = 9$, jadi $t = 3$ s.
 :::
 
 :::cek
-Bola ditendang 25 m/s dengan sudut 53° ke arah dinding sejauh 30 m. Pakai $\sin 53^\circ \approx 0,8$ dan $\cos 53^\circ \approx 0,6$. Bola mengenai dinding pada ketinggian …
+Bola ditendang 25 m/s dengan sudut 53° ke arah dinding sejauh 30 m. Pakai $\sin 53^\circ \approx 0,8$ dan $\cos 53^\circ \approx 0,6$. Bola mengenai dinding pada ketinggian …
 
-- [ ] 60 m
-- [ ] 40 m
-- [x] 20 m
-- [ ] 30 m
+- [ ] 60 m
+- [ ] 40 m
+- [x] 20 m
+- [ ] 30 m
 
 Petunjuk: Cari waktunya dulu dari gerak mendatar.
-Pembahasan: Waktunya $\frac{30}{25 \times 0,6} = 2$ s, jadi tingginya $25 \times 0,8 \times 2 - 5 \times 2^2 = 20$ m. Hasil 40 m muncul kalau gravitasinya lupa dihitung.
+Pembahasan: Waktunya $\frac{30}{25 \times 0,6} = 2$ s, jadi tingginya $25 \times 0,8 \times 2 - 5 \times 2^2 = 20$ m. Hasil 40 m muncul kalau gravitasinya lupa dihitung.
 :::
 
 :::cek
@@ -141,7 +141,7 @@ Jarum menit sebuah jam dinding dua kali lebih panjang daripada jarum jamnya. Per
 - [ ] 12 : 1
 
 Petunjuk: Saat jarum jam berputar sekali, berapa kali jarum menit berputar?
-Pembahasan: Jarum menit berputar 12 kali lebih cepat dan panjangnya 2 kali. Karena $v = \omega r$, kelajuannya $12 \times 2 = 24$ kali, atau 24 : 1.
+Pembahasan: Jarum menit berputar 12 kali lebih cepat dan panjangnya 2 kali. Karena $v = \omega r$, kelajuannya $12 \times 2 = 24$ kali, atau 24 : 1.
 :::
 
 :::cek

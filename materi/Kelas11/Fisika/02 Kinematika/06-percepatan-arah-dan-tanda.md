@@ -24,11 +24,11 @@ meleset: Percepatannya ke bawah. Arah percepatan mengikuti perubahan kecepatanny
 
 ## Simulasi | Empat gabungan arah
 
-:::alat tanda Troli selama 4 detik
+:::alat tanda Troli selama 4 detik
 Ke kanan bernilai positif, ke kiri negatif.
 misi: cepat | Buat troli makin cepat, padahal percepatannya negatif
 misi: lambat | Buat troli melambat, padahal percepatannya positif
-misi: balik | Buat troli berbalik arah tepat setelah 2 detik
+misi: balik | Buat troli berbalik arah tepat setelah 2 detik
 :::
 
 ## Konsep dan contoh | Percepatan adalah perubahan kecepatan
@@ -45,11 +45,11 @@ Yang menentukan makin cepat atau melambat adalah arah keduanya, bukan tanda minu
 
 :::bertahap
 ### Lift berhenti
-Lift naik 3 m/s, lalu berhenti dalam 1,5 s. Berapa percepatannya?
+Lift naik 3 m/s, lalu berhenti dalam 1,5 s. Berapa percepatannya?
 1. Ke atas dianggap positif, jadi $v_1 = 3$ m/s dan $v_2 = 0$.
 2. $a = \frac{0 - 3}{1,5} = -2$ m/s². Tanda minus berarti arahnya ke bawah.
 ### Bola tenis dipukul balik
-Bola datang ke kiri 20 m/s, jadi $v_1 = -20$ m/s. Raket memukulnya ke kanan 25 m/s dalam 0,005 s.
+Bola datang ke kiri 20 m/s, jadi $v_1 = -20$ m/s. Raket memukulnya ke kanan 25 m/s dalam 0,005 s.
 1. Perubahan kecepatannya $25 - (-20) =$ [[45]] m/s.
 2. Percepatannya [[9.000]] m/s² ke kanan.
 ### Percepatan sesaat
@@ -66,17 +66,17 @@ bahas: $a = 4t - 3$. Saat $t = 3$ s nilainya $4 \times 3 - 3 = 9$ m/s².
 Kalau yang diketahui percepatannya, jalannya dibalik: pangkat naik satu, lalu dibagi pangkat barunya. Cara ini disebut **integral**.
 
 :::svg gambar/turunan-integral.svg
-Contohnya memakai kecepatan awal 5 m/s dan posisi awal 1 m.
+Contohnya memakai kecepatan awal 5 m/s dan posisi awal 1 m.
 :::
 
 :::contoh Dari percepatan kembali ke posisi
-Percepatan sebuah roket mainan $a = 12t - 6$. Saat $t = 0$ kecepatannya 5 m/s dan posisinya 1 m, seperti di gambar. Di mana roket itu saat $t = 2$ s?
+Percepatan sebuah roket mainan $a = 12t - 6$. Saat $t = 0$ kecepatannya 5 m/s dan posisinya 1 m, seperti di gambar. Di mana roket itu saat $t = 2$ s?
 
 1. Naikkan pangkatnya: $v = 6t^2 - 6t + 5$. Angka 5 adalah kecepatan awalnya.
 2. Sekali lagi: $x = 2t^3 - 3t^2 + 5t + 1$. Angka 1 adalah posisi awalnya.
 3. Saat $t = 2$ s, posisinya $2 \times 8 - 3 \times 4 + 5 \times 2 + 1 = 15$ m.
 
-Jawaban: 15 m dari titik acuan.
+Jawaban: 15 m dari titik acuan.
 :::
 
 ## Di dunia nyata | Percepatan terasa di badan
@@ -105,7 +105,7 @@ Pembahasan: Geraknya ke kiri dan makin pelan, jadi percepatannya ke kanan. Kanan
 :::
 
 :::cek
-Kecepatan sebuah perahu berubah dari $-6$ m/s menjadi $-14$ m/s dalam 4 s. Pernyataan yang benar adalah …
+Kecepatan sebuah perahu berubah dari $-6$ m/s menjadi $-14$ m/s dalam 4 s. Pernyataan yang benar adalah …
 
 - [ ] Percepatannya $2$ m/s², dan perahu makin cepat
 - [ ] Percepatannya $-2$ m/s², dan perahu melambat
@@ -117,12 +117,12 @@ Pembahasan: $\frac{-14 - (-6)}{4} = -2$ m/s². Kecepatan dan percepatannya sama-
 :::
 
 :::cek
-Percepatan sebuah gerobak $a = 4t$ dalam m/s². Kecepatan awalnya 3 m/s. Kecepatannya saat $t = 3$ s adalah …
+Percepatan sebuah gerobak $a = 4t$ dalam m/s². Kecepatan awalnya 3 m/s. Kecepatannya saat $t = 3$ s adalah …
 
-- [ ] 12 m/s
-- [ ] 15 m/s
-- [ ] 18 m/s
-- [x] 21 m/s
+- [ ] 12 m/s
+- [ ] 15 m/s
+- [ ] 18 m/s
+- [x] 21 m/s
 
 Petunjuk: Cari rumus kecepatan yang turunannya $4t$, lalu tambahkan kecepatan awalnya.
 Pembahasan: $v = 2t^2 + 3$. Saat $t = 3$ s nilainya $2 \times 3^2 + 3 = 21$ m/s.

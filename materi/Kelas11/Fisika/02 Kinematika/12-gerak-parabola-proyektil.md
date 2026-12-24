@@ -23,9 +23,9 @@ meleset: Yang hampir mendatar cepat jatuh. Yang hampir tegak lama di udara, teta
 
 ## Simulasi | Atur sudutnya, siram bunganya
 
-:::alat selang Selang air 10 m/s
+:::alat selang Selang air 10 m/s
 Setiap semprotan meninggalkan satu titik jingga di grafik.
-misi: dua | Siram bunga di 5 m dengan dua sudut yang berbeda
+misi: dua | Siram bunga di 5 m dengan dua sudut yang berbeda
 misi: jauh | Coba minimal tiga sudut, dan temukan yang paling jauh
 misi: puncak | Ikuti satu tetes sampai ke puncaknya, lalu lihat panahnya
 :::
@@ -52,13 +52,13 @@ $$R = \frac{v_0^2\sin 2\theta}{g}$$
 :::
 
 :::bertahap
-### Bola 20 m/s
-Bola ditendang 20 m/s dengan sudut 53° ($\sin 53^\circ \approx 0,8$ dan $\cos 53^\circ \approx 0,6$).
+### Bola 20 m/s
+Bola ditendang 20 m/s dengan sudut 53° ($\sin 53^\circ \approx 0,8$ dan $\cos 53^\circ \approx 0,6$).
 1. Komponennya $v_x = 20 \times 0,6 = 12$ m/s dan ke atas $20 \times 0,8 = 16$ m/s.
-2. Sampai di puncak setelah $\frac{16}{10} = 1,6$ s, jadi di udara selama 3,2 s.
+2. Sampai di puncak setelah $\frac{16}{10} = 1,6$ s, jadi di udara selama 3,2 s.
 3. Tinggi puncaknya $\frac{16^2}{20} = 12,8$ m, dan jaraknya $12 \times 3,2 = 38,4$ m.
-### Bola 15 m/s
-Bola ditendang 15 m/s dengan sudut 37° ($\sin 37^\circ \approx 0,6$ dan $\cos 37^\circ \approx 0,8$).
+### Bola 15 m/s
+Bola ditendang 15 m/s dengan sudut 37° ($\sin 37^\circ \approx 0,6$ dan $\cos 37^\circ \approx 0,8$).
 1. Ke atas $15 \times 0,6 =$ [[9]] m/s dan mendatar $15 \times 0,8 = 12$ m/s.
 2. Waktu di udaranya $2 \times \frac{9}{10} =$ [[1,8]] s.
 3. Jaraknya $12 \times 1,8 =$ [[21,6]] m.
@@ -86,12 +86,12 @@ Menurut buku halaman 53, lintasan bola basket berbentuk parabola karena bolanya 
 ## Cek | Uji pemahamanmu
 
 :::cek
-Bola ditendang 14 m/s dengan sudut 60°. Kelajuannya di titik tertinggi adalah … ($\cos 60^\circ = 0,5$)
+Bola ditendang 14 m/s dengan sudut 60°. Kelajuannya di titik tertinggi adalah … ($\cos 60^\circ = 0,5$)
 
 - [ ] 0
-- [ ] 10 m/s
-- [ ] 14 m/s
-- [x] 7 m/s
+- [ ] 10 m/s
+- [ ] 14 m/s
+- [x] 7 m/s
 
 Petunjuk: Di puncak hanya kecepatan tegaknya yang nol.
 Pembahasan: Yang tersisa kecepatan mendatarnya, $14 \times 0,5 = 7$ m/s.

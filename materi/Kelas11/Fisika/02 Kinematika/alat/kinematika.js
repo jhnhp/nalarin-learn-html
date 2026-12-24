@@ -13,7 +13,7 @@
   const warna = (w, lain = '') => `style="fill:${w};${lain}"`, bulat = (x, y, w, r = 6) => `<circle cx="${r1(x)}" cy="${r1(y)}" r="${r}" fill="${w}" stroke="var(--surface)" stroke-width="2"/>`;
   const garis = (d, w, tebal = 2, a = '') => `<path d="${d}" fill="none" stroke="${w}" stroke-width="${tebal}" ${a}/>`;
   // "Δr = −300î + 400ĵ" dan "30 km/jam" pindah baris bersama-sama, tidak patah di tengahnya
-  const rapat = t => t.replace(/ ([=≈+−×:]) /g, '\u00a0$1\u00a0').replace(/(\d) (m|km|cm|s|jam|menit|detik|petak)\b/g, '$1\u00a0$2');
+  const rapat = t => t.replace(/ ([=≈+−×:]) /g, '\u00a0$1\u00a0').replace(/(\d) (m|km|cm|s|jam|menit|detik|petak|rad|rpm|kali|putaran|gigi)\b/g, '$1\u00a0$2');
   const kabar = isi => { const k = el('<div class="kabar" aria-live="polite"></div>'); isi.appendChild(k); return (t, jenis = '') => { k.className = 'kabar ' + jenis; k.innerHTML = rapat(t); }; };
   const kendali = isi => { const k = el('<div class="geser"></div>'); isi.appendChild(k); return k; };
   const deret = (isi, ...T) => { const d = el(`<div class="deret">${T.map(([t]) => `<button type="button" class="btn sm">${t}</button>`).join('')}</div>`); isi.appendChild(d); T.forEach(([, fn], i) => { d.children[i].onclick = fn; }); return [...d.children]; };
@@ -177,7 +177,7 @@
   buat('gapeka', isi => {
     const MERAH = '#dc3d32', KUNING = '#cf8f00', s = bidang(isi, 340, 'Jalur kereta sepanjang 30 kilometer dengan satu stasiun di kilometer 18. Di bawahnya grafik posisi kedua kereta terhadap waktu'), k = kendali(isi);
     const v = geser(k, 'Kelajuan kereta kuning', [40, 120, 10, 60], x => x + ' km/jam', () => siap()), b = geser(k, 'Kereta kuning berangkat', [0, 20, 1, 0], x => 'menit ke-' + x, () => siap()); let henti = () => {}; deret(isi, ['Jalankan', () => mulai()]);
-    const angka = hasil(isi, ['Bertemu di menit ke', 'Bertemu di km']), kata = kabar(isi), g = kisi({cx: 46, cy: 314, ux: 9.6, uy: 6.8, x: [0, 30], y: [0, 30], lx: 5, ly: 6, nx: '', ny: 'km'}), X = x => 34 + x * 9.8;
+    const angka = hasil(isi, ['Menit bertemu', 'Km bertemu']), kata = kabar(isi), g = kisi({cx: 46, cy: 314, ux: 9.6, uy: 6.8, x: [0, 30], y: [0, 30], lx: 5, ly: 6, nx: '', ny: 'km'}), X = x => 34 + x * 9.8;
     const kuning = t => 30 - Math.max(0, t - b.v) * v.v / 60, temu = () => { const u = v.v / 60, t = (30 + u * b.v) / (1 + u); return {t, x: t}; };
     function gambarkan(t, jadi){
       const {t: T, x} = temu(), pas = Math.abs(x - 18) < 1e-6, p = kuning(t), sp = pas && Math.abs(p - 18) < 3.4 ? 14 * Math.min(1, (3.4 - Math.abs(p - 18)) / 1.2) : 0;
@@ -251,7 +251,7 @@
     const s = bidang(isi, 318, 'Mobil dan motor di jalan yang sama, dan grafik posisi keduanya terhadap waktu'), [, atas] = lapis(s, gambar('jalan-samping', 0, -16, 360, 96)), k = kendali(isi), v = geser(k, 'Kelajuan mobil (tetap)', [6, 16, 2, 16], x => x + ' m/s', () => siap()), a = geser(k, 'Percepatan motor', [2, 4, .5, 2], x => desimal(x) + ' m/s²', () => siap()); let henti = () => {}, coba = [];
     deret(isi, ['Jalankan', () => mulai()]); const angka = hasil(isi, ['Waktu menyusul', 'Kelajuan motor']), kata = kabar(isi), g = kisi({cx: 40, cy: 274, ux: 18.4, uy: .62, x: [0, 16], y: [0, 260], lx: 2, ly: 50, ny: 'x (m)'});
     function gambarkan(t){
-      const T = 2 * v.v / a.v, L = v.v * T, X = x => 40 + x / L * 262, p = v.v * t, q = a.v * t * t / 2; atas.innerHTML = gambar('mobil', X(p) - 26, 40, 52, 26) + gambar('motor-samping', X(q) - 19, 31, 38, 41.2) + g.o + g.label + g.kurva(u => v.v * u, D, 0, T, 'stroke-dasharray="2 6" stroke-linecap="round" opacity=".6"', 2) + g.kurva(u => a.v * u * u / 2, R, 0, T, 'stroke-dasharray="2 6" stroke-linecap="round" opacity=".6"', 2) + (t ? g.kurva(u => v.v * u, D, 0, t) + g.kurva(u => a.v * u * u / 2, R, 0, t) : '') + g.titik(t, p, D) + g.titik(t, q, R) + `<circle cx="110" cy="308" r="6" fill="${D}"/><circle cx="196" cy="308" r="6" fill="${R}"/>` + teks(121, 313, 'mobil', 'style="text-anchor:start"') + teks(207, 313, 'motor', 'style="text-anchor:start"');
+      const T = 2 * v.v / a.v, L = v.v * T, X = x => 40 + x / L * 262, p = v.v * t, q = a.v * t * t / 2; atas.innerHTML = gambar('mobil', X(p) - 26, 40, 52, 26) + gambar('motor-samping', X(q) - 16, 37.2, 32, 34.7) + g.o + g.label + g.kurva(u => v.v * u, D, 0, T, 'stroke-dasharray="2 6" stroke-linecap="round" opacity=".6"', 2) + g.kurva(u => a.v * u * u / 2, R, 0, T, 'stroke-dasharray="2 6" stroke-linecap="round" opacity=".6"', 2) + (t ? g.kurva(u => v.v * u, D, 0, t) + g.kurva(u => a.v * u * u / 2, R, 0, t) : '') + g.titik(t, p, D) + g.titik(t, q, R) + `<circle cx="110" cy="308" r="6" fill="${D}"/><circle cx="196" cy="308" r="6" fill="${R}"/>` + teks(121, 313, 'mobil', 'style="text-anchor:start"') + teks(207, 313, 'motor', 'style="text-anchor:start"');
     }
     const siap = () => { henti(); gambarkan(0); angka('…', '…'); kata('Motor mulai bergerak dari diam tepat saat mobil lewat di sampingnya.'); lapor(isi, {}); };
     function mulai(){

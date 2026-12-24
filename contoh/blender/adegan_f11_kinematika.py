@@ -109,7 +109,7 @@ def f11kin_tol_samping():
 def f11kin_mobil():
     """Mobil dari samping, 60 x 30, menghadap ke kanan; bannya menyentuh tepi bawah y = 28."""
     from adegan_gerak import mobil
-    mobil(0, _di(0, 28, 30)[1], '#e0722f', 1.36); return _selesai(6, 7)
+    mobil(0, _di(0, 28, 30)[1], '#2f6fd6', 1.36); return _selesai(6, 7)
 
 # ---------- pelajaran 3: gerak relatif ----------
 def _pesawat(pos, putar=0, s=1, w='#2f62d9'):
@@ -309,7 +309,7 @@ def f11kin_jalan_samping():
     d = mat('semak kecil', '#5f9f4c', .9, benjol=.8, frek=6, jarak=.1); [bola(.42, (x + a, 5.0, z + .32), d, (1.15, 1, .85), 24, goyang=.2) for x in (-12.0, -2.8, 2.7, 6.8, 12.0, 16.2) for a in (-.3, .32)]; return _selesai(36, 7)
 def f11kin_motor():
     """Motor dan pengendaranya dari samping, 48 x 52, menghadap ke kanan; bannya menyentuh y = 50."""
-    _ojek((0, 0, _di(0, 50, 52)[1]), 0, 1.06, '#2f62d9', '#d9372e'); return _selesai(4.8, 6)
+    _ojek((0, 0, _di(0, 50, 52)[1]), 0, 1.06, '#b39af0', '#7a3fe0'); return _selesai(4.8, 6)
 
 # ---------- pelajaran 10: gerak vertikal ----------
 LEMPAR = dict(leher=(-.08, 2.0), tunduk=-.02, siku=((.8, 1.12), (-.2, .95)), tangan=((1.75, 1.6), (.05, .05)), lutut=((.22, -1.02), (-.2, -1.02)), kaki=((.3, -2.1), (-.4, -2.05)))

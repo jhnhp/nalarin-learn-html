@@ -14,7 +14,7 @@ skrip: kinematika
 Mobil tidak bisa langsung berhenti. Pengemudi perlu waktu untuk bereaksi, lalu rem perlu jarak untuk bekerja.
 
 :::tebak kali-pengereman
-Kelajuan mobil naik dari 30 ke 60 km/jam. Jarak pengeremannya menjadi berapa kali?
+Kelajuan mobil naik dari 30 ke 60 km/jam. Jarak pengeremannya menjadi berapa kali?
 - Dua kali
 - Tiga kali
 - * Empat kali
@@ -24,11 +24,11 @@ meleset: Jawabannya empat kali. Bandingkan sendiri di simulasi.
 
 ## Simulasi | Sempatkah berhenti?
 
-:::alat jarak-henti Bola 35 m di depan mobil
+:::alat jarak-henti Bola 35 m di depan mobil
 Tebak dulu, lalu munculkan bolanya. Catatan percobaanmu ada di tabel.
-misi: dua | Bandingkan jarak pengereman di 30 dan 60 km/jam pada jalan yang sama
-misi: reaksi | Berhenti sebelum bola dari 60 km/jam di jalan kering
-misi: hujan | Jalan basah, waktu reaksi 1 s. Cari kelajuan tertinggi yang masih aman
+misi: dua | Bandingkan jarak pengereman di 30 dan 60 km/jam pada jalan yang sama
+misi: reaksi | Berhenti sebelum bola dari 60 km/jam di jalan kering
+misi: hujan | Jalan basah, waktu reaksi 1 s. Cari kelajuan tertinggi yang masih aman
 :::
 
 ## Konsep dan contoh | Dua tahap berhenti
@@ -45,27 +45,27 @@ $$s_{\text{henti}} = v_0 t_r + \frac{v_0^2}{2a}$$
 
 :::bertahap
 ### Motor di depan zebra cross
-Motor melaju 36 km/jam. Waktu reaksinya 1,2 s dan perlambatannya 4 m/s². Berapa jarak hentinya?
+Motor melaju 36 km/jam. Waktu reaksinya 1,2 s dan perlambatannya 4 m/s². Berapa jarak hentinya?
 1. Kelajuannya $36 : 3,6 = 10$ m/s.
 2. Jarak reaksinya $10 \times 1,2 = 12$ m.
-3. Jarak pengeremannya $\frac{10^2}{2 \times 4} = 12,5$ m, jadi seluruhnya 24,5 m.
+3. Jarak pengeremannya $\frac{10^2}{2 \times 4} = 12,5$ m, jadi seluruhnya 24,5 m.
 ### Menyusul truk
-Truk melaju tetap 14 m/s. Saat truk lewat, sebuah mobil mulai bergerak dari diam dengan percepatan 4 m/s².
+Truk melaju tetap 14 m/s. Saat truk lewat, sebuah mobil mulai bergerak dari diam dengan percepatan 4 m/s².
 1. Mobil menyusul saat $14t = 2t^2$, jadi $t =$ [[7]] s.
 2. Jaraknya [[98]] m dari tempat mobil mulai bergerak.
 3. Kelajuan mobil saat itu $4 \times 7 =$ [[28]] m/s.
 ### Saling mendekat
-Dua mobil mainan berjarak 60 m dan bergerak saling mendekat. Yang satu melaju tetap 4 m/s. Yang lain mulai dari diam dengan percepatan 2 m/s². Setelah berapa detik keduanya bertemu?
+Dua mobil mainan berjarak 60 m dan bergerak saling mendekat. Yang satu melaju tetap 4 m/s. Yang lain mulai dari diam dengan percepatan 2 m/s². Setelah berapa detik keduanya bertemu?
 jawab: 6
 satuan: s
 keliru: 15 | Itu waktu mobil pertama sendirian. Mobil kedua juga mendekat.
 keliru: 10 | Mobil kedua makin cepat, jadi jaraknya $t^2$, bukan $2t$.
-bahas: Jumlah jarak keduanya 60 m, jadi $4t + t^2 = 60$. Kalau $t = 6$ s, jumlahnya $24 + 36 = 60$ m.
+bahas: Jumlah jarak keduanya 60 m, jadi $4t + t^2 = 60$. Kalau $t = 6$ s, jumlahnya $24 + 36 = 60$ m.
 :::
 
 :::alat kejar Motor menyusul mobil
 Kedua kendaraan bertemu saat kedua grafiknya berpotongan.
-misi: delapan | Buat motor menyusul tepat setelah 8 detik
+misi: delapan | Buat motor menyusul tepat setelah 8 detik
 misi: dua | Coba dua pengaturan. Saat menyusul, berapa kali kelajuan mobil?
 :::
 
@@ -81,7 +81,7 @@ ikon: jam
 Di jalan tol, [jarak aman](https://oto.detik.com/tips-and-tricks-mobil/d-7333372/pahami-rumus-3-detik-di-jalan-tol-untuk-mencegah-tabrakan-beruntun) dihitung dengan waktu. Saat mobil di depan melewati sebuah tiang, kamu baru boleh melewatinya tiga detik kemudian.
 ### Kaget menambah jarak
 ikon: jantung
-Pengemudi yang sudah waspada mengerem dalam [sekitar 0,7 detik](https://visualexpert.com/Resources/reactiontime.html). Yang kaget perlu sekitar 1,5 detik, jadi mobilnya melaju lebih jauh sebelum rem bekerja.
+Pengemudi yang sudah waspada mengerem dalam [sekitar 0,7 detik](https://visualexpert.com/Resources/reactiontime.html). Yang kaget perlu sekitar 1,5 detik, jadi mobilnya melaju lebih jauh sebelum rem bekerja.
 :::
 
 ## Cek | Uji pemahamanmu
@@ -99,12 +99,12 @@ Pembahasan: Jarak reaksi adalah kelajuan dikali waktu reaksi, jadi ikut bertamba
 :::
 
 :::cek
-Mobil dengan kelajuan 24 m/s berhenti setelah mengerem sejauh 48 m. Perlambatannya …
+Mobil dengan kelajuan 24 m/s berhenti setelah mengerem sejauh 48 m. Perlambatannya …
 
-- [x] 6 m/s²
-- [ ] 12 m/s²
-- [ ] 2 m/s²
-- [ ] 0,5 m/s²
+- [x] 6 m/s²
+- [ ] 12 m/s²
+- [ ] 2 m/s²
+- [ ] 0,5 m/s²
 
 Petunjuk: Waktunya tidak diketahui, jadi pakai $v^2 = v_0^2 + 2a\,\Delta x$.
 Pembahasan: $\frac{24^2}{2 \times 48} = 6$ m/s².

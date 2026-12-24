@@ -25,10 +25,10 @@ meleset: Waktu putarannya memang sama. Tetapi lingkaran kuda kuning lebih panjan
 ## Simulasi | Putar komidinya
 
 :::alat korsel Komidi putar dari atas
-Kuda putih selalu 2 m dari pusatnya. Angka di tabel dibulatkan.
+Kuda putih selalu 2 m dari pusatnya. Angka di tabel dibulatkan.
 misi: sekali | Putar sekali penuh, dan lihat kuda mana yang kembali lebih dulu
 misi: dua | Buat kuda kuning dua kali lebih kencang daripada kuda putih
-misi: empat | Jadikan percepatan kuda putih 4 kali semula
+misi: empat | Jadikan percepatan kuda putih 4 kali semula
 :::
 
 ## Konsep dan contoh | Sudutnya sama, kelajuannya berbeda
@@ -61,17 +61,17 @@ $$a_s = \omega^2 r$$
 
 :::bertahap
 ### Motor di tikungan
-Motor melaju 54 km/jam di tikungan berjari-jari 50 m.
+Motor melaju 54 km/jam di tikungan berjari-jari 50 m.
 1. Kelajuannya $\frac{54.000}{3.600} = 15$ m/s.
 2. Kecepatan sudutnya $\frac{15}{50} = 0,3$ rad/s.
 3. Percepatannya $\frac{15^2}{50} = 4,5$ m/s², ke pusat tikungan.
 ### Kipas angin
-Baling-baling kipas berputar 300 kali per menit.
+Baling-baling kipas berputar 300 kali per menit.
 1. Frekuensinya $\frac{300}{60} =$ [[5]] Hz.
 2. Waktu satu putarannya $\frac15 =$ [[0,2]] s.
 3. Kecepatan sudutnya $2\pi \times 5 =$ [[10]] $\pi$ rad/s.
 ### Kincir air
-Kincir air berjari-jari 2,1 m berputar sekali setiap 6,6 s. Dengan $\pi \approx \frac{22}{7}$, berapa kelajuan ujung bilahnya?
+Kincir air berjari-jari 2,1 m berputar sekali setiap 6,6 s. Dengan $\pi \approx \frac{22}{7}$, berapa kelajuan ujung bilahnya?
 jawab: 2
 satuan: m/s
 keliru: 1 | Keliling lingkaran $2\pi r$, bukan $\pi r$.
@@ -84,13 +84,13 @@ bahas: Kelilingnya $2 \times \frac{22}{7} \times 2,1 = 13,2$ m, jadi kelajuannya
 :::nyata
 ### Berdiri di khatulistiwa
 ikon: globe
-Permukaan bumi di khatulistiwa bergerak kira-kira [1.670 km/jam](https://space.com/33527-how-fast-is-earth-moving.html). Kita tidak merasakannya, karena percepatan ke pusatnya hanya sekitar 0,03 m/s².
+Permukaan bumi di khatulistiwa bergerak kira-kira [1.670 km/jam](https://space.com/33527-how-fast-is-earth-moving.html). Kita tidak merasakannya, karena percepatan ke pusatnya hanya sekitar 0,03 m/s².
 :::
 
 ## Cek | Uji pemahamanmu
 
 :::cek
-Mobil memutari bundaran dengan kelajuan tetap 30 km/jam. Percepatannya …
+Mobil memutari bundaran dengan kelajuan tetap 30 km/jam. Percepatannya …
 
 - [ ] nol, karena kelajuannya tetap
 - [ ] ke depan, searah kecepatannya
@@ -102,19 +102,19 @@ Pembahasan: Arah kecepatannya terus berbelok ke dalam, jadi percepatannya mengar
 :::
 
 :::cek
-Jarum detik bergerak selama 20 detik. Sudut yang ditempuhnya adalah …
+Jarum detik bergerak selama 20 detik. Sudut yang ditempuhnya adalah …
 
 - [x] $\frac{2\pi}{3}$ rad
 - [ ] $\frac{\pi}{3}$ rad
 - [ ] $\frac{3\pi}{2}$ rad
 - [ ] $20\pi$ rad
 
-Petunjuk: Berapa bagian putaran yang ditempuhnya dalam 20 detik?
+Petunjuk: Berapa bagian putaran yang ditempuhnya dalam 20 detik?
 Pembahasan: $\frac{20}{60} = \frac13$ putaran, jadi sudutnya $\frac13 \times 2\pi = \frac{2\pi}{3}$ rad.
 :::
 
 :::cek
-Dua anak duduk di komidi putar, 2 m dan 3 m dari pusatnya. Perbandingan percepatan sentripetal mereka adalah …
+Dua anak duduk di komidi putar, 2 m dan 3 m dari pusatnya. Perbandingan percepatan sentripetal mereka adalah …
 
 - [ ] 1 : 1
 - [x] 2 : 3

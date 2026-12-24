@@ -22,7 +22,7 @@ Terhadap ban di bawah kakinya, si kakak berjalan biasa saja. Terhadap lantai, ia
 ## Tebak dulu | Kereta sebelah
 
 :::tebak tampak-mundur
-Keretamu melaju 20 m/s ke kanan. Di rel sebelah, kereta lain melaju 12 m/s, juga ke kanan. Dari jendelamu, kereta itu tampak …
+Keretamu melaju 20 m/s ke kanan. Di rel sebelah, kereta lain melaju 12 m/s, juga ke kanan. Dari jendelamu, kereta itu tampak …
 - maju pelan ke kanan
 - * mundur ke kiri
 - diam
@@ -36,7 +36,7 @@ meleset: Keretamu menyusulnya, jadi di jendelamu ia bergeser ke kiri. Lihat dari
 Pilih pengamatnya, atur kecepatan kedua kereta, lalu jalankan.
 misi: mundur | Kedua kereta melaju ke kanan, tetapi dari kereta merah, yang kuning tampak mundur
 misi: diam | Kedua kereta melaju, tetapi dari salah satunya kereta lain tampak diam
-misi: lima | Dari kereta merah, buat kereta kuning tampak melaju 50 m/s ke kiri
+misi: lima | Dari kereta merah, buat kereta kuning tampak melaju 50 m/s ke kiri
 :::
 
 ## Konsep dan contoh | Kurangi dengan kecepatan pengamat
@@ -57,16 +57,16 @@ Di *travelator* yang diketahui kebalikannya, yaitu kecepatan terhadap ban. Tamba
 
 :::bertahap
 ### Berpapasan
-Di jalan dua arah, motor A melaju 13 m/s ke utara dan motor B 11 m/s ke selatan. Berapa kecepatan B menurut pengendara A?
+Di jalan dua arah, motor A melaju 13 m/s ke utara dan motor B 11 m/s ke selatan. Berapa kecepatan B menurut pengendara A?
 1. Ambil utara positif, jadi $v_A = 13$ dan $v_B = -11$.
 2. $v_{BA} = -11 - 13 = -24$ m/s
-3. Bagi pengendara A, motor B melaju 24 m/s ke selatan.
+3. Bagi pengendara A, motor B melaju 24 m/s ke selatan.
 ### Di travelator
-*Travelator* sepanjang 45 m bergerak 0,7 m/s. Kamu melangkah 1,1 m/s terhadap ban, searah geraknya.
+*Travelator* sepanjang 45 m bergerak 0,7 m/s. Kamu melangkah 1,1 m/s terhadap ban, searah geraknya.
 1. Terhadap lantai, kecepatanmu $1,1 + 0,7 =$ [[1,8]] m/s.
 2. Kamu sampai di ujung dalam $45 : 1,8 =$ [[25]] s.
 ### Menyusul truk
-Motor melaju 22 m/s, 144 m di belakang truk yang melaju 14 m/s ke arah yang sama. Berapa lama sampai motor itu menyusul?
+Motor melaju 22 m/s, 144 m di belakang truk yang melaju 14 m/s ke arah yang sama. Berapa lama sampai motor itu menyusul?
 jawab: 18
 satuan: s
 keliru: 4 | Keduanya searah, jadi kecepatannya dikurangkan, bukan ditambah.
@@ -78,7 +78,7 @@ Kalau kamu berjalan melawan arah *travelator*, salah satu kecepatannya negatif. 
 :::
 
 :::info Catatan buku
-Di Gambar 2.12 bagian c (halaman 37), pesawat melaju 800 km/jam melawan angin 40 km/jam. Kecepatannya terhadap tanah tertulis 660 km/jam, seharusnya $800 - 40 = 760$ km/jam.
+Di Gambar 2.12 bagian c (halaman 37), pesawat melaju 800 km/jam melawan angin 40 km/jam. Kecepatannya terhadap tanah tertulis 660 km/jam, seharusnya $800 - 40 = 760$ km/jam.
 :::
 
 ## Di dunia nyata | Relatif di sekitarmu
@@ -89,43 +89,43 @@ ikon: dorong
 Saat kereta di sebelahmu mulai berjalan, kamu bisa merasa [keretamulah yang bergerak](https://pmc.ncbi.nlm.nih.gov/articles/PMC10090874/) ke arah sebaliknya. Matamu hanya menangkap gerak relatif.
 ### Terbang ke timur lebih cepat
 ikon: awan-matahari
-Hong Kong ke Los Angeles 13 jam 10 menit, tetapi [pulangnya 15 jam 30 menit](https://www.cathaypacific.com/cx/en_SG/inspiration/cathay-stories/why-its-faster-flying-east.html). Angin di ketinggian bertiup ke timur, jadi mendorong pesawat saat berangkat dan menahannya saat pulang.
+Hong Kong ke Los Angeles 13 jam 10 menit, tetapi [pulangnya 15 jam 30 menit](https://www.cathaypacific.com/cx/en_SG/inspiration/cathay-stories/why-its-faster-flying-east.html). Angin di ketinggian bertiup ke timur, jadi mendorong pesawat saat berangkat dan menahannya saat pulang.
 :::
 
 ## Cek | Uji pemahamanmu
 
 :::cek
-Mobil P melaju 25 m/s dan mobil Q melaju 18 m/s, keduanya ke utara. Kecepatan Q menurut penumpang P adalah …
+Mobil P melaju 25 m/s dan mobil Q melaju 18 m/s, keduanya ke utara. Kecepatan Q menurut penumpang P adalah …
 
-- [ ] 43 m/s ke utara
-- [ ] 7 m/s ke utara
-- [ ] 43 m/s ke selatan
-- [x] 7 m/s ke selatan
+- [ ] 43 m/s ke utara
+- [ ] 7 m/s ke utara
+- [ ] 43 m/s ke selatan
+- [x] 7 m/s ke selatan
 
 Petunjuk: Kurangkan kecepatan pengamatnya.
 Pembahasan: Dengan utara positif, $18 - 25 = -7$ m/s. Tanda negatif berarti ke selatan, jadi Q tampak tertinggal.
 :::
 
 :::cek
-Kamu duduk di bus yang melaju 14 m/s. Dari jendela, sebuah pohon di tepi jalan tampak …
+Kamu duduk di bus yang melaju 14 m/s. Dari jendela, sebuah pohon di tepi jalan tampak …
 
 - [ ] diam
-- [x] bergerak 14 m/s ke belakang bus
-- [ ] bergerak 14 m/s ke depan bus
-- [ ] bergerak 28 m/s ke belakang bus
+- [x] bergerak 14 m/s ke belakang bus
+- [ ] bergerak 14 m/s ke depan bus
+- [ ] bergerak 28 m/s ke belakang bus
 
 Petunjuk: Kecepatan pohon terhadap tanah nol.
 Pembahasan: Dengan arah bus positif, $0 - 14 = -14$ m/s. Pohon itu tampak bergerak ke belakang secepat busnya maju.
 :::
 
 :::cek
-Eskalator membawa orang yang diam ke lantai atas dalam 30 s. Panjangnya 12 m. Kalau orang itu juga menaiki anak tangganya dengan 0,6 m/s terhadap eskalator, waktunya menjadi …
+Eskalator membawa orang yang diam ke lantai atas dalam 30 s. Panjangnya 12 m. Kalau orang itu juga menaiki anak tangganya dengan 0,6 m/s terhadap eskalator, waktunya menjadi …
 
-- [x] 12 s
-- [ ] 20 s
-- [ ] 15 s
-- [ ] 60 s
+- [x] 12 s
+- [ ] 20 s
+- [ ] 15 s
+- [ ] 60 s
 
 Petunjuk: Cari dulu kecepatan eskalatornya.
-Pembahasan: Eskalator bergerak $\frac{12}{30} = 0,4$ m/s. Kecepatan totalnya $0,4 + 0,6 = 1$ m/s, jadi waktunya $\frac{12}{1} = 12$ s. Waktu 20 s lupa menghitung gerak eskalatornya.
+Pembahasan: Eskalator bergerak $\frac{12}{30} = 0,4$ m/s. Kecepatan totalnya $0,4 + 0,6 = 1$ m/s, jadi waktunya $\frac{12}{1} = 12$ s. Waktu 20 s lupa menghitung gerak eskalatornya.
 :::

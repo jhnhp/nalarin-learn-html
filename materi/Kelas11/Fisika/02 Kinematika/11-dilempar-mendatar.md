@@ -41,10 +41,10 @@ Bukunya dicetak di Belanda, karena karya Galileo dilarang terbit di Italia. Isin
 ## Simulasi | Sentil koinnya
 
 :::alat dua-koin Dua koin, satu meja
-Jejak kedua koin ditinggalkan setiap 0,1 detik.
+Jejak kedua koin ditinggalkan setiap 0,1 detik.
 misi: sama | Sentil dua kali dengan kelajuan berbeda dari meja yang sama, dan bandingkan waktunya
-misi: piring | Daratkan koin emas di piring dari meja 0,8 m
-misi: tinggi | Daratkan juga dari meja 1,25 m
+misi: piring | Daratkan koin emas di piring dari meja 0,8 m
+misi: tinggi | Daratkan juga dari meja 1,25 m
 :::
 
 ## Konsep dan contoh | Dua gerak sekaligus
@@ -65,16 +65,16 @@ Waktu $t$ sama untuk kedua gerak. Karena itu, biasanya waktu jatuhnya dihitung l
 
 :::bertahap
 ### Koin dari meja
-Koin disentil 1,5 m/s dari meja setinggi 0,8 m. Di mana koin itu mendarat?
+Koin disentil 1,5 m/s dari meja setinggi 0,8 m. Di mana koin itu mendarat?
 1. Waktu jatuhnya $t = \sqrt{\frac{2 \times 0,8}{10}} = 0,4$ s.
 2. Jarak mendatarnya $x = 1,5 \times 0,4 = 0,6$ m.
 ### Karung dari helikopter
-Helikopter terbang mendatar 16 m/s di ketinggian 45 m, lalu melepas karung beras.
+Helikopter terbang mendatar 16 m/s di ketinggian 45 m, lalu melepas karung beras.
 1. Waktu jatuhnya $\sqrt{\frac{2 \times 45}{10}} =$ [[3]] s.
 2. Jarak mendatarnya $16 \times 3 =$ [[48]] m.
 3. Saat tiba $v_y = 30$ m/s, jadi kelajuannya $\sqrt{16^2 + 30^2} =$ [[34]] m/s.
 ### Lompatan kucing
-Kucing melompat mendatar dari tembok setinggi 2,45 m, dan mendarat 2,1 m dari kaki tembok. Berapa kelajuan lompatannya?
+Kucing melompat mendatar dari tembok setinggi 2,45 m, dan mendarat 2,1 m dari kaki tembok. Berapa kelajuan lompatannya?
 jawab: 3
 satuan: m/s
 keliru: 0,7 | Itu waktu jatuhnya dalam detik. Pakai waktu itu untuk mencari kelajuannya.
@@ -108,25 +108,25 @@ Pembahasan: Setelah lepas, yang bekerja hanya gravitasi. Kecepatan mendatarnya t
 :::
 
 :::cek
-Air keluar mendatar 4 m/s dari ujung pipa setinggi 1,8 m. Air itu jatuh sejauh … dari ujung pipa.
+Air keluar mendatar 4 m/s dari ujung pipa setinggi 1,8 m. Air itu jatuh sejauh … dari ujung pipa.
 
-- [x] 2,4 m
-- [ ] 7,2 m
-- [ ] 1,44 m
-- [ ] 6,7 m
+- [x] 2,4 m
+- [ ] 7,2 m
+- [ ] 1,44 m
+- [ ] 6,7 m
 
 Petunjuk: Cari dulu waktu jatuhnya dari ketinggian pipa.
 Pembahasan: Waktu jatuhnya $\sqrt{\frac{2 \times 1,8}{10}} = 0,6$ s, jadi jaraknya $4 \times 0,6 = 2,4$ m.
 :::
 
 :::cek
-Kelajuan sentilannya tetap, tetapi mejanya dibuat 4 kali lebih tinggi. Jarak mendarat koinnya menjadi …
+Kelajuan sentilannya tetap, tetapi mejanya dibuat 4 kali lebih tinggi. Jarak mendarat koinnya menjadi …
 
-- [ ] 4 kali
-- [x] 2 kali
-- [ ] 16 kali
+- [ ] 4 kali
+- [x] 2 kali
+- [ ] 16 kali
 - [ ] tetap sama
 
 Petunjuk: Waktu jatuhnya sebanding dengan akar ketinggiannya.
-Pembahasan: Waktu jatuhnya menjadi $\sqrt{4} = 2$ kali. Kelajuan mendatarnya tetap, jadi jaraknya juga 2 kali.
+Pembahasan: Waktu jatuhnya menjadi $\sqrt{4} = 2$ kali. Kelajuan mendatarnya tetap, jadi jaraknya juga 2 kali.
 :::
