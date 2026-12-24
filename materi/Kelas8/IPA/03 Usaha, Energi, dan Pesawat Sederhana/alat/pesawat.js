@@ -108,4 +108,40 @@
     siap();
   });
   misi('tuas', {ringan: k => k.ringan, dua: k => k.dua, tiga: k => k.tiga});
+
+  /* ---------- 3. golong: apa yang ada di tengah? ----------
+     Sembilan alat muncul bergantian. Titiknya dalam satuan kotak 240 x 180 di lembar alat-tuas; alat yang diremas punya dua titik kuasa. */
+  buat('golong', isi => {
+    const ALAT = [['Jungkat-jungkit', 1, 0, [[120, 119]], [[32, 98]], [[210, 127]], 'penyangga di tengahnya', 'anak yang naik', 'anak yang turun'],
+      ['Pemecah kemiri', 3, 1, [[24, 91]], [[68, 90]], [[176, 60], [176, 122]], 'engsel di ujungnya', 'kemirinya', 'gagang yang kamu remas'],
+      ['Sapu', 6, 2, [[181, 18]], [[69, 172]], [[150, 65]], 'tangan atas yang diam', 'ujung sapu yang mendorong daun', 'tangan bawah yang mengayun'],
+      ['Tang', 0, 0, [[88, 91]], [[41, 91]], [[165, 56], [165, 124]], 'porosnya', 'mur yang dijepit', 'gagang yang kamu remas'],
+      ['Joran', 8, 2, [[213, 150]], [[23, 34]], [[167, 118]], 'pangkal joran yang ditahan satu tangan', 'ujung joran, tempat ikannya tergantung', 'tangan lain yang menarik ke atas'],
+      ['Pembuka botol', 4, 1, [[74, 68]], [[96, 78]], [[197, 25]], 'ujung alat yang menekan bagian tengah tutup', 'tepi tutup yang terangkat', 'tangan yang mengangkat gagang'],
+      ['Palu pencabut paku', 2, 0, [[150, 149]], [[73, 100]], [[148, 45]], 'kepala palu yang menempel di papan', 'paku yang dicabut', 'tangan yang menarik gagang', 'Ikuti badan palunya dari paku sampai tangan. Huruf mana yang kamu lewati?'],
+      ['Penjepit gorengan', 7, 2, [[17, 90]], [[210, 90]], [[136, 57], [136, 124]], 'ujung yang menyatu', 'gorengan yang dijepit', 'bagian yang ditekan jarimu'],
+      ['Pemotong kertas', 5, 1, [[23, 136]], [[110, 123]], [[208, 84]], 'engsel di ujung pisaunya', 'kertas yang dipotong', 'gagang yang kamu tekan']];
+    const H = ['T', 'B', 'K'], NAMA = ['Tumpu', 'Beban', 'Kuasa'], URUT = ['pertama', 'kedua', 'ketiga'], WARNA = ['var(--ink)', 'var(--w-j)', 'var(--w-d)'], Q = 1.3, foto = (k, x, y, w) => potong('alat-tuas', 720, 540, k % 3 * 240, Math.floor(k / 3) * 180, 240, 180, x, y, w);
+    let nomor = 0, langkah = 0, tahu = []; const jadi = [[], [], []], tanya = el('<p style="margin:0 0 10px;font-weight:700"></p>'); isi.appendChild(tanya);
+    const s = bidang(isi, 296, 'Gambar sebuah alat dengan tiga titik bernomor.'), pilihan = el('<div class="deret"></div>'); isi.appendChild(pilihan); const kata = kabar(isi), rak = el('<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px"></div>'); isi.appendChild(rak);
+    const kini = () => ALAT[nomor], titik = t => kini()[3 + t], P = ([x, y]) => [24 + Q * x, 4 + Q * y], jauh = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+    // nomor titik dari kiri ke kanan: urutan()[0] = titik apa yang bernomor 1
+    const urutan = () => [0, 1, 2].sort((a, b) => titik(a)[0][0] - titik(b)[0][0]), banding = () => jauh(titik(0)[0], titik(2)[0]) / jauh(titik(0)[0], titik(1)[0]);   // lengan kuasa : lengan beban
+    const tombol = (nama, tekan) => { pilihan.innerHTML = ''; nama.forEach((n, i) => { const b = el(`<button type="button" class="btn sm${nama.length < 2 ? ' primary' : ''}">${n}</button>`); b.onclick = () => tekan(i); pilihan.appendChild(b); }); };
+    const lukis = () => { const u = urutan(), selesai = langkah === 2, r = banding(), a = 21 * Math.sqrt(r), b = 21 / Math.sqrt(r); s.setAttribute('aria-label', `${kini()[0]} dengan tiga titik bernomor.`);
+      const garis = (t, w) => { const A = P(titik(0)[0]), C = P(titik(t)[0]), L = jauh(A, C), j = t === 1 ? 4 : -4, dx = -(C[1] - A[1]) / L * j, dy = (C[0] - A[0]) / L * j, [x, y, p, q] = [A[0] + dx, A[1] + dy, C[0] + dx, C[1] + dy]; return `<path d="M${n1(x)} ${n1(y)}L${n1(p)} ${n1(q)}" stroke="var(--surface)" stroke-width="9" stroke-linecap="round"/><path d="M${n1(x)} ${n1(y)}L${n1(p)} ${n1(q)}" stroke="${w}" stroke-width="5" stroke-linecap="round"/>`; };
+      s.innerHTML = `<rect width="360" height="242" rx="14" fill="var(--surface-2)"/>${foto(kini()[1], 24, 4, 312)}` + (selesai ? garis(2, WARNA[2]) + garis(1, WARNA[1]) : '') + [2, 1, 0].map(t => titik(t).map(p => { const [x, y] = P(p), buka = tahu.includes(t); return `<circle cx="${n1(x)}" cy="${n1(y)}" r="13" fill="${buka ? WARNA[t] : 'var(--surface)'}" stroke="${buka ? 'var(--surface)' : 'var(--ink)'}" stroke-width="2.4"/>${teks(x, y + 5.4, buka ? H[t] : u.indexOf(t) + 1, `fill="${buka ? 'var(--surface)' : 'var(--ink)'}"`)}`; }).join('')).join('') +
+        (selesai ? teks(96, 274, 'tanganmu', 'text-anchor="end" fill="var(--w-d)"') + kotakUsaha(104, 269 + b / 2, a, b) + teks(180, 275, '=', 'font-size="20"') + teks(262, 274, 'beban', 'text-anchor="end" fill="var(--w-j)"') + kotakUsaha(270, 269 + a / 2, b, a, 'var(--w-j)') : [[28, 0, 'tumpu (diam)'], [156, 1, 'beban'], [238, 2, 'kuasa (gayamu)']].map(([x, t, n]) => `<circle cx="${x - 12}" cy="265" r="5.5" fill="${WARNA[t]}"/>${teks(x - 2, 270, n, 'text-anchor="start" font-size="14"')}`).join(''));
+      rak.innerHTML = [0, 1, 2].map(j => `<div><div style="font-size:13px;line-height:1.3;font-weight:700;text-align:center;margin-bottom:6px">${NAMA[j]} di tengah<br><span style="font-weight:500;color:var(--muted)">jenis ${URUT[j]}</span></div>${[0, 1, 2].map(i => { const n = jadi[j][i]; return `<div style="height:60px;margin-top:6px;border-radius:10px;border:1.5px ${n == null ? 'dashed' : 'solid'} var(--line-2);background:${n == null ? 'none' : 'var(--surface-2)'};display:flex;justify-content:center;align-items:center">${n == null ? '' : `<svg viewBox="0 0 240 180" width="74" height="55" role="img" aria-label="${ALAT[n][0]}">${foto(ALAT[n][1], 0, 0, 240)}</svg>`}</div>`; }).join('')}</div>`).join(''); };
+    const mulai = () => { langkah = 0; tahu = []; tanya.textContent = `${kini()[0]}: mana titik tumpunya, yaitu titik yang tidak berpindah?`; tombol(['Titik 1', 'Titik 2', 'Titik 3'], i => ketuk(urutan()[i])); kata('Ketuk titiknya di gambar, atau tekan tombolnya.'); lukis(); };
+    const ketuk = t => { if(langkah) return; if(!tahu.includes(t)) tahu.push(t); if(t){ kata(`Itu ${kini()[6 + t]}, jadi titik ${NAMA[t].toLowerCase()}. Cari bagian yang tetap di tempatnya waktu alatnya dipakai.`, 'no'); Alat.goyang(s); return lukis(); }
+      langkah = 1; tanya.textContent = 'Ikuti alatnya dari ujung ke ujung. Titik mana yang ada di tengah?'; kata(`Betul, titik tumpunya ${kini()[6]}.`, 'ok'); tombol(NAMA, pilih); lukis(); };
+    const pilih = t => { const j = kini()[2], nama = kini()[0].toLowerCase(); if(t !== j){ tahu = [0, 1, 2]; kata(`Belum tepat. Titik tumpunya ${kini()[6]}, bebannya ${kini()[7]}, dan kuasanya ${kini()[8]}. ${kini()[9] || 'Lihat hurufnya, lalu pilih yang ada di antara dua huruf lainnya.'}`, 'no'); Alat.goyang(s); return lukis(); }
+      langkah = 2; tahu = [0, 1, 2]; jadi[j].push(nomor); const penuh = jadi.flat().length === ALAT.length;
+      kata(`${NAMA[j]} di tengah, jadi ${nama} termasuk tuas jenis ${URUT[j]}. ` + [banding() > 1.1 ? 'Lengan kuasanya lebih panjang, jadi gayamu lebih kecil daripada beban, tetapi tanganmu bergerak lebih jauh.' : 'Kedua lengannya sama panjang, jadi gaya dan jarak geraknya juga sama.', 'Gayamu lebih kecil daripada beban, tetapi tanganmu bergerak lebih jauh.', 'Gayamu lebih besar daripada beban, tetapi bebannya bergerak lebih jauh daripada tanganmu.'][j], 'ok');
+      tanya.textContent = `${kini()[0]}: tuas jenis ${URUT[j]}`; tombol([penuh ? 'Ulangi dari awal' : 'Alat berikutnya'], () => { if(penuh) jadi.forEach(x => { x.length = 0; }); nomor = (nomor + 1) % ALAT.length; mulai(); }); lukis(); lapor(isi, {jadi: jadi.map(x => x.length)}); };
+    s.addEventListener('click', v => { const p = s.createSVGPoint(); p.x = v.clientX; p.y = v.clientY; const q = p.matrixTransform(s.getScreenCTM().inverse()), dekat = [0, 1, 2].flatMap(t => titik(t).map(a => [t, jauh(P(a), [q.x, q.y])])).sort((a, b) => a[1] - b[1])[0]; if(dekat[1] < 28) ketuk(dekat[0]); });
+    mulai();
+  });
+  misi('golong', {satu: k => k.jadi[0] === 3, dua: k => k.jadi[1] === 3, tiga: k => k.jadi[2] === 3});
 })();
