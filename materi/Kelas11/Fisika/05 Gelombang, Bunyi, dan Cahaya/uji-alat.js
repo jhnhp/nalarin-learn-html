@@ -13,4 +13,5 @@ module.exports = {
   'pelayangan-bunyi': {layangan: `geser(0,405);await harap('405 Hz','lima');geser(0,403);await tunggu(600);geser(0,397);await harap('397 dan 403 Hz','tiga');geser(0,400);await harap('400 Hz','hilang');`},
   'intensitas-dan-taraf-intensitas': {desibel: `tombol('10 mesin');await harap('10 mesin di 1 m','sepuluh');tombol('100 mesin');geser(0,2);await harap('100 mesin di 2 m','aman');geser(0,10);await harap('100 mesin di 10 m','sama');`},
   'interferensi-cahaya-celah-ganda': {'celah-ganda': `geser(0,1.6);await harap('1,6 mm','gelap');geser(0,6.5);await harap('6,5 mm','kedua');geser(1,.2);await harap('celah 0,2 mm','renggang');`},
+  'difraksi-celah-tunggal': {'celah-tunggal': `geser(1,6.5);await harap('6,5 mm','gelap');geser(1,9.25);await harap('9,25 mm','samping');geser(0,.05);await harap('celah 0,05 mm','lebar');`},
 };

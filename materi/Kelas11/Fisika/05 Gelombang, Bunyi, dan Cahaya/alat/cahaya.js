@@ -40,4 +40,22 @@
     pilih(0); ubah();
   });
   misi('celah-ganda', {gelap: k => Math.abs(k.n - .5) <= .05, kedua: k => Math.abs(k.n - 2) <= .05, renggang: k => k.d < .25 && k.lam === 650});
+
+  /* ---------- 14. satu celah dilihat dari atas; layarnya 2 m di belakangnya, 4 satuan = 1 mm di layar. Terangnya digambar dengan akar supaya terang samping terlihat. ---------- */
+  buat('celah-tunggal', isi => {
+    const X = 180, C = 4, YC = 48, YL = 150, s = bidang(isi, 290, 'Cahaya laser dari atas melewati satu celah lalu melebar di layar. Di bawah layar ada grafik terangnya.'), angka = hasil(isi, ['Lebar terang pusat', 'Terang di titik hijau']), pilih = segmen(isi, 'Warna laser', PILIH.map(p => p[0]), i => { w = i; pilih(i); ubah(); }), k = kendali(isi), kata = kabar(isi); isi.querySelector('.segmen').parentNode.style.marginTop = '14px'; let w = 0;
+    const a = geser(k, 'Lebar celah', [.05, .4, .05, .2], v => tulis(v, 2) + ' mm', () => ubah()), y = geser(k, 'Letak titik hijau', [0, 30, .25, 3], v => tulis(v, 2) + ' mm', () => ubah()), lam = () => PILIH[w][1], y1 = () => lam() * .002 / a.v, kuat = t => { const b = Math.PI * t / y1(); return Math.abs(b) < 1e-6 ? 1 : (Math.sin(b) / b) ** 2; };
+    function gambarkan(){
+      const c = CAHAYA[lam()], g = Math.max(2, a.v * 20), t = y1() * C, xp = X + y.v * C; let o = `<rect width="360" height="284" rx="12" fill="${RUANG}"/><rect x="${X - 34}" y="0" width="68" height="${YC}" fill="${c}" fill-opacity=".28"/><path d="M${r1(X - g)} ${YC}H${r1(X + g)}L${r1(X + t)} ${YL}H${r1(X - t)}Z" fill="${c}" fill-opacity=".3"/>` + label(X + 44, 24, 'laser', c, 'start');
+      o += `<path d="M40 ${YC}H${r1(X - g)}M${r1(X + g)} ${YC}H320" stroke="#8d99ba" stroke-width="8"/>` + label(40, YC - 12, 'celah ' + tulis(a.v, 2) + ' mm', PUCAT, 'start') + pita('g14c', c, 20, YL, 320, 32, u => Math.sqrt(kuat((u - .5) * 320 / C)), 160);
+      for(let i = -40; i <= 40; i += 20) o += `<path d="M${X + i * C} ${YL + 33}v5" stroke="${PUCAT}" stroke-width="1.6"/>` + label(X + i * C, YL + 52, i === 40 ? '40 mm' : tulis(i), PUCAT, i === 40 ? 'end' : i === -40 ? 'start' : 'middle').replace(`x="${X + 160}"`, 'x="352"').replace(`x="${X - 160}"`, 'x="8"');
+      const f = v => 274 - 56 * kuat((v - X) / C); o += label(20, 226, 'terangnya', c, 'start') + `<path d="M20 274H340" stroke="${PUCAT}" stroke-width="1.4"/><path d="${lintas(20, 340, f, 1)}" fill="none" stroke="${c}" stroke-width="3" stroke-linejoin="round"/><path d="M${r1(xp)} ${YL - 8}V274" stroke="${HIJAU}" stroke-width="2" stroke-dasharray="4 4"/><circle cx="${r1(xp)}" cy="${YL + 16}" r="7" fill="${HIJAU}" stroke="#fff" stroke-width="2"/><circle cx="${r1(xp)}" cy="${r1(f(xp))}" r="5" fill="${HIJAU}" stroke="#fff" stroke-width="1.6"/>`; s.innerHTML = o;
+    }
+    function ubah(){
+      gambarkan(); const n = y.v / y1(), b = Math.round(n), t = kuat(y.v) * 100, persen = desimal(t, t < 10 ? 1 : 0) + '%', samping = n > 1.2 && t > .9 * [0, 4.72, 1.65, .83, .5, .34, .24, .18, .14, .11, .09, .07][Math.floor(n)]; angka(rapat(desimal(2 * y1(), 1) + ' mm'), persen);
+      if(n < .06) kata('<b>Terang pusat.</b> Di sini cahayanya paling kuat.', 'ok'); else if(b && Math.abs(n - b) <= .05) kata(`<b>Gelap ke-${b}.</b> Cahaya dari seluruh lebar celah saling menghapus di sini.`, 'ok'); else if(samping) kata(`<b>Terang samping ke-${Math.floor(n)}.</b> Kuatnya hanya ${persen} terang pusat.`, 'ok'); else kata(n < 1 ? 'Masih di dalam terang pusat, tetapi makin redup.' : 'Di antara gelap dan terang samping.'); lapor(isi, {n, a: a.v, lam: lam(), samping});
+    }
+    pilih(0); ubah();
+  });
+  misi('celah-tunggal', {gelap: k => Math.abs(k.n - 1) <= .05, samping: k => k.samping, lebar: k => k.a < .06 && k.lam === 650});
 })();
