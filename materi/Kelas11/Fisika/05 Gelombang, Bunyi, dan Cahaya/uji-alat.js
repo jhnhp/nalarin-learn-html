@@ -14,4 +14,5 @@ module.exports = {
   'intensitas-dan-taraf-intensitas': {desibel: `tombol('10 mesin');await harap('10 mesin di 1 m','sepuluh');tombol('100 mesin');geser(0,2);await harap('100 mesin di 2 m','aman');geser(0,10);await harap('100 mesin di 10 m','sama');`},
   'interferensi-cahaya-celah-ganda': {'celah-ganda': `geser(0,1.6);await harap('1,6 mm','gelap');geser(0,6.5);await harap('6,5 mm','kedua');geser(1,.2);await harap('celah 0,2 mm','renggang');`},
   'difraksi-celah-tunggal': {'celah-tunggal': `geser(1,6.5);await harap('6,5 mm','gelap');geser(1,9.25);await harap('9,25 mm','samping');geser(0,.05);await harap('celah 0,05 mm','lebar');`},
+  'kisi-difraksi': {kisi: `geser(1,23);await harap('23 derajat','orde2');geser(0,600);await harap('600 garis','lima');tombol('Lampu helium');geser(1,20.5);await harap('20,5 derajat','kuning');`},
 };

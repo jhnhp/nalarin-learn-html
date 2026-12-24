@@ -58,4 +58,27 @@
     pilih(0); ubah();
   });
   misi('celah-tunggal', {gelap: k => Math.abs(k.n - 1) <= .05, samping: k => k.samping, lebar: k => k.a < .06 && k.lam === 650});
+
+  /* ---------- 15. kisi di pusat busur derajat; sudutnya sesuai rumus d sin θ = nλ. Garis helium: 447, 502, 588, dan 668 nm. ---------- */
+  buat('kisi', isi => {
+    const X = 180, Y = 222, R = 172, HE = [[447, '#6a6cff', .7, 'biru'], [502, '#2fe08c', .7, 'hijau'], [588, '#ffd42a', 1, 'kuning'], [668, '#ff4a38', .85, 'merah']], LASER = [[650, CAHAYA[650], 1, 'laser']], s = bidang(isi, 262, 'Cahaya dari bawah melewati kisi, lalu memancar ke beberapa sudut di layar setengah lingkaran'), angka = hasil(isi, ['Jarak antarcelah', 'sin θ detektor']), pilih = segmen(isi, 'Sumber cahaya', ['Laser merah', 'Lampu helium'], i => { sumber = i; pilih(i); ubah(); }), k = kendali(isi), kata = kabar(isi); isi.querySelector('.segmen').parentNode.style.marginTop = '14px'; let sumber = 0;
+    const N = geser(k, 'Garis tiap milimeter', [200, 600, 100, 300], v => v, () => ubah()), sudut = geser(k, 'Sudut detektor', [0, 80, .5, 5], v => tulis(v, 1) + '°', () => ubah()), jarak = () => 1e6 / N.v, garis = () => sumber ? HE : LASER, titik = (t, r) => [X + r * Math.sin(t), Y - r * Math.cos(t)];
+    // semua arah terang: [sudut dalam radian, orde, garis]
+    const arah = () => garis().flatMap(g => { const o = []; for(let n = 0; n * g[0] <= jarak(); n++) o.push([Math.asin(n * g[0] / jarak()), n, g]); return o; });
+    function gambarkan(semua){
+      const w = sumber ? '#ffe9b8' : CAHAYA[650]; let o = `<rect width="360" height="262" rx="12" fill="${RUANG}"/><path d="M${X - R} ${Y}A${R} ${R} 0 0 1 ${X + R} ${Y}" fill="none" stroke="#3a4466" stroke-width="9"/>`; for(let d = -90; d <= 90; d += 10){ const t = d * Math.PI / 180, p = titik(t, R + 5), q = titik(t, R + (d % 30 ? 9 : 12)); o += `<path d="M${r1(p[0])} ${r1(p[1])}L${r1(q[0])} ${r1(q[1])}" stroke="${PUCAT}" stroke-width="1.6"/>`; }
+      for(const d of [0, 20, 40, 60]){ const p = titik(d * Math.PI / 180, R + 22); o += label(Math.min(342, p[0]), Math.max(16, p[1] + 5), d + '°'); }
+      for(const [t, n, g] of semua) for(const u of n ? [-1, 1] : [1]){ const p = titik(u * t, R), c = n ? g[1] : w, a = titik(u * t, R - 9), b = titik(u * t, R + 7), kuat = g[2] * (n ? .75 / (1 + .25 * n) : .9); o += `<path d="M${X} ${Y}L${r1(p[0])} ${r1(p[1])}" stroke="${c}" stroke-width="${sumber ? 1.6 : 2.4}" stroke-opacity="${kuat.toFixed(2)}"/>` + (sumber ? `<path d="M${r1(a[0])} ${r1(a[1])}L${r1(b[0])} ${r1(b[1])}" stroke="${c}" stroke-width="3.4" stroke-linecap="round"/>` : `<circle cx="${r1(p[0])}" cy="${r1(p[1])}" r="9" fill="${c}" fill-opacity=".35"/><circle cx="${r1(p[0])}" cy="${r1(p[1])}" r="5" fill="${c}" stroke="#fff" stroke-width="1.4"/>`); }
+      if(!sumber) for(const [t, n] of semua) if(n) for(const u of [-1, 1]){ const p = titik(u * t, R - 24); o += label(p[0], p[1] + 5, n, '#fff'); }
+      o += `<rect x="${X - 14}" y="${Y + 6}" width="28" height="34" fill="${w}" fill-opacity=".4"/><rect x="${X - 34}" y="${Y - 4}" width="68" height="9" rx="2" fill="#8d99ba"/>` + Array.from({length: 1 + Math.round(N.v / 50)}, (_, i, m = Math.round(N.v / 50)) => `<path d="M${r1(X - 30 + 60 * i / m)} ${Y - 4}v9" stroke="${RUANG}" stroke-width="1.8"/>`).join('') + label(X - 42, Y + 32, sumber ? 'helium' : 'laser', w, 'end') + label(X + 42, Y + 32, 'kisi', PUCAT, 'start');
+      const t = sudut.v * Math.PI / 180, p = titik(t, R + 1); o += `<path d="M${X} ${Y - 6}L${r1(p[0])} ${r1(p[1])}" stroke="${HIJAU}" stroke-width="2" stroke-dasharray="4 5"/><rect x="${r1(p[0] - 9)}" y="${r1(p[1] - 8)}" width="18" height="16" rx="4" fill="none" stroke="${HIJAU}" stroke-width="3.4" transform="rotate(${sudut.v} ${r1(p[0])} ${r1(p[1])})"/>`; s.innerHTML = o;
+    }
+    function ubah(){
+      const semua = arah(); gambarkan(semua); const rad = sudut.v * Math.PI / 180, dekat = semua.map(a => [Math.abs(a[0] - rad) * 180 / Math.PI, a]).sort((a, b) => a[0] - b[0])[0], kena = dekat[0] <= .6 ? dekat[1] : null, n = kena && kena[1], g = kena && kena[2], banyak = 2 * Math.floor(jarak() / 650) + 1, d = jarak(); angka(rapat(desimal(d, 0) + ' nm'), desimal(Math.sin(rad), 3));
+      if(kena && n){ const r = `<br>Di sini <b>d\u00a0sin\u00a0θ = ${n === 1 ? '' : n + ' × '}${g[0]} nm</b>.`; kata((sumber ? `<b>Garis ${g[3]}, orde ke-${n}.</b> ${r}` : `<b>Orde ke-${n}.</b> ${r}`) + (sumber && g[0] === 588 ? '<br>Inilah garis yang terlihat pada 1868.' : ''), 'ok'); } else if(kena) kata('<b>Terang pusat.</b> Semua warna lurus ke sini, jadi belum terurai.'); else kata(sumber ? 'Cahaya helium terurai menjadi garis-garis. Arahkan detektornya ke salah satunya.' : `Ada <b>${banyak} titik terang</b> di layar. Arahkan detektornya ke salah satunya.`);
+      lapor(isi, {sumber, n, lam: g && g[0], banyak: sumber ? 0 : banyak});
+    }
+    pilih(0); ubah();
+  });
+  misi('kisi', {orde2: k => !k.sumber && k.n === 2, lima: k => k.banyak === 5, kuning: k => k.sumber === 1 && k.n > 0 && k.lam === 588});
 })();
