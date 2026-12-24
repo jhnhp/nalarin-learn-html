@@ -17,4 +17,6 @@ module.exports = {
   'profil-horizon-tanah': {
     gali: `geser(0,15);${belum('15 cm', 'separuh')}geser(0,20);await harap('20 cm','separuh');geser(0,115);${belum('115 cm', 'mentok')}geser(0,140);await harap('sekop mentok','mentok');tombol('B');${ketuk('0')}tombol('A');tombol('O');${ketuk('1')}tombol('A');${ketuk('2')}tombol('B');${ketuk('3')}tombol('C');${ketuk('4')}${belum('empat papan', 'nama')}tombol('R');await harap('lima papan','nama');`,
     cuci: `const hujani=async n=>{for(let i=0;i<n;i++){tombol('Satu musim');${siap('Satu musim')}}};tombol('Tanpa pohon');await hujani(3);${belum('3 musim tanpa pohon', 'pindah')}await hujani(1);await harap('4 musim tanpa pohon','pindah');await hujani(2);${belum('6 musim tanpa pohon', 'tetap')}tombol('Ulang');tombol('Ada pohon');await hujani(5);${belum('5 musim', 'tetap')}await hujani(1);await harap('6 musim ada pohon','tetap');`},
+  'sifat-fisika-tanah': {
+    botol: `geser(0,1);${belum('10 detik', 'pasir')}geser(0,2);await harap('1 menit','pasir');geser(0,6);${belum('1 hari', 'tiga')}geser(0,7);await harap('2 hari','tiga');tombol('Sawah');tombol('Ini lempung');${belum('sawah', 'lempung')}tombol('Pantai');tombol('Ini lempung');${belum('pantai', 'lempung')}tombol('Kebun');tombol('Ini lempung');await harap('kebun','lempung');`},
 };
