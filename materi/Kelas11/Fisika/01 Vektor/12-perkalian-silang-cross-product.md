@@ -39,7 +39,7 @@ misi: kencang | Kencangkan murnya dengan momen gaya 50 N·m
 
 ## Konsep dan contoh | Hanya yang tegak lurus yang memutar
 
-Kemampuan gaya untuk memutar disebut **momen gaya** atau torsi. Letak pegangan dari mur adalah $\vec{r}$. Perkaliannya disebut **perkalian silang**, dan hasilnya sebuah vektor.
+Kemampuan gaya untuk memutar disebut **momen gaya** atau torsi. Letak pegangan dari mur adalah $\vec{r}$. Perkaliannya disebut **perkalian silang** (*cross product*), dan hasilnya sebuah vektor.
 
 :::rumus Besarnya
 $$|\vec{A}\times\vec{B}| = AB\sin\theta$$

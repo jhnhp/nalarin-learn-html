@@ -39,7 +39,7 @@ misi: setengah | Buat bayangannya melaju tepat 30 m/s
 
 ## Konsep dan contoh | Satu panah menjadi dua
 
-Panah ungu tadi bisa diganti panah jingga dan panah hijau. Keduanya disebut **komponen**, dan selalu saling tegak lurus.
+Panah ungu tadi bisa diganti panah jingga yang mendatar (horizontal) dan panah hijau yang tegak (vertikal). Keduanya disebut **komponen**. Mencarinya disebut **menguraikan** vektor.
 
 :::rumus Komponen vektor
 $$A_x = A \cos\theta$$

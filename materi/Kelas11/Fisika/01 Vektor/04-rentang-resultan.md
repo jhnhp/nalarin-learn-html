@@ -42,7 +42,7 @@ misi: lemah | Buat resultannya lebih kecil daripada 90 N, tetapi talinya tidak s
 :::rumus Rentang resultan dua vektor
 $$|A - B| \leq R \leq A + B$$
 
-Terbesar saat kedua vektor searah. Terkecil saat berlawanan arah.
+Paling besar (maksimum) saat kedua vektor searah. Paling kecil (minimum) saat berlawanan arah.
 :::
 
 :::svg gambar/rentang.svg
@@ -86,7 +86,7 @@ bahas: $A + B = 34$ dan $A - B = 10$. Kalau dijumlahkan, $2A = 44$, jadi $A = 22
 ikon: awan-matahari
 Kecepatan pesawat terhadap tanah bertambah saat anginnya searah, dan berkurang saat berlawanan. Jadi waktu pergi dan pulang bisa berbeda.
 ### Lari di treadmill
-ikon: langkah
+ikon: spidometer
 Kamu berlari 3 m/s ke depan, sabuknya bergerak 3 m/s ke belakang. Resultannya nol, jadi kamu tetap di tempat.
 :::
 

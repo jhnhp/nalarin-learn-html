@@ -39,7 +39,7 @@ misi: datar | Buat jumlah y nol tanpa satu pun operan mendatar
 
 ## Konsep dan contoh | Jumlahkan per sumbu
 
-Komponen x hanya dijumlahkan dengan komponen x, dan y dengan y.
+Ketiga operan itu **sebidang**, artinya terletak di satu bidang datar. Jumlahkan komponen x dengan x, dan y dengan y. Cara ini disebut **metode analitis**.
 
 :::rumus Resultan dari komponen
 $$R_x = A_x + B_x + C_x$$

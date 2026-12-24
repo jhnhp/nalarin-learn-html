@@ -51,7 +51,7 @@ misi: habis | Pilah semua kartunya
 misi: bersih | Selesaikan dengan paling banyak satu kesalahan
 :::
 
-Vektor digambar sebagai anak panah.
+Vektor digambar sebagai anak panah. Untuk gaya, pangkalnya disebut **titik tangkap**.
 
 :::svg gambar/anatomi.svg
 latar: gambar/bola.webp

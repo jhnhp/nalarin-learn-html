@@ -23,8 +23,8 @@ Di mana perahunya akan mendarat?
 gambar: gambar/baji-1586.webp Rantai empat belas bola melingkari baji kayu; empat bola di lereng landai, dua di lereng curam
 Simon Stevin membayangkan rantai bola di atas baji. Empat bola di lereng landai seimbang dengan dua bola di lereng curam, jadi arah ikut menentukan pengaruh gaya.
 ### 1687 · Inggris
-gambar: gambar/buku-1687.webp Buku tua yang terbuka pada gambar jajar genjang, di samping pena bulu dan lilin
-Isaac Newton menulis bahwa dua gaya yang bekerja bersama membawa benda menyusuri diagonal jajar genjang.
+gambar: gambar/buku-1687.webp Buku tua yang terbuka pada gambar jajargenjang, di samping pena bulu dan lilin
+Isaac Newton menulis bahwa dua gaya yang bekerja bersama membawa benda menyusuri diagonal jajargenjang.
 ### 1843 · Irlandia
 gambar: gambar/jembatan-1843.webp Seseorang bertopi tinggi menggores rumus di dinding batu sebuah jembatan
 William Rowan Hamilton menggores rumus bilangan barunya di batu jembatan. Tiga tahun kemudian ia memakai kata *vektor* dan *skalar*.
@@ -57,15 +57,15 @@ misi: waktu | Bandingkan waktu menyeberang pada dua arus yang berbeda, haluannya
 
 ## Konsep dan contoh | Menyambung anak panah
 
-Perahu mengikuti gabungan dua kecepatan. Hasil penjumlahan vektor disebut **resultan** $\vec{R}$, dan cara menggambarnya ada empat.
+Perahu mengikuti gabungan dua kecepatan. Hasil penjumlahan vektor disebut **resultan** $\vec{R}$. Mencarinya dengan gambar disebut **metode grafis**, dan caranya ada empat.
 
 :::sisi
 ### Segitiga
 gambar: gambar/cara-segitiga.svg
 Letakkan pangkal $\vec{B}$ di ujung $\vec{A}$. Resultannya dari pangkal pertama ke ujung terakhir.
-### Jajar genjang
+### Jajargenjang
 gambar: gambar/cara-jajar-genjang.svg
-Satukan kedua pangkalnya, lalu buat jajar genjang. Resultannya diagonal dari pangkal itu.
+Satukan kedua pangkalnya, lalu buat jajargenjang. Resultannya diagonal dari pangkal itu.
 ### Poligon
 gambar: gambar/cara-poligon.svg
 Untuk tiga vektor atau lebih, sambung semuanya ujung ke pangkal.
@@ -102,15 +102,15 @@ bahas: $v = \sqrt{1,5^2 + 0,8^2} = \sqrt{2,89} = 1,7$ m/s.
 ## Cek | Uji pemahamanmu
 
 :::cek
-Pada cara jajar genjang, pangkal kedua vektor …
+Pada cara jajargenjang, pangkal kedua vektor …
 
 - [ ] diletakkan berjauhan
 - [x] diletakkan di titik yang sama
 - [ ] diletakkan di ujung vektor lain
 - [ ] tidak perlu diperhatikan
 
-Petunjuk: Bandingkan gambar cara segitiga dan cara jajar genjang.
-Pembahasan: Pada cara jajar genjang kedua pangkal disatukan. Yang menyambung ujung ke pangkal adalah cara segitiga.
+Petunjuk: Bandingkan gambar cara segitiga dan cara jajargenjang.
+Pembahasan: Pada cara jajargenjang kedua pangkal disatukan. Yang menyambung ujung ke pangkal adalah cara segitiga.
 :::
 
 :::cek

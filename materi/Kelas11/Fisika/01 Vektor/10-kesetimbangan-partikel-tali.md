@@ -39,7 +39,7 @@ misi: batas | Cari sudut terkecil yang masih aman
 
 ## Konsep dan contoh | Resultannya nol
 
-Tasnya diam, jadi semua gaya di simpul talinya saling meniadakan.
+Tasnya diam, jadi semua gaya di simpul talinya saling meniadakan. Simpul itu dianggap **partikel**, yaitu titik yang ukurannya diabaikan.
 
 :::rumus Syarat setimbang
 $$\sum F_x = 0$$

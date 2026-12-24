@@ -39,7 +39,7 @@ misi: minus | Buat usahanya tepat −100 J
 
 ## Konsep dan contoh | Hanya yang searah yang dihitung
 
-Usaha hanya memakai bagian gaya yang **searah perpindahan**. Cara mengalikan dua vektor seperti ini disebut **perkalian titik**. Hasilnya skalar, jadi tidak punya arah.
+Usaha hanya memakai bagian gaya yang **searah perpindahan**. Cara mengalikan dua vektor seperti ini disebut **perkalian titik** (*dot product*). Hasilnya skalar, jadi tidak punya arah.
 
 :::rumus Perkalian titik
 $$\vec{A}\cdot\vec{B} = AB\cos\theta$$
@@ -57,7 +57,7 @@ $$W = \vec{F}\cdot\vec{s} = Fs\cos\theta$$
 Bagaimana kalau sudutnya tidak diketahui? Pakai komponennya.
 
 :::alat titik-petak Dua vektor di kertas berpetak
-Ubah komponen B. Pita di garis A adalah bayangan B.
+Ubah komponen B. Pita di garis A adalah bayangan B, yang disebut proyeksi.
 misi: tegak | Buat hasilnya 0 tanpa membuat B nol
 misi: lawan | Buat hasilnya −20
 misi: kembar | Kalau B sama dengan A, hasilnya 20. Cari B lain yang hasilnya juga 20
