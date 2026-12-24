@@ -1542,13 +1542,13 @@ def _alat_potong():
         for q in set(bpy.data.objects) - n0: q.visible_glossy = False
         pt = mat('punggung pisau', '#d8402f', .4, lapis=.6); w = rad(15)
         with Kumpul() as g:
-            _badan([(x, z) for x, z in [(-.9, .75), (17.4, .75)] + _lengkung([(17.4, -.35), (13, -1.15), (8, -1.45), (3.5, -1.15), (.6, -.55), (-.9, -.45)], 5)], .16, b, .03); kubus((18.8, .55, .8), (8.4, .12, .72), pt, .12); antara((17.6, 0, .55), (21.0, 0, .55), .62, mat('pegangan potong', '#2b2f39', .55, benjol=.3, frek=12), .70, tumpul=.25)
+            _badan([(x, z) for x, z in [(-.9, .75), (17.4, .75)] + _lengkung([(17.4, -.35), (13, -1.15), (8, -1.45), (3.5, -1.15), (.6, -.55), (-.9, -.45)], 5)], .16, b, .03); kubus((18.8, .55, .8), (8.4, .12, .72), pt, .12); antara((17.6, 0, .55), (21.0, 0, .55), .62, mat('pegangan potong', '#4d5668', .55, benjol=.3, frek=12), .70, tumpul=.25)
         induk(g.isi, (-9.3, -4.95, .55), (0, -w, 0)); antara((-9.3, -5.5, .62), (-9.3, -4.2, .62), .62, _besi('#8f98a6', .3), tumpul=.08); kubus((1.5, 1.0, 1.2), (-9.3, -4.3, .3), dk, .12)
     induk(k.isi, (-.4, 0, -3.2), (rad(16), 0, 0))
 def _alat_sapu():
     z0 = -8.3; kubus((22.6, 5.4, .36), (0, .6, z0 - .18), mat('ubin sapu', '#d9d2c4', .9, benjol=.2, frek=5), .12); A, B = Vector((7.0, 0, 8.6)), Vector((-1.6, 0, -3.5)); d = (B - A).normalized(); up = Vector((-d.z, 0, d.x)); antara(tuple(A), tuple(B), .34, kayu('tongkat sapu', '#e6b87a', '#b57d43', .9, 'Z', .5, .25), tumpul=.12); [antara(tuple(A + d * q), tuple(A + d * (q + .5)), .38, mat('gelang sapu', '#d8402f', .4, lapis=.6), tumpul=.08) for q in (.0, 13.6)]
     m = mat('kepala sapu', '#2f9a7a', .5, lapis=.4); q = Vector((-d.z, 0, d.x)); O = lambda s, t, y=0: tuple(B + d * s + q * t + Vector((0, y, 0))); _badan([O(s, t)[::2] for s, t in ((-.5, -.55), (-.5, .55), (.9, 1.75), (1.6, 1.9), (1.6, -1.9), (.9, -1.75))], 1.5, m, .20)
-    r = _acak(5); ij = [mat('ijuk %d' % i, w, .85) for i, w in enumerate(('#3a2a20', '#4c382a', '#2c2019'))]
+    r = _acak(5); ij = [mat('ijuk %d' % i, w, .85) for i, w in enumerate(('#6b4a33', '#86603f', '#523826'))]
     for i in range(210): v = r.uniform(-1, 1); y0 = r.uniform(-.62, .62); a = Vector(O(1.4, 1.72 * v, y0)); e = Vector((-5.05 + 2.35 * v * (1 if q.x > 0 else -1) + r.uniform(-.25, .25), y0 * 2.0, z0 + .06)); pipa([tuple(a), tuple(a + d * 1.5), tuple(a + (e - a) * .62 + d * .55), tuple(e)], .055, ij[i % 3], sisi=1)
     for x, y, a, w, u in ((-9.9, -1.3, .35, '#c98a2e', 2.5), (-8.7, .9, 2.0, '#8fae3c', 2.2), (-10.2, 1.0, 2.7, '#b5642a', 2.0)): lembar(lambda i, j, x=x, y=y, a=a, u=u: (lambda p, v: (x + p * cos(a) - v * sin(a), y + p * sin(a) + v * cos(a), z0 + .08 + .55 * (2 * i - 1) ** 2 * sin(pi * j) + .35 * j ** 2))((j - .5) * u, (i - .5) * 1.1 * sin(pi * min(1, .04 + .94 * j)) ** .8), 8, 12, mat('daun ' + w, w, .7), tebal=.05)
     _pinggir_tangan(A + d * 1.7, d, -up if up.x < 0 else up, (1, .1, -.10), 2.8, .85, 1); _pinggir_tangan(A + d * 7.3, d, -up if up.x < 0 else up, (1, .1, .30), 2.8, .95)
