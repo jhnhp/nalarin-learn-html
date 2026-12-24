@@ -1,0 +1,65 @@
+/* Alat bab Gelombang, Bunyi, dan Cahaya, pelajaran 6-12: cari-retak, dawai, pipa, bandul, kolom-udara, doppler, layangan, desibel.
+   Arti warna: biru gelombang utama, jingga gema atau gelombang kedua, hijau arah rambat dan cepat rambat, ungu hasil superposisi.
+   Bunyi hanya terdengar setelah tombol Dengarkan ditekan, pelan, dan berhenti sendiri. */
+(() => {
+  const {el, tulis, buat, lapor, misi, bidang, geser, segmen, hasil, panah} = Alat;
+  const GAMBAR = document.currentScript.src.replace(/alat\/[^/]*$/, 'gambar/'), D = 'var(--w-d)', J = 'var(--w-j)', H = 'var(--w-s)', U = 'var(--w-r)', SAMAR = 'var(--muted)', INK = 'var(--ink)', TAU = 2 * Math.PI;
+  const r1 = v => +v.toFixed(1), desimal = (v, maks = 2) => { const t = +v.toFixed(maks); return tulis(t, (String(Math.abs(t)).split('.')[1] || '').length); }, sama = (a, b, t = 1e-6) => Math.abs(a - b) < t;
+  // angka, tanda hitung, dan satuannya tidak boleh terpisah baris di HP
+  const rapat = t => t.replace(/ ([=×÷+−≈]) /g, '\u00a0$1\u00a0').replace(/(\d) (m\/s|cm\/μs|μs|m|cm|Hz|dB|N|s|kali)(?![\w])/g, '$1\u00a0$2');
+  const gambar = (nama, x, y, w, h, a = '') => `<image href="${GAMBAR}${nama}.webp" x="${r1(x)}" y="${r1(y)}" width="${r1(w)}" height="${r1(h)}" ${a}/>`;
+  const teks = (x, y, t, w = INK, jangkar = 'middle', ukuran = 14, a = '') => `<text x="${r1(x)}" y="${r1(y)}" font-size="${ukuran}" font-weight="700" text-anchor="${jangkar}" style="fill:${w}" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke" ${a}>${t}</text>`;
+  const bulat = (x, y, w, r = 6) => `<circle cx="${r1(x)}" cy="${r1(y)}" r="${r}" fill="${w}" stroke="var(--surface)" stroke-width="2"/>`;
+  // garis y = f(x) dari x0 sampai x1
+  const lintas = (x0, x1, f, langkah = 2) => { let d = ''; for(let x = x0; ; x = Math.min(x1, x + langkah)){ d += (d ? 'L' : 'M') + r1(x) + ' ' + r1(f(x)); if(x >= x1) return d; } };
+  const kurva = (x0, x1, f, w, t = 3.6, a = '') => `<path d="${lintas(x0, x1, f)}" fill="none" stroke="${w}" stroke-width="${t}" stroke-linecap="round" stroke-linejoin="round" ${a}/>`;
+  const kabar = isi => { const k = el('<div class="kabar" aria-live="polite"></div>'); isi.appendChild(k); let lama = ''; return (t, jenis = '') => { if(t + jenis === lama) return; lama = t + jenis; k.className = 'kabar ' + jenis; k.innerHTML = rapat(t); }; };
+  const kendali = isi => { const k = el('<div class="geser"></div>'); isi.appendChild(k); return k; };
+  const deret = (isi, daftar) => { const d = el('<div class="deret"></div>'); isi.appendChild(d); return daftar.map(([t, fn]) => { const b = el(`<button type="button" class="btn sm">${t}</button>`); b.onclick = () => fn(b); d.appendChild(b); return b; }); };
+
+  /* ---------- 6. mencari retak dengan gema; balok 30 x 12 cm, 10 satuan = 1 cm. Layarnya 0 sampai 130 mikrodetik. ---------- */
+  buat('cari-retak', isi => {
+    const X0 = 32, Y0 = 70, C = 10, TS = 226, T0 = 26, SKALA = 2.28, BAHAN = [{nama: 'besi', v: .5, x: 19, d: 5, atas: '#d3dae6', a: '#b4bfce', b: '#8793a8', t: 'Bunyi merambat 5.000 m/s di besi. Itu 0,5 cm setiap μs.'}, {nama: 'plastik', v: .2, x: 9, d: 4, atas: '#ffe39a', a: '#ffd36b', b: '#eeb43c', t: 'Bunyi merambat 2.000 m/s di plastik ini. Itu 0,2 cm setiap μs.'}];
+    const s = bidang(isi, 322, 'Balok dengan alat pemeriksa di atasnya. Layar di bawahnya menampilkan gema terhadap waktu.'), jenis = segmen(isi, 'Bahan balok', ['Balok besi', 'Balok plastik'], i => { henti(); m = i; bor = null; jenis(i); ubah(); }), k = kendali(isi), kata = kabar(isi);
+    let m = 0, bor = null, henti = () => {}; const kena = [false, false], buka = [false, false];
+    const x = geser(k, 'Letak alat pemeriksa', [1, 29, 1, 4], v => v + ' cm', () => { henti(); bor = null; ubah(); }), d = geser(k, 'Kedalaman bor', [1, 11, 1, 8], v => v + ' cm', () => { henti(); bor = null; ubah(); });
+    const [lihat, tombolBor] = deret(isi, [['Gerak lambat', () => putar()], ['Bor di sini', () => bora()]]);
+    const X = v => X0 + v * C, tepat = () => Math.abs(x.v - BAHAN[m].x) <= 1;
+    // tinggi garis di layar pada saat t mikrodetik
+    function layar(t){ const b = BAHAN[m], p = (t0, h, l = 1.3) => h * Math.exp(-(((t - t0) / l) ** 2)); return p(1.5, 44) + (tepat() ? p(2 * b.d / b.v, 34) + p(24 / b.v, 16) : p(24 / b.v, 38)) + 1.1 * Math.sin(t * 2.7) * Math.sin(t * .9); }
+    function gambarkan(t = null, dalam = null){
+      const b = BAHAN[m], a = X(x.v), retak = tepat(), g = 2 * b.d / b.v, dasar = 24 / b.v, X1 = X0 + 300, Y1 = Y0 + 120;
+      let o = `<defs><linearGradient id="g11r${m}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${b.a}"/><stop offset="1" stop-color="${b.b}"/></linearGradient></defs><path d="M${X0} ${Y0}l16 -16H${X1 + 12}L${X1} ${Y0}Z" fill="${b.atas}"/><path d="M${X1} ${Y0}l12 -16V${Y1 - 14}L${X1} ${Y1}Z" fill="${b.b}" /><path d="M${X1} ${Y0}l12 -16V${Y1 - 14}L${X1} ${Y1}Z" fill="#000" fill-opacity=".18"/><rect x="${X0}" y="${Y0}" width="300" height="120" fill="url(#g11r${m})"/>`;
+      for(let i = 0; i <= 12; i += 2) o += `<path d="M${X0 - 6} ${Y0 + i * C}h6" stroke="${SAMAR}" stroke-width="1.6"/>` + (i % 4 ? '' : teks(X0 - 9, Y0 + i * C + 5, i, SAMAR, 'end', 13)); o += teks(X0 - 4, Y0 - 12, 'cm', SAMAR, 'end', 13);
+      // lubang bor dan garis kedalaman yang dipilih
+      const yb = Y0 + d.v * C; if(dalam != null || bor){ const ujung = dalam != null ? Y0 + dalam * C : yb; o += `<path d="M${a - 5} ${Y0 - 8}V${r1(ujung - 6)}l5 6l5 -6V${Y0 - 8}Z" fill="#2b3346"/>`; } else o += `<path d="M${a - 26} ${yb}h52" stroke="#1d2536" stroke-width="2.4" stroke-dasharray="5 4"/><path d="M${a} ${Y0}V${yb}" stroke="#1d2536" stroke-width="1.6" stroke-dasharray="3 5"/>`;
+      if(buka[m]){ const q = X(b.x), y = Y0 + b.d * C; o += `<path d="M${q - 21} ${y + 2}l7 -6l6 5l8 -7l7 7l8 -5l6 6l-7 4l-8 -4l-7 7l-7 -6l-7 4Z" fill="#1d2536"/>`; }
+      // peraba dan kabelnya
+      if(dalam == null) o += `<path d="M${a} 34C${a} 14 ${a < 180 ? a + 60 : a - 60} 6 ${a < 180 ? a + 90 : a - 90} 6" fill="none" stroke="#39435a" stroke-width="4" stroke-linecap="round"/><rect x="${a - 13}" y="30" width="26" height="27" rx="5" fill="#2b3346"/><rect x="${a - 13}" y="36" width="26" height="6" fill="#f5b82e"/><rect x="${a - 15}" y="56" width="30" height="7" rx="2" fill="#5b6780"/>`;
+      else o += `<rect x="${a - 11}" y="${r1(Y0 + dalam * C - 82)}" width="22" height="${r1(34)}" rx="5" fill="#f07b2f"/><rect x="${a - 6}" y="${r1(Y0 + dalam * C - 50)}" width="12" height="12" rx="2" fill="#5b6780"/><path d="M${a - 3.5} ${r1(Y0 + dalam * C - 40)}h7V${r1(Y0 + dalam * C - 5)}l-3.500 5l-3.500 -5Z" fill="#cfd6e4" stroke="#5b6780" stroke-width="1"/>`;
+      // muka gelombang yang turun (biru) dan gemanya (jingga)
+      if(t != null){ const muka = (dd, w, l, naik) => { const y = Y0 + dd * C, h = naik ? -5 : 5; return `<path d="M${a - l} ${r1(y - h)}Q${a} ${r1(y + h)} ${a + l} ${r1(y - h)}" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-opacity=".75"/><path d="M${a - l} ${r1(y - h)}Q${a} ${r1(y + h)} ${a + l} ${r1(y - h)}" fill="none" stroke="${w}" stroke-width="4" stroke-linecap="round"/>`; };
+        const s1 = t * b.v; if(s1 <= 12) o += muka(s1, D, 15, false); else if(s1 <= 24) o += muka(24 - s1, J, 15, true); if(retak && s1 > b.d && s1 <= 2 * b.d) o += muka(2 * b.d - s1, J, 11, true); }
+      // layar
+      const kini = t == null ? 130 : Math.min(130, t), YB = TS + 66, tx = v => T0 + 12 + v * SKALA; o += `<rect x="10" y="${TS - 14}" width="340" height="106" rx="12" fill="#f5b82e"/><rect x="${T0 - 6}" y="${TS - 6}" width="320" height="90" rx="6" fill="#16202c"/>`;
+      for(const v of [0, 50, 100]) o += `<path d="M${r1(tx(v))} ${TS}V${YB + 2}" stroke="#fff" stroke-opacity=".14" stroke-width="1.4"/><text x="${r1(tx(v))}" y="${YB + 15}" font-size="13" font-weight="700" text-anchor="${v ? 'middle' : 'start'}" fill="#c4d0e2">${v}${v === 100 ? ' μs' : ''}</text>`;
+      o += `<path d="${lintas(0, kini, v => YB - layar(v), .5).replace(/([ML])([\d.]+)/g, (q, c, v) => c + r1(tx(+v)))}" fill="none" stroke="#7ef0c0" stroke-width="2.4" stroke-linejoin="round"/>`;
+      const puncak = (v, h, w, n) => kini >= v ? `<text x="${r1(v > 100 ? tx(130) : tx(v))}" y="${r1(YB - h - 6)}" font-size="13" font-weight="700" text-anchor="${v > 100 ? 'end' : 'middle'}" fill="${w}">${n}</text>` : '';
+      if(retak) o += puncak(g, 34, '#ffb067', g + ' μs') + puncak(dasar, 16, '#a9f3d6', 'dasar ' + dasar); else o += puncak(dasar, 38, '#a9f3d6', 'dasar ' + dasar + ' μs'); s.innerHTML = o;
+    }
+    function ubah(){
+      gambarkan(); const b = BAHAN[m], retak = tepat(), g = 2 * b.d / b.v;
+      if(!bor) kata(retak ? `Ada gema yang datang lebih awal, setelah ${g} μs. Setiap μs bunyi menempuh ${desimal(b.v)} cm. Atur kedalaman bornya, lalu bor.` : b.t + ' Geser alatnya dan perhatikan layar.', retak ? 'ok' : ''); lapor(isi, {letak: retak, bahan: m, besi: kena[0], plastik: kena[1]});
+    }
+    // satu detik di layar = 24 mikrodetik di besi, atau 60 di plastik
+    function putar(){ henti(); bor = null; const b = BAHAN[m], habis = 24 / b.v + 6, laju = m ? 45 : 18; kata(tepat() ? 'Sebagian bunyi memantul di retak dan pulang lebih dulu. Sisanya memantul di dasar balok.' : 'Bunyi turun sampai dasar balok, memantul, lalu pulang.'); henti = Alat.gerakkan(habis / laju, t => gambarkan(t * laju), () => { gambarkan(); }); }
+    function bora(){
+      henti(); const b = BAHAN[m], tuju = d.v; bor = null; henti = Alat.gerakkan(.5 + tuju * .09, t => gambarkan(null, Math.max(0, Math.min(tuju, (t - .2) / .09))), () => {
+        bor = true; const pas = tepat() && tuju === b.d; if(pas){ kena[m] = true; buka[m] = true; } gambarkan();
+        kata(pas ? `<b>Kena!</b> Retaknya ${b.d} cm di bawah permukaan. Bunyinya menempuh ${2 * b.d} cm, pergi dan pulang.` : !tepat() ? 'Tidak ada retak di sini. Cari dulu letak yang memberi gema tambahan di layar.' : tuju === 2 * b.d ? 'Belum kena. Itu jarak pergi <b>dan</b> pulang. Bagi dua.' : 'Belum kena. Kalikan cepat rambat dengan waktu gemanya, lalu bagi dua.', pas ? 'ok' : 'no'); ubah();
+      });
+    }
+    jenis(0); ubah();
+  });
+  misi('cari-retak', {letak: k => k.letak && k.bahan === 0, bor: k => k.besi, plastik: k => k.plastik});
+})();
