@@ -140,4 +140,26 @@
     lukis();
   });
   misi('napas', {tarik: k => k.arus === 'masuk', embus: k => k.arus === 'keluar', tahan: k => !k.arus && k.d > 8.9});
+
+  /* ---------- 4. gas dipanaskan: torak bebas atau dikunci ---------- */
+  buat('charles', isi => {
+    let kunci = 0; const pilih = segmen(isi, 'Torak', ['Torak bebas', 'Torak dikunci'], i => { kunci = i; segar(); }), s = bidang(isi, 268, 'Silinder bertorak di atas tungku atau es, dan grafik volume atau tekanan terhadap suhu'), kiri = Alat.svg('g', {}, s), kanan = Alat.svg('g', {}, s), kc = id(), bk = id();
+    const k = kendali(isi), t = geser(k, 'Suhu gas', [-73, 327, 10, 27], v => tulis(v) + ' °C', segar), angka = hasil(isi, ['Volume', 'Tekanan']), kata = kabar(isi), catatan = [new Set(), new Set()], X = 4, Y = 62, S = .78;
+    kiri.innerHTML = `<defs>${bolaIsi(bk, '#a9c8ff', '#1f55c9')}</defs><g></g><g></g><g transform="translate(${X} ${Y}) scale(${S})"></g>`; const [bawah, tabung, titik] = [...kiri.children].slice(1), molekul = kerumunan(s, titik, {n: 22, r: 4, isi: `url(#${bk})`, benih: 9});
+    const skala = {x0: 160, y0: 208, x1: 352, y1: 10, fx: v => 160 + (v + 273) * .3, fy: q => 208 - 17 * q};
+    function segar(){
+      const T = t.v + 273, V = kunci ? 5 : 5 * T / 300, p = kunci ? T / 3 : 100, h = 1.3 * V, a = atasGas(h), {fx, fy} = skala, C = catatan[kunci]; C.add(t.v); const nilai = c => 5 * (c + 273) / 300;   // tekanan memakai skala yang sama: 100 kPa setinggi 5 L
+      const panas = t.v > 27, dingin = t.v < 27, api = jepit((t.v - 27) / 300, 0, 1);
+      bawah.innerHTML = dingin ? gambar('es', X, 214, 140 * S, 50 * S) : gambar('kompor', X, 222, 140 * S, 50 * S) + (panas ? gambar('api', X + 12 * S, 222 - (14 + 15 * api) + 6, 116 * S, 14 + 15 * api, 'preserveAspectRatio="none"') : '');
+      tabung.innerHTML = silinder(X, Y - 8, S, h, {gas: warnaSuhu(T, 200, 600), pekat: .26, kaca: kc, lain: kunci ? [3, 125].map(x => `<rect x="${x}" y="${r1(a - 28)}" width="12" height="9" rx="2" fill="#d2342c" stroke="#8f1f19" stroke-width="1"/>`).join('') : ''}); titik.setAttribute('transform', `translate(${X} ${Y - 8}) scale(${S})`); molekul.atur([15, a + 6, 125, DASAR + 3], 80 * Math.sqrt(T / 300));
+      const w = kunci ? J : D, lurus = C.size > 2;
+      kanan.innerHTML = (lurus ? jejak([[fx(-273), fy(0)], [fx(-73), fy(nilai(-73))]], w, 'stroke-dasharray="2 6"') + jejak([[fx(-73), fy(nilai(-73))], [fx(327), fy(nilai(327))]], w, 'opacity=".5"') + `<circle cx="${fx(-273)}" cy="${fy(0)}" r="5" fill="var(--surface)" stroke="${w}" stroke-width="2.4"/>` : '')
+        + `<path d="M${r1(fx(t.v))} 208V${r1(fy(nilai(t.v)))}H160" fill="none" stroke="var(--muted)" stroke-width="1.4" stroke-dasharray="4 4"/>` + sumbu({...skala, cx: [], cy: [], nx: '', ny: kunci ? 'tekanan (kPa)' : 'volume (L)'}) + [[-273, '−273'], [0, '0'], [300, '300']].map(([v, n]) => `<path d="M${r1(fx(v))} 208v5" stroke="var(--ink)" stroke-width="1.5"/>` + kecil(fx(v), 226, n)).join('') + kecil(352, 243, 'suhu (°C)', 'end', 'var(--ink)') + (kunci ? [100, 200] : [5, 10]).map((v, i) => `<path d="M160 ${r1(fy(5 * (i + 1)))}h-5" stroke="var(--ink)" stroke-width="1.5"/>` + kecil(152, fy(5 * (i + 1)) + 4.5, tulis(v), 'end')).join('')
+        + [...C].map(c => `<circle cx="${r1(fx(c))}" cy="${r1(fy(nilai(c)))}" r="3" fill="${w}"/>`).join('') + `<circle cx="${r1(fx(t.v))}" cy="${r1(fy(nilai(t.v)))}" r="6" fill="${w}" stroke="var(--surface)" stroke-width="2"/>`;
+      angka(desimal(V, 1) + ' L', desimal(p, 0) + ' kPa');
+      kata(t.v === 327 ? `Dari 300 K menjadi 600 K. Suhu mutlaknya dua kali, ${kunci ? 'tekanannya' : 'volumenya'} juga dua kali.` : lurus && dingin ? `Garis putus-putusnya sampai ke nol di −273 °C. Itulah suhu nol mutlak, 0 K.` : kunci ? 'Toraknya dikunci, jadi ruangnya tetap. Yang berubah tekanannya.' : panas ? 'Torak bebas bergerak, jadi gas mengembang dan tekanannya tetap.' : dingin ? 'Gasnya menyusut, tetapi tekanannya tetap.' : 'Panaskan atau dinginkan gasnya. Setiap suhu yang kamu coba tercatat di grafik.', t.v === 327 || lurus && dingin ? 'ok' : ''); lapor(isi, {kunci, t: t.v, lurus});
+    }
+    pilih(0); segar();
+  });
+  misi('charles', {dua: k => !k.kunci && k.t === 327, setengah: k => k.kunci === 1 && k.t === 177, nol: k => k.lurus && k.t <= -53});
 })();

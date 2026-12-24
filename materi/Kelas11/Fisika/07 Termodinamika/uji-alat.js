@@ -3,4 +3,5 @@ module.exports = {
   'teori-kinetik-tekanan-energi': {molekul: `geser(0,40);await harap('40 molekul','sering');geser(0,20);geser(1,600);await harap('600 K','panas');geser(0,30);geser(1,300);geser(2,9);await harap('30 molekul, 9 L','tetap');`},
   'suhu-dan-kecepatan-molekul': {balap: `geser(0,300);geser(1,300);await harap('Helium 300 K','energi');tombol('Oksigen');geser(0,280);geser(1,320);await harap('Oksigen 320 K','laju');geser(0,800);await harap('Nitrogen 800 K','dobel');`},
   'hukum-boyle': {boyle: `geser(0,15);await harap('15 mL','dua');geser(0,60);await harap('60 mL','setengah');geser(0,12);await harap('12 mL','cari');`, napas: `geser(0,10);await harap('karet ditarik','tarik');await tunggu(4200);await harap('karet ditahan','tahan');geser(0,0);await harap('karet dilepas','embus');`},
+  'hukum-charles-dan-gay-lussac': {charles: `geser(0,327);await harap('bebas 327','dua');tombol('Torak dikunci');geser(0,177);await harap('dikunci 177','setengah');geser(0,97);geser(0,7);geser(0,-73);await harap('didinginkan','nol');`},
 };
