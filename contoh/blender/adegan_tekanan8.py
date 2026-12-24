@@ -1060,7 +1060,7 @@ def _satukan(daftar):
     _pakai_pengubah(o); [bpy.data.objects.remove(k, do_unlink=True) for k in L]; return o
 def _busur(cx, cz, r, a0, a1, n=20): return [(cx + r * cos(rad(a0 + (a1 - a0) * i / n)), cz + r * sin(rad(a0 + (a1 - a0) * i / n))) for i in range(n + 1)]
 def p8_bejana():
-    """Bejana berhubungan dari kaca, 36 x 24 satuan, miring 0, tanpa penyangga. Bentuk dalamnya (satuan SVG): pipa dasar x 50 sampai 310, y 196 sampai 214, ujungnya setengah lingkaran (rx 9); tabung A x 62 sampai 78; B x 110 sampai 170; C miring, dasarnya x 205 sampai 221 di y 196, mulutnya x 235 sampai 251 di y 40; D berleher x 282 sampai 298 dengan perut elips berpusat (290, 118), rx 26, ry 40. Semua mulut di y = 40. Dindingnya 3 satuan ke arah luar."""
+    """Bejana berhubungan dari kaca, 36 x 24 satuan, miring 0, tanpa penyangga. Bentuk dalamnya (satuan SVG): pipa dasar x 50 sampai 310, y 196 sampai 214, ujungnya setengah lingkaran (rx 9); tabung A x 62 sampai 78; B x 110 sampai 170; C miring, dasarnya x 205 sampai 221 di y 196, mulutnya x 235 sampai 251 di y 40; D berleher x 282 sampai 298 dengan perut elips berpusat (290, 118), rx 26, ry 40. Semua mulut di y = 40. Dindingnya 3 satuan ke arah luar. Sambungannya dilebur membulat, karena sambungan yang tajam membiaskan bintik hitam."""
     X, Z = _skala(360, 240); G = _kc()
     def tabung(x, r, d, y0, y1, geser=0, bibir=False):                               # tabung tegak berpenampang lonjong sisi lurus: setengah lebar r, setengah dalam d, dari y0 (bawah) ke y1 (atas); geser = kemiringannya
         R, h = d / 10, (y0 - y1) / 10; o = bubut([(0, 0), (R, 0)] + ([(R, h - .44), (R + .06, h - .40), (R + .13, h - .33), (R + .15, h - .20), (R + .13, h - .07), (R + .05, h)] if bibir else [(R, h)]) + [(0, h)], G, (0, 0, 0), seg=160)
@@ -1068,7 +1068,7 @@ def p8_bejana():
         return o
     def isi(t):
         k = bubut([(0, 0)] + [((9 + t) / 10 * sin(a), (9 + t) / 10 * (1 - cos(a))) for a in [pi / 2 * i / 16 for i in range(1, 17)]] + [((9 + t) / 10 * cos(a), (26 + 2 * t / 10) - (9 + t) / 10 * (1 - sin(a))) for a in [pi / 2 * i / 16 for i in range(16)]] + [(0, 26 + 2 * t / 10)], G, (X(50 - t), 0, Z(205)), seg=128, rot=(0, pi / 2, 0)); u = 40 if t else 20
-        return _satukan([k, *[tabung(x, r + t, d + t, 205, u, g, t > 0) for x, r, d, g in ((70, 8, 8, 0), (140, 30, 8.4, 0), (213, 8, 8, 30 / 156), (290, 8, 8, 0))], bola(1, (X(290), 0, Z(118)), G, ((26 + t) / 10, (17 + t) / 10, (40 + t) / 10), 128)])
+        return lebur([k, *[tabung(x, r + t, d + t, 205, u, g, t > 0) for x, r, d, g in ((70, 8, 8, 0), (140, 30, 8.4, 0), (213, 8, 8, 30 / 156), (290, 8, 8, 0))], bola(1, (X(290), 0, Z(118)), G, ((26 + t) / 10, (17 + t) / 10, (40 + t) / 10), 128)], G, .08, 70)
     o = lubangi(isi(3), [isi(0)]); o.data.set_sharp_from_angle(angle=rad(32)); tanpa_bayang(o); _lab(); kamera_datar(36, 0); return dict(tembus=True)
 def p8_pipa_u():
     """Pipa U dari kaca di atas alas kayu, 36 x 24 satuan, miring 0. Garis tengah pipanya: M121 20 V178 A24 24 0 0 0 145 202 H215 A24 24 0 0 0 239 178 V20, garis tengah dalamnya 22: kaki kiri x 110 sampai 132, kaki kanan x 228 sampai 250, bagian bawah y 191 sampai 213. Alas y 222 sampai 236. Dua klem besi di x 145 sampai 155 dan 205 sampai 215 menutupi pipa bawahnya."""
