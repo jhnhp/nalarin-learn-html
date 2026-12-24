@@ -49,4 +49,7 @@ module.exports = {
   'radiasi-hukum-stefan-boltzmann': {
     pancar: `geser(0, 1200); await harap('suhu 2 kali', 'suhu'); geser(0, 600); geser(1, 8); await harap('jari-jari 4 kali', 'besar'); geser(0, 1200); geser(1, 1); geser(2, .25); await harap('panas tetapi kecil dan mengilap', 'samar');`,
   },
+  'hukum-pergeseran-wien': {
+    wien: `geser(0, 5800); await harap('seperti Matahari', 'matahari'); geser(0, 3000); await harap('bintang jingga', 'infra'); geser(0, 9900); await harap('bintang biru', 'ultra');`,
+  },
 };

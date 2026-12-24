@@ -1,6 +1,6 @@
 /* Alat bab Kalor. Bendanya render Blender, adegannya di contoh/blender/adegan_f11_kalor.py.
    Pelajaran 1-4: sentuh, skala, skalamu, pemanas, joule. Pelajaran 5-7: campur, logamx, kurva, esair.
-   Pelajaran 8-10: celah, bimetal, cincin, tumpah, anomali, danau. Pelajaran 11-14: mentega, dinding, sambung, arus, pantai, pancar.
+   Pelajaran 8-10: celah, bimetal, cincin, tumpah, anomali, danau. Pelajaran 11-15: mentega, dinding, sambung, arus, pantai, pancar, wien.
    Warna: jingga benda panas dan kalor, biru benda dingin, ungu suhu akhir, hijau pertambahan ukuran. */
 (() => {
   const {el, tulis, buat, lapor, misi, bidang, geser, segmen, hasil, gerakkan, panahTepi} = Alat;
@@ -505,4 +505,32 @@
     segar(); hidup(s, gerak);
   });
   misi('pancar', {suhu: k => k.t === 2 && k.q === 1 && k.e === 1, besar: k => k.q === 4 && k.t === 1 && k.e === 1, samar: k => k.t > 1 && Math.abs(k.n - 1) < .06});
+
+  /* ---------- 15. warna bintang dan puncak pancarannya ---------- */
+  // warna yang tampak dari benda hitam bersuhu T kelvin
+  const TAMPAK = [[2500, [255, 157, 63]], [3000, [255, 177, 104]], [3600, [255, 199, 141]], [4300, [255, 216, 176]], [5000, [255, 228, 206]], [5800, [255, 241, 230]], [6600, [255, 250, 254]], [8000, [226, 233, 255]], [10000, [202, 217, 255]], [12100, [188, 206, 255]]];
+  const tampak = T => { const j = batas(TAMPAK.findLastIndex(v => v[0] <= T), 0, TAMPAK.length - 2), [a, p] = TAMPAK[j], [b, q] = TAMPAK[j + 1], f = batas((T - a) / (b - a), 0, 1); return p.map((v, i) => v + (q[i] - v) * f); };
+  const rgb = (c, k = 1, putih = 0) => `rgb(${c.map(v => 255 * (v / 255) ** 1.5).map(v => Math.round((v + (255 - v) * putih) * k)).join(',')})`;   // dikuatkan sedikit supaya bedanya jelas
+  buat('wien', isi => {
+    const MIRIP = [[2700, 'kawat lampu pijar'], [3600, 'Betelgeuse'], [3900, 'Aldebaran'], [4300, 'Arcturus'], [5800, 'Matahari'], [9900, 'Sirius'], [12100, 'Rigel']], B = 2.9e6, X0 = 14, L = 332, Y0 = 290, TT = 104, LM = 2000, X = l => X0 + l / LM * L;
+    // hukum Planck, tingginya dibagi puncaknya sendiri. l dalam nm
+    const planck = (l, T) => l ** -5 / (Math.exp(Math.min(600, 1.4388e7 / (l * T))) - 1), acak = i => { const v = Math.sin(i * 127.1 + 3.7) * 43758.5; return v - Math.floor(v); };
+    const s = bidang(isi, 328, 'Sebuah bintang, dan di bawahnya grafik kuat pancaran bintang itu untuk panjang gelombang 0 sampai 2.000 nanometer. Daerah cahaya tampak ada di antara 380 dan 750 nanometer.'), k = kendali(isi), T = geser(k, 'Suhu permukaan', [2500, 12100, 100, 4500], v => desimal(v, 0) + ' K', segar), angka = hasil(isi, ['Puncak pancaran', 'Letak puncak']), kata = kabar(isi);
+    const PELANGI = [[380, '#4b1a8f'], [430, '#3a36ff'], [480, '#00a8ff'], [510, '#00c96b'], [550, '#7ddc00'], [580, '#ffe000'], [610, '#ff9500'], [650, '#ff3a10'], [750, '#8a0d0d']], daerah = (a, b, w, t, tw) => `<rect x="${r1(X(a))}" y="140" width="${r1(X(b) - X(a))}" height="21" fill="${w}"/><text x="${r1((X(a) + X(b)) / 2)}" y="155" font-size="13" font-weight="700" text-anchor="middle" fill="${tw}">${t}</text>`;
+    s.innerHTML = `<defs><linearGradient id="pelangi-wien" gradientUnits="userSpaceOnUse" x1="${r1(X(380))}" x2="${r1(X(750))}" y1="0" y2="0">${PELANGI.map(([l, w]) => `<stop offset="${((l - 380) / 370).toFixed(3)}" stop-color="${w}"/>`).join('')}</linearGradient><clipPath id="bingkai-wien"><rect width="360" height="130" rx="12"/></clipPath><clipPath id="strip-wien"><rect x="${X0}" y="140" width="${L}" height="21" rx="5"/></clipPath><radialGradient id="muka-wien"><stop offset="0"/><stop offset=".55"/><stop offset=".9"/><stop offset="1"/></radialGradient><radialGradient id="pendar-wien"><stop offset=".3"/><stop offset=".48"/><stop offset="1" stop-opacity="0"/></radialGradient></defs>
+      <g clip-path="url(#bingkai-wien)"><rect width="360" height="130" fill="#070b18"/>${[...Array(46)].map((_, i) => `<circle cx="${r1(360 * acak(i))}" cy="${r1(130 * acak(i + 90))}" r="${r1(.5 + .9 * acak(i + 200))}" fill="#fff" fill-opacity="${(.3 + .6 * acak(i + 300)).toFixed(2)}"/>`).join('')}<circle cx="180" cy="58" r="104" fill="url(#pendar-wien)"/><circle cx="180" cy="58" r="36" fill="url(#muka-wien)"/></g>
+      <g clip-path="url(#strip-wien)">${daerah(0, 380, '#5a4a86', 'UV', '#fff')}${daerah(380, 750, 'url(#pelangi-wien)', 'tampak', '#fff" stroke="#1b2233" stroke-width="3" paint-order="stroke')}${daerah(750, LM, '#6e2a2a', 'inframerah', '#fff')}</g><g></g>`;
+    const [pendar, muka] = [...s.querySelectorAll('#pendar-wien stop, #muka-wien stop')].reduce((o, e) => { o[e.parentNode.id === 'pendar-wien' ? 0 : 1].push(e); return o; }, [[], []]), g = s.lastElementChild;
+    function segar(){
+      const t = T.v, l = B / t, c = tampak(t), letak = l < 380 ? 'ultraungu' : l > 750 ? 'inframerah' : 'tampak', m = MIRIP.find(v => v[0] === t), puncak = planck(2.8978e6 / t, t), P = [...Array(201)].map((_, i) => { const q = 12 + i * (LM - 12) / 200; return [r1(X(q)), r1(Y0 - TT * planck(q, t) / puncak)]; }), garis = 'M' + P.map(p => p.join(' ')).join('L');
+      muka.forEach((e, i) => e.setAttribute('stop-color', rgb(c, [1, 1, .93, .74][i], [.75, .25, 0, 0][i]))); pendar.forEach((e, i) => { e.setAttribute('stop-color', rgb(c)); e.setAttribute('stop-opacity', [.85, .42, 0][i]); });
+      const x = X(l), y = Y0 - TT, isian = `${garis}L${r1(X(LM))} ${Y0}L${X0} ${Y0}Z`;
+      g.innerHTML = teks(180, 119, `${desimal(t, 0)} K${m ? ', mirip ' + m[1] : ''}`, 'style="fill:#fff;stroke:#070b18;stroke-width:4px"') + `<path d="${isian}" fill="var(--muted)" fill-opacity=".16"/><clipPath id="isi-wien"><path d="${isian}"/></clipPath><rect x="${r1(X(380))}" y="${Y0 - TT}" width="${r1(X(750) - X(380))}" height="${TT}" fill="url(#pelangi-wien)" clip-path="url(#isi-wien)"/><path d="M${X0} ${Y0}h${L}" stroke="var(--ink)" stroke-width="1.6"/>`
+        + [0, 500, 1000, 1500, 2000].map(v => kecil(X(v), Y0 + 17, desimal(v, 0), v ? v === LM ? 'end' : 'middle' : 'start')).join('') + `<path d="${garis}" fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-linejoin="round"/><path d="M${r1(x)} ${r1(y)}V${Y0}" stroke="${U}" stroke-width="2.4" stroke-dasharray="5 4"/>` + bulat(x, y, U, 5.5) + teks(x, y - 10, desimal(l, 0) + ' nm', warna(U)) + kecil(X0 + L, Y0 + 33, 'panjang gelombang (nm)', 'end');
+      angka(desimal(l, 0) + ' nm', letak); const warnanya = t < 4000 ? 'jingga' : t < 5200 ? 'kuning' : t < 7700 ? 'putih' : 'putih kebiruan';
+      kata(letak === 'inframerah' ? `Puncaknya di <b>inframerah</b>, yang tidak terlihat. Dari cahaya tampak, merahnya paling kuat, jadi bintangnya tampak <b>${warnanya}</b>.` : letak === 'ultraungu' ? `Puncaknya di <b>ultraungu</b>. Dari cahaya tampak, birunya paling kuat, jadi bintangnya tampak <b>${warnanya}</b>.` : `Puncaknya di <b>cahaya tampak</b>. ${t < 5200 ? 'Merahnya lebih kuat daripada birunya' : 'Semua warna terpancar hampir sama kuat'}, jadi bintangnya tampak <b>${warnanya}</b>.`); lapor(isi, {t, l});
+    }
+    segar();
+  });
+  misi('wien', {matahari: k => Math.abs(k.l - 500) < 10.5, infra: k => k.l > 760, ultra: k => k.l < 375});
 })();
