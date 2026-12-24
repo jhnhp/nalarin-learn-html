@@ -293,4 +293,29 @@
     pilih(0); ganti(0);
   });
   misi('lempar-atas', {pas: k => k.jadi && k.n === 0 && k.v0 === 8, puncak: k => k.n === 1 && k.v0 > 0 && k.t > 0 && !k.v, atap: k => k.jadi && k.n === 1 && Math.abs(k.T - 2) < 1e-9});
+
+  /* ---------- 11. koin emas disentil mendatar, koin perak dilepas di saat yang sama; 100 satuan = 1 m ---------- */
+  buat('dua-koin', isi => {
+    // O: tempat koin lepas, sedikit di luar tepi meja; piringnya 1,2 m dari sana
+    const L = 158, O = 82, h = [.45, .8, 1.25]; let n = 1, henti = () => {}, coba = [];
+    const pilih = segmen(isi, 'Tinggi meja', h.map(x => desimal(x) + ' m'), i => { n = i; siap(); }), s = bidang(isi, 172, 'Dua koin jatuh dari tepi meja: yang perak lurus ke bawah, yang emas disentil mendatar. Piring kecil menunggu di lantai'), [dasar, atas] = lapis(s, ''); s.style.marginTop = '12px';
+    const k = kendali(isi), v = geser(k, 'Kelajuan sentilan', [0, 5, .2, 2], x => x ? desimal(x) + ' m/s' : 'tidak disentil', () => siap()); deret(isi, ['Sentil', () => mulai()]); const angka = hasil(isi, ['Waktu jatuh', 'Jarak dari meja']), kata = kabar(isi), lama = () => Math.sqrt(h[n] / 5);
+    const latar = () => { dasar.innerHTML = `<svg x="0" y="0" width="360" height="${L}" viewBox="0 0 360 ${L}">${gambar('meja', O - 94, L - h[n] * 100 - 8, 90, 140)}</svg><rect x="0" y="${L}" width="360" height="9" rx="3" fill="var(--line-2)"/>` + gambar('piring', O + 103, L - 10, 34, 12) + garis(`M5 ${L - 2}h8m-4 0V${r1(L - h[n] * 100 + 13)}m-4 0h8`, SAMAR, 1.6) + teks(33, L - h[n] * 50 + 10, rapat(desimal(h[n]) + ' m'), warna(SAMAR, 'font-size:13px')); };
+    // t: detik sejak lepas; jejak kedua koin ditinggalkan setiap 0,1 detik
+    function gambarkan(t){
+      const y0 = L - h[n] * 100, P = a => [O + v.v * a * 100, y0 + 500 * a * a], koin = (w, x, y, a = '') => gambar('koin-' + w, x - 11.5, y - 9, 23, 12.8, a), x = P(t)[0], y = P(t)[1]; let o = '';
+      if(t && v.v) o += garis('M' + Array.from({length: 25}, (_, i) => P(t * i / 24).map(r1).join(' ')).join('L'), D, 2, 'opacity=".7"');
+      for(let i = 1; i * .1 < t - 1e-9; i++){ const [a, b] = P(i * .1); if(v.v) o += garis(`M${O} ${r1(b - 2)}H${r1(a)}`, SAMAR, 1.4, 'stroke-dasharray="2 4"') + koin('emas', a, b, 'opacity=".55"'); o += koin('perak', O, b, 'opacity=".55"'); }
+      if(t && v.v) o += garis(`M${O} ${r1(y - 2)}H${r1(x)}`, SAMAR, 1.4, 'stroke-dasharray="2 4"');
+      o += t ? koin('perak', O, y) + koin('emas', x, y) : koin('perak', O - 37, y0 + 1) + koin('emas', O - 13, y0 + 1) + (v.v ? panahTepi(O + 6, y0 - 4, O + 10 + v.v * 14, y0 - 4, H, 4.4) + teks(O + 19 + v.v * 14, y0 + 1, 'v₀', warna(H, 'font-size:15px;text-anchor:start')) : '') + garis(`M${O} ${L - 14}h120m-120 -5v10m120 -10v10`, SAMAR, 1.6) + teks(O + 60, L - 21, '1,2 m', warna(SAMAR, 'font-size:13px')); atas.innerHTML = o + teks(352, 20, rapat('t = ' + tulis(t, 2) + ' s'), 'style="text-anchor:end"');
+    }
+    function siap(){ henti(); latar(); gambarkan(0); angka('…', '…'); kata('Koin mana yang lebih dulu tiba di lantai? Tebak, lalu sentil.'); lapor(isi, {}); }
+    function mulai(){
+      const T = lama(), x = v.v * T, kena = Math.abs(x - 1.2) < .05, t = desimal(T, 1); henti(); angka('…', '…'); kata('Diperlambat 5 kali. Bandingkan tinggi kedua koinnya.');
+      henti = gerakkan(T * 5, a => gambarkan(a / 5), () => { coba.push([n, v.v]); const sama = new Set(coba.filter(c => c[0] === n && c[1]).map(c => c[1])).size; angka(t + ' s', desimal(x) + ' m');
+        kata(!v.v ? `Keduanya jatuh lurus dan tiba bersama setelah ${t} s.` : kena ? `Masuk piring! Kedua koin tetap tiba bersama, setelah ${t} s.` : `Keduanya tiba bersama setelah ${t} s. Koin emas ${x < 1.2 ? 'belum sampai ke' : 'melewati'} piringnya.`, kena ? 'ok' : ''); lapor(isi, {n, kena, sama}); });
+    }
+    pilih(1); siap();
+  });
+  misi('dua-koin', {sama: k => k.sama >= 2, piring: k => k.kena && k.n === 1, tinggi: k => k.kena && k.n === 2});
 })();
