@@ -248,4 +248,23 @@
     pilih(1); segar();
   });
   misi('pv', {besar: k => k.W === 800, nol: k => k.dV === 0 && k.p !== 3, negatif: k => k.W < 0, jalur: k => k.semua});
+
+  /* ---------- 9. neraca energi: kalor masuk dari bawah, usaha keluar lewat torak ---------- */
+  buat('neraca', isi => {
+    const s = bidang(isi, 252, 'Silinder gas di atas tungku atau es. Di sampingnya tangki energi dalam: kalor masuk atau keluar dari bawah, usaha masuk atau keluar dari atas'), g = Alat.svg('g', {}, s), k = kendali(isi), kc = id(), kt = id(), tanda = v => (v > 0 ? '+' : '') + tulis(v).replace('-', '−');
+    const Q = geser(k, 'Kalor yang diterima gas (Q)', [-600, 600, 100, 500], v => tanda(v) + ' J', segar), W = geser(k, 'Usaha oleh gas (W)', [-600, 600, 100, 200], v => tanda(v) + ' J', segar), angka = hasil(isi, ['ΔU = Q − W']), kata = kabar(isi), X = 4, Y = 36, S = .74, TX = 182, TL = 80, T0 = 70, T1 = 184;
+    function segar(){
+      const q = Q.v, w = W.v, u = q - w, h = 7.2 + w / 140, y = v => T1 - (T1 - T0) * (1500 + v) / 3000, tebal = v => 5 + Math.abs(v) / 75, api = q / 600, wg = warnaSuhu(450 + u / 4.8, 200, 700), tengah = TX + TL / 2;
+      g.innerHTML = (q < 0 ? gambar('es', X, Y + 152, 140 * S, 50 * S) : gambar('kompor', X, Y + 160, 140 * S, 50 * S) + (q ? gambar('api', X + 12 * S, Y + 152 - 15 * api, 116 * S, 14 + 15 * api, 'preserveAspectRatio="none"') : '')) + silinder(X, Y, S, h, {gas: wg, pekat: .34, kaca: kc})
+        + `<defs><clipPath id="${kt}"><rect x="${TX}" y="${T0}" width="${TL}" height="${T1 - T0}" rx="10"/></clipPath></defs><rect x="${TX}" y="${T0}" width="${TL}" height="${T1 - T0}" rx="10" fill="var(--surface-2)"/><rect x="${TX}" y="${r1(y(u))}" width="${TL}" height="${r1(T1 - y(u))}" fill="${wg}" fill-opacity=".7" clip-path="url(#${kt})"/><rect x="${TX}" y="${T0}" width="${TL}" height="${T1 - T0}" rx="10" fill="none" stroke="var(--line-2)" stroke-width="2.4"/>`
+        + kecil(tengah, T1 - 22, 'energi', 'middle', 'var(--ink)') + kecil(tengah, T1 - 7, 'dalam', 'middle', 'var(--ink)') + `<path d="M${TX - 8} ${y(0)}H${TX + TL + 26}" stroke="var(--ink)" stroke-width="1.6" stroke-dasharray="4 4"/>` + kecil(TX - 12, y(0) + 4.5, 'awal', 'end')
+        + (q ? Alat.panahTepi(tengah, q > 0 ? 246 : 190, tengah, q > 0 ? 190 : 246, J, tebal(q)) : '') + kecil(tengah + 24, 224, q ? `kalor ${tulis(Math.abs(q))}\u00a0J` : 'tanpa kalor', 'start', J)
+        + (w ? Alat.panahTepi(tengah, w > 0 ? 64 : 8, tengah, w > 0 ? 8 : 64, D, tebal(w)) : '') + kecil(tengah + 24, 40, w ? `usaha ${tulis(Math.abs(w))}\u00a0J` : 'tanpa usaha', 'start', D)
+        + (u ? Alat.panahTepi(TX + TL + 14, y(0), TX + TL + 14, y(u), U, 5) : '') + teks(TX + TL + 27, y(0) + (u < 0 ? 24 : -27), 'ΔU', `style="fill:${U};text-anchor:start"`) + teks(TX + TL + 27, y(0) + (u < 0 ? 42 : -9), tanda(u) + '\u00a0J', `style="fill:${U};text-anchor:start;font-size:15px"`);
+      angka(`${tulis(q).replace('-', '−')} − ${w < 0 ? `(${tanda(w)})` : tulis(w)} = ${tanda(u)} J`.replace(/ /g, '\u00a0'));
+      kata(!q && !w ? 'Tidak ada energi yang keluar atau masuk.' : q > 0 && u === 0 ? 'Semua kalor menjadi usaha. Energi dalam dan suhu gas tetap.' : q > 0 && w > q ? 'Gas menerima kalor, tetapi usahanya lebih besar. Kekurangannya diambil dari energi dalam, jadi gasnya mendingin.' : !q && w < 0 ? 'Tidak ada api, tetapi gasnya memanas. Energinya datang dari dorongan torak, seperti paku yang dipukul.' : !q ? 'Gas bekerja tanpa menerima kalor. Energinya diambil dari simpanannya sendiri, jadi gasnya mendingin.' : !w ? `Torak diam, jadi semua kalor ${q > 0 ? 'masuk ke' : 'keluar dari'} energi dalam.` : q > 0 && w > 0 ? `Dari ${tulis(q)} J kalor, ${tulis(w)} J keluar sebagai usaha. Sisanya memanaskan gas.` : q > 0 ? 'Kalor dan dorongan torak sama-sama memberi energi. Gasnya jauh lebih panas.' : w > 0 ? 'Energi keluar sebagai kalor dan sebagai usaha. Gasnya jauh lebih dingin.' : u === 0 ? 'Energi dari dorongan torak langsung keluar sebagai kalor. Suhu gas tetap.' : u > 0 ? 'Energi dari dorongan torak lebih besar daripada kalor yang keluar. Gasnya memanas.' : 'Kalor yang keluar lebih besar daripada energi dari dorongan torak. Gasnya mendingin.', q >= 0 && (!q && w < 0 || q > 0 && w >= q) ? 'ok' : ''); lapor(isi, {q, w, u});
+    }
+    segar();
+  });
+  misi('neraca', {mampat: k => !k.q && k.u === 300, habis: k => k.q === 400 && !k.u, dingin: k => k.q > 0 && k.u < 0});
 })();

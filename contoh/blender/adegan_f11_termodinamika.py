@@ -2,7 +2,7 @@
 import os
 from kit import *
 from kit import teks as _teks
-from kit_sma import kaca_jernih, nyala_bahan, kepulan, cairan, asap_bahan
+from kit_sma import kaca_jernih, nyala_bahan, kepulan, cairan, asap_bahan, lebur
 from adegan_fisika import pohon, cemara, rumah
 from adegan_gerak import _selesai, cakram, kapsul, profil
 from adegan_kuadrat import _siang, _dalam, _padang, _meja_studio
@@ -344,3 +344,19 @@ def f11t_dua_paku():
     kubus((5.6, 3.8, 1.5), (5.4, .4, .75), kayu('balok kayu', '#d3a366', '#a3743f', .7, 'X', .6), .1); _paku((4.9, .2, 1.05), (0, 0, 0), 1.0, 0); _palu_besi((4.95, .2, 6.2), (0, -1.42, 0), 1.18); k = pijar('garis pukul', '#f2a51e', 2)
     for q in (-62, -25, 25, 62): a = rad(q); antara((4.9 + .75 * sin(a), .1, 4.75 + .75 * cos(a) * .3), (4.9 + 1.5 * sin(a), .1, 4.75 + 1.25 * cos(a) * .6), .045, k)
     langit([(-1, '#c9cfdd'), (0, '#f4f1ec'), (1, '#e6efff')], .5); lampu((-7, -8, 12), 1300, 4, '#fff0d8', (0, 0, 2)); lampu((10, -6, 9), 520, 5, '#dbe8ff', (2, 0, 2)); kamera((0, -17.5, 6.2), (0, .3, 3.9), 38); return dict(terang=.03)
+def _botol(x, y, z=0, t=6.2, r=1.35, l=.46):
+    """Botol kaca kosong berleher sempit; mulutnya di z + t dan jari-jari lehernya l."""
+    bahu = [(l + (r - l) * (1 + cos(pi * i / 14)) / 2, t * (.5 + .27 * i / 14)) for i in range(15)]; d = .1; k = kaca_jernih()
+    luar = [(0, 0), (r - .2, 0), (r - .05, .06), (r, .22)] + bahu + [(l, t - .42), (l + .09, t - .38), (l + .09, t - .08), (l + .04, t)]
+    dalam = [(l - d, t)] + [(max(a - d, .02), b) for a, b in bahu[::-1]] + [(r - d, .3), (r - .28, .16), (0, .16)]; return bubut(luar + dalam, k, (x, y, z), sudut=50)
+def _balon_karet(x, y, z, w, R=0, l=.46):
+    """Balon di mulut botol. z = tinggi mulutnya, R = jari-jari balon; R = 0 berarti kempis dan terkulai."""
+    m = mat('balon karet ' + w, w, .28, lapis=.6, sss=.12); bubut([(l + .1, -.62), (l + .17, -.6), (l + .17, -.5), (l + .11, -.45), (l + .1, 0), (l + .08, .12), (0, .12)], m, (x, y, z), sudut=40)
+    if R: return bubut([(l + .1, -.1)] + [(max((l + .1) * (1 - u) ** 2, R * 2 * (u * (1 - u)) ** .5 * (.5 + .5 * min(1, u / .62) ** .8)), -.05 + 2.3 * R * u) for u in [(1 - cos(pi * i / 48)) / 2 for i in range(3, 48)]] + [(0, -.05 + 2.3 * R)], m, (x, y, z), sudut=0)
+    o = lebur([((0, 0, -.1), (.05, 0, .55), .5, .42), ((.05, 0, .55), (.55, 0, .95), .42, .4), ((.55, 0, .95), (1.1, 0, .55), .4, .46), ((1.1, 0, .55), (1.3, 0, -.75), .46, .6)], m, .05, 8); o.location = (x, y, z); o.scale = (1, .62, 1); return o
+def f11t_balon_botol():
+    """Botol yang mulutnya ditutup balon: di meja balonnya kempis, di mangkuk air hangat balonnya berdiri."""
+    _dapur('#e6e2ea', '#f4eef2', ('#b98a5c', '#80573a')); _botol(-4.6, .2); _balon_karet(-4.6, .2, 6.2, '#e2392f'); m = mat('mangkuk porselen', '#fbfaf5', .16, lapis=.8, sss=.1); b = mat('garis mangkuk', '#2f6fd0', .2, lapis=.8); x = 4.3
+    P = [(0, 0), (1.7, 0), (1.75, .25)] + [(1.75 + 1.85 * sin(q), .25 + 2.35 * (1 - cos(q))) for q in [pi / 2 * i / 14 for i in range(1, 15)]]; bubut(P + [(3.56, 2.72), (3.46, 2.66)] + [(max(a - .16, 0), c + .1) for a, c in P[::-1][:-2]] + [(0, .3)], m, (x, .2, 0), sudut=50); bubut([(3.55, 2.2), (3.63, 2.25), (3.64, 2.42), (3.61, 2.47)], b, (x, .2, 0), sudut=40)
+    silinder(3.36, .05, (x, .2, 2.12), cairan('air hangat', '#bfe4f3', .5), .01); _botol(x, .2, .32); _balon_karet(x, .2, 6.52, '#e2392f', 1.75); [_uap(x + d, .2 + e, 2.3, 3.2, .3, 8, .14, i + 4) for i, (d, e) in enumerate(((-2.4, -.4), (2.3, .2), (-1.9, 1.2), (2.0, -1.4)))]
+    kamera((0, -19.5, 8.6), (0, .3, 4.9), 34); return dict(terang=.04)

@@ -8,4 +8,5 @@ module.exports = {
   'sistem-dan-hukum-ke-0': {sup: `geser(0,60);await harap('tanpa tutup','terbuka');tombol('Pasang tutup');await harap('ditutup','tertutup');tombol('Pasang busa');await harap('ditutup dan dibungkus','terisolasi');`},
   'derajat-kebebasan-dan-energi-dalam': {kebebasan: `geser(0,1500);geser(1,1500);await harap('energi sama','energi');geser(1,2500);await harap('suhu sama','suhu');tombol('Oksigen panas');geser(1,3500);await harap('getaran aktif','getar');`},
   'usaha-luar-pada-proses-termodinamika': {pv: `geser(0,8);geser(1,1);await harap('4 L ke 8 L','besar');tombol('Atas');tombol('Bawah');await harap('tiga jalur','jalur');geser(0,4);await harap('volume tetap','nol');geser(0,2);await harap('dimampatkan','negatif');tombol('▶ Jalankan');await tunggu(1200);`},
+  'hukum-1-termodinamika': {neraca: `geser(0,0);geser(1,-300);await harap('dimampatkan 300 J','mampat');geser(0,400);geser(1,400);await harap('kalor habis jadi usaha','habis');geser(0,200);geser(1,500);await harap('mendingin','dingin');`},
 };
