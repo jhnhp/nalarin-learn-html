@@ -4,8 +4,8 @@ from kit import *
 from adegan_fisika import pohon, cemara, rumah, buku, lilin
 from adegan_gerak import kapsul, profil, cakram, mobil, tas
 from adegan_tatasurya7 import _kelapa, _pisang
-from adegan_gelombang8 import halus, _meja_tua
-from adegan_campuran8 import _acak, _butiran, _gundukan, _besi, _sekop, _gradasi
+from adegan_gelombang8 import halus, _meja_tua, _terang
+from adegan_campuran8 import _acak, _butiran, _gundukan, _besi, _sekop, _gradasi, _lab, _kc, _kaca_tembus, _lengkung
 from bentuk_organik import lebur
 
 V = Vector
@@ -802,3 +802,67 @@ def p8s_cerita_kuda():
     pj = mat('perdu jauh', '#82ab6b', .95, benjol=.8, frek=1.6, jarak=.2); [bola(a.uniform(1.4, 2.6), (x + a.uniform(-1, 1), 80, .6), pj, (1.5, 1, .8), 20, goyang=.25) for x in range(-66, 68, 4)]; _kota_magdeburg()
     [_awan(x_, 180, z_, s_, b_, '#ffffff', .4) for x_, z_, s_, b_ in ((-72, 33, 6.5, 3), (-4, 35, 5.4, 6), (96, 31, 6.6, 8))]
     langit([(-1, '#b9b08c'), (0, '#eef7ff'), (.14, '#b5dcfb'), (1, '#4a94de')], .85, LANGIT); matahari((.42, .75, -.62), 3.5, '#ffe6bd', 1.5); kamera((2.4, -18.6, 5.6), (2.35, 0, 1.9), 27.4); return dict(terang=.1)
+
+# ---------- benda untuk alat dan diagram ----------
+def _skala(l, t, m=0):
+    """Pengubah letak SVG menjadi letak Blender untuk kamera_datar yang berpusat di titik nol dan miring m derajat: X(x) dan Z(y, kedalaman)."""
+    return (lambda x: (x - l / 2) / 10), (lambda y, b=0: ((t / 2 - y) / 10 - b * sin(rad(m))) / cos(rad(m)))
+def p8_papan_paku():
+    """Lima alas kayu bertiang dengan 1, 4, 9, 25, dan 100 paku: 5 kotak 20 x 25 satuan, miring 22 dan barisnya berselang-seling supaya setiap ujungnya terlihat. Di dalam kotak (satuan SVG), semuanya berpusat di x = 100: ujung paku baris tengah y = 198 (baris terdepan 100 paku y = 208, terbelakang y = 188); pangkal paku y = 222; alas x 5 sampai 195, tepi bawahnya y = 246. Dua tiang tegak berpusat di x = 26 dan 174, tebal 5, puncaknya y = 37; papan penekan bergeser di antaranya."""
+    M = 22; X, Z = _skala(1000, 250, M); k, b, g = kayu('alas paku', '#c08a55', '#8a5a30', .7, 'X', .45, .3), _besi('#7f8a9c', .28), _besi('#8a94a6', .22); z0, z1 = Z(222), Z(198); pk = bubut([(0, 0), (.15, 0), (.15, z1 - z0 - .72), (.012, z1 - z0), (0, z1 - z0)], g, seg=20, sudut=30); me = pk.data; me.materials.append(mat('ujung paku', '#f4f7fb', .3, logam=.6, pijar=.35)); [setattr(q, 'material_index', 1) for q in me.polygons if q.center.z > z1 - z0 - .7]; bpy.data.objects.remove(pk); t = z0 - Z(246, -3.4); kd = kayu('muka alas paku', '#a06c3c', '#6f4623', .7, 'X', .5, .25)
+    for i, (n, d) in enumerate(((1, 0), (2, 2.7), (3, 2.15), (5, 1.22), (10, .60))):
+        x = X(200 * i + 100); kubus((19, 6.8, t), (x, 0, z0 - t / 2), k, .10); kubus((18.9, .06, t - .08), (x, -3.4, z0 - t / 2), kd, .02); [_taruh(me, (x + (u - (n - 1) / 2 + (v % 2 - .5) / 2 * (n > 1)) * d, (v - (n - 1) / 2) * d, z0)) for u in range(n) for v in range(n)]
+        for s in (-1, 1): antara((x + s * 7.4, 0, z0), (x + s * 7.4, 0, Z(40)), .25, b); bola(.36, (x + s * 7.4, 0, Z(40.5)), b, seg=24); bubut([(0, 0), (.62, 0), (.62, .14), (.40, .30), (.25, .34)], b, (x + s * 7.4, 0, z0), seg=40)
+    _terang(2.5); kamera_datar(100, M); return dict(tembus=True)
+def p8_balon_buku():
+    """Balon merah utuh, sobekan balon, papan penekan, dan tiga buku (merah bata, hijau, kuning): 6 kotak 16 x 11 satuan, miring 22 seperti papan-paku. Semuanya berpusat di x = 80 dan duduk di tepi bawah kotak (y = 110).
+    Balon: y 10 sampai 110, badannya x 34 sampai 126, simpulnya di kanan sampai x = 137; di bidang yang disentuhnya, papan dan paku menutupi 4 satuan tepinya. Papan: muka depan x 3 sampai 157 dan y 102 sampai 110, muka atasnya terlihat 20 di atas itu; gelang dan potongan tiangnya di x = 6 dan 154. Buku: punggungnya x 15 sampai 145 dan y 96 sampai 110, sampul atasnya terlihat 20 di atas itu.
+    Menumpuk: kedalaman papan dan buku sama, jadi buku pertama digeser naik 8 dari papan dan buku berikutnya 14. Tepi bawah papan = puncak gambar balon + 14, tepi bawah balon = ujung paku baris tengah + 4."""
+    M = 22; X, Z = _skala(960, 110, M); D = 5.4; c = lambda i: X(160 * i + 80); m = mat('karet balon', '#e8322c', .16, lapis=.6, sss=.12); m2 = mat('karet sobek', '#e8322c', .28, lapis=.45, sss=.12); bs = _besi('#7f8a9c', .28)
+    # balon utuh, rebah: lehernya di kanan
+    P = [(5.0 * max(0, 1 - (t / 4.6) ** 2) ** .5, t) for t in [-4.6 * cos(pi * i / 60) for i in range(56)]]; P = [(r, t) for r, t in P if t < 4.42] + [(1.02, 4.52), (.62, 4.70), (.42, 4.86), (.36, 5.0)]
+    bubut(P, m, (c(0), 0, Z(60)), rot=(0, pi / 2, 0), seg=128, sudut=0); pipa([(c(0) + 5.05, .36 * cos(a) * .9, Z(60) + .36 * sin(a) * .9) for a in [2 * pi * i / 16 for i in range(16)]], .17, m, siklik=True); bubut([(.22, 0), (.36, .16), (.60, .52), (.56, .56), (.16, .2)], m, (c(0) + 5.12, 0, Z(60)), rot=(0, pi / 2 + .25, 0), seg=40, sudut=0)
+    # sobekan: satu lembar besar yang tepinya menggulung dengan leher balon, dan tiga serpihan
+    z0 = Z(110, -1.7)
+    def robek(x, y, R, b, naik, p=(1, 1)):
+        f = lambda a: R * (1 + .50 * _nn(cos(a) * 1.4 + b, sin(a) * 1.4, b) + .30 * _nn(cos(a) * 3.6, sin(a) * 3.6 + b, 2))
+        def g(i, j): a = 2 * pi * i; r = f(a) * j; h = naik * j ** 2 * (.8 + 1.3 * _nn(cos(a) * 1.1, sin(a) * 1.1 + b * 2, 7)) + .05 * R * _nn(r * cos(a) * .6, r * sin(a) * .6 + b, 4) * (1 - j); k = 1 - .16 * j ** 3; return x + r * k * cos(a) * p[0], y + r * k * sin(a) * p[1], z0 + .10 + max(-.04, h)
+        return lembar(g, 90, 22, m2, tebal=.08)
+    robek(c(1) - .3, .2, 3.4, 1.7, 1.5, (1.15, .60)); robek(c(1) + 5.0, -.5, 1.15, 4.1, .7, (1.2, .75)); robek(c(1) - 5.2, -.9, .95, 6.3, .5, (1.2, .8)); robek(c(1) + 3.6, 1.4, .8, 8.8, .4, (1.3, .8))
+    O = V((c(1) - 3.5, .5, z0 + .55)); u = V((-.86, -.22, .38)).normalized(); pipa([O + V((1.5, 0, -.30)), O + V((.7, 0, -.05)), O, O + u * .75], .34, m2, ujung=lambda t: 2.0 - 1.1 * t); w = u.cross(V((0, 0, 1))).normalized(); h = u.cross(w); pipa([O + u * .80 + (w * cos(a) + h * sin(a)) * .36 for a in [2 * pi * i / 14 for i in range(14)]], .17, m2, siklik=True)
+    # papan penekan dengan dua gelang tiang; potongan tiangnya ikut digambar supaya menyambung dengan tiang di belakang papan
+    t = .8 / cos(rad(M)); zb = Z(110, -D / 2); kubus((15.4, D, t), (c(2), 0, zb + t / 2), kayu('papan penekan', '#e0b273', '#b98448', .8, 'X', .42, .3), .08); kubus((15.3, .06, t - .06), (c(2), -D / 2, zb + t / 2), kayu('muka papan penekan', '#b27b42', '#86572a', .8, 'X', .5, .25), .02); [(bubut([(.26, 0), (.52, 0), (.52, .34), (.46, .42), (.26, .42), (.26, 0)], bs, (c(2) + s * 7.4, 0, zb + t), seg=40), antara((c(2) + s * 7.4, 0, zb + t), (c(2) + s * 7.4, 0, zb + t + 1.25), .25, bs)) for s in (-1, 1)]
+    # buku bersampul tebal, punggungnya menghadap kamera
+    t = 1.4 / cos(rad(M))
+    for i, w in enumerate(('#c2523a', '#2f8a5d', '#e6ae2e')):
+        x = c(3 + i); kt = mat('sampul buku%d' % i, w, .5, lapis=.3, benjol=.12, frek=30, jarak=.01); em = mat('emas buku', '#f3dc9a', .35, lapis=.4); kubus((13, D, .16), (x, 0, zb + .08), kt, .05); kubus((13, D, .16), (x, 0, zb + t - .08), kt, .05); kubus((12.6, D - .5, t - .28), (x, .2, zb + t / 2), mat('kertas buku', '#f6efdc', .9), .02)
+        lembar(lambda u, v: (x + (u - .5) * 13, -D / 2 + .30 - .30 * sin(pi * v) ** .55, zb + t * v), 2, 24, kt); [lembar(lambda u, v, q=q, h=h: (x + q + (u - .5) * h, -D / 2 + .288 - .30 * sin(pi * v) ** .55, zb + .01 + (t - .02) * v), 2, 24, em) for q, h in ((-5.5, .26), (-4.9, .12), (5.5, .26), (4.9, .12))]; kubus((11.2, D - 1.5, .02), (x, .1, zb + t), mat('garis sampul%d' % i, campur(w, '#ffffff', .16), .5, lapis=.3), .005)
+    _terang(2.5); kamera_datar(96, M); return dict(tembus=True)
+def _busa(x, y0, z, l, d, t, f, m, garis):
+    """Balok busa yang muka atasnya turun sejauh f(x, y); (x, y0, z) = tengah sisi depan bagian bawah. Garis warna di sisinya ikut melekuk."""
+    n, k = 90, 70; H = lambda i, j: (x + (i - .5) * l, y0 + j * d, z + t - f((i - .5) * l, y0 + j * d)); lembar(H, n, k, m)
+    for tepi, q in (((lambda u: (u, 0)), 90), ((lambda u: (0, 1 - u)), 70), ((lambda u: (1, u)), 70)):
+        o = lembar(lambda u, v: (H(*tepi(u))[0], H(*tepi(u))[1], z + (H(*tepi(u))[2] - z) * v), q, 24, m); o.data.materials.append(garis)
+        for p in o.data.polygons: p.material_index = 1 if (p.index // q) in (9, 10, 11, 17, 18, 19) else 0
+def p8_kardus():
+    """Kardus buku yang sama (60 x 50 x 20 cm) di atas tiga busa: rebah, miring, tegak; 36 x 16 satuan, miring 12, 1 satuan = 7 cm. Pusat kolomnya x = 60, 180, 300; busanya selebar 114, sisi depannya y 126 sampai 158. Lekukan busa sebanding tekanannya: 600, 1.500, 1.800 Pa."""
+    M = 12; X, Z = _skala(360, 160, M); s = 1 / 7; A, B, C = 60 * s, 50 * s, 20 * s; yd, D, T = -4.3, 8.6, 3.3; z0 = Z(158, yd); kr = mat('kardus', '#cb965d', .85, benjol=.3, frek=26, jarak=.015, ragam=.3, gelap='#b57f47', frek2=1.2); lk = mat('lakban', '#ecd09a', .3, lapis=.5); lb = mat('label kardus', '#f7f4ea', .7); bk = mat('gambar buku', '#2f62b8', .7); bs = mat('busa', '#ffd23f', .95, benjol=1, frek=30, jarak=.05, ragam=.25, gelap='#f0b52c', frek2=9); gr = mat('busa bergaris', '#f08a3c', .95, benjol=1, frek=30, jarak=.05, ragam=.25, gelap='#dd7228', frek2=9)
+    def kotak():
+        with Kumpul() as g:
+            kubus((A, B, C), (0, 0, 0), kr, .10); kubus((A + .03, 1.0, C + .03), (0, 0, 0), lk, .04); kubus((2.6, 1.8, .03), (-A / 2 + 2.1, -B / 2 + 1.65, C / 2 + .01), lb, .01)
+            for e in (-1, 1): lembar(lambda i, j, e=e: (-A / 2 + 2.1 + e * (.06 + i * .80), -B / 2 + 1.65 + (j - .5) * 1.1 - .10 * sin(pi * i), C / 2 + .035), 10, 2, bk)
+        return g.isi
+    for x, l, d, h, P in ((60, A, B, C, 600), (180, A, C, B, 1500), (300, B, C, A, 1800)):
+        q = P * .00070; cx = X(x); y0 = yd + .18; f = lambda u, v, l=l, d=d, q=q, y0=y0: q * math.exp(-(max(0, abs(u) - l / 2) ** 2 + max(0, y0 - v, v - y0 - d) ** 2) ** .5 / .60); _busa(cx, yd, z0, 11.4, D, T, f, bs, gr)
+        e = induk(kotak()); e.location = (cx, y0 + d / 2, z0 + T - q + h / 2); e.rotation_euler = (0, 0, 0) if P == 600 else (pi / 2, 0, 0)
+        if P == 1800: e.rotation_mode = 'QUATERNION'; e.rotation_quaternion = (Matrix.Rotation(pi / 2, 3, 'Y') @ Matrix.Rotation(pi / 2, 3, 'X')).to_quaternion()
+    _terang(2.6); kamera_datar(36, M); return dict(tembus=True)
+def p8_botol_lubang():
+    """Dua kotak 10 x 22 satuan, miring 0, 1 cm = 7 satuan SVG. Kotak 1: botol plastik bening bermulut lebar setinggi 26 cm; dinding dalamnya x 13 sampai 87, dasar dalamnya y = 219, bagian lurusnya sampai y = 50 (24 cm), bibirnya y = 38; tiga corong lubang di dinding kanan pada y = 192, 136, 80, mulut luarnya x = 92. Kotak 2: balok ganjal kayu x 8 sampai 92, y 199 sampai 220."""
+    X, Z = _skala(200, 220); x, z = X(50), Z(219.7); r = 3.84; rusuk = lambda h: .07 * sum(math.exp(-((h - q) / .16) ** 2) for q in (1.45, 1.95, 5.3, 5.8, 10.9, 11.4, 15.6, 16.1)); L = [(r - rusuk(.3 + 16.5 * i / 200), .3 + 16.5 * i / 200) for i in range(201)]
+    P = [(0, 0), (3.52, 0), (3.72, .05), (3.82, .16)] + L + [(3.82, 16.95), (3.72, 17.18), (3.46, 17.38), (3.24, 17.46), (3.18, 17.55), (3.18, 17.62), (3.27, 17.67), (3.18, 17.73), (3.18, 17.80), (3.27, 17.85), (3.18, 17.91), (3.18, 18.0), (3.30, 18.05), (3.30, 18.16), (3.22, 18.2)]
+    I = [(q - .14, max(h, .07)) for q, h in P[1:]]; tanpa_bayang(bubut(P + I[::-1] + [(0, .07)], kaca('plastik botol', '#f4fbff', 0, 1.42), (x, 0, z), seg=128, sudut=60))
+    cr = mat('corong', '#ff7a1c', .35, lapis=.5)
+    for y in (192, 136, 80): bubut([(.20, 0), (.46, 0), (.46, .10), (.30, .14), (.30, .56), (.20, .56), (.20, 0)], cr, (X(86.4), 0, Z(y)), rot=(0, pi / 2, 0), seg=40, sudut=30)
+    kubus((8.4, 5, 2.08), (X(150), 0, Z(209.4)), kayu('balok ganjal', '#c98f55', '#94602f', .8, 'X', .5, .25), .14)
+    _lab(); kamera_datar(22, 0); return dict(tembus=True)
