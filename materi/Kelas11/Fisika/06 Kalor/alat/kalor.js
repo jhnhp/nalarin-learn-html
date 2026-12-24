@@ -232,14 +232,15 @@
   misi('celah', {tutup: k => k.pas, aman: k => k.n === 0 && k.L === 50 && k.T === 60 && k.sisa > -1e-9, tetap: k => k.T >= 55 && Math.abs(k.d) < 3 && k.L === 50});
 
   const LOGAM = [['Aluminium', 24, '#cfd6e0', '#98a2b3'], ['Kuningan', 19, '#dcae45', '#a87c1f'], ['Tembaga', 17, '#d07c48', '#9a5228'], ['Baja', 12, '#8791a1', '#5c6675'], ['Invar', .9, '#b9ad93', '#857a62']];
+  const BATERAI = '<defs><linearGradient id="kilau-baterai" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".3"/><stop offset=".3" stop-color="#fff" stop-opacity=".5"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></linearGradient></defs><rect x="125" y="26" width="5" height="8" rx="1.2" fill="#aeb6c4"/><rect x="86" y="21" width="40" height="18" rx="3" fill="#3b4352"/><path d="M112 21h11a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3h-11Z" fill="#d98a3a"/><rect x="86" y="21" width="40" height="18" rx="3" fill="url(#kilau-baterai)"/><path d="M91 30h7M115.5 30h7M119 26.5v7" stroke="#fff" stroke-width="2"/>';
   buat('bimetal', isi => {
-    const s = bidang(isi, 220, 'Bilah dari dua logam yang direkatkan, dijepit di ujung kirinya. Kalau ujung kanannya menyentuh kontak di atasnya, lampu alarm menyala.'), k = kendali(isi), nama = v => LOGAM[v][0];
+    const s = bidang(isi, 220, 'Bilah dari dua logam yang direkatkan, dijepit di ujung kirinya. Kalau ujung kanannya menyentuh kontak di atasnya, rangkaian baterainya tersambung dan lampu alarm menyala.'), k = kendali(isi), nama = v => LOGAM[v][0]; s.setAttribute('viewBox', '0 -20 360 240');
     const T = geser(k, 'Suhu', [-40, 140, 5, 20], v => desimal(v) + ' °C', segar), a = geser(k, 'Logam atas', [0, 4, 1, 1], nama, segar), b = geser(k, 'Logam bawah', [0, 4, 1, 3], nama, segar), angka = hasil(isi, ['Bentuk bilah', 'Alarm']), kata = kabar(isi); let detik = 0;
     function segar(){
       // bilah 150 mm setebal 1 mm: kelengkungannya 1,5 x selisih koefisien x perubahan suhu; 1 mm = 1,6 satuan
       const K = 1.5 * (LOGAM[b.v][1] - LOGAM[a.v][1]) * 1e-6 * (T.v - 20) / 1.6, x0 = 58, y0 = 118, P = (l, t) => { const q = K * l, x = Math.abs(K) < 1e-9 ? l : Math.sin(q) / K, y = Math.abs(K) < 1e-9 ? 0 : (1 - Math.cos(q)) / K; return [x0 + x - t * Math.sin(q), y0 - y - t * Math.cos(q)]; };
       const garis = (t, w, tebal) => `<path d="M${[...Array(25)].map((_, i) => P(i * 248 / 24, t).map(r1).join(' ')).join('L')}" fill="none" stroke="${w}" stroke-width="${tebal}"/>`, naik = y0 - P(236, 0)[1], nyala = naik >= 16, [xu, yu] = P(236, 5.5), yk = Math.min(y0 - 21.5, yu), arus = nyala ? J : SAMAR;
-      let o = `<path d="M21 50V30H192M252 30H${r1(294)}" fill="none" stroke="${arus}" stroke-width="2.6"/>`; if(nyala) o += `<circle cx="222" cy="28" r="34" fill="#ff3a20" fill-opacity=".28"/>`; o += potong('alarm', 2, nyala ? 1 : 0, 50, 50, 192, 0, 60);
+      let o = `<path d="M21 50V30H88M128 30H204M240 30H294" fill="none" stroke="${arus}" stroke-width="2.6"/>${BATERAI}`; if(nyala) o += '<circle cx="222" cy="7" r="27" fill="#ff3a20" fill-opacity=".28"/>'; o += potong('alarm', 2, nyala ? 1 : 0, 50, 50, 192, -21, 60);
       o += `<path d="M294 30v6${[...Array(8)].map((_, i) => `L${i % 2 ? 288 : 300} ${r1(36 + (yk - 42) * (i + .5) / 8)}`).join('')}L294 ${r1(yk - 6)}V${r1(yk - 2)}" fill="none" stroke="${arus}" stroke-width="2.4" stroke-linejoin="round"/><circle cx="294" cy="30" r="4.5" fill="${arus}"/><circle cx="294" cy="${r1(yk - 3)}" r="4" fill="${arus}"/>`;
       o += garis(2.8, LOGAM[a.v][3], 6.4) + garis(3, LOGAM[a.v][2], 4.6) + garis(-2.8, LOGAM[b.v][3], 6.4) + garis(-2.6, LOGAM[b.v][2], 4.6) + gambar('dudukan', 0, 48, 70, 170) + '<g class="sumber"></g>';
       const label = (l, t, x) => { const [p, q] = P(l, t), e = 34 * Math.abs(Math.tan(K * l)); return teks(p, q + (t > 0 ? -6 - e : 16 + e), x, 'style="font-size:13px"'); }; o += label(118, 6, nama(a.v)) + label(118, -6, nama(b.v)); s.innerHTML = o; nyalakan(detik);
@@ -316,7 +317,7 @@
 
   // danau sedalam 5 m, 20 lapis; udaranya −10 °C. Mengembalikan keadaan setiap hari: suhu tiap lapis dan tebal es (m)
   const musimDingin = biasa => {
-    const n = 20, dz = .25, dt = .005, H = 25, udara = -10, L = 917 * 334e3, C = 4.2e6, D = 1.4e-7; let T = Array(n).fill(16.3), es = 0; const berat = biasa ? t => -t : padat, hari = [[...T, 0]];
+    const n = 20, dz = .25, dt = .005, H = 24.8, udara = -10, L = 917 * 334e3, C = 4.2e6, D = 1.4e-7; let T = Array(n).fill(16), es = 0; const berat = biasa ? t => -t : padat, hari = [[...T, 0]];
     for(let i = 1; i <= Math.round(90 / dt); i++){
       const cair = biasa ? Math.max(0, Math.round((n * dz - es) / dz)) : n;
       if(cair){
@@ -336,8 +337,8 @@
     const s = bidang(isi, 212, 'Penampang danau di musim dingin. Warnanya menunjukkan suhu tiap lapisan. Esnya muncul di permukaan atau di dasar.'), k = kendali(isi); s.style.marginTop = '12px'; const h = geser(k, 'Hari ke-', [0, 90, 1, 0], v => v, () => { henti(); segar(); });
     deret(isi, ['Jalankan 90 hari', () => { henti(); henti = gerakkan(7, q => { h.v = Math.round(q / 7 * 90); segar(); }); }, 1], ['Ulangi', () => { henti(); h.v = 0; segar(); }]); const angka = hasil(isi, ['Suhu permukaan', 'Suhu dasar', 'Tebal es']), kata = kabar(isi);
     function segar(){
-      const d = data[n][h.v], es = d[20], penuh = n === 1 && es > 4.95, sk = 88 / 5, atas = n ? 92 : 92 + es * sk, bawah = n ? 180 - es * sk : 180; let o = '<defs><clipPath id="kolam-danau"><path d="M50 92L99 185H261L310 92Z"/></clipPath></defs><g clip-path="url(#kolam-danau)">';
-      for(let j = 0; j < 20; j++) o += `<rect x="48" y="${r1(92 + j * 4.4)}" width="264" height="${j < 19 ? 5 : 12}" fill="${rupa(d[j] / 11)}"/>`;
+      const d = data[n][h.v], es = d[20], penuh = n === 1 && es > 4.95, sk = 88 / 5, atas = n ? 92 : 92 + es * sk, bawah = n ? 180 - es * sk : 180; let o = '<defs><clipPath id="kolam-danau"><path d="M50 92L99 185H261L310 92Z"/></clipPath></defs><g clip-path="url(#kolam-danau)"><path d="M48 92h264v96h-264Z" fill="#fff"/>';
+      for(let j = 0; j < 20; j++) o += `<rect x="48" y="${r1(92 + j * 4.4)}" width="264" height="${j < 19 ? 4.4 : 12}" fill="${rupa(d[j] / 11)}" fill-opacity=".72" shape-rendering="crispEdges"/>`;
       if(es > .02) o += `<rect x="48" y="${r1(n ? bawah : 92)}" width="264" height="${r1(Math.max(2, es * sk) + (n ? 6 : 0))}" fill="#eaf5fc"/><path d="M48 ${r1(n ? bawah : atas)}h264" stroke="#9cc8e6" stroke-width="1.6"/>`;
       o += '<g class="ikan"></g></g>' + gambar('danau', 0, 0, 360, 210); const a = d[0], b = n ? d[Math.max(0, Math.min(19, Math.floor((5 - es) / .25) - 1))] : d[19], putih = 'style="fill:#fff;stroke:#1b2a44;stroke-width:3.4px"'; s.innerHTML = o + (penuh ? teks(180, 142, 'beku seluruhnya', 'style="fill:#1b2a44;stroke:#eaf5fc"') : '') + teks(180, 82, 'permukaan ' + (penuh ? 'beku' : desimal(a, 0) + ' °C'), 'style="font-size:13px"') + teks(180, 200, 'dasar ' + (penuh || (n && es > .02) ? 'beku' : desimal(b, 0) + ' °C'), putih);
       renang(detik); angka(penuh ? 'beku' : n || es < .02 ? desimal(a, 1) + ' °C' : '0 °C', penuh || (n && es > .02) ? 'beku' : desimal(b, 1) + ' °C', desimal(es, 2) + ' m');
