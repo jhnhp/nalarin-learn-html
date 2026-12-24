@@ -1,4 +1,7 @@
 /* Langkah untuk menyelesaikan setiap misi di bab ini, dijalankan contoh/uji/cek.js learn. Tidak ikut terbit di situs. */
 module.exports = {
   'analisis-vektor-posisi-kecepatan': {acuan: `const jalan=async(t,n)=>{for(let i=0;i<n;i++){tombol(t);await tunggu(30)}};await jalan('Barat',3);await jalan('Utara',4);await harap('3 petak ke barat, 4 ke utara','lima');$$('.segmen button')[1].click();$$('.segmen button')[2].click();await harap('tiga titik acuan','ganti');await jalan('Timur',3);await jalan('Selatan',4);await harap('kembali','pulang');`},
+  'kelajuan-kecepatan-rata-rata': {'pulang-pergi': `for(const [a,b,k] of [[30,90,'macet'],[60,90,'sama'],[30,120,'mentok']]){geser(0,a);geser(1,b);tombol('Jalankan');await tunggu(3800);await harap(a+' dan '+b,k)}`},
+  'kinematika-relatif-1d-2d': {pengamat: `$$('.segmen button')[1].click();tombol('Jalankan');await tunggu(2900);await harap('merah 20, kuning 10','mundur');geser(1,20);tombol('Jalankan');await tunggu(2900);await harap('keduanya 20','diam');geser(1,-30);tombol('Jalankan');await tunggu(2900);await harap('kuning -30','lima');`},
+  'menyeberang-sungai': {perahu: `tombol('Seberangkan');await tunggu(2800);geser(1,3);tombol('Seberangkan');await tunggu(2800);await harap('arus 2 lalu 3','waktu');geser(1,2);geser(2,-30);tombol('Seberangkan');await tunggu(3200);await harap('haluan 30 ke hulu','tepat');geser(0,2);geser(1,4);geser(2,-60);tombol('Seberangkan');await tunggu(4300);geser(2,-30);tombol('Seberangkan');await tunggu(4300);await harap('arus 4, perahu 2','kalah');`},
 };
