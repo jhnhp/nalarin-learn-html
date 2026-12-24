@@ -1,5 +1,6 @@
 /* Alat bab Kalor. Bendanya render Blender, adegannya di contoh/blender/adegan_f11_kalor.py.
    Pelajaran 1-4: sentuh, skala, skalamu, pemanas, joule. Pelajaran 5-7: campur, logamx, kurva, esair.
+   Pelajaran 8-10: celah, bimetal, cincin, tumpah, anomali, danau.
    Warna: jingga benda panas dan kalor, biru benda dingin, ungu suhu akhir, hijau pertambahan ukuran. */
 (() => {
   const {el, tulis, buat, lapor, misi, bidang, geser, segmen, hasil, gerakkan, panahTepi} = Alat;
@@ -208,4 +209,45 @@
     segar();
   });
   misi('esair', {sisa: k => k.sisa > .5, pas: k => k.pas, sejuk: k => k.sisa === 0 && k.T >= 5 && k.T <= 10});
+
+  /* ---------- 8. celah jembatan, lalu bilah dua logam ---------- */
+  buat('celah', isi => {
+    const B = [['Baja', 12], ['Aluminium', 24], ['Invar', .9]]; let n = 0; const tandai = segmen(isi, 'Bahan jembatan', B.map(x => x[0]), i => { n = i; segar(); });
+    const s = bidang(isi, 206, 'Sambungan jembatan dilihat dari atas. Dua sisir baja saling mendekat saat ruasnya memanjang. Lebar celahnya tertulis di bawah gambar.'), k = kendali(isi); s.style.marginTop = '12px';
+    const T = geser(k, 'Suhu', [10, 60, 1, 20], v => v + ' °C', segar), L = geser(k, 'Panjang satu ruas', [10, 50, 10, 30], v => v + ' m', segar), c = geser(k, 'Celah saat 20 °C', [0, 30, 1, 12], v => v + ' mm', segar), angka = hasil(isi, ['Ruas bertambah', 'Sisa celah']), kata = kabar(isi);
+    function segar(){
+      // gigi sisirnya 109 x 1,15 satuan; celah digambar 2,4 satuan per milimeter
+      const d = B[n][1] * L.v * (T.v - 20) / 1000, sisa = c.v - d, g = Math.max(0, sisa) * 2.4, u = 1.15, gigi = 109 * u, xl = 180 - (gigi + g) / 2, xr = 180 + (gigi + g) / 2, pas = Math.abs(sisa) < .3 && d > 0, w = sisa < -.3 ? 'var(--w-h)' : H;
+      let o = `<svg width="360" height="150" viewBox="0 0 360 150"><rect width="360" height="150" fill="#12151c"/><rect width="${r1(Math.max(0, xl - 105 * u))}" height="150" fill="#5a5e69"/><rect x="${r1(xr + 105 * u)}" width="180" height="150" fill="#5a5e69"/>` + potong('sisir', 2, 0, 220, 130, xl - 110 * u, 0, 220 * u) + potong('sisir', 2, 1, 220, 130, xr - 110 * u, 0, 220 * u);
+      if(T.v > 20) o += `<path d="M0 0H${r1(xl)}V150H0ZM360 0H${r1(xr)}V150H360Z" fill="#ff7a1a" fill-opacity="${((T.v - 20) / 130).toFixed(2)}"/>`;
+      if(sisa < -.3) o += [[xl - 26, -1], [xr + 26, 1]].map(([x, q]) => `<path d="M${r1(x)} 8l${7 * q} 26l${-10 * q} 22l${13 * q} 24l${-9 * q} 26l${8 * q} 34M${r1(x + 4 * q)} 60l${20 * q} 12l${6 * q} 20" fill="none" stroke="#12151c" stroke-width="3.4" stroke-linejoin="round"/>`).join('');
+      o += '</svg>'; const a = xl + gigi, t = xr; o += `<path d="M${r1(a)} 150V166M${r1(t)} 150V166" stroke="${w}" stroke-width="2"/>` + (g > 26 ? `<path d="M${r1(a + 3)} 160H${r1(t - 3)}M${r1(a + 9)} 155L${r1(a + 3)} 160L${r1(a + 9)} 165M${r1(t - 9)} 155L${r1(t - 3)} 160L${r1(t - 9)} 165" fill="none" stroke="${w}" stroke-width="2"/>` : '');
+      o += teks(batas((a + t) / 2, 60, 290), 190, sisa < -.3 ? 'saling mendorong' : pas ? 'celah tertutup' : `celah ${desimal(Math.max(0, sisa), 1)} mm`, warna(w, 'font-size:16px')); s.innerHTML = o;
+      angka(desimal(d, 1) + ' mm', sisa < -.3 ? 'habis' : desimal(Math.max(0, sisa), 1) + ' mm');
+      kata(sisa < -.3 ? 'Ruasnya memanjang, tetapi tidak ada tempat lagi. Jalannya bisa <b>melengkung dan retak</b>.' : pas ? 'Celahnya <b>tepat tertutup</b>. Sedikit lebih panas lagi, kedua ruas saling mendorong.' : T.v === 20 ? 'Geser suhunya, lalu perhatikan celah di ujung giginya.' : d > 0 ? `Ruas ${L.v} m ini memanjang ${desimal(d, 1)} mm, jadi celahnya menyempit.` : `Ruas ${L.v} m ini menyusut ${desimal(-d, 1)} mm, jadi celahnya melebar.`, sisa < -.3 ? 'no' : pas ? 'ok' : ''); lapor(isi, {n, d, sisa, T: T.v, L: L.v, pas});
+    }
+    tandai(0); segar();
+  });
+  misi('celah', {tutup: k => k.pas, aman: k => k.n === 0 && k.L === 50 && k.T === 60 && k.sisa > -1e-9, tetap: k => k.T >= 55 && Math.abs(k.d) < 3 && k.L === 50});
+
+  const LOGAM = [['Aluminium', 24, '#cfd6e0', '#98a2b3'], ['Kuningan', 19, '#dcae45', '#a87c1f'], ['Tembaga', 17, '#d07c48', '#9a5228'], ['Baja', 12, '#8791a1', '#5c6675'], ['Invar', .9, '#b9ad93', '#857a62']];
+  buat('bimetal', isi => {
+    const s = bidang(isi, 220, 'Bilah dari dua logam yang direkatkan, dijepit di ujung kirinya. Kalau ujung kanannya menyentuh kontak di atasnya, lampu alarm menyala.'), k = kendali(isi), nama = v => LOGAM[v][0];
+    const T = geser(k, 'Suhu', [-40, 140, 5, 20], v => desimal(v) + ' °C', segar), a = geser(k, 'Logam atas', [0, 4, 1, 1], nama, segar), b = geser(k, 'Logam bawah', [0, 4, 1, 3], nama, segar), angka = hasil(isi, ['Bentuk bilah', 'Alarm']), kata = kabar(isi); let detik = 0;
+    function segar(){
+      // bilah 150 mm setebal 1 mm: kelengkungannya 1,5 x selisih koefisien x perubahan suhu; 1 mm = 1,6 satuan
+      const K = 1.5 * (LOGAM[b.v][1] - LOGAM[a.v][1]) * 1e-6 * (T.v - 20) / 1.6, x0 = 58, y0 = 118, P = (l, t) => { const q = K * l, x = Math.abs(K) < 1e-9 ? l : Math.sin(q) / K, y = Math.abs(K) < 1e-9 ? 0 : (1 - Math.cos(q)) / K; return [x0 + x - t * Math.sin(q), y0 - y - t * Math.cos(q)]; };
+      const garis = (t, w, tebal) => `<path d="M${[...Array(25)].map((_, i) => P(i * 248 / 24, t).map(r1).join(' ')).join('L')}" fill="none" stroke="${w}" stroke-width="${tebal}"/>`, naik = y0 - P(236, 0)[1], nyala = naik >= 16, [xu, yu] = P(236, 5.5), yk = Math.min(y0 - 21.5, yu), arus = nyala ? J : SAMAR;
+      let o = `<path d="M21 50V30H192M252 30H${r1(294)}" fill="none" stroke="${arus}" stroke-width="2.6"/>`; if(nyala) o += `<circle cx="222" cy="28" r="34" fill="#ff3a20" fill-opacity=".28"/>`; o += potong('alarm', 2, nyala ? 1 : 0, 50, 50, 192, 0, 60);
+      o += `<path d="M294 30v6${[...Array(8)].map((_, i) => `L${i % 2 ? 288 : 300} ${r1(36 + (yk - 42) * (i + .5) / 8)}`).join('')}L294 ${r1(yk - 6)}V${r1(yk - 2)}" fill="none" stroke="${arus}" stroke-width="2.4" stroke-linejoin="round"/><circle cx="294" cy="30" r="4.5" fill="${arus}"/><circle cx="294" cy="${r1(yk - 3)}" r="4" fill="${arus}"/>`;
+      o += garis(2.8, LOGAM[a.v][3], 6.4) + garis(3, LOGAM[a.v][2], 4.6) + garis(-2.8, LOGAM[b.v][3], 6.4) + garis(-2.6, LOGAM[b.v][2], 4.6) + gambar('dudukan', 0, 48, 70, 170) + '<g class="sumber"></g>';
+      const label = (l, t, x) => { const [p, q] = P(l, t), e = 34 * Math.abs(Math.tan(K * l)); return teks(p, q + (t > 0 ? -6 - e : 16 + e), x, 'style="font-size:13px"'); }; o += label(118, 6, nama(a.v)) + label(118, -6, nama(b.v)); s.innerHTML = o; nyalakan(detik);
+      const beda = LOGAM[a.v][1] - LOGAM[b.v][1], besar = nama(beda > 0 ? a.v : b.v), arah = !beda || T.v === 20 ? 'lurus' : naik > 0 ? 'ke atas' : 'ke bawah'; angka(arah, nyala ? 'menyala' : 'mati');
+      kata(!beda ? 'Kedua logam memuai <b>sama banyak</b>, jadi bilahnya tetap lurus.' : T.v === 20 ? 'Pada 20 °C, kedua logam sama panjang. Ubah suhunya.' : `${besar} ${T.v > 20 ? 'memanjang' : 'menyusut'} lebih banyak, jadi bilahnya melengkung ${arah}.${nyala ? ' <b>Alarmnya menyala.</b>' : ''}`, nyala ? 'ok' : ''); lapor(isi, {T: T.v, nyala, beda});
+    }
+    // api di bawah bilah saat dipanaskan, es saat didinginkan
+    function nyalakan(q){ detik = q; const e = s.querySelector('.sumber'), d = T.v - 20; if(!e) return; if(d > 0){ const u = 22 + 22 * d / 120; e.innerHTML = potong('lidah-api', 4, Math.floor(q * 9) % 4, 40, 60, 134 - u / 2, 218 - u * 1.5, u); } else if(!e.childElementCount && d < 0){ const u = 24 + 14 * -d / 60; e.innerHTML = [0, 1].map(i => potong('es-kotak', 4, i, 40, 40, 110 + i * u * .8, 218 - u, u)).join(''); } }
+    segar(); hidup(s, nyalakan);
+  });
+  misi('bimetal', {api: k => k.nyala && k.T > 20, beku: k => k.nyala && k.T < 20, lurus: k => !k.beda && k.T >= 120});
 })();

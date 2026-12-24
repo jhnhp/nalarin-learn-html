@@ -23,4 +23,8 @@ module.exports = {
   'campuran-es-air-dan-uap': {
     esair: `geser(0, 300); await harap('300 g es', 'sisa'); geser(0, 100); geser(2, 100); geser(3, 80); await harap('pas', 'pas'); geser(0, 150); geser(2, 200); geser(3, 75); await harap('sejuk', 'sejuk');`,
   },
+  'pemuaian-panjang-luas-volume': {
+    celah: `geser(0, 53); await harap('53 derajat', 'tutup'); geser(0, 60); geser(1, 50); geser(2, 24); await harap('aman', 'aman'); $$('.segmen')[0].children[2].click(); await harap('invar', 'tetap');`,
+    bimetal: `geser(1, 4); geser(2, 0); geser(0, 100); await harap('panas', 'api'); geser(1, 0); geser(2, 4); geser(0, -40); await harap('dingin', 'beku'); geser(1, 3); geser(2, 3); geser(0, 140); await harap('sama', 'lurus');`,
+  },
 };
