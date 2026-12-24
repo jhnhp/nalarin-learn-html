@@ -1,11 +1,12 @@
 """Fisika Kelas 11 bab 4, Fluida. Gambar untuk alat: 1 satuan Blender = 10 satuan SVG."""
+from math import exp
 from kit import *
 from kit_sma import kaca_jernih, nyala_bahan, cairan, lebur, kepulan
 from fauna import hewan
 from adegan_fisika import pohon, cemara, rumah
 from adegan_gerak import orang, kapsul, DIAM, _selesai, _di
 from adegan_kesebangunan import lempeng
-from adegan_kuadrat import _siang, _padang, _meja_studio
+from adegan_kuadrat import _siang, _padang, _meja_studio, _teratai
 from adegan_trigonometri import _anak, _semak, _belakang
 from adegan_hayati import _gunung, _laut
 from adegan_hijau import _cahaya_gambar
@@ -345,3 +346,32 @@ def f11f_es_batu():
     a = random.Random(2); kubus((7.2, 5, 7.2), (0, 0, 0), mat('es besar', '#c4ecfb', .08, lapis=1, alfa=.5, benjol=.2, frek=1.1, jarak=.3, pijar=.35), .7, seg=6); bola(2.3, (.2, 0, -.2), mat('kabut es', '#ffffff', .9, alfa=.62, pijar=.5), (1.1, .5, 1), 32, goyang=.35, frek=1.6); [pipa([(x, -2.55, y) for x, y in P], .07, mat('tepi es', '#ffffff', .3, pijar=.9, alfa=.95)) for P in (((-3.1, -2.6), (-3.1, 2.4), (-2.5, 3.1), (2.3, 3.1)), ((3.1, 1.9), (3.1, -2.4)))]; [bola(a.uniform(.06, .2), (a.uniform(-2.4, 2.4), -2.6, a.uniform(-2.4, 2.4)), mat('gelembung es', '#ffffff', .2, alfa=.7), seg=16) for _ in range(26)]
     [jala('retak es', [(x, -2.62, y), (x + dx, -2.62, y + dy), (x + dx * .5 + .1, -2.62, y + dy * .5 - .12)], [(0, 1, 2)], mat('retak', '#ffffff', .3, alfa=.55), halus=False) for x, y, dx, dy in ((-2.2, 1.4, 1.6, .9), (.6, -1.8, 1.7, 1.1), (1.0, 1.9, 1.2, -1.0))]
     _cahaya_gambar(4.6); kamera_datar(8, 0); return dict(tembus=True, terang=.15)
+
+# ---------- pelajaran 9: tegangan permukaan ----------
+def f11f_anggang():
+    """Anggang-anggang berdiri di permukaan kolam; ujung keempat kaki panjangnya menekan air menjadi lekukan."""
+    kaki = [((.25, .16, .98), (1.0, 1.55, 1.32), (1.75, 2.75, -.12), (2.35, 3.55, -.2)), ((-.2, .16, .98), (-1.35, 1.35, 1.3), (-2.7, 2.35, -.12), (-3.6, 2.95, -.2))]; kaki += [tuple((x, -y, z) for x, y, z in k) for k in kaki]
+    def lekuk(x, y):
+        z = 0
+        for k in kaki:
+            a, b = Vector(k[2]).xy, Vector(k[3]).xy; d = b - a; p = Vector((x, y)) - a; t = max(0, min(1, p.dot(d) / d.dot(d))); r = (p - d * t).length; z += .035 * exp(-((r - .82) / .3) ** 2) - .27 * exp(-(r / .36) ** 2)
+        return z
+    lembar(lambda u, v: (lambda x, y: (x, y, lekuk(x, y)))(-17 + 34 * u, -10 + 20 * v), 640, 400, mat('muka kolam', '#1c6470', .015, lapis=1, benjol=.05, frek=1.4, jarak=.05)); kubus((300, 200, .1), (0, 110, -.05), mat('kolam jauh', '#1c6470', .03, lapis=1, benjol=.1, frek=1.2, jarak=.06), 0)
+    c, h, p = mat('badan anggang', '#4a3427', .38, lapis=.5, ragam=.4, frek=8, gelap='#2a1d17'), mat('kaki anggang', '#2b2019', .35, lapis=.6), mat('perut perak', '#d8cbb2', .35, lapis=.6)
+    bola(1, (-.25, 0, 1.0), c, (1.35, .24, .2), 48); bola(1, (-.25, 0, .93), p, (1.25, .19, .18), 40); bola(1, (.55, 0, 1.03), c, (.62, .3, .24), 40); bola(.23, (1.24, 0, 1.06), c, (1.1, 1, .9), 32); [bola(.12, (1.34, s * .19, 1.1), mat('mata anggang', '#7a1f1a', .12, lapis=1), seg=24) for s in (-1, 1)]
+    [pipa([(-1.5 + .1 * i, 0, 1.13 + .02 * (i % 2)) for i in range(2)], .02, h)]; [pipa([(1.4, s * .1, 1.12), (1.75, s * .34, 1.42), (2.25, s * .6, 1.5)], .025, h) for s in (-1, 1)]
+    for a, b, d, e in kaki: antara(a, b, .075, h, .055); bola(.066, b, h, seg=16); antara(b, d, .05, h, .036); bola(.04, d, h, seg=12); antara(d, e, .036, h, .022)
+    for s in (-1, 1): antara((1.0, s * .15, .95), (1.55, s * .55, .72), .06, h, .045); bola(.05, (1.55, s * .55, .72), h, seg=12); antara((1.55, s * .55, .72), (2.05, s * .4, .02), .04, h, .025)
+    for x, y, r, q, b in ((-7.4, 9, 2.1, .4, True), (-3.0, 13, 1.9, 2.2, False), (7.6, 10, 2.3, 1.2, False), (12, 15, 2.6, 3, True), (3.2, 17, 2.0, 4, True), (-14, 17, 2.8, 5, False), (-9.5, 24, 3, 1, True), (20, 26, 3.2, 2, False)): _teratai(x, y, .03, r, q, b)
+    rumput(-60, 60, 44, 60, 2600, mat('rumput kolam', '#5c9a4c', .7, ragam=.5, frek=.4, gelap='#3b7a3f'), (5, 13), 0, .16)
+    langit([(-1, '#2a5a50'), (0, '#eaf6d8'), (.1, '#cdeaf0'), (.45, '#8ccbec'), (1, '#4d9ee0')], .95); matahari((-.45, .55, -.6), 4, '#fff0cf', 1.2); kamera((3.3, -11.6, 4.5), (-.55, -.25, .2), 41, 3.2, (0, -1.2, .8)); return dict(terang=.05)
+def f11f_statif():
+    """Statif laboratorium dengan lengan pendek untuk menggantung bingkai kawat, 200 x 276 tembus: tiang x = 14, ujung lengan (100, 30), meja y = 262."""
+    X, Z = lambda x: (x - 100) / 10, lambda y: (138 - y) / 10; b = mat('baja statif', '#aab4c2', .22, logam=1); g = mat('alas statif', '#33405a', .4, lapis=.5); k = kayu('meja', '#c98d55', '#8f5f36', .5, 'X')
+    kubus((20, 9, 1.4), (0, 0, Z(269)), k, .15); kubus((5.6, 5, .9), (X(30), .4, Z(257.5)), g, .22); silinder(.32, 24.2, (X(14), .4, Z(253)), b, .08); bola(.36, (X(14), .4, Z(11)), b, seg=24)
+    kubus((1.5, 1.3, 1.5), (X(14), .3, Z(26)), g, .22); antara((X(8), -.2, Z(26)), (X(100), -.2, Z(26)), .22, b, tumpul=.05); silinder(.34, .7, (X(8) - .3, -.2, Z(26)), g, .08, (0, pi / 2, 0)); kubus((1.1, 1, 1.2), (X(100), -.25, Z(27)), g, .2); silinder(.2, .8, (X(100), -.9, Z(27)), b, .05, (pi / 2, 0, 0))
+    _cahaya_gambar(2.6); kamera_datar(27.6, 0); return dict(tembus=True, terang=.05)
+def f11f_pemberat():
+    """Pemberat kuningan berkait, 40 x 60 tembus: puncak kaitnya (20, 4), badannya y = 24-56."""
+    Z = lambda y: (30 - y) / 10; k = mat('kuningan', '#d9a441', .2, logam=1); bubut([(0, 0), (1.35, 0), (1.45, .1), (1.45, 2.4), (1.3, 2.6), (.5, 2.75), (.32, 3.0), (.32, 3.3), (0, 3.36)], k, (0, 0, Z(56))); pipa([(0, 0, Z(24)), (0, 0, Z(18)), (-.42, 0, Z(13)), (-.3, 0, Z(6.5)), (.1, 0, Z(5)), (.42, 0, Z(9))], .1, k); [bubut([(1.46, 0), (1.49, .04), (1.46, .08)], mat('ulir', '#8a6120', .4, logam=1), (0, 0, Z(56) + h), tutup=False) for h in (.35, 1.95)]
+    _cahaya_gambar(2.8); kamera_datar(6, 0); return dict(tembus=True, terang=.05)
