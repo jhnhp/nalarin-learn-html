@@ -1,0 +1,11 @@
+/* Langkah untuk menyelesaikan setiap misi di bab ini, dijalankan contoh/uji/cek.js learn. Tidak ikut terbit di situs. */
+// mengetuk benda di dalam gambar, beberapa kali
+const ketuk = (nama, kali = 1) => `for(let i=0;i<${kali};i++){$('[data-t="${nama}"]').dispatchEvent(new MouseEvent('click',{bubbles:true}));await tunggu(60)}`;
+// menunggu sampai tombol berteks itu bisa ditekan
+const siap = nama => `for(let i=0;i<300;i++){await tunggu(60);const b=$$('button').find(b=>b.textContent.trim().startsWith(${JSON.stringify(nama)}));if(b&&!b.disabled)break}`;
+// misi yang belum boleh tercentang pada keadaan ini
+const belum = (ket, kunci) => `await tunggu(700);if(misi().includes('${kunci}'))L.push('${ket}: ${kunci} sudah tercentang');`;
+module.exports = {
+  'peran-tanah-ekosistem': {
+    sarapan: `${ketuk('telur', 3)}await harap('telur ditelusuri','telur');${ketuk('piring')}${ketuk('meja', 2)}await harap('piring dan meja','benda');${ketuk('nasi')}tombol('Tandai tersisa');tombol('Hilangkan tanah');${siap('Kembalikan')}${belum('nasi ditandai', 'sisa')}tombol('Kembalikan');${ketuk('nasi')}tombol('Batal ditandai');${ketuk('ikan')}tombol('Tandai tersisa');${ketuk('garam')}tombol('Tandai tersisa');tombol('Hilangkan tanah');${siap('Kembalikan')}await harap('ikan dan garam tersisa','sisa');`},
+};
