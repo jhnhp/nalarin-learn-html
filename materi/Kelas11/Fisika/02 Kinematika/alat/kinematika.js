@@ -1,5 +1,6 @@
 /* Alat bab Kinematika. Bendanya render Blender, adegannya di contoh/blender/adegan_f11_kinematika.py.
    Pelajaran 1-4: acuan, pulang-pergi, pengamat, perahu.
+   Pelajaran 5-9: perbesar, tanda, gapeka, remot, jarak-henti, kejar.
    Warna: biru lintasan, jingga perpindahan, hijau kecepatan, merah bata percepatan, ungu posisi dan resultan. */
 (() => {
   const {el, tulis, buat, lapor, misi, bidang, geser, segmen, hasil, gerakkan, goyang, lapis, panah, panahTepi} = Alat;
@@ -116,4 +117,145 @@
     siap();
   });
   misi('perahu', {waktu: k => k.arus >= 2, tepat: k => k.w >= 1 && Math.abs(k.hanyut) <= 3, kalah: k => k.w > k.v && k.arah >= 2});
+
+  // bidang koordinat: (cx, cy) letak titik asal, ux dan uy panjang satu satuan
+  const kisi = ({cx, cy, ux, uy = ux, x: [x0, x1], y: [y0, y1], lx = 1, ly = 1, nx = 's', ny = '', ty = v => tulis(v)}) => {
+    const X = a => r1(cx + a * ux), Y = b => r1(cy - b * uy), T = (x, y, t, a = 'middle') => teks(x, y, t, warna(SAMAR, `font-size:13px;font-weight:600;text-anchor:${a}`)); let o = '', label = '';
+    for(let i = Math.ceil(x0 / lx) * lx; i <= x1 + 1e-9; i += lx){ o += `<path d="M${X(i)} ${Y(y0)}V${Y(y1)}" stroke="var(--line)"/>`; label += T(X(i), Y(y0) + 16, tulis(i) + (nx && i + lx > x1 ? ' ' + nx : '')); }
+    for(let j = Math.ceil(y0 / ly) * ly; j <= y1 + 1e-9; j += ly){ o += `<path d="M${X(x0)} ${Y(j)}H${X(x1)}" stroke="var(--line)"/>`; if(j || y0 < 0) label += T(X(x0) - 6, Y(j) + 4.5, ty(j), 'end'); }
+    o += `<path d="M${X(x0)} ${Y(0)}H${X(x1) + 6}M${X(x0)} ${Y(y0)}V${Y(y1) - 6}" stroke="var(--ink)" stroke-width="1.8"/>`;
+    label += T(X(x0) - 4, Y(y1) - 11, ny, 'start');
+    // kurva y = f(t) untuk t dari p sampai q, dipotong di tepi bidang
+    const kurva = (f, w, p = x0, q = x1, a = '', tebal = 3.2) => { let d = ''; for(let i = 0; i <= 120; i++){ const v = p + (q - p) * i / 120; d += (i ? 'L' : 'M') + r1(cx + v * ux) + ' ' + r1(Math.max(-600, Math.min(1200, cy - f(v) * uy))); } const u = X(x0), v = Y(y1), l = r1(X(x1) - u), t = r1(Y(y0) - v); return `<svg x="${u}" y="${v}" width="${l}" height="${t}" viewBox="${u} ${v} ${l} ${t}"><path d="${d}" fill="none" stroke="${w}" stroke-width="${tebal}" stroke-linejoin="round" ${a}/></svg>`; };
+    return {o, label, X, Y, kurva, titik: (a, b, w, r) => bulat(X(a), Y(b), w, r)};
+  };
+
+  /* ---------- 5. dari garis potong ke garis singgung ---------- */
+  buat('perbesar', isi => {
+    const F = [{f: t => t * t, v: t => 2 * t, k: kisi({cx: 34, cy: 212, ux: 33, uy: 5.3, x: [0, 6], y: [0, 36], ly: 6, ny: 'x (m)'}), e: 5.3 / 33}, {f: t => 6 * t - t * t, v: t => 6 - 2 * t, k: kisi({cx: 34, cy: 212, ux: 33, uy: 19, x: [0, 6], y: [0, 10], ly: 2, ny: 'x (m)'}), e: 19 / 33}], S = [2, 1, .5, .1, .01]; let n = 0, lihat = new Set();
+    const pilih = segmen(isi, 'Benda yang diamati', ['Mobil', 'Bola'], i => { n = i; lihat = new Set(); segar(); }), s = bidang(isi, 236, 'Grafik posisi terhadap waktu dengan garis yang memotong kurva di dua titik, dan kaca pembesar di sampingnya'); s.style.marginTop = '12px';
+    const k = kendali(isi), t = geser(k, 'Saat yang diamati (t)', [0, 4, .5, 3], v => desimal(v) + ' s', () => { lihat = new Set(); segar(); }), d = geser(k, 'Selang waktu (Δt)', [0, 4, 1, 0], i => desimal(S[i]) + ' s', () => segar()), angka = hasil(isi, ['Δx (m)', 'Δx/Δt (m/s)']), kata = kabar(isi);
+    function segar(){
+      const {f, v, k: g, e} = F[n], a = t.v, q = S[d.v], b = a + q, m = (f(b) - f(a)) / q, L = u => f(a) + m * (u - a), A = [g.X(a), g.Y(f(a))], B = [g.X(b), g.Y(f(b))]; lihat.add(d.v);
+      let o = g.o + g.label + g.kurva(f, D) + g.kurva(L, H, 0, 6, '', 2.6) + (q >= .5 ? garis(`M${A}H${B[0]}V${B[1]}`, J, 2, 'stroke-dasharray="3 4"') : '') + bulat(...B, J, 5) + bulat(...A, D, 5.5);
+      // kaca pembesar: jari-jari 54 di (300, 92), memuat selang [a - 0,3Δt, b + 0,3Δt] dengan perbandingan sumbu yang sama
+      const z = 72 / q, w = z * e, X = u => 300 + (u - a - q / 2) * z, Y = u => 92 - (u - f(a) - (f(b) - f(a)) / 2) * w; let c = ''; for(let i = 0; i <= 60; i++){ const u = a - q * .6 + q * 2.2 * i / 60; c += (i ? 'L' : 'M') + r1(X(u)) + ' ' + r1(Math.max(-500, Math.min(700, Y(f(u))))); }
+      const r = Math.min(26, Math.max(6, 54 * 33 / z)), p = [(A[0] + B[0]) / 2, (A[1] + B[1]) / 2], l = Math.hypot(300 - p[0], 92 - p[1]);
+      if(q < 2) o += `<circle cx="${p[0]}" cy="${p[1]}" r="${r1(r)}" fill="none" stroke="var(--ink)" stroke-width="1.6"/>` + garis(`M${r1(p[0] + (300 - p[0]) * r / l)} ${r1(p[1] + (92 - p[1]) * r / l)}L${r1(300 - (300 - p[0]) * 54 / l)} ${r1(92 - (92 - p[1]) * 54 / l)}`, 'var(--ink)', 1.4, 'opacity=".5"');
+      o += `<clipPath id="kaca-pembesar"><circle cx="300" cy="92" r="54"/></clipPath><circle cx="300" cy="92" r="54" fill="var(--surface)"/><g clip-path="url(#kaca-pembesar)">${garis(c, D, 4)}${garis(`M${r1(X(a - q))} ${r1(Y(L(a - q)))}L${r1(X(b + q))} ${r1(Y(L(b + q)))}`, H, 2.6)}${garis(`M${r1(X(a))} ${r1(Y(f(a)))}H${r1(X(b))}V${r1(Y(f(b)))}`, J, 2, 'stroke-dasharray="3 4"')}${bulat(X(b), Y(f(b)), J, 5)}${bulat(X(a), Y(f(a)), D, 5.5)}</g><circle cx="300" cy="92" r="54" fill="none" stroke="var(--ink)" stroke-width="3"/>` + teks(300, 166, 'diperbesar', warna(SAMAR, 'font-size:13px'));
+      s.innerHTML = o; const x = f(b) - f(a); angka(desimal(x, 4), desimal(m, 2));
+      kata(d.v === 0 ? `${n ? 'Bola didorong naik lalu turun lagi.' : 'Mobil mulai melaju dari diam.'} Dalam ${desimal(q)} detik ini, rata-ratanya ${desimal(m)} m/s. Garis hijau memotong kurva di dua titik.` : d.v < 4 ? `Rata-ratanya ${desimal(m)} m/s. Di kaca pembesar, kurva dan garisnya makin rapat.` : `Di kaca pembesar, kurvanya tampak lurus. Kecepatan sesaatnya mendekati ${desimal(v(a))} m/s${Math.abs(v(a)) < 1e-9 ? ', jadi bola berhenti sesaat' : ''}.`, d.v === 4 ? 'ok' : ''); lapor(isi, {n, t: a, d: d.v, lihat: lihat.size});
+    }
+    pilih(0); segar();
+  });
+  misi('perbesar', {kecil: k => k.n === 0 && k.t === 3 && k.d === 4, tujuh: k => k.n === 0 && k.t === 3.5 && k.d === 4, diam: k => k.n === 1 && k.t === 3 && k.d === 4});
+
+  /* ---------- 6. tanda kecepatan dan percepatan, 4 detik ---------- */
+  buat('tanda', isi => {
+    const s = bidang(isi, 290, 'Troli di lintasan mendatar dengan panah hijau kecepatan dan panah merah bata percepatan. Di bawahnya grafik kecepatan terhadap waktu'), k = kendali(isi), arah = (v, u) => !v ? '0 ' + u : `${v < 0 ? '← ' : ''}${desimal(v)} ${u}${v > 0 ? ' →' : ''}`;
+    const v0 = geser(k, 'Kecepatan awal', [-3, 3, 1, 2], v => arah(v, 'm/s'), () => siap()), a = geser(k, 'Percepatan', [-1, 1, .5, .5], v => arah(v, 'm/s²'), () => siap()); let henti = () => {}; deret(isi, ['Jalankan', () => mulai()]);
+    const angka = hasil(isi, ['Kecepatan awal', 'Setelah 4 s']), kata = kabar(isi), g = kisi({cx: 40, cy: 200, ux: 74, uy: 8.4, x: [0, 4], y: [-8, 8], ly: 4, ny: 'v (m/s)'}), X = x => 180 + x * 6.2;
+    function gambarkan(t){
+      const v = v0.v + a.v * t, x = X(v0.v * t + a.v * t * t / 2); let o = `<path d="M8 82H352" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>`;
+      for(let i = -20; i <= 20; i += 5) o += garis(`M${X(i)} 82v5`, SAMAR, 1.4) + (i % 10 ? '' : teks(X(i), 101, tulis(i) + (i === 20 ? ' m' : ''), warna(SAMAR, 'font-size:13px;font-weight:600')));
+      o += gambar('troli', x - 36, 48, 72, 36); const p = (u, y, w, h, q) => u ? panahTepi(x - Math.sign(u) * 4, y, x + Math.sign(u) * (12 + Math.abs(u) * q), y, w, 4.6) + teks(x - Math.sign(u) * 16, y + 5, h, warna(w, 'font-size:15px')) : teks(x, y + 5, h + ' = 0', warna(w, 'font-size:14px'));
+      o += p(+v.toFixed(2), 34, H, 'v', 5) + p(a.v, 12, A, 'a', 24) + g.o + g.label + garis(`M${g.X(0)} ${g.Y(v0.v)}L${g.X(4)} ${g.Y(v0.v + 4 * a.v)}`, H, 2, 'stroke-dasharray="2 6" stroke-linecap="round" opacity=".6"') + garis(`M${g.X(0)} ${g.Y(v0.v)}L${g.X(t)} ${g.Y(v)}`, H, 3.6, 'stroke-linecap="round"') + g.titik(t, v, H, 6);
+      s.innerHTML = o;
+    }
+    const siap = () => { henti(); gambarkan(0); angka('…', '…'); kata('Tebak dulu: makin cepat, makin lambat, atau berbalik arah?'); lapor(isi, {}); };
+    function mulai(){
+      const u = v0.v, p = a.v, balik = p ? -u / p : 0; henti(); angka('…', '…'); henti = gerakkan(4, gambarkan, () => { const v = u + 4 * p; angka(desimal(u) + ' m/s', desimal(v) + ' m/s');
+        kata(!p ? (u ? 'Percepatannya nol, jadi kecepatannya tetap.' : 'Troli diam.') : !u ? 'Dari keadaan diam, troli bergerak searah percepatannya, makin cepat.' : u * p > 0 ? 'Arah v dan a sama, jadi troli makin cepat.' : balik < 4 ? `Arah v dan a berlawanan. Troli melambat, berhenti sesaat di detik ke-${desimal(balik)}, lalu makin cepat ke arah sebaliknya.` : balik === 4 ? 'Arah v dan a berlawanan. Troli melambat dan tepat berhenti di detik ke-4.' : 'Arah v dan a berlawanan, jadi troli makin lambat.', 'ok'); lapor(isi, {u, a: p, balik}); });
+    }
+    siap();
+  });
+  misi('tanda', {cepat: k => k.u < 0 && k.a < 0, lambat: k => k.u < 0 && k.a > 0, balik: k => k.u && k.balik === 2});
+
+  /* ---------- 7. jadwal dua kereta di jalur tunggal: grafik posisi terhadap waktu ---------- */
+  buat('gapeka', isi => {
+    const MERAH = '#dc3d32', KUNING = '#cf8f00', s = bidang(isi, 340, 'Jalur kereta sepanjang 30 kilometer dengan satu stasiun di kilometer 18. Di bawahnya grafik posisi kedua kereta terhadap waktu'), k = kendali(isi);
+    const v = geser(k, 'Kelajuan kereta kuning', [40, 120, 10, 60], x => x + ' km/jam', () => siap()), b = geser(k, 'Kereta kuning berangkat', [0, 20, 1, 0], x => 'menit ke-' + x, () => siap()); let henti = () => {}; deret(isi, ['Jalankan', () => mulai()]);
+    const angka = hasil(isi, ['Bertemu di menit ke', 'Bertemu di km']), kata = kabar(isi), g = kisi({cx: 46, cy: 314, ux: 9.6, uy: 6.8, x: [0, 30], y: [0, 30], lx: 5, ly: 6, nx: '', ny: 'km'}), X = x => 34 + x * 9.8;
+    const kuning = t => 30 - Math.max(0, t - b.v) * v.v / 60, temu = () => { const u = v.v / 60, t = (30 + u * b.v) / (1 + u); return {t, x: t}; };
+    function gambarkan(t, jadi){
+      const {t: T, x} = temu(), pas = Math.abs(x - 18) < 1e-6, p = kuning(t), sp = pas && Math.abs(p - 18) < 3.4 ? 14 * Math.min(1, (3.4 - Math.abs(p - 18)) / 1.2) : 0;
+      let o = `<path d="M${X(-3)} 62H${X(33)}M${X(12.6)} 62L${X(14.4)} 48H${X(21.6)}L${X(23.4)} 62" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linejoin="round"/>` + `<rect x="${X(15)}" y="8" width="${r1(6 * 9.8)}" height="19" rx="5" fill="var(--ink)"/><text x="${X(18)}" y="22" font-size="13" font-weight="700" text-anchor="middle" fill="var(--surface)">Stasiun</text>` + garis(`M${X(15.6)} 27v4M${X(20.4)} 27v4`, 'var(--ink)', 2);
+      o += `<svg x="0" y="26" width="360" height="40" viewBox="0 26 360 40">` + (p > -4 ? gambar('kereta-kuning', X(p) - 32, 44 - sp, 64, 19.2) : '') + gambar('kereta-merah', X(t) - 32, 44, 64, 19.2) + '</svg>' + teks(X(0), 80, 'km 0', warna(SAMAR, 'font-size:13px;font-weight:600')) + teks(X(30) - 4, 80, 'km 30', warna(SAMAR, 'font-size:13px;font-weight:600'));
+      o += g.o + `<rect x="${g.X(0)}" y="${g.Y(18) - 6}" width="${r1(30 * 9.6)}" height="12" fill="var(--ink)" opacity=".13"/>` + g.label + teks(g.X(0) - 7, g.Y(0) + 16, 'menit', warna(SAMAR, 'font-size:13px;font-weight:600;text-anchor:end')) + teks(g.X(.4), g.Y(18) - 10, 'stasiun', warna('var(--ink)', 'font-size:13px;text-anchor:start'));
+      const M = [g.X(0), g.Y(0)], K = [g.X(b.v), g.Y(30)], uj = Math.min(30, b.v + 1800 / v.v), pr = garis(`M${M}L${g.X(30)} ${g.Y(30)}`, MERAH, 2, 'stroke-dasharray="2 6" stroke-linecap="round" opacity=".7"') + garis(`M${g.X(0)} ${g.Y(30)}H${K[0]}L${g.X(uj)} ${g.Y(kuning(uj))}`, KUNING, 2, 'stroke-dasharray="2 6" stroke-linecap="round" opacity=".7"');
+      o += pr + garis(`M${M}L${g.X(t)} ${g.Y(t)}`, MERAH, 4, 'stroke-linecap="round"') + (t ? garis(`M${g.X(0)} ${g.Y(30)}H${g.X(Math.min(t, b.v))}` + (t > b.v ? `L${g.X(Math.min(t, uj))} ${g.Y(kuning(Math.min(t, uj)))}` : ''), KUNING, 4, 'stroke-linecap="round" stroke-linejoin="round"') : '');
+      if(jadi) o += `<circle cx="${g.X(T)}" cy="${g.Y(x)}" r="10" fill="none" stroke="${pas ? H : SALAH}" stroke-width="4"/>`; s.innerHTML = o;
+    }
+    const siap = () => { henti(); gambarkan(0); angka('…', '…'); kata('Kereta merah berangkat di menit ke-0 dengan 60 km/jam. Atur kereta kuning, lalu jalankan.'); lapor(isi, {}); };
+    function mulai(){
+      const {t: T, x} = temu(), u = v.v / 60, pas = Math.abs(x - 18) < 1e-6, dekat = (23.2 + u * b.v) / (1 + u), ujung = pas ? 30 : dekat < b.v ? 23.2 : dekat; henti(); angka('…', '…'); henti = gerakkan(ujung / 6, t => gambarkan(t * 6), () => { gambarkan(ujung, true); const tanda = Math.abs(T - +T.toFixed(1)) > 1e-9 ? '≈ ' : ''; angka(tanda + desimal(T, 1), tanda + desimal(x, 1));
+        kata(pas ? 'Aman. Kereta kuning masuk rel kedua, dan keduanya berpapasan di stasiun.' : `Berhenti! Kalau diteruskan, keduanya bertemu di km ${desimal(x, 1)}, padahal relnya di sana hanya satu.`, pas ? 'ok' : 'no'); lapor(isi, {pas, v: v.v, b: b.v}); });
+    }
+    siap();
+  });
+  misi('gapeka', {silang: k => k.pas && k.v === 60, cepat: k => k.pas && k.v === 90, telat: k => k.pas && k.b === 9});
+
+  /* ---------- 8. kecepatan mobil remot di empat saat; luas grafiknya perpindahan ---------- */
+  buat('remot', isi => {
+    const s = bidang(isi, 262, 'Mobil remot di garis bilangan, dan grafik kecepatannya terhadap waktu selama 9 detik. Luas antara grafik dan sumbu waktu diarsir'), k = kendali(isi), T = [0, 3, 6, 9], V = [2, 3, 0, -2].map((v, i) => geser(k, `v saat t = ${T[i]} s`, [-4, 4, 1, v], x => tulis(x) + ' m/s', () => siap())); let henti = () => {}; deret(isi, ['Jalankan', () => mulai()]);
+    const angka = hasil(isi, ['Perpindahan', 'Jarak']), kata = kabar(isi), g = kisi({cx: 40, cy: 168, ux: 33.5, uy: 18, x: [0, 9], y: [-4, 4], lx: 3, ly: 2, ny: 'v (m/s)'}), X = x => 180 + x * 4;
+    const v = t => { const i = Math.min(2, Math.floor(t / 3)), q = t / 3 - i; return V[i].v * (1 - q) + V[i + 1].v * q; };
+    // titik-titik grafik, termasuk saat garisnya memotong sumbu waktu, lalu luas setiap daerah yang tandanya sama
+    const titik = () => { const P = []; for(let i = 0; i < 3; i++){ const a = V[i].v, b = V[i + 1].v; P.push([T[i], a]); if(a * b < 0) P.push([T[i] + 3 * a / (a - b), 0]); } P.push([9, V[3].v]); return P; };
+    const daerah = () => { const P = titik(), R = []; for(let i = 1; i < P.length; i++){ const [a, p] = P[i - 1], [b, q] = P[i], L = (p + q) / 2 * (b - a), z = R[R.length - 1]; if(!L) continue; if(z && z.L * L > 0 && z.b === a){ z.L += L; z.b = b; } else R.push({a, b, L}); } return R; };
+    const letak = t => { let x = 0, a = 0; for(const i of [0, 1, 2]){ if(t <= T[i]) break; a = Math.min(t, T[i] + 3); x += (v(T[i] + 1e-12) + v(a - 1e-12)) / 2 * (a - T[i]); } return x; };
+    function gambarkan(t, jadi){
+      const x = letak(t); let o = `<path d="M8 50H352" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round"/>`; for(let i = -30; i <= 30; i += 10) o += garis(`M${X(i)} 50v5`, SAMAR, 1.4) + teks(X(i), 69, tulis(i) + (i === 30 ? ' m' : ''), warna(SAMAR, 'font-size:13px;font-weight:600'));
+      o += garis(`M${X(0)} 44V12`, SAMAR, 1.6, 'stroke-dasharray="3 4"') + (t ? garis(`M${X(0)} 57H${r1(X(x))}`, J, 4) : '') + gambar('remot-samping', X(x) - 26, 26, 52, 26) + g.o;
+      const P = titik(), d = []; for(let i = 1; i < P.length; i++){ const [a, p] = P[i - 1], [b, q] = P[i]; if(!p && !q) continue; d.push(`<path d="M${g.X(a)} ${g.Y(0)}V${g.Y(p)}L${g.X(b)} ${g.Y(q)}V${g.Y(0)}Z" fill="${J}" opacity="${p + q > 0 ? .34 : .16}"/>`); }
+      o += d.join('') + g.label + garis('M' + T.map((t, i) => g.X(t) + ' ' + g.Y(V[i].v)).join('L'), H, 3.6, 'stroke-linejoin="round" stroke-linecap="round"') + T.map((t, i) => g.titik(t, V[i].v, H, 5)).join('');
+      if(t && !jadi) o += garis(`M${r1(g.X(t))} ${g.Y(-4)}V${g.Y(4)}`, 'var(--ink)', 1.6) + g.titik(t, v(t), 'var(--ink)', 5);
+      if(jadi) o += daerah().map(({L, a, b}) => b - a < 1.2 ? '' : teks(g.X((a + b) / 2), g.Y(0) + (L > 0 ? 17 : -8), `${L > 0 ? '+' : '−'}${desimal(Math.abs(L), 1)} m`)).join(''); s.innerHTML = o;
+    }
+    const siap = () => { henti(); gambarkan(0); angka('…', '…'); kata('Atur kecepatannya, lalu tebak di mana mobilnya berhenti.'); lapor(isi, {}); };
+    function mulai(){
+      henti(); angka('…', '…'); henti = gerakkan(5.4, t => gambarkan(t / .6), () => { gambarkan(9, true); const R = daerah(), dx = R.reduce((j, r) => j + r.L, 0), jarak = R.reduce((j, r) => j + Math.abs(r.L), 0), balik = R.reduce((j, r, i) => j + (i && R[i - 1].L * r.L < 0 ? 1 : 0), 0), nol = Math.abs(dx) < 1e-9; angka((nol ? '0' : desimal(dx, 1)) + ' m', desimal(jarak, 1) + ' m');
+        kata(!jarak ? 'Kecepatannya selalu nol, jadi mobilnya diam.' : balik ? `Mobil berbalik arah ${balik} kali, yaitu saat grafiknya memotong sumbu waktu. ${nol ? 'Luas kedua sisinya sama besar, jadi mobil kembali ke tempat semula.' : 'Luas di bawah sumbu dikurangkan dari perpindahannya.'}` : dx > 0 ? 'Mobil tidak pernah mundur, jadi jarak dan perpindahannya sama.' : 'Seluruh luasnya di bawah sumbu. Mobil hanya mundur.', 'ok'); lapor(isi, {dx, jarak, balik, nol, mundur: jarak && R.every(r => r.L < 0)}); });
+    }
+    siap();
+  });
+  misi('remot', {pulang: k => k.nol && k.jarak > 0, mundur: k => k.mundur && Math.abs(k.dx + 9) < 1e-9, balik: k => k.balik === 2});
+
+  /* ---------- 9. jarak henti: 3 satuan = 1 m, bola di 35 m ---------- */
+  buat('jarak-henti', isi => {
+    const s = bidang(isi, 170, 'Mobil di jalan perumahan mendekati bola yang jaraknya 35 meter. Di bawahnya batang jarak reaksi dan jarak pengereman'), [, atas] = lapis(s, gambar('jalan-samping', 0, -22, 360, 96)); let basah = 0, coba = [], henti = () => {};
+    const jalan = segmen(isi, 'Keadaan jalan', ['Jalan kering', 'Jalan basah'], i => { basah = i; siap(); }), k = kendali(isi), v = geser(k, 'Kelajuan', [20, 80, 10, 50], x => x + ' km/jam', () => siap()), r = geser(k, 'Waktu reaksi', [.5, 2.5, .5, 1], x => desimal(x) + ' s', () => siap());
+    deret(isi, ['Bola muncul', () => mulai()]); const kata = kabar(isi), t = el('<table class="tabel"><thead><tr><th scope="col">km/jam</th><th scope="col">Reaksi (m)</th><th scope="col">Rem (m)</th><th scope="col">Henti (m)</th></tr></thead><tbody></tbody></table>'); t.hidden = true; isi.appendChild(t); isi.querySelector('.deret').style.marginTop = '12px';
+    const X = x => 52 + x * 2.5, hitung = () => { const u = v.v / 3.6, a = basah ? 4 : 7; return {u, a, s1: u * r.v, s2: u * u / 2 / a, T: r.v + u / a}; };
+    function gambarkan(q, jalan){
+      const {u, a, s1, s2} = hitung(), x = q < r.v ? u * q : s1 + u * (q - r.v) - a * (q - r.v) ** 2 / 2, j1 = Math.min(x, s1), j2 = Math.max(0, x - s1); let o = `<circle cx="${X(35)}" cy="55" r="6.5" fill="#fbf5ea" stroke="#d9372e" stroke-width="2.6"/><path d="M${X(35)} 52l3 2.2l-1.2 3.4h-3.6l-1.2 -3.4z" fill="#d9372e"/>` + `<svg x="0" y="0" width="360" height="74" viewBox="0 0 360 74">${gambar('mobil', X(x) - 49, 37, 48, 24)}</svg>`;
+      if(jalan && q >= r.v) o += teks(X(x) - 25, 15, 'rem!', warna(A));
+      o += `<rect x="${X(0)}" y="90" width="300" height="24" rx="4" fill="var(--line)"/><rect x="${X(0)}" y="90" width="${r1(j1 * 2.5)}" height="24" rx="3" fill="${D}"/><rect x="${r1(X(j1))}" y="90" width="${r1(j2 * 2.5)}" height="24" rx="3" fill="${A}"/>` + garis(`M${X(35)} 66V120`, 'var(--ink)', 1.8, 'stroke-dasharray="3 4"');
+      for(let i = 0; i <= 120; i += 20) o += garis(`M${X(i)} 120v5`, SAMAR, 1.4) + teks(i === 120 ? 340 : X(i), 139, i + (i === 120 ? ' m' : ''), warna(SAMAR, 'font-size:13px;font-weight:600'));
+      o += `<circle cx="58" cy="159" r="6" fill="${D}"/><circle cx="174" cy="159" r="6" fill="${A}"/>` + teks(69, 164, 'jarak reaksi', 'style="text-anchor:start;font-size:13.5px"') + teks(185, 164, 'jarak pengereman', 'style="text-anchor:start;font-size:13.5px"'); atas.innerHTML = o;
+    }
+    const m = x => `${desimal(x, 1)} m`, siap = () => { henti(); gambarkan(0); kata('Bolanya 35 m di depan mobil. Tebak dulu, apakah mobilnya sempat berhenti?'); lapor(isi, {}); };
+    function mulai(){
+      const {u, a, s1, s2, T} = hitung(), H0 = s1 + s2, aman = H0 < 35; henti(); henti = gerakkan(T, q => gambarkan(q, true), () => { coba.push({v: v.v, r: r.v, basah, s1, s2}); t.hidden = false; t.tBodies[0].innerHTML = coba.slice(-4).reverse().map(c => `<tr><td style="white-space:nowrap">${c.v}${c.basah ? ' basah' : ''}</td><td>${tulis(c.s1, 1)}</td><td>${tulis(c.s2, 1)}</td><td>${tulis(c.s1 + c.s2, 1)}</td></tr>`).join('');
+        const sisa = 35 - s1, lewat = sisa <= 0 ? u : Math.sqrt(Math.max(0, u * u - 2 * a * sisa)); kata(aman ? `Berhenti ${m(35 - H0)} sebelum bola.` : `Tidak sempat. Saat sampai di bola, mobilnya masih melaju ${desimal(lewat * 3.6, 0)} km/jam.`, aman ? 'ok' : 'no');
+        const sama = coba.filter(c => c.basah === basah); lapor(isi, {v: v.v, r: r.v, basah, aman, dua: [30, 60].every(q => sama.some(c => c.v === q))}); });
+    }
+    jalan(0); siap();
+  });
+  misi('jarak-henti', {dua: k => k.dua, reaksi: k => k.v === 60 && !k.basah && k.aman, hujan: k => k.basah && k.r === 1 && k.v === 40 && k.aman});
+
+  /* ---------- 9b. motor mulai bergerak saat mobil lewat ---------- */
+  buat('kejar', isi => {
+    const s = bidang(isi, 318, 'Mobil dan motor di jalan yang sama, dan grafik posisi keduanya terhadap waktu'), [, atas] = lapis(s, gambar('jalan-samping', 0, -16, 360, 96)), k = kendali(isi), v = geser(k, 'Kelajuan mobil (tetap)', [6, 16, 2, 16], x => x + ' m/s', () => siap()), a = geser(k, 'Percepatan motor', [2, 4, .5, 2], x => desimal(x) + ' m/s²', () => siap()); let henti = () => {}, coba = [];
+    deret(isi, ['Jalankan', () => mulai()]); const angka = hasil(isi, ['Waktu menyusul', 'Kelajuan motor']), kata = kabar(isi), g = kisi({cx: 40, cy: 274, ux: 18.4, uy: .62, x: [0, 16], y: [0, 260], lx: 2, ly: 50, ny: 'x (m)'});
+    function gambarkan(t){
+      const T = 2 * v.v / a.v, L = v.v * T, X = x => 40 + x / L * 262, p = v.v * t, q = a.v * t * t / 2; atas.innerHTML = gambar('mobil', X(p) - 26, 40, 52, 26) + gambar('motor-samping', X(q) - 19, 31, 38, 41.2) + g.o + g.label + g.kurva(u => v.v * u, D, 0, T, 'stroke-dasharray="2 6" stroke-linecap="round" opacity=".6"', 2) + g.kurva(u => a.v * u * u / 2, R, 0, T, 'stroke-dasharray="2 6" stroke-linecap="round" opacity=".6"', 2) + (t ? g.kurva(u => v.v * u, D, 0, t) + g.kurva(u => a.v * u * u / 2, R, 0, t) : '') + g.titik(t, p, D) + g.titik(t, q, R) + `<circle cx="110" cy="308" r="6" fill="${D}"/><circle cx="196" cy="308" r="6" fill="${R}"/>` + teks(121, 313, 'mobil', 'style="text-anchor:start"') + teks(207, 313, 'motor', 'style="text-anchor:start"');
+    }
+    const siap = () => { henti(); gambarkan(0); angka('…', '…'); kata('Motor mulai bergerak dari diam tepat saat mobil lewat di sampingnya.'); lapor(isi, {}); };
+    function mulai(){
+      const T = 2 * v.v / a.v, kira = Math.abs(T - +T.toFixed(1)) > 1e-9 ? '≈ ' : ''; henti(); angka('…', '…'); henti = gerakkan(T / 2, t => gambarkan(t * 2), () => { if(!coba.some(c => c[0] === v.v && c[1] === a.v)) coba.push([v.v, a.v]); angka(kira + desimal(T, 1) + ' s', desimal(a.v * T) + ' m/s'); kata(`Posisinya sama saat kedua grafik berpotongan. Saat itu motor melaju ${desimal(a.v * T)} m/s, dan mobil ${v.v} m/s.`, 'ok'); lapor(isi, {T, banyak: coba.length}); });
+    }
+    siap();
+  });
+  misi('kejar', {delapan: k => Math.abs(k.T - 8) < 1e-9, dua: k => k.banyak >= 2});
 })();

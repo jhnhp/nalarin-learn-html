@@ -205,3 +205,108 @@ def f11k_hujan():
         with Kumpul() as g: orang(q, baju='#f0b429', celana='#33415c', kuncir=True); _payung(q['tangan'][1][0], q['tangan'][1][1], m, r=1.95)
         induk(g.isi, (x, 0, z + 2.38 * S), skala=S)
     kubus((36.6, 5, .3), (0, 0, z - .15), mat('trotoar hujan', '#c3c9d3', .35, lapis=.4), .1); return _selesai(36, 6)
+
+# ---------- pelajaran 5: kecepatan sesaat ----------
+LARI = dict(leher=(.55, 1.9), tunduk=.1, siku=((-.55, 1.2), (.95, 1.15)), tangan=((-.75, .45), (1.45, 1.8)), lutut=((1.0, -.45), (-.45, -1.0)), kaki=((.75, -1.45), (-1.5, -1.2)))
+def f11k_pelari():
+    """Pelari cepat di lintasan; dua pelari lain di belakangnya, tribun di latar."""
+    t = mat('lintasan', '#c65a41', .85, benjol=.25, frek=40, ragam=.12, gelap='#b34c35', frek2=1.5); kubus((120, 13.2, .1), (0, 0, -.05), t, 0); p = mat('garis lintasan', '#fbf7ee', .7); [kubus((120, .1, .02), (0, -5.5 + 2.2 * i, .01), p, 0) for i in range(6)]; kubus((160, 60, .1), (0, 36.6, -.06), mat('rumput stadion', '#7fb35c', .95, ragam=.3, gelap='#679a46', frek=1), 0); kubus((160, 40, .1), (0, -26.6, -.06), mat('rumput stadion', '#7fb35c', .95, ragam=.3, gelap='#679a46', frek=1), 0)
+    for i, x in enumerate((5.4, 5.65, 5.9)): kubus((.14, 13.2, .02), (x, 0, .02), p, 0) if i == 1 else None
+    _anak(1.0, -2.2, .06, .62, 0, LARI, baju='#f0b429', celana='#1f7a4d'); _anak(-2.6, .1, .06, .62, 0, dict(LARI, siku=((.95, 1.15), (-.55, 1.2)), tangan=((1.4, 1.75), (-.75, .45)), lutut=((-.45, -1.0), (1.0, -.45)), kaki=((-1.5, -1.2), (.75, -1.45))), baju='#2f62d9', celana='#26324f', kulit='#b97b52'); _anak(-4.9, 2.2, .06, .62, 0, LARI, baju='#d9372e', celana='#33415c', rambut='#17130f')
+    r = random.Random(6); kubus((100, 2.2, 1.0), (0, 17.6, .5), mat('dinding tribun', '#2f62d9', .5, lapis=.3), .05)
+    for j in range(6):
+        kubus((100, 1.9, .5), (0, 19.4 + 1.9 * j, 1.0 + .9 * j), mat('undakan', '#c9ced8', .8), .03)
+        for i in range(56): x = -30 + 1.08 * i + r.uniform(-.2, .2); w = r.choice(('#d9372e', '#f0b429', '#37a06b', '#f4f1ea', '#8a4bd1', '#e0722f', '#5fa8d8')); kapsul((x, 19.4 + 1.9 * j, 1.5 + .9 * j), (x, 19.4 + 1.9 * j, 2.1 + .9 * j), .3, mat('penonton' + w, w, .8)); bola(.24, (x, 19.3 + 1.9 * j, 2.62 + .9 * j), mat('kepala', r.choice(('#c98d62', '#b97b52', '#2a1d18')), .7), seg=14)
+    _siang((.5, .55, -.75), 3.1); kamera((3.4, -13.0, 2.7), (.2, 0, 1.9), 40, 3.2, (1.0, -2.2, 1.6)); return dict(terang=.08)
+
+# ---------- pelajaran 6: percepatan ----------
+def f11k_lift():
+    """Lift kaca di gedung terbuka, sedang naik mendekati lantai tiga."""
+    d, l, k, b = mat('dinding atrium', '#efe6d8', .85), mat('lantai atrium', '#d3c4ab', .6, lapis=.2), mat('kaca lift', '#cfeaf5', .05, alfa=.07, lapis=1), mat('baja lift', '#aeb6c2', .3, logam=.8); kubus((60, .4, 30), (0, 4.4, 12), d, 0); kubus((60, 40, .3), (0, -12, -.15), l, 0)
+    for i in range(1, 4):
+        z = 4.4 * i
+        for s in (-1, 1):
+            kubus((16, 3.2, .4), (s * 10.6, 2.8, z), mat('pelat lantai', '#fbf6ec', .7), .05); [kubus((.1, .1, 1.1), (s * (2.8 + 1.6 * j), 1.3, z + .75), b, .02) for j in range(10)]; kubus((15.8, .12, .1), (s * 10.6, 1.3, z + 1.32), b, .03)
+            for j, w in ((0, '#8fc1d8'), (1, '#e9c58d'), (2, '#9fc7a5')): kubus((2.4, .1, 2.6), (s * (5.2 + 4.1 * j), 4.18, z + 1.55), mat('etalase' + w, w, .2, lapis=.6), .04)
+            for x in (4.0, 9.8): bubut([(0, 0), (.3, 0), (.4, .55), (.36, .55), (0, .5)], mat('pot', '#c96f45', .7), (s * x, 2.2, z + .2)); [bola(.34, (s * x + a, 2.2 + c, z + 1.05 + e), mat('daun pot', '#4f9a43', .8, benjol=.6, frek=6), goyang=.2, seg=24) for a, c, e in ((0, 0, .2), (.22, .1, 0), (-.22, -.05, .02))]
+    for x in (-1.75, 1.75): kubus((.28, .3, 20), (x, 3.0, 10), b, .04)
+    kubus((3.8, .5, 20), (0, 3.9, 10), mat('dinding lift', '#c7d2dd', .5, lapis=.3), .02); z0 = 6.05
+    kubus((3.5, 3.0, .3), (0, 1.4, z0), mat('lantai lift', '#39435a', .4, lapis=.5), .06); kubus((3.5, 3.0, .3), (0, 1.4, z0 + 3.9), mat('atap lift', '#39435a', .4, lapis=.5), .06); kubus((2.9, 2.4, .06), (0, 1.4, z0 + 3.73), mat('lampu lift', '#fff3cf', .4, pijar=2.2), .02)
+    for x in (-1.68, 1.68): [kubus((.1, .1, 3.7), (x, y, z0 + 1.95), b, .02) for y in (-.02, 2.8)]
+    kubus((3.3, .06, 3.6), (0, -.05, z0 + 1.95), k, .01); [kubus((.06, 2.8, 3.6), (x, 1.4, z0 + 1.95), k, .01) for x in (-1.68, 1.68)]; [antara((x, 1.6, z0 + 4.0), (x, 1.6, 22), .035, mat('kabel', '#2b2f38', .5)) for x in (-.35, .35)]
+    _anak(-.72, 1.2, z0 + .16, .5, -pi / 2 + .25, DIAM, baju='#d9372e', celana='#33415c'); _anak(.8, 1.5, z0 + .16, .46, -pi / 2 - .3, DIAM, baju='#f0b429', celana='#4a3a63', kuncir=True)
+    m = pijar('panah naik', '#37d07a', 3.0); jala('segitiga naik', [(-.34, -.02, 0), (.34, -.02, 0), (0, -.02, .5)], [(0, 1, 2)], m, (0, -.08, z0 + 4.35), halus=False); kubus((1.1, .1, .95), (0, .0, z0 + 4.58), mat('papan panah', '#17191f', .4), .06)
+    langit([(-1, '#d8cbb8'), (0, '#fff4e2'), (1, '#eaf2ff')], .85); lampu((-8, -12, 18), 2600, 6, '#fff0d8', (0, 2, 7)); lampu((9, -10, 7), 700, 7, '#dbe8ff', (0, 2, 7)); kamera((-2.2, -13.6, 6.9), (0, 1.8, 7.7), 35); return dict(terang=.1)
+def f11k_troli():
+    """Troli percobaan dari samping, 60 x 30; kedua ujungnya sama. Rodanya menyentuh y = 28."""
+    z = _di(0, 28, 30)[1]; kubus((4.8, 1.7, .62), (0, 0, z + .95), mat('badan troli', '#2f8f83', .35, lapis=.7), .2, seg=5); kubus((4.2, 1.2, .2), (0, 0, z + 1.32), mat('atas troli', '#23756b', .4, lapis=.5), .06)
+    [ban(x, -.72, z + .42, .42, .3) for x in (-1.5, 1.5)]; [cakram(x, -.8, z + .42, .2, .3, mat('velg', '#c9ced8', .3, logam=1)) for x in (-1.5, 1.5)]; [antara((s * 2.35, 0, z + .95), (s * 2.75, 0, z + .95), .12, mat('bumper', '#2b2f38', .5)) for s in (-1, 1)]; kubus((.12, .9, .62), (0, 0, z + 1.65), mat('bendera kecil', '#d9372e', .5), .03); return _selesai(6, 8)
+
+# ---------- pelajaran 7: jalur tunggal ----------
+def _kereta_panjang(pos, putar, w, gerbong=3):
+    """Rangkaian dengan kabin miring di ujung kanan (sumbu x positif). Roda di z = 0."""
+    with Kumpul() as g:
+        b, c, k, d = mat('badan kereta', '#f3f5f9', .28, lapis=.8), mat('pita kereta' + w, w, .3, lapis=.7), mat('kaca kereta', '#1f2c3f', .08, lapis=1), mat('bawah kereta', '#3a3f4b', .7)
+        profil([(-5.2, .7), (-5.2, 2.5), (-5.0, 2.72), (3.6, 2.72), (4.3, 2.45), (5.3, 1.35), (5.45, .7)], 2.4, b, 0, .16, 4); profil([(-5.22, .74), (-5.22, 1.12), (5.2, 1.12), (5.47, .74)], 2.44, c, 0, .02); profil([(4.02, 2.5), (4.42, 2.3), (5.1, 1.56), (4.85, 1.56), (4.1, 2.34)], 2.1, k, 0, .03); [bola(.16, (5.36, y, .98), mat('lampu kereta', '#fff3c8', .1, pijar=2.5)) for y in (-.8, .8)]
+        [kubus((1.35, 2.43, .7), (x, 0, 1.95), k, .06) for x in (-4.1, -2.2, -.3, 1.6)]; kubus((9.2, 1.9, .5), (0, 0, .45), d, .1)
+        for i in range(1, gerbong): x0 = -10.9 * i + .1; kubus((10.4, 2.4, 2.05), (x0, 0, 1.7), b, .22, seg=5); kubus((10.44, 2.44, .38), (x0, 0, .93), c, .05); [kubus((1.35, 2.43, .7), (x0 - 3.9 + 1.95 * j, 0, 1.95), k, .06) for j in range(5)]; kubus((9.2, 1.9, .5), (x0, 0, .45), d, .1); kubus((.7, 1.6, 1.8), (x0 + 5.45, 0, 1.6), d, .05)
+        [silinder(.36, .2, (x - 10.9 * i, y + .1, .36), d, .03, (pi / 2, 0, 0)) for i in range(gerbong) for x in (-3.9, -2.9, 2.9, 3.9) for y in (-.8, .8)]
+    return induk(g.isi, pos, (0, 0, putar))
+def _rel(P, l=1.44):
+    """Rel mengikuti titik-titik P di tanah, dengan bantalan kayu dan kerikil."""
+    n = 90; T = [Vector(P(i / n)) for i in range(n + 1)]; a = [(T[min(i + 1, n)] - T[max(i - 1, 0)]).normalized() for i in range(n + 1)]; N = [Vector((-q.y, q.x, 0)) for q in a]; b = mat('rel', '#b9bfca', .25, logam=1)
+    lembar(lambda u, v: tuple(T[round(u * n)] + N[round(u * n)] * (v - .5) * 3.6 + Vector((0, 0, .06))), n, 2, mat('kerikil', '#b9b4aa', .95, benjol=.9, frek=14, jarak=.08, ragam=.3)); [pipa([tuple(T[i] + N[i] * s * l / 2 + Vector((0, 0, .24))) for i in range(n + 1)], .07, b, jenis='POLY') for s in (-1, 1)]
+    L = sum((T[i + 1] - T[i]).length for i in range(n)); m = int(L / .85); [kubus((.3, 2.5, .12), tuple(Vector(P(i / m)) + Vector((0, 0, .13))), kayu('bantalan', '#9a7450', '#6e4f33', 1, 'Y'), .02, (0, 0, math.atan2(a[round(i / m * n)].y, a[round(i / m * n)].x))) for i in range(m + 1)]
+def f11k_silang():
+    """Dua kereta berpapasan di stasiun kecil; di luar stasiun relnya hanya satu."""
+    _padang('#94c06f', '#78aa56'); h = lambda x: 1 / (1 + math.exp(-(x + 13.5) * .55)) * 1 / (1 + math.exp((x - 17.5) * .55)); _rel(lambda q: (-60 + 130 * q, 0, 0)); _rel(lambda q: (-26 + 56 * q, 4.4 * h(-26 + 56 * q), .01))
+    _kereta_panjang((7.6, 0, .28), 0, '#d9372e', 3); _kereta_panjang((-6.4, 4.4, .28), pi, '#f0b429', 3)
+    kubus((26, 3.2, .9), (2.0, 8.2, .35), mat('peron kecil', '#e4ddcf', .85, benjol=.1, frek=10), .05); kubus((26, .25, .04), (2.0, 6.85, .82), mat('garis kuning', '#f0b429', .6), .01); rumah(3.5, 13.4, 0, 9, 4.6, 3.6, '#f6e6cd', '#b9563c'); [antara((x, 9.2, .8), (x, 9.2, 3.8), .1, mat('tiang peron', '#5c6b84', .4, logam=.5)) for x in (-5, -1, 8, 12)]; kubus((20, 2.6, .16), (3.5, 8.9, 3.9), mat('atap peron', '#4b6fb8', .4, lapis=.5), .06)
+    for x, w, c, q in ((-7.0, '#f0b429', '#33415c', -pi / 2), (0.4, '#37a06b', '#4a3a63', -pi / 2 + .3), (13.4, '#8a4bd1', '#2f4a7a', -pi / 2)): _anak(x, 7.9, .8, .4, q, baju=w, celana=c)
+    [pohon(x, y, 0, s) for x, y, s in ((-15, 11, 2.2), (-21, 15, 2.4), (17, 12, 2.2), (24, 14, 2.5), (-9, 15, 2.0))]; [_semak(x, y, r) for x, y, r in ((-14, 8, 1), (19, 8.4, 1.1), (-4, 11.6, .9))]; _belakang(26); _siang((.5, .6, -.75), 3.1); kamera((-15.5, -16.5, 10.2), (1.2, 3.0, .9), 33); return dict(terang=.1)
+
+# ---------- pelajaran 8: mobil remot ----------
+def _mobil_remot(p, putar=0, s=1, w='#d9372e'):
+    """Mobil balap mainan menghadap sumbu x positif, panjangnya 3,4."""
+    with Kumpul() as g:
+        c, h, y = mat('cat remot' + w, w, .22, lapis=1), mat('hitam remot', '#22252d', .5), mat('kuning remot', '#f0b429', .3, lapis=.6); profil([(-1.6, .5), (-1.55, .95), (-.5, 1.0), (-.2, 1.35), (.45, 1.35), (.75, .95), (1.65, .72), (1.75, .45), (1.5, .35), (-1.5, .35)], 1.0, c, 0, .09); profil([(-.1, 1.02), (-.02, 1.29), (.4, 1.29), (.62, 1.0)], 1.04, mat('kaca remot', '#1f2c3f', .06, lapis=1), 0, .03); profil([(-1.6, .62), (-1.6, .74), (1.6, .66), (1.7, .56)], 1.03, y, 0, .01)
+        [(silinder(.46, .42, (x, t * .74 + .21, .46), h, .09, (pi / 2, 0, 0)), silinder(.24, .46, (x, t * .74 + .23, .46), y, .03, (pi / 2, 0, 0))) for x in (-1.05, 1.08) for t in (-1, 1)]; [antara((-1.45, t * .35, .95), (-1.6, t * .35, 1.5), .05, h) for t in (-1, 1)]; kubus((.5, 1.5, .07), (-1.65, 0, 1.52), c, .03, (0, -.18, 0)); antara((-.8, .3, .95), (-1.15, .3, 2.5), .018, h); bola(.05, (-1.15, .3, 2.5), y, seg=16)
+    return induk(g.isi, p, (0, 0, putar), s)
+def f11k_remot():
+    """Anak bermain mobil remot di halaman; jejak rodanya maju lalu mundur."""
+    kubus((90, 60, .2), (0, 14, -.1), mat('lantai halaman', '#dcc9a6', .9, benjol=.2, frek=12, ragam=.12, gelap='#cdb78f', frek2=.6), 0); g = mat('nat halaman', '#c2ab82', .9); [kubus((.06, 60, .01), (x, 14, .005), g, 0) for x in range(-30, 31, 3)]; [kubus((90, .06, .01), (0, y, .005), g, 0) for y in range(-15, 13, 3)]
+    _mobil_remot((1.9, -1.7, 0), .12, 1.0); pegang = dict(DIAM, siku=((.15, .95), (.15, .95)), tangan=((.85, 1.0), (.85, 1.0))); _anak(-3.6, 1.5, 0, .62, -.45, pegang, baju='#37a06b', celana='#33415c'); h = mat('remot', '#22252d', .4, lapis=.5)
+    with Kumpul() as r: kubus((.42, 1.0, .26), (0, 0, 0), h, .1); [antara((.02, y, .1), (.02, y, .34), .05, h) for y in (-.28, .28)]; [bola(.09, (.02, y, .36), mat('tuas', '#d9372e', .3), seg=16) for y in (-.28, .28)]; antara((.18, 0, .05), (.6, 0, 1.0), .025, mat('antena', '#c9ced8', .3, logam=1))
+    induk(r.isi, (-3.6 + .95 * .62 * cos(-.45), 1.5 + .95 * .62 * sin(-.45), 2.38 * .62 + 1.02 * .62), (0, 0, -.45), .72)
+    for x, y, w in ((6.4, 1.6, '#e0722f'), (7.6, -.6, '#e0722f'), (5.4, 3.7, '#e0722f')): bubut([(0, 0), (.62, 0), (.62, .08), (.4, .1), (.08, 1.3), (0, 1.3)], mat('kerucut', w, .5), (x, y, 0), seg=40); bubut([(.29, .55), (.21, .85)], mat('pita kerucut', '#fbf5ea', .5), (x, y, 0), seg=40)
+    a = mat('jejak roda', '#a99065', .95)
+    for t in (-.74, .74): lembar(lambda u, v, t=t: (-3.0 + 4.0 * u, -2.32 + t + .5 * u * .9 + (v - .5) * .34, .012), 20, 1, a)
+    kubus((90, .4, 2.2), (0, 9.5, 1.1), mat('tembok halaman', '#efe2c9', .9), .05); kubus((90, .6, .2), (0, 9.5, 2.25), mat('kepala tembok', '#c96f45', .8), .05); [_semak(x, 8.0, r) for x, r in ((-9, 1.1), (-6.4, .9), (3.4, 1.0), (10.6, 1.2))]; _belakang(17); _siang((.5, .55, -.8), 3.1); kamera((1.2, -11.2, 5.6), (.6, .6, 1.0), 38); return dict(terang=.1)
+def f11k_remot_samping():
+    """Mobil remot dari samping, 60 x 30, menghadap ke kanan; rodanya menyentuh y = 28."""
+    _mobil_remot((-.1, 0, _di(0, 28, 30)[1]), 0, 1.46); return _selesai(6, 7)
+
+# ---------- pelajaran 9: jarak henti ----------
+def f11k_bola_jalan():
+    """Bola menggelinding ke jalan di depan mobil yang mulai mengerem; anaknya menunggu di trotoar."""
+    _padang(); _jalan_raya(-3.2, 3.2, putus=True)
+    from adegan_gerak import mobil
+    with Kumpul() as g: mobil(0, 0, '#2f62d9', 1)
+    induk(g.isi, (-5.0, -1.5, .06), (0, 0, 0), 1.0)
+    r, x, y = .46, 2.6, -.9; bola(r, (x, y, .06 + r), mat('bola', '#fbf5ea', .4, lapis=.4)); w = mat('panel bola', '#d9372e', .4, lapis=.4)
+    for q in ((1, 0, .2), (-.6, -.75, .3), (.1, -.8, -.55), (.35, -.55, .78), (-.55, .2, .85)): v = Vector(q).normalized(); o = silinder(.2, .03, (0, 0, 0), w, .01, seg=5); o.rotation_euler = v.to_track_quat('Z', 'Y').to_euler(); o.location = Vector((x, y, .06 + r)) + v * (r - .012)
+    _anak(3.2, 4.0, .2, .46, -pi / 2 - .35, dict(DIAM, siku=((-.1, .9), (.5, 1.5)), tangan=((.1, -.05), (1.1, 1.3))), baju='#f0b429', celana='#33415c')
+    rumah(-3.0, 11, 0, 7, 4.6, 3.2, '#f6e6cd', '#c25d3c'); rumah(8.5, 11.6, 0, 6.4, 4.4, 3.1, '#dfe9ee', '#7a8fb0'); [pohon(a, b, 0, c) for a, b, c in ((2.8, 7.6, 1.6), (-9.4, 7.4, 1.7), (13.6, 7.8, 1.7))]; [_semak(a, b, c) for a, b, c in ((-6.6, 6.6, .8), (.2, 6.7, .8), (6.0, 6.6, .9))]; _belakang(20)
+    m = mat('tiang rambu', '#aab1be', .4, logam=.7); antara((6.4, 4.1, .2), (6.4, 4.1, 3.3), .07, m); silinder(.62, .06, (6.4, 4.02, 3.3), mat('rambu tepi', '#d9302c', .4, lapis=.4), .02, (pi / 2, 0, 0)); silinder(.48, .07, (6.4, 4.01, 3.3), mat('rambu putih', '#fbf7ee', .5), .01, (pi / 2, 0, 0)); teks('30', .62, (6.4, 3.93, 3.3), mat('angka rambu', '#17191f', .7), tebal=.004)
+    _siang((.55, .6, -.8), 3.1); kamera((-1.6, -14.4, 6.2), (-.5, .7, 1.0), 36); return dict(terang=.1)
+def f11k_jalan_samping():
+    """Latar alat 360 x 96: jalan perumahan dari samping. Permukaan jalannya di y = 84."""
+    H = 96; z = _di(0, 84, H)[1]; kubus((36.6, 6, .5), (0, 0, z - .25), mat('aspal', '#6b717d', .9), .1); p = mat('marka', '#f7f4ea', .7); [kubus((1.0, .2, .06), (-17.4 + 2.0 * i, -2.0, z + .01), p, .02) for i in range(18)]; kubus((36.6, 1.4, .34), (0, 3.4, z), mat('trotoar', '#d6cebf', .85), .04); kubus((36.6, 9, .3), (0, 8.4, z - .02), mat('rumput latar', '#a9cf8c', .95), .05)
+    for x, w, a, l in ((-14.2, '#f6e6cd', '#c25d3c', 3.6), (-5.0, '#dfe9ee', '#7f9fc4', 3.2), (4.6, '#f3dfc9', '#b9563c', 3.6), (14.0, '#e5ecd9', '#8a7a5c', 3.3)):
+        kubus((l, 2.2, 2.0), (x, 6.6, z + 1.1), mat('dinding' + w, w, .85), .04); b = l / 2 + .4; jala('atap', [(x - b, 5.1, z + 2.05), (x + b, 5.1, z + 2.05), (x + b, 8.1, z + 2.05), (x - b, 8.1, z + 2.05), (x - b * .45, 6.6, z + 3.5), (x + b * .45, 6.6, z + 3.5)], [(0, 1, 5, 4), (1, 2, 5), (2, 3, 4, 5), (3, 0, 4)], mat('atap' + a, a, .7), halus=False)
+        kubus((.7, .06, 1.35), (x, 5.46, z + .8), mat('pintu', '#8a5a38', .6), .02); [(kubus((.84, .06, .74), (x + s * l * .32, 5.46, z + 1.3), mat('kusen', '#fbf7ee', .6), .02), kubus((.68, .08, .58), (x + s * l * .32, 5.45, z + 1.3), mat('jendela', '#8fc1d8', .1, lapis=.6), .02)) for s in (-1, 1)]
+    for x, s in ((-17.6, .8), (-10.6, .95), (-8.2, .7), (-1.0, .9), (1.2, .7), (8.6, .95), (10.6, .75), (17.6, .85)): pohon(x, 7.0, z, s)
+    d = mat('semak kecil', '#5f9f4c', .9, benjol=.8, frek=6, jarak=.1); [bola(.42, (x + a, 5.0, z + .32), d, (1.15, 1, .85), 24, goyang=.2) for x in (-12.0, -2.8, 2.7, 6.8, 12.0, 16.2) for a in (-.3, .32)]; return _selesai(36, 7)
+def f11k_motor():
+    """Motor dan pengendaranya dari samping, 48 x 52, menghadap ke kanan; bannya menyentuh y = 50."""
+    _ojek((0, 0, _di(0, 50, 52)[1]), 0, 1.06, '#2f62d9', '#d9372e'); return _selesai(4.8, 6)
