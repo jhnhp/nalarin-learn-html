@@ -321,3 +321,51 @@ def f11v_pemain_atas():
 def f11v_bola_atas():
     """Bola sepak dari atas, 16 x 16."""
     bola_kaki(1.0, (0, 0, 0), .55); return _atas(2.2)
+
+# ---------- pelajaran 9: rumus kosinus dan sinus ----------
+def _peti_kemas(x, y, z, l, b, t, w):
+    """Peti kemas bergaris-garis tegak di sisinya."""
+    kubus((l, b, t), (x, y, z), mat('peti kemas ' + w, w, .6), .02); g = mat('alur ' + w, w, .75, gelap='#1d2330', ragam=.25); [kubus((.03, b + .03, t * .86), (x - l / 2 + l * (i + .5) / 9, y, z), g, 0) for i in range(9)]
+KEMAS = ('#c8452f', '#2f6fb0', '#e0a030', '#2f8f74', '#8a93a6', '#d9743a', '#3f5f8f', '#b8bfca')
+def _kapal_besar():
+    """Kapal peti kemas, haluannya ke +x, panjangnya 20; garis airnya z = 0."""
+    f = lambda u: max(.03, (1 - max(0, (u - .72) / .28) ** 2.2) ** .75 * (.9 + .1 * min(1, u / .06))); naik = lambda u: 1.0 * max(0, (u - .82) / .18) ** 1.5; q = lambda v, e: (1 if v > 0 else -1) * abs(v) ** e
+    badan = lambda u, v: ((u - .5) * 20 + 1.7 * max(0, (u - .86) / .14) * abs(2 * v - 1) ** 3, q(sin((v - .5) * pi), .35) * 1.9 * f(u), 2.1 + naik(u) * abs(2 * v - 1) ** 2 - 3.3 * max(0, cos((v - .5) * pi)) ** .35)
+    lembar(badan, 120, 60, mat('lambung besar', '#26395f', .4, lapis=.4), tebal=.05); [pipa([(badan(i / 60, e)[0], badan(i / 60, e)[1] * 1.012, badan(i / 60, e)[2] - .06) for i in range(61)], .07, mat('bibir besar', '#f4f4ee', .5), jenis='POLY') for e in (0, 1)]
+    P = [((u - .5) * 20 + 1.6 * max(0, (u - .86) / .14), 1.84 * f(u)) for u in [i / 40 * .985 for i in range(41)]]; lempeng(P + [(x, -y) for x, y in reversed(P)], .1, mat('geladak besar', '#8c4a3c', .8), (0, 0, 1.75), tumpul=.02)
+    a = random.Random(4)
+    for i in range(6):
+        for j in range(4):
+            for k in range(3 - (i in (0, 5)) - (a.random() < .25)): _peti_kemas(-4.6 + 2.05 * i, -1.35 + .9 * j, 2.3 + .78 * k, 1.95, .84, .74, a.choice(KEMAS))
+    pt, kc = mat('anjungan besar', '#f6f7f9', .5), mat('kaca besar', '#24364d', .08, lapis=1); kubus((1.9, 3.3, 3.2), (-7.4, 0, 3.4), pt, .05); kubus((1.5, 3.8, .75), (-7.2, 0, 5.3), pt, .05); kubus((.06, 3.5, .42), (-6.44, 0, 5.36), kc, .01); [kubus((.06, .36, .36), (-6.44, -1.2 + .6 * i, 2.7 + .8 * k), kc, .02) for i in range(5) for k in range(3)]; kubus((1.1, 1.1, 1.5), (-8.7, 0, 5.2), mat('cerobong besar', '#d9493a', .5), .08); kubus((1.14, 1.14, .3), (-8.7, 0, 5.6), mat('pita cerobong', '#f4f4ee', .5), .04); antara((-7.2, 0, 5.6), (-7.2, 0, 7.2), .06, pt)
+    silinder(.09, .55, (8.6, 0, 3.0), mat('bolar', '#2b2e36', .5), .02); antara((8.2, 0, 2.6), (8.2, 0, 4.4), .05, pt)
+def _tunda(w='#e8762c'):
+    """Kapal tunda, haluannya ke +x, panjangnya 6; bannya menjadi bantalan."""
+    f = lambda u: max(.05, (1 - max(0, (u - .62) / .38) ** 2.6) ** .7 * (.88 + .12 * min(1, u / .15))); naik = lambda u: .7 * max(0, (u - .45) / .55) ** 2; badan = lambda u, v, k=1: ((u - .5) * 6, sin((v - .5) * pi) * 1.25 * f(u) * k, .85 - 1.1 * max(0, cos((v - .5) * pi)) ** .6 + naik(u) * abs(2 * v - 1) ** .7)
+    lembar(badan, 50, 24, mat('lambung tunda', '#1f2c44', .45, lapis=.3), tebal=.08); [pipa([badan(i / 30, e, 1.02) for i in range(31)], .08, mat('bibir tunda', w, .5), jenis='POLY') for e in (0, 1)]; lembar(lambda u, v: ((u * .92 + .02 - .5) * 6, (2 * v - 1) * 1.18 * f(u * .92 + .02), .7 + .55 * max(0, (u - .5) / .5) ** 2), 30, 4, mat('geladak tunda', '#4f8f86', .8))
+    k = mat('ban bantalan', '#17191f', .9)
+    for e in (0, 1):
+        for i in range(9): u = .12 + .1 * i; x, y, z = badan(min(u, .97), e, 1.1); pipa([(x + .24 * cos(2 * pi * j / 14), y, z - .34 + .24 * sin(2 * pi * j / 14)) for j in range(14)], .09, k, siklik=True)
+    pt, kc = mat('kabin tunda', '#fbfaf5', .45, lapis=.4), mat('kaca kabin', '#26394f', .08, lapis=1); kubus((2.3, 1.7, 1.0), (.55, 0, 1.35), pt, .1); kubus((1.5, 1.45, .95), (.75, 0, 2.3), pt, .1); [kubus((1.1, .04, .42), (.75, e * .73, 2.45), kc, .02) for e in (-1, 1)]; [kubus((.04, 1.1, .42), (.75 + e * .755, 0, 2.45), kc, .02) for e in (-1, 1)]; kubus((1.8, 1.7, .14), (.75, 0, 2.86), mat('atap tunda', w, .5, lapis=.3), .04); [silinder(.2, 1.1, (-.75, e * .5, 1.7), mat('atap tunda', w, .5, lapis=.3), .03) for e in (-1, 1)]; [silinder(.21, .2, (-.75, e * .5, 2.75), k, .02) for e in (-1, 1)]; antara((.75, 0, 2.9), (.75, 0, 4.2), .05, pt); bola(.1, (.75, 0, 4.25), pijar('lampu tunda', '#ffe08a', 2)); silinder(.16, .5, (-1.75, 0, .7), k, .03)
+def f11v_tunda():
+    """Dua kapal tunda menarik satu kapal peti kemas masuk pelabuhan."""
+    _laut(420, 460); arah = -pi / 2; _grup(_kapal_besar, (0, 11.4, 0), arah, 1); b = mat('buih', '#eef8fc', .6, alfa=.75); a = random.Random(5)
+    for x, y, q in ((-6.0, -4.6, arah - .62), (6.0, -4.6, arah + .62)):
+        _grup(_tunda, (x, y, .05), q, .95); _tambang((0 + (.25 if x > 0 else -.25), 2.6, 3.0), (x - 1.75 * .95 * cos(q), y - 1.75 * .95 * sin(q), 1.1), .06)
+        for _ in range(46): u = a.random(); d = 3.1 + 3.0 * u; e = a.uniform(-1, 1) * (.75 + .5 * u); r = a.uniform(.07, .2); px, py = x - d * cos(q) - e * sin(q), y - d * sin(q) + e * cos(q); bola(r, (px, py, .05), b, (1.3, 1, .25), 14)
+    [lembar(lambda u, v, k=k: (-150 + 320 * u, 150 + 20 * k + v * 8, -1 + v * (5 + 7 * k) * max(.03, .35 + .7 * noise.noise(Vector((u * 6 + k * 5, k, 0))))), 200, 3, mat(f'pulau {k}', w, .95)) for k, w in enumerate(('#7f9fae', '#a9bccb'))]
+    dr, m = mat('dermaga beton', '#a7adb8', .9), mat('derek', '#e2574c', .55); kubus((60, 16, 2.6), (-38, 60, .3), dr, .1); kubus((60, 16, 2.6), (44, 64, .3), dr, .1)
+    for x, y in ((-26, 56), (-15.5, 57), (25, 60), (37, 61)): [antara((x + dx, y + dy, 1.4), (x + dx, y + dy, 5.2), .2, m) for dx in (-1.5, 1.5) for dy in (-1.6, 1.6)]; [antara((x - 1.5, y + dy, 5.2), (x + 1.5, y + dy, 5.2), .2, m) for dy in (-1.6, 1.6)]; [antara((x + dx, y - 7, 5.4), (x + dx, y + 3, 5.4), .2, m) for dx in (-.7, .7)]; antara((x, y + 1.6, 5.2), (x, y + 1.6, 7.6), .18, m); antara((x, y + 1.6, 7.6), (x, y - 6.4, 5.5), .1, m); [_peti_kemas(x + 5.2, y - 3 + 2.0 * j, 2.0 + .95 * k, 3.0, 1.8, .9, a.choice(KEMAS)) for j in range(2) for k in range(2 + (a.random() < .5))]
+    w = mat('camar', '#ffffff', .8)
+    for x, y, z, s in ((-7.4, 6, 7.4, .5), (-8.8, 8, 8.2, .42), (8.6, 8, 8.4, .5)): pipa([(x - s, y, z + s * .28), (x - s * .4, y, z + s * .42), (x, y, z), (x + s * .4, y, z + s * .42), (x + s, y, z + s * .28)], .05, w)
+    langit([(-1, '#8fb4c9'), (0, '#e9f3f8'), (.12, '#cfe6f5'), (.35, '#9fcdf0'), (1, '#5b9fe0')], .95); matahari((-.5, .55, -.75), 3.4, '#fff0d4', 2); kamera((0, -19.8, 9.0), (0, 1.4, 2.35), 30); return dict(terang=.1)
+def f11v_pelabuhan_atas():
+    """Air pelabuhan dari atas dengan dermaga peti kemas di tepi kanan, 360 x 222; airnya x < 326."""
+    kubus((38, 26, .2), (0, 0, -.5), mat('laut peta', '#7cc3df', .25, lapis=.6, benjol=.35, frek=2.2, jarak=.06, ragam=.2, gelap='#6ab7d6'), 0); kubus((4, 24, .5), (16.6, 0, -.2), mat('dermaga atas', '#b9bec8', .9), .04); kubus((.18, 24, .1), (14.85, 0, .08), mat('garis dermaga', '#f0c33c', .7), .01); a = random.Random(3)
+    [_peti_kemas(16.9, -10.4 + 1.3 * j, .35, 1.9, 1.0, .5, a.choice(KEMAS)) for j in range(17)]; [silinder(.14, .2, (14.95, -10 + 2.5 * i, .15), mat('bolar', '#2b2e36', .5), .02) for i in range(9)]; [(bola(.17, (x, y, -.3), mat('pelampung merah', '#e2574c', .4, lapis=.4), seg=20)) for x, y in ((-15.6, 8.4), (-15.6, -8.4), (-3.5, 9.6), (8.5, -9.2))]; return _atas(tembus=False)
+def f11v_kapal_besar_atas():
+    """Kapal peti kemas dari atas, haluannya ke kanan, 104 x 28."""
+    S = lambda k, e=0: [(e - 5.0, -1.12 * k), (3.0, -1.2 * k), (4.2 - e, -.85 * k), (5.0 - 2 * e, 0), (4.2 - e, .85 * k), (3.0, 1.2 * k), (e - 5.0, 1.12 * k)]; lempeng(S(1), .5, mat('lambung besar', '#26395f', .4, lapis=.4), tumpul=.08); lempeng(S(.86, .12), .5, mat('geladak besar', '#8c4a3c', .8), (0, 0, .08), tumpul=.03); a = random.Random(6); [_peti_kemas(-2.35 + 1.13 * i, -.72 + .48 * j, .85, 1.06, .44, .4, a.choice(KEMAS)) for i in range(5) for j in range(4)]; pt = mat('anjungan besar', '#f6f7f9', .5); kubus((.95, 2.2, .9), (-3.9, 0, .8), pt, .06); kubus((.5, .5, .5), (-4.55, 0, 1.0), mat('cerobong besar', '#d9493a', .5), .05); silinder(.1, .2, (4.15, 0, .65), mat('bolar', '#2b2e36', .5), .02); return _atas(10.4)
+def f11v_tunda_atas():
+    """Kapal tunda dari atas, haluannya ke kanan, 40 x 20."""
+    S = lambda k: [(-1.8 * k, -.68 * k), (.6 * k, -.74 * k), (1.35 * k, -.5 * k), (1.8 * k, 0), (1.35 * k, .5 * k), (.6 * k, .74 * k), (-1.8 * k, .68 * k)]; lempeng(S(1), .4, mat('ban bantalan', '#17191f', .9), tumpul=.12); lempeng(S(.86), .42, mat('geladak tunda', '#4f8f86', .8), (0, 0, .05), tumpul=.03); kubus((1.25, .95, .5), (.35, 0, .5), mat('kabin tunda', '#fbfaf5', .45, lapis=.4), .1); kubus((.85, .78, .14), (.45, 0, .85), mat('atap tunda', '#e8762c', .5, lapis=.3), .05); [silinder(.13, .4, (-.5, e * .28, .5), mat('atap tunda', '#e8762c', .5, lapis=.3), .02) for e in (-1, 1)]; silinder(.12, .25, (-1.2, 0, .3), mat('bolar', '#2b2e36', .5), .02); return _atas(4.0)

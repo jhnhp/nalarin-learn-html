@@ -7,5 +7,6 @@ module.exports = {
   'komponen-vektor-dan-satuan': {bayangan: `for(const [v,k] of [[90,'diam'],[45,'sama'],[60,'setengah']]){geser(0,v);await harap(v+' derajat',k)}`},
   'besar-dan-arah-dari-komponen': {kuadran: `const kirim=async()=>{tombol('Kirim');await tunggu(2400)};geser(0,-7);geser(1,24);await kirim();await harap('ikut kalkulator','tersesat');$$('.segmen button')[1].click();await kirim();await harap('ditambah 180 derajat','selamat');geser(0,-9);geser(1,-9);await harap('barat daya','kembar');`},
   'penjumlahan-vektor-analitis': {operan: `const op=(i,d,a)=>{$$('.segmen button')[i].click();geser(0,d);geser(1,a)};op(1,5,0);op(2,25,1);await harap('20 m, 5 m, lalu 25 m ke 37 derajat','teman');op(0,20,0);op(1,15,3);op(2,25,7);await harap('segitiga 3-4-5','kembali');op(0,5,2);op(1,20,2);op(2,20,9);await harap('naik 20 m, turun 20 m','datar');`},
+  'rumus-kosinus-dan-sinus': {tunda: `geser(1,90);await harap('90 derajat','siku');geser(1,125);await harap('500 kN, 125 derajat','kecil');geser(0,300);geser(1,120);await harap('300 kN, 120 derajat','sama');`},
   'sim/drone': {drone: `const ke=(x,y,z)=>{geser('Ke timur',x);geser('Ke utara',y);geser('Ke atas',z)};ke(20,60,30);await harap('20, 60, 30','atap');ke(80,40,10);await harap('80, 40, 10','sembilan');ke(0,0,60);await harap('tepat di atas pangkalan','lurus');`},
 };

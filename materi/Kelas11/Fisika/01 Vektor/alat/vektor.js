@@ -215,4 +215,23 @@
     pilih(0); segar();
   });
   misi('operan', {teman: k => k.dalam && k.x === 45 && k.y === 15, kembali: k => k.dalam && !k.x && !k.y, datar: k => k.dalam && k.miring && !k.y});
+
+  /* ---------- 9. dua kapal tunda: 1 kN = 0,15 satuan, haluan kapal besar di (160, 122), tali 1 selalu ke kanan dengan 300 kN ---------- */
+  buat('tunda', isi => {
+    const X0 = 160, Y0 = 122, K = .15, F = 300, L = 5.3e-4, s = bidang(isi, 296, 'Kapal besar ditarik dua kapal tunda, dilihat dari atas, dan batang yang membandingkan kuadrat gaya-gayanya'), k = kendali(isi), G = geser(k, 'Tarikan kapal 2', [100, 500, 50, 500], v => v + ' kN', segar), sudut = geser(k, 'Sudut di antara dua tali', [30, 150, 5, 60], v => v + '°', segar), angka = hasil(isi, ['Tarikan gabungan', 'Sudutnya ke tali 2']), kata = kabar(isi);
+    lapisan(s, latar('pelabuhan-atas', 360, 222)); const kapal = benda(s, 'kapal-besar-atas', 92, 24.8), tali = lapisan(s), satu = benda(s, 'tunda-atas', 40, 20), dua = benda(s, 'tunda-atas', 40, 20), atas = lapisan(s);
+    function segar(){
+      const g = G.v, q = sudut.v, tambah = 2 * F * g * cos(q), R = Math.sqrt(F * F + g * g + tambah), b = arah(F + g * cos(q), g * sin(q)), ujung = (d, a) => [X0 + d * cos(a), Y0 - d * sin(a)], nol = q === 90;
+      kapal(...ujung(-48, b), b); tali.innerHTML = [0, q].map(a => { const [x, y] = ujung(88, a); return garis(`M${X0} ${Y0}L${r1(x)} ${r1(y)}`, '#6d5426', 3.6) + garis(`M${X0} ${Y0}L${r1(x)} ${r1(y)}`, '#ecd3a0', 2); }).join(''); satu(...ujung(98, 0), 0); dua(...ujung(98, q), q);
+      const [ax, ay] = ujung(F * K, 0), [bx, by] = ujung(g * K, q), [rx, ry] = ujung(R * K, b);
+      let o = putus(`M${r1(ax)} ${r1(ay)}L${r1(rx)} ${r1(ry)}L${r1(bx)} ${r1(by)}`, TINTA, 1.8) + panahTepi(X0, Y0, ax, ay, D, 5) + panahTepi(X0, Y0, bx, by, J, 5) + panahTepi(X0, Y0, rx, ry, U, 6) + bulat(X0, Y0, TINTA, 4) + teks(X0 + 30, Y0 + 20, '1', warna(D, 'font-size:15px')) + teks(X0 + (bx - X0) / 2 - 14 * sin(q), 5 + (Y0 + by) / 2 - 14 * cos(q), '2', warna(J, 'font-size:15px'));
+      // batang kuadrat gaya: F1² + F2² lalu tambahannya, dibandingkan dengan R²
+      const x0 = 14, w1 = F * F * L, w2 = g * g * L, w3 = tambah * L, kotak = (x, y, w, c, lain = '') => w > .5 ? `<rect x="${r1(x)}" y="${y}" width="${r1(w)}" height="22" fill="${c}" ${lain}/>` : '', isi_ = (x, w, y, t) => w > 24 && (y > 260 || w3 >= 0 || x + w / 2 + 8 < x0 + w1 + w2 + w3) ? `<text x="${r1(x + w / 2)}" y="${y}" font-size="13" font-weight="700" text-anchor="middle" fill="var(--surface)">${t}</text>` : '', ujungnya = x0 + w1 + w2;
+      o += kotak(x0, 234, w1, D) + kotak(x0 + w1, 234, w2, J) + isi_(x0, w1, 250, 'F₁²') + isi_(x0 + w1, w2, 250, 'F₂²') + (w3 > 0 ? kotak(ujungnya, 234, w3, H) + isi_(ujungnya, w3, 250, w3 > 76 ? '2F₁F₂ cos θ' : '+') : kotak(ujungnya + w3, 234, -w3, 'var(--surface)', 'opacity=".62"') + (w3 < -.5 ? garis(`M${r1(ujungnya + w3)} 234h${r1(-w3)}v22h${r1(w3)}z`, BURUK, 1.8, 'stroke-dasharray="5 4"') : '') + (w3 < -66 ? `<text x="${r1(ujungnya + w3 / 2)}" y="250" font-size="13" font-weight="700" text-anchor="middle" fill="${BURUK}">dikurangi</text>` : '')) + kotak(x0, 264, R * R * L, U) + isi_(x0, R * R * L, 280, 'R²') + putus(`M${r1(x0 + R * R * L)} 228V290`, TINTA, 1.4);
+      atas.innerHTML = o; const hitung = g * g + F * F, sR = Math.abs(R - Math.round(R)) < 1e-6 ? '=' : '≈';
+      angka(desimal(R, 0) + ' kN', desimal(q - b, 0) + '°'); kata(`2F₁F₂\u00a0cos\u00a0${q}° = <b>${desimal(tambah, 0)}</b>${nol ? ', tinggal Pythagoras' : ''}<br>R = √(${tulis(hitung)} ${tambah < -.5 ? '−' : '+'} ${desimal(Math.abs(tambah), 0)}) ${sR} ${desimal(R, 0)} kN`, ''); lapor(isi, {g, q, R: Math.round(R)});
+    }
+    segar();
+  });
+  misi('tunda', {siku: k => k.q === 90, kecil: k => k.R < k.g, sama: k => k.g === 300 && k.R === 300});
 })();
