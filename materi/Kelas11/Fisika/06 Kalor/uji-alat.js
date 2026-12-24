@@ -52,4 +52,7 @@ module.exports = {
   'hukum-pergeseran-wien': {
     wien: `geser(0, 5800); await harap('seperti Matahari', 'matahari'); geser(0, 3000); await harap('bintang jingga', 'infra'); geser(0, 9900); await harap('bintang biru', 'ultra');`,
   },
+  'aplikasi-isolasi-termal': {
+    termos: `const pasang = (...K) => $$('.saklar input').forEach((e, i) => { if(e.checked !== K[i]) e.click(); }); pasang(true, true, false); await harap('hampa dan perak', 'dua'); pasang(true, true, true); await harap('tiga pelindung', 'panas'); $$('.segmen')[0].children[1].click(); await harap('air es', 'dingin');`,
+  },
 };

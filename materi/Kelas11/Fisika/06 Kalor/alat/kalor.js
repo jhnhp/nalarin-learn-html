@@ -1,6 +1,6 @@
 /* Alat bab Kalor. Bendanya render Blender, adegannya di contoh/blender/adegan_f11_kalor.py.
    Pelajaran 1-4: sentuh, skala, skalamu, pemanas, joule. Pelajaran 5-7: campur, logamx, kurva, esair.
-   Pelajaran 8-10: celah, bimetal, cincin, tumpah, anomali, danau. Pelajaran 11-15: mentega, dinding, sambung, arus, pantai, pancar, wien.
+   Pelajaran 8-10: celah, bimetal, cincin, tumpah, anomali, danau. Pelajaran 11-16: mentega, dinding, sambung, arus, pantai, pancar, wien, termos.
    Warna: jingga benda panas dan kalor, biru benda dingin, ungu suhu akhir, hijau pertambahan ukuran. */
 (() => {
   const {el, tulis, buat, lapor, misi, bidang, geser, segmen, hasil, gerakkan, panahTepi} = Alat;
@@ -533,4 +533,43 @@
     segar();
   });
   misi('wien', {matahari: k => Math.abs(k.l - 500) < 10.5, infra: k => k.l > 760, ultra: k => k.l < 375});
+
+  /* ---------- 16. termos yang dirakit sendiri ---------- */
+  // 0,5 kg air di ruangan 28 °C. Daya bocor (watt) lewat udara di celah dinding, radiasi di antara kedua dinding, dan mulut botol. Kalau isinya lebih dingin daripada ruangan, nilainya negatif
+  const bocor = (T, hampa, perak, tutup) => {
+    const R = 28, d = T - R, A = .0345, K = T + 273, L = R + 273, celah = hampa ? 0 : 4 * A, sinar = 5.67e-8 * (K * K + L * L) * (K + L) * (perak ? .01 : .85) * A, seri = .45 / (celah + sinar + .45), uap = Math.max(0, 610.94 * Math.exp(17.625 * T / (T + 243)) - 2650);
+    return [celah * seri * d, sinar * seri * d, .026 * d + (tutup ? .003 * d : 1.39e-3 * (16 * d + .041 * uap))];
+  };
+  buat('termos', isi => {
+    const PELINDUNG = ['Celah hampa', 'Lapisan perak', 'Tutup gabus'], pakai = [false, false, false], JALAN = ['udara di celah', 'radiasi', 'mulut botol'], x0 = 22, y0 = 38, X = x => r1(x0 + (x + 6) * 10), Y = z => r1(y0 + (11 - z) * 10); let es = 0;
+    const tandai = segmen(isi, 'Isi termos', ['Air panas 90 °C', 'Air es 4 °C'], i => { es = i; segar(); }), s = bidang(isi, 266, 'Penampang termos berisi setengah liter air di ruangan 28 °C, grafik suhunya selama 6 jam, dan kalor yang bocor lewat tiga jalan.'); s.style.marginTop = '12px';
+    const baris = el(`<div class="deret">${PELINDUNG.map((n, i) => `<label class="saklar"><input type="checkbox" value="${i}"> <span>${n}</span></label>`).join('')}</div>`); isi.appendChild(baris); baris.querySelectorAll('input').forEach((e, i) => { e.onchange = () => { pakai[i] = e.checked; segar(); }; });
+    const k = kendali(isi), jam = geser(k, 'Waktu', [0, 6, .5, 0], v => desimal(v, 1) + ' jam', segar), angka = hasil(isi, ['Suhu sekarang', 'Setelah 6 jam']), kata = kabar(isi), GRAFIK = [[0, 100, 50], [0, 40, 20]].map(t => grafik(202, 34, 150, 100, [0, 6, 2], t, 'waktu (jam)', ''));
+    const kanan = P => P.map(([x, z]) => `${X(x)} ${Y(z)}`), bentuk = P => 'M' + [...kanan(P), ...kanan([...P].reverse().map(([x, z]) => [-x, z]))].join('L') + 'Z', LUAR = [[4.6, -9.4], [4.6, 5.15], [2.16, 7.45], [2.16, 10]], DALAM = [[3.4, -8.2], [3.4, 4.6], [1.72, 6.25], [1.72, 10]], lapis = (n, a = '') => potong('termos-alat', 3, n, 120, 220, x0, y0, 120, a);
+    s.innerHTML = `<g></g><path d="${bentuk(LUAR)}${bentuk(DALAM)}" fill-rule="evenodd"/><g class="udara"></g><path d="${bentuk([[3.05, -7.85], [3.05, 3.2]])}"/><g></g>${lapis(0)}<g></g><g fill="none" stroke-linecap="round" stroke-linejoin="round"></g><g></g>`;
+    const [kurva, udara, uapnya, tambahan, panah, tulisan] = s.querySelectorAll(':scope > g'), [celah, air] = s.querySelectorAll(':scope > path[d$="Z"]'); udara.innerHTML = '<circle r="2.1"/>'.repeat(36); const butir = [...udara.children]; let F = [0, 0, 0], T = 90, detik = 0;
+    const kepala = (x, y, a) => `M${r1(x - 6 * a)} ${r1(y - 5)}L${r1(x)} ${r1(y)}L${r1(x - 6 * a)} ${r1(y + 5)}`, ombak = (a, y, b, y2, fase, h = 3) => 'M' + [...Array(29)].map((_, i) => r1(a + (b - a) * i / 28) + ' ' + r1(y + (y2 - y) * i / 28 + h * Math.sin((i / 28 * 3 - fase) * 2 * Math.PI) * Math.min(1, i / 4, (28 - i) / 4))).join('L');
+    function gerak(q){
+      detik = q; const arah = Math.sign(F[0]) || 1, kuat = Math.abs(F[0]);
+      butir.forEach((e, i) => { if(pakai[0]) return; let p = (i / 18 + q * .05 * (.4 + kuat / 8)) % 1; const kiri = i < 18 ? 1 : -1, naik = p < .5, u = naik ? p * 2 : 2 - p * 2; e.setAttribute('cx', X(kiri * (naik === arah > 0 ? 3.72 : 4.28))); e.setAttribute('cy', Y(-8.9 + 13.2 * u)); e.setAttribute('fill', naik ? '#f08c30' : '#367cd6'); });
+      // kiri: kalor yang dibawa udara di celah; kanan: radiasi, yang dipantulkan lapisan perak
+      let o = ''; const w = v => r1(batas(1.6 + .55 * Math.abs(v), 1.6, 6)), ke = F[1] >= 0 ? 1 : -1;
+      if(!pakai[0]) for(const z of [2, -5]) o += arah > 0 ? `<path d="M${X(-5.1)} ${Y(z)}H${X(-7.4)}${kepala(X(-7.5), Y(z), -1)}" stroke="${J}" stroke-width="${w(F[0] / 1.6)}"/>` : `<path d="M${X(-7.6)} ${Y(z)}H${X(-5.4)}${kepala(X(-5.3), Y(z), 1)}" stroke="${J}" stroke-width="${w(F[0] / 1.6)}"/>`;
+      const [mulai, dinding] = ke > 0 ? [-2.2, 2.9] : [7.5, 5.2], [asal, ujung] = ke > 0 ? [3.3, 7.2] : [7.5, 3.6];
+      for(const z of pakai[1] ? [2, -6] : [2.6, -1.8, -6.2]) o += pakai[1] ? `<path d="${ombak(X(mulai), Y(z + .9), X(dinding), Y(z), q * 1.4, 2.4)}" stroke="${ke > 0 ? '#fff' : J}" stroke-width="2"/><path d="${ombak(X(dinding), Y(z), X(mulai), Y(z - .9), q * 1.4, 2.4)}${kepala(X(mulai - .3 * ke), Y(z - .9), -ke)}" stroke="${ke > 0 ? '#fff' : J}" stroke-width="2"/>` : `<path d="${ombak(X(asal), Y(z), X(ujung), Y(z), q * 1.4)}${kepala(X(ujung + .3 * ke), Y(z), ke)}" stroke="${J}" stroke-width="${w(F[1] / 2.6)}"/>`;
+      if(!pakai[2] && F[2] > .6) for(const d of [-10, 0, 10]) o += `<path d="M${[...Array(13)].map((_, i) => r1(x0 + 60 + d + 2.6 * Math.sin(i / 12 * 7 - q * 2.4)) + ' ' + r1(y0 + 6 - i * 3)).join('L')}" stroke="var(--muted)" stroke-opacity="${batas(F[2] / 9, .15, .75).toFixed(2)}" stroke-width="3.4"/>`;
+      panah.innerHTML = o;
+    }
+    function segar(){
+      const P = [[0, es ? 4 : 90]]; for(let i = 1, t = P[0][1]; i <= 360; i++){ t -= bocor(t, ...pakai).reduce((a, b) => a + b) * 60 / 2100; if(i % 10 === 0) P.push([i / 60, t]); }
+      const n = Math.round(jam.v * 6), akhir = P[36][1]; T = P[n][1]; F = bocor(T, ...pakai);
+      celah.setAttribute('fill', pakai[0] ? '#141b33' : '#cfe6f3'); celah.setAttribute('fill-opacity', pakai[0] ? .9 : .75); udara.setAttribute('visibility', pakai[0] ? 'hidden' : 'visible'); air.setAttribute('fill', rupa((T - 4) / 86)); air.setAttribute('fill-opacity', '.86'); tambahan.innerHTML = (pakai[1] ? lapis(1) : '') + (pakai[2] ? lapis(2) : '');
+      const g = GRAFIK[es]; kurva.innerHTML = g.o + kecil(178, 21, 'suhu (°C)', 'start') + `<path d="M202 ${g.Y(28)}h150" stroke="${D}" stroke-width="1.4" stroke-dasharray="4 4"/>` + kecil(352, g.Y(28) + (es ? -7 : 15), 'ruangan', 'end', D) + jalur(g, P, U) + bulat(g.X(jam.v), g.Y(T), U);
+      const besar = F.map(Math.abs); tulisan.innerHTML = teks(x0 + 60, Y(-3.6), desimal(T, 0) + ' °C', 'style="fill:#fff;stroke:#5b2410;stroke-opacity:.45;font-size:16px"') + JALAN.map((n, i) => `<rect x="184" y="${188 + 26 * i}" width="${r1(Math.max(2, 168 * Math.min(1, besar[i] / 10)))}" height="21" rx="4" fill="${J}" fill-opacity=".34"/>` + kecil(190, 203 + 26 * i, n, 'start', 'var(--ink)') + kecil(352, 203 + 26 * i, besar[i] < .1 ? 'hampir 0' : desimal(besar[i], 1) + ' W', 'end', 'var(--ink)')).join('');
+      angka(desimal(T, 0) + ' °C', desimal(akhir, 0) + ' °C'); const m = besar.indexOf(Math.max(...besar)), semua = pakai.every(Boolean), arah = es ? 'masuk' : 'keluar';
+      kata(semua ? `Ketiga jalannya tertutup. Setelah 6 jam airnya masih <b>${desimal(akhir, 0)} °C</b>.` : [`Kalor paling banyak ${arah} lewat <b>udara di celah</b>. Udaranya berputar sambil membawa kalor.`, `Kalor paling banyak ${arah} lewat <b>radiasi</b>. Kaca bening tidak memantulkannya.`, es ? 'Kalor paling banyak masuk lewat <b>mulut botol</b> dan leher kacanya.' : 'Kalor paling banyak keluar lewat <b>mulut botol</b>, terbawa uap air.'][m], semua ? 'ok' : ''); gerak(detik); lapor(isi, {es, akhir, banyak: pakai.filter(Boolean).length});
+    }
+    tandai(0); segar(); hidup(s, gerak);
+  });
+  misi('termos', {panas: k => !k.es && k.akhir > 70, dua: k => !k.es && k.banyak === 2 && k.akhir > 50, dingin: k => k.es && k.akhir < 12});
 })();
