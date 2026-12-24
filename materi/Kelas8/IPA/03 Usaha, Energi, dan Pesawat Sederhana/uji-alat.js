@@ -15,5 +15,6 @@ module.exports = {
   'prinsip-pesawat-sederhana': {
     tukar: `tombol('Tarik');${usai}await harap('250 N, 1 m','kurang');geser(0,100);geser(1,5);tombol('Tarik');${usai}await harap('100 N, 5 m','rak');geser(0,250);geser(1,4);tombol('Dengan gesekan');tombol('Tarik');${usai}await harap('gesekan, 250 N','gesek');`},
   'tuas-pengungkit': {
-    tuas: `geser(0,.4);geser(2,1.6);tombol('Angkat');${usai}await harap('900 N dengan 150 N','ringan');geser(0,0);geser(1,.6);geser(2,1.8);tombol('Angkat');${usai}await harap('beban di tengah, 300 N','dua');geser(2,.4);geser(1,2);geser(3,100);tombol('Angkat');${usai}await harap('100 N dengan 500 N','tiga');`},
+    tuas: `geser(0,.4);geser(2,1.6);tombol('Angkat');${usai}await harap('900 N dengan 150 N','ringan');geser(0,0);geser(1,.6);geser(2,1.8);tombol('Angkat');${usai}await harap('beban di tengah, 300 N','dua');geser(2,.4);geser(1,2);geser(3,100);tombol('Angkat');${usai}await harap('100 N dengan 500 N','tiga');`,
+    golong: `for(const [t,j] of [[2,'Tumpu'],[1,'Beban'],[3,'Kuasa'],[2,'Tumpu'],[3,'Kuasa'],[1,'Beban'],[3,'Tumpu'],[1,'Kuasa'],[1,'Beban']]){tombol('Titik '+t);await tunggu(40);tombol(j);await tunggu(600);if($$('button').some(b=>b.textContent==='Alat berikutnya'))tombol('Alat berikutnya');await tunggu(40)}await harap('sembilan alat','satu');await harap('sembilan alat','dua');await harap('sembilan alat','tiga');`},
 };
