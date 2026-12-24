@@ -568,3 +568,24 @@ def f11f_dua_kapal():
     induk(g.isi, (-2.6, -1.9, 0), (0, 0, .16)); _buih_kapal((-2.6, -1.9, 0), .16, 9, .92, 5)
     [_gunung(x, 120, r, t, w, -.5, i) for i, (x, r, t, w) in enumerate(((-60, 46, 9, '#6f9f6a'), (0, 52, 7, '#7ba872'), (64, 50, 10, '#6b9a68')))]; [_awan(x, 110, z, s, '#ffffff', i) for i, (x, z, s) in enumerate(((-42, 27, 5), (10, 33, 6), (56, 25, 4.5)))]
     langit([(-1, '#6fa8c4'), (0, '#e6f3fb'), (.2, '#a9d6f5'), (1, '#4f9fe2')], .8, ([(-1, '#8cc9f5'), (0, '#c4e8ff'), (.16, '#8fcdf8'), (1, '#3f9fee')], 1.35)); matahari((.5, .55, -.7), 3.4, '#fff0d4', 1.5); kamera((10.5, -20.5, 6.6), (-.7, 1.6, 2.1), 38); return dict(terang=.05)
+
+# ---------- pelajaran 15: tangki bocor ----------
+def _tandon(x, y, z, s=1):
+    """Tandon air plastik jingga bergaris, tingginya 5 satuan, jari-jarinya 1,75."""
+    m, k = mat('tandon', '#ef7f1f', .38, lapis=.35, benjol=.05, frek=20), mat('tutup tandon', '#23262e', .5, lapis=.3)
+    P = [(0, 0), (1.62, 0), (1.72, .08)] + [(1.72 + (.07 if i % 2 else 0), .22 + .19 * i) for i in range(19)] + [(1.72, 3.86), (1.6, 4.12), (1.2, 4.42), (.72, 4.58), (0, 4.6)]
+    with Kumpul() as g: bubut(P, m, seg=96); bubut([(0, 4.5), (.74, 4.5), (.78, 4.56), (.78, 4.78), (.7, 4.86), (0, 4.9)], k); [kubus((.16, .1, .24), (.78 * cos(q), .78 * sin(q), 4.67), k, .03, (0, 0, q)) for q in [2 * pi * i / 10 for i in range(10)]]
+    return induk(g.isi, (x, y, z), (0, 0, 0), s)
+def f11f_tandon():
+    """Tandon jingga di halaman bocor di dindingnya. Airnya memancar mendatar lalu jatuh ke ember, dan seorang anak memperhatikannya."""
+    a = random.Random(3); m = mat('rumput tandon', '#86bd59', .95, ragam=.5, gelap='#649c42', frek=.8); kubus((160, 160, .2), (0, 60, -.1), m, 0); random.seed(8); rumput(-18, 18, 1.5, 17, 7000, mat('helai tandon', '#79b54c', .8, ragam=.4, gelap='#4f8c34'), (.18, .42), 0, .035); rumput(-14, 14, -4.5, 1.5, 3200, mat('helai tandon', '#79b54c', .8), (.1, .22), 0, .03)
+    X, Z = -3.7, 1.15; kubus((4.4, 4.2, .16), (X, .2, Z - .08), mat('pelat beton', '#c9c4b8', .9, benjol=.3, frek=8), .04); [_tiang_bata(X + u, .2 + v, 0, Z - .1, 1.0) for u in (-1.5, 0, 1.5) for v in (-1.35, 1.35)]; _tandon(X, .2, Z)
+    h1, h2, x0 = 2.45, 2.9, X + 1.74; J_ = lambda z: (x0 + 2 * (h1 * (h2 - z)) ** .5, 0, z); T = [J_(h2 - (h2 - .95) * (i / 30) ** 2) for i in range(31)]; w = mat('pancaran', '#dff2ff', .03, lapis=1, alfa=.55, pijar=.2); pipa(T, .1, w, ujung=lambda u: .75 + .55 * u); pipa(T, .045, mat('inti pancaran', '#ffffff', .05, lapis=1, alfa=.7, pijar=.35)); silinder(.2, .05, (x0 - .02, 0, h2), mat('lubang tandon', '#5a2a08', .8), .01, (0, pi / 2, 0))
+    [bola(a.uniform(.018, .05), tuple(Vector(T[i]) + Vector((a.gauss(0, .1), a.gauss(0, .1), a.gauss(0, .1)))), w, seg=10) for i in [a.randrange(8, 31) for _ in range(90)]]; E = J_(.95)[0]; _ember((E + .1, 0, 0), .34, '#4f8fd0'); silinder(.58, .03, (E + .1, 0, .92), mat('air ember', '#bfe3f7', .04, lapis=1), 0); [bola(a.uniform(.02, .06), (E + a.gauss(0, .28), a.gauss(0, .25), 1.05 + abs(a.gauss(0, .24))), w, seg=10) for _ in range(60)]
+    _anak(E + 2.35, .35, 0, .62, 0, dict(leher=(0, 1.95), siku=((.62, 1.25), (-.5, 1.0)), tangan=((1.35, 1.75), (-.28, .35)), lutut=((.08, -1.02), (-.12, -1.02)), kaki=((.12, -2.1), (-.16, -2.1))), arah=-1, baju='#f0b429', celana='#35507e')
+    k = kayu('pagar halaman', '#e3c79a', '#b5925f', .6, 'Z'); [kubus((1.0, .16, 3.0), (x, 17.5, 1.5), k, .06) for x in [-26 + 1.22 * i for i in range(44)]]; [kubus((56, .16, .26), (0, 17.7, z), k, .03) for z in (.8, 2.3)]; [bola(a.uniform(1.6, 2.6), (x, 23 + a.uniform(0, 3), 2.3), mat('rimbun halaman', '#5f9f4c', .9, ragam=.6, gelap='#3f7a34', benjol=.8, frek=2), (1.2, 1, 1.1), 24, goyang=.25) for x in range(-28, 30, 3)]
+    [_pot(x, y, 0, s, w_, i) for i, (x, y, s, w_) in enumerate(((7.6, 7.5, 1.7, '#e2577a'), (9.6, 9.0, 1.9, '#f0b429'), (-9.2, 6.5, 1.8, '#c06bd6'), (1.2, 11, 1.7, '#e2703a')))]; _pisang((-11.5, 12, 0), 1.5, benih=4); _pisang((13.2, 13.5, 0), 1.5, benih=1); _awan(-2, 60, 13.6, 2.9, '#ffffff', 2); _awan(17, 64, 15.2, 3.3, '#ffffff', 5)
+    langit([(-1, '#a9c090'), (0, '#e8f4fb'), (.2, '#a9d6f5'), (1, '#4f9fe2')], .8, ([(-1, '#8cc9f5'), (0, '#b4e2ff'), (.14, '#7cc3f6'), (1, '#3f9fee')], 1.4)); matahari((.5, .6, -.75), 3.3, '#fff0d4', 1.5); kamera((.2, -14.2, 3.5), (.1, 0, 2.85), 36); return dict(terang=.05)
+def f11f_tangki():
+    """Tangki kaca kosong di atas balok, 110 x 250 tembus: ruang dalamnya x = 12-98, dasarnya y = 230, bibirnya y = 10."""
+    Z = lambda y: (125 - y) / 10; wadah(4.6, 22.5, .3, kaca_jernih('kaca tangki', '#8fb4c6', .45, .03, 1.7), (0, 0, Z(233)), dasar=.3, bibir=.12); kubus((11, 9.6, 1.6), (0, 0, Z(241.5)), kayu('meja', '#c98d55', '#8f5f36', .5, 'X'), .14); _cahaya_gambar(2.5); kamera_datar(25, 0); return dict(tembus=True, terang=.05)
