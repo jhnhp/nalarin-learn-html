@@ -56,15 +56,15 @@ Momentum dalam kg m/s. Resultannya adalah sisi miring segitiganya, dihitung den
 :::bertahap
 ### Dua mobil menempel
 Mobil 1.000 kg melaju 9 m/s ke timur. Mobil 1.500 kg melaju 8 m/s ke utara. Keduanya menempel. Berapa kecepatannya, dan ke mana arahnya?
-1. Ke timur $1.000 \times 9 = 9.000$ kg m/s, ke utara $1.500 \times 8 = 12.000$ kg m/s.
-2. Resultannya $\sqrt{9.000^2 + 12.000^2} = 15.000$ kg m/s, seperti di gambar.
+1. Ke timur $1.000 \times 9 = 9.000$ kg m/s, ke utara $1.500 \times 8 = 12.000$ kg m/s.
+2. Resultannya $\sqrt{9.000^2 + 12.000^2} = 15.000$ kg m/s, seperti di gambar.
 3. Kecepatannya $15.000 \div 2.500 = 6$ m/s.
 4. $\tan\theta = 12.000 \div 9.000 \approx 1{,}33$, jadi $\theta \approx 53^\circ$ dari arah timur.
 ### Dua keping di meja licin
 Keping 2 kg melaju 6 m/s ke kanan. Keping 1 kg melaju 5 m/s ke atas. Berapa momentum totalnya?
-1. Ke kanan $2 \times 6 =$ [[12]] kg m/s.
-2. Ke atas $1 \times 5 =$ [[5]] kg m/s.
-3. Totalnya $\sqrt{12^2 + 5^2} =$ [[13]] kg m/s.
+1. Ke kanan $2 \times 6 =$ [[12]] kg m/s.
+2. Ke atas $1 \times 5 =$ [[5]] kg m/s.
+3. Totalnya $\sqrt{12^2 + 5^2} =$ [[13]] kg m/s.
 ### Kembang api
 Kembang api yang diam di udara pecah menjadi tiga bagian bermassa sama. Dua bagian melesat 30 m/s ke timur dan 40 m/s ke utara. Berapa kecepatan bagian ketiga?
 jawab: 50
@@ -91,15 +91,15 @@ Kembang api yang meledak di puncaknya menyebar ke segala arah. Momentum semua pe
 ## Cek | Uji pemahamanmu
 
 :::cek
-Mobil A bermomentum 8.000 kg m/s ke timur, dan mobil B 15.000 kg m/s ke utara. Keduanya menempel. Momentum gabungannya …
+Mobil A bermomentum 8.000 kg m/s ke timur, dan mobil B 15.000 kg m/s ke utara. Keduanya menempel. Momentum gabungannya …
 
-- [ ] 7.000 kg m/s
-- [ ] 23.000 kg m/s
-- [ ] 11.500 kg m/s
-- [x] 17.000 kg m/s
+- [ ] 7.000 kg m/s
+- [ ] 23.000 kg m/s
+- [ ] 11.500 kg m/s
+- [x] 17.000 kg m/s
 
 Petunjuk: Kedua arahnya tegak lurus.
-Pembahasan: Pakai Pythagoras: $\sqrt{8.000^2 + 15.000^2} = 17.000$ kg m/s.
+Pembahasan: Pakai Pythagoras: $\sqrt{8.000^2 + 15.000^2} = 17.000$ kg m/s.
 :::
 
 :::cek
@@ -115,13 +115,13 @@ Pembahasan: Momentum utara-selatan harus tetap nol, jadi bola yang lain condong 
 :::
 
 :::cek
-Momentum total dua keping ke arah kanan adalah 1,2 kg m/s. Setelah bertumbukan, keduanya berpencar. Momentum totalnya ke arah kanan …
+Momentum total dua keping ke arah kanan adalah 1,2 kg m/s. Setelah bertumbukan, keduanya berpencar. Momentum totalnya ke arah kanan …
 
 - [ ] nol
-- [ ] lebih kecil dari 1,2 kg m/s
-- [x] tetap 1,2 kg m/s
+- [ ] lebih kecil dari 1,2 kg m/s
+- [x] tetap 1,2 kg m/s
 - [ ] bergantung pada sudut pencarnya
 
 Petunjuk: Momentum kekal di setiap arah.
-Pembahasan: Tidak ada gaya dari luar, jadi jumlah komponen ke kanan tetap 1,2 kg m/s.
+Pembahasan: Tidak ada gaya dari luar, jadi jumlah komponen ke kanan tetap 1,2 kg m/s.
 :::

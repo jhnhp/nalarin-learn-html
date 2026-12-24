@@ -59,12 +59,12 @@ Momentum punya arah. Kalau ke kanan positif, bola yang memantul ke kiri punya ke
 :::bertahap
 ### Menangkap bola
 Bola 0,15 kg melaju 20 m/s, lalu berhenti di tangan penangkap dalam 0,1 s. Berapa gaya rata-ratanya?
-1. Momentum awalnya $0{,}15 \times 20 = 3$ kg m/s, dan akhirnya nol.
+1. Momentum awalnya $0{,}15 \times 20 = 3$ kg m/s, dan akhirnya nol.
 2. Besar gayanya $3 \div 0{,}1 = 30$ N.
 ### Memantul dari tembok
 Bola 0,5 kg datang dengan 8 m/s ke kanan, lalu memantul dengan 6 m/s ke kiri. Sentuhannya 0,1 s.
 1. Kecepatannya berubah sebesar $8 + 6 =$ [[14]] m/s, karena arahnya berbalik.
-2. Momentumnya berubah sebesar $0{,}5 \times 14 =$ [[7]] kg m/s.
+2. Momentumnya berubah sebesar $0{,}5 \times 14 =$ [[7]] kg m/s.
 3. Besar gayanya $7 \div 0{,}1 =$ [[70]] N.
 ### Mobil direm
 Mobil 1.200 kg melaju 15 m/s, lalu direm sampai berhenti dalam 6 s. Berapa besar gaya rata-ratanya?
@@ -72,7 +72,7 @@ jawab: 3000
 satuan: N
 keliru: 18000 | Itu momentum awalnya. Bagi dengan waktunya.
 keliru: 108000 | Waktunya membagi, bukan mengalikan.
-bahas: Momentum awalnya $1.200 \times 15 = 18.000$ kg m/s, jadi gayanya $18.000 \div 6 = 3.000$ N.
+bahas: Momentum awalnya $1.200 \times 15 = 18.000$ kg m/s, jadi gayanya $18.000 \div 6 = 3.000$ N.
 :::
 
 ## Di dunia nyata | Memperlama berhenti
@@ -112,7 +112,7 @@ Bola 0,5 kg mula-mula diam, lalu didorong gaya 40 N selama 0,2 s. Kecepatannya m
 - [ ] 20 m/s
 
 Petunjuk: Hitung impulsnya dulu.
-Pembahasan: Impulsnya $40 \times 0{,}2 = 8$ N s, jadi $v' = 8 \div 0{,}5 = 16$ m/s.
+Pembahasan: Impulsnya $40 \times 0{,}2 = 8$ N s, jadi $v' = 8 \div 0{,}5 = 16$ m/s.
 :::
 
 :::cek

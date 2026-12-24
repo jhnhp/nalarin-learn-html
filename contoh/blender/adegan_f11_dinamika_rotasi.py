@@ -148,7 +148,7 @@ def _tokoh(tangan, kaki, leher=(0, 0, 2.0), baju='#8a3fc0', bawah=None, kulit='#
     [bola(.062, (K[0] + .53, K[1] + y, K[2] + .02), mat('mata', '#1c1512', .2)) for y in (-.22, .22)]
     for i, t in enumerate((-1, 1)):
         S = (lx * .9, ly * .9 + .42 * t, lz * .86); H = tangan[i]; E = _siku(S, H, 1.02, 1.05, (siku[0], siku[1] * t, siku[2])); kapsul(S, E, .19, b, .16); kapsul(E, H, .15, k, .12); bola(.165, H, k)
-        P = (0, .19 * t, -.05); F = kaki[i]; J = _siku(P, F, 1.08, 1.08, lutut); kapsul(P, J, .29, c, .23); kapsul(J, F, .23, c, .17)
+        P = (0, .19 * t, -.05); F = kaki[i]; J = _siku(P, F, 1.08, 1.08, lutut); kapsul(P, J, .29, c, .235); kapsul(J, F, .222, c, .17)
         with Kumpul() as g:
             bola(.25, (.13, 0, -.08), sp, (1.6, .85, .8)); kapsul((0, 0, 0), (0, 0, .28), .21, sp)
             if pisau: kubus((1.02, .07, .12), (.12, 0, -.46), _baja(), .02); [kubus((.12, .07, .2), (.12 + e, 0, -.33), _baja(), .01) for e in (-.3, .3)]

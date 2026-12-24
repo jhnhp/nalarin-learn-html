@@ -70,7 +70,7 @@ jawab: 4
 satuan: rad/s
 keliru: 16 | Itu $\omega^2$. Cari akarnya.
 keliru: 1 | Itu kecepatannya dalam m/s. Yang ditanya kecepatan sudutnya.
-bahas: Gesekan terbesar menjadi gaya sentripetal: $\mu_s mg = m\omega^2 r$. Jadi $\omega^2 = 0{,}4 \times 10 \div 0{,}25 = 16$, dan $\omega = 4$ rad/s.
+bahas: Gesekan terbesar menjadi gaya sentripetal: $\mu_s mg = m\omega^2 r$. Jadi $\omega^2 = 0{,}4 \times 10 \div 0{,}25 = 16$, dan $\omega = 4$ rad/s.
 :::
 
 ## Di dunia nyata | Ditarik, ditekan, atau lepas

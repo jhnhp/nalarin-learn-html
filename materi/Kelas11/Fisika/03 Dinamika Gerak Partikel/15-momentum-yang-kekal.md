@@ -53,11 +53,11 @@ Dua anak yang diam di atas es saling mendorong. Momentumnya sama besar dan berla
 :::bertahap
 ### Melompat dari perahu
 Anak 40 kg melompat dari perahu 80 kg yang diam dengan kecepatan 3 m/s. Berapa kecepatan perahunya?
-1. Momentum totalnya nol, jadi momentum perahu sama besar dengan momentum anak: $40 \times 3 = 120$ kg m/s.
+1. Momentum totalnya nol, jadi momentum perahu sama besar dengan momentum anak: $40 \times 3 = 120$ kg m/s.
 2. Kecepatan perahu $120 \div 80 = 1{,}5$ m/s, berlawanan arah dengan anak itu.
 ### Troli yang menempel
 Troli 6 kg melaju 4 m/s, lalu menabrak troli 2 kg yang diam. Keduanya menempel.
-1. Momentum totalnya $6 \times 4 =$ [[24]] kg m/s.
+1. Momentum totalnya $6 \times 4 =$ [[24]] kg m/s.
 2. Massa keduanya $6 + 2 =$ [[8]] kg.
 3. Kecepatan bersamanya $24 \div 8 =$ [[3]] m/s.
 ### Berlawanan arah
@@ -66,7 +66,7 @@ jawab: 2
 satuan: m/s
 keliru: 6 | Gerobak kedua melaju ke kiri, jadi momentumnya negatif.
 keliru: 10 | Itu momentum totalnya. Bagi dengan massa keduanya.
-bahas: Momentum totalnya $4 \times 5 - 1 \times 10 = 10$ kg m/s ke kanan. Kecepatannya $10 \div 5 = 2$ m/s ke kanan.
+bahas: Momentum totalnya $4 \times 5 - 1 \times 10 = 10$ kg m/s ke kanan. Kecepatannya $10 \div 5 = 2$ m/s ke kanan.
 :::
 
 :::info Catatan buku
@@ -90,15 +90,15 @@ Air menyembur kencang ke depan dan mendorong selangnya ke belakang. Karena itu, 
 ## Cek | Uji pemahamanmu
 
 :::cek
-Dua gerobak bertabrakan di lantai licin. Momentum gerobak A berkurang 8 kg m/s. Momentum gerobak B …
+Dua gerobak bertabrakan di lantai licin. Momentum gerobak A berkurang 8 kg m/s. Momentum gerobak B …
 
 - [ ] tetap
-- [x] bertambah 8 kg m/s
-- [ ] berkurang 8 kg m/s
-- [ ] bertambah 16 kg m/s
+- [x] bertambah 8 kg m/s
+- [ ] berkurang 8 kg m/s
+- [ ] bertambah 16 kg m/s
 
 Petunjuk: Jumlah momentum keduanya tidak berubah.
-Pembahasan: Yang hilang dari A berpindah ke B, jadi momentum B bertambah 8 kg m/s.
+Pembahasan: Yang hilang dari A berpindah ke B, jadi momentum B bertambah 8 kg m/s.
 :::
 
 :::cek
