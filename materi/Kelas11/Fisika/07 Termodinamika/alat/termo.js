@@ -222,4 +222,30 @@
     pilih(0); segar();
   });
   misi('kebebasan', {energi: k => !k.getar && k.samaE && k.E >= 1000, suhu: k => !k.getar && k.samaT, getar: k => k.getar === 1 && k.samaT && k.T > 1000});
+
+  /* ---------- 8. usaha sebagai luas di bawah grafik p-V ---------- */
+  buat('pv', isi => {
+    let jalur = 1, henti = () => {}, maju = 1; const pilih = segmen(isi, 'Jalur', ['Atas', 'Lurus', 'Bawah'], i => { jalur = i; pernah.add(kunciB() + i); segar(); }), pernah = new Set();
+    const s = bidang(isi, 250, 'Silinder bertorak dan grafik tekanan terhadap volume. Luas di bawah jalurnya adalah usaha'), grafik = Alat.svg('g', {}, s), kiri = Alat.svg('g', {}, s), kc = id(), pegang = Alat.svg('circle', {r: 20, fill: 'transparent', tabindex: 0}, s);
+    const [putar] = tombol(isi, ['▶ Jalankan', () => { henti(); henti = gerakkan(2.4, t => { maju = t / 2.4; lukis(); }, () => { maju = 1; lukis(); }); }]), k = kendali(isi), V = geser(k, 'Volume akhir', [2, 9, 1, 6], v => v + ' L', segar), P = geser(k, 'Tekanan akhir', [.5, 5, .5, 2], v => desimal(v, 1) + ' × 10⁵ Pa', segar), angka = hasil(isi, ['ΔV', 'Usaha gas']), kata = kabar(isi);
+    const A = [4, 3], skala = {x0: 138, y0: 208, x1: 352, y1: 8, fx: v => 138 + 20.5 * v, fy: p => 208 - 36 * p}, {fx, fy} = skala, kunciB = () => V.v + ';' + P.v + ';';
+    Alat.seret(s, pegang, (x, y) => { V.v = jepit(Math.round((x - 138) / 20.5), 2, 9); P.v = jepit(Math.round((208 - y) / 18) / 2, .5, 5); segar(); });
+    const titik = () => { const B = [V.v, P.v], atas = Math.max(A[1], B[1]), bawah = Math.min(A[1], B[1]), sudut = q => q === A[1] ? [[B[0], q]] : [[A[0], q]]; return jalur === 1 ? [A, B] : [A, ...sudut(jalur ? bawah : atas), B]; };
+    function lukis(){
+      const L = titik(), pj = L.slice(1).map((q, i) => Math.hypot((q[0] - L[i][0]) * 20.5, (q[1] - L[i][1]) * 36)), total = pj.reduce((a, b) => a + b, 0) || 1; let sisa = maju * total, J1 = [A], kini = A;
+      for(let i = 0; i < pj.length; i++){ const t = pj[i] ? Math.min(1, sisa / pj[i]) : 1; kini = [0, 1].map(j => L[i][j] + (L[i + 1][j] - L[i][j]) * t); J1.push(kini); sisa -= pj[i] * t; if(t < 1) break; }
+      let W = 0; J1.slice(1).forEach((q, i) => { W += (q[0] - J1[i][0]) * (q[1] + J1[i][1]) / 2 * 100; }); const w = W < 0 ? J : D, px = q => r1(fx(q[0])) + ' ' + r1(fy(q[1])), B = L[L.length - 1];
+      let o = ''; for(let i = 1; i <= 10; i++) o += `<path d="M${r1(fx(i))} 208V${fy(5)}" stroke="var(--line)" stroke-width="1"/>`; for(let i = 1; i <= 5; i++) o += `<path d="M138 ${fy(i)}H${r1(fx(10))}" stroke="var(--line)" stroke-width="1"/>`;
+      grafik.innerHTML = o + `<path d="M${r1(fx(A[0]))} 208L${J1.map(px).join('L')}L${r1(fx(kini[0]))} 208Z" fill="${w}" fill-opacity=".24"/>` + jejak(L.map(q => [fx(q[0]), fy(q[1])]), w, 'stroke-dasharray="2 6"') + jejak(J1.map(q => [fx(q[0]), fy(q[1])]), w) + sumbu({...skala, cx: [2, 4, 6, 8], cy: [1, 2, 3, 4, 5], nx: 'volume (L)', ny: ''}) + kecil(146, 14, 'tekanan (10⁵ Pa)', 'start', 'var(--ink)')
+        + `<circle cx="${r1(fx(A[0]))}" cy="${fy(A[1])}" r="6" fill="var(--ink)" stroke="var(--surface)" stroke-width="2"/>` + teks(fx(A[0]) + (L[1][0] < A[0] ? 15 : -15), fy(A[1]) + 5, 'A') + `<circle cx="${r1(fx(B[0]))}" cy="${fy(B[1])}" r="9" fill="${w}" stroke="var(--surface)" stroke-width="2.5"/>` + teks(fx(B[0]) + (B[0] < L[L.length - 2][0] ? -17 : 17), fy(B[1]) + 5, 'B') + (maju < 1 ? `<circle cx="${r1(fx(kini[0]))}" cy="${r1(fy(kini[1]))}" r="5" fill="var(--surface)" stroke="${w}" stroke-width="3"/>` : '');
+      const h = kini[0] * 1.42, a = atasGas(h), S = .68; kiri.innerHTML = silinder(4, 78, S, h, {gas: '#3f8fe8', pekat: jepit(.08 + kini[1] * .075, .1, .5), kaca: kc}) + [-24, 24].map(d => Alat.panahTepi(51.6 + d, 78 + S * a + 2, 51.6 + d, 78 + S * a - 12 - kini[1] * 5, D, 5)).join('');
+      pegang.setAttribute('cx', r1(fx(B[0]))); pegang.setAttribute('cy', fy(B[1])); angka((kini[0] - 4 > 0 ? '+' : '') + desimal(kini[0] - 4, 1).replace('-', '−') + ' L', (W > .5 ? '+' : '') + tulis(Math.round(W)).replace('-', '−') + ' J'); return W;
+    }
+    function segar(){
+      henti(); maju = 1; const W = Math.round(lukis()), dV = V.v - 4; pernah.add(kunciB() + jalur); const semua = [0, 1, 2].every(i => pernah.has(kunciB() + i)) && dV && P.v !== 3;
+      kata(!dV ? P.v === 3 ? 'Keadaannya tidak berubah.' : 'Volumenya tetap, jadi toraknya diam. Tidak ada usaha.' : semua ? 'Titik A dan B-nya sama, tetapi usahanya berbeda di setiap jalur. Jalur yang lebih tinggi luasnya lebih besar.' : dV > 0 ? 'Gas mendorong torak. Usahanya positif, sebesar luas daerah biru. Satu kotak penuh 100 J.' : 'Torak menekan gas. Usaha gas negatif, sebesar luas daerah jingga.', !dV && P.v !== 3 || semua ? 'ok' : ''); lapor(isi, {W, dV, p: P.v, jalur, semua});
+    }
+    pilih(1); segar();
+  });
+  misi('pv', {besar: k => k.W === 800, nol: k => k.dV === 0 && k.p !== 3, negatif: k => k.W < 0, jalur: k => k.semua});
 })();
