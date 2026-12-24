@@ -1,5 +1,5 @@
 /* Alat bab Fluida, pelajaran 1-11: fluida diam dan fluida kental. Bendanya render Blender, adegannya di contoh/blender/adegan_f11_fluida.py.
-   paku, menyelam, sedotan, pipa-u, manometer, dongkrak, timbang. */
+   paku, menyelam, sedotan, pipa-u, manometer, dongkrak, timbang, bak, dua-cairan. */
 (() => {
   const {el, tulis, buat, lapor, misi, bidang, geser, segmen, hasil, gerakkan, panahTepi, lapis} = Alat;
   const GAMBAR = document.currentScript.src.replace(/alat\/[^/]*$/, 'gambar/'), D = 'var(--w-d)', J = 'var(--w-j)', H = 'var(--w-s)', SAMAR = 'var(--muted)', BURUK = 'var(--bad)', TINTA = 'var(--ink)', AIR = '#4fa6d8', G = 10, P0 = 1e5;
@@ -157,4 +157,44 @@
     segar();
   });
   misi('timbang', {tumpah: k => k.penuh && !k.c, sama: k => k.sama, garam: k => k.penuh && k.FA === 9.6});
+
+  /* ---------- 8. bak: ruang dalamnya x = 40-320, dasar y = 270; 1 cm = 7 satuan, luas alasnya 800 cm², isinya 22 cm; benda 10 x 10 x 10 cm ---------- */
+  const GARAM = '#38b0a8', cairnya = r => r < 1000 ? ['minyak', MINYAK] : r > 1000 ? ['air garam', GARAM] : ['air', BIRU], persen = v => desimal(100 * v, 0) + '%';
+  // gerak menuju ketinggian baru: yang terapung mengayun lalu tenang, yang tenggelam makin cepat sampai dasar
+  const menuju = (dari, ke, jatuh, t) => jatuh ? dari + (ke - dari) * Math.min(1, (t / .9) ** 2) : ke + (dari - ke) * Math.exp(-2.4 * t) * Math.cos(5 * t);
+  const pasirnya = m => { const h = 35 * (m - .15); return `M8 73V${r1(73 - h)}Q24 ${r1(70 - h)} 40 ${r1(72.5 - h)}T72 ${r1(73 - h)}V73Z`; };
+  buat('bak', isi => {
+    let es = false, cair = 0, y = 170, henti = null, lebur = null; const pilih = segmen(isi, 'Benda', ['Kotak pasir', 'Es batu'], i => { es = !!i; tukar(); }), s = bidang(isi, 300, 'Kotak berisi pasir atau es batu di dalam bak berisi cairan, dengan panah berat dan gaya apung');
+    const [gb, gc] = lapis(s, '<path fill="#d9b36c"/>' + gambar('kotak-bekal', 0, 0, 80, 80)), [ge] = lapis(s, gambar('es-batu', 0, 0, 80, 80)), [, atas] = lapis(s, gambar('akuarium', 0, 0, 360, 300)), k = kendali(isi), m = geser(k, 'Massa kotak dan pasir', [.2, 1.6, .05, .6], v => desimal(v, 2) + ' kg', gerak), rc = geser(k, 'Massa jenis cairan', [800, 1200, 50, 1000], v => tulis(v) + ' kg/m³', gerak), [tl] = tombol(isi, ['Cairkan esnya', lebutkan]), angka = hasil(isi, ['Benda (kg/m³)', 'Gaya apung (N)']), kata = kabar(isi);
+    s.style.marginTop = '12px'; s.setAttribute('viewBox', '0 44 360 256'); const rho = () => es ? 920 : Math.round(m.v * 1000), bagian = () => Math.min(1, rho() / rc.v), muka = f => 270 - 7 * (22 + (1000 * f * (1 - cair) + 920 * cair) / 800);
+    const tuju = () => { const q = rho() / rc.v; return q > 1 ? 270 : q === 1 ? Math.min(250, Math.max(y, muka(1) + 90)) : muka(q) + 70 * q; };
+    function tukar(){ if(lebur) lebur(); lebur = null; cair = 0; m.g.style.display = es ? 'none' : ''; tl.parentNode.style.display = es ? '' : 'none'; tl.textContent = 'Cairkan esnya'; tl.disabled = false; gerak(); }
+    function gerak(){ if(lebur) return; if(cair){ cair = 0; tl.textContent = 'Cairkan esnya'; } if(henti) henti(); const dari = y, ke = tuju(), jatuh = rho() > rc.v; henti = gerakkan(2.2, t => { y = Math.min(270, menuju(dari, ke, jatuh, t)); segar(); }, () => { y = ke; segar(); }); }
+    function lebutkan(){ if(cair){ cair = 0; y = tuju(); tl.textContent = 'Cairkan esnya'; segar(); return; } if(henti) henti(); y = tuju(); tl.disabled = true; let jalan = true; const h = gerakkan(3, t => { cair = t / 3; const q = Math.cbrt(1 - cair); y = rho() > rc.v ? 270 - 5.75 * cair : muka(bagian()) + 70 * q * bagian(); segar(); }, () => { jalan = false; lebur = null; cair = 1; tl.disabled = false; tl.textContent = 'Bekukan lagi'; segar(); }); lebur = jalan ? h : null; }
+    function segar(){
+      const rb = rho(), r = rc.v, [nama, w] = cairnya(r), q = Math.cbrt(1 - cair), L = 70 * q, f = Math.min(1, Math.max(0, L > 1 ? (y - muka(bagian())) / L : 0)), ym = muka(cair ? bagian() : f), W = rb / 100 * (1 - cair), FA = r / 100 * bagian() * (1 - cair), geserkan = `translate(140 ${r1(y - 75)})`; gb.style.display = es ? 'none' : ''; ge.style.display = es && q > .02 ? '' : 'none'; if(es) ge.setAttribute('transform', geserkan + ` translate(${r1(40 - 40 * q)} ${r1(75 - 75 * q)}) scale(${q.toFixed(3)})`); else { gb.setAttribute('transform', geserkan); gb.firstChild.setAttribute('d', pasirnya(m.v)); }
+      gc.innerHTML = kotak(40, ym, 280, 270 - ym, w, 'fill-opacity=".4"') + garis(`M40 ${r1(ym)}H320`, w, 2.6) + (cair && r < 1000 ? kotak(40, 270 - 8.05 * cair, 280, 8.05 * cair, BIRU, 'fill-opacity=".7"') : '');
+      let o = ''; for(const c of [10, 20, 30]) o += garis(`M40 ${270 - 7 * c}h9`, TINTA, 2) + kecil(33, 275 - 7 * c, c, 'end', TINTA); o += kecil(33, 254, 'cm', 'end') + teks(54, 262, nama, 'style="font-size:13px;text-anchor:start"');
+      const yc = y - L / 2; if(cair < .02) o += panahTepi(194, yc, 194, yc + 4 * W, J, 6) + panahTepi(166, yc, 166, yc - 4 * FA, D, 6) + teks(226, yc + 14, 'berat ' + desimal(W, 1) + ' N', warna(J, 'text-anchor:start')) + teks(134, yc - 6, 'apung ' + desimal(FA, 1) + ' N', warna(D, 'text-anchor:end'));
+      if(cair){ const y0 = 270 - 7 * (22 + 1000 * bagian() / 800); o += garis(`M40 ${r1(y0)}H320`, BURUK, 2, 'stroke-dasharray="6 5"') + teks(316, y0 - 8, 'sebelum mencair', warna(BURUK, 'font-size:13px;text-anchor:end')); } atas.innerHTML = o; angka(tulis(rb), cair === 1 ? '–' : desimal(FA, 1)); const V = Math.round(1000 * bagian());
+      kata(cair === 1 ? (r === 1000 ? '<b>Permukaannya tetap.</b> Es 920 g mendesak 920 g air, lalu mencair menjadi 920 g air juga.' : V < 920 ? `<b>Permukaannya naik.</b> Air lelehannya 920 cm³, padahal es tadi hanya mendesak ${tulis(V)} cm³ air garam.` : `<b>Permukaannya turun.</b> Air lelehannya 920 cm³, padahal es tadi mendesak ${tulis(V)} cm³ minyak.`) : cair ? 'Esnya sedang mencair. Perhatikan permukaannya.' : rb < r ? `<b>Terapung.</b> Gaya apungnya sama dengan beratnya. Yang tercelup ${tulis(rb)} : ${tulis(r)} = ${persen(rb / r)}.` : rb === r ? '<b>Melayang.</b> Massa jenisnya sama, jadi benda ini tenang di kedalaman mana pun.' : `<b>Tenggelam.</b> Sudah tercelup seluruhnya, tetapi gaya apungnya ${desimal(FA, 1)} N masih kalah dari berat ${desimal(W, 1)} N.`, cair === 1 || rb <= r ? 'ok' : ''); lapor(isi, {es, rb, r, cair});
+    }
+    pilih(0); tl.parentNode.style.display = 'none'; y = tuju(); segar();
+  });
+  misi('bak', {melayang: k => !k.es && k.rb === 1000 && k.r === 1000, garam: k => !k.es && k.rb >= 1100 && k.rb < k.r, es: k => k.es && k.cair === 1 && k.r === 1000});
+
+  /* ---------- 8. dua cairan di bak yang sama: air y = 186-270, minyak y = 102-186, masing-masing 12 cm ---------- */
+  buat('dua-cairan', isi => {
+    let y = 214, henti = null; const s = bidang(isi, 300, 'Kotak berisi pasir di dalam bak berisi air di bawah dan minyak di atas'); s.setAttribute('viewBox', '0 44 360 256'); const [gb, gc] = lapis(s, '<path fill="#d9b36c"/>' + gambar('kotak-bekal', 0, 0, 80, 80)), [, atas] = lapis(s, gambar('akuarium', 0, 0, 360, 300)), k = kendali(isi), m = geser(k, 'Massa jenis kotak', [700, 1100, 20, 820], v => tulis(v) + ' kg/m³', gerak), angka = hasil(isi, ['Di minyak', 'Di air']), kata = kabar(isi);
+    const letak = r => r < 800 ? 102 + 70 * r / 800 : r > 1000 ? 270 : 186 + 70 * (r - 800) / 200;
+    function gerak(){ if(henti) henti(); const dari = y, ke = letak(m.v), jatuh = m.v > 1000; henti = gerakkan(2, t => { y = Math.min(270, menuju(dari, ke, jatuh, t)); segar(); }, () => { y = ke; segar(); }); }
+    function segar(){
+      const r = m.v, bawah = r > 1000 ? 1 : Math.max(0, (r - 800) / 200), minyak = r < 800 ? r / 800 : 1 - bawah, W = r / 100, Fm = 8 * minyak, Fa = 10 * bawah; gb.setAttribute('transform', `translate(140 ${r1(y - 75)})`); gb.firstChild.setAttribute('d', pasirnya(r / 1000));
+      gc.innerHTML = kotak(40, 186, 280, 84, BIRU, 'fill-opacity=".42"') + kotak(40, 102, 280, 84, MINYAK, 'fill-opacity=".42"') + garis('M40 186H320', BIRU, 2.4) + garis('M40 102H320', MINYAK, 2.4);
+      const yc = y - 35, um = 5 * Fm, ua = 5 * Fa; atas.innerHTML = teks(312, 120, 'minyak 800', 'style="font-size:13px;text-anchor:end"') + teks(54, 262, 'air 1.000', 'style="font-size:13px;text-anchor:start"') + panahTepi(198, yc, 198, yc + 5 * W, J, 6) + (Fa > .05 ? panahTepi(162, yc, 162, yc - ua, D, 6) : '') + (Fm > .05 ? panahTepi(162, yc - ua - (Fa > .05 ? 2 : 0), 162, yc - ua - um - (Fa > .05 ? 2 : 0), '#c98a10', 6) : '') + teks(226, yc + 20, 'berat ' + desimal(W, 1) + ' N', warna(J, 'text-anchor:start')) + (Fa > .05 ? teks(134, yc + 6, 'air ' + desimal(Fa, 1) + ' N', warna(D, 'text-anchor:end')) : '') + (Fm > .05 ? teks(134, yc - (Fa > .05 ? 16 : 4), 'minyak ' + desimal(Fm, 1) + ' N', warna('#c98a10', 'text-anchor:end')) : '');
+      angka(persen(minyak), persen(bawah)); kata(r > 1000 ? '<b>Tenggelam ke dasar.</b> Kotaknya lebih rapat daripada air.' : r < 800 ? `<b>Terapung di minyak.</b> Hanya ${persen(minyak)} yang tercelup, karena kotaknya lebih ringan daripada minyak.` : r === 1000 ? '<b>Melayang di air.</b> Massa jenisnya sama dengan air.' : r === 800 ? '<b>Melayang di minyak.</b> Massa jenisnya sama dengan minyak.' : `Berat ${desimal(W, 1)} N ditopang berdua: ${desimal(Fm, 1)} N oleh minyak dan ${desimal(Fa, 1)} N oleh air.`, r <= 1000 ? 'ok' : ''); lapor(isi, {r});
+    }
+    y = letak(m.v); segar();
+  });
+  misi('dua-cairan', {separuh: k => k.r === 900, delapan: k => k.r === 960, dasar: k => k.r === 1020});
 })();

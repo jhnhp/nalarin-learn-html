@@ -8,4 +8,6 @@ module.exports = {
     manometer: `geser(0,1);await harap('1 atm','satu');geser(0,1.5);await harap('1,5 atm','lebih');geser(0,.8);await harap('0,8 atm','kurang');`},
   'hukum-pascal-dan-archimedes-lanjut': {dongkrak: `geser(0,250);geser(1,400);tombol('Tekan 20 cm');await tunggu(1700);await harap('mobil, 250 N, 400 cm²','mobil');$$('.segmen')[0].children[0].click();geser(1,100);tombol('Tekan 20 cm');await tunggu(1700);await harap('motor naik 2 cm','dua');geser(1,500);geser(0,30);tombol('Tekan 20 cm');await tunggu(1700);await harap('motor, 30 N','kecil');`},
   'gaya-apung': {timbang: `geser(0,14);await harap('batu kecil di air','tumpah');$$('.segmen')[0].children[2].click();await harap('batu kecil dan besi di air','sama');$$('.segmen')[0].children[1].click();$$('.segmen')[1].children[1].click();geser(0,18);await harap('batu besar di air garam','garam');`},
+  'terapung-melayang-tenggelam': {bak: `geser(0,1);await harap('1 kg di air','melayang');geser(0,1.1);geser(1,1150);await harap('1,1 kg di air garam','garam');geser(1,1000);$$('.segmen')[0].children[1].click();await tunggu(200);tombol('Cairkan esnya');await tunggu(3400);await harap('es mencair di air','es');`,
+    'dua-cairan': `geser(0,900);await harap('900','separuh');geser(0,960);await harap('960','delapan');geser(0,1020);await harap('1.020','dasar');`},
 };
