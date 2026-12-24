@@ -103,13 +103,13 @@ Pembahasan: Persamaannya menjadi $t^2 - 4t - 5 = 0$, sehingga $t = 5$ s. Jarakny
 :::
 
 :::cek
-Tinggi bola basket sama dengan tinggi ring pada $t = 0,3$ s dan $t = 1,5$ s. Bola masuk ring dari atas pada …
+Bola ditendang ke arah balkon. Bola itu setinggi lantai balkon pada $t = 0,4$ s dan $t = 1,2$ s. Bola mendarat di balkon pada …
 
-- [ ] 0,3 s, karena lebih dulu
-- [ ] 0,9 s, di tengah keduanya
-- [x] 1,5 s, karena saat itu bolanya turun
-- [ ] 1,8 s, jumlah keduanya
+- [ ] 0,4 s, karena lebih dulu
+- [ ] 0,8 s, di tengah keduanya
+- [x] 1,2 s, karena saat itu bolanya turun
+- [ ] 1,6 s, jumlah keduanya
 
-Petunjuk: Sekali bola setinggi ring saat naik, sekali saat turun.
-Pembahasan: Pada 0,3 s bolanya masih naik. Bola masuk dari atas ketika turun, yaitu pada 1,5 s.
+Petunjuk: Sekali bola setinggi balkon saat naik, sekali saat turun.
+Pembahasan: Pada 0,4 s bolanya masih naik. Bola baru mendarat ketika turun, yaitu pada 1,2 s.
 :::

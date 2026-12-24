@@ -57,10 +57,10 @@ Di *travelator* yang diketahui kebalikannya, yaitu kecepatan terhadap ban. Tamba
 
 :::bertahap
 ### Berpapasan
-Kereta A melaju 20 m/s ke timur dan kereta B 15 m/s ke barat. Berapa kecepatan B menurut penumpang A?
-1. Ambil timur positif, jadi $v_A = 20$ dan $v_B = -15$.
-2. $v_{BA} = -15 - 20 = -35$ m/s
-3. Bagi penumpang A, kereta B melaju 35 m/s ke barat.
+Di jalan dua arah, motor A melaju 13 m/s ke utara dan motor B 11 m/s ke selatan. Berapa kecepatan B menurut pengendara A?
+1. Ambil utara positif, jadi $v_A = 13$ dan $v_B = -11$.
+2. $v_{BA} = -11 - 13 = -24$ m/s
+3. Bagi pengendara A, motor B melaju 24 m/s ke selatan.
 ### Di travelator
 *Travelator* sepanjang 45 m bergerak 0,7 m/s. Kamu melangkah 1,1 m/s terhadap ban, searah geraknya.
 1. Terhadap lantai, kecepatanmu $1,1 + 0,7 =$ [[1,8]] m/s.

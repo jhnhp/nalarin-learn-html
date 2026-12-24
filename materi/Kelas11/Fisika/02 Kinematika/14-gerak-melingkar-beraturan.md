@@ -70,13 +70,13 @@ Baling-baling kipas berputar 300 kali per menit.
 1. Frekuensinya $\frac{300}{60} =$ [[5]] Hz.
 2. Waktu satu putarannya $\frac15 =$ [[0,2]] s.
 3. Kecepatan sudutnya $2\pi \times 5 =$ [[10]] $\pi$ rad/s.
-### Bianglala
-Bianglala berjari-jari 10,5 m berputar sekali setiap 22 s. Dengan $\pi \approx \frac{22}{7}$, berapa kelajuan keranjangnya?
-jawab: 3
+### Kincir air
+Kincir air berjari-jari 2,1 m berputar sekali setiap 6,6 s. Dengan $\pi \approx \frac{22}{7}$, berapa kelajuan ujung bilahnya?
+jawab: 2
 satuan: m/s
-keliru: 1,5 | Keliling lingkaran $2\pi r$, bukan $\pi r$.
-keliru: 66 | Itu keliling lintasannya dalam meter. Bagi dengan waktu satu putarannya.
-bahas: Kelilingnya $2 \times \frac{22}{7} \times 10,5 = 66$ m, jadi kelajuannya $\frac{66}{22} = 3$ m/s.
+keliru: 1 | Keliling lingkaran $2\pi r$, bukan $\pi r$.
+keliru: 13,2 | Itu keliling lintasannya dalam meter. Bagi dengan waktu satu putarannya.
+bahas: Kelilingnya $2 \times \frac{22}{7} \times 2,1 = 13,2$ m, jadi kelajuannya $\frac{13,2}{6,6} = 2$ m/s.
 :::
 
 ## Di dunia nyata | Kamu juga sedang berputar

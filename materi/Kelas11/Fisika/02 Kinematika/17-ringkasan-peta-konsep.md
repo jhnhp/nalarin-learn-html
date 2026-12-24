@@ -109,15 +109,15 @@ Pembahasan: Luasnya $\frac12 \times 3 \times 4 + 6 \times 4 + \frac12 \times 2 \
 :::
 
 :::cek
-Dua sepeda berjarak 36 m dan saling mendekat. Sepeda pertama melaju tetap 5 m/s. Sepeda kedua dipercepat 2 m/s² dari keadaan diam. Keduanya berpapasan setelah …
+Dua mobil remot berhadapan sejauh 22,5 m. Keduanya mulai dari diam dan saling mendekat dengan percepatan 3 m/s² dan 2 m/s². Keduanya bertemu setelah …
 
-- [x] 4 s
-- [ ] 6 s
-- [ ] 7,2 s
+- [x] 3 s
+- [ ] 2,1 s
+- [ ] 4,5 s
 - [ ] 9 s
 
-Petunjuk: Jarak yang ditempuh keduanya berjumlah 36 m.
-Pembahasan: $5t + \frac12 \times 2 \times t^2 = 36$, jadi $t^2 + 5t - 36 = 0$. Faktornya $(t - 4)(t + 9)$, dan waktunya harus positif, yaitu 4 s.
+Petunjuk: Jarak yang ditempuh keduanya berjumlah 22,5 m.
+Pembahasan: Jarak keduanya $\frac12 \times 3 \times t^2 + \frac12 \times 2 \times t^2$, yaitu $2,5t^2$. Dari $2,5t^2 = 22,5$ diperoleh $t^2 = 9$, jadi $t = 3$ s.
 :::
 
 :::cek

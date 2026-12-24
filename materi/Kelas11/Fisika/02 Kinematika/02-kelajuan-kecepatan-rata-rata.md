@@ -49,15 +49,15 @@ Panah kecepatan rata-rata searah dengan perpindahan, bukan dengan jalannya.
 :::
 
 :::bertahap
-### Kurir di kota
-Seorang kurir berkendara 6 km ke utara, lalu 8 km ke timur, dalam 30 menit. Berapa kelajuan dan besar kecepatan rata-ratanya?
+### Bus sekolah
+Sebuah bus sekolah melaju 6 km ke utara, lalu 8 km ke timur, dalam 30 menit. Berapa kelajuan dan besar kecepatan rata-ratanya?
 1. Waktunya $\frac{30}{60} = 0,5$ jam.
 2. Jaraknya $6 + 8 = 14$ km, jadi kelajuannya $\frac{14}{0,5} = 28$ km/jam.
 3. Perpindahannya $\sqrt{6^2 + 8^2} = 10$ km, jadi kecepatannya $\frac{10}{0,5} = 20$ km/jam.
 ### Berbalik arah
-Sebuah motor melaju 5 km ke timur, lalu 2 km ke barat, dalam 0,1 jam.
-1. Jaraknya [[7]] km, jadi kelajuan rata-ratanya [[70]] km/jam.
-2. Perpindahannya [[3]] km ke timur, jadi kecepatan rata-ratanya [[30]] km/jam ke timur.
+Sebuah perahu nelayan melaju 5 km ke utara, lalu 2 km ke selatan, dalam 0,5 jam.
+1. Jaraknya [[7]] km, jadi kelajuan rata-ratanya [[14]] km/jam.
+2. Perpindahannya [[3]] km ke utara, jadi kecepatan rata-ratanya [[6]] km/jam ke utara.
 ### Posisi dalam rumus
 Posisi drone $\vec{r} = 5t\hat{i} + 3t^2\hat{j}$, dengan $r$ dalam meter dan $t$ dalam sekon. Berapa besar kecepatan rata-ratanya dari $t = 0$ sampai $t = 4$ s?
 jawab: 13
