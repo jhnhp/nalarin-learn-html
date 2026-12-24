@@ -6,7 +6,7 @@
   const GAMBAR = document.currentScript.src.replace(/alat\/[^/]*$/, 'gambar/'), D = 'var(--w-d)', J = 'var(--w-j)', H = 'var(--w-s)', U = 'var(--w-r)', SAMAR = 'var(--muted)', INK = 'var(--ink)', TAU = 2 * Math.PI;
   const r1 = v => +v.toFixed(1), desimal = (v, maks = 2) => { const t = +v.toFixed(maks); return tulis(t, (String(Math.abs(t)).split('.')[1] || '').length); }, sama = (a, b, t = 1e-6) => Math.abs(a - b) < t;
   // angka, tanda hitung, dan satuannya tidak boleh terpisah baris di HP
-  const rapat = t => t.replace(/ ([=×+−≈]) /g, '\u00a0$1\u00a0').replace(/(\d) (m\/s|m|cm|Hz|s|kali)\b/g, '$1\u00a0$2');
+  const rapat = t => t.replace(/ ([=×÷+−≈]) /g, '\u00a0$1\u00a0').replace(/(\d) (m\/s|m|cm|Hz|s|kali)\b/g, '$1\u00a0$2');
   const gambar = (nama, x, y, w, h, a = '') => `<image href="${GAMBAR}${nama}.webp" x="${r1(x)}" y="${r1(y)}" width="${r1(w)}" height="${r1(h)}" ${a}/>`;
   const teks = (x, y, t, w = INK, jangkar = 'middle', ukuran = 14, a = '') => `<text x="${r1(x)}" y="${r1(y)}" font-size="${ukuran}" font-weight="700" text-anchor="${jangkar}" style="fill:${w}" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke" ${a}>${t}</text>`;
   const bulat = (x, y, w, r = 6) => `<circle cx="${r1(x)}" cy="${r1(y)}" r="${r}" fill="${w}" stroke="var(--surface)" stroke-width="2"/>`;
@@ -70,4 +70,20 @@
     jenis(0); ubah(); const d = el('<div class="deret"></div>'); isi.appendChild(d); jalan(isi, d, dt => { fase += dt * f.v; gambarkan(); });
   });
   misi('tali', {rapat: k => sama(k.kiri, 1), tinggi: k => k.a === 25, berat: k => k.berat && sama(k.kanan, 2)});
+
+  /* ---------- 3. dua perahu di ombak yang sama; 19 satuan = 1 m. Jarum di atas perahu berputar sekali tiap ayunan, tingginya mengikuti perahunya. ---------- */
+  buat('dua-perahu', isi => {
+    const X = 44, S = 19, Y = 146, A = 17, s = bidang(isi, 238, 'Perahu merah dan perahu hijau di ombak yang sama, masing-masing dengan jarum fase di atasnya'), k = kendali(isi), kata = kabar(isi); let fase = .12;
+    const d = geser(k, 'Jarak kedua perahu', [4, 14, 1, 6], v => v + ' m', () => ubah()), L = geser(k, 'Panjang gelombang', [4, 10, 2, 8], v => v + ' m', () => ubah());
+    const sudut = x => TAU * (fase - (x - X) / S / L.v), y = x => Y - A * Math.sin(sudut(x));
+    const perahu = (x, nama) => { const miring = Math.atan(A * Math.cos(sudut(x)) * TAU / S / L.v) * 50; return `<g transform="translate(${r1(x)} ${r1(y(x))}) rotate(${r1(miring)})">${gambar(nama, -39, -44, 78, 54.6)}</g>`; };
+    const jam = (x, w) => { const q = sudut(x), c = 38, R = 22; return `<circle cx="${r1(x)}" cy="${c}" r="${R}" fill="var(--surface)" stroke="${SAMAR}" stroke-width="2"/><path d="M${r1(x - R)} ${c}h${2 * R}" stroke="var(--line)" stroke-width="2"/>` + panah(x, c, x + (R - 3) * Math.cos(q), c - (R - 3) * Math.sin(q), w, 3.4); };
+    function gambarkan(){ const x2 = X + d.v * S; s.innerHTML = `<path d="${lintas(0, 360, y)}L360 196H0Z" fill="${D}" fill-opacity=".2"/>` + kurva(0, 360, y, D, 4) + panah(150, 184, 206, 184, H, 3.4) + teks(214, 189, 'arah rambat', H, 'start', 13) + perahu(X, 'perahu') + perahu(x2, 'perahu-dua') + jam(X, '#d9493a') + jam(x2, '#2f8f8a') + `<path d="M${X} 206v20M${r1(x2)} 206v20" stroke="${SAMAR}" stroke-width="2"/>` + panah((X + x2) / 2, 220, X + 2, 220, INK, 2.6) + panah((X + x2) / 2, 220, x2 - 2, 220, INK, 2.6) + teks((X + x2) / 2, 212, d.v + ' m', INK, 'middle', 14); }
+    function ubah(){
+      gambarkan(); const q = d.v / L.v, r = q - Math.floor(q + 1e-9), bulat = sama(r, 0), lawan = sama(r, .5), pas = sama(+q.toFixed(2), q);
+      kata(`Beda fase = ${d.v} ÷ ${L.v} ${pas ? '=' : '≈'} <b>${desimal(q)}</b>.<br>` + (bulat ? '<b>Sefase</b>: keduanya selalu naik-turun bersamaan.' : lawan ? '<b>Berlawanan fase</b>: satu di puncak ketika yang lain di lembah.' : `Perahu hijau tertinggal ${desimal(r)} ayunan.`), bulat || lawan ? 'ok' : ''); lapor(isi, {bulat, lawan, L: L.v});
+    }
+    ubah(); const e = el('<div class="deret"></div>'); isi.appendChild(e); jalan(isi, e, dt => { fase += dt * .45; gambarkan(); });
+  });
+  misi('dua-perahu', {sefase: k => k.bulat, lawan: k => k.lawan, lain: k => k.bulat && k.L !== 8});
 })();
