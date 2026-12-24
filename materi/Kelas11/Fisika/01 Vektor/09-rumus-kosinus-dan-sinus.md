@@ -72,8 +72,8 @@ $\beta$ adalah sudut antara resultan dan $F_2$.
 :::bertahap
 ### Besar dan arah
 Gaya $F_1 = 5$ N dan $F_2 = 16$ N mengapit sudut 60°. Tentukan resultan dan sudutnya terhadap $F_2$.
-1. $R^2 = 25 + 256 + 2 \times 5 \times 16 \times \cos 60^\circ = 361$.
-2. $R = \sqrt{361} = 19$ N.
+1. Tambahannya $2 \times 5 \times 16 \times \cos 60^\circ = 80$.
+2. $R^2 = 25 + 256 + 80 = 361$, jadi $R = 19$ N.
 3. $\sin\beta = \frac{5 \sin 60^\circ}{19} \approx 0,23$, jadi $\beta \approx 13^\circ$.
 ### Sudut tumpul
 Gaya 8 N dan 5 N mengapit sudut 120°.

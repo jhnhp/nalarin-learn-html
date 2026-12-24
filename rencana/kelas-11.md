@@ -27,7 +27,7 @@ Bukunya [Fisika Kelas 11](https://static-sc.cloudapp.web.id/content/pdf/bukuteks
 
 | | Bab | Pelajaran | Halaman buku | Daftar render |
 |---|---|---:|---|---|
-| ☐ | Fisika 1 Vektor | | 1–26 | `daftar-render-sma-11-fis1.json` |
+| ☑ | Fisika 1 Vektor | 13 | 1–26 | `daftar-render-sma-11-fis1.json` |
 | ☐ | Fisika 2 Kinematika | | 27–62 | `daftar-render-sma-11-fis2.json` |
 | ☐ | Fisika 3 Dinamika Gerak Partikel | | 63–88 | `daftar-render-sma-11-fis3.json` |
 | ☐ | Fisika 4 Fluida | | 89–114 | `daftar-render-sma-11-fis4.json` |

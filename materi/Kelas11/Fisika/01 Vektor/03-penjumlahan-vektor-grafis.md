@@ -96,7 +96,7 @@ jawab: 1,7
 satuan: m/s
 keliru: 2,3 | Angkanya hanya boleh langsung dijumlahkan kalau arahnya sama.
 keliru: 0,7 | Pengurangan hanya untuk arah yang berlawanan.
-bahas: $v = \sqrt{1,5^2 + 0,8^2} = \sqrt{2,89} = 1,7$ m/s.
+bahas: $v^2 = 1,5^2 + 0,8^2 = 2,89$, jadi $v = 1,7$ m/s.
 :::
 
 ## Cek | Uji pemahamanmu
