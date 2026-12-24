@@ -357,4 +357,56 @@
     selesai();
   });
   misi('mesin', {putar: k => k.putar, usaha: k => k.putar && k.W === 800, efisien: k => k.putar && k.eta > .25});
+
+  /* ---------- 14. molekul yang menyebar dan (hampir) tidak pernah kembali ---------- */
+  buat('acak', isi => {
+    const DAFTAR = [1, 2, 3, 5, 10, 20, 40, 60], X0 = 5, X1 = 355, Y0 = 8, Y1 = 124, T = 180, R = 5, LAMA = 20, s = bidang(isi, 258, 'Kotak yang dibagi dua oleh sekat, berisi molekul yang bergerak acak. Di bawahnya grafik banyak molekul di sisi kiri'), bk = id(), latar = Alat.svg('g', {}, s), butir = Alat.svg('g', {}, s), depan = Alat.svg('g', {}, s), grafik = Alat.svg('g', {}, s);
+    const [bBuka] = tombol(isi, ['Buka sekat', () => mulai(true)], ['Kumpulkan di kiri', () => mulai(false)]), k = kendali(isi), G = geser(k, 'Banyak molekul', [0, 7, 1, 5], i => DAFTAR[i] + ' buah', () => mulai(buka)), kata = kabar(isi), acak = (a, b) => a + (b - a) * Math.random();
+    let M = [], buka = false, t = 0, riwayat = [], pulang = 0, bintang = [], pernahKanan = false, tampak = false, jalan = false, lalu = 0, status = '';
+    latar.innerHTML = `<defs>${bolaIsi(bk, '#a9c8ff', '#1f55c9')}</defs><rect x="${X0}" y="${Y0}" width="${X1 - X0}" height="${Y1 - Y0}" rx="8" fill="var(--surface-2)" stroke="var(--line-2)" stroke-width="2.5"/><path d="M${T} ${Y0 + 1.3}V${Y1 - 1.3}H${X0 + 8}Q${X0 + 1.3} ${Y1 - 1.3} ${X0 + 1.3} ${Y1 - 8}V${Y0 + 8}Q${X0 + 1.3} ${Y0 + 1.3} ${X0 + 8} ${Y0 + 1.3}Z" fill="${D}" fill-opacity=".1"/>`;
+    const fx = q => 66 + 286 * q / LAMA, fy = q => 246 - 74 * q, kiri = () => M.filter(m => m.x < T).length;
+    // lama menunggu rata-rata, dicocokkan dengan 1.000 menit simulasi gerak yang sama
+    const tunggu = n => { const d = 1.75 * 2 ** n / n, [b, nama] = d < 90 ? [1, 'detik'] : d < 5400 ? [60, 'menit'] : d < 172800 ? [3600, 'jam'] : d < 3e7 ? [86400, 'hari'] : [31557600, 'tahun'], v = d / b; return v >= 1e8 ? `${desimal(v / 1e9, 0)}\u00a0miliar\u00a0tahun` : `${tulis(+v.toPrecision(v < 10 ? 1 : 2))}\u00a0${nama}`; };
+    function mulai(terbuka){
+      const n = DAFTAR[G.v]; buka = terbuka; if(terbuka) tampak = true; t = 0; riwayat = [[0, 1]]; pulang = 0; bintang = []; pernahKanan = false; status = '';
+      M = Array.from({length: n}, () => { const a = acak(0, 2 * Math.PI), v = acak(240, 420); return {x: acak(X0 + R + 2, T - R - 2), y: acak(Y0 + R, Y1 - R), p: v * Math.cos(a), q: v * Math.sin(a), v}; });
+      butir.innerHTML = M.map(() => `<circle r="${R}" fill="url(#${bk})" stroke="#fff" stroke-width=".7"/>`).join(''); bBuka.disabled = terbuka; if(DIAM && terbuka) for(let i = 0; i < LAMA * 60; i++) langkah(1 / 60); lukis(); gerak();
+    }
+    function langkah(dt){
+      const kanan = buka ? X1 - R : T - R - 2;
+      for(const m of M){ let a = 0, b = 0; m.x += m.p * dt; m.y += m.q * dt; if(m.x < X0 + R){ m.x = X0 + R; a = 1; } else if(m.x > kanan){ m.x = kanan; a = -1; } if(m.y < Y0 + R){ m.y = Y0 + R; b = 1; } else if(m.y > Y1 - R){ m.y = Y1 - R; b = -1; }
+        if(a || b){ const u = Math.atan2(b, a) + Math.asin(acak(-1, 1)); m.p = m.v * Math.cos(u); m.q = m.v * Math.sin(u); } }   // dinding memantulkan ke arah acak
+      if(!buka) return; t += dt; const n = kiri(); if(n < M.length) pernahKanan = true; else if(pernahKanan){ pernahKanan = false; pulang++; bintang.push(t); } if(t - riwayat[riwayat.length - 1][0] > .08) riwayat.push([t, n / M.length]); while(riwayat.length > 2 && riwayat[1][0] < t - LAMA) riwayat.shift(); bintang = bintang.filter(b => b > t - LAMA);
+    }
+    function lukis(){
+      const n = M.length, a = kiri(), C = butir.children, awal = Math.max(0, t - LAMA); M.forEach((m, i) => { C[i].setAttribute('cx', r1(m.x)); C[i].setAttribute('cy', r1(m.y)); });
+      depan.innerHTML = (buka ? `<path d="M${T} ${Y0}v9M${T} ${Y1}v-9" stroke="var(--ink)" stroke-width="4"/>` : `<path d="M${T} ${Y0}V${Y1}" stroke="var(--ink)" stroke-width="5"/>`) + kecil(92, Y1 + 18, `kiri: <tspan style="fill:var(--ink);font-weight:700">${a}</tspan>`) + kecil(268, Y1 + 18, `kanan: <tspan style="fill:var(--ink);font-weight:700">${n - a}</tspan>`);
+      const L = riwayat.map(([w, q]) => [fx(Math.max(0, w - awal)), fy(q)]); if(buka) L.push([fx(t - awal), fy(a / n)]);
+      grafik.innerHTML = kecil(66, 162, 'Banyak molekul di kiri', 'start', 'var(--ink)') + [[1, 'semua'], [.5, 'setengah'], [0, 'kosong']].map(([q, w]) => `<path d="M66 ${fy(q)}H352" stroke="var(--line-2)" stroke-width="1.5" ${q ? 'stroke-dasharray="4 4"' : ''}/>` + kecil(60, fy(q) + 4.5, w, 'end')).join('') + jejak(L, D) + bintang.map(b => `<circle cx="${r1(fx(b - awal))}" cy="${fy(1)}" r="5.5" fill="${J}" stroke="var(--surface)" stroke-width="2"/>`).join('');
+      const rata = buka && t > 1.5 && Math.abs(a / n - .5) < .16, baru = !buka ? 'tutup' : pulang ? 'pulang' + pulang : t > 4 ? 'lama' : rata || status === 'rata' ? 'rata' : 'sebar'; if(baru === status) return; status = baru;
+      kata(!buka ? `${n} molekul ada di kiri, sisi kanan kosong. Buka sekatnya.` : pulang ? `Semuanya kebetulan ada di kiri lagi, sudah ${pulang} kali. Dengan ${n} molekul, itu terjadi kira-kira setiap ${tunggu(n)}.` : t > 4 ? n < 6 ? `Belum kembali semua. Dengan ${n} molekul, tunggu saja: itu terjadi kira-kira setiap ${tunggu(n)}.` : `Tidak ada yang melarang semuanya kembali ke kiri. Tetapi dengan ${n} molekul, kamu harus menunggu kira-kira ${tunggu(n)}.` : 'Setiap molekul bergerak acak, tanpa tujuan. Lihat grafik banyaknya di kiri.', pulang ? 'ok' : '');
+      lapor(isi, {n, merata: buka && n >= 10 && (rata || t > 4), pulang, sabar: buka && n >= 40 && t > 4});
+    }
+    function detak(w){ if(!jalan) return; const dt = Math.min(.05, (w - lalu) / 1000 || 0); lalu = w; for(let i = 0; i < 2; i++) langkah(dt / 2); lukis(); requestAnimationFrame(detak); }
+    function gerak(){ if(DIAM || !tampak || jalan) return; jalan = true; lalu = performance.now(); requestAnimationFrame(detak); }
+    if(!DIAM) new IntersectionObserver(e => { tampak = e[0].isIntersecting; if(tampak) gerak(); else jalan = false; }).observe(s);
+    mulai(false);
+  });
+  misi('acak', {merata: k => k.merata, pulang: k => k.pulang > 0, sabar: k => k.sabar});
+
+  /* ---------- 14b. entropi dua benda ---------- */
+  buat('entropi', isi => {
+    const s = bidang(isi, 236, 'Dua benda dengan suhu berbeda dan panah kalor di antaranya. Di bawahnya batang perubahan entropi benda kiri, benda kanan, dan totalnya'), g = Alat.svg('g', {}, s), k = kendali(isi), Q = 6000, A = geser(k, 'Suhu benda kiri', [200, 600, 50, 500], v => v + ' K', segar), B = geser(k, 'Suhu benda kanan', [200, 600, 50, 300], v => v + ' K', segar), arah = segmen(isi, 'Kalor 6.000 J mengalir', ['ke kanan', 'ke kiri'], i => { balik = i; segar(); }), kata = kabar(isi); let balik = 0;
+    const kotak = (x, T, nama) => `<rect x="${x}" y="22" width="104" height="72" rx="12" fill="${warnaSuhu(T, 200, 600)}" stroke="#0002" stroke-width="2"/><text x="${x + 52}" y="66" font-size="20" font-weight="800" text-anchor="middle" fill="#fff">${T}\u00a0K</text>` + kecil(x + 52, 14, nama);
+    function segar(){
+      if(!arah) return; const dari = balik ? B.v : A.v, ke = balik ? A.v : B.v, a = (balik ? 1 : -1) * Q / A.v, b = (balik ? -1 : 1) * Q / B.v, S = a + b, nol = Math.abs(S) < 1e-9, mustahil = S < -1e-9, x = 206, m = 3.6, y = i => 112 + 42 * i;
+      const batang = (i, v, nama, w) => kecil(6, y(i) + 20, nama, 'start', 'var(--ink)') + (Math.abs(v) < 1e-9 ? '' : `<rect x="${r1(v < 0 ? x + m * v : x)}" y="${y(i) + 4}" width="${r1(m * Math.abs(v))}" height="24" rx="4" fill="${w}"/>`) + teks(v < 0 ? x + m * v - 7 : x + m * Math.max(v, 0) + 7, y(i) + 21, (v < -1e-9 ? '−' : v > 1e-9 ? '+' : '') + desimal(Math.abs(v), 1), `style="font-size:15px;text-anchor:${v < 0 ? 'end' : 'start'}"`);
+      g.innerHTML = kotak(6, A.v, 'benda kiri') + kotak(250, B.v, 'benda kanan') + Alat.panahTepi(balik ? 242 : 118, 66, balik ? 118 : 242, 66, J, 12) + teks(180, 40, '6.000\u00a0J', `style="fill:${J}"`) + (mustahil ? `<g stroke="${BURUK}" stroke-width="7" stroke-linecap="round"><path d="M167 53L193 79M193 53L167 79"/></g>` : '')
+        + `<path d="M${x} 108V232" stroke="var(--ink)" stroke-width="1.8"/>` + batang(0, a, 'kiri', a < 0 ? SAMAR : U) + batang(1, b, 'kanan', b < 0 ? SAMAR : U) + `<path d="M6 194.5H354" stroke="var(--line-2)" stroke-width="1.5"/>` + batang(2, S, 'total (J/K)', mustahil ? BURUK : H);
+      kata(nol ? 'Suhunya sama, jadi entropi totalnya tetap. Kalor bisa mengalir ke dua arah: prosesnya reversibel.' : mustahil ? `Kalor dari ${dari} K ke ${ke} K membuat entropi total berkurang. Ini tidak pernah terjadi dengan sendirinya.` : `Benda yang lebih dingin mendapat entropi lebih banyak daripada yang hilang dari benda panas. Totalnya bertambah, jadi ini bisa terjadi sendiri.`, nol ? '' : mustahil ? 'no' : 'ok');
+      lapor(isi, {S, nol, mustahil, dari, ke});
+    }
+    arah(0); segar();
+  });
+  misi('entropi', {mustahil: k => k.mustahil, nol: k => k.nol, besar: k => Math.abs(k.S - 20) < 1e-6});
 })();

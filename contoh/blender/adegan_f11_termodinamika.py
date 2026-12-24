@@ -473,3 +473,40 @@ def f11t_pltu_pantai():
     with Kumpul() as g: profil([(-8, 1.5), (8, 1.5), (7.2, -.6), (-7.2, -.6)], 5, mat('tongkang', '#7a3b2f', .7), 0, .06); [bola(1, (x, 0, 1.3), k, (2.4, 2.0, 1.3), 32, goyang=.25, frek=4) for x in (-5, -1.2, 2.6)]; kubus((1.6, 3, 2.6), (6.4, 0, 2.6), mat('anjungan tongkang', '#f4f5f7', .5), .08)
     induk(g.isi, (-14.5, -6.5, -.35), (0, 0, .1), .8); [pohon(x, y, .3, u) for x, y, u in ((23.5, 8, 2.4), (28, 9, 2.8), (-38, 9, 3.0), (33.5, 7.5, 2.5), (21, 21, 3))]; _gunung(-30, 130, 60, 22, '#8aa7b4', -1, 7); _gunung(50, 150, 70, 26, '#98b2c0', -1, 5); _awan(26, 70, 34, 5.5, '#ffffff', 3); _awan(-66, 80, 33, 6, '#ffffff', 5)
     _siang((.5, .55, -.65), 3.2, .8); kamera((1.0, -36, 11.5), (-1.0, 12, 9.6), 24.5); return dict(terang=.03)
+
+# ---------- pelajaran 14: hukum kedua ----------
+def _pasir_istana(): return mat('pasir istana', '#dcb879', .95, benjol=.5, frek=46, jarak=.02, ragam=.16, gelap='#c39c5c', frek2=3)
+MENARA = [(-2.75, -1.7), (2.75, -1.7), (-2.75, 1.7), (2.75, 1.7)]   # letak keempat menara sudut istana pasir
+def _bendera(p, rot, w='#e0412f'):
+    with Kumpul() as g: antara((0, 0, 0), (0, 0, 1.9), .045, kayu('tusuk bendera', '#d9b27c', '#a87c48', .6, 'Z')); lempeng([(0, 0), (1.25, .38), (0, .8)], .03, mat('kertas bendera ' + w, w, .7), (.03, 0, 1.08), (pi / 2, 0, 0), tumpul=.005)
+    return induk(g.isi, p, rot)
+def _istana_pasir(p, s=1):
+    """Istana pasir utuh: tembok bergerigi, empat menara sudut, dan satu menara tinggi berbendera."""
+    m, d = _pasir_istana(), mat('pintu istana', '#8a6636', .95, benjol=.4, frek=40, jarak=.02)
+    with Kumpul() as g:
+        o = bubut([(0, 0), (4.9, 0), (4.5, .16), (3.9, .3), (0, .34)], m, sudut=30); o.scale = (1, .78, 1); kubus((5.4, 3.3, 2.0), (0, 0, 1.2), m, .1)
+        for x, y, ux in [(-2.0 + .8 * i, -1.5, 1) for i in range(6)] + [(-2.0 + .8 * i, 1.5, 1) for i in range(6)]: kubus((.44, .34, .42), (x, y, 2.38), m, .06)
+        for x, y in MENARA:
+            bubut([(0, 0), (1.08, 0), (1.0, .5), (.86, 3.0), (1.0, 3.12), (1.0, 3.35), (0, 3.35)], m, (x, y, 0), sudut=30); [kubus((.34, .26, .4), (x + .84 * cos(a), y + .84 * sin(a), 3.5), m, .05, (0, 0, a + pi / 2)) for a in [2 * pi * i / 8 for i in range(8)]]
+        bubut([(0, 1.5), (1.25, 1.5), (1.1, 4.5), (1.32, 4.62), (1.32, 4.85), (0, 4.85)], m, (0, .3, 0), sudut=30); [kubus((.4, .3, .42), (1.13 * cos(a), .3 + 1.13 * sin(a), 5.02), m, .05, (0, 0, a + pi / 2)) for a in [2 * pi * i / 9 for i in range(9)]]; bubut([(0, 4.85), (.78, 4.85), (0, 6.5)], m, (0, .3, 0), sudut=30)
+        cakram(0, -1.67, 1.02, .52, .06, d, .02); kubus((1.04, .06, .82), (0, -1.65, .62), d, .02); [kubus((.3, .05, .5), (x, -1.66, 1.55), d, .05) for x in (-1.35, 1.35)]; kubus((.32, .06, .6), (0, -.83, 3.4), d, .05); _bendera((0, .3, 6.35), (0, .06, 0))
+    return induk(g.isi, p, (0, 0, 0), s)
+def _istana_runtuh(p, s=1):
+    """Istana yang sama setelah berkali-kali kena ombak: tinggal gundukan dengan sisa menara yang membulat."""
+    def f(u, v):
+        x, y = 5.6 * v * cos(2 * pi * u), 4.3 * v * sin(2 * pi * u); q = x * x / 11.5 + y * y / 6.4; z = 1.35 * math.exp(-q ** 1.5) + .34 * math.exp(-(q / 2.0) ** 3) - .5 * max(0, v - .86) / .14
+        for i, (a, b) in enumerate(MENARA): z += (.95, .55, .7, .85)[i] * math.exp(-(((x - a) ** 2 + (y - b) ** 2) / .75) ** 1.4)
+        z += 1.35 * math.exp(-(((x - .15) ** 2 + (y - .3) ** 2) / 1.25) ** 1.3); return x, y, z + .16 * min(1, z) * noise.noise(Vector((x * 1.1, y * 1.1, 3))) + .05 * min(1, z) * noise.noise(Vector((x * 4, y * 4, 7)))
+    with Kumpul() as g: lembar(f, 300, 150, _pasir_istana()); _bendera((1.6, -3.0, .5), (0, 1.36, -.45)); [bola(r, (x, y, r * .5), _pasir_istana(), (1.2, 1, .8), 24, goyang=.4) for x, y, r in ((-3.9, -2.5, .34), (-1.2, -3.0, .26), (3.9, -1.9, .3), (4.4, .2, .22), (-4.6, -.6, .24))]
+    return induk(g.isi, p, (0, 0, 0), s)
+def f11t_istana_pasir():
+    """Istana pasir yang sama, sebelum dan sesudah kena ombak."""
+    from adegan_hayati import _laut, _gunung
+    from adegan_energi import _awan
+    pantai = mat('pasir pantai istana', '#ecd3a0', .95, benjol=.4, frek=30, jarak=.03, ragam=.2, gelap='#dcbf86', frek2=.7); lembar(lambda u, v: (-32 + 64 * u, -14 + 27 * v, .05 * noise.noise(Vector((u * 26, v * 12, 1))) - .02 * max(0, v * 27 - 14) ** 1.5), 200, 90, pantai); _laut('#3f9fc6', 12, -.34); _gunung(-24, 95, 34, 11, '#8fb0b8', -1, 4); _awan(17, 60, 21, 4.4, '#ffffff', 3); _awan(-15, 64, 24, 3.6, '#ffffff', 6)
+    tepi = lambda x: 9.4 - 13.4 / (1 + math.exp(-(x - 1.2) * 2.2)) + .5 * noise.noise(Vector((x * .55, 2, 1))) + .22 * noise.noise(Vector((x * 1.7, 5, 1))); X = [-32 + 64 * i / 260 for i in range(261)]
+    lembar(lambda u, v: (-32 + 64 * u, tepi(-32 + 64 * u) + (14 - tepi(-32 + 64 * u)) * v, .16 + .03 * noise.noise(Vector((u * 40, v * 14, 2)))), 260, 40, mat('air ombak', '#7cc6dd', .08, lapis=1, alfa=.72, benjol=.35, frek=2.2, jarak=.05)); b = mat('buih ombak', '#ffffff', .85, benjol=.8, frek=9, jarak=.05); a = random.Random(3)
+    pipa([(x, tepi(x), .15) for x in X], .15, b, ujung=lambda q: .8 + .5 * noise.noise(Vector((q * 60, 0, 0)))); [bola(a.uniform(.1, .26), (x + a.uniform(-.2, .2), tepi(x) + a.uniform(.1, 1.0), .16), b, (1.8, 1, .4), 16, goyang=.4) for x in [-14 + 34 * i / 130 for i in range(130)]]
+    _istana_pasir((-5.9, -.4, 0), 1.06); _istana_runtuh((6.6, .3, .04), 1.06); r = mat('ember mainan', '#d9493a', .35, lapis=.6)
+    with Kumpul() as g: bubut([(0, 0), (.95, 0), (1.25, 2.1), (1.38, 2.12), (1.38, 2.28), (1.2, 2.28), (.88, .12), (0, .12)], r, sudut=35); pipa([(1.3 * cos(pi * i / 16), .3 + .9 * sin(pi * i / 16), 2.1 - .55 * sin(pi * i / 16)) for i in range(17)], .06, mat('gagang ember', '#f5f6f8', .4))
+    induk(g.isi, (-11.9, -4.3, 1.0), (1.42, .1, .75), .8); _siang((.5, .55, -.62), 3.2, .8); kamera((0, -24.0, 10.2), (0, .6, 2.55), 32); return dict(terang=.04)
