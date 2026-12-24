@@ -47,4 +47,40 @@
     tandai(1); gambar();
   });
   misi('timba', {naik: k => !k.F && k.v > 0, henti: k => !k.F && k.pernah && k.v === 0 && !k.ujung, turun: k => !k.F && k.v < 0});
+
+  /* ---------- 2. gaya apa saja yang bekerja pada satu benda ---------- */
+  buat('diagram', isi => {
+    // kunci gaya: [nama di pilihan, lambang, warna]; tiap benda punya gaya yang benar, letak panahnya, dan alasan untuk pilihan yang salah
+    const GAYA = {w: ['Berat', 'w', JINGGA], N: ['Gaya normal', 'N', BIRU], T: ['Tegangan tali', 'T', BIRU], f: ['Gaya gesek', 'f', JINGGA], F: ['Dorongan tangan', 'F', BIRU]};
+    const BENDA = [
+      {nama: 'Bola', kunci: 'bola', benar: 'w', pusat: [216, 84], r: 16, kata: 'Setelah lepas, <b>hanya berat</b> yang bekerja. Bola masih naik karena kelembamannya.', salah: {N: 'Tidak ada permukaan yang menyentuh bola.', T: 'Tidak ada tali yang terikat ke bola.', f: 'Bola tidak menyentuh permukaan apa pun, jadi tidak ada gesekan.', F: 'Tangan sudah tidak menyentuh bola. Yang membuatnya masih naik adalah kelembamannya.'}},
+      {nama: 'Lampu', kunci: 'lampu', benar: 'wT', pusat: [180, 116], r: 30, kata: 'Kabel menarik ke atas <b>sebesar berat lampu</b>, jadi lampu tetap diam.', salah: {N: 'Lampu tidak menekan permukaan apa pun.', f: 'Tidak ada permukaan yang bergesekan dengan lampu.', F: 'Tidak ada tangan yang mendorong lampu.'}},
+      {nama: 'Buku', kunci: 'buku', benar: 'wN', pusat: [180, 122], r: 14, kata: 'Meja mendorong ke atas <b>sebesar berat buku</b>, jadi buku tetap diam.', salah: {T: 'Tidak ada tali yang terikat ke buku.', f: 'Buku diam dan tidak ditarik ke samping, jadi tidak ada gesekan.', F: 'Tidak ada tangan yang mendorong buku.'}},
+      {nama: 'Peti', kunci: 'peti', benar: 'wNTf', pusat: [120, 153], r: 36, kata: 'Ada <b>empat gaya</b>. Gaya normalnya lebih kecil daripada berat, karena tali ikut menarik ke atas.', salah: {F: 'Yang menarik peti adalah tali. Tangan hanya menyentuh tali.'}},
+    ];
+    // panah yang benar untuk tiap benda: [x1, y1, x2, y2, x label, y label]
+    const PANAH = [
+      {w: [216, 84, 216, 150, 232, 146]},
+      {w: [180, 116, 180, 182, 196, 180], T: [180, 90, 180, 24, 196, 40]},
+      {w: [180, 122, 180, 188, 196, 186], N: [180, 122, 180, 56, 196, 66]},
+      {w: [120, 153, 120, 216, 136, 212], N: [120, 117, 120, 72, 98, 82], T: [155, 158, 207, 128, 196, 118], f: [85, 180, 40, 180, 44, 168]},
+    ];
+    let n = 0; const pilih = BENDA.map(() => new Set()); let salah = '';
+    const tandai = segmen(isi, 'Benda', BENDA.map(x => x.nama), i => { n = i; salah = ''; gambar(); });
+    const s = bidang(isi, 220, 'Gambar bendanya, dengan panah gaya yang kamu pilih.'); s.style.marginTop = '12px';
+    const [dasar, atas] = lapis(s, BENDA.map(b => `<image href="${GAMBAR}diagram-${b.kunci}.webp" width="360" height="220"/>`).join('')), foto = [...dasar.children];
+    const baris = el(`<div class="deret">${Object.entries(GAYA).map(([k, x]) => `<label class="saklar"><input type="checkbox" value="${k}"> <span>${x[0]}</span></label>`).join('')}</div>`); isi.appendChild(baris);
+    const kotak = [...baris.querySelectorAll('input')], kabar = el('<div class="kabar" aria-live="polite"></div>'); isi.appendChild(kabar);
+    kotak.forEach(c => { c.onchange = () => { c.checked ? pilih[n].add(c.value) : pilih[n].delete(c.value); salah = c.checked && !BENDA[n].benar.includes(c.value) ? c.value : ''; gambar(); }; });
+    function gambar(){
+      const b = BENDA[n], P = PANAH[n], ada = pilih[n], keliru = [...ada].filter(k => !b.benar.includes(k)), kurang = [...b.benar].filter(k => !ada.has(k)).length; let o = '';
+      foto.forEach((e, i) => { e.style.display = i === n ? '' : 'none'; }); kotak.forEach(c => { c.checked = ada.has(c.value); });
+      for(const k of ada) if(P[k]){ const [a, c, d, e, x, y] = P[k]; o += panahTepi(a, c, d, e, GAYA[k][2]) + `<text x="${x}" y="${y}" font-size="16" font-weight="700" font-style="italic" fill="var(--ink)" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">${GAYA[k][1]}</text>`; }
+      atas.innerHTML = o; const lengkap = !keliru.length && !kurang, sebab = keliru.length ? b.salah[keliru.includes(salah) ? salah : keliru[0]] : '';
+      kabar.innerHTML = sebab ? `<b>${GAYA[keliru.includes(salah) ? salah : keliru[0]][0]} tidak ada di sini.</b> ${sebab}` : lengkap ? b.kata : ada.size ? 'Sejauh ini tepat, tetapi <b>masih ada gaya yang kurang</b>.' : `Gaya apa saja yang bekerja pada ${b.nama.toLowerCase()}?`;
+      lapor(isi, {benda: b.kunci, lengkap});
+    }
+    tandai(0); gambar();
+  });
+  misi('diagram', {bola: k => k.lengkap && k.benda === 'bola', lampu: k => k.lengkap && k.benda === 'lampu', peti: k => k.lengkap && k.benda === 'peti'});
 })();

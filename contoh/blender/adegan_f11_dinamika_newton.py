@@ -53,3 +53,54 @@ def f11din_dinding_sumur():
     for j in range(-1, 5):
         for i in range(-1, 3): kubus((1.92, .5, 1.44), (-2.0 + 2.05 * i + (1.02 if j % 2 else 0), .2, -2.4 + 1.6 * j), random.Random(j % 4 * 10 + i).choice(b), .1)
     return _selesai(6.4, 0)
+
+# ---------- pelajaran 2: diagram gaya ----------
+def _kucing(p, s=1, putar=0, w='#e39a4e', belang='#c0742c'):
+    """Kucing duduk menghadap kanan, tingginya 1,9 satuan pada skala 1."""
+    from fauna import _mata
+    with Kumpul() as g:
+        m = mat('bulu kucing ' + w, w, .85, benjol=.3, frek=26, ragam=.35, gelap=belang, frek2=2.2); lebur([((-.42, 0, .46), (.12, 0, .88), .44, .33), ((.12, 0, .88), (.34, 0, 1.24), .30, .2), ((.36, 0, 1.38), (.44, 0, 1.36), .30, .27), ((.58, 0, 1.28), (.66, 0, 1.27), .14, .11)] + pasang([((.26, .15, .72), (.36, .16, .1), .14, .11), ((.36, .16, .09), (.5, .16, .08), .11, .09), ((-.4, .28, .38), (-.02, .33, .13), .27, .14), ((-.02, .33, .1), (.16, .33, .09), .12, .1)]), m, .035)
+        for q in (-1, 1): antara((.34, q * .17, 1.56), (.30, q * .22, 1.90), .13, m, .015); _mata((.665, q * .115, 1.42), .042, '#2f7d4a')
+        pipa([(-.78, 0, .3), (-1.15, -.1, .16), (-1.35, -.35, .14), (-1.2, -.62, .16), (-.85, -.72, .17)], .095, m, ujung=lambda q: 1 - .35 * q); bola(.045, (.775, 0, 1.31), mat('hidung kucing', '#c65a5a', .4)); k = mat('kumis', '#fff6e6', .5); [antara((.7, q * .07, 1.25), (.78, q * .42, 1.25 + a), .008, k) for q in (-1, 1) for a in (-.05, .06)]
+    return induk(g.isi, p, (0, 0, putar), s)
+def _ruang(dinding='#e9e4da', lantai=('#c89a66', '#9a6f42'), y=5, tinggi=12):
+    """Kamar: lantai papan, dinding belakang di y, dan plin. Lampunya ikut dipasang."""
+    k = [kayu(f'papan kamar {i}', campur(lantai[0], w, .1), lantai[1], .7, 'X', .4, .3) for i, w in enumerate(('#ffffff', '#000000', lantai[0]))]; a = random.Random(5)
+    for j in range(int((y + 9) / 1.1)):
+        x = -17 - a.uniform(0, 3)
+        while x < 17: w = a.uniform(4, 7); kubus((w - .03, 1.08, .2), (x + w / 2, y - .55 - 1.1 * j, -.1), a.choice(k), .025); x += w
+    kubus((44, .3, tinggi), (0, y + .15, tinggi / 2), mat('dinding kamar ' + dinding, dinding, .9, benjol=.08, frek=8), 0); kubus((44, .16, .5), (0, y - .04, .25), mat('plin', '#f7f4ee', .5), .04)
+    langit([(-1, '#c2b29c'), (0, '#f6efe4'), (1, '#e9f0fb')], .6); lampu((-7, -7, 10), 1100, 4, '#fff0da', (0, 0, 2)); lampu((8, -6, 8), 420, 4, '#dce8ff', (2, 1, 2))
+def _lampu_gantung(x, y, z, s=1, w='#f0a02e', atas=30):
+    """Lampu gantung; puncak kapnya di z, kabelnya naik ke z = atas."""
+    m = mat('kap lampu ' + w, w, .4, lapis=.5); bubut([(.12, 0), (.2, -.05), (1.0, -.95), (1.04, -1.05), (.98, -1.05), (.16, -.14), (.12, -.1)], m, (x, y, z), rot=(0, 0, 0)).scale = (s,) * 3; bola(.3 * s, (x, y, z - .78 * s), pijar('bohlam', '#fff0c0', 1.6), (1, 1, 1.15)); antara((x, y, z - .05), (x, y, atas), .035 * s, mat('kabel', '#2b2f38', .6)); silinder(.14 * s, .22 * s, (x, y, z - .08 * s), mat('dudukan', '#39404c', .4), .03)
+LEMPAR = dict(leher=(-.05, 2.0), tunduk=-.02, siku=((.75, 1.95), (.75, 1.95)), tangan=((1.15, 2.85), (1.15, 2.85)), lutut=((.12, -1.05), (-.12, -1.05)), kaki=((.1, -2.1), (-.3, -2.1)))
+def f11din_ruang():
+    """Tiga benda di satu kamar: bola yang baru dilempar, lampu gantung, dan buku di meja; kucing menonton."""
+    _ruang('#e4ebe6'); _anak(-3.6, .4, 0, .82, -.35, dict(LEMPAR), baju='#d9534a', celana='#33415c', rambut='#2a1d18', kuncir=True); bola_kaki(.46, (-2.35, .1, 5.35), .4); _lampu_gantung(1.2, .6, 6.35, 1.25)
+    m = kayu('meja kamar', '#c48e58', '#8a5b2f', .7, 'X', .4, .4); kubus((4.6, 2.2, .22), (5.0, 1.2, 2.35), m, .06); [kubus((.24, .24, 2.3), (x, y, 1.15), m, .03) for x in (2.95, 7.05) for y in (.35, 2.05)]
+    [buku((4.6 + .06 * i, 1.0, 2.46 + .32 * i), (1.75 - .1 * i, 1.25, .30), w, .12 - .14 * i) for i, w in enumerate(('#2f62d9', '#c8463c', '#37a06b'))]; _kucing((.2, 1.6, 0), 1.0, -.35); lempeng([(3.0 * cos(2 * pi * i / 64), 1.7 * sin(2 * pi * i / 64)) for i in range(64)], .06, mat('karpet kamar', '#7fa7c9', .95, benjol=.6, frek=30), (-1.6, .6, .03), tumpul=.02)
+    kubus((3.4, .16, 2.5), (5.4, 4.9, 6.2), mat('bingkai gambar', '#8a5b2f', .5), .05); kubus((3.0, .1, 2.1), (5.4, 4.82, 6.2), mat('kertas gambar', '#f6efdc', .9), 0); bola(.5, (4.6, 4.8, 6.6), mat('matahari gambar', '#f0b030', .8), (1, .06, 1)); lempeng([(-1.5, -.9), (1.5, -.9), (1.5, -.3), (.6, .35), (-.1, -.25), (-.7, .2), (-1.5, -.45)], .03, mat('bukit gambar', '#6fa65a', .9), (5.4, 4.74, 6.05), (pi / 2, 0, 0), tumpul=.005)
+    kamera((.9, -13.8, 4.7), (.9, 0, 3.55), 36); return dict(terang=.05)
+def f11din_d_bola():
+    """Bola di udara untuk alat diagram, 360 x 220; pusat bola di (216, 84)."""
+    H = 220; z = _di(0, 200, H)[1]; papan_lantai(-17.2, 17.2, z, .5, 3.2); a, b = _di(216, 84, H); bola_kaki(1.55, (a, 0, b), .5); _anak(-7.2, 0, z, 1.62, -.15, dict(LEMPAR), baju='#d9534a', celana='#33415c', kuncir=True); return _selesai(36, 6)
+def f11din_d_lampu():
+    """Lampu gantung untuk alat diagram, 360 x 220; ujung kabelnya di (180, 92)."""
+    H = 220; _lampu_gantung(0, 0, _di(0, 92, H)[1], 3.3, atas=_di(0, 14, H)[1]); kubus((14, 3, .9), (0, 0, _di(0, 10, H)[1]), mat('langit-langit', '#cfd6e2', .8), .1); return _selesai(36, 4)
+def _buku_rebah(x, y, z, l=8.6, d=5, t=2.6, w='#2f62d9'):
+    """Buku tebal rebah, punggungnya di kiri; alasnya di z."""
+    c = mat('sampul ' + w, w, .4, lapis=.4); kubus((l - .35, d - .3, t - .5), (x + .12, y, z + t / 2), mat('halaman buku', '#f4ecd8', .9, benjol=.5, frek=30), .04); [kubus((l, d, .26), (x, y, z + q), c, .08) for q in (.13, t - .13)]; kubus((.3, d, t), (x - l / 2 + .12, y, z + t / 2), c, .1)
+def f11din_d_buku():
+    """Buku di atas meja untuk alat diagram, 360 x 220; pusat bukunya di (180, 122), permukaan mejanya di y = 135."""
+    H = 220; z = _di(0, 135, H)[1]; m = kayu('meja diagram', '#c48e58', '#8a5b2f', .5, 'X', .4, .4); kubus((23, 6, .9), (0, 0, z - .45), m, .12); [kubus((1.1, 1.1, 7), (x, y, z - 4.2), m, .08) for x in (-10, 10) for y in (-2, 2)]; _buku_rebah(0, 0, z); return _selesai(36, 5)
+def f11din_d_peti():
+    """Peti ditarik tali miring untuk alat diagram, 360 x 220; pusat petinya di (120, 153), talinya dari (155, 158) naik 30 derajat."""
+    H = 220; z = _di(0, 188, H)[1]; papan_lantai(-17.2, 17.2, z, .6, 5); x = _di(120, 0, H)[0]; peti(x, z, 7); a, b = _di(155, 158, H); L = 10.3; p = (a + L * cos(rad(30)), -.9, b + L * sin(rad(30))); antara((a, -.9, b), p, .16, mat('tali tarik', '#d8bd8a', .9, benjol=.8, frek=9, jarak=.05)); cincin(a - .1, -.9, b, .42, .12, _baja())
+    _anak(p[0] + 3.35, 0, z, 1.95, 0, dict(leher=(-.75, 1.88), tunduk=-.05, siku=((.35, 1.25), (.35, 1.25)), tangan=((1.55, 1.52), (1.75, 1.6)), lutut=((.75, -.8), (-.15, -1.0)), kaki=((1.35, -1.95), (-.2, -2.05))), arah=-1, baju='#37a06b', celana='#33415c'); return _selesai(36, 8)
+def f11din_papan_nama():
+    """Papan nama kedai kopi untuk papan-nama.svg, 360 x 170: digantung dua tali di x = 60 dan 120, tengah papannya di (90, 104)."""
+    H = 170; Z = lambda y: _di(0, y, H)[1]; X = lambda x: _di(x, 0, H)[0]; kubus((13.6, 1.0, .9), (X(90), 0, Z(18)), kayu('palang papan', '#8a5b2f', '#5d3a1c', .8, 'X', .5, .3), .1); t = mat('tali papan', '#d8bd8a', .9, benjol=.8, frek=9, jarak=.05)
+    for x in (60, 120): antara((X(x), 0, Z(20)), (X(x), 0, Z(80)), .13, t); cincin(X(x), 0, Z(82), .26, .08, _baja())
+    kubus((9.6, .6, 4.6), (X(90), 0, Z(106)), kayu('papan nama', '#d9a566', '#a8743c', .7, 'X', .5, .3), .22); kubus((8.8, .1, 3.8), (X(90), -.32, Z(106)), mat('cat papan', '#2f6f62', .6), .12); c = mat('gambar cangkir', '#fbf3e2', .6)
+    profil([(-1.15, .75), (1.15, .75), (.8, -.9), (-.8, -.9)], .12, c, -.42, .05); kol.objects[-1].location = (X(88), 0, Z(108)); cincin(X(88) + 1.15, -.42, Z(107), .5, .1, c); kubus((3.0, .12, .16), (X(88), -.42, Z(120)), c, .04); [pipa([(X(88) + d + .16 * sin(q * 1.1), -.42, Z(98) + .2 * q) for q in range(7)], .06, c) for d in (-.45, .15, .7)]; return _selesai(36, 4)
