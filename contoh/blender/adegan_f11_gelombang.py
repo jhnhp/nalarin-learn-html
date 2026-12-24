@@ -189,6 +189,20 @@ def _bambu(p, q, r, n=0, w=('#e2c078', '#c79a4c'), lubang=()):
         for i in range(n): pipa([(r * 1.01 * cos(a), r * 1.01 * sin(a), d.length * (i + .7) / (n + .4)) for a in [2 * pi * j / 28 for j in range(28)]], r * .09, mat('ruas bambu', '#a87b3a', .5), siklik=True)
         for u in lubang: silinder(r * .3, .02, (0, -r * 1.0, d.length * u), mat('dalam bambu', '#3a2a16', .9), 0, (pi / 2, 0, 0))
     return induk(g.isi, p, d.to_track_quat('Z', 'X').to_euler())
+def f11gel_sasando():
+    """Sasando dari Pulau Rote: dawai mengelilingi tabung bambu, diganjal kayu, dengan mangkuk daun lontar di belakangnya."""
+    lontar, ganjal, baja, tua = mat('daun lontar', '#dcb877', .8, benjol=.25, frek=30, ragam=.15, gelap='#b98d4c'), mat('ganjal sasando', '#2b1c14', .4, lapis=.4), _logam('#e9edf4', .18), kayu('kayu sasando', '#7a4a28', '#4f2e18', .5, 'Z', .35, .5); Z = 4.0
+    def daun(u, v):
+        a, q = 2 * pi * u, .04 + 1.62 * v; lipat = .5 + .5 * cos(a * 34); r = 3.25 * sin(q) * (1 + .05 * lipat * v) + .32 * v ** 6 * lipat
+        return r * cos(a) * 1.04, 2.45 * cos(q) + .35 + .20 * lipat * v, Z + r * sin(a) * 1.08
+    lembar(daun, 272, 26, lontar, tebal=.05); pipa([(3.36 * cos(a), .42, Z + 3.48 * sin(a)) for a in [2 * pi * i / 80 for i in range(80)]], .07, mat('anyaman tepi', '#a87b3a', .8), siklik=True)
+    _bambu((0, 0, .9), (0, 0, 7.2), .46, 1); silinder(.56, .55, (0, 0, 7.1), tua, .08); silinder(.60, .55, (0, 0, .75), tua, .08); a = random.Random(5)
+    for i in range(17):
+        t = -pi / 2 + (i - 8) * .19; zw = 2.2 + 3.5 * (.5 + .5 * sin(i * .72 + .4)) ; f = lambda r, z: (r * cos(t), r * sin(t), z); pipa([f(.49, 7.0), f(.62, zw + 1.0 if zw < 5 else zw), f(.49, 1.1)], .017, baja, jenis='POLY')
+        with Kumpul() as g: profil([(-.16, 0), (.16, 0), (.04, .20), (-.04, .20)], .13, ganjal, 0, .02)
+        induk(g.isi, f(.43, zw + 1.0 if zw < 5 else zw), (0, 0, t + pi / 2)); bola(.05, f(.60, 7.12), baja, seg=12)
+    kubus((40, 24, .3), (0, 5, -.15), kayu('meja sasando', '#8a5a34', '#5d3a20', .5, 'X', .4, .5), .02); silinder(1.15, .5, (0, .3, .24), tua, .1); kubus((60, .2, 20), (0, 9, 8), mat('dinding sasando', '#2f7480', .9), 0)
+    langit([(-1, '#6b5a4a'), (0, '#cfe0e6'), (1, '#f4f7fb')], .4); lampu((-5, -7, 9), 760, 4, '#ffe6bd', (0, .5, 4)); lampu((6, -5, 6), 200, 3, '#cfe0ff', (0, 1, 4)); lampu((0, 6, 9), 260, 4, '#ffd9a0', (0, 2, 5)); kamera((1.9, -14.6, 5.6), (0, .5, 3.95), 42); return dict(terang=.05)
 def f11gel_suling():
     """Tiga suling bambu yang panjangnya berbeda di atas kain, dan sebuah seruling Pan dari tabung-tabung bambu."""
     for i, (L, y) in enumerate(((9.4, -2.7), (7.3, -1.35), (5.5, -.05))):

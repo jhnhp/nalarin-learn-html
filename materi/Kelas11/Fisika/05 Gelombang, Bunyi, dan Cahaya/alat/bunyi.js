@@ -16,6 +16,24 @@
   const kabar = isi => { const k = el('<div class="kabar" aria-live="polite"></div>'); isi.appendChild(k); let lama = ''; return (t, jenis = '') => { if(t + jenis === lama) return; lama = t + jenis; k.className = 'kabar ' + jenis; k.innerHTML = rapat(t); }; };
   const kendali = isi => { const k = el('<div class="geser"></div>'); isi.appendChild(k); return k; };
   const deret = (isi, daftar) => { const d = el('<div class="deret"></div>'); isi.appendChild(d); return daftar.map(([t, fn]) => { const b = el(`<button type="button" class="btn sm">${t}</button>`); b.onclick = () => fn(b); d.appendChild(b); return b; }); };
+  // gerak terus-menerus: fn(detik sejak gambar sebelumnya). Berhenti di luar layar, dan mulai diam kalau siswa memilih gerak yang dikurangi.
+  function jalan(isi, wadah, fn){
+    let hidup = !matchMedia('(prefers-reduced-motion: reduce)').matches, tampak = false, lalu = 0, nomor = 0; const b = el('<button type="button" class="btn sm"></button>');
+    const minta = () => { if(!nomor && hidup && tampak && !document.hidden) nomor = requestAnimationFrame(kini => { nomor = 0; const dt = Math.min(.05, (kini - lalu) / 1000); lalu = kini; fn(dt); minta(); }); }, mulai = () => { lalu = performance.now(); minta(); }, nama = () => { b.textContent = hidup ? 'Jeda' : 'Jalankan'; };
+    b.onclick = () => { hidup = !hidup; nama(); mulai(); }; nama(); wadah.appendChild(b); new IntersectionObserver(([x]) => { tampak = x.isIntersecting; if(tampak) mulai(); }).observe(isi); document.addEventListener('visibilitychange', mulai);
+  }
+
+  /* bunyi dari Web Audio. Tombolnya hanya dipasang kalau perambannya bisa, volumenya dibatasi, dan hanya satu bunyi yang terdengar pada satu saat. */
+  const AC = window.AudioContext || window.webkitAudioContext; let ac = null, diam = () => {};
+  // susun(ac, tujuan, awal) memasang sumber bunyinya dan mengembalikan daftar yang harus dihentikan
+  function bunyikan(susun, lama, keras = .16){
+    diam(); ac ??= new AC(); if(ac.state === 'suspended') ac.resume(); const g = ac.createGain(), t = ac.currentTime + .04; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(keras, t + .015); g.gain.setValueAtTime(keras, t + lama - .12); g.gain.linearRampToValueAtTime(0, t + lama); g.connect(ac.destination);
+    const sumber = susun(ac, g, t); sumber.forEach(o => { o.start(t); o.stop(t + lama + .02); }); let hidup = true; const ini = diam = () => { if(!hidup) return; hidup = false; g.gain.cancelScheduledValues(0); g.gain.setTargetAtTime(0, ac.currentTime, .015); setTimeout(() => g.disconnect(), 120); }; setTimeout(() => { hidup = false; if(diam === ini) diam = () => {}; }, lama * 1000 + 200);
+  }
+  // satu nada dari beberapa getaran sinus; bagian: [kelipatan frekuensi, kuat, lama meluruh dalam detik atau 0]
+  const nada = (f, bagian) => (ac, g, t) => { const jumlah = bagian.reduce((a, b) => a + b[1], 0); return bagian.filter(([n]) => n * f < 9000).map(([n, k, l]) => { const o = ac.createOscillator(), v = ac.createGain(); o.frequency.value = n * f; v.gain.setValueAtTime(k / jumlah, t); if(l) v.gain.setTargetAtTime(0, t, l); o.connect(v).connect(g); return o; }); };
+  const PETIK = [1, 2, 3, 4, 5, 6, 7, 8].map(n => [n, 1 / n, .9 / n ** .7]), TIUP = [[1, 1, 0], [2, .22, 0], [3, .1, 0]];
+  const dengarkan = (wadah, fn, kata = 'Dengarkan') => { if(!AC) return; const b = el(`<button type="button" class="btn sm">${kata}</button>`); b.onclick = fn; wadah.appendChild(b); return b; };
 
   /* ---------- 6. mencari retak dengan gema; balok 30 x 12 cm, 10 satuan = 1 cm. Layarnya 0 sampai 130 mikrodetik. ---------- */
   buat('cari-retak', isi => {
@@ -62,4 +80,22 @@
     jenis(0); ubah();
   });
   misi('cari-retak', {letak: k => k.letak && k.bahan === 0, bor: k => k.besi, plastik: k => k.plastik});
+
+  /* ---------- 7. satu dawai gitar 80 cm, 1,25 g setiap meter; 3,15 satuan = 1 cm. Tegangan 2k² N memberi cepat rambat 40k m/s. ---------- */
+  buat('dawai', isi => {
+    const XJ = 288, C = 3.15, Y = 71, s = bidang(isi, 186, 'Gitar dilihat dari atas dengan satu dawai yang bergetar di antara capo dan jembatan'), angka = hasil(isi, ['Cepat rambat', 'Frekuensi']), k = kendali(isi), kata = kabar(isi); let fase = .25;
+    const L = geser(k, 'Panjang dawai', [20, 80, 5, 80], v => v + ' cm', () => ubah()), F = geser(k, 'Tegangan', [4, 8, 1, 4], v => 2 * v * v + ' N', () => ubah()), n = geser(k, 'Banyak perut', [1, 4, 1, 1], v => v, () => ubah()), f = () => n.v * 40 * F.v / (2 * L.v / 100);
+    s.innerHTML = gambar('gitar-atas', 0, 6, 360, 130) + '<g></g>'; const atas = s.lastChild;
+    function gambarkan(){
+      const x0 = XJ - L.v * C, bentuk = x => 21 * Math.sin(Math.PI * n.v * (x - x0) / (XJ - x0)), q = Math.cos(TAU * fase); let o = '';
+      for(const u of [1, -1]) o += `<path d="${lintas(x0, XJ, x => Y + u * bentuk(x))}" fill="none" stroke="#fff" stroke-width="1.8" stroke-opacity=".75"/>`;
+      o += `<path d="M36 ${Y}H${r1(x0)}" stroke="#fff" stroke-width="3" stroke-opacity=".9"/><path d="${lintas(x0, XJ, x => Y - q * bentuk(x))}" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>` + kurva(x0, XJ, x => Y - q * bentuk(x), U, 4.4);
+      for(let i = 1; i < n.v; i++) o += bulat(x0 + i * (XJ - x0) / n.v, Y, '#1d2536', 5);
+      if(L.v < 80) o += `<rect x="${r1(x0 - 9)}" y="${Y - 31}" width="10" height="62" rx="5" fill="#1d2536"/><rect x="${r1(x0 - 9)}" y="${Y - 40}" width="10" height="14" rx="4" fill="#f5b82e"/>`;
+      o += `<path d="M${r1(x0)} 142v18M${XJ} 142v18" stroke="${SAMAR}" stroke-width="2"/>` + panah((x0 + XJ) / 2, 151, x0 + 2, 151, INK, 2.6) + panah((x0 + XJ) / 2, 151, XJ - 2, 151, INK, 2.6) + teks((x0 + XJ) / 2, 176, 'L = ' + L.v + ' cm', INK, 'middle', 15); atas.innerHTML = o;
+    }
+    function ubah(){ gambarkan(); const N = n.v, b = 2 * L.v / N; angka(40 * F.v + ' m/s', (sama(+f().toFixed(0), f()) ? '' : '≈ ') + tulis(f(), 0) + ' Hz'); kata(`<b>${N > 1 ? 'Nada atas ke-' + (N - 1) : 'Nada dasar'}</b>, ${N} perut.<br>λ = 2 × ${L.v}${N > 1 ? ' ÷ ' + N : ''} ${sama(+b.toFixed(1), b) ? '=' : '≈'} ${desimal(b, 1)} cm`); lapor(isi, {L: L.v, F: 2 * F.v * F.v, n: N, f: f()}); }
+    const d = el('<div class="deret"></div>'); isi.appendChild(d); dengarkan(d, () => bunyikan(nada(f(), PETIK), 2.4, .2)); ubah(); jalan(isi, d, dt => { fase += dt * (.5 + f() / 260); gambarkan(); });
+  });
+  misi('dawai', {pendek: k => k.n === 1 && k.F === 32 && sama(k.f, 200), tegang: k => k.n === 1 && k.L === 80 && sama(k.f, 200), perut: k => k.L === 80 && k.F === 32 && k.n === 3});
 })();

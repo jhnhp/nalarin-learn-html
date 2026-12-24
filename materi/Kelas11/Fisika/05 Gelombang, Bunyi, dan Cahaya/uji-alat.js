@@ -6,4 +6,5 @@ module.exports = {
   'persamaan-gelombang-berjalan': {rakit: `geser(2,1);await harap('k = π','panjang');geser(1,3);geser(2,2);await harap('1,5 m/s ke kanan','laju');tombol('ωt +');geser(0,5);await harap('ke kiri setinggi mungkin','kiri');`},
   'gelombang-stasioner-tegak': {pantul: `geser(1,30);await harap('30 cm','simpul');geser(1,45);await harap('45 cm','perut');tombol('Ujung bebas');geser(0,80);geser(1,20);await harap('ujung bebas 20 cm','bebas');`},
   'gelombang-bunyi-cepat-rambat': {'cari-retak': `geser(0,19);await harap('di atas retak besi','letak');geser(1,5);tombol('Bor di sini');await harap('bor 5 cm','bor');tombol('Balok plastik');geser(0,9);geser(1,4);tombol('Bor di sini');await harap('bor plastik 4 cm','plastik');`},
+  'dawai': {dawai: `geser(0,40);await harap('dipendekkan ke 40 cm','pendek');geser(0,80);geser(1,8);await harap('dikencangkan ke 128 N','tegang');geser(1,4);geser(2,3);await harap('tiga perut','perut');`},
 };
