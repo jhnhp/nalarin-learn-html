@@ -104,3 +104,88 @@ def f11din_papan_nama():
     for x in (60, 120): antara((X(x), 0, Z(20)), (X(x), 0, Z(80)), .13, t); cincin(X(x), 0, Z(82), .26, .08, _baja())
     kubus((9.6, .6, 4.6), (X(90), 0, Z(106)), kayu('papan nama', '#d9a566', '#a8743c', .7, 'X', .5, .3), .22); kubus((8.8, .1, 3.8), (X(90), -.32, Z(106)), mat('cat papan', '#2f6f62', .6), .12); c = mat('gambar cangkir', '#fbf3e2', .6)
     profil([(-1.15, .75), (1.15, .75), (.8, -.9), (-.8, -.9)], .12, c, -.42, .05); kol.objects[-1].location = (X(88), 0, Z(108)); cincin(X(88) + 1.15, -.42, Z(107), .5, .1, c); kubus((3.0, .12, .16), (X(88), -.42, Z(120)), c, .04); [pipa([(X(88) + d + .16 * sin(q * 1.1), -.42, Z(98) + .2 * q) for q in range(7)], .06, c) for d in (-.45, .15, .7)]; return _selesai(36, 4)
+
+# ---------- pelajaran 3: kapal peti kemas dan koper ----------
+def _laut_kapal(w='#2b7ba6', g='#1f6289'): lembar(lambda u, v: (-90 + 180 * u, -26 + 210 * v, .16 * noise.noise(Vector(((-90 + 180 * u) * .35, (-26 + 210 * v) * .6, 0))) + .07 * noise.noise(Vector(((-90 + 180 * u) * 1.3, (-26 + 210 * v) * 1.9, 4)))), 420, 420, mat('laut kapal', w, .14, lapis=.6, ragam=.25, gelap=g, frek=.3))
+def _kapal_kontainer():
+    """Kapal peti kemas menghadap kanan sepanjang 24 satuan, garis airnya di z = 0."""
+    r = random.Random(7); K = [mat('kontainer ' + w, w, .55, benjol=.25, frek=9) for w in ('#d2453a', '#2f62d9', '#37a06b', '#f0a02e', '#e8ecf2', '#2f9db3', '#8a5bd1', '#c9672e')]; P = [(-11.6, -1.7), (7.6, -1.8), (10.0, -1.2), (12.0, 0), (10.0, 1.2), (7.6, 1.8), (-11.6, 1.7)]
+    lempeng(P, 1.0, mat('lambung merah', '#a8352c', .5), (0, 0, .1), tumpul=.05); lempeng([(x * 1.012 + .1, y * 1.02) for x, y in P], 1.7, mat('lambung biru', '#234a86', .4, lapis=.4), (0, 0, 1.35), tumpul=.06); lempeng([(x * 1.02 + .15, y * 1.03) for x, y in P], .16, mat('garis putih', '#f3f4f7', .5), (0, 0, 2.2), tumpul=.02)
+    for i in range(14):
+        x = -9.4 + 1.24 * i + (1.75 if i > 2 else 0)
+        if x > 9.4: continue
+        t = 4 if 2 < i < 11 else 3 if i < 13 else 2
+        for k in range(t):
+            for y in (-1.2, -.4, .4, 1.2):
+                if abs(y) > 1 and x > 8.2: continue
+                kubus((1.16, .74, .62), (x, y, 2.62 + .65 * k), r.choice(K), .02)
+    a = mat('anjungan', '#f5f6f8', .5); kubus((1.1, 3.0, 3.9), (-5.6, 0, 4.1), a, .06); kubus((1.3, 3.6, .7), (-5.55, 0, 6.2), a, .06); kubus((1.34, 3.4, .32), (-5.5, 0, 6.3), mat('kaca anjungan', '#22344a', .1, lapis=1), .02); [kubus((.03, .3, .22), (-5.03, y, z), mat('kaca anjungan', '#22344a', .1, lapis=1), 0) for y in (-1, 0, 1) for z in (3.2, 3.9, 4.6, 5.3)]; silinder(.5, 1.7, (-7.0, 0, 5.2), mat('cerobong', '#d2453a', .5), .05); antara((-5.6, 0, 6.5), (-5.6, 0, 8.1), .06, a)
+def f11din_kapal():
+    """Kapal peti kemas raksasa melaju di laut; di dekatnya sebuah perahu nelayan kecil sebagai pembanding."""
+    _laut_kapal()
+    with Kumpul() as g: _kapal_kontainer(); [bola(r, (x, y, -.02), mat('buih', '#f4fafc', .8, benjol=.8, frek=4), (2.4, .7, .22), goyang=.3) for x, y, r in ((12.0, -.5, .5), (11.0, -1.3, .45), (9.6, -1.8, .4), (7.6, -2.05, .35), (-11.9, -1.2, .5), (-12.8, -.4, .6), (-13.9, .3, .6))]
+    induk(g.isi, (.6, 2.4, 0), (0, 0, -.32), .92)
+    with Kumpul() as g: lempeng([(-1.5, -.42), (.9, -.48), (1.7, 0), (.9, .48), (-1.5, .42)], .42, mat('perahu nelayan', '#f0a02e', .5), (0, 0, .2), tumpul=.08); lempeng([(-1.35, -.3), (.85, -.34), (1.4, 0), (.85, .34), (-1.35, .3)], .06, kayu('dek perahu', '#d9b07c', '#a8743c', 1, 'X'), (0, 0, .42), tumpul=.01); _anak(-.5, 0, .42, .21, 0, baju='#d9534a')
+    induk(g.isi, (-6.4, -6.6, .02), (0, 0, .35), .8); a = random.Random(3)
+    [bola(a.uniform(3, 6), (-60 + 15 * i + a.uniform(-4, 4), 120, a.uniform(17, 26)), pijar('awan laut', '#ffffff', .85), (2.6, 1, .42), 24, goyang=.25) for i in range(9)]; _siang((-.45, .6, -.62), 3.4); kamera((0, -22, 7.4), (.2, 0, 3.0), 34); return dict(terang=.1)
+def _koper(p, s=1):
+    with Kumpul() as g:
+        c, d, k = mat('koper', '#2f9db3', .4, lapis=.5), mat('koper tua', '#1f7285', .45, lapis=.4), mat('hitam koper', '#2b2f38', .5); kubus((4.0, 2.2, 5.2), (0, 0, 3.3), c, .5, seg=6); [kubus((4.06, 2.26, .22), (0, 0, z), d, .1) for z in (1.7, 2.75, 3.8, 4.85)]
+        [antara((1.25, y, 5.6), (1.95, y, 8.0), .11, _baja()) for y in (-.6, .6)]; antara((2.0, -.95, 8.1), (2.0, .95, 8.1), .24, k); [cakram(x, y, .42, .42, .4, k, .06) for x in (-1.4, 1.4) for y in (-.95, .6)]; [kubus((.5, .5, .5), (x, y, .85), k, .08) for x in (-1.4, 1.4) for y in (-.75, .75)]
+    return induk(g.isi, p, skala=s)
+def f11din_koper():
+    """Koper beroda untuk alat, 6 x 9 satuan; alas rodanya di z = 0, pegangannya di (2; 8,1)."""
+    _koper((0, 0, 0)); return _selesai(9, 6, (0, 0, 4.3))
+def f11din_lantai_bandara():
+    """Lantai mengilap untuk alat, 360 x 34; permukaannya di y = 17."""
+    a, b = mat('ubin bandara', '#dfe5ee', .15, lapis=.8), mat('ubin gelap', '#c3cddb', .15, lapis=.8); [kubus((2.36, 2.36, .5), (-16.8 + 2.4 * i, -1.0 + 2.4 * j, -.25), (a, b)[(i + j) % 2], .03) for i in range(15) for j in range(2)]; return _selesai(36, 8)
+def f11din_komponen():
+    """Koper di lantai untuk komponen.svg, 360 x 232; lantainya di y = 188, pegangannya di (138, 78)."""
+    H = 232; x, z = _di(110, 188, H); _koper((x, 0, z), 1.35); a, b = mat('ubin bandara', '#dfe5ee', .15, lapis=.8), mat('ubin gelap', '#c3cddb', .15, lapis=.8); [kubus((2.36, 2.36, .5), (-16.8 + 2.4 * i, -1.0 + 2.4 * j, z - .25), (a, b)[(i + j) % 2], .03) for i in range(9) for j in range(2)]; return _selesai(36, 6)
+
+# ---------- pelajaran 4: sapi, gerobak, dan kucing ----------
+def _roda_kayu(x, y, z, r=1.5):
+    k, b = kayu('roda kayu', '#a8713f', '#734822', 1, 'X', .5, .3), mat('besi roda', '#4c525e', .5, logam=.6); pipa([(x + (r - .12) * cos(2 * pi * i / 48), y, z + (r - .12) * sin(2 * pi * i / 48)) for i in range(48)], .15, k, siklik=True); pipa([(x + r * cos(2 * pi * i / 48), y, z + r * sin(2 * pi * i / 48)) for i in range(48)], .07, b, siklik=True)
+    [antara((x, y, z), (x + (r - .15) * cos(a), y, z + (r - .15) * sin(a)), .09, k) for a in [2 * pi * i / 10 for i in range(10)]]; cakram(x, y - .17, z, .3, .36, k, .05); cakram(x, y - .2, z, .12, .42, b, .02)
+def _gerobak_kayu(p, s=1, muatan=True):
+    """Gerobak dua roda; porosnya di x = 0, ujung batang tariknya di x = 5,6."""
+    with Kumpul() as g:
+        k, t = kayu('gerobak desa', '#b98149', '#7f5129', .8, 'X', .5, .2), kayu('gerobak tegak', '#a5703c', '#6d4521', .8, 'Z', .5, .2); [_roda_kayu(0, y, 1.55) for y in (-1.35, 1.35)]; antara((0, -1.6, 1.55), (0, 1.6, 1.55), .12, mat('poros gerobak', '#4c525e', .4, logam=.8)); kubus((5.4, 2.2, .18), (0, 0, 2.0), k, .04)
+        for y in (-1.1, 1.1): [kubus((5.4, .1, .26), (0, y, 2.35 + .38 * i), k, .03) for i in range(3)]; [kubus((.16, .14, 1.35), (x, y, 2.6), t, .03) for x in (-2.6, -.9, .9, 2.6)]
+        [kubus((.1, 2.2, .26), (-2.66, 0, 2.35 + .38 * i), k, .03) for i in range(3)]; [antara((2.2, y, 1.95), (5.6, y * .92, 2.35), .1, k) for y in (-.8, .8)]
+        if muatan: r = random.Random(4); [bola(.55, (-2.0 + .8 * i, -.55 + .55 * (j % 3), 2.65 + (.5 if j > 2 else 0)), mat('kelapa hijau', '#7fae4e', .6, ragam=.4, gelap='#5d8a36'), (1, 1, 1.12), 28, goyang=.05) for i in range(6) for j in range(3 if i in (0, 5) else 5)]
+    return induk(g.isi, p, skala=s)
+def _sapi(p, s=1, langkah=True):
+    from fauna import hewan
+    o, isi = hewan('sapi', p, s); return o
+def _pasangan(x, y, z, s=1):
+    """Pelana dan kuk di punggung sapi; tali tariknya tersambung ke batang gerobak."""
+    k = kayu('kuk', '#a5703c', '#6d4521', 1, 'Y', .5, .3); antara((x + 1.25 * s, y - 1.0 * s, z + 3.25 * s), (x + 1.25 * s, y + 1.0 * s, z + 3.25 * s), .13 * s, k); pipa([(x + 1.25 * s, y + .78 * s * cos(q), z + 2.5 * s + .95 * s * sin(q)) for q in [pi + pi * i / 16 for i in range(17)]], .06 * s, mat('tali kuk', '#d8bd8a', .9)); [antara((x + 1.25 * s, y + q * .9 * s, z + 3.2 * s), (x - 2.6 * s, y + q * .85 * s, z + 2.35 * s), .09 * s, k) for q in (-1, 1)]
+def f11din_sapi():
+    """Sapi menarik gerobak penuh kelapa di jalan desa; petaninya duduk di depan gerobak."""
+    _padang('#9cc56a', '#7aa84e'); lembar(lambda u, v: (-40 + 80 * u, -3.2 + 5.0 * v + .25 * sin(9 * u), .015 + .03 * noise.noise(Vector((40 * u, 5 * v, 0)))), 160, 12, mat('jalan tanah', '#c9a674', .95, benjol=.5, frek=5, ragam=.4, gelap='#a98656')); rumput(-14, 14, -5.6, -3.2, 5200, mat('helai jalan', '#79ab54', .8, ragam=.5, gelap='#548a38'), (.15, .42), 0, .03); rumput(-16, 16, 1.9, 3.4, 4200, mat('helai jalan', '#79ab54', .8, ragam=.5, gelap='#548a38'), (.15, .4), 0, .03)
+    s = .92; _gerobak_kayu((-3.9, -.5, 0), s); _sapi((3.05, -.5, 0), s); _pasangan(3.05, -.5, 0, s)
+    with Kumpul() as g: orang(dict(leher=(.12, 1.95), siku=((.6, 1.0), (.65, 1.0)), tangan=((1.35, .75), (1.4, .8)), lutut=((1.05, -.1), (1.05, -.05)), kaki=((1.25, -1.15), (1.3, -1.1))), baju='#d9772e', celana='#3a4a68', rambut='#2a1d18')
+    induk(g.isi, (-1.55, -.75, 3.42), skala=.74); [pipa([(-.5, -.75 + q * .3, 3.98), (1.2, -.6 + q * .5, 3.55), (4.4, -.5 + q * .75, 3.35)], .035, mat('tali kekang', '#5a4030', .8)) for q in (-1, 1)]
+    [lembar(lambda u, v, k=k: (-34 + 68 * u, 5 + 4.2 * k + 3.8 * v, .02 + .06 * k), 40, 6, mat(f'petak sawah {k % 2}', ('#a9cf6b', '#93bf58')[k % 2], .95, benjol=.6, frek=6, ragam=.3)) for k in range(4)]; [kubus((68, .3, .2), (0, 4.8 + 4.2 * k, .08 + .06 * k), mat('pematang', '#8c7a4f', .95), .05) for k in range(5)]
+    for x, y, t in ((-9.5, 7, 6.4), (-7.6, 9.5, 7.2), (9.4, 8, 6.8), (11.6, 11, 7.6)): _kelapa(x, y, t)
+    from adegan_hayati import _gunung
+    _gunung(-14, 62, 26, 17, '#7fa3a0'); _gunung(20, 74, 34, 22, '#93b3b5'); _siang((-.5, .55, -.7), 3.4); kamera((.6, -15.5, 4.2), (.5, 0, 2.5), 38); return dict(terang=.1)
+def _kelapa(x, y, t=6.5):
+    b, d = mat('batang kelapa', '#9b8262', .9, benjol=.6, frek=5), mat('daun kelapa', '#5f9a3e', .7, ragam=.4); pipa([(x + .5 * (i / 6) ** 2, y, t * i / 6) for i in range(7)], .17, b, ujung=lambda q: 1.15 - .45 * q); p = (x + .5, y, t)
+    for i in range(11):
+        a = 2 * pi * i / 11 + .2; lembar(lambda u, v, a=a: (p[0] + 2.7 * u * cos(a) - (v - .5) * .75 * (1 - u) ** .5 * sin(a), p[1] + 2.7 * u * sin(a) + (v - .5) * .75 * (1 - u) ** .5 * cos(a), p[2] + .75 * u - 2.1 * u * u - .35 * abs(v - .5)), 14, 4, d, tebal=.02)
+    [bola(.24, (p[0] + .3 * cos(q), p[1] + .3 * sin(q), t - .22), mat('kelapa hijau', '#7fae4e', .6), seg=20) for q in (0, 1.6, 3.2, 4.8)]
+def f11din_sapi_kecil():
+    """Sapi dengan kuk untuk alat, 9,6 x 7 satuan dan pusatnya di x = 0,3; tanahnya di z = 0, ujung kiri batang tariknya di (-3,4; 3,05)."""
+    _sapi((0, 0, 0), 1.3); _pasangan(0, 0, 0, 1.3); return _selesai(9.6, 5, (.3, 0, 3.1))
+def f11din_gerobak_kecil():
+    """Gerobak kelapa untuk alat, 9,6 x 7 satuan dan pusatnya di x = 1,5; porosnya di x = 0, ujung batang tariknya di (5,6; 2,35)."""
+    _gerobak_kayu((0, 0, 0), 1.0); return _selesai(9.6, 5, (1.5, 0, 3.1))
+def f11din_jalan_tanah():
+    """Jalan tanah untuk alat, 360 x 34; permukaannya di y = 17."""
+    kubus((35.4, 3.4, .55), (0, 0, -.28), mat('tanah jalan', '#b9925c', .95, benjol=.7, frek=4, ragam=.5, gelap='#8f6c3e'), .12); rumput(-17.6, 17.6, 1.1, 1.65, 3600, mat('helai jalan', '#79ab54', .8, ragam=.5, gelap='#548a38'), (.12, .34), 0, .04); r = random.Random(2); [bola(r.uniform(.07, .16), (r.uniform(-17, 17), r.uniform(-1.4, .8), .02), mat('kerikil', '#9b9184', .9), (1.3, 1, .7), 16, goyang=.2) for _ in range(46)]; return _selesai(36, 8)
+def f11din_pasangan_gaya():
+    """Kucing di atas Bumi dan kucing di lantai untuk pasangan-gaya.svg, 360 x 260."""
+    from adegan_gerak import bumi
+    H = 260; x, z = _di(70, 96, H); _kucing((x, 0, z), 3.0); a, b = _di(70, 196, H); bumi(a, b, 4.6); x, z = _di(246, 126, H); _kucing((x, 0, z), 3.0); papan_lantai(x - 5.4, x + 5.8, z, .7, 4); return _selesai(36, 5)
