@@ -9,4 +9,7 @@ module.exports = {
   'peran-tanah-ekosistem': {
     sarapan: `${ketuk('telur', 3)}await harap('telur ditelusuri','telur');${ketuk('piring')}${ketuk('meja', 2)}await harap('piring dan meja','benda');${ketuk('nasi')}tombol('Tandai tersisa');tombol('Hilangkan tanah');${siap('Kembalikan')}${belum('nasi ditandai', 'sisa')}tombol('Kembalikan');${ketuk('nasi')}tombol('Batal ditandai');${ketuk('ikan')}tombol('Tandai tersisa');${ketuk('garam')}tombol('Tandai tersisa');tombol('Hilangkan tanah');${siap('Kembalikan')}await harap('ikan dan garam tersisa','sisa');`,
     gambut: `geser(1,18);${belum('18 tahun, 99 cm', 'amblas')}geser(1,19);await harap('80 cm selama 19 tahun','amblas');geser(0,50);${belum('50 cm', 'separuh')}geser(0,40);await harap('40 cm','separuh');`},
+  'proses-pembentukan-tanah': {
+    pecah: `tombol('Pecah');${belum('8 keping', 'luas')}tombol('Pecah');await harap('64 keping','luas');geser(0,10);tombol('Pecah');${belum('512 keping, 10.000 tahun', 'habis')}tombol('Pecah');geser(0,4);${belum('4.096 keping, 4.000 tahun', 'habis')}geser(0,5);await harap('4.096 keping, 5.000 tahun','habis');`,
+    waktu: `geser(0,8);await harap('lava, kering, tanpa tumbuhan','lambat');tombol('Abu gunung api');tombol('Panas');geser(0,1);${belum('tanpa tumbuhan', 'rakata')}tombol('Ada tumbuhan');await harap('abu 100 tahun','rakata');tombol('Lava keras');geser(0,4);${belum('lava 2.000 tahun', 'ladang')}geser(0,5);await harap('lava 4.000 tahun','ladang');`},
 };
