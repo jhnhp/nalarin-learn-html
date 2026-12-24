@@ -81,4 +81,28 @@
     pilih(0); ubah();
   });
   misi('kisi', {orde2: k => !k.sumber && k.n === 2, lima: k => k.banyak === 5, kuning: k => k.sumber === 1 && k.n > 0 && k.lam === 588});
+
+  /* ---------- 16. lampu, polaroid tegak, polaroid tengah (boleh tidak ada), polaroid terakhir, lalu layar. Piringannya dilihat menyerong, jadi arah mendatar digambar 0,4 kali. ---------- */
+  buat('polaroid', isi => {
+    const Y = 104, R = 52, K = .4, s = bidang(isi, 226, 'Cahaya lampu bergetar ke segala arah, melewati polaroid satu per satu, lalu sampai di layar di kanan'), angka = hasil(isi, ['Setelah yang pertama', 'Sampai di layar']), pilih = segmen(isi, 'Banyak polaroid', ['Dua polaroid', 'Tiga polaroid'], i => { tiga = i; pilih(i); ubah(); }), k = kendali(isi), kata = kabar(isi); isi.querySelector('.segmen').parentNode.style.marginTop = '14px'; let tiga = 0;
+    const akhir = geser(k, 'Sudut polaroid terakhir', [0, 90, 15, 0], v => v + '°', () => ubah()), tengah = geser(k, 'Sudut polaroid tengah', [0, 90, 15, 0], v => v + '°', () => ubah()), wadahTengah = k.lastElementChild, kosinus = d => Math.cos(d * Math.PI / 180) ** 2, persen = v => desimal(100 * v, 1) + '%';
+    // titik di piringan pada jarak q searah sudut d dari tegak dan jarak t tegak lurus sudut itu
+    const pada = (x, d, q, t = 0) => { const a = d * Math.PI / 180, u = q * Math.sin(a) + t * Math.cos(a), v = q * Math.cos(a) - t * Math.sin(a); return `${r1(x + K * u)} ${r1(Y - v)}`; };
+    const piringan = (x, d, w, nama) => { let o = `<ellipse cx="${x}" cy="${Y}" rx="${r1(R * K)}" ry="${R}" fill="#55648c" fill-opacity=".5" stroke="${PUCAT}" stroke-width="2.4"/>`; for(const t of [-39, -26, -13, 13, 26, 39]){ const h = Math.sqrt(R * R - t * t) - 3; o += `<path d="M${pada(x, d, -h, t)}L${pada(x, d, h, t)}" stroke="#dbe3f7" stroke-width="1.5" stroke-opacity=".6"/>`; } return o + `<path d="M${pada(x, d, -R - 9)}L${pada(x, d, R + 9)}" stroke="${w}" stroke-width="3.6" stroke-linecap="round"/>` + label(x, Y + R + 32, d + '°', w, 'middle', 15) + label(x, 22, nama, w); };
+    // arah getar cahaya: garis berujung panah ke dua sisi
+    const getar = (x, d, p) => p < 2.5 ? '' : (p > 9 ? [1, -1].map(u => { const g = pada(x, d, u * p), a = pada(x, d, u * (p - 7), 6), b = pada(x, d, u * (p - 7), -6); return `<path d="M${a}L${g}L${b}" fill="none" stroke="${JINGGA}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`; }).join('') : '') + `<path d="M${pada(x, d, -p)}L${pada(x, d, p)}" stroke="${JINGGA}" stroke-width="2.6" stroke-linecap="round"/>`;
+    function susun(){ const d = tiga ? [0, tengah.v, akhir.v] : [0, akhir.v], I = [1, .5]; for(let i = 1; i < d.length; i++) I.push(I[i] * kosinus(d[i] - d[i - 1])); return [d, I]; }
+    function gambarkan(){
+      const [d, I] = susun(), xs = tiga ? [96, 174, 252] : [104, 238], XS = 326, batas = [38, ...xs, XS], nama = tiga ? ['pertama', 'tengah', 'terakhir'] : ['pertama', 'terakhir'], warna = tiga ? [BIRU, '#c9a6ff', HIJAU] : [BIRU, HIJAU]; let o = `<rect width="360" height="226" rx="12" fill="${RUANG}"/>`;
+      for(let i = 0; i < I.length; i++) o += `<rect x="${batas[i]}" y="${Y - 15}" width="${batas[i + 1] - batas[i]}" height="30" fill="#fff2c4" fill-opacity="${(.5 * Math.sqrt(I[i])).toFixed(3)}"/>`;
+      o += `<circle cx="26" cy="${Y}" r="17" fill="#ffd97a"/><circle cx="26" cy="${Y}" r="24" fill="#ffd97a" fill-opacity=".25"/>` + label(26, Y + 44, 'lampu') + `<ellipse cx="${XS}" cy="${Y}" rx="20" ry="${R}" fill="#000" stroke="${PUCAT}" stroke-width="2.4"/><ellipse cx="${XS}" cy="${Y}" rx="19" ry="${R - 1}" fill="#fff7dc" fill-opacity="${Math.min(1, (I[I.length - 1] / .5) ** .6).toFixed(3)}"/>` + label(XS, 22, 'layar');
+      for(let i = 0; i < I.length; i++){ const x = (batas[i] + batas[i + 1]) / 2 + (i ? 0 : 5); o += i ? getar(x, d[i - 1], 30 * Math.sqrt(I[i] / .5)) : [0, 45, 90, 135].map(e => getar(x, e, 26)).join(''); if(i) o += label(i === I.length - 1 ? XS : x, Y + R + (i === I.length - 1 ? 32 : 58), persen(I[i]), '#fff', 'middle', 15); } o += label(56, Y + R + 58, '100%', '#fff', 'middle', 15); xs.forEach((x, i) => { o += piringan(x, d[i], warna[i], nama[i]); }); s.innerHTML = o;
+    }
+    function ubah(){
+      wadahTengah.style.display = tiga ? '' : 'none'; gambarkan(); const [d, I] = susun(), sampai = I[I.length - 1], beda = d.slice(1).map((x, i) => Math.abs(x - d[i])); angka('50%', persen(sampai));
+      if(sampai < 1e-9) kata(tiga ? 'Ada dua polaroid berurutan yang saling tegak lurus, jadi <b>gelap</b>.' : 'Kedua sumbunya tegak lurus. <b>Tidak ada cahaya yang lolos.</b>'); else kata(`Yang sampai: 50% × ${beda.map(b => `cos²\u00a0${b}°`).join(' × ')} = <b>${persen(sampai)}</b>` + (tiga && d[2] === 90 ? '<br>Tanpa polaroid tengah, layarnya gelap.' : ''), tiga && d[2] === 90 ? 'ok' : ''); lapor(isi, {tiga, akhir: akhir.v, sampai});
+    }
+    pilih(0); ubah();
+  });
+  misi('polaroid', {gelap: k => !k.tiga && k.akhir === 90, seperempat: k => Math.abs(k.sampai - .25) < 1e-6, tembus: k => k.tiga === 1 && k.akhir === 90 && k.sampai > .01});
 })();
