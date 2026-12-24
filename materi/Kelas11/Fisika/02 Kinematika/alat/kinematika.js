@@ -1,6 +1,7 @@
 /* Alat bab Kinematika. Bendanya render Blender, adegannya di contoh/blender/adegan_f11_kinematika.py.
    Pelajaran 1-4: acuan, pulang-pergi, pengamat, perahu.
    Pelajaran 5-9: perbesar, tanda, gapeka, remot, jarak-henti, kejar.
+   Pelajaran 10-13: lempar-atas, dua-koin, selang, tendangan.
    Warna: biru lintasan, jingga perpindahan, hijau kecepatan, merah bata percepatan, ungu posisi dan resultan. */
 (() => {
   const {el, tulis, buat, lapor, misi, bidang, geser, segmen, hasil, gerakkan, goyang, lapis, panah, panahTepi} = Alat;
@@ -119,9 +120,9 @@
   misi('perahu', {waktu: k => k.arus >= 2, tepat: k => k.w >= 1 && Math.abs(k.hanyut) <= 3, kalah: k => k.w > k.v && k.arah >= 2});
 
   // bidang koordinat: (cx, cy) letak titik asal, ux dan uy panjang satu satuan
-  const kisi = ({cx, cy, ux, uy = ux, x: [x0, x1], y: [y0, y1], lx = 1, ly = 1, nx = 's', ny = '', ty = v => tulis(v)}) => {
+  const kisi = ({cx, cy, ux, uy = ux, x: [x0, x1], y: [y0, y1], lx = 1, ly = 1, nx = 's', ny = '', tx, ty = v => tulis(v)}) => {
     const X = a => r1(cx + a * ux), Y = b => r1(cy - b * uy), T = (x, y, t, a = 'middle') => teks(x, y, t, warna(SAMAR, `font-size:13px;font-weight:600;text-anchor:${a}`)); let o = '', label = '';
-    for(let i = Math.ceil(x0 / lx) * lx; i <= x1 + 1e-9; i += lx){ o += `<path d="M${X(i)} ${Y(y0)}V${Y(y1)}" stroke="var(--line)"/>`; label += T(X(i), Y(y0) + 16, tulis(i) + (nx && i + lx > x1 ? ' ' + nx : '')); }
+    for(let i = Math.ceil(x0 / lx) * lx; i <= x1 + 1e-9; i += lx){ o += `<path d="M${X(i)} ${Y(y0)}V${Y(y1)}" stroke="var(--line)"/>`; label += T(X(i), Y(y0) + 16, tx ? tx(i) : tulis(i) + (nx && i + lx > x1 ? ' ' + nx : '')); }
     for(let j = Math.ceil(y0 / ly) * ly; j <= y1 + 1e-9; j += ly){ o += `<path d="M${X(x0)} ${Y(j)}H${X(x1)}" stroke="var(--line)"/>`; if(j || y0 < 0) label += T(X(x0) - 6, Y(j) + 4.5, ty(j), 'end'); }
     o += `<path d="M${X(x0)} ${Y(0)}H${X(x1) + 6}M${X(x0)} ${Y(y0)}V${Y(y1) - 6}" stroke="var(--ink)" stroke-width="1.8"/>`;
     label += T(X(x0) - 4, Y(y1) - 11, ny, 'start');
@@ -318,4 +319,62 @@
     pilih(1); siap();
   });
   misi('dua-koin', {sama: k => k.sama >= 2, piring: k => k.kena && k.n === 1, tinggi: k => k.kena && k.n === 2});
+
+  /* ---------- 12. selang air: kelajuannya tetap 10 m/s, hanya sudutnya yang diubah; 30 satuan = 1 m ---------- */
+  buat('selang', isi => {
+    const X0 = 26, Y0 = 178, S = 30, rad = c => c * Math.PI / 180, vx = c => 10 * Math.cos(rad(c)), vy = c => 10 * Math.sin(rad(c)), lama = c => vy(c) / 5, jauh = c => vx(c) * lama(c), kira = x => (Math.abs(x - +x.toFixed(1)) > 1e-9 ? '≈ ' : '') + desimal(x, 1);
+    const titik = (c, t) => [X0 + vx(c) * t * S, Y0 - (vy(c) * t - 5 * t * t) * S], jalur = (c, t, tebal, lain) => garis('M' + Array.from({length: 41}, (_, i) => titik(c, t * i / 40).map(r1).join(' ')).join('L'), D, tebal, lain), Vx = 'v<sub>x</sub>', Vy = 'v<sub>y</sub>', kecil = t => `v<tspan dy="4" style="font-size:12px">${t}</tspan>`;
+    const g = kisi({cx: 40, cy: 332, ux: 3.4, uy: 8, x: [0, 90], y: [0, 10], lx: 15, ly: 5, tx: v => v + '°', ny: 'jarak (m)'}), dicoba = new Set(), redup = warna(SAMAR, 'font-size:13px;font-weight:600'); let henti = () => {}, jadi = false, puncak = false;
+    const s = bidang(isi, 354, 'Selang di kiri menyemprotkan air melengkung ke bedeng bunga di kanan. Di bawahnya grafik jarak air untuk setiap sudut yang sudah dicoba'), [, atas] = lapis(s, gambar('bak', 32, Y0 - 12, 324, 36) + [5, 10].map(m => gambar('rumpun', X0 + m * S - 22, Y0 - 34, 44, 38)).join('') + garis(`M${X0} ${Y0 + 26}h300` + Array.from({length: 11}, (_, i) => `M${X0 + i * S} ${Y0 + 26}v5`).join(''), SAMAR, 1.4) + Array.from({length: 11}, (_, i) => i % 5 ? '' : teks(X0 + i * S, Y0 + 45, i === 10 ? '10 m' : i, redup)).join('') + g.o + g.label + teks(g.X(90), g.Y(0) - 7, 'sudut', warna(SAMAR, 'font-size:13px;font-weight:600;text-anchor:end')));
+    const k = kendali(isi), a = geser(k, 'Sudut selang', [10, 80, 5, 25], v => v + '°', () => siap()), q = geser(k, 'Ikuti satu tetes', [0, 100, 5, 0], v => !v ? 'di ujung selang' : v < 50 ? 'naik' : v === 50 ? 'di puncak' : v < 100 ? 'turun' : 'mendarat', () => ikuti()); deret(isi, ['Semprot', () => mulai()]); const angka = hasil(isi, ['Titik tertinggi', 'Jarak']), kata = kabar(isi);
+    // t: detik sejak air keluar; ikut: benar kalau satu tetes sedang diikuti
+    function gambarkan(t, ikut){
+      const c = a.v, T = lama(c), R = jauh(c), e = 23 * Math.cos(rad(c)), f = 23 * Math.sin(rad(c)), tegak = [X0 + R * S / 2, Y0 - vy(c) ** 2 / 20 * S]; let o = '';
+      dicoba.forEach(d => { if(d !== c || !jadi) o += jalur(d, lama(d), 1.8, 'opacity=".5" stroke-dasharray="2 5" stroke-linecap="round"'); o += g.titik(d, jauh(d), J, d === c && jadi ? 7 : 5); });
+      if(jadi) o += (ikut ? '' : garis(`M${r1(tegak[0])} ${r1(tegak[1] + 5)}V${Y0}`, J, 1.8, 'stroke-dasharray="4 4"')) + panahTepi(X0, Y0 + 26, X0 + R * S, Y0 + 26, J, 4) + [[-10, -5], [-5, -11], [4, -10], [10, -4], [0, -16]].map(([x, y]) => `<circle cx="${r1(X0 + R * S + x)}" cy="${Y0 + y}" r="2" fill="${D}"/>`).join('');
+      if(t || jadi) o += jalur(c, jadi ? T : t, 5, `stroke-linecap="round" opacity="${ikut ? .45 : .9}"`);
+      o += garis(`M-4 ${Y0 + 46}Q${r1(X0 - e * 1.5)} ${r1(Y0 + f * 1.5 + 14)} ${r1(X0 - e)} ${r1(Y0 + f)}`, '#37a06b', 5.5, 'stroke-linecap="round"') + `<g transform="translate(${X0} ${Y0}) rotate(${-c})">${gambar('nosel', -23.2, -5.6, 24, 11.2)}</g>`;
+      if(!t && !jadi) o += panahTepi(X0, Y0, X0 + vx(c) * 4.5, Y0 - vy(c) * 4.5, H, 4.4) + teks(X0 + vx(c) * 4.5 + 13, Y0 - vy(c) * 4.5 + (c > 60 ? 10 : 2), kecil('0'), warna(H, 'font-size:15px'));
+      if(ikut){ const [x, y] = titik(c, t), u = vx(c) * 4.5, v = (vy(c) - 10 * t) * 4.5; o += panahTepi(x, y, x + u, y, H, 4) + teks(x + u + 11, y + 4, kecil('x'), warna(H, 'font-size:15px')) + (Math.abs(v) > 1 ? panahTepi(x, y, x, y - v, H, 4) + teks(x - 11, y - v + (v > 0 ? 2 : 6), kecil('y'), warna(H, 'font-size:15px')) : '') + bulat(x, y, D, 6.5); }
+      atas.innerHTML = o;
+    }
+    const lengkap = () => { dicoba.add(a.v); jadi = true; angka(kira(vy(a.v) ** 2 / 20) + ' m', kira(jauh(a.v)) + ' m'); }, kabari = () => lapor(isi, {dua: dicoba.has(15) && dicoba.has(75), jauh: dicoba.has(45) && dicoba.size >= 3, puncak});
+    function siap(){ henti(); jadi = false; q.v = 0; gambarkan(0); angka('…', '…'); kata('Pilih sudutnya, lalu semprotkan airnya.'); }
+    function mulai(){
+      const c = a.v, T = lama(c), R = jauh(c), z = Math.max(1, .8 / T); henti(); jadi = false; q.v = 0; angka('…', '…'); kata('Perhatikan di mana airnya mendarat.');
+      henti = gerakkan(T * z, t => gambarkan(t / z), () => { lengkap(); gambarkan(T); const banyak = dicoba.has(45) && dicoba.size >= 3, pasangan = c !== 45 && dicoba.has(90 - c);
+        kata(pasangan ? `${c}° dan ${90 - c}° mendarat di tempat yang sama: ${kira(R)} m.` : c === 45 ? (banyak ? 'Dari semua sudut yang kamu coba, 45° yang paling jauh.' : 'Sampai 10 m! Coba sudut lain. Adakah yang lebih jauh?') : Math.abs(R - 5) < .5 ? 'Bunga di 5 m tersiram. Masih ada satu sudut lain yang sampai di sini.' : Math.abs(R - 10) < .75 ? 'Bunga paling jauh tersiram! Bisakah airnya lebih jauh lagi?' : 'Titik jingganya sudah masuk grafik. Coba sudut lain.', pasangan || c === 45 && banyak ? 'ok' : ''); kabari(); });
+    }
+    function ikuti(){
+      const c = a.v, t = lama(c) * q.v / 100, x = desimal(vx(c), 1); henti(); lengkap(); gambarkan(t, true); if(q.v === 50) puncak = true;
+      kata(q.v === 50 ? `Di puncak ${Vy} = 0. Airnya tetap maju dengan ${Vx} ${c === 60 ? '=' : '≈'} ${x} m/s.` : q.v < 50 ? `Naik: panah ${Vy} makin pendek, panah ${Vx} tidak berubah.` : `Turun: panah ${Vy} makin panjang ke bawah, panah ${Vx} tetap.`, q.v === 50 ? 'ok' : ''); kabari();
+    }
+    siap(); lapor(isi, {});
+  });
+  misi('selang', {dua: k => k.dua, jauh: k => k.jauh, puncak: k => k.puncak});
+
+  /* ---------- 13. tendangan bebas 20 m: lewat di atas pagar betis, turun sebelum mistar; 14,5 satuan = 1 m ---------- */
+  buat('tendangan', isi => {
+    // pagar betis 1,9 m di 9,15 m, mistar 2,44 m di 20 m; bolanya butuh sela 0,1 m
+    const X0 = 38, Y0 = 142, S = 14.5, XP = X0 + 9.15 * S, XG = X0 + 20 * S, arah = () => { const r = a.v * Math.PI / 180; return [v.v * Math.cos(r), v.v * Math.sin(r)]; }, di = x => { const [p, q] = arah(), t = x / p; return q * t - 5 * t * t; };
+    let henti = () => {}, lama = []; const s = bidang(isi, 180, 'Lapangan bola dari samping: penendang di kiri, pagar betis di tengah, dan gawang di kanan. Bolanya melengkung sesuai kelajuan dan sudutnya');
+    const ukur = (x, t, n) => garis(`M${x - 4} ${Y0}h8m-4 0V${r1(Y0 - t * S)}m-4 0h8`, SAMAR, 1.5) + teks(x - 7, Y0 - 9, n, warna(SAMAR, 'font-size:13px;text-anchor:end')), redup = warna(SAMAR, 'font-size:13px;font-weight:600');
+    const [, atas] = lapis(s, gambar('lapangan', 0, Y0 - 6, 360, 24) + gambar('penendang', X0 - 33, Y0 - 30, 40, 32) + gambar('pagar-betis', XP - 11, Y0 - 32, 26, 34) + gambar('gawang', XG - 5, Y0 - 42, 44, 44) + ukur(XP - 20, 1.9, '1,9 m') + ukur(XG - 13, 2.44, '2,44 m') + [[X0, 'bola'], [XP, '9,15 m'], [XG, '20 m']].map(([x, t]) => garis(`M${r1(x)} ${Y0 + 19}v5`, SAMAR, 1.5) + teks(x, Y0 + 36, t, redup)).join(''));
+    const k = kendali(isi), v = geser(k, 'Kelajuan', [10, 30, 1, 20], x => x + ' m/s', () => siap()), a = geser(k, 'Sudut', [10, 60, 1, 30], x => x + '°', () => siap()); deret(isi, ['Tendang', () => mulai()]); const angka = hasil(isi, ['Di pagar betis', 'Di garis gawang']), kata = kabar(isi);
+    const jejak = ([p, q], T, tebal, lain) => garis('M' + Array.from({length: 41}, (_, i) => { const t = T * i / 40; return r1(X0 + p * t * S) + ' ' + r1(Y0 - 3 - (q * t - 5 * t * t) * S); }).join('L'), D, tebal, lain);
+    // T: lama di lintasan; sesudah itu bolanya jatuh tegak dari tempat membenturnya
+    function gambarkan(t, T){
+      const [p, q] = arah(), u = Math.min(t, T), x = p * u, tinggi = Math.max(0, q * u - 5 * u * u), sisa = t - T, y = sisa > 0 ? Math.max(0, tinggi - 5 * sisa * sisa) : tinggi; let o = lama.map(([w, L]) => jejak(w, L, 1.8, 'opacity=".45" stroke-dasharray="2 5" stroke-linecap="round"')).join('');
+      o += t ? jejak([p, q], u, 2.8) : panahTepi(X0, Y0 - 3, X0 + p * 1.9, Y0 - 3 - q * 1.9, H, 4.4) + teks(X0 + p * 1.9 + 12, Y0 - 3 - q * 1.9, 'v₀', warna(H, 'font-size:15px')); atas.innerHTML = o + gambar('bola', X0 + x * S - 6, Y0 - 9.5 - y * S, 12, 12);
+    }
+    const siap = () => { henti(); gambarkan(0, 1); angka('…', '…'); kata('Lewati pagar betis, lalu turun sebelum mistar.'); lapor(isi, {}); };
+    function mulai(){
+      const [p, q] = arah(), udara = q / 5, w = di(9.15), g = di(20), m = x => desimal(x, 2) + ' m', mendarat = udara * p, hasilnya = mendarat < 9.15 ? 'pendek' : w < 2 ? 'pagar' : mendarat < 20 ? 'kurang' : Math.abs(g - 2.44) < .1 ? 'mistar' : g > 2.44 ? 'lewat' : 'gol';
+      const T = {pendek: udara, pagar: 8.8 / p, kurang: udara, mistar: 19.7 / p, lewat: 24 / p, gol: Math.min(udara, 21.3 / p)}[hasilnya], akhir = Math.max(0, q * T - 5 * T * T), jatuh = hasilnya === 'lewat' ? 0 : Math.sqrt(akhir / 5); henti(); angka('…', '…'); kata('Ikuti bolanya.');
+      henti = gerakkan(T + jatuh, t => gambarkan(t, T), () => { lama = [...lama, [[p, q], T]].slice(-3); const sampai = !['pendek', 'pagar'].includes(hasilnya); angka(hasilnya === 'pendek' ? '–' : m(w), sampai && hasilnya !== 'kurang' ? m(g) : '–');
+        kata({pendek: 'Jatuh sebelum pagar betis.', pagar: `Kena pagar betis. Di sana bolanya baru setinggi ${m(w)}.`, kurang: `Lewat pagar betis, tetapi jatuh ${desimal(20 - mendarat, 1)} m di depan gawang.`, mistar: 'Membentur mistar! Turunkan sedikit.', lewat: `Melambung di atas mistar. Di garis gawang tingginya masih ${m(g)}.`, gol: 'Gol! Bolanya naik melewati pagar, lalu turun ke bawah mistar.'}[hasilnya], hasilnya === 'gol' ? 'ok' : 'no'); lapor(isi, {gol: hasilnya === 'gol', v: v.v, a: a.v}); });
+    }
+    siap();
+  });
+  misi('tendangan', {sudut: k => k.gol && k.v === 20, laju: k => k.gol && k.a === 30, lambung: k => k.gol && k.a >= 50});
 })();
