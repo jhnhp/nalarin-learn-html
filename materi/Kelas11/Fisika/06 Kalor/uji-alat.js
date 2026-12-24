@@ -46,4 +46,7 @@ module.exports = {
     arus: `akar.scrollIntoView(); geser(0, 100); await tunggu(9000); await harap('api di kanan', 'lawan'); geser(0, 0); await tunggu(9000); await harap('api di tengah', 'dua'); $$('.segmen')[0].children[2].click(); await tunggu(9000); await harap('es', 'dingin'); $$('.segmen')[0].children[1].click(); await tunggu(9000); await harap('pemanas di atas', 'diam');`,
     pantai: `geser(0, 14); await harap('siang', 'laut'); geser(0, 20); await harap('senja', 'tenang'); geser(0, 2); await harap('dini hari', 'nelayan');`,
   },
+  'radiasi-hukum-stefan-boltzmann': {
+    pancar: `geser(0, 1200); await harap('suhu 2 kali', 'suhu'); geser(0, 600); geser(1, 8); await harap('jari-jari 4 kali', 'besar'); geser(0, 1200); geser(1, 1); geser(2, .25); await harap('panas tetapi kecil dan mengilap', 'samar');`,
+  },
 };

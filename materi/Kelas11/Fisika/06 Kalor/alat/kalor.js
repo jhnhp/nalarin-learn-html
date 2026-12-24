@@ -1,6 +1,6 @@
 /* Alat bab Kalor. Bendanya render Blender, adegannya di contoh/blender/adegan_f11_kalor.py.
    Pelajaran 1-4: sentuh, skala, skalamu, pemanas, joule. Pelajaran 5-7: campur, logamx, kurva, esair.
-   Pelajaran 8-10: celah, bimetal, cincin, tumpah, anomali, danau. Pelajaran 11-13: mentega, dinding, sambung, arus, pantai.
+   Pelajaran 8-10: celah, bimetal, cincin, tumpah, anomali, danau. Pelajaran 11-14: mentega, dinding, sambung, arus, pantai, pancar.
    Warna: jingga benda panas dan kalor, biru benda dingin, ungu suhu akhir, hijau pertambahan ukuran. */
 (() => {
   const {el, tulis, buat, lapor, misi, bidang, geser, segmen, hasil, gerakkan, panahTepi} = Alat;
@@ -454,7 +454,7 @@
     }
     tandai(0); mulai(); if(!diam) hidup(s, q => { dulu ??= q; const m = Math.min(4, Math.round((q - dulu) * 60)); if(m < 1) return; dulu = q; for(let i = 0; i < m; i++) gerak(); lukis(); if(cara === 0 && hitung % 6 === 0) G[3].lastChild.innerHTML = potong('lidah-api', 4, hitung / 6 % 4, 40, 60, X0 + U0 * (.5 + x.v / 200 * .86) - 12, 208, 24); if(++hitung % 20 === 0) kabarkan(); });
   });
-  misi('arus', {lawan: k => k.cukup && k.cara === 0 && k.lawan, dua: k => k.cukup && k.cara === 0 && k.dua, dingin: k => k.cukup && k.cara === 2 && k.putar, diam: k => k.cukup && k.cara === 1});
+  misi('arus', {lawan: k => k.cukup && k.cara === 0 && k.lawan, dua: k => k.cukup && k.dua, dingin: k => k.cukup && k.cara === 2 && k.putar, diam: k => k.cukup && k.cara === 1});
 
   buat('pantai', isi => {
     const darat = j => 28 + 5 * Math.cos((j - 14) / 12 * Math.PI), laut = j => 28 + .5 * Math.cos((j - 16) / 12 * Math.PI), beda = j => darat(j) - laut(j);
@@ -475,4 +475,34 @@
     segar(); hidup(s, q => { for(const e of garis || []) e.setAttribute('stroke-dashoffset', r1(-(q * (14 + 7 * Math.abs(beda(h.v)))) % 21)); });
   });
   misi('pantai', {laut: k => k.d > 4.4, tenang: k => k.tenang, nelayan: k => k.d < -4.4});
+
+  /* ---------- 14. dua bola yang memancarkan kalor di ruang hampa ---------- */
+  // suhu (K) untuk delapan gambar di bola-pijar.webp. Di bawah sekitar 800 K besi belum berpijar
+  const PIJAR = [750, 900, 1200, 1600, 2200, 3200, 4500, 6000];
+  // bola bersuhu T berjari-jari r: dua gambar berurutan ditumpuk supaya warnanya berubah halus. e kecil: permukaannya mengilap dan pijarnya lebih redup
+  const pijar = (T, x, y, r, e = 1) => {
+    const j = Math.max(0, PIJAR.findLastIndex(v => v <= T)), f = j < 7 ? batas((T - PIJAR[j]) / (PIJAR[j + 1] - PIJAR[j]), 0, 1) : 0, satu = (k, o) => o > .01 ? potong('bola-pijar', 8, k, 80, 80, x - r * 1.25, y - r * 1.25, r * 2.5, `opacity="${o.toFixed(2)}"`) : '', nyala = .35 + .65 * e, biru = batas((T - 6000) / 9000, 0, .62);
+    return satu(0, 1) + (j ? satu(j, nyala) : '') + satu(j + 1, f * nyala) + (biru ? `<circle cx="${r1(x)}" cy="${r1(y)}" r="${r1(r - .4)}" fill="#6f9bff" fill-opacity="${biru.toFixed(2)}"/>` : '') + (e < 1 ? `<circle cx="${r1(x)}" cy="${r1(y)}" r="${r1(r - .3)}" fill="url(#kilap-pancar)" opacity="${(1 - e).toFixed(2)}"/>` : '');
+  };
+  const SINAR = [[300, [176, 84, 70]], [800, [226, 74, 44]], [1200, [255, 118, 46]], [1600, [255, 160, 74]], [2400, [255, 206, 146]], [4000, [255, 236, 210]], [6500, [246, 247, 255]], [12000, [178, 202, 255]]];
+  const sinar = T => { const j = batas(SINAR.findLastIndex(v => v[0] <= T), 0, SINAR.length - 2), [a, p] = SINAR[j], [b, q] = SINAR[j + 1], f = batas((T - a) / (b - a), 0, 1); return `rgb(${p.map((v, i) => Math.round(v + (q[i] - v) * f)).join(',')})`; };
+  // n gelombang yang menjauh dari bola di (x, y): mulai R, sepanjang L, panjang gelombang lam
+  const riak = (x, y, R, L, lam, fase, n) => [...Array(n)].map((_, i) => { const a = 2 * Math.PI * (i + .5) / n, c = Math.cos(a), q = Math.sin(a), N = Math.max(10, Math.round(L / .8)); return 'M' + [...Array(N + 1)].map((_, j) => { const d = R + 5 + L * j / N, h = 2.7 * Math.sin(2 * Math.PI * (d / lam - fase)) * Math.min(1, j / 7); return r1(x + c * d - q * h) + ' ' + r1(y + q * d + c * h); }).join('L'); }).join('');
+  buat('pancar', isi => {
+    const TA = 600, RA = 2, XA = 62, XB = 232, Y = 104, PX = 8, P = (T, r, e) => e * 5.67e-8 * 4 * Math.PI * (r / 100) ** 2 * T ** 4, A = P(TA, RA, 1), panjang = H => batas(3 + 6.6 * Math.log10(H), 6, 32);
+    const s = bidang(isi, 252, 'Dua bola logam di ruang hampa. Bola A tetap 600 kelvin. Makin besar daya sebuah bola, makin panjang gelombang yang digambar di sekelilingnya.'), k = kendali(isi);
+    const T = geser(k, 'Suhu B', [300, 2400, 100, 600], v => desimal(v, 0) + ' K', segar), r = geser(k, 'Jari-jari B', [1, 8, 1, 2], v => v + ' cm', segar), e = geser(k, 'Emisivitas B', [.1, 1, .05, 1], v => desimal(v), segar), angka = hasil(isi, ['Daya B', 'B dibanding A']), kata = kabar(isi), putih = 'style="fill:#fff;stroke:none"'; let detik = .3;
+    s.innerHTML = `<defs><radialGradient id="kilap-pancar" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#dfe5ee"/><stop offset=".62" stop-color="#7f8a9c"/><stop offset=".8" stop-color="#c9d1de"/><stop offset="1" stop-color="#4a5466"/></radialGradient><radialGradient id="pendar-pancar"><stop offset=".45" stop-color="#ffb060"/><stop offset="1" stop-color="#ff7a20" stop-opacity="0"/></radialGradient></defs><rect width="360" height="252" rx="12" fill="#10182c"/><path fill="none" stroke-linecap="round"/><path fill="none" stroke-linecap="round"/><g></g>`;
+    const [gA, gB] = s.querySelectorAll(':scope > path'), g = s.lastChild;
+    function gerak(q){ detik = q; [[gA, XA, TA, RA, A], [gB, XB, T.v, r.v, P(T.v, r.v, e.v)]].forEach(([p, x, t, j, H]) => { p.setAttribute('d', riak(x, Y, j * PX, panjang(H), batas(11500 / t, 6, 18), q * 1.5, j > 4 ? 14 : 10)); p.setAttribute('stroke', sinar(t)); p.setAttribute('stroke-width', r1(batas(1.2 + .36 * Math.log10(H), 1.1, 3))); }); }
+    function segar(){
+      const nama = (x, n, T, r, H) => { const y = Math.min(224, Y + r * PX + panjang(H) + 24); return teks(x, y, `${n}: ${desimal(T, 0)} K`, putih) + teks(x, y + 17, daya(H), putih); }, t = T.v / TA, q = r.v / RA, H = P(T.v, r.v, e.v), n = H / A, K = v => desimal(v, v < .1 ? 4 : v < 100 ? 2 : 0), bola = (x, T, r, e) => (T > 800 ? `<circle cx="${x}" cy="${Y}" r="${r1(r * PX * 1.75 + 6)}" fill="url(#pendar-pancar)" opacity="${batas((T - 800) / 1700 * Math.sqrt(e), 0, .8).toFixed(2)}"/>` : '') + pijar(T, x, Y, r * PX, e);
+      g.innerHTML = bola(XA, TA, RA, 1) + bola(XB, T.v, r.v, e.v) + nama(XA, 'A', TA, RA, A) + nama(XB, 'B', T.v, r.v, H); gerak(detik); angka(daya(H), K(n) + ' kali');
+      const ubah = [t !== 1 && ['Suhu', t ** 4], q !== 1 && ['Luas', q * q], e.v !== 1 && ['Emisivitas', e.v]].filter(Boolean);
+      kata(!ubah.length ? 'Bola B sekarang sama persis dengan bola A.' : ubah.length > 1 ? (T.v > TA && Math.abs(n - 1) < .06 ? 'Lebih panas, tetapi dayanya sama. ' : '') + ubah.map(([a, b]) => `${a}: <b>${K(b)} kali</b>.`).join(' ') + ' Semuanya dikalikan.' : t !== 1 ? `Suhu mutlaknya ${K(t)} kali, jadi dayanya ${K(t)} × ${K(t)} × ${K(t)} × ${K(t)} ${kira(t, 2) === '=' && kira(t ** 4, t < .6 ? 4 : 2) === '=' ? '=' : '≈'} <b>${K(t ** 4)} kali</b>.` : q !== 1 ? `Jari-jarinya ${K(q)} kali, jadi luas dan dayanya ${K(q)} × ${K(q)} = <b>${K(q * q)} kali</b>.` : `Emisivitasnya ${K(e.v)} kali, jadi dayanya juga <b>${K(e.v)} kali</b>.`, ubah.length > 1 && T.v > TA && Math.abs(n - 1) < .06 ? 'ok' : '');
+      lapor(isi, {t, q, e: e.v, n});
+    }
+    segar(); hidup(s, gerak);
+  });
+  misi('pancar', {suhu: k => k.t === 2 && k.q === 1 && k.e === 1, besar: k => k.q === 4 && k.t === 1 && k.e === 1, samar: k => k.t > 1 && Math.abs(k.n - 1) < .06});
 })();

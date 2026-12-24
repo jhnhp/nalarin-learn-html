@@ -294,7 +294,7 @@ def f11k_unggun():
     [bola(a.uniform(.09, .2), (a.uniform(-1, 1), a.uniform(-.8, .8), .1), pijar('bara unggun' + str(i % 3), ('#ff4a0a', '#ff7a18', '#c92c08')[i % 3], 1.1), seg=12, goyang=.3) for i in range(46)]; _api(0, 0, .3, 3.3, 11, 20)
     for i in range(34): z = a.uniform(2.6, 6.2); bola(a.uniform(.015, .04), (a.gauss(0, .25 + .13 * z), a.gauss(0, .5), z), pijar('percik unggun', '#ffb04a', 7), seg=8)
     titik((0, -.5, 1.9), 950, '#ff9a42', .5); titik((0, .6, 2.4), 420, '#ff8a30', .6)
-    for s, baju, celana, rambut, ku in ((1, '#2f8f86', '#34435f', '#2a1d18', False), (-1, '#d98a2b', '#4a3f5c', '#1f1714', True)):
+    for s, baju, celana, rambut, ku in ((1, '#2f8f86', '#34435f', '#2a1d18', False), (-1, '#b8336a', '#3a4a6b', '#1f1714', True)):
         with Kumpul() as g: orang(dict(leher=(.24, 1.95), siku=((.8, 1.15), (.86, 1.0)), tangan=((1.72, 1.35), (1.8, 1.12)), lutut=((1.1, .1), (1.16, .02)), kaki=((1.25, -.98), (1.42, -1.0))), baju, celana, s, rambut, kuncir=ku)
         induk(g.isi, (-s * 4.35, .1, 1.12)); antara((-s * 4.5, -1.35, .42), (-s * 4.5, 1.5, .42), .42, kayu('batang duduk', '#8a5f3c', '#573a24', 1, 'Y', .9, 0))
     with Kumpul() as g:
