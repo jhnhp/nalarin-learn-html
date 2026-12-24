@@ -1229,12 +1229,12 @@ def u8_tiga_jenis():
     _terang(2.6); kamera_datar(36, m_); return dict(tembus=True)
 def u8_kapak():
     """Kapak dilihat tepat sepanjang mata pisaunya, jadi kepalanya tampak sebagai baji di balok kayu yang mulai terbelah; gagangnya lurus menjauh sehingga tersembunyi di belakang kepalanya. Di kiri atas ada kapak yang sama dari samping. 36 x 20 satuan. Letak dalam satuan SVG:
-    baji: ujungnya (180; 150), sisi-sisinya lewat (171; 108) dan (189; 108) di permukaan balok sampai (161; 62) dan (199; 62), tepi atas muka depannya y = 46. Balok x 70-290, y 108-194; celahnya berujung di (180; 178). Kapak kecil dari samping: x 8-112, y 18-62."""
+    baji: ujungnya (180; 150), sisi-sisinya lewat (171; 108) dan (189; 108) di permukaan balok sampai (161; 62) dan (199; 62), tepi atas muka depannya y = 46. Balok x 70-290, y 108-194; mulut celahnya menempel di baji (di y = 108) dan ujungnya di (180; 178). Kapak kecil dari samping: x 8-112, y 18-62."""
     m_ = 6; P = _peta(36, 20, m_); X = lambda x: x / 10 - 18; d0 = -2.6; Z = lambda y, d=d0: P(0, y, d)[2]; H = lambda *a: [(X(x), Z(y)) for x, y in a]; r = _acak(4)
-    # balok yang terbelah: celahnya sedikit lebih lebar daripada bajinya
-    k = kayu('balok terbelah', '#dca566', '#b0733c', .5, 'Z', .7, .05); ki = [(166.5, 107), (169, 122), (172.5, 137), (174.6, 150), (177.4, 163), (179.4, 178)]; ka = [(181, 165), (184.8, 151), (187.6, 137), (190.6, 122), (193.5, 107)]
+    # balok yang terbelah: baji menekan kayu di mulut celah (x = 170,7 dan 189,3), lalu retakannya berlanjut di bawah ujung baji
+    k = kayu('balok terbelah', '#dca566', '#b0733c', .5, 'Z', .7, .05); ki = [(170.6, 107), (171.6, 114), (172.4, 124), (174.2, 137), (175.7, 150), (177.6, 163), (179.4, 178)]; ka = [(181.6, 165), (184.0, 151), (186.1, 137), (187.7, 124), (188.4, 114), (189.4, 107)]
     kiri = [(72, 194), (70.5, 172), (70.8, 150), (69.0, 128), (67.5, 109)]; kanan = [(292.5, 109), (291.0, 128), (289.6, 150), (289.8, 172), (288, 194)]
-    profil(H(*kiri, *ki, *ka, *kanan), 5.2, k, 0, .07); jala('dalam celah', [(X(x), e, Z(y, e)) for e in (2.45,) for x, y in ((164, 103.4), (180, 172), (196, 103.4))], [(0, 1, 2)], mat('dalam celah', '#4a2c16', .95), halus=False); jala('dinding celah', [(X(x), e, Z(y, e)) for e in (.4,) for x, y in ((162, 109), (180, 184), (198, 109))], [(0, 1, 2)], mat('dalam celah', '#4a2c16', .95), halus=False)
+    profil(H(*kiri, *ki, *ka, *kanan), 5.2, k, 0, .07); jala('dalam celah', [(X(x), e, Z(y, e)) for e in (2.45,) for x, y in ((169.5, 103.4), (180, 172), (190.5, 103.4))], [(0, 1, 2)], mat('dalam celah', '#4a2c16', .95), halus=False); jala('dinding celah', [(X(x), e, Z(y, e)) for e in (.4,) for x, y in ((170, 109), (180, 184), (190, 109))], [(0, 1, 2)], mat('dalam celah', '#4a2c16', .95), halus=False)
     for x0, x1 in ((69, 165), (195, 291)): [antara((X(x0 + (x1 - x0) * i / 9 + r.uniform(-3, 3)), d0 - .005, Z(112 + r.uniform(0, 8))), (X(x0 + (x1 - x0) * i / 9 + r.uniform(-3, 3)), d0 - .005, Z(188 - r.uniform(0, 10))), .022, mat('serat balok', '#a06a38', .9), seg=6) for i in range(1, 9)]
     # kepala kapak; muka depannya di y0
     y0 = -2.5; ZK = lambda y: Z(y, y0); b, t = _besi('#d3dae4', .30), mat('cat baji', '#d8402f', .45, lapis=.4); S = [(150, .5), (142, 2.6), (128, 5.2), (108, 9.0), (84, 14.2)]; A = [(84, 14.2), (62, 19.0), (52, 20.2), (46, 20.2)]
@@ -1542,13 +1542,13 @@ def _alat_potong():
         for q in set(bpy.data.objects) - n0: q.visible_glossy = False
         pt = mat('punggung pisau', '#d8402f', .4, lapis=.6); w = rad(15)
         with Kumpul() as g:
-            _badan([(x, z) for x, z in [(-.9, .75), (17.4, .75)] + _lengkung([(17.4, -.35), (13, -1.15), (8, -1.45), (3.5, -1.15), (.6, -.55), (-.9, -.45)], 5)], .16, b, .03); kubus((18.8, .55, .8), (8.4, .12, .72), pt, .12); antara((17.6, 0, .55), (21.0, 0, .55), .62, mat('pegangan potong', '#2b2f39', .55, benjol=.3, frek=12), .70, tumpul=.25)
+            _badan([(x, z) for x, z in [(-.9, .75), (17.4, .75)] + _lengkung([(17.4, -.35), (13, -1.15), (8, -1.45), (3.5, -1.15), (.6, -.55), (-.9, -.45)], 5)], .16, b, .03); kubus((18.8, .55, .8), (8.4, .12, .72), pt, .12); antara((17.6, 0, .55), (21.0, 0, .55), .62, mat('pegangan potong', '#4d5668', .55, benjol=.3, frek=12), .70, tumpul=.25)
         induk(g.isi, (-9.3, -4.95, .55), (0, -w, 0)); antara((-9.3, -5.5, .62), (-9.3, -4.2, .62), .62, _besi('#8f98a6', .3), tumpul=.08); kubus((1.5, 1.0, 1.2), (-9.3, -4.3, .3), dk, .12)
     induk(k.isi, (-.4, 0, -3.2), (rad(16), 0, 0))
 def _alat_sapu():
     z0 = -8.3; kubus((22.6, 5.4, .36), (0, .6, z0 - .18), mat('ubin sapu', '#d9d2c4', .9, benjol=.2, frek=5), .12); A, B = Vector((7.0, 0, 8.6)), Vector((-1.6, 0, -3.5)); d = (B - A).normalized(); up = Vector((-d.z, 0, d.x)); antara(tuple(A), tuple(B), .34, kayu('tongkat sapu', '#e6b87a', '#b57d43', .9, 'Z', .5, .25), tumpul=.12); [antara(tuple(A + d * q), tuple(A + d * (q + .5)), .38, mat('gelang sapu', '#d8402f', .4, lapis=.6), tumpul=.08) for q in (.0, 13.6)]
     m = mat('kepala sapu', '#2f9a7a', .5, lapis=.4); q = Vector((-d.z, 0, d.x)); O = lambda s, t, y=0: tuple(B + d * s + q * t + Vector((0, y, 0))); _badan([O(s, t)[::2] for s, t in ((-.5, -.55), (-.5, .55), (.9, 1.75), (1.6, 1.9), (1.6, -1.9), (.9, -1.75))], 1.5, m, .20)
-    r = _acak(5); ij = [mat('ijuk %d' % i, w, .85) for i, w in enumerate(('#3a2a20', '#4c382a', '#2c2019'))]
+    r = _acak(5); ij = [mat('ijuk %d' % i, w, .85) for i, w in enumerate(('#6b4a33', '#86603f', '#523826'))]
     for i in range(210): v = r.uniform(-1, 1); y0 = r.uniform(-.62, .62); a = Vector(O(1.4, 1.72 * v, y0)); e = Vector((-5.05 + 2.35 * v * (1 if q.x > 0 else -1) + r.uniform(-.25, .25), y0 * 2.0, z0 + .06)); pipa([tuple(a), tuple(a + d * 1.5), tuple(a + (e - a) * .62 + d * .55), tuple(e)], .055, ij[i % 3], sisi=1)
     for x, y, a, w, u in ((-9.9, -1.3, .35, '#c98a2e', 2.5), (-8.7, .9, 2.0, '#8fae3c', 2.2), (-10.2, 1.0, 2.7, '#b5642a', 2.0)): lembar(lambda i, j, x=x, y=y, a=a, u=u: (lambda p, v: (x + p * cos(a) - v * sin(a), y + p * sin(a) + v * cos(a), z0 + .08 + .55 * (2 * i - 1) ** 2 * sin(pi * j) + .35 * j ** 2))((j - .5) * u, (i - .5) * 1.1 * sin(pi * min(1, .04 + .94 * j)) ** .8), 8, 12, mat('daun ' + w, w, .7), tebal=.05)
     _pinggir_tangan(A + d * 1.7, d, -up if up.x < 0 else up, (1, .1, -.10), 2.8, .85, 1); _pinggir_tangan(A + d * 7.3, d, -up if up.x < 0 else up, (1, .1, .30), 2.8, .95)
