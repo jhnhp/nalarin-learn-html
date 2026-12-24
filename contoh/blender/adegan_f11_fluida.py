@@ -452,3 +452,57 @@ def f11f_alas_geser():
     """Balok alas yang diam di bawah lapisan cairan, 210 x 40 tembus: muka atasnya y = 6, dengan dua penjepit di ujungnya."""
     X, Z = lambda x: (x - 105) / 10, lambda y: (20 - y) / 10; kubus((19.6, 7, 1.6), (0, 0, Z(14)), mat('batu alas', '#5e6b80', .55, ragam=.5, frek=3, gelap='#455166', benjol=.2), .14); kubus((20.6, 8, 1.3), (0, 0, Z(28.4)), kayu('meja', '#c98d55', '#8f5f36', .5, 'X'), .14)
     _cahaya_gambar(2.4); kamera_datar(21, 0); return dict(tembus=True, terang=.05)
+
+# ---------- pelajaran 12: hukum Stokes ----------
+def _kumulus(x, y, z, s, benih=1, puncak=((-2.6, .75), (-1.5, 1.25), (-.35, 1.9), (.75, 1.5), (1.75, 1.05), (2.75, .6))):
+    """Awan kumulus: gumpalan besar yang ditumbuhi gumpalan lebih kecil, alasnya datar. `puncak` = (letak, tinggi) tiap gumpalan besar."""
+    a = random.Random(benih); isi = [(Vector((u, a.uniform(-.25, .25), h * .52)), h * .56) for u, h in puncak] + [(Vector((u, a.uniform(-.2, .2), .28)), .55) for u in (-2.9, -2, -1, 0, 1, 2, 3)]
+    for tahap, (n, k) in enumerate(((34, .36), (22, .42))):
+        baru = []
+        for p, r in isi if not tahap else isi[13:]:
+            for _ in range(round(n * r * (r + .3)) + 3):
+                q, t = a.uniform(0, 2 * pi), a.uniform(-.15, 1); c = (1 - t * t) ** .5; d = Vector((c * cos(q), c * sin(q) * .8, t)); baru.append((p + d * r * .86, r * k * a.uniform(.75, 1.15)))
+        isi += baru
+    bm = bmesh.new()
+    for p, r in isi:
+        if p.z > -.1: bmesh.ops.create_icosphere(bm, subdivisions=2 if r < .2 else 3, radius=r, matrix=Matrix.Translation(p))
+    for v in bm.verts: v.co.z = v.co.z if v.co.z > 0 else v.co.z * .16
+    o = dari_bm('kumulus', bm, mat('kumulus', '#ffffff', 1, sss=.35), (x, y, z), (0, 0, 0), True, 0); o.scale = (s, s, s); k = o.modifiers.new('lebur', 'REMESH'); k.mode = 'VOXEL'; k.voxel_size = .034; k.use_smooth_shade = True; h = o.modifiers.new('halus', 'SMOOTH'); h.factor = .5; h.iterations = 2; o.visible_shadow = False; return o
+def _terasering(n, y0=-7, naik=.62, lebar=3.6, z0=0, benih=3):
+    """Sawah bertingkat: tiap teras punya tepi melengkung, dinding berumput, genangan air, dan rumpun padi."""
+    a = random.Random(benih); L = lebar; tepi = lambda k, x: y0 + k * L + 2.5 * sin(x * .17 + k * .45) + 1.1 * sin(x * .37 + k * .6) + .016 * x * x; xs = [-34 + 68 * i / 150 for i in range(151)]
+    air, dinding, pematang = mat('air teras', '#86aebd', .05, lapis=1), mat('dinding teras', '#7a9a4a', .95, ragam=.6, frek=2.2, benjol=.8, gelap='#5c6b35'), mat('pematang teras', '#93a85a', .95, ragam=.6, frek=3, benjol=.6, gelap='#7a7043')
+    for k in range(n):
+        z = z0 + naik * k; jala('petak teras', [(x, tepi(k, x), z) for x in xs] + [(x, tepi(k + 1, x) + .5, z) for x in xs], [(i, i + 1, 152 + i, 151 + i) for i in range(150)], air, sudut=0)
+        jala('dinding teras', [(x, tepi(k, x) - .02, z + .06) for x in xs] + [(x, tepi(k, x) - .16, z - naik - .05) for x in xs], [(i, i + 1, 152 + i, 151 + i) for i in range(150)], dinding, sudut=0); pipa([(x, tepi(k, x), z + .03) for x in xs[::2]], .13, pematang)
+        for x0 in range(-30, 32, 8): q = x0 + a.uniform(-2, 2) + k % 2 * 4; pipa([(q + .3 * d, tepi(k, q) + d * (tepi(k + 1, q) - tepi(k, q)), z + .02) for d in (0, .5, 1)], .1, pematang)
+        w, g = (('#79b83f', '#4f8f2f'), ('#9ccf4c', '#6fa535'), ('#5fa83a', '#3f7f2a'))[k % 3]; m = mat(f'padi {k % 3}', w, .8, ragam=.5, frek=2, gelap=g, sss=.1); bm = bmesh.new(); r = (.36, .4, .46, .54)[min(3, k // 2)]; j = 0
+        while j * r < L - .7:
+            x = -26
+            while x < 26:
+                x += r * a.uniform(.92, 1.08); y = tepi(k, x) + .42 + j * r + a.uniform(-.05, .05)
+                if y > tepi(k + 1, x) - .25 or noise.noise(Vector((x * .09, k * 5, 0))) < -.34: continue
+                for _ in range(7 if k < 5 else 4):
+                    q = a.uniform(0, 2 * pi); t = a.uniform(.3, .5); d = Vector((cos(q), sin(q), 0)); e_ = Vector((-sin(q), cos(q), 0)) * .028 * (1 + k * .12); p = Vector((x, y, z)); bm.faces.new([bm.verts.new(c) for c in (p - e_, p + e_, p + d * t * .22 + e_ * .8 + Vector((0, 0, t * .7)), p + d * t * .48 + Vector((0, 0, t)))])
+            j += 1
+        dari_bm('padi teras', bm, m, (0, 0, 0), (0, 0, 0), False)
+    return tepi
+def f11f_awan():
+    """Awan kumulus besar di atas sawah bertingkat, dengan gunung, pohon kelapa, dan seorang anak yang menengadah."""
+    tepi = _terasering(9); z = lambda k: .62 * k
+    kubus((200, 60, 1), (0, 58, 4.2), mat('dataran jauh', '#8fb86a', .95, ragam=.5, frek=.4, gelap='#5f8f4a'), 0).visible_diffuse = False; [_gunung(x, 92, r, t, w, 4.2, i) for i, (x, r, t, w) in enumerate(((-34, 24, 12, '#7fa39a'), (30, 30, 15, '#86a8a8'), (62, 24, 9, '#8fb0b4')))]
+    a = random.Random(8); [bola(a.uniform(.9, 1.7), (x + a.uniform(-1, 1), 29 + a.uniform(-1, 3), 5.2), mat('rimbun jauh', '#4f8f43', .9, ragam=.6, frek=2, benjol=.8, gelap='#356a30'), (1.2, 1, .9), 20, goyang=.25) for x in range(-34, 35, 2)]
+    _kelapa(-9.6, 9.2, z(4), 6.6, 1, 1.1); _kelapa(-11.6, 12.5, z(5), 6.0, 2, -.8); _kelapa(11.8, 16, z(6), 6.4, 4, -1.0)
+    with Kumpul() as g:   # dangau
+        k = kayu('tiang dangau', '#9a6a3c', '#6d4522', 1); [antara((x, y, 0), (x, y, 2.0), .07, k) for x in (-1, 1) for y in (-.7, .7)]; kubus((2.3, 1.7, .1), (0, 0, .7), k, .02); [lembar(lambda u, v, s_=s_: ((u - .5) * 3.0, s_ * 1.35 * v, 2.75 - .95 * v), 16, 6, mat('ijuk', '#a98a4e', .95, benjol=.8, frek=14, jarak=.05, ragam=.5, gelap='#7a6233'), tebal=.12) for s_ in (-1, 1)]
+    induk(g.isi, (6.3, 8.6, z(4) + .05), (0, 0, .35), 1.1)
+    _anak(-3.4, tepi(4, -3.4) + .02, z(4) + .1, .5, 2.4, dict(leher=(0, 1.62), siku=((-.42, 1.1), (.5, 1.2)), tangan=((-.45, .62), (1.02, 1.78)), lutut=((-.12, -.92), (.14, -.92)), kaki=((-.14, -1.75), (.18, -1.75)), tunduk=-.45), baju='#e0503f', celana='#35507e')
+    _kumulus(2, 62, 19.3, 7.5, 4)
+    langit([(-1, '#b9c4c4'), (0, '#e4f2fb'), (.12, '#a9d6f5'), (.45, '#5aabea'), (1, '#2f7fd2')], .85, ([(-1, '#8cc9f5'), (0, '#a9ddff'), (.1, '#6dbcf5'), (.34, '#2f93ea'), (1, '#1f74d0')], 1.35)); matahari((.66, .4, -.6), 3.8, '#fff0d2', 1.5); kamera((0, -17.5, 7.6), (.2, 30, 10.8), 30); return dict(terang=.05)
+def f11f_gelas_ukur():
+    """Gelas ukur kosong, 100 x 300 tembus: ruang dalamnya x = 28-72, dasarnya y = 274, bibirnya y = 14."""
+    Z = lambda y: (150 - y) / 10; g = kaca_jernih('kaca ukur', '#8fb4c6', .45, .03, 1.7); wadah(2.55, 26.3, .32, g, (0, 0, Z(277)), dasar=.35, bibir=.16); bubut([(0, 0), (3.9, 0), (4.0, .1), (4.0, .55), (3.75, .8), (2.9, 1.05), (2.56, 1.5), (2.5, 1.72), (0, 1.72)], kaca_jernih('kaki ukur', '#7fa8bd', .6, .04, 1.4), (0, 0, Z(292)))
+    kubus((10, 8, .5), (0, 0, Z(294.6)), kayu('meja', '#c98d55', '#8f5f36', .5, 'X'), .12); _cahaya_gambar(2.5); kamera_datar(30, 0); return dict(tembus=True, terang=.05)
+def f11f_bola_baja():
+    """Bola baja mengilap, 100 x 100 tembus: jari-jari 46."""
+    bola(4.6, (0, 0, 0), mat('baja bola', '#d5dce6', .13, logam=1), seg=96); langit([(-1, '#39435a'), (-.12, '#5d6980'), (.02, '#aab4c4'), (.3, '#f4f8ff'), (1, '#ffffff')], .95); lampu((-6, -8, 9), 420, 2.4, '#ffffff', (0, 0, 0)); kamera_datar(10, 0); return dict(tembus=True, terang=.05)
