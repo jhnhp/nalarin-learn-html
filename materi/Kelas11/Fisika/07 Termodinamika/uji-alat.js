@@ -12,4 +12,5 @@ module.exports = {
   'empat-proses-termodinamika-dasar': {proses: `geser(0,6);await harap('isobarik 6 L','besar');tombol('V tetap');geser(1,1);tombol('T tetap');geser(0,6);tombol('Q = 0');geser(0,6);await harap('adiabatik','dingin');await harap('keempatnya sampai ujung','semua');`},
   'proses-adiabatik': {gobek: `geser(0,14);await harap('serabut menyala','nyala');geser(0,11);await harap('600 K','dobel');tombol('Dorong pelan');geser(0,2);await harap('pelan sampai ujung','pelan');`},
   'kapasitas-kalor-gas': {'dua-tabung': `geser(0,1500);geser(1,1500);await harap('kalor sama','kalor');geser(1,2500);await harap('helium 5 : 3','suhu');tombol('Nitrogen');geser(0,2000);geser(1,2800);await harap('nitrogen 7 : 5','nitro');`},
+  'siklus-termodinamika-dan-mesin-kalor': {mesin: `tombol('▶ Satu langkah');await tunggu(1300);tombol('▶ Satu putaran');await tunggu(4900);await harap('satu siklus','putar');geser(0,2);geser(1,5);await harap('usaha 800 J','usaha');geser(0,3);await harap('efisiensi 27%','efisien');`},
 };

@@ -327,4 +327,34 @@
     pilih(0); segar();
   });
   misi('dua-tabung', {kalor: k => k.kalor, suhu: k => k.suhu && k.j === 0, nitro: k => k.suhu && k.j === 1});
+
+  /* ---------- 13. mesin kalor yang mengangkat beban ke rak ---------- */
+  buat('mesin', isi => {
+    const s = bidang(isi, 236, 'Silinder bertorak mengangkat beban ke rak. Di sampingnya grafik tekanan terhadap volume dengan siklus berbentuk persegi panjang'), kiri = Alat.svg('g', {}, s), kanan = Alat.svg('g', {}, s), kc = id(); let u = 0, henti = () => {}, pernah = false;
+    const jalan = (a, b) => { henti(); henti = gerakkan((b - a) * 1.1, t => { u = a + t / 1.1; lukis(); cerita(); }, () => { u = b; pernah = pernah || b === 4; selesai(); }); };
+    tombol(isi, ['▶ Satu langkah', () => { const a = u >= 4 ? 0 : Math.floor(u + 1e-6); jalan(a, a + 1); }], ['▶ Satu putaran', () => jalan(0, 4)]);
+    const k = kendali(isi), ubah = () => { henti(); u = pernah ? 4 : 0; selesai(); }, B = geser(k, 'Banyak beban', [1, 3, 1, 2], v => v + ' buah', ubah), V = geser(k, 'Volume terbesar', [2, 5, 1, 3], v => v + ' L', ubah), bawah = Alat.svg('g', {}, bidang(isi, 54, 'Batang kalor: kalor masuk terbagi menjadi usaha dan kalor yang dibuang')), kata = kabar(isi), X = 4, Y = 58, S = .62;
+    const skala = {x0: 172, y0: 194, x1: 354, y1: 12, fx: v => 172 + 28 * v, fy: p => 194 - 38 * p}, {fx, fy} = skala, hitung = () => { const p = 1 + B.v, v = V.v; return {p, v, W: 100 * (p - 1) * (v - 1), masuk: [150 * (p - 1), 250 * p * (v - 1)], keluar: [150 * v * (p - 1), 250 * (v - 1)]}; };
+    function lukis(){
+      const {p, v, W, masuk, keluar} = hitung(), Qh = masuk[0] + masuk[1], Qc = keluar[0] + keluar[1], f = i => jepit(u - i, 0, 1), vol = 1 + (v - 1) * (f(1) - f(3)), tek = 1 + (p - 1) * (f(0) - f(2)), h = 1.9 * vol, a = atasGas(h), rak = Y + S * (atasGas(1.9 * v) - 97), geserX = 52 * S + 62 * S * f(2) * 1.35, naik = u > 0 && u < 2, turun = u > 2 && u < 4;
+      kiri.innerHTML = (turun ? gambar('es', X, Y + 126, 140 * S, 50 * S) : gambar('kompor', X, Y + 134, 140 * S, 50 * S) + (naik ? gambar('api', X + 12 * S, Y + 118, 116 * S, 22, 'preserveAspectRatio="none"') : '')) + `<path d="M124 ${r1(rak + 3)}V220" stroke="#8a93a3" stroke-width="5"/><rect x="101" y="${r1(rak)}" width="43" height="6" rx="2" fill="#b98a5a" stroke="#7d5a35" stroke-width="1"/><path d="M96 221H148" stroke="var(--line-2)" stroke-width="2"/>`
+        + silinder(X, Y, S, h, {gas: warnaSuhu(150 + 45 * tek * vol, 100, 800), pekat: .4, kaca: kc}) + Array.from({length: B.v}, (_, i) => gambar('beban', u <= 2 ? X + 40 * S : X + 40 * S + (103 - X - 40 * S) * f(2), Y + S * ((u <= 2 ? a : atasGas(1.9 * v)) - 127 - 19.6 * i), 60 * S, 30 * S)).join('');
+      const P = [[1, 1], [1, p], [v, p], [v, 1], [1, 1]], L = [P[0]], n = Math.min(3, Math.floor(u)); for(let i = 0; i <= n && u > 0; i++){ const q = f(i); L.push([0, 1].map(j => P[i][j] + (P[i + 1][j] - P[i][j]) * q)); } const px = q => [fx(q[0]), fy(q[1])];
+      kanan.innerHTML = `<rect x="${fx(1)}" y="${fy(p)}" width="${28 * (v - 1)}" height="${38 * (p - 1)}" fill="${D}" fill-opacity="${u >= 4 ? .28 : .08}"/>` + jejak(P.map(px), SAMAR, 'stroke-dasharray="3 6" opacity=".7"') + jejak(L.slice(0, 3).map(px), J) + (L.length > 3 ? jejak(L.slice(2).map(px), D) : '') + sumbu({...skala, cx: [1, 2, 3, 4, 5], cy: [1, 2, 3, 4], nx: 'volume (L)', ny: 'tekanan (10⁵ Pa)'})
+        + (u >= 4 ? teks(fx((1 + v) / 2), fy((1 + p) / 2) + 6, 'W', `style="fill:${D};font-size:18px"`) : '') + `<circle cx="${r1(fx(vol))}" cy="${r1(fy(tek))}" r="7" fill="${naik ? J : turun ? D : 'var(--ink)'}" stroke="var(--surface)" stroke-width="2.5"/>`;
+      const qi = masuk[0] * f(0) + masuk[1] * f(1), qo = keluar[0] * f(2) + keluar[1] * f(3), m = 348 / Qh, isiTeks = (x, y, t, w = '#fff', c = 'start') => `<text x="${r1(x)}" y="${y}" font-size="13" font-weight="700" fill="${w}" text-anchor="${c}">${t}</text>`;
+      bawah.innerHTML = `<rect x="6" y="2" width="348" height="22" rx="4" fill="var(--surface-2)"/><rect x="6" y="28" width="348" height="22" rx="4" fill="var(--surface-2)"/><rect x="6" y="2" width="${r1(qi * m)}" height="22" rx="4" fill="${J}"/>` + (qi * m > 150 ? isiTeks(14, 18, `kalor masuk ${tulis(Math.round(qi))}\u00a0J`) : '') + `<rect x="${r1(354 - qo * m)}" y="28" width="${r1(qo * m)}" height="22" rx="4" fill="${J}" fill-opacity=".42"/>` + (qo * m > 130 ? isiTeks(346, 44, `dibuang ${tulis(Math.round(qo))}\u00a0J`, 'var(--ink)', 'end') : '') + (u >= 4 ? `<rect x="6" y="28" width="${r1(W * m)}" height="22" rx="4" fill="${D}"/>` + isiTeks(6 + W * m / 2, 44, `${tulis(W)}\u00a0J`, '#fff', 'middle') : '');
+      return {W, Qh, Qc, eta: W / Qh};
+    }
+    const TAHAP = ['', '<b>Langkah 1.</b> Gas dipanaskan. Tekanannya naik sampai cukup kuat untuk mengangkat beban.', '<b>Langkah 2.</b> Gas masih menerima kalor sambil mengembang dan mengangkat beban.', '<b>Langkah 3.</b> Beban sudah pindah ke rak. Gas didinginkan, jadi tekanannya turun.', '<b>Langkah 4.</b> Gas terus didinginkan. Gasnya menyusut dan torak turun lagi.'];
+    let tahap = -1;
+    function cerita(){
+      const n = u >= 4 ? 5 : Math.ceil(u - 1e-6); if(n === tahap && n > 0 && n < 5) return; tahap = n;
+      const {W, masuk} = hitung(), Qh = masuk[0] + masuk[1];
+      kata(n === 0 ? `${['Satu', 'Dua', 'Tiga'][B.v - 1]} beban menunggu di atas torak. Jalankan mesinnya.` : n === 5 ? `Gasnya kembali seperti semula, tetapi bebannya sudah naik. Dari ${tulis(Qh)}\u00a0J kalor, ${tulis(W)}\u00a0J menjadi usaha: efisiensinya ${desimal(W / Qh * 100, 0)}%.` : TAHAP[n], n === 5 ? 'ok' : '');
+    }
+    function selesai(){ const {W, eta} = lukis(); cerita(); lapor(isi, {putar: u >= 4, W, eta}); }
+    selesai();
+  });
+  misi('mesin', {putar: k => k.putar, usaha: k => k.putar && k.W === 800, efisien: k => k.putar && k.eta > .25});
 })();

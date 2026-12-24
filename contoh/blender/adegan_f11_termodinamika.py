@@ -453,3 +453,23 @@ def f11t_dua_silinder():
     p, h = mat('kartu empat', '#fdfcf7', .7), mat('tinta kartu', '#1b2140', .6)
     for x, t in ((-5.6, 'torak dikunci'), (3.8, 'torak bebas')): kubus((6.0, .12, 1.3), (x, -3.8, .64), p, .05, (-.25, 0, 0)); _tulis(t, .92, (x, -3.9, .62), h, (pi / 2 - .25, 0, 0))
     langit([(-1, '#c9cfdd'), (0, '#f4f1ec'), (1, '#e6efff')], .55); lampu((-8, -9, 13), 1500, 4.5, '#fff0d8', (-2, 0, 3)); lampu((11, -8, 10), 700, 5, '#dbe8ff', (3, 0, 3)); kamera((.3, -25, 8.6), (.3, .4, 5.0), 34.5); return dict(terang=.04)
+
+# ---------- pelajaran 13: mesin kalor ----------
+def f11t_pltu_pantai():
+    """Pembangkit listrik tenaga uap di tepi laut: gedung ketel, cerobong, timbunan batu bara, kapal tongkang, dan saluran air laut."""
+    from adegan_hayati import _laut, _gunung
+    from adegan_energi import _awan
+    a = random.Random(4); _laut('#3f93c4', 0, -.6); r = mat('tanah pltu', '#a8b56e', .95, ragam=.4, gelap='#7d9150', frek=1.2); kubus((200, 90, 1.6), (0, 47, -.5), r, .2); b = mat('beton pltu', '#c9c8c0', .85, benjol=.2, frek=10); kubus((200, 1.2, 1.9), (0, 1.8, -.55), b, .08); kubus((46, 20, .14), (0, 14, .34), mat('pelataran', '#bdbbb1', .9, benjol=.1, frek=8), .02)
+    d, e, h, p = mat('dinding ketel', '#dfe5ea', .6), mat('dinding turbin', '#c5d3dd', .6), mat('baja pltu', '#6d7a8c', .5, logam=.4), mat('strip pltu', '#2f6fb0', .5)
+    kubus((8, 8, 15), (-3.2, 15, 7.9), d, .08); kubus((8.1, 8.1, 1.2), (-3.2, 15, 13.2), p, .05); [kubus((.3, .3, 15), (-3.2 + u * 4.05, 15 - 4.05, 7.9), h, .02) for u in (-1, -.5, 0, .5, 1)]; [kubus((8.2, .16, .22), (-3.2, 10.9, z), h, .02) for z in (3.4, 6.4, 9.4)]; kubus((6, 6, 3), (-3.2, 15, 16.8), d, .08)
+    kubus((17, 8, 7), (9.6, 13.6, 3.9), e, .08); kubus((17.4, 8.4, .5), (9.6, 13.6, 7.6), h, .05); j = mat('jendela pltu', '#7fb4d0', .15, lapis=.8); [kubus((1.5, .12, 3.0), (2.8 + 2.0 * i, 9.56, 4.9), j, .03) for i in range(8)]
+    for x in (-10.4, -14.6):
+        bubut([(0, 0), (1.35, 0), (.85, 25), (.98, 25), (.98, 25.7), (.62, 25.7), (.62, 25)], mat('cerobong pltu', '#eceae4', .8), (x, 18, .3)); [bubut([(.93 + .02 * (25 - z), z), (.97 + .02 * (25 - z), z + .1), (.93 + .02 * (25 - z), z + 1.5)], mat('gelang merah', '#d2453a', .7), (x, 18, .3)) for z in (18.5, 22)]
+        kepulan(x, 18, 26.4, 9, 1.0, '#ffffff', 13, (1.15, .2), .34, int(-x))
+    k = mat('batu bara', '#26272b', .8, benjol=.9, frek=5); [bola(1, (x, y, .2), k, (s * 2.0, s * 1.6, s), 40, goyang=.25, frek=4) for x, y, s in ((-24, 15, 3.0), (-30, 17, 3.4), (-19.5, 12, 2.1))]; antara((-20, 13, 1.5), (-7.2, 15, 12.6), .55, h); [antara((-15.6, 13.7, 5.3), (-15.6 + q, 13.7, .3), .14, h) for q in (-.8, .8)]
+    pi_ = mat('pipa laut', '#4d9a6c', .4, lapis=.4); [pipa([(x, 9.3, 1.3), (x, 5, 1.3), (x, 2.4, 1.2), (x, .4, .4), (x, -.8, -1.2)], .62, w) for x, w in ((6.2, mat('pipa masuk', '#2f7fd0', .4, lapis=.4)), (13.0, mat('pipa keluar', '#e07b2f', .4, lapis=.4)))]; [setattr(o, 'visible_shadow', False) for i in range(4) for o in (_uap(13 + a.uniform(-1.3, 1.3), -2.2 + a.uniform(-1, 1), -.3, 2.2, .3, 6, .14, i + 20) or []) if o]
+    for x in (22, 29, 36): [antara((x + u * 1.5, 24 + v * 1.5, 0), (x + u * .25, 24 + v * .25, 14), .12, h) for u in (-1, 1) for v in (-1, 1)]; [antara((x - w, 24, z), (x + w, 24, z), .11, h) for z, w in ((10, 2.7), (12.2, 2.0))]
+    [pipa([(18 + 7 * i + (11 if i < 1 else 0) * 0, 24, 12.0) if q == 0 else (18 + 7 * i + 7 * q, 24, 12.0 - 1.4 * (1 - (2 * q - 1) ** 2)) for q in (0, .25, .5, .75, 1)], .05, _karet()) for i in range(0, 4)]
+    with Kumpul() as g: profil([(-8, 1.5), (8, 1.5), (7.2, -.6), (-7.2, -.6)], 5, mat('tongkang', '#7a3b2f', .7), 0, .06); [bola(1, (x, 0, 1.3), k, (2.4, 2.0, 1.3), 32, goyang=.25, frek=4) for x in (-5, -1.2, 2.6)]; kubus((1.6, 3, 2.6), (6.4, 0, 2.6), mat('anjungan tongkang', '#f4f5f7', .5), .08)
+    induk(g.isi, (-14.5, -6.5, -.35), (0, 0, .1), .8); [pohon(x, y, .3, u) for x, y, u in ((23.5, 8, 2.4), (28, 9, 2.8), (-38, 9, 3.0), (33.5, 7.5, 2.5), (21, 21, 3))]; _gunung(-30, 130, 60, 22, '#8aa7b4', -1, 7); _gunung(50, 150, 70, 26, '#98b2c0', -1, 5); _awan(26, 70, 34, 5.5, '#ffffff', 3); _awan(-66, 80, 33, 6, '#ffffff', 5)
+    _siang((.5, .55, -.65), 3.2, .8); kamera((1.0, -36, 11.5), (-1.0, 12, 9.6), 24.5); return dict(terang=.03)
