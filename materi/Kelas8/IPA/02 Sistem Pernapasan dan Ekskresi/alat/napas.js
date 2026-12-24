@@ -146,4 +146,64 @@
     kata('Botol ini seperti rongga dadamu. Balonnya paru-paru, dan karetnya otot diafragma. Tarik karetnya ke bawah.'); lukis();
   });
   misi('paru', {urutan: k => k.urutan, otomatis: k => k.otomatis, bocor: k => k.bocor});
+
+  /* ---------- 3. spiro: spirometer bak air yang menggambar grafik napas ---------- */
+  buat('spiro', isi => {
+    /* v = udara di paru-paru (liter). Di dalam lonceng ada 6,0 - v liter, jadi loncengnya naik saat mengembus. Volumenya dari OpenStax Biology 2e 39.2: sisa 1,2, cadangan embus 1,2, sekali napas 0,5, cadangan tarik 3,1.
+       Sesudah lari 1,5 L sekali napas dan 30 kali per menit (angka contoh), memakai cadangan atas dan bawah. Embusan kuat mengikuti lengkung eksponensial dengan tetapan 0,6 detik. Waktu di grafik berjalan CEPAT kali waktu sebenarnya. */
+    const SISA = 1.2, SANTAI = 2.4, PUNCAK = 2.9, PENUH = 6, CEPAT = 2, MODE = [{nama: 'Istirahat', kali: 15, rendah: SANTAI, tinggi: PUNCAK, masuk: 1.6, keluar: 2.4}, {nama: 'Sesudah lari', kali: 30, rendah: 2, tinggi: 3.5, masuk: .9, keluar: 1.1}];
+    const X0 = 14, Y0 = 4, KIRI = 34, KANAN = 280, SK = 12, y = l => 436 - 26 * l;
+    const s = bidang(isi, 458, 'Spirometer: corong tiup, selang, dan lonceng logam yang terbalik di dalam bak air. Di bawahnya grafik banyaknya udara di paru-paru, dari 0 sampai 6 liter.');
+    const lapisan = k => `<svg x="${X0}" y="${Y0}" width="200" height="250" viewBox="${200 * k} 0 200 250"><image href="${GAMBAR}spirometer.webp" width="800" height="250"/></svg>`;
+    s.innerHTML = `${lapisan(0)}<path data-g="tali" fill="none" stroke="#8f7c55" stroke-width="3.4"/><path data-g="tali" fill="none" stroke="#e8dcc4" stroke-width="2"/><g data-g="lonceng">${lapisan(1)}<text x="${X0 + 110.5}" y="${Y0 + 113.5}" font-size="15" font-weight="700" text-anchor="middle" fill="#16203a" stroke="#dfe4ee" stroke-width="3" stroke-linejoin="round" paint-order="stroke">lonceng</text></g>${lapisan(2)}<text x="${X0 + 110.5}" y="${Y0 + 209}" font-size="15" font-weight="700" text-anchor="middle" fill="#16203a" stroke="#dcebf2" stroke-width="3" stroke-linejoin="round" paint-order="stroke">air</text><g data-g="beban">${lapisan(3)}</g><g data-g="atas"></g>`;
+    const [gL, gB, atas] = ['lonceng', 'beban', 'atas'].map(n => s.querySelector(`[data-g="${n}"]`)), tali = s.querySelectorAll('[data-g="tali"]');
+    const SELANG = lintas('15,53 20,64 26,78 31,91 33.5,103 32,116 29,129 26.5,143 24.5,158 24.5,172 27,187 33,202 42,212 55,218.5 76,222'), jejak = {};
+    let mode = 0, v = SANTAI, t = 0, Q = 0, kini = null, awal = v, lewat = 0, bagian = [], antre = [], rekam = [[0, v]], tanda = [null, null], ukur = [false, false], temu = {}, garis = 0;
+
+    const tandai = segmen(isi, 'Keadaan', MODE.map(m => m.nama), i => { if(mode === i) return; mode = i; pasang(); kata(i ? 'Kamu baru selesai lari 100 meter, jadi napasmu terengah. Lihat gelombangnya.' : 'Kamu sudah duduk tenang lagi. Lihat gelombangnya.'); });
+    const tombol = deret(isi, ['Napas biasa', 'Tarik sedalam-dalamnya', 'Embuskan sekuat-kuatnya', 'Ulangi'], i => i < 3 ? tekan([napas, tarik, embus][i]) : ulangi()), kata = kabar(isi);
+    const pasang = () => { tandai(mode); tombol[0].textContent = mode ? 'Napas cepat' : 'Napas biasa'; };
+
+    /* ----- gerakan napas: tiap bagian punya lama (detik grafik) dan f(isi awal, 0 sampai 1) ----- */
+    const luncur = (ke, lama, usai) => ({lama, usai, f: (a, u) => a + (ke - a) * mulus(u)}), diam = (lama, usai) => ({lama, usai, f: a => a});
+    const tiup = usai => { const g = x => Math.exp(-x * x / (x + .15) / .6), L = 3.6, akhir = g(L); return {lama: L, usai, f: (a, u) => SISA + (a - SISA) * (g(L * u) - akhir) / (1 - akhir)}; };
+    const napas = () => { const m = MODE[mode], i = mode, siap = v > m.rendah + .02 && !(i && v < SANTAI + .02) || v < m.rendah - .02;
+      return [...(siap ? [luncur(m.rendah, .8 + .4 * Math.abs(v - m.rendah))] : []), luncur(m.tinggi, m.masuk, () => { tanda[i] = t; }), luncur(m.rendah, m.keluar, () => { ukur[i] = true; if(!i) temu.vt = true; const dua = ukur[0] && ukur[1];
+        kata(dua ? `Sesudah lari, sekali napas menjadi 1,5 liter dan dua kali lebih sering. Udara yang lewat <b>45 liter per menit</b>, enam kali saat istirahat. Ukuran paru-parunya tetap sama.` : i ? 'Sesudah lari, sekali napas <b>1,5 liter</b> dan 30 kali per menit. Bandingkan dengan saat istirahat.' : 'Sekali napas biasa memindahkan <b>0,5 liter</b>. Namanya <b>volume tidal</b>. Sekarang bandingkan dengan sesudah lari.', dua ? 'ok' : ''); if(dua) catat('tidal'); })]; };
+    const tarik = () => v > PENUH - .03 ? [diam(1.2, () => kata('Dadamu sudah penuh. Sekuat apa pun kamu menarik, garisnya tidak naik lagi. Sekarang embuskan.'))] : [luncur(PENUH, .9 + .5 * (PENUH - v)), diam(.7, () => { temu.vci = true; kata('Penuh! Di atas puncak napas biasa masih muat <b>3,1 liter</b> lagi. Namanya <b>cadangan inspirasi</b>. Sekarang embuskan sekuat-kuatnya.'); })];
+    const embus = () => { const dari = v; if(v < SISA + .03) return [diam(2.4, () => { temu.vr = true; kata(`Kamu terus meniup, tetapi loncengnya tidak naik lagi. Masih ada sekitar <b>1,2 liter</b> yang tidak bisa keluar. Namanya <b>volume residu</b>.${temu.vt && temu.vci ? ' Kolommu lengkap: semuanya 6,0 liter.' : ''}`, 'ok'); catat('sisa'); })];
+      return [tiup(() => { temu.vce = true; if(dari > PENUH - .1){ temu.kv = true; kata('Dari paling penuh, kamu mengeluarkan <b>4,8 liter</b> sekali tiup. Itulah <b>kapasitas vital</b>. Garisnya berhenti di sini. Coba embuskan sekali lagi.', 'ok'); catat('vital'); } else kata('Di bawah embusan biasa, kamu masih bisa mengeluarkan <b>1,2 liter</b> lagi. Namanya <b>cadangan ekspirasi</b>. Garisnya berhenti di sini. Coba embuskan sekali lagi.'); })]; };
+
+    const gelung = putaran(h => { let q = h * CEPAT; const dulu = v, tDulu = t;
+      while(q > 1e-6){ if(!kini){ while(!bagian.length && antre.length) bagian = antre.shift()(); if(!bagian.length) break; kini = bagian.shift(); awal = v; lewat = 0; }
+        const p = Math.min(q, kini.lama - lewat); lewat += p; q -= p; t += p; v = kini.f(awal, lewat / kini.lama); if(lewat > kini.lama - 1e-6){ const usai = kini.usai; kini = null; if(usai) usai(); } }
+      Q = t > tDulu ? (v - dulu) / (t - tDulu) : 0; if(t > tDulu) rekam.push([t, v]); while(rekam.length > 2 && rekam[1][0] < t - 24) rekam.shift();
+      if(!kini && !bagian.length && !antre.length){ Q = 0; gelung.henti(); } lukis(); });
+    const tekan = m => { if(antre.length < 4) antre.push(m); gelung.mulai(); };
+    const catat = k => { if(!jejak[k]){ jejak[k] = true; lapor(isi, {...jejak}); } };
+
+    /* ----- gambar ----- */
+    const kartu = (i, ky) => { const m = MODE[i], w = m.tinggi - m.rendah; return `<g transform="translate(216 ${ky})"><rect width="142" height="76" rx="11" fill="var(--surface-2)" stroke="${mode === i ? 'var(--ink)' : 'var(--line-2)'}" stroke-width="${mode === i ? 2 : 1.2}"/><text x="10" y="21" font-size="15" font-weight="700" fill="var(--ink)">${m.nama}</text>` + (ukur[i] ? `<text x="10" y="43" font-size="15" font-weight="600" fill="var(--muted)">${tulis(w, 1)} L × ${m.kali} napas</text><text x="10" y="65" font-size="16" font-weight="800" fill="var(--ink)">${tulis(w * m.kali, i ? 0 : 1)} L per menit</text>` : `<text x="10" y="46" font-size="15" font-weight="600" fill="var(--muted)">belum diukur</text>`) + '</g>'; };
+    const BAGIAN = [['vr', 0, SISA, 'var(--muted)', .5], ['vce', SISA, SANTAI, 'var(--w-j)', .62], ['vt', SANTAI, PUNCAK, BIRU, 1], ['vci', PUNCAK, PENUH, BIRU, .42]];
+    const kolom = () => { let r = `<rect x="292" y="${y(PENUH)}" width="44" height="${26 * PENUH}" rx="5" fill="var(--surface-2)" stroke="var(--line-2)" stroke-width="1.4" stroke-dasharray="5 4"/>`, kosong = null; const tanya = (a, b) => b - a > .7 ? `<text x="314" y="${n1(y((a + b) / 2) + 7)}" font-size="20" font-weight="800" text-anchor="middle" fill="var(--muted)">?</text>` : '';
+      BAGIAN.forEach(([k, a, b, w, o]) => { if(!temu[k]){ kosong = kosong || [a, b]; kosong[1] = b; return; } if(kosong){ r += tanya(...kosong); kosong = null; }
+        r += `<rect x="292" y="${n1(y(b) + .6)}" width="44" height="${n1(26 * (b - a) - 1.2)}" rx="3" fill="var(--surface)"/><rect x="292" y="${n1(y(b) + .6)}" width="44" height="${n1(26 * (b - a) - 1.2)}" rx="3" fill="${w}" opacity="${o}"/><text x="314" y="${n1(y((a + b) / 2) + 5.3)}" font-size="${k === 'vt' ? 14 : 15}" font-weight="800" text-anchor="middle" fill="${k === 'vt' ? 'var(--surface)' : 'var(--ink)'}">${tulis(b - a, 1)} L</text>`; });
+      if(kosong) r += tanya(...kosong); if(temu.kv) r += `<path d="M340 ${y(PENUH)}h4V${y(SISA)}h-4" fill="none" stroke="var(--ink)" stroke-width="2"/><text transform="translate(357.5 ${n1(y(3.6))}) rotate(-90)" font-size="15" font-weight="800" text-anchor="middle" fill="var(--ink)">4,8 L</text>`; return r; };
+    const lukis = () => { const L = PENUH - v, x = d => KIRI + 8 + (d - garis) * SK; garis = Math.max(0, t - (KANAN - KIRI - 14) / SK); const arah = Math.abs(Q) < .06 ? 0 : -Math.sign(Q);   // arah 1: udara keluar dari mulut
+      gL.setAttribute('transform', `translate(0 ${n1(-10 * L)})`); gB.setAttribute('transform', `translate(0 ${n1(10 * L)})`); tali.forEach(p => p.setAttribute('d', `M${X0 + 110.5} ${Y0 + 23}V${n1(Y0 + 89 - 10 * L)}M${X0 + 178.2} ${Y0 + 23}V${n1(Y0 + 50 + 10 * L)}`));
+      const butir = arah ? Array.from({length: 7}, (_, i) => { const k = (i / 7 + (PENUH - v) * .9) % 1, [bx, by] = SELANG(k); return `<circle cx="${n1(X0 + bx)}" cy="${n1(Y0 + by)}" r="2.7" fill="${arah > 0 ? JINGGA : BIRU}" stroke="#fff" stroke-width="1.1" opacity="${Math.min(1, 9 * k, 9 * (1 - k)).toFixed(2)}"/>`; }).join('') : '';
+      const garisY = [0, 1, 2, 3, 4, 5, 6].map(l => `<path d="M${KIRI} ${y(l)}H${KANAN}" stroke="var(--line-2)" stroke-width="${l ? .8 : 1.6}"/><text x="${KIRI - 6}" y="${y(l) + 5.3}" text-anchor="end">${l}</text>`).join('');
+      const detik = Array.from({length: 7}, (_, i) => 5 * (Math.ceil(garis / 5) + i)).filter(d => x(d) < KANAN - 8 && x(d) > KIRI + 4).map(d => `<path d="M${n1(x(d))} ${y(0)}v5" stroke="var(--muted)" stroke-width="1.4"/><text x="${n1(x(d))}" y="453.5" text-anchor="middle">${d}</text>`).join('');
+      const nilai = [0, 1].map(i => tanda[i] == null || x(tanda[i]) < KIRI + 6 ? '' : label(jepit(KIRI + 20, x(tanda[i]), KANAN - 14), y(MODE[i].tinggi) - 8, tulis(MODE[i].tinggi - MODE[i].rendah, 1) + ' L', 'text-anchor="middle"', 'var(--ink)', 'var(--surface-2)')).join('');
+      atas.innerHTML = label(2, 18, 'mulut', '', arah > 0 ? JINGGA : arah < 0 ? BIRU : 'var(--ink)') + butir + (arah > 0 ? panahTepi(X0 + .5, Y0 + 22, X0 + 11.5, Y0 + 47, JINGGA, 4.5) : arah < 0 ? panahTepi(X0 + 11.5, Y0 + 47, X0 + .5, Y0 + 22, BIRU, 4.5) : '') +
+        `<text x="216" y="21" font-size="15" font-weight="600" fill="var(--muted)">Di paru-paru</text><text x="215" y="55" font-size="30" font-weight="800" fill="var(--ink)" style="font-variant-numeric:tabular-nums">${tulis(v, 1)} L</text>` + kartu(0, 72) + kartu(1, 156) +
+        `<text x="4" y="266" font-size="15" font-weight="600" fill="var(--muted)">Udara di paru-paru (liter)</text><text x="356" y="266" font-size="15" font-weight="600" text-anchor="end" fill="var(--muted)">temuanmu</text><rect x="${KIRI}" y="274" width="${KANAN - KIRI}" height="162" rx="5" fill="var(--surface-2)"/>` +
+        (temu.vr ? `<rect x="${KIRI}" y="${y(SISA)}" width="${KANAN - KIRI}" height="${26 * SISA}" fill="var(--muted)" opacity=".28"/>` : '') + `<g font-size="15" font-weight="600" fill="var(--muted)">${garisY}${detik}<text x="${KANAN + 8}" y="453.5">detik</text></g>` +
+        (temu.vr ? `<text x="${(KIRI + KANAN) / 2}" y="${y(.6) + 5.3}" font-size="15" font-weight="700" text-anchor="middle" fill="var(--ink)">volume residu</text>` : '') +
+        `<path d="M${rekam.filter(p => x(p[0]) >= KIRI).map(([a, b]) => n1(x(a)) + ' ' + n1(y(b))).join('L')}" fill="none" stroke="var(--c)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>` + nilai + `<circle cx="${n1(x(t))}" cy="${n1(y(v))}" r="5" fill="var(--c)" stroke="var(--surface)" stroke-width="1.8"/>` + kolom(); };
+    const ulangi = () => { gelung.henti(); v = SANTAI; t = Q = 0; mode = 0; kini = null; bagian = []; antre = []; rekam = [[0, v]]; tanda = [null, null]; ukur = [false, false]; temu = {}; pasang(); awalan(); lukis(); };
+    const awalan = () => kata('Embusanmu ditampung di bawah lonceng yang terbalik di dalam air. Makin banyak udara yang keluar, makin tinggi loncengnya. Mulai dari napas biasa.');
+    pasang(); awalan(); lukis();
+  });
+  misi('spiro', {tidal: k => k.tidal, vital: k => k.vital, sisa: k => k.sisa});
 })();
