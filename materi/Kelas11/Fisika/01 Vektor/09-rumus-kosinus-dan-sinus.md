@@ -1,6 +1,6 @@
 ---
 judul: Rumus Kosinus dan Sinus
-soal: 8, 9
+soal: 8, 9 | 8, 9, 16 | 7, 8
 ringkas: Dua kapal tunda menarik 300 kN dan 500 kN, tetapi gabungannya bukan 800 kN. Sudut di antara kedua talinya ikut menentukan.
 pola: sains
 sampul: gambar/tunda.webp

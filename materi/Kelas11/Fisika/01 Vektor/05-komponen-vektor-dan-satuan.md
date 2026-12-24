@@ -1,6 +1,6 @@
 ---
 judul: Komponen dan Vektor Satuan
-soal: 3
+soal: 3 | 3 | 3
 ringkas: Satu panah miring bisa diganti dua panah yang saling tegak lurus, seperti gerak pesawat dan gerak bayangannya.
 pola: sains
 sampul: gambar/lepas-landas.webp

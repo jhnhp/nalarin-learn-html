@@ -6,25 +6,7 @@ status: lengkap
 Catatan untuk penulis. Bagian ini tidak tampil di situs.
 
 Sumber: buku siswa Fisika Kelas XI (Kemendikbudristek, 2022), Bab 1, halaman 1–26. Seluruh bab dibaca di PDF resmi sebelum daftar pelajarannya disusun.
-Kuis: paket 1 (20 soal), lihat baris "soal:" di tiap berkas. Paket 2 dan 3 ada di repo Kuis dan belum disalin ke sini saat bab ini ditulis.
-Ke-60 soal dari ketiga paket sudah dikerjakan dengan rumus di pelajaran bab ini, dan semuanya cocok dengan kuncinya.
-
-Pelajaran yang menjawab soal paket 2 dan 3:
-
-| Pelajaran | Paket 2 | Paket 3 |
-|---|---|---|
-| 1 Skalar dan vektor | 1 | 1 |
-| 2 Vektor negatif dan kelipatan | 2 | 2 |
-| 3 Penjumlahan dengan gambar | | 4 |
-| 4 Rentang resultan | 6 | 6 |
-| 5 Komponen vektor | 3 | 3 |
-| 6 Besar dan arah dari komponen | 14 | 14 |
-| 7 Vektor di ruang | 4, 5, 10 | 5, 10 |
-| 8 Menjumlahkan lewat komponen | 7, 13, 17 | 9, 13, 17, 18 |
-| 9 Rumus kosinus dan sinus | 8, 9, 16 | 7, 8 |
-| 10 Kesetimbangan dan tegangan tali | 15, 19, 20 | 15 |
-| 11 Perkalian titik dan usaha | 11, 18 | 11, 12, 19 |
-| 12 Perkalian silang dan momen gaya | 12 | 16, 20 |
+Kuis: tiga paket, masing-masing 20 soal, disalin dari repo Kuis; lihat baris "soal:" di tiap berkas. Ke-60 soalnya sudah dikerjakan dengan rumus di pelajaran bab ini, dan semuanya cocok dengan kuncinya.
 
 Kekeliruan buku (dicocokkan dengan PDF resmi, 24 Desember 2026):
 - Halaman 5: besar vektor disebut "dapat bernilai 0 dan selalu bernilai positif". Yang benar, besar vektor nol atau positif, tidak pernah negatif (pelajaran 1).

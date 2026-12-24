@@ -1,6 +1,6 @@
 ---
 judul: Menjumlahkan Lewat Komponen
-soal: 7, 13, 17, 18
+soal: 7, 13, 17, 18 | 7, 13, 17 | 9, 13, 17, 18
 ringkas: Tiga operan bola bisa dijumlahkan tanpa penggaris dan busur. Cukup dua kolom angka.
 pola: sains
 sampul: gambar/sepak-bola.webp

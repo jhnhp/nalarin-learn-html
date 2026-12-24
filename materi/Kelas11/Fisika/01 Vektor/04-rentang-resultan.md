@@ -1,6 +1,6 @@
 ---
 judul: Resultan Terbesar dan Terkecil
-soal: 6
+soal: 6 | 6 | 6
 ringkas: Dua anak menarik ban sekuat tenaga, tetapi tarikan gabungannya bisa lebih lemah daripada tarikan salah satunya.
 pola: sains
 sampul: gambar/ban.webp

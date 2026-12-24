@@ -1,5 +1,6 @@
 ---
 judul: Menjumlahkan Vektor dengan Gambar
+soal: | | 4
 ringkas: Haluan perahu tepat ke dermaga seberang, tetapi perahunya mendarat di tempat lain. Dua anak panah menjelaskan sebabnya.
 pola: sains
 sampul: gambar/perahu.webp

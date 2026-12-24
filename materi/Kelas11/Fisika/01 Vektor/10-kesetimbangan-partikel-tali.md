@@ -1,6 +1,6 @@
 ---
 judul: Kesetimbangan dan Tegangan Tali
-soal: 15, 16, 20
+soal: 15, 16, 20 | 15, 19, 20 | 15
 ringkas: Tas 100 N digantung di tengah tali. Makin lurus talinya ditarik, makin dekat talinya dengan putus.
 pola: sains
 sampul: gambar/perkemahan.webp

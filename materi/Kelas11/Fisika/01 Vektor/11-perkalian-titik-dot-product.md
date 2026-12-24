@@ -1,6 +1,6 @@
 ---
 judul: Perkalian Titik dan Usaha
-soal: 11, 12
+soal: 11, 12 | 11, 18 | 11, 12, 19
 ringkas: Dua gerobak ditarik sama kuat sejauh 5 m, tetapi usahanya berbeda. Arah talinya ikut menentukan.
 pola: sains
 sampul: gambar/gerobak.webp

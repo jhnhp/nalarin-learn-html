@@ -1,6 +1,6 @@
 ---
 judul: Perkalian Silang dan Momen Gaya
-soal: 12
+soal: 12 | 12 | 16, 20
 ringkas: Mur roda macet. Gaya yang sama bisa gagal atau berhasil, tergantung tempat dan arah kamu mendorong kuncinya.
 pola: sains
 sampul: gambar/roda.webp

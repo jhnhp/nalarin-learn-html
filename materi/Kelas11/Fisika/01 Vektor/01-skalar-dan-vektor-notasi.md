@@ -1,6 +1,6 @@
 ---
 judul: Besaran Skalar dan Vektor
-soal: 1
+soal: 1 | 1 | 1
 ringkas: Pesan "300 meter dari tugu" belum cukup untuk menemukan sebuah warung. Yang kurang adalah arahnya.
 pola: sains
 sampul: gambar/kampung.webp

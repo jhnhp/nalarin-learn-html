@@ -1,6 +1,6 @@
 ---
 judul: Vektor Sama, Negatif, dan Kelipatannya
-soal: 2, 4
+soal: 2, 4 | 2 | 2
 ringkas: Satu perintah menggeser seluruh pertunjukan drone. Tanda minus dan angka di depan vektor mengubah perintah itu.
 pola: sains
 sampul: gambar/drone-malam.webp

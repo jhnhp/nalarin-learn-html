@@ -1,6 +1,6 @@
 ---
 judul: Besar dan Arah dari Komponen
-soal: 14, 19
+soal: 14, 19 | 14 | 14
 ringkas: Kalkulator bisa mengirim kapal penolong ke arah yang terbalik. Tanda kedua komponennya memberi tahu kapan arahnya harus diperbaiki.
 pola: sains
 sampul: gambar/nelayan.webp

@@ -129,5 +129,5 @@ Pembahasan: $0,25F = 0,75 \times 20$, jadi $F = 60$ N.
 :::
 
 :::kuis
-Ada 20 soal dengan pembahasan, dari notasi vektor sampai perkalian silang.
+Ada 3 paket, masing-masing 20 soal dengan pembahasan, dari notasi vektor sampai perkalian silang. Kerjakan satu paket dulu, lalu pakai yang lain untuk latihan tambahan.
 :::

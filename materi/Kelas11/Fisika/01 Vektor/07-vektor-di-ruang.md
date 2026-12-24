@@ -1,6 +1,6 @@
 ---
 judul: Vektor di Ruang
-soal: 5, 10
+soal: 5, 10 | 4, 5, 10 | 5, 10
 ringkas: Drone tidak hanya bergerak ke timur dan utara, tetapi juga naik. Satu huruf tambahan cukup untuk menuliskannya.
 pola: sains
 sampul: gambar/obat.webp
