@@ -6,4 +6,7 @@ module.exports = {
   'aksi-dan-reaksi': {sapi: `geser(0,1000);geser(1,400);await harap('1.000 N dan 400 N','maju');geser(0,700);await harap('700 N dan 400 N','tali');geser(0,400);await harap('sama besar','tetap');`},
   'gaya-gesek-statis-dan-kinetis': {lemari: `geser(0,160);await harap('160 N di ubin kering','puncak');geser(0,170);await tunggu(200);geser(0,120);await harap('120 N saat bergeser','tetap');tombol('Karpet');geser(0,250);await harap('250 N di karpet','karpet');`},
   'dinamika-pada-bidang-miring': {papan: `geser(0,26);await harap('kayu, 2 kg, 26 derajat','batas');$$('.segmen')[1].children[1].click();await harap('kayu, 8 kg, 26 derajat','massa');tombol('Es');geser(0,45);await harap('es, 45 derajat','licin');`},
+  'gaya-normal-pada-lift-bergerak': {lift: `geser(0,3);geser(0,5);await harap('naik, kecepatan tetap','sama');geser(0,7);await harap('naik, melambat','ringan');tombol('Turun');geser(0,7);await harap('turun, melambat','berat');`},
+  'sistem-benda-terhubung-katrol': {katrol: `geser(0,3);geser(1,5);tombol('Lepaskan');await harap('3 dan 5 kg','pelan');geser(0,10);geser(1,10);tombol('Lepaskan');await harap('10 dan 10 kg','kuat');tombol('Kereta');geser(0,6);geser(1,4);tombol('Lepaskan');await harap('kereta 6 kg, beban 4 kg','meja');`},
+  'gaya-hambat-dan-kecepatan-terminal': {terjun: `tombol('Lompat');await tunggu(6500);await harap('telungkup 20 detik','tetap');tombol('Merapat');await tunggu(4500);await harap('merapat','kejar');tombol('Parasut');await tunggu(4500);await harap('parasut terbuka','buka');`},
 };
