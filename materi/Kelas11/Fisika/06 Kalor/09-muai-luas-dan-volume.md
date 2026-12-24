@@ -53,22 +53,22 @@ Panjang dan lebar sama-sama bertambah, jadi tambahannya dua kali. Sudut kecilnya
 
 :::bertahap
 ### Pelat tembaga
-Pelat tembaga berukuran $50 \times 80$ cm ($\alpha = 17 \times 10^{-6}\text{ /°C}$) dipanaskan dari 20 °C sampai 70 °C. Berapa tambahan luasnya?
+Pelat tembaga berukuran $50 \times 80$ cm ($\alpha = 17 \times 10^{-6}$ per °C) dipanaskan dari 20 °C sampai 70 °C. Berapa tambahan luasnya?
 1. $A_0 = 50 \times 80 = 4.000$ cm².
-2. $2\alpha \, \Delta T = 34 \times 10^{-6} \times 50 = 0{,}0017$.
+2. $2\alpha = 34 \times 10^{-6}$, jadi $2\alpha \, \Delta T = 0{,}0017$.
 3. $\Delta A = 0{,}0017 \times 4.000 = 6{,}8$ cm².
 ### Lubang di pelat baja
-Luas lubang di pelat baja ($\alpha = 12 \times 10^{-6}\text{ /°C}$) 250 cm². Pelatnya naik 150 °C. Berapa luas lubangnya sekarang?
+Luas lubang di pelat baja ($\alpha = 12 \times 10^{-6}$ per °C) 250 cm². Pelatnya naik 150 °C. Berapa luas lubangnya sekarang?
 1. $\Delta A = 2 \times 12 \times 10^{-6} \times 250 \times 150 =$ [[0,9]] cm².
 2. Lubangnya **membesar** menjadi $250 + 0{,}9 =$ [[250,9]] cm².
 ### Balok aluminium
-Balok aluminium 500 cm³ ($\alpha = 24 \times 10^{-6}\text{ /°C}$) dipanaskan dari 25 °C sampai 125 °C. Berapa tambahan volumenya?
+Balok aluminium 500 cm³ ($\alpha = 24 \times 10^{-6}$ per °C) dipanaskan dari 25 °C sampai 125 °C. Berapa tambahan volumenya?
 jawab: 3,6
 satuan: cm³
 keliru: 1,2 | Untuk volume, pakai $\gamma = 3\alpha$.
 keliru: 2,4 | Itu untuk luas. Untuk volume, pakai $\gamma = 3\alpha$.
 keliru: 4,5 | Pakai perubahan suhunya, 100 °C.
-bahas: $\Delta V = 3 \times 24 \times 10^{-6} \times 500 \times 100 = 3{,}6$ cm³.
+bahas: $\gamma = 3\alpha = 72 \times 10^{-6}$, jadi $\Delta V = 72 \times 10^{-6} \times 50.000 = 3{,}6$ cm³.
 :::
 
 Cairan memuai jauh lebih banyak daripada zat padat. Coba isi tangki ini sampai penuh.
@@ -85,15 +85,15 @@ Tangkinya ikut memuai, jadi yang tumpah hanya selisihnya:
 $$V_{\text{tumpah}} = (\gamma_{\text{cairan}} - 3\alpha_{\text{wadah}}) \, V_0 \, \Delta T$$
 
 :::contoh Drum di bawah terik matahari
-Drum baja 200 L ($\alpha = 12 \times 10^{-6}\text{ /°C}$) diisi penuh bensin ($\gamma = 950 \times 10^{-6}\text{ /°C}$) pada 20 °C, lalu memanas sampai 40 °C. Berapa liter yang tumpah?
-1. Selisih koefisien: $950 - 3 \times 12 = 914$, dikali $10^{-6}\text{ /°C}$.
+Drum baja 200 L ($\alpha = 12 \times 10^{-6}$ per °C) diisi penuh bensin ($\gamma = 950 \times 10^{-6}$ per °C) pada 20 °C, lalu memanas sampai 40 °C. Berapa liter yang tumpah?
+1. Selisih koefisien: $950 - 3 \times 12 = 914$, dikali $10^{-6}$ per °C.
 2. $V_0 \, \Delta T = 200 \times 20 = 4.000$.
-3. $V_{\text{tumpah}} = 914 \times 10^{-6} \times 4.000 \approx 3{,}66$ L.
+3. $914 \times 10^{-6} \times 4.000 \approx 3{,}66$ L yang tumpah.
 Jawaban: Sekitar 3,7 liter.
 :::
 
 :::info Catatan buku
-Tabel 6.3 di buku (halaman 164) memuat koefisien muai **volume** untuk cairan dan gas. Angka alkohol, benzena, aseton, dan udaranya 10 kali terlalu kecil: [alkohol](https://openstax.org/books/university-physics-volume-2/pages/1-3-thermal-expansion) seharusnya sekitar $1{,}1 \times 10^{-3}\text{ /°C}$.
+Tabel 6.3 di buku (halaman 164) memuat koefisien muai **volume** untuk cairan dan gas. Angka alkohol, benzena, aseton, dan udaranya 10 kali terlalu kecil: [alkohol](https://openstax.org/books/university-physics-volume-2/pages/1-3-thermal-expansion) seharusnya sekitar $1{,}1 \times 10^{-3}$ per °C.
 :::
 
 ## Di dunia nyata | Sisakan ruang

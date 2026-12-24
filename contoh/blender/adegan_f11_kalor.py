@@ -361,7 +361,7 @@ def f11k_alat_joule():
     """Alat Joule dari depan, 360 x 230: gulungan, dua katrol, dan bejana kaca. Beban, tali, air, dan kincirnya terpisah."""
     k = kayu('kayu alat', '#b98350', '#8a5a30', .5, 'Z', .5, .2); kx = kayu('kayu alat x', '#b98350', '#8a5a30', .5, 'X', .5, .2); b = _baja('#9aa2b0', .3); kubus((34, 3, .9), (0, 0, -10.9), kx, .2); [kubus((1.1, .9, 18.6), (s * 16.2, .6, -1.2), k, .12) for s in (-1, 1)]; kubus((34, 1.1, 1.1), (0, .6, 8.6), kx, .12)
     for s in (-1, 1): kubus((.5, .9, 1.6), (s * 11.5, .5, 7.6), b, .1); cakram(s * 11.5, -.3, 6.4, 1.35, .5, b, .1); cakram(s * 11.5, -.45, 6.4, 1.0, .5, mat('muka katrol', '#e6d3a4', .5), .06); cakram(s * 11.5, -.6, 6.4, .24, .5, b, .04)
-    antara((0, .2, 9.6), (0, .2, 1.2), .22, b); silinder(1.25, 3.0, (0, .2, 4.4), kx, .1); [silinder(1.55, .28, (0, .2, z), b, .08) for z in (4.2, 7.2)]
+    antara((0, .2, 9.6), (0, .2, -1.2), .22, b); silinder(1.25, 3.0, (0, .2, 4.4), kx, .1); [silinder(1.55, .28, (0, .2, z), b, .08) for z in (4.2, 7.2)]
     lempeng([(-6.1, -10.3), (6.1, -10.3), (6.1, .9), (5.6, .9), (5.6, -9.8), (-5.6, -9.8), (-5.6, .9), (-6.1, .9)], 3, mat('bejana kaca joule', '#a9cddd', .1, lapis=1, alfa=.6), (0, 0, 0), (pi / 2, 0, 0), tumpul=.05); [kubus((5.1, 2.9, .5), (s * 3.3, 0, 1.0), kx, .1) for s in (-1, 1)]; _cahaya_gambar(2.4); kamera_datar(36, 0); return dict(tembus=True)
 def f11k_kincir():
     """Kincir pengaduk, 8 sikap berukuran 100 x 90, diputar 45 derajat dalam satu lembar."""

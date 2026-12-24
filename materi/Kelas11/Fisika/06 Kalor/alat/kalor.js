@@ -11,7 +11,8 @@
   // angka dan satuannya, juga hitungan pendek, pindah baris bersama-sama
   const rapat = t => t.replace(/ ([=≈+−×:]) /g, '\u00a0$1\u00a0').replace(/(\d) (°C|°F|K|J|kJ|W|kg|g|cm|mm|m|menit|detik)(?![\wÀ-ÿ])/g, '$1\u00a0$2');
   const kabar = isi => { const k = el('<div class="kabar" aria-live="polite"></div>'); isi.appendChild(k); return (t, jenis = '') => { k.className = 'kabar ' + jenis; k.innerHTML = rapat(t); }; };
-  const kendali = isi => { const k = el('<div class="geser"></div>'); isi.appendChild(k); return k; };
+  // di laptop, empat penggeser disusun dua-dua supaya pasangannya sebaris
+  const kendali = (isi, berpasangan) => { const k = el('<div class="geser"></div>'); if(berpasangan) k.style.gridTemplateColumns = 'repeat(auto-fit,minmax(min(100%,250px),1fr))'; isi.appendChild(k); return k; };
   const deret = (isi, ...T) => { const d = el(`<div class="deret">${T.map(([t, , utama]) => `<button type="button" class="btn sm${utama ? ' primary' : ''}">${t}</button>`).join('')}</div>`); isi.appendChild(d); T.forEach(([, fn], i) => { d.children[i].onclick = fn; }); return [...d.children]; };
   const gambar = (n, x, y, w, h, a = '') => `<image href="${GAMBAR}${n}.webp" x="${r1(x)}" y="${r1(y)}" width="${r1(w)}" height="${r1(h)}" ${a}/>`;
   // kotak ke-k dari lembar gambar berisi beberapa kotak u × v yang berjajar
@@ -94,7 +95,7 @@
   /* ---------- 3. dua pelat pemanas yang sama ---------- */
   const BAHAN = [['Air', 4200], ['Kayu', 1760], ['Aluminium', 900], ['Kaca', 840], ['Besi', 450], ['Tembaga', 390], ['Perak', 230]];
   buat('pemanas', isi => {
-    const s = bidang(isi, 312, 'Dua pelat pemanas 500 watt, masing-masing memanaskan satu bahan, dan grafik suhunya terhadap waktu. Angkanya ada di bawah gambar.'), k = kendali(isi), g = grafik(44, 190, 300, 84, [0, 60, 20], [0, 160, 40], 'waktu (detik)', 'suhu (°C)');
+    const s = bidang(isi, 312, 'Dua pelat pemanas 500 watt, masing-masing memanaskan satu bahan, dan grafik suhunya terhadap waktu. Angkanya ada di bawah gambar.'), k = kendali(isi, true), g = grafik(44, 190, 300, 84, [0, 60, 20], [0, 160, 40], 'waktu (detik)', 'suhu (°C)');
     const P = ['kiri', 'kanan'].map((n, i) => ({n, b: geser(k, `Bahan ${n}`, [0, 6, 1, i ? 0 : 4], v => BAHAN[v][0], ulang), m: geser(k, `Massa ${n}`, [1, 4, .5, 1], v => desimal(v) + ' kg', ulang)}));
     let t = 0, henti = () => {}; deret(isi, ['Panaskan 60 detik', () => { henti(); t = 0; henti = gerakkan(3, q => { t = q * 20; segar(); }, () => lapor(isi, {jadi: 1, C: P.map(C), sama: P[0].b.v === P[1].b.v})); }, 1], ['Ulangi', ulang]);
     const angka = hasil(isi, ['Kapasitas kiri', 'Kapasitas kanan', 'Suhu kiri naik', 'Suhu kanan naik']), kata = kabar(isi), C = p => BAHAN[p.b.v][1] * p.m.v, naik = p => 500 * t / C(p), w = [J, U];
@@ -129,7 +130,7 @@
 
   /* ---------- 5. asas Black: air panas dituang ke air dingin, lalu logam yang belum dikenal ---------- */
   buat('campur', isi => {
-    const s = bidang(isi, 220, 'Air panas di tangki atas mengalir ke air dingin di bawahnya. Di sebelahnya, dua kotak yang luasnya menunjukkan kalor yang dilepas dan yang diterima. Angkanya ada di bawah gambar.'), k = kendali(isi);
+    const s = bidang(isi, 220, 'Air panas di tangki atas mengalir ke air dingin di bawahnya. Di sebelahnya, dua kotak yang luasnya menunjukkan kalor yang dilepas dan yang diterima. Angkanya ada di bawah gambar.'), k = kendali(isi, true);
     const m1 = geser(k, 'Massa air panas', [100, 400, 50, 200], v => v + ' g', ulang), T1 = geser(k, 'Suhu air panas', [50, 100, 5, 90], v => v + ' °C', ulang), m2 = geser(k, 'Massa air dingin', [100, 400, 50, 300], v => v + ' g', ulang), T2 = geser(k, 'Suhu air dingin', [0, 40, 5, 15], v => v + ' °C', ulang);
     let p = 0, q = 0, henti = () => {}; deret(isi, ['Campurkan', () => { henti(); p = q = 0; henti = gerakkan(3.4, t => { p = Math.min(1, t / 1.4); q = batas((t - 1.2) / 2.2, 0, 1); segar(); }, () => lapor(isi, {m: [m1.v, m2.v], T: akhir()})); }, 1], ['Ulangi', ulang]);
     const angka = hasil(isi, ['Suhu akhir', 'Air panas turun', 'Air dingin naik']), kata = kabar(isi), akhir = () => (m1.v * T1.v + m2.v * T2.v) / (m1.v + m2.v), Y = T => 196 - 1.62 * T;
@@ -194,7 +195,7 @@
 
   /* ---------- 7. es dan air ---------- */
   buat('esair', isi => {
-    const s = bidang(isi, 262, 'Gelas berisi campuran es dan air. Di bawahnya, satu batang menunjukkan kalor yang bisa dilepas air, dan satu batang lagi kalor yang dibutuhkan es.'), k = kendali(isi);
+    const s = bidang(isi, 262, 'Gelas berisi campuran es dan air. Di bawahnya, satu batang menunjukkan kalor yang bisa dilepas air, dan satu batang lagi kalor yang dibutuhkan es.'), k = kendali(isi, true);
     const e = geser(k, 'Massa es', [50, 400, 50, 100], v => v + ' g', segar), Te = geser(k, 'Suhu es', [-20, 0, 5, 0], v => desimal(v) + ' °C', segar), a = geser(k, 'Massa air', [100, 400, 50, 300], v => v + ' g', segar), Ta = geser(k, 'Suhu air', [5, 90, 5, 60], v => v + ' °C', segar), angka = hasil(isi, ['Suhu akhir', 'Es yang tersisa']), kata = kabar(isi);
     function segar(){
       const Qa = a.v * 4.2 * Ta.v / 1000, Q1 = e.v * 2.1 * -Te.v / 1000, Q2 = e.v * .336, beda = Qa - Q1 - Q2, sisa = beda >= -1e-9 ? 0 : (Q1 + Q2 - Qa) / .336, T = beda > 0 ? beda * 1000 / (4.2 * (e.v + a.v)) : 0, pas = Math.abs(beda) < 1e-9;
@@ -391,7 +392,7 @@
   /* ---------- 12. dua batang yang disambung ---------- */
   const KAWAT = [...BATANG.slice(0, 2), ['Kuningan', 109, 0, '#e2bb5e', '#a87c1f'], BATANG[2], BATANG[3]];
   buat('sambung', isi => {
-    const s = bidang(isi, 262, 'Dua batang disambung di antara benda 100 °C dan benda 20 °C, dengan grafik suhu di sepanjang batangnya.'), k = kendali(isi), nama = v => KAWAT[v][0];
+    const s = bidang(isi, 262, 'Dua batang disambung di antara benda 100 °C dan benda 20 °C, dengan grafik suhu di sepanjang batangnya.'), k = kendali(isi, true), nama = v => KAWAT[v][0];
     const a = geser(k, 'Batang kiri', [0, 4, 1, 0], nama, segar), p = geser(k, 'Panjang kiri', [10, 50, 1, 30], v => v + ' cm', segar), b = geser(k, 'Batang kanan', [0, 4, 1, 3], nama, segar), q = geser(k, 'Panjang kanan', [10, 50, 1, 30], v => v + ' cm', segar), angka = hasil(isi, ['Suhu sambungan', 'Kalor tiap detik']), kata = kabar(isi), g = grafik(46, 104, 260, 112, [0, 100, 20], [0, 100, 50], 'jarak dari ujung panas (cm)', 'suhu (°C)');
     function segar(){
       // penampangnya 4 cm²; hambatan tiap batang R = L / kA

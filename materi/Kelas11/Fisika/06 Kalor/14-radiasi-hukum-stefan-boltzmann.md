@@ -59,7 +59,7 @@ Kawat lampu pijar bersuhu 2.000 K. Luas permukaannya $2 \times 10^{-4}$ m² dan 
 1. $T^4 = 2.000^4 = 1{,}6 \times 10^{13}$.
 2. Kalikan dengan $\sigma$: $1{,}6 \times 10^{13} \times \sigma = 907.200$.
 3. $eA = 0{,}25 \times 2 \times 10^{-4} = 5 \times 10^{-5}$.
-4. $H = 5 \times 10^{-5} \times 907.200 = 45{,}36$ W.
+4. $907.200 \times 5 \times 10^{-5} = 45{,}36$ W.
 ### Tapal kuda
 Tapal kuda bersuhu 27 °C memancarkan 8 W. Di tungku, suhunya menjadi 927 °C.
 1. Suhunya naik dari 300 K menjadi [[1.200|1200]] K, yaitu 4 kali.

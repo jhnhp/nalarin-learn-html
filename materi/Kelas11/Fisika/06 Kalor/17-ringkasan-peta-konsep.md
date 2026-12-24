@@ -79,7 +79,7 @@ Ruang hampa menutup konduksi dan konveksi. Lapisan perak memantulkan radiasi. Tu
 | Es dan air langsung dihitung dengan asas Black | Periksa dulu apakah semua esnya bisa mencair |
 | Lubang di pelat logam menyempit saat dipanaskan | Lubangnya ikut membesar |
 | Selimut menghasilkan panas | Selimut menahan kalor tubuhmu |
-| Suhu di rumus radiasi boleh dalam °C | Harus dalam kelvin, karena dipangkatkan empat |
+| Suhu di rumus radiasi boleh dalam °C | Harus dalam kelvin, karena dipangkatkan empat |
 
 ## Latihan campuran | Caranya tidak diberi tahu
 
@@ -134,10 +134,10 @@ Pembahasan: Luasnya memberi $\frac{1}{2}$, dan tebalnya memberi $\frac{1}{2}$ la
 :::cek
 Batang P dua kali lebih panjang daripada batang Q, tetapi koefisien muainya setengahnya. Suhu keduanya naik sama besar. Pertambahan panjang P adalah …
 
-- [ ] empat kali pertambahan panjang Q
-- [x] sama dengan pertambahan panjang Q
-- [ ] dua kali pertambahan panjang Q
-- [ ] setengah pertambahan panjang Q
+- [ ] empat kali pertambahan panjang Q
+- [x] sama dengan pertambahan panjang Q
+- [ ] dua kali pertambahan panjang Q
+- [ ] setengah pertambahan panjang Q
 
 Petunjuk: Pertambahan panjang bergantung pada hasil kali $\alpha$, $L_0$, dan $\Delta T$.
 Pembahasan: $2 \times \frac{1}{2} = 1$, jadi pertambahan panjangnya sama.

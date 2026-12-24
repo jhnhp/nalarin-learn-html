@@ -74,7 +74,8 @@ $$Q = P \, t$$
 Panci aluminium 0,4 kg berisi 2 kg air dipanaskan dari 30 °C sampai 90 °C. Berapa kalor yang dibutuhkan?
 1. Kapasitas kalor panci $0{,}4 \times 900 = 360$ J/°C.
 2. Kapasitas kalor air $2 \times 4.200 = 8.400$ J/°C.
-3. $Q = (360 + 8.400) \times 60 = 525.600$ J.
+3. Jumlahnya $360 + 8.400 = 8.760$ J/°C.
+4. $Q = 8.760 \times 60 = 525.600$ J.
 ### Logam misterius
 Balok logam 2,5 kg menyerap 33.750 J, dan suhunya naik 30 °C. Logam apa ini?
 1. $C = \frac{33.750}{30} =$ [[1.125]] J/°C.
