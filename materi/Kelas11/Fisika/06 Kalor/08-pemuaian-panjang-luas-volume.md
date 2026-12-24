@@ -48,16 +48,16 @@ $L_0$ panjang awal dan $\Delta L$ tambahan panjangnya. **Koefisien muai panjang*
 :::
 
 :::svg gambar/muai-bahan.svg
-Setelah dipanaskan 100 °C. Untuk aluminium, $\alpha = 24 \times 10^{-6}$ /°C. Invar, campuran besi dan nikel, hampir tidak memuai.
+Setelah dipanaskan 100 °C. Untuk aluminium, $\alpha = 24 \times 10^{-6}$&nbsp;/°C. Invar, campuran besi dan nikel, hampir tidak memuai.
 :::
 
 :::bertahap
 ### Kabel tembaga
-Kabel tembaga 60 m ($\alpha = 17 \times 10^{-6}$ /°C) memanas dari 18 °C sampai 43 °C. Berapa tambahan panjangnya?
+Kabel tembaga 60 m ($\alpha = 17 \times 10^{-6}$&nbsp;/°C) memanas dari 18 °C sampai 43 °C. Berapa tambahan panjangnya?
 1. $\Delta T = 43 - 18 = 25$ °C.
 2. $\Delta L = 17 \times 10^{-6} \times 60 \times 25 = 0{,}0255$ m, atau 2,55 cm.
 ### Pipa yang hampir menyentuh dinding
-Pipa kuningan 4 m ($\alpha = 19 \times 10^{-6}$ /°C) berjarak 5,7 mm dari dinding pada 25 °C. Pada suhu berapa pipa itu menyentuhnya?
+Pipa kuningan 4 m ($\alpha = 19 \times 10^{-6}$&nbsp;/°C) berjarak 5,7 mm dari dinding pada 25 °C. Pada suhu berapa pipa itu menyentuhnya?
 1. Setiap 1 °C, pipa memanjang $19 \times 10^{-6} \times 4.000 =$ [[0,076]] mm.
 2. $\Delta T = \frac{5{,}7}{0{,}076} =$ [[75]] °C.
 3. Pipa menyentuh dinding pada $25 + 75 = 100$ °C.
@@ -67,11 +67,11 @@ jawab: 24
 satuan: × 10⁻⁶ /°C
 keliru: 72 | Bagi juga dengan panjang awalnya.
 keliru: 720 | Bagi juga dengan kenaikan suhunya.
-bahas: $\alpha = \frac{2{,}16}{3.000 \times 30} = 24 \times 10^{-6}$ /°C, jadi batang itu mungkin aluminium.
+bahas: $\alpha = \frac{2{,}16}{3.000 \times 30} = 24 \times 10^{-6}$&nbsp;/°C, jadi batang itu mungkin aluminium.
 :::
 
 :::contoh Kapan kedua batang sama panjang?
-Pada 20 °C, batang kuningan 50,000 cm dan batang baja 50,021 cm. Keduanya dipanaskan bersama. Koefisien muainya $19 \times 10^{-6}$ dan $12 \times 10^{-6}$ /°C.
+Pada 20 °C, batang kuningan 50,000 cm dan batang baja 50,021 cm. Keduanya dipanaskan bersama. Koefisien muainya $19 \times 10^{-6}$ dan $12 \times 10^{-6}$&nbsp;/°C.
 1. Setiap 1 °C, kuningan mengejar $50 \times (19 - 12) \times 10^{-6} = 0{,}00035$ cm.
 2. Selisih awalnya 0,021 cm, jadi $\Delta T = \frac{0{,}021}{0{,}00035} = 60$ °C.
 3. Suhunya $20 + 60 = 80$ °C.
@@ -101,7 +101,7 @@ Kabel dipasang agak kendur, supaya tidak tertarik kencang saat udara dingin.
 ## Cek | Uji pemahamanmu
 
 :::cek
-Jembatan baja 80 m ($\alpha = 12 \times 10^{-6}$ /°C) mendingin dari 35 °C sampai 10 °C. Jembatan itu memendek …
+Jembatan baja 80 m ($\alpha = 12 \times 10^{-6}$&nbsp;/°C) mendingin dari 35 °C sampai 10 °C. Jembatan itu memendek …
 
 - [ ] 0,24 cm
 - [x] 2,4 cm

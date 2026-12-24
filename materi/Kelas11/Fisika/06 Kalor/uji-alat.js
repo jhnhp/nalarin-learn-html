@@ -31,4 +31,8 @@ module.exports = {
     cincin: `geser(0, 100); geser(1, 100); tombol('Turunkan bola'); await tunggu(1500); await harap('sama panas', 'sama'); geser(1, 20); await tunggu(1500); await harap('lolos', 'lolos'); geser(0, 20); tombol('Angkat bola'); await tunggu(1500); await harap('tertahan', 'jepit');`,
     tumpah: `geser(0, 60); $$('.segmen')[0].children[1].click(); await harap('alkohol', 'banyak'); $$('.segmen')[0].children[0].click(); geser(1, 2); await harap('aluminium', 'bahan'); geser(1, 1); geser(2, 9.6); await harap('9,6 liter', 'aman');`,
   },
+  'anomali-air': {
+    anomali: `geser(0, 4); await harap('4 derajat', 'padat'); geser(0, 8); await harap('8 derajat', 'kembar');`,
+    danau: `for(let i = 1; i < 20; i++){ geser(0, i); await tunggu(60); } geser(0, 6); await tunggu(300); for(let i = 4; i < 12; i++){ geser(0, i); await tunggu(700); } await harap('4 derajat', 'empat'); geser(0, 90); await harap("hari 90", "atas"); $$('.segmen')[0].children[1].click(); geser(0, 90); await harap("beku", "dasar");`,
+  },
 };

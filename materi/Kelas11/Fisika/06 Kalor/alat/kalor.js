@@ -296,4 +296,54 @@
     tandai(0); segar();
   });
   misi('tumpah', {banyak: k => k.luap > 400, aman: k => k.n === 0 && k.T === 60 && k.luap <= .5 && k.ruang < 100, bahan: k => k.n === 0 && k.T === 60 && k.V === 10 && k.w === 2});
+
+  /* ---------- 10. air yang memuai saat didinginkan, dan danau di musim dingin ---------- */
+  // massa jenis air (kg/m³) menurut Kell, 1975
+  const padat = t => (999.83952 + 16.945176 * t - 7.9870401e-3 * t ** 2 - 46.170461e-6 * t ** 3 + 105.56302e-9 * t ** 4 - 280.54253e-12 * t ** 5) / (1 + 16.87985e-3 * t);
+  buat('anomali', isi => {
+    const s = bidang(isi, 238, 'Labu penuh air dengan pipa kecil di atasnya, dan grafik massa jenis airnya terhadap suhu. Permukaan air di pipa paling rendah pada 4 °C.'), k = kendali(isi), g = grafik(196, 40, 150, 140, [0, 12, [0, 4, 8, 12]], [999.4, 1000, [999.4, 999.7, 1000]], 'suhu (°C)', 'massa jenis (kg/m³)', v => v, v => desimal(v, 1));
+    const T = geser(k, 'Suhu air', [0, 12, .5, 12], v => desimal(v, 1) + ' °C', segar), angka = hasil(isi, ['Volume 1 kg air (mL)', 'Massa jenis (kg/m³)']), kata = kabar(isi), maks = padat(4), Y = t => 92 - 150 * (maks / padat(t) - 1) * 1000, P = [...Array(49)].map((_, i) => [i / 4, padat(i / 4)]);
+    function segar(){
+      const t = T.v, y = Y(t), c = rupa(t / 14); let o = `<g fill="${c}" fill-opacity=".62"><circle cx="60" cy="174" r="47.5"/><rect x="48.5" y="97" width="23" height="34"/><rect x="56.6" y="${r1(y + 4)}" width="6.8" height="${r1(97 - y)}"/></g>` + gambar('labu', 0, 4, 120, 230);
+      o += `<path d="M70 ${r1(Y(4) + 4)}H126" stroke="${U}" stroke-width="2" stroke-dasharray="5 3"/>` + kecil(126, Y(4) - 3, '4 °C', 'end', U) + `<path d="M66 ${r1(y + 4)}H82" stroke="var(--ink)" stroke-width="2.6"/>` + teks(60, 180, desimal(t, 1) + ' °C', 'style="font-size:18px"');
+      o += `<text x="196" y="22" font-size="13" font-weight="600" fill="${SAMAR}">massa jenis (kg/m³)</text>` + g.o.replace(/<text x="4"[^>]*>massa jenis \(kg\/m³\)<\/text>/, '') + jalur(g, P, AIR) + bulat(g.X(t), g.Y(padat(t)), J, 6.5); s.innerHTML = o; angka(tulis(1e6 / padat(t), 2), tulis(padat(t), 2));
+      kata(t === 4 ? '<b>Paling padat.</b> Dipanaskan atau didinginkan dari sini, airnya memuai.' : t > 4 ? 'Di atas 4 °C, air seperti benda lain: didinginkan, lalu menyusut.' : 'Di bawah 4 °C, air <b>memuai</b> saat didinginkan. Permukaannya naik lagi.', t === 4 ? 'ok' : ''); lapor(isi, {t});
+    }
+    segar();
+  });
+  misi('anomali', {padat: k => k.t === 4, kembar: k => k.t === 8});
+
+  // danau sedalam 5 m, 20 lapis; udaranya −10 °C. Mengembalikan keadaan setiap hari: suhu tiap lapis dan tebal es (m)
+  const musimDingin = biasa => {
+    const n = 20, dz = .25, dt = .005, H = 25, udara = -10, L = 917 * 334e3, C = 4.2e6, D = 1.4e-7; let T = Array(n).fill(16.3), es = 0; const berat = biasa ? t => -t : padat, hari = [[...T, 0]];
+    for(let i = 1; i <= Math.round(90 / dt); i++){
+      const cair = biasa ? Math.max(0, Math.round((n * dz - es) / dz)) : n;
+      if(cair){
+        let q = (T[0] - udara) / (1 / H + (biasa ? 0 : es / 2.2)) * dt * 86400; // J/m², lewat es kalau sudah ada
+        const beku = (biasa ? Math.max(...T.slice(0, cair)) : T[0]) <= .02;
+        if(beku){ es = Math.min(n * dz, es + q / L); q = 0; } T[0] -= q / (C * dz); if(T[0] < 0){ es += -T[0] * C * dz / L; T[0] = 0; }
+        const A = [...T]; for(let j = 0; j < cair; j++) T[j] = A[j] + D * dt * 86400 / dz ** 2 * ((j ? A[j - 1] : A[j]) - 2 * A[j] + (j < cair - 1 ? A[j + 1] : A[j]));
+        // lapisan yang lebih berat di atas akan turun dan bercampur
+        for(let j = 0; j < cair - 1; j++) if(berat(T[j]) > berat(T[j + 1]) + 1e-9){ let a = j, b = j + 1; const rata = () => T.slice(a, b + 1).reduce((x, y) => x + y, 0) / (b - a + 1); while(b < cair - 1 && berat(rata()) > berat(T[b + 1])) b++; while(a > 0 && berat(T[a - 1]) > berat(rata())) a--; T.fill(rata(), a, b + 1); j = b - 1; }
+      } else es = n * dz;
+      if(i % Math.round(1 / dt) === 0) hari.push([...T, es]);
+    }
+    return hari;
+  };
+  buat('danau', isi => {
+    const N = ['Air sungguhan', 'Zat biasa'], data = [0, 1].map(i => musimDingin(i)); let n = 0, henti = () => {}, detik = .3; const tandai = segmen(isi, 'Isi danau', N, i => { n = i; henti(); h.v = 0; segar(); });
+    const s = bidang(isi, 212, 'Penampang danau di musim dingin. Warnanya menunjukkan suhu tiap lapisan. Esnya muncul di permukaan atau di dasar.'), k = kendali(isi); s.style.marginTop = '12px'; const h = geser(k, 'Hari ke-', [0, 90, 1, 0], v => v, () => { henti(); segar(); });
+    deret(isi, ['Jalankan 90 hari', () => { henti(); henti = gerakkan(7, q => { h.v = Math.round(q / 7 * 90); segar(); }); }, 1], ['Ulangi', () => { henti(); h.v = 0; segar(); }]); const angka = hasil(isi, ['Suhu permukaan', 'Suhu dasar', 'Tebal es']), kata = kabar(isi);
+    function segar(){
+      const d = data[n][h.v], es = d[20], penuh = n === 1 && es > 4.95, sk = 88 / 5, atas = n ? 92 : 92 + es * sk, bawah = n ? 180 - es * sk : 180; let o = '<defs><clipPath id="kolam-danau"><path d="M50 92L99 185H261L310 92Z"/></clipPath></defs><g clip-path="url(#kolam-danau)">';
+      for(let j = 0; j < 20; j++) o += `<rect x="48" y="${r1(92 + j * 4.4)}" width="264" height="${j < 19 ? 5 : 12}" fill="${rupa(d[j] / 11)}"/>`;
+      if(es > .02) o += `<rect x="48" y="${r1(n ? bawah : 92)}" width="264" height="${r1(Math.max(2, es * sk) + (n ? 6 : 0))}" fill="#eaf5fc"/><path d="M48 ${r1(n ? bawah : atas)}h264" stroke="#9cc8e6" stroke-width="1.6"/>`;
+      o += '<g class="ikan"></g></g>' + gambar('danau', 0, 0, 360, 210); const a = d[0], b = n ? d[Math.max(0, Math.min(19, Math.floor((5 - es) / .25) - 1))] : d[19], putih = 'style="fill:#fff;stroke:#1b2a44;stroke-width:3.4px"'; s.innerHTML = o + (penuh ? teks(180, 142, 'beku seluruhnya', 'style="fill:#1b2a44;stroke:#eaf5fc"') : '') + teks(180, 82, 'permukaan ' + (penuh ? 'beku' : desimal(a, 0) + ' °C'), 'style="font-size:13px"') + teks(180, 200, 'dasar ' + (penuh || (n && es > .02) ? 'beku' : desimal(b, 0) + ' °C'), putih);
+      renang(detik); angka(penuh ? 'beku' : n || es < .02 ? desimal(a, 1) + ' °C' : '0 °C', penuh || (n && es > .02) ? 'beku' : desimal(b, 1) + ' °C', desimal(es, 2) + ' m');
+      const rata = Math.abs(d[0] - 4) < .35 && Math.abs(d[19] - 4) < .35; kata(!h.v ? 'Udaranya −10 °C, dan danaunya masih 16 °C. Jalankan harinya.' : penuh ? 'Zat biasa membeku <b>dari dasar ke atas</b>. Tidak ada tempat lagi untuk ikan.' : n ? (es > .02 ? 'Zat padatnya lebih berat, jadi tenggelam dan menumpuk di dasar.' : 'Bagian yang dingin selalu turun, jadi seluruh danau mendingin sampai 0 °C.') : es > .02 ? 'Es mengapung dan menyelimuti danau. Di dasar, airnya <b>tetap 4 °C</b>.' : rata ? '<b>Seluruh danau 4 °C.</b> Mulai sekarang, air yang lebih dingin justru mengapung.' : 'Air yang mendingin menjadi lebih berat, lalu turun. Seluruh danau ikut mendingin.', rata && !n && es < .02 ? 'ok' : penuh ? 'no' : ''); lapor(isi, {n, h: h.v, es, rata: rata && !n, penuh});
+    }
+    function renang(q){ detik = q; const e = s.querySelector('.ikan'), d = data[n][h.v], es = d[20] * 88 / 5, a = n ? 92 : 92 + es, b = n ? 180 - es : 180; if(!e) return; e.innerHTML = b - a < 24 ? '' : [0, 1].map(i => { const f = q * (.32 + .1 * i) + 2.1 * i, x = 180 + (56 - 12 * i) * Math.sin(f), kanan = Math.cos(f) > 0, y = n ? a + (b - a) * (.42 + .22 * i) : b - 30 - 16 * i + 3 * Math.sin(2 * q + i), w = 34; return `<g transform="translate(${r1(x)} ${r1(y)}) scale(${kanan ? 1 : -1} 1)">${potong('ikan', 2, i, 50, 30, -w / 2, -w * .3, w)}</g>`; }).join(''); }
+    tandai(0); segar(); hidup(s, renang);
+  });
+  misi('danau', {empat: k => k.rata, atas: k => !k.n && k.h === 90, dasar: k => k.penuh});
 })();
