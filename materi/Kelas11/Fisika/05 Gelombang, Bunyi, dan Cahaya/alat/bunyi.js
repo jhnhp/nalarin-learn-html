@@ -98,4 +98,28 @@
     const d = el('<div class="deret"></div>'); isi.appendChild(d); dengarkan(d, () => bunyikan(nada(f(), PETIK), 2.4, .2)); ubah(); jalan(isi, d, dt => { fase += dt * (.5 + f() / 260); gambarkan(); });
   });
   misi('dawai', {pendek: k => k.n === 1 && k.F === 32 && sama(k.f, 200), tegang: k => k.n === 1 && k.L === 80 && sama(k.f, 200), perut: k => k.L === 80 && k.F === 32 && k.n === 3});
+
+  /* ---------- 8. kolom udara di pipa bambu; 5 satuan = 1 cm, cepat rambat 340 m/s. Titik-titiknya partikel udara yang bergerak maju-mundur. ---------- */
+  buat('pipa', isi => {
+    const X0 = 32, C = 5, Y = 62, R = 30, s = bidang(isi, 178, 'Pipa bambu yang dibelah. Titik biru adalah udara di dalamnya, garis ungu menunjukkan lebar getarannya.'), angka = hasil(isi, ['Panjang gelombang', 'Frekuensi']), ujung = segmen(isi, 'Ujung kanan pipa', ['Ujung terbuka', 'Ujung tertutup'], i => { tutup = i === 1; ujung(i); ubah(); }), k = kendali(isi), kata = kabar(isi);
+    let tutup = false, fase = .1; const L = geser(k, 'Panjang pipa', [20, 60, 5, 60], v => v + ' cm', () => ubah()), n = geser(k, 'Nada', [0, 2, 1, 0], v => v ? 'nada atas ke-' + v : 'nada dasar', () => ubah());
+    // banyaknya seperempat gelombang di dalam pipa
+    const q = () => tutup ? 2 * n.v + 1 : 2 * (n.v + 1), LAMDA = () => 4 * L.v / q(), f = () => 34000 / LAMDA(), lebar = u => Math.cos(Math.PI / 2 * q() * u);
+    isi.querySelector('.segmen').parentNode.style.marginTop = '14px'; const acak = i => { const v = Math.sin(i * 127.1 + 3.7) * 43758.5; return v - Math.floor(v); };
+    function gambarkan(){
+      const P = L.v * C, X1 = X0 + P, g = Math.sin(TAU * fase), kolom = Math.round(P / 9), geserX = Math.min(9, P / q() * .16);
+      let o = `<rect x="${X0}" y="${Y - R}" width="${P}" height="${2 * R}" fill="${D}" fill-opacity=".10"/>`;
+      for(let i = 0; i < kolom; i++) for(let j = 0; j < 6; j++){ const u = (i + .5 + (acak(i * 6 + j) - .5) * .8) / kolom, x = X0 + u * P + g * geserX * lebar(u); o += `<circle cx="${r1(x)}" cy="${r1(Y - R + 7 + j * 9.2 + (acak(i * 6 + j + 900) - .5) * 5)}" r="2" fill="${D}" fill-opacity=".75"/>`; }
+      for(const a of [1, -1]) o += `<path d="${lintas(X0, X1, x => Y - a * 22 * lebar((x - X0) / P))}" fill="none" stroke="var(--surface)" stroke-width="6" stroke-opacity=".7"/>` + kurva(X0, X1, x => Y - a * 22 * lebar((x - X0) / P), U, 3);
+      // dinding bambu, ruasnya, dan tutupnya
+      for(const y of [Y - R - 9, Y + R]) o += `<rect x="${X0}" y="${y}" width="${P}" height="9" rx="2" fill="#d9b266" stroke="#a87b3a" stroke-width="1.4"/>`; for(let x = 90; x < P - 14; x += 100) o += `<path d="M${X0 + x} ${Y - R - 10}v11M${X0 + x} ${Y + R - 1}v11" stroke="#a87b3a" stroke-width="3" stroke-linecap="round"/>`;
+      if(tutup) o += `<rect x="${X1 - 1}" y="${Y - R - 9}" width="10" height="${2 * R + 18}" rx="3" fill="#a87b3a"/>`;
+      for(let i = 0; i <= q(); i++){ const x = X0 + i * P / q(), simpul = i % 2 === 1; o += simpul ? `<circle cx="${r1(x)}" cy="${Y}" r="5" fill="${INK}" stroke="var(--surface)" stroke-width="2"/>` : ''; o += teks(x, Y + R + 25, simpul ? 'S' : 'P', simpul ? INK : U, 'middle', 13); }
+      o += `<path d="M${X0} 130v16M${X1} 130v16" stroke="${SAMAR}" stroke-width="2"/>` + panah((X0 + X1) / 2, 138, X0 + 2, 138, INK, 2.6) + panah((X0 + X1) / 2, 138, X1 - 2, 138, INK, 2.6) + teks(Math.max((X0 + X1) / 2, 60), 165, 'L = ' + L.v + ' cm', INK, 'middle', 15); s.innerHTML = o;
+    }
+    const PECAHAN = ['', '¼λ', '½λ', '¾λ', 'λ', '1¼λ', '1½λ'];
+    function ubah(){ gambarkan(); const b = LAMDA(), d = (v, m) => (sama(+v.toFixed(m), v) ? '' : '≈ ') + desimal(v, m); angka(d(b, 0) + ' cm', d(f(), 0) + ' Hz'); kata(`<b>${n.v ? 'Nada atas ke-' + n.v : 'Nada dasar'}</b> pipa ${tutup ? 'tertutup' : 'terbuka'}.<br>Pipanya memuat <b>${PECAHAN[q()]}</b>.`); lapor(isi, {tutup, L: L.v, n: n.v}); }
+    ujung(0); const d = el('<div class="deret"></div>'); isi.appendChild(d); dengarkan(d, () => bunyikan(nada(f(), TIUP), 1.6, .14)); ubah(); jalan(isi, d, dt => { fase += dt * (.6 + f() / 1500); gambarkan(); });
+  });
+  misi('pipa', {buka: k => !k.tutup && k.n === 0 && k.L === 40, tutup: k => k.tutup && k.n === 0 && k.L === 40, atas: k => k.tutup && k.n === 1});
 })();

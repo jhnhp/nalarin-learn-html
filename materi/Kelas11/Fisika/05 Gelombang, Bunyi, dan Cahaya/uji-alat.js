@@ -7,4 +7,5 @@ module.exports = {
   'gelombang-stasioner-tegak': {pantul: `geser(1,30);await harap('30 cm','simpul');geser(1,45);await harap('45 cm','perut');tombol('Ujung bebas');geser(0,80);geser(1,20);await harap('ujung bebas 20 cm','bebas');`},
   'gelombang-bunyi-cepat-rambat': {'cari-retak': `geser(0,19);await harap('di atas retak besi','letak');geser(1,5);tombol('Bor di sini');await harap('bor 5 cm','bor');tombol('Balok plastik');geser(0,9);geser(1,4);tombol('Bor di sini');await harap('bor plastik 4 cm','plastik');`},
   'dawai': {dawai: `geser(0,40);await harap('dipendekkan ke 40 cm','pendek');geser(0,80);geser(1,8);await harap('dikencangkan ke 128 N','tegang');geser(1,4);geser(2,3);await harap('tiga perut','perut');`},
+  'pipa-organa': {pipa: `geser(0,40);await harap('terbuka 40 cm','buka');tombol('Ujung tertutup');await harap('ditutup','tutup');geser(1,1);await harap('nada atas ke-1','atas');`},
 };
