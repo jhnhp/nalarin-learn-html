@@ -1269,3 +1269,79 @@ def u8_susunan_katrol():
     a = ikat(252); e = P(332, 146); tali([a] + L(262, 126, 180, 360) + L(282, 44, 180, 0) + L(302, 126, 180, 360) + L(322, 44, 180, 0) + [e]); [roda(x, 126, 0) for x in (262, 302)]; [roda(x, 44, 1) for x in (282, 322)]; ujung(e)
     c = P(282, 149); kubus((5.4, .9, .55), tuple(c), mat('balok beban', '#3f4652', .4, logam=.5, lapis=.3), .08); peti(282, 151)
     _terang(2.6); kamera_datar(36, 4); return dict(tembus=True)
+def _gelang(R1, R2, t, m, y=0, bulat=.0):
+    """Gelang sejajar bidang (x, z) berpusat di titik nol: jari-jari dalam R1, luar R2, tebal t."""
+    h = t / 2; b = min(bulat, h * .9, (R2 - R1) * .45); return bubut([(R1, -h + b), (R1 + b, -h), (R2 - b, -h), (R2, -h + b), (R2, h - b), (R2 - b, h), (R1 + b, h), (R1, h - b), (R1, -h + b)], m, (0, y, 0), rot=(pi / 2, 0, 0), seg=128, sudut=30)
+def u8_gir_tempat():
+    """Bagian belakang sepeda dari sisi kanannya, dua kotak 36 x 21,5 satuan yang dipasang bertumpuk (72 x 21,5). Letak dalam satuan SVG di dalam kotak:
+    kotak 0: ban dan pelek belakang berpusat di (110; 112), jari-jari luar 95 dan dalam 79, tanpa jari-jari; muka jalan y = 207. Kotak 1: rangka merah saja: ujung belakang di (110; 112), poros engkol (240; 112).
+    Urutan memasang: kotak 0, jari-jari yang berputar, engkol jauh, kotak 1, gir, rantai, engkol dekat, pedal."""
+    P = _peta(72, 21.5); X = lambda x: x / 10 - 36; z0 = P(0, 207)[2]; r = _acak(6)
+    kubus((36.0, 3.4, .9), (X(180), .2, z0 - .45), mat('jalan gir', '#6a7080', .95, benjol=.6, frek=14, jarak=.03, ragam=.3, gelap='#565b69'), .03); [kubus((2.6, .3, .02), (X(x), -1.0, z0 + .002), mat('marka gir', '#f2f0e6', .8), 0) for x in (30, 90, 150, 210, 270, 330)]
+    c = P(110, 112); b, bm_, v = mat('ban gir', '#2a2d36', .85, benjol=.2, frek=20), mat('kembang ban gir', '#1f2129', .9), mat('pelek gir', '#c4ccd8', .3, logam=.75, lapis=.4)
+    with Kumpul() as g:
+        pipa([(9.02 * cos(2 * pi * i / 96), 0, 9.02 * sin(2 * pi * i / 96)) for i in range(96)], .47, b, siklik=True); _gelang(7.9, 8.62, .62, v, 0, .12); bm = bmesh.new()
+        for i in range(120):
+            a = 2 * pi * i / 120
+            for s in (-1, 1): bmesh.ops.create_cube(bm, size=1, matrix=Matrix.Rotation(-a - (.026 if s > 0 else 0), 4, 'Y') @ Matrix.Translation((9.36, s * .20, 0)) @ Matrix.Diagonal((.24, .26, .22, 1)))
+        dari_bm('kembang ban gir', bm, bm_, (0, 0, 0), (0, 0, 0), False); [bola(.05, (8.25 * cos(2 * pi * i / 32 + .1), -.32, 8.25 * sin(2 * pi * i / 32 + .1)), mat('lubang pelek', '#5b626e', .5), seg=10) for i in range(32)]
+    induk(g.isi, tuple(c))
+    # rangka: pipa-pipanya keluar dari tepi atas dan kanan gambar
+    dx = 36.0; Q = lambda x, y, d=0: tuple(P(x + 360, y, d)); m, l, h = mat('rangka gir', '#e0322a', .28, lapis=1), _besi('#c9d1db', .26), mat('hitam rangka', '#2a2d36', .55); T = lambda p, q, r1, r2=None, d=0, d2=None, mm=m: antara(Q(*p, d), Q(*q, d if d2 is None else d2), r1, mm, r2, seg=40)
+    E, R = (240, 112), (110, 112); T(E, (201, -20), .92); T(E, (392, -14), 1.08)
+    for s in (1, -1): T(R, (205, -6), .34, .44, s * 1.05, s * .5); T(R, (232, 112), .38, .56, s * 1.05, s * .8); [profil([(Q(*p)[0], Q(*p)[2]) for p in [(110 + 8.2 * cos(rad(a)), 112 - 8.2 * sin(rad(a))) for a in range(100, 341, 20)] + [(126, 115.5), (128, 108.5), (118, 98)]], .22, m, s * 1.05, .06)]
+    silinder(1.28, 3.0, (Q(*E)[0], 1.5, Q(*E)[2]), m, .12, (pi / 2, 0, 0)); cakram(Q(*E)[0], -1.45, Q(*E)[2], 1.02, .3, l, .08); cakram(Q(*E)[0], -1.6, Q(*E)[2], .5, .3, h, .06); cakram(Q(*R)[0], -1.25, Q(*R)[2], .46, .34, l, .08)
+    _terang(2.6); kamera_datar(72, 4); return dict(tembus=True)
+def u8_gir_roda():
+    """Bagian sepeda yang diputar kode, 56 x 20 satuan. Letak dalam satuan SVG: jari-jari roda dan as di kotak (0; 0) 200 x 200, pusat (100; 100), sampai jari-jari 81, dengan satu pemantul jingga supaya putarannya terlihat.
+    Engkol dekat di kotak (200; 0) 120 x 120, pusat (260; 60), ujungnya (308; 60). Engkol jauh di kotak (320; 70) 120 x 120, pusat (380; 130), ujungnya (428; 130). Pedal dekat berpusat di (230; 150), pedal jauh di (290; 150), masing-masing kotak 60 x 40; pedalnya tidak ikut miring.
+    Gir 42, 28, 21, dan 14 gigi di kotak 60 x 60 mulai x = 320, 380, 440, 500 (y = 0), berpusat di tengahnya, jari-jari rantainya 25,5; 17; 12,7; 8,5; satu titik kuning menandai putarannya."""
+    P = _peta(56, 20); l, h, j = _besi('#cfd6e0', .26), mat('hitam engkol', '#3a3f4b', .45, lapis=.4), mat('jari sepeda', '#a7b0bf', .3, logam=.6); kn = mat('tanda putar', '#f7b52c', .45, pijar=.15)
+    with Kumpul() as g:
+        silinder(.62, 2.0, (0, 1.0, 0), l, .08, (pi / 2, 0, 0)); [_gelang(.30, 1.02, .16, l, s * .72, .05) for s in (-1, 1)]; n = 32
+        for i in range(n): a = 2 * pi * i / n; s = 1 if i % 2 else -1; q = 1 if (i // 2) % 2 else -1; antara((.88 * cos(a + q * 1.15), s * .72, .88 * sin(a + q * 1.15)), (8.12 * cos(a), s * .06, 8.12 * sin(a)), .052, j, seg=10)
+        a = 2 * pi * 5.5 / n; e = kubus((.55, .22, 1.9), (6.2 * cos(a), -.42, 6.2 * sin(a)), mat('pemantul', '#ff8a1f', .3, lapis=.8, pijar=.2), .10); e.rotation_euler = (0, -a, 0)
+        a = 2 * pi * 21.5 / n; antara((7.2 * cos(a), 0, 7.2 * sin(a)), (8.1 * cos(a), 0, 8.1 * sin(a)), .13, h, .16)
+    induk(g.isi, tuple(P(100, 100)))
+    def engkol(c, m, m2):
+        with Kumpul() as k: kapsul((0, 0, 0), (4.8, 0, 0), .56, m, .40); cakram(0, -.50, 0, .74, .34, m, .10); cakram(0, -.72, 0, .34, .22, m2, .05); cakram(4.8, -.36, 0, .24, .20, m2, .05)
+        for o in k.isi: o.scale = (o.scale[0], o.scale[1] * .9, o.scale[2])
+        induk(k.isi, tuple(c))
+    engkol(P(260, 60), mat('engkol dekat', '#5b6472', .35, logam=.6, lapis=.4), l); engkol(P(380, 130), mat('engkol jauh', '#3d434f', .5, logam=.4), h)
+    for x, m, y in ((230, h, 0), (290, mat('pedal jauh', '#2a2e38', .6), 0)):
+        c = P(x, 150); kubus((3.9, 1.6, .30), (c.x, 0, c.z + .55), m, .06); kubus((3.9, 1.6, .30), (c.x, 0, c.z - .55), m, .06); [kubus((.34, 1.6, 1.3), (c.x + s * 1.78, 0, c.z), m, .06) for s in (-1, 1)]; antara((c.x, -.9, c.z), (c.x, .9, c.z), .34, l); (kubus((1.0, .06, .62), (c.x + 1.0, -.83, c.z), mat('pemantul pedal', '#ff8a1f', .3, lapis=.8, pijar=.2), .02), kubus((1.0, .06, .62), (c.x - 1.0, -.83, c.z), mat('pemantul pedal', '#ff8a1f', .3, lapis=.8, pijar=.2), .02)) if x == 230 else None
+    for i, (n, r, w) in enumerate(((42, 2.55, '#dfe5ee'), (28, 1.70, '#c9d1dd'), (21, 1.27, '#b4bfcd'), (14, .85, '#a3aebf'))):
+        c = P(350 + 60 * i, 30); m = _besi(w, .30); q = 2 * pi * r / n
+        with Kumpul() as k:
+            _gir(r, m, .22, n, 5 if n > 21 else 0, 1, .115); _gelang(.18, .52 if n > 14 else .42, .36, h, 0, .05); cakram(0, -.20, 0, .20, .16, l, .04); a = pi / 2 - (pi / 5 if n > 21 else 0); cakram(r * .82 * cos(a), -.11, r * .82 * sin(a), max(.13, r * .075), .06, kn, .02)
+        induk(k.isi, tuple(c))
+    _terang(2.6); kamera_datar(56, 4); return dict(tembus=True)
+def _obeng(m, b, h):
+    """Obeng sepanjang sumbu Z: gagang di z = -9 sampai 0 berjari-jari 4,2, batang sampai z = 11 berjari-jari 1,05, ujungnya pipih."""
+    n = 9; H = [(-9.0, 2.4), (-8.8, 3.3), (-8.0, 4.0), (-6.5, 4.2), (-1.6, 4.2), (-.7, 3.9), (-.15, 3.2), (0, 2.6)]
+    lembar(lambda i, j: (lambda z, r: ((r - .42 * max(0, cos(n * 2 * pi * i)) ** 2 * min(1, max(0, (r - 2.9) / 1.0))) * cos(2 * pi * i), (r - .42 * max(0, cos(n * 2 * pi * i)) ** 2 * min(1, max(0, (r - 2.9) / 1.0))) * sin(2 * pi * i), z))(*(lambda q: (H[int(q)][0] + (H[min(int(q) + 1, 7)][0] - H[int(q)][0]) * (q - int(q)), H[int(q)][1] + (H[min(int(q) + 1, 7)][1] - H[int(q)][1]) * (q - int(q))))(j * 7)), 144, 42, m, sudut=60)
+    silinder(2.62, .3, (0, 0, -.16), h, .10); bubut([(0, 0), (1.9, 0), (1.55, .7), (1.05, 1.1), (0, 1.1)], h, seg=64); silinder(1.05, 9.6, (0, 0, .5), b, .06); v = [(s * 1.05 * k, t * d, z) for z, k, d in ((9.9, 1.0, .75), (11.4, 1.15, .16)) for s, t in ((-1, -1), (1, -1), (1, 1), (-1, 1))]; o = jala('ujung obeng', v, [(0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7), (4, 5, 6, 7), (3, 2, 1, 0)], b, halus=False); q = o.modifiers.new('b', 'BEVEL'); q.width = .05; q.segments = 2
+def _roda_keran(m, b):
+    """Roda pemutar keran sejajar bidang (x, y), sumbunya Z, jari-jari luar 4,2; ujung poros besinya berjari-jari 0,95."""
+    pipa([(3.66 * (1 + .035 * cos(5 * 2 * pi * i / 80)) * cos(2 * pi * i / 80), 3.66 * (1 + .035 * cos(5 * 2 * pi * i / 80)) * sin(2 * pi * i / 80), 0) for i in range(80)], .50, m, siklik=True)
+    for i in range(5): a = 2 * pi * i / 5 + pi / 2; antara((.9 * cos(a), .9 * sin(a), .12), (3.6 * cos(a), 3.6 * sin(a), 0), .46, m, .40)
+    silinder(1.62, .8, (0, 0, -.30), m, .16); silinder(.95, .9, (0, 0, -.1), b, .08)
+def _setir(h, k, b):
+    """Setir mobil sejajar bidang (x, y), sumbunya Z, jari-jari luar 4,5; ujung porosnya berjari-jari 0,8."""
+    pipa([(4.08 * cos(2 * pi * i / 80), 4.08 * sin(2 * pi * i / 80), 0) for i in range(80)], .43, h, siklik=True)
+    for a in (180, 0, 270): d = Vector((cos(rad(a)), sin(rad(a)), 0)); e = kubus((3.4, 1.15 if a != 270 else .95, .34), tuple(d * 2.35 + Vector((0, 0, -.12))), k, .15); e.rotation_euler = (0, 0, rad(a))
+    silinder(1.75, .7, (0, 0, -.42), h, .20); silinder(.8, .75, (0, 0, -.2), b, .07); silinder(.42, .2, (0, 0, .52), h, .04, seg=6)
+def u8_poros():
+    """Obeng, keran, dan setir: di atas dilihat tepat sepanjang sumbunya, di bawah benda yang sama dari samping; 36 x 18 satuan, kotak 12 x 18. Letak dalam satuan SVG:
+    sumbunya (60; 52), (180; 52), (300; 52). R = 42 (obeng), 42 (keran), 45 (setir); jari-jari porosnya r = 10,5; 9,5; 8. Gambar samping di y 104-158; di bawah y = 160 kosong untuk namanya."""
+    P = _peta(36, 18, 0); mo, mk, h, b = mat('gagang obeng', '#f2a51c', .35, lapis=.7), mat('roda keran', '#d8402f', .4, lapis=.6), mat('hitam poros', '#2a2d36', .5, lapis=.3), _besi('#d8dee8', .24); ks = mat('jari setir', '#8a93a3', .35, logam=.6); kn = mat('kuningan keran', '#e0b04a', .25, logam=.9)
+    muka = (pi / 2, 0, 0)
+    induk(_isi(lambda: _obeng(mat('gagang obeng', '#2f9a6a', .35, lapis=.7), b, h)), tuple(P(60, 52)), muka); induk(_isi(lambda: _roda_keran(mk, b)), tuple(P(180, 52)), muka); induk(_isi(lambda: _setir(h, ks, b)), tuple(P(300, 52)), muka); c = P(180, 52); cakram(c.x, 2.2, c.z, 2.3, .8, kn, .1)
+    # dari samping
+    induk(_isi(lambda: _obeng(mat('gagang obeng', '#2f9a6a', .35, lapis=.7), b, h)), tuple(P(56, 132)), (0, pi / 2, 0), .46)
+    # keran dari samping: pipa dari dinding, badan, corong ke bawah, roda di atas porosnya
+    c = P(176, 138); A = lambda x, z: (c.x + x, 0, c.z + z); antara(A(-3.6, 0), A(1.2, 0), .52, kn, tumpul=.05); antara(A(-3.9, 0), A(-3.4, 0), 1.05, kn, tumpul=.08); bola(.98, A(0, 0), kn, (1.15, .9, .95)); pipa([A(.6, 0), A(1.9, .05), A(2.75, -.15), A(3.0, -.9), A(3.0, -1.5)], .52, kn); antara(A(3.0, -1.75), A(3.0, -1.35), .66, kn, tumpul=.05); antara(A(0, .6), A(0, 1.35), .62, kn, .5); antara(A(0, 1.2), A(0, 2.35), .24, b)
+    w = _isi(lambda: _roda_keran(mk, b)); induk(w, A(0, 2.35), (0, 0, .25), .46); bola(.26, A(3.0, -2.35), mat('tetes keran', '#4fb4ea', .05, lapis=1, pijar=.25), (1, 1, 1.3))
+    # setir dari samping dengan porosnya
+    c = P(292, 130); a = rad(62); d = Vector((-sin(a), 0, cos(a))); induk(_isi(lambda: _setir(h, ks, b)), tuple(c), (0, -a, 0), .55); antara(tuple(c - d * .1), tuple(c - d * 4.2), .36, b, tumpul=.04); antara(tuple(c - d * .5), tuple(c - d * 2.2), .62, h, .56, tumpul=.06); bola(.52, tuple(c - d * 4.2), h)
+    _terang(2.6); kamera_datar(36, 0); return dict(tembus=True)
