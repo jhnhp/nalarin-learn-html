@@ -1330,7 +1330,7 @@ def _balok_kulit(x0, x1, D, H, kelenjar=(), rambut=(), v=.11, b=3, akar=True):
         L = float(np.hypot(*d)); u = d / L; P2 = P + [(xs + u[0] * 1.6, -.02, 1.6 * u[1] + .1), (xs + u[0] * 3.6, .1, 3.3 * u[1]), (xs + u[0] * 6.6, .3, 5.1 * u[1])]; _ranting([_jr([(p[0], p[1] - .30 if p[2] < -.05 else p[1], p[2]) for p in P2], [.20, .21, .21, .20, .19, .15, .05])], mat('rambut', '#33211a', .35, lapis=.4), 6)
 def n8_kulit():
     """Balok potongan kulit, 360 x 250 satuan SVG, dilihat 13 derajat dari atas. Muka depan: x = 180 + 10 x, y = 116 - 9,74 z. Tepi depan permukaan kulit y = 116, tepi belakangnya y = 96.
-    Pori (118; 116) dan (286; 116). Saluran keringat 118,116 121,137 118,152 121,166 121,172; gulungan kelenjar (118; 184) jari-jari 18 dan (286; 179) jari-jari 14. Akar rambut (196; 188), rambut keluar di (214; 116).
+    Pori (118; 116) dan (286; 116). Saluran keringat kiri 118,117 117,122 119,126 117,130 119,134 117,139 119,145 121,150 121,158 122,166 121,174, yang kanan ditambah 168 pada x; gulungan kelenjar (118; 184) jari-jari 18 dan (286; 179) jari-jari 14. Akar rambut (196; 188), rambut keluar di (214; 116).
     Lapisan luar y 116-135, lapisan dalam y 135-201, lemak y 201-245. Nadi merah terang y 185, balik merah gelap y 193, cabang halus y 146-151. Kosong untuk butir keringat, uap, dan tulisan: y < 94 (kecuali rambut x 214-245)."""
     _balok_kulit(-15.6, 15.6, 9, 13.2, [(-6.2, -6.9, 1.75), (10.6, -6.4, 1.35)], [(1.6, -7.4, 3.4)]); _studio(2.3, .65); kamera_datar(36, 13, (0, 0, -.9)); return dict(tembus=True)
 
@@ -1467,7 +1467,8 @@ def _selang_kaca(p, q, r, m, tebal=.13):
 def n8_mesin_dialisis():
     """Tabung saringan cuci darah dan satu seratnya yang diperbesar, 360 x 250 satuan SVG. x = 180 + 10 x, y = 125 - 10 z.
     Tabung: x 86-274, y 32-87, sumbunya y 59; tutup merah (darah masuk) x 47-86, tutup biru (darah keluar) x 274-313. Selang darah y 52-66 di x < 50 dan x > 310; selang cairan pembilas x 97-111 dan x 249-263 di y < 24. Penjepit (24; 59). Lingkaran kecil (180; 59) jari-jari 10,5.
-    Serat yang diperbesar x 9-351: dinding atas y 139-149, rongga darah y 149-213, dinding bawah y 213-223. Cairan pembilas di luarnya: y 100-137 dan y 225-250."""
+    Serat yang diperbesar x 9-351: dinding atas y 139-149, rongga darah y 149-213, dinding bawah y 213-223. Cairan pembilas di luarnya: y 100-137 dan y 225-250.
+    Lubang dindingnya sekitar 5 satuan, tengahnya di x = 14.5 25.5 38 50 62 73.5 85.5 97.5 108 121 132 145 155.5 167.5 180 191.5 204 215.5 226.5 239 250.5 262.5 274 286 297 310 322 333 345 (atas dan bawah sama, bedanya paling banyak 1)."""
     z0, R = 6.6, 2.75; Y = (0, pi / 2, 0); kc = _kaca_bersih(); hj = lambda n, w: mat(n, w, .30, lapis=.6, sss=.05); r = _acak(4); T = []
     tanpa_bayang(bubut([(R, -9.4), (R, 9.4), (R - .16, 9.4), (R - .16, -9.4), (R, -9.4)], kc, (0, 0, z0), seg=96, rot=Y))
     for i in range(-9, 10):   # berkas serat berongga
