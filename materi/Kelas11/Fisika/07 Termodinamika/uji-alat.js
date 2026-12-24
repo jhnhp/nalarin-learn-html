@@ -10,4 +10,5 @@ module.exports = {
   'usaha-luar-pada-proses-termodinamika': {pv: `geser(0,8);geser(1,1);await harap('4 L ke 8 L','besar');tombol('Atas');tombol('Bawah');await harap('tiga jalur','jalur');geser(0,4);await harap('volume tetap','nol');geser(0,2);await harap('dimampatkan','negatif');tombol('▶ Jalankan');await tunggu(1200);`},
   'hukum-1-termodinamika': {neraca: `geser(0,0);geser(1,-300);await harap('dimampatkan 300 J','mampat');geser(0,400);geser(1,400);await harap('kalor habis jadi usaha','habis');geser(0,200);geser(1,500);await harap('mendingin','dingin');`},
   'empat-proses-termodinamika-dasar': {proses: `geser(0,6);await harap('isobarik 6 L','besar');tombol('V tetap');geser(1,1);tombol('T tetap');geser(0,6);tombol('Q = 0');geser(0,6);await harap('adiabatik','dingin');await harap('keempatnya sampai ujung','semua');`},
+  'proses-adiabatik': {gobek: `geser(0,14);await harap('serabut menyala','nyala');geser(0,11);await harap('600 K','dobel');tombol('Dorong pelan');geser(0,2);await harap('pelan sampai ujung','pelan');`},
 };

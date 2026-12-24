@@ -401,3 +401,39 @@ def f11t_empat_silinder():
     p, h = mat('kartu empat', '#fdfcf7', .7), mat('tinta kartu', '#1b2140', .6)
     for x, t in ((-8.5, 'p tetap'), (-2.85, 'V tetap'), (2.85, 'T tetap'), (8.6, 'Q = 0')): kubus((4.3, .12, 1.35), (x, -3.6, .66), p, .05, (-.25, 0, 0)); _tulis(t, 1.02, (x, -3.7, .64), h, (pi / 2 - .25, 0, 0))
     langit([(-1, '#c9cfdd'), (0, '#f4f1ec'), (1, '#e6efff')], .55); lampu((-8, -9, 13), 1500, 4.5, '#fff0d8', (-2, 0, 3)); lampu((11, -8, 10), 700, 5, '#dbe8ff', (3, 0, 3)); kamera((0, -26, 8.8), (0, .4, 4.5), 35.5); return dict(terang=.04)
+
+# ---------- pelajaran 11: gobek api dan awan di puncak gunung ----------
+GB = (.8, 1.45, 8.0, .8)   # gobek: jari-jari lubang, jari-jari luar, panjang, tebal dasar
+def _gobek_tabung(belah=0):
+    """Tabung gobek berdiri di z = 0, terbuat dari kayu berukir. belah = setengah sudut (derajat) bagian depan yang dibuang."""
+    i, r, t, d = GB; k = kayu('kayu gobek', '#9a5b32', '#5a3019', 1.2, 'Z', .35, .4); P = [(0, 0), (r * .8, 0), (r * 1.12, .12), (r * 1.12, .5), (r * .92, .66), (r * .9, 1.0), (r, 1.15)] + [(r * (1 - .03 * (1 - abs(2 * u - 1))), 1.15 + (t - 2.0) * u) for u in [j / 8 for j in range(9)]] + [(r * .93, t - .72), (r * 1.06, t - .6), (r * 1.06, t - .12), (r * .98, t), (i + .06, t), (i, t - .08), (i, d), (0, d)]
+    bubut(P, k, a0=rad(-90 + belah) if belah else 0, a1=rad(270 - belah) if belah else 2 * pi, sudut=35)
+    if not belah: q = _baja('#c9a35a', .3); [bubut([(r * 1.07, z), (r * 1.1, z + .06), (r * 1.07, z + .12)], q) for z in (t - .5, t - .32)]
+def _gobek_torak(panas=0):
+    """Batang gobek; ujungnya yang berisi serabut di z = 0, pegangannya di atas."""
+    i, r, t, d = GB; k = kayu('kayu gobek muda', '#c08a55', '#7d4e2a', 1.2, 'Z', .35, .4); s = mat('benang gobek', '#e9dcc0', .8); bubut([(i * .45, .1), (i * .45, 0), (i * .8, 0), (i * .9, .08), (i * .9, 7.3), (i * 1.5, 7.45), (r * 1.05, 7.7), (r * 1.1, 8.1), (r * .95, 8.5), (r * .5, 8.75), (0, 8.8)], k, sudut=40); [pipa([(i * .93 * cos(2 * pi * j / 30), i * .93 * sin(2 * pi * j / 30), z) for j in range(30)], .07, s, True) for z in (.42, .55, .68, .81)]
+    a = random.Random(3); f = mat('serabut gobek' + ('' if not panas else ' pijar'), '#5d3b22' if not panas else '#ff7a2a', .95, pijar=2.6 * panas); [bola(.13, (a.uniform(-.24, .24), a.uniform(-.24, .24), a.uniform(-.02, .14)), f, (1, 1, .8), 12, goyang=.4) for _ in range(16)]
+def _mendatar(fn, x, *o, **q):
+    with Kumpul() as g: fn(*o, **q)
+    return induk(g.isi, (x, 0, 0), (0, pi / 2, 0))
+def f11t_gobek_tabung(): _mendatar(_gobek_tabung, -4, 64); return _selesai(8.4, 8, (0, 0, 0), .05)
+def f11t_gobek_torak(): _mendatar(_gobek_torak, -4.4); return _selesai(9.0, 8, (0, 0, 0), .05)
+def f11t_gobek_api():
+    """Gobek api di atas meja bambu: tabungnya berdiri, batangnya baru dicabut, dan serabut di ujungnya membara."""
+    k = [kayu(f'bilah {i}', w, '#8d6336', .8, 'X', .4, .35) for i, w in enumerate(('#cf9f63', '#c4935a', '#d6a96e'))]; [kubus((44, 1.5, .5), (0, -5.6 + 1.56 * i, -.25), k[i % 3], .16) for i in range(12)]; b = random.Random(8); w_ = [[kayu(f'gedek {q}{u}', c, campur(c, '#8a6a3f', .5), 1.1, q, .55, .1) for u, c in enumerate(('#e6d2a6', '#d9c08c', '#eedcb6'))] for q in 'XZ']
+    for u in range(-16, 17):
+        for v in range(0, 11): q = (u + v) % 2; kubus((1.62, .12, 1.5) if q else (1.5, .12, 1.62), (1.6 * u, 8.5 + (.05 if q else 0), .8 + 1.6 * v), b.choice(w_[q]), .05)
+    with Kumpul() as g: _gobek_tabung()
+    induk(g.isi, (-5.6, .3, 0), (0, 0, .4), .92)
+    with Kumpul() as g: _gobek_torak(1)
+    induk(g.isi, (-1.3, -1.9, 4.6), (0, rad(97), rad(36)), .95); kubus((1.7, 1.9, 3.15), (3.6, 1.65, 1.57), kayu('ganjal', '#8c5a33', '#5a371e', 1, 'Z', .4), .12, (0, 0, .6)); lampu((-2.6, -3.4, 4.4), 60, .5, '#ff8a3a', (-1.6, -1.9, 4.4)); [setattr(o, 'visible_shadow', False) for o in kepulan(-1.55, -2.1, 5.0, 5.4, .22, '#e9edf2', 24, (-.14, 0), .16, 4)]
+    a = random.Random(6); f = [mat(f'ijuk {i}', w, .9) for i, w in enumerate(('#8a6238', '#b98d57', '#6d4a2a', '#d3ad76'))]
+    for i in range(230): q, r = a.uniform(0, 2 * pi), 2.1 * a.random() ** .5; c = a.uniform(0, 2 * pi); l = a.uniform(.7, 1.5); h = .15 + .75 * (1 - (r / 2.1) ** 2) * a.random(); p = (-1.9 + r * cos(q), -1.9 + .75 * r * sin(q), h); pipa([(p[0] - l * cos(c), p[1] - l * sin(c), h * .7), (p[0], p[1], h + a.uniform(.05, .35)), (p[0] + l * cos(c + .4), p[1] + l * sin(c + .4), h * .6)], .028, a.choice(f), sisi=2)
+    langit([(-1, '#3a3226'), (0, '#c9b28d'), (1, '#e9edf2')], .42); lampu((-8, -9, 12), 1500, 3.5, '#ffe2b4', (-1, 0, 2)); lampu((10, -5, 8), 520, 4, '#cfe0ff', (0, 0, 3)); kamera((0, -20, 7.6), (-.3, 0, 3.7), 36, .35, (-1.3, -1.9, 4.6)); return dict(terang=.02)
+def f11t_awan_gunung():
+    """Gunung api dengan awan topi di puncaknya, dilihat dari sawah di pagi hari."""
+    from adegan_hayati import _gunung
+    a = random.Random(2); kubus((260, 200, .2), (0, 90, -.1), mat('sawah', '#86b34f', .95, ragam=.5, gelap='#5f9340', frek=1.1, benjol=.4), 0); t = mat('pematang', '#6f8a3e', .95, ragam=.4, frek=4); [antara((-60, 4 + 5.5 * i ** 1.25, 0), (60, 4 + 5.5 * i ** 1.25 + a.uniform(-1.5, 1.5), 0), .28, t) for i in range(12)]; [antara((x, 0, 0), (x * 2.4, 90, 0), .22, t) for x in (-22, -9, 7, 20)]
+    _gunung(0, 120, 62, 44, '#5f7f78', -1, 4); _gunung(-78, 175, 60, 26, '#8aa3b8', -2, 6); _gunung(86, 180, 66, 30, '#93abc0', -2, 9); [pohon(x, y, 0, u) for x, y, u in ((-19, 34, 3), (-14.5, 36, 2.6), (17, 35, 3.1), (22.5, 38, 3.4), (28, 42, 3))]
+    m = mat('awan topi', '#ffffff', 1, sss=.35, pijar=.12); [bola(1, (dx, 112, 37.5 + z), m, (r, r * .8, h), 64, goyang=.06, frek=3) for dx, z, r, h in ((0, 0, 21, 3.4), (.8, 2.4, 16.5, 3.0), (-.6, 4.8, 11.5, 2.6), (.4, 6.8, 6.5, 1.8))]
+    _siang((.6, .45, -.6), 3.4, .8); kamera((0, -26, 5.2), (0, 30, 12.0), 33); return dict(terang=.03)

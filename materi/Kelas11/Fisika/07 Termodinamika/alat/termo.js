@@ -291,4 +291,24 @@
     pilih(0); tampil(); segar();
   });
   misi('proses', {semua: k => k.semua, besar: k => k.j === 0 && k.v === 6, dingin: k => k.j === 3 && k.v > 2});
+
+  /* ---------- 11. gobek api: udara dimampatkan cepat atau pelan ---------- */
+  buat('gobek', isi => {
+    let pelan = 0; const pilih = segmen(isi, 'Kecepatan dorongan', ['Dorong cepat', 'Dorong pelan'], i => { pelan = i; segar(); }), s = bidang(isi, 276, 'Gobek api yang dibelah, berisi udara dan serabut di ujung batangnya. Di bawahnya grafik suhu terhadap volume'), bk = id(), pj = id();
+    Alat.svg('defs', {}, s).innerHTML = bolaIsi(bk, '#fff', '#8fb6ff') + `<radialGradient id="${pj}"><stop offset="0" stop-color="#fff3b0"/><stop offset=".35" stop-color="#ff9a2e"/><stop offset="1" stop-color="#ff5a1f" stop-opacity="0"/></radialGradient>`;
+    const [tabung, titik, torak, nyala, grafik] = [0, 0, 0, 0, 0].map(() => Alat.svg('g', {}, s)), k = kendali(isi), V = geser(k, 'Volume udara', [2, 64, 1, 64], v => v + ' mL', segar), angka = hasil(isi, ['Suhu udara', 'Tekanan']), kata = kabar(isi), jauh = [64, 64], Y = 42, molekul = kerumunan(s, titik, {n: 16, r: 3, isi: `url(#${bk})`, benih: 13});
+    const skala = {x0: 48, y0: 236, x1: 350, y1: 98, fx: v => 48 + 4.4 * v, fy: T => 236 - .1 * T}, suhu = (v, p) => p ? 300 : 300 * Math.pow(64 / v, .4); torak.innerHTML = gambar('gobek-torak', -2, Y - 34, 180, 68);
+    Alat.seret(s, torak, x => { V.r.value = jepit(Math.round((x - 186) / 2), 2, 64); V.r.dispatchEvent(new Event('input', {bubbles: true})); });
+    function segar(){
+      const v = V.v, T = suhu(v, pelan), p = pelan ? 64 / v : Math.pow(64 / v, 1.4), x = 24 + 2 * v, bara = T >= 533, {fx, fy} = skala; jauh[pelan] = Math.min(jauh[pelan], v);
+      tabung.innerHTML = gambar('gobek-tabung', 4, Y - 34, 168, 68) + `<rect x="24" y="${Y - 16}" width="${2 * v + 2}" height="32" fill="${warnaSuhu(T, 200, 1000)}" fill-opacity=".72"/>`; molekul.atur([24, Y - 15, x, Y + 15], 60 * Math.sqrt(T / 300)); torak.setAttribute('transform', `translate(${x} 0)`);
+      nyala.innerHTML = bara ? `<circle cx="${x + 1}" cy="${Y}" r="20" fill="url(#${pj})"/>` : ''; nyala.style.pointerEvents = 'none';
+      grafik.innerHTML = `<path d="M48 ${fy(533)}H346" stroke="${BURUK}" stroke-width="1.8" stroke-dasharray="5 5"/>` + kecil(346, fy(533) - 7, 'serabut menyala: 533\u00a0K (260\u00a0°C)', 'end', BURUK) + [0, 1].map(i => jauh[i] < 64 ? jejak(rentang(jauh[i], 64, 60).map(q => [fx(q), fy(suhu(q, i))]), i ? D : J, i === pelan ? '' : 'opacity=".45"') : '').join('')
+        + sumbu({...skala, cx: [16, 32, 48, 64], cy: [300, 600, 900, 1200], nx: 'volume udara (mL)', ny: 'suhu (K)'}) + `<circle cx="${r1(fx(v))}" cy="${r1(fy(T))}" r="7" fill="${pelan ? D : J}" stroke="var(--surface)" stroke-width="2.5"/>`;
+      angka(tulis(Math.round(T)) + ' K', desimal(p, p < 10 ? 1 : 0) + ' atm');
+      kata(v === 64 ? `Udaranya 64 mL, bersuhu 300 K atau 27 °C. Tekan batangnya ${pelan ? 'pelan-pelan' : 'dengan cepat'}.` : pelan ? 'Kalornya sempat keluar lewat dinding kayu. Suhunya tetap 300 K, sekuat apa pun kamu menekannya.' : v === 2 ? 'Volumenya jadi 1/32, suhunya jadi 4 kali. Hitungan ini menganggap tidak ada kalor yang lolos. Gobek sungguhan tidak sepanas ini.' : bara ? `Serabutnya membara! Udaranya ${tulis(Math.round(T - 273))} °C, padahal tidak ada api.` : 'Usaha tanganmu masuk ke energi dalam udara, jadi suhunya naik.', bara || pelan && v === 2 ? 'ok' : ''); lapor(isi, {v, T, pelan});
+    }
+    pilih(0); segar();
+  });
+  misi('gobek', {nyala: k => k.T >= 533, dobel: k => Math.abs(k.T - 600) < 14, pelan: k => k.pelan === 1 && k.v === 2});
 })();
