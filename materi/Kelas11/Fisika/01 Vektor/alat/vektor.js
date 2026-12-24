@@ -1,5 +1,5 @@
 /* Alat bab Vektor. Bendanya render Blender, adegannya di contoh/blender/adegan_f11_vektor.py.
-   Pelajaran 1-4: petunjuk, pilah, kembar, formasi, sungai, urutan, ban, tiga-gaya.
+   Urut pelajaran: petunjuk, pilah, formasi, kembar, sungai, urutan, ban, tiga-gaya, bayangan, kuadran, operan, tunda, tali-kemah, meja-gaya, gerobak, titik-petak, kunci.
    Warna: biru gaya atau vektor pertama, jingga vektor kedua atau perpindahan, hijau kecepatan, ungu resultan.
    Sudut selalu diukur dari sumbu x positif (kanan), berlawanan arah jarum jam. */
 (() => {
