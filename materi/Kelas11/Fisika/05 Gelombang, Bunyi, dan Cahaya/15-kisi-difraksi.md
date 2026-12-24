@@ -48,11 +48,11 @@ Letak terangnya tetap. Yang berubah ketajamannya.
 :::rumus Kisi difraksi
 $$d = \frac{1}{N}$$
 $$d \sin\theta = n\lambda$$
-$N$ banyak garis tiap satuan panjang, $d$ jarak antarcelah, dan $n$ orde terang.
+$N$ banyak garis tiap satuan panjang, $d$ jarak antarcelah, $n$ orde terang, dan $\theta$ sudut beloknya (**sudut deviasi**).
 :::
 
 :::tips Orde tertinggi
-$\sin\theta$ tidak pernah lebih dari 1. Jadi orde tertinggi adalah bilangan bulat terbesar yang tidak melebihi $\frac{d}{\lambda}$. Terangnya ada di kiri dan kanan, ditambah satu di tengah.
+Cahaya yang sampai ke layar punya $\sin\theta$ **kurang dari 1**. Jadi orde tertinggi adalah bilangan bulat terbesar yang masih kurang dari $\frac{d}{\lambda}$. Terangnya ada di kiri dan kanan, ditambah satu di tengah.
 :::
 
 :::contoh Berapa titik terang?

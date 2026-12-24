@@ -39,7 +39,7 @@ misi: bebas | Ganti dengan ujung bebas, lalu cari lagi titik yang diam
 ## Konsep dan contoh | Simpul dan perut
 
 :::definisi Superposisi
-Ketika dua gelombang bertemu, simpangannya **dijumlahkan**. Setelah berpapasan, keduanya merambat lagi seperti semula.
+Ketika dua gelombang bertemu, simpangannya **dijumlahkan**. Kalau hasilnya saling menguatkan, namanya **interferensi konstruktif**. Kalau saling menghapus, **interferensi destruktif**.
 :::
 
 Gelombang datang dan pantulannya membentuk **gelombang stasioner**. Titik yang selalu diam disebut **simpul** (S). Titik yang ayunannya paling lebar disebut **perut** (P).

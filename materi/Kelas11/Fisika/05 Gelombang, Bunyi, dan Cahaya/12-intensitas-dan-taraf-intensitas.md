@@ -46,7 +46,7 @@ Energi yang sama menyebar ke petak yang makin banyak. Jaraknya 2 kali, intensita
 :::rumus Intensitas dan tarafnya
 $$I = \frac{P}{4\pi r^2}$$
 $$TI = 10 \log \frac{I}{I_0}$$
-$P$ daya bunyi (W), $r$ jarak (m), dan $I_0 = 10^{-12}$ W/m² adalah ambang dengar.
+$P$ daya bunyi (W), $r$ jarak (m), dan $I_0 = 10^{-12}$ W/m² ambang dengar. Berlaku untuk **sumber titik**, yang memancar sama kuat ke segala arah.
 :::
 
 :::svg gambar/tangga-desibel.svg

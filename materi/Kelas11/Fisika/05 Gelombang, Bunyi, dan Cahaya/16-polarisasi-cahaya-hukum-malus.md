@@ -33,7 +33,7 @@ meleset: Cahayanya malah muncul lagi. Buktikan di alat berikut.
 ## Simulasi | Putar polaroidnya
 
 :::alat polaroid Lampu, polaroid, dan layar
-Garis di polaroid adalah **sumbunya**, yaitu arah getar yang lolos. Panah jingga adalah arah getar cahaya.
+Garis di polaroid adalah **sumbu transmisinya**, yaitu arah getar yang lolos. Panah jingga adalah arah getar cahaya.
 misi: gelap | Putar polaroid terakhir sampai layarnya gelap
 misi: seperempat | Buat cahaya yang sampai ke layar tepat 25%
 misi: tembus | Gelapkan lagi, lalu sisipkan polaroid ketiga sampai cahayanya muncul
@@ -52,9 +52,9 @@ Polaroid kedua hanya meloloskan bagian getaran yang searah sumbunya.
 :::
 
 :::rumus Hukum Malus
-Cahaya lampu bergetar ke segala arah. Setelah polaroid pertama, sisanya setengah:
+Cahaya lampu **tak terpolarisasi**: getarannya ke segala arah. Setelah polaroid pertama (**polarisator**), sisanya setengah:
 $$I_1 = \frac{1}{2} I_0$$
-Setelah polaroid kedua, dengan $\theta$ sudut antara kedua sumbunya:
+Setelah polaroid kedua (**analisator**), dengan $\theta$ sudut antara kedua sumbunya:
 $$I_2 = I_1 \cos^2\theta$$
 :::
 

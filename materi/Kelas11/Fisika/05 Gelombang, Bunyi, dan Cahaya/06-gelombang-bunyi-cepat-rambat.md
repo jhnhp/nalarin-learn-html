@@ -54,7 +54,7 @@ Cepat rambat bunyi dalam m/s, dari Tabel 5.1 buku siswa.
 Zat padat jauh lebih **kaku** daripada gas, jadi getarannya cepat diteruskan ke partikel berikutnya.
 
 :::rumus Yang menentukan cepat rambat
-Zat padat, $E$ modulus elastisitas:
+Zat padat, $E$ modulus elastisitas (modulus Young):
 $$v = \sqrt{\dfrac{E}{\rho}}$$
 Zat cair, $B$ modulus bulk:
 $$v = \sqrt{\dfrac{B}{\rho}}$$

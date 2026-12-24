@@ -19,7 +19,7 @@ Dari mana warna-warna itu datang?
 
 ## Tebak dulu | Dua celah
 
-Mulai dari yang sederhana: satu warna cahaya dan dua celah.
+Mulai dari yang sederhana: cahaya satu warna (**monokromatik**) dan dua celah. Ini percobaan Young.
 
 :::tebak dua-celah
 Sinar laser dilewatkan pada dua celah yang sangat sempit dan berdekatan. Di layar terlihat …
@@ -42,13 +42,13 @@ misi: renggang | Buat jarak antarpitanya selebar mungkin
 ## Konsep dan contoh | Selisih jalan yang menentukan
 
 :::svg gambar/celah-ganda.svg
-Jalan dari celah bawah lebih panjang $d \sin\theta$.
+Jalan dari celah bawah lebih panjang $d \sin\theta$. Selisih ini disebut **beda lintasan**.
 :::
 
 :::rumus Interferensi dua celah
-Terang ke-$n$, dengan $n = 0, 1, 2, \ldots$
+Terang ke-$n$ (konstruktif), dengan $n = 0, 1, 2, \ldots$
 $$d \sin\theta = n\lambda$$
-Gelap ke-$n$, dengan $n = 1, 2, 3, \ldots$
+Gelap ke-$n$ (destruktif), dengan $n = 1, 2, 3, \ldots$
 $$d \sin\theta = \left(n - \tfrac{1}{2}\right)\lambda$$
 Sudutnya kecil sekali, jadi
 $$\sin\theta \approx \frac{y}{L}$$

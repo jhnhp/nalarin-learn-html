@@ -48,6 +48,7 @@ $$y = A\sin(\omega t - kx)$$
 $$v = \dfrac{\omega}{k}$$
 Bentuk lain yang sama artinya:
 $$y = A\sin 2\pi\left(\dfrac{t}{T} - \dfrac{x}{\lambda}\right)$$
+$\omega$ **kecepatan sudut** atau frekuensi sudut (rad/s), dan $k$ **bilangan gelombang** (rad/m).
 :::
 
 | Tanda | Artinya |

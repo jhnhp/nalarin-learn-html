@@ -50,7 +50,7 @@ meleset: Nadanya lebih tinggi dan tetap, yang makin besar hanya kerasnya. Dengar
 ## Simulasi | Berpapasan dengan ambulans
 
 :::alat doppler Sirene 640 Hz
-Di gambar, laju kendaraan dibuat tiga kali lebih besar supaya terlihat. Angka frekuensinya sesuai laju sebenarnya.
+Setiap lingkaran adalah satu **muka gelombang**. Di gambar, laju kendaraan dibuat tiga kali lebih besar supaya terlihat. Angka frekuensinya sesuai laju sebenarnya.
 misi: sumber | Motornya diam. Atur laju ambulans supaya terdengar 680 Hz saat mendekat
 misi: pendengar | Ambulansnya diam. Buat pengendara motor tetap mendengar nada yang lebih tinggi
 misi: besar | Buat nada saat mendekat lebih dari 750 Hz

@@ -62,7 +62,7 @@ Bunyi di udara termasuk gelombang longitudinal: udaranya merapat dan merenggang.
 ## Di dunia nyata | Gempa memeriksa isi Bumi
 
 :::svg gambar/gempa.svg
-Gempa mengirim gelombang P dan S sekaligus. Gelombang S [tidak dapat melewati cairan](https://en.wikipedia.org/wiki/P_wave), jadi dari sinilah kita tahu inti luar Bumi cair.
+Gempa mengirim dua gelombang **seismik** sekaligus, P dan S. Gelombang S [tidak dapat melewati cairan](https://en.wikipedia.org/wiki/P_wave), jadi dari sinilah kita tahu inti luar Bumi cair.
 :::
 
 :::nyata
