@@ -1,5 +1,6 @@
 """Fisika Kelas 11 bab 5, Gelombang, Bunyi, dan Cahaya. Semuanya ilustrasi: pembuka pelajaran, panel cerita, dan benda untuk alat.
 Benda untuk alat berlatar tembus: 1 satuan Blender = 10 satuan SVG, dan (0, 0) di tengah gambarnya."""
+import numpy as np
 import kit
 from kit import *
 from adegan_fisika import pohon, cemara, rumah
@@ -379,3 +380,85 @@ def f11gel_garmen():
 def f11gel_mesin_jahit():
     """Mesin jahit untuk alat, 60 x 48; alasnya di y = 44."""
     _mesin_jahit(0, 0, -2.0, 1.3); return _selesai(6, 8)
+
+# ---------- pelajaran 13-16: cahaya ----------
+def _cie(l):
+    """Tanggapan mata (CIE 1931, hampiran Gauss) untuk panjang gelombang l dalam nanometer, langsung sebagai merah, hijau, biru linear."""
+    g = lambda a, m, p, q: a * np.exp(-.5 * ((l - m) / np.where(l < m, p, q)) ** 2)
+    x, y, z = g(1.056, 599.8, 37.9, 31.0) + g(.362, 442.0, 16.0, 26.7) + g(-.065, 501.1, 20.4, 26.2), g(.821, 568.8, 46.9, 40.5) + g(.286, 530.9, 16.3, 31.1), g(1.217, 437.0, 11.8, 36.0) + g(.681, 459.0, 26.0, 13.8)
+    return np.stack([3.2406 * x - 1.5372 * y - .4986 * z, -.9689 * x + 1.8758 * y + .0415 * z, .0557 * x - .2040 * y + 1.0570 * z], -1)
+LAMBDA = np.linspace(400, 700, 61)
+def _campur_cahaya(kuat):
+    """Warna cahaya putih setelah setiap panjang gelombang di LAMBDA dilemahkan sebesar kuat[..., 61]; putih tanpa pelemahan = (1, 1, 1)."""
+    c = _cie(LAMBDA); return np.clip(kuat @ c / c.sum(0), 0, None)
+def _poster(a, lebar, tinggi, pos=(0, 0, 0), rot=(0, 0, 0), kuat=1, tembus=False):
+    """Bidang bergambar yang menyala; a = larik tinggi x lebar x 3 (linear, baris pertama di bawah). tembus: bagian gelapnya bening."""
+    h, w = a.shape[:2]; im = bpy.data.images.new('poster', w, h, alpha=True, float_buffer=True); im.pixels.foreach_set(np.concatenate([a, np.ones((h, w, 1))], -1).astype(np.float32).ravel())
+    m = bpy.data.materials.new('poster'); m.use_nodes = True; n = m.node_tree.nodes; l = m.node_tree.links; n.clear(); t = n.new('ShaderNodeTexImage'); t.image = im; t.extension = 'EXTEND'; e = n.new('ShaderNodeEmission'); e.inputs[1].default_value = kuat; l.new(t.outputs[0], e.inputs[0]); o = n.new('ShaderNodeOutputMaterial')
+    if tembus: b = n.new('ShaderNodeBsdfTransparent'); s = n.new('ShaderNodeAddShader'); l.new(e.outputs[0], s.inputs[0]); l.new(b.outputs[0], s.inputs[1]); l.new(s.outputs[0], o.inputs[0])
+    else: l.new(e.outputs[0], o.inputs[0])
+    b = jala('poster', [(-lebar / 2, 0, -tinggi / 2), (lebar / 2, 0, -tinggi / 2), (lebar / 2, 0, tinggi / 2), (-lebar / 2, 0, tinggi / 2)], [(0, 1, 2, 3)], m, pos, halus=False); b.rotation_euler = rot; u = b.data.uv_layers.new(name='uv')
+    for i, v in enumerate(((0, 0), (1, 0), (1, 1), (0, 1))): u.data[i].uv = v
+    b.visible_shadow = False; return b
+def _sabun(nama, tipis=120, tebal=640):
+    """Selaput sabun: bening, dengan warna interferensi menurut tebalnya (nanometer), makin tebal ke bawah."""
+    m = mat(nama, '#ffffff', 0, tembus=1, ior=1.0); n, l = m.node_tree.nodes, m.node_tree.links; p = next(x for x in n if x.type == 'BSDF_PRINCIPLED'); p.inputs['Thin Film IOR'].default_value = 1.33
+    k = n.new('ShaderNodeTexCoord'); s = n.new('ShaderNodeSeparateXYZ'); l.new(k.outputs['Generated'], s.inputs[0]); t = n.new('ShaderNodeTexNoise'); t.inputs['Scale'].default_value = 1.6; t.inputs['Distortion'].default_value = 1.4; l.new(k.outputs['Generated'], t.inputs['Vector'])
+    a = n.new('ShaderNodeMath'); a.operation = 'MULTIPLY_ADD'; a.inputs[1].default_value = .55; l.new(t.outputs[0], a.inputs[0]); l.new(s.outputs['Z'], a.inputs[2]); q = n.new('ShaderNodeMapRange'); q.inputs[1].default_value = .1; q.inputs[2].default_value = 1.35; q.inputs[3].default_value = tebal; q.inputs[4].default_value = tipis; l.new(a.outputs[0], q.inputs[0]); l.new(q.outputs[0], p.inputs['Thin Film Thickness']); return m
+def f11gel_gelembung():
+    """Anak meniup gelembung sabun di taman; selaputnya berwarna-warni."""
+    _padang('#6f9f55', '#4f7f3e'); tiup = dict(leher=(.06, 2.0), siku=((.50, 1.05), (.1, .9)), tangan=((1.12, 2.35), (.25, -.05)), lutut=((.05, -1.05), (-.05, -1.05)), kaki=((0, -2.1), (0, -2.1)))
+    _anak(-4.6, .2, 0, .72, .0, tiup, baju='#e0633a', celana='#2f4a7a', kuncir=True); k = _cat('#2f62d9')
+    pipa([(-3.78, -.30, 3.35), (-3.42, -.30, 3.52)], .05, k); pipa([(-3.12 + .30 * cos(t) * .35, -.30 + .30 * sin(t), 3.66 + .30 * cos(t)) for t in [2 * pi * i / 24 for i in range(24)]], .045, k, True)
+    for i, (x, y, z, r) in enumerate(((2.75, -1.6, 3.05, 1.42), (-.35, -.6, 4.55, .72), (-1.9, -.5, 3.75, .36), (.35, .8, 2.55, .52), (5.35, .5, 5.35, .62), (4.9, -.4, 2.1, .48), (1.0, 1.4, 5.7, .34), (-2.4, .2, 5.0, .24), (6.4, 1.2, 3.7, .34))): bola(r, (x, y, z), _sabun('sabun %d' % i, 120 + 25 * (i % 3), 560 + 60 * (i % 4)), seg=96, rot=(.12 * i, .1 * i, .7 * i)).visible_shadow = False
+    for i, (x, y, s) in enumerate(((-14, 15, 3.0), (-10, 18, 3.4), (-6.2, 15, 2.9), (-2, 18, 3.5), (1.6, 15, 3.0), (5.4, 18, 3.4), (9, 15, 3.0), (13, 18, 3.4))): pohon(x, y, 0, s, '#33682f')
+    [bola(1.5, (-14 + 2.4 * i, 11 + (i % 2), .9), mat('pagar perdu', '#3f7f3f', .85, benjol=.8, frek=5, jarak=.1, ragam=.6), (1.2, 1, 1.1), 32, goyang=.12) for i in range(13)]
+    langit([(-1, '#6f8f5a'), (0, '#e8f3ff'), (.3, '#a9d2f5'), (1, '#5b9fe2')], .95); matahari((.55, .6, -.75), 3.0, '#ffe9c4', 2); lampu((-5, -11, 9), 700, 6, '#ffffff', (2, 0, 3)); lampu((9, -9, 7), 420, 4, '#ffffff', (2, 0, 3)); kamera((.6, -14.5, 3.3), (.45, 0, 3.25), 38); return dict(terang=.05)
+def f11gel_pensil():
+    """Dua pensil dirapatkan di depan mata; cahaya lampu jauh yang lewat celahnya melebar menjadi pita berwarna."""
+    r = .52
+    for u, w in ((-1, '#e8b52f'), (1, '#d9493a')): _pensil((u * (r + .055), 0, -5.5), (u * (r + .055), 0, 1.72 + .12 * u), w, r)
+    x = np.linspace(-1, 1, 1400); I = np.sinc(x[:, None] * 6.1 * 550 / LAMBDA[None, :]) ** 2; c = _campur_cahaya(I); c = c * (c.max(-1, keepdims=True) + 1e-6) ** -.45; z = np.linspace(-1, 1, 90)[:, None, None]; _poster(c[None] * np.exp(-(z * 2.5) ** 2), 9.4, .95, (0, -.75, 0), kuat=2.6, tembus=True)
+    a = random.Random(12); W = ['#ffcf7a', '#ff9d5c', '#8fb8ff', '#ffe3a8', '#7fd0c9', '#ff7f6b']
+    for i in range(46): q = a.uniform(30, 70); bola(a.uniform(.25, .5), (a.uniform(-.62, .62) * q, q, a.uniform(-.33, .10) * q), pijar('lampu kota %d' % (i % 6), W[i % 6], a.uniform(1.2, 2.6)), seg=16)
+    s = mat('siluet gedung malam', '#151d38', .95); [kubus((a.uniform(5, 9), 4, a.uniform(14, 30)), (-52 + 8 * i, 78, -14), s, 0) for i in range(14)]; bola(1.0, (0, 60, 0), pijar('lampu jauh', '#fff6e0', 60)); langit([(-1, '#0a1024'), (0, '#243a6e'), (.4, '#101a3d'), (1, '#070b1c')], .8)
+    lampu((-4.5, -5, 4.5), 150, 3, '#c9d8ff', (0, 0, 0)); lampu((4.5, -4, 3), 70, 3, '#ffd2a0', (0, 0, 0)); titik((0, -.9, 0), 6, '#fff1d6', .3); kamera((0, -9, 0), (0, 0, 0), 38, 1.1, (0, -.5, 0)); return dict(terang=.1)
+def _palem(x, y, t, m, benih=1):
+    a = random.Random(benih); p = [(x + .10 * t * (i / 8) ** 2, y, t * i / 8) for i in range(9)]; pipa(p, .10 * t ** .5, m, jenis='POLY'); u = p[-1]
+    for i in range(11): s, l = 2 * pi * i / 11 + a.uniform(-.2, .2), t * a.uniform(.34, .44); lembar(lambda q, v: (u[0] + l * q * cos(s) - (v - .5) * .16 * t * sin(s) * sin(pi * min(1, q * 1.02)) ** .7, u[1] + l * q * sin(s) + (v - .5) * .16 * t * cos(s) * sin(pi * min(1, q * 1.02)) ** .7, u[2] + l * (.55 * q - 1.15 * q * q) - .05 * t * abs(v - .5)), 14, 4, m)
+def f11gel_gerhana():
+    """Gerhana matahari total: korona di langit gelap, teleskop dengan kotak pengurai cahaya, dan para pengamat."""
+    n = 900; Y, X = np.mgrid[-1:1:n * 1j, -1:1:n * 1j]; R = np.hypot(X, Y) / .27 + 1e-6; T = np.arctan2(Y, X); alur = np.clip(.42 + .34 * np.cos(2 * T + .5) + .20 * np.cos(5 * T + 1.9 + .5 * R) + .13 * np.cos(11 * T + .4 - .6 * R) + .08 * np.cos(23 * T + R) + .05 * np.cos(41 * T), .04, 2); I = np.where(R > 1, .95 * R ** -6.5 + .62 * R ** -2.1 * alur * np.clip((R - .9) * 2.2, 0, 1), 0) * np.clip((1 / .27 - R) / 1.5, 0, 1) ** 1.3
+    warna_ = np.stack([I * 1.0, I * .97, I * .98], -1); semburat = np.where(R > 1, np.exp(-((R - 1) / .035) ** 2) * (.35 + .9 * np.clip(np.cos(3 * T + 1.2), 0, 1) ** 6), 0); warna_ += semburat[..., None] * np.array([1.0, .22, .30]); S = (5.6, 60, 22.5); K = Vector((-.3, -14.6, 3.1)); hadap = (K - Vector(S)).normalized().to_track_quat('-Y', 'Z').to_euler(); _poster(warna_, 34, 34, S, hadap, 1.15, True)
+    b = bola(4.62, (S[0], S[1] + .6, S[2]), pijar('Bulan gelap', '#060a18', 1), (1, .02, 1), 96); b.rotation_euler = hadap
+    tanah = mat('tanah gerhana', '#4a4038', .95, benjol=.5, frek=1.2, jarak=.12, ragam=.4, gelap='#2f2a2c'); kubus((160, 160, .3), (0, 40, -.15), tanah, 0); g = mat('siluet palem', '#141a30', .95)
+    for i, (x, y, t) in enumerate(((-13.5, 17, 9.5), (-10.2, 20, 8.2), (-6.0, 24, 7.2), (15.5, 19, 8.8), (12.2, 25, 7.0))): _palem(x, y, t, g, i)
+    [bola(1.4, (-24 + 3.4 * i, 30 + i % 3, .2), g, (1.6, 1, .9), 20, goyang=.2) for i in range(16)]
+    kain = mat('kain tenda', '#c9b48c', .9, benjol=.15, frek=8); [lembar(lambda u, v: (-7.6 + u * 3.4, 5.2 + s * 1.9 * v, 3.0 * (1 - v) + .02 - .22 * sin(pi * v) * 1), 12, 10, kain, tebal=.05) for s in (-1, 1)]; kubus((.12, .12, 3.1), (-7.6, 5.2, 1.55), kayu('tiang tenda', '#7a4a28', '#54301a', 1, 'Z'), .02); kubus((.12, .12, 3.1), (-4.2, 5.2, 1.55), kayu('tiang tenda', '#7a4a28', '#54301a', 1, 'Z'), .02)
+    k, t = mat('kuningan teropong', '#d9a441', .22, logam=1), kayu('kaki teropong', '#7a4a28', '#54301a', 1, 'Z'); P = Vector((-.4, .6, 3.75)); arah = (Vector(S) - P).normalized(); arah = Vector((arah.x * 1.9, arah.y * .55, arah.z * 1.25)).normalized()
+    for i in range(3): a = 2 * pi * i / 3 + .4; antara((P.x + 1.25 * cos(a), P.y + 1.25 * sin(a), 0), (P.x + .1 * cos(a), P.y + .1 * sin(a), 3.6), .075, t)
+    bola(.26, tuple(P), k); antara(P - arah * 1.45, P + arah * 1.85, .22, k, .30); antara(P + arah * 1.85, P + arah * 2.3, .37, k); antara(P - arah * 1.75, P - arah * 1.45, .13, k)
+    q = P - arah * 2.1; c = mat('kotak pengurai', '#2c3a5f', .35, lapis=.6); kubus((.62, .5, .62), tuple(q), c, .07, tuple(arah.to_track_quat('Z', 'Y').to_euler())); antara(q, q + Vector((-.75, -.35, .02)), .10, k)
+    amati = dict(leher=(.35, 1.95), siku=((.75, 1.2), (.65, 1.1)), tangan=((1.35, 1.55), (1.25, 1.35)), lutut=((.05, -1.05), (-.05, -1.05)), kaki=((0, -2.1), (0, -2.1)), tunduk=.18); tunjuk = dict(DIAM, siku=((.35, 2.35), (-.1, .9)), tangan=((.75, 3.1), (.05, -.05)))
+    _anak(-3.55, -.35, 0, .60, .10, amati, baju='#efe6d2', celana='#5b4a38', rambut='#3a2a22'); _anak(3.6, -.2, 0, .58, .45, tunjuk, baju='#c9563a', celana='#2f3a5a'); _anak(5.2, .7, 0, .56, 2.5, dict(DIAM, siku=((.5, 1.0), (.35, 1.0)), tangan=((.95, 1.35), (.85, 1.2))), baju='#3f7a6b', celana='#3a3340', kuncir=True)
+    kubus((1.9, 1.2, .1), (-6.0, .4, 1.35), t, .03); [antara((-6.0 + u, .4 + v, 0), (-6.0 + u, .4 + v, 1.3), .05, t) for u in (-.8, .8) for v in (-.45, .45)]; kubus((.75, .55, .06), (-6.1, .3, 1.44), mat('halaman catatan', '#f7f0de', .8), .02, (0, 0, .25)); silinder(.16, .42, (-5.4, .55, 1.41), k, .04); bola(.15, (-5.4, .55, 1.95), pijar('nyala lentera', '#ffc266', 9), seg=20); titik((-5.4, .3, 2.05), 55, '#ffb765', .12)
+    langit([(-1, '#2a2430'), (-.01, '#e8955a'), (.035, '#c9785f'), (.10, '#5d4f7e'), (.24, '#222c5c'), (1, '#0a1030')], .75); bintang(120, 300, .34, 2.4); bola(.32, (-15, 60, 24), pijar('Venus', '#ffffff', 7)); lampu((7, -9, 11), 520, 5, '#c4cdf5', (0, 0, 1.5)); lampu((-9, -6, 5), 180, 4, '#ffb98a', (-2, 0, 1.5)); kamera((-.3, -14.6, 3.1), (.1, 0, 4.2), 31); return dict(terang=.25)
+def f11gel_polaroid():
+    """Laptop dengan dua lembar polaroid yang sama di depan layarnya: yang tegak tembus, yang diputar 90 derajat menjadi hitam."""
+    b, h = _logam('#b9c1cf', .32), mat('bingkai layar', '#171b24', .35, lapis=.5); kubus((9.4, 6.0, .26), (0, -2.2, .13), b, .12, seg=5); kubus((8.5, 2.7, .03), (0, -1.35, .265), h, .03); t = mat('tuts', '#2f3542', .55)
+    for j in range(5):
+        for i in range(14):
+            if j == 4 and 3 < i < 10: continue
+            kubus((.53, .44, .09), (-3.90 + .60 * i, -.32 - .51 * j, .31), t, .05)
+    kubus((3.55, .44, .09), (0 - .0, -2.36, .31), t, .05); kubus((2.9, 1.55, .03), (0, -4.0, .262), mat('bantalan sentuh', '#a9b2c2', .4, logam=.6), .06)
+    miring = -.17; Q = Matrix.Translation((0, .86, .25)) @ Matrix.Rotation(miring, 4, 'X'); taruh = lambda v: tuple(Q @ Vector(v))
+    n, m = 860, 500; Y, X = np.mgrid[0:1:m * 1j, 0:1:n * 1j]; a = np.zeros((m, n, 3)); hex_ = lambda s: np.array([(int(s[i:i + 2], 16) / 255) ** 2.2 for i in (1, 3, 5)]); atas, tengah, bawah = hex_('#3d2fb8'), hex_('#f0587a'), hex_('#ffc84a'); v = np.clip((Y - .34) / .66, 0, 1)[..., None]; a = np.where(v < .5, bawah * (1 - 2 * v) + tengah * 2 * v, tengah * (2 - 2 * v) + atas * (2 * v - 1)); a = np.where(np.hypot((X - .5) * 1.72, Y - .52)[..., None] < .17, hex_('#fff3c4'), a)
+    for i, (z0, w, k, f) in enumerate(((.46, '#2f6fd9', 9, .3), (.36, '#2257b8', 7, 1.7), (.25, '#1b4598', 6, 3.1), (.13, '#143474', 5, 4.4))): a = np.where((Y < z0 + .035 * np.sin(2 * pi * k * X / 2 + f) + .012 * np.sin(2 * pi * k * X * 1.3 + 2 * f))[..., None], hex_(w), a)
+    kubus((9.4, .22, 5.9), taruh((0, .12, 2.95)), b, .12, (miring, 0, 0), 5); kubus((9.2, .05, 5.7), taruh((0, -.005, 2.95)), h, .08, (miring, 0, 0)); _poster(a, 8.75, 5.2, taruh((0, -.045, 3.02)), (miring, 0, 0), 1.15)
+    bening = bpy.data.materials.new('polaroid bening'); bening.use_nodes = True; N, L = bening.node_tree.nodes, bening.node_tree.links; N.clear(); u, g, x, o = N.new('ShaderNodeBsdfTransparent'), N.new('ShaderNodeBsdfGlossy'), N.new('ShaderNodeMixShader'), N.new('ShaderNodeOutputMaterial'); u.inputs[0].default_value = (.60, .62, .66, 1); g.inputs['Roughness'].default_value = .08; x.inputs[0].default_value = .05; L.new(u.outputs[0], x.inputs[1]); L.new(g.outputs[0], x.inputs[2]); L.new(x.outputs[0], o.inputs[0])
+    gelap, tepi, putih = mat('polaroid gelap', '#05060a', .12, lapis=.6), mat('tepi polaroid', '#8f98aa', .4), mat('stiker', '#ffffff', .5, pijar=.35)
+    for x0, l, z, isi in ((-2.15, 2.5, 3.5, bening), (2.0, 3.5, 2.5, gelap)):
+        with Kumpul() as c:
+            kubus((l, .035, z), (0, 0, z / 2), isi, 0); [kubus((l + .06, .05, .05), (0, 0, y), tepi, .01) for y in (0, z)]; [kubus((.05, .05, z), (y, 0, z / 2), tepi, .01) for y in (-l / 2, l / 2)]; tegak = z > l; e = (0, -.06, z - .55) if tegak else (l / 2 - .6, -.06, z / 2); d = (0, 0, 1) if tegak else (1, 0, 0); p = Vector(e); D = Vector(d); silinder(.40, .03, (e[0], e[1] + .03, e[2]), putih, .01, (pi / 2, 0, 0)); antara(tuple(p - D * .16 + Vector((0, -.02, 0))), tuple(p + D * .16 + Vector((0, -.02, 0))), .035, mat('panah stiker', '#1d2536', .5)); [antara(tuple(p + D * .12 * s + Vector((0, -.02, 0))), tuple(p + D * .31 * s + Vector((0, -.02, 0))), .10, mat('panah stiker', '#1d2536', .5), .002) for s in (-1, 1)]
+        q = induk(c.isi, taruh((x0, -.42, .06)), (miring + .10, 0, 0))
+    _meja_studio('#4f6fa8', '#35507f'); lampu((-6, -7, 8), 260, 4, '#ffffff', (0, 0, 2)); lampu((6, -6, 6), 120, 3, '#ffe2c0', (0, 0, 2)); kamera((0, -15.4, 6.7), (0, -.55, 2.82), 39); return dict(terang=.05)
