@@ -360,3 +360,44 @@ def f11t_balon_botol():
     P = [(0, 0), (1.7, 0), (1.75, .25)] + [(1.75 + 1.85 * sin(q), .25 + 2.35 * (1 - cos(q))) for q in [pi / 2 * i / 14 for i in range(1, 15)]]; bubut(P + [(3.56, 2.72), (3.46, 2.66)] + [(max(a - .16, 0), c + .1) for a, c in P[::-1][:-2]] + [(0, .3)], m, (x, .2, 0), sudut=50); bubut([(3.55, 2.2), (3.63, 2.25), (3.64, 2.42), (3.61, 2.47)], b, (x, .2, 0), sudut=40)
     silinder(3.36, .05, (x, .2, 2.12), cairan('air hangat', '#bfe4f3', .5), .01); _botol(x, .2, .32); _balon_karet(x, .2, 6.52, '#e2392f', 1.75); [_uap(x + d, .2 + e, 2.3, 3.2, .3, 8, .14, i + 4) for i, (d, e) in enumerate(((-2.4, -.4), (2.3, .2), (-1.9, 1.2), (2.0, -1.4)))]
     kamera((0, -19.5, 8.6), (0, .3, 4.9), 34); return dict(terang=.04)
+
+# ---------- pelajaran 10: empat proses dasar ----------
+def _beban_besi(z, n=1, u=1):
+    b = mat('besi beban', '#6d7789', .42, logam=.75, benjol=.08, frek=20)
+    for i in range(n): bubut([(0, 0), (2.5 * u, 0), (2.6 * u, .1), (2.6 * u, 1.5), (2.5 * u, 1.6), (0, 1.6)], b, (0, 0, z + 1.62 * i), sudut=35)
+    bubut([(0, 0), (.6, 0), (.6, .3), (.95, .55), (.8, .9), (0, 1.0)], b, (0, 0, z + 1.62 * n - .02), sudut=50)
+def _gas_silinder(pos, h, s, w, pekat=.3, tambah=None):
+    """Silinder kaca bertorak berisi gas berwarna; tambah() menaruh perlengkapan dalam satuan yang sama (jari-jari 5,5)."""
+    with Kumpul() as g:
+        _silinder_kaca(); _torak(0, h); silinder(JARI - .05, h - .05, (0, 0, .03), mat('gas ' + w, w, .6, alfa=pekat), .01)
+        if tambah: tambah()
+    return induk(g.isi, pos, (0, 0, 0), s)
+def _tungku_lab(x, y, s, api=True):
+    """Tungku laboratorium dengan kaki tiga di atasnya; dudukannya di z = 7 s."""
+    with Kumpul() as g:
+        b, d = _baja('#8d95a4', .35), mat('besi tungku', '#2f343f', .5, logam=.5); bubut([(0, 0), (4.0, 0), (4.2, .2), (4.2, .6), (0, .8)], d, sudut=35); bubut([(0, .8), (1.0, .8), (1.0, 1.9), (3.7, 2.4), (3.9, 2.6), (3.9, 3.1), (3.6, 3.3), (0, 3.3)], b, sudut=35); antara((1.0, -.8, 1.3), (5.6, -.8, 1.3), .22, d); bola(.55, (5.8, -.8, 1.3), _cat('#d9493a'))
+        pipa([(6.3 * cos(2 * pi * i / 40), 6.3 * sin(2 * pi * i / 40), 6.75) for i in range(40)], .24, d, True); [antara((6.3 * cos(q), 6.3 * sin(q), 6.75), (7.0 * cos(q), 7.0 * sin(q), 0), .24, d) for q in (rad(-30), rad(90), rad(210))]; [antara((-6.2, y_, 6.75), (6.2, y_, 6.75), .13, d) for y_ in (-2.2, 0, 2.2)]
+        if api:
+            luar, dalam = nyala_bahan('api tungku', '#2f7dff', 3.2, .85, 1.0, False), nyala_bahan('api tungku dalam', '#a9dcff', 5, .8, 1.1)
+            for i in range(20): q = 2 * pi * i / 20; bola(.42, (3.3 * cos(q), 3.3 * sin(q), 4.2), luar, (.75, .75, 2.4), 14); bola(.2, (3.3 * cos(q), 3.3 * sin(q), 3.8), dalam, (.7, .7, 2), 12)
+    if api: lampu((x, y - 1.2, 4 * s), 40, .8, '#6aa5ff', (x, y, 5 * s))
+    return induk(g.isi, (x, y, 0), (0, 0, 0), s)
+def f11t_empat_silinder():
+    """Empat silinder berisi gas yang sama: beban tetap, torak dikunci, di dalam bak air, dan dibungkus busa."""
+    s = .35; kubus((60, 15, .5), (0, 2, -.25), kayu('meja empat', '#b98a5c', '#80573a', .5, 'X', .4, .3), .08); layar('#d9e2ec', dalam=10, z=-5); alas = 7.4 * s; kk = kayu('balok empat', '#d7ab72', '#a77a48', .7, 'X', .55); m = _cat('#d9382c', .3)
+    _tungku_lab(-8.5, .6, s); _gas_silinder((-8.5, .6, alas), 9.6, s, '#f2602c', .34, lambda: _beban_besi(9.6 + 10.05, 1))
+    _tungku_lab(-2.85, .6, s)
+    def kunci():
+        kubus((15.4, 1.5, 1.1), (0, 0, 17.6), m, .15); [kubus((1.1, 1.5, 18.6), (d * 7.2, 0, 8.3), m, .15) for d in (-1, 1)]; [kubus((2.0, 1.5, .8), (d * 6.6, 0, -1.3), m, .12) for d in (-1, 1)]; antara((0, 0, 15.0), (0, 0, 19.6), .55, _baja('#c9d0da', .25)); antara((-1.9, 0, 19.6), (1.9, 0, 19.6), .34, _baja('#c9d0da', .25))
+    _gas_silinder((-2.85, .6, alas), 4.6, s, '#e0508a', .36, kunci)
+    kubus((5.4, 4.6, alas - 1.55 * s), (2.85, .6, (alas - 1.55 * s) / 2), kk, .08)
+    def bak():
+        k = kaca_jernih(); [kubus(u, p, k, .05) for u, p in (((15.4, .3, 13.4), (0, -6.6, 5.4)), ((15.4, .3, 13.4), (0, 6.6, 5.4)), ((.3, 13.2, 13.4), (-7.6, 0, 5.4)), ((.3, 13.2, 13.4), (7.6, 0, 5.4)), ((15.4, 13.4, .3), (0, 0, -1.35)))]
+        kubus((14.9, 12.9, 11.0), (0, 0, 4.35), cairan('air bak', '#8fd0ea', .26), .05); pipa([(x_, y_, 12.1) for x_, y_ in ((-7.7, -6.7), (7.7, -6.7), (7.7, 6.7), (-7.7, 6.7))], .16, _baja('#aeb6c3'), True, jenis='POLY'); antara((6.6, -5.6, .8), (6.9, -5.6, 16.6), .42, mat('termometer empat', '#f4f6f8', .2, lapis=.8)); antara((6.61, -6.02, .8), (6.78, -6.02, 9.6), .16, mat('raksa merah', '#d8362b', .3)); bola(.62, (6.6, -5.6, .7), mat('raksa merah', '#d8362b', .3))
+    _gas_silinder((2.85, .6, alas), 9.6, s, '#8a6be0', .34, bak)
+    kubus((5.4, 4.6, alas - 2.6 * s), (8.6, .6, (alas - 2.6 * s) / 2), kk, .08)
+    def busa(): b = mat('busa putih', '#fbf3dc', .9, benjol=.5, frek=9, jarak=.05); bubut([(6.7, -1.2), (8.6, -1.2), (8.6, 15.0), (6.7, 15.0), (6.7, -1.2)], b, a0=rad(-90 + 52), a1=rad(270 - 52), sudut=40); bubut([(0, -2.5), (8.6, -2.5), (8.6, -1.2), (0, -1.2)], b, sudut=40)
+    _gas_silinder((8.6, .6, alas), 9.6, s, '#2f86ea', .36, busa)
+    p, h = mat('kartu empat', '#fdfcf7', .7), mat('tinta kartu', '#1b2140', .6)
+    for x, t in ((-8.5, 'p tetap'), (-2.85, 'V tetap'), (2.85, 'T tetap'), (8.6, 'Q = 0')): kubus((4.3, .12, 1.35), (x, -3.6, .66), p, .05, (-.25, 0, 0)); _tulis(t, 1.02, (x, -3.7, .64), h, (pi / 2 - .25, 0, 0))
+    langit([(-1, '#c9cfdd'), (0, '#f4f1ec'), (1, '#e6efff')], .55); lampu((-8, -9, 13), 1500, 4.5, '#fff0d8', (-2, 0, 3)); lampu((11, -8, 10), 700, 5, '#dbe8ff', (3, 0, 3)); kamera((0, -26, 8.8), (0, .4, 4.5), 35.5); return dict(terang=.04)
