@@ -1,5 +1,5 @@
 /* Alat bab Fluida, pelajaran 1-11: fluida diam dan fluida kental. Bendanya render Blender, adegannya di contoh/blender/adegan_f11_fluida.py.
-   paku, menyelam, sedotan. */
+   paku, menyelam, sedotan, pipa-u, manometer. */
 (() => {
   const {el, tulis, buat, lapor, misi, bidang, geser, segmen, hasil, gerakkan, panahTepi, lapis} = Alat;
   const GAMBAR = document.currentScript.src.replace(/alat\/[^/]*$/, 'gambar/'), D = 'var(--w-d)', J = 'var(--w-j)', H = 'var(--w-s)', SAMAR = 'var(--muted)', BURUK = 'var(--bad)', TINTA = 'var(--ink)', AIR = '#4fa6d8', G = 10, P0 = 1e5;
@@ -69,4 +69,40 @@
     pilih(0); segar();
   });
   misi('sedotan', {tiga: k => k.j === 0 && Math.abs(k.h - 3) < .01, hampa: k => k.j === 0 && k.p === 0, dua: k => k.dua});
+
+  /* ---------- 5. pipa U: kaki di x = 125 dan 235, tengah lengkung y = 205, 1 cm = 5 satuan, isi awal 10 cm di atas lengkung ---------- */
+  const MINYAK = '#f0b030', RAKSA = '#8f98a6', BIRU = '#3f9df0', KILAP = (x, a, b) => b - a > 6 ? garis(`M${x} ${r1(a + 3)}V${r1(b - 2)}`, '#fff', 3, 'stroke-opacity=".5" stroke-linecap="round"') : '';
+  // isi pipa U dari ketinggian ya di kaki kiri lewat lengkung sampai yb di kaki kanan; w = setengah lebar dalamnya
+  const isiU = (xa, xb, y0, ya, yb, isinya, w = 14.4) => { const R = (xb - xa) / 2; return `<path d="M${xa - w} ${r1(ya)}V${y0}A${R + w} ${R + w} 0 0 0 ${xb + w} ${y0}V${r1(yb)}H${xb - w}V${y0}A${R - w} ${R - w} 0 0 1 ${xa + w} ${y0}V${r1(ya)}Z" fill="${isinya}" fill-opacity=".9"/>`; };
+  const kolom = (x, a, b, w, l = 14.4) => b > a ? kotak(x - l, a, 2 * l, b - a, w, 'fill-opacity=".9"') + KILAP(x - 8, a, b) : '';
+  const ukur = (x, a, b, w = TINTA) => { const d = `M${x - 4} ${r1(a)}h8M${x - 4} ${r1(b)}h8M${x} ${r1(a)}V${r1(b)}`; return garis(d, 'var(--surface)', 5) + garis(d, w, 1.8); };
+  buat('pipa-u', isi => {
+    let raksa = false; const pilih = segmen(isi, 'Isi awal pipa', ['Isi awal air', 'Isi awal raksa'], i => { raksa = !!i; b.g.style.display = raksa ? '' : 'none'; segar(); }), s = bidang(isi, 300, 'Pipa U berisi zat cair, minyak dituang di kaki kiri'), [, atas] = lapis(s, gambar('pipa-u', 0, 0, 360, 300)), k = kendali(isi), a = geser(k, 'Minyak di kaki kiri', [0, 20, 1, 6], v => v + ' cm', segar), b = geser(k, 'Air di kaki kanan', [0, 20, 1, 0], v => v + ' cm', segar), angka = hasil(isi, ['Tekanan minyak', 'Tekanan air']), kata = kabar(isi);
+    s.style.marginTop = '12px'; const Y = c => 205 - 5 * c;
+    function segar(){
+      if(!b) return; const m = a.v, t = raksa ? b.v : 0, d = raksa ? (900 * m - 1000 * t) / 27200 : .45 * m, ka = 10 - d, kb = 10 + d, y = Y(Math.min(ka, kb)); let o = isiU(125, 235, 205, Y(ka), Y(kb), raksa ? RAKSA : BIRU) + KILAP(117, Y(ka), 205) + KILAP(227, Y(kb), 205) + kolom(125, Y(ka + m), Y(ka), MINYAK) + kolom(235, Y(kb + t), Y(kb), BIRU);
+      o += garis(`M62 ${r1(y)}H298`, 'var(--surface)', 4.4) + garis(`M62 ${r1(y)}H298`, D, 2, 'stroke-dasharray="6 4"');
+      if(m) o += ukur(96, Y(ka + m), Y(ka), J) + teks(88, (Y(ka + m) + Y(ka)) / 2 + 5, m + ' cm', warna(J, 'text-anchor:end'));
+      if(t) o += ukur(264, Y(kb + t), Y(kb), D) + teks(272, (Y(kb + t) + Y(kb)) / 2 + 5, t + ' cm', warna(D, 'text-anchor:start'));
+      if(!raksa && m) o += ukur(264, Y(kb), y, D) + teks(272, (Y(kb) + y) / 2 + 5, desimal(2 * d, 1) + ' cm', warna(D, 'text-anchor:start'));
+      o += teks(180, 248, raksa ? 'raksa' : 'air', 'style="font-size:13px"') + (m ? teks(125, Y(ka + m) - 8, 'minyak', warna(J, 'font-size:13px')) : '') + (t ? teks(235, Y(kb + t) - 8, 'air', warna(D, 'font-size:13px')) : ''); atas.innerHTML = o;
+      const pm = 90 * m, pt = raksa ? 100 * t : 200 * d; angka(tulis(pm) + ' Pa', tulis(Math.round(pt)) + ' Pa');
+      kata(!m && !t ? 'Kedua permukaannya sama tinggi. Tuang minyak di kaki kiri.' : !raksa ? `Di garis biru tekanannya sama: 900 × ${m} = 1.000 × ${desimal(2 * d, 1)}. Permukaan minyak ${desimal(m - 2 * d, 1)} cm lebih tinggi.` : pm === pt ? `<b>Raksanya sama tinggi,</b> karena 900 × ${m} = 1.000 × ${t}.` : `Tekanan di ${pm > pt ? 'kiri' : 'kanan'} lebih besar, jadi raksa di ${pm > pt ? 'kanan' : 'kiri'} ${desimal(2 * Math.abs(d), 2)} cm lebih tinggi.`, m && (!raksa || pm === pt) ? 'ok' : ''); lapor(isi, {raksa, m, t, rata: raksa && m > 0 && pm === pt});
+    }
+    pilih(0); b.g.style.display = 'none'; segar();
+  });
+  misi('pipa-u', {selisih: k => !k.raksa && k.m === 15, berat: k => k.raksa && k.m === 20 && !k.t, rata: k => k.rata});
+
+  /* ---------- 5. manometer raksa: kaki di x = 175 dan 275, tengah lengkung y = 218, 1 cm = 2 satuan, setimbang di y = 140 ---------- */
+  buat('manometer', isi => {
+    const s = bidang(isi, 300, 'Manometer raksa yang kaki kirinya tersambung ke tabung gas dan kaki kanannya terbuka'), [, atas] = lapis(s, gambar('manometer', 0, 0, 360, 300)), k = kendali(isi), g = geser(k, 'Tekanan gas', [.4, 1.6, .1, 1.3], v => desimal(v, 1) + ' atm', segar), angka = hasil(isi, ['Tekanan udara', 'Tekanan gas']), kata = kabar(isi);
+    function segar(){
+      if(!g) return; const p = Math.round(g.v * 10) / 10, d = Math.round((p - 1) * 760) / 10, ya = 140 + d, yb = 140 - d, c = desimal(Math.abs(d), 1), u = 12 + 22 * p; let o = isiU(175, 275, 218, ya, yb, RAKSA) + KILAP(167, ya, 218) + KILAP(267, yb, 218);
+      if(d){ const t = `M194 ${r1(ya)}H308M256 ${r1(yb)}H308`; o += garis(t, 'var(--surface)', 4) + garis(t, D, 1.8, 'stroke-dasharray="5 4"') + ukur(302, ya, yb) + teks(357, (ya + yb) / 2 + 5, c + ' cm', 'style="font-size:13px;text-anchor:end"'); }
+      o += panahTepi(175, ya - 5 - u, 175, ya - 3, J, 6) + panahTepi(275, yb - 39, 275, yb - 3, D, 6) + teks(62, 246, 'gas', 'style="font-size:16px"') + kecil(275, 22, 'terbuka', 'middle', TINTA); atas.innerHTML = o; angka('1 atm', desimal(p, 1) + ' atm');
+      kata(!d ? '<b>Sama tinggi.</b> Tekanan gas sama dengan tekanan udara, yaitu 76 cm raksa.' : `Raksa di kaki terbuka ${c} cm lebih ${d > 0 ? 'tinggi' : 'rendah'}. Tekanan gas 76 ${d > 0 ? '+' : '−'} ${c} = ${desimal(76 + d, 1)} cm raksa.`, d ? '' : 'ok'); lapor(isi, {p});
+    }
+    segar();
+  });
+  misi('manometer', {satu: k => k.p === 1, lebih: k => k.p === 1.5, kurang: k => k.p === .8});
 })();
