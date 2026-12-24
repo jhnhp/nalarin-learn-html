@@ -1481,3 +1481,135 @@ def u8_tiga_tubuh():
     induk(_isi(lambda: _kepala8(m)), tuple(P(84, 86)), (0, 0, 0), .97); induk(_isi(lambda: _kaki8(m)), tuple(P(278, 178)), (0, 0, 0), .82)
     induk(_isi(lambda: (_lengan8(3, m, (26, 44, 30)), bola(2.35, (17.6 * cos(rad(3)) - 3.2 * sin(rad(3)), -.1, 17.6 * sin(rad(3)) + 3.2 * cos(rad(3))), mat('bola besi', '#8b95a5', .32, logam=.85, lapis=.2)))), tuple(P(48, 352)), (0, 0, 0), .75)
     _terang(2.6); kamera_datar(39, 0); return dict(tembus=True)
+def _ulir_baut(L, r, jarak, dalam, m, keliling=96, puncak=.18, lereng=.26):
+    """Batang berulir (ulir kanan) di sepanjang sumbu Z dari z = 0 turun ke -L. Baris jaringnya mengikuti lilitan, jadi puncak ulirnya licin. puncak dan lereng = lebarnya terhadap jarak ulir."""
+    T = (0, puncak * .5, puncak, puncak + lereng * .5, puncak + lereng, .5 + (puncak + lereng) / 2, 1 - lereng, 1 - lereng * .5); R = (0, 0, 0, .5, 1, 1, 1, .5); n = len(T); N = round(L / jarak) + 1
+    def f(i, j): k = round(j * N * n); q, w = divmod(k, n); z = max(-L, min(0, -(q + T[w] - i) * jarak)); a = 2 * pi * i + pi / 2; e = min(r - dalam * R[w], r - dalam * .9 + dalam * max(0, L + z) / .55); return e * cos(a), e * sin(a), z
+    return lembar(f, keliling, N * n, m, sudut=28)
+def u8_baut():
+    """Dua baut mendatar yang sama besar, 26 x 12 satuan: atas berulir rapat (40 lilitan), bawah berulir renggang (20 lilitan). Letak dalam satuan SVG: sumbunya y = 30 dan 90; ulirnya x = 36 sampai 236 (4 cm, 50 satuan per cm), setebal 30 (y 15-45 dan 75-105); kepalanya x 16-36, y 3-57 dan 63-117."""
+    P = _peta(26, 12, 0); b = _besi('#cdd5e0', .27)
+    for y, jr in ((30, .5), (90, 1.0)):
+        a, e = P(36, y), P(236, y); o = _ulir_baut(20.0, 1.5, jr, .31, b, puncak=.18 if jr < .8 else .16, lereng=.30 if jr < .8 else .24); o.location = tuple(a); o.rotation_euler = (0, -pi / 2, 0); antara((e.x - .5, 0, e.z), (e.x + .34, 0, e.z), 1.19, b, .98, tumpul=.10, seg=64)
+        silinder(2.70, 1.9, (a.x - 1.98, 0, a.z), b, .16, (0, pi / 2, 0), 6); antara((a.x - .12, 0, a.z), (a.x + .05, 0, a.z), 2.26, b, tumpul=.03); antara((a.x - 2.10, 0, a.z), (a.x - 1.9, 0, a.z), 1.9, b, 2.16, tumpul=.05)
+    _terang(2.7); kamera_datar(26, 0); return dict(tembus=True)
+def _pinggir_tangan(k, d, up, lengan, u=2.7, L=1.0, sisi=-1, dekat=.66):
+    """Tangan berlengan baju kuning yang menggenggam batang di titik k. d = arah batang, up = arah datangnya tangan (tegak lurus batang); punggung tangannya menghadap kamera."""
+    k, up, d = Vector(k), Vector(up).normalized(), Vector(d).normalized(); _tangan8(tuple(k + up * 1.18 * u / 2.7 + Vector((0, -dekat * u / 2.7, 0))), tuple(-up), (0, -1, 0), u, ((8, 90, 66),) * 4, ((.20, .27, -.10), (.34, .30, -.24), (.44, .24, -.36)), tuple(lengan), L, sisi, manset=.34)
+def _alat_tang():
+    b, g = _besi('#bcc5d2', .30), mat('gagang tang', '#f2b02e', .4, lapis=.6); gl = mat('gerigi tang', '#8b95a4', .45, logam=.7); w = rad(11); X = -3.2; zz = [(-6.5 + .17 * i, .20 if i % 2 else .07) for i in range(19)]
+    for t in (1, -1):
+        with Kumpul() as k:
+            _badan([(x, z * t) for x, z in [(-6.6, .22), (-3.2, .22), (-1.4, .05), (.6, -1.1), (1.9, -1.75), (2.4, -1.05), (1.5, .2), (.5, 1.35), (-1.0, 1.75), (-3.2, 1.45), (-5.2, 1.0), (-6.6, .62)]], .95, b, .12); _badan([(x, z * t) for x, z in zz + [(-3.4, .45), (-6.55, .45)]], .99, gl, .02)
+            pipa([(1.3, 0, -.95 * t), (2.6, 0, -1.70 * t), (5.6, 0, -2.35 * t), (9.4, 0, -2.2 * t), (12.0, 0, -1.55 * t)], .52, b); pipa([(3.2, 0, -1.95 * t), (5.8, 0, -2.40 * t), (9.4, 0, -2.25 * t), (12.3, 0, -1.50 * t)], .70, g, ujung=lambda u: 1.0 + .12 * sin(pi * u)); bola(.70, (12.3, 0, -1.50 * t), g, (.6, 1, 1), 28)
+        induk(k.isi, (X, -.20 * t, 0), (0, w * t, 0))
+    cakram(X, -1.0, 0, .85, .5, b, .10); cakram(X, -1.28, 0, .40, .2, _besi('#8f98a6', .3), .05); kn = mat('mur tang', '#e3b350', .28, logam=.8); lubangi(silinder(1.16, 2.4, (X - 4.75, 1.2, 0), kn, .10, (pi / 2, 0, 0), 6), [silinder(.54, 4, (X - 4.75, 2, 0), None, 0, (pi / 2, 0, 0), 32)], mat('lubang mur', '#6e5520', .6))
+def _alat_jungkat():
+    pv = (0, 0, -2.9); a = rad(9); z0 = -7.15; pl, tg, kk = mat('papan jungkit', '#2f9a7a', .45, lapis=.5), mat('pegangan jungkit', '#f2b72e', .4, lapis=.6), mat('kaki jungkit', '#d8402f', .4, lapis=.6); kubus((22.4, 5.4, .36), (0, .4, z0 - .18), mat('alas jungkit', '#d9d2c4', .9, benjol=.2, frek=5), .12)
+    with Kumpul() as k:
+        kubus((21.2, 1.7, .50), (0, 0, .25), pl, .16, seg=4)
+        for s in (-1, 1): kubus((2.5, 1.9, .22), (s * 9.0, 0, .56), mat('dudukan jungkit', '#f7e3b0', .6), .08); antara((s * 6.4, 0, .4), (s * 6.4, 0, 2.3), .16, tg); antara((s * 6.4, -1.0, 2.3), (s * 6.4, 1.0, 2.3), .16, tg)
+    induk(k.isi, pv, (0, a, 0)); silinder(.55, 2.6, (0, 1.3, pv[2] - .1), _besi('#aab3c0', .3), .08, (pi / 2, 0, 0)); [antara((sx * 2.0, sy * 1.1, z0), (sx * .15, sy * 1.0, pv[2] - .05), .30, kk) for sx in (-1, 1) for sy in (-1, 1)]; antara((-1.2, -1.08, -5.6), (1.2, -1.08, -5.6), .20, kk)
+    T = lambda x, z, y=0: (pv[0] + x * cos(a) + z * sin(a), y, pv[2] - x * sin(a) + z * cos(a)); s = 3.15
+    for q, w, jj in ((-1, dict(TEMAN, gaya='kuncir'), (.4, .4)), (1, AKU, (0, 0))):
+        p = T(q * 9.0, 1.55); g = T(q * 6.4, 2.35); kz = max(z0, p[2] - 4.35); _boneka(p, [(p[0] - q * 1.1, s_ * 1.25, kz) for s_ in ((-1, 1) if q < 0 else (1, -1))], [(g[0], s_ * .78, g[2]) for s_ in ((-1, 1) if q < 0 else (1, -1))], leher=(.10, 1.74), hadap=0 if q < 0 else pi, pandang=(0, -1.5, p[2] + 3.4), s=s, jinjit=jj, siku=((-.5, -.6, -.8), (-.5, .6, -.8)), **w)
+def _alat_palu():
+    kw = kayu('papan paku', '#e0ad6c', '#b0763e', .6, 'X', .6, .1); z0 = -6.0; kubus((21, 4.6, 2.5), (0, .4, z0 - 1.25), kw, .14); T = Vector((3.0, 0, z0)); w = rad(18); h, c = Vector((sin(w), 0, cos(w))), Vector((-cos(w), 0, sin(w))); E = T + c * 3.75 + h * 1.18; Q = lambda p, q, y=0: tuple(E + c * p + h * q + Vector((0, y, 0))); b = mat('kepala palu', '#8792a3', .30, logam=.85, lapis=.2)
+    L = [Q(p, q) for p, q in _lengkung([(1.0, -1.18), (2.6, -1.10), (4.2, -.58), (5.6, .30), (6.5, 1.25)], 6)] + [Q(p, q) for p, q in _lengkung([(6.36, 1.36), (5.2, .86), (3.9, .70), (2.5, .92), (1.0, 1.10)], 6)]
+    _badan([(p[0], p[2]) for p in L], 1.5, b, .12); _badan([Q(p, q)[::2] for p, q in ((-1.25, -1.18), (1.25, -1.18), (1.25, 1.12), (-1.25, 1.12))], 1.7, b, .24); antara(Q(-1.1, 0), Q(-2.3, 0), .80, b, .84); antara(Q(-2.2, 0), Q(-3.77, 0), 1.06, b, 1.18, tumpul=.12); gg = kayu('gagang palu', '#e6b87a', '#b57d43', .9, 'Z', .5, .25)
+    pipa([Q(0, -.9), Q(0, 1), Q(0, 4.5), Q(0, 8.5), Q(0, 11.8)], .58, gg, ujung=lambda t: 1.0 if t < .3 else .85 + .45 * max(0, t - .3)); antara(Q(0, 5.6), Q(0, 11.9), .70, mat('karet palu', '#2f6f63', .6, benjol=.4, frek=10), .78, tumpul=.24); n = Vector(Q(5.15, .86)); pk = _besi('#c5ccd8', .28); antara((n.x, .0, z0 - .2), (n.x, .0, n.z + .26), .20, pk); cakram_z(n.x, 0, n.z + .30, .66, .22, pk); cakram_z(n.x, 0, z0 + .02, .36, .03, mat('lubang paku', '#8a5a30', .9))
+    _pinggir_tangan(Q(0, 8.9), h, Vector((h.z, 0, -h.x)), (1, .1, -.15), 3.2, .95)
+def _alat_kemiri():
+    b, g = _besi('#bcc5d2', .30), mat('gagang kemiri', '#2f9a7a', .4, lapis=.6); a = rad(8.5); X = -9.6
+    for t in (1, -1):
+        with Kumpul() as k:
+            _badan([(x, z * t) for x, z in _lengkung([(-.6, .1), (1.2, .04), (2.7, .06)], 3)[:-1] + _lengkung([(2.8, .10), (3.4, .62), (4.4, .86), (5.4, .62), (6.0, .10)], 5) + [(8.6, .12), (8.9, 1.05), (6.2, 1.55), (4.4, 1.75), (2.4, 1.50), (.4, 1.05), (-.6, .85)]], 1.5, b, .16); [kubus((.10, 1.55, .16), (4.4 + 1.25 * sin(v), 0, (.86 + .36 - 1.25 * (1 - cos(v)) - .36) * t), mat('gerigi kemiri', '#5d6674', .5, logam=.6), 0) for v in [-.6 + .2 * i for i in range(7)]]
+            pipa([(7.6, 0, .58 * t), (11, 0, .98 * t), (15, 0, 1.12 * t), (19.4, 0, .74 * t)], .52, b); pipa([(9.6, 0, .85 * t), (12.5, 0, 1.08 * t), (16, 0, 1.10 * t), (19.7, 0, .72 * t)], .74, g, ujung=lambda u: 1.0 + .10 * sin(pi * u)); bola(.74, (19.7, 0, .72 * t), g, (.6, 1, 1), 28)
+        induk(k.isi, (X, 0, 0), (0, -a * t, 0))
+    cakram(X, -.95, 0, 1.05, .5, b, .12); cakram(X, -1.25, 0, .46, .2, _besi('#8f98a6', .3), .05); m = mat('kulit kemiri', '#94704e', .85, benjol=1, frek=4, jarak=.12, ragam=.6, gelap='#5a4030', frek2=1.6); bola(1.42, (X + 4.4, -.1, 0), m, (1.0, .98, .94), 48, goyang=.10, frek=2.4); pipa([(X + 3.75, -1.32, .55), (X + 4.1, -1.48, .22), (X + 4.35, -1.50, -.05), (X + 4.75, -1.46, -.25), (X + 5.0, -1.36, -.62)], .06, mat('retak kemiri', '#f4e3bd', .7), jenis='POLY')
+def _alat_botol():
+    kb = mat('botol hijau', '#2f8f5b', .12, lapis=1); X = -4.6; Z = 1.9; G = _lengkung([(4.35, -10.4), (4.35, -9.6), (3.95, -8.2), (2.85, -6.4), (2.12, -4.6), (1.80, -3.0), (1.70, -2.05)], 6); bubut([(0, -10.4)] + G + [(1.95, -1.95), (1.98, -1.50), (1.72, -1.38), (1.70, -.7), (0, -.7)], kb, (X, 0, Z), seg=96); lembar(lambda i, j: (X + 4.40 * sin((i - .5) * 1.7), -4.40 * cos((i - .5) * 1.7), Z - 10.4 + .85 * j), 24, 2, mat('etiket botol', '#fbf1d6', .8), tebal=.02)
+    tp = mat('tutup botol', '#d8402f', .35, logam=.2, lapis=.6); n = 21
+    with Kumpul() as k: lembar(lambda i, j: (lambda r, z: (r * cos(2 * pi * i), r * sin(2 * pi * i), z))(*(lambda t: ((1.80 + (.34 + .11 * cos(n * 2 * pi * i)) * t ** 1.3, 1.12 - 1.12 * t) if j > .3 else (1.80 * (j / .3), 1.12 + .08 * (1 - (j / .3) ** 2))))((j - .3) / .7 if j > .3 else 0)), 168, 20, tp, tebal=.09)
+    induk(k.isi, (X + .12, 0, Z - 1.06), (0, rad(-7), 0)); b = _besi('#c5cdd9', .30); O = Vector((X + .1, 0, Z + .26)); s = rad(20); d, up = Vector((cos(s), 0, sin(s))), Vector((-sin(s), 0, cos(s))); Q = lambda p, q: tuple(O + d * p + up * q)
+    _badan([Q(p, q)[::2] for p, q in _lengkung([(-.55, .30), (-.42, -.02), (.0, -.10), (.6, .02)], 3) + _lengkung([(1.7, .10), (2.25, -.10), (2.36, -.8), (2.22, -1.62)], 4) + [(1.42, -1.66), (1.42, -2.10)] + _lengkung([(2.72, -2.10), (3.12, -1.6), (3.22, -.7), (3.7, -.10), (4.6, .06)], 4) + [(7.4, .06), (7.4, .72)] + _lengkung([(3.4, .78), (.6, .80), (-.35, .62), (-.55, .30)], 4)[:-1]], 1.8, b, .10)
+    pipa([Q(p, q) for p, q in ((7.0, .38), (9.5, .46), (12.5, .40), (15.6, .30))], .82, mat('gagang pembuka', '#f2b02e', .4, lapis=.6), ujung=lambda t: .92 + .16 * sin(pi * t)); [bola(.76, Q(p, q), mat('gagang pembuka', '#f2b02e', .4, lapis=.6), (.7, 1, 1), 28, rot=(0, -s, 0)) for p, q in ((7.05, .38), (15.6, .30))]; _pinggir_tangan(Q(13.0, .38), d, -up, (.55, .05, -1), 2.9, .95, 1, .80)
+def _alat_potong():
+    n0 = set(bpy.data.objects)
+    with Kumpul() as k:
+        dk, gr, b = mat('meja potong', '#dfe4ea', .6, lapis=.3), mat('garis potong', '#7f8ba0', .7), mat('bilah potong', '#b9c3d1', .42, logam=.75); kubus((20.4, 9.4, .9), (0, 0, -.45), dk, .16); [kubus((.06, 8.6, .02), (-9 + 1.5 * i, 0, .005), gr, 0) for i in range(13)]; [kubus((19.6, .06, .02), (0, -3.6 + 1.5 * i, .005), gr, 0) for i in range(6)]; [kubus((1.6, 1.4, .5), (x, y, -1.1), mat('kaki potong', '#3a404b', .7), .1) for x in (-8.6, 8.6) for y in (-3.6, 3.6)]
+        kn = mat('kertas potong', '#ffd45a', .8, pijar=.06); lembar(lambda i, j: (-5.6 + 9.6 * i, -6.7 + 9.6 * j, .10 - .55 * max(0, .20 - j) ** 1.2 * (1 if i < .52 else .2)), 40, 24, kn, tebal=.05); [kubus((8.0, .10, .03), (-.9, -3.2 + 1.1 * i, .15), mat('garis kertas', '#d9a62a', .8), 0) for i in range(5)]
+        for q in set(bpy.data.objects) - n0: q.visible_glossy = False
+        pt = mat('punggung pisau', '#d8402f', .4, lapis=.6); w = rad(15)
+        with Kumpul() as g:
+            _badan([(x, z) for x, z in [(-.9, .75), (17.4, .75)] + _lengkung([(17.4, -.35), (13, -1.15), (8, -1.45), (3.5, -1.15), (.6, -.55), (-.9, -.45)], 5)], .16, b, .03); kubus((18.8, .55, .8), (8.4, .12, .72), pt, .12); antara((17.6, 0, .55), (21.0, 0, .55), .62, mat('pegangan potong', '#2b2f39', .55, benjol=.3, frek=12), .70, tumpul=.25)
+        induk(g.isi, (-9.3, -4.95, .55), (0, -w, 0)); antara((-9.3, -5.5, .62), (-9.3, -4.2, .62), .62, _besi('#8f98a6', .3), tumpul=.08); kubus((1.5, 1.0, 1.2), (-9.3, -4.3, .3), dk, .12)
+    induk(k.isi, (-.4, 0, -3.2), (rad(16), 0, 0))
+def _alat_sapu():
+    z0 = -8.3; kubus((22.6, 5.4, .36), (0, .6, z0 - .18), mat('ubin sapu', '#d9d2c4', .9, benjol=.2, frek=5), .12); A, B = Vector((7.0, 0, 8.6)), Vector((-1.6, 0, -3.5)); d = (B - A).normalized(); up = Vector((-d.z, 0, d.x)); antara(tuple(A), tuple(B), .34, kayu('tongkat sapu', '#e6b87a', '#b57d43', .9, 'Z', .5, .25), tumpul=.12); [antara(tuple(A + d * q), tuple(A + d * (q + .5)), .38, mat('gelang sapu', '#d8402f', .4, lapis=.6), tumpul=.08) for q in (.0, 13.6)]
+    m = mat('kepala sapu', '#2f9a7a', .5, lapis=.4); q = Vector((-d.z, 0, d.x)); O = lambda s, t, y=0: tuple(B + d * s + q * t + Vector((0, y, 0))); _badan([O(s, t)[::2] for s, t in ((-.5, -.55), (-.5, .55), (.9, 1.75), (1.6, 1.9), (1.6, -1.9), (.9, -1.75))], 1.5, m, .20)
+    r = _acak(5); ij = [mat('ijuk %d' % i, w, .85) for i, w in enumerate(('#3a2a20', '#4c382a', '#2c2019'))]
+    for i in range(210): v = r.uniform(-1, 1); y0 = r.uniform(-.62, .62); a = Vector(O(1.4, 1.72 * v, y0)); e = Vector((-5.05 + 2.35 * v * (1 if q.x > 0 else -1) + r.uniform(-.25, .25), y0 * 2.0, z0 + .06)); pipa([tuple(a), tuple(a + d * 1.5), tuple(a + (e - a) * .62 + d * .55), tuple(e)], .055, ij[i % 3], sisi=1)
+    for x, y, a, w, u in ((-9.9, -1.3, .35, '#c98a2e', 2.5), (-8.7, .9, 2.0, '#8fae3c', 2.2), (-10.2, 1.0, 2.7, '#b5642a', 2.0)): lembar(lambda i, j, x=x, y=y, a=a, u=u: (lambda p, v: (x + p * cos(a) - v * sin(a), y + p * sin(a) + v * cos(a), z0 + .08 + .55 * (2 * i - 1) ** 2 * sin(pi * j) + .35 * j ** 2))((j - .5) * u, (i - .5) * 1.1 * sin(pi * min(1, .04 + .94 * j)) ** .8), 8, 12, mat('daun ' + w, w, .7), tebal=.05)
+    _pinggir_tangan(A + d * 1.7, d, -up if up.x < 0 else up, (1, .1, -.10), 2.8, .85, 1); _pinggir_tangan(A + d * 7.3, d, -up if up.x < 0 else up, (1, .1, .30), 2.8, .95)
+def _alat_jepit():
+    b, g = _besi('#c5cdd9', .28), mat('bantalan jepit', '#2f9a7a', .5, lapis=.3); J = _lengkung([(-10.2, .34), (-9.4, .62), (-6.5, 1.75), (-2.0, 2.95), (2.5, 3.30), (5.6, 3.00), (7.4, 2.30), (8.6, 1.42), (9.6, 1.30)], 8); n = len(J) - 1; q = lambda s: (lambda u, i: (J[i][0] + (J[min(n, i + 1)][0] - J[i][0]) * (u - i), J[i][1] + (J[min(n, i + 1)][1] - J[i][1]) * (u - i)))(s * n, min(n, int(s * n)))
+    for t in (1, -1):
+        lembar(lambda i, j: (lambda p, w: (p[0], (j - .5) * w, t * (p[1] - .34 * (2 * j - 1) ** 2 * min(1, i * 6))))(q(i), 1.5 + .9 * max(0, i - .7) / .3), 80, 8, b, tebal=.30); lembar(lambda i, j: (lambda p: (p[0], (j - .5) * 2.1, t * (p[1] + .16)))(q(.36 + .27 * i)), 30, 6, g, tebal=.52); [antara((q(s)[0], -1.02, t * (q(s)[1] + .44)), (q(s)[0], 1.02, t * (q(s)[1] + .44)), .13, mat('rusuk jepit', '#257a61', .5)) for s in [.385 + .031 * i for i in range(8)]]
+        [antara((x, -1.15, t * (1.18 + .02 * i)), (x, 1.15, t * (1.18 + .02 * i)), .16, b) for i, x in enumerate((8.7, 9.05, 9.4))]
+    antara((-10.3, -.85, 0), (-10.3, .85, 0), .62, b, tumpul=.10); antara((-10.3, -.95, 0), (-10.3, -.80, 0), .28, _besi('#8f98a6', .3), tumpul=.04); m = mat('gorengan', '#e0962f', .75, benjol=1, frek=5, jarak=.10, ragam=.6, gelap='#a65a1c', frek2=1.3); r = _acak(8); X = 8.9
+    lebur([bola(1.02, (X + x, y, z), m, seg=24, goyang=.25) for x, y, z in ((0, 0, .1), (-1.0, .4, .25), (1.0, -.3, .15), (.2, .7, -.35), (-.5, -.7, -.2), (1.7, .4, -.2), (-1.7, -.1, -.1), (.7, -.9, .30), (-.2, -.2, .32), (.4, .1, -.36))], m, .12, 1, 'gorengan'); [bola(.10, (X + r.uniform(-1.8, 1.8), -1.72 + r.uniform(-.1, .2), r.uniform(-.7, .75)), mat('daun gorengan', '#4fa53f', .7), (1.7, .5, 1), 10) for _ in range(9)]
+def _alat_joran():
+    A, B = Vector((9.9, 0, -6.9)), Vector((-8.9, 0, 6.1)); m = mat('bambu joran', '#dcb95c', .45, lapis=.4, ragam=.25, gelap='#b98f3a', frek=4); P = [(9.9, -6.9), (6.6, -4.75), (3.2, -2.35), (-1.0, .85), (-5.0, 4.05), (-7.4, 5.55), (-9.0, 5.85), (-9.7, 5.55)]; J = _lengkung(P, 8); L = len(J) - 1; pipa([(x, 0, z) for x, z in J], .36, m, jenis='POLY', ujung=lambda t: 1.0 - .82 * t); [antara((J[i][0], 0, J[i][1]), (J[i + 1][0], 0, J[i + 1][1]), .36 * (1.0 - .82 * i / L) + .035, mat('ruas joran', '#a87c30', .6), tumpul=.02) for i in range(3, L - 6, 6)]
+    e = J[-1]; antara((e[0], 0, e[1]), (e[0], 0, -.55), .055, mat('senar', '#8b98ac', .5)); d = Vector((J[8][0] - J[0][0], 0, J[8][1] - J[0][1])).normalized(); up = Vector((-d.z, 0, d.x)); up = up if up.z > 0 else -up
+    with Kumpul() as k: _ikan_joran()
+    induk(k.isi, (e[0], 0, -.55), (0, 0, 0)); pt = lambda q: Vector((J[q][0], 0, J[q][1])); _pinggir_tangan(pt(2), d, up, (.62, .1, 1), 2.8, .85, 1); _pinggir_tangan(pt(13), d, up, (.75, .1, 1), 2.8, .95, 1)
+def _ikan_joran():
+    """Ikan nila yang tergantung di mulutnya; mulut di titik nol, ekor di bawah, sisi badannya menghadap kamera."""
+    m, s, p = mat('badan ikan joran', '#e8873a', .35, lapis=.7, ragam=.25, gelap='#c9621f', frek=3), mat('sirip ikan joran', '#d9581f', .5, lapis=.3), mat('perut ikan joran', '#fbe3c0', .4, lapis=.6)
+    H = [(0, .12), (-.35, .42), (-.95, .78), (-1.8, 1.08), (-2.8, 1.10), (-3.8, .80), (-4.6, .42), (-5.1, .30)]; H = _lengkung(H, 5); lembar(lambda i, j: (lambda z, r: (r * cos(2 * pi * i) * 1.0, r * sin(2 * pi * i) * .46, z))(*H[round(j * (len(H) - 1))]), 40, len(H) - 1, m); bola(.12, (0, 0, -.02), m, (1, .5, 1), 16)
+    profil([(-.30, -4.95), (-1.05, -6.35), (-.55, -6.15), (0, -5.85), (.55, -6.15), (1.05, -6.35), (.30, -4.95)], .12, s, 0, .04); profil([(.85, -1.5), (1.75, -2.2), (1.80, -3.3), (1.15, -4.1), (.75, -3.9)], .10, s, 0, .03); profil([(-.95, -2.9), (-1.55, -3.6), (-1.0, -4.15), (-.65, -4.0)], .10, s, 0, .03); profil([(-.10, -1.75), (.62, -2.5), (.05, -2.95), (-.25, -2.3)], .06, s, -.56, .02); bola(.17, (.20, -.36, -.72), mat('mata ikan putih', '#ffffff', .2, lapis=1), (1, .5, 1), 20); bola(.10, (.20, -.44, -.72), mat('mata ikan', '#17130f', .1, lapis=1), (1, .5, 1), 16); pipa([(-.55, -.42, -1.05), (-.05, -.54, -1.42), (.55, -.42, -1.15)], .035, s)
+ALAT9 = ('tang', 'jungkat', 'palu', 'kemiri', 'botol', 'potong', 'sapu', 'jepit', 'joran')
+def u8_alat_tuas():
+    """Sembilan tuas dari samping, 3 x 3 kotak 24 x 18 satuan (72 x 54). Titik tumpu T, beban B, dan kuasa K dalam satuan SVG di kotaknya (240 x 180), sudah diuji dengan garis bantu:
+    tang T(88;91) B(41;91) K(165;56) dan (165;124) | jungkat-jungkit T(120;119) B(32;98) K(210;127) | palu T(150;149) B(73;100) K(148;45)
+    pemecah kemiri T(24;91) B(68;90) K(176;60) dan (176;122) | pembuka botol T(74;68) B(96;78) K(197;25) | pemotong kertas T(23;136) B(110;123) K(208;84)
+    sapu T(181;18) K(150;65) B(69;172) | penjepit gorengan T(17;90) K(136;57) dan (136;124) B(210;90) | joran T(213;150) K(167;118) B(23;34)"""
+    m = rad(6)
+    for i, n in enumerate(ALAT9): induk(_isi(globals()['_alat_' + n]), (-24 + 24 * (i % 3), 0, (18 - 18 * (i // 3)) / cos(m)))
+    _terang(2.6); kamera_datar(72, 6); return dict(tembus=True)
+def u8_rumah_potong(pot=False):
+    """Rumah dua lantai yang dibelah, 36 x 24,6 satuan; 1 m = 40 satuan SVG. Letak dalam satuan SVG (kedalaman 0):
+    tanah y = 228, lantai atas y = 108 (3 m), meja y = 76 (0,8 m di atas lantai atas), papan rak dinding y = 44 (1,6 m di atas lantai atas).
+    Tempat pot: tanah x = 300, lantai atas x = 196, meja x = 130, rak x = 50. Rumahnya x 8-236; di kanannya tembus sampai y = 228.
+    pot = True: pot setinggi 30 satuan (0,75 m) ada di meja, untuk latar acuan.svg."""
+    P = _peta(36, 24.6); X = lambda x: x / 10 - 18; Z = lambda y: P(0, y)[2]; pl, bt, kp, kc = mat('potongan rumah', '#a9826a', .85, benjol=.2, frek=8), mat('beton rumah', '#f3eee2', .75, benjol=.12, frek=8), mat('kusen rumah', '#ffffff', .5, lapis=.3), mat('kaca rumah', '#a9dcf5', .1, lapis=.8, pijar=.25)
+    ka, kb, kd = mat('tembok atas', '#c4e8f7', .9, benjol=.08, frek=10, pijar=.24), mat('tembok bawah', '#ffe6ae', .9, benjol=.08, frek=10, pijar=.22), mat('lis rumah', '#fffaf0', .6)
+    def balok(x0, x1, y0, y1, m, d0=-1.6, d1=1.9, t=.04): return kubus((X(x1) - X(x0), d1 - d0, Z(y0) - Z(y1)), ((X(x0) + X(x1)) / 2, (d0 + d1) / 2, (Z(y0) + Z(y1)) / 2), m, t)
+    balok(14, 230, -10, 110, ka, 1.9, 2.1, 0); balok(14, 230, 110, 230, kb, 1.9, 2.1, 0); [balok(16, 228, y - 4, y, kd, 1.82, 1.95, .01) for y in (108, 228)]
+    balok(8, 16, -10, 232, pl); balok(228, 236, -10, 232, pl); lt = kayu('lantai rumah', '#c98d55', '#a06a38', .7, 'X', .55, .1); balok(16, 228, 112, 118, pl); balok(15.5, 228.5, 108, 112.5, lt, -1.66, 1.9, .03); balok(15.5, 228.5, 228, 231, lt, -1.66, 1.9, .03); balok(16, 228, -10, 5, bt)
+    # tanah dan rumput halaman
+    balok(-4, 364, 235, 250, mat('tanah rumah', '#a8744a', .95, benjol=.6, frek=5, ragam=.4, gelap='#865632'), -2.4, 2.6, .05); balok(0, 236, 230.6, 236, bt, -2.0, 2.6, .05); rp = mat('rumput rumah', '#6dbb3f', .9, benjol=.8, frek=9, jarak=.08, ragam=.35, gelap='#4c9430', frek2=1.2); balok(236, 364, 228, 236, rp, -2.4, 2.6, .10); r = _acak(4)
+    for i in range(130): x = r.uniform(238, 360); y = r.choice((r.uniform(1.6, 2.5), r.uniform(-2.35, -1.9))); h = r.uniform(.22, .5) if y > 0 else r.uniform(.12, .22); antara((X(x), y, Z(228.6)), (X(x) + r.uniform(-.14, .14), y, Z(228.6) + h), .05, rp, .012, seg=6)
+    # atap yang tampak ujungnya
+    g, ks = mat('genting rumah', '#d8543a', .7, benjol=.2, frek=8), kayu('kasau rumah', '#c98d55', '#8f5c30', .7, 'X', .55, .1); A, B = Vector((X(226), 0, Z(-6))), Vector((X(268), 0, Z(19))); d = (B - A).normalized(); u = Vector((-d.z, 0, d.x)); L = (B - A).length
+    for y in (-1.5, .1, 1.7): o = kubus((L, .34, .42), tuple((A + B) / 2 + Vector((0, y, 0))), ks, .04, (0, math.asin(-d.z), 0))
+    kubus((L + .1, 4.6, .12), tuple((A + B) / 2 + u * .27 + Vector((0, .1, 0))), ks, .03, (0, math.asin(-d.z), 0)); k = (L + .5) / 4
+    for i in range(4): c = A + d * (k * (i + .5) + .05) + u * .50; [antara(tuple(c - d * k * .56 + Vector((0, -2.05 + .54 * j, 0)) - u * .06), tuple(c + d * k * .56 + Vector((0, -2.05 + .54 * j, 0)) + u * .10), .25, g, .29, seg=20, tumpul=.05) for j in range(9)]
+    # lantai atas: meja, rak, jendela, karpet
+    ky = kayu('mebel rumah', '#d99a58', '#a9682f', .8, 'X', .5, .25); balok(103, 157, 76, 80, ky, -1.15, 1.25, .08); [balok(x - 2, x + 2, 80, 108, ky, d, d + .42, .05) for x in (108, 152) for d in (-1.0, .7)]; balok(108, 152, 81, 87, ky, -.85, -.65, .03)
+    balok(32, 82, 44, 47.5, ky, .15, 1.9, .06); [balok(x - 1.2, x + 1.2, 47, 56, ky, .9, 1.9, .03) for x in (39, 75)]
+    for x, w, h, c in ((70.4, 4.4, 17, '#d8402f'), (74.6, 3.4, 19, '#2f7fd1'), (78.2, 3.4, 15, '#3fa066')): balok(x - w / 2, x + w / 2, 44 - h, 44, mat('buku ' + c, c, .6), .55, 1.7, .04)
+    balok(168, 218, 26, 71, kp, 1.74, 1.95, .02); [balok(x, x + 22, 29, 68, kc, 1.68, 1.9, .01) for x in (170.5, 193.5)]; balok(165, 221, 71, 74, kp, 1.4, 1.95, .02)
+    for a, b in ((161, 175), (211, 225)): lembar(lambda i, j, a=a, b=b: (X(a + (b - a) * i), 1.12 + .13 * sin(i * 6 * pi), Z(22 + 55 * j)), 48, 2, mat('tirai rumah', '#ffd15a', .85, pijar=.05), tebal=.06)
+    antara((X(158), 1.12, Z(21)), (X(228), 1.12, Z(21)), .10, mat('batang tirai', '#8a5a35', .5)); lembar(lambda i, j: (X(168 + 56 * i), -1.45 + 2.9 * j, Z(108) + .05), 2, 2, mat('karpet atas', '#ee8a6a', .95, benjol=.5, frek=20), tebal=.06)
+    # lantai bawah: sofa, jendela, pintu, lampu
+    sf, bs = mat('sofa rumah', '#2f9a8a', .9, benjol=.5, frek=18), mat('bantal rumah', '#ffc23d', .85, benjol=.4, frek=18); balok(34, 112, 178, 214, sf, .6, 1.5, .35); balok(34, 112, 204, 222, sf, -1.2, 1.2, .25); [balok(x, x + 13, 192, 222, sf, -1.35, 1.4, .35) for x in (28, 105)]; [balok(x, x + 31, 198, 206, sf, -1.25, .75, .25) for x in (41.5, 73.5)]; [antara((X(x), y, Z(221.5)), (X(x), y, Z(228)), .16, ky) for x in (36, 110) for y in (-1.0, 1.0)]
+    for x, a in ((50, .25), (97, -.25)): kubus((1.45, .55, 1.35), (X(x), .35, Z(190)), bs, .26, (-.25, a, 0))
+    pt = kayu('pintu rumah', '#b06a3c', '#7d4726', 1, 'Z', .45, .3); balok(176.4, 213.6, 143, 228, kp, 1.78, 1.95, .02); balok(179, 211, 146, 228, pt, 1.70, 1.9, .02); [balok(x, x + 11, y, y + 27, mat('panel pintu', '#9c5a30', .7), 1.62, 1.8, .05) for x in (182.5, 196.5) for y in (152, 187)]; bola(.17, (X(206.5), 1.52, Z(184)), mat('gagang pintu rumah', '#e8c24a', .3, logam=.8), seg=20)
+    balok(122, 166, 148, 188, kp, 1.74, 1.95, .02); [balok(x, x + 19, 151, 185, kc, 1.68, 1.9, .01) for x in (124.5, 144.5)]; balok(119, 169, 188, 191, kp, 1.4, 1.95, .02); balok(48, 96, 138, 168, ky, 1.76, 1.92, .03); balok(51, 93, 141, 165, mat('lukisan langit', '#8fd0f0', .7), 1.70, 1.86, .01)
+    profil([(X(51), Z(165)), (X(64), Z(149)), (X(70), Z(156)), (X(79), Z(145)), (X(93), Z(161)), (X(93), Z(165))], .06, mat('lukisan gunung', '#4d9a5a', .8), 1.68, 0); cakram(X(57), 1.66, Z(148), .33, .06, mat('lukisan matahari', '#ffd23f', .6), 0)
+    antara((X(115), 0, Z(118)), (X(115), 0, Z(133)), .05, mat('kabel lampu', '#3a404b', .6)); bubut([(.22, .95), (.34, .85), (1.15, .05), (1.20, -.05), (1.08, -.02), (.30, .72), (0, .74)], mat('kap lampu', '#d8402f', .5, lapis=.5), (X(115), 0, Z(142)), seg=48); bola(.36, (X(115), 0, Z(142) + .06), mat('bohlam rumah', '#fff3c4', .3, pijar=2.2), seg=24)
+    if pot: induk(_isi(lambda: _pot_bunga(3.0)), (X(130), 0, Z(76)))
+    _terang(2.6); kamera_datar(36, 4); return dict(tembus=True)
+def u8_rumah_pot(): return u8_rumah_potong(True)
