@@ -41,7 +41,7 @@ misi: diam | Panaskan airnya tanpa membuatnya berputar
 ## Konsep dan contoh | Kalor yang ikut mengalir
 
 :::definisi Konveksi
-Perpindahan kalor **bersama zat yang mengalir**. Pada konveksi **alami**, zatnya bergerak sendiri: yang hangat memuai, massa jenisnya turun, lalu naik. Pada konveksi **paksa**, zatnya digerakkan alat, misalnya kipas atau pompa.
+Perpindahan kalor **bersama aliran fluida**, yaitu zat cair atau gas. Pada konveksi **alami** (alamiah), fluidanya bergerak sendiri: yang hangat memuai, massa jenisnya turun, lalu naik. Pada konveksi **paksa**, fluidanya digerakkan alat, misalnya kipas atau pompa.
 :::
 
 :::rumus Laju kalor konveksi

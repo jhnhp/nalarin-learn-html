@@ -54,8 +54,8 @@ Setelah dipanaskan 100 °C. Untuk aluminium, $\alpha = 24 \times 10^{-6}$&nbsp;/
 :::bertahap
 ### Kabel tembaga
 Kabel tembaga 60 m ($\alpha = 17 \times 10^{-6}$&nbsp;/°C) memanas dari 18 °C sampai 43 °C. Berapa tambahan panjangnya?
-1. $\Delta T = 43 - 18 = 25$ °C.
-2. $\Delta L = 17 \times 10^{-6} \times 60 \times 25 = 0{,}0255$ m, atau 2,55 cm.
+1. $\Delta T = 43 - 18 = 25$ °C, jadi $L_0 \, \Delta T = 60 \times 25 = 1.500$.
+2. $\Delta L = 17 \times 10^{-6} \times 1.500 = 0{,}0255$ m, atau 2,55 cm.
 ### Pipa yang hampir menyentuh dinding
 Pipa kuningan 4 m ($\alpha = 19 \times 10^{-6}$&nbsp;/°C) berjarak 5,7 mm dari dinding pada 25 °C. Pada suhu berapa pipa itu menyentuhnya?
 1. Setiap 1 °C, pipa memanjang $19 \times 10^{-6} \times 4.000 =$ [[0,076]] mm.
@@ -92,7 +92,7 @@ misi: lurus | Buat bilah yang tetap lurus di 120 °C
 :::nyata
 ### Setrika
 ikon: termometer
-Di dalam setrika ada bimetal yang melengkung dan memutus arus kalau terlalu panas.
+**Termostat** setrika berisi keping bimetal. Kalau terlalu panas, kepingnya melengkung dan memutus arus.
 ### Kabel listrik
 ikon: lintasan
 Kabel dipasang agak kendur, supaya tidak tertarik kencang saat udara dingin.
@@ -109,7 +109,7 @@ Jembatan baja 80 m ($\alpha = 12 \times 10^{-6}$&nbsp;/°C) mendingin dari 35 °
 - [ ] 24 cm
 
 Petunjuk: Pakai perubahan suhunya, bukan suhu awalnya.
-Pembahasan: $\Delta L = 12 \times 10^{-6} \times 80 \times 25 = 0{,}024$ m, yaitu 2,4 cm. Jawaban 3,36 cm memakai 35 °C sebagai perubahan suhunya.
+Pembahasan: Tambahannya $12 \times 10^{-6} \times 80 \times 25 = 0{,}024$ m, yaitu 2,4 cm. Jawaban 3,36 cm memakai 35 °C sebagai perubahan suhunya.
 :::
 
 :::cek

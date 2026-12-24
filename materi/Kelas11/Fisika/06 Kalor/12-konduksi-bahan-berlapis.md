@@ -38,7 +38,7 @@ misi: deras | Alirkan kalor lebih dari 60 W
 
 ## Konsep dan contoh | Yang masuk sama dengan yang keluar
 
-Setelah suhunya tidak berubah lagi, laju kalor di kedua batang **sama besar**. Kalau tidak, sambungannya akan terus memanas atau mendingin.
+Setelah suhunya tidak berubah lagi (keadaan **tunak**), laju kalor di kedua batang **sama besar**. Kalau tidak, sambungannya akan terus memanas atau mendingin.
 
 :::rumus Dua batang yang disambung
 $$\frac{k_1 (T_1 - T)}{L_1} = \frac{k_2 (T - T_2)}{L_2}$$

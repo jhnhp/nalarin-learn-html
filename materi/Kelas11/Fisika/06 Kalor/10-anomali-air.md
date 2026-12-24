@@ -59,8 +59,8 @@ misi: dasar | Bekukan seluruh danau berisi zat biasa
 :::bertahap
 ### Minyak goreng
 Minyak goreng 20 °C bermassa jenis 920 kg/m³ dan $\gamma = 7 \times 10^{-4}$&nbsp;/°C. Berapa massa jenisnya di 170 °C?
-1. $1 + \gamma \, \Delta T = 1 + 7 \times 10^{-4} \times 150 = 1{,}105$.
-2. $\rho = \frac{920}{1{,}105} \approx 833$ kg/m³.
+1. $\gamma \, \Delta T = 7 \times 10^{-4} \times 150 = 0{,}105$.
+2. $\rho = \frac{920}{1 + 0{,}105} \approx 833$ kg/m³.
 ### Alkohol
 Alkohol 20 °C bermassa jenis 790 kg/m³ dan $\gamma = 1{,}1 \times 10^{-3}$&nbsp;/°C. Berapa massa jenisnya di 60 °C?
 1. $1 + 1{,}1 \times 10^{-3} \times 40 =$ [[1,044]].
@@ -107,8 +107,8 @@ Danau di negara dingin sudah tertutup es, tetapi ikannya tetap hidup karena …
 - [ ] es di dasar danau menahan dinginnya udara
 - [ ] ikan menghangatkan air di sekitarnya
 
-Petunjuk: Air pada suhu berapa yang paling berat?
-Pembahasan: Air 4 °C paling berat, jadi berkumpul di dasar. Air yang lebih dingin mengapung dan membeku lebih dulu di permukaan.
+Petunjuk: Air pada suhu berapa yang paling padat?
+Pembahasan: Air 4 °C paling padat, jadi berkumpul di dasar. Air yang lebih dingin mengapung dan membeku lebih dulu di permukaan.
 :::
 
 :::cek

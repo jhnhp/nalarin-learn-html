@@ -41,7 +41,7 @@ misi: ultra | Buat bintang yang puncaknya di ultraungu
 :::rumus Hukum pergeseran Wien
 $$\lambda_{\text{maks}} \, T = b$$
 
-$\lambda_{\text{maks}}$ panjang gelombang yang pancarannya **paling kuat** (m), $T$ suhu mutlak (K), dan $b = 2{,}9 \times 10^{-3}$ m·K. Suhunya 2 kali, panjang gelombang puncaknya setengahnya.
+$\lambda_{\text{maks}}$ panjang gelombang di puncak **spektrum**, tempat pancarannya paling kuat (m), $T$ suhu mutlak (K), dan $b = 2{,}9 \times 10^{-3}$ m·K. Suhunya 2 kali, panjang gelombang puncaknya setengahnya.
 :::
 
 :::svg gambar/puncak.svg

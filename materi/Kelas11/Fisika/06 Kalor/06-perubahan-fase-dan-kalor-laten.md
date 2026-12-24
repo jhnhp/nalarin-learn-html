@@ -70,7 +70,7 @@ Uap 0,02 kg bersuhu 100 °C mengembun, lalu airnya mendingin sampai 60 °C. Bera
 2. Mendingin: $0{,}02 \times 4.200 \times 40 =$ [[3.360]] J.
 3. Jumlahnya $45.360 + 3.360 = 48.720$ J.
 ### Zat yang belum dikenal
-Pemanas 300 W melelehkan 0,2 kg zat padat yang sudah di titik leburnya. Semuanya cair setelah 4 menit. Berapa kalor lebur zat itu?
+Pemanas 300 W melelehkan 0,2 kg zat padat yang sudah di titik leburnya. Semuanya cair setelah 4 menit. Berapa kalor lebur zat itu?
 jawab: 360.000
 satuan: J/kg
 keliru: 6.000 | Ubah dulu menitnya menjadi detik.
@@ -91,6 +91,9 @@ Setiap gram keringat yang menguap membawa pergi [sekitar 2.430 J](https://openst
 ### Memasak di gunung
 ikon: lintasan
 Di ketinggian sekitar 3.000 m, air sudah mendidih pada [suhu 90 °C](https://www.engineeringtoolbox.com/boiling-points-water-altitude-d_1344.html). Airnya bergolak, tetapi nasinya lebih lama matang.
+### Kapur barus
+ikon: molekul
+Kapur barus **menyublim**: dari padat langsung menjadi gas, tanpa mencair dulu.
 :::
 
 ## Cek | Uji pemahamanmu

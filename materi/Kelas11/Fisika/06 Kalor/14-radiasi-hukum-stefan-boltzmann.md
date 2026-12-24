@@ -57,8 +57,9 @@ $H$ daya pancar (watt), $A$ luas permukaan (m²), dan $T$ suhu dalam **kelvin**.
 ### Kawat lampu pijar
 Kawat lampu pijar bersuhu 2.000 K. Luas permukaannya $2 \times 10^{-4}$ m² dan $e = 0{,}25$. Berapa daya pancarnya?
 1. $T^4 = 2.000^4 = 1{,}6 \times 10^{13}$.
-2. $\sigma T^4 = 5{,}67 \times 10^{-8} \times 1{,}6 \times 10^{13} = 907.200$.
-3. $H = 0{,}25 \times 2 \times 10^{-4} \times 907.200 = 45{,}36$ W.
+2. Kalikan dengan $\sigma$: $1{,}6 \times 10^{13} \times \sigma = 907.200$.
+3. $eA = 0{,}25 \times 2 \times 10^{-4} = 5 \times 10^{-5}$.
+4. $H = 5 \times 10^{-5} \times 907.200 = 45{,}36$ W.
 ### Tapal kuda
 Tapal kuda bersuhu 27 °C memancarkan 8 W. Di tungku, suhunya menjadi 927 °C.
 1. Suhunya naik dari 300 K menjadi [[1.200|1200]] K, yaitu 4 kali.
@@ -71,13 +72,13 @@ satuan: W
 keliru: 72 | Ubah suhunya ke kelvin dulu.
 keliru: 2835 | Kalikan juga dengan emisivitasnya.
 keliru: 2.835 | Kalikan juga dengan emisivitasnya.
-bahas: $T = 227 + 273 = 500$ K. $H = 0{,}6 \times 5{,}67 \times 10^{-8} \times 0{,}8 \times 500^4 = 1.701$ W.
+bahas: $T = 227 + 273 = 500$ K, dan $500^4 \times \sigma = 3.543{,}75$. Jadi $H = 0{,}6 \times 0{,}8 \times 3.543{,}75 = 1.701$ W.
 :::
 
 Kalau intensitas sinarnya sudah diketahui, kalikan dengan luas, lalu dengan bagian yang diserap.
 
 :::contoh Pemanas air di atap
-Sinar Matahari 900 W/m² mengenai panel seluas 4 m². Setengahnya menjadi kalor untuk 100 kg air. Berapa kenaikan suhu airnya setelah 70 menit?
+Sinar Matahari 900 W/m² mengenai kolektor surya seluas 4 m². Setengahnya menjadi kalor untuk 100 kg air. Berapa kenaikan suhu airnya setelah 70 menit?
 1. Daya yang diserap $900 \times 4 \times 0{,}5 = 1.800$ W.
 2. Waktunya 4.200 s, jadi $Q = 1.800 \times 4.200 = 7.560.000$ J.
 3. $\Delta T = \frac{7.560.000}{100 \times 4.200} = 18$ °C.

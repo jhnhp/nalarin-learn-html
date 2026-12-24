@@ -59,6 +59,8 @@ Termometer hanya menunjukkan suhunya sendiri. Tunggu sampai angkanya berhenti be
 
 ## Di dunia nyata | Tiga cara membaca suhu
 
+Termometer memakai **sifat termometrik**, yaitu sifat benda yang berubah teratur mengikuti suhu.
+
 :::nyata
 ### Termometer cairan
 ikon: termometer

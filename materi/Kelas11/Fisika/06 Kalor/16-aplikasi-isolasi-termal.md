@@ -38,6 +38,8 @@ misi: dingin | Jaga air esnya di bawah 12 °C selama 6&nbsp;jam
 
 ## Konsep dan contoh | Tiga jalan yang ditutup
 
+Isi termos disimpan di **tabung Dewar**, yaitu tabung berdinding ganda dengan ruang hampa di antaranya.
+
 | Bagian termos | Jalan yang ditutup |
 |---|---|
 | Ruang hampa | Konduksi dan konveksi, karena tidak ada partikel yang membawa kalor |
@@ -46,7 +48,7 @@ misi: dingin | Jaga air esnya di bawah 12 °C selama 6&nbsp;jam
 
 :::bertahap
 ### Teko terbuka
-Teko terbuka berisi 0,6 kg air. Dalam 30 menit, suhunya turun dari 90 °C menjadi 72 °C. Berapa daya kalor yang bocor?
+Teko terbuka berisi 0,6 kg air. Dalam 30 menit, suhunya turun dari 90 °C menjadi 72 °C. Berapa daya kalor yang bocor?
 1. $Q = 0{,}6 \times 4.200 \times 18 = 45.360$ J.
 2. $P = \frac{45.360}{1.800} = 25{,}2$ W.
 ### Termos

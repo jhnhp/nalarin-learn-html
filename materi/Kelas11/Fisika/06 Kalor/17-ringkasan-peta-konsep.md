@@ -156,7 +156,7 @@ Pembahasan: $\frac{1}{2} \times 2^4 = 8$.
 :::
 
 :::cek
-Di stasiun luar angkasa, nyala lilin berbentuk bulat dan redup karena udara panasnya tidak naik. Cara perpindahan kalor yang tidak bekerja di sana adalah …
+Di stasiun luar angkasa, nyala lilin berbentuk bulat karena udara panasnya tidak naik. Cara perpindahan kalor yang tidak bekerja di sana adalah …
 
 - [ ] konduksi
 - [ ] radiasi
@@ -164,7 +164,7 @@ Di stasiun luar angkasa, nyala lilin berbentuk bulat dan redup karena udara pana
 - [ ] konveksi paksa
 
 Petunjuk: Mengapa udara panas naik di Bumi?
-Pembahasan: Di Bumi, udara panas naik karena udara dingin di sekitarnya lebih berat. Dalam keadaan tanpa bobot, konveksi alami tidak terjadi. Karena itu stasiunnya memakai kipas.
+Pembahasan: Di Bumi, udara panas naik karena udara dingin di sekitarnya lebih berat. Dalam keadaan tanpa bobot, konveksi alami tidak terjadi, jadi [nyalanya bulat dan biru](https://www.nasa.gov/image-article/candle-flame-1g-vs-microgravity/). Karena itu juga stasiunnya memakai kipas.
 :::
 
 :::cek

@@ -55,7 +55,8 @@ Panjang dan lebar sama-sama bertambah, jadi tambahannya dua kali. Sudut kecilnya
 ### Pelat tembaga
 Pelat tembaga berukuran $50 \times 80$ cm ($\alpha = 17 \times 10^{-6}$&nbsp;/°C) dipanaskan dari 20 °C sampai 70 °C. Berapa tambahan luasnya?
 1. $A_0 = 50 \times 80 = 4.000$ cm².
-2. $\Delta A = 2 \times 17 \times 10^{-6} \times 4.000 \times 50 = 6{,}8$ cm².
+2. $2\alpha \, \Delta T = 34 \times 10^{-6} \times 50 = 0{,}0017$.
+3. $\Delta A = 0{,}0017 \times 4.000 = 6{,}8$ cm².
 ### Lubang di pelat baja
 Luas lubang di pelat baja ($\alpha = 12 \times 10^{-6}$&nbsp;/°C) 250 cm². Pelatnya naik 150 °C. Berapa luas lubangnya sekarang?
 1. $\Delta A = 2 \times 12 \times 10^{-6} \times 250 \times 150 =$ [[0,9]] cm².
@@ -86,12 +87,13 @@ $$V_{\text{tumpah}} = (\gamma_{\text{cairan}} - 3\alpha_{\text{wadah}}) \, V_0 \
 :::contoh Drum di bawah terik matahari
 Drum baja 200 L ($\alpha = 12 \times 10^{-6}$&nbsp;/°C) diisi penuh bensin ($\gamma = 950 \times 10^{-6}$&nbsp;/°C) pada 20 °C, lalu memanas sampai 40 °C. Berapa liter yang tumpah?
 1. Selisih koefisien: $950 - 3 \times 12 = 914$, dikali $10^{-6}$&nbsp;/°C.
-2. $V_{\text{tumpah}} = 914 \times 10^{-6} \times 200 \times 20 \approx 3{,}66$ L.
+2. $V_0 \, \Delta T = 200 \times 20 = 4.000$.
+3. $V_{\text{tumpah}} = 914 \times 10^{-6} \times 4.000 \approx 3{,}66$ L.
 Jawaban: Sekitar 3,7 liter.
 :::
 
 :::info Catatan buku
-Tabel 6.3 di buku (halaman 164) memuat koefisien muai **volume** untuk cairan dan gas. Angka alkohol, benzena, aseton, dan udaranya kurang satu nol di belakang: [alkohol](https://openstax.org/books/university-physics-volume-2/pages/1-3-thermal-expansion) seharusnya sekitar $1{,}1 \times 10^{-3}$&nbsp;/°C.
+Tabel 6.3 di buku (halaman 164) memuat koefisien muai **volume** untuk cairan dan gas. Angka alkohol, benzena, aseton, dan udaranya 10 kali terlalu kecil: [alkohol](https://openstax.org/books/university-physics-volume-2/pages/1-3-thermal-expansion) seharusnya sekitar $1{,}1 \times 10^{-3}$&nbsp;/°C.
 :::
 
 ## Di dunia nyata | Sisakan ruang

@@ -44,7 +44,7 @@ $$Q_{\text{lepas}} = Q_{\text{terima}}$$
 
 $$m_1 \, c_1 \, (T_1 - T) = m_2 \, c_2 \, (T - T_2)$$
 
-$T_1$ suhu benda panas, $T_2$ suhu benda dingin, dan $T$ suhu akhir. Berlaku kalau tidak ada kalor yang bocor ke luar.
+$T_1$ suhu benda panas, $T_2$ suhu benda dingin, dan $T$ suhu akhir. Berlaku di wadah **terisolasi**, yang tidak membocorkan kalor. Asas ini bentuk lain dari hukum kekekalan energi.
 :::
 
 Supaya tidak bocor, campurannya dibuat di dalam **kalorimeter**, wadah berdinding busa. Dengan alat ini, logam yang belum dikenal bisa ditebak dari suhu akhirnya.

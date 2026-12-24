@@ -40,7 +40,7 @@ misi: sama | Cari suhu yang angka Celsius dan Fahrenheitnya sama
 
 ## Konsep dan contoh | Bagian yang dilalui selalu sama
 
-Dua titik tetap, es melebur dan air mendidih, sama tinggi di semua termometer. Jadi **bagian** yang sudah dilalui cairannya juga sama.
+Setiap termometer punya **titik tetap bawah** (es melebur, atau air membeku) dan **titik tetap atas** (air mendidih). Di antara keduanya, **bagian** yang sudah dilalui cairannya selalu sama.
 
 :::rumus Mengubah skala
 $$\frac{C - 0}{100 - 0} = \frac{F - 32}{212 - 32}$$
@@ -71,7 +71,7 @@ Jawaban: sekitar 177 °C
 :::
 
 :::alat skalamu Skala buatanmu
-Pilih sendiri angka untuk es melebur dan air mendidih.
+Memberi angka pada kedua titik tetap disebut kalibrasi. Pilih sendiri angkanya.
 misi: seperempat | Tunjukkan suhu seperempat jalan dari es melebur ke air mendidih
 misi: fahrenheit | Buat skalamu sama dengan Fahrenheit
 misi: nol | Letakkan angka nol skalamu di atas titik lebur es
@@ -99,7 +99,7 @@ bahas: Bagian yang dilalui $\frac{33 - 5}{85 - 5} = \frac{28}{80} = 0{,}35$, jad
 :::jebakan
 ### Kenaikan suhu ikut ditambah 32
 salah: 10 °C sama dengan 50&nbsp;°F, jadi naik 10 °C berarti naik 50&nbsp;°F
-benar: Naik 10 °C berarti naik $\frac95 \times 10 = 18$ °F
+benar: Naik 10 °C berarti naik $\frac95 \times 10 = 18$&nbsp;°F
 Angka 32 hanya menggeser titik awalnya. Dalam kelvin, naik 10 °C sama dengan naik 10 K.
 :::
 

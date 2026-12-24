@@ -58,7 +58,7 @@ misi: asli | Pakai angka Joule: beban 26 kg, tinggi 1,6 m, air 6 kg, 20 kali jat
 :::rumus Dari usaha ke kenaikan suhu
 $$N \, m_b \, g \, h = m_a \, c \, \Delta T$$
 
-Beban $m_b$ jatuh sejauh $h$ sebanyak $N$ kali, dan menaikkan suhu air $m_a$ sebesar $\Delta T$.
+Ruas kiri adalah **energi potensial** yang dilepas beban $m_b$ saat jatuh sejauh $h$ sebanyak $N$ kali. Ruas kanan adalah energi yang menaikkan suhu air $m_a$ sebesar $\Delta T$.
 :::
 
 Dari percobaan seperti ini, satu **kalori** diketahui setara dengan 4,2 J. Sebaliknya, 1 J sekitar 0,24 kal. Satu kalori menaikkan suhu 1 g air sebesar 1 °C.
