@@ -12,4 +12,5 @@ module.exports = {
     'dua-cairan': `geser(0,900);await harap('900','separuh');geser(0,960);await harap('960','delapan');geser(0,1020);await harap('1.020','dasar');`},
   'tegangan-permukaan-dan-meniskus': {selaput: `geser(0,5);geser(1,3);await harap('5 cm, 3 mN','diam');tombol('Lebarkan selaputnya');await tunggu(1200);await harap('dilebarkan','lebar');geser(0,8);geser(1,4.8);await tunggu(200);geser(0,10);geser(1,6);await harap('tiga titik','titik');`},
   'kapilaritas-pipa-sempit': {kapiler: `geser(0,.18);await tunggu(1000);await harap('air, 0,18 mm','tinggi');geser(0,.36);await tunggu(1000);geser(0,.9);await tunggu(1000);await harap('tiga jari-jari','tetap');$$('.segmen')[0].children[3].click();await tunggu(1000);await harap('pipa berlapis lilin','turun');`},
+  'viskositas-dan-kecepatan-terminal': {pelat: `await tunggu(2200);geser(0,.2);await tunggu(1200);geser(0,.4);await tunggu(900);await harap('tiga laju','garis');geser(1,2);await tunggu(900);await harap('lapisan 4 mm menjadi 2 mm','celah');geser(1,5);geser(0,.05);await tunggu(3900);await harap('madu 5 mm, 0,05 m/s','ringan');`},
 };

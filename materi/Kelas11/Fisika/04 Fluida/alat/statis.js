@@ -1,5 +1,5 @@
 /* Alat bab Fluida, pelajaran 1-11: fluida diam dan fluida kental. Bendanya render Blender, adegannya di contoh/blender/adegan_f11_fluida.py.
-   paku, menyelam, sedotan, pipa-u, manometer, dongkrak, timbang, bak, dua-cairan, selaput, kapiler. */
+   paku, menyelam, sedotan, pipa-u, manometer, dongkrak, timbang, bak, dua-cairan, selaput, kapiler, pelat. */
 (() => {
   const {el, tulis, buat, lapor, misi, bidang, geser, segmen, hasil, gerakkan, panahTepi, lapis} = Alat;
   const GAMBAR = document.currentScript.src.replace(/alat\/[^/]*$/, 'gambar/'), D = 'var(--w-d)', J = 'var(--w-j)', H = 'var(--w-s)', SAMAR = 'var(--muted)', BURUK = 'var(--bad)', TINTA = 'var(--ink)', AIR = '#4fa6d8', G = 10, P0 = 1e5;
@@ -246,5 +246,26 @@
     }
     pilih(0); y = 206 - 14 * tinggi(); coba[0].add(r.v); segar(true);
   });
-  misi('kapiler', {tinggi: k => k.j === 0 && k.h !== null && Math.abs(k.h - 8) < .01, turun: k => k.j === 3 && k.h !== null, tetap: k => k.n >= 3});
+  misi('kapiler', {tinggi: k => k.j === 0 && k.h !== null && Math.abs(k.h - 8) < .01, turun: k => k.j === 3 && k.h !== null, tetap: k => k.n >= 3});  /* ---------- 11. pelat ditarik di atas lapisan cairan: alasnya di y = 196, tebal lapisan 1 mm = 24 satuan, luas pelat 0,02 m² ---------- */
+  buat('pelat', isi => {
+    const Z = [['Oli', 'Oli', .25, '#b9772a'], ['Gliserin', 'Gliserin', 1.5, '#6fbbe0'], ['Madu', 'Madu', 5, '#e8a317']], deret = new Map(); let j = 2, dx = 0, usai = false, henti = null, lalu = null, kini = null, dobel = false;
+    const pilih = segmen(isi, 'Cairan', Z.map(z => z[0]), i => { j = i; tarik(); }), s = bidang(isi, 236, 'Pelat baja ditarik ke kanan di atas lapisan cairan. Garis tinta di dalam cairan menjadi miring, di samping grafik gaya terhadap laju'), [, bawah] = lapis(s, ''), [plat, atas] = lapis(s, gambar('pelat-baja', 0, 0, 130, 30)); s.style.marginTop = '12px'; s.insertBefore(Alat.svg('g'), s.firstChild).innerHTML = gambar('alas-geser', 2, 190, 210, 40);
+    const k = kendali(isi), v = geser(k, 'Laju pelat', [.05, .4, .05, .1], x => desimal(x, 2) + ' m/s', tarik), h = geser(k, 'Tebal lapisan', [2, 5, 1, 4], x => x + ' mm', tarik), [bt] = tombol(isi, ['Tarik lagi', () => tarik()]), angka = hasil(isi, ['Gaya tarik', 'Laju di tengah']), kata = kabar(isi), gaya = () => Z[j][2] * .02 * v.v / h.v * 1000, kunci = () => j + '-' + h.v, angkaF = x => desimal(x, x < 1 ? 2 : 1);
+    function tarik(){
+      if(!h) return; if(henti) henti(); usai = false; dx = 0; const lama = .18 / v.v; henti = gerakkan(lama, t => { dx = 40 * t / lama; segar(); }, () => {
+        dx = 40; usai = true; const F = gaya(), d = deret.get(kunci()) || new Map(); d.set(v.v, F); deret.delete(kunci()); deret.set(kunci(), d); if(!kini || kini.j !== j || kini.v !== v.v || kini.h !== h.v){ lalu = kini; kini = {j, v: v.v, h: h.v, F}; } dobel = !!lalu && lalu.j === j && lalu.v === v.v && Math.abs(F - 2 * lalu.F) < 1e-6; segar(); });
+    }
+    function segar(){
+      const V = v.v, T = h.v, F = gaya(), yb = 196 - 24 * T, w = Z[j][3], x0 = 52, tinta = '#c2185b', d = deret.get(kunci());
+      bawah.innerHTML = kotak(14, yb, 190, 196 - yb, w, 'fill-opacity=".55"') + garis(`M14 ${yb}H204`, w, 1.6) + garis(`M${x0} ${yb}V196`, tinta, 1.6, 'stroke-dasharray="4 4" stroke-opacity=".7"') + garis(`M${x0} 196L${r1(x0 + dx)} ${yb}`, tinta, 4) + [.25, .5, .75].map(q => { const y = 196 - (196 - yb) * q; return dx * q > 7 ? panahTepi(x0, y, x0 + dx * q, y, H, 3) : ''; }).join('');
+      plat.setAttribute('transform', `translate(${r1(12 + dx)} ${yb - 23})`); let o = panahTepi(142 + dx, yb - 7, 154 + dx + 1.7 * F, yb - 7, D, 5.5) + teks(142 + dx, yb - 18, angkaF(F) + ' N', warna(D, 'text-anchor:start')) + panahTepi(24 + dx, yb - 32, 40 + dx + 60 * V, yb - 32, H, 4.5) + teks(30 + dx, yb - 42, 'laju', warna(H, 'font-size:13px;text-anchor:start'));
+      if(usai) o += teks(x0 + 27, 196 - (196 - yb) / 2 + 5, 'setengah laju pelat', warna(H, 'font-size:13px;text-anchor:start'));
+      const X = a => 250 + 250 * a, Y = a => 190 - 7 * a; o += garis(`M250 ${Y(10)}H354M250 ${Y(20)}H354M${X(.2)} 190V46M${X(.4)} 190V46`, 'var(--line-2)', 1.2) + garis('M250 40V190H356', TINTA, 2) + [0, 10, 20].map(a => kecil(244, Y(a) + 5, a, 'end')).join('') + [.2, .4].map(a => kecil(X(a), 207, desimal(a, 1))).join('') + kecil(228, 28, 'gaya (N)', 'start', TINTA) + kecil(356, 226, 'laju (m/s)', 'end', TINTA);
+      for(const [n, t] of [...deret].slice(-4)){ const aktif = n === kunci(), p = [...t].sort((a, b) => a[0] - b[0]), [a, b] = p[p.length - 1], c = aktif ? D : SAMAR, q = Math.min(.42 / a, 20.6 / b); o += garis(`M250 190L${r1(X(a * q))} ${r1(Y(b * q))}`, c, 1.8, `stroke-dasharray="5 4"${aktif ? '' : ' stroke-opacity=".5"'}`) + p.map(([x, y]) => `<circle cx="${r1(X(x))}" cy="${r1(Y(y))}" r="${aktif ? 4.8 : 3.6}" fill="${c}" ${aktif ? 'stroke="var(--surface)" stroke-width="1.8"' : 'fill-opacity=".55"'}/>`).join(''); }
+      atas.innerHTML = o; angka(angkaF(F) + ' N', desimal(V / 2, 3) + ' m/s'); bt.disabled = !usai; const nama = Z[j][1], n = d ? d.size : 0;
+      kata(!usai ? `${nama} mulai terseret pelat …` : dobel && lalu.h !== T ? `<b>Gayanya dua kali lipat.</b> Lapisannya menipis dari ${lalu.h} mm menjadi ${T} mm.` : lalu && lalu.j !== j && lalu.v === V && lalu.h === T ? `<b>${nama} butuh ${angkaF(F)} N.</b> ${Z[lalu.j][1]} tadi ${F > lalu.F ? 'hanya' : 'sampai'} ${angkaF(lalu.F)} N.` : n > 1 ? `<b>Perlu ${angkaF(F)} N.</b> ${n} titik ini segaris lewat nol: laju dua kali, gaya dua kali.` : `<b>Perlu ${angkaF(F)} N.</b> Lapisan teratas ikut pelat, lapisan terbawah diam.`, usai ? 'ok' : ''); lapor(isi, {j, F, n, usai, celah: usai && dobel && lalu.h !== T});
+    }
+    pilih(2); tarik();
+  });
+  misi('pelat', {garis: k => k.usai && k.n >= 3, celah: k => k.celah, ringan: k => k.usai && k.j === 2 && k.F < 1.5});
 })();
