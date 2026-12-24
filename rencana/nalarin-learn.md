@@ -12,7 +12,7 @@ Dokumen lain: [bentuk halaman untuk semua mapel](semua-mapel.md) dan [kotak masu
 2. **Gayanya sudah disetujui:** sedikit teks, banyak ilustrasi, dan siswa mencoba dulu sebelum membaca penjelasannya ([bagian 6](#6-standar-pelajaran-baru)).
 3. **Soal dipertahankan dan menjadi patokan.** Setiap bab baru disusun mundur dari soal kuisnya, sehingga semua yang ditanyakan pasti diajarkan.
 4. **Halaman yang sudah ada didahulukan, bertahap mulai Kelas 7.** Sesudahnya Kelas 8, 9, TKA SMP, Kelas 10 sampai 12, dan TKA SMA. Mapel baru menyusul ([bagian 8](#8-tahapan)).
-5. **Aplikasi Kuis menjadi sumber, Learn memakai salinan pilihan.** Hari ini 231 dari 231 kuis Learn sudah ada dan identik di Kuis. Yang belum ada adalah penjaganya.
+5. **Aplikasi Kuis menjadi sumber, Learn memakai salinan pilihan.** Semua kuis Learn sudah ada di Kuis, dengan soal dan kunci yang identik. Yang belum ada adalah penjaganya.
 6. **Materi ditulis sebagai teks biasa dengan rumus LaTeX**, lalu skrip memeriksa dan mengubahnya menjadi halaman ([bagian 9](#9-perubahan-aplikasi-dan-skrip)).
 
 ## 2. Keputusan
@@ -35,7 +35,7 @@ Dokumen lain: [bentuk halaman untuk semua mapel](semua-mapel.md) dan [kotak masu
 | # | Pertanyaan | Rekomendasi | Alasan |
 |---:|---|---|---|
 | 1 | Berapa bab per minggu yang sanggup kamu tinjau? | 5 | Sekitar 2,5 jam seminggu. Kelas 7 selesai akhir Januari, dan semuanya selesai sebelum musim TKA SMA 2027 ([bagian 8](#8-tahapan)) |
-| 2 | Tarik 38 paket tambahan yang tersisa dan 3 Try Out TKA SMP Matematika ke Learn? | Ya | Semuanya memenuhi aturan jumlah dan tingkat kesulitan soal. 24 di antaranya paket Kelas 7, jadi jawabannya dibutuhkan paling dulu, dan 14 lainnya Fisika Kelas 11. Delapan paket Matematika Kelas 11 sudah disalin dengan persetujuanmu (24 Desember 2026) |
+| 2 | Tarik 24 paket tambahan Kelas 7 dan 3 Try Out TKA SMP Matematika ke Learn? | Ya | Semuanya memenuhi aturan jumlah dan tingkat kesulitan soal. Jawaban untuk paket Kelas 7 dibutuhkan paling dulu. Paket tambahan Kelas 11 sudah kamu setujui (24 Desember 2026): Matematika sudah disalin, dan Fisika disalin per bab setelah babnya selesai ditulis |
 | 3 | Setelah Kelas 7, Matematika 8–9 dan TKA SMP Matematika mendahului IPA 8–9? | Ya | TKA SMP dijadwalkan mulai 29 Maret 2027. Dengan 5 bab per minggu, bahannya siap 21 Februari, bukan 7 Maret |
 | 4 | Buat TKA SMP Bahasa Indonesia untuk ujian 2027? | Tidak | Materi dan soalnya harus dibuat dari nol, dan halaman yang sudah ada didahulukan. Siapkan untuk siklus 2028 |
 | 5 | TKA Matematika dan Fisika dibuat ringkas? | Ya | Materi intinya sudah ada di kelas reguler |
@@ -91,8 +91,9 @@ Keadaan 352 kuis di aplikasi Kuis:
 
 | Kelompok | Kuis | Di Learn |
 |---|---:|---|
-| Sudah dipakai Learn | 231 | Ada, semuanya identik |
-| Paket 2 dan 3 untuk 19 bab lain yang sudah ada di Learn | 38 | Usul: tarik |
+| Sudah dipakai Learn | 233 | Ada, soal dan kuncinya identik |
+| Paket 2 dan 3 untuk 12 bab Kelas 7 | 24 | Usul: tarik |
+| Paket 2 dan 3 untuk 6 bab Fisika Kelas 11 | 12 | Disetujui, disalin setelah babnya selesai ditulis |
 | Try Out TKA SMP Matematika (3 × 40 soal) | 3 | Usul: tarik di Fase 4 |
 | Latihan AAS/ASAS dan kuis khusus Kelas 7 | 36 | Tetap hanya di Kuis |
 | Latihan dan tes diagnostik Kelas 9 | 13 | Tetap hanya di Kuis |
@@ -106,7 +107,7 @@ Penjaganya satu skrip Python, `scripts/sinkron_kuis.py` di Learn:
 | `--cek` (bawaan) | Gagal kalau ada kuis atau gambar di Learn yang tidak ada, atau berbeda, di Kuis. Dijalankan sebelum setiap commit |
 | `--salin` | Menyalin kuis yang tertulis di `kuis-learn.json` beserta kode aplikasi kuis, lalu memperbarui `daftar.json` dan `katalog.json` |
 
-Isi awal `kuis-learn.json` adalah 231 kuis yang sekarang, jadi tidak ada yang hilang.
+Isi awal `kuis-learn.json` adalah semua kuis yang sekarang ada di Learn, jadi tidak ada yang hilang.
 
 Yang ikut dibereskan:
 
@@ -466,7 +467,7 @@ Urutan mengerjakannya ada di [rencana Kelas 7](kelas-7.md).
 | ☐ | 02 Kinematika | 9 | – | 4 | – | 1 | +2 |
 | ☐ | 03 Dinamika Gerak Partikel | 12 | – | 8 | – | 1 | +2 |
 | ☐ | 04 Fluida | 11 | – | 8 | 1 | 1 | +2 |
-| ☐ | 05 Gelombang, Bunyi, dan Cahaya | 11 | – | 7 | – | 1 | +2 |
+| ☐ | 05 Gelombang, Bunyi, dan Cahaya | 11 | – | 7 | – | 3 | – |
 | ☐ | 06 Kalor | 10 | – | 5 | – | 1 | +2 |
 | ☐ | 07 Termodinamika | 11 | – | 8 | – | 1 | +2 |
 

@@ -1,6 +1,6 @@
 ---
 judul: Interferensi Cahaya
-soal: 5, 13
+soal: 5, 13 | 13 | 13, 19
 ringkas: Cahaya ditambah cahaya bisa menjadi gelap.
 pola: sains
 sampul: gambar/gelembung.webp

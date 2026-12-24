@@ -1,6 +1,6 @@
 ---
 judul: Fase dan Beda Fase
-soal: 8
+soal: 8 | 8
 ringkas: Kapan dua perahu naik bersamaan, dan kapan yang satu naik saat yang lain turun?
 pola: sains
 sampul: gambar/dua-perahu.webp

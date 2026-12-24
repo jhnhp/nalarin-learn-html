@@ -6,27 +6,7 @@ status: lengkap
 Catatan untuk penulis. Bagian ini tidak tampil di situs.
 
 Sumber: buku siswa Fisika untuk SMA/MA Kelas XI (Kemendikbudristek, 2022), Bab 5, halaman 115–148. Halaman PDF = halaman buku + 22. Seluruh bab dan gambarnya dibaca di PDF resmi sebelum daftar pelajarannya disusun.
-Kuis: baris "soal:" di tiap berkas memetakan paket 1. Ke-60 soal paket 1, 2, dan 3 sudah dikerjakan dengan bekal pelajaran bab ini saja, dan semuanya cocok dengan kunci.
-
-Kalau paket 2 dan 3 sudah disalin dari repo Kuis, ganti baris "soal:" menjadi:
-- 01: 1, 2
-- 02: 7 | 7 | 1
-- 03: 8 | 8
-- 04: 9 | 2 | 7
-- 05: | 3, 9 | 2, 8
-- 06: | 1, 4, 10 | 9
-- 07: 3, 10 | 11 | 10
-- 08: 11 | | 3, 11, 17, 18
-- 09: 4
-- 10: 17, 18 | 18 | 5
-- 11: 16 | 5, 16 | 15
-- 12: 12 | 12, 17 | 4, 12
-- 13: 5, 13 | 13 | 13, 19
-- 14: 15 | 19
-- 15: 19, 20 | 6, 15 | 14, 20
-- 16: 6, 14 | 14, 20 | 6, 16
-
-Lalu ganti kalimat di kotak kuis pelajaran 17, karena sekarang menyebut 20 soal.
+Kuis: tiga paket, masing-masing 20 soal, disalin dari repo Kuis; lihat baris "soal:" di tiap berkas. Ke-60 soalnya sudah dikerjakan dengan bekal pelajaran bab ini saja, dan semuanya cocok dengan kunci. Soal 11 paket 2 tentang dawai dan pipa sekaligus, jadi dicatat di pelajaran 7 dan 8.
 
 Susunan yang berubah dari bab lama:
 - Dawai dan pipa organa dipisah (pelajaran 7 dan 8). Celah tunggal dan kisi juga dipisah (pelajaran 14 dan 15), karena rumus yang sama memberi gelap di celah tunggal dan terang di kisi. Alamat lamanya dialihkan ke pelajaran 7 dan 14.

@@ -1,6 +1,6 @@
 ---
 judul: Difraksi Celah Tunggal
-soal: 15
+soal: 15 | 19
 ringkas: Semakin sempit celahnya, semakin lebar cahayanya.
 pola: sains
 sampul: gambar/pensil.webp

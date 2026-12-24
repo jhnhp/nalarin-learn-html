@@ -1,6 +1,6 @@
 ---
 judul: Pelayangan Bunyi
-soal: 16
+soal: 16 | 5, 16 | 15
 ringkas: Dua nada yang hampir sama terdengar keras dan pelan bergantian.
 pola: sains
 sampul: gambar/gangsa.webp

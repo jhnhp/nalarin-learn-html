@@ -1,6 +1,6 @@
 ---
 judul: Efek Doppler
-soal: 17, 18
+soal: 17, 18 | 18 | 5
 ringkas: Gelombang di depan ambulans merapat, dan di belakangnya merenggang.
 pola: sains
 sampul: gambar/ambulans.webp

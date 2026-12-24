@@ -154,5 +154,5 @@ Pembahasan: Lensa polaroid menahan cahaya layar saat sumbunya tegak lurus arah g
 :::
 
 :::kuis
-Ada 20 soal dengan pembahasan, dari ombak dan dawai sampai kisi dan polaroid.
+Ada 3 paket, masing-masing 20 soal dengan pembahasan, dari ombak dan dawai sampai kisi dan polaroid. Kerjakan satu paket dulu, lalu pakai yang lain untuk latihan tambahan.
 :::

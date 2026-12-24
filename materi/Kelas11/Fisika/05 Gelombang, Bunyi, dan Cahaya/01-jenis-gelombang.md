@@ -1,6 +1,6 @@
 ---
 judul: Jenis Gelombang
-soal: 1,2
+soal: 1, 2
 ringkas: Ombak penonton mengelilingi stadion, padahal tidak ada yang pindah kursi.
 pola: sains
 sampul: gambar/stadion.webp

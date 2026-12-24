@@ -1,5 +1,6 @@
 ---
 judul: Gelombang Stasioner
+soal: | 3, 9 | 2, 8
 ringkas: Dua gelombang bertemu, dan ada titik yang tidak pernah bergerak.
 pola: sains
 sampul: gambar/cokelat.webp

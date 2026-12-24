@@ -1,6 +1,6 @@
 ---
 judul: Kisi Difraksi
-soal: 19, 20
+soal: 19, 20 | 6, 15 | 14, 20
 ringkas: Ribuan celah rapat memisahkan cahaya menjadi garis-garis warna.
 pola: sains
 sampul: gambar/gerhana.webp

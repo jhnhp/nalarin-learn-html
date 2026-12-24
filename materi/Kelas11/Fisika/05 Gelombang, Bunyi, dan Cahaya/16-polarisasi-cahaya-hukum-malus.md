@@ -1,6 +1,6 @@
 ---
 judul: Polarisasi dan Hukum Malus
-soal: 6, 14
+soal: 6, 14 | 14, 20 | 6, 16
 ringkas: Polaroid hanya meloloskan cahaya yang bergetar searah dengannya.
 pola: sains
 sampul: gambar/polaroid.webp

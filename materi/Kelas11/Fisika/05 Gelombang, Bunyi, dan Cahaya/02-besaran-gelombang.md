@@ -1,6 +1,6 @@
 ---
 judul: Besaran dan Cepat Rambat Gelombang
-soal: 7
+soal: 7 | 7 | 1
 ringkas: Jam tangan dan jarak dua puncak ombak sudah cukup untuk tahu lajunya.
 pola: sains
 sampul: gambar/selancar.webp

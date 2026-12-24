@@ -1,6 +1,6 @@
 ---
 judul: Persamaan Gelombang Berjalan
-soal: 9
+soal: 9 | 2 | 7
 ringkas: Rumus yang tahu tinggi air di mana saja dan kapan saja.
 pola: sains
 sampul: gambar/animasi.webp

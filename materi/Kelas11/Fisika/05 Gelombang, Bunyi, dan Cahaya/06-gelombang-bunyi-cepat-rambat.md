@@ -1,5 +1,6 @@
 ---
 judul: Bunyi dan Cepat Rambatnya
+soal: | 1, 4, 10 | 9
 ringkas: Gema dari dalam besi menunjukkan letak retak yang tidak terlihat.
 pola: sains
 sampul: gambar/retak.webp

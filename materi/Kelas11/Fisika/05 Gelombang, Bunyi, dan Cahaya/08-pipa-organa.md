@@ -1,6 +1,6 @@
 ---
 judul: Pipa Organa
-soal: 11
+soal: 11 | 11 | 3, 11, 17, 18
 ringkas: Pipa terbuka dan pipa tertutup sepanjang sama, tetapi nadanya berbeda satu oktaf.
 pola: sains
 sampul: gambar/suling.webp

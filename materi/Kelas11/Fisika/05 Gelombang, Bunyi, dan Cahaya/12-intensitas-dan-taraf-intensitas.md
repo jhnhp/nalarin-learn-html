@@ -1,6 +1,6 @@
 ---
 judul: Intensitas dan Taraf Intensitas
-soal: 12
+soal: 12 | 12, 17 | 4, 12
 ringkas: Sumbernya seratus kali lipat, tetapi tarafnya hanya naik 20 desibel.
 pola: sains
 sampul: gambar/garmen.webp
