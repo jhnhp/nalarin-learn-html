@@ -1,5 +1,5 @@
 /* Alat bab Fluida, pelajaran 1-11: fluida diam dan fluida kental. Bendanya render Blender, adegannya di contoh/blender/adegan_f11_fluida.py.
-   paku, menyelam, sedotan, pipa-u, manometer. */
+   paku, menyelam, sedotan, pipa-u, manometer, dongkrak. */
 (() => {
   const {el, tulis, buat, lapor, misi, bidang, geser, segmen, hasil, gerakkan, panahTepi, lapis} = Alat;
   const GAMBAR = document.currentScript.src.replace(/alat\/[^/]*$/, 'gambar/'), D = 'var(--w-d)', J = 'var(--w-j)', H = 'var(--w-s)', SAMAR = 'var(--muted)', BURUK = 'var(--bad)', TINTA = 'var(--ink)', AIR = '#4fa6d8', G = 10, P0 = 1e5;
@@ -37,7 +37,7 @@
     const pilih = segmen(isi, 'Jenis air', Z.map(z => z[0]), i => { j = i; batal(); segar(); }), s = bidang(isi, 330, 'Penyelam di bawah permukaan laut, dengan panah tekanan dari segala arah dan batang tekanan total'), [, atas] = lapis(s, gambar('laut-potong', 0, 0, 360, 330)), k = kendali(isi), h = geser(k, 'Kedalaman', [0, 40, 1, 5], v => v + ' m', () => { batal(); segar(); });
     s.style.marginTop = '12px'; const [bl] = tombol(isi, ['Lepaskan gelembung', () => lepas()]), angka = hasil(isi, ['Air (Pa)', 'Air + udara (Pa)']), kata = kabar(isi), Y = m => 40 + 6 * m, tekan = m => P0 + Z[j][1] * G * m;
     const batal = () => { if(henti) henti(); henti = null; buih = null; bl.disabled = false; };
-    function lepas(){ if(henti || !h.v) return; const dari = h.v; bl.disabled = true; henti = gerakkan(1.2 + dari * .07, t => { buih = {dari, di: dari * (1 - t / (1.2 + dari * .07))}; segar(); }, () => { henti = null; bl.disabled = false; buih = {dari, di: 0, tiba: true}; segar(); }); }
+    function lepas(){ if(bl.disabled || !h.v) return; const dari = h.v; bl.disabled = true; henti = gerakkan(1.2 + dari * .07, t => { buih = {dari, di: dari * (1 - t / (1.2 + dari * .07))}; segar(); }, () => { henti = null; bl.disabled = false; buih = {dari, di: 0, tiba: true}; segar(); }); }
     function segar(){
       if(!h) return; const m = h.v, ph = Z[j][1] * G * m, p = P0 + ph, y = Y(m), u = 7 + 4.2 * p / P0, X = 137; (coba[m] = coba[m] || new Set()).add(j); let o = '';
       for(const t of [0, 10, 20, 30, 40]) o += garis(`M6 ${Y(t)}h9`, 'var(--surface)', 5) + garis(`M7 ${Y(t)}h7`, TINTA, 2) + teks(19, Y(t) + 5, t + ' m', 'style="font-size:13px;text-anchor:start"');
@@ -105,4 +105,31 @@
     segar();
   });
   misi('manometer', {satu: k => k.p === 1, lebih: k => k.p === 1.5, kurang: k => k.p === .8});
+
+  /* ---------- 6. dongkrak hidrolik: 1 cm = 5 satuan untuk garis tengah pengisap dan geraknya; pengisap kecil 10 cm², sekali tekan 20 cm ---------- */
+  buat('dongkrak', isi => {
+    const BEBAN = [['Motor', 1500], ['Mobil', 10000]], X1 = 56, X2 = 232, BAJA = '#7b8494'; let j = 1, naik = 0, turun = 0, henti = null, akhir = '';
+    segmen(isi, 'Beban', BEBAN.map(b => b[0]), i => { j = i; mulai(); })(j);
+    const s = bidang(isi, 300, 'Dongkrak hidrolik: pengisap kecil di kiri ditekan, pengisap besar di kanan mengangkat beban'), [dasar, atas] = lapis(s, gambar('motor-samping', X2 - 48, 160 - 53, 96, 54) + gambar('mobil-samping', X2 - 70, 160 - 65, 140, 66)), k = kendali(isi), F = geser(k, 'Gaya tekan', [10, 500, 10, 100], v => v + ' N', mulai), A = geser(k, 'Luas pengisap besar', [50, 500, 50, 200], v => v + ' cm²', mulai), [bt, br] = tombol(isi, ['Tekan 20 cm', tekan], ['Turunkan', mulai]), angka = hasil(isi, ['Tekanan minyak', 'Gaya angkat']), kata = kabar(isi);
+    s.style.marginTop = '12px'; const nama = () => BEBAN[j][0].toLowerCase(), W = () => BEBAN[j][1], angkat = () => F.v * A.v / 10;
+    function mulai(){ if(henti) henti(); henti = null; naik = turun = 0; akhir = ''; bt.disabled = false; segar(); }
+    function tekan(){
+      const kuat = angkat() >= W(), h2 = 200 / A.v, dari = naik, ke = Math.min(10, naik + h2); if(bt.disabled || dari >= 10) return; bt.disabled = true; akhir = '';
+      henti = gerakkan(kuat ? 1.5 : .5, t => { if(!kuat) turun = .3 * Math.sin(Math.PI * t / .5); else if(t < 1){ const q = t * t * (3 - 2 * t); turun = 20 * q; naik = dari + (ke - dari) * q; } else { turun = 20 * (1 - (t - 1) / .5); naik = ke; } segar(); }, () => { henti = null; bt.disabled = false; turun = 0; if(kuat) naik = ke; akhir = kuat ? 'naik' : 'diam'; segar(); if(kuat) lapor(isi, {j, F: F.v, h2, naik: true}); });
+    }
+    function segar(){
+      const w = r => 2.5 * Math.sqrt(4 * r / Math.PI), w1 = w(10), w2 = w(A.v), y1 = 140 + 5 * turun, y2 = 236 - 5 * naik, L = 160 - 5 * naik, p = F.v / 10, F2 = angkat(), u = 7 + p * .22, kali = A.v / 10; dasar.setAttribute('transform', `translate(0 ${r1(-5 * naik)})`); [...dasar.children].forEach((g, i) => { g.style.display = i === j ? '' : 'none'; });
+      let o = `<path d="M${r1(X1 - w1)} ${r1(y1)}V274H${r1(X2 + w2)}V${r1(y2)}H${r1(X2 - w2)}V250H${r1(X1 + w1)}V${r1(y1)}Z" fill="${MINYAK}" fill-opacity=".85"/>` + garis(`M${r1(X1 - w1 - 2.5)} 120V276.5H${r1(X2 + w2 + 2.5)}V178M${r1(X1 + w1 + 2.5)} 120V247.5H${r1(X2 - w2 - 2.5)}V178`, BAJA, 5, 'stroke-linejoin="round" stroke-linecap="round"');
+      o += kotak(X1 - 3, y1 - 72, 6, 64, BAJA) + kotak(X1 - w1, y1 - 10, 2 * w1, 10, '#4a5261', 'rx="2"') + kotak(X1 - 14, y1 - 77, 28, 6, '#4a5261', 'rx="3"') + kotak(X2 - 11, L + 7, 22, y2 - L - 15, '#aeb6c2') + kotak(X2 - w2, y2 - 10, 2 * w2, 10, '#4a5261', 'rx="2"') + kotak(X2 - 66, L, 132, 8, '#4a5261', 'rx="3"');
+      // tiap panah kecil mewakili tekanan minyak, panjangnya sama di kedua pengisap
+      const n = Math.max(1, Math.round(2 * w2 / 14)); o += panahTepi(X1, y1 + 3 + u, X1, y1 + 2, D, 3.4); for(let i = 0; i < n; i++){ const x = X2 + (i - (n - 1) / 2) * 14; o += panahTepi(x, y2 + 3 + u, x, y2 + 2, D, 3.4); }
+      const v = 14 + F.v * .05; o += panahTepi(X1, y1 - 78 - v, X1, y1 - 78, D, 6) + teks(X1 + 16, y1 - 78 - v / 2 + 1, F.v + ' N', warna(D, 'text-anchor:start')) + panahTepi(X2, y2 - 12, X2, L + 10, D, 6 + 8 * Math.min(1, F2 / 25000));
+      o += teks(X2 - (j ? 0 : 6), L - (j ? 70 : 60), 'berat ' + tulis(W()) + ' N', warna(J)) + teks(116, 267, desimal(p, 0) + ' N/cm²', 'style="font-size:13px"') + kecil(X1, 294, '10 cm²', 'middle', TINTA) + kecil(X2, 294, A.v + ' cm²', 'middle', TINTA);
+      if(naik > .05) o += garis(`M${X2 + 70} 160H352`, SAMAR, 1.4, 'stroke-dasharray="4 4"') + garis(`M${X2 + 70} ${r1(L)}H352`, TINTA, 1.4) + teks(354, L - 6, desimal(naik, 1) + ' cm', 'style="font-size:13px;text-anchor:end"'); atas.innerHTML = o;
+      angka(desimal(p, 0) + ' N/cm²', tulis(F2) + ' N'); const cukup = F2 >= W();
+      kata(akhir === 'naik' ? (naik >= 10 ? '<b>Sudah setinggi 10 cm.</b> Turunkan dulu untuk mencoba lagi.' : `<b>${BEBAN[j][0]} naik ${desimal(200 / A.v, 1)} cm tiap tekan.</b> Minyak 10 × 20 = 200 cm³ yang pindah menyebar di luas ${A.v} cm².`) : akhir === 'diam' ? `<b>${BEBAN[j][0]} tidak terangkat.</b> Gaya angkatnya ${tulis(F2)} N, masih di bawah beratnya.` : `Tekanannya sama, ${desimal(p, 0)} N/cm². Luasnya ${desimal(kali, 0)} kali, jadi gayanya ${desimal(kali, 0)} × ${F.v} = ${tulis(F2)} N. ${cukup ? 'Cukup untuk mengangkat ' + nama() + '.' : 'Belum cukup untuk ' + nama() + '.'}`, akhir === 'naik' || (!akhir && cukup) ? 'ok' : akhir === 'diam' ? 'no' : '');
+    }
+    segar();
+  });
+  misi('dongkrak', {mobil: k => k.naik && k.j === 1 && k.F <= 250, dua: k => k.naik && !k.j && k.h2 === 2, kecil: k => k.naik && !k.j && k.F === 30});
 })();
