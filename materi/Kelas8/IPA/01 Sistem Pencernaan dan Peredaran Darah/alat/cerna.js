@@ -19,6 +19,8 @@
   const acak = benih => () => { benih = (benih * 16807) % 2147483647; return benih / 2147483647; };
   // tiga lapis: gambar kode di belakang, render yang dipasang sekali, dan gambar kode di depan
   const lapisan = (s, tengah) => { const [a, b, c] = [0, 1, 2].map(() => svg('g', {}, s)); b.innerHTML = tengah; return [a, c, b]; };
+  // enzim kecil: bulatan dengan cerukan yang menghadap ke atas, lalu diputar
+  const enzim = (x, y, putar = 0, k = 1) => `<path transform="translate(${n1(x)} ${n1(y)}) rotate(${n1(putar)}) scale(${k})" d="M-9.5 4C-12.5 -3 -10 -9 -6.4 -7.6Q-4.6 -1.4 0 -1.4Q4.6 -1.4 6.4 -7.6C10 -9 12.5 -3 9.5 4C7 10.6 -7 10.6 -9.5 4Z" fill="#6fa8ea" stroke="#1f56a3" stroke-width="1.4" stroke-linejoin="round"/>`;
   // campuran dua warna #rrggbb, t dari 0 sampai 1
   const campur = (p, q, t) => '#' + [1, 3, 5].map(i => Math.round(parseInt(p.slice(i, i + 2), 16) * (1 - t) + parseInt(q.slice(i, i + 2), 16) * t).toString(16).padStart(2, '0')).join('');
 
@@ -295,7 +297,6 @@
     let naik = 0; const tiba = BESAR.map(([, y, q]) => { const w = (y - q - Y0 - naik) / 230; naik += Math.PI * q * q / (X1 - X0); return Math.max(0, w); });
 
     const bola = (x, y, q, a = 1) => `<g opacity="${a.toFixed(2)}"><circle cx="${n1(x)}" cy="${n1(y)}" r="${n1(q)}" ${MINYAK}/><ellipse cx="${n1(x - q * .34)}" cy="${n1(y - q * .42)}" rx="${n1(q * .3)}" ry="${n1(q * .18)}" fill="#fff" opacity=".7" transform="rotate(-32 ${n1(x - q * .34)} ${n1(y - q * .42)})"/></g>`;
-    const enzim = (x, y, putar, k = 1) => `<path transform="translate(${n1(x)} ${n1(y)}) rotate(${n1(putar)}) scale(${k})" d="M-9.5 4C-12.5 -3 -10 -9 -6.4 -7.6Q-4.6 -1.4 0 -1.4Q4.6 -1.4 6.4 -7.6C10 -9 12.5 -3 9.5 4C7 10.6 -7 10.6 -9.5 4Z" fill="#6fa8ea" stroke="#1f56a3" stroke-width="1.4" stroke-linejoin="round"/>`;
     // hasil pemotongan: ekor berkelok asam lemak, tiga titik gliserol
     const asam = q => `<path d="${q.map(([x, y, a]) => `M${n1(x)} ${n1(y)}` + (a ? 'l3 -3.4l3.4 3.4l3.4 -3.4l3.4 3.4' : 'l-3.4 3l3.4 3.4l-3.4 3.4l3.4 3.4')).join('')}" fill="none" stroke="#0d7f70" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="${q.map(([x, y]) => `M${n1(x)} ${n1(y)}h0`).join('')}" stroke="#0d7f70" stroke-width="5.4" stroke-linecap="round"/>`;
     const gliserol = q => `<path d="${q.map(([x, y]) => `M${n1(x)} ${n1(y)}h0M${n1(x + 4.4)} ${n1(y)}h0M${n1(x + 2.2)} ${n1(y - 3.8)}h0`).join('')}" stroke="#7a3f9d" stroke-width="4.6" stroke-linecap="round"/>`;
@@ -391,4 +392,42 @@
     segar(); lukis(kini);
   });
   misi('usus', {penuh: k => k.n === '111', terbesar: k => k.n === '001', seliak: k => k.lengkap && k.n === '101'});
+
+  /* ---------- 8. kunyah: volume tetap, permukaan bertambah, enzim lebih cepat ---------- */
+  buat('kunyah', isi => {
+    // kubus tempe 2 cm; enzim mengikis 0,05 mm per menit dari setiap permukaan (angka contoh), jadi habis dalam 200/n menit
+    const N = [1, 2, 4, 5, 8, 10, 20], LAJU = 30, S = 80, w = el('<div style="position:relative;max-width:520px;margin:0 auto"></div>'); isi.appendChild(w);   // LAJU: menit alat per detik sungguhan
+    const kanvas = el('<canvas width="576" height="618" style="position:absolute;left:0;top:0;width:53.33%;pointer-events:none"></canvas>'), c = kanvas.getContext('2d'); w.appendChild(kanvas);
+    const s = bidang(w, 236, 'Kubus tempe yang dipotong-potong. Di kanannya luas seluruh permukaannya dalam kotak satu sentimeter persegi, dan jam.'); s.style.position = 'relative';
+    const gN = geser(kendali(isi), 'Kunyahan', [0, 6, 1, 0], i => i ? [N[i], N[i], N[i]].join(' × ') : 'masih utuh', () => { henti(); sedang = false; habis = false; segar(); lapor(isi, {n: N[gN.v]}); });
+    const [beri] = deret(isi, ['Beri enzim'], () => jalan()), angka = hasil(isi, ['Jumlah potongan', 'Luas permukaan']), kata = kabar(isi, 118), tabel = catatan(isi, ['Potongan', 'Luas', 'Habis dalam']); beri.classList.add('primary');
+    ket(isi, 'Laju pengikisannya angka contoh: 0,05 mm setiap menit dari semua permukaan.');
+    let henti = () => {}, sedang = false, habis = false; const riwayat = [], r = acak(11), KACANG = [0, 1, 2].map(() => { const k = []; for(let i = 0; i < 400 && k.length < 17; i++){ const q = [r(), r(), .075 + .03 * r(), r() * 3]; if(k.every(p => Math.hypot(p[0] - q[0], p[1] - q[1]) > .2)) k.push(q); } return k; });
+    const SARI = Array.from({length: 80}, () => { const a = r() * 6.28, b = Math.sqrt(r()); return [94 + 66 * b * Math.cos(a), 112 + 62 * b * Math.sin(a), r()]; }), ENZIM = Array.from({length: 14}, (_, i) => [i / 14 * 6.28 + .3 * r(), r() * 360, [.34, .72, .5, .9][i % 4] + .06 * r()]);   // sudut, putaran, dan seberapa jauh ia menyusup di antara potongan
+    // sisi atas, kiri, dan kanan kubus: warna tempe dan warna biji kedelainya
+    const WARNA = [['#f3e6c8', '#dcb66a'], ['#dcc394', '#bf924a'], ['#c3a26c', '#9f7534']], C = Math.cos(Math.PI / 6), RUSUK = '#8d6a35';
+    const blok = (n, f) => { c.setTransform(3, 0, 0, 3, 0, 0); c.clearRect(0, 0, 192, 206); if(f <= 0) return; const sela = n > 1 ? .17 * S / (n - 1) : 0, jarak = S / n + sela, E = S + sela * (n - 1), q = S / n * f, cy = 104 - E * .5 + E * .5;
+      const P = (x, y, z) => [94 + (x - y) * C, cy + (x + y - E) * .5 - (z - E / 2)], bidangnya = (k, x, y, z) => k === 0 ? [P(x, y, z + q), P(x + q, y, z + q), P(x + q, y + q, z + q), P(x, y + q, z + q)] : k === 1 ? [P(x, y + q, z + q), P(x + q, y + q, z + q), P(x + q, y + q, z), P(x, y + q, z)] : [P(x + q, y + q, z + q), P(x + q, y, z + q), P(x + q, y, z), P(x + q, y + q, z)];
+      const gambar4 = p => { c.moveTo(p[0][0], p[0][1]); c.lineTo(p[1][0], p[1][1]); c.lineTo(p[2][0], p[2][1]); c.lineTo(p[3][0], p[3][1]); c.closePath(); };
+      // dari yang paling belakang; kubus selapis tidak saling menutupi, jadi satu warna digambar sekaligus. Yang jauh di dalam tidak terlihat, jadi dilewati.
+      const dalam = n > 10 ? 3 : 20; for(let d = 0; d <= 3 * (n - 1); d++) for(let k = 0; k < 3; k++) for(const biji of n > 5 ? [0, 1] : [0]){ c.beginPath(); const muka = [];
+        for(let i = Math.max(0, d - 2 * (n - 1)); i <= Math.min(n - 1, d); i++) for(let j = Math.max(0, d - i - (n - 1)); j <= Math.min(n - 1, d - i); j++){ const l = d - i - j; if(Math.min(n - 1 - i, n - 1 - j, n - 1 - l) >= dalam) continue; const luar = [l, j, i][k] === n - 1, [u, v] = [[i, j], [i, n - 1 - l], [n - 1 - j, n - 1 - l]][k];
+          const ada = n > 5 && KACANG[k].some(p => Math.hypot(p[0] - (u + .5) / n, p[1] - (v + .5) / n) < p[2]); if(ada !== !!biji) continue; const p = bidangnya(k, i * jarak + (S / n - q) / 2, j * jarak + (S / n - q) / 2, l * jarak + (S / n - q) / 2); gambar4(p); if(luar && n <= 5) muka.push([p, u, v]); }
+        c.fillStyle = WARNA[k][biji]; c.fill(); if(q > 2.2){ c.strokeStyle = RUSUK; c.lineWidth = q > 12 ? .9 : .45; c.lineJoin = 'round'; c.stroke(); }
+        // biji kedelai di muka luar, ikut terpotong bersama potongannya
+        muka.forEach(([p, u, v]) => { c.save(); c.beginPath(); gambar4(p); c.clip(); c.fillStyle = WARNA[k][1]; KACANG[k].forEach(([a, b, g, putar]) => { const x = a * n - u, y = b * n - v, g2 = g * n; if(x < -g2 || x > 1 + g2 || y < -g2 || y > 1 + g2) return; const [o, m, , t] = p; c.save(); c.transform(m[0] - o[0], m[1] - o[1], t[0] - o[0], t[1] - o[1], o[0], o[1]); c.beginPath(); c.ellipse(x, y, g2, g2 * .72, putar, 0, 6.3); c.fill(); c.restore(); }); c.restore(); }); } };
+    const lukis = (menit = 0, t = 0) => { const n = N[gN.v], T = 200 / n, f = habis ? 0 : 1 - menit / T, kerja = sedang || habis; blok(n, f); let a = '';
+      if(habis) a += SARI.map(([x, y, q]) => `<circle cx="${n1(x)}" cy="${n1(y)}" r="${n1(2.2 + 1.6 * q)}" fill="${q < .5 ? '#9a72dc' : '#b796ea'}"/>`).join('') + `<rect x="34" y="99" width="120" height="26" rx="13" fill="var(--surface)" opacity=".9"/>` + teks(94, 117.4, 'siap diserap');
+      if(kerja) a += ENZIM.map(([u, p, m], i) => { const maju = menit / T, dekat = habis ? n > 1 ? 1.04 * Math.max(m, .8) : 1.04 : n === 1 ? 1 - .58 * mulus(maju) : 1 - (1 - m) * mulus(jepit(0, maju * 2.4, 1)), x = 94 + 84 * dekat * Math.cos(u + .06 * Math.sin(t * 5 + i)), y = 106 + 92 * dekat * Math.sin(u + .06 * Math.sin(t * 5 + i)); return enzim(x, y, sedang ? u * 57.3 + 270 + 14 * Math.sin(t * 9 + i) : p, .95); }).join('');
+      a += (kerja ? '' : teks(94, 228, 'volumenya tetap 8 cm³', 'fill="var(--muted)"')) + teks(277, 18, 'kalau dibentangkan', 'fill="var(--muted)"');
+      const G = 6.4, X = 200, Y = 28; a += `<rect x="${X}" y="${Y}" width="${24 * G}" height="${20 * G}" fill="var(--surface-2)"/><rect x="${X}" y="${Y}" width="${24 * G}" height="${n1(n * G)}" fill="#dcb66a"/><path d="${Array.from({length: 25}, (_, i) => `M${n1(X + i * G)} ${Y}v${20 * G}`).join('')}${Array.from({length: 21}, (_, i) => `M${X} ${n1(Y + i * G)}h${n1(24 * G)}`).join('')}" stroke="var(--line-2)" stroke-width=".7"/><rect x="${X}" y="${Y}" width="${24 * G}" height="${n1(n * G)}" fill="none" stroke="#a87723" stroke-width="1.6"/>` + teks(277, 176, '1 kotak = 1 cm²', 'fill="var(--muted)"');
+      const j = habis ? T : menit, z = j * 6 * Math.PI / 180, sisa = Math.round(100 * f ** 3); a += `<circle cx="219" cy="209" r="17" fill="var(--surface)" stroke="var(--muted)" stroke-width="2"/>${[0, 1, 2, 3].map(i => `<path d="M219 195v3.6" stroke="var(--muted)" stroke-width="1.8" transform="rotate(${i * 90} 219 209)"/>`).join('')}<path d="M219 209L${n1(219 + 12 * Math.sin(z))} ${n1(209 - 12 * Math.cos(z))}" stroke="var(--bad)" stroke-width="2.6" stroke-linecap="round"/><text x="244" y="${kerja ? 206 : 215.6}" font-size="19" font-weight="800" fill="var(--ink)">${tulis(j)} menit</text>` + (kerja ? teks(244, 225, habis ? 'habis' : `sisa ${sisa}%`, 'text-anchor="start" fill="var(--muted)"') : '');
+      s.innerHTML = a; };
+    const segar = () => { const n = N[gN.v]; mati(beri, sedang); angka(tulis(n ** 3), tulis(24 * n) + ' cm²'); lukis(); if(habis || sedang) return; kata(n === 1 ? 'Sepotong tempe, belum dikunyah. Beri enzim, lalu lihat berapa lama sampai habis.' : `Sekarang ada ${tulis(n ** 3)} potong kecil. Volumenya tetap, tetapi permukaannya <b>${n} kali</b> lebih luas.`); };
+    const jalan = () => { const n = N[gN.v], T = 200 / n; henti(); habis = false; sedang = true; mati(beri, true); kata('Enzim mengikis dari semua permukaan. Waktunya dipercepat.');
+      henti = gerakkan(T / LAJU, t => lukis(Math.min(T, t * LAJU), t), () => { sedang = false; habis = true; mati(beri, false); lukis(T); riwayat.push([n === 1 ? 'utuh' : [n, n, n].join(' × '), tulis(24 * n) + ' cm²', `<b>${tulis(T)} menit</b>`]); tabel(riwayat); lapor(isi, {n, waktu: T});
+        kata(n === 1 ? 'Habis dalam <b>200 menit</b>. Enzim hanya bisa mengikis dari luar, jadi bagian tengahnya harus menunggu lama.' : `Habis dalam <b>${tulis(T)} menit</b>, ${n} kali lebih cepat daripada yang utuh. Enzim mengikis semua potongan sekaligus${n === 20 ? ', dan setiap potongan tinggal 1&nbsp;mm' : ''}.`, 'ok'); }); };
+    segar();
+  });
+  misi('kunyah', {utuh: k => k.n === 1 && k.waktu === 200, cepat: k => k.waktu < 30, sepuluh: k => k.n === 10});
 })();
