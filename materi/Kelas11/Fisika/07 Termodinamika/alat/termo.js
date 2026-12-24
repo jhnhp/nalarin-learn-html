@@ -203,4 +203,23 @@
     segar();
   });
   misi('sup', {terbuka: k => k.nama === 'terbuka' && k.t >= 30, tertutup: k => k.nama === 'tertutup' && k.t >= 30, terisolasi: k => k.nama === 'terisolasi' && k.t === 60});
+
+  /* ---------- 7. energi dibagi rata ke setiap derajat kebebasan ---------- */
+  buat('kebebasan', isi => {
+    let getar = 0; const pilih = segmen(isi, 'Keadaan oksigen', ['Oksigen biasa', 'Oksigen panas'], i => { getar = i; segar(); }), s = bidang(isi, 262, 'Dua baris tabung: helium punya 3 tabung energi, oksigen punya 5 atau 7. Tinggi isinya menunjukkan suhu'), a = id(), b = id(), g = Alat.svg('g', {}, s), k = kendali(isi);
+    const E = [['Energi untuk helium', 500], ['Energi untuk oksigen', 2500]].map(([n, v]) => geser(k, n, [0, 3500, 100, v], x => tulis(x) + ' J', segar)), kata = kabar(isi);
+    const KEL = [['translasi', 3, D], ['rotasi', 2, H], ['vibrasi', 2, J]];
+    function segar(){
+      const f = [3, getar ? 7 : 5], T = E.map((e, i) => 2 * e.v / (f[i] * .1 * 8.31)), satu = `<circle cx="38" cy="60" r="15" fill="url(#${a})"/>`, dua = `<path d="M22 60H56" stroke="#8d96a6" stroke-width="7"/><circle cx="22" cy="60" r="13" fill="url(#${b})"/><circle cx="56" cy="60" r="13" fill="url(#${b})"/>`;
+      g.innerHTML = `<defs>${bolaIsi(a, '#ffd0a0', '#d9660f')}${bolaIsi(b, '#ffb8b0', '#c1322a')}</defs>` + T.map((t, i) => {
+        const y0 = 100, tinggi = 82, h = jepit(t / 1700, 0, 1.02) * tinggi; let x = 86, o = '';
+        KEL.forEach(([n, m, w], j) => { if(j * 2 + 3 > f[i]) return; for(let q = 0; q < m; q++) o += `<rect x="${x + q * 27}" y="${y0 - tinggi}" width="21" height="${tinggi}" rx="5" fill="var(--surface-2)" stroke="var(--line-2)" stroke-width="1.5"/>` + (h > 1 ? `<rect x="${x + q * 27 + 1}" y="${r1(y0 - h)}" width="19" height="${r1(h)}" rx="4" fill="${w}" fill-opacity=".85"/>` : ''); o += kecil(x + m * 13.5 - 3, y0 + 16, n, 'middle', w); x += m * 27 + 4; });
+        return `<g transform="translate(0 ${132 * i})">` + (i ? dua : satu) + kecil(38, 96, i ? 'oksigen' : 'helium', 'middle', 'var(--ink)') + o + `<path d="M82 ${r1(y0 - h)}H288" stroke="var(--ink)" stroke-width="1.6" stroke-dasharray="4 4"/>` + teks(294, jepit(y0 - h + 5, 24, 98), `${tulis(Math.round(t))}\u00a0K`, 'style="font-size:15px;text-anchor:start"') + '</g>';
+      }).join('');
+      const samaE = E[0].v === E[1].v && E[0].v > 0, samaT = Math.abs(T[0] - T[1]) < 4 && E[0].v > 0, belum = getar && T[1] < 1000;
+      kata(belum ? 'Getaran molekul oksigen baru aktif di suhu sangat tinggi, di atas sekitar 1.000 K. Tambah energinya.' : samaT ? `Suhunya sama, tetapi oksigen menyimpan energi ${getar ? '7/3' : '5/3'} kali lebih banyak, karena punya ${f[1]} tempat.` : samaE ? `Energinya sama. Helium lebih panas karena energinya hanya dibagi ke 3 tempat, bukan ${f[1]}.` : 'Energi selalu terbagi rata ke semua tabung. Tinggi isinya menunjukkan suhu.', !belum && (samaT || samaE) ? 'ok' : ''); lapor(isi, {getar, samaE, samaT, T: T[1], E: E[0].v});
+    }
+    pilih(0); segar();
+  });
+  misi('kebebasan', {energi: k => !k.getar && k.samaE && k.E >= 1000, suhu: k => !k.getar && k.samaT, getar: k => k.getar === 1 && k.samaT && k.T > 1000});
 })();

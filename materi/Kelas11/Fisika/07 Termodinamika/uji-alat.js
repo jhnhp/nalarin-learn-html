@@ -6,4 +6,5 @@ module.exports = {
   'hukum-charles-dan-gay-lussac': {charles: `geser(0,327);await harap('bebas 327','dua');tombol('Torak dikunci');geser(0,177);await harap('dikunci 177','setengah');geser(0,97);geser(0,7);geser(0,-73);await harap('didinginkan','nol');`},
   'persamaan-keadaan-gas-ideal': {selam: `geser(0,200);geser(1,0);await harap('200 bar di permukaan','penuh');geser(1,10);await harap('200 bar, 10 m','sejam');geser(0,150);geser(1,20);await harap('150 bar, 20 m','hemat');`},
   'sistem-dan-hukum-ke-0': {sup: `geser(0,60);await harap('tanpa tutup','terbuka');tombol('Pasang tutup');await harap('ditutup','tertutup');tombol('Pasang busa');await harap('ditutup dan dibungkus','terisolasi');`},
+  'derajat-kebebasan-dan-energi-dalam': {kebebasan: `geser(0,1500);geser(1,1500);await harap('energi sama','energi');geser(1,2500);await harap('suhu sama','suhu');tombol('Oksigen panas');geser(1,3500);await harap('getaran aktif','getar');`},
 };
