@@ -1,5 +1,5 @@
 /* Alat bab Kalor. Bendanya render Blender, adegannya di contoh/blender/adegan_f11_kalor.py.
-   Pelajaran 1-4: sentuh, skala, skalamu, pemanas, joule.
+   Pelajaran 1-4: sentuh, skala, skalamu, pemanas, joule. Pelajaran 5-7: campur, logamx, kurva, esair.
    Warna: jingga benda panas dan kalor, biru benda dingin, ungu suhu akhir, hijau pertambahan ukuran. */
 (() => {
   const {el, tulis, buat, lapor, misi, bidang, geser, segmen, hasil, gerakkan, panahTepi} = Alat;
@@ -15,11 +15,12 @@
   const gambar = (n, x, y, w, h, a = '') => `<image href="${GAMBAR}${n}.webp" x="${r1(x)}" y="${r1(y)}" width="${r1(w)}" height="${r1(h)}" ${a}/>`;
   // kotak ke-k dari lembar gambar berisi beberapa kotak u × v yang berjajar
   const potong = (n, banyak, k, u, v, x, y, w, a = '') => `<svg x="${r1(x)}" y="${r1(y)}" width="${r1(w)}" height="${r1(w * v / u)}" viewBox="${k * u} 0 ${u} ${v}" ${a}><image href="${GAMBAR}${n}.webp" width="${u * banyak}" height="${v}"/></svg>`;
-  // grafik kecil: garis bantu, angka sumbu, dan fungsi X, Y untuk menaruh titiknya. tx dan ty = [awal, akhir, jarak angka]
+  // grafik kecil: garis bantu, angka sumbu, dan fungsi X, Y untuk menaruh titiknya. tx dan ty = [awal, akhir, jarak angka atau daftar angkanya]
+  const angkaSumbu = ([a, b, j]) => Array.isArray(j) ? j : [...Array(Math.floor((b - a) / j + 1e-9) + 1)].map((_, i) => a + i * j);
   const grafik = (x, y, w, h, tx, ty, nx, ny, fx = v => desimal(v), fy = v => desimal(v)) => {
     const X = v => r1(x + (v - tx[0]) / (tx[1] - tx[0]) * w), Y = v => r1(y + h - (v - ty[0]) / (ty[1] - ty[0]) * h); let o = '';
-    for(let v = ty[0]; v <= ty[1] + 1e-9; v += ty[2]) o += `<path d="M${x} ${Y(v)}h${w}" stroke="var(--line)"/>` + kecil(x - 7, Y(v) + 4.5, fy(v), 'end');
-    for(let v = tx[0]; v <= tx[1] + 1e-9; v += tx[2]) o += kecil(X(v), y + h + 17, fx(v));
+    for(const v of angkaSumbu(ty)) o += `<path d="M${x} ${Y(v)}h${w}" stroke="var(--line)"/>` + kecil(x - 7, Y(v) + 4.5, fy(v), 'end');
+    for(const v of angkaSumbu(tx)) o += kecil(X(v), y + h + 17, fx(v));
     return {X, Y, o: o + `<path d="M${x} ${y}V${y + h}H${x + w}" fill="none" stroke="var(--ink)" stroke-width="1.6"/>` + kecil(4, y - 11, ny, 'start') + kecil(x + w, y + h + 33, nx, 'end')};
   };
   const jalur = (g, P, w, a = '') => P.length > 1 ? `<path d="M${P.map(([p, q]) => g.X(p) + ' ' + g.Y(q)).join('L')}" fill="none" stroke="${w}" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round" ${a}/>` : '';
@@ -124,4 +125,87 @@
     segar();
   });
   misi('joule', {satu: k => k.T >= 1, hemat: k => k.T >= 1 && k.n <= 5, asli: k => k.m === 26 && Math.abs(k.h - 1.6) < 1e-9 && k.a === 6 && k.n === 20});
+
+  /* ---------- 5. asas Black: air panas dituang ke air dingin, lalu logam yang belum dikenal ---------- */
+  buat('campur', isi => {
+    const s = bidang(isi, 220, 'Air panas di tangki atas mengalir ke air dingin di bawahnya. Di sebelahnya, dua kotak yang luasnya menunjukkan kalor yang dilepas dan yang diterima. Angkanya ada di bawah gambar.'), k = kendali(isi);
+    const m1 = geser(k, 'Massa air panas', [100, 400, 50, 200], v => v + ' g', ulang), T1 = geser(k, 'Suhu air panas', [50, 100, 5, 90], v => v + ' °C', ulang), m2 = geser(k, 'Massa air dingin', [100, 400, 50, 300], v => v + ' g', ulang), T2 = geser(k, 'Suhu air dingin', [0, 40, 5, 15], v => v + ' °C', ulang);
+    let p = 0, q = 0, henti = () => {}; deret(isi, ['Campurkan', () => { henti(); p = q = 0; henti = gerakkan(3.4, t => { p = Math.min(1, t / 1.4); q = batas((t - 1.2) / 2.2, 0, 1); segar(); }, () => lapor(isi, {m: [m1.v, m2.v], T: akhir()})); }, 1], ['Ulangi', ulang]);
+    const angka = hasil(isi, ['Suhu akhir', 'Air panas turun', 'Air dingin naik']), kata = kabar(isi), akhir = () => (m1.v * T1.v + m2.v * T2.v) / (m1.v + m2.v), Y = T => 196 - 1.62 * T;
+    function segar(){
+      const T = akhir(), a = T1.v - (T1.v - T) * q, b = T2.v + (T - T2.v) * q, kotak = (x, y, w, h, c) => h > .3 ? `<rect x="${x}" y="${r1(y)}" width="${w}" height="${r1(h)}" fill="${c}"/>` : '', h1 = 48 * m1.v / 400 * (1 - p), ha = 58 * m1.v / 800 * p, hb = 58 * m2.v / 800;
+      let o = kotak(25, 80 - h1, 100, h1, rupa(T1.v / 100)) + (p && p < 1 ? `<path d="M75 105V${r1(194 - hb - ha)}" stroke="${rupa(T1.v / 100)}" stroke-width="5"/>` : '') + kotak(26, 194 - hb - ha, 98, ha, rupa(a / 100)) + kotak(26, 194 - hb, 98, hb, rupa(b / 100)) + gambar('statif', 0, 0, 150, 210) + gambar('tangki', 0, 12, 150, 96) + gambar('wadah', 10, 118, 130, 90);
+      if(p < 1) o += teks(75, 72, T1.v + ' °C') + teks(75, 188, desimal(b, 0) + ' °C'); else o += teks(75, 188, q < 1 ? '…' : (kira(T, 1) === '≈' ? '≈ ' : '') + desimal(T, 1) + ' °C');
+      // luas kotak = kapasitas kalor (lebar) x perubahan suhu (tinggi)
+      [0, 25, 50, 75, 100].forEach(v => { o += `<path d="M194 ${r1(Y(v))}H354" stroke="var(--line)"/>` + kecil(188, Y(v) + 4.5, v, 'end'); }); o += kecil(158, 20, 'suhu (°C)', 'start'); const w1 = 74 * m1.v / 400, w2 = 74 * m2.v / 400, c = 274;
+      o += `<rect x="${r1(c - w1)}" y="${r1(Y(T1.v))}" width="${r1(w1)}" height="${r1(Y(a) - Y(T1.v))}" fill="${J}" fill-opacity=".75"/><path d="M${r1(c - w1)} ${r1(Y(a))}H${c}" stroke="${J}" stroke-width="5"/><rect x="${c}" y="${r1(Y(b))}" width="${r1(w2)}" height="${r1(Y(T2.v) - Y(b))}" fill="${D}" fill-opacity=".75"/><path d="M${c} ${r1(Y(b))}h${r1(w2)}" stroke="${D}" stroke-width="5"/>`;
+      if(q === 1) o += `<path d="M194 ${r1(Y(T))}H354" stroke="${U}" stroke-width="2.6"/>`; o += kecil(c - 4, 214, 'panas', 'end', J) + kecil(c + 4, 214, 'dingin', 'start', D);
+      s.innerHTML = o; const Q = m1.v * 4.2 * (T1.v - T) / 1000; angka(q === 1 ? desimal(T, 1) + ' °C' : '?', q === 1 ? desimal(T1.v - T, 1) + ' °C' : '?', q === 1 ? desimal(T - T2.v, 1) + ' °C' : '?');
+      if(q === 1) kata(`Kedua kotak sama luas: kalor yang dilepas dan yang diterima sama-sama <b>${kira(Q, 1) === '≈' ? 'sekitar ' : ''}${desimal(Q, 1)} kJ</b>.`, 'ok'); else kata(p ? 'Air panas mendingin, air dingin menghangat …' : 'Tebak dulu suhu akhirnya, lalu tekan <b>Campurkan</b>.');
+    }
+    function ulang(){ henti(); p = q = 0; segar(); }
+    segar();
+  });
+  misi('campur', {tengah: k => k.m[0] === k.m[1], tiga: k => k.m[0] === 3 * k.m[1], mandi: k => Math.abs(k.T - 40) < .05});
+
+  buat('logamx', isi => {
+    const L = [['Aluminium', 900], ['Besi', 450], ['Tembaga', 390], ['Perak', 230]], C = [[1, .5], [3, .4], [0, .3]], suhu = (c, m) => (c * m * 100 + 840 * 20) / (c * m + 840); let n = 0, t = 0, pilih = -1, henti = () => {};
+    const tandai = segmen(isi, 'Pilih logam', ['Logam A', 'Logam B', 'Logam C'], i => { n = i; ulang(); }), s = bidang(isi, 220, 'Balok logam hitam tergantung di atas kalorimeter berisi air. Suhu akhirnya tertulis setelah logamnya dicelupkan.'); s.style.marginTop = '12px';
+    deret(isi, ['Celupkan', () => { henti(); t = 0; henti = gerakkan(3.2, q => { t = q / 3.2; segar(); }); }, 1], ['Angkat lagi', ulang]); const angka = hasil(isi, ['Massa logam', 'Air naik', 'Logam turun']);
+    isi.appendChild(el('<p style="margin:14px 0 8px;font-weight:600">Logam apa ini?</p>')); const jawab = segmen(isi, 'Nama logam', L.map(x => x[0]), i => { pilih = i; segar(); if(t === 1) lapor(isi, {n, benar: i === C[n][0]}); }), kata = kabar(isi);
+    function segar(){
+      const [i, m] = C[n], T = +suhu(L[i][1], m).toFixed(1), turun = batas(t / .3, 0, 1), q = batas((t - .3) / .7, 0, 1), e = 1 - (1 - q) ** 2, Tl = 100 - (100 - T) * e, Ta = 20 + (T - 20) * e, y = 34 + 108 * turun, air = 160 - 9 * turun;
+      let o = `<rect x="26" y="${r1(air)}" width="98" height="${r1(194 - air)}" fill="${AIR}" fill-opacity=".5"/><path d="M75 11V${r1(y + 4)}" stroke="#a98a55" stroke-width="2"/>` + gambar('logam-hitam', 53, y, 44, 50) + `<rect x="26" y="${r1(air)}" width="98" height="${r1(194 - air)}" fill="${AIR}" fill-opacity=".35"/>` + gambar('statif', 0, 0, 150, 210) + gambar('wadah', 10, 118, 130, 90) + teks(75, y + 34, 'ABC'[n], 'style="fill:#fff;stroke:none;font-size:16px"');
+      const baris = (y, w, a, b) => kecil(172, y, a, 'start') + teks(172, y + 24, b, `style="fill:${w};text-anchor:start;font-size:20px"`); o += baris(40, J, `Logam ${'ABC'[n]}, ${desimal(1000 * m)} g`, desimal(Tl, 1) + ' °C') + baris(108, D, 'Air, 200 g', desimal(Ta, 1) + ' °C') + kecil(172, 176, 'Kalor jenis air', 'start') + kecil(172, 194, '4.200 J/kg·°C', 'start', 'var(--ink)');
+      s.innerHTML = o; angka(desimal(m) + ' kg', t === 1 ? desimal(T - 20, 1) + ' °C' : '?', t === 1 ? desimal(100 - T, 1) + ' °C' : '?'); const Q = 840 * (T - 20);
+      if(t < 1) kata(t ? 'Tunggu sampai suhunya tidak berubah lagi …' : 'Tekan <b>Celupkan</b>, lalu baca suhunya.'); else if(pilih < 0) kata('Hitung dulu kalor yang diterima air, lalu cari kalor jenis logamnya.');
+      else if(pilih === i) kata(`Benar. Air menerima ${desimal(Q, 0)} J, dan ${desimal(Q, 0)} : (${desimal(m)} × ${desimal(100 - T, 1)}) ≈ <b>${L[i][1]}</b>.`, 'ok'); else kata(`Kalau ini ${L[pilih][0].toLowerCase()}, suhu akhirnya ${desimal(suhu(L[pilih][1], m), 1)} °C, bukan ${desimal(T, 1)} °C.`, 'no');
+    }
+    function ulang(){ henti(); t = 0; pilih = -1; jawab(-1); segar(); }
+    tandai(0); segar();
+  });
+  misi('logamx', {a: k => k.benar && k.n === 0, b: k => k.benar && k.n === 1, c: k => k.benar && k.n === 2});
+
+  /* ---------- 6. dari es sampai uap ---------- */
+  // gelas kimia terbelah 110 x 120: bagian dalamnya x + 14 sampai x + 96, dasarnya y + 112
+  const pelat = (x, y, daya) => gambar('pemanas', x, y, 130, 46) + `<rect x="${x + 60}" y="${y + 16}" width="60" height="15" rx="3" fill="#1f2a2a"/><text x="${x + 90}" y="${y + 28}" font-size="13" font-weight="700" text-anchor="middle" fill="#ffb765">${daya} W</text>`;
+  buat('kurva', isi => {
+    const s = bidang(isi, 336, 'Gelas berisi es di atas pelat pemanas, dan grafik suhunya terhadap waktu. Angkanya ada di bawah gambar.'), k = kendali(isi), g = grafik(46, 210, 298, 90, [0, 20, 5], [-20, 120, [0, 100]], 'waktu (menit)', 'suhu (°C)');
+    const t = geser(k, 'Waktu', [0, 20, .1, 0], v => desimal(v, 1) + ' menit', segar), P = geser(k, 'Daya pemanas', [250, 1000, 250, 250], v => tulis(v) + ' W', segar), angka = hasil(isi, ['Suhu', 'Wujud', 'Kalor yang masuk']), kata = kabar(isi);
+    // 100 g: es naik 20 °C, melebur, air naik 100 °C, menguap; semuanya dalam kJ
+    const Q = [4.2, 33.6, 42, 226.8], N = [0, 4.2, 37.8, 79.8, 306.6], keadaan = q => { if(q < N[1]) return [0, -20 + q / .21, 0]; if(q < N[2]) return [1, 0, (q - N[1]) / Q[1]]; if(q < N[3]) return [2, (q - N[2]) / .42, 0]; if(q < N[4]) return [3, 100, (q - N[3]) / Q[3]]; return [4, 100, 1]; };
+    let gelembung = 0, detik = 0;
+    function segar(){
+      const q = P.v * t.v * 60 / 1000, [i, T, f] = keadaan(q), es = i === 0 ? 1 : i === 1 ? 1 - f : 0, air = i === 0 ? 0 : i === 1 ? f : i === 2 ? 1 : i === 3 ? 1 - f : 0, x0 = 30, dasar = 134, h = 52 * air; gelembung = i === 3 ? 1 - f : 0;
+      let o = '<defs><filter id="kabut-kurva" x="-.4" y="-.4" width="1.8" height="1.8"><feGaussianBlur stdDeviation="4.5"/></filter></defs>' + g.o + pelat(20, 138, tulis(P.v)); if(h > .5) o += `<rect x="${x0 + 14}" y="${r1(dasar - h)}" width="82" height="${r1(h)}" fill="${i > 1 ? rupa(T / 100) : AIR}" fill-opacity=".5"/>`;
+      if(es) [[0, 0], [1, 0], [2, 0], [.5, 1], [1.5, 1]].forEach(([a, b], n) => { const u = 30 * Math.cbrt(es), y = Math.min(dasar - 14 - 25 * b, dasar - h - 6 + 14 * b * 0) - (h ? 2 : 0); o += potong('es-kotak', 4, n % 4, 40, 40, x0 + 29 + 26 * a - u * .6, y - u * .62, u * 1.25); });
+      o += '<g class="gelembung"></g>' + gambar('gelas-kimia', x0, 22, 110, 120);
+      const NAMA = ['es', 'es dan air', 'air', 'air dan uap', 'uap'], W = [D, U, D, U, J]; o += teks(256, 60, desimal(T, 0) + ' °C', 'style="font-size:34px"') + teks(256, 88, NAMA[i], warna(W[i], 'font-size:17px'));
+      const batasT = N.map(v => v * 1000 / P.v / 60), titik = [[0, -20], [batasT[1], 0], [batasT[2], 0], [batasT[3], 100], [batasT[4], 100]].filter(p => p[0] <= 20.001), ujung = keadaan(Math.min(P.v * 1.2, N[4])); if(batasT[4] > 20) titik.push([20, ujung[1]]);
+      const lewat = titik.filter(p => p[0] < t.v); if(t.v <= batasT[4]) lewat.push([t.v, T]); o += jalur(g, titik, SAMAR, 'stroke-opacity=".35"') + jalur(g, lewat, J) + bulat(g.X(Math.min(t.v, batasT[4])), g.Y(T), J, 6);
+      s.innerHTML = o; didih(detik); angka(desimal(T, 0) + ' °C', NAMA[i], desimal(Math.min(q, N[4]), 1) + ' kJ');
+      kata(['Es masih padat, dan suhunya naik.', `Es melebur. Suhunya <b>bertahan di 0 °C</b> walaupun kalor terus masuk.`, 'Semua es sudah menjadi air, dan suhunya naik lagi.', 'Air mendidih. Suhunya <b>bertahan di 100 °C</b>, sebesar apa pun dayanya.', 'Semua airnya sudah menjadi uap.'][i], i === 1 || i === 3 ? 'ok' : ''); lapor(isi, {i, f, t: t.v, q});
+    }
+    function didih(q){ detik = q; const e = s.querySelector('.gelembung'); if(!e) return; let o = ''; if(gelembung > .03){ const h = 52 * gelembung; for(let n = 0; n < 16; n++){ const a = (q * (.5 + .05 * (n % 5)) + n * .37) % 1; o += `<circle cx="${r1(48 + (n * 31) % 74 + 2 * Math.sin(6 * a + n))}" cy="${r1(132 - a * h)}" r="${r1((1.4 + 2.6 * a))}" fill="#fff" fill-opacity=".85"/>`; } o += '<g filter="url(#kabut-kurva)">'; for(let n = 0; n < 9; n++){ const a = (q * .3 + n / 9) % 1; o += `<circle cx="${r1(56 + 58 * ((n * .37) % 1) + 8 * Math.sin(4 * a + n))}" cy="${r1(128 - h - 108 * a)}" r="${r1(7 + 9 * a)}" fill="var(--muted)" fill-opacity="${(.42 * Math.sin(Math.PI * Math.min(1, a + .12))).toFixed(2)}"/>`; } o += '</g>'; } e.innerHTML = o; }
+    segar(); hidup(s, didih);
+  });
+  misi('kurva', {separuh: k => k.i === 1 && Math.abs(k.f - .5) < .06, cepat: k => k.i === 3 && k.t < 2, habis: k => k.i === 4});
+
+  /* ---------- 7. es dan air ---------- */
+  buat('esair', isi => {
+    const s = bidang(isi, 262, 'Gelas berisi campuran es dan air. Di bawahnya, satu batang menunjukkan kalor yang bisa dilepas air, dan satu batang lagi kalor yang dibutuhkan es.'), k = kendali(isi);
+    const e = geser(k, 'Massa es', [50, 400, 50, 100], v => v + ' g', segar), Te = geser(k, 'Suhu es', [-20, 0, 5, 0], v => desimal(v) + ' °C', segar), a = geser(k, 'Massa air', [100, 400, 50, 300], v => v + ' g', segar), Ta = geser(k, 'Suhu air', [5, 90, 5, 60], v => v + ' °C', segar), angka = hasil(isi, ['Suhu akhir', 'Es yang tersisa']), kata = kabar(isi);
+    function segar(){
+      const Qa = a.v * 4.2 * Ta.v / 1000, Q1 = e.v * 2.1 * -Te.v / 1000, Q2 = e.v * .336, beda = Qa - Q1 - Q2, sisa = beda >= -1e-9 ? 0 : (Q1 + Q2 - Qa) / .336, T = beda > 0 ? beda * 1000 / (4.2 * (e.v + a.v)) : 0, pas = Math.abs(beda) < 1e-9;
+      const cair = a.v + e.v - sisa, h = 78 * cair / 800, n = Math.ceil(sisa / 50 - 1e-9), x0 = 30, dasar = 124, skala = 322 / 180; let o = `<rect x="${x0 + 14}" y="${r1(dasar - h)}" width="82" height="${r1(h)}" fill="${rupa(T / 100)}" fill-opacity=".5"/>`;
+      for(let i = 0; i < n; i++){ const u = 27 * Math.cbrt(Math.min(1, sisa / 50 - i)), kol = i % 3, br = Math.floor(i / 3); o += potong('es-kotak', 4, i % 4, 40, 40, x0 + 29 + 26 * kol + (br % 2 ? 4 : -3) - u * .6, Math.max(20, dasar - h - 8 + 21 * br) - u * .6, u * 1.25); }
+      o += gambar('gelas-kimia', x0, 12, 110, 120) + teks(256, 62, desimal(T, 1) + ' °C', 'style="font-size:32px"') + teks(256, 90, sisa > .05 ? `sisa ${desimal(sisa, 0)} g es` : 'semua es meleleh', warna(sisa > .05 ? D : U, 'font-size:15px'));
+      o += kecil(18, 160, `Air bisa memberi ${desimal(Qa, 1)} kJ`, 'start', 'var(--ink)') + `<rect x="18" y="167" width="${r1(Qa * skala)}" height="20" rx="4" fill="${J}"/>` + kecil(18, 211, `Es butuh ${desimal(Q1 + Q2, 1)} kJ`, 'start', 'var(--ink)') + (Q1 ? `<rect x="18" y="218" width="${r1(Q1 * skala)}" height="20" rx="3" fill="${U}"/>` : '') + `<rect x="${r1(18 + Q1 * skala)}" y="218" width="${r1(Q2 * skala)}" height="20" rx="4" fill="${D}"/>`;
+      o += Q1 ? kecil(18, 256, 'naik ke 0 °C', 'start', U) + kecil(118, 256, 'meleleh', 'start', D) : kecil(18, 256, 'meleleh', 'start', D);
+      s.innerHTML = o; angka(desimal(T, 1) + ' °C', desimal(sisa, 0) + ' g');
+      kata(pas ? 'Kalornya <b>pas</b>: semua es meleleh, dan suhunya masih 0 °C.' : beda > 0 ? `Kalornya lebih dari cukup. Sisanya, ${desimal(beda, 1)} kJ, menghangatkan ${tulis(e.v + a.v)} g air dari 0 °C.` : `Kalornya kurang. Sebagian es tersisa, jadi suhunya <b>tetap 0 °C</b>.`, pas ? 'ok' : ''); lapor(isi, {sisa, T, pas});
+    }
+    segar();
+  });
+  misi('esair', {sisa: k => k.sisa > .5, pas: k => k.pas, sejuk: k => k.sisa === 0 && k.T >= 5 && k.T <= 10});
 })();

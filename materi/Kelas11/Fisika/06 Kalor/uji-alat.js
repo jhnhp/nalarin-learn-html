@@ -13,4 +13,14 @@ module.exports = {
   'percobaan-joule': {
     joule: `geser(0, 21); geser(1, 2); geser(2, .5); tombol('5 kali'); await tunggu(3800); await harap('5 kali', 'satu', 'hemat'); geser(0, 26); geser(1, 1.6); geser(2, 6); for(let i = 0; i < 4; i++){ tombol('5 kali'); await tunggu(3300); } await tunggu(500); await harap('angka Joule', 'asli');`,
   },
+  'kalorimeter-dan-asas-black': {
+    campur: `geser(0, 300); tombol('Campurkan'); await tunggu(4400); await harap('massa sama', 'tengah'); geser(2, 100); tombol('Campurkan'); await tunggu(4400); await harap('300 dan 100', 'tiga'); geser(0, 100); geser(1, 100); geser(2, 200); geser(3, 10); tombol('Campurkan'); await tunggu(4400); await harap('40 derajat', 'mandi');`,
+    logamx: `const sg = $$('.segmen'), pilih = (a, b) => sg[a].children[b].click(); for(const [i, j, m] of [[0, 1, 'a'], [1, 3, 'b'], [2, 0, 'c']]){ pilih(0, i); tombol('Celupkan'); await tunggu(3700); pilih(1, 2); pilih(1, j); await harap('logam ' + m, m); }`,
+  },
+  'perubahan-fase-dan-kalor-laten': {
+    kurva: `geser(1, 500); geser(0, .7); await harap('separuh', 'separuh'); geser(1, 1000); geser(0, 1.6); await harap('cepat', 'cepat'); geser(0, 6); await harap('habis', 'habis');`,
+  },
+  'campuran-es-air-dan-uap': {
+    esair: `geser(0, 300); await harap('300 g es', 'sisa'); geser(0, 100); geser(2, 100); geser(3, 80); await harap('pas', 'pas'); geser(0, 150); geser(2, 200); geser(3, 75); await harap('sejuk', 'sejuk');`,
+  },
 };
