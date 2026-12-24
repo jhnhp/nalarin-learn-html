@@ -1,5 +1,5 @@
 /* Alat bab Fluida, pelajaran 1-11: fluida diam dan fluida kental. Bendanya render Blender, adegannya di contoh/blender/adegan_f11_fluida.py.
-   paku, menyelam, sedotan, pipa-u, manometer, dongkrak, timbang, bak, dua-cairan, selaput. */
+   paku, menyelam, sedotan, pipa-u, manometer, dongkrak, timbang, bak, dua-cairan, selaput, kapiler. */
 (() => {
   const {el, tulis, buat, lapor, misi, bidang, geser, segmen, hasil, gerakkan, panahTepi, lapis} = Alat;
   const GAMBAR = document.currentScript.src.replace(/alat\/[^/]*$/, 'gambar/'), D = 'var(--w-d)', J = 'var(--w-j)', H = 'var(--w-s)', SAMAR = 'var(--muted)', BURUK = 'var(--bad)', TINTA = 'var(--ink)', AIR = '#4fa6d8', G = 10, P0 = 1e5;
@@ -219,5 +219,32 @@
     }
     segar();
   });
-  misi('selaput', {diam: k => k.diam && k.L === 5, lebar: k => k.diam && k.lebar, titik: k => k.n >= 3});
+  misi('selaput', {diam: k => k.diam && k.L === 5, lebar: k => k.diam && k.lebar, titik: k => k.n >= 3});  /* ---------- 10. pipa kapiler: muka cairan di cawan y = 206, 1 cm = 14 satuan; setengah lebar pipa di gambar 4 + 10 r (r dalam mm), jadi pipanya diperbesar ---------- */
+  buat('kapiler', isi => {
+    const Z = [['Air', 'air', 1000, .072, 0, BIRU, 'kaca'], ['Alkohol', 'alkohol', 800, .022, 0, '#e77fb0', 'kaca'], ['Raksa', 'raksa', 13600, .465, 140, RAKSA, 'kaca'], ['Air+lilin', 'air', 1000, .072, 107, BIRU, 'lilin']], coba = Z.map(() => new Set()); let j = 0, y = 0, henti = null;
+    const pilih = segmen(isi, 'Cairan', Z.map(z => z[0]), i => { j = i; gerak(); }), s = bidang(isi, 300, 'Pipa kapiler di dalam cawan berisi cairan di sebelah penggaris, dan kaca pembesar yang memperlihatkan bentuk permukaan cairannya'), [, atas] = lapis(s, gambar('cawan', 0, 0, 200, 300)), [, lensa] = lapis(s, ''), [, depan] = lapis(s, gambar('lup', 206, 22, 150, 200)); s.style.marginTop = '12px';
+    const k = kendali(isi), r = geser(k, 'Jari-jari pipa', [.12, 1.2, .06, .6], v => desimal(v, 2) + ' mm', gerak), angka = hasil(isi, ['Kenaikan h', 'r × h (mm·cm)']), kata = kabar(isi), rh = () => { const [, , rho, g, q] = Z[j]; return 2 * g * Math.cos(q * Math.PI / 180) / (rho * G) * 1e5; }, tinggi = () => rh() / r.v;
+    function gerak(){ if(!r) return; if(henti) henti(); const dari = y, ke = 206 - 14 * tinggi(); henti = gerakkan(.9, t => { y = dari + (ke - dari) * (1 - (1 - t / .9) ** 3); segar(); }, () => { y = ke; coba[j].add(r.v); segar(true); }); }
+    // cairan di dalam pipa: tengah permukaannya di yt, dindingnya di c - w dan c + w, sampai kedalaman yb
+    const isiPipa = (c, w, yt, yb, q, warnanya) => { const cos = Math.cos(q * Math.PI / 180), lekuk = w * (1 - Math.sin(q * Math.PI / 180)) / Math.abs(cos), R = r1(w / Math.abs(cos)), tepi = r1(yt - Math.sign(cos) * lekuk), busur = `M${r1(c - w)} ${tepi}A${R} ${R} 0 0 ${cos > 0 ? 0 : 1} ${r1(c + w)} ${tepi}`; return [`<path d="${busur}V${yb}H${r1(c - w)}Z" fill="${warnanya}" fill-opacity=".72"/>` + garis(busur, warnanya, 2.2), tepi]; };
+    function segar(tiba){
+      const [, nama, , , q, w, dinding] = Z[j], h = (206 - y) / 14, l = 4 + 10 * r.v, a = 80 - l, b = 80 + l, naik = q < 90, lilin = dinding === 'lilin';
+      let o = kotak(24.5, 206, a - 29.5, 70, w, 'fill-opacity=".45"') + kotak(b + 5, 206, 130.5 - b, 70, w, 'fill-opacity=".45"') + kotak(a - 5, 270, b - a + 10, 6, w, 'fill-opacity=".45"') + garis(`M24.5 206H${r1(a - 5)}M${r1(b + 5)} 206H135.5`, w, 2.2);
+      o += isiPipa(80, l, y, 270, q, w)[0] + [a - 5, b].map(x => kotak(x, 22, 5, 248, lilin ? '#efd890' : '#cfe8f2', 'fill-opacity=".85" stroke="#7da9bd" stroke-width="1"')).join('');
+      for(let c = -4; c <= 12; c++) o += garis(`M150 ${206 - 14 * c}h${c % 5 ? 6 : 10}`, '#4a3714', c % 5 ? 1.2 : 2);
+      for(const c of [0, 5, 10]) o += `<text x="167" y="${210.5 - 14 * c}" font-size="13" font-weight="700" text-anchor="middle" fill="#4a3714">${c}</text>`;
+      const xp = b > 90 ? 122 : 114; if(Math.abs(h) > .3) o += garis(`M${r1(b + 7)} ${r1(y)}H150`, D, 1.6, 'stroke-dasharray="4 3"'); if(Math.abs(h) > .8) o += panahTepi(xp, 206, xp, y, D, 4.5);
+      atas.innerHTML = o + `<circle cx="80" cy="${r1(y)}" r="${r1(l + 9)}" fill="none" stroke="${TINTA}" stroke-width="1.6"/>`;
+      // isi kaca pembesar: pusat (276, 92), jari-jari 60
+      const [air, tepi] = isiPipa(276, 34, naik ? 109 : lilin ? 89 : 84, 160, q, w), cx = lilin ? 307 : 310, u = q * Math.PI / 180, m = [250, tepi + (naik ? 17 : 13)], la = naik ? 27 : lilin ? 13 : 10, lk = naik ? 11 : lilin ? 15 : 20;
+      let p = '<clipPath id="lensa-kapiler"><circle cx="276" cy="92" r="60"/></clipPath><g clip-path="url(#lensa-kapiler)">' + kotak(212, 28, 128, 128, 'var(--surface)') + air + [230, 310].map(x => kotak(x, 28, 12, 128, '#cfe8f2', 'fill-opacity=".9" stroke="#7da9bd" stroke-width="1.4"')).join('') + (lilin ? kotak(242, 28, 3, 128, '#e2b93f') + kotak(307, 28, 3, 128, '#e2b93f') : '');
+      p += garis(`M${cx} ${tepi}l${r1(-30 * Math.sin(u))} ${r1(30 * Math.cos(u))}`, TINTA, 2, 'stroke-dasharray="5 3"') + (q ? garis(`M${cx} ${r1(tepi + 15)}A15 15 0 0 1 ${r1(cx - 15 * Math.sin(u))} ${r1(tepi + 15 * Math.cos(u))}`, TINTA, 2) + teks(cx - 21, tepi + 26, 'θ', 'style="font-size:15px"') : '');
+      lensa.innerHTML = p + panahTepi(m[0], m[1], m[0] - la, m[1], D, 4.5) + panahTepi(m[0], m[1], m[0] + lk, m[1] + lk, J, 4.5) + `<circle cx="${m[0]}" cy="${r1(m[1])}" r="4.5" fill="var(--ink)" stroke="var(--surface)" stroke-width="1.5"/></g>`;
+      depan.innerHTML = garis(`M${r1(80 + l + 9)} ${r1(y)}L213 ${r1(92 + Math.max(-14, Math.min(26, (y - 92) * .2)))}`, SAMAR, 1.4, 'stroke-dasharray="2 4"') + teks(204, 186, 'adhesi', warna(D, 'font-size:13px;text-anchor:start')) + teks(204, 206, 'kohesi', warna(J, 'font-size:13px;text-anchor:start')) + teks(204, 232, 'θ = ' + q + '°', 'style="text-anchor:start"') + teks(204, 256, 'meniskus ' + (naik ? 'cekung' : 'cembung'), 'style="font-size:13px;text-anchor:start"');
+      angka(desimal(tinggi(), 1) + ' cm', desimal(rh(), 2)); const n = coba[j].size, H = desimal(Math.abs(tinggi()), 1);
+      kata(`<b>${naik ? 'Naik' : 'Turun'} ${H} cm.</b> ` + (n >= 3 && tiba ? `Hasil r × h selalu ${desimal(rh(), 2)}. Pipa dua kali lebih sempit, ${naik ? 'naiknya' : 'turunnya'} dua kali lipat.` : naik ? `Adhesi ${nama} ke kaca lebih kuat daripada kohesinya, jadi tepinya tertarik naik.` : `Kohesi ${nama} lebih kuat daripada adhesinya ke ${dinding}, jadi ${nama} menjauhi dindingnya.`), naik ? 'ok' : ''); lapor(isi, {j, h: tiba ? tinggi() : null, n});
+    }
+    pilih(0); y = 206 - 14 * tinggi(); coba[0].add(r.v); segar(true);
+  });
+  misi('kapiler', {tinggi: k => k.j === 0 && k.h !== null && Math.abs(k.h - 8) < .01, turun: k => k.j === 3 && k.h !== null, tetap: k => k.n >= 3});
 })();
