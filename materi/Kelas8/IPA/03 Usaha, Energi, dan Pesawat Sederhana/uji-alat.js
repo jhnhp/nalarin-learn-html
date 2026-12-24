@@ -12,4 +12,6 @@ module.exports = {
   'konsep-daya-efisiensi': {
     tangga: `tombol('Naik');${usai}geser(1,10);tombol('Naik');${usai}await harap('30 s dan 10 s','sama');geser(0,50);geser(1,30);tombol('Naik');${usai}await harap('50 kg, 6 m, 30 s','seratus');geser(1,4);tombol('Naik');${usai}await harap('50 kg, 6 m, 4 s','kuda');`,
     kincir: `geser(0,40);await harap('air 20 kg menjadi 40 kg','debit');tombol('Poros diminyaki');await harap('poros diminyaki','minyak');geser(1,3);await harap('90 lampu','lampu');`},
+  'prinsip-pesawat-sederhana': {
+    tukar: `tombol('Tarik');${usai}await harap('250 N, 1 m','kurang');geser(0,100);geser(1,5);tombol('Tarik');${usai}await harap('100 N, 5 m','rak');geser(0,250);geser(1,4);tombol('Dengan gesekan');tombol('Tarik');${usai}await harap('gesekan, 250 N','gesek');`},
 };
