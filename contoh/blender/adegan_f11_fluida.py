@@ -175,6 +175,25 @@ def f11f_selang_tukang():
         for j in range(18): kubus((.64, .3, .22), (-6 + .68 * j + .34 * (i % 2), 6.4, .12 + .24 * i + .3), b, .02)
     _semak(-12, 9, 1.6); _semak(12.5, 9, 1.5); _belakang(15, 4); _siang((.45, .7, -.8), 3.2); kamera((0, -12.6, 3.5), (0, 0, 2.25), 33); return dict(terang=.05)
 
+def _svg(x, y, H=300, L=360): return (x - L / 2) / 10, (H / 2 - y) / 10   # letak di SVG menjadi x dan z di Blender
+def _tabung_u(xa, xb, atas_a, atas_b, y0, r=1.7):
+    """Pipa kaca berbentuk U: kaki di xa dan xb, tengah lengkungnya di y0 (satuan SVG)."""
+    R = (xb - xa) / 20; c, z = _svg((xa + xb) / 2, y0); P = [(c - R, 0, _svg(0, atas_a)[1]), (c - R, 0, z)] + [(c - R * cos(q), 0, z - R * sin(q)) for q in [pi * i / 24 for i in range(1, 24)]] + [(c + R, 0, z), (c + R, 0, _svg(0, atas_b)[1])]
+    return pipa(P, r, kaca_jernih('kaca pipa u', '#8fb4c6', .85, .04, 1.7), jenis='POLY', sisi=16, isi=False)
+def f11f_pipa_u():
+    """Pipa U kosong di penyangga kayu, 360 x 300 tembus: kaki di x = 125 dan 235, tengah lengkung y = 205, jari-jari kaca 17. Cairannya digambar kode di bawahnya."""
+    _tabung_u(125, 235, 24, 24, 205); k = kayu('kayu penyangga', '#c98d55', '#8f5f36', .5, 'X'); kubus((21, 4, 1.3), (0, .5, _svg(0, 287)[1]), k, .15); t = kayu('kayu tegak', '#c98d55', '#8f5f36', .5, 'Z'); kubus((1.5, .8, 26), (0, 2.6, _svg(0, 157)[1]), t, .12)
+    for y in (70, 160): kubus((12.4, .7, 1.0), (0, 2.2, _svg(0, y)[1]), k, .1); [kubus((.9, 3.0, 1.0), (x + s * 2.15, .9, _svg(0, y)[1]), k, .1) for x in (-5.5, 5.5) for s in (-1, 1)]
+    _cahaya_gambar(2.4); kamera_datar(36, 0); return dict(tembus=True, terang=.05)
+def f11f_manometer():
+    """Manometer raksa kosong tersambung ke tabung gas, 360 x 300 tembus: kaki di x = 175 dan 275, tengah lengkung y = 218; kaki kanan terbuka."""
+    _tabung_u(175, 275, 42, 30, 218); x, z = _svg(62, 0)[0], _svg(0, 285)[1]; m = mat('tabung gas', '#2f8f6f', .3, lapis=.7); k = kayu('kayu penyangga', '#c98d55', '#8f5f36', .5, 'X'); kubus((21, 4, 1.3), (4.5, .5, _svg(0, 291)[1]), k, .15); t = kayu('kayu tegak', '#c98d55', '#8f5f36', .5, 'Z'); kubus((1.5, .8, 26), (4.5, 2.6, _svg(0, 160)[1]), t, .12)
+    for y in (80, 182): kubus((11.4, .7, 1.0), (4.5, 2.2, _svg(0, y)[1]), k, .1); [kubus((.9, 3.0, 1.0), (4.5 + xx + s * 2.15, .9, _svg(0, y)[1]), k, .1) for xx in (-5, 5) for s in (-1, 1)]
+    bubut([(0, 0), (3.6, 0), (4.0, .4), (4.0, 13), (3.4, 14.6), (1.6, 15.6), (1.1, 15.8), (1.1, 16.6), (0, 16.6)], m, (x, 0, z), seg=64); silinder(4.06, 1.5, (x, 0, z + 5.6), mat('pita tabung', '#f4efe2', .5), .05); h = mat('krom', '#c9ced8', .2, logam=1); silinder(1.0, 1.4, (x, 0, z + 16.4), h, .1); silinder(1.9, .5, (x, 0, z + 18.6), mat('keran gas', '#d6322b', .4, lapis=.5), .1); silinder(.35, 1.2, (x, 0, z + 17.6), h)
+    # selang dari tabung gas ke ujung kaki kiri
+    xa, za = _svg(175, 42); pipa([(x + .9, 0, z + 17.1), (x + 2.6, 0, z + 17.1), (x + 4.4, 0, z + 18.2), (x + 5.4, 0, za + 2.2), (xa - 2.2, 0, za + 3.0), (xa - .2, 0, za + 2.8), (xa, 0, za + 1.2), (xa, 0, za - .4)], .62, mat('selang gas', '#d9893a', .5, lapis=.3)); silinder(1.75, 1.3, (xa, 0, za - .7), mat('sumbat karet', '#4a4038', .8), .15)
+    _cahaya_gambar(2.4); kamera_datar(36, 0); return dict(tembus=True, terang=.05)
+
 # ---------- pelajaran 6: hukum Pascal ----------
 def cincin_datar_(x, y, z, r, m): return pipa([(x + r * cos(2 * pi * i / 20), y, z + r * sin(2 * pi * i / 20)) for i in range(20)], .03, m, siklik=True)
 def _dongkrak(x, y, t):
