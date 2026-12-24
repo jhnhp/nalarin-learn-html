@@ -1352,7 +1352,7 @@ def _butir_bulat(x, z, r, w, b=1, m=None, lonjong=.16):
     for p in T: k = 1 + lonjong * noise.noise(p * 1.1 + o) * 1.5 + .05 * noise.noise(p * 2.6 + o) + .012 * noise.fractal(p * 7 + o, 1, 2, 3); q = M @ (p * k); V.append((x + r * q.x, r * .85 * q.y, z + r * q.z)); W.append(_aduk(_aduk(C[0], C[1], .5 + 1.2 * noise.fractal(p * 1.5 + o, 1, 2, 4)), C[2], max(0, 1.6 * noise.fractal(p * 3.4 + o, 1, 2, 4)))[:3])
     return _jala_np('butir pasir', V, F, W, m)
 def t8_butir_tanah():
-    """Tanah diperbesar, 36 x 24 satuan (SVG 360 x 240, sama dengan isi-tanah.svg), miring 0. Butirnya di y 0-200, semuanya utuh, dan ruang udaranya tembus; y 200-240 kosong untuk batang persen. Titik untuk label ditulis di rancangan.md."""
+    """Tanah diperbesar, 36 x 27 satuan (SVG 360 x 270, sama dengan isi-tanah.svg), miring 0. Butirnya di y 26-226, semuanya utuh, dan ruang udaranya tembus. Kosong: y 0-26 untuk nama, y 226-270 untuk batang persen. Titik untuk label: daun (21, 45), butir krem (170, 58), butir cokelat (131, 36), selaput air (208, 43), ruang udara (292, 62)."""
     a = _acak(21); J = _halus3([(-17.4, 0, 5.6), (-11.5, 0, 4.2), (-5.6, 0, .9), (.8, 0, 1.6), (6.4, 0, -1.4), (10.6, 0, -5.6), (15.4, 0, -8.6)], 14); jr = lambda x, z: min(math.hypot(p.x - x, p.z - z) for p in J[::3]); B = lambda s: lambda x, z, r: abs(x) + r < 17.75 and abs(z) + r < 9.75 and jr(x, z) > r + s
     R = [3.5, 3.25, 3.0, 2.85, 2.7, 2.6, 2.45, 2.3, 2.1, 1.9]; P = _tabur(R, a, (-17, 17, -9, 9), [], .26, 9000, B(.6)); os = _tabur([1.75, 1.6, 1.5, 1.35, 1.2], a, (-16, 16, -8.2, 8.2), P, .14, 9000, B(.5)); kc = _tabur(sorted([a.uniform(.34, 1.10) for _ in range(74)], reverse=True), a, (-17.4, 17.4, -9.5, 9.5), P + os, .04, 1500, B(.40))
     m = _mw('butir pasir besar', .40, .35, .12, benjol=.25, frek=3.6, jarak=.05, bintik=.10, frek2=4); pal = [('#e0c48c', '#f0dcb0', '#c39f63'), ('#d9b97f', '#ecd3a2', '#b98f58'), ('#e8d3a6', '#f5e8c8', '#cdb07a'), ('#cfa878', '#e4c598', '#a97e50')]
@@ -1364,7 +1364,7 @@ def t8_butir_tanah():
         for s in (-1, 1): p = J[i]; d = (J[i + 1] - J[i - 1]).normalized(); q = Vector((-d.z, 0, d.x)) * s; e = (q + d * a.uniform(-.5, .7)).normalized(); l = a.uniform(.5, 1.25); S.append(([tuple(p), tuple(p + e * l * .5 + d * a.uniform(-.1, .1)), tuple(p + e * l + d * a.uniform(-.25, .25))], [.05, .04, .022], warna('#e6d3a4'), warna('#efe0b8')))
     _pembuluh(S, _mw('akar diperbesar', .6, .1, .2, benjol=.2, frek=5, jarak=.03), 12)
     G = [(x, z, r * .98) for x, z, r in P + kc + os]; _air_kapiler(G, .27, .14, (-17.95, 17.95, -9.95, 9.95), .04, .9, .5, mat('air tanah', '#4fa6e6', .06, lapis=1, alfa=.88, pijar=.06))
-    _terang(2.7); lampu((-14, -18, 14), 1500, 9, '#fff3e2', (0, 0, 0)); kamera_datar(36, 0, (0, 0, -2)); return dict(tembus=True, terang=.06)
+    _terang(2.7); lampu((-14, -18, 14), 1500, 9, '#fff3e2', (0, 0, 0)); kamera_datar(36, 0, (0, 0, -.9)); return dict(tembus=True, terang=.06)
 def _serpih_organik(x, z, r, b=1):
     """Sisa daun yang membusuk: potongan daun cokelat gelap bertulang, tepinya sobek dan berlubang."""
     a = _acak(b); q0 = a.uniform(-.7, .7); e = Vector((cos(q0), 0, sin(q0))); f = Vector((-sin(q0), 0, cos(q0))); C = [warna(c) for c in ('#2f2219', '#4a3324', '#7a5636', '#1f1610')]; L, H = r * 1.12, r * .80; lb = [(a.uniform(-.6, .6), a.choice((-1, 1)) * a.uniform(.3, .55), a.uniform(.09, .17)) for _ in range(3)]; V, W, F, id_ = [], [], [], {}; nu, nv = 110, 70
