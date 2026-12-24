@@ -15,11 +15,13 @@
   // sederet pilihan dengan namanya di kiri, atau di atasnya kalau layarnya sempit
   const pilihan = (isi, nama, daftar, pilih, atas = 0) => { const d = el(`<div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:${atas}px"><span style="font-size:15px;font-weight:600">${nama}</span></div>`); isi.appendChild(d); return segmen(d, nama, daftar, pilih); };
   const utuh = t => String(t).replace(/ /g, '&nbsp;'), n1 = v => v.toFixed(1), jepit = (a, x, b) => Math.max(a, Math.min(b, x)), mulus = t => t * t * (3 - 2 * t), atur = (e, a) => { for(const k in a) e.setAttribute(k, a[k]); };
+  // gerakan air yang berulang dimatikan kalau perangkatnya meminta sedikit gerakan
+  const GERAK = !matchMedia('(prefers-reduced-motion: reduce)').matches;
   const acak = benih => () => { benih = (benih * 16807) % 2147483647; return benih / 2147483647; };
-  const catatan = (isi, kepala, banyak = 4) => { const t = el(`<div class="tabel" style="margin-top:14px;display:none"><table style="width:100%;font-size:14.5px"><thead><tr>${kepala.map(k => `<th>${k}</th>`).join('')}</tr></thead><tbody></tbody></table></div>`), b = t.querySelector('tbody'); isi.appendChild(t); return r => { t.style.display = r.length ? '' : 'none'; b.innerHTML = r.slice(-banyak).reverse().map(k => `<tr>${k.map(x => `<td>${utuh(x)}</td>`).join('')}</tr>`).join(''); }; };
+  const catatan = (isi, kepala, banyak = 4) => { const t = el(`<div class="tabel" style="margin-top:14px;display:none"><table style="width:100%;font-size:14.5px;border-collapse:collapse"><thead><tr>${kepala.map(k => `<th>${k}</th>`).join('')}</tr></thead><tbody></tbody></table></div>`), b = t.querySelector('tbody'); isi.appendChild(t); return r => { t.style.display = r.length ? '' : 'none'; b.innerHTML = r.slice(-banyak).reverse().map(k => `<tr>${k.map(x => `<td>${utuh(x)}</td>`).join('')}</tr>`).join(''); }; };
 
   // tombol yang mati terlihat redup; kalau matinya hanya sekejap selama gerakan pendek, tampilannya tidak berkedip
-  document.head.appendChild(el('<style>.baru .alat .btn:disabled{opacity:.42;cursor:default;transition:opacity .2s .45s}</style>'));
+  document.head.appendChild(el('<style>.baru .alat .btn:disabled{opacity:.42;cursor:default;transition:opacity .2s .45s}.baru .alat .segmen.rapat button{padding:8px}.baru .alat .tabel :is(th,td){padding:7px 5px}</style>'));
 
   /* ---------- 1. paku: gaya yang sama dibagi ke sedikit atau banyak ujung ---------- */
   buat('paku', isi => {
@@ -61,11 +63,52 @@
         else { pecah = true; const u = t - habis, jarak = 228 - yAkhir, T = Math.sqrt(jarak / 900), y = u < T ? yAkhir + 900 * u * u : 228 - Math.abs(Math.sin((u - T) * 17)) * 7 * Math.exp(-(u - T) * 9); lukis({ledak: u, y}); } }, () => { if(rusak) pecah = true; tuntas(P); }); };
     const tuntas = P => { const n = N[i], F = buku * 10, f = F / n; kunci(false); if(buku){ if(!data.some(d => d.n === n && d.buku === buku)) data.push({n, buku, F, P, pecah}); if(pecah) jebol = Math.min(jebol, P), pernah.add(n); else tahan = Math.max(tahan, P); }
       if(pecah && n === 1 && buku === 1) jejak.satu = true; if(!pecah && buku === 6) jejak.utuh = true; if(pecah && n === 9 && buku === 3) jejak.batas = true; lukis(pecah ? {y: 228} : {});
-      const batas = tahan && pernah.size > 1 ? ` Sejauh ini balonnya tahan sampai ${utuh(tulis(tahan) + ' Pa')} dan pecah di ${utuh(tulis(jebol) + ' Pa')}, berapa pun jumlah pakunya.` : '';
-      if(!buku) kata(`Belum ada buku di atas ${n === 1 ? 'papannya' : n + ' paku ini'}.`); else if(pecah) kata((n === 1 ? `<b>Pecah.</b> Satu ujung paku menanggung ${utuh(F + ' N')} sendirian, jadi tekanannya ${utuh(tulis(P) + ' Pa')}.` : `<b>Pecah.</b> ${utuh(F + ' N')} terbagi ke ${n} ujung, tetapi setiap ujung masih menekan ${utuh(tulisN(f))}. Tekanannya ${utuh(tulis(P) + ' Pa')}.`) + batas, 'no');
+      const batas = tahan && pernah.size > 1 ? `<b>Pecah.</b> Setiap ujung menekan ${utuh(tulisN(f))}. Sejauh ini balonnya tahan sampai ${utuh(tulis(tahan) + ' Pa')} dan pecah di ${utuh(tulis(jebol) + ' Pa')}, berapa pun jumlah pakunya.` : '';
+      if(!buku) kata(`Belum ada buku di atas ${n === 1 ? 'papannya' : n + ' paku ini'}.`); else if(pecah) kata(batas || (n === 1 ? `<b>Pecah.</b> Satu ujung paku menanggung ${utuh(F + ' N')} sendirian, jadi tekanannya ${utuh(tulis(P) + ' Pa')}.` : `<b>Pecah.</b> ${utuh(F + ' N')} terbagi ke ${n} ujung, tetapi setiap ujung masih menekan ${utuh(tulisN(f))}. Tekanannya ${utuh(tulis(P) + ' Pa')}.`), 'no');
       else kata(`<b>Masih utuh.</b> ${utuh(F + ' N')} terbagi ke ${n} ujung, jadi setiap ujung hanya menekan ${utuh(tulisN(f))}.${buku === 6 ? ' Bukunya sudah habis dan balonnya tidak pecah.' : ''}`, 'ok');
       tabel(data.map(d => [d.n, d.F + ' N', tulis(d.P) + ' Pa', d.pecah ? 'pecah' : 'utuh'])); lapor(isi, {...jejak}); };
     baru();
   });
   misi('paku', {satu: k => k.satu, utuh: k => k.utuh, batas: k => k.batas});
+
+  /* ---------- 2. botol: tiga lubang di kedalaman yang berbeda ---------- */
+  buat('botol', isi => {
+    // tinggi lubang dari dasar botol (cm). 1 cm = 7 satuan, mulut corongnya di x = MULUT, dan airnya jatuh di permukaan meja, y = MEJA
+    const LUBANG = [20, 12, 4], NAMA = ['atas', 'tengah', 'bawah'], CM = 7, MULUT = 88, MEJA = 310, PENUH = 24; const buka = [false, false, false], jejak = {}; let pernah = false, terakhir = '';
+    const pilih = el(`<div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px"><span style="font-size:15px;font-weight:600">Buka lubang</span><span class="segmen rapat" role="group" aria-label="Lubang yang dibuka">${[...NAMA, 'semua'].map(n => `<button type="button" aria-pressed="false">${n}</button>`).join('')}</span></div>`), saklar = [...pilih.querySelectorAll('button')]; isi.appendChild(pilih);
+    const s = bidang(isi, 340, 'Botol bening berisi air dengan tiga lubang di sisi kanannya, berdiri di meja berpenggaris.'); atur(s, {style: s.getAttribute('style') + ';margin-top:8px;border-radius:0 0 12px 12px'});
+    const [bawah, atas] = lapis(s, ''), k = kendali(isi), gH = geser(k, 'Tinggi air di botol', [6, PENUH, 2, PENUH], v => v + ' cm', () => { terakhir = 'air'; segar(); }), gS = geser(k, 'Balok ganjal', [0, 4, 1, 0], v => v ? `${v} buah, ${3 * v} cm` : 'tidak ada', () => { terakhir = 'ganjal'; segar(); });
+    const kata = kabar(isi), t = el('<div class="tabel" style="margin-top:14px"><table style="width:100%;font-size:14.5px;border-collapse:collapse"></table></div>'); isi.appendChild(t);
+    const tukar = i => { terakhir = 'lubang'; if(i === 3){ const v = !buka.every(Boolean); buka.fill(v); } else buka[i] = !buka[i]; segar(); }; saklar.forEach((b, i) => { b.onclick = () => tukar(i); });
+    // g = 10 m/s²; h kedalaman lubang, a tinggi jatuhnya (cm). Lintasannya parabola: turun x² / 4h untuk setiap jarak mendatar x
+    const hitung = () => { const H = gH.v, S = 3 * gS.v; return LUBANG.map((y, i) => { const h = H - y, a = y + S, alir = buka[i] && h > 0; return {i, h, a, alir, kering: buka[i] && h <= 0, P: 100 * h, v: Math.sqrt(.2 * Math.max(0, h)), x: 2 * Math.sqrt(Math.max(0, h) * a), y: MEJA - a * CM}; }); };
+    const alirkan = (panjang, laju) => GERAK ? `<animate attributeName="stroke-dashoffset" from="${panjang}" to="0" dur="${(panjang / laju).toFixed(2)}s" repeatCount="indefinite"/>` : '';
+    const pancuran = ({x, y, v}) => { const x1 = MULUT + x * CM, d = `M${MULUT - 1} ${y}Q${n1(MULUT + x * CM / 2)} ${y} ${n1(x1)} ${MEJA - 2}`;
+      return `<g fill="none" stroke-linecap="round"><path d="${d}" stroke="#2f86c4" stroke-width="6.4" opacity=".38"/><path d="${d}" stroke="#74c6f0" stroke-width="4.8"/><path d="${d}" stroke="#eefaff" stroke-width="1.8" stroke-dasharray="13 9 5 12 9 12">${alirkan(60, 55 + 70 * v)}</path></g><ellipse cx="${n1(x1 + 2)}" cy="${MEJA - 1.5}" rx="13" ry="2.6" fill="#9ed8f5"/>` +
+        (GERAK ? [[-10, -13, .5, 0], [9, -15, .62, .2], [15, -8, .46, .33], [-5, -9, .55, .4]].map(([dx, dy, lama, mulai]) => `<circle r="1.9" fill="#74c6f0"><animateMotion path="M${n1(x1)} ${MEJA - 3}q${n1(dx / 2)} ${dy * 2} ${dx} 0" dur="${lama}s" begin="-${mulai}s" repeatCount="indefinite"/></circle>`).join('') : ''); };
+    const segar = () => { const H = gH.v, n = gS.v, S = 3 * n, A = MEJA - S * CM, yA = A - H * CM, d = hitung(), alir = d.filter(q => q.alir), T = A - 182, ada = alir.length > 0;
+      saklar.forEach((b, i) => b.setAttribute('aria-pressed', i === 3 ? buka.every(Boolean) : buka[i]));
+      bawah.innerHTML = `<svg x="0" y="${MEJA}" width="360" height="30" viewBox="109 200 82 19" preserveAspectRatio="none"><image href="${GAMBAR}botol-lubang.webp" width="200" height="220"/></svg>` + Array.from({length: n}, (_, j) => potong('botol-lubang', 200, 220, 108, 199, 84, 21, 4, MEJA - 21 * (j + 1))).join('') +
+        `<path d="M8.6 ${yA}V${A - 7}Q8.6 ${A - 1} 15 ${A - 1}H77Q83.4 ${A - 1} 83.4 ${A - 7}V${yA}Z" fill="#5fb4e4" opacity=".62"/>` + (ada ? `<path d="M46 ${T - 10}V${yA}" stroke="#74c6f0" stroke-width="5"/><path d="M46 ${T - 10}V${yA}" stroke="#eefaff" stroke-width="1.8" stroke-dasharray="13 9 5 12 9 12">${alirkan(60, 150)}</path><ellipse cx="46" cy="${yA + 1}" rx="13" ry="2.8" fill="#eefaff" opacity=".85"/>` : '') + `<path d="M8.6 ${yA}H83.4" stroke="#2f86c4" stroke-width="1.6"/>` +
+        `<path d="M46 -6V${T - 20}" stroke="#2f7d5b" stroke-width="13"/><path d="M43 -6V${T - 20}" stroke="#7cc6a3" stroke-width="2.4" opacity=".7"/><path d="M40.5 ${T - 21}h11l-1.6 12h-7.8Z" fill="#c9a24a" stroke="#8a6a22" stroke-width="1"/>` + potong('botol-lubang', 200, 220, 0, 0, 100, 220, -4, A - 220);
+      const cm = Array.from({length: 38}, (_, j) => `M${MULUT + j * CM} 313v${j % 10 ? j % 5 ? 4 : 7 : 0}`).join('');
+      atas.innerHTML = `<rect x="80" y="313" width="276" height="21" rx="3" fill="#f7dc93" stroke="#b98a2e" stroke-width="1"/><path d="${cm}" stroke="#4a3a12" stroke-width="1.1"/><g font-size="14.5" font-weight="800" fill="#3a2d0c" text-anchor="middle" style="font-variant-numeric:tabular-nums">${[0, 10, 20, 30].map(j => `<text x="${MULUT + j * CM}" y="330">${j}</text>`).join('')}<text x="342" y="330">cm</text></g>` +
+        d.map(q => (buka[q.i] ? '' : `<rect x="${MULUT - 1.5}" y="${q.y - 5}" width="6" height="10" rx="2" fill="#39445c"/>`) + teks(46, q.y - 9, NAMA[q.i], `font-size="15" ${TEPI}`) + (q.alir ? panahTepi(82 - q.P / 2000 * 62, q.y, 82, q.y, 'var(--w-d)', 3) : '')).join('') +
+        [...alir].sort((a, b) => b.y - a.y).map(pancuran).join('') + alir.map(q => panahTepi(MULUT + 5, q.y - 12, MULUT + 5 + q.v * 24, q.y - 12, 'var(--w-s)', 3.6)).join('') + alir.map(q => `<path d="M${n1(MULUT + q.x * CM - 5)} 312.5h10l-5 7Z" fill="#c22f1d"/>`).join('') + d.map(q => `<circle cx="${MULUT - 2}" cy="${q.y}" r="17" fill="#000" fill-opacity="0" data-t="${NAMA[q.i]}" style="cursor:pointer"/>`).join('');
+      atas.querySelectorAll('[data-t]').forEach((e, i) => { e.onclick = () => tukar(i); });
+      const rapat = 'padding:7px 3px;white-space:nowrap', sel = (nama, f, kering = '–', tebal = '') => `<tr><th scope="row" style="${rapat}">${nama}</th>${d.map(q => `<td style="${rapat}${tebal}">${q.alir ? f(q) : q.kering ? kering : '–'}</td>`).join('')}</tr>`;
+      t.firstChild.innerHTML = `<thead><tr><th style="${rapat}">Lubang</th>${NAMA.map(x => `<th style="${rapat}">${x}</th>`).join('')}</tr></thead><tbody>${sel('Kedalaman (cm)', q => q.h) + sel('Tekanan air (Pa)', q => tulis(q.P), '0') + sel('Kecepatan (m/s)', q => tulis(q.v, 1), '0') + sel('Tinggi jatuh (cm)', q => q.a) + sel('Jatuh di (cm)', q => tulis(q.x, 1), '–', ';font-weight:800')}</tbody>`;
+      if(d[0].alir) pernah = true; if(alir.length === 3 && H === PENUH && !n) jejak.semua = true; if(d[0].kering && pernah) jejak.kering = true; if(d[1].alir && d[2].alir && n && d[2].x > d[1].x + .05) jejak.ganjal = true;
+      pesan(d, alir, n); lapor(isi, {...jejak}); };
+    const pesan = (d, alir, n) => { const kering = d.filter(q => q.kering).map(q => NAMA[q.i]), jauh = Math.max(...alir.map(q => q.x)), J = alir.filter(q => q.x > jauh - .05), c = alir.at(-1), sangat = alir.length > 2 ? 'paling' : 'lebih';
+      const tidak = kering.length ? `Lubang ${kering.join(' dan ')} tidak memancar. Tidak ada lagi air di atasnya, jadi tidak ada yang mendorong.` : '';
+      if(!alir.length) return kata(tidak || (buka.some(Boolean) ? '' : 'Ketiga lubangnya tertutup. Buka satu per satu, atau semuanya sekaligus.'));
+      const utama = alir.length === 1 ? `Lubang ${NAMA[c.i]} berada ${utuh(c.h + ' cm')} di bawah permukaan. Airnya keluar ${utuh(tulis(c.v, 1) + ' m/s')} dan jatuh di ${utuh(tulis(c.x, 1) + ' cm')}.` :
+        J.length > 1 ? `<b>Pancuran ${NAMA[J[0].i]} dan ${NAMA[J[1].i]} jatuh di tempat yang sama.</b> Yang satu jatuh dari tempat lebih tinggi, yang lain keluar lebih deras.` :
+        J[0] === c ? `<b>Lubang ${NAMA[c.i]} jatuh ${sangat} jauh.</b> ` + (n ? 'Tempat jatuhnya lebih tinggi, jadi airnya melaju lebih lama sebelum menyentuh meja, dan yang paling deras menang.' : `Letaknya ${sangat} dalam, jadi airnya keluar ${sangat} deras.`) :
+        `<b>Lubang ${NAMA[J[0].i]} jatuh ${sangat} jauh.</b> Lubang ${NAMA[c.i]} ${sangat} deras, tetapi airnya cepat menyentuh meja.` + (alir.length > 2 && Math.abs(alir[0].x - c.x) < .05 ? ' Atas dan bawah jatuh di tempat yang sama, karena kedalaman dan tinggi jatuhnya hanya bertukar.' : '');
+      kata(tidak && terakhir !== 'ganjal' ? tidak : utama, alir.length > 1 || kering.length ? 'ok' : ''); };
+    segar();
+  });
+  misi('botol', {semua: k => k.semua, kering: k => k.kering, ganjal: k => k.ganjal});
 })();
