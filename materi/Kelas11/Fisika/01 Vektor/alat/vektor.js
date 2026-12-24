@@ -192,4 +192,27 @@
     pilih(0); segar();
   });
   misi('kuadran', {tersesat: k => k.lapor && k.tiba && !k.pas, selamat: k => k.lapor && k.tiba && k.pas, kembar: k => k.x < 0 && k.x === k.y});
+
+  /* ---------- 8. tiga operan bola: 1 m = 5 satuan, penendang pertama di (80, 185), teman yang menunggu 45 m ke kanan dan 15 m ke atas ---------- */
+  buat('operan', isi => {
+    const A = [0, 37, 53, 90, 127, 143, 180, 217, 233, 270, 307, 323], C = [5, 4, 3, 0, -3, -4, -5, -4, -3, 0, 3, 4], S = [0, 3, 4, 5, 4, 3, 0, -3, -4, -5, -4, -3], P = [[20, 0], [15, 3], [25, 5]], X = v => 80 + v * 5, Y = v => 185 - v * 5;
+    let i = 0, henti = () => {}; const s = bidang(isi, 250, 'Lapangan bola dari atas dengan tiga operan yang bersambungan'), tabel = el('<table style="display:table;table-layout:fixed;width:100%;margin:12px 0 14px;border-collapse:collapse;text-align:center;font-size:15px;font-variant-numeric:tabular-nums" aria-live="polite"></table>'); isi.appendChild(tabel);
+    const pilih = segmen(isi, 'Operan yang diatur', ['Operan 1', 'Operan 2', 'Operan 3'], n => { i = n; [jarak.v, sudut.v] = P[n]; segar(); }), k = kendali(isi), jarak = geser(k, 'Jarak', [5, 25, 5, 20], v => v + ' m', ubah), sudut = geser(k, 'Arah', [0, 11, 1, 0], v => A[v] + '°', ubah), [oper] = deret(isi, ['Oper bola', jalan]), angka = hasil(isi, ['Resultan', 'Arahnya']), kata = kabar(isi);
+    lapisan(s, latar('lapangan', 360, 250)); const pemain = P.map(() => benda(s, 'pemain-atas', 28, 28)), teman = benda(s, 'pemain-atas', 28, 28), bawah = lapisan(s), bola = benda(s, 'bola-atas', 12, 12), atas = lapisan(s); teman(X(45) + 8, Y(15), 180);
+    const komponen = () => P.map(([r, a]) => [r * C[a] / 5, r * S[a] / 5]), titik = () => komponen().reduce((T, [x, y]) => [...T, [T[T.length - 1][0] + x, T[T.length - 1][1] + y]], [[0, 0]]);
+    function ubah(){ P[i] = [jarak.v, sudut.v]; segar(); }
+    function jalan(){ const T = titik(); henti(); henti = gerakkan(2.4, t => { const n = Math.min(2, Math.floor(t / .8)), q = Math.min(1, (t / .8 - n) * 1.25), [a, b] = [T[n], T[n + 1]]; bola(X(a[0] + (b[0] - a[0]) * q), Y(a[1] + (b[1] - a[1]) * q), t * 500); }); }
+    function segar(){
+      henti(); const K = komponen(), T = titik(), [x, y] = T[3], luar = T.findIndex(([u, v]) => X(u) < 15 || X(u) > 345 || Y(v) < 15 || Y(v) > 235), tiba = x === 45 && y === 15, r = Math.hypot(x, y), [a, b] = [T[i], T[i + 1]], jumlah = n => K.map(q => q[n]).map((v, j) => j && v < 0 ? `(${tulis(v)})` : tulis(v)).join(' + ');
+      let o = K[i][0] && K[i][1] ? panahTepi(X(a[0]), Y(a[1]), X(b[0]), Y(a[1]), J, 3.4) + panahTepi(X(b[0]), Y(a[1]), X(b[0]), Y(b[1]), H, 3.4) : ''; if(r) o += panahTepi(X(0), Y(0), X(x), Y(y), U, 6);
+      P.forEach((p, n) => { o += panahTepi(X(T[n][0]), Y(T[n][1]), X(T[n + 1][0]), Y(T[n + 1][1]), D, n === i ? 5.5 : 4); pemain[n](X(T[n][0]), Y(T[n][1]), A[p[1]]); }); bawah.innerHTML = o; bola(X(x), Y(y));
+      atas.innerHTML = P.map(([d, q], n) => teks(X((T[n][0] + T[n + 1][0]) / 2) + 13 * S[q] / 5 * (n === i ? -1 : 1), Y((T[n][1] + T[n + 1][1]) / 2) + 5 + 13 * C[q] / 5 * (n === i ? -1 : 1), n + 1, warna(D))).join('') + teks(X(45) + 8, Y(15) + 27, 'teman', 'style="font-size:13px"');
+      const sel = 'padding:5px 2px;border-bottom:1px solid var(--line-2)', baris = (n, w, q) => `<tr><th scope="row" style="${sel};color:${w}">${n}</th>${K.map((v, j) => `<td style="${sel};${j === i ? 'background:var(--surface-2)' : ''}">${tulis(v[q])}</td>`).join('')}<td style="${sel};font-weight:800;color:${U}">${tulis(q ? y : x)}</td></tr>`;
+      tabel.innerHTML = `<tr><th style="${sel}">meter</th>${P.map((_, j) => `<th scope="col" style="${sel};${j === i ? 'background:var(--surface-2)' : ''}">${j + 1}</th>`).join('')}<th scope="col" style="${sel};color:${U}">jumlah</th></tr>` + baris('x', J, 0) + baris('y', H, 1);
+      angka(desimal(r) + ' m', r ? desimal(arah(x, y), 0) + '°' : 'tidak ada'); oper.textContent = 'Oper bola';
+      kata(luar > 0 ? `Operan ke-${luar} keluar lapangan.` : tiba ? 'Bola <b>tiba di teman yang menunggu</b>.' : !r ? 'Bola <b>kembali ke penendang pertama</b>. Jumlah x dan jumlah y sama-sama nol.' : `x: ${jumlah(0)} = ${tulis(x)} m<br>y: ${jumlah(1)} = ${tulis(y)} m`, luar > 0 ? 'no' : tiba || !r ? 'ok' : ''); lapor(isi, {x, y, dalam: luar < 0, miring: P.every(p => S[p[1]])});
+    }
+    pilih(0); segar();
+  });
+  misi('operan', {teman: k => k.dalam && k.x === 45 && k.y === 15, kembali: k => k.dalam && !k.x && !k.y, datar: k => k.dalam && k.miring && !k.y});
 })();

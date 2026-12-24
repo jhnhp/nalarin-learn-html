@@ -315,3 +315,9 @@ def f11v_sepak_bola():
     _anak(-5.0, -2.2, 0, .5, .35, TENDANG, baju='#d9493a', celana='#ffffff', rambut='#17130f'); _anak(-.9, 3.6, 0, .5, -2.2, dict(DIAM, siku=((.55, 1.15), (.45, 1.1)), tangan=((.95, .7), (.9, .6)), lutut=((.35, -1.0), (.15, -1.05)), kaki=((.1, -2.05), (-.1, -2.1))), baju='#d9493a', celana='#ffffff', kuncir=True); _anak(4.4, -1.6, 0, .5, 2.7, dict(DIAM, siku=((.4, 1.7), (.1, .9)), tangan=((.7, 2.7), (.25, .1))), baju='#d9493a', celana='#ffffff', rambut='#4a2f1e')
     bola_kaki(.34, (-3.0, -.85, .42), 1.1); b = mat('jejak bola', '#ffffff', .9, alfa=.5); [bola(.05 + .012 * i, (-4.1 + .16 * i, -1.55 + .1 * i, .3 + .015 * i), b, seg=12) for i in range(5)]; k = mat('kerucut', '#f08a24', .5); [bubut([(0, 0), (.3, 0), (.28, .05), (.06, .6), (0, .6)], k, (x, y, 0)) for x, y in ((-7.4, 1.8), (-6.2, 4.4), (1.2, -4.0))]
     _helai(-10, 10, -6.5, 6, 9000, h=(.05, .13)); _belakang(15, 6); [_semak(x, 10.5, r) for x, r in ((-8.4, .8), (-3.6, .7), (2.0, .8), (6.4, .75), (11, .8))]; _siang((.5, .6, -.75), 3.2); kamera((.1, -12.4, 6.2), (.3, .4, .85), 31); return dict(terang=.1)
+def f11v_pemain_atas():
+    """Pemain bola dari atas, menghadap ke kanan, 26 x 26."""
+    _grup(lambda: orang(dict(DIAM, siku=((.75, 1.25), (.35, 1.1)), tangan=((1.15, .75), (.75, .55)), lutut=((.45, -.95), (-.1, -1.05)), kaki=((.35, -2.05), (-.5, -1.95))), baju='#d9493a', celana='#ffffff', rambut='#17130f'), (-.25, 0, 0), 0, .9); return _atas(2.4)
+def f11v_bola_atas():
+    """Bola sepak dari atas, 16 x 16."""
+    bola_kaki(1.0, (0, 0, 0), .55); return _atas(2.2)
