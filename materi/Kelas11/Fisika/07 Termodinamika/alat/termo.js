@@ -180,4 +180,27 @@
     segar();
   });
   misi('selam', {penuh: k => k.p === 200 && k.d === 0, sejam: k => k.p === 200 && k.d === 10, hemat: k => k.p === 150 && k.d === 20});
+
+  /* ---------- 6. sup di dalam panci: sistem terbuka, tertutup, terisolasi ---------- */
+  buat('sup', isi => {
+    const s = bidang(isi, 236, 'Panci sup di atas timbangan digital dengan termometer. Tutup dan busanya bisa dipasang'), g = Alat.svg('g', {}, s), hb = id(); let tutup = false, busa = false;
+    const [bt, bb] = tombol(isi, ['Pasang tutup', b => { tutup = !tutup; b.textContent = tutup ? 'Lepas tutup' : 'Pasang tutup'; segar(); }], ['Pasang busa', b => { busa = !busa; b.textContent = busa ? 'Lepas busa' : 'Pasang busa'; segar(); }]);
+    const k = kendali(isi), t = geser(k, 'Waktu', [0, 60, 5, 0], v => v + ' menit', segar), kata = kabar(isi);
+    const uap = (x, y, h) => `<path d="M${x} ${y}q-7 ${-h / 4} 0 ${-h / 2}t0 ${-h / 2}" fill="none" stroke="var(--w-d)" stroke-width="3" stroke-linecap="round" opacity=".55"/>`;
+    function segar(){
+      const laju = tutup && busa ? 0 : tutup ? 1 / 48 : busa ? 1 / 60 : 1 / 30, T = 28 + 62 * Math.exp(-laju * t.v), m = tutup ? 1000 : 1000 - 150 * (1 - Math.exp(-t.v / (busa ? 55 : 40))), X = 72, Y = 62, P = Y + (busa ? 0 : 16), dingin = T < 89.5, susut = m < 999.5;
+      g.innerHTML = `<defs><pattern id="${hb}" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#fbf3dc"/><circle cx="2.4" cy="2.6" r="1.3" fill="#e2d2a4"/><circle cx="6.8" cy="6.6" r="1.1" fill="#e2d2a4"/></pattern></defs>`
+        + (busa ? `<rect x="${X + 11}" y="${tutup ? Y - 34 : Y + 6}" width="168" height="${tutup ? 146 : 106}" rx="12" fill="url(#${hb})" stroke="#c9b67e" stroke-width="2"/>` : '')
+        + `<rect x="${X + 6}" y="${Y + 112}" width="178" height="13" rx="4" fill="#cfd6e0" stroke="#8d97a6" stroke-width="1.4"/><rect x="${X + 16}" y="${Y + 125}" width="158" height="36" rx="8" fill="#4a5261"/><rect x="${X + 51}" y="${Y + 131}" width="88" height="24" rx="5" fill="#c9e4c6"/><text x="${X + 95}" y="${Y + 149}" text-anchor="middle" font-size="16" font-weight="700" fill="#17301c">${tulis(Math.round(m))}\u00a0g</text>`
+        + gambar('panci', X, P, 190, 107) + `<ellipse cx="${X + 95}" cy="${r1(P + 17 + (1000 - m) * .03)}" rx="59" ry="5.4" fill="#d99a3e"/>`
+        + (tutup ? gambar('tutup', X, P - 26, 190, 59.4) : '')
+        + `<rect x="288" y="58" width="68" height="46" rx="9" fill="#4a5261"/><rect x="294" y="64" width="56" height="26" rx="5" fill="#c9e4c6"/><text x="322" y="83" text-anchor="middle" font-size="16" font-weight="700" fill="#17301c">${desimal(T, 0)}\u00a0°C</text><path d="M290 96Q262 122 ${X + 137} ${P + 14}" fill="none" stroke="#4a5261" stroke-width="3"/><path d="M${X + 139} ${P + 9}L${X + 128} ${P + 62}" stroke="#9aa5b4" stroke-width="3" stroke-linecap="round" opacity="${tutup ? 0 : 1}"/>`
+        + (susut || !tutup ? uap(X + 70, P + 6, 40) + uap(X + 95, P, 46) + uap(X + 118, P + 6, 40) + kecil(X + 95, P - 50, 'uap air', 'middle', D) : '')
+        + (tutup && busa ? '' : (busa ? [] : [[X + 24, P + 58, X - 22, P + 58], [X + 24, P + 84, X - 22, P + 84], [X + 166, P + 84, X + 212, P + 84]]).map(q => Alat.panahTepi(...q, J, 5)).join('') + (busa ? '' : kecil(X - 24, P + 40, 'energi', 'middle', J)));
+      const nama = tutup && busa ? 'terisolasi' : tutup ? 'tertutup' : 'terbuka';
+      kata(tutup && busa ? '<b>Sistem terisolasi.</b> Zat dan energi tidak bisa lewat, jadi massa dan suhunya tetap.' : tutup ? '<b>Sistem tertutup.</b> Uapnya tertahan, jadi massanya tetap. Energinya masih lolos lewat dinding panci.' : busa ? '<b>Masih sistem terbuka.</b> Busanya menahan dinding, tetapi uap panas keluar dari atas dan membawa zat sekaligus energi.' : '<b>Sistem terbuka.</b> Uap keluar membawa zat dan energi. Dinding panci juga melepas energi.', t.v ? 'ok' : ''); lapor(isi, {nama, t: t.v, dingin, susut});
+    }
+    segar();
+  });
+  misi('sup', {terbuka: k => k.nama === 'terbuka' && k.t >= 30, tertutup: k => k.nama === 'tertutup' && k.t >= 30, terisolasi: k => k.nama === 'terisolasi' && k.t === 60});
 })();

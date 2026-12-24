@@ -5,4 +5,5 @@ module.exports = {
   'hukum-boyle': {boyle: `geser(0,15);await harap('15 mL','dua');geser(0,60);await harap('60 mL','setengah');geser(0,12);await harap('12 mL','cari');`, napas: `geser(0,10);await harap('karet ditarik','tarik');await tunggu(4200);await harap('karet ditahan','tahan');geser(0,0);await harap('karet dilepas','embus');`},
   'hukum-charles-dan-gay-lussac': {charles: `geser(0,327);await harap('bebas 327','dua');tombol('Torak dikunci');geser(0,177);await harap('dikunci 177','setengah');geser(0,97);geser(0,7);geser(0,-73);await harap('didinginkan','nol');`},
   'persamaan-keadaan-gas-ideal': {selam: `geser(0,200);geser(1,0);await harap('200 bar di permukaan','penuh');geser(1,10);await harap('200 bar, 10 m','sejam');geser(0,150);geser(1,20);await harap('150 bar, 20 m','hemat');`},
+  'sistem-dan-hukum-ke-0': {sup: `geser(0,60);await harap('tanpa tutup','terbuka');tombol('Pasang tutup');await harap('ditutup','tertutup');tombol('Pasang busa');await harap('ditutup dan dibungkus','terisolasi');`},
 };
