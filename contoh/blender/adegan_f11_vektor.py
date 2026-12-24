@@ -406,3 +406,28 @@ def f11v_meja_gaya():
 def f11v_katrol():
     """Katrol penjepit di tepi meja gaya, dari atas; talinya datang dari kiri lewat tengahnya, 40 x 24."""
     m, g = mat('penjepit', '#3f4a63', .4, logam=.5), mat('roda katrol', '#c9cfda', .3, logam=.7); kubus((1.5, 1.7, .5), (-.35, 0, 0), m, .12); [kubus((1.7, .22, .6), (.75, e * .42, .3), m, .06) for e in (-1, 1)]; silinder(.62, .34, (1.0, .17, .45), g, .06, rot=(pi / 2, 0, 0)); antara((1.0, -.62, .45), (1.0, .62, .45), .1, g); silinder(.32, .3, (-.55, 0, .25), mat('sekrup penjepit', '#d9a441', .3, logam=.6), .06); return _atas(4.0)
+
+# ---------- pelajaran 11: perkalian titik dan usaha ----------
+def _kereta(labu=True):
+    """Gerobak mainan merah, depannya ke +x; rodanya menapak di z = 0, kaitnya di (2,6; 0; 1,1)."""
+    m, b, r, v = mat('bak merah', '#d93a2b', .35, lapis=.6), mat('besi kereta', '#c9ced8', .3, logam=.8), mat('roda kereta', '#1f222a', .8), mat('velg kereta', '#f4f4ee', .4); kubus((4.2, 2.2, .14), (0, 0, 1.0), m, .05); [kubus((4.2, .12, .8), (0, e * 1.06, 1.36), m, .05) for e in (-1, 1)]; [kubus((.12, 2.2, .8), (e * 2.06, 0, 1.36), m, .05) for e in (-1, 1)]; pipa([(-2.1, -1.1, 1.78), (2.1, -1.1, 1.78), (2.1, 1.1, 1.78), (-2.1, 1.1, 1.78)], .07, m, siklik=True, jenis='POLY')
+    for x in (-1.35, 1.35):
+        antara((x, -1.2, .6), (x, 1.2, .6), .08, b); [cakram(x, e * 1.24, .6, .6, .28, r, .08) for e in (-1, 1)]; cakram(x, -1.3, .6, .34, .28, v, .04); cakram(x, -1.36, .6, .1, .28, b, .02); [kubus((.16, .2, .5), (x, e * .8, .85), b, .03) for e in (-1, 1)]
+    antara((2.1, 0, 1.1), (2.5, 0, 1.1), .07, b); cincin(2.6, 0, 1.1, .13, .05, b)
+    if labu:
+        o = mat('labu', '#e8872a', .5, lapis=.3, benjol=.15, frek=6)
+        for x, y, r_ in ((-1.2, -.1, .72), (.25, .15, .66), (1.35, -.2, .5)): [bola(r_ * .62, (x + r_ * .42 * cos(q), y + r_ * .42 * sin(q), 1.05 + r_ * .8), o, (1, 1, 1.18), 28) for q in [2 * pi * i / 9 for i in range(9)]]; antara((x, y, 1.05 + r_ * 1.4), (x + .08, y, 1.05 + r_ * 1.85), .07, mat('tangkai labu', '#5f7a3a', .8), .05)
+def f11v_gerobak():
+    """Dua anak menarik gerobak yang sama: satu talinya rebah, satu lagi hampir tegak."""
+    _padang(); kubus((60, 6.4, .06), (0, 1.0, .0), mat('jalan taman', '#dcc79c', .95, benjol=.25, frek=12, ragam=.25, gelap='#cbb285'), .01); s = .78; t = mat('tali', '#e3c78f', .9, benjol=.8, frek=9, jarak=.03)
+    for x, y, dx, w, p in ((-1.0, -1.0, 3.5, dict(baju='#2f6fd0', celana='#33415c'), dict(leher=(.95, 1.72), tunduk=.12, siku=((.1, .95), (.05, 1.0)), tangan=((-.95, .75), (-.75, .8)), lutut=((.75, -.8), (-.35, -1.0)), kaki=((.95, -2.0), (-1.2, -1.75)))), (-5.5, 2.9, .55, dict(baju='#e08a1e', celana='#4a3a63', kuncir=True, rambut='#17130f'), dict(leher=(.1, 2.0), siku=((-.15, 1.15), (-.1, 1.15)), tangan=((-.75, 1.65), (-.65, 1.6)), lutut=((.2, -1.05), (-.15, -1.05)), kaki=((.25, -2.1), (-.35, -2.05))))):
+        _grup(_kereta, (x, y, .03), 0, s); u = .56; T = [(p['tangan'][0][i] + p['tangan'][1][i]) / 2 for i in (0, 1)]; k = (x + 2.6 * s, y, 1.1 * s + .03); h = (k[0] + dx, y, .03 + (T[1] + 2.38) * u); antara(k, h, .04, t); _anak(h[0] - T[0] * u, y, .03, u, 0, p, **w)
+    [pohon(x, y, 0, q) for x, y, q in ((-9, 8.2, 1.6), (-3.2, 9.4, 1.8), (3.6, 8.6, 1.6), (9.4, 9.2, 1.75))]; [_semak(x, y, r) for x, y, r in ((-7.2, 5.6, .6), (-.6, 5.9, .7), (6.6, 5.7, .65))]; _helai(-11, 11, -7, -2.6, 6000); _helai(-11, 11, 4.6, 8, 3000, 'helai jauh'); _belakang(19); langit([(-1, '#a9c0a0'), (0, '#dcecf5'), (.2, '#a9d2f5'), (1, '#5b9fe2')], .75); matahari((.5, .6, -.75), 3.2, '#ffe9c4', 2); kamera((.4, -15.2, 5.4), (.3, .6, 1.75), 34); return dict(terang=.1)
+def f11v_jalan_taman():
+    """Jalan taman dari samping, 360 x 170; permukaan jalannya di y = 140."""
+    _langit_datar(170); z = -5.5; [_awan(x, 10, h, s) for x, h, s in ((-10.5, 6.2, 1.2), (1.8, 6.9, .9), (12.0, 5.6, 1.3))]; [lembar(lambda u, v, k=k: (-20 + 40 * u, 13 - k, z - 1 + v * (1 + (3.6 - k) * (.75 + .5 * noise.noise(Vector((u * 4 + 7 * k, k, 5)))))), 120, 3, mat(f'bukit {k}', w, .95)) for k, w in enumerate(('#a8cbb0', '#8dbd84'))]
+    with Kumpul() as jauh: [pohon(x, 7, z - .1, q) for x, q in ((-15.4, 1.5), (-8.2, 1.25), (-1.4, 1.4), (6.4, 1.2), (13.6, 1.55))]
+    tanpa_bayang(*jauh.isi); kubus((38, 6, 3.2), (0, 1, z - 1.6), mat('tanah taman', '#a98258', .95, benjol=.3, frek=5, ragam=.3, gelap='#8c6a45'), .04); kubus((38.02, 6.02, .34), (0, 1, z - .15), mat('jalan taman', '#dcc79c', .95, benjol=.25, frek=12, ragam=.25, gelap='#cbb285'), .04); rumput(-18, 18, 3.2, 3.9, 3500, mat('helai kemah', '#79ab54', .8, ragam=.5, gelap='#548a38'), (.2, .5), z, lebar=.04); return _selesai(36, 0, terang=.1) | dict(tembus=False)
+def f11v_kereta():
+    """Gerobak dari samping, 88 x 50; kaitnya di (82, 32) dan rodanya menapak di y = 49."""
+    _kereta(); return _selesai(6.0, 3, (0.0, 0, 1.6))

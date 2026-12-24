@@ -270,4 +270,39 @@
     pilih(0); segar();
   });
   misi('meja-gaya', {satu: k => k.n === 0 && k.pas, dua: k => k.n === 1 && k.pas, tiga: k => k.n === 2 && k.pas});
+
+  /* ---------- 11a. usaha menarik gerobak: 1 m = 26 satuan, 1 N = 1,15 satuan, gerobaknya sudah meluncur dan selalu maju 5 m ---------- */
+  buat('gerobak', isi => {
+    const S = 5, M = 26, K = 1.15, X0 = 62, YK = 122, s = bidang(isi, 252, 'Gerobak bergerak 5 meter sambil ditarik, dan batang usahanya'), k = kendali(isi), a = geser(k, 'Arah gaya dari arah gerak', [0, 180, 5, 20], v => v + '°', ubah), F = geser(k, 'Besar gaya', [20, 60, 10, 60], v => v + ' N', ubah), [jalan] = deret(isi, ['Jalankan gerobak', () => { henti(); henti = gerakkan(2, q => { t = q / 2; segar(); }); }]), angka = hasil(isi, ['Gaya searah gerak', 'Usaha']), kata = kabar(isi); let t = 1, henti = () => {};
+    lapisan(s, latar('jalan-taman', 360, 170)); const awal = benda(s, 'kereta', 88, 50), bawah = lapisan(s), kereta = benda(s, 'kereta', 88, 50), atas = lapisan(s); awal(X0, 115).setAttribute('opacity', '.35');
+    function ubah(){ henti(); t = 1; segar(); }
+    function segar(){
+      const q = a.v, f = F.v, fx = f * cos(q), W = fx * S, xk = X0 + 38 + S * M * t, d = f * K, tx = xk + d * cos(q), ty = YK - d * sin(q), nol = q === 90, putusnya = Math.abs(fx) > .5 && Math.abs(sin(q)) > .05;
+      kereta(X0 + S * M * t, 115); bawah.innerHTML = '';
+      let o = (Math.abs(fx) > .5 ? garis(`M${r1(xk)} ${YK}H${r1(tx)}`, 'var(--surface)', 19) + garis(`M${r1(xk)} ${YK}H${r1(tx)}`, W > 0 ? H : BURUK, 14) : '') + (putusnya ? putus(`M${r1(tx)} ${r1(ty)}V${YK}`, TINTA, 1.6) : '') + panahTepi(xk, YK, tx, ty, D, 5.5) + bulat(xk, YK, TINTA, 4) + (q > 12 && q < 168 ? busur(xk, YK, 24, 0, q) : '') + teks(tx + 25 * cos(q), ty - 12 * sin(q) + 5, f + ' N', warna(D));
+      o += panahTepi(X0 + 38, 155, X0 + 38 + S * M, 155, J, 4.5) + teks(X0 + 38 + S * M + 20, 160, '5 m', warna(J));
+      // batang usaha: 0,54 satuan per joule, nol di tengah
+      const w = W * t * .54, tegak = v => garis(`M${180 + v * .54} 192V224`, 'var(--line-2)', 1.4) + teks(180 + v * .54, 243, tulis(v), warna(SAMAR, 'font-size:13px;font-weight:600')); o += [-300, -150, 150, 300].map(tegak).join('') + (Math.abs(w) > .4 ? `<rect x="${r1(180 + Math.min(0, w))}" y="197" width="${r1(Math.abs(w))}" height="22" rx="3" fill="${w > 0 ? H : BURUK}"/>` : '') + garis('M180 188V228', TINTA, 2) + teks(180, 243, '0', warna(SAMAR, 'font-size:13px;font-weight:600')) + teks(w > 0 ? 58.5 : 301.5, 213, 'usaha (J)', warna(SAMAR, 'font-size:13px;font-weight:600')); atas.innerHTML = o;
+      const pas = v => Math.abs(v - Math.round(v)) < 1e-6 ? '=' : '≈'; jalan.textContent = 'Jalankan gerobak'; angka(desimal(fx) + ' N', desimal(W * t, 0) + ' J'); kata(`W = ${f} × 5 × cos ${q}° ${pas(W)} ${desimal(W, 0)} J. ${nol ? 'Gayanya <b>tegak lurus</b> perpindahan, jadi tidak ikut memajukan gerobak.' : W < 0 ? 'Gayanya <b>menahan</b> gerobak, jadi usahanya negatif.' : ''}`.trim(), nol ? '' : W < 0 ? 'no' : ''); lapor(isi, {q, f, W: Math.round(W), t});
+    }
+    segar();
+  });
+  misi('gerobak', {nol: k => k.t === 1 && k.f === 60 && k.q === 90, setengah: k => k.t === 1 && k.W === 150 && k.f === 60, minus: k => k.t === 1 && k.W === -100});
+
+  /* ---------- 11b. perkalian titik di kertas berpetak: 1 petak = 24 satuan, A = (4, 2), pangkalnya di (180, 130) ---------- */
+  buat('titik-petak', isi => {
+    const A = [4, 2], X = v => 180 + v * 24, Y = v => 130 - v * 24, s = bidang(isi, 260, 'Vektor A tetap dan vektor B yang bisa diubah di kertas berpetak'), k = kendali(isi), bx = geser(k, 'Komponen x dari B', [-6, 6, 1, 1], v => tulis(v), segar), by = geser(k, 'Komponen y dari B', [-4, 4, 1, 4], v => tulis(v), segar), angka = hasil(isi, ['A · B', 'Sudut apit']), kata = kabar(isi);
+    let kisi = ''; for(let i = -7; i <= 7; i++) kisi += `M${X(i)} 10V250`; for(let j = -5; j <= 5; j++) kisi += `M12 ${Y(j)}H348`; lapisan(s, garis(kisi, 'var(--line)', 1.2) + garis('M12 130H348M180 10V250', SAMAR, 1.6)); const g = lapisan(s);
+    function segar(){
+      const x = bx.v, y = by.v, titik = A[0] * x + A[1] * y, n = Math.hypot(x, y), p = titik / 20, q = n ? der(Math.acos(Math.max(-1, Math.min(1, titik / Math.sqrt(20) / n)))) : null, sejajar = A[0] * y === A[1] * x, kur = v => v < 0 ? `(${tulis(v)})` : tulis(v);
+      let o = garis(`M${X(-6.6)} ${Y(-3.3)}L${X(6.6)} ${Y(3.3)}`, SAMAR, 1.4, 'stroke-dasharray="3 5"'); if(titik) o += garis(`M180 130L${r1(X(p * 4))} ${r1(Y(p * 2))}`, titik > 0 ? H : BURUK, 24, 'opacity=".4"');
+      if(n && !sejajar) o += putus(`M${X(x)} ${Y(y)}L${r1(X(p * 4))} ${r1(Y(p * 2))}`, TINTA, 1.6);
+      const sama = x === 4 && y === 2, atasA = A[0] * y > A[1] * x, ux = n ? x / n : 0, uy = n ? y / n : 0;
+      o += panahTepi(180, 130, X(4), Y(2), D, 5.5) + (n ? panahTepi(180, 130, X(x), Y(y), J, sama ? 2.5 : 5.5) : '') + bulat(180, 130, TINTA, 5);
+      o += sama ? teks(X(4) - 12, Y(2) - 16, 'A = B', warna(TINTA, 'font-size:16px')) : teks(X(4) + (atasA ? 8 : -6), Y(2) + (atasA ? 21 : -12), 'A', warna(D, 'font-size:16px')) + (n ? teks(...(sejajar && x > 0 ? [X(x) + 8, Y(y) + 23] : [X(x) + 15 * ux, Y(y) - 14 * uy + 5]), 'B', warna(J, 'font-size:16px')) : ''); g.innerHTML = o;
+      angka(tulis(titik), q === null ? 'tidak ada' : desimal(q, 0) + '°'); kata(`4 × ${kur(x)} + 2 × ${kur(y)} = <b>${tulis(titik)}</b><br>` + (!n ? 'B masih nol. Ubah komponennya.' : !titik ? 'Keduanya <b>tegak lurus</b>. Bayangan B di garis A hanya sebuah titik.' : titik > 0 ? 'Bayangan B searah dengan A.' : 'Bayangan B berlawanan arah dengan A.'), !titik && n ? 'ok' : ''); lapor(isi, {titik, n, sama});
+    }
+    segar();
+  });
+  misi('titik-petak', {tegak: k => k.n > 0 && !k.titik, lawan: k => k.titik === -20, kembar: k => k.titik === 20 && !k.sama});
 })();
