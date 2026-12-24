@@ -936,3 +936,76 @@ def u8_kincir_roda():
     x0, x1 = 18.5, 35.5; a, b = kayu('papan talang', '#d39a5c', '#9a6434', .8, 'X', .55, .15), kayu('dasar talang', '#b87a42', '#7d4d28', .8, 'X', .55, .1); kubus((x1 - x0, 2.2, .20), ((x0 + x1) / 2, 0, -.10), b, .03)
     [kubus((x1 - x0 - .5, .17, 1.25), ((x0 + x1) / 2 - .25, s * 1.02, .55), a, .04) for s in (-1, 1)]; [(kubus((.26, 2.5, .22), (x, 0, 1.28), b, .04), [kubus((.26, .16, 1.75), (x, s * 1.18, .45), b, .03) for s in (-1, 1)], kubus((.26, 2.5, .20), (x, 0, -.32), b, .03)) for x in (19.4, 23.4, 27.4, 31.4, 34.2)]
     _terang(2.6); kamera_datar(72, 5); return dict(tembus=True)
+def _palung8(P, F, x0, x1, w, tepi, n=150, dalam=1.05):
+    """Lintasan luncur yang sisi dekatnya terbuka: garis tepinya (warna `tepi`) tepat di F(x), x dan F dalam meter (18 satuan SVG per meter, permukaan air di y = 182). Dinding jauhnya setinggi `dalam`. Mengembalikan titik-titiknya."""
+    H = [P(18 + 18 * x, 182 - 18 * F(x)) for x in [x0 + (x1 - x0) * i / n for i in range(n + 1)]]; T = [(H[min(i + 1, n)] - H[max(i - 1, 0)]).normalized() for i in range(n + 1)]; A = [Vector((-t.z, 0, t.x)) for t in T]
+    C = _lengkung([(-1.0, 0), (-.3, 0), (.45, .02), (.86, .22), (1.02, .62), (1.05, dalam)], 4); k = len(C) - 1; m = mat('palung ' + w, w, .34, lapis=.45, pijar=.14); e = mat('tepi palung ' + tepi, tepi, .35, lapis=.5, pijar=.22)
+    lembar(lambda i, j: tuple(H[round(i * n)] + A[round(i * n)] * (C[round(j * k)][1] - .08) + Vector((0, C[round(j * k)][0], 0))), n, k, m, tebal=.14); pipa([tuple(h - a * .13 + Vector((0, -1.0, 0)) + Vector((0, 0, sin(rad(4)) * 1.0))) for h, a in zip(H, A)], .13, e, jenis='POLY'); pipa([tuple(h + a * dalam + Vector((0, 1.05, 0))) for h, a in zip(H, A)], .12, e, jenis='POLY'); return H, A
+def _kolam8(P, x0, x1=364):
+    """Penampang kolam: airnya mulai di x0 (satuan SVG), permukaannya di y = 182."""
+    X = lambda x: x / 10 - 18; z = P(0, 182)[2]; zb = P(0, 197)[2]; a, b, u, c = mat('air kolam depan', '#3aa9dc', .10, lapis=1, pijar=.14), mat('air kolam atas', '#5cc6ee', .45, benjol=.35, frek=1.8, jarak=.06, pijar=.22), mat('ubin kolam', '#e9f6fb', .4, lapis=.5), mat('garis ubin', '#5bb7d8', .4)
+    kubus((X(x1) - X(x0), 4.4, z - zb - .05), ((X(x0) + X(x1)) / 2, .6, (z + zb) / 2 - .03), a, .02); lembar(lambda i, j: (X(x0) + (X(x1) - X(x0)) * i, -1.62 + 4.4 * j, z + .035 * sin(i * (x1 - x0) * .32 + 3 * j) + .02), 160, 12, b); kubus((X(x1) - X(x0) + .3, 4.6, .30), ((X(x0) + X(x1)) / 2 - .15, .6, zb - .12), u, .04)
+    kubus((.34, 4.6, z - zb + .55), (X(x0) - .17, .6, (z + zb) / 2 + .06), u, .06); [kubus((.36, 4.62, .035), (X(x0) - .17, .6, zb + .35 * i), c, 0) for i in range(1, 5)]; [kubus((.035, 4.62, .31), (X(x0) + .75 * i, .6, zb - .12), c, 0) for i in range(1, 33) if X(x0) + .75 * i < X(x1)]
+def _tanah8(P, x0, x1, y=182):
+    """Lantai semen di atas tanah, dari x0 sampai x1 (satuan SVG); permukaannya di ketinggian y."""
+    X = lambda x: x / 10 - 18; z = P(0, y)[2]; zb = P(0, 199)[2]; kubus((X(x1) - X(x0), 4.6, z - zb - .3), ((X(x0) + X(x1)) / 2, .6, (z - .3 + zb) / 2), mat('tanah kolam', '#b98a5c', .95, benjol=.7, frek=5, jarak=.06, ragam=.4, gelap='#94683f'), .06); kubus((X(x1) - X(x0) + .1, 4.7, .34), ((X(x0) + X(x1)) / 2, .6, z - .17), mat('lantai kolam tepi', '#f0e2c4', .8, benjol=.15, frek=8), .06)
+def _menara8(P, w='#e4573c', x0=3, x1=37):
+    """Menara dan tangga panjat di kiri; lantainya di y = 38 dari x0 sampai x1."""
+    X = lambda x: x / 10 - 18; p, q = mat('tiang menara', '#f4f6f8', .35, lapis=.6), mat('lantai menara', w, .5, lapis=.3); z = P(0, 38)[2]; zg = P(0, 182)[2]; a, b = X(x0) + .28, X(x1) - .35
+    kubus((X(x1) - X(x0), 2.5, .34), ((X(x0) + X(x1)) / 2, 0, z - .17), q, .08); [antara((x, y, zg), (x, y, z + (1.55 if y > 0 else -.2)), .15, p) for x in (a, b) for y in (-1.05, 1.1)]; [antara((a, 1.1, z + h), (b, 1.1, z + h), .09, p) for h in (.75, 1.5)]; [antara((a, y, z + h), (a, 1.1, z + h), .09, p) for y, h in ((-1.05, .75), (-1.05, 1.5))]; antara((a, -1.05, z - .2), (a, -1.05, z + 1.55), .15, p)
+    for i in range(3): u, v = zg + 4.6 * i + .4, zg + 4.6 * i + 4.2; [antara((a, 1.1, u), (b, 1.1, v), .08, p), antara((b, 1.1, u), (a, 1.1, v), .08, p)]
+    [antara((c, -1.25, zg), (c, -1.25, z + .5), .10, q) for c in (a + .42, b - .42)]; [antara((a + .42, -1.25, zg + .62 * (i + 1)), (b - .42, -1.25, zg + .62 * (i + 1)), .075, q, seg=12) for i in range(23)]
+    antara((a, 1.1, z + 1.4), (a, 1.1, z + 3.3), .07, p); lembar(lambda i, j: (a + 1.9 * i, 1.1 + .16 * sin(6 * i) * i, z + 3.2 - 1.05 * j * (1 - .82 * i) - .5 * i * .9), 16, 6, mat('bendera menara', '#2f9a7a', .8), tebal=.03)
+def _tiang_luncur(P, H, A, X, w='#f4f6f8'):
+    """Tiang penyangga dari tanah ke bawah palung di letak-letak x (satuan SVG)."""
+    p = mat('tiang menara', w, .35, lapis=.6); zg = P(0, 182)[2]
+    for x in X: i = min(range(len(H)), key=lambda i: abs(H[i].x - (x / 10 - 18))); h = H[i] - A[i] * .28; [antara((h.x, y, zg), (h.x, y, h.z), .13, p) for y in (-.55, .65)]; kubus((.32, 1.9, .16), (h.x, 0, h.z), p, .04, (0, -math.atan2(-A[i].x, A[i].z), 0)); silinder(.34, .14, (h.x, -.55, zg), p, .04)
+def u8_luncur_curam():
+    """Perosotan biru yang curam: 8 m turun dalam 5 m mendatar, lalu kolam; 36 x 20 satuan."""
+    P = _peta(36, 20); F = lambda x: 8 if x < 1 else 4 * (1 + cos(pi * (min(x, 6) - 1) / 5)); _tanah8(P, -6, 113.4); _kolam8(P, 117); H, A = _palung8(P, F, .7, 6.0, '#2f7be0', '#bfe0ff'); _menara8(P); _tiang_luncur(P, H, A, (62, 84, 108)); _terang(2.6); kamera_datar(36, 4); return dict(tembus=True)
+def u8_luncur_landai():
+    """Perosotan kuning yang landai: 8 m turun dalam 13 m mendatar, lalu kolam; 36 x 20 satuan."""
+    P = _peta(36, 20); F = lambda x: 8 if x < 1 else 4 * (1 + cos(pi * (min(x, 14) - 1) / 13)); _tanah8(P, -6, 257.4); _kolam8(P, 261); H, A = _palung8(P, F, .7, 14.0, '#ffc21a', '#fff3b8'); _menara8(P); _tiang_luncur(P, H, A, (72, 112, 152, 192, 232)); _terang(2.6); kamera_datar(36, 4); return dict(tembus=True)
+def u8_luncur_mangkuk():
+    """Lintasan kayu berbentuk mangkuk dengan rangka terbuka; 36 x 20 satuan."""
+    P = _peta(36, 20); F = lambda x: 8 * ((x - 9) / 8) ** 2; X = lambda x: x / 10 - 18; k, kt, l = kayu('triplek', '#efbd7c', '#cf9654', .5, 'X', .45, .35), kayu('rangka mangkuk', '#d3924f', '#a96d36', .8, 'Z', .6, .1), kayu('balok mangkuk', '#d3924f', '#a96d36', .8, 'X', .6, .1); n = 160; H = [P(18 + 18 * x, 182 - 18 * F(x)) for x in [1 + 16 * i / n for i in range(n + 1)]]; T = [(H[min(i + 1, n)] - H[max(i - 1, 0)]).normalized() for i in range(n + 1)]; A = [Vector((-t.z, 0, t.x)) for t in T]; zg = P(0, 192)[2]
+    lembar(lambda i, j: tuple(H[round(i * n)] - A[round(i * n)] * .10 + Vector((0, -1.3 + 3.0 * j, 0))), n, 4, k, tebal=.20); pipa([tuple(h - a * .12 + Vector((0, -1.32, sin(rad(4)) * 1.32))) for h, a in zip(H, A)], .12, mat('tepi mangkuk', '#fff3d6', .4, lapis=.5, pijar=.2), jenis='POLY')
+    v = [tuple(h - a * e + Vector((0, y, sin(rad(4)) * -y))) for y in (-1.28, -1.12) for h, a in zip(H, A) for e in (.24, .80)]; m_ = n + 1; f = [(2 * i, 2 * i + 2, 2 * i + 3, 2 * i + 1) for i in range(n)] + [(2 * m_ + 2 * i, 2 * m_ + 2 * i + 1, 2 * m_ + 2 * i + 3, 2 * m_ + 2 * i + 2) for i in range(n)] + [(2 * i + o, 2 * m_ + 2 * i + o, 2 * m_ + 2 * i + 2 + o, 2 * i + 2 + o) for i in range(n) for o in (0, 1)]; jala('rusuk mangkuk', v, f, kayu('rusuk mangkuk', '#e0a765', '#bd8347', .5, 'X', .5, .2), sudut=30)
+    for i in range(17):
+        x = 1 + i; h = H[round((x - 1) / 16 * n)]
+        for y in (-1.0, 1.4): antara((h.x, y, zg), (h.x, y, h.z - .34), .13, kt, seg=16)
+        kubus((.20, 2.8, .22), (h.x, .2, h.z - .36), l, .03)
+    for z in (P(0, 146)[2], P(0, 110)[2], P(0, 74)[2]):
+        for s in (-1, 1): v = ((z - P(0, 182)[2]) / 14.4 * 1.0) ** .5 * 14.4; antara((s * v, 1.4, z), (s * 14.4, 1.4, z), .09, l, seg=16)
+    kubus((36.2, 3.3, .42), (0, .2, zg - .21), l, .08)
+    for s in (-1, 1): kubus((3.1, 3.0, .34), (s * 16.05, .2, P(0, 38)[2] - .17), l, .06); [antara((s * x, y, zg), (s * x, y, P(0, 38)[2] - .3), .15, kt) for x in (17.3,) for y in (-1.0, 1.4)]; [antara((s * x, 1.5, P(0, 38)[2]), (s * x, 1.5, P(0, 16)[2]), .10, kt) for x in (14.8, 17.3)]; [antara((s * 14.7, 1.5, P(0, y)[2]), (s * 17.4, 1.5, P(0, y)[2]), .09, l) for y in (17, 27)]
+    _terang(2.6); kamera_datar(36, 4); return dict(tembus=True)
+def u8_gedung_tangga():
+    """Potongan gedung dengan tangga zigzag, 36 x 31,6 satuan; 1 m = 28 satuan SVG.
+
+    Garis tengah pijakan lewat tepat di (60, 300), (190, 216), (60, 132), dan
+    (190, 48). Dindingnya sampai x = 222 dan diteruskan ke atas melewati tepi
+    gambar; di kanannya tembus supaya tulisan alat terbaca di kedua tema.
+    """
+    P = _peta(36, 31.6); X = lambda x: x / 10 - 18; Z = lambda y: P(0, y)[2]; dd, dh, bt, pl = mat('dinding gedung', '#ffe7a8', .9, benjol=.08, frek=10, pijar=.16), mat('dinding hijau gedung', '#86d0ac', .9, pijar=.10), mat('beton gedung', '#f3eee2', .75, benjol=.12, frek=8), mat('potongan gedung', '#a9826a', .85, benjol=.2, frek=8); rl, kc, kp = mat('pegangan tangga', '#2f9a6a', .4, lapis=.5), mat('kaca gedung', '#a9dcf5', .1, lapis=.8, pijar=.25), mat('kusen gedung', '#ffffff', .5, lapis=.3)
+    def balok(x0, x1, y0, y1, m, d0=-1.5, d1=1.9, t=.04): kubus((X(x1) - X(x0), d1 - d0, Z(y0) - Z(y1)), ((X(x0) + X(x1)) / 2, (d0 + d1) / 2, (Z(y0) + Z(y1)) / 2), m, t)
+    balok(14, 219, -12, 303, dd, 1.9, 2.1, 0)
+    for y in (300, 216, 132): balok(14, 219, y - 21, y, dh, 1.86, 1.92, 0)
+    # dinding yang terpotong, atap, tanah
+    balok(8, 15, -12, 306, pl); balok(215, 222, -12, 306, pl); balok(0, 230, 300, 308, bt, -2.0, 2.6, .06); balok(0, 230, 308, 315, mat('tanah gedung', '#b07a4e', .95, benjol=.6, frek=5, ragam=.4, gelap='#8d5c36'), -2.0, 2.6, .1)
+    # bordes
+    balok(185.4, 215, 216, 222, bt); balok(15, 64.6, 132, 138, bt); balok(185.4, 215, 48, 54, bt)
+    # tangga: 14 anak tangga, tengah pijakannya tepat di garis antarlantai
+    q = 130 / 14
+    for (xa, ya, s) in ((60, 300, 1), (190, 216, -1), (60, 132, 1)):
+        Q = [(xa + s * q * .5, ya)]
+        for n in range(1, 15): Q += [(xa + s * q * (n - .5), ya - 6 * n), (xa + s * q * (n + .5 if n < 14 else n - .4), ya - 6 * n)]
+        Q += [(xa + s * q * 13.6, ya - 78), (xa + s * q * 13.6, ya - 75), (xa + s * q * 1.45, ya + (6 if ya < 300 else 0)), (xa + s * q * .5, ya + (6 if ya < 300 else 0))]; o = profil([(X(x), Z(y)) for x, y in Q], 2.6, bt, 0, 0); [kubus((q / 10 + .04, 2.7, .10), (X(xa + s * q * n), 0, Z(ya - 6 * n) - .02), mat('pijakan', '#d9774f', .7), .03) for n in range(1, 14)]
+        for n in range(0, 15, 2): antara((X(xa + s * q * n), 1.25, Z(ya - 6 * n)), (X(xa + s * q * n), 1.25, Z(ya - 6 * n - 24)), .055, rl, seg=12)
+        antara((X(xa), 1.25, Z(ya - 24)), (X(xa + s * 130), 1.25, Z(ya - 84 - 24)), .10, rl); [bola(.10, (X(xa + s * 130 * e), 1.25, Z(ya - 84 * e - 24)), rl, seg=16) for e in (0, 1)]
+    for xa, xb, y in ((190, 214, 216), (190, 214, 48), (16, 60, 132)): antara((X(xa), 1.25, Z(y - 24)), (X(xb), 1.25, Z(y - 24)), .10, rl)
+    # pintu kelas di setiap bordes dan jendela
+    pt = kayu('pintu gedung', '#b06a3c', '#7d4726', 1, 'Z', .45, .3)
+    for x, y in ((203, 216), (32, 132), (203, 48), (32, 300)): balok(x - 11.4, x + 11.4, y - 59, y, kp, 1.80, 1.95, .02); balok(x - 9.6, x + 9.6, y - 57, y, pt, 1.74, 1.9, .02); balok(x - 5.8, x + 5.8, y - 50, y - 33, kc, 1.70, 1.8, .01); bola(.11, (X(x + 7.2), 1.68, Z(y - 26)), mat('gagang pintu', '#e8c24a', .3, logam=.8), seg=16)
+    for x, y in ((104, 240), (146, 240), (146, 156), (104, 72), (62, 72)): balok(x - 15, x + 15, y - 24, y, kp, 1.80, 1.95, .02); [balok(x + e - 6.2, x + e + 6.2, y - 22, y - 2, kc, 1.74, 1.9, .01) for e in (-6.9, 6.9)]; balok(x - 17, x + 17, y, y + 2, kp, 1.6, 1.95, .02)
+    _terang(2.6); kamera_datar(36, 4); return dict(tembus=True)
