@@ -1068,23 +1068,37 @@ def _kubus_batu(a_, n, bulat, b=1):
                     F.append(q if s > 0 else q[::-1])
     V = np.array(V) * a_ / 2; h = a_ / 2 - bulat; I = np.clip(V, -h, h); E = V - I; g = np.linalg.norm(E, axis=1, keepdims=True); return V, np.where(g > 1e-9, I + E / np.maximum(g, 1e-9) * bulat, V), np.array(F)
 def t8_kubus():
-    """Satu batu kubus yang terus dipecah, 90 x 10 satuan; lima kotak @ 18 x 10 (180 x 100 SVG), kemiringan 15 derajat, 1 cm = 8 satuan SVG. Batunya diputar 27 derajat supaya tiga sisinya kelihatan; sudut depan bawah yang terdekat di y = 92. Kotak 1: batu utuh 8 cm (x 47-133, y 8-92). Kotak 2: 8 keping 4 cm. Kotak 3: 64 keping 2 cm. Kotak 4: 512 keping 1 cm. Kotak 5: gundukan 4.096 keping 0,5 cm (x 5-175, puncaknya y = 11). Kulit lama batunya lebih gelap daripada muka yang baru pecah."""
-    X = _kotak_sel(5, 18); a = _acak(5); c, s = cos(rad(15)), sin(rad(15)); z0 = (-4.2 + 3.2 * (cos(rad(27)) + sin(rad(27))) * s) / c; lama = np.array([warna(w)[:3] for w in ('#5f6165', '#74767a')]); baru = np.array([warna(w)[:3] for w in ('#a3a6aa', '#bcbfc2')])
-    m = _mw('andesit', .85, .04, benjol=.5, frek=6, jarak=.04, bintik=.30, frek2=13); m2 = _mw('andesit halus', .85, .03, benjol=.35, frek=9, jarak=.03, bintik=.28, frek2=13)
+    """Satu batu kubus yang terus dipecah lalu melapuk, 90 x 60 satuan; 5 kolom x 6 baris @ 18 x 10 (180 x 100 SVG), kemiringan 15 derajat, 1 cm = 8 satuan SVG. Batunya diputar 27 derajat supaya tiga sisinya kelihatan; sudut depan bawah yang terdekat di y = 92 di setiap kotak. Kolom 1: batu utuh 8 cm (x 47-133, y 8-92). Kolom 2: 8 keping 4 cm. Kolom 3: 64 keping 2 cm. Kolom 4: 512 keping 1 cm. Kolom 5: gundukan 4.096 keping 0,5 cm (x 5-175, puncaknya y = 11). Baris: umur 0, 2, 4, 6, 8, 10 ribu tahun untuk kolom 1-4, dan 0, 1, 2, 3, 4, 5 ribu tahun untuk kolom 5; setiap sisi keping terkikis 0,05 cm per seribu tahun, dan sisanya menjadi tanah cokelat di kakinya. Kulit lama batunya lebih gelap daripada muka yang baru pecah."""
+    X = _kotak_sel(5, 18); c, s = cos(rad(15)), sin(rad(15)); z0 = (-4.2 + 3.2 * (cos(rad(27)) + sin(rad(27))) * s) / c; lama = np.array([warna(w)[:3] for w in ('#5f6165', '#74767a')]); baru = np.array([warna(w)[:3] for w in ('#a3a6aa', '#bcbfc2')]); karat = np.array(warna('#8d6b4b')[:3]); YB = [(25 - 10 * r) / s for r in range(6)]
+    m = _mw('andesit', .85, .04, benjol=.5, frek=6, jarak=.04, bintik=.30, frek2=13); m2 = _mw('andesit halus', .85, .03, benjol=.35, frek=9, jarak=.03, bintik=.28, frek2=13); rm = _mw('tanah baru', .95, benjol=.6, frek=9, jarak=.05, bintik=.2, frek2=8); TANAH = ('#6c4730', '#80573a', '#583a27', '#916646')
     def derau3(P, f, b): return np.array([noise.fractal(Vector(p) * f + Vector((b, 2 * b, 3 * b)), 1, 2, 4) for p in P])
     yw = rad(-27); cy, sy = cos(yw), sin(yw)
-    def rakit(X0, N, sela, sub, bulat, kasar, putar, mt, tumpukan=False):
-        A = 6.4 / N; V0, V1, F0 = _kubus_batu(A, sub, bulat); VV, FF, WW = [], [], []; k = 0; nr = V1 / np.linalg.norm(V1, axis=1, keepdims=True); I = [(i, j, l) for l in range(N) for j in range(N) for i in range(N)]
+    def rakit(X0, Y0, N, sela, sub, bulat, kasar, putar, mt, umur=0, tumpukan=False):
+        a = _acak(5 + N); A0 = 6.4 / N; A = A0 - .08 * umur; k = A / A0; lapuk = min(1, umur / 7); tua = .55 * min(1, umur / 4); sisa = max(0, k) ** 3; Z0 = z0   # benihnya sama di semua baris, jadi kepingnya tidak berpindah saat waktunya digeser
+        q = 1 - sisa; r_, h_, y_ = (8.35, 2.55 * q ** .8, 5.2) if tumpukan else (6.6 + 1.7 * q ** .6, 2.65 * q ** .75, 2.0 + 1.6 * q)   # gundukan tanah di kakinya: makin sedikit batunya, makin tinggi
+        if umur: b_ = _acak(40 + N); P, R = _tumpuk(int(500 + 2600 * q ** .6), X0, Y0 + y_, z0, r_, max(h_, .3), b_, lambda: .06 + .26 * b_.random() ** 3, .35, 1.5); _sebar(_bentuk_remah(14, 2, .6), P, R, _palet(len(P), TANAH, 3 + N), rm)
+        if umur and h_ > .5: _isi_gunduk(X0, Y0 + y_, z0, r_ * .95, h_ * .9, '#6c4730', 1.5)
+        if A < .05: return
+        runtuh = (N == 4 and umur >= 8) or (N == 8 and umur >= 6); L = round(N ** 1.5)   # keping yang sudah terlalu kecil untuk bertumpuk terserak di atas tanahnya
+        V0, V1, F0 = _kubus_batu(A0, sub, min(bulat, .46 * A0)); _, V1, _ = _kubus_batu(A, sub, min(bulat * k + .10 * umur * (1 if N < 4 else .7), .47 * A)); VV, FF, WW = [], [], []; j = 0; nr = V1 / np.linalg.norm(V1, axis=1, keepdims=True); I = [(i, q, l) for l in range(N) for q in range(N) for i in range(N)]
         if tumpukan: a.shuffle(I)
-        else: I = [q for q in I if N < 5 or min(q) == 0 or max(q) == N - 1]   # keping di dalam tidak kelihatan
+        else: U = {(i, q): (a.gauss(0, 1), a.gauss(0, 1)) for i in range(N) for q in range(N)}   # satu tumpukan bergeser bersama, jadi keping atasnya tidak melayang
+        tinggi = 2.5 + 3.25 * k
         for q in I:
-            o = np.array([(e - (N - 1) / 2) * A for e in q]); P = V0 + o; luar = np.max(np.abs(P), 1) > 3.2 - 1e-6; d = derau3(P, .55, 4) if sub > 2 else np.array([a.uniform(-1, 1) for _ in V0]) * .6; t = (.5 + .45 * d)[:, None].clip(0, 1); W = np.where(luar[:, None], lama[0] * (1 - t) + lama[1] * t, baru[0] * (1 - t) + baru[1] * t) * a.uniform(.90, 1.08); p = V1 + nr * (d * kasar)[:, None]; R = Euler([a.gauss(0, putar) for _ in range(3)] if not tumpukan else [a.uniform(0, 6.3) for _ in range(3)]).to_matrix(); p = p @ np.array(R).T; p = p if tumpukan else np.stack([p[:, 0] * cy - p[:, 1] * sy, p[:, 0] * sy + p[:, 1] * cy, p[:, 2]], -1)
-            if tumpukan: u, h = a.uniform(0, 6.3), a.random(); v = a.random() ** .5; r = 8.45 * v; z = max(A * .55, (5.75 * (1 - v ** 1.25) ** 1.05) - A * .4 - 1.1 * h ** 2.2); c_ = (r * cos(u), 5.4 + r * sin(u), z0 + z)
-            else: c_ = ((q[0] - (N - 1) / 2) * (A + sela) + a.gauss(0, .12 * sela), (q[1] - (N - 1) / 2) * (A + sela) + a.gauss(0, .10 * sela), z0 + A * (q[2] + .5)); c_ = c_ if tumpukan else (c_[0] * cy - c_[1] * sy, c_[0] * sy + c_[1] * cy, c_[2])
-            VV.append(p + np.array([X0 + c_[0], c_[1], c_[2]])); FF.append(F0 + k); WW.append(W); k += len(V0)
+            o = np.array([(e - (N - 1) / 2) * A0 for e in q]); P = V0 + o; luar = np.max(np.abs(P), 1) > 3.2 - 1e-6; d = derau3(P, .55, 4) if sub > 2 else np.array([a.uniform(-1, 1) for _ in V0]) * .6; t = (.5 + .45 * d)[:, None].clip(0, 1); W = np.where(luar[:, None], lama[0] * (1 - t) + lama[1] * t, baru[0] * (1 - t) + baru[1] * t) * a.uniform(.90, 1.08); W = W * (1 - tua * (.55 + .45 * t)) + karat * tua * (.55 + .45 * t); p = V1 + nr * (d * (kasar + .012 * umur * min(1, A)))[:, None]; g = putar * (1 + umur * .8); R = Euler([a.gauss(0, g) for _ in range(3)] if not tumpukan else [a.uniform(0, 6.3) for _ in range(3)]).to_matrix(); p = p @ np.array(R).T; p = p if tumpukan else np.stack([p[:, 0] * cy - p[:, 1] * sy, p[:, 0] * sy + p[:, 1] * cy, p[:, 2]], -1)
+            if tumpukan: u, h = a.uniform(0, 6.3), a.random(); v = a.random() ** .5; r = 8.45 * v * (.92 + .08 * k); z = max(A * .55, (tinggi * (1 - v ** 1.25) ** 1.05) - A * .4 - 1.1 * k * h ** 2.2); c_ = (r * cos(u), 5.4 + r * (.8 + .2 * k) * sin(u), Z0 + z)
+            elif runtuh:
+                n_ = q[0] + N * q[1] + N * N * q[2]
+                if n_ >= L * L * (1 if N == 4 else .5): continue
+                t = N * (A0 + sela) / L; n_ = n_ * (1 if N == 4 else 2); u, v = (n_ % L - (L - 1) / 2 + a.gauss(0, .22)) * t, (n_ // L - (L - 1) / 2 + a.gauss(0, .22)) * t; c_ = (u * cy - v * sy, u * sy + v * cy + y_ * .7); v = ((c_[0] / r_) ** 2 + ((c_[1] - y_) / (.8 * r_)) ** 2) ** .5; c_ = (*c_, z0 + h_ * max(0, 1 - v ** 1.5) + A * .36)
+            else: e = (.012 * umur * min(A0, 1.2) if N > 1 else 0); u, v = U[q[0], q[1]]; c_ = ((q[0] - (N - 1) / 2) * (A0 + sela) + a.gauss(0, .12 * sela) * k + e * u, (q[1] - (N - 1) / 2) * (A0 + sela) + a.gauss(0, .10 * sela) * k + e * v, Z0 + A * (q[2] + .5)); c_ = (c_[0] * cy - c_[1] * sy, c_[0] * sy + c_[1] * cy, c_[2])
+            VV.append(p + np.array([X0 + c_[0], Y0 + c_[1], c_[2]])); FF.append(F0 + j); WW.append(W); j += len(V0)
         o = _jala_np('keping batu', np.concatenate(VV), np.concatenate(FF), np.concatenate(WW), mt); o.data.set_sharp_from_angle(angle=rad(38)); return o
-    rakit(X[0], 1, 0, 60, .16, .06, 0, m); rakit(X[1], 2, 1.25, 34, .10, .05, .016, m); rakit(X[2], 4, .56, 12, .07, .035, .022, m); rakit(X[3], 8, .27, 5, .045, .02, .03, m2); _isi = bubut([(0, 5.0), (3, 3.6), (6, 1.4), (7.9, 0)], mat('isi keping', '#6f6c68', .95), (X[4], 5.4, z0), seg=60); rakit(X[4], 16, 0, 2, .05, .02, 0, m2, True)
-    _terang_tanah(3.0, (.50, .70, -.90)); lampu((-24, -30, 18), 2600, 14, '#ffffff', (0, 0, 0)); kamera_datar(90, 15); return dict(tembus=True, terang=.12)
+    for b, Y0 in enumerate(YB):
+        u = 2 * b; rakit(X[0], Y0, 1, 0, 60, .16, .06, 0, m, u); rakit(X[1], Y0, 2, 1.25, 34, .10, .05, .016, m, u); rakit(X[2], Y0, 4, .56, 12, .07, .035, .022, m, u); rakit(X[3], Y0, 8, .27, 5, .045, .02, .03, m2, u)
+        if not b: bubut([(0, 5.0), (3, 3.6), (6, 1.4), (7.9, 0)], mat('isi keping', '#6f6c68', .95), (X[4], Y0 + 5.4, z0), seg=60)
+        rakit(X[4], Y0, 16, 0, 2, .05, .02, 0, m2, b, True); lampu((-24, Y0 - 30, 18), 2600, 14, '#ffffff', (0, Y0, 0))
+    _terang_tanah(3.0, (.50, .70, -.90)); o = kamera_datar(90, 15); o.location = Vector((0, -400 * c, 400 * s)); o.data.clip_end = 1200; return dict(tembus=True, terang=.12)
 
 # ---------- tumbuhan, tiga cara pelapukan ----------
 def _bentuk_daun(K=4, b=2, lebar=.5):
