@@ -303,7 +303,7 @@ def t8s_galian():
     G = [(x, y, tebal(x, y) + r * .25, r) for x, y, r in [(a.uniform(-7.5, 7.5), a.uniform(-6.6, 1.0), a.uniform(.018, .060) * (1 + 1.4 * (a.random() < .10))) for _ in range(6500)] if tebal(x, y) > .08]; _gumpal(G, MERAH, mm, 2, .8)
     # sebaris cabai kerdil dengan ajir bambu
     D, DM = [], _mw('daun cabai', .5, .25, .08); aj = kayu('ajir', '#dcc07a', '#b99a55', 1, 'Z')
-    for i in range(6): x = -4.35 + 1.72 * i; y = -2.55 + .10 * a.uniform(-1, 1); z = tebal(x, y); _cabai(x, y, z, a.uniform(.92, 1.15), False, 20 + i, D, 1 if i in (2, 4) else 0); antara((x + .22, y + .12, z - .1), (x + .22 + a.uniform(-.05, .05), y + .14, z + 2.0), .036, aj, seg=12)
+    for i in range(6): x = -3.68 + 1.55 * i; y = -3.15 + .10 * a.uniform(-1, 1); z = tebal(x, y); _cabai(x, y, z, a.uniform(1.0, 1.22), False, 20 + i, D, 1 if i in (2, 4) else 0); antara((x + .22, y + .12, z - .1), (x + .22 + a.uniform(-.05, .05), y + .14, z + 2.0), .036, aj, seg=12)
     _daunan(D, DM)
     # cangkul, sekop, dan sisa gundukan di tepi galian
     _gumpal([(-1.35 + 1.15 * q * cos(s), 3.2 + .95 * q * sin(s), .05 + .85 * (1 - q) ** .9 + a.uniform(-.05, .05), a.uniform(.09, .24)) for q, s in [(a.random() ** .55, a.uniform(0, 6.3)) for _ in range(520)]], MERAH, mm, 2, .7); bubut([(0, .82), (.35, .66), (.8, .25), (1.2, 0)], mat('isi gundukan', '#a8522f', .95), (-1.35, 3.2, 0)); _sekop_tancap((-1.75, 2.6, 2.45), (-1.42, 2.95, .66)); _cangkul((-.55, 1.35, 2.15), (.02, 1.72, .33), .5)
@@ -342,7 +342,7 @@ def _bendera(x, y, t=6.5):
 def _bongkah_semak(titik, w=('#4f8f3f', '#6aa64c', '#5b9a45', '#3f7d38')): return _gumpal(titik, w, _mw('semak', .9, benjol=.7, frek=6, jarak=.08), 3, .5, 2.2, (1.1, 1, .85))
 def t8s_lapangan():
     """Lapangan sekolah setelah hujan: lapangan tanah masih tergenang dan memantulkan langit serta gawang, sedangkan bak pasir lompat jauh di kanan depan sudah kering."""
-    a = _acak(3); cek = lambda x, y: 1 - halus(.66, 1.12, math.hypot((x + 4.3) / 5.4, (y - 1.2) / 3.3) + .30 * _awut(x * .33, y * .42, 3, 3)); tg = lambda x, y: .035 * _awut(x * .5, y * .5, 1, 4) + .012 * _awut(x * 3, y * 3, 2, 3) - .15 * cek(x, y) - .10 * (1 - halus(.4, 1.0, math.hypot((x + 9.5) / 2.4, (y + 3.4) / .8) + .3 * _awut(x * .5, y * .5, 8, 3))) - .25 * (1.8 < x < 5.1 and -3.2 < y < 2.55)
+    a = _acak(3); cek = lambda x, y: 1 - halus(.66, 1.12, math.hypot((x + 4.3) / 5.4, (y - 1.2) / 3.3) + .30 * _awut(x * .33, y * .42, 3, 3)); tg = lambda x, y: .018 + .035 * _awut(x * .5, y * .5, 1, 4) + .012 * _awut(x * 3, y * 3, 2, 3) - .15 * cek(x, y) - .10 * (1 - halus(.4, 1.0, math.hypot((x + 9.5) / 2.4, (y + 3.4) / .8) + .3 * _awut(x * .5, y * .5, 8, 3))) - .25 * (1.8 < x < 5.1 and -3.2 < y < 2.55)
     T = [warna(c) for c in ('#96693f', '#a97a4c', '#5e4029')]; warna_tanah = lambda x, y, z: _aduk(_aduk(T[0], T[1], .5 + .9 * _awut(x * .6, y * .6, 5, 4)), T[2], max(0, min(1, (.012 - z) * 16)) * (z > -.24))
     _medan(lambda i, j: ((x := -24 + 27 * i), (y := -11 + 31 * j), tg(x, y)), warna_tanah, 330, 380, _mw('tanah lapangan', .85, benjol=.6, frek=9, jarak=.035, bintik=.25, frek2=9)); _medan(lambda i, j: ((x := 3 + 27 * i), (y := -11 + 31 * j), tg(x, y)), warna_tanah, 150, 170, _mw('tanah lapangan', .85, benjol=.6, frek=9, jarak=.035, bintik=.25, frek2=9))
     kubus((60, 40, .02), (-12, 2, -.062), mat('genangan', '#a9bccb', .025, logam=.82, benjol=.05, frek=1.6, jarak=.02), 0)
@@ -429,7 +429,7 @@ def t8s_batu_tenggelam():
     _medan(lambda i, j: ((x := -26 + 54 * i), (y := -9 + 48 * j ** 1.5), tn(x, y) - .02), lambda x, y, z: _aduk(warna('#4c7a32'), warna('#5f8f3c'), .5 + .9 * _awut(x * .5, y * .5, 2, 3)), 200, 200, _mw('tanah halaman', .95, benjol=.6, frek=9, jarak=.05))
     def boleh(x, y):
         d, i = dl(x, y); return None if d < (.985 if i < 2 else 1.03) else tn(x, y)
-    hr = ('#6da83f', '#86bd52', '#559536', '#9cc95e', '#79b249'); m = _mw('rumput', .6, sss=.06); _rumput((-7.5, 8, -6.8, 1.4), 52000, hr, (.09, .19), .016, boleh, 5, .7, m, .42, 1.15); _rumput((-13, 15, 1.2, 9), 46000, hr, (.11, .23), .022, boleh, 6, .7, m, .42, 1.1); _rumput((-24, 27, 8.5, 26), 26000, hr, (.18, .36), .05, None, 7, .6, m, .5, 1.1)
+    hr = ('#7dba48', '#96cb5c', '#66a63f', '#aed66c', '#89c152'); m = _mw('rumput', .6, sss=.10); _rumput((-7.5, 8, -6.8, 1.4), 52000, hr, (.09, .19), .016, boleh, 5, .7, m, .42, 1.15); _rumput((-13, 15, 1.2, 9), 46000, hr, (.11, .23), .022, boleh, 6, .7, m, .42, 1.1); _rumput((-24, 27, 8.5, 26), 26000, hr, (.18, .36), .05, None, 7, .6, m, .5, 1.1)
     # helai panjang yang menutupi tepi batu-batu lama
     a = _acak(9); D = []
     for i in range(5):
@@ -441,7 +441,7 @@ def t8s_batu_tenggelam():
     # latar: undakan dan teras rumah di ujung jalan, semak, pagar, pohon
     ks = mat('undakan', '#e8dcc4', .8, benjol=.2, frek=8); [kubus((9 - .1 * i, 2.2, .9), (13.5, 11.5 + 1.8 * i, .45 + .85 * i), ks, .08) for i in range(3)]; kubus((22, 1, 16), (20, 18, 8), mat('dinding rumah', '#f6dfae', .9), .05); kubus((4.6, .3, 11), (14.0, 17.4, 7.6), kayu('pintu rumah', '#a5673a', '#74452a', .3, 'Z'), .08); kubus((5.4, .24, 11.6), (14.0, 17.45, 7.8), mat('kusen rumah', '#fffaf0', .6), .06)
     B = [(x + a.uniform(-.5, .5), 18.6 + a.uniform(-.9, 1.4), a.uniform(.3, 2.7), a.uniform(.55, .95)) for x in [-25 + .115 * i for i in range(285)]]; _bongkah_semak(B); K = [Vector((x, y, z)) + Vector((a.uniform(-.5, .5), -1, a.uniform(-.1, .8))).normalized() * q * 1.02 for x, y, z, q in B if y < 18.6 and a.random() < .55]; _gumpal([(*k, a.uniform(.15, .25)) for k in K], ('#f2577f', '#f98fae', '#ffd1dc', '#e23c5f'), _mw('bunga semak', .7), 2, .5); [pohon(x, y, 0, s, w) for x, y, s, w in ((-17, 30, 5.0, '#5f9a4a'), (-4, 34, 5.8, '#4f8a42'), (8, 38, 5.4, '#6aa651'), (-29, 34, 6, '#4f8a42'))]
-    _cerah((.50, .52, -.66), 3.7); lampu((-8, -10, 8), 380, 6, '#fff0d8', (0, 0, 0)); kamera((-.42, -11.5, 3.75), (-.02, .2, 1.62), 32.5, .45, (0, -.3, .3)); return dict(terang=.08)
+    _cerah((.84, -.02, -.56), 4.6); lampu((-6, -11, 8), 420, 7, '#fff0d8', (0, 0, 0)); kamera((-.42, -11.5, 3.75), (-.02, .2, 1.62), 32.5, .45, (0, -.3, .3)); return dict(terang=.22)
 
 # ---------- 8. waduk ----------
 def _kapal_keruk(pos, rot=0, s=1):
@@ -481,7 +481,7 @@ def t8s_waduk():
     _medan(lambda i, j: ((x := (-66 + 128 * i)), (y := -21 + 96 * j ** 1.25), tinggi(x, y)), cat, 470, 410, _mw('daratan waduk', .95, benjol=.55, frek=2.2, jarak=.22, bintik=.2, frek2=1.6))
     # air: cokelat di sungai dan delta, berpusar menjadi biru
     A = _jenjang_w([(0, '#b0743c'), (.32, '#ab7f4d'), (.52, '#93906c'), (.70, '#5d989a'), (.86, '#3a8bb0'), (1, '#2a78a8')])
-    def air(x, y, z): u, v = x + 3.2 * _awut(x * .13, y * .13, 1, 4), y + 3.2 * _awut(x * .13, y * .13, 5, 4); t = (math.hypot((u + 10.5) / 18.5, (v - 2.2) / 12)) - .16; return A(t + .10 * _awut(u * .35, v * .35, 9, 4)) if x > -14 else A(.02 + .1 * _awut(x * .4, y * .4, 3, 3))
+    def air(x, y, z): u, v = x + 3.2 * _awut(x * .13, y * .13, 1, 4), y + 3.2 * _awut(x * .13, y * .13, 5, 4); t = (math.hypot((u + 10.5) / 18.5, (v - 2.2) / 12)) - .16; return _aduk(A(.02 + .1 * _awut(x * .4, y * .4, 3, 3)), A(t + .10 * _awut(u * .35, v * .35, 9, 4)), halus(-19, -8.5, x))
     _medan(lambda i, j: (-66 + 98 * i, -21 + 64 * j, -.05), air, 420, 300, _mw('air waduk', .10, .5, benjol=.35, frek=2.6, jarak=.05, ior=1.33))
     # bendungan urugan batu, jalan di puncaknya, dan rumah pintu air
     with Kumpul() as g:
@@ -522,8 +522,8 @@ def _darwin(x, y, pose, putar=0, s=1.15, z=0, tua=False, topi='tinggi', jas='#3c
             jg = mat('janggut', '#f6f3ec', .85, sss=.2, benjol=.8, frek=9, jarak=.06); lebur([bola(.33, (kx + .27, 0, kz - .36), None, (1, 1.32, 1)), bola(.31, (kx + .40, 0, kz - .66), None, (.95, 1.15, 1.05)), bola(.23, (kx + .44, 0, kz - .98), None, (.9, 1.05, 1.1)), bola(.12, (kx + .46, 0, kz - 1.26), None, (.8, .9, 1.2)), *[bola(.21, (kx + .20, e * .44, kz - .30), None, (1.15, .62, 1.25)) for e in (-1, 1)], *[bola(.15, (kx + .06, e * .53, kz - .02), None, (.95, .42, 1.5)) for e in (-1, 1)], *[bola(.12, (kx + .54, e * .13, kz - .19), None, (.8, 1.35, .62)) for e in (-1, 1)]], jg, .035, 5)
             [bola(.075, (kx + .55, e * .24, kz + .14), jg, (.8, 1.5, .55), 16) for e in (-1, 1)]
             if not topi: lebur([bola(.17, (kx + .60 * cos(q) - .06, .60 * sin(q), kz + .02 - .06 * cos(q)), None, (1, 1, 1.35), 18) for q in [rad(95 + 170 * i / 12) for i in range(13)]], jg, .04, 4)
-        if topi == 'tinggi': tp = mat('topi tinggi', '#2c2622', .55, lapis=.25); bubut([(0, 1.02), (.44, 1.02), (.48, .97), (.43, .52), (.45, .10), (.72, .10), (.82, .14), (.83, .09), (.72, .02), (0, .02)], tp, (kx - .08, 0, kz + .36), seg=72, rot=(0, .06, 0)); bubut([(.455, .11), (.448, .30), (.46, .30), (.468, .11)], mat('pita topi', '#8a5a3a', .6), (kx - .08, 0, kz + .36), seg=72, rot=(0, .06, 0))
-        elif topi: tp = mat('topi lebar', '#26262e', .85, benjol=.3, frek=18); bubut([(0, .62), (.30, .60), (.46, .48), (.50, .22), (.52, .10), (.80, .08), (1.02, .02), (1.03, -.03), (.80, .01), (.5, 0), (0, 0)], tp, (kx - .06, 0, kz + .30), seg=72, rot=(0, .05, 0))
+        if topi == 'tinggi': tp = mat('topi tinggi', '#2c2622', .55, lapis=.25); bubut([(0, 1.06), (.52, 1.06), (.56, 1.01), (.51, .55), (.56, .10), (.80, .10), (.90, .14), (.91, .09), (.80, .02), (0, .02)], tp, (kx - .10, 0, kz + .38), seg=72, rot=(0, .06, 0)); bubut([(.560, .11), (.546, .31), (.560, .31), (.576, .11)], mat('pita topi', '#8a5a3a', .6), (kx - .10, 0, kz + .38), seg=72, rot=(0, .06, 0))
+        elif topi: tp = mat('topi lebar', '#26262e', .85, benjol=.3, frek=18); bubut([(0, .66), (.34, .64), (.53, .53), (.60, .28), (.635, .10), (.86, .08), (1.06, .02), (1.07, -.03), (.86, .01), (.6, 0), (0, 0)], tp, (kx - .11, 0, kz + .32), seg=72, rot=(0, .05, 0))
     return induk(k.isi, (x, y, z - .5 * s * p), (0, 0, putar), .5 * s)
 def _gerobak_dorong(pos, rot=0, s=1):
     """Gerobak dorong kayu zaman dulu menghadap kanan: roda berjari-jari di depan, bak miring, dua gagang di belakang. Bibir baknya di z = 1,25."""
@@ -591,7 +591,7 @@ def t8s_cerita_parit():
     cat = lambda x, y, z: _aduk(L(tn(x, yw) - z + .05 * _awut(x * 1.2, z * 1.2, 3, 3)), warna('#c98d5e'), .45 * max(0, _awut(x * 2.2, z * 2.2, 8, 3) - .1) * (z < -.55)); _medan(lambda i, j: ((x := -6.5 + 13 * i), yw + .10 * _awut(x * 1.1, j * 2, 4, 4) * min(1, j * 8) + .03 * j, tn(x, yw) - (D + .1) * j), cat, 330, 90, md)
     _medan(lambda i, j: ((x := -8 + 16 * i), (y := -7 + 8.2 * j), -D + .05 * _awut(x * .8, y * .8, 6, 4)), lambda x, y, z: _aduk(warna('#a5623c'), warna('#bd7a4c'), .5 + .9 * _awut(x * .7, y * .7, 2, 4)), 150, 90, md)
     # kapur, batu api, akar rumput
-    kp = _mw('kapur', .9, sss=.15, benjol=.4, frek=14, jarak=.02); _gumpal([(x, yw - .035 + a.uniform(-.02, .02), garis(x) + a.gauss(0, .024), a.uniform(.020, .054)) for x in [-6.3 + 12.6 * a.random() for _ in range(560)]], KAPUR, kp, 2, .9, pipih=(1.25, .8, .8)); bt = _mw('batu api', .55, .2, benjol=.4, frek=9, jarak=.03)
+    kp = _mw('kapur', .9, sss=.15, benjol=.4, frek=14, jarak=.02); _gumpal([(x, yw - .035 + a.uniform(-.02, .02), garis(x) + a.gauss(0, .024), a.uniform(.020, .054)) for x in [-6.3 + 12.6 * a.random() for _ in range(380)]], KAPUR, kp, 2, .9, pipih=(1.25, .8, .8)); bt = _mw('batu api', .55, .2, benjol=.4, frek=9, jarak=.03)
     _gumpal([(x, yw - .02, z, r) for x, z, r in [(a.uniform(-6.3, 6.3), -a.uniform(.50, 1.65), a.uniform(.022, .060) * (1 + 1.0 * (a.random() < .16))) for _ in range(300)]], ('#8d847c', '#6d6766', '#b8aa94', '#a18a74'), bt, 2, .8, pipih=(1.3, .7, .9)); _gumpal([(a.uniform(-7, 7), a.uniform(-5, .8), -D + .05, a.uniform(.03, .10)) for _ in range(220)], ('#8d8a88', '#b5794f', '#c9c1b2', '#a5623c'), bt, 2, .8)
     ak = mat('akar rumput', '#cdb58a', .8); [pipa([(x, yw - .02, tn(x, yw) - .02), (x + a.uniform(-.05, .05), yw - .06, tn(x, yw) - t * .5), (x + a.uniform(-.10, .10), yw - .03, tn(x, yw) - t)], .007, ak, sisi=2, ujung=lambda q: 1.1 - q) for x, t in [(a.uniform(-6.2, 6.2), a.uniform(.08, .24)) for _ in range(150)]]
     # padang di atasnya
