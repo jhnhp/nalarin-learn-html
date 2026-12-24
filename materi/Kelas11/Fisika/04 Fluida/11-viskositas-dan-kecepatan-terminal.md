@@ -39,7 +39,7 @@ misi: ringan | Tarik pelat di atas madu dengan gaya di bawah 1,5 N
 
 ## Konsep dan contoh | Lapisan yang saling menahan
 
-Cairan mengalir seperti tumpukan lapisan yang saling menahan. Ukuran kekentalannya disebut **viskositas**, $\eta$ (dibaca eta).
+Cairan mengalir seperti tumpukan lapisan yang saling menahan. Ukuran kekentalannya disebut **viskositas** atau koefisien viskositas, $\eta$ (dibaca eta).
 
 :::svg gambar/lapisan.svg
 Makin dekat ke pelat bawah, lapisannya makin lambat.

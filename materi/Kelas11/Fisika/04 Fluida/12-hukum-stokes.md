@@ -65,7 +65,8 @@ Jawaban: 1,2 cm/s. Udara yang naik lebih cepat dari itu sudah menahannya di atas
 ### Gesekan gliserin
 Bola berjari-jari 1 mm bergerak 0,01 m/s di gliserin, $\eta = 1,5$ Pa·s. Berapa gaya geseknya?
 1. $r = 1$ mm $= 0,001$ m.
-2. $F = 6 \times 3,14 \times 1,5 \times 0,001 \times 0,01 \approx 2,8 \times 10^{-4}$ N.
+2. $6\pi\eta \approx 6 \times 3,14 \times 1,5 \approx 28,3$.
+3. $F = 28,3 \times 0,001 \times 0,01 = 2,83 \times 10^{-4}$ N.
 ### Bola yang lebih besar
 Bola 1 mm turun 0,4 cm/s. Bola 3 mm dari bahan yang sama dijatuhkan di cairan yang sama.
 1. Jari-jarinya 3 kali, jadi $r^2$ menjadi [[9]] kali.
