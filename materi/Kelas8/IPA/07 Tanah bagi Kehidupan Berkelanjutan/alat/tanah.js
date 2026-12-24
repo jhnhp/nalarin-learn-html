@@ -1,7 +1,7 @@
 /* Alat bab Tanah bagi Kehidupan Berkelanjutan, bagian pertama: sarapan, gambut, pecah, waktu, bongkar, gali, cuci. Bagian kedua di subur.js.
    Bendanya render Blender, adegannya di contoh/blender/adegan_tanah8.py. Air, butiran, panah, dan angkanya digambar kode. */
 (() => {
-  const {el, tulis, buat, lapor, misi, bidang, geser, segmen, hasil, gerakkan, lapis} = Alat;
+  const {el, tulis, buat, lapor, misi, bidang, geser, segmen, hasil, gerakkan, lapis, panahTepi} = Alat;
   const GAMBAR = document.currentScript.src.replace(/alat\/[^/]*$/, 'gambar/');
   // sepotong gambar: lembar W x H satuan, diambil dari (sx, sy) seluas sw x sh, dipasang di (x, y) selebar w
   const potong = (nama, W, H, sx, sy, sw, sh, x, y, w = sw, a = '') => `<svg x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${(w * sh / sw).toFixed(1)}" viewBox="${sx} ${sy} ${sw} ${sh}" ${a}><image href="${GAMBAR}${nama}.webp" width="${W}" height="${H}"/></svg>`;
@@ -9,6 +9,7 @@
   // tulisan di atas gambar, bertepi gelap supaya terbaca di atas tanah dan air
   const tera = (x, y, t, a = '') => `<text x="${x}" y="${y}" ${a} font-size="15" font-weight="700" fill="#fff" stroke="#1b2333" stroke-opacity=".6" stroke-width="3.4" stroke-linejoin="round" paint-order="stroke">${t}</text>`;
   const kabar = isi => { const k = el('<div class="kabar" aria-live="polite"></div>'); isi.appendChild(k); return (t, jenis = '') => { k.className = 'kabar ' + jenis; k.innerHTML = t; }; };
+  const kendali = isi => { const k = el('<div class="geser"></div>'); isi.appendChild(k); return k; };
   const deret = (isi, nama, tekan) => { const d = el('<div class="deret"></div>'); isi.appendChild(d); return nama.map((n, i) => { const b = el(`<button type="button" class="btn sm">${n}</button>`); d.appendChild(b); b.onclick = () => tekan(i); return b; }); };
   const utuh = t => String(t).replace(/ /g, '&nbsp;'), n1 = v => v.toFixed(1), jepit = (a, x, b) => Math.max(a, Math.min(b, x)), mulus = t => t * t * (3 - 2 * t);
   // benda di dalam gambar yang bisa diketuk dan dipilih dengan papan ketik
@@ -56,4 +57,32 @@
     ketuk(s, lacak); lukis(0); kata('Ketuk benda di meja, lalu telusuri asalnya sampai ke ujung.'); segar();
   });
   misi('sarapan', {telur: k => k.telur, sisa: k => k.sisa, benda: k => k.benda});
+
+  /* ---------- 2. gambut: air di kebun gambut diturunkan, lalu waktunya dijalankan ---------- */
+  buat('gambut', isi => {
+    // CO2 dan penurunan permukaan menurut kedalaman air d (cm): Hooijer dkk. 2010, diukur di kebun Sumatra. 1 m = 40 satuan gambar.
+    const Y = 100, CM = .4, MINERAL = 217, co2 = d => .91 * d, laju = d => 1.5 + .0498 * d; let henti = () => {};
+    const s = bidang(isi, 262, 'Penampang kebun sawit di atas gambut setebal 3 meter, dengan parit, pintu air, dan patok beton.'); s.style.borderRadius = '14px';
+    const lembar = (y0, y1, y, a = '') => potong('gambut', 360, 170, 0, y0, 360, y1 - y0, 0, y, 360, a);
+    // lapisan atas (0-75 di lembarnya) ikut turun bersama permukaannya, bagian bawah dan tanah mineralnya diam
+    const [dasar, atas] = lapis(s, `<defs><linearGradient id="gb-l" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8ec5ea"/><stop offset="1" stop-color="#eaf4f6"/></linearGradient><linearGradient id="gb-p" x1="0" y1="0" x2="0" y2="75" gradientUnits="userSpaceOnUse"><stop offset=".84" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient><mask id="gb-m" maskUnits="userSpaceOnUse" x="0" y="0" width="360" height="75"><rect width="360" height="75" fill="url(#gb-p)"/></mask><clipPath id="gb-c"><rect data-g="potong" width="360" height="170"/></clipPath></defs>
+      <rect width="360" height="262" fill="url(#gb-l)"/><g data-g="parit"><rect x="285" y="0" width="60" height="62" fill="#3a2a1c" opacity=".35"/>${potong('gambut-benda', 360, 170, 286, 99, 58, 71, 286, -11)}</g><rect data-g="air" x="285" width="60" fill="#3d9fd8" opacity=".62"/><g clip-path="url(#gb-c)">${lembar(0, 170, Y)}</g><g data-g="kulit"><g mask="url(#gb-m)">${lembar(0, 75, 0)}</g></g><g data-g="jenuh" fill="#2f8fd0" opacity=".34"><rect width="285" height="170"/><rect x="345" width="15" height="170"/></g>${lembar(MINERAL - Y, 162, MINERAL)}<g data-g="sawit"></g>${potong('gambut-benda', 360, 170, 219, 9, 12, 161, 106, 99, 12)}`);
+    const G = Object.fromEntries([...dasar.querySelectorAll('[data-g]')].map(e => [e.dataset.g, e]));
+    const k = kendali(isi), gD = geser(k, 'Muka air di bawah permukaan', [30, 100, 10, 80], v => v + ' cm', () => segar('air')), gT = geser(k, 'Waktu', [0, 25, 1, 0], v => v + ' tahun', () => { henti(); segar('waktu'); }), [putar] = deret(isi, ['Jalankan 25 tahun'], () => jalan()), angka = hasil(isi, ['CO₂ per hektare per tahun', 'Permukaan gambut turun']), kata = kabar(isi);
+    const sawit = (x, turun, batas) => turun < batas ? `<g transform="rotate(${n1(11 * turun / batas)} ${x} 0)">${potong('gambut-benda', 360, 170, 0, 76, 90, 94, x - 45, -92)}</g>` : potong('gambut-benda', 360, 170, 91, 86, 88, 84, x - 28, -81);
+    const tegak = (x, y1, y2, w) => `<path d="M${x} ${n1(y1 + 3)}V${n1(y2 - 3)}" stroke="#1b2333" stroke-opacity=".6" stroke-width="5"/><path d="M${x - 5} ${n1(y1)}h10M${x - 5} ${n1(y2)}h10M${x} ${n1(y1)}V${n1(y2)}" stroke="${w}" stroke-width="2"/>`;
+    const segar = (yang = '') => { const d = gD.v, t = gT.v, turun = laju(d) * t, y = Y + turun * CM, a = y + d * CM, h = co2(d) * .36, aman = d <= 40;
+      G.potong.setAttribute('y', n1(y + 62)); G.kulit.setAttribute('transform', `translate(0 ${n1(y)})`); G.parit.setAttribute('transform', `translate(0 ${n1(y)})`); G.air.setAttribute('y', n1(a)); G.air.setAttribute('height', n1(Math.max(0, y + 61 - a))); G.jenuh.setAttribute('transform', `translate(0 ${n1(a)})`); G.sawit.setAttribute('transform', `translate(0 ${n1(y)})`); G.sawit.innerHTML = sawit(38, turun, 95) + sawit(203, turun, 60);
+      atas.innerHTML = [14, 64, 88, 236, 263].map(x => panahTepi(x, y - 3, x, y - 5 - h, 'var(--w-j)', 4.5)).join('') + tera(263, n1(y - h - 12), 'CO₂', 'text-anchor="middle"') + `<path d="M0 ${n1(a)}H360" stroke="#dff3ff" stroke-width="2" stroke-dasharray="6 5"/>` + tera(8, n1(a + 16), 'muka air') + tegak(272, y, a, '#fff') + tera(263, n1((y + a) / 2 + 5.5), d + ' cm', 'text-anchor="end"') + tera(352, 252, 'tanah mineral', 'text-anchor="end"') +
+        (turun > 4 ? `<path d="M118 ${Y}H176" stroke="#1b2333" stroke-width="1.6" stroke-dasharray="4 3"/>` + (turun * CM > 7 ? tegak(126, Y, y, '#fff') : '') + tera(134, n1(turun * CM > 24 ? (Y + y) / 2 + 5.5 : Y - 6), tulis(turun) + ' cm') : '');
+      angka(tulis(co2(d), 1) + ' ton', tulis(turun) + ' cm');
+      kata(!yang ? 'Kebun ini dibuka di atas gambut. Patok betonnya tertanam sampai tanah mineral, dan ujungnya masih rata dengan permukaan. Jalankan waktunya.' :
+        yang === 'air' && aman ? `CO₂-nya tinggal ${utuh(tulis(co2(d), 1) + ' ton')}. Gambut yang terendam sulit dimasuki udara, jadi hampir tidak membusuk. Aturan pemerintah juga membatasi airnya paling dalam 40 cm.` :
+        yang === 'air' ? `Gambut setebal ${d} cm di atas air sekarang kena udara. Mikroba menguraikannya, dan setiap hektare melepas ${utuh(tulis(co2(d), 1) + ' ton')} CO₂ per tahun.` :
+        turun >= 100 ? `Setelah ${t} tahun, patoknya menonjol <b>${utuh(tulis(turun) + ' cm')}</b>. Patoknya tidak naik, tetapi gambutnya terurai menjadi CO₂ dan memadat. Akar sawitnya sampai kehilangan pegangan.` :
+        t ? `Setelah ${t} tahun, permukaannya turun ${utuh(tulis(turun) + ' cm')}. Gambut di atas air terurai menjadi CO₂ dan memadat.` + (aman ? ' Airnya sudah dinaikkan, tetapi gambutnya tetap turun, hanya lebih lambat.' : '') : 'Patok betonnya masih rata dengan permukaan.', yang === 'air' && aman ? 'ok' : turun >= 100 ? 'no' : ''); lapor(isi, {d, turun}); };
+    const jalan = () => { henti(); gT.v = 0; putar.disabled = true; const lepas = gerakkan(4.5, t => { const n = Math.round(25 * t / 4.5); if(n !== gT.v){ gT.v = n; segar('waktu'); } }, () => { putar.disabled = false; gT.v = 25; segar('waktu'); }); henti = () => { lepas(); putar.disabled = false; }; };
+    segar();
+  });
+  misi('gambut', {amblas: k => k.d >= 80 && k.turun >= 100, separuh: k => k.d <= 40});
 })();
