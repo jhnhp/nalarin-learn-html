@@ -201,4 +201,22 @@
     jalan(isi, d, dt => { t = (t + dt) % LAMA; gambarkan(); });
   });
   misi('doppler', {sumber: k => !k.vp && k.vs === 20, pendengar: k => !k.vs && k.vp > 0, besar: k => k.dekat > 750});
+
+  /* ---------- 11. dua bilah gangsa; jendela gambarnya 1 detik selebar 312 satuan. Getarannya digambar 22 kali per detik, bukan 400, tetapi selisihnya tepat. ---------- */
+  buat('layangan', isi => {
+    const X0 = 24, W = 312, Y1 = 104, Y2 = 182, F1 = 400, s = bidang(isi, 246, 'Dua bilah gangsa, gelombang keduanya, dan hasil penjumlahannya selama satu detik'), k = kendali(isi), kata = kabar(isi); let jarum = -1, henti = () => {}, tunda = 0; const tiga = new Set();
+    const f = geser(k, 'Bilah kedua', [394, 406, 1, 402], v => v + ' Hz', () => ubah()), D2 = () => f.v - F1, awal = () => D2() ? Math.PI : 0;
+    const satu = x => Math.sin(TAU * 22 * (x - X0) / W), dua = x => Math.sin(TAU * (22 + D2()) * (x - X0) / W + awal()), selubung = x => 2 * Math.abs(Math.cos((TAU * D2() * (x - X0) / W + awal()) / 2));
+    const bilah = (x, w, nama) => `<path d="M${x} 26q56 -13 112 0v15q-56 -13 -112 0Z" fill="#c98a3a" stroke="#8a5a1d" stroke-width="1.6" stroke-linejoin="round"/><path d="M${x + 6} 28q50 -10 100 0" fill="none" stroke="#f3cf93" stroke-width="2.4" stroke-linecap="round"/><circle cx="${x + 22}" cy="30" r="2.6" fill="#5b3a10"/><circle cx="${x + 90}" cy="30" r="2.6" fill="#5b3a10"/>` + teks(x + 56, 64, nama, w, 'middle', 15);
+    function gambarkan(){
+      const n = Math.abs(D2()); let o = bilah(40, D, F1 + ' Hz') + bilah(208, J, f.v + ' Hz') + kurva(X0, X0 + W, x => Y1 - 13 * satu(x), D, 2.2, 'stroke-opacity=".9"') + kurva(X0, X0 + W, x => Y1 - 13 * dua(x), J, 2.2, 'stroke-opacity=".9"');
+      for(const a of [1, -1]) o += `<path d="${lintas(X0, X0 + W, x => Y2 - a * 17 * selubung(x))}" fill="none" stroke="${U}" stroke-width="1.6" stroke-dasharray="4 4" stroke-opacity=".7"/>`;
+      o += kurva(X0, X0 + W, x => Y2 - 17 * (satu(x) + dua(x)), U, 2.6) + teks(X0, 141, 'jumlah keduanya', U, 'start', 13); for(let i = 0; i < n; i++) o += teks(X0 + (i + .5) / n * W, 229, i + 1, INK, 'middle', 14);
+      o += `<path d="M${X0} 236v6M${X0 + W} 236v6M${X0} 239H${X0 + W}" stroke="${SAMAR}" stroke-width="1.6" fill="none"/>` + teks(X0 + W, 141, '1 detik', SAMAR, 'end', 13); if(jarum >= 0) o += `<path d="M${r1(X0 + (jarum % 1) * W)} 84V218" stroke="${H}" stroke-width="2.6"/>`; s.innerHTML = o;
+    }
+    function ubah(){ henti(); diam(); jarum = -1; gambarkan(); const n = Math.abs(D2()); kata(n ? `Selisihnya ${n} Hz. Bunyinya mengeras lalu melemah <b>${n} kali setiap detik</b>.` : 'Frekuensinya sama. Bunyinya rata, tanpa layangan.', n ? '' : 'ok'); clearTimeout(tunda); tunda = setTimeout(() => { if(n === 3) tiga.add(f.v); lapor(isi, {n, tiga: tiga.size}); }, 260); }
+    const d = el('<div class="deret"></div>'); isi.appendChild(d); const BILAH = [[1, 1, 3.6], [2.76, .10, .25], [5.4, .05, .08]];
+    dengarkan(d, () => { henti(); bunyikan((ac, g, t) => { const balik = ac.createGain(); balik.gain.value = D2() ? -1 : 1; balik.connect(g); return [...nada(F1, BILAH)(ac, g, t), ...nada(f.v, BILAH)(ac, balik, t)]; }, 4, .13); henti = Alat.gerakkan(4, t => { jarum = t; gambarkan(); }, () => { jarum = -1; gambarkan(); }); }, 'Pukul keduanya'); ubah();
+  });
+  misi('layangan', {lima: k => k.n === 5, tiga: k => k.tiga > 1, hilang: k => k.n === 0});
 })();
