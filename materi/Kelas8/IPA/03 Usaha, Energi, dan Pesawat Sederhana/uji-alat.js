@@ -5,5 +5,8 @@ module.exports = {
   'konsep-usaha-ilmiah': {
     dorong: `geser(0,50);tombol('Lakukan');${usai}geser(0,150);geser(1,4);tombol('Lakukan');${usai}geser(0,200);geser(1,3);tombol('Lakukan');${usai}await harap('150 x 4 dan 200 x 3','enam');tombol('Dorong tembok');geser(0,300);geser(1,5);tombol('Lakukan');${usai}await harap('tembok 300 N','tembok');tombol('Bawa galon');geser(1,4);tombol('Lakukan');${usai}await harap('galon 4 m','galon');tombol('Angkat galon');geser(1,1.2);tombol('Lakukan');${usai}`},
   'energi-kinetik-potensial': {
-    rem: `tombol('Rem');${usai}geser(0,20);tombol('Rem');${usai}await harap('10 dan 20 m/s','empat');tombol('300 kg');tombol('Rem');${usai}await harap('150 dan 300 kg pada 20 m/s','muatan');tombol('150 kg');geser(0,12);tombol('Rem');${usai}await harap('12 m/s','zebra');`},
+    rem: `tombol('Rem');${usai}geser(0,20);tombol('Rem');${usai}await harap('10 dan 20 m/s','empat');tombol('300 kg');tombol('Rem');${usai}await harap('150 dan 300 kg pada 20 m/s','muatan');tombol('150 kg');geser(0,12);tombol('Rem');${usai}await harap('12 m/s','zebra');`,
+    acuan: `tombol('Meja',1);await harap('garis nol di meja','nol');for(const garis of ['Tanah','Lantai atas']){tombol(garis,1);await tunggu(700);tombol('Lantai atas');await tunggu(700);tombol('Rak');await tunggu(1100)}await harap('lantai atas ke rak, dua garis nol','selisih');`},
+  'kekekalan-energi-mekanik': {
+    luncur: `tombol('Luncurkan');await tunggu(500);tombol('Jeda');await tunggu(300);tombol('Lanjutkan');${usai}tombol('Landai');tombol('Luncurkan');${usai}await harap('curam dan landai dari 4 m','kembar');geser(0,7.2);tombol('Luncurkan');${usai}await harap('7,2 m','duabelas');tombol('Mangkuk');tombol('Ada gesekan');geser(0,2);tombol('Luncurkan');${usai}await harap('mangkuk dengan gesekan','panas');`},
 };
