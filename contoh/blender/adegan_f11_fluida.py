@@ -375,3 +375,48 @@ def f11f_pemberat():
     """Pemberat kuningan berkait, 40 x 60 tembus: puncak kaitnya (20, 4), badannya y = 24-56."""
     Z = lambda y: (30 - y) / 10; k = mat('kuningan', '#d9a441', .2, logam=1); bubut([(0, 0), (1.35, 0), (1.45, .1), (1.45, 2.4), (1.3, 2.6), (.5, 2.75), (.32, 3.0), (.32, 3.3), (0, 3.36)], k, (0, 0, Z(56))); pipa([(0, 0, Z(24)), (0, 0, Z(18)), (-.42, 0, Z(13)), (-.3, 0, Z(6.5)), (.1, 0, Z(5)), (.42, 0, Z(9))], .1, k); [bubut([(1.46, 0), (1.49, .04), (1.46, .08)], mat('ulir', '#8a6120', .4, logam=1), (0, 0, Z(56) + h), tutup=False) for h in (.35, 1.95)]
     _cahaya_gambar(2.8); kamera_datar(6, 0); return dict(tembus=True, terang=.05)
+
+# ---------- pelajaran 10: kapilaritas ----------
+def _gedek(x0, x1, z0, z1, y, u=.62):
+    """Dinding anyaman bambu: bilah datar dan tegak bergantian, tiap bilah menggembung sedikit di tengahnya."""
+    for arah, w, g in ((0, '#d8b071', '#a97f42'), (1, '#c79a58', '#94692f')):
+        v, f = [], []
+        for i in range(int((x1 - x0) / u) + 1):
+            for j in range(int((z1 - z0) / u) + 1):
+                if (i + j) % 2 != arah: continue
+                b = len(v)
+                for a in range(7):
+                    s = a / 6 * 1.36 - .18; d = .1 * cos(pi * (s - .5) * .92)
+                    v += [(x0 + (i + s) * u, y - d, z0 + (j + .05) * u), (x0 + (i + s) * u, y - d, z0 + (j + .95) * u)] if not arah else [(x0 + (i + .05) * u, y - d, z0 + (j + s) * u), (x0 + (i + .95) * u, y - d, z0 + (j + s) * u)]
+                f += [(b + 2 * a, b + 2 * a + 1, b + 2 * a + 3, b + 2 * a + 2) for a in range(6)]
+        jala('gedek', v, f, mat('bilah ' + str(arah), w, .62, ragam=.5, frek=5, gelap=g, benjol=.15, lapis=.15), sudut=0)
+def _luwes(P, n=7):
+    """Profil bubut yang melengkung mulus lewat semua titiknya (Catmull-Rom)."""
+    o = []
+    for i in range(len(P) - 1):
+        a, b, c, d = (Vector(P[max(0, min(len(P) - 1, i + k))]) for k in (-1, 0, 1, 2)); o += [tuple(.5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t ** 3)) for t in [j / n for j in range(n)]]
+    return [(max(0, r), z) for r, z in o + [P[-1]]]
+def f11f_teplok():
+    """Lampu teplok menyala di meja pada malam hari; sumbunya tampak menjuntai ke dalam minyak tanah."""
+    _gedek(-13, 13, -.4, 11, 3.2); kubus((40, 12, .5), (0, 0, -.25), kayu('meja teplok', '#8f5a32', '#5a3419', .6, 'X'), .04); k, b = kaca_jernih('kaca teplok', '#a9dccd', .75, .03, 2.0), mat('kuningan teplok', '#c99a3c', .26, logam=1)
+    bubut([(0, .03), (.82, .03)] + _luwes([(.86, .0), (.9, .06), (.62, .2), (.74, .36), (1.16, .78), (1.3, 1.2), (1.12, 1.62), (.66, 1.9), (.45, 2.02), (.44, 2.14)]), k, tutup=False); bubut([(0, .32)] + _luwes([(.6, .34), (1.08, .8), (1.2, 1.18)]) + [(0, 1.18)], mat('minyak tanah', '#ffcf5e', .05, lapis=.6, alfa=.3, pijar=.3)); silinder(1.2, .02, (0, 0, 1.18), mat('muka minyak', '#ffe9b0', .05, lapis=1, alfa=.5, pijar=.35), 0)
+    lembar(lambda u, v: (.17 * (2 * v - 1) + .2 * max(0, u - .55) ** 1.4 * 2.2, -.02, 2.3 - 1.95 * min(1, u * 1.12) + .25 * max(0, u - .88)), 40, 4, mat('sumbu', '#fff4dc', .9, benjol=.5, frek=30, jarak=.02, pijar=.3), tebal=.06)
+    bubut([(.44, 2.06), (.56, 2.06), (.6, 2.12), (.56, 2.2), (.5, 2.24), (.64, 2.34), (.66, 2.52), (.6, 2.56), (.3, 2.56), (.2, 2.74), (.13, 2.78), (0, 2.78)], b); [silinder(.035, .03, (.655 * cos(q), .655 * sin(q), 2.44), mat('lubang', '#2a1d0c', .8), 0, (pi / 2, 0, q + pi / 2), 12) for q in [2 * pi * i / 22 for i in range(22)]]; antara((.4, -.1, 2.24), (1.0, -.3, 2.24), .04, b); silinder(.17, .06, (.98, -.3, 2.24), b, .02, (pi / 2, 0, -1.25))
+    a = nyala_bahan('api teplok', '#ff9a2e', 7, .95, 1.1, w2='#ffdf8a'); o = bola(.2, (0, 0, 3.2), a, (.85, .5, 2.3), 48); o.visible_shadow = False; o = bola(.1, (0, 0, 3.02), pijar('inti api', '#fff2c4', 9), (.8, .5, 2.0), 32); o.visible_shadow = False
+    s = bubut(_luwes([(.5, 2.5), (.56, 2.7), (.7, 3.1), (.66, 3.5), (.46, 4.0), (.4, 4.4), (.4, 5.3)]), kaca_jernih('semprong', '#b9d8e6', .95, .02, 1.7), tutup=False); s.visible_shadow = False; pipa([(.4 * cos(2 * pi * i / 32), .4 * sin(2 * pi * i / 32), 5.3) for i in range(32)], .02, mat('bibir semprong', '#e6f4fa', .1, lapis=1, pijar=.35), True)
+    silinder(1.2, .05, (0, .86, 3.45), mat('seng', '#c9ced6', .22, logam=1), .02, (pi / 2, 0, 0)); [pipa([(1.2 * r * cos(2 * pi * i / 40), .8, 3.45 + 1.2 * r * sin(2 * pi * i / 40)) for i in range(40)], .03, mat('seng', '#c9ced6', .22, logam=1), True) for r in (.98, .7)]; kubus((.3, .06, 1.9), (0, .82, 2.1), mat('seng', '#c9ced6', .22, logam=1), .02); kubus((.3, .5, .05), (0, .6, 2.08), mat('seng', '#c9ced6', .22, logam=1), .01)
+    # cangkir blirik, buku tulis, dan pensil
+    c = mat('blirik', '#eef2e6', .3, lapis=.7, ragam=.95, frek=7, gelap='#3f8f6c'); wadah(.72, 1.25, .06, c, (3.3, .2, 0), bibir=.03); pipa([(3.98, .1, 1.0), (4.5, .05, 1.0), (4.6, .05, .62), (4.4, .05, .3), (3.98, .1, .3)], .075, c); silinder(.65, .02, (3.3, .2, 1.05), mat('teh', '#7a3a12', .08, lapis=1), 0)
+    with Kumpul() as g: kubus((2.6, 1.9, .14), (0, 0, .07), mat('halaman', '#f6f0df', .9), .02); kubus((2.66, 1.96, .03), (0, 0, .15), mat('sampul tulis', '#2f6f8f', .6), .01); kubus((1.2, .5, .005), (0, .35, .168), mat('label tulis', '#fbf7ea', .9), 0)
+    induk(g.isi, (-3.7, .3, 0), (0, 0, .25)); antara((-4.7, -1.0, .1), (-2.7, -1.25, .1), .07, mat('pensil', '#e2b23a', .4), seg=6); antara((-2.7, -1.25, .1), (-2.48, -1.28, .1), .07, mat('kayu pensil', '#e6c79a', .7), .012, seg=6)
+    langit([(-1, '#241a12'), (0, '#2b2c40'), (1, '#33456e')], .5); titik((0, -.15, 3.25), 460, '#ffb052', .16); lampu((-5, -8, 6), 260, 5, '#9db4ea', (0, 0, 1.5)); lampu((3.4, -4.5, 1.6), 90, 2, '#ffdca8', (0, 0, 1.0)); lampu((-1.6, 1.9, 1.0), 40, .8, '#ffe2a0', (0, 0, .9)); kamera((.9, -10.4, 3.3), (.1, 0, 2.45), 33); return dict(terang=.6)
+def f11f_cawan():
+    """Cawan kaca kosong dan penggaris tegak di atas meja, 200 x 300 tembus: ruang cawan x = 24-136, y = 190-276, penggaris x = 150-174 dari y = 24."""
+    X, Z = lambda x: (x - 100) / 10, lambda y: (150 - y) / 10; k = kayu('meja', '#c98d55', '#8f5f36', .5, 'X'); g = kaca_jernih('kaca cawan', '#8fb4c6', .4, .03, 1.7)
+    kubus((19.2, 9, 1.4), (0, 0, Z(287)), k, .15); wadah(6.0, 9.0, .38, g, (X(80), 0, Z(280)), dasar=.4, bibir=.12); kubus((2.4, .3, 25.6), (X(162), .3, Z(152)), mat('penggaris', '#f2cf73', .45, lapis=.4), .08); kubus((.5, .1, 25.4), (X(152.5), .12, Z(152)), mat('tepi penggaris', '#fbe6ab', .4, lapis=.4), .03)
+    _cahaya_gambar(2.4); kamera_datar(30, 0); return dict(tembus=True, terang=.05)
+def f11f_lup():
+    """Bingkai kaca pembesar bergagang kayu, 150 x 200 tembus: pusat lensa (70, 70), jari-jari dalam 60."""
+    X, Z = lambda x: (x - 75) / 10, lambda y: (100 - y) / 10; c = (X(70), 0, Z(70)); b = mat('bingkai lup', '#3a4358', .3, lapis=.7); a = rad(-58); u = Vector((cos(a), 0, sin(a)))
+    pipa([(c[0] + 6.25 * cos(2 * pi * i / 48), 0, c[2] + 6.25 * sin(2 * pi * i / 48)) for i in range(48)], .36, b, True); p = lambda r: tuple(Vector(c) + u * r); antara(p(6.4), p(8.0), .42, mat('cincin lup', '#d9a441', .25, logam=1), tumpul=.05); antara(p(7.9), p(13.6), .62, kayu('gagang lup', '#8f4f2a', '#5a2f18', .9, 'Z', .3, .5), .78, tumpul=.25)
+    _cahaya_gambar(2.8); kamera_datar(20, 0); return dict(tembus=True, terang=.05)
