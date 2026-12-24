@@ -1033,14 +1033,14 @@ def _paru_napas(t):
     """Garis tepi kedua paru-paru saat t = 0 (embus) sampai 1 (tarik): dasarnya turun mengikuti diafragma dan sisinya melebar."""
     w = lambda P: [(a * (1 + .05 * t * max(0, min(1, (14.5 - b) / 2))), b - (1.22 * t * max(0, min(1, (11.8 - b) / 1.7)))) for a, b in P]; return w(PARU_KANAN), w(PARU_KIRI)
 def n8_torso_rusuk():
-    """Dada dari depan, 360 x 220 satuan SVG, dua sikap: kiri (tengah x = 90) sesudah menarik napas, kanan (tengah x = 270) sesudah mengembuskan. Bedanya sedikit dilebihkan.
-    Ujung atas trakea y = 17; tulang dada y 46-128. Puncak diafragma: tarik (66; 152) dan (123; 158), embus (246; 130) dan (303; 142). Tepi rusuk di y = 123: tarik x 24 dan 156, embus x 208 dan 332.
-    Kosong untuk tulisan: y < 15 dan y > 194."""
+    """Dada dari depan, 360 x 270 satuan SVG, dua sikap: kiri (tengah x = 90) sesudah menarik napas, kanan (tengah x = 270) sesudah mengembuskan. Bedanya sedikit dilebihkan.
+    Ujung atas trakea y = 43; tulang dada y 72-154. Puncak diafragma: tarik (66; 178) dan (123; 184), embus (246; 156) dan (303; 168). Tepi rusuk di y = 149: tarik x 24 dan 156, embus x 208 dan 332.
+    Kosong untuk tulisan: y < 40 dan y > 220."""
     X = _kotak_sel(2, 18); s = 1.72
     for x, t in zip(X, (1, 0)):
         with Kumpul() as g:
             _badan_potong(t); a, b = _paru_napas(t); [_paru_potong(k, .04, cabang=False, W=w, g=(-.12 * t, -.45 * t, -1.2 * t)) for k, w in ((False, a), (True, b))]; _trakea(16.6, 0); _diafragma(t, -.5, .5); _rusuk(t)
-        induk(g.isi, (x, 0, -11.2 * s), (0, 0, 0), s)
+        induk(g.isi, (x, 0, -11.2 * s - .1), (0, 0, 0), s)
     _studio(); kamera_datar(36, 0, (0, 0, 0)); return dict(tembus=True)
 
 # ---------- alveolus dan sel darah ----------
