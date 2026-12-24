@@ -42,4 +42,8 @@ module.exports = {
   'konduksi-bahan-berlapis': {
     sambung: `geser(2, 1); geser(1, 38); geser(3, 20); await harap('hambatan sama', 'tengah'); geser(2, 4); await harap('kaca di kanan', 'tinggi'); geser(2, 0); geser(1, 10); geser(3, 10); await harap('tembaga pendek', 'deras');`,
   },
+  'konveksi-alamiah-dan-paksa': {
+    arus: `akar.scrollIntoView(); geser(0, 100); await tunggu(9000); await harap('api di kanan', 'lawan'); geser(0, 0); await tunggu(9000); await harap('api di tengah', 'dua'); $$('.segmen')[0].children[2].click(); await tunggu(9000); await harap('es', 'dingin'); $$('.segmen')[0].children[1].click(); await tunggu(9000); await harap('pemanas di atas', 'diam');`,
+    pantai: `geser(0, 14); await harap('siang', 'laut'); geser(0, 20); await harap('senja', 'tenang'); geser(0, 2); await harap('dini hari', 'nelayan');`,
+  },
 };

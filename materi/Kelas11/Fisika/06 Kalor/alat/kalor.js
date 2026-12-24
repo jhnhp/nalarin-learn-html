@@ -406,4 +406,73 @@
     segar();
   });
   misi('sambung', {tengah: k => k.beda && Math.abs(k.T - 60) < .5, tinggi: k => k.T > 95, deras: k => k.H > 60});
+
+  /* ---------- 13. arus air yang dipanaskan, lalu angin di pantai ---------- */
+  // Air dua dimensi pada kisi 48 x 28: suhu T (0 dingin, 1 panas), pusaran W, dan fungsi arus P. Air yang lebih panas mendapat gaya apung,
+  // lalu P dicari dari persamaan Poisson. P positif berarti berputar searah jarum jam di layar. cara: 0 api di dasar, 1 pemanas di permukaan, 2 es di permukaan
+  const airBerarus = cara => {
+    const N = 48, M = 28, L = N + 1, n = L * (M + 1), P = new Float32Array(n), u = new Float32Array(n), v = new Float32Array(n), awal = cara === 2 ? .55 : .25; let T = new Float32Array(n).fill(awal), W = new Float32Array(n);
+    const ambil = (F, x, y) => { x = batas(x, 0, N - 1e-3); y = batas(y, 0, M - 1e-3); const i = x | 0, j = y | 0, a = x - i, b = y - j, k = j * L + i; return (F[k] * (1 - a) + F[k + 1] * a) * (1 - b) + (F[k + L] * (1 - a) + F[k + L + 1] * a) * b; };
+    const langkah = letak => {
+      for(let j = 0; j <= M; j++) for(let i = 0; i <= N; i++){ const k = j * L + i; u[k] = j === 0 ? P[k + L] : j === M ? -P[k - L] : (P[k + L] - P[k - L]) / 2; v[k] = i === 0 ? -P[k + 1] : i === N ? P[k - 1] : (P[k - 1] - P[k + 1]) / 2; }
+      const T2 = new Float32Array(n), W2 = new Float32Array(n), pusat = N * (.5 + letak * .43);
+      for(let j = 0; j <= M; j++) for(let i = 0; i <= N; i++){
+        const k = j * L + i, x = i - u[k], y = j - v[k], ki = i ? k - 1 : k + 1, ka = i < N ? k + 1 : k - 1, at = j ? k - L : k + L, ba = j < M ? k + L : k - L, tepi = i === 0 || i === N, dekat = .09 * Math.exp(-(((i - pusat) / 2.8) ** 2));
+        let t = ambil(T, x, y) + .015 * (T[ki] + T[ka] + T[at] + T[ba] - 4 * T[k]); const w = ambil(W, x, y) + .08 * (W[ki] + W[ka] + W[at] + W[ba] - 4 * W[k]) - .0048 * (T[ka] - T[ki]);
+        if(cara === 0 ? j >= M - 1 : j <= 1 + (cara === 2)) t += dekat * ((cara === 2 ? 0 : 1) - t); if(tepi || j === (cara === 2 ? M : 0)) t += .01 * ((cara === 2 ? .6 : .2) - t);   // ruangannya menghangatkan atau mendinginkan pelan-pelan
+        T2[k] = t; W2[k] = tepi || j === 0 || j === M ? 0 : w;
+      }
+      T = T2; W = W2; for(let q = 0; q < 12; q++) for(let j = 1; j < M; j++) for(let i = 1; i < N; i++){ const k = j * L + i; P[k] += 1.7 * ((P[k - 1] + P[k + 1] + P[k - L] + P[k + L] + W[k]) / 4 - P[k]); }
+    };
+    // rata-rata fungsi arus di belahan kiri dan kanan, juga suhu lapisan atas dan bawah
+    const ringkas = () => { const o = [0, 0, 0, 0]; for(let j = 0; j <= M; j++) for(let i = 0; i <= N; i++){ const k = j * L + i; o[i < N / 2 ? 0 : 1] += P[k] * 2 / n; if(j < 3) o[2] += T[k] / 3 / L; if(j > M - 3) o[3] += T[k] / 3 / L; } return o; };
+    return {N, M, langkah, ringkas, suhu: (x, y) => ambil(T, x, y), laju: (x, y) => [ambil(u, x, y), ambil(v, x, y)]};
+  };
+  buat('arus', isi => {
+    const CARA = ['Api bawah', 'Pemanas atas', 'Es atas'], acak = (a, b) => a + Math.random() * (b - a), diam = matchMedia('(prefers-reduced-motion: reduce)').matches; let cara = 0, A, lama, dulu, titikAir, hitung = 0, lalu = '';
+    const tandai = segmen(isi, 'Yang dipasang di bak', CARA, i => { cara = i; mulai(); }), s = bidang(isi, 282, 'Bak kaca berisi air dengan butir-butir pewarna yang ikut mengalir. Warna butirnya menunjukkan suhu: biru dingin, jingga panas.'), k = kendali(isi); s.style.marginTop = '12px';
+    const x = geser(k, 'Letaknya', [-100, 100, 10, -100], v => v ? Math.abs(v) + '% ke ' + (v < 0 ? 'kiri' : 'kanan') : 'tepat di tengah', () => mulai()), angka = hasil(isi, ['Suhu di atas', 'Suhu di dasar']), kata = kabar(isi), X0 = 27.5, Y0 = 32, U0 = 305, V0 = 174;
+    s.innerHTML = `<rect x="${X0}" y="${Y0}" width="${U0}" height="${V0 + 2}" fill="${AIR}" fill-opacity=".2"/><path d="M${X0} ${Y0}h${U0}" stroke="${AIR}" stroke-width="2"/><g></g><g></g><g></g>${gambar('bak', 15, 6, 330, 216)}<g></g>`; const G = [...s.querySelectorAll(':scope > g')];
+    G[0].innerHTML = '<circle r="3.8"/>'.repeat(210); G[1].innerHTML = '<path fill="none" stroke="var(--ink)" stroke-opacity=".72" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>'.repeat(28); const butir = [...G[0].children], panah = [...G[1].children];
+    function mulai(){
+      A = airBerarus(cara); lama = 0; dulu = undefined; hitung = 0; titikAir = butir.map(() => [acak(.5, A.N - .5), acak(.5, A.M - .5)]); const px = X0 + U0 * (.5 + x.v / 200 * .86);
+      G[2].innerHTML = cara === 1 ? `<path d="M${r1(px)} 4V30" stroke="#6b7484" stroke-width="3.4"/><path d="M${r1(px - 22)} 37h44" stroke="#ff5a14" stroke-width="8" stroke-linecap="round"/><path d="M${r1(px - 20)} 35.4h40" stroke="#ffc27a" stroke-width="2" stroke-linecap="round"/>` : cara === 2 ? potong('es-kotak', 4, 0, 40, 40, px - 33, 12, 38) + potong('es-kotak', 4, 2, 40, 40, px - 3, 12, 38) : '';
+      G[3].innerHTML = cara === 0 ? gambar('spiritus', px - 26, 230, 52, 52) + `<g>${potong('lidah-api', 4, 0, 40, 60, px - 12, 208, 24)}</g>` : ''; if(diam) for(let i = 0; i < 900; i++) gerak(); lukis(); kabarkan();
+    }
+    function gerak(){ A.langkah(x.v / 100); lama += 1 / 60; for(const p of titikAir){ const [a, b] = A.laju(p[0], p[1]); p[0] = batas(p[0] + a, .4, A.N - .4); p[1] = batas(p[1] + b, .4, A.M - .4); if(Math.random() < .002){ p[0] = acak(.5, A.N - .5); p[1] = acak(.5, A.M - .5); } } }
+    function lukis(){
+      titikAir.forEach(([a, b], i) => { const e = butir[i]; e.setAttribute('cx', r1(X0 + a * U0 / A.N)); e.setAttribute('cy', r1(Y0 + b * V0 / A.M)); e.setAttribute('fill', rupa((A.suhu(a, b) - .16) * 2)); });
+      panah.forEach((e, i) => { const a = 3.4 + 6.85 * (i % 7), b = 3.6 + 7 * Math.floor(i / 7), [p, q] = A.laju(a, b), h = Math.hypot(p, q), l = Math.min(24, h * 150); if(l < 4) return e.setAttribute('d', ''); const cx = X0 + a * U0 / A.N, cy = Y0 + b * V0 / A.M, dx = p / h * l / 2, dy = q / h * l / 2, ux = p / h * 4, uy = q / h * 4; e.setAttribute('d', `M${r1(cx - dx)} ${r1(cy - dy)}L${r1(cx + dx)} ${r1(cy + dy)}M${r1(cx + dx - ux - uy * .8)} ${r1(cy + dy - uy + ux * .8)}L${r1(cx + dx)} ${r1(cy + dy)}L${r1(cx + dx - ux + uy * .8)} ${r1(cy + dy - uy - ux * .8)}`); });
+    }
+    function kabarkan(){
+      const [kiri, kanan, atas, bawah] = A.ringkas(), C = t => desimal(5 + 85 * t, 0) + ' °C', kuat = Math.max(Math.abs(kiri), Math.abs(kanan)), dua = kiri * kanan < 0 && Math.min(Math.abs(kiri), Math.abs(kanan)) > .05, putar = kuat > .05; angka(C(atas), C(bawah));
+      if(lama < 3) kata(cara === 0 ? 'Air di dekat api memanas dan memuai. Tunggu sebentar.' : cara === 1 ? 'Pemanasnya menghangatkan air di permukaan. Tunggu sebentar.' : 'Es mendinginkan air di permukaan. Tunggu sebentar.');
+      else if(cara === 1) kata('Air panas sudah berada di atas, jadi <b>hampir tidak ada arus</b>. Dasarnya tetap dingin.', 'ok');
+      else if(!putar) kata(cara === 0 ? 'Air panas mulai <b>naik</b> karena massa jenisnya lebih kecil.' : 'Air dingin mulai <b>turun</b> karena massa jenisnya lebih besar.');
+      else kata((cara === 0 ? 'Air panas naik di atas api, dan air dingin turun menggantikannya. ' : 'Air dingin turun di bawah es, dan air hangat naik menggantikannya. ') + (dua ? 'Ada <b>dua putaran</b> yang berlawanan arah.' : `Airnya berputar <b>${kiri + kanan > 0 ? 'searah' : 'berlawanan arah'}</b> jarum jam.`), 'ok');
+      const kini = {cara, putar, dua, lawan: kiri + kanan < -.1 && !dua, cukup: lama > 4}, sama = JSON.stringify(kini); if(sama !== lalu){ lalu = sama; lapor(isi, kini); }   // hanya saat berubah, supaya misinya sempat tercentang
+    }
+    tandai(0); mulai(); if(!diam) hidup(s, q => { dulu ??= q; const m = Math.min(4, Math.round((q - dulu) * 60)); if(m < 1) return; dulu = q; for(let i = 0; i < m; i++) gerak(); lukis(); if(cara === 0 && hitung % 6 === 0) G[3].lastChild.innerHTML = potong('lidah-api', 4, hitung / 6 % 4, 40, 60, X0 + U0 * (.5 + x.v / 200 * .86) - 12, 208, 24); if(++hitung % 20 === 0) kabarkan(); });
+  });
+  misi('arus', {lawan: k => k.cukup && k.cara === 0 && k.lawan, dua: k => k.cukup && k.cara === 0 && k.dua, dingin: k => k.cukup && k.cara === 2 && k.putar, diam: k => k.cukup && k.cara === 1});
+
+  buat('pantai', isi => {
+    const darat = j => 28 + 5 * Math.cos((j - 14) / 12 * Math.PI), laut = j => 28 + .5 * Math.cos((j - 16) / 12 * Math.PI), beda = j => darat(j) - laut(j);
+    const s = bidang(isi, 236, 'Pantai dilihat dari samping, dengan suhu darat, suhu laut, dan arah anginnya.'), k = kendali(isi), h = geser(k, 'Jam', [0, 23, 1, 10], v => String(v).padStart(2, '0') + '.00', () => segar()), angka = hasil(isi, ['Darat', 'Laut', 'Angin']), kata = kabar(isi); let garis, arah = 1;
+    function segar(){
+      const j = h.v, d = beda(j), malam = j < 5 || j > 18, senja = j === 5 || j === 6 || j === 17 || j === 18, kuat = Math.abs(d) / 5.5, tenang = Math.abs(d) < 1, siang = d > 0, q = (malam ? (j + 6) % 24 / 12 : (j - 6) / 12), lx = 30 + 300 * batas(q, 0, 1), ly = 74 - 52 * Math.sin(Math.PI * batas(q, 0, 1)); arah = siang ? 1 : -1;
+      const L = malam ? ['#0f1b3d', '#2b3f73'] : senja ? ['#6d86c9', '#f7c08a'] : ['#6db3ea', '#d9eefb'];
+      let o = `<defs><linearGradient id="langit-pantai" x2="0" y2="1"><stop offset="0" stop-color="${L[0]}"/><stop offset="1" stop-color="${L[1]}"/></linearGradient><clipPath id="bingkai-pantai"><rect width="360" height="236" rx="12"/></clipPath></defs><g clip-path="url(#bingkai-pantai)"><rect width="360" height="236" fill="url(#langit-pantai)"/>`;
+      if(!malam) o += `<circle cx="${r1(lx)}" cy="${r1(ly)}" r="26" fill="#fff3c4" fill-opacity=".45"/><circle cx="${r1(lx)}" cy="${r1(ly)}" r="14" fill="#ffd84d"/>`;
+      o += gambar('pantai', 0, 66, 360, 170) + (malam ? '<rect width="360" height="236" fill="#0a1436" fill-opacity=".42"/>' + [[44, 40], [96, 22], [150, 54], [206, 18], [262, 48], [318, 26], [340, 70], [124, 80]].map(([a, b]) => `<circle cx="${a}" cy="${b}" r="1.3" fill="#fff"/>`).join('') + `<circle cx="${r1(lx)}" cy="${r1(ly)}" r="12" fill="#f3f1e2"/><circle cx="${r1(lx - 4)}" cy="${r1(ly - 3)}" r="2.4" fill="#d6d3c0"/><circle cx="${r1(lx + 4)}" cy="${r1(ly + 4)}" r="1.8" fill="#d6d3c0"/>` : senja ? '<rect width="360" height="236" fill="#5a2a3a" fill-opacity=".16"/>' : '');
+      // satu putaran udara di atas garis pantai: naik di atas permukaan yang lebih hangat, turun di atas yang lebih dingin
+      if(!tenang){ const w = 2.6 + 2.6 * kuat, naik = siang ? 136 : 270, turun = siang ? 270 : 136, p = -arah; o += `<g fill="none" stroke-width="${r1(w)}" stroke-linecap="round" stroke-dasharray="12 9"><path class="alir" d="M${turun} 168H${naik}" stroke="#fff"/><path class="alir" d="M${naik} 160V104" stroke="#ff9a3c"/><path class="alir" d="M${naik} 96H${turun}" stroke="#fff" stroke-opacity=".75"/><path class="alir" d="M${turun} 104V160" stroke="#8fc4ff"/></g>`;
+        const kepala = (x, y, a, b, w) => `<path d="M${r1(x - a * 9 - b * 7)} ${r1(y - b * 9 - a * 7)}L${x} ${y}L${r1(x - a * 9 + b * 7)} ${r1(y - b * 9 + a * 7)}" fill="none" stroke="${w}" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>`; o += kepala(naik + 2 * p, 168, p, 0, '#fff') + kepala(naik, 102, 0, -1, '#ff9a3c') + kepala(turun, 162, 0, 1, '#8fc4ff'); }
+      const putih = 'style="fill:#fff;stroke:#1b2a44;stroke-width:3.4px"'; o += teks(72, 214, 'darat ' + desimal(darat(j), 1) + ' °C', putih) + teks(300, 214, 'laut ' + desimal(laut(j), 1) + ' °C', putih) + teks(203, tenang ? 150 : 140, tenang ? 'tenang' : siang ? 'angin laut' : 'angin darat', 'style="fill:#fff;stroke:#1b2a44;stroke-width:3.4px;font-size:16px"') + '</g>'; s.innerHTML = o; garis = [...s.querySelectorAll('.alir')];
+      angka(desimal(darat(j), 1) + ' °C', desimal(laut(j), 1) + ' °C', tenang ? 'tenang' : siang ? 'dari laut' : 'dari darat');
+      kata(tenang ? 'Suhu darat dan laut hampir sama, jadi anginnya <b>tenang</b> dan akan berbalik arah.' : siang ? 'Darat lebih panas. Udaranya naik, dan udara dari laut mengisi tempatnya: <b>angin laut</b>.' : 'Darat lebih cepat dingin. Sekarang udara di atas laut yang naik: <b>angin darat</b>.', tenang ? 'ok' : ''); lapor(isi, {j, d, tenang});
+    }
+    segar(); hidup(s, q => { for(const e of garis || []) e.setAttribute('stroke-dashoffset', r1(-(q * (14 + 7 * Math.abs(beda(h.v)))) % 21)); });
+  });
+  misi('pantai', {laut: k => k.d > 4.4, tenang: k => k.tenang, nelayan: k => k.d < -4.4});
 })();
