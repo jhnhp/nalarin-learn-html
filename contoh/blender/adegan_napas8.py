@@ -1068,12 +1068,8 @@ def _jaring(P, r, b=1, bagian=1, acak=.16, buka=lambda p: True):
         n = {}; [n.__setitem__(k, n.get(k, 0) + 1) for e in H for k in e]; s = [e for e in H if min(n[e[0]], n[e[1]]) < 2]
         if not s: return list(H.values())
         for e in s: H.pop(e)
-def n8_alveolus():
-    """Gugus alveolus di ujung bronkiolus, 360 x 250 satuan SVG. Satu alveolus dan kapilernya dibelah tepat di tengah. x_svg = 180 + 10 x, y_svg = 125 - 10 z.
-    Rongga alveolus: lingkaran berpusat (200; 135) jari-jari 56. Dinding pemisah: jari-jari 56 sampai 60,5. Kapiler terbelah: jari-jari 60,5 sampai 84,5 (tengahnya 72,5) dari (194; 207) lewat bawah dan kanan ke (263; 99), berisi 11 sel darah merah gelap ke merah terang.
-      tengah kapiler: M194,207 A72.5,72.5 0 0 0 263,99
-    Darah datang (sedikit oksigen) -10,238 50,236 106,229 146,216 172,209; darah pergi (banyak oksigen) 256,76 261,52 282,27 316,13 370,7.
-    Udara lewat bronkiolus 26,3 64,26 96,49 126,73 148,91 166,106 200,135. Kosong untuk tulisan: x > 292 dengan y > 40, dan sudut kanan bawah (x > 250, y > 215)."""
+def _alveolus_belah(sel=True):
+    """Gugus alveolus, bronkiolus, dan satu alveolus terbelah bersama kapilernya. sel: sel darah merah di dalam kapilernya ikut digambar."""
     C = (2., 0., -1.); r0, r1, rs, rk = 5.6, 6.05, 7.25, 1.2; A0, A1 = -95, 30; rad_ = lambda d: d * pi / 180; busur = lambda a, b, n, y=0: [(C[0] + rs * cos(rad_(a + (b - a) * i / n)), y, C[2] + rs * sin(rad_(a + (b - a) * i / n))) for i in range(n + 1)]
     utuh = [(-7.4, .7, .4, 3.7), (-5.9, 1.5, -5.3, 3.5), (-11.6, 1.6, 4.4, 3.1), (-1.2, 1.2, 8.0, 3.5), (4.6, 2.6, 8.3, 3.1), (-11.9, 2.8, -2.2, 3.0)]
     napas = [(-19, .2, 14.4), (-15.4, .2, 12.2), (-11.6, .2, 9.9), (-8.4, .1, 7.6), (-5.4, 0, 5.2), (-3.2, 0, 3.4)]
@@ -1093,7 +1089,7 @@ def n8_alveolus():
     M.jadi(K.bahan('alveolus belah', .32, .5, .12), 2)
     # sel darah di dalam kapiler
     r = _acak(9)
-    for i, d in enumerate(np.linspace(A0 + 3, A1 - 4, 11)): p = (C[0] + (rs + r.uniform(-.14, .14)) * cos(rad_(d)), -.05 + r.uniform(-.1, .2), C[2] + (rs + r.uniform(-.14, .14)) * sin(rad_(d))); t = (-sin(rad_(d)), 0, cos(rad_(d))); n_ = Vector((t[0] * .45 + r.uniform(-.5, .5), -1 + r.uniform(0, .3), t[2] * .45 + r.uniform(-.5, .5))); w = _warna_darah(np.array([(i + .2) / 10]))[0]; _sel_darah(p, n_, .96, mat('sel darah%d' % i, '#' + ''.join('%02x' % int(c * 255) for c in w), .35, sss=.15, lapis=.45))
+    for i, d in enumerate(np.linspace(A0 + 3, A1 - 4, 11) if sel else ()): p = (C[0] + (rs + r.uniform(-.14, .14)) * cos(rad_(d)), -.05 + r.uniform(-.1, .2), C[2] + (rs + r.uniform(-.14, .14)) * sin(rad_(d))); t = (-sin(rad_(d)), 0, cos(rad_(d))); n_ = Vector((t[0] * .45 + r.uniform(-.5, .5), -1 + r.uniform(0, .3), t[2] * .45 + r.uniform(-.5, .5))); w = _warna_darah(np.array([(i + .2) / 10]))[0]; _sel_darah(p, n_, .96, mat('sel darah%d' % i, '#' + ''.join('%02x' % int(c * 255) for c in w), .35, sss=.15, lapis=.45))
     # pembuluh: datang dari kiri bawah (sedikit oksigen), pergi ke kanan atas (banyak oksigen)
     bd = _mw('pembuluh', .38, lapis=.45, sss=.15); warna_ = lambda P: _warna_darah((P[:, 0] * .55 + P[:, 2] * .62 + 7.5) / 13.5)
     def _pembuluh(P, r, t): _warnai(_ranting([[(p, q) for p, q in zip(_kv(P, 6, False), np.interp(np.linspace(0, 1, (len(P) - 1) * 6 + 1), np.linspace(0, 1, len(r)), r))]], None, 8), lambda P: _warna_darah(P[:, 0] * 0 + t), bd)
@@ -1104,7 +1100,46 @@ def n8_alveolus():
     simpul = [Vector(p) for L in H for p in (L[0], L[-1])]; _warnai(_banyak_pipa(H, .27, None, False, 3), warna_, bd)
     for k, (t, y) in enumerate(((0, -1.35), (1, -1.0))):   # sepasang pembuluh yang menyertai bronkiolus
         P = _kv(napas[:4], 6, False); u = [(-.62, -.78), (.62, .78)][k]; L = [(p[0] + u[0] * 1.9, y, p[2] + u[1] * 1.9) for p in P[:-2]]; e = min(simpul, key=lambda p: (p - Vector((-8.3, -3.2, 2.6) if k == 0 else (-3.0, -1.9, 9.6))).length); L += [(-9.6, -1.9, 4.6)] if k == 0 else [(-5.2, -1.0, 9.9)]; L += [tuple(e + Vector((-.35, -.35, .55) if k == 0 else (-.7, -.25, .1))), tuple(e)]; _pembuluh(L, [.62, .58, .5, .27], t)
-    _studio(2.3, .65); kamera_datar(36, 0, (0, 0, 0)); return dict(tembus=True)
+def n8_alveolus():
+    """Gugus alveolus di ujung bronkiolus, 360 x 250 satuan SVG. Satu alveolus dan kapilernya dibelah tepat di tengah. x_svg = 180 + 10 x, y_svg = 125 - 10 z.
+    Rongga alveolus: lingkaran berpusat (200; 135) jari-jari 56. Dinding pemisah: jari-jari 56 sampai 60,5. Kapiler terbelah: jari-jari 60,5 sampai 84,5 (tengahnya 72,5) dari (194; 207) lewat bawah dan kanan ke (263; 99), berisi 11 sel darah merah gelap ke merah terang.
+      tengah kapiler: M194,207 A72.5,72.5 0 0 0 263,99
+    Darah datang (sedikit oksigen) -10,238 50,236 106,229 146,216 172,209; darah pergi (banyak oksigen) 256,76 261,52 282,27 316,13 370,7.
+    Udara lewat bronkiolus 26,3 64,26 96,49 126,73 148,91 166,106 200,135. Kosong untuk tulisan: x > 292 dengan y > 40, dan sudut kanan bawah (x > 250, y > 215)."""
+    _alveolus_belah(); _studio(2.3, .65); kamera_datar(36, 0, (0, 0, 0)); return dict(tembus=True)
+def n8_tukar_paru():
+    """Bagian kanan n8_alveolus diperbesar 1,6 kali, 360 x 288 satuan SVG, kapilernya tanpa sel darah (digambar kode). x_svg = 80 + 16 x, y_svg = 112 - 16 z.
+    Rongga alveolus: lingkaran berpusat (112; 128) jari-jari 89,6; dinding pemisah sampai jari-jari 96,8; kapiler sampai jari-jari 135 (tengahnya 116), terbuka dari sudut -90 sampai 25 derajat."""
+    _alveolus_belah(False); _studio(2.3, .65); kamera_datar(22.5, 0, (6.25, 0, -2)); return dict(tembus=True)
+def _serat_otot(cx, cz, r, y0, y1, arah, b=0, inti=(), dinding=False, w=('#eaa299', '#d9807a', '#a94f4a')):
+    """Satu serat otot yang memanjang ke belakang (y) dan bergeser `arah` = (x, z) tiap satuan: sisinya bergaris melintang, muka depannya terpotong datar di y0 dan memperlihatkan berkas serabutnya.
+    inti: sudut (derajat) letak inti sel di tepinya. dinding: tepinya digambar sebagai dinding pemisah setebal .45."""
+    ax, az = arah; Y = np.linspace(y0, y1, int((y1 - y0) / .06) + 1); A = np.linspace(0, 2 * pi, 120, endpoint=False); G = 1 + .012 * np.sin(5 * A + b)
+    P = np.stack([(cx + ax * (Y - y0))[:, None] + r * np.cos(A) * G, np.repeat(Y[:, None], 120, 1), (cz + az * (Y - y0))[:, None] + r * np.sin(A) * G], -1).reshape(-1, 3); n = len(Y); I = np.arange((n - 1) * 120); J = I + 1 - 120 * (I % 120 == 119)
+    def belang(P): t = (P[:, 1] - y0) / .74; t = t - np.floor(t); return _ramp(np.where(t < .5, t, 1 - t) * 2, [(0, w[2]), (.28, w[1]), (.62, w[0]), (1, w[0])])
+    _jala_np('serat', P, np.stack([I, J, J + 120, I + 120], 1), _mw('sisi serat otot', .40, lapis=.45, sss=.15), 0, belang)
+    M = Medan((cx - r - .3, y0 - .4, cz - r - .3), (cx + r + .3, y0 + .5, cz + r + .3), .075); M.pakai(lambda x, y, z: np.maximum(np.sqrt((x - cx) ** 2 + (z - cz) ** 2) - r, np.abs(y - y0 - .15) - .15) + 0 * y, .06)
+    K = Kanvas.dari(M, 3, w[0]); X, Z = K.x, K.z; q = np.hypot(X - cx, Z - cz); u, v = X - cx + .16 * _desau(X, Z, .45, b + 1), Z - cz + .16 * _desau(X, Z, .45, b + 5); a = .92; h = a * .866; t = lambda ox, oz: np.hypot(u - ox - a * np.round((u - ox) / a), v - oz - 2 * h * np.round((v - oz) / (2 * h))); d = np.minimum(t(0, 0), t(a / 2, h)); dalam = r - (.45 if dinding else .14)
+    K.A *= (1 + .035 * _desau(X, Z, .7, b))[..., None]; K.cat(np.maximum(d - .385, q - dalam + .42), w[1], .05, .62); K.garis(np.where(q < dalam - .36, d - .40, 9), w[2], .045, .35)
+    rr = _acak(b + 3)
+    for i in range(30):   # mitokondria di tepi serat, tempat oksigen dipakai
+        s_ = rr.uniform(0, 2 * pi); k = dalam - rr.uniform(.30, 1.1); p, c = (cx + k * cos(s_), cz + k * sin(s_)), s_ + pi / 2 + rr.uniform(-.5, .5); g, e = (X - p[0]) * cos(c) + (Z - p[1]) * sin(c), -(X - p[0]) * sin(c) + (Z - p[1]) * cos(c); K.cat((np.sqrt((g / .23) ** 2 + (e / .11) ** 2) - 1) * .11, '#d1663f', .03, .85)
+    for g_ in inti: s_ = g_ * pi / 180; k = dalam - .34; g, e = -(X - cx) * sin(s_) + (Z - cz) * cos(s_), (X - cx) * cos(s_) + (Z - cz) * sin(s_) - k; e = e + .06 * g * g; z_ = (np.sqrt((g / .92) ** 2 + (e / .27) ** 2) - 1) * .27; K.cat(z_, '#8a6bab', .03); K.garis(z_, '#5d4480', .05, .6)
+    if dinding: K.cat(np.abs(q - (r - .225)) - .225, '#f3b3a3', .02); K.garis(q - (r - .23), '#a8484c', .035, .8); K.garis(q - (r - .45), '#d98275', .05, .6)
+    else: K.garis(q - r + .07, w[2], .07, .7)
+    M.jadi(K.bahan('muka serat otot%d' % b, .36, .45, .12), 2)
+def n8_tukar_otot():
+    """Satu serat otot kaki yang terpotong melintang dan kapiler yang memeluknya, 360 x 288 satuan SVG, letaknya persis sama dengan n8_tukar_paru: muka serat berpusat (112; 128) jari-jari 89,6, dinding pemisah sampai 96,8, kapiler sampai 135.
+    Darah datang dari kiri bawah (banyak oksigen, merah terang) dan pergi ke kanan atas (sedikit oksigen, merah gelap). Kapilernya tanpa sel darah (digambar kode)."""
+    C = (2., 0., -1.); r0, r1, rs, rk = 5.6, 6.05, 7.25, 1.2; A0, A1 = -95, 30; rad_ = lambda d: d * pi / 180; busur = lambda a, b, n, y=0: [(C[0] + rs * cos(rad_(a + (b - a) * i / n)), y, C[2] + rs * sin(rad_(a + (b - a) * i / n))) for i in range(n + 1)]; arah = (-.60, .46)
+    _serat_otot(C[0], C[2], r1, -.15, 15, arah, 1, (150, 205, 68), True)
+    for i, (a, d, r, y0) in enumerate(((98, 12.75, 5.9, 1.4), (158, 12.7, 5.8, .8), (214, 12.9, 5.9, 2.6), (62, 19.5, 5.9, 5.0))): _serat_otot(C[0] + d * cos(rad_(a)), C[2] + d * sin(rad_(a)), r, y0, y0 + 14, arah, i + 2, (a + 170, a - 80), False, ('#dd938a', '#c9716a', '#984640'))
+    M = Medan((-3.4, -.4, -10.6), (11.4, 2.6, 6.6), .085); M.tabung(busur(A0, A1, 60), rk + .28, 0); M.tabung(busur(A0 - 20, A1 + 20, 60), rk, 0, 'kurang', .6); M.pakai(lambda x, y, z: y + 0 * x + 0 * z, 0, 'kurang')
+    K = Kanvas.dari(M, 2, '#f3b3a3'); X, Z = K.x, K.z; q = np.hypot(X - C[0], Z - C[2]); a = np.degrees(np.arctan2(Z - C[2], X - C[0])); s = 1 - np.clip((a - A0) / (A1 - A0), 0, 1); K.cat(np.abs(q - rs) - rk - .30, '#c9605e', .03); K.cat(np.abs(q - rs) - rk, _warna_darah(s) * .42 + np.array([.97, .68, .60]) * .58, .03); M.jadi(K.bahan('kapiler belah', .32, .5, .12), 2)
+    bd = _mw('pembuluh', .38, lapis=.45, sss=.15)
+    for P, r, t in (([(-19, .4, -11.3), (-13, .4, -11.1), (-7.4, .3, -10.4), (-3.4, .1, -9.1), (-.8, 0, -8.4)] + busur(A0, A0 + 5, 1), [1.25, 1.35, 1.49], 1), (busur(A1 - 5, A1, 1) + [(7.55, 0, 4.9), (8.1, .1, 7.3), (10.2, .3, 9.8), (13.6, .4, 11.2), (19, .4, 11.8)], [1.49, 1.35, 1.25], 0)):
+        _warnai(_ranting([[(p, q) for p, q in zip(_kv(P, 6, False), np.interp(np.linspace(0, 1, (len(P) - 1) * 6 + 1), np.linspace(0, 1, len(r)), r))]], None, 8), lambda Q, t=t: _warna_darah(Q[:, 0] * 0 + t), bd)
+    _studio(2.3, .65); kamera_datar(22.5, 0, (6.25, 0, -2)); return dict(tembus=True)
 def n8_sel_darah():
     """Tiga sel darah merah cekung di kedua sisinya, 300 x 150 satuan SVG: pusatnya (54; 74), (152; 77), dan (249; 74), jari-jari 45,5. Yang kiri dari depan, yang tengah miring (x 111-193, y 36-118), yang kanan hampir dari samping (x 220-278)."""
     m = mat('sel darah merah', '#d32d28', .32, sss=.25, lapis=.5)

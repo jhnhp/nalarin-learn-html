@@ -15,5 +15,6 @@ module.exports = {
     enzim: `const uji=async(t,p)=>{geser(0,t);if(p)geser(1,p);${tekan('Uji 10 menit')}};await uji(60);tombol('Enzim yang tadi');await uji(37);await harap('direbus lalu 37 derajat','rusak');tombol('Enzim baru');await uji(5);tombol('Enzim yang tadi');await uji(37);await harap('didinginkan lalu 37 derajat','dingin');tombol('Pepsin');await uji(37,2);await harap('pepsin pada pH 2','asam');`,
     empedu: `const S=i=>$$('.saklar input')[i].click();S(0);${tekan('Kocok', 'Tunggu 30 menit')}await harap('empedu, lalu dikocok','butir');${tekan('Tunggu 30 menit', 'Ulang')}await harap('empedu saja, 30 menit','bukan');S(1);${tekan('Kocok', 'Tunggu 30 menit')}${tekan('Tunggu 30 menit', 'Ulang')}await harap('empedu dan lipase','lipase');`},
   'pencernaan-mekanik-kimiawi': {
-    usus: `const S=i=>$$('.saklar input')[i].click();S(2);await harap('hanya mikrovili','terbesar');S(0);await tunggu(1100);if(misi().includes('seliak'))L.push('usus: seliak tercentang sebelum lengkap');S(1);await harap('ketiganya','penuh');S(1);await harap('vili diratakan','seliak');`},
+    usus: `const S=i=>$$('.saklar input')[i].click();S(2);await harap('hanya mikrovili','terbesar');S(0);await tunggu(1100);if(misi().includes('seliak'))L.push('usus: seliak tercentang sebelum lengkap');S(1);await harap('ketiganya','penuh');S(1);await harap('vili diratakan','seliak');`,
+    kunyah: `${tekan('Beri enzim')}await harap('utuh sampai habis','utuh');geser(0,5);await harap('10 x 10 x 10','sepuluh');geser(0,4);${tekan('Beri enzim')}await harap('8 x 8 x 8 sampai habis','cepat');`},
 };
