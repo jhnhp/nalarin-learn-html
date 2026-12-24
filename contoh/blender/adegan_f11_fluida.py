@@ -420,3 +420,35 @@ def f11f_lup():
     X, Z = lambda x: (x - 75) / 10, lambda y: (100 - y) / 10; c = (X(70), 0, Z(70)); b = mat('bingkai lup', '#3a4358', .3, lapis=.7); a = rad(-58); u = Vector((cos(a), 0, sin(a)))
     pipa([(c[0] + 6.25 * cos(2 * pi * i / 48), 0, c[2] + 6.25 * sin(2 * pi * i / 48)) for i in range(48)], .36, b, True); p = lambda r: tuple(Vector(c) + u * r); antara(p(6.4), p(8.0), .42, mat('cincin lup', '#d9a441', .25, logam=1), tumpul=.05); antara(p(7.9), p(13.6), .62, kayu('gagang lup', '#8f4f2a', '#5a2f18', .9, 'Z', .3, .5), .78, tumpul=.25)
     _cahaya_gambar(2.8); kamera_datar(20, 0); return dict(tembus=True, terang=.05)
+
+# ---------- pelajaran 11: viskositas ----------
+def _batu_aspal(r, pos, benih, m):
+    """Pecahan aspal bersudut tajam."""
+    a = random.Random(benih); bm = bmesh.new(); bmesh.ops.create_icosphere(bm, subdivisions=1, radius=r); [setattr(v, 'co', Vector((v.co.x * a.uniform(.7, 1.35), v.co.y * a.uniform(.7, 1.3), v.co.z * a.uniform(.45, .9)))) for v in bm.verts]; return dari_bm('aspal', bm, m, pos, (a.uniform(0, 6), a.uniform(0, 6), a.uniform(0, 6)), False, 0)
+def f11f_aspal():
+    """Percobaan tetes aspal di bawah sungkup kaca: corong berisi aspal, setetes yang sedang menggantung, dan palu dengan pecahan aspal di sampingnya."""
+    m = mat('aspal', '#14110f', .13, lapis=1); g = kaca_jernih('kaca corong', '#a9cbd8', .9, .02, 1.8); b = mat('kuningan', '#d9a441', .2, logam=1); k = kayu('meja aspal', '#a8713f', '#70452a', .6, 'X')
+    kubus((40, 14, .5), (0, 1, -.25), k, .04); kubus((60, .3, 30), (0, 7.5, 12), mat('dinding lab', '#aebfcb', .9), 0); [kubus((60, .5, .3), (0, 7.2, z), mat('lis lab', '#dfe6ea', .7), .04) for z in (1.6, 1.0)]
+    bubut([(0, 0), (2.35, 0), (2.4, .06), (2.4, .22), (2.25, .3), (2.05, .34), (0, .34)], kayu('alas sungkup', '#5d3521', '#35190d', .8, 'X', .3, .5))
+    # penyangga: cincin kuningan di atas tiga kaki
+    pipa([(.86 * cos(2 * pi * i / 40), .86 * sin(2 * pi * i / 40), 3.55) for i in range(40)], .07, b, True); [(antara((1.05 * cos(q), 1.05 * sin(q), .34), (.86 * cos(q), .86 * sin(q), 3.55), .06, b), silinder(.16, .08, (1.05 * cos(q), 1.05 * sin(q), .34), b, .02)) for q in (.55, 2.6, 4.71 + .55)]
+    # corong kaca, aspal di dalamnya, dan tetes yang menggantung
+    bubut(_luwes([(.13, 2.35), (.14, 2.9), (.2, 3.02), (.9, 3.72), (1.06, 3.95), (1.08, 4.3)]), g, tutup=False); bubut([(0, 2.36)] + [(.1, 2.36), (.105, 2.9), (.16, 3.02), (.85, 3.72), (1.0, 3.93), (1.0, 4.0), (0, 4.02)], m)
+    bubut(_luwes([(.1, 2.4), (.12, 2.28), (.085, 2.1), (.08, 1.98), (.15, 1.8), (.33, 1.58), (.4, 1.4), (.3, 1.2), (0, 1.13)], 8), m)
+    wadah(.78, 1.0, .05, g, (0, 0, .36), bibir=.03); [bola(r, (x, y, z), m, (1, 1, .55), 40) for r, x, y, z in ((.42, -.22, .1, .58), (.36, .3, -.1, .55), (.34, .02, -.25, .72))]
+    s = bubut(_luwes([(2.0, .34), (2.0, 1.5), (2.0, 4.0), (1.96, 4.7), (1.6, 5.35), (.9, 5.72), (.12, 5.82)], 8), kaca_jernih('sungkup', '#c4dbe6', .95, .02, 2.2), tutup=False); s.visible_shadow = False; bola(.17, (0, 0, 5.98), kaca_jernih('sungkup', '#c4dbe6', .95, .02, 2.2), seg=32)
+    # palu dan pecahan aspal
+    h, t = mat('baja palu', '#aab4c0', .25, logam=1), kayu('gagang', '#d9a566', '#a8743c', 1.2, 'X', .4, .35); antara((3.4, -1.1, .28), (6.5, -.1, .28), .15, t, .12); u = Vector((3.1, 1.0, 0)).normalized(); n_ = Vector((-u.y, u.x, 0)); c = Vector((3.42, -1.1, .32)); antara(tuple(c - n_ * .75), tuple(c + n_ * .55), .26, h, tumpul=.05); antara(tuple(c + n_ * .5), tuple(c + n_ * .95), .24, h, .08)
+    a = random.Random(5); _batu_aspal(.62, (3.7, 1.7, .36), 3, m); _batu_aspal(.42, (4.9, 1.3, .24), 8, m); [_batu_aspal(a.uniform(.08, .24), (4.2 + a.uniform(-1.4, 1.5), 1.2 + a.uniform(-.8, .8), .09), i, m) for i in range(20)]
+    # jam dinding di belakang
+    J_ = (-4.6, 7.2, 4.6); silinder(1.35, .2, J_, mat('bingkai jam', '#33405a', .35, lapis=.6), .05, (pi / 2, 0, 0)); silinder(1.18, .02, (J_[0], 6.98, J_[2]), mat('muka jam', '#f7f4ea', .6), 0, (pi / 2, 0, 0)); [kubus((.06, .02, .2 if i % 3 else .3), (J_[0] + 1.0 * sin(q), 6.95, J_[2] + 1.0 * cos(q)), mat('angka jam', '#2b3244', .7), 0, (0, q, 0)) for i in range(12) for q in [2 * pi * i / 12]]; antara((J_[0], 6.93, J_[2]), (J_[0] + .5, 6.93, J_[2] + .35), .045, mat('angka jam', '#2b3244', .7)); antara((J_[0], 6.92, J_[2]), (J_[0] - .18, 6.92, J_[2] + .9), .03, mat('angka jam', '#2b3244', .7))
+    [kubus((w, .9, h_), (x, 1.9, h_ / 2), mat('buku ' + c_, c_, .6), .04, (0, 0, .04)) for x, w, h_, c_ in ((-6.6, .5, 2.3, '#8a3b32'), (-6.05, .42, 2.0, '#2f6f8f'), (-5.55, .55, 2.45, '#c9a14a'), (-4.95, .38, 2.1, '#4d7a55'))]
+    langit([(-1, '#c9c2b8'), (0, '#eef2f5'), (1, '#cfe0ee')], .55); lampu((-5, -6, 8), 620, 4, '#fff1da', (0, 0, 2)); lampu((6, -5, 5), 260, 3, '#cfe2ff', (1.5, 0, 1.5)); kamera((.9, -12.2, 4.1), (.45, 0, 2.75), 33); return dict(terang=.05)
+def f11f_pelat_baja():
+    """Pelat baja berkait untuk ditarik di atas cairan, 130 x 30 tembus: badannya x = 2-110, y = 9-23, lubang kaitnya di (122, 16)."""
+    X, Z = lambda x: (x - 65) / 10, lambda y: (15 - y) / 10; b = mat('baja pelat', '#9aa7b8', .24, logam=1); kubus((10.8, 4, 1.4), (X(56), 0, Z(16)), b, .16); [silinder(.22, .1, (X(x), -2.02, Z(16)), mat('baut pelat', '#5c6a80', .35, logam=1), .04, (pi / 2, 0, 0)) for x in (12, 100)]; kubus((.9, .7, .5), (X(112), 0, Z(16)), b, .08); pipa([(X(120.5) + .55 * cos(2 * pi * i / 24), -.1, Z(16) + .55 * sin(2 * pi * i / 24)) for i in range(24)], .15, b, True)
+    _cahaya_gambar(2.6); kamera_datar(13, 0); return dict(tembus=True, terang=.05)
+def f11f_alas_geser():
+    """Balok alas yang diam di bawah lapisan cairan, 210 x 40 tembus: muka atasnya y = 6, dengan dua penjepit di ujungnya."""
+    X, Z = lambda x: (x - 105) / 10, lambda y: (20 - y) / 10; kubus((19.6, 7, 1.6), (0, 0, Z(14)), mat('batu alas', '#5e6b80', .55, ragam=.5, frek=3, gelap='#455166', benjol=.2), .14); kubus((20.6, 8, 1.3), (0, 0, Z(28.4)), kayu('meja', '#c98d55', '#8f5f36', .5, 'X'), .14)
+    _cahaya_gambar(2.4); kamera_datar(21, 0); return dict(tembus=True, terang=.05)
