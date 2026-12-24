@@ -6,7 +6,7 @@
   const GAMBAR = document.currentScript.src.replace(/alat\/[^/]*$/, 'gambar/'), D = 'var(--w-d)', J = 'var(--w-j)', H = 'var(--w-s)', U = 'var(--w-r)', SAMAR = 'var(--muted)', INK = 'var(--ink)', TAU = 2 * Math.PI;
   const r1 = v => +v.toFixed(1), desimal = (v, maks = 2) => { const t = +v.toFixed(maks); return tulis(t, (String(Math.abs(t)).split('.')[1] || '').length); }, sama = (a, b, t = 1e-6) => Math.abs(a - b) < t;
   // angka, tanda hitung, dan satuannya tidak boleh terpisah baris di HP
-  const rapat = t => t.replace(/ ([=×+−:≈]) /g, '\u00a0$1\u00a0').replace(/(\d) (m\/s|m|cm|Hz|s|kali)\b/g, '$1\u00a0$2');
+  const rapat = t => t.replace(/ ([=×+−≈]) /g, '\u00a0$1\u00a0').replace(/(\d) (m\/s|m|cm|Hz|s|kali)\b/g, '$1\u00a0$2');
   const gambar = (nama, x, y, w, h, a = '') => `<image href="${GAMBAR}${nama}.webp" x="${r1(x)}" y="${r1(y)}" width="${r1(w)}" height="${r1(h)}" ${a}/>`;
   const teks = (x, y, t, w = INK, jangkar = 'middle', ukuran = 14, a = '') => `<text x="${r1(x)}" y="${r1(y)}" font-size="${ukuran}" font-weight="700" text-anchor="${jangkar}" style="fill:${w}" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke" ${a}>${t}</text>`;
   const bulat = (x, y, w, r = 6) => `<circle cx="${r1(x)}" cy="${r1(y)}" r="${r}" fill="${w}" stroke="var(--surface)" stroke-width="2"/>`;
@@ -49,4 +49,25 @@
     kata('Kirim satu gelombang ke lonceng di ujung sana.'); gambarkan();
   });
   misi('pegas', {atas: k => k.atas, dorong: k => k.dorong, pindah: k => k.tempat > 1});
+
+  /* ---------- 2. tali 8 m yang digoyang terus; tali ringan 2 m/s, tali berat 1 m/s; 40 satuan = 1 m ---------- */
+  buat('tali', isi => {
+    const X0 = 30, M = 40, Y = 92, XT = X0 + 4 * M, XA = X0 + 8 * M, s = bidang(isi, 206, 'Tali sepanjang 8 m yang ujung kirinya digoyang naik-turun'), k = kendali(isi), jenis = segmen(isi, 'Tali di sebelah kanan', ['Satu tali', 'Disambung tali berat'], i => { berat = i === 1; jenis(i); ubah(); }), kata = kabar(isi);
+    let berat = false, fase = 0; const f = geser(k, 'Frekuensi goyangan', [.5, 2, .5, 1], v => desimal(v) + ' Hz', () => ubah()), a = geser(k, 'Amplitudo', [5, 25, 5, 15], v => v + ' cm', () => ubah());
+    const LK = () => 2 / f.v, LN = () => (berat ? 1 : 2) / f.v, TINGGI = () => a.v * 1.5;
+    // sudut fase gelombang di titik x, dalam satuan gambar
+    const sudut = x => TAU * (fase - Math.min(x - X0, 4 * M) / M / LK() - Math.max(0, x - XT) / M / LN()), y = x => Y - TINGGI() * Math.sin(sudut(x));
+    // dua puncak yang paling dekat dengan tengah daerah [a, b]
+    function kurung(a, b, L, w){ const q = L * M, n = Math.round((sudut((a + b) / 2) - Math.PI / 2) / TAU), geserX = (sudut((a + b) / 2) - Math.PI / 2) / TAU - n; let x2 = (a + b) / 2 + geserX * q + (geserX < 0 ? q : 0), x1 = x2 - q; if(x1 < a - 1 || x2 > b + 1) return ''; const Yk = Y - 54; return `<path d="M${r1(x1)} ${Yk - 6}V${r1(Y - TINGGI() - 5)}M${r1(x2)} ${Yk - 6}V${r1(Y - TINGGI() - 5)}" stroke="${SAMAR}" stroke-width="1.6" stroke-dasharray="3 4"/>` + panah((x1 + x2) / 2, Yk, x1 + 1, Yk, INK, 2.4) + panah((x1 + x2) / 2, Yk, x2 - 1, Yk, INK, 2.4) + teks((x1 + x2) / 2, Yk - 9, 'λ = ' + desimal(L) + ' m', INK, 'middle', 14); }
+    function gambarkan(){
+      let o = `<path d="M${X0} ${Y}H${XA}" stroke="var(--line)" stroke-width="2"/>`; for(let i = 0; i <= 8; i++) o += `<path d="M${X0 + i * M} 158v${i % 2 ? 5 : 8}" stroke="${SAMAR}" stroke-width="1.6"/>` + (i % 2 ? '' : teks(X0 + i * M, 180, i + (i === 8 ? ' m' : ''), SAMAR, i === 8 ? 'end' : 'middle', 13)); o += `<path d="M${X0} 158H${XA}" stroke="${SAMAR}" stroke-width="1.6"/>`;
+      o += kurva(X0, berat ? XT : XA, y, D, 4); if(berat) o += kurva(XT, XA, y, '#8a5a34', 8) + kurva(XT, XA, y, '#c08a55', 3) + `<circle cx="${XT}" cy="${r1(y(XT))}" r="5.500" fill="#5b6480" stroke="var(--surface)" stroke-width="1.500"/>`;
+      o += berat ? kurung(X0, XT, LK()) + kurung(XT, XA, LN()) : kurung(X0, XA, LK());
+      const P = berat ? [[X0 + 26, 2], [XT + 34, 1]] : [[X0 + 26, 2]]; for(const [x, v] of P) o += panah(x, 200, x + v * 22, 200, H, 3.4) + teks(x + v * 22 + 8, 205, 'v = ' + v + ' m/s', H, 'start', 13);
+      o += bulat(X0 + 3 * M, y(X0 + 3 * M), J, 6.5) + (berat ? bulat(XT + 2 * M, y(XT + 2 * M), J, 6.5) : ''); s.innerHTML = o + gambar('lengan', X0 - 45, y(X0) - 16, 56, 32);
+    }
+    function ubah(){ gambarkan(); const b = v => desimal(v), t = (L, v) => `${b(L)} m × ${b(f.v)} Hz ${sama(+L.toFixed(2), L) ? '=' : '≈'} <b>${v} m/s</b>`; kata(berat ? `Tali ringan: ${t(LK(), 2)}.<br>Tali berat: ${t(LN(), 1)}.<br>Frekuensinya sama di kedua tali.` : `Panjang gelombang kali frekuensi: ${t(LK(), 2)}.`); lapor(isi, {f: f.v, a: a.v, berat, kiri: LK(), kanan: LN()}); }
+    jenis(0); ubah(); const d = el('<div class="deret"></div>'); isi.appendChild(d); jalan(isi, d, dt => { fase += dt * f.v; gambarkan(); });
+  });
+  misi('tali', {rapat: k => sama(k.kiri, 1), tinggi: k => k.a === 25, berat: k => k.berat && sama(k.kanan, 2)});
 })();

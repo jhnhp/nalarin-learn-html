@@ -1,4 +1,5 @@
 /* Langkah untuk menyelesaikan setiap misi di bab ini, dijalankan contoh/uji/cek.js learn. Tidak ikut terbit di situs. */
 module.exports = {
   'jenis-gelombang': {pegas: `tombol('Goyang ke atas');await harap('goyang ke atas-bawah','atas');tombol('Dorong');await harap('dorong lalu tarik','dorong');geser(0,3);tombol('Goyang ke atas');await harap('pita dipindah','pindah');`},
+  'besaran-gelombang': {tali: `geser(0,2);await harap('2 Hz','rapat');geser(1,25);await harap('25 cm','tinggi');tombol('Disambung');geser(0,.5);await harap('tali berat 0,5 Hz','berat');`},
 };
