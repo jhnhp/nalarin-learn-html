@@ -173,4 +173,32 @@
     dengarkan(d, () => bunyikan((ac, g, t) => { vol = ac.createGain(); vol.gain.value = keras(L.v); vol.connect(g); return nada(F[m], [[1, 1, 0], [2, .06, 0]])(ac, vol, t); }, 8, .2), 'Bunyikan garpu tala'); ubah();
   });
   misi('kolom-udara', {satu: k => k.satu, dua: k => k.dua, lain: k => k.lain});
+
+  /* ---------- 10. ambulans dan pengendara motor berpapasan tepat di tengah putaran 6 detik. Sirene 640 Hz, bunyi 340 m/s.
+     Di gambar, bunyi 200 satuan/detik dan laju kendaraan dibuat 3 kali lebih besar supaya merapatnya gelombang terlihat. Angka frekuensinya tetap yang sebenarnya. ---------- */
+  buat('doppler', isi => {
+    const LAMA = 6, TM = 3, V = 200, T = .24, XM = 180, Y = 96, YJ = 140, FS = 640, YG = 202, s = bidang(isi, 236, 'Ambulans dan pengendara motor yang berpapasan, dengan lingkaran gelombang bunyi dari sirene. Grafik di bawahnya adalah gelombang yang sampai ke telinga pengendara.'), angka = hasil(isi, ['Saat mendekat', 'Saat menjauh']), k = kendali(isi), kata = kabar(isi); let t = 1.6;
+    const vs = geser(k, 'Laju ambulans', [0, 40, 5, 10], v => v + ' m/s', () => ubah()), vp = geser(k, 'Laju motor', [0, 20, 5, 0], v => v + ' m/s', () => ubah()), A = () => vs.v / 340 * 3 * V, B = () => vp.v / 340 * 3 * V, diamSemua = () => !vs.v && !vp.v;
+    // letak ambulans dan motor pada detik ke-u; kalau keduanya diam, jaraknya tetap
+    const xa = u => diamSemua() ? 100 : XM + A() * (u - TM), xm = u => diamSemua() ? 270 : XM - B() * (u - TM), dekat = () => FS * (340 + vp.v) / (340 - vs.v), jauh = () => FS * (340 - vp.v) / (340 + vs.v);
+    // saat sebuah bunyi dikirim, kalau sampai ke pengendara pada detik ke-u; dihitung dari saat berpapasan
+    const kirim = u => { const q = u - TM; return q * (q < 0 ? (V + B()) / (V - A()) : (V - B()) / (V + A())); };
+    let grafik = '';
+    function gambarkan(){
+      let o = `<rect x="0" y="${YJ - 10}" width="360" height="26" fill="#69738a"/><path d="M0 ${YJ + 3}H360" stroke="#fff" stroke-width="2.4" stroke-dasharray="20 16" stroke-opacity=".8"/><path d="M0 ${YJ - 11}H360" stroke="#b9c1d0" stroke-width="3"/>`;
+      for(let n = Math.floor(t / T); n * T > t - 2.4; n--){ const r = V * (t - n * T); if(r > 1) o += `<circle cx="${r1(xa(n * T))}" cy="${Y}" r="${r1(r)}" fill="none" stroke="${D}" stroke-width="2.4" stroke-opacity="${(Math.max(.12, .85 - r / 480)).toFixed(2)}"/>`; }
+      o += gambar('ambulans-samping', xa(t) - 60, YJ - 48, 90, 52) + `<g transform="translate(${r1(xm(t))} 0) scale(-1 1)">${gambar('motor', -31, YJ - 56, 64, 60)}</g><rect x="0" y="156" width="360" height="80" fill="var(--surface)"/>`;
+      const alas = (x, w) => `<rect x="${x}" y="6" width="${w}" height="39" rx="8" fill="var(--surface)" fill-opacity=".88"/>`; if(vs.v) o += alas(8, 82) + panah(20, 18, 20 + 24 + vs.v, 18, H, 3.4) + teks(16, 38, 'ambulans', H, 'start', 13); if(vp.v) o += alas(294, 58) + panah(340, 18, 340 - 24 - vp.v, 18, J, 3.4) + teks(344, 38, 'motor', J, 'end', 13);
+      s.innerHTML = o + grafik + `<path d="M${r1(30 + t / LAMA * 300)} ${YG - 22}V${YG + 22}" stroke="${J}" stroke-width="2.6"/>` + bulat(30 + t / LAMA * 300, YG - 22, J, 5);
+    }
+    function ubah(){
+      grafik = `<path d="M30 ${YG}H330" stroke="var(--line)" stroke-width="2"/>` + `<path d="${lintas(30, 330, x => YG - 15 * Math.sin(TAU * kirim((x - 30) / 300 * LAMA) / T), .7)}" fill="none" stroke="${D}" stroke-width="2.4" stroke-linejoin="round"/>` + teks(30, 174, 'yang sampai ke telinga pengendara', INK, 'start', 13) + (diamSemua() ? '' : `<path d="M180 ${YG - 18}V${YG + 18}" stroke="${SAMAR}" stroke-width="1.6" stroke-dasharray="3 4"/>` + teks(105, 234, 'mendekat', SAMAR, 'middle', 13) + teks(255, 234, 'menjauh', SAMAR, 'middle', 13));
+      gambarkan(); const w = v => (sama(+v.toFixed(0), v) ? '' : '≈ ') + tulis(v, 0) + ' Hz'; angka(w(dekat()), w(jauh()));
+      kata(diamSemua() ? 'Keduanya diam. Nadanya sama dengan nada aslinya, 640 Hz.' : !vp.v ? 'Di depan ambulans gelombangnya merapat. Di belakangnya merenggang.' : !vs.v ? 'Jarak antargelombangnya sama. Pengendara menyongsong gelombang, jadi lebih banyak yang sampai setiap detik.' : 'Gelombangnya merapat, dan pengendara menyongsongnya. Perubahannya semakin besar.'); lapor(isi, {vs: vs.v, vp: vp.v, dekat: dekat(), jauh: jauh()});
+    }
+    ubah(); const d = el('<div class="deret"></div>'); isi.appendChild(d);
+    dengarkan(d, () => { t = 0; bunyikan((ac, g, t0) => { const o = nada(1, [[1, 1, 0], [2, .3, 0], [3, .12, 0]])(ac, g, t0); o.forEach((x, i) => { const n = i + 1; x.frequency.setValueAtTime(dekat() * n, t0); if(!diamSemua()){ x.frequency.setValueAtTime(dekat() * n, t0 + TM - .25); x.frequency.linearRampToValueAtTime(jauh() * n, t0 + TM + .25); } }); return o; }, LAMA, .12); }, 'Dengarkan papasannya');
+    jalan(isi, d, dt => { t = (t + dt) % LAMA; gambarkan(); });
+  });
+  misi('doppler', {sumber: k => !k.vp && k.vs === 20, pendengar: k => !k.vs && k.vp > 0, besar: k => k.dekat > 750});
 })();
