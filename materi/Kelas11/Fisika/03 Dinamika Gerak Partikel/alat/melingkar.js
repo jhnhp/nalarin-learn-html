@@ -97,20 +97,23 @@
   });
   misi('tikungan', {kering: k => k.aman && k.n === 0 && !k.q && k.v === 20, basah: k => k.aman && k.n === 1 && !k.q && k.v === 15, es: k => k.aman && k.n === 2 && k.v >= 15});
 
+  // langit malam: bintangnya tersebar acak tetapi selalu di tempat yang sama
+  const acak = i => { const q = Math.sin(i * 12.9898 + 4.1) * 43758.5453; return q - Math.floor(q); }, bintang = (n, h) => Array.from({length: n}, (_, i) => `<circle cx="${(acak(3 * i) * 360).toFixed(1)}" cy="${(acak(3 * i + 1) * h).toFixed(1)}" r="${i % 3 ? .9 : 1.5}" fill="#fff" opacity="${(.4 + acak(3 * i + 2) * .5).toFixed(2)}"/>`).join('');
+
   /* ---------- 12. planet buatan: massa, jari-jari, dan ketinggian menentukan g ---------- */
   buat('planet', isi => {
-    const PX = 180, PY = 268, S = 33, MA = 80;
+    const PX = 180, AY = 70, S = 33, MA = 80;
     const s = bidang(isi, 268, 'Astronaut di atas planet, dengan panah berat dan garis jarak ke pusat planet. Angkanya ada di bawah gambar.');
-    const [dasar, atas] = lapis(s, `<path d="M0 0H360V268H0Z" fill="#10172e"/>${Array.from({length: 46}, (_, i) => `<circle cx="${(i * 97 + 13) % 360}" cy="${(i * 61 + 7) % 250}" r="${i % 3 ? .9 : 1.5}" fill="#fff" opacity="${.45 + i % 4 * .15}"/>`).join('')}<image class="planet" href="${GAMBAR}planet.webp"/><image class="orang" href="${GAMBAR}astronaut.webp" width="25" height="40"/>`), planet = dasar.querySelector('.planet'), orang = dasar.querySelector('.orang');
+    const [dasar, atas] = lapis(s, `<path d="M0 0H360V268H0Z" fill="#10172e"/>${bintang(46, 250)}<image class="planet" href="${GAMBAR}planet.webp"/><image href="${GAMBAR}astronaut.webp" x="${PX - 12.5}" y="${AY - 38.7}" width="25" height="40"/>`), planet = dasar.querySelector('.planet');
     const kot = el('<div class="geser"></div>'); isi.appendChild(kot); const kali = u => tulis(u, u % 1 ? 1 : 0) + '\u00a0×\u00a0Bumi';
-    const m = geser(kot, 'Massa planet', [1, 10, 1, 1], kali, gambar), r = geser(kot, 'Jari-jari planet', [1, 3, .5, 1], kali, gambar), h = geser(kot, 'Ketinggian astronaut', [0, 3, .5, 0], u => tulis(u, u % 1 ? 1 : 0) + '\u00a0×\u00a0jari-jari Bumi', gambar);
+    const m = geser(kot, 'Massa planet', [1, 10, 1, 1], kali, gambar), r = geser(kot, 'Jari-jari planet', [1, 3, .5, 1], kali, gambar), h = geser(kot, 'Ketinggian', [0, 3, .5, 0], u => tulis(u, u % 1 ? 1 : 0) + '\u00a0×\u00a0jari-jari Bumi', gambar);
     const isiAngka = hasil(isi, ['g di tempat itu', 'Berat astronaut 80\u00a0kg']), kabar = el('<div class="kabar" aria-live="polite"></div>'); isi.appendChild(kabar);
     function gambar(){
-      const d = r.v + h.v, g = 10 * m.v / d / d, u = r.v * S * 1.04, ay = PY - d * S; let o = '';
-      for(const [k, v] of [['x', PX - u], ['y', PY - u], ['width', 2 * u], ['height', 2 * u]]) planet.setAttribute(k, v.toFixed(1)); orang.setAttribute('x', PX - 12.5); orang.setAttribute('y', (ay - 38.7).toFixed(1));
-      o += `<path d="M${PX - 34} ${PY}V${ay.toFixed(1)}M${PX - 40} ${ay.toFixed(1)}h12" stroke="#fff" stroke-width="2" fill="none"/><text x="${PX - 44}" y="${((PY + ay) / 2 + 4).toFixed(1)}" font-size="13" font-weight="700" fill="#fff" stroke="#10172e" stroke-width="4" paint-order="stroke" text-anchor="end">jarak ke pusat ${tulis(d, d % 1 ? 1 : 0)}</text>`;
-      o += panahTepi(PX + 26, ay - 22, PX + 26, ay - 22 + Math.max(15, Math.min(150, g * 3.2)), JINGGA) + `<text x="${PX + 40}" y="${(ay - 14).toFixed(1)}" font-size="13" font-weight="700" fill="#fff">berat</text>`;
-      atas.innerHTML = o; const angka = v => tulis(v, bulat(v) % 1 ? 1 : 0); isiAngka(`${angka(g)}\u00a0m/s²`, `${angka(MA * g)}\u00a0N`);
+      const d = r.v + h.v, g = 10 * m.v / d / d, u = r.v * S * 1.04, PY = AY + d * S; let o = '';
+      for(const [k, v] of [['x', PX - u], ['y', PY - u], ['width', 2 * u], ['height', 2 * u]]) planet.setAttribute(k, v.toFixed(1)); 
+      o += `<path d="M${PX} ${PY}H${PX - 38}V${AY}M${PX - 44} ${AY}h12" stroke="#fff" stroke-width="2" fill="none"/><circle cx="${PX}" cy="${PY}" r="3.5" fill="#fff"/><text x="${PX - 50}" y="${AY + 4}" font-size="13" font-weight="700" fill="#fff" stroke="#10172e" stroke-width="4" paint-order="stroke" text-anchor="end">jarak ke pusat ${tulis(d, d % 1 ? 1 : 0)}</text>`;
+      o += panahTepi(PX + 26, AY - 24, PX + 26, AY - 24 + Math.max(15, g * 2.15), JINGGA) + `<text x="${PX + 40}" y="${AY - 14}" font-size="13" font-weight="700" fill="#fff">berat</text>`;
+      atas.innerHTML = o; const angka = v => tulis(v, bulat(v) % 1 ? 1 : 0); isiAngka(`${angka(g)}\u00a0m/s²`, satuan(Math.round(MA * g), 'N'));
       kabar.innerHTML = `Massa ${m.v} kali, jarak ke pusat ${tulis(d, d % 1 ? 1 : 0)} kali: <b>${rapat(`10 × ${m.v} ÷ ${tulis(d, d % 1 ? 1 : 0)}² = ${angka(g)}`)}</b>.`; lapor(isi, {m: m.v, r: r.v, h: h.v, g: bulat(g)});
     }
     gambar();
@@ -121,10 +124,10 @@
   buat('meriam', isi => {
     const GM = 398600, RB = 6371, R0 = RB + 300, S = 50 / RB, CX = 172, CY = 112; let X, Y, VX, VY, w, jejak, titik, hasilnya, jalan = false, henti = () => {};
     const s = bidang(isi, 292, 'Bumi dengan meriam di puncak gunung, dan lintasan satelit yang ditembakkan mendatar. Hasilnya ditulis di bawah gambar.');
-    const [, atas] = lapis(s, `<path d="M0 0H360V292H0Z" fill="#10172e"/>${Array.from({length: 60}, (_, i) => `<circle cx="${(i * 97 + 31) % 360}" cy="${(i * 71 + 17) % 288}" r="${i % 3 ? .9 : 1.5}" fill="#fff" opacity="${.4 + i % 4 * .15}"/>`).join('')}<image href="${GAMBAR}bumi-kecil.webp" x="${CX - 52}" y="${CY - 52}" width="104" height="104"/><path d="M${CX - 6} ${CY - 49}L${CX - 1} ${CY - 53}L${CX + 4} ${CY - 49}Z" fill="#8a6a4c"/>`);
+    const [, atas] = lapis(s, `<path d="M0 0H360V292H0Z" fill="#10172e"/>${bintang(60, 288)}<image href="${GAMBAR}bumi-kecil.webp" x="${CX - 52}" y="${CY - 52}" width="104" height="104"/><path d="M${CX - 6} ${CY - 49}L${CX - 1} ${CY - 53}L${CX + 4} ${CY - 49}Z" fill="#8a6a4c"/>`);
     const kot = el('<div class="geser"></div>'); isi.appendChild(kot); const v = geser(kot, 'Kecepatan awal', [5, 12, .1, 6], u => satuan(u, 'km/s', 1), awal);
     const baris = el('<div class="deret"><button type="button" class="btn sm primary">Tembakkan</button></div>'); isi.appendChild(baris);
-    const isiAngka = hasil(isi, ['Kecepatan', 'Tinggi dari permukaan']), kabar = el('<div class="kabar" aria-live="polite"></div>'); isi.appendChild(kabar);
+    const isiAngka = hasil(isi, ['Kecepatan (km/s)', 'Ketinggian (km)']), kabar = el('<div class="kabar" aria-live="polite"></div>'); isi.appendChild(kabar);
     function awal(){ henti(); jalan = false; X = 0; Y = R0; VX = v.v; VY = 0; w = 0; jejak = [[0, R0]]; titik = []; hasilnya = ''; gambar(); }
     baris.firstChild.onclick = () => {
       awal(); jalan = true; const E = v.v ** 2 / 2 - GM / R0, a = E < 0 ? -GM / 2 / E : 0, periode = a ? 2 * Math.PI * Math.sqrt(a ** 3 / GM) : 24000, laju = Math.max(1084, periode / 11), ra = a ? 2 * a - R0 : 0; let lalu = 0, sudut = 0, sejak = 0;
@@ -140,8 +143,8 @@
     function gambar(ra = 0){
       const x = q => (CX + q * S).toFixed(1), y = q => (CY - q * S).toFixed(1), cepat = Math.hypot(VX, VY), sx = CX + X * S, sy = CY - Y * S; let o = '';
       if(jejak.length > 1) o += `<path d="M${jejak.map(j => x(j[0]) + ' ' + y(j[1])).join('L')}" fill="none" stroke="#8fb4ff" stroke-width="2.2" stroke-linejoin="round"/>`; o += titik.map(j => `<circle cx="${x(j[0])}" cy="${y(j[1])}" r="2.6" fill="#ffd34d"/>`).join('');
-      if(hasilnya !== 'jatuh') o += panahTepi(sx, sy, sx + VX / cepat * (10 + cepat * 3.4), sy - VY / cepat * (10 + cepat * 3.4), HIJAU, 4.5) + `<image href="${GAMBAR}satelit-kecil.webp" x="${(sx - 14).toFixed(1)}" y="${(sy - 6.6).toFixed(1)}" width="28" height="13.200"/>`; else o += `<circle cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="6" fill="#ff8a3d" stroke="#fff" stroke-width="1.5"/>`;
-      atas.innerHTML = o; isiAngka(satuan(cepat, 'km/s', 1), satuan(Math.max(0, Math.round((Math.hypot(X, Y) - RB) / 10) * 10), 'km'));
+      if(hasilnya !== 'jatuh') { const ux = VX / cepat, uy = -VY / cepat, L = 26 + cepat * 3.4; o += panahTepi(sx + ux * 25, sy + uy * 25, sx + ux * L, sy + uy * L, HIJAU, 4.5) + `<image href="${GAMBAR}satelit-kecil.webp" x="-23" y="-10.9" width="46" height="21.8" transform="translate(${sx.toFixed(1)} ${sy.toFixed(1)}) rotate(${(Math.atan2(uy, ux) * 180 / Math.PI).toFixed(1)})"/>`; } else o += `<circle cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="6" fill="#ff8a3d" stroke="#fff" stroke-width="1.5"/>`;
+      atas.innerHTML = o; isiAngka(tulis(cepat, 1), tulis(Math.max(0, Math.round((Math.hypot(X, Y) - RB) / 10) * 10), 0));
       const kata = jalan ? 'Titik kuning menandai selang waktu yang sama.' : hasilnya === 'jatuh' ? 'Terlalu pelan. Satelitnya <b>jatuh ke Bumi</b>.' : hasilnya === 'lingkar' ? '<b>Orbitnya hampir lingkaran.</b> Satelit terus jatuh, tetapi permukaan Bumi ikut melengkung menjauh.' : hasilnya === 'lonjong' ? `<b>Orbitnya elips.</b> Di dekat Bumi ${satuan(v.v, 'km/s', 1)}, di titik terjauh hanya ${satuan(v.v * R0 / ra, 'km/s', 1)}.` : hasilnya === 'lepas' ? 'Terlalu cepat untuk ditahan gravitasi. <b>Satelitnya lepas dari Bumi.</b>' : 'Satelit ditembakkan mendatar dari ketinggian 300 km.';
       if(kabar.innerHTML !== kata) kabar.innerHTML = kata;
     }

@@ -223,9 +223,10 @@ def f11din_bumi_kecil():
     """Bumi untuk alat meriam, 10,4 x 10,4 satuan, jari-jarinya 5."""
     _bumi(0, 0, 5); return _selesai(10.4, 0)
 def f11din_satelit_kecil():
-    """Satelit untuk alat meriam, 6,4 x 3 satuan."""
+    """Satelit untuk alat meriam, 7,6 x 3,6 satuan: panelnya memanjang ke kiri dan kanan menghadap kamera, antenanya ke bawah."""
+    from mathutils import Matrix
     with Kumpul() as g: _satelit()
-    induk(g.isi, (0, 0, 0), (.25, 0, pi / 2)); return _selesai(6.8, 12)
+    induk(g.isi, (0, 0, 0), tuple(Matrix(((0, 0, 1), (-1, 0, 0), (0, -1, 0))).transposed().to_euler())); return _selesai(7.6, 0)
 def f11din_kepler():
     """Untuk kepler.svg, 360 x 226: Matahari di fokus kanan elips yang berpusat di (180, 113) dengan setengah sumbu 130 dan 100, dan planet di titik terdekat dan terjauh."""
     H = 226; A, B, cx, cy = 130, 100, 180, 113; f = (A * A - B * B) ** .5; a, z = _di(cx + f, cy, H); bola(1.5, (a, 0, z), mat('matahari kepler', '#ffb21f', .6, pijar=.35, ragam=.6, gelap='#f0701a', frek=1.6)); m = mat('planet kepler', '#4f8fd6', .4, lapis=.5, ragam=.6, gelap='#3f8f5a', frek=1.4)
