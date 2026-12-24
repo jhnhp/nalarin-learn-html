@@ -35,4 +35,8 @@ module.exports = {
     anomali: `geser(0, 4); await harap('4 derajat', 'padat'); geser(0, 8); await harap('8 derajat', 'kembar');`,
     danau: `for(let i = 1; i < 20; i++){ geser(0, i); await tunggu(60); } geser(0, 6); await tunggu(300); for(let i = 4; i < 12; i++){ geser(0, i); await tunggu(700); } await harap('4 derajat', 'empat'); geser(0, 90); await harap("hari 90", "atas"); $$('.segmen')[0].children[1].click(); geser(0, 90); await harap("beku", "dasar");`,
   },
+  'konduksi-dan-hukum-fourier': {
+    mentega: `geser(0, 2); await harap('tembaga habis lebih dulu', 'dulu'); geser(0, 20); await harap('20 menit', 'lama');`,
+    dinding: `$$('.segmen')[0].children[3].click(); await harap('gabus 40 W', 'hemat'); $$('.segmen')[0].children[1].click(); geser(1, 20); await harap('luas dua kali', 'ganda'); geser(2, 25); await harap('suhu sama', 'nol');`,
+  },
 };

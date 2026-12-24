@@ -1,6 +1,6 @@
 /* Alat bab Kalor. Bendanya render Blender, adegannya di contoh/blender/adegan_f11_kalor.py.
    Pelajaran 1-4: sentuh, skala, skalamu, pemanas, joule. Pelajaran 5-7: campur, logamx, kurva, esair.
-   Pelajaran 8-10: celah, bimetal, cincin, tumpah, anomali, danau.
+   Pelajaran 8-10: celah, bimetal, cincin, tumpah, anomali, danau. Pelajaran 11-13: mentega, dinding, sambung, arus, pantai.
    Warna: jingga benda panas dan kalor, biru benda dingin, ungu suhu akhir, hijau pertambahan ukuran. */
 (() => {
   const {el, tulis, buat, lapor, misi, bidang, geser, segmen, hasil, gerakkan, panahTepi} = Alat;
@@ -346,4 +346,64 @@
     tandai(0); segar(); hidup(s, renang);
   });
   misi('danau', {empat: k => k.rata, atas: k => !k.n && k.h === 90, dasar: k => k.penuh});
+
+  /* ---------- 11. manik di batang yang dipanaskan, lalu dinding dari satu bahan ---------- */
+  // [nama, k (W/m °C), kapasitas kalor tiap m³, warna, warna gelap, warna manik]. Batangnya 30 cm berdiameter 8 mm; pangkalnya 100 °C dan udaranya 27 °C
+  const BATANG = [['Tembaga', 390, 3.45e6, '#d58a5a', '#9a5228', '#d9302c'], ['Aluminium', 205, 2.43e6, '#d6dce5', '#98a2b3', '#2f7fd0'], ['Besi', 50, 3.54e6, '#8f99a8', '#5c6675', '#2f9a62'], ['Kaca', .8, 2.1e6, '#c3e6e0', '#7fb3ab', '#8a55c8']], MANIK = [4, 8, 12, 16, 20, 24, 28], LELEH = 35;
+  // suhu tiap 0,5 cm, dihitung tiap 0,1 detik dan disimpan tiap 10 detik selama 20 menit; permukaan batangnya didinginkan udara (8 W/m² °C)
+  const rambat = ([, k, c]) => { const n = 60, a = k / c * .1 / .005 ** 2, b = 8 * 4 / (c * .008) * .1; let T = Array(n + 1).fill(27); const S = [T]; T = [100, ...T.slice(1)]; for(let i = 1; i <= 12000; i++){ T = T.map((v, j) => j ? v + a * (T[j - 1] - 2 * v + T[j < n ? j + 1 : j - 1]) - b * (v - 27) : 100); if(i % 100 === 0) S.push(T); } return S; };
+  buat('mentega', isi => {
+    const s = bidang(isi, 274, 'Empat batang tertancap di tangki air mendidih. Di bawah tiap batang ada tujuh manik yang ditempel dengan mentega.'), S = BATANG.map(rambat), jatuh = S.map(a => MANIK.map(p => { const i = a.findIndex(T => T[2 * p] >= LELEH); return i < 0 ? Infinity : i / 6; })), k = kendali(isi);
+    let t = 0, henti = () => {}; const h = geser(k, 'Waktu', [0, 20, .5, 0], v => desimal(v, 1) + ' menit', () => { henti(); t = h.v; segar(); }), X = p => 80 + 8.9 * p, Y = i => 47 + 48 * i;
+    deret(isi, ['Panaskan', () => { henti(); t = 0; henti = gerakkan(16, q => { t = (q / 16) ** 2 * 20; h.v = Math.round(t * 2) / 2; segar(); }); }, 1], ['Ulangi', () => { henti(); t = h.v = 0; segar(); }]); const angka = hasil(isi, BATANG.map(b => b[0])), kata = kabar(isi);
+    const kelereng = (x, y, w) => `<circle cx="${r1(x)}" cy="${r1(y)}" r="6" fill="${w}"/><circle cx="${r1(x - 1.8)}" cy="${r1(y - 2)}" r="1.9" fill="#fff" fill-opacity=".75"/>`;
+    function segar(){
+      const f = t * 6, i0 = Math.min(119, Math.floor(f)), T = S.map(a => a[i0].map((v, j) => v + (a[i0 + 1][j] - v) * (f - i0)));
+      let o = `<defs>${T.map((a, i) => `<linearGradient id="panas-mentega${i}">${[0, 2, 4, 7, 10, 15, 20, 30, 40, 50, 60].map(j => `<stop offset="${(j / 60).toFixed(3)}" stop-color="#ff5a0a" stop-opacity="${batas((a[j] - 27) / 73, 0, 1).toFixed(3)}"/>`).join('')}</linearGradient>`).join('')}</defs><rect x="92" y="262" width="256" height="8" rx="4" fill="#5c6675"/>`, turun = '';
+      BATANG.forEach(([nama, , , w, g, m], i) => {
+        const y = Y(i); o += `<rect x="74" y="${y - 7}" width="${8.9 * 30 + 6}" height="14" rx="3" fill="${w}" stroke="${g}" stroke-width="1.5"/><rect x="74" y="${y - 7}" width="${8.9 * 30 + 6}" height="14" rx="3" fill="url(#panas-mentega${i})"/><path d="M78 ${y - 3.4}H343" stroke="#fff" stroke-opacity=".55" stroke-width="2"/>` + teks(90, y - 13, nama, warna('var(--ink)', 'font-size:13px;text-anchor:start'));
+        MANIK.forEach((p, j) => { const q = jatuh[i][j], x = X(p), lewat = t - q; if(lewat < 0) return o += `<ellipse cx="${r1(x)}" cy="${y + 9}" rx="6.5" ry="4.2" fill="#f2c94c"/>` + kelereng(x, y + 15, m);
+          const alas = 255.5 - 11.5 * BATANG.filter((_, n) => jatuh[n][j] < q || (jatuh[n][j] === q && n < i)).length; turun += kelereng(x, Math.min(alas, y + 15 + 4000 * lewat * lewat), m); });
+      });
+      s.innerHTML = o + gambar('kotak-uap', 0, 14, 80, 210) + turun + kecil(33, 241, '100 °C', 'middle', J); const n = jatuh.map(a => a.filter(q => q <= t).length); angka(...n.map(v => v + '\u00a0manik'));
+      kata(t === 0 ? 'Pangkal keempat batang masuk ke air mendidih. Tekan <b>Panaskan</b>.' : n[0] === 7 && n[1] < 7 ? 'Semua manik <b>tembaga</b> sudah jatuh. Aluminium menyusul, dan besi masih jauh.' : t === 20 ? 'Setelah 20 menit, <b>kaca</b> hanya panas di pangkalnya. Manik paling dekat pun belum jatuh.' : n[0] === 0 ? 'Panasnya mulai merambat dari kiri. Mentega meleleh saat batangnya mencapai 35 °C.' : `Panas merambat paling cepat di tembaga: ${n[0]} manik jatuh, sedangkan di besi ${n[2]}.`, n[0] === 7 && n[1] < 7 || t === 20 ? 'ok' : ''); lapor(isi, {n, t});
+    }
+    segar();
+  });
+  misi('mentega', {dulu: k => k.n[0] === 7 && k.n[1] < 7, lama: k => k.t === 20});
+
+  const DINDING = [['Besi', 50], ['Kaca', .8], ['Kayu', .13], ['Gabus', .04]], daya = H => H >= 1e4 ? desimal(H / 1000, H < 1e5 ? 1 : 0) + ' kW' : desimal(H, H < 100 ? 1 : 0) + ' W';
+  buat('dinding', isi => {
+    let n = 1; const tandai = segmen(isi, 'Bahan dinding', DINDING.map(x => x[0]), i => { n = i; segar(); }), s = bidang(isi, 222, 'Penampang dinding di antara udara luar yang panas dan kamar 25 °C, dengan garis suhu yang menurun di dalam dindingnya.'), k = kendali(isi); s.style.marginTop = '12px';
+    const L = geser(k, 'Tebal', [1, 20, 1, 10], v => v + ' cm', segar), A = geser(k, 'Luas', [2, 20, 1, 10], v => v + ' m²', segar), T = geser(k, 'Suhu luar', [25, 45, 1, 35], v => v + ' °C', segar), angka = hasil(isi, ['Kalor tiap detik', 'Suhu turun per cm']), kata = kabar(isi);
+    function segar(){
+      const H = DINDING[n][1] * A.v * (T.v - 25) / (L.v / 100), w = 5 * L.v, x0 = 180 - w / 2, x1 = 180 + w / 2, Y = v => 138 - (v - 25) * 4.6, yL = Y(T.v), tebal = 5 + 2.6 * Math.log10(1 + H);
+      let o = `<defs><linearGradient id="udara-dinding"><stop offset="0" stop-color="${rupa((T.v - 17) / 28)}" stop-opacity=".42"/><stop offset=".5" stop-color="${rupa((T.v - 17) / 28)}" stop-opacity=".2"/><stop offset=".5" stop-color="${rupa(.12)}" stop-opacity=".2"/><stop offset="1" stop-color="${rupa(.12)}" stop-opacity=".36"/></linearGradient><clipPath id="tebal-dinding"><rect x="${x0}" y="24" width="${w}" height="150"/></clipPath></defs><rect x="4" y="24" width="352" height="150" rx="10" fill="url(#udara-dinding)"/>`;
+      o += `<g clip-path="url(#tebal-dinding)">${potong('dinding', 4, n, 100, 150, x0, 24, 100)}</g><path d="M${x0} 24v150M${x1} 24v150" stroke="#1b2a44" stroke-opacity=".45"/>`;
+      o += `<path d="M12 ${r1(yL)}H${x0}L${x1} 138H348" fill="none" stroke="var(--surface)" stroke-width="7" stroke-linejoin="round"/><path d="M12 ${r1(yL)}H${x0}L${x1} 138H348" fill="none" stroke="${U}" stroke-width="3.4" stroke-linejoin="round"/>` + bulat(x0, yL, U) + bulat(x1, 138, U) + teks(60, yL < 50 ? yL + 22 : yL - 11, T.v + ' °C') + teks(300, 127, '25 °C') + kecil(60, 16, 'luar') + kecil(300, 16, 'kamar');
+      if(T.v > 25) o += panahTepi(x0 - 34, 160, x1 + 40, 160, J, Math.min(tebal, 13)); s.innerHTML = o + teks(180, 200, 'kalor ' + daya(H) + ' ', warna(J, 'font-size:16px')); const turun = (T.v - 25) / L.v; angka(daya(H), desimal(turun, 2) + ' °C');
+      kata(T.v === 25 ? 'Suhunya sama di kedua sisi, jadi <b>tidak ada kalor yang mengalir</b>.' : n === 0 ? 'Besi hampir tidak menahan kalor: <b>62 kali</b> lebih banyak daripada kaca setebal ini.' : n === 3 ? 'Gabus penuh rongga kecil berisi udara, jadi kalornya paling sedikit.' : L.v < 5 ? 'Dindingnya tipis, jadi garis suhunya <b>curam</b> dan kalornya besar.' : 'Garis ungu itu suhu di dalam dinding. Makin landai garisnya, makin sedikit kalornya.', T.v === 25 || n === 3 ? 'ok' : ''); lapor(isi, {H, A: A.v, T: T.v});
+    }
+    tandai(1); segar();
+  });
+  misi('dinding', {hemat: k => k.H < 40.01 && k.A === 10 && k.T === 35, ganda: k => Math.abs(k.H - 1600) < 1, nol: k => k.T === 25});
+
+  /* ---------- 12. dua batang yang disambung ---------- */
+  const KAWAT = [...BATANG.slice(0, 2), ['Kuningan', 109, 0, '#e2bb5e', '#a87c1f'], BATANG[2], BATANG[3]];
+  buat('sambung', isi => {
+    const s = bidang(isi, 262, 'Dua batang disambung di antara benda 100 °C dan benda 20 °C, dengan grafik suhu di sepanjang batangnya.'), k = kendali(isi), nama = v => KAWAT[v][0];
+    const a = geser(k, 'Batang kiri', [0, 4, 1, 0], nama, segar), p = geser(k, 'Panjang kiri', [10, 50, 1, 30], v => v + ' cm', segar), b = geser(k, 'Batang kanan', [0, 4, 1, 3], nama, segar), q = geser(k, 'Panjang kanan', [10, 50, 1, 30], v => v + ' cm', segar), angka = hasil(isi, ['Suhu sambungan', 'Kalor tiap detik']), kata = kabar(isi), g = grafik(46, 104, 260, 112, [0, 100, 20], [0, 100, 50], 'jarak dari ujung panas (cm)', 'suhu (°C)');
+    function segar(){
+      // penampangnya 4 cm²; hambatan tiap batang R = L / kA
+      const R1 = p.v / 100 / KAWAT[a.v][1] / 4e-4, R2 = q.v / 100 / KAWAT[b.v][1] / 4e-4, H = 80 / (R1 + R2), T = 100 - H * R1, xs = g.X(p.v), xu = g.X(p.v + q.v), ys = g.Y(T);
+      const batang = (x, u, m) => `<rect x="${r1(x)}" y="30" width="${r1(u)}" height="24" fill="${KAWAT[m][3]}" stroke="${KAWAT[m][4]}" stroke-width="1.5"/>`;
+      let o = `<defs><linearGradient id="panas-sambung"><stop offset="0" stop-color="#ff5a0a" stop-opacity=".85"/><stop offset="${(p.v / (p.v + q.v)).toFixed(3)}" stop-color="#ff5a0a" stop-opacity="${((T - 20) / 80 * .85).toFixed(3)}"/><stop offset="1" stop-color="#ff5a0a" stop-opacity="0"/></linearGradient></defs>`;
+      o += batang(46, xs - 46, a.v) + batang(xs, xu - xs, b.v) + `<rect x="46" y="30" width="${r1(xu - 46)}" height="24" fill="url(#panas-sambung)"/><path d="M48 36H${r1(xu - 2)}" stroke="#fff" stroke-opacity=".5" stroke-width="2.4"/><rect x="2" y="14" width="46" height="56" rx="8" fill="#e8782a"/><rect x="${r1(xu - 2)}" y="14" width="46" height="56" rx="8" fill="#3f86d6"/><text x="25" y="47" font-size="13" font-weight="700" text-anchor="middle" fill="#fff">100 °C</text><text x="${r1(xu + 21)}" y="47" font-size="13" font-weight="700" text-anchor="middle" fill="#fff">20 °C</text>`;
+      o += teks((46 + xs) / 2, 23, nama(a.v), 'style="font-size:13px"') + teks((xs + xu) / 2, xs - 46 < 62 || xu - xs < 62 ? 71 : 23, nama(b.v), 'style="font-size:13px"') + g.o + `<path d="M${xs} 56V${g.Y(0)}M${xu} 72V${g.Y(0)}" stroke="var(--muted)" stroke-dasharray="4 4"/>` + jalur(g, [[0, 100], [p.v, T]], KAWAT[a.v][4]) + jalur(g, [[p.v, T], [p.v + q.v, 20]], KAWAT[b.v][4]) + bulat(xs, ys, U, 6);
+      s.innerHTML = o + teks(xs + (p.v > 40 ? -12 : 12), T > 88 ? ys + 24 : ys - 10, desimal(T, 1) + ' °C', warna(U, `text-anchor:${p.v > 40 ? 'end' : 'start'}`)); angka(desimal(T, 1) + ' °C', desimal(H, H < 1 ? 3 : 1) + ' W'); const d1 = 100 - T, d2 = T - 20, lebih = d1 > d2 ? 'kiri' : 'kanan';
+      kata(Math.abs(d1 - d2) < 1 ? 'Suhunya turun <b>sama banyak</b> di kedua batang, karena hambatannya sama.' : `Suhunya turun ${desimal(d1, 1)} °C di kiri dan ${desimal(d2, 1)} °C di kanan. Batang <b>${lebih}</b> lebih sulit dilewati kalor.`, Math.abs(d1 - d2) < 1 ? 'ok' : ''); lapor(isi, {T, H, beda: a.v !== b.v});
+    }
+    segar();
+  });
+  misi('sambung', {tengah: k => k.beda && Math.abs(k.T - 60) < .5, tinggi: k => k.T > 95, deras: k => k.H > 60});
 })();
