@@ -12,4 +12,6 @@ module.exports = {
   'proses-pembentukan-tanah': {
     pecah: `tombol('Pecah');${belum('8 keping', 'luas')}tombol('Pecah');await harap('64 keping','luas');geser(0,10);tombol('Pecah');${belum('512 keping, 10.000 tahun', 'habis')}tombol('Pecah');geser(0,4);${belum('4.096 keping, 4.000 tahun', 'habis')}geser(0,5);await harap('4.096 keping, 5.000 tahun','habis');`,
     waktu: `geser(0,8);await harap('lava, kering, tanpa tumbuhan','lambat');tombol('Abu gunung api');tombol('Panas');geser(0,1);${belum('tanpa tumbuhan', 'rakata')}tombol('Ada tumbuhan');await harap('abu 100 tahun','rakata');tombol('Lava keras');geser(0,4);${belum('lava 2.000 tahun', 'ladang')}geser(0,5);await harap('lava 4.000 tahun','ladang');`},
+  'komponen-penyusun-tanah': {
+    bongkar: `tombol('Tuangi air');${siap('Tuangi')}${belum('kebun segar dituangi', 'muat')}tombol('Oven');${siap('Tuangi')}${belum('baru dioven', 'isi')}tombol('Tuangi air');${siap('Tuangi')}await harap('tanah kering dituangi','muat');tombol('Tanur');${belum('dibakar saat basah', 'isi')}tombol('Oven');${siap('Tuangi')}tombol('Tanur');${siap('Tuangi')}await harap('tinggal mineral','isi');tombol('Jalan setapak');tombol('Tuangi air');${siap('Tuangi')}${belum('jalan setapak dituangi', 'sesak')}tombol('Sawah');tombol('Tuangi air');${siap('Tuangi')}await harap('sawah dituangi','sesak');`},
 };
