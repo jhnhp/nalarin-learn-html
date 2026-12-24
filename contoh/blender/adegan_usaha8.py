@@ -1229,12 +1229,12 @@ def u8_tiga_jenis():
     _terang(2.6); kamera_datar(36, m_); return dict(tembus=True)
 def u8_kapak():
     """Kapak dilihat tepat sepanjang mata pisaunya, jadi kepalanya tampak sebagai baji di balok kayu yang mulai terbelah; gagangnya lurus menjauh sehingga tersembunyi di belakang kepalanya. Di kiri atas ada kapak yang sama dari samping. 36 x 20 satuan. Letak dalam satuan SVG:
-    baji: ujungnya (180; 150), sisi-sisinya lewat (171; 108) dan (189; 108) di permukaan balok sampai (161; 62) dan (199; 62), tepi atas muka depannya y = 46. Balok x 70-290, y 108-194; celahnya berujung di (180; 178). Kapak kecil dari samping: x 8-112, y 18-62."""
+    baji: ujungnya (180; 150), sisi-sisinya lewat (171; 108) dan (189; 108) di permukaan balok sampai (161; 62) dan (199; 62), tepi atas muka depannya y = 46. Balok x 70-290, y 108-194; mulut celahnya menempel di baji (di y = 108) dan ujungnya di (180; 178). Kapak kecil dari samping: x 8-112, y 18-62."""
     m_ = 6; P = _peta(36, 20, m_); X = lambda x: x / 10 - 18; d0 = -2.6; Z = lambda y, d=d0: P(0, y, d)[2]; H = lambda *a: [(X(x), Z(y)) for x, y in a]; r = _acak(4)
-    # balok yang terbelah: celahnya sedikit lebih lebar daripada bajinya
-    k = kayu('balok terbelah', '#dca566', '#b0733c', .5, 'Z', .7, .05); ki = [(166.5, 107), (169, 122), (172.5, 137), (174.6, 150), (177.4, 163), (179.4, 178)]; ka = [(181, 165), (184.8, 151), (187.6, 137), (190.6, 122), (193.5, 107)]
+    # balok yang terbelah: baji menekan kayu di mulut celah (x = 170,7 dan 189,3), lalu retakannya berlanjut di bawah ujung baji
+    k = kayu('balok terbelah', '#dca566', '#b0733c', .5, 'Z', .7, .05); ki = [(170.6, 107), (171.6, 114), (172.4, 124), (174.2, 137), (175.7, 150), (177.6, 163), (179.4, 178)]; ka = [(181.6, 165), (184.0, 151), (186.1, 137), (187.7, 124), (188.4, 114), (189.4, 107)]
     kiri = [(72, 194), (70.5, 172), (70.8, 150), (69.0, 128), (67.5, 109)]; kanan = [(292.5, 109), (291.0, 128), (289.6, 150), (289.8, 172), (288, 194)]
-    profil(H(*kiri, *ki, *ka, *kanan), 5.2, k, 0, .07); jala('dalam celah', [(X(x), e, Z(y, e)) for e in (2.45,) for x, y in ((164, 103.4), (180, 172), (196, 103.4))], [(0, 1, 2)], mat('dalam celah', '#4a2c16', .95), halus=False); jala('dinding celah', [(X(x), e, Z(y, e)) for e in (.4,) for x, y in ((162, 109), (180, 184), (198, 109))], [(0, 1, 2)], mat('dalam celah', '#4a2c16', .95), halus=False)
+    profil(H(*kiri, *ki, *ka, *kanan), 5.2, k, 0, .07); jala('dalam celah', [(X(x), e, Z(y, e)) for e in (2.45,) for x, y in ((169.5, 103.4), (180, 172), (190.5, 103.4))], [(0, 1, 2)], mat('dalam celah', '#4a2c16', .95), halus=False); jala('dinding celah', [(X(x), e, Z(y, e)) for e in (.4,) for x, y in ((170, 109), (180, 184), (190, 109))], [(0, 1, 2)], mat('dalam celah', '#4a2c16', .95), halus=False)
     for x0, x1 in ((69, 165), (195, 291)): [antara((X(x0 + (x1 - x0) * i / 9 + r.uniform(-3, 3)), d0 - .005, Z(112 + r.uniform(0, 8))), (X(x0 + (x1 - x0) * i / 9 + r.uniform(-3, 3)), d0 - .005, Z(188 - r.uniform(0, 10))), .022, mat('serat balok', '#a06a38', .9), seg=6) for i in range(1, 9)]
     # kepala kapak; muka depannya di y0
     y0 = -2.5; ZK = lambda y: Z(y, y0); b, t = _besi('#d3dae4', .30), mat('cat baji', '#d8402f', .45, lapis=.4); S = [(150, .5), (142, 2.6), (128, 5.2), (108, 9.0), (84, 14.2)]; A = [(84, 14.2), (62, 19.0), (52, 20.2), (46, 20.2)]
