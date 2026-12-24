@@ -220,3 +220,14 @@ def f11f_dongkrak():
     for i in range(7): x = -2.4 + .6 * i; kubus((.09, .05, .9 - .06 * i), (x, 3.92, 3.6), k, .02); bola(.13, (x, 3.92, 4.02 - .03 * i), k, (1, .4, 1)); cincin_datar_(x, 3.9, 3.12 + .03 * i, .11, k)
     kubus((3.2, .08, 1.7), (4.4, 4.02, 3.7), mat('kaca bengkel', '#a9d4ea', .1, lapis=1, pijar=.35), .01); [kubus((3.4, .12, .1), (4.4, 3.98, z), mat('kusen gedung', '#ffffff', .6), .01) for z in (2.85, 4.55)]; [kubus((.1, .12, 1.7), (x, 3.98, 3.7), mat('kusen gedung', '#ffffff', .6), .01) for x in (2.8, 4.4, 6.0)]
     langit([(-1, '#8f98a4'), (0, '#eef2f6'), (1, '#ffffff')], .6); lampu((-3, -6, 7), 620, 4, '#fff3e0', (1, 0, .6)); lampu((6, -4, 6), 260, 4, '#e6f0ff', (1, 0, .6)); kamera((2.35, -11.6, 2.6), (2.2, 0, 1.5), 38); return dict(terang=.05)
+def f11f_mobil_samping():
+    """Mobil biru dari samping, 140 x 66 tembus; rodanya menyentuh y = 65."""
+    from adegan_gerak import mobil
+    mobil(0, -3.2, '#2f7fd0', 3.45); _cahaya_gambar(2.4); kamera_datar(14, 0); return dict(tembus=True, terang=.1)
+def f11f_motor_samping():
+    """Motor bebek merah dari samping menghadap kanan, 96 x 54 tembus; rodanya menyentuh y = 53."""
+    from adegan_sistem_linear import _motor
+    _motor((0, 0, -2.6), '#d6432e', -pi / 2, 3.5); k = mat('krom', '#c9ced8', .2, logam=1); h = mat('mesin motor', '#4a505c', .4, logam=.6)
+    antara((3.08, -.42, -1.13), (2.0, -.42, 1.5), .17, k); antara((2.0, -.42, 1.5), (1.5, -.5, 2.05), .16, mat('jok', '#26292f', .6)); silinder(.5, .2, (3.08, -.3, -1.13), k, .04, (pi / 2, 0, 0)); kubus((1.7, .7, 1.1), (.1, -.1, -1.0), h, .2); [kubus((1.5, .74, .1), (.1, -.12, -1.35 + .22 * i), k, .02) for i in range(4)]
+    antara((.4, -.5, -1.65), (-1.6, -.52, -1.6), .15, k); antara((-1.6, -.52, -1.6), (-4.1, -.52, -1.0), .26, k); antara((-3.08, -.42, -1.13), (-.6, -.42, -1.1), .13, h)
+    _cahaya_gambar(2.4); kamera_datar(9.6, 0); return dict(tembus=True, terang=.1)
