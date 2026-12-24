@@ -258,4 +258,39 @@
     siap();
   });
   misi('kejar', {delapan: k => Math.abs(k.T - 8) < 1e-9, dua: k => k.banyak >= 2});
+
+  /* ---------- 10. kunci dilempar lurus ke atas: ke balkon, lalu dari atap ---------- */
+  buat('lempar-atas', isi => {
+    // u: satuan gambar per meter; tanah, nol, dan xk: letak tanah, titik y = 0, dan jalur kuncinya
+    const M = [{u: 30, tanah: 276, nol: 240, xk: 106, y0: 0, v: [2, 11, 5], batas: [3.2, 'balkon'], q: 3, g: kisi({cx: 190, cy: 240, ux: 60, uy: 30, x: [0, 2.6], y: [0, 7], ny: 'y (m)'})},
+      {u: 14, tanah: 262, nol: 262, xk: 116, y0: 12, v: [-8, 8, 0], batas: [12, 'atap'], q: 1.6, g: kisi({cx: 190, cy: 262, ux: 60, uy: 14, x: [0, 2.6], y: [0, 16], ly: 4, ny: 'y (m)'})}];
+    let n = 0, henti = () => {}, jadi = false; function lama(){ return n ? (v0.v + Math.sqrt(v0.v ** 2 + 240)) / 10 : v0.v / 5; }
+    const pilih = segmen(isi, 'Tempat melempar', ['Ke balkon', 'Dari atap'], i => ganti(i)), s = bidang(isi, 298, 'Kunci dilempar lurus ke atas di samping gedung, dengan panah hijau kecepatan dan panah merah bata percepatan. Di sampingnya grafik ketinggian kunci terhadap waktu'); s.style.marginTop = '12px'; const [dasar, atas] = lapis(s, '');
+    const k = kendali(isi), v0 = geser(k, 'Kecepatan awal', [2, 11, 1, 5], v => v ? `${Math.abs(v)} m/s ke ${v > 0 ? 'atas' : 'bawah'}` : 'dilepas saja', () => siap()), w = geser(k, 'Waktu', [0, 1, .05, 0], v => desimal(Math.min(v, lama())) + ' s', () => lihat());
+    deret(isi, ['Lempar', () => mulai()]); const angka = hasil(isi, ['Ketinggian y (m)', 'Kecepatan v (m/s)']), kata = kabar(isi), kira = (x, maks = 1) => (Math.abs(x - +x.toFixed(maks)) > 1e-9 ? '≈ ' : '') + desimal(x, maks);
+    const letak = t => { const y = M[n].y0 + v0.v * t - 5 * t * t, v = v0.v - 10 * t; return {y: Math.abs(y) < 1e-9 ? 0 : y, v: Math.abs(v) < 1e-9 ? 0 : v}; };
+    function ganti(i){
+      n = i; const {tanah, xk, v: [a, b, c]} = M[n], z = M[n].u / 30, orang = gambar('pelempar', 0, 0, 64, 60), gedung = gambar('gedung', 0, 0, 276, 352); v0.r.min = a; v0.r.max = b; v0.v = c;
+      dasar.innerHTML = n ? `<g transform="translate(91 ${r1(tanah - 151.2 - 58 * z)}) scale(${z})">${orang}</g><g transform="translate(130.5 ${r1(tanah - 342 * z)}) scale(${-z} ${z})">${gedung}</g>` : `<g transform="translate(${xk - 238} ${tanah - 342})">${gedung}</g><g transform="translate(${xk + 45} ${tanah - 58}) scale(-1 1)">${orang}</g>`; siap();
+    }
+    function gambarkan(t){
+      const {u, nol, xk, batas: [tinggi, nama], q, g} = M[n], {y, v} = letak(t), Y = nol - y * u, f = a => letak(a).y, b = n ? 17 : 20;
+      let o = g.o + garis(`M${g.X(0)} ${g.Y(tinggi)}H${g.X(2.6)}`, SAMAR, 1.8, 'stroke-dasharray="6 5"') + g.label + (jadi ? g.kurva(f, D, 0, lama(), 'opacity=".35" stroke-dasharray="2 6" stroke-linecap="round"') : '') + (t ? g.kurva(f, D, 0, t) : '') + teks(g.X(2.6), g.Y(tinggi) - 7, nama, warna(SAMAR, 'font-size:13px;text-anchor:end'));
+      for(let i = 1; i * .2 < t - 1e-9; i++){ const a = f(i * .2); o += bulat(xk, nol - a * u, D, 3.4) + g.titik(i * .2, a, D, 3.6); }
+      o += gambar('kunci', xk - b / 2, Y - b * .62, b, b * 1.25) + (v ? panahTepi(xk + 16, Y, xk + 16, Y - v * q, H, 4.4) + teks(xk + 26, Y - v * q + (v > 0 ? 6 : 4), 'v', warna(H, 'font-size:15px')) : teks(xk + 15, Y - 12, 'v = 0', warna(H, 'text-anchor:start'))) + panahTepi(xk + 38, Y, xk + 38, Y + 10 * q, A, 4.4) + teks(xk + 48, Y + 10 * q + 2, 'a', warna(A, 'font-size:15px')) + g.titik(t, y, D, 6); atas.innerHTML = o; angka(desimal(y), desimal(v, 1));
+    }
+    const kabari = t => { const {v} = letak(t); lapor(isi, {n, v0: v0.v, v, t, jadi, T: lama()}); };
+    function siap(){ henti(); jadi = false; w.r.max = Math.ceil(lama() / .05 - 1e-6) * .05; w.v = 0; gambarkan(0); kata(n ? 'Tanganmu 12 m di atas tanah. Pilih kecepatan awalnya, lalu lempar.' : 'Tangan temanmu 3,2 m di atas tanganmu. Pilih kecepatan awalnya, lalu lempar.'); lapor(isi, {}); }
+    function lihat(){
+      henti(); const t = Math.min(w.v, lama()), {v} = letak(t); gambarkan(t);
+      kata(!v ? 'Di titik tertinggi v = 0, tetapi a tetap 10 m/s² ke bawah.' : v > 0 ? 'Kuncinya naik. Arah v dan a berlawanan, jadi kuncinya makin lambat.' : 'Kuncinya turun. Arah v dan a sama, jadi kuncinya makin cepat.', v ? '' : 'ok'); const lalu = jadi; jadi = false; kabari(t); jadi = lalu;
+    }
+    function mulai(){
+      const u = v0.v, tangkap = !n && u === 8, T = tangkap ? .8 : lama(), akhir = Math.abs(letak(T).v); henti(); jadi = false; kata('Perhatikan panah hijau dan panah merahnya.');
+      henti = gerakkan(T, t => { w.v = t; gambarkan(t); }, () => { jadi = true; gambarkan(T); kabari(T);
+        kata(n ? `Tiba di tanah setelah ${kira(T)} s dengan kelajuan ${kira(akhir)} m/s.${u > 0 ? ` Saat turun melewati tanganmu, kelajuannya kembali ${u} m/s.` : u < 0 ? ` Kalau dilempar ke atas ${-u} m/s, kelajuan tibanya sama.` : ''}` : tangkap ? 'Tertangkap! Kuncinya berhenti sesaat tepat di tangan temanmu.' : u < 8 ? `Puncaknya hanya ${desimal(u * u / 20)} m. Kuncinya kembali ke tanganmu dengan kelajuan ${u} m/s.` : `Terlalu kencang. Di depan temanmu kuncinya masih melaju ${kira(Math.sqrt(u * u - 64))} m/s, jadi susah ditangkap.`, n || tangkap ? 'ok' : 'no'); });
+    }
+    pilih(0); ganti(0);
+  });
+  misi('lempar-atas', {pas: k => k.jadi && k.n === 0 && k.v0 === 8, puncak: k => k.n === 1 && k.v0 > 0 && k.t > 0 && !k.v, atap: k => k.jadi && k.n === 1 && Math.abs(k.T - 2) < 1e-9});
 })();
