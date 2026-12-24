@@ -148,7 +148,7 @@ def f11f_gedung():
     pohon(12.8, 9, T, 3.0); pohon(16.6, 6, T, 2.3); pohon(7.6, 12, T, 2.6)
     for x, r in ((4.6, 1.3), (10.2, 1.5), (15.0, 1.4)): bola(r, (x, 5, T + r * .5), mat('perdu', '#5f9f52', .85, benjol=.8, frek=5, jarak=.1, ragam=.6), (1.2, 1, .8), 32, goyang=.12)
     [_awan(x, 26, zz, s, '#ffffff', i) for i, (x, zz, s) in enumerate(((7, 10.5, 1.5), (15, 6.0, 1.2), (1.5, 3.5, .9)))]
-    langit([(-1, '#a9c0a0'), (0, '#d9efff'), (1, '#7fc0f5')], .9); kubus((90, .2, 60), (0, 40, 10), _gradasi('langit gedung', [(0, '#c9ecff'), (1, '#58aef0')], T, z(0), 1.35), 0); matahari((.4, .75, -.7), 2.8, '#fff3e0', 5); kamera_datar(36, 0); return dict(terang=.05)
+    langit([(-1, '#a9c0a0'), (0, '#d9efff'), (1, '#7fc0f5')], .9); kubus((90, .2, 60), (0, 40, 10), _gradasi('langit gedung', [(0, '#aedfff'), (1, '#3f9fee')], T, z(0), 1.5), 0); matahari((.4, .75, -.7), 2.8, '#fff3e0', 5); kamera_datar(36, 0); return dict(terang=.05)
 
 # ---------- pelajaran 5: pipa U ----------
 def _tiang_bata(x, y, z, t, l=1.0):
