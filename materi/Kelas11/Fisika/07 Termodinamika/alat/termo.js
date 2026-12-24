@@ -311,4 +311,20 @@
     pilih(0); segar();
   });
   misi('gobek', {nyala: k => k.T >= 533, dobel: k => Math.abs(k.T - 600) < 14, pelan: k => k.pelan === 1 && k.v === 2});
+
+  /* ---------- 12. torak dikunci dan torak bebas: C_V dan C_p ---------- */
+  buat('dua-tabung', isi => {
+    const GAS = [['helium', 3, 5, 3], ['nitrogen', 5, 7, 5]]; let j = 0; const pilih = segmen(isi, 'Jenis gas', ['Helium', 'Nitrogen'], i => { j = i; segar(); }), s = bidang(isi, 196, 'Dua silinder berisi satu mol gas. Torak kiri dikunci, torak kanan bebas. Masing-masing dipanaskan tungku'), g = Alat.svg('g', {}, s), k = kendali(isi), kc = [id(), id()];
+    const Q = ['Kalor, torak dikunci', 'Kalor, torak bebas'].map(n => geser(k, n, [0, 3500, 100, 0], v => tulis(v) + ' J', segar)), batang = Alat.svg('g', {}, bidang(isi, 92, 'Batang energi: kalor silinder kiri semuanya menjadi energi dalam, kalor silinder kanan terbagi menjadi energi dalam dan usaha')), kata = kabar(isi), S = .66, Y = 18;
+    function segar(){
+      const [nama, f, a, b] = GAS[j], C = [f / 2 * 8.31, (f / 2 + 1) * 8.31], naik = Q.map((q, i) => q.v / C[i]), T = naik.map(d => 300 + d), U = naik.map(d => d * C[0]), W = Q[1].v - U[1];
+      g.innerHTML = [0, 1].map(i => { const x = i ? 196 : 10, h = 5 * (i ? T[1] / 300 : 1), api = Q[i].v / 3500; return gambar('kompor', x, Y + 143, 140 * S, 50 * S) + (Q[i].v ? gambar('api', x + 12 * S, Y + 138 - 14 * api, 116 * S, 12 + 14 * api, 'preserveAspectRatio="none"') : '') + silinder(x, Y, S, h, {gas: warnaSuhu(T[i], 250, 620), pekat: .36, kaca: kc[i], lain: i ? '' : [3, 125].map(q => `<rect x="${q}" y="${r1(atasGas(h) - 28)}" width="12" height="9" rx="2" fill="#d2342c" stroke="#8f1f19" stroke-width="1"/>`).join('')}) + kecil(x + 102, Y + 74, 'torak', 'start') + kecil(x + 102, Y + 90, i ? 'bebas' : 'dikunci', 'start') + teks(x + 102, Y + 116, Math.round(T[i]) + '\u00a0K', 'style="font-size:18px;text-anchor:start"'); }).join('');
+      const L = .078, kotak = (x, y, w, c, t) => w < 1 ? '' : `<rect x="${r1(x)}" y="${y}" width="${r1(w)}" height="22" fill="${c}"/>` + (w > 34 ? `<text x="${r1(x + w / 2)}" y="${y + 16}" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">${t}</text>` : '');
+      batang.innerHTML = kecil(4, 22, 'dikunci', 'start', 'var(--ink)') + kecil(4, 54, 'bebas', 'start', 'var(--ink)') + kotak(66, 6, U[0] * L, 'var(--w-r)', 'ΔU') + kotak(66, 38, U[1] * L, 'var(--w-r)', 'ΔU') + kotak(66 + U[1] * L, 38, W * L, 'var(--w-d)', 'W') + '<path d="M66 0V66" stroke="var(--ink)" stroke-width="1.6"/>' + `<rect x="66" y="76" width="12" height="12" rx="3" fill="var(--w-r)"/>` + kecil(84, 87, 'energi dalam', 'start') + `<rect x="190" y="76" width="12" height="12" rx="3" fill="var(--w-d)"/>` + kecil(208, 87, 'usaha', 'start');
+      const ada = Q[0].v > 0 && Q[1].v > 0, kalor = ada && Q[0].v === Q[1].v, suhu = ada && Math.abs(naik[0] - naik[1]) < 1.5 && naik[0] > 50;
+      kata(suhu ? `Suhunya sama. Kalornya ${tulis(Q[1].v)} J dan ${tulis(Q[0].v)} J, berbanding ${a} : ${b}.` : kalor ? 'Kalornya sama, tetapi gas di silinder yang dikunci lebih panas. Di silinder bebas, sebagian kalor menjadi usaha.' : !Q[0].v && !Q[1].v ? `Setiap silinder berisi 1 mol ${nama} bersuhu 300 K. Beri kalor.` : naik[0] > naik[1] ? 'Silinder yang dikunci lebih panas.' : naik[0] < naik[1] ? 'Silinder yang bebas lebih panas.' : '', suhu || kalor ? 'ok' : ''); lapor(isi, {j, kalor, suhu});
+    }
+    pilih(0); segar();
+  });
+  misi('dua-tabung', {kalor: k => k.kalor, suhu: k => k.suhu && k.j === 0, nitro: k => k.suhu && k.j === 1});
 })();

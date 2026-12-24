@@ -437,3 +437,19 @@ def f11t_awan_gunung():
     _gunung(0, 120, 62, 44, '#5f7f78', -1, 4); _gunung(-78, 175, 60, 26, '#8aa3b8', -2, 6); _gunung(86, 180, 66, 30, '#93abc0', -2, 9); [pohon(x, y, 0, u) for x, y, u in ((-19, 34, 3), (-14.5, 36, 2.6), (17, 35, 3.1), (22.5, 38, 3.4), (28, 42, 3))]
     m = mat('awan topi', '#ffffff', 1, sss=.35, pijar=.12); [bola(1, (dx, 112, 37.5 + z), m, (r, r * .8, h), 64, goyang=.06, frek=3) for dx, z, r, h in ((0, 0, 21, 3.4), (.8, 2.4, 16.5, 3.0), (-.6, 4.8, 11.5, 2.6), (.4, 6.8, 6.5, 1.8))]
     _siang((.6, .45, -.6), 3.4, .8); kamera((0, -26, 5.2), (0, 30, 12.0), 33); return dict(terang=.03)
+
+# ---------- pelajaran 12: kapasitas kalor gas ----------
+def _rangka_kunci():
+    """Rangka merah bersekrup yang menahan piring torak setinggi 4,6 (satuan silinder)."""
+    m = _cat('#d9382c', .3); s = _baja('#c9d0da', .25); kubus((15.4, 1.5, 1.1), (0, 0, 17.6), m, .15); [kubus((1.1, 1.5, 18.6), (d * 7.2, 0, 8.3), m, .15) for d in (-1, 1)]; [kubus((2.0, 1.5, .8), (d * 6.6, 0, -1.3), m, .12) for d in (-1, 1)]; antara((0, 0, 15.0), (0, 0, 19.6), .55, s); antara((-1.9, 0, 19.6), (1.9, 0, 19.6), .34, s)
+def _termometer_berdiri(x, y, t=6.2, isi=.4):
+    """Termometer kaca besar pada papan skala putih."""
+    r = mat('raksa merah', '#d8362b', .3); kubus((1.15, .16, t), (x, y + .16, t / 2 + .25), mat('papan termometer', '#fdfcf7', .5, lapis=.3), .06); kubus((1.7, .9, .25), (x, y + .1, .12), kayu('kaki termometer', '#8c5a33', '#5a371e', 1), .05); g = mat('garis termometer', '#2a3040', .6)
+    [kubus((.3 if i % 5 else .5, .02, .035), (x + .36 - (.1 if i % 5 else 0), y + .07, .95 + (t - 1.4) * i / 20), g, 0) for i in range(21)]; antara((x - .1, y, .75), (x - .1, y, t - .1), .13, kaca_jernih()); antara((x - .1, y - .02, .7), (x - .1, y - .02, .95 + (t - 1.4) * isi), .075, r); bola(.2, (x - .1, y, .68), r, seg=24)
+def f11t_dua_silinder():
+    """Dua silinder berisi gas yang sama di atas dua tungku yang sama; torak kiri dikunci, torak kanan bebas."""
+    s = .42; alas = 7.4 * s; kubus((60, 15, .5), (0, 2, -.25), kayu('meja empat', '#b98a5c', '#80573a', .5, 'X', .4, .3), .08); layar('#e4ddd2', dalam=10, z=-5)
+    for x, f in ((-5.6, _rangka_kunci), (3.8, None)): _tungku_lab(x, .6, s); _gas_silinder((x, .6, alas), 4.6, s, '#8a6be0', .36, f); _termometer_berdiri(x + 4.5, .2, 7.4, .34)
+    p, h = mat('kartu empat', '#fdfcf7', .7), mat('tinta kartu', '#1b2140', .6)
+    for x, t in ((-5.6, 'torak dikunci'), (3.8, 'torak bebas')): kubus((6.0, .12, 1.3), (x, -3.8, .64), p, .05, (-.25, 0, 0)); _tulis(t, .92, (x, -3.9, .62), h, (pi / 2 - .25, 0, 0))
+    langit([(-1, '#c9cfdd'), (0, '#f4f1ec'), (1, '#e6efff')], .55); lampu((-8, -9, 13), 1500, 4.5, '#fff0d8', (-2, 0, 3)); lampu((11, -8, 10), 700, 5, '#dbe8ff', (3, 0, 3)); kamera((.3, -25, 8.6), (.3, .4, 5.0), 34.5); return dict(terang=.04)
