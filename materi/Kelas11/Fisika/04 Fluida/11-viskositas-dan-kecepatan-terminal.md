@@ -74,7 +74,7 @@ Pelat 0,04 m² perlu ditarik 1,5 N supaya bergerak tetap 0,05 m/s di atas lapisa
 jawab: 1,5
 satuan: Pa·s
 keliru: 1500 | Tebal lapisannya masih dalam mm. Ubah ke meter.
-bahas: $\eta = \frac{F h}{A v} = \frac{1,5 \times 0,002}{0,04 \times 0,05} = \frac{0,003}{0,002} = 1,5$ Pa·s.
+bahas: $\eta = \frac{F h}{A v} = \frac{1,5 \times 0,002}{0,04 \times 0,05} = 1,5$, jadi viskositas siropnya 1,5 Pa·s.
 :::
 
 ## Di dunia nyata | Dari air sampai aspal

@@ -1,5 +1,5 @@
 /* Alat bab Fluida, pelajaran 1-11: fluida diam dan fluida kental. Bendanya render Blender, adegannya di contoh/blender/adegan_f11_fluida.py.
-   paku, menyelam, sedotan, pipa-u, manometer, dongkrak, timbang, bak, dua-cairan, selaput, kapiler, pelat. */
+   paku, menyelam, sedotan, pipa-u, manometer, dongkrak, timbang, bak, dua-cairan, selaput, kapiler, pelat, jatuh. */
 (() => {
   const {el, tulis, buat, lapor, misi, bidang, geser, segmen, hasil, gerakkan, panahTepi, lapis} = Alat;
   const GAMBAR = document.currentScript.src.replace(/alat\/[^/]*$/, 'gambar/'), D = 'var(--w-d)', J = 'var(--w-j)', H = 'var(--w-s)', SAMAR = 'var(--muted)', BURUK = 'var(--bad)', TINTA = 'var(--ink)', AIR = '#4fa6d8', G = 10, P0 = 1e5;
@@ -267,5 +267,41 @@
     }
     pilih(2); tarik();
   });
-  misi('pelat', {garis: k => k.usai && k.n >= 3, celah: k => k.celah, ringan: k => k.usai && k.j === 2 && k.F < 1.5});
+  misi('pelat', {garis: k => k.usai && k.n >= 3, celah: k => k.celah, ringan: k => k.usai && k.j === 2 && k.F < 1.5});  /* ---------- 12. bola baja jatuh di gelas ukur berisi cairan kental: 1 cm = 10 satuan, tanda 0 di y = 66 ---------- */
+  buat('jatuh', isi => {
+    const Z = [['Gliserin', 'gliserin', 1260, 1.5, '#6fbbe0'], ['Minyak jarak', 'minyak', 960, 1, '#d8c545'], ['Madu', 'madu', 1400, 5, '#e8a317']], B = 7800, KALI = [1, 2, 5, 10, 20, 50, 100, 200], jejak = new Map(), coba = {}; let j = 0, henti = null, t = 0, turun = 0, tahap = 0, kali = 1, lalu = null, banding = null;
+    const pilih = segmen(isi, 'Cairan', Z.map(z => z[0]), i => { j = i; siap(); }), s = bidang(isi, 316, 'Bola baja jatuh di gelas ukur berisi cairan kental. Di sebelahnya, ketiga gaya pada bola dan grafik laju terhadap waktu'), [, bawah] = lapis(s, ''), [, atas] = lapis(s, gambar('gelas-ukur', 8, 4, 100, 300)); s.style.marginTop = '12px';
+    const k = kendali(isi), R = geser(k, 'Jari-jari bola', [.5, 3, .5, 3], v => desimal(v, 1) + ' mm', siap), [bt] = tombol(isi, ['Jatuhkan', () => jatuh()]), angka = hasil(isi, ['Laju (cm/s)', 'Percepatan (m/s²)']), kata = kabar(isi);
+    const akhir = (i, r) => 2 * r * r * G * (B - Z[i][2]) / (9 * Z[i][3]) * 1e-4, tau = (i, r) => 2 * r * r * B / (9 * Z[i][3]) * 1e-3, besar = r => 2.2 + 1.9 * r, angkaV = v => desimal(v, v < 1 ? 2 : 1);   // cm/s dan ms, r dalam mm
+    function siap(){ if(!R) return; if(henti) henti(); henti = null; t = turun = tahap = 0; banding = null; bt.disabled = false; segar(); }
+    function jatuh(){
+      if(bt.disabled) return; siap(); bt.disabled = true; const r = R.v, V = akhir(j, r), T = tau(j, r), dasar = (212 - besar(r)) / 10; tahap = 1; kali = 25;
+      henti = gerakkan(2, d => { t = d * 40; turun = V * (t - T * (1 - Math.exp(-t / T))) / 1000; segar(); }, () => {
+        const awal = turun, sisa = (dasar - awal) / V; tahap = 2; kali = KALI.find(n => sisa / n <= 4.5) || 500;
+        henti = gerakkan(sisa / kali, d => { turun = awal + V * d * kali; segar(); }, () => { henti = null; tahap = 3; turun = dasar; const n = j + '-' + r; jejak.delete(n); jejak.set(n, {j, r, V}); (coba[j] = coba[j] || new Set()).add(r); banding = lalu; lalu = {j, r, V}; bt.disabled = false; segar(); });
+      });
+    }
+    function segar(){
+      const r = R.v, V = akhir(j, r), T = tau(j, r), v = tahap > 1 ? V : tahap ? V * (1 - Math.exp(-t / T)) : 0, w = Z[j][4], rb = besar(r), y = 66 + 10 * turun;
+      bawah.innerHTML = kotak(36, 50, 44, 229, w, 'fill-opacity=".5"') + garis('M36 50H80', w, 2) + gambar('bola-baja', 58 - rb / .92, y - rb / .92, rb / .46, rb / .46);
+      let o = [0, 5, 10, 15, 20].map(c => garis(`M36 ${66 + 10 * c}h9`, TINTA, 1.8) + teks(31, 71 + 10 * c, c, 'style="font-size:13px;text-anchor:end"')).join('') + kecil(31, 40, 'cm', 'end');
+      // gaya pada bola yang diperbesar: berat selalu 90 satuan, dan panah ke atas ditumpuk supaya bisa dibandingkan
+      const q = 12 + 5 * r, X = 150, C = 170, a = 90 * Z[j][2] / B, f = (90 - a) * v / V, y1 = C - q, y2 = y1 - a, rata = tahap > 1 || v > .985 * V;
+      o += gambar('bola-baja', X - q / .92, C - q / .92, q / .46, q / .46) + panahTepi(X, C + q, X, C + q + 90, J, 5.5) + teks(X + 10, C + q + 52, 'berat', warna(J, 'text-anchor:start')) + panahTepi(X, y1, X, y2, D, 5.5) + teks(X + 10, y1 - a / 2 + 3, 'apung', warna(D, 'text-anchor:start'));
+      if(f > 5) o += panahTepi(X, y2 - 1, X, y2 - f, BURUK, 5.5); if(f > 24) o += teks(X + 10, y2 - f / 2 + 2, 'gesek', warna(BURUK, 'text-anchor:start'));
+      o += garis(`M${X - 20} ${y1 - 90}h40`, rata ? 'var(--ok)' : SAMAR, 2.2, 'stroke-dasharray="5 4"') + kecil(X + 2, y1 - 98, rata ? 'sama dengan berat' : 'panjang panah berat', 'middle', rata ? 'var(--ok)' : SAMAR);
+      // grafik laju terhadap waktu
+      const PX = m => 242 + 1.38 * m, PY = c => 232 - 11.4 * c, lengkung = (V, T, n) => Array.from({length: 41}, (_, i) => n * i / 40).map((m, i) => (i ? 'L' : 'M') + r1(PX(m)) + ' ' + r1(PY(V * (1 - Math.exp(-m / T))))).join('');
+      o += garis([5, 10, 15].map(c => `M242 ${PY(c)}H354`).join('') + `M${PX(40)} 232V60M${PX(80)} 232V60`, 'var(--line-2)', 1.2) + garis('M242 54V232H356', TINTA, 2) + [0, 5, 10, 15].map(c => kecil(236, PY(c) + 5, c, 'end')).join('') + [0, 40, 80].map(m => kecil(PX(m) - (m === 80 ? 3 : 0), 249, m)).join('') + kecil(356, 42, 'laju (cm/s)', 'end', TINTA) + kecil(356, 268, 'waktu (ms)', 'end', TINTA);
+      const label = []; if(tahap) label.push([PY(V), desimal(r, 1) + ' mm', D]);
+      for(const [n, d] of [...jejak].slice(-5).reverse()){ if(n === j + '-' + r) continue; o += garis(lengkung(d.V, tau(d.j, d.r), 80), SAMAR, 1.8, 'stroke-opacity=".65"'); const Y = PY(d.V); if(label.every(l => Math.abs(l[0] - Y) > 15)) label.push([Y, (d.j === j ? '' : Z[d.j][1] + ' ') + desimal(d.r, 1) + ' mm', SAMAR]); }
+      if(tahap) o += garis(lengkung(V, T, t), D, 3.4) + `<circle cx="${r1(PX(t))}" cy="${r1(PY(v))}" r="4.8" fill="${D}" stroke="var(--surface)" stroke-width="1.8"/>`;
+      o += (tahap > 1 ? label : label.slice(1)).map(([Y, l, c]) => kecil(353, Y - 7, l, 'end', c)).join(''); if(tahap === 1 || tahap === 2) o += kecil(298, 300, tahap === 1 ? 'diperlambat 25 kali' : kali === 1 ? 'waktu nyata' : `dipercepat ${kali} kali`, 'middle', TINTA);
+      atas.innerHTML = o; angka(angkaV(v), tahap ? desimal(tahap > 1 ? 0 : G * (1 - Z[j][2] / B) * Math.exp(-t / T), 1) : '–');
+      let p = ''; if(banding && banding.j === j && banding.r !== r){ const [b, c] = [r, banding.r].sort((m, n) => n - m), u = b / c; p = `Jari-jari bola ${desimal(b, 1)} mm itu ${desimal(u, 1)} kali bola ${desimal(c, 1)} mm, dan lajunya ${desimal(u * u, 1)} kali.`; } else if(banding && banding.j !== j && banding.r === r) p = `Di ${Z[banding.j][1]} tadi, bola yang sama turun ${angkaV(banding.V)} cm/s.`;
+      kata(tahap === 0 ? `Bola ${desimal(r, 1)} mm siap dijatuhkan. Baru ada berat dan gaya apung, belum ada gaya gesek.` : tahap === 1 ? 'Makin cepat bola turun, makin besar geseknya, dan makin kecil percepatannya.' : tahap === 2 ? '<b>Seimbang.</b> Apung ditambah gesek sama dengan berat, jadi lajunya tetap.' : `<b>Laju akhirnya ${angkaV(V)} cm/s.</b> ${p || 'Sejak ketiga gayanya seimbang, laju itu tidak berubah lagi.'}`, tahap === 3 ? 'ok' : ''); lapor(isi, {j, r, V, usai: tahap === 3, empat: tahap === 3 && [1.5, 3].includes(r) && coba[j].has(1.5) && coba[j].has(3)});
+    }
+    pilih(0); siap();
+  });
+  misi('jatuh', {seimbang: k => k.usai && k.j === 0 && k.r === 3, empat: k => k.empat, kental: k => k.usai && k.r === 3 && k.V < 3});
 })();
