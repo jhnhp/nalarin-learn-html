@@ -1,5 +1,5 @@
 ---
-judul: Gelas yang Pecah oleh Suara
+judul: Resonansi
 soal: 4
 ringkas: Dorongan kecil yang tepat waktu bisa membuat getaran menjadi sangat besar.
 pola: sains

@@ -1,5 +1,5 @@
 ---
-judul: Bunyi Gamelan Bali yang Berombak
+judul: Pelayangan Bunyi
 soal: 16
 ringkas: Dua nada yang hampir sama terdengar keras dan pelan bergantian.
 pola: sains

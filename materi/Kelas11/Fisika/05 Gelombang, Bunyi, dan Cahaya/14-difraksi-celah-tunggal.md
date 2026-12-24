@@ -1,5 +1,5 @@
 ---
-judul: Mengintip Lampu di Antara Dua Pensil
+judul: Difraksi Celah Tunggal
 soal: 15
 ringkas: Semakin sempit celahnya, semakin lebar cahayanya.
 pola: sains

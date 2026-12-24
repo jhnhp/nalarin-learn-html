@@ -1,5 +1,5 @@
 ---
-judul: Warna-Warni dari Air Bening
+judul: Interferensi Cahaya
 soal: 5, 13
 ringkas: Cahaya ditambah cahaya bisa menjadi gelap.
 pola: sains

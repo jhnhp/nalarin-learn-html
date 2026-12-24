@@ -1,5 +1,5 @@
 ---
-judul: Mencari Retak Tanpa Membelah Besi
+judul: Bunyi dan Cepat Rambatnya
 ringkas: Gema dari dalam besi menunjukkan letak retak yang tidak terlihat.
 pola: sains
 sampul: gambar/retak.webp

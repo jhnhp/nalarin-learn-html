@@ -1,5 +1,5 @@
 ---
-judul: Unsur yang Ditemukan di Matahari
+judul: Kisi Difraksi
 soal: 19, 20
 ringkas: Ribuan celah rapat memisahkan cahaya menjadi garis-garis warna.
 pola: sains

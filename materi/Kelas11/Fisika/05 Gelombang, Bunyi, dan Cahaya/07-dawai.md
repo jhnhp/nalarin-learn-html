@@ -1,5 +1,5 @@
 ---
-judul: Enam Senar, Puluhan Nada
+judul: Nada pada Dawai
 soal: 3, 10
 ringkas: Panjang, tegangan, dan massa senar menentukan tinggi nadanya.
 pola: sains

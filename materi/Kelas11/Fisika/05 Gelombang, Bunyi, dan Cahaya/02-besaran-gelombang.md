@@ -1,5 +1,5 @@
 ---
-judul: Menghitung Laju Ombak
+judul: Besaran dan Cepat Rambat Gelombang
 soal: 7
 ringkas: Jam tangan dan jarak dua puncak ombak sudah cukup untuk tahu lajunya.
 pola: sains

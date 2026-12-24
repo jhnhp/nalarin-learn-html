@@ -1,5 +1,5 @@
 ---
-judul: Sirene yang Nadanya Turun Saat Lewat
+judul: Efek Doppler
 soal: 17, 18
 ringkas: Gelombang di depan ambulans merapat, dan di belakangnya merenggang.
 pola: sains

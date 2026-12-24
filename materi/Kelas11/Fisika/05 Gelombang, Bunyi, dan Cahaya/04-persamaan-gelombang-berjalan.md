@@ -1,5 +1,5 @@
 ---
-judul: Satu Rumus untuk Seluruh Ombak
+judul: Persamaan Gelombang Berjalan
 soal: 9
 ringkas: Rumus yang tahu tinggi air di mana saja dan kapan saja.
 pola: sains

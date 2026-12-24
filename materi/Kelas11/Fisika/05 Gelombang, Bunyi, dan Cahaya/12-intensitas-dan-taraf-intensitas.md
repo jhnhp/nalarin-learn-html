@@ -1,5 +1,5 @@
 ---
-judul: Seratus Mesin Jahit di Satu Ruangan
+judul: Intensitas dan Taraf Intensitas
 soal: 12
 ringkas: Sumbernya seratus kali lipat, tetapi tarafnya hanya naik 20 desibel.
 pola: sains

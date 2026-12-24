@@ -1,5 +1,5 @@
 ---
-judul: Yang Merambat Bukan Bendanya
+judul: Jenis Gelombang
 soal: 1,2
 ringkas: Ombak penonton mengelilingi stadion, padahal tidak ada yang pindah kursi.
 pola: sains

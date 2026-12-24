@@ -1,5 +1,5 @@
 ---
-judul: Plastik yang Memadamkan Layar
+judul: Polarisasi dan Hukum Malus
 soal: 6, 14
 ringkas: Polaroid hanya meloloskan cahaya yang bergetar searah dengannya.
 pola: sains

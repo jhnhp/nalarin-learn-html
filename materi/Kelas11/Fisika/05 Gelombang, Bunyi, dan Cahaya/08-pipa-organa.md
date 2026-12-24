@@ -1,5 +1,5 @@
 ---
-judul: Udara yang Bernyanyi di Dalam Bambu
+judul: Pipa Organa
 soal: 11
 ringkas: Pipa terbuka dan pipa tertutup sepanjang sama, tetapi nadanya berbeda satu oktaf.
 pola: sains

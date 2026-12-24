@@ -1,5 +1,5 @@
 ---
-judul: Dua Perahu, Satu Ombak
+judul: Fase dan Beda Fase
 soal: 8
 ringkas: Kapan dua perahu naik bersamaan, dan kapan yang satu naik saat yang lain turun?
 pola: sains

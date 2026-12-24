@@ -1,5 +1,5 @@
 ---
-judul: Cokelat yang Meleleh di Tiga Tempat
+judul: Gelombang Stasioner
 ringkas: Dua gelombang bertemu, dan ada titik yang tidak pernah bergerak.
 pola: sains
 sampul: gambar/cokelat.webp
