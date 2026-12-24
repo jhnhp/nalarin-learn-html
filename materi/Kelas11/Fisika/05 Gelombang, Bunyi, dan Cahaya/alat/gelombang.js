@@ -100,4 +100,26 @@
     arah(0); ubah(); const e = el('<div class="deret"></div>'); isi.appendChild(e); jalan(isi, e, dt => { fase += dt * w.v / 2; gambarkan(); });
   });
   misi('rakit', {panjang: k => sama(k.L, 2), kiri: k => k.kiri && k.a === 5, laju: k => !k.kiri && sama(k.v, 1.5)});
+
+  /* ---------- 5. gelombang datang, pantulan, dan jumlahnya di tali 90 cm; 3,5 satuan = 1 cm. x dihitung dari ujung pantul di kanan. ---------- */
+  buat('pantul', isi => {
+    const XP = 334, M = 3.5, Y1 = 48, Y2 = 142, A = 21, s = bidang(isi, 236, 'Gelombang datang dan pantulannya di atas, jumlah keduanya di bawah'), k = kendali(isi), ujung = segmen(isi, 'Ujung kanan tali', ['Ujung terikat', 'Ujung bebas'], i => { bebas = i === 1; ujung(i); ubah(); }), kata = kabar(isi);
+    let bebas = false, fase = .15; const L = geser(k, 'Panjang gelombang', [24, 80, 4, 60], v => v + ' cm', () => ubah()), c = geser(k, 'Letak garis hijau', [0, 80, 1, 34], v => v + ' cm dari ujung', () => ubah());
+    const datang = x => A * Math.sin(TAU * (fase + (XP - x) / M / L.v)), pantul = x => (bebas ? 1 : -1) * A * Math.sin(TAU * (fase - (XP - x) / M / L.v)), jumlah = x => datang(x) + pantul(x);
+    const besar = d => Math.abs((bebas ? Math.cos : Math.sin)(TAU * d / L.v));   // 0 di simpul, 1 di perut
+    function gambarkan(){
+      let o = `<path d="M20 ${Y1}H${XP}M20 ${Y2}H${XP}" stroke="var(--line)" stroke-width="2"/>`, t = '';
+      for(let n = 0; ; n++){ const d = n * L.v / 4; if(d > 88) break; const x = XP - d * M, simpul = bebas ? n % 2 === 1 : n % 2 === 0; t += simpul ? `<circle cx="${r1(x)}" cy="${Y2}" r="5" fill="${INK}"/>` + teks(x, 208, 'S', INK, 'middle', 13) : teks(x, 208, 'P', U, 'middle', 13); }
+      o += `<path d="${lintas(20, XP, x => Y2 - 2 * A * besar((XP - x) / M))}" fill="none" stroke="${U}" stroke-width="1.6" stroke-opacity=".45"/><path d="${lintas(20, XP, x => Y2 + 2 * A * besar((XP - x) / M))}" fill="none" stroke="${U}" stroke-width="1.6" stroke-opacity=".45"/>`;
+      o += kurva(20, XP, x => Y1 - datang(x), D, 3) + kurva(20, XP, x => Y1 - pantul(x), J, 3) + kurva(20, XP, x => Y2 - jumlah(x), U, 4.4) + t;
+      o += panah(26, 14, 60, 14, D, 3) + teks(67, 19, 'datang', D, 'start', 13) + panah(XP, 14, XP - 34, 14, J, 3) + teks(XP - 41, 19, 'pantulan', J, 'end', 13) + teks(20, 92, 'jumlahnya', U, 'start', 13);
+      o += bebas ? `<path d="M${XP + 6} ${Y1 - 26}V${Y1 + 30}M${XP + 6} ${Y2 - 50}V${Y2 + 50}" stroke="${SAMAR}" stroke-width="4" stroke-linecap="round"/><circle cx="${XP + 6}" cy="${r1(Y2 - jumlah(XP))}" r="7" fill="none" stroke="${INK}" stroke-width="3"/>` : `<rect x="${XP}" y="${Y1 - 28}" width="12" height="56" rx="2" fill="${SAMAR}"/><rect x="${XP}" y="${Y2 - 50}" width="12" height="100" rx="2" fill="${SAMAR}"/>`;
+      const x = XP - c.v * M; s.innerHTML = o + `<path d="M${r1(x)} ${Y2 - 52}V${Y2 + 52}" stroke="${H}" stroke-width="2.4" stroke-dasharray="5 4"/>` + bulat(x, Y2 - jumlah(x), H, 6) + `<path d="M${XP} 222H${r1(x)}" stroke="${H}" stroke-width="2.6"/><path d="M${XP} 217v10M${r1(x)} 217v10" stroke="${H}" stroke-width="2.6"/>` + (c.v > 24 ? teks((x + XP) / 2, 227, c.v + ' cm', H, 'middle', 13) : teks(x - 8, 227, c.v + ' cm', H, 'end', 13));
+    }
+    function ubah(){
+      gambarkan(); const b = besar(c.v), simpul = b < .02, perut = b > .999, d = c.v / L.v; kata(simpul ? '<b>Simpul.</b> Kedua gelombang selalu saling menghapus di sini.' : perut ? '<b>Perut.</b> Kedua gelombang saling menguatkan, jadi ayunannya paling lebar.' : `Ayunan di garis hijau ${desimal(b * 100, 0)}% dari ayunan terlebar.`, simpul || perut ? 'ok' : ''); lapor(isi, {simpul, perut, bebas, x: c.v, L: L.v, d});
+    }
+    ujung(0); ubah(); const e = el('<div class="deret"></div>'); isi.appendChild(e); jalan(isi, e, dt => { fase += dt * .4; gambarkan(); });
+  });
+  misi('pantul', {simpul: k => !k.bebas && k.simpul && k.x > 0, perut: k => !k.bebas && k.perut, bebas: k => k.bebas && k.simpul});
 })();
