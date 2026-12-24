@@ -295,3 +295,53 @@ def f11f_bejana_pancur():
     z = lambda y: (80 - y) / 10; g = kaca_jernih('kaca bejana', '#8fb4c6', .85, .04, 1.7); wadah(5.2, 12.6, .16, g, (-3, 0, z(136)), bibir=.12); wadah(2.75, 7.6, .13, g, (8.6, 0, z(136)), bibir=.1)
     k = mat('pancuran', '#b98a4a', .3, logam=.8); pipa([(2.0, 0, z(20.5)), (3.1, 0, z(21)), (4.6, 0, z(28)), (6.9, 0, z(38))], .5, k, jenis='POLY', sisi=8, isi=False); silinder(.75, .3, (2.0, 0, z(20.5)), k, .04, (0, pi / 2, 0))
     m = kayu('meja', '#c98d55', '#8f5f36', .5, 'X'); kubus((34, 8, 1.4), (0, 1, z(136) - .7), m, .15); _cahaya_gambar(2.4); kamera_datar(36, 0); return dict(tembus=True, terang=.05)
+
+# ---------- pelajaran 8: terapung, melayang, tenggelam ----------
+def _kapal_pesiar():
+    """Kapal pesiar menghadap kanan sepanjang 17 satuan, garis airnya di z = 0."""
+    from adegan_gerak import profil
+    lambung, merah, putih, kaca_ = mat('lambung pesiar', '#22468a', .35, lapis=.6), mat('bawah lambung', '#b23a30', .5), mat('dek pesiar', '#f7f8fa', .45, lapis=.3), mat('jendela pesiar', '#24405c', .12, lapis=1)
+    profil([(-8.2, -1.15), (6.3, -1.15), (7.5, -.6), (7.35, .05), (-8.45, .05)], 2.9, merah, 0, .12); profil([(-8.45, .0), (7.35, .0), (7.9, .6), (9.0, 1.75), (-8.7, 1.75)], 3.1, lambung, 0, .06); profil([(-8.7, 1.75), (9.0, 1.75), (9.05, 1.9), (-8.75, 1.9)], 3.2, putih, 0, .02); profil([(-8.47, .22), (7.52, .22), (7.6, .32), (-8.49, .32)], 3.14, mat('garis putih', '#f3f4f7', .5), 0, .01)
+    for i in range(34): cakram_(-7.7 + .43 * i, -1.57, 1.05, .085, kaca_)
+    for k in range(6):
+        a, b, z = -7.6 + .16 * k, 6.2 - .55 * k - (.7 if k > 3 else 0), 1.9 + .5 * k; kubus((b - a, 2.8, .5), ((a + b) / 2, 0, z + .25), putih, .04); kubus((b - a - .5, .06, .26), ((a + b) / 2, -1.4, z + .27), kaca_, .01); n = int((b - a - .5) / .42)
+        [kubus((.05, .1, .3), (a + .25 + .42 * i, -1.42, z + .27), putih, .005) for i in range(n + 1)]
+    o = mat('sekoci', '#f08a24', .4, lapis=.5); [kapsul((-5.9 + 1.25 * i, -1.62, 2.2), (-5.25 + 1.25 * i, -1.62, 2.2), .17, o) for i in range(9)]
+    kubus((2.6, 2.4, .5), (3.0, 0, 5.05), putih, .1); kubus((2.4, .06, .28), (3.0, -1.21, 5.08), kaca_, .01); profil([(-3.6, 4.9), (-1.9, 4.9), (-2.3, 6.4), (-3.9, 6.4)], 1.3, lambung, 0, .1); profil([(-3.78, 5.75), (-2.12, 5.75), (-2.22, 6.1), (-3.84, 6.1)], 1.34, o, 0, .02); antara((3.4, 0, 5.3), (3.4, 0, 6.5), .05, putih); antara((8.5, 0, 1.9), (8.5, 0, 2.8), .04, putih)
+def cakram_(x, y, z, r, m): return silinder(r, .06, (x, y + .03, z), m, .01, (pi / 2, 0, 0), 24)
+def _baut(pos, rot, s=1):
+    """Baut baja berkepala segi enam sepanjang 3,6 satuan sepanjang sumbu z, dengan murnya."""
+    m = mat('baja baut', '#a9b1bd', .28, logam=.95, benjol=.06, frek=30); H = lambda r: [(r * cos(pi / 3 * i), r * sin(pi / 3 * i)) for i in range(6)]
+    with Kumpul() as g:
+        lempeng(H(.95), .62, m, (0, 0, 3.3), tumpul=.06); silinder(.46, 3.1, (0, 0, 0), m, .08); P = [(.47 * cos(q), .47 * sin(q), .06 + 2.2 * i / 220) for i in range(221) for q in [2 * pi * i / 18]]; pipa(P, .055, m, jenis='POLY', sisi=2)
+        lempeng(H(.95), .55, m, (0, 0, 1.05), tumpul=.06, lubang=([(.44 * cos(-2 * pi * i / 32), .44 * sin(-2 * pi * i / 32)) for i in range(32)],))
+    return induk(g.isi, pos, rot, s)
+def f11f_kapal_baut():
+    """Laut dibelah: kapal pesiar baja terapung di permukaan, sebuah baut baja tergeletak di dasar."""
+    DS = -3.95; b = mat('batu karang', '#6d7268', .95, benjol=.8, frek=3, jarak=.15, ragam=.5); W = ('#e2703a', '#c2489a', '#e0a52e', '#7a55c2', '#3f9f7a'); a = random.Random(6)
+    kubus((80, 16, .6), (0, 5.5, DS - .3), mat('pasir laut', '#d3c79e', .95, ragam=.35, frek=1.4, benjol=.5, gelap='#b0a37c'), .1); [bola(r, (x, y, DS - .1), b, (1.5, 1.1, .8), 32, goyang=.3) for x, y, r in ((-8.4, 1.6, 1.0), (-6.4, 3.4, .7), (6.6, 2.6, .9), (8.6, .9, 1.1))]
+    [_karang(x, y, DS + z, s, W[i % 5], i + 2) for i, (x, y, z, s) in enumerate(((-7.6, .2, .1, .62), (-5.6, 1.8, 0, .5), (5.4, 1.4, .1, .55), (7.4, -.2, .2, .62), (3.6, 3.0, 0, .45)))]; _otak(-6.4, -1.0, DS + .1, .42, '#a7b04a'); _otak(6.3, -.9, DS + .12, .45, '#c98a4a')
+    _baut((-2.2, -1.9, DS + .42), (0, rad(82), rad(14)), .78); [hewan('ikan_kecil', p, s, q) for p, s, q in (((-4.6, .5, -2.4), .34, 0), ((-5.7, .9, -2.0), .3, 0), ((5.0, .6, -2.7), .34, pi), ((6.2, 1.1, -2.3), .28, pi), ((3.9, 1.4, -3.1), .27, pi))]
+    with Kumpul() as g: _kapal_pesiar()
+    induk(g.isi, (0, 2.2, 0), (0, 0, 0), .56)
+    # air: latar bergradasi di belakang, lapisan bening di depan, garis permukaan yang bergelombang
+    kubus((90, .2, 14), (0, 13, -7), _gradasi('air kapal', [(0, '#a9c2a4'), (.12, '#6fb3b4'), (.4, '#2f93bd'), (.8, '#45aed2'), (1, '#9fdff0')], -4.2, 0, .95), 0); f = lambda x: .07 * sin(x * 1.7) + .04 * sin(x * 3.1 + 1); n = 160; X = [-12 + 24 * i / n for i in range(n + 1)]
+    jala('air muka', [(x, -1.0, f(x)) for x in X] + [(x, -1.0, -6) for x in X], [(i, i + 1, n + 2 + i, n + 1 + i) for i in range(n)], mat('air bening', '#2f9fd0', 1, alfa=.2)); jala('buih permukaan', [(x, -1.02, f(x) + .025) for x in X] + [(x, -1.02, f(x) - .035) for x in X], [(i, i + 1, n + 2 + i, n + 1 + i) for i in range(n)], mat('buih garis', '#e9fbff', .3, pijar=.6))
+    lembar(lambda u, v: (-40 + 80 * u, -1.0 + 60 * v, .05 * sin(u * 160) * (1 - v) + .04 * noise.noise(Vector((u * 60, v * 40, 0)))), 300, 60, mat('muka laut kapal', '#3f9fc9', .15, lapis=.8))
+    [_awan(cx, 60, cz, cs, '#ffffff', i) for i, (cx, cz, cs) in enumerate(((-17, 9.2, 2.0), (15, 7.6, 1.7)))]; langit([(-1, '#2f86ae'), (0, '#eaf5ff'), (.25, '#a8d3f7'), (1, '#4f97e0')], .75, ([(-1, '#8cc9f5'), (0, '#c4e8ff'), (.12, '#7cc3f6'), (1, '#3f9fee')], 1.4))
+    matahari((.4, .8, -.8), 3.2, '#fff0d4', 2); lampu((-2, -8, -1.0), 330, 5, '#d9f4ff', (0, 0, -3.6)); kamera((0, -26, .1), (0, 0, -.22), 60); return dict(terang=.05)
+def f11f_akuarium():
+    """Akuarium kosong di atas meja, 360 x 300 tembus: ruang dalamnya x = 40-320, y = 60-270."""
+    z = lambda y: (150 - y) / 10; g = kaca_jernih('kaca akuarium', '#8fb4c6', .5, .05, 1.2); r = mat('rangka akuarium', '#3b4557', .4, lapis=.4); k = kayu('meja', '#c98d55', '#8f5f36', .5, 'X')
+    kubus((28.3, .1, 21.3), (0, -4, z(165.5)), g, 0); [kubus((.5, .5, 21.8), (s * 14.25, -4.1, z(163.5)), r, .08) for s in (-1, 1)]; kubus((29.2, .7, .6), (0, -4.1, z(273)), r, .1); [kubus((.5, .5, .5), (s * 14.25, -4.1, z(56)), r, .1) for s in (-1, 1)]; kubus((34.4, 9, 1.4), (0, 0, z(283)), k, .15)
+    _cahaya_gambar(2.4); kamera_datar(36, 0); return dict(tembus=True, terang=.05)
+def f11f_kotak_bekal():
+    """Kotak bening bertutup merah untuk diisi pasir, 80 x 80 tembus: badannya 70 x 70 di tengah, ruang pasirnya y = 17-73, x = 8-72."""
+    z = lambda y: (40 - y) / 10; g = kaca_jernih('kotak bening', '#7fa9bf', .8, .05, 1.3); t = mat('tutup kotak', '#d9493a', .4, lapis=.5)
+    kubus((7.0, 5.0, 5.9), (0, 0, z(45.5)), g, .45, seg=6); kubus((7.1, 5.1, 1.0), (0, 0, z(10)), t, .3, seg=5); [kubus((.8, .3, 1.3), (s * 2.2, -2.65, z(14)), t, .1) for s in (-1, 1)]; [kubus((.18, .1, 5.2), (s * 3.3, -2.5, z(45)), mat('sudut kotak', '#d7e6ee', .3, alfa=.6), .05) for s in (-1, 1)]; kubus((6.6, .1, .22), (0, -2.5, z(74)), mat('sudut kotak', '#d7e6ee', .3, alfa=.6), .05)
+    _cahaya_gambar(2.4); kamera_datar(8, 0); return dict(tembus=True, terang=.1)
+def f11f_es_batu():
+    """Es batu kubus, 80 x 80 tembus: badannya 72 x 72 di tengah."""
+    a = random.Random(2); kubus((7.2, 5, 7.2), (0, 0, 0), mat('es besar', '#c4ecfb', .08, lapis=1, alfa=.5, benjol=.2, frek=1.1, jarak=.3, pijar=.35), .7, seg=6); bola(2.3, (.2, 0, -.2), mat('kabut es', '#ffffff', .9, alfa=.62, pijar=.5), (1.1, .5, 1), 32, goyang=.35, frek=1.6); [pipa([(x, -2.55, y) for x, y in P], .07, mat('tepi es', '#ffffff', .3, pijar=.9, alfa=.95)) for P in (((-3.1, -2.6), (-3.1, 2.4), (-2.5, 3.1), (2.3, 3.1)), ((3.1, 1.9), (3.1, -2.4)))]; [bola(a.uniform(.06, .2), (a.uniform(-2.4, 2.4), -2.6, a.uniform(-2.4, 2.4)), mat('gelembung es', '#ffffff', .2, alfa=.7), seg=16) for _ in range(26)]
+    [jala('retak es', [(x, -2.62, y), (x + dx, -2.62, y + dy), (x + dx * .5 + .1, -2.62, y + dy * .5 - .12)], [(0, 1, 2)], mat('retak', '#ffffff', .3, alfa=.55), halus=False) for x, y, dx, dy in ((-2.2, 1.4, 1.6, .9), (.6, -1.8, 1.7, 1.1), (1.0, 1.9, 1.2, -1.0))]
+    _cahaya_gambar(4.6); kamera_datar(8, 0); return dict(tembus=True, terang=.15)
