@@ -27,4 +27,8 @@ module.exports = {
     celah: `geser(0, 53); await harap('53 derajat', 'tutup'); geser(0, 60); geser(1, 50); geser(2, 24); await harap('aman', 'aman'); $$('.segmen')[0].children[2].click(); await harap('invar', 'tetap');`,
     bimetal: `geser(1, 4); geser(2, 0); geser(0, 100); await harap('panas', 'api'); geser(1, 0); geser(2, 4); geser(0, -40); await harap('dingin', 'beku'); geser(1, 3); geser(2, 3); geser(0, 140); await harap('sama', 'lurus');`,
   },
+  'muai-luas-dan-volume': {
+    cincin: `geser(0, 100); geser(1, 100); tombol('Turunkan bola'); await tunggu(1500); await harap('sama panas', 'sama'); geser(1, 20); await tunggu(1500); await harap('lolos', 'lolos'); geser(0, 20); tombol('Angkat bola'); await tunggu(1500); await harap('tertahan', 'jepit');`,
+    tumpah: `geser(0, 60); $$('.segmen')[0].children[1].click(); await harap('alkohol', 'banyak'); $$('.segmen')[0].children[0].click(); geser(1, 2); await harap('aluminium', 'bahan'); geser(1, 1); geser(2, 9.6); await harap('9,6 liter', 'aman');`,
+  },
 };

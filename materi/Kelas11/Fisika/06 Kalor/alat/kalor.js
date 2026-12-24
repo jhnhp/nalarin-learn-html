@@ -250,4 +250,50 @@
     segar(); hidup(s, nyalakan);
   });
   misi('bimetal', {api: k => k.nyala && k.T > 20, beku: k => k.nyala && k.T < 20, lurus: k => !k.beda && k.T >= 120});
+
+  /* ---------- 9. bola dan cincin, lalu tangki yang diisi penuh ---------- */
+  buat('cincin', isi => {
+    const s = bidang(isi, 236, 'Bola kuningan bergantung di atas cincin kuningan. Bola turun melewati cincin kalau garis tengahnya tidak lebih besar daripada lubangnya.'), k = kendali(isi);
+    const C = geser(k, 'Suhu cincin', [20, 200, 5, 20], v => v + ' °C', ubah), B = geser(k, 'Suhu bola', [20, 200, 5, 20], v => v + ' °C', ubah), lubang = () => 50 * (1 + 19e-6 * (C.v - 20)), bola = () => 50.05 * (1 + 19e-6 * (B.v - 20)), muat = () => bola() <= lubang();
+    // letak bola: 0 di atas, 1 tersangkut di cincin, 2 sudah lolos, 3 tertahan dari bawah
+    let di = 0, y = 62, henti = () => {}; const Y = [62, 146, 206, 166]; deret(isi, ['Turunkan bola', turun, 1], ['Angkat bola', angkat]); const angka = hasil(isi, ['Lubang cincin', 'Garis tengah bola']), kata = kabar(isi);
+    const pindah = (ke, lama, lalu) => { henti(); const y0 = y; henti = gerakkan(lama, q => { y = y0 + (Y[ke] - y0) * (1 - (1 - Math.min(1, q / lama)) ** 2); gambarkan(); }, () => { y = Y[ke]; di = ke; gambarkan(); lalu(); }); };
+    function gambarkan(){
+      // pemuaiannya digambar 30 kali lebih besar
+      const uc = 1 + (lubang() / 50 - 1) * 30, ub = 1 + (bola() / 50 - 1) * 30, x0 = 150, y0 = 156, cincin = i => potong('cincin', 2, i, 180, 90, x0 - 125 * uc, y0 - 45 * uc, 180 * uc), pc = (C.v - 20) / 180, pb = (B.v - 20) / 180;
+      const bara = (a0, a1) => `<path d="M${r1(x0 + 28.5 * uc * Math.cos(a0))} ${r1(y0 - 2 + 11.6 * uc * Math.sin(a0))}A${r1(28.5 * uc)} ${r1(11.6 * uc)} 0 0 1 ${r1(x0 + 28.5 * uc * Math.cos(a1))} ${r1(y0 - 2 + 11.6 * uc * Math.sin(a1))}" fill="none" stroke="#ff4d12" stroke-opacity="${(.62 * pc).toFixed(2)}" stroke-width="${r1(10 * uc)}"/>`;
+      let o = '<defs><radialGradient id="bara-bola"><stop offset="0" stop-color="#ffb347"/><stop offset="1" stop-color="#ff3c0a"/></radialGradient></defs>' + cincin(0) + bara(Math.PI, 2 * Math.PI) + `<svg width="360" height="${r1(y)}" viewBox="0 0 360 ${r1(y)}"><path d="M${x0} 0V${r1(Math.max(0, y - 80 * ub))}" stroke="#8b94a5" stroke-width="2.4" stroke-dasharray="4 2"/></svg>` + gambar('bola-rantai', x0 - 30 * ub, y - 90 * ub, 60 * ub, 120 * ub) + `<circle cx="${x0}" cy="${r1(y)}" r="${r1(23 * ub)}" fill="url(#bara-bola)" fill-opacity="${(.62 * pb).toFixed(2)}"/>` + cincin(1) + bara(0, Math.PI);
+      o += teks(306, 146, C.v + ' °C', warna(C.v > 20 ? J : 'var(--ink)', 'font-size:18px')) + kecil(306, 164, 'cincin') + teks(230, Math.max(24, y - 6), B.v + ' °C', warna(B.v > 20 ? J : 'var(--ink)', 'font-size:18px')) + kecil(230, Math.max(42, y + 12), 'bola'); s.innerHTML = o; angka(tulis(lubang(), 2) + ' mm', tulis(bola(), 2) + ' mm');
+    }
+    function pesan(){
+      const l = tulis(lubang(), 2), b = tulis(bola(), 2);
+      if(di === 0) kata(C.v === 20 && B.v === 20 ? 'Turunkan bolanya dulu, lalu coba panaskan.' : muat() ? 'Lubangnya sekarang cukup besar. Turunkan bolanya.' : 'Bolanya masih lebih besar daripada lubangnya.');
+      else if(di === 1) kata(C.v === B.v && C.v > 20 ? 'Sama panas, tetapi tetap tersangkut. Keduanya membesar dengan <b>perbandingan yang sama</b>.' : `Tersangkut: bola ${b} mm, lubang ${l} mm.`, 'no'); else if(di === 2) kata(muat() ? 'Lolos! Logam cincinnya memuai, dan <b>lubangnya ikut membesar</b>.' : 'Lubangnya sekarang lebih kecil daripada bolanya. Coba angkat bolanya.', muat() ? 'ok' : ''); else kata('Bolanya tertahan di bawah. Panaskan lagi cincinnya supaya bisa diangkat.', 'no');
+    }
+    const kirim = () => lapor(isi, {di, C: C.v, B: B.v});
+    function turun(){ if(di !== 0) return; const ke = muat() ? 2 : 1; pindah(ke, ke === 2 ? 1.5 : 1, () => { pesan(); kirim(); }); }
+    function angkat(){ if(di === 0) return; const ke = di >= 2 && !muat() ? 3 : 0; pindah(ke, 1, () => { pesan(); kirim(); }); }
+    function ubah(){ gambarkan(); if(di === 1 && muat()) return pindah(2, .9, () => { pesan(); kirim(); }); pesan(); }
+    gambarkan(); pesan();
+  });
+  misi('cincin', {lolos: k => k.di === 2, sama: k => k.di === 1 && k.C === k.B && k.C >= 100, jepit: k => k.di === 3});
+
+  buat('tumpah', isi => {
+    const Z = [['Bensin', 950, '#e0a83a'], ['Alkohol', 1100, '#8fc7e8'], ['Gliserin', 500, '#c9b7e6']], W = [['Kaca', 9], ['Baja', 12], ['Aluminium', 24]]; let n = 0; const tandai = segmen(isi, 'Cairan', Z.map(z => z[0]), i => { n = i; segar(); });
+    const s = bidang(isi, 236, 'Tangki 10 liter terbelah berisi cairan. Cairan yang meluap mengalir ke gelas ukur di sebelahnya. Angkanya ada di bawah gambar.'), k = kendali(isi); s.style.marginTop = '12px';
+    const T = geser(k, 'Suhu', [20, 60, 1, 20], v => v + ' °C', segar), w = geser(k, 'Bahan tangki', [0, 2, 1, 1], v => W[v][0], segar), V = geser(k, 'Isi saat 20 °C', [9, 10, .05, 10], v => desimal(v) + ' L', segar), angka = hasil(isi, ['Cairan bertambah', 'Rongga bertambah', 'Yang tumpah']), kata = kabar(isi);
+    function segar(){
+      // semua volume dalam mililiter; badan tangki memuat 9,5 L, lehernya 0,5 L
+      const d = T.v - 20, dc = V.v * Z[n][1] * d / 1000, dw = 10 * 3 * W[w.v][1] * d / 1000, luap = Math.max(0, 1000 * V.v + dc - 10000 - dw), ruang = Math.max(0, 10000 + dw - 1000 * V.v - dc), isiL = 10 * (1 - ruang / (10000 + dw)), x0 = 6, y0 = 84, c = Z[n][2];
+      const muka = isiL <= 9.5 ? 112 - 78 * isiL / 9.5 : 34 - 24 * (isiL - 9.5) / .5, badan = Math.max(34, muka); let o = `<g fill="${c}" fill-opacity=".85"><rect x="${x0 + 11}" y="${r1(y0 + badan)}" width="138" height="${r1(112.5 - badan)}"/>` + (muka < 34 ? `<rect x="${x0 + 107}" y="${r1(y0 + muka)}" width="26" height="${r1(34.5 - muka)}"/>` : '') + `<rect x="184" y="${r1(214 - luap * .2)}" width="26" height="${r1(luap * .2)}"/></g>`;
+      if(luap > .5) o += `<path d="M${x0 + 120} ${y0 + 9.5}H${x0 + 134}Q${x0 + 139} ${y0 + 10} ${x0 + 139} ${y0 + 16}V${y0 + 28}H${x0 + 152}Q197 ${y0 + 29} 197 ${y0 + 56}V${r1(214 - luap * .2)}" fill="none" stroke="${c}" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>`;
+      o += gambar('tangki-bensin', x0, y0, 170, 120) + gambar('gelas-ukur', 172, 106, 50, 120) + [0, 100, 200, 300, 400].map(v => `<path d="M184 ${214 - v * .2}h${v % 200 ? 6 : 10}" stroke="var(--ink)" stroke-width="1.4"/>` + (v % 200 ? '' : kecil(226, 218.5 - v * .2, v, 'start'))).join('') + kecil(226, 121, 'mL', 'start');
+      o += `<g stroke="#f2a01c" stroke-width="4" stroke-linecap="round" stroke-opacity="${(.25 + .75 * d / 40).toFixed(2)}">${[...Array(10)].map((_, i) => { const a = Math.PI * i / 5, p = 26, q = 30 + 14 * d / 40; return `<path d="M${r1(306 + p * Math.cos(a))} ${r1(150 + p * Math.sin(a))}L${r1(306 + q * Math.cos(a))} ${r1(150 + q * Math.sin(a))}"/>`; }).join('')}</g><circle cx="306" cy="150" r="19" fill="#f7b733"/>` + teks(306, 213, T.v + ' °C', 'style="font-size:19px"');
+      const batang = (y, t, v, w) => kecil(6, y, t, 'start') + `<rect x="150" y="${y - 11}" width="${r1(Math.max(1.5, v * .3))}" height="13" rx="2" fill="${w}"/>` + kecil(158 + v * .3, y, `+${desimal(v, 0)} mL`, 'start', 'var(--ink)'); o += batang(24, `${Z[n][0]} memuai`, dc, H) + batang(52, 'Rongga memuai', dw, H);
+      s.innerHTML = o; angka(desimal(dc, 0) + ' mL', desimal(dw, 0) + ' mL', desimal(luap, 0) + ' mL');
+      kata(!d ? 'Geser suhunya, dan perhatikan permukaan cairannya.' : luap > .5 ? `Cairannya memuai jauh lebih banyak daripada tangkinya, jadi ${desimal(luap, 0)} mL tumpah.` : `Tidak ada yang tumpah. Masih ada ruang ${desimal(ruang, 0)} mL.`, d && luap <= .5 ? 'ok' : ''); lapor(isi, {n, w: w.v, T: T.v, V: V.v, luap, ruang});
+    }
+    tandai(0); segar();
+  });
+  misi('tumpah', {banyak: k => k.luap > 400, aman: k => k.n === 0 && k.T === 60 && k.luap <= .5 && k.ruang < 100, bahan: k => k.n === 0 && k.T === 60 && k.V === 10 && k.w === 2});
 })();
