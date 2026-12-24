@@ -39,4 +39,7 @@ module.exports = {
     mentega: `geser(0, 2); await harap('tembaga habis lebih dulu', 'dulu'); geser(0, 20); await harap('20 menit', 'lama');`,
     dinding: `$$('.segmen')[0].children[3].click(); await harap('gabus 40 W', 'hemat'); $$('.segmen')[0].children[1].click(); geser(1, 20); await harap('luas dua kali', 'ganda'); geser(2, 25); await harap('suhu sama', 'nol');`,
   },
+  'konduksi-bahan-berlapis': {
+    sambung: `geser(2, 1); geser(1, 38); geser(3, 20); await harap('hambatan sama', 'tengah'); geser(2, 4); await harap('kaca di kanan', 'tinggi'); geser(2, 0); geser(1, 10); geser(3, 10); await harap('tembaga pendek', 'deras');`,
+  },
 };
