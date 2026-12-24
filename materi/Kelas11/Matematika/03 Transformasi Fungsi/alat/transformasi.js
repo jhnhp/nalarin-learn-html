@@ -123,7 +123,7 @@
     const S = [['½', .5], ['1', 1], ['2', 2], ['4', 4]], K = kisi({cx: 26, cy: 118, ux: 36, uy: 36, x: [0, 8.6], y: [0, 2.6]}), f = x => x < 0 || x > 4.0001 ? NaN : 2 * x - x * x / 2; let n = 1; const pilih = segmen(isi, 'Pilih b', S.map(q => 'b = ' + q[0]), i => { n = i; segar(); }), j = judul(isi), s = bidang(isi, 190, 'Lengkung yang ditarik atau dimampatkan mendatar, dengan pegas di bawahnya'), kata = kabar(isi);
     function segar(){
       const [nama, b] = S[n], L = 4 / b; j.textContent = `y = f(${b === 1 ? '' : nama}x)`;
-      s.innerHTML = K.o + K.kurva(f, SAMAR, ASAL, 0, 4) + K.kurva(x => f(b * x), D, '', 0, L) + K.label + gambar('pegas', K.X(0), 146, L * 36, 36, 'preserveAspectRatio="none"') + `<path d="M${K.X(L)} ${K.Y(0)}V186" stroke="${J}" stroke-width="2" ${PUTUS}/>` + K.titik(2, 2, SAMAR, 5) + K.titik(L / 2, 2, J, 7) + K.titik(L, 0, J, 7) + K.nama(b === 4 ? 1.35 : L / 2, 2, titikT(L / 2, 2), J);
+      s.innerHTML = K.o + K.kurva(f, SAMAR, ASAL, 0, 4) + K.kurva(x => f(b * x), D, '', 0, L) + K.label + gambar('pegas', K.X(0), 146, L * 36, 36, 'preserveAspectRatio="none"') + `<path d="M${K.X(L)} 140V186" stroke="${J}" stroke-width="2" ${PUTUS}/>` + K.titik(2, 2, SAMAR, 5) + K.titik(L / 2, 2, J, 7) + K.titik(L, 0, J, 5.5) + K.nama(b === 4 ? 1.35 : L / 2, 2, titikT(L / 2, 2), J);
       kata(b === 1 ? 'Ini panjang asalnya. Ujungnya di x = 4 dan puncaknya di (2, 2).' : `Setiap x menjadi <b>${b > 1 ? 'x : ' + nama : '2 kali x'}</b>, jadi lengkungnya ${b > 1 ? 'lebih sempit' : 'lebih lebar'}. Tingginya tetap 2.`); lapor(isi, {b});
     }
     pilih(1); segar();
