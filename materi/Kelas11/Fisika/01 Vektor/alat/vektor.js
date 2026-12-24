@@ -305,4 +305,24 @@
     segar();
   });
   misi('titik-petak', {tegak: k => k.n > 0 && !k.titik, lawan: k => k.titik === -20, kembar: k => k.titik === 20 && !k.sama});
+
+  /* ---------- 12. momen gaya pada mur roda: 1 cm = 3 satuan, 1 N = 0,36 satuan, murnya di (103, 115) dan lepas pada 100 N.m ---------- */
+  buat('kunci', isi => {
+    const X = 103, Y = 115, s = bidang(isi, 288, 'Kunci roda terpasang pada mur, dengan gaya di gagangnya'), k = kendali(isi), jarak = geser(k, 'Jarak pegangan dari mur', [10, 50, 5, 20], v => v + ' cm', segar), F = geser(k, 'Besar gaya', [50, 250, 50, 200], v => v + ' N', segar), a = geser(k, 'Arah gaya dari gagang', [-180, 180, 30, 90], v => tulis(v) + '°', segar), angka = hasil(isi, ['Momen gaya', 'Arahnya']), kata = kabar(isi);
+    lapisan(s, latar('roda-dekat', 360, 230)); benda(s, 'kunci-roda', 172, 26)(X + 74, Y); const g = lapisan(s);
+    // panah melingkar di sekeliling mur; panjangnya mengikuti besar momen gayanya
+    const lingkar = t => { const arahnya = Math.sign(t), a0 = 38 * arahnya, a1 = a0 + arahnya * (24 + Math.abs(t) * 2.05), r = 37, x = X + r * cos(a1), y = Y - r * sin(a1), u = a1 + 90 * arahnya, p = (d, w) => `${r1(x + d * cos(u) + w * cos(a1))} ${r1(y - d * sin(u) - w * sin(a1))}`, besar = Math.abs(a1 - a0) > 180 ? 1 : 0, d = `M${r1(X + r * cos(a0))} ${r1(Y - r * sin(a0))}A${r} ${r} 0 ${besar} ${arahnya > 0 ? 0 : 1} ${r1(x)} ${r1(y)}`, mata = `M${p(14, 0)}L${p(-1, 8.5)}L${p(-1, -8.5)}Z`; return garis(d, 'var(--surface)', 10) + `<path d="${mata}" fill="var(--surface)" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round"/>` + garis(d, U, 5.5) + `<path d="${mata}" fill="${U}"/>`; };
+    function segar(){
+      const r = jarak.v / 100, f = F.v, q = a.v, tau = Math.round(r * f * sin(q) * 1e6) / 1e6, px = X + jarak.v * 3, d = f * .36, tx = px + d * cos(q), ty = Y - d * sin(q), tegak = q % 180 !== 0, miring = tegak && Math.abs(q) !== 90, lepas = tau >= 100, W = v => 180 + v * 1.25, kecil = 'font-size:13px;font-weight:600';
+      let o = tau ? lingkar(tau) : ''; if(miring) o += putus(`M${r1(tx)} ${r1(ty)}H${px}`, TINTA, 1.6) + panahTepi(px, Y, px, ty, H, 5);
+      o += panahTepi(X, Y, px, Y, J, 4.5) + panahTepi(px, Y, tx, ty, D, 5.5) + bulat(px, Y, TINTA, 4.5); o += bulat(X, Y, U, 9.5) + (tau > 0 ? bulat(X, Y, 'var(--surface)', 3) : tau < 0 ? garis(`M${X - 4.5} ${Y - 4.5}L${X + 4.5} ${Y + 4.5}M${X - 4.5} ${Y + 4.5}L${X + 4.5} ${Y - 4.5}`, 'var(--surface)', 2.4) : '');
+      // tulisan r di sisi gagang yang kosong, tulisan F di ujung panahnya
+      o += teks(X + Math.max(76, jarak.v * 1.5 + 22), Y + (sin(q) < -.1 ? -15 : 27), 'r', warna(J, 'font-size:17px;font-style:italic')) + teks(Math.min(338, Math.max(24, tegak ? tx + 28 * cos(q) + (Math.abs(q) === 90 ? 30 : 0) : tx - 20 * cos(q))), tegak ? ty - 8 * sin(q) + 5 : Y - 15, f + ' N', warna(D));
+      o += [-100, -50, 50, 100].map(v => garis(`M${W(v)} 238V262`, 'var(--line-2)', 1.4) + teks(W(v), 280, tulis(v), warna(SAMAR, kecil))).join('') + (tau ? `<rect x="${r1(Math.min(180, W(tau)))}" y="241" width="${r1(Math.abs(tau) * 1.25)}" height="18" rx="3" fill="${U}"/>` : '') + garis('M180 235V265', TINTA, 2) + teks(180, 280, '0', warna(SAMAR, kecil)) + (lepas ? '' : garis(`M${W(100)} 236V264`, H, 3)) + teks(tau > 60 ? W(-75) : 333, tau > 60 ? 255 : 255, tau > 60 ? 'N·m' : 'lepas', warna(tau > 60 ? SAMAR : H, kecil)); g.innerHTML = o;
+      const pas = Math.abs(tau - +tau.toFixed(1)) < 1e-6 ? '=' : '≈'; angka(desimal(tau) + ' N·m', tau > 0 ? '⊙ keluar' : tau < 0 ? '⊗ masuk' : 'tidak ada');
+      kata(rapat(`τ = ${tulis(r, Number.isInteger(r * 10) ? 1 : 2)} × ${f} × sin ${q < 0 ? `(${tulis(q)}°)` : q + '°'} ${pas} ${desimal(tau)} N·m`) + '. ' + (lepas ? 'Murnya <b>lepas</b>.' : tau > 0 ? 'Mur ini baru lepas pada 100 N·m.' : tau < 0 ? 'Putarannya searah jarum jam, jadi murnya makin <b>kencang</b>.' : 'Gayanya <b>sejajar</b> gagang, jadi tidak memutar apa pun.'), lepas ? 'ok' : ''); lapor(isi, {tau, f, r: jarak.v, q});
+    }
+    segar();
+  });
+  misi('kunci', {lepas: k => k.f === 200 && k.tau >= 100, nol: k => k.f === 250 && k.tau === 0, kencang: k => k.tau === -50});
 })();

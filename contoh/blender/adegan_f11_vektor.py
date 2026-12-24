@@ -3,7 +3,7 @@ Yang dilihat dari atas memakai _atas(): titik SVG (x, y) ada di (x/10 - 18, H/20
 import kit
 from kit import *
 from adegan_fisika import pohon, cemara, rumah, buku, lilin, kertas
-from adegan_gerak import _selesai, _peta, cakram, cincin, orang, ban, profil, kapsul, peti, gerobak, DIAM
+from adegan_gerak import _selesai, _peta, cakram, cincin, orang, ban, profil, kapsul, peti, gerobak, mobil, DIAM
 from adegan_kesebangunan import lempeng
 from adegan_kuadrat import _siang, _padang, _meja_studio
 from adegan_trigonometri import _anak, _semak, _helai, _belakang
@@ -431,3 +431,26 @@ def f11v_jalan_taman():
 def f11v_kereta():
     """Gerobak dari samping, 88 x 50; kaitnya di (82, 32) dan rodanya menapak di y = 49."""
     _kereta(); return _selesai(6.0, 3, (0.0, 0, 1.6))
+
+# ---------- pelajaran 12: perkalian silang dan momen gaya ----------
+def _gelang(x, y, z, r, t, m):
+    """Cincin yang bulat sempurna dan menghadap kamera."""
+    return bubut([(r + t * cos(2 * pi * i / 16), t * sin(2 * pi * i / 16)) for i in range(17)], m, (x, y, z), rot=(pi / 2, 0, 0), nama='gelang')
+def f11v_roda():
+    """Seseorang menekan ujung kunci roda yang panjang untuk melepas mur."""
+    _padang(); kubus((60, 9.5, .06), (0, -.6, .0), mat('aspal bahu', '#8d929c', .95, benjol=.25, frek=14, ragam=.25, gelap='#7c818b'), .01); kubus((60, .22, .07), (0, 3.4, .01), mat('garis bahu', '#f4f4ee', .7), 0); s = 2.6; x0, xw = -3.6, -3.6 + 1.16 * s
+    mobil(x0, .03, '#f1e4c8', s); b = mat('baja kunci', '#cfd5df', .22, logam=1); n = (xw + .16, -2.62, 1.12); h = (xw + 2.75, -2.62, 1.24); antara((n[0], n[1] + .4, n[2]), (n[0], n[1] - .1, n[2]), .17, b); antara((n[0], n[1], n[2]), h, .075, b); antara((h[0] - .95, h[1], h[2] - .045), (h[0] + .18, h[1], h[2] + .008), .12, mat('gagang kunci', '#d8402f', .6))
+    u = .74; p = dict(leher=(.95, 1.62), tunduk=.34, siku=((1.5, .7), (1.38, .66)), tangan=((2.0, -.22), (1.62, -.26)), lutut=((.9, -.66), (.25, -.92)), kaki=((.6, -1.56), (-.62, -1.5))); _anak(h[0] + 1.8 * u, -2.62, .03 - .55 * u, u, pi, p, baju='#2f8f5b', celana='#33415c')
+    with Kumpul() as g: ban(0, 0, 0, .95, .5)
+    induk(g.isi, (xw + 5.9, -3.3, .3), (-pi / 2, 0, .4))
+    [pohon(x, y, 0, q) for x, y, q in ((-10.5, 9.4, 1.6), (-4.4, 10.4, 1.85), (2.6, 9.0, 1.6), (8.8, 9.8, 1.8))]; [_semak(x, y, r) for x, y, r in ((-7.4, 6.4, .7), (-.8, 6.2, .75), (6.2, 6.4, .7))]; _helai(-13, 13, -8, -5.6, 4500); _helai(-13, 13, 4.6, 8, 3500, 'helai jauh'); _belakang(20); langit([(-1, '#a9c0a0'), (0, '#dcecf5'), (.2, '#a9d2f5'), (1, '#5b9fe2')], .75); matahari((.5, .6, -.75), 3.2, '#ffe9c4', 2); kamera((.6, -15.6, 4.6), (.1, .4, 1.75), 34); return dict(terang=.1)
+def f11v_roda_dekat():
+    """Roda mobil dari dekat, 360 x 230; porosnya di (86, 115), mur kanannya di (103, 115), dan 1 cm = 3 satuan."""
+    X, Z = -9.4, 0; c = mat('cat krem', '#efe4cc', .28, lapis=.9); g = mat('ruang roda', '#15171d', .95); v = mat('velg cerah', '#d5dae3', .28, logam=.85); k = mat('krom mur', '#f2f4f8', .12, logam=1); d = mat('plastik mobil', '#2b2e37', .6)
+    kubus((44, .4, 22), (0, 4, 6.4), c, .1); cakram(X, 3.4, Z, 10.2, .3, g, .02); pipa([(X + 10.25 * cos(a), 3.0, Z + 10.25 * sin(a)) for a in [rad(-26 + 232 * i / 40) for i in range(41)]], .42, c); kubus((44, 1.0, 1.3), (0, 3.4, -4.9), d, .35); kubus((44, 6, 6), (0, 7, -8), g, 0)
+    cakram(X, .8, Z, 9, 4.4, mat('ban', '#23252c', .75), .9); [_gelang(X, -1.42, Z, r, t, mat('alur ban', '#3b3e48', .8)) for r, t in ((7.7, .07), (7.1, .05))]; cakram(X, -1.2, Z, 6.3, .5, mat('dalam velg', '#4a4f5b', .55, logam=.5), .03); _gelang(X, -1.6, Z, 6.15, .34, v)
+    for i in range(5): a = rad(36 + 72 * i); kubus((4.4, .5, 1.5), (X + 3.95 * cos(a), -1.6, Z + 3.95 * sin(a)), v, .22, (0, -a, 0)); q = rad(72 * i); silinder(.52, .7, (X + 1.7 * cos(q), -2.0, Z + 1.7 * sin(q)), k, .06, (pi / 2, 0, 0), seg=6)
+    cakram(X, -1.75, Z, 2.6, .6, v, .18); cakram(X, -2.2, Z, .72, .4, mat('tutup poros', '#2f62d9', .3, lapis=.8), .1); kubus((44, 16, 6), (0, 0, -12), mat('aspal dekat', '#8d929c', .95, benjol=.3, frek=5, ragam=.3, gelap='#767b86'), .05); return _selesai(36, 0, terang=.1) | dict(tembus=False)
+def f11v_kunci_roda():
+    """Kunci roda dari depan, 172 x 26; pusat cincinnya di (12, 13) dan ujungnya 52 cm dari situ."""
+    b = mat('baja kunci', '#c3cad6', .25, logam=1); r = mat('karet gagang', '#262932', .7); m = mat('gelang kunci', '#d8402f', .45, lapis=.4); _gelang(0, 0, 0, .82, .3, b); antara((1.05, 0, 0), (8.6, 0, 0), .3, b, .36); kapsul((8.3, 0, 0), (15.05, 0, 0), .5, r); [antara((x, 0, 0), (x + .34, 0, 0), .56, m) for x in (8.2, 14.75)]; return _selesai(17.2, 0, (7.4, 0, 0))
