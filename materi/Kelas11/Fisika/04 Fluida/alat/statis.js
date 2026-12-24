@@ -1,5 +1,5 @@
 /* Alat bab Fluida, pelajaran 1-11: fluida diam dan fluida kental. Bendanya render Blender, adegannya di contoh/blender/adegan_f11_fluida.py.
-   paku, menyelam, sedotan, pipa-u, manometer, dongkrak, timbang, bak, dua-cairan. */
+   paku, menyelam, sedotan, pipa-u, manometer, dongkrak, timbang, bak, dua-cairan, selaput. */
 (() => {
   const {el, tulis, buat, lapor, misi, bidang, geser, segmen, hasil, gerakkan, panahTepi, lapis} = Alat;
   const GAMBAR = document.currentScript.src.replace(/alat\/[^/]*$/, 'gambar/'), D = 'var(--w-d)', J = 'var(--w-j)', H = 'var(--w-s)', SAMAR = 'var(--muted)', BURUK = 'var(--bad)', TINTA = 'var(--ink)', AIR = '#4fa6d8', G = 10, P0 = 1e5;
@@ -9,7 +9,7 @@
   const garis = (d, w = TINTA, tebal = 2, a = '') => `<path d="${d}" fill="none" stroke="${w}" stroke-width="${tebal}" ${a}/>`, kotak = (x, y, w, h, isi, a = '') => `<rect x="${r1(x)}" y="${r1(y)}" width="${r1(Math.max(0, w))}" height="${r1(Math.max(0, h))}" fill="${isi}" ${a}/>`;
   const gambar = (n, x, y, w, h, lain = '') => `<image href="${GAMBAR}${n}.webp" x="${r1(x)}" y="${r1(y)}" width="${r1(w)}" height="${r1(h)}" ${lain}/>`;
   // hitungan dan satuannya pindah baris bersama-sama, tidak patah di tengahnya
-  const rapat = t => t.replace(/ ([=≈+−×:]) /g, '\u00a0$1\u00a0').replace(/(\d) (kPa|Pa|atm|cm|mm|m|N|kg|J|juta|kali|paku|detik)\b/g, '$1\u00a0$2').replace(/juta Pa/g, 'juta\u00a0Pa');
+  const rapat = t => t.replace(/ ([=≈+−×:]) /g, '\u00a0$1\u00a0').replace(/(\d) (kPa|Pa|atm|cm|mm|ms|m|mN|N|kg|gram|g|J|juta|kali|paku|detik)\b/g, '$1\u00a0$2').replace(/juta Pa/g, 'juta\u00a0Pa');
   const kabar = isi => { const k = el('<div class="kabar" aria-live="polite"></div>'); isi.appendChild(k); return (t, jenis = '') => { k.className = 'kabar ' + jenis; k.innerHTML = rapat(t); }; };
   const kendali = isi => { const k = el('<div class="geser"></div>'); isi.appendChild(k); return k; };
   const tombol = (isi, ...isinya) => { const d = el('<div class="deret"></div>'); isi.appendChild(d); return isinya.map(([t, fn]) => { const b = el(`<button type="button" class="btn sm">${t}</button>`); b.onclick = () => fn(b); d.appendChild(b); return b; }); };
@@ -196,5 +196,28 @@
     }
     y = letak(m.v); segar();
   });
-  misi('dua-cairan', {separuh: k => k.r === 900, delapan: k => k.r === 960, dasar: k => k.r === 1020});
+  misi('dua-cairan', {separuh: k => k.r === 900, delapan: k => k.r === 960, dasar: k => k.r === 1020})  /* ---------- 9. selaput sabun: bingkai kawat di tengah x = 100, 1 cm = 14 satuan; tegangan permukaannya 0,03 N/m dan selaputnya bersisi dua, jadi 1 cm kawat menahan 0,6 mN ---------- */
+  buat('selaput', isi => {
+    const titik = new Map(); let y = 122, keadaan = 'awal', lebar = false, pecah = 0, henti = null;
+    const s = bidang(isi, 276, 'Selaput sabun pada bingkai kawat yang tergantung di statif, ditarik sebuah pemberat, di samping grafik beban terhadap panjang kawat'), [, atas] = lapis(s, '<defs><linearGradient id="selaput-sabun" x1="0" y1="0" x2="0" y2="1">' + [[0, '#e9edf5', .3], [.12, '#ffd98a', .75], [.26, '#ff9fd0', .7], [.4, '#8fd0ff', .7], [.54, '#a4f0b8', .65], [.68, '#ffc3e4', .65], [.84, '#a8dcff', .7], [1, '#d7f7c8', .7]].map(([o, w, a]) => `<stop offset="${o}" stop-color="${w}" stop-opacity="${a}"/>`).join('') + '</linearGradient></defs>' + gambar('statif', 0, 0, 200, 276));
+    const k = kendali(isi), l = geser(k, 'Panjang kawat geser', [3, 10, 1, 4], v => v + ' cm', celup), f = geser(k, 'Beban', [.6, 6.6, .3, 1.2], v => desimal(v, 1) + ' mN', celup), [bt] = tombol(isi, ['Lebarkan selaputnya', lebarkan]), angka = hasil(isi, ['Tiap 1 cm kawat', 'Titik di grafik']), kata = kabar(isi), tahan = () => .6 * l.v, seimbang = () => Math.abs(f.v - tahan()) < .01;
+    function celup(){
+      if(henti) henti(); henti = null; y = 122; lebar = false; pecah = 0; if(seimbang()){ keadaan = 'diam'; titik.set(l.v, f.v); return segar(); }
+      const turun = f.v > tahan(), laju = Math.min(150, Math.max(34, 42 * Math.abs(f.v - tahan()))), ke = turun ? 200 : 54, lama = Math.abs(ke - 122) / laju; keadaan = turun ? 'turun' : 'naik';
+      henti = gerakkan(lama, t => { y = 122 + (ke - 122) * t / lama; segar(); }, () => { y = ke; if(!turun) return segar(); keadaan = 'pecah'; henti = gerakkan(.55, t => { pecah = t / .55; segar(); }, () => { pecah = 1; segar(); }); });
+    }
+    function lebarkan(){ if(keadaan !== 'diam') return; if(henti) henti(); const dari = y, ke = lebar ? 122 : 164; lebar = !lebar; henti = gerakkan(1, t => { y = dari + (ke - dari) * (1 - (1 - t) ** 2); segar(); }, () => { y = ke; segar(); }); }
+    function segar(){
+      if(!f) return; const L = l.v, F = f.v, T = tahan(), a = 100 - 7 * L, b = 100 + 7 * L, utuh = keadaan !== 'pecah', diam = keadaan === 'diam', kawat = (d, t) => garis(d, '#566072', t, 'stroke-linecap="round" stroke-linejoin="round"') + garis(d, '#e6ebf2', t * .32, 'stroke-linecap="round" stroke-linejoin="round" transform="translate(-.5 -.6)"'); let o = garis('M100 33V44', '#566072', 3);
+      if(utuh) o += kotak(a, 45, b - a, y - 45, 'url(#selaput-sabun)') + (y > 74 ? garis(`M${a + 7} ${r1(y - 12)}V${r1(y - 12 - .45 * (y - 60))}`, '#fff', 3, 'stroke-linecap="round" stroke-opacity=".75"') : ''); else for(let i = 0; i < 12; i++){ const x = a + (b - a) * (i + .5) / 12, h = 60 + (i * 53) % 128, r = 1.6 + (i % 3) * .7; if(pecah < 1) o += `<circle cx="${r1(x)}" cy="${r1(Math.min(258, h + 150 * pecah * pecah))}" r="${r}" fill="#8fd0ff" stroke="#fff" stroke-width=".8" opacity="${r1(1 - .5 * pecah)}"/>`; }
+      o += kawat(`M${a} 210V44H${b}V210`, 4.4) + kawat(`M${a - 7} 210h7M${b} 210h7`, 4.4); const q = .55 + .4 * Math.cbrt(F / 6.6), yb = y + 1 + 52 * q, xl = L > 7 ? 0 : b + 7; o += gambar('pemberat', 100 - 20 * q, y - 4 * q + 1, 40 * q, 60 * q) + kawat(`M${a - 7} ${r1(y)}H${b + 7}`, 5);
+      if(utuh && y > 100) o += panahTepi(100, y - 3, 100, y - 5 - 7.5 * T, D, 6) + teks(xl || 110, y - 14, 'selaput', warna(D, 'font-size:13px;text-anchor:start')); if(y < 190) o += panahTepi(100, yb, 100, yb + 2 + 7.5 * F, J, 6) + teks(xl || 124, yb - 9, 'beban', warna(J, 'font-size:13px;text-anchor:start'));
+      const X = v => 232 + 11 * v, Y = v => 200 - 22 * v; o += garis('M' + [2, 4, 6].map(v => `232 ${Y(v)}H346`).join('M') + 'M' + [5, 10].map(v => `${X(v)} 200V60`).join('M'), 'var(--line-2)', 1.2) + garis('M232 54V200H350', TINTA, 2) + [2, 4, 6].map(v => kecil(226, Y(v) + 5, v, 'end')).join('') + [0, 5, 10].map(v => kecil(X(v), 217, v)).join('') + kecil(214, 42, 'beban (mN)', 'start', TINTA) + kecil(350, 236, 'kawat (cm)', 'end', TINTA);
+      if(titik.size > 1) o += garis(`M232 200L${X(10.6)} ${Y(6.36)}`, D, 2, 'stroke-dasharray="6 5"'); for(const [x, v] of titik) o += `<circle cx="${X(x)}" cy="${r1(Y(v))}" r="${diam && x === L ? 6.5 : 4.8}" fill="${D}" stroke="var(--surface)" stroke-width="2"/>`; atas.innerHTML = o;
+      bt.disabled = !diam; bt.textContent = lebar ? 'Kembalikan' : 'Lebarkan selaputnya'; angka(diam ? desimal(F / L, 1) + ' mN' : '–', titik.size + ' titik');
+      kata(keadaan === 'awal' ? 'Kawatnya masih dipegang. Ubah bebannya untuk melepas.' : diam ? (lebar ? '<b>Tetap diam.</b> Selaput yang lebih lebar menarik sama kuat. Karet tidak begitu.' : `<b>Diam.</b> Kawat ${L} cm menahan ${desimal(F, 1)} mN. ${titik.size > 1 ? 'Titik-titiknya segaris lewat nol.' : 'Titiknya masuk ke grafik.'}`) : keadaan === 'naik' ? '<b>Selaputnya menang.</b> Kawatnya tertarik ke atas sampai selaputnya menutup.' : keadaan === 'turun' ? 'Bebannya menang. Selaputnya melebar dan makin tipis …' : `<b>Selaputnya pecah.</b> Beban ${desimal(F, 1)} mN terlalu berat untuk kawat ${L} cm.`, diam ? 'ok' : keadaan === 'pecah' ? 'no' : ''); lapor(isi, {L, diam, lebar, n: titik.size});
+    }
+    segar();
+  });
+  misi('selaput', {diam: k => k.diam && k.L === 5, lebar: k => k.diam && k.lebar, titik: k => k.n >= 3});
 })();
