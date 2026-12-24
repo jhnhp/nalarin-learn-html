@@ -8,6 +8,7 @@ from adegan_fisika import pohon, cemara, rumah, buku
 from adegan_gerak import kapsul, profil, cakram, cincin
 from adegan_sampul8 import _siang, _padang, _pepohonan, _dinding
 from adegan_gelombang8 import _cerah, _meja_tua
+from adegan_kesebangunan import lempeng
 from adegan_campuran8 import _acak, _butiran, _gundukan, _uap, _gelas, _es, _piring, _lengkung, _gradasi, _air_padat, _daun, _kotak_sel, _kaca_tembus, _kc, _selubung, _besi
 
 # ---------- tokoh ----------
@@ -1394,43 +1395,71 @@ def n8_paru_banding():
     _studio(2.3, .65); kamera_datar(36, 0, (0, 0, 0)); return dict(tembus=True)
 
 # ---------- benda kaca dan alat ----------
-def _botol_paru(x, d):
-    """Model paru-paru dari botol tanpa dasar. d = tarikan karet, 0 (melengkung ke atas) sampai 1 (hampir mendatar)."""
-    z0, R = -9.4, 6.3; q = 3.5 - 4.1 * d; tepi = [(R, z0), (R, z0 + 9.8)] + [(2.25 + (R - 2.25) * (.5 + .5 * cos(a)) , z0 + 9.8 + 6.0 * (a / pi) ** .92) for a in [pi * i / 16 for i in range(1, 17)]] + [(2.25, z0 + 17.3), (2.6, z0 + 17.4), (2.6, z0 + 18.0), (2.28, z0 + 18.1)]
-    tanpa_bayang(_selubung(tepi, .20, _kc(), (x, 0, 0), seg=128)); kr = mat('karet lembar', '#c75f55', .42, sss=.15, lapis=.25); P = [(r, z0 - .05 + q * (1 - (r / (R + .1)) ** 2) ** (.85 if q > 0 else 1.6)) for r in [(R + .1) * i / 22 for i in range(23)]] + [(R + .16, z0 + .1), (R + .16, z0 + 1.15)]
-    bubut(P + [(r + .10 * (1 if i > 22 else 0), z - (.13 if i <= 22 else 0)) for i, (r, z) in reversed(list(enumerate(P)))], kr, (x, 0, 0), seg=128, sudut=60); pipa([(x + (R + .30) * cos(a), (R + .30) * sin(a), z0 + .75) for a in [2 * pi * i / 48 for i in range(48)]], .17, mat('gelang karet', '#7d3a34', .5), siklik=True)
-    c = z0 - .1 + q; antara((x, 0, c), (x, 0, c - 1.5), .13, mat('tali karet', '#e9e2d2', .7)); bola(.36, (x, 0, c - .08), kr, (1, 1, .8), 24); pipa([(x + .55 * cos(a), 0, c - 1.95 + .55 * sin(a)) for a in [2 * pi * i / 24 for i in range(24)]], .15, mat('gelang tarik', '#d9a441', .3, lapis=.6), siklik=True)
-    bubut([(0, z0 + 16.4), (1.80, z0 + 16.4), (2.02, z0 + 18.1), (2.45, z0 + 18.15), (2.45, z0 + 19.3), (2.25, z0 + 19.5), (0, z0 + 19.5)], mat('sumbat', '#b98352', .75, benjol=.4, frek=9), (x, 0, 0)); pp = mat('pipa Y', '#e6eef5', .28, lapis=.55, sss=.1); zc = z0 + 12.9
-    M = Medan((-3.6, -.7, z0 + 9.3), (3.6, .7, z0 + 21.4), .07); M.tabung([(0, 0, z0 + 21.0), (0, 0, zc)], .50, .2); [M.tabung([(0, 0, zc), (s * 1.3, 0, zc - 1.1), (s * 2.55, 0, zc - 2.2), (s * 2.75, 0, zc - 3.2)], .43, .25) for s in (-1, 1)]; M.elips((0, 0, z0 + 21.15), (.34, .34, .6), 0, 'kurang'); M.jadi(pp, 3).location = (x, 0, 0)
+def _kaca_bersih(nama='kaca bersih', w='#c9d6e6', w_tepi='#71849f', dasar=.03, tepi=.95, pangkat=3.4, kilau=((-50, 5.5, .42), (-38, 1.6, .26), (56, 2.6, .24))):
+    """Kaca tanpa derau untuk gambar tembus: pekatnya hanya bergantung pada sudut pandang, jadi latar dan cairan di belakangnya kelihatan jelas dan alfanya halus. Tidak membiaskan, jadi letak benda di dalamnya tidak bergeser.
+    kilau: garis pantulan tegak di sisi depan (arah dalam derajat dari depan, setengah lebar, pekat)."""
+    sc.cycles.min_transparent_bounces = 16; m = bpy.data.materials.new(nama); m.use_nodes = True; n, l = m.node_tree.nodes, m.node_tree.links; n.clear()
+    def h(op, *a, **k):
+        q = n.new('ShaderNodeMath'); q.operation = op; q.use_clamp = k.get('clamp', False)
+        for i, v in enumerate(a): l.new(v, q.inputs[i]) if hasattr(v, 'links') else setattr(q.inputs[i], 'default_value', v)
+        return q.outputs[0]
+    f = n.new('ShaderNodeLayerWeight'); f.inputs['Blend'].default_value = .5; g = n.new('ShaderNodeNewGeometry'); p = n.new('ShaderNodeSeparateXYZ'); l.new(g.outputs['Normal'], p.inputs[0]); a = h('ADD', dasar, h('MULTIPLY', tepi - dasar, h('POWER', f.outputs['Facing'], pangkat)))
+    az = h('MULTIPLY', h('ARCTAN2', p.outputs[0], h('MULTIPLY', p.outputs[1], -1)), 180 / pi); datar = h('SUBTRACT', 1, h('MULTIPLY', h('ABSOLUTE', p.outputs[2]), 1.25), clamp=True); K = 0
+    for c, b, k in kilau: K = h('ADD', K, h('MULTIPLY', k, h('SMOOTH_MIN', 1, h('MULTIPLY', 1.8, h('SUBTRACT', 1, h('DIVIDE', h('ABSOLUTE', h('SUBTRACT', az, c)), b), clamp=True)), .5)))
+    K = h('MULTIPLY', h('MULTIPLY', K, datar), h('SUBTRACT', 1, g.outputs['Backfacing'])); y, x = n.new('ShaderNodeMix'), n.new('ShaderNodeMix'); y.data_type = x.data_type = 'RGBA'; y.inputs[6].default_value = warna(w); y.inputs[7].default_value = warna(w_tepi); l.new(h('POWER', f.outputs['Facing'], 1.5), y.inputs[0]); l.new(y.outputs[2], x.inputs[6]); x.inputs[7].default_value = warna('#ffffff'); l.new(h('MULTIPLY', K, 2.4, clamp=True), x.inputs[0])
+    d, e, c, o = n.new('ShaderNodeBsdfTransparent'), n.new('ShaderNodeEmission'), n.new('ShaderNodeMixShader'), n.new('ShaderNodeOutputMaterial'); l.new(x.outputs[2], e.inputs[0]); l.new(h('ADD', a, K, clamp=True), c.inputs[0]); l.new(d.outputs[0], c.inputs[1]); l.new(e.outputs[0], c.inputs[2]); l.new(c.outputs[0], o.inputs[0]); return m
+def _botol_paru(d):
+    """Model paru-paru dari botol tanpa dasar, di tengah kotak 25 x 27. d = tarikan karet, 0 (melengkung ke atas) sampai 1 (hampir mendatar)."""
+    z0, R = -8.1, 6.3; q = 2.9 - 3.6 * d; tepi = [(R, z0), (R, z0 + 9.8)] + [(2.25 + (R - 2.25) * (.5 + .5 * cos(a)) , z0 + 9.8 + 6.0 * (a / pi) ** .92) for a in [pi * i / 16 for i in range(1, 17)]] + [(2.25, z0 + 17.3), (2.6, z0 + 17.4), (2.6, z0 + 18.0), (2.28, z0 + 18.1)]
+    tanpa_bayang(_selubung(tepi, .20, _kaca_bersih(), seg=128)); kr = mat('karet lembar', '#bd4f47', .62, sss=.12, lapis=.08); P = [(r, z0 - .05 + q * (1 - (r / (R + .1)) ** 2) ** (.85 if q > 0 else 1.6)) for r in [(R + .1) * i / 22 for i in range(23)]] + [(R + .16, z0 + .1), (R + .16, z0 + 1.15)]
+    bubut(P + [(r + .10 * (1 if i > 22 else 0), z - (.13 if i <= 22 else 0)) for i, (r, z) in reversed(list(enumerate(P)))], kr, seg=128, sudut=60); pipa([((R + .30) * cos(a), (R + .30) * sin(a), z0 + .75) for a in [2 * pi * i / 48 for i in range(48)]], .17, mat('gelang karet', '#7d3a34', .5), siklik=True)
+    c = z0 - .1 + q; antara((0, 0, c), (0, 0, c - 3.3), .13, mat('tali karet', '#e9e2d2', .7)); bola(.36, (0, 0, c - .08), kr, (1, 1, .8), 24); pipa([(.55 * cos(a), 0, c - 3.75 + .55 * sin(a)) for a in [2 * pi * i / 24 for i in range(24)]], .16, mat('gelang tarik', '#d9a441', .3, lapis=.6), siklik=True)
+    bubut([(0, z0 + 16.4), (1.80, z0 + 16.4), (2.02, z0 + 18.1), (2.45, z0 + 18.15), (2.45, z0 + 19.3), (2.25, z0 + 19.5), (0, z0 + 19.5)], mat('sumbat', '#b98352', .75, benjol=.4, frek=9)); pp = mat('pipa Y', '#f1f5fa', .28, lapis=.55, sss=.1, pijar=.12); zc = z0 + 12.9
+    M = Medan((-3.6, -.7, z0 + 9.3), (3.6, .7, z0 + 20.9), .07); M.tabung([(0, 0, z0 + 20.3), (0, 0, zc)], .50, .2); [M.tabung([(0, 0, zc), (s * 1.3, 0, zc - 1.1), (s * 2.55, 0, zc - 2.2), (s * 2.75, 0, zc - 3.2)], .43, .25) for s in (-1, 1)]; M.elips((0, 0, z0 + 20.45), (.34, .34, .6), 0, 'kurang'); M.jadi(pp, 3)
     r, L = 1.22 + 1.10 * d, 3.6 + 2.5 * d; bl = mat('balon paru', '#f08f98', .30, sss=.25, lapis=.5)
     for s in (-1, 1):
-        g_ = lambda t: .50 + (r - .50) * (lambda a: a * a * (3 - 2 * a))(min(1, t / .52)); prof = [(g_(t), -L * t) for t in [.60 * i / 24 for i in range(25)]] + [(r * cos(a), -L * (.60 + .40 * sin(a))) for a in [pi / 2 * i / 16 for i in range(1, 17)]]; prof[-1] = (0, prof[-1][1]); o = bubut(prof, bl, (x + s * 2.75, 0, zc - 2.75), seg=64, sudut=0); o.rotation_euler = (0, s * (.03 + .05 * d), 0); pipa([(x + s * 2.75 + .56 * cos(a), .56 * sin(a), zc - 2.95) for a in [2 * pi * i / 20 for i in range(20)]], .11, mat('ikat balon', '#c9505f', .4, lapis=.3), siklik=True)
+        g_ = lambda t: .50 + (r - .50) * (lambda a: a * a * (3 - 2 * a))(min(1, t / .52)); prof = [(g_(t), -L * t) for t in [.60 * i / 24 for i in range(25)]] + [(r * cos(a), -L * (.60 + .40 * sin(a))) for a in [pi / 2 * i / 16 for i in range(1, 17)]]; prof[-1] = (0, prof[-1][1]); o = bubut(prof, bl, (s * 2.75, 0, zc - 2.75), seg=64, sudut=0); o.visible_glossy = False; o.rotation_euler = (0, s * (.03 + .05 * d), 0); pipa([(s * 2.75 + .56 * cos(a), .56 * sin(a), zc - 2.95) for a in [2 * pi * i / 20 for i in range(20)]], .11, mat('ikat balon', '#c9505f', .4, lapis=.3), siklik=True)
 def n8_botol():
-    """Model paru-paru dari botol, empat sikap karet ditarik 0; 1/3; 2/3; 1, tiap kotak 250 x 270 satuan SVG. x = 125 + 10 x, y = 135 - 10 z.
-    Botol x 62-188, y 61-229; mulut pipa (125; 15); simpang pipa (125; 100); pangkal balon (97; 128) dan (153; 128). Puncak karet y = 194; 208; 221; 235 (tepinya 229), pegangan y = 214; 227; 241; 254.
-    Balon: lebar 24, 32, 39, 46 dan ujung bawahnya y 164, 172, 180, 189. Tempat lubang di botol: (187; 150)."""
-    for x, d in zip(_kotak_sel(4, 25), (0, 1 / 3, 2 / 3, 1)): _botol_paru(x, d)
+    """Model paru-paru dari botol, delapan sikap karet ditarik k/7 (k = 0..7), empat kolom dan dua baris, tiap kotak 250 x 270 satuan SVG. Di dalam kotaknya x = 125 + 10 x, y = 135 - 10 z.
+    Sikap k ada di kolom k mod 4 dan baris k div 4: kotaknya mulai dari (250 (k mod 4); 270 (k div 4)).
+    Botol x 62-188, y 35-216 (lehernya x 102-148 di y 43-58, badan lurusnya mulai y 118); mulut pipa (125; 9); simpang pipa (125; 87); pangkal balon (97,5; 114,5) dan (152,5; 114,5).
+    Puncak karet y = 187,5 + 5,14 k, pinggirannya y 204-217, pegangannya (125; 225,5 + 5,14 k). Balon: lebar 24,4 + 3,14 k, paling lebar di y = 136 + 2,1 k, ujung bawah y = 150,5 + 3,57 k. Tempat lubang di botol: (188; 140)."""
+    for k in range(8):
+        with Kumpul() as g: _botol_paru(k / 7)
+        for o in g.isi[1:]: o.visible_glossy = False   # tanpa pantulan merah di bahu kacanya
+        induk(g.isi, (_kotak_sel(4, 25)[k % 4], 0, 13.5 - 27 * (k // 4)))
     _studio(2.2, .7); _kaca_tembus(); kamera_datar(100, 0, (0, 0, 0)); return dict(tembus=True)
+def _spiro(lapis_, V=0):
+    """Satu lapis spirometer bak air. 0 rangka kayu, katrol, dan papan skala; 1 lonceng; 2 bak air, selang, dan corong tiup; 3 beban penyeimbang. V = udara di dalam lonceng (liter)."""
+    ky, kn, lg = kayu('kayu spiro', '#a8703f', '#6b4123'), mat('kuningan spiro', '#e0b04c', .24, logam=.85, lapis=.3), mat('lonceng', '#d9dee6', .26, logam=.8, lapis=.4); h = .3 + 1.0125 * V; ling = lambda r, z, n=48: [(r * cos(a), r * sin(a), z) for a in [2 * pi * i / n for i in range(n)]]
+    if lapis_ == 0:
+        kubus((15.6, 7.6, 1.0), (.6, .4, -11.4), ky, .25); kubus((14.2, 6.4, .5), (.6, .4, -10.7), ky, .15); kubus((13.4, 1.0, 1.0), (0, .9, 10.8), ky, .2); [kubus((.75, .75, 21.6), (s * 5.75, .9, .2), ky, .12) for s in (-1, 1)]
+        for x in (1.02, 5.75): silinder(1.0, .42, (x, .1, 9.9), kn, .08, (pi / 2, 0, 0)); silinder(.24, .8, (x, .4, 9.9), lg, .04, (pi / 2, 0, 0))
+        _banyak_pipa([[(1.02 - 1.02 * cos(a), 0, 9.9 + 1.02 * sin(a)) for a in [pi / 2 * i / 8 for i in range(9)]] + [(3.4, 0, 10.92)] + [(5.75 + 1.02 * sin(a), 0, 9.9 + 1.02 * cos(a)) for a in [pi / 2 * i / 8 for i in range(9)]]], .11, mat('tali spiro', '#f3ead6', .8))
+        kubus((1.5, .22, 6.7), (-5.75, .36, 2.83), mat('papan skala', '#fbf6e6', .6), .06); g = mat('garis skala', '#2b3550', .6); [kubus((.95 if i % 2 == 0 else .5, .06, .13 if i % 2 == 0 else .09), (-5.12 - (.95 if i % 2 == 0 else .5) / 2, .23, .3 + 1.0125 * i / 2), g, 0) for i in range(11)]
+    if lapis_ == 1:
+        bubut([(3.35, -10.0), (3.35, 0)] + [(3.35 * cos(a), 2.3 * sin(a)) for a in [pi / 2 * i / 18 for i in range(1, 18)]] + [(0, 2.3), (0, 2.1)] + [(3.18 * cos(a), 2.1 * sin(a)) for a in [pi / 2 * i / 18 for i in range(17, 0, -1)]] + [(3.18, 0), (3.18, -10.0), (3.35, -10.0)], lg, (0, 0, h), seg=96, sudut=60); bola(.42, (0, 0, h + 2.55), kn, seg=24); gl = mat('garis lonceng', '#8f9bb0', .4); [pipa(ling(3.37, h - 2.1 * i), .07, gl, siklik=True) for i in range(5)]
+        jr = mat('jarum spiro', '#d23a34', .35, lapis=.5); lempeng([(-5.2, h), (-4.55, h + .26), (-4.55, h + .11), (-3.2, h + .11), (-3.2, h - .11), (-4.55, h - .11), (-4.55, h - .26)], .16, jr, (0, -.2, 0), (pi / 2, 0, 0))
+    if lapis_ == 2:
+        tanpa_bayang(wadah(4.3, 10.2, .20, _kaca_bersih(), (0, 0, -10.45), dasar=.35, bulat=.3)); tanpa_bayang(silinder(4.06, 7.6, (0, 0, -10.05), _kaca_bersih('air spiro', '#7cc6e8', '#3f8fb8', .34, .72, 2.5, ()), .02)); [pipa(ling(4.32, z), .24, kn, siklik=True) for z in (-10.3, -.35)]
+        o = silinder(3.37, 15, (0, 0, -2.45), mat('lubang lonceng', '#000000', 1), 0, seg=96); o.is_holdout = True; o.visible_shadow = o.visible_diffuse = o.visible_glossy = False   # bagian di belakang lonceng dikosongkan
+        P = _kv([(-3.2, -2.6, -9.7), (-4.6, -3.8, -9.6), (-7.2, -3.6, -8.6), (-8.6, -2.6, -5.6), (-8.3, -2.0, -1.6), (-7.7, -1.8, 2.0), (-8.3, -1.8, 4.6)], 8, False); pipa([tuple(p) for p in P], .52, mat('selang karet', '#b5523c', .5, lapis=.25), sisi=8)
+        o = bubut([(0, -.4), (.62, -.4), (.78, 0), (.62, .5), (.70, 1.4), (1.15, 2.5), (1.35, 2.75), (1.2, 2.9), (.85, 2.75), (.5, 1.6), (0, 1.5)], mat('corong kayu', '#c98d4e', .45, lapis=.4, benjol=.15, frek=5), (-8.3, -1.8, 4.6), seg=48); o.rotation_euler = Vector((-.42, 0, .9)).to_track_quat('Z', 'Y').to_euler()
+    if lapis_ == 3: bubut([(0, -1.6), (.95, -1.6), (.95, 1.3), (.3, 1.7), (0, 1.75)], kn, (6.77, 0, 5.0 - 1.0125 * V)); pipa([(6.77 + .28 * cos(a), 0, 6.95 - 1.0125 * V + .28 * sin(a)) for a in [2 * pi * i / 20 for i in range(20)]], .09, kn, siklik=True)
 def n8_spirometer():
-    """Spirometer bak air, 200 x 250 satuan SVG. Corong tiup (17; 57), selang karet, lonceng logam terbalik (110; 100), permukaan air y 146, beban penyeimbang (176; 121)."""
-    ky, kn = kayu('kayu spiro', '#a8703f', '#6b4123'), mat('kuningan spiro', '#e0b04c', .24, logam=.85, lapis=.3); lg = mat('lonceng', '#d9dee6', .26, logam=.8, lapis=.4)
-    with Kumpul() as g:
-        kubus((15.6, 7.6, 1.0), (.6, .4, -11.4), ky, .25); kubus((14.2, 6.4, .5), (.6, .4, -10.7), ky, .15); tanpa_bayang(wadah(4.3, 10.2, .20, _kc(), (0, 0, -10.45), dasar=.35, bulat=.3)); tanpa_bayang(silinder(4.06, 7.6, (0, 0, -10.05), _air_padat('air spiro', '#58b4dc', .55), .02))
-        for z in (-10.3, -.35): pipa([(4.32 * cos(a), 4.32 * sin(a), z) for a in [2 * pi * i / 40 for i in range(40)]], .24, kn, siklik=True)
-        bubut([(3.35, -7.6), (3.35, 2.4)] + [(3.35 * cos(a), 2.4 + 2.3 * sin(a)) for a in [pi / 2 * i / 18 for i in range(1, 18)]] + [(0, 4.7), (0, 4.5)] + [(3.18 * cos(a), 2.4 + 2.1 * sin(a)) for a in [pi / 2 * i / 18 for i in range(17, 0, -1)]] + [(3.18, 2.4), (3.18, -7.6), (3.35, -7.6)], lg, seg=96, sudut=60); bola(.42, (0, 0, 4.95), kn, seg=24)
-        for z in (-4, -2, 0, 2): pipa([(3.37 * cos(a), 3.37 * sin(a), z) for a in [2 * pi * i / 40 for i in range(40)]], .07, mat('garis lonceng', '#8f9bb0', .4), siklik=True)
-        for s in (-1, 1): kubus((.75, .75, 21.6), (s * 5.75, .9, .2), ky, .12)
-        kubus((13.4, 1.0, 1.0), (0, .9, 10.8), ky, .2)
-        for s in (0, 1): silinder(1.0, .42, (s * 5.75, .1, 9.9), kn, .08, (pi / 2, 0, 0)); silinder(.24, .8, (s * 5.75, .4, 9.9), lg, .04, (pi / 2, 0, 0))
-        _banyak_pipa([[(0, 0, 5.2), (0, 0, 7.5), (0, 0, 9.9)], [(1.02 * sin(a), 0, 9.9 + 1.02 * cos(a)) for a in [-pi / 2 + pi / 2 * i / 6 for i in range(7)]], [(0, 0, 10.92), (2.8, 0, 10.92), (5.75, 0, 10.92)], [(5.75 + 1.02 * sin(a), 0, 9.9 + 1.02 * cos(a)) for a in [pi / 2 * i / 6 for i in range(7)]], [(6.77, 0, 9.9), (6.77, 0, 6), (6.77, 0, 1.6)]], .11, mat('tali spiro', '#f3ead6', .8))
-        bubut([(0, -1.6), (.95, -1.6), (.95, 1.3), (.3, 1.7), (0, 1.75)], kn, (6.77, 0, 0)); kubus((.9, .22, 9.2), (-5.75, .36, -2.6), mat('papan skala', '#fbf6e6', .6), .03); [kubus((.62 if i % 5 == 0 else .38, .06, .10), (-5.75, .23, -6.8 + .56 * i), mat('garis skala', '#3a4358', .6), 0) for i in range(16)]
-        kr = mat('selang karet', '#b5523c', .5, lapis=.25); P = _kv([(-3.2, -2.6, -9.7), (-4.6, -3.8, -9.6), (-7.2, -3.6, -8.6), (-8.6, -2.6, -5.6), (-8.3, -2.0, -1.6), (-7.7, -1.8, 2.0), (-8.3, -1.8, 4.6)], 8, False); pipa([tuple(p) for p in P], .52, kr, sisi=8)
-        d = Vector((-.42, 0, .9)).normalized(); o = bubut([(0, -.4), (.62, -.4), (.78, 0), (.62, .5), (.70, 1.4), (1.15, 2.5), (1.35, 2.75), (1.2, 2.9), (.85, 2.75), (.5, 1.6), (0, 1.5)], mat('corong kayu', '#c98d4e', .45, lapis=.4, benjol=.15, frek=5), (-8.3, -1.8, 4.6), seg=48); o.rotation_euler = d.to_track_quat('Z', 'Y').to_euler()
-    induk(g.isi, (.95, 0, .35), (0, 0, 0), .98); _studio(2.3, .65); _kaca_tembus(); kamera_datar(25, 9, (0, 0, 0)); return dict(tembus=True)
+    """Spirometer bak air dalam empat lapis, tiap kotak 200 x 250 satuan SVG: 1 rangka, 2 lonceng, 3 bak air dan corong tiup, 4 beban. Ditumpuk urut 1, 2, 3, 4 di tempat yang sama.
+    Lonceng dan bebannya digambar di letak 0 liter. Untuk V liter udara di dalamnya (0 sampai 5) lapis 2 digeser 10 V ke atas dan lapis 4 digeser 10 V ke bawah.
+    Talinya digambar kode sesudah lapis 1: dari (110,5; 23) ke (110,5; 89 - 10 V), dan dari (178,2; 23) ke (178,2; 50 + 10 V), tebal 2,2, warna #e8dcc4.
+    Garis skala V liter di y = 117,5 - 10 V (papannya x 45-60, y 59-125), ujung jarum merah (58,5; 118 - 10 V). Permukaan air (110,5; 145), corong tiup (15; 52), selang turun lewat (28; 140) ke (75; 220)."""
+    for i, x in enumerate(_kotak_sel(4, 20)):
+        with Kumpul() as g: _spiro(i)
+        induk(g.isi, (x + 1.05, 0, .45))
+    _studio(2.3, .65); _kaca_tembus(); kamera_datar(80, 9, (0, 0, 0)); return dict(tembus=True)
 def n8_gelas_urine():
     """Tiga gelas kaca kosong, 300 x 150 satuan SVG, dilihat 8 derajat dari atas. Tengahnya x = 50, 150, 250. Ruang dalamnya: setengah lebar 33, dasar y = 126, bibir y = 20.
     Cairan setinggi t: sisi lurus dari y = 126 sampai 126 - t, permukaan dan dasarnya elips 33 x 4,6."""
-    for x in _kotak_sel(3, 10): tanpa_bayang(wadah(3.5, 11.4, .20, _kc(), (x, 0, -5.9), dasar=.7, bulat=.45, bibir=.04, seg=128))
+    kb, bb, al = _kaca_bersih(), _kaca_bersih('bibir gelas', '#a9b9cd', '#7f93ad', .72, .92, 2, ()), _kaca_bersih('alas gelas', '#a3b5cb', '#8599b3', .10, .45, 2, ())
+    for x in _kotak_sel(3, 10): tanpa_bayang(wadah(3.5, 11.4, .20, kb, (x, 0, -5.9), dasar=.7, bulat=.45, bibir=.04, seg=128), silinder(3.38, .5, (x, 0, -5.82), al, .2, seg=96), pipa([(x + 3.42 * cos(a), 3.42 * sin(a), 5.5) for a in [2 * pi * i / 64 for i in range(64)]], .085, bb, siklik=True))
     _studio(2.3, .7); _kaca_tembus(); kamera_datar(30, 8, (0, 0, 0)); return dict(tembus=True)
 def _selang_kaca(p, q, r, m, tebal=.13):
     """Selang bening lurus yang kosong dari p ke q."""
@@ -1439,7 +1468,7 @@ def n8_mesin_dialisis():
     """Tabung saringan cuci darah dan satu seratnya yang diperbesar, 360 x 250 satuan SVG. x = 180 + 10 x, y = 125 - 10 z.
     Tabung: x 86-274, y 32-87, sumbunya y 59; tutup merah (darah masuk) x 47-86, tutup biru (darah keluar) x 274-313. Selang darah y 52-66 di x < 50 dan x > 310; selang cairan pembilas x 97-111 dan x 249-263 di y < 24. Penjepit (24; 59). Lingkaran kecil (180; 59) jari-jari 10,5.
     Serat yang diperbesar x 9-351: dinding atas y 139-149, rongga darah y 149-213, dinding bawah y 213-223. Cairan pembilas di luarnya: y 100-137 dan y 225-250."""
-    z0, R = 6.6, 2.75; Y = (0, pi / 2, 0); kc = _kc(); hj = lambda n, w: mat(n, w, .30, lapis=.6, sss=.05); r = _acak(4); T = []
+    z0, R = 6.6, 2.75; Y = (0, pi / 2, 0); kc = _kaca_bersih(); hj = lambda n, w: mat(n, w, .30, lapis=.6, sss=.05); r = _acak(4); T = []
     tanpa_bayang(bubut([(R, -9.4), (R, 9.4), (R - .16, 9.4), (R - .16, -9.4), (R, -9.4)], kc, (0, 0, z0), seg=96, rot=Y))
     for i in range(-9, 10):   # berkas serat berongga
         for k in range(-9, 10):
