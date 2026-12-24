@@ -2,6 +2,7 @@
    Pelajaran 1-4: acuan, pulang-pergi, pengamat, perahu.
    Pelajaran 5-9: perbesar, tanda, gapeka, remot, jarak-henti, kejar.
    Pelajaran 10-13: lempar-atas, dua-koin, selang, tendangan.
+   Pelajaran 14-16: korsel, gir, gasing.
    Warna: biru lintasan, jingga perpindahan, hijau kecepatan, merah bata percepatan, ungu posisi dan resultan. */
 (() => {
   const {el, tulis, buat, lapor, misi, bidang, geser, segmen, hasil, gerakkan, goyang, lapis, panah, panahTepi} = Alat;
@@ -377,4 +378,78 @@
     siap();
   });
   misi('tendangan', {sudut: k => k.gol && k.v === 20, laju: k => k.gol && k.a === 30, lambung: k => k.gol && k.a >= 50});
+
+  /* ---------- 14. komidi putar dari atas; 22 satuan = 1 m, kuda putih selalu 2 m dari pusat ---------- */
+  buat('korsel', isi => {
+    const C = [180, 134], S = 22, kira = (x, maks = 2) => (Math.abs(x - +x.toFixed(maks)) > 1e-9 ? '≈ ' : '') + desimal(x, maks), as = r => 4 * Math.PI ** 2 * r / T.v ** 2, laju = r => 2 * Math.PI * r / T.v;
+    let henti = () => {}, sudut = -.5, lihat = new Set(); const s = bidang(isi, 268, 'Komidi putar dari atas dengan kuda putih dan kuda kuning. Panah hijau kecepatannya mengikuti lingkaran, panah merah bata percepatannya selalu ke pusat'), [, atas] = lapis(s, ''), k = kendali(isi);
+    const T = geser(k, 'Waktu satu putaran', [4, 12, 1, 8], v => v + ' s', () => ubah()), r = geser(k, 'Jarak kuda kuning', [1.5, 5, .5, 3], v => desimal(v) + ' m', () => ubah()); deret(isi, ['Putar sekali', () => mulai()]);
+    const t = el('<table class="tabel"><thead><tr><th scope="col">Kuda</th><th scope="col">jarak (m)</th><th scope="col">v (m/s)</th><th scope="col">a<sub style="font-size:12px">s</sub> (m/s²)</th></tr></thead><tbody></tbody></table>'); isi.appendChild(t); const angka = hasil(isi, ['Frekuensi f (Hz)', 'Kecepatan sudut ω (rad/s)']), kata = kabar(isi);
+    // satu kuda di jarak q dan sudut a: jejak 1 detik, badannya, lalu panah v dan panah percepatan
+    function kuda(nama, q, a, huruf){
+      const R = q * S, w = 2 * Math.PI / T.v, P = (z, b) => [C[0] + z * Math.cos(b), C[1] - z * Math.sin(b)], [x, y] = P(R, a), [x0, y0] = P(R, a - w), ux = -Math.sin(a), uy = -Math.cos(a), v = laju(q) * 7, n = Math.max(9, as(q) * 5), [o, m] = P(R - 9, a), [p, z] = P(R - 9 - n, a), X = x + ux * (24 + v), Y = y + uy * (24 + v);
+      return garis(`M${r1(x0)} ${r1(y0)}A${R} ${R} 0 ${w > Math.PI ? 1 : 0} 0 ${r1(x)} ${r1(y)}`, D, 4.5, 'stroke-linecap="round"') + `<g transform="translate(${r1(x)} ${r1(y)}) rotate(${r1(-a * 180 / Math.PI - 90)})">${gambar(nama, -29, -13, 57, 26)}</g>` + panahTepi(x + ux * 24, y + uy * 24, X, Y, H, 4) + panahTepi(o, m, p, z, A, 4)
+        + (huruf ? teks(X + ux * 9 + Math.cos(a) * 7, Y + uy * 9 + 5 - Math.sin(a) * 7, 'v', warna(H, 'font-size:16px')) + teks(p + ux * 13, z + uy * 13 + 5, 'a<tspan dy="4" style="font-size:12px">s</tspan>', warna(A, 'font-size:16px')) : '');
+    }
+    function gambarkan(){
+      const a = sudut, g = b => [C[0] + 114 * Math.cos(b), C[1] - 114 * Math.sin(b)].map(r1).join(' '); atas.innerHTML = `<g transform="translate(${C}) rotate(${r1(-a * 180 / Math.PI)})">${gambar('korsel', -118, -118, 236, 236)}</g>` + garis(`M${g(a)}L${g(a + Math.PI)}`, GELAP, 1.4, 'opacity=".45" stroke-dasharray="3 4"') + kuda('kuda-putih', 2, a + Math.PI) + kuda('kuda-kuning', r.v, a, true);
+      t.tBodies[0].innerHTML = [['Putih', 2], ['Kuning', r.v]].map(([n, q]) => `<tr><td style="font-weight:700">${n}</td><td>${desimal(q)}</td><td>${desimal(laju(q))}</td><td>${desimal(as(q))}</td></tr>`).join(''); angka(kira(1 / T.v, 3), kira(2 * Math.PI / T.v));
+    }
+    const kabari = lain => lapor(isi, {r: r.v, T: T.v, ...lain});
+    function ubah(){
+      henti(); gambarkan(); kata(T.v === 4 ? 'Waktu putarannya setengah dari 8 s. Kelajuannya 2 kali, percepatannya 4 kali.' : r.v === 4 ? 'Jarak kuda kuning 2 kali kuda putih, jadi kelajuannya juga 2 kali.' : r.v === 2 ? 'Jaraknya sama, jadi semua angkanya juga sama.' : 'Garis biru adalah jejak selama 1 detik.', T.v === 4 || r.v === 4 ? 'ok' : ''); kabari({});
+    }
+    function mulai(){
+      const awal = sudut, L = T.v; henti(); kata('Perhatikan garis putus-putusnya. Kedua kuda berputar bersama.');
+      henti = gerakkan(L, d => { sudut = awal + 2 * Math.PI * d / L; gambarkan(); }, () => { sudut = awal; gambarkan(); kata(`Keduanya kembali bersamaan setelah ${L} s. Kuda putih menempuh ${kira(4 * Math.PI, 1)} m, kuda kuning ${kira(2 * Math.PI * r.v, 1)} m.`, 'ok'); kabari({sekali: r.v !== 2}); });
+    }
+    gambarkan(); kata('Garis biru adalah jejak selama 1 detik. Kuda mana yang lebih kencang?'); lapor(isi, {});
+  });
+  misi('korsel', {sekali: k => k.sekali, dua: k => k.r === 4, empat: k => k.T === 4});
+
+  /* ---------- 15. gir depan 48 gigi memutar gir belakang lewat rantai; jarak antargigi 8,1 satuan ---------- */
+  buat('gir', isi => {
+    const G = [12, 16, 24, 48], B = [98, 102], P = [262, 102], R = 62, jari = n => R * n / 48, sela = 2 * Math.PI * R / 48; let n = 1, henti = () => {}, putar = 0, jalan = false;
+    isi.appendChild(el('<div style="font-weight:700;font-size:14.5px;margin-bottom:8px">Banyak gigi gir belakang</div>')); const pilih = segmen(isi, 'Banyak gigi gir belakang', G.map(String), i => { n = i; siap(); }), s = bidang(isi, 204, 'Roda belakang sepeda dengan gir kecil di tengahnya, dihubungkan rantai ke gir depan yang diputar pedal'), [dasar, atas] = lapis(s, ''); s.style.marginTop = '12px'; const k = kendali(isi), kayuh = geser(k, 'Kayuhan per menit', [30, 90, 15, 45], v => v + ' putaran', () => siap());
+    deret(isi, ['Kayuh satu putaran', () => mulai()]); const angka = hasil(isi, ['Pedal (rpm)', 'Roda (rpm)']), kata = kabar(isi);
+    // gir bergigi N berpusat di (0, 0)
+    const bentuk = N => { const q = jari(N), h = sela * .5, p = 2 * Math.PI / N; return 'M' + Array.from({length: N}, (_, i) => [[q - h * .55, -.32], [q + h, -.14], [q + h, .14], [q - h * .55, .32]].map(([a, e]) => r1(a * Math.cos(p * (i + e))) + ' ' + r1(a * Math.sin(p * (i + e)))).join('L')).join('L') + 'Z'; };
+    // rantai: garis lurus atas, busur gir depan, garis lurus bawah, busur gir belakang
+    const rantai = () => { const a = jari(G[n]), d = P[0] - B[0], b = Math.asin((R - a) / d), c = Math.cos(b), z = Math.sin(b); return {d: `M${r1(B[0] - a * z)} ${r1(B[1] - a * c)}L${r1(P[0] - R * z)} ${r1(P[1] - R * c)}A${R} ${R} 0 1 1 ${r1(P[0] - R * z)} ${r1(P[1] + R * c)}L${r1(B[0] - a * z)} ${r1(B[1] + a * c)}A${r1(a)} ${r1(a)} 0 ${b < 0 ? 1 : 0} 1 ${r1(B[0] - a * z)} ${r1(B[1] - a * c)}`, b, a, lurus: d * c}; };
+    // letak mata rantai jingga setelah rantai bergerak sejauh q dari ujung kiri garis lurus atas
+    const letak = q => { const {b, a, lurus} = rantai(), depan = R * (Math.PI + 2 * b), belakang = a * (Math.PI - 2 * b), L = 2 * lurus + depan + belakang; q = ((q % L) + L) % L; const busur = (O, j, w) => [O[0] + j * Math.cos(w), O[1] + j * Math.sin(w)], A = busur(B, a, -Math.PI / 2 - b), Z = busur(P, R, -Math.PI / 2 - b), M = busur(P, R, Math.PI / 2 + b), N = busur(B, a, Math.PI / 2 + b), antara = (u, v, f) => [u[0] + (v[0] - u[0]) * f, u[1] + (v[1] - u[1]) * f];
+      return q < lurus ? antara(A, Z, q / lurus) : (q -= lurus) < depan ? busur(P, R, -Math.PI / 2 - b + q / R) : (q -= depan) < lurus ? antara(M, N, q / lurus) : busur(B, a, Math.PI / 2 + b + (q - lurus) / a); };
+    const BAJA = '#b9c2d0', TEPI = '#79839a', gir = (N, O, w, lubang) => `<g transform="translate(${O}) rotate(${r1(w)})"><path d="${bentuk(N)}" fill="${BAJA}" stroke="${TEPI}" stroke-width="1"/>${lubang ? Array.from({length: 5}, (_, i) => `<circle cx="${r1(38 * Math.cos(i * 1.2566))}" cy="${r1(38 * Math.sin(i * 1.2566))}" r="11" fill="${TEPI}"/>`).join('') : ''}<circle r="${lubang ? 9 : 5}" fill="#4a5160"/></g>`;
+    function gambarkan(){
+      const w = putar * 360, e = w - 62, u = w * 48 / G[n], {d} = rantai(), [x, y] = letak(20 + putar * 48 * sela), jeruji = Array.from({length: 12}, (_, i) => `M0 0L${r1(84 * Math.cos(i * Math.PI / 6))} ${r1(84 * Math.sin(i * Math.PI / 6))}`).join('');
+      atas.innerHTML = `<g transform="translate(${B}) rotate(${r1(u)})"><circle r="90" fill="none" stroke="#59606e" stroke-width="9"/><circle r="84" fill="none" stroke="${BAJA}" stroke-width="3"/><path d="${jeruji}" stroke="#9aa3b4" stroke-width="1.4"/><circle cx="0" cy="-90" r="6.5" fill="#fff" stroke="#0a0f2c" stroke-width="2"/></g>` + `<g transform="translate(${P}) rotate(${r1(e)})"><path d="M0 0V84M0 0V-84" stroke="${TEPI}" stroke-width="7" stroke-linecap="round" opacity=".55"/></g>` + gir(48, P, w, true) + gir(G[n], B, u) + garis(d, '#59606e', 5.4) + garis(d, '#e4e8ef', 2, `stroke-dasharray="3.6 ${r1(sela - 3.6)}" stroke-dashoffset="${r1(-putar * 48 * sela)}"`)
+        + `<g transform="translate(${P}) rotate(${r1(e)})"><path d="M0 0V84" stroke="#59606e" stroke-width="7" stroke-linecap="round"/><circle r="6" fill="#e4e8ef"/>${[84, -84].map(z => `<g transform="translate(0 ${z}) rotate(${r1(-e)})"><rect x="-14" y="-4" width="28" height="8" rx="3" fill="#2b2f38" stroke="#9aa3b4" stroke-width="1"/></g>`).join('')}</g>` + bulat(x, y, D, 6.5) + panahTepi(P[0] - 22, 26, P[0] + 26, 26, H, 4) + panahTepi(B[0] + jari(G[n]) * .2 - 22, 90 - jari(G[n]), B[0] + jari(G[n]) * .2 + 26, 90 - jari(G[n]), H, 4) + teks(P[0] - 33, 31, 'v', warna(H, 'font-size:16px')) + teks(B[0] + jari(G[n]) * .2 - 33, 95 - jari(G[n]), 'v', warna(H, 'font-size:16px'));
+    }
+    const banding = () => 48 / G[n];
+    function siap(){ henti(); putar = 0; dasar.innerHTML = ''; gambarkan(); angka(kayuh.v, '…'); kata('Tebak dulu: berapa kali rodanya berputar kalau pedalnya berputar sekali?'); lapor(isi, {}); }
+    function mulai(){
+      const L = 60 / kayuh.v, b = banding(); henti(); putar = 0; angka(kayuh.v, '…'); kata('Hitung putaran titik putih di bannya.');
+      henti = gerakkan(L, d => { putar = d / L; gambarkan(); }, () => { putar = 0; gambarkan(); angka(kayuh.v, tulis(kayuh.v * b)); kata(b === 1 ? 'Kedua girnya sama besar, jadi roda dan pedal berputar sama cepat.' : `Rantai melewati 48 gigi. Gir ${G[n]} gigi berputar 48 : ${G[n]} = ${b} kali.`, 'ok'); lapor(isi, {b, roda: kayuh.v * b}); });
+    }
+    pilih(1); siap();
+  });
+  misi('gir', {tiga: k => k.b === 3, sama: k => k.b === 1, cepat: k => k.roda === 240});
+
+  /* ---------- 16. gasing yang melambat, dengan grafik ω-t; luas di bawah garisnya sudut yang ditempuh ---------- */
+  buat('gasing', isi => {
+    const O = [70, 92], g = kisi({cx: 186, cy: 166, ux: 18.5, uy: 7.8, x: [0, 8], y: [0, 16], lx: 2, ly: 4, ny: 'ω (rad/s)'}), sudut = t => w.v * t - a.v * t * t / 2, lama = () => w.v / a.v, kira = x => (Math.abs(x - +x.toFixed(1)) > 1e-9 ? '≈ ' : '') + desimal(x, 1);
+    let henti = () => {}, coba = []; const s = bidang(isi, 192, 'Gasing dari atas di kiri, dan grafik kecepatan sudutnya terhadap waktu di kanan. Garisnya turun lurus sampai nol'), [, atas] = lapis(s, g.o + g.label), k = kendali(isi);
+    const w = geser(k, 'Kecepatan sudut awal', [4, 16, 1, 8], v => v + ' rad/s', () => siap()), a = geser(k, 'Perlambatan sudut', [2, 4, .5, 4], v => desimal(v) + ' rad/s²', () => siap()); deret(isi, ['Putar', () => mulai()]); const angka = hasil(isi, ['Berhenti setelah', 'Sudut tempuh']), kata = kabar(isi);
+    function gambarkan(t){
+      const T = lama(), v = w.v - a.v * t, S = sudut(t), arah = S - Math.PI / 2, busur = v > .05 ? (() => { const L = Math.min(2.6, v * .2), e = arah + .35, f = z => [O[0] + 67 * Math.cos(z), O[1] + 67 * Math.sin(z)].map(r1).join(' '); return garis(`M${f(e - L)}A67 67 0 0 1 ${f(e)}`, H, 4, 'stroke-linecap="round"'); })() : '';
+      atas.innerHTML = `<g transform="translate(${O}) rotate(${r1(S * 180 / Math.PI)})">${gambar('gasing-atas', -62, -62, 124, 124)}<circle cx="0" cy="-52" r="6" fill="#fff" stroke="#0a0f2c" stroke-width="2"/></g>` + busur + (t ? `<path d="M${g.X(0)} ${g.Y(0)}V${g.Y(w.v)}L${g.X(t)} ${g.Y(v)}V${g.Y(0)}Z" fill="${J}" opacity=".3"/>` : '') + g.kurva(x => w.v - a.v * x, H, 0, T) + (t ? g.titik(t, v, H, 5.5) : '');
+    }
+    const siap = () => { henti(); gambarkan(0); angka('…', '…'); kata('Berapa putaran sampai gasingnya berhenti? Tebak, lalu putar.'); lapor(isi, {}); };
+    function mulai(){
+      const T = lama(), S = sudut(T); henti(); angka('…', '…'); kata('Hitung putaran titik putihnya.');
+      henti = gerakkan(T, t => gambarkan(t), () => { const empat = coba.find(c => c[1] === a.v && (c[0] * 2 === w.v || w.v * 2 === c[0])); coba.push([w.v, a.v]); angka(kira(T) + ' s', kira(S) + ' rad'); kata(`Luas jingganya ${kira(S)} rad, atau sekitar ${desimal(S / 2 / Math.PI, 1)} putaran.${empat ? ' Dua kali kecepatan awalnya, empat kali sudutnya.' : ''}`, empat ? 'ok' : ''); lapor(isi, {T, S, empat: !!empat}); });
+    }
+    siap();
+  });
+  misi('gasing', {lima: k => Math.abs(k.T - 5) < 1e-9, luas: k => Math.abs(k.S - 36) < 1e-9, empat: k => k.empat});
 })();

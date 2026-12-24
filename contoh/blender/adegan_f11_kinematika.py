@@ -504,3 +504,95 @@ def f11kin_bola():
 def f11kin_lapangan():
     """Tanah lapangan dari samping, 360 x 24; rumputnya mulai y = 6."""
     Z = lambda y: 1.2 - y / 10; kubus((35.6, 2.4, 1.5), (0, 0, Z(15.5)), mat('tanah lapangan', '#7a5236', .95, benjol=.8, frek=5, ragam=.5), .12); rumput(-17.6, 17.6, -1.2, 1.2, 9000, mat('helai lapangan', '#6aa544', .8, ragam=.6, gelap='#3f7a2c', frek=.9), (.12, .3), Z(8), .04); kubus((35.62, 2.42, .12), (0, 0, Z(8)), mat('dasar lapangan', '#4f8436', .95), .04); return _selesai(36, 6)
+
+# ---------- pelajaran 14: komidi putar ----------
+def _kuda(x, y, z, s=1, putar=0, w='#fbf7ee', surai='#d9a441', pelana='#d9372e', tiang=None):
+    """Kuda komidi putar yang sedang melompat, menghadap sumbu x positif; badannya di z + 1,7 s. tiang: (bawah, atas) sebelum diperbesar."""
+    with Kumpul() as g:
+        c, m, e, k = mat('kuda ' + w, w, .3, lapis=.7), mat('surai ' + surai, surai, .45, lapis=.3), mat('emas kuda', '#e0ae45', .25, logam=1), mat('kuku kuda', '#5b4636', .5); p = mat('pelana ' + pelana, pelana, .45, lapis=.4)
+        bola(.6, (0, 0, 1.7), c, (1.5, .68, .82)); bola(.55, (.62, 0, 1.8), c, (1, .72, 1)); bola(.57, (-.68, 0, 1.76), c, (1, .74, 1)); antara((.78, 0, 1.95), (1.28, 0, 2.78), .36, c, .22); bola(.26, (1.3, 0, 2.82), c); antara((1.3, 0, 2.86), (1.86, 0, 2.5), .24, c, .16); bola(.17, (1.88, 0, 2.48), c)
+        [antara((1.2, y, 2.98), (1.16, y * 1.25, 3.3), .08, c, .02) for y in (-.12, .12)]; [bola(.045, (1.5, y, 2.84), mat('mata kuda', '#20242c', .2, lapis=1)) for y in (-.21, .21)]
+        [bola(.17, (1.12 - .5 * i / 6 + .02, 0, 2.98 - .82 * i / 6), m, (.8, .55, 1.15), 20, (0, .5, 0)) for i in range(7)]; bola(.13, (1.38, 0, 3.02), m, (1.3, .7, .8)); pipa([(-1.16, 0, 1.95), (-1.5, 0, 2.0), (-1.72, 0, 1.6), (-1.7, 0, .95)], .15, m, ujung=lambda q: 1.1 - .7 * q)
+        for a, b, d, u in (((.8, 1.5), (1.35, 1.2), (1.2, .62), -.24), ((.7, 1.45), (1.15, 1.42), (1.45, .95), .24), ((-.85, 1.5), (-1.12, 1.0), (-1.62, .72), -.24), ((-.8, 1.5), (-.8, .92), (-1.25, .55), .24)): kapsul((a[0], u, a[1]), (b[0], u, b[1]), .2, c, .13); kapsul((b[0], u, b[1]), (d[0], u, d[1]), .13, c, .09); antara((d[0], u, d[1]), (d[0] + (d[0] - b[0]) * .22, u, d[1] + (d[1] - b[1]) * .22), .12, k, .14)
+        bola(.5, (-.05, 0, 1.98), p, (1.0, .82, .55)); bola(.2, (-.48, 0, 2.3), p, (.6, 1.3, 1)); pipa([(.05, -.47, 1.7), (.05, -.5, 1.3)], .035, e); [pipa([(1.62, 0, 2.62), (1.3, s * .3, 2.45), (.4, s * .32, 2.35)], .035, e) for s in (-1, 1)]; cincin(1.66, 0, 2.62, .19, .035, e)
+        if tiang: antara((.12, 0, tiang[0]), (.12, 0, tiang[1]), .065, e)
+    return induk(g.isi, (x, y, z), (0, 0, putar), s)
+BERKUDA = dict(leher=(.05, 2.0), siku=((.5, 1.15), (.5, 1.15)), tangan=((1.0, 1.5), (1.0, 1.35)), lutut=((.75, -.5), (.75, -.5)), kaki=((.55, -1.5), (.55, -1.5)))
+def _di_kuda(r, a, z, s, w, surai, pelana, anak=None, H=6.0):
+    """Kuda di jarak r dan sudut a dari pusat komidi, menghadap arah putarannya; anak: pakaian penunggangnya."""
+    x, y, p = r * cos(a), r * sin(a), a + pi / 2; _kuda(x, y, z, s, p, w, surai, pelana, ((.55 - z) / s, (H - z) / s))
+    if anak:
+        with Kumpul() as g: orang(BERKUDA, **anak)
+        induk(g.isi, (x - .28 * s * cos(p), y - .28 * s * sin(p), z + 2.42 * s), (0, 0, p), .43)
+def f11kin_komidi():
+    """Komidi putar di taman bermain: kuda putih dekat pusatnya dan kuda kuning di tepinya, masing-masing ditunggangi seorang anak."""
+    _padang('#8fc26a', '#6fa54d'); kubus((80, 26, .06), (0, -2, 0), mat('lantai taman', '#e2cda6', .92, benjol=.3, frek=14, ragam=.2, gelap='#cfb68a'), .02); R = 5.5; m, k, e, b = mat('merah komidi', '#d9372e', .4, lapis=.5), mat('krem komidi', '#fbf1dc', .5, lapis=.3), mat('emas komidi', '#e0ae45', .3, logam=1), mat('biru komidi', '#2f62d9', .4, lapis=.5)
+    silinder(R, .45, (0, 0, .05), m, .08, seg=96); silinder(R - .12, .06, (0, 0, .5), kayu('lantai komidi', '#d9a566', '#b07c46', 1, 'X'), .02, seg=96); [bola(.1, (R * 1.005 * cos(q), R * 1.005 * sin(q), .28), pijar('lampu komidi', '#ffe9a8', 2), seg=14) for q in [2 * pi * i / 44 for i in range(44)]]
+    bubut([(0, .5), (1.35, .5), (1.35, 1.2), (1.05, 1.35), (1.05, 4.6), (1.35, 4.8), (1.35, 5.6), (0, 5.6)], k, seg=10, sudut=20); [(kubus((.5, .06, 2.4), (1.03 * cos(q), 1.03 * sin(q), 3.0), (b, m)[i % 2], .05, (0, 0, q + pi / 2)), bola(.13, (1.1 * cos(q), 1.1 * sin(q), 3.0), e)) for i, q in enumerate([2 * pi * (i + .5) / 10 for i in range(10)])]
+    n = 20; [bubut([(0, 7.9), (.5, 7.3), (R + .35, 6.15), (R + .35, 6.0), (0, 6.0)], (m, k)[i % 2], a0=2 * pi * i / n, a1=2 * pi * (i + 1) / n, seg=5) for i in range(n)]; [bola(.44, ((R + .33) * cos(q), (R + .33) * sin(q), 5.95), (k, m)[i % 2], (.14, 1, 1), 24, (0, 0, q)) for i, q in enumerate([2 * pi * (i + .5) / (2 * n) for i in range(2 * n)])]; bubut([(R + .2, 5.92), (R + .5, 5.92), (R + .54, 6.0), (R + .54, 6.32), (R + .5, 6.4), (R + .2, 6.4)], b, seg=96); [bola(.09, ((R + .55) * cos(q), (R + .55) * sin(q), 6.16), pijar('lampu komidi', '#ffe9a8', 2), seg=14) for q in [2 * pi * i / 48 for i in range(48)]]; bola(.34, (0, 0, 8.1), e); antara((0, 0, 8.3), (0, 0, 9.0), .04, e)
+    A = rad(-90); _di_kuda(4.35, A + rad(19), .75, .82, '#f3b32b', '#7a4a1e', '#2f62d9', dict(baju='#37a06b', celana='#33415c', rambut='#17130f')); _di_kuda(2.35, A - rad(24), .85, .74, '#fffdf8', '#d9a441', '#d9372e', dict(baju='#d2477f', celana='#2f4a7a', rambut='#2a1d18', kuncir=True))
+    for r, a, z, s, w, u, p in ((4.35, -72, 1.0, .8, '#8fb7e6', '#fbf7ee', '#f0b429'), (4.35, 74, .8, .8, '#e88f95', '#fbf7ee', '#37a06b'), (4.35, 104, 1.0, .8, '#9fd0a4', '#7a4a1e', '#d9372e'), (4.35, 130, .8, .8, '#c9a3dc', '#fbf7ee', '#f0b429'), (4.35, 178, 1.0, .8, '#e9a05c', '#7a4a1e', '#2f62d9'), (2.35, 66, .9, .72, '#c9ced8', '#5b6472', '#2f62d9'), (2.35, 150, 1.0, .72, '#d9b38c', '#5b3a22', '#37a06b')): _di_kuda(r, A + rad(a), z, s, w, u, p)
+    _kios(-10.4, 4.6, .3, s=1.0); _kios(10.6, 5.0, -.3, '#2f62d9', 1.0); _anak(8.6, -1.2, .03, .5, pi - .15, MELAMBAI, baju='#f0b429', celana='#2f4a7a'); [pohon(x, y, 0, s) for x, y, s in ((-15.5, 9, 2.2), (-7.0, 13, 2.3), (6.6, 13.5, 2.4), (15.6, 9.5, 2.2), (0, 16, 2.4))]; _belakang(22)
+    _siang((.45, .6, -.75), 3.1); kamera((1.2, -19.5, 5.6), (.35, 0, 3.8), 37); return dict(terang=.12)
+def f11kin_korsel():
+    """Lantai komidi putar dari atas untuk alat, 236 x 236; 1 m = 22 satuan SVG, jari-jari lantainya 5,2 m."""
+    n = 20; R = 11.4; W = [mat('lantai komidi %d' % i, w, .55, lapis=.2, benjol=.05, frek=20) for i, w in enumerate(('#f3dcb4', '#e7c592'))]; [bubut([(0, 0), (R, 0), (R, .3), (0, .3)], W[i % 2], a0=2 * pi * i / n, a1=2 * pi * (i + 1) / n, seg=8) for i in range(n)]
+    bubut([(R, -.1), (R + .35, -.1), (R + .35, .42), (R, .42)], mat('tepi komidi', '#d9372e', .4, lapis=.5), seg=128); [bola(.13, ((R + .17) * cos(q), (R + .17) * sin(q), .46), pijar('lampu tepi', '#ffe9a8', 1.2), seg=12) for q in [2 * pi * i / 40 for i in range(40)]]
+    silinder(1.25, .9, (0, 0, .1), mat('tiang komidi', '#2f62d9', .4, lapis=.5), .1, seg=48); silinder(.95, .95, (0, 0, .1), mat('krem komidi', '#fbf1dc', .5), .08, seg=48); jala('bintang', [(0, 0, 1.12)] + [((.8 if i % 2 == 0 else .34) * cos(pi / 2 + pi * i / 5), (.8 if i % 2 == 0 else .34) * sin(pi / 2 + pi * i / 5), 1.08) for i in range(10)], [(0, i + 1, (i + 1) % 10 + 1) for i in range(10)], mat('emas komidi', '#e0ae45', .35, logam=1), halus=False); return _atas(23.6)
+def f11kin_kuda_kuning():
+    """Kuda kuning dari atas, 44 x 20, kepalanya di kanan."""
+    _kuda(-.12, 0, 0, 1.12, 0, '#f3b32b', '#7a4a1e', '#2f62d9', (3.0, 3.4)); return _atas(4.4)
+def f11kin_kuda_putih():
+    """Kuda putih dari atas, 44 x 20, kepalanya di kanan."""
+    _kuda(-.12, 0, 0, 1.12, 0, '#fffdf8', '#d9a441', '#d9372e', (3.0, 3.4)); return _atas(4.4)
+
+# ---------- pelajaran 15: gir dan rantai ----------
+def _gir(x, y, z, r, n, tebal, m, putar=0, lubang=0, tinggi=.5):
+    """Gir berbentuk pelat bergigi n, porosnya sejajar sumbu y; lubang: banyak lubang di piringannya."""
+    p = 2 * pi / n; h = 2 * pi * r / n * tinggi; profil([(x + q * cos(b), z + q * sin(b)) for i in range(n) for q, b in [(r + d, putar + p * (i + e)) for d, e in ((-h * .55, -.32), (h, -.14), (h, .14), (-h * .55, .32))]], tebal, m, y, 0)
+    if lubang: g = mat('lubang gir', '#2b2f38', .8); [cakram(x + r * .62 * cos(a), y - tebal * .5 - .003, z + r * .62 * sin(a), r * .2, .012, g, 0) for a in [putar + 2 * pi * i / lubang for i in range(lubang)]]
+def _rantai(p, r1, q, r2, y, n, m, m2, t=.1):
+    """Rantai bermata n di sekeliling dua gir berpusat p dan q (x, z)."""
+    d = Vector((q[0] - p[0], q[1] - p[1])); L = d.length; a = math.atan2(d.y, d.x); b = math.acos((r1 - r2) / L); T = []
+    for i in range(61): c = a + b + (2 * pi - 2 * b) * i / 60; T.append((p[0] + r1 * cos(c), p[1] + r1 * sin(c)))
+    for i in range(41): c = a - b + 2 * b * i / 40; T.append((q[0] + r2 * cos(c), q[1] + r2 * sin(c)))
+    T.append(T[0]); J = [0]
+    for u, v in zip(T, T[1:]): J.append(J[-1] + math.hypot(v[0] - u[0], v[1] - u[1]))
+    def di(s):
+        s %= J[-1]; i = next(i for i in range(len(J) - 1) if J[i + 1] >= s); f = (s - J[i]) / max(1e-9, J[i + 1] - J[i]); return T[i][0] + (T[i + 1][0] - T[i][0]) * f, T[i][1] + (T[i + 1][1] - T[i][1]) * f
+    w = J[-1] / n
+    for i in range(n):
+        u, v = di(w * i), di(w * (i + 1)); c = math.atan2(v[1] - u[1], v[0] - u[0]); o = .5 if i % 2 else .3; [kubus((w * 1.28, .025, w * .62), ((u[0] + v[0]) / 2, y + e * t * o * 2, (u[1] + v[1]) / 2), m if i % 2 else m2, .012, (0, -c, 0)) for e in (-1, 1)]; antara((u[0], y - t * 1.15, u[1]), (u[0], y + t * 1.15, u[1]), w * .2, m2, seg=10, tumpul=0)
+def f11kin_gir_sepeda():
+    """Gir depan dan gir belakang sepeda dilihat dekat, dihubungkan rantai; sebuah sepatu menginjak pedalnya."""
+    _padang('#9dc978', '#7fb05a'); kubus((120, 9, .1), (0, 1.0, .01), mat('jalan sepeda', '#a9b0bc', .9, benjol=.25, frek=20, ragam=.15, gelap='#969ead'), 0); c, s, d, h = mat('rangka sepeda', '#d9372e', .25, lapis=.9), mat('baja gir', '#c5ccd8', .24, logam=1), mat('baja rantai', '#8f97a6', .3, logam=1), mat('karet sepeda', '#22242b', .75, benjol=.4, frek=12)
+    B, P = (-3.5, 4.3), (2.6, 3.95); R = 3.95; pipa([(B[0] + R * cos(2 * pi * i / 96), .25, B[1] + R * sin(2 * pi * i / 96)) for i in range(96)], .3, h, True); pipa([(B[0] + (R - .42) * cos(2 * pi * i / 96), .25, B[1] + (R - .42) * sin(2 * pi * i / 96)) for i in range(96)], .15, s, True); antara((B[0], -.35, B[1]), (B[0], .8, B[1]), .26, d)
+    for i in range(32): a = 2 * pi * i / 32; b = a + (.5 if i % 2 else -.5); u = .55 if i % 4 < 2 else -.02; antara((B[0] + .24 * cos(b), .25 + u - .25, B[1] + .24 * sin(b)), (B[0] + (R - .5) * cos(a), .25, B[1] + (R - .5) * sin(a)), .022, s, tumpul=0, seg=8)
+    for y in (-.75, 1.1): antara((B[0], y, B[1]), (P[0], y * .55 + .1, P[1]), .15, c); antara((B[0], y, B[1]), (1.05, y * .35 + .15, 8.9), .13, c)
+    antara((P[0], .2, P[1]), (.95, .2, 9.6), .24, c); antara((P[0], .2, P[1]), (8.6, .2, 9.2), .28, c); antara((P[0], -.35, P[1]), (P[0], .75, P[1]), .36, c); q = .1309; _gir(P[0], -.62, P[1], 1.6, 48, .1, s, .02, 6); _gir(B[0], -.62, B[1], .5333, 16, .1, s, .1); cakram(P[0], -.72, P[1], .34, .14, d); cakram(B[0], -.72, B[1], .2, .2, d); _rantai(P, 1.6, B, .5333, -.62, 90, s, d)
+    k = rad(-38); E = (P[0] + 2.35 * cos(k), P[1] + 2.35 * sin(k)); antara((P[0], -.86, P[1]), (E[0], -.92, E[1]), .16, s); antara((E[0], -.85, E[1]), (E[0], -2.2, E[1]), .09, d); kubus((1.5, 1.05, .26), (E[0], -1.65, E[1]), h, .06)
+    with Kumpul() as g: w, p = mat('kain sepatu', '#2f62d9', .7, benjol=.2, frek=30), mat('sol sepatu', '#f7f4ea', .6); bola(.62, (.35, 0, .38), w, (1.55, .72, .62)); bola(.55, (-.55, 0, .5), w, (.95, .78, .85)); kubus((2.35, .86, .22), (.02, 0, .06), p, .1); kapsul((-.62, 0, .8), (-.95, 0, 3.4), .44, mat('kaus kaki', '#fbf7ee', .8, benjol=.3, frek=40), .5); kapsul((-.95, 0, 3.2), (-.7, 0, 5.4), .52, mat('kulit', '#c98d62', .55, sss=.15), .66); [antara((.1 + .22 * i, -.36, .82 - .07 * i), (.1 + .22 * i, .36, .82 - .07 * i), .045, p, seg=10) for i in range(4)]
+    induk(g.isi, (E[0] + .1, -1.65, E[1] + .14), (0, -.05, 0)); kx, kz = P[0] - 2.35 * cos(k), P[1] - 2.35 * sin(k); antara((P[0], .8, P[1]), (kx, .9, kz), .16, s); kubus((1.5, 1.05, .26), (kx, 1.7, kz), h, .06)
+    [pohon(x, y, 0, z) for x, y, z in ((-13, 14, 3.0), (-3, 18, 3.4), (8, 15, 3.1), (18, 18, 3.4))]; [_semak(x, 8.4, 1.4) for x in (-10, -5.5, 5.0, 11)]; _helai(-16, 16, 5.4, 8, 2400, h=(.15, .4)); _siang((.4, .75, -.7), 3.1); kamera((-.1, -17.5, 5.0), (.35, 0, 4.35), 44, 1.6, (0, -.7, 4)); return dict(terang=.1)
+
+# ---------- pelajaran 16: gasing ----------
+def _gasing(x, y, z, s=1, miring=(0, 0, 0), putar=0):
+    """Gasing kayu bercat; ujung bawahnya di (x, y, z), tingginya 3,1 satuan sebelum diperbesar."""
+    with Kumpul() as g:
+        k, b = kayu('gasing kayu', '#c98a4b', '#93592c', 1.4, 'X', .35, .6), mat('besi gasing', '#aab2c0', .25, logam=1); bubut([(0, 0), (.07, .02), (.11, .16), (.13, .32), (0, .32)], b); bubut([(0, .28), (.14, .28), (.3, .5), (.85, .92), (1.32, 1.18), (1.5, 1.38), (1.52, 1.6), (1.42, 1.78), (1.1, 1.92), (.6, 2.0), (.36, 2.1), (.26, 2.3), (.25, 2.8), (.3, 2.95), (.24, 3.06), (0, 3.1)], k, seg=96)
+        for r0, r1, z0, z1, w in ((1.44, 1.26, 1.775, 1.865, '#d9372e'), (1.0, .8, 1.953, 1.985, '#f0b429'), (1.02, .8, 1.04, .895, '#2f62d9')): m = mat('cat gasing ' + w, w, .35, lapis=.6); bubut([(r0, z0 - .02), (r0 + .012, z0 + .01), (r1 + .012, z1 + .014), (r1, z1 - .02)], m, seg=96)
+        [bola(.12, (1.26 * cos(q), 1.26 * sin(q), 1.875), mat('titik gasing', '#fbf7ee', .4), (1, 1, .3), 16) for q in [putar + 2 * pi * i / 6 for i in range(6)]]
+    return induk(g.isi, (x, y, z), miring, s)
+JONGKOK_LIHAT = dict(leher=(.55, 1.85), tunduk=.24, siku=((.95, 1.0), (.95, 1.0)), tangan=((1.35, .45), (1.35, .45)), lutut=((1.05, .1), (1.05, .1)), kaki=((.35, -.85), (.35, -.85)))
+def f11kin_gasing():
+    """Gasing kayu berputar di halaman, dan dua anak jongkok memperhatikannya; tali pelontarnya tergeletak di dekatnya."""
+    _padang('#8fc26a', '#6fa54d'); kubus((60, 13, .1), (0, -1.0, .0), mat('halaman tanah', '#d9bf94', .95, benjol=.45, frek=9, ragam=.3, gelap='#c4a678'), .03); _gasing(.1, -1.3, .05, .92, (rad(5), rad(8), .3)); u = mat('garis putar', '#ffffff', .9, alfa=.6)
+    for r, z, a, b in ((1.95, 1.75, 200, 262), (1.95, 1.75, 292, 344), (2.2, 1.2, 215, 285)): pipa([(.35 + r * cos(rad(a + (b - a) * i / 16)), -1.35 + r * sin(rad(a + (b - a) * i / 16)), z) for i in range(17)], .03, u, ujung=lambda q: .25 + 1.5 * min(q, 1 - q))
+    t = mat('tali gasing', '#f6ecd6', .9, benjol=.6, frek=50); pipa([(-3.0 + 1.0 * cos(.62 * i) * (1 - i / 34) + .05 * i, -3.0 + .62 * sin(.62 * i) * (1 - i / 34), .12 + .012 * (i % 5)) for i in range(26)], .055, t); s = .66
+    _anak(-4.3, .5, -1.25 * s, s, -.38, JONGKOK_LIHAT, baju='#2f62d9', celana='#33415c', rambut='#17130f'); _anak(4.5, .7, -1.25 * s, s, pi + .4, JONGKOK_LIHAT, baju='#f0b429', celana='#2f4a7a', rambut='#2a1d18', kuncir=True)
+    rumah(-10.6, 12.6, 0, 7, 4.8, 3.3, '#f6e6cd', '#c25d3c'); [pohon(x, y, 0, z) for x, y, z in ((-2.4, 11, 2.0), (5.6, 12, 2.2), (13, 10.4, 2.0))]; [_semak(x, y, r) for x, y, r in ((-7.0, 6.9, .9), (2.0, 7.0, .8), (9.0, 6.8, 1.0))]; _helai(-14, 14, 5.6, 9, 3600, h=(.1, .28)); _belakang(22)
+    _siang((.45, .6, -.72), 3.1); kamera((.2, -12.6, 5.3), (.1, .1, 1.45), 38); return dict(terang=.1)
+def f11kin_gasing_atas():
+    """Gasing dari atas untuk alat, 150 x 150; jari-jarinya 70 satuan SVG."""
+    W = [mat('juring gasing %d' % i, w, .4, lapis=.5) for i, w in enumerate(('#f0b429', '#fbf7ee', '#2f62d9', '#fbf7ee', '#d9372e', '#fbf7ee'))]; R = 7.0; bubut([(0, -.5), (6.2, -.5), (6.9, -.1), (R, .3), (6.8, .62), (6.3, .8), (0, .8)], kayu('gasing atas', '#c98a4b', '#93592c', .5, 'X', .4, .4), seg=128)
+    [bubut([(2.2, .78), (5.6, .78), (5.6, .86), (2.2, .86)], W[i], a0=2 * pi * i / 6 + .02, a1=2 * pi * (i + 1) / 6 - .02, seg=20) for i in range(6)]; bubut([(0, .8), (1.7, .8), (1.5, 1.1), (1.1, 1.3), (1.05, 2.2), (.8, 2.4), (0, 2.45)], kayu('gasing gagang', '#b9793c', '#83501f', .6, 'X', .4, .5), seg=64); return _atas(15)
