@@ -6,4 +6,5 @@ module.exports = {
   'tekanan-hidrostatis': {
     botol: `tombol('semua');await harap('botol penuh, ketiganya dibuka','semua');geser('Tinggi air',20);await harap('air tinggal 20 cm','kering');geser('Tinggi air',24);geser('Balok',4);await harap('diganjal 12 cm','ganjal');`,
     selam: `geser('Kedalaman',10);tombol('Catat');geser('Kedalaman',20);tombol('Catat');await harap('10 lalu 20 m di air laut','dua');tombol('tawar');tombol('Catat');tombol('Laut Mati');tombol('Catat');await harap('air tawar dan Laut Mati di 20 m','cair');tombol('laut');geser('Kedalaman',70);await harap('70 m di laut','bajo');`},
+  'hukum-utama-hidrostatis-bejana': {bejana: `tombol('Tuang air');await tunggu(1900);geser('Kemiringan',16);await harap('miring 16 derajat','miring');tombol('Air dan minyak');for(let k=0;k<3;k++){tombol('Tuang minyak');await tunggu(2400)}await harap('minyak 15 cm','minyak');geser('Garis ukur',-6);await harap('garis ukur tepat di batas','garis');`},
 };
