@@ -28,7 +28,7 @@
       + `<path d="M11.8 14V${b}A58.2 8 0 0 0 128.2 ${b}V14Z" fill="url(#${k})"/><svg x="0" y="13" width="140" height="14" viewBox="0 13 140 14">${gambar('silinder', 0, 0, 140, 200)}</svg><svg x="0" y="181" width="140" height="19" viewBox="0 181 140 19">${gambar('silinder', 0, 0, 140, 200)}</svg></g>`;
   };
   // manometer 100 x 100 pada skala s; nilai dibanding maks memutar jarumnya
-  const manometer = (x, y, s, nilai, maks, satuan, label = [0, .5, 1]) => { const a = -135 + 270 * jepit(nilai / maks, 0, 1.04); return `<g transform="translate(${r1(x)} ${r1(y)}) scale(${s})">` + gambar('manometer', 0, 0, 100, 100) + label.map(q => { const t = (-135 + 270 * q) * Math.PI / 180, j = q === .5 ? 22.5 : 23; return `<text x="${r1(50 + j * Math.sin(t))}" y="${r1(46.5 - j * Math.cos(t) + 4.4)}" font-size="${r1(12.5 / s)}" font-weight="700" text-anchor="middle" fill="#333a46">${tulis(maks * q)}</text>`; }).join('') + `<text x="50" y="78" font-size="${r1(12.5 / s)}" font-weight="700" text-anchor="middle" fill="#6a7383">${satuan}</text><g transform="rotate(${r1(a)} 50 46.5)"><path d="M48.4 53L49.4 17.5H50.6L51.6 53Z" fill="#d2342c"/></g><circle cx="50" cy="46.5" r="4.2" fill="#2b303b"/></g>`; };
+  const manometer = (x, y, s, nilai, maks, satuan, label = [0, .5, 1]) => { const a = -135 + 270 * jepit(nilai / maks, 0, 1.04); return `<g transform="translate(${r1(x)} ${r1(y)}) scale(${s})">` + gambar('manometer', 0, 0, 100, 100) + label.map(q => { const t = (-135 + 270 * q) * Math.PI / 180, j = q === .5 ? 22.5 : 23; return `<text x="${r1(50 + j * Math.sin(t))}" y="${r1(46.5 - j * Math.cos(t) + 4.4)}" font-size="${r1(12.5 / s)}" font-weight="700" text-anchor="middle" fill="#333a46">${tulis(maks * q)}</text>`; }).join('') + `<text x="50" y="${s < 1 ? 82 : 78}" font-size="${r1(12 / s)}" font-weight="700" text-anchor="middle" fill="#6a7383">${satuan}</text><g transform="rotate(${r1(a)} 50 46.5)"><path d="M48.4 53L49.4 17.5H50.6L51.6 53Z" fill="#d2342c"/></g><circle cx="50" cy="46.5" r="4.2" fill="#2b303b"/></g>`; };
 
   /* molekul yang memantul di dalam kotak (x0, y0, x1, y1); atur() memberi batas dan laju, tabrak(x, y, sisi) dipanggil saat mengenai dinding.
      Berjalan hanya selama alatnya terlihat di layar. */
@@ -162,4 +162,22 @@
     pilih(0); segar();
   });
   misi('charles', {dua: k => !k.kunci && k.t === 327, setengah: k => k.kunci === 1 && k.t === 177, nol: k => k.lurus && k.t <= -53});
+
+  /* ---------- 5. udara di dalam tabung selam ---------- */
+  buat('selam', isi => {
+    const s = bidang(isi, 254, 'Tabung selam 12 liter dengan manometer. Di sampingnya penyelam dan kubus sebesar udara itu di kedalaman yang dipilih'), g = Alat.svg('g', {}, s), k = kendali(isi), air = id(), gb = id();
+    const p = geser(k, 'Tekanan di dalam tabung', [20, 200, 10, 100], v => v + ' bar', segar), d = geser(k, 'Kedalaman', [0, 40, 5, 20], v => v ? v + ' m' : 'permukaan', segar), angka = hasil(isi, ['Isi tabung', 'Cukup untuk']), kata = kabar(isi);
+    function segar(){
+      const luar = 1 + d.v / 10, V = p.v * 12 / luar, n = p.v * 1e5 * .012 / (8.31 * 300), menit = V / 20, a = Math.cbrt(V / 1000) * 60, q = a * .32, x = 236, y = 236, tepi = d.v ? '#fff' : '#3f8fb8', gelap = d.v / 40;
+      g.innerHTML = `<defs><linearGradient id="${air}" x2="0" y2="1"><stop offset="0" stop-color="${baur('#c9ecfa', '#2f7fb0', gelap)}"/><stop offset="1" stop-color="${baur('#7cc9e8', '#123f66', gelap)}"/></linearGradient><linearGradient id="${gb}" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#d8f1fc" stop-opacity=".4"/></linearGradient></defs>`
+        + `<rect x="112" y="4" width="244" height="246" rx="12" fill="${d.v ? `url(#${air})` : '#dff1fb'}"/><path d="M112 ${y}h244v2a12 12 0 0 1 -12 12h-220a12 12 0 0 1 -12 -12Z" fill="${d.v ? baur('#e6d3a3', '#8f8a6a', gelap) : '#c39a66'}"/>`
+        + gambar('penyelam-berdiri', 116, y - 143, 103, 172) + `<path d="M${x} ${r1(y - a)}l${r1(q)} ${r1(-q)}h${r1(a)}v${r1(a)}l${r1(-q)} ${r1(q)}h${r1(-a)}Z"  fill="url(#${gb})" stroke="${tepi}" stroke-width="2" stroke-linejoin="round"/><path d="M${x} ${r1(y - a)}h${r1(a)}v${r1(a)}M${r1(x + a)} ${r1(y - a)}l${r1(q)} ${r1(-q)}" fill="none" stroke="${tepi}" stroke-width="2" stroke-linejoin="round"/>`
+        + `<rect x="124" y="12" width="222" height="24" rx="12" fill="#fff" fill-opacity=".9"/><text x="235" y="29" text-anchor="middle" font-size="13" font-weight="700" fill="#17324a">tekanan di sini ${desimal(luar, 1)}\u00a0bar</text><rect x="${r1(jepit(x + a / 2 + q / 2 - 38, 200, 272))}" y="${r1(y - a - q - 30)}" width="76" height="22" rx="11" fill="#fff"/><text x="${r1(jepit(x + a / 2 + q / 2, 238, 310))}" y="${r1(y - a - q - 14)}" text-anchor="middle" font-size="14" font-weight="700" fill="#17324a">${tulis(Math.round(V))}\u00a0L</text>`
+        + gambar('tangki', 12, 88, 91, 164) + manometer(20, 0, .86, p.v, 200, 'bar') + `<path d="M63 86V98" stroke="#5b6472" stroke-width="5" stroke-linecap="round"/>` + `<text x="57" y="206" text-anchor="middle" font-size="15" font-weight="700" fill="#3b2a05">12\u00a0L</text>`;
+      angka(desimal(n, 0) + ' mol', desimal(menit, 0) + ' menit');
+      kata(d.v === 0 ? `Di permukaan, udara di tabung sekecil itu mengembang menjadi ${tulis(Math.round(V))} L.` : `Tekanan air memampatkan udaranya jadi ${desimal(V, 0)} L. Makin dalam, setiap tarikan napas berisi makin banyak molekul.`, menit === 60 && p.v === 200 || p.v === 200 && !d.v ? 'ok' : ''); lapor(isi, {p: p.v, d: d.v});
+    }
+    segar();
+  });
+  misi('selam', {penuh: k => k.p === 200 && k.d === 0, sejam: k => k.p === 200 && k.d === 10, hemat: k => k.p === 150 && k.d === 20});
 })();
