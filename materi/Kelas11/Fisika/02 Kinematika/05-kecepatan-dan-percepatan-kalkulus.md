@@ -38,11 +38,11 @@ misi: diam | Pilih bola, lalu cari saat bola itu berhenti sesaat
 
 ## Konsep dan contoh | Garis singgung dan turunan
 
-Saat selangnya mendekati nol, garis potong berubah menjadi **garis singgung**. Kemiringannya disebut **kecepatan sesaat**.
+Saat selangnya mendekati nol, garis potong berubah menjadi **garis singgung**. Kemiringannya, atau **gradiennya**, adalah **kecepatan sesaat**.
 
 :::rumus Kecepatan sesaat
 $$v = \lim_{\Delta t \to 0} \frac{\Delta x}{\Delta t} = \frac{dx}{dt}$$
-- $\frac{dx}{dt}$: turunan posisi terhadap waktu, dalam m/s
+- $\frac{dx}{dt}$: turunan fungsi posisi terhadap waktu, dalam m/s
 :::
 
 Untuk mobil di simulasi, $x = t^2$. Hasil baginya selalu berbentuk seperti ini:

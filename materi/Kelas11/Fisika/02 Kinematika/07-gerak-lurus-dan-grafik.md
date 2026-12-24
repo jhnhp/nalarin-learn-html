@@ -18,8 +18,8 @@ Kereta merah tiba di stasiun pukul 08.18. Kereta kuning datang dari kota yang ja
 - 08.00
 - * 08.06
 - 08.12
-terbukti: 60 km/jam berarti 1 km setiap menit, jadi 12 km perlu 12 menit.
-meleset: Kelajuannya 1 km setiap menit, jadi perjalanannya 12 menit. Kereta kuning berangkat pukul 08.06.
+terbukti: 60 km/jam berarti 1 km setiap menit, jadi 12 km perlu 12 menit.
+meleset: Kelajuannya 1 km setiap menit, jadi perjalanannya 12 menit. Kereta kuning berangkat pukul 08.06.
 :::
 
 ## Simulasi | Susun jadwalnya
@@ -33,7 +33,7 @@ misi: telat | Kereta kuning baru bisa berangkat di menit ke-9. Atur kelajuannya
 
 ## Konsep dan contoh | Kecepatan tetap, garis lurus
 
-Benda yang kecepatannya tetap menempuh jarak yang sama di setiap detik. Geraknya disebut **gerak lurus beraturan** (GLB).
+Benda yang kecepatannya tetap (konstan) menempuh jarak yang sama di setiap detik. Geraknya disebut **gerak lurus beraturan** (GLB).
 
 :::rumus GLB
 $$x = x_0 + vt$$

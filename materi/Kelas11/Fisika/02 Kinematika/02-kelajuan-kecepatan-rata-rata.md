@@ -42,7 +42,7 @@ $$\vec{v}_{\text{rata-rata}} = \frac{\Delta\vec{r}}{\Delta t}$$
 - $\Delta t$: selang waktunya (s)
 :::
 
-**Kelajuan** hanya punya besar. **Kecepatan** punya arah, yaitu arah perpindahannya. Mobil tadi pulang ke rumah, jadi perpindahannya nol, dan kecepatan rata-ratanya juga nol.
+**Kelajuan** adalah skalar. **Kecepatan** adalah vektor yang searah dengan perpindahannya. Mobil tadi pulang ke rumah, jadi perpindahannya nol, dan kecepatan rata-ratanya juga nol.
 
 :::svg gambar/kecepatan-rata.svg
 Panah kecepatan rata-rata searah dengan perpindahan, bukan dengan jalannya.
@@ -50,7 +50,7 @@ Panah kecepatan rata-rata searah dengan perpindahan, bukan dengan jalannya.
 
 :::bertahap
 ### Kurir di kota
-Seorang kurir berkendara 6 km ke utara, lalu 8 km ke timur, dalam 30 menit. Berapa kelajuan dan besar kecepatan rata-ratanya?
+Seorang kurir berkendara 6 km ke utara, lalu 8 km ke timur, dalam 30 menit. Berapa kelajuan dan besar kecepatan rata-ratanya?
 1. Waktunya $\frac{30}{60} = 0,5$ jam.
 2. Jaraknya $6 + 8 = 14$ km, jadi kelajuannya $\frac{14}{0,5} = 28$ km/jam.
 3. Perpindahannya $\sqrt{6^2 + 8^2} = 10$ km, jadi kecepatannya $\frac{10}{0,5} = 20$ km/jam.

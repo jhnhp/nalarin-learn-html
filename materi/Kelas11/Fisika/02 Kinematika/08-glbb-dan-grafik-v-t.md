@@ -39,8 +39,12 @@ misi: balik | Buat mobil berbalik arah dua kali
 
 Kalau kecepatannya berubah sama besar di setiap detik, geraknya disebut **gerak lurus berubah beraturan** (GLBB). Percepatannya tetap.
 
+:::svg gambar/pita-ketik.svg
+Pewaktu ketik (*ticker timer*) membuat titik di pita kertas setiap selang waktu yang sama.
+:::
+
 :::svg gambar/luas-vt.svg
-Kemiringan garisnya adalah percepatan. Luas yang diarsir adalah perpindahan.
+Kemiringan (gradien) garisnya adalah percepatan. Luas yang diarsir adalah perpindahan.
 :::
 
 :::rumus GLBB
@@ -57,7 +61,7 @@ Rumus kedua adalah luas persegi panjang ditambah luas segitiga di gambar tadi. R
 ### Bus menambah kecepatan
 Kecepatan bus naik dari 8 m/s menjadi 20 m/s dalam 6 s. Berapa percepatan dan perpindahannya?
 1. $a = \frac{20 - 8}{6} = 2$ m/s².
-2. $\Delta x = 8 \times 6 + \frac12 \times 2 \times 6^2 = 84$ m.
+2. $\Delta x = 8 \times 6 + \frac12 \times 2 \times 6^2$, yaitu $48 + 36 = 84$ m.
 ### Pesawat mendarat
 Pesawat menyentuh landasan dengan kecepatan 70 m/s, lalu berhenti setelah 1.225 m.
 1. Dari $0 = 70^2 + 2a \times 1.225$, perlambatannya [[2]] m/s².

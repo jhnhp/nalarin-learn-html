@@ -41,12 +41,13 @@ Uraikan dulu $v_0$ menjadi dua komponen. Setelah itu, gerak mendatarnya GLB dan 
 :::rumus Komponen kecepatannya
 $$v_x = v_0\cos\theta$$
 $$v_y = v_0\sin\theta - gt$$
-- $\theta$: sudut lemparan dari arah mendatar
+- $\theta$: sudut elevasi, diukur dari arah mendatar (horizontal)
 :::
 
 :::rumus Tinggi puncak dan jaraknya
 $$h = \frac{v_0^2\sin^2\theta}{2g}$$
 $$R = \frac{v_0^2\sin 2\theta}{g}$$
+- $h$: tinggi maksimum, $R$: jangkauan, yaitu jarak mendatar sampai mendarat (m)
 - Hanya berlaku kalau tempat mendaratnya **sama tinggi** dengan tempat melemparnya
 :::
 
@@ -67,7 +68,7 @@ jawab: 70
 satuan: °
 keliru: 160 | Sudut 160° mengarah ke belakang. Cari pasangan yang jumlahnya 90°.
 keliru: 25 | 25° adalah selisihnya dari 45°. Lebihkan 45° dengan selisih yang sama.
-bahas: Dua sudut yang jumlahnya 90° memberi jarak yang sama. $90^\circ - 20^\circ = 70^\circ$.
+bahas: Dua sudut yang berpenyiku, yaitu berjumlah 90°, memberi jarak yang sama. $90^\circ - 20^\circ = 70^\circ$.
 :::
 
 ## Di dunia nyata | Kenapa tidak selalu 45°?

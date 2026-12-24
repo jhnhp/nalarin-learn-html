@@ -49,9 +49,10 @@ $$v = \omega r$$
 - $T$: periode, waktu satu putaran (s)
 - $f$: frekuensi, banyak putaran tiap detik (Hz)
 - $\omega$: kecepatan sudut (rad/s), sama untuk semua titik
+- $v$: kelajuan linear (m/s), makin besar di tepi
 :::
 
-Kelajuannya tetap, tetapi arah kecepatannya terus berbelok. Karena itu benda yang berputar selalu dipercepat ke arah pusatnya.
+Pada gerak melingkar beraturan (GMB), kelajuannya tetap, tetapi arah kecepatannya terus berbelok. Karena itu benda yang berputar selalu dipercepat ke arah pusatnya.
 
 :::rumus Percepatan sentripetal
 $$a_s = \frac{v^2}{r}$$

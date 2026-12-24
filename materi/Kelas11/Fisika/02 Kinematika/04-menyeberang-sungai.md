@@ -11,7 +11,7 @@ skrip: kinematika
 
 ![Perahu bermotor menjauh dari dermaga di dekat kita. Haluannya lurus ke seberang, tetapi letaknya sudah jauh di kanan dermaga tujuan](gambar/menyeberang.webp)
 
-Haluan perahu ini lurus ke dermaga seberang, tetapi arus sungai terus membawanya ke samping.
+Haluan (moncong) perahu ini lurus ke dermaga seberang, tetapi arus sungai terus membawanya ke samping.
 
 :::tebak arus-deras
 Lain hari arusnya lebih deras. Haluan dan kelajuan perahunya sama seperti tadi. Waktu menyeberangnya …

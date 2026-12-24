@@ -57,7 +57,7 @@ Ke samping, jaraknya selalu sama. Ke bawah, jaraknya bertambah seperti benda jat
 $$x = v_0t$$
 $$y = \tfrac12 gt^2$$
 $$v = \sqrt{v_x^2 + v_y^2}$$
-- $x$: jarak mendatar, $y$: jarak jatuhnya (m)
+- $x$: jarak mendatar atau horizontal, $y$: jarak jatuhnya (m)
 - $v_x = v_0$ tetap, sedangkan $v_y = gt$ bertambah
 :::
 

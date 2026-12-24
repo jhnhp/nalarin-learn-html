@@ -17,7 +17,7 @@ Kakak beradik ini melangkah sama cepat. Adiknya berjalan di lantai, kakaknya di 
 Jadi, siapa yang berjalan lebih cepat?
 :::
 
-Terhadap ban di bawah kakinya, si kakak berjalan biasa saja. Terhadap lantai, ia lebih cepat. Kecepatan selalu bergantung pada **pengamatnya**.
+Terhadap ban di bawah kakinya, si kakak berjalan biasa saja. Terhadap lantai, ia lebih cepat. Jadi kecepatan itu **relatif**, bergantung pada kerangka acuan pengamatnya.
 
 ## Tebak dulu | Kereta sebelah
 

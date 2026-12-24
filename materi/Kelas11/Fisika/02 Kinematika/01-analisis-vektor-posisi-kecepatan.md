@@ -20,7 +20,7 @@ Sebelah kanannya siapa?
 Kananmu bisa jadi kiri bagi pengemudi. Kalian butuh patokan yang sama, misalnya kios merah itu.
 
 :::definisi Titik acuan
-Patokan untuk menyatakan posisi. Benda **bergerak** kalau posisinya berubah terhadap titik acuan. Penumpang bus diam terhadap kursinya, tetapi bergerak terhadap halte.
+Patokan untuk menyatakan posisi, disebut juga **kerangka acuan**. Benda **bergerak** kalau posisinya berubah terhadap patokan itu. Penumpang bus diam terhadap kursinya, tetapi bergerak terhadap halte.
 :::
 
 ## Tebak dulu | Patokannya diganti

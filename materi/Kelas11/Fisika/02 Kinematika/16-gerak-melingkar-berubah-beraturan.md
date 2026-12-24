@@ -32,7 +32,7 @@ misi: empat | Gandakan kecepatan awalnya, tanpa mengubah perlambatannya
 
 ## Konsep dan contoh | Rumus lama, huruf baru
 
-Semua rumus [GLBB](#glbb-dan-grafik-v-t) tetap berlaku. Yang berganti hanya hurufnya.
+Geraknya disebut **gerak melingkar berubah beraturan** (GMBB). Semua rumus [GLBB](#glbb-dan-grafik-v-t) tetap berlaku, hanya hurufnya yang berganti.
 
 | Gerak lurus | Gerak melingkar |
 |---|---|

@@ -33,10 +33,10 @@ misi: cepat | Buat rodanya berputar 240 rpm
 ## Konsep dan contoh | Apa yang sama?
 
 :::svg gambar/hubungan-roda.svg
-Lewat rantai atau bersentuhan, tepinya sama kencang. Kalau sepusat, putarannya yang sama.
+Lewat rantai atau bersinggungan tanpa selip, tepinya sama kencang. Kalau sepusat, putarannya yang sama.
 :::
 
-:::rumus Dirantai atau bersentuhan
+:::rumus Dirantai atau bersinggungan
 $$v_1 = v_2$$
 $$\omega_1 r_1 = \omega_2 r_2$$
 :::
@@ -52,8 +52,8 @@ Gir depan berjari-jari 10 cm berputar 6 rad/s. Jari-jari gir belakangnya 4 cm.
 1. Kelajuan rantainya $6 \times 10 = 60$ cm/s.
 2. Tepi gir belakang juga bergerak 60 cm/s.
 3. Kecepatan sudutnya $\frac{60}{4} = 15$ rad/s.
-### Roda yang bersentuhan
-Roda berjari-jari 20 cm berputar 4 rad/s searah jarum jam. Tepinya menyentuh roda berjari-jari 8 cm.
+### Roda yang bersinggungan
+Roda berjari-jari 20 cm berputar 4 rad/s searah jarum jam. Tepinya menyinggung roda berjari-jari 8 cm.
 1. Kelajuan tepinya $4 \times 20 =$ [[80]] cm/s.
 2. Kecepatan sudut roda kecil $\frac{80}{8} =$ [[10]] rad/s.
 3. Roda kecil berputar [[berlawanan|berlawanan arah]] jarum jam.
