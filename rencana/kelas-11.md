@@ -17,7 +17,7 @@ Keempat bab dikerjakan bersamaan di cloud. Setiap sesi hanya mengubah folder bab
 
 Ganti ☐ menjadi ☑ saat babnya lolos semua pemeriksaan, isi banyak pelajarannya, dan tulis ✔ di belakang judulnya setelah masuk `main`.
 
-Gambar dipasang sebagai pratinjau dulu (`"jadi": false`). Render penuh keempat bab dikumpulkan dalam satu runtime Google Colab.
+Ke-93 gambarnya sudah dirender penuh di Google Colab pada 24 Desember 2026 (`"jadi": true` di keempat daftar). Tidak ada lagi yang masih pratinjau.
 
 ## Fisika
 
