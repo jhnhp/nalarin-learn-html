@@ -139,4 +139,72 @@
     tandai(0); gambar();
   });
   misi('sapi', {maju: k => Math.abs(k.a - 1) < 1e-9, tetap: k => k.cukup && !k.a && k.P > 0, tali: k => k.cukup && Math.abs(k.T - 500) < 1e-6 && k.P > 0});
+
+  /* ---------- 5. lemari didorong sampai bergeser; lantainya yang digulung, bukan lemarinya ---------- */
+  buat('lemari', isi => {
+    const N = 400, LANTAI = [['Ubin', .4, .3, 'ubin'], ['Karpet', .6, .5, 'karpet'], ['Ubin basah', .2, .1, 'ubin-basah']], DASAR = 134, K = .24; let n = 0, gerak = false, v = 0, jauh = 0, henti = () => {}, puncak = 0;
+    const tandai = segmen(isi, 'Lantai', LANTAI.map(x => x[0]), i => { n = i; mulai(); });
+    const s = bidang(isi, 326, 'Orang mendorong lemari, dan grafik gaya gesek terhadap dorongannya. Angkanya ada di bawah gambar.'); s.style.marginTop = '12px';
+    const g = grafik(48, 206, 296, 84, [0, 300, 100], [0, 240, 80], 'gaya gesek (N)', 'dorongan (N)');
+    const [dasar, atas] = lapis(s, `${LANTAI.map(x => `<g class="lantai">${[0, 360].map(q => `<image href="${GAMBAR}${x[3]}.webp" x="${q}" y="${DASAR - 17}" width="360.5" height="34"/>`).join('')}</g>`).join('')}<image href="${GAMBAR}dorong-lemari.webp" x="80" y="${DASAR - 104}" width="180" height="110"/>${g.html}`), lantai = [...dasar.querySelectorAll('.lantai')];
+    const kot = el('<div class="geser"></div>'); isi.appendChild(kot); const f = geser(kot, 'Dorongan', [0, 300, 10, 0], q => satuan(q, 'N'), ubah);
+    const isiAngka = hasil(isi, ['Gaya gesek', 'Lemari']), kabar = el('<div class="kabar" aria-live="polite"></div>'); isi.appendChild(kabar);
+    function mulai(){ henti(); f.v = 0; gerak = false; v = jauh = puncak = 0; gambar(); lapor(isi, {}); }
+    function ubah(){
+      const [, ms, mk] = LANTAI[n], F = f.v, a = () => (F - mk * N) / 40; henti();
+      if(!gerak && F > ms * N + 1e-9){ gerak = true; v = .3; }
+      if(!gerak) puncak = F / (ms * N);
+      if(gerak){
+        let lalu = 0; henti = gerakkan(14, w => {
+          const dt = w - lalu; lalu = w; v = Math.max(0, Math.min(2.4, v + a() * dt)); jauh += v * dt * 60;
+          if(!v && a() < 0){ gerak = false; henti(); puncak = F / (ms * N); } gambar();
+        });
+      }
+      gambar(); lapor(isi, {n, gerak, F, tetap: gerak && Math.abs(F - mk * N) < 1e-9, batas: !gerak && Math.abs(F - ms * N) < 1e-9});
+    }
+    function gambar(){
+      const [, ms, mk] = LANTAI[n], F = f.v, S = ms * N, D = mk * N, G = gerak ? D : F; let o = '';
+      lantai.forEach((e, i) => { e.style.display = i === n ? '' : 'none'; if(i === n) e.setAttribute('transform', `translate(${(-(jauh % 45)).toFixed(1)} 0)`); });
+      if(F) o += panahTepi(181, DASAR - 62, 181 + F * K, DASAR - 62, BIRU, 6);
+      if(G) o += panahTepi(238, DASAR + 26, 238 - G * K, DASAR + 26, JINGGA, 6) + teks(248, DASAR + 31, `gesekan ${satuan(G, 'N')}`, tebal);
+      if(F) o += teks(266, DASAR - 57, `dorong ${satuan(F, 'N')}`, tebal);
+      // garis yang sudah ditemukan: naik sampai puncaknya, lalu turun ke gesek kinetis
+      const batas = gerak ? S : Math.min(1, puncak) * S; o += jalur(g, [[0, 0], [batas, batas]], JINGGA, 3.5);
+      if(gerak) o += jalur(g, [[S, S], [S, D]], JINGGA, 2) + jalur(g, [[Math.min(F, S), D], [Math.max(F, S), D]], JINGGA, 3.5) + teks(g.X(S) - 8, g.Y(S) - 3, `puncak ${satuan(S, 'N')}`, tebal + ' text-anchor="end"');
+      o += `<circle cx="${g.X(F).toFixed(1)}" cy="${g.Y(G).toFixed(1)}" r="6" fill="${JINGGA}" stroke="var(--surface)" stroke-width="2.5"/>`;
+      atas.innerHTML = o; isiAngka(satuan(G, 'N'), gerak ? 'bergeser' : 'diam');
+      kabar.innerHTML = !F && !gerak ? 'Belum didorong, jadi belum ada gesekan.' : gerak ? `Gesekannya turun menjadi <b>${satuan(D, 'N')}</b>, berapa pun doronganmu. ${F > D ? 'Lemari makin cepat.' : F === D ? '<b>Kecepatannya tetap.</b>' : 'Lemari melambat.'}` : F === S ? `<b>Tepat di batasnya.</b> ${satuan(S, 'N')} adalah gesek statis terbesar di sini.` : `Lemari diam. Gesekannya ikut naik: <b>${satuan(F, 'N')}</b>, sama dengan doronganmu.`;
+    }
+    tandai(0); gambar();
+  });
+  misi('lemari', {puncak: k => k.n === 0 && k.batas, tetap: k => k.tetap, karpet: k => k.n === 1 && k.gerak});
+
+  /* ---------- 6. papan yang dimiringkan pelan-pelan ---------- */
+  buat('papan', isi => {
+    const JENIS = [['Kayu', .5, .3, 'kayu'], ['Karet', .8, .6, 'karet'], ['Es', .1, .05, 'es']], G = 10, PX = 34, PY = 226, PANJANG = 290, AWAL = 205, JAUH = 171; let n = 0, m = 2, henti = () => {}, turunnya = 0;
+    const tandai = segmen(isi, 'Permukaan papan', JENIS.map(x => x[0]), i => { n = i; ubah(); }), tandai2 = segmen(isi, 'Massa kotak', ['2\u00a0kg', '8\u00a0kg'], i => { m = i ? 8 : 2; ubah(); }); isi.lastElementChild.style.marginTop = '8px';
+    const s = bidang(isi, 246, 'Kotak di atas papan yang dimiringkan, dengan panah gaya sepanjang papan. Angkanya ada di bawah gambar.'); s.style.marginTop = '12px';
+    const [dasar, atas] = lapis(s, `<path d="M8 ${PY + 9}H352" stroke="var(--line)" stroke-width="2"/><path class="tiang" stroke="var(--muted)" stroke-width="5" stroke-linecap="round"/><g class="miring">${JENIS.map(x => `<image class="p" href="${GAMBAR}papan-${x[3]}.webp" x="0" y="-1.5" width="300" height="14"/>`).join('')}<image class="kotak" href="${GAMBAR}peti.webp"/></g>`), miring = dasar.querySelector('.miring'), papan = [...dasar.querySelectorAll('.p')], kotak = dasar.querySelector('.kotak'), tiang = dasar.querySelector('.tiang');
+    const kot = el('<div class="geser"></div>'); isi.appendChild(kot); const q = geser(kot, 'Kemiringan', [0, 50, 1, 10], v => v + '°', ubah);
+    const isiAngka = hasil(isi, ['Tarikan turun', 'Batas gesekan']), kabar = el('<div class="kabar" aria-live="polite"></div>'); isi.appendChild(kabar);
+    const hitung = () => { const r = q.v * Math.PI / 180, turun = m * G * Math.sin(r), batas = JENIS[n][1] * m * G * Math.cos(r), lepas = turun > batas, a = lepas ? G * (Math.sin(r) - JENIS[n][2] * Math.cos(r)) : 0; return {turun, batas, lepas, a}; };
+    function ubah(){
+      henti(); turunnya = 0; const h = hitung(); gambar(); lapor(isi, {n, m, q: q.v, ...h});
+      if(h.lepas) henti = gerakkan(Math.min(6, Math.sqrt(2 * JAUH / 40 / h.a)) + .6, w => { turunnya = Math.min(JAUH, h.a * w * w / 2 * 40); gambar(); }, () => { turunnya = 0; gambar(); });   // setelah sampai di bawah, kotaknya kembali ke atas
+    }
+    function gambar(){
+      const {turun, batas, lepas, a} = hitung(), r = q.v * Math.PI / 180, c = Math.cos(r), d = Math.sin(r), u = m === 2 ? 34 : 52, x = AWAL - turunnya; let o = '';
+      miring.setAttribute('transform', `translate(${PX} ${PY}) rotate(${-q.v})`); papan.forEach((e, i) => { e.style.display = i === n ? '' : 'none'; });
+      for(const [k, v] of [['x', x - u / 2 * 1.087], ['y', -u * 1.065], ['width', u * 1.087], ['height', u * 1.087]]) kotak.setAttribute(k, v.toFixed(1));
+      const ux = PX + (PANJANG - 6) * c, uy = PY - (PANJANG - 6) * d + 8 * c; tiang.setAttribute('d', q.v > 3 ? `M${ux.toFixed(1)} ${(uy + 4).toFixed(1)}V${PY + 9}` : '');
+      const T = (p, h) => [PX + p * c - h * d, PY - p * d - h * c], k = m === 2 ? 3.4 : .95, f = lepas ? JENIS[n][2] * m * G * c : turun, sepanjang = (p, h, L, w) => { const [x1, y1] = T(p, h), [x2, y2] = T(p + L, h); return panahTepi(x1, y1, x2, y2, w, 5.5); };
+      if(turun && turunnya < 60) o += sepanjang(x - u / 2 - 2, u * .62, -turun * k, BIRU) + sepanjang(x + u / 2 + 2, 8, f * k, JINGGA);
+      o += `<path d="M${PX + 46} ${PY}A46 46 0 0 0 ${(PX + 46 * c).toFixed(1)} ${(PY - 46 * d).toFixed(1)}" fill="none" stroke="var(--ink)" stroke-width="1.6"/>` + (q.v > 5 ? teks(PX + 54, PY - Math.min(22, q.v * .42) + 3, q.v + '°', tebal) : '');
+      o += tanda(12, 20, BIRU, 'tarikan turun') + tanda(12, 40, JINGGA, 'gesekan');
+      atas.innerHTML = o; isiAngka(satuan(turun, 'N', 1), satuan(batas, 'N', 1));
+      kabar.innerHTML = !q.v ? 'Papannya masih mendatar.' : lepas ? `<b>Meluncur!</b> Tarikan turunnya melebihi batas gesekan. Percepatannya <b>${satuan(a, 'm/s²', 1)}</b>.` : batas - turun < .035 * m * G ? '<b>Hampir meluncur.</b> Tarikan turunnya mendekati batas gesekan.' : 'Masih diam. Gesekannya sama besar dengan tarikan turunnya.';
+    }
+    tandai(0); tandai2(0); gambar();
+  });
+  misi('papan', {batas: k => k.n === 0 && k.m === 2 && k.q === 26, massa: k => k.n === 0 && k.m === 8 && k.q === 26, licin: k => k.a > 6});
 })();
