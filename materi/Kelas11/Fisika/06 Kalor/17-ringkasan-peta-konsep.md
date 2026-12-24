@@ -96,7 +96,7 @@ Pembahasan: Kalornya sama, jadi $C_A \times 20 = C_B \times 50$. Artinya $C_A : 
 :::
 
 :::cek
-Pemanas celup 420 W dipakai selama 5 menit di dalam 2 kg air bersuhu 22 °C. Semua kalornya diserap air. Suhu akhirnya …
+Pemanas celup 420 W dipakai selama 5 menit di dalam 2 kg air bersuhu 22 °C. Semua kalornya diserap air. Suhu akhirnya …
 
 - [ ] 15 °C
 - [ ] 22,25 °C
@@ -122,8 +122,8 @@ Pembahasan: Air bisa melepas $0{,}5 \times 4.200 \times 60 = 126.000$ J. Untuk m
 :::cek
 Jendela sebuah rumah diganti. Kacanya dua kali lebih tebal, dan luasnya tinggal setengah. Bahan dan beda suhunya tetap. Laju kalornya menjadi … semula.
 
-- [ ] 4 kali
-- [ ] 1 kali
+- [ ] 4 kali
+- [ ] 1 kali
 - [ ] $\frac{1}{2}$ kali
 - [x] $\frac{1}{4}$ kali
 
@@ -146,10 +146,10 @@ Pembahasan: $2 \times \frac{1}{2} = 1$, jadi pertambahan panjangnya sama.
 :::cek
 Emisivitas kawat lampu P dan Q sama. Luas permukaan kawat P setengah kawat Q, tetapi suhu mutlaknya dua kali. Daya pancar P adalah … daya pancar Q.
 
-- [x] 8 kali
-- [ ] 4 kali
-- [ ] 1 kali
-- [ ] 16 kali
+- [x] 8 kali
+- [ ] 4 kali
+- [ ] 1 kali
+- [ ] 16 kali
 
 Petunjuk: Daya pancar sebanding dengan $AT^4$.
 Pembahasan: $\frac{1}{2} \times 2^4 = 8$.
@@ -168,12 +168,12 @@ Pembahasan: Di Bumi, udara panas naik karena udara dingin di sekitarnya lebih be
 :::
 
 :::cek
-Pancaran bintang P paling kuat di 750 nm, sedangkan bintang Q di 500 nm. Suhu mutlak Q adalah … suhu mutlak P.
+Pancaran bintang P paling kuat di 750 nm, sedangkan bintang Q di 500 nm. Suhu mutlak Q adalah … suhu mutlak P.
 
 - [ ] $\frac{2}{3}$ kali
-- [x] 1,5 kali
-- [ ] 2,25 kali
-- [ ] 5 kali
+- [x] 1,5 kali
+- [ ] 2,25 kali
+- [ ] 5 kali
 
 Petunjuk: Hasil kali panjang gelombang puncak dan suhu mutlak selalu tetap.
 Pembahasan: $\frac{T_Q}{T_P} = \frac{750}{500} = 1{,}5$.

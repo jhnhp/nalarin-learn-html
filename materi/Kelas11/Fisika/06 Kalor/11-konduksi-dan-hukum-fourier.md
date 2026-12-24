@@ -33,7 +33,7 @@ meleset: Es di piring aluminium habis lebih dulu. Aluminium mengalirkan kalor ja
 :::alat mentega Manik mana yang jatuh dulu?
 Mentega meleleh pada 35 °C. Keempat batangnya sama besar.
 misi: dulu | Cari waktu saat semua manik tembaga sudah jatuh, tetapi aluminium belum
-misi: lama | Lihat keadaannya setelah 20 menit
+misi: lama | Lihat keadaannya setelah 20 menit
 :::
 
 ## Konsep dan contoh | Getaran yang diteruskan
@@ -43,7 +43,7 @@ Perpindahan kalor **tanpa perpindahan zatnya**. Partikel yang panas bergetar kua
 :::
 
 :::svg gambar/konduktivitas.svg
-**Konduktivitas termal** $k$, dalam W/m·°C. Dari satu garis ke garis berikutnya, nilainya 10 kali lebih besar.
+**Konduktivitas termal** $k$, dalam W/m·°C. Dari satu garis ke garis berikutnya, nilainya 10 kali lebih besar.
 :::
 
 :::alat dinding Tahan panas dari luar
@@ -80,7 +80,7 @@ bahas: $\Delta T = \frac{HL}{kA} = \frac{2.050 \times 0{,}003}{205 \times 0{,}03
 Kalau laju kalornya sudah diketahui, kalikan dengan waktu untuk mendapat jumlah kalornya.
 
 :::contoh Berapa es yang mencair?
-Dinding kotak gabus ($k = 0{,}04$) luasnya 1,2 m² dan tebalnya 5 cm. Di luar 28 °C, di dalamnya es 0 °C. Berapa es yang mencair selama 10 jam? Kalor lebur es 336.000 J/kg.
+Dinding kotak gabus ($k = 0{,}04$) luasnya 1,2 m² dan tebalnya 5 cm. Di luar 28 °C, di dalamnya es 0 °C. Berapa es yang mencair selama 10 jam? Kalor lebur es 336.000 J/kg.
 1. $H = 0{,}04 \times 1{,}2 \times \frac{28}{0{,}05} = 26{,}88$ W.
 2. Waktunya 36.000 s, jadi $Q = 26{,}88 \times 36.000 = 967.680$ J.
 3. $m = \frac{967.680}{336.000} = 2{,}88$ kg.

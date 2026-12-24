@@ -30,7 +30,7 @@ meleset: Esnya tahan lama. Termos tidak menghasilkan panas. Termos hanya mempers
 ## Simulasi | Rakit termosmu
 
 :::alat termos Tutup jalan kalornya satu per satu
-Isinya setengah liter air. Ruangannya 28 °C, dan setiap kurva dihitung untuk 6 jam.
+Isinya setengah liter air. Ruangannya 28 °C, dan setiap kurva dihitung untuk 6 jam.
 misi: panas | Jaga air panasnya di atas 70 °C selama 6&nbsp;jam
 misi: dua | Jaga di atas 50 °C selama 6&nbsp;jam dengan dua pelindung saja
 misi: dingin | Jaga air esnya di bawah 12 °C selama 6&nbsp;jam
@@ -52,7 +52,7 @@ Teko terbuka berisi 0,6 kg air. Dalam 30 menit, suhunya turun dari 90 °C menja
 1. $Q = 0{,}6 \times 4.200 \times 18 = 45.360$ J.
 2. $P = \frac{45.360}{1.800} = 25{,}2$ W.
 ### Termos
-Air yang sama di dalam termos hanya turun 5 °C dalam 2 jam.
+Air yang sama di dalam termos hanya turun 5 °C dalam 2 jam.
 1. $Q = 0{,}6 \times 4.200 \times 5 =$ [[12.600|12600]] J.
 2. $P = \frac{12.600}{7.200} =$ [[1,75]] W, kurang dari sepersepuluhnya.
 ### Kotak vaksin
@@ -62,7 +62,7 @@ satuan: jam
 keliru: 36000 | Itu dalam detik. Bagi dengan 3.600.
 keliru: 36.000 | Itu dalam detik. Bagi dengan 3.600.
 keliru: 600 | Itu dalam menit. Bagi dengan 60.
-bahas: $t = \frac{1{,}5 \times 336.000}{14} = 36.000$ s, yaitu 10 jam.
+bahas: $t = \frac{1{,}5 \times 336.000}{14} = 36.000$ s, yaitu 10 jam.
 :::
 
 Bumi juga punya penahan kalor, yaitu gas di atmosfernya.

@@ -58,15 +58,15 @@ misi: dasar | Bekukan seluruh danau berisi zat biasa
 
 :::bertahap
 ### Minyak goreng
-Minyak goreng 20 °C bermassa jenis 920 kg/m³ dan $\gamma = 7 \times 10^{-4}$&nbsp;/°C. Berapa massa jenisnya di 170 °C?
+Minyak goreng 20 °C bermassa jenis 920 kg/m³ dan $\gamma = 7 \times 10^{-4}\text{ /°C}$. Berapa massa jenisnya di 170 °C?
 1. $\gamma \, \Delta T = 7 \times 10^{-4} \times 150 = 0{,}105$.
 2. $\rho = \frac{920}{1 + 0{,}105} \approx 833$ kg/m³.
 ### Alkohol
-Alkohol 20 °C bermassa jenis 790 kg/m³ dan $\gamma = 1{,}1 \times 10^{-3}$&nbsp;/°C. Berapa massa jenisnya di 60 °C?
+Alkohol 20 °C bermassa jenis 790 kg/m³ dan $\gamma = 1{,}1 \times 10^{-3}\text{ /°C}$. Berapa massa jenisnya di 60 °C?
 1. $1 + 1{,}1 \times 10^{-3} \times 40 =$ [[1,044]].
 2. $\rho = \frac{790}{1{,}044} \approx$ [[757]] kg/m³.
 ### Udara di dalam balon
-Udara 27 °C bermassa jenis 1,2 kg/m³. Di dalam balon udara, udara itu dipanaskan sampai 102 °C. Koefisien muainya $\frac{1}{300}$ per °C. Berapa massa jenisnya sekarang?
+Udara 27 °C bermassa jenis 1,2 kg/m³. Di dalam balon udara, udara itu dipanaskan sampai 102 °C. Koefisien muainya $\frac{1}{300}$ per °C. Berapa massa jenisnya sekarang?
 jawab: 0,96
 satuan: kg/m³
 keliru: 1,5 | Udara yang memuai menjadi lebih ringan, jadi angkanya harus turun.
@@ -112,7 +112,7 @@ Pembahasan: Air 4 °C paling padat, jadi berkumpul di dasar. Air yang lebih ding
 :::
 
 :::cek
-Massa jenis suatu minyak 900 kg/m³ pada 25 °C, dan $\gamma = 8 \times 10^{-4}$&nbsp;/°C. Pada 150 °C, massa jenisnya sekitar …
+Massa jenis suatu minyak 900 kg/m³ pada 25 °C, dan $\gamma = 8 \times 10^{-4}\text{ /°C}$. Pada 150 °C, massa jenisnya sekitar …
 
 - [x] 818 kg/m³
 - [ ] 900 kg/m³

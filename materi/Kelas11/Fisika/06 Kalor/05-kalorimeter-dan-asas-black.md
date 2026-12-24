@@ -33,7 +33,7 @@ meleset: Suhu akhirnya hanya sekitar 25,8 °C, karena air jauh lebih susah panas
 :::alat campur Tuang air panas ke air dingin
 Lebar kotak mengikuti massa air, dan tingginya mengikuti perubahan suhunya. Jadi luas kotak menunjukkan kalornya.
 misi: tengah | Buat suhu akhir tepat di tengah kedua suhu awal
-misi: tiga | Buat air dingin naik 3 kali lebih banyak daripada air panas turun
+misi: tiga | Buat air dingin naik 3 kali lebih banyak daripada air panas turun
 misi: mandi | Siapkan air 40 °C untuk mandi
 :::
 
@@ -71,7 +71,7 @@ Besi 0,6 kg bersuhu 200 °C dicelupkan ke 0,9 kg air bersuhu 20 °C. Berapa suhu
 3. Samakan, lalu kumpulkan $T$: $4.050T = 54.000 + 75.600$.
 4. $T = \frac{129.600}{4.050} = 32$, jadi 32 °C.
 ### Wadahnya ikut dihitung
-Kaca 0,5 kg bersuhu 90 °C dimasukkan ke 0,2 kg air di kalorimeter berkapasitas kalor 210 J/°C. Air dan wadahnya 27 °C. Berapa suhu akhirnya?
+Kaca 0,5 kg bersuhu 90 °C dimasukkan ke 0,2 kg air di kalorimeter berkapasitas kalor 210 J/⁠°C. Air dan wadahnya 27 °C. Berapa suhu akhirnya?
 1. Kapasitas kalor kaca $0{,}5 \times 840 = 420$ J/°C.
 2. Kapasitas kalor air dan wadah $840 + 210 =$ [[1.050]] J/°C.
 3. Dari $420(90 - T) = 1.050(T - 27)$, didapat $T =$ [[45]] °C.
@@ -81,11 +81,11 @@ jawab: 450
 satuan: J/kg·°C
 keliru: 157,5 | Itu kapasitas kalornya. Bagi lagi dengan massanya.
 keliru: 348,4 | Pakai penurunan suhu logam, bukan suhu awalnya.
-bahas: Air menerima $0{,}3 \times 4.200 \times 15 = 18.900$ J. Logam turun 120 °C, jadi $c = \frac{18.900}{0{,}35 \times 120} = 450$ J/kg·°C.
+bahas: Air menerima $0{,}3 \times 4.200 \times 15 = 18.900$ J. Logam turun 120 °C, jadi $c = \frac{18.900}{0{,}35 \times 120} = 450$, yaitu 450 J/kg·°C.
 :::
 
 :::contoh Energi sebutir kacang
-Kacang 1,5 g dibakar habis di dalam kalorimeter yang berisi 1 kg air. Kapasitas kalor wadahnya 800 J/°C, dan suhunya naik 7,5 °C. Berapa energi setiap gram kacangnya?
+Kacang 1,5 g dibakar habis di dalam kalorimeter yang berisi 1 kg air. Kapasitas kalor wadahnya 800 J/⁠°C, dan suhunya naik 7,5 °C. Berapa energi setiap gram kacangnya?
 
 1. Kapasitas kalor air dan wadah $1 \times 4.200 + 800 = 5.000$ J/°C.
 2. Kalor yang diterima $5.000 \times 7{,}5 = 37.500$ J.
@@ -98,7 +98,7 @@ Jawaban: 25.000 J, atau 25 kJ
 ### Suhu akhir dirata-ratakan
 salah: Suhu akhir selalu tepat di tengah kedua suhu awal
 benar: Tepat di tengah hanya kalau kapasitas kalornya sama
-Kapasitas kalor 200 g besi hanya 90 J/°C, sedangkan 200 g air 840 J/°C. Suhu akhirnya tertarik ke air.
+Kapasitas kalor 200 g besi hanya 90 J/⁠°C, sedangkan 200 g air 840 J/⁠°C. Suhu akhirnya tertarik ke air.
 :::
 
 ## Di dunia nyata | Air sebagai penyerap panas
@@ -122,8 +122,8 @@ Air 300 g bersuhu 70 °C dicampur dengan 100 g air bersuhu 10 °C. Suhu akhirnya
 - [x] 55 °C
 - [ ] 60 °C
 
-Petunjuk: Air panasnya 3 kali lebih banyak. Suhu akhirnya lebih dekat ke mana?
-Pembahasan: $\frac{300 \times 70 + 100 \times 10}{400} = 55$, jadi 55 °C. Air dingin naik 45 °C, 3 kali turunnya air panas.
+Petunjuk: Air panasnya 3 kali lebih banyak. Suhu akhirnya lebih dekat ke mana?
+Pembahasan: $\frac{300 \times 70 + 100 \times 10}{400} = 55$, jadi 55 °C. Air dingin naik 45 °C, 3 kali turunnya air panas.
 :::
 
 :::cek

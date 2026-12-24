@@ -99,7 +99,7 @@ bahas: Bagian yang dilalui $\frac{33 - 5}{85 - 5} = \frac{28}{80} = 0{,}35$, jad
 :::jebakan
 ### Kenaikan suhu ikut ditambah 32
 salah: 10 °C sama dengan 50&nbsp;°F, jadi naik 10 °C berarti naik 50&nbsp;°F
-benar: Naik 10 °C berarti naik $\frac95 \times 10 = 18$&nbsp;°F
+benar: Naik 10 °C berarti naik 18&nbsp;°F, karena $\frac95 \times 10 = 18$
 Angka 32 hanya menggeser titik awalnya. Dalam kelvin, naik 10 °C sama dengan naik 10 K.
 :::
 

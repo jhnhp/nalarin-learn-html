@@ -34,7 +34,7 @@ meleset: Perak, naik sekitar 39 °C. Besi hanya naik 20 °C, dan kayu 5 °C.
 Semua bahan mulai dari 25 °C. Ukuran gambarnya mengikuti massa, bukan volume.
 misi: dua | Buat kenaikan suhu yang satu tepat dua kali yang lain
 misi: imbang | Buat dua bahan yang berbeda naik sama banyak
-misi: kapas | Susun benda berkapasitas kalor 1.800 J/°C
+misi: kapas | Susun benda berkapasitas kalor 1.800 J/⁠°C
 :::
 
 ## Konsep dan contoh | Milik bahan dan milik benda
@@ -60,7 +60,7 @@ $$C = m \, c$$
 
 $$Q = C \, \Delta T$$
 
-**Kapasitas kalor** $C$ (J/°C) adalah kalor yang membuat seluruh benda naik 1 °C.
+**Kapasitas kalor** $C$ (J/⁠°C) adalah kalor yang membuat seluruh benda naik 1 °C.
 :::
 
 Kalor jenis milik **bahan**, kapasitas kalor milik **benda**. Paku dan jangkar besi kalor jenisnya sama, tetapi kapasitas kalornya jauh berbeda.
@@ -132,11 +132,11 @@ Pembahasan: $(0{,}25 \times 840 + 0{,}2 \times 4.200) \times 50 = 1.050 \times 5
 :::cek
 Dua cairan bermassa sama dipanaskan dengan pemanas yang sama. Saat cairan A naik 60 °C, cairan B baru naik 20 °C. Kalor jenis A …
 
-- [ ] 3 kali kalor jenis B
+- [ ] 3 kali kalor jenis B
 - [ ] sama dengan kalor jenis B
 - [ ] 40 J/kg·°C lebih besar
 - [x] sepertiga kalor jenis B
 
 Petunjuk: Kalor dan massanya sama. Yang mana lebih mudah naik suhunya?
-Pembahasan: $c = \frac{Q}{m \, \Delta T}$. Kenaikan suhu A 3 kali lebih besar, jadi kalor jenisnya sepertiga.
+Pembahasan: $c = \frac{Q}{m \, \Delta T}$. Kenaikan suhu A 3 kali lebih besar, jadi kalor jenisnya sepertiga.
 :::

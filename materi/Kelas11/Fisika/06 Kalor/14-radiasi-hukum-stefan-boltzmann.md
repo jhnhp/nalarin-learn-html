@@ -20,20 +20,20 @@ Kalornya sampai ke tangan lewat apa?
 ## Tebak dulu | Tiga kali lebih panas
 
 :::tebak tigakali
-Suhu mutlak sebuah bola besi dijadikan 3 kali semula. Kalor yang dipancarkannya tiap detik menjadi …
-- 3 kali semula
-- 12 kali semula
-- * 81 kali semula
+Suhu mutlak sebuah bola besi dijadikan 3 kali semula. Kalor yang dipancarkannya tiap detik menjadi …
+- 3 kali semula
+- 12 kali semula
+- * 81 kali semula
 terbukti: Dayanya mengikuti pangkat empat suhu mutlak: $3 \times 3 \times 3 \times 3 = 81$.
-meleset: Jauh lebih besar, yaitu 81 kali. Dayanya mengikuti pangkat empat suhu mutlak: $3 \times 3 \times 3 \times 3$.
+meleset: Jauh lebih besar, yaitu 81 kali. Dayanya mengikuti pangkat empat suhu mutlak: $3 \times 3 \times 3 \times 3$.
 :::
 
 ## Simulasi | Dua bola di ruang hampa
 
 :::alat pancar Bola B melawan bola A
 Bola A tetap: jari-jarinya 2 cm dan emisivitasnya&nbsp;1. Gelombang di sekelilingnya menggambarkan radiasi.
-misi: suhu | Jadikan daya B 16 kali daya A dengan mengubah suhunya saja
-misi: besar | Jadikan daya B 16 kali daya A dengan mengubah jari-jarinya saja
+misi: suhu | Jadikan daya B 16 kali daya A dengan mengubah suhunya saja
+misi: besar | Jadikan daya B 16 kali daya A dengan mengubah jari-jarinya saja
 misi: samar | Buat B lebih panas daripada A, tetapi dayanya tetap sama
 :::
 
@@ -62,7 +62,7 @@ Kawat lampu pijar bersuhu 2.000 K. Luas permukaannya $2 \times 10^{-4}$ m² dan 
 4. $H = 5 \times 10^{-5} \times 907.200 = 45{,}36$ W.
 ### Tapal kuda
 Tapal kuda bersuhu 27 °C memancarkan 8 W. Di tungku, suhunya menjadi 927 °C.
-1. Suhunya naik dari 300 K menjadi [[1.200|1200]] K, yaitu 4 kali.
+1. Suhunya naik dari 300 K menjadi [[1.200|1200]] K, yaitu 4 kali.
 2. Dayanya $4^4 =$ [[256]] kali semula.
 3. $H = 256 \times 8 =$ [[2.048|2048]] W.
 ### Pintu tungku
@@ -78,7 +78,7 @@ bahas: $T = 227 + 273 = 500$ K, dan $500^4 \times \sigma = 3.543{,}75$. Jadi $H 
 Kalau intensitas sinarnya sudah diketahui, kalikan dengan luas, lalu dengan bagian yang diserap.
 
 :::contoh Pemanas air di atap
-Sinar Matahari 900 W/m² mengenai kolektor surya seluas 4 m². Setengahnya menjadi kalor untuk 100 kg air. Berapa kenaikan suhu airnya setelah 70 menit?
+Sinar Matahari 900 W/m² mengenai kolektor surya seluas 4 m². Setengahnya menjadi kalor untuk 100 kg air. Berapa kenaikan suhu airnya setelah 70 menit?
 1. Daya yang diserap $900 \times 4 \times 0{,}5 = 1.800$ W.
 2. Waktunya 4.200 s, jadi $Q = 1.800 \times 4.200 = 7.560.000$ J.
 3. $\Delta T = \frac{7.560.000}{100 \times 4.200} = 18$ °C.

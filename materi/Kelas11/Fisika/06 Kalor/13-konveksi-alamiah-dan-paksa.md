@@ -50,15 +50,15 @@ $$H = h A \, \Delta T$$
 $h$ **koefisien konveksi** (W/m²·°C), $A$ luas permukaan, dan $\Delta T$ beda suhu permukaan dengan udara atau airnya.
 :::
 
-Udara yang tenang punya $h$ [antara 2 dan 25](https://pages.mtu.edu/~fmorriso/cm3120/typical_values_heat_transfer_coefficient.pdf). Kalau ditiup kipas, $h$-nya bisa 10 kali lebih besar.
+Udara yang tenang punya $h$ [antara 2 dan 25](https://pages.mtu.edu/~fmorriso/cm3120/typical_values_heat_transfer_coefficient.pdf). Kalau ditiup kipas, $h$-nya bisa 10 kali lebih besar.
 
 :::bertahap
 ### Alas setrika
-Alas setrika seluas 0,03 m² bersuhu 180 °C. Udaranya 30 °C, dan $h = 12$ W/m²·°C. Berapa laju kalor konveksinya?
+Alas setrika seluas 0,03 m² bersuhu 180 °C. Udaranya 30 °C, dan koefisien konveksinya 12 W/m²·°C. Berapa laju kalor konveksinya?
 1. $\Delta T = 180 - 30 = 150$ °C.
 2. $H = 12 \times 0{,}03 \times 150 = 54$ W.
 ### Atap seng
-Atap seng seluas 40 m² bersuhu 50 °C. Udaranya 32 °C, dan $h = 15$ W/m²·°C.
+Atap seng seluas 40 m² bersuhu 50 °C. Udaranya 32 °C, dan koefisien konveksinya 15 W/m²·°C.
 1. $\Delta T = 50 - 32 =$ [[18]] °C.
 2. $H = 15 \times 40 \times 18 =$ [[10.800|10800]] W.
 ### Prosesor komputer
@@ -67,7 +67,7 @@ jawab: 75
 satuan: W/m²·°C
 keliru: 100 | Pakai beda suhunya, $70 - 30$.
 keliru: 48 | Bagi, jangan dikali: $h = \frac{H}{A \, \Delta T}$.
-bahas: $h = \frac{60}{0{,}02 \times 40} = 75$ W/m²·°C. Udara tenang tidak sampai sebesar itu, jadi prosesornya butuh kipas.
+bahas: $h = \frac{60}{0{,}02 \times 40} = 75$, yaitu 75 W/m²·°C. Udara tenang tidak sampai sebesar itu, jadi prosesornya butuh kipas.
 :::
 
 Kalor sering masuk lewat dua jalan sekaligus. Hitung satu per satu, lalu jumlahkan.
@@ -130,7 +130,7 @@ Pembahasan: Udara panas dan asapnya naik sendiri karena massa jenisnya lebih kec
 :::
 
 :::cek
-Permukaan secangkir teh melepas 9 W lewat konveksi. Saat ditiup, $h$ menjadi 3 kali semula, sedangkan suhunya masih sama. Laju kalornya menjadi …
+Permukaan secangkir teh melepas 9 W lewat konveksi. Saat ditiup, $h$ menjadi 3 kali semula, sedangkan suhunya masih sama. Laju kalornya menjadi …
 
 - [ ] 3 W
 - [ ] 9 W
@@ -138,5 +138,5 @@ Permukaan secangkir teh melepas 9 W lewat konveksi. Saat ditiup, $h$ menjadi 3 k
 - [x] 27 W
 
 Petunjuk: $H$ sebanding dengan $h$.
-Pembahasan: $H = hA \, \Delta T$. Kalau $h$ menjadi 3 kali, laju kalornya juga 3 kali: $3 \times 9 = 27$ W.
+Pembahasan: $H = hA \, \Delta T$. Kalau $h$ menjadi 3 kali, laju kalornya juga 3 kali: $3 \times 9 = 27$ W.
 :::

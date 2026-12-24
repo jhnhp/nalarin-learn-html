@@ -24,7 +24,7 @@ Satu kilogram es 0 °C dipanaskan sampai semuanya menjadi uap. Tahap mana yang p
 - Melelehkan esnya
 - Memanaskan airnya dari 0 °C sampai 100 °C
 - * Menguapkan airnya
-terbukti: Menguapkan butuh 2.268 kJ, lebih dari 5 kali tahap memanaskan air.
+terbukti: Menguapkan butuh 2.268 kJ, lebih dari 5 kali tahap memanaskan air.
 meleset: Menguapkan, 2.268 kJ. Melelehkan hanya 336 kJ, dan memanaskan airnya 420 kJ.
 :::
 

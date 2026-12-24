@@ -31,7 +31,7 @@ meleset: Warnanya menjadi putih kebiruan. Makin panas, puncak pancarannya makin 
 
 :::alat wien Warna dari sebuah suhu
 Grafiknya menunjukkan kuat pancaran untuk setiap panjang gelombang. Tinggi puncaknya selalu disamakan, dan warna bintangnya sedikit dikuatkan.
-misi: matahari | Letakkan puncaknya di sekitar 500 nm, seperti Matahari
+misi: matahari | Letakkan puncaknya di sekitar 500 nm, seperti Matahari
 misi: infra | Buat bintang yang puncaknya di inframerah
 misi: ultra | Buat bintang yang puncaknya di ultraungu
 :::
@@ -41,7 +41,7 @@ misi: ultra | Buat bintang yang puncaknya di ultraungu
 :::rumus Hukum pergeseran Wien
 $$\lambda_{\text{maks}} \, T = b$$
 
-$\lambda_{\text{maks}}$ panjang gelombang di puncak **spektrum**, tempat pancarannya paling kuat (m), $T$ suhu mutlak (K), dan $b = 2{,}9 \times 10^{-3}$ m·K. Suhunya 2 kali, panjang gelombang puncaknya setengahnya.
+$\lambda_{\text{maks}}$ panjang gelombang di puncak **spektrum**, tempat pancarannya paling kuat (m), $T$ suhu mutlak (K), dan $b = 2{,}9 \times 10^{-3}$ m·K. Suhunya 2 kali, panjang gelombang puncaknya setengahnya.
 :::
 
 :::svg gambar/puncak.svg
@@ -50,13 +50,13 @@ Panjang gelombang puncak lima benda. Makin panas bendanya, makin ke kiri puncakn
 
 :::bertahap
 ### Bintang kuning
-Pancaran sebuah bintang paling kuat di 580 nm. Berapa suhu permukaannya?
+Pancaran sebuah bintang paling kuat di 580 nm. Berapa suhu permukaannya?
 1. $\lambda_{\text{maks}} = 580 \times 10^{-9}$ m $= 5{,}8 \times 10^{-7}$ m.
 2. $T = \frac{2{,}9 \times 10^{-3}}{5{,}8 \times 10^{-7}} = 5.000$ K.
 ### Kawat lampu pijar
 Kawat sebuah lampu pijar bersuhu 2.900 K. Di mana puncak pancarannya?
 1. $\lambda_{\text{maks}} = \frac{2{,}9 \times 10^{-3}}{2.900} = 10^{-6}$ m, yaitu [[1.000|1000]] nm.
-2. Lebih panjang dari 750 nm, jadi puncaknya di daerah [[inframerah|infra merah]].
+2. Lebih panjang dari 750 nm, jadi puncaknya di daerah [[inframerah|infra merah]].
 ### Wajan panas
 Wajan bersuhu 307 °C. Berapa panjang gelombang puncaknya?
 jawab: 5
@@ -64,12 +64,12 @@ satuan: µm
 keliru: 9,4 | Ubah suhunya ke kelvin dulu.
 keliru: 9,45 | Ubah suhunya ke kelvin dulu.
 keliru: 0,2 | Terbalik. Bagi $b$ dengan $T$.
-bahas: $T = 307 + 273 = 580$ K. $\lambda_{\text{maks}} = \frac{2{,}9 \times 10^{-3}}{580} = 5 \times 10^{-6}$ m, yaitu 5 µm. Tidak terlihat, tetapi terasa panasnya.
+bahas: $T = 307 + 273 = 580$ K. $\lambda_{\text{maks}} = \frac{2{,}9 \times 10^{-3}}{580} = 5 \times 10^{-6}$ m, yaitu 5 µm. Tidak terlihat, tetapi terasa panasnya.
 :::
 
 :::jebakan
 ### Warna Matahari
-salah: Puncak Matahari sekitar 500 nm, jadi Matahari tampak hijau.
+salah: Puncak Matahari sekitar 500 nm, jadi Matahari tampak hijau.
 benar: Matahari memancarkan semua warna sekaligus, jadi tampak **putih**.
 Yang bergeser adalah puncaknya. Warna lain tetap ikut terpancar.
 :::
@@ -105,7 +105,7 @@ Pembahasan: Panjang gelombang puncak ujungnya lebih pendek, jadi cahaya kuningny
 :::cek
 Suhu mutlak bintang P tiga kali suhu mutlak bintang Q. Panjang gelombang puncak P adalah … panjang gelombang puncak Q.
 
-- [ ] 3 kali
+- [ ] 3 kali
 - [x] $\frac{1}{3}$ kali
 - [ ] $\frac{1}{9}$ kali
 - [ ] $\frac{1}{81}$ kali
@@ -115,13 +115,13 @@ Pembahasan: Suhunya dikali 3, jadi panjang gelombang puncaknya dibagi 3. Pangkat
 :::
 
 :::cek
-Puncak pancaran kulitmu sekitar 9,4 µm. Artinya …
+Puncak pancaran kulitmu sekitar 9,4 µm. Artinya …
 
 - [x] kulitmu memancarkan inframerah, yang tidak terlihat mata
 - [ ] kulitmu memancarkan cahaya merah redup
 - [ ] kulitmu tidak memancarkan radiasi
 - [ ] kulitmu memancarkan sinar ultraungu
 
-Petunjuk: Cahaya tampak berakhir di sekitar 0,75 µm.
-Pembahasan: 9,4 µm jauh lebih panjang daripada cahaya tampak, jadi termasuk inframerah.
+Petunjuk: Cahaya tampak berakhir di sekitar 0,75 µm.
+Pembahasan: 9,4 µm jauh lebih panjang daripada cahaya tampak, jadi termasuk inframerah.
 :::
