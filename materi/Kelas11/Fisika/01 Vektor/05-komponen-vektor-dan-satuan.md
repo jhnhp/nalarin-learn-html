@@ -70,7 +70,7 @@ Aturannya sama, tetapi sekarang komponen y yang ada di samping sudut.
 :::
 
 :::definisi Vektor satuan
-$\hat{i}$ dan $\hat{j}$ adalah panah sepanjang 1 satuan ke arah sumbu x dan sumbu y. Di buku dan kuis, keduanya sering ditulis tebal: **i** dan **j**.
+$\hat{i}$ dan $\hat{j}$ adalah panah sepanjang 1 satuan ke arah sumbu x dan sumbu y. Di buku dan kuis, keduanya sering ditulis tebal: **i** dan **j**.
 
 $$\vec{v} = 5\hat{i} + 3\hat{j}$$
 :::

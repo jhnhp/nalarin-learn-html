@@ -108,7 +108,7 @@ Arah hadap tiap segitiga dihitung dari [perkalian silang dua sisinya](https://wi
 ## Cek | Uji pemahamanmu
 
 :::cek
-Dua vektor besarnya 10 dan 3 satuan. Sudut apitnya 30°. Besar perkalian silangnya …
+Dua vektor besarnya 10 dan 3 satuan. Sudut apitnya 30°. Besar perkalian silangnya …
 
 - [ ] 30
 - [ ] 26

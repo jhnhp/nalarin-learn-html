@@ -44,7 +44,7 @@ $$A = \sqrt{A_x^2 + A_y^2}$$
 $$\tan\theta = \frac{A_y}{A_x}$$
 :::
 
-Kalkulator hanya menerima hasil baginya. Baginya $24 : (-7)$ dan $(-24) : 7$ sama saja, padahal arah panahnya berlawanan.
+Kalkulator hanya menerima satu angka, yaitu hasil bagi kedua komponennya. Hasil $24 : (-7)$ dan $(-24) : 7$ sama, padahal arah panahnya berlawanan.
 
 :::svg gambar/empat-kuadran.svg
 Kalau x **negatif**, tambahkan 180° ke jawaban kalkulator. Tambahan 360° hanya supaya sudutnya tidak negatif.

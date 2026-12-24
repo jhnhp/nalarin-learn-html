@@ -93,15 +93,15 @@ Pembahasan: Waktunya $60 : 4 = 15$ s, jadi terbawa $3 \times 15 = 45$ m. Angka 7
 :::
 
 :::cek
-Dua vektor besarnya 3 dan 8 satuan, dan sudut apitnya 60°. Besar selisihnya …
+Dua vektor besarnya 3 dan 8 satuan, dan sudut apitnya 60°. Besar selisihnya …
 
-- [ ] 5 satuan
-- [ ] 9,8 satuan
-- [ ] 11 satuan
-- [x] 7 satuan
+- [ ] 5 satuan
+- [ ] 9,8 satuan
+- [ ] 11 satuan
+- [x] 7 satuan
 
 Petunjuk: Selisih memakai tanda minus di rumus kosinus.
-Pembahasan: $9 + 64 - 24 = 49$, jadi besarnya 7 satuan. Hasil 9,8 adalah besar jumlahnya.
+Pembahasan: $9 + 64 - 24 = 49$, jadi besarnya 7 satuan. Hasil 9,8 adalah besar jumlahnya.
 :::
 
 :::cek

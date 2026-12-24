@@ -1,7 +1,7 @@
 ---
 judul: Rumus Kosinus dan Sinus
 soal: 8, 9
-ringkas: Dua kapal tunda menarik 300 kN dan 500 kN, tetapi gabungannya bukan 800 kN. Sudut di antara kedua talinya ikut menentukan.
+ringkas: Dua kapal tunda menarik 300 kN dan 500 kN, tetapi gabungannya bukan 800 kN. Sudut di antara kedua talinya ikut menentukan.
 pola: sains
 sampul: gambar/tunda.webp
 skrip: vektor
@@ -11,7 +11,7 @@ skrip: vektor
 
 ![Dua kapal tunda jingga menarik kapal peti kemas dengan dua tali yang mengapit sudut](gambar/tunda.webp)
 
-Kapal peti kemas ini ditarik 300 kN dan 500 kN. Sudut di antara kedua talinya 60°.
+Kapal peti kemas ini ditarik 300 kN dan 500 kN. Sudut di antara kedua talinya 60°.
 
 :::tanya
 Berapa tarikan gabungannya?
@@ -20,12 +20,12 @@ Berapa tarikan gabungannya?
 ## Tebak dulu | Sudutnya bukan 90°
 
 :::tebak gabungan
-Kalau sudutnya 90°, Pythagoras memberi 583 kN. Pada sudut 60°, tarikan gabungannya …
-- kurang dari 583 kN
-- tetap 583 kN
-- * lebih dari 583 kN
-terbukti: Tarikannya 700 kN. Makin kecil sudutnya, makin searah kedua tarikan.
-meleset: Lebih besar, yaitu 700 kN. Makin kecil sudutnya, makin searah kedua tarikan.
+Kalau sudutnya 90°, Pythagoras memberi 583 kN. Pada sudut 60°, tarikan gabungannya …
+- kurang dari 583 kN
+- tetap 583 kN
+- * lebih dari 583 kN
+terbukti: Tarikannya 700 kN. Makin kecil sudutnya, makin searah kedua tarikan.
+meleset: Lebih besar, yaitu 700 kN. Makin kecil sudutnya, makin searah kedua tarikan.
 :::
 
 ## Simulasi | Atur sudut talinya
@@ -34,7 +34,7 @@ meleset: Lebih besar, yaitu 700 kN. Makin kecil sudutnya, makin searah kedua tar
 Batang hijau adalah tambahan untuk Pythagoras. Garis merah putus-putus berarti tambahannya negatif.
 misi: siku | Buat tambahannya nol
 misi: kecil | Buat tarikan gabungan lebih kecil dari tarikan kapal 2
-misi: sama | Samakan kedua tarikan, lalu buat gabungannya tepat 300 kN
+misi: sama | Samakan kedua tarikan, lalu buat gabungannya tepat 300 kN
 :::
 
 ## Konsep dan contoh | Pythagoras dan tambahannya
