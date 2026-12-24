@@ -86,4 +86,18 @@
     ubah(); const e = el('<div class="deret"></div>'); isi.appendChild(e); jalan(isi, e, dt => { fase += dt * .45; gambarkan(); });
   });
   misi('dua-perahu', {sefase: k => k.bulat, lawan: k => k.lawan, lain: k => k.bulat && k.L !== 8});
+
+  /* ---------- 4. merakit y = A sin(ωt ∓ kx); sumbu x 4 m, 80 satuan = 1 m ---------- */
+  buat('rakit', isi => {
+    const X0 = 24, M = 80, Y = 106, s = bidang(isi, 212, 'Gelombang yang bentuk dan geraknya mengikuti rumus di atasnya'), angka = hasil(isi, ['Panjang gelombang', 'Laju']), k = kendali(isi), arah = segmen(isi, 'Tanda di depan kx', ['ωt − kx', 'ωt + kx'], i => { kiri = i === 1; arah(i); ubah(); }), PI = v => (v === 1 ? '' : desimal(v)) + 'π';
+    let kiri = false, fase = 0; const a = geser(k, 'A', [1, 5, 1, 3], v => v + ' cm', () => ubah()), w = geser(k, 'ω', [1, 4, 1, 2], v => PI(v) + ' rad/s', () => ubah()), q = geser(k, 'k', [1, 4, 1, 2], v => PI(v) + ' rad/m', () => ubah());
+    const y = x => Y - a.v * 9 * Math.sin(TAU * fase - (kiri ? -1 : 1) * q.v * Math.PI * (x - X0) / M);
+    function gambarkan(){
+      let o = `<path d="M${X0} ${Y}H346" stroke="var(--line)" stroke-width="2"/><path d="M${X0} 50V168H346" stroke="${SAMAR}" stroke-width="1.6" fill="none"/>`; for(let i = 0; i <= 4; i++) o += `<path d="M${X0 + i * M} 168v6" stroke="${SAMAR}" stroke-width="1.6"/>` + teks(X0 + i * M, 190, i + (i === 4 ? ' m' : ''), SAMAR, i === 4 ? 'end' : 'middle', 13);
+      const v = w.v / q.v, g = Math.min(120, 26 + v * 22); s.innerHTML = o + kurva(X0, X0 + 4 * M, y, D, 4) + bulat(X0, y(X0), J, 6.5) + (kiri ? panah(184 + g / 2, 42, 184 - g / 2, 42, H, 4) : panah(184 - g / 2, 42, 184 + g / 2, 42, H, 4)) + `<text x="184" y="24" text-anchor="middle" font-size="19" font-weight="700" style="fill:${INK}">y = <tspan style="fill:${J}">${tulis(a.v / 100, 2)}</tspan> sin(<tspan style="fill:var(--w-h)">${PI(w.v)}</tspan>t <tspan style="fill:${H}">${kiri ? '+' : '−'}</tspan> <tspan style="fill:${D}">${PI(q.v)}</tspan>x)</text>`;
+    }
+    function ubah(){ gambarkan(); const L = 2 / q.v, v = w.v / q.v, d = (x, sat) => (sama(+x.toFixed(2), x) ? '' : '≈ ') + desimal(x) + ' ' + sat; angka(d(L, 'm'), d(v, 'm/s')); lapor(isi, {kiri, L, v, a: a.v}); }
+    arah(0); ubah(); const e = el('<div class="deret"></div>'); isi.appendChild(e); jalan(isi, e, dt => { fase += dt * w.v / 2; gambarkan(); });
+  });
+  misi('rakit', {panjang: k => sama(k.L, 2), kiri: k => k.kiri && k.a === 5, laju: k => !k.kiri && sama(k.v, 1.5)});
 })();

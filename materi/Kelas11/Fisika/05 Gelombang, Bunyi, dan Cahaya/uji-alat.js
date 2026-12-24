@@ -3,4 +3,5 @@ module.exports = {
   'jenis-gelombang': {pegas: `tombol('Goyang ke atas');await harap('goyang ke atas-bawah','atas');tombol('Dorong');await harap('dorong lalu tarik','dorong');geser(0,3);tombol('Goyang ke atas');await harap('pita dipindah','pindah');`},
   'besaran-gelombang': {tali: `geser(0,2);await harap('2 Hz','rapat');geser(1,25);await harap('25 cm','tinggi');tombol('Disambung');geser(0,.5);await harap('tali berat 0,5 Hz','berat');`},
   'fase-gelombang': {'dua-perahu': `geser(0,8);await harap('8 m','sefase');geser(0,12);await harap('12 m','lawan');geser(1,6);await harap('gelombang 6 m','lain');`},
+  'persamaan-gelombang-berjalan': {rakit: `geser(2,1);await harap('k = π','panjang');geser(1,3);geser(2,2);await harap('1,5 m/s ke kanan','laju');tombol('ωt +');geser(0,5);await harap('ke kiri setinggi mungkin','kiri');`},
 };
