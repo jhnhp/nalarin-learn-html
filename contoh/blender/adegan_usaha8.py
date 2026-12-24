@@ -337,16 +337,16 @@ def u8s_batu():
     """Kebun sayur pagi hari: petani bercaping dan seorang anak memandangi batu besar yang setengah terbenam. Sebatang kayu dan sebuah batu kecil tergeletak di dekatnya."""
     r = _acak(8)
     def tanah(x, y):
-        q = (x + 30.6) % 2.6 - 1.3; b = min(1, max(0, (y - 2.6) / .7)); z = .34 * b * max(0, 1 - (abs(q) / .92) ** 4) + .05 * _derau(x, y, .9) + .025 * _derau(x, y, 3, 2); d = ((x + .1) ** 2 + (y - .1) ** 2 * 1.3) ** .5; return z + .13 * math.exp(-((d - .92) / .26) ** 2) * (1 + .5 * _derau(x, y, 1.4, 5))
+        q = (x + 30.6) % 2.6 - 1.3; b = min(1, max(0, (y - 2.6) / .7)); z = .34 * b * max(0, 1 - (abs(q) / .92) ** 4) + .05 * _derau(x, y, .9) + .025 * _derau(x, y, 3, 2); d = ((x + .1) ** 2 + (y - .1) ** 2 * 2.6) ** .5; return z + .09 * math.exp(-((d - .47) / .18) ** 2) * (1 + .5 * _derau(x, y, 1.4, 5))
     _medan(tanah, -20, 20, -8, 26, 360, 260, mat('tanah kebun', '#8a5a3a', .95, benjol=1, frek=7, jarak=.09, ragam=.6, gelap='#5f3a24', frek2=1.6)); bt = r.uniform
     [_gumpal(bt(-8, 8), bt(-4.5, 2.2), .03, bt(.05, .13), '#7a4d30') for _ in range(60)]
     # batu
-    b = mat('batu kali', '#9aa1a8', .85, benjol=.9, frek=4, jarak=.07, ragam=.6, gelap='#6b7178', frek2=1.6); bola(.98, (-.1, .1, .10), b, (1.02, .88, .92), 96, (0, .1, .4), goyang=.34, frek=1.4); bola(.27, (2.55, -1.75, .12), b, (1.2, .95, .8), 40, goyang=.3, frek=1.5)
+    b = mat('batu kali', '#9aa1a8', .85, benjol=.9, frek=4, jarak=.07, ragam=.6, gelap='#6b7178', frek2=1.6); bola(.54, (-.1, .1, .27), b, (1.06, .56, .82), 96, (0, .10, .12), goyang=.22, frek=2.0); bola(.23, (2.50, -1.75, .11), b, (1.2, .95, .8), 40, goyang=.26, frek=1.7)
     pipa([(-3.35, -1.75, .15), (-1.6, -2.0, .16), (.2, -2.1, .15), (1.85, -2.3, .15)], .11, mat('kayu bulat', '#cf9c66', .8, benjol=.8, frek=9, jarak=.03, ragam=.5, gelap='#94683c', frek2=5), ujung=lambda t: 1.12 - .22 * t); [silinder(q, .02, p, mat('ujung kayu', '#f0cf9a', .8), .004, (0, pi / 2, a)) for p, q, a in (((-3.355, -1.75, .15), .115, -.14), ((1.855, -2.3, .15), .092, -.14))]
     # petani dan anak
-    px, py = -1.95, .20; _boneka((px, py, 1.47), [(px - .12, py - .20, .02), (px + .10, py + .24, .02)], [(px + .30, py - .62, 1.72), (px - .30, py + .62, 1.42)], hadap=-.18, pandang=(.2, -.1, .5), s=1.12, topi='caping', baju='#f3ead4', celana='#7a5a40', sepatu='#a5734d', kulit='#a5734d', lengan=1, siku=((-.6, -.6, -1), (-1, .7, 0)))
+    px, py = -1.52, .20; _boneka((px, py, 1.47), [(px - .12, py - .20, .02), (px + .10, py + .24, .02)], [(px + .30, py - .62, 1.72), (px - .30, py + .62, 1.42)], hadap=-.18, pandang=(1.0, -.1, 1.0), s=1.12, topi='caping', baju='#f3ead4', celana='#7a5a40', sepatu='#a5734d', kulit='#a5734d', lengan=1, siku=((-.6, -.6, -1), (-1, .7, 0)))
     c = kayu('gagang cangkul', '#d29a5c', '#99642f', 1, 'Z'); antara((px + .30, py - .62, 2.35), (px + .36, py - .66, .1), .055, c); lembar(lambda i, j: (px + .38 - .72 * j, py - .66 + (i - .5) * .5, .30 - .20 * j - .06 * j * j), 4, 8, _besi('#8f97a3', .35), tebal=.05); silinder(.1, .16, (px + .355, py - .66, .22), _besi('#7a828f', .4), .02)
-    ax, ay = 1.95, .35; _boneka((ax, ay, 1.10), [(ax + .06, ay + .24, .02), (ax - .02, ay - .24, .02)], [(ax - .46, ay + .26, .80), (ax - .50, ay - .24, .80)], leher=(1.12, 1.28), hadap=pi + .10, pandang=(-.2, -.2, .5), lutut=((1, .2, 0), (1, -.2, 0)), siku=((-.2, -.7, .4), (-.2, .7, .4)), topi=None, **AKU)
+    ax, ay = 1.40, .35; _boneka((ax, ay, 1.10), [(ax + .06, ay + .24, .02), (ax - .02, ay - .24, .02)], [(ax - .46, ay + .26, .80), (ax - .50, ay - .24, .80)], leher=(1.12, 1.28), hadap=pi + .10, pandang=(-.2, -.2, .5), lutut=((1, .2, 0), (1, -.2, 0)), siku=((-.2, -.7, .4), (-.2, .7, .4)), topi=None, **AKU)
     # sayuran di bedengan
     with Kumpul() as k1: _kol()
     with Kumpul() as k2: _kol('#a5669a', '#7a4478', '#c99ac0')
@@ -567,13 +567,16 @@ def kapsul_(p, q, a, b, m):
 
 # ---------- cerita penemuan ----------
 JOULE = dict(baju='#9a5f33', celana='#4d5668', kulit='#e3b08b', rambut='#5b3a24', sepatu='#2b2622', kerah='#2f6f5a')
+def _api(r, h, m, pos=(0, 0, 0)):
+    """Nyala api setetes air terbalik: lebar di bawah, runcing di atas."""
+    return bubut([(0, 0)] + [(r * sin(pi * (i / 24) ** .55) ** .85 * (1 - .15 * i / 24), h * i / 24) for i in range(1, 24)] + [(0, h)], m, pos, seg=40)
 def _tong(x, y, z, r=.55, h=1.5, rot=(0, 0, 0)):
     """Tong kayu bersimpai besi; alasnya di (x, y, z), sumbunya tegak sebelum diputar."""
     P = [(r * (.80 + .20 * sin(pi * i / 16)), h * i / 16) for i in range(17)]; k = kayu('papan tong', '#d1935a', '#8c5a30', 1.1, 'Z', .5, .25)
     with Kumpul() as g:
         bubut([(0, .05), (r * .74, .05), (r * .76, 0)] + P + [(r * .76, h), (r * .74, h - .05), (0, h - .05)], k, seg=48); b = _besi('#59606c', .4)
         for q in (.06, .24, .76, .94): a = r * (.80 + .20 * sin(pi * q)) + .012; bubut([(a - .01, h * q - .045), (a + .012, h * q - .045), (a + .012, h * q + .045), (a - .01, h * q + .045)], b, seg=48)
-        [kubus((2 * (r * .70) * math.sqrt(max(.05, 1 - (.34 * j) ** 2)), .014, .012), (0, r * .70 * .34 * j, h - .048), mat('celah tong', '#5a3a20', .9), 0) for j in (-2, -1, 0, 1, 2)]
+        silinder(r * .735, .012, (0, 0, h - .052), kayu('tutup tong', '#e0a96c', '#b07a45', .8, 'X', .5, .2), .002); [kubus((2 * (r * .72) * math.sqrt(max(.05, 1 - (.34 * j) ** 2)), .016, .012), (0, r * .72 * .34 * j, h - .042), mat('celah tong', '#6b4526', .9), 0) for j in (-2, -1, 0, 1, 2)]
     return induk(g.isi, (x, y, z), rot)
 def _termometer(p, q, r=.07, isi=.6):
     """Termometer kaca panjang dari p (tandon) ke q, bilahnya putih supaya terbaca; isi = bagian yang terisi cairan merah."""
@@ -584,7 +587,7 @@ def _lampu_minyak(x, y, z, s=1):
     k = mat('kuningan cerah', '#efb13e', .28, logam=.6)
     with Kumpul() as g:
         bubut([(0, 0), (.42, 0), (.44, .05), (.30, .12), (.10, .20), (.09, .42), (.26, .52), (.34, .66), (.30, .84), (.14, .92), (.15, 1.0), (0, 1.0)], k, seg=64); silinder(.19, .07, (0, 0, 1.0), k, .02); cakram(.21, .03, .96, .06, .05, k)
-        tanpa_bayang(bubut([(.17, 1.05), (.25, 1.22), (.25, 1.36), (.13, 1.66), (.12, 2.0), (.105, 2.0), (.115, 1.65), (.235, 1.35), (.235, 1.23), (.155, 1.05)], mat('semprong', '#fff3d6', .03, lapis=1, alfa=.20, pijar=.4), seg=48)); bubut([(0, 1.06), (.06, 1.08), (.10, 1.18), (.085, 1.30), (.035, 1.46), (0, 1.55)], pijar('api', '#ffbf52', 9), seg=24); bubut([(0, 1.08), (.035, 1.10), (.05, 1.18), (.03, 1.28), (0, 1.34)], pijar('inti api', '#fff2c4', 20), (0, -.06, 0), seg=24)
+        tanpa_bayang(bubut([(.17, 1.05), (.25, 1.22), (.25, 1.36), (.13, 1.66), (.12, 2.0), (.105, 2.0), (.115, 1.65), (.235, 1.35), (.235, 1.23), (.155, 1.05)], mat('semprong', '#fff3d6', .03, lapis=1, alfa=.20, pijar=.4), seg=48)); _api(.115, .56, pijar('api', '#ffb23e', 6), (0, 0, 1.06)); _api(.062, .30, pijar('inti api', '#fff2c4', 16), (0, -.07, 1.08))
     induk(g.isi, (x, y, z), skala=s); titik((x, y - .30, z + 1.30 * s), 46 * s * s, '#ffb45e', .14)
 def _kursi_kayu(x, y, z=.60, hadap=1):
     k = kayu('kursi tua', '#b0703c', '#734422', 1, 'Z', .45, .3); kubus((.86, .84, .09), (x, y, z - .045), k, .03); [antara((x + a * .36, y + b * .34, 0), (x + a * .34, y + b * .32, z - .06), .045, k) for a in (-1, 1) for b in (-1, 1)]; h = -hadap; [antara((x + h * .36, y + b * .34, z - .05), (x + h * .50, y + b * .34, z + 1.32), .045, k) for b in (-1, 1)]; [kubus((.06, .72, .15), (x + h * (.40 + .085 * j), y, z + .34 + .36 * j), k, .02, (0, h * .09, 0)) for j in range(3)]
@@ -604,7 +607,7 @@ def u8s_joule_meja():
         kubus((1.12, .80, .035), (0, 0, .018), mat('sampul catatan', '#b5372f', .6), .012); [lembar(lambda i, j, e=e: (e * (.02 + .50 * i), (j - .5) * .72, .045 + .055 * sin(pi * min(1, i * .9 + .1)) ** .8), 14, 2, mat('halaman', '#fff6df', .85)) for e in (-1, 1)]
     induk(g.isi, (-.36, -.32, zt), (0, 0, .08), .92)
     # gelas air dan termometer pada statif kuningan
-    gx, k = .66, mat('kuningan cerah', '#efb13e', .28, logam=.6); tanpa_bayang(wadah(.36, .90, .030, mat('gelas joule', '#d5f1ff', .05, alfa=.13, pijar=.15), (gx, .10, zt), dasar=.05, bulat=.06), silinder(.325, .62, (gx, .10, zt + .055), mat('air joule', '#2fa8e8', .15, alfa=.36, pijar=.20), .02), *[pipa([(gx + r_ * cos(a), .10 + r_ * sin(a), z_) for a in [2 * pi * i / 40 for i in range(40)]], .014, mat('bibir gelas', '#e9f8ff', .1, lapis=1, pijar=.35), siklik=True) for r_, z_ in ((.352, zt + .90), (.330, zt + .02))]); _termometer((gx, .02, zt + .20), (gx, .02, zt + 2.05), .070, .52)
+    gx, k = .66, mat('kuningan cerah', '#efb13e', .28, logam=.6); tanpa_bayang(wadah(.36, .90, .030, mat('gelas joule', '#d5f1ff', .05, alfa=.13, pijar=.15), (gx, .10, zt), dasar=.05, bulat=.06), silinder(.325, .62, (gx, .10, zt + .055), mat('air joule', '#1f9fe8', .15, alfa=.46, pijar=.22), .02), *[pipa([(gx + r_ * cos(a), .10 + r_ * sin(a), z_) for a in [2 * pi * i / 40 for i in range(40)]], .014, mat('bibir gelas', '#e9f8ff', .1, lapis=1, pijar=.35), siklik=True) for r_, z_ in ((.352, zt + .90), (.330, zt + .02))]); _termometer((gx, .02, zt + .20), (gx, .02, zt + 2.05), .070, .52)
     silinder(.27, .06, (gx + .54, .46, zt), k, .02); antara((gx + .54, .46, zt), (gx + .54, .46, zt + 1.72), .028, k); bola(.045, (gx + .54, .46, zt + 1.72), k, seg=16); antara((gx + .54, .46, zt + 1.50), (gx + .06, .08, zt + 1.50), .022, k); pipa([(gx + .10 * cos(a), .02 + .10 * sin(a), zt + 1.50) for a in [2 * pi * i / 18 for i in range(18)]], .022, k, siklik=True); bola(.05, (gx + .54, .46, zt + 1.50), k, seg=20)
     _lampu_minyak(1.70, .02, zt, .92)
     # ruangan: dinding, jendela malam, pintu terbuka
@@ -614,7 +617,7 @@ def u8s_joule_meja():
     with Kumpul() as g: kubus((d.length, .08, t - .1), (0, 0, t / 2), dp, .02); [kubus((d.length - .5, .10, u), (0, 0, z), kayu('panel pintu', '#96623a', '#5f3b20', .8, 'Z'), .03) for z, u in ((.78, .95), (2.35, 1.75))]
     induk(g.isi, (M.x, M.y, 0), (0, 0, q))
     # gudang: tong-tong kayu
-    kubus((30, 30, .1), (0, 0, -.05), kayu('lantai joule', '#a87548', '#6d4628', .35, 'X', .5, .25), 0); kubus((9, .2, 8), (4.2, 7.0, 4), mat('dinding gudang', '#e0a368', .95, benjol=.3, frek=5), 0); [_tong(x, 4.75, z, .47, 1.15, (-pi / 2, 0, 0)) for x, z in ((3.72, 1.93), (4.68, 1.93), (4.20, 2.75))]; kubus((2.6, 1.3, .13), (4.2, 5.3, 1.40), kayu('rak tong', '#8a5631', '#57351d', 1, 'X'), .02); [antara((x, 4.8, 0), (x, 4.8, 1.36), .07, kayu('rak tong', '#8a5631', '#57351d', 1, 'X')) for x in (3.05, 5.35)]; [_tong(x, u, 0, .46, 1.10) for x, u in ((3.68, 4.45), (4.72, 4.75))]; lampu((3.9, 3.5, 5.0), 230, 1.0, '#ffd08c', (4.2, 5.2, 1.5))
+    kubus((30, 30, .1), (0, 0, -.05), kayu('lantai joule', '#a87548', '#6d4628', .35, 'X', .5, .25), 0); kubus((9, .2, 8), (4.2, 7.0, 4), mat('dinding gudang', '#e0a368', .95, benjol=.3, frek=5), 0); [_tong(x, 5.90, z, .47, 1.15, (pi / 2, 0, 0)) for x, z in ((3.72, 1.93), (4.68, 1.93), (4.20, 2.75))]; kubus((2.6, 1.3, .13), (4.2, 5.3, 1.40), kayu('rak tong', '#8a5631', '#57351d', 1, 'X'), .02); [antara((x, 4.8, 0), (x, 4.8, 1.36), .07, kayu('rak tong', '#8a5631', '#57351d', 1, 'X')) for x in (3.05, 5.35)]; [_tong(x, u, 0, .46, 1.10) for x, u in ((3.68, 4.45), (4.72, 4.75))]; lampu((3.9, 3.5, 5.0), 230, 1.0, '#ffd08c', (4.2, 5.2, 1.5))
     # jendela
     wx, wz = -2.32, 3.16; kubus((1.72, .06, 2.0), (wx, y - .01, wz), _gradasi('#4c82d0', '#1a3a7c', wz - 1, wz + 1), 0); [bola(q, (wx + u, y - .05, wz + v), pijar('bintang malam', '#ffffff', 3), seg=10) for u, v, q in ((-.55, .62, .018), (-.2, .30, .014), (.12, .75, .016), (-.62, -.20, .014), (.46, -.35, .013), (-.25, -.55, .012))]; bubut([(0, 0), (.21, 0), (.21, .01), (0, .01)], pijar('bulan malam', '#fff3cf', 2.4), (wx + .44, y - .045, wz + .45), rot=(pi / 2, 0, 0))
     ks = mat('kusen malam', '#f0e4cc', .6); [kubus((.09, .16, 2.12), (wx + e, y - .07, wz), ks, .02) for e in (-.88, 0, .88)]; [kubus((1.80, .12, .09), (wx, y - .06, wz + e), ks, .02) for e in (-1.02, 0, 1.02)]; kubus((2.1, .30, .08), (wx, y - .14, wz - 1.10), ks, .02)
@@ -633,7 +636,7 @@ def u8s_joule_kincir():
     zb = .92; kubus((2.7, 1.7, .14), (0, 0, zb - .07), kb, .03); [antara((x * 1.12, y * .62, 0), (x * 1.05, y * .55, zb - .1), .085, kb) for x in (-1, 1) for y in (-1, 1)]; kubus((2.2, .10, .14), (0, -.58, .42), kb, .02)
     # bejana terpotong, air, kincir
     R, H = 1.0, 1.50; a0, a1 = rad(-28), rad(208); bubut([(0, .05), (R - .07, .05), (R - .07, H), (R, H), (R, 0), (0, 0)], tb, (0, 0, zb), a0, a1, seg=80, tutup=True); bubut([(0, 0), (R, 0), (R, .05), (0, .05)], tb, (0, 0, zb), seg=80); [bubut([(R, z), (R + .035, z + .02), (R + .035, z + .07), (R, z + .09)], tb, (0, 0, zb), a0, a1, seg=80) for z in (.03, H - .12)]; bubut([(.10, H - .01), (R + .05, H - .01), (R + .05, H + .07), (.10, H + .07), (.10, H - .01)], tb, (0, 0, zb), seg=80)
-    bubut([(R - .075, .055), (R - .075, 1.24), (R - .085, 1.24), (R - .085, .055)], mat('air belakang', '#4fb4e6', .5, pijar=.22), (0, 0, zb), a0, a1, seg=80); tanpa_bayang(bubut([(0, .055), (R - .09, .055), (R - .09, 1.24), (0, 1.24)], mat('air bejana', '#6fd0f8', .2, alfa=.09, pijar=.10), (0, 0, zb), seg=80)); kd = mat('kincir', '#ffc21a', .35, logam=.2, lapis=.4, pijar=.06)
+    bubut([(R - .075, .055), (R - .075, 1.24), (R - .085, 1.24), (R - .085, .055)], mat('air belakang', '#4fb4e6', .5, pijar=.22), (0, 0, zb), a0, a1, seg=80); silinder(R - .085, .014, (0, 0, zb + .054), mat('air bawah', '#3a9fd2', .5, pijar=.14), .002); tanpa_bayang(bubut([(0, .072), (R - .09, .072), (R - .09, 1.24), (0, 1.24)], mat('air bejana', '#6fd0f8', .2, alfa=.07, pijar=.08), (0, 0, zb), seg=80)); kd = mat('kincir', '#f09a0c', .32, logam=.35, lapis=.4)
     antara((0, 0, zb + .10), (0, 0, 3.10), .045, k)
     for z in (.38, .90):
         antara((0, 0, zb + z - .13), (0, 0, zb + z + .13), .085, kd); [kubus((.66, .035, .36), (.46 * cos(a), .46 * sin(a), zb + z), kd, .010, (0, 0, a)) for a in [2 * pi * i / 6 + .28 for i in range(6)]]
@@ -654,7 +657,7 @@ def u8s_joule_kincir():
     induk(g.isi, (-1.06, -.50, 2.12), (.45, -.10, .25))
     # ruang bawah tanah
     _bata(-8, 8, 0, 7.2, 2.4); kubus((30, 20, .1), (0, -3, -.05), mat('lantai batu', '#cbb596', .85, benjol=.6, frek=4, jarak=.05, ragam=.4, gelap='#a68f70', frek2=1.2), 0); [kubus((.03, 20, .012), (-9 + 1.8 * i, -3, .002), mat('celah lantai', '#7d6b55', .9), 0) for i in range(11)]; [kubus((30, .03, .012), (0, -8 + 1.8 * i, .002), mat('celah lantai', '#7d6b55', .9), 0) for i in range(6)]
-    kubus((18, .5, .42), (0, .9, 5.62), kayu('balok loteng', '#9a6238', '#643d20', .8, 'X'), .04); lx, ly = 1.42, 1.55; pipa([(lx, ly, 5.5), (lx, ly, 5.02)], .02, _besi('#3a3f4a', .5)); lh = _besi('#3a3f4a', .45); bubut([(0, .72), (.10, .66), (.26, .52), (.28, .50), (0, .50)], lh, (lx, ly, 4.32), seg=32); silinder(.28, .06, (lx, ly, 4.26), lh, .02); [antara((lx + .24 * cos(a), ly + .24 * sin(a), 4.3), (lx + .24 * cos(a), ly + .24 * sin(a), 4.84), .016, lh) for a in (.8, 2.37, 3.94, 5.5)]; bubut([(0, 0), (.07, .02), (.10, .13), (.055, .28), (0, .38)], pijar('api', '#ffbf52', 9), (lx, ly, 4.35), seg=24); titik((lx, ly - .2, 4.55), 70, '#ffb45e', .14)
+    kubus((18, .5, .42), (0, .9, 5.62), kayu('balok loteng', '#9a6238', '#643d20', .8, 'X'), .04); lx, ly = 1.42, 1.55; pipa([(lx, ly, 5.5), (lx, ly, 5.02)], .02, _besi('#3a3f4a', .5)); lh = _besi('#3a3f4a', .45); bubut([(0, .72), (.10, .66), (.26, .52), (.28, .50), (0, .50)], lh, (lx, ly, 4.32), seg=32); silinder(.28, .06, (lx, ly, 4.26), lh, .02); [antara((lx + .24 * cos(a), ly + .24 * sin(a), 4.3), (lx + .24 * cos(a), ly + .24 * sin(a), 4.84), .016, lh) for a in (.8, 2.37, 3.94, 5.5)]; _api(.105, .42, pijar('api', '#ffb23e', 6), (lx, ly, 4.33)); _api(.055, .22, pijar('inti api', '#fff2c4', 16), (lx, ly - .07, 4.35)); titik((lx, ly - .2, 4.55), 70, '#ffb45e', .14)
     kubus((1.5, .06, .95), (-1.45, 2.36, 4.62), _gradasi('#d6efff', '#7cc0f0', 4.15, 5.1), 0); jk = mat('kusen bawah tanah', '#8a5a34', .7); [kubus((.10, .18, 1.05), (-1.45 + e, 2.32, 4.62), jk, .02) for e in (-.78, 0, .78)]; [kubus((1.60, .14, .10), (-1.45, 2.33, 4.62 + e), jk, .02) for e in (-.50, .50)]; _tong(1.72, 1.55, 0, .55, 1.35)
     langit([(-1, '#6a5a4a'), (0, '#c9bfae'), (1, '#e4ebf4')], .65); lampu((-5.0, -7.5, 7.0), 950, 3, '#ffe6c2', (0, 0, 2)); lampu((6.5, -7, 5.0), 380, 3.5, '#cfe0ff', (0, 0, 2)); kamera((.30, -13.2, 3.10), (0, 0, 2.52), 53); return dict(terang=.22)
 def _keping_j(x, y, s=1, q=76):
@@ -678,7 +681,7 @@ def u8s_joule_satuan():
         # lilin
         with Kumpul() as g:
             bubut([(0, 0), (.62, 0), (.86, .10), (.90, .16), (.86, .18), (.62, .09), (.34, .09), (.32, .42), (.26, .42), (.25, .10), (0, .10)], k, seg=80); pipa([(.82, 0, .14), (1.12, 0, .20), (1.18, 0, .42), (.98, 0, .46), (.84, 0, .20)], .045, k); ln = mat('lilin', '#fff4dc', .5, sss=.4, pijar=.16); bubut([(0, .1), (.275, .1), (.27, 2.08), (.25, 2.15), (.15, 2.12), (0, 2.08)], ln, seg=48)
-            [pipa([(.262 * cos(a), .262 * sin(a), 2.12), (.290 * cos(a), .290 * sin(a), 2.1 - l * .5), (.290 * cos(a), .290 * sin(a), 2.1 - l)], .038, ln, ujung=lambda t: .6 + .75 * t) for a, l in ((-1.75, .34), (-1.15, .78), (-.55, .22), (.3, .5), (2.6, .45))]; pipa([(0, 0, 2.05), (.01, 0, 2.24), (.035, 0, 2.34)], .016, mat('sumbu', '#2a211a', .9)); bubut([(0, 0), (.09, .03), (.145, .11), (.168, .22), (.155, .36), (.118, .52), (.072, .69), (.030, .84), (0, .94)], pijar('api lilin', '#ff9c1e', 2.6), (.02, 0, 2.22), seg=40); bubut([(0, 0), (.055, .03), (.092, .13), (.080, .24), (.045, .36), (0, .47)], pijar('inti api', '#fff0b4', 7), (.12, -.139, 2.25), seg=32)
+            [pipa([(.262 * cos(a), .262 * sin(a), 2.12), (.290 * cos(a), .290 * sin(a), 2.1 - l * .5), (.290 * cos(a), .290 * sin(a), 2.1 - l)], .038, ln, ujung=lambda t: .7 + .5 * t) for a, l in ((-1.75, .34), (-1.15, .78), (-.55, .22), (.3, .5), (2.6, .45))]; [bola(.050, (.290 * cos(a), .290 * sin(a), 2.1 - l), ln, (1, 1, 1.25), 20) for a, l in ((-1.75, .34), (-1.15, .78), (-.55, .22), (.3, .5), (2.6, .45))]; pipa([(0, 0, 2.05), (.01, 0, 2.24), (.035, 0, 2.34)], .016, mat('sumbu', '#2a211a', .9)); _api(.175, .96, pijar('api lilin', '#ff9c1e', 2.6), (.02, 0, 2.22)); _api(.095, .50, pijar('inti api', '#fff0b4', 7), (.12, -.139, 2.25))
         induk(g.isi, (X[1], yb, zu), (0, 0, -.62), w); titik((X[1], yb - .55, zu + 3.35), 95, '#ffb45e', .20); titik((X[1], yb + .8, zu + 3.35), 60, '#ffb45e', .20)
         # baterai dan lampu
         with Kumpul() as g:
