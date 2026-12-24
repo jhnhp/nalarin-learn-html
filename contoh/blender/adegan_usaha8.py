@@ -1186,3 +1186,86 @@ def u8_enam_pesawat():
     induk(g.isi, (cx, .4, z2), (0, 0, rad(v)))
     _terang(2.6); kamera_datar(36, m_); return dict(tembus=True)
 def cincin_datar_(x, y, z, r, t, m): o = cincin_datar(0, r, t, m); o.location = (x, y, z); return o
+def _pasir(x, y, z, rx, ry, h, benih=1, tepi=0):
+    """Gundukan pasir selonjong rx x ry setinggi h; alasnya di z."""
+    m = mat('pasir', '#e6c68c', .95, benjol=.7, frek=26, jarak=.03, ragam=.35, gelap='#cda565', frek2=3); f = lambda i, j: (lambda a, r: (x + rx * r * cos(a), y + ry * r * sin(a), z + h * max(0, 1 - r ** 1.7) * (1 + .22 * _derau(r * cos(a) * 2, r * sin(a) * 2, 1.1, benih)) - tepi * (r > .999)))(2 * pi * i, 1 - j)
+    return lembar(f, 72, 26, m)
+def _belahan_gunting(t, w='#d8402f'):
+    """Satu belahan gunting sejajar bidang (x, z), porosnya di titik nol, mata pisaunya ke -x, lubang gagangnya ke +x. t = 1: bilahnya di bawah dan gagangnya di atas (digambar mendatar; putar terhadap titik nol)."""
+    b, g = _besi('#cfd6e0', .22), mat('gagang gunting ' + w, w, .35, lapis=.7); y = -.20 * t
+    B = [(-9.3, -.02 * t), (-8.2, .34 * t), (-5.5, .62 * t), (-1.0, .78 * t), (1.2, .70 * t), (1.9, .52 * t), (1.9, -.52 * t), (.6, -.60 * t), (-.8, -.42 * t), (-9.0, -.08 * t)]; profil(B if t > 0 else B[::-1], .26, b, y, .03)
+    c = (7.9, 1.75 * t); R = lambda a, rx, rz: (c[0] + rx * cos(a) * cos(.18 * t) - rz * sin(a) * sin(.18 * t), c[1] + rx * cos(a) * sin(.18 * t) + rz * sin(a) * cos(.18 * t))
+    pipa([(p[0], y, p[1]) for p in [R(2 * pi * i / 40, 2.35, 1.55) for i in range(40)]], .42, g, siklik=True); pipa([(.9, y, .0), (2.4, y, .10 * t), (4.0, y, .42 * t), (5.4, y, .95 * t), (6.0, y, 1.35 * t)], .50, g, ujung=lambda u: 1.0 + .12 * u)
+def u8_tiga_jenis():
+    """Tiga jenis tuas, 36 x 33 satuan, tiga baris setinggi 110 satuan SVG; bendanya di x < 246, tulisannya di kanan. Letak titiknya (satuan SVG):
+    gunting T (122; 56), B (62; 56) di kertas, K (204; 31) di puncak lubang jari. Gerobak T (46; 190) di poros roda, B (112; 146) di muatan, K (221; 154) di gagang yang dekat. Sekop T (200; 257) di ujung gagang, K (134; 281) di tengah batang, B (48; 300) di pasirnya."""
+    m_ = 10; P = _peta(36, 33, m_); X = lambda x: x / 10 - 18; tn = mat('alas tiga', '#d9d2c4', .9, benjol=.2, frek=5)
+    # 1 gunting memotong kertas mendatar yang dilihat hampir dari tepinya
+    c = P(122, 56); w = rad(13)
+    for t in (1, -1): induk(_isi(lambda: _belahan_gunting(t)), tuple(c), (0, -w * t, 0))
+    cakram(c.x, -.30, c.z, .52, .22, _besi('#8f98a6', .3), .06); kubus((.62, .06, .12), (c.x, -.53, c.z), mat('alur poros', '#4b5361', .5), .02, (0, .6, 0))
+    kr = mat('kertas kuning', '#ffcf4a', .75, pijar=.10); xk, xb, x0 = X(92), X(62), X(7); mk = rad(24)   # kertasnya miring ke kamera supaya terlihat sebagai lembaran; di kanan B sudah terpotong
+    for q in (-1, 1): lembar(lambda i, j: (lambda x, y: (x, y * cos(mk), c.z + y * sin(mk) + .10 * sin(2.6 * i) * (1 - i) + q * max(0, x - xb) * .15 - .16 * (abs(y) / 3.6) ** 2))(x0 + (xk - x0) * i, q * 3.6 * j), 60, 20, kr, tebal=.05)
+    # 2 gerobak pasir yang diangkat gagangnya
+    z0 = P(0, 212)[2]; kubus((23.6, 5.0, .34), (X(126), .4, z0 - .17), tn, .12); a = P(46, 190); r = (a.z - z0); hj, bs, kt = mat('bak gerobak pasir', '#2f8f6b', .4, lapis=.6), mat('rangka gerobak pasir', '#4b5361', .4, logam=.5, lapis=.3), mat('ban gerobak pasir', '#23262e', .8, benjol=.3, frek=14)
+    pipa([(a.x + (r - .42) * cos(2 * pi * i / 40), 0, a.z + (r - .42) * sin(2 * pi * i / 40)) for i in range(40)], .42, kt, siklik=True); cakram(a.x, -.12, a.z, r - .72, .24, mat('pelek gerobak pasir', '#f2b72e', .4, lapis=.6), .05); cakram(a.x, -.62, a.z, .34, .3, _besi('#cfd6e0', .25), .05); antara((a.x, -1.0, a.z), (a.x, 1.0, a.z), .16, _besi('#cfd6e0', .25))
+    G = P(232, 150)
+    for s in (-1, 1): pipa([(a.x - .2, s * .85, a.z + .05), (a.x + 2.3, s * 1.25, a.z + .95), (X(120), s * 1.65, a.z + 1.75), (X(172), s * 1.9, a.z + 2.55), (X(205), s * 2.0, G.z - .35), (G.x, s * 2.0, G.z + .02)], .22, bs); antara((X(212), s * 2.0, G.z - .12), (G.x + .1, s * 2.0, G.z + .05), .34, mat('karet gagang', '#d8402f', .6), tumpul=.08); pipa([(X(150), s * 1.75, a.z + 2.2), (X(156), s * 1.75, z0 + 1.1), (X(170), s * 1.75, z0 + .95), (X(174), s * 1.8, a.z + 2.5)], .18, bs)
+    A = [(X(80), 1.2, a.z + 1.3), (X(148), 1.35, a.z + 2.2)]; B = [(X(56), 2.2, a.z + 3.55), (X(176), 2.5, a.z + 5.1)]; n = 7; V = [(x, s * y, z) for (x, y, z) in A + B for s in (-1, 1)]
+    o = jala('bak pasir', V, [(0, 1, 3, 2), (0, 2, 6, 4), (1, 5, 7, 3), (0, 4, 5, 1), (2, 3, 7, 6)], hj, halus=False); q = o.modifiers.new('t', 'SOLIDIFY'); q.thickness = .16; q.offset = 0; q = o.modifiers.new('b', 'BEVEL'); q.width = .07; q.segments = 3
+    pipa([V[4], V[6], V[7], V[5]], .15, hj, siklik=True, jenis='POLY'); u = Vector(B[1]) - Vector(B[0]); e = _pasir(0, 0, 0, 5.9, 2.2, 2.3, 3); e.location = ((B[0][0] + B[1][0]) / 2 + .05, 0, (B[0][2] + B[1][2]) / 2 - .35); e.rotation_euler = (0, -math.atan2(u.z, u.x), 0)
+    # tangan yang mengangkat kedua gagangnya
+    for y, dx, a_, L in ((2.0, .35, .62, .98), (-2.0, 0, .16, .92)): _tangan8((X(221) + dx, y - .72, G.z + 1.30), (0, .02, -1), (0, -1, .0), 2.8, ((8, 88, 66),) * 4, ((.20, .27, -.10), (.34, .30, -.24), (.44, .24, -.36)), (a_, .10, 1), L, -1, manset=.32)
+    # 3 sekop mengangkat pasir
+    z1 = P(0, 322)[2]; kubus((23.6, 5.0, .34), (X(126), .4, z1 - .17), tn, .12); _pasir(X(42), 1.2, z1 - .02, 3.6, 2.0, 2.0, 5); p, q = P(78, 302), P(200, 257); d = (q - p).normalized(); up = Vector((-d.z, 0, d.x)); kb = kayu('batang sekop', '#e0ad6c', '#a86f3a', .8, 'Z', .5, .2)
+    antara(tuple(p - d * .3), tuple(q - d * 1.4), .27, kb, .30); mr = mat('gagang sekop', '#d8402f', .4, lapis=.6); [pipa([tuple(q - d * 1.7), tuple(q - d * 1.4), tuple(q - d * 1.0 + Vector((0, s * .62, 0))), tuple(q + Vector((0, s * .72, 0)))], .18, mr) for s in (-1, 1)]; antara(tuple(q + Vector((0, -.86, 0))), tuple(q + Vector((0, .86, 0))), .24, mr, tumpul=.06); antara(tuple(p - d * .7), tuple(p + d * 1.6), .38, bs, .33)
+    # daun sekop hampir mendatar, menampung pasir
+    f = (Vector((-1, 0, -.16))).normalized(); g = Vector((-f.z, 0, f.x)) * -1; g = Vector((0, 0, 1)) - f * f.z; g.normalize(); b0 = p - d * .55
+    lembar(lambda i, j: tuple(b0 + f * (4.7 * j) + Vector((0, (2 * i - 1) * (1.55 * (1 - .55 * max(0, j - .55) ** 2 / .2) if j > .0 else 1.55), 0)) + g * (.42 * abs(2 * i - 1) ** 2.2 - .02)), 24, 24, mat('daun sekop', '#8f98a6', .35, logam=.8), tebal=.12); e = _pasir(0, 0, 0, 2.0, 1.2, 1.7, 8, .3); e.location = tuple(b0 + f * 2.55 + g * .12); e.rotation_euler = (0, .16, 0)
+    # tangan bawah (kuasa) dan tangan atas (tumpu)
+    k = P(134, 281.3); _tangan8(tuple(k + up * 1.18 + Vector((0, -.66, 0))), tuple(-up), (0, -1, 0), 2.7, ((8, 90, 66),) * 4, ((.20, .27, -.10), (.34, .30, -.24), (.44, .24, -.36)), tuple(up * .85 + d * .45 + Vector((0, .1, 0))), 1.02, -1, manset=.34)
+    f = Vector((-.86, 0, -.50)).normalized(); g = Vector((-.50, 0, .86)); _tangan8(tuple(q - f * 1.20 + g * .42), tuple(f), tuple(g), 2.7, ((30, 78, 60),) * 4, ((.22, .24, -.10), (.36, .20, -.20), (.46, .10, -.28)), (.90, .0, .40), 1.02, 1, manset=.34)
+    _terang(2.6); kamera_datar(36, m_); return dict(tembus=True)
+def u8_kapak():
+    """Kapak dilihat tepat sepanjang mata pisaunya, jadi kepalanya tampak sebagai baji di balok kayu yang mulai terbelah; gagangnya lurus menjauh sehingga tersembunyi di belakang kepalanya. Di kiri atas ada kapak yang sama dari samping. 36 x 20 satuan. Letak dalam satuan SVG:
+    baji: ujungnya (180; 150), sisi-sisinya lewat (171; 108) dan (189; 108) di permukaan balok sampai (161; 62) dan (199; 62), tepi atas muka depannya y = 46. Balok x 70-290, y 108-194; celahnya berujung di (180; 178). Kapak kecil dari samping: x 8-112, y 18-62."""
+    m_ = 6; P = _peta(36, 20, m_); X = lambda x: x / 10 - 18; d0 = -2.6; Z = lambda y, d=d0: P(0, y, d)[2]; H = lambda *a: [(X(x), Z(y)) for x, y in a]; r = _acak(4)
+    # balok yang terbelah: celahnya sedikit lebih lebar daripada bajinya
+    k = kayu('balok terbelah', '#dca566', '#b0733c', .5, 'Z', .7, .05); ki = [(166.5, 107), (169, 122), (172.5, 137), (174.6, 150), (177.4, 163), (179.4, 178)]; ka = [(181, 165), (184.8, 151), (187.6, 137), (190.6, 122), (193.5, 107)]
+    kiri = [(72, 194), (70.5, 172), (70.8, 150), (69.0, 128), (67.5, 109)]; kanan = [(292.5, 109), (291.0, 128), (289.6, 150), (289.8, 172), (288, 194)]
+    profil(H(*kiri, *ki, *ka, *kanan), 5.2, k, 0, .07); jala('dalam celah', [(X(x), e, Z(y, e)) for e in (2.45,) for x, y in ((164, 103.4), (180, 172), (196, 103.4))], [(0, 1, 2)], mat('dalam celah', '#4a2c16', .95), halus=False); jala('dinding celah', [(X(x), e, Z(y, e)) for e in (.4,) for x, y in ((162, 109), (180, 184), (198, 109))], [(0, 1, 2)], mat('dalam celah', '#4a2c16', .95), halus=False)
+    for x0, x1 in ((69, 165), (195, 291)): [antara((X(x0 + (x1 - x0) * i / 9 + r.uniform(-3, 3)), d0 - .005, Z(112 + r.uniform(0, 8))), (X(x0 + (x1 - x0) * i / 9 + r.uniform(-3, 3)), d0 - .005, Z(188 - r.uniform(0, 10))), .022, mat('serat balok', '#a06a38', .9), seg=6) for i in range(1, 9)]
+    # kepala kapak; muka depannya di y0
+    y0 = -2.5; ZK = lambda y: Z(y, y0); b, t = _besi('#d3dae4', .30), mat('cat baji', '#d8402f', .45, lapis=.4); S = [(150, .5), (142, 2.6), (128, 5.2), (108, 9.0), (84, 14.2)]; A = [(84, 14.2), (62, 19.0), (52, 20.2), (46, 20.2)]
+    for Q, m, e in ((S, b, 4.8), (A, t, 4.4)): profil([(X(180 - w), ZK(y)) for y, w in Q] + [(X(180 + w), ZK(y)) for y, w in Q[::-1]], e, m, y0 + e / 2, .07)
+    # ujung gagang di lubang kepala, lalu gagangnya menjauh
+    gk, gm = kayu('gagang baji', '#e6b87a', '#b57d43', .9, 'Z', .5, .2), mat('pasak gagang', '#8f98a6', .35, logam=.8); c = P(180, 66, y0 - .12); o = silinder(1.0, 1.2, (c.x, y0 + 1.0, c.z), gk, .12, (pi / 2, 0, 0), 48); o.scale = (1.0, 1.35, 1); kubus((.16, .10, 1.7), (c.x, y0 - .22, c.z), gm, .02)
+    o = _kapak(L=7.4, k=1.0); o.location = tuple(P(93, 60)); o.rotation_euler = (0, 0, pi + rad(9))
+    _terang(2.6); kamera_datar(36, m_); return dict(tembus=True)
+def _susun_tali(P, X0, tl, r=1.0):
+    """Titik tali di sekitar roda: pusat (x, y) SVG, dari sudut a ke b (derajat, 0 = kanan, 90 = atas)."""
+    return lambda x, y, a, b, n=12: [tuple(P(x, y) + Vector((r * cos(rad(a + (b - a) * i / n)), 0, r * sin(rad(a + (b - a) * i / n))))) for i in range(n + 1)]
+def u8_susunan_katrol():
+    """Empat susunan katrol di bawah satu balok dengan peti yang sama; 36 x 24 satuan. Letak dalam satuan SVG:
+    tetap: tali beban x = 28, tali tarik x = 48 (ujungnya y = 146). Bergerak: tali terikat x = 92, tali tarik x = 112 (ujungnya y = 66). Majemuk 2: tali x = 160 dan 180, tali tarik x = 200. Majemuk 4: tali x = 252, 272, 292, 312, tali tarik x = 332; ujung tali tarik y = 146.
+    Katrol tetap y = 44, katrol bergerak y = 126, jari-jari alurnya 10. Peti 32 x 32, y 164-196, tengahnya x = 28, 102, 170, 282; di y > 200 kosong. Garis potong tali: y = 104."""
+    P = _peta(36, 24); X = lambda x: x / 10 - 18; tl = mat('tali susunan', '#efdcae', .85, benjol=.8, frek=16, jarak=.03); bs, bt = mat('besi susunan', '#4b5361', .4, logam=.5, lapis=.3), _besi('#d5dbe4', .25); ts = .115; L = _susun_tali(P, X, tl)
+    zb = P(0, 14, .4)[2]; kubus((35.4, 1.2, 1.2), (0, .5, zb), kayu('balok susunan', '#d39a5c', '#93602f', .6, 'X', .55, .15), .08); zd = P(0, 20)[2]
+    def roda(x, y, atas):
+        c = P(x, y); induk(_isi(lambda: _pelek_katrol(1.24, .92, .52)), tuple(c)); z1 = zd - .02 if atas else P(x, y + 22)[2]
+        [kapsul((c.x, s * .44, c.z), (c.x, s * .44, z1 - (.3 if atas else -.35)), .15, bs) for s in (-1, 1)]; kubus((.5, 1.2, .32), (c.x, 0, z1 + (-.28 if atas else .30)), bs, .06); cakram(c.x, -.58, c.z, .23, .16, bt, .04); (kubus((1.5, 1.2, .18), (c.x, 0, z1 - .06), bs, .04) if atas else None)
+    def ikat(x): c = P(x, 27); cincin(c.x, 0, c.z, .26, .09, bt); antara((c.x, 0, c.z + .26), (c.x, 0, zd + .1), .10, bt); cakram_z(c.x, 0, zd - .04, .32, .12, bt); return P(x, 30)
+    def sambung(x): a_, b_ = P(x, 146), P(x, 154); antara(tuple(a_), tuple(b_), .13, bt); cincin(a_.x, 0, b_.z - .02, .17, .07, bt)
+    def tali(T): pipa([tuple(v) for v in T], ts, tl, jenis='POLY')
+    def peti(x, y1): e = induk(_isi(lambda: _peti8(3.2)), tuple(P(x, 196, 0))); c, z2 = P(x, 164), P(x, y1); q = P(x, 156); [pipa([(q.x, 0, q.z), (q.x + s * 1.25, d, c.z + .02)], .07, tl, jenis='POLY') for s in (-1, 1) for d in (-1.1, 1.1)]; cincin(q.x, 0, q.z + .12, .20, .08, bt); return q
+    def ujung(T): bola(.20, tuple(T), tl); bola(.15, tuple(Vector(T) + Vector((0, 0, -.3 if T[2] < 3 else .3))), tl)
+    # tetap
+    q = peti(28, 156); e = P(48, 146); tali([tuple(q + Vector((0, 0, .3)))] + L(38, 44, 180, 0) + [e]); roda(38, 44, 1); ujung(e)
+    # bergerak
+    a = ikat(92); e = P(112, 66); peti(102, 148); tali([a] + L(102, 126, 180, 360) + [e]); roda(102, 126, 0); sambung(102); ujung(e)
+    # majemuk 2 tali
+    a = ikat(160); e = P(200, 146); peti(170, 148); tali([a] + L(170, 126, 180, 360) + L(190, 44, 180, 0) + [e]); roda(170, 126, 0); sambung(170); roda(190, 44, 1); ujung(e)
+    # majemuk 4 tali dengan balok beban
+    a = ikat(252); e = P(332, 146); tali([a] + L(262, 126, 180, 360) + L(282, 44, 180, 0) + L(302, 126, 180, 360) + L(322, 44, 180, 0) + [e]); [roda(x, 126, 0) for x in (262, 302)]; [roda(x, 44, 1) for x in (282, 322)]; ujung(e)
+    c = P(282, 149); kubus((5.4, .9, .55), tuple(c), mat('balok beban', '#3f4652', .4, logam=.5, lapis=.3), .08); peti(282, 151)
+    _terang(2.6); kamera_datar(36, 4); return dict(tembus=True)
