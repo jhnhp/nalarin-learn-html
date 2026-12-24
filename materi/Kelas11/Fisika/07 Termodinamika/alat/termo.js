@@ -67,4 +67,28 @@
     segar();
   });
   misi('molekul', {sering: k => k.t === 300 && Math.abs(k.p - 200) < .5, panas: k => k.n === 20 && k.V === 6 && Math.abs(k.p - 200) < .5, tetap: k => k.n > 20 && Math.abs(k.p - 100) < .5});
+
+  /* ---------- 2. balapan dua gas ---------- */
+  buat('balap', isi => {
+    const GAS = [['Helium', 4, '#ffd0a0', '#d9660f', 3.4], ['Oksigen', 32, '#ffb8b0', '#c1322a', 5]], NITRO = ['Nitrogen', 28, '#a9c8ff', '#1f55c9', 4.7], laju = (T, M) => Math.sqrt(3 * 8.31 * T / (M / 1000));
+    const pilih = segmen(isi, 'Gas kedua', GAS.map(g => g[0]), i => { ke = i; segar(); }), s = bidang(isi, 244, 'Dua kotak gas. Kotak atas berisi nitrogen, kotak bawah gas kedua. Di sampingnya ada batang laju dan batang energi kinetik'), k = kendali(isi); let ke = 0;
+    const suhu = ['Suhu nitrogen', 'Suhu gas kedua'].map((n, i) => geser(k, n, [200, 800, 10, i ? 500 : 300], v => v + ' K', segar)), kata = kabar(isi), warnaId = [id(), id(), id()];
+    Alat.svg('defs', {}, s).innerHTML = [NITRO, ...GAS].map((g, i) => bolaIsi(warnaId[i], g[2], g[3])).join('');
+    const jalur = [0, 1].map(i => { const g = Alat.svg('g', {}, s), kotak = Alat.svg('g', {}, g), rombongan = [NITRO, ...GAS].map((q, j) => (i ? j > 0 : !j) ? kerumunan(s, Alat.svg('g', {}, g), {n: 16, r: q[4], isi: `url(#${warnaId[j]})`, benih: 11 + 6 * j}) : null); return {kotak, rombongan}; });
+    function segar(){
+      const G = [NITRO, GAS[ke]], T = suhu.map(g => g.v), v = T.map((t, i) => laju(t, G[i][1]));
+      jalur.forEach(({kotak, rombongan}, i) => {
+        const y = 118 * i + 8, [nama, M] = G[i], w = warnaSuhu(T[i], 200, 800), E = T[i] * .0207;
+        kotak.innerHTML = `<rect x="4" y="${y + 24}" width="216" height="86" rx="10" fill="${w}" fill-opacity=".2" stroke="var(--line-2)" stroke-width="2"/>` + kecil(6, y + 15, `<tspan style="fill:var(--ink)">${nama}</tspan>, ${M} g/mol`, 'start') + kecil(220, y + 15, T[i] + '\u00a0K', 'end', 'var(--ink)')
+          + kecil(234, y + 38, `laju <tspan style="fill:var(--ink);font-weight:700">${tulis(Math.round(v[i]))}</tspan>\u00a0m/s`, 'start') + `<rect x="234" y="${y + 45}" width="${r1(120 * v[i] / 2240)}" height="14" rx="4" fill="${H}"/>`
+          + kecil(234, y + 81, `energi <tspan style="fill:var(--ink);font-weight:700">${desimal(E, 1)}</tspan>`, 'start') + `<rect x="234" y="${y + 88}" width="${r1(120 * T[i] / 800)}" height="14" rx="4" fill="${J}"/>`;
+        rombongan.forEach((r, j) => { if(r) r.atur([5, y + 25, 219, y + 109], v[i] / 8.5, i && j - 1 !== ke ? 0 : 16); });
+      });
+      const [a, b] = G.map(g => g[0]), n = b.toLowerCase(), panas = T[0] > T[1] ? 0 : 1, cepat = v[0] > v[1] ? 0 : 1, sama = Math.abs(v[0] - v[1]) / v[0] < .006;
+      kata(T[0] === T[1] ? `Suhunya sama, jadi energi kinetik rata-ratanya sama. ${G[cepat][0]} lebih cepat karena molekulnya lebih ringan.` : sama ? `Lajunya sama. ${b} lebih berat, jadi suhunya harus lebih tinggi.` : T[0] === 800 ? '800 K adalah 4 kali 200 K. Energi nitrogen jadi 4 kali, tetapi lajunya hanya 2 kali.' : panas !== cepat ? `${G[panas][0]} lebih panas, tetapi ${cepat ? n : 'nitrogen'} lebih cepat karena molekulnya lebih ringan.` : `${G[panas][0]} lebih panas, energinya lebih besar, dan lajunya juga lebih besar.`, sama || T[0] === T[1] ? 'ok' : '');
+      lapor(isi, {gas: ke, a: T[0], b: T[1], sama});
+    }
+    pilih(0); segar();
+  });
+  misi('balap', {energi: k => k.gas === 0 && k.a === k.b, laju: k => k.gas === 1 && k.sama, dobel: k => k.a === 800});
 })();

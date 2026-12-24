@@ -108,3 +108,68 @@ def f11t_payung():
         for k in range(5): b = 2 * pi * k / 5 + a.random(); d = a.uniform(.12, .32); bola(a.uniform(.018, .045), (x + d * cos(b), y + d * sin(b), z + a.uniform(.1, .34)), t, seg=10)
     for i in range(40): b = 2 * pi * a.random(); bola(.09, ((R + .05) * cos(b), (R + .05) * sin(b), a.uniform(1, 5.0)), t, (1, 1, 1.5), 12)
     langit([(-1, '#6f7c8a'), (0, '#9aa8b5'), (1, '#c9d3dc')], .9); lampu((-7, -8, 12), 1500, 5, '#eef4fb', (0, 0, 5)); lampu((8, 6, 9), 900, 4, '#dfe9f5', (0, 0, 5)); kamera((0, -17, 7.4), (0, 0, 4.4), 44); return dict(terang=.1)
+
+# ---------- pelajaran 2: suhu dan kecepatan molekul ----------
+def f11t_parfum():
+    """Botol parfum menyemprot; satu molekul wanginya menempuh jalan berliku di antara molekul udara."""
+    a = random.Random(12); emas = _baja('#d9b25c', .22); k = kaca_jernih('kaca parfum', '#c98fa6', .9, .03, 1.5); kubus((2.5, 1.3, 2.7), (-5.6, .3, 1.35), k, .32, seg=6); kubus((2.1, .95, 1.6), (-5.6, .3, 1.02), mat('cairan parfum', '#f27d9b', .08, lapis=1, sss=.3), .2, seg=5); kubus((2.42, 1.22, .3), (-5.6, .3, .18), mat('dasar parfum', '#f6d9e1', .05, lapis=1), .12)
+    bubut([(0, 0), (.62, 0), (.62, .22), (.42, .3), (.42, .62), (.55, .7), (.55, 1.35), (.4, 1.5), (0, 1.5)], emas, (-5.6, .3, 2.68), sudut=40); antara((-5.6, .3, 3.75), (-4.75, .3, 3.75), .13, emas); bola(.17, (-4.72, .3, 3.75), emas); pipa([(-5.9, .3, 3.75), (-6.6, .3, 3.9), (-7.1, .2, 3.3), (-7.5, .1, 2.6)], .09, _karet('#c8506c')); bola(.72, (-7.7, .05, 1.95), mat('bola karet', '#d9607c', .45, lapis=.3), (1, 1, 1.1)); pipa([(-7.75, 0, 1.2), (-7.8, -.1, .7), (-7.6, -.2, .25)], .06, emas)
+    kabut = asap_bahan('kabut parfum', '#ffeef2', .34, 1.6)
+    for i in range(16): q = i / 15; o = bola(.18 + .75 * q, (-4.3 + 3.2 * q, .3 + a.uniform(-.25, .25) * q, 3.8 + a.uniform(-.3, .3) * q + .25 * q), kabut, seg=28, goyang=.25); o.visible_shadow = False
+    u = mat('molekul udara', '#8fb8ea', .3, lapis=.7); P = [(-2.6, 0, 4.1), (-1.5, .1, 5.2), (-.9, -.1, 3.4), (.2, .1, 4.6), (-.3, 0, 2.5), (1.5, .1, 3.1), (1.2, -.1, 5.3), (2.7, 0, 4.2), (2.3, .1, 2.0), (4.0, 0, 2.9), (4.4, .1, 5.0), (5.6, 0, 3.6)]
+    for (x, y, z), (x2, y2, z2) in zip(P, P[1:]):
+        d = (Vector((x2, y2, z2)) - Vector((x, y, z))).normalized(); bola(.23, tuple(Vector((x2, y2, z2)) + d * .42), u, seg=28)
+    for _ in range(46):
+        q = Vector((a.uniform(-3.4, 9), a.uniform(-.6, 2.8), a.uniform(1.0, 6.9)))
+        if min((q - Vector(p)).length for p in P) > .75: bola(.2, tuple(q), u, seg=24)
+    pipa(P, .045, pijar('lintasan wangi', '#e0486c', 1.1), jenis='POLY'); bola(.3, P[-1], mat('molekul wangi', '#e0486c', .25, lapis=.8, pijar=.15)); layar('#dbe6f3', dalam=7, z=-3); kubus((40, 9, .4), (0, 1.0, -.2), kayu('meja rias', '#d9ab74', '#a87a48', .5, 'X', .4, .3), .06)
+    langit([(-1, '#c9cfdd'), (0, '#f4f1ec'), (1, '#e6efff')], .65); lampu((-7, -7, 11), 1300, 4, '#fff0d8', (0, 0, 2)); lampu((9, -6, 8), 420, 5, '#dbe8ff', (0, 0, 2)); kamera((-.4, -16.5, 4.6), (-.4, 0, 3.15), 36); return dict(terang=.1)
+
+# ---------- pelajaran 3: hukum Boyle ----------
+def _keripik(x, y, z, isi=1.0, w='#e23f2e', putar=0, tegak=.12, s=1):
+    """Bungkus keripik berdiri; isi = 1 biasa, 2 menggembung."""
+    m = mat('bungkus ' + w, w, .28, lapis=.8, benjol=.12, frek=3, jarak=.05); W, T = 3.1, 4.3
+    def f(d):
+        def g(u, v):
+            q, r = 2 * u - 1, 2 * v - 1; e = max(0, 1 - abs(r) ** 5) * max(0, 1 - abs(q) ** 3); keriput = .10 * noise.noise(Vector((q * 3.2, r * 3.4, d * 4 + isi))) * (1.7 - .55 * isi) * (1 - abs(r) ** 8); W2 = W * (1 - .055 * isi * (1 - r * r)); return (q * W2 / 2, d * (.62 * isi * e ** .55 + .03) + keriput * d, r * T / 2 * (1 - .012 * isi))
+        return g
+    with Kumpul() as g:
+        for d in (-1, 1): lembar(f(d), 56, 72, m)
+        for r in (-1, 1): kubus((W * .985, .05, .3), (0, 0, r * (T / 2 - .06)), _baja('#e4e7ec', .3), .01); [kubus((.03, .07, .3), (-W * .47 + W * .94 * i / 30, 0, r * (T / 2 - .06)), _baja('#c9ced8', .35), 0) for i in range(31)]
+        muka = -(.62 * isi + .06); kuning, p = mat('label keripik', '#ffd34d', .4, lapis=.5), mat('tulisan keripik', '#ffffff', .4, lapis=.4); bola(1, (0, muka + .06, -.35), kuning, (1.02, .12, .78), 48); _tulis('KERIPIK', .52, (0, muka - .05, 1.02), p, tebal=.05)
+        for i, (u, v) in enumerate(((-.32, -.2), (.3, -.32), (.0, -.62))): bola(.42, (u, muka - .02, v), mat('keripik', '#e8a93a', .5, benjol=.4, frek=8), (1, .14, .72), 28, (0, .5 * i, 0))
+    return induk(g.isi, (x, y, z + T / 2 * s), (-tegak, 0, putar), s)
+def f11t_keripik():
+    """Dua bungkus keripik yang sama: di pantai kempis, di gunung menggembung. Gambarnya terbelah dua."""
+    kubus((.1, 60, 40), (0, 20.5, 0), pijar('sekat', '#ffffff', 1.0), 0); pasir = mat('pasir pantai', '#ecd3a0', .95, benjol=.4, frek=14, jarak=.03); lembar(lambda u, v: (-40 + 39.9 * u, -14 + 24 * v, .12 * noise.noise(Vector((u * 18, v * 9, 0))) - .05), 80, 50, pasir); air = mat('laut pantai', '#2fa3c4', .08, lapis=1, benjol=.5, frek=1.4, jarak=.12); kubus((60, 110, .1), (-30.1, 64.5, -.02), air, 0)
+    for i in range(3): pipa([(-40 + 2 * j, 9.6 + i * 1.7 + .35 * sin(j * .9 + i), .05) for j in range(20)], .035, mat('buih', '#ffffff', .8))
+    from adegan_energi import _kelapa
+    _kelapa(-11.5, 7.5, 0, 7.5, 2, 1.6); h = mat('rumput gunung', '#7fae5c', .95, ragam=.4, gelap='#5f8d45', frek=2, benjol=.4); lembar(lambda u, v: (.1 + 40 * u, -14 + 40 * v, .18 * noise.noise(Vector((u * 14, v * 12, 4)))), 80, 70, h); g = mat('lereng gunung', '#6f7f8f', .95, ragam=.6, gelap='#4c5a68', frek=.35, benjol=.8, jarak=.4)
+    for x, y, t, r in ((17, 52, 17, 20), (32, 60, 22, 25), (6.5, 66, 13, 17)): bubut([(r * (1 - q) + 1.2 * q, t * q ** 1.25) for q in [i / 14 for i in range(15)]] + [(0, t * .94)], g, (x + 6, y, -1), seg=64)
+    for i, (x, y) in enumerate(((9.5, 14), (12.5, 18), (16, 15), (6.6, 22))): cemara(x, y, 0, 5.5 + i % 2)
+    for i in range(9): o = bola(2.2, (4 + i * 4, 40 + (i % 3) * 3, 3.2 + .6 * sin(i)), asap_bahan('kabut gunung', '#ffffff', .5), (2.6, 1, .5), 24); o.visible_shadow = False
+    _keripik(-4.3, 0, .0, .55, putar=.62); _keripik(4.3, 0, .1, 1.9, putar=-.62); langit([(-1, '#a9c0a0'), (0, '#fdf0dc'), (.3, '#a9d2f5'), (1, '#5b9fe2')], .75); matahari((.4, .6, -.75), 3.1, '#fff1d8', 2); kamera((0, -15.5, 3.4), (0, 0, 2.5), 37); return dict(terang=.02)
+def f11t_penyelam():
+    """Penyelam di dalam laut; gelembung napasnya membesar selama naik."""
+    a = random.Random(8); k = mat('baju selam', '#23304a', .55, lapis=.2); garis = mat('garis selam', '#f2b01e', .45, lapis=.3); kulit = mat('kulit penyelam', '#c98d62', .55, sss=.15)
+    with Kumpul() as g:
+        kapsul((0, 0, 0), (2.3, 0, .35), .62, k, .72); bola(.6, (3.25, 0, .72), k, (1.05, .95, 1)); bola(.42, (3.55, -.12, .66), kulit, (.8, .95, .95)); kubus((.5, .95, .52), (3.78, -.06, .82), mat('masker', '#16202f', .08, lapis=1), .16); kubus((.3, .5, .28), (3.98, -.1, .34), _karet(), .08)
+        for y in (-.42, .42): kapsul((-.1, y * .8, -.05), (-1.6, y * 1.1, .25 - y * .5), .34, k, .27); kapsul((-1.6, y * 1.1, .25 - y * .5), (-2.9, y, .1 + y * .5), .26, k, .2); lempeng([(0, -.18), (.9, -.42), (1.75, -.5), (1.85, 0), (1.75, .5), (.9, .42), (0, .18)], .09, garis, (-2.95, y, .1 + y * .5), (pi, 0, 0), tumpul=.03).rotation_euler = (0, pi - .12 * (1 if y > 0 else -1), 0)
+        kapsul((2.2, -.7, .3), (2.9, -1.05, -.6), .24, k, .2); kapsul((2.9, -1.05, -.6), (3.9, -.85, -.55), .19, k, .15); bola(.2, (4.05, -.83, -.55), kulit); kapsul((.1, .05, .98), (2.0, .05, 1.22), .42, _cat('#e2b13b', .25)); antara((2.35, .05, 1.26), (2.62, .05, 1.3), .14, _baja()); pipa([(2.6, .05, 1.3), (3.1, -.6, 1.5), (4.0, -.75, .9), (4.02, -.3, .36)], .06, _karet()); [antara((x, -.05, -.62), (x, -.05, 1.0), .05, garis) for x in ()]
+    induk(g.isi, (-3.2, 0, -2.6), (0, -.12, .12), .95); gm = mat('gelembung', '#e9fbff', .02, tembus=1, ior=1.06, lapis=1, pijar=.05); gt = mat('kilau gelembung', '#ffffff', .1, pijar=1.2)
+    for i in range(15):
+        q = i / 14; r = .12 + .50 * q ** 1.15; x, y, z = 1.15 + .55 * sin(i * 1.3) + .9 * q, -.4 + a.uniform(-.3, .3), -1.6 + 8.2 * q ** .92; bola(r, (x, y, z), gm, (1.12, 1.12, .9), 32); bola(r * .2, (x - r * .4, y - r * .75, z + r * .35), gt, seg=12)
+    for i in range(20): q = a.random(); bola(.05 + .1 * q, (1.2 + a.uniform(-.7, 1.2) + .8 * q, a.uniform(-.8, .5), -1.4 + 8 * q), gm, seg=16)
+    from adegan_iklim import _karang
+    dasar = mat('dasar laut', '#c9b98a', .95, benjol=.6, frek=2, jarak=.15); lembar(lambda u, v: (-22 + 44 * u, -4 + 24 * v, -5.6 + .5 * noise.noise(Vector((u * 6, v * 4, 1)))), 60, 40, dasar)
+    for x, y, s, w, b in ((-8.2, 3, 1.2, '#f07f6a', 1), (-5.6, 5, 1.0, '#e8b23c', 2), (6.6, 3.4, 1.25, '#c86fd0', 3), (9.2, 5.5, 1.1, '#f07f6a', 4), (3.4, 6.5, 1, '#58c0a8', 5)): _karang(x, y, -5.4, s, w, b)
+    from fauna import hewan
+    for x, y, z, s, p in ((7.0, 2.5, .6, .42, 0), (8.6, 4.0, 1.7, .36, 0), (-7.4, 4, 1.6, .4, pi)): hewan('ikan_kecil', (x, y, z), s, p)
+    langit([(-1, '#0d4d74'), (-.1, '#1f86ae'), (.25, '#4fb9d6'), (1, '#c4f3fb')], .95); matahari((.15, .35, -1), 2.2, '#dff8ff', 6); lampu((-4, -9, 6), 700, 5, '#d8f4ff', (0, 0, 0)); kamera((0, -15.5, .4), (0, 0, .2), 36); return dict(terang=.1)
+def f11t_tongkat():
+    """Tongkat suntikan mendatar: karet di kiri, piring ibu jari di kanan. 16 x 7 satuan, muka karetnya di x = -7,6."""
+    p, h = mat('plastik suntikan', '#eef2f7', .35, lapis=.4, sss=.1), _karet('#2a2d35'); r = 2.28; x0 = -7.6
+    bubut([(0, 0), (.9, .0), (r - .5, .55), (r - .06, .8), (r, .95), (r, 1.15), (r - .2, 1.3), (r - .2, 1.6), (r, 1.75), (r, 1.95), (r - .2, 2.1), (0, 2.1)], h, (x0, 0, 0), rot=(0, pi / 2, 0), sudut=50)
+    for q in (0, pi / 2): kubus((12.6, 3.3, .3), (x0 + 8.3, 0, 0), p, .06, (q + .35, 0, 0))
+    for x in (x0 + 2.2, x0 + 6.4, x0 + 10.6): bubut([(0, 0), (1.75, 0), (1.75, .25), (0, .25)], p, (x, 0, 0), rot=(0, pi / 2, 0))
+    bubut([(0, 0), (2.7, 0), (2.85, .1), (2.85, .45), (2.7, .55), (0, .55)], p, (x0 + 14.5, 0, 0), rot=(0, pi / 2, 0), sudut=40); return _selesai(16, 8)
