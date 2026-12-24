@@ -283,11 +283,6 @@ def _kulit_pisang(P, rot, u=1, layu=0):
 def _botol_kaca(P, rot, u=1, w='#5fae74'):
     with Kumpul() as g: tanpa_bayang(bubut([(0, -.45), (.13, -.46), (.145, -.43), (.145, .02), (.11, .14), (.052, .24), (.05, .42), (.064, .43), (.064, .47), (0, .47)], kaca('kaca botol' + w, w, .02, 1.45), seg=48))
     return induk(g.isi, tuple(P), rot, u)
-def _keringat(B, titik_, r=.032, b=2):
-    """Butir keringat di permukaan kepala boneka B; titik_ (y, z) dalam satuan kepala."""
-    a = _acak(b); T = []
-    for y, z in titik_: x = .60 * max(0, 1 - (y / .57) ** 2 - (z / .636) ** 2) ** .5; p = B.h(x + .012, y, z); T.append((p.x, p.y, p.z, B.k * r * a.uniform(.8, 1.3)))
-    return _butiran(T, mat('keringat', '#c4e7fb', .02, lapis=1, pijar=.10, alfa=.70), bulat=3, skala=(1, 1, 1.3))
 def _tetes(B, titik_, r=.036):
     """Tetes keringat (runcing di atas) yang menempel di wajah boneka B; titik_ (y, z) dalam satuan kepala."""
     m = mat('tetes keringat', '#9fd8f7', .03, lapis=1, pijar=.12, alfa=.86)
@@ -580,7 +575,7 @@ def n8s_lapangan():
     """Sesudah lama main bola pada sore hari, seorang anak berkeringat minum dari botolnya; temannya masih menggiring bola di depan gawang bambu."""
     A = Boneka(-1.18, -.30, putar=-.34, leher=(-.06, 0, 1.75), angguk=-.40, toleh=-.12); m = A.mulut(.68); d = (A.h(1, 0, .50) - A.h(0, 0, 0)).normalized(); G = m + d * .20; W = A.w
     A.buat(baju=_kain_basah('#2f7fe0', [(*W(.42, 0, 1.72), .30), (*W(.46, 0, 1.30), .21), (*W(.10, -.56, 1.16), .24), (*W(-.46, 0, 1.45), .30)]), celana='#fbfbf8', kulit=SAWO, tungkai='pendek', mulut=None, mata='pejam', alis=.1, tangan=(dict(p=W(.20, -.60, .16), jenis='kepal', telapak=tuple(W(0, 1, 0) - W(0, 0, 0)), jari=tuple(W(.3, .5, -1) - W(0, 0, 0))), dict(p=G, jenis='genggam', r=.10, u=tuple(-d), t=(-.2, -1, .2))), siku=((-.7, -1, .1), (.3, 1, -.3))); _botol_minum(m - d * .01, d, '#38a9e6', .86)
-    _keringat(A, [(-.28, .37), (-.10, .42), (.12, .40), (-.42, .16), (-.45, -.04), (-.44, -.22), (-.34, -.38), (.30, .30), (-.18, .28), (-.37, .32), (-.50, .06), (-.22, -.44)], .034, 3)
+    _tetes(A, [(-.30, .27), (-.10, .36), (-.44, .13), (-.47, -.12), (-.37, -.35), (.12, .33), (-.24, .08)], .038)
     # teman menggiring bola
     x, y = 1.95, 2.9; B = Boneka(x, y, 1.27, putar=pi + .25, leher=(.32, 0, 1.70), toleh=.2, angguk=.22); q = pi + .25; f = Vector((cos(q), sin(q), 0)); O = Vector((x, y, 0))
     B.buat(baju='#e23b3b', celana='#26385f', kulit=COKELAT, tungkai='pendek', mulut='tawa', tangan=(B.w(.75, -.45, 1.05), B.w(-.75, .55, .95)), kaki=(tuple(O - f * .62 + Vector((0, 0, .30))), tuple(O + f * .42 + Vector((0, 0, .02)))), ujung=((f.x, f.y, -.7), None)); bola_kaki(.21, tuple(O + f * .95 + Vector((0, 0, .21))), .6)
