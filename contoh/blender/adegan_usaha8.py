@@ -337,16 +337,16 @@ def u8s_batu():
     """Kebun sayur pagi hari: petani bercaping dan seorang anak memandangi batu besar yang setengah terbenam. Sebatang kayu dan sebuah batu kecil tergeletak di dekatnya."""
     r = _acak(8)
     def tanah(x, y):
-        q = (x + 30.6) % 2.6 - 1.3; b = min(1, max(0, (y - 2.6) / .7)); z = .34 * b * max(0, 1 - (abs(q) / .92) ** 4) + .05 * _derau(x, y, .9) + .025 * _derau(x, y, 3, 2); d = ((x + .1) ** 2 + (y - .1) ** 2 * 1.3) ** .5; return z + .11 * math.exp(-((d - .72) / .22) ** 2) * (1 + .5 * _derau(x, y, 1.4, 5))
+        q = (x + 30.6) % 2.6 - 1.3; b = min(1, max(0, (y - 2.6) / .7)); z = .34 * b * max(0, 1 - (abs(q) / .92) ** 4) + .05 * _derau(x, y, .9) + .025 * _derau(x, y, 3, 2); d = ((x + .1) ** 2 + (y - .1) ** 2 * 2.6) ** .5; return z + .09 * math.exp(-((d - .47) / .18) ** 2) * (1 + .5 * _derau(x, y, 1.4, 5))
     _medan(tanah, -20, 20, -8, 26, 360, 260, mat('tanah kebun', '#8a5a3a', .95, benjol=1, frek=7, jarak=.09, ragam=.6, gelap='#5f3a24', frek2=1.6)); bt = r.uniform
     [_gumpal(bt(-8, 8), bt(-4.5, 2.2), .03, bt(.05, .13), '#7a4d30') for _ in range(60)]
     # batu
-    b = mat('batu kali', '#9aa1a8', .85, benjol=.9, frek=4, jarak=.07, ragam=.6, gelap='#6b7178', frek2=1.6); bola(.76, (-.1, .1, .14), b, (1.02, .88, .98), 96, (0, .1, .4), goyang=.27, frek=1.8); bola(.27, (2.55, -1.75, .12), b, (1.2, .95, .8), 40, goyang=.3, frek=1.5)
+    b = mat('batu kali', '#9aa1a8', .85, benjol=.9, frek=4, jarak=.07, ragam=.6, gelap='#6b7178', frek2=1.6); bola(.54, (-.1, .1, .27), b, (1.06, .56, .82), 96, (0, .10, .12), goyang=.22, frek=2.0); bola(.23, (2.50, -1.75, .11), b, (1.2, .95, .8), 40, goyang=.26, frek=1.7)
     pipa([(-3.35, -1.75, .15), (-1.6, -2.0, .16), (.2, -2.1, .15), (1.85, -2.3, .15)], .11, mat('kayu bulat', '#cf9c66', .8, benjol=.8, frek=9, jarak=.03, ragam=.5, gelap='#94683c', frek2=5), ujung=lambda t: 1.12 - .22 * t); [silinder(q, .02, p, mat('ujung kayu', '#f0cf9a', .8), .004, (0, pi / 2, a)) for p, q, a in (((-3.355, -1.75, .15), .115, -.14), ((1.855, -2.3, .15), .092, -.14))]
     # petani dan anak
-    px, py = -1.72, .20; _boneka((px, py, 1.47), [(px - .12, py - .20, .02), (px + .10, py + .24, .02)], [(px + .30, py - .62, 1.72), (px - .30, py + .62, 1.42)], hadap=-.18, pandang=(.2, -.1, .5), s=1.12, topi='caping', baju='#f3ead4', celana='#7a5a40', sepatu='#a5734d', kulit='#a5734d', lengan=1, siku=((-.6, -.6, -1), (-1, .7, 0)))
+    px, py = -1.52, .20; _boneka((px, py, 1.47), [(px - .12, py - .20, .02), (px + .10, py + .24, .02)], [(px + .30, py - .62, 1.72), (px - .30, py + .62, 1.42)], hadap=-.18, pandang=(1.0, -.1, 1.0), s=1.12, topi='caping', baju='#f3ead4', celana='#7a5a40', sepatu='#a5734d', kulit='#a5734d', lengan=1, siku=((-.6, -.6, -1), (-1, .7, 0)))
     c = kayu('gagang cangkul', '#d29a5c', '#99642f', 1, 'Z'); antara((px + .30, py - .62, 2.35), (px + .36, py - .66, .1), .055, c); lembar(lambda i, j: (px + .38 - .72 * j, py - .66 + (i - .5) * .5, .30 - .20 * j - .06 * j * j), 4, 8, _besi('#8f97a3', .35), tebal=.05); silinder(.1, .16, (px + .355, py - .66, .22), _besi('#7a828f', .4), .02)
-    ax, ay = 1.66, .35; _boneka((ax, ay, 1.10), [(ax + .06, ay + .24, .02), (ax - .02, ay - .24, .02)], [(ax - .46, ay + .26, .80), (ax - .50, ay - .24, .80)], leher=(1.12, 1.28), hadap=pi + .10, pandang=(-.2, -.2, .5), lutut=((1, .2, 0), (1, -.2, 0)), siku=((-.2, -.7, .4), (-.2, .7, .4)), topi=None, **AKU)
+    ax, ay = 1.40, .35; _boneka((ax, ay, 1.10), [(ax + .06, ay + .24, .02), (ax - .02, ay - .24, .02)], [(ax - .46, ay + .26, .80), (ax - .50, ay - .24, .80)], leher=(1.12, 1.28), hadap=pi + .10, pandang=(-.2, -.2, .5), lutut=((1, .2, 0), (1, -.2, 0)), siku=((-.2, -.7, .4), (-.2, .7, .4)), topi=None, **AKU)
     # sayuran di bedengan
     with Kumpul() as k1: _kol()
     with Kumpul() as k2: _kol('#a5669a', '#7a4478', '#c99ac0')
