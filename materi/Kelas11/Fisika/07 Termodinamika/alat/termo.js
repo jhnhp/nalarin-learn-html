@@ -427,7 +427,7 @@
       kanan.innerHTML = isoterm(Th, J) + isoterm(Tc, D) + `<path d="M${L.flat().map(([x, y]) => r1(x) + ' ' + r1(y)).join('L')}Z" fill="${D}" fill-opacity="${u >= 4 ? .26 : .07}"/>` + L.map((P, i) => { const m = jepit(u - i, 0, 1), k = Math.round(24 * m); return jejak(P, 'var(--line-2)', 'stroke-width="2"') + (k ? jejak(P.slice(0, k + 1), W4[i], i === 2 ? 'opacity=".6"' : '') : ''); }).join('') + sumbu({x0: 134, y0: 212, x1: 354, y1: 14, fx, fy, ny: 'tekanan'}) + kecil(354, 230, 'volume', 'end', 'var(--ink)')
         + titik.map(([V, T], i) => { const x = fx(V), y = fy(T / V / q), d = [[9, 1], [10, -6], [6, -9], [-9, 15]][i]; return `<circle cx="${r1(x)}" cy="${r1(y)}" r="3" fill="var(--ink)"/>` + kecil(x + d[0], y + d[1], 'abcd'[i], i === 3 ? 'middle' : 'start', 'var(--ink)'); }).join('') + `<circle cx="${r1(fx(V))}" cy="${r1(fy(p))}" r="6.5" fill="${warnaSuhu(T, 200, 700)}" stroke="var(--ink)" stroke-width="2"/>`;
       const Qi = Q * jepit(u, 0, 1), Qo = Q * (1 - eta) * jepit(u - 2, 0, 1), W = Q * eta, m = .348, isiTeks = (x, y, t, w = '#fff', a = 'start') => `<text x="${r1(x)}" y="${y}" font-size="13" font-weight="700" fill="${w}" text-anchor="${a}">${t}</text>`;
-      bawah.innerHTML = `<rect x="6" y="2" width="348" height="22" rx="4" fill="var(--surface-2)"/><rect x="6" y="28" width="348" height="22" rx="4" fill="var(--surface-2)"/><rect x="6" y="2" width="${r1(Qi * m)}" height="22" rx="4" fill="${J}"/>` + (Qi > 480 ? isiTeks(14, 18, `kalor masuk ${tulis(Math.round(Qi))}\u00a0J`) : '') + `<rect x="${r1(354 - Qo * m)}" y="28" width="${r1(Qo * m)}" height="22" rx="4" fill="${J}" fill-opacity=".42"/>` + (Qo > 330 ? isiTeks(346, 44, `dibuang ${tulis(Math.round(Qo))}\u00a0J`, 'var(--ink)', 'end') : u >= 4 ? isiTeks(346, 44, `${tulis(Math.round(Qo))}\u00a0J`, 'var(--ink)', 'end') : '') + (u >= 4 ? `<rect x="6" y="28" width="${r1(W * m)}" height="22" rx="4" fill="${D}"/>` + isiTeks(6 + W * m / 2, 44, W > 300 ? `usaha ${tulis(Math.round(W))}\u00a0J` : tulis(Math.round(W)), '#fff', 'middle') : '');
+      bawah.innerHTML = `<rect x="6" y="2" width="348" height="22" rx="4" fill="var(--surface-2)"/><rect x="6" y="28" width="348" height="22" rx="4" fill="var(--surface-2)"/><rect x="6" y="2" width="${r1(Qi * m)}" height="22" rx="4" fill="${J}"/>` + (Qi > 480 ? isiTeks(14, 18, `kalor masuk ${tulis(Math.round(Qi))}\u00a0J`) : '') + `<rect x="${r1(354 - Qo * m)}" y="28" width="${r1(Qo * m)}" height="22" rx="4" fill="${J}" fill-opacity=".42"/>` + (Qo > 330 ? isiTeks(346, 44, `dibuang ${tulis(Math.round(Qo))}\u00a0J`, 'var(--ink)', 'end') : u >= 4 ? isiTeks(346, 44, `${tulis(Math.round(Qo))}\u00a0J`, 'var(--ink)', 'end') : '') + (u >= 4 ? `<rect x="6" y="28" width="${r1(W * m)}" height="22" rx="4" fill="${D}"/>` + (W > 240 ? isiTeks(6 + W * m / 2, 44, `usaha ${tulis(Math.round(W))}\u00a0J`, '#fff', 'middle') : isiTeks(12 + W * m, 44, `usaha ${tulis(Math.round(W))}\u00a0J`, 'var(--ink)')) : '');
       return c;
     }
     function cerita(){
@@ -438,4 +438,73 @@
     selesai();
   });
   misi('carnot', {putar: k => k.putar, setengah: k => k.putar && Math.abs(k.eta - .5) < 1e-9, banding: k => k.banding});
+
+
+  /* ---------- 16. kulkas yang dibelah ---------- */
+  buat('kulkas', isi => {
+    const X0 = 84, Y0 = 62, px = (x, z) => [X0 + 10 * (x + 7.4), Y0 + 10 * (17.6 - z)], bk = id(), bl = id(), s = bidang(isi, 254, 'Kulkas yang dibelah di dalam dapur. Bulatan jingga adalah kalor: sebagian di dalam kulkas, sebagian di dapur. Setiap siklus, pipa memindahkan empat bulatan dari dalam ke dapur dengan tambahan satu bulatan energi listrik'), latar = Alat.svg('g', {}, s), diam = Alat.svg('g', {}, s), gerak = Alat.svg('g', {}, s), tulisan = Alat.svg('g', {}, s);
+    const [bJalan, bPintu, bUlang] = tombol(isi, ['▶ Satu siklus', () => siklus()], ['Buka pintu', () => pintu()], ['↺', () => ulang()]), bawah = Alat.svg('g', {transform: 'translate(0 8)'}, bidang(isi, 104, 'Kotak energi pada satu siklus: 200 joule dari dalam kulkas dan 50 joule listrik menjadi 250 joule yang dilepas ke dapur')), kata = kabar(isi);
+    bUlang.setAttribute('aria-label', 'Ulangi dari awal'); bUlang.title = 'Ulangi dari awal'; let dalam, dapur, buka = false, putar = 0, terbuka = 0, sibuk = false, henti = () => {}; const AWAL = 14, PENUH = 16;
+    // letak bulatan: 16 di dalam kulkas, sisanya di kiri dan kanan kulkas; urutannya diacak supaya terisi merata
+    const susun = (n, k) => Array.from({length: n}, (_, i) => (i * k) % n), goyang = i => [3.4 * Math.sin(i * 2.7), 3.4 * Math.cos(i * 4.1)], T = (P, k) => susun(P.length, k).map(i => { const [a, b] = goyang(i); return [P[i][0] + a, P[i][1] + b]; });
+    const DALAM = T([0, 1, 2, 3].flatMap(i => [0, 1, 2, 3].map(j => [171 + 18.5 * j, 106 + 30 * i])), 7), kisi = (x, n, m) => Array.from({length: n * m}, (_, i) => [x + 17 * (i % n), 72 + 19.5 * Math.floor(i / n)]), KIRI = T(kisi(20, 4, 8), 13), KANAN = T(kisi(289, 4, 7), 9), DAPUR = Array.from({length: 60}, (_, i) => i % 2 ? KANAN[(i - 1) / 2] : KIRI[i / 2]).filter(Boolean);
+    const dingin = [[7.4, 15.0], [7.75, 13.6], [7.75, 5], [7.6, 3.4], [7.3, 1.6]].map(p => px(...p)), panas = [[7.3, 1.6], [9.6, 1.5], [10.9, 1.9]].concat([0, 1, 2, 3, 4, 5].flatMap(i => [[10.9, 2.7 + 2.05 * i], [9.6, 2.7 + 2.05 * i], [9.6, 3.72 + 2.05 * i], [10.9, 3.72 + 2.05 * i]])).map(p => px(...p)), kabel = [[345, 222], [318, 240], [276, 240], px(7.3, 1.6)], atas = [[268, 53], [120, 53]];
+    const bulat = ([x, y], w = bk) => `<circle cx="${r1(x)}" cy="${r1(y)}" r="5.6" fill="url(#${w})" stroke="#fff" stroke-width=".9"/>`, halus = t => t * t * (3 - 2 * t);
+    const ikut = (P, t) => { const d = P.slice(1).map((p, i) => Math.hypot(p[0] - P[i][0], p[1] - P[i][1])); let l = halus(jepit(t, 0, 1)) * d.reduce((a, b) => a + b, 0), i = 0; while(i < d.length - 1 && l > d[i]) l -= d[i++]; const q = d[i] ? jepit(l / d[i], 0, 1) : 1; return [P[i][0] + (P[i + 1][0] - P[i][0]) * q, P[i][1] + (P[i + 1][1] - P[i][1]) * q]; };
+    const keDapur = (a, b) => b[0] < 160 ? [a, ...atas, b] : [a, b], keDalam = (a, b) => a[0] > 160 ? [a, ...atas, [132, b[1]], b] : [a, [Math.max(a[0], 100), b[1]], b];
+    latar.innerHTML = `<defs>${bolaIsi(bk, '#ffd9a0', '#df6c0c')}${bolaIsi(bl, '#a9c8ff', '#1f55c9')}</defs><rect x="4" y="4" width="352" height="246" rx="10" fill="var(--surface-2)" stroke="var(--line-2)" stroke-width="2"/><rect x="4" y="4" width="352" height="246" rx="10" fill="${J}"/><path d="M5 244.5H355" stroke="var(--line-2)" stroke-width="3"/><path d="M${kabel.map(p => p.map(r1).join(' ')).join('L')}" fill="none" stroke="#4b5563" stroke-width="3" stroke-linejoin="round"/><rect x="335" y="210" width="19" height="24" rx="4" fill="#f4f6f8" stroke="#8a93a3" stroke-width="1.5"/><circle cx="341.5" cy="222" r="1.8" fill="#4b5563"/><circle cx="347.5" cy="222" r="1.8" fill="#4b5563"/><g></g>`;
+    const panasnya = latar.children[2], tempat = latar.lastElementChild; let pasang = null;
+    const suhu = () => 28 - 2 * (PENUH - dalam), tanda = v => (v > 0 ? '+' : v < 0 ? '−' : '') + tulis(Math.abs(v)) + '\u00a0J';
+    function lukis(nd = dalam, np = dapur, isiGerak = '', f = 0){
+      if(pasang !== buka){ pasang = buka; tempat.innerHTML = gambar(buka ? 'kulkas-buka' : 'kulkas-tutup', X0, Y0, 190, 182); }
+      panasnya.setAttribute('fill-opacity', r1(100 * jepit(.02 + .014 * (dapur - AWAL), .02, .3)) / 100); const L = DALAM.slice(0, nd).concat(DAPUR.slice(0, np));
+      diam.innerHTML = [0, 1, 2].map(j => `<g>${DIAM ? '' : `<animateTransform attributeName="transform" type="translate" values="${['0 0;2.4 -1.6;-1.4 1.8;0 0', '0 0;-2 -1.8;1.8 1.2;0 0', '0 0;1.2 2.2;-2.2 -1;0 0'][j]}" dur="${2.6 + .5 * j}s" repeatCount="indefinite"/>`}${L.filter((_, i) => i % 3 === j).map(p => bulat(p)).join('')}</g>`).join(''); gerak.innerHTML = isiGerak;
+      tulisan.innerHTML = kecil(14, 23, 'dapur', 'start') + teks(14, 42, tanda(50 * (dapur - AWAL)), 'style="font-size:16px;text-anchor:start"') + kecil(203, 23, `isi kulkas ${suhu()}\u00a0°C`) + teks(203, 42, tanda(-50 * (PENUH - dalam)), 'style="font-size:16px"');
+      const kotak = (i, y, w, a) => `<rect x="${6 + 70 * i}" y="${y}" width="66" height="20" rx="4" fill="${a > .5 ? w : 'var(--surface-2)'}" ${w === J && y < 40 && a > .5 ? 'fill-opacity=".5"' : ''}/>`, q = f || (putar ? 1 : 0);
+      bawah.innerHTML = kecil(6, 13, 'masuk: 200\u00a0J dari dalam + 50\u00a0J listrik', 'start', 'var(--ink)') + [0, 1, 2, 3].map(i => kotak(i, 20, J, q > .1 + .06 * i ? 1 : 0)).join('') + kotak(4, 20, D, q > .5 ? 1 : 0) + kecil(6, 63, 'keluar: 250\u00a0J ke dapur', 'start', 'var(--ink)') + [0, 1, 2, 3, 4].map(i => kotak(i, 70, J, q > .72 + .05 * i ? 1 : 0)).join('');
+      bJalan.disabled = sibuk || (!buka && dalam <= 4) || dapur > 52; bPintu.disabled = sibuk; bPintu.textContent = buka ? 'Tutup pintu' : 'Buka pintu';
+    }
+    const lapisan = () => lapor(isi, {T: suhu(), buka, putar, terbuka, dapur: 50 * (dapur - AWAL)});
+    function siklus(){
+      const a = dalam, b = dapur, ambil = [0, 1, 2, 3].map(i => DALAM[a - 4 + i]), masuk = buka ? [0, 1, 2, 3].map(i => DAPUR[b - 4 + i]) : [], lepas = [0, 1, 2, 3, 4].map(i => DAPUR[b - masuk.length + i]); const lama = [4.6, 3.2][putar] || 2.1; let babak = -1; sibuk = true; henti();
+      henti = gerakkan(lama, t => {
+        const p = t / lama, w = (a, b) => jepit((p - a) / (b - a), 0, 1), tahap = p < .36 ? 0 : p < .6 ? 1 : 2;
+        const kiri = ambil.map((P, i) => w(.03 * i, .52 + .02 * i) >= 1 ? '' : bulat(ikut([P, px(1.6 + 1.5 * i, 14.7), ...dingin], w(.03 * i, .52 + .02 * i)))), listrik = w(.3, .55) > 0 && w(.3, .55) < 1 ? bulat(ikut(kabel, w(.3, .55)), bl) : '';
+        const luar = lepas.map((P, i) => { const u = w(.56 + .03 * i, .9 + .025 * i), r = panas.slice(0, 7 + 4 * i); return u > 0 ? bulat(ikut([...r, ...keDapur(r[r.length - 1], P).slice(1)], u)) : ''; }), balik = masuk.map((P, i) => bulat(ikut(keDalam(P, DALAM[a - 4 + i]), w(.12 + .05 * i, .6 + .06 * i))));
+        lukis(a - 4, b - masuk.length, kiri.join('') + listrik + balik.join('') + luar.join(''), p);
+        if(tahap !== babak){ babak = tahap; kata(['Cairan dingin di pipa biru menyerap 200 J dari dalam kulkas.', 'Kompresor menekannya dengan 50 J listrik. Suhunya naik sampai lebih panas daripada dapur.', 'Pipa panas di punggung kulkas melepas semuanya ke dapur.'][tahap]); }
+      }, () => { sibuk = false; putar++; if(buka) terbuka++; dalam = buka ? a : a - 4; dapur = b - masuk.length + 5; lukis(); kata(buka ? `Yang diambil 200 J, yang dilepas 250 J, dan keduanya di dapur yang sama. Setiap siklus, dapur bertambah 50 J.` : dalam <= 4 ? 'Isi kulkas sudah 4 °C, jadi kompresornya berhenti. Sekarang coba buka pintunya.' : 'Isi kulkas berkurang 200 J, tetapi dapur bertambah 250 J. Selisihnya dari listrik.', 'ok'); lapisan(); });
+    }
+    function pintu(){
+      if(buka){ buka = false; lukis(); kata('Pintunya tertutup. Kalor dapur tidak bisa masuk lagi.'); return lapisan(); }
+      buka = true; const m = PENUH - dalam, a = dalam, b = dapur; if(!m){ lukis(); kata('Pintunya terbuka: kalor dapur bebas masuk. Jalankan mesinnya.'); return lapisan(); }
+      sibuk = true; henti(); kata('Udara dapur yang hangat masuk lewat pintu.');
+      henti = gerakkan(2, t => lukis(a, b - m, Array.from({length: m}, (_, i) => bulat(ikut(keDalam(DAPUR[b - m + i], DALAM[a + i]), jepit((t / 2 - .02 * i) / .74, 0, 1)))).join('')), () => { sibuk = false; dalam = PENUH; dapur = b - m; lukis(); kata(`Isi kulkas hangat lagi. Yang tersisa di dapur hanya energi dari listrik: ${tanda(50 * (dapur - AWAL))}.`); lapisan(); });
+    }
+    function ulang(){ henti(); dalam = PENUH; dapur = AWAL; buka = false; putar = terbuka = 0; sibuk = false; lukis(); kata('Isi kulkas masih sehangat dapur, 28 °C. Setiap bulatan jingga mewakili 50 J kalor.'); lapisan(); }
+    ulang();
+  });
+  misi('kulkas', {dingin: k => !k.buka && k.T === 4, buka: k => k.terbuka >= 3, tepat: k => k.buka && k.dapur === 400});
+
+  /* ---------- 16b. AC dan pompa kalor: mesin yang sama ---------- */
+  buat('pompa', isi => {
+    const s = bidang(isi, 214, 'Rumah yang dibelah. Di dinding kamar ada unit dalam, di halaman ada unit luar. Panah menunjukkan arah kalor dipindahkan'), udara = Alat.svg('g', {}, s), salju = Alat.svg('g', {}, s), rumah = Alat.svg('g', {}, s), depan = Alat.svg('g', {}, s), k = kendali(isi), potong = id();
+    const A = geser(k, 'Suhu kamar', [16, 28, 1, 20], v => v + ' °C', segar), B = geser(k, 'Suhu di luar', [-10, 40, 1, 35], v => tulis(v) + ' °C', segar), bawah = Alat.svg('g', {}, bidang(isi, 54, 'Batang energi: 100 joule listrik dibanding kalor yang dipindahkan mesin ideal')), kata = kabar(isi), dicoba = new Set(), Y = 8;
+    const WARNA = [[-10, '#9cc4f2'], [8, '#cfe5f7'], [22, '#eaf4ee'], [30, '#ffe7ba'], [40, '#ffb978']], langit = t => { let i = 0; while(i < WARNA.length - 2 && t > WARNA[i + 1][0]) i++; return baur(WARNA[i][1], WARNA[i + 1][1], jepit((t - WARNA[i][0]) / (WARNA[i + 1][0] - WARNA[i][0]), 0, 1)); };
+    salju.innerHTML = `<defs><clipPath id="${potong}"><rect x="4" y="4" width="352" height="190" rx="10"/></clipPath></defs><g clip-path="url(#${potong})"><g>${Array.from({length: 46}, (_, i) => `<circle cx="${r1((i * 83.7) % 356 + 2)}" cy="${r1((i * 47.3) % 190 - 190)}" r="${1.6 + i % 3 * .6}" fill="#fff"/><circle cx="${r1((i * 83.7) % 356 + 2)}" cy="${r1((i * 47.3) % 190)}" r="${1.6 + i % 3 * .6}" fill="#fff"/>`).join('')}${DIAM ? '' : '<animateTransform attributeName="transform" type="translate" from="0 0" to="0 190" dur="9s" repeatCount="indefinite"/>'}</g></g>`;
+    function segar(){
+      const a = A.v, b = B.v, Tk = a + 273, To = b + 273, d = Math.abs(a - b), ac = b > a, Tc = Math.min(Tk, To), Th = Math.max(Tk, To), cop = d ? (ac ? Tc : Th) / d : Infinity, W = 100, ambil = d ? W * Tc / d : 0, lepas = d ? W * Th / d : 0, bulat = v => tulis(Math.round(v / (v >= 1000 ? 10 : 1)) * (v >= 1000 ? 10 : 1));
+      udara.innerHTML = `<rect x="4" y="4" width="352" height="196" rx="10" fill="${langit(b)}"/>` + (b >= 26 ? `<g transform="translate(326 34)"><circle r="13" fill="#ffc93c"/>${rentang(0, 7, 7).map(i => `<path d="M0 -17V-22" transform="rotate(${45 * i})" stroke="#ffc93c" stroke-width="3.4" stroke-linecap="round"/>`).join('')}</g>` : '');
+      salju.style.display = b <= 0 ? '' : 'none';
+      rumah.innerHTML = `<rect x="23" y="70" width="203" height="120" fill="${langit(a)}"/>` + gambar('rumah-ac', 0, Y, 360, 200) + (b <= 0 ? '<path d="M8 65L124 20.5L240 65" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 191.5H20M233 191.5H356" stroke="#fff" stroke-width="7" stroke-linecap="round"/>' : '');
+      const tebal = 7 + 9 * jepit(Math.log10(Math.max(cop, 5) / 5) / 1.3, 0, 1), [x0, x1] = ac ? [128, 290] : [290, 128];
+      depan.innerHTML = teks(60, 100, `${tulis(a)}\u00a0°C`, 'style="font-size:19px"') + teks(b >= 26 ? 276 : 300, 42, `${tulis(b)}\u00a0°C`, 'style="font-size:19px"') + (d ? Alat.panahTepi(x0, 118, x1, 118, J, tebal) + kecil(150, 102, ac ? 'diambil' : 'dilepas', 'middle', 'var(--ink)') + kecil(300, 102, ac ? 'dilepas' : 'diambil', 'middle', 'var(--ink)') + Alat.panahTepi(350, 166, 304, 166, D, 7) + kecil(352, 186, 'listrik', 'end', D) : '');
+      const m = .035, cari = ac ? ambil : lepas, p = Math.min(348, cari * m), isiTeks = (x, y, t, w = '#fff', c = 'start') => `<text x="${r1(x)}" y="${y}" font-size="13" font-weight="700" fill="${w}" text-anchor="${c}">${t}</text>`, nama = `${ac ? 'dari' : 'ke'} kamar ${d < 3 ? 'lebih dari 9.000' : bulat(cari)}\u00a0J`;
+      bawah.innerHTML = `<rect x="6" y="2" width="${100 * m}" height="22" rx="3" fill="${D}"/>` + isiTeks(22, 18, 'listrik 100\u00a0J', 'var(--ink)') + (d ? `<rect x="6" y="28" width="${r1(p)}" height="22" rx="4" fill="${J}"/>` + (p > 145 ? isiTeks(14, 44, nama) : isiTeks(6 + p + 6, 44, nama, 'var(--ink)')) : '');
+      kata(!d ? 'Suhunya sama, jadi tidak ada kalor yang perlu dipompa.' : `${ac ? 'Di luar lebih panas. Mesinnya menjadi <b>AC</b>: kalor diambil dari kamar' : 'Di luar lebih dingin. Mesinnya menjadi <b>pompa kalor</b>: kalor diambil dari udara luar'} lalu dilepas ke ${ac ? 'luar' : 'kamar'}. COP idealnya ${d < 3 ? 'lebih dari 90' : desimal(cop, 1)}.`);
+      if(b === 35) dicoba.add(a); lapor(isi, {mode: d ? ac ? 'ac' : 'pompa' : 'diam', cari, d, banding: dicoba.has(16) && dicoba.has(25)});
+    }
+    segar();
+  });
+  misi('pompa', {hangat: k => k.mode === 'pompa', banding: k => k.banding, besar: k => k.d > 0 && k.cari > 5000});
 })();
