@@ -110,13 +110,13 @@ Pembahasan: Usaha adalah luas di bawah jalur. Jalur yang lebih tinggi punya luas
 :::
 
 :::cek
-Gas di dalam tabung baja yang tertutup dipanaskan sampai tekanannya dua kali lipat. Usaha gas …
+Botol kaca yang tertutup rapat dijemur, sehingga tekanan udara di dalamnya naik. Usaha udara itu …
 
 - [ ] positif, karena tekanannya naik
 - [x] nol, karena volumenya tetap
-- [ ] negatif, karena gasnya ditekan dinding
-- [ ] dua kali lipat
+- [ ] negatif, karena udaranya ditekan dinding
+- [ ] sama besar dengan kenaikan tekanannya
 
 Petunjuk: Apakah ada yang bergeser?
-Pembahasan: Dinding baja tidak bergerak, jadi $\Delta V = 0$ dan $W = 0$.
+Pembahasan: Dinding kaca tidak bergeser, jadi $\Delta V = 0$ dan $W = 0$.
 :::

@@ -143,7 +143,7 @@ Kipas angin menyala berjam-jam di kamar kosong yang tertutup rapat. Suhu udara d
 - [ ] turun, karena entropinya bertambah
 
 Petunjuk: Energi listrik masuk ke kamar. Adakah energi yang keluar?
-Pembahasan: Udara yang bergerak akhirnya berhenti, dan energinya tersebar ke molekul-molekulnya. Kipas terasa sejuk hanya karena keringat di kulit lebih cepat menguap.
+Pembahasan: Udara yang bergerak akhirnya berhenti, dan energinya tersebar ke molekul-molekulnya. Kipas terasa sejuk karena keringat di kulit lebih cepat menguap.
 :::
 
 :::cek

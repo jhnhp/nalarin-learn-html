@@ -93,7 +93,7 @@ Kaleng kosong pun masih berisi gas. Volumenya tetap, jadi tekanannya naik terus 
 ## Cek | Uji pemahamanmu
 
 :::cek
-Mobil diparkir di bawah terik matahari. Volume bannya hampir tidak berubah. Udara di dalam ban …
+Bola basket tertinggal di bawah terik matahari. Volumenya hampir tidak berubah. Udara di dalam bola …
 
 - [ ] menyusut, dan tekanannya turun
 - [x] tekanannya naik, karena suhunya naik

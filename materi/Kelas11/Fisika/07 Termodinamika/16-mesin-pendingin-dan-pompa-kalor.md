@@ -44,7 +44,7 @@ Kalor tidak pernah mengalir sendiri dari dingin ke panas. Kompresor harus melaku
 Mesinnya sama. Yang berbeda hanya kalor mana yang kita cari.
 :::
 
-:::rumus Koefisien kinerja (COP)
+:::rumus Koefisien performa (COP)
 $$W = Q_h - Q_c$$
 COP membandingkan kalor yang dicari dengan usaha yang dibayar. Untuk kulkas dan AC:
 $$COP_R = \frac{Q_c}{W}$$
@@ -69,7 +69,7 @@ Makin kecil beda suhunya, makin sedikit listrik yang diperlukan.
 :::info Catatan buku
 Halaman 202 menyebut hasil mesin pendingin sebagai kalor yang dibuang. Yang dicari sebenarnya $Q_c$, kalor yang diambil dari ruang dingin. Di Gambar 7.33, tempat yang bawah seharusnya $T_c$, dan panah siklus mesin pendingin berlawanan arah jarum jam.
 
-Buku lain menyebut COP koefisien performansi.
+Buku lain menyebut COP koefisien kinerja atau koefisien performansi.
 :::
 
 :::bertahap
