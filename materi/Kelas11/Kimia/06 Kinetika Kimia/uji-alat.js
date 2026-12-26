@@ -11,4 +11,7 @@ module.exports = {
   'konsep-laju-reaksi': {
     suntik: `akar.scrollIntoView(); tombol('Mulai'); for(let i = 0; i < 40 && !/mL : /.test(akar.textContent); i++) await tunggu(500); await harap('selesai', 'jalan'); geser(1, 30); await harap('30 detik pertama', 'cepat'); geser(1, 210); geser(0, 150); await harap('mendatar', 'nol');`,
   },
+  'laju-dan-koefisien': {
+    kotak: `akar.scrollIntoView(); tombol('Mulai'); for(let i = 0; i < 40 && !/habis bersamaan/.test(akar.textContent); i++) await tunggu(500); await harap('habis', 'habis'); geser(0, 5); await harap('10 NH3', 'sepuluh'); tombol('2 reaksi'); geser(0, 1); await harap('6 H2', 'enam');`,
+  },
 };

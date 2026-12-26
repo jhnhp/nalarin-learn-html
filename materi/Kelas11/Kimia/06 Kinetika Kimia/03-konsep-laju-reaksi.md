@@ -34,7 +34,7 @@ meleset: Gasnya paling cepat terbentuk di awal, saat pereaksinya masih banyak. U
 :::alat suntik Seng dan asam sulfat
 Reaksinya $\mathrm{Zn + H_2SO_4 \rightarrow ZnSO_4 + H_2}$. Setelah selesai, geser kedua titik ungu untuk mengukur lajunya.
 misi: jalan | Jalankan reaksinya sampai selesai
-misi: cepat | Temukan selang 30 detik dengan laju paling besar
+misi: cepat | Temukan selang 30 detik dengan laju paling besar
 misi: nol | Temukan selang yang lajunya nol
 :::
 
@@ -60,11 +60,11 @@ Kalau yang diukur volume gas, satuan lajunya mL/⁠s. Kalau massanya, g/⁠menit
 
 :::bertahap
 ### Pereaksi berkurang
-Konsentrasi suatu pereaksi turun dari 0,80 M menjadi 0,50 M dalam 20 detik. Berapa laju rata-ratanya?
-1. Perubahannya: $0,50 - 0,80 = -0,30$ M.
-2. Lajunya: $r = -\dfrac{-0,30}{20} = 0,015$ M/⁠s.
+Konsentrasi suatu pereaksi turun dari 0,80 M menjadi 0,50 M dalam 20 detik. Berapa laju rata-ratanya?
+1. Perubahannya: $0,50 - 0,80 = -0,30$ M.
+2. Lajunya: $r = -\dfrac{-0,30}{20} = 0,015$ M/⁠s.
 ### Produk bertambah
-Konsentrasi suatu produk naik dari 0 menjadi 0,24 M dalam 2 menit. Berapa laju rata-ratanya dalam M/⁠s?
+Konsentrasi suatu produk naik dari 0 menjadi 0,24 M dalam 2 menit. Berapa laju rata-ratanya dalam M/⁠s?
 1. Waktunya dalam detik: $2 \times 60 =$ [[120]].
 2. Perubahan konsentrasinya: [[0,24]] M.
 3. Lajunya: $0,24 : 120 =$ [[0,002]] M/⁠s.
@@ -72,18 +72,18 @@ Konsentrasi suatu produk naik dari 0 menjadi 0,24 M dalam 2 menit. Berapa laju r
 gambar: gambar/grafik-gas.svg
 Berapa laju rata-rata pembentukan gas dari detik ke-⁠10 sampai detik ke-⁠30?
 jawab: 1,5
-satuan: mL/s
+satuan: mL/⁠s
 keliru: 1,93 | Itu 58 : 30. Volume di awal selangnya belum dikurangkan.
 keliru: 2,9 | Itu 58 : 20. Volume di awal selangnya belum dikurangkan.
 keliru: 30 | Itu pertambahan volumenya. Bagi lagi dengan waktunya.
-bahas: Volumenya bertambah $58 - 28 = 30$ mL dalam $30 - 10 = 20$ detik. Lajunya $30 : 20 = 1,5$ mL/s.
+bahas: Volumenya bertambah $58 - 28 = 30$ mL dalam $30 - 10 = 20$ detik. Lajunya $30 : 20 = 1,5$ mL/⁠s.
 :::
 
 :::jebakan
 ### Sampai kapan waktunya dihitung?
-salah: $37 : 210 \approx 0,18$ mL/⁠s
-benar: $37 : 150 \approx 0,25$ mL/⁠s
-Di percobaan seng tadi, gasnya sudah berhenti bertambah di detik ke-⁠150. Buku membaginya dengan 210 detik, padahal selama 60 detik terakhir tidak ada reaksi lagi.
+salah: $37 : 210 \approx 0,18$ mL/⁠s
+benar: $37 : 150 \approx 0,25$ mL/⁠s
+Di percobaan seng tadi, gasnya sudah berhenti bertambah di detik ke-⁠150. Buku membaginya dengan 210 detik, padahal selama 60 detik terakhir tidak ada reaksi lagi.
 :::
 
 ## Di dunia nyata | Harus cepat, harus lambat
@@ -112,15 +112,15 @@ Pembahasan: $\mathrm{O_2}$ adalah produk, jadi konsentrasinya bertambah. $\mathr
 :::
 
 :::cek
-Gas yang tertampung 12 mL di detik ke-⁠20 dan 30 mL di detik ke-⁠50. Laju rata-rata di selang itu …
+Gas yang tertampung 12 mL di detik ke-⁠20 dan 30 mL di detik ke-⁠50. Laju rata-rata di selang itu …
 
-- [ ] 0,9 mL/⁠s
-- [ ] 1,5 mL/⁠s
-- [ ] 18 mL/⁠s
-- [x] 0,6 mL/⁠s
+- [ ] 0,9 mL/⁠s
+- [ ] 1,5 mL/⁠s
+- [ ] 18 mL/⁠s
+- [x] 0,6 mL/⁠s
 
 Petunjuk: Hitung dulu pertambahan volumenya, lalu lamanya.
-Pembahasan: Gasnya bertambah $30 - 12 = 18$ mL dalam 30 detik. Lajunya $18 : 30 = 0,6$ mL/⁠s.
+Pembahasan: Gasnya bertambah $30 - 12 = 18$ mL dalam 30 detik. Lajunya $18 : 30 = 0,6$ mL/⁠s.
 :::
 
 :::cek

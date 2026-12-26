@@ -89,3 +89,38 @@ def k11l_pagar():
     P = [[(7.4 + .25 * sin(u * 5), 26, -4 + 14 * u, .3 + .5 * u) for u in [i / 14 for i in range(15)]]]; _garis_banyak('jejak', P, pijar('jejak api', '#ff9a4a', 2.2), .07)
     langit([(-1, '#0b1026'), (0, '#26305c'), (.35, '#141b3c'), (1, '#090d20')], .8); lampu((-6, -8, 6.5), 1150, 2.2, '#ffe3c0', (-1, 0, 2.8)); lampu((9, 10, 9), 520, 5, '#ffb36b', (2, 0, 3)); lampu((-9, 9, 10), 420, 5, '#ff7d92', (-3, 0, 3)); titik((6.6, 22, 13), 5000, '#ffc070', 1)
     kamera((-1.0, -12.5, 3.2), (.4, 0, 4.75), 32); return dict(terang=.2)
+
+# ---------- pelajaran 4: laju dan koefisien reaksi ----------
+def _roda_sepeda(p, r=1.0, rot=(0, 0, 0), n=20):
+    """Roda sepeda di bidang XZ setempat, pusatnya di p."""
+    b, s, k = mat('ban sepeda', '#23252c', .75, benjol=.3, frek=40), mat('pelek', '#cdd3dd', .22, logam=1), mat('jari-jari', '#dde2ea', .3, logam=1)
+    with Kumpul() as g:
+        cincin(0, 0, 0, r, .085, b); cincin(0, 0, 0, r - .115, .045, s); cakram(0, 0, 0, .13, .22, s, .04); cakram(0, 0, 0, .05, .34, mat('as', '#3a3f4a', .4, logam=1), .01)
+        for i in range(n): t = 2 * pi * i / n; u = t + (.55 if i % 2 else -.55); y = .07 * (-1) ** (i // 2); antara((.11 * cos(u), y, .11 * sin(u)), ((r - .13) * cos(t), 0, (r - .13) * sin(t)), .009, k, seg=6, tumpul=0)
+    return induk(g.isi, p, rot)
+def _rangka_sepeda(p, w, rot=(0, 0, 0), skala=1, lengkap=False):
+    """Rangka sepeda dengan garpu. Poros belakang di (-1.4, 0, 1), poros depan di (1.5, 0, 1)."""
+    f, s, h = mat('cat rangka' + w, w, .28, lapis=.8), mat('logam rangka', '#cdd3dd', .22, logam=1), mat('hitam sepeda', '#23262d', .55)
+    with Kumpul() as g:
+        A, B, P, D, H, G = (-1.4, 0, 1), (1.5, 0, 1), (-.2, 0, .86), (-.62, 0, 2.55), (1.0, 0, 2.5), (1.09, 0, 2.18)
+        for p1, p2, r in ((P, D, .075), (D, (1.03, 0, 2.42), .07), (P, G, .085), (H, G, .1)): antara(p1, p2, r, f)
+        for y in (-.14, .14): antara((A[0], y, A[2]), (P[0] - .1, y * .6, P[2]), .04, f); antara((A[0], y, A[2]), (-.57, y * .5, 2.38), .035, f); pipa([(1.1, y * .7, 2.14), (1.2, y, 1.85), (1.36, y, 1.3), (B[0], y, B[2])], .045, f)
+        silinder(.14, .26, (P[0], .13, P[2]), s, .02, (pi / 2, 0, 0)); [bola(.07, (A[0], y, A[2]), s, seg=16) for y in (-.14, .14)]
+        if lengkap:
+            antara(D, (-.72, 0, 2.95), .045, s); o = bola(.42, (-.74, 0, 3.0), h, (1, .38, .2), 32); antara(H, (.96, 0, 2.86), .05, s); pipa([(.86, -.62, 2.86), (.98, -.4, 2.92), (.98, 0, 2.92), (.98, .4, 2.92), (.86, .62, 2.86)], .04, s); [antara((.86, y, 2.86), (.7, y * 1.05, 2.84), .06, h) for y in (-.62, .62)]
+            cincin(P[0], -.2, P[2], .3, .035, s); cakram(P[0], -.2, P[2], .24, .03, mat('gir depan', '#8d95a5', .35, logam=1)); cincin(A[0], -.2, A[2], .14, .04, s)
+            pipa([(P[0], -.2, P[2] + .3), (A[0], -.2, A[2] + .15)], .018, h); pipa([(P[0], -.2, P[2] - .3), (A[0], -.2, A[2] - .15)], .018, h)
+            for q, y in ((-.5, -.3), (pi - .5, .3)): c = (P[0] + .55 * cos(q), y, P[2] + .55 * sin(q)); antara((P[0], y, P[2]), c, .035, s); kubus((.3, .16, .07), (c[0], y * 1.5, c[2]), h, .02)
+    return induk(g.isi, p, rot, skala)
+def k11l_bengkel():
+    """Bengkel sepeda: tiga rangka tergantung di dinding, enam roda berjajar di rak, dan satu sepeda yang sudah jadi."""
+    d = mat('dinding bengkel', '#e9e3d4', .95, benjol=.25, frek=3); kubus((44, .3, 16), (0, 4.2, 7), d, 0); kubus((44, 20, .3), (0, -4, -.15), mat('lantai bengkel', '#9aa0a3', .7, benjol=.25, frek=3, ragam=.25, gelap='#7c8386'), .02); kubus((44, .12, .5), (0, 4.0, .25), mat('lis', '#5b7c83', .6), .02)
+    s = mat('gantungan', '#5a6270', .35, logam=1); kubus((11.6, .22, .3), (-4.1, 3.9, 6.55), kayu('papan gantung', '#c08a55', '#8a5a34', 1), .04)
+    for i, w in enumerate(('#d9483b', '#2f6fd0', '#f0b429')): x = -8.0 + 3.85 * i; _rangka_sepeda((x, 3.1, 3.1), w, (0, 0, 0), 1.12); [pipa([(x + a, 3.9, 6.35), (x + a, 3.0, 6.3), (x + a, 2.95, 5.9), (x + a, 3.1, 5.78)], .05, s) for a in (-.35, .75)]
+    m = kayu('rak roda', '#b98352', '#7d5230', 1); [kubus((9.6, .18, .22), (-4.4, y, z), m, .03) for y, z in ((.9, .25), (2.1, .25), (.9, .85), (2.1, .85))]; [kubus((.2, 1.4, 1.1), (x, 1.5, .55), m, .03) for x in (-9.2, .4)]
+    for i in range(6): _roda_sepeda((-8.3 + 1.56 * i, 1.5, 1.22), 1.12, (0, 0, .95))
+    with Kumpul() as g: _rangka_sepeda((0, 0, 0), '#2a9d6f', lengkap=True); _roda_sepeda((-1.4, 0, 1)); _roda_sepeda((1.5, 0, 1))
+    induk(g.isi, (4.7, .2, .1), (0, 0, -.16), 1.28); antara((3.0, .5, .08), (3.0, .45, 1.32), .05, s); antara((2.6, .5, .05), (3.4, .5, .05), .05, s)
+    kubus((3.4, 1.0, .16), (6.3, 3.6, 5.7), kayu('papan alat', '#c08a55', '#8a5a34', 1), .03); [silinder(.3, .62, (5.4 + .8 * i, 3.6, 5.79), mat('kaleng' + str(i), w, .35, lapis=.5), .03) for i, w in enumerate(('#d9483b', '#f0b429', '#3a7fc4'))]
+    langit([(-1, '#b9b2a4'), (0, '#ffffff'), (1, '#e6eef8')], .55); matahari((.5, .75, -.75), 2.6, '#ffedd0', 3); lampu((-8, -8, 9), 420, 5, '#e8f0ff', (-3, 2, 3))
+    kamera((-.3, -15.8, 5.0), (-.45, 1.4, 3.2), 33.5); return dict(terang=.05)

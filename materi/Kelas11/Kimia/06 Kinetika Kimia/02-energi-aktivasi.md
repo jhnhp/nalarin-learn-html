@@ -113,7 +113,7 @@ Pembahasan: $115 - 25 = 90$ kJ. Angka 45 kJ adalah perubahan entalpi atau energi
 :::
 
 :::cek
-Reaksi P punya energi aktivasi 40 kJ/mol dan reaksi Q 120 kJ/mol. Pada suhu yang sama, reaksi yang tumbukannya lebih banyak berhasil …
+Reaksi P punya energi aktivasi 40 kJ/mol dan reaksi Q 120 kJ/mol. Pada suhu yang sama, reaksi yang tumbukannya lebih banyak berhasil …
 
 - [x] P, karena energi minimumnya lebih kecil
 - [ ] Q, karena energinya lebih besar

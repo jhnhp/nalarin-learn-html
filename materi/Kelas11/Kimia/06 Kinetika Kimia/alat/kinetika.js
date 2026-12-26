@@ -1,5 +1,5 @@
 /* Alat bab Kinetika Kimia. Bendanya render Blender, adegannya di contoh/blender/adegan_k11_kinetika.py.
-   Pelajaran 1-3: tumbuk, pilah, lintas, ukur, suntik.
+   Pelajaran 1-4: tumbuk, pilah, lintas, ukur, suntik, kotak.
    Warna: biru pereaksi, jingga produk, ungu energi aktivasi, hijau katalis. Warna atom sama di semua bab Kimia 11. */
 (() => {
   const {el, tulis, buat, lapor, misi, bidang, geser, segmen, hasil, gerakkan, panahTepi} = Alat;
@@ -11,6 +11,7 @@
   const rapat = t => t.replace(/ ([=≈+−×:]) /g, '\u00a0$1\u00a0').replace(/(\d) (°C|K|kJ|M|mol|mL|cm²|cm|g|detik|menit|kali|molekul|tumbukan)(?![\wÀ-ÿ])/g, '$1\u00a0$2').replace(/(M|mL|cm³)\/s/g, '$1/\u2060s');
   const kabar = isi => { const k = el('<div class="kabar" aria-live="polite"></div>'); isi.appendChild(k); return (t, jenis = '') => { k.className = 'kabar ' + jenis; k.innerHTML = rapat(t); }; };
   const kendali = isi => { const k = el('<div class="geser"></div>'); isi.appendChild(k); return k; };
+  const label = (isi, t) => isi.appendChild(el(`<div style="font-size:14px;font-weight:600;margin:12px 0 5px">${t}</div>`));
   const deret = (isi, ...T) => { const d = el(`<div class="deret">${T.map(([t, , utama]) => `<button type="button" class="btn sm${utama ? ' primary' : ''}"${t === '↺' ? ' aria-label="Ulangi"' : ''}>${t}</button>`).join('')}</div>`); isi.appendChild(d); T.forEach(([, fn], i) => { d.children[i].onclick = fn; }); return [...d.children]; };
   const gambar = (n, x, y, w, h, a = '') => `<image href="${GAMBAR}${n}.webp" x="${r1(x)}" y="${r1(y)}" width="${r1(w)}" height="${r1(h)}" ${a}/>`;
   // grafik kecil: garis bantu, angka sumbu, dan fungsi X, Y untuk menaruh titiknya. tx dan ty = [awal, akhir, jarak angka atau daftar angkanya]
@@ -136,8 +137,7 @@
   buat('ukur', isi => {
     const R = [[60, 150, 20], [30, 140, 95]], N = ['pereaksi', 'puncak', 'produk'], X = [58, 172, 288]; let i = 0, dari = 0, ke = 0;
     const s = bidang(isi, 222, 'Grafik energi dengan tiga ketinggian: pereaksi, puncak, dan produk. Panahnya mengikuti pilihan di bawah.'), a = segmen(isi, 'Reaksi', ['Reaksi A', 'Reaksi B'], j => { i = j; segar(); });
-    const label = t => { const e = el(`<div style="font-size:14px;font-weight:600;margin:12px 0 5px">${t}</div>`); isi.appendChild(e); };
-    label('Panah dari'); const b = segmen(isi, 'Panah dari', N, j => { dari = j; segar(); }); label('sampai ke'); const c = segmen(isi, 'Panah sampai ke', N, j => { ke = j; segar(); }), kata = kabar(isi);
+    label(isi, 'Panah dari'); const b = segmen(isi, 'Panah dari', N, j => { dari = j; segar(); }); label(isi, 'sampai ke'); const c = segmen(isi, 'Panah sampai ke', N, j => { ke = j; segar(); }), kata = kabar(isi);
     function segar(){
       const E = R[i], V = lereng([92, E[0], 172, E[1], 252, E[2]]), Y = e => 192 - e * 1.08, d = E[ke] - E[dari]; let o = '';
       for(const v of [0, 50, 100, 150]) o += `<path d="M34 ${r1(Y(v))}H352" stroke="var(--line)"/>` + kecil(28, Y(v) + 4.5, v, 'end'); o += kecil(4, 14, 'energi (kJ)', 'start') + `<path d="M${kurva(V, 34, 352, Y)}" fill="none" stroke="var(--ink)" stroke-width="3.2" stroke-linejoin="round"/>`;
@@ -180,4 +180,36 @@
     segar(); hidup(s, buih);
   });
   misi('suntik', {jalan: k => k.jadi, cepat: k => k.u === 0 && k.w === 30, nol: k => k.dv === 0});
+
+  /* ---------- 6. kotak reaksi N₂ + 3H₂ → 2NH₃ ---------- */
+  // letak yang memantul bolak-balik di antara a dan b
+  const pantul = (v, a, b) => { const L = b - a, m = (((v - a) % (2 * L)) + 2 * L) % (2 * L); return a + (m > L ? 2 * L - m : m); };
+  const acakan = b => () => (b = b * 16807 % 2147483647) / 2147483647;
+  buat('kotak', isi => {
+    const N = 8, ID = 'kilau-kotak', X0 = 20, X1 = 340, Y0 = 20, Y1 = 136, z = .58, N2 = [['N', -9, 0], ['N', 9, 0]], H2 = [['H', -7, 0], ['H', 7, 0]], NH3 = [['H', 0, 15], ['H', 13, -7.5], ['H', -13, -7.5], ['N', 0, 0]]; let c = 1, t = 0, jalan = false, henti = () => {};
+    const s = bidang(isi, 344, 'Kotak berisi molekul N₂ dan H₂ yang bereaksi menjadi NH₃, dan grafik jumlah molekulnya terhadap waktu. Angkanya ada di bawah gambar.'), g = grafik(40, 200, 300, 100, [0, 8, 1], [0, 24, 8], 'waktu (detik)', 'jumlah molekul'), akhir = () => N / c;
+    label(isi, 'Reaksi yang terjadi tiap detik'); const pilih = segmen(isi, 'Reaksi tiap detik', ['1 reaksi', '2 reaksi'], i => { c = i + 1; ulang(); }), k = kendali(isi), w = geser(k, 'Waktu', [0, 8, .5, 0], v => desimal(v, 1) + ' detik', () => { henti(); jalan = false; if(w.v > akhir()) w.v = akhir(); t = w.v; segar(); lapor(isi, {t, c, nh3: 2 * habis()}); });
+    deret(isi, ['Mulai', mulai, 1], ['↺', ulang]); const angka = hasil(isi, ['N₂ berkurang (per\u00a0detik)', 'H₂ berkurang (per\u00a0detik)', 'NH₃ bertambah (per\u00a0detik)', 'N₂ : H₂ : NH₃']), kata = kabar(isi), habis = () => Math.min(N, Math.floor(c * t + 1e-6));
+    s.innerHTML = kilau(ID) + `<rect x="4" y="4" width="352" height="148" rx="12" fill="var(--surface-2)" stroke="${SAMAR}" stroke-width="1.6"/><g></g>` + g.o; const kotak = s.querySelector('g'), garis = s.appendChild(Alat.svg('g'));
+    // tiap reaksi punya tempat bertemu; semua molekulnya melaju lurus dan memantul sampai tiba di sana
+    const r = acakan(77), arah = () => { const q = 2 * Math.PI * r(), v = 26 + 16 * r(); return [v * Math.cos(q), v * Math.sin(q), 6.28 * r(), (r() - .5) * 2.4]; }, M = [5, 0, 7, 2, 4, 1, 6, 3].map(i => ({x: 58 + 81 * (i % 4) + 22 * (r() - .5), y: 46 + 62 * Math.floor(i / 4) + 18 * (r() - .5), a: [...Array(6)].map(arah)}));
+    function gerak(q){
+      let o = ''; const n = habis(); M.forEach((m, i) => { const beda = t - (i + 1) / c, sudah = i < n, isiM = sudah ? [NH3, NH3] : [N2, H2, H2, H2]; isiM.forEach((P, j) => { const [vx, vy, a, p] = m.a[sudah ? 4 + j : j], dt = beda + (sudah ? .28 : -.16); o += susun(ID, putar(P.map(([b, u, v]) => [b, u * z, v * z]), a + p * (q + t), pantul(m.x + vx * dt, X0, X1) + (jalan ? 0 : 1.4 * Math.sin(5 * q + 7 * i + j)), pantul(m.y + vy * dt, Y0, Y1) + (jalan ? 0 : 1.4 * Math.cos(4.3 * q + 5 * i + 2 * j))), z); }); if(jalan && beda >= 0 && beda < .4) o += `<circle cx="${r1(m.x)}" cy="${r1(m.y)}" r="${r1(12 + 44 * beda)}" fill="none" stroke="${J}" stroke-width="3" opacity="${r1(1 - 2.2 * beda)}"/>`; });
+      kotak.innerHTML = o;
+    }
+    function segar(){
+      const n = habis(), T = Math.min(t, akhir()), P = f => [[0, f(0)], [T, f(c * T)]], a = x => N - x, h = x => 24 - 3 * x, p = x => 2 * x; let o = '';
+      if(T) o += jalur(g, P(h), D, 'stroke-dasharray="7 7"') + jalur(g, P(a), D) + jalur(g, P(p), J); for(let i = 0; i <= n; i++) o += bulat(g.X(i / c), g.Y(h(i)), D, 4) + bulat(g.X(i / c), g.Y(a(i)), D, 4) + bulat(g.X(i / c), g.Y(p(i)), J, 4);
+      o += teks(g.X(0) + 34, g.Y(24) + 4, 'H₂', warna(D)) + teks(g.X(0) + 13, g.Y(8) - 10, 'N₂', warna(D)) + teks(T > 5 ? g.X(T) - 24 : g.X(T) + 26, g.Y(p(c * T)) - 3, 'NH₃', warna(J)); garis.innerHTML = o; if(!jalan) gerak(0);
+      angka(...(t ? [c, 3 * c, 2 * c, '1 : 3 : 2'] : ['…', '…', '…', '…']));
+      if(!t) kata('Ada 8 molekul N₂ dan 24 molekul H₂. Tekan <b>Mulai</b>, lalu perhatikan garis yang turun paling curam.');
+      else if(jalan) kata('Setiap reaksi memakai 1 N₂ dan 3 H₂, lalu menghasilkan 2 NH₃.');
+      else if(n === N) kata('Semua pereaksi habis bersamaan. Perbandingan lajunya tetap <b>1 : 3 : 2</b>, sama dengan koefisiennya.', 'ok');
+      else kata(`Sampai saat ini N₂ berkurang ${n}, H₂ berkurang ${3 * n}, dan NH₃ bertambah ${2 * n}.`);
+    }
+    function mulai(){ if(jalan) return; t = 0; jalan = true; henti = gerakkan(akhir() + .5, q => { t = q; w.v = Math.min(q, akhir()); gerak(0); segar(); }, () => { jalan = false; t = akhir(); segar(); lapor(isi, {t, c, habis: true}); }); }
+    function ulang(){ henti(); jalan = false; t = w.v = 0; segar(); }
+    pilih(0); segar(); hidup(s, q => { if(!jalan) gerak(q); });
+  });
+  misi('kotak', {habis: k => k.habis, enam: k => k.c === 2 && k.t > 0, sepuluh: k => k.nh3 === 10});
 })();
