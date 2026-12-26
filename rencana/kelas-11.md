@@ -32,7 +32,7 @@ Bukunya [Fisika Kelas 11](https://static-sc.cloudapp.web.id/content/pdf/bukuteks
 | ☐ | Fisika 3 Dinamika Gerak Partikel | | 63–88 | `daftar-render-sma-11-fis3.json` |
 | ☐ | Fisika 4 Fluida | | 89–114 | `daftar-render-sma-11-fis4.json` |
 | ☑ | Fisika 5 Gelombang, Bunyi, dan Cahaya | 17 | 115–148 | `daftar-render-sma-11-fis5.json` |
-| ☐ | Fisika 6 Kalor | | 149–172 | `daftar-render-sma-11-fis6.json` |
+| ☑ | Fisika 6 Kalor | 17 | 149–172 | `daftar-render-sma-11-fis6.json` |
 | ☐ | Fisika 7 Termodinamika | | 173–206 | `daftar-render-sma-11-fis7.json` |
 
 Ganti ☐ menjadi ☑ saat babnya lolos semua pemeriksaan, isi banyak pelajarannya, dan tulis ✔ di belakang judulnya setelah masuk `main`.
