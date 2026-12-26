@@ -3,7 +3,7 @@ import os
 from kit import *
 from kit import teks as _teks
 from kit_sma import kaca_jernih, nyala_bahan, kepulan, cairan, asap_bahan, lebur
-from adegan_fisika import pohon, cemara, rumah
+from adegan_fisika import pohon, cemara, rumah, buku, kertas
 from adegan_gerak import _selesai, cakram, kapsul, profil
 from adegan_kuadrat import _siang, _dalam, _padang, _meja_studio
 from adegan_kesebangunan import lempeng, lingkar
@@ -510,3 +510,116 @@ def f11t_istana_pasir():
     _istana_pasir((-5.9, -.4, 0), 1.06); _istana_runtuh((6.6, .3, .04), 1.06); r = mat('ember mainan', '#d9493a', .35, lapis=.6)
     with Kumpul() as g: bubut([(0, 0), (.95, 0), (1.25, 2.1), (1.38, 2.12), (1.38, 2.28), (1.2, 2.28), (.88, .12), (0, .12)], r, sudut=35); pipa([(1.3 * cos(pi * i / 16), .3 + .9 * sin(pi * i / 16), 2.1 - .55 * sin(pi * i / 16)) for i in range(17)], .06, mat('gagang ember', '#f5f6f8', .4))
     induk(g.isi, (-11.9, -4.3, 1.0), (1.42, .1, .75), .8); _siang((.5, .55, -.62), 3.2, .8); kamera((0, -24.0, 10.2), (0, .6, 2.55), 32); return dict(terang=.04)
+
+# ---------- pelajaran 15: siklus Carnot dan cerita penemuannya ----------
+def _roda_loko(x, y, z, r, w='#b8332a', jari=10):
+    """Roda lokomotif berjari-jari r di bidang xz, sisi depannya menghadap -y."""
+    b, m = _baja('#aeb5c0', .35), mat('cat roda loko', w, .5, lapis=.3); bubut([(r * .8, -.12), (r * .97, -.12), (r, -.06), (r, .14), (r * 1.08, .18), (r * 1.08, .24), (r * .8, .24)], b, (x, y, z), rot=(-pi / 2, 0, 0), sudut=35); pipa([(x + r * .8 * cos(2 * pi * i / 40), y, z + r * .8 * sin(2 * pi * i / 40)) for i in range(40)], .07 * r / .85, m, True)
+    [antara((x, y, z), (x + r * .8 * cos(a), y, z + r * .8 * sin(a)), .05 * r / .85, m) for a in [2 * pi * i / jari for i in range(jari)]]; cakram(x, y - .12, z, .2 * r / .85, .28, m, .03)
+def _lokomotif(p, s=1, putar=0):
+    """Lokomotif uap kecil menghadap kanan, panjangnya kira-kira 9 satuan; rodanya menyentuh z = 0."""
+    h, k, g, d, m, r = _cat('#2c7a52', .3), mat('kotak asap', '#23262d', .5, logam=.4), mat('kuningan loko', '#d3a243', .22, logam=1), _baja('#8d95a3', .35), mat('merah loko', '#b8332a', .45, lapis=.4), mat('rangka loko', '#2b2f38', .55)
+    with Kumpul() as q:
+        kubus((8.7, 1.5, .4), (.15, 0, 1.45), r, .06); kubus((.3, 2.7, .62), (4.6, 0, 1.45), m, .05);
+        silinder(.98, 5.3, (-1.75, 0, 2.75), h, .04, (0, pi / 2, 0)); [silinder(1.0, .1, (x, 0, 2.75), g, .02, (0, pi / 2, 0)) for x in (-1.6, .1, 1.8, 3.45)]; silinder(1.04, 1.0, (3.55, 0, 2.75), k, .06, (0, pi / 2, 0)); silinder(.82, .12, (4.55, 0, 2.75), k, .05, (0, pi / 2, 0)); silinder(.14, .1, (4.66, 0, 2.75), g, .02, (0, pi / 2, 0))
+        bubut([(0, 0), (.42, 0), (.34, .14), (.32, .7), (.62, 1.25), (.66, 1.5), (.5, 1.72), (.36, 1.78), (.36, 1.4), (0, 1.4)], k, (4.05, 0, 3.6), sudut=40); bubut([(.62, 0), (.52, .12), (.5, .5), (.38, .78), (0, .9)], g, (1.0, 0, 3.6), sudut=60); bubut([(.5, 0), (.42, .1), (.4, .42), (.26, .6), (0, .66)], h, (2.5, 0, 3.62), sudut=60); bubut([(0, 0), (.1, 0), (.1, .5), (.17, .62), (.1, .8), (0, .82)], g, (-.6, 0, 3.7), sudut=40)
+        kubus((.34, .5, .5), (4.5, 0, 4.05), k, .06); silinder(.2, .08, (4.66, 0, 4.05), mat('kaca lampu loko', '#fff3c8', .1, pijar=.9), .02, (0, pi / 2, 0))
+        for y in (-1.15, 1.15):
+            kubus((2.2, .1, 1.35), (-2.85, y, 2.3), h, .03); kubus((2.2, .12, .12), (-2.85, y, 3.0), g, .02); [kubus((.14, .1, 1.35), (x, y, 3.65), h, .02) for x in (-3.88, -2.85, -1.82)]
+            kubus((6.0, .5, .1), (1.4, y * 1.02, 1.95), r, .02); silinder(.4, 1.25, (3.0, y * 1.12, 1.12), h, .05, (0, pi / 2, 0)); silinder(.43, .1, (2.98, y * 1.12, 1.12), g, .02, (0, pi / 2, 0)); silinder(.43, .1, (4.2, y * 1.12, 1.12), g, .02, (0, pi / 2, 0))
+            for x in (-2.2, -.35, 1.5): _roda_loko(x, y * .82, .92, .84)
+            e = -.22 if y < 0 else .22; antara((-2.2 + .34, y * .82 + e, .7), (1.5 + .34, y * .82 + e, .7), .085, d); antara((-.35 + .34, y * .82 + e * 1.5, .7), (3.0, y * 1.12, 1.12), .07, d); [cakram(x + .34, y * .82 + e * 1.2, .7, .14, .3, d, .02) for x in (-2.2, -.35, 1.5)]
+        kubus((.1, 2.3, 2.6), (-1.75, 0, 2.95), h, .02); lembar(lambda u, v: (-4.35 + 3.0 * u, -1.45 + 2.9 * v, 4.32 + .28 * sin(pi * v)), 4, 20, k, tebal=.09)
+    return induk(q.isi, p, (0, 0, putar), s)
+def _lori(p, isi='tebu', s=1, benih=1):
+    """Lori pabrik gula sepanjang 4,4 satuan, berisi tebu atau kayu bakar."""
+    a = random.Random(benih); r, m = mat('rangka lori', '#59493c', .7, ragam=.2), mat('besi lori', '#3a3f4a', .5, logam=.5)
+    with Kumpul() as q:
+        kubus((4.3, 1.9, .24), (0, 0, 1.05), r, .04); [_roda_loko(x, y, .5, .44, '#3a3f4a', 6) for x in (-1.3, 1.3) for y in (-.72, .72)]; [antara((x, y, 1.1), (x, y * 1.18, 3.1), .06, m) for x in (-1.95, -.65, .65, 1.95) for y in (-.95, .95)]
+        if isi == 'tebu':
+            t = [mat(f'batang tebu {i}', w, .5, ragam=.25, gelap=g) for i, (w, g) in enumerate((('#a7b04a', '#7c8a35'), ('#8f6a56', '#6d4a45'), ('#bfae58', '#8f8a3c')))]; d = [mat(f'daun tebu {i}', w, .8) for i, w in enumerate(('#6fa23f', '#8fb85a', '#c9b96a'))]
+            for i in range(150):
+                y = a.uniform(-.92, .92); z = 1.25 + 2.35 * a.random() * (1 - .25 * abs(y)); w = a.uniform(-.06, .06); antara((-2.35 + a.uniform(-.3, .3), y, z), (2.35 + a.uniform(-.3, .3), y + w, z + a.uniform(-.1, .1)), .068, a.choice(t))
+            for i in range(60): x, y, z = 2.3 * a.choice((-1, 1)), a.uniform(-.9, .9), a.uniform(1.4, 3.5); q_ = 1 if x > 0 else -1; pipa([(x, y, z), (x + q_ * .4, y + a.uniform(-.1, .1), z + .12), (x + q_ * a.uniform(.7, 1.0), y + a.uniform(-.2, .2), z - a.uniform(.0, .4))], .035, a.choice(d), ujung=lambda u: 1.2 - u)
+        else: [antara((-1.9, y, z), (1.9, y + a.uniform(-.05, .05), z), .2, kayu('kayu bakar', '#a97b50', '#6b4526', 1, 'X')) for z, n in ((1.38, 5), (1.74, 4), (2.1, 3)) for y in [(-.4 * (n - 1) / 2) * 1.05 + .42 * i for i in range(n)]]
+    return induk(q.isi, p, (0, 0, 0), s)
+def f11t_loko_tebu():
+    """Lokomotif uap pabrik gula menarik lori berisi tebu di antara kebun tebu."""
+    from adegan_hayati import _gunung
+    from adegan_energi import _awan
+    _padang(); b, k = mat('batu rel', '#b8ad9c', .95, benjol=.9, frek=9, ragam=.3, gelap='#94897a'), kayu('bantalan rel', '#7a5638', '#4f3522', 1.4, 'Y'); kubus((90, 3.6, .3), (0, 0, -.02), b, .1); [kubus((.34, 2.7, .16), (-26 + .82 * i, 0, .18), k, .03) for i in range(66)]; [kubus((90, .13, .2), (0, y, .34), _baja('#a5acb8', .3), .03) for y in (-.72, .72)]
+    _lokomotif((3.4, 0, .44), 1.0); _lori((-3.6, 0, .44), 'kayu'); _lori((-8.6, 0, .44), 'tebu', 1, 3); _lori((-13.6, 0, .44), 'tebu', 1, 5); kepulan(7.45, 0, 6.3, 4.6, .55, '#f1f1ee', 13, (-2.1, .1), .5, 4); _uap(6.5, -1.4, 1.1, .9, .22, 6, .22, 9, (.9, -.6))
+    a = random.Random(8); hijau = [mat(f'kebun tebu {i}', w, .8, ragam=.2) for i, w in enumerate(('#6fa23f', '#86b34f', '#5c8f38', '#a3bd5c'))]; v, f = [[] for _ in hijau], [[] for _ in hijau]
+    for i in range(5200):
+        x, y = a.uniform(-34, 34), 4.6 + 10 * a.random() ** 1.4; t, c, l = a.uniform(2.6, 4.2), a.randrange(4), a.uniform(.07, .13); u = a.uniform(0, 2 * pi); dx, dy = cos(u), sin(u); e = a.uniform(.3, 1.3); n = len(v[c]); v[c] += [(x - l * dy, y + l * dx, 0), (x + l * dy, y - l * dx, 0), (x + l * dy + dx * e * .25, y - l * dx + dy * e * .25, t * .75), (x - l * dy + dx * e * .25, y + l * dx + dy * e * .25, t * .75), (x + dx * e, y + dy * e, t * (.92 if e > .8 else 1.05))]; f[c] += [(n, n + 1, n + 2, n + 3), (n + 3, n + 2, n + 4)]
+    for c, m in enumerate(hijau): jala(f'daun {c}', v[c], f[c], m)
+    _gunung(-26, 120, 52, 20, '#86a9b6', -1, 4); _gunung(40, 140, 60, 17, '#98b6c2', -1, 7); _awan(17, 70, 27, 4.8, '#ffffff', 3); [pohon(x, y, 0, u) for x, y, u in ((-17, 19, 2.6), (15.5, 18, 2.9), (21, 20, 2.4))]
+    _siang((-.45, .6, -.65), 3.2, .8); kamera((8.6, -18.0, 5.8), (.55, 0, 3.75), 30.5); return dict(terang=.03)
+def f11t_cerita_1824():
+    """Kincir air dari kayu yang diputar air terjun kecil dari talang."""
+    from adegan_m11_lingkaran import _roda_air
+    from adegan_trigonometri import _belakang, _semak
+    z, r = 3.0, 2.75; k = kayu('rangka kincir tua', '#9a6a3f', '#5f3f25', 1, 'X'); ks = kayu('tiang kincir tua', '#9a6a3f', '#5f3f25', 1, 'Z'); air = mat('air terjun', '#d9f1fa', .12, lapis=.8, alfa=.78, benjol=.6, frek=7, jarak=.06); buih = mat('buih kincir', '#ffffff', .8, benjol=.8, frek=8, jarak=.05)
+    with Kumpul() as g: _roda_air(r)
+    induk(g.isi, (0, 0, z)); antara((0, -1.35, z), (0, 2.1, z), .13, mat('poros', '#3a3e48', .5)); [kubus((.36, .3, 3.5), (x, -1.2, 1.3), ks, .03, (0, q, 0)) for x, q in ((-.7, .4), (.7, -.4))]
+    # talang air dari kiri, airnya jatuh ke sudu di sisi kiri atas
+    [kubus((7.4, .12, .5), (-5.3, y, z + r + .5), k, .03) for y in (-.62, .62)]; kubus((7.4, 1.2, .12), (-5.3, 0, z + r + .3), k, .02); kubus((7.4, 1.1, .2), (-5.3, 0, z + r + .5), air, .04); [kubus((.26, 1.5, 6.4), (x, 0, 2.6), ks, .03) for x in (-7.8, -4.6)]
+    for y in (-.36, 0, .36): lembar(lambda u, v, y=y: (-1.62 + .95 * v ** .6 - .05 + .1 * sin(u * 6), y + .46 * (u - .5), z + r + .55 - 2.1 * v ** 1.6), 10, 26, air, tebal=.12)
+    a = random.Random(5); [bola(a.uniform(.025, .07), (-1.05 + a.gauss(0, .42), a.uniform(-.8, .5), z + r - 1.45 + a.gauss(0, .3)), buih, (1, 1, 1), 12) for _ in range(90)]; [bola(a.uniform(.1, .28), (a.uniform(-2.6, 2.0), a.uniform(-1.4, .8), .22), buih, (1.7, 1.1, .4), 16, goyang=.35) for _ in range(46)]
+    rumah(3.3, 4.9, .1, 6.2, 4.6, 3.6); lembar(lambda u, v: (-22 + 44 * u, -6.5 + 8.4 * v, .08 + .07 * noise.noise(Vector((44 * u * 1.2, 8 * v * 1.6, 0)))), 420, 90, mat('sungai kincir', '#3d9cc4', .1, lapis=.6, ragam=.25, gelap='#2b7fa6', frek=1)); kubus((120, 60, .5), (0, 31.9, -.02), mat('padang', '#8dbb66', .95, ragam=.35, gelap='#6fa04f', frek=1), .1)
+    [bola(a.uniform(.2, .5), (x + a.uniform(-.2, .2), 1.95 + a.uniform(-.2, .15), .14), mat('batu sungai', '#b9b3a8', .85, ragam=.3), (1.3, 1, .7), 20, goyang=.15) for x in [-12 + .6 * i for i in range(42)]]; pohon(-7.6, 7.4, .2, 1.8); pohon(9.8, 7.2, .2, 1.7); [_semak(x, 2.9, q) for x, q in ((-9.4, .7), (-3.2, .6), (8.0, .7))]; _belakang(17)
+    _siang((.55, .65, -.7), 3.2, .8); kamera((-1.6, -14.2, 4.5), (-1.0, .4, 3.35), 36); return dict(terang=.05)
+def _meja_malam(lampu_utama=900):
+    kubus((40, 24, .4), (0, 3, -.2), kayu('meja malam', '#7a4a2a', '#4a2a17', .45, 'X', .35, .5), .05); langit([(-1, '#6b5a48'), (0, '#f0dcc0'), (1, '#c9d3e2')], .4); lampu((-6, -4, 9), lampu_utama, 2.4, '#ffdfae', (0, 0, 0)); lampu((8, -3, 6), 210, 5, '#cfdcf5', (0, 1, 0))
+def _lilin_meja(x, y, t=1.5, nyala=60):
+    bubut([(0, 0), (.62, 0), (.7, .1), (.2, .16), (.2, .3), (0, .3)], mat('kuningan', '#c9983f', .28, logam=1), (x, y, 0)); silinder(.24, t, (x, y, .3), mat('lilin', '#f7ecd2', .5, sss=.6), .05); bola(.12, (x, y, t + .5), pijar('api', '#ffb04a', 12), (1, 1, 2)); titik((x, y - .2, t + .8), nyala, '#ffab52', .1)
+def f11t_cerita_1832():
+    """Peti kayu berisi gulungan kertas dan buku catatan, tutupnya terbuka, dengan lilin di sampingnya."""
+    _meja_malam(760); p, q, b = kayu('peti tua', '#8a5a34', '#55351d', .9, 'X', .45, .4), kayu('peti dalam', '#5f3f26', '#3c2616', .9, 'X'), mat('besi peti', '#4a4f5b', .4, logam=.8); L, B, T = 5.6, 3.2, 2.2
+    for u, x in (((L, .2, T), (0, -B / 2, T / 2)), ((L, .2, T), (0, B / 2, T / 2)), ((.2, B, T), (-L / 2, 0, T / 2)), ((.2, B, T), (L / 2, 0, T / 2)), ((L, B, .2), (0, 0, .1))): kubus(u, x, p, .04)
+    kubus((L - .3, B - .3, .1), (0, 0, .7), q, 0); [kubus((.22, .06, T + .02), (x, -B / 2 - .11, T / 2), b, .02) for x in (-1.9, 1.9)]; kubus((.6, .1, .7), (0, -B / 2 - .12, T - .4), mat('kuningan', '#c9983f', .28, logam=1), .06); cakram(0, -B / 2 - .16, T - .42, .09, .06, b, .01)
+    with Kumpul() as g: kubus((L + .1, B + .1, .24), (0, B / 2, .12), p, .05); [kubus((.22, B + .16, .06), (x, B / 2, .27), b, .02) for x in (-1.9, 1.9)]
+    induk(g.isi, (0, B / 2, T + .02), (1.92, 0, 0)); a = random.Random(4); k = [mat(f'kertas gulung {i}', w, .9, ragam=.25, gelap=g_) for i, (w, g_) in enumerate((('#f3ead2', '#dccb9f'), ('#efe2c2', '#d6c08f')))]
+    for i in range(15): x, y, r = -2.1 + .3 * i, a.uniform(-.7, .9), a.uniform(.15, .22); m = a.choice(k); t = a.uniform(.9, 1.7); d = Vector((a.uniform(-.35, .35), a.uniform(-.2, .35), 1)).normalized(); o = Vector((x, y, .8)); antara(o, o + d * (t + .6), r, m); antara(o + d * (t * .55), o + d * (t * .55 + .09), r + .02, mat('pita gulungan', '#b8332a', .6))
+    [buku((x, y, z), (1.5, 1.05, .22), w, rot) for x, y, z, w, rot in ((-4.4, -1.6, 0, '#2f4a6b', .35), (-4.35, -1.55, .23, '#7b3b2e', .1))]; [kertas((x, y, .0 + .012 * i), (1.7, 2.2), rot, '#f3ead2', 11) for i, (x, y, rot) in enumerate(((3.9, -2.2, -.25), (4.5, -1.7, .2)))]; _lilin_meja(4.6, 1.3, 1.7, 90)
+    kamera((-.3, -10.2, 6.4), (.05, .1, 1.55), 41); return dict(terang=.1)
+def f11t_cerita_1834():
+    """Siklus Carnot yang digambar dengan tinta sebagai grafik tekanan terhadap volume, dengan pena bulu dan botol tinta."""
+    _meja_malam(980); m = mat('kertas grafik', '#f5ecd4', .92, ragam=.2, gelap='#e4d3a8', frek=2); t, w, j = mat('tinta sepia', '#3b2a1d', .8), mat('tinta biru', '#2a58b8', .7), mat('tinta merah', '#b4402a', .7)
+    with Kumpul() as g:
+        lembar(lambda u, v: (7.6 * (u - .5), 5.6 * (v - .5), .02 + .1 * (abs(u - .5) * 2) ** 8 * v), 40, 30, m, tebal=.012); x0, y0 = -2.9, -2.05
+        F = lambda V, T: (x0 + .82 * V, y0 + 1.02 * T / V, .05); r = 1.55; a, b = 1.05, 2.15; c, d = b * r ** 1.5, a * r ** 1.5; T1, T2 = 4.0, 4.0 / r
+        garis = lambda P, k, tb=.032: pipa(P, tb, k, jenis='POLY'); iso = lambda A, B, T: [F(A + (B - A) * i / 30, T) for i in range(31)]; adi = lambda A, B, T: [F(V, T * (A / V) ** (2 / 3)) for V in [A + (B - A) * i / 30 for i in range(31)]]
+        [garis(iso(A, B, T), mat('tinta samar', '#a8946f', .9), .014) for A, B, T in ((.88, 6.3, T1), (.62, 6.6, T2))]; garis(iso(a, b, T1), j, .042); garis(adi(b, c, T1), t); garis(iso(d, c, T2), w, .042); garis(adi(a, d, T1), t)
+        antara((x0, y0 - .1, .05), (x0, 2.35, .05), .024, t); antara((x0 - .1, y0, .05), (3.1, y0, .05), .024, t); antara((x0, 2.3, .05), (x0, 2.6, .05), .09, t, .004); antara((3.05, y0, .05), (3.35, y0, .05), .09, t, .004)
+        [_tulis(s, .44, (x, y, .13), t, (0, 0, 0)) for s, x, y in (('p', x0 - .34, 2.15), ('V', 3.1, y0 - .38), ('a', F(a, T1)[0] - .24, F(a, T1)[1] + .2), ('b', F(b, T1)[0] + .22, F(b, T1)[1] + .24), ('c', F(c, T2)[0] + .24, F(c, T2)[1] + .24), ('d', F(d, T2)[0] - .1, F(d, T2)[1] - .32))]; [bola(.075, F(V, T), t, seg=16) for V, T in ((a, T1), (b, T1), (c, T2), (d, T2))]
+    induk(g.isi, (-.35, -.1, 0), (0, 0, .06)); b_ = mat('bulu', '#f4f1ea', .8)
+    with Kumpul() as g: lembar(lambda u, v: (2.6 * u, 2.0 * u + (v - .5) * .8 * sin(pi * min(1, u * 1.05 + .02)) ** .7, .15 + .9 * u ** 1.5), 40, 6, b_, tebal=.01); pipa([(-.6, -.46, .08), (.8, .6, .3), (2.6, 2.0, 1.05)], .035, b_)
+    induk(g.isi, (2.6, -1.5, 0), (0, 0, -.12)); bubut([(0, 0), (.55, 0), (.62, .1), (.6, .6), (.35, .8), (.4, .92), (.28, .92), (.25, .8), (0, .75)], mat('botol tinta', '#24324f', .1, lapis=1), (4.5, 1.9, 0), sudut=40); buku((-5.1, 1.6, 0), (2.0, 1.4, .32), '#2f4a6b', .3); buku((-5.05, 1.65, .33), (1.8, 1.25, .26), '#7b3b2e', .12); _lilin_meja(-4.6, -1.9, 1.2, 50)
+    kamera((0, -8.4, 7.9), (-.05, -.05, .1), 38); return dict(terang=.08)
+def f11t_cerita_1848():
+    """Kios buku bekas di tembok tepi sungai: seorang pemuda bertanya, penjualnya mengangkat bahu."""
+    from adegan_gerak import orang, DIAM
+    from adegan_trigonometri import _belakang
+    a = random.Random(12); batu = [mat(f'batu tepi {i}', w, .85, benjol=.3, frek=10, jarak=.03, ragam=.25, gelap=campur(w, '#5a5346', .2)) for i, w in enumerate(('#cfc6b4', '#c2b8a4', '#d8d0c0'))]; kubus((60, 9, .3), (0, -3.6, -.15), mat('jalan batu', '#cdbf9f', .95, benjol=.4, frek=7, ragam=.3, gelap='#b3a47f'), .05); kubus((60, .7, 1.3), (0, 1.4, .65), batu[1], .02)
+    for j in range(2):
+        for i in range(-13, 14): kubus((1.52, .1, .6), (1.6 * i + .8 * (j % 2), 1.02, .33 + .64 * j), a.choice(batu), .05)
+    kubus((60, 1.0, .22), (0, 1.4, 1.4), batu[2], .05); h, k = _cat('#2f6b4f', .5), mat('dalam kios', '#234c39', .8); W = ['#7b3b2e', '#2f4a6b', '#8a6a2f', '#5a2f4f', '#3d6b56', '#a65a34', '#c9b48a', '#454b5c']
+    for x0 in (-5.2, -.6, 4.0):
+        kubus((4.2, 1.5, .14), (x0, 1.3, 1.6), h, .03); kubus((4.2, .12, .75), (x0, .58, 1.95), h, .03); [kubus((.12, 1.5, .95), (x0 + s * 2.05, 1.3, 2.0), h, .03) for s in (-1, 1)]; kubus((4.2, .12, 1.0), (x0, 2.0, 2.05), k, .03)
+        with Kumpul() as g: kubus((4.2, 1.5, .1), (0, .75, 0), h, .03)
+        induk(g.isi, (x0, 2.02, 2.55), (1.95, 0, 0)); x = x0 - 1.9
+        while x < x0 + 1.75: l, t = a.uniform(.12, .27), a.uniform(.78, 1.12); kubus((l - .02, .74, t), (x + l / 2, 1.12, 1.67 + t / 2), mat('sampul ' + (w := a.choice(W)), w, .6, benjol=.1, frek=30), .02, (0, a.uniform(-.03, .03), 0)); x += l
+        x = x0 - 1.85
+        while x < x0 + 1.7: l, t = a.uniform(.12, .25), a.uniform(1.15, 1.45); kubus((l - .02, .5, t), (x + l / 2, 1.72, 1.67 + t / 2), mat('sampul ' + (w := a.choice(W)), w, .6, benjol=.1, frek=30), .02); x += l
+    with Kumpul() as g: orang(dict(DIAM, siku=((-.2, .95), (.55, 1.05)), tangan=((-.05, .05), (1.3, 1.35))), baju='#2b3f66', celana='#4a4136', rambut='#5b3a24', kulit='#e6b890'); kubus((.5, .04, .36), (1.5, .52, 1.42), mat('kertas nama', '#f7f0dc', .9), .01, (0, .3, .2))
+    induk(g.isi, (-2.9, -1.4, 2.42), (0, 0, .1), 1.02)
+    with Kumpul() as g: orang(dict(DIAM, tunduk=.02, siku=((-.55, 1.0), (.55, 1.0)), tangan=((-1.15, 1.45), (1.15, 1.45))), baju='#6b4a35', celana='#2f3340', arah=-1, rambut='#8d8a86', kulit='#e0ac84'); silinder(.62, .1, (-.03, 0, 3.32), mat('topi pet', '#2f3340', .7), .04); silinder(.5, .3, (.06, 0, 3.36), mat('topi pet', '#2f3340', .7), .1)
+    induk(g.isi, (2.1, -1.25, 2.42), (0, 0, -.12), 1.02)
+    kubus((160, 34, .3), (0, 19, -1.9), mat('sungai kota', '#6fa9bd', .1, lapis=.8, benjol=.45, frek=1.6, jarak=.08), 0); kubus((160, 1.2, 3.2), (0, 36, -.6), batu[0], .05); d = [mat(f'gedung {i}', w, .85, ragam=.12, frek=.4) for i, w in enumerate(('#e8dcc2', '#dccfb0', '#efe6d2'))]; at, jd = mat('atap kota', '#6b7686', .7), mat('jendela kota', '#8aa0ae', .3)
+    for i, x in enumerate(range(-46, 47, 8)):
+        t = a.uniform(9, 12); kubus((7.8, 6, t), (x, 41, t / 2 + .8), d[i % 3], .05); profil([(x - 4, t + .8), (x + 4, t + .8), (x + 3.2, t + 3.2), (x - 3.2, t + 3.2)], 6.2, at, 41, .05); [kubus((.8, .1, 1.5), (x - 2.6 + 1.75 * p, 37.95, 2.6 + 2.6 * q), jd, .02) for p in range(4) for q in range(int((t - 2) / 2.6))]
+    bt = mat('jembatan batu', '#d3c8b2', .85, benjol=.2, frek=6, ragam=.2); P = [(-70, 3.4), (-70, 1.9)]
+    for i in range(-6, 7): c = 9.5 * i; P += [(c + 3.9 * cos(pi - pi * u / 14), -1.7 + 3.2 * sin(pi * u / 14)) for u in range(15)]
+    profil([(-70, -1.7)] + P[2:] + [(70, -1.7), (70, 2.6), (-70, 2.6)], 3, bt, 25, 0); kubus((140, 3.3, .3), (0, 25, 2.75), bt, .05)
+    _siang((.5, .6, -.62), 3.0, .8); kamera((-.4, -14.6, 4.6), (-.4, .6, 3.0), 40); return dict(terang=.04)
