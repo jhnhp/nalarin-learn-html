@@ -1,5 +1,6 @@
 ---
 judul: Usaha pada Proses Termodinamika
+soal: | 10
 ringkas: Uap mengangkat tutup panci tanpa bantuan tangan. Seret satu titik di grafik, dan hitung usaha gas dengan menghitung kotak.
 pola: sains
 sampul: gambar/tutup-panci.webp

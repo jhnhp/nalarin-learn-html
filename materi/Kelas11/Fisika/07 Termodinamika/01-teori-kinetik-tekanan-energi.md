@@ -1,6 +1,6 @@
 ---
 judul: Tekanan dari Tumbukan Molekul
-soal: 3
+soal: 3 | | 2, 8
 ringkas: Ban sepeda terasa sekeras kayu, padahal isinya hanya udara. Masuklah ke dalamnya dan lihat apa yang menekan dindingnya.
 pola: sains
 sampul: gambar/pompa-ban.webp

@@ -1,6 +1,6 @@
 ---
 judul: Persamaan Keadaan Gas Ideal
-soal: 8
+soal: 8 | | 7
 ringkas: Tabung sekecil ini cukup untuk bernapas dua jam. Satu rumus bisa menghitung berapa banyak molekul yang dijejalkan ke dalamnya.
 pola: sains
 sampul: gambar/tabung-selam.webp

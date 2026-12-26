@@ -1,6 +1,6 @@
 ---
 judul: Proses Adiabatik
-soal: 11
+soal: 11 | 4, 15 | 16
 ringkas: Satu dorongan cepat bisa menyalakan api tanpa korek. Dorong sendiri batangnya, lalu hitung seberapa panas udaranya.
 pola: sains
 sampul: gambar/gobek-api.webp

@@ -1,6 +1,6 @@
 ---
 judul: Siklus Termodinamika dan Mesin Kalor
-soal: 12, 19, 20
+soal: 12, 19, 20 | 19, 20 | 4, 19, 20
 ringkas: Dari 100 J kalor batu bara, berapa yang menjadi listrik? Jalankan mesin pengangkat beban, lalu cari ke mana sisanya pergi.
 pola: sains
 sampul: gambar/pltu-pantai.webp

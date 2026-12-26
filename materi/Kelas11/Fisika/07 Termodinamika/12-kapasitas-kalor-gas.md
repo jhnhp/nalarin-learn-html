@@ -1,6 +1,6 @@
 ---
 judul: Kapasitas Kalor Gas
-soal: 13, 15
+soal: 13, 15 | | 9
 ringkas: Kalornya sama, gasnya sama, tetapi suhunya tidak sama. Temukan sendiri perbandingan 5 : 3 di balik dua silinder.
 pola: sains
 sampul: gambar/dua-silinder.webp

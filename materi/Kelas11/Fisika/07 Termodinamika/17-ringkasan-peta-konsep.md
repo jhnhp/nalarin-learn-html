@@ -159,5 +159,5 @@ Pembahasan: $W = 0,25 \times 1.000 = 250$ J. Usaha itu memindahkan $Q_c = 3,6 \t
 :::
 
 :::kuis
-20 soal dengan pembahasan, dari molekul gas dan empat proses sampai mesin kalor, entropi, dan kulkas.
+Ada 3 paket, masing-masing 20 soal dengan pembahasan, dari molekul gas dan empat proses sampai mesin kalor, entropi, dan kulkas. Kerjakan satu paket dulu, lalu pakai yang lain untuk latihan tambahan.
 :::

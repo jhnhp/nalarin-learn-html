@@ -1,6 +1,6 @@
 ---
 judul: Mesin Pendingin dan Pompa Kalor
-soal: 17, 18
+soal: 17, 18 | 17, 18 | 5, 14
 ringkas: Dapur panas, jadi pintu kulkas dibuka lebar-lebar. Dapurnya jadi dingin atau malah makin panas?
 pola: sains
 sampul: gambar/kulkas-terbuka.webp

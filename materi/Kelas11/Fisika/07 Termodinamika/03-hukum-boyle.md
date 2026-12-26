@@ -1,5 +1,6 @@
 ---
 judul: Hukum Boyle
+soal: | 1
 ringkas: Bungkus keripik menggembung sendiri di gunung. Tekan suntikan yang tertutup, dan temukan angka yang tidak pernah berubah.
 pola: sains
 sampul: gambar/keripik.webp

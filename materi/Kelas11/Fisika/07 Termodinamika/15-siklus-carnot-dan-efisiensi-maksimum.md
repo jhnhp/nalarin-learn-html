@@ -1,5 +1,6 @@
 ---
 judul: Siklus Carnot dan Efisiensi Maksimum
+soal: | 5, 13, 16 | 13, 17, 18
 ringkas: Kalau mesin dibuat sempurna, tanpa gesekan dan tanpa kebocoran, bisakah semua kalornya menjadi usaha?
 pola: sains
 sampul: gambar/lokomotif-tebu.webp

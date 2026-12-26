@@ -1,5 +1,6 @@
 ---
 judul: Suhu dan Kecepatan Molekul
+soal: | 2, 8
 ringkas: Molekul udara di kamarmu melaju lebih cepat daripada bunyi. Bandingkan dua gas, lalu temukan apa yang sebenarnya diukur termometer.
 pola: sains
 sampul: gambar/parfum.webp

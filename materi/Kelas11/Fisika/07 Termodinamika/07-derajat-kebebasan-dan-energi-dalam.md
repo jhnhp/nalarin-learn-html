@@ -1,5 +1,6 @@
 ---
 judul: Derajat Kebebasan dan Energi Dalam
+soal: | 3, 9
 ringkas: Udara di kamarmu menyimpan energi setara sepertiga liter bensin. Bagikan energi ke dua gas, dan lihat di mana ia bersembunyi.
 pola: sains
 sampul: gambar/kamar.webp

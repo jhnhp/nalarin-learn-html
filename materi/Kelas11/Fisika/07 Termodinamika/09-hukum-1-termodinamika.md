@@ -1,6 +1,6 @@
 ---
 judul: Hukum Pertama Termodinamika
-soal: 4, 9
+soal: 4, 9 | 12 | 3, 11
 ringkas: Paku bisa panas karena api, bisa juga karena palu. Atur kalor dan usaha, lalu lihat energi dalam gas naik atau turun.
 pola: sains
 sampul: gambar/dua-paku.webp

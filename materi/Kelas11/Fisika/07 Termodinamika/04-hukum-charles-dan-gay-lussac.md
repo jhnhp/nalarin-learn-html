@@ -1,6 +1,6 @@
 ---
 judul: Hukum Charles dan Gay-Lussac
-soal: 7
+soal: 7 | 7 | 1
 ringkas: Balon udara setinggi rumah terangkat tanpa mesin. Panaskan gas dengan dua cara, lalu temukan suhu terendah yang mungkin ada.
 pola: sains
 sampul: gambar/balon-udara.webp

@@ -1,6 +1,6 @@
 ---
 judul: Hukum Kedua Termodinamika dan Entropi
-soal: 5, 6, 14, 16
+soal: 5, 6, 14, 16 | 6, 14 | 6, 15
 ringkas: Ombak bisa merobohkan istana pasir, tetapi tidak pernah membangunnya. Cari sebabnya di dalam kotak berisi molekul.
 pola: sains
 sampul: gambar/istana-pasir.webp

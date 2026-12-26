@@ -6,28 +6,7 @@ status: lengkap
 Catatan untuk penulis. Bagian ini tidak tampil di situs.
 
 Sumber: buku siswa Fisika untuk SMA/MA Kelas XI (Kemendikbudristek, 2022), Bab 7, halaman 173–206. Halaman PDF = halaman buku + 22. Seluruh bab dan gambarnya dibaca di PDF resmi sebelum daftar pelajarannya disusun.
-Kuis: tiga paket, masing-masing 20 soal. Paket 1 sudah ada di Learn; lihat baris "soal:" di tiap berkas. Ke-60 soalnya sudah dikerjakan dengan bekal pelajaran bab ini saja, dan semuanya cocok dengan kuncinya.
-
-Peta soal ketiga paket. Setelah paket 2 dan 3 disalin dari repo Kuis, kolomnya ditambahkan ke baris "soal:":
-
-| Pelajaran | Paket 1 | Paket 2 | Paket 3 |
-|---|---|---|---|
-| 1 Tekanan dari Tumbukan Molekul | 3 | – | 2, 8 |
-| 2 Suhu dan Kecepatan Molekul | – | 2, 8 | – |
-| 3 Hukum Boyle | – | 1 | – |
-| 4 Hukum Charles dan Gay-Lussac | 7 | 7 | 1 |
-| 5 Persamaan Keadaan Gas Ideal | 8 | – | 7 |
-| 6 Sistem dan Hukum ke-0 | 1, 2 | – | – |
-| 7 Derajat Kebebasan dan Energi Dalam | – | 3, 9 | – |
-| 8 Usaha pada Proses Termodinamika | – | 10 | – |
-| 9 Hukum Pertama Termodinamika | 4, 9 | 12 | 3, 11 |
-| 10 Empat Proses Dasar | 10 | 11 | 10, 12 |
-| 11 Proses Adiabatik | 11 | 4, 15 | 16 |
-| 12 Kapasitas Kalor Gas | 13, 15 | – | 9 |
-| 13 Siklus Termodinamika dan Mesin Kalor | 12, 19, 20 | 19, 20 | 4, 19, 20 |
-| 14 Hukum Kedua Termodinamika dan Entropi | 5, 6, 14, 16 | 6, 14 | 6, 15 |
-| 15 Siklus Carnot dan Efisiensi Maksimum | – | 5, 13, 16 | 13, 17, 18 |
-| 16 Mesin Pendingin dan Pompa Kalor | 17, 18 | 17, 18 | 5, 14 |
+Kuis: tiga paket, masing-masing 20 soal, disalin dari repo Kuis; lihat baris "soal:" di tiap berkas. Ke-60 soalnya sudah dikerjakan dengan bekal pelajaran bab ini saja, dan semuanya cocok dengan kuncinya.
 
 Kekeliruan buku (dicocokkan dengan PDF resmi, 24 Desember 2026):
 - Halaman 183: pemisah sistem dengan bagian luarnya disebut "lingkungan", seharusnya batas (pelajaran 6).

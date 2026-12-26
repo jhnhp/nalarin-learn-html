@@ -1,6 +1,6 @@
 ---
 judul: Empat Proses Dasar
-soal: 10
+soal: 10 | 11 | 10, 12
 ringkas: Satu gas, empat perlakuan. Jalankan semuanya dari titik yang sama, lalu kenali setiap proses dari bentuk grafiknya.
 pola: sains
 sampul: gambar/empat-silinder.webp
