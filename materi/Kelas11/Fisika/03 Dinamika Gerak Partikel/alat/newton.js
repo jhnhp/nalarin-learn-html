@@ -200,7 +200,10 @@
       const ux = PX + (PANJANG - 6) * c, uy = PY - (PANJANG - 6) * d + 8 * c; tiang.setAttribute('d', q.v > 3 ? `M${ux.toFixed(1)} ${(uy + 4).toFixed(1)}V${PY + 9}` : '');
       const T = (p, h) => [PX + p * c - h * d, PY - p * d - h * c], k = m === 2 ? 3.4 : .95, f = lepas ? JENIS[n][2] * m * G * c : turun, sepanjang = (p, h, L, w) => { const [x1, y1] = T(p, h), [x2, y2] = T(p + L, h); return panahTepi(x1, y1, x2, y2, w, 5.5); };
       if(turun && turunnya < 60) o += sepanjang(x - u / 2 - 2, u * .62, -turun * k, BIRU) + sepanjang(x + u / 2 + 2, 8, f * k, JINGGA);
-      o += `<path d="M${PX + 46} ${PY}A46 46 0 0 0 ${(PX + 46 * c).toFixed(1)} ${(PY - 46 * d).toFixed(1)}" fill="none" stroke="var(--ink)" stroke-width="1.6"/>` + (q.v > 5 ? teks(PX + 54, PY - Math.min(22, q.v * .42) + 3, q.v + '°', tebal) : '');
+      if(q.v > 5){   // busur sudut di antara lantai dan sisi bawah papan, digeser ke kanan sampai angkanya muat
+        const sx = PX + (12.5 * c - 9) / d * c + 12.5 * d, R = Math.max(40, 17 * c / d), tengahnya = r / 2;
+        o += `<path d="M${(sx + R).toFixed(1)} ${PY + 9}A${R.toFixed(1)} ${R.toFixed(1)} 0 0 0 ${(sx + R * c).toFixed(1)} ${(PY + 9 - R * d).toFixed(1)}" fill="none" stroke="var(--ink)" stroke-width="1.6"/>` + teks((sx + (R + 6) * Math.cos(tengahnya)).toFixed(1), (PY + 13.5 - (R + 6) * Math.sin(tengahnya)).toFixed(1), q.v + '°', tebal);
+      }
       o += tanda(12, 20, BIRU, 'tarikan turun') + tanda(12, 40, JINGGA, 'gesekan');
       atas.innerHTML = o; isiAngka(satuan(turun, 'N', 1), satuan(batas, 'N', 1));
       kabar.innerHTML = !q.v ? 'Papannya masih mendatar.' : lepas ? `<b>Meluncur!</b> Tarikan turunnya melebihi batas gesekan. Percepatannya <b>${satuan(a, 'm/s²', 1)}</b>.` : batas - turun < .035 * m * G ? '<b>Hampir meluncur.</b> Tarikan turunnya mendekati batas gesekan.' : 'Masih diam. Gesekannya sama besar dengan tarikan turunnya.';
