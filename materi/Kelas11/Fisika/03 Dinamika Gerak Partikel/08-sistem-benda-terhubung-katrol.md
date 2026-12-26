@@ -58,7 +58,7 @@ Beban 8 kg dan 12 kg digantung di kedua ujung tali. Susunan ini disebut pesawat 
 ### Kereta di meja licin
 Kereta 6 kg ditarik beban gantung 2 kg.
 1. Yang menarik hanya berat beban: $\Sigma F =$ [[20]] N.
-2. $a = 20 \div (6 + 2) =$ [[2,5]] m/s².
+2. Massa seluruhnya 8 kg, jadi $a = 20 \div 8 =$ [[2,5]] m/s².
 3. Tali mempercepat kereta: $T = 6 \times 2{,}5 =$ [[15]] N.
 ### Dua peti bersentuhan
 Peti 3 kg mendorong peti 7 kg di lantai licin. Dorongan tangan pada peti 3 kg adalah 40 N. Berapa gaya kontak yang diterima peti 7 kg?

@@ -33,7 +33,7 @@ meleset: Bola bergerak lurus menyinggung lingkaran. Tanpa tarikan kawat, tidak a
 :::alat lontar Lontar martil dari atas
 Bolanya 4 kg, seperti martil putri. Geraknya diperlambat.
 misi: sektor | Lepaskan bola supaya masuk ke antara dua garis putih
-misi: empat | Buat tarikannya 4 kali lipat dari 200 N, jaraknya tetap 2 m
+misi: empat | Buat tarikannya 4 kali lipat dari 200 N, jaraknya tetap 2 m
 misi: kuat | Buat gaya tarik kawatnya lebih dari 3.000 N
 :::
 
@@ -70,7 +70,7 @@ jawab: 4
 satuan: rad/s
 keliru: 16 | Itu $\omega^2$. Cari akarnya.
 keliru: 1 | Itu kecepatannya dalam m/s. Yang ditanya kecepatan sudutnya.
-bahas: Gesekan terbesar menjadi gaya sentripetal: $\mu_s mg = m\omega^2 r$. Jadi $\omega^2 = 0{,}4 \times 10 \div 0{,}25 = 16$, dan $\omega = 4$ rad/s.
+bahas: Gesekan terbesar menjadi gaya sentripetal: $\mu_s mg = m\omega^2 r$. Jadi $\omega^2 = 0{,}4 \times 10 \div 0{,}25 = 16$, dan $\omega$ sama dengan 4 rad/s.
 :::
 
 ## Di dunia nyata | Ditarik, ditekan, atau lepas

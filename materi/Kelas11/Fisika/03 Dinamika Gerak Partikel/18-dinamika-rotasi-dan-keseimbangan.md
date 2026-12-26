@@ -54,8 +54,8 @@ Momen gaya paling besar kalau gayanya tegak lurus, karena $\sin 90^\circ = 1$.
 :::bertahap
 ### Kunci pas
 Kunci pas didorong 50 N, 0,3 m dari baut. Berapa momen gayanya kalau dorongannya tegak lurus? Kalau bersudut 30°?
-1. Tegak lurus: $0{,}3 \times 50 \times \sin 90^\circ = 15$ N m.
-2. Bersudut 30°: $0{,}3 \times 50 \times \sin 30^\circ = 7{,}5$ N m, tinggal separuhnya.
+1. Tegak lurus: $0{,}3 \times 50 \times \sin 90^\circ$, yaitu 15 N m.
+2. Bersudut 30°: $0{,}3 \times 50 \times \sin 30^\circ$, yaitu 7,5 N m. Tinggal separuhnya.
 ### Berebut pintu
 Dua anak mendorong pintu yang sama dari sisi berlawanan. Anak pertama mendorong 40 N, 0,9 m dari engsel. Anak kedua mendorong 60 N, 0,5 m dari engsel.
 1. Momen gaya anak pertama $0{,}9 \times 40 =$ [[36]] N m.

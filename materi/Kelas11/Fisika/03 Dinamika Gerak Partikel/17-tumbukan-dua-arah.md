@@ -56,10 +56,11 @@ Momentum dalam kg m/s. Resultannya adalah sisi miring segitiganya, dihitung den
 :::bertahap
 ### Dua mobil menempel
 Mobil 1.000 kg melaju 9 m/s ke timur. Mobil 1.500 kg melaju 8 m/s ke utara. Keduanya menempel. Berapa kecepatannya, dan ke mana arahnya?
-1. Ke timur $1.000 \times 9 = 9.000$ kg m/s, ke utara $1.500 \times 8 = 12.000$ kg m/s.
-2. Resultannya $\sqrt{9.000^2 + 12.000^2} = 15.000$ kg m/s, seperti di gambar.
-3. Kecepatannya $15.000 \div 2.500 = 6$ m/s.
-4. $\tan\theta = 12.000 \div 9.000 \approx 1{,}33$, jadi $\theta \approx 53^\circ$ dari arah timur.
+1. Momentum ke timur $1.000 \times 9$, yaitu 9.000 kg m/s.
+2. Momentum ke utara $1.500 \times 8$, yaitu 12.000 kg m/s.
+3. Resultannya $\sqrt{9.000^2 + 12.000^2}$, yaitu 15.000 kg m/s, seperti di gambar.
+4. Kecepatannya $15.000 \div 2.500 = 6$ m/s.
+5. $\tan\theta = \frac{12.000}{9.000} \approx 1{,}33$, jadi $\theta \approx 53^\circ$ dari arah timur.
 ### Dua keping di meja licin
 Keping 2 kg melaju 6 m/s ke kanan. Keping 1 kg melaju 5 m/s ke atas. Berapa momentum totalnya?
 1. Ke kanan $2 \times 6 =$ [[12]] kg m/s.

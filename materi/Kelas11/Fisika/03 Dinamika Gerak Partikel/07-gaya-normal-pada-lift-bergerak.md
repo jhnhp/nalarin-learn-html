@@ -74,7 +74,7 @@ bahas: $480 \div 40 = 12$ m/s², jadi $a = 12 - 10 = 2$ m/s² ke atas.
 :::nyata
 ### Latihan astronaut
 ikon: lintasan
-[Pesawat khusus](https://education.esa.int/parabolic_manoeuvres/) melengkung di udara seperti bola yang dilempar. Selama sekitar 22 detik, semua isinya melayang.
+[Pesawat khusus](https://education.esa.int/parabolic_manoeuvres/) melengkung di udara seperti bola yang dilempar. Selama sekitar 22 detik, semua isinya melayang.
 ### Menara jatuh
 ikon: megafon
 Di wahana ini kursinya jatuh hampir sebebas badanmu. Kursinya hampir tidak menekanmu, jadi perutmu terasa melayang.

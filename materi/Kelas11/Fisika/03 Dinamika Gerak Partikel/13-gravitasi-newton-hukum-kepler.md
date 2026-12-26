@@ -24,7 +24,7 @@ gambar: gambar/tycho.webp Bola langit dari kuningan dan busur sudut besar di ter
 Kepler bekerja pada Tycho Brahe, pengamat langit paling teliti zaman itu. Tugasnya mencari bentuk orbit Mars.
 ### 1609 · Praha
 gambar: gambar/orbit-mars.webp Gambar orbit di atas kertas: lingkaran merah yang meleset sedikit dari elips hitam
-Orbit lingkaran meleset 8 menit busur, sekitar seperempat lebar Bulan purnama. Kepler lebih percaya pada data Tycho. Ternyata orbitnya **elips**.
+Orbit lingkaran meleset 8 menit busur, sekitar seperempat lebar Bulan purnama. Kepler lebih percaya pada data Tycho. Ternyata orbitnya **elips**.
 ### 1684 · Cambridge
 gambar: gambar/tamu-newton.webp Dua orang berambut putih panjang berbicara di dekat meja kayu yang diterangi lilin
 Edmond Halley bertanya: kalau gravitasi melemah dengan kuadrat jarak, seperti apa orbitnya? "Elips," jawab Newton. Ia sudah pernah menghitungnya, tetapi kertasnya hilang.
@@ -84,16 +84,16 @@ Jarak rata-rata sebuah komet ke Matahari 9 SA. Berapa tahun periodenya?
 1. $T^2 = r^3 = 9^3 = 729$.
 2. $T = \sqrt{729} = 27$ tahun.
 ### Komet yang sering kembali
-Sebuah komet kembali setiap 8 tahun.
+Sebuah komet kembali setiap 8 tahun.
 1. $r^3 = T^2 = 8^2 =$ [[64]].
 2. Karena $4 \times 4 \times 4 = 64$, jarak rata-ratanya [[4]] SA.
 ### Dua satelit
-Satelit A mengorbit dengan kecepatan 6 km/s. Jari-jari orbit satelit B 4 kali jari-jari orbit A. Berapa kecepatan B?
+Satelit A mengorbit dengan kecepatan 6 km/s. Jari-jari orbit satelit B 4 kali jari-jari orbit A. Berapa kecepatan B?
 jawab: 3
 satuan: km/s
 keliru: 1,5 | Itu $6 \div 4$. Di rumusnya, $r$ ada di dalam akar.
 keliru: 12 | Makin jauh orbitnya, satelit makin pelan.
-bahas: Kecepatan sebanding dengan $\frac{1}{\sqrt{r}}$. Jari-jarinya 4 kali, jadi kecepatannya $6 \div \sqrt{4} = 3$ km/s.
+bahas: Kecepatan sebanding dengan $\frac{1}{\sqrt{r}}$. Jari-jarinya 4 kali, jadi kecepatannya $6 \div \sqrt{4} = 3$ km/s.
 :::
 
 ## Di dunia nyata | Yang mengorbit Bumi
@@ -101,7 +101,7 @@ bahas: Kecepatan sebanding dengan $\frac{1}{\sqrt{r}}$. Jari-jarinya 4 kali, jad
 :::nyata
 ### Antena parabola
 ikon: antena
-SATRIA-1 mengelilingi Bumi dalam 24 jam, sama dengan putaran Bumi. Dari tanah, satelit itu tampak diam.
+SATRIA-1 mengelilingi Bumi dalam 24 jam, sama dengan putaran Bumi. Dari tanah, satelit itu tampak diam.
 ### Astronaut melayang
 ikon: planet
 Di stasiun luar angkasa, gravitasi masih ada. Astronaut melayang karena jatuh bersama stasiunnya.

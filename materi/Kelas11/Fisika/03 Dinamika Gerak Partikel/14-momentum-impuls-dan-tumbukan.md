@@ -59,11 +59,11 @@ Momentum punya arah. Kalau ke kanan positif, bola yang memantul ke kiri punya ke
 :::bertahap
 ### Menangkap bola
 Bola 0,15 kg melaju 20 m/s, lalu berhenti di tangan penangkap dalam 0,1 s. Berapa gaya rata-ratanya?
-1. Momentum awalnya $0{,}15 \times 20 = 3$ kg m/s, dan akhirnya nol.
+1. Momentum awalnya $0{,}15 \times 20$, yaitu 3 kg m/s, dan akhirnya nol.
 2. Besar gayanya $3 \div 0{,}1 = 30$ N.
 ### Memantul dari tembok
 Bola 0,5 kg datang dengan 8 m/s ke kanan, lalu memantul dengan 6 m/s ke kiri. Sentuhannya 0,1 s.
-1. Kecepatannya berubah sebesar $8 + 6 =$ [[14]] m/s, karena arahnya berbalik.
+1. Arahnya berbalik, jadi kecepatannya berubah $8 + 6 =$ [[14]] m/s.
 2. Momentumnya berubah sebesar $0{,}5 \times 14 =$ [[7]] kg m/s.
 3. Besar gayanya $7 \div 0{,}1 =$ [[70]] N.
 ### Mobil direm

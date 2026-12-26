@@ -58,7 +58,7 @@ Penerjun 80 kg jatuh, dan hambatan udaranya baru 500 N. Berapa percepatannya?
 ### Makin cepat, makin kecil percepatannya
 Penerjun 60 kg jatuh. Beratnya 600 N.
 1. Saat $f = 240$ N, percepatannya $(600 - 240) \div 60 =$ [[6]] m/s².
-2. Saat $f = 600$ N, percepatannya [[0]] m/s², dan kecepatannya sudah [[tetap]].
+2. Saat $f = 600$ N, percepatannya [[nol|0]], dan kecepatannya sudah [[tetap]].
 ### Parasut mengembang
 Parasut penerjun 70 kg baru mengembang, dan hambatannya 1.400 N. Berapa besar perlambatannya?
 jawab: 10

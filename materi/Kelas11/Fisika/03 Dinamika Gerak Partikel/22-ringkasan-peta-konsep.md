@@ -140,7 +140,7 @@ Pembahasan: Kecepatan bersamanya $(6 - 3) \div 3 = 1$ m/s. Energi kinetiknya dar
 :::
 
 :::cek
-Massa sebuah planet 4 kali massa Bumi, dan jari-jarinya 2 kali jari-jari Bumi. Benda yang beratnya 500 N di Bumi, di planet itu beratnya …
+Massa sebuah planet 4 kali massa Bumi, dan jari-jarinya 2 kali jari-jari Bumi. Benda yang beratnya 500 N di Bumi, di planet itu beratnya …
 
 - [ ] 250 N
 - [x] 500 N

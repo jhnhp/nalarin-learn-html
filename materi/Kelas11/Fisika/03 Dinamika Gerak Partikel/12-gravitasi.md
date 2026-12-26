@@ -10,7 +10,7 @@ skrip: melingkar
 
 ![Seseorang melihat apel jatuh dari pohonnya pada senja hari, dan Bulan sudah tampak di langit](gambar/apel.webp)
 
-Apel jatuh karena ditarik Bumi. Bulan juga ditarik Bumi, dari jarak [60 kali jari-jari Bumi](https://pwg.gsfc.nasa.gov/stargaze/Sgravity.htm).
+Apel jatuh karena ditarik Bumi. Bulan juga ditarik Bumi, dari jarak [60 kali jari-jari Bumi](https://pwg.gsfc.nasa.gov/stargaze/Sgravity.htm).
 
 :::tanya
 Seberapa kuat tarikan Bumi di tempat sejauh itu?
@@ -19,12 +19,12 @@ Seberapa kuat tarikan Bumi di tempat sejauh itu?
 ## Tebak dulu | Enam puluh kali lebih jauh
 
 :::tebak bulan
-Jarak Bulan ke pusat Bumi 60 kali jarak apel. Di sana, percepatan gravitasi Bumi menjadi …
-- 60 kali lebih kecil
-- * 3.600 kali lebih kecil
+Jarak Bulan ke pusat Bumi 60 kali jarak apel. Di sana, percepatan gravitasi Bumi menjadi …
+- 60 kali lebih kecil
+- * 3.600 kali lebih kecil
 - nol
 terbukti: Gravitasi melemah dengan **kuadrat** jarak, dan $60^2 = 3.600$. Sisanya masih cukup untuk membelokkan Bulan.
-meleset: 3.600 kali lebih kecil. Gravitasi melemah dengan **kuadrat** jarak, dan $60^2 = 3.600$.
+meleset: 3.600 kali lebih kecil. Gravitasi melemah dengan **kuadrat** jarak, dan $60^2 = 3.600$.
 :::
 
 ## Simulasi | Planet buatanmu
@@ -48,16 +48,16 @@ $G$ tetapan gravitasi universal, $6{,}67 \times 10^{-11}$ dalam satuan SI. Jarak
 
 :::svg gambar/kuadrat-jarak.svg
 latar: gambar/kuadrat-jarak.webp
-Panjang batang menunjukkan gayanya, yang berbanding terbalik dengan **kuadrat** jarak. Jarak 2 kali membuat gaya tinggal seperempat, dan jarak 3 kali sepersembilan.
+Panjang batang menunjukkan gayanya, yang berbanding terbalik dengan **kuadrat** jarak. Jarak 2 kali membuat gaya tinggal seperempat, dan jarak 3 kali sepersembilan.
 :::
 
 :::bertahap
 ### Naik satu jari-jari Bumi
 Berat astronaut di permukaan Bumi 800 N. Berapa beratnya di ketinggian satu jari-jari Bumi?
-1. Jaraknya ke pusat Bumi naik dari $R$ menjadi $2R$, yaitu 2 kali.
+1. Jaraknya ke pusat Bumi naik dari $R$ menjadi $2R$, yaitu 2 kali.
 2. Beratnya $800 \div 2^2 = 200$ N.
 ### Planet yang lebih besar
-Massa sebuah planet 8 kali massa Bumi, dan jari-jarinya 2 kali jari-jari Bumi.
+Massa sebuah planet 8 kali massa Bumi, dan jari-jarinya 2 kali jari-jari Bumi.
 1. Karena massanya, $g$ dikali [[8]].
 2. Karena jari-jarinya, $g$ dibagi $2^2 =$ [[4]].
 3. Jadi $g = 10 \times 8 \div 4 =$ [[20]] m/s².
@@ -66,7 +66,7 @@ Berat sebuah alat di permukaan Bumi 640 N. Berapa beratnya di ketinggian tiga ka
 jawab: 40
 satuan: N
 keliru: 71 | Jaraknya diukur dari pusat Bumi: $3R + R = 4R$.
-keliru: 160 | Jaraknya sudah benar, 4 kali. Sekarang kuadratkan.
+keliru: 160 | Jaraknya sudah benar, 4 kali. Sekarang kuadratkan.
 bahas: Jaraknya ke pusat Bumi $4R$, jadi beratnya $640 \div 4^2 = 640 \div 16 = 40$ N.
 :::
 
@@ -99,7 +99,7 @@ Pembahasan: Jarak setengah kali membuat $r^2$ seperempat kali, jadi gayanya empa
 :::
 
 :::cek
-Planet X sebesar Bumi, tetapi massanya 3 kali massa Bumi. Percepatan gravitasi di permukaannya …
+Planet X sebesar Bumi, tetapi massanya 3 kali massa Bumi. Percepatan gravitasi di permukaannya …
 
 - [x] 30 m/s²
 - [ ] 10 m/s²

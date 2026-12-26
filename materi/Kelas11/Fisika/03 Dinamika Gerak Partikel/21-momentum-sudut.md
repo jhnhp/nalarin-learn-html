@@ -69,7 +69,7 @@ jawab: 3
 satuan: rad/s
 keliru: 7,5 | Momen inersia sesudahnya adalah jumlah kedua piringan.
 keliru: 5 | Itu kecepatan sebelumnya. Sesudahnya, momen inersianya bertambah.
-bahas: $0{,}03 \times 5 = 0{,}15$ dan $0{,}03 + 0{,}02 = 0{,}05$, jadi $\omega = 0{,}15 \div 0{,}05 = 3$ rad/s.
+bahas: $0{,}03 \times 5 = 0{,}15$ dan $0{,}03 + 0{,}02 = 0{,}05$, jadi $\omega = 0{,}15 \div 0{,}05$, yaitu 3 rad/s.
 :::
 
 ## Di dunia nyata | Dari gasing sampai Bumi
@@ -97,7 +97,7 @@ Penari es berputar 4 rad/s. Ia merentangkan lengannya, dan momen inersianya men
 - [ ] 1 rad/s
 
 Petunjuk: Hasil kali $I$ dan $\omega$ tetap.
-Pembahasan: Momen inersianya dua kali, jadi kecepatan sudutnya separuh: $4 \div 2 = 2$ rad/s.
+Pembahasan: Momen inersianya dua kali, jadi kecepatan sudutnya separuh, yaitu 2 rad/s.
 :::
 
 :::cek

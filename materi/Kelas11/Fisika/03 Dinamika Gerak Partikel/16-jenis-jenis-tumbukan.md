@@ -55,7 +55,7 @@ Rumus pertama membagi kecepatan menjauh dengan kecepatan mendekat. Rumus kedua u
 
 :::svg gambar/pantulan.svg
 latar: gambar/pantulan.webp
-Setiap memantul, bola ini kehilangan energi. Tinggi pantulannya selalu 0,64 kali tinggi sebelumnya.
+Setiap memantul, bola ini kehilangan energi. Tinggi pantulannya selalu 0,64 kali tinggi sebelumnya.
 :::
 
 :::bertahap

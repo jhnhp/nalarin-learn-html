@@ -64,9 +64,9 @@ Massa $M$ dan jari-jari $R$ boleh sama, tetapi momen inersianya berbeda. Cincin 
 :::bertahap
 ### Dua beban di satu batang
 Beban 4 kg berjarak 0,5 m dari poros, dan beban 1 kg berjarak 1 m. Massa batangnya diabaikan. Berapa momen inersianya?
-1. Beban pertama: $4 \times 0{,}5^2 = 1$ kg m².
-2. Beban kedua: $1 \times 1^2 = 1$ kg m². Lebih ringan, tetapi letaknya lebih jauh.
-3. Jumlahnya $1 + 1 = 2$ kg m².
+1. Beban pertama: $4 \times 0{,}5^2$, yaitu 1 kg m².
+2. Beban kedua: $1 \times 1^2$, juga 1 kg m². Lebih ringan, tetapi letaknya lebih jauh.
+3. Jumlahnya 2 kg m².
 ### Batu gerinda
 Batu gerinda berbentuk silinder pejal, massanya 2 kg dan jari-jarinya 0,1 m. Dari keadaan diam, motornya memberi momen gaya 0,06 N m.
 1. Momen inersianya $\tfrac{1}{2} \times 2 \times 0{,}1^2 =$ [[0,01]] kg m².
@@ -105,12 +105,12 @@ Sepeda balap memakai pelek yang ringan, karena massa di tepi roda paling membuat
 Jarak semua beban ke poros dijadikan dua kali lipat, dan massanya tetap. Momen inersianya menjadi …
 
 - [ ] tetap
-- [ ] 2 kali
-- [x] 4 kali
-- [ ] 8 kali
+- [ ] 2 kali
+- [x] 4 kali
+- [ ] 8 kali
 
 Petunjuk: Jaraknya dikuadratkan.
-Pembahasan: $I$ sebanding dengan $r^2$, jadi $2^2 = 4$ kali.
+Pembahasan: $I$ sebanding dengan $r^2$. Jaraknya 2 kali, jadi $I$ menjadi $2^2$ atau 4 kali.
 :::
 
 :::cek

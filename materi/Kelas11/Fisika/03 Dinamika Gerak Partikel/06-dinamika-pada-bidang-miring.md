@@ -62,8 +62,10 @@ Kotak 6 kg dilepas di papan licin dengan kemiringan $30^\circ$. Berapa percepata
 ### Papan yang kasar
 Kotak 5 kg meluncur di papan $53^\circ$ dengan $\mu_k = 0{,}5$. Pakai $\sin 53^\circ \approx 0{,}8$ dan $\cos 53^\circ \approx 0{,}6$.
 1. Tarikan turunnya $50 \times 0{,}8 =$ [[40]] N.
-2. Gaya normalnya $50 \times 0{,}6 =$ [[30]] N, jadi gesekannya $0{,}5 \times 30 =$ [[15]] N.
-3. $a = (40 - 15) \div 5 =$ [[5]] m/s².
+2. Gaya normalnya $50 \times 0{,}6 =$ [[30]] N.
+3. Gesekannya $0{,}5 \times 30 =$ [[15]] N.
+4. Resultannya $40 - 15 = 25$ N.
+5. $a = 25 \div 5 =$ [[5]] m/s².
 ### Motor naik ke bak pikap
 Motor 150 kg didorong naik dengan kecepatan tetap di papan yang miring $37^\circ$. Gesekannya diabaikan. Berapa gaya dorong sejajar papan? Pakai $\sin 37^\circ \approx 0{,}6$.
 jawab: 900
