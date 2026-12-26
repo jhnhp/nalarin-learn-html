@@ -27,7 +27,7 @@ gambar: gambar/cerita-1640.webp Tabung timah tinggi berdiri di dinding rumah, ba
 Gasparo Berti menegakkan tabung setinggi lebih dari 10 meter berisi air. Saat bawahnya dibuka, airnya turun sedikit lalu berhenti sendiri.
 ### 1644 · Firenze
 gambar: gambar/cerita-1644.webp Tabung kaca berisi raksa berdiri terbalik di mangkuk raksa di atas meja kayu
-Evangelista Torricelli mengganti air dengan raksa, yang 13,6 kali lebih berat. Tabung 1 meter pun cukup: raksanya berhenti di sekitar 76 cm.
+Evangelista Torricelli mengganti air dengan raksa, yang 13,6&nbsp;kali lebih berat. Tabung 1 meter pun cukup: raksanya berhenti di sekitar 76 cm.
 ### 19 September 1648 · Puy de Dôme, Prancis
 gambar: gambar/cerita-1648.webp Gunung dengan satu tabung raksa di puncak dan satu di kakinya
 Florin Périer membawa tabung itu ke puncak gunung. Raksanya turun sekitar 8 cm, sedangkan tabung pembanding di kaki gunung tetap.
@@ -83,7 +83,7 @@ Titik A dan B sama tinggi dalam cairan yang diam, jadi tekanannya sama besar. Di
 :::rumus Tekanan udara dari tinggi cairan
 $$p_0 = \rho g h$$
 
-$h$ tinggi **tegak** cairan di dalam tabung. Tekanan yang menahan raksa setinggi 76 cm disebut 1 atmosfer, kira-kira 101.000 Pa.
+$h$ tinggi **tegak** cairan di dalam tabung. Tekanan yang menahan raksa setinggi 76 cm, ditulis 76 cmHg, disebut 1 atmosfer. Besarnya kira-kira 101.000 Pa.
 :::
 
 Luas tabung tidak ada di rumus itu. Tabung gemuk dan tabung kurus berhenti di tinggi yang sama.
@@ -143,5 +143,5 @@ Di kaki gunung tinggi raksa 76 cm, di puncaknya 57 cm. Tabung yang berisi air be
 - [ ] 13,7 m
 
 Petunjuk: Hitung dulu berapa bagian tekanan udara yang tersisa di puncak.
-Pembahasan: Tekanannya tinggal $\frac{57}{76} = 0,75$ kali, jadi tinggi airnya juga 0,75 kali: $0,75 \times 10,3 \approx 7,7$ m.
+Pembahasan: Tekanannya tinggal $\frac{57}{76} = 0,75$ atm, jadi tinggi airnya juga 0,75&nbsp;kali: $0,75 \times 10,3 \approx 7,7$ m.
 :::

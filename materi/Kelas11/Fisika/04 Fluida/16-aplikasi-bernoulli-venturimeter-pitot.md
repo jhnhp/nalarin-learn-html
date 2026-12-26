@@ -70,7 +70,7 @@ Keduanya dari persamaan Bernoulli mendatar. Di venturimeter, $\rho g h = \frac{1
 :::
 
 :::contoh Leher sepertiga pipa
-Luas pipa 3 kali luas lehernya. Selisih tinggi airnya 10 cm. Berapa laju air di bagian lebar?
+Luas pipa 3&nbsp;kali luas lehernya. Selisih tinggi airnya 10 cm. Berapa laju air di bagian lebar?
 
 1. Ubah satuannya: $h = 0,1$ m.
 2. Penyebutnya $3^2 - 1 = 8$.
@@ -81,7 +81,7 @@ Jawaban: 0,5 m/s
 
 :::bertahap
 ### Leher setengah pipa
-Luas pipa 2 kali luas lehernya, dan selisih tinggi airnya 60 cm. Berapa laju di bagian lebar?
+Luas pipa 2&nbsp;kali luas lehernya, dan selisih tinggi airnya 60 cm. Berapa laju di bagian lebar?
 1. Penyebutnya $2^2 - 1 = 3$.
 2. $v_1 = \sqrt{\frac{2 \times 10 \times 0,6}{3}} = \sqrt{4} = 2$ m/s.
 ### Tabung Pitot berisi air

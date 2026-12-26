@@ -129,13 +129,13 @@ Pembahasan: Lajunya menjadi 4 m/s. Tekanannya turun $\frac{1}{2} \times 1000 \ti
 :::cek
 Keran berluas 2 cm² dipasang 1,8 m di bawah muka air sebuah tandon besar. Berapa lama keran itu mengisi ember 18 liter?
 
-- [ ] 3 detik
-- [ ] 9 detik
-- [x] 15 detik
-- [ ] 30 detik
+- [ ] 3&nbsp;detik
+- [ ] 9&nbsp;detik
+- [x] 15&nbsp;detik
+- [ ] 30&nbsp;detik
 
 Petunjuk: Cari laju airnya, lalu debitnya.
-Pembahasan: $v = \sqrt{2 \times 10 \times 1,8} = 6$ m/s. Debitnya $0,0002 \times 6 = 0,0012$ m³/s, atau 1,2 liter tiap detik. Jadi waktunya $\frac{18}{1,2} = 15$ detik.
+Pembahasan: $v = \sqrt{2 \times 10 \times 1,8} = 6$ m/s. Debitnya $0,0002 \times 6 = 0,0012$ m³/s, atau 1,2 liter tiap detik. Jadi waktunya $\frac{18}{1,2} = 15$&nbsp;detik.
 :::
 
 :::kuis

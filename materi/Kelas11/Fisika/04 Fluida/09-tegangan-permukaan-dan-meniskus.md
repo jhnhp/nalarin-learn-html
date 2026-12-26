@@ -87,7 +87,7 @@ bahas: Garisnya $L = 2 \times 0,15 = 0,3$ m, jadi $F = 0,03 \times 0,3 = 0,009$ 
 :::nyata
 ### Kaki yang tidak basah
 ikon: timbangan
-Di laboratorium, satu kaki anggang-anggang terukur menahan 1,52&nbsp;mN, sekitar 15 kali berat seluruh tubuhnya. Rambut halus membuat kakinya tidak basah. [Sumber: Nature](https://doi.org/10.1038/432036a)
+Di laboratorium, satu kaki anggang-anggang terukur menahan 1,52&nbsp;mN, sekitar 15&nbsp;kali berat seluruh tubuhnya. Rambut halus membuat kakinya tidak basah. [Sumber: Nature](https://doi.org/10.1038/432036a)
 ### Sabun cuci
 ikon: tetes
 Sabun menurunkan tegangan permukaan air sampai kira-kira setengahnya, jadi air lebih mudah masuk ke sela serat kain. [Sumber: OpenStax](https://openstax.org/books/college-physics-ap-courses/pages/11-8-cohesion-and-adhesion-in-liquids-surface-tension-and-capillary-action)
@@ -135,5 +135,5 @@ Kawat geser 3 cm tepat menahan beban 1,5&nbsp;mN. Di air sabun yang sama, kawat 
 - [ ] 24&nbsp;mN
 
 Petunjuk: Berapa kali lebih panjang kawatnya?
-Pembahasan: Kawatnya 4 kali lebih panjang, jadi bebannya juga 4 kali: $4 \times 1,5 = 6$ mN.
+Pembahasan: Kawatnya 4&nbsp;kali lebih panjang, jadi bebannya juga 4&nbsp;kali: $4 \times 1,5 = 6$ mN.
 :::

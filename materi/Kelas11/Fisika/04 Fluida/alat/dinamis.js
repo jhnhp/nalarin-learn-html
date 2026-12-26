@@ -17,7 +17,9 @@
   const hidup = (s, fn) => { let n = 0, awal; if(matchMedia('(prefers-reduced-motion: reduce)').matches) return fn(.3); const detak = kini => { awal ??= kini; fn((kini - awal) / 1000); n = requestAnimationFrame(detak); }; new IntersectionObserver(([e]) => { cancelAnimationFrame(n); if(e.isIntersecting) n = requestAnimationFrame(detak); }).observe(s); };
   // saluran yang lebarnya berubah: isi[i] = volume dari ujung kiri sampai x = a + i * u, untuk mencari letak garis tinta
   const saluran = (a, b, luas, u = 2) => { const n = Math.round((b - a) / u), isi = [0]; for(let i = 1; i <= n; i++) isi.push(isi[i - 1] + (luas(a + (i - 1) * u) + luas(a + i * u)) / 2 * u); return {penuh: isi[n], letak(v){ let p = 0, q = n; while(q - p > 1){ const m = p + q >> 1; isi[m] <= v ? p = m : q = m; } return a + (p + (v - isi[p]) / (isi[q] - isi[p] || 1)) * u; }}; };
-  const mulus = (x, a, b) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); }  /* ---------- 13. pipa yang luasnya berubah: kiri selalu 12 cm², garis tinta dilepas tiap selang waktu yang sama ---------- */
+  const mulus = (x, a, b) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); }
+
+  /* ---------- 13. pipa yang luasnya berubah: kiri selalu 12 cm², garis tinta dilepas tiap selang waktu yang sama ---------- */
   buat('pipa', isi => {
     const KIRI = 12, C = 92, tinggi = a => 40 * Math.sqrt(a / 12), X0 = 6, X3 = 354; let jejak = new Map(), lama = null, vJejak = 0, T = 0, pipa, titik = null;
     const s = bidang(isi, 346, 'Air berwarna mengalir di pipa yang luasnya berubah. Di bawahnya, grafik laju air di kanan terhadap luas bagian kanan'), [dasar, air] = lapis(s, ''), [atas] = lapis(s, ''), k = kendali(isi), a = geser(k, 'Luas bagian kanan', [3, 24, 1, 12], v => v + ' cm²', segar), v = geser(k, 'Laju di kiri', [.25, 1, .05, .5], x => desimal(x, 2) + ' m/s', segar), angka = hasil(isi, ['Laju di kanan', 'Debit']), kata = kabar(isi);
@@ -40,7 +42,9 @@
     }
     segar(); hidup(s, t => { T = t; alir(); });
   });
-  misi('pipa', {tiga: k => Math.abs(k.V - 3 * k.v) < 1e-9, debit: k => Math.abs(k.Q - .9) < 1e-9, pelan: k => k.V < k.v});  /* ---------- 14. pipa dengan dua tabung tegak: 1 cm = 2,6 satuan, tekanan kiri selalu 4 kPa (kolom air 40 cm), kiri 12 cm² ---------- */
+  misi('pipa', {tiga: k => Math.abs(k.V - 3 * k.v) < 1e-9, debit: k => Math.abs(k.Q - .9) < 1e-9, pelan: k => k.V < k.v});
+
+  /* ---------- 14. pipa dengan dua tabung tegak: 1 cm = 2,6 satuan, tekanan kiri selalu 4 kPa (kolom air 40 cm), kiri 12 cm² ---------- */
   buat('bernoulli', isi => {
     const X0 = 6, X3 = 354, Y0 = 200, S = 2.6, XA = 76, XB = 284, R = a => 22 * Math.sqrt(a / 12), W = {P: D, h: J, v: H}; let pipa, T = 0;
     const s = bidang(isi, 336, 'Air mengalir di pipa yang luas dan tingginya berubah. Tinggi air di dua tabung tegak menunjukkan tekanannya, dan dua batang di bawah menunjukkan energinya'), [dasar, air] = lapis(s, ''), [atas] = lapis(s, ''), k = kendali(isi), a = geser(k, 'Luas bagian kanan', [6, 18, 1, 12], v => v + ' cm²', segar), t = geser(k, 'Tinggi bagian kanan', [0, 15, 5, 0], v => v + ' cm', segar), v = geser(k, 'Laju di kiri', [.5, 1, .1, .8], x => desimal(x, 1) + ' m/s', segar), angka = hasil(isi, ['Tekanan kiri', 'Tekanan kanan']), kata = kabar(isi);
@@ -53,7 +57,7 @@
       if(!v) return; const V1 = v.v, V2 = 12 * V1 / a.v, P1 = 4, g1 = V1 * V1 / 2, g2 = V2 * V2 / 2, h2 = t.v / 10, P2 = P1 + g1 - g2 - h2; pipa = saluran(X0, X3, x => r(x) ** 2);   // kPa
       const tabung = (x, P) => { const at = y(x) - r(x), m = y(x) - P * 10 * S; return kotak(x - 8, 22, 16, at - 20, '#c3d0dc', 'fill-opacity=".35"') + kotak(x - 8, m, 16, at - m + 3, AIR, 'fill-opacity=".75"') + garis(`M${x - 8} 22V${r1(at)}M${x + 8} 22V${r1(at)}`, '#8496a8', 2); };
       dasar.innerHTML = `<path d="${badan(X0, X3, 5)}" fill="#c3d0dc" fill-opacity=".55" stroke="#8496a8" stroke-width="1.6"/>` + tabung(XA, P1) + tabung(XB, P2) + `<path d="${badan(X0, X3)}" fill="${AIR}" fill-opacity=".55"/>`;
-      const Ya = Y0 - 40 * S, Yb = y(XB) - P2 * 10 * S, L = x => 14 + 26 * x, B = 62; let o = garis(`M${XA + 12} ${Ya}H${XB + 44}`, SAMAR, 1.6, 'stroke-dasharray="5 4"') + garis(`M${XB - 8} ${r1(Yb)}h16`, D, 3) + garis(`M${XA - 8} ${Ya}h16`, D, 3) + teks(XA - 14, Ya + 5, '4 kPa', warna(D, 'text-anchor:end')) + teks(XB - 14, Yb + 5, desimal(P2, 2) + ' kPa', warna(D, 'text-anchor:end'));
+      const Ya = Y0 - 40 * S, Yb = y(XB) - P2 * 10 * S, L = x => 14 + 26 * x, B = 62; let o = garis(`M${XA + 12} ${Ya}H${XB - 10}`, SAMAR, 1.6, 'stroke-dasharray="5 4"') + garis(`M${XB - 8} ${r1(Yb)}h16`, D, 3) + garis(`M${XA - 8} ${Ya}h16`, D, 3) + teks(XA - 14, Ya + 5, '4 kPa', warna(D, 'text-anchor:end')) + teks(XB + 13, Math.min(Yb + 5, y(XB) - r(XB) - 10), desimal(P2, 2) + ' kPa', warna(D, 'font-size:13px;text-anchor:start'));
       o += panahTepi(110, Y0, 110 + L(V1), Y0, H, 5) + panahTepi(306 - L(V2) / 2 + 6, y(300), 306 + L(V2) / 2 + 6, y(300), H, 5) + teks(110, Y0 + 39, desimal(V1, 1) + ' m/s', warna(H, 'text-anchor:start')) + teks(318, y(300) + R(a.v) + 17, desimal(V2, 2) + ' m/s', warna(H));
       [['kiri', P1, 0, g1], ['kanan', P2, h2, g2]].forEach(([n, p, h, g], i) => { let x = 50; const yy = 254 + 30 * i; o += teks(44, yy + 16, n, 'style="font-size:13px;text-anchor:end"'); for(const [j, q] of [['P', p], ['h', h], ['v', g]]){ if(q <= 0) continue; o += kotak(x, yy, B * q, 22, W[j], 'stroke="var(--surface)" stroke-width="1.4"'); if(B * q > 34) o += `<text x="${r1(x + B * q / 2)}" y="${yy + 16}" font-size="13" font-weight="700" text-anchor="middle" fill="#fff">${desimal(q, 2)}</text>`; x += B * q; } });
       o += garis(`M${r1(50 + B * (P1 + g1))} 248V312`, TINTA, 1.6, 'stroke-dasharray="4 3"') + [['P', 50, 'tekanan'], ['h', 138, 'ketinggian'], ['v', 244, 'gerak (kPa)']].map(([j, x, n]) => kotak(x, 321, 10, 10, W[j], 'rx="2"') + kecil(x + 15, 331, n, 'start', TINTA)).join(''); atas.innerHTML = o; alir();
@@ -62,7 +66,9 @@
     }
     segar(); hidup(s, d => { T = d; alir(); });
   });
-  misi('bernoulli', {sempit: k => k.A <= 8 && !k.h, naik: k => k.A === 12 && k.h === 15, lebih: k => k.beda > .005});  /* ---------- 15. tangki berlubang: 1 m = 100 satuan, dasar tangki dan papan tempat air jatuh di y = 264, lubangnya di x = 103 ---------- */
+  misi('bernoulli', {sempit: k => k.A <= 8 && !k.h, naik: k => k.A === 12 && k.h === 15, lebih: k => k.beda > .005});
+
+  /* ---------- 15. tangki berlubang: 1 m = 100 satuan, dasar tangki dan papan tempat air jatuh di y = 264, lubangnya di x = 103 ---------- */
   buat('tangki', isi => {
     const X0 = 103, LT = 264, HIJAU = 'var(--w-s)'; let jejak = new Map(), tinggi = null, T = 0, jalur = null;
     const s = bidang(isi, 312, 'Tangki kaca berisi air dengan satu lubang di dindingnya. Air memancar dari lubang itu lalu jatuh di papan berskala'), [dasar] = lapis(s, ''), [, atas] = lapis(s, gambar('tangki', 2, 34, 110, 250)), [pancar] = lapis(s, ''), k = kendali(isi), b = geser(k, 'Tinggi lubang', [.1, 1.9, .1, .3], v => desimal(v, 1) + ' m', segar), a = geser(k, 'Tinggi air', [1.2, 2, .2, 2], v => desimal(v, 1) + ' m', segar), angka = hasil(isi, ['Laju keluar', 'Jatuh sejauh']), kata = kabar(isi);

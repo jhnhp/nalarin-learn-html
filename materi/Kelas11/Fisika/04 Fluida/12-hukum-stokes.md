@@ -69,7 +69,7 @@ Bola berjari-jari 1 mm bergerak 0,01 m/s di gliserin, $\eta = 1,5$ Pa·s. Berapa
 3. $F = 28,3 \times 0,001 \times 0,01 = 2,83 \times 10^{-4}$ N.
 ### Bola yang lebih besar
 Bola 1 mm turun 0,4 cm/s. Bola 3 mm dari bahan yang sama dijatuhkan di cairan yang sama.
-1. Jari-jarinya 3 kali, jadi $r^2$ menjadi [[9]] kali.
+1. Jari-jarinya 3&nbsp;kali, jadi $r^2$ menjadi [[9]]&nbsp;kali.
 2. Kecepatan terminalnya $9 \times 0,4 =$ [[3,6]] cm/s.
 ### Mengukur kekentalan sampo
 Manik kaca berjari-jari 3 mm, 2.500 kg/m³, turun tetap 1 cm/s di dalam sampo, 1.000 kg/m³. Berapa viskositas samponya?

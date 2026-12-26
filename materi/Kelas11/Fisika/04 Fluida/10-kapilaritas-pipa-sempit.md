@@ -72,7 +72,7 @@ Untuk raksa di kaca $\gamma = 0,465$ N/m, $\cos 140^\circ \approx -0,766$, dan $
 ### Pipa yang lebih lebar
 Air naik 6 cm di pipa A. Jari-jari pipa B tiga kali pipa A.
 1. Zat cair dan bahan pipanya sama, jadi $r \times h$ tetap.
-2. Karena $r$ menjadi 3 kali, $h$ menjadi $\frac{6}{3} =$ [[2]] cm.
+2. Karena $r$ menjadi 3&nbsp;kali, $h$ menjadi $\frac{6}{3} =$ [[2]] cm.
 ### Alkohol
 Pipa kaca berjari-jari 0,1 mm dicelupkan ke alkohol, $\gamma = 0,022$ N/m, $\rho = 800$ kg/m³, $\theta = 0^\circ$. Berapa kenaikannya?
 jawab: 5,5
@@ -129,7 +129,7 @@ Pipa kapiler yang sama dipakai di Bulan, tempat gravitasinya seperenam gravitasi
 - [ ] hanya seperenam kenaikannya di Bumi
 - [x] enam kali kenaikannya di Bumi
 - [ ] sama tinggi dengan di Bumi
-- [ ] 36 kali kenaikannya di Bumi
+- [ ] 36&nbsp;kali kenaikannya di Bumi
 
 Petunjuk: Lihat letak $g$ di rumusnya.
 Pembahasan: Di Bulan, berat air tinggal seperenamnya. Tarikan permukaan yang sama sanggup menahan kolom air enam kali lebih tinggi.

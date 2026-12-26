@@ -6,6 +6,8 @@
   const r1 = v => +v.toFixed(1), desimal = (v, maks = 2) => { const t = +v.toFixed(maks); return tulis(t, (String(Math.abs(t)).split('.')[1] || '').length); };
   const teks = (x, y, t, a = '') => `<text x="${r1(x)}" y="${r1(y)}" font-size="14" font-weight="700" text-anchor="middle" fill="var(--ink)" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke" ${a}>${t}</text>`;
   const warna = (w, lain = '') => `style="fill:${w};${lain}"`, kecil = (x, y, t, a = 'middle', w = SAMAR) => teks(x, y, t, warna(w, `font-size:13px;font-weight:600;text-anchor:${a}`));
+  // baris tulisan b digeser ke atas atau ke bawah kalau dilewati garis permukaan di ketinggian y
+  const hindari = (b, ...y) => y.reduce((b, y) => b - y > -5 && b - y < 13 ? y + (b - y < 4 ? -7 : 15) : b, b);
   const garis = (d, w = TINTA, tebal = 2, a = '') => `<path d="${d}" fill="none" stroke="${w}" stroke-width="${tebal}" ${a}/>`, kotak = (x, y, w, h, isi, a = '') => `<rect x="${r1(x)}" y="${r1(y)}" width="${r1(Math.max(0, w))}" height="${r1(Math.max(0, h))}" fill="${isi}" ${a}/>`;
   const gambar = (n, x, y, w, h, lain = '') => `<image href="${GAMBAR}${n}.webp" x="${r1(x)}" y="${r1(y)}" width="${r1(w)}" height="${r1(h)}" ${lain}/>`;
   // hitungan dan satuannya pindah baris bersama-sama, tidak patah di tengahnya
@@ -175,7 +177,7 @@
       const rb = rho(), r = rc.v, [nama, w] = cairnya(r), q = Math.cbrt(1 - cair), L = 70 * q, f = Math.min(1, Math.max(0, L > 1 ? (y - muka(bagian())) / L : 0)), ym = muka(cair ? bagian() : f), W = rb / 100 * (1 - cair), FA = r / 100 * bagian() * (1 - cair), geserkan = `translate(140 ${r1(y - 75)})`; gb.style.display = es ? 'none' : ''; ge.style.display = es && q > .02 ? '' : 'none'; if(es) ge.setAttribute('transform', geserkan + ` translate(${r1(40 - 40 * q)} ${r1(75 - 75 * q)}) scale(${q.toFixed(3)})`); else { gb.setAttribute('transform', geserkan); gb.firstChild.setAttribute('d', pasirnya(m.v)); }
       gc.innerHTML = kotak(40, ym, 280, 270 - ym, w, 'fill-opacity=".4"') + garis(`M40 ${r1(ym)}H320`, w, 2.6) + (cair && r < 1000 ? kotak(40, 270 - 8.05 * cair, 280, 8.05 * cair, BIRU, 'fill-opacity=".7"') : '');
       let o = ''; for(const c of [10, 20, 30]) o += garis(`M40 ${270 - 7 * c}h9`, TINTA, 2) + kecil(33, 275 - 7 * c, c, 'end', TINTA); o += kecil(33, 254, 'cm', 'end') + teks(54, 262, nama, 'style="font-size:13px;text-anchor:start"');
-      const yc = y - L / 2; if(cair < .02) o += panahTepi(194, yc, 194, yc + 4 * W, J, 6) + panahTepi(166, yc, 166, yc - 4 * FA, D, 6) + teks(226, yc + 14, 'berat ' + desimal(W, 1) + ' N', warna(J, 'text-anchor:start')) + teks(134, yc - 6, 'apung ' + desimal(FA, 1) + ' N', warna(D, 'text-anchor:end'));
+      const yc = y - L / 2; if(cair < .02) o += panahTepi(194, yc, 194, yc + 4 * W, J, 6) + panahTepi(166, yc, 166, yc - 4 * FA, D, 6) + teks(226, hindari(yc + 14, ym), 'berat ' + desimal(W, 1) + ' N', warna(J, 'text-anchor:start')) + teks(134, hindari(yc - 6, ym), 'apung ' + desimal(FA, 1) + ' N', warna(D, 'text-anchor:end'));
       if(cair){ const y0 = 270 - 7 * (22 + 1000 * bagian() / 800); o += garis(`M40 ${r1(y0)}H320`, BURUK, 2, 'stroke-dasharray="6 5"') + teks(316, y0 - 8, 'sebelum mencair', warna(BURUK, 'font-size:13px;text-anchor:end')); } atas.innerHTML = o; angka(tulis(rb), cair === 1 ? '–' : desimal(FA, 1)); const V = Math.round(1000 * bagian());
       kata(cair === 1 ? (r === 1000 ? '<b>Permukaannya tetap.</b> Es 920 g mendesak 920 g air, lalu mencair menjadi 920 g air juga.' : V < 920 ? `<b>Permukaannya naik.</b> Air lelehannya 920 cm³, padahal es tadi hanya mendesak ${tulis(V)} cm³ air garam.` : `<b>Permukaannya turun.</b> Air lelehannya 920 cm³, padahal es tadi mendesak ${tulis(V)} cm³ minyak.`) : cair ? 'Esnya sedang mencair. Perhatikan permukaannya.' : rb < r ? `<b>Terapung.</b> Gaya apungnya sama dengan beratnya. Yang tercelup ${tulis(rb)} : ${tulis(r)} = ${persen(rb / r)}.` : rb === r ? '<b>Melayang.</b> Massa jenisnya sama, jadi benda ini tenang di kedalaman mana pun.' : `<b>Tenggelam.</b> Sudah tercelup seluruhnya, tetapi gaya apungnya ${desimal(FA, 1)} N masih kalah dari berat ${desimal(W, 1)} N.`, cair === 1 || rb <= r ? 'ok' : ''); lapor(isi, {es, rb, r, cair});
     }
@@ -191,7 +193,7 @@
     function segar(){
       const r = m.v, bawah = r > 1000 ? 1 : Math.max(0, (r - 800) / 200), minyak = r < 800 ? r / 800 : 1 - bawah, W = r / 100, Fm = 8 * minyak, Fa = 10 * bawah; gb.setAttribute('transform', `translate(140 ${r1(y - 75)})`); gb.firstChild.setAttribute('d', pasirnya(r / 1000));
       gc.innerHTML = kotak(40, 186, 280, 84, BIRU, 'fill-opacity=".42"') + kotak(40, 102, 280, 84, MINYAK, 'fill-opacity=".42"') + garis('M40 186H320', BIRU, 2.4) + garis('M40 102H320', MINYAK, 2.4);
-      const yc = y - 35, um = 5 * Fm, ua = 5 * Fa; atas.innerHTML = teks(312, 120, 'minyak 800', 'style="font-size:13px;text-anchor:end"') + teks(54, 262, 'air 1.000', 'style="font-size:13px;text-anchor:start"') + panahTepi(198, yc, 198, yc + 5 * W, J, 6) + (Fa > .05 ? panahTepi(162, yc, 162, yc - ua, D, 6) : '') + (Fm > .05 ? panahTepi(162, yc - ua - (Fa > .05 ? 2 : 0), 162, yc - ua - um - (Fa > .05 ? 2 : 0), '#c98a10', 6) : '') + teks(226, yc + 20, 'berat ' + desimal(W, 1) + ' N', warna(J, 'text-anchor:start')) + (Fa > .05 ? teks(134, yc + 6, 'air ' + desimal(Fa, 1) + ' N', warna(D, 'text-anchor:end')) : '') + (Fm > .05 ? teks(134, yc - (Fa > .05 ? 16 : 4), 'minyak ' + desimal(Fm, 1) + ' N', warna('#c98a10', 'text-anchor:end')) : '');
+      const yc = y - 35, um = 5 * Fm, ua = 5 * Fa; atas.innerHTML = teks(312, 120, 'minyak 800', 'style="font-size:13px;text-anchor:end"') + teks(54, 262, 'air 1.000', 'style="font-size:13px;text-anchor:start"') + panahTepi(198, yc, 198, yc + 5 * W, J, 6) + (Fa > .05 ? panahTepi(162, yc, 162, yc - ua, D, 6) : '') + (Fm > .05 ? panahTepi(162, yc - ua - (Fa > .05 ? 2 : 0), 162, yc - ua - um - (Fa > .05 ? 2 : 0), '#c98a10', 6) : '') + teks(226, hindari(yc + 20, 102, 186), 'berat ' + desimal(W, 1) + ' N', warna(J, 'text-anchor:start')) + (Fa > .05 ? teks(134, hindari(yc + 6, 186), 'air ' + desimal(Fa, 1) + ' N', warna(D, 'text-anchor:end')) : '') + (Fm > .05 ? teks(134, Math.min(179, hindari(yc - (Fa > .05 ? 16 : 4), 102)), 'minyak ' + desimal(Fm, 1) + ' N', warna('#c98a10', 'text-anchor:end')) : '');
       angka(persen(minyak), persen(bawah)); kata(r > 1000 ? '<b>Tenggelam ke dasar.</b> Kotaknya lebih rapat daripada air.' : r < 800 ? `<b>Terapung di minyak.</b> Hanya ${persen(minyak)} yang tercelup, karena kotaknya lebih ringan daripada minyak.` : r === 1000 ? '<b>Melayang di air.</b> Massa jenisnya sama dengan air.' : r === 800 ? '<b>Melayang di minyak.</b> Massa jenisnya sama dengan minyak.' : `Berat ${desimal(W, 1)} N ditopang berdua: ${desimal(Fm, 1)} N oleh minyak dan ${desimal(Fa, 1)} N oleh air.`, r <= 1000 ? 'ok' : ''); lapor(isi, {r});
     }
     y = letak(m.v); segar();
@@ -219,7 +221,9 @@
     }
     segar();
   });
-  misi('selaput', {diam: k => k.diam && k.L === 5, lebar: k => k.diam && k.lebar, titik: k => k.n >= 3});  /* ---------- 10. pipa kapiler: muka cairan di cawan y = 206, 1 cm = 14 satuan; setengah lebar pipa di gambar 4 + 10 r (r dalam mm), jadi pipanya diperbesar ---------- */
+  misi('selaput', {diam: k => k.diam && k.L === 5, lebar: k => k.diam && k.lebar, titik: k => k.n >= 3});
+
+  /* ---------- 10. pipa kapiler: muka cairan di cawan y = 206, 1 cm = 14 satuan; setengah lebar pipa di gambar 4 + 10 r (r dalam mm), jadi pipanya diperbesar ---------- */
   buat('kapiler', isi => {
     const Z = [['Air', 'air', 1000, .072, 0, BIRU, 'kaca'], ['Alkohol', 'alkohol', 800, .022, 0, '#e77fb0', 'kaca'], ['Raksa', 'raksa', 13600, .465, 140, RAKSA, 'kaca'], ['Air+lilin', 'air', 1000, .072, 107, BIRU, 'lilin']], coba = Z.map(() => new Set()); let j = 0, y = 0, henti = null;
     const pilih = segmen(isi, 'Cairan', Z.map(z => z[0]), i => { j = i; gerak(); }), s = bidang(isi, 300, 'Pipa kapiler di dalam cawan berisi cairan di sebelah penggaris, dan kaca pembesar yang memperlihatkan bentuk permukaan cairannya'), [, atas] = lapis(s, gambar('cawan', 0, 0, 200, 300)), [, lensa] = lapis(s, ''), [, depan] = lapis(s, gambar('lup', 206, 22, 150, 200)); s.style.marginTop = '12px';
@@ -246,7 +250,9 @@
     }
     pilih(0); y = 206 - 14 * tinggi(); coba[0].add(r.v); segar(true);
   });
-  misi('kapiler', {tinggi: k => k.j === 0 && k.h !== null && Math.abs(k.h - 8) < .01, turun: k => k.j === 3 && k.h !== null, tetap: k => k.n >= 3});  /* ---------- 11. pelat ditarik di atas lapisan cairan: alasnya di y = 196, tebal lapisan 1 mm = 24 satuan, luas pelat 0,02 m² ---------- */
+  misi('kapiler', {tinggi: k => k.j === 0 && k.h !== null && Math.abs(k.h - 8) < .01, turun: k => k.j === 3 && k.h !== null, tetap: k => k.n >= 3});
+
+  /* ---------- 11. pelat ditarik di atas lapisan cairan: alasnya di y = 196, tebal lapisan 1 mm = 24 satuan, luas pelat 0,02 m² ---------- */
   buat('pelat', isi => {
     const Z = [['Oli', 'Oli', .25, '#b9772a'], ['Gliserin', 'Gliserin', 1.5, '#6fbbe0'], ['Madu', 'Madu', 5, '#e8a317']], deret = new Map(); let j = 2, dx = 0, usai = false, henti = null, lalu = null, kini = null, dobel = false;
     const pilih = segmen(isi, 'Cairan', Z.map(z => z[0]), i => { j = i; tarik(); }), s = bidang(isi, 236, 'Pelat baja ditarik ke kanan di atas lapisan cairan. Garis tinta di dalam cairan menjadi miring, di samping grafik gaya terhadap laju'), [, bawah] = lapis(s, ''), [plat, atas] = lapis(s, gambar('pelat-baja', 0, 0, 130, 30)); s.style.marginTop = '12px'; s.insertBefore(Alat.svg('g'), s.firstChild).innerHTML = gambar('alas-geser', 2, 190, 210, 40);
@@ -267,7 +273,9 @@
     }
     pilih(2); tarik();
   });
-  misi('pelat', {garis: k => k.usai && k.n >= 3, celah: k => k.celah, ringan: k => k.usai && k.j === 2 && k.F < 1.5});  /* ---------- 12. bola baja jatuh di gelas ukur berisi cairan kental: 1 cm = 10 satuan, tanda 0 di y = 66 ---------- */
+  misi('pelat', {garis: k => k.usai && k.n >= 3, celah: k => k.celah, ringan: k => k.usai && k.j === 2 && k.F < 1.5});
+
+  /* ---------- 12. bola baja jatuh di gelas ukur berisi cairan kental: 1 cm = 10 satuan, tanda 0 di y = 66 ---------- */
   buat('jatuh', isi => {
     const Z = [['Gliserin', 'gliserin', 1260, 1.5, '#6fbbe0'], ['Minyak jarak', 'minyak', 960, 1, '#d8c545'], ['Madu', 'madu', 1400, 5, '#e8a317']], B = 7800, KALI = [1, 2, 5, 10, 20, 50, 100, 200], jejak = new Map(), coba = {}; let j = 0, henti = null, t = 0, turun = 0, tahap = 0, kali = 1, lalu = null, banding = null;
     const pilih = segmen(isi, 'Cairan', Z.map(z => z[0]), i => { j = i; siap(); }), s = bidang(isi, 316, 'Bola baja jatuh di gelas ukur berisi cairan kental. Di sebelahnya, ketiga gaya pada bola dan grafik laju terhadap waktu'), [, bawah] = lapis(s, ''), [, atas] = lapis(s, gambar('gelas-ukur', 8, 4, 100, 300)); s.style.marginTop = '12px';

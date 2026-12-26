@@ -59,11 +59,11 @@ Massa jenis air laut 1.030 kg/m³. Berapa tekanan total di kedalaman 70 m?
 1. Tekanan airnya $1.030 \times 10 \times 70 = 721.000$ Pa.
 2. Tambahkan tekanan udaranya: $100.000 + 721.000 = 821.000$ Pa.
 
-Jawaban: 821.000 Pa, atau lebih dari 8 kali tekanan udara
+Jawaban: 821.000 Pa, atau lebih dari 8&nbsp;kali tekanan udara
 :::
 
 :::svg gambar/teko.svg
-Bentuk wadah juga tidak berpengaruh. Air di badan teko dan di cereknya selalu sama tinggi.
+Bentuk wadah juga tidak berpengaruh. Ini disebut **paradoks hidrostatis**. Air di badan teko dan di cereknya selalu sama tinggi.
 :::
 
 :::bertahap
@@ -94,9 +94,12 @@ Buku halaman 94 menyebut $p_0 + \rho g h$ sebagai tekanan hidrostatis. Di sini t
 ### Bendungan
 ikon: tekanan
 Bendungan Hoover di Amerika Serikat setebal [201 m di dasar, tetapi hanya 14 m di puncaknya](https://www.asce.org/about-civil-engineering/history-and-heritage/historic-landmarks/hoover-dam). Makin ke bawah, makin kuat air mendorongnya.
+### Kantong infus
+ikon: jantung
+Kantong infus digantung lebih tinggi daripada lengan. Kalau terlalu rendah, darah menekan lebih kuat dan naik ke selangnya.
 ### Titik terdalam di laut
 ikon: tetes
-Palung Mariana dalamnya [10.935 m](https://oceanexplorer.noaa.gov/facts/ocean-depth.html). Tekanan di dasarnya lebih dari 1.100 kali tekanan udara di pantai.
+Palung Mariana dalamnya [10.935 m](https://oceanexplorer.noaa.gov/facts/ocean-depth.html). Tekanan di dasarnya lebih dari 1.100&nbsp;kali tekanan udara di pantai.
 :::
 
 ## Cek | Uji pemahamanmu

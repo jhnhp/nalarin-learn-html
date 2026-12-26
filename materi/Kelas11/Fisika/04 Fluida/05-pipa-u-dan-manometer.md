@@ -59,7 +59,7 @@ Jawaban: 4 cm, minyak lebih tinggi
 Kalau satu kaki disambungkan ke tabung gas, pipa U menjadi alat pengukur tekanan. Namanya **manometer**.
 
 :::alat manometer Manometer raksa
-Bandingkan tekanan gas dengan tekanan udara 1 atm, atau 76 cm raksa.
+Bandingkan tekanan gas dengan tekanan udara 1 atm, atau 76 cm raksa (76 cmHg).
 misi: satu | Buat raksa di kedua kaki sama tinggi
 misi: lebih | Buat raksa di kaki terbuka 38 cm lebih tinggi
 misi: kurang | Buat raksa di kaki terbuka 15,2 cm lebih rendah
@@ -72,7 +72,7 @@ $h$ adalah selisih tinggi raksa di kedua kaki.
 :::rumus Tekanan gas di manometer
 $$p = p_0 \pm \rho g h$$
 
-Tambahkan kalau raksa di kaki terbuka lebih tinggi. Kurangkan kalau lebih rendah.
+Tambahkan kalau raksa di kaki terbuka lebih tinggi. Kurangkan kalau lebih rendah. Selisihnya saja, $\rho g h$, disebut tekanan terukur (*gauge*).
 :::
 
 :::bertahap

@@ -54,7 +54,7 @@ Tebal sayap diabaikan, jadi ketinggiannya dianggap sama. Persamaan Bernoulli men
 :::
 
 :::awas Bukan karena harus bertemu lagi
-Ada penjelasan yang berkata udara di atas lebih cepat supaya bertemu lagi dengan udara di bawah pada saat yang sama. Itu keliru, dan kamu sudah melihatnya di simulasi. [Sumber: NASA](https://www.nasa.gov/aeronautics/aeronautics-stem/bga/equal-transit-theory-interactive/)
+Ada penjelasan yang berkata udara di atas lebih cepat supaya bertemu lagi dengan udara di bawah pada saat yang sama. Itu keliru. Kamu sudah melihatnya di simulasi, dan percobaan di terowongan angin menunjukkan hal yang sama. [Sumber: NASA](https://www.nasa.gov/aeronautics/aeronautics-stem/bga/equal-transit-theory-interactive/)
 :::
 
 :::contoh Pesawat 1.500 kg
@@ -98,7 +98,7 @@ Kalau sudut serang terlalu besar, aliran udara terlepas dari permukaan atas saya
 :::
 
 :::info Catatan buku
-Angka di soal nomor 2 halaman 114 tidak wajar: gaya angkatnya lebih dari 16 kali berat pesawat. Cara menghitungnya tetap bisa kamu latih.
+Angka di soal nomor 2 halaman 114 tidak wajar: gaya angkatnya lebih dari 16&nbsp;kali berat pesawat. Cara menghitungnya tetap bisa kamu latih.
 :::
 
 ## Cek | Uji pemahamanmu

@@ -47,7 +47,7 @@ Selama waktu $t$, volume air yang maju di kedua bagian sama: $A_1 v_1 t = A_2 v_
 $$Q = \frac{V}{t} = A v$$
 $$A_1 v_1 = A_2 v_2$$
 
-$Q$ debit, yaitu volume fluida yang lewat tiap detik (m³/s). $A$ luas penampang dan $v$ laju atau kelajuan fluida.
+$Q$ debit, yaitu volume fluida yang lewat tiap detik (m³/s). $A$ luas penampang dan $v$ laju atau kelajuan fluida. Persamaan kedua juga disebut **asas kontinuitas**.
 :::
 
 Rumus ini, dan hukum Bernoulli di pelajaran berikutnya, memakai **fluida ideal**: fluida yang disederhanakan dengan empat sifat.
@@ -57,7 +57,7 @@ Air yang mengalir pelan hampir memenuhi keempat sifat ini.
 :::
 
 :::contoh Ember di bawah keran
-Ember 10 L penuh dalam 25 detik. Luas mulut kerannya 2 cm². Berapa laju air yang keluar?
+Ember 10 L penuh dalam 25&nbsp;detik. Luas mulut kerannya 2 cm². Berapa laju air yang keluar?
 
 1. $Q = \frac{10}{25} = 0,4$ L/s, atau $4 \times 10^{-4}$ m³/s.
 2. $A = 2$ cm² $= 2 \times 10^{-4}$ m².
@@ -73,7 +73,7 @@ Air mengalir 0,6 m/s di pipa 10 cm², lalu masuk ke pipa 4 cm². Berapa lajunya 
 2. $v_2 = \frac{6}{4} = 1,5$ m/s.
 ### Nozel selang
 Diameter selang 2 cm, dan diameter nozelnya 0,5 cm. Laju air di dalam selang 0,5 m/s.
-1. Diameternya 4 kali lebih kecil, jadi luasnya [[16]] kali lebih kecil.
+1. Diameternya 4&nbsp;kali lebih kecil, jadi luasnya [[16]]&nbsp;kali lebih kecil.
 2. Laju air di nozel $16 \times 0,5 =$ [[8]] m/s.
 ### Satu pipa menjadi dua
 Air mengalir 1 m/s di pipa 6 cm². Pipa itu bercabang menjadi dua pipa yang masing-masing 2 cm². Berapa laju air di tiap cabang?
@@ -125,12 +125,12 @@ Pembahasan: Viskositas fluida ideal nol, sedangkan madu sangat kental. Volume ya
 :::
 
 :::cek
-Selang mengisi ember dalam 20 detik. Ujungnya lalu disempitkan sampai air keluar dua kali lebih cepat, dengan debit yang tetap. Ember yang sama penuh dalam …
+Selang mengisi ember dalam 20&nbsp;detik. Ujungnya lalu disempitkan sampai air keluar dua kali lebih cepat, dengan debit yang tetap. Ember yang sama penuh dalam …
 
-- [ ] 5 detik
-- [ ] 10 detik
-- [x] 20 detik
-- [ ] 40 detik
+- [ ] 5&nbsp;detik
+- [ ] 10&nbsp;detik
+- [x] 20&nbsp;detik
+- [ ] 40&nbsp;detik
 
 Petunjuk: Berapa liter air yang keluar tiap detik?
 Pembahasan: Debitnya tetap, jadi volume air tiap detiknya sama. Airnya lebih cepat, tetapi lubangnya lebih sempit.

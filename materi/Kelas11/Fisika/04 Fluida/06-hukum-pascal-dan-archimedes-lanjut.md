@@ -57,15 +57,15 @@ Persamaan kedua berlaku karena volume minyak yang pindah dari pengisap kecil sam
 :::contoh Mengangkat 9.600 N
 Luas pengisap dongkrak 6 cm² dan 240 cm². Beban 9.600 N harus naik 1,5 cm. Berapa gaya tekannya, dan seberapa jauh pengisap kecil turun?
 
-1. Luas pengisap besar $\frac{240}{6} = 40$ kali pengisap kecil.
-2. Gayanya 40 kali lebih kecil: $F_1 = \frac{9.600}{40} = 240$ N.
-3. Jaraknya 40 kali lebih jauh: $h_1 = 40 \times 1,5 = 60$ cm, misalnya tiga kali tekan sejauh 20 cm.
+1. Perbandingan luas kedua pengisap $\frac{240}{6} = 40$.
+2. Gayanya 40&nbsp;kali lebih kecil: $F_1 = \frac{9.600}{40} = 240$ N.
+3. Jaraknya 40&nbsp;kali lebih jauh: $h_1 = 40 \times 1,5 = 60$ cm, misalnya tiga kali tekan sejauh 20 cm.
 
 Jawaban: 240 N, sejauh 60 cm
 :::
 
 :::awas Luas mengikuti kuadrat diameter
-Kalau diameternya 2 kali, luasnya $2^2 = 4$ kali. Kalau diameternya 3 kali, luasnya $3^2 = 9$ kali.
+Diameter 2&nbsp;kali membuat luasnya 4&nbsp;kali, dan diameter 3&nbsp;kali membuat luasnya 9&nbsp;kali.
 :::
 
 :::bertahap
@@ -81,9 +81,9 @@ Pedal rem mendorong pengisap 3 cm² dengan gaya 300 N. Pengisap di roda luasnya 
 Diameter kedua pengisap 3 cm dan 30 cm. Berapa gaya untuk mengangkat beban 18.000 N?
 jawab: 180
 satuan: N
-keliru: 1800 | Diameternya 10 kali. Berapa kali luasnya?
+keliru: 1800 | Diameternya 10&nbsp;kali. Berapa kali luasnya?
 keliru: 1800000 | Gaya di pengisap kecil harus lebih kecil daripada bebannya.
-bahas: Diameternya 10 kali, jadi luasnya $10^2 = 100$ kali. Gayanya $\frac{18.000}{100} = 180$ N.
+bahas: Diameternya 10&nbsp;kali, jadi luasnya $10^2 = 100$&nbsp;kali. Gayanya $\frac{18.000}{100} = 180$ N.
 :::
 
 ## Di dunia nyata | Tenaga dari minyak
@@ -100,7 +100,7 @@ Lengan ekskavator digerakkan beberapa silinder berisi minyak. Pompanya memberi t
 ## Cek | Uji pemahamanmu
 
 :::cek
-Pengisap besar 50 kali lebih luas daripada pengisap kecil. Yang sama besar di kedua pengisap adalah …
+Pengisap besar 50&nbsp;kali lebih luas daripada pengisap kecil. Yang sama besar di kedua pengisap adalah …
 
 - [ ] gayanya
 - [ ] jarak geraknya
@@ -108,7 +108,7 @@ Pengisap besar 50 kali lebih luas daripada pengisap kecil. Yang sama besar di ke
 - [ ] luasnya
 
 Petunjuk: Apa yang diteruskan oleh minyak?
-Pembahasan: Minyak meneruskan tekanan, bukan gaya. Gayanya 50 kali lebih besar di pengisap besar, dan jarak geraknya 50 kali lebih pendek.
+Pembahasan: Minyak meneruskan tekanan, bukan gaya. Gayanya 50&nbsp;kali lebih besar di pengisap besar, dan jarak geraknya 50&nbsp;kali lebih pendek.
 :::
 
 :::cek
@@ -127,10 +127,10 @@ Pembahasan: Tekanannya $\frac{60}{4} = 15$ N/cm². Gaya di pengisap besar $15 \t
 Pengisap kecil ditekan sejauh 30 cm, tetapi mobil hanya naik 1 cm. Artinya …
 
 - [ ] minyaknya bocor
-- [ ] diameter pengisap besar 30 kali diameter pengisap kecil
-- [x] luas pengisap besar 30 kali luas pengisap kecil
-- [ ] tekanan di pengisap besar 30 kali lebih besar
+- [ ] diameter pengisap besar 30&nbsp;kali diameter pengisap kecil
+- [x] luas pengisap besar 30&nbsp;kali luas pengisap kecil
+- [ ] tekanan di pengisap besar 30&nbsp;kali lebih besar
 
 Petunjuk: Volume minyak yang pindah sama: $A_1 h_1 = A_2 h_2$.
-Pembahasan: Dari $A_1 \times 30 = A_2 \times 1$, luas pengisap besar 30 kali luas pengisap kecil. Tekanannya tetap sama.
+Pembahasan: Dari $A_1 \times 30 = A_2 \times 1$, luas pengisap besar 30&nbsp;kali luas pengisap kecil. Tekanannya tetap sama.
 :::

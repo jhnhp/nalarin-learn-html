@@ -46,7 +46,7 @@ Tekanan di belakang lebih besar daripada di depan. Selisih itulah yang mempercep
 :::rumus Persamaan Bernoulli
 $$p + \frac{1}{2}\rho v^2 + \rho g h = \text{tetap}$$
 
-$p$ tekanan, $\frac{1}{2}\rho v^2$ energi gerak, dan $\rho g h$ energi ketinggian. Semuanya dihitung untuk tiap m³ fluida ideal.
+$p$ tekanan, $\frac{1}{2}\rho v^2$ energi gerak (kinetik), dan $\rho g h$ energi ketinggian. Semuanya dihitung untuk tiap m³ fluida ideal. Suku $\frac{1}{2}\rho v^2$ juga disebut **tekanan dinamik**.
 :::
 
 :::info Dari mana rumusnya?
@@ -61,8 +61,8 @@ Bagi semuanya dengan $V$, lalu kumpulkan yang bernomor sama.
 Air mengalir 3 m/s dengan tekanan 150 kPa, lalu masuk ke bagian sempit dan menjadi 5 m/s. Berapa tekanannya di sana?
 
 1. Pipanya mendatar, jadi $\rho g h$ tidak berubah.
-2. $\frac{1}{2}\rho (v_2^2 - v_1^2) = \frac{1}{2} \times 1000 \times (25 - 9) = 8000$ Pa $= 8$ kPa.
-3. Airnya makin cepat, jadi tekanannya turun: $p_2 = 150 - 8 = 142$ kPa.
+2. Energi geraknya bertambah $\frac{1}{2} \times 1000 \times (25 - 9) = 8000$ Pa, atau 8 kPa.
+3. Tekanannya turun sebanyak itu: $p_2 = 150 - 8 = 142$ kPa.
 
 Jawaban: 142 kPa
 :::

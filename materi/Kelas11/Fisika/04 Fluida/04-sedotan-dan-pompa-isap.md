@@ -63,7 +63,7 @@ Jawaban: 7,95 m, padahal di pantai batasnya sekitar 10 m
 :::bertahap
 ### Teh setinggi 20 cm
 Berapa selisih tekanan yang dibutuhkan supaya teh naik 20 cm? Massa jenis teh 1.000 kg/m³.
-1. Tekanan kolom tehnya $\rho g h = 1.000 \times 10 \times 0,2 = 2.000$ Pa.
+1. Tekanan kolom tehnya $1.000 \times 10 \times 0,2 = 2.000$ Pa.
 2. Selisih tekanannya harus sama besar, yaitu 2.000 Pa.
 ### Sirup kental
 Sirup bermassa jenis 1.300 kg/m³ naik 10 cm.

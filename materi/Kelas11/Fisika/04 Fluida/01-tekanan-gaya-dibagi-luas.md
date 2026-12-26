@@ -108,11 +108,11 @@ Pembahasan: Luasnya $300$ cm² $= 0,03$ m² dan beratnya $600$ N, jadi $p = \fra
 :::cek
 Luas papan tongkah $0,8$ m², sedangkan luas satu telapak kaki $0,02$ m². Dibanding bertumpu di satu kaki, tekanan pada lumpur saat bertumpu di papan menjadi …
 
-- [ ] 40 kali
+- [ ] 40&nbsp;kali
 - [ ] setengahnya
 - [ ] seperempatnya
 - [x] seperempat puluhnya
 
 Petunjuk: Berapa kali luas papan dibanding luas telapak?
-Pembahasan: Luasnya $\frac{0,8}{0,02} = 40$ kali, dengan berat yang sama. Tekanannya menjadi $\frac{1}{40}$ semula.
+Pembahasan: Luasnya $\frac{0,8}{0,02} = 40$&nbsp;kali, dengan berat yang sama. Tekanannya menjadi $\frac{1}{40}$ semula.
 :::

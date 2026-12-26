@@ -70,7 +70,7 @@ misi: dasar | Cari massa jenis terkecil yang membuat kotak jatuh ke dasar
 
 :::bertahap
 ### Kayu ulin
-Kayu ulin bermassa jenis 1.054 kg/m³. Bagaimana nasibnya di air tawar, dan di Laut Mati yang massa jenisnya 1.240 kg/m³?
+Balok kayu ulin homogen, artinya massa jenisnya sama di semua bagian. Massa jenisnya 1.054 kg/m³. Bagaimana nasibnya di air tawar, dan di Laut Mati yang massa jenisnya 1.240 kg/m³?
 1. Di air tawar tenggelam, karena $1.054 > 1.000$.
 2. Di Laut Mati terapung. Yang tercelup $\frac{1.054}{1.240} = 0,85$, atau 85%.
 ### Di antara dua cairan

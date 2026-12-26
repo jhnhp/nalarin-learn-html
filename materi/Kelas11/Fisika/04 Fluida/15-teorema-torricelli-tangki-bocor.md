@@ -47,7 +47,7 @@ $h_1$ diukur dari muka air ke lubang, $h_2$ dari lubang ke lantai.
 $$v = \sqrt{2 g h_1}$$
 $$x = 2\sqrt{h_1 h_2}$$
 
-$v$ laju air saat keluar, dan $x$ jarak jatuhnya. Berlaku untuk tangki terbuka dengan lubang yang kecil.
+$v$ laju air saat keluar, dan $x$ jarak jatuhnya atau **jangkauan**. Berlaku untuk tangki terbuka dengan lubang yang kecil.
 :::
 
 :::info Dari mana rumusnya?
@@ -60,7 +60,7 @@ Setelah keluar, air jatuh seperti benda yang dilempar mendatar: $h_2 = \frac{1}{
 Botol di atas meja berlubang 20 cm di bawah muka airnya. Lubang itu 45 cm di atas lantai. Berapa jauh airnya jatuh?
 
 1. $v = \sqrt{2 \times 10 \times 0,2} = 2$ m/s.
-2. $t = \sqrt{\frac{2 h_2}{g}} = \sqrt{\frac{2 \times 0,45}{10}} = 0,3$ detik.
+2. $t = \sqrt{\frac{2 h_2}{g}} = \sqrt{\frac{2 \times 0,45}{10}} = 0,3$ s.
 3. $x = v t = 2 \times 0,3 = 0,6$ m.
 
 Jawaban: 0,6 m

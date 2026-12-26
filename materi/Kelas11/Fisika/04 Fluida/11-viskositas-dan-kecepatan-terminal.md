@@ -66,9 +66,9 @@ Kartu 0,005 m² ditarik 0,02 m/s di atas lapisan madu setebal 1 mm, $\eta = 5$ P
 1. Tebal lapisannya 1 mm $= 0,001$ m.
 2. $F = 5 \times \frac{0,005 \times 0,02}{0,001} = 0,5$ N.
 ### Semuanya berubah
-Sebuah pelat ditarik 6 N. Lajunya lalu dijadikan 3 kali, dan tebal lapisannya dijadikan 2 kali.
-1. Laju 3 kali membuat gayanya 3 kali: $6 \times 3 =$ [[18]] N.
-2. Lapisan 2 kali lebih tebal membagi dua gayanya, menjadi [[9]] N.
+Sebuah pelat ditarik 6 N. Lajunya lalu dijadikan 3&nbsp;kali, dan tebal lapisannya dijadikan 2&nbsp;kali.
+1. Laju 3&nbsp;kali membuat gayanya 3&nbsp;kali: $6 \times 3 =$ [[18]] N.
+2. Lapisan 2&nbsp;kali lebih tebal membagi dua gayanya, menjadi [[9]] N.
 ### Mengukur sirop
 Pelat 0,04 m² perlu ditarik 1,5 N supaya bergerak tetap 0,05 m/s di atas lapisan sirop setebal 2 mm. Berapa viskositas siropnya?
 jawab: 1,5
@@ -80,7 +80,7 @@ bahas: $\eta = \frac{F h}{A v} = \frac{1,5 \times 0,002}{0,04 \times 0,05} = 1,5
 ## Di dunia nyata | Dari air sampai aspal
 
 :::svg gambar/tangga-kental.svg
-Setiap garis tegak berarti 100 kali lebih kental. Aspal itu cair, hanya saja 100 miliar kali lebih kental daripada air. [Sumber angka lainnya: OpenStax](https://openstax.org/books/college-physics-ap-courses-2e/pages/12-4-viscosity-and-laminar-flow-poiseuilles-law)
+Setiap garis tegak berarti 100&nbsp;kali lebih kental. Aspal itu cair, hanya saja 100 miliar kali lebih kental daripada air. [Sumber angka lainnya: OpenStax](https://openstax.org/books/college-physics-ap-courses-2e/pages/12-4-viscosity-and-laminar-flow-poiseuilles-law)
 :::
 
 :::nyata
@@ -131,5 +131,5 @@ Pelat ditarik di atas oli. Kalau lajunya dijadikan dua kali dan lapisan olinya s
 - [x] empat kali
 
 Petunjuk: Hitung dulu pengaruh lajunya, lalu pengaruh tebalnya.
-Pembahasan: Laju dua kali membuat gayanya dua kali. Lapisan setengahnya membuat gayanya dua kali lagi, jadi $2 \times 2 = 4$ kali.
+Pembahasan: Laju dua kali membuat gayanya dua kali. Lapisan setengahnya membuat gayanya dua kali lagi, jadi $2 \times 2 = 4$&nbsp;kali.
 :::
