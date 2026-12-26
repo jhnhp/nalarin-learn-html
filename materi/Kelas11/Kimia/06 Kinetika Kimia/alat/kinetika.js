@@ -73,4 +73,60 @@
     segar();
   });
   misi('pilah', {semua: k => k.benar});
+
+  /* ---------- 3. bukit energi reaksi CO + NO₂ ---------- */
+  // lereng halus lewat tiga ketinggian: datar di kiri, puncak, datar di kanan
+  const lereng = ([x0, a, x1, b, x2, c]) => x => { const m = (u, p, q) => p + (q - p) * (1 - Math.cos(Math.PI * u)) / 2; return x <= x0 ? a : x < x1 ? m((x - x0) / (x1 - x0), a, b) : x < x2 ? m((x - x1) / (x2 - x1), b, c) : c; };
+  const kurva = (f, x0, x1, Y) => [...Array(97)].map((_, i) => { const x = x0 + (x1 - x0) * i / 96; return r1(x) + ' ' + r1(Y(f(x))); }).join('L');
+  buat('lintas', isi => {
+    const s = bidang(isi, 268, 'Grafik energi reaksi CO dan NO₂: pereaksi di kiri, puncak bukit di tengah, dan produk yang lebih rendah di kanan. Sebuah bola melaju menurut energi tumbukannya. Angkanya ada di bawah gambar.');
+    const EA = 132, DH = -226, V = lereng([88, 0, 178, EA, 268, DH]), Y = e => 104 - e * .4, ID = 'kilau-lintas'; let maju = true, jalan = false, henti = () => {}, x = 44, hasilnya = '', tahu = {};
+    const arah = segmen(isi, 'Arah reaksi', ['Reaksi maju', 'Reaksi balik'], i => { maju = !i; g.r.max = maju ? 200 : 400; g.v = maju ? 40 : 200; ulang(); }), k = kendali(isi), g = geser(k, 'Energi tumbukan', [0, 200, 2, 40], v => v + ' kJ/mol', ulang);
+    deret(isi, ['Tumbukkan', tumbukkan, 1]); const angka = hasil(isi, ['Energi aktivasi maju (kJ/mol)', 'Energi aktivasi balik (kJ/mol)']), kata = kabar(isi);
+    s.innerHTML = kilau(ID) + `<path d="M${kurva(V, 20, 340, Y)}L340 256L20 256Z" fill="var(--surface-2)"/><path d="M${kurva(V, 20, 340, Y)}" fill="none" stroke="${SAMAR}" stroke-width="3" stroke-linejoin="round"/>` +
+      susun(ID, putar([['O', -9, 0], ['C', 8, 0]].map(([a, u, v]) => [a, u * .8, v * .8]), 0, 40, 134), .8) + susun(ID, putar([['O', 11.1, 11.5], ['O', -16, 0], ['N', 0, 0]].map(([a, u, v]) => [a, u * .8, v * .8]), 0, 88, 130), .8) + teks(62, 164, 'pereaksi', warna(D)) +
+      susun(ID, putar([['O', -40, 0], ['C', -22, 0], ['O', 1, 0], ['O', 35, 12], ['N', 24, 0]].map(([a, u, v]) => [a, u * .8, v * .8]), 0, 164, 96), .8) + teks(168, 128, 'kompleks', warna(U)) + teks(168, 145, 'teraktivasi', warna(U)) +
+      susun(ID, putar([['O', -17, 0], ['O', 17, 0], ['C', 0, 0]].map(([a, u, v]) => [a, u * .8, v * .8]), 0, 274, 220), .8) + susun(ID, putar([['O', 9, 0], ['N', -8, 0]].map(([a, u, v]) => [a, u * .8, v * .8]), 0, 322, 220), .8) + teks(300, 248, 'produk', warna(J)) + kecil(4, 14, 'energi', 'start') + kecil(26, 250, 'jalannya reaksi', 'start') + '<g></g>';
+    const atas = s.lastChild, dasar = () => maju ? 0 : DH, butuh = () => maju ? EA : EA - DH;
+    function gambarkan(){
+      const e = g.v, tinggi = dasar() + e, cukup = e >= butuh(), y = Y(Math.min(tinggi, 246)); let o = '', ujung = maju ? 178 : 178; if(!cukup) for(ujung = maju ? 60 : 300; V(ujung) < tinggi && ujung !== 178; ) ujung += maju ? 1 : -1;
+      if(e > 6) o += `<path d="M${maju ? 20 : 340} ${r1(y)}H${cukup ? (maju ? 340 : 20) : ujung}" stroke="${cukup ? J : D}" stroke-width="2" stroke-dasharray="6 5"/>`;
+      if(maju && tahu.maju) o += `<path d="M96 ${Y(EA)}H178" stroke="${U}" stroke-width="1.6" stroke-dasharray="3 4"/>` + Alat.panah(104, Y(0) - 1, 104, Y(EA) + 1, U, 4) + teks(96, 84, '132', warna(U, 'text-anchor:end'));
+      if(!maju && tahu.balik) o += `<path d="M178 ${Y(EA)}H306" stroke="${U}" stroke-width="1.6" stroke-dasharray="3 4"/>` + Alat.panah(298, Y(DH) - 1, 298, Y(EA) + 1, U, 4) + teks(306, 118, '358', warna(U, 'text-anchor:start'));
+      const p = `cx="${r1(x)}" cy="${r1(Y(V(x)) - 9)}" r="8.5"`; atas.innerHTML = o + `<circle ${p} fill="${cukup ? J : D}"/><circle ${p} fill="url(#${ID})"/>`;
+    }
+    function segar(){
+      const e = g.v, b = butuh(), ada = maju ? tahu.maju : tahu.balik; gambarkan(); angka(tahu.maju ? '132' : '?', tahu.balik ? '358' : '?');
+      if(!hasilnya) kata(ada ? `Tumbukan yang lolos butuh paling sedikit <b>${b} kJ/mol</b>.` : 'Cari energi terkecil yang masih bisa melewati puncak, lalu tekan <b>Tumbukkan</b>.');
+      else if(hasilnya === 'gagal') kata(`Energinya ${e} kJ/mol, belum sampai ke puncak. Molekulnya memantul lagi.`);
+      else if(ada && e <= b + 8) kata(`Pas! Energi terkecilnya <b>${b} kJ/mol</b>. ${maju ? 'Inilah energi aktivasi reaksinya.' : 'Energi aktivasi reaksi balik lebih besar, karena berangkat dari tempat yang lebih rendah.'}`, 'ok'); else kata('Lolos. Bisakah dengan energi yang lebih kecil?', 'ok');
+    }
+    function tumbukkan(){
+      if(jalan) return; hasilnya = ''; jalan = true; const e = g.v, tinggi = dasar() + e, lolos = e >= butuh(), P = []; let q = maju ? 44 : 316, d = maju ? 1 : -1;
+      for(let i = 0; i < 1500; i++){ P.push(q); const sisa = tinggi - V(q); if(sisa <= .5 && !lolos && d === (maju ? 1 : -1) && V(q) > dasar() + 1 || e < 1 && i > 20) d = maju ? -1 : 1; q += d * (17 * Math.sqrt(Math.max(sisa, 0)) + 26) / 60; if(q > 330 || q < 30) break; }
+      const lama = Math.min(4.5, P.length / 60); henti = gerakkan(lama, t => { x = P[Math.min(P.length - 1, Math.floor(t / lama * P.length))]; gambarkan(); }, () => { jalan = false; hasilnya = lolos ? 'lolos' : 'gagal'; const pas = lolos && e <= butuh() + 8; if(pas) tahu[maju ? 'maju' : 'balik'] = true; segar(); lapor(isi, {maju, lolos, pas}); });
+    }
+    function ulang(){ henti(); jalan = false; hasilnya = ''; x = maju ? 44 : 316; segar(); }
+    arah(0); segar();
+  });
+  misi('lintas', {gagal: k => k.maju && !k.lolos, pas: k => k.maju && k.pas, balik: k => !k.maju && k.pas});
+
+  /* ---------- 4. mengukur beda energi di grafik ---------- */
+  buat('ukur', isi => {
+    const R = [[60, 150, 20], [30, 140, 95]], N = ['pereaksi', 'puncak', 'produk'], X = [58, 172, 288]; let i = 0, dari = 0, ke = 0;
+    const s = bidang(isi, 222, 'Grafik energi dengan tiga ketinggian: pereaksi, puncak, dan produk. Panahnya mengikuti pilihan di bawah.'), a = segmen(isi, 'Reaksi', ['Reaksi A', 'Reaksi B'], j => { i = j; segar(); });
+    const label = t => { const e = el(`<div style="font-size:14px;font-weight:600;margin:12px 0 5px">${t}</div>`); isi.appendChild(e); };
+    label('Panah dari'); const b = segmen(isi, 'Panah dari', N, j => { dari = j; segar(); }); label('sampai ke'); const c = segmen(isi, 'Panah sampai ke', N, j => { ke = j; segar(); }), kata = kabar(isi);
+    function segar(){
+      const E = R[i], V = lereng([92, E[0], 172, E[1], 252, E[2]]), Y = e => 192 - e * 1.08, d = E[ke] - E[dari]; let o = '';
+      for(const v of [0, 50, 100, 150]) o += `<path d="M34 ${r1(Y(v))}H352" stroke="var(--line)"/>` + kecil(28, Y(v) + 4.5, v, 'end'); o += kecil(4, 14, 'energi (kJ)', 'start') + `<path d="M${kurva(V, 34, 352, Y)}" fill="none" stroke="var(--ink)" stroke-width="3.2" stroke-linejoin="round"/>`;
+      o += N.map((n, j) => `<circle cx="${X[j]}" cy="${r1(Y(E[j]))}" r="5.5" fill="${[D, U, J][j]}" stroke="var(--surface)" stroke-width="2"/>` + teks([76, 172, 316][j], Y(E[j]) + (j === 1 ? -11 : 21), `${n} ${E[j]}`, warna([D, U, J][j]))).join('');
+      if(d){ const x = dari === 2 || ke === 2 ? 268 : 112, w = dari === 0 && ke === 1 || dari === 2 && ke === 1 ? U : SAMAR, lurus = j => `<path d="M${Math.min(x, X[j])} ${r1(Y(E[j]))}H${Math.max(x, X[j])}" stroke="${w}" stroke-width="1.6" stroke-dasharray="3 4"/>`; o += lurus(dari) + lurus(ke) + panahTepi(x, Y(E[dari]), x, Y(E[ke]), w, 5) + teks(x + (x > 200 ? 9 : -9), Y((E[dari] + E[ke]) / 2) + 5, (d > 0 ? '+' : '−') + Math.abs(d), warna(w, `font-size:16px;text-anchor:${x > 200 ? 'start' : 'end'}`)); }
+      s.innerHTML = o; const h = d > 0 ? `${E[ke]} − ${E[dari]} = ${d} kJ` : `${E[ke]} − ${E[dari]} = −${-d} kJ`, p = '' + dari + ke;
+      if(!d) kata('Pilih awal dan akhir panahnya.'); else if(p === '01') kata(`${h}. Inilah <b>energi aktivasi</b>.`, 'ok'); else if(p === '02') kata(`${h}. Inilah <b>perubahan entalpi</b>, ΔH. ${d < 0 ? 'Negatif: reaksinya melepas kalor.' : 'Positif: reaksinya menyerap kalor.'}`, 'ok');
+      else if(p === '21') kata(`${h}. Inilah <b>energi aktivasi reaksi balik</b>.`, 'ok'); else if(p === '20') kata(`${h}. Ini ΔH untuk reaksi balik.`); else kata(`${h}. Ini energi yang dilepas saat turun dari puncak, bukan energi aktivasi.`); lapor(isi, {p, i});
+    }
+    a(0); b(0); c(0); segar();
+  });
+  misi('ukur', {ea: k => k.p === '01', dh: k => k.p === '02' && k.i === 1, balik: k => k.p === '21'});
 })();
