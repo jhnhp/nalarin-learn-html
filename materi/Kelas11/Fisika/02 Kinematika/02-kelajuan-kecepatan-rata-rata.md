@@ -1,6 +1,6 @@
 ---
 judul: Kelajuan dan Kecepatan Rata-Rata
-soal: 3
+soal: 3 | 20 | 1, 7
 ringkas: Berangkat pelan dan pulang kencang. Rata-ratanya ternyata lebih dekat ke yang pelan.
 pola: sains
 sampul: gambar/tol-macet.webp

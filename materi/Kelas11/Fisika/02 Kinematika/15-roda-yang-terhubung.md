@@ -1,5 +1,6 @@
 ---
 judul: Roda yang Terhubung
+soal: | 14
 ringkas: Sekali mengayuh, roda sepeda bisa berputar tiga kali. Rantai membuat tepi kedua girnya sama kencang, tetapi putarannya berbeda.
 pola: sains
 sampul: gambar/gir-sepeda.webp

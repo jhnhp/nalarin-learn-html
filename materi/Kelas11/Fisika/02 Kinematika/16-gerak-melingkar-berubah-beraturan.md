@@ -1,5 +1,6 @@
 ---
 judul: Gerak Melingkar Berubah Beraturan
+soal: | 15 | 15, 16
 ringkas: Gasing melambat dengan aturan yang sama seperti mobil yang mengerem. Jaraknya diganti sudut, dan kecepatannya diganti kecepatan sudut.
 pola: sains
 sampul: gambar/gasing.webp

@@ -1,6 +1,6 @@
 ---
 judul: Gerak Vertikal dan Jatuh Bebas
-soal: 11, 19, 20
+soal: 11, 19, 20 | 4, 11 | 4, 11
 ringkas: Kunci yang dilempar lurus ke atas melambat, berhenti sesaat, lalu jatuh. Percepatannya sama di sepanjang jalan, 10 m/s² ke bawah.
 pola: sains
 sampul: gambar/balkon.webp

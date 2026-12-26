@@ -1,6 +1,6 @@
 ---
 judul: Percepatan, Arah dan Tandanya
-soal: 4
+soal: 4 | 3, 8 | 8
 ringkas: Lift yang naik sambil melambat punya percepatan ke bawah. Tanda minus di percepatan menunjukkan arah, bukan berarti melambat.
 pola: sains
 sampul: gambar/lift.webp

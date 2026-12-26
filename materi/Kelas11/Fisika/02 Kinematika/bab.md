@@ -6,27 +6,7 @@ status: lengkap
 Catatan untuk penulis. Bagian ini tidak tampil di situs.
 
 Sumber: buku siswa Fisika untuk SMA/MA Kelas XI (Kemendikbudristek, 2022), Bab 2, halaman 27–62. Halaman PDF = halaman buku + 22. Seluruh bab dan gambarnya dibaca di PDF resmi sebelum daftar pelajarannya disusun.
-Kuis: baris "soal:" di tiap berkas memetakan paket 1. Ke-60 soal paket 1, 2, dan 3 sudah dikerjakan dengan rumus di pelajaran bab ini, dan semuanya cocok dengan kunci.
-
-Kalau paket 2 dan 3 sudah disalin dari repo Kuis, ganti baris "soal:" menjadi:
-- 01: 1, 2 | 1
-- 02: 3 | 20 | 1, 7
-- 03: 8, 17, 18 | | 2, 19
-- 04: 7 | 17, 18 | 20
-- 05: | 2, 7 | 8
-- 06: 4 | 3, 8 | 8
-- 07: 9 | 3
-- 08: 5, 15 | 9, 19 | 3, 9
-- 09: 10 | 10, 20 | 10
-- 10: 11, 19, 20 | 4, 11 | 4, 11
-- 11: 12, 13 | 13 | 17, 18
-- 12: | 5, 12 | 5, 13
-- 13: 16 | 16 | 12
-- 14: 6, 14 | 6 | 6, 14
-- 15: | 14
-- 16: | 15 | 15, 16
-
-Lalu ganti kalimat di kotak kuis pelajaran 17, karena sekarang menyebut 20 soal.
+Kuis: tiga paket, masing-masing 20 soal, disalin dari repo Kuis; lihat baris "soal:" di tiap berkas. Ke-60 soalnya sudah dikerjakan dengan rumus di pelajaran bab ini, dan semuanya cocok dengan kunci. Soal yang memerlukan dua pelajaran dicatat di keduanya.
 
 Susunan yang berubah dari bab lama:
 - Sembilan pelajaran menjadi 17. Kesembilan alamat lamanya tetap dipakai.

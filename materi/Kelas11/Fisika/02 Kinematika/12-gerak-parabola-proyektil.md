@@ -1,5 +1,6 @@
 ---
 judul: Gerak Parabola
+soal: | 5, 12 | 5, 13
 ringkas: Air dari selang, bola, dan peluru melengkung dengan aturan yang sama. Kecepatan mendatarnya tetap, kecepatan tegaknya diubah gravitasi.
 pola: sains
 sampul: gambar/selang.webp

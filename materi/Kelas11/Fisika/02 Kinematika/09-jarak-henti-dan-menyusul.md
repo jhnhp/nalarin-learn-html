@@ -1,6 +1,6 @@
 ---
 judul: Jarak Henti dan Menyusul
-soal: 10
+soal: 10 | 10, 20 | 10
 ringkas: Kelajuan dua kali lipat membuat jarak pengereman empat kali lipat. GLB dan GLBB digabung untuk mengerem dan menyusul.
 pola: sains
 sampul: gambar/bola-jalan.webp

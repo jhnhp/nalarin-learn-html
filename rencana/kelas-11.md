@@ -37,5 +37,5 @@ Bukunya [Fisika Kelas 11](https://static-sc.cloudapp.web.id/content/pdf/bukuteks
 
 Ganti ☐ menjadi ☑ saat babnya lolos semua pemeriksaan, isi banyak pelajarannya, dan tulis ✔ di belakang judulnya setelah masuk `main`.
 
-- **Kuis:** setiap bab punya tiga paket. Paket 1 sudah lama ada di Learn. Paket 2 dan 3 disalin dari repo [Kuis](https://github.com/jhnhp/Kuis) dengan persetujuan pemilik (24 Desember 2026), per bab setelah babnya selesai ditulis. Sudah disalin: bab 1 dan 5. Materinya dicocokkan dengan ketiganya sejak awal.
+- **Kuis:** setiap bab punya tiga paket. Paket 1 sudah lama ada di Learn. Paket 2 dan 3 disalin dari repo [Kuis](https://github.com/jhnhp/Kuis) dengan persetujuan pemilik (24 Desember 2026), per bab setelah babnya selesai ditulis. Sudah disalin: bab 1, 2, dan 5. Materinya dicocokkan dengan ketiganya sejak awal.
 - **Gambar:** adegannya ditulis di `contoh/blender/adegan_f11_<nama>.py`, satu berkas per bab. Nama adegannya tidak boleh sama dengan nama di berkas adegan lain. Gambar dipasang sebagai pratinjau dulu (`"jadi": false`), lalu render penuh ketujuh bab dikumpulkan dalam satu runtime Google Colab.

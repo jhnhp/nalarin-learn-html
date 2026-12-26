@@ -157,5 +157,5 @@ Pembahasan: Bola bergerak mendatar secepat kereta, sama seperti kamu, jadi kemba
 :::
 
 :::kuis
-20 soal dengan pembahasan, dari posisi dan perpindahan sampai gerak parabola dan gerak melingkar.
+Ada 3 paket, masing-masing 20 soal dengan pembahasan, dari posisi dan perpindahan sampai gerak parabola dan gerak melingkar. Kerjakan satu paket dulu, lalu pakai yang lain untuk latihan tambahan.
 :::

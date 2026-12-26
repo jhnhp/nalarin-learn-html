@@ -1,6 +1,6 @@
 ---
 judul: GLBB dan Luas di Bawah Grafik
-soal: 5, 15
+soal: 5, 15 | 9, 19 | 3, 9
 ringkas: Kemiringan grafik kecepatan memberi percepatan, dan luasnya memberi perpindahan. Dari luas itu muncul semua rumus GLBB.
 pola: sains
 sampul: gambar/mobil-remot.webp

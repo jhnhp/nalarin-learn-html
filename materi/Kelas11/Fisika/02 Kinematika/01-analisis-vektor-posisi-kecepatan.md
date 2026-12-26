@@ -1,6 +1,6 @@
 ---
 judul: Posisi dan Perpindahan
-soal: 1, 2
+soal: 1, 2 | 1
 ringkas: Posisi dihitung dari titik acuan. Kalau titik acuannya diganti, posisimu berubah, tetapi perpindahanmu tetap.
 pola: sains
 sampul: gambar/ojek.webp

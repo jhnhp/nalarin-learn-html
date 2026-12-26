@@ -1,6 +1,6 @@
 ---
 judul: Menyeberang Sungai
-soal: 7
+soal: 7 | 17, 18 | 20
 ringkas: Arus menggeser perahu ke hilir, tetapi tidak mengubah waktu menyeberangnya. Vektor kecepatan menjelaskan keduanya.
 pola: sains
 sampul: gambar/menyeberang.webp

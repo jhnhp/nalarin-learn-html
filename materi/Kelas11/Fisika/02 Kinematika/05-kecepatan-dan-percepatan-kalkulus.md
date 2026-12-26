@@ -1,5 +1,6 @@
 ---
 judul: Kecepatan Sesaat
+soal: | 2, 7 | 8
 ringkas: Rekor lari 100 m rata-ratanya 10,4 m/s, tetapi pelarinya sempat melaju lebih dari 12 m/s. Perkecil selang waktunya untuk melihat kecepatan di satu saat.
 pola: sains
 sampul: gambar/pelari.webp

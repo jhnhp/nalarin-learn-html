@@ -1,6 +1,6 @@
 ---
 judul: Gerak Melingkar Beraturan
-soal: 6, 14
+soal: 6, 14 | 6 | 6, 14
 ringkas: Dua kuda komidi putar berputar bersama, tetapi yang di tepi lebih kencang. Kelajuannya tetap, dan percepatannya selalu ke pusat.
 pola: sains
 sampul: gambar/komidi-putar.webp
@@ -114,13 +114,13 @@ Pembahasan: $\frac{20}{60} = \frac13$ putaran, jadi sudutnya $\frac13 \times 2\p
 :::
 
 :::cek
-Dua anak duduk di komidi putar, 2 m dan 3 m dari pusatnya. Perbandingan percepatan sentripetal mereka adalah …
+Dua anak duduk di komidi putar, 3 m dan 5 m dari pusatnya. Perbandingan percepatan sentripetal mereka adalah …
 
 - [ ] 1 : 1
-- [x] 2 : 3
-- [ ] 3 : 2
-- [ ] 4 : 9
+- [x] 3 : 5
+- [ ] 5 : 3
+- [ ] 9 : 25
 
 Petunjuk: Besaran apa yang sama untuk kedua anak itu?
-Pembahasan: Kecepatan sudutnya sama. Karena $a_s = \omega^2 r$, perbandingannya sama dengan perbandingan jaraknya, 2 : 3.
+Pembahasan: Kecepatan sudutnya sama. Karena $a_s = \omega^2 r$, perbandingannya sama dengan perbandingan jaraknya, 3 : 5.
 :::

@@ -1,6 +1,6 @@
 ---
 judul: Parabola Tepat Sasaran
-soal: 16
+soal: 16 | 16 | 12
 ringkas: Tendangan bebas harus lewat di atas pagar betis, lalu turun sebelum mistar. Kuncinya menghitung waktu dulu, baru tempat bolanya.
 pola: sains
 sampul: gambar/tendangan-bebas.webp

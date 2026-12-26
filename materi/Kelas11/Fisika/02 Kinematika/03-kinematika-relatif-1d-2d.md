@@ -1,6 +1,6 @@
 ---
 judul: Gerak Relatif di Satu Garis
-soal: 8, 17, 18
+soal: 8, 17, 18 | | 2, 19
 ringkas: Kecepatan selalu diukur terhadap sesuatu. Dari kereta yang lebih cepat, kereta lain bisa tampak mundur.
 pola: sains
 sampul: gambar/travelator.webp

@@ -1,6 +1,6 @@
 ---
 judul: Dilempar Mendatar
-soal: 12, 13
+soal: 12, 13 | 13 | 17, 18
 ringkas: Koin yang disentil mendatar jatuh bersamaan dengan koin yang dilepas saja. Gerak ke samping dan gerak jatuhnya tidak saling memengaruhi.
 pola: sains
 sampul: gambar/koin-meja.webp

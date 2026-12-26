@@ -1,6 +1,6 @@
 ---
 judul: Gerak Lurus Beraturan dan Grafiknya
-soal: 9
+soal: 9 | 3
 ringkas: Dua kereta dari arah berlawanan harus bertemu tepat di stasiun. Jadwalnya dibaca dari perpotongan dua garis lurus.
 pola: sains
 sampul: gambar/silang-kereta.webp
