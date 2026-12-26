@@ -105,15 +105,15 @@ Pembahasan: X melepas 1 elektron, Y butuh 2. Jadi satu Y perlu dua X.
 :::
 
 :::cek
-Pasangan unsur yang paling mungkin membentuk ikatan ion adalah …
+Di antara rumus ini, yang tersusun dari ion adalah …
 
-- [x] kalium dan bromin
-- [ ] belerang dan oksigen
-- [ ] karbon dan klorin
-- [ ] nitrogen dan hidrogen
+- [x] $\mathrm{KBr}$
+- [ ] $\mathrm{SO_2}$
+- [ ] $\mathrm{CCl_4}$
+- [ ] $\mathrm{PH_3}$
 
-Petunjuk: Cari pasangan logam dan nonlogam.
-Pembahasan: Kalium (golongan IA) mudah melepas 1 elektron, dan bromin (golongan VIIA) butuh 1. Pasangan lain nonlogam semua.
+Petunjuk: Cari rumus yang memuat unsur logam.
+Pembahasan: Kalium (golongan IA) melepas 1 elektron, dan bromin (golongan VIIA) menerimanya. Tiga rumus lain hanya berisi unsur nonlogam.
 :::
 
 :::cek

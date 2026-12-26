@@ -10,4 +10,11 @@ module.exports = {
     kisi: `geser(0, 100); await tunggu(500); await harap('hadap', 'hadap');`,
     hantar: `for(const [i, k] of [[1, 'leleh'], [2, 'larut'], [3, 'gula']]){ $$('.segmen button')[i].click(); await harap(k, k); }`,
   },
+  'ikatan-kovalen-tunggal-rangkap': {
+    dekat: `geser(0, 74); await harap('74 pm', 'lembah'); geser(0, 30); await harap('30 pm', 'tolak');`,
+    rangkap: `for(const [n, h, k] of [[1, 3, 'tunggal'], [2, 2, 'dua'], [3, 1, 'tiga']]){ geser(0, n); geser(1, h); await harap(k, k); }`,
+  },
+  'struktur-lewis': {
+    lewis: `const atom = (i, n) => { for(let k = 0; k < n; k++) $$('[data-atom]')[i].onclick(); }, ikat = (i, n) => { for(let k = 0; k < n; k++) $$('[data-ikatan]')[i].onclick(); }; atom(0, 1); atom(1, 3); atom(2, 3); atom(3, 3); await harap('NF3', 'nf3'); $$('.segmen button')[1].click(); ikat(0, 1); atom(1, 2); await harap('CH2O', 'ch2o'); $$('.segmen button')[2].click(); ikat(1, 2); atom(2, 1); await harap('HCN', 'hcn');`,
+  },
 };

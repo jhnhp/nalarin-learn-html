@@ -106,11 +106,11 @@ Pembahasan: Saat meleleh, ion $\mathrm{K^+}$ dan $\mathrm{Br^-}$ bebas bergerak.
 :::cek
 Di antara senyawa ini, yang titik lelehnya paling tinggi adalah …
 
-- [x] $\mathrm{CaO}$
-- [ ] $\mathrm{NaBr}$
-- [ ] $\mathrm{KI}$
-- [ ] $\mathrm{LiCl}$
+- [x] kalsium oksida
+- [ ] natrium bromida
+- [ ] kalium iodida
+- [ ] litium klorida
 
 Petunjuk: Bandingkan muatan ion-ionnya.
-Pembahasan: $\mathrm{CaO}$ tersusun dari ion 2+ dan 2−. Tiga yang lain hanya 1+ dan 1−, jadi tarikannya lebih lemah.
+Pembahasan: Kalsium oksida, $\mathrm{CaO}$, tersusun dari ion 2+ dan 2−. Tiga yang lain hanya 1+ dan 1−, jadi tarikannya lebih lemah.
 :::

@@ -50,7 +50,6 @@
   misi('stabil', {kalium: k => k.sim === 'K' && k.q === 1, belerang: k => k.sim === 'S' && k.q === -2, litium: k => k.sim === 'Li' && k.q === 1});
 
   /* ---------- 2. elektron pindah dari logam ke nonlogam sampai tidak ada yang tersisa ---------- */
-  const indeks = n => n > 1 ? `<tspan dy="6" font-size=".68em">${n}</tspan><tspan dy="-6">&#8203;</tspan>` : '';
   buat('serah', isi => {
     const L = {Na: 1, K: 1, Mg: 2, Ca: 2, Al: 3}, N = {Cl: 1, O: 2, S: 2, N: 3}, SL = Object.keys(L), SN = Object.keys(N); let a = 0, b = 0, t = 0, henti = () => {};
     const ta = pilihan(isi, 'Pilih logam', SL, i => { a = i; ulang(); }), tb = pilihan(isi, 'Pilih nonlogam', SN, i => { b = i; ulang(); }); isi.children[1].style.marginTop = '8px';
@@ -114,4 +113,56 @@
     tandai(0); segar(); hidup(s, gerak);
   });
   misi('hantar', {leleh: k => k.i === 1, larut: k => k.i === 2, gula: k => k.i === 3});
+
+  /* ---------- 4. dua atom hidrogen didekatkan; energinya kurva Morse dengan 436 kJ/mol, 74 pm, dan a = 1,94 per ångström ---------- */
+  const jalur = (P, w, a = '') => `<path d="M${P.map(p => r1(p[0]) + ' ' + r1(p[1])).join('L')}" fill="none" stroke="${w}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" ${a}/>`;
+  buat('dekat', isi => {
+    const E = r => 436 * ((1 - Math.exp(-.0194 * (r - 74))) ** 2 - 1), s = bidang(isi, 288, 'Dua atom hidrogen, dan grafik energinya terhadap jarak kedua inti'), k = kendali(isi), g = geser(k, 'Jarak kedua inti', [30, 300, 2, 260], v => v + ' pm', segar), angka = hasil(isi, ['Jarak', 'Energi (kJ/mol)']), kata = kabar(isi), X = r => 46 + (r - 30) / 270 * 300, Y = e => 268 - (batas(e, -500, 260) + 500) / 760 * 128;
+    s.innerHTML = '<g></g><g></g><g></g>'; const [atas, titik, grafik] = s.children; let kini = 0;
+    function gerak(w){ kini = w; const r = g.v, d = r * .62 / 2, campur = batas((190 - r) / 80, 0, 1), c = 66; titik.innerHTML = [0, 1].map(i => { const q = w * 2.6 + i * Math.PI, sx = i ? d : -d, sendiri = [sx + 27 * Math.cos(q), 27 * Math.sin(q)], bersama = [(d + 26) * Math.cos(q * .8), 24 * Math.sin(q * 1.6 + i)]; return elektron(180 + sendiri[0] * (1 - campur) + bersama[0] * campur, c + sendiri[1] * (1 - campur) + bersama[1] * campur, i ? J : D, 5.6); }).join(''); }
+    function segar(){
+      const r = g.v, e = E(r), d = r * .62 / 2, tumpang = batas((200 - r) / 130, 0, 1), c = 66; atas.innerHTML = [-1, 1].map(i => `<circle cx="${r1(180 + i * d)}" cy="${c}" r="46" style="fill:${D}" fill-opacity=".13"/><circle cx="${r1(180 + i * d)}" cy="${c}" r="28" style="fill:${D}" fill-opacity=".14"/>`).join('') + `<ellipse cx="180" cy="${c}" rx="${r1(12 + d * .5)}" ry="24" style="fill:${D}" fill-opacity="${r1(tumpang * .34)}"/>` + [-1, 1].map(i => `<circle cx="${r1(180 + i * d)}" cy="${c}" r="9" style="fill:${M}"/><text x="${r1(180 + i * d)}" y="${c + 5}" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">+</text>`).join('')
+        + (r < 60 ? panahTepi(180 - d - 14, c, 180 - d - 44, c, M, 4) + panahTepi(180 + d + 14, c, 180 + d + 44, c, M, 4) : r > 84 && r < 220 ? panahTepi(180 - d - 34, c + 40, 180 - d - 6, c + 40, H, 4) + panahTepi(180 + d + 34, c + 40, 180 + d + 6, c + 40, H, 4) : '');
+      const P = [...Array(91)].map((_, i) => 30 + i * 3).filter(v => E(v) < 260).map(v => [X(v), Y(E(v))]); grafik.innerHTML = `<path d="M46 ${r1(Y(0))}H350" stroke="var(--line-2)" stroke-dasharray="4 4"/><path d="M46 136V270H350" fill="none" stroke="var(--ink)" stroke-width="1.6"/>` + kecil(4, 130, 'energi', 'start') + kecil(350, 286, 'jarak kedua inti', 'end') + kecil(40, Y(0) + 4.5, '0', 'end') + jalur(P, D) + `<circle cx="${r1(X(r))}" cy="${r1(Y(e))}" r="7" style="fill:${e > 0 ? M : Math.abs(r - 74) < 5 ? H : J}" stroke="var(--surface)" stroke-width="2.5"/>`;
+      angka(r + ' pm', tulis(e, 0)); const pas = Math.abs(r - 74) <= 2; kata(r > 200 ? 'Masih jauh. Elektronnya milik atom masing-masing.' : r > 84 ? 'Setiap inti mulai menarik elektron atom sebelah. Energinya turun.' : r >= 64 ? (pas ? '<b>Energinya paling rendah.</b> Di jarak ini ikatannya terbentuk. Panjang ikatan hidrogen 74 pm.' : 'Hampir sampai di dasar lembah.') : e > 0 ? 'Terlalu dekat! Kedua inti saling tolak dan energinya melonjak.' : 'Kedua inti mulai saling tolak. Energinya naik lagi.', pas ? 'ok' : e > 0 ? 'no' : ''); gerak(kini); lapor(isi, {r, e});
+    }
+    segar(); hidup(s, gerak);
+  });
+  misi('dekat', {lembah: k => Math.abs(k.r - 74) <= 2, tolak: k => k.e > 0});
+
+  /* ---------- 4b. dua karbon: makin banyak pasangan yang dibagi, makin sedikit tempat untuk hidrogen. Panjang dan energi dari OpenStax Chemistry 2e ---------- */
+  buat('rangkap', isi => {
+    const DATA = [0, [154, 345, 'etana', 'C₂H₆'], [134, 611, 'etena', 'C₂H₄'], [120, 837, 'etuna', 'C₂H₂']], s = bidang(isi, 190, 'Dua atom karbon dengan pasangan elektron yang dipakai bersama, dan atom hidrogen di tepinya'), k = kendali(isi), a = geser(k, 'Pasangan di antara karbon', [1, 3, 1, 1], v => v + ' pasang', segar), b = geser(k, 'Hidrogen tiap karbon', [0, 3, 1, 1], v => v + ' atom', segar), angka = hasil(isi, ['Panjang C–C (pm)', 'Energi (kJ/mol)']), kata = kabar(isi), ABU = '#7d8598';
+    function segar(){
+      const n = a.v, h = b.v, e = 2 * (n + h), pas = e === 8, d = DATA[n][0] * .66 / 2, SUDUT = [[], [180], [125, 235], [90, 180, 270]][h]; let o = '';
+      [-1, 1].forEach(i => { const x = 180 + i * d, w = i < 0 ? D : J; SUDUT.forEach(q => { const t = q * Math.PI / 180, u = -i * Math.cos(t), v = -Math.sin(t), px = -v, py = u; o += bola(x + u * 62, 95 + v * 62, 15, 'H'); [-1, 1].forEach(z => { o += elektron(x + u * 37 + px * z * 5.8, 95 + v * 37 + py * z * 5.8, z < 0 ? w : ABU, 4.8); }); }); });
+      [-1, 1].forEach(i => { o += bola(180 + i * d, 95, 23, 'C'); }); for(let j = 0; j < n; j++){ const y = 95 + (j - (n - 1) / 2) * 15; o += elektron(174, y, D, 5.4) + elektron(186, y, J, 5.4); }
+      s.innerHTML = o; angka(pas ? DATA[n][0] + '' : '–', pas ? DATA[n][1] + '' : '–');
+      kata(pas ? `Oktet! Ini <b>${DATA[n][2]}</b>, ${DATA[n][3]}. ${n === 1 ? 'Ikatannya tunggal, paling panjang dan paling lemah.' : n === 2 ? 'Ikatannya rangkap dua, lebih pendek dan lebih kuat.' : 'Ikatannya rangkap tiga, paling pendek dan paling kuat.'}` : `Setiap karbon dikelilingi ${e} elektron. ${e < 8 ? `Masih kurang ${8 - e}.` : `Kelebihan ${e - 8}.`}`, pas ? 'ok' : e > 8 ? 'no' : ''); lapor(isi, {n, pas});
+    }
+    segar();
+  });
+  misi('rangkap', {tunggal: k => k.pas && k.n === 1, dua: k => k.pas && k.n === 2, tiga: k => k.pas && k.n === 3});
+
+  /* ---------- 5. menyusun struktur Lewis: ketuk garis untuk menambah ikatan, ketuk atom untuk menambah pasangan bebas ---------- */
+  buat('lewis', isi => {
+    const V = {H: 1, C: 4, N: 5, O: 6, F: 7, S: 6}, SOAL = {
+      nf3: {t: 'NF₃', A: [['N', 180, 88, [90, 45, 135]], ['F', 84, 88, [180, 90, 270]], ['F', 276, 88, [0, 90, 270]], ['F', 180, 176, [180, 0, 270]]]},
+      ch2o: {t: 'CH₂O', A: [['C', 180, 116, [270, 225, 315]], ['O', 180, 34, [180, 0, 90]], ['H', 100, 176, [180, 270, 90]], ['H', 260, 176, [0, 270, 90]]]},
+      hcn: {t: 'HCN', A: [['C', 180, 108, [90, 270, 45]], ['H', 88, 108, [180, 90, 270]], ['N', 276, 108, [0, 90, 270]]]},
+      cs2: {t: 'CS₂', A: [['C', 180, 108, [90, 270, 45]], ['S', 84, 108, [180, 90, 270]], ['S', 276, 108, [0, 90, 270]]]}}, K = Object.keys(SOAL); let n = 0, I = [], B = [];
+    const tandai = pilihan(isi, 'Pilih molekul', K.map(x => SOAL[x].t), i => { n = i; mulai(); }), s = bidang(isi, 212, 'Kerangka molekul. Ketuk garis untuk menambah ikatan, dan ketuk atom untuk menambah pasangan elektron bebas.'); s.style.marginTop = '10px'; const angka = hasil(isi, ['Elektron dipakai', 'Sudah stabil']), kata = kabar(isi);
+    const mulai = () => { const A = SOAL[K[n]].A; I = A.slice(1).map(() => 1); B = A.map(() => 0); segar(); };
+    const ketuk = (g, fn, ket) => { g.setAttribute('tabindex', '0'); g.setAttribute('role', 'button'); g.setAttribute('aria-label', ket); g.style.cursor = 'pointer'; g.onclick = fn; g.onkeydown = e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); fn(); } }; };
+    function segar(){
+      const A = SOAL[K[n]].A, total = A.reduce((t, a) => t + V[a[0]], 0), pakai = 2 * (I.reduce((x, y) => x + y, 0) + B.reduce((x, y) => x + y, 0)), sekitar = A.map((a, i) => 2 * (B[i] + (i ? I[i - 1] : I.reduce((x, y) => x + y, 0)))), butuh = A.map(a => a[0] === 'H' ? 2 : 8), baik = sekitar.map((v, i) => v === butuh[i]); let o = '';
+      const [, cx, cy] = A[0]; A.slice(1).forEach(([, x, y], i) => { const L = Math.hypot(x - cx, y - cy), ux = (x - cx) / L, uy = (y - cy) / L; o += `<g data-ikatan="${i}">` + `<path d="M${r1(cx + ux * 26)} ${r1(cy + uy * 26)}L${r1(x - ux * 26)} ${r1(y - uy * 26)}" stroke="transparent" stroke-width="34"/>` + [...Array(I[i])].map((_, j) => { const p = (j - (I[i] - 1) / 2) * 8; return `<path d="M${r1(cx + ux * 27 - uy * p)} ${r1(cy + uy * 27 + ux * p)}L${r1(x - ux * 27 - uy * p)} ${r1(y - uy * 27 + ux * p)}" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/>`; }).join('') + '</g>'; });
+      A.forEach(([t, x, y, S], i) => { o += `<g data-atom="${i}"><circle cx="${x}" cy="${y}" r="25" fill="none" style="stroke:${baik[i] ? H : sekitar[i] > butuh[i] ? M : 'transparent'}" stroke-width="3"/>` + bola(x, y, 21, t) + [...Array(B[i])].map((_, j) => { const q = S[j] * Math.PI / 180, ux = Math.cos(q), uy = -Math.sin(q); return elektron(x + ux * 32 - uy * 5.6, y + uy * 32 + ux * 5.6, D, 4.6) + elektron(x + ux * 32 + uy * 5.6, y + uy * 32 - ux * 5.6, D, 4.6); }).join('') + '</g>'; });
+      s.innerHTML = o; s.querySelectorAll('[data-ikatan]').forEach((g, i) => ketuk(g, () => { I[i] = I[i] % 3 + 1; segar(); }, `Ikatan ke ${A[i + 1][0]}, sekarang ${I[i]} pasang`)); s.querySelectorAll('[data-atom]').forEach((g, i) => ketuk(g, () => { B[i] = (B[i] + 1) % 4; segar(); }, `Atom ${A[i][0]}, sekarang ${B[i]} pasangan bebas`));
+      angka(`${pakai} dari ${total}`, `${baik.filter(x => x).length} dari ${A.length}`); const semua = baik.every(x => x), belum = A[baik.indexOf(false)], jadi = semua && pakai === total;
+      kata(jadi ? `Selesai! Semua atom stabil dan ke-${total} elektronnya pas.` : semua ? `Semua atom stabil, tetapi elektronnya kelebihan ${pakai - total}. Ganti sebagian pasangan bebas dengan ikatan rangkap.` : pakai > total ? `Elektronnya hanya ada ${total}. Kurangi pasangan bebasnya.` : pakai === total ? `Elektronnya habis, tetapi ${belum[0]} baru dikelilingi ${sekitar[baik.indexOf(false)]}. Ubah pasangan bebas di sebelahnya menjadi ikatan.` : `Masih ada ${total - pakai} elektron yang belum dipasang.`, jadi ? 'ok' : semua || pakai > total ? 'no' : ''); lapor(isi, {m: jadi ? K[n] : ''});
+    }
+    tandai(0); mulai();
+  });
+  misi('lewis', {nf3: k => k.m === 'nf3', ch2o: k => k.m === 'ch2o', hcn: k => k.m === 'hcn'});
 })();

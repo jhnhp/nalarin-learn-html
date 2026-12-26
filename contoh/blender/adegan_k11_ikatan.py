@@ -67,3 +67,27 @@ def k11i_palu():
     with Kumpul() as h:
         antara((0, 0, 0), (0, 0, 4.6), .2, w, .16); kubus((.6, .8, .62), (0, 0, 4.75), b, .06); antara((0, -.35, 4.75), (0, -1.0, 4.75), .33, b, .36, tumpul=.05); antara((0, -1.0, 4.75), (0, -1.22, 4.75), .44, b, tumpul=.05); antara((0, .35, 4.75), (0, 1.35, 4.75), .3, b, .09, tumpul=.03)
     induk(h.isi, (7.3, -.2, .25), (0, rad(-87), rad(14))); _meja_studio('#7f8aa0', '#5f6a80'); lampu((-2, 6, 4), 520, 3, '#dfeaff', (-1, 0, 1)); kamera((.55, -11.6, 5.2), (.55, 0, .95), 40); return dict(terang=.1)
+
+# ---------- pelajaran 4 dan 5: ikatan kovalen dan struktur Lewis ----------
+ATOM['Ar'] = ('#3fa9b5', .72)
+def _studio(w, dalam=7):
+    """Studio polos: lantai yang melengkung menjadi dinding, dengan lampu yang sama seperti _meja_studio."""
+    layar(w, dalam=dalam); langit([(-1, '#c9b8a5'), (0, '#fff1de'), (1, '#e6f0ff')], .6); lampu((-7, -5, 10), 1100, 3.5, '#fff0d8', (0, 1, 0)); lampu((8, -3, 6), 260, 5, '#dbe8ff', (0, 1, 0))
+def _pasangan(a, p, arah, s=1):
+    """Molekul dua atom sejenis yang saling menempel, pusatnya di p."""
+    d = Vector(arah).normalized() * ATOM[a][1] * .74 * s; _atom(a, Vector(p) + d, s); _atom(a, Vector(p) - d, s)
+def k11i_udara():
+    """Sekotak udara yang diperbesar: pasangan nitrogen dan oksigen, dan satu atom argon."""
+    k = kaca_jernih('kotak udara', '#cfe2f5', .35); kubus((9.6, 4.2, 5.2), (0, 0, 2.7), k, .06); t = mat('rusuk kotak', '#7f94b8', .3, lapis=.6)
+    for x in (-4.8, 4.8):
+        for y in (-2.1, 2.1): antara((x, y, .1), (x, y, 5.3), .05, t)
+    for z in (.1, 5.3): [antara((-4.8, y, z), (4.8, y, z), .05, t) for y in (-2.1, 2.1)]; [antara((x, -2.1, z), (x, 2.1, z), .05, t) for x in (-4.8, 4.8)]
+    for a, p, v in (('N', (-3.7, -.4, 4.3), (1, .2, .5)), ('N', (-1.4, .3, 1.1), (1, .3, -.3)), ('O', (-3.6, -.6, 1.6), (.6, .2, 1)), ('N', (-1.0, -.5, 3.5), (.3, .4, 1)), ('N', (1.3, .6, 4.4), (1, .2, -.2)), ('O', (3.6, -.3, 3.9), (1, .4, .6)), ('N', (3.4, .4, 1.3), (.8, .2, .6)), ('N', (1.2, -.6, 2.2), (1, .1, .9))): _pasangan(a, p, v, .86)
+    _atom('Ar', (.35, -1.1, .95), .95); _studio('#c3d3e8', 8); kamera((1.6, -14.8, 5.0), (0, 0, 2.6), 41); return dict(terang=.15)
+def k11i_semprot():
+    """Botol pembersih tangan bertuas dan kaleng semprot yang mengeluarkan kabut halus."""
+    x = -3.0; bubut([(0, 0), (1.05, 0), (1.12, .1), (1.12, 2.7), (.95, 3.05), (.42, 3.2), (.42, 3.5), (0, 3.5)], mat('botol bening', '#d6eef4', .08, lapis=1, tembus=.55), (x, 0, 0), sudut=60); bubut([(0, .08), (1.0, .08), (1.0, 2.35), (0, 2.35)], cairan('cairan etanol', '#8fd6e6', .55, .03), (x, 0, 0)); p = mat('tuas putih', '#f5f7fa', .3, lapis=.6); silinder(.5, .5, (x, 0, 3.45), p, .05); antara((x, 0, 3.9), (x, 0, 4.35), .12, p); kubus((1.5, .5, .24), (x + .42, 0, 4.42), p, .1); antara((x + 1.1, 0, 4.36), (x + 1.16, 0, 4.12), .08, p); kubus((1.5, .05, 1.2), (x, -1.12, 1.45), mat('label etanol', '#ffffff', .6), .05); tulis('ETANOL', .3, (x, -1.16, 1.45), '#1f6f86')
+    x = 1.6; m = mat('kaleng biru', '#3f6fd0', .25, logam=.55, lapis=.7); silinder(.95, 3.5, (x, 0, .1), m, .06); silinder(.99, .12, (x, 0, 0), _baja(), .04); bubut([(.95, 0), (.9, .12), (.5, .45), (.36, .5), (0, .5)], _baja(), (x, 0, 3.6)); silinder(.3, .42, (x, 0, 4.05), mat('kepala semprot', '#f5f7fa', .35, lapis=.5), .08); cakram(x + .02, -.3, 4.26, .05, .04, mat('lubang semprot', '#22262f', .6), .01); silinder(.965, 1.5, (x, 0, 1.15), mat('label kaleng', '#f3c13a', .5, lapis=.3), .01); [silinder(.97, .09, (x, 0, z), mat('garis kaleng', '#ffffff', .5), .01) for z in (1.32, 2.4)]
+    k = mat('titik kabut', '#ffffff', .4); random.seed(3)
+    for _ in range(2600): t = random.random() ** .72; b = .03 + t * .6; bola(random.uniform(.008, .024), (x + .36 + t * 4.6, random.gauss(0, b), 4.27 + random.gauss(0, b) - .25 * t * t), k, seg=6)
+    _studio('#6f8db3', 7); kamera((.6, -14.2, 4.3), (.6, 0, 2.5), 39); return dict(terang=.1)
