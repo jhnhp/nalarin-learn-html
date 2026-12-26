@@ -19,4 +19,5 @@ module.exports = {
   'teorema-torricelli-tangki-bocor': {tangki: `geser(0,.2);await tunggu(700);await harap('lubang 0,2 m','enam');geser(0,1.8);await tunggu(700);await harap('lubang 1,8 m','sama');geser(0,1);await tunggu(700);await harap('lubang di tengah','jauh');`},
   'aplikasi-bernoulli-venturimeter-pitot': {venturi: `await tunggu(600);geser(0,.8);await tunggu(700);await harap('0,4 lalu 0,8 m/s','dua');geser(1,4);await tunggu(700);await harap('leher 4 cm²','sempit');tombol('Coba aliran rahasia');geser(0,.7);await tunggu(700);await harap('perkiraan 0,7 m/s','rahasia');`,
     pitot: `geser(0,45);await tunggu(700);await harap('45 m/s','sepuluh');tombol('Sumbat lubang depan');geser(0,60);await tunggu(700);await harap('tersumbat, 60 m/s','sumbat');tombol('Buka lubang depan');geser(0,0);await tunggu(700);await harap('udara diam','rata');`},
+  'gaya-angkat-sayap-pesawat': {sayap: `await tunggu(400);tombol('Lepaskan asap');await tunggu(4800);await harap('asap di 2°','asap');geser(1,6);await tunggu(700);await harap('50 m/s, 6°','angkat');geser(1,-4);await tunggu(700);await harap('sudut −4°','nol');`},
 };

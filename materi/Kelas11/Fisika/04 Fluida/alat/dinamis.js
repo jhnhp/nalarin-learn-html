@@ -1,5 +1,5 @@
 /* Alat bab Fluida, pelajaran 13-17: fluida yang mengalir. Bendanya render Blender, adegannya di contoh/blender/adegan_f11_fluida.py.
-   pipa, bernoulli, tangki, venturi, pitot. */
+   pipa, bernoulli, tangki, venturi, pitot, sayap. */
 (() => {
   const {el, tulis, buat, lapor, misi, bidang, geser, segmen, hasil, gerakkan, panahTepi, lapis} = Alat;
   const GAMBAR = document.currentScript.src.replace(/alat\/[^/]*$/, 'gambar/'), D = 'var(--w-d)', J = 'var(--w-j)', H = 'var(--w-s)', U = 'var(--w-r)', SAMAR = 'var(--muted)', BURUK = 'var(--bad)', TINTA = 'var(--ink)', AIR = '#4fa6d8', PEWARNA = '#c2185b', G = 10;
@@ -136,4 +136,46 @@
     segar(); hidup(s, t => { T = t; alir(); });
   });
   misi('pitot', {rata: k => !k.v && !k.tersumbat, sepuluh: k => k.v === 45 && !k.tersumbat, sumbat: k => k.salah});
+
+  /* ---------- 17. penampang sayap di aliran udara (aliran Joukowski dengan syarat Kutta); gaya angkatnya nol di −4°. Sayap 41,5 m² dan pesawat 7.030 kg seperti N219 ---------- */
+  buat('sayap', isi => {
+    const K = 36, CX = 172, CY = 106, B = Math.PI / 45, R = 1.1 / Math.cos(B), MX = -.1, MY = 1.1 * Math.tan(B), LUAS = 41.5, BERAT = 70.3, DT = .05, HIJAU = 'var(--w-s)', arus = new Map(); let T = 0, asap = null, hasilAsap = null, henti = null;
+    const s = bidang(isi, 212, 'Penampang sayap di aliran udara dari kiri. Garis-garis kecil menunjukkan arah dan laju udara, panah biru gaya angkat, panah jingga berat pesawat'), [dasar, udara] = lapis(s, `<clipPath id="sayap-bingkai"><rect width="360" height="212" rx="14"/></clipPath><rect width="360" height="212" rx="14" fill="var(--surface-2)"/>`), [atas] = lapis(s, ''), k = kendali(isi), v = geser(k, 'Laju pesawat', [30, 90, 5, 50], x => x + ' m/s', segar), a = geser(k, 'Sudut serang', [-4, 12, 1, 2], x => tulis(x) + '°', segar), angka = hasil(isi, ['Laju di atas', 'Laju di bawah']), [lepas] = tombol(isi, ['Lepaskan asap', lepaskan]), kata = kabar(isi);
+    udara.setAttribute('clip-path', 'url(#sayap-bingkai)');
+    // laju di titik t pada bidang lingkaran (arus datang berlaju 1 dengan sudut q), lalu dipindah ke bidang sayap
+    const dari = (x, y, q) => { const p = x - MX, r = y - MY, n = p * p + r * r, c = Math.cos(q), d = Math.sin(q), g = 2 * R * Math.sin(q + B), k2x = (p * p - r * r) / (n * n), k2y = -2 * p * r / (n * n), wx = c - R * R * (c * k2x - d * k2y) + g * r / n, wy = -d - R * R * (c * k2y + d * k2x) + g * p / n, m = (x * x + y * y) ** 2, ex = 1 - (x * x - y * y) / m, ey = 2 * x * y / m, e = ex * ex + ey * ey; return [(wx * ex + wy * ey) / e, -(wy * ex - wx * ey) / e]; };
+    function hitung(sudut){
+      if(arus.has(sudut)) return arus.get(sudut); const q = sudut * Math.PI / 180, c = Math.cos(q), d = Math.sin(q), layar = (x, y) => [CX + K * (x * c + y * d), CY - K * (y * c - x * d)];
+      const di = (X, Y) => { const p = (X - CX) / K, r = (CY - Y) / K, x = p * c - r * d, y = p * d + r * c, ax = x * x - y * y - 4, ay = 2 * x * y, m = Math.sqrt(Math.hypot(ax, ay)), t = Math.atan2(ay, ax) / 2, sx = m * Math.cos(t), sy = m * Math.sin(t), x1 = (x + sx) / 2, y1 = (y + sy) / 2, x2 = (x - sx) / 2, y2 = (y - sy) / 2, luar = Math.hypot(x1 - MX, y1 - MY) > Math.hypot(x2 - MX, y2 - MY), [u, w] = luar ? dari(x1, y1, q) : dari(x2, y2, q); return [K * (u * c + w * d), -K * (w * c - u * d)]; };
+      const jalan = y0 => { const o = [[6, y0]]; for(let i = 0, X = 6, Y = y0; i < 330 && X < 380; i++){ const [p, r] = di(X, Y), [p2, r2] = di(X + p * DT / 2, Y + r * DT / 2); X += p2 * DT; Y += r2 * DT; o.push([X, Y]); } return o; };
+      // bentuk sayap, dan rata-rata kuadrat lajunya di sisi atas dan bawah; selisihnya tepat sama dengan gaya angkat Bernoulli
+      const N = 720, tepi = Array.from({length: N + 1}, (_, i) => { const t = -B + 2 * Math.PI * i / N, x = MX + R * Math.cos(t), y = MY + R * Math.sin(t), m = x * x + y * y; return [x + x / m, y - y / m]; }); let kiri = 0, at = 0, bw = 0; tepi.forEach((p, i) => { if(p[0] < tepi[kiri][0]) kiri = i; }); const lebar = 2 - tepi[kiri][0];
+      for(let i = 0; i < N; i++){ const t = -B + 2 * Math.PI * (i + .5) / N, [u, w] = dari(MX + R * Math.cos(t), MY + R * Math.sin(t), q), n = (u * u + w * w) * Math.abs(tepi[i + 1][0] - tepi[i][0]) / lebar; if(i < kiri) at += n; else bw += n; }
+      const h = {bentuk: 'M' + tepi.map(p => layar(...p).map(r1).join(' ')).join('L') + 'Z', depan: layar(...tepi[kiri]), belakang: layar(2, 0), va: Math.sqrt(at), vb: Math.sqrt(bw), garis: [...Array(15)].map((_, i) => jalan(8 + 14 * i)), asap: [...Array(50)].map((_, i) => jalan(8 + 4 * i))};
+      h.pisah = h.asap.findIndex(p => { const t = p.find(([x]) => x >= CX); return t && t[1] > (h.depan[1] + h.belakang[1]) / 2; }); arus.set(sudut, h); return h;
+    }
+    const letak = (p, t) => { const i = Math.min(p.length - 2, Math.floor(t / DT)), f = Math.min(1, t / DT - i), [x, y] = p[i], [x2, y2] = p[i + 1]; return [x + (x2 - x) * f, y + (y2 - y) * f]; }, sampai = (p, x) => { const i = p.findIndex(t => t[0] >= x); return i < 0 ? p.length * DT : i * DT; };
+    function alir(){
+      if(!a) return; const h = hitung(a.v); let o = ''; const f = T * 1.5 * v.v / 50 % .6;
+      for(const p of h.garis) for(let t = f; t < (p.length - 5) * DT; t += .6){ const [x, y] = letak(p, t), [x2, y2] = letak(p, t + .17); o += `M${r1(x)} ${r1(y)}L${r1(x2)} ${r1(y2)}`; }
+      let g = garis(o, '#5f9fd0', 2.5, `stroke-linecap="round" stroke-opacity="${asap == null ? .85 : .3}"`);
+      if(asap != null) for(const [i, j] of [[0, h.pisah], [h.pisah, h.asap.length]]) g += garis('M' + h.asap.slice(i, j).map(p => letak(p, asap)).filter(([x]) => x < 376).map(p => p.map(r1).join(' ')).join('L'), PEWARNA, 6, 'stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".8"');
+      udara.innerHTML = g;
+    }
+    function lepaskan(){
+      const h = hitung(a.v), xb = h.belakang[0], x0 = h.depan[0], batas = sampai(h.asap[Math.max(0, h.pisah - 3)], xb); if(henti) henti(); hasilAsap = null; asap = 0; lepas.disabled = true; gambarAtas();
+      henti = gerakkan(3.4 * 50 / Math.max(40, v.v), (t) => { asap = batas * t / (3.4 * 50 / Math.max(40, v.v)); }, () => { asap = batas; hasilAsap = Math.round((letak(h.asap[Math.min(h.asap.length - 1, h.pisah + 2)], batas)[0] - x0) / (xb - x0) * 100); lepas.disabled = false; henti = null; gambarAtas(); alir(); });
+    }
+    function segar(){ if(henti) henti(); henti = null; asap = null; hasilAsap = null; if(!a) return; lepas.disabled = false; gambarAtas(); alir(); }
+    function gambarAtas(){
+      const h = hitung(a.v), U = v.v, va = h.va * U, vb = h.vb * U, F = Math.abs(a.v + 4) < .01 ? 0 : .6 * (va * va - vb * vb) * LUAS / 1000, X = CX - 34, naik = F >= BERAT, pj = q => Math.min(92, 56 * q / BERAT);
+      let o = `<path d="${h.bentuk}" fill="#c9d3df" stroke="#66758a" stroke-width="2" stroke-linejoin="round"/>` + panahTepi(X, CY, X, CY + 56, J, 5.5) + (F > .5 ? panahTepi(X, CY, X, CY - pj(F), D, 5.5) : '') + `<circle cx="${X}" cy="${CY}" r="4" fill="${TINTA}"/>`;
+      o += teks(X + 12, CY + 76, 'berat ' + desimal(BERAT, 1) + ' kN', warna(J, 'text-anchor:start;font-size:13px')) + teks(X + 12, 20, 'gaya angkat ' + desimal(F, 1) + ' kN', warna(D, 'text-anchor:start;font-size:13px')) + panahTepi(CX + 6, CY - 38, CX + 6 + 42 * h.va, CY - 38, HIJAU, 4.5) + panahTepi(CX + 6, CY + 40, CX + 6 + 42 * h.vb, CY + 40, HIJAU, 4.5);
+      if(hasilAsap != null) o += kecil(h.belakang[0] + 14, h.belakang[1] - 26, hasilAsap < 94 ? 'sampai' : 'bersamaan', 'start', TINTA); atas.innerHTML = o; angka(desimal(va, 1) + ' m/s', desimal(vb, 1) + ' m/s');
+      if(asap != null && hasilAsap == null) kata('Asapnya sedang melewati sayap …'); else if(hasilAsap != null) kata(hasilAsap < 94 ? `<b>Asap atas sampai lebih dulu.</b> Asap bawah baru menempuh ${hasilAsap}% panjang sayap.` : '<b>Hampir bersamaan.</b> Tanpa gaya angkat, laju di atas dan di bawah sayap sama.', 'ok');
+      else kata(!F ? '<b>Tidak ada gaya angkat.</b> Laju di atas dan di bawah sayap sama.' : naik ? '<b>Pesawatnya terangkat.</b> Gaya angkatnya tidak kalah dari berat pesawat.' : `Belum terangkat. Gaya angkatnya masih kurang ${desimal(BERAT - F, 1)} kN.`, naik || !F ? 'ok' : ''); lapor(isi, {asap: hasilAsap != null && hasilAsap < 94, angkat: naik && U === 50, nol: !F});
+    }
+    segar(); hidup(s, t => { T = t; alir(); });
+  });
+  misi('sayap', {asap: k => k.asap, angkat: k => k.angkat, nol: k => k.nol});
 })();
