@@ -60,3 +60,32 @@ def k11l_korek():
     titik(v + Vector((-.1, -.4, .8)), 420, '#ffae52', .3)
     [_korek((x, y, .1), (x + 2.6 * cos(r), y + 2.6 * sin(r), .1)) for x, y, r in ((-4.9, -2.3, .12), (-1.4, -2.7, -.18), (6.4, .9, .7))]
     _meja('#5a4334', '#35261d'); layar('#2a3144', 40, 9, 20, 3, -.2, mat('dinding korek', '#323a50', .95)); langit([(-1, '#1c2130'), (0, '#59637e'), (1, '#9fb0d0')], .35); lampu((-7, -7, 7), 620, 3.5, '#d9e2ff', (-1, 0, .6)); lampu((5, 6, 7), 300, 3, '#ffd9a8', (0, 0, 1)); kamera((.3, -13.6, 5.8), (.75, -.2, 2.2), 38); return dict(terang=.2)
+
+# ---------- pelajaran 3: laju reaksi ----------
+def _garis_banyak(nama, P, m, r=.02):
+    """Banyak garis patah dalam satu benda, supaya cepat. P = [[(x, y, z, tebal), …], …]; tebal mengalikan r."""
+    c = bpy.data.curves.new(nama, 'CURVE'); c.dimensions = '3D'; c.bevel_depth = r; c.bevel_resolution = 1
+    for t in P:
+        s = c.splines.new('POLY'); s.points.add(len(t) - 1)
+        for q, (x, y, z, w) in zip(s.points, t): q.co, q.radius = (x, y, z, 1), w
+    o = bpy.data.objects.new(nama, c); bpy.context.collection.objects.link(o); c.materials.append(m); return o
+def _kembang_api(pos, R, w1, w2, n, benih, jatuh=.22):
+    """Satu ledakan kembang api: garis cahaya ke segala arah, melengkung turun, dengan ujung yang terang."""
+    a = random.Random(benih); c = Vector(pos); G, U = [], []
+    for i in range(n):
+        z = 1 - 2 * (i + .5) / n; q = 2.39996 * i; h = (1 - z * z) ** .5; d = Vector((h * cos(q), h * sin(q) * .35, z)) + Vector((a.gauss(0, .06), 0, a.gauss(0, .06))); L = R * a.uniform(.82, 1.05)
+        T = [(c + d * L * u - Vector((0, 0, jatuh * R * u ** 2.2)), .25 + 1.0 * u) for u in (.3, .42, .54, .66, .78, .9, 1)]; G.append([(*p, t) for p, t in T]); p = T[-1][0]; U.append([(p.x, p.y, p.z, 1), (p.x + .02, p.y, p.z - .1, 1)])
+    _garis_banyak('garis api', G, pijar('garis api' + w1, w1, 2.6), .02 * R / 3); _garis_banyak('ujung api', U, pijar('ujung api' + w2, w2, 9), .055 * R / 3)
+def k11l_pagar():
+    """Pagar besi tua yang berkarat pada malam hari. Di langit di belakangnya kembang api meledak."""
+    karat = mat('karat', '#8d4a26', .95, benjol=.9, frek=9, jarak=.05, ragam=.95, gelap='#3f1d0f'); tua = mat('karat tua', '#6b3620', .95, benjol=1, frek=14, jarak=.05, ragam=.8, gelap='#2c140b'); cat = mat('cat pagar', '#2c5a58', .6, benjol=.5, frek=7, jarak=.03, ragam=.95, gelap='#8a4319')
+    for i in range(-8, 9):
+        x = i * 1.22 + .2; m = (cat, karat, tua, karat, cat)[(i * 7) % 5]; kubus((.2, .2, 5.6), (x, 0, 2.6), m, .03); bubut([(0, 1.0), (.16, .42), (.21, .24), (.09, .08), (.17, 0), (0, 0)], m, (x, 0, 5.38), seg=20)
+        kubus((.3, .3, .16), (x, 0, 1.05), tua, .03); kubus((.3, .3, .16), (x, 0, 4.65), tua, .03)
+    [kubus((24, .13, .3), (0, 0, z), m, .03) for z, m in ((1.05, karat), (4.65, tua))]
+    a = random.Random(5); [bola(a.uniform(.03, .075), (a.uniform(-9, 9), -.13, z + a.uniform(-.1, .1)), tua, (1, .5, 1), 10) for z in (1.05, 4.65) for _ in range(60)]
+    kubus((40, 3, .8), (0, 1, -.35), mat('tembok bawah', '#6d6a72', .95, benjol=.7, frek=5, ragam=.4, gelap='#45434c'), .06)
+    _kembang_api((7.4, 26, 13.6), 6.6, '#ff9a2e', '#ffe9a0', 190, 1); _kembang_api((-9.4, 28, 15.2), 5.4, '#ff3355', '#ffc2cc', 150, 2); _kembang_api((-1.6, 30, 17.6), 3.4, '#2fc4b0', '#c8fff2', 110, 3)
+    P = [[(7.4 + .25 * sin(u * 5), 26, -4 + 14 * u, .3 + .5 * u) for u in [i / 14 for i in range(15)]]]; _garis_banyak('jejak', P, pijar('jejak api', '#ff9a4a', 2.2), .07)
+    langit([(-1, '#0b1026'), (0, '#26305c'), (.35, '#141b3c'), (1, '#090d20')], .8); lampu((-6, -8, 6.5), 1150, 2.2, '#ffe3c0', (-1, 0, 2.8)); lampu((9, 10, 9), 520, 5, '#ffb36b', (2, 0, 3)); lampu((-9, 9, 10), 420, 5, '#ff7d92', (-3, 0, 3)); titik((6.6, 22, 13), 5000, '#ffc070', 1)
+    kamera((-1.0, -12.5, 3.2), (.4, 0, 4.75), 32); return dict(terang=.2)

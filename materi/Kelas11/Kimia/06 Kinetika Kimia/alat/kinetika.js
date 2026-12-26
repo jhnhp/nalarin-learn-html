@@ -1,5 +1,5 @@
 /* Alat bab Kinetika Kimia. Bendanya render Blender, adegannya di contoh/blender/adegan_k11_kinetika.py.
-   Pelajaran 1-2: tumbuk, pilah, lintas, ukur.
+   Pelajaran 1-3: tumbuk, pilah, lintas, ukur, suntik.
    Warna: biru pereaksi, jingga produk, ungu energi aktivasi, hijau katalis. Warna atom sama di semua bab Kimia 11. */
 (() => {
   const {el, tulis, buat, lapor, misi, bidang, geser, segmen, hasil, gerakkan, panahTepi} = Alat;
@@ -12,6 +12,27 @@
   const kabar = isi => { const k = el('<div class="kabar" aria-live="polite"></div>'); isi.appendChild(k); return (t, jenis = '') => { k.className = 'kabar ' + jenis; k.innerHTML = rapat(t); }; };
   const kendali = isi => { const k = el('<div class="geser"></div>'); isi.appendChild(k); return k; };
   const deret = (isi, ...T) => { const d = el(`<div class="deret">${T.map(([t, , utama]) => `<button type="button" class="btn sm${utama ? ' primary' : ''}"${t === '↺' ? ' aria-label="Ulangi"' : ''}>${t}</button>`).join('')}</div>`); isi.appendChild(d); T.forEach(([, fn], i) => { d.children[i].onclick = fn; }); return [...d.children]; };
+  const gambar = (n, x, y, w, h, a = '') => `<image href="${GAMBAR}${n}.webp" x="${r1(x)}" y="${r1(y)}" width="${r1(w)}" height="${r1(h)}" ${a}/>`;
+  // grafik kecil: garis bantu, angka sumbu, dan fungsi X, Y untuk menaruh titiknya. tx dan ty = [awal, akhir, jarak angka atau daftar angkanya]
+  const angkaSumbu = ([a, b, j]) => Array.isArray(j) ? j : [...Array(Math.floor((b - a) / j + 1e-9) + 1)].map((_, i) => a + i * j);
+  const grafik = (x, y, w, h, tx, ty, nx, ny, fx = v => desimal(v), fy = v => desimal(v)) => {
+    const X = v => r1(x + (v - tx[0]) / (tx[1] - tx[0]) * w), Y = v => r1(y + h - (v - ty[0]) / (ty[1] - ty[0]) * h); let o = '';
+    for(const v of angkaSumbu(ty)) o += `<path d="M${x} ${Y(v)}h${w}" stroke="var(--line)"/>` + kecil(x - 7, Y(v) + 4.5, fy(v), 'end');
+    for(const v of angkaSumbu(tx)) o += kecil(X(v), y + h + 17, fx(v));
+    return {X, Y, o: o + `<path d="M${x} ${y}V${y + h}H${x + w}" fill="none" stroke="var(--ink)" stroke-width="1.6"/>` + kecil(4, y - 11, ny, 'start') + kecil(x + w, y + h + 33, nx, 'end')};
+  };
+  const jalur = (g, P, w, a = '') => P.length > 1 ? `<path d="M${P.map(([p, q]) => g.X(p) + ' ' + g.Y(q)).join('L')}" fill="none" stroke="${w}" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round" ${a}/>` : '';
+  const bulat = (x, y, w, r = 5) => `<circle cx="${r1(x)}" cy="${r1(y)}" r="${r}" fill="${w}" stroke="var(--surface)" stroke-width="2"/>`;
+  // kurva halus lewat titik-titik data, tanpa naik turun tambahan di antaranya
+  const mulus = (X, Y) => { const n = X.length - 1, d = X.slice(1).map((x, i) => (Y[i + 1] - Y[i]) / (x - X[i])), m = X.map((_, i) => !i ? d[0] : i === n ? d[n - 1] : d[i - 1] * d[i] <= 0 ? 0 : 2 * d[i - 1] * d[i] / (d[i - 1] + d[i])); return x => { if(x <= X[0]) return Y[0]; if(x >= X[n]) return Y[n]; let i = 0; while(x > X[i + 1]) i++; const h = X[i + 1] - X[i], u = (x - X[i]) / h; return Y[i] * (1 + 2 * u) * (1 - u) ** 2 + h * m[i] * u * (1 - u) ** 2 + Y[i + 1] * u * u * (3 - 2 * u) + h * m[i + 1] * u * u * (u - 1); }; };
+  // gerak terus-menerus selama alatnya tampak di layar; satu gambar diam kalau siswa memilih mengurangi gerak
+  const hidup = (s, fn) => { let n = 0, awal; if(matchMedia('(prefers-reduced-motion: reduce)').matches) return fn(.3); const detak = kini => { awal ??= kini; fn((kini - awal) / 1000); n = requestAnimationFrame(detak); }; new IntersectionObserver(([e]) => { cancelAnimationFrame(n); if(e.isIntersecting) n = requestAnimationFrame(detak); }).observe(s); };
+  // labu Erlenmeyer: pusat dasarnya di (x, y), h tinggi cairannya, isi digambar di dalam cairan
+  const lebarLabu = h => h < 8 ? 33 + h * .75 : Math.max(11, 39 - (h - 8) * .5);
+  const labu = (x, y, h, cair, isi = '') => {
+    const bentuk = (t, tutup) => { const U = [...new Set([...Array(Math.floor(t / 4) + 1)].map((_, i) => 4 * i).concat(t))]; return 'M' + [...U].reverse().map(u => r1(x - lebarLabu(u)) + ' ' + r1(y - u)).concat(U.map(u => r1(x + lebarLabu(u)) + ' ' + r1(y - u))).join('L') + tutup; };
+    return (h ? `<path d="${bentuk(h, 'Z')}" fill="${cair}"/><ellipse cx="${x}" cy="${r1(y - h)}" rx="${r1(lebarLabu(h) - 1)}" ry="3.4" fill="${cair}"/>` : '') + isi + `<path d="${bentuk(90, '')}" fill="rgba(150,190,220,.1)" stroke="${SAMAR}" stroke-width="2.2" stroke-linejoin="round"/><path d="M${x - 29} ${y - 13}L${x - 11} ${y - 50}" stroke="#fff" stroke-width="3.4" stroke-linecap="round" opacity=".55"/><rect x="${x - 14}" y="${y - 93}" width="28" height="5" rx="2.5" fill="var(--surface)" stroke="${SAMAR}" stroke-width="1.8"/>`;
+  };
 
   /* ---------- atom dan molekul: [atom, x, y] dari pusatnya ---------- */
   const ATOM = {H: [9, '#f1f1ec'], C: [13, '#565d6d'], O: [12.5, '#dc3b2b'], N: [13, '#3c6be0']};
@@ -129,4 +150,34 @@
     a(0); b(0); c(0); segar();
   });
   misi('ukur', {ea: k => k.p === '01', dh: k => k.p === '02' && k.i === 1, balik: k => k.p === '21'});
+
+  /* ---------- 5. menampung gas hidrogen di suntikan ---------- */
+  buat('suntik', isi => {
+    const T = [0, 30, 60, 90, 120, 150, 180, 210], GAS = [0, 10, 19, 27, 33, 37, 37, 37], V = mulus(T, GAS), AKHIR = 210, X = v => 156 + 2 * v; let t = 0, usai = false, jalan = false, henti = () => {};
+    const s = bidang(isi, 346, 'Labu berisi seng dan asam sulfat tersambung ke suntikan yang menampung gas. Di bawahnya grafik volume gas terhadap waktu. Angkanya ada di bawah gambar.'), g = grafik(42, 190, 300, 114, [0, 210, 30], [0, 40, 10], 'waktu (detik)', 'volume gas (mL)');
+    const tombol = deret(isi, ['Mulai reaksi', mulai, 1], ['↺', ulang]), k = kendali(isi), a = geser(k, 'Dari detik ke-', [0, 180, 30, 0], v => v, () => { if(b.v <= a.v) b.v = a.v + 30; segar(true); }), b = geser(k, 'Sampai detik ke-', [30, 210, 30, 60], v => v, () => { if(a.v >= b.v) a.v = b.v - 30; segar(true); }), angka = hasil(isi, ['Gas bertambah (mL)', 'Laju rata-rata (mL/s)']), kata = kabar(isi);
+    s.innerHTML = '<g></g><g></g><g></g>' + g.o; const [bawah, gelembung, atas] = s.querySelectorAll('g'), kurva = s.appendChild(Alat.svg('g')); let q0 = 0;
+    const laju = () => (V(t + 1) - V(Math.max(0, t - 1))) / 2;
+    function buih(q){ q0 = q; const r = jalan ? laju() / .34 : 0; gelembung.innerHTML = r < .02 ? '' : [...Array(Math.round(3 + 17 * r))].map((_, i) => { const u = (q * (.55 + .13 * (i % 4)) + i * .37) % 1, h = 7 + u * 35; return `<circle cx="${r1(70 + ((i * 29) % 47 - 23) * (1 - .35 * u) + 1.6 * Math.sin(9 * u + i))}" cy="${r1(152 - h)}" r="${r1(1.5 + (i % 3) * .7 + u)}" fill="#fff" fill-opacity=".6" stroke="#5b8fc4" stroke-width=".8"/>`; }).join(''); }
+    function segar(oleh){
+      const v = V(t), x = X(v), sisa = 1 - .45 * t / AKHIR; bawah.innerHTML = labu(70, 152, 42, 'rgba(104,166,226,.38)', [[-22, 5], [-9, 4], [4, 5.5], [17, 4.5], [27, 3.6], [-3, 11], [10, 11]].map(([u, w], i) => i > 4 && t > 90 ? '' : `<path transform="translate(${70 + u} ${152 - w - 1}) scale(${r1(sisa * 10) / 10}) rotate(${i * 47})" d="M-7 -1L-3 -5L4 -4L7 1L3 5L-4 4Z" fill="#a9b2c0" stroke="#677184" stroke-width="1"/>`).join(''));
+      atas.innerHTML = `<path d="M70 60V34Q70 25 79 25H146" fill="none" stroke="${SAMAR}" stroke-width="7"/><path d="M70 60V34Q70 25 79 25H146" fill="none" stroke="var(--surface)" stroke-width="3.6"/><path d="M60 53h20l-3 15h-14z" fill="#8a4b3c" stroke="#5e3026" stroke-width="1"/>` +
+        `<rect x="150" y="10" width="${r1(x - 150)}" height="30" fill="${J}" opacity=".26"/>${v > 9 ? teks((150 + x) / 2, 30, 'H₂', warna(J, 'stroke-width:3')) : ''}<rect x="${r1(x + 7)}" y="21" width="104" height="8" fill="#c3cad6" stroke="#7d8798"/><rect x="${r1(x + 108)}" y="9" width="7" height="32" rx="3" fill="#7d8798"/><rect x="${r1(x)}" y="11" width="9" height="28" rx="2.5" fill="#39424f"/>` +
+        `<rect x="142" y="20" width="9" height="10" fill="none" stroke="${SAMAR}" stroke-width="1.6"/><rect x="150" y="9" width="114" height="32" rx="4" fill="none" stroke="${SAMAR}" stroke-width="2.2"/><path d="M154 14H258" stroke="#fff" stroke-width="2.6" opacity=".5" stroke-linecap="round"/>${[0, 10, 20, 30, 40, 50].map(n => `<path d="M${X(n)} 41v${n % 20 ? 5 : 8}" stroke="${SAMAR}" stroke-width="1.6"/>` + (n % 20 ? '' : kecil(X(n), 63, n))).join('')}${kecil(268, 63, 'mL')}`;
+      atas.innerHTML += `<circle cx="196" cy="118" r="27" fill="var(--surface)" stroke="var(--ink)" stroke-width="3"/><rect x="191.500" y="83" width="9" height="7" rx="2" fill="var(--ink)"/>${[...Array(12)].map((_, i) => `<path d="M196 95v${i % 3 ? 3 : 6}" stroke="${SAMAR}" stroke-width="1.6" transform="rotate(${30 * i} 196 118)"/>`).join('')}<path d="M196 124V99" stroke="${U}" stroke-width="3" stroke-linecap="round" transform="rotate(${r1(6 * t)} 196 118)"/><circle cx="196" cy="118" r="3.4" fill="${U}"/>` + teks(236, 113, desimal(t, 0) + ' detik', warna('var(--ink)', 'text-anchor:start;font-size:17px')) + teks(236, 136, desimal(v, 0) + ' mL gas', warna(J, 'text-anchor:start;font-size:17px'));
+      const P = [...Array(Math.max(2, Math.ceil(t / 3) + 1))].map((_, i, P) => t * i / (P.length - 1)); let o = ''; const u = a.v, w = b.v, dv = V(w) - V(u), dt = w - u;
+      if(usai) o += [u, w].map(c => `<path d="M${g.X(c)} ${g.Y(V(c))}V${g.Y(0)}" stroke="${U}" stroke-width="1.6" stroke-dasharray="3 4"/>`).join('');
+      if(t) o += jalur(g, P.map(p => [p, V(p)]), J); o += T.filter(c => c <= t + .01).map(c => bulat(g.X(c), g.Y(V(c)), J, 4.5)).join('');
+      if(usai){ if(dv) o += `<path d="M${g.X(u)} ${g.Y(V(u))}H${g.X(w)}V${g.Y(V(w))}" fill="none" stroke="${U}" stroke-width="2"/>`; o += `<path d="M${g.X(u)} ${g.Y(V(u))}L${g.X(w)} ${g.Y(V(w))}" stroke="${U}" stroke-width="3.4" stroke-linecap="round"/>` + bulat(g.X(u), g.Y(V(u)), U, 6) + bulat(g.X(w), g.Y(V(w)), U, 6); }
+      kurva.innerHTML = o; const r = dv / dt; angka(usai ? desimal(dv, 0) : '…', usai ? desimal(r) : '…'); if(!jalan) gelembung.innerHTML = '';
+      if(!usai) kata(jalan ? 'Gas hidrogen mendorong batang suntikan. Perhatikan kapan geraknya mulai melambat.' : 'Seng sudah ada di dalam asam. Tekan <b>Mulai reaksi</b>, lalu lihat batang suntikannya.');
+      else if(!dv) kata('Volumenya tetap 37 mL, jadi <b>lajunya nol</b>. Reaksinya sudah berhenti.', 'ok');
+      else kata(`${dv} mL : ${dt} detik ${Math.abs(r - +r.toFixed(2)) < 1e-9 ? '=' : '≈'} <b>${desimal(r)} mL/s</b>. ${w > 150 ? 'Hati-hati, reaksinya sudah berhenti di detik ke-150.' : !u && dt === 30 ? 'Inilah 30 detik yang paling cepat.' : 'Makin curam garis ungunya, makin besar lajunya.'}`, !u && dt === 30 ? 'ok' : '');
+      if(oleh && usai) lapor(isi, {u, w, dv});
+    }
+    function mulai(){ if(jalan) return; ulang(); jalan = true; henti = gerakkan(7.5, q => { t = q / 7.5 * AKHIR; segar(); }, () => { jalan = false; usai = true; t = AKHIR; segar(); lapor(isi, {jadi: true}); }); }
+    function ulang(){ henti(); jalan = usai = false; t = 0; segar(); }
+    segar(); hidup(s, buih);
+  });
+  misi('suntik', {jalan: k => k.jadi, cepat: k => k.u === 0 && k.w === 30, nol: k => k.dv === 0});
 })();

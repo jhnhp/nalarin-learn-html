@@ -8,4 +8,7 @@ module.exports = {
     lintas: `geser(0, 100); tombol('Tumbukkan'); await tunggu(5200); await harap('100 kurang', 'gagal'); geser(0, 132); tombol('Tumbukkan'); await tunggu(5200); await harap('132 pas', 'pas'); $$('.segmen button')[1].click(); geser(0, 358); tombol('Tumbukkan'); await tunggu(5200); await harap('358 balik', 'balik');`,
     ukur: `const b = $$('.segmen button'); b[2].click(); b[6].click(); await harap('energi aktivasi', 'ea'); b[1].click(); b[7].click(); await harap('entalpi B', 'dh'); b[4].click(); b[6].click(); await harap('balik', 'balik');`,
   },
+  'konsep-laju-reaksi': {
+    suntik: `akar.scrollIntoView(); tombol('Mulai'); for(let i = 0; i < 40 && !/mL : /.test(akar.textContent); i++) await tunggu(500); await harap('selesai', 'jalan'); geser(1, 30); await harap('30 detik pertama', 'cepat'); geser(1, 210); geser(0, 150); await harap('mendatar', 'nol');`,
+  },
 };
