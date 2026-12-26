@@ -1,5 +1,6 @@
 ---
 judul: Momentum Sudut
+soal: | 6 | 19, 20
 ringkas: Rapatkan lenganmu, dan putaranmu makin cepat.
 pola: sains
 sampul: gambar/penari.webp

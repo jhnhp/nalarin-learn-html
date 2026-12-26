@@ -176,5 +176,5 @@ Pembahasan: $\alpha = 2 \div 0{,}5 = 4$ rad/s², jadi waktunya $8 \div 4 = 2$ s.
 :::
 
 :::kuis
-Ada 20 soal dengan pembahasan, dari hukum Newton dan gaya gesek sampai tumbukan dan momen inersia. Kerjakan tanpa membuka rangkuman dulu.
+Ada 3 paket, masing-masing 20 soal dengan pembahasan, dari hukum Newton dan gaya gesek sampai tumbukan dan momentum sudut. Kerjakan satu paket dulu, lalu pakai yang lain untuk latihan tambahan.
 :::

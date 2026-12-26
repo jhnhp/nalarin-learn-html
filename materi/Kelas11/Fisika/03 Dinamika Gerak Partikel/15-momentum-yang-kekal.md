@@ -1,6 +1,6 @@
 ---
 judul: Momentum yang Kekal
-soal: 17
+soal: 17 | 17 | 17, 18
 ringkas: Momentum bisa berpindah, tetapi jumlahnya tetap.
 pola: sains
 sampul: gambar/lempar-angkasa.webp

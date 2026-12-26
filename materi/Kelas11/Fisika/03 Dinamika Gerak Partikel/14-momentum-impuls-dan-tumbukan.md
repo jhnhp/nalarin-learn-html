@@ -1,6 +1,6 @@
 ---
 judul: Momentum dan Impuls
-soal: 12
+soal: 12 | 5, 14
 ringkas: Makin lama benda dihentikan, makin kecil gayanya.
 pola: sains
 sampul: gambar/telur.webp

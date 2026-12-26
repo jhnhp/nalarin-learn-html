@@ -1,5 +1,6 @@
 ---
 judul: Diagram Gaya
+soal: | | 4
 ringkas: Satu benda, beberapa panah. Hampir semua soal gaya dimulai dari gambar ini.
 pola: sains
 sampul: gambar/satu-kamar.webp

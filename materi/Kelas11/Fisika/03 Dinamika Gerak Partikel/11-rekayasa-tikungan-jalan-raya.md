@@ -1,5 +1,6 @@
 ---
 judul: Tikungan Jalan
+soal: | 12 | 10
 ringkas: Di tikungan, gesekan ban dan kemiringan jalan menjadi gaya ke pusat.
 pola: sains
 sampul: gambar/velodrom.webp

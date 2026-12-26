@@ -1,6 +1,6 @@
 ---
 judul: Kelembaman dan Hukum I Newton
-soal: 1
+soal: 1 | | 1
 ringkas: Benda yang bergerak tidak perlu didorong terus. Yang perlu gaya adalah mengubah geraknya.
 pola: sains
 sampul: gambar/palu.webp

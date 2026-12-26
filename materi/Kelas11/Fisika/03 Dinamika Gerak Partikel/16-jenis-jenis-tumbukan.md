@@ -1,6 +1,6 @@
 ---
 judul: Jenis-Jenis Tumbukan
-soal: 5, 18
+soal: 5, 18 | 18 | 5, 12
 ringkas: Momentum selalu kekal, energi kinetik belum tentu.
 pola: sains
 sampul: gambar/ayunan-newton.webp

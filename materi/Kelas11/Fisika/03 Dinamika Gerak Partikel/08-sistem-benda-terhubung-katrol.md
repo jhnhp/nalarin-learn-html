@@ -1,5 +1,6 @@
 ---
 judul: Benda yang Terhubung
+soal: | 10 | 7, 8
 ringkas: Dua benda pada satu tali bergerak bersama, dengan percepatan yang sama besar.
 pola: sains
 sampul: gambar/lift-pemberat.webp

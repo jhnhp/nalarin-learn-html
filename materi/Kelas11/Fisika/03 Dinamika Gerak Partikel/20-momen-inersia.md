@@ -1,6 +1,6 @@
 ---
 judul: Momen Inersia
-soal: 6, 13, 14
+soal: 6, 13, 14 | 16 | 13, 14
 ringkas: Makin jauh massanya dari poros, makin sulit benda diputar.
 pola: sains
 sampul: gambar/pejalan-tali.webp

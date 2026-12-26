@@ -35,7 +35,7 @@ Dokumen lain: [bentuk halaman untuk semua mapel](semua-mapel.md) dan [kotak masu
 | # | Pertanyaan | Rekomendasi | Alasan |
 |---:|---|---|---|
 | 1 | Berapa bab per minggu yang sanggup kamu tinjau? | 5 | Sekitar 2,5 jam seminggu. Kelas 7 selesai akhir Januari, dan semuanya selesai sebelum musim TKA SMA 2027 ([bagian 8](#8-tahapan)) |
-| 2 | Tarik 24 paket tambahan Kelas 7 dan 3 Try Out TKA SMP Matematika ke Learn? | Ya | Semuanya memenuhi aturan jumlah dan tingkat kesulitan soal. Jawaban untuk paket Kelas 7 dibutuhkan paling dulu. Paket tambahan Kelas 11 sudah kamu setujui (24 Desember 2026): Matematika sudah disalin, dan Fisika disalin per bab setelah babnya selesai ditulis |
+| 2 | Tarik 24 paket tambahan Kelas 7 dan 3 Try Out TKA SMP Matematika ke Learn? | Ya | Semuanya memenuhi aturan jumlah dan tingkat kesulitan soal. Jawaban untuk paket Kelas 7 dibutuhkan paling dulu. Paket tambahan Kelas 11 sudah kamu setujui (24 Desember 2026), dan semuanya sudah disalin: 8 paket Matematika dan 14 paket Fisika |
 | 3 | Setelah Kelas 7, Matematika 8–9 dan TKA SMP Matematika mendahului IPA 8–9? | Ya | TKA SMP dijadwalkan mulai 29 Maret 2027. Dengan 5 bab per minggu, bahannya siap 21 Februari, bukan 7 Maret |
 | 4 | Buat TKA SMP Bahasa Indonesia untuk ujian 2027? | Tidak | Materi dan soalnya harus dibuat dari nol, dan halaman yang sudah ada didahulukan. Siapkan untuk siklus 2028 |
 | 5 | TKA Matematika dan Fisika dibuat ringkas? | Ya | Materi intinya sudah ada di kelas reguler |
@@ -91,9 +91,8 @@ Keadaan 352 kuis di aplikasi Kuis:
 
 | Kelompok | Kuis | Di Learn |
 |---|---:|---|
-| Sudah dipakai Learn | 243 | Ada, soal dan kuncinya identik |
+| Sudah dipakai Learn | 245 | Ada, soal dan kuncinya identik |
 | Paket 2 dan 3 untuk 12 bab Kelas 7 | 24 | Usul: tarik |
-| Paket 2 dan 3 untuk 1 bab Fisika Kelas 11 | 2 | Disetujui, disalin setelah babnya selesai ditulis |
 | Try Out TKA SMP Matematika (3 × 40 soal) | 3 | Usul: tarik di Fase 4 |
 | Latihan AAS/ASAS dan kuis khusus Kelas 7 | 36 | Tetap hanya di Kuis |
 | Latihan dan tes diagnostik Kelas 9 | 13 | Tetap hanya di Kuis |
@@ -465,7 +464,7 @@ Urutan mengerjakannya ada di [rencana Kelas 7](kelas-7.md).
 |---|---|---:|---:|---:|---:|---:|---:|
 | ☐ | 01 Vektor | 8 | – | 2 | – | 3 | – |
 | ☐ | 02 Kinematika | 9 | – | 4 | – | 3 | – |
-| ☐ | 03 Dinamika Gerak Partikel | 12 | – | 8 | – | 1 | +2 |
+| ☐ | 03 Dinamika Gerak Partikel | 12 | – | 8 | – | 3 | – |
 | ☐ | 04 Fluida | 11 | – | 8 | 1 | 3 | – |
 | ☐ | 05 Gelombang, Bunyi, dan Cahaya | 11 | – | 7 | – | 3 | – |
 | ☐ | 06 Kalor | 10 | – | 5 | – | 3 | – |

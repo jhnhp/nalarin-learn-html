@@ -1,6 +1,6 @@
 ---
 judul: Aksi dan Reaksi
-soal: 3, 8
+soal: 3, 8 | 1
 ringkas: Gaya selalu berpasangan, tetapi pasangannya bekerja pada benda yang lain.
 pola: sains
 sampul: gambar/gerobak-sapi.webp

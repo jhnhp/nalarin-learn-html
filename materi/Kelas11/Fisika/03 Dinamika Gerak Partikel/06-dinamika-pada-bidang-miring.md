@@ -1,6 +1,6 @@
 ---
 judul: Bidang Miring
-soal: 9
+soal: 9 | 9 | 15
 ringkas: Di jalan yang menanjak, sebagian berat benda menarik ke bawah sepanjang jalan.
 pola: sains
 sampul: gambar/lajur-penyelamat.webp

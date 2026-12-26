@@ -1,6 +1,6 @@
 ---
 judul: Hukum II Newton
-soal: 2, 7
+soal: 2, 7 | 7
 ringkas: Gaya membuat benda dipercepat, dan massa mempersulitnya.
 pola: sains
 sampul: gambar/kapal.webp

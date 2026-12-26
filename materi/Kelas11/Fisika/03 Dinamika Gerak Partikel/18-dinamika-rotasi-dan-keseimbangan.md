@@ -1,5 +1,6 @@
 ---
 judul: Momen Gaya
+soal: | | 6
 ringkas: Gaya yang sama bisa memutar kuat, lemah, atau tidak memutar sama sekali.
 pola: sains
 sampul: gambar/engkol.webp

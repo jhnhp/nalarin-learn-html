@@ -6,32 +6,7 @@ status: lengkap
 Catatan untuk penulis. Bagian ini tidak tampil di situs.
 
 Sumber: buku siswa Fisika untuk SMA/MA Kelas XI (Kemendikbudristek, 2022), Bab 3, halaman 63–88. Halaman PDF = halaman buku + 22. Seluruh bab dan gambarnya dibaca di PDF resmi sebelum daftar pelajarannya disusun. Urutannya mengikuti buku: Hukum Newton (65–72), jenis gaya (73–79), momentum dan impuls (79–83), lalu gerak rotasi (83–86).
-Kuis: baris "soal:" di tiap berkas memetakan paket 1. Ke-60 soal paket 1, 2, dan 3 sudah dikerjakan dengan rumus di pelajaran bab ini saja, dan semuanya cocok dengan kuncinya.
-
-Kalau paket 2 dan 3 sudah disalin dari repo Kuis, ganti baris "soal:" menjadi:
-- 01: 1 | | 1
-- 02: | | 4
-- 03: 2, 7 | 7
-- 04: 3, 8 | 1
-- 05: 10, 15 | 8 | 2
-- 06: 9 | 9 | 15
-- 07: | 2, 11 | 9
-- 08: | 10 | 7, 8
-- 09: 4
-- 10: 11 | 3, 15
-- 11: | 12 | 10
-- 12: | 13 | 16
-- 13: | 4 | 3, 11
-- 14: 12 | 5, 14
-- 15: 17 | 17 | 17, 18
-- 16: 5, 18 | 18 | 5, 12
-- 17: 16
-- 18: | | 6
-- 19: 19, 20 | 19, 20
-- 20: 6, 13, 14 | 16 | 13, 14
-- 21: | 6 | 19, 20
-
-Lalu ganti kalimat di kotak kuis pelajaran 22, karena sekarang menyebut 20 soal.
+Kuis: tiga paket, masing-masing 20 soal, disalin dari repo Kuis; lihat baris "soal:" di tiap berkas. Ke-60 soalnya sudah dikerjakan dengan rumus di pelajaran bab ini saja, dan semuanya cocok dengan kuncinya.
 
 Kekeliruan buku (dicocokkan dengan PDF resmi, 24 Desember 2026):
 - Halaman 73: massa disebut "ukuran banyaknya partikel", dan ada kalimat "benda seberat 1 kg". Massa adalah ukuran kelembaman, dan berat adalah gaya (pelajaran 2).

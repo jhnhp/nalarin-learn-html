@@ -1,5 +1,6 @@
 ---
 judul: Orbit dan Hukum Kepler
+soal: | 4 | 3, 11
 ringkas: Satelit terus jatuh, tetapi tidak pernah sampai ke tanah.
 pola: sains
 sampul: gambar/satelit.webp

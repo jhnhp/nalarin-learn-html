@@ -1,6 +1,6 @@
 ---
 judul: Gaya Sentripetal
-soal: 11
+soal: 11 | 3, 15
 ringkas: Supaya benda bergerak melingkar, harus ada gaya yang menariknya ke pusat.
 pola: sains
 sampul: gambar/lontar-martil.webp

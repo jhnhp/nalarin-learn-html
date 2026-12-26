@@ -1,5 +1,6 @@
 ---
 judul: Gravitasi
+soal: | 13 | 16
 ringkas: Semua benda saling menarik. Makin jauh jaraknya, makin lemah tarikannya.
 pola: sains
 sampul: gambar/apel.webp

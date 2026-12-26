@@ -1,5 +1,6 @@
 ---
 judul: Timbangan di Dalam Lift
+soal: | 2, 11 | 9
 ringkas: Di lift yang dipercepat, timbangan menunjukkan angka yang berbeda dari beratmu.
 pola: sains
 sampul: gambar/lift.webp

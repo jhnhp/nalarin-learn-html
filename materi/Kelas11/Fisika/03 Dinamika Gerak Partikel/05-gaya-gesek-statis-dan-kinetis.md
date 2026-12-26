@@ -1,6 +1,6 @@
 ---
 judul: Gaya Gesek
-soal: 10, 15
+soal: 10, 15 | 8 | 2
 ringkas: Lemari paling sulit digeser tepat sebelum ia bergerak.
 pola: sains
 sampul: gambar/lemari.webp

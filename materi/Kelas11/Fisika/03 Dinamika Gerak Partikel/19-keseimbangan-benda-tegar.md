@@ -1,6 +1,6 @@
 ---
 judul: Keseimbangan Benda Tegar
-soal: 19, 20
+soal: 19, 20 | 19, 20
 ringkas: Yang berat duduk dekat poros, yang ringan duduk jauh.
 pola: sains
 sampul: gambar/jungkit.webp
