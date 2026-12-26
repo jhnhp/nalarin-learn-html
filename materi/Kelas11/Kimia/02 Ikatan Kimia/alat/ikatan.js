@@ -48,4 +48,70 @@
     tandai(i); segar();
   });
   misi('stabil', {kalium: k => k.sim === 'K' && k.q === 1, belerang: k => k.sim === 'S' && k.q === -2, litium: k => k.sim === 'Li' && k.q === 1});
+
+  /* ---------- 2. elektron pindah dari logam ke nonlogam sampai tidak ada yang tersisa ---------- */
+  const indeks = n => n > 1 ? `<tspan dy="6" font-size=".68em">${n}</tspan><tspan dy="-6">&#8203;</tspan>` : '';
+  buat('serah', isi => {
+    const L = {Na: 1, K: 1, Mg: 2, Ca: 2, Al: 3}, N = {Cl: 1, O: 2, S: 2, N: 3}, SL = Object.keys(L), SN = Object.keys(N); let a = 0, b = 0, t = 0, henti = () => {};
+    const ta = pilihan(isi, 'Pilih logam', SL, i => { a = i; ulang(); }), tb = pilihan(isi, 'Pilih nonlogam', SN, i => { b = i; ulang(); }); isi.children[1].style.marginTop = '8px';
+    const s = bidang(isi, 248, 'Atom logam di kiri dan atom nonlogam di kanan, masing-masing dengan elektron valensinya'); s.style.marginTop = '8px'; const k = kendali(isi), na = geser(k, 'Banyak atom logam', [1, 3, 1, 1], v => v + ' atom', ulang), nb = geser(k, 'Banyak atom nonlogam', [1, 3, 1, 1], v => v + ' atom', ulang);
+    deret(isi, ['Pindahkan elektron', jalan, 1]); const angka = hasil(isi, ['Elektron pindah', 'Rumus']), kata = kabar(isi), Y = n => n === 1 ? [124] : n === 2 ? [76, 172] : [44, 124, 204];
+    // delapan tempat di sekeliling nonlogam; yang kosong selalu di sisi kiri, menghadap logam
+    const TEMPAT = [[34, -7], [34, 7], [-7, -34], [7, -34], [7, 34], [-7, 34], [-34, 7], [-34, -7]], dariLogam = (v, i) => { const q = (i - (v - 1) / 2) * .62; return [35 * Math.cos(q), 35 * Math.sin(q)]; };
+    function segar(){
+      const l = SL[a], n = SN[b], v = L[l], c = N[n], yl = Y(na.v), yn = Y(nb.v), beri = [], lubang = []; yl.forEach((y, j) => { for(let i = 0; i < v; i++) beri.push([j, 78 + dariLogam(v, i)[0], y + dariLogam(v, i)[1]]); }); yn.forEach((y, j) => { for(let i = 8 - c; i < 8; i++) lubang.push([j, 282 + TEMPAT[i][0], y + TEMPAT[i][1]]); });
+      const pindah = Math.min(beri.length, lubang.length), jadi = t >= 1, qL = yl.map((_, j) => beri.slice(0, pindah).filter(e => e[0] === j).length), qN = yn.map((_, j) => lubang.slice(0, pindah).filter(e => e[0] === j).length); let o = '';
+      yl.forEach((y, j) => { o += bola(78, y, jadi && qL[j] ? 19 : 24, l) + (jadi ? lencana(98, y - 21, qL[j]) : ''); }); yn.forEach((y, j) => { o += bola(282, y, jadi && qN[j] ? 26 : 24, n) + TEMPAT.slice(0, 8 - c).map(p => elektron(282 + p[0], y + p[1])).join(''); });
+      lubang.forEach(([, x, y], i) => { if(!(jadi && i < pindah)) o += `<circle cx="${r1(x)}" cy="${r1(y)}" r="5.4" fill="none" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="2.5 2.5"/>`; });
+      beri.forEach(([, x, y], i) => { const [, X, W] = lubang[i] || [0, x, y], u = i < pindah ? batas(t * 1.5 - i / Math.max(1, pindah) * .5, 0, 1) : 0, e = u * u * (3 - 2 * u); o += elektron(x + (X - x) * e, y + (W - y) * e - 26 * Math.sin(Math.PI * e), J, 5.8); }); if(jadi) yn.forEach((y, j) => { o += lencana(311, y - 26, -qN[j]); });
+      s.innerHTML = o + (t === 0 ? kecil(180, 122, 'elektron') + panahTepi(152, 134, 208, 134, H, 4) : ''); const sisa = beri.length - lubang.length, bagi = (p, q) => q ? bagi(q, p % q) : p, f = bagi(na.v, nb.v), x = na.v / f, y = nb.v / f, kecilkan = n => n > 1 ? `<sub>${n}</sub>` : '', rumus = `${l}${kecilkan(x)}${n}${kecilkan(y)}`;
+      angka(jadi ? String(pindah) : '–', '–'); if(jadi && !sisa) isi.querySelectorAll('.angka b')[1].innerHTML = rumus;
+      kata(!jadi ? `Tiap atom ${l} bisa melepas ${v} elektron. Tiap atom ${n} butuh ${c}.` : sisa > 0 ? `Masih ada ${sisa} elektron yang belum punya tempat. Tambah atom ${n}.` : sisa < 0 ? `Masih ada ${-sisa} tempat kosong. Tambah atom ${l}.` : f > 1 ? `Sudah pas. Perbandingan ${na.v} : ${nb.v} disederhanakan, jadi rumusnya <b>${rumus}</b>.` : `Pas! Semua ion sudah oktet, dan rumusnya <b>${rumus}</b>.`, jadi ? sisa ? 'no' : 'ok' : ''); if(jadi) lapor(isi, {pas: !sisa, x, y});
+    }
+    function jalan(){ henti(); henti = gerakkan(1.1, d => { t = Math.min(.999, d / 1.1); segar(); }, () => { t = 1; segar(); }); }
+    function ulang(){ henti(); t = 0; segar(); }
+    ta(0); tb(0); segar();
+  });
+  misi('serah', {satudua: k => k.pas && k.x === 1 && k.y === 2, duasatu: k => k.pas && k.x === 2 && k.y === 1, tigadua: k => k.pas && k.x === 3 && k.y === 2});
+
+  /* ---------- 3. lapisan ion yang digeser ---------- */
+  buat('kisi', isi => {
+    const s = bidang(isi, 226, 'Empat baris ion yang berselang-seling. Dua baris atas bisa digeser.'), k = kendali(isi), g = geser(k, 'Geser lapisan atas', [0, 100, 5, 0], v => v ? v + '% jarak antarion' : 'belum digeser', ubah), kata = kabar(isi), P = 42; let renggang = 0, henti = () => {};
+    const ion = (x, y, na, a = '') => bola(x, y, na ? 15 : 20, na ? 'Na' : 'Cl', na ? '+' : '−', a);
+    function gambarnya(){
+      const v = g.v / 100, dx = v * P, pecah = v >= .7; let o = ''; for(let r = 0; r < 4; r++) for(let c = 0; c < 7; c++) o += ion(32 + c * P + (r < 2 ? dx : 0), 61 + r * 40 + (r < 2 ? -renggang : 9), (r + c) % 2 === 0);
+      if(v < .7) for(let c = 0; c < 7; c++) o += `<path d="M${r1(32 + c * P + dx)} ${119}L${r1(32 + c * P)} ${133}" style="stroke:${H}" stroke-width="${r1(5 - v * 5)}" stroke-linecap="round"/>`; else for(let c = 1; c < 7; c++){ const x = 32 + c * P + (dx > 40 ? 0 : dx * .5), y = 122 - renggang / 2; o += panahTepi(x, y - 2, x, y - 20, M, 4) + panahTepi(x, y + 6, x, y + 24, M, 4); }
+      s.innerHTML = o; kata(v === 0 ? 'Setiap ion berhadapan dengan ion yang muatannya berlawanan. Tarikannya (hijau) kuat.' : v < .7 ? 'Tarikannya melemah karena ion yang berlawanan mulai menjauh.' : 'Ion yang bermuatan <b>sama</b> berhadapan dan saling tolak. Kristalnya terbelah rata.', pecah ? 'no' : '');
+    }
+    function ubah(){ const tuju = g.v >= 70 ? 40 : 0, dari = renggang; henti(); if(tuju === dari){ gambarnya(); return kirim(); } henti = gerakkan(.35, t => { renggang = dari + (tuju - dari) * t / .35; gambarnya(); }, () => { renggang = tuju; gambarnya(); kirim(); }); }
+    const kirim = () => lapor(isi, {v: g.v}); gambarnya();
+  });
+  misi('kisi', {hadap: k => k.v === 100});
+
+  /* ---------- 3b. uji daya hantar: ion yang bebas bergerak menyalakan lampu ---------- */
+  document.body.insertAdjacentHTML('beforeend', '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="ik-cahaya"><stop offset="0" stop-color="#ffd84a" stop-opacity=".95"/><stop offset=".4" stop-color="#ffd84a" stop-opacity=".35"/><stop offset="1" stop-color="#ffd84a" stop-opacity="0"/></radialGradient></defs></svg>');
+  // lampu dan baterai: rangkaian uji dengan dua batang karbon di x = 128 dan 232
+  const rangkaian = nyala => '<path d="M20 35H10V10H336V57H306M298 62V71H232V96M104 35H128V96" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linejoin="round"/><rect x="15" y="29" width="8" height="12" rx="2" fill="#aab2c2"/><rect x="22" y="22" width="84" height="26" rx="6" fill="#2d3344"/><path d="M28 22H74V48H28a6 6 0 0 1-6-6V28a6 6 0 0 1 6-6Z" fill="#e9b23c"/><text x="46" y="41" text-anchor="middle" font-size="17" font-weight="800" fill="#1b2136">+</text><text x="90" y="41" text-anchor="middle" font-size="17" font-weight="800" fill="#fff">−</text>'
+    + (nyala ? '<circle cx="298" cy="38" r="46" fill="url(#ik-cahaya)"/>' : '') + `<rect x="289" y="50" width="18" height="13" rx="3" fill="#8b93a8"/><circle cx="298" cy="37" r="16" fill="${nyala ? '#fff1a8' : 'var(--surface-2)'}" stroke="${nyala ? '#e0a100' : 'var(--line-2)'}" stroke-width="2"/><path d="M291 47V38l3.5-5 3.5 5 3.5-5 3.5 5v9" fill="none" stroke="${nyala ? '#d98200' : 'var(--muted)'}" stroke-width="2" stroke-linejoin="round"/>`;
+  buat('hantar', isi => {
+    const Z = ['Kristal', 'Lelehan', 'Larutan', 'Air gula']; let i = 0; const tandai = pilihan(isi, 'Pilih zat yang diuji', Z, n => { i = n; segar(); }), s = bidang(isi, 236, 'Dua batang karbon dicelupkan ke zat yang diuji, dihubungkan ke baterai dan lampu'); s.style.marginTop = '10px'; const angka = hasil(isi, ['Lampu', 'Ionnya']), kata = kabar(isi);
+    s.innerHTML = '<g></g><g></g><g></g>'; const [dasar, isiGelas, depan] = s.children, acak = n => { const x = Math.sin(n * 91.7) * 4375.5; return x - Math.floor(x); };
+    const air = (x, y, q) => `<g transform="translate(${r1(x)} ${r1(y)}) rotate(${r1(q)})" opacity=".5"><circle cx="-4" cy="3" r="2.6" fill="#eef1f6" stroke="#8b93a8" stroke-width=".6"/><circle cx="4" cy="3" r="2.6" fill="#eef1f6" stroke="#8b93a8" stroke-width=".6"/><circle r="4" fill="#d9302c"/></g>`;
+    let kini = .3; function gerak(w){
+      kini = w; let o = ''; const x0 = 100, l = 160;
+      if(i === 0) for(let r = 0; r < 4; r++) for(let c = 0; c < 5; c++) o += bola(146 + c * 17 + Math.sin(w * 13 + r * 3 + c) * .7, 164 + r * 17 + Math.cos(w * 12 + c * 2 + r) * .7, (r + c) % 2 ? 9.4 : 7.6, (r + c) % 2 ? 'Cl' : 'Na', '');
+      else{
+        if(i > 1) for(let n = 0; n < 26; n++) o += air(106 + 148 * acak(n) + 4 * Math.sin(w * 1.3 + n), 132 + 92 * acak(n + 40) + 3 * Math.cos(w + n), 360 * acak(n + 80) + 40 * Math.sin(w * .8 + n));
+        const banyak = i === 1 ? 18 : i === 2 ? 10 : 7; for(let n = 0; n < banyak; n++){ const y = 134 + 86 * ((n * .618 + .1) % 1) + 3 * Math.sin(w * 2 + n * 2), kation = n % 2; if(i === 3){ const x = 116 + 128 * acak(n + 7) + 7 * Math.sin(w * .9 + n * 1.7); o += `<path d="M9 0L4.5 7.8H-4.5L-9 0L-4.5 -7.8H4.5Z" transform="translate(${r1(x)} ${r1(y)}) rotate(${r1(30 * Math.sin(w * .7 + n))})" fill="#fbf3df" stroke="#b58a45" stroke-width="2"/>`; } else{ const f = (acak(n + 3) + w * (.09 + .05 * acak(n + 9))) % 1, x = kation ? x0 + l * (1 - f) : x0 + l * f, pudar = Math.min(1, f * 9, (1 - f) * 9); o += bola(x, y, kation ? 7.8 : 10, kation ? 'Na' : 'Cl', kation ? '+' : '−', `opacity="${r1(pudar)}"`); } }
+      }
+      isiGelas.innerHTML = o;
+    }
+    function segar(){
+      const nyala = i === 1 || i === 2, warna = ['', '#ffb35a', '#9fd4ee', '#9fd4ee'][i]; dasar.innerHTML = rangkaian(nyala) + (warna ? `<path d="M92 124H268V218a10 10 0 0 1-10 10H102a10 10 0 0 1-10-10Z" fill="${warna}" fill-opacity=".34"/>` : '') + [128, 232].map(x => `<rect x="${x - 5}" y="92" width="10" height="122" rx="3" fill="#3a3f4c"/><rect x="${x - 3.5}" y="92" width="2.5" height="122" fill="#fff" opacity=".25"/>`).join('');
+      depan.innerHTML = '<path d="M84 100Q92 102 92 112V218a10 10 0 0 0 10 10H258a10 10 0 0 0 10-10V112Q268 102 276 100" fill="none" stroke="var(--line-2)" stroke-width="3" stroke-linecap="round"/>' + kecil(112, 90, 'negatif', 'end') + kecil(248, 90, 'positif', 'start');
+      angka(nyala ? 'menyala' : 'mati', ['terkunci', 'bergerak', 'bergerak', 'tidak ada'][i]); kata(['Ionnya ada, tetapi terkunci di kisi. Tidak ada yang membawa muatan.', 'Panas melepaskan ion dari kisinya. Ion positif bergerak ke batang negatif, ion negatif ke batang positif.', 'Molekul air memisahkan ion-ionnya, jadi ionnya bebas bergerak.', 'Gula larut sebagai molekul yang netral. Tidak ada ion yang membawa muatan.'][i], nyala ? 'ok' : ''); gerak(kini); lapor(isi, {i});
+    }
+    tandai(0); segar(); hidup(s, gerak);
+  });
+  misi('hantar', {leleh: k => k.i === 1, larut: k => k.i === 2, gula: k => k.i === 3});
 })();

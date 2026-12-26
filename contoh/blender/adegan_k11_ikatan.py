@@ -46,3 +46,24 @@ def k11i_titik():
         kubus((2.0, 2.0, .42), (x, 0, .21), u, .12); tulis('Cl', 1.35, (x, -.02, .43), '#2b7a38', (0, 0, 0)); s = -1 if x < 0 else 1
         [_elektron((x + d, q * 1.42, .2), .2, w) for d in (-.32, .32) for q in (-1, 1)]; [_elektron((x + s * 1.42, d, .2), .2, w) for d in (-.32, .32)]
     _elektron((0, .34, .2), .2, BIRU); _elektron((0, -.34, .2), .2, JINGGA); kubus((9.6, 5.2, .1), (0, 0, -.02), kayu('papan huruf', '#9a6b45', '#6f4629', .8), .06); _meja_studio('#d9c4a4', '#b99a70'); kamera((0, -5.6, 7.2), (0, -.05, .15), 40); return dict(terang=.1)
+
+# ---------- pelajaran 2 dan 3: ikatan ion ----------
+def _lab_gelap(a='#2b3550', b='#9aa7c4'):
+    """Meja laboratorium berwarna gelap, supaya nyala dan kaca terlihat."""
+    kubus((40, 14, .5), (0, -1, -.25), mat('meja lab', '#3a4258', .35, lapis=.4), .05); kubus((40, .4, 24), (0, 5.2, 8), mat('dinding lab', a, .9, ragam=.2), 0); langit([(-1, '#1c2338'), (0, b), (1, '#e3eaff')], .45); lampu((-7, -7, 9), 620, 3.5, '#fff1dc', (0, 0, 1.4)); lampu((8, -5, 6), 240, 5, '#cfe0ff', (0, 0, 1.4))
+def k11i_garam():
+    """Natrium menyala di dalam tabung gas klorin; di sebelahnya semangkuk garam dapur dan sendok kayu."""
+    random.seed(8); x = -2.6; wadah(1.75, 4.9, .07, kaca_jernih('tabung klorin', '#d8e6f0', .55), (x, 0, 0), bibir=.1); bubut([(0, .08), (1.66, .08), (1.66, 4.4), (0, 4.4)], cairan('gas klorin', '#cfe06a', .2, .3), (x, 0, 0)); silinder(1.85, .12, (x, 0, 4.96), kaca_jernih('tutup kaca', '#d8e6f0', .5), .04)
+    b = _baja('#aab1bd', .3); antara((x, 0, 6.4), (x, 0, 1.75), .05, b); bubut([(0, 0), (.42, .02), (.55, .28), (.5, .3), (.38, .08), (0, .06)], b, (x, 0, 1.45)); bola(.3, (x, 0, 1.72), pijar('natrium menyala', '#ffd23a', 14), goyang=.3, seg=20); [bola(r, (x + dx, 0, 1.72 + dz), pijar('api natrium', '#ff9a1f', k), (1, 1, 1.6), seg=20) for r, dx, dz, k in ((.24, .02, .42, 7), (.15, -.05, .85, 4), (.08, .05, 1.2, 3))]; titik((x, -.6, 2.1), 420, '#ffb23a', .4); kepulan(x, 0, 2.6, 1.7, .5, '#ffffff', 12, (.1, 0), .3, 4)
+    xg = 3.3; bubut([(0, 0), (.9, 0), (1.0, .1), (1.75, .75), (2.05, 1.35), (1.93, 1.4), (1.62, .82), (.9, .2), (0, .18)], kayu('mangkuk garam', '#a8703f', '#6b4123', 1.4), (xg, -.2, 0)); g = mat('garam dapur', '#f7f9fc', .55, benjol=.5, frek=60, jarak=.03); bola(1.72, (xg, -.2, 1.27), g, (1, 1, .34), seg=96, goyang=.05, frek=3)
+    k = mat('butir garam', '#ffffff', .15, lapis=.8); [kubus((s, s, s), (xg + r * cos(a), -.2 + r * sin(a) * .8, .03 + s / 2), k, .008, (0, 0, a)) for a, r, s in [(random.uniform(-2.9, -.2), random.uniform(2.1, 2.9), random.uniform(.05, .1)) for _ in range(46)]]
+    w = kayu('sendok garam', '#d3a269', '#a97842', 1.2); antara((xg + .5, -.5, 1.85), (xg + 2.3, .5, 3.4), .1, w); bola(.42, (xg + .35, -.6, 1.74), w, (1, .8, .45), rot=(0, -.7, .4)); _lab_gelap(); kamera((.3, -14.6, 5.0), (.3, 0, 2.55), 38); return dict(terang=.1)
+def _kristal(u, pos, rot=(0, 0, 0)): return kubus(u, pos, mat('halit', '#eef4fb', .08, lapis=1, tembus=.72, ior=1.54, benjol=.05, frek=5), .035, rot)
+def k11i_palu():
+    """Bongkahan garam bening yang terbelah rata, serpihannya, dan sebuah palu."""
+    random.seed(12); _kristal((1.7, 2.3, 2.3), (-2.35, .3, 1.15), (0, 0, .12)); _kristal((1.35, 2.3, 2.3), (-.35, .1, 1.15), (0, 0, -.1)); _kristal((1.0, 1.0, .8), (.95, -1.5, .4), (0, 0, .5)); _kristal((.7, .9, .6), (-2.6, -1.9, .3), (0, 0, -.4)); _kristal((.5, .5, .45), (-.6, -2.0, .22), (0, 0, .9))
+    [_kristal((s, s * random.uniform(.6, 1), s * .7), (random.uniform(-3.6, 1.9), random.uniform(-2.9, -1.4), s * .35), (0, 0, random.uniform(0, 3))) for s in [random.uniform(.08, .26) for _ in range(30)]]
+    b = _baja('#8f97a6', .3); w = kayu('gagang palu', '#b9824d', '#7d5230', 1.2)
+    with Kumpul() as h:
+        antara((0, 0, 0), (0, 0, 4.6), .2, w, .16); kubus((.6, .8, .62), (0, 0, 4.75), b, .06); antara((0, -.35, 4.75), (0, -1.0, 4.75), .33, b, .36, tumpul=.05); antara((0, -1.0, 4.75), (0, -1.22, 4.75), .44, b, tumpul=.05); antara((0, .35, 4.75), (0, 1.35, 4.75), .3, b, .09, tumpul=.03)
+    induk(h.isi, (7.3, -.2, .25), (0, rad(-87), rad(14))); _meja_studio('#7f8aa0', '#5f6a80'); lampu((-2, 6, 4), 520, 3, '#dfeaff', (-1, 0, 1)); kamera((.55, -11.6, 5.2), (.55, 0, .95), 40); return dict(terang=.1)
