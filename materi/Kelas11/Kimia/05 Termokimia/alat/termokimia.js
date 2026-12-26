@@ -51,7 +51,7 @@
         const beda = T0 - T; if(beda > .35 && r > .8){ if(!termos) o += [[2, 32], [148, 118]].map(([a, b]) => panahTepi(a, Y0 + 114, b, Y0 + 114, D, 3.5 + beda)).join('') + teks(18, Y0 + 98, 'kalor', warna(D)); else if(!tutup) o += panahTepi(75, Y0 - 30, 75, Y0 + 12, D, 3 + beda) + teks(102, Y0 - 14, 'kalor', warna(D)); }
       }
       s.innerHTML = o; const usai = t >= LAMA; angka(tulis(m, 1) + ' g', tulis(T, 1) + ' °C', usai ? jenis() : '?');
-      if(t < 0) kata('Isinya 50 g cuka dan 2,1 g soda kue, jadi 52,1 g. Wadah dan sumbatnya tidak ikut dihitung.'); else if(!usai) kata(r < .97 ? 'Soda kue bereaksi dan gas karbon dioksida terbentuk …' : 'Reaksinya selesai. Sekarang perhatikan suhunya …');
+      if(t < 0) kata('Isinya 50 g cuka dan 2,1 g soda kue, jadi 52,1 g. Wadah dan sumbatnya tidak ikut dihitung.'); else if(!usai) kata(r < .97 ? 'Soda kue bereaksi dan gas karbon dioksida terbentuk\u00a0…' : 'Reaksinya selesai. Sekarang perhatikan suhunya\u00a0…');
       else kata(tutup ? termos ? 'Zat dan energi sama-sama tertahan. Ini <b>sistem terisolasi</b>.' : 'Gasnya terkurung, jadi massanya tetap. Kalor tetap masuk lewat dinding kaca. Ini <b>sistem tertutup</b>.' : termos ? 'Gas keluar lewat mulutnya, dan kalor masuk dari sana juga. Ini tetap <b>sistem terbuka</b>.' : 'Gasnya keluar sebanyak 1,1 g, dan kalor masuk lewat dinding dan mulutnya. Ini <b>sistem terbuka</b>.', 'ok');
     }
     const titik = (akhir, tau) => [...Array(61)].map((_, i) => { const x = akhir * (i / 60) ** 2; return [x, suhu(x, tau)]; });
@@ -60,4 +60,46 @@
     let TAUlama = TAU(); tandaTutup(0); tandaDinding(0); segar();
   });
   misi('botol', {ringan: k => !k.tutup, hangat: k => k.tutup && !k.termos, diam: k => k.tutup && k.termos});
+
+  /* ---------- 2. lima zat yang dilarutkan ---------- */
+  // sistem di dalam gelas: lingkaran ungu putus-putus berisi partikel, dan panah kalor yang keluar (jingga) atau masuk (biru)
+  const lingkaran = (x, y, r) => `<circle cx="${r1(x)}" cy="${r1(y)}" r="${r1(r)}" fill="${U}" fill-opacity=".1" stroke="${U}" stroke-width="2.2" stroke-dasharray="6 5"/>`;
+  const panahKalor = (x, y, r, q, arah = [150, 30, 210, 330], jauh = 25) => Math.abs(q) < .02 ? '' : arah.map(a => { const c = Math.cos(a * Math.PI / 180), s = Math.sin(a * Math.PI / 180), p = r + 3, l = r + 3 + jauh, t = batas(2.6 + 5 * Math.abs(q), 2.6, 7.5); return q > 0 ? panahTepi(x + p * c, y + p * s, x + l * c, y + l * s, J, t) : panahTepi(x + l * c, y + l * s, x + (p - 5) * c, y + (p - 5) * s, D, t); }).join('');
+  const layarTermo = (x, y, T, lebar = 90) => gambar('termo', x, y, lebar, lebar * 56 / 90) + teks(x + lebar / 2, y + lebar * .315, tulis(T, 1) + ' °C', 'style="fill:#1d2a1d;stroke:none;font-size:16px"');
+  // air yang memanas berubah jingga, yang mendingin berubah biru tua
+  const airGelas = (x0, y0, x1, y1, T) => { const u = batas((T - 28) / 26, -1, 1), P = `<path d="M${x0} ${y0}V${y1 - 5}Q${x0} ${y1} ${x0 + 5} ${y1}H${x1 - 5}Q${x1} ${y1} ${x1} ${y1 - 5}V${y0}Z"`, k = Math.min(1, Math.abs(u) * 1.5); return `${P} fill="${AIR}" fill-opacity="${(.5 * (1 - k)).toFixed(2)}"/>` + (k ? `${P} fill="${u > 0 ? '#f08a5c' : '#3a63d6'}" fill-opacity="${(.5 * k).toFixed(2)}"/>` : ''); };
+  // lima pilihan muat sebaris di HP
+  const rapatkan = (isi, p = '8px 7px') => isi.lastElementChild.querySelectorAll('button').forEach(b => { b.style.padding = p; });
+  buat('larut', isi => {
+    // [rumus, nama, massa molar, kalor pelarutan kJ/mol, warna butirnya]; suhu dihitung dengan c = 4,2 J/g°C dan tanpa kalor yang lolos
+    const ZAT = [['CaCl₂', 'kalsium klorida', 111, -81.3, '#ffffff'], ['NaOH', 'natrium hidroksida', 40, -44.5, '#f1efe6'], ['NaCl', 'garam dapur', 58.5, 3.9, '#ffffff'], ['KNO₃', 'kalium nitrat', 101, 34.9, '#f4f6ff'], ['Urea', 'urea', 60, 15, '#ffffff']], T0 = 28, SKALA = 2.35, NOL = 224;
+    let zat = 0, t = -1, henti = () => {}; const catatan = {}, tanda5 = segmen(isi, 'Zat', ZAT.map(z => z[0]), i => { zat = i; ulang(); }); rapatkan(isi); const s = bidang(isi, 232, 'Gelas berisi 100 gram air dan termometer digital, dan diagram batang perubahan suhu setiap zat. Angkanya ada di bawah gambar.'); s.style.marginTop = '12px';
+    const m = geser(kendali(isi), 'Massa zat', [5, 15, 5, 10], v => v + ' g', ulang); deret(isi, ['Larutkan', mulai, 1], ['Ganti air', ulang]); const kata = kabar(isi);
+    const kalor = () => -ZAT[zat][3] * m.v / ZAT[zat][2], ubah = () => kalor() * 1000 / ((100 + m.v) * 4.2);
+    function segar(){
+      const x = Math.max(0, t), larut = batas((x - .7) / 1.6, 0, 1), maju = t < .7 ? 0 : 1 - Math.exp(-(x - .7) / .55), dT = ubah(), T = T0 + dT * (t >= 3.4 ? 1 : maju), X = 74, Y = 176, warnaButir = ZAT[zat][4]; let o = '';
+      o += airGelas(24, 132, 124, 218, T) + (t >= .5 ? lingkaran(X, Y, 25) : '');
+      for(let i = 0; i < 10 + m.v; i++){   // butir jatuh, lalu menyebar di dalam lingkaran sistem
+        const a = acak(i) * 6.283, r = 21 * Math.sqrt(acak(i + 60)), jatuh = batas((x - .35 * acak(i + 30)) / .45, 0, 1), xb = X + (1 - larut) * 12 * (acak(i + 90) - .5) * 2 + larut * r * Math.cos(a + x * .5), yb = t < 0 ? 0 : 92 + jatuh * (Y + 14 - 92) * (1 - larut) + larut * (Y - 92 + r * Math.sin(a + x * .5));
+        if(t >= 0) o += `<circle cx="${r1(xb)}" cy="${r1(yb)}" r="${r1(3.3 - 1 * larut)}" fill="${larut > .5 ? U : warnaButir}" stroke="${larut > .5 ? 'none' : '#8b93a6'}" stroke-width=".8"/>`;
+      }
+      o += gambar('gelas', 7, 88, 134, 146) + `<path d="M59 62C59 82 108 68 108 96" fill="none" stroke="${SAMAR}" stroke-width="2.6"/><path d="M108 94V196" stroke="#5b6374" stroke-width="5" stroke-linecap="round"/><path d="M108 96V194" stroke="#dfe4ec" stroke-width="2" stroke-linecap="round"/>` + layarTermo(14, 4, T);
+      if(t >= 1) o += panahKalor(X, Y, 25, kalor() / 12 * Math.min(1, x - 1), [180, 90, 270, 0], 20);
+      o += kecil(148, 20, 'perubahan suhu (°C)', 'start') + `<path d="M${NOL} 32V222" stroke="var(--ink)" stroke-width="1.6"/>`;
+      ZAT.forEach(([n], i) => {
+        const y = 38 + i * 38, c = catatan[i]; if(i === zat) o += `<rect x="142" y="${y - 3}" width="216" height="36" rx="8" fill="${U}" fill-opacity=".1"/>`;
+        o += teks(148, y + 14, n, 'style="text-anchor:start"') + (c ? kecil(148, y + 29, c[0] + ' g', 'start') : '');
+        if(!c) o += kecil(NOL + 14, y + 20, '?'); else { const w = c[1] * SKALA; o += `<rect x="${r1(Math.min(NOL, NOL + w))}" y="${y + 4}" width="${r1(Math.abs(w))}" height="22" rx="3" fill="${w > 0 ? J : D}"/>` + kecil(w > 0 ? NOL + w + 5 : NOL + 6, y + 20, tanda(c[1]), 'start', 'var(--ink)'); }
+      });
+      o += `<path d="M${NOL} 32V222" stroke="var(--ink)" stroke-width="1.6"/>`; s.innerHTML = o;
+      const [, nama] = ZAT[zat], q = kalor();
+      if(t < 0) kata(`Isinya 100 g air bersuhu 28 °C. Zat di dalam <b>lingkaran ungu</b> nanti adalah sistemnya.`); else if(t < 3.4) kata(`${m.v} g ${nama} sedang larut\u00a0…`);
+      else kata(q > 0 ? `${m.v} g ${nama} <b>melepas</b> ${tulis(q, 1)} kJ kalor ke airnya. Airnya menjadi lebih panas.` : `${m.v} g ${nama} <b>menyerap</b> ${tulis(-q, 1)} kJ kalor dari airnya. ${dTkecil() ? 'Perubahannya hampir tidak terasa.' : 'Airnya menjadi lebih dingin.'}`, 'ok');
+    }
+    const dTkecil = () => Math.abs(ubah()) < 2.5;
+    function mulai(){ henti(); t = 0; henti = gerakkan(3.4, q => { t = q; segar(); }, () => { t = 3.4; catatan[zat] = [m.v, ubah()]; segar(); lapor(isi, {dT: ubah(), dingin: Object.values(catatan).filter(c => c[1] < 0).length}); }); }
+    function ulang(){ henti(); t = -1; segar(); }
+    tanda5(0); segar();
+  });
+  misi('larut', {panas: k => k.dT > 20, dingin: k => k.dingin >= 2, beku: k => k.dT < -10});
 })();

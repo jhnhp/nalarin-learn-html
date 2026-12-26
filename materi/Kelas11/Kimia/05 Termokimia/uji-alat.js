@@ -3,4 +3,7 @@ module.exports = {
   'sistem-lingkungan-entalpi': {
     botol: `const pilih = (a, b) => $$('.segmen')[a].children[b].click(), coba = async (t, k) => { tombol('Masukkan soda kue'); await tunggu(7000); await harap(t, k); }; await coba('mulut terbuka', 'ringan'); pilih(0, 1); await coba('ditutup rapat', 'hangat'); pilih(1, 1); await coba('termos ideal', 'diam');`,
   },
+  'reaksi-eksoterm-dan-endoterm': {
+    larut: `const pilih = i => $$('.segmen')[0].children[i].click(), coba = async (t, k) => { tombol('Larutkan'); await tunggu(4000); await harap(t, k); }; pilih(1); await coba('melepas', 'panas'); pilih(4); tombol('Larutkan'); await tunggu(4000); geser(0, 15); pilih(3); await coba('menyerap', 'beku'); await harap('menyerap', 'dingin');`,
+  },
 };

@@ -3,7 +3,7 @@ import os
 from kit import *
 from kit_sma import kaca_jernih, nyala_bahan, kepulan, cairan
 from adegan_f11_kalor import tulis, _baja, _bejana, _dinding_ubin, _termo_digital
-from adegan_gerak import cakram, cincin, kapsul, profil
+from adegan_gerak import cakram, cincin, kapsul, profil, orang, DIAM
 from adegan_hijau import _cahaya_gambar, cincin_datar
 from adegan_kesebangunan import lempeng, lingkar
 from adegan_kuadrat import _dalam, _siang
@@ -61,3 +61,43 @@ def k11t_labu_termos():
 def k11t_sumbat():
     """Sumbat karet, 40 x 40; bagian bawahnya selebar 22 dan masuk ke leher wadah mulai y 16."""
     bubut([(0, -1.9), (.95, -1.9), (1.08, -1.75), (1.22, .3), (1.6, .35), (1.72, .5), (1.72, 1.55), (1.55, 1.75), (0, 1.75)], mat('karet sumbat', '#4a4f5c', .65, lapis=.15), seg=64); return _gambar_alat(4, 8)
+
+# ---------- pelajaran 2: reaksi eksotermik dan endotermik ----------
+def _orang_proyek(x, y, z, s=.17, arah=0, rompi='#f08a24', helm='#f5c531', sikap=None):
+    """Pekerja mainan berhelm setinggi kira-kira 5,6 s; telapak kakinya di z."""
+    with Kumpul() as g:
+        q = sikap or DIAM; orang(q, baju=rompi, celana='#34435e'); a, b = q['leher']; m = mat('helm' + helm, helm, .3, lapis=.7); bola(.7, (a, 0, b + .98), m, (1, 1, .72)); bola(.78, (a + .12, 0, b + .9), m, (1.12, 1, .1))
+    return induk(g.isi, (x, y, z + 2.38 * s), (0, 0, arah), s)
+def _pipa_kelok(x, y, z, u, v, n=6, r=.055, dingin='#2f7fd0', panas='#e8702a'):
+    """Pipa pendingin berkelok di atas balok beton: airnya masuk dingin (biru) dan keluar hangat (jingga)."""
+    P = []
+    for i in range(n):
+        q = x - u / 2 + u * i / (n - 1); s = 1 if i % 2 else -1; P += [(q, y + s * v / 2, z), (q, y - s * v / 2, z)] if i % 2 == 0 else [(q, y + v / 2 * s * 1, z), (q, y - v / 2, z)]
+    P = [(x - u / 2 + u * i / (n - 1), y + (v / 2 if (i + k) % 2 else -v / 2), z) for i in range(n) for k in (0, 1)]
+    for i in range(len(P) - 1): m = mat(f'pipa dingin {i}', campur(dingin, panas, i / (len(P) - 2)), .3, lapis=.6); antara(P[i], P[i + 1], r, m); bola(r * 1.12, P[i + 1], m, seg=20)
+    return P
+def k11t_beton():
+    """Bendungan yang sedang dicor di ngarai: tiang-tiang balok beton berbeda tinggi, dan pipa air dingin berkelok di atasnya."""
+    a = random.Random(11); L = .62; W = 2.5; b = [mat(f'beton balok {i}', w, .92, benjol=.35, frek=7, ragam=.35, gelap=g, frek2=1.1) for i, (w, g) in enumerate((('#cfcbc0', '#aaa597'), ('#c4c0b5', '#9f9a8d'), ('#d8d4ca', '#b5b0a3')))]; p = kayu('papan cetakan', '#d6a463', '#a4713a', 1, 'X'); baja = _baja('#8f98a6', .35)
+    tinggi = {0: (4, 6, 3, 5, 4), 1: (7, 8, 6, 8, 7), 2: (10, 9, 10, 9, 10)}; puncak = {}
+    for j, H in tinggi.items():
+        for i, n in enumerate(H):
+            x, y = (i - 2) * (W + .05), j * (W + .05); puncak[i, j] = n * L
+            for k in range(n): kubus((W, W, L - .015), (x, y, L * (k + .5)), a.choice(b), .035)
+            if j == 0 or tinggi[j - 1][i] < n:   # ujung pipa yang tertanam di setiap lapis
+                for k in range(tinggi[j - 1][i] if j else 0, n - 1): [antara((x + d, y - W / 2 - .13, L * (k + 1)), (x + d, y - W / 2 + .1, L * (k + 1)), .06, mat('ujung pipa' + w, w, .3, lapis=.6)) for d, w in ((-.85, '#2f7fd0'), (.85, '#e8702a'))]
+            if (i, j) in ((0, 0), (2, 0), (4, 0), (1, 1), (3, 1), (2, 1), (0, 1)): _pipa_kelok(x, y, n * L + .06, 1.95, 1.75, 6)
+    x, y, z = W + .05, 0, puncak[3, 0]   # balok yang sedang dicor: papan cetakan dan beton basah
+    [kubus((W + .12, .09, .75), (x, y + s * (W / 2 + .05), z + .3), p, .02) for s in (-1, 1)]; [kubus((.09, W + .1, .75), (x + s * (W / 2 + .05), y, z + .3), p, .02) for s in (-1, 1)]; lembar(lambda u, v: (x - W / 2 + W * u, y - W / 2 + W * v, z + .42 + .16 * noise.noise(Vector((u * 5, v * 5, 1))) + .34 * math.exp(-((u - .5) ** 2 + (v - .5) ** 2) * 14)), 50, 50, mat('beton basah', '#9b978c', .45, benjol=.6, frek=9, lapis=.3))
+    m = _baja('#d8a22e', .4); bubut([(.3, 0), (.34, 0), (.85, .9), (.88, 2.0), (.8, 2.0), (.78, .95), (.28, .05)], m, (x, y, z + 2.5)); pipa([(x, y, z + 2.55), (x + .02, y, z + 1.6), (x, y, z + .75)], .2, mat('beton basah', '#9b978c', .45)); [antara((x + .84 * cos(q), y + .84 * sin(q), z + 4.45), (x, y, z + 6.4), .035, baja) for q in (.5, 2.1, 3.7, 5.3)]; cakram(x, y, z + 6.6, .3, .3, mat('kait derek', '#2f3440', .5), .05); antara((x, y, z + 6.7), (x, y, 30), .045, baja)
+    for (i, j), d, w, q in (((2, 0), (.7, -.7), '#f08a24', 2.6), ((3, 1), (-.5, -.8), '#2f7fc4', .4), ((0, 0), (-.6, .5), '#f08a24', .3), ((1, 1), (.75, -.6), '#d9493a', 3.0), ((1, 2), (.2, -.7), '#f08a24', -1.2)): _orang_proyek((i - 2) * (W + .05) + d[0], j * (W + .05) + d[1], puncak[i, j] + .02, .2, q, w)
+    # ngarai
+    t = lapisan('tebing ngarai', [(0, '#7c4a32'), (.22, '#a9694a'), (.4, '#8f5539'), (.6, '#c08561'), (.8, '#a26a4b'), (1, '#c99a78')], -1, 13, .5, .35, .95, .8)
+    for s in (-1, 1):
+        tepi = lambda y: 7.0 + 1.1 * noise.noise(Vector((y * .22, 3, s * 5))) + .5 * noise.noise(Vector((y * .9, 7, s)))
+        lembar(lambda u, v: (s * (tepi(-12 + 60 * u) + 3.0 * v * v - .9 * noise.noise(Vector((u * 30, v * 7, 2 * s))) + .5 * noise.noise(Vector((u * 80, v * 22, 5)))), -12 + 60 * u, -.4 + 15 * v), 320, 110, t); lembar(lambda u, v: (s * (tepi(-12 + 60 * u) + 3.0 + 40 * v), -12 + 60 * u, 14.6 + 1.0 * noise.noise(Vector((u * 12, v * 6, 2)))), 80, 40, t)
+    lembar(lambda u, v: (-16 + 32 * u, -16 + 24 * v, .18 * noise.noise(Vector((u * 9, v * 8, 3))) - .1), 140, 110, mat('dasar ngarai', '#b58a66', .95, benjol=.8, frek=6, ragam=.5, gelap='#86603f')); [bola(a.uniform(.12, .42), (a.uniform(-6.5, 6.5), a.uniform(-5.5, -1.9), .05), mat('batu ngarai', '#a9745a', .95, benjol=.6, frek=4), (1.2, 1, .7), 24, goyang=.2) for _ in range(26)]
+    langit([(-1, '#b99a78'), (-.05, '#e8e6da'), (.1, '#a9d2f2'), (1, '#4f97dd')], .8); matahari((.22, .8, -.74), 3.6, '#ffe6bd', 2); kamera((-1.5, -17.5, 9.6), (.35, 0, 3.55), 37); return dict(terang=.05)
+def k11t_termo():
+    """Termometer digital dari depan, 90 x 56: layarnya kosong (x 9-81, y 9-37), kabelnya keluar dari (45, 53)."""
+    b = mat('badan termo alat', '#2f6fb5', .4, lapis=.6); kubus((8.8, 1.2, 5.0), (0, 0, .3), b, .5); kubus((7.5, .2, 3.1), (0, -.62, .55), mat('bingkai termo', '#1d2430', .4), .12); kubus((7.1, .2, 2.7), (0, -.7, .55), mat('layar termo alat', '#d3e6c9', .35, lapis=.6), .1); [kubus((.9, .2, .42), (x, -.62, -1.6), mat('tombol termo alat', '#f2f4f8', .5), .1) for x in (-2, 0, 2)]; silinder(.32, 1.0, (0, 0, -2.7), mat('leher termo', '#1d2430', .5), .08); return _gambar_alat(9)
