@@ -44,15 +44,15 @@ Tekanan di belakang lebih besar daripada di depan. Selisih itulah yang mempercep
 :::
 
 :::rumus Persamaan Bernoulli
-$$P + \frac{1}{2}\rho v^2 + \rho g h = \text{tetap}$$
+$$p + \frac{1}{2}\rho v^2 + \rho g h = \text{tetap}$$
 
-$P$ tekanan, $\frac{1}{2}\rho v^2$ energi gerak, dan $\rho g h$ energi ketinggian. Semuanya dihitung untuk tiap m³ fluida ideal.
+$p$ tekanan, $\frac{1}{2}\rho v^2$ energi gerak, dan $\rho g h$ energi ketinggian. Semuanya dihitung untuk tiap m³ fluida ideal.
 :::
 
 :::info Dari mana rumusnya?
 Selisih tekanan melakukan usaha pada air bervolume $V$. Usaha itu menjadi energi gerak dan energi ketinggian:
 
-$$(P_1 - P_2)V = \frac{1}{2}\rho V (v_2^2 - v_1^2) + \rho V g (h_2 - h_1)$$
+$$(p_1 - p_2)V = \frac{1}{2}\rho V (v_2^2 - v_1^2) + \rho V g (h_2 - h_1)$$
 
 Bagi semuanya dengan $V$, lalu kumpulkan yang bernomor sama.
 :::
@@ -62,7 +62,7 @@ Air mengalir 3 m/s dengan tekanan 150 kPa, lalu masuk ke bagian sempit dan menja
 
 1. Pipanya mendatar, jadi $\rho g h$ tidak berubah.
 2. $\frac{1}{2}\rho (v_2^2 - v_1^2) = \frac{1}{2} \times 1000 \times (25 - 9) = 8000$ Pa $= 8$ kPa.
-3. Airnya makin cepat, jadi tekanannya turun: $P_2 = 150 - 8 = 142$ kPa.
+3. Airnya makin cepat, jadi tekanannya turun: $p_2 = 150 - 8 = 142$ kPa.
 
 Jawaban: 142 kPa
 :::
@@ -71,7 +71,7 @@ Jawaban: 142 kPa
 ### Naik ke lantai atas
 Air bertekanan 200 kPa naik 5 m lewat pipa yang luasnya tetap. Berapa tekanannya di atas?
 1. Luasnya tetap, jadi lajunya tetap.
-2. $\rho g h = 1000 \times 10 \times 5 = 50000$ Pa $= 50$ kPa, dan $P_2 = 200 - 50 = 150$ kPa.
+2. $\rho g h = 1000 \times 10 \times 5 = 50000$ Pa $= 50$ kPa, dan $p_2 = 200 - 50 = 150$ kPa.
 ### Pipa mendatar yang menyempit
 Air bertekanan 100 kPa mengalir 1 m/s, lalu menjadi 5 m/s.
 1. $\frac{1}{2} \times 1000 \times (25 - 1) =$ [[12000]] Pa, atau 12 kPa.
