@@ -61,8 +61,8 @@ Kalau yang diukur volume gas, satuan lajunya mL/⁠s. Kalau massanya, g/⁠menit
 :::bertahap
 ### Pereaksi berkurang
 Konsentrasi suatu pereaksi turun dari 0,80 M menjadi 0,50 M dalam 20 detik. Berapa laju rata-ratanya?
-1. Perubahannya: $0,50 - 0,80 = -0,30$ M.
-2. Lajunya: $r = -\dfrac{-0,30}{20} = 0,015$ M/⁠s.
+1. Perubahannya $0,50 - 0,80$, yaitu −0,30 M.
+2. $r = -\dfrac{-0,30}{20} = 0,015$ M/⁠s.
 ### Produk bertambah
 Konsentrasi suatu produk naik dari 0 menjadi 0,24 M dalam 2 menit. Berapa laju rata-ratanya dalam M/⁠s?
 1. Waktunya dalam detik: $2 \times 60 =$ [[120]].
@@ -76,13 +76,13 @@ satuan: mL/⁠s
 keliru: 1,93 | Itu 58 : 30. Volume di awal selangnya belum dikurangkan.
 keliru: 2,9 | Itu 58 : 20. Volume di awal selangnya belum dikurangkan.
 keliru: 30 | Itu pertambahan volumenya. Bagi lagi dengan waktunya.
-bahas: Volumenya bertambah $58 - 28 = 30$ mL dalam $30 - 10 = 20$ detik. Lajunya $30 : 20 = 1,5$ mL/⁠s.
+bahas: Dalam 20 detik, volumenya bertambah $58 - 28 = 30$ mL. Lajunya $30 : 20 = 1,5$ mL/⁠s.
 :::
 
 :::jebakan
 ### Sampai kapan waktunya dihitung?
-salah: $37 : 210 \approx 0,18$ mL/⁠s
-benar: $37 : 150 \approx 0,25$ mL/⁠s
+salah: $37 : 210 \approx 0,18$ mL/⁠s
+benar: $37 : 150 \approx 0,25$ mL/⁠s
 Di percobaan seng tadi, gasnya sudah berhenti bertambah di detik ke-⁠150. Buku membaginya dengan 210 detik, padahal selama 60 detik terakhir tidak ada reaksi lagi.
 :::
 
@@ -120,7 +120,7 @@ Gas yang tertampung 12 mL di detik ke-⁠20 dan 30 mL di detik ke-⁠50. Laju 
 - [x] 0,6 mL/⁠s
 
 Petunjuk: Hitung dulu pertambahan volumenya, lalu lamanya.
-Pembahasan: Gasnya bertambah $30 - 12 = 18$ mL dalam 30 detik. Lajunya $18 : 30 = 0,6$ mL/⁠s.
+Pembahasan: Gasnya bertambah $30 - 12 = 18$ mL dalam 30 detik. Lajunya $18 : 30 = 0,6$ mL/⁠s.
 :::
 
 :::cek

@@ -14,4 +14,8 @@ module.exports = {
   'laju-dan-koefisien': {
     kotak: `akar.scrollIntoView(); tombol('Mulai'); for(let i = 0; i < 40 && !/habis bersamaan/.test(akar.textContent); i++) await tunggu(500); await harap('habis', 'habis'); geser(0, 5); await harap('10 NH3', 'sepuluh'); tombol('2 reaksi'); geser(0, 1); await harap('6 H2', 'enam');`,
   },
+  'faktor-konsentrasi-dan-luas-permukaan': {
+    silang: `for(const [v, teks] of [[2, '60'], [4, '30'], [6, '20']]){ geser(0, v); tombol('Tuang'); for(let i = 0; i < 30 && $$('.angka b')[0].textContent !== teks; i++) await tunggu(400); } await harap('tiga konsentrasi', 'tiga', 'dua', 'cepat');`,
+    sesak: `for(const v of [10, 20, 40]){ geser(0, v); tombol('Hitung'); await tunggu(1000); for(let i = 0; i < 30 && /Menghitung/.test(akar.textContent); i++) await tunggu(500); } await harap('10, 20, 40', 'dua', 'banyak');`,
+  },
 };

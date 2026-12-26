@@ -25,7 +25,7 @@ Amonia dibuat dengan reaksi $\mathrm{N_2 + 3H_2 \rightarrow 2NH_3}$. Kalau 2 mo
 - 3 molekul
 - * 6 molekul
 terbukti: Setiap satu $\mathrm{N_2}$ memerlukan tiga $\mathrm{H_2}$. Buktikan di kotak reaksi di bawah.
-meleset: Setiap satu $\mathrm{N_2}$ memerlukan tiga $\mathrm{H_2}$, jadi $2 \times 3 = 6$ molekul. Buktikan di bawah.
+meleset: Setiap satu $\mathrm{N_2}$ memerlukan tiga $\mathrm{H_2}$, jadi $2 \times 3 = 6$ molekul. Buktikan di bawah.
 :::
 
 ## Simulasi | Kotak reaksi amonia
@@ -51,8 +51,8 @@ $a$ dan $b$ adalah koefisien zat A dan zat B. Zat dengan koefisien dua kali lebi
 :::bertahap
 ### Dari pereaksi ke produk
 Dinitrogen pentaoksida terurai: $\mathrm{2N_2O_5 \rightarrow 4NO_2 + O_2}$. $\mathrm{N_2O_5}$ berkurang dengan laju 0,012 M/⁠s. Berapa laju terbentuknya $\mathrm{NO_2}$ dan $\mathrm{O_2}$?
-1. Laju $\mathrm{NO_2}$: $\dfrac{4}{2} \times 0,012 = 0,024$ M/⁠s.
-2. Laju $\mathrm{O_2}$: $\dfrac{1}{2} \times 0,012 = 0,006$ M/⁠s.
+1. Laju $\mathrm{NO_2}$: $\dfrac{4}{2} \times 0,012 = 0,024$ M/⁠s.
+2. Laju $\mathrm{O_2}$: $\dfrac{1}{2} \times 0,012 = 0,006$ M/⁠s.
 ### Dari produk ke pereaksi
 Propana terbakar: $\mathrm{C_3H_8 + 5O_2 \rightarrow 3CO_2 + 4H_2O}$. $\mathrm{CO_2}$ terbentuk dengan laju 0,09 M/⁠s. Berapa laju berkurangnya $\mathrm{O_2}$?
 1. Koefisien $\mathrm{O_2}$ [[5]], koefisien $\mathrm{CO_2}$ [[3]].
@@ -64,7 +64,7 @@ satuan: M/⁠s
 keliru: 0,002 | Itu laju berkurangnya $\mathrm{NO_2}$. Lihat koefisien $\mathrm{O_2}$.
 keliru: 0,003 | Molnya belum dibagi volume wadah.
 keliru: 0,006 | Itu perubahan mol tiap detik. Bagi volume wadah, lalu lihat koefisiennya.
-bahas: Konsentrasi $\mathrm{NO_2}$ turun dari $0,90 : 3 = 0,30$ M menjadi $0,60 : 3 = 0,20$ M. Laju berkurangnya $0,10 : 50 = 0,002$ M/⁠s. Koefisien $\mathrm{O_2}$ setengahnya, jadi 0,001 M/⁠s.
+bahas: Molnya dibagi 3 L, jadi $[\mathrm{NO_2}]$ turun dari 0,30 M menjadi 0,20 M. Dalam 50 detik, lajunya $0,10 : 50$, yaitu 0,002 M/⁠s. Koefisien $\mathrm{O_2}$ setengahnya, jadi 0,001 M/⁠s.
 :::
 
 :::jebakan
@@ -112,7 +112,7 @@ Metana terbakar: $\mathrm{CH_4 + 2O_2 \rightarrow CO_2 + 2H_2O}$. $\mathrm{CH_4}
 - [ ] 0,15 M/⁠s
 
 Petunjuk: Satu $\mathrm{CH_4}$ memakai berapa $\mathrm{O_2}$?
-Pembahasan: Koefisien $\mathrm{O_2}$ dua kali koefisien $\mathrm{CH_4}$. Lajunya $2 \times 0,05 = 0,10$ M/⁠s.
+Pembahasan: Koefisien $\mathrm{O_2}$ dua kali koefisien $\mathrm{CH_4}$. Lajunya $2 \times 0,05 = 0,10$ M/⁠s.
 :::
 
 :::cek
@@ -124,5 +124,5 @@ Dalam wadah 5 L, suatu gas berkurang dari 2,0 mol menjadi 1,0 mol selama 100 de
 - [x] 0,002 M/⁠s
 
 Petunjuk: Ubah mol menjadi konsentrasi lebih dulu.
-Pembahasan: Konsentrasinya turun dari 0,4 M menjadi 0,2 M dalam 100 detik. Lajunya $0,2 : 100 = 0,002$ M/⁠s.
+Pembahasan: Lajunya $0,2 : 100$, yaitu 0,002 M/⁠s, karena konsentrasinya turun dari 0,4 M menjadi 0,2 M.
 :::

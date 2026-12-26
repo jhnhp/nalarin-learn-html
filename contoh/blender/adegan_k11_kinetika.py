@@ -124,3 +124,20 @@ def k11l_bengkel():
     kubus((3.4, 1.0, .16), (6.3, 3.6, 5.7), kayu('papan alat', '#c08a55', '#8a5a34', 1), .03); [silinder(.3, .62, (5.4 + .8 * i, 3.6, 5.79), mat('kaleng' + str(i), w, .35, lapis=.5), .03) for i, w in enumerate(('#d9483b', '#f0b429', '#3a7fc4'))]
     langit([(-1, '#b9b2a4'), (0, '#ffffff'), (1, '#e6eef8')], .55); matahari((.5, .75, -.75), 2.6, '#ffedd0', 3); lampu((-8, -8, 9), 420, 5, '#e8f0ff', (-3, 2, 3))
     kamera((-.3, -15.8, 5.0), (-.45, 1.4, 3.2), 33.5); return dict(terang=.05)
+
+# ---------- pelajaran 5: pengaruh konsentrasi ----------
+def _lidah_api(p, s=1.0, nama='lidah', miring=0):
+    """Satu lidah api kecil yang pangkalnya di p."""
+    luar, dalam, biru = nyala_bahan(nama + ' luar', '#ff9a1f', 5, .8, 1.2, True, '#ffd24a'), nyala_bahan(nama + ' dalam', '#ffe9a8', 9, .85, 1.3), nyala_bahan(nama + ' biru', '#4f7dff', 3, .6, 1.2); p = Vector(p)
+    for m, r, h, z0 in ((luar, .5, 2.35, -.4), (dalam, .29, 1.5, -.28), (biru, .4, .6, -.45)): bubut([(s * r * sin(pi * u ** .55) ** .85, s * h * u) for u in [i / 24 for i in range(25)]], m, p + Vector((0, 0, s * z0)), seg=40, rot=(0, miring, 0), sudut=0).visible_shadow = False
+def k11l_bara():
+    """Dua stoples kaca. Di stoples udara lidi hanya membara, di stoples oksigen lidi menyala terang."""
+    g = kaca_jernih('kaca stoples', '#8fb7cf', .9, .04, 2.0); tepi = mat('tepi stoples', '#cfe0ea', .1, lapis=1, alfa=.55); a = random.Random(4)
+    for x, isi, api in ((-3.3, 'udara', 0), (3.3, 'oksigen', 1)):
+        wadah(1.75, 4.3, .09, g, (x, 0, .04), bulat=.4); [pipa([(x + r * cos(2 * pi * i / 24), r * sin(2 * pi * i / 24), z) for i in range(24)], t, tepi, siklik=True) for r, t, z in ((1.72, .07, 4.32), (1.5, .05, .1))]
+        k = kubus((1.95, .05, .74), (x - .1, -1.82, 1.0), mat('label stoples', '#f7f1e2', .8), .01, (0, 0, .0)); tulis(isi, .5, (x - .1, -1.86, 1.0), '#2b3a55')
+        for i in range(5 if not api else 24): _oksigen((x + a.uniform(-1.1, 1.1), a.uniform(-.7, .9), a.uniform(1.7 if i % 2 else .5, 3.9)), .115, a) if abs(i) else None
+        p, q = Vector((x + 1.75, .1, 6.3)), Vector((x - .05, -.1, 2.35)); lidi = kayu('lidi', '#d9b074', '#b98a4d', 2, 'Z', .7, 0); antara(p, q, .085, lidi); d = (q - p).normalized(); antara(q - d * .55, q + d * .02, .087, mat('arang lidi', '#1d1613', .95), .07)
+        b = bola(.12, q, pijar('bara' + str(api), '#ff5a1e', 9 if not api else 14), (1, 1, 1.4)); b.rotation_euler = d.to_track_quat('Z', 'Y').to_euler(); titik(q + Vector((0, -.35, .1)), 30 if not api else 460, '#ff7a35' if not api else '#ffb455', .15)
+        if api: _lidah_api(q + Vector((.02, 0, .2)), .82, 'api oksigen')
+    _meja('#6d4a30', '#432c1c'); layar('#2b3b4a', 40, 9, 20, 3, -.2, mat('dinding stoples', '#2f4250', .95)); langit([(-1, '#1c2430'), (0, '#5c6c7e'), (1, '#a8bdd6')], .5); lampu((-7, -7, 8), 520, 3.5, '#dbe6ff', (-1, 0, 2)); lampu((6, 7, 8), 420, 3, '#cfe4ff', (0, 0, 2)); kamera((0, -14.6, 4.4), (0, 0, 2.95), 37); return dict(terang=.25)

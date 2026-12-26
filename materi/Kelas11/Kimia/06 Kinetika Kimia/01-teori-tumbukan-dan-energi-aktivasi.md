@@ -10,7 +10,7 @@ skrip: kinetika
 
 ![Buku terbuka di meja. Pasangan bola merah yang menggambarkan molekul oksigen beterbangan di atas halamannya](gambar/buku-oksigen.webp)
 
-Kertas terbakar kalau bereaksi dengan oksigen. Padahal setiap detik, tiap cm² halaman buku ditabrak sekitar $6 \times 10^{22}$ molekul oksigen dari udara.
+Kertas terbakar kalau bereaksi dengan oksigen. Padahal setiap detik, tiap cm² halaman buku ditabrak sekitar $6 \times 10^{22}$ molekul oksigen dari udara.
 
 :::tanya
 Tabrakannya sebanyak itu. Mengapa bukumu tidak terbakar?
@@ -94,7 +94,7 @@ Di sebuah wadah terjadi 8 juta tumbukan setiap detik, dan 1 dari 20.000 tumbuka
 - [ ] 8 juta
 
 Petunjuk: Hanya tumbukan efektif yang menghasilkan reaksi.
-Pembahasan: $\frac{8.000.000}{20.000} = 400$ reaksi setiap detik. Sisanya memantul.
+Pembahasan: $\frac{8.000.000}{20.000} = 400$ reaksi setiap detik. Sisanya memantul.
 :::
 
 :::cek

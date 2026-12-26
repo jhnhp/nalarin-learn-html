@@ -1,5 +1,5 @@
 /* Alat bab Kinetika Kimia. Bendanya render Blender, adegannya di contoh/blender/adegan_k11_kinetika.py.
-   Pelajaran 1-4: tumbuk, pilah, lintas, ukur, suntik, kotak.
+   Pelajaran 1-5: tumbuk, pilah, lintas, ukur, suntik, kotak, silang, sesak.
    Warna: biru pereaksi, jingga produk, ungu energi aktivasi, hijau katalis. Warna atom sama di semua bab Kimia 11. */
 (() => {
   const {el, tulis, buat, lapor, misi, bidang, geser, segmen, hasil, gerakkan, panahTepi} = Alat;
@@ -28,6 +28,8 @@
   const mulus = (X, Y) => { const n = X.length - 1, d = X.slice(1).map((x, i) => (Y[i + 1] - Y[i]) / (x - X[i])), m = X.map((_, i) => !i ? d[0] : i === n ? d[n - 1] : d[i - 1] * d[i] <= 0 ? 0 : 2 * d[i - 1] * d[i] / (d[i - 1] + d[i])); return x => { if(x <= X[0]) return Y[0]; if(x >= X[n]) return Y[n]; let i = 0; while(x > X[i + 1]) i++; const h = X[i + 1] - X[i], u = (x - X[i]) / h; return Y[i] * (1 + 2 * u) * (1 - u) ** 2 + h * m[i] * u * (1 - u) ** 2 + Y[i + 1] * u * u * (3 - 2 * u) + h * m[i + 1] * u * u * (u - 1); }; };
   // gerak terus-menerus selama alatnya tampak di layar; satu gambar diam kalau siswa memilih mengurangi gerak
   const hidup = (s, fn) => { let n = 0, awal; if(matchMedia('(prefers-reduced-motion: reduce)').matches) return fn(.3); const detak = kini => { awal ??= kini; fn((kini - awal) / 1000); n = requestAnimationFrame(detak); }; new IntersectionObserver(([e]) => { cancelAnimationFrame(n); if(e.isIntersecting) n = requestAnimationFrame(detak); }).observe(s); };
+  // jam sukat berpusat di (x, y); jarumnya berputar sekali tiap 60 detik
+  const arloji = (x, y, t) => `<circle cx="${x}" cy="${y}" r="27" fill="var(--surface)" stroke="var(--ink)" stroke-width="3"/><rect x="${x - 4.5}" y="${y - 35}" width="9" height="7" rx="2" fill="var(--ink)"/>${[...Array(12)].map((_, i) => `<path d="M${x} ${y - 23}v${i % 3 ? 3 : 6}" stroke="${SAMAR}" stroke-width="1.6" transform="rotate(${30 * i} ${x} ${y})"/>`).join('')}<path d="M${x} ${y + 6}V${y - 19}" stroke="${U}" stroke-width="3" stroke-linecap="round" transform="rotate(${r1(6 * t)} ${x} ${y})"/><circle cx="${x}" cy="${y}" r="3.4" fill="${U}"/>`;
   // labu Erlenmeyer: pusat dasarnya di (x, y), h tinggi cairannya, isi digambar di dalam cairan
   const lebarLabu = h => h < 8 ? 33 + h * .75 : Math.max(11, 39 - (h - 8) * .5);
   const labu = (x, y, h, cair, isi = '') => {
@@ -164,7 +166,7 @@
       atas.innerHTML = `<path d="M70 60V34Q70 25 79 25H146" fill="none" stroke="${SAMAR}" stroke-width="7"/><path d="M70 60V34Q70 25 79 25H146" fill="none" stroke="var(--surface)" stroke-width="3.6"/><path d="M60 53h20l-3 15h-14z" fill="#8a4b3c" stroke="#5e3026" stroke-width="1"/>` +
         `<rect x="150" y="10" width="${r1(x - 150)}" height="30" fill="${J}" opacity=".26"/>${v > 9 ? teks((150 + x) / 2, 30, 'H₂', warna(J, 'stroke-width:3')) : ''}<rect x="${r1(x + 7)}" y="21" width="104" height="8" fill="#c3cad6" stroke="#7d8798"/><rect x="${r1(x + 108)}" y="9" width="7" height="32" rx="3" fill="#7d8798"/><rect x="${r1(x)}" y="11" width="9" height="28" rx="2.5" fill="#39424f"/>` +
         `<rect x="142" y="20" width="9" height="10" fill="none" stroke="${SAMAR}" stroke-width="1.6"/><rect x="150" y="9" width="114" height="32" rx="4" fill="none" stroke="${SAMAR}" stroke-width="2.2"/><path d="M154 14H258" stroke="#fff" stroke-width="2.6" opacity=".5" stroke-linecap="round"/>${[0, 10, 20, 30, 40, 50].map(n => `<path d="M${X(n)} 41v${n % 20 ? 5 : 8}" stroke="${SAMAR}" stroke-width="1.6"/>` + (n % 20 ? '' : kecil(X(n), 63, n))).join('')}${kecil(268, 63, 'mL')}`;
-      atas.innerHTML += `<circle cx="196" cy="118" r="27" fill="var(--surface)" stroke="var(--ink)" stroke-width="3"/><rect x="191.500" y="83" width="9" height="7" rx="2" fill="var(--ink)"/>${[...Array(12)].map((_, i) => `<path d="M196 95v${i % 3 ? 3 : 6}" stroke="${SAMAR}" stroke-width="1.6" transform="rotate(${30 * i} 196 118)"/>`).join('')}<path d="M196 124V99" stroke="${U}" stroke-width="3" stroke-linecap="round" transform="rotate(${r1(6 * t)} 196 118)"/><circle cx="196" cy="118" r="3.4" fill="${U}"/>` + teks(236, 113, desimal(t, 0) + ' detik', warna('var(--ink)', 'text-anchor:start;font-size:17px')) + teks(236, 136, desimal(v, 0) + ' mL gas', warna(J, 'text-anchor:start;font-size:17px'));
+      atas.innerHTML += arloji(196, 118, t) + teks(236, 113, desimal(t, 0) + ' detik', warna('var(--ink)', 'text-anchor:start;font-size:17px')) + teks(236, 136, desimal(v, 0) + ' mL gas', warna(J, 'text-anchor:start;font-size:17px'));
       const P = [...Array(Math.max(2, Math.ceil(t / 3) + 1))].map((_, i, P) => t * i / (P.length - 1)); let o = ''; const u = a.v, w = b.v, dv = V(w) - V(u), dt = w - u;
       if(usai) o += [u, w].map(c => `<path d="M${g.X(c)} ${g.Y(V(c))}V${g.Y(0)}" stroke="${U}" stroke-width="1.6" stroke-dasharray="3 4"/>`).join('');
       if(t) o += jalur(g, P.map(p => [p, V(p)]), J); o += T.filter(c => c <= t + .01).map(c => bulat(g.X(c), g.Y(V(c)), J, 4.5)).join('');
@@ -212,4 +214,54 @@
     pilih(0); segar(); hidup(s, q => { if(!jalan) gerak(q); });
   });
   misi('kotak', {habis: k => k.habis, enam: k => k.c === 2 && k.t > 0, sepuluh: k => k.nh3 === 10});
+
+  /* ---------- 7. tanda silang yang tertutup belerang ---------- */
+  buat('silang', isi => {
+    const s = bidang(isi, 336, 'Gelas berisi larutan tiosulfat dilihat dari atas, di atas kertas bertanda silang. Di bawahnya grafik waktu sampai tanda silang hilang untuk setiap konsentrasi.'), g = grafik(46, 206, 296, 84, [0, .325, [.05, .1, .15, .2, .25, .3]], [0, 132, 40], 'konsentrasi tiosulfat (M)', 'waktu sampai silang hilang (detik)', v => tulis(v, 2));
+    const k = kendali(isi), c = geser(k, 'Tiosulfat', [1, 6, 1, 2], v => tulis(v * .05, 2) + ' M', () => { berhenti(); segar(); }), lama = n => 6 / (n * .05); let t = 0, jalan = false, henti = () => {}, D0 = {};
+    deret(isi, ['Tuang asam', tuang, 1], ['↺', () => { berhenti(); D0 = {}; segar(); }]); const angka = hasil(isi, ['Waktu (detik)', 'Laju, 1 : waktu (per\u00a0detik)']), kata = kabar(isi);
+    s.innerHTML = '<g></g>' + g.o + '<g></g>'; const [atas, titik] = s.querySelectorAll('g');
+    function segar(){
+      const T = lama(c.v), a = batas(t / T, 0, 1) ** 1.5, usai = t >= T, n = Object.keys(D0);
+      atas.innerHTML = `<rect x="17" y="13" width="152" height="152" rx="3" fill="#000" opacity=".16"/><rect x="14" y="8" width="152" height="152" rx="3" fill="#fdfdfb" stroke="#c9ced8"/><path d="M62 56L118 112M118 56L62 112" stroke="#14182c" stroke-width="10" stroke-linecap="round"/><circle cx="90" cy="84" r="62" fill="#bcd6ea" fill-opacity="${r1((.2 + .05 * c.v) * 100) / 100}"/><circle cx="90" cy="84" r="62" fill="#efe6bd" fill-opacity="${Math.round(a * 1000) / 1000}"/>` +
+        `<circle cx="90" cy="84" r="66" fill="none" stroke="#8da3b8" stroke-width="4"/><circle cx="90" cy="84" r="62" fill="none" stroke="#fff" stroke-width="1.6" opacity=".8"/><path d="M42 58A55 55 0 0 1 66 34" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".75"/>` + arloji(218, 62, t) + teks(256, 57, desimal(t, 0) + ' detik', warna('var(--ink)', 'text-anchor:start;font-size:17px')) + kecil(256, 77, usai ? 'silang hilang' : t ? 'makin keruh' : 'siap', 'start', usai ? J : SAMAR) + kecil(190, 128, 'gelas dilihat dari atas,', 'start') + kecil(190, 146, 'di atas kertas bersilang', 'start');
+      let o = ''; if(n.length > 2){ const P = [...Array(40)].map((_, i) => .05 + .27 * i / 39); o += jalur(g, P.map(x => [x, 6 / x]), D, 'stroke-dasharray="5 7" opacity=".55"'); } for(const i of n) o += bulat(g.X(i * .05), g.Y(D0[i]), D, 6) + teks(g.X(i * .05), g.Y(D0[i]) + (D0[i] > 100 ? 5 : -11), desimal(D0[i], 0), D0[i] > 100 ? 'dx="20"' : ''); titik.innerHTML = o;
+      angka(usai ? desimal(T, 0) : t ? '…' : '?', usai ? desimal(1 / T, 3) : t ? '…' : '?'); const lain = [c.v / 2, c.v * 2, c.v / 3, c.v * 3].find(x => D0[x]);
+      if(!t) kata('Asam membuat larutan tiosulfat pelan-pelan keruh oleh belerang. Tekan <b>Tuang asam</b>.'); else if(!usai) kata('Belerang mulai terbentuk. Tunggu sampai tanda silangnya tidak terlihat.');
+      else if(!lain) kata(`Tanda silang hilang setelah ${desimal(T, 0)} detik. Sekarang coba konsentrasi lain.`, 'ok');
+      else { const q = c.v / lain, [a1, b1] = q > 1 ? [c.v, lain] : [lain, c.v], f = a1 / b1; kata(`Konsentrasi ${tulis(a1 * .05, 2)} M itu ${f} kali ${tulis(b1 * .05, 2)} M, dan waktunya ${f === 2 ? 'setengahnya' : 'sepertiganya'}. Jadi lajunya <b>${f} kali</b>.`, 'ok'); }
+    }
+    function berhenti(){ henti(); jalan = false; t = 0; }
+    function tuang(){ if(jalan) return; berhenti(); jalan = true; const T = lama(c.v), L = T / 14; henti = gerakkan(L, q => { t = Math.max(.01, q / L * T); segar(); }, () => { jalan = false; t = T; D0[c.v] = T; segar(); lapor(isi, {n: Object.keys(D0).length, c: c.v}); }); }
+    segar();
+  });
+  misi('silang', {tiga: k => k.n > 2, dua: k => k.c === 4, cepat: k => k.c === 6});
+
+  /* ---------- 8. menghitung tumbukan di kotak yang makin sesak ---------- */
+  buat('sesak', isi => {
+    const s = bidang(isi, 334, 'Kotak berisi partikel A dan B yang bergerak dan bertumbukan. Di bawahnya grafik jumlah tumbukan A dan B terhadap jumlah partikel B.'), g = grafik(40, 208, 300, 80, [0, 44, 10], [0, 540, 100], 'jumlah partikel B', 'tumbukan A dan B dalam 8 detik'), R = 5.2, NA = 14, CEPAT = 185, LAMA = 8, ID = 'kilau-sesak', W = [11, 349, 11, 151];
+    const k = kendali(isi), b = geser(k, 'Partikel B', [5, 40, 5, 10], v => v, () => { berhenti(); isiKotak(); segar(); }); deret(isi, ['Hitung 8 detik', hitung, 1], ['↺', () => { berhenti(); D0 = {}; segar(); }]); const angka = hasil(isi, ['Partikel B', 'Tumbukan A dan B']), kata = kabar(isi);
+    let P = [], n = 0, jalan = false, sisa = 0, henti = () => {}, D0 = {}, kilat = [], akhir = 0, waktu = 0;
+    s.innerHTML = kilau(ID) + `<rect x="4" y="4" width="352" height="154" rx="12" fill="var(--surface-2)" stroke="${SAMAR}" stroke-width="1.6"/><g></g>` + g.o + '<g></g>'; const [kotak, titik] = s.querySelectorAll('g');
+    function isiKotak(){ const K = [...Array(55)].map((_, i) => [28 + 30.4 * (i % 11), 26 + 27 * Math.floor(i / 11)]); for(let i = K.length - 1; i; i--){ const j = Math.floor(Math.random() * (i + 1)); [K[i], K[j]] = [K[j], K[i]]; } P = [...Array(NA + b.v)].map((_, i) => { const q = 6.28 * Math.random(); return {x: K[i][0], y: K[i][1], u: CEPAT * Math.cos(q), v: CEPAT * Math.sin(q), a: i < NA}; }); }
+    function maju(dt){
+      const m = Math.max(1, Math.ceil(dt / .008)), h = dt / m;
+      for(let z = 0; z < m; z++){
+        for(const p of P){ p.x += p.u * h; p.y += p.v * h; if(p.x < W[0] && p.u < 0 || p.x > W[1] && p.u > 0) p.u *= -1; if(p.y < W[2] && p.v < 0 || p.y > W[3] && p.v > 0) p.v *= -1; }
+        for(let i = 0; i < P.length; i++) for(let j = i + 1; j < P.length; j++){ const p = P[i], q = P[j], x = q.x - p.x, y = q.y - p.y, d = x * x + y * y; if(d > 4 * R * R || !d) continue; const e = Math.sqrt(d), ux = x / e, uy = y / e, w = (p.u - q.u) * ux + (p.v - q.v) * uy; if(w <= 0) continue; p.u -= w * ux; p.v -= w * uy; q.u += w * ux; q.v += w * uy; if(p.a !== q.a){ if(jalan) n++; kilat.push([(p.x + q.x) / 2, (p.y + q.y) / 2, waktu + z * h]); } }
+      }
+      waktu += dt; kilat = kilat.filter(c => waktu - c[2] < .35);
+    }
+    function lukis(){ kotak.innerHTML = P.map(p => `<circle cx="${r1(p.x)}" cy="${r1(p.y)}" r="${R}" fill="${p.a ? D : '#eef1fb'}" stroke="${p.a ? 'none' : D}" stroke-width="1.6"/><circle cx="${r1(p.x)}" cy="${r1(p.y)}" r="${R}" fill="url(#${ID})"/>`).join('') + kilat.map(([x, y, t0]) => `<circle cx="${r1(x)}" cy="${r1(y)}" r="${r1(7 + 34 * (waktu - t0))}" fill="none" stroke="${J}" stroke-width="3" opacity="${r1(Math.max(0, 1 - 2.8 * (waktu - t0)))}"/>`).join(''); }
+    function segar(){
+      const K = Object.keys(D0).map(Number); let o = ''; if(K.length > 1){ const m = K.reduce((a, x) => a + D0[x] * x, 0) / K.reduce((a, x) => a + x * x, 0); o += jalur(g, [[0, 0], m * 44 > 540 ? [540 / m, 540] : [44, 44 * m]], J, 'stroke-dasharray="5 7" opacity=".55"'); } for(const x of K) o += bulat(g.X(x), g.Y(Math.min(540, D0[x])), J, 6); titik.innerHTML = o;
+      angka(b.v, jalan || D0[b.v] == null && !n ? jalan ? n : '?' : D0[b.v] ?? '?'); const lain = K.filter(x => x !== b.v).sort((p, q) => Math.abs(p - 10) - Math.abs(q - 10))[0];
+      if(jalan) kata(`Menghitung: <b>${n}</b> tumbukan. Lingkaran jingga menandai tumbukan A dan B.`); else if(D0[b.v] == null) kata('Partikel A biru, partikel B putih. Tekan <b>Hitung 8 detik</b>, lalu ubah jumlah B.');
+      else if(!lain) kata(`Ada ${D0[b.v]} tumbukan. Sekarang ubah jumlah partikel B, lalu hitung lagi.`, 'ok'); else { const f = D0[b.v] / Math.max(1, D0[lain]); kata(`B ${b.v > lain ? 'bertambah' : 'berkurang'} dari ${lain} menjadi ${b.v}, dan tumbukannya menjadi sekitar <b>${desimal(f, 1)} kali</b> semula.${Math.abs(f - b.v / lain) > .12 * b.v / lain ? ' Geraknya acak, jadi angkanya tidak selalu tepat.' : ''}`, 'ok'); }
+    }
+    function berhenti(){ henti(); jalan = false; n = 0; }
+    function hitung(){ if(jalan) return; berhenti(); jalan = true; let lalu = 0; henti = gerakkan(LAMA, t => { maju(t - lalu); lalu = t; lukis(); segar(); }, () => { jalan = false; D0[b.v] = n; segar(); lapor(isi, {ada: Object.keys(D0).map(Number)}); }); }
+    isiKotak(); lukis(); segar(); hidup(s, q => { const dt = Math.min(.04, Math.max(0, q - akhir)); akhir = q; if(!jalan){ maju(dt); lukis(); } });
+  });
+  misi('sesak', {dua: k => k.ada.includes(10) && k.ada.includes(20), banyak: k => k.ada.includes(40)});
 })();
