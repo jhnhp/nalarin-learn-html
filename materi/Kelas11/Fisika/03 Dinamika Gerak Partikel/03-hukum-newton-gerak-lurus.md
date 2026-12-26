@@ -44,7 +44,7 @@ $$\Sigma F = ma$$
 
 $$a = \frac{\Sigma F}{m}$$
 
-$\Sigma F$ resultan gaya (N), $m$ massa (kg), dan $a$ percepatan (m/s²). Arah percepatan sama dengan arah resultan gaya.
+$\Sigma F$ resultan gaya (N), $m$ massa (kg), dan $a$ percepatan (m/s²). Percepatan berbanding lurus dengan gaya, berbanding terbalik dengan massa, dan arahnya sama dengan resultan gaya.
 :::
 
 Gaya yang miring dipecah dulu menjadi dua bagian yang saling tegak lurus.
@@ -61,7 +61,7 @@ Gerobak 25 kg didorong mendatar 80 N. Hambatannya 30 N. Berapa percepatannya?
 2. $a = 50 \div 25 = 2$ m/s².
 ### Motor yang mulai melaju
 Motor dan pengendaranya 180 kg. Dari diam, kecepatannya menjadi 15 m/s dalam 5 s. Berapa resultan gayanya?
-1. $a = 15 \div 5 =$ [[3]] m/s².
+1. Dari rumus GLBB, $a = 15 \div 5 =$ [[3]] m/s².
 2. $\Sigma F = 180 \times 3 =$ [[540]] N.
 ### Peti yang ditarik miring
 Peti 10 kg di lantai licin ditarik 60 N dengan tali yang miring $53^\circ$ ke atas. Berapa percepatannya? Pakai $\cos 53^\circ \approx 0{,}6$.
@@ -70,6 +70,10 @@ satuan: m/s²
 keliru: 6 | Itu kalau talinya mendatar. Ambil dulu bagian yang mendatar.
 keliru: 4,8 | Itu memakai $\sin 53^\circ$, bagian yang menarik ke atas.
 bahas: Bagian mendatarnya $60 \times 0{,}6 = 36$ N, jadi $a = 36 \div 10 = 3{,}6$ m/s².
+:::
+
+:::info Dua cara mengukur massa
+Neraca membandingkan berat benda: itu **massa gravitasi**. Hukum II membagi gaya dengan percepatannya: itu **massa kelembaman**. Semua percobaan memberi angka yang sama, jadi keduanya cukup disebut massa.
 :::
 
 ## Di dunia nyata | Gaya, massa, percepatan

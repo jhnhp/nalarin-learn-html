@@ -48,7 +48,7 @@ $G$ tetapan gravitasi universal, $6{,}67 \times 10^{-11}$ dalam satuan SI. Jarak
 
 :::svg gambar/kuadrat-jarak.svg
 latar: gambar/kuadrat-jarak.webp
-Panjang batang menunjukkan gayanya. Jarak 2 kali membuat gaya tinggal seperempat, dan jarak 3 kali sepersembilan.
+Panjang batang menunjukkan gayanya, yang berbanding terbalik dengan **kuadrat** jarak. Jarak 2 kali membuat gaya tinggal seperempat, dan jarak 3 kali sepersembilan.
 :::
 
 :::bertahap

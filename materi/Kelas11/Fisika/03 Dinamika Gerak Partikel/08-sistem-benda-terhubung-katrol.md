@@ -47,7 +47,7 @@ Langkah 1: anggap satu benda untuk mencari $a$. Langkah 2: lihat satu benda saja
 :::rumus Benda yang bergerak bersama
 $$a = \frac{\Sigma F}{m_1 + m_2}$$
 
-$\Sigma F$ hanya gaya yang mempercepat seluruh rangkaian (N). Tegangan tali tidak ikut dihitung, karena menarik kedua benda dengan sama kuat.
+$\Sigma F$ hanya gaya yang mempercepat seluruh **sistem** (N), yaitu semua benda yang bergerak bersama. Tegangan tali tidak ikut dihitung, karena menarik kedua benda dengan sama kuat.
 :::
 
 :::bertahap
