@@ -43,7 +43,7 @@ $$F = G\frac{m_1 m_2}{r^2}$$
 
 $$g = G\frac{M}{r^2}$$
 
-$G$ tetapan gravitasi, $6{,}67 \times 10^{-11}$ dalam satuan SI. Jarak $r$ diukur dari **pusat** ke pusat, bukan dari permukaan.
+$G$ tetapan gravitasi universal, $6{,}67 \times 10^{-11}$ dalam satuan SI. Jarak $r$ diukur dari **pusat** ke pusat, bukan dari permukaan.
 :::
 
 :::svg gambar/kuadrat-jarak.svg

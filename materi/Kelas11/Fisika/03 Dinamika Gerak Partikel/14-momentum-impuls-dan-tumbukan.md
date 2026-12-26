@@ -46,7 +46,7 @@ $$I = F \Delta t$$
 
 $$F \Delta t = mv' - mv$$
 
-$p$ momentum (kg m/s), $I$ impuls (N s), $v$ kecepatan awal, dan $v'$ kecepatan akhir.
+$p$ momentum (kg m/s), $I$ impuls (N s), $\Delta t$ waktu kontak (s), $v$ kecepatan awal, dan $v'$ kecepatan akhir.
 :::
 
 Impuls sama dengan **perubahan momentum**, dan sama dengan luas di bawah grafik gaya terhadap waktu.

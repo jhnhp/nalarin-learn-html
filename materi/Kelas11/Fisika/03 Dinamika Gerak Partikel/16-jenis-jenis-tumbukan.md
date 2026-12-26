@@ -51,7 +51,7 @@ Rumus pertama membagi kecepatan menjauh dengan kecepatan mendekat. Rumus kedua u
 |---|---|---|
 | Lenting sempurna | 1 | tetap |
 | Lenting sebagian | di antara 0 dan 1 | berkurang |
-| Tidak lenting | 0, menempel | paling banyak berkurang |
+| Tidak lenting | 0, menempel atau menyatu | paling banyak berkurang |
 
 :::svg gambar/pantulan.svg
 latar: gambar/pantulan.webp
@@ -130,5 +130,5 @@ Energi kinetik yang berkurang pada tumbukan tidak lenting …
 - [ ] berpindah ke benda yang lebih ringan
 
 Petunjuk: Energi tidak bisa musnah. Ingat bunyi benturan dan logam yang penyok.
-Pembahasan: Energi totalnya tetap. Sebagian energi kinetik berubah bentuk menjadi panas, bunyi, dan perubahan bentuk benda.
+Pembahasan: Energi totalnya tetap. Sebagian energi kinetik berubah bentuk menjadi panas, bunyi, dan perubahan bentuk (deformasi) benda.
 :::

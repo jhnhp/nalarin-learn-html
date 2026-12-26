@@ -44,10 +44,10 @@ $$F_s = \frac{mv^2}{r}$$
 
 $$F_s = m\omega^2 r$$
 
-$F_s$ gaya ke pusat (N), $v$ kecepatan (m/s), $\omega$ kecepatan sudut (rad/s), dan $r$ jari-jari (m).
+$F_s$ gaya ke pusat (N), $v$ kelajuan atau besar kecepatan (m/s), $\omega$ kecepatan sudut (rad/s), dan $r$ jari-jari (m).
 :::
 
-Gaya sentripetal bukan gaya jenis baru. Ia adalah **resultan** gaya yang mengarah ke pusat: tegangan tali, gesekan, gaya normal, atau gravitasi.
+Gaya sentripetal bukan gaya jenis baru. Ia adalah **resultan** gaya yang mengarah ke pusat: tegangan tali, gesekan, gaya normal, atau gravitasi. Di mobil yang membelok, kamu merasa terlempar ke luar. Itu kelembaman tubuhmu, bukan gaya sentrifugal yang nyata.
 
 :::svg gambar/ember-tegak.svg
 latar: gambar/ember-tegak.webp

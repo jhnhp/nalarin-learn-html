@@ -48,7 +48,7 @@ $$v_{maks} = \sqrt{\mu_s g r}$$
 
 $$\tan\theta = \frac{v^2}{gr}$$
 
-Rumus pertama untuk jalan **datar**. Rumus kedua untuk jalan miring $\theta$ yang dilewati **tanpa** bantuan gesekan.
+Rumus pertama untuk jalan **datar**. Rumus kedua untuk jalan miring $\theta$ yang dilewati **tanpa** bantuan gesekan. $r$ jari-jari kelengkungan jalannya (m).
 :::
 
 :::bertahap

@@ -52,7 +52,7 @@ $\Sigma F$ hanya gaya yang mempercepat seluruh rangkaian (N). Tegangan tali tida
 
 :::bertahap
 ### Dua beban di katrol
-Beban 8 kg dan 12 kg digantung di kedua ujung tali. Berapa percepatan dan tegangan talinya?
+Beban 8 kg dan 12 kg digantung di kedua ujung tali. Susunan ini disebut pesawat Atwood. Berapa percepatan dan tegangan talinya?
 1. Selisih beratnya $120 - 80 = 40$ N, jadi $a = 40 \div 20 = 2$ m/s².
 2. Lihat beban 8 kg yang naik: $T - 80 = 8 \times 2$, jadi $T = 96$ N.
 ### Kereta di meja licin
@@ -61,7 +61,7 @@ Kereta 6 kg ditarik beban gantung 2 kg.
 2. $a = 20 \div (6 + 2) =$ [[2,5]] m/s².
 3. Tali mempercepat kereta: $T = 6 \times 2{,}5 =$ [[15]] N.
 ### Dua peti bersentuhan
-Peti 3 kg mendorong peti 7 kg di lantai licin. Dorongan tangan pada peti 3 kg adalah 40 N. Berapa gaya yang diterima peti 7 kg?
+Peti 3 kg mendorong peti 7 kg di lantai licin. Dorongan tangan pada peti 3 kg adalah 40 N. Berapa gaya kontak yang diterima peti 7 kg?
 jawab: 28
 satuan: N
 keliru: 40 | Sebagian dorongannya dipakai untuk mempercepat peti 3 kg.

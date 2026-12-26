@@ -47,7 +47,7 @@ Hambatan udara membesar saat penerjun makin cepat. Setelah sama besar dengan ber
 :::rumus Benda yang jatuh di udara
 $$a = \frac{mg - f}{m}$$
 
-$f$ gaya hambat udara (N). Saat $f = mg$, percepatannya nol. Kecepatannya saat itu disebut **kecepatan terminal**.
+$f$ gaya hambat udara (N). Saat $f = mg$, percepatannya nol. Kecepatannya saat itu disebut **kecepatan terminal**. Di air dan fluida lain juga begitu.
 :::
 
 :::bertahap

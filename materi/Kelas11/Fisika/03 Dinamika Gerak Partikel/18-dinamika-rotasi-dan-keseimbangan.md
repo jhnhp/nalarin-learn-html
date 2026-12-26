@@ -41,7 +41,7 @@ misi: tiga | Temukan tiga cara mendapat 30 N m
 :::rumus Momen gaya
 $$\tau = r F \sin\theta$$
 
-$\tau$ momen gaya atau torsi (N m), $r$ jarak dari poros ke tempat gaya bekerja, dan $\theta$ sudut antara $r$ dan $F$. Berlawanan arah jarum jam bernilai positif, dan searah jarum jam negatif.
+$\tau$ momen gaya atau torsi (N m), $r$ jarak dari poros ke titik tangkap gaya, dan $\theta$ sudut antara $r$ dan $F$. Berlawanan arah jarum jam bernilai positif, dan searah jarum jam negatif.
 :::
 
 :::svg gambar/lengan-gaya.svg

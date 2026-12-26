@@ -44,7 +44,7 @@ $$f_s \le \mu_s N$$
 
 $$f_k = \mu_k N$$
 
-$f_s$ gesek statis saat benda diam (N), $f_k$ gesek kinetis saat benda bergeser (N), $\mu$ koefisien gesek, dan $N$ gaya normal (N). Pada lantai datar yang didorong mendatar, $N = mg$.
+$f_s$ gesek statis saat benda diam (N), $f_k$ gesek kinetis saat benda bergeser (N), $\mu$ koefisien gesek, dan $N$ gaya normal (N). Gesek statis **maksimum** besarnya $\mu_s N$. Pada lantai datar yang didorong mendatar, $N = mg$.
 :::
 
 :::svg gambar/gerigi.svg

@@ -59,7 +59,7 @@ misi: lepas | Buat satelitnya lepas dari Bumi
 
 :::svg gambar/kepler.svg
 latar: gambar/kepler.webp
-**Hukum I:** orbit planet berbentuk elips, dan Matahari berada di salah satu fokusnya. **Hukum II:** dalam waktu yang sama, luas yang disapu juga sama. Jadi, planet bergerak lebih cepat saat dekat Matahari.
+**Hukum I:** orbit planet berbentuk elips, dan Matahari berada di salah satu fokusnya. **Hukum II:** dalam waktu yang sama, luas yang disapu juga sama. Jadi, planet paling cepat di titik terdekat (perihelion) dan paling lambat di titik terjauh (aphelion).
 :::
 
 :::rumus Hukum III Kepler dan kecepatan orbit
@@ -67,7 +67,7 @@ $$\frac{T^2}{r^3} = \text{tetap}$$
 
 $$v = \sqrt{\frac{GM}{r}}$$
 
-$T$ periode, $r$ jarak rata-rata ke pusat, dan $M$ massa benda yang dikelilingi. Rumus kedua didapat karena gravitasi menjadi gaya sentripetalnya.
+$T$ periode revolusi, $r$ jarak rata-rata ke pusat, dan $M$ massa benda yang dikelilingi. Rumus kedua didapat karena gravitasi menjadi gaya sentripetalnya.
 :::
 
 Periksa sendiri dengan [data planet](https://nssdc.gsfc.nasa.gov/planetary/factsheet/index.html). Satu SA adalah jarak rata-rata Bumi ke Matahari.

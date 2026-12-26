@@ -42,7 +42,7 @@ misi: ringan | Sampai dengan tas yang 2 kg
 :::rumus Hukum kekekalan momentum
 $$m_1v_1 + m_2v_2 = m_1v_1' + m_2v_2'$$
 
-Ruas kiri sebelum tumbukan, ruas kanan sesudahnya. Berlaku kalau resultan gaya **dari luar** nol.
+Ruas kiri sebelum tumbukan, ruas kanan sesudahnya. Berlaku kalau resultan gaya **dari luar** (gaya eksternal) nol.
 :::
 
 :::svg gambar/dua-anak-es.svg

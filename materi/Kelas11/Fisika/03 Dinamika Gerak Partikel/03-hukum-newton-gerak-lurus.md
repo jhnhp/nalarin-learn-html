@@ -51,7 +51,7 @@ Gaya yang miring dipecah dulu menjadi dua bagian yang saling tegak lurus.
 
 :::svg gambar/komponen.svg
 latar: gambar/komponen.webp
-Bagian mendatar mempercepat koper. Bagian tegak ikut mengangkatnya, jadi lantai menahan lebih sedikit.
+Bagian mendatar (horizontal) mempercepat koper. Bagian tegak (vertikal) ikut mengangkatnya, jadi lantai menahan lebih sedikit.
 :::
 
 :::bertahap

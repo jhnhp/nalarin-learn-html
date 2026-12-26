@@ -134,7 +134,7 @@
       if(n === 2) o += panahTepi(X(90), Y(23), X(90) + panjang(T), Y(23), BIRU) + label(X(96), Y(58), 'sapi menarik gerobak', tengah);
       if(a) o += panahTepi(20, 30, 28 + a * 40, 30, HIJAU) + teks(20, 18, 'percepatan', tebal);
       atas.innerHTML = o; isiAngka(satuan(a, 'm/s²', 0).replace(/^\S+(?=\u00a0)/, desimal(a)), (kira ? '≈\u00a0' : '') + N(Math.round(T)));
-      const F = [`${tulis(P)} − ${tulis(R)} = ${tulis(P - R)} N menggerakkan 600 kg.`, `Pada sapi: ${tulis(P)} − ${tulis(Math.round(T))} = ${tulis(Math.round(P - T))} N menggerakkan 400 kg.`, `Pada gerobak: ${tulis(Math.round(T))} − ${tulis(R)} = ${tulis(Math.round(T - R))} N menggerakkan 200 kg.`][n];
+      const kurang = (u, v) => rapat(`${tulis(u)} − ${tulis(v)} = ${tulis(u - v)} N`), T0 = Math.round(T), F = [`${kurang(P, R)} menggerakkan 600\u00a0kg.`, `Pada sapi: ${kurang(P, T0)} menggerakkan 400\u00a0kg.`, `Pada gerobak: ${kurang(T0, R)} menggerakkan 200\u00a0kg.`][n];
       kabar.innerHTML = !P ? 'Sapinya belum mendorong tanah.' : p.v < r.v ? '<b>Belum cukup kuat.</b> Hambatannya sama besar dengan dorongannya, jadi keduanya diam.' : a ? (n ? F : `Tarikan di tali ada di dalam rombongan, jadi tidak ikut dihitung. ${F}`) : '<b>Seimbang.</b> Kalau sudah bergerak, keduanya terus melaju dengan kecepatan tetap.';
     }
     tandai(0); gambar();
