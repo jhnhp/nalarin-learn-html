@@ -17,4 +17,10 @@ module.exports = {
   'struktur-lewis': {
     lewis: `const atom = (i, n) => { for(let k = 0; k < n; k++) $$('[data-atom]')[i].onclick(); }, ikat = (i, n) => { for(let k = 0; k < n; k++) $$('[data-ikatan]')[i].onclick(); }; atom(0, 1); atom(1, 3); atom(2, 3); atom(3, 3); await harap('NF3', 'nf3'); $$('.segmen button')[1].click(); ikat(0, 1); atom(1, 2); await harap('CH2O', 'ch2o'); $$('.segmen button')[2].click(); ikat(1, 2); atom(2, 1); await harap('HCN', 'hcn');`,
   },
+  'ikatan-kovalen-koordinasi-dan-penyimpangan': {
+    sumbang: `geser(0, 0); geser(1, 100); await harap('koordinasi', 'boron'); $$('.segmen button')[1].click(); geser(0, 50); geser(1, 100); await harap('koordinasi', 'hidronium'); $$('.segmen button')[2].click(); geser(1, 100); await harap('Metana', 'gagal');`,
+  },
+  'penyimpangan-oktet': {
+    muat: `$$('.segmen button')[1].click(); geser(0, 3); await harap('kurang', 'kurang'); $$('.segmen button')[5].click(); geser(0, 6); await harap('lebih', 'lebih'); $$('.segmen button')[3].click(); geser(0, 5); await harap('hanya muat', 'batas');`,
+  },
 };

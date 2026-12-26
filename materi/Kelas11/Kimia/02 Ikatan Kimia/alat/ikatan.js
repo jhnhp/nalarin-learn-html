@@ -165,4 +165,41 @@
     tandai(0); mulai();
   });
   misi('lewis', {nf3: k => k.m === 'nf3', ch2o: k => k.m === 'ch2o', hcn: k => k.m === 'hcn'});
+
+  /* ---------- 6. pasangan bebas yang disumbangkan; ikatannya terbentuk hanya kalau pasangan itu menghadap tempat kosong ---------- */
+  // sudut dalam derajat, 0 ke kanan dan berputar melawan jarum jam
+  const arah = (x, y, r, q) => [x + r * Math.cos(q * Math.PI / 180), y - r * Math.sin(q * Math.PI / 180)], selisih = q => Math.abs(((q % 360) + 540) % 360 - 180);
+  const sepasang = (x, y, r, q, w = D, w2 = w, renggang = 6) => { const [a, b] = arah(x, y, r, q), u = q * Math.PI / 180; return elektron(a + renggang * Math.sin(u), b + renggang * Math.cos(u), w, 5) + elektron(a - renggang * Math.sin(u), b - renggang * Math.cos(u), w2, 5); };
+  const kelopak = (x, y, r, q, w = D) => { const [a, b] = arah(x, y, r, q); return `<ellipse cx="${r1(a)}" cy="${r1(b)}" rx="20" ry="14" transform="rotate(${-q} ${r1(a)} ${r1(b)})" style="fill:${w}" fill-opacity=".16"/>`; };
+  buat('sumbang', isi => {
+    const KASUS = [{n: 'NH₃ + BF₃', p: 'N', nama: 'nitrogen', D: [0], H: [100, 180, 260], t: 'B', tujuan: 'boron', ada: 6}, {n: 'H₂O + H⁺', p: 'O', nama: 'oksigen', D: [-50, 50], H: [140, 220], t: 'H', tujuan: 'hidrogen', ada: 0}, {n: 'CH₄ + H⁺', p: 'C', nama: 'karbon', D: [], H: [0, 90, 180, 270], t: 'H', tujuan: 'hidrogen', ada: 0}], X0 = 112, Y0 = 104; let n = 0;
+    const tandai = pilihan(isi, 'Pilih pasangan', KASUS.map(k => k.n), i => { n = i; putar.v = 130; dekat.v = 0; segar(); }), s = bidang(isi, 208, 'Molekul penyumbang di kiri dan penerima di kanan'); s.style.marginTop = '10px'; const k = kendali(isi), putar = geser(k, 'Putar molekul kiri', [0, 350, 10, 130], v => v + '°', segar), dekat = geser(k, 'Dekatkan', [0, 100, 5, 0], v => v + '%', segar), angka = hasil(isi, ['Yang menghadap', 'Elektron penerima']), kata = kabar(isi);
+    function segar(){
+      const K = KASUS[n], q0 = putar.v, D1 = K.D.map(q => q + q0), H1 = K.H.map(q => q + q0), bebas = D1.some(q => selisih(q) <= 10), hidro = H1.some(q => selisih(q) <= 30), rapat1 = dekat.v >= 90, jadi = bebas && rapat1, akhir = X0 + (K.t === 'B' ? 78 : 60), x = 298 + (akhir + (bebas ? 0 : 58) - 298) * dekat.v / 100; let o = '';
+      H1.forEach(q => { const [a, b] = arah(X0, Y0, 56, q); o += sepasang(X0, Y0, 34, q, D, '#8b93a8') + bola(a, b, 14, 'H'); }); D1.forEach(q => { const sumbang = jadi && selisih(q) <= 10; o += (sumbang ? '' : kelopak(X0, Y0, 34, q)) + sepasang(X0, Y0, sumbang ? (akhir - X0 + 4) / 2 : 35, sumbang ? 0 : q); }); o += bola(X0, Y0, 23, K.p);
+      if(K.t === 'B') [90, 0, -90].forEach(q => { const [a, b] = arah(x, Y0, 50, q); o += sepasang(x, Y0, 29, q, '#8b93a8') + bola(a, b, 15, 'F'); }); if(!jadi) o += [-6, 6].map(d => `<circle cx="${r1(x - (K.t === 'B' ? 30 : 24))}" cy="${Y0 + d}" r="5" fill="none" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="2.5 2.5"/>`).join('');
+      o += bola(x, Y0, K.t === 'B' ? 20 : 15, K.t) + (K.t === 'H' ? jadi ? lencana(X0 + 92, 26, 1) : lencana(x + 15, Y0 - 17, 1) : '');
+      if(jadi) o += panahTepi(X0 + 10, Y0 + 44, akhir - 4, Y0 + 44, H, 4) + kecil((X0 + akhir) / 2 + 4, Y0 + 68, 'menyumbang'); else if(rapat1) o += panahTepi(x - 40, 182, x + 14, 182, M, 4);
+      s.innerHTML = o; angka(bebas ? 'PEB' : hidro ? 'atom H' : 'di antaranya', jadi ? K.ada + 2 + '' : K.ada + '');
+      kata(jadi ? `<b>Ikatan koordinasi terbentuk.</b> Kedua elektronnya dari ${K.nama}, dan ${K.tujuan} sekarang ${K.t === 'B' ? 'oktet' : 'duplet'}.` : !K.D.length ? rapat1 ? 'Metana tidak punya pasangan bebas. Diputar ke mana pun, tidak ada yang bisa disumbangkan.' : 'Cari pasangan bebas di metana, lalu dekatkan.' : bebas ? 'Pasangan bebasnya sudah menghadap tempat kosong. Dekatkan!' : rapat1 ? 'Tidak menyambung, karena yang menghadap bukan pasangan bebasnya.' : `Putar sampai pasangan bebas ${K.nama} (titik biru) menghadap ke kanan.`, jadi ? 'ok' : rapat1 ? 'no' : ''); lapor(isi, {n, jadi, rapat1});
+    }
+    tandai(0); segar();
+  });
+  misi('sumbang', {boron: k => k.jadi && k.n === 0, hidronium: k => k.jadi && k.n === 1, gagal: k => k.n === 2 && k.rapat1});
+
+  /* ---------- 7. berapa fluorin yang muat di sekeliling atom tengah ---------- */
+  buat('muat', isi => {
+    const V = {Be: 2, B: 3, C: 4, N: 5, P: 5, S: 6}, S = Object.keys(V), KECIL = ['Be', 'B', 'C', 'N'], ADA = {Be: [2], B: [3], C: [4], N: [3], P: [3, 5], S: [2, 4, 6]}; let i = 4;
+    const tandai = pilihan(isi, 'Pilih atom tengah', S, k => { i = k; segar(); }), s = bidang(isi, 236, 'Atom tengah dikelilingi fluorin dan pasangan elektron'); s.style.marginTop = '10px'; const k = kendali(isi), f = geser(k, 'Banyak fluorin', [1, 6, 1, 1], v => v + ' atom', segar), angka = hasil(isi, ['Rumus', 'Elektron di tengah']), kata = kabar(isi);
+    function segar(){
+      const a = S[i], v = V[a], n = f.v, sisa = v - n, peb = sisa > 0 ? Math.floor(sisa / 2) : 0, ganjil = sisa > 0 && sisa % 2, e = 2 * n + Math.max(sisa, 0), ada = ADA[a].includes(n), cx = 180, cy = 118, r = KECIL.includes(a) ? 20 : 27, tempat = n + peb + (ganjil ? 1 : 0), sudut = j => 90 - 360 * j / tempat, ada1 = 'F' + (n > 1 ? '₂₃₄₅₆'[n - 2] : '');
+      // fluorin dan pasangan bebas disebar bergantian, supaya pasangan bebasnya tidak berkumpul di satu sisi
+      const jenis = Array(tempat).fill('F'); for(let j = 0; j < tempat - n; j++) jenis[Math.floor((j + .5) * tempat / (tempat - n))] = j === peb ? '1' : 'P'; let o = '', ke = 0;
+      jenis.forEach((x, j) => { const q = sudut(j); if(x === 'F'){ const [p, w] = arah(cx, cy, r + 58, q), lebih = ke++ >= v; o += sepasang(cx, cy, r + 21, q, lebih ? M : D, J) + bola(p, w, 17, 'F', 'F', lebih ? 'opacity=".45"' : ''); } else if(x === 'P') o += kelopak(cx, cy, r + 14, q) + sepasang(cx, cy, r + 14, q); else { const [p, w] = arah(cx, cy, r + 14, q); o += elektron(p, w, M, 5.4); } });
+      s.innerHTML = o + bola(cx, cy, r, a); angka(ada ? a + ada1 : 'tidak ada', e + '');
+      const nama = NAMA[a].toLowerCase(); kata(ada ? e < 8 ? `${a + ada1} ada, dan ${nama} hanya dikelilingi ${e} elektron. Ini <b>kurang dari oktet</b>.` : e > 8 ? `${a + ada1} ada, dan ${nama} dikelilingi ${e} elektron. Ini <b>lebih dari oktet</b>.` : `${a + ada1} ada, dan ${nama} tepat oktet.` : KECIL.includes(a) && e > 8 && sisa >= 0 ? `Kulit luar ${nama} hanya muat 8 elektron, jadi molekul ini tidak pernah ditemukan.` : sisa < 0 ? `Elektron valensi ${nama} hanya ${v}, jadi tidak ada lagi yang bisa dibagi.` : ganjil ? 'Tersisa satu elektron tanpa pasangan (merah), jadi molekulnya tidak tahan lama.' : `${NAMA[a]} masih punya tempat untuk mengikat lagi. Tambah fluorinnya.`, ada ? 'ok' : (e > 8 || sisa < 0) ? 'no' : ''); lapor(isi, {a, n, e, ada});
+    }
+    tandai(i); segar();
+  });
+  misi('muat', {kurang: k => k.ada && k.e < 8, lebih: k => k.ada && k.e > 8, batas: k => k.a === 'N' && k.n === 5});
 })();

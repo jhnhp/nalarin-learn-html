@@ -91,3 +91,30 @@ def k11i_semprot():
     k = mat('titik kabut', '#ffffff', .4); random.seed(3)
     for _ in range(2600): t = random.random() ** .72; b = .03 + t * .6; bola(random.uniform(.008, .024), (x + .36 + t * 4.6, random.gauss(0, b), 4.27 + random.gauss(0, b) - .25 * t * t), k, seg=6)
     _studio('#6f8db3', 7); kamera((.6, -14.2, 4.3), (.6, 0, 2.5), 39); return dict(terang=.1)
+
+# ---------- pelajaran 6 dan 7: ikatan koordinasi dan penyimpangan oktet ----------
+def k11i_knalpot():
+    """Pantat mobil di garasi yang pintunya tertutup; asap tipis keluar dari knalpot dan memenuhi lantai."""
+    from adegan_f11_dinamika_melingkar import _pantat_mobil
+    with Kumpul() as g: _pantat_mobil('#3f6fd0')
+    induk(g.isi, (-1.2, 1.2, 0), (0, 0, rad(-16)), 2.5); b = _baja('#c3c9d4', .2); antara((-.35, .2, .58), (-.62, -1.75, .58), .21, b); cakram(-.625, -1.79, .58, .165, .04, mat('lubang knalpot', '#15171c', .9), .01)
+    kepulan(-.45, -2.0, .6, .75, .3, '#e4e8ef', 9, (6.2, -.5), .2, 5)
+    kubus((30, 16, .4), (0, 0, -.2), mat('lantai garasi', '#8a8f99', .8, benjol=.15, frek=8), .02); d = mat('dinding garasi', '#cfc6b4', .9); kubus((30, .3, 12), (0, 5.4, 6), d, 0)
+    p = mat('pintu garasi', '#b9c0cc', .45, logam=.4); [kubus((9.5, .16, .62), (-1.2, 5.15, .35 + i * .66), p, .06) for i in range(9)]; kubus((10.1, .24, .3), (-1.2, 5.1, 6.25), _baja('#6f7787', .4), .04); [kubus((.3, .24, 6.4), (-1.2 + q * 5.0, 5.1, 3.1), _baja('#6f7787', .4), .04) for q in (-1, 1)]
+    w = kayu('rak garasi', '#a77b4c', '#7a5632', 1.2); [kubus((2.6, .9, .12), (6.6, 4.7, z), w, .02) for z in (1.6, 3.2)]; [kubus((.14, .8, 3.3), (6.6 + q * 1.25, 4.7, 1.65), w, .02) for q in (-1, 1)]; [silinder(.32, h, (x, 4.6, z), mat('kaleng rak ' + c, c, .4, lapis=.5), .04) for x, h, z, c in ((5.9, .8, 1.66, '#d9583b'), (6.7, .6, 1.66, '#3b8f6a'), (7.3, .75, 1.66, '#e0b23c'), (6.2, .7, 3.26, '#5b6bb8'), (7.1, .55, 3.26, '#b9bfca'))]
+    langit([(-1, '#2a2f3b'), (0, '#8b94a6'), (1, '#c8d2e4')], .35); lampu((1, -2, 7.5), 700, 1.2, '#ffe6bf', (0, 1, 0)); lampu((-7, -8, 6), 260, 4, '#dbe6ff', (0, 0, 1)); kamera((3.4, -12.6, 3.6), (.9, .4, 1.75), 40); return dict(terang=.1)
+def k11i_perahu():
+    """Akuarium kaca berisi gas yang tidak terlihat; perahu aluminium foil mengapung di tengahnya."""
+    k = kaca_jernih('akuarium', '#dcecf7', .3); t = mat('bingkai akuarium', '#2c3650', .35, lapis=.6); L, W, T = 4.2, 1.9, 4.4
+    [kubus((2 * L, .07, T), (0, q * W, T / 2 + .1), k, .01) for q in (-1, 1)]; [kubus((.07, 2 * W, T), (q * L, 0, T / 2 + .1), k, .01) for q in (-1, 1)]; kubus((2 * L + .2, 2 * W + .2, .16), (0, 0, .08), t, .04)
+    for z in (.2, T + .1): [antara((-L, q * W, z), (L, q * W, z), .07, t) for q in (-1, 1)]; [antara((q * L, -W, z), (q * L, W, z), .07, t) for q in (-1, 1)]
+    [antara((p * L, q * W, .1), (p * L, q * W, T + .1), .07, t) for p in (-1, 1) for q in (-1, 1)]
+    kubus((2 * L - .12, 2 * W - .12, 2.0), (0, 0, 1.18), mat('gas SF6', '#9db9f2', .05, alfa=.13), .01)
+    a = mat('aluminium foil', '#dfe4ec', .24, logam=.95, benjol=.5, frek=9, jarak=.03); z0 = 2.02; n = 24; v, f = [], []
+    for i in range(n + 1):
+        u = -1 + 2 * i / n; x = 1.65 * u; lebar = .72 * (1 - abs(u) ** 2.6) + .015; dasar = -.42 + .5 * abs(u) ** 3; puncak = .34 + .32 * abs(u) ** 2.4
+        v += [(x, -lebar, puncak), (x * .96, -lebar * .55, dasar), (x * .96, lebar * .55, dasar), (x, lebar, puncak)]
+    for i in range(n): b = 4 * i; f += [(b + j, b + j + 1, b + j + 5, b + j + 4) for j in range(3)]
+    o = jala('perahu foil', v, f, a, (-.5, -.1, z0 + .1), (rad(3), rad(-4), rad(-12)), sudut=30); m = o.modifiers.new('tebal', 'SOLIDIFY'); m.thickness = .035
+    s = mat('tabung gas', '#5d6fa8', .35, logam=.3, lapis=.6); silinder(.72, 3.1, (6.5, .4, 0), s, .12); bola(.72, (6.5, .4, 3.05), s, (1, 1, .55)); silinder(.2, .5, (6.5, .4, 3.35), _baja('#b59a55', .3), .03); kubus((.7, .14, .14), (6.5, .4, 3.9), _baja('#b59a55', .3), .04); pipa([(6.2, .4, 3.62), (5.6, .2, 4.2), (4.8, 0, 5.2), (3.9, 0, 5.0), (3.7, 0, 3.6)], .07, mat('selang gas', '#d65a3a', .5, lapis=.3))
+    _studio('#7f9cc4', 7); kamera((1.1, -14.6, 4.8), (1.1, 0, 2.45), 39); return dict(terang=.1)
