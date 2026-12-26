@@ -59,7 +59,7 @@ Jawaban: 4 cm, minyak lebih tinggi
 Kalau satu kaki disambungkan ke tabung gas, pipa U menjadi alat pengukur tekanan. Namanya **manometer**.
 
 :::alat manometer Manometer raksa
-Bandingkan tekanan gas dengan tekanan udara 1 atm, atau 76 cm raksa (76 cmHg).
+Bandingkan tekanan gas dengan tekanan udara 1 atm, atau 76 cm raksa (76&nbsp;cmHg).
 misi: satu | Buat raksa di kedua kaki sama tinggi
 misi: lebih | Buat raksa di kaki terbuka 38 cm lebih tinggi
 misi: kurang | Buat raksa di kaki terbuka 15,2 cm lebih rendah
@@ -101,7 +101,7 @@ ikon: tetes
 Pipa di bawah wastafel dan kloset sengaja dilengkungkan. Air yang tertinggal di lengkungannya menutup jalan bau dari saluran pembuangan.
 ### Tensimeter
 ikon: jantung
-Tekanan darah 120 mmHg artinya 120 mm raksa di atas tekanan udara. Dulu tensimeter memang berisi raksa sungguhan.
+Tekanan darah 120&nbsp;mmHg artinya 120 mm raksa di atas tekanan udara. Dulu tensimeter memang berisi raksa sungguhan.
 :::
 
 ## Cek | Uji pemahamanmu

@@ -83,7 +83,7 @@ Titik A dan B sama tinggi dalam cairan yang diam, jadi tekanannya sama besar. Di
 :::rumus Tekanan udara dari tinggi cairan
 $$p_0 = \rho g h$$
 
-$h$ tinggi **tegak** cairan di dalam tabung. Tekanan yang menahan raksa setinggi 76 cm, ditulis 76 cmHg, disebut 1 atmosfer. Besarnya kira-kira 101.000 Pa.
+$h$ tinggi **tegak** cairan di dalam tabung. Tekanan yang menahan raksa setinggi 76 cm, ditulis 76&nbsp;cmHg, disebut 1 atmosfer. Besarnya kira-kira 101.000 Pa.
 :::
 
 Luas tabung tidak ada di rumus itu. Tabung gemuk dan tabung kurus berhenti di tinggi yang sama.

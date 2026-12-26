@@ -71,7 +71,8 @@ Jawaban: 142 kPa
 ### Naik ke lantai atas
 Air bertekanan 200 kPa naik 5 m lewat pipa yang luasnya tetap. Berapa tekanannya di atas?
 1. Luasnya tetap, jadi lajunya tetap.
-2. $\rho g h = 1000 \times 10 \times 5 = 50000$ Pa $= 50$ kPa, dan $p_2 = 200 - 50 = 150$ kPa.
+2. Kenaikannya memakai $1000 \times 10 \times 5 = 50000$ Pa, atau 50 kPa.
+3. $p_2 = 200 - 50 = 150$ kPa.
 ### Pipa mendatar yang menyempit
 Air bertekanan 100 kPa mengalir 1 m/s, lalu menjadi 5 m/s.
 1. $\frac{1}{2} \times 1000 \times (25 - 1) =$ [[12000]] Pa, atau 12 kPa.

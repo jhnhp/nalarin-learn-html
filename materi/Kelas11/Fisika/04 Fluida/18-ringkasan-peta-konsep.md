@@ -91,7 +91,7 @@ $F = \frac{1}{2}\rho(v_a^2 - v_b^2)A$
 ## Latihan campuran | Rumusnya tidak diberi tahu
 
 :::cek
-Kamera bawah air berada 30 m di bawah permukaan danau. Luas jendelanya 20 cm², dan udara di dalam kamera bertekanan 1 atm. Berapa gaya total yang mendorong jendela itu ke dalam?
+Kamera bawah air berada 30 m di bawah permukaan danau. Luas jendelanya 20 cm², dan udara di dalam kamera bertekanan 1 atm. Berapa resultan gaya yang mendorong jendela itu ke dalam?
 
 - [ ] 60 N
 - [ ] 200 N

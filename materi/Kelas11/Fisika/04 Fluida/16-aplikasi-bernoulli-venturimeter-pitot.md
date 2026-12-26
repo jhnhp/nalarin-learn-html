@@ -103,7 +103,7 @@ bahas: $2\rho_c g h = 2 \times 800 \times 10 \times 0,27 = 4320$. Jadi $v = \sqr
 :::nyata
 ### Tabung yang tersumbat es
 ikon: salju
-Tahun 2009, kristal es menyumbat tabung Pitot pesawat Air&nbsp;France&nbsp;447 di atas Samudra Atlantik. Angka lajunya menjadi salah dan autopilotnya mati, lalu pesawat itu jatuh. [Sumber: NPR](https://www.npr.org/sections/thetwo-way/2012/07/05/156303873/crash-report-confirm-air-france-447-crashed-due-to-faulty-sensors-pilot-error)
+Tahun 2009, kristal es menyumbat tabung Pitot pesawat Air&nbsp;France&nbsp;447 di atas Samudra Atlantik. Angka lajunya menjadi salah dan autopilotnya mati, lalu pesawat itu jatuh. [Sumber:&nbsp;NPR](https://www.npr.org/sections/thetwo-way/2012/07/05/156303873/crash-report-confirm-air-france-447-crashed-due-to-faulty-sensors-pilot-error)
 ### Karburator motor
 ikon: gir
 Udara dipercepat di leher karburator, jadi tekanannya turun. Bensin pun naik dari mangkuknya dan bercampur dengan udara.
