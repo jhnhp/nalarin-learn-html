@@ -24,8 +24,8 @@ Berapa atom karbon di gambar limonena itu?
 - 8
 - * 10
 - 16
-terbukti: Setiap ujung dan setiap belokan adalah satu atom C. Ada 6 di cincin dan 4 di luarnya.
-meleset: Ada 10 atom C. Setiap ujung dan setiap belokan garis adalah satu atom C, termasuk yang di luar cincin.
+terbukti: Setiap ujung dan setiap belokan adalah satu atom C. Ada 6 di cincin dan 4 di luarnya.
+meleset: Ada 10 atom C. Setiap ujung dan setiap belokan garis adalah satu atom C, termasuk yang di luar cincin.
 :::
 
 ## Simulasi | Baca struktur garisnya
@@ -54,8 +54,8 @@ Huruf C dan H tidak ditulis. Yang tersisa hanya ikatan antarkarbon.
 :::
 
 :::definisi Cara membaca struktur garis
-- Setiap **ujung** dan **belokan** garis adalah satu atom C.
-- Atom H tidak digambar. Isilah sendiri sampai setiap C punya **4 ikatan**.
+- Setiap **ujung** dan **belokan** garis adalah satu atom C.
+- Atom H tidak digambar. Isilah sendiri sampai setiap C punya **4 ikatan**.
 - Dua garis sejajar berarti ikatan rangkap dua, tiga garis berarti rangkap tiga.
 :::
 
@@ -63,7 +63,7 @@ Huruf C dan H tidak ditulis. Yang tersisa hanya ikatan antarkarbon.
 ### Rantai bercabang
 gambar: gambar/baca-cabang.svg
 Tentukan rumus molekulnya.
-1. Ujung dan belokannya ada 7, jadi ada 7 atom C.
+1. Ujung dan belokannya ada 7, jadi ada 7 atom C.
 2. Tiga ujung masing-masing $\mathrm{CH_3}$, tiga belokan $\mathrm{CH_2}$, dan satu titik cabang CH.
 3. H-nya $9 + 6 + 1 = 16$, jadi rumusnya $\mathrm{C_7H_{16}}$.
 ### Rangkap dua di ujung
@@ -74,12 +74,12 @@ Tentukan rumus molekulnya.
 3. Jumlah H-nya 10, jadi rumusnya $\mathrm{C_5H_{10}}$.
 ### Cincin dengan satu cabang
 gambar: gambar/baca-cincin.svg
-Molekul ini berisi 7 atom C. Berapa atom H-nya?
+Molekul ini berisi 7 atom C. Berapa atom H-nya?
 jawab: 14
 satuan: atom H
 keliru: 16 | Itu untuk rantai terbuka. Cincin tidak punya ujung.
-keliru: 15 | Titik tempat cabang menempel hanya punya 1 atom H.
-keliru: 12 | Hitung juga 3 atom H di ujung cabangnya.
+keliru: 15 | Titik tempat cabang menempel hanya punya 1 atom H.
+keliru: 12 | Hitung juga 3 atom H di ujung cabangnya.
 bahas: Lima C di cincin mengikat 2 H, satu C mengikat 1 H, dan cabangnya 3 H. Jumlahnya $10 + 1 + 3 = 14$.
 :::
 
@@ -88,7 +88,7 @@ bahas: Lima C di cincin mengikat 2 H, satu C mengikat 1 H, dan cabangnya 3 H. Ju
 :::nyata
 ### Kemasan obat
 ikon: pil
-Lembar petunjuk obat memuat struktur garis, karena molekulnya bisa berisi puluhan atom C.
+Lembar petunjuk obat memuat struktur garis, karena molekulnya bisa berisi puluhan atom C.
 ### Kulit jeruk
 ikon: tetes
 Limonena sekitar 98% dari minyak kulit jeruk. Isinya hanya C dan H.
@@ -97,7 +97,7 @@ Limonena sekitar 98% dari minyak kulit jeruk. Isinya hanya C dan H.
 ## Cek | Uji pemahamanmu
 
 :::cek
-Struktur garis sebuah molekul berupa zigzag dengan 6 titik, tanpa cabang dan tanpa ikatan rangkap. Berapa atom H-nya?
+Struktur garis sebuah molekul berupa zigzag dengan 6 titik, tanpa cabang dan tanpa ikatan rangkap. Berapa atom H-nya?
 
 - [ ] 6
 - [ ] 10
@@ -109,7 +109,7 @@ Pembahasan: Kedua ujungnya $\mathrm{CH_3}$ dan empat belokannya $\mathrm{CH_2}$,
 :::
 
 :::cek
-Struktur singkat $\mathrm{(CH_3)_3C{-}CH_2{-}CH_3}$ berisi berapa atom C?
+Struktur singkat $\mathrm{(CH_3)_3C{-}CH_2{-}CH_3}$ berisi berapa atom C?
 
 - [ ] 4
 - [ ] 5

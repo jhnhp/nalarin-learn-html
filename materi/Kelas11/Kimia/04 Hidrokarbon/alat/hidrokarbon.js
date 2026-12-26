@@ -76,7 +76,7 @@
       m.b.forEach(([i, j, k = 1], n) => { const [a, b] = [m.a[i], m.a[j]], garis = ikatan(X(a[0]), Y(a[1]), X(b[0]), Y(b[1]), k); g += o.ganda ? tekan('i' + n, 'Ubah ikatan ini', `<path d="M${X(a[0])} ${Y(a[1])}L${X(b[0])} ${Y(b[1])}" stroke="transparent" stroke-width="28"/>` + garis) : garis; });
       m.a.forEach((p, i) => { const w = o.warna ? o.warna(i, T) : 'var(--line-2)'; g += tekan('a' + i, `Atom C yang mengikat ${T[i].length} atom C lain`, (i === pilih ? `<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="22.5" fill="none" stroke="${TINTA}" stroke-width="1.6" stroke-dasharray="4 3"/>` : '') + `<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="18.5" fill="var(--surface)" stroke="${w}" stroke-width="${o.warna ? 4 : 2}"/><text x="${X(p[0])}" y="${Y(p[1]) + 4.5}" text-anchor="middle" font-size="13" font-weight="700" fill="${TINTA}">${gugus(h[i])}</text>`); });
       if(pilih != null && h[pilih] > 0 && m.a.length < maks) [[1, 0], [-1, 0], [0, -1], [0, 1]].forEach(([dx, dy]) => { const c = m.a[pilih][0] + dx, r = m.a[pilih][1] + dy; if(c < 0 || c > 6 || r < 0 || r >= baris || ada(c, r)) return; g += tekan(`t${c},${r}`, 'Tambah atom C di sini', `<circle cx="${X(c)}" cy="${Y(r)}" r="14" fill="var(--surface)" stroke="${D}" stroke-width="1.8" stroke-dasharray="4 3"/><path d="M${X(c) - 6} ${Y(r)}h12M${X(c)} ${Y(r) - 6}v12" stroke="${D}" stroke-width="2.4" stroke-linecap="round"/>`); });
-      s.innerHTML = g; hapus.disabled = !(m.a.length > 1 && T[pilih] && T[pilih].length === 1); ubah(m, pilih);
+      s.innerHTML = g + (o.atas ? o.atas(m, X, Y) : ''); hapus.disabled = !(m.a.length > 1 && T[pilih] && T[pilih].length === 1); ubah(m, pilih);
     }
     ketuk(s, k => {
       if(k[0] === 'a') pilih = +k.slice(1);
@@ -144,4 +144,101 @@
     }).atur(awal);
   });
   misi('derajat', {empat: k => k.n.split(',')[3] === '1', kembar: k => k.n === '4,0,2,0', target: k => k.n === '3,2,1,0'});
+
+  /* ---------- 4. membakar zat, lalu membaca kertas kobalt dan air kapur ---------- */
+  buat('uji-bakar', isi => {
+    const Z = [{n: 'Zat A', c: 1, h: 1, ini: 'lilin'}, {n: 'Zat B', c: 1, h: 0, ini: 'arang'}, {n: 'Zat C', c: 0, h: 1, ini: 'gas hidrogen'}], KUNCI = ['keduanya', 'karbon', 'hidrogen'], tahu = {}, jadi = [0, 0, 0]; let n = 0, henti;
+    const pilih = segmen(isi, 'Pilih zat', Z.map(z => z.n), i => { if(henti) henti(); n = i; tombol(); gambarkan(jadi[i]); kata(jadi[i] ? amati() : 'Tekan Bakar, lalu amati kertas kobalt dan air kapurnya.'); });
+    const s = bidang(isi, 226, 'Zat dibakar di dalam tabung kaca. Gas hasilnya melewati kertas kobalt, lalu masuk ke air kapur'), [bakar] = deret(isi, 'Bakar'), jawab = deret(isi, 'Karbon saja', 'Hidrogen saja', 'Keduanya'), kata = kabar(isi), URUT = ['karbon', 'hidrogen', 'keduanya'];
+    const campurW = (a, b, t) => 'rgb(' + a.map((v, i) => Math.round(v + (b[i] - v) * t)).join() + ')', kaca = 'fill="var(--surface-2)" fill-opacity=".55" stroke="var(--muted)" stroke-width="2"', LINTAS = [[96, 88], [274, 88], [300, 92], [300, 176]];
+    const di = u => { const L = LINTAS.slice(1).map((p, i) => Math.hypot(p[0] - LINTAS[i][0], p[1] - LINTAS[i][1])); let d = u * L.reduce((x, y) => x + y); for(let i = 0; i < L.length; i++){ if(d <= L[i]) return LINTAS[i].map((v, k) => v + (LINTAS[i + 1][k] - v) * d / L[i]); d -= L[i]; } return LINTAS[3]; };
+    const amati = () => `Kertas kobalt ${Z[n].h ? 'berubah menjadi <b>merah muda</b>' : 'tetap <b>biru</b>'}, dan air kapurnya ${Z[n].c ? 'menjadi <b>keruh</b>' : 'tetap <b>bening</b>'}. Apa isi ${Z[n].n.replace('Z', 'z')}?`;
+    const tombol = () => { bakar.disabled = false; bakar.textContent = jadi[n] ? 'Bakar lagi' : 'Bakar'; jawab.forEach(b => { b.disabled = !jadi[n]; }); };
+    function gambarkan(t, nyala = 0){
+      const z = Z[n], air = z.h * jepit((t - .3) / .4, 0, 1), keruh = z.c * jepit((t - .5) / .5, 0, 1); let g = `<path d="M150 81H176V95H150Z" ${kaca}/><path d="M250 81H292Q307 81 307 96V178H293V99Q293 95 289 95H250Z" ${kaca}/><rect x="14" y="66" width="138" height="44" rx="12" ${kaca}/><rect x="174" y="66" width="78" height="44" rx="10" ${kaca}/><rect x="186" y="79" width="54" height="18" rx="2" fill="${campurW([63, 111, 216], [244, 143, 177], air)}"/>`;
+      g += `<path d="M273 136V196Q273 220 300 220T327 196V136" ${kaca}/><path d="M275 150V196Q275 218 300 218T325 196V150Z" fill="${campurW([176, 214, 236], [222, 227, 237], keruh)}" fill-opacity="${r1(.45 + .53 * keruh)}"/>` + (keruh ? `<path d="M281 206Q300 ${r1(212 - 8 * keruh)} 319 206Q314 217 300 217T281 206Z" fill="#fff" stroke="#b9c2d4" stroke-width="1"/>` : '');
+      g += `<path d="M56 96H104L98 105H62Z" fill="#e9e3d6" stroke="#8a93a8" stroke-width="1.4"/><path d="M62 96Q70 86 80 86T98 96Z" fill="${nyala ? '#ff9d2e' : '#6f7788'}"/>` + (nyala ? `<circle cx="80" cy="90" r="17" fill="#ffb12e" fill-opacity=".28"/>` : '');
+      g += `<path d="M74 151H86V188H110V195H50V188H74Z" fill="#8a93a8"/>` + (nyala ? `<path d="M80 ${r1(113 - 2 * Math.sin(t * 60))}Q93 128 88 141Q86 150 80 150T72 141Q67 128 80 ${r1(113 - 2 * Math.sin(t * 60))}Z" fill="#4f8dff" fill-opacity=".75"/><path d="M80 127Q86 136 83 144T77 144Q74 136 80 127Z" fill="#d9ecff"/>` : '');
+      if(nyala) for(let k = 0; k < 14; k++){ const u = t * 1.9 - k * .075, untukH = k % 2; if(u <= 0 || (untukH ? !z.h : !z.c) || u >= (untukH ? .42 : 1)) continue; const [x, y] = di(u); g += `<circle cx="${r1(x)}" cy="${r1(y + 4 * Math.sin(k * 2.1 + t * 20))}" r="4" fill="${untukH ? D : '#8a93a8'}"/>`; }
+      if(nyala && z.c) for(let k = 0; k < 4; k++) g += `<circle cx="${298 + 5 * Math.sin(k * 3 + t * 30)}" cy="${r1(178 - ((t * 90 + k * 8) % 28))}" r="${2 + k % 2}" fill="none" stroke="#fff" stroke-width="1.4"/>`;
+      s.innerHTML = g + teks(80, 54, z.n) + teks(213, 54, 'kertas kobalt') + teks(222, 192, 'air kapur') + `<path d="M252 188H270" stroke="${SAMAR}" stroke-width="1.6"/>`;
+    }
+    bakar.onclick = () => { if(henti) henti(); bakar.disabled = true; jawab.forEach(b => { b.disabled = true; }); kata('Gasnya mengalir melewati kertas kobalt, lalu masuk ke air kapur …'); henti = gerakkan(3.2, d => gambarkan(d / 3.2, 1), () => { henti = null; jadi[n] = 1; gambarkan(1); tombol(); kata(amati()); }); };
+    jawab.forEach((b, i) => { b.onclick = () => { const z = Z[n], ok = URUT[i] === KUNCI[n]; if(ok) tahu[KUNCI[n]] = true; kata(ok ? `Benar. ${[z.h && 'Air menandakan hidrogen', z.c && 'air kapur keruh menandakan karbon'].filter(Boolean).join(', dan ').replace(/^a/, 'A')}. ${z.n} adalah <b>${z.ini}</b>.` : z.c && i === 1 ? 'Belum tepat. Air kapurnya keruh, jadi ada karbon.' : z.h && i === 0 ? 'Belum tepat. Kertas kobaltnya berubah warna, jadi ada hidrogen.' : `Belum tepat. ${z.c ? 'Kertas kobaltnya tetap biru, jadi tidak ada air.' : 'Air kapurnya tetap bening, jadi tidak ada gas CO<sub>2</sub>.'}`, ok ? 'ok' : 'no'); lapor(isi, {...tahu}); }; });
+    pilih(0); tombol(); gambarkan(0); kata('Tekan Bakar, lalu amati kertas kobalt dan air kapurnya.'); lapor(isi, {});
+  });
+  misi('uji-bakar', {karbon: k => k.karbon, hidrogen: k => k.hidrogen, keduanya: k => k.keduanya});
+
+  /* ---------- 5. enam atom karbon: rantai atau cincin, tunggal atau rangkap ---------- */
+  // molekul yang digambar sebagai lingkaran bergugus. o: {warna(i), nomor: Map atom ke angka, tekan}
+  function rangka(m, X, Y, o = {}){
+    const T = tetangga(m), h = sisaH(m, T); let g = m.b.map(([i, j, k = 1]) => ikatan(X(m.a[i][0]), Y(m.a[i][1]), X(m.a[j][0]), Y(m.a[j][1]), k)).join('');
+    m.a.forEach((p, i) => { const x = X(p[0]), y = Y(p[1]), l = p[2] || 'C', w = o.warna ? o.warna(i) : 'var(--line-2)', isi = `<circle cx="${r1(x)}" cy="${r1(y)}" r="18.5" fill="var(--surface)" stroke="${w}" stroke-width="${o.warna ? 3.6 : 2}"/><text x="${r1(x)}" y="${r1(y + 4.5)}" text-anchor="middle" font-size="13" font-weight="700" fill="${TINTA}">${l === 'C' ? gugus(h[i]) : l + (h[i] ? 'H' + turun(h[i]) : '')}</text>`; g += o.tekan ? tekan('a' + i, `Atom ${l} ke-${i + 1} di gambar`, isi) : isi; });
+    return g + lencana(m, X, Y, o.nomor);
+  }
+  const lencana = (m, X, Y, nomor) => nomor ? [...nomor].map(([i, n]) => { const x = X(m.a[i][0]) + 16, y = Y(m.a[i][1]) - 16; return `<g pointer-events="none"><circle cx="${r1(x)}" cy="${r1(y)}" r="9.5" fill="${D}" stroke="var(--surface)" stroke-width="2"/><text x="${r1(x)}" y="${r1(y + 4.4)}" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">${n}</text></g>`; }).join('') : '';
+  const lurus = v => v;
+  buat('enam-karbon', isi => {
+    const RANTAI = [[42, 116], [97, 76], [152, 116], [207, 76], [262, 116], [317, 76]], CINCIN = [0, 1, 2, 3, 4, 5].map(k => [180 + 72 * Math.sin(k * Math.PI / 3), 96 - 72 * Math.cos(k * Math.PI / 3)]);
+    const NAMA = [['heksana', '1-heksena', '1,3-heksadiena', '1,3,5-heksatriena'], ['sikloheksana', 'sikloheksena', '1,3-sikloheksadiena', 'benzena']]; let c = 0;
+    const pilih = segmen(isi, 'Bentuk rantai', ['Rantai terbuka', 'Cincin'], i => { c = i; segar(); }), s = bidang(isi, 192, 'Enam atom karbon yang berikatan'), k = kendali(isi), g = geser(k, 'Ikatan rangkap dua', [0, 3, 1, 0], v => String(v), () => segar()), angka = hasil(isi, ['Rumus', 'Ikatannya', 'Golongan']), kata = kabar(isi);
+    function segar(){
+      const d = g.v, m = {a: c ? CINCIN : RANTAI, b: [0, 1, 2, 3, 4].concat(c ? 5 : []).map(i => [i, (i + 1) % 6, i % 2 === 0 && i / 2 < d ? 2 : 1])}, benzena = c && d === 3, h = hitung(m).H;
+      s.innerHTML = (benzena ? `<circle cx="180" cy="96" r="72" fill="${U}" fill-opacity=".12"/>` : '') + rangka(m, lurus, lurus, {warna: benzena ? () => U : null}) + (benzena ? teks(180, 101, 'benzena', U) : '');
+      angka('C₆H' + kecil(h), d ? 'tak jenuh' : 'jenuh', benzena ? 'aromatik' : 'alifatik');
+      kata(`Namanya <b>${NAMA[c][d]}</b>. ` + (benzena ? 'Tiga ikatan rangkapnya berselang-seling di cincin segi enam.' : d ? `Setiap ikatan rangkap dua mengurangi 2 atom H.` : c ? 'Cincinnya hanya berisi ikatan tunggal. Bandingkan jumlah H-nya dengan rantai terbuka.' : 'Semua ikatannya tunggal, jadi atom H-nya paling banyak.')); lapor(isi, {c, d});
+    }
+    pilih(0); segar();
+  });
+  misi('enam-karbon', {cincin: k => k.c === 1 && k.d === 0, tak: k => k.c === 0 && k.d > 0, aromatik: k => k.c === 1 && k.d === 3});
+
+  /* ---------- 6. deret homolog alkana ---------- */
+  const DIDIH = [0, -162, -89, -42, -.5, 36, 69, 98, 126, 151, 174], derajat = v => tulis(v, v % 1 ? 1 : 0).replace('-', '−') + ' °C';
+  buat('deret', isi => {
+    const s = bidang(isi, 210, 'Rantai alkana di atas garis suhu yang menunjukkan titik didihnya'), k = kendali(isi), g = geser(k, 'Atom karbon', [1, 10, 1, 1], v => String(v), () => segar()), angka = hasil(isi, ['Nama', 'Rumus', 'Massa relatif', 'Titik didih']), kata = kabar(isi), X = v => 26 + (v + 175) / 365 * 308;
+    function segar(){
+      const n = g.v, a = 33, x0 = 180 - a * (n - 1) / 2, P = Array.from({length: n}, (_, i) => [x0 + i * a, 58 + (n === 1 ? 0 : i % 2 ? -9 : 9)]); let garis = '', bola = '';
+      P.forEach(([x, y], i) => { if(i) garis += ikatan(...P[i - 1], x, y, 1, TINTA, 3); const v = i % 2 ? -1 : 1, tambah = (dx, dy, w) => { garis += ikatan(x, y, x + dx, y + dy, 1, SAMAR, 2); bola += w ? `<circle cx="${r1(x + dx)}" cy="${r1(y + dy)}" r="7.5" fill="${J}"/>` : `<circle cx="${r1(x + dx)}" cy="${r1(y + dy)}" r="6" fill="#eef1f7" stroke="#8a93a8" stroke-width="1.4"/>`; };
+        if(n === 1){ tambah(0, -26); tambah(0, 26); } else { tambah(-8, 24 * v); tambah(8, 24 * v); } if(i === 0) tambah(-25, n === 1 ? 0 : 8 * v, 1); if(i === n - 1) tambah(25, n === 1 ? 0 : 8 * v, 1); bola += `<circle cx="${r1(x)}" cy="${r1(y)}" r="10.5" fill="#3a3f4a" stroke="#7b8496" stroke-width="1.4"/>`; });
+      const td = DIDIH[n], cair = td > 25, t = X(td); let sumbu = `<rect x="26" y="146" width="${r1(X(25) - 26)}" height="16" rx="3" fill="${J}" fill-opacity=".2"/><rect x="${r1(X(25))}" y="146" width="${r1(334 - X(25))}" height="16" rx="3" fill="${D}" fill-opacity=".2"/>`;
+      [-150, -100, -50, 0, 50, 100, 150].forEach(v => { sumbu += `<path d="M${r1(X(v))} 162v6" stroke="${SAMAR}" stroke-width="1.6"/><text x="${r1(X(v))}" y="183" text-anchor="middle" font-size="13" fill="${SAMAR}">${String(v).replace('-', '−')}</text>`; });
+      sumbu += `<path d="M${r1(X(25))} 138V168" stroke="${TINTA}" stroke-width="2"/>` + `<text x="${r1(X(25))}" y="203" text-anchor="middle" font-size="13" font-weight="600" fill="${TINTA}">suhu ruang 25 °C</text>` + `<path d="M${r1(t)} 146l-7 -12h14Z" fill="${cair ? D : J}"/><circle cx="${r1(t)}" cy="154" r="6" fill="${cair ? D : J}" stroke="var(--surface)" stroke-width="2"/>` + teks(jepit(t, 68, 292), 126, `mendidih di ${derajat(td)}`, cair ? D : J);
+      s.innerHTML = garis + bola + sumbu; angka(AWAL[n] + 'ana', (n > 1 ? 'C' + kecil(n) : 'C') + 'H' + kecil(2 * n + 2), String(14 * n + 2), derajat(td));
+      kata(`Atom H: 2 × ${n} dari badan rantai, ditambah 2 di ujung (jingga). Di suhu ruang, ${AWAL[n]}ana berwujud <b>${cair ? 'cair' : 'gas'}</b>.`); lapor(isi, {n});
+    }
+    segar();
+  });
+  misi('deret', {delapan: k => k.n === 8, gas: k => k.n === 4, massa: k => k.n === 10});
+
+  /* ---------- 7. memilih rantai utama dan arah nomornya ---------- */
+  const rekat = nama => nama.replace(/-/g, '-\u2060');   // nama senyawa tidak terpenggal di tanda hubungnya
+  const petaNomor = jalur => new Map(jalur.map((a, i) => [a, i + 1]));
+  function alamat(isi, M, label, hintLain){
+    const X = c => 30 + 50 * c; let n = 0, p = null, q = null; const beres = M.map(() => false);
+    const pilih = segmen(isi, 'Pilih molekul', M.map((_, i) => 'Molekul ' + (i + 1)), i => { n = i; p = q = null; segar(); }), s = bidang(isi, M[0].tinggi || 210, label), angka = hasil(isi, ['Rantai utama', 'Nama jadi']), kata = kabar(isi);
+    function segar(){
+      const m = M[n], Y = r => 30 + 50 * r, T = tetangga(m); let jalur = [], r;
+      if(q != null){ jalur = jalurAntara(T, p, q); r = baca(m, jalur, T); } else if(p != null) jalur = [p];
+      s.innerHTML = (jalur.length > 1 ? pita(jalur.map(i => [X(m.a[i][0]), Y(m.a[i][1])]), D) : '') + rangka(m, X, Y, {tekan: true, warna: i => jalur.includes(i) ? D : r ? J : 'var(--line-2)', nomor: petaNomor(jalur)});
+      if(!r){ angka('…', '…'); kata(p == null ? 'Ketuk atom C yang menjadi <b>nomor 1</b>.' : 'Sekarang ketuk <b>ujung satunya</b>.'); lapor(isi, {beres: beres.slice()}); return; }
+      const best = bacaan(m)[0], akhir = !r.letak.length ? 'ana' : r.nama.slice(-3), salah = hintLain && hintLain(r, best) || (r.n < best.n ? `Rantai ini hanya ${r.n} atom C. Ada yang lebih panjang, dan rantai utama boleh berbelok.` : banding(r.letak, best.letak) > 0 ? 'Ikatan rangkapnya bisa mendapat nomor lebih kecil. Coba mulai dari ujung lain.' : banding(r.nomor, best.nomor) > 0 ? 'Rantainya sudah terpanjang, tetapi nomor cabangnya bisa lebih kecil. Coba mulai dari ujung lain.' : '');
+      angka(`${r.n} atom C`, r.nama); if(!salah) beres[n] = true; kata(salah ? salah + ' Ketuk atom C untuk mengulang.' : `Benar, namanya <b>${rekat(r.nama)}</b>.`, salah ? 'no' : 'ok'); lapor(isi, {beres: beres.slice()});
+    }
+    ketuk(s, k => { const i = +k.slice(1); if(p == null || q != null){ p = i; q = null; } else if(i !== p) q = i; segar(); }); pilih(0); segar();
+  }
+  buat('alamat', isi => alamat(isi, [
+    {a: [[0, 2], [1, 2], [2, 2], [3, 2], [4, 2], [5, 2], [4, 1]], b: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [4, 6]]},
+    {a: [[1, 1], [2, 1], [3, 1], [4, 1], [5, 1], [4, 2], [4, 3]], b: [[0, 1], [1, 2], [2, 3], [3, 4], [3, 5], [5, 6]]},
+    {a: [[0, 0], [0, 1], [1, 1], [2, 1], [3, 1], [4, 1], [4, 2], [5, 2], [2, 2], [2, 3]], b: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 7], [3, 8], [8, 9]]}], 'Rantai karbon bercabang. Ketuk kedua ujung rantai utamanya'));
+  misi('alamat', {arah: k => k.beres[0], belok: k => k.beres[1], etil: k => k.beres[2]});
+
+  /* ---------- 8. merakit alkana dari namanya ---------- */
+  buat('perakit', isi => {
+    const kotak = el('<div></div>'), angka = hasil(isi, ['Nama IUPAC']), kata = kabar(isi); isi.prepend(kotak); let utama = {jalur: [], cabang: []};
+    const awal = {a: [[1, 2], [2, 2], [3, 2]], b: [[0, 1, 1], [1, 2, 1]]};
+    papan(kotak, {label: 'Papan rakit alkana', awal, maks: 10, warna: i => utama.jalur.includes(i) ? D : J, bawah: (m, X, Y) => { utama = bacaan(m)[0]; return utama.jalur.length > 1 ? pita(utama.jalur.map(i => [X(m.a[i][0]), Y(m.a[i][1])]), D) : ''; }, atas: (m, X, Y) => lencana(m, X, Y, petaNomor(utama.jalur))}, () => {
+      angka(utama.sah ? utama.nama : '…'); kata(!utama.sah ? 'Cabangnya sendiri bercabang rumit. Sederhanakan dulu.' : `Rantai utama <b>${utama.n} atom C</b> (biru)` + (utama.cabang.length ? `, cabangnya ${utama.cabang.map(c => `<b>${c.nama}</b> di nomor ${c.no}`).join(', ')}.` : ', tanpa cabang.')); lapor(isi, {nama: utama.nama});
+    }).atur(awal);
+  });
+  misi('perakit', {kembar: k => k.nama === '2,4-dimetilpentana', campur: k => k.nama === '3-etil-2-metilpentana', sulit: k => k.nama === '3-etil-3-metilheksana'});
 })();

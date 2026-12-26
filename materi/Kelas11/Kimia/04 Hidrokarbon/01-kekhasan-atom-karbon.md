@@ -20,7 +20,7 @@ Apa keistimewaan atom karbon, sampai bisa membentuk zat sebanyak itu?
 ## Tebak dulu | Tiga karbon bergandengan
 
 :::tebak tiga-karbon
-Atom karbon membentuk 4 ikatan, hidrogen hanya 1. Kalau tiga atom karbon berjajar, berapa atom hidrogen paling banyak yang bisa ikut terikat?
+Atom karbon membentuk 4 ikatan, hidrogen hanya 1. Kalau tiga atom karbon berjajar, berapa atom hidrogen paling banyak yang bisa ikut terikat?
 - 4
 - 6
 - * 8
@@ -55,7 +55,7 @@ Keempat ikatan saling menjauh, jadi bentuknya limas segitiga, bukan salib datar.
 :::
 
 :::definisi Tiga kekhasan atom karbon
-- Membentuk **4 ikatan kovalen** yang kuat, karena atomnya kecil.
+- Membentuk **4 ikatan kovalen** yang kuat, karena atomnya kecil.
 - Bisa mengikat **sesama karbon** menjadi rantai lurus, rantai bercabang, atau cincin.
 - Ikatan antarkarbonnya bisa **tunggal**, **rangkap dua**, atau **rangkap tiga**.
 :::
@@ -66,19 +66,19 @@ Rantai lurus, bercabang, dan cincin. Setiap C tetap punya empat garis.
 
 :::bertahap
 ### Dua karbon berikatan tunggal
-Dua atom C berikatan tunggal. Berapa atom H yang ikut terikat?
-1. Setiap C membentuk 4 ikatan, dan satu sudah dipakai untuk C di sebelahnya.
-2. Sisanya 3 ikatan per atom, jadi H-nya $3 + 3 = 6$. Rumusnya $\mathrm{C_2H_6}$.
+Dua atom C berikatan tunggal. Berapa atom H yang ikut terikat?
+1. Setiap C membentuk 4 ikatan, dan satu sudah dipakai untuk C di sebelahnya.
+2. Sisanya 3 ikatan per atom, jadi H-nya $3 + 3 = 6$. Rumusnya $\mathrm{C_2H_6}$.
 ### Rangkap dua di ujung
-Tiga atom C berjajar: $\mathrm{C{=}C{-}C}$. Lengkapi atom H-nya.
-1. C pertama memakai 2 ikatan, jadi H-nya [[2]].
-2. C kedua memakai 3 ikatan, jadi H-nya [[1]].
-3. C ketiga memakai 1 ikatan, jadi H-nya 3. Rumusnya $\mathrm{C_3H_6}$.
+Tiga atom C berjajar: $\mathrm{C{=}C{-}C}$. Lengkapi atom H-nya.
+1. C pertama memakai 2 ikatan, jadi H-nya [[2]].
+2. C kedua memakai 3 ikatan, jadi H-nya [[1]].
+3. C ketiga memakai 1 ikatan, jadi H-nya 3. Rumusnya $\mathrm{C_3H_6}$.
 ### Rangkap tiga di tengah
-Lima atom C berjajar: C–C≡C–C–C. Berapa atom H yang ikut terikat?
+Lima atom C berjajar: C–C≡C–C–C. Berapa atom H yang ikut terikat?
 jawab: 8
 satuan: atom H
-keliru: 12 | Itu kalau semua ikatannya tunggal. Rangkap tiga memakai 3 ikatan di setiap atomnya.
+keliru: 12 | Itu kalau semua ikatannya tunggal. Rangkap tiga memakai 3 ikatan di setiap atomnya.
 keliru: 10 | Itu untuk ikatan rangkap dua.
 bahas: H-nya $3 + 0 + 0 + 2 + 3 = 8$, jadi rumusnya $\mathrm{C_5H_8}$.
 :::
@@ -88,7 +88,7 @@ bahas: H-nya $3 + 0 + 0 + 2 + 3 = 8$, jadi rumusnya $\mathrm{C_5H_8}$.
 :::nyata
 ### Intan
 ikon: kubus
-Setiap atom C mengikat 4 atom C lain ke segala arah. Hasilnya jaringan yang sangat keras.
+Setiap atom C mengikat 4 atom C lain ke segala arah. Hasilnya jaringan yang sangat keras.
 ### Plastik
 ikon: toples
 Botol sabun dan ember dibuat dari rantai karbon yang panjangnya ribuan atom.
@@ -104,18 +104,18 @@ Struktur mana yang **tidak mungkin** ada?
 - [x] $\mathrm{CH_3{=}CH_3}$
 - [ ] $\mathrm{CH{\equiv}CH}$
 
-Petunjuk: Hitung ikatan di setiap atom C. Garis rangkap dua dihitung dua.
+Petunjuk: Hitung ikatan di setiap atom C. Garis rangkap dua dihitung dua.
 Pembahasan: Pada $\mathrm{CH_3{=}CH_3}$, setiap C punya $3 + 2 = 5$ ikatan. Karbon hanya bisa membentuk 4.
 :::
 
 :::cek
-Molekul butana berisi 4 atom C dan 10 atom H. Satu atom H-nya diganti dengan atom C baru, lalu C baru itu dilengkapi H. Jumlah atom H sekarang …
+Molekul butana berisi 4 atom C dan 10 atom H. Satu atom H-nya diganti dengan atom C baru, lalu C baru itu dilengkapi H. Jumlah atom H sekarang …
 
 - [ ] 11
 - [x] 12
 - [ ] 13
 - [ ] 14
 
-Petunjuk: Satu H hilang. Berapa ikatan kosong di atom C yang baru?
-Pembahasan: C baru memakai 1 ikatan untuk menempel dan mengikat 3 H, jadi $10 - 1 + 3 = 12$.
+Petunjuk: Satu H hilang. Berapa ikatan kosong di atom C yang baru?
+Pembahasan: C baru memakai 1 ikatan untuk menempel dan mengikat 3 H, jadi $10 - 1 + 3 = 12$.
 :::
