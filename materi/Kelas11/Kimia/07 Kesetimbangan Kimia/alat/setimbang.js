@@ -73,4 +73,76 @@
     {g: 'darah', n: 'Darah mengikat oksigen', k: 0, tanya: 'Hemoglobin mengikat oksigen di paru-paru. Di otot?', benar: 'Benar. Diikat di paru-paru, dilepas di otot, lalu diikat lagi, sepanjang hidupmu.', salah: 'Kalau oksigennya tidak pernah lepas lagi, ototmu tidak kebagian.'},
     {g: 'kembang', n: 'Kembang api meledak', k: 1, tanya: 'Serbuknya menyala, lalu …', benar: 'Benar. Serbuknya sudah berubah menjadi asap dan abu.', salah: 'Bisakah asap di langit dikumpulkan menjadi kembang api baru?'}]}));
   misi('pilah-balik', {semua: k => k.benar === 6});
+
+  /* ---------- molekul yang melayang di dalam kotak ----------
+     Tiap molekul: {j: jenis, x, y, vx, vy, q: putaran, w: laju putar}. langkah(dt) dipanggil di setiap gambar baru, jadi alatnya bisa mengatur reaksinya.
+     Berjalan hanya selama alatnya terlihat di layar. */
+  const kawanan = (svg, wadah, k, {kotak, skala = .62, laju = 24, benih = 7, langkah = () => {}}) => {
+    let a = benih, jalan = false, lalu = 0; const M = [], K = {kotak, laju}, acak = () => (a = (a * 16807) % 2147483647) / 2147483647;
+    const lukis = m => { m.isi.innerHTML = MOLEKUL[m.j].map(([b, u, v]) => atom(k, b, u, v)).join(''); m.r = Math.max(...MOLEKUL[m.j].map(([b, u, v]) => Math.hypot(u, v) + ATOM[b][0])) * skala; }, taruh = m => m.e.setAttribute('transform', `translate(${r1(m.x)} ${r1(m.y)})`), putar = m => m.isi.setAttribute('transform', `rotate(${r1(m.q)}) scale(${skala})`);
+    const tambah = (j, x, y, lain = {}) => { const [x0, y0, x1, y1] = K.kotak, s = 2 * Math.PI * acak(), v = .6 + .8 * acak(), m = {j, x: x ?? x0 + 12 + (x1 - x0 - 24) * acak(), y: y ?? y0 + 12 + (y1 - y0 - 24) * acak(), vx: v * Math.cos(s), vy: v * Math.sin(s), q: 360 * acak(), w: 80 * (acak() - .5), ...lain}; m.e = unsur('g', {}, wadah); m.isi = unsur('g', {}, m.e); lukis(m); taruh(m); putar(m); M.push(m); return m; };
+    const buang = m => { m.e.remove(); const i = M.indexOf(m); if(i >= 0) M.splice(i, 1); }, ganti = (m, j) => { m.j = j; lukis(m); putar(m); }, kosongkan = () => { while(M.length) buang(M[0]); };
+    // titik awal yang tersebar rata, supaya tidak menumpuk
+    const sebar = (jenis) => { kosongkan(); const [x0, y0, x1, y1] = K.kotak, n = jenis.length, kol = Math.max(1, Math.round(Math.sqrt(n * (x1 - x0) / (y1 - y0)))), brs = Math.ceil(n / kol), urut = [...jenis.keys()].sort((p, q) => (p * 7919 + 13) % 101 - (q * 7919 + 13) % 101); urut.forEach((p, i) => { const c = i % kol, b = Math.floor(i / kol), isi = b === brs - 1 ? n - kol * (brs - 1) : kol; tambah(jenis[p], x0 + (x1 - x0) * (c + .5) / isi + 4 * (acak() - .5), y0 + (y1 - y0) * (b + .5) / brs + 4 * (acak() - .5)); }); };
+    function detak(w){
+      if(!jalan) return; const dt = Math.min(.05, (w - lalu) / 1000 || 0); lalu = w; langkah(dt); const [x0, y0, x1, y1] = K.kotak;
+      for(const m of M){ if(!m.kejar){ m.x += m.vx * K.laju * dt; m.y += m.vy * K.laju * dt; m.q += m.w * dt; if(m.x < x0 + m.r){ m.x = x0 + m.r; m.vx = Math.abs(m.vx); } if(m.x > x1 - m.r){ m.x = x1 - m.r; m.vx = -Math.abs(m.vx); } if(m.y < y0 + m.r){ m.y = y0 + m.r; m.vy = Math.abs(m.vy); } if(m.y > y1 - m.r){ m.y = y1 - m.r; m.vy = -Math.abs(m.vy); } } }
+      for(let i = 0; i < M.length; i++) for(let j = 0; j < i; j++){ const p = M[i], q = M[j]; if(p.kejar || q.kejar) continue; const dx = p.x - q.x, dy = p.y - q.y, L = Math.hypot(dx, dy) || 1, rapatnya = (p.r + q.r) * .92 - L; if(rapatnya > 0){ const u = dx / L, v = dy / L, d = rapatnya * Math.min(.5, 9 * dt); p.x += u * d; p.y += v * d; q.x -= u * d; q.y -= v * d; const a = (p.vx - q.vx) * u + (p.vy - q.vy) * v; if(a < 0){ p.vx -= a * u; p.vy -= a * v; q.vx += a * u; q.vy += a * v; } } }
+      for(const m of M){ if(!m.kejar){ m.x = jepit(m.x, x0 + m.r, x1 - m.r); m.y = jepit(m.y, y0 + m.r, y1 - m.r); const v = Math.hypot(m.vx, m.vy); if(v < .55 || v > 1.5){ const f = v < .05 ? 0 : (v < .55 ? .55 : 1.5) / v; m.vx = f ? m.vx * f : .55; m.vy *= f || 1; } } taruh(m); putar(m); }
+      requestAnimationFrame(detak);
+    }
+    if(!DIAM) new IntersectionObserver(e => { const ya = e[0].isIntersecting; if(ya && !jalan){ jalan = true; lalu = performance.now(); requestAnimationFrame(detak); } else if(!ya) jalan = false; }).observe(svg);
+    return {M, K, acak, tambah, buang, ganti, kosongkan, sebar, segarkan: () => M.forEach(taruh)};
+  };
+  // lingkaran kecil yang mengembang lalu hilang, tanda satu reaksi baru terjadi
+  const kilat = (g, x, y, w) => { const c = unsur('circle', {cx: r1(x), cy: r1(y), r: 14, fill: 'none', stroke: w, 'stroke-width': 3}, g); if(DIAM){ c.remove(); return; } c.style.transformOrigin = `${r1(x)}px ${r1(y)}px`; c.animate([{opacity: .95, transform: 'scale(.5)'}, {opacity: 0, transform: 'scale(1.7)'}], {duration: 650}).onfinish = () => c.remove(); };
+  /* sumbu grafik kecil di kotak (x0, y0)-(x1, y1), y0 di bawah; ty: angka di sumbu tegak [nilai, tulisan] */
+  const sumbu = ({x0, y0, x1, y1, fy, ty = [], nx = 'waktu'}) => ty.map(([v, t]) => `<path d="M${x0 - 4} ${r1(fy(v))}H${x1 - 4}" stroke="var(--line-2)" stroke-width="1"/>` + kecil(x0 - 7, fy(v) + 4.5, t, 'end')).join('') + `<path d="M${x0} ${y1}V${y0}H${x1}" fill="none" stroke="var(--ink)" stroke-width="1.6"/><path d="M${x0 - 3.5} ${y1 + 5}L${x0} ${y1 - 2}L${x0 + 3.5} ${y1 + 5}ZM${x1 - 5} ${y0 - 3.5}L${x1 + 2} ${y0}L${x1 - 5} ${y0 + 3.5}Z" fill="var(--ink)"/>` + (nx ? kecil(x1, y0 + 16, nx, 'end') : '');
+  const jejak = (P, w, lain = '') => P.length > 1 ? `<path d="M${P.map(([x, y]) => r1(x) + ' ' + r1(y)).join('L')}" fill="none" stroke="${w}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" ${lain}/>` : '';
+  const rentang = (a, b, n) => Array.from({length: n + 1}, (_, i) => a + (b - a) * i / n);
+  const kata2 = (t, w) => `<tspan style="fill:${w}">${t}</tspan>`;
+
+  /* ---------- 2. N₂O₄ dan NO₂ sampai setimbang: 40 satuan NO₂ di satu wadah tertutup ----------
+     laju maju k1·n(N₂O₄), laju balik k2·n(NO₂)²; setimbang di 12 N₂O₄ dan 16 NO₂, dari mana pun mulainya */
+  buat('dinamis', isi => {
+    const K1 = .114, K2 = K1 * 12 / 256, LAMA = 24, mulai = segmen(isi, 'Isi wadah mula-mula', [rs('N2O4'), rs('NO2')].map((_, i) => 'Mulai dari ' + rh(i ? 'NO2' : 'N2O4')), i => atur(i));
+    const s = bidang(isi, 240, 'Kiri: wadah tertutup berisi molekul N₂O₄ dan NO₂ yang terus berubah satu menjadi yang lain. Kanan: grafik jumlah molekul dan grafik laju reaksi terhadap waktu'), kl = id();
+    const [tandai] = tombol(isi, ['Tandai satu molekul', () => { if(tanda) lepasTanda(); else pasangTanda(); }], ['↺', () => atur(mode)]), angka = hasil(isi, ['Molekul ' + rh('N2O4'), 'Molekul ' + rh('NO2')]), kata = kabar(isi);
+    s.innerHTML = `<defs>${kilau(kl)}</defs><rect x="3" y="3" width="166" height="234" rx="14" fill="var(--surface)" stroke="var(--line-2)" stroke-width="2.4"/><rect x="4.5" y="4.5" width="163" height="231" rx="12.6" fill="#a5551c" fill-opacity="0"/><g></g><g></g><g></g><g></g>`; const [, , warnaGas, kilatan, wadah, cincin, grafik] = s.children;
+    s.style.marginTop = '12px'; let mode = 0, n = 20, t = 0, G = [], hutang = [0, 0], tanda = null, ganti = 0, sejak = 0, akhir = '', pasangan = [], mantap = false;
+    const W = kawanan(s, wadah, kl, {kotak: [6, 6, 166, 234], skala: .66, langkah}), jumlah = () => [W.M.filter(m => m.j === 'N2O4').length, W.M.filter(m => m.j === 'NO2').length];
+    const bertanda = m => tanda && m.id === tanda;
+    function pasangTanda(){ const m = W.M.filter(m => m.j === 'NO2')[0] || W.M[0]; W.M.forEach((x, i) => { x.id = i + 1; }); tanda = m.id; ganti = 0; sejak = 0; tandai.textContent = 'Lepas tandanya'; cerita(); }
+    function lepasTanda(){ tanda = null; cincin.innerHTML = ''; tandai.textContent = 'Tandai satu molekul'; cerita(); }
+    const berganti = () => { ganti++; sejak = 0; cerita(); };
+    // satu N₂O₄ pecah menjadi dua NO₂; molekul bertanda didahulukan kalau sudah lama tidak berganti
+    function pecahkan(){ const A = W.M.filter(m => m.j === 'N2O4'); if(!A.length) return; const m = (sejak > 2.5 && A.find(bertanda)) || A[Math.floor(W.acak() * A.length)], q = m.q * Math.PI / 180, c = Math.cos(q), d = Math.sin(q); kilat(kilatan, m.x, m.y, D);
+      const b = W.tambah('NO2', m.x + 7 * c, m.y + 7 * d, {vx: c, vy: d, q: m.q + 90}); W.ganti(m, 'NO2'); m.x -= 7 * c; m.y -= 7 * d; m.vx = -c; m.vy = -d; b.id = 0; if(bertanda(m)) berganti(); }
+    // dua NO₂ yang paling dekat saling mendekat, lalu menjadi satu N₂O₄
+    function jodohkan(){ const A = W.M.filter(m => m.j === 'NO2' && !m.kejar); if(A.length < 2) return; let p = null, dekat = 1e9; const C = sejak > 2.5 ? A.filter(bertanda) : []; for(const u of C.length ? C : A) for(const v of A) if(u !== v){ const j = Math.hypot(u.x - v.x, u.y - v.y); if(j < dekat){ dekat = j; p = [u, v]; } } p.forEach(m => { m.kejar = true; }); pasangan.push({p, t: 0, dari: p.map(m => [m.x, m.y, m.q]), ke: [(p[0].x + p[1].x) / 2, (p[0].y + p[1].y) / 2]}); }
+    function langkah(dt){
+      t += dt; sejak += dt; const r = [K1 * n, K2 * (40 - 2 * n) ** 2]; n += (r[1] - r[0]) * dt; hutang[0] += r[0] * dt; hutang[1] += r[1] * dt;
+      // penggabungan butuh 0,4 detik, jadi dimulai lebih awal. Setelah setimbang, setiap penggabungan langsung diikuti satu pemecahan, jadi jumlahnya tetap 12 dan 16
+      if(!mantap && !pasangan.length && Math.abs(n - 12) < .12 && W.M.filter(m => m.j === 'N2O4').length === 12){ mantap = true; hutang = [0, .5]; }
+      while(!mantap && hutang[0] >= 1){ hutang[0]--; pecahkan(); } while(hutang[1] + (mantap ? 0 : .4 * r[1]) >= 1){ hutang[1]--; jodohkan(); }
+      pasangan = pasangan.filter(o => { o.t += dt / .4; const f = Math.min(1, o.t), [u, v] = o.p, a = Math.atan2(o.dari[1][1] - o.dari[0][1], o.dari[1][0] - o.dari[0][0]); o.p.forEach((m, i) => { const e = i ? 1 : -1; m.x = o.dari[i][0] + (o.ke[0] + e * 5 * Math.cos(a) - o.dari[i][0]) * f; m.y = o.dari[i][1] + (o.ke[1] + e * 5 * Math.sin(a) - o.dari[i][1]) * f; }); if(f < 1) return true;
+        const m = bertanda(v) ? v : u, z = m === u ? v : u; kilat(kilatan, o.ke[0], o.ke[1], J); W.ganti(m, 'N2O4'); m.x = o.ke[0]; m.y = o.ke[1]; m.q = a * 180 / Math.PI; m.kejar = false; W.buang(z); if(bertanda(m)) berganti(); if(mantap) pecahkan(); return false; });
+      const tt = tanda && W.M.find(bertanda); if(tt) cincin.innerHTML = `<circle cx="${r1(tt.x)}" cy="${r1(tt.y)}" r="${tt.j === 'NO2' ? 13 : 16}" fill="none" stroke="${U}" stroke-width="3"/>`;
+      if(!G.length || t - G[G.length - 1][0] > .2){ G.push([t, n, r[0], r[1]]); if(G.length > 400) G.shift(); lukis(); }
+    }
+    const X0 = 208, X1 = 356, maks = () => mode ? 9 : 2.5, geserX = () => Math.max(0, t - LAMA);
+    function lukis(){
+      const g0 = geserX(), fx = q => X0 + (X1 - 10 - X0) * (q - g0) / LAMA, A = {x0: X0, y0: 96, x1: X1, y1: 20, fy: v => 96 - 70 * v / 40, ty: [[20, '20'], [40, '40']], nx: ''}, B = {x0: X0, y0: 216, x1: X1, y1: 140, fy: v => 216 - 70 * v / maks(), ty: mode ? [[3, '3'], [6, '6'], [9, '9']] : [[1, '1'], [2, '2']]}, V = G.filter(q => q[0] >= g0), i = V.findIndex(q => Math.abs(q[2] - q[3]) < .04 * q[2]);
+      const [a, b] = jumlah(), tenang = Math.abs(K1 * n - K2 * (40 - 2 * n) ** 2) < .04 * K1 * n; let o = '';
+      if(i >= 0){ const x = fx(V[i][0]); o += [A, B].map(q => `<rect x="${r1(x)}" y="${q.y1}" width="${r1(Math.max(0, fx(t) - x))}" height="${q.y0 - q.y1}" fill="${U}" fill-opacity=".13"/>`).join(''); }
+      o += sumbu(A) + sumbu(B) + jejak(V.map(q => [fx(q[0]), A.fy(q[1])]), D) + jejak(V.map(q => [fx(q[0]), A.fy(40 - 2 * q[1])]), J) + jejak(V.map(q => [fx(q[0]), B.fy(Math.min(q[2], maks()))]), D) + jejak((i < 0 ? V : V.slice(0, i + 1)).map(q => [fx(q[0]), B.fy(Math.min(q[3], maks()))]), J) + (i < 0 ? '' : jejak(V.slice(i).map(q => [fx(q[0]), B.fy(Math.min(q[3], maks()))]), J, 'stroke-dasharray="6 6" stroke-linecap="butt"')) + kecil(X0 + 74, 12, `jumlah: ${kata2(rs('N2O4'), D)}, ${kata2(rs('NO2'), J)}`) + kecil(X0 + 74, 132, `laju: ${kata2('maju', D)}, ${kata2('balik', J)}`);
+      grafik.innerHTML = o; warnaGas.setAttribute('fill-opacity', r1(100 * (.04 + .34 * b / 40)) / 100); angka(String(a), String(b)); const kini = `${mode}${tenang}${ganti}${!!tanda}${t < 2.5}`; if(kini !== akhir){ akhir = kini; cerita(tenang); }
+    }
+    function cerita(tenang = Math.abs(K1 * n - K2 * (40 - 2 * n) ** 2) < .04 * K1 * n){
+      kata(tanda ? ganti ? `Molekul bertanda sudah berubah <b>${ganti} kali</b>${tenang ? ', padahal grafik jumlahnya mendatar' : ''}.` : 'Ikuti molekul yang dilingkari ungu.' : tenang ? `<b>Setimbang.</b> Kedua lajunya sama, jadi jumlahnya tetap. Reaksinya masih berjalan.` : t < 2.5 ? `Kilat biru: ${rh('N2O4')} pecah. Kilat jingga: dua ${rh('NO2')} bergabung.` : mode ? 'Laju balik lebih besar, jadi ' + rh('NO2') + ' berkurang.' : 'Laju maju lebih besar, jadi ' + rh('N2O4') + ' berkurang.', tenang || ganti > 2 ? 'ok' : ''); lapor(isi, {mode, tenang, ganti});
+    }
+    function atur(i){ mode = i; mulai(i); n = i ? 0 : 20; t = 0; G = []; hutang = [0, 0]; pasangan = []; mantap = false; akhir = ''; tanda = null; ganti = 0; cincin.innerHTML = kilatan.innerHTML = ''; tandai.textContent = 'Tandai satu molekul'; W.sebar(Array(i ? 40 : 20).fill(i ? 'NO2' : 'N2O4')); if(DIAM){ for(let q = 0; q < 24; q += .05){ const a = K1 * n, b = K2 * (40 - 2 * n) ** 2; if(!(Math.round(q * 20) % 4)) G.push([q, n, a, b]); n += (b - a) * .05; } t = 24; W.sebar([...Array(12).fill('N2O4'), ...Array(16).fill('NO2')]); } lukis(); }
+    atur(0);
+  });
+  misi('dinamis', {setimbang: k => k.tenang, balik: k => k.mode === 1 && k.tenang, ikuti: k => k.ganti >= 3});
 })();

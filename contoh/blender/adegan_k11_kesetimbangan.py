@@ -167,3 +167,37 @@ def k11e_p_kembang():
     h = mat('atap malam', '#1a2038', .9); d = mat('dinding malam', '#2a3152', .9); j = pijar('jendela malam', '#ffc766', 2.4); a = random.Random(8)
     for i in range(9): x = -9 + 2.3 * i + a.uniform(-.3, .3); t = a.uniform(1.3, 2.1); kubus((2.0, 2, t), (x, 2, -2.2 + t / 2), d, .02); jala('atap', [(x - 1.25, .8, t - 2.2), (x + 1.25, .8, t - 2.2), (x, .8, t - 1.2), (x - 1.25, 3.2, t - 2.2), (x + 1.25, 3.2, t - 2.2), (x, 3.2, t - 1.2)], [(0, 1, 2), (3, 5, 4), (0, 2, 5, 3), (1, 4, 5, 2)], h, halus=False); kubus((.42, .05, .5), (x + a.uniform(-.4, .4), .98, t - 3.0), j, .02)
     kamera((0, -13, .4), (0, 3, 2.9), 36); return dict(terang=.1)
+
+# ---------- pelajaran 2: kesetimbangan dinamis ----------
+def _kamar(lantai=('#c79a66', '#a4743f'), dinding='#dfe8ea', y=4.5, lis='#f6f4ee'):
+    """Kamar sederhana: lantai kayu, dinding polos, dan lis putih."""
+    kubus((60, 30, .2), (0, y - 15, -.1), kayu('lantai kamar', *lantai, 1, 'X', .4), 0); [kubus((60, .02, .012), (0, y - 1.2 * i, .002), mat('celah lantai', '#7c5630', .9), 0) for i in range(1, 14)]
+    kubus((60, .4, 24), (0, y + .2, 11), mat('dinding polos', dinding, .95, benjol=.08, frek=20, jarak=.01), 0); kubus((60, .14, .6), (0, y - .05, .3), mat('lis', lis, .5, lapis=.2), .05)
+def _tanaman(x, y, s=1, pot='#e8e3d8', benih=1, n=16):
+    """Tanaman pot berdaun lebar."""
+    a = random.Random(benih); bubut([(0, 0), (.72, 0), (.95, 1.35), (1.0, 1.5), (.88, 1.5), (.82, 1.3), (0, 1.25)], mat('pot ' + pot, pot, .5, lapis=.3), (x, y, 0)).scale = (s,) * 3; d = mat('daun pot', '#3f8f4a', .45, lapis=.3, sss=.15, ragam=.35, gelap='#2c6d38', frek=2)
+    for i in range(n):
+        q, t, l = 2 * pi * i / n + a.uniform(-.25, .25), a.uniform(1.3, 3.3), a.uniform(1.3, 2.2)
+        def f(u, v, q=q, t=t, l=l): r = .1 + l * v * .82; w = .42 * sin(pi * min(1, v * .96 + .04)) ** .8 * (u - .5) * 2; z = 1.3 + t * sin(min(1.45, v * 1.5)) - .75 * v ** 3 * l * .7 + .12 * abs(u - .5); return (r * cos(q) - w * sin(q), r * sin(q) + w * cos(q), z)
+        lembar(f, 8, 16, d, (x, y, 0), tebal=.02).scale = (s,) * 3
+def k11e_lari():
+    """Pelari di atas treadmill: kaki dan sabuknya terus bergerak, tempatnya tetap."""
+    _kamar(('#c9a273', '#a57a49'), '#d9e6ea', 3.6); h, p, l = mat('rangka treadmill', '#2c313b', .35, lapis=.5), mat('sabuk', '#3a3f4a', .85, benjol=.3, frek=40, jarak=.01), mat('garis sabuk', '#f1f3f6', .7)
+    kubus((8.4, 2.9, .5), (.2, 0, .42), h, .18); kubus((7.4, 2.1, .06), (-.1, 0, .70), p, .03); [kubus((.16, 1.9, .02), (-3.4 + 1.1 * i, 0, .735), l, 0) for i in range(7)]; [kubus((7.8, .3, .12), (0, y, .72), _baja('#aeb6c4', .35), .05) for y in (-1.22, 1.22)]
+    for y in (-1.25, 1.25): antara((3.7, y, .6), (4.35, y, 5.2), .15, h); antara((4.3, y, 4.75), (2.5, y, 4.55), .11, h); bola(.13, (2.5, y, 4.55), h, seg=20)
+    kubus((.5, 2.9, 1.5), (4.4, 0, 5.4), h, .16, (0, rad(-24), 0)); kubus((.04, 2.3, 1.0), (4.13, 0, 5.52), pijar('layar treadmill', '#8fe3ff', .9), .05, (0, rad(-24), 0))
+    with Kumpul() as g: orang(dict(leher=(.42, 1.98), siku=((-.55, 1.25), (.62, 1.0)), tangan=((-.12, .55), (1.28, 1.42)), lutut=((.98, -.62), (-.32, -1.08)), kaki=((.86, -1.72), (-1.28, -1.36)), tunduk=.12), '#e2572f', '#24304a')
+    induk(g.isi, (-.3, 0, 3.05), (0, 0, 0), 1.08); _tanaman(-7.4, 1.6, 1.15, '#f2efe6', 4); kubus((3.6, .12, 2.7), (-3.6, 3.36, 6.4), mat('bingkai lari', '#f7f5ef', .5), .05); lembar(lambda u, v: (-3.6 + 3.2 * (u - .5), 3.28, 6.4 + 2.3 * (v - .5)), 1, 1, mat('gambar lari', '#f2b84f', .8)); bola(.62, (-3.0, 3.3, 6.7), mat('lingkar gambar', '#e2572f', .8), (1, .05, 1), 32)
+    langit([(-1, '#cfc7b8'), (0, '#fff6e8'), (1, '#e6f0ff')], .55); lampu((-7, -9, 10), 1300, 5, '#fff1da', (0, 0, 3)); lampu((8, -7, 7), 620, 5, '#dbe8ff', (0, 0, 3)); kamera((-2.4, -16.5, 5.2), (-.3, 0, 3.25), 40); return dict(terang=.05)
+def _botol_air(x, y, isi, sumbat, s=1):
+    """Botol kaca berisi air setinggi isi; pita merah menandai tinggi airnya mula-mula."""
+    k = kaca_jernih(); P = [(0, 0), (1.12, 0), (1.25, .14), (1.27, 4.1), (1.1, 4.75), (.5, 5.35), (.46, 6.2), (.56, 6.3), (.56, 6.55), (.42, 6.55), (.36, 6.3), (.36, 5.4), (1.0, 4.65), (1.17, 4.1), (1.15, .22), (0, .16)]; bubut(P, k, (x, y, 0)); w = cairan('air botol', '#58b4e6', .72, .03); bubut([(0, .17), (1.13, .23), (1.15, isi), (1.13, isi + .03), (0, isi + .03)], w, (x, y, 0))
+    m = mat('pita tanda', '#e2392f', .6); bubut([(1.275, 3.76), (1.295, 3.76), (1.295, 3.94), (1.275, 3.94), (1.275, 3.76)], m, (x, y, 0))
+    if sumbat:
+        silinder(.4, .95, (x, y, 6.0), mat('gabus', '#c99a63', .9, benjol=.5, frek=16, ragam=.4, gelap='#a47443'), .06); a = random.Random(5); t = mat('embun botol', '#e4f4fc', .04, lapis=1, alfa=.7)
+        for _ in range(120): q, z = a.uniform(-pi, 0), a.uniform(4.0, 4.75); r = 1.14 if z < 4.15 else 1.14 - .72 * (z - 4.15); bola(a.uniform(.025, .065), (x + r * cos(q), y + r * sin(q), z), t, (1, .7, 1.2), 10)
+def k11e_botol():
+    """Dua botol sesudah dua minggu: yang tertutup airnya tetap, yang terbuka airnya berkurang."""
+    kubus((40, 5, .4), (0, .6, -.2), kayu('meja botol', '#b98350', '#8b5a30'), .06); kubus((40, .3, 20), (0, 4, 6), mat('dinding botol', '#d8e4da', .95, benjol=.1, frek=22, jarak=.01), 0); _botol_air(-2.3, 0, 3.85, True); _botol_air(2.3, 0, 1.9, False); a = random.Random(3); u = mat('uap botol', '#ffffff', 1, alfa=.0)
+    for i in range(3): pipa([(2.3 + .28 * (i - 1), 0, 6.8), (2.15 + .3 * (i - 1), 0, 7.2), (2.5 + .32 * (i - 1), 0, 7.6), (2.3 + .36 * (i - 1), 0, 8.05)], .035, mat('garis uap', '#ffffff', .8, alfa=.75), ujung=lambda t: 1 - .75 * t)
+    langit([(-1, '#cdbfae'), (0, '#fff4e2'), (1, '#e6f1ff')], .6); lampu((-6, -7, 9), 620, 4, '#fff0d8', (0, 0, 3)); lampu((7, -4, 6), 320, 4, '#dfeaff', (0, 0, 3)); kamera((0, -16, 4.6), (0, 0, 3.75), 48); return dict(terang=.05)
