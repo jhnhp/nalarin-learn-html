@@ -116,7 +116,7 @@
     const m = geser(k, 'Massa kedua beban', [2, 26, 1, 10], v => v + ' kg', ulang), h = geser(k, 'Tinggi jatuh', [.4, 2, .1, 1], v => desimal(v) + ' m', ulang), a = geser(k, 'Massa air', [.5, 6, .5, 3], v => desimal(v) + ' kg', ulang);
     let n = 0, turun = 0, putar = 0, henti = () => {}; deret(isi, ['Jatuhkan 1 kali', () => jatuh(1), 1], ['5 kali', () => jatuh(5)], ['Ulangi', ulang]); const angka = hasil(isi, ['Usaha sekali jatuh', 'Sudah jatuh', 'Suhu air naik']), kata = kabar(isi), W = () => m.v * 10 * h.v, naik = x => x * W() / (a.v * 4200);
     function segar(){
-      const u = 26 + 22 * Math.cbrt(m.v / 26), y0 = 62, yb = y0 + 118 * turun * h.v / 2, air = 222 - 40 - 50 * a.v / 6; const basah = a => `<rect x="124.5" y="${r1(air)}" width="111" height="${r1(213.5 - air)}" fill="${AIR}" fill-opacity="${a}"/>`; let o = basah(.45);
+      const u = 26 + 22 * Math.cbrt(m.v / 26), y0 = 62, yb = y0 + 118 * turun * h.v / 2, air = 161.5 - 32 * a.v / 6; const basah = a => `<rect x="124.5" y="${r1(air)}" width="111" height="${r1(213.5 - air)}" fill="${AIR}" fill-opacity="${a}"/>`; let o = basah(.45);
       o += [-1, 1].map(q => { const x = 180 + q * 115, xt = x + q * 13.5; return `<path d="M${180 + q * 12} ${52 + 12 * turun}L${x} 40.5A13.5 13.5 0 0 ${q > 0 ? 1 : 0} ${xt} 54V${r1(yb + 3)}" fill="none" stroke="#a98a55" stroke-width="2.4"/>${gambar('beban', xt - u / 2, yb, u, u * 1.15)}`; }).join('');
       o += potong('kincir', 8, Math.floor(putar * 8) % 8, 100, 90, 130, 124, 100) + basah(.3) + gambar('alat-joule', 0, 3, 360, 230);
       s.innerHTML = o; const T = naik(n); angka(tulis(W()) + ' J', n + ' kali', desimal(T, 2) + ' °C');
