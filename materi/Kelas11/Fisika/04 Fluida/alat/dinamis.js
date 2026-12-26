@@ -1,5 +1,5 @@
 /* Alat bab Fluida, pelajaran 13-17: fluida yang mengalir. Bendanya render Blender, adegannya di contoh/blender/adegan_f11_fluida.py.
-   pipa, bernoulli, tangki. */
+   pipa, bernoulli, tangki, venturi, pitot. */
 (() => {
   const {el, tulis, buat, lapor, misi, bidang, geser, segmen, hasil, gerakkan, panahTepi, lapis} = Alat;
   const GAMBAR = document.currentScript.src.replace(/alat\/[^/]*$/, 'gambar/'), D = 'var(--w-d)', J = 'var(--w-j)', H = 'var(--w-s)', U = 'var(--w-r)', SAMAR = 'var(--muted)', BURUK = 'var(--bad)', TINTA = 'var(--ink)', AIR = '#4fa6d8', PEWARNA = '#c2185b', G = 10;
@@ -83,4 +83,57 @@
     segar(); hidup(s, t => { T = t; alir(); });
   });
   misi('tangki', {jauh: k => k.jauh, sama: k => k.sama, enam: k => Math.abs(k.v - 6) < 1e-6});
+
+  /* ---------- 16a. venturimeter: pipa 12 cm² dengan leher 4, 6, atau 8 cm²; 1 cm kolom air = 2,6 satuan ---------- */
+  buat('venturi', isi => {
+    const X0 = 6, X3 = 354, Y0 = 176, S = 2.6, XA = 62, XB = 190, P1 = 40, R = a => 22 * Math.sqrt(a / 12), beda = (v, a) => v * v * ((12 / a) ** 2 - 1) / (2 * G) * 100, titik = new Map(), RAHASIA = [.7, .4, .8, .5]; let pipa, T = 0, rahasia = 0, ke = 0;
+    const s = bidang(isi, 372, 'Air mengalir di pipa yang menyempit di tengah. Selisih tinggi air di dua tabung tegaknya digambar di grafik terhadap laju air'), [dasar, air] = lapis(s, ''), [atas] = lapis(s, ''), k = kendali(isi), v = geser(k, 'Laju di pipa lebar', [.1, .9, .1, .4], x => desimal(x, 1) + ' m/s', segar), a = geser(k, 'Luas leher', [4, 8, 2, 6], x => x + ' cm²', segar), angka = hasil(isi, ['Laju air', 'Selisih tinggi']), [tutup] = tombol(isi, ['Coba aliran rahasia', b => { rahasia = rahasia ? 0 : RAHASIA[ke++ % 4]; b.textContent = rahasia ? 'Buka pipanya' : 'Coba aliran rahasia'; if(rahasia) v.v = .1; segar(); }]), kata = kabar(isi);
+    s.setAttribute('viewBox', '0 34 360 338');
+    const r = x => R(12) + (R(a.v) - R(12)) * (mulus(x, 104, 156) - mulus(x, 226, 300)), tepi = (d, u = 0) => { const o = []; for(let x = X0; x <= X3; x += 4) o.push(`${x} ${r1(Y0 + d * (r(x) + u))}`); return o; }, badan = u => 'M' + [...tepi(-1, u), ...tepi(1, u).reverse()].join('L') + 'Z';
+    function alir(){
+      if(!pipa) return; if(rahasia){ air.innerHTML = ''; return; } const satu = 90 * v.v * R(12) ** 2 * .4, f = T / .4 % 1; let o = '';
+      for(let i = 0; (f + i) * satu < pipa.penuh; i++){ const x = pipa.letak((f + i) * satu); o += `M${r1(x)} ${r1(Y0 - r(x))}V${r1(Y0 + r(x))}`; } air.innerHTML = garis(o, PEWARNA, 2.2);
+    }
+    function segar(){
+      if(!a) return; const A = a.v, kini = rahasia || v.v, h = beda(kini, A), hv = beda(v.v, A), HIJAU = 'var(--w-s)'; pipa = saluran(X0, X3, x => r(x) ** 2); v.g.firstChild.textContent = rahasia ? 'Perkiraan lajumu' : 'Laju di pipa lebar';
+      if(!titik.has(A)) titik.set(A, new Map()); const lama = titik.get(A); if(!rahasia) lama.set(v.v, h);
+      const Ya = Y0 - P1 * S, Yb = Y0 - (P1 - h) * S, tabung = (x, y) => { const at = Y0 - r(x); return kotak(x - 8, 48, 16, at - 46, '#c3d0dc', 'fill-opacity=".35"') + kotak(x - 8, y, 16, at - y + 3, AIR, 'fill-opacity=".75"') + garis(`M${x - 8} 48V${r1(at)}M${x + 8} 48V${r1(at)}`, '#8496a8', 2); };
+      dasar.innerHTML = `<path d="${badan(5)}" fill="#c3d0dc" fill-opacity=".55" stroke="#8496a8" stroke-width="1.6"/>` + tabung(XA, Ya) + tabung(XB, Yb) + `<path d="${badan(0)}" fill="${AIR}" fill-opacity=".55"/>`;
+      let o = rahasia ? `<path d="${badan(5)}" fill="#8f9cab" stroke="#66758a" stroke-width="1.6"/><path d="M${tepi(-.6).slice(2, -2).join('L')}" fill="none" stroke="#fff" stroke-width="5" stroke-opacity=".45" stroke-linecap="round"/>` : panahTepi(92, Y0, 92 + 30 * kini + 10, Y0, HIJAU, 5) + panahTepi(XB - 6 - 15 * 12 * kini / A, Y0, XB + 2 + 15 * 12 * kini / A, Y0, HIJAU, 5);
+      o += teks(XA, Y0 + 44, rahasia ? '? m/s' : desimal(kini, 1) + ' m/s', warna(HIJAU)) + (rahasia ? '' : teks(XB, Y0 + 44, desimal(12 * kini / A, 2) + ' m/s', warna(HIJAU))) + kecil(XA + 38, 60, '12 cm²', 'start', TINTA) + kecil(XB + 14, 60, A + ' cm²', 'start', TINTA);
+      o += garis(`M${XA + 10} ${Ya}H${XB + 50}`, SAMAR, 1.6, 'stroke-dasharray="5 4"') + garis(`M${XB + 10} ${r1(Yb)}H${XB + 50}`, SAMAR, 1.6, 'stroke-dasharray="5 4"') + (h * S > 13 ? panahTepi(XB + 40, (Ya + Yb) / 2, XB + 40, Ya + 1, D, 2.4) + panahTepi(XB + 40, (Ya + Yb) / 2, XB + 40, Yb - 1, D, 2.4) : garis(`M${XB + 40} ${Ya}V${r1(Yb)}`, D, 3)) + teks(XB + 56, (Ya + Yb) / 2 + 5, desimal(h, 1) + ' cm', warna(D, 'text-anchor:start'));
+      const X = q => 46 + 330 * q, Y = q => 340 - 2.8 * q, kurva = (b, w, a_) => { let p = ''; for(let q = 0; q <= .9001; q += .03) p += `${p ? 'L' : 'M'}${r1(X(q))} ${r1(Y(beda(q, b)))}`; return garis(p, w, 2, a_); };
+      o += garis([10, 20, 30].map(q => `M46 ${Y(q)}H346`).join('') + [.3, .6, .9].map(q => `M${X(q)} 340V252`).join(''), 'var(--line-2)', 1.2) + garis('M46 250V340H350', TINTA, 2) + [0, 10, 20, 30].map(q => kecil(40, Y(q) + 5, q, 'end')).join('') + [.3, .6, .9].map(q => kecil(X(q), 356, desimal(q, 1))).join('') + kecil(52, 246, 'selisih tinggi (cm)', 'start', TINTA) + kecil(352, 370, 'laju di pipa lebar (m/s)', 'end', TINTA);
+      for(const [b, isi_] of titik) if(b !== A){ if(isi_.size > 2) o += kurva(b, SAMAR, 'stroke-opacity=".35"'); for(const [q, y] of isi_) o += `<circle cx="${r1(X(q))}" cy="${r1(Y(y))}" r="3.4" fill="${SAMAR}" fill-opacity=".5"/>`; }
+      if(lama.size > 2) o += kurva(A, D, 'stroke-opacity=".45"'); for(const [q, y] of lama) o += `<circle cx="${r1(X(q))}" cy="${r1(Y(y))}" r="3.8" fill="${D}" fill-opacity=".65"/>`;
+      if(rahasia) o += garis(`M46 ${r1(Y(h))}H346`, D, 2.4, 'stroke-dasharray="6 4"') + garis(`M${r1(X(v.v))} 340V${r1(Y(hv))}`, SAMAR, 1.6, 'stroke-dasharray="4 3"'); o += `<circle cx="${r1(X(v.v))}" cy="${r1(Y(hv))}" r="6.4" fill="${rahasia ? 'var(--surface)' : D}" stroke="${rahasia ? D : 'var(--surface)'}" stroke-width="2.4"/>`; atas.innerHTML = o; alir();
+      const tepat = rahasia && Math.abs(rahasia - v.v) < .001, separuh = [...lama].find(([q]) => Math.abs(2 * q - v.v) < .001), longgar = [...titik].some(([b, m]) => b > A && m.has(v.v)), sempit = !rahasia && longgar;
+      angka(rahasia ? (tepat ? desimal(rahasia, 1) + ' m/s' : '?') : desimal(kini, 1) + ' m/s', desimal(h, 1) + ' cm');
+      kata(rahasia ? (tepat ? `<b>Tepat, ${desimal(rahasia, 1)} m/s.</b> Kamu mengukur laju air tanpa melihat airnya.` : `Kalau lajunya ${desimal(v.v, 1)} m/s, selisihnya ${desimal(hv, 1)} cm. Yang terlihat di tabung ${desimal(h, 1)} cm.`) : separuh ? `<b>Lajunya 2 kali, selisihnya 4 kali.</b> Dari ${desimal(separuh[1], 1)} cm menjadi ${desimal(h, 1)} cm.` : sempit ? '<b>Lehernya lebih sempit, selisihnya lebih besar.</b> Air di leher lebih cepat, jadi tekanannya lebih kecil.' : 'Tekanan di leher lebih kecil, jadi air di tabungnya lebih rendah.', tepat || !rahasia && (separuh || sempit) ? 'ok' : ''); lapor(isi, {dua: !rahasia && !!separuh, sempit, tepat});
+    }
+    segar(); hidup(s, t => { T = t; alir(); });
+  });
+  misi('venturi', {dua: k => k.dua, sempit: k => k.sempit, rahasia: k => k.tepat});
+
+  /* ---------- 16b. tabung Pitot terbelah dan pipa U berisi air: 1 cm = 4 satuan, udara 1,2 kg/m³ ---------- */
+  buat('pitot', isi => {
+    const YT = 56, DIAM = 180, S = 4, HIJAU = 'var(--w-s)', beda = v => 1.2 * v * v / (2 * 1000 * G) * 100, laju = h => Math.sqrt(2 * 1000 * G * h / 100 / 1.2); let T = 0, jebak = null, awal = 0;
+    const s = bidang(isi, 300, 'Tabung Pitot terbelah di dalam aliran udara, tersambung ke pipa U berisi air dan penunjuk laju'), [udara, cair] = lapis(s, ''), [, atas] = lapis(s, gambar('alat-pitot', 0, 0, 360, 300)), k = kendali(isi), v = geser(k, 'Laju udara', [0, 60, 5, 20], x => x + ' m/s', segar), angka = hasil(isi, ['Laju udara', 'Laju terbaca']), [sumbat] = tombol(isi, ['Sumbat lubang depan', b => { if(jebak == null){ jebak = beda(v.v); awal = v.v; } else jebak = null; b.textContent = jebak == null ? 'Sumbat lubang depan' : 'Buka lubang depan'; segar(); }]), kata = kabar(isi);
+    const arus = [-50, -37, -24, -11, 11, 24, 37, 50].map(d => { let p = ''; for(let x = 0; x <= 360; x += 6){ const q = mulus(x, 26, 84); p += `${p ? 'L' : 'M'}${x} ${r1(YT + Math.sign(d) * Math.sqrt(d * d + 22 * 22 * q))}`; } return p; }).join('');
+    function alir(){ if(!v) return; const o = r1(-(T * 5 * v.v) % 34); udara.innerHTML = v.v ? garis(arus, '#7fb4dc', 2.4, `stroke-dasharray="16 18" stroke-dashoffset="${o}" stroke-linecap="round" stroke-opacity=".8"`) + (jebak == null ? garis(`M0 ${YT}H58`, D, 3, `stroke-dasharray="16 18" stroke-dashoffset="${o}" stroke-linecap="round"`) : '') : ''; }
+    function segar(){
+      if(!v) return; const h = jebak ?? beda(v.v), baca = laju(h), yL = DIAM - h * S / 2, yR = DIAM + h * S / 2, tersumbat = jebak != null, kuat = r1(.12 + .6 * Math.min(1, h / 21.6)) || .1;
+      cair.innerHTML = `<path d="M140 ${r1(yL)}V226A40 40 0 0 0 220 226V${r1(yR)}" fill="none" stroke="${AIR}" stroke-width="20" stroke-opacity=".85"/>`;
+      let o = kotak(64, 51, 196, 10, D, `fill-opacity="${kuat}"`) + kotak(82, 40, 168, 8, J, 'fill-opacity=".4"') + kotak(82, 64, 168, 8, J, 'fill-opacity=".4"');
+      o += garis(`M34 84L58 62`, D, 1.6) + kecil(4, 98, 'udara', 'start', D) + kecil(4, 113, 'berhenti', 'start', D) + garis('M108 18V34', J, 1.6) + kecil(108, 13, 'udara lewat', 'middle', J);
+      if(v.v) o += panahTepi(226, 14, 226 + 14 + 1.1 * v.v, 14, HIJAU, 5); if(tersumbat) o += `<circle cx="61" cy="${YT}" r="10" fill="#eef8ff" stroke="#8fc3e4" stroke-width="2"/><path d="M56 53l10 6M61 49v14M56 59l10-6" stroke="#5fa3cf" stroke-width="1.6"/>`;
+      if(h > .05) o += garis(`M152 ${r1(yL)}H256M232 ${r1(yR)}H256`, SAMAR, 1.6, 'stroke-dasharray="5 4"'); o += (h * S > 13 ? panahTepi(247, DIAM, 247, yL + 1, D, 2.4) + panahTepi(247, DIAM, 247, yR - 1, D, 2.4) : '') + teks(262, DIAM + 5, desimal(h, 1) + ' cm', warna(D, 'text-anchor:start')) + kecil(180, 270, 'air', 'middle', TINTA);
+      const CX = 316, CY = 238, q = l => (225 - 270 * Math.min(1, l / 60)) * Math.PI / 180, letak = (l, j) => `${r1(CX + j * Math.cos(q(l)))} ${r1(CY - j * Math.sin(q(l)))}`;
+      o += `<circle cx="${CX}" cy="${CY}" r="35" fill="#1f2a3a" stroke="#8496a8" stroke-width="3"/>` + garis([0, 10, 20, 30, 40, 50, 60].map(l => `M${letak(l, 31)}L${letak(l, 25)}`).join(''), '#fff', 2) + `<text x="${CX}" y="${CY + 25}" font-size="13" font-weight="600" text-anchor="middle" fill="#fff">m/s</text>` + garis(`M${CX} ${CY}L${letak(baca, 26)}`, '#ffb347', 3.4, 'stroke-linecap="round"') + `<circle cx="${CX}" cy="${CY}" r="4" fill="#ffb347"/>` + kecil(CX, 292, 'penunjuk laju', 'middle', TINTA);
+      atas.innerHTML = o; alir(); angka(v.v + ' m/s', Math.round(baca) + ' m/s'); const salah = tersumbat && v.v !== awal;
+      kata(salah ? `<b>Penunjuknya salah.</b> Lajunya sekarang ${v.v} m/s, tetapi tekanan yang terjebak masih menunjukkan ${awal} m/s.` : tersumbat ? 'Udara terjebak di saluran dalam. Sekarang ubah lajunya.' : !v.v ? '<b>Kedua permukaannya sama tinggi.</b> Tanpa aliran udara, tekanannya sama.' : 'Udara yang berhenti menekan lebih kuat daripada udara yang lewat.', salah ? 'no' : !v.v && !tersumbat ? 'ok' : ''); lapor(isi, {v: v.v, h, tersumbat, salah});
+    }
+    segar(); hidup(s, t => { T = t; alir(); });
+  });
+  misi('pitot', {rata: k => !k.v && !k.tersumbat, sepuluh: k => k.v === 45 && !k.tersumbat, sumbat: k => k.salah});
 })();
