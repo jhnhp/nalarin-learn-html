@@ -135,7 +135,7 @@ Keran berluas 2 cm² dipasang 1,8 m di bawah muka air sebuah tandon besar. Berap
 - [ ] 30&nbsp;detik
 
 Petunjuk: Cari laju airnya, lalu debitnya.
-Pembahasan: $v = \sqrt{2 \times 10 \times 1,8} = 6$ m/s. Debitnya $0,0002 \times 6 = 0,0012$ m³/s, atau 1,2 liter tiap detik. Jadi waktunya $\frac{18}{1,2} = 15$&nbsp;detik.
+Pembahasan: $v = \sqrt{2 \times 10 \times 1,8} = 6$ m/s. Debitnya $0,0002 \times 6 = 0,0012$ m³/s, atau 1,2 liter tiap detik. Jadi waktunya $\frac{18}{1,2} = 15$ s.
 :::
 
 :::kuis

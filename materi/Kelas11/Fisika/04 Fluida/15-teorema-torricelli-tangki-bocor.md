@@ -73,7 +73,7 @@ Muka air di menara 7,2 m di atas keran. Berapa laju air yang keluar dari keran?
 2. $v = 12$ m/s.
 ### Laju dan debit
 Keran seluas 3 cm² terpasang 1,8 m di bawah muka air tangki.
-1. $v = \sqrt{2 \times 10 \times 1,8} =$ [[6]] m/s.
+1. $v^2 = 2 \times 10 \times 1,8 = 36$, jadi $v =$ [[6]] m/s.
 2. $Q = 3 \times 10^{-4} \times 6 = 1,8 \times 10^{-3}$ m³/s, atau [[1,8]] L/s.
 ### Lubang dekat lantai
 Air di sebuah tangki setinggi 2 m. Tangki itu bocor 0,2 m di atas lantai. Berapa jauh airnya jatuh?

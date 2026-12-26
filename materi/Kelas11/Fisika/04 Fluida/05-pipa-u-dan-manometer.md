@@ -82,7 +82,7 @@ Zat cair X setinggi 30 cm setimbang dengan air setinggi 24 cm, diukur dari bidan
 2. $\rho_X = \frac{24.000}{30} = 800$ kg/m³
 ### Raksa naik di kaki terbuka
 Raksa di kaki terbuka 45,6 cm lebih tinggi. Tekanan udaranya 76 cm raksa.
-1. Tekanan gasnya $76 + 45,6 =$ [[121,6]] cm raksa.
+1. Tekanan gas $76 + 45,6 =$ [[121,6]] cm&nbsp;raksa.
 2. Dalam atm, $\frac{121,6}{76} =$ [[1,6]] atm.
 ### Raksa turun di kaki terbuka
 Raksa di kaki terbuka 22,8 cm lebih rendah. Berapa atm tekanan gasnya?
