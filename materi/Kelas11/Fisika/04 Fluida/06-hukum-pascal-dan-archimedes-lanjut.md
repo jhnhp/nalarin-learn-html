@@ -1,5 +1,6 @@
 ---
 judul: Hukum Pascal
+soal: | 9 | 2, 8
 ringkas: Minyak di ruang tertutup meneruskan tekanan. Karena itu satu tangan bisa mengangkat mobil.
 pola: sains
 sampul: gambar/dongkrak.webp

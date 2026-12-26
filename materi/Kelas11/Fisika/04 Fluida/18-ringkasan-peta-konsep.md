@@ -139,5 +139,5 @@ Pembahasan: $v = \sqrt{2 \times 10 \times 1,8} = 6$ m/s. Debitnya $0,0002 \times
 :::
 
 :::kuis
-Ada 20 soal dengan pembahasan, dari tekanan paku sampai gaya angkat pesawat. Kerjakan tanpa melihat lembar rangkuman, lalu ulangi pelajaran yang soalnya masih salah.
+Ada 3 paket, masing-masing 20 soal dengan pembahasan, dari tekanan paku sampai gaya angkat pesawat. Kerjakan satu paket tanpa melihat lembar rangkuman, ulangi pelajaran yang soalnya masih salah, lalu coba paket lain.
 :::

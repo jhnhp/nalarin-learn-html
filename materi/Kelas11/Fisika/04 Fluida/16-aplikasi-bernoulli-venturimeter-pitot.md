@@ -1,5 +1,6 @@
 ---
 judul: Venturimeter dan Tabung Pitot
+soal: | 18, 19 | 14, 19
 ringkas: Selisih tinggi air di dua tabung cukup untuk mengetahui laju air di dalam pipa, bahkan laju pesawat.
 pola: sains
 sampul: gambar/pitot.webp

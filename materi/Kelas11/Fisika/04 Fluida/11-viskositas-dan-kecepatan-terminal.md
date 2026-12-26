@@ -1,6 +1,6 @@
 ---
 judul: Viskositas
-soal: 12
+soal: 12 | | 12
 ringkas: Cairan kental sulit digeser. Kekentalannya bisa diukur dari gaya untuk menarik sebuah pelat.
 pola: sains
 sampul: gambar/aspal.webp

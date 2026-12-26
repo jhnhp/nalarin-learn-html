@@ -1,6 +1,6 @@
 ---
 judul: Tegangan Permukaan
-soal: 3
+soal: 3 | 10
 ringkas: Permukaan air menahan benda kecil seperti selaput yang tegang. Sabun melemahkannya.
 pola: sains
 sampul: gambar/anggang.webp

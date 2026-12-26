@@ -1,6 +1,6 @@
 ---
 judul: Gaya Angkat Sayap
-soal: 19, 20
+soal: 19, 20 | 6, 20 | 15
 ringkas: Udara di atas sayap lebih cepat, jadi tekanannya lebih kecil. Selisih tekanan itulah yang mengangkat pesawat.
 pola: sains
 sampul: gambar/perintis.webp

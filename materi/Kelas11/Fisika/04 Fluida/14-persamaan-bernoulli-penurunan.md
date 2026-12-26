@@ -1,6 +1,6 @@
 ---
 judul: Persamaan Bernoulli
-soal: 6
+soal: 6 | 13 | 6, 13, 20
 ringkas: Saat air dipercepat atau dinaikkan, tekanannya turun. Jumlah ketiga energinya tetap.
 pola: sains
 sampul: gambar/dua-kapal.webp

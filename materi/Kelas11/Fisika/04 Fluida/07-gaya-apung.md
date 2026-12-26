@@ -1,5 +1,6 @@
 ---
 judul: Gaya Apung
+soal: | 2 | 9
 ringkas: Benda terasa lebih ringan di dalam air. Selisihnya sama dengan berat air yang terdesak.
 pola: sains
 sampul: gambar/sumur-timba.webp

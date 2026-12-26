@@ -1,6 +1,6 @@
 ---
 judul: Meniskus dan Kapilaritas
-soal: 11
+soal: 11 | 3, 11 | 4, 11
 ringkas: Di pipa yang sangat sempit, air naik sendiri tanpa pompa, sedangkan raksa turun.
 pola: sains
 sampul: gambar/teplok.webp

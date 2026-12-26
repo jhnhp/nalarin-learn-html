@@ -1,6 +1,6 @@
 ---
 judul: Pipa U dan Manometer
-soal: 16
+soal: 16 | 8, 17 | 7
 ringkas: Selang berisi air bisa menyamakan tinggi dua tiang. Pipa yang sama juga bisa mengukur massa jenis dan tekanan gas.
 pola: sains
 sampul: gambar/selang-tukang.webp

@@ -1,6 +1,6 @@
 ---
 judul: Fluida Ideal dan Kontinuitas
-soal: 4, 5, 13
+soal: 4, 5, 13 | 5 | 5
 ringkas: Air yang masuk ke pipa sama banyak dengan yang keluar. Karena itu air mengalir lebih cepat di bagian yang sempit.
 pola: sains
 sampul: gambar/selang.webp

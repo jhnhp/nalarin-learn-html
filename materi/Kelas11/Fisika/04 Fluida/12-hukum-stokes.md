@@ -1,6 +1,6 @@
 ---
 judul: Hukum Stokes dan Kecepatan Terminal
-soal: 15
+soal: 15 | 4, 12, 16 | 16
 ringkas: Bola yang jatuh di cairan kental tidak terus makin cepat. Lajunya tetap setelah ketiga gayanya seimbang.
 pola: sains
 sampul: gambar/awan.webp

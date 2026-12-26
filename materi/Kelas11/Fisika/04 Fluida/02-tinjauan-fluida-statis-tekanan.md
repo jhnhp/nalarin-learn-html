@@ -1,6 +1,6 @@
 ---
 judul: Tekanan di Dalam Zat Cair
-soal: 2, 7
+soal: 2, 7 | 1, 7 | 1
 ringkas: Makin dalam menyelam, makin besar tekanannya. Lebar lautnya tidak berpengaruh.
 pola: sains
 sampul: gambar/penyelam.webp

@@ -1,6 +1,6 @@
 ---
 judul: Terapung, Melayang, Tenggelam
-soal: 9, 10
+soal: 9, 10 | 15 | 3, 10
 ringkas: Baut baja tenggelam, tetapi kapal baja terapung. Yang menentukan adalah massa jenisnya.
 pola: sains
 sampul: gambar/kapal-baut.webp

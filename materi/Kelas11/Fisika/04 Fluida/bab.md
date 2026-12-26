@@ -6,12 +6,7 @@ status: lengkap
 Catatan untuk penulis. Bagian ini tidak tampil di situs.
 
 Sumber: buku siswa Fisika untuk SMA/MA Kelas XI (Kemendikbudristek, 2022), Bab 4, halaman 89–114. Halaman PDF = halaman buku + 22. Seluruh bab dan gambarnya dibaca di PDF resmi sebelum daftar pelajarannya disusun.
-Kuis: baris "soal:" di tiap berkas baru memetakan paket 1. Paket 2 dan 3 masih di repo Kuis. Ke-60 soal dari ketiga paket sudah dikerjakan dengan rumus di pelajaran bab ini, dan semuanya cocok dengan kuncinya.
-
-Peta soal lengkap (paket 1 | paket 2 | paket 3), siap ditempel ke baris "soal:" setelah paket 2 dan 3 disalin:
-- Pelajaran 1: 1. Pelajaran 2: 2, 7 | 1, 7 | 1. Pelajaran 3: 8. Pelajaran 4: 17, 18. Pelajaran 5: 16 | 8, 17 | 7. Pelajaran 6: – | 9 | 2, 8.
-- Pelajaran 7: – | 2 | 9. Pelajaran 8: 9, 10 | 15 | 3, 10. Pelajaran 9: 3 | 10 | –. Pelajaran 10: 11 | 3, 11 | 4, 11. Pelajaran 11: 12 | – | 12. Pelajaran 12: 15 | 4, 12, 16 | 16.
-- Pelajaran 13: 4, 5, 13 | 5 | 5. Pelajaran 14: 6 | 13 | 6, 13, 20. Pelajaran 15: 14 | 14 | 17, 18. Pelajaran 16: – | 18, 19 | 14, 19. Pelajaran 17: 19, 20 | 6, 20 | 15.
+Kuis: tiga paket, masing-masing 20 soal, disalin dari repo Kuis; lihat baris "soal:" di tiap berkas. Ke-60 soalnya sudah dikerjakan dengan rumus di pelajaran bab ini, dan semuanya cocok dengan kuncinya.
 
 Kekeliruan buku (dicocokkan dengan PDF resmi, 24 Desember 2026):
 - Halaman 90: massa kapal ditulis 230 ribu ton. Angka itu tonase kotor, ukuran isi ruangan kapal, bukan massa (pelajaran 8).

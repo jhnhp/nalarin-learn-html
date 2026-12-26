@@ -1,6 +1,6 @@
 ---
 judul: Tangki Bocor
-soal: 14
+soal: 14 | 14 | 17, 18
 ringkas: Makin dalam lubangnya, makin deras airnya. Namun, pancaran terjauh berasal dari lubang di tengah.
 pola: sains
 sampul: gambar/tandon.webp
