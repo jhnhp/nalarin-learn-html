@@ -18,19 +18,19 @@ Kecepatan mobil remot selama 6 detik.
 :::
 
 :::tebak potong-sumbu
-Di mana mobil itu tepat di detik ke-3?
+Di mana mobil itu tepat di detik ke‑3?
 - Kembali di tempat semula
 - * Di titik terjauh, tepat sebelum mundur
 - Di tengah-tengah, masih melaju maju
-terbukti: Sebelum detik ke-3 kecepatannya positif, jadi mobil terus maju. Sesudahnya negatif, jadi mobil mundur.
-meleset: Mobil itu di titik terjauhnya. Sampai detik ke-3 kecepatannya positif, jadi mobil terus maju.
+terbukti: Sebelum detik ke‑3 kecepatannya positif, jadi mobil terus maju. Sesudahnya negatif, jadi mobil mundur.
+meleset: Mobil itu di titik terjauhnya. Sampai detik ke‑3 kecepatannya positif, jadi mobil terus maju.
 :::
 
 ## Simulasi | Kendalikan kecepatannya
 
 :::alat remot Mobil remot selama 9 detik
 Atur kecepatannya di empat saat. Di antaranya, kecepatannya berubah lurus.
-misi: pulang | Buat mobil bergerak, lalu tepat kembali ke tempat semula di detik ke-9
+misi: pulang | Buat mobil bergerak, lalu tepat kembali ke tempat semula di detik ke‑9
 misi: mundur | Buat perpindahannya −9 m tanpa pernah maju
 misi: balik | Buat mobil berbalik arah dua kali
 :::

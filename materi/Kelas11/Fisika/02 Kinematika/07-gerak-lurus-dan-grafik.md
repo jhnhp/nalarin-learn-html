@@ -28,7 +28,7 @@ meleset: Kelajuannya 1 km setiap menit, jadi perjalanannya 12 menit. Kereta ku
 Kereta merah dan kuning berangkat dari ujung yang berlawanan. Garis di grafik menunjukkan letaknya setiap saat.
 misi: silang | Kereta kuning melaju 60 km/jam. Atur waktu berangkatnya supaya keduanya bertemu di stasiun
 misi: cepat | Lakukan lagi dengan kereta kuning 90 km/jam
-misi: telat | Kereta kuning baru bisa berangkat di menit ke-9. Atur kelajuannya
+misi: telat | Kereta kuning baru bisa berangkat di menit ke‑9. Atur kelajuannya
 :::
 
 ## Konsep dan contoh | Kecepatan tetap, garis lurus
@@ -56,7 +56,7 @@ Dua pelari di jalan lurus berlari saling mendekat. Posisinya $x_A = 4t$ dan $x_B
 1. Posisinya sama saat $4t = 90 - 5t$, atau $9t = 90$, jadi $t =$ [[10]] s.
 2. Keduanya bertemu di $x =$ [[40]] m.
 ### Garis di jadwal kereta
-Di grafik jadwal, garis sebuah kereta turun lurus dari km 45 di menit ke-10 sampai km 15 di menit ke-30. Berapa kelajuannya?
+Di grafik jadwal, garis sebuah kereta turun lurus dari km 45 di menit ke‑10 sampai km 15 di menit ke‑30. Berapa kelajuannya?
 jawab: 90
 satuan: km/jam
 keliru: 1,5 | Itu dalam km per menit. Ubah menjadi km/jam.
