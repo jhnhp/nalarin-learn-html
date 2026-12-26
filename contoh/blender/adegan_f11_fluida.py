@@ -659,3 +659,29 @@ def f11f_alat_pitot():
     q = kayu('kayu penyangga', '#c98d55', '#8f5f36', .5, 'X'); kubus((17, 4, 1.4), (0, .6, _svg(0, 288)[1]), q, .15); t = kayu('kayu tegak', '#c98d55', '#8f5f36', .5, 'Z'); kubus((1.5, .8, 21.6), (0, 3.4, _svg(0, 178)[1]), t, .12); belah([(20, 173), (23, 173), (23, 187), (20, 187), (20, 173)], k); kubus((1.2, 1.4, 1.0), (0, 2.7, z0), k, .1)
     for y in (142, 216): kubus((9.4, .7, .9), (0, 2.8, _svg(0, y)[1]), q, .1); [kubus((.7, 3.0, .9), (x + s * 1.5, 1.3, _svg(0, y)[1]), q, .1) for x in (-4, 4) for s in (-1, 1)]
     _cahaya_gambar(2.5); kamera_datar(36, 0); return dict(tembus=True, terang=.05)
+
+# ---------- pelajaran 17: gaya angkat sayap ----------
+def _honai(x, y, z=0, s=1, putar=0):
+    """Rumah honai: dinding papan melingkar dan atap jerami berbentuk kubah."""
+    with Kumpul() as g:
+        k = kayu('papan honai', '#a9764a', '#6d4526', .8, 'Z'); silinder(2.0, 1.7, (0, 0, .85), k, .04); [antara((2.02 * cos(q), 2.02 * sin(q), 0), (2.02 * cos(q), 2.02 * sin(q), 1.7), .09, k) for q in [2 * pi * i / 30 for i in range(30)]]
+        bubut([(0, 1.5), (2.75, 1.42), (2.82, 1.6), (2.6, 2.2), (2.05, 2.95), (1.25, 3.55), (.5, 3.85), (0, 3.9)], mat('jerami honai', '#b8935a', .95, benjol=1, frek=22, jarak=.12, ragam=.6, gelap='#8a6636'), seg=72); kubus((.85, .3, 1.15), (0, -1.95, .62), mat('pintu honai', '#2b1d14', .9), .05); [antara((e, -2.08, 0), (e, -2.08, 1.28), .07, k) for e in (-.48, .48)]; antara((-.55, -2.08, 1.24), (.55, -2.08, 1.24), .07, k)
+    return induk(g.isi, (x, y, z), (0, 0, putar), s)
+def _pegunungan(y0, y1, tinggi, w, gelap, benih, lebar=330, skala=.0125):
+    """Deretan pegunungan berpunggung tajam dari y0 sampai y1."""
+    def fn(u, v): x, y = (u - .5) * 2 * lebar, y0 + (y1 - y0) * v; return x, y, tinggi * min(1, v * 2.2) ** 1.3 * (.18 + .5 * noise.ridged_multi_fractal(Vector((x * skala + benih, y * skala * 1.2, benih)), 1.0, 2.1, 6, 1.0, 2.0)) - 1
+    return lembar(fn, 260, 70, mat('pegunungan ' + w, w, .95, ragam=.6, gelap=gelap, frek=.25, benjol=.6, jarak=.5), sudut=0)
+def f11f_perintis():
+    """Pesawat kecil bermesin dua lepas landas dari landasan rumput di lembah pegunungan Papua; dua anak melambai di tepi landasan."""
+    a = random.Random(5); kubus((700, 520, .3), (0, 200, -.15), mat('rumput lembah', '#8cbf5c', .95, ragam=.55, gelap='#6aa045', frek=.35), 0); Y = -.38
+    with Kumpul() as g:
+        kubus((150, 8.5, .05), (0, 0, .02), mat('landasan tanah', '#cfae7c', .95, ragam=.35, gelap='#b8925e', frek=.8, benjol=.3), .02); [bubut([(0, 0), (.32, 0), (.32, .05), (.2, .05), (.07, .62), (0, .62)], mat('kerucut', '#ffffff' if i % 2 else '#f0672e', .5), (-48 + 6 * i, s * 4.9, 0), seg=24) for i in range(17) for s in (-1, 1)]
+    induk(g.isi, (0, 0, 0), (0, 0, Y))
+    random.seed(4); rumput(-22, 22, -13, 4, 5200, mat('helai lembah', '#7fb650', .8, ragam=.4, gelap='#5a9a3a'), (.16, .42), 0, .035)
+    with Kumpul() as g: _pesawat_perintis(terbang=True)
+    p = induk(g.isi, (.6, 0, 4.9), (0, 0, 0)); p.rotation_mode = 'ZYX'; p.rotation_euler = (-.1, -.16, Y)
+    _anak(-7.7, -7.2, 0, .37, 0, dict(leher=(.03, 1.95), siku=((-.4, 1.1), (.75, 2.3)), tangan=((-.35, .35), (1.05, 3.35)), lutut=((.08, -1.02), (-.1, -1.02)), kaki=((.12, -2.1), (-.16, -2.1))), baju='#e2577a', celana='#35507e', kulit='#7a4a2c', rambut='#17110d', kuncir=False); _anak(-9.2, -6.4, 0, .31, 0, dict(leher=(.03, 1.95), siku=((-.75, 2.3), (.72, 2.3)), tangan=((-1.0, 3.3), (1.0, 3.3)), lutut=((.08, -1.02), (-.1, -1.02)), kaki=((.12, -2.1), (-.16, -2.1))), baju='#f0b429', celana='#7a3b2e', kulit='#7a4a2c', rambut='#17110d')
+    _honai(-15.5, 21, 0, 1.25, .3); _honai(-9.4, 25, 0, 1.15, -.1); _honai(16.5, 24, 0, 1.2, .2)
+    for i in range(46): x = -62 + 2.8 * i + a.uniform(-1, 1); pohon(x, 40 + a.uniform(0, 9) + abs(x) * .05, 0, a.uniform(2.3, 3.6), a.choice(('#4f8f45', '#5f9a4a', '#427f3f')))
+    _pegunungan(105, 200, 34, '#5f9560', '#3f7547', 4); _pegunungan(190, 330, 68, '#7ba993', '#5d8f80', 9, 460); [_kumulus(x, 125, z, q, i) for i, x, z, q in ((3, -58, 26, 4.6), (6, 4, 33, 4.0), (8, 62, 25, 5.0))]
+    langit([(-1, '#9fb58a'), (0, '#e8f4fb'), (.2, '#a9d6f5'), (1, '#4f9fe2')], .8, ([(-1, '#8cc9f5'), (0, '#c4e8ff'), (.2, '#86c8f7'), (1, '#3f9fee')], 1.4)); matahari((.4, .6, -.8), 3.5, '#fff0d4', 1.5); kamera((3.2, -25.5, 3.0), (-.2, 0, 5.0), 33); return dict(terang=.05)
