@@ -1,5 +1,6 @@
 ---
 judul: Campuran Es, Air, dan Uap
+soal: | 15 | 10, 15
 ringkas: Sebelum menghitung suhu akhirnya, periksa dulu apakah semua esnya sempat meleleh.
 pola: sains
 sampul: gambar/es-teh.webp

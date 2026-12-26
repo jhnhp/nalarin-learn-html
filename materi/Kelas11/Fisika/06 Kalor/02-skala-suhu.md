@@ -1,6 +1,6 @@
 ---
 judul: Skala Suhu
-soal: 3, 7
+soal: 3, 7 | 1, 7 | 1, 7
 ringkas: Angkanya berbeda-beda, tetapi panjang cairan di termometernya sama.
 pola: sains
 sampul: gambar/oven.webp

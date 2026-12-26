@@ -1,6 +1,6 @@
 ---
 judul: Radiasi
-soal: 14
+soal: 14 | 13, 20 | 5, 13, 19, 20
 ringkas: Setiap benda memancarkan kalor, bahkan di ruang hampa. Sedikit lebih panas, pancarannya jauh lebih kuat.
 pola: sains
 sampul: gambar/api-unggun.webp

@@ -1,6 +1,6 @@
 ---
 judul: Muai Luas dan Volume
-soal: 5, 12
+soal: 5, 12 | 11, 16 | 11
 ringkas: Lubang di logam yang dipanaskan ikut membesar, dan cairan memuai lebih banyak daripada wadahnya.
 pola: sains
 sampul: gambar/stoples.webp

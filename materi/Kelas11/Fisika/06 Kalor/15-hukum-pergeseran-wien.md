@@ -1,5 +1,6 @@
 ---
 judul: Hukum Pergeseran Wien
+soal: | 5, 14 | 14, 20
 ringkas: Makin panas bendanya, makin pendek panjang gelombang puncaknya. Warnanya bisa menjadi termometer.
 pola: sains
 sampul: gambar/besi-tempa.webp

@@ -1,6 +1,6 @@
 ---
 judul: Muai Panjang
-soal: 11, 16
+soal: 11, 16 | 3
 ringkas: Benda yang dipanaskan memanjang sedikit, dan yang sedikit itu cukup untuk merusak jembatan.
 pola: sains
 sampul: gambar/jembatan.webp

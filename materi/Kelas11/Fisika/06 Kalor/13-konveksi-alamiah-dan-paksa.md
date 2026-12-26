@@ -1,6 +1,6 @@
 ---
 judul: Konveksi
-soal: 6, 13
+soal: 6, 13 | 4, 18 | 4
 ringkas: Air dan udara membawa kalor sambil mengalir. Yang hangat naik, yang dingin turun.
 pola: sains
 sampul: gambar/spiral.webp

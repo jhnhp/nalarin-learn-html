@@ -1,6 +1,6 @@
 ---
 judul: Kalor Jenis dan Kapasitas Kalor
-soal: 8
+soal: 8 | 2, 8 | 17
 ringkas: Kalor yang sama bisa membuat perak panas sekali dan air hampir tidak berubah.
 pola: sains
 sampul: gambar/gurun.webp

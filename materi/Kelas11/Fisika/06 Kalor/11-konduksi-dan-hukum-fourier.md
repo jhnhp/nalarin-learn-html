@@ -1,6 +1,6 @@
 ---
 judul: Konduksi
-soal: 1, 19, 20
+soal: 1, 19, 20 | 17, 18 | 18
 ringkas: Kalor bisa merambat tanpa bendanya ikut berpindah. Logam meneruskannya cepat, gabus menahannya.
 pola: sains
 sampul: gambar/sendok.webp

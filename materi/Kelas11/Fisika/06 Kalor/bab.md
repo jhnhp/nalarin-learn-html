@@ -6,31 +6,7 @@ status: lengkap
 Catatan untuk penulis. Bagian ini tidak tampil di situs.
 
 Sumber: buku siswa Fisika untuk SMA/MA Kelas XI (Kemendikbudristek, 2022), Bab 6, halaman 149–172. Halaman PDF = halaman buku + 22. Seluruh bab dan gambarnya dibaca di PDF resmi sebelum daftar pelajarannya disusun.
-Kuis: paket 1 (20 soal), lihat baris "soal:" di tiap berkas. Paket 2 dan 3 ada di repo Kuis dan belum disalin ke sini saat bab ini ditulis.
-Ke-60 soal dari ketiga paket sudah dikerjakan dengan bekal pelajaran bab ini saja, dan semuanya cocok dengan kuncinya.
-
-Baris "soal:" yang siap ditempel setelah paket 2 dan 3 disalin:
-
-| Pelajaran | Paket 1 | Paket 2 | Paket 3 | Barisnya |
-|---|---|---|---|---|
-| 1 Suhu dan kesetimbangan termal | 1, 2 | | | tetap |
-| 2 Skala suhu | 3, 7 | 1, 7 | 1, 7 | `soal: 3, 7 \| 1, 7 \| 1, 7` |
-| 3 Kalor jenis dan kapasitas kalor | 8 | 2, 8 | 17 | `soal: 8 \| 2, 8 \| 17` |
-| 4 Percobaan Joule | 17, 18 | | | tetap |
-| 5 Asas Black dan kalorimeter | 9 | 9 | 8, 9 | `soal: 9 \| 9 \| 8, 9` |
-| 6 Perubahan wujud dan kalor laten | 4, 10, 15 | 10, 19 | 2 | `soal: 4, 10, 15 \| 10, 19 \| 2` |
-| 7 Campuran es, air, dan uap | | 15 | 10, 15 | `soal: \| 15 \| 10, 15` |
-| 8 Muai panjang | 11, 16 | 3 | | `soal: 11, 16 \| 3` |
-| 9 Muai luas dan volume | 5, 12 | 11, 16 | 11 | `soal: 5, 12 \| 11, 16 \| 11` |
-| 10 Massa jenis dan anomali air | | | 3, 16 | `soal: \| \| 3, 16` |
-| 11 Konduksi | 1, 19, 20 | 17, 18 | 18 | `soal: 1, 19, 20 \| 17, 18 \| 18` |
-| 12 Konduksi di bahan berlapis | | 12 | 12 | `soal: \| 12 \| 12` |
-| 13 Konveksi | 6, 13 | 4, 18 | 4 | `soal: 6, 13 \| 4, 18 \| 4` |
-| 14 Radiasi | 14 | 13, 20 | 5, 13, 19, 20 | `soal: 14 \| 13, 20 \| 5, 13, 19, 20` |
-| 15 Hukum pergeseran Wien | | 5, 14 | 14, 20 | `soal: \| 5, 14 \| 14, 20` |
-| 16 Termos dan rumah kaca | | 6 | 6 | `soal: \| 6 \| 6` |
-
-Soal 1 paket 1, soal 18 paket 2, dan soal 20 paket 3 memakai dua pelajaran, jadi dicatat dua kali.
+Kuis: tiga paket, masing-masing 20 soal, disalin dari repo Kuis; lihat baris "soal:" di tiap berkas. Ke-60 soalnya sudah dikerjakan dengan bekal pelajaran bab ini saja, dan semuanya cocok dengan kuncinya. Soal 1 paket 1, soal 18 paket 2, dan soal 20 paket 3 memakai dua pelajaran, jadi dicatat dua kali.
 
 Kekeliruan buku (dicocokkan dengan PDF resmi, 24 Desember 2026):
 - Halaman 154: hasil akhir contoh soal ditulis −20/3 °X, padahal yang dihitung suhu di termometer Y (pelajaran 2).

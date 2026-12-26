@@ -180,5 +180,5 @@ Pembahasan: $\frac{T_Q}{T_P} = \frac{750}{500} = 1{,}5$.
 :::
 
 :::kuis
-Ada 20 soal dengan pembahasan tentang suhu, kalor, perubahan wujud, pemuaian, dan perpindahan kalor. Kalau ada yang salah, buka lagi pelajarannya sebelum mencoba sekali lagi.
+Ada 3 paket, masing-masing 20 soal dengan pembahasan, tentang suhu, kalor, perubahan wujud, pemuaian, dan perpindahan kalor. Kerjakan satu paket dulu. Kalau ada yang salah, buka lagi pelajarannya sebelum mencoba paket lain.
 :::

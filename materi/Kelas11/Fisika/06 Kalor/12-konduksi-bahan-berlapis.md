@@ -1,5 +1,6 @@
 ---
 judul: Konduksi di Bahan Berlapis
+soal: | 12 | 12
 ringkas: Kalor melewati lapisan demi lapisan. Lapisan yang paling sulit dilewati menentukan hasilnya.
 pola: sains
 sampul: gambar/kotak-es.webp

@@ -91,9 +91,9 @@ Keadaan 352 kuis di aplikasi Kuis:
 
 | Kelompok | Kuis | Di Learn |
 |---|---:|---|
-| Sudah dipakai Learn | 237 | Ada, soal dan kuncinya identik |
+| Sudah dipakai Learn | 239 | Ada, soal dan kuncinya identik |
 | Paket 2 dan 3 untuk 12 bab Kelas 7 | 24 | Usul: tarik |
-| Paket 2 dan 3 untuk 4 bab Fisika Kelas 11 | 8 | Disetujui, disalin setelah babnya selesai ditulis |
+| Paket 2 dan 3 untuk 3 bab Fisika Kelas 11 | 6 | Disetujui, disalin setelah babnya selesai ditulis |
 | Try Out TKA SMP Matematika (3 × 40 soal) | 3 | Usul: tarik di Fase 4 |
 | Latihan AAS/ASAS dan kuis khusus Kelas 7 | 36 | Tetap hanya di Kuis |
 | Latihan dan tes diagnostik Kelas 9 | 13 | Tetap hanya di Kuis |
@@ -468,7 +468,7 @@ Urutan mengerjakannya ada di [rencana Kelas 7](kelas-7.md).
 | ☐ | 03 Dinamika Gerak Partikel | 12 | – | 8 | – | 1 | +2 |
 | ☐ | 04 Fluida | 11 | – | 8 | 1 | 1 | +2 |
 | ☐ | 05 Gelombang, Bunyi, dan Cahaya | 11 | – | 7 | – | 3 | – |
-| ☐ | 06 Kalor | 10 | – | 5 | – | 1 | +2 |
+| ☐ | 06 Kalor | 10 | – | 5 | – | 3 | – |
 | ☐ | 07 Termodinamika | 11 | – | 8 | – | 1 | +2 |
 
 **Kelas 11 · Kimia** (buku: [Kimia Kelas 11](https://static-sc.cloudapp.web.id/content/pdf/bukuteks/kurikulum21/Kimia-BS-KLS-XI.pdf))

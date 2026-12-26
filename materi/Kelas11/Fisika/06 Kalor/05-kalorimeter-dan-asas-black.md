@@ -1,6 +1,6 @@
 ---
 judul: Asas Black dan Kalorimeter
-soal: 9
+soal: 9 | 9 | 8, 9
 ringkas: Kalor yang dilepas benda panas sama besar dengan kalor yang diterima benda dingin.
 pola: sains
 sampul: gambar/kopi.webp

@@ -1,6 +1,6 @@
 ---
 judul: Perubahan Wujud dan Kalor Laten
-soal: 4, 10, 15
+soal: 4, 10, 15 | 10, 19 | 2
 ringkas: Selama es melebur dan air mendidih, kalor terus masuk tetapi suhunya tidak naik.
 pola: sains
 sampul: gambar/didih.webp

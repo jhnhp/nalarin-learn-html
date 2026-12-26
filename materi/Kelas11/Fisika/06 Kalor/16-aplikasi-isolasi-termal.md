@@ -1,5 +1,6 @@
 ---
 judul: Termos dan Rumah Kaca
+soal: | 6 | 6
 ringkas: Menahan kalor berarti menutup ketiga jalannya: konduksi, konveksi, dan radiasi.
 pola: sains
 sampul: gambar/termos.webp

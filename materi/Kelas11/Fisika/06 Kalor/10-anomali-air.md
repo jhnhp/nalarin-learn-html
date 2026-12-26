@@ -1,5 +1,6 @@
 ---
 judul: Massa Jenis dan Anomali Air
+soal: | | 3, 16
 ringkas: Hampir semua benda menyusut saat didinginkan. Air di bawah 4 °C justru memuai.
 pola: sains
 sampul: gambar/botol-es.webp
