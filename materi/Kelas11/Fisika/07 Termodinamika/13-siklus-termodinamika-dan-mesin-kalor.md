@@ -39,7 +39,7 @@ misi: efisien | Buat efisiensinya lebih dari 25%
 ## Konsep dan contoh | Yang masuk, yang dipakai, yang dibuang
 
 :::svg gambar/aliran-mesin.svg
-Mesin kalor mengambil kalor dari tempat panas, mengubah sebagian menjadi usaha, lalu membuang sisanya ke tempat dingin.
+Mesin kalor mengambil kalor dari tempat panas, mengubah sebagian menjadi usaha, lalu membuang sisanya ke tempat dingin. Kedua tempat itu disebut **reservoir**.
 :::
 
 :::rumus Mesin kalor
@@ -59,7 +59,7 @@ Buku lain menulis $Q_1$ dan $T_1$ untuk $Q_h$ dan $T_h$, serta $Q_2$ dan $T_2$ u
 ### Siklus persegi panjang
 Tekanan gas berubah antara $3 \times 10^5$ dan $7 \times 10^5$ Pa, volumenya antara 5 L dan 9 L. Gas menerima 10.000 J setiap siklus.
 1. Tinggi: $\Delta p = 4 \times 10^5$ Pa. Lebar: $\Delta V = 4 \times 10^{-3}$ m³.
-2. $W = 4 \times 10^5 \times 4 \times 10^{-3} = 1.600$ J
+2. $W = 400.000 \times 0,004 = 1.600$ J
 3. $\eta = \frac{1.600}{10.000} \times 100\% = 16\%$
 ### Kalor yang dibuang
 Sebuah mesin menerima kalor 3.000 J setiap siklus. Efisiensinya 28%.

@@ -111,7 +111,7 @@ ikon: awan-matahari
 Makin kecil beda suhu kamar dengan suhu di luar, [makin murah biaya mendinginkannya](https://www.energy.gov/node/369205).
 ### Punggung kulkas
 ikon: termometer
-Beri jarak antara kulkas dan dinding. Kalor dari pipa di punggungnya harus bisa lepas ke udara.
+Beri jarak antara kulkas dan dinding. Kalor dari pipa di punggungnya, yaitu **kondensor**, harus bisa lepas ke udara.
 :::
 
 ## Cek | Uji pemahamanmu

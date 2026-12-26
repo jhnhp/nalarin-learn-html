@@ -45,10 +45,10 @@ Gas mendorong torak dengan gaya $F = pA$ sejauh $\Delta s$. Luas dikali jarak ad
 :::rumus Usaha gas
 Tekanan tetap:
 $$W = p \, \Delta V$$
-Tekanan berubah: $W$ adalah **luas di bawah grafik** $p\text{–}V$.
+Tekanan berubah: $W$ adalah **luas di bawah grafik** $p\text{–}V$ (diagram $p\text{–}V$).
 
-- $W$ positif: gas mengembang dan mendorong lingkungan
-- $W$ negatif: gas dimampatkan oleh lingkungan
+- $W$ positif: gas mengembang (pemuaian, ekspansi) dan mendorong lingkungan
+- $W$ negatif: gas dimampatkan (pemampatan, kompresi) oleh lingkungan
 - $W = 0$: volumenya tetap
 :::
 

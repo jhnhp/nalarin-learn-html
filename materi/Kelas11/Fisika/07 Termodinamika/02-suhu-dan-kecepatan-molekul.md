@@ -46,7 +46,7 @@ $$v_{rms} = \sqrt{\frac{3RT}{M}}$$
 - $T$: suhu dalam **kelvin**, yaitu suhu Celsius ditambah 273
 - $k$: tetapan Boltzmann, $1,38 \times 10^{-23}$ J/K
 - $R$: tetapan gas, 8,31 J/(mol K)
-- $M$: massa satu mol gas (kg/mol)
+- $M$: massa molar, yaitu massa satu mol gas (kg/mol)
 :::
 
 :::svg gambar/sebaran-laju.svg
@@ -85,7 +85,7 @@ satuan: kali
 keliru: 4 | Itu perbandingan energinya. Laju mengikuti akar suhu.
 keliru: 34,3 | Ubah dulu suhunya ke kelvin.
 keliru: 5,9 | Ubah dulu suhunya ke kelvin, baru ditarik akarnya.
-bahas: 27 °C adalah 300 K, dan 927 °C adalah 1.200 K. Suhunya 4 kali, jadi lajunya $\sqrt4 = 2$ kali.
+bahas: 27 °C adalah 300 K, dan 927 °C adalah 1.200 K. Suhunya 4 kali, jadi lajunya $\sqrt4 = 2$ kali.
 :::
 
 ## Di dunia nyata | Yang paling cepat, pergi duluan
@@ -110,7 +110,7 @@ Suhu gas naik dari 27 °C menjadi 327 °C. Energi kinetik rata-rata molekulnya m
 - [ ] tetap
 
 Petunjuk: Ubah kedua suhu ke kelvin, lalu bandingkan.
-Pembahasan: 27 °C adalah 300 K, dan 327 °C adalah 600 K. Suhu mutlaknya 2 kali, jadi energinya juga 2 kali.
+Pembahasan: 27 °C adalah 300 K, dan 327 °C adalah 600 K. Suhu mutlaknya 2 kali, jadi energinya juga 2 kali.
 :::
 
 :::cek

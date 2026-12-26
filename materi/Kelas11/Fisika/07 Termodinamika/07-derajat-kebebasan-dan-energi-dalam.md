@@ -38,14 +38,14 @@ misi: getar | Buat oksigen sangat panas sampai bergetar, lalu samakan suhunya de
 ## Konsep dan contoh | Menghitung cara bergerak
 
 :::svg gambar/derajat-kebebasan.svg
-Molekul dua atom punya beberapa cara menyimpan energi. Banyaknya cara itu disebut **derajat kebebasan**, $f$. Setiap derajat mendapat energi rata-rata $\frac12 kT$.
+Molekul dua atom punya beberapa cara menyimpan energi. Banyaknya cara itu disebut **derajat kebebasan**, $f$. Setiap derajat mendapat energi rata-rata $\frac12 kT$. Pembagian merata ini disebut **teorema ekipartisi**.
 :::
 
 | Gas | $f$ |
 |---|---|
-| Satu atom: helium, neon, argon | 3 |
-| Dua atom, suhu ruang: nitrogen, oksigen | 5 |
-| Dua atom, suhu sangat tinggi | 7 |
+| Satu atom (monoatomik): helium, neon, argon | 3 |
+| Dua atom (diatomik), suhu ruang: nitrogen, oksigen | 5 |
+| Dua atom (diatomik), suhu sangat tinggi | 7 |
 
 :::rumus Energi dalam gas ideal
 $$U = \frac f2 nRT$$

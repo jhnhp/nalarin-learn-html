@@ -22,8 +22,8 @@ Kamu menutup ujung suntikan berisi 60 mL udara, lalu menekannya sampai tinggal 1
 - seperempat kali semula
 - tetap, karena udaranya tidak bertambah
 - * 4 kali semula
-terbukti: Ruangnya seperempat, jadi dindingnya ditumbuk 4 kali lebih sering.
-meleset: 4 kali. Molekulnya sama banyak, tetapi ruangnya tinggal seperempat, jadi dindingnya ditumbuk 4 kali lebih sering.
+terbukti: Ruangnya seperempat, jadi dindingnya ditumbuk 4 kali lebih sering.
+meleset: 4 kali. Molekulnya sama banyak, tetapi ruangnya tinggal seperempat, jadi dindingnya ditumbuk 4 kali lebih sering.
 :::
 
 ## Simulasi | Tekan dan tarik

@@ -69,11 +69,11 @@ jawab: 997,2
 satuan: J
 keliru: -997,2 | Itu $\Delta U$. Usaha gas berlawanan tandanya.
 keliru: 664,8 | Untuk gas monoatomik, $\Delta U = \frac{3}{2} nR \, \Delta T$.
-bahas: $\Delta U = \frac{3}{2} \times 0,4 \times 8,31 \times (-200) = -997,2$ J. Karena $W = -\Delta U$, usahanya $997,2$ J.
+bahas: $nR = 0,4 \times 8,31 = 3,324$ J/K, jadi $\Delta U = \frac{3}{2} \times 3,324 \times (-200) = -997,2$ J. Karena $W = -\Delta U$, usahanya $997,2$ J.
 :::
 
 :::info Catatan buku
-Buku halaman 190 menyebut pembakaran di mesin mobil sebagai proses adiabatik. Yang mendekati adiabatik adalah saat torak menekan dan saat torak terdorong, karena sangat cepat. Pembakarannya justru memberi gas banyak energi.
+Buku memakai kata adiabatis. Halaman 190 menyebut pembakaran di mesin mobil sebagai proses adiabatik. Yang mendekati adiabatik adalah saat torak menekan dan saat torak terdorong, karena sangat cepat. Pembakarannya justru memberi gas banyak energi.
 :::
 
 ## Di dunia nyata | Memanas dan mendingin sendiri

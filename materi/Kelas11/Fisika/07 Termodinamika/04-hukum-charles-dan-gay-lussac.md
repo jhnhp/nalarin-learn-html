@@ -24,7 +24,7 @@ Udara di dalam balon karet memanas dari 20 °C menjadi 40 °C. Tekanannya tetap.
 - * sekitar 1,07 kali semula
 - tetap
 terbukti: Yang dibandingkan suhu mutlaknya, 293 K dan 313 K. Naiknya hanya 7 persen.
-meleset: Sekitar 1,07 kali. Angka Celsius tidak boleh dibandingkan. Suhu mutlaknya 293 K menjadi 313 K, naik 7 persen.
+meleset: Sekitar 1,07 kali. Angka Celsius tidak boleh dibandingkan. Suhu mutlaknya 293 K menjadi 313 K, naik 7 persen.
 :::
 
 ## Simulasi | Bebas atau dikunci

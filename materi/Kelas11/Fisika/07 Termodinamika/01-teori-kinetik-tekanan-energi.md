@@ -45,11 +45,11 @@ Molekul bermassa $m$ dan berlaju $v$ memantul dengan laju yang sama. Momentumnya
 Satu tumbukan terlalu lemah untuk terasa. Tetapi setiap sentimeter persegi kulitmu ditumbuk sekitar $3 \times 10^{23}$ kali setiap detik, sehingga terasa sebagai tekanan yang rata.
 
 :::definisi Gas ideal
-Model gas yang disederhanakan:
+Model gas yang disederhanakan. Asumsinya:
 
-- molekulnya sangat banyak dan bergerak acak,
+- molekulnya (partikelnya) sangat banyak dan bergerak acak,
 - ukuran molekul diabaikan terhadap jarak antarmolekul,
-- molekulnya tidak saling tarik,
+- molekulnya tidak saling tarik atau tolak,
 - semua tumbukannya lenting sempurna, jadi tidak ada energi yang hilang.
 :::
 

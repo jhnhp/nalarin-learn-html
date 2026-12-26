@@ -63,7 +63,7 @@ Teh dan sup tidak pernah bersentuhan. Termometer yang sama menunjukkan angka yan
 :::
 
 :::definisi Hukum ke-0 Termodinamika
-Kalau A setimbang termal dengan C, dan B juga setimbang termal dengan C, maka A dan B setimbang termal. Suhu ketiganya sama.
+Kalau A setimbang termal dengan C, dan B juga setimbang termal dengan C, maka A dan B setimbang termal. Dalam kesetimbangan termal, suhu ketiganya sama.
 :::
 
 ## Di dunia nyata | Hukum yang kamu pakai saat demam
