@@ -59,8 +59,8 @@ misi: dasar | Bekukan seluruh danau berisi zat biasa
 :::bertahap
 ### Minyak goreng
 Minyak goreng 20 °C bermassa jenis 920 kg/m³ dan $\gamma = 7 \times 10^{-4}$ per °C. Berapa massa jenisnya di 170 °C?
-1. $\gamma \, \Delta T = 7 \times 10^{-4} \times 150 = 0{,}105$.
-2. $\rho = \frac{920}{1 + 0{,}105} \approx 833$ kg/m³.
+1. Penyebutnya $1 + 7 \times 10^{-4} \times 150 = 1{,}105$.
+2. $\rho = \frac{920}{1{,}105} \approx 833$ kg/m³.
 ### Alkohol
 Alkohol 20 °C bermassa jenis 790 kg/m³ dan $\gamma = 1{,}1 \times 10^{-3}$ per °C. Berapa massa jenisnya di 60 °C?
 1. $1 + 1{,}1 \times 10^{-3} \times 40 =$ [[1,044]].
