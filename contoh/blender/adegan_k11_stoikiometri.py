@@ -159,3 +159,57 @@ def k11s_2019():
     bola(2.1, (0, 0, 3.0), mat('silikon', '#b9bfca', .045, logam=1), seg=128); d = mat('dudukan silikon', '#e8ecf2', .35, lapis=.5); [bubut([(0, 0), (.24, 0), (.3, .1), (.16, .3), (.13, 1.05), (.2, 1.2), (0, 1.25)], d, (1.05 * cos(q), 1.05 * sin(q), .3)) for q in (rad(90), rad(210), rad(330))]; silinder(1.9, .3, (0, 0, 0), d, .08); silinder(2.3, .12, (0, 0, -.1), _baja('#8d97a8', .3), .04)
     p = pijar('panel lab', '#dff0ff', 2.4); [kubus((2.6, .1, 5.0), (x, 5.2, 4.2), p, .05) for x in (-6.2, -2.1, 2.1, 6.2)]; [kubus((.12, .16, 5.6), (x, 5.1, 4.2), mat('rangka panel', '#6d7a90', .4, logam=.6), .02) for x in (-8.3, -4.15, 0, 4.15, 8.3)]; [kubus((3.0, .06, 4.0), (s * 7.2, -3.5, 4.0), p, .05, (0, 0, s * 1.1)) for s in (-1, 1)]
     kubus((40, 30, .4), (0, 4, -.3), mat('meja lab putih', '#cfd8e6', .25, lapis=.6), .05); kubus((40, .2, 16), (0, 6, 8), mat('dinding lab baru', '#3d5678', .8), 0); langit([(-1, '#1f2c44'), (0, '#6f8cb5'), (1, '#dfeaf8')], .55); lampu((-6, -7, 9), 700, 3, '#ffffff', (0, 0, 2.5)); lampu((7, -5, 6), 260, 4, '#cfe0ff', (0, 0, 2.5)); kamera((.2, -12.4, 4.9), (0, 0, 2.55), 40); return dict(terang=.05)
+
+# ---------- kubus beras dan benda pembandingnya ----------
+def _banyak(induk_v, induk_f, daftar, m, nama='banyak'):
+    """Satu jala dari banyak salinan bentuk yang sama; daftar berisi (letak, putaran 3x3)."""
+    import numpy as np
+    v = np.array(induk_v); V, F = [], []
+    for i, (p, r) in enumerate(daftar): V.append(v @ np.array(r).T + np.array(p)); F += [[k + i * len(v) for k in f] for f in induk_f]
+    return jala(nama, np.concatenate(V).tolist(), F, m, sudut=180)
+def _elipsoid(a, b, c, n=10, k=6):
+    v = [(0, 0, c)] + [(a * sin(pi * j / k) * cos(2 * pi * i / n), b * sin(pi * j / k) * sin(2 * pi * i / n), c * cos(pi * j / k)) for j in range(1, k) for i in range(n)] + [(0, 0, -c)]
+    f = [(0, 1 + i, 1 + (i + 1) % n) for i in range(n)] + [(1 + j * n + i, 1 + (j + 1) * n + i, 1 + (j + 1) * n + (i + 1) % n, 1 + j * n + (i + 1) % n) for j in range(k - 2) for i in range(n)] + [(len(v) - 1, 1 + (k - 2) * n + (i + 1) % n, 1 + (k - 2) * n + i) for i in range(n)]
+    return v, f
+def _beras(w='#f6efdc'): return mat('beras', w, .38, sss=.12, ragam=.25, gelap='#e6d6b0', frek=.8)
+def k11s_kubus_beras():
+    """Kubus yang permukaannya butiran beras; rusuknya 7,7 satuan, berdiri menyudut."""
+    from mathutils import Euler, Matrix
+    a, R, P = 3.85, random.Random(7), []; sisi_ = [Matrix.Identity(3), Matrix(((0, 0, 1), (0, 1, 0), (-1, 0, 0))), Matrix(((1, 0, 0), (0, 0, 1), (0, -1, 0)))]
+    kubus((2 * a - .25,) * 3, (0, 0, 0), mat('isi kubus', '#d9c79a', .9), .1, (0, 0, pi / 4)); z45 = Matrix.Rotation(pi / 4, 3, 'Z')
+    for t, basis in enumerate((Matrix.Identity(3), Matrix(((0, 0, -1), (0, 1, 0), (1, 0, 0))), Matrix(((1, 0, 0), (0, 0, -1), (0, 1, 0))))):
+        for _ in range(1050):
+            u, v = R.uniform(-a, a), R.uniform(-a, a); q = Matrix.Rotation(R.uniform(0, pi), 3, 'Z') @ Matrix.Rotation(R.uniform(-.35, .35), 3, 'Y'); d = basis @ Vector((u, v, a - .1 + R.uniform(-.1, .06))); P.append((tuple(z45 @ d), [list(r) for r in (z45 @ basis @ q)]))
+    _banyak(*_elipsoid(.36, .115, .1), P, _beras(), 'butiran'); return _selesai(12, 20)
+def _galon(x, z0, t):
+    """Galon air setinggi t, alasnya di z0."""
+    k = kaca_jernih('kaca galon', '#5aa7dd', .8); r = t * .275; P = [(0, .0), (r * .9, 0), (r, t * .03)] + [(r * (1 - (.035 if i % 2 else 0)), t * (.06 + .1 * i)) for i in range(8)] + [(r * .98, t * .82), (r * .6, t * .9), (r * .25, t * .94), (r * .24, t * .985)]
+    o = bubut(P, k, (x, 0, z0), seg=96); tanpa_bayang(o, bubut([(0, t * .015), (r * .88, t * .015), (r * .95, t * .05), (r * .95, t * .8), (0, t * .8)], cairan('air galon', '#8fd0f2', .5, .02), (x, 0, z0))); silinder(r * .3, t * .05, (x, 0, z0 + t * .955), mat('tutup galon', '#2f62d9', .4, lapis=.5), .05)
+def _limas(x, z0, a, z1, b, m, y=0):
+    """Badan bersegi empat yang lebarnya berubah dari 2a di z0 menjadi 2b di z1."""
+    return jala('limas', [(x + s * w, y + t * w, z) for w, z in ((a, z0), (b, z1)) for s, t in ((-1, -1), (1, -1), (1, 1), (-1, 1))], [(3, 2, 1, 0), (4, 5, 6, 7)] + [(i, (i + 1) % 4, 4 + (i + 1) % 4, 4 + i) for i in range(4)], m, sudut=20)
+def _monas(x, z0, t):
+    p = mat('marmer monas', '#e9e6de', .4, lapis=.3); u = t / 13; _limas(x, z0, 3.6 * u, z0 + .3 * u, 3.4 * u, p); _limas(x, z0 + .3 * u, .95 * u, z0 + 1.35 * u, 1.3 * u, p); _limas(x, z0 + 1.35 * u, 1.3 * u, z0 + 1.95 * u, 2.3 * u, p); _limas(x, z0 + 1.95 * u, 2.3 * u, z0 + 2.15 * u, 2.3 * u, p); _limas(x, z0 + 2.15 * u, .8 * u, z0 + 11.2 * u, .36 * u, p); _limas(x, z0 + 11.2 * u, .5 * u, z0 + 11.55 * u, .58 * u, p); _limas(x, z0 + 11.55 * u, .3 * u, z0 + 11.8 * u, .3 * u, p); bola(.5 * u, (x, 0, z0 + 12.25 * u), mat('emas monas', '#f0b429', .25, logam=1), (1, 1, 1.5), goyang=.18, frek=3)
+def _iss(x, z):
+    """Stasiun luar angkasa yang disederhanakan: rangka panjang, delapan panel surya, dan modul tabung."""
+    r, m, s = _baja('#aeb6c4', .35), mat('modul', '#eef0f4', .4, lapis=.3), mat('panel surya', '#c98a2e', .3, logam=.5, lapis=.5); g = mat('garis panel', '#7a4d12', .6)
+    with Kumpul() as k:
+        kubus((10.4, .34, .34), (0, 0, 0), r, .03)
+        for i in (-4.9, -3.5, 3.5, 4.9):
+            for t in (-1, 1): kubus((1.05, .05, 3.6), (i, 0, t * 2.2), s, .01); [kubus((1.05, .07, .04), (i, 0, t * (.7 + .5 * j)), g, 0) for j in range(7)]; kubus((.05, .07, 3.6), (i, 0, t * 2.2), g, 0)
+        [antara((-1.0, y, z_), (1.4, y, z_), .42, m, tumpul=.1) for y, z_ in ((-.7, -.1),)]; antara((0, -.7, -1.9), (0, -.7, 1.6), .4, m, tumpul=.1); [kubus((.8, .05, 1.7), (a, .1, -1.3), mat('radiator', '#f7f8fb', .5), .01) for a in (-1.9, 1.9)]
+    return induk(k.isi, (x, 0, z), (.35, .28, .18), .84)
+def k11s_skala():
+    """Sembilan sel 12 x 14,4: sebutir beras, uang logam, telur, galon, orang, pohon kelapa, Monas, gunung, dan stasiun luar angkasa."""
+    from adegan_gerak import orang, DIAM
+    from adegan_energi import _kelapa as nyiur
+    from adegan_hayati import _gunung
+    X = [12 * (i - 4) for i in range(9)]; z0 = -6.5; b = bola(1, (X[0], 0, -5.0), _beras(), (4.6, 1.45, 1.3), 64, (0, .12, .1), .05, 1.5)
+    n = _baja('#cfd5de', .3); silinder(5.8, .9, (X[1], .45, -.7), n, .16, (pi / 2, 0, 0), 128); bubut([(4.9, 0), (5.1, .14), (5.6, .14), (5.7, 0)], n, (X[1], -.42, -.7), rot=(pi / 2, 0, 0), seg=128, tutup=False); tulis('1000', 2.5, (X[1], -.5, -.7), '#4d5566', tebal=.06)
+    bola(1, (X[2], 0, -.4), mat('telur besar', '#e8bd92', .5, sss=.2), (4.75, 4.75, 6.1), 96); _galon(X[3], z0, 13)
+    with Kumpul() as g: orang(DIAM, '#d9534a', '#33415c')
+    induk(g.isi, (X[4], 0, -1.15), (0, 0, -pi / 2 + .5), 2.12)
+    with Kumpul() as g: nyiur(0, 0, 0, 6.5, 1, .5)
+    induk(g.isi, (X[5] - .4, 0, z0), (0, 0, 0), 1.72); _monas(X[6], z0, 13)
+    with Kumpul() as g: _gunung(0, 0, 5.2, 6.4, '#6f8f5a', 0, 2)
+    induk(g.isi, (X[7], 0, z0)); _iss(X[8], 0); return _selesai(108, 6)
