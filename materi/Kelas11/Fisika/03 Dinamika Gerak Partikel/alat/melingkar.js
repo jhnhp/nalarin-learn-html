@@ -87,7 +87,7 @@
       const [x, y, arah] = mobil || [OX + R * PM * Math.cos(163 * Math.PI / 180), OY - R * PM * Math.sin(163 * Math.PI / 180), 73 * Math.PI / 180];
       o += `<image href="${GAMBAR}mobil-atas.webp" x="-17" y="-9.300" width="34" height="18.600" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(-arah * 180 / Math.PI).toFixed(1)})"/></svg>`;
       const mx = PX + 26 * d, my = PY - 26 * c;   // pusat mobil di potongan jalan
-      o += panahTepi(mx, my, mx, my + G * k, JINGGA, 5) + panahTepi(mx, my, mx + h.N * d * k, my - h.N * c * k, BIRU, 5); if(Math.abs(h.f) > .3) { const a = h.f > 0 ? 28 : -28; o += panahTepi(PX + a * c + 5 * d, PY + a * d - 5 * c, PX + (a + h.f * k) * c + 5 * d, PY + (a + h.f * k) * d - 5 * c, BIRU, 5); }
+      o += panahTepi(mx, my, mx, my + G * k, JINGGA, 5) + panahTepi(mx, my, mx + h.N * d * k, my - h.N * c * k, BIRU, 5); if(Math.abs(h.f) > .3) { const a = h.f > 0 ? 28 : -28, p = a + Math.sign(h.f) * Math.max(10, Math.abs(h.f) * k); o += panahTepi(PX + a * c + 5 * d, PY + a * d - 5 * c, PX + p * c + 5 * d, PY + p * d - 5 * c, BIRU, 5); }
       o += tanda(238, 206, BIRU, 'N dan gesekan') + tanda(238, 226, JINGGA, 'berat'); o += panahTepi(238, 246, 238 + Math.max(16, h.pakai * k), 246, UNGU, 5) + teks(238, 268, 'gaya ke pusat', tebal);
       atas.innerHTML = o; isiAngka(satuan(M * h.perlu, 'N'), satuan(Math.round(M * h.maks / 10) * 10, 'N'));
       const gesek = satuan(Math.round(Math.abs(h.f) * M / 10) * 10, 'N'), kata = akhir === 'aman' ? q.v ? '<b>Selamat.</b> ' + (Math.abs(h.f) < .3 ? 'Kemiringannya pas: gaya normal sendiri sudah membelokkan mobil, hampir tanpa gesekan.' : h.f > 0 ? `Gaya normal ikut mendorong mobil ke arah pusat, jadi gesekannya cukup ${gesek}.` : `Gesekannya ${gesek}, tetapi ke arah luar: menahan mobil supaya tidak merosot.`) : `<b>Selamat.</b> Yang membelokkan mobil hanya gesekan ban: ${satuan(M * h.perlu, 'N')}.` : akhir === 'luar' ? `<b>Tergelincir ke luar.</b> Gaya ke pusat yang ada kurang ${satuan(Math.round(M * (h.perlu - h.maks) / 10) * 10, 'N')}.` : akhir === 'dalam' ? '<b>Merosot ke dalam.</b> Jalannya terlalu miring untuk kecepatan sepelan ini.' : mobil ? 'Mobil sedang melewati tikungan.' : 'Atur kecepatan dan kemiringannya, lalu lewati tikungan.';
@@ -112,9 +112,9 @@
       const d = r.v + h.v, g = 10 * m.v / d / d, u = r.v * S * 1.04, PY = AY + d * S; let o = '';
       for(const [k, v] of [['x', PX - u], ['y', PY - u], ['width', 2 * u], ['height', 2 * u]]) planet.setAttribute(k, v.toFixed(1)); 
       o += `<path d="M${PX} ${PY}H${PX - 38}V${AY}M${PX - 44} ${AY}h12" stroke="#fff" stroke-width="2" fill="none"/><circle cx="${PX}" cy="${PY}" r="3.5" fill="#fff"/><text x="${PX - 50}" y="${AY + 4}" font-size="13" font-weight="700" fill="#fff" stroke="#10172e" stroke-width="4" paint-order="stroke" text-anchor="end">jarak ke pusat ${tulis(d, d % 1 ? 1 : 0)}</text>`;
-      o += panahTepi(PX + 26, AY - 24, PX + 26, AY - 24 + Math.max(15, g * 2.15), JINGGA) + `<text x="${PX + 40}" y="${AY - 14}" font-size="13" font-weight="700" fill="#fff">berat</text>`;
+      o += panahTepi(PX + 26, AY - 24, PX + 26, AY - 24 + Math.max(15, g * 2.15), JINGGA) + `<text x="${PX + 40}" y="${AY - 14}" font-size="13" font-weight="700" fill="#fff" stroke="#10172e" stroke-width="4" paint-order="stroke">berat</text>`;
       atas.innerHTML = o; const angka = v => tulis(v, bulat(v) % 1 ? 1 : 0); isiAngka(`${angka(g)}\u00a0m/s²`, satuan(Math.round(MA * g), 'N'));
-      kabar.innerHTML = `Massa ${m.v} kali, jarak ke pusat ${tulis(d, d % 1 ? 1 : 0)} kali: <b>${rapat(`10 × ${m.v} ÷ ${tulis(d, d % 1 ? 1 : 0)}² = ${angka(g)}`)}</b>.`; lapor(isi, {m: m.v, r: r.v, h: h.v, g: bulat(g)});
+      kabar.innerHTML = `Massa ${m.v} kali, jarak ke pusat ${tulis(d, d % 1 ? 1 : 0)} kali: <b>${rapat(`10 × ${m.v} ÷ ${tulis(d, d % 1 ? 1 : 0)}² ${bulat(g * 10) % 1 ? '≈' : '='} ${angka(g)}`)}</b>.`; lapor(isi, {m: m.v, r: r.v, h: h.v, g: bulat(g)});
     }
     gambar();
   });
@@ -122,7 +122,7 @@
 
   /* ---------- 13. meriam Newton: makin cepat, orbitnya makin lebar, lalu lepas ---------- */
   buat('meriam', isi => {
-    const GM = 398600, RB = 6371, R0 = RB + 300, S = 50 / RB, CX = 172, CY = 112; let X, Y, VX, VY, w, jejak, titik, hasilnya, jalan = false, henti = () => {};
+    const GM = 398600, RB = 6371, R0 = RB + 300, S = 50 / RB, CX = 172, CY = 112, BUNDAR = 1.12; let X, Y, VX, VY, w, jejak, titik, hasilnya, jalan = false, henti = () => {};
     const s = bidang(isi, 292, 'Bumi dengan meriam di puncak gunung, dan lintasan satelit yang ditembakkan mendatar. Hasilnya ditulis di bawah gambar.');
     const [, atas] = lapis(s, `<path d="M0 0H360V292H0Z" fill="#10172e"/>${bintang(60, 288)}<image href="${GAMBAR}bumi-kecil.webp" x="${CX - 52}" y="${CY - 52}" width="104" height="104"/><path d="M${CX - 6} ${CY - 49}L${CX - 1} ${CY - 53}L${CX + 4} ${CY - 49}Z" fill="#8a6a4c"/>`);
     const kot = el('<div class="geser"></div>'); isi.appendChild(kot); const v = geser(kot, 'Kecepatan awal', [5, 12, .1, 6], u => satuan(u, 'km/s', 1), awal);
@@ -135,10 +135,10 @@
         for(let sisa = (t - lalu) * laju; sisa > 1e-6 && !hasilnya; sisa -= 5){   // langkah 5 detik, cara kecepatan Verlet
           const dt = Math.min(5, sisa), r1 = Math.hypot(X, Y) ** 3, ax = -GM * X / r1, ay = -GM * Y / r1, x0 = X, y0 = Y; X += VX * dt + ax * dt * dt / 2; Y += VY * dt + ay * dt * dt / 2; const r2 = Math.hypot(X, Y) ** 3; VX += (ax - GM * X / r2) * dt / 2; VY += (ay - GM * Y / r2) * dt / 2;
           sudut += Math.atan2(x0 * Y - y0 * X, x0 * X + y0 * Y); sejak += dt; if(sejak >= 400){ sejak -= 400; titik.push([X, Y]); }
-          if(Math.hypot(X, Y) < RB) hasilnya = 'jatuh'; else if(sudut < -2 * Math.PI + .004) hasilnya = ra / R0 < 1.07 ? 'lingkar' : 'lonjong';
+          if(Math.hypot(X, Y) < RB) hasilnya = 'jatuh'; else if(sudut < -2 * Math.PI + .004) hasilnya = ra / R0 < BUNDAR ? 'lingkar' : 'lonjong';
         }
         lalu = t; jejak.push([X, Y]); gambar();
-      }, () => { jalan = false; if(!hasilnya) hasilnya = a && ra < 400000 ? (ra / R0 < 1.07 ? 'lingkar' : 'lonjong') : 'lepas'; gambar(ra); lapor(isi, {hasil: hasilnya, v: v.v}); });
+      }, () => { jalan = false; if(!hasilnya) hasilnya = a && ra < 400000 ? (ra / R0 < BUNDAR ? 'lingkar' : 'lonjong') : 'lepas'; gambar(ra); lapor(isi, {hasil: hasilnya, v: v.v}); });
     };
     function gambar(ra = 0){
       const x = q => (CX + q * S).toFixed(1), y = q => (CY - q * S).toFixed(1), cepat = Math.hypot(VX, VY), sx = CX + X * S, sy = CY - Y * S; let o = '';

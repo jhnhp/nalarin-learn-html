@@ -70,7 +70,7 @@
     const tandai = segmen(isi, 'Benda', BENDA.map(x => x.nama), i => { n = i; salah = ''; gambar(); });
     const s = bidang(isi, 220, 'Gambar bendanya, dengan panah gaya yang kamu pilih.'); s.style.marginTop = '12px';
     const [dasar, atas] = lapis(s, BENDA.map(b => `<image href="${GAMBAR}diagram-${b.kunci}.webp" width="360" height="220"/>`).join('')), foto = [...dasar.children];
-    const baris = el(`<div class="deret">${Object.entries(GAYA).map(([k, x]) => `<label class="saklar"><input type="checkbox" value="${k}"> <span>${x[0]}</span></label>`).join('')}</div>`); isi.appendChild(baris);
+    const baris = el(`<div class="deret" style="display:grid;grid-template-columns:repeat(2,max-content);gap:6px 22px">${Object.entries(GAYA).map(([k, x]) => `<label class="saklar"${k === 'F' ? ' style="grid-column:1/-1"' : ''}><input type="checkbox" value="${k}"> <span>${x[0]}</span></label>`).join('')}</div>`); isi.appendChild(baris);
     const kotak = [...baris.querySelectorAll('input')], kabar = el('<div class="kabar" aria-live="polite"></div>'); isi.appendChild(kabar);
     kotak.forEach(c => { c.onchange = () => { c.checked ? pilih[n].add(c.value) : pilih[n].delete(c.value); salah = c.checked && !BENDA[n].benar.includes(c.value) ? c.value : ''; gambar(); }; });
     function gambar(){
@@ -103,7 +103,7 @@
       o += panahTepi(x - 18, LANTAI, x - 18, LANTAI - N * K, BIRU) + panahTepi(x + 8, LANTAI - 48, x + 8, LANTAI - 48 + W * K, JINGGA) + panahTepi(hx, hy, hx + F * c * K, hy - F * d * K, BIRU, 5.5);
       if(a) o += panahTepi(x - 28, 28, x - 20 + a * 10, 28, HIJAU) + teks(x - 28, 16, 'percepatan', tebal);
       const nama = (u, v, h, tt = '') => `<text x="${u}" y="${v}" font-size="15" font-weight="700" font-style="italic" fill="var(--ink)" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke" ${tt}>${h}</text>`;
-      o += nama(x - 34, LANTAI - N * K + 12, 'N', 'text-anchor="end"') + nama(x + 20, LANTAI + 32, 'w'); if(F) o += nama(hx + F * c * K + 6, Math.max(14, hy - F * d * K + (d < 0 ? 14 : 2)), 'F');
+      o += nama(x - 34, Math.min(LANTAI - 20, LANTAI - N * K + 12), 'N', 'text-anchor="end"') + nama(x + 20, LANTAI + 32, 'w'); if(F) o += nama(hx + F * c * K + 6, Math.max(14, hy - F * d * K + (d < 0 ? 14 : 2)), 'F');
       atas.innerHTML = o; isiAngka(satuan(a, 'm/s²', a % 1 ? 2 : 0).replace(/,(\d)0/, ',$1'), satuan(N, 'N', N % 1 ? 1 : 0));
       const maju = angka(F * c), tegak = angka(Math.abs(F * d));
       kabar.innerHTML = !F ? 'Koper belum ditarik.' : d ? `Ke depan ${satuan(F, 'N')} × ${angka(c)} = <b>${maju} N</b>. ${d > 0 ? 'Ke atas' : 'Ke bawah'} ${satuan(F, 'N')} × ${angka(Math.abs(d))} = <b>${tegak} N</b>, jadi lantai menahan 120 ${d > 0 ? '−' : '+'} ${tegak} = ${angka(N)} N.` : `Seluruh tarikan mengarah ke depan: ${F} ÷ ${M} = <b>${tulis(a, a % 1 ? 2 : 0).replace(/,(\d)0$/, ',$1')} m/s²</b>.`;
@@ -130,8 +130,8 @@
       const label = (u, v, h, tt = '') => `<text x="${u}" y="${v}" font-size="13" font-weight="700" fill="var(--ink)" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke" ${tt}>${h}</text>`;
       if(n !== 2) o += panahTepi(X(171), TANAH + 24, X(171) + panjang(P), TANAH + 24, BIRU) + label(Math.min(X(171), 256), TANAH + 48, P ? 'dorongan tanah' : '');
       if(n !== 1) o += panahTepi(X(33), TANAH + 24, X(33) - panjang(R), TANAH + 24, JINGGA) + label(X(33), TANAH + 48, R ? 'hambatan' : '', tengah);
-      if(n === 1) o += panahTepi(X(114), Y(30), X(114) - panjang(T), Y(30), JINGGA) + label(X(112), Y(58), 'gerobak menarik sapi', 'text-anchor="end"');
-      if(n === 2) o += panahTepi(X(90), Y(23), X(90) + panjang(T), Y(23), BIRU) + label(X(96), Y(58), 'sapi menarik gerobak', tengah);
+      if(n === 1) o += panahTepi(X(114), Y(30), X(114) - panjang(T), Y(30), JINGGA) + label(X(112), Y(58), T ? 'gerobak menarik sapi' : '', 'text-anchor="end"');
+      if(n === 2) o += panahTepi(X(90), Y(23), X(90) + panjang(T), Y(23), BIRU) + label(X(96), Y(58), T ? 'sapi menarik gerobak' : '', tengah);
       if(a) o += panahTepi(20, 30, 28 + a * 40, 30, HIJAU) + teks(20, 18, 'percepatan', tebal);
       atas.innerHTML = o; isiAngka(satuan(a, 'm/s²', 0).replace(/^\S+(?=\u00a0)/, desimal(a)), (kira ? '≈\u00a0' : '') + N(Math.round(T)));
       const kurang = (u, v) => rapat(`${tulis(u)} − ${tulis(v)} = ${tulis(u - v)} N`), T0 = Math.round(T), F = [`${kurang(P, R)} menggerakkan 600\u00a0kg.`, `Pada sapi: ${kurang(P, T0)} menggerakkan 400\u00a0kg.`, `Pada gerobak: ${kurang(T0, R)} menggerakkan 200\u00a0kg.`][n];
@@ -171,7 +171,7 @@
       if(F) o += teks(266, DASAR - 57, `dorong ${satuan(F, 'N')}`, tebal);
       // garis yang sudah ditemukan: naik sampai puncaknya, lalu turun ke gesek kinetis
       const batas = gerak ? S : Math.min(1, puncak) * S; o += jalur(g, [[0, 0], [batas, batas]], JINGGA, 3.5);
-      if(gerak) o += jalur(g, [[S, S], [S, D]], JINGGA, 2) + jalur(g, [[Math.min(F, S), D], [Math.max(F, S), D]], JINGGA, 3.5) + teks(g.X(S) - 8, g.Y(S) - 3, `puncak ${satuan(S, 'N')}`, tebal + ' text-anchor="end"');
+      if(gerak) o += jalur(g, [[S, S], [S, D]], JINGGA, 2) + jalur(g, [[Math.min(F, S), D], [Math.max(F, S), D]], JINGGA, 3.5) + (S < 120 ? teks(g.X(S) + 8, g.Y(S) + 1, `puncak ${satuan(S, 'N')}`, tebal) : teks(g.X(S) - 8, g.Y(S) - 3, `puncak ${satuan(S, 'N')}`, tebal + ' text-anchor="end"'));
       o += `<circle cx="${g.X(F).toFixed(1)}" cy="${g.Y(G).toFixed(1)}" r="6" fill="${JINGGA}" stroke="var(--surface)" stroke-width="2.5"/>`;
       atas.innerHTML = o; isiAngka(satuan(G, 'N'), gerak ? 'bergeser' : 'diam');
       kabar.innerHTML = !F && !gerak ? 'Belum didorong, jadi belum ada gesekan.' : gerak ? `Gesekannya turun menjadi <b>${satuan(D, 'N')}</b>, berapa pun doronganmu. ${F > D ? 'Lemari makin cepat.' : F === D ? '<b>Kecepatannya tetap.</b>' : 'Lemari melambat.'}` : F === S ? `<b>Tepat di batasnya.</b> ${satuan(S, 'N')} adalah gesek statis terbesar di sini.` : `Lemari diam. Gesekannya ikut naik: <b>${satuan(F, 'N')}</b>, sama dengan doronganmu.`;
@@ -231,7 +231,7 @@
     }
     function gambar(w = t.v){
       const {fase, v, y, a, N} = hitung(w), k = .085, kaki = KY + 126, awal = naik > 0 ? 2 : 6, geserY = naik * y * PX; let o = '', d = '';
-      for(let i = -1; i < 9; i++){ const yy = KY + 137 - (i - awal) * LT * PX + geserY; if(yy > -30 && yy < 300) d += `<path d="M26 ${yy.toFixed(1)}h124" stroke="var(--muted)" stroke-width="5"/>` + (i > 0 && (yy < KY + 4 || yy > KY + 158) ? teks(146, yy - 8, 'lt.\u00a0' + i, 'text-anchor="end" opacity=".85"') : ''); }
+      for(let i = -1; i < 9; i++){ const yy = KY + 137 - (i - awal) * LT * PX + geserY; if(yy > -30 && yy < 300) d += `<path d="M26 ${yy.toFixed(1)}h124" stroke="var(--muted)" stroke-width="5"/>` + (i > 0 && (yy > 22 && yy < KY + 4 || yy > KY + 158 && yy < 268) ? teks(146, yy - 8, 'lt.\u00a0' + i, 'text-anchor="end" opacity=".85"') : ''); }
       gedung.innerHTML = d;
       o += panahTepi(TENGAH - 24, kaki, TENGAH - 24, kaki - N * k, BIRU) + panahTepi(TENGAH + 26, KY + 62, TENGAH + 26, KY + 62 + W * k, JINGGA); if(v) o += panahTepi(13, 128, 13, 128 - naik * v * 13, HIJAU);
       const titik = [[0, W]]; for(const [awalFase, f] of [[2, naik], [4, 0], [6, -naik], [8, 0]]) if(w >= awalFase){ const n = M * (10 + A * f), n0 = titik[titik.length - 1][1]; titik.push([awalFase, n0], [awalFase, n]); } titik.push([w, N]);
@@ -272,16 +272,16 @@
         const Y = 118, R = 16, X = 238, kx = 26 + jauh, ty = Y - 19, by = 146 + jauh; letakRoda(X, Y - 3, 40);
         penyangga.setAttribute('d', `M0 ${Y}H212V${Y + 16}H0ZM24 ${Y + 16}V262H38V${Y + 16}ZM174 ${Y + 16}V262H188V${Y + 16}ZM208 ${Y + 2}L${X} ${Y - 7}V${Y + 1}L208 ${Y + 14}Z`); penyangga.setAttribute('fill', '#a9764a');
         kereta.setAttribute('transform', `translate(${kx.toFixed(1)} ${Y - 49.2})`); tali.setAttribute('d', `M${(kx + 92).toFixed(1)} ${ty}H${X}A${R} ${R} 0 0 1 ${X + R} ${ty + R}V${by + 4}`);
-        const h = taruh(B[1], X + R, by, b, `B`), my = by + h * .55; o += panahTepi(kx + 94, ty, kx + 94 + T * k, ty, BIRU, 5) + panahTepi(X + R, by + 2, X + R, by + 2 - T * k, BIRU, 5) + panahTepi(X + R + h / 2 + 8, my, X + R + h / 2 + 8, my + b * G * k, JINGGA, 5);
+        const h = taruh(B[1], X + R, by, b, `B`), my = by + h * .3; o += panahTepi(kx + 94, ty, kx + 94 + T * k, ty, BIRU, 5) + panahTepi(X + R, by + 2, X + R, by + 2 - T * k, BIRU, 5) + panahTepi(X + R + h / 2 + 8, my, X + R + h / 2 + 8, my + b * G * k, JINGGA, 5);
         o += tanda(12, 20, BIRU, `tegangan ${satuan(T, 'N', T % 1 ? 1 : 0)}`) + tanda(12, 39, JINGGA, `berat B ${satuan(b * G, 'N')}`); if(c && lepas) o += panahTepi(kx + 28, 62, kx + 28 + c * 7, 62, HIJAU) + teks(kx + 36 + c * 7, 66, 'percepatan', tebal);
       } else {
         const X = 104, Y = 44, R = 28.8, ya = 134 - jauh, yb = 134 + jauh; letakRoda(X, Y, 72); penyangga.setAttribute('d', `M${X - 60} 0H${X + 60}V7H${X - 60}ZM${X - 4} 5H${X + 4}V${Y}H${X - 4}Z`); penyangga.setAttribute('fill', 'var(--muted)');
         tali.setAttribute('d', `M${X - R} ${(ya + 4).toFixed(1)}V${Y}A${R} ${R} 0 0 1 ${X + R} ${Y}V${(yb + 4).toFixed(1)}`); const ha = taruh(B[0], X - R, ya, a, 'A'), hb = taruh(B[1], X + R, yb, b, 'B');
-        for(const [x, y, h, m, sisi] of [[X - R, ya, ha, a, -1], [X + R, yb, hb, b, 1]]) o += panahTepi(x, y + 2, x, y + 2 - T * k, BIRU, 5) + panahTepi(x + sisi * (h / 2 + 7), y + h * .55, x + sisi * (h / 2 + 7), y + h * .55 + m * G * k, JINGGA, 5);
+        for(const [x, y, h, m, sisi] of [[X - R, ya, ha, a, -1], [X + R, yb, hb, b, 1]]) o += panahTepi(x, y + 2, x, y + 2 - T * k, BIRU, 5) + panahTepi(x + sisi * (h / 2 + 7), y + h * .4, x + sisi * (h / 2 + 7), y + h * .4 + m * G * k, JINGGA, 5);
         o += tanda(214, 116, BIRU, `tegangan ${satuan(T, 'N', T % 1 ? 1 : 0)}`) + tanda(214, 136, JINGGA, `berat A ${satuan(a * G, 'N')}`) + tanda(214, 156, JINGGA, `berat B ${satuan(b * G, 'N')}`);
       }
       atas.innerHTML = o; isiAngka(satuan(Math.abs(c), 'm/s²', bulat(c) % 1 ? 1 : 0), satuan(T, 'N', bulat(T) % 1 ? 1 : 0));
-      kabar.innerHTML = !lepas ? 'Kedua benda masih ditahan. Atur massanya, lalu lepaskan.' : cara ? `Yang menarik hanya berat B, tetapi yang dipercepat <b>A dan B</b>: ${rapat(`${b * G} ÷ (${a} + ${b}) = ${satuan(c, 'm/s²', bulat(c) % 1 ? 1 : 0)}`)}.` : c ? `${c > 0 ? 'B' : 'A'} lebih berat, jadi turun. Tegangan talinya <b>di antara</b> kedua berat: ${rapat(`${Math.min(a, b) * G} &lt; ${tulis(T, bulat(T) % 1 ? 1 : 0)} &lt; ${Math.max(a, b) * G}`)}.` : 'Massanya sama, jadi keduanya <b>tetap diam</b>.';
+      kabar.innerHTML = !lepas ? 'Kedua benda masih ditahan. Atur massanya, lalu lepaskan.' : cara ? `Yang menarik hanya berat B, tetapi yang dipercepat <b>A dan B</b>: ${rapat(`${b * G} ÷ (${a} + ${b}) ${bulat(c * 10) % 1 ? '≈' : '='} ${satuan(c, 'm/s²', bulat(c) % 1 ? 1 : 0)}`)}.` : c ? `${c > 0 ? 'B' : 'A'} lebih berat, jadi turun. Tegangan talinya <b>di antara</b> kedua berat: ${rapat(`${Math.min(a, b) * G} &lt; ${tulis(T, bulat(T) % 1 ? 1 : 0)} &lt; ${Math.max(a, b) * G}`)}.` : 'Massanya sama, jadi keduanya <b>tetap diam</b>.';
     }
     tandai(0); gambar();
   });
