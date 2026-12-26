@@ -38,7 +38,7 @@ Gambar tempat panas di atas dan tempat dingin di bawah
 Semua yang perlu diingat dari bab ini dalam satu lembar. Suhu selalu dalam kelvin.
 
 ### Gas ideal
-$pV = nRT = NkT$ dengan $R = 8,31$ J/(mol K) dan $k = 1,38 \times 10^{-23}$ J/K.
+$pV = nRT = NkT$<br>$R = 8,31$ J/(mol·K), $k = 1,38 \times 10^{-23}$ J/K
 
 ### Dua keadaan
 $\frac{p_1V_1}{T_1} = \frac{p_2V_2}{T_2}$. Suhu tetap: Boyle. Tekanan tetap: Charles. Volume tetap: Gay-Lussac.
@@ -99,12 +99,12 @@ $COP_R = \frac{Q_c}{W}$, paling besar $\frac{T_c}{T_h - T_c}$. $COP_{hp} = \frac
 ## Latihan campuran | Caranya tidak diberi tahu
 
 :::cek
-Botol plastik ditutup rapat di puncak gunung. Di sana tekanannya 0,7 atm dan suhunya 7 °C. Di pantai, 1 atm dan 27 °C, botolnya penyok. Volume udaranya sekarang …
+Botol plastik ditutup rapat di puncak gunung. Di sana tekanannya 0,7 atm dan suhunya 7 °C. Di pantai, 1 atm dan 27 °C, botolnya penyok. Volume udaranya sekarang …
 
-- [ ] 0,70 kali semula
-- [ ] 1,33 kali semula
-- [x] 0,75 kali semula
-- [ ] 2,70 kali semula
+- [ ] 0,70 kali semula
+- [ ] 1,33 kali semula
+- [x] 0,75 kali semula
+- [ ] 2,70 kali semula
 
 Petunjuk: Tekanan dan suhunya sama-sama berubah. Suhunya dalam kelvin.
 Pembahasan: $\frac{V_2}{V_1} = \frac{0,7}{1} \times \frac{300}{280} = 0,75$. Yang 0,70 lupa suhunya, yang 2,70 memakai Celsius.

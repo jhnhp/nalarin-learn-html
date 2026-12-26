@@ -109,10 +109,10 @@ Pembahasan: Gumpalan udara mengembang dan mendorong udara di sekitarnya. Usahany
 :::cek
 Gas monoatomik ($\gamma - 1 = \frac{2}{3}$) dimampatkan adiabatik sampai volumenya $\frac{1}{64}$ semula. Suhu mutlaknya menjadi …
 
-- [ ] 4 kali
-- [ ] 8 kali
-- [x] 16 kali
-- [ ] 64 kali
+- [ ] 4 kali
+- [ ] 8 kali
+- [x] 16 kali
+- [ ] 64 kali
 
 Petunjuk: $64 = 4^3$.
 Pembahasan: $64^{2/3} = (4^3)^{2/3} = 4^2 = 16$.

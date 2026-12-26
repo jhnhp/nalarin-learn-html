@@ -33,7 +33,7 @@ meleset: Suhunya saja. Uapnya tertahan, jadi massanya tetap, tetapi energinya lo
 Pasang tutup atau busa, lalu majukan waktunya. Busanya dianggap menahan kalor dengan sempurna.
 misi: terbuka | Buat massa dan suhunya turun
 misi: tertutup | Buat suhunya turun, tetapi massanya tetap
-misi: terisolasi | Buat massa dan suhunya tetap selama 60 menit
+misi: terisolasi | Buat massa dan suhunya tetap selama 60 menit
 :::
 
 ## Konsep dan contoh | Sistem dan lingkungannya

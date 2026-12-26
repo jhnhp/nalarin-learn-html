@@ -33,7 +33,7 @@ meleset: Praktis tidak pernah. Peluangnya $\frac{1}{2^{100}}$, dan umur alam sem
 Buka sekatnya, lalu ubah banyak molekulnya.
 misi: merata | Buka sekatnya dan tunggu sampai isinya merata
 misi: pulang | Dapatkan semua molekul kembali ke kiri dengan sendirinya
-misi: sabar | Pakai 40 molekul. Berapa lama kamu harus menunggu?
+misi: sabar | Pakai 40 molekul. Berapa lama kamu harus menunggu?
 :::
 
 ## Konsep dan contoh | Arah yang dipilih alam
@@ -81,7 +81,7 @@ Keringat di kulit bersuhu 33 °C menguap dan menyerap kalor 24.480 J.
 Teh bersuhu 57 °C melepas kalor 6.600 J ke kamar bersuhu 27 °C. Suhu keduanya dianggap tetap.
 1. Teh: $\Delta S = -\frac{6.600}{330} =$ [[-20|−20]] J/K
 2. Kamar: $\Delta S = +\frac{6.600}{300} =$ [[22|+22]] J/K
-3. Total: $-20 + 22 =$ [[2|+2]] J/K, jadi prosesnya spontan.
+3. Total: [[2|+2]] J/K, jadi prosesnya spontan.
 ### Kalor merembes ke freezer
 Kalor 13.500 J merembes dari udara bersuhu 27 °C ke dalam freezer bersuhu −3 °C. Suhu keduanya dianggap tetap. Berapa perubahan entropi totalnya?
 jawab: 5

@@ -21,9 +21,9 @@ Dari mana datangnya udara tambahan itu?
 Kamu menutup ujung suntikan berisi 60 mL udara, lalu menekannya sampai tinggal 15 mL. Suhunya tetap. Tekanan udaranya menjadi …
 - seperempat kali semula
 - tetap, karena udaranya tidak bertambah
-- * 4 kali semula
+- * 4 kali semula
 terbukti: Ruangnya seperempat, jadi dindingnya ditumbuk 4 kali lebih sering.
-meleset: 4 kali. Molekulnya sama banyak, tetapi ruangnya tinggal seperempat, jadi dindingnya ditumbuk 4 kali lebih sering.
+meleset: 4 kali. Molekulnya sama banyak, tetapi ruangnya tinggal seperempat, jadi dindingnya ditumbuk 4 kali lebih sering.
 :::
 
 ## Simulasi | Tekan dan tarik
@@ -49,17 +49,17 @@ Tidak ada. Di gunung tekanan udara luarnya lebih kecil, jadi udara yang sama di 
 
 :::bertahap
 ### Gelembung yang naik
-Penyelam di kedalaman 30 m melepaskan gelembung 3 cm³. Tekanan di sana 4 atm. Berapa volumenya di permukaan, 1 atm?
+Penyelam di kedalaman 30 m melepaskan gelembung 3 cm³. Tekanan di sana 4 atm. Berapa volumenya di permukaan, 1 atm?
 1. $p_1 V_1 = p_2 V_2$
 2. $4 \times 3 = 1 \times V_2$
 3. $V_2 = 12$ cm³
 ### Bungkus keripik
-Bungkus berisi 0,50 L udara ditutup di pantai, 1,0 atm. Di puncak gunung tekanannya 0,80 atm.
+Bungkus berisi 0,50 L udara ditutup di pantai, 1,0 atm. Di puncak gunung tekanannya 0,80 atm.
 1. $p_1 V_1 = 1,0 \times 0,50 =$ [[0,5|0,50]]
 2. $V_2 = 0,50 \div$ [[0,8|0,80]]
 3. $V_2 =$ [[0,625|0,63]] L
 ### Suntikan
-Udara 45 mL bertekanan 1,0 atm ditekan pelan-pelan sampai tekanannya 1,8 atm. Berapa volumenya sekarang?
+Udara 45 mL bertekanan 1,0 atm ditekan pelan-pelan sampai tekanannya 1,8 atm. Berapa volumenya sekarang?
 jawab: 25
 satuan: mL
 keliru: 81 | Tekanannya naik, jadi volumenya harus mengecil.
@@ -89,7 +89,7 @@ Udara di telinga tengah mengembang dan mendorong gendang telinga. Menelan membuk
 ## Cek | Uji pemahamanmu
 
 :::cek
-Gelembung udara 2 cm³ terlepas dari dasar danau yang tekanannya 2,5 atm. Di permukaan, tekanannya 1 atm. Kalau suhunya sama, volumenya di permukaan …
+Gelembung udara 2 cm³ terlepas dari dasar danau yang tekanannya 2,5 atm. Di permukaan, tekanannya 1 atm. Kalau suhunya sama, volumenya di permukaan …
 
 - [ ] 0,8 cm³
 - [ ] 2 cm³

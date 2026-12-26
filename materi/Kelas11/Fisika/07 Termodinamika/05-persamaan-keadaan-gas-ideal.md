@@ -10,30 +10,30 @@ skrip: termo
 
 ![Dua tabung selam, sirip, dan masker di dermaga kayu di tepi laut](gambar/tabung-selam.webp)
 
-Volume tabung ini hanya 12 liter, sebesar galon kecil. Padahal kamu menghirup sekitar 20 liter udara setiap menit saat menyelam.
+Volume tabung ini hanya 12 liter, sebesar galon kecil. Padahal kamu menghirup sekitar 20 liter udara setiap menit saat menyelam.
 
 :::tanya
-Bagaimana udara untuk dua jam bisa muat di dalam tabung 12 liter?
+Bagaimana udara untuk dua jam bisa muat di dalam tabung 12 liter?
 :::
 
 ## Tebak dulu | Dikeluarkan semuanya
 
 :::tebak isi-tabung-selam
-Tabung 12 liter diisi sampai tekanannya 200 kali tekanan udara luar. Kalau seluruh isinya dikeluarkan di permukaan laut, volumenya menjadi …
-- 200 liter
-- 1.200 liter
-- * 2.400 liter
+Tabung 12 liter diisi sampai tekanannya 200 kali tekanan udara luar. Kalau seluruh isinya dikeluarkan di permukaan laut, volumenya menjadi …
+- 200 liter
+- 1.200 liter
+- * 2.400 liter
 terbukti: Suhunya sama, jadi hasil kali tekanan dan volumenya tetap: $200 \times 12$.
-meleset: 2.400 liter. Suhunya sama, jadi hasil kali tekanan dan volumenya tetap: $200 \times 12$.
+meleset: 2.400 liter. Suhunya sama, jadi hasil kali tekanan dan volumenya tetap: $200 \times 12$.
 :::
 
 ## Simulasi | Bawa tabungnya menyelam
 
-:::alat selam Tabung 12 liter
+:::alat selam Tabung 12 liter
 Suhunya 27 °C, dan satu menit bernapas memakai 20 L udara. Kubusnya sebesar udara dari tabung itu, dibandingkan dengan penyelamnya.
 misi: penuh | Di permukaan, buat udaranya mengembang menjadi 2.400 L
-misi: sejam | Tabung penuh, 200 bar: sedalam apa supaya cukup 60 menit?
-misi: hemat | Di kedalaman 20 m, isi tabungnya supaya cukup 30 menit
+misi: sejam | Tabung penuh, 200 bar: sedalam apa supaya cukup 60 menit?
+misi: hemat | Di kedalaman 20 m, isi tabungnya supaya cukup 30 menit
 :::
 
 ## Konsep dan contoh | Empat besaran, satu rumus
@@ -47,7 +47,7 @@ $$pV = nRT$$
 $$pV = NkT$$
 
 - $p$ dalam Pa, $V$ dalam m³, $T$ dalam K
-- $n$: jumlah mol, $R = 8,31$ J/(mol K)
+- $n$: jumlah mol, $R = 8,31$ J/(mol·K)
 - $N$: banyak molekul, $k = 1,38 \times 10^{-23}$ J/K
 - satu mol berisi $6,02 \times 10^{23}$ molekul
 :::
@@ -59,7 +59,7 @@ Kamar berisi 30 m³ udara, bersuhu 27 °C, bertekanan $1,0 \times 10^5$ Pa. Satu
 2. $n \approx 1.203$ mol
 3. $m = 1.203 \times 0,029 \approx 35$ kg
 
-Jawaban: Sekitar 35 kg, seberat 35 liter air.
+Jawaban: Sekitar 35 kg, seberat 35 liter air.
 :::
 
 :::bertahap
@@ -69,7 +69,7 @@ Sekali bernapas kamu menghirup 0,50 L udara bersuhu 23 °C dan bertekanan $1,0 \
 2. $N = \frac{pV}{kT} = \frac{1,0 \times 10^5 \times 0,50 \times 10^{-3}}{1,38 \times 10^{-23} \times 296}$
 3. $N \approx 1,2 \times 10^{22}$ molekul
 ### Tabung selam penuh
-Tabung 12 L diisi sampai 200 bar pada 27 °C. Satu bar sama dengan $10^5$ Pa.
+Tabung 12 L diisi sampai 200 bar pada 27 °C. Satu bar sama dengan $10^5$ Pa.
 1. $V = 12$ L $=$ [[0,012]] m³
 2. $T =$ [[300]] K
 3. $n = \frac{2,0 \times 10^7 \times 0,012}{8,31 \times 300} \approx$ [[96]] mol
@@ -96,10 +96,10 @@ $a$ mewakili tarikan antarmolekul, $b$ mewakili ukuran molekul.
 :::nyata
 ### Gas elpiji 3 kg
 ikon: api
-Di dalam tabungnya, elpiji sebagian besar berupa cairan, jadi rumus gas ideal tidak berlaku. Kalau seluruhnya menjadi gas pada suhu ruang, volumenya sekitar 1.500 liter.
+Di dalam tabungnya, elpiji sebagian besar berupa cairan, jadi rumus gas ideal tidak berlaku. Kalau seluruhnya menjadi gas pada suhu ruang, volumenya sekitar 1.500 liter.
 ### Terengah-engah di puncak gunung
 ikon: awan-matahari
-Di Puncak Jaya, 4.884 m, tekanan udara tinggal sekitar 54 persen. Sekali menarik napas, molekul oksigen yang masuk juga tinggal sekitar setengahnya.
+Di Puncak Jaya, 4.884 m, tekanan udara tinggal sekitar 54 persen. Sekali menarik napas, molekul oksigen yang masuk juga tinggal sekitar setengahnya.
 :::
 
 ## Cek | Uji pemahamanmu

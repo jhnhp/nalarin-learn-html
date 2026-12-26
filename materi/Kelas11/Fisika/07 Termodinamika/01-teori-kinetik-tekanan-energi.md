@@ -114,9 +114,9 @@ Pembahasan: Suhunya tetap, jadi kerasnya sama. Banyaknya tumbukan tinggal seteng
 :::cek
 Dua tabung berisi gas dengan massa jenis yang sama. Laju efektif molekul di tabung B tiga kali laju di tabung A. Tekanan di tabung B adalah …
 
-- [x] 9 kali tekanan di A
-- [ ] 6 kali tekanan di A
-- [ ] 3 kali tekanan di A
+- [x] 9 kali tekanan di A
+- [ ] 6 kali tekanan di A
+- [ ] 3 kali tekanan di A
 - [ ] sama dengan tekanan di A
 
 Petunjuk: Di rumusnya, laju dikuadratkan.

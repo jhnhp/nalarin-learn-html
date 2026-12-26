@@ -20,10 +20,10 @@ Kalau mesinnya dibuat sempurna, bisakah efisiensinya 100%?
 :::cerita
 ### 1824 · Paris
 gambar: gambar/cerita-1824.webp Kincir air yang diputar air dari talang
-Sadi Carnot, 28 tahun, bertanya: adakah batas usaha dari kalor? Menurutnya kalor seperti air terjun. Kalor memutar mesin karena "jatuh" dari suhu tinggi ke suhu rendah. Bukunya hampir tidak diperhatikan orang.
+Sadi Carnot, 28 tahun, bertanya: adakah batas usaha dari kalor? Menurutnya kalor seperti air terjun. Kalor memutar mesin karena "jatuh" dari suhu tinggi ke suhu rendah. Bukunya hampir tidak diperhatikan orang.
 ### 1832 · Paris
 gambar: gambar/cerita-1832.webp Peti kayu berisi gulungan kertas
-Carnot meninggal karena kolera pada usia 36 tahun. Karena takut menular, sebagian besar barang dan tulisannya ikut dikubur.
+Carnot meninggal karena kolera pada usia 36 tahun. Karena takut menular, sebagian besar barang dan tulisannya ikut dikubur.
 ### 1834 · Paris
 gambar: gambar/cerita-1834.webp Grafik siklus empat langkah di atas kertas tua
 Émile Clapeyron menggambar gagasan Carnot sebagai grafik tekanan terhadap volume. Sejak itu orang mulai memahaminya.

@@ -18,7 +18,7 @@ Kalau molekulnya secepat itu, kenapa wanginya terlambat?
 ## Tebak dulu | Dua balon di kamar yang sama
 
 :::tebak gas-tercepat
-Satu balon berisi helium. Satu lagi berisi oksigen, yang molekulnya 8 kali lebih berat. Suhu keduanya sama. Molekul mana yang rata-rata lebih cepat?
+Satu balon berisi helium. Satu lagi berisi oksigen, yang molekulnya 8 kali lebih berat. Suhu keduanya sama. Molekul mana yang rata-rata lebih cepat?
 - * helium
 - oksigen
 - sama cepat
@@ -45,7 +45,7 @@ $$v_{rms} = \sqrt{\frac{3RT}{M}}$$
 
 - $T$: suhu dalam **kelvin**, yaitu suhu Celsius ditambah 273
 - $k$: tetapan Boltzmann, $1,38 \times 10^{-23}$ J/K
-- $R$: tetapan gas, 8,31 J/(mol K)
+- $R$: tetapan gas, 8,31 J/(mol·K)
 - $M$: massa molar, yaitu massa satu mol gas (kg/mol)
 :::
 
@@ -75,9 +75,9 @@ Berapa energi kinetik rata-rata molekul gas pada suhu 127 °C?
 3. $\overline{E_k} = 8,28 \times 10^{-21}$ J, untuk gas apa pun.
 ### Lajunya jadi berapa kali?
 Gas dipanaskan dari 200 K sampai 1.800 K.
-1. Suhunya menjadi [[9]] kali semula.
-2. Energi kinetiknya ikut menjadi [[9]] kali semula.
-3. Lajunya mengikuti akar suhu, jadi menjadi [[3]] kali semula.
+1. Suhunya dikali [[9]]
+2. Energi kinetiknya juga dikali [[9]]
+3. Lajunya mengikuti akar suhu, jadi dikali [[3]]
 ### Hati-hati dengan Celsius
 Gas dipanaskan dari 27 °C sampai 927 °C. Laju efektif molekulnya menjadi berapa kali semula?
 jawab: 2
@@ -104,13 +104,13 @@ Hidrogen adalah gas paling ringan, jadi paling cepat. Di atmosfer atas, sebagian
 :::cek
 Suhu gas naik dari 27 °C menjadi 327 °C. Energi kinetik rata-rata molekulnya menjadi …
 
-- [ ] 12 kali semula
-- [ ] 4 kali semula
-- [x] 2 kali semula
+- [ ] 12 kali semula
+- [ ] 4 kali semula
+- [x] 2 kali semula
 - [ ] tetap
 
 Petunjuk: Ubah kedua suhu ke kelvin, lalu bandingkan.
-Pembahasan: 27 °C adalah 300 K, dan 327 °C adalah 600 K. Suhu mutlaknya 2 kali, jadi energinya juga 2 kali.
+Pembahasan: 27 °C adalah 300 K, dan 327 °C adalah 600 K. Suhu mutlaknya 2 kali, jadi energinya juga 2 kali.
 :::
 
 :::cek
@@ -122,7 +122,7 @@ Metana bermassa 16 g/mol dan belerang dioksida 64 g/mol berada di satu tabung, j
 - [ ] 1 : 1
 
 Petunjuk: Laju sebanding dengan $\frac{1}{\sqrt M}$.
-Pembahasan: Belerang dioksida 4 kali lebih berat, jadi metana $\sqrt4 = 2$ kali lebih cepat.
+Pembahasan: Belerang dioksida 4 kali lebih berat, jadi metana $\sqrt4 = 2$ kali lebih cepat.
 :::
 
 :::cek

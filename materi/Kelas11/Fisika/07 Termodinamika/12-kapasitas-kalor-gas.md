@@ -70,8 +70,8 @@ Helium 0,5 mol dipanaskan pada volume tetap sampai suhunya naik 40 K. Nilai $C_V
 3. $Q_V = 250$ J, semuanya menjadi energi dalam.
 ### Helium, torak bebas
 Helium yang sama dipanaskan pada tekanan tetap, juga sampai suhunya naik 40 K.
-1. $C_p = 12,5 + 8,3 =$ [[20,8]] J/(mol·K)
-2. $Q_p = 0,5 \times 20,8 \times 40 =$ [[416]] J
+1. $C_p =$ [[20,8]] J/(mol·K), dari $12,5 + 8,3$
+2. $Q_p =$ [[416]] J, dari $0,5 \times 20,8 \times 40$
 3. Kelebihannya menjadi usaha: $416 - 250 =$ [[166]] J
 ### Nitrogen pada tekanan tetap
 Nitrogen 3 mol dipanaskan pada tekanan tetap. Suhunya naik 20 K. Berapa kalor yang diperlukan? ($R = 8,31$)
@@ -108,7 +108,7 @@ Pembahasan: Kenaikan energi dalamnya sama. Tambahan kalornya dipakai gas untuk m
 :::
 
 :::cek
-Suatu gas punya $C_V = 20,8$ dan $C_p = 29,1$ J/(mol·K). Gas itu mungkin …
+Suatu gas punya $C_V = 20,8$ dan $C_p = 29,1$, dalam J/(mol·K). Gas itu mungkin …
 
 - [ ] helium
 - [ ] neon

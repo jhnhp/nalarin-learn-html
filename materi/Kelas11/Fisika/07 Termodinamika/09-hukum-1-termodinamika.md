@@ -61,7 +61,7 @@ Gas menerima kalor 1.200 J dan melakukan usaha 450 J.
 Gas ditekan dengan usaha 700 J, dan kalor 250 J keluar darinya.
 1. Kalor keluar: $Q =$ [[-250|−250]] J
 2. Gas ditekan: $W =$ [[-700|−700]] J
-3. $\Delta U = -250 - (-700) =$ [[450|+450]] J
+3. $\Delta U =$ [[450|+450]] J, dari $-250 - (-700)$
 ### Mengembang pada tekanan tetap
 Gas mengembang dari 3 L menjadi 8 L pada tekanan tetap $1 \times 10^5$ Pa. Energi dalamnya bertambah 750 J. Berapa kalor yang diterimanya?
 jawab: 1250

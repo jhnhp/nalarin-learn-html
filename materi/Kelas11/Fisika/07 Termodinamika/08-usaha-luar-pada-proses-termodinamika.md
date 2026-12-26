@@ -77,7 +77,7 @@ bahas: $W = 1,5 \times 10^5 \times (4 - 9) \times 10^{-3} = -750$ J. Lingkungan 
 :::nyata
 ### Setetes air, segenggam tenaga
 ikon: tetes
-Satu gram air yang mendidih menjadi sekitar 1,7 liter uap. Saat mengembang, uap itu mendorong udara luar dengan usaha sekitar 170 J, cukup untuk mengangkat 17 kg setinggi satu meter.
+Satu gram air yang mendidih menjadi sekitar 1,7 liter uap. Saat mengembang, uap itu mendorong udara luar dengan usaha sekitar 170 J, cukup untuk mengangkat 17 kg setinggi satu meter.
 ### Memompa ban
 ikon: tekanan
 Kali ini kamu yang mendorong gas. Usaha gasnya negatif, dan energi dari tanganmu masuk ke udara di dalam pompa.

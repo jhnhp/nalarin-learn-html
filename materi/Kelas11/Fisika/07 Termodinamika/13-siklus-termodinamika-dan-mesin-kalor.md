@@ -63,8 +63,8 @@ Tekanan gas berubah antara $3 \times 10^5$ dan $7 \times 10^5$ Pa, volumenya ant
 3. $\eta = \frac{1.600}{10.000} \times 100\% = 16\%$
 ### Kalor yang dibuang
 Sebuah mesin menerima kalor 3.000 J setiap siklus. Efisiensinya 28%.
-1. $W = 0,28 \times 3.000 =$ [[840]] J
-2. $Q_c = 3.000 - 840 =$ [[2160|2.160]] J
+1. $W =$ [[840]] J, dari $0,28 \times 3.000$
+2. $Q_c =$ [[2160|2.160]] J, dari $3.000 - 840$
 ### Siklus segitiga
 Grafik siklusnya segitiga siku-siku. Alasnya dari 1 L sampai 7 L, tingginya dari $2 \times 10^5$ sampai $5 \times 10^5$ Pa. Gas menerima 7.500 J setiap siklus. Berapa efisiensinya?
 jawab: 12

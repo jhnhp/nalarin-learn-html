@@ -20,11 +20,11 @@ Apa yang terjadi pada udara yang dipanaskan, sampai bisa mengangkat balon sebesa
 
 :::tebak dua-puluh-empat-puluh
 Udara di dalam balon karet memanas dari 20 °C menjadi 40 °C. Tekanannya tetap. Volumenya menjadi …
-- 2 kali semula
-- * sekitar 1,07 kali semula
+- 2 kali semula
+- * sekitar 1,07 kali semula
 - tetap
-terbukti: Yang dibandingkan suhu mutlaknya, 293 K dan 313 K. Naiknya hanya 7 persen.
-meleset: Sekitar 1,07 kali. Angka Celsius tidak boleh dibandingkan. Suhu mutlaknya 293 K menjadi 313 K, naik 7 persen.
+terbukti: Yang dibandingkan suhu mutlaknya, 293 K dan 313 K. Naiknya hanya 7 persen.
+meleset: Sekitar 1,07 kali. Angka Celsius tidak boleh dibandingkan. Suhu mutlaknya 293 K menjadi 313 K, naik 7 persen.
 :::
 
 ## Simulasi | Bebas atau dikunci
@@ -64,12 +64,12 @@ Udara 2,0 L bersuhu 7 °C dipanaskan pada tekanan tetap sampai 77 °C. Berapa vo
 2. $V_2 = 2,0 \times \frac{350}{280}$
 3. $V_2 = 2,5$ L
 ### Kaleng semprot di api unggun
-Kaleng bertekanan 4 atm bersuhu 27 °C terlempar ke api dan mencapai 627 °C.
+Kaleng bertekanan 4 atm bersuhu 27 °C terlempar ke api dan mencapai 627 °C.
 1. $T_1 =$ [[300]] K dan $T_2 =$ [[900]] K
 2. Volume kalengnya [[tetap]].
 3. Tekanannya menjadi [[12]] atm, dan kalengnya meledak.
 ### Balon cuaca
-Balon berisi 4 m³ helium dilepas pada 27 °C dan 1 atm. Di ketinggian 10 km suhunya −48 °C dan tekanannya 0,25 atm. Berapa volumenya?
+Balon berisi 4 m³ helium dilepas pada 27 °C dan 1 atm. Di ketinggian 10 km suhunya −48 °C dan tekanannya 0,25 atm. Berapa volumenya?
 jawab: 12
 satuan: m³
 keliru: 16 | Itu kalau suhunya tetap. Suhunya juga turun.

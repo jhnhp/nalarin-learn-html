@@ -74,13 +74,13 @@ Buku lain menyebut COP koefisien kinerja atau koefisien performansi.
 
 :::bertahap
 ### Kulkas selama satu menit
-Dalam 1 menit, kulkas mengambil 16.800 J dari dalam dan melepas 21.600 J ke dapur.
+Dalam 1 menit, kulkas mengambil 16.800 J dari dalam dan melepas 21.600 J ke dapur.
 1. $W = 21.600 - 16.800 = 4.800$ J
 2. Daya listriknya $P = \frac{4.800}{60} = 80$ W.
 3. $COP_R = \frac{16.800}{4.800} = 3,5$
 ### Pompa kalor
 Setiap detik, sebuah pompa kalor memakai listrik 800 J dan mengambil 2.400 J dari udara luar.
-1. $Q_h = 2.400 + 800 =$ [[3200|3.200]] J
+1. $Q_h =$ [[3200|3.200]] J, dari $2.400 + 800$
 2. $COP_{hp} = \frac{3.200}{800} =$ [[4]]
 3. Pemanas listrik biasa hanya memberi [[800]] J dengan listrik yang sama.
 ### Freezer ideal
@@ -137,7 +137,7 @@ Sebuah AC berdaya 500 W punya COP 3,2. Setiap detik, kalor yang diambil dari ka
 - [ ] 2.100 J
 
 Petunjuk: Daya 500 W berarti usaha 500 J setiap detik.
-Pembahasan: $Q_c = COP_R \times W = 3,2 \times 500 = 1.600$ J. Yang 2.100 J adalah kalor yang dilepas ke luar.
+Pembahasan: $Q_c = 3,2 \times 500 = 1.600$ J. Yang 2.100 J adalah kalor yang dilepas ke luar.
 :::
 
 :::cek

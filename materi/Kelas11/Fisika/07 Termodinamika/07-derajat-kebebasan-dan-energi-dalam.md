@@ -64,7 +64,7 @@ Berapa energi dalam 3 mol nitrogen pada suhu 400 K?
 Suhu 0,4 mol nitrogen naik dari 17 °C menjadi 67 °C.
 1. $\Delta T =$ [[50]] K, sama dengan selisih Celsiusnya.
 2. $f =$ [[5]]
-3. $\Delta U = \frac52 \times 0,4 \times 8,31 \times 50 =$ [[415,5]] J
+3. $\Delta U =$ [[415,5]] J, dari $\frac52 \times 0,4 \times 8,31 \times 50$
 ### Argon di dalam lampu
 Suhu 0,2 mol argon naik dari 27 °C menjadi 227 °C. Berapa kenaikan energi dalamnya?
 jawab: 498,6
