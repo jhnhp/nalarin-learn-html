@@ -3,7 +3,7 @@ Warna atom sama di semua bab Kimia 11: H putih, C abu gelap, O merah, N biru."""
 import os
 from kit import *
 from kit import teks as _teks
-from kit_sma import kaca_jernih, nyala_bahan, kepulan, cairan
+from kit_sma import kaca_jernih, nyala_bahan, kepulan, cairan, lebur, loreng
 from adegan_gerak import cakram, cincin, kapsul, profil
 from adegan_hijau import _api, cincin_datar
 from adegan_kesebangunan import lempeng, lingkar
@@ -192,3 +192,22 @@ def k11l_presto():
     kubus((.75, .7, .42), (1.25, .2, 3.85), h, .14); silinder(.24, .42, (3.9, .4, 4.8), b, .04); silinder(.34, .36, (3.9, .4, 5.16), h, .08); bola(.13, (4.95, .1, 4.72), mat('katup merah', '#d63a2f', .35, lapis=.6), seg=20); _uap(3.9, .4, 5.6, 2.3, .13, 9, .5, 4, (.06, 0))
     for x, c, w in ((-3.9, '100 °C', '2 jam'), (3.9, '120 °C', '30 menit')): kubus((3.3, .1, 1.62), (x, -3.75, .84), mat('papan suhu', '#fbf7ea', .8, pijar=.08), .05, (-.2, 0, 0)); tulis(c, .66, (x, -3.79, 1.16), '#20304c', (pi / 2 - .2, 0, 0)); tulis(w, .5, (x, -3.93, .5), '#a4480f', (pi / 2 - .2, 0, 0))
     kamera((0, -17.5, 6.6), (0, 0, 3.05), 36); return dict(terang=.02)
+
+# ---------- pelajaran 9: katalis ----------
+def _tabung_ukur(x, y, r=.92, t=4.4):
+    """Gelas ukur berkaki lebar dengan garis skala."""
+    g = kaca_jernih('kaca tabung ukur', '#9cc6d8', 1, .04, 2.0); wadah(r, t, .07, g, (x, y, .18), bulat=.2, bibir=.06); silinder(r + .5, .2, (x, y, .02), g, .06); tepi = mat('tepi tabung ukur', '#d5e6ee', .1, lapis=1, alfa=.65); garis = mat('skala tabung', '#f4f8fa', .6)
+    [pipa([(x + q * cos(2 * pi * i / 28), y + q * sin(2 * pi * i / 28), z) for i in range(28)], w, tepi, siklik=True) for q, w, z in ((r + .03, .055, t + .18), (r - .08, .04, .3), (r + .48, .05, .16))]
+    for i in range(9): L = .5 if i % 2 == 0 else .3; pipa([(x + (r + .012) * sin(u), y - (r + .012) * cos(u), .9 + .36 * i) for u in [L * j / 6 for j in range(7)]], .017, garis)
+def k11l_busa():
+    """Dua gelas ukur berisi hidrogen peroksida dan sabun. Yang diberi sedikit kalium iodida menyemburkan busa tebal."""
+    a = random.Random(8); gb = mat('gelembung ukur', '#ffffff', .1, lapis=1, alfa=.75)
+    for x in (-4.4, 2.2): _tabung_ukur(x, 0)
+    silinder(.84, 1.5, (-4.4, 0, .28), cairan('peroksida tenang', '#bfe0ee', .42, .03), .05); [bola(a.uniform(.03, .06), (-4.4 + a.uniform(-.7, .7), -.35 + a.uniform(-.3, .2), a.uniform(.5, 1.75)), gb, seg=14) for _ in range(16)]; [bola(a.uniform(.06, .12), (-4.4 + .72 * cos(q), .72 * sin(q), 1.8), gb, seg=14) for q in [a.uniform(0, 6.3) for _ in range(26)]]
+    J = [(2.2, 0, .9, .8), (2.2, 0, 4.4, .82), (2.2, 0, 5.2, 1.12), (2.3, 0, 6.0, 1.02), (2.5, -.05, 6.55, .72)]; K = [(2.6, 0, 5.4, .95), (3.75, -.2, 4.9, .92), (4.15, -.45, 3.7, .9), (4.1, -.7, 2.3, .95), (4.25, -.95, 1.0, 1.15), (5.4, -1.0, .6, .95), (6.3, -.7, .42, .62)]; M = [(1.9, 0, 5.2, .9), (.85, -.15, 4.75, .8), (.55, -.35, 3.8, .68), (.6, -.5, 3.0, .5)]
+    L = [(p[:3], q[:3], p[3], q[3]) for R in (J, K, M) for p, q in zip(R, R[1:])] + [((4.2, -1.1, .9), (3.5, -1.9, .5), 1.0, .7)]
+    b = loreng('busa raksasa', '#fff8ec', '#ffa63d', .42, .3, .75, 'X', 5.5); n = b.node_tree; u = n.nodes.new('ShaderNodeTexVoronoi'); u.inputs['Scale'].default_value = 7; t = n.nodes.new('ShaderNodeBump'); t.inputs['Strength'].default_value = .55; t.inputs['Distance'].default_value = .09; t.invert = True; n.links.new(n.nodes['Texture Coordinate'].outputs['Object'], u.inputs['Vector']); n.links.new(u.outputs['Distance'], t.inputs['Height']); n.links.new(t.outputs[0], n.nodes['Principled BSDF'].inputs['Normal']); lebur(L, b, .055, 3, 'busa raksasa')
+    for _ in range(420): p, q, r1, r2 = a.choice(L[1:]); t = a.random(); c = Vector(p).lerp(Vector(q), t); d = Vector((a.gauss(0, 1), -abs(a.gauss(0, 1)), a.gauss(0, 1))).normalized(); c += d * (r1 + (r2 - r1) * t) * .985; bola(a.uniform(.03, .085), (c.x, c.y, max(.05, c.z)), mat('buih', '#fffaf1', .3, lapis=.7, sss=.2), seg=12)
+    putih = mat('kristal KI', '#ffffff', .15, lapis=.8, sss=.1); bubut([(0, .05), (.7, .05), (1.05, .3), (1.12, .3), (.78, 0), (0, 0)], mat('cawan', '#f1f4f5', .2, lapis=.8), (-1.1, -1.5, .02)); [kubus((s_, s_, s_), (-1.1 + d * cos(q), -1.5 + d * sin(q), .12 + a.uniform(0, .3) * (1 - d)), putih, .01, (a.uniform(0, 1.5), a.uniform(0, 1.5), a.uniform(0, 1.5))) for s_, d, q in [(a.uniform(.1, .17), .62 * a.random() ** .5, a.uniform(0, 6.3)) for _ in range(70)]]
+    for x, y, t, w in ((-4.4, -2.0, 'tanpa KI', 2.4), (-1.1, -3.0, 'KI', 1.15), (1.55, -2.75, 'diberi KI', 2.5)): kubus((w, .06, .66), (x, y, .36), mat('label ukur', '#fbf7ea', .85, pijar=.12), .02, (-.16, 0, 0)); tulis(t, .4, (x, y - .05, .37), '#22314c', (pi / 2 - .16, 0, 0))
+    _meja('#b98a5c', '#80573a'); layar('#2f6d78', 40, 9, 20, 3, -.2, mat('dinding busa', '#35747f', .95)); langit([(-1, '#6d5a48'), (0, '#cfe0e4'), (1, '#ffffff')], .55); lampu((-7, -8, 10), 1150, 3.5, '#fff0d8', (1, 0, 2.5)); lampu((9, -4, 7), 420, 4, '#d5e6ff', (3, 0, 3)); kamera((.55, -16.2, 5.2), (.55, 0, 3.25), 36); return dict(terang=.05)

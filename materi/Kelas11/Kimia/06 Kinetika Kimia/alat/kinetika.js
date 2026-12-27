@@ -1,5 +1,5 @@
 /* Alat bab Kinetika Kimia. Bendanya render Blender, adegannya di contoh/blender/adegan_k11_kinetika.py.
-   Pelajaran 1-8: tumbuk, pilah, lintas, ukur, suntik, kotak, silang, sesak, potong, balon, sebaran, adil, tangga.
+   Pelajaran 1-9: tumbuk, pilah, lintas, ukur, suntik, kotak, silang, sesak, potong, balon, sebaran, adil, tangga, busa, jalan.
    Warna: biru pereaksi, jingga produk, ungu energi aktivasi, hijau katalis. Warna atom sama di semua bab Kimia 11. */
 (() => {
   const {el, tulis, buat, lapor, misi, bidang, geser, segmen, hasil, gerakkan, panahTepi} = Alat;
@@ -368,4 +368,60 @@
     segar();
   });
   misi('tangga', {delapan: k => k.n === 3, empat: k => k.lama === 4, dingin: k => k.lama === 128});
+
+  /* ---------- 14. busa hidrogen peroksida dan KI. Lama busanya penuh 12 detik untuk 1 g KI, angka contoh ---------- */
+  buat('busa', isi => {
+    const s = bidang(isi, 250, 'Neraca berisi kalium iodida di kiri, gelas ukur berisi hidrogen peroksida dan sabun di tengah, dan jam sukat di kanan. Busa naik di dalam gelas ukur setelah reaksinya dimulai.'), ki = geser(kendali(isi), 'Kalium iodida (KI)', [0, 1, .25, .25], v => tulis(v, 2) + ' g', ulang), T = deret(isi, ['Tuang KI', tuang, 1], ['Timbang KI lagi', timbang]), kata = kabar(isi);
+    const X = 196, ATAS = 40, DASAR = 206, LEBAR = 23, ID = 'buih-busa', r = acakan(31), lama = () => ki.v ? 12 / ki.v : Infinity, HENTI = 30; let t = 0, jalan = false, usai = false, ditimbang = false, henti = () => {}, coba = {};
+    const buih = [...Array(150)].map(() => [r(), r(), 2 + 3.4 * r()]), butir = [...Array(26)].map(() => [r(), r(), 6.2 * r()]);
+    function lukis(){
+      const p = Math.min(1, t / lama()), h0 = 40, tinggi = h0 + (DASAR - ATAS - h0) * (ki.v ? p : .05 * Math.min(1, t / HENTI)), y = DASAR - tinggi, luber = batas((t - lama()) / 1.2, 0, 1), dituang = t > 0 || usai, cawan = !dituang || ditimbang, m = cawan ? ki.v : 0; let o = '';
+      o += `<rect x="18" y="186" width="104" height="38" rx="7" fill="var(--surface-2)" stroke="${SAMAR}" stroke-width="2"/><rect x="40" y="195" width="60" height="21" rx="4" fill="#20303a"/><text x="70" y="210.5" font-size="14" font-weight="700" text-anchor="middle" fill="#9df0c4">${tulis(m, 2)} g</text><path d="M34 178h72l-9 8H43z" fill="var(--surface)" stroke="${SAMAR}" stroke-width="2" stroke-linejoin="round"/>` + (m ? butir.slice(0, Math.round(26 * m)).map(([a, b, q]) => `<rect x="${r1(52 + 34 * a)}" y="${r1(170 - 9 * m * b)}" width="7" height="7" rx="1" fill="#fff" stroke="${H}" stroke-width="1.4" transform="rotate(${r1(15 * q)} ${r1(55 + 34 * a)} ${r1(174 - 9 * m * b)})"/>`).join('') : '') + teks(70, 148, cawan ? 'KI' : '', warna(H)) + kecil(70, 241, ditimbang ? 'KI sesudah' : dituang ? '' : 'KI sebelum');
+      o += `<rect x="${X - LEBAR}" y="${r1(y)}" width="${2 * LEBAR}" height="${r1(DASAR - y)}" fill="${D}" opacity=".16"/>` + (tinggi > h0 + 1 ? `<g>${buih.filter(([, b]) => b * (DASAR - ATAS - h0) < tinggi - h0).map(([a, b, q]) => `<circle cx="${r1(X - LEBAR + 3 + (2 * LEBAR - 6) * a)}" cy="${r1(DASAR - h0 - b * (DASAR - ATAS - h0))}" r="${r1(q)}" fill="var(--surface)" stroke="${J}" stroke-width="1.3"/>`).join('')}</g>` : '');
+      if(luber) o += [...Array(34)].map((_, i) => { const [a, b, q] = buih[i], u = Math.PI * (i / 33); return `<circle cx="${r1(X - (LEBAR + 9 + 5 * a) * Math.cos(u) * luber)}" cy="${r1(ATAS + 2 - (20 * b + 5) * Math.sin(u) * luber + (Math.abs(Math.cos(u)) > .8 ? 34 * a * luber : 0))}" r="${r1(q + 1.4)}" fill="var(--surface)" stroke="${J}" stroke-width="1.3"/>`; }).join('');
+      o += `<path d="M${X - LEBAR - 2} ${ATAS - 8}V${DASAR}a4 4 0 0 0 4 4h${2 * LEBAR - 4}a4 4 0 0 0 4-4V${ATAS - 8}" fill="none" stroke="${SAMAR}" stroke-width="2.6" stroke-linecap="round"/><path d="M${X - 38} 222h76l-8-10h-60z" fill="var(--surface-2)" stroke="${SAMAR}" stroke-width="2" stroke-linejoin="round"/>` + [...Array(7)].map((_, i) => `<path d="M${X + LEBAR - (i % 2 ? 8 : 13)} ${DASAR - 20 - 22 * i}h${i % 2 ? 8 : 13}" stroke="${SAMAR}" stroke-width="1.8"/>`).join('') + kecil(X, 241, 'H₂O₂ dan sabun');
+      o += arloji(302, 92, Math.min(t, lama())) + teks(302, 146, desimal(Math.min(t, lama()), 0) + ' detik', warna('var(--ink)', 'font-size:16px')); s.innerHTML = o;
+    }
+    function segar(){
+      lukis(); T[1].disabled = !(usai && ki.v) || ditimbang; T[1].style.opacity = T[1].disabled ? .45 : 1; T[0].disabled = jalan; T[0].textContent = usai ? 'Ulangi' : ki.v ? 'Tuang KI' : 'Tunggu tanpa KI';
+      if(ditimbang) kata(`Massa KI <b>tetap ${tulis(ki.v, 2)} g</b>. KI ikut bereaksi, lalu terbentuk kembali.`, 'ok'); else if(!t) kata(ki.v ? 'Hidrogen peroksida terurai menjadi air dan oksigen. Sabun menangkap oksigennya menjadi busa.' : 'Tanpa KI, hidrogen peroksida dibiarkan terurai sendiri.');
+      else if(!usai) kata(ki.v ? 'Oksigen terbentuk dan busanya naik.' : 'Hanya beberapa gelembung yang muncul.'); else kata(ki.v ? `Busanya penuh dalam <b>${desimal(lama(), 0)} detik</b>. Berapa sisa KI-nya? Tekan <b>Timbang KI lagi</b>.` : `Sudah ${HENTI} detik, busanya hampir tidak bertambah. Reaksinya <b>sangat lambat</b> tanpa KI.`, 'ok');
+      lapor(isi, {...coba});
+    }
+    function ulang(){ henti(); t = 0; jalan = usai = ditimbang = false; segar(); }
+    function tuang(){ if(jalan) return; if(usai) return ulang(); jalan = true; const akhir = ki.v ? lama() : HENTI, L = Math.min(6, akhir / 3.4); segar(); let kabarnya = false; henti = gerakkan(L + (ki.v ? .7 : 0), q => { t = q <= L ? Math.max(.01, q / L * akhir) : akhir + (q - L) / .7 * 1.2; lukis(); if(!kabarnya){ kabarnya = true; segar(); } }, () => { jalan = false; usai = true; coba[ki.v ? ki.v === 1 ? 'cepat' : 'ada' : 'tanpa'] = 1; segar(); lukis(); }); }
+    function timbang(){ ditimbang = true; coba.timbang = 1; segar(); }
+    segar();
+  });
+  misi('busa', {tanpa: k => k.tanpa, cepat: k => k.cepat, timbang: k => k.timbang});
+
+  /* ---------- 15. tiga jalan penguraian H₂O₂: 75, 56, dan 18 kJ/mol. Energi sepuluh molekulnya angka contoh ---------- */
+  buat('jalan', isi => {
+    const s = bidang(isi, 254, 'Tiga jalan dari hidrogen peroksida ke air dan oksigen. Puncaknya 75 tanpa katalis, 56 dengan iodida, dan 18 dengan katalase. Sepuluh molekul dengan energi berbeda mencoba lewat. Angkanya ada di bawah gambar.');
+    const JALAN = [['Tanpa', 75, 'var(--ink)'], ['Iodida', 56, H], ['Katalase', 18, H]], DH = -95, E = [31, 80, 14, 60, 45, 25, 70, 21, 58, 38], Y = e => 112 - e * .92, V = i => lereng([112, 0, 188, JALAN[i][1], 262, DH]), ID = 'kilau-jalan'; let pilih = 0, t = 0, jalan = false, usai = false, henti = () => {}; const coba = {};
+    label(isi, 'Katalis'); const tandai = segmen(isi, 'Katalis yang dipakai', JALAN.map(j => j[0]), i => { pilih = i; ulang(); }); deret(isi, ['Lewatkan 10 molekul', mulai, 1]); const angka = hasil(isi, ['Energi aktivasi (kJ/mol)', 'Sampai ke produk (dari 10)']), kata = kabar(isi);
+    const parkir = (n, kiri) => [kiri ? 30 + 16 * (n % 5) : 288 + 14.5 * (n % 5), Math.floor(n / 5) * 15];
+    function letak(i, q){   // molekul ke-i, q detik sejak ia berangkat: [x, tinggi di atas jalan, sudah sampai?]
+      const f = V(pilih), lolos = E[i] >= JALAN[pilih][1], [x0, naik] = parkir(i, 1); if(q <= 0) return [x0, naik, 0];
+      let puncak = 188; if(!lolos) for(puncak = 112; f(puncak) < E[i] && puncak < 188; puncak++); const u = batas(q / 1.5, 0, 1);
+      if(!lolos){ const w = Math.sin(Math.PI * Math.min(1, u)); return [x0 + (puncak - x0) * w, naik * (1 - Math.min(1, w * 3)), 0]; }
+      const urut = E.slice(0, i).filter(e => e >= JALAN[pilih][1]).length, [x1, naik1] = parkir(urut, 0), v = u < .5 ? 2 * u * u : 1 - 2 * (1 - u) ** 2; return [x0 + (x1 - x0) * v, u > .9 ? naik1 * (u - .9) * 10 : naik * Math.max(0, 1 - 4 * u), u > .5 ? 1 : 0];
+    }
+    function lukis(){
+      const [, ea, w] = JALAN[pilih], f = V(pilih); let o = kilau(ID);
+      o += `<path d="M${kurva(f, 18, 350, Y)}L350 222L18 222Z" fill="var(--surface-2)"/>` + JALAN.map((_, i) => i === pilih ? '' : `<path d="M${kurva(V(i), 100, 270, Y)}" fill="none" stroke="${SAMAR}" stroke-width="1.8" stroke-dasharray="4 5"/>`).join('') + `<path d="M${kurva(f, 18, 350, Y)}" fill="none" stroke="${w}" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/>`;
+      o += `<path d="M112 ${Y(0)}H196" stroke="${SAMAR}" stroke-width="1.5" stroke-dasharray="3 4"/>` + Alat.panah(188, Y(0) - 1, 188, Y(ea) + 3, U, 4) + (pilih ? `<path d="M188 ${r1(Y(75) - 4)}V${r1(Y(ea) - 3)}" stroke="${U}" stroke-width="1.6" stroke-dasharray="2 4"/>` : '') + teks(188, Y(75) - 10, `Eₐ ${ea}`, warna(U)) + Alat.panah(272, Y(0), 272, Y(DH) - 2, J, 4) + `<path d="M196 ${Y(0)}H280" stroke="${SAMAR}" stroke-width="1.5" stroke-dasharray="3 4"/>` + teks(282, Y(-24) + 5, 'ΔH −95', warna(J, 'text-anchor:start'));
+      for(let i = 0; i < 10; i++){ const [x, naik, jadi] = letak(i, usai ? 9 : t - .22 * i), p = `cx="${r1(x)}" cy="${r1(Y(f(x)) - 9 - naik)}" r="7"`; o += `<circle ${p} fill="${jadi ? J : D}"/><circle ${p} fill="url(#${ID})"/>`; }
+      s.innerHTML = o + teks(62, 146, 'H₂O₂', warna(D)) + teks(306, 219, 'air + oksigen', warna(J)) + kecil(4, 14, 'energi (kJ/mol)', 'start') + kecil(20, 240, 'jalannya reaksi', 'start');
+    }
+    function segar(){
+      lukis(); const [nama, ea] = JALAN[pilih], n = E.filter(e => e >= ea).length; angka(ea, usai ? n : '?');
+      if(!usai) kata(jalan ? 'Yang energinya kurang turun lagi.' : 'Energi kesepuluh molekul ini selalu sama, karena suhunya sama. Berapa yang bisa lewat?');
+      else kata(pilih ? `<b>${n} molekul</b> lewat, padahal energinya tidak ditambah. Puncaknya yang lebih rendah. ΔH-nya tetap −95 kJ/mol.` : `Hanya <b>${n} molekul</b> yang energinya cukup. Coba jalan dengan katalis.`, 'ok'); lapor(isi, {...coba});
+    }
+    function ulang(){ henti(); t = 0; jalan = usai = false; segar(); }
+    function mulai(){ if(jalan) return; ulang(); jalan = true; segar(); henti = gerakkan(3.6, q => { t = q; lukis(); }, () => { jalan = false; usai = true; coba['j' + pilih] = 1; segar(); }); }
+    tandai(0); segar();
+  });
+  misi('jalan', {tanpa: k => k.j0, iodida: k => k.j1, katalase: k => k.j2});
 })();

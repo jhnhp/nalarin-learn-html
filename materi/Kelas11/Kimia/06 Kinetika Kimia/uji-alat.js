@@ -29,4 +29,8 @@ module.exports = {
   'menghitung-pengaruh-suhu': {
     tangga: `geser(0, 70); await harap('8 kali', 'delapan'); geser(0, 60); await harap('4 menit', 'empat'); geser(0, 10); await harap('128 menit', 'dingin');`,
   },
+  'faktor-katalis-profil-energi': {
+    busa: `akar.scrollIntoView(); const selesai = async teks => { for(let i = 0; i < 40 && !teks.test(akar.textContent); i++) await tunggu(400); }; geser(0, 0); tombol('Tunggu'); await selesai(/sangat lambat/); await harap('tanpa KI', 'tanpa'); geser(0, 1); tombol('Tuang'); await selesai(/penuh dalam/); await harap('12 detik', 'cepat'); tombol('Timbang'); await harap('ditimbang', 'timbang');`,
+    jalan: `akar.scrollIntoView(); for(const [nama, kunci] of [['Tanpa', 'tanpa'], ['Iodida', 'iodida'], ['Katalase', 'katalase']]){ tombol(nama); tombol('Lewatkan'); for(let i = 0; i < 30 && $$('.angka b')[1].textContent === '?'; i++) await tunggu(400); await harap(nama, kunci); }`,
+  },
 };
