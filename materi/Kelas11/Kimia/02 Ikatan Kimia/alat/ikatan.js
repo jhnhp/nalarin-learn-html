@@ -282,4 +282,53 @@
     tandai(0); tj(-1); segar();
   });
   misi('misteri', {satu: k => k.n >= 1, empat: k => k.n === 4});
+
+  /* ---------- molekul tiga dimensi: arah satuan [x, y, z] diputar, lalu digambar dari yang paling belakang ---------- */
+  const RAD = Math.PI / 180, putar3 = ([x, y, z], yaw, naik) => { const a = yaw * RAD, b = naik * RAD, p = x * Math.cos(a) + z * Math.sin(a), q = z * Math.cos(a) - x * Math.sin(a); return [p, y * Math.cos(b) - q * Math.sin(b), y * Math.sin(b) + q * Math.cos(b)]; };
+  // isi: [{v arah, j 'X' atom atau 'E' pasangan bebas, sim, r, i nomor untuk diketuk}]
+  const molekul3 = (cx, cy, isi, tengah, {yaw = 0, naik = 16, L = 74, r = 22} = {}) => {
+    const B = isi.map(o => ({...o, p: putar3(o.v, yaw, naik)})).sort((a, b) => a.p[2] - b.p[2]); let s = '', sudah = false; const inti = bola(cx, cy, r, tengah);
+    for(const o of B){
+      const [x, y, z] = o.p, n = Math.hypot(x, y); if(!sudah && z > .02){ s += inti; sudah = true; } const ketuk = o.i === undefined ? '' : `data-i="${o.i}"`;
+      if(o.j === 'X'){ const X = cx + L * x, Y = cy - L * y, q = Math.min(.9, r * .75 / L / Math.max(n, .01)); s += `<g ${ketuk}><path d="M${r1(cx + L * x * q)} ${r1(cy - L * y * q)}L${r1(X)} ${r1(Y)}" stroke="var(--muted)" stroke-width="${r1(7 + 1.6 * z)}" stroke-linecap="round"/>${bola(X, Y, (o.r || 15) * (1 + .15 * z), o.sim)}</g>`; }
+      else { const d = L * .56; s += `<g ${ketuk} transform="translate(${r1(cx + d * x)} ${r1(cy - d * y)}) rotate(${r1(-Math.atan2(y, x) / RAD)})"><ellipse rx="${r1(17 + 13 * n)}" ry="19" style="fill:${D};stroke:${D}" fill-opacity=".3" stroke-width="1.6"/>${elektron(7, -7, D, 4.4)}${elektron(7, 7, D, 4.4)}</g>`; }
+    }
+    return s + (sudah ? '' : inti);
+  };
+  const ketukkan = (g, fn, ket) => { g.setAttribute('tabindex', '0'); g.setAttribute('role', 'button'); g.setAttribute('aria-label', ket); g.style.cursor = 'pointer'; g.onclick = fn; g.onkeydown = e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); fn(); } }; };
+  const mendatar = q => [Math.cos(q * RAD), 0, Math.sin(q * RAD)], LIMA = [[0, 1, 0], [0, -1, 0], mendatar(20), mendatar(140), mendatar(260)], ENAM = [[0, 1, 0], [0, -1, 0], mendatar(0), mendatar(180), mendatar(90), mendatar(270)];
+
+  /* ---------- 12. mengganti atom dengan pasangan bebas di tempat yang paling lega ---------- */
+  buat('cabut', isi => {
+    const JENIS = [{arah: LIMA, tengah: 'P', sim: 'Cl', maks: 3, nama: ['bipiramida segitiga', 'jungkat-jungkit', 'huruf T', 'linear'], rumus: ['AX₅', 'AX₄E', 'AX₃E₂', 'AX₂E₃'], contoh: ['PCl₅', 'SF₄', 'BrF₃', 'XeF₂']}, {arah: ENAM, tengah: 'S', sim: 'F', maks: 2, nama: ['oktahedron', 'piramida segi empat', 'segi empat datar'], rumus: ['AX₆', 'AX₅E', 'AX₄E₂'], contoh: ['SF₆', 'BrF₅', 'XeF₄']}]; let n = 0, E = new Set();
+    const tandai = pilihan(isi, 'Pilih banyak pasangan elektron', ['Lima pasang', 'Enam pasang'], i => { n = i; E.clear(); segar(); }), s = bidang(isi, 236, 'Molekul yang atomnya bisa diketuk'); s.style.marginTop = '10px'; const k = kendali(isi), g = geser(k, 'Putar molekul', [0, 350, 10, 20], v => v + '°', segar), angka = hasil(isi, ['PEB–PEB 90°', 'PEB–atom 90°']), kata = kabar(isi);
+    const siku = (a, b) => Math.abs(a[0] * b[0] + a[1] * b[1] + a[2] * b[2]) < .1;
+    // desakan bersudut 90°: [pasangan bebas dengan pasangan bebas, pasangan bebas dengan atom]
+    const desak = (A, P) => { let a = 0, b = 0; A.forEach((v, i) => A.forEach((w, j) => { if(!siku(v, w) || !P.has(i)) return; if(P.has(j)) a += .5; else b++; })); return [a, b]; };
+    const terbaik = (A, m) => { let h = [9, 99]; const coba = (mulai, P) => { if(P.length === m){ const d = desak(A, new Set(P)); if(d[0] < h[0] || d[0] === h[0] && d[1] < h[1]) h = d; return; } for(let i = mulai; i < A.length; i++) coba(i + 1, [...P, i]); }; coba(0, []); return h; };
+    function segar(){
+      const J = JENIS[n], A = J.arah, m = E.size, [a, b] = desak(A, E), [p, q] = terbaik(A, m), lega = a === p && b === q; s.innerHTML = molekul3(180, 118, A.map((v, i) => ({v, i, j: E.has(i) ? 'E' : 'X', sim: J.sim})), J.tengah, {yaw: g.v});
+      s.querySelectorAll('[data-i]').forEach(x => { const i = +x.dataset.i; ketukkan(x, () => { if(E.has(i)) E.delete(i); else if(E.size < J.maks) E.add(i); else return kata(`Paling banyak ${J.maks} pasangan bebas di sini. Ketuk balon biru untuk mengembalikan atomnya.`, 'no'); segar(); }, E.has(i) ? 'Pasangan bebas, ketuk untuk mengembalikan atom' : `Atom ${J.sim}, ketuk untuk menggantinya`); });
+      angka(a + '', b + ''); kata(!m ? `Semua tempat diisi atom. Bentuknya <b>${J.nama[0]}</b>, ${J.rumus[0]}, seperti ${J.contoh[0]}.` : lega ? `<b>Paling lega!</b> Bentuknya ${J.nama[m]}, ${J.rumus[m]}, seperti ${J.contoh[m]}.` : a > p ? 'Dua pasangan bebas terlalu dekat, hanya 90°. Pindahkan salah satunya.' : `Masih sesak. Ada ${b} desakan bersudut 90°, padahal bisa hanya ${q}.`, lega ? m ? 'ok' : '' : 'no'); lapor(isi, {n, m, lega});
+    }
+    tandai(0); segar();
+  });
+  misi('cabut', {jungkat: k => !k.n && k.m === 1 && k.lega, huruft: k => !k.n && k.m === 2 && k.lega, datar: k => k.n === 1 && k.m === 2 && k.lega});
+
+  /* ---------- 13. mencampur satu orbital s dengan orbital p dan d ---------- */
+  buat('hibrid', isi => {
+    const HASIL = {1: ['sp', '180°', 'linear'], 2: ['sp²', '120°', 'segitiga datar'], 3: ['sp³', '109,5°', 'tetrahedron'], 4: ['sp³d', '90°, 120°', 'bipiramida segitiga'], 5: ['sp³d²', '90°', 'oktahedron']}, t = Math.acos(-1 / 3), TETRA = [[0, 1, 0], ...[90, 210, 330].map(q => [Math.sin(t) * Math.cos(q * RAD), Math.cos(t), Math.sin(t) * Math.sin(q * RAD)])], ARAH = {1: [[-1, 0, 0], [1, 0, 0]], 2: [90, 210, 330].map(q => [Math.cos(q * RAD), Math.sin(q * RAD), 0]), 3: TETRA, 4: LIMA, 5: ENAM};
+    const s = bidang(isi, 262, 'Orbital yang dicampur di atas, dan orbital hibrid hasilnya di bawah'), k = kendali(isi), p = geser(k, 'Orbital p yang ikut', [1, 3, 1, 3], v => v + ' dari 3', () => { if(p.v < 3) d.v = 0; segar(); }), d = geser(k, 'Orbital d yang ikut', [0, 2, 1, 0], v => v + '', () => { if(d.v) p.v = 3; segar(); }), angka = hasil(isi, ['Hibridisasi', 'Sudut']), kata = kabar(isi); let henti = () => {};
+    const KUNING = '#e9a81c', HIJAU = '#2f9e62', telur = (x, y, a, r, w, o = .8, l = 1) => `<g transform="translate(${r1(x)} ${r1(y)}) rotate(${r1(a)}) scale(1 ${r1(l * 10) / 10})"><path d="M0 0C${r1(r * .5)} ${r1(-r * .62)} ${r1(r)} ${r1(-r * .5)} ${r1(r)} 0S${r1(r * .5)} ${r1(r * .62)} 0 0Z" fill="${w}" fill-opacity="${o}" stroke="${w}" stroke-width="1.4"/></g>`;
+    const orbitalP = (x, y, a, r, w, o) => telur(x, y, a, r, w, o) + telur(x, y, a + 180, r, w, o);
+    function segar(){ henti(); gambarnya(0); henti = gerakkan(.6, u => gambarnya(u / .6)); const n = p.v + d.v, [nama, sudut, bentuk] = HASIL[n], sisa = 3 - p.v; angka(nama, sudut); kata(`${n + 1} orbital menjadi ${n + 1} orbital hibrid ${nama} yang sama. Arahnya ${bentuk}.${sisa ? ` Tersisa ${sisa} orbital p untuk ikatan rangkap.` : ''}`, 'ok'); lapor(isi, {n, sisa}); }
+    function gambarnya(u){
+      const n = p.v + d.v, X = i => 36 + i * 58; let o = `<circle cx="${X(0)}" cy="34" r="17" style="fill:${D}" fill-opacity=".8"/>` + kecil(X(0), 74, 's', 'middle', TINTA); for(let i = 0; i < 3; i++) o += orbitalP(X(i + 1), 34, [0, 90, -45][i], 25, KUNING, i < p.v ? .85 : .16) + kecil(X(i + 1), 74, 'p', 'middle', i < p.v ? TINTA : SAMAR); for(let i = 0; i < 2; i++) o += orbitalP(X(i + 4), 34, 45, 22, '#c2548f', i < d.v ? .85 : .12) + orbitalP(X(i + 4), 34, -45, 22, '#c2548f', i < d.v ? .85 : .12) + kecil(X(i + 4), 74, 'd', 'middle', i < d.v ? TINTA : SAMAR);
+      o += panahTepi(180, 84, 180, 106, H, 4); const A = ARAH[n].map(v => putar3(v, [0, 0, 0, 14, 8, 34][n], [0, 0, 0, 14, 20, 22][n])).sort((a, b) => a[2] - b[2]), cy = 184;
+      if(3 - p.v){ const R = p.v === 1 ? [[0, 1, 0], [.5, .28, .8]] : [[.42, .3, .85]]; o += R.map(v => orbitalP(180, cy, -Math.atan2(v[1], v[0]) / RAD, 52 * Math.hypot(v[0], v[1]) + 6, KUNING, .3 * u)).join(''); }
+      o += A.filter(v => v[2] <= .02).map(v => telur(180, cy, -Math.atan2(v[1], v[0]) / RAD, (30 + 38 * Math.hypot(v[0], v[1])) * (.25 + .75 * u), HIJAU, .78, n > 3 ? .62 : 1)).join('') + `<circle cx="180" cy="${cy}" r="8" fill="var(--ink)"/>` + A.filter(v => v[2] > .02).map(v => telur(180, cy, -Math.atan2(v[1], v[0]) / RAD, (30 + 38 * Math.hypot(v[0], v[1])) * (.25 + .75 * u), HIJAU, .78, n > 3 ? .62 : 1)).join(''); s.innerHTML = o;
+    }
+    segar();
+  });
+  misi('hibrid', {tiga: k => k.n === 2, sisa: k => k.sisa === 2, enam: k => k.n === 5});
 })();

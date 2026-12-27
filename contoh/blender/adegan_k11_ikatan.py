@@ -168,3 +168,25 @@ def k11i_balon():
         for d, w in zip(D, W): _balon((x, 0, z), d, w, .9)
         bola(.13, (x, -.02, z), t); antara((x, .05, .06), (x, .05, z), .035, _baja('#8d96a6', .3)); silinder(.62, .08, (x, .05, 0), _baja('#8d96a6', .3), .03)
     _studio('#dbe5f1', 7); kamera((0, -23.5, 5.2), (0, 0, 2.7), 41); return dict(terang=.12)
+
+# ---------- pelajaran 12 dan 13: lima dan enam pasang, dan hibridisasi ----------
+def _model_styrofoam(pos, arah, tengah, tepi, R=2.35):
+    """Model molekul dari bola styrofoam yang dicat dan tusuk sate; arah = (kanan, atas, ke kamera)."""
+    p = Vector(pos); t = kayu('tusuk sate', '#dcb67c', '#b98a4e', 2.2, 'Z'); f = lambda w: mat('styrofoam ' + w, w, .82, benjol=.55, frek=34, jarak=.025); bola(.98, pos, f(tengah), seg=80, goyang=.012, frek=6)
+    for x, y, z in arah: d = Vector((x, -z, y)); antara(p + d * .8, p + d * (R - .55), .07, t, seg=16); bola(.84, tuple(p + d * R), f(tepi), seg=80, goyang=.012, frek=6)
+def _putar_tegak(q): return (cos(rad(q)), 0, sin(rad(q)))
+def k11i_model():
+    """Dua model molekul dari bola styrofoam: lima bola hijau di sekitar bola jingga, dan enam bola hijau muda di sekitar bola kuning."""
+    TEGAK = [(0, 1, 0), (0, -1, 0)]; dasar = kayu('tatakan model', '#a8703f', '#6b4123', 1.2)
+    for x, D, a, b in ((-4.1, [28, 148, 268], '#ee8a2c', '#3a9f47'), (4.1, [28, 118, 208, 298], '#e8c22a', '#a4d86c')): bubut([(0, 0), (1.0, 0), (1.06, .1), (.86, .42), (.76, .44), (.5, .3), (0, .22)], dasar, (x, 0, 0)); _model_styrofoam((x, 0, 3.4), TEGAK + [_putar_tegak(q) for q in D], a, b)
+    t = kayu('tusuk sate', '#dcb67c', '#b98a4e', 2.2, 'Z'); [antara((x, y, .07), (x + 2.6 * cos(a), y + 2.6 * sin(a), .07), .07, t, .02, seg=16) for x, y, a in ((-1.3, -2.9, .12), (-1.0, -3.4, -.06), (-.9, -2.5, .3))]
+    for x, y in ((-.62, -.6), (.75, .5)): bola(.8, (x, y, .8), mat('styrofoam polos', '#fbfcff', .85, benjol=.55, frek=34, jarak=.025), seg=80, goyang=.012, frek=6)
+    _meja_studio('#c79a68', '#94683f'); kamera((0, -17.6, 7.2), (0, 0, 3.0), 41); return dict(terang=.1)
+def k11i_gelas():
+    """Dua rak: di atas satu gelas air biru dan tiga gelas air kuning, di bawah empat gelas air hijau yang sama."""
+    k = kaca_jernih('gelas minum', '#e6eef6', .5); r = kayu('papan rak', '#b98455', '#7f5431', .8, 'X', .5, .2)
+    for z, W in ((3.75, ('#2f62d9', '#f2c522', '#f2c522', '#f2c522')), (0, ('#6db33a',) * 4)):
+        kubus((13.6, 2.6, .28), (0, 0, z - .14), r, .05)
+        for i, w in enumerate(W): x = -4.65 + 3.1 * i; bubut([(0, 0), (.78, 0), (.98, 2.55), (.92, 2.55), (.73, .14), (0, .14)], k, (x, -.1, z)); bubut([(0, .15), (.725, .15), (.858, 1.85), (0, 1.85)], cairan('air ' + w, w, .5, .12), (x, -.1, z))
+    kubus((40, .3, 24), (0, 1.6, 4), mat('dinding rak', '#eadfce', .95), 0); [kubus((.3, 1.7, .9), (s * 5.4, .6, z - .72), r, .05) for s in (-1, 1) for z in (3.75, 0)]
+    langit([(-1, '#d8cbb8'), (0, '#f3ece2'), (1, '#ffffff')], .55); lampu((-6, -9, 10), 720, 3, '#fff1dc', (0, 0, 3)); lampu((8, -7, 6), 260, 5, '#dbe6ff', (0, 0, 3)); kamera((0, -17.6, 4.6), (0, 0, 2.98), 42); return dict(terang=.12)

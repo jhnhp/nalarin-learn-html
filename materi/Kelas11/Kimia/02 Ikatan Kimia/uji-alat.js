@@ -34,4 +34,10 @@ module.exports = {
     misteri: `const sg = $$('.segmen'); for(const [i, j] of [[0, 0], [1, 2], [2, 1], [3, 3]]){ sg[0].children[i].click(); tombol('Listrik'); tombol('Pukul'); await tunggu(700); sg[1].children[j].click(); if(!i) await harap('Zat A adalah', 'satu'); } await harap('Zat D adalah', 'empat');`,
   },
   'sim/bentuk': {bentuk: `geser(0, 4); await harap('Tetrahedron', 'tetra'); geser(0, 2); await harap('Linear', 'lurus'); geser(1, 2); await harap('AX₂E₂', 'sempit');`},
+  'bentuk-molekul-lima-enam-pasang': {
+    cabut: `const ketuk = i => akar.querySelector('[data-i="' + i + '"]').onclick(); ketuk(2); await harap('jungkat', 'jungkat'); ketuk(3); await harap('huruf T', 'huruft'); $$('.segmen button')[1].click(); ketuk(0); ketuk(1); await harap('segi empat datar', 'datar');`,
+  },
+  'teori-hibridisasi-orbital': {
+    hibrid: `geser(0, 2); await harap('segitiga datar', 'tiga'); geser(0, 1); await harap('linear', 'sisa'); geser(1, 2); await harap('oktahedron', 'enam');`,
+  },
 };
