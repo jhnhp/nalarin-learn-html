@@ -22,4 +22,6 @@ module.exports = {
     resap: `tombol('Tuang 400');${siap('Tuang')}geser(0,8);${belum('lempung 12 jam', 'genang')}${ketuk('2')}await harap('liat 12 jam','genang');${belum('liat 12 jam', 'boros')}${ketuk('0')}await harap('pasir 12 jam','boros');${ketuk('3')}${belum('60 pasir 10 liat', 'racik')}geser(1,45);await harap('45 pasir, 45 debu, 10 liat','racik');`},
   'sifat-kimia-tanah': {
     kapur: `geser(0,7);${belum('tanah liat, 7 ton', 'pas')}geser(0,8);await harap('tanah liat, 8 ton','pas');geser(0,2.5);await tunggu(500);tombol('Berpasir');${belum('2,5 ton di dua tanah', 'beda')}geser(0,3);await tunggu(500);tombol('Tanah liat');await harap('3 ton di dua tanah','beda');geser(0,12);${belum('tanah liat, 12 ton', 'kuning')}tombol('Berpasir');geser(0,4.5);${belum('berpasir, 4,5 ton', 'kuning')}geser(0,5);await harap('berpasir, 5 ton','kuning');`},
+  'biologi-tanah-mikroba': {
+    mikro: `${ketuk('cacing')}${belum('cacing saja', 'lorong')}${ketuk('semut')}await harap('cacing dan semut','lorong');geser(0,2);await tunggu(2600);${ketuk('nematoda')}${ketuk('protozoa')}${belum('100 kali, belum ada jamur', 'akar')}${ketuk('akar')}await harap('mikoriza','akar');${ketuk('benang')}${belum('satu pengurai', 'urai')}${ketuk('lup')}await tunggu(1500);${ketuk('bakteri')}await harap('jamur dan bakteri','urai');`},
 };
