@@ -17,6 +17,11 @@
   const potong = (n, banyak, k, u, v, x, y, w, a = '') => `<svg x="${r1(x)}" y="${r1(y)}" width="${r1(w)}" height="${r1(w * v / u)}" viewBox="${k * u} 0 ${u} ${v}" ${a}><image href="${GAMBAR}${n}.webp" width="${u * banyak}" height="${v}"/></svg>`;
   const panahReaksi = (x, y, p = 24, w = TINTA) => `<path d="M${x} ${y}h${p}M${x + p - 8} ${y - 7}l8 7l-8 7" fill="none" stroke="${w}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`;
 
+  // gerak terus-menerus selama alatnya tampak di layar. Gambar pertamanya langsung ada. Nilai baliknya: apakah sedang bergerak
+  const hidup = (s, fn) => { let n = 0, awal; fn(0); if(matchMedia('(prefers-reduced-motion: reduce)').matches) return () => false; const detak = kini => { awal ??= kini; fn((kini - awal) / 1000); n = requestAnimationFrame(detak); }; new IntersectionObserver(([e]) => { cancelAnimationFrame(n); n = e.isIntersecting ? requestAnimationFrame(detak) : 0; }).observe(s); return () => n > 0; };
+  // tombol pilihan yang panjang tetap satu baris di HP
+  const rapikanSegmen = isi => isi.querySelectorAll('.segmen button').forEach(b => { b.style.padding = '8px 9px'; });
+
   /* ---------- rumus dan model molekul ---------- */
   const rumus = t => t.replace(/([A-Za-z)])(\d+)/g, '$1<sub style="font-size:max(.7em,12px);line-height:0;vertical-align:-.26em">$2</sub>'), rumusSvg = t => t.replace(/([A-Za-z)])(\d+)/g, '$1<tspan dy="4" font-size=".78em">$2</tspan><tspan dy="-4">\u200b</tspan>');
   const ATOM = {H: ['#eef1f7', 5.5, '#8a93a8'], C: ['#3a3f4a', 8.4, '#79829a'], O: ['#d9302c', 8, '#8f1d1a'], N: ['#3a62d8', 8.2, '#24409a'], S: ['#e8c22a', 10, '#9a7d0e'], Cl: ['#3fa34d', 10, '#236b2e'], Na: ['#8a55c8', 10, '#573089'], Mg: ['#9aa6b8', 9.6, '#5b6678'], Al: ['#a9b3c2', 9.6, '#667083'], Fe: ['#b8743c', 9.6, '#7a4a20'], Cu: ['#cf7a43', 9.6, '#8a4a22'], Ca: ['#7f8ea6', 11, '#4e5a70']};
@@ -102,4 +107,95 @@
     segar(true);
   });
   misi('tangga', {kamar: k => k.v === 9, monas: k => k.v === 14, mol: k => k.v === 24});
+
+  /* ---------- 4. neraca lengan: menimbang satu mol ---------- */
+  buat('satumol', isi => {
+    const Z = [['1 mol air', 'H2O', 18, 'H = 1, O = 16', 18, 'mol air'], ['2 mol garam', 'NaCl', 117, 'Na = 23, Cl = 35,5', 58.5, 'mol garam'], ['½ mol gula', 'C12H22O11', 171, 'C = 12, H = 1, O = 16', 342, 'mol gula']], BEBAN = [200, 100, 50, 20, 20, 10, 5, 2, 2, 1], LEBAR = {200: 24, 100: 20, 50: 17, 20: 14, 10: 12, 5: 10.5, 2: 9, 1: 8};
+    let n = 0, sudut = -11, henti = () => {}; const pasang = BEBAN.map(() => false), pilih = segmen(isi, 'Pilih zat', Z.map(z => z[0]), i => { n = i; pasang.fill(false); segar(); }); rapikanSegmen(isi);
+    const judul = barisJudul(isi), petunjuk = el('<p style="text-align:center;font-size:15px;color:var(--muted);margin:0 0 4px"></p>'); isi.appendChild(petunjuk);
+    const s = bidang(isi, 204, 'Neraca lengan. Zatnya di piring kiri, anak timbangan di piring kanan'), tombol = el(`<div role="group" aria-label="Anak timbangan dalam gram" style="display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-top:10px">${BEBAN.map(b => `<button type="button" class="btn sm" aria-pressed="false" style="padding:9px 2px">${b} g</button>`).join('')}</div>`); isi.appendChild(tombol); const kata = kabar(isi);
+    const berat = () => BEBAN.reduce((a, b, i) => a + (pasang[i] ? b : 0), 0);
+    [...tombol.children].forEach((b, i) => { b.onclick = () => { pasang[i] = !pasang[i]; segar(); }; });
+    function gambarkan(){
+      const q = sudut * Math.PI / 180, kait = p => [180 + p * 110 * Math.cos(q), 26 + p * 110 * Math.sin(q)], [xk, yk] = kait(-1), [xn, yn] = kait(1), B = BEBAN.filter((_, i) => pasang[i]), total = B.reduce((a, b) => a + LEBAR[b], 0), padat = Math.min(1, 66 / Math.max(1, total)); let x = xn - Math.min(total, 66) / 2, o = '';
+      for(const b of B){ const w = LEBAR[b]; o += gambar('anak-timbangan', x, yn + 93 - w * 1.2, w, w * 1.2); x += w * padat; }
+      s.innerHTML = gambar('neraca-tiang', 120, 14, 120, 170) + gambar('neraca-piring', xk - 42, yk - 3, 84, 100) + potong('zat', 3, n, 76, 60, xk - 35, yk + 40, 70) + gambar('neraca-piring', xn - 42, yn - 3, 84, 100) + o + `<g transform="rotate(${r1(sudut)} 180 26)">${gambar('neraca-palang', 60, 14, 240, 24)}</g>` + teks(xk, 200, Z[n][0]) + teks(xn, 200, `${tulis(berat())} g`, warna(J));
+    }
+    function segar(){
+      const [nama, r, m, ar, M, satuan] = Z[n], b = berat(), tuju = 11 * Math.tanh((b - m) / 22); judul.innerHTML = rumus(r); petunjuk.textContent = ar; [...tombol.children].forEach((t, i) => { t.setAttribute('aria-pressed', pasang[i]); t.style.background = pasang[i] ? 'color-mix(in srgb,var(--w-j) 24%,var(--surface))' : ''; t.style.borderColor = pasang[i] ? 'var(--w-j)' : ''; });
+      henti(); const dari = sudut; henti = gerakkan(.4, t => { sudut = dari + (tuju - dari) * (t / .4); gambarkan(); });
+      kata(b === m ? `Seimbang. Satu mol ${satuan.slice(4)} ${desimal(M)} g, jadi ${nama} <b>${tulis(m)} g</b>.` : !b ? `Berapa gram ${nama}? Pasang anak timbangannya.` : b < m ? 'Anak timbangannya masih terlalu ringan.' : 'Anak timbangannya terlalu berat.', b === m ? 'ok' : ''); lapor(isi, {n, pas: b === m});
+    }
+    pilih(0); segar();
+  });
+  misi('satumol', {air: k => !k.n && k.pas, garam: k => k.n === 1 && k.pas, gula: k => k.n === 2 && k.pas});
+
+  /* ---------- 5. piston berisi gas ---------- */
+  buat('gas', isi => {
+    const G = [['Helium', 4, [['H', 0, 0]]], ['Oksigen', 32, [['O', -3.4, 0], ['O', 3.4, 0]]], ['Karbon dioksida', 44, [['O', -6, 0], ['O', 6, 0], ['C', 0, 0]]]], X0 = 92, W = 176, Y1 = 236, SK = 2.5, R = .082057;
+    let n = 0, dulu = null, pernah = false, ganti = false; const pilih = segmen(isi, 'Pilih gas', G.map(g => g[0]), i => { ganti = pernah && i !== n; n = i; isiButir(); segar(true); }); rapikanSegmen(isi);
+    const s = bidang(isi, 262, 'Tabung berpiston berisi butir gas yang bergerak'), k = kendali(isi), ubah = () => { ganti = false; segar(); }, gn = geser(k, 'Banyaknya gas', [.5, 2.5, .5, .5], v => desimal(v) + ' mol', ubah), gt = geser(k, 'Suhu', [-50, 100, 25, 50], v => tulis(v) + ' °C', ubah), gp = geser(k, 'Tekanan', [1, 2.5, .5, 1], v => desimal(v) + ' atm', ubah), angka = hasil(isi, ['Volume', 'Massa gas']), kata = kabar(isi);
+    s.innerHTML = `<rect x="${X0}" y="6" width="${W}" height="${Y1 - 6}" fill="${AIR}" fill-opacity=".1"/><g class="butir"></g><g class="atas"></g><path d="M${X0 - 3} 4V${Y1 + 3}H${X0 + W + 3}V4" fill="none" stroke="var(--muted)" stroke-width="5" stroke-linejoin="round"/>`; const [butir, atas] = s.querySelectorAll('g'), a = [...Array(40)].map((_, i) => ({x: (i * 37 % 40 + .5) / 40, y: (i * 23 % 40 + .5) / 40, q: i * 2.4, w: (i % 2 ? 1 : -1) * (.6 + i % 5 * .2), e: Alat.svg('g', {}, butir)}));
+    const volume = () => gn.v * R * (gt.v + 273.15) / gp.v; let tinggi = volume() * SK, bergerak = null;
+    const isiButir = () => a.forEach(p => { p.e.innerHTML = G[n][2].map(([t, x, y]) => `<circle cx="${x}" cy="${y}" r="${n ? 3.6 : 3.8}" fill="${n ? ATOM[t][0] : '#e58fb0'}" stroke="${n ? ATOM[t][2] : '#a34a70'}" stroke-width=".9"/>`).join(''); });
+    function gerak(q){
+      const dt = dulu == null ? 0 : Math.min(.05, q - dulu); dulu = q; const tuju = volume() * SK; tinggi += (tuju - tinggi) * Math.min(1, dt * 7); if(Math.abs(tuju - tinggi) < .05) tinggi = tuju;
+      const laju = 150 * Math.sqrt((gt.v + 273.15) / 273.15 / G[n][1] * 4) + 26, tepi = 8, w = W - 2 * tepi, h = Math.max(4, tinggi - 2 * tepi + 4);
+      a.forEach((p, i) => { const ada = i < gn.v * 16; p.e.style.display = ada ? '' : 'none'; if(!ada) return; p.x += Math.cos(p.q) * laju * dt / w; p.y += Math.sin(p.q) * laju * dt / h; if(p.x < 0 || p.x > 1){ p.q = Math.PI - p.q; p.x = batas(p.x, 0, 1); } if(p.y < 0 || p.y > 1){ p.q = -p.q; p.y = batas(p.y, 0, 1); } p.e.setAttribute('transform', `translate(${r1(X0 + tepi + p.x * w)} ${r1(Y1 - tepi + 2 - p.y * h)}) rotate(${Math.round(q * p.w * 60 + i * 50)})`); });
+      const y = Y1 - tinggi; atas.innerHTML = gambar('piston', X0, y - 40, W, 40) + `<path d="M${X0 + W + 14} ${r1(y)}h10m-5 0V${Y1}m-5 0h10" fill="none" stroke="var(--w-d)" stroke-width="2.4"/>` + teks(X0 + W + 27, (y + Y1) / 2 + 5, `${desimal(volume(), 1)} L`, warna(D, 'text-anchor:start'));
+    }
+    function segar(){
+      const V = volume(), v1 = +V.toFixed(1), pas = v1 === 22.4, ruang = gn.v === 1 && gt.v === 25 && gp.v === 1; angka(`${desimal(V, 1)} L`, `${desimal(gn.v * G[n][1])} g`);
+      kata(pas && ganti ? `Gasnya berganti menjadi ${G[n][0].toLowerCase()} dan massanya berubah, tetapi volumenya tetap 22,4 L.` : pas ? 'Volumenya 22,4 L. Sekarang coba ganti gasnya.' : ruang ? 'Pada suhu ruang, satu mol gas volumenya sekitar 24,5 L.' : 'Lebih banyak mol atau lebih panas: piston naik. Tekanan lebih besar: piston turun.', pas || ruang ? 'ok' : ''); pernah = pas; if(bergerak && !bergerak()){ tinggi = V * SK; gerak(dulu); } lapor(isi, {pas, jenis: pas && ganti, ruang});
+    }
+    pilih(0); isiButir(); segar(); bergerak = hidup(s, gerak);
+  });
+  misi('gas', {stp: k => k.pas, jenis: k => k.jenis, ruang: k => k.ruang});
+
+  /* ---------- 6. peta jembatan mol ---------- */
+  buat('jembatan', isi => {
+    const T = {gram: [62, 40, 'massa', J], mol: [180, 118, 'mol', U], partikel: [298, 40, 'partikel', D], liter: [180, 208, 'volume gas (STP)', H]}, NA = 6.02;
+    const S = [['Sesendok air, 9 g. Berapa molekulnya?', 18, 'gram', 'partikel', ['9 g', '0,5 mol', '3,01 × 10²³'], 'massa molar air 18 g/mol'], ['Gas metana 4,48 L pada STP. Berapa gram?', 16, 'liter', 'gram', ['4,48 L', '0,2 mol', '3,2 g'], 'massa molar metana 16 g/mol'], ['Ada 9,03 × 10²³ molekul nitrogen. Berapa liter pada STP?', 28, 'partikel', 'liter', ['9,03 × 10²³', '1,5 mol', '33,6 L'], 'massa molar nitrogen 28 g/mol'], ['Gas belerang dioksida 19,2 g. Berapa liter pada STP?', 64, 'gram', 'liter', ['19,2 g', '0,3 mol', '6,72 L'], 'massa molar belerang dioksida 64 g/mol']];
+    const OP = [['÷ massa molar', 'gram', 'mol'], ['× massa molar', 'mol', 'gram'], ['÷ 6,02 · 10²³', 'partikel', 'mol'], ['× 6,02 · 10²³', 'mol', 'partikel'], ['÷ 22,4', 'liter', 'mol'], ['× 22,4', 'mol', 'liter']];
+    let n = 0, jejak = [], salah = 0, tuntas = 0, henti = () => {}, jalan = 1; const nomor = el('<p style="text-align:center;font-size:14px;color:var(--muted);margin:0"></p>'), soal = el('<p style="font:800 18px/1.35 var(--display);text-align:center;margin:4px 0 0;min-height:50px;display:grid;place-items:center"></p>'), ket = el('<p style="text-align:center;font-size:14px;color:var(--muted);margin:2px 0 6px"></p>'); isi.append(nomor, soal, ket);
+    const s = bidang(isi, 240, 'Peta: mol di tengah, terhubung ke massa, partikel, dan volume gas'), grid = el(`<div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px">${OP.map(o => `<button type="button" class="btn sm" style="padding:9px 4px">${o[0]}</button>`).join('')}</div>`); isi.appendChild(grid); const kata = kabar(isi), [lagi] = deret(isi, ['Soal berikutnya', () => { if(n === S.length - 1){ n = 0; salah = tuntas = 0; }else n++; mulai(); }, 1]);
+    [...grid.children].forEach((b, i) => { b.onclick = () => { const kini = jejak[jejak.length - 1], [nama, dari, ke] = OP[i], tuju = S[n][3]; if(kini === tuju) return; if(dari !== kini){ salah++; kata(kini === 'mol' ? `Kamu sudah di mol. Langkah <b>${nama}</b> menuju mol, bukan meninggalkannya.` : `Kamu sedang di ${T[kini][2].replace(' (STP)', '')}. Langkah <b>${nama}</b> dimulai dari ${T[dari][2].replace(' (STP)', '')}.`, 'no'); lapor(isi, {}); return; }
+      if(ke !== 'mol' && ke !== tuju){ salah++; kata(ke === S[n][2] ? 'Itu kembali ke tempat semula.' : `Itu menuju ${T[ke][2]}. Yang ditanyakan ${T[tuju][2]}.`, 'no'); return; }
+      jejak.push(ke); jalan = 0; henti(); henti = gerakkan(.6, t => { jalan = t / .6; gambarkan(); }, segar); }; });
+    function mulai(){ jejak = [S[n][2]]; jalan = 1; henti(); segar(); }
+    const garis = (p, q, aktif) => `<path d="M${T[p][0]} ${T[p][1]}L${T[q][0]} ${T[q][1]}" stroke="${aktif ? 'var(--w-d)' : 'var(--line)'}" stroke-width="${aktif ? 7 : 6}" stroke-linecap="round"/>`;
+    function gambarkan(){
+      const [, , awal, tuju, V] = S[n], lewat = p => jejak.includes(p); let o = ['gram', 'partikel', 'liter'].map(p => garis(p, 'mol', false)).join('');
+      jejak.slice(1).forEach((p, i) => { const a = T[jejak[i]], b = T[p], f = i === jejak.length - 2 ? jalan : 1; o += `<path d="M${a[0]} ${a[1]}L${r1(a[0] + (b[0] - a[0]) * f)} ${r1(a[1] + (b[1] - a[1]) * f)}" stroke="var(--ok)" stroke-width="7" stroke-linecap="round"/>`; });
+      o += kecil(96, 96, 'massa', 'end') + kecil(96, 111, 'molar', 'end') + kecil(262, 96, '6,02', 'start') + kecil(262, 111, '· 10²³', 'start') + kecil(192, 170, '22,4 L/mol', 'start');
+      for(const p in T){ const [x, y, t, w] = T[p], i = jejak.indexOf(p), ada = i >= 0 && !(i === jejak.length - 1 && jalan < 1), W = p === 'liter' ? 136 : 108; o += `<rect x="${x - W / 2}" y="${y - 24}" width="${W}" height="48" rx="13" fill="color-mix(in srgb,${w} ${ada ? 24 : 9}%,var(--surface))" stroke="${p === tuju ? w : 'none'}" stroke-width="2.4" stroke-dasharray="${ada ? 'none' : '6 5'}"/>` + kecil(x, y - 6, t) + teks(x, y + 14, ada ? V[i] : p === tuju ? '?' : '', warna('var(--ink)', 'stroke:none')); }
+      s.innerHTML = o;
+    }
+    function segar(){
+      const [t, , awal, tuju, V, k] = S[n], tiba = jejak[jejak.length - 1] === tuju; nomor.textContent = `Soal ${n + 1} dari ${S.length}`; soal.textContent = t; ket.textContent = k; gambarkan(); Alat.tampil(lagi.parentNode, tiba); lagi.textContent = n === S.length - 1 ? 'Ulangi dari awal' : 'Soal berikutnya'; if(tiba) tuntas = Math.max(tuntas, n + 1);
+      kata(tiba ? `Sampai. Jawabannya <b>${V[jejak.length - 1]}</b>${tuju === 'partikel' ? ' molekul' : ''}.` : jejak.length > 1 ? 'Sudah di mol. Sekarang menuju yang ditanyakan.' : 'Pilih langkah pertamanya.', tiba ? 'ok' : ''); lapor(isi, {tuntas: tiba ? tuntas : 0, salah});
+    }
+    mulai();
+  });
+  misi('jembatan', {sendok: k => k.tuntas >= 1, semua: k => k.tuntas === 4, mulus: k => k.tuntas === 4 && !k.salah});
+
+  /* ---------- 7. membagi atom menjadi kelompok yang sama ---------- */
+  buat('kelompok', isi => {
+    const M = [['Asetilena', {C: 2, H: 2}], ['Benzena', {C: 6, H: 6}], ['Vitamin C', {C: 6, H: 8, O: 6}], ['Air', {H: 2, O: 1}]], tulisR = a => Object.entries(a).map(([x, k]) => x + (k > 1 ? k : '')).join(''); const kenal = {};
+    let n = 0; const pilih = segmen(isi, 'Pilih zat', M.map(m => m[0]), i => { n = i; g.v = 1; segar(); }); rapikanSegmen(isi); const judul = barisJudul(isi), s = bidang(isi, 206, 'Atom satu molekul yang dibagi menjadi beberapa kelompok'), k = kendali(isi), g = geser(k, 'Banyaknya kelompok', [1, 6, 1, 1], v => tulis(v), () => segar()), kata = kabar(isi);
+    function segar(){
+      const [nama, a] = M[n], q = g.v, unsur = Object.keys(a), sisa = Object.fromEntries(unsur.map(x => [x, a[x] % q])), pas = unsur.every(x => !sisa[x]), terbesar = unsur.reduce((p, x) => fpb(p, a[x]), 0), habis = pas && q === terbesar, isiK = Object.fromEntries(unsur.map(x => [x, Math.floor(a[x] / q)]));
+      judul.innerHTML = `${rumus(tulisR(a))}${pas && q > 1 ? ` = <span style="color:${habis ? 'var(--ok)' : 'var(--w-d)'}">${q} × ${rumus(tulisR(isiK))}</span>` : ''}`;
+      const kol = q === 1 ? 1 : q === 2 || q === 4 ? 2 : 3, br = Math.ceil(q / kol), adaSisa = !pas, H1 = adaSisa ? 150 : 200, w = 356 / kol, h = H1 / br; let o = '';
+      for(let i = 0; i < q; i++){
+        const x = 2 + w * (i % kol) + 4, y = 3 + h * Math.floor(i / kol) + 3, W1 = w - 8, H2 = h - 6, [baris, u] = [1, 2, 3, 4, 5, 6, 7, 8].map(per => { const L = unsur.flatMap(z => Array.from({length: Math.ceil(isiK[z] / per)}, (_, j) => [z, Math.min(per, isiK[z] - per * j)])); return [L, Math.min(27, (W1 - 12) / Math.max(1, ...L.map(l => l[1])), (H2 - 10) / Math.max(1, L.length))]; }).reduce((p, c) => c[1] >= p[1] ? c : p);
+        o += `<rect x="${r1(x)}" y="${r1(y)}" width="${r1(W1)}" height="${r1(H2)}" rx="12" fill="var(--surface-2)" stroke="${habis ? 'var(--ok)' : 'none'}" stroke-width="2.2"/>` + baris.flatMap(([z, m], b) => Array.from({length: m}, (_, j) => atom(z, x + W1 / 2 + (j - (m - 1) / 2) * u, y + H2 / 2 + (b - (baris.length - 1) / 2) * u, u / 24))).join('');
+      }
+      if(adaSisa){ const B = unsur.flatMap(x => Array(sisa[x]).fill(x)); o += `<rect x="6" y="156" width="348" height="44" rx="12" fill="none" stroke="var(--bad)" stroke-width="2" stroke-dasharray="6 5"/>` + kecil(20, 183, 'sisa', 'start', 'var(--bad)') + B.map((b, j) => atom(b, 74 + j * 25, 178, 1)).join(''); }
+      s.innerHTML = o; if(habis) kenal[nama] = tulisR(isiK); const sama_ = Object.values(kenal), kembar = sama_.some((x, i) => sama_.indexOf(x) !== i);
+      kata(!pas ? `Tidak bisa dibagi rata menjadi ${q} kelompok. Ada atom yang tersisa.` : habis ? `Tidak bisa dibagi lebih kecil lagi. Rumus empiris ${nama[0].toLowerCase() + nama.slice(1)} <b>${rumus(tulisR(isiK))}</b>${q === 1 ? ', sama dengan rumus molekulnya' : ''}.` : q === 1 ? 'Ini semua atom dalam satu molekul. Bisakah dibagi rata?' : 'Rata, tetapi setiap kelompok masih bisa dibagi lagi.', habis ? 'ok' : !pas ? 'no' : ''); lapor(isi, {n, habis, kembar: habis && kembar});
+    }
+    pilih(0); segar();
+  });
+  misi('kelompok', {benzena: k => k.n === 1 && k.habis, vitamin: k => k.n === 2 && k.habis, kembar: k => k.kembar});
 })();
