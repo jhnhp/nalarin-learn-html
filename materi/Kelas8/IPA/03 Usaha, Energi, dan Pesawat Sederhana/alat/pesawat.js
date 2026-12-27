@@ -179,4 +179,25 @@
     siap();
   });
   misi('papan', {ringan: k => k.ringan, sama: k => k.sama, gesek: k => k.gesek});
+
+  /* ---------- 5. ulir: sepanjang apa garis ulir itu kalau diluruskan? ----------
+     Baut M6 berulir 4 cm. Satu lilitan = akar dari (pi x 5,35)² + jarak ulir²: 16,84 mm untuk jarak 1 mm, 16,93 mm untuk 2 mm. Gesekannya diabaikan; dorongan 400 N angka contoh. */
+  buat('ulir', isi => {
+    const ULIR = [{jarak: 1, lilitan: 40, panjang: 1.684, baris: 10}, {jarak: 2, lilitan: 20, panjang: 1.693, baris: 70}], DORONG = 400, XK = 190, Y = 52, R = 154, ALAS = 262; let jenis = 0; const penuh = [false, false];
+    const s = bidang(isi, 282, 'Sebuah baut masuk ke balok kayu sambil diputar. Di bawahnya, garis ulir yang sudah dilewati diluruskan menjadi jalan miring yang panjang.');
+    const [dasar, atas] = lapis(s, `<path d="M0 14Q0 0 14 0H346Q360 0 360 14V90Q360 104 346 104H14Q0 104 0 90Z" fill="var(--surface-2)"/>${[14, 25.4, 67.2, 78.6].map((y, i) => potong('bagian', 600, 150, 20 + i * 37, 4.4, 162, 11.4, XK, y)).join('')}<rect x="${XK}" y="36.8" width="162" height="30.4" fill="#4a2f1a" opacity=".62"/><g data-r="baut">${potong('baut', 260, 120, 10, 10, 232, 40, -169.5, -15, 174)}</g>`), baut = dasar.querySelector('[data-r="baut"]');
+    const tJ = segmen(isi, 'Jarak ulir', ['Ulir rapat 1 mm', 'Ulir renggang 2 mm'], i => { jenis = i; gN.r.max = ULIR[i].lilitan; gN.v = 0; lukis(); }), gN = geser(kendali(isi), 'Putar bautnya', [0, 40, 1, 0], v => v + ' kali', () => lukis()); tJ(0); isi.insertBefore(isi.querySelector('.deret'), s); s.style.marginTop = '12px';
+    const isiAngka = angka(isi, ['Garis ulir', 'Baut maju', 'Keuntungan mekanis']), kata = kabar(isi), cm = v => utuh(rapi(Math.round(v * 10) / 10) + ' cm');
+    const lukis = () => { const u = ULIR[jenis], n = gN.v, jalur = n * u.panjang, maju = n * u.jarak / 10, km = u.panjang * 10 / u.jarak, F = DORONG / km, x = 12 + 5 * jalur, ujung = XK + 37.5 * maju, kepala = ujung - 165, lain = penuh[1 - jenis] ? ULIR[1 - jenis] : null;
+      baut.setAttribute('transform', `translate(${n1(ujung)} ${Y})`); baut.firstChild.setAttribute('viewBox', `10 ${u.baris} 232 40`); const S = .15, J = 2.5, usaha = utuh(rapi(Math.round(DORONG * maju / 10) / 10) + ' J'), kotak = (a, g, j, w, nama) => kotakUsaha(a, ALAS, J * j, S * g, w) + teks(a, ALAS - Math.max(2, S * g) - 7, nama + ' ' + usaha, `text-anchor="${nama === 'baut' ? 'middle' : 'start'}" fill="${w}"`) + teks(a - 5, Math.min(ALAS - 3, ALAS - S * g / 2 + 5), utuh(tulis(g) + ' N'), `text-anchor="end" fill="${w}"`) + teks(a + J * j / 2, ALAS + 17, cm(j), `fill="${w}"`);
+      atas.innerHTML = `<path d="M${n1(kepala - 6)} ${Y - 17}Q${n1(kepala - 21)} ${Y} ${n1(kepala - 9)} ${Y + 14}" fill="none" stroke="var(--w-d)" stroke-width="4"/><path d="M${n1(kepala - 1)} ${Y + 22}L${n1(kepala - 15)} ${Y + 17}L${n1(kepala - 4)} ${Y + 8}Z" fill="var(--w-d)"/>` +
+        (lain ? `<path d="M12 ${R}L${n1(12 + 5 * lain.lilitan * lain.panjang)} ${R - 20}" stroke="var(--muted)" stroke-width="2" stroke-dasharray="5 5"/>` : '') + `<path d="M12 ${R}H350" stroke="var(--line-2)" stroke-width="2"/>` +
+        (n ? `<path d="M12 ${R}L${n1(x)} ${n1(R - 5 * maju)}V${R}Z" fill="var(--w-d)" opacity=".2"/><path d="M12 ${R}L${n1(x)} ${n1(R - 5 * maju)}" stroke="var(--w-d)" stroke-width="3"/><path d="M${n1(x)} ${n1(R - 5 * maju)}V${R}" stroke="var(--w-j)" stroke-width="3"/>` : '') + Array.from({length: n + 1}, (_, i) => `<path d="M${n1(12 + 5 * u.panjang * i)} ${R + 2}v5" stroke="var(--muted)" stroke-width="1.4"/>`).join('') +
+        teks(12, 126, n ? `garis ulir ${cm(jalur)}` : 'garis ulir yang diluruskan', 'text-anchor="start" fill="var(--w-d)"') + (n ? teks(350, 126, `maju ${cm(maju)}`, 'text-anchor="end" fill="var(--w-j)"') : '') + teks(12, R + 23, 'satu ruas = satu putaran', 'text-anchor="start" font-size="14" fill="var(--muted)" font-weight="500"') + `<path d="M8 ${ALAS}H352" stroke="var(--line-2)" stroke-width="2"/>` + kotak(62, F, jalur, 'var(--w-d)', 'usahamu') + kotak(310, DORONG, maju, 'var(--w-j)', 'baut');
+      isiAngka(cm(jalur).replace('&nbsp;', ' '), cm(maju).replace('&nbsp;', ' '), rapi(Math.round(km * 10) / 10)); if(n === u.lilitan) penuh[jenis] = true;
+      kata(!n ? `Setiap diputar satu kali, baut ini maju ${utuh(u.jarak + ' mm')}. Coba putar.` : n < u.lilitan ? `Sesudah ${n} putaran, bautnya maju <b>${cm(maju)}</b>. Garis ulir yang dilewati sudah <b>${cm(jalur)}</b>.` : jenis && penuh[0] ? `Untuk maju yang sama, garis ulir rapat dua kali lebih panjang. Jadi ulir rapat <b>lebih ringan diputar</b>, tetapi putarannya dua kali lebih banyak.` : `Garis ulirnya <b>${cm(jalur)}</b>, padahal bautnya hanya maju ${cm(maju)}. Jalannya hampir ${Math.ceil(km)} kali lebih panjang, jadi gayanya hampir ${Math.ceil(km)} kali lebih kecil.`, n === u.lilitan ? 'ok' : '');
+      lapor(isi, {maju: Math.round(maju * 10), rapat: penuh[0] && !jenis && n === 40, renggang: penuh[0] && penuh[1]}); };
+    lukis();
+  });
+  misi('ulir', {satu: k => k.maju === 10, lurus: k => k.rapat, renggang: k => k.renggang});
 })();

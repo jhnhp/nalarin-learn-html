@@ -20,4 +20,6 @@ module.exports = {
   'sifat-fisika-tanah': {
     botol: `geser(0,1);${belum('10 detik', 'pasir')}geser(0,2);await harap('1 menit','pasir');geser(0,6);${belum('1 hari', 'tiga')}geser(0,7);await harap('2 hari','tiga');tombol('Sawah');tombol('Ini lempung');${belum('sawah', 'lempung')}tombol('Pantai');tombol('Ini lempung');${belum('pantai', 'lempung')}tombol('Kebun');tombol('Ini lempung');await harap('kebun','lempung');`,
     resap: `tombol('Tuang 400');${siap('Tuang')}geser(0,8);${belum('lempung 12 jam', 'genang')}${ketuk('2')}await harap('liat 12 jam','genang');${belum('liat 12 jam', 'boros')}${ketuk('0')}await harap('pasir 12 jam','boros');${ketuk('3')}${belum('60 pasir 10 liat', 'racik')}geser(1,45);await harap('45 pasir, 45 debu, 10 liat','racik');`},
+  'sifat-kimia-tanah': {
+    kapur: `geser(0,7);${belum('tanah liat, 7 ton', 'pas')}geser(0,8);await harap('tanah liat, 8 ton','pas');geser(0,2.5);await tunggu(500);tombol('Berpasir');${belum('2,5 ton di dua tanah', 'beda')}geser(0,3);await tunggu(500);tombol('Tanah liat');await harap('3 ton di dua tanah','beda');geser(0,12);${belum('tanah liat, 12 ton', 'kuning')}tombol('Berpasir');geser(0,4.5);${belum('berpasir, 4,5 ton', 'kuning')}geser(0,5);await harap('berpasir, 5 ton','kuning');`},
 };
