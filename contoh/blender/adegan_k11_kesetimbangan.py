@@ -393,3 +393,30 @@ def k11e_gasdarah():
         if i < 2: kubus((4.5, .02, .03), (0, y - .01, z - .5), pijar('garis mesin', '#3f5a72', .8), 0, (-.12, 0, 0))
     silinder(.26, .5, (1.9, -1.0, .95), a, .03, (pi / 2, 0, 0)); g = kaca_jernih('kaca semprit', '#b8d4df', .7, .03, 2.4); q = (1.9, -1.35, .95); bubut([(0, 0), (.3, 0), (.3, 1.9), (0, 1.9)], g, (1.9, -3.3, .95), rot=(-pi / 2, 0, 0), seg=48); bubut([(0, .02), (.26, .02), (.26, 1.25), (0, 1.25)], mat('darah semprit', '#a01522', .25, lapis=.8), (1.9, -2.65, .95), rot=(-pi / 2, 0, 0), seg=48); silinder(.42, .1, (1.9, -4.05, .95), p, .02, (pi / 2, 0, 0)); silinder(.1, .8, (1.9, -3.65, .95), p, .02, (pi / 2, 0, 0))
     lampu((-6, -7, 8), 620, 5, '#fff4e6', (0, 0, 2.4)); lampu((6, -4, 6), 260, 4, '#dceaff', (0, 0, 2.5)); kamera((-1.6, -13.2, 4.4), (.05, 0, 2.85), 49); return dict(terang=.02)
+
+# ---------- pelajaran 6: semangkuk bakso dengan cuka ----------
+def _mangkuk(x, y, w='#f7f5ef', garis='#2f64c8', r=2.5, t=1.7):
+    """Mangkuk keramik bergaris biru; mengembalikan tinggi permukaan kuahnya."""
+    P = [(0, .12), (.95, .12), (.95, 0), (1.12, 0), (1.12, .2), (r * .72, .55), (r * .95, t * .72), (r, t), (r - .1, t + .03), (r - .16, t - .04), (r * .87, t * .7), (r * .62, .62), (0, .36)]
+    bubut(P, mat('keramik ' + w, w, .16, lapis=.9), (x, y, 0), seg=128); bubut([(r * .985, t * .86), (r * 1.004, t * .93), (r * .996, t * .94), (r * .98, t * .87)], mat('garis mangkuk', garis, .2, lapis=.9), (x, y, 0), seg=128); return t * .74
+def _botol_bumbu(x, y, isi, tulisan, tutup, s=1, ket=None, w_label='#fdfbf4', w_tulis='#1f2937', putar=0, u1=.36):
+    with Kumpul() as g:
+        P = [(0, 0), (.7, 0), (.78, .08), (.78, 2.3), (.7, 2.62), (.34, 3.05), (.3, 3.5), (.34, 3.52), (.34, 3.6), (0, 3.6)]; bubut(P, kaca_jernih('kaca botol bumbu', '#b9d5de', .6, .03, 2.4), seg=72); bubut([(0, .06), (.7, .06), (.72, .1), (.72, 2.28), (0, 2.28)], isi, seg=72)
+        bubut([(0, 3.5), (.4, 3.5), (.4, 3.95), (.3, 4.05), (.12, 4.5), (0, 4.55)], _cat(tutup), seg=48); lembar(lambda u, v: (.795 * sin(1.9 * (u - .5)), -.795 * cos(1.9 * (u - .5)), .55 + 1.35 * v), 24, 2, mat('label ' + tulisan, w_label, .7), tebal=.01)
+        for i, (t, u, z) in enumerate([(tulisan, u1, 1.4 if ket else 1.2)] + ([(ket, .4, .92)] if ket else [])):
+            o = _tulis(t, u, (0, -.83, z), mat('tinta ' + tulisan, w_tulis, .7))
+    return induk(g.isi, (x, y, 0), (0, 0, putar), s)
+def k11e_cuka():
+    """Semangkuk bakso, sebotol cuka 5%, dan sebotol sambal di meja kayu."""
+    langit([(-1, '#7d6a58'), (0, '#ffe9cf'), (1, '#fff8ee')], .5); a = random.Random(9); kubus((60, 16, .4), (0, 2, -.2), kayu('meja bakso', '#a86d3c', '#744321', 1.1, 'X', .45, .3), .05); kubus((60, .4, 24), (0, 9, 5), mat('dinding warung', '#d9b27c', .95, ragam=.3, gelap='#c2935a', frek=.5, frek2=.6), 0)
+    for i in range(-6, 7): kubus((.08, .1, 24), (3.4 * i, 8.76, 5), mat('sela papan', '#a87b48', .95), 0)
+    x, y = -2.0, .2; z = _mangkuk(x, y); bubut([(0, z - .3), (2.05, z - .3), (2.22, z), (0, z)], mat('kuah', '#c98d45', .06, lapis=1, alfa=.9), (x, y, 0), seg=96); mi, bk, dn = mat('mi', '#f0cf74', .4, sss=.2, lapis=.4), mat('bakso', '#b08a70', .55, sss=.15, benjol=.35, frek=7, jarak=.03, ragam=.35, gelap='#8f6a53', lapis=.35), mat('daun bawang', '#5da23c', .5, lapis=.3)
+    for i in range(46):
+        q, r, k = a.uniform(0, 2 * pi), a.uniform(.1, 1.25), a.uniform(.35, .8); cx, cy, f = x + r * cos(q) * .9 + .3, y + r * sin(q) * .8 + .45, a.uniform(0, 6); pipa([(cx + k * cos(f + 1.1 * j) * (1 + .15 * a.random()), cy + k * .8 * sin(f + 1.1 * j), z + .04 + .16 * a.random()) for j in range(5)], .045, mi)
+    for bx, by, r in [(-1.05, -.75, .56), (.12, -1.12, .6), (1.18, -.55, .55), (-1.35, .42, .5), (1.4, .5, .5)]: bola(r, (x + bx, y + by, z + .16), bk, (1, 1, .92), 48, goyang=.03, frek=2)
+    for i in range(34): q, r = a.uniform(0, 2 * pi), 1.85 * a.random() ** .5; bubut([(.07, 0), (.1, 0), (.1, .05), (.07, .05)], dn, (x + r * cos(q), y + r * sin(q), z + a.uniform(.2, .3) if r < 1.2 else z + .02), rot=(a.uniform(-.6, .6), a.uniform(-.6, .6), 0), seg=16)
+    for i in range(26): q, r = a.uniform(0, 2 * pi), 1.3 * a.random() ** .5; bubut([(.05, 0), (.09, .02), (.05, .05)], mat('bawang goreng', '#a5561c', .5), (x + .3 + r * cos(q), y + .4 + r * sin(q), z + .3), rot=(a.uniform(-1, 1), a.uniform(-1, 1), 0), seg=10)
+    [setattr(o, 'visible_shadow', False) for o in kepulan(x + .2, y + .4, z + .5, 3.2, .42, '#ffffff', 9, (.16, .05), .2, 4)]
+    _botol_bumbu(2.6, .5, mat('isi cuka', '#eef5ee', .05, lapis=.8, alfa=.5), 'CUKA', '#d8352a', 1.08, '5%', putar=-.16); _botol_bumbu(4.75, 1.3, mat('isi sambal', '#c8321a', .35, lapis=.5), 'SAMBAL', '#2e7d3a', .98, None, '#fff3d6', '#a3200f', -.29, .27)
+    b = _baja('#dfe3ea', .16); sd = bubut([(0, -.12), (.3, -.1), (.42, 0), (.38, 0), (.28, -.06), (0, -.08)], b, (3.0, -2.1, .16), seg=48); sd.scale = (1.35, 1, 1); sd.rotation_euler = (0, 0, .25); antara((3.45, -1.98, .17), (5.9, -1.4, .3), .07, b, .1)
+    lampu((-6, -7, 9), 950, 4, '#ffe6c2', (-1, 0, 1)); lampu((7, -5, 7), 330, 4, '#fff4e6', (2, 0, 1)); kamera((.4, -13.6, 6.6), (.5, .2, 1.65), 45); return dict(terang=.04)

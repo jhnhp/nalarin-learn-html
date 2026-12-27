@@ -261,4 +261,27 @@
     pilih(0); lukis();
   });
   misi('tabel-mbs', {ukur: q => q.k === 0 && q.X === 1, tetapan: q => q.k === 0 && q.X === 2, so3: q => q.k === 1 && q.X === 1});
+
+  /* ---------- 6. derajat disosiasi: berapa bagian yang terurai ---------- */
+  buat('terurai', isi => {
+    const R = [{n: 'N2O4', p: 1, h: [['NO2', 2]], r: 'N2O4 ⇌ 2NO2', langkah: .1}, {n: 'NH3', p: 2, h: [['N2', 1], ['H2', 3]], r: '2NH3 ⇌ N2 + 3H2', langkah: .2}], kl = id();
+    const pilih = segmen(isi, 'Zat yang terurai', R.map(q => rh(q.n)), i => atur(i)), s = bidang(isi, 236, 'Kiri: wadah berisi molekul yang sebagian terurai. Kanan: hitungan derajat disosiasinya'); s.style.marginTop = '12px';
+    const a = geser(kendali(isi), 'Bagian yang terurai', [0, 1, .1, 0], v => desimal(100 * v) + '%', ubah), kata = kabar(isi); let k = 0, unit = 0, akhir = '';
+    s.innerHTML = `<defs>${kilau(kl)}</defs><rect x="3" y="3" width="196" height="230" rx="14" fill="var(--line)" fill-opacity=".4" stroke="var(--line-2)" stroke-width="2.4"/><rect x="4.5" y="4.5" width="193" height="227" rx="12.6" fill="#a5551c" fill-opacity="0"/><g></g><g></g><g></g>`; const [, latar, warnaGas, kilatan, wadah, kanan] = s.children;
+    const W = kawanan(s, wadah, kl, {kotak: [6, 6, 196, 230], skala: .86, laju: 26, benih: 31}), punya = j => W.M.filter(m => m.j === j);
+    // satu unit reaksi: p molekul pecah menjadi isi h, atau sebaliknya
+    function maju(){ const q = R[k], P = punya(q.n), u = P[Math.floor(W.acak() * P.length)], lain = P.filter(m => m !== u).sort((m, n) => Math.hypot(m.x - u.x, m.y - u.y) - Math.hypot(n.x - u.x, n.y - u.y)).slice(0, q.p - 1), G = [u, ...lain], x = G.reduce((t, m) => t + m.x, 0) / G.length, y = G.reduce((t, m) => t + m.y, 0) / G.length; kilat(kilatan, x, y, D); G.forEach(W.buang); let i = 0; const n = q.h.reduce((t, h) => t + h[1], 0); q.h.forEach(([j, b]) => { for(let c = 0; c < b; c++, i++){ const f = 2 * Math.PI * i / n + .4; W.tambah(j, jepit(x + 11 * Math.cos(f), 18, 184), jepit(y + 11 * Math.sin(f), 18, 218), {vx: Math.cos(f), vy: Math.sin(f)}); } }); }
+    function mundur(){ const q = R[k], u = punya(q.h[0][0])[0], G = []; q.h.forEach(([j, b]) => G.push(...punya(j).filter(m => !G.includes(m)).sort((m, n) => Math.hypot(m.x - u.x, m.y - u.y) - Math.hypot(n.x - u.x, n.y - u.y)).slice(0, b))); const x = u.x, y = u.y; kilat(kilatan, x, y, J); G.forEach(W.buang); for(let c = 0; c < q.p; c++) W.tambah(q.n, jepit(x + 24 * c, 20, 180), y); }
+    function ubah(){ const mau = Math.round(a.v * 10 / R[k].p); while(unit < mau){ unit++; maju(); } while(unit > mau){ unit--; mundur(); } lukis(); }
+    function lukis(){
+      const q = R[k], b = unit * q.p, n = 10 - b + unit * q.h.reduce((t, h) => t + h[1], 0), al = b / 10; warnaGas.setAttribute('fill-opacity', k ? 0 : r1(100 * .4 * al) / 100); latar.setAttribute('fill-opacity', k ? .9 : .4);
+      const baris = [[q.n, 10 - b, D], ...q.h.map(([j, c]) => [j, c * unit, J])];
+      kanan.innerHTML = teks(281, 20, rs(q.r), 'style="font-size:14.5px"') + teks(232, 66, 'α =', warna(U, 'font-size:20px;font-style:italic')) + teks(283, 53, String(b), warna(J, 'font-size:17px')) + '<path d="M262 60H304" stroke="var(--ink)" stroke-width="1.8"/>' + teks(283, 78, '10', warna(D, 'font-size:17px')) + teks(333, 66, '= ' + desimal(al, 1), warna(U, 'font-size:17px')) + kecil(281, 98, 'terurai / mula-mula')
+        + baris.map(([j, c, w], i) => kecil(216, 128 + 23 * i, rs(j), 'start', w) + teks(350, 128 + 23 * i, String(c), warna(w, 'text-anchor:end;font-size:16px'))).join('') + `<path d="M214 ${137 + 23 * (baris.length - 1)}H354" stroke="var(--line-2)" stroke-width="1.6"/>` + kecil(216, 158 + 23 * (baris.length - 1), 'jumlah', 'start', 'var(--ink)') + teks(350, 158 + 23 * (baris.length - 1), String(n), 'style="text-anchor:end;font-size:16px"');
+      kata(b ? `<b>${b} dari 10</b> molekul ${rh(q.n)} terurai. Jumlah molekul seluruhnya menjadi ${n}.` : `Belum ada ${rh(q.n)} yang terurai. Geser untuk menguraikannya.`); lapor(isi, {k, al, n, H: unit * 3});
+    }
+    function atur(i){ k = i; pilih(i); unit = 0; a.r.step = R[i].langkah; a.v = 0; kilatan.innerHTML = ''; W.sebar(Array(10).fill(R[i].n)); lukis(); }
+    atur(0);
+  });
+  misi('terurai', {separuh: x => x.k === 0 && x.al === .5, jumlah: x => x.k === 0 && x.n === 16, hidrogen: x => x.k === 1 && x.H === 6});
 })();

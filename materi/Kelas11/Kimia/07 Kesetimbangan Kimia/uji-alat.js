@@ -18,4 +18,7 @@ module.exports = {
   'perhitungan-tabel-ice-kesetimbangan': {
     'tabel-mbs': `geser(0, 1); await tunggu(600); await harap('2 mol NH3', 'ukur'); geser(0, 2); await tunggu(600); await harap('Kc 30', 'tetapan'); tombol('SO3'); await tunggu(200); geser(0, 1); await tunggu(600); await harap('O2 tersisa 2 mol', 'so3');`,
   },
+  'derajat-disosiasi': {
+    terurai: `geser(0, .5); await tunggu(600); await harap('separuh', 'separuh'); geser(0, .6); await tunggu(600); await harap('16 molekul', 'jumlah'); tombol('NH3'); await tunggu(200); geser(0, .4); await tunggu(600); await harap('6 H2', 'hidrogen');`,
+  },
 };
