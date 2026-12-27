@@ -1408,15 +1408,15 @@ def _tas_gantung(belakang=True, depan=True, s=12.0):
     for o in list(g.isi):
         if o.data and o.data.materials and o.data.materials[0].name.startswith('tali tas'): g.isi.remove(o); bpy.data.objects.remove(o, do_unlink=True)
     induk(g.isi, (0, 0, -H), (0, 0, 0), s)
-LETAK_LENGAN = [-20 + 7.162 * i for i in range(7)]
+LETAK_LENGAN = [-20 + 3.581 * i for i in range(13)]
 def u8_lengan():
-    """Lengan peraga dengan tulang dan otot bisep, 3 x 3 kotak 26 x 26 satuan (780 x 780 satuan SVG). Letak dalam satuan SVG di dalam kotak 260 x 260:
-    kotak 0-6: sikunya (45; 180); 5 satuan = 1 cm. Sudut lengan bawah -20, -12,8, -5,7, 1,5, 8,6, 15,8, dan 23 derajat, satu kotak untuk setiap otot memendek 0,5 cm. Bisep menempel 20 satuan dari siku, pangkal jari (tempat beban) 180 satuan dari siku; ujung bawah lengan baju 124 satuan di atas siku.
-    Kotak 7: tas sayur dan tali di balik lengan; kotak 8: tali yang lewat di muka lengan. Titik gantungnya (130; 25) di kedua kotak."""
+    """Lengan peraga dengan tulang dan otot bisep, 5 x 3 kotak 25 x 25 satuan (1250 x 750 satuan SVG). Letak dalam satuan SVG di dalam kotak 250 x 250:
+    kotak 0-12: sikunya (43; 180); 5 satuan = 1 cm. Sudut lengan bawah dari -20 sampai 23 derajat, satu kotak untuk setiap otot memendek 0,25 cm (3,581 derajat). Bisep menempel 20 satuan dari siku, pangkal jari (tempat beban) 180 satuan dari siku; ujung bawah lengan baju 124 satuan di atas siku.
+    Kotak 13: tas sayur dan tali di balik lengan; kotak 14: tali yang lewat di muka lengan. Titik gantungnya (125; 25) di kedua kotak."""
     m = _bahan_tubuh()
-    for i, t in enumerate(LETAK_LENGAN): induk(_isi(lambda: _lengan8(t, m)), (-39 + 26 * (i % 3) + 4.5, 0, 39 - 26 * (i // 3) - 18.0))
-    [induk(_isi(lambda: _tas_gantung(k == 7, k == 8)), (-39 + 26 * (k % 3) + 13, 0, 39 - 52 - 2.5)) for k in (7, 8)]
-    _terang(2.6); kamera_datar(78, 0); return dict(tembus=True)
+    for i, t in enumerate(LETAK_LENGAN): induk(_isi(lambda: _lengan8(t, m)), (-62.5 + 25 * (i % 5) + 4.3, 0, 37.5 - 25 * (i // 5) - 18.0))
+    [induk(_isi(lambda: _tas_gantung(k == 13, k == 14)), (-62.5 + 25 * (k % 5) + 12.5, 0, 37.5 - 50 - 2.5)) for k in (13, 14)]
+    _terang(2.6); kamera_datar(125, 0); return dict(tembus=True)
 def _cm(P): return [tuple(v / 2 for v in p) for p in P]
 def _kaki8(m, celana=True):
     """Kaki kiri yang berjinjit dilihat dari sisi dalamnya, jari ke kanan (1 satuan = 2 cm). Titik nol = lantai di bawah pangkal ibu jari (tumpu). Sendi pergelangan (beban) di (-3,46; 7,55), tempel urat tumit di tulang tumit (kuasa) di (-6,8; 7,4). Kaki celananya mulai z = 20,5."""
