@@ -154,4 +154,28 @@
   });
   // misi ketiga membandingkan dengan tingkat reaktan yang dipakai saat −150 kJ tercapai pertama kali
   const tingkat150 = []; misi('tingkat', {ekso: k => k.d === -150 && (tingkat150.push(k.hr), true), endo: k => k.d === 100, sama: k => k.d === -150 && tingkat150.some(h => Math.abs(h - k.hr) >= 40)});
+
+  /* ---------- 5. persamaan termokimia yang dikalikan dan dibalik ---------- */
+  // atom digambar sebagai bola; warnanya sama di seluruh bab Kimia
+  const ATOM = {H: '#f4f6fa', C: '#3a3f4b', N: '#3a62d8', O: '#d9302c', Cl: '#3fae5a', F: '#a9d65a', S: '#e8c22a', Fe: '#c07a3e', Ca: '#9a8fb5'}, atom = (x, y, r, j) => `<circle cx="${r1(x)}" cy="${r1(y)}" r="${r1(r)}" fill="${ATOM[j]}" stroke="${j === 'H' ? '#8b93a6' : 'rgba(10,14,30,.45)'}" stroke-width="1"/>`;
+  // molekul kecil di sekitar (0, 0), daftar [atom, x, y, jari-jari]
+  const MOLEKUL = {N2: [['N', -4.4, 0, 6], ['N', 4.4, 0, 6]], H2: [['H', -3.8, 0, 4.8], ['H', 3.8, 0, 4.8]], O2: [['O', -4.4, 0, 6], ['O', 4.4, 0, 6]], NH3: [['H', -7, 4.4, 4], ['H', 7, 4.4, 4], ['N', 0, 0, 6.2], ['H', 0, 6.4, 4]]};
+  const molekul = (n, x, y, s = 1) => MOLEKUL[n].map(([j, a, b, r]) => atom(x + a * s, y + b * s, r * s, j)).join('');
+  const pecahan = n => n % 1 ? (n > 1 ? Math.floor(n) : '') + '½' : String(n);
+  buat('persamaan', isi => {
+    const KALI = [.5, 1, 2, 3], UBIN = 25, tandaKali = segmen(isi, 'Kalikan persamaannya', ['× ½', '× 1', '× 2', '× 3'], i => { kali = KALI[i]; segar(); }), tandaArah = segmen(isi, 'Arah reaksi', ['Maju', 'Dibalik'], i => { balik = i; segar(); }); isi.lastElementChild.style.marginTop = '8px'; let kali = 1, balik = 0;
+    const s = bidang(isi, 214, 'Ubin-ubin mol nitrogen, hidrogen, dan amonia, dan batang kalor yang keluar atau masuk. Angkanya ada di bawah gambar.'), kata = kabar(isi); s.style.marginTop = '12px';
+    // satu ubin = 1 mol, setengah ubin = ½ mol
+    const tumpuk = (n, banyak, x) => { const kolom = Math.min(3, banyak), kiri = x + (78 - kolom * UBIN - 1.5 * (Math.ceil(kolom) - 1)) / 2, atas = 53.5 - Math.ceil(banyak / 3) * (UBIN + 1.5) / 2; let o = ''; for(let i = 0; i < Math.ceil(banyak); i++){ const lebar = Math.min(1, banyak - i) * UBIN, a = r1(kiri + (i % 3) * (UBIN + 1.5)), b = r1(atas + Math.floor(i / 3) * (UBIN + 1.5)); o += `<svg x="${a}" y="${b}" width="${lebar}" height="${UBIN}" viewBox="0 0 ${lebar} ${UBIN}"><rect x=".8" y=".8" width="${UBIN - 1.6}" height="${UBIN - 1.6}" rx="5" fill="var(--surface-2)" stroke="var(--line-2)" stroke-width="1.4"/>${molekul(n, UBIN / 2, UBIN / 2 - (n === 'NH3' ? 2 : 0), .92)}</svg>`; } return o; };
+    function segar(){
+      const K = [['N2', 'N₂', 1], ['H2', 'H₂', 3], ['NH3', 'NH₃', 2]].map(([a, b, c]) => [a, b, c * kali]), X = balik ? [164, 262, 14] : [14, 112, 258], dH = (balik ? 92 : -92) * kali, w = balik ? D : J, tulisan = ([, n, c]) => (c === 1 ? '' : pecahan(c)) + n; let o = '';
+      K.forEach(([a, , c], i) => { o += tumpuk(a, c, X[i]) + teks(X[i] + 38, 116, tulisan(K[i]), 'style="font-size:16px"'); });
+      o += teks(balik ? 252 : 102, 58, '+', 'style="font-size:18px"') + panahTepi(balik ? 104 : 202, 53, balik ? 152 : 248, 53, 'var(--ink)', 3.5);
+      const L = Math.abs(dH) * 1.1; o += kecil(14, 152, `kalor yang ${balik ? 'masuk' : 'keluar'}`, 'start') + `<rect x="14" y="160" width="330" height="24" rx="5" fill="var(--surface-2)" stroke="var(--line-2)"/><rect x="14" y="160" width="${r1(L)}" height="24" rx="5" fill="${w}"/>` + (L > 90 ? teks(14 + L / 2, 177, desimal(Math.abs(dH)) + ' kJ', 'style="fill:#fff;stroke:none"') : teks(20 + L, 177, desimal(Math.abs(dH)) + ' kJ', 'style="text-anchor:start;stroke:none"')) + [0, 100, 200, 300].map(v => kecil(14 + v * 1.1, 203, v)).join('');
+      s.innerHTML = o; const kiri = balik ? tulisan(K[2]) : tulisan(K[0]) + ' + ' + tulisan(K[1]), kanan = balik ? tulisan(K[0]) + ' + ' + tulisan(K[1]) : tulisan(K[2]);
+      kata(`${kiri} → ${kanan}<br><b>ΔH = ${tanda(dH)} kJ</b>`, kali !== 1 || balik ? 'ok' : ''); lapor(isi, {kali, balik});
+    }
+    tandaKali(1); tandaArah(0); segar();
+  });
+  misi('persamaan', {separuh: k => !k.balik && k.kali === .5, balik: k => k.balik && k.kali === 2, besar: k => !k.balik && k.kali === 3});
 })();

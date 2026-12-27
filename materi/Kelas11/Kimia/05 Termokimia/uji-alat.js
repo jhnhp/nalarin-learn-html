@@ -12,4 +12,7 @@ module.exports = {
   'entalpi-dan-perubahan-entalpi': {
     tingkat: `const atur = async (r, p) => { geser(0, r); geser(1, p); await tunggu(700); }; await atur(300, 150); await harap('turun 150 kJ', 'ekso'); await atur(300, 400); await harap('naik 100 kJ', 'endo'); await atur(450, 300); await harap('turun 150 kJ', 'sama');`,
   },
+  'persamaan-termokimia-dan-kondisi-standar': {
+    persamaan: `const pilih = async (a, b) => { $$('.segmen')[a].children[b].click(); await tunggu(700); }; await pilih(0, 0); await harap('−46 kJ', 'separuh'); await pilih(0, 3); await harap('−276 kJ', 'besar'); await pilih(0, 2); await pilih(1, 1); await harap('+184 kJ', 'balik');`,
+  },
 };
