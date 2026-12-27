@@ -124,8 +124,9 @@
     // badannya 100 m³, jadi gaya apung terbesarnya 1.025.000 N. Dengan tangki kosong beratnya 922.500 N, dan setiap 1% isi tangki menambah 2.050 N: seimbang tepat di 50%
     // z = kedalaman (m), 0 saat badannya tepat tercelup seluruhnya dan negatif saat punggungnya di atas air. Di gambar 1 m = 1,2 satuan, permukaan air di y = 40
     const FMAKS = 1025e3, DASAR = 190, X = 196, U = 1.5, TERAPUNG = -6.4, PN = 360 / 1127500, LAUT = 'paint-order="stroke" stroke="#06315e" stroke-width="3.6" stroke-linejoin="round" fill="#fff"', r = acak(23), jejak = {};
-    let p = 0, z = TERAPUNG, v = 0, putar = 0, lama = 0, tabung = 0, mulaiCoba = false, dalamDulu = 0, keadaan = ''; let butir = [];
-    const berat = () => 922500 + 2050 * p, Y = m => 40 + 1.2 * m, tengah = () => 40 + 1.2 * z + 13 * U * (1 - jepit(0, z / 60, 1));
+    let p = 0, z = TERAPUNG, v = 0, putar = 0, lama = 0, tabung = 0, mulaiCoba = false, dalamDulu = 0, keadaan = '', henti = 0; let butir = [];
+    const berat = () => 922500 + 2050 * p, akhir = () => Math.round(z + v * berat() / 4e5), Y = m => 40 + 1.2 * m, tengah = () => 40 + 1.2 * z + 13 * U * (1 - jepit(0, z / 60, 1));
+    // akhir(): kedalaman tempat kapalnya berhenti kalau dibiarkan. Dicatat di henti saat mulai melayang, supaya angka di gambar dan di kabar selalu sama
     // badan yang menyembul dianggap tutup bola: bagian t dari tingginya di atas air
     const apung = () => { const t = jepit(0, -z * 1.2 / (26 * U), 1); return FMAKS * (1 - t * t * (3 - 2 * t)); };
     const s = bidang(isi, 367, 'Kapal selam di laut yang dalamnya 200 meter. Di bawahnya ada batang berat dan batang gaya apung.');
@@ -136,7 +137,7 @@
     const k = kendali(isi), gT = geser(k, 'Isi tangki dengan air laut', [0, 100, 5, 0], q => q + '%', () => { mulaiCoba = true; mulai(); }), kata = kabar(isi);
     // gelembung (0) keluar dari puncak tangki saat diisi, semburan air (1) keluar dari bawahnya saat dikosongkan; x, y dalam satuan gambar
     const lukisButir = () => { gButir.innerHTML = butir.map(b => b.j ? `<path d="M${n1(b.x)} ${n1(b.y)}v${n1(7 * b.b)}" stroke="#d5f2ff" stroke-width="${n1(1.6 * b.b)}" stroke-linecap="round" opacity="${(.85 * (1 - b.t / .55)).toFixed(2)}"/>` : `<circle cx="${n1(b.x + 2.2 * Math.sin(b.t * 9 + b.a))}" cy="${n1(b.y)}" r="${n1(b.b)}" fill="#fff" fill-opacity=".4" stroke="#fff" stroke-width=".8"/>`).join(''); };
-    const lukis = () => { const yc = tengah(), W = berat(), Fa = apung(), beda = W - Fa, m = Math.max(0, Math.round(z));
+    const lukis = () => { const yc = tengah(), W = berat(), Fa = apung(), beda = W - Fa, m = keadaan === 'layang' ? henti : Math.max(0, Math.round(z));
       atur(kapal, {transform: `translate(${X - 60 * U} ${n1(yc - 36 * U)}) scale(${U})`}); atur(sorot, {opacity: (.8 * mulus(jepit(0, (z - 25) / 70, 1))).toFixed(2)});
       const h = 13.2 * p / 100; tangki.innerHTML = p < .5 ? '' : [31, 71].map(x => `<rect x="${x}" y="${(43.4 - h).toFixed(2)}" width="18.4" height="${h.toFixed(2)}" fill="#46b8ea"/><path d="M${x} ${(43.4 - h).toFixed(2)}h18.4" stroke="#d8f4ff" stroke-width="1"/>`).join('');
       // panah ungu di badannya: selisih berat dan gaya apung. Panah hijau di bawah angka kedalamannya: kecepatan
@@ -145,7 +146,7 @@
         (mulaiCoba && Math.abs(beda) > 1500 && z < DASAR && (z > .5 || p > 50) ? panahTepi(X, y0, X, y1, 'var(--w-r)', 6) + `<text x="${X + 13}" y="${n1(turun ? y1 + 1 : y1 + 11)}" ${LAUT} font-size="15" font-weight="700">selisih ${tulis(Math.round(Math.abs(beda) / 500) * 500)} N</text>` : '') +
         (Math.abs(v) > .15 && z > 1 && z < DASAR ? (v > 0 ? panahTepi(72, yd + 6, 72, yd + 6 + Lv, 'var(--w-s)', 5) : panahTepi(72, yd + 6 + Lv, 72, yd + 6, 'var(--w-s)', 5)) + `<text x="83" y="${n1(yd + 20)}" ${LAUT} font-size="15" font-weight="700">${v > 0 ? 'turun' : 'naik'}</text>` : '');
       const satu = (y, F, w, t, nama) => `<rect y="${y}" width="360" height="26" rx="7" fill="var(--surface-2)"/>` + (mulaiCoba ? `<rect y="${y}" width="${n1(F * PN)}" height="26" rx="7" fill="${w}"/>` : '') + `<text x="12" y="${y + 18.5}" font-size="16" font-weight="700" fill="${mulaiCoba ? t : 'var(--muted)'}">${nama} <tspan font-weight="800">${mulaiCoba ? tulis(Math.round(F / 500) * 500) + ' N' : '?'}</tspan></text>`;
-      const kecil = Math.min(W, Fa) * PN, yk = W < Fa ? 308 : 340; batang.innerHTML = satu(308, W, 'var(--w-d)', 'var(--surface)', 'berat') + satu(340, Fa, 'var(--w-j)', '#1f1300', 'gaya apung') + (mulaiCoba && Math.abs(beda) * PN > 1.5 ? `<rect x="${n1(kecil + 1.5)}" y="${yk}" width="${n1(Math.abs(beda) * PN - 1.5)}" height="26" rx="4" fill="var(--w-r)"/>` : ''); };
+      const kecil = Math.min(W, Fa) * PN, yk = W < Fa ? 308 : 340; batang.innerHTML = satu(308, W, 'var(--w-d)', 'var(--surface)', 'berat') + satu(340, Math.abs(beda) < 600 ? W : Fa, 'var(--w-j)', '#1f1300', 'gaya apung') + (mulaiCoba && Math.abs(beda) * PN > 1.5 ? `<rect x="${n1(kecil + 1.5)}" y="${yk}" width="${n1(Math.abs(beda) * PN - 1.5)}" height="26" rx="4" fill="var(--w-r)"/>` : ''); };
     const pesan = {
       awal: () => ['Tangkinya masih kosong, jadi kapal selamnya terapung. Isi tangkinya sedikit demi sedikit, lalu perhatikan badannya dan kedua batangnya.'],
       terapung: () => ['<b>Masih terapung.</b> Beratnya bertambah, dan badannya tercelup lebih dalam. Air yang terdesak ikut bertambah, sampai gaya apungnya sama lagi dengan beratnya.'],
@@ -153,13 +154,14 @@
       turun: () => ['<b>Beratnya lebih besar daripada gaya apungnya, jadi kapalnya turun.</b> Makin dalam pun gaya apungnya tetap, karena air yang terdesak tidak bertambah.'],
       naik: () => ['<b>Air tangkinya didorong keluar, jadi beratnya berkurang.</b> Gaya apungnya sekarang lebih besar daripada beratnya, dan kapalnya naik.'],
       dasar: () => ['<b>Kapalnya sampai di dasar laut.</b> Beratnya masih lebih besar daripada gaya apungnya, dan selisihnya ditahan dasar laut. Kurangi isi tangkinya supaya naik lagi.', 'no'],
-      layang: () => [`<b>Melayang di ${utuh(Math.round(z) + ' m')}.</b> Beratnya sama dengan gaya apungnya, jadi kapalnya tidak naik dan tidak turun. ${z < 80 || z > 120 ? 'Sekarang coba di antara kedua garis putus-putus.' : 'Massa jenis rata-ratanya sekarang sama dengan air laut.'}`, z < 80 || z > 120 ? '' : 'ok'],
+      layang: () => { const luar = henti < 80 || henti > 120; return [`<b>Melayang di ${utuh(henti + ' m')}.</b> Beratnya sama dengan gaya apungnya, jadi kapalnya tidak naik dan tidak turun. ${luar ? 'Sekarang coba di antara kedua garis putus-putus.' : 'Massa jenis rata-ratanya sekarang sama dengan air laut.'}`, luar ? '' : 'ok']; },
       tiba: () => ['<b>Kembali ke permukaan.</b> Sebagian badannya keluar dari air, jadi gaya apungnya berkurang sampai sama lagi dengan beratnya.', 'ok']};
     // keadaannya dilaporkan hanya saat berganti, karena kapalnya bergerak terus
     const nilai = () => { const beda = berat() - FMAKS, pas = Math.abs(beda) < 60, tenang = Math.abs(v) < .06; dalamDulu = Math.max(dalamDulu, z); let baru = keadaan;
       if(!mulaiCoba) baru = 'awal'; else if(z >= DASAR && beda > 0) baru = 'dasar'; else if(z > 3){ if(pas){ if(tenang) baru = 'layang'; } else baru = beda > 0 ? 'turun' : 'naik'; } else if(beda > 60) baru = 'turun'; else if(tenang && p === gT.v){ baru = dalamDulu > 20 ? 'tiba' : pas ? 'pas' : 'terapung'; }
+      if(baru === 'layang' && keadaan !== 'layang') henti = akhir();
       let lapori = baru !== keadaan; const tanda1 = (n, ya) => { if(ya && !jejak[n]) jejak[n] = lapori = true; };
-      tanda1('turun', z > 80); tanda1('melayang', baru === 'layang' && z >= 80 && z <= 120); tanda1('naik', jejak.melayang && baru === 'tiba');
+      tanda1('turun', z > 80); tanda1('melayang', baru === 'layang' && henti >= 80 && henti <= 120); tanda1('naik', jejak.melayang && baru === 'tiba');
       if(baru !== keadaan){ if(baru === 'terapung' || baru === 'pas') dalamDulu = 0; keadaan = baru; kata(...pesan[baru]()); } if(lapori) lapor(isi, {...jejak}); };
     const detak = kini => { if(!isi.isConnected){ putar = 0; return; } const dt = Math.min(.05, Math.max(0, kini - lama) / 1000), tuju = gT.v, dp = jepit(-15 * dt, tuju - p, 15 * dt), yc = tengah(); lama = kini; p = Math.abs(tuju - p) <= 15 * dt ? tuju : p + dp;
       // waktunya dipercepat 12 kali; hambatan airnya 4.100 v|v| + 40.000 v
@@ -171,4 +173,71 @@
     lukis(); nilai();
   });
   misi('kapal', {turun: k => k.turun, melayang: k => k.melayang, naik: k => k.naik});
+
+  /* ---------- 4. gunung: botol dan bungkus keripik yang ditutup rapat, lalu dibawa naik atau turun gunung ---------- */
+  buat('gunung', isi => {
+    // tekanan udara di atmosfer baku menurut ketinggian (m). Udara yang terkurung mengikuti tekanan x volume = tetap, tetapi botolnya tidak bisa melar dan bungkusnya paling banyak 130%
+    const TEKAN = h => 101325 * (1 - 2.25577e-5 * h) ** 5.25588, Pa = P => tulis(Math.round(P / 100) * 100) + ' Pa', JALAN = [[40, 222], [130, 193], [215, 164], [285, 135], [235, 106], [300, 77], [265, 48]], CX = 92, CY = 82, CR = 70;
+    // isi: volume di setiap gambar. sisi: tepi kiri dan kanan bendanya di gambar 1 sampai 5, pada tiga ketinggian
+    const BENDA = [{n: 'botol', V0: 600, maks: 1, isi: [1, .92, .85, .77, .69], sisi: [[52, [29, 70.5], [31, 70.5], [32, 70], [32.5, 70], [32.5, 70]], [76, [28.5, 71], [31.5, 71], [33.5, 71], [35, 69.5], [35, 69.5]], [108, [28.5, 71], [30, 71.5], [30.5, 71.5], [30.5, 71.5], [31, 71.5]]]},
+      {n: 'bungkus', V0: 500, maks: 1.3, isi: [.7, .85, 1, 1.15, 1.3], sisi: [[44, [23.5, 75], [24, 74.5], [23.5, 75], [22, 77.5], [19.5, 80.5]], [76, [24, 76], [24.5, 76], [23.5, 76.5], [21.5, 78], [19, 81]], [108, [24, 75], [24.5, 74.5], [24, 74.5], [23, 76], [21, 78.5]]]}];
+    const asal = [null, null], V = [1, 1], pernah = [false, false], jejak = {}, r = acak(41); let b = 0, h = 0, hadap = 1, jam = 0, lama = 0, putar = 0, berjalan = false, geserAwal = 0;
+    const seimbang = i => asal[i] == null ? 1 : Math.min(BENDA[i].maks, TEKAN(asal[i]) / TEKAN(h)), dalam = i => asal[i] == null ? TEKAN(h) : TEKAN(asal[i]) / V[i];
+    // letak di jalan: lengkung Catmull-Rom lewat titik setiap 500 m, sama dengan adegannya
+    const letak = m => { const i = Math.min(5, Math.floor(m / 500)), t = m / 500 - i, q = k => JALAN[k] || (k < 0 ? [2 * JALAN[0][0] - JALAN[1][0], 2 * JALAN[0][1] - JALAN[1][1]] : [2 * JALAN[6][0] - JALAN[5][0], 2 * JALAN[6][1] - JALAN[5][1]]), [A, B, C, D] = [q(i - 1), q(i), q(i + 1), q(i + 2)]; return [0, 1].map(j => .5 * (2 * B[j] + (C[j] - A[j]) * t + (2 * A[j] - 5 * B[j] + 4 * C[j] - D[j]) * t * t + (3 * B[j] - A[j] - 3 * C[j] + D[j]) * t ** 3)); };
+    // titik udara: urutannya diacak merata, jadi berapa pun yang tampak tetap tersebar rata
+    const sebar = (n, ambil) => { const T = []; while(T.length < n){ let baik, jauh = -1; for(let k = 0; k < 14; k++){ const q = ambil(), d = Math.min(1e9, ...T.map(p => Math.hypot(p[2] - q[2], p[3] - q[3]))); if(d > jauh){ jauh = d; baik = q; } } T.push(baik); } return T; };
+    const LUAR = sebar(64, () => { let x, y; do { x = CX - CR + 2 * CR * r(); y = CY - CR + 2 * CR * r(); } while(Math.hypot(x - CX, y - CY) > CR - 4 || Math.abs(x - CX) < 34); return [x, y, x, y]; }), DALAM = [[42, 28, 45], [52, 40, 28]].map(([w, n, y0]) => sebar(n, () => { const u = r(), y = y0 + (124 - y0) * r(); return [u, y, u * w, y]; }));
+    const tB = pilihan(isi, 'Benda', ['Botol', 'Bungkus keripik'], i => { b = i; tB(i); mulai(); if(!putar) segar(); }), s = bidang(isi, 318, 'Gunung di tepi pantai dengan jalan sampai ketinggian 3.000 meter. Kaca pembesar memperlihatkan benda yang dibawa. Di bawahnya ada batang tekanan udara luar dan udara di dalam benda itu.'); s.style.marginTop = '10px';
+    const SKALA = 'paint-order="stroke" stroke="#173a5c" stroke-width="3.6" stroke-linejoin="round" fill="#fff"', tinta = 'fill="#0a0f2c"';
+    s.innerHTML = `<defs><clipPath id="gn-foto"><rect width="360" height="250" rx="14"/></clipPath><clipPath id="gn-kaca"><circle cx="${CX}" cy="${CY}" r="${CR}"/></clipPath><radialGradient id="gn-udara"><stop offset=".4" stop-color="#fbfdff"/><stop offset="1" stop-color="#d7e8f8"/></radialGradient></defs><g clip-path="url(#gn-foto)">${gambar('gunung', 360, 250)}
+      ${[0, 1000, 2000, 3000].map(m => `<path d="M352 ${222 - .058 * m}h8" stroke="#fff" stroke-width="2.4"/><text x="349" y="${220.5 - .058 * m}" ${SKALA} font-size="15" font-weight="700" text-anchor="end">${tulis(m)} m</text>`).join('')}<g data-g="sorot"></g><g data-g="orang">${[0, 1, 2, 3].map(i => `<g data-o="${i}">${potong('pendaki', 160, 40, 40 * i, 0, 40, 40, -20, -36)}</g>`).join('')}</g>
+      <g clip-path="url(#gn-kaca)"><circle cx="${CX}" cy="${CY}" r="${CR}" fill="url(#gn-udara)"/><g data-g="luar"></g>${[0, 1].map(j => `<g data-b="${j}">${[0, 1, 2, 3, 4, 5].map(i => `<g data-k="${i}">${potong('botol-keripik', 600, 280, 100 * i, 140 * j, 100, 140, CX - 50, CY - 70)}</g>`).join('')}</g>`).join('')}<g data-g="dalam"></g></g><g data-g="panah"></g><circle cx="${CX}" cy="${CY}" r="${CR + 1.5}" fill="none" stroke="#fff" stroke-width="5"/><circle cx="${CX}" cy="${CY}" r="${CR + 4}" fill="none" stroke="#2c4f8c" stroke-width="1.6" opacity=".7"/>
+      <rect x="${CX - 60}" y="147" width="120" height="25" rx="12.5" fill="#fff" stroke="#2c4f8c" stroke-width="1.4"/><rect x="159" y="7" width="91" height="41" rx="10" fill="#fff" opacity=".93"/><text x="204.5" y="23" font-size="15" font-weight="600" text-anchor="middle" fill="#46506e">barometer</text><g data-g="angka"></g></g><circle data-g="pegangan" r="25" fill="#000" fill-opacity="0"/><g data-g="batang"></g>`;
+    const G = k => s.querySelector(`[data-g="${k}"]`), [sorot, orang, luar, titik, panah, angka, pegangan, batang] = ['sorot', 'orang', 'luar', 'dalam', 'panah', 'angka', 'pegangan', 'batang'].map(G), gO = [...s.querySelectorAll('[data-o]')], gB = [...s.querySelectorAll('[data-b]')], gK = gB.map(e => [...e.querySelectorAll('[data-k]')]);
+    const k = kendali(isi), gH = geser(k, 'Ketinggian', [0, 3000, 100, 0], v => tulis(v) + ' m', () => mulai()), [bTutup] = deret(isi, ['Tutup rapat'], () => asal[b] == null ? tutup() : buka()), kata = kabar(isi);
+    pegang(s, pegangan, (x, y) => { const m = jepit(0, Math.round((222 - (y - geserAwal)) / 5.8), 30) * 100; if(m !== gH.v){ gH.v = m; mulai(); } }, (x, y) => { geserAwal = y - letak(h)[1]; });
+
+    const lukis = () => { const [x, y] = letak(h), u = 1.12 - .2 * h / 3000, P = TEKAN(h), Pd = dalam(b), q = BENDA[b], v = V[b], warna = asal[b] == null ? '#4a86d8' : '#e07b00';
+      atur(orang, {transform: `translate(${n1(x)} ${n1(y + 1)}) scale(${(u * hadap).toFixed(3)} ${u.toFixed(3)})`}); atur(pegangan, {cx: n1(x), cy: n1(y - 14)}); const sikap = berjalan ? Math.floor(jam * 9) % 4 : 0; gO.forEach((e, i) => atur(e, {display: i === sikap ? 'inline' : 'none'}));
+      // kaca pembesarnya menyorot ransel tempat botol dan bungkusnya disimpan
+      const kx = x - 4.5 * u * hadap, ky = y - 16.5 * u, kr = 8.5 * u, d = Math.hypot(CX - kx, CY - ky), a = Math.atan2(CY - ky, CX - kx), g = Math.acos((kr - CR) / d), T = [a + g, a - g].map(w => [kx + kr * Math.cos(w), ky + kr * Math.sin(w), CX + CR * Math.cos(w), CY + CR * Math.sin(w)].map(n1));
+      sorot.innerHTML = `<path d="M${T[0][0]} ${T[0][1]}L${T[0][2]} ${T[0][3]}L${T[1][2]} ${T[1][3]}L${T[1][0]} ${T[1][1]}Z" fill="#fff" opacity=".26"/><path d="M${T[0][0]} ${T[0][1]}L${T[0][2]} ${T[0][3]}M${T[1][0]} ${T[1][1]}L${T[1][2]} ${T[1][3]}" stroke="#fff" stroke-width="1.6" opacity=".9"/><circle cx="${n1(kx)}" cy="${n1(ky)}" r="${n1(kr)}" fill="#fff" fill-opacity=".3" stroke="#fff" stroke-width="1.8"/>`;
+      // gambar bendanya: botol memakai gambar yang volumenya terdekat, bungkusnya dipadukan dari dua gambar yang mengapitnya
+      let e = 0, campur = 0; if(b){ while(e < 3 && v > q.isi[e + 1]) e++; campur = jepit(0, (v - q.isi[e]) / (q.isi[e + 1] - q.isi[e]), 1); } else e = q.isi.reduce((m, w, i) => Math.abs(w - v) < Math.abs(q.isi[m] - v) ? i : m, 0);
+      gB.forEach((w, j) => atur(w, {display: j === b ? 'inline' : 'none'})); gK[b].forEach((w, i) => { const tampak = asal[b] == null ? i === 0 : i === e + 1 || (campur > .02 && i === e + 2); atur(w, {display: tampak ? 'inline' : 'none', opacity: asal[b] != null && i === e + 2 ? campur.toFixed(2) : 1}); });
+      const sisi = q.sisi.map(([t, ...S]) => { const [A, B] = [S[asal[b] == null ? (b ? 2 : 0) : e], S[Math.min(4, e + 1)]], c = asal[b] == null ? 0 : campur; return [t, A[0] + (B[0] - A[0]) * c, A[1] + (B[1] - A[1]) * c]; });
+      const tepi = t => { const j = t <= sisi[1][0] ? 0 : 1, [A, B] = [sisi[j], sisi[j + 1]], c = jepit(0, (t - A[0]) / (B[0] - A[0]), 1); return [A[1] + (B[1] - A[1]) * c, A[2] + (B[2] - A[2]) * c]; }, goyang = (i, w) => berjalan && GERAK ? 1.3 * Math.sin(jam * 7 + i * w) : 0;
+      luar.innerHTML = `<g fill="#4a86d8">${LUAR.slice(0, Math.round(64 * P / 101325)).map(([X, Y], i) => `<circle cx="${n1(X + goyang(i, 2.1))}" cy="${n1(Y + goyang(i, 3.7))}" r="1.5"/>`).join('')}</g>`;
+      titik.innerHTML = `<g fill="${warna}" stroke="#fff" stroke-width=".5">${DALAM[b].slice(0, Math.round(DALAM[b].length * TEKAN(asal[b] ?? h) / 101325)).map(([w, Y], i) => { const [l, m] = tepi(Y); return `<circle cx="${n1(CX - 50 + l + 5 + (m - l - 10) * w + goyang(i, 1.7))}" cy="${n1(CY - 70 + Y + goyang(i, 2.9))}" r="1.7"/>`; }).join('')}</g>`;
+      // panah kecil tegak lurus dinding di dua ketinggian: 101.300 Pa = 16 satuan
+      const L1 = 16 * P / 101325, L2 = 16 * Pd / 101325, pn = (x1, x2, yy, w) => { const m = x2 > x1 ? 1 : -1, B = x2 - 6.5 * m, D = `M${n1(x1)} ${yy}H${n1(B)}`, K = `M${n1(x2)} ${yy}L${n1(B)} ${yy - 4.6}V${yy + 4.6}Z`; return `<path d="${D}" stroke="#fff" stroke-width="5.4"/><path d="${K}" fill="#fff" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/><path d="${D}" stroke="${w}" stroke-width="2.8"/><path d="${K}" fill="${w}"/>`; };
+      panah.innerHTML = [sisi[0], sisi[2]].map(([t, l, m]) => { const yy = CY - 70 + t, x1 = CX - 50 + l, x2 = CX - 50 + m; return pn(x1 - 2 - L1, x1 - 2, yy, '#2447f9') + pn(x2 + 2 + L1, x2 + 2, yy, '#2447f9') + pn(x1 + 2.5 + L2, x1 + 2.5, yy, '#d26a00') + pn(x2 - 2.5 - L2, x2 - 2.5, yy, '#d26a00'); }).join('');
+      angka.innerHTML = teks(CX, 165, `udara ${Math.round(v * q.V0)} mL`, `font-size="16" font-weight="800" ${tinta}`) + teks(204.5, 41, tulis(P / 1333.22, 1) + ' cmHg', `font-size="16" font-weight="800" ${tinta}`);
+      const satu = (yy, F, w, t, nama) => `<rect y="${yy}" width="360" height="26" rx="7" fill="var(--surface-2)"/><rect y="${yy}" width="${n1(360 * F / 101325)}" height="26" rx="7" fill="${w}"/><text x="12" y="${yy + 18.5}" font-size="16" font-weight="700" fill="${t}">${nama} <tspan font-weight="800">${Pa(F)}</tspan></text>`;
+      batang.innerHTML = satu(258, P, 'var(--w-d)', 'var(--surface)', 'udara luar') + satu(290, Pd, 'var(--w-j)', '#1f1300', 'udara di dalam'); };
+    const di = m => m ? `di ${utuh(tulis(m) + ' m')}` : 'di pantai', mL = i => utuh(Math.round(V[i] * BENDA[i].V0) + ' mL'), N = P => utuh(tulis(Math.round(P / 100)) + ' N');
+    const pesan = () => { const a = asal[b], v = V[b], P = TEKAN(h), Pd = dalam(b), B = b ? 'Bungkusnya' : 'Botolnya', c = B.toLowerCase();
+      if(a == null) return [h || jejak.pindah ? `Selama ${c} terbuka, udara bebas keluar masuk. Dorongan dari dalam dan dari luar selalu sama kuat, jadi bentuknya tidak berubah.` : `${B} ${b ? 'masih' : 'kosong dan'} terbuka, jadi udara bebas keluar masuk. Tutup rapat di sini, atau naik dulu ke ketinggian lain.`];
+      if(!b && v < .98) return [`<b>Udara luar meremas botolnya.</b> Setiap ${utuh('100 cm²')} dindingnya ditekan dengan gaya ${N(P)}, sedangkan udara dari ${utuh(tulis(a) + ' m')} hanya sanggup menahan ${N(TEKAN(a))}. Dindingnya masuk sampai udara di dalamnya termampat menjadi ${mL(0)}.`, 'ok'];
+      if(!b && Pd > P * 1.012) return [`<b>Botolnya mengeras.</b> Udara di dalamnya mendorong lebih kuat daripada udara luar, tetapi plastiknya hampir tidak bisa melar. Volumenya tetap ${mL(0)}.`, 'ok'];
+      if(!b && pernah[0]) return [`<b>Bentuknya pulih tanpa dibuka.</b> Di sini udara luarnya sama lemahnya dengan udara yang terkurung di dalam, jadi tidak ada lagi yang meremas botolnya.`, 'ok'];
+      if(b && v >= 1.27) return [`<b>Bungkusnya kencang.</b> Udara luar di sini jauh lebih lemah daripada udara yang kamu kurung ${di(a)}. Udara di dalamnya mendesak bungkusnya ke luar dan memuai menjadi ${mL(1)}.`, 'ok'];
+      if(b && v > 1.02) return [`<b>Bungkusnya menggembung.</b> Udara luarnya melemah, jadi udara di dalamnya mendesak bungkusnya ke luar. Volumenya sekarang ${mL(1)}.`, 'ok'];
+      if(b && v < .98) return [`<b>Bungkusnya mengempis.</b> Udara luar di sini lebih kuat daripada udara yang kamu kurung ${di(a)}, jadi bungkusnya terdorong ke dalam. Volumenya tinggal ${mL(1)}.`, 'ok'];
+      return [h === a ? `Kamu ada di ketinggian tempat ${c} ditutup. Dorongan dari dalam dan dari luar sama kuat.` : `Baru berpindah ${utuh(tulis(Math.abs(h - a)) + ' m')} dari tempat ${c} ditutup. Tekanan udaranya hampir tidak berubah, jadi bentuknya juga belum terlihat berubah. Pergilah lebih jauh.`]; };
+    const segar = khusus => { berjalan = false; lukis(); bTutup.disabled = false; bTutup.textContent = asal[b] == null ? 'Tutup rapat' : b ? 'Buka bungkusnya' : 'Buka tutupnya'; if(h) jejak.pindah = true; const a = asal[b];
+      if(a != null && !b){ if(V[0] < .9) pernah[0] = true; if(a >= 2000 && !h) jejak.penyok = true; if(pernah[0] && V[0] >= .98) jejak.pulih = true; } if(a != null && b && a <= 100 && V[1] >= 1.27) jejak.kembung = true; kata(...(khusus || pesan())); lapor(isi, {...jejak}); };
+    const detak = kini => { if(!isi.isConnected){ putar = 0; return; } const dt = Math.min(.05, Math.max(0, kini - lama) / 1000), tuju = gH.v, dh = GERAK ? jepit(-1400 * dt, tuju - h, 1400 * dt) : tuju - h; lama = kini; jam += dt; berjalan = !!dh;
+      if(dh){ const x = letak(h)[0]; h = Math.abs(tuju - h) < 1 ? tuju : h + dh; const dx = letak(h)[0] - x; if(Math.abs(dx) > .02) hadap = dx > 0 ? 1 : -1; }
+      // dindingnya menyusul sedikit terlambat, jadi terlihat dorongan mana yang sedang menang
+      let tenang = h === tuju; BENDA.forEach((q, i) => { const e = seimbang(i); V[i] += (e - V[i]) * (GERAK ? 1 - Math.exp(-dt / (asal[i] == null ? .14 : .5)) : 1); if(h === tuju && Math.abs(e - V[i]) < .003) V[i] = e; if(V[i] !== e) tenang = false; });
+      if(tenang){ putar = 0; const c = tunda; tunda = null; segar(c); } else { lukis(); putar = requestAnimationFrame(detak); } };
+    let tunda = null;
+    const mulai = () => { if(!putar && (h !== gH.v || BENDA.some((q, i) => V[i] !== seimbang(i)))){ bTutup.disabled = true; tunda = null; lama = performance.now(); putar = requestAnimationFrame(detak); } };
+    const tutup = () => { asal[b] = h; pernah[b] = false; const P = Pa(TEKAN(h)); segar([`<b>Ditutup rapat ${di(h)}.</b> Udara bertekanan ${utuh(P)} terkurung di dalamnya. Sekarang bawa ${b ? 'bungkusnya' : 'botolnya'} ke ketinggian lain.`]); };
+    const buka = () => { const beda = dalam(b) / TEKAN(h), lalu = V[b]; asal[b] = null; pernah[b] = false; const t = lalu < .98 ? [`<b>Dibuka.</b> Udara luar menyerbu masuk sampai dorongan dari dalam dan dari luar sama kuat. Bentuknya kembali seperti semula.`] : beda > 1.012 || lalu > 1.02 ? [`<b>Dibuka.</b> Udara di dalamnya mendesis ke luar sampai dorongan dari dalam dan dari luar sama kuat.`] : [`Dibuka. Sekarang udara bebas keluar masuk lagi.`]; if(V[b] === 1) return segar(t); mulai(); tunda = t; };
+    tB(0); segar();
+  });
+  misi('gunung', {penyok: k => k.penyok, kembung: k => k.kembung, pulih: k => k.pulih});
 })();

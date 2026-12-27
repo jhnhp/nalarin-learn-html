@@ -1257,8 +1257,8 @@ def p8_tiga_benda():
     o = bola(3, (X(290), 0, 0), mat('batu tenggelam', '#c2bdb4', .8, benjol=.5, frek=7, jarak=.06, ragam=.5, gelap='#8d8983', frek2=1.6, pijar=.10), (1, .9, .7), 96, (.2, .4, 1.0), .16, .9); _pasang(o, X(266), X(314), Z(155), Z(121)); tanpa_bayang(o)
     _lab(); kamera_datar(36, M, (0, -2.1 * sin(rad(M)), -2.1 * cos(rad(M)))); return dict(tembus=True)
 def _bungkus(x, z, f, terbuka=False, putar=rad(-48)):
-    """Bungkus keripik jingga-perak selebar 7,6 dan setinggi 12 satuan, berpusat di (x, z) dan diputar supaya tebalnya terlihat. f = isi udaranya: 0,7 kempis sampai 1,3 kencang seperti bantal."""
-    B, T = 7.6, 11.2; g = max(0, min(1, (f - .7) / .6)); D = .40 + 2.45 * g ** 1.15; ln = 1 - .12 * g; tg = 1 - .06 * g; pr, ks, kn, kr = '#b9c3d6', '#f27a1a', '#ffd23f', '#f8d98a'; tp = '#a9621a'
+    """Bungkus keripik hijau-perak selebar 7,6 dan setinggi 12 satuan, berpusat di (x, z) dan diputar supaya tebalnya terlihat. f = isi udaranya: 0,7 kempis sampai 1,3 kencang seperti bantal."""
+    B, T = 7.6, 11.2; g = max(0, min(1, (f - .7) / .6)); D = .40 + 2.45 * g ** 1.15; ln = 1 - .12 * g; tg = 1 - .06 * g; pr, ks, kn, kr = '#b9c3d6', '#159a55', '#ffd23f', '#f8d98a'; tp = '#a9621a'
     kf = _warna_titik('foil bungkus', .30, .30, .6); sg = mat('segel foil', '#c3ccdc', .28, logam=.8); dl = mat('dalam foil', '#c9d1de', .3, logam=.75)
     R = Matrix.Rotation(putar, 3, 'Z'); O = V((x, 0, z))
     def titik(i, j, s):
@@ -1270,7 +1270,7 @@ def _bungkus(x, z, f, terbuka=False, putar=rad(-48)):
         return O + R @ V((X_, -s * (y + layu + lipit - kerut), Z_))
     nx, ny = 150, 220
     def corak(i, j, belakang):
-        """Warna muka bungkus: jingga dengan dua gelombang kuning, tiga keping keripik, dan pita perak di kedua ujungnya."""
+        """Warna muka bungkus: hijau dengan dua gelombang kuning, tiga keping keripik, dan pita perak di kedua ujungnya."""
         a, b = (i - .5) * B, (j - .5) * T; t = lambda d, l=.035: max(0, min(1, .5 - d / (2 * l))); L = [(ks, 1)]
         for q, h in ((.80, 0), (.19, 2)): L.append((kn, t(abs(b - (q - .5 + .03 * sin(i * 6.3 + h)) * T) - .24)))
         for cx, cz, r1, r2, s in () if belakang else ((.40, -.70, 1.70, 1.24, .5), (2.28, -.22, 1.52, 1.18, -.45), (1.35, 1.16, 1.66, 1.14, .1)):
@@ -1294,6 +1294,23 @@ def p8_botol_keripik():
     for i, v in enumerate((1, 1, .92, .85, .77, .69)): _botol_penyok((X(50 + 100 * i), 0, Z(135)), s=2.6, isi=v, tutup=i > 0)
     for i, v in enumerate((.74, .70, .85, 1.0, 1.15, 1.30)): _bungkus(X(50 + 100 * i), Z(210), v, i == 0)
     _pantul((16, .1, 170), (-80, -66, 0), '#ffffff', 2.6); _lab(); kamera_datar(60, 2); return dict(tembus=True)
+def _topi_rimba(u, w='#f6dfa6', pita='#b9552e'):
+    m = mat('topi rimba', w, .85, benjol=.3, frek=26, jarak=.02); bubut([(1.04 * u, -.02 * u), (1.06 * u, .02 * u), (.70 * u, .16 * u), (.66 * u, .22 * u), (.60 * u, .62 * u), (.44 * u, .76 * u), (0, .80 * u)], m, (-.05 * u, 0, .16 * u), sudut=0, rot=(0, .06, 0)); bubut([(.685 * u, .20 * u), (.70 * u, .22 * u), (.675 * u, .38 * u), (.655 * u, .38 * u)], mat('pita rimba', pita, .8), (-.05 * u, 0, .16 * u), sudut=0, rot=(0, .06, 0))
+def _pendaki(x, langkah):
+    """Siswa beransel yang berjalan ke kanan sambil sedikit menghadap kamera; telapaknya di z = 0. langkah 0 sampai 3: empat sikap satu putaran langkah kaki."""
+    h = -.42; F, L = V((cos(h), sin(h), 0)), V((-sin(h), cos(h), 0)); O = V((x, 0, 0)); at = lambda a, b, z: O + F * a + L * b + V((0, 0, z)); kn, kr, pg, ay = [((.40, .02), (-.42, .10), 1.19, -.34), ((.02, 0), (-.16, .30), 1.27, -.05), ((-.42, .10), (.40, .02), 1.19, .34), ((-.16, .30), (.02, 0), 1.27, .05)][langkah]
+    H = at(0, 0, pg); N = at(.10, 0, pg + .86); _boneka(H, N, [at(.30 + ay * .5, -.36, pg + .28), at(.16 - ay, .40, pg + .10)], [at(kn[0], -.13, kn[1]), at(kr[0], .13, kr[1])], h, tunduk=.02, baju='#f0402c', celana='#31406b', kulit='#b97d54', sepatu='#ffd34a', topi=_topi_rimba)
+    # ransel di punggung, talinya di bahu, dan tongkat di tangan kanan
+    b, t = mat('ransel biru', '#2468e8', .7, benjol=.25, frek=20), mat('ransel tua', '#173f96', .75); r = (0, .11, h); c = at(-.44, 0, pg + .50); kubus((.46, .66, .86), c, b, .16, r, 4); kubus((.50, .70, .22), c + V((0, 0, .38)), t, .10, r, 3); kubus((.16, .46, .36), c - F * .26 - V((0, 0, .14)), t, .07, r, 3)
+    for q in (-1, 1): pipa([at(-.24, q * .19, pg + .80), at(-.02, q * .21, pg + .98), at(.20, q * .21, pg + .80), at(.20, q * .24, pg + .46), at(-.20, q * .26, pg + .26)], .045, t)
+    g = at(.30 + ay * .5, -.36, pg + .28); antara(g + V((0, 0, .16)) - F * .05, at(.42 + ay * .75, -.40, 0), .034, kayu('tongkat', '#e2b87a', '#9a6a35', .6, 'Z'))
+def p8_pendaki():
+    """Empat kotak 4 x 4 satuan (40 x 40 satuan SVG), miring 10: siswa beransel yang berjalan ke kanan, empat sikap untuk satu putaran langkah. Telapak kakinya di (20, 36) di dalam kotak, puncak topinya sekitar y = 7. Untuk berjalan ke kiri gambarnya dicerminkan."""
+    X, Z = _skala(160, 40, 10)
+    for i in range(4):
+        with Kumpul() as k: _pendaki(0, i)
+        induk(k.isi, (X(20 + 40 * i), 0, Z(36)), (0, 0, 0))
+    _lab(); matahari((.40, .60, -.70), 2.2, '#fff1d6', 2); kamera_datar(16, 10); return dict(tembus=True)
 def _baskom(x, y, w, r=2.75, h=1.75):
     """Baskom plastik berbibir; airnya nanti setinggi z = 1,38."""
     m = mat('baskom' + w, w, .32, lapis=.5, sss=.08); k = lambda q: r * (.70 + .30 * q ** .75)

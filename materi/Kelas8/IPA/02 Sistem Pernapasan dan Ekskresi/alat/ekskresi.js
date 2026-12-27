@@ -171,7 +171,7 @@
 
     /* ----- jalur cairan di dalam nefron, satuan gambar nefron-besar.webp (360 x 300) ----- */
     const BAGIAN = ['126,86 110,80 94,70', '94,70 78,63 63,46 43,38 26,51 32,71 55,78 68,94 53,110 29,109 19,127 36,141 62,133 84,122 103,129 110,147 110,172',
-      '110,172 110,200 110,230 111,260 117,280 131,288 146,280 152,260 152,225 152,190 155,164', '155,164 161,141 171,116 177,90 177,66 185,42 203,30 224,36 228,56 210,66 200,83 214,98 236,93 254,80 268,83 279,94', '279,94 280,130 280,190 280,250 280,300'];
+      '110,172 110,200 110,230 111,260 117,280 131,288 146,280 152,260 152,225 152,190 155,164', '155,164 161,141 171,116 177,90 177,66 185,42 203,30 224,36 228,56 210,66 200,83 214,98 236,93 254,80 270,84 284,95', '284,95 292,132 294,190 294,250 294,300'];
     const JALUR = lintas(BAGIAN.join(' ').split(/\s+/).filter((p, i, a) => !i || p !== a[i - 1]).join(' '));
     const UB = (() => { let a = 0; const u = [0]; BAGIAN.forEach(b => { a += lintas(b).panjang; u.push(a); }); return u.map(v => v / a); })();
     const ARTERIOL = lintas('147,0 150,14 160,38 162,53 150,61'), ARAH = u => { const [x1, y1] = JALUR(Math.max(0, u - .004)), [x2, y2] = JALUR(Math.min(1, u + .004)), L = Math.hypot(x2 - x1, y2 - y1) || 1; return [(y2 - y1) / L, -(x2 - x1) / L]; };
@@ -196,7 +196,8 @@
     let mode = -1, cu = 1, glu = true, maju = 0, tahap = 0, jejak = {}, henti = () => {}, jalan = false;
 
     /* ----- tampilan 1: tiga tahap di nefron ----- */
-    const WILAYAH = [['l', 130, 67, 46], ['k', 8, 34, 164, 262], ['k', 150, 12, 158, 286]], KAPSUL = [[106, 80], [99, 68], [104, 56], [116, 86], [121, 51]];
+    const garis = str => 'M' + str.trim().split(/\s+/).map(p => p.replace(',', ' ')).join('L');
+    const WILAYAH = [['l', 130, 67, 46], ['j', 27, 53, garis(BAGIAN[1] + ' ' + BAGIAN[2])], ['j', 165, 29, garis(BAGIAN[3] + ' ' + BAGIAN[4])]], KAPSUL = [[106, 80], [99, 68], [104, 56], [116, 86], [121, 51]];
     const butirGambar = (x, y, j, o = 1) => `<circle cx="${n1(x)}" cy="${n1(y)}" r="${j === 'air' ? 4.2 : 4.8}" fill="${j === 'air' ? TOSKA : j === 'glu' ? JINGGA : UNGU}" stroke="var(--surface)" stroke-width="1.2" opacity="${o.toFixed(2)}"/>`;
     const tahapDari = u => u < UB[1] ? 1 : u < UB[3] ? 2 : 3;
     const nefron = () => { const T = jalan || maju > 0 ? tahapDari(maju) : 0, kini = [];
@@ -206,11 +207,12 @@
         const [x, y] = JALUR(Math.min(u, 1)); kini.push(butirGambar(x + g, y + g, b.j)); });
       const saring = maju > 0 && maju < UB[1] ? KAPSUL.map(([x, y], i) => butirGambar(x, y, 'air', jepit(0, 1.4 * maju / UB[1] - .16 * i, 1))).join('') : '';
       const darah = maju < UB[1] + .02 ? Array.from({length: 5}, (_, i) => { const q = (maju * 2.2 + i / 5) % 1, [x, y] = ARTERIOL(q); return `<circle cx="${n1(x)}" cy="${n1(y)}" r="4" fill="${MERAH}" opacity="${Math.min(1, 7 * (1 - q)).toFixed(2)}"/>`; }).join('') : '';
-      const W = WILAYAH[Math.max(0, T - 1)], nama = ['', 'Filtrasi', 'Reabsorpsi', 'Augmentasi'][T], [bx, by] = W[0] === 'l' ? [W[1] - W[3] + 5, W[2] - W[3] + 5] : [W[1] + 17, W[2] + 17];
-      const bingkai = W[0] === 'l' ? `<circle cx="${W[1]}" cy="${W[2]}" r="${W[3]}" fill="none"` : `<rect x="${W[1]}" y="${W[2]}" width="${W[3]}" height="${W[4]}" rx="26" fill="none"`;
-      const sorot = T ? bingkai + ` stroke="var(--ink)" stroke-width="2.4" stroke-dasharray="8 6" opacity=".8"/><circle cx="${bx}" cy="${by}" r="13" fill="var(--ink)"/><text x="${bx}" y="${by + 5.6}" font-size="16" font-weight="800" text-anchor="middle" fill="var(--surface)">${T}</text>` + label(bx + 17, by + 6, nama) : '';
+      const W = WILAYAH[Math.max(0, T - 1)], nama = ['', 'Filtrasi', 'Reabsorpsi', 'Augmentasi'][T], [bx, by] = W[0] === 'l' ? [W[1] - W[3] + 5, W[2] - W[3] + 5] : [W[1], W[2]];
+      const bingkai = W[0] === 'l' ? `<circle cx="${W[1]}" cy="${W[2]}" r="${W[3]}" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-dasharray="8 6" opacity=".8"/>`
+        : `<path d="${W[3]}" fill="none" stroke="var(--ink)" stroke-width="36" stroke-linecap="round" stroke-linejoin="round" opacity=".17"/><path d="${W[3]}" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-dasharray="7 6" opacity=".5"/>`;
+      const sorot = T ? bingkai + `<circle cx="${bx}" cy="${by}" r="13" fill="var(--ink)"/><text x="${bx}" y="${by + 5.6}" font-size="16" font-weight="800" text-anchor="middle" fill="var(--surface)">${T}</text>` + label(bx + 17, by + 6, nama) : '';
       const panah = T === 2 ? [[62, 120], [38, 136], [128, 266]].map(([x, y]) => panahTepi(x, y, x - 26, y + 13, TOSKA, 4.2)).join('') : T === 3 ? [[213, 40], [248, 70]].map(([x, y]) => panahTepi(x + 28, y - 17, x, y, UNGU, 4.2)).join('') : '';
-      return saring + `<path d="M0 155H360" stroke="var(--line-2)" stroke-width="1.4" stroke-dasharray="6 5"/>` + label(4, 150, 'korteks', '', 'var(--muted)') + label(4, 172, 'medula', '', 'var(--muted)') + darah + panah + kini.join('') + sorot; };
+      return saring + `<path d="M0 155H360" stroke="var(--line-2)" stroke-width="1.4" stroke-dasharray="6 5"/>` + label(356, 150, 'korteks', 'text-anchor="end"', 'var(--muted)') + label(356, 172, 'medula', 'text-anchor="end"', 'var(--muted)') + darah + panah + kini.join('') + sorot; };
     const tabel = () => { const a = hitung(gT.v, cu, cBola.checked), kembali = SARING - a.urine / 1000, T = jalan ? tahapDari(maju) : tahap;
       const KOLOM = [168, 262, 354], ISI = [['air', SARING + ' L', tulis(kembali, 1) + ' L', tulis(a.urine / 1000, 2) + ' L'], ['glukosa', GLU + ' g', glu ? GLU + ' g' : '0 g', glu ? '0 g' : GLU + ' g'], ['urea', UREA_S + ' g', UREA_K + ' g', UREA_U + ' g']];
       return `<g font-size="15" font-weight="600" fill="var(--muted)"><text x="6" y="322">sehari</text>${['1 disaring', '2 kembali', '3 keluar'].map((t, i) => `<text x="${KOLOM[i]}" y="322" text-anchor="end">${t}</text>`).join('')}</g>` +
