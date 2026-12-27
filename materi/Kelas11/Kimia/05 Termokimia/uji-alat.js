@@ -9,4 +9,7 @@ module.exports = {
   'energi-dalam-kalor-dan-kerja': {
     rekening: `const pilih = async i => { $$('[aria-pressed]')[i].click(); await tunggu(1300); }; await pilih(3); await harap('+60 J', 'naik'); await pilih(3); await pilih(1); await pilih(2); await harap('−90 J', 'turun'); await pilih(0); await harap('= 0 J', 'tetap');`,
   },
+  'entalpi-dan-perubahan-entalpi': {
+    tingkat: `const atur = async (r, p) => { geser(0, r); geser(1, p); await tunggu(700); }; await atur(300, 150); await harap('turun 150 kJ', 'ekso'); await atur(300, 400); await harap('naik 100 kJ', 'endo'); await atur(450, 300); await harap('turun 150 kJ', 'sama');`,
+  },
 };

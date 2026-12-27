@@ -132,4 +132,26 @@
     T.forEach((b, i) => { b.onclick = () => { pakai[i] = 1 - pakai[i]; segar(i); }; }); segar();
   });
   misi('rekening', {naik: k => k.E > 0 && k.q <= 0, turun: k => k.E === -90, tetap: k => k.E === 0 && k.n > 1});
+
+  /* ---------- 4. dua tingkat entalpi yang bisa diseret ---------- */
+  buat('tingkat', isi => {
+    const s = bidang(isi, 278, 'Diagram dengan dua tingkat entalpi, reaktan dan produk, dan termometer lingkungannya. Angkanya ada di bawah gambar.'), g = Alat.svg('g', {}, s), Y = h => 246 - (h - 100) * .46, XR = 44, XP = 172, L = 80;
+    const k = kendali(isi, 1), a = geser(k, 'Entalpi reaktan', [100, 500, 10, 300], v => v + ' kJ', segar), b = geser(k, 'Entalpi produk', [100, 500, 10, 380], v => v + ' kJ', segar), angka = hasil(isi, ['ΔH (kJ)', 'Kalornya']), kata = kabar(isi);
+    const pegang = [[a, XR], [b, XP]].map(([p, x]) => { const e = Alat.svg('rect', {x: x - 4, width: L + 8, height: 52, fill: 'transparent'}, s); Alat.seret(s, e, (_, y) => { p.v = batas(Math.round((246 - y) / 4.6) * 10 + 100, 100, 500); segar(); }); return e; });
+    function segar(){
+      const hr = a.v, hp = b.v, d = hp - hr, yr = Y(hr), yp = Y(hp); let o = '';
+      for(let v = 100; v <= 500; v += 100) o += `<path d="M36 ${r1(Y(v))}H256" stroke="var(--line)"/>` + kecil(31, Y(v) + 4.5, v, 'end');
+      o += `<path d="M36 264V34" stroke="var(--ink)" stroke-width="1.8"/><path d="M36 26L31 37H41Z" fill="var(--ink)"/>` + kecil(6, 15, 'entalpi H (kJ)', 'start');
+      if(d) o += `<path d="M${XR + L} ${r1(yr)}H${XP}" stroke="${U}" stroke-width="1.8" stroke-dasharray="5 4"/>` + (Math.abs(yp - yr) > 6 ? panahTepi(139, yr, 139, yp, U, 6) : '') + teks(158, (yr + yp) / 2 + 5, 'ΔH', warna(U));
+      for(const [x, y, n, h] of [[XR, yr, 'reaktan', hr], [XP, yp, 'produk', hp]]) o += `<rect x="${x}" y="${r1(y - 6)}" width="${L}" height="12" rx="4" fill="${U}"/><path d="M${x + L / 2 - 9} ${r1(y - 1.5)}h18m-18 3h18" stroke="#fff" stroke-width="1.4" stroke-opacity=".8"/>` + teks(x + L / 2, y - 13, n) + kecil(x + L / 2, y + 22, h);
+      // termometer lingkungan, dan panah kalor dari atau ke sistem
+      const T = 128 + d * .14; o += `<rect x="320" y="58" width="13" height="138" rx="6.5" fill="#fff" stroke="#7d8798" stroke-width="1.6"/><path d="M326.5 198V${r1(T)}" stroke="#d9372e" stroke-width="5" stroke-linecap="round"/><circle cx="326.5" cy="202" r="10" fill="#d9372e" stroke="#7d8798" stroke-width="1.6"/><path d="M316 128h-6" stroke="${SAMAR}" stroke-width="1.6"/>` + kecil(322, 232, 'lingkungan');
+      if(d) o += (d < 0 ? panahTepi(262, 156, 310, 156, J, 3 + Math.abs(d) / 60) : panahTepi(310, 156, 262, 156, D, 3 + d / 60)) + teks(285, 140, 'kalor', warna(d < 0 ? J : D, 'font-size:13px'));
+      g.innerHTML = o; pegang[0].setAttribute('y', r1(yr - 26)); pegang[1].setAttribute('y', r1(yp - 26)); angka(tanda(d), d ? d < 0 ? 'keluar' : 'masuk' : '–');
+      kata(d < 0 ? `Entalpi sistem <b>turun</b> ${-d} kJ. Selisihnya keluar sebagai kalor. Reaksinya eksotermik.` : d ? `Entalpi sistem <b>naik</b> ${d} kJ. Selisihnya diambil dari lingkungan. Reaksinya endotermik.` : 'Kedua tingkatnya sama tinggi, jadi tidak ada kalor yang keluar atau masuk.', d ? 'ok' : ''); lapor(isi, {d, hr});
+    }
+    segar();
+  });
+  // misi ketiga membandingkan dengan tingkat reaktan yang dipakai saat −150 kJ tercapai pertama kali
+  const tingkat150 = []; misi('tingkat', {ekso: k => k.d === -150 && (tingkat150.push(k.hr), true), endo: k => k.d === 100, sama: k => k.d === -150 && tingkat150.some(h => Math.abs(h - k.hr) >= 40)});
 })();
