@@ -18,4 +18,8 @@ module.exports = {
     silang: `for(const [v, teks] of [[2, '60'], [4, '30'], [6, '20']]){ geser(0, v); tombol('Tuang'); for(let i = 0; i < 30 && $$('.angka b')[0].textContent !== teks; i++) await tunggu(400); } await harap('tiga konsentrasi', 'tiga', 'dua', 'cepat');`,
     sesak: `for(const v of [10, 20, 40]){ geser(0, v); tombol('Hitung'); await tunggu(1000); for(let i = 0; i < 30 && /Menghitung/.test(akar.textContent); i++) await tunggu(500); } await harap('10, 20, 40', 'dua', 'banyak');`,
   },
+  'luas-permukaan-sentuh': {
+    potong: `tombol('2'); await harap('dua kali', 'dua'); tombol('4'); await harap('64 kubus', 'enam'); tombol('8'); await harap('terbesar', 'besar');`,
+    balon: `tombol('Tuangkan'); for(let i = 0; i < 40 && !/sama besar/.test(akar.textContent); i++) await tunggu(400); await harap('selesai', 'selesai'); geser(0, 25); await harap('selisih', 'selisih');`,
+  },
 };

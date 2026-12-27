@@ -141,3 +141,20 @@ def k11l_bara():
         b = bola(.12, q, pijar('bara' + str(api), '#ff5a1e', 9 if not api else 14), (1, 1, 1.4)); b.rotation_euler = d.to_track_quat('Z', 'Y').to_euler(); titik(q + Vector((0, -.35, .1)), 30 if not api else 460, '#ff7a35' if not api else '#ffb455', .15)
         if api: _lidah_api(q + Vector((.02, 0, .2)), .82, 'api oksigen')
     _meja('#6d4a30', '#432c1c'); layar('#2b3b4a', 40, 9, 20, 3, -.2, mat('dinding stoples', '#2f4250', .95)); langit([(-1, '#1c2430'), (0, '#5c6c7e'), (1, '#a8bdd6')], .5); lampu((-7, -7, 8), 520, 3.5, '#dbe6ff', (-1, 0, 2)); lampu((6, 7, 8), 420, 3, '#cfe4ff', (0, 0, 2)); kamera((0, -14.6, 4.4), (0, 0, 2.95), 37); return dict(terang=.25)
+
+# ---------- pelajaran 6: luas permukaan sentuh ----------
+def _serutan(p, r, putaran, lebar, rot, m):
+    """Satu ikal serutan kayu: pita tipis yang menggulung."""
+    f = lambda u, v: ((r * (.45 + .55 * u)) * cos(2 * pi * putaran * u), (v - .5) * lebar + .25 * lebar * u, (r * (.45 + .55 * u)) * sin(2 * pi * putaran * u))
+    return lembar(f, max(12, int(26 * putaran)), 2, m, p, rot, .022, 'serutan')
+def k11l_serutan():
+    """Balok kayu besar yang hanya hangus di dekat korek, dan setumpuk serutan dari kayu yang sama yang terbakar."""
+    a = random.Random(12); kulit = mat('kulit kayu', '#6b4a32', .95, benjol=1, frek=5, jarak=.09, ragam=.7, gelap='#3d291b'); muka = kayu('muka kayu', '#d9ab72', '#b98350', 2.2, 'X', .75, 0); cincin_k = mat('lingkar tahun', '#a8733f', .85)
+    with Kumpul() as g:
+        silinder(1.45, 5.0, (0, 0, 0), kulit, .05, (0, pi / 2, 0)); silinder(1.36, .06, (4.98, 0, 0), muka, .02, (0, pi / 2, 0)); [pipa([(5.05, r * cos(2 * pi * i / 28) * (1 + .03 * sin(3 * i)), r * sin(2 * pi * i / 28)) for i in range(28)], .014, cincin_k, siklik=True) for r in (.2, .42, .64, .85, 1.04, 1.2)]
+    induk(g.isi, (-6.9, .9, 1.45), (0, 0, -.2)); bola(.95, (-2.85, -.95, 1.0), mat('hangus', '#14100e', .98, benjol=.6, frek=14), (1.15, .42, .95), 36)
+    d = Vector((-2.5, -1.75, .62)); _korek((-.65, -2.5, .2), d); bola(.22, (-1.3, -2.25, .1), mat('kerikil', '#8a8782', .95, benjol=.4, frek=6), (1.3, 1, .75), 20, goyang=.2); _lidah_api(d + Vector((0, 0, .1)), .52, 'api korek kecil'); titik(d + Vector((0, -.4, .6)), 90, '#ffae52', .2)
+    s = [kayu('serutan' + str(i), w, v, 3, 'X', .8, 0) for i, (w, v) in enumerate((('#efc98f', '#d8a566'), ('#e6b878', '#c98f50'), ('#f4d6a4', '#dfb277')))]
+    for i in range(75): q, t = a.uniform(0, 2 * pi), a.random() ** .6; h = 1.25 * (1 - t) ** .8; _serutan((4.3 + 2.15 * t * cos(q), -.1 + 1.45 * t * sin(q), .2 + h * a.uniform(.2, 1)), a.uniform(.17, .34), a.uniform(1.2, 2.6), a.uniform(.22, .42), (a.uniform(-1.2, 1.2), a.uniform(-1.2, 1.2), a.uniform(0, 6.3)), s[i % 3])
+    _api(4.2, .05, .65, 3.1, 21, 17); _api(3.3, -.3, .4, 1.7, 5, 6); _api(5.2, -.2, .45, 1.9, 8, 6); titik((4.2, -.6, 1.9), 760, '#ff9a42', .5); [bola(a.uniform(.015, .035), (4.3 + a.gauss(0, .25 + .13 * z), a.gauss(0, .4), z), pijar('percik serutan', '#ffb04a', 7), seg=8) for z in [a.uniform(2.8, 5.6) for _ in range(22)]]
+    kubus((44, 26, .5), (0, 3, -.25), mat('batu alas', '#7d7a78', .9, benjol=.5, frek=2.5, ragam=.5, gelap='#5a5857'), .06); layar('#2c3f52', 44, 11, 20, 4, -.6, mat('senja', '#31465a', .95)); langit([(-1, '#1f2a36'), (0, '#6f7f93'), (1, '#b7c9de')], .5); lampu((-8, -8, 8), 620, 4, '#e4ecff', (-3, 0, 1)); lampu((8, 8, 8), 300, 3, '#cfe0ff', (2, 0, 1)); kamera((0, -14.5, 4.6), (-.15, 0, 1.95), 37); return dict(terang=.2)

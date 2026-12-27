@@ -1,5 +1,5 @@
 /* Alat bab Kinetika Kimia. Bendanya render Blender, adegannya di contoh/blender/adegan_k11_kinetika.py.
-   Pelajaran 1-5: tumbuk, pilah, lintas, ukur, suntik, kotak, silang, sesak.
+   Pelajaran 1-6: tumbuk, pilah, lintas, ukur, suntik, kotak, silang, sesak, potong, balon.
    Warna: biru pereaksi, jingga produk, ungu energi aktivasi, hijau katalis. Warna atom sama di semua bab Kimia 11. */
 (() => {
   const {el, tulis, buat, lapor, misi, bidang, geser, segmen, hasil, gerakkan, panahTepi} = Alat;
@@ -264,4 +264,43 @@
     isiKotak(); lukis(); segar(); hidup(s, q => { const dt = Math.min(.04, Math.max(0, q - akhir)); akhir = q; if(!jalan){ maju(dt); lukis(); } });
   });
   misi('sesak', {dua: k => k.ada.includes(10) && k.ada.includes(20), banyak: k => k.ada.includes(40)});
+
+  /* ---------- 9. kubus yang dipotong-potong ---------- */
+  buat('potong', isi => {
+    const s = bidang(isi, 212, 'Kubus berusuk 4 cm yang dipotong menjadi kubus-kubus kecil. Permukaan lama biru, permukaan baru jingga. Angkanya ada di bawah gambar.'), B = [1, 2, 4, 8], K = 16.4, W = [['#7f99ff', '#4d6bec', '#334ec9'], ['#f6bd62', '#e29627', '#bd7715']]; let n = 1, longgar = 0, henti = () => {};
+    label(isi, 'Tiap rusuk dibagi menjadi'); const pilih = segmen(isi, 'Tiap rusuk dibagi menjadi', ['1', '2', '4', '8'], i => { n = B[i]; henti(); henti = gerakkan(.8, t => { longgar = n > 1 ? .5 * (1 - (1 - t / .8) ** 3) : 0; lukis(); }); segar(); lapor(isi, {n}); });
+    const angka = hasil(isi, ['Rusuk tiap kubus (cm)', 'Jumlah kubus', 'Volume total (cm³)', 'Luas total (cm²)']), kata = kabar(isi);
+    function lukis(){
+      const r = 4 / n, d = r * (1 + longgar), T = 4 + (n - 1) * r * longgar, P = (x, y, z) => r1(180 + (x - y) * .866 * K) + ' ' + r1(107 + ((x + y) / 2 - z) * K), C = [];
+      for(let i = 0; i < n; i++) for(let j = 0; j < n; j++) for(let k = 0; k < n; k++) if(i === n - 1 || j === n - 1 || k === n - 1) C.push([i, j, k]);
+      C.sort((a, b) => a[0] + a[1] + a[2] - b[0] - b[1] - b[2]);
+      s.innerHTML = `<g stroke="#0a0f2c" stroke-opacity=".4" stroke-width="${n > 4 ? .5 : .9}" stroke-linejoin="round">` + C.map(([i, j, k]) => { const a = i * d - T / 2, b = j * d - T / 2, c = k * d - T / 2, u = a + r, v = b + r, w = c + r, q = (lama, m, ...t) => `<path d="M${t.map(x => P(...x)).join('L')}Z" fill="${W[lama ? 0 : 1][m]}"/>`; return q(k === n - 1, 0, [a, b, w], [u, b, w], [u, v, w], [a, v, w]) + q(j === n - 1, 1, [a, v, c], [u, v, c], [u, v, w], [a, v, w]) + q(i === n - 1, 2, [u, b, c], [u, v, c], [u, v, w], [u, b, w]); }).join('') + '</g>';
+    }
+    function segar(){ angka(desimal(4 / n), n ** 3, 64, 96 * n); kata(n === 1 ? 'Satu kubus berusuk 4 cm. Luas keenam sisinya 6 × 16 = 96 cm². Sekarang potong kubusnya.' : `Sisi jingga adalah permukaan baru. Volumenya tetap 64 cm³, tetapi luasnya menjadi <b>${n} kali</b> semula.`, n > 1 ? 'ok' : ''); }
+    pilih(0); lukis(); segar();
+  });
+  misi('potong', {dua: k => k.n === 2, enam: k => k.n === 4, besar: k => k.n === 8});
+
+  /* ---------- 10. batu kapur butiran dan serbuk, gasnya mengisi balon ---------- */
+  buat('balon', isi => {
+    const s = bidang(isi, 366, 'Dua labu berisi asam dengan balon di mulutnya. Di kiri batu kapur berbentuk butiran, di kanan serbuk. Di bawahnya grafik volume gas terhadap waktu.'), g = grafik(44, 234, 298, 90, [0, 150, 30], [0, 420, [0, 200, 400]], 'waktu (detik)', 'volume gas CO₂ (mL)'), HABIS = [140, 30], V = (i, t) => 360 * (1 - Math.max(0, 1 - t / HABIS[i]) ** 2.2); let t = 0, tuang = 0, jalan = false, henti = () => {}, usai = false;
+    const k = kendali(isi), w = geser(k, 'Waktu', [0, 150, 5, 0], v => v + ' detik', () => { henti(); jalan = false; t = w.v; tuang = t ? 1 : 0; segar(); lapor(isi, {t, geser: true}); }); deret(isi, ['Tuangkan keduanya', mulai, 1], ['↺', () => { henti(); jalan = usai = false; t = tuang = w.v = 0; segar(); }]);
+    const angka = hasil(isi, ['Gas dari butiran (mL)', 'Gas dari serbuk (mL)']), kata = kabar(isi); s.innerHTML = '<g></g><g></g>' + g.o + '<g></g>'; const [alat, buih, garis] = s.querySelectorAll('g'), X = [92, 268], DASAR = 182, MULUT = 108;
+    const butir = [[-20, 6], [-7, 5], [6, 6.5], [19, 5.5], [-13, 15], [1, 15], [13, 15]];
+    function balon(x, v){
+      const r = Math.max(9, 40 * Math.cbrt(v / 360)), y = MULUT, isian = `fill="#e5604f" stroke="#a53a2d" stroke-width="1.4"`; if(tuang < 1 || v < 3) return `<g transform="rotate(${r1(128 * (1 - tuang))} ${x} ${y})"><path d="M${x - 8} ${y + 4}C${x - 10} ${y - 8} ${x - 13} ${y - 22} ${x - 11} ${y - 31}Q${x} ${y - 42} ${x + 11} ${y - 31}C${x + 13} ${y - 22} ${x + 10} ${y - 8} ${x + 8} ${y + 4}Z" ${isian}/>${tuang < .5 ? `<ellipse cx="${x}" cy="${y - 29}" rx="7" ry="6" fill="#f4f1ea" opacity=".85"/>` : ''}</g>`;
+      const c = y - r * 1.06 - 6; return `<path d="M${x - 8} ${y + 4}C${x - 8} ${y - 4} ${r1(x - r)} ${r1(c + r * .62)} ${r1(x - r)} ${r1(c)}A${r1(r)} ${r1(r * 1.06)} 0 0 1 ${r1(x + r)} ${r1(c)}C${r1(x + r)} ${r1(c + r * .62)} ${x + 8} ${y - 4} ${x + 8} ${y + 4}Z" ${isian}/><ellipse cx="${r1(x - r * .38)}" cy="${r1(c - r * .4)}" rx="${r1(r * .16)}" ry="${r1(r * .28)}" fill="#fff" opacity=".5" transform="rotate(28 ${r1(x - r * .38)} ${r1(c - r * .4)})"/>`;
+    }
+    function buihkan(q){ if(!tuang || !t) return void (buih.innerHTML = ''); buih.innerHTML = [0, 1].map(i => { const laju = Math.max(0, 1 - t / HABIS[i]) ** 1.2 * (i ? 1.6 : .55); return laju < .02 ? '' : [...Array(Math.round(16 * laju))].map((_, j) => { const u = (q * (.7 + .15 * (j % 4)) + j * .37) % 1; return `<circle cx="${r1(X[i] + ((j * 29) % 47 - 23) * (1 - .4 * u))}" cy="${r1(DASAR - 7 - 24 * u)}" r="${r1(1.3 + (j % 3) * .6 + u)}" fill="#fff" fill-opacity=".65" stroke="#5b8fc4" stroke-width=".7"/>`; }).join(''); }).join(''); }
+    function segar(){
+      const A = V(0, t), S = V(1, t), sisa = i => Math.cbrt(Math.max(0, 1 - .75 * V(i, t) / 360)); let o = '';
+      [0, 1].forEach(i => { const padat = tuang < .6 ? '' : i ? `<path d="M${-33 * sisa(1)} -1Q${-14} ${-15 * sisa(1)} 0 ${-13 * sisa(1)}T${33 * sisa(1)} -1Z" fill="#f4f1ea" stroke="#b9b2a2" stroke-width="1"/>` : butir.map(([u, y], j) => `<path transform="translate(${u} ${-y}) scale(${r1(10 * sisa(0)) / 10}) rotate(${j * 51})" d="M-7 -2L-3 -6L4 -5L7 1L2 6L-5 4Z" fill="#f4f1ea" stroke="#9f9788" stroke-width="1"/>`).join(''); o += `<g transform="translate(${X[i]} ${DASAR}) scale(.8)">${labu(0, 0, 34, 'rgba(104,166,226,.38)', padat)}</g>` + balon(X[i], i ? S : A) + teks(X[i], 202, i ? 'serbuk' : 'butiran'); }); alat.innerHTML = o;
+      const P = i => [...Array(61)].map((_, j) => t * j / 60).map(x => [x, V(i, x)]); garis.innerHTML = t ? jalur(g, P(0), J, 'stroke-dasharray="7 7"') + jalur(g, P(1), J) + bulat(g.X(t), g.Y(A), J, 5.5) + bulat(g.X(t), g.Y(S), J, 5.5) + (t > 12 ? teks(g.X(Math.min(t, 75)) + (t < 75 ? 34 : 0), g.Y(V(0, Math.min(t, 75))) + (t < 75 ? 5 : 21), 'butiran', warna(J)) + teks(t > 75 ? g.X(75) : g.X(t) + 32, g.Y(S) + (t > 75 ? -9 : 5), 'serbuk', warna(J)) : '') : ''; if(!jalan) buihkan(.4);
+      angka(t ? desimal(A, 0) : '0', t ? desimal(S, 0) : '0');
+      if(!t) kata('Massa batu kapurnya sama, asamnya juga sama. Balon mana yang lebih besar di akhir? Tekan <b>Tuangkan keduanya</b>.'); else if(t >= 140) kata('Kedua balon <b>sama besar</b>. Serbuk hanya lebih cepat, karena permukaannya lebih luas.', 'ok'); else kata(`Serbuk lebih dulu menghasilkan gas. Selisih volumenya sekarang <b>${desimal(S, 0) - desimal(A, 0)} mL</b>.`);
+    }
+    function mulai(){ if(jalan) return; jalan = true; t = tuang = 0; henti = gerakkan(8, q => { tuang = Math.min(1, q / .8); t = Math.max(0, (q - .8) / 7.2 * 150); w.v = Math.round(t / 5) * 5; segar(); }, () => { jalan = false; usai = true; t = w.v = 150; segar(); lapor(isi, {selesai: true}); }); }
+    segar(); hidup(s, q => { if(jalan || t && t < 140) buihkan(q); });
+  });
+  misi('balon', {selesai: k => k.selesai, selisih: k => k.geser && (k.t === 20 || k.t === 25)});
 })();
