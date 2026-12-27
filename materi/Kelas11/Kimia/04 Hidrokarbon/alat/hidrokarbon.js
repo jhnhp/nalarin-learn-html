@@ -307,4 +307,23 @@
     lanjut.onclick = () => { n = (n + 1) % PAS.length; sudah = false; segar(); kata(`Pasangan ${n + 1} dari ${PAS.length}. Apa hubungan keduanya?`); }; segar(); kata(`Pasangan 1 dari ${PAS.length}. Apa hubungan keduanya?`);
   });
   misi('hubungan', {rangka: k => k.benar[0] === '1', posisi: k => k.benar[1] === '1', gugus: k => k.benar[2] === '1', sama: k => k.benar[3] === '1'});
+
+  const catat = (x, y, t, a = 'start', w = SAMAR, u = 13) => `<text x="${r1(x)}" y="${r1(y)}" font-size="${u}" font-weight="600" text-anchor="${a}" style="fill:${w}">${t}</text>`;
+
+  /* ---------- 14. empat gugus di sekitar ikatan rangkap ---------- */
+  buat('gugus', isi => {
+    const GUGUS = [['H', SAMAR, 0], ['CH' + turun(3), D, 1], ['C' + turun(2) + 'H' + turun(5), J, 2]], T = [[78, 44], [78, 164], [282, 44], [282, 164]], C = [[140, 104], [220, 104]], NAMA = ['kiri atas', 'kiri bawah', 'kanan atas', 'kanan bawah'];
+    const s = bidang(isi, 208, 'Dua atom C berikatan rangkap dua dengan empat tempat gugus. Ketuk sebuah tempat untuk mengganti gugusnya'), [tukar] = deret(isi, 'Tukar gugus kanan'), angka = hasil(isi, ['Rumus', 'Isomer geometri']), kata = kabar(isi); let g = [0, 0, 0, 0];
+    function segar(){
+      const a = [], b = [[0, 1, 2]]; a.push([0, 0], [1, 0]); g.forEach((k, i) => { let dari = i < 2 ? 0 : 1; for(let n = 0; n < GUGUS[k][2]; n++){ a.push([0, 0]); b.push([dari, a.length - 1, 1]); dari = a.length - 1; } });
+      const m = {a, b}, dasar = namaMol(m), kembar = [g[0] === g[1], g[2] === g[3]], ada = !kembar[0] && !kembar[1];
+      // cis/trans kalau kedua atom C mengikat H; selain itu E/Z menurut gugus yang nomor atomnya lebih tinggi
+      const duaH = ada && g.slice(0, 2).includes(0) && g.slice(2).includes(0), sama = ada && (duaH ? (g[0] === 0) === (g[2] === 0) : (g[0] > g[1]) === (g[2] > g[3])), jenis = !ada ? '' : duaH ? sama ? 'cis' : 'trans' : sama ? 'Z' : 'E', nama = !ada ? dasar : duaH ? `${jenis}-${dasar}` : `(${jenis})-${dasar}`;
+      s.innerHTML = `<path d="M24 104H112M248 104H336" stroke="var(--line-2)" stroke-width="1.8" stroke-dasharray="5 5"/>` + catat(30, 92, 'sisi atas') + catat(30, 126, 'sisi bawah') + T.map((p, i) => ikatan(...C[i < 2 ? 0 : 1], ...p, 1, TINTA, 3.4)).join('') + ikatan(...C[0], ...C[1], 2, U, 3.6, 9) + C.map(p => atom(...p, 'C', 17)).join('') + T.map((p, i) => tekan(i, `Tempat ${NAMA[i]}, sekarang ${['H', 'CH3', 'C2H5'][g[i]]}`, `<circle cx="${p[0]}" cy="${p[1]}" r="28" fill="var(--surface)" stroke="${GUGUS[g[i]][1]}" stroke-width="3.4"/><text x="${p[0]}" y="${p[1] + 6}" text-anchor="middle" font-size="16" font-weight="700" style="fill:var(--ink)">${GUGUS[g[i]][0]}</text>`)).join('');
+      const h = hitung(m); angka('C' + kecil(h.C) + 'H' + kecil(h.H), jenis || 'tidak ada'); tukar.disabled = false;
+      kata(`Ini <b>${rekat(nama)}</b>. ` + (ada ? duaH ? `Kedua atom H ada di sisi yang ${sama ? 'sama' : 'berseberangan'}.` : `Kedua gugus utamanya ada di sisi yang ${sama ? 'sama' : 'berseberangan'}.` : `Atom C ${kembar[0] && kembar[1] ? 'kiri dan kanan masing-masing' : kembar[0] ? 'kiri' : 'kanan'} mengikat dua gugus yang sama, jadi menukarnya tidak mengubah apa pun.`), ada ? 'ok' : ''); lapor(isi, {nama, rumus: h.C, ada});
+    }
+    ketuk(s, k => { g[k] = (g[k] + 1) % 3; segar(); }); tukar.onclick = () => { [g[2], g[3]] = [g[3], g[2]]; segar(); }; segar();
+  });
+  misi('gugus', {trans: k => k.nama === 'trans-2-butena', cis: k => k.nama === 'cis-3-heksena', tanpa: k => k.rumus === 6 && !k.ada});
 })();

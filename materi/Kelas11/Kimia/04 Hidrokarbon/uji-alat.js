@@ -38,6 +38,10 @@ module.exports = {
     'cari-isomer': `${KT} const lagi = async (...k) => { tombol('Mulai lagi'); k.forEach(kt); await tunggu(60); tombol('Simpan'); await tunggu(520); }; await lagi('a2', 't5,2'); await lagi('a2', 't4,3'); await harap('dibelokkan', 'kembar'); await lagi('a1', 't3,1'); await harap('Lengkap', 'empat'); tombol('C₅H₁₂'); await lagi('a2', 't5,2', 't6,2'); await lagi('a2', 't5,2', 'a1', 't3,1'); await lagi('a1', 't3,1', 'a1', 't3,3'); await harap('Lengkap', 'lima');`,
   },
   'isomer-posisi-gugus-fungsi': {
-    hubungan: `const jawab = async k => { tombol(k); await tunggu(520); tombol('Pasangan berikutnya'); }; await jawab('Posisi'); await jawab('Rangka'); await jawab('Gugus fungsi'); tombol('Molekul sama'); await harap('dibelokkan', 'posisi', 'rangka', 'gugus', 'sama');`,
+    hubungan: `const jawab = async k => { tombol(k); await tunggu(520); tombol('Pasangan berikutnya'); }; await jawab('Posisi'); await jawab('Rangka'); await jawab('Gugus fungsi'); tombol('Molekul sama'); await tunggu(700); await harap('dibelokkan', 'posisi', 'rangka', 'gugus', 'sama');`,
   },
+  'keisomeran-geometri-cis-trans': {
+    gugus: `${KT} kt('0'); kt('3'); await harap('trans-2-butena', 'trans'); kt('0'); tombol('Tukar'); kt('2'); await harap('cis-3-heksena', 'cis'); kt('0'); kt('3'); kt('3'); await harap('2-etil-1-butena', 'tanpa');`,
+  },
+  'sim/putar': {putar: `geser('Putar separuh kanan', 120); await harap('menahan', 'kunci'); tombol('Menyala'); geser('Putar separuh kanan', 180); tombol('Mati'); await harap('trans', 'ubah'); tombol('Butana'); geser('Putar separuh kanan', 180); await harap('tetap', 'bebas');`},
 };
