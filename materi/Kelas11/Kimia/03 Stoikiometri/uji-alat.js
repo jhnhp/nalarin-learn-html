@@ -35,4 +35,16 @@ module.exports = {
   'rumus-air-kristal-hidrat': {
     terusi: `const panas = async () => { for (let i = 0; i < 5; i++) { tombol('Panaskan'); await tunggu(900); } }; await panas(); ${koefisien(5)} await harap('lima air', 'terusi'); tombol('Garam Inggris'); await panas(); ${koefisien(7)} await harap('tujuh air', 'inggris'); tombol('Gips'); await panas(); ${koefisien(2)} await harap('dua air', 'gips');`,
   },
+  'stoikiometri-reaksi-dasar': {
+    rantai: `tombol('Asetilena'); geser(0, 4); await harap('4 mol asetilena', 'asetilena'); tombol('Elpiji'); geser(0, 2.5); await harap('2,5 mol propana', 'oksigen'); tombol('Bijih besi'); $$('button').filter(b => b.textContent === 'Besi').pop().click(); geser(0, 5); await harap('5 mol besi', 'besi');`,
+  },
+  'hitungan-massa-dan-volume': {
+    kabin: `geser(0, 10); geser(1, 33); await harap('33 kg untuk 3 awak', 'sepuluh'); tombol('2 awak'); geser(0, 14); geser(1, 31); await harap('31 kg untuk 2 awak', 'panjang'); tombol('1 awak'); geser(1, 12); geser(0, 11); await harap('11 hari', 'sendiri');`,
+  },
+  'pereaksi-pembatas-limiting-reactant': {
+    pembatas: `const atur = (i, n) => { const [kurang, tambah] = [...$$('button[aria-label*=" molekul "]')].slice(2 * i, 2 * i + 2), b = tambah.parentNode.querySelector('b'); while (+b.textContent < n) tambah.click(); while (+b.textContent > n) kurang.click(); }, habis = async () => { while (!$$('button').find(b => b.textContent === 'Reaksikan sekali').disabled) { tombol('Reaksikan'); await tunggu(600); } }; atur(0, 4); atur(1, 2); await habis(); await harap('4 H2 dan 2 O2', 'pas'); atur(1, 4); await habis(); await harap('4 H2 dan 4 O2', 'sisa'); tombol('Amonia'); atur(0, 3); atur(1, 6); await habis(); await harap('3 N2 dan 6 H2', 'banyak');`,
+  },
+  'menghitung-produk-dan-sisa': {
+    soda: `geser(0, 8.4); await harap('8,4 g', 'pas'); geser(0, 12.6); await harap('12,6 g', 'sisa'); geser(1, .2); geser(0, 16.8); await harap('16,8 g', 'balon');`,
+  },
 };

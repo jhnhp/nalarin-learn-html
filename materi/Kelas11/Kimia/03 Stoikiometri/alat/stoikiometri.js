@@ -34,7 +34,7 @@
     const semua = daftar.flatMap(([j, n]) => [...Array(Math.floor(n + 1e-9)).fill([j, 1]), ...(n % 1 > 1e-9 ? [[j, .5]] : [])]), br = Math.max(1, Math.ceil(semua.length / kol)), u = w / kol, t = Math.min(40, (h - 10) / br), s = Math.min(1, t / 31, u / 35);
     return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="var(--surface-2)" ${tanda}/>` + semua.map(([j, q], i) => { const a = x + u * (i % kol + .5), b = y + h / 2 + (Math.floor(i / kol) - (br - 1) / 2) * t; return molekul(j, a, b, s, q < 1 ? 'opacity=".32"' : '') + (q < 1 ? `<circle cx="${r1(a)}" cy="${r1(b)}" r="${r1(16 * s)}" fill="none" stroke="var(--bad)" stroke-width="2" stroke-dasharray="4 3"/>` : ''); }).join('');
   };
-  const persamaan = (kiri, kanan, kali = 1) => { const satu = ([z, c]) => `<span style="white-space:nowrap">${c * kali === 1 ? '' : `<span style="color:var(--w-j)">${desimal(c * kali)}</span> `}${rumus(z)}</span>`; return kiri.map(satu).join(' + ') + ' → ' + kanan.map(satu).join(' + '); };
+  const persamaan = (kiri, kanan, kali = 1) => { const satu = ([z, c]) => `<span style="white-space:nowrap">${c * kali === 1 ? '' : `<span style="color:color-mix(in srgb,var(--w-j) 74%,var(--ink))">${desimal(c * kali)}</span> `}${rumus(z)}</span>`; return kiri.map(satu).join(' + ') + ' → ' + kanan.map(satu).join(' + '); };
   const barisJudul = isi => { const j = el('<div style="font:800 19px/1.45 var(--display);text-align:center;margin:12px 0 4px;min-height:28px"></div>'); isi.appendChild(j); return j; };
 
   /* ---------- 1. resep kue dan resep reaksi ---------- */
@@ -59,10 +59,10 @@
   misi('resep', {pesanan: k => !k.n && k.v === 2.5, air: k => k.n === 1 && k.v === 4, amonia: k => k.n === 2 && k.v === 5});
   /* ---------- 2. satu jungkat-jungkit untuk setiap unsur ---------- */
   const fpb = (a, b) => b ? fpb(b, a % b) : a;
-  // sederet koefisien dengan tombol − dan +; v berisi nilainya
-  const langkah = (isi, nama, maks, ubah, apa = 'koefisien') => {
-    const d = el(`<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:8px;margin-top:10px">${nama.map(z => `<div style="display:grid;grid-template-columns:36px 1fr 36px;align-items:center;text-align:center;background:var(--surface-2);border-radius:13px;padding:6px"><button type="button" class="btn sm" aria-label="Kurangi ${apa} ${z}" style="padding:0;height:40px;font-size:20px">−</button><span style="font-size:14px;line-height:1.25;white-space:nowrap"><b style="display:block;font:800 20px/1.15 var(--display)">1</b>${rumus(z)}</span><button type="button" class="btn sm" aria-label="Tambah ${apa} ${z}" style="padding:0;height:40px;font-size:20px">+</button></div>`).join('')}</div>`), v = nama.map(() => 1);
-    isi.appendChild(d); [...d.children].forEach((c, i) => { const [a, , b] = c.children, isiKan = () => { c.querySelector('b').textContent = v[i]; a.disabled = v[i] === 1; b.disabled = v[i] === maks; }; a.onclick = () => { v[i]--; isiKan(); ubah(); }; b.onclick = () => { v[i]++; isiKan(); ubah(); }; isiKan(); }); return v;
+  // sederet angka dengan tombol − dan +; v berisi nilainya. awal: nilai pertama, lompat: beda setiap tekan
+  const langkah = (isi, nama, maks, ubah, apa = 'koefisien', awal = [], lompat = []) => {
+    const d = el(`<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:8px;margin-top:10px">${nama.map(z => `<div style="display:grid;grid-template-columns:36px 1fr 36px;align-items:center;text-align:center;background:var(--surface-2);border-radius:13px;padding:6px"><button type="button" class="btn sm" aria-label="Kurangi ${apa} ${z}" style="padding:0;height:40px;font-size:20px">−</button><span style="font-size:14px;line-height:1.25;white-space:nowrap"><b style="display:block;font:800 20px/1.15 var(--display)">1</b>${rumus(z)}</span><button type="button" class="btn sm" aria-label="Tambah ${apa} ${z}" style="padding:0;height:40px;font-size:20px">+</button></div>`).join('')}</div>`), v = nama.map((_, i) => awal[i] || 1);
+    isi.appendChild(d); [...d.children].forEach((c, i) => { const [a, , b] = c.children, q = lompat[i] || 1, isiKan = () => { c.querySelector('b').textContent = v[i]; a.disabled = v[i] <= q; b.disabled = v[i] + q > (maks[i] || maks); }; a.onclick = () => { v[i] -= q; isiKan(); ubah(); }; b.onclick = () => { v[i] += q; isiKan(); ubah(); }; isiKan(); }); return v;
   };
   buat('jungkat', isi => {
     const G = {C: ['Karbon', 'C'], H: ['Hidrogen', 'H'], O: ['Oksigen', 'O'], Al: ['Al', 'Al'], SO4: ['SO4', 'S'], Ca: ['Ca', 'Ca'], OH: ['OH', 'O']}, CO2 = ['CO2', {C: 1, O: 2}], H2O = ['H2O', {H: 2, O: 1}], O2 = ['O2', {O: 2}];
@@ -300,4 +300,76 @@
     pilih(0); susun();
   });
   misi('terusi', {terusi: k => !k.n && k.pas, inggris: k => k.n === 1 && k.pas, gips: k => k.n === 2 && k.pas});
+
+  /* ---------- 12. balok mol yang saling terkait ---------- */
+  Object.assign(BENTUK, {CaC2: [['Ca', -13, 0], ['C', 6, -4], ['C', 18, 3]], 'Ca(OH)2': [['H', -26, -6], ['H', 26, -6], ['O', -17, 1], ['O', 17, 1], ['Ca', 0, 0]], C2H2: [['H', -18, 0], ['H', 18, 0], ['C', -6.5, 0], ['C', 6.5, 0]], C3H8: [['H', -4, -14], ['H', 5, -14], ['H', -25, -3], ['H', 25, -3], ['C', -14, 3], ['C', 14, 3], ['C', 0, -4], ['H', -20, 13], ['H', -10, 14], ['H', 10, 14], ['H', 20, 13]], CO: [['C', -6.5, 0], ['O', 7, 0]], Fe: [['Fe', 0, 0]], Fe2O3: [['O', -1, -12], ['O', -19, 6], ['O', 18, -5], ['Fe', -9, -2], ['Fe', 9, 5]]});
+  buat('rantai', isi => {
+    // nama reaksi, lalu pereaksi dan hasil [rumus, koefisien, nama, nama di tombol], dan mol reaksi terbesar
+    const R = [['Karbit', [['CaC2', 1, 'karbit', 'Karbit'], ['H2O', 2, 'air', 'Air']], [['Ca(OH)2', 1, 'kapur', 'Kapur'], ['C2H2', 1, 'asetilena', 'Asetilena']], 5], ['Elpiji', [['C3H8', 1, 'propana', 'Propana'], ['O2', 5, 'oksigen', 'Oksigen']], [['CO2', 3, 'karbon dioksida', 'CO₂'], ['H2O', 4, 'air', 'Air']], 3], ['Bijih besi', [['Fe2O3', 1, 'bijih besi', 'Bijih'], ['CO', 3, 'karbon monoksida', 'CO']], [['Fe', 2, 'besi', 'Besi'], ['CO2', 3, 'karbon dioksida', 'CO₂']], 4]], UKURAN = {CaC2: .92, 'Ca(OH)2': .72, C3H8: .78, Fe2O3: .82};
+    let n = 0, a = 0, g; const pilih = segmen(isi, 'Pilih reaksi', R.map(r => r[0]), i => { n = i; a = 0; susun(); }), judul = barisJudul(isi), s = bidang(isi, 232, 'Balok mol setiap zat. Setiap balok terbagi menurut koefisiennya, dan semua potongannya sama panjang'), tZat = el('<div></div>'), tGeser = el('<div></div>'); isi.append(tZat, tGeser); const kata = kabar(isi), Z = () => [...R[n][1], ...R[n][2]];
+    function susun(){ tZat.innerHTML = ''; const tandai = segmen(tZat, 'Zat yang digeser', Z().map(z => z[3]), i => { a = i; pasangGeser(g.v / Z()[lama][1]); }); rapikanSegmen(tZat); tandai(a); judul.innerHTML = persamaan(R[n][1], R[n][2]); pasangGeser(1); }
+    let lama = 0;
+    function pasangGeser(x){ const [, c, nama] = Z()[a]; lama = a; tGeser.innerHTML = ''; g = geser(kendali(tGeser), `Mol ${nama}`, [0, c * R[n][3], .5, Math.round(x * c * 2) / 2], v => desimal(v) + ' mol', segar); segar(); }
+    function segar(){
+      const L = Z(), x = g.v / L[a][1], S = 292 / Math.max(...L.map(z => z[1])) / R[n][3];
+      s.innerHTML = L.map(([r, c, nama], i) => { const y = 6 + 48 * i + (i > 1 ? 30 : 0), w = i === a ? J : i > 1 ? H : D, p = x * S; return molekul(r, 26, y + 23, UKURAN[r] || 1) + kecil(56, y + 13, nama, 'start') + teks(354, y + 13, `${kira(c * x) === '=' ? '' : '≈ '}${desimal(c * x)} mol`, warna(w, 'text-anchor:end')) + `<rect x="56" y="${y + 20}" width="292" height="17" rx="5" fill="var(--surface-2)"/>` + [...Array(c)].map((_, j) => `<rect x="${r1(56 + j * p + .8)}" y="${y + 20}" width="${r1(Math.max(0, p - 1.6))}" height="17" rx="${r1(Math.min(5, p / 3))}" fill="${w}"/>`).join(''); }).join('') + `<path d="M26 104v18m-6 -6l6 7l6 -7" fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>` + kecil(56, 119, 'menjadi', 'start');
+      const f = i => `${kira(L[i][1] * x) === '=' ? '' : 'sekitar '}${desimal(L[i][1] * x)} mol ${L[i][2]}`, tepat = (m, z, v) => n === m && sama(x * L[z][1], v), capai = tepat(0, 3, 4) || tepat(1, 0, 2.5) || tepat(2, 2, 5);
+      kata(!g.v ? 'Geser untuk mengisi baloknya.' : a > 1 ? `Untuk mendapat ${f(a)}, perlu ${f(0)} dan ${f(1)}.` : `${f(a)[0].toUpperCase() + f(a).slice(1)} butuh ${f(1 - a)} dan menghasilkan ${f(n ? 2 : 3)}.`, capai ? 'ok' : ''); lapor(isi, {asetilena: tepat(0, 3, 4), oksigen: tepat(1, 0, 2.5), besi: tepat(2, 2, 5)});
+    }
+    pilih(0); susun();
+  });
+  misi('rantai', {asetilena: k => k.asetilena, oksigen: k => k.oksigen, besi: k => k.besi});
+
+  /* ---------- 13. penyerap karbon dioksida di dalam kapsul ---------- */
+  buat('kabin', isi => {
+    // setiap awak 1 kg CO2 sehari; 2 LiOH (24 g/mol) untuk 1 CO2 (44 g/mol)
+    let n = 2; const LAJU = 2 * 24 / 44, pilih = segmen(isi, 'Banyaknya awak', ['1 awak', '2 awak', '3 awak'], i => { n = i; segar(); }), s = bidang(isi, 264, 'Jalur hitungan dari massa karbon dioksida ke massa litium hidroksida, dan grafik keduanya terhadap waktu'), k = kendali(isi, true), h = geser(k, 'Lama perjalanan', [1, 14, 1, 6], v => v + ' hari', segar), m = geser(k, 'LiOH yang dibawa', [0, 50, .5, 12], v => desimal(v) + ' kg', segar), kata = kabar(isi);
+    function segar(){
+      const o = n + 1, D_ = h.v, co2 = o * D_, perlu = co2 * LAJU, sisa = m.v - perlu, aman = sisa > -1e-9, habis = m.v / (o * LAJU), pas = aman && sisa < 1 - 1e-9, G = grafik(92, 104, 256, 118, [0, 14, 2], [0, 50, 10], 'hari', 'kg'), M = 'var(--bad)';
+      const kotak = (i, a, b, w) => `<rect x="${1 + 94 * i}" y="3" width="76" height="46" rx="10" fill="color-mix(in srgb,${w} 15%,var(--surface))"/>` + kecil(39 + 94 * i, 21, a) + `<text x="${39 + 94 * i}" y="40" font-size="14.5" font-weight="800" text-anchor="middle" fill="${w}">${b}</text>`, antar = (i, t) => `<path d="M${80 + 94 * i} 26h11m-4 -4.5l4.5 4.5l-4.5 4.5" fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>` + kecil(86 + 94 * i, 67, t);
+      let g = kotak(0, 'CO₂', `${co2} kg`, J) + kotak(1, 'CO₂', `${tulis(co2 / .044, 0)} mol`, U) + kotak(2, 'LiOH', `${tulis(2 * co2 / .044, 0)} mol`, U) + kotak(3, 'LiOH', `${desimal(perlu, 1)} kg`, H) + antar(0, '÷ 44') + antar(1, '× 2') + antar(2, '× 24');
+      for(let i = 0; i < 3; i++) g += gambar('helm', 10, 88 + 48 * i, 46, 46, i < o ? '' : 'opacity=".12"');
+      const x1 = G.X(Math.min(D_, habis)); g += G.o + teks(196, 92, 'LiOH tersisa', warna(J, 'font-size:13px')) + teks(348, 92, 'CO₂ menumpuk', warna(M, 'font-size:13px;text-anchor:end')) + `<path d="M${G.X(D_)} 104V222" stroke="var(--muted)" stroke-width="1.6" stroke-dasharray="4 4"/>` + `<path d="M${G.X(0)} ${G.Y(m.v)}L${x1} ${G.Y(Math.max(0, sisa))}" stroke="${J}" stroke-width="3.4" stroke-linecap="round"/>` + bulat(x1, G.Y(Math.max(0, sisa)), J, 5) + (aman ? '' : `<path d="M${x1} ${G.Y(0)}L${G.X(D_)} ${G.Y((D_ - habis) * o)}" stroke="${M}" stroke-width="3.4" stroke-linecap="round"/>` + bulat(G.X(D_), G.Y((D_ - habis) * o), M, 5)); s.innerHTML = g;
+      kata(!aman ? `LiOH habis sesudah ${desimal(habis, 1)} hari. Setelah itu karbon dioksida menumpuk sampai ${desimal((D_ - habis) * o, 1)} kg.` : pas ? (sisa < .05 ? 'Pas. LiOH-nya habis tepat saat pulang.' : `Cukup sampai pulang, dan hanya tersisa ${desimal(sisa, 1)} kg.`) : `Cukup, tetapi tersisa ${desimal(sisa, 1)} kg. Di roket, setiap kilogram yang tidak perlu harus dikurangi.`, !aman ? 'no' : pas ? 'ok' : ''); lapor(isi, {o, D: D_, m: m.v, aman, pas});
+    }
+    pilih(2); segar();
+  });
+  misi('kabin', {sepuluh: k => k.o === 3 && k.D === 10 && k.pas, panjang: k => k.o === 2 && k.D === 14 && k.pas, sendiri: k => k.o === 1 && k.m === 12 && k.D === 11 && k.aman});
+
+  /* ---------- 14. bereaksi sampai salah satunya habis ---------- */
+  buat('pembatas', isi => {
+    const R = [['Air', ['H2', 2, 8, 4], ['O2', 1, 6, 1], ['H2O', 2], ['hidrogen', 'oksigen']], ['Amonia', ['N2', 1, 6, 1], ['H2', 3, 9, 6], ['NH3', 2], ['nitrogen', 'hidrogen']]];
+    let n = 0, v = [], kali = 0, kilat = 0, henti = () => {}; const pilih = segmen(isi, 'Pilih reaksi', R.map(r => r[0]), i => { n = i; susun(); }), judul = barisJudul(isi), s = bidang(isi, 246, 'Kotak pereaksi, kotak hasil reaksi, dan dua balok yang menunjukkan setiap pereaksi cukup untuk berapa kali reaksi'), tempat = el('<div></div>'); isi.appendChild(tempat);
+    const [satu] = deret(isi, ['Reaksikan sekali', () => { if(bisa() > kali){ kali++; henti(); henti = gerakkan(.45, t => { kilat = 1 - t / .45; gambarkan(); }, () => { kilat = 0; segar(); }); segar(); } }, 1], ['Ulangi', () => { kali = 0; segar(); }]), kata = kabar(isi), bisa = () => Math.min(v[0] / R[n][1][1], v[1] / R[n][2][1]);
+    function susun(){ henti(); kali = kilat = 0; const [, A, B, C] = R[n]; judul.innerHTML = persamaan([A, B], [C]); tempat.innerHTML = ''; v = langkah(tempat, [A[0], B[0]], [A[2], B[2]], () => { kali = 0; segar(); }, 'molekul', [A[3], B[3]], [A[1], B[1]]); segar(); }
+    function gambarkan(){
+      const [, A, B, C] = R[n], t = [v[0] / A[1], v[1] / B[1]], S = 25, X0 = 104;
+      s.innerHTML = kotakMolekul([[A[0], v[0] - A[1] * kali], [B[0], v[1] - B[1] * kali]], 2, 4, 196, 146, 5) + panahReaksi(203, 77, 22) + kotakMolekul([[C[0], C[1] * kali]], 232, 4, 126, 146, 3) + (kilat ? `<circle cx="214" cy="77" r="${r1(12 + 26 * (1 - kilat))}" fill="#ffc44d" opacity="${r1(kilat * .85)}"/>` : '') + kecil(2, 173, 'Cukup untuk berapa kali reaksi?', 'start')
+        + [A, B].map((z, i) => { const y = 184 + 32 * i, w = t[i] <= t[1 - i] ? J : D; return teks(96, y + 16, `${v[i]} ${rumusSvg(z[0])}${z[1] > 1 ? ` ÷ ${z[1]}` : ''}`, 'style="text-anchor:end"') + [...Array(t[i])].map((_, j) => `<rect x="${X0 + S * j + 1}" y="${y}" width="${S - 2}" height="22" rx="5" fill="${w}" opacity="${j < kali ? .25 : 1}"/>`).join('') + teks(X0 + S * t[i] + 8, y + 16, `${t[i]} kali`, warna(w, 'text-anchor:start')); }).join('');
+    }
+    function segar(){
+      const [, A, B, C, N] = R[n], q = bisa(), selesai = kali === q, sisa = [v[0] - A[1] * kali, v[1] - B[1] * kali], pas = selesai && !sisa[0] && !sisa[1], i = sisa[0] ? 1 : 0; satu.disabled = selesai; if(!kilat) gambarkan();
+      kata(!kali ? `Baru dicampur. Satu kali reaksi memakai ${A[1]} ${rumus(A[0])} dan ${B[1]} ${rumus(B[0])}.` : !selesai ? `Sudah ${kali} kali bereaksi. Bahannya masih cukup.` : pas ? 'Keduanya habis bersamaan. Tidak ada yang tersisa.' : `<b>${N[i][0].toUpperCase() + N[i].slice(1)} habis</b>, jadi reaksinya berhenti. Tersisa ${sisa[1 - i]} ${rumus([A, B][1 - i][0])}, dan terbentuk ${C[1] * kali} ${rumus(C[0])}.`, selesai && kali ? 'ok' : ''); lapor(isi, {n, selesai: selesai && kali > 0, a: sisa[0], b: sisa[1], a0: v[0], b0: v[1]});
+    }
+    pilih(0); susun();
+  });
+  misi('pembatas', {pas: k => !k.n && k.selesai && !k.a && !k.b, sisa: k => !k.n && k.selesai && k.b === 2, banyak: k => k.n === 1 && k.selesai && !k.b && k.a > 0 && k.b0 > k.a0});
+
+  /* ---------- 15. soda kue, cuka, dan balon ---------- */
+  buat('soda', isi => {
+    // NaHCO3 84 g/mol, satu banding satu dengan asam cuka; satu mol gas 24,5 L pada 25 °C
+    const J_ = {}, s = bidang(isi, 258, 'Labu berisi cuka dan soda kue dengan balon di lehernya, dan grafik volume gas terhadap massa soda kue'), k = kendali(isi, true), g = geser(k, 'Soda kue', [0, 21, 2.1, 0], v => desimal(v) + ' g', segar), c = geser(k, 'Asam cuka', [.05, .2, .05, .1], v => desimal(v) + ' mol', segar), angka = hasil(isi, ['Volume gas (L)', 'Soda sisa (g)']), kata = kabar(isi);
+    function segar(){
+      const ns = g.v / 84, nc = c.v, nr = Math.min(ns, nc), V = nr * 24.5, sisa = (ns - nr) * 84, asam = nc - nr, pas = ns > 0 && sama(ns, nc), kunci = nc.toFixed(2); (J_[kunci] ??= new Set()).add(+g.v.toFixed(1));
+      const G = grafik(206, 34, 142, 172, [0, 21, 7], [0, 5, 1], 'soda kue (g)', 'gas (L)'), yl = 246 - 16 - 190 * nc, hw = y => 15 + (y - 166) / 68 * 39, w = V > 0 ? 116 * (V / 4.9) ** (1 / 3) : 24, vol = q => Math.min(q / 84, nc) * 24.5;
+      let o = `<path d="M${r1(80 - hw(yl))} ${r1(yl)}H${r1(80 + hw(yl))}L134 234Q138 246 126 246H34Q22 246 26 234z" fill="${asam > 1e-9 ? '#f2d77c' : '#a9d6ea'}" opacity=".85"/>`;
+      if(sisa > .01){ const r = 12 + 7 * Math.sqrt(sisa); o += `<path d="M${r1(80 - r)} 245A${r1(r)} ${r1(r * .42)} 0 0 1 ${r1(80 + r)} 245z" fill="#fff" stroke="#9aa3b5" stroke-width="1.4"/>`; }
+      o += `<path d="M65 142V166L26 234Q22 246 34 246H126Q138 246 134 234L95 166V142" fill="none" stroke="var(--muted)" stroke-width="2.6" stroke-linejoin="round"/>` + gambar('balon', 80 - w / 2, 148 - 1.2 * w, w, 1.2 * w) + `<rect x="62" y="141" width="36" height="13" rx="5" fill="#d8433a" stroke="#a52c26" stroke-width="1"/>`;
+      for(const q in J_) if(q !== kunci) o += [...J_[q]].map(m => `<circle cx="${G.X(m)}" cy="${G.Y(Math.min(m / 84, +q) * 24.5)}" r="3" fill="var(--muted)" opacity=".45"/>`).join('');
+      const T = [...J_[kunci]].sort((a, b) => a - b); o += G.o + `<path d="M${T.map(m => `${G.X(m)} ${G.Y(vol(m))}`).join('L')}" fill="none" stroke="${D}" stroke-width="2.6" stroke-linejoin="round"/>` + T.map(m => bulat(G.X(m), G.Y(vol(m)), D, 4.4)).join('') + bulat(G.X(g.v), G.Y(V), J, 7); s.innerHTML = o; angka(desimal(V), desimal(sisa, 1));
+      kata(!ns ? 'Tambahkan soda kue sedikit demi sedikit.' : pas ? 'Soda kue dan asamnya habis bersamaan.' : asam > 1e-9 ? `Soda kuenya habis. Asamnya masih ${desimal(asam)} mol, jadi balonnya masih bisa membesar.` : `<b>Asamnya habis.</b> Soda kue tersisa ${desimal(sisa, 1)} g, dan balonnya berhenti membesar.`, pas ? 'ok' : ''); lapor(isi, {pas, sisa: sama(sisa, 4.2, .01), balon: sama(V, 4.9, .01)});
+    }
+    segar();
+  });
+  misi('soda', {pas: k => k.pas, sisa: k => k.sisa, balon: k => k.balon});
 })();
