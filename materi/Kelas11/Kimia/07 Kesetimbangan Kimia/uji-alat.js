@@ -11,4 +11,8 @@ module.exports = {
     kapur: `akar.scrollIntoView(); const tunggui = async pola => { for(let i = 0; i < 80 && !pola.test($('.kabar').textContent); i++) await tunggu(500); await tunggu(700); }; await tunggui(/Setimbang/); geser(1, 12); await tunggui(/bertambah, tetapi/); await harap('batu ditambah', 'tambah'); geser(0, 898); await tunggui(/Setimbang|tetap/); await harap('1 atm', 'satu'); geser(0, 950); tombol('Keran terbuka'); await tunggui(/Habis/); await harap('semua terurai', 'habis');`,
     'pilah-wujud': `for(const g of ['Homogen', 'Heterogen', 'Homogen', 'Heterogen', 'Homogen', 'Heterogen']){ tombol(g); await tunggu(120); const b = $$('button').find(x => !x.classList.contains('hidden') && /^(Berikutnya|Selesai)/.test(x.textContent)); b.click(); await tunggu(120); } await harap('enam kesetimbangan', 'semua');`,
   },
+  'hukum-kesetimbangan-dan-tetapan-kc': {
+    'cari-k': `geser(0, 2); await tunggu(600); await harap('N2O4', 'satu'); tombol('HI'); await tunggu(200); geser(2, 2); await tunggu(600); await harap('HI', 'dua');`,
+    'susun-kc': `for(const [r, u] of [['Bawah', 'Bawah', 'Atas'], ['Tidak ditulis', 'Bawah', 'Tidak ditulis', 'Atas'], ['Bawah', 'Tidak ditulis', 'Atas', 'Atas']].entries()){ for(const t of u){ tombol(t); await tunggu(120); } if(r < 2) tombol('Reaksi berikutnya'); await tunggu(120); } await harap('tiga reaksi', 'tiga');`,
+  },
 };

@@ -199,4 +199,47 @@
       {n: ['2NaHCO3(s) ⇌ Na2CO3(s)', '+ H2O(g) + CO2(g)'], s: 'NaHCO3', k: 1, sesudah: 1, w: {gas: [10, ['#dc3b2b', '#7fb4e8']], padat: '#fafaf7'}, tanya: 'Soda kue yang dipanaskan.', benar: 'Benar. Dua padatan bersama dua gas.', salah: 'Cari zat berwujud (s) dan zat berwujud (g).'}]});
   });
   misi('pilah-wujud', {semua: k => k.benar === 6});
+
+  /* ---------- 4. mencari perbandingan yang tetap ----------
+     Empat wadah pada suhu yang sama. Pangkat tiap konsentrasi digeser sampai keempat batangnya sama tinggi. N₂O₄ pada 25 °C (Kc 0,0059) dan HI pada 443 °C (Kc 50). */
+  const naik = n => n > 1 ? `<tspan dy="-6" font-size=".72em">${n}</tspan><tspan dy="6">\u200b</tspan>` : '';
+  const siku = (z, n = 1) => `[${rs(z)}]${naik(n)}`;
+  // dua angka penting; yang sangat besar atau sangat kecil ditulis dengan pangkat sepuluh
+  const ringkas = v => { if(v >= 1e5 || v < 1e-3){ const e = Math.floor(Math.log10(v) + 1e-9); return `${tulis(v / 10 ** e, 1)}·10<tspan dy="-5" font-size=".74em">${e < 0 ? '−' : ''}${Math.abs(e)}</tspan>`; } const d = Math.max(0, 1 - Math.floor(Math.log10(v) + 1e-9)); return v >= 100 ? tulis(+v.toPrecision(3)) : tulis(+v.toPrecision(2), d); };
+  buat('cari-k', isi => {
+    const R = [{r: 'N2O4(g) ⇌ 2NO2(g)', T: '25 °C', z: ['NO2', 'N2O4'], benar: '2,1', koef: 'koefisien reaksinya, 2 dan 1', w: '#8a3a10', pekat: c => .1 + 12 * c[0], d: [[.0154, .0400], [.0243, .100], [.0384, .250], [.0615, .640]]},
+      {r: 'H2(g) + I2(g) ⇌ 2HI(g)', T: '443 °C', z: ['HI', 'H2', 'I2'], benar: '2,1,1', koef: 'koefisien reaksinya, 2, 1, dan 1', w: '#7a2bb0', pekat: c => .1 + 36 * c[2], d: [[.0707, .010, .010], [.0632, .004, .020], [.0500, .025, .002], [.0212, .003, .003]]}];
+    const pilih = segmen(isi, 'Reaksi', R.map(q => rh(q.z[q.z.length > 2 ? 0 : 1])), i => { k = i; atur(); }), s = bidang(isi, 352, 'Empat wadah gas pada suhu yang sama, tabel konsentrasinya, dan empat batang hasil perbandingannya'); s.style.marginTop = '12px';
+    const wadah = R.map(q => { const w = kendali(isi), G = q.z.map(z => geser(w, `Pangkat [${rh(z)}]`, [1, 3, 1, 1], v => String(v), lukis)); return {w, G}; }), kata = kabar(isi), CX = [106, 180, 254, 328]; let k = 0;
+    const tabung = (x, w, a, n) => `<path d="M${x - 17} 52Q${x - 17} 38 ${x - 5} 34V24H${x + 5}V34Q${x + 17} 38 ${x + 17} 52V82a17 17 0 0 1 -34 0Z" fill="${w}" fill-opacity="${r1(100 * Math.min(.92, a)) / 100}" stroke="#7f98a8" stroke-width="2" stroke-linejoin="round"/><path d="M${x - 10} 54V80" stroke="#fff" stroke-opacity=".75" stroke-width="3.4" stroke-linecap="round"/>` + teks(x + 1, 72, n);
+    function atur(){ pilih(k); wadah.forEach(({w}, i) => w.classList.toggle('hidden', i !== k)); lukis(); }
+    function lukis(){
+      const q = R[k], P = wadah[k].G.map(g => g.v), V = q.d.map(c => c.reduce((a, x, i) => i ? a / x ** P[i] : x ** P[0], 1)), M = Math.max(...V), sama = P.join() === q.benar, B = q.z.length, y1 = 122 + 19 * (B - 1), yb = y1 + 54, dasar = 344;
+      s.innerHTML = teks(180, 14, rs(q.r) + `<tspan fill="${SAMAR}" font-weight="600">, ${q.T}</tspan>`) + q.d.map((c, i) => tabung(CX[i], q.w, q.pekat(c), i + 1)).join('') + q.z.map((z, j) => kecil(4, 122 + 19 * j, siku(z), 'start', j ? D : J) + q.d.map((c, i) => kecil(CX[i], 122 + 19 * j, tulis(c[j], 4).replace(/0$/, ''), 'middle', 'var(--ink)')).join('')).join('')
+        + `<path d="M4 ${y1 + 10}H356" stroke="var(--line-2)" stroke-width="1.2"/>` + kecil(4, yb - 14, 'dihitung:', 'start') + teks(180, yb - 22, siku(q.z[0], P[0]), warna(J, 'font-size:15px')) + `<path d="M130 ${yb - 15}H230" stroke="var(--ink)" stroke-width="1.6"/>` + teks(180, yb + 1, q.z.slice(1).map((z, i) => siku(z, P[i + 1])).join(' '), warna(D, 'font-size:15px'))
+        + V.map((v, i) => { const h = Math.max(2.5, (dasar - yb - 34) * v / M); return `<rect x="${CX[i] - 21}" y="${r1(dasar - h)}" width="42" height="${r1(h)}" rx="4" fill="${sama ? U : SAMAR}" fill-opacity="${sama ? 1 : .55}"/>` + kecil(CX[i], dasar - h - 6, ringkas(v), 'middle', sama ? U : 'var(--ink)'); }).join('') + `<path d="M76 ${dasar}H358" stroke="var(--ink)" stroke-width="1.6"/>`;
+      kata(sama ? `<b>Keempatnya sama.</b> Pangkatnya sama dengan ${q.koef}.` : `Belum sama. Yang terbesar <b>${M / Math.min(...V) >= 10 ? tulis(M / Math.min(...V)) : tulis(M / Math.min(...V), 1)} kali</b> yang terkecil.`, sama ? 'ok' : ''); lapor(isi, {k, sama});
+    }
+    atur();
+  });
+  misi('cari-k', {satu: x => x.sama && x.k === 0, dua: x => x.sama && x.k === 1});
+
+  /* ---------- 4b. menyusun Kc zat demi zat ---------- */
+  buat('susun-kc', isi => {
+    // z: [rumus, koefisien, wujud, sisi]; sisi 1 = hasil reaksi
+    const R = [{z: [['N2', 1, 'g', 0], ['H2', 3, 'g', 0], ['NH3', 2, 'g', 1]], b: 1}, {z: [['Fe2O3', 1, 's', 0], ['CO', 3, 'g', 0], ['Fe', 2, 's', 1], ['CO2', 3, 'g', 1]], b: 1}, {z: [['CH3COOH', 1, 'aq', 0], ['H2O', 1, 'l', 0], ['CH3COO^−', 1, 'aq', 1], ['H3O^+', 1, 'aq', 1]], b: 2}], WUJUD = {s: 'padat', l: 'cair', g: 'gas', aq: 'larutan'};
+    const s = bidang(isi, 196, 'Persamaan reaksi di atas dan rumus tetapan kesetimbangan yang sedang disusun di bawahnya'), nama = ['Atas', 'Bawah', 'Tidak ditulis'], [a, b, c, lanjut, lagi] = tombol(isi, ...nama.map((t, i) => [t, () => jawab(i)]), ['Reaksi berikutnya', () => { r++; j = 0; tampil(); }, 1], ['↺', () => { r = j = 0; tampil(); }]), kata = kabar(isi); let r = 0, j = 0;
+    const tujuan = z => 'sl'.includes(z[2]) ? 2 : z[3] ? 0 : 1;
+    function lukis(){
+      const q = R[r], sudah = q.z.slice(0, j), suku = (z, i) => `<tspan fill="${i === j ? U : i < j ? SAMAR : 'var(--ink)'}"${i === j ? ' text-decoration="underline"' : ''}>${z[1] > 1 ? z[1] : ''}${rs(z[0])}(${z[2]})</tspan>`, sisi = k => q.z.map((z, i) => [z, i]).filter(([z]) => z[3] === k).map(([z, i]) => suku(z, i)).join(' + '), P = [0, 1, 2].map(t => sudah.filter(z => tujuan(z) === t)), habis = j >= q.z.length;
+      const isian = (x, y, Z, t) => Z.length ? teks(x, y, Z.map(z => siku(z[0], z[1])).join(' '), warna(t ? D : J, 'font-size:18px')) : habis ? '' : `<rect x="${x - 40}" y="${y - 18}" width="80" height="25" rx="7" fill="none" stroke="var(--line-2)" stroke-width="1.6" stroke-dasharray="5 5"/>`;
+      s.innerHTML = `<rect x=".8" y=".8" width="358.4" height="194.4" rx="14" fill="var(--line)" fill-opacity=".3" stroke="var(--line-2)" stroke-width="1.6"/>` + (q.b > 1 ? teks(180, 26, sisi(0) + ' ⇌') + teks(180, 48, sisi(1)) : teks(180, 34, sisi(0) + ' ⇌ ' + sisi(1), q.z.length > 3 ? 'style="font-size:13.4px"' : ''))
+        + teks(66, 118, `K<tspan dy="4" font-size=".7em">c</tspan><tspan dy="-4"> =</tspan>`, warna(U, 'font-size:20px;font-style:italic')) + isian(214, 102, P[0], 0) + `<path d="M104 112H324" stroke="var(--ink)" stroke-width="2"/>` + isian(214, 136, P[1], 1) + kecil(18, 180, 'tidak ditulis: ' + (P[2].map(z => `${rs(z[0])}(${z[2]})`).join(', ') || '…'), 'start');
+    }
+    function tampil(){ const q = R[r], habis = j >= q.z.length, akhir = habis && r === R.length - 1; [a, b, c].forEach(x => x.classList.toggle('hidden', habis)); lanjut.classList.toggle('hidden', !habis || akhir); lagi.classList.toggle('hidden', !akhir); lukis(); if(!habis) kata((j ? '' : r ? 'Reaksi baru. ' : '') + `Ke mana <b>${rh(q.z[j][0])}</b>, koefisien ${q.z[j][1]}, wujudnya ${WUJUD[q.z[j][2]]}?`); }
+    function jawab(i){ const q = R[r], z = q.z[j], t = tujuan(z), n = rh(z[0]); if(i !== t){ Alat.goyang([a, b, c][i]); kata(t === 2 ? `${n} berwujud ${WUJUD[z[2]]}. Konsentrasi zat padat dan cair murni tidak berubah.` : i === 2 ? `${n} berwujud ${WUJUD[z[2]]}, jadi ikut ditulis.` : z[3] ? `${n} ada di ruas kanan. Hasil reaksi ditulis di atas.` : `${n} ada di ruas kiri. Pereaksi ditulis di bawah.`, 'no'); return; }
+      j++; tampil(); if(j >= q.z.length) kata(['Selesai. Koefisien setiap zat menjadi <b>pangkat</b> konsentrasinya.', `Selesai. ${rh('Fe2O3')} dan Fe padat, jadi tidak ada di rumusnya.`, 'Selesai. Airnya cairan murni, jadi tidak ditulis.'][r], 'ok'); lapor(isi, {benar: r + (j >= q.z.length ? 1 : 0)}); }
+    tampil();
+  });
+  misi('susun-kc', {tiga: x => x.benar === 3});
 })();
