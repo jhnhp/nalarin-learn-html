@@ -23,4 +23,16 @@ module.exports = {
   'rumus-empiris-dan-molekul': {
     kelompok: `geser(0, 2); await tunggu(600); tombol('Benzena'); geser(0, 6); await harap('enam kelompok', 'benzena', 'kembar'); tombol('Vitamin'); geser(0, 2); await harap('dua kelompok', 'vitamin');`,
   },
+  'komposisi-persen-unsur': {
+    pupuk: `geser(0, 45); await harap('45 kg urea', 'urea'); tombol('ZA'); geser(0, 99); await harap('99 kg ZA', 'za'); tombol('Belerang'); geser(0, 66); await harap('16 kg belerang', 'belerang');`,
+  },
+  'rumus-empiris-dari-persen': {
+    krus: `const bakar = async (...L) => { for (const g of L) { geser(0, g); tombol('Bakar'); await tunggu(1500); } }; await bakar(2, 6); await harap('MgO', 'magnesium'); tombol('Aluminium'); await bakar(2, 7); ${koefisien(2, 3)} await harap('Al2O3', 'aluminium'); tombol('Tembaga'); await bakar(3, 8); ${koefisien(2, 1)} await harap('Cu2O', 'tembaga');`,
+  },
+  'rumus-molekul-dari-massa-molar': {
+    spektrum: `tombol('+ Tambah'); await harap('dua kelompok', 'cuka'); tombol('Yoghurt'); tombol('+ Tambah'); tombol('+ Tambah'); await harap('tiga kelompok', 'yoghurt'); tombol('Bayam'); tombol('+ Tambah'); await harap('dua kali 45', 'bayam');`,
+  },
+  'rumus-air-kristal-hidrat': {
+    terusi: `const panas = async () => { for (let i = 0; i < 5; i++) { tombol('Panaskan'); await tunggu(900); } }; await panas(); ${koefisien(5)} await harap('lima air', 'terusi'); tombol('Garam Inggris'); await panas(); ${koefisien(7)} await harap('tujuh air', 'inggris'); tombol('Gips'); await panas(); ${koefisien(2)} await harap('dua air', 'gips');`,
+  },
 };

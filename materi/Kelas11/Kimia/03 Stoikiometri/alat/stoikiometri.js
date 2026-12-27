@@ -24,7 +24,7 @@
 
   /* ---------- rumus dan model molekul ---------- */
   const rumus = t => t.replace(/([A-Za-z)])(\d+)/g, '$1<sub style="font-size:max(.7em,12px);line-height:0;vertical-align:-.26em">$2</sub>'), rumusSvg = t => t.replace(/([A-Za-z)])(\d+)/g, '$1<tspan dy="4" font-size=".78em">$2</tspan><tspan dy="-4">\u200b</tspan>');
-  const ATOM = {H: ['#eef1f7', 5.5, '#8a93a8'], C: ['#3a3f4a', 8.4, '#79829a'], O: ['#d9302c', 8, '#8f1d1a'], N: ['#3a62d8', 8.2, '#24409a'], S: ['#e8c22a', 10, '#9a7d0e'], Cl: ['#3fa34d', 10, '#236b2e'], Na: ['#8a55c8', 10, '#573089'], Mg: ['#9aa6b8', 9.6, '#5b6678'], Al: ['#a9b3c2', 9.6, '#667083'], Fe: ['#b8743c', 9.6, '#7a4a20'], Cu: ['#cf7a43', 9.6, '#8a4a22'], Ca: ['#7f8ea6', 11, '#4e5a70']};
+  const ATOM = {H: ['#eef1f7', 5.5, '#8a93a8'], C: ['#3a3f4a', 8.4, '#79829a'], O: ['#d9302c', 8, '#8f1d1a'], N: ['#3a62d8', 8.2, '#24409a'], S: ['#e8c22a', 10, '#9a7d0e'], Cl: ['#3fa34d', 10, '#236b2e'], Na: ['#8a55c8', 10, '#573089'], Mg: ['#9aa6b8', 9.6, '#5b6678'], Al: ['#a9b3c2', 9.6, '#667083'], Fe: ['#b8743c', 9.6, '#7a4a20'], Cu: ['#cf7a43', 9.6, '#8a4a22'], Ca: ['#7f8ea6', 11, '#4e5a70'], K: ['#7553c4', 11, '#472c86']};
   const BENTUK = {H2: [['H', -5, 0], ['H', 5, 0]], O2: [['O', -7, 0], ['O', 7, 0]], N2: [['N', -7, 0], ['N', 7, 0]], H2O: [['O', 0, -2], ['H', -8, 6], ['H', 8, 6]], CO2: [['O', -12, 0], ['O', 12, 0], ['C', 0, 0]], NH3: [['H', 0, 7], ['N', 0, -2], ['H', -9, 4], ['H', 9, 4]], CH4: [['H', -9, -6], ['H', 9, -6], ['C', 0, 0], ['H', -8, 8], ['H', 8, 8]]};
   if(!document.getElementById('kilau-atom')) document.body.insertAdjacentHTML('beforeend', '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="kilau-atom" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".8"/><stop offset=".42" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></radialGradient></defs></svg>');
   const atom = (a, x, y, s = 1) => `<circle cx="${r1(x)}" cy="${r1(y)}" r="${r1(ATOM[a][1] * s)}" fill="${ATOM[a][0]}" stroke="${ATOM[a][2]}" stroke-width="${r1(1.1 * s)}"/><circle cx="${r1(x)}" cy="${r1(y)}" r="${r1(ATOM[a][1] * s)}" fill="url(#kilau-atom)"/>`;
@@ -60,8 +60,8 @@
   /* ---------- 2. satu jungkat-jungkit untuk setiap unsur ---------- */
   const fpb = (a, b) => b ? fpb(b, a % b) : a;
   // sederet koefisien dengan tombol − dan +; v berisi nilainya
-  const langkah = (isi, nama, maks, ubah) => {
-    const d = el(`<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:8px;margin-top:10px">${nama.map(z => `<div style="display:grid;grid-template-columns:36px 1fr 36px;align-items:center;text-align:center;background:var(--surface-2);border-radius:13px;padding:6px"><button type="button" class="btn sm" aria-label="Kurangi koefisien ${z}" style="padding:0;height:40px;font-size:20px">−</button><span style="font-size:14px;line-height:1.25;white-space:nowrap"><b style="display:block;font:800 20px/1.15 var(--display)">1</b>${rumus(z)}</span><button type="button" class="btn sm" aria-label="Tambah koefisien ${z}" style="padding:0;height:40px;font-size:20px">+</button></div>`).join('')}</div>`), v = nama.map(() => 1);
+  const langkah = (isi, nama, maks, ubah, apa = 'koefisien') => {
+    const d = el(`<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:8px;margin-top:10px">${nama.map(z => `<div style="display:grid;grid-template-columns:36px 1fr 36px;align-items:center;text-align:center;background:var(--surface-2);border-radius:13px;padding:6px"><button type="button" class="btn sm" aria-label="Kurangi ${apa} ${z}" style="padding:0;height:40px;font-size:20px">−</button><span style="font-size:14px;line-height:1.25;white-space:nowrap"><b style="display:block;font:800 20px/1.15 var(--display)">1</b>${rumus(z)}</span><button type="button" class="btn sm" aria-label="Tambah ${apa} ${z}" style="padding:0;height:40px;font-size:20px">+</button></div>`).join('')}</div>`), v = nama.map(() => 1);
     isi.appendChild(d); [...d.children].forEach((c, i) => { const [a, , b] = c.children, isiKan = () => { c.querySelector('b').textContent = v[i]; a.disabled = v[i] === 1; b.disabled = v[i] === maks; }; a.onclick = () => { v[i]--; isiKan(); ubah(); }; b.onclick = () => { v[i]++; isiKan(); ubah(); }; isiKan(); }); return v;
   };
   buat('jungkat', isi => {
@@ -198,4 +198,106 @@
     pilih(0); segar();
   });
   misi('kelompok', {benzena: k => k.n === 1 && k.habis, vitamin: k => k.n === 2 && k.habis, kembar: k => k.kembar});
+
+  /* ---------- 8. bagian unsur: dari satu mol ke satu karung ---------- */
+  buat('pupuk', isi => {
+    const P = [['Urea', 'CO(NH2)2', {N: 28, O: 16, C: 12, H: 4}], ['ZA', '(NH4)2SO4', {N: 28, S: 32, O: 64, H: 8}], ['Kalium nitrat', 'KNO3', {N: 14, K: 39, O: 48}]], NAMA = {N: 'nitrogen', O: 'oksigen', C: 'karbon', H: 'hidrogen', S: 'belerang', K: 'kalium'};
+    let n = 0, u = 'N', tandaiU = () => {}; const pilih = segmen(isi, 'Pilih pupuk', P.map(p => p[0]), i => { n = i; u = 'N'; susun(); }), judul = barisJudul(isi), s = bidang(isi, 262, 'Balok massa satu mol pupuk yang dibagi menurut unsurnya, isi karung dengan perbandingan yang sama, dan keadaan padinya'), tempat = el('<div></div>'); isi.appendChild(tempat);
+    const k = kendali(isi), g = geser(k, 'Pupuk yang ditebar', [0, 160, 1, 20], v => v + ' kg', segar), angka = hasil(isi, ['Persen massa', 'Nitrogen (kg)']), label = isi.querySelectorAll('.angka div')[1].firstChild, kata = kabar(isi);
+    function susun(){ const U_ = Object.keys(P[n][2]).filter(x => x !== 'H'); tempat.innerHTML = ''; tandaiU = segmen(tempat, 'Pilih unsur yang dihitung', U_.map(x => NAMA[x][0].toUpperCase() + NAMA[x].slice(1)), i => { u = U_[i]; segar(); }); rapikanSegmen(tempat); tandaiU(U_.indexOf(u)); segar(); }
+    function segar(){
+      const [nama, r, a] = P[n], M = Object.values(a).reduce((p, q) => p + q, 0), f = a[u] / M, kg = g.v * f, S = 1.02, y0 = 252; let x = 6, o = '';
+      judul.innerHTML = `${rumus(r)} <span style="font-size:15px;font-weight:600;color:var(--muted)">${M} g/mol</span>`;
+      for(const z in a){ const w = 348 * a[z] / M, ya = z === u; o += `<rect x="${r1(x)}" y="6" width="${r1(w - 2)}" height="40" rx="6" data-u="${z}" style="cursor:pointer" fill="${ATOM[z][0]}" stroke="${ya ? 'var(--ink)' : ATOM[z][2]}" stroke-width="${ya ? 3 : 1}" opacity="${ya ? 1 : .5}"/>` + teks(x + w / 2 - 1, 31, w > 62 ? `${z} ${a[z]} g` : z, 'pointer-events="none"'); x += w; }
+      // karung: tingginya sebanding dengan massa pupuk, bagian bawahnya unsur yang dipilih
+      const h = g.v * S, hu = kg * S, kr = (t, w, lain) => t > .5 ? `<path d="M44 ${y0}q-5 ${r1(-t / 2)} 0 ${r1(-t)}h86q5 ${r1(t / 2)} 0 ${r1(t)}z" fill="${w}" ${lain}/>` : '';
+      o += [50, 100, 150].map(v => `<path d="M36 ${r1(y0 - v * S)}h4" stroke="var(--muted)" stroke-width="2"/>` + kecil(32, y0 - v * S + 4.5, v, 'end')).join('') + kecil(34, 82, 'kg', 'end') + `<path d="M40 ${r1(y0 - 160 * S)}V${y0}H138" fill="none" stroke="var(--muted)" stroke-width="2"/>` + kr(h, '#efece2', 'stroke="#b9b29c" stroke-width="1.5"') + kr(hu, ATOM[u][0], `stroke="${ATOM[u][2]}" stroke-width="1.5"`);
+      if(kg > 0) o += `<path d="M136 ${y0}h8M136 ${r1(y0 - hu)}h8M140 ${y0}V${r1(y0 - hu)}" stroke="var(--w-d)" stroke-width="2.2"/>` + teks(148, y0 - hu / 2 + 5, `${desimal(kg, 1)} kg`, warna(D, 'text-anchor:start'));
+      const kgN = g.v * a.N / M, sel = kgN < 14 ? 0 : kgN > 28 ? 2 : 1; o += potong('padi', 3, sel, 70, 80, 214, 88, 142) + kecil(286, 78, ['kurang nitrogen', 'cukup nitrogen', 'berlebihan, rebah'][sel]);
+      s.innerHTML = o; s.querySelectorAll('[data-u]').forEach(b => { b.onclick = () => { u = b.dataset.u; tandaiU(Object.keys(a).filter(x => x !== 'H').indexOf(u)); segar(); }; }); label.data = `${NAMA[u][0].toUpperCase() + NAMA[u].slice(1)} (kg)`; angka(`${desimal(100 * f, 1)}%`, desimal(kg, 1));
+      const pas = u === 'N' && Math.abs(kg - 21) < .05, bel = u === 'S' && Math.abs(kg - 16) < .05;
+      kata(pas ? `Pas. Di ${g.v} kg ${n === 1 ? 'ZA' : nama.toLowerCase()} ada 21 kg nitrogen, cukup untuk sawah ini.` : bel ? `Di ${g.v} kg ZA ada 16 kg belerang, dan ${desimal(kgN)} kg nitrogen.` : `Setiap ${M} g ${n === 1 ? 'ZA' : nama.toLowerCase()} berisi ${a[u]} g ${NAMA[u]}. Sawah ini butuh 21 kg nitrogen.`, pas || bel ? 'ok' : ''); lapor(isi, {n, pas, bel});
+    }
+    pilih(0); susun();
+  });
+  misi('pupuk', {urea: k => !k.n && k.pas, za: k => k.n === 1 && k.pas, belerang: k => k.bel});
+
+  /* ---------- grafik kecil ---------- */
+  // tx dan ty = [awal, akhir, jarak angka]; X dan Y menaruh titiknya
+  const grafik = (x, y, w, h, tx, ty, nx, ny, fx = v => desimal(v), fy = v => desimal(v)) => {
+    const urut = ([a, b, j]) => [...Array(Math.floor((b - a) / j + 1e-9) + 1)].map((_, i) => a + i * j), X = v => r1(x + (v - tx[0]) / (tx[1] - tx[0]) * w), Y = v => r1(y + h - (v - ty[0]) / (ty[1] - ty[0]) * h);
+    return {X, Y, o: urut(ty).map(v => `<path d="M${x} ${Y(v)}h${w}" stroke="var(--line)"/>` + kecil(x - 6, Y(v) + 4.5, fy(v), 'end')).join('') + urut(tx).map(v => kecil(X(v), y + h + 17, fx(v))).join('') + `<path d="M${x} ${y}V${y + h}H${x + w}" fill="none" stroke="var(--ink)" stroke-width="1.6"/>` + kecil(x - 4, y - 10, ny, 'start') + kecil(x + w, y + h + 34, nx, 'end')};
+  };
+  const bulat = (x, y, w, r = 5) => `<circle cx="${r1(x)}" cy="${r1(y)}" r="${r}" fill="${w}" stroke="var(--surface)" stroke-width="2"/>`;
+
+  /* ---------- 9. membakar logam, lalu mencari rumus abunya ---------- */
+  buat('krus', isi => {
+    // nama, lambang, massa atom, x : y yang benar, warna logam, warna abu
+    const Z = [['Magnesium', 'Mg', 24, 1, 1, '#b9c1ce', '#fbfbfa'], ['Aluminium', 'Al', 27, 2, 3, '#aeb8c6', '#f3f3ef'], ['Tembaga', 'Cu', 64, 2, 1, '#cf7a43', '#9c3626']], UKUR = [1, .975, 1.02, .985, 1.015, .99];
+    let n = 0, v = [1, 1], P = [], terang = 0, matang = false, henti = () => {}; const pilih = segmen(isi, 'Pilih logam', Z.map(z => z[0]), i => { n = i; susun(); }), judul = barisJudul(isi), s = bidang(isi, 214, 'Cawan berisi logam di kiri, dan grafik mol oksigen terhadap mol logam di kanan');
+    const k = kendali(isi), g = geser(k, 'Massa logam', [1, 8, 1, 2], w => `${desimal(w * .025 * Z[n][2])} g`, () => { matang = false; segar(); }); deret(isi, ['Bakar', bakar, 1], ['Hapus titik', () => { P = []; matang = false; segar(); }]);
+    const angka = hasil(isi, ['Massa abu (g)', 'Oksigennya (g)']), tempat = el('<div></div>'); isi.appendChild(tempat); const kata = kabar(isi);
+    function susun(){ henti(); P = []; matang = false; terang = 0; tempat.innerHTML = ''; v = langkah(tempat, [Z[n][1], 'O'], 4, segar, 'angka'); g.v = g.v; segar(); }
+    function bakar(){ henti(); henti = gerakkan(1.1, t => { terang = Math.sin(Math.PI * t / 1.1); if(t > .6) matang = true; gambarkan(); }, () => { const nl = g.v * .025, [, , , x, y] = Z[n], lama = P.findIndex(p => p[0] === nl); if(lama < 0) P.push([nl, nl * y / x * UKUR[P.length % UKUR.length]]); terang = 0; segar(); }); }
+    const tulisR = () => Z[n][1] + (v[0] > 1 ? v[0] : '') + 'O' + (v[1] > 1 ? v[1] : ''), cocok = () => v[0] * Z[n][4] === v[1] * Z[n][3];
+    function gambarkan(){
+      const G = grafik(164, 26, 178, 142, [0, .2, .1], [0, .3, .1], `mol ${Z[n][1]}`, 'mol O'), m = v[1] / v[0], x2 = Math.min(.2, .3 / m), pas = P.length > 1 && cocok(), w = 26 + 3 * g.v;
+      s.innerHTML = gambar('krus-alat', 6, 74, 122, 110) + `<ellipse cx="67" cy="103" rx="${w * .8}" ry="${r1(w * .24)}" fill="${matang ? Z[n][6] : Z[n][5]}" stroke="${matang ? 'rgba(90,60,50,.35)' : 'rgba(40,50,70,.5)'}" stroke-width="1.2"/>` + kecil(67, 204, matang ? 'abu' : Z[n][0].toLowerCase()) + (terang ? `<defs><radialGradient id="kilau-krus"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="${n === 2 ? '#ffb45e' : '#f4f8ff'}" stop-opacity=".9"/><stop offset="1" stop-color="${n === 2 ? '#ff8a2a' : '#cfe0ff'}" stop-opacity="0"/></radialGradient></defs><circle cx="67" cy="92" r="66" fill="url(#kilau-krus)" opacity="${r1(terang)}"/>` : '')
+        + G.o + `<path d="M${G.X(0)} ${G.Y(0)}L${G.X(x2)} ${G.Y(x2 * m)}" stroke="${pas ? H : D}" stroke-width="3" stroke-dasharray="${pas ? 'none' : '7 5'}" stroke-linecap="round"/>` + P.map(([a, b]) => bulat(G.X(a), G.Y(b), J, 6)).join('');
+    }
+    function segar(){
+      const [nama, l, ar, x, y] = Z[n], ml = g.v * .025 * ar, titik = P.find(p => sama(p[0], g.v * .025)), mo = titik ? titik[1] * 16 : 0, bagi = fpb(v[0], v[1]), pas = P.length > 1 && cocok(); gambarkan();
+      judul.innerHTML = rumus(tulisR()); angka(titik ? desimal(ml + mo) : '–', titik ? desimal(mo) : '–');
+      kata(!P.length ? 'Pilih massa logamnya, lalu bakar.' : P.length < 2 ? `Selisih massanya ${desimal(mo || P[0][1] * 16)} g, itulah oksigennya. Bakar lagi dengan massa lain.` : pas && bagi > 1 ? `Garisnya cocok, tetapi kedua angkanya masih bisa dibagi ${bagi}.` : pas ? `Cocok. Rumus abu ${nama.toLowerCase()} <b>${rumus(tulisR())}</b>.` : `Garis untuk ${rumus(tulisR())} ${v[1] / v[0] > y / x ? 'terlalu curam' : 'terlalu landai'}. Ubah angkanya.`, pas && bagi === 1 ? 'ok' : ''); lapor(isi, {n, pas: pas && bagi === 1});
+    }
+    pilih(0); susun();
+  });
+  misi('krus', {magnesium: k => !k.n && k.pas, aluminium: k => k.n === 1 && k.pas, tembaga: k => k.n === 2 && k.pas});
+
+  /* ---------- 10. menyusun kelompok atom sampai puncak spektrometer ---------- */
+  buat('spektrum', isi => {
+    // atom [lambang, x, y] dan ikatan [a, b, rangkap] tiap molekul
+    const Z = [['Cuka', {C: 1, H: 2, O: 1}, 30, 60, 'asam asetat', [['C', -28, 6], ['C', 6, -8], ['O', 8, -40], ['O', 38, 8], ['H', 60, -3], ['H', -50, -6], ['H', -40, 28], ['H', -18, 29]], [[0, 1], [1, 2, 2], [1, 3], [3, 4], [0, 5], [0, 6], [0, 7]]],
+      ['Yoghurt', {C: 1, H: 2, O: 1}, 30, 90, 'asam laktat', [['C', -58, 6], ['C', -24, -8], ['C', 12, 8], ['O', 14, 40], ['O', 46, -8], ['H', 67, 4], ['O', -24, -40], ['H', -3, -48], ['H', -26, 16], ['H', -80, -6], ['H', -70, 28], ['H', -48, 29]], [[0, 1], [1, 2], [2, 3, 2], [2, 4], [4, 5], [1, 6], [6, 7], [1, 8], [0, 9], [0, 10], [0, 11]]],
+      ['Bayam', {C: 1, H: 1, O: 2}, 45, 90, 'asam oksalat', [['C', -17, 0], ['C', 17, 0], ['O', -34, -29], ['O', 34, 29], ['O', -40, 24], ['H', -62, 15], ['O', 40, -24], ['H', 62, -15]], [[0, 1], [0, 2, 2], [1, 3, 2], [0, 4], [4, 5], [1, 6], [6, 7]]]];
+    let n = 0, x = 1; const pilih = segmen(isi, 'Pilih zat', Z.map(z => z[0]), i => { n = i; x = 1; segar(); }); rapikanSegmen(isi); const judul = barisJudul(isi), s = bidang(isi, 254, 'Kelompok atom yang dijajarkan pada sumbu massa sampai puncak dari spektrometer massa');
+    const [kurang, tambah] = deret(isi, ['− Kurangi', () => { x--; segar(); }], ['+ Tambah kelompok', () => { x++; segar(); }, 1]), angka = hasil(isi, ['Massa tersusun', 'Puncaknya']), kata = kabar(isi), tulisR = (a, q = 1) => Object.entries(a).map(([z, m]) => z + (m * q > 1 ? m * q : '')).join('');
+    function segar(){
+      const [nama, a, m, M, kimia, A, B] = Z[n], X = v => 16 + v * 3.24, y0 = 206, pas = m * x === M, lewat = m * x > M; let o = ''; kurang.disabled = x === 1; tambah.disabled = m * (x + 1) > 100;
+      judul.innerHTML = `${x > 1 ? x + ' × ' : ''}${rumus(tulisR(a))}${x > 1 ? ` = <span style="color:${pas ? 'var(--ok)' : 'var(--w-d)'}">${rumus(tulisR(a, x))}</span>` : ''}`;
+      if(pas){ const cx = 150, cy = 58; o += `<g stroke="var(--muted)" stroke-width="3">${B.map(([p, q, dua]) => { const [, x1, y1] = A[p], [, x2, y2] = A[q], L = Math.hypot(x2 - x1, y2 - y1), u = (y1 - y2) / L * 3, w = (x2 - x1) / L * 3; return (dua ? [1, -1] : [0]).map(t => `<path d="M${r1(cx + x1 + u * t)} ${r1(cy + y1 + w * t)}L${r1(cx + x2 + u * t)} ${r1(cy + y2 + w * t)}"/>`).join(''); }).join('')}</g>` + A.map(([z, p, q]) => atom(z, cx + p, cy + q, 1.25)).join(''); }
+      else o += teks(150, 62, '?', 'style="font-size:44px;fill:var(--line)"');
+      const kelompok = Object.entries(a).flatMap(([z, q]) => Array(q).fill(z));
+      for(let i = 0; i < x; i++) o += `<rect x="${r1(X(m * i) + 1)}" y="152" width="${r1(m * 3.24 - 2)}" height="52" rx="8" fill="color-mix(in srgb,${lewat ? 'var(--bad)' : pas ? 'var(--w-s)' : 'var(--w-d)'} 16%,var(--surface))" stroke="${lewat ? 'var(--bad)' : pas ? 'var(--w-s)' : 'var(--w-d)'}" stroke-width="1.8"/>` + kelompok.map((z, j) => atom(z, X(m * (i + .5)) + (j - (kelompok.length - 1) / 2) * 21, 170, 1.05)).join('') + kecil(X(m * (i + .5)), 197, m);
+      o += `<path d="M${X(0)} ${y0}H${X(100)}" stroke="var(--ink)" stroke-width="2"/>` + [0, 20, 40, 60, 80, 100].map(v => `<path d="M${r1(X(v))} ${y0}v5" stroke="var(--ink)" stroke-width="2"/>` + kecil(X(v), y0 + 20, v)).join('') + kecil(X(100), y0 + 40, 'massa (g/mol)', 'end');
+      o += `<path d="M${r1(X(M) - 5)} ${y0}L${r1(X(M))} 128L${r1(X(M) + 5)} ${y0}z" fill="var(--w-r)"/>` + teks(X(M), 121, M, warna(U)); s.innerHTML = o; angka(m * x, M);
+      kata(pas ? `Tepat di puncaknya. Rumus molekul ${kimia} <b>${rumus(tulisR(a, x))}</b>.` : lewat ? `Kelebihan. ${x} × ${m} = ${x * m}, padahal puncaknya di ${M}.` : `Baru ${x} × ${m} = ${x * m}. Puncaknya di ${M}.`, pas ? 'ok' : lewat ? 'no' : ''); lapor(isi, {n, pas});
+    }
+    pilih(0); segar();
+  });
+  misi('spektrum', {cuka: k => !k.n && k.pas, yoghurt: k => k.n === 1 && k.pas, bayam: k => k.n === 2 && k.pas});
+
+  /* ---------- 11. memanaskan kristal sampai airnya habis ---------- */
+  buat('terusi', isi => {
+    const Z = [['Terusi', 'CuSO4', 3.19, 5, 1], ['Garam Inggris', 'MgSO4', 2.4, 7, 2], ['Gips', 'CaSO4', 2.72, 2, 2]], SISA = [1, .5, .2, .05, 0, 0, 0], N = .02;
+    let n = 0, kali = 0, kini = 1, v = [1], henti = () => {}; const pilih = segmen(isi, 'Pilih kristal', Z.map(z => z[0]), i => { n = i; susun(); }), judul = barisJudul(isi), s = bidang(isi, 298, 'Cawan di atas neraca, grafik massa setiap kali selesai dipanaskan, dan dua balok untuk membandingkan mol air dengan mol garam'), massa = f => Z[n][2] + N * Z[n][3] * 18 * f;
+    const [panas] = deret(isi, ['Panaskan 5 menit', () => { if(kali < 6){ kali++; henti(); const dari = kini, ke = SISA[kali]; henti = gerakkan(.7, t => { kini = dari + (ke - dari) * t / .7; gambarkan(t < .7); }, segar); } }, 1], ['Ulangi', () => { kali = 0; kini = 1; henti(); segar(); }]), tempat = el('<div style="max-width:210px;margin:0 auto"></div>'); isi.appendChild(tempat); const kata = kabar(isi);
+    function susun(){ henti(); kali = 0; kini = 1; tempat.innerHTML = ''; v = langkah(tempat, ['H2O'], 10, segar, 'jumlah'); segar(); }
+    const tetap = () => kali > 0 && SISA[kali] === SISA[kali - 1], pas = () => tetap() && v[0] === Z[n][3];
+    function gambarkan(api){
+      const G = grafik(212, 26, 140, 116, [0, 6, 2], [0, 6, 2], 'kali dipanaskan', 'massa (g)'), air = (massa(1) - massa(kini)) / 18, S = 1330, X0 = 84, ya = pas();
+      let o = potong('cawan', 4, 0, 120, 80, 18, 32, 144) + potong('cawan', 4, Z[n][4], 120, 80, 18, 32, 144, `opacity="${r1(Math.min(1, kini * 1.3))}"`) + potong('cawan', 4, 3, 120, 80, 18, 32, 144, `opacity="${r1(1 - kini)}"`);
+      if(api) o += [60, 90, 120].map((x, i) => `<path d="M${x} 44c-7 -9 7 -13 0 -24" fill="none" stroke="var(--muted)" stroke-width="2.4" stroke-linecap="round" opacity="${.5 + .2 * i}"/>`).join('');
+      o += `<rect x="22" y="126" width="136" height="38" rx="9" fill="var(--surface-2)" stroke="var(--line)" stroke-width="1.5"/><rect x="48" y="132" width="84" height="26" rx="5" fill="#b9d6b4"/><text x="90" y="151" font-size="17" font-weight="800" text-anchor="middle" fill="#1b2a1b">${desimal(+massa(kini).toFixed(2), 2)} g</text>`;
+      o += G.o + SISA.slice(0, kali + 1).map((f, i, a) => (i ? `<path d="M${G.X(i - 1)} ${G.Y(massa(a[i - 1]))}L${G.X(i)} ${G.Y(massa(f))}" stroke="${J}" stroke-width="2.4"/>` : '')).join('') + SISA.slice(0, kali + 1).map((f, i) => bulat(G.X(i), G.Y(massa(f)), J, 4.6)).join('');
+      o += teks(76, 216, 'mol air', warna(D, 'text-anchor:end')) + `<rect x="${X0}" y="198" width="${r1(Math.max(1, air * S))}" height="26" rx="5" fill="${D}"/>` + teks(76, 256, `${v[0]} × garam`, warna(J, 'text-anchor:end')) + [...Array(v[0])].map((_, i) => `<rect x="${r1(X0 + i * N * S + .8)}" y="238" width="${r1(N * S - 1.6)}" height="26" rx="5" fill="${ya ? H : J}"/>`).join('');
+      o += tetap() ? kecil(X0, 290, `garam ${tulis(N, 2)} mol, air ${tulis(air, 2)} mol`, 'start') : kecil(X0, 290, 'massanya belum tetap', 'start'); s.innerHTML = o;
+    }
+    function segar(){
+      kini = SISA[kali]; gambarkan(); const [nama, r, , x] = Z[n], ok = pas(); panas.disabled = kali === 6; judul.innerHTML = `${rumus(r)} · ${tetap() ? '' : '<i>x</i> '}${tetap() ? (v[0] > 1 ? v[0] : '') : ''}${rumus('H2O')}`;
+      kata(!kali ? `Massa awalnya ${desimal(massa(1))} g. Panaskan untuk mengusir airnya.` : !tetap() ? `Massanya masih turun. Panaskan lagi sampai tidak berubah.` : ok ? `Sama panjang. Setiap satu ${rumus(r)} ditemani <b>${x} molekul air</b>.` : `Massanya sudah tetap. Airnya ${v[0] < x ? 'masih lebih banyak' : 'lebih sedikit'} daripada ${v[0]} kali garamnya.`, ok ? 'ok' : ''); lapor(isi, {n, pas: ok});
+    }
+    pilih(0); susun();
+  });
+  misi('terusi', {terusi: k => !k.n && k.pas, inggris: k => k.n === 1 && k.pas, gips: k => k.n === 2 && k.pas});
 })();
