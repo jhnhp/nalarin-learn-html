@@ -74,12 +74,12 @@ misi: tiga | Susun $K_c$ untuk ketiga reaksi
 
 :::bertahap
 ### Tabung gas
-Di tabung yang lebih hangat, $[\mathrm{N_2O_4}] = 0,16$ M dan $[\mathrm{NO_2}] = 0,040$ M. Berapa $K_c$-nya?
+Di tabung yang lebih hangat, $[\mathrm{N_2O_4}] = 0,16$ M dan $[\mathrm{NO_2}] = 0,040$ M. Berapa $K_c$-nya?
 1. $K_c = \dfrac{[\mathrm{NO_2}]^2}{[\mathrm{N_2O_4}]}$
 2. $K_c = \dfrac{0,040^2}{0,16}$
 3. $K_c = 0,010$
 ### Larutan merah darah
-$\mathrm{Fe^{3+}} + \mathrm{SCN^-} \rightleftharpoons \mathrm{FeSCN^{2+}}$. Konsentrasinya berturut-turut 0,010 M, 0,0020 M, dan 0,0028 M.
+$\mathrm{Fe^{3+}} + \mathrm{SCN^-} \rightleftharpoons \mathrm{FeSCN^{2+}}$. Konsentrasinya berturut-turut 0,010 M, 0,0020 M, dan 0,0028 M.
 1. Yang di atas adalah $[\mathrm{FeSCN^{2+}}] =$ [[0,0028]] M.
 2. Yang di bawah: $0,010 \times 0,0020 =$ [[0,00002]]
 3. $K_c =$ [[140]]
@@ -94,7 +94,7 @@ bahas: C padat, jadi $K_c = \dfrac{[\mathrm{CO}]^2}{[\mathrm{CO_2}]} = \dfrac{0,
 ## Di dunia nyata | Besar dan kecilnya K
 
 :::svg gambar/k-besar-kecil.svg
-Reaksi $\mathrm{A} \rightleftharpoons \mathrm{B}$ dengan 20 molekul. $K_c$ kecil: hampir semuanya tetap A (biru). $K_c$ besar: hampir semuanya menjadi B (jingga).
+Reaksi $\mathrm{A} \rightleftharpoons \mathrm{B}$ dengan 20 molekul. $K_c$ kecil: hampir semuanya tetap A (biru). $K_c$ besar: hampir semuanya menjadi B (jingga).
 :::
 
 ![Foto rontgen yang memperlihatkan lambung dan usus berwarna putih terang, dan segelas cairan putih di meja](gambar/rontgen.webp "Barium sulfat menahan sinar-X, jadi lambung yang dilapisinya tampak putih.")

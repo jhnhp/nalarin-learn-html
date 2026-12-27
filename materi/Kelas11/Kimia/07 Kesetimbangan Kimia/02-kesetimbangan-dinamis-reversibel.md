@@ -36,7 +36,7 @@ $$\mathrm{N_2O_4} \rightleftharpoons 2\,\mathrm{NO_2}$$
 Kilat biru berarti reaksi ke kanan, kilat jingga berarti reaksi ke kiri.
 misi: setimbang | Tunggu sampai kedua lajunya sama
 misi: balik | Mulai dari $\mathrm{NO_2}$, lalu bandingkan jumlah akhirnya
-misi: ikuti | Tandai satu molekul, dan tunggu ia berubah 3 kali
+misi: ikuti | Tandai satu molekul, dan tunggu ia berubah 3 kali
 :::
 
 ## Konsep dan contoh | Jumlahnya tetap, isinya terus berganti
@@ -46,7 +46,7 @@ Keadaan saat laju reaksi maju **sama dengan** laju reaksi balik. Jumlah setiap z
 :::
 
 :::awas Setimbang bukan berarti sama banyak
-Di wadahmu tadi tersisa 12 molekul $\mathrm{N_2O_4}$ dan 16 molekul $\mathrm{NO_2}$. Yang sama adalah **lajunya**, bukan jumlahnya.
+Di wadahmu tadi tersisa 12 molekul $\mathrm{N_2O_4}$ dan 16 molekul $\mathrm{NO_2}$. Yang sama adalah **lajunya**, bukan jumlahnya.
 :::
 
 Dimulai dari sisi mana pun, hasil akhirnya sama: 12 dan 16.
@@ -71,7 +71,7 @@ jawab: 0,06
 satuan: M
 keliru: 0,04 | Itu yang tersisa. Yang bereaksi adalah selisihnya dari konsentrasi awal.
 keliru: 0,12 | Itu $\mathrm{NO_2}$ yang terbentuk. Setiap $\mathrm{N_2O_4}$ menghasilkan dua $\mathrm{NO_2}$.
-bahas: $0,10 - 0,04 = 0,06$ M. Yang terbentuk dua kalinya, 0,12 M, karena setiap $\mathrm{N_2O_4}$ menghasilkan dua $\mathrm{NO_2}$.
+bahas: $0,10 - 0,04 = 0,06$ M. Yang terbentuk dua kalinya, 0,12 M, karena setiap $\mathrm{N_2O_4}$ menghasilkan dua $\mathrm{NO_2}$.
 :::
 
 ## Di dunia nyata | Syaratnya, wadahnya tertutup

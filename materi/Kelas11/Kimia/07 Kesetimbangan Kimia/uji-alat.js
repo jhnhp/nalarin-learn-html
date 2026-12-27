@@ -15,4 +15,7 @@ module.exports = {
     'cari-k': `geser(0, 2); await tunggu(600); await harap('N2O4', 'satu'); tombol('HI'); await tunggu(200); geser(2, 2); await tunggu(600); await harap('HI', 'dua');`,
     'susun-kc': `for(const [r, u] of [['Bawah', 'Bawah', 'Atas'], ['Tidak ditulis', 'Bawah', 'Tidak ditulis', 'Atas'], ['Bawah', 'Tidak ditulis', 'Atas', 'Atas']].entries()){ for(const t of u){ tombol(t); await tunggu(120); } if(r < 2) tombol('Reaksi berikutnya'); await tunggu(120); } await harap('tiga reaksi', 'tiga');`,
   },
+  'perhitungan-tabel-ice-kesetimbangan': {
+    'tabel-mbs': `geser(0, 1); await tunggu(600); await harap('2 mol NH3', 'ukur'); geser(0, 2); await tunggu(600); await harap('Kc 30', 'tetapan'); tombol('SO3'); await tunggu(200); geser(0, 1); await tunggu(600); await harap('O2 tersisa 2 mol', 'so3');`,
+  },
 };

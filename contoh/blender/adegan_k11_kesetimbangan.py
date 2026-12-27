@@ -361,3 +361,35 @@ def k11e_rontgen():
     pipa([(x0 - .45, y - .05, 3.25), (x0 - .95, y - .05, 3.0), (x0 - .8, y - .05, 2.45)] + [(x0 + 1.05 * cos(pi * i) * (.75 + .1 * (i % 3)), y - .05, 2.45 - .17 * i) for i in range(1, 9)], .15, p, ujung=None)
     bubut([(0, .05), (.62, .05), (.74, 1.75), (.8, 1.78), (.8, 1.7), (.68, .02), (0, 0)], kaca_jernih('kaca gelas barium', '#a9cbd8', .7, .03, 2.4), (4.4, .3, 0), seg=64); bubut([(0, .08), (.58, .08), (.68, 1.35), (0, 1.35)], mat('cairan barium', '#fbfaf6', .5, sss=.2), (4.4, .3, 0), seg=64)
     antara((4.2, .1, .4), (5.0, .5, 2.5), .05, mat('sedotan', '#3c7be0', .4)); lampu((6, -6, 8), 620, 4, '#fff0dc', (3, 0, 1)); lampu((-7, -6, 6), 220, 4, '#cfe0ff', (0, 2, 2)); kamera((.6, -11.5, 4.3), (.55, 3, 3.6), 36); return dict(terang=.08)
+
+# ---------- pelajaran 5: wadah reaksi dengan satu alat ukur, dan mesin gas darah ----------
+def _layar_angka(x, y, z, baris, L=3.2, T=1.5, w='#7dffa6', rot=(0, 0, 0)):
+    """Kotak alat ukur dengan layar gelap; baris: [(tulisan, ukuran, dx, dz, warna)]"""
+    with Kumpul() as g:
+        kubus((L, .9, T), (0, 0, T / 2), mat('badan alat ukur', '#e7ebf0', .4, lapis=.4), .12); kubus((L - .34, .06, T - .4), (0, -.46, T / 2), mat('layar alat', '#0d1a16', .25, lapis=.5), .03)
+        for t, u, dx, dz, c in baris: _tulis(t, u, (dx, -.51, T / 2 + dz), pijar('angka layar ' + (c or w), c or w, 1.5))
+    return induk(g.isi, (x, y, z), rot)
+def k11e_pengukur():
+    """Reaktor baja di laboratorium. Alat ukurnya hanya menampilkan satu gas: NH3."""
+    langit([(-1, '#aeb6c4'), (0, '#e9eef6'), (1, '#ffffff')], .55); kubus((60, .4, 24), (0, 6.2, 6), mat('dinding lab', '#cfdbe4', .95), 0); lt = mat('lantai lab', '#b9c3cc', .35, lapis=.4); kubus((60, 30, .3), (0, -4, -.15), lt, 0); b, k = _baja('#c9d0da', .24), _baja('#8a93a3', .35)
+    for i in range(-4, 5): kubus((.06, .1, 24), (3.2 * i, 5.97, 6), mat('nat dinding', '#b4c3cf', .9), 0)
+    x = -2.6; bubut([(0, 1.0)] + [(2.05 * sin(q), 2.0 - 1.0 * cos(q)) for q in [pi / 2 * i / 14 for i in range(1, 15)]] + [(2.05, 4.6)] + [(2.05 * cos(q), 4.6 + 1.0 * sin(q)) for q in [pi / 2 * i / 14 for i in range(1, 15)]], b, (x, 1.2, 0), seg=96); [bubut([(2.05, z), (2.19, z), (2.19, z + .22), (2.05, z + .22)], k, (x, 1.2, 0), seg=96) for z in (2.0, 4.35)]
+    [antara((x + 1.55 * cos(q), 1.2 + 1.55 * sin(q), 0), (x + 1.55 * cos(q), 1.2 + 1.55 * sin(q), 1.7), .13, k) for q in (.8, 2.35, 3.93, 5.5)]
+    silinder(.62, .5, (x, -1.0, 3.15), k, .04, (pi / 2, 0, 0)); silinder(.46, .1, (x, -1.42, 3.15), pijar('jendela reaktor', '#ffb14d', .9), .02, (pi / 2, 0, 0)); [bola(.06, (x + .54 * cos(i * pi / 4), -1.5, 3.15 + .54 * sin(i * pi / 4)), b, seg=16) for i in range(8)]
+    for dx, w in ((-.7, '#3c6be0'), (.7, '#dfe3e8')): pipa([(x + dx, 1.2, 5.3), (x + dx, 1.2, 6.6), (x + dx * 2.2, 1.4, 7.2), (x + dx * 6, 1.6, 7.3), (x + dx * 20, 1.8, 7.3)], .17, _cat(w)); bubut([(.17, 0), (.34, .02), (.34, .24), (.17, .26)], k, (x + dx, 1.2, 5.75), seg=40)
+    kubus((5.4, 2.0, .24), (4.2, .5, 1.9), kayu('bangku lab', '#c99b66', '#9b6f42', 1.2, 'X', .5, .2), .05); [kubus((.2, 1.7, 1.9), (4.2 + s * 2.4, .5, .92), k, .03) for s in (-1, 1)]
+    _layar_angka(4.2, .3, 2.02, [('NH', .62, -.98, .02, None), ('3', .36, -.49, -.15, None), ('2 mol', .62, .62, .02, None)], 3.7, 1.75); pipa([(x + 1.95, 1.0, 3.5), (.4, .9, 3.5), (1.1, .7, 3.1), (2.4, .5, 2.9)], .1, _karet('#343a46'))
+    for i, (h, w) in enumerate([('N', '#3c6be0'), ('H', '#aeb6c2')]): px = -7.3 + 1.55 * i; bubut([(0, 0), (.62, 0), (.66, .1), (.66, 3.5), (.42, 4.1), (.2, 4.25), (.2, 4.6), (0, 4.6)], _cat(w), (px, 2.6, 0), seg=64); _tulis(h, .58, (px, 1.93, 2.5), mat('huruf tabung gas', '#ffffff' if i == 0 else '#30394a', .6)); _tulis('2', .34, (px + .33, 1.93, 2.32), mat('huruf tabung gas', '#ffffff' if i == 0 else '#30394a', .6))
+    lampu((-7, -8, 9), 900, 5, '#fff2df', (-1, 0, 3)); lampu((8, -6, 7), 420, 4, '#dfe9ff', (2, 0, 3)); kamera((.2, -15.5, 4.7), (0, 1, 3.5), 38); return dict(terang=.02)
+def k11e_gasdarah():
+    """Mesin gas darah: pH dan pCO2 diukur, HCO3- dihitung."""
+    langit([(-1, '#b7c4cf'), (0, '#f1f6fb'), (1, '#ffffff')], .55); layar('#dbe8ee', 40, 7, 20, 3); p, a = mat('badan mesin', '#f3f6f9', .35, lapis=.4), mat('aksen mesin', '#2f8f9d', .4, lapis=.4)
+    kubus((6.6, 3.2, 1.7), (0, .6, .85), p, .22); kubus((6.62, 3.22, .22), (0, .6, .55), a, .04); kubus((5.6, .7, 4.0), (0, 1.3, 3.6), p, .2, (-.12, 0, 0)); kubus((5.0, .08, 3.4), (0, .92, 3.62), mat('layar mesin', '#0f1d2b', .2, lapis=.6), .04, (-.12, 0, 0))
+    h, u = pijar('angka mesin', '#e8f6ff', 1.3), pijar('angka hitung', '#ffc861', 1.5)
+    for i, (n, v, m) in enumerate([('pH', '7,40', h), ('pCO', '40', h), ('HCO', '24', u)]):
+        z = 4.62 - 1.02 * i; y = .84 + .12 * (z - 3.62); _tulis(n, .62, (-1.35, y, z), m, (pi / 2 - .12, 0, 0)); _tulis(v, .7, (1.35, y, z), m, (pi / 2 - .12, 0, 0))
+        if i: _tulis('2' if i == 1 else '3', .36, (-.61 if i == 1 else -.55, y, z - .19), m, (pi / 2 - .12, 0, 0))
+        if i == 2: _tulis('−', .38, (-.5, y, z + .19), m, (pi / 2 - .12, 0, 0))
+        if i < 2: kubus((4.5, .02, .03), (0, y - .01, z - .5), pijar('garis mesin', '#3f5a72', .8), 0, (-.12, 0, 0))
+    silinder(.26, .5, (1.9, -1.0, .95), a, .03, (pi / 2, 0, 0)); g = kaca_jernih('kaca semprit', '#b8d4df', .7, .03, 2.4); q = (1.9, -1.35, .95); bubut([(0, 0), (.3, 0), (.3, 1.9), (0, 1.9)], g, (1.9, -3.3, .95), rot=(-pi / 2, 0, 0), seg=48); bubut([(0, .02), (.26, .02), (.26, 1.25), (0, 1.25)], mat('darah semprit', '#a01522', .25, lapis=.8), (1.9, -2.65, .95), rot=(-pi / 2, 0, 0), seg=48); silinder(.42, .1, (1.9, -4.05, .95), p, .02, (pi / 2, 0, 0)); silinder(.1, .8, (1.9, -3.65, .95), p, .02, (pi / 2, 0, 0))
+    lampu((-6, -7, 8), 620, 5, '#fff4e6', (0, 0, 2.4)); lampu((6, -4, 6), 260, 4, '#dceaff', (0, 0, 2.5)); kamera((-1.6, -13.2, 4.4), (.05, 0, 2.85), 49); return dict(terang=.02)

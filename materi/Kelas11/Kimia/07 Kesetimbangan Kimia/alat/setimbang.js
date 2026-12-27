@@ -242,4 +242,23 @@
     tampil();
   });
   misi('susun-kc', {tiga: x => x.benar === 3});
+
+  /* ---------- 5. tabel M-B-S: mula-mula, bereaksi, setimbang ----------
+     Satu gambar molekul = 0,5 mol, wadahnya 10 L. z: [zat, koefisien (hasil reaksi negatif), mol mula-mula] */
+  buat('tabel-mbs', isi => {
+    const R = [{n: 'NH3', z: [['N2', 1, 4], ['H2', 3, 9], ['NH3', -2, 0]], maks: 2.5}, {n: 'SO3', z: [['SO2', 2, 4], ['O2', 1, 3], ['SO3', -2, 0]], maks: 1.5}], kl = id(), XS = [121, 215, 309], V = 10;
+    const pilih = segmen(isi, 'Reaksi', R.map(q => rh(q.n)), i => { k = i; x.r.max = R[i].maks; x.v = 0; pilih(i); lukis(); }), s = bidang(isi, 262, 'Tiga kotak molekul dan tabel mula-mula, bereaksi, serta setimbang untuk tiap zat'); s.style.marginTop = '12px'; let k = 0;
+    const x = geser(kendali(isi), 'Reaksinya berjalan', [0, 2.5, .5, 0], v => `${desimal(v, 1)} dari ${desimal(R[k].maks, 1)}`, lukis), angka = hasil(isi, ['K<sub style="line-height:0">c</sub> dari tabel ini']), kata = kabar(isi);
+    const tanda = v => v > 0 ? '−' + desimal(v, 1) : v < 0 ? '+' + desimal(-v, 1) : '0';
+    function lukis(){
+      const q = R[k], X = x.v, sisa = q.z.map(([, c, n]) => n - c * X), M = sisa.map(n => n / V), hasilnya = M[2] ** 2 / (M[0] ** q.z[0][1] * M[1] ** q.z[1][1]);
+      const baris = (y, nama, isinya, w = 'var(--ink)') => kecil(2, y, nama, 'start', w === U ? U : SAMAR) + XS.map((cx, i) => teks(cx, y, isinya[i], warna(w === null ? q.z[i][1] > 0 ? D : J : w))).join('');
+      s.innerHTML = `<defs>${kilau(kl)}</defs>` + q.z.map(([z, c, n], i) => { const kol = z === 'H2' ? 5 : z[0] === 'S' ? 3 : 4, ada = Math.round(2 * sisa[i]), penuh = Math.max(ada, 2 * n), dx = 84 / kol, dy = z === 'H2' ? 21.5 : z === 'NH3' || z[0] === 'S' ? 29 : 42, besar = {H2: .92, N2: .98, NH3: 1, SO2: .74, O2: .98, SO3: .72}[z]; return `<rect x="${XS[i] - 45}" y="2" width="90" height="92" rx="10" fill="var(--line)" fill-opacity=".5" stroke="var(--line-2)" stroke-width="1.8"/>` + [...Array(penuh)].map((_, j) => molekul(kl, z, XS[i] - 42 + dx * (j % kol + .5), 4.5 + dy * (Math.floor(j / kol) + .5), besar, z.length > 2 && z !== 'NH3' ? 9 * (j % 3) - 9 : 23 * j, j < ada ? '' : 'opacity=".2"')).join('') + teks(XS[i], 114, (i === 1 ? '+ ' : i === 2 ? '⇌ ' : '') + (Math.abs(c) > 1 ? Math.abs(c) : '') + rs(z), warna(c > 0 ? D : J, 'font-size:15.5px')); }).join('')
+        + `<path d="M2 124H358" stroke="var(--ink)" stroke-width="1.6"/>` + baris(145, 'Mula-mula', q.z.map(z => desimal(z[2]))) + baris(170, 'Bereaksi', q.z.map(z => tanda(z[1] * X)), null) + `<path d="M2 181H358" stroke="var(--line-2)" stroke-width="1.4"/><rect x="0" y="185" width="360" height="27" rx="7" fill="${U}" fill-opacity=".12"/>` + baris(203, 'Setimbang', sisa.map(n => desimal(n, 1)), U) + baris(233, 'dibagi 10', M.map(m => desimal(m, 2) + ' M')) + kecil(180, 257, 'satu gambar = 0,5 mol, wadah 10 L');
+      angka(X ? desimal(+hasilnya.toPrecision(2), 3) : '0'); const [a, b, c] = q.z;
+      kata(X ? `${rh(a[0])}, ${rh(b[0])}, dan ${rh(c[0])} berubah dengan perbandingan <b>${a[1]} : ${b[1]} : ${-c[1]}</b>, sama dengan koefisiennya.` : 'Belum ada yang bereaksi. Geser untuk menjalankan reaksinya.', X ? 'ok' : ''); lapor(isi, {k, X});
+    }
+    pilih(0); lukis();
+  });
+  misi('tabel-mbs', {ukur: q => q.k === 0 && q.X === 1, tetapan: q => q.k === 0 && q.X === 2, so3: q => q.k === 1 && q.X === 1});
 })();
