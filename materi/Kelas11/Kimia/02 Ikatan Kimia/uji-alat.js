@@ -47,4 +47,12 @@ module.exports = {
     london: `akar.scrollIntoView(); $$('.segmen button')[4].click(); await harap('paling besar', 'xenon'); for(let i = 0; i < 60 && !/Kedua awan/.test(akar.textContent); i++){ if(/Gerakkan/.test(akar.textContent)) tombol('Gerakkan'); await tunggu(170); tombol('Bekukan'); await tunggu(30); } await harap('Kedua awan', 'sesaat');`,
     didih: `geser(0, 25); await harap('Suhu kamar', 'tiga'); geser(0, 200); await harap('Semuanya gas', 'semua'); geser(0, -200); await harap('cair', 'fluorin');`,
   },
+  'gaya-dipol-dan-kelarutan': {
+    pasangan: `geser(0, 0); await harap('paling kuat', 'kuat'); geser(0, 180); await harap('mendorong', 'tolak'); $$('.segmen button')[1].click(); geser(0, 300); await harap('ke mana pun', 'imbas');`,
+    larut: `tombol('Larut di atas'); await harap('Tebakanmu benar', 'iodin'); $$('.segmen button')[1].click(); tombol('Larut di bawah'); await harap('Tebakanmu benar', 'terusi');`,
+  },
+  'ikatan-hidrogen-dan-anomali-air': {
+    ramal: `$$('.segmen button')[0].click(); geser(0, -150); tombol('Buka'); await harap('patuh', 'patuh'); $$('.segmen button')[2].click(); geser(0, -80); tombol('Buka'); await harap('paling besar', 'lonjak');`,
+    pegang: `const ketuk = q => akar.querySelector(q).onclick(); for(const q of ['[data-h="218"]', '[data-h="322"]', '[data-e="130"]', '[data-e="50"]']){ ketuk(q); await tunggu(550); } await harap('Empat tetangga', 'empat'); $$('.segmen button')[3].click(); ketuk('[data-h="45"]'); await harap('lepas lagi', 'gagal');`,
+  },
 };

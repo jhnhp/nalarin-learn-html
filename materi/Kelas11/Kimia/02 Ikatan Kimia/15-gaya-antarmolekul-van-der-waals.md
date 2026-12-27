@@ -100,15 +100,15 @@ Propana dan butana saling menarik cukup kuat untuk dicairkan dengan tekanan. Kar
 ## Cek | Uji pemahamanmu
 
 :::cek
-Titik didih $\mathrm{GeH_4}$ lebih tinggi daripada $\mathrm{SiH_4}$, karena …
+Di antara semua gas mulia di golongannya, radon paling mudah dicairkan. Penyebabnya …
 
-- [ ] ikatan $\mathrm{Ge{-}H}$ lebih sulit diputus
-- [ ] $\mathrm{SiH_4}$ polar
-- [x] awan elektron $\mathrm{GeH_4}$ lebih besar
-- [ ] $\mathrm{GeH_4}$ membentuk ion
+- [ ] atomnya mudah membentuk ikatan
+- [ ] atomnya bermuatan positif
+- [x] awan elektronnya paling besar
+- [ ] jumlahnya paling sedikit di udara
 
-Petunjuk: Kedua molekul nonpolar. Bandingkan banyak elektronnya.
-Pembahasan: Germanium punya lebih banyak elektron daripada silikon. Awannya lebih mudah bergeser, jadi gaya London-nya lebih kuat.
+Petunjuk: Letak radon di bawah xenon. Bandingkan banyak elektronnya.
+Pembahasan: Radon punya 86 elektron, lebih banyak daripada xenon. Awannya paling mudah bergeser, jadi gaya London-nya paling kuat.
 :::
 
 :::cek

@@ -383,4 +383,84 @@
     segar(); hidup(s, gambarnya);
   });
   misi('didih', {tiga: k => k.w === 'gas,gas,cair,padat', semua: k => k.w === 'gas,gas,gas,gas', fluorin: k => k.w.startsWith('cair')});
+
+  /* ---------- 16. kutub bertemu kutub: molekul kanan diputar di dekat molekul HCl ---------- */
+  buat('pasangan', isi => {
+    let n = 0, awal = 90;
+    const tandai = pilihan(isi, 'Pilih molekul kanan', ['HCl', 'O₂'], i => { n = i; awal = putar.v; segar(); }), s = bidang(isi, 226, 'Molekul HCl di kiri, dan molekul lain di kanan yang bisa diputar'); s.style.marginTop = '10px'; const k = kendali(isi), putar = geser(k, 'Putar molekul kanan', [0, 350, 10, 90], v => v + '°', segar), jauh = geser(k, 'Jarak', [0, 100, 10, 20], v => v < 34 ? 'dekat' : v < 67 ? 'sedang' : 'jauh', segar), kata = kabar(isi);
+    const batang = (a, b) => `<path d="M${r1(a[0])} ${r1(a[1])}L${r1(b[0])} ${r1(b[1])}" stroke="var(--muted)" stroke-width="8"/>`;
+    function segar(){
+      const q = putar.v * RAD, d = 128 + jauh.v * .5, y = 96, x1 = 100, x2 = x1 + d, lemah = (128 / d) ** 4, u = [Math.cos(q), -Math.sin(q)], f = n ? .32 * (128 / d) ** 7 : Math.cos(q) * lemah; let o = '';
+      o += batang([x1 - 17, y], [x1 + 19, y]) + bola(x1 - 18, y, 23, 'Cl') + bola(x1 + 20, y, 14, 'H') + teks(x1 - 18, y - 32, 'δ−', `style="fill:${D};font-size:17px"`) + teks(x1 + 22, y - 24, 'δ+', `style="fill:${M};font-size:17px"`);
+      if(n){ const g = 9 * (128 / d) ** 3; o += `<g transform="translate(${r1(x2)} ${y}) rotate(${-putar.v})"><path d="M-14 0H14" stroke="var(--muted)" stroke-width="8"/></g>` + bola(x2 - 15 * u[0], y - 15 * u[1], 19, 'O') + bola(x2 + 15 * u[0], y + 15 * u[1], 19, 'O') + `<ellipse cx="${r1(x2 - g)}" cy="${y}" rx="${r1(43 + g * .4)}" ry="40" style="fill:${D};stroke:${D}" fill-opacity=".13" stroke-width="1.5" stroke-dasharray="4 4"/>` + teks(x2 - 40, y - 42, 'δ−', `style="fill:${D};font-size:${r1(11 + g * .7)}px"`) + teks(x2 + 38, y - 42, 'δ+', `style="fill:${M};font-size:${r1(11 + g * .7)}px"`); }
+      else { const a = [x2 - 18 * u[0], y - 18 * u[1]], b = [x2 + 20 * u[0], y + 20 * u[1]]; o += batang(a, b) + (u[1] < 0 ? bola(...b, 14, 'H') + bola(...a, 23, 'Cl') : bola(...a, 23, 'Cl') + bola(...b, 14, 'H')); const t = (p, r, v) => [p[0] + v * u[0] * r, p[1] + v * u[1] * r + 6], p = t(a, 38, -1), w = t(b, 30, 1); o += teks(p[0], p[1], 'δ−', `style="fill:${D};font-size:17px"`) + teks(w[0], w[1], 'δ+', `style="fill:${M};font-size:17px"`); }
+      const z = Math.abs(f), L = 10 + 46 * z, m = 186, w = f > 0 ? H : J; if(z > .04) o += f > 0 ? panahTepi(x1 - 4, m, x1 - 4 + L, m, w, 3 + 5 * z) + panahTepi(x2 + 4, m, x2 + 4 - L, m, w, 3 + 5 * z) : panahTepi(x1 + 20, m, x1 + 20 - L, m, w, 3 + 5 * z) + panahTepi(x2 - 20, m, x2 - 20 + L, m, w, 3 + 5 * z);
+      s.innerHTML = o + kecil((x1 + x2) / 2, 216, z <= .04 ? 'hampir tidak ada gaya' : f > 0 ? 'saling menarik' : 'saling mendorong', 'middle', z <= .04 ? SAMAR : TINTA); const c = Math.cos(q), geseran = Math.abs(putar.v - awal);
+      kata(n ? geseran >= 60 ? 'Tarikannya tetap sama ke mana pun diputar, karena awannya selalu condong ke hidrogen. Inilah <b>gaya dipol terimbas</b>.' : 'Hidrogen menarik awan elektron oksigen, sehingga oksigen ikut berkutub. Coba putar oksigennya.' : c > .95 ? 'Sisi δ+ satu molekul tepat menghadap sisi δ− tetangganya. Inilah <b>gaya dipol–dipol</b> yang paling kuat.' : c > .15 ? 'Sudah saling menarik, tetapi kutubnya belum tepat berhadapan.' : c >= -.15 ? 'Tarikan dan dorongannya hampir seimbang.' : 'Kutub yang sama berhadapan, jadi keduanya saling mendorong.', n ? geseran >= 60 ? 'ok' : '' : c > .95 ? 'ok' : c < -.15 ? 'no' : ''); lapor(isi, {n, c, geseran});
+    }
+    tandai(0); segar();
+  });
+  misi('pasangan', {kuat: k => !k.n && k.c > .95, tolak: k => !k.n && k.c < -.5, imbas: k => k.n === 1 && k.geseran >= 60});
+
+  /* ---------- 16. zat larut di lapisan yang mirip dengannya: heksana di atas, air di bawah ---------- */
+  buat('larut', isi => {
+    const Z = [{nama: 'Iodin', atas: true, w: '#8d35b8', butir: '#3d2150', sebab: 'nonpolar'}, {nama: 'Terusi', atas: false, w: '#1f6fd6', butir: '#1558b0', sebab: 'tersusun dari ion'}, {nama: 'Minyak', atas: true, w: '#e2a51c', butir: '#d18f10', sebab: 'nonpolar'}]; let n = 0, u = 0, tebakan = null, henti = () => {};
+    const tandai = pilihan(isi, 'Pilih zat', Z.map(z => z.nama), i => { henti(); n = i; u = 0; tebakan = null; segar(); }), s = bidang(isi, 232, 'Tabung berisi heksana di atas dan air di bawah'); s.style.marginTop = '10px'; const T = deret(isi, ['Larut di atas', () => kocok(true)], ['Larut di bawah', () => kocok(false)]), kata = kabar(isi);
+    const bentuk = 'M66 20V160a46 46 0 0 0 92 0V20', BUTIR = [[-20, 0], [-7, 3], [6, 1], [18, 4], [-13, -8], [1, -7], [13, -6]];
+    function kocok(t){ if(tebakan !== null) return; tebakan = t; T.forEach(b => { b.disabled = true; b.style.opacity = .45; }); henti = gerakkan(1.5, v => { u = v / 1.5; gambarnya(); if(u >= 1) segar(); }); }
+    function gambarnya(){
+      const z = Z[n], goyang = u > 0 && u < .7 ? 5 * Math.sin(u * 62) : 0, baur = u > .12 && u < .75 ? 1 : 0, p = Math.max(0, (u - .45) / .55), o1 = 'fill="#cfd8e6" fill-opacity=".16"', o2 = 'style="fill:#4bb3dc" fill-opacity=".2"';
+      let o = `<g transform="translate(${r1(goyang)} 0)"><clipPath id="ik-tabung"><path d="${bentuk}Z"/></clipPath><g clip-path="url(#ik-tabung)"><rect x="60" y="40" width="104" height="78" ${o1}/><rect x="60" y="118" width="104" height="96" ${o2}/>`;
+      if(baur) for(let i = 0; i < 34; i++) o += `<circle cx="${r1(70 + 84 * acak(i + Math.floor(u * 14)))}" cy="${r1(50 + 140 * acak(i * 3 + 9 + Math.floor(u * 14)))}" r="${r1(2 + 5 * acak(i + 60))}" fill="${i % 2 ? '#4bb3dc' : '#cfd8e6'}" fill-opacity=".5"/>`;
+      if(p) o += `<rect x="60" y="${z.atas ? 40 : 118}" width="104" height="${z.atas ? 78 : 96}" fill="${z.w}" fill-opacity="${r1(p * 6) / 10}"/>`;
+      const y0 = z.nama === 'Minyak' ? 116 : 200; if(u < .6) BUTIR.forEach(([x, y], i) => { const v = u ? [70 + 84 * acak(i * 7 + Math.floor(u * 12)), 60 + 120 * acak(i * 5 + Math.floor(u * 12))] : [112 + x, y0 + y]; o += z.nama === 'Minyak' ? `<ellipse cx="${r1(v[0])}" cy="${r1(v[1])}" rx="6" ry="4.4" fill="${z.butir}"/>` : `<rect x="${r1(v[0] - 4)}" y="${r1(v[1] - 4)}" width="8" height="7" rx="1.4" transform="rotate(${i * 27} ${r1(v[0])} ${r1(v[1])})" fill="${z.butir}"/>`; });
+      o += baur ? '' : '<path d="M66 118H158M66 40H158" stroke="var(--muted)" stroke-width="1.6"/>'; s.innerHTML = o + `</g><path d="${bentuk}" fill="none" stroke="var(--muted)" stroke-width="3.4" stroke-linecap="round"/></g>` + teks(182, 76, 'heksana', 'style="text-anchor:start;font-size:15px"') + kecil(182, 95, 'nonpolar', 'start') + teks(182, 154, 'air', 'style="text-anchor:start;font-size:15px"') + kecil(182, 173, 'polar', 'start');
+    }
+    function segar(){ const z = Z[n], selesai = u >= 1, benar = tebakan === z.atas; T.forEach(b => { b.disabled = tebakan !== null; b.style.opacity = tebakan === null ? 1 : .45; }); gambarnya(); kata(!selesai ? `${z.nama} belum dikocok. Ke lapisan mana zat itu akan larut?` : `${benar ? '<b>Tebakanmu benar.</b>' : 'Bukan di situ.'} ${z.nama} ${z.sebab}, jadi larut di ${z.atas ? 'heksana yang juga nonpolar' : 'air yang polar'}.${benar ? '' : ' Pilih zat lain, lalu coba lagi.'}`, selesai ? benar ? 'ok' : 'no' : ''); lapor(isi, {n, benar: selesai && benar}); }
+    tandai(0); segar();
+  });
+  misi('larut', {iodin: k => k.n === 0 && k.benar, terusi: k => k.n === 1 && k.benar});
+
+  /* ---------- 17. meramalkan titik didih hidrida pertama dari pola tiga hidrida di bawahnya ---------- */
+  buat('ramal', isi => {
+    const G = [['IVA', ['CH₄', 'SiH₄', 'GeH₄', 'SnH₄'], [-162, -112, -88, -52]], ['VA', ['NH₃', 'PH₃', 'AsH₃', 'SbH₃'], [-33, -88, -62, -17]], ['VIA', ['H₂O', 'H₂S', 'H₂Se', 'H₂Te'], [100, -60, -41, -2]], ['VIIA', ['HF', 'HCl', 'HBr', 'HI'], [20, -85, -67, -35]]]; let n = 3, buka = false;
+    const tandai = pilihan(isi, 'Pilih golongan', G.map(g => g[0]), i => { n = i; buka = false; segar(); }), s = bidang(isi, 250, 'Grafik titik didih empat hidrida dalam satu golongan'); s.style.marginTop = '10px'; const k = kendali(isi), g = geser(k, 'Ramalanmu', [-180, 120, 5, -20], v => tulis(v) + ' °C', () => { buka = false; segar(); }), [tombol] = deret(isi, ['Buka jawabannya', () => { buka = true; segar(); }, 1]), kata = kabar(isi), X = i => 84 + 82 * i, Y = t => 24 + (120 - t) / 300 * 184;
+    function segar(){
+      const [gol, R, T] = G[n], naik = T[0] > T[1], beda = Math.abs(T[0] - g.v); tombol.disabled = buka; tombol.style.opacity = buka ? .45 : 1; let o = ''; for(const t of [100, 50, 0, -50, -100, -150]) o += `<path d="M52 ${r1(Y(t))}H346" stroke="var(--line)" stroke-width="${t ? 1 : 2}"/>` + kecil(46, Y(t) + 4.5, tulis(t), 'end');
+      o += kecil(8, 14, 'titik didih (°C)', 'start') + [2, 3, 4, 5].map((p, i) => kecil(X(i), 232, i ? p : 'periode ' + p)).join('') + `<path d="M${X(1)} ${r1(Y(T[1]))}L${X(2)} ${r1(Y(T[2]))}L${X(3)} ${r1(Y(T[3]))}" fill="none" style="stroke:${D}" stroke-width="3"/><path d="M${X(0)} ${r1(Y(g.v))}L${X(1)} ${r1(Y(T[1]))}" style="stroke:${SAMAR}" stroke-width="2.4" stroke-dasharray="5 5"/>`;
+      for(let i = 1; i < 4; i++) o += `<circle cx="${X(i)}" cy="${r1(Y(T[i]))}" r="7" style="fill:${D}" stroke="var(--surface)" stroke-width="2"/>` + teks(X(i), Y(T[i]) - 14, R[i]);
+      if(buka && beda > 12) o += panahTepi(X(0), Y(g.v) + (T[0] > g.v ? -10 : 10), X(0), Y(T[0]) + (T[0] > g.v ? 11 : -11), U, 5); o += `<circle cx="${X(0)}" cy="${r1(Y(g.v))}" r="8" fill="var(--surface)" style="stroke:${SAMAR}" stroke-width="3" stroke-dasharray="4 3"/>`;
+      o += buka ? `<circle cx="${X(0)}" cy="${r1(Y(T[0]))}" r="8" style="fill:${naik ? M : D}" stroke="var(--surface)" stroke-width="2"/>` + teks(X(0) + 15, Y(T[0]) + 5, R[0], 'style="text-anchor:start"') : teks(X(0) + 15, Y(g.v) + 5, R[0] + '?', 'style="text-anchor:start"'); s.innerHTML = o;
+      kata(!buka ? `Ikuti pola golongan ${gol}, lalu geser ramalanmu untuk ${R[0]}.` : `${R[0]} mendidih di ${tulis(T[0])} °C. ${naik ? `Polanya patah: ${n === 2 ? 'lonjakannya paling besar di antara semua golongan.' : 'jauh lebih tinggi daripada yang diharapkan.'}` : 'Golongan ini patuh: makin sedikit elektronnya, makin rendah titik didihnya.'}`, buka ? naik ? 'no' : 'ok' : ''); lapor(isi, {n, buka});
+    }
+    tandai(3); segar();
+  });
+  misi('ramal', {patuh: k => k.buka && k.n === 0, lonjak: k => k.buka && k.n === 2});
+
+  /* ---------- 17. memasangkan tetangga di hidrogen dan pasangan bebas ---------- */
+  buat('pegang', isi => {
+    const Z = [{r: 'HF', x: 'F', H: [0], E: [110, 180, 250], didih: 20}, {r: 'H₂O', x: 'O', H: [218, 322], E: [130, 50], didih: 100}, {r: 'NH₃', x: 'N', H: [210, 270, 330], E: [90], didih: -33}, {r: 'CH₄', x: 'C', H: [45, 135, 225, 315], E: [], didih: -162}], cx = 180, cy = 146, D0 = 102; let n = 1, isiH = new Set(), isiE = new Set(), gagal = false, henti = () => {}, pesan = '', jenis = '';
+    const tandai = pilihan(isi, 'Pilih molekul', Z.map(z => z.r), i => { henti(); n = i; ulang(); }), s = bidang(isi, 292, 'Molekul di tengah dengan hidrogen dan pasangan bebas yang bisa diketuk'); s.style.marginTop = '10px'; s.innerHTML = '<g></g><g></g>'; const [tetap, terbang] = s.children, angka = hasil(isi, ['Tetangga', 'Titik didih']), kata = kabar(isi), arahnya = q => [Math.cos(q * RAD), -Math.sin(q * RAD)];
+    const batang = (a, b) => `<path d="M${r1(a[0])} ${r1(a[1])}L${r1(b[0])} ${r1(b[1])}" stroke="var(--muted)" stroke-width="6"/>`;
+    // tetangga di arah q; 'H' = hidrogen molekul tengah menghadap pasangan bebasnya, 'E' = hidrogennya sendiri menghadap ke tengah
+    const tetangga = (z, q, mode, jauh, pudar = 1) => { const u = arahnya(q), p = [cx + u[0] * jauh, cy + u[1] * jauh], sudut = mode === 'H' ? {F: [q + 55], O: [q - 52, q + 52], N: [q - 68, q, q + 68], C: [q + 180, q - 70, q, q + 70]}[z.x] : {F: [q + 180], O: [q + 180, q + 76], N: [q + 180, q - 70, q + 70], C: [q + 180, q - 70, q, q + 70]}[z.x]; const G = sudut.map(a => { const w = arahnya(a); return [p[0] + w[0] * 31, p[1] + w[1] * 31]; }); return `<g opacity="${r1(pudar * 10) / 10}">` + G.map(h => batang(p, h)).join('') + G.map(h => bola(h[0], h[1], 11, 'H')).join('') + bola(p[0], p[1], 18, z.x) + '</g>'; };
+    const tali = (q, mode) => { const u = arahnya(q), a = mode === 'H' ? 52 : 32, b = mode === 'H' ? D0 - 20 : D0 - 44; return `<path d="M${r1(cx + u[0] * a)} ${r1(cy + u[1] * a)}L${r1(cx + u[0] * b)} ${r1(cy + u[1] * b)}" style="stroke:${H}" stroke-width="4" stroke-dasharray="5 4"/>`; };
+    function ulang(){ isiH.clear(); isiE.clear(); gagal = false; terbang.innerHTML = ''; pesan = ''; segar(); }
+    function coba(q, mode){
+      henti(); const z = Z[n], S = mode === 'H' ? isiH : isiE, muat = Math.min(z.H.length, z.E.length); if(S.has(q)) return;
+      if(muat && S.size >= muat){ pesan = mode === 'H' ? 'Pasangan bebas tetangganya sudah terpakai semua. Cobalah sisi yang lain.' : 'Hidrogen tetangganya sudah terpakai semua. Cobalah sisi yang lain.'; jenis = 'no'; return segar(); }
+      if(!muat){ gagal = true; pesan = 'Tetangganya lepas lagi. Hidrogen ini terikat pada karbon, jadi hampir tidak bermuatan.'; jenis = 'no'; henti = gerakkan(1, t => { const v = t, d = v < .45 ? 150 - 100 * v : 105 + 90 * (v - .45); terbang.innerHTML = v < 1 ? tetangga(z, q, mode, d, v < .7 ? 1 : (1 - v) / .3) : ''; }); return segar(); }
+      S.add(q); const penuh = isiH.size + isiE.size === 2 * muat; pesan = penuh ? {HF: 'Hanya ada satu hidrogen per molekul, jadi rata-ratanya dua tetangga.', 'H₂O': '<b>Empat tetangga!</b> Hidrogen dan pasangan bebasnya sama banyak, jadi semuanya terpakai.', 'NH₃': 'Hanya ada satu pasangan bebas per molekul, jadi rata-ratanya dua tetangga.'}[z.r] : `Menempel! ${mode === 'H' ? 'Hidrogennya menghadap pasangan bebas tetangga.' : 'Pasangan bebasnya menghadap hidrogen tetangga.'}`; jenis = 'ok'; segar(q);
+      henti = gerakkan(.4, t => { const v = Math.min(1, t / .4), e = 1 - (1 - v) ** 2; terbang.innerHTML = v < 1 ? tetangga(z, q, mode, D0 + 55 * (1 - e)) : ''; if(v >= 1) segar(); });
+    }
+    function segar(baru){
+      const z = Z[n]; let o = ''; for(const [S, m] of [[isiH, 'H'], [isiE, 'E']]) for(const q of S) if(q !== baru) o += tali(q, m) + tetangga(z, q, m, D0);
+      z.H.forEach(q => { const u = arahnya(q); o += batang([cx, cy], [cx + u[0] * 38, cy + u[1] * 38]); }); z.E.forEach(q => { o += `<g data-e="${q}">${kelopak(cx, cy, 34, q, D)}${sepasang(cx, cy, 33, q, D)}</g>`; });
+      z.H.forEach(q => { const u = arahnya(q); o += `<g data-h="${q}"><circle cx="${r1(cx + u[0] * 40)}" cy="${r1(cy + u[1] * 40)}" r="21" fill="transparent"/>${bola(cx + u[0] * 40, cy + u[1] * 40, 14, 'H')}</g>`; }); tetap.innerHTML = o + bola(cx, cy, 23, z.x);
+      tetap.querySelectorAll('[data-h]').forEach(g => ketukkan(g, () => coba(+g.dataset.h, 'H'), 'Hidrogen, ketuk untuk memasang tetangga')); tetap.querySelectorAll('[data-e]').forEach(g => ketukkan(g, () => coba(+g.dataset.e, 'E'), 'Pasangan bebas, ketuk untuk memasang tetangga'));
+      const b = isiH.size + isiE.size; angka(b + '', tulis(z.didih) + ' °C'); kata(pesan || `Ketuk atom H atau pasangan bebas di molekul ${z.r}.`, pesan ? jenis : ''); lapor(isi, {r: z.r, b, gagal});
+    }
+    tandai(1); segar();
+  });
+  misi('pegang', {empat: k => k.r === 'H₂O' && k.b === 4, gagal: k => k.r === 'CH₄' && k.gagal});
 })();

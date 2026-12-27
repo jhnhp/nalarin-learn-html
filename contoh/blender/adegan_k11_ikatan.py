@@ -225,3 +225,37 @@ def k11i_tokek():
     kubus((13.4, .06, 7.4), (0, -.0, 0), kaca_jernih('kaca jendela', '#a9c4dc', .28), 0); r = kayu('kusen', '#8a5a36', '#5e3a20', .8, 'X', .45, .25); kubus((16, .5, .7), (0, .05, -3.4), r, .06); kubus((.8, .6, 9), (6.45, .02, 0), r, .06)
     random.seed(9); [bola(random.uniform(.2, .55), (random.uniform(-16, 16), 26, random.uniform(-7.5, -1.5)), pijar('lampu jauh ' + c, c, .9), seg=24) for c in ('#ffd58a', '#ffb45e', '#ffe9b8', '#ff9d6b') for _ in range(9)]
     langit([(-1, '#2c3a5c'), (-.1, '#f0a878'), (.25, '#8c86b8'), (1, '#3b4a7d')], .5, latar=([(-1, '#28345a'), (-.2, '#5b5f92'), (.02, '#e79a72'), (.3, '#8580b4'), (1, '#36447a')], .8)); lampu((-7, -10, 11), 1500, 3, '#fff0dc', (0, 0, 0)); lampu((17, -8, -1), 700, 5, '#c9d8ff', (0, 0, 0)); kamera((0, -17.2, .1), (0, 0, 0), 47); return dict(terang=.12)
+
+# ---------- pelajaran 16 dan 17: gaya dipol dan ikatan hidrogen ----------
+def k11i_akuarium():
+    """Akuarium kaca dengan empat ikan, tanaman air, dan gelembung dari pompa udara."""
+    from fauna import _ikan
+    from adegan_hayati import _rumpun
+    W, D, H = 12.4, 4.4, 6.2; r = mat('rangka akuarium', '#2b3342', .35, lapis=.5); g = kaca_jernih('kaca akuarium', '#a8cfe0', .5, .04, 1.4)
+    kubus((W + .3, D + .3, .5), (0, 0, .25), r, .08); [kubus((W + .3, .28, .34), (0, s * (D / 2 + .02), H), r, .06) for s in (-1, 1)]; [kubus((.28, D + .3, .34), (s * (W / 2 + .02), 0, H), r, .06) for s in (-1, 1)]; [kubus((.12, .12, H - .5), (s * W / 2, q * D / 2, H / 2 + .2), r, .02) for s in (-1, 1) for q in (-1, 1)]
+    kubus((W - .1, .05, H - .6), (0, D / 2 - .05, H / 2 + .15), mat('latar akuarium', '#3a93b5', .8, ragam=.3, gelap='#256f92', frek=.35), 0); kubus((W, .04, H - .6), (0, -D / 2, H / 2 + .15), g, 0); kubus((W - .12, D - .2, 4.6), (0, 0, 2.85), cairan('air akuarium', '#bfe9f5', .1, .02), 0); kubus((W - .12, D - .2, .03), (0, 0, 5.16), cairan('muka air', '#e6f8ff', .5, .03), 0)
+    random.seed(12); kubus((W - .15, D - .15, .4), (0, 0, .62), mat('pasir akuarium', '#d9b98a', .95, benjol=.7, frek=16, ragam=.3), .1); [bola(random.uniform(.12, .26), (random.uniform(-5.9, 5.9), random.uniform(-1.9, 1.6), .84), mat('kerikil ' + w, w, .6, lapis=.3), (1.2, 1, .7), 16, (0, 0, random.random() * 3), .12) for w in ('#c98f5a', '#8f9aa6', '#e6d9c2', '#a7674a') for _ in range(28)]
+    for x, b, w in ((-5.2, 3, '#4f9a45'), (-4.3, 5, '#6fb04a'), (4.9, 7, '#3f8a52'), (.6, 9, '#5aa24a')): _rumpun(x, 1.2, 10, 3.5 if abs(x) > 1 else 2.2, b, w, .55)
+    [bola(q, (x, .5, .95), mat('batu akuarium', '#7d8793', .8, benjol=.4, frek=4), (1.3, .9, .8), goyang=.2) for x, q in ((-1.7, .55), (-.9, .38), (2.7, .5))]
+    for x, y, z, L, a, w, p in ((-2.6, -.5, 3.4, 2.1, .12, '#f0782a', '#ffe2b8'), (1.7, -.9, 2.3, 1.9, pi - .15, '#f2b42c', '#fff2c4'), (.4, .4, 4.2, 1.6, .2, '#e4573c', '#ffd9c8'), (-4.2, -.9, 2.2, 1.5, .25, '#f2b42c', '#fff2c4')):
+        with Kumpul() as k: _ikan(w, p, L, L * .27, 0, None, .035)
+        induk(k.isi, (x, y, z), (0, 0, a))
+    s = mat('selang udara', '#e9eef4', .3, alfa=.75); pipa([(5.0, 1.6, 8.0), (4.4, 1.2, 6.4), (4.0, .2, 5.0), (3.9, -.3, 2.6), (3.9, -.5, 1.05)], .06, s); kapsul((3.55, -.5, .98), (4.25, -.5, .98), .17, mat('batu udara', '#4f8fd6', .8, benjol=.4, frek=20)); e = mat('gelembung', '#f4fcff', .05, lapis=1, alfa=.62)
+    [bola(random.uniform(.05, .13) * (.7 + z / 6), (3.9 + random.gauss(0, .16 + z * .035), -.5 + random.gauss(0, .15), z), e, seg=20) for z in [random.uniform(1.2, 5.05) for _ in range(74)]]
+    kubus((40, 9, .5), (0, 0, -.25), kayu('meja akuarium', '#b98455', '#7f5431', .6, 'X', .4, .35), .06); kubus((40, .3, 24), (0, 4.4, 8), mat('dinding akuarium', '#e9e2d6', .95), 0); titik((0, -.4, 7.6), 420, '#fff6e2', .8); titik((-3.6, -.8, 7.4), 190, '#fff6e2', .6)
+    langit([(-1, '#b9a68e'), (0, '#eee9e1'), (1, '#ffffff')], .45); lampu((-7, -10, 9), 620, 3.5, '#fff1dc', (0, 0, 3)); lampu((8, -8, 6), 240, 5, '#dbe6ff', (0, 0, 3)); kamera((.2, -19.6, 5.2), (0, 0, 3.15), 45); return dict(terang=.12)
+def k11i_anggang():
+    """Anggang-anggang berdiri di permukaan kolam; air di bawah setiap ujung kakinya melekuk, tetapi tidak robek."""
+    from adegan_kuadrat import _teratai
+    from adegan_hayati import _rumpun
+    A = rad(24); R = lambda x, y: (x * cos(A) - y * sin(A), x * sin(A) + y * cos(A)); KAKI = []
+    for s in (-1, 1): KAKI += [((1.15, s * .2), (1.75, s * .75, .62), (2.35, s * .95), (.28, .1)), ((.35, s * .24), (.9, s * 1.9, 1.35), (1.5, s * 3.5), (.75, .35)), ((-.15, s * .22), (-1.3, s * 1.55, 1.3), (-2.9, s * 2.55), (-.85, .4))]
+    P = [R(*c) for _, _, c, _ in KAKI]
+    def muka(u, v):
+        x, y = -17 + 34 * u, -9 + 26 * v; z = .016 * noise.noise(Vector((x * .7, y * 1.1, 0))); return (x, y, z - sum(.2 * math.exp(-((x - a) ** 2 + (y - b) ** 2) / .2) - .035 * math.exp(-((((x - a) ** 2 + (y - b) ** 2) ** .5 - .95) / .22) ** 2) for a, b in P))
+    lembar(muka, 420, 300, mat('muka kolam', '#2f7484', .045, lapis=1, ragam=.25, gelap='#245f70', frek=.25)); b = mat('badan anggang', '#3a2f27', .42, lapis=.4, benjol=.15, frek=30); t = mat('sisi anggang', '#b98d55', .5, lapis=.2); k = mat('kaki anggang', '#2a221d', .45, lapis=.3)
+    q = lambda x, y, z: (*R(x, y), z); lebur([(q(-1.75, 0, .74), q(-.6, 0, .82), .09, .2), (q(-.6, 0, .82), q(.7, 0, .84), .2, .24), (q(.7, 0, .84), q(1.35, 0, .82), .24, .15)], b, .03, 6); [pipa([q(-1.6, s * .1, .78), q(-.3, s * .23, .84), q(1.0, s * .21, .85)], .035, t) for s in (-1, 1)]; [bola(.1, q(1.36, s * .15, .87), mat('mata anggang', '#120e0b', .1, lapis=1), seg=20) for s in (-1, 1)]; [pipa([q(1.48, s * .07, .86), q(1.85, s * .28, 1.0), q(2.2, s * .3, .88)], .022, k) for s in (-1, 1)]
+    for (x, y), (u, v, w), (a, c), (d, e) in KAKI: antara(q(x, y, .78), q(u, v, w), .055, k, .04, seg=12); bola(.05, q(u, v, w), k, seg=12); antara(q(u, v, w), q(a, c, -.1), .04, k, .026, seg=12); antara(q(a, c, -.1), q(a + d, c + (e if c > 0 else -e), -.03), .026, k, .012, seg=12)
+    for x, y, r, a, f in ((6.4, 4.6, 1.5, .4, True), (8.6, 2.2, 1.1, 1.7, False), (-7.2, 5.6, 1.35, 2.6, False)): _teratai(x, y, .05, r, a, f)
+    for x, y, n in ((-9.5, 9.5, 2), (-6.0, 11, 4), (7.6, 10.5, 6), (11.5, 9.5, 8)): _rumpun(x, y, 18, 5.4, n, '#6f9f42', 1.0)
+    langit([(-1, '#36585a'), (0, '#cfe3d4'), (.12, '#a9d0c8'), (.45, '#dff0f6'), (1, '#7fb6dd')], .85, latar=([(-1, '#3c5f55'), (0, '#8fb58a'), (.1, '#a9cda6'), (.4, '#dcefe9'), (1, '#8fc2e2')], .85)); matahari((.55, .5, -.75), 3.4); kamera((-.4, -12.6, 6.0), (.15, -.1, .2), 44); return dict(terang=.08)
