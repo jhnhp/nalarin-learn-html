@@ -321,3 +321,31 @@ def k11l_tol():
     [_mobil((x, y, .05), w, 0, 1.2) for x, y, w in ((0, 34, '#f4f1ea'), (-6.4, 47, '#2f62d9'), (6.5, 56, '#d9372e'), (.2, 74, '#e8b13a'))]
     [pohon(s_ * (15.5 + (y * 7) % 5), y, 0, 1.9 + .1 * (y % 5)) for y in range(4, 110, 8) for s_ in (-1, 1)]; [cemara(x, 118 + x % 7, 0, 13) for x in range(-90, 92, 7)]
     langit([(-1, '#a9c0a0'), (0, '#fdebd0'), (.3, '#a9d2f5'), (1, '#5b9fe2')], .7); matahari((.6, .55, -.8), 3.1, '#ffe9c4', 2); kamera((.3, -17.5, 13.4), (0, 14.5, 2.2), 36); return dict(terang=.08)
+
+# ---------- pelajaran 13: menentukan orde dari data ----------
+def _tabung_reaksi(x, y, z, w, h=2.7, alfa=.82):
+    """Tabung reaksi setinggi 4,2 yang terisi cairan sampai h."""
+    R = .46; Q = [pi / 2 * i / 10 for i in range(11)]; g = kaca_jernih('kaca tabung reaksi', '#9fc6d4', .9, .04, 2.0)
+    bubut([(R * sin(q), R - R * cos(q)) for q in Q] + [(R, 4.1), (R + .1, 4.17), (R + .08, 4.26), (R - .04, 4.2), (R - .05, R)], g, (x, y, z), sudut=50); r = R - .07
+    bubut([(r * sin(q), R - r * cos(q)) for q in Q] + [(r, h), (0, h)], cairan('isi tabung ' + w, w, alfa, .04), (x, y, z), sudut=40); pipa([(x + (R + .06) * cos(2 * pi * i / 24), y + (R + .06) * sin(2 * pi * i / 24), z + 4.22) for i in range(24)], .045, mat('tepi tabung', '#dcebf1', .1, lapis=1, alfa=.7), siklik=True)
+def _stopwatch(pos, rot, s=1, q=2.2):
+    """Jam sukat bundar, mukanya menghadap sumbu z; q arah jarumnya."""
+    d, k = mat('jarum jam', '#1d2430', .4), _baja('#cfd5de', .2)
+    with Kumpul() as g:
+        silinder(1.12, .4, (0, 0, 0), k, .1); silinder(.96, .03, (0, 0, .395), mat('muka jam', '#fbfaf4', .5), .01); silinder(.2, .34, (0, 1.12, .2), k, .04, (-pi / 2, 0, 0)); silinder(.13, .26, (.72, .98, .2), k, .03, (-pi / 2, 0, -.62))
+        for i in range(12): a = 2 * pi * i / 12; L = .2 if i % 3 == 0 else .1; antara(((.86 - L) * sin(a), (.86 - L) * cos(a), .44), (.86 * sin(a), .86 * cos(a), .44), .022 if i % 3 else .034, d)
+        antara((-.16 * sin(q), -.16 * cos(q), .47), (.7 * sin(q), .7 * cos(q), .47), .03, mat('jarum merah', '#d8392b', .4)); silinder(.07, .06, (0, 0, .44), d, .01)
+    return induk(g.isi, pos, rot, s)
+def k11l_iodin():
+    """Empat tabung iodin dan aseton. Warna cokelatnya makin pudar, dan waktunya dicatat dengan jam sukat."""
+    k = kayu('rak tabung', '#d9a86a', '#b07c42', 1.2, 'X', .5, .2); kubus((6.9, 1.9, .3), (-1.3, 0, .15), k, .06); [kubus((.3, 1.7, 3.3), (-1.3 + s_ * 3.3, 0, 1.8), k, .05) for s_ in (-1, 1)]; [kubus((6.6, .2, .3), (-1.3, y, z), k, .05) for y in (-.72, .72) for z in (1.25, 3.05)]
+    for i, w in enumerate(('#7d2d0a', '#b8621a', '#e0a83c', '#f2e2b4')): _tabung_reaksi(-3.85 + 1.7 * i, 0, .3, w, 2.75, (.94, .88, .74, .5)[i])
+    _stopwatch((4.25, -.35, 1.12), (pi / 2 - .28, 0, -.16), 1.05); kubus((1.5, .5, .16), (4.25, -.2, .08), k, .04)
+    with Kumpul() as g:
+        a = random.Random(6); kubus((3.5, 2.5, .1), (0, 0, .05), mat('buku lab', '#2f62d9', .5, lapis=.3), .04); kubus((3.36, 2.36, .06), (0, 0, .12), mat('kertas lab', '#fbf8ee', .9), .01); t, b = mat('tinta lab', '#2f3a5c', .8), mat('garis tabel', '#8c97b5', .8)
+        [kubus((3.0, .022, .01), (0, .9 - .36 * i, .155), b, 0) for i in range(6)]; [kubus((.022, 1.8, .01), (x, 0, .155), b, 0) for x in (-1.5, -1.0, .15, 1.5)]
+        for i in range(5):
+            for x, L in ((-1.36, .2), (-.86, .8), (.32, .95)): pipa([(x + L * j / 14, .7 - .36 * i + .035 * sin(j * 1.9 + a.uniform(0, 6)), .16) for j in range(15)], .016, t)
+    induk(g.isi, (1.4, -2.35, 0), (.1, 0, .14)); antara((3.0, -2.9, .12), (4.5, -2.1, .12), .075, mat('pensil lab', '#e0a02e', .5)); antara((4.5, -2.1, .12), (4.72, -1.98, .12), .075, mat('penghapus', '#e07a7a', .7))
+    bubut([(0, 0), (.62, 0), (.7, .1), (.7, 1.5), (.3, 1.95), (.28, 2.2), (0, 2.2)], cairan('botol aseton', '#cfe6ee', .5, .04), (-5.9, .5, 0), sudut=40); silinder(.34, .5, (-5.9, .5, 2.15), mat('tutup botol', '#2b303a', .5), .05); bubut([(.712, .4), (.712, 1.25)], mat('etiket', '#fbf7ea', .85), (-5.9, .5, 0), tutup=False); tulis('aseton', .3, (-5.78, -.225, .84), '#22314c')
+    _meja('#8fa3a8', '#76898f'); layar('#dfe8ea', 40, 9, 20, 3, -.2, mat('dinding lab', '#d9e4e7', .95)); langit([(-1, '#b9c3c5'), (0, '#eef2f3'), (1, '#ffffff')], .7); lampu((-7, -8, 10), 1050, 3.5, '#fff0d8', (0, 0, 2)); lampu((8, -5, 7), 380, 4, '#d5e6ff', (0, 0, 2)); kamera((-.4, -14.2, 5.6), (-.4, -.2, 1.75), 36); return dict(terang=.03)

@@ -43,4 +43,7 @@ module.exports = {
   'karakteristik-orde-0-1-2': {
     bentuk: `for(const [nama, m] of [['NH₃', 'datar'], ['N₂O₅', 'lurus'], ['NO₂', 'lengkung']]){ tombol(nama); for(const c of [1, 2, 4]){ geser(0, c); await tunggu(100); tombol('Ukur laju'); await tunggu(400); for(let i = 0; i < 40 && akar.textContent.includes('Menghitung:'); i++) await tunggu(250); } await harap('misi ' + m, m); }`,
   },
+  'menentukan-orde-dari-data-eksperimen': {
+    banding: `const B = $$('button').filter(b => (b.getAttribute('aria-label') || '').startsWith('Percobaan')), orde = i => $$('.segmen button')[i].click(); B[0].click(); B[2].click(); await harap('pasangan NO', 'pasangan'); orde(1); await tunggu(100); orde(2); await harap('orde NO', 'no'); B[2].click(); B[1].click(); orde(1); await harap('orde hidrogen', 'hidrogen');`,
+  },
 };

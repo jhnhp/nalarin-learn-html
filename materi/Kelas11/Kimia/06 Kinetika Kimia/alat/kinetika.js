@@ -1,5 +1,5 @@
 /* Alat bab Kinetika Kimia. Bendanya render Blender, adegannya di contoh/blender/adegan_k11_kinetika.py.
-   Pelajaran 1-12: tumbuk, pilah, lintas, ukur, suntik, kotak, silang, sesak, potong, balon, sebaran, adil, tangga, busa, jalan, enzim, konverter, kali, bentuk.
+   Pelajaran 1-13: tumbuk, pilah, lintas, ukur, suntik, kotak, silang, sesak, potong, balon, sebaran, adil, tangga, busa, jalan, enzim, konverter, kali, bentuk, banding.
    Warna: biru pereaksi, jingga produk, ungu energi aktivasi, hijau katalis. Warna atom sama di semua bab Kimia 11. */
 (() => {
   const {el, tulis, buat, lapor, misi, bidang, geser, segmen, hasil, gerakkan, panahTepi} = Alat;
@@ -537,4 +537,27 @@
     tandai(0); segar(); gerak(0); hidup(s, gerak);
   });
   misi('bentuk', {datar: k => k.datar, lurus: k => k.lurus, lengkung: k => k.lengkung});
+  /* ---------- 20. membandingkan dua percobaan 2NO + 2H₂. Lajunya dari r = 250[NO]²[H₂] ---------- */
+  buat('banding', isi => {
+    const P = [[.02, .03, .003], [.02, .06, .006], [.04, .03, .012], [.06, .06, .054]], N = ['NO', 'H₂'], ORDE = [2, 1], PK = '⁰¹²³', KOTAK = 11.6; let pilih = [], x = null; const dapat = [null, null];
+    const kolom = 'display:grid;grid-template-columns:24px 1fr 1fr 1fr;gap:4px;align-items:center;text-align:center;font-variant-numeric:tabular-nums;';
+    isi.appendChild(el(`<div style="${kolom}font-size:13.5px;font-weight:600;color:var(--muted);padding:0 10px 5px"><span></span><span>[NO] (M)</span><span>[H₂] (M)</span><span>laju (M/s)</span></div>`));
+    const B = P.map((p, i) => { const e = el(`<button type="button" style="${kolom}width:100%;padding:7px 8px;margin-bottom:6px;border-radius:12px;border:2.5px solid var(--line);background:var(--surface);font-size:15px;font-weight:700;color:inherit" aria-label="Percobaan ${i + 1}: NO ${tulis(p[0], 2)} M, hidrogen ${tulis(p[1], 2)} M, laju ${tulis(p[2], 3)} M per detik"><span style="color:var(--muted)">${i + 1}</span>${p.map((v, h) => `<span style="border-radius:7px;padding:3px 0">${tulis(v, h > 1 ? 3 : 2)}</span>`).join('')}</button>`); isi.appendChild(e); e.onclick = () => { pilih = pilih.includes(i) ? pilih.filter(z => z !== i) : [...pilih, i].slice(-2); x = null; tandai(null); segar(); }; return e; });
+    const s = bidang(isi, 124, 'Persamaan laju yang pangkatnya sedang dicari. Di bawahnya dua deret kotak: laju dari percobaan, dan laju menurut orde yang dicoba.'); label(isi, 'Coba ordenya'); const tandai = segmen(isi, 'Orde', ['0', '1', '2', '3'], i => { x = i; segar(); }), T = [...isi.querySelector('.segmen').children], kata = kabar(isi);
+    const kali = f => Math.abs(f - 1) < 1e-6 ? 'tetap' : desimal(f, 1) + ' kali', deretan = (y, n, w) => [...Array(Math.round(n))].map((_, i) => `<rect x="${r1(8 + KOTAK * i)}" y="${y}" width="10" height="13" rx="2.4" fill="${w}"/>`).join('');
+    function segar(){
+      const [a, b] = pilih.length < 2 ? [] : [...pilih].sort((p, q) => P[p][2] - P[q][2]), f = a == null ? [] : [0, 1, 2].map(h => P[b][h] / P[a][h]), beda = f.length ? [0, 1].filter(h => Math.abs(f[h] - 1) > 1e-6) : [], h = beda.length === 1 ? beda[0] : null, cocok = h != null && x === ORDE[h]; if(cocok) dapat[h] = x;
+      B.forEach((e, i) => { const p = pilih.includes(i); e.setAttribute('aria-pressed', p); e.style.borderColor = p ? h == null && f.length ? 'var(--bad)' : D : 'var(--line)'; [...e.children].slice(1, 3).forEach((z, k) => { z.style.background = p && beda.includes(k) ? 'color-mix(in srgb, var(--w-j) 28%, transparent)' : ''; }); }); T.forEach(z => { z.disabled = h == null; z.style.opacity = h == null ? .4 : ''; });
+      const pangkat = (k, huruf) => `[${N[k]}]<tspan dy="-7" font-size="14" fill="${dapat[k] == null ? U : 'var(--ok)'}">${dapat[k] ?? huruf}</tspan><tspan dy="7">\u200a</tspan>`; let o = `<text x="180" y="22" font-size="19" font-weight="700" text-anchor="middle" fill="var(--ink)">r = k${pangkat(0, 'x')}${pangkat(1, 'y')}</text>`;
+      if(h != null) o += teks(8, 50, `laju dari percobaan: ${kali(f[2])}`, warna(J, 'text-anchor:start')) + deretan(56, f[2], J) + (x == null ? teks(8, 98, 'pilih orde yang kotaknya sama banyak', warna(SAMAR, 'text-anchor:start;font-weight:600')) : teks(8, 98, `kalau ordenya ${x}: ${desimal(f[h])}${PK[x]} = ${desimal(f[h] ** x)} kali`, warna(D, 'text-anchor:start')) + deretan(104, f[h] ** x, D));
+      else o += kecil(180, 78, f.length ? 'pengaruh NO dan H₂ tercampur' : 'pilih dua percobaan di tabel', 'middle', f.length ? 'var(--bad)' : SAMAR); s.innerHTML = o;
+      const usai = dapat[0] != null && dapat[1] != null;
+      if(!f.length) kata(usai ? 'Persamaan lajunya sudah lengkap: <b>r = k[NO]²[H₂]</b>.' : 'Pilih dua percobaan yang hanya <b>satu</b> konsentrasinya berbeda.', usai ? 'ok' : ''); else if(h == null) kata('NO dan H₂ sama-sama berubah. Penyebab perubahan lajunya tidak jelas. Ganti salah satu percobaannya.', 'no');
+      else if(x == null) kata(`Hanya <b>${N[h]}</b> yang berubah, menjadi ${kali(f[h])}. Lajunya menjadi ${kali(f[2])}. Orde berapa yang cocok?`);
+      else if(!cocok) kata(`Dengan orde ${x}, lajunya ${x ? 'menjadi ' + kali(f[h] ** x) : 'tetap'}. Percobaannya ${kali(f[2])}. Coba orde lain.`, 'no'); else kata(`Cocok. ${desimal(f[h])}${PK[x]} = ${desimal(f[2])}, jadi orde ${N[h]} adalah <b>${x}</b>.${usai ? ' Persamaannya <b>r = k[NO]²[H₂]</b>.' : ''}`, 'ok');
+      lapor(isi, {h, no: dapat[0] != null, hidrogen: dapat[1] != null});
+    }
+    segar();
+  });
+  misi('banding', {pasangan: k => k.h === 0, no: k => k.no, hidrogen: k => k.hidrogen});
 })();
