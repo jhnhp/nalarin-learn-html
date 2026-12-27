@@ -1,5 +1,5 @@
 /* Alat bab Kinetika Kimia. Bendanya render Blender, adegannya di contoh/blender/adegan_k11_kinetika.py.
-   Pelajaran 1-6: tumbuk, pilah, lintas, ukur, suntik, kotak, silang, sesak, potong, balon.
+   Pelajaran 1-7: tumbuk, pilah, lintas, ukur, suntik, kotak, silang, sesak, potong, balon, sebaran, adil.
    Warna: biru pereaksi, jingga produk, ungu energi aktivasi, hijau katalis. Warna atom sama di semua bab Kimia 11. */
 (() => {
   const {el, tulis, buat, lapor, misi, bidang, geser, segmen, hasil, gerakkan, panahTepi} = Alat;
@@ -303,4 +303,47 @@
     segar(); hidup(s, q => { if(jalan || t && t < 140) buihkan(q); });
   });
   misi('balon', {selesai: k => k.selesai, selisih: k => k.geser && (k.t === 20 || k.t === 25)});
+
+  /* ---------- 11. sebaran energi 300 molekul gas. Ea 15 kJ/mol dipilih kecil supaya molekul yang melewatinya terlihat ---------- */
+  buat('sebaran', isi => {
+    const s = bidang(isi, 238, 'Sebaran energi 300 molekul gas. Setiap titik satu molekul, makin ke kanan makin besar energinya. Garis ungu tegak menandai energi aktivasi. Banyaknya ada di bawah gambar.'), t = geser(kendali(isi), 'Suhu', [25, 325, 10, 25], v => v + ' °C', segar), angka = hasil(isi, ['Energi rata-rata (kali semula)', 'Melewati garis ungu (dari 300)']), kata = kabar(isi);
+    const N = 300, EA = 15, MAKS = 38, KOLOM = 55, KIRI = 14, L = 332 / KOLOM, DASAR = 206, RT = c => 8.314e-3 * (c + 273.15), X = e => KIRI + Math.min(e, MAKS) / MAKS * 332;
+    // energi (dalam RT) yang tidak dilampaui oleh sebagian u dari semua molekul, menurut sebaran Maxwell dan Boltzmann
+    const TABEL = [[0, 0]]; for(let x = .002, u = 0; u < .99995 && x < 14; x += .004) TABEL.push([u += 2 / Math.sqrt(Math.PI) * Math.sqrt(x) * Math.exp(-x) * .004, x + .002]);
+    let j = 0; const q = [...Array(N)].map((_, i) => { const u = (i + .5) / N; while(j < TABEL.length - 1 && TABEL[j][0] < u) j++; return TABEL[j][1]; });
+    const lengkung = rt => 'M' + [...Array(84)].map((_, i) => { const e = MAKS * (i + .02) / 83, y = 2 / Math.sqrt(Math.PI) * rt ** -1.5 * Math.sqrt(e) * Math.exp(-e / rt) * MAKS / KOLOM * N * 4.7; return r1(X(e)) + ' ' + r1(DASAR - y); }).join('L');
+    function segar(){
+      const rt = RT(t.v), isiKolom = {}, awal = RT(25), n = q.filter(x => x * rt >= EA).length, n0 = q.filter(x => x * awal >= EA).length, kali = (t.v + 273.15) / 298.15;
+      s.innerHTML = q.map(x => { const e = x * rt, k = Math.min(KOLOM - 1, Math.floor(e / MAKS * KOLOM)), y = isiKolom[k] = (isiKolom[k] || 0) + 1; return `<circle cx="${r1(KIRI + (k + .5) * L)}" cy="${r1(DASAR + 1 - y * 4.7)}" r="${e < EA ? 2.2 : 2.9}" fill="${e < EA ? D : J}"/>`; }).join('')
+        + (t.v > 25 ? `<path d="${lengkung(awal)}" fill="none" stroke="${SAMAR}" stroke-width="1.8" stroke-dasharray="4 4"/>` + kecil(X(3.6), 34, 'tadinya 25 °C', 'start') : '')
+        + `<path d="M${KIRI} ${DASAR}h332" stroke="var(--ink)" stroke-width="1.6"/><path d="M${r1(X(EA))} 74V${DASAR + 5}" stroke="${U}" stroke-width="3" stroke-linecap="round"/>` + kecil(X(EA) + 8, 84, 'energi aktivasi', 'start', U) + kecil(KIRI, DASAR + 22, 'energi rendah', 'start') + kecil(346, DASAR + 22, 'energi tinggi', 'end');
+      angka(desimal(kali, 1), n);
+      if(t.v === 25) kata('Setiap titik satu molekul. Titik jingga energinya <b>melewati energi aktivasi</b>. Naikkan suhunya.'); else kata(`Energi rata-ratanya hanya ${desimal(kali, 1)} kali semula, tetapi yang melewati garis ungu <b>${Math.round(n / n0)} kali semula</b>. Garisnya sendiri tidak bergeser.`, 'ok');
+      lapor(isi, {n, kali: +kali.toFixed(1)});
+    }
+    segar();
+  });
+  misi('sebaran', {setengah: k => k.kali === 1.5, tiga: k => k.n >= 30});
+
+  /* ---------- 12. memilih dua percobaan yang hanya berbeda satu hal ---------- */
+  buat('adil', isi => {
+    // [bentuk magnesium, konsentrasi asam, suhu, detik sampai habis]; lama habisnya angka contoh
+    const P = [['pita', 1, 20, 60], ['serbuk', .5, 40, 10], ['pita', .5, 20, 120], ['serbuk', 1, 30, 10], ['pita', .5, 40, 30], ['serbuk', 1, 40, 5]], HAL = ['bentuk', 'konsentrasi', 'suhu'];
+    let cari = 0, pilih = []; segmen(isi, 'Yang diselidiki', ['Suhu', 'Konsentrasi', 'Bentuk'], i => { cari = i; pilih = []; segar(); })(0);
+    const kisi = el('<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(max(86px,30%),1fr));gap:8px;margin-top:10px"></div>'); const dapat = {}; isi.appendChild(kisi);
+    const benih = acakan(5), butir = [...Array(26)].map(() => [30 + 44 * benih(), 61 + 7 * benih()]);
+    const B = P.map(([b, k, c], i) => { const e = el(`<button type="button" style="display:block;padding:7px 5px 8px;border-radius:14px;border:2.5px solid var(--line);background:var(--surface);font-size:14px;font-weight:700;line-height:1.35;color:inherit;text-align:center" aria-label="Percobaan ${i + 1}: magnesium ${b}, asam ${desimal(k)} M, suhu ${c} °C"><svg viewBox="0 0 104 78" style="display:block;width:100%" aria-hidden="true"><path d="M25 30h54v35a5 5 0 0 1-5 5H30a5 5 0 0 1-5-5z" fill="${D}" opacity="${k === 1 ? .42 : .17}"/><path d="M23 12v53a7 7 0 0 0 7 7h44a7 7 0 0 0 7-7V12" fill="none" stroke="${SAMAR}" stroke-width="2.4" stroke-linecap="round"/>${b === 'pita' ? `<path d="M32 63q8-9 16-2t20-4" fill="none" stroke="var(--ink)" stroke-width="5" stroke-linecap="round" opacity=".75"/>` : butir.map(([x, y]) => `<circle cx="${r1(x)}" cy="${r1(y)}" r="1.7" fill="var(--ink)" opacity=".75"/>`).join('')}<rect x="88" y="10" width="7" height="50" rx="3.5" fill="var(--surface)" stroke="${SAMAR}" stroke-width="1.6"/><circle cx="91.5" cy="63" r="6.5" fill="#d8392b"/><path d="M91.5 62V${r1(56 - .95 * c)}" stroke="#d8392b" stroke-width="3.6" stroke-linecap="round"/></svg>${[b, desimal(k) + '\u00a0M', c + '\u00a0°C'].map(t => `<span style="display:block;border-radius:7px;margin-top:2px">${t}</span>`).join('')}<small style="display:block;min-height:1.35em;font-size:13px"></small></button>`); kisi.appendChild(e); e.onclick = () => { pilih = pilih.includes(i) ? pilih.filter(x => x !== i) : [...pilih, i].slice(-2); segar(); }; return e; });
+    const kata = kabar(isi);
+    function segar(){
+      const target = [2, 1, 0][cari], [a, b] = pilih, beda = pilih.length < 2 ? [] : [0, 1, 2].filter(h => P[a][h] !== P[b][h]), adil = beda.length === 1 && beda[0] === target;
+      B.forEach((e, i) => { const p = pilih.includes(i), S = e.querySelectorAll('span'); e.setAttribute('aria-pressed', p); e.style.borderColor = p ? adil ? 'var(--ok)' : D : 'var(--line)'; S.forEach((x, h) => { x.style.background = p && beda.includes(h) ? 'color-mix(in srgb, var(--w-j) 26%, transparent)' : ''; }); e.querySelector('small').textContent = p && adil ? `${P[i][3]}\u00a0detik` : ''; });
+      const nama = h => `<b>${HAL[h]}</b>`, sebut = L => L.length < 2 ? nama(L[0]) : L.slice(0, -1).map(nama).join(', ') + (L.length > 2 ? ',' : '') + ' dan ' + nama(L[L.length - 1]);
+      if(pilih.length < 2) kata(`Semua gelas berisi magnesium dan asam klorida. Pilih dua percobaan untuk menyelidiki ${nama(target)}.`);
+      else if(adil){ dapat[HAL[target]] = 1; kata(`Adil. Hanya ${nama(target)} yang berbeda, jadi beda waktu habisnya pasti karena ${nama(target)}.`, 'ok'); }
+      else kata(beda.length > 1 ? `Yang berbeda: ${sebut(beda)}. Kalau hasilnya berbeda, penyebabnya tidak jelas.` : `Yang berbeda hanya ${nama(beda[0])}. Kamu sedang menyelidiki ${nama(target)}.`, 'no');
+      lapor(isi, {...dapat});
+    }
+    segar();
+  });
+  misi('adil', {suhu: k => k.suhu, konsentrasi: k => k.konsentrasi, bentuk: k => k.bentuk});
 })();

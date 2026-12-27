@@ -22,4 +22,8 @@ module.exports = {
     potong: `tombol('2'); await harap('dua kali', 'dua'); tombol('4'); await harap('64 kubus', 'enam'); tombol('8'); await harap('terbesar', 'besar');`,
     balon: `tombol('Tuangkan'); for(let i = 0; i < 40 && !/sama besar/.test(akar.textContent); i++) await tunggu(400); await harap('selesai', 'selesai'); geser(0, 25); await harap('selisih', 'selisih');`,
   },
+  'faktor-suhu-persamaan-arrhenius': {
+    sebaran: `geser(0, 175); await harap('rata-rata 1,5 kali', 'setengah'); geser(0, 325); await harap('30 molekul', 'tiga');`,
+    adil: `const b = $$('button').filter(x => x.querySelector('svg')); b[2].click(); b[4].click(); await harap('suhu', 'suhu'); tombol('Konsentrasi'); b[1].click(); b[5].click(); await harap('konsentrasi', 'konsentrasi'); tombol('Bentuk'); b[4].click(); b[1].click(); await harap('bentuk', 'bentuk');`,
+  },
 };

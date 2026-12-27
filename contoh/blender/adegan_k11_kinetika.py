@@ -8,6 +8,7 @@ from adegan_gerak import cakram, cincin, kapsul, profil
 from adegan_hijau import _api, cincin_datar
 from adegan_kesebangunan import lempeng, lingkar
 from adegan_kuadrat import _dalam
+from adegan_f11_kalor import _es
 
 HURUF = next((p for p in ('C:/Windows/Fonts/segoeuib.ttf', '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf') if os.path.exists(p)), '')
 def tulis(isi, ukuran, pos, w='#2b2f38', rot=(pi / 2, 0, 0), tebal=.003, **o): return _teks(isi, ukuran, pos, mat('tulis' + w, w, .6), rot, tebal, huruf=HURUF, **o)
@@ -158,3 +159,19 @@ def k11l_serutan():
     for i in range(75): q, t = a.uniform(0, 2 * pi), a.random() ** .6; h = 1.25 * (1 - t) ** .8; _serutan((4.3 + 2.15 * t * cos(q), -.1 + 1.45 * t * sin(q), .2 + h * a.uniform(.2, 1)), a.uniform(.17, .34), a.uniform(1.2, 2.6), a.uniform(.22, .42), (a.uniform(-1.2, 1.2), a.uniform(-1.2, 1.2), a.uniform(0, 6.3)), s[i % 3])
     _api(4.2, .05, .65, 3.1, 21, 17); _api(3.3, -.3, .4, 1.7, 5, 6); _api(5.2, -.2, .45, 1.9, 8, 6); titik((4.2, -.6, 1.9), 760, '#ff9a42', .5); [bola(a.uniform(.015, .035), (4.3 + a.gauss(0, .25 + .13 * z), a.gauss(0, .4), z), pijar('percik serutan', '#ffb04a', 7), seg=8) for z in [a.uniform(2.8, 5.6) for _ in range(22)]]
     kubus((44, 26, .5), (0, 3, -.25), mat('batu alas', '#7d7a78', .9, benjol=.5, frek=2.5, ragam=.5, gelap='#5a5857'), .06); layar('#2c3f52', 44, 11, 20, 4, -.6, mat('senja', '#31465a', .95)); langit([(-1, '#1f2a36'), (0, '#6f7f93'), (1, '#b7c9de')], .5); lampu((-8, -8, 8), 620, 4, '#e4ecff', (-3, 0, 1)); lampu((8, 8, 8), 300, 3, '#cfe0ff', (2, 0, 1)); kamera((0, -14.5, 4.6), (-.15, 0, 1.95), 37); return dict(terang=.2)
+
+# ---------- pelajaran 7: pengaruh suhu ----------
+def _stik(p, q, terang, nama):
+    """Stik cahaya yang menyala: tabung plastik berisi cairan pendar, dengan kait di ujungnya. terang 0 sampai 1."""
+    w = campur('#4f8f2a', '#c8ff4a', terang); d = (Vector(q) - Vector(p)).normalized(); kapsul(p, q, .27, mat('pendar ' + nama, w, .35, lapis=.6, pijar=.5 + 9 * terang ** 2)); s = Vector(q) + d * .22
+    antara(s, s + d * .3, .2, mat('tutup stik', '#e9ecea', .4)); pipa([s + d * .3 + Vector((.17 * cos(t), 0, .17 + .17 * sin(t))) for t in [pi * (1.5 + i / 6) for i in range(11)]], .045, mat('tutup stik', '#e9ecea', .4))
+def k11l_stik():
+    """Tiga gelas di ruang gelap: air es, air biasa, dan air panas. Stik cahaya di air panas menyala paling terang."""
+    g = kaca_jernih('kaca gelas ukur', '#9cc6d8', 1, .04, 2.0); tepi = mat('tepi gelas ukur', '#d5e6ee', .1, lapis=1, alfa=.6); a = random.Random(3)
+    for x, isi, terang in ((-4.75, 'air es', .12), (0, 'air biasa', .5), (4.75, 'air panas', 1)):
+        wadah(1.62, 3.7, .08, g, (x, 0, .04), bulat=.25); [pipa([(x + r * cos(2 * pi * i / 28), r * sin(2 * pi * i / 28), z) for i in range(28)], t, tepi, siklik=True) for r, t, z in ((1.6, .07, 3.72), (1.45, .05, .1))]
+        silinder(1.5, 2.75, (x, 0, .14), cairan('air gelas ' + isi, '#5d93ad', .2, .03), .04); _stik((x - .75, .1, .62), (x + .62, .1, 4.15), terang, isi); titik((x, -.5, 1.9), 25 + 900 * terang ** 2, '#b8ff52', .5)
+        kubus((2.3, .06, .72), (x, -2.15, .4), mat('label gelas', '#f3efe2', .85, pijar=.42), .02, (-.16, 0, 0)); tulis(isi, .46, (x, -2.2, .41), '#16223a', (pi / 2 - .16, 0, 0))
+    for i in range(13): q, r = a.uniform(0, 6.3), 1.12 * a.random() ** .5; _es(-4.75 + r * cos(q), r * sin(q), a.uniform(2.35, 3.0), a.uniform(.5, .68), i, .55)
+    kepulan(4.75, .1, 3.6, 2.6, .34, '#cfe0d2', 9, (.1, 0), .2, 5); _meja('#3c2f2a', '#241b18'); layar('#1c2735', 40, 9, 20, 3, -.2, mat('dinding gelap', '#1f2b3a', .95)); langit([(-1, '#0d131c'), (0, '#223044'), (1, '#40587a')], .4)
+    lampu((-7, -8, 9), 520, 4, '#cfdcff', (-1, 0, 1.5)); lampu((5, 7, 8), 260, 3, '#bcd2ff', (0, 0, 2)); kamera((0, -15, 5.0), (0, 0, 2.55), 36); return dict(terang=.2)
