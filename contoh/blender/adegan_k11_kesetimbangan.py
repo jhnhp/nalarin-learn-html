@@ -521,3 +521,55 @@ def k11e_ban():
     lembar(lambda u, v: (-30 + 60 * u, -14 + 26 * v, .0), 1, 1, mat('aspal', '#5a5c60', .95, benjol=.6, frek=30, jarak=.02, ragam=.4, gelap='#45474c', frek2=2))
     q = rad(-52); vx, vz = cx + 1.66 * cos(q), cz + 1.66 * sin(q); antara((vx, -.55, vz), (vx - .1, -.95, vz + .12), .06, _baja('#d9b25a', .3)); mx, my, mz = 4.35, -2.3, 1.35; _manometer(mx, my, mz, 1.18, True, .82, 32); kubus((.5, .5, .5), (mx - .05, my + .1, mz - 1.4), _karet(), .1)
     pipa([(vx - .1, -.95, vz + .12), (vx - .1, -1.7, vz + .05), (vx + .8, -2.5, vz - .55), (mx - 1.4, my - .1, .2), (mx - .5, my, .06), (mx, my + .1, .1)], .075, _karet()); lampu((-6, -9, 9), 1100, 4, '#fff3e0', (0, 0, 2.5)); lampu((8, -7, 5), 350, 4, '#e6efff', (2, 0, 2)); kamera((1.2, -13.9, 3.5), (1.25, 0, 2.6), 44); return dict(terang=.08)
+
+# ---------- pelajaran 9: kabut cokelat dan konverter katalitik ----------
+def _kabut(nama, w, pekat, kuat=.62):
+    """Kabut tipis di selembar bidang: pekat di bawah, habis di tepi atasnya."""
+    m = bpy.data.materials.new(nama); m.use_nodes = True; n, l = m.node_tree.nodes, m.node_tree.links; n.clear(); out = n.new('ShaderNodeOutputMaterial'); k = n.new('ShaderNodeTexCoord'); x = n.new('ShaderNodeSeparateXYZ'); l.new(k.outputs['Generated'], x.inputs[0])
+    r = n.new('ShaderNodeMapRange'); r.interpolation_type = 'SMOOTHSTEP'; r.inputs['From Min'].default_value = .12; r.inputs['From Max'].default_value = 1; r.inputs['To Min'].default_value = pekat; r.inputs['To Max'].default_value = 0; l.new(x.outputs['Z'], r.inputs['Value'])
+    e = n.new('ShaderNodeEmission'); e.inputs[0].default_value = warna(w); e.inputs[1].default_value = kuat; c = n.new('ShaderNodeMixShader'); l.new(r.outputs['Result'], c.inputs[0]); l.new(n.new('ShaderNodeBsdfTransparent').outputs[0], c.inputs[1]); l.new(e.outputs[0], c.inputs[2]); l.new(c.outputs[0], out.inputs[0]); return m
+def k11e_kabut():
+    """Kota yang tertutup kabut cokelat, dengan jalan yang macet di depannya."""
+    from adegan_gerak import mobil
+    a = random.Random(21); langit([(-1, '#7d5a36'), (0, '#b98548'), (.08, '#c99a62'), (.2, '#d6bd98'), (.36, '#b9cbd6'), (1, '#5f97c9')], .85); C = ['#8b94a3', '#a39a8c', '#77808f', '#b0a89b', '#6d7788', '#9aa7b3']
+    for lapis_, (y, n, t0, t1) in enumerate([(9, 13, 1.7, 3.6), (17, 15, 2.6, 5.4), (27, 17, 3.6, 8.2), (40, 19, 4.6, 11.5)]):
+        for i in range(n):
+            l = a.uniform(1.7, 3.1) * (1 + .22 * lapis_); t = a.uniform(t0, t1); x = (i - (n - 1) / 2) * (3.1 + .9 * lapis_) + a.uniform(-.6, .6); w = a.choice(C); kubus((l, 2.4, t), (x, y + a.uniform(-1, 1), t / 2), mat('menara ' + w, w, .7), .03); j = mat('jendela menara', '#d9ecf5', .15, lapis=.7) if i % 3 else mat('jendela menara 2', '#50606f', .15, lapis=.7)
+            for k in range(int(t / .62) - 1): kubus((l * .84, .06, .26), (x, y - 2.24, .8 + .62 * k), j, 0)
+            if a.random() < .3: antara((x, y, t), (x, y, t + a.uniform(.8, 2)), .05, _baja('#6d7585'))
+        o = lembar(lambda u, v, y=y: (-60 + 120 * u, y - 3.4, -.5 + (6 + 3.2 * lapis_) * v), 1, 1, _kabut(f'kabut {lapis_}', '#c08a4e', (.34, .5, .62, .74)[lapis_])); o.visible_shadow = False
+    kubus((120, 5.4, .1), (0, .6, -.05), mat('aspal kota', '#4d525d', .95, benjol=.2, frek=20), 0); [kubus((1.5, .12, .02), (-21 + 3 * i, .7, .01), mat('marka', '#f4f4f0', .8), 0) for i in range(15)]; kubus((120, 1.4, .3), (0, 4.1, .05), mat('trotoar kota', '#b9b1a4', .9), .03); kubus((120, 5, .1), (0, -4.6, -.06), mat('trotoar depan', '#a79f92', .9, benjol=.2, frek=10), 0)
+    W = ['#c8322f', '#e9edf2', '#2f6fd6', '#30343f', '#f0b429', '#8a94a6', '#2f8f5b']
+    for i in range(6):
+        with Kumpul() as g: mobil(0, 0, W[i % 7], 1)
+        induk(g.isi, (-10.6 + 4.35 * i, -.6, 0)); [setattr(o, 'visible_shadow', False) for o in kepulan(-10.6 + 4.35 * i - 2.0, -.75, .38, .5, .1, '#a98a66', 5, (-1.1, 0), .4, i + 2)]
+    for i in range(6):
+        with Kumpul() as g: mobil(0, 0, W[(i + 3) % 7], 1)
+        induk(g.isi, (-9.0 + 4.6 * i, 2.2, 0))
+    for x in (-8.6, 0.2, 9.2): antara((x, 3.8, 0), (x, 3.8, 4.4), .06, _baja('#5b6474')); antara((x, 3.8, 4.4), (x, 2.4, 4.6), .05, _baja('#5b6474')); kubus((.26, .8, .1), (x, 2.2, 4.58), _baja('#5b6474'), .04)
+    matahari((.5, .7, -.8), 2.4, '#ffe2b8', 4); lampu((-6, -12, 9), 700, 7, '#fff0dc', (0, 0, 2)); kamera((0, -17.5, 4.4), (0, 6, 3.5), 40); return dict(terang=0)
+def _sarang(x, y, z, r=1.5, h=2.6, putar=0):
+    """Bata sarang lebah konverter katalitik; muka berlubangnya menghadap -y."""
+    k, d = mat('keramik konverter', '#cfc4ae', .8, benjol=.15, frek=40, jarak=.006), mat('lubang konverter', '#3a332b', .95); s = .118; u = .044; v, f = [], []
+    with Kumpul() as g:
+        silinder(r, h, (0, h, 0), k, .03, (pi / 2, 0, 0), 96); n = int(r / s) + 1
+        for i in range(-n, n + 1):
+            for j in range(-n, n + 1):
+                cx, cz = i * s, j * s
+                if cx * cx + cz * cz < (r - .1) ** 2: b = len(v); v += [(cx - u, -.004, cz - u), (cx + u, -.004, cz - u), (cx + u, -.004, cz + u), (cx - u, -.004, cz + u)]; f.append((b, b + 1, b + 2, b + 3))
+        jala('lubang', v, f, d, halus=False)
+    return induk(g.isi, (x, y, z), (0, 0, putar))
+def k11e_konverter():
+    """Konverter katalitik knalpot, dan di sampingnya bata sarang lebah yang ada di dalamnya."""
+    langit([(-1, '#8d9096'), (0, '#eef3f8'), (1, '#ffffff')], .6); kubus((40, 16, .4), (0, 3, -.2), mat('meja bengkel', '#5d6675', .5, lapis=.2, ragam=.3, gelap='#4a5260', frek=1.5), .05); kubus((40, .4, 24), (0, 9, 5), mat('dinding bengkel', '#c9d2dc', .95), 0)
+    pp = mat('papan alat', '#a97a4c', .8); kubus((15, .2, 6.4), (0, 8.6, 5.2), pp, .05); kr = _baja('#aab2c0', .3); mr = _cat('#c8322f')
+    for i, t in enumerate((2.0, 2.5, 3.0, 2.2, 2.7)): x = -5.8 + 1.3 * i; antara((x, 8.35, 6.9), (x, 8.35, 6.9 - t * .5), .13, mr); antara((x, 8.35, 6.9 - t * .5), (x, 8.35, 6.9 - t), .06, kr)
+    for i in range(5): r = .34 + .07 * i; x = 1.6 + 1.25 * i; bubut([(r * .62, -.08), (r, -.08), (r, .08), (r * .62, .08)], kr, (x, 8.35, 7.0), rot=(pi / 2, 0, 0), seg=6, sudut=20); antara((x, 8.35, 7.0 - r * .9), (x, 8.35, 5.0), .11, kr)
+    b, p = _baja('#b9bfca', .28), _baja('#8e95a3', .36); x0, z0 = -2.0, 1.45
+    with Kumpul() as g:
+        bubut([(0, -4.4), (.5, -4.4), (.5, -3.2), (.56, -3.1), (1.28, -2.0), (1.36, -1.9), (1.36, -1.7), (1.3, -1.64), (1.3, 1.64), (1.36, 1.7), (1.36, 1.9), (1.28, 2.0), (.56, 3.1), (.5, 3.2), (.5, 4.4), (0, 4.4)], b, rot=(0, pi / 2, 0), seg=120, sudut=30)
+        for x in (-4.25, 4.25): bubut([(.5, -.12), (.86, -.12), (.86, .12), (.5, .12)], p, (x, 0, 0), rot=(0, pi / 2, 0), seg=60); [silinder(.09, .34, (x, .68 * cos(q), .68 * sin(q)), kr, rot=(0, pi / 2, 0), seg=6) for q in (.5, 2.6, 4.7)]
+        for x in (-1.0, 0, 1.0): bubut([(1.3, -.09), (1.37, -.05), (1.37, .05), (1.3, .09)], p, (x, 0, 0), rot=(0, pi / 2, 0), seg=120)
+    o = induk(g.isi, (x0, 1.5, z0), (0, 0, .22)); [kubus((.5, 1.7, .5), (x0 + d * 1.1, 1.5 + d * .24, .2), kayu('ganjal', '#c79a67', '#94683d', 1.4, 'Y'), .05) for d in (-1, 1)]
+    _sarang(3.55, -1.1, 1.5, 1.5, 2.4, -.32)
+    lampu((-6, -8, 9), 1000, 4, '#fff3e2', (0, 0, 1.5)); lampu((8, -6, 6), 420, 4, '#e6efff', (2, 0, 1.5)); kamera((.4, -13.8, 4.8), (.45, .6, 1.95), 43); return dict(terang=.05)

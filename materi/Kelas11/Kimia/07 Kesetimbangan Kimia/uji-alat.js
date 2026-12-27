@@ -27,4 +27,7 @@ module.exports = {
   'hubungan-matematis-kc-dan-kp': {
     'delta-n': `geser(0, 400); tombol('Coret'); await tunggu(700); await harap('32,8', 'suhu'); tombol('HI'); await tunggu(200); tombol('Coret'); tombol('Coret'); await tunggu(700); await harap('habis tercoret', 'habis'); tombol('NH3'); await tunggu(200); tombol('Coret'); tombol('Coret'); await tunggu(700); await harap('di bawah', 'bawah');`,
   },
+  'manipulasi-aljabar-nilai-k': {
+    'kartu-k': `tombol('Kali 2'); await tunggu(700); await harap('Cocok', 'satu'); tombol('Tujuan 2'); await tunggu(200); tombol('Balik'); tombol('Kali 2'); await tunggu(700); await harap('Cocok', 'dua'); tombol('Tujuan 3'); await tunggu(200); tombol('Kartu 2'); await tunggu(100); tombol('Balik'); await tunggu(700); await harap('dikalikan', 'tiga');`,
+  },
 };

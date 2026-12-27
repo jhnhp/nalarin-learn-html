@@ -328,4 +328,29 @@
     atur(0);
   });
   misi('delta-n', {suhu: x => x.k === 0 && x.habis && x.T === 400, habis: x => x.habis && !x.sisa, bawah: x => x.habis && x.sisa < 0});
+  /* ---------- 9. kartu reaksi: dibalik, dikali, dijumlahkan ----------
+     Setiap kartu {zat: koefisien}, pereaksi negatif. m = pengali, b = 1 kalau dibalik. */
+  buat('kartu-k', isi => {
+    const S = {SO2: -1, O2: -.5, SO3: 1}, R = [{t: {SO2: -2, O2: -1, SO3: 2}, c: [[S, 5]]}, {t: {SO3: -2, SO2: 2, O2: 1}, c: [[S, 5]]}, {t: {N2: -1, O2: -2, NO2: 2}, c: [[{N2: -1, O2: -1, NO: 2}, 2e-25], [{NO2: -2, NO: 2, O2: 1}, 1.6e-10]]}];
+    const pilih = segmen(isi, 'Tujuan', R.map((_, i) => 'Tujuan ' + (i + 1)), i => atur(i)), s = bidang(isi, 262, 'Di atas: reaksi yang dituju. Di tengah: kartu reaksi yang K-nya sudah diketahui. Di bawah: hasil penjumlahan kartu dan K-nya'); s.style.marginTop = '12px';
+    const mana = segmen(isi, 'Kartu yang diubah', ['Kartu 1', 'Kartu 2'], i => { aktif = i; mana(i); lukis(); }), rel = isi.lastElementChild; rel.style.marginTop = '12px';
+    tombol(isi, ['Balik', () => ubah(o => { o.b = 1 - o.b; return 'b'; })], ['Kali 2', () => ubah(o => { if(o.m > 2) return ''; o.m *= 2; return 'm'; })], ['Bagi 2', () => ubah(o => { if(o.m < 2) return ''; o.m /= 2; return 'd'; })], ['↺', () => atur(k)]); const kata = kabar(isi); let k = 0, aktif = 0, O = [];
+    const sub = i => `K<tspan dy="4" font-size=".7em">${i}</tspan><tspan dy="-4">\u200b</tspan>`, bil = v => v === .5 ? '½' : v === 1 ? '' : desimal(v, 1), suku = (z, v) => `${bil(v)}${rs(z)}`;
+    const persamaan = (kiri, kanan, coret = []) => [kiri, kanan].map(L => L.map(([z, v]) => coret.includes(z) ? `<tspan fill="${SAMAR}" text-decoration="line-through">${suku(z, v)}</tspan>` : suku(z, v)).join(' + ')).join(' ⇌ ');
+    const sisi = o => Object.entries(o).filter(([, v]) => v < 0).map(([z, v]) => [z, -v]), kanannya = o => Object.entries(o).filter(([, v]) => v > 0), rumus = o => persamaan(sisi(o), kanannya(o));
+    const hasilKartu = ([z], o) => Object.fromEntries(Object.entries(z).map(([a, v]) => [a, v * o.m * (o.b ? -1 : 1)])), tetapan = ([, K], o) => K ** (o.m * (o.b ? -1 : 1)), lambang = (i, o) => { const p = sub(i + 1) + (o.m > 1 ? `<tspan dy="-6" font-size=".7em">${o.m}</tspan><tspan dy="6">\u200b</tspan>` : ''); return o.b ? '1/' + p : p; };
+    function hitung(){ const q = R[k], kiri = {}, kanan = {}; q.c.forEach((c, i) => { const h = hasilKartu(c, O[i]); sisi(h).forEach(([z, v]) => { kiri[z] = (kiri[z] || 0) + v; }); kanannya(h).forEach(([z, v]) => { kanan[z] = (kanan[z] || 0) + v; }); }); const bersih = {}; [...new Set([...Object.keys(kiri), ...Object.keys(kanan)])].forEach(z => { const v = (kanan[z] || 0) - (kiri[z] || 0); if(v) bersih[z] = v; });
+      const cocok = Object.keys(q.t).length === Object.keys(bersih).length && Object.entries(q.t).every(([z, v]) => bersih[z] === v); return {kiri: Object.entries(kiri), kanan: Object.entries(kanan), coret: Object.keys(kiri).filter(z => kanan[z]), bersih, cocok, K: q.c.reduce((t, c, i) => t * tetapan(c, O[i]), 1)}; }
+    function lukis(balik = -1){
+      const q = R[k], h = hitung(), dua = q.c.length > 1; rel.classList.toggle('hidden', !dua);
+      const kartu = q.c.map((c, i) => { const y = dua ? 50 + 64 * i : 74, o = O[i], asli = !o.b && o.m === 1; return `<g class="krt"><rect x="1.5" y="${y}" width="357" height="58" rx="11" fill="var(--surface)" stroke="${dua && i === aktif ? U : 'var(--line-2)'}" stroke-width="${dua && i === aktif ? 3 : 2}"/>` + teks(180, y + 23, rumus(hasilKartu(c, o)), 'style="font-size:16px"') + (asli ? teks(180, y + 47, `${sub(i + 1)} = ${ringkas(c[1])}`, warna(U, 'font-size:15px')) : teks(180, y + 47, `${lambang(i, o)} = ${ringkas(tetapan(c, o))}`, warna(U, 'font-size:15px'))) + '</g>'; }).join('');
+      s.innerHTML = kecil(4, 17, 'tujuan', 'start') + teks(180, 34, rumus(q.t), warna(H, 'font-size:17px')) + kartu + `<rect x="1.5" y="184" width="357" height="76" rx="11" fill="${h.cocok ? U : 'var(--line)'}" fill-opacity="${h.cocok ? .13 : .4}"/>` + (dua ? teks(180, 202, persamaan(h.kiri, h.kanan, h.coret), 'style="font-size:14.5px;font-weight:600"') : kecil(180, 202, 'hasilnya')) + teks(180, 224, Object.keys(h.bersih).length ? rumus(h.bersih) : '…', warna(h.cocok ? H : 'var(--ink)', 'font-size:16px')) + teks(180, 249, `K = ${q.c.map((_, i) => lambang(i, O[i])).join(' × ')} = ${ringkas(h.K)}`, warna(U, 'font-size:16px'));
+      if(balik >= 0 && !DIAM){ const g = s.querySelectorAll('.krt')[balik], y = dua ? 79 + 64 * balik : 103; g.style.transformOrigin = `180px ${y}px`; g.animate([{transform: 'scaleY(.06)'}, {transform: 'scaleY(1)'}], {duration: 260, easing: 'ease-out'}); }
+      lapor(isi, {k, cocok: h.cocok}); return h;
+    }
+    function ubah(fn){ const i = R[k].c.length > 1 ? aktif : 0, a = fn(O[i]); if(!a){ kata('Koefisiennya sudah di batasnya.', 'no'); return; } const h = lukis(a === 'b' ? i : -1), apa = a === 'b' ? 'Reaksinya dibalik, jadi pembilang dan penyebutnya bertukar: K menjadi <b>1/K</b>.' : a === 'm' ? 'Semua koefisiennya dikali 2, jadi semua pangkatnya juga: K menjadi <b>K²</b>.' : 'Semua koefisiennya dibagi 2, jadi K diakarkan.'; kata(h.cocok ? R[k].c.length > 1 ? `Cocok! ${rh('2NO')} muncul di kiri dan kanan, jadi hilang. Reaksinya dijumlahkan, nilai K <b>dikalikan</b>.` : 'Cocok! ' + apa : apa, h.cocok ? 'ok' : ''); }
+    function atur(i){ k = i; pilih(i); aktif = 0; mana(0); O = R[i].c.map(() => ({b: 0, m: 1})); lukis(); kata(i === 2 ? 'Jumlahkan dua kartu ini. Apa yang harus diubah dulu?' : 'Ubah kartunya sampai sama dengan tujuan.'); }
+    atur(0);
+  });
+  misi('kartu-k', {satu: x => x.cocok && x.k === 0, dua: x => x.cocok && x.k === 1, tiga: x => x.cocok && x.k === 2});
 })();
