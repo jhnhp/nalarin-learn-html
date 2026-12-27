@@ -43,5 +43,11 @@ module.exports = {
   'keisomeran-geometri-cis-trans': {
     gugus: `${KT} kt('0'); kt('3'); await harap('trans-2-butena', 'trans'); kt('0'); tombol('Tukar'); kt('2'); await harap('cis-3-heksena', 'cis'); kt('0'); kt('3'); kt('3'); await harap('2-etil-1-butena', 'tanpa');`,
   },
+  'titik-didih-hidrokarbon': {
+    didih: `geser(0, -179); await harap('metana dan propana', 'titan'); geser(0, -5); await harap('butana', 'pisah'); geser(0, 120); await harap('dekana', 'sisa');`,
+  },
+  'pembakaran-hidrokarbon': {
+    kompor: `geser(0, 10); await harap('sempurna', 'pas'); geser(0, 7); await harap('CO', 'co'); geser(0, 4); await harap('jelaga', 'jelaga');`,
+  },
   'sim/putar': {putar: `geser('Putar separuh kanan', 120); await harap('menahan', 'kunci'); tombol('Menyala'); geser('Putar separuh kanan', 180); tombol('Mati'); await harap('trans', 'ubah'); tombol('Butana'); geser('Putar separuh kanan', 180); await harap('tetap', 'bebas');`},
 };

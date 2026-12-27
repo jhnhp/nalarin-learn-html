@@ -326,4 +326,47 @@
     ketuk(s, k => { g[k] = (g[k] + 1) % 3; segar(); }); tukar.onclick = () => { [g[2], g[3]] = [g[3], g[2]]; segar(); }; segar();
   });
   misi('gugus', {trans: k => k.nama === 'trans-2-butena', cis: k => k.nama === 'cis-3-heksena', tanpa: k => k.rumus === 6 && !k.ada});
+
+  /* ---------- 15. enam tabung dan satu pengatur suhu ---------- */
+  buat('didih', isi => {
+    // titik leleh dan titik didih pada 1 atm, °C
+    const Z = [['metana', '', -182.5, -161.5], ['propana', '', -187.7, -42.1], ['2-metil', 'propana', -159.4, -11.7], ['butana', '', -138.3, -.5], ['heksana', '', -95.3, 68.7], ['dekana', '', -29.7, 174.1]], NAMA = Z.map(z => z[1] ? '2-metilpropana' : z[0]);
+    const s = bidang(isi, 214, 'Enam tabung tertutup berisi hidrokarbon yang berbeda. Isinya padat, cair, atau gas menurut suhunya'), k = kendali(isi), g = geser(k, 'Suhu', [-190, 190, 1, 25], v => derajat(v), () => segar()), kata = kabar(isi);
+    const TITIK = Array.from({length: 13}, (_, i) => [(.5 + i * .7549) % 1, (.5 + i * .5698) % 1]);
+    function segar(){
+      const t = g.v, W = Z.map(z => t < z[2] ? 'padat' : t < z[3] ? 'cair' : 'gas'); let o = '';
+      Z.forEach((z, i) => { const x = 8 + i * 58, y = 14, w = 46, h = 122, w0 = W[i], n = `k11h-tabung-${i}`;
+        o += `<clipPath id="${n}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="21"/></clipPath><g clip-path="url(#${n})"><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="var(--surface-2)"/>`;
+        if(w0 === 'cair') o += `<path d="M${x} ${y + 62}q${w / 4} -5 ${w / 2} 0t${w / 2} 0V${y + h}H${x}Z" fill="#7db4ea" fill-opacity=".85"/><path d="M${x} ${y + 62}q${w / 4} -5 ${w / 2} 0t${w / 2} 0" fill="none" stroke="#3f7fc4" stroke-width="2"/>`;
+        else if(w0 === 'padat') o += `<path d="M${x} ${y + h}V${y + 74}l9 -8 8 6 11 -9 10 8 8 -5V${y + h}Z" fill="#dcecfb" stroke="#7aa3cf" stroke-width="1.6"/><path d="M${x + 6} ${y + 92}l12 -12M${x + 20} ${y + 104}l14 -16M${x + 34} ${y + 84}l8 9" stroke="#9dbfe2" stroke-width="1.8" stroke-linecap="round"/>`;
+        else o += TITIK.map(([a, b]) => `<circle cx="${r1(x + 7 + a * (w - 14))}" cy="${r1(y + 10 + b * (h - 20))}" r="3.1" fill="#5f9bdc"/>`).join('');
+        o += `</g><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="21" fill="none" stroke="var(--line-2)" stroke-width="2.4"/><path d="M${x + 9} ${y + 24}V${y + 56}" stroke="#fff" stroke-opacity=".7" stroke-width="4" stroke-linecap="round"/>`;
+        const X = x + w / 2; o += `<text x="${X}" y="160" text-anchor="middle" font-size="13.5" font-weight="700" style="fill:${w0 === 'cair' ? D : w0 === 'padat' ? SAMAR : J}">${w0}</text>` + catat(X, 182, z[0], 'middle', TINTA) + (z[1] ? catat(X, 198, z[1], 'middle', TINTA) : ''); });
+      s.innerHTML = o; const cair = NAMA.filter((_, i) => W[i] === 'cair'), sebut = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + (a.length > 2 ? ',' : '') + ' dan ' + a[a.length - 1];
+      kata(cair.length ? `Pada ${derajat(t)}, yang cair: <b>${rekat(sebut(cair))}</b>.` : `Pada ${derajat(t)}, tidak ada yang cair.`, ''); lapor(isi, {t, W: W.join(',')});
+    }
+    segar();
+  });
+  misi('didih', {titan: k => Math.abs(k.t + 179) <= 2.5, pisah: k => k.W.split(',')[3] === 'cair' && k.W.split(',')[2] === 'gas', sisa: k => k.W === 'gas,gas,gas,gas,gas,cair'});
+
+  /* ---------- 16. kompor dengan udara yang bisa diatur ---------- */
+  buat('kompor', isi => {
+    // model hitungan atom: H diambil lebih dulu menjadi H2O, lalu C menjadi CO, lalu CO menjadi CO2
+    const s = bidang(isi, 236, 'Kompor, panci, dan molekul hasil pembakarannya'), k = kendali(isi), g = geser(k, 'Molekul oksigen', [4, 12, 1, 12], v => String(v), () => segar()), angka = hasil(isi, ['CO₂', 'CO', 'Jelaga (atom C)', 'H₂O']), kata = kabar(isi);
+    const molekul = {CO2: (x, y) => atom(x - 13, y, 'O', 7.5, '') + atom(x + 13, y, 'O', 7.5, '') + atom(x, y, 'C', 8.5, ''), CO: (x, y) => atom(x - 5, y, 'C', 8.5, '') + atom(x + 8, y, 'O', 7.5, ''), C: (x, y) => atom(x, y, 'C', 8.5, ''), H2O: (x, y) => atom(x - 7, y + 5, 'H', 5, '') + atom(x + 7, y + 5, 'H', 5, '') + atom(x, y - 1, 'O', 7.5, '')};
+    function segar(){
+      const n = g.v, r = 2 * n - 8, co2 = jepit(r - 6, 0, 6), co = r <= 6 ? r : Math.max(0, 12 - r), c = Math.max(0, 6 - r), sisa = Math.max(0, n - 10), q = jepit((n - 4) / 6, 0, 1), tinggi = 46 + 16 * (1 - q), api = (id, a, b) => `<linearGradient id="${id}" x1="0" y1="1" x2="0" y2="0">${q >= 1 ? `<stop offset="0" stop-color="${a}"/>` : `<stop offset="${r1(q * .8)}" stop-color="${q > 0 ? a : b}"/><stop offset="${r1(Math.min(1, q * .8 + .35))}" stop-color="${b}"/>`}</linearGradient>`; let o = `<defs>${api('k11h-api', '#3f8cff', '#ff9d2e')}${api('k11h-inti', '#c9e6ff', '#fff1b8')}</defs>`;   // udara cukup: biru; makin kurang, makin banyak bagian yang jingga
+      // panci, jelaga, tungku
+      o += `<path d="M112 20H248L242 78Q241 86 232 86H128Q119 86 118 78Z" fill="#aeb6c4" stroke="#7d879a" stroke-width="2"/><rect x="106" y="13" width="148" height="9" rx="4" fill="#c7cdd8" stroke="#7d879a" stroke-width="1.6"/><path d="M108 32H92V46H113M252 32H268V46H247" fill="none" stroke="#4b5364" stroke-width="6" stroke-linejoin="round"/><path d="M130 30L134 74" stroke="#fff" stroke-opacity=".6" stroke-width="6" stroke-linecap="round"/>`;
+      if(c) o += `<path d="M119 ${r1(86 - 7 * c)}q12 -7 24 0t24 0 24 0 24 0 26 0L241 78Q240 86 232 86H128Q120 86 119 78Z" fill="#1c1e24" fill-opacity="${r1(.55 + c * .07)}"/>`;
+      for(let i = 0; i < 7; i++){ const x = 126 + i * 18, h = tinggi * (1 - Math.abs(i - 3) * .06), w = 8 + 3 * (1 - q); o += `<path d="M${x - w} 140C${x - w * 1.3} ${r1(140 - h * .5)} ${x - 2} ${r1(140 - h * .7)} ${x} ${r1(140 - h)}C${x + 2} ${r1(140 - h * .7)} ${x + w * 1.3} ${r1(140 - h * .5)} ${x + w} 140Z" fill="url(#k11h-api)" fill-opacity=".9"/><path d="M${x - w * .5} 140C${x - w * .6} ${r1(140 - h * .3)} ${x} ${r1(140 - h * .42)} ${x} ${r1(140 - h * .5)}C${x} ${r1(140 - h * .42)} ${x + w * .6} ${r1(140 - h * .3)} ${x + w * .5} 140Z" fill="url(#k11h-inti)"/>`; }
+      o += `<rect x="112" y="139" width="136" height="12" rx="4" fill="#5b6272"/><path d="M84 151H276" stroke="#3f4552" stroke-width="5" stroke-linecap="round"/><path d="M98 150V88H118M262 150V88H242" fill="none" stroke="#3f4552" stroke-width="5" stroke-linejoin="round"/>`;
+      // molekul hasil: dua baris
+      const A = [...Array(co2).fill('CO2'), ...Array(co).fill('CO'), ...Array(c).fill('C')]; o += A.map((m, i) => molekul[m](180 + (i - (A.length - 1) / 2) * 46, 178)).join('') + Array.from({length: 8}, (_, i) => molekul.H2O(180 + (i - 3.5) * 36, 212)).join('');
+      s.innerHTML = o; angka(String(co2), String(co), String(c), '8');
+      kata(n >= 10 ? `<b>Pembakaran sempurna</b>. Semua karbonnya menjadi CO<sub>2</sub>${sisa ? `, dan ${sisa} molekul O<sub>2</sub> tersisa` : ''}.` : co2 ? `Oksigennya kurang. Sebagian karbon hanya menjadi <b>CO</b>, gas beracun.` : c ? `Oksigennya sangat kurang. Karbon yang tidak terbakar menempel di panci sebagai <b>jelaga</b>.` : `Semua karbonnya menjadi <b>CO</b>. Gas ini tidak berwarna, tidak berbau, dan beracun.`, n >= 10 ? 'ok' : 'no'); lapor(isi, {n});
+    }
+    segar();
+  });
+  misi('kompor', {pas: k => k.n === 10, co: k => k.n === 7, jelaga: k => k.n === 4});
 })();
