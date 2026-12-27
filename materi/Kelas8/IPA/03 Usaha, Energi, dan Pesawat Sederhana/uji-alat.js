@@ -24,4 +24,6 @@ module.exports = {
     katrol: `geser(1,1);await harap('120 N, katrol tetap, 1 m','tetap');geser(0,500);geser(1,1);await tunggu(2200);tombol('Majemuk 3');geser(0,1000);geser(1,1.5);await harap('1.000 N dengan 3 tali','berat');tombol('Majemuk 4');geser(1,4);await harap('4 tali ditarik 4 m','empat');`},
   'roda-bergandar-gir': {
     gir: `tombol('Kayuh');${usai}tombol('28');tombol('28',1);tombol('Kayuh');${usai}await harap('28/28 di tanjakan','ringan');await harap('42/14 dan 28/28 di tanjakan','sama');tombol('Datar');tombol('42');tombol('14');tombol('Kayuh');${usai}await harap('42/14 di jalan datar','jauh');`},
+  'pesawat-sederhana-tubuh-manusia': {
+    lengan: `tombol('Angkat');${usai}await harap('otot memendek 3 cm, beban di 36 cm','jauh');geser(1,12);await harap('40 N di 12 cm','dekat');geser(0,60);geser(1,16);await harap('60 N di 16 cm','kuat');`},
 };
