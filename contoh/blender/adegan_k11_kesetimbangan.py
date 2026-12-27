@@ -573,3 +573,36 @@ def k11e_konverter():
     o = induk(g.isi, (x0, 1.5, z0), (0, 0, .22)); [kubus((.5, 1.7, .5), (x0 + d * 1.1, 1.5 + d * .24, .2), kayu('ganjal', '#c79a67', '#94683d', 1.4, 'Y'), .05) for d in (-1, 1)]
     _sarang(3.55, -1.1, 1.5, 1.5, 2.4, -.32)
     lampu((-6, -8, 9), 1000, 4, '#fff3e2', (0, 0, 1.5)); lampu((8, -6, 6), 420, 4, '#e6efff', (2, 0, 1.5)); kamera((.4, -13.8, 4.8), (.45, .6, 1.95), 43); return dict(terang=.05)
+
+# ---------- pelajaran 10: dua tangki yang terhubung, dan model ginjal ----------
+def _tangki(x, y, isi, R=1.55, T=4.7):
+    """Tangki kaca bulat berisi air setinggi `isi`, dengan pinggiran baja dan garis ukur."""
+    b = _baja('#9aa3b2', .3); bubut([(R - .08, .12), (R, .12), (R, T), (R - .08, T)], kaca_jernih('kaca tangki', '#9cc0ce', .6, .02, 2.4), (x, y, 0), seg=120); bubut([(0, 0), (R + .14, 0), (R + .14, .16), (0, .16)], b, (x, y, 0), seg=120); bubut([(R - .1, T - .06), (R + .06, T - .06), (R + .06, T + .1), (R - .1, T + .1)], b, (x, y, 0), seg=120)
+    bubut([(0, .17), (R - .1, .17), (R - .1, isi), (0, isi)], cairan('air tangki', '#2f8fdc', .72), (x, y, 0), seg=120, sudut=30); bubut([(0, 0), (R - .1, 0), (R - .1, .03), (0, .03)], mat('muka air tangki', '#9fd4f6', .08, lapis=1, alfa=.75), (x, y, isi), seg=120)
+    t = mat('garis ukur', '#ffffff', .6, pijar=.2)
+    for i in range(1, 9): q = rad(-90 + 26); l = .34 if i % 2 == 0 else .2; bubut([(R + .004, 0), (R + .012, 0), (R + .012, .035), (R + .004, .035)], t, (x, y, .16 + .5 * i), q, q + l, 12)
+def k11e_tangki():
+    """Dua tangki kaca yang terhubung pipa di dasarnya. Air di tangki kiri jauh lebih tinggi, dan krannya sedang dibuka."""
+    langit([(-1, '#8aa77a'), (0, '#e4f1f7'), (.3, '#a9d5f2'), (1, '#4f9fe0')], .85); lembar(lambda u, v: (-40 + 80 * u, -10 + 60 * v, -1.0 + .5 * noise.noise(Vector((u * 9, v * 7, 2))) * min(1, max(0, v * 3 - .7))), 80, 60, mat('rumput tangki', '#7db653', .95, ragam=.5, gelap='#5d9440', frek=2.5, frek2=1.2, benjol=.4, jarak=.05))
+    a = random.Random(5)
+    for x, y, s in ((-11, 16, 1.5), (-6.5, 21, 1.8), (8.5, 17, 1.6), (13, 22, 1.9), (3, 26, 1.8), (-16, 23, 1.9)): pohon(x, y, -1.0, s)
+    kubus((13.4, 4.6, .3), (0, .2, -.15), kayu('dek tangki', '#c79a67', '#8e6038', 1.3, 'X', .55, .15), .05); [kubus((13.3, .05, .32), (0, -2.0 + .75 * i, -.14), mat('sela dek', '#6b4526', .9), 0) for i in range(7)]; [kubus((.4, .4, 1.2), (x, y, -.8), kayu('kaki dek', '#b0804e', '#7a5130', 1.3, 'Z'), .04) for x in (-6, 6) for y in (-1.6, 2)]
+    _tangki(-3.1, .2, 4.1); _tangki(3.1, .2, 1.45); b, br = _baja('#9aa3b2', .3), _baja('#d0a546', .3)
+    antara((-1.6, .2, .62), (1.6, .2, .62), .3, b); [bubut([(.3, -.1), (.46, -.1), (.46, .1), (.3, .1)], b, (x, .2, .62), rot=(0, pi / 2, 0), seg=48) for x in (-1.42, -.62, .62, 1.42)]; kubus((1.0, .82, .82), (0, .2, .62), br, .14); antara((0, .2, 1.0), (0, .2, 1.55), .1, br); m = _cat('#d2342c', .25)
+    kubus((1.5, .26, .16), (0, .2, 1.6), m, .07); p = pijar('panah aliran', '#ffffff', .9); lempeng([(-.34, -.05), (.1, -.05), (.1, -.14), (.36, 0), (.1, .14), (.1, .05), (-.34, .05)], .02, p, (0, -.225, .62), (pi / 2, 0, 0), tumpul=.004)
+    matahari((.4, .6, -1), 3.2, '#fff3dc', 3); lampu((-7, -9, 8), 500, 6, '#ffffff', (0, 0, 2)); kamera((0, -15.4, 3.9), (0, .2, 2.2), 43); return dict(terang=.02)
+def k11e_ginjal():
+    """Model ginjal di atas penyangga, segelas air, dan dua batu ginjal kecil di cawan kaca."""
+    langit([(-1, '#c4b6a4'), (0, '#fff6ea'), (1, '#eaf2ff')], .6); kubus((60, 16, .4), (0, 3, -.2), kayu('meja klinik', '#d9b283', '#ae7f4e', 1.0, 'X', .42, .3), .05); kubus((60, .4, 24), (0, 9, 5), mat('dinding klinik', '#cfe3e6', .95), 0); a = random.Random(4)
+    g1 = mat('ginjal', '#a93a34', .38, lapis=.5, sss=.12, benjol=.12, frek=5, jarak=.02, ragam=.3, gelap='#8a2a28', frek2=1.1); km, md, bi = mat('ureter', '#eec86a', .4, lapis=.4, sss=.1), mat('arteri', '#d8332b', .35, lapis=.5), mat('vena', '#3b62c4', .35, lapis=.5)
+    x0, z0 = -2.5, 3.0; R = [(x0 - .15 + 1.02 * cos(rad(q)) * -1, .3, z0 + 1.5 * sin(rad(q))) for q in range(-78, 79, 13)]; lebur([(R[i], R[i + 1], .93 - .1 * abs(i - 5.5) / 5.5, .93 - .1 * abs(i - 4.5) / 5.5) for i in range(len(R) - 1)], g1, .06, 14)
+    pipa([(x0 - .5, .3, z0 - .05), (x0 + .6, .25, z0 - .2), (x0 + 1.12, .2, z0 - .9), (x0 + 1.12, .2, z0 - 1.7), (x0 + 1.3, .2, z0 - 2.4)], .2, km); pipa([(x0 - .5, .3, z0 + .28), (x0 + .7, .2, z0 + .4), (x0 + 1.9, .2, z0 + .5)], .15, md); pipa([(x0 - .5, .3, z0 + .02), (x0 + .8, .1, z0 + .06), (x0 + 1.9, .1, z0 + .08)], .19, bi)
+    bs = _baja('#8d96a6', .3); silinder(1.25, .22, (x0 - .5, .3, 0), kayu('alas model', '#8a5a36', '#5d3a20', 1.6, 'X'), .06); antara((x0 - .75, .3, .2), (x0 - .75, .3, 1.2), .09, bs)
+    gx, gy = 1.75, .2; k = kaca_jernih('kaca gelas', '#9cc0ce', .7, .02, 2.2); bubut([(0, .05), (.82, .05), (.88, .14), (1.06, 3.1), (.99, 3.1), (.82, .24), (0, .24)], k, (gx, gy, 0), seg=96); bubut([(0, .25), (.815, .25), (.945, 2.55), (0, 2.55)], cairan('air minum', '#8fcaf0', .45), (gx, gy, 0), seg=96, sudut=30)
+    cx, cy = 4.3, -.9; bubut([(0, .04), (1.0, .04), (1.08, .1), (1.12, .42), (1.05, .42), (1.0, .14), (0, .14)], k, (cx, cy, 0), seg=96); bt = mat('batu ginjal', '#b98d4f', .7, benjol=.9, frek=6, jarak=.09, ragam=.6, gelap='#7d5527', frek2=3)
+    for bx, by, r in ((-.32, -.05, .36), (.4, .12, .27)):
+        with Kumpul() as h:
+            bola(r, (0, 0, 0), bt, (1.1, .9, .8), 40, goyang=.3, frek=3)
+            for _ in range(46): q, f = a.uniform(0, 6.28), a.uniform(-.7, 1.4); d = Vector((cos(q) * cos(f), sin(q) * cos(f), sin(f) * .8)); antara(tuple(d * r * .8), tuple(d * r * a.uniform(1.12, 1.38)), r * .17, bt, r * .03, 6)
+        induk(h.isi, (cx + bx, cy + by, .14 + r * .82))
+    _tanaman(6.3, 3.6, 1.05, '#e8e3d8', 3); lampu((-6, -8, 9), 1000, 4, '#fff0da', (-1, 0, 1.5)); lampu((8, -5, 7), 380, 4, '#e6efff', (2, 0, 1.5)); kamera((.5, -14.2, 4.6), (.45, .2, 2.15), 45); return dict(terang=.05)

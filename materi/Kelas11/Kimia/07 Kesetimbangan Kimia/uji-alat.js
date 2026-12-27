@@ -30,4 +30,7 @@ module.exports = {
   'manipulasi-aljabar-nilai-k': {
     'kartu-k': `tombol('Kali 2'); await tunggu(700); await harap('Cocok', 'satu'); tombol('Tujuan 2'); await tunggu(200); tombol('Balik'); tombol('Kali 2'); await tunggu(700); await harap('Cocok', 'dua'); tombol('Tujuan 3'); await tunggu(200); tombol('Kartu 2'); await tunggu(100); tombol('Balik'); await tunggu(700); await harap('dikalikan', 'tiga');`,
   },
+  'kuotien-reaksi-dan-arah-pergeseran': {
+    'q-k': `akar.scrollIntoView(); const tunggui = async () => { for(let i = 0; i < 60 && !/setimbang/.test($('.kabar').textContent); i++) await tunggu(250); await tunggu(500); }; geser(0, 6); await tunggu(200); tombol('Ke kanan'); await tunggui(); await harap('sama dengan K', 'kanan'); geser(0, 9); await tunggu(200); tombol('Ke kiri'); await tunggui(); await harap('sama dengan K', 'kiri'); geser(0, 8); await tunggu(200); tombol('Diam'); await tunggu(700); await harap('sejak awal', 'diam');`,
+  },
 };

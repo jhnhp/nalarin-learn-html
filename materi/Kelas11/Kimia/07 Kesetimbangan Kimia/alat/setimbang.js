@@ -353,4 +353,27 @@
     atur(0);
   });
   misi('kartu-k', {satu: x => x.cocok && x.k === 0, dua: x => x.cocok && x.k === 1, tiga: x => x.cocok && x.k === 2});
+  /* ---------- 10. Q dibanding K: ke mana reaksinya bergeser ----------
+     10 satuan H₂ + I₂ ⇌ 2HI, K = 64 (sekitar 370 °C), jadi setimbang di 2 H₂, 2 I₂, dan 16 HI dari mana pun mulainya. */
+  buat('q-k', isi => {
+    const kl = id(), s = bidang(isi, 268, 'Wadah berisi molekul hidrogen, iodin, dan hidrogen iodida. Di bawahnya garis bilangan: penanda Q bergerak menuju K'), k = kendali(isi), awal = geser(k, 'HI di awal', [0, 10, 1, 4], v => `${2 * v} molekul`, pasang);
+    const tebakan = tombol(isi, ['Ke kiri', () => jawab(-1)], ['Diam', () => jawab(0)], ['Ke kanan', () => jawab(1)], ['↺', () => pasang()]), kata = kabar(isi), X0 = 24, X1 = 336; let x = 4, jalan = false, arah = null, hutang = 0, lepasnya = 0;
+    s.innerHTML = `<defs>${kilau(kl)}</defs><rect x="2" y="2" width="356" height="142" rx="14" fill="var(--line)" fill-opacity=".55" stroke="var(--line-2)" stroke-width="2.4"/><rect x="3.2" y="3.2" width="353.6" height="139.6" rx="12.8" fill="#7a2bb0" fill-opacity="0"/><g></g><g></g><g></g>`; const [, , ungu, kilatan, wadah, bawah] = s.children;
+    const W = kawanan(s, wadah, kl, {kotak: [5, 5, 355, 141], skala: .84, laju: 30, benih: 17, langkah}), Q = x => x === 10 ? Infinity : (2 * x / (10 - x)) ** 2, tulisQ = q => q === Infinity ? '∞' : q >= 100 ? desimal(q, 0) : desimal(+q.toPrecision(2), 2), px = v => X0 + (X1 - X0) * v / 10;
+    const dekat = (j, m) => W.M.filter(n => n.j === j && n !== m).sort((p, q) => Math.hypot(p.x - m.x, p.y - m.y) - Math.hypot(q.x - m.x, q.y - m.y))[0];
+    // satu kejadian: H₂ + I₂ menjadi 2 HI, atau sebaliknya
+    function kejadian(maju){ if(maju){ const a = W.M.find(m => m.j === 'I2'), b = dekat('H2', a); kilat(kilatan, a.x, a.y, D); W.ganti(a, 'HI'); W.ganti(b, 'HI'); b.x = jepit(a.x + 20, 18, 340); b.y = a.y; } else{ const a = W.M.find(m => m.j === 'HI'), b = dekat('HI', a); kilat(kilatan, a.x, a.y, J); W.ganti(a, 'I2'); W.ganti(b, 'H2'); b.x = jepit(a.x + 20, 18, 340); b.y = a.y; } }
+    function langkah(dt){ if(!jalan) return; lepasnya += dt; if(lepasnya < .55) return; lepasnya = 0; const d = Math.sign(8 - x); if(!d){ jalan = false; selesai(); return; } kejadian(d > 0); x += d; lukis(); if(x === 8){ jalan = false; selesai(); } }
+    function lukis(){
+      const q = Q(x), a = 10 - x, b = 2 * x, m = px(x), kx = px(8); ungu.setAttribute('fill-opacity', r1(100 * .02 * a) / 100);
+      bawah.innerHTML = teks(180, 166, `Q = ${siku('HI', 2)} / (${siku('H2')}${siku('I2')}) = ${b}² / (${a} × ${a}) = ${tulisQ(q)}`, warna(H, 'font-size:14.5px')) + `<path d="M${X0} 218H${X1}" stroke="var(--line-2)" stroke-width="6" stroke-linecap="round"/>` + (x === 8 ? '' : `<path d="M${r1(m)} 218H${r1(kx + (x < 8 ? -9 : 9))}" stroke="${H}" stroke-width="6" stroke-linecap="round" stroke-dasharray="1 11"/>`)
+        + `<path d="M${kx} 204V232" stroke="${U}" stroke-width="4" stroke-linecap="round"/>` + teks(kx, 250, 'K = 64', warna(U, 'font-size:15px')) + kecil(X0, 246, '0') + kecil(X1, 246, '∞') + `<path d="M${r1(m)} 212l-9 -15h18Z" fill="${H}"/>` + teks(m, 192, 'Q', warna(H, 'font-size:16px')) + kecil(110, 246, 'hasil reaksi kurang', 'middle', D) + kecil(X1 - 2, 264, 'berlebih', 'end', J);
+    }
+    const benar = () => Math.sign(8 - awal.v), nama = {'-1': 'kiri', 0: 'diam', 1: 'kanan'};
+    function pasang(){ x = awal.v; jalan = false; arah = null; lepasnya = 0; kilatan.innerHTML = ''; W.sebar([...Array(10 - x).fill('H2'), ...Array(10 - x).fill('I2'), ...Array(2 * x).fill('HI')]); tebakan.slice(0, 3).forEach(b => b.classList.remove('hidden')); lukis(); kata('Bandingkan Q dengan K. Ke mana reaksinya akan bergeser?'); lapor(isi, {}); }
+    function jawab(d){ if(d !== benar()){ Alat.goyang(tebakan[d + 1]); kata(benar() > 0 ? 'Q masih di bawah 64. Hasil reaksinya kurang atau berlebih?' : benar() < 0 ? 'Q sudah melewati 64. Hasil reaksinya kurang atau berlebih?' : 'Berapa Q, dan berapa K?', 'no'); return; } arah = d; tebakan.slice(0, 3).forEach(b => b.classList.add('hidden')); if(!d || DIAM){ x = 8; if(d) W.sebar(['H2', 'H2', 'I2', 'I2', ...Array(16).fill('HI')]); lukis(); selesai(); return; } jalan = true; lepasnya = .3; kata(d > 0 ? '<b>Q &lt; K.</b> Hasil reaksinya masih kurang, jadi reaksi bergeser ke kanan …' : '<b>Q &gt; K.</b> Hasil reaksinya berlebih, jadi reaksi bergeser ke kiri …'); }
+    function selesai(){ kata(arah ? `Q sudah sama dengan K, dan reaksinya <b>setimbang</b>. Ubah campuran awalnya, lalu tebak lagi.` : '<b>Q = K.</b> Campuran ini sudah setimbang sejak awal.', 'ok'); lapor(isi, {arah}); }
+    pasang();
+  });
+  misi('q-k', {kanan: x => x.arah === 1, kiri: x => x.arah === -1, diam: x => x.arah === 0});
 })();
