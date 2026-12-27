@@ -264,4 +264,50 @@
     siapkan(); kata(AWAL);
   });
   misi('alveolus', {paru: k => k.paru, jaringan: k => k.jaringan, rusak: k => k.rusak});
+
+  /* ---------- 5. hemoglobin: oksigen dan karbon monoksida berebut tempat duduk ---------- */
+  buat('hemoglobin', isi => {
+    /* Perbandingan tempat duduk yang dipakai karbon monoksida dan oksigen = 245 x (tekanan CO / tekanan oksigen), dengan tekanan oksigen di darah 100 mmHg dan tekanan CO = bagian per sejuta x 760 / 1.000.000 mmHg.
+       Hasilnya: 10 bpj 1,8%; 20 bpj 3,6%; 30 bpj 5,3%; 60 bpj 10,0% tempat duduk. Supaya oksigen yang diantar tetap sama, napas per menit dibagi (1 - bagian itu): duduk 15 kali, berlari 30 kali per menit (angka contoh). */
+    const X0 = 30, YG = -6, P0 = 6, P1 = 176, LEBAR = 348, KOL = 20, BRS = 5, SW = LEBAR / KOL, SH = 20;
+    const bagian = ppm => { const k = 245 * (ppm * 760 / 1e6) / 100; return 100 * k / (1 + k); };
+    const s = bidang(isi, 286, 'Tiga sel darah merah, dan di bawahnya seratus tempat duduk oksigen di dalam hemoglobin. Sebagian tempat duduk bisa direbut karbon monoksida.');
+    s.innerHTML = `<image href="${GAMBAR}sel-darah.webp" x="${X0}" y="${YG}" width="300" height="150"/><g data-g="atas"></g><g data-g="kursi"></g>`;
+    const [atas, gKursi] = ['atas', 'kursi'].map(n => s.querySelector(`[data-g="${n}"]`)), jejak = {};
+    const angka = hasil(isi, ['Direbut karbon monoksida', 'Tempat untuk oksigen', 'Napas per menit']), wadah = el('<div class="geser"></div>'); isi.appendChild(wadah);
+    const gT = geser(wadah, 'Karbon monoksida di udara', [0, 60, 5, 20], v => v === 0 ? 'udara bersih' : tulis(v) + ' bpj' + (v >= 30 ? ', ruangan berasap' : ''), () => { hitung(); pesan(); });
+    const tombol = deret(isi, ['Berlari', 'Ulangi'], i => [lari, ulangi][i]()), kata = kabar(isi);
+    // urutan tempat duduk yang direbut: tersebar, bukan berderet, tetapi tetap sama tiap kali
+    const URUT = (() => { const a = acak(17), L = [...Array(100).keys()]; for(let i = 99; i > 0; i--){ const j = Math.floor(a() * (i + 1)); [L[i], L[j]] = [L[j], L[i]]; } const r = []; L.forEach((v, i) => { r[v] = i; }); return r; })();
+    const kursi = Array.from({length: 100}, () => ({gas: 'o', lama: 'o', mulai: -9}));
+    let t = 0, sampai = 0, berlari = false, nCO = 0;
+
+    const hitung = () => { const b = bagian(gT.v); nCO = Math.round(b); let tunda = 0;
+      kursi.forEach((k, i) => { const tuju = URUT[i] < nCO ? 'c' : 'o'; if(k.gas !== tuju){ k.lama = k.gas; k.gas = tuju; k.mulai = t + .05 * (tunda++); } });
+      sampai = t + 1.4 + .05 * tunda; gelung.mulai(); if(gT.v === 0 && nCO === 0) catat('bersih'); if(gT.v >= 30) catat('asap'); if(berlari && gT.v >= 25) catat('lari'); lukis(); };
+    const napas = () => (berlari ? 30 : 15) / (1 - bagian(gT.v) / 100);
+    const pesan = () => { const b = bagian(gT.v), n = napas(), n0 = berlari ? 30 : 15;
+      if(gT.v === 0) kata(`Udara bersih: seluruh <b>100 tempat duduk</b> dipakai oksigen. ${berlari ? 'Sambil berlari, napas 30 kali per menit sudah cukup.' : 'Napas 15 kali per menit sudah cukup.'}`, 'ok');
+      else if(berlari) kata(`Sambil berlari, tubuhmu perlu lebih banyak oksigen. Karena <b>${nCO} dari 100</b> tempat duduk sudah terpakai karbon monoksida, napasmu harus <b>${tulis(n, 1)} kali per menit</b>, padahal di udara bersih ${n0} kali sudah cukup.`, 'no');
+      else kata(`Karbon monoksida hanya <b>${tulis(gT.v * 1e-4, 3)}%</b> dari udara, sedangkan oksigennya 21%. Walau begitu ia memakai <b>${nCO} dari 100</b> tempat duduk, karena ia menempel jauh lebih kuat daripada oksigen.`, gT.v >= 30 ? 'no' : ''); };
+    const catat = k => { if(!jejak[k]){ jejak[k] = true; lapor(isi, {...jejak}); } };
+
+    const MOL = (w, c) => c === 'c' ? `<circle cx="-3.8" r="4.3" fill="${w}"/><circle cx="3.8" r="3.6" fill="${w}" opacity=".85"/>` : `<circle cx="-3.4" r="4.3" fill="${w}"/><circle cx="3.4" r="4.3" fill="${w}"/>`;
+    const satu = (c, x, y, o, p) => `<g transform="translate(${n1(x)} ${n1(y)}) rotate(${n1(p)})" opacity="${o.toFixed(2)}" stroke="var(--surface)" stroke-width=".9">${MOL(c === 'c' ? MERAH : BIRU, c)}</g>`;
+    const lukis = () => { const cepat = berlari ? 2.1 : 1, goyang = i => 1.7 * Math.sin(cepat * (1.9 * t + i * .7)) + 24 * Math.sin(.6 * t + i);
+      gKursi.innerHTML = kursi.map((k, i) => { const x = P0 + SW * (i % KOL + .5), y = P1 + SH * (Math.floor(i / KOL) + .5), u = jepit(0, (t - k.mulai) / .45, 1), g = goyang(i), w = k.gas === 'c' ? MERAH : BIRU;
+        return `<circle cx="${n1(x)}" cy="${n1(y)}" r="7.9" fill="var(--surface)" stroke="${u > .5 && k.gas === 'c' ? MERAH : 'var(--line-2)'}" stroke-width="${u > .5 && k.gas === 'c' ? 1.8 : 1}"/>` +
+          (u < 1 ? satu(k.lama, x, y - 13 * u, 1 - u, g) : '') + satu(k.gas, x, y + 13 * (1 - u), u, g * (u > .99 ? 1 : u)); }).join('');
+      const n = napas(); angka(nCO + ' dari 100', (100 - nCO) + ' dari 100', tulis(n, 1));
+      atas.innerHTML = label(6, 16, 'sel darah merah') + penunjuk(78, 20, 92, 40) + (berlari ? label(354, 16, 'kamu sedang berlari', 'text-anchor="end"', 'var(--c)') : '') +
+        `<circle cx="182" cy="92" r="21" fill="none" stroke="var(--muted)" stroke-width="1.6"/><path d="M164 103L10 171M200 103L350 171" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="4 4"/>` +
+        `<rect x="${P0}" y="${P1}" width="${LEBAR}" height="${SH * BRS}" rx="10" fill="var(--surface-2)"/>` + label(P0, 169, 'contoh 100 tempat duduk oksigen di hemoglobin', '', 'var(--muted)'); };
+
+    const gelung = putaran(h => { t += h; lukis(); if(t > sampai) gelung.henti(); });
+    const lari = () => { berlari = !berlari; tombol[0].textContent = berlari ? 'Berhenti berlari' : 'Berlari'; sampai = t + 6; gelung.mulai(); if(berlari && gT.v >= 25) catat('lari'); pesan(); };
+    const ulangi = () => { berlari = false; tombol[0].textContent = 'Berlari'; gT.v = 20; hitung(); awalan(); };
+    const awalan = () => kata('Tiap tempat duduk di hemoglobin bisa diisi satu molekul oksigen. Geser kadar karbon monoksidanya, lalu hitung tempat duduk yang berubah.');
+    hitung(); awalan();
+  });
+  misi('hemoglobin', {bersih: k => k.bersih, asap: k => k.asap, lari: k => k.lari});
 })();
