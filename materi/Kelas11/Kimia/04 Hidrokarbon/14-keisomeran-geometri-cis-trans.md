@@ -34,7 +34,7 @@ meleset: Tidak bisa. Satu paku bisa menjadi poros, tetapi paku kedua menguncinya
 alt: Tampilan simulasi: model 2-butena di alat putar kayu dengan roda di kanan, awan ungu di atas dan di bawah ikatan rangkapnya
 Putar rodanya pada butana, lalu pada 2-⁠butena. Apa yang berubah kalau lampu UV menyala?
 misi: bebas | Putar separuh butana sampai 180°
-misi: kunci | Coba putar 2-butena tanpa lampu
+misi: kunci | Coba putar 2-⁠butena tanpa lampu
 misi: ubah | Ubah cis-2-butena menjadi trans-2-butena
 ### Hasil
 - Butana berputar bebas, dan zatnya tetap butana.

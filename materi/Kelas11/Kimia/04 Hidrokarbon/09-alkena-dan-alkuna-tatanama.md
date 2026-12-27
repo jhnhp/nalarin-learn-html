@@ -33,8 +33,8 @@ meleset: Jawabannya 4. Setiap C memakai satu ikatan lagi untuk C di sebelahnya, 
 :::alat lepas-h Tunggal, rangkap dua, rangkap tiga
 Ubah ikatan pertamanya. Lingkaran jingga menandai atom H yang lepas.
 misi: etena | Buat etena
-misi: alkena | Buat alkena dengan 12 atom H
-misi: alkuna | Buat molekul dengan 5 atom C dan 8 atom H
+misi: alkena | Buat alkena dengan 12 atom H
+misi: alkuna | Buat molekul dengan 5 atom C dan 8 atom H
 :::
 
 ## Konsep dan contoh | Tiga rumus umum

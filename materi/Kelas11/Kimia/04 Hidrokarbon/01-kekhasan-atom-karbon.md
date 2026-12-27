@@ -35,7 +35,7 @@ meleset: Jawabannya 8. Sebagian ikatan sudah dipakai untuk bergandengan dengan k
 Ketuk sebuah H untuk menggantinya dengan C. Ketuk garis di antara dua C untuk mengubah jenis ikatannya.
 misi: cabang | Buat rantai yang bercabang
 misi: tiga | Buat ikatan rangkap tiga
-misi: sasaran | Buat molekul dengan 3 atom C dan 6 atom H
+misi: sasaran | Buat molekul dengan 3 atom C dan 6 atom H
 :::
 
 ## Konsep dan contoh | Selalu empat ikatan

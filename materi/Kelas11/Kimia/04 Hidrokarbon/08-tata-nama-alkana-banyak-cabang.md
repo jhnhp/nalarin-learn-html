@@ -32,9 +32,9 @@ meleset: Yang lebih dulu etil. Cabang ditulis menurut abjad, bukan menurut panja
 
 :::alat perakit Rakit sesuai namanya
 Ketuk sebuah atom, lalu tanda + untuk menambah karbon. Namanya berubah mengikuti rakitanmu.
-misi: kembar | Rakit 2,4-dimetilpentana
-misi: campur | Rakit 3-etil-2-metilpentana
-misi: sulit | Rakit 3-etil-3-metilheksana
+misi: kembar | Rakit 2,4-⁠dimetilpentana
+misi: campur | Rakit 3-⁠etil-⁠2-⁠metilpentana
+misi: sulit | Rakit 3-⁠etil-⁠3-⁠metilheksana
 :::
 
 ## Konsep dan contoh | Aturan untuk banyak cabang

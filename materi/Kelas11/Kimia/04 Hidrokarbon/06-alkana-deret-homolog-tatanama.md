@@ -33,7 +33,7 @@ meleset: Jawabannya 42 atom H. Setiap C membawa 2 H, dan kedua ujung rantai me
 
 :::alat deret Dari metana sampai dekana
 Perhatikan dua atom H jingga di kedua ujungnya.
-misi: delapan | Buat alkana dengan 18 atom H
+misi: delapan | Buat alkana dengan 18 atom H
 misi: gas | Cari alkana terpanjang yang masih berupa gas di suhu ruang
 misi: massa | Cari alkana dengan massa molekul relatif 142
 :::

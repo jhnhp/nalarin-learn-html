@@ -49,5 +49,17 @@ module.exports = {
   'pembakaran-hidrokarbon': {
     kompor: `geser(0, 10); await harap('sempurna', 'pas'); geser(0, 7); await harap('CO', 'co'); geser(0, 4); await harap('jelaga', 'jelaga');`,
   },
+  'reaksi-substitusi': {
+    cahaya: `const tabrak = async n => { for(let i = 0; i < n; i++){ tombol('Tabrakkan'); for(let j = 0; j < 40 && /mendekat/.test(akar.textContent); j++) await tunggu(80); await tunggu(500); } }; await tabrak(1); await harap('memantul', 'gelap'); tombol('Terang'); await tabrak(1); await harap('klorometana', 'satu'); await tabrak(3); await harap('tetraklorometana', 'empat');`,
+  },
+  'reaksi-adisi': {
+    brom: `const tetes = async n => { for(let i = 0; i < n; i++){ tombol('Teteskan'); await tunggu(100); for(let j = 0; j < 40 && $$('button').find(b => /Teteskan/.test(b.textContent)).disabled; j++) await tunggu(80); } }; await tetes(4); tombol('Alkena'); await harap('alkena', 'alkena'); tombol('Zat B'); await tetes(1); tombol('Alkana'); await harap('alkana', 'alkana'); tombol('Zat C'); await tetes(7); tombol('Alkuna'); await harap('alkuna', 'alkuna');`,
+  },
+  'aturan-markovnikov': {
+    markov: `${KT} kt('0'); await harap('klorobutana', 'butena'); tombol('2-metilpropena'); kt('0'); await harap('metilpropana', 'cabang'); tombol('HBr + peroksida'); kt('1'); await harap('membalik', 'balik');`,
+  },
+  'reaksi-eliminasi': {
+    cabut: `${KT} kt('1'); await harap('propena', 'air'); tombol('2-bromobutana'); kt('3'); await harap('tidak bersebelahan', 'jauh'); tombol('Mulai lagi'); kt('2'); await harap('butena', 'hbr');`,
+  },
   'sim/putar': {putar: `geser('Putar separuh kanan', 120); await harap('menahan', 'kunci'); tombol('Menyala'); geser('Putar separuh kanan', 180); tombol('Mati'); await harap('trans', 'ubah'); tombol('Butana'); geser('Putar separuh kanan', 180); await harap('tetap', 'bebas');`},
 };

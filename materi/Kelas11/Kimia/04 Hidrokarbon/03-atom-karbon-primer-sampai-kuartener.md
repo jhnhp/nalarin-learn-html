@@ -32,7 +32,7 @@ meleset: Pertigaan mengikat tiga atom karbon lain, jadi disebut tersier.
 
 :::alat derajat Warna menurut tetangga
 Ketuk sebuah atom, lalu ketuk tanda + di sebelahnya untuk menambah karbon.
-misi: empat | Buat molekul yang punya satu atom C kuartener
+misi: empat | Buat molekul yang punya satu atom C kuartener
 misi: kembar | Buat molekul dengan 4 primer dan 2 tersier saja
 misi: target | Buat molekul dengan 3 primer, 2 sekunder, dan 1 tersier
 :::
