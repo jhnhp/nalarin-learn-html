@@ -6,4 +6,7 @@ module.exports = {
   'reaksi-eksoterm-dan-endoterm': {
     larut: `const pilih = i => $$('.segmen')[0].children[i].click(), coba = async (t, k) => { tombol('Larutkan'); await tunggu(4000); await harap(t, k); }; pilih(1); await coba('melepas', 'panas'); pilih(4); tombol('Larutkan'); await tunggu(4000); geser(0, 15); pilih(3); await coba('menyerap', 'beku'); await harap('menyerap', 'dingin');`,
   },
+  'energi-dalam-kalor-dan-kerja': {
+    rekening: `const pilih = async i => { $$('[aria-pressed]')[i].click(); await tunggu(1300); }; await pilih(3); await harap('+60 J', 'naik'); await pilih(3); await pilih(1); await pilih(2); await harap('−90 J', 'turun'); await pilih(0); await harap('= 0 J', 'tetap');`,
+  },
 };

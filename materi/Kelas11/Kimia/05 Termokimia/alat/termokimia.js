@@ -102,4 +102,34 @@
     tanda5(0); segar();
   });
   misi('larut', {panas: k => k.dT > 20, dingin: k => k.dingin >= 2, beku: k => k.dT < -10});
+
+  /* ---------- 3. rekening energi: empat kejadian, dan tandanya ditebak sendiri ---------- */
+  // silinder kaca bertorak di kotak 140 x 200, gambarnya sama dengan di bab Termodinamika (Fisika). h = tinggi gasnya, 0 sampai 14 satuan
+  let nomorKaca = 0;
+  const tabung = (x, y, s, h, gas, pekat) => { const a = 177.4 - 9.903 * h, b = 177.6, k = 'kacak' + ++nomorKaca; return `<g transform="translate(${r1(x)} ${r1(y)}) scale(${s})"><defs><linearGradient id="${k}"><stop offset="0" stop-color="#6f93ab" stop-opacity=".55"/><stop offset=".05" stop-color="#9fc0d2" stop-opacity=".16"/><stop offset=".13" stop-color="#fff" stop-opacity=".5"/><stop offset=".19" stop-color="#fff" stop-opacity=".06"/><stop offset=".8" stop-color="#9fc0d2" stop-opacity=".05"/><stop offset=".93" stop-color="#9fc0d2" stop-opacity=".2"/><stop offset="1" stop-color="#6f93ab" stop-opacity=".55"/></linearGradient></defs>`
+    + gambar('silinder', 0, 0, 140, 200) + `<path d="M15 ${r1(a)}V${b}A55 7.6 0 0 0 125 ${b}V${r1(a)}Z" fill="${gas}" fill-opacity="${pekat}"/>` + gambar('torak', 0, a - 118.5, 140, 140)
+    + `<path d="M11.8 14V${b}A58.2 8 0 0 0 128.2 ${b}V14Z" fill="url(#${k})"/><svg x="0" y="13" width="140" height="14" viewBox="0 13 140 14">${gambar('silinder', 0, 0, 140, 200)}</svg><svg x="0" y="181" width="140" height="19" viewBox="0 181 140 19">${gambar('silinder', 0, 0, 140, 200)}</svg></g>`; };
+  buat('rekening', isi => {
+    // [tulisan tombol, besaran, nilai, kalimat sesudah dipilih]
+    const K = [['Menerima 90 J kalor', 'q', 90, 'Kalor <b>masuk</b> ke sistem, jadi q positif.'], ['Melepas 50 J kalor', 'q', -50, 'Kalor <b>keluar</b> dari sistem, jadi q negatif.'], ['Mendorong torak, 40 J', 'w', -40, 'Sistem mendorong udara di luar. Energinya keluar, jadi w negatif.'], ['Ditekan torak, 60 J', 'w', 60, 'Torak menekan sistem. Energinya masuk, jadi w positif.']];
+    const pakai = [0, 0, 0, 0], s = bidang(isi, 236, 'Gas di dalam silinder bertorak dengan panah kalor dan kerja, dan batang energi sistemnya. Angkanya ada di bawah gambar.'), d = el(`<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:8px;margin-top:10px">${K.map(k => `<button type="button" class="btn sm" aria-pressed="false" style="white-space:normal">${rapat(k[0])}</button>`).join('')}</div>`), T = [...d.children]; isi.appendChild(d);
+    const angka = hasil(isi, ['Kalor q (J)', 'Kerja w (J)', 'ΔE (J)']), kata = kabar(isi), jumlah = b => K.reduce((n, k, i) => n + (pakai[i] && k[1] === b ? k[2] : 0), 0); let lihat = {h: 8, E: 0}, henti = () => {}, akhir = '';
+    const NOL = 138, SKALA = .62, X = 262;
+    function lukis(h, E){
+      const a = 177.4 - 9.903 * h, S = .8, X0 = 24, Y0 = 70, atas = Y0 + S * a, panas = batas(.3 + E / 300, .08, .75); let o = tabung(X0, Y0, S, h, U, panas.toFixed(2));
+      for(let i = 0; i < 16; i++){ const x = X0 + S * (22 + 96 * acak(i + 3)), y = atas + 8 + (Y0 + S * 168 - atas - 10) * acak(i + 33); o += `<circle cx="${r1(x)}" cy="${r1(y)}" r="3" fill="${U}"/>`; }
+      if(pakai[0]) o += panahTepi(X0 - 22, 196, X0 + 26, 196, D, 9) + teks(X0 - 2, 182, '90 J', warna(D)); if(pakai[1]) o += panahTepi(X0 + 86, 196, X0 + 134, 196, J, 6.5) + teks(X0 + 124, 182, '50 J', warna(J));
+      const bawah = Y0 + S * (a - 88); if(pakai[2]) o += panahTepi(X0 + 28, bawah + 22, X0 + 28, bawah - 20, H, 6) + teks(X0 + 6, bawah + 2, "40 J", warna(H)); if(pakai[3]) o += panahTepi(X0 + 86, bawah - 22, X0 + 86, bawah + 24, H, 8) + teks(X0 + 111, bawah + 4, "60 J", warna(H));
+      // batang energi: garis putus-putus = energi awal
+      const y = NOL - E * SKALA; o += `<rect x="${X - 32}" y="${r1(y)}" width="64" height="${r1(222 - y)}" rx="4" fill="${U}" fill-opacity=".8"/><path d="M${X - 52} ${NOL}H${X + 84}" stroke="var(--ink)" stroke-width="1.8" stroke-dasharray="6 5"/>` + kecil(X + 38, NOL + (E < 0 ? -8 : 18), 'awalnya', 'start') + teks(X, 24, 'Energi sistem', 'style="font-size:13px"');
+      if(Math.abs(E) > 4) o += panahTepi(X + 46, NOL, X + 46, y, U, 5) + kecil(X + 56, (NOL + y) / 2 + (E < 0 ? 12 : -2), tanda(Math.round(E)) + ' J', 'start', 'var(--ink)'); s.innerHTML = o;
+    }
+    function segar(i){
+      const q = jumlah('q'), w = jumlah('w'), E = q + w, tuju = {h: 8 - (pakai[3] ? 2.6 : 0) + (pakai[2] ? 2.2 : 0), E}, dari = {...lihat}; henti(); T.forEach((b, j) => { b.setAttribute('aria-pressed', !!pakai[j]); b.classList.toggle('primary', !!pakai[j]); });
+      angka(tanda(q), tanda(w), tanda(E)); akhir = i == null ? 'Pilih kejadian yang dialami sistem. Boleh lebih dari satu.' : (pakai[i] ? K[i][3] + ' ' : 'Kejadian itu dibatalkan. ') + `ΔE = ${kurung(q)} + ${kurung(w)} = ${tanda(E) || '0'} J.`; kata(akhir, i != null && pakai[i] ? 'ok' : '');
+      henti = gerakkan(.7, t => { const p = 1 - (1 - t / .7) ** 3; lihat = {h: dari.h + (tuju.h - dari.h) * p, E: dari.E + (tuju.E - dari.E) * p}; lukis(lihat.h, lihat.E); }); if(i != null) lapor(isi, {q, w, E, n: pakai.filter(Boolean).length});
+    }
+    T.forEach((b, i) => { b.onclick = () => { pakai[i] = 1 - pakai[i]; segar(i); }; }); segar();
+  });
+  misi('rekening', {naik: k => k.E > 0 && k.q <= 0, turun: k => k.E === -90, tetap: k => k.E === 0 && k.n > 1});
 })();
