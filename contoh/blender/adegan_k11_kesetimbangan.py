@@ -485,3 +485,39 @@ def k11e_selam():
     for x, y, k, w, b in ((-9, 9, 1.4, '#d9786a', 1), (-3.8, 13, 1.3, '#cda04a', 2), (7.4, 10, 1.6, '#a86ab4', 3), (12, 15, 1.5, '#d9786a', 4)): _karang(x, y, -6.0, k, w, b)
     for x, y, z, k, p in ((-6.4, 8, 3.2, .5, 0), (-4.6, 9, 4.1, .42, 0), (-8.2, 10, 4.5, .4, 0), (6.8, 9, -2.6, .5, pi)): hewan('ikan_kecil', (x, y, z), k, p)
     langit([(-1, '#0a3c5e'), (-.1, '#17709a'), (.25, '#3aa5c8'), (1, '#b4ecf7')], .9); matahari((.2, .4, -1), 2, '#dff8ff', 6); lampu((-4, -9, 6), 900, 5, '#e6f8ff', (0, 0, 0)); lampu((6, -7, -2), 260, 4, '#bfe9ff', (0, 0, 0)); kamera((0, -14.5, .9), (.1, 0, .1), 50); return dict(terang=.08)
+
+# ---------- pelajaran 8: satu tabung diukur dua tim, dan ban mobil ----------
+def k11e_dua_tim():
+    """Satu tabung gas cokelat di tengah. Alat tim A menunjukkan Kc, alat tim B menunjukkan Kp."""
+    langit([(-1, '#c9bca9'), (0, '#fff5e6'), (1, '#eaf2ff')], .55); kubus((60, 16, .4), (0, 3, -.2), kayu('meja dua tim', '#c79a67', '#96673c', 1.0, 'X', .42, .3), .05); kubus((60, .4, 24), (0, 10, 5), mat('dinding lab', '#d7e2e6', .95), 0)
+    rk = kayu('rak lab', '#a97646', '#7a5130', 1.2, 'X', .5, .2)
+    for z in (3.4, 5.6): kubus((26, 1.6, .22), (0, 9.2, z), rk, .05)
+    a = random.Random(6); W = ['#2f7fd6', '#e0912f', '#3f9c62', '#c74a4a', '#8a5bc0', '#e6d9b8']
+    for i in range(17):
+        x, z = -11.4 + 2.05 * (i % 12) + a.uniform(-.2, .2), 3.51 if i < 12 else 5.71
+        if i >= 12: x = -10 + 4.7 * (i - 12)
+        _erlen(x, 9.1, z, W[i % 6], .5, .62) if i % 3 == 0 else bubut([(0, 0), (.42, 0), (.46, .06), (.46, 1.0), (.24, 1.22), (.24, 1.46), (0, 1.46)], mat('botol rak ' + W[i % 6], W[i % 6], .2, lapis=.7), (x, 9.1, z), seg=40)
+    bs = _baja('#8d96a6', .3); kubus((2.5, 2.0, .28), (0, 0, .14), mat('alas statif', '#3a4252', .45, lapis=.3), .08); antara((-.95, .5, .2), (-.95, .5, 5.4), .08, bs)
+    for z in (2.0, 3.9): antara((-.95, .5, z), (-.55, .1, z), .07, bs); bubut([(.66, -.12), (.74, -.12), (.74, .12), (.66, .12)], bs, (0, 0, z), seg=48)
+    _ampul(0, 0, .3, '#9c4d18', .62, 4.7, .66)
+    for s, tim, k_, w in ((-1, 'TIM A', 'Kc = 0,0059', '#7fc4ff'), (1, 'TIM B', 'Kp = 0,144', '#ffc266')):
+        x = 4.35 * s; _layar_angka(x, .3, 0, [(tim, .4, 0, .42, '#ffffff'), (k_, .6, 0, -.4, w)], 4.9, 2.5, w, (0, 0, -.1 * s))
+        for d in (-.5, 0, .5): silinder(.13, .12, (x + 1.9 * -s * .0 + 1.5 * d, -.32 + .15 * d * s, .16), mat('tombol alat', '#5b6577', .4), rot=(pi / 2, 0, 0))
+    # tim A: berkas cahaya menembus tabung. tim B: pipa ke tabung
+    lp = mat('rumah lampu', '#4a5366', .4, lapis=.4); antara((-1.75, 0, 3.0), (-1.1, 0, 3.0), .3, lp); antara((1.1, 0, 3.0), (1.5, 0, 3.0), .3, lp); o = antara((-1.1, 0, 3.0), (1.1, 0, 3.0), .13, nyala_bahan('berkas', '#ffe9a0', 2.2, .75), .13); o.visible_shadow = False
+    pipa([(-1.75, .1, 3.0), (-2.3, .5, 3.3), (-2.9, .5, 3.0), (-3.1, .45, 2.45)], .06, _karet()); pipa([(0, 0, 5.5), (.1, 0, 6.1), (1.2, .1, 6.2), (2.9, .3, 5.2), (3.5, .35, 3.6), (3.6, .35, 2.45)], .07, _karet('#a33b2c'))
+    lampu((-6, -8, 9), 950, 4, '#fff0da', (0, 0, 2)); lampu((8, -5, 7), 360, 4, '#e6efff', (1, 0, 2)); kamera((0, -17.2, 4.9), (0, .3, 2.95), 43); return dict(terang=.05)
+def k11e_ban():
+    """Ban mobil yang sedang diukur tekanannya dengan manometer genggam."""
+    from adegan_f11_termodinamika import _manometer
+    langit([(-1, '#8f8a80'), (0, '#eaf2f8'), (1, '#8fc4ee')], .8); kt = mat('karet ban', '#25272d', .75, benjol=.12, frek=40, jarak=.006); vl = _baja('#c9cfd9', .22); R = 3.0; cx, cz = 0, R
+    bubut([(1.78, -.62), (1.9, -.8), (2.4, -.92), (2.78, -.84), (2.94, -.66), (R, -.4), (R, .4), (2.94, .66), (2.78, .84), (2.4, .92), (1.9, .8), (1.78, .62), (1.78, -.62)], kt, (cx, 0, cz), rot=(pi / 2, 0, 0), seg=160, sudut=30)
+    with Kumpul() as g:
+        for i in range(72): q = 2 * pi * i / 72; [kubus((.17, .34, .1), (cx + (R + .01) * cos(q + d * .035), d * .56, cz + (R + .01) * sin(q + d * .035)), kt, .02, (0, -q + pi / 2, 0)) for d in (-1, 1)]
+    bubut([(1.2, .1), (1.62, -.1), (1.72, -.56), (1.84, -.72), (1.92, -.66), (1.8, -.4), (1.78, .6), (1.2, .5)], vl, (cx, 0, cz), rot=(pi / 2, 0, 0), seg=120); silinder(1.75, .1, (cx, .55, cz), mat('dalam velg', '#2b2f38', .6), rot=(pi / 2, 0, 0))
+    for i in range(5): q = 2 * pi * i / 5 + pi / 2; kapsul((cx + .35 * cos(q), -.42, cz + .35 * sin(q)), (cx + 1.68 * cos(q), -.52, cz + 1.68 * sin(q)), .3, vl, .2)
+    silinder(.55, .3, (cx, -.56, cz), vl, .06, (pi / 2, 0, 0)); silinder(.3, .08, (cx, -.75, cz), _cat('#1f4fae'), .02, (pi / 2, 0, 0)); [silinder(.07, .1, (cx + .42 * cos(q), -.74, cz + .42 * sin(q)), _baja('#6d7585'), rot=(pi / 2, 0, 0)) for q in [2 * pi * i / 5 + .9 for i in range(5)]]
+    lengk = [(3.5 * cos(q), cz + 3.5 * sin(q)) for q in [rad(-28) + rad(236) * i / 60 for i in range(61)]]; bd = _cat('#c8322f', .22); lempeng([(12, 1.35)] + [(12, 9)] + [(-12, 9), (-12, 1.35)] + lengk[::-1], .5, bd, (0, .2, 0), (pi / 2, 0, 0), tumpul=.05); bubut([(3.48, -.75), (3.72, -.8), (3.72, -.3), (3.48, -.3)], bd, (cx, .1, cz), rad(-28), rad(208), 120, (pi / 2, 0, 0)); kubus((26, 2.4, 9), (0, 2.6, 5.4), mat('kolong', '#14161c', .9), 0)
+    lembar(lambda u, v: (-30 + 60 * u, -14 + 26 * v, .0), 1, 1, mat('aspal', '#5a5c60', .95, benjol=.6, frek=30, jarak=.02, ragam=.4, gelap='#45474c', frek2=2))
+    q = rad(-52); vx, vz = cx + 1.66 * cos(q), cz + 1.66 * sin(q); antara((vx, -.55, vz), (vx - .1, -.95, vz + .12), .06, _baja('#d9b25a', .3)); mx, my, mz = 4.35, -2.3, 1.35; _manometer(mx, my, mz, 1.18, True, .82, 32); kubus((.5, .5, .5), (mx - .05, my + .1, mz - 1.4), _karet(), .1)
+    pipa([(vx - .1, -.95, vz + .12), (vx - .1, -1.7, vz + .05), (vx + .8, -2.5, vz - .55), (mx - 1.4, my - .1, .2), (mx - .5, my, .06), (mx, my + .1, .1)], .075, _karet()); lampu((-6, -9, 9), 1100, 4, '#fff3e0', (0, 0, 2.5)); lampu((8, -7, 5), 350, 4, '#e6efff', (2, 0, 2)); kamera((1.2, -13.9, 3.5), (1.25, 0, 2.6), 44); return dict(terang=.08)

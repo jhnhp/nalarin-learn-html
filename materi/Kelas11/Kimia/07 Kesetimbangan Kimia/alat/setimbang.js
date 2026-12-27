@@ -290,7 +290,7 @@
     const Z = [['N2', 'Nitrogen', D], ['O2', 'Oksigen', J], ['CO2', 'Karbon dioksida', H]], AWAL = [2, 0, 0], kl = id(), X1 = 156, Y1 = 233;
     const s = bidang(isi, 236, 'Kiri: tabung berisi molekul gas yang menabrak dinding. Tengah: manometer. Kanan: batang tekanan total yang tersusun dari tekanan tiap gas'), k = kendali(isi), G = Z.map(([z, n], i) => geser(k, n, [0, 4, 1, AWAL[i]], v => v + ' mol', () => ubah(i)));
     tombol(isi, ['↺', () => { G.forEach((g, i) => { g.v = AWAL[i]; }); isiUlang(); }]); const kata = kabar(isi); let kini = 0, dulu = [...AWAL];
-    s.innerHTML = `<defs>${kilau(kl)}</defs><path d="M${X1} 46H178" stroke="#8f9bb0" stroke-width="9"/><rect x="3" y="3" width="${X1 - 3}" height="${Y1 - 3}" rx="14" fill="var(--line)" fill-opacity=".5" stroke="var(--line-2)" stroke-width="2.4"/><g></g><g></g><g></g>`; const [, , , ketukan, wadah, kanan] = s.children;
+    s.innerHTML = `<defs>${kilau(kl)}</defs><path d="M${X1} 46H172" stroke="#8f9bb0" stroke-width="9"/><rect x="3" y="3" width="${X1 - 3}" height="${Y1 - 3}" rx="14" fill="var(--line)" fill-opacity=".5" stroke="var(--line-2)" stroke-width="2.4"/><g></g><g></g><g></g>`; const [, , , ketukan, wadah, kanan] = s.children;
     const W = kawanan(s, wadah, kl, {kotak: [6, 6, X1 - 3, Y1 - 3], skala: .95, laju: 52, benih: 41, langkah});
     // tanda di dinding, tepat di tempat molekulnya menabrak
     const ketuk = (x, y, tegak, w) => { const r = unsur('rect', {x: r1(tegak ? x - 3 : x - 11), y: r1(tegak ? y - 11 : y - 3), width: tegak ? 6 : 22, height: tegak ? 22 : 6, rx: 3, fill: w}, ketukan); r.animate([{opacity: 1}, {opacity: 0}], {duration: 900}).onfinish = () => r.remove(); };
@@ -298,9 +298,9 @@
     function isiUlang(){ dulu = G.map(g => g.v); kini = 0; W.sebar(Z.flatMap(([z], i) => Array(dulu[i]).fill(z))); lukis(); }
     function ubah(i){ const z = Z[i][0]; while(dulu[i] < G[i].v){ dulu[i]++; W.tambah(z, 24, 24 + 180 * W.acak(), {vx: 1.1, vy: W.acak() - .5}); } while(dulu[i] > G[i].v){ dulu[i]--; W.buang(W.M.find(m => m.j === z)); } kini = i; lukis(); }
     function lukis(){
-      const n = G.map(g => g.v), N = n.reduce((a, b) => a + b, 0), P = 1.5 * N, T = 226, X = 262; let y = T, o = '';
-      n.forEach((m, i) => { if(!m) return; const h = 16 * m; o += `<rect x="${X}" y="${y - h + .8}" width="26" height="${h - 1.6}" rx="3" fill="${Z[i][2]}"/>` + kecil(X + 32, y - h / 2 + 4.8, `${rs(Z[i][0])} ${desimal(1.5 * m, 1)} atm`, 'start', Z[i][2]); y -= h; });
-      kanan.innerHTML = manometer(168, 4, .84, P, 18, 'atm') + kecil(210, 112, 'total', 'middle') + teks(210, 132, desimal(P, 1) + ' atm', 'style="font-size:17px"') + kecil(210, 178, 'semua gas') + teks(210, 198, N + ' mol', 'style="font-size:15px"') + (N ? `<path d="M${X - 4} ${y}H${X - 9}V${T}H${X - 4}" fill="none" stroke="var(--ink)" stroke-width="1.6"/>` : '') + `<path d="M${X - 6} ${T + .8}H${X + 28}" stroke="var(--ink)" stroke-width="1.6"/>` + o;
+      const n = G.map(g => g.v), N = n.reduce((a, b) => a + b, 0), P = 1.5 * N, T = 226, X = 251; let y = T, o = '';
+      n.forEach((m, i) => { if(!m) return; const h = 16 * m; o += `<rect x="${X}" y="${y - h + .8}" width="24" height="${h - 1.6}" rx="3" fill="${Z[i][2]}"/>` + kecil(X + 29, y - h / 2 + 4.8, `${rs(Z[i][0])} ${desimal(1.5 * m, 1)} atm`, 'start', Z[i][2]); y -= h; });
+      kanan.innerHTML = manometer(163, 4, .84, P, 18, 'atm') + kecil(205, 112, 'total', 'middle') + teks(205, 132, desimal(P, 1) + ' atm', 'style="font-size:17px"') + kecil(205, 178, 'semua gas') + teks(205, 198, N + ' mol', 'style="font-size:15px"') + (N ? `<path d="M${X - 4} ${y}H${X - 9}V${T}H${X - 4}" fill="none" stroke="var(--ink)" stroke-width="1.6"/>` : '') + `<path d="M${X - 6} ${T + .8}H${X + 25}" stroke="var(--ink)" stroke-width="1.6"/>` + o;
       const ada = n.filter(v => v).length, q = Z[kini], b = n[kini]; const bagian = i => `<b>${desimal(1.5 * n[i], 1)} atm</b>`;
       kata(!N ? 'Tabungnya kosong. Isi dengan gas.' : ada === 1 ? `Isinya hanya ${rh(Z[n.findIndex(v => v)][0])}, jadi seluruh tekanannya berasal dari gas itu.` : kini && n[0] ? `Tekanan totalnya ${desimal(P, 1)} atm. Bagian ${rh('N2')} tetap ${n[0]} mol, jadi tekanannya ${n[0] === 2 ? 'tetap ' : ''}${bagian(0)}.` : b ? `${rh(q[0])}: ${b} dari ${N} mol, jadi tekanannya ${b}/${N} × ${desimal(P, 1)} atm = ${bagian(kini)}.` : 'Setiap gas menabrak dinding sendiri-sendiri.');
       lapor(isi, {n, P});
@@ -308,4 +308,24 @@
     isiUlang();
   });
   misi('parsial', {oksigen: x => x.n[0] === 2 && x.P === 6 && !x.n[2], sama: x => x.n[0] > 0 && x.n.every(v => v === x.n[0]), separuh: x => x.n[0] > 0 && x.n[1] > 0 && x.n[2] === x.n[0] + x.n[1]});
+  /* ---------- 8. dari Kc ke Kp: setiap molekul gas membawa satu RT ---------- */
+  buat('delta-n', isi => {
+    // a: pereaksi, b: hasil reaksi. Satu anggota satu molekul; bintang = zat padat, tidak membawa RT
+    const R = [{n: 'NO2', r: 'N2O4(g) ⇌ 2NO2(g)', a: ['N2O4'], b: ['NO2', 'NO2']}, {n: 'HI', r: 'H2(g) + I2(g) ⇌ 2HI(g)', a: ['H2', 'I2'], b: ['HI', 'HI']}, {n: 'NH3', r: 'N2(g) + 3H2(g) ⇌ 2NH3(g)', a: ['N2', 'H2', 'H2', 'H2'], b: ['NH3', 'NH3']}, {n: 'CO', r: 'C(s) + CO2(g) ⇌ 2CO(g)', a: ['C*', 'CO2'], b: ['CO', 'CO']}], RGAS = .082, kl = id();
+    const pilih = segmen(isi, 'Reaksi', R.map(q => rh(q.n)), i => atur(i)), s = bidang(isi, 232, 'Pecahan berisi RT: di atas garis untuk setiap molekul hasil reaksi, di bawah garis untuk setiap molekul pereaksi'); s.style.marginTop = '12px';
+    const suhu = geser(kendali(isi), 'Suhu', [200, 1000, 50, 300], v => tulis(v) + ' K', lukis), [coretlah] = tombol(isi, ['Coret sepasang RT', () => { coret++; lukis(); }, 1], ['↺', () => atur(k)]), angka = hasil(isi, ['RT', 'K<sub style="line-height:0">p</sub> dibagi K<sub style="line-height:0">c</sub>']), kata = kabar(isi); let k = 0, coret = 0;
+    const gas = L => L.filter(z => !z.endsWith('*')).length, tetapan = h => `K<tspan dy="4" font-size=".7em">${h}</tspan><tspan dy="-4">\u200b</tspan>`;
+    const arang = (x, y) => `<path d="M${x - 17} ${y + 8}L${x - 13} ${y - 7}L${x - 1} ${y - 12}L${x + 14} ${y - 6}L${x + 17} ${y + 6}L${x + 5} ${y + 12}Z" fill="#3b4150" stroke="#1d212b" stroke-width="1.4" stroke-linejoin="round"/><path d="M${x - 13} ${y - 7}L${x + 1} ${y - 2}L${x + 14} ${y - 6}M${x + 1} ${y - 2}L${x + 5} ${y + 12}" fill="none" stroke="#7b8498" stroke-width="1.2"/>`;
+    function lukis(){
+      const q = R[k], A = gas(q.a), B = gas(q.b), pasang = Math.min(A, B), sisa = B - A, habis = coret >= pasang, RT = RGAS * suhu.v, kali = RT ** Math.abs(sisa);
+      const deret = (L, atas) => { let g = 0; return L.map((z, i) => { const x = 232 + (i - (L.length - 1) / 2) * 60, padat = z.endsWith('*'), y = atas ? 86 : 134, ym = atas ? 60 : 188, w = atas ? J : D, hilang = !padat && g++ < coret; return (padat ? arang(x, ym - 8) + kecil(x, 152, 'padat') : molekul(kl, z, x, ym, 1.5, z === 'HI' ? -12 : 0) + `<g opacity="${hilang ? .38 : 1}"><rect x="${x - 23}" y="${y}" width="46" height="28" rx="8" fill="${w}"/><text x="${x}" y="${y + 20}" font-size="17" font-weight="800" font-style="italic" text-anchor="middle" fill="#fff">RT</text></g>` + (hilang ? `<path d="M${x - 25} ${y + 27}L${x + 25} ${y + 1}" stroke="${BURUK}" stroke-width="3.4" stroke-linecap="round"/>` : '')); }).join(''); };
+      s.innerHTML = `<defs>${kilau(kl)}</defs>` + teks(180, 20, rs(q.r)) + teks(50, 130, `${tetapan('p')} = ${tetapan('c')} ×`, warna(U, 'font-size:19px;font-style:italic')) + `<path d="M106 124H358" stroke="var(--ink)" stroke-width="2"/>` + deret(q.b, true) + deret(q.a, false)
+        + (habis ? teks(232, 226, sisa ? `Δn = ${B} − ${A} = ${sisa < 0 ? '−' : ''}${Math.abs(sisa)}` : `Δn = ${B} − ${A} = 0`, warna(U, 'font-size:16px')) : '');
+      coretlah.classList.toggle('hidden', habis); angka(desimal(RT, 1), !habis ? '…' : sisa < 0 ? '1/' + desimal(kali, 0) : desimal(kali, 1));
+      kata(!habis ? coret ? 'Masih ada yang berpasangan. Coret lagi.' : `Setiap molekul gas membawa satu <b>RT</b>, karena P = [ ] × RT.${k === 3 ? ' Karbonnya padat, jadi tidak membawa apa-apa.' : ''}` : sisa > 0 ? `Tersisa ${sisa} RT <b>di atas</b>, jadi K<sub style="line-height:0">p</sub> = ${desimal(kali, 1)} × K<sub style="line-height:0">c</sub>.` : sisa < 0 ? `Tersisa ${-sisa} RT <b>di bawah</b>, jadi K<sub style="line-height:0">c</sub> dibagi ${desimal(RT, 1)} dua kali.` : `Semua RT habis tercoret. <b>K<sub style="line-height:0">p</sub> = K<sub style="line-height:0">c</sub></b> pada suhu berapa pun.`, habis ? 'ok' : ''); lapor(isi, {k, habis, sisa, T: suhu.v});
+    }
+    function atur(i){ k = i; pilih(i); coret = 0; lukis(); }
+    atur(0);
+  });
+  misi('delta-n', {suhu: x => x.k === 0 && x.habis && x.T === 400, habis: x => x.habis && !x.sisa, bawah: x => x.habis && x.sisa < 0});
 })();

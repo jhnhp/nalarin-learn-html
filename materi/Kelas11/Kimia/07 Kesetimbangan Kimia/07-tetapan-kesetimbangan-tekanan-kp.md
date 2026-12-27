@@ -78,7 +78,7 @@ bahas: Setiap mol menyumbang 2 atm, jadi tekanannya 2, 6, dan 6 atm. $K_p = \d
 
 ## Di dunia nyata | Tekanan parsial dan tubuhmu
 
-![Lengan penyelam di dalam laut dengan jam selam yang menunjukkan 30 m dan tekanan 4 atm](gambar/selam.webp)
+![Lengan penyelam di dalam laut dengan jam selam yang menunjukkan 30 m dan tekanan 4 atm](gambar/selam.webp)
 
 :::nyata
 ### Jam di pergelangan penyelam

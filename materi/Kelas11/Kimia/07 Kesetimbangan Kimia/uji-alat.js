@@ -24,4 +24,7 @@ module.exports = {
   'tetapan-kesetimbangan-tekanan-kp': {
     parsial: `geser(1, 2); await tunggu(700); await harap('tetap 3 atm', 'oksigen'); geser(2, 2); await tunggu(700); await harap('9 atm', 'sama'); geser(2, 4); await tunggu(700); await harap('12 atm', 'separuh');`,
   },
+  'hubungan-matematis-kc-dan-kp': {
+    'delta-n': `geser(0, 400); tombol('Coret'); await tunggu(700); await harap('32,8', 'suhu'); tombol('HI'); await tunggu(200); tombol('Coret'); tombol('Coret'); await tunggu(700); await harap('habis tercoret', 'habis'); tombol('NH3'); await tunggu(200); tombol('Coret'); tombol('Coret'); await tunggu(700); await harap('di bawah', 'bawah');`,
+  },
 };
