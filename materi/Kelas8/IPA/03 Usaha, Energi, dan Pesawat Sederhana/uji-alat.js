@@ -20,4 +20,6 @@ module.exports = {
   'bidang-miring-sekrup': {
     papan: `tombol('Dorong');${usai}geser(1,6);tombol('Dorong');${usai}await harap('600 N lewat 2 m dan 6 m','sama');geser(2,900);geser(1,5);tombol('Dorong');${usai}await harap('900 N lewat papan 5 m','ringan');tombol('Ada gesekan');geser(1,2);tombol('Dorong');${usai}await harap('ada gesekan','gesek');`,
     ulir: `geser(0,10);await harap('10 putaran','satu');geser(0,40);await harap('40 putaran ulir rapat','lurus');tombol('Ulir renggang');geser(0,20);await harap('20 putaran ulir renggang','renggang');`},
+  'katrol-tetap-bebas-majemuk': {
+    katrol: `geser(1,1);await harap('120 N, katrol tetap, 1 m','tetap');geser(0,500);geser(1,1);await tunggu(2200);tombol('Majemuk 3');geser(0,1000);geser(1,1.5);await harap('1.000 N dengan 3 tali','berat');tombol('Majemuk 4');geser(1,4);await harap('4 tali ditarik 4 m','empat');`},
 };
