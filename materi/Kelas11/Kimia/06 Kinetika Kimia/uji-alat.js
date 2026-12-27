@@ -26,4 +26,7 @@ module.exports = {
     sebaran: `geser(0, 175); await harap('rata-rata 1,5 kali', 'setengah'); geser(0, 325); await harap('30 molekul', 'tiga');`,
     adil: `const b = $$('button').filter(x => x.querySelector('svg')); b[2].click(); b[4].click(); await harap('suhu', 'suhu'); tombol('Konsentrasi'); b[1].click(); b[5].click(); await harap('konsentrasi', 'konsentrasi'); tombol('Bentuk'); b[4].click(); b[1].click(); await harap('bentuk', 'bentuk');`,
   },
+  'menghitung-pengaruh-suhu': {
+    tangga: `geser(0, 70); await harap('8 kali', 'delapan'); geser(0, 60); await harap('4 menit', 'empat'); geser(0, 10); await harap('128 menit', 'dingin');`,
+  },
 };

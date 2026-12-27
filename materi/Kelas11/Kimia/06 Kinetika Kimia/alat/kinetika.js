@@ -1,5 +1,5 @@
 /* Alat bab Kinetika Kimia. Bendanya render Blender, adegannya di contoh/blender/adegan_k11_kinetika.py.
-   Pelajaran 1-7: tumbuk, pilah, lintas, ukur, suntik, kotak, silang, sesak, potong, balon, sebaran, adil.
+   Pelajaran 1-8: tumbuk, pilah, lintas, ukur, suntik, kotak, silang, sesak, potong, balon, sebaran, adil, tangga.
    Warna: biru pereaksi, jingga produk, ungu energi aktivasi, hijau katalis. Warna atom sama di semua bab Kimia 11. */
 (() => {
   const {el, tulis, buat, lapor, misi, bidang, geser, segmen, hasil, gerakkan, panahTepi} = Alat;
@@ -346,4 +346,26 @@
     segar();
   });
   misi('adil', {suhu: k => k.suhu, konsentrasi: k => k.konsentrasi, bentuk: k => k.bentuk});
+
+  /* ---------- 13. tangga suhu: setiap anak tangga 10 °C, lajunya 2 kali. Pada 40 °C reaksinya selesai dalam 16 menit ---------- */
+  buat('tangga', isi => {
+    const s = bidang(isi, 218, 'Tangga suhu dari 0 sampai 80 derajat Celsius. Setiap anak tangga 10 derajat. Busur menunjukkan lajunya dikali atau dibagi 2 setiap satu langkah dari 40 derajat. Hasilnya ada di bawah gambar.'), t = geser(kendali(isi), 'Suhu', [0, 80, 10, 40], v => v + ' °C', segar), angka = hasil(isi, ['Laju (kali semula)', 'Selesai dalam (menit)']), kata = kabar(isi);
+    const X = i => 36 + 36 * i, Y = i => 160 - 13 * i, AWAL = 4, pecah = n => n < 0 ? '1/' + 2 ** -n : String(2 ** n); let bola = 0, henti = () => {};
+    function lukis(){
+      const n = t.v / 10 - AWAL; let o = '';
+      for(let i = 0; i < 9; i++){ const jejak = n > 0 ? i > AWAL && i <= AWAL + n : i < AWAL && i >= AWAL + n, w = i === AWAL ? U : jejak ? n > 0 ? J : D : 'var(--line)'; o += `<rect x="${X(i) - 17}" y="${Y(i)}" width="34" height="${180 - Y(i)}" rx="4" fill="${w}"/>` + (i === AWAL || jejak ? `<text x="${X(i)}" y="${Y(i) + 15.5}" font-size="13" font-weight="700" text-anchor="middle" fill="var(--surface)">${pecah(i - AWAL)}</text>` : '') + kecil(X(i), 197, i * 10); }
+      for(let j = 0; j < Math.abs(n); j++){ const a = AWAL + Math.sign(n) * j, b = a + Math.sign(n), w = n > 0 ? J : D, x1 = X(a), x2 = X(b), ya = Y(a) - 5, yb = Y(b) - 5, puncak = Math.min(ya, yb) - 24; o += `<path d="M${x1} ${ya}C${x1} ${puncak} ${x2} ${puncak} ${x2} ${yb}" fill="none" stroke="${w}" stroke-width="2.6"/><path d="M${x2 - 4.5} ${yb - 6}L${x2} ${yb}L${x2 + 4.5} ${yb - 6}" fill="none" stroke="${w}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>` + teks((x1 + x2) / 2, puncak + 1, n > 0 ? '×2' : ':2', warna(w)); }
+      const i = AWAL + bola; o += `<circle cx="${r1(X(i))}" cy="${r1(Y(i) - 9)}" r="8" fill="${n > 0 ? J : n < 0 ? D : U}" stroke="var(--surface)" stroke-width="2.4"/>`; s.innerHTML = o + kecil(X(4), 214, 'suhu (°C)');
+    }
+    function segar(){
+      const n = t.v / 10 - AWAL, lama = 16 / 2 ** n, dari = bola, m = Math.abs(n), kali = Array(m).fill('2').join(' × '); henti(); henti = gerakkan(.35, d => { bola = dari + (n - dari) * Math.min(1, d / .35); lukis(); });
+      angka(pecah(n), desimal(lama));
+      if(!n) kata('Pada 40 °C reaksi ini selesai dalam 16 menit. Setiap naik 10 °C, lajunya <b>2 kali</b>. Geser suhunya.');
+      else if(n > 0) kata(`Naik ${10 * m} °C berarti ${m} langkah. Lajunya ${m > 1 ? kali + ' = ' : ''}<b>${2 ** m} kali</b>, jadi waktunya 16 : ${2 ** m} = <b>${desimal(lama)} menit</b>.`, 'ok');
+      else kata(`Turun ${10 * m} °C berarti ${m} langkah. Lajunya menjadi <b>${pecah(n)}</b> semula, jadi waktunya 16 × ${2 ** m} = <b>${desimal(lama)} menit</b>.`, 'ok');
+      lapor(isi, {n, lama});
+    }
+    segar();
+  });
+  misi('tangga', {delapan: k => k.n === 3, empat: k => k.lama === 4, dingin: k => k.lama === 128});
 })();

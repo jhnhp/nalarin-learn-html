@@ -9,6 +9,7 @@ from adegan_hijau import _api, cincin_datar
 from adegan_kesebangunan import lempeng, lingkar
 from adegan_kuadrat import _dalam
 from adegan_f11_kalor import _es
+from adegan_f11_termodinamika import _panci, _tutup, _dapur, _uap
 
 HURUF = next((p for p in ('C:/Windows/Fonts/segoeuib.ttf', '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf') if os.path.exists(p)), '')
 def tulis(isi, ukuran, pos, w='#2b2f38', rot=(pi / 2, 0, 0), tebal=.003, **o): return _teks(isi, ukuran, pos, mat('tulis' + w, w, .6), rot, tebal, huruf=HURUF, **o)
@@ -175,3 +176,19 @@ def k11l_stik():
     for i in range(13): q, r = a.uniform(0, 6.3), 1.12 * a.random() ** .5; _es(-4.75 + r * cos(q), r * sin(q), a.uniform(2.35, 3.0), a.uniform(.5, .68), i, .55)
     kepulan(4.75, .1, 3.6, 2.6, .34, '#cfe0d2', 9, (.1, 0), .2, 5); _meja('#3c2f2a', '#241b18'); layar('#1c2735', 40, 9, 20, 3, -.2, mat('dinding gelap', '#1f2b3a', .95)); langit([(-1, '#0d131c'), (0, '#223044'), (1, '#40587a')], .4)
     lampu((-7, -8, 9), 520, 4, '#cfdcff', (-1, 0, 1.5)); lampu((5, 7, 8), 260, 3, '#bcd2ff', (0, 0, 2)); kamera((0, -15, 5.0), (0, 0, 2.55), 36); return dict(terang=.2)
+
+# ---------- pelajaran 8: menghitung pengaruh suhu ----------
+def _tungku(x, y, r=2.0):
+    """Satu tungku kompor gas: kepala pembakar, api biru melingkar, dan kaki penyangga."""
+    hitam = mat('besi tungku', '#1d2026', .55, logam=.4); silinder(1.1, .34, (x, y, .5), _baja('#8f97a3', .35), .06); silinder(.8, .2, (x, y, .84), hitam, .05); api = nyala_bahan('api gas', '#3f86ff', 4, .95, 1.1, True, '#9fd0ff')
+    for i in range(26): q = 2 * pi * i / 26; bubut([(0, 0), (.09, .06), (.08, .2), (.03, .42), (0, .52)], api, (x + 1.02 * cos(q), y + 1.02 * sin(q), .82), seg=14, rot=(-.5 * sin(q), .5 * cos(q), 0)).visible_shadow = False
+    for i in range(4): q = pi / 4 + i * pi / 2; pipa([(x + r * cos(q), y + r * sin(q), .5), (x + r * cos(q), y + r * sin(q), 1.32), (x + .75 * cos(q), y + .75 * sin(q), 1.32)], .1, hitam)
+def k11l_presto():
+    """Dua panci di kompor gas: panci biasa yang tutupnya terbuka sedikit dan panci presto yang tertutup rapat."""
+    _dapur('#cdd9dc', '#e6eef0'); kubus((15.6, 5.8, .5), (0, .3, .25), mat('badan kompor', '#30343c', .3, lapis=.5), .16); [silinder(.42, .32, (x, -2.62, .3), _baja('#c9ced6', .3), .06, (pi / 2, 0, 0)) for x in (-6.8, -.9, .9, 6.8)]; [_tungku(x, .4) for x in (-3.9, 3.9)]
+    _panci(-3.9, .4, 1.38, 2.35, 2.5, logam=True); _tutup(-3.55, .4, 4.05, 2.35, miring=.16, logam=True); [_uap(-6.0 - .15 * i, .4, 4.2, 3.1, .34, 9, .2, i + 2, (-.12, 0)) for i in range(2)]
+    b, h = _baja('#cfd5df', .22), mat('gagang presto', '#1b1d23', .45, lapis=.3); bubut([(0, 0), (2.0, 0), (2.3, .16), (2.35, .45), (2.35, 2.45), (2.52, 2.5), (2.52, 2.86), (2.35, 2.92), (2.2, 3.05), (1.5, 3.32), (.8, 3.45), (0, 3.48)], b, (3.9, .4, 1.38), sudut=35); pipa([(3.9 + 2.44 * cos(2 * pi * i / 60), .4 + 2.44 * sin(2 * pi * i / 60), 4.06) for i in range(60)], .075, h, siklik=True)
+    for z, t in ((3.62, .26), (4.12, .24)): kubus((2.5, .62, t * 1.6), (7.4, .1, z), h, .14)
+    kubus((.75, .7, .42), (1.25, .2, 3.85), h, .14); silinder(.24, .42, (3.9, .4, 4.8), b, .04); silinder(.34, .36, (3.9, .4, 5.16), h, .08); bola(.13, (4.95, .1, 4.72), mat('katup merah', '#d63a2f', .35, lapis=.6), seg=20); _uap(3.9, .4, 5.6, 2.3, .13, 9, .5, 4, (.06, 0))
+    for x, c, w in ((-3.9, '100 °C', '2 jam'), (3.9, '120 °C', '30 menit')): kubus((3.3, .1, 1.62), (x, -3.75, .84), mat('papan suhu', '#fbf7ea', .8, pijar=.08), .05, (-.2, 0, 0)); tulis(c, .66, (x, -3.79, 1.16), '#20304c', (pi / 2 - .2, 0, 0)); tulis(w, .5, (x, -3.93, .5), '#a4480f', (pi / 2 - .2, 0, 0))
+    kamera((0, -17.5, 6.6), (0, 0, 3.05), 36); return dict(terang=.02)
