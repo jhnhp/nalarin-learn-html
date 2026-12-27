@@ -49,10 +49,10 @@ Reaksinya sistem. Larutan dan alatnya lingkungan.
 
 :::rumus Kalor yang diterima larutan
 $$q_{\text{larutan}} = m \cdot c \cdot \Delta T$$
-$m$ massa larutan (g), $c$ kalor jenis (untuk air 4,2 J/g°C), dan $\Delta T$ perubahan suhu (°C).
+$m$ massa larutan (g), $c$ kalor jenis (untuk air 4,2 J/⁠g°C), dan $\Delta T$ perubahan suhu (°C).
 :::
 
-Alatnya ikut menyerap sedikit kalor, sebanyak $C \cdot \Delta T$. $C$ adalah kapasitas kalor alat (J/°C).
+Alatnya ikut menyerap sedikit kalor, sebanyak $C \cdot \Delta T$. $C$ adalah kapasitas kalor alat (J/⁠°C).
 
 :::rumus Kalor reaksi
 $$q_{\text{reaksi}} = -(q_{\text{larutan}} + q_{\text{alat}})$$
@@ -66,7 +66,7 @@ Reaksi di dalam 250 g larutan menaikkan suhunya dari 27,0 °C ke 30,4 °C. Kalor
 2. Larutan menerima $250 \times 4{,}2 \times 3{,}4 = 3.570$ J.
 3. Jadi, $q_{\text{reaksi}} = -3.570$ J. Reaksinya melepas 3,57 kJ.
 ### Alatnya ikut menyerap
-Suhu 120 g larutan naik 8,0 °C. Kapasitas kalor alatnya 15 J/°C. Berapa kalor reaksinya?
+Suhu 120 g larutan naik 8,0 °C. Kapasitas kalor alatnya 15 J/⁠°C. Berapa kalor reaksinya?
 1. Larutan menerima $120 \times 4{,}2 \times 8 =$ [[4.032]] J.
 2. Alat menerima $15 \times 8 =$ [[120]] J.
 3. Jadi, $q_{\text{reaksi}} = -(4.032 + 120) =$ [[-4.152]] J.

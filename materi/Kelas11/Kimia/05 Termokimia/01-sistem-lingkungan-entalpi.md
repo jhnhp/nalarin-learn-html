@@ -31,7 +31,7 @@ meleset: Massanya berkurang. Buih itu gas karbon dioksida, dan gasnya keluar dar
 ## Simulasi | Rancang wadahnya
 
 :::alat botol Soda kue dan cuka di empat wadah
-Pilih mulut dan dinding wadahnya, lalu masukkan soda kue. Lihat timbangan dan suhunya selama 20 menit.
+Pilih mulut dan dinding wadahnya, lalu masukkan soda kue. Lihat timbangan dan suhunya selama 20 menit.
 misi: ringan | Buat isi wadahnya menjadi lebih ringan
 misi: hangat | Buat massanya tetap, tetapi suhunya kembali seperti semula
 misi: diam | Buat massa dan suhunya sama-sama bertahan

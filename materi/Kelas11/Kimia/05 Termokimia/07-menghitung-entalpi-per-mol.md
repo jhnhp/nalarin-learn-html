@@ -54,19 +54,19 @@ $n$ adalah mol zat yang habis bereaksi. Zat yang bersisa tidak dihitung.
 1. Larutan menerima $100 \times 4{,}2 \times 10{,}6 = 4.452$ J.
 2. Pelarutannya melepas kalor itu, jadi $q = -4{,}452$ kJ.
 3. Banyaknya $\frac{4}{40} = 0{,}1$ mol.
-4. Jadi, $\Delta H = \frac{-4{,}452}{0{,}1} = -44{,}52$ kJ/mol.
+4. Jadi, $\Delta H = \frac{-4{,}452}{0{,}1} = -44{,}52$ kJ/⁠mol.
 ### Magnesium dan asam berlebih
 0,12 g magnesium ($A_r = 24$) habis bereaksi dengan HCl berlebih. Suhu 50 g larutan naik 11,1 °C. Berapa $\Delta H$ untuk 1 mol magnesium?
 1. Larutan menerima $50 \times 4{,}2 \times 11{,}1 =$ [[2.331]] J, jadi $q = -2{,}331$ kJ.
 2. Yang habis adalah magnesium: $\frac{0{,}12}{24} =$ [[0,005]] mol.
-3. $\Delta H = \frac{-2{,}331}{0{,}005} =$ [[-466,2]] kJ/mol.
+3. $\Delta H = \frac{-2{,}331}{0{,}005} =$ [[-466,2]] kJ/⁠mol.
 ### Kalium nitrat dilarutkan
 10,1 g kalium nitrat ($M_r = 101$) dilarutkan dalam 89,9 g air. Suhunya turun dari 28,0 °C ke 19,7 °C. Berapa $\Delta H$ pelarutannya?
 jawab: 34,86
 satuan: kJ/mol
 keliru: -34,86 | Suhunya turun. Pelarutan ini menyerap kalor atau melepas kalor?
 keliru: 3,486 | Itu kalor untuk 0,1 mol. Berapa untuk 1 mol?
-bahas: Larutan kehilangan $100 \times 4{,}2 \times 8{,}3 = 3.486$ J, yang diserap pelarutan. Banyaknya $\frac{10{,}1}{101} = 0{,}1$ mol, jadi $\Delta H = \frac{3{,}486}{0{,}1} = 34{,}86$ kJ/mol, bertanda positif.
+bahas: Larutan kehilangan $100 \times 4{,}2 \times 8{,}3 = 3.486$ J, yang diserap pelarutan. Banyaknya $\frac{10{,}1}{101} = 0{,}1$ mol, jadi $\Delta H = \frac{3{,}486}{0{,}1} = 34{,}86$ kJ/⁠mol, bertanda positif.
 :::
 
 :::jebakan
@@ -77,7 +77,7 @@ Larutannya mendingin karena kalornya diambil oleh reaksi.
 :::
 
 :::info Catatan buku
-Contoh di buku halaman 131–132 menghasilkan −882 kJ/mol untuk HCl dan NaOH 0,02 M. Nilai sebenarnya sekitar −57 kJ/mol. Dengan larutan seencer itu, suhunya hanya naik sekitar 0,14 °C, bukan 2,1 °C.
+Contoh di buku halaman 131–132 menghasilkan −882 kJ/⁠mol untuk HCl dan NaOH 0,02 M. Nilai sebenarnya sekitar −57 kJ/⁠mol. Dengan larutan seencer itu, suhunya hanya naik sekitar 0,14 °C, bukan 2,1 °C.
 :::
 
 ## Di dunia nyata | Asam pekat dan asam encer
@@ -108,13 +108,13 @@ Pembahasan: NaOH hanya $0{,}04 \times 2 = 0{,}08$ mol dan habis lebih dulu. HCl 
 :::cek
 0,04 mol zat bereaksi di dalam 200 g larutan. Suhunya naik dari 26,0 °C ke 29,0 °C. Nilai $\Delta H$-nya …
 
-- [ ] +63 kJ/mol
-- [x] −63 kJ/mol
-- [ ] −2,52 kJ/mol
-- [ ] −100,8 kJ/mol
+- [ ] +63 kJ/⁠mol
+- [x] −63 kJ/⁠mol
+- [ ] −2,52 kJ/⁠mol
+- [ ] −100,8 kJ/⁠mol
 
 Petunjuk: Hitung kalor larutan, balik tandanya, lalu bagi dengan mol.
-Pembahasan: Larutan menerima $200 \times 4{,}2 \times 3 = 2.520$ J, jadi $\Delta H = \frac{-2{,}52}{0{,}04} = -63$ kJ/mol.
+Pembahasan: Larutan menerima $200 \times 4{,}2 \times 3 = 2.520$ J, jadi $\Delta H = \frac{-2{,}52}{0{,}04} = -63$ kJ/⁠mol.
 :::
 
 :::cek

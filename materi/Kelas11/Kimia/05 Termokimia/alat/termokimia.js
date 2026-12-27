@@ -240,4 +240,33 @@
     segar();
   });
   misi('netral', {panas: k => k.dT > 13, sisa: k => k.b > k.a, sama: k => k.macam >= 2});
+
+  /* ---------- 8. kalorimeter bom: dikalibrasi dulu, lalu dipakai mengukur makanan ---------- */
+  buat('bom', isi => {
+    // [nama, kJ/g, warna contoh]; kapasitas kalor bom beserta airnya 8,0 kJ/°C, dan itu harus dicari dulu dengan asam benzoat (26,4 kJ/g)
+    const ZAT = [['asam benzoat', 26.4, '#f4f6fa'], ['gula', 16.5, '#ffffff'], ['kerupuk', 21, '#f2dfb0'], ['minyak', 39.5, '#e9b83a']], C = 8, T0 = 27, X0 = 2, Y0 = 30, S = 1.18; let z = 0, t = -1, tahuC = 0, henti = () => {}; const tahu = [1, 0, 0, 0];
+    const tanda4 = segmen(isi, 'Contoh', ['Benzoat', 'Gula', 'Kerupuk', 'Minyak'], i => { z = i; ulang(); }); rapatkan(isi); const s = bidang(isi, 236, 'Kalorimeter bom terbelah dengan termometer, dan daftar kalor pembakaran setiap gram zat. Angkanya ada di bawah gambar.'); s.style.marginTop = '12px';
+    const m = geser(kendali(isi), 'Massa contoh', [.5, 1.5, .25, 1], v => desimal(v) + ' g', ulang); deret(isi, ['Bakar', mulai, 1], ['Ganti contoh', ulang]); const kata = kabar(isi), naik = () => Math.round(ZAT[z][1] * m.v / C * 100) / 100, P = (x, y) => `${r1(X0 + S * x)} ${r1(Y0 + S * y)}`;
+    const nyala = (x, y, t2, l, w) => `<path d="M${P(x, y)}C${P(x - l * 1.5, y - t2 * .25)} ${P(x - l * .5, y - t2 * .55)} ${P(x, y - t2)}C${P(x + l * .5, y - t2 * .55)} ${P(x + l * 1.5, y - t2 * .25)} ${P(x, y)}Z" fill="${w}"/>`;
+    function segar(){
+      const x = Math.max(0, t), f = t < 0 ? 0 : t >= 4 ? 1 : (1 - Math.exp(-Math.max(0, x - .5) / .8)) / (1 - Math.exp(-3.5 / .8)), dT = naik(), T = T0 + dT * f, api = t >= .3 && t < 2.2 ? Math.min(1, (x - .3) / .25, (2.2 - x) / .7) : 0, habis = t < 0 ? 0 : batas((x - .4) / 1.6, 0, 1); let o = airPanas(`M${P(27, 46)}V${r1(Y0 + S * 151)}H${r1(X0 + S * 143)}V${r1(Y0 + S * 46)}Z`, T, T0, 2.5);
+      o += `<path d="M${P(60, 72)}V${r1(Y0 + S * 134)}H${r1(X0 + S * 110)}V${r1(Y0 + S * 72)}Z" fill="var(--surface)"/>` + (api ? `<path d="M${P(60, 72)}V${r1(Y0 + S * 134)}H${r1(X0 + S * 110)}V${r1(Y0 + S * 72)}Z" fill="${J}" fill-opacity="${(.35 * api).toFixed(2)}"/>` : '');
+      for(let i = 0; i < 11; i++) if(acak(i + 5) > habis * .75){ const a = 65 + 40 * acak(i) + 1.5 * Math.sin(3 * x + i), b = 79 + 32 * acak(i + 21) + 1.5 * Math.cos(2.4 * x + i), q = acak(i + 50) * 6.28; o += [-1, 1].map(k => `<circle cx="${r1(X0 + S * (a + k * 1.5 * Math.cos(q)))}" cy="${r1(Y0 + S * (b + k * 1.5 * Math.sin(q)))}" r="2.3" fill="${ATOM.O}"/>`).join(''); }
+      if(habis < .95) o += `<ellipse cx="${r1(X0 + S * 85)}" cy="${r1(Y0 + S * 121.5)}" rx="${r1(S * (4 + 4.5 * m.v / 1.5) * (1 - .5 * habis))}" ry="${r1(S * (3 + 3 * m.v / 1.5) * (1 - habis))}" fill="${habis > .3 ? '#3b2a22' : ZAT[z][2]}" stroke="#8b7a5a" stroke-width=".8"/>`;
+      o += `<svg x="${X0}" y="${Y0}" width="${170 * S}" height="${170 * S}" viewBox="0 0 170 170">${gambar('bom', 0, 0, 170, 170)}</svg>`; 
+      if(api) o += nyala(85, 124, 34 * api + 3 * Math.sin(19 * x), 9, '#ff7a1a') + nyala(85, 124, 23 * api + 2 * Math.sin(23 * x + 1), 6, '#ffb52e') + nyala(85, 124, 12 * api, 3.4, '#fff0a8');
+      if(t > .6 && t < 4) o += [[50, 100, 34, 100], [120, 100, 136, 100], [85, 141, 85, 150]].map(([a, b, c, d]) => panahTepi(X0 + S * a, Y0 + S * b, X0 + S * c, Y0 + S * d, J, 5)).join('');
+      const px = X0 + S * 127; o += `<path d="M258 68C258 92 214 84 200 48S${px} 8 ${px} 34" fill="none" stroke="${SAMAR}" stroke-width="2.6"/><path d="M${px} 32V${r1(Y0 + S * 118)}" stroke="#5b6374" stroke-width="5" stroke-linecap="round"/><path d="M${px} 34V${r1(Y0 + S * 117)}" stroke="#dfe4ec" stroke-width="2" stroke-linecap="round"/>` + gambar('termo', 206, 0, 108, 67.2) + teks(260, 34, tulis(T, 2) + ' °C', 'style="fill:#1d2a1d;stroke:none;font-size:17px"');
+      o += kecil(214, 104, 'kalor tiap gram (kJ)', 'start'); ZAT.forEach(([n, q], i) => { const y = 112 + 31 * i, ada = tahu[i], w = ada ? q * 2.35 : 0; if(i === z) o += `<rect x="209" y="${y}" width="149" height="30" rx="7" fill="${J}" fill-opacity=".13"/>`; o += kecil(214, y + 12, n, 'start', 'var(--ink)') + (ada ? `<rect x="214" y="${y + 16}" width="${r1(w)}" height="10" rx="3" fill="${J}"/>` : '') + kecil(214 + w + (ada ? 5 : 0), y + 26, ada ? tulis(q, 1) : '?', 'start'); });
+      s.innerHTML = o; const nama = ZAT[z][0], q = C * dT, g = desimal(m.v) + ' g';
+      if(t < 0) kata(tahuC ? `Kapasitas kalor alat ini <b>8,0 kJ/°C</b>. Isi bomnya ${g} ${nama}.` : 'Kapasitas kalor alat ini belum diketahui. Asam benzoat melepas 26,4 kJ setiap gram.'); else if(t < 4) kata(x < .5 ? 'Kawat pemicunya menyala\u00a0…' : 'Kalornya berpindah ke baja dan air\u00a0…');
+      else if(!z) kata(`Kalornya ${desimal(m.v)} × 26,4 = ${tulis(26.4 * m.v, 1)} kJ, dan suhunya naik ${tulis(dT, 2)} °C. Kapasitas kalornya ${tulis(26.4 * m.v, 1)} ÷ ${tulis(dT, 2)} = <b>${tulis(26.4 * m.v / dT, 1)} kJ/°C</b>.`, 'ok');
+      else if(!tahuC) kata(`Suhunya naik ${tulis(dT, 2)} °C, tetapi kalornya belum bisa dihitung. Bakar asam benzoat dulu.`, 'salah');
+      else kata(`Kalornya 8,0 × ${tulis(dT, 2)} = ${tulis(q, 1)} kJ dari ${g} ${nama}. Setiap gram melepas <b>${tulis(q / m.v, 1)} kJ</b>.`, 'ok');
+    }
+    function mulai(){ henti(); t = 0; henti = gerakkan(4, q => { t = Math.min(q, 3.99); segar(); }, () => { t = 4; if(!z) tahuC = 1; else if(tahuC) tahu[z] = 1; segar(); lapor(isi, {C: tahuC, dT: naik(), dua: tahu[1] && tahu[3]}); }); }
+    function ulang(){ henti(); t = -1; segar(); }
+    tanda4(0); segar();
+  });
+  misi('bom', {kalibrasi: k => k.C, tinggi: k => k.dT > 5, banding: k => k.dua});
 })();

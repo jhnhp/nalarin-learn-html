@@ -21,4 +21,7 @@ module.exports = {
   'menghitung-entalpi-per-mol': {
     netral: `const coba = async (a, b) => { geser(0, a); geser(1, b); tombol('Campurkan'); await tunggu(3800); }; await coba(50, 100); await harap('Sisa 0,1 mol NaOH', 'sisa'); await coba(100, 100); await harap('11.424 J', 'panas'); await harap('−57,1', 'sama');`,
   },
+  'kalorimeter-bom': {
+    bom: `const coba = async (z, m) => { $$('.segmen')[0].children[z].click(); geser(0, m); tombol('Bakar'); await tunggu(4900); }; await coba(0, 1); await harap('8,0 kJ/°C', 'kalibrasi'); await coba(1, 1); await coba(3, 1.5); await harap('59,3 kJ', 'tinggi'); await harap('39,5 kJ', 'banding');`,
+  },
 };

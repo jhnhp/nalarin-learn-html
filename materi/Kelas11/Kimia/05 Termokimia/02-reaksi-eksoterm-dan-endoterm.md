@@ -11,7 +11,7 @@ skrip: termokimia
 
 ![Tiang-tiang balok beton yang sedang dicor di dasar ngarai. Pipa biru dan jingga berkelok di permukaannya](gambar/beton.webp "Ilustrasi pengecoran bendungan. Pipanya dialiri air dingin.")
 
-Semen mengeras karena bereaksi dengan air, dan reaksinya panas. Kalau Bendungan Hoover di Amerika Serikat dicor sekaligus, betonnya baru dingin [setelah 125 tahun](https://www.usbr.gov/lc/hooverdam/History/essays/concrete.html). Karena itu, pipa air dingin ditanam di dalamnya.
+Semen mengeras karena bereaksi dengan air, dan reaksinya panas. Kalau Bendungan Hoover di Amerika Serikat dicor sekaligus, betonnya baru dingin [setelah 125 tahun](https://www.usbr.gov/lc/hooverdam/History/essays/concrete.html). Karena itu, pipa air dingin ditanam di dalamnya.
 
 :::tanya
 Tidak ada api di sana. Jadi, panasnya datang dari mana?
