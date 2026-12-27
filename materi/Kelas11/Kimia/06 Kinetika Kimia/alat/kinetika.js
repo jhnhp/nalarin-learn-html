@@ -1,5 +1,5 @@
 /* Alat bab Kinetika Kimia. Bendanya render Blender, adegannya di contoh/blender/adegan_k11_kinetika.py.
-   Pelajaran 1-10: tumbuk, pilah, lintas, ukur, suntik, kotak, silang, sesak, potong, balon, sebaran, adil, tangga, busa, jalan, enzim, konverter.
+   Pelajaran 1-11: tumbuk, pilah, lintas, ukur, suntik, kotak, silang, sesak, potong, balon, sebaran, adil, tangga, busa, jalan, enzim, konverter, kali.
    Warna: biru pereaksi, jingga produk, ungu energi aktivasi, hijau katalis. Warna atom sama di semua bab Kimia 11. */
 (() => {
   const {el, tulis, buat, lapor, misi, bidang, geser, segmen, hasil, gerakkan, panahTepi} = Alat;
@@ -472,4 +472,33 @@
     segar();
   });
   misi('konverter', {putus: k => k.n === 2, kosong: k => k.n === 5});
+  /* ---------- 18. 2NO + O₂ → 2NO₂: laju awalnya dihitung dengan tumpukan kubus NO × NO × O₂ ---------- */
+  buat('kali', isi => {
+    const AWAL = 36, ID = 'kilau-kali', z = .56, NO = [['N', -9, 0], ['O', 9, 0]], O2 = [['O', -9, 0], ['O', 9, 0]], COKELAT = '#b4591f', S = 20, OX = 280, OY = 196;
+    const s = bidang(isi, 282, 'Kotak berisi molekul NO dan O₂ yang makin cokelat. Di bawahnya jam sukat dan tumpukan kubus. Satu kubus adalah laju awal. Hasilnya ada di bawah gambar.'), k = kendali(isi);
+    const no = geser(k, 'NO', [1, 3, 1, 1], v => v + ' kali', ulang), o2 = geser(k, 'O₂', [1, 3, 1, 1], v => v + ' kali', ulang); deret(isi, ['Campurkan', campur, 1], ['↺', () => { no.v = o2.v = 1; ulang(); }]);
+    const angka = hasil(isi, ['Waktu (detik)', 'Laju (kali)']), kata = kabar(isi); let t = 0, n = 0, jalan = false, henti = () => {}, akhir = 0;
+    const f = () => no.v * no.v * o2.v, lama = () => AWAL / f(), r = acakan(41), acak = () => { const q = 2 * Math.PI * r(), v = 24 + 20 * r(); return [20 + 320 * r(), 20 + 94 * r(), v * Math.cos(q), v * Math.sin(q), 6.28 * r(), (r() - .5) * 2.4]; }, A = [...Array(12)].map(acak), B = [...Array(9)].map(acak);
+    s.innerHTML = kilau(ID) + `<rect x="4" y="4" width="352" height="126" rx="12" fill="var(--surface-2)" stroke="${SAMAR}" stroke-width="1.6"/><g></g><rect x="4" y="4" width="352" height="126" rx="12" fill="${COKELAT}"/><g></g>`; const [kotak, bawah] = s.querySelectorAll('g'), kabut = s.querySelectorAll('rect')[1];
+    const satu = (P, [x, y, u, v, a, p], q) => susun(ID, putar(P.map(([b, c, d]) => [b, c * z, d * z]), a + p * q, pantul(x + u * q, 18, 342), pantul(y + v * q, 18, 116)), z);
+    const titik = (i, j, l) => r1(OX + (i - j) * S * .866) + ' ' + r1(OY + (i + j) * S / 2 - l * S), sisi = (P, w) => `<path d="M${P.map(p => titik(...p)).join('L')}Z" style="fill:${w}" stroke="var(--surface)" stroke-width="1.4" stroke-linejoin="round"/>`;
+    const kubus = (i, j, l) => sisi([[i, j, l + 1], [i + 1, j, l + 1], [i + 1, j + 1, l + 1], [i, j + 1, l + 1]], `color-mix(in srgb, ${J} 62%, #fff)`) + sisi([[i, j + 1, l], [i + 1, j + 1, l], [i + 1, j + 1, l + 1], [i, j + 1, l + 1]], J) + sisi([[i + 1, j, l], [i + 1, j + 1, l], [i + 1, j + 1, l + 1], [i + 1, j, l + 1]], `color-mix(in srgb, ${J} 72%, #000)`);
+    const gerak = q => { akhir = q; kotak.innerHTML = A.slice(0, 4 * no.v).map(m => satu(NO, m, q)).join('') + B.slice(0, 3 * o2.v).map(m => satu(O2, m, q)).join(''); };
+    function segar(){
+      const a = no.v, b = o2.v, T = lama(), usai = t >= T, F = f(); let o = arloji(38, 178, t) + teks(74, 175, (usai && T % .5 ? '≈ ' : '') + desimal(t, usai ? 1 : 0) + ' detik', warna('var(--ink)', 'text-anchor:start;font-size:17px')) + kecil(74, 195, 'awal: 36 detik', 'start') + `<rect x="24" y="228" width="28" height="28" rx="6" fill="var(--surface-2)"/><rect x="24" y="228" width="28" height="28" rx="6" fill="${COKELAT}" fill-opacity=".62"/>` + kecil(62, 247, 'warna contoh', 'start');
+      kabut.setAttribute('fill-opacity', Math.round(62 * batas(t / T, 0, 1)) / 100);
+      if(n){
+        let i = 0; for(let l = 0; l < b; l++) for(let x = 0; x < a; x++) for(let y = 0; y < a; y++) if(i++ < n) o += kubus(x, y, l);
+        const xk = OX - a * S * .866, y1 = OY + a * S * .75 + 21, dx = a * S * .433 + 20; o += kecil(xk - 7, OY + a * S / 2 - b * S / 2 + 5, `O₂ ×${b}`, 'end', D) + kecil(OX - dx, y1, `NO ×${a}`, 'middle', D) + kecil(OX + dx, y1, `NO ×${a}`, 'middle', D);
+      } else o += [[[0, 0, 0], [0, 1, 0], [1, 1, 0], [1, 0, 0]], [[0, 1, 1], [1, 1, 1], [1, 0, 1], [0, 0, 1]]].map(P => `<path d="M${P.map(p => titik(...p)).join('L')}Z" fill="none" stroke="${SAMAR}" stroke-width="1.4" stroke-dasharray="3 4"/>`).join('') + `<path d="M${titik(0, 1, 0)}L${titik(0, 1, 1)}M${titik(1, 1, 0)}L${titik(1, 1, 1)}M${titik(1, 0, 0)}L${titik(1, 0, 1)}" stroke="${SAMAR}" stroke-width="1.4" stroke-dasharray="3 4"/>` + kecil(OX, OY + 44, '1 kubus = laju awal');
+      bawah.innerHTML = o; angka(usai ? (T % .5 ? '≈ ' : '') + desimal(T, 1) : t ? '…' : '?', n ? F : t ? '…' : '?');
+      if(!t) kata('NO dan O₂ tidak berwarna. Hasilnya, NO₂, berwarna cokelat. Tekan <b>Campurkan</b>.'); else if(!usai) kata('Tunggu sampai gasnya secokelat warna contoh.');
+      else if(F === 1) kata('Perlu 36 detik. Ini laju awal, <b>satu kubus</b>. Sekarang ubah konsentrasinya.', 'ok'); else if(b === 1) kata(`Hanya NO yang dibuat ${a} kali, tetapi lajunya ${a} × ${a}, yaitu <b>${F} kali</b>.`, 'ok');
+      else if(a === 1) kata(`Hanya O₂ yang dibuat ${b} kali, dan lajunya juga <b>${b} kali</b>.`, 'ok'); else kata(`Laju ${a} × ${a} × ${b}, yaitu <b>${F} kali</b>. Pengaruh NO dihitung dua kali, O₂ satu kali.`, 'ok');
+    }
+    function ulang(){ henti(); jalan = false; t = n = 0; segar(); gerak(akhir); }
+    function campur(){ if(jalan) return; ulang(); jalan = true; const T = lama(), L = Math.max(.7, T / 6); henti = gerakkan(L, q => { t = Math.max(.01, Math.min(T - 1e-6, q / L * T)); segar(); }, () => { t = T; henti = gerakkan(.7, q => { n = Math.max(1, Math.round(q / .7 * f())); segar(); }, () => { n = f(); jalan = false; segar(); lapor(isi, {a: no.v, b: o2.v}); }); }); }
+    segar(); gerak(0); hidup(s, gerak);
+  });
+  misi('kali', {no: k => k.a === 2 && k.b === 1, oksigen: k => k.a === 1 && k.b === 2, duabelas: k => k.a === 2 && k.b === 3});
 })();

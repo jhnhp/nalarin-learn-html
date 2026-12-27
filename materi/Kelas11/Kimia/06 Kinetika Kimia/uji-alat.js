@@ -37,4 +37,7 @@ module.exports = {
     enzim: `for(const i of [0, 2, 4, 6, 8]){ geser(0, i); tombol('Ukur'); await tunggu(150); } await harap('lima suhu', 'lima', 'terbaik', 'rusak');`,
     konverter: `geser(0, 45); await harap('putus', 'putus'); geser(0, 100); await harap('kosong lagi', 'kosong');`,
   },
+  'hukum-laju-dan-orde-reaksi': {
+    kali: `for(const [a, b, m] of [[2, 1, 'no'], [1, 2, 'oksigen'], [2, 3, 'duabelas']]){ geser(0, a); geser(1, b); tombol('Campurkan'); for(let i = 0; i < 40 && !akar.innerHTML.includes('kali</b>'); i++) await tunggu(400); await harap('misi ' + m, m); }`,
+  },
 };
