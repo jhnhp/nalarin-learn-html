@@ -33,4 +33,8 @@ module.exports = {
     busa: `akar.scrollIntoView(); const selesai = async teks => { for(let i = 0; i < 40 && !teks.test(akar.textContent); i++) await tunggu(400); }; geser(0, 0); tombol('Tunggu'); await selesai(/sangat lambat/); await harap('tanpa KI', 'tanpa'); geser(0, 1); tombol('Tuang'); await selesai(/penuh dalam/); await harap('12 detik', 'cepat'); tombol('Timbang'); await harap('ditimbang', 'timbang');`,
     jalan: `akar.scrollIntoView(); for(const [nama, kunci] of [['Tanpa', 'tanpa'], ['Iodida', 'iodida'], ['Katalase', 'katalase']]){ tombol(nama); tombol('Lewatkan'); for(let i = 0; i < 30 && $$('.angka b')[1].textContent === '?'; i++) await tunggu(400); await harap(nama, kunci); }`,
   },
+  'enzim-dan-katalis-industri': {
+    enzim: `for(const i of [0, 2, 4, 6, 8]){ geser(0, i); tombol('Ukur'); await tunggu(150); } await harap('lima suhu', 'lima', 'terbaik', 'rusak');`,
+    konverter: `geser(0, 45); await harap('putus', 'putus'); geser(0, 100); await harap('kosong lagi', 'kosong');`,
+  },
 };

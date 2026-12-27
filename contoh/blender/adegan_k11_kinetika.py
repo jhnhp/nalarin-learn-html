@@ -211,3 +211,28 @@ def k11l_busa():
     putih = mat('kristal KI', '#ffffff', .15, lapis=.8, sss=.1); bubut([(0, .05), (.7, .05), (1.05, .3), (1.12, .3), (.78, 0), (0, 0)], mat('cawan', '#f1f4f5', .2, lapis=.8), (-1.1, -1.5, .02)); [kubus((s_, s_, s_), (-1.1 + d * cos(q), -1.5 + d * sin(q), .12 + a.uniform(0, .3) * (1 - d)), putih, .01, (a.uniform(0, 1.5), a.uniform(0, 1.5), a.uniform(0, 1.5))) for s_, d, q in [(a.uniform(.1, .17), .62 * a.random() ** .5, a.uniform(0, 6.3)) for _ in range(70)]]
     for x, y, t, w in ((-4.4, -2.0, 'tanpa KI', 2.4), (-1.1, -3.0, 'KI', 1.15), (1.55, -2.75, 'diberi KI', 2.5)): kubus((w, .06, .66), (x, y, .36), mat('label ukur', '#fbf7ea', .85, pijar=.12), .02, (-.16, 0, 0)); tulis(t, .4, (x, y - .05, .37), '#22314c', (pi / 2 - .16, 0, 0))
     _meja('#b98a5c', '#80573a'); layar('#2f6d78', 40, 9, 20, 3, -.2, mat('dinding busa', '#35747f', .95)); langit([(-1, '#6d5a48'), (0, '#cfe0e4'), (1, '#ffffff')], .55); lampu((-7, -8, 10), 1150, 3.5, '#fff0d8', (1, 0, 2.5)); lampu((9, -4, 7), 420, 4, '#d5e6ff', (3, 0, 3)); kamera((.55, -16.2, 5.2), (.55, 0, 3.25), 36); return dict(terang=.05)
+
+# ---------- pelajaran 10: enzim dan katalis industri ----------
+def _daun_pepaya(p, R=2.6, rot=(0, 0, 0), w='#6cae52'):
+    """Daun pepaya: tujuh cuping bergerigi yang menjari, tulang daun pucat, dan tangkai panjang."""
+    P, T = [], []
+    for k, L in zip((-138, -92, -46, 0, 46, 92, 138), (.6, .82, .95, 1, .95, .82, .6)):
+        for d, r in ((-23, .3), (-21, .52 * L), (-15, .5 * L), (-15.5, .76 * L), (-8, .73 * L), (0, L), (8, .73 * L), (15.5, .76 * L), (15, .5 * L), (21, .52 * L)): q = rad(90 + k + d); P.append((R * r * cos(q), R * r * sin(q)))
+        T.append((R * L * .96 * cos(rad(90 + k)), R * L * .96 * sin(rad(90 + k))))
+    m, t = mat('daun pepaya' + w, w, .5, lapis=.3, benjol=.4, frek=3, jarak=.05, ragam=.5, gelap='#4c8c3d', frek2=1.2), mat('tulang daun pepaya', '#c9dba0', .55)
+    with Kumpul() as g:
+        lempeng(P, .05, m, tumpul=.015); [pipa([(0, 0, .045), (x * .5, y * .5, .05), (x, y, .035)], .032, t, ujung=lambda q: 1.2 - q) for x, y in T]; pipa([(0, 0, .04), (.1, -1.2, .1), (.35, -2.8, .12)], .085, t)
+    return induk(g.isi, p, rot)
+def k11l_pepaya():
+    """Daging mentah di atas daun pepaya, dengan pepaya muda utuh dan pepaya matang yang dibelah di belakangnya."""
+    a = random.Random(6); random.seed(6); _dapur('#d9d2c4', '#efe9dc'); kubus((8.4, 5.4, .34), (-1.2, -1.2, .17), kayu('talenan', '#d8a868', '#ab7840', .8, 'X', .55, .1), .14)
+    for p, R, q, w in (((-3.0, -1.1, .38), 3.0, 1.25, '#6cae52'), ((.9, -1.2, .4), 3.0, -1.2, '#76b85b'), ((-1.1, -.9, .44), 2.9, 3.0, '#62a34a')): _daun_pepaya(p, R, (0, 0, q), w)
+    d = loreng('daging mentah', '#a8323a', '#eebfb2', .8, .13, .36, 'Y', 16); d.node_tree.nodes['Principled BSDF'].inputs['Coat Weight'].default_value = .5; l = mat('lemak daging', '#f6e6d8', .45, lapis=.4, benjol=.3, frek=6)
+    for x, y, z, r, k, q in ((-1.25, -.75, .95, 1.7, (1.25, .82, .36), .15), (-.75, -1.0, 1.75, 1.45, (1.2, .8, .34), -.25)): bola(r, (x, y, z), d, k, 64, (0, .06, q), .16, 1.1); bola(r, (x - .03, y + .1, z - .04), l, (k[0] * 1.03, k[1] * 1.04, k[2] * .8), 64, (0, .06, q), .16, 1.1)
+    h = mat('kulit pepaya muda', '#5c9a3c', .4, lapis=.5, benjol=.2, frek=3, ragam=.5, gelap='#3f7a2c', frek2=.8); m = mat('kulit pepaya matang', '#e9a13a', .4, lapis=.5, ragam=.6, gelap='#a8a23c', frek2=.7); f = mat('daging pepaya', '#f2763a', .4, sss=.25, lapis=.5, benjol=.15, frek=9); b = mat('biji pepaya', '#22201d', .25, lapis=.8)
+    profil_p = [(0, -2.0), (.45, -1.92), (.85, -1.55), (1.12, -.9), (1.2, -.1), (1.08, .7), (.8, 1.4), (.45, 1.85), (0, 2.0)]; bubut(profil_p, h, (5.4, 1.9, 1.2), rot=(0, pi / 2 - .1, .35)); silinder(.16, .3, (7.4, 2.6, 1.05), mat('gagang pepaya', '#7d6a3f', .8), .03, (0, pi / 2, .35))
+    with Kumpul() as g:
+        bubut(profil_p, m, (0, 0, 0), a0=0, a1=pi, tutup=False); lempeng([(r * .985, z) for r, z in profil_p] + [(-r * .985, z) for r, z in reversed(profil_p[1:-1])], .06, f, (0, -.0, 0), (pi / 2, 0, 0), tumpul=.02); rongga = bubut([(0, -1.25), (.3, -1.1), (.52, -.5), (.55, .1), (.42, .7), (0, 1.15)], mat('rongga pepaya', '#c9481f', .5, sss=.2), (0, -.02, 0)); rongga.scale = (1, .22, 1)
+        for _ in range(95): z = a.uniform(-1.1, 1.0); r = .5 * (1 - (z / 1.25) ** 2) ** .5; bola(a.uniform(.075, .1), (a.uniform(-r, r) * .9, a.uniform(-.2, -.1), z), b, seg=12)
+    induk(g.isi, (5.0, -1.2, 1.15), (-.95, .0, 0))
+    kamera((0, -12.6, 7.6), (.95, -.15, .95), 39); return dict(terang=.03)

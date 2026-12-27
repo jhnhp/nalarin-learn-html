@@ -1,5 +1,5 @@
 /* Alat bab Kinetika Kimia. Bendanya render Blender, adegannya di contoh/blender/adegan_k11_kinetika.py.
-   Pelajaran 1-9: tumbuk, pilah, lintas, ukur, suntik, kotak, silang, sesak, potong, balon, sebaran, adil, tangga, busa, jalan.
+   Pelajaran 1-10: tumbuk, pilah, lintas, ukur, suntik, kotak, silang, sesak, potong, balon, sebaran, adil, tangga, busa, jalan, enzim, konverter.
    Warna: biru pereaksi, jingga produk, ungu energi aktivasi, hijau katalis. Warna atom sama di semua bab Kimia 11. */
 (() => {
   const {el, tulis, buat, lapor, misi, bidang, geser, segmen, hasil, gerakkan, panahTepi} = Alat;
@@ -424,4 +424,52 @@
     tandai(0); segar();
   });
   misi('jalan', {tanpa: k => k.j0, iodida: k => k.j1, katalase: k => k.j2});
+
+  /* ---------- 16. kerja papain menurut suhu. Data: Indonesian Journal of Chemistry 5(2), 2005, hlm. 147-151, dalam U/mL ---------- */
+  buat('enzim', isi => {
+    const s = bidang(isi, 304, 'Di atas: enzim papain berwarna hijau memotong rantai protein biru menjadi potongan jingga. Di bawah: grafik kerja papain terhadap suhu dari pengukuranmu.'), SUHU = [32, 35, 40, 45, 50, 55, 60, 65, 70], AKTIF = [.672, .86, 1.085, 1.571, 2.469, 1.732, .567, .305, .226].map(a => a / 2.469);
+    const g = grafik(46, 158, 296, 96, [28, 72, [30, 40, 50, 60, 70]], [0, 1, .5], 'suhu (°C)', 'kerja papain dibandingkan yang tercepat (%)', v => desimal(v), v => desimal(100 * v)), t = geser(kendali(isi), 'Suhu', [0, 8, 1, 0], i => SUHU[i] + ' °C', segar); deret(isi, ['Ukur', ukur, 1], ['↺', () => { D0 = {}; segar(); }]);
+    const angka = hasil(isi, ['Kerja papain (%)', 'Suhu yang sudah diukur']), kata = kabar(isi); let D0 = {}, maju = 0, lalu = 0; s.innerHTML = '<g></g>' + g.o + '<g></g>'; const [atas, titik] = s.querySelectorAll('g');
+    // papain digambar sebagai mulut yang menggigit rantai; di atas 50 °C bentuknya makin rusak
+    function gerak(d){
+      const rusak = batas((SUHU[t.v] - 50) / 20, 0, 1), a = AKTIF[t.v]; maju += Math.min(.05, Math.max(0, d - lalu)) * a * 64; lalu = d; const sisa = maju % 39, buka = Math.abs(Math.cos(Math.PI * sisa / 39)), m = (.16 + .5 * buka) * (1 - rusak) + rusak * (.75 + .1 * Math.sin(d * 3)), P = [];
+      for(let i = 0; i <= 60; i++){ const q = Math.PI + m + (2 * Math.PI - 2 * m) * i / 60, r = 37 + rusak * (5 * Math.sin(3 * q + d) + 5 * Math.sin(5 * q - 1.4 * d + 1)); P.push(r1(182 + r * Math.cos(q)) + ' ' + r1(64 + r * Math.sin(q))); }
+      let o = ''; for(let i = 0; i < 14; i++){ const x = 172 - 13 * i + sisa - 39; if(x > 6 && x < 166) o += `<circle cx="${r1(x)}" cy="64" r="7" fill="${D}" stroke="var(--surface)" stroke-width="1.6"/>`; }
+      o += `<path d="M${182 - 6 * (1 - rusak)} 64L${P.join('L')}Z" style="fill:color-mix(in srgb, ${H} ${Math.round(100 - 65 * rusak)}%, var(--muted))" stroke="var(--surface)" stroke-width="2" stroke-linejoin="round"/>`;
+      for(let k = 0; k < 4; k++) for(let j = 0; j < 3; j++){ const x = 226 + 52 * (sisa / 39 + k) - 52 + 11.5 * j; if(x > 222 && x < 354) o += `<circle cx="${r1(x)}" cy="64" r="6.4" fill="${J}" stroke="var(--surface)" stroke-width="1.6"/>`; }
+      atas.innerHTML = o + teks(66, 40, 'rantai protein', warna(D)) + teks(292, 40, 'potongan', warna(J)) + teks(182, 119, rusak ? 'papain mulai rusak' : 'papain', warna(rusak ? 'var(--bad)' : H));
+    }
+    function segar(){
+      const i = t.v, K = Object.keys(D0).map(Number).sort((a, b) => a - b), x = g.X(SUHU[i]), ada = D0[i]; let o = `<path d="M${x} 158V254" stroke="${U}" stroke-width="1.6" stroke-dasharray="3 4"/>`; o += jalur(g, K.map(k => [SUHU[k], AKTIF[k]]), D, 'opacity=".5"');
+      for(const k of K) o += bulat(g.X(SUHU[k]), g.Y(AKTIF[k]), k === 4 ? H : D, 6); titik.innerHTML = o; angka(ada ? desimal(100 * AKTIF[i], 0) : '?', K.length + ' dari 9');
+      if(!ada) kata(K.length ? 'Tekan <b>Ukur</b> untuk suhu ini.' : 'Papain memotong rantai protein di daging. Pilih suhunya, lalu tekan <b>Ukur</b>.'); else if(i === 4) kata('Paling cepat. <b>50 °C</b> adalah suhu terbaik papain.', 'ok');
+      else if(i < 4) kata('Makin hangat, makin sering papain bertemu protein dan memotongnya.', 'ok'); else kata('Kerjanya turun. Panas <b>merusak bentuk</b> papain, jadi rantai protein tidak pas lagi di mulutnya.', 'ok');
+      lapor(isi, {n: K.length, terbaik: D0[4], rusak: D0[8]});
+    }
+    function ukur(){ D0[t.v] = 1; segar(); }
+    segar(); gerak(0); hidup(s, gerak);
+  });
+  misi('enzim', {terbaik: k => k.terbaik, rusak: k => k.rusak, lima: k => k.n >= 5});
+
+  /* ---------- 17. 2CO + 2NO di permukaan logam konverter: menempel, putus, bergabung, lepas ---------- */
+  buat('konverter', isi => {
+    const s = bidang(isi, 222, 'Permukaan logam di dalam konverter. Dua molekul CO dan dua molekul NO turun, menempel, putus, bergabung menjadi CO₂ dan N₂, lalu lepas lagi.'), t = geser(kendali(isi), 'Waktu', [0, 100, 1, 0], v => v + '%', () => { henti(); segar(); }); deret(isi, ['Putar', putarkan, 1]); const kata = kabar(isi), ID = 'kilau-konverter'; let henti = () => {}, tahap0 = {};
+    // [atom, letak menurut waktu: [waktu, x, y] …]
+    const A = [['C', [0, 58, 58], [22, 70, 137], [50, 70, 137], [66, 87, 130], [74, 87, 130], [100, 87, 56]], ['O', [0, 58, 41], [22, 70, 120], [50, 70, 120], [66, 70, 130], [74, 70, 130], [100, 70, 56]],
+      ['N', [0, 138, 74], [22, 135, 137], [34, 135, 137], [48, 160, 137], [66, 172, 132], [74, 172, 132], [100, 172, 44]], ['O', [0, 138, 57], [22, 135, 120], [34, 135, 120], [48, 107, 138], [66, 104, 130], [74, 104, 130], [100, 104, 56]],
+      ['N', [0, 222, 62], [22, 225, 137], [34, 225, 137], [48, 200, 137], [66, 188, 132], [74, 188, 132], [100, 188, 44]], ['O', [0, 222, 45], [22, 225, 120], [34, 225, 120], [48, 253, 138], [66, 256, 130], [74, 256, 130], [100, 256, 60]],
+      ['C', [0, 302, 72], [22, 290, 137], [50, 290, 137], [66, 273, 130], [74, 273, 130], [100, 273, 60]], ['O', [0, 302, 55], [22, 290, 120], [50, 290, 120], [66, 290, 130], [74, 290, 130], [100, 290, 60]]];
+    const di = ([, ...K], v) => { let i = 0; while(i < K.length - 2 && v > K[i + 1][0]) i++; const [a, x, y] = K[i], [b, p, q] = K[i + 1], u = batas((v - a) / (b - a), 0, 1), w = u * u * (3 - 2 * u); return [x + (p - x) * w, y + (q - y) * w]; };
+    const tahap = v => v < 20 ? 0 : v < 35 ? 1 : v < 52 ? 2 : v < 74 ? 3 : v < 97 ? 4 : 5, KATA = ['Gas CO dan NO dari mesin turun ke permukaan logam.', 'CO dan NO <b>menempel</b> di permukaan logam.', 'Ikatan N dan O <b>putus</b>. Atomnya menyebar di permukaan.', 'Atom O bergabung dengan CO menjadi <b>CO₂</b>. Dua atom N menjadi <b>N₂</b>.', 'CO₂ dan N₂ mulai lepas.', 'Semua gas sudah lepas. Permukaan logamnya <b>kosong lagi</b>, siap dipakai.'];
+    function segar(){
+      const v = t.v, n = tahap(v); let o = kilau(ID); const logam = (x, y) => `<circle cx="${x}" cy="${y}" r="15.5" fill="#aeb7c6"/><circle cx="${x}" cy="${y}" r="15.5" fill="url(#${ID})" stroke="rgba(20,24,40,.3)" stroke-width=".8"/>`;
+      for(let i = 0; i < 12; i++) o += logam(-2 + 33 * i, 196); for(let i = 0; i < 11; i++) o += logam(14.5 + 33 * i, 167); o += susun(ID, A.map(a => [a[0], ...di(a, v)]), .86);
+      const beri = (i, isi_, w, dy = -26) => { const [x, y] = di(A[i], v); return teks(x, y + dy, isi_, warna(w)); };
+      if(n < 2) o += beri(1, 'CO', D, -18) + beri(3, 'NO', D, -18) + beri(5, 'NO', D, -18) + beri(7, 'CO', D, -18); if(n > 3) { const [x] = di(A[2], v), [, y] = di(A[2], v); o += beri(0, 'CO₂', J) + teks(x + 8, y - 26, 'N₂', warna(J)) + beri(6, 'CO₂', J); }
+      s.innerHTML = o + `<text x="346" y="214" font-size="13" font-weight="700" text-anchor="end" fill="#1d2433" stroke="#dfe5ee" stroke-width="4" stroke-linejoin="round" paint-order="stroke">logam katalis</text>`; kata(KATA[n], n > 4 ? 'ok' : ''); tahap0[n] = 1; lapor(isi, {n, ...tahap0});
+    }
+    function putarkan(){ henti(); const awal = t.v > 96 ? 0 : t.v; henti = gerakkan((100 - awal) / 100 * 9, d => { t.v = Math.round(awal + d / 9 * 100); segar(); }); }
+    segar();
+  });
+  misi('konverter', {putus: k => k.n === 2, kosong: k => k.n === 5});
 })();
