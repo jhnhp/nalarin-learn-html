@@ -23,4 +23,11 @@ module.exports = {
   'penyimpangan-oktet': {
     muat: `$$('.segmen button')[1].click(); geser(0, 3); await harap('kurang', 'kurang'); $$('.segmen button')[5].click(); geser(0, 6); await harap('lebih', 'lebih'); $$('.segmen button')[3].click(); geser(0, 5); await harap('hanya muat', 'batas');`,
   },
+  'kepolaran-ikatan': {
+    tarik: `geser(0, 3); geser(1, 4); await harap('Atomnya berbeda', 'nonpolar'); geser(0, 1); geser(1, 7); await harap('klorin', 'klorin'); geser(0, 0); await harap('pindah', 'pindah');`,
+  },
+  'ikatan-logam-lautan-elektron': {
+    tempa: `geser(0, 100); await harap('tidak pecah', 'tembaga'); $$('.segmen button')[1].click(); geser(0, 100); await harap('timah', 'perunggu'); $$('.segmen button')[2].click(); geser(0, 60); await harap('Pecah', 'garam');`,
+    arus: `geser(0, 3); await harap('terang', 'nyala'); geser(1, 520); await harap('redup', 'redup');`,
+  },
 };

@@ -118,3 +118,28 @@ def k11i_perahu():
     o = jala('perahu foil', v, f, a, (-.5, -.1, z0 + .1), (rad(3), rad(-4), rad(-12)), sudut=30); m = o.modifiers.new('tebal', 'SOLIDIFY'); m.thickness = .035
     s = mat('tabung gas', '#5d6fa8', .35, logam=.3, lapis=.6); silinder(.72, 3.1, (6.5, .4, 0), s, .12); bola(.72, (6.5, .4, 3.05), s, (1, 1, .55)); silinder(.2, .5, (6.5, .4, 3.35), _baja('#b59a55', .3), .03); kubus((.7, .14, .14), (6.5, .4, 3.9), _baja('#b59a55', .3), .04); pipa([(6.2, .4, 3.62), (5.6, .2, 4.2), (4.8, 0, 5.2), (3.9, 0, 5.0), (3.7, 0, 3.6)], .07, mat('selang gas', '#d65a3a', .5, lapis=.3))
     _studio('#7f9cc4', 7); kamera((1.1, -14.6, 4.8), (1.1, 0, 2.45), 39); return dict(terang=.1)
+
+# ---------- pelajaran 8 dan 9: ikatan polar dan ikatan logam ----------
+def k11i_tambang():
+    """Dua anak menarik tambang; yang kanan lebih besar, jadi pita merahnya bergeser ke arahnya."""
+    from adegan_gerak import orang
+    sikap = dict(leher=(-1.05, 1.72), tunduk=.10, siku=((.0, 1.0), (.2, 1.05)), tangan=((.95, 1.35), (1.65, 1.35)), lutut=((1.0, -.62), (.45, -.95)), kaki=((1.75, -1.88), (.95, -1.98))); tali = mat('tali', '#d8bd8a', .9, benjol=.8, frek=9, jarak=.05); ujung = []
+    for x, a, s, w in ((-5.3, 1, .8, dict(baju='#2f6fd0', celana='#33415c')), (5.4, -1, 1.16, dict(baju='#e08a1e', celana='#4a3a63', kulit='#b97b52', rambut='#17130f'))):
+        with Kumpul() as g: orang(sikap, arah=a, **w)
+        induk(g.isi, (x, 0, 2.16 * s), (0, 0, 0), s); ujung.append((x + a * 1.3 * s, -.05, (2.16 + 1.35) * s, a, s))
+    (xa, y, za, *_), (xb, _, zb, *_) = ujung; p, q = Vector((xa - 1.5, y, za + .05)), Vector((xb + 2.2, y, zb + .05)); antara(p, q, .11, tali); k = mat('pita', '#d92d20', .7); u = .66; m = Vector((xa, y, za)).lerp(Vector((xb, y, zb)), u); kubus((.3, .42, .42), tuple(m), k, .08); [kubus((.2, .05, .95), (m.x + d, m.y - .28, m.z - .6), k, .02, (0, r, 0)) for d, r in ((-.13, .2), (.13, -.2))]
+    tengah = (xa + xb) / 2; g = mat('garis tengah', '#ffffff', .8); kubus((.18, 5, .03), (tengah, -1, .02), g, 0); kubus((60, 40, .3), (0, 10, -.15), mat('rumput lapangan', '#8fc46b', .95, benjol=.35, frek=7, ragam=.15, gelap='#7ab257'), 0)
+    [bola(r, (x, y, -r * .35), mat('bukit', '#7fb56a', .95, ragam=.15), (1.7, 1, .62), 48) for x, y, r in ((-13, 24, 9), (4, 27, 11), (17, 24, 8))]
+    langit([(-1, '#9cc887'), (0, '#dff0fb'), (.35, '#9fcdf2'), (1, '#5d9fe0')], .8, latar=([(-1, '#9cc887'), (0, '#e4f3fc'), (.35, '#a9d3f4'), (1, '#6fb0ea')], .9)); matahari((-.5, .55, -.8), 3.6); kamera((0, -17.5, 4.4), (0, 0, 2.75), 41); return dict(terang=.05)
+def k11i_gong():
+    """Gong perunggu membara di atas landasan besi, palu yang baru saja memukul, dan percikan api."""
+    from adegan_f11_termodinamika import _palu_besi
+    b = _baja('#5d6472', .42); kubus((4.6, 2.2, .75), (0, .3, 2.05), b, .12); kubus((2.2, 1.6, 1.1), (0, .3, 1.2), b, .16); kubus((3.6, 2.4, .6), (0, .3, .3), b, .14); antara((2.2, .3, 2.12), (4.1, .3, 2.32), .52, b, .06)
+    m = mat('perunggu membara', '#ff5a10', .45, logam=.25, pijar=.95, benjol=.35, frek=8, jarak=.03, ragam=.35, gelap='#c63c08', frek2=1.6); r = mat('tepi gong', '#a4531f', .38, logam=.8, pijar=.35, benjol=.4, frek=9, jarak=.03)
+    with Kumpul() as g: bubut([(0, .62), (.34, .6), (.52, .48), (.6, .3), (1.75, .22), (1.75, .1), (.52, .16), (.4, .34), (.28, .46), (0, .48)], m); bubut([(1.75, .22), (2.02, .16), (2.12, .02), (2.1, -.62), (1.98, -.62), (1.98, -.02), (1.75, .1)], r)
+    induk(g.isi, (-.1, -.1, 3.05), (rad(17), rad(-5), 0)); _palu_besi((1.0, -.1, 4.75), (0, rad(118), rad(-12)), .92); titik((0, -1.2, 4.2), 260, '#ff8a3a', .5)
+    random.seed(6); a = pijar('percik api', '#ffb23d', 9)
+    for _ in range(90): q = random.uniform(0, 2 * pi); j = random.uniform(.25, 2.4) ** 1.05; z = 3.75 + random.uniform(.05, 1.25) * (1 - j / 4.2); p = Vector((.7 + j * cos(q), -.4 + j * sin(q) * .6, z)); d = Vector((cos(q), sin(q) * .6, .35)).normalized() * random.uniform(.04, .16); antara(p, p + d, random.uniform(.007, .018), a, .003, 6, 0)
+    kubus((30, 16, .4), (0, 0, -.2), mat('lantai bengkel', '#4a4038', .9, benjol=.4, frek=6), .02); kubus((30, .4, 14), (0, 6, 6), mat('dinding bengkel', '#5b4d43', .95), 0)
+    t = mat('tungku', '#6b5647', .95, benjol=.6, frek=5); bubut([(0, 0), (1.9, 0), (2.0, .2), (1.8, 1.7), (1.5, 1.75), (1.35, 1.2), (0, 1.1)], t, (-5.9, 2.6, 0)); random.seed(2); [bola(random.uniform(.14, .3), (-5.9 + random.gauss(0, .62), 2.5 + random.gauss(0, .5), 1.35 + random.uniform(0, .35)), pijar('bara', random.choice(('#ff5a14', '#ff8a2a', '#e0400a')), random.uniform(1.5, 5)) if random.random() < .6 else mat('arang', '#1b1715', .9), goyang=.3, seg=16) for _ in range(46)]; titik((-5.9, 1.6, 2.6), 420, '#ff7a28', .6)
+    langit([(-1, '#140f0c'), (0, '#4a3b30'), (1, '#7f8aa3')], .35); lampu((-5, -8, 8), 520, 3, '#ffe2bd', (0, 0, 2.5)); lampu((8, -3, 7), 380, 3, '#b9cdf5', (0, 0, 3)); kamera((-.2, -14.2, 6.5), (-.35, 0, 2.95), 42); return dict(terang=.15)

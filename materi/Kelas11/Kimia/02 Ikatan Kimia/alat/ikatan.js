@@ -202,4 +202,55 @@
     tandai(i); segar();
   });
   misi('muat', {kurang: k => k.ada && k.e < 8, lebih: k => k.ada && k.e > 8, batas: k => k.a === 'N' && k.n === 5});
+
+  /* ---------- 8. awan elektron yang condong ke atom yang lebih elektronegatif (skala Pauling yang dibulatkan, seperti di buku) ---------- */
+  buat('tarik', isi => {
+    const A = [['Na', .9], ['H', 2.1], ['P', 2.1], ['C', 2.5], ['S', 2.5], ['I', 2.5], ['Br', 2.8], ['Cl', 3], ['N', 3], ['O', 3.5], ['F', 4]], s = bidang(isi, 246, 'Dua atom dengan awan elektron di antaranya, dan skala selisih keelektronegatifan'), k = kendali(isi), nama = v => `${NAMA[A[v][0]].toLowerCase()} ${tulis(A[v][1], 1)}`, kiri = geser(k, 'Atom kiri', [0, 10, 1, 1], nama, segar), kanan = geser(k, 'Atom kanan', [0, 10, 1, 1], nama, segar), angka = hasil(isi, ['Selisih', 'Ikatan']), kata = kabar(isi);
+    function segar(){
+      const [a, ea] = A[kiri.v], [b, eb] = A[kanan.v], d = +(eb - ea).toFixed(1), z = Math.abs(d), logam = (a === 'Na') + (b === 'Na'), ion = logam === 1, jenis = logam === 2 ? 'logam' : ion ? 'ion' : z < .4 ? 'nonpolar' : 'polar', u = batas(d / 1.9, -1, 1), y = 88, x1 = ion ? 104 : 124, x2 = ion ? 256 : 236, rk = ion ? d > 0 ? 34 : 64 : 52 - 20 * u, rn = ion ? d > 0 ? 64 : 34 : 52 + 20 * u;
+      const wk = d > 0 ? M : D, wn = d < 0 ? M : D, pekat = .16 + .34 * Math.abs(u), q = Math.asin((rn - rk) / (x2 - x1)), t = i => [[x1 - rk * Math.sin(q), y + i * rk * Math.cos(q)], [x2 - rn * Math.sin(q), y + i * rn * Math.cos(q)]], [p1, p2] = t(-1), [p3, p4] = t(1), T = p => r1(p[0]) + ' ' + r1(p[1]);
+      const awan = ion ? `<circle cx="${x1}" cy="${y}" r="${r1(rk)}" style="fill:${wk}" fill-opacity=".34"/><circle cx="${x2}" cy="${y}" r="${r1(rn)}" style="fill:${wn}" fill-opacity=".34"/>` : `<defs><linearGradient id="ik-awan"><stop offset="0" style="stop-color:${wk}" stop-opacity="${r1(pekat * 100) / 100}"/><stop offset=".5" style="stop-color:${D}" stop-opacity=".18"/><stop offset="1" style="stop-color:${wn}" stop-opacity="${r1(pekat * 100) / 100}"/></linearGradient></defs><path d="M${T(p1)}L${T(p2)}A${r1(rn)} ${r1(rn)} 0 ${rn > rk ? 1 : 0} 1 ${T(p4)}L${T(p3)}A${r1(rk)} ${r1(rk)} 0 ${rk > rn ? 1 : 0} 1 ${T(p1)}Z" fill="url(#ik-awan)"/>`;
+      const tanda = (x, r, w, i) => ion ? lencana(x + (i ? 20 : -20), y - 22, w === M ? 1 : -1) : z >= .4 ? teks(x, y - r - 9, w === M ? 'δ+' : 'δ−', `style="fill:${w};font-size:19px"`) : '', mata = ion ? d > 0 ? x2 - 34 : x1 + 34 : 180 + u * 26, X = v => 30 + v / 3.2 * 300;
+      s.innerHTML = awan + bola(x1, y, 23, a) + bola(x2, y, 23, b) + elektron(mata, y - 7, D, 6) + elektron(mata, y + 7, J, 6) + tanda(x1, rk, wk, 0) + tanda(x2, rn, wn, 1)
+        + `<rect x="30" y="194" width="300" height="14" rx="7" fill="var(--line)"/><rect x="${r1(X(.4))}" y="194" width="${r1(X(1.8) - X(.4))}" height="14" style="fill:${U}" fill-opacity=".45"/><path d="M${X(1.8)} 194H323a7 7 0 0 1 0 14H${X(1.8)}Z" style="fill:${M}" fill-opacity=".5"/><path d="M${r1(X(z))} 190l-8 -12h16z" fill="var(--ink)"/>` + kecil(22, 228, 'nonpolar', 'start') + kecil(X(1.1), 228, 'polar') + kecil(X(2.55), 228, 'ion');
+      angka(tulis(z, 1), jenis); const pihak = x => NAMA[x].toLowerCase();
+      kata(jenis === 'logam' ? 'Dua atom logam membentuk ikatan logam. Itu cerita pelajaran berikutnya.' : ion ? z >= 1.8 ? 'Elektronnya pindah sepenuhnya. Ini ikatan ion.' : `Selisihnya kurang dari 1,8. Namun natrium itu logam, jadi elektronnya tetap pindah.` : z >= 1.8 ? 'Selisihnya lebih dari 1,8. Namun keduanya nonlogam, jadi elektronnya masih dipakai bersama.' : z >= .4 ? `Elektronnya condong ke ${pihak(d > 0 ? b : a)}. ${d > 0 === true ? NAMA[b] : NAMA[a]} sedikit negatif.` : z ? 'Bedanya kecil sekali. Elektronnya hampir tepat di tengah.' : a === b ? 'Dua atom yang sama menarik sama kuat. Elektronnya tepat di tengah.' : 'Atomnya berbeda, tetapi menarik sama kuat. Elektronnya tepat di tengah.', jenis === 'nonpolar' ? 'ok' : ''); lapor(isi, {a, b, z, jenis});
+    }
+    segar();
+  });
+  misi('tarik', {nonpolar: k => k.jenis === 'nonpolar' && k.a !== k.b && !k.z, klorin: k => k.z === .9 && (k.a === 'Cl' || k.b === 'Cl'), pindah: k => k.jenis === 'ion'});
+
+  /* ---------- 9. lapisan logam yang didorong: tembaga, perunggu, dan garam sebagai pembanding ---------- */
+  const acak = i => { const x = Math.sin(i * 127.1 + 3.7) * 43758.5453; return x - Math.floor(x); };   // angka acak yang selalu sama
+  buat('tempa', isi => {
+    const P = 44, Y = [40, 82, 124, 166]; let b = 0, celah = 0;
+    const tandai = pilihan(isi, 'Pilih bahan', ['Tembaga', 'Perunggu', 'Garam'], i => { b = i; dorong.v = 0; segar(); }), s = bidang(isi, 208, 'Empat lapisan ion; dua lapisan atas didorong ke kanan'); s.style.marginTop = '10px'; s.innerHTML = '<svg width="360" height="208"><g></g><g></g></svg><g></g>'; const [kotak, panahnya] = s.children, [ionnya, laut] = kotak.children, k = kendali(isi), dorong = geser(k, 'Dorongan', [0, 100, 5, 0], v => v + '%', segar), angka = hasil(isi, ['Pergeseran', 'Keadaan']), kata = kabar(isi);
+    function segar(){
+      const f = dorong.v, pecah = b === 2 && f > 30, d = b === 0 ? f / 100 * 3 : b === 1 ? f / 100 : pecah ? 1 : f / 30 * .15; let o = ''; celah = pecah ? 16 : 0;
+      Y.forEach((y, j) => { const atas = j < 2, geserX = atas ? d * P : 0; for(let i = -5; i < 9; i++){ const x = 26 + i * P + geserX, yy = y + (atas ? -celah / 2 : celah / 2); if(x < -24 || x > 384) continue; if(b === 2){ const na = (i + j) % 2 === 0; o += bola(x, yy, na ? 14 : 20, na ? 'Na' : 'Cl', na ? '+' : '−'); } else { const timah = b === 1 && [[0, 1], [4, 0], [2, 2], [6, 3], [-3, 0], [7, 1], [-1, 2], [5, 2]].some(([p, q]) => p === i && q === j); o += bola(x, yy, timah ? 20.5 : 16.5, timah ? '#aeb8c8' : '#c8733a', '+'); } } });
+      ionnya.innerHTML = o; laut.style.display = b === 2 ? 'none' : ''; panahnya.innerHTML = f ? panahTepi(6, 61 - celah / 2, 22 + f * .6, 61 - celah / 2, b === 2 && pecah ? M : H, 6) : ''; angka(pecah ? 'terlepas' : desimal(d, 1) + ' atom', pecah ? 'pecah' : 'utuh');
+      kata(b === 2 ? pecah ? '<b>Pecah!</b> Ion yang sejenis berhadapan dan saling tolak.' : f ? 'Garam masih bertahan. Dorong sedikit lagi.' : 'Garam tidak punya elektron bebas. Dorong lapisan atasnya.' : !f ? b ? 'Atom timah lebih besar daripada tembaga. Dorong lapisan atasnya.' : 'Dorong lapisan atasnya, dan perhatikan elektronnya.' : b ? `Atom timah mengganjal. Dorongan ${f}% hanya menggeser ${desimal(d, 1)} atom.` : `Bergeser ${desimal(d, 1)} atom dan tidak pecah. Elektronnya tetap menahan kedua lapisan.`, pecah ? 'no' : f === 100 ? 'ok' : ''); lapor(isi, {b, d, f, pecah});
+    }
+    tandai(0); segar(); hidup(s, w => { laut.innerHTML = b === 2 ? '' : [...Array(26)].map((_, i) => { const x = (acak(i) * 392 + w * 16 * (acak(i + 50) - .5) + 3920) % 392 - 16 + 9 * Math.sin(w * (1.3 + acak(i + 9)) + i * 2), y = 18 + acak(i + 31) * 170 + 9 * Math.cos(w * (1.1 + acak(i + 70)) + i); return elektron(x, y, D, 4.6); }).join(''); });
+  });
+  misi('tempa', {tembaga: k => k.b === 0 && k.d >= 3, perunggu: k => k.b === 1 && k.f === 100, garam: k => k.b === 2 && k.pecah});
+
+  /* ---------- 9b. elektron mengalir di kawat; hambatannya naik 0,4% setiap derajat, seperti tembaga ---------- */
+  buat('arus', isi => {
+    const s = bidang(isi, 214, 'Kawat logam berisi ion positif dan elektron, disambung ke lampu dan baterai'), k = kendali(isi), v = geser(k, 'Tegangan', [0, 3, .5, 0], x => tulis(x, 1) + ' V', segar), suhu = geser(k, 'Suhu kawat', [20, 520, 50, 20], x => x + ' °C', segar), angka = hasil(isi, ['Arus (A)', 'Lampu']), kata = kabar(isi); s.innerHTML = '<g></g><g></g>'; const [diam, gerak] = s.children; let I = 0, pernah = 9, lalu = 0; const X = [...Array(15)].map((_, i) => acak(i) * 222);
+    const kawat = 'var(--muted)';
+    function segar(){
+      I = v.v / (1 + .004 * (suhu.v - 20)); const terang = I >= 1.6, nyala = I >= .4; if(terang && suhu.v <= 70) pernah = Math.min(pernah, v.v);
+      diam.innerHTML = `<path d="M18 94H8V188H164M196 188H350V94H336M252 94H292" fill="none" stroke="${kawat}" stroke-width="3.5"/><path d="M170 180V196M190 172V204" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/>` + kecil(158, 180, '−', 'end') + kecil(204, 180, '+', 'start') + `<rect x="18" y="38" width="234" height="112" rx="18" fill="#c8733a" fill-opacity=".2" stroke="#c8733a" stroke-width="2"/>`
+        + (nyala ? `<circle cx="314" cy="86" r="${r1(28 + 7 * I)}" fill="#ffc93a" fill-opacity="${r1(Math.min(.55, .12 + I * .15) * 100) / 100}"/>` : '') + `<circle cx="314" cy="86" r="22" fill="${nyala ? '#ffe08a' : 'var(--surface)'}" stroke="var(--ink)" stroke-width="2.4"/><path d="M302 104V94L308 80L314 92L320 80L326 94V104" fill="none" stroke="${nyala ? '#c46a00' : 'var(--muted)'}" stroke-width="2.4" stroke-linejoin="round"/><rect x="301" y="106" width="26" height="14" rx="4" fill="var(--muted)"/>`;
+      angka(tulis(I, 1), terang ? 'terang' : nyala ? 'redup' : 'padam'); const redup = !terang && v.v >= pernah;
+      kata(!v.v ? 'Tanpa tegangan, elektronnya bergerak ke segala arah. Tidak ada arus.' : redup ? 'Ionnya bergetar lebih kuat dan menghalangi elektron. Arusnya mengecil.' : terang ? 'Elektronnya mengalir ke satu arah. Ionnya tetap di tempat.' : 'Elektronnya mulai mengalir. Tambah tegangannya.', terang ? 'ok' : redup ? 'no' : ''); lapor(isi, {terang, redup}); gambarGerak(lalu);
+    }
+    function gambarGerak(w){
+      const dt = batas(w - lalu, 0, .1); lalu = w; const g = .6 + (suhu.v - 20) / 500 * 4.4; let o = ''; for(let j = 0; j < 3; j++) for(let i = 0; i < 6; i++) o += bola(40 + i * 38 + g * Math.sin(w * 19 + i * 5 + j * 3), 60 + j * 34 + g * Math.cos(w * 23 + i * 3 + j * 7), 11.5, '#c8733a', '+');
+      gerak.innerHTML = o + X.map((x, i) => { X[i] = (x + dt * I * 34) % 222; return elektron(24 + X[i] + 5 * Math.sin(w * 3 + i), 48 + acak(i + 40) * 92 + 6 * Math.cos(w * 3.4 + i * 2), D, 4.6); }).join('');
+    }
+    segar(); hidup(s, gambarGerak);
+  });
+  misi('arus', {nyala: k => k.terang, redup: k => k.redup});
 })();

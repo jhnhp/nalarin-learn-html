@@ -100,15 +100,15 @@ Pembahasan: Keempat elektron valensi karbon di metana habis untuk mengikat hidro
 :::
 
 :::cek
-Ion $\mathrm{BF_4^-}$ terbentuk dari $\mathrm{BF_3}$ dan $\mathrm{F^-}$. Pasangan elektron untuk ikatan barunya berasal dari …
+Dua molekul $\mathrm{AlCl_3}$ bisa saling menempel, karena aluminium di sana baru dikelilingi 6 elektron. Yang menyumbangkan pasangan elektron adalah …
 
-- [x] ion fluorida
-- [ ] boron
-- [ ] ketiga fluorin di $\mathrm{BF_3}$
-- [ ] boron dan ion fluorida, masing-masing satu elektron
+- [x] klorin, karena masih punya pasangan bebas
+- [ ] klorin, karena bermuatan positif
+- [ ] aluminium, karena punya tempat kosong
+- [ ] aluminium, karena atomnya paling besar
 
 Petunjuk: Siapa yang punya pasangan bebas, dan siapa yang punya tempat kosong?
-Pembahasan: Boron baru dikelilingi 6 elektron, jadi ia punya tempat kosong. Ion fluorida punya 4 pasangan bebas dan menyumbangkan satu.
+Pembahasan: Setiap klorin masih punya 3 pasangan bebas. Satu pasang disumbangkan ke aluminium di molekul sebelah, sehingga aluminium itu menjadi oktet.
 :::
 
 :::cek
