@@ -177,3 +177,116 @@ def k11t_pupuk():
     with Kumpul() as t: [pipa([(0, 0, .1), (.1 * cos(q), .1 * sin(q), .6), (.55 * cos(q), .55 * sin(q), 1.0 + .2 * (i % 2)), (1.0 * cos(q), 1.0 * sin(q), .75 + .3 * (i % 2))], .05, mat('padi muda', '#6fb04e', .5, sss=.2), ujung=lambda v: 1.4 - 1.2 * v) for i, q in enumerate([2 * pi * i / 13 for i in range(13)])]; bubut([(0, 0), (.5, 0), (.66, .62), (.6, .62), (0, .5)], mat('pot padi', '#c86f43', .8), (0, 0, -.45))
     induk(t.isi, (1.3, -2.5, .45), (0, 0, 0), 1.05)
     lembar(lambda u, v: (-90 + 180 * u, 30 + 120 * v, -.3 + .1 * noise.noise(Vector((u * 80, v * 60, 1)))), 160, 120, mat('laut pabrik', '#3f93b8', .2, lapis=.5)); langit([(-1, '#c9c4b6'), (-.03, '#eef4f8'), (.12, '#b5dbf6'), (1, '#4f97dd')], .75); matahari((.5, .6, -.72), 3.2, '#ffeccb', 2); kamera((.3, -18.6, 5.8), (.8, 0, 3.6), 35); return dict(terang=.05)
+
+# ---------- pelajaran 6: kalorimeter sederhana ----------
+def _busa(): return mat('styrofoam', '#f7f6f0', .8, sss=.12, benjol=.22, frek=42, jarak=.03)
+def k11t_mi():
+    """Mi panas di gelas styrofoam yang baru diseduh, dan segelas teh panas di gelas kaca."""
+    a = random.Random(6); x = -2.5; R = 1.78; H = 3.7; r_ = lambda z: 1.22 + (R - 1.22) * z / H
+    bubut([(0, 0), (1.18, 0), (1.22, .06), (R, H - .12), (R + .16, H - .06), (R + .17, H + .06), (R + .06, H + .12), (R - .12, H + .04), (r_(H - .4) - .2, H - .4), (0, H - .5)], _busa(), (x, 0, 0), seg=128)
+    for z0, z1, w in ((.72, 2.55, '#e0503a'), (2.55, 2.78, '#f3c23c'), (.5, .72, '#f3c23c')): bubut([(r_(z0) + .012, z0), (r_(z1) + .012, z1)], mat('cetak gelas' + w, w, .6), (x, 0, 0), seg=128, tutup=False)
+    tulis('MI', 1.0, (x, -r_(1.6) - .06, 1.64), '#fff8e8', (pi / 2 - .15, 0, 0), .02); silinder(R - .22, .03, (x, 0, H - .42), mat('kuah mi', '#d9892f', .12, lapis=1), .005, seg=96)
+    m = mat('untai mi', '#f2cd72', .35, sss=.2, lapis=.5)
+    for i in range(46):   # untaian mi keriting
+        q, r = a.uniform(0, 2 * pi), 1.18 * math.sqrt(a.random()); u, v = x + r * cos(q), r * sin(q); w = a.uniform(0, 2 * pi); P = []
+        for k in range(26):
+            t = k * .13; p = Vector((u + (t - 1.7) * cos(w) + .11 * sin(k * 1.25) * -sin(w), v + (t - 1.7) * sin(w) + .11 * sin(k * 1.25) * cos(w), 0)); d = Vector((p.x - x, p.y)).length
+            if d < 1.42: P.append((p.x, p.y, H - .3 + .62 * (1 - (d / 1.5) ** 2) * (.55 + .45 * i / 45) + a.uniform(-.03, .05) + .05 * cos(k * 1.25)))
+        if len(P) > 4: pipa(P, .062, m, sisi=3)
+    # telur, cabai, daun bawang
+    bola(.52, (x + .55, -.62, H + .2), mat('putih telur', '#fffaf0', .3, sss=.3, lapis=.4), (1, 1.2, .62), rot=(.5, .1, .5)); bola(.3, (x + .53, -.86, H + .34), mat('kuning telur', '#f59a1f', .3, sss=.3, lapis=.5), (1, 1, .6), rot=(.5, 0, .5))
+    for i in range(22): q, r = a.uniform(0, 2 * pi), 1.2 * math.sqrt(a.random()); cincin_datar(x + r * cos(q), r * sin(q), H - .2 + .62 * (1 - (r / 1.5) ** 2), a.uniform(.07, .12), mat('daun bawang' + str(i % 2), ('#4f9b3e', '#8cc46a')[i % 2], .5), .028)
+    for i in range(9): q, r = i * 2.4, .45 + .09 * i; bola(.085, (x + r * cos(q), r * sin(q), H - .16 + .62 * (1 - (r / 1.5) ** 2)), mat('cabai mi', '#d9302c', .3, lapis=.6), (1.9, .8, .5), 16, (0, 0, q))
+    [kepulan(x + d, .1, H + .3, 3.2, .42, '#ffffff', 10, (.16, 0), .22, b) for d, b in ((-.6, 3), (.55, 7))]
+    # tutup kertas yang dibuka dan garpu
+    with Kumpul() as g: silinder(R + .12, .025, (0, 0, 0), mat('tutup kertas', '#dfe3ea', .3, logam=.5), .005, seg=96); silinder(R + .1, .02, (0, 0, .026), mat('kertas tutup', '#e0503a', .55), .005, seg=96); silinder(R * .62, .02, (0, 0, .045), mat('kertas tutup b', '#fff3d8', .55), .005, seg=96)
+    induk(g.isi, (x - 3.3, .9, .75), (.12, -1.12, .2)); p = mat('garpu plastik', '#fdfdfb', .3, lapis=.6, sss=.2)
+    with Kumpul() as g: antara((0, 0, 0), (2.6, 0, 0), .085, p, .06); kubus((.62, .5, .07), (2.85, 0, 0), p, .03); [antara((3.1, d, 0), (3.85, d * .92, .05), .045, p, .02) for d in (-.19, -.065, .065, .19)]
+    induk(g.isi, (x + .4, -2.75, .1), (0, 0, .1))
+    # teh panas di gelas kaca
+    y = 3.35; wadah(1.02, 2.9, .075, kaca_jernih('kaca teh', '#a8cbd6', .6), (y, .2, 0), dasar=.2, bulat=.14); silinder(.93, 2.05, (y, .2, .21), mat('teh panas', '#b5561c', .06, lapis=1, alfa=.82), .05, seg=72); [kepulan(y, .2, 2.7, 2.5, .3, '#ffffff', 9, (.14, 0), .2, 5)]
+    antara((y + .95, .2, 2.2), (y + 1.1, .2, 2.2), .1, kaca_jernih('kaca teh', '#a8cbd6', .6)); pipa([(y + 1.0, .2, 2.35), (y + 1.65, .2, 2.4), (y + 1.75, .2, 1.45), (y + 1.55, .2, .75), (y + 1.0, .2, .8)], .12, kaca_jernih('kaca pegangan', '#8fb9c6', .7))
+    _meja('meja mi', '#d2a570', '#a97a46'); _dinding_ubin(6.6, '#bcd8d2', 11, 7); langit([(-1, '#d9c7ad'), (0, '#fff6e8'), (1, '#eaf4ff')], .55); matahari((-.6, .55, -.6), 2.2, '#ffe6bd', 3); lampu((-7, -7, 9), 700, 4.5, '#fff1da', (0, 0, 2)); lampu((8, -4, 6), 300, 5, '#dfeaff', (0, 0, 2)); kamera((-.1, -15.6, 6.7), (-.1, 0, 2.45), 40); return dict(terang=.05)
+def k11t_styro():
+    """Gelas styrofoam terbelah, 110 x 120. Dalamnya: dasar y 112 selebar x 27-83, mulut y 3 selebar x 18-92."""
+    _kulit([(3.05, -5.7), (3.3, -5.5), (4.25, 5.1), (4.7, 5.25), (4.7, 5.7)], [(2.7, -5.2), (2.8, -5.1), (3.7, 5.7)], 3.0, _busa()); return _gambar_alat(12, kuat=3)
+def k11t_styro_ganda():
+    """Dua gelas styrofoam bertumpuk dan bertutup, terbelah, 130 x 140. Dalamnya: dasar y 126 selebar x 37-93, mulut y 26 selebar x 28-102.
+    Tutupnya di y 16-26, berlubang di x 45-51 (termometer) dan x 81-87 (pengaduk)."""
+    b = _busa(); _kulit([(3.75, -6.8), (4.0, -6.6), (5.0, 3.6), (5.4, 3.7), (5.4, 4.1)], [(3.4, -6.35), (3.5, -6.25), (4.42, 4.1)], 3.4, b); c = mat('styrofoam dalam', '#fdfcf7', .8, sss=.12, benjol=.22, frek=42, jarak=.03)
+    _kulit([(3.05, -6.05), (3.3, -5.9), (4.22, 4.15), (4.9, 4.2), (4.9, 4.45)], [(2.7, -5.6), (2.8, -5.5), (3.7, 4.45)], 3.0, c)
+    for u, v in ((-5.6, -2.0), (-1.4, 1.6), (2.2, 5.6)): kubus((v - u, 3.4, .95), ((u + v) / 2, 0, 4.9), b, .1)
+    return _gambar_alat(14, kuat=3)
+
+# ---------- pelajaran 7: dari suhu ke entalpi per mol ----------
+def _botol_reagen(x, y, tutup, nama, molar, putar=0, h=2.9, r=.82):
+    """Botol plastik putih berisi larutan, dengan label dan tanda korosif."""
+    with Kumpul() as botol:
+        p = mat('botol reagen', '#eef1f4', .35, sss=.25, lapis=.3); bubut([(0, 0), (r * .94, 0), (r, .08), (r, h * .7), (r * .86, h * .8), (r * .42, h * .88), (r * .42, h), (0, h)], p); bubut([(0, h * .9), (r * .52, h * .9), (r * .54, h * .92), (r * .54, h * 1.1), (r * .5, h * 1.13), (0, h * 1.13)], mat('tutup reagen' + tutup, tutup, .45, benjol=.4, frek=40))
+        q = 1.0; lembar(lambda u, v: ((r + .012) * sin(-q + 2 * q * u), -(r + .012) * cos(-q + 2 * q * u), h * .1 + h * .5 * v), 30, 2, mat('label reagen', '#ffffff', .6)); tulis(nama, .46, (0, -r - .04, h * .49), '#1f2430'); tulis(molar, .3, (0, -r - .04, h * .365), '#4a5262'); i = mat('isi tanda', '#1f2430', .6)
+        with Kumpul() as g: kubus((.46, .02, .46), (0, 0, 0), mat('tepi tanda', '#d9302c', .5), .01); kubus((.36, .03, .36), (0, 0, 0), mat('dalam tanda', '#ffffff', .5), .01)
+        induk(g.isi, (0, -r - .03, h * .21), (0, pi / 4, 0)); kubus((.24, .02, .05), (0, -r - .06, h * .18), i, .01); [antara((s_ * .09, -r - .06, h * .26), (s_ * .02, -r - .06, h * .2), .02, i) for s_ in (-1, 1)]
+    return induk(botol.isi, (x, y, 0), (0, 0, putar))
+def k11t_bilas():
+    """Bak cuci laboratorium dengan keran yang mengalir deras, botol asam dan basa, kacamata pelindung, dan pewaktu 15 menit."""
+    a = random.Random(7); t = mat('meja lab gelap', '#4a5568', .4, lapis=.35); w = mat('keramik bak', '#f6f8f9', .15, lapis=.9); X, Y, z = 2.35, 1.75, -1.75; x = -.2
+    for u, p in (((14, 12, .4), (x - X - 7, 1.2, -.2)), ((14, 12, .4), (x + X + 7, 1.2, -.2)), ((2 * X, 6, .4), (x, Y + 3 + .1, -.2)), ((2 * X, 4, .4), (x, -Y - 2, -.2))): kubus(u, p, t, 0)
+    for u, p in (((.22, 2 * Y + .4, 1.95), (x - X, 0, z + .95)), ((.22, 2 * Y + .4, 1.95), (x + X, 0, z + .95)), ((2 * X + .2, .22, 1.95), (x, Y, z + .95)), ((2 * X + .2, .22, 1.95), (x, -Y, z + .95)), ((2 * X, 2 * Y, .2), (x, 0, z))): kubus(u, p, w, .08)
+    pipa([(x - X, -Y, .06), (x + X, -Y, .06), (x + X, Y, .06), (x - X, Y, .06)], .1, w, siklik=True, jenis='POLY'); air = mat('air keran', '#c7e8f7', .02, lapis=1, alfa=.55); lembar(lambda u, v: (x - X + .1 + (2 * X - .2) * u, -Y + .1 + (2 * Y - .2) * v, z + .42 + .055 * sin(16 * math.hypot(u - .5, (v - .5) * .75)) * math.exp(-3.2 * math.hypot(u - .5, v - .5)) + .02 * noise.noise(Vector((u * 9, v * 9, 1)))), 90, 70, mat('air bak', '#9fd6ec', .04, lapis=1, alfa=.7))
+    k = _baja('#dfe4ec', .08); silinder(.42, .16, (x, 2.55, 0), k, .05); antara((x, 2.55, 0), (x, 2.55, 2.3), .2, k); pipa([(x, 2.55, 2.2), (x, 2.55, 3.8), (x, 1.9, 4.45), (x, .7, 4.35), (x, .05, 3.9), (x, 0, 3.2)], .19, k); silinder(.24, .3, (x, 0, 2.95), k, .05); antara((x + .15, 2.55, 1.2), (x + 1.0, 2.35, 1.5), .1, k); bola(.17, (x + 1.05, 2.34, 1.52), mat('gagang air', '#2f6fd8', .35, lapis=.6))
+    lembar(lambda u, v: (x + (.19 + .035 * sin(9 * v) + .02 * sin(4 * pi * u + 13 * v)) * cos(2 * pi * u), (.19 + .035 * sin(9 * v)) * sin(2 * pi * u), 2.98 - (2.98 - z - .42) * v), 40, 60, air); [bola(a.uniform(.03, .085), (x + a.gauss(0, .5), a.gauss(0, .45), z + .5 + abs(a.gauss(0, .28))), mat('percik air', '#e6f6fd', .03, lapis=1, alfa=.7), seg=14) for _ in range(70)]
+    _botol_reagen(-6.1, .7, '#d9493a', 'HCl', '6 M', .42); _botol_reagen(-4.1, 1.3, '#2f6fd8', 'NaOH', '6 M', .3); _termo_digital(4.35, 1.6, 0, '15:00', '#f3b52f', skala=1.05, rot=-.12)
+    # kacamata pelindung
+    with Kumpul() as g:
+        b = mat('bingkai kacamata', '#2f6fd8', .35, lapis=.5); L = lambda s: [(s * (.12 + .5 * (1 + cos(q)) * .98), 0, .46 + .4 * sin(q)) for q in [2 * pi * i / 22 for i in range(22)]]
+        [pipa(L(s), .075, b, siklik=True) for s in (-1, 1)]; [bubut([(0, 0), (.48, .02), (.48, .05), (0, .03)], mat('lensa', '#d5ecf5', .03, lapis=1, alfa=.35), (s * .61, .02, .46), rot=(pi / 2, 0, 0)).__setattr__('scale', (1.0, .82, 1)) for s in (-1, 1)]; pipa([(-.16, 0, .55), (0, -.03, .62), (.16, 0, .55)], .07, b); [pipa([(s * 1.1, 0, .5), (s * 1.3, .25, .5), (s * 1.28, 1.0, .46), (s * 1.18, 1.75, .3)], .06, b) for s in (-1, 1)]
+    induk(g.isi, (4.75, -2.0, .02), (0, 0, -.25), 1.1)
+    _dinding_ubin(5.4, '#c4dbe6', 11, 7); langit([(-1, '#c9d3dc'), (0, '#ffffff'), (1, '#f1f7ff')], .6); lampu((-7, -7, 10), 900, 5, '#fff3df', (0, 0, 0)); lampu((8, -5, 7), 380, 5, '#dbe8ff', (0, 0, 0)); lampu((0, -3, 9), 260, 3, '#ffffff', (x, 0, -1)); kamera((-.35, -13.4, 7.6), (-.35, .3, 1.25), 37.5); return dict(terang=.08)
+
+# ---------- pelajaran 8: kalorimeter bom ----------
+def _kerupuk(r=1.25, benih=1, w='#fbf3df', tebal=.075, n=30):
+    """Kerupuk putih bulat dari untaian yang melingkar-lingkar; bidangnya mendatar di sekitar (0, 0, 0)."""
+    a = random.Random(benih); m = mat('kerupuk' + w, w, .7, sss=.2, benjol=.3, frek=26); isi = []
+    for i in range(n):
+        q, d = i * 2.4, r * .72 * math.sqrt((i + .5) / n); u, v, c = d * cos(q), d * sin(q), r * a.uniform(.24, .4); z = a.uniform(-.1, .16)
+        isi.append(pipa([(u + c * cos(t) * (1 + .18 * sin(3 * t + i)), v + c * sin(t) * (1 + .18 * cos(2 * t + i)), z + .07 * sin(2 * t + i)) for t in [2 * pi * k / 14 for k in range(14)]], tebal, m, siklik=True, sisi=3))
+    isi.append(pipa([(r * cos(t) * (1 + .035 * sin(7 * t)), r * sin(t) * (1 + .035 * cos(6 * t)), .05 * sin(5 * t)) for t in [2 * pi * k / 40 for k in range(40)]], tebal * 1.15, m, siklik=True, sisi=3)); return isi
+def k11t_kerupuk():
+    """Kerupuk dijepit penjepit besi dan terbakar di atas cawan; di belakangnya ada kaleng kerupuk dan kemasan camilan dengan tabel gizi."""
+    a = random.Random(9); x, z = -2.1, 3.15
+    with Kumpul() as g: _kerupuk(1.25, 3)
+    induk(g.isi, (x, -.2, z), (1.22, 0, .1)); s = _baja('#aab2bf', .3); [pipa([(x - 1.0, -.2 + d * .16, z + .05), (x - 2.0, -.2 + d * .3, z - .02), (x - 4.4, -.2 + d * .12, z - .55), (x - 6.6, -.2 + d * .42, z - 1.05)], .085, s) for d in (-1, 1)]; silinder(.16, .36, (x - 4.4, -.05, z - .72), s, .04, (pi / 2, 0, 0))
+    hangus = mat('hangus', '#241a16', .9, benjol=.7, frek=16)
+    with Kumpul() as g: _kerupuk(.62, 5, '#2b1d17', .08, 12)
+    induk(g.isi, (x + .55, -.27, z + .62), (1.22, 0, .1))
+    luar, tengah, dalam = nyala_bahan('kerupuk luar', '#ff7a08', 2.3, .3, 1.5), nyala_bahan('kerupuk tengah', '#ffa90e', 3.6, .42, 1.3), nyala_bahan('kerupuk dalam', '#ffe07a', 5.5, .7, 1.1)
+    lidah = lambda t, r: [(r * 2.05 * (u ** .6) * (1 - u) ** .95, t * u) for u in [i / 22 for i in range(23)]]
+    for dx, t, r, m in ((-.1, 1.9, .42, luar), (.42, 2.7, .55, luar), (.9, 2.1, .42, luar), (.1, 1.5, .3, tengah), (.48, 2.1, .4, tengah), (.85, 1.55, .3, tengah), (.45, 1.35, .26, dalam), (.75, 1.0, .18, dalam)): bubut(lidah(t, r), m, (x + dx, -.3 - .05 * (m is dalam), z + .45), seg=36, sudut=0, rot=(0, a.uniform(-.08, .1), 0)).visible_shadow = False
+    titik((x + .5, -.9, z + 1.5), 260, '#ff9a42', .35); kepulan(x + .6, 0, z + 2.6, 2.4, .3, '#8b8580', 9, (.3, 0), .22, 4)
+    bubut([(0, .1), (.9, .1), (1.7, .5), (1.78, .62), (1.66, .62), (.85, .22), (0, .22)], mat('cawan', '#f5f2ea', .2, lapis=.8), (x + .4, -.2, 0)); [bola(a.uniform(.03, .09), (x + .4 + a.gauss(0, .4), -.2 + a.gauss(0, .35), .27), hangus, (1, 1, .5), 12) for _ in range(40)]
+    # kaleng kerupuk berjendela kaca
+    X, Y = 3.35, 2.1; c = mat('cat kaleng', '#2f8f9f', .35, lapis=.5, logam=.2); H = 4.5; [kubus((.16, 3.2, H), (X + d * 1.62, Y, H / 2), c, .05) for d in (-1, 1)]; kubus((3.3, .16, H), (X, Y + 1.55, H / 2), c, .05); kubus((3.4, 3.3, .16), (X, Y, .08), c, .05); [kubus((3.3, .14, h), (X, Y - 1.55, q), c, 0) for h, q in ((.75, .38), (.75, H - .38))]; [kubus((.42, .14, H - 1.5), (X + d * 1.44, Y - 1.55, H / 2), c, 0) for d in (-1, 1)]
+    kubus((3.4, 3.3, .16), (X, Y, H + .02), c, .05); silinder(1.2, .3, (X, Y, H + .1), mat('tutup kaleng', '#f3c23c', .35, lapis=.5), .08); bola(.2, (X, Y, H + .5), mat('tutup kaleng', '#f3c23c', .35, lapis=.5)); kubus((2.5, .04, 3.0), (X, Y - 1.5, H / 2), mat('kaca kaleng', '#dff0f4', .03, lapis=1, alfa=.18), 0)
+    for i in range(14):
+        with Kumpul() as g: _kerupuk(.86, 20 + i, ('#fbf3df', '#fff8e8', '#f6e8c6')[i % 3], .06, 15)
+        induk(g.isi, (X - .62 + .62 * (i % 3) + a.uniform(-.06, .06), Y - .85 + .5 * (i % 2), .75 + .23 * i), (1.15 + a.uniform(-.35, .3), a.uniform(-.3, .3), a.uniform(-.5, .5)))
+    titik((X, Y - 1.0, H - .5), 26, '#fff0d0', .4)
+    # kemasan camilan dan tabel gizinya
+    with Kumpul() as g:
+        m = mat('kemasan camilan', '#e0503a', .3, lapis=.7); lembar(lambda u, v: (-1.15 + 2.3 * u, -.34 * (max(0, 1 - (2 * u - 1) ** 4) * max(0, 1 - (2 * v - 1) ** 4)) ** .5, 3.2 * v), 40, 50, m); lembar(lambda u, v: (-1.15 + 2.3 * u, .34 * (max(0, 1 - (2 * u - 1) ** 4) * max(0, 1 - (2 * v - 1) ** 4)) ** .5, 3.2 * v), 40, 50, m); [kubus((2.3, .05, .16), (0, 0, q), mat('segel kemasan', '#c63f2c', .3, lapis=.7, benjol=.5, frek=30), .01) for q in (.06, 3.14)]
+        kubus((1.72, .03, 2.1), (0, -.36, 1.62), mat('tabel gizi', '#ffffff', .6), .02); tulis('INFORMASI NILAI GIZI', .125, (0, -.385, 2.52), '#1f2430'); kubus((1.56, .02, .035), (0, -.38, 2.4), mat('garis gizi', '#1f2430', .6), 0); tulis('Energi total', .13, (-.74, -.385, 2.2), '#1f2430', rata='LEFT'); tulis('150 kkal', .2, (.76, -.385, 2.18), '#d9302c', rata='RIGHT')
+        for i, (n, v) in enumerate((('Lemak total', '8 g'), ('Protein', '2 g'), ('Karbohidrat', '18 g'), ('Garam', '120 mg'))): q = 1.86 - .29 * i; kubus((1.56, .02, .012), (0, -.38, q + .16), mat('garis gizi', '#1f2430', .6), 0); tulis(n, .13, (-.74, -.385, q), '#1f2430', rata='LEFT'); tulis(v, .13, (.76, -.385, q), '#1f2430', rata='RIGHT')
+    induk(g.isi, (6.55, -.7, .02), (-.1, 0, -.12), 1.12)
+    _meja('meja kerupuk', '#b98352', '#8a5a34'); layar('#5f6f86', 60, 11, 24, 4, -.3, mat('dinding kerupuk', '#6d7f97', .95)); langit([(-1, '#a98d70'), (0, '#e6e9f0'), (1, '#cfdcf0')], .4); lampu((-6, -8, 9), 720, 4, '#fff0dc', (0, 0, 2)); lampu((9, -6, 7), 460, 4.5, '#e3ecff', (3, 0, 2)); kamera((.75, -16.8, 5.4), (.75, 0, 2.85), 38); return dict(terang=.08)
+def k11t_bom():
+    """Kalorimeter bom terbelah, 170 x 170. Air mengisi bak x 27-143, y 38-151; bom bajanya x 55-115, y 66-139 dengan ruang gas x 62-108, y 74-132;
+    cawan contohnya di (85, 122); lubang termometer di x 124-130 dan pengaduk di x 36."""
+    b, s, d = mat('selubung bom', '#2f6fb5', .4, lapis=.5), _baja('#d3d9e2', .22), _baja('#98a2b2', .3)
+    _kulit([(7.7, -8.1), (8.0, -7.8), (8.0, 5.4)], [(6.35, -7.0), (6.5, -6.85), (6.5, 5.4)], 3.4, b); _kulit([(6.0, -6.8), (6.2, -6.6), (6.2, 5.0)], [(5.75, -6.6), (5.85, -6.5), (5.85, 5.0)], 3.2, s)
+    for u, v in ((-8.2, -5.3), (-4.5, 3.8), (4.6, 8.2)): kubus((v - u, 3.6, .8), ((u + v) / 2, 0, 5.78), b, .12)   # tutup luar
+    _kulit([(2.8, -5.4), (3.0, -5.15), (3.0, 1.0)], [(2.15, -4.75), (2.3, -4.6), (2.3, 1.0)], 3.0, d); kubus((6.7, 3.2, .9), (0, 0, 1.4), d, .16); [kubus((.5, 3.3, .5), (q, 0, 2.0), s, .1) for q in (-2.6, 2.6)]; kubus((1.0, 1.2, .8), (0, 0, 2.2), s, .1)   # bom dan tutupnya
+    k = mat('kawat pemicu', '#c9772f', .3, logam=1)
+    for q in (-1, 1): antara((q * 1.15, -.9, 7.6), (q * 1.15, -.9, -2.9), .11, k); silinder(.24, .55, (q * 1.15, -.9, 7.0), mat('kutub' + str(q), ('#1d2430', '#d9302c')[q > 0], .4), .05)
+    pipa([(-1.15, -.95, -2.8), (-.55, -.95, -3.0), (-.2, -.95, -3.25), (0, -.95, -3.05), (.2, -.95, -3.25), (.55, -.95, -3.0), (1.15, -.95, -2.8)], .05, k); bubut([(0, -4.35), (.7, -4.35), (.95, -3.7), (.85, -3.7), (.62, -4.2), (0, -4.2)], s, (0, -.6, 0)); bola(.6, (0, -.6, -3.72), mat('contoh makanan', '#e2b45a', .7, benjol=.5, frek=14), (1.1, 1, .62), goyang=.12)
+    [antara((q * 1.6, 0, -5.4), (q * 1.9, 0, -6.55), .16, s) for q in (-1, 1)]; antara((-4.9, -.4, 7.8), (-4.9, -.4, -4.6), .12, s); [kubus((1.1, .5, .1), (-4.9 + q * .5, -.4, -4.6), s, .04, (0, q * .35, 0)) for q in (-1, 1)]   # kaki dan pengaduk
+    return _gambar_alat(17)

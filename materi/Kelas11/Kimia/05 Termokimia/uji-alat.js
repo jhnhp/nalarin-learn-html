@@ -15,4 +15,7 @@ module.exports = {
   'persamaan-termokimia-dan-kondisi-standar': {
     persamaan: `const pilih = async (a, b) => { $$('.segmen')[a].children[b].click(); await tunggu(700); }; await pilih(0, 0); await harap('−46 kJ', 'separuh'); await pilih(0, 3); await harap('−276 kJ', 'besar'); await pilih(0, 2); await pilih(1, 1); await harap('+184 kJ', 'balik');`,
   },
+  'kalorimetri-perhitungan-entalpi': {
+    kalorimeter: `const coba = async (w, m) => { $$('.segmen')[0].children[w].click(); geser(0, m); tombol('Mulai'); await tunggu(3800); }; await coba(0, 100); await harap('4.536 J', 'luput'); await coba(2, 200); await harap('5.880 J', 'tepat'); await coba(1, 50); await harap('× 24,5', 'panas');`,
+  },
 };

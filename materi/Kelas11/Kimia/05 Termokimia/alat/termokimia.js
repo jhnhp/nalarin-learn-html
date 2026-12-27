@@ -178,4 +178,40 @@
     tandaKali(1); tandaArah(0); segar();
   });
   misi('persamaan', {separuh: k => !k.balik && k.kali === .5, balik: k => k.balik && k.kali === 2, besar: k => !k.balik && k.kali === 3});
+
+  /* ---------- 6. ke mana kalor reaksinya pergi: tiga wadah ---------- */
+  // badan air yang bentuknya bebas (d = isi atribut d); warnanya mengikuti suhu seperti di alat pelarutan
+  const airPanas = (d, T, awal = 28, rentang = 26) => { const u = batas((T - awal) / rentang, -1, 1), k = Math.min(1, Math.abs(u) * 1.5); return `<path d="${d}" fill="${AIR}" fill-opacity="${(.5 * (1 - k)).toFixed(2)}"/>` + (k ? `<path d="${d}" fill="${u > 0 ? '#f08a5c' : '#3a63d6'}" fill-opacity="${(.5 * k).toFixed(2)}"/>` : ''); };
+  // gelas: [gambar, lebar, tinggi, letak x, letak y, tengah, setengah lebar di dasar, tambahan lebar setiap satuan tinggi, y dasar, x termometer], digambar 1,08 kali
+  const GELAS = {kaca: ['gelas', 110, 120, 25, 99, 55, 41, 0, 112, 78], styro: ['styro', 110, 120, 25, 99, 55, 27.5, .087, 112, 71], ganda: ['styro-ganda', 130, 140, 14, 80, 65, 27.5, .095, 126, 84]};
+  const isiGelas = (j, penuh, T, awal) => { const [, , , X, Y, c, hw, k, dasar] = GELAS[j], h = 18 + 62 * penuh, S = 1.08, q = (a, b) => `${r1(X + S * a)} ${r1(Y + S * b)}`, atas = hw + k * h; return airPanas(`M${q(c - atas, dasar - h)}L${q(c - hw, dasar - 4)}Q${q(c - hw, dasar)} ${q(c - hw + 4, dasar)}L${q(c + hw - 4, dasar)}Q${q(c + hw, dasar)} ${q(c + hw, dasar - 4)}L${q(c + atas, dasar - h)}Z`, T, awal, 13); };
+  const wadahGelas = j => { const [n, w, h, X, Y] = GELAS[j]; return gambar(n, X, Y, 1.08 * w, 1.08 * h); };
+  // termometer digital di atas gelas, kabel dan batangnya masuk ke larutan
+  const ukurSuhu = (j, T, x = 14, y = 2) => { const a = GELAS[j][3] + 1.08 * GELAS[j][9]; return `<path d="M${x + 45} ${y + 57}C${x + 45} ${y + 76} ${r1(a)} ${y + 58} ${r1(a)} ${y + 84}" fill="none" stroke="${SAMAR}" stroke-width="2.6"/><path d="M${r1(a)} ${y + 82}V200" stroke="#5b6374" stroke-width="5" stroke-linecap="round"/><path d="M${r1(a)} ${y + 84}V198" stroke="#dfe4ec" stroke-width="2" stroke-linecap="round"/>` + layarTermo(x, y, T); };
+  buat('kalorimeter', isi => {
+    // reaksinya melepas 6.000 J. C wadah dan kalor yang lolos selama kira-kira 3 menit dinyatakan sebagai J/°C
+    const Q = 6000, T0 = 28, W = [['kaca', 88, 50, 'gelas kaca'], ['styro', 8, 27, 'gelas styrofoam'], ['ganda', 10, 9, 'gelas ganda bertutup']]; let w = 0, t = -1, henti = () => {};
+    const tandaW = segmen(isi, 'Wadah', ['Kaca', 'Styrofoam', 'Ganda + tutup'], i => { w = i; ulang(); }); rapatkan(isi, '8px 9px'); const s = bidang(isi, 240, 'Wadah berisi air dengan termometer, dan batang yang menunjukkan ke mana 6.000 joule kalor reaksi pergi. Angkanya ada di bawah gambar.'); s.style.marginTop = '12px';
+    const m = geser(kendali(isi), 'Massa air', [50, 200, 25, 100], v => v + ' g', ulang); deret(isi, ['Mulai reaksi', mulai, 1], ['Ulangi', ulang]); const kata = kabar(isi);
+    const hitung = () => { const [, C, G] = W[w], dT = Math.round(Q / (4.2 * m.v + C + G) * 10) / 10, air = 4.2 * m.v * dT, wadah = C * dT; return {dT, air, wadah, udara: Math.max(0, Q - air - wadah)}; };
+    function segar(){
+      const j = W[w][0], x = Math.max(0, t), f = t < 0 ? 0 : t >= 3 ? 1 : (1 - Math.exp(-x / .8)) / (1 - Math.exp(-3 / .8)), k = hitung(), T = T0 + k.dT * f, X = 70, Y = 197; let o = isiGelas(j, m.v / 200, T, T0) + lingkaran(X, Y, 15);
+      for(let i = 0; i < 9; i++){ const a = acak(i) * 6.283 + x * 2.2, r = 10.5 * Math.sqrt(acak(i + 60)); o += `<circle cx="${r1(X + r * Math.cos(a))}" cy="${r1(Y + r * Math.sin(a))}" r="2.2" fill="${U}"/>`; }
+      o += wadahGelas(j) + ukurSuhu(j, T); if(t > .3 && t < 3) o += panahKalor(X, Y, 15, .5, [180, 270, 0], 15);
+      if(t > 1){ const l = batas(2 + k.udara / 100, 2.4, 8); o += panahTepi(30, 170, 5, 158, J, l) + panahTepi(139, 170, 164, 158, J, l); }
+      // batang 6.000 J, dari bawah: air, wadah, udara
+      const BX = 200, BY = 226, TIN = 180 / Q; o += `<rect x="${BX}" y="${BY - 180}" width="46" height="180" rx="4" fill="var(--surface-2)" stroke="${J}" stroke-width="1.6" stroke-dasharray="5 4"/>` + teks(BX + 46, 20, 'Kalor reaksi', 'style="text-anchor:end"') + teks(BX + 46, 38, '6.000 J', warna(J, 'text-anchor:end')); let y = BY, ly = BY + 12;
+      for(const [n, v, c] of [['air', k.air, AIR], ['wadah', k.wadah, '#8b93a6'], ['udara', k.udara, J]]){
+        const h = v * f * TIN; y -= h; o += `<rect x="${BX}" y="${r1(y)}" width="46" height="${r1(h)}" fill="${c}"/>`;
+        if(t >= 3){ ly = Math.min(ly - 34, y + h / 2 + (n === 'air' ? 0 : 4)); o += `<path d="M${BX + 46} ${r1(y + h / 2)}L${BX + 56} ${r1(ly - 3)}" stroke="${SAMAR}" stroke-width="1.4"/>` + kecil(BX + 60, ly - 6, n, 'start') + teks(BX + 60, ly + 10, tulis(Math.round(v)) + ' J', 'style="text-anchor:start"'); }
+      }
+      s.innerHTML = o;
+      if(t < 0) kata(`${m.v} g air di ${W[w][3]}. Reaksinya terjadi di dalam <b>lingkaran ungu</b>.`); else if(t < 3) kata('Kalor mengalir dari reaksi ke sekitarnya\u00a0…');
+      else kata(`Dari termometer: ${m.v} × 4,2 × ${tulis(k.dT, 1)} = <b>${tulis(Math.round(k.air))} J</b>. Yang luput dari hitungan ${tulis(Math.round(Q - k.air))} J.`, 'ok');
+    }
+    function mulai(){ henti(); t = 0; henti = gerakkan(3, q => { t = Math.min(q, 2.99); segar(); }, () => { t = 3; segar(); const k = hitung(); lapor(isi, {dT: k.dT, air: k.air}); }); }
+    function ulang(){ henti(); t = -1; segar(); }
+    tandaW(0); segar();
+  });
+  misi('kalorimeter', {luput: k => 6000 - k.air > 1200, tepat: k => k.air > 5700, panas: k => k.dT > 20});
 })();
