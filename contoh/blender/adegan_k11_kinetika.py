@@ -349,3 +349,23 @@ def k11l_iodin():
     induk(g.isi, (1.4, -2.35, 0), (.1, 0, .14)); antara((3.0, -2.9, .12), (4.5, -2.1, .12), .075, mat('pensil lab', '#e0a02e', .5)); antara((4.5, -2.1, .12), (4.72, -1.98, .12), .075, mat('penghapus', '#e07a7a', .7))
     bubut([(0, 0), (.62, 0), (.7, .1), (.7, 1.5), (.3, 1.95), (.28, 2.2), (0, 2.2)], cairan('botol aseton', '#cfe6ee', .5, .04), (-5.9, .5, 0), sudut=40); silinder(.34, .5, (-5.9, .5, 2.15), mat('tutup botol', '#2b303a', .5), .05); bubut([(.712, .4), (.712, 1.25)], mat('etiket', '#fbf7ea', .85), (-5.9, .5, 0), tutup=False); tulis('aseton', .3, (-5.78, -.225, .84), '#22314c')
     _meja('#8fa3a8', '#76898f'); layar('#dfe8ea', 40, 9, 20, 3, -.2, mat('dinding lab', '#d9e4e7', .95)); langit([(-1, '#b9c3c5'), (0, '#eef2f3'), (1, '#ffffff')], .7); lampu((-7, -8, 10), 1050, 3.5, '#fff0d8', (0, 0, 2)); lampu((8, -5, 7), 380, 4, '#d5e6ff', (0, 0, 2)); kamera((-.4, -14.2, 5.6), (-.4, -.2, 1.75), 36); return dict(terang=.03)
+
+# ---------- pelajaran 14: tetapan laju ----------
+def k11l_peroksida():
+    """Botol cokelat hidrogen peroksida di rak kotak obat, dengan kalender meja, stoples kapas, dan plester."""
+    c = mat('kaca cokelat', '#8f4a16', .06, lapis=1, alfa=.6); x = -1.5
+    bubut([(0, .02), (1.18, .02), (1.3, .14), (1.3, 3.0), (1.16, 3.42), (.62, 3.86), (.5, 4.05), (.5, 4.42), (.44, 4.42), (.44, 4.05), (.56, 3.8), (1.08, 3.36), (1.22, 2.98), (1.22, .16), (0, .12)], c, (x, 0, 0), sudut=50); bubut([(0, .14), (1.2, .14), (1.2, 2.7), (0, 2.7)], cairan('isi peroksida', '#a65a20', .55, .03), (x, 0, 0), sudut=40)
+    t = mat('tutup putih', '#f4f2ec', .4, lapis=.4); silinder(.64, .72, (x, 0, 4.18), t, .07); [antara((x + .645 * cos(q), .645 * sin(q), 4.26), (x + .645 * cos(q), .645 * sin(q), 4.82), .022, mat('alur tutup', '#d9d6cc', .5)) for q in [2 * pi * i / 40 for i in range(40)]]
+    bubut([(1.318, .55), (1.318, 2.45)], mat('etiket peroksida', '#fbf8ee', .85), (x, 0, 0), a0=pi * 1.08, a1=pi * 1.92, seg=48, tutup=False); bubut([(1.322, 2.12), (1.322, 2.45)], mat('pita etiket', '#1f7a8c', .7), (x, 0, 0), a0=pi * 1.08, a1=pi * 1.92, seg=48, tutup=False); tulis('H₂O₂', .62, (x, -1.36, 1.62), '#22314c'); tulis('3%', .44, (x, -1.36, .98), '#22314c')
+    kr, m, p = mat('kertas kalender', '#fdfbf5', .85), mat('kepala kalender', '#cf3a2c', .5, lapis=.3), mat('dudukan kalender', '#2f3a52', .5)
+    with Kumpul() as g:
+        kubus((3.5, .08, 2.7), (0, 0, 1.4), kr, .02); kubus((3.5, .1, .62), (0, -.005, 2.45), m, .02); kubus((3.7, .1, .14), (0, .02, .02), p, .02); tulis('SATU TAHUN', .34, (0, -.07, 2.44), '#ffffff')
+        for i in range(12): X, Z = -1.28 + .855 * (i % 4), 1.72 - .58 * (i // 4); kubus((.7, .04, .46), (X, -.05, Z), mat('kotak bulan', '#e8edf4', .8), .04); antara((X - .2, -.085, Z - .13), (X + .2, -.085, Z + .13), .032, m); antara((X - .2, -.085, Z + .13), (X + .2, -.085, Z - .13), .032, m)
+        [pipa([(X, .06 + .11 * cos(q), 2.78 + .11 * sin(q)) for q in [2 * pi * i / 16 for i in range(16)]], .022, mat('spiral', '#8b93a3', .3, logam=1), siklik=True) for X in [-1.5 + .3 * i for i in range(11)]]
+    induk(g.isi, (2.7, .25, .02), (-.2, 0, -.16), 1.12)
+    a = random.Random(5); g_ = kaca_jernih('kaca stoples kapas', '#a9ccd8', .85, .04, 2.0); bubut([(0, .02), (1.05, .02), (1.12, .1), (1.12, 2.0), (1.0, 2.2), (.95, 2.2), (1.05, 1.98), (1.05, .12), (0, .1)], g_, (-5.1, .4, 0), sudut=50); [bola(a.uniform(.3, .38), (-5.1 + d * cos(q), .4 + d * sin(q), .42 + .42 * l), mat('kapas', '#ffffff', .95, sss=.4, benjol=.4, frek=9), goyang=.12, frek=3, seg=28) for l in range(4) for q, d in [(a.uniform(0, 6.3), .62), (a.uniform(0, 6.3), .6), (2.1 + a.uniform(0, 2), .55), (4.2 + a.uniform(0, 2), .6)]]; silinder(1.1, .16, (-5.1, .4, 2.2), mat('tutup stoples', '#c9ced8', .25, logam=1), .05); bola(.17, (-5.1, .4, 2.48), mat('kenop', '#c9ced8', .25, logam=1))
+    with Kumpul() as h: kubus((1.7, .62, .06), (0, 0, .03), mat('plester', '#e3b083', .75), .28, seg=6); kubus((.6, .5, .05), (0, 0, .07), mat('bantalan', '#f6e6d2', .9), .04)
+    induk(h.isi, (.75, -1.7, 0), (0, 0, .35)); kubus((26, 6, .4), (0, 0, -.2), mat('rak putih', '#f3f5f6', .35, lapis=.5), .08)
+    for i in range(-7, 8):
+        for j in range(5): kubus((1.92, .1, 1.92), (2 * i, 3.1, .9 + 2 * j), mat('ubin ' + str((i * 3 + j) % 3), ('#cfe3e1', '#c6dddb', '#d7e8e6')[(i * 3 + j) % 3], .25, lapis=.6), .04)
+    kubus((34, .1, 14), (0, 3.2, 5), mat('nat ubin', '#f4f7f6', .9), 0); langit([(-1, '#c3cccc'), (0, '#eef4f4'), (1, '#ffffff')], .6); lampu((-7, -8, 10), 950, 3.2, '#fff0d8', (0, 0, 2)); lampu((8, -5, 6), 360, 4, '#d5e6ff', (0, 0, 2)); kamera((-.5, -14.6, 4.3), (-.5, 0, 2.15), 36); return dict(terang=.03)

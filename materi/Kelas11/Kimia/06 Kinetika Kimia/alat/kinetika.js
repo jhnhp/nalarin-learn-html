@@ -1,5 +1,5 @@
 /* Alat bab Kinetika Kimia. Bendanya render Blender, adegannya di contoh/blender/adegan_k11_kinetika.py.
-   Pelajaran 1-13: tumbuk, pilah, lintas, ukur, suntik, kotak, silang, sesak, potong, balon, sebaran, adil, tangga, busa, jalan, enzim, konverter, kali, bentuk, banding.
+   Pelajaran 1-14: tumbuk, pilah, lintas, ukur, suntik, kotak, silang, sesak, potong, balon, sebaran, adil, tangga, busa, jalan, enzim, konverter, kali, bentuk, banding, kunci, satuan.
    Warna: biru pereaksi, jingga produk, ungu energi aktivasi, hijau katalis. Warna atom sama di semua bab Kimia 11. */
 (() => {
   const {el, tulis, buat, lapor, misi, bidang, geser, segmen, hasil, gerakkan, panahTepi} = Alat;
@@ -560,4 +560,43 @@
     segar();
   });
   misi('banding', {pasangan: k => k.h === 0, no: k => k.no, hidrogen: k => k.hidrogen});
+  /* ---------- 21. k penguraian H₂O₂ di empat suhu. Data Evonik: susut kurang dari 1% per tahun, dan 2,2 kali tiap 10 °C ---------- */
+  buat('kunci', isi => {
+    const SUHU = [20, 30, 40, 50], K0 = [.01, .022, .048, .106], t3 = v => tulis(+v.toFixed(3), 3), COKELAT = '#8f4d1c';
+    const s = bidang(isi, 236, 'Di kiri: botol cokelat berisi molekul H₂O₂ yang terurai satu per satu. Di kanan: grafik laju terhadap konsentrasi. Setiap suhu punya garis sendiri, dan kemiringannya adalah k.'), g = grafik(136, 30, 178, 160, [0, 10.4, [0, 2, 4, 6, 8, 10]], [0, 1.1, [0, .2, .4, .6, .8, 1]], 'konsentrasi (M)', '', v => desimal(v), v => v ? tulis(v, 1) : '0');
+    const k = kendali(isi), c = geser(k, 'H₂O₂', [1, 10, 1, 4], v => v + ' M', segar), t = geser(k, 'Suhu', [0, 3, 1, 0], i => SUHU[i] + ' °C', segar); deret(isi, ['Ukur laju', ukur, 1], ['↺', () => { D0 = [{}, {}, {}, {}]; segar(); }]); const angka = hasil(isi, ['Laju (M/tahun)', 'k (per tahun)']), kata = kabar(isi); let D0 = [{}, {}, {}, {}];
+    s.innerHTML = '<g></g>' + g.o + kecil(98, 17, 'laju (M per tahun)', 'start') + '<g></g>'; const [botol, titik] = s.querySelectorAll('g'), r = acakan(23), sebar = (i, b) => { let f = 1, v = 0; for(i++; i; i = Math.floor(i / b)){ f /= b; v += f * (i % b); } return v; }, M = [...Array(30)].map((_, i) => [17 + 56 * sebar(i, 2), 98 + 106 * sebar(i, 3), 6.28 * r(), 3 + 2 * r()]);
+    const BENTUK = 'M34 44H56V62C56 74 82 76 82 92V204A9 9 0 0 1 73 213H17A9 9 0 0 1 8 204V92C8 76 34 74 34 62Z';
+    function gerak(q){
+      const n = 3 * c.v, a = K0[t.v] * c.v, tiap = 1.15 / Math.max(a, .04), ke = Math.floor(q / Math.max(.32, tiap * .3)), u = q / Math.max(.32, tiap * .3) - ke, pilih = ke * 7 % n; let o = `<path d="${BENTUK}" fill="${COKELAT}" fill-opacity=".3"/><rect x="30" y="28" width="30" height="17" rx="4" fill="var(--ink)" opacity=".75"/>`;
+      for(let i = 0; i < n; i++){ const [x, y, f, v] = M[i], X = x + 2.4 * Math.sin(q * v * .6 + f), Y = y + 2.4 * Math.cos(q * v * .5 + f); o += i === pilih && u < .75 ? `<circle cx="${r1(X)}" cy="${r1(Y)}" r="${r1(5 + 8 * u)}" fill="${J}" opacity="${r1(1 - u)}"/>` : `<circle cx="${r1(X)}" cy="${r1(Y)}" r="4.6" fill="${D}" stroke="var(--surface)" stroke-width="1.2"/>`; }
+      botol.innerHTML = o + `<path d="${BENTUK}" fill="none" stroke="${COKELAT}" stroke-width="2.6" stroke-linejoin="round"/><path d="M17 100V170" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".45"/>`;
+    }
+    function segar(){
+      const i = t.v, x = c.v, ada = D0[i][x], n = Object.keys(D0[i]).length; let o = '';
+      [0, 1, 2, 3].filter(z => z !== i).concat(i).forEach(z => { const P = Object.keys(D0[z]).map(Number), a = z === i ? '' : 'opacity=".45"'; if(!P.length) return; o += `<g ${a}>` + (P.length > 1 ? `<path d="M${g.X(0)} ${g.Y(0)}L${g.X(10.3)} ${g.Y(K0[z] * 10.3)}" stroke="${D}" stroke-width="3.2" stroke-linecap="round"/>` + kecil(g.X(10.3) + 6, g.Y(K0[z] * 10.3) + 5, SUHU[z] + '°', 'start', 'var(--ink)') : '') + P.map(v => bulat(g.X(v), g.Y(D0[z][v]), J, 5.5)).join('') + '</g>'; });
+      titik.innerHTML = o; angka(ada == null ? '?' : t3(ada), ada == null ? '?' : t3(K0[i])); const lain = [0, 1, 2, 3].filter(z => z !== i && Object.keys(D0[z]).length);
+      if(ada == null) kata(n || lain.length ? 'Tekan <b>Ukur laju</b> untuk keadaan ini.' : 'Hidrogen peroksida di botol terurai pelan-pelan. Tekan <b>Ukur laju</b>.'); else if(n === 1 && !lain.length) kata(`k = laju : konsentrasi, yaitu ${t3(ada)} : ${x} = <b>${t3(K0[i])}</b> per tahun. Ubah konsentrasinya, lalu ukur lagi.`, 'ok');
+      else if(!lain.length) kata(`Lajunya berubah, tetapi <b>k tetap</b> ${t3(K0[i])} per tahun. Sekarang ubah suhunya.`, 'ok'); else kata(`Pada ${SUHU[i]} °C, k = <b>${t3(K0[i])}</b> per tahun. ${n > 1 ? 'Di satu suhu k tetap, berapa pun konsentrasinya.' : 'Suhu mengubah k.'}`, 'ok');
+      lapor(isi, {n: Math.max(...D0.map(d => Object.keys(d).length)), suhu: D0.filter(d => Object.keys(d).length).length, panas: Object.keys(D0[3]).length});
+    }
+    function ukur(){ D0[t.v][c.v] = K0[t.v] * c.v; segar(); }
+    segar(); gerak(0); hidup(s, gerak);
+  });
+  misi('kunci', {tetap: k => k.n > 1, suhu: k => k.suhu > 1, besar: k => k.panas});
+
+  /* ---------- 22. satuan k: mencoret M di atas dan di bawah ---------- */
+  buat('satuan', isi => {
+    const s = bidang(isi, 142, 'Satuan k ditulis sebagai pecahan. Di atas ada satu M dari satuan laju. Di bawah ada s, dan satu M untuk setiap orde.'), HASIL = ['M·s⁻¹', 's⁻¹', 'M⁻¹·s⁻¹', 'M⁻²·s⁻¹']; let n = 1, u = 0, henti = () => {}, dapat = {};
+    label(isi, 'Orde total'); const tandai = segmen(isi, 'Orde total', ['0', '1', '2', '3'], i => { n = i; henti(); u = 0; segar(); }); deret(isi, ['Coret M yang sama', coret, 1]); const kata = kabar(isi);
+    const petak = (x, y, t, w, pudar = 0) => `<g opacity="${r1(1 - .62 * pudar)}"><rect x="${r1(x - 17)}" y="${y - 17}" width="34" height="34" rx="9" fill="${w}"/><text x="${r1(x)}" y="${y + 6.5}" font-size="18" font-weight="700" text-anchor="middle" fill="var(--surface)">${t}</text></g>` + (pudar ? `<path d="M${r1(x - 21)} ${y + 21}L${r1(x - 21 + 42 * pudar)} ${r1(y + 21 - 42 * pudar)}" stroke="var(--bad)" stroke-width="4.5" stroke-linecap="round"/>` : '');
+    function segar(){
+      const usai = u >= 1, L = 42 * (n + 1), x0 = 132 - L / 2 + 21, w = n ? u : 0; let o = teks(22, 77, 'k =', 'style="font-size:19px"') + `<path d="M${132 - Math.max(L, 60) / 2} 71H${132 + Math.max(L, 60) / 2}" stroke="var(--ink)" stroke-width="2.6"/>` + petak(132, 44, 'M', D, w) + petak(x0, 99, 's', U); for(let i = 0; i < n; i++) o += petak(x0 + 42 * (i + 1), 99, 'M', D, i ? 0 : w);
+      o += usai ? teks(238, 77, '=', 'style="font-size:19px"') + teks(304, 78, HASIL[n], warna('var(--ok)', 'font-size:21px')) : kecil(132, 18, 'dari satuan laju') + kecil(132, 135, n ? (n > 1 ? `s, dan M sebanyak ${n}` : 's, dan satu M') : 'hanya s'); s.innerHTML = o; if(usai) dapat[n] = 1;
+      const b = `<b>${HASIL[n]}</b>`; if(!usai) kata(n ? `Satuan laju M/s dibagi M sebanyak ${n}. Coret M di atas dengan M di bawah.` : 'Pada orde 0, r = k. Adakah M di bawah yang bisa dicoret?'); else kata([`Tidak ada M di bawah. Satuannya ${b}, sama dengan satuan laju.`, `Semua M habis. Satuannya ${b}, dibaca per detik.`, `Tersisa satu M di bawah, jadi ditulis M⁻¹. Satuannya ${b}.`, `Tersisa dua M di bawah, jadi ditulis M⁻². Satuannya ${b}.`][n], 'ok'); lapor(isi, {...dapat});
+    }
+    function coret(){ henti(); henti = gerakkan(.7, d => { u = Math.min(1, d / .7); segar(); }, () => { u = 1; segar(); }); }
+    tandai(1); segar();
+  });
+  misi('satuan', {satu: k => k[1], dua: k => k[2], tiga: k => k[3]});
 })();

@@ -46,4 +46,8 @@ module.exports = {
   'menentukan-orde-dari-data-eksperimen': {
     banding: `const B = $$('button').filter(b => (b.getAttribute('aria-label') || '').startsWith('Percobaan')), orde = i => $$('.segmen button')[i].click(); B[0].click(); B[2].click(); await harap('pasangan NO', 'pasangan'); orde(1); await tunggu(100); orde(2); await harap('orde NO', 'no'); B[2].click(); B[1].click(); orde(1); await harap('orde hidrogen', 'hidrogen');`,
   },
+  'tetapan-laju-dan-satuannya': {
+    kunci: `tombol('Ukur laju'); geser(0, 8); tombol('Ukur laju'); await harap('k tetap', 'tetap'); geser(1, 1); tombol('Ukur laju'); await harap('suhu lain', 'suhu'); geser(1, 3); tombol('Ukur laju'); await harap('k terbesar', 'besar');`,
+    satuan: `for(const [i, m] of [[1, 'satu'], [2, 'dua'], [3, 'tiga']]){ $$('.segmen button')[i].click(); tombol('Coret'); await tunggu(900); await harap('orde ' + i, m); }`,
+  },
 };
