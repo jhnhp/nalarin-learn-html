@@ -40,4 +40,7 @@ module.exports = {
   'hukum-laju-dan-orde-reaksi': {
     kali: `for(const [a, b, m] of [[2, 1, 'no'], [1, 2, 'oksigen'], [2, 3, 'duabelas']]){ geser(0, a); geser(1, b); tombol('Campurkan'); for(let i = 0; i < 40 && !akar.innerHTML.includes('kali</b>'); i++) await tunggu(400); await harap('misi ' + m, m); }`,
   },
+  'karakteristik-orde-0-1-2': {
+    bentuk: `for(const [nama, m] of [['NH₃', 'datar'], ['N₂O₅', 'lurus'], ['NO₂', 'lengkung']]){ tombol(nama); for(const c of [1, 2, 4]){ geser(0, c); await tunggu(100); tombol('Ukur laju'); await tunggu(400); for(let i = 0; i < 40 && akar.textContent.includes('Menghitung:'); i++) await tunggu(250); } await harap('misi ' + m, m); }`,
+  },
 };

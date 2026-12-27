@@ -1,5 +1,5 @@
 /* Alat bab Kinetika Kimia. Bendanya render Blender, adegannya di contoh/blender/adegan_k11_kinetika.py.
-   Pelajaran 1-11: tumbuk, pilah, lintas, ukur, suntik, kotak, silang, sesak, potong, balon, sebaran, adil, tangga, busa, jalan, enzim, konverter, kali.
+   Pelajaran 1-12: tumbuk, pilah, lintas, ukur, suntik, kotak, silang, sesak, potong, balon, sebaran, adil, tangga, busa, jalan, enzim, konverter, kali, bentuk.
    Warna: biru pereaksi, jingga produk, ungu energi aktivasi, hijau katalis. Warna atom sama di semua bab Kimia 11. */
 (() => {
   const {el, tulis, buat, lapor, misi, bidang, geser, segmen, hasil, gerakkan, panahTepi} = Alat;
@@ -501,4 +501,40 @@
     segar(); gerak(0); hidup(s, gerak);
   });
   misi('kali', {no: k => k.a === 2 && k.b === 1, oksigen: k => k.a === 1 && k.b === 2, duabelas: k => k.a === 2 && k.b === 3});
+  /* ---------- 19. tiga reaksi, tiga bentuk grafik: orde 0 di kawat yang penuh, orde 1 pecah sendiri, orde 2 harus bertumbukan ---------- */
+  buat('bentuk', isi => {
+    const ID = 'kilau-bentuk', L = 3, KURSI = 5, R = [
+      {n: 'NH₃', P: [['H', 0, 15], ['H', 13, -7.5], ['H', -13, -7.5], ['N', 0, 0]], z: .5, r: () => KURSI, awal: 'Amonia terurai di permukaan <b>kawat tungsten</b> yang panas. Pilih konsentrasinya, lalu tekan <b>Ukur laju</b>.', usai: 'Grafiknya <b>mendatar</b>: orde 0. Kawatnya sudah penuh, jadi amonia tambahan harus menunggu.'},
+      {n: 'N₂O₅', P: [['O', -25, -5], ['O', -17, 19], ['O', 25, -5], ['O', 17, 19], ['N', -14, 5], ['N', 14, 5], ['O', 0, -3]], z: .42, r: c => 3 * c, awal: 'Setiap molekul N₂O₅ <b>pecah sendiri</b>. Pilih konsentrasinya, lalu tekan <b>Ukur laju</b>.', usai: 'Grafiknya <b>lurus miring</b>: orde 1. Molekulnya 2 kali, yang pecah juga 2 kali.'},
+      {n: 'NO₂', P: [['O', 11.1, 11.5], ['O', -16, 0], ['N', 0, 0]], z: .5, r: c => c * c, awal: 'Dua molekul NO₂ harus <b>bertumbukan</b> dulu. Pilih konsentrasinya, lalu tekan <b>Ukur laju</b>.', usai: 'Grafiknya <b>melengkung naik</b>: orde 2. Konsentrasinya 2 kali, lajunya 4 kali.'}];
+    const s = bidang(isi, 322, 'Di atas: kotak berisi molekul pereaksi. Lingkaran jingga menandai molekul yang bereaksi. Di bawah: grafik laju terhadap konsentrasi dari pengukuranmu.'), g = grafik(40, 162, 304, 118, [0, .45, [.1, .2, .3, .4]], [0, 17, [0, 4, 8, 12, 16]], 'konsentrasi (M)', 'laju (reaksi per detik)', v => tulis(v, 1));
+    let j = 0, p = -1, jalan = false, henti = () => {}, D0 = [{}, {}, {}], akhir = 0; const tandai = segmen(isi, 'Reaksi', R.map(x => x.n), i => { j = i; batal(); }), k = kendali(isi), c = geser(k, 'Konsentrasi', [1, 4, 1, 1], v => tulis(v * .1, 1) + ' M', batal);
+    deret(isi, ['Ukur laju', ukur, 1], ['↺', () => { D0 = [{}, {}, {}]; batal(); }]); const angka = hasil(isi, ['Reaksi per detik', 'Orde']), kata = kabar(isi), r = acakan(19), M = [...Array(32)].map((_, i) => { const q = 2 * Math.PI * r(), v = 22 + 18 * r(); return [18 + 324 * ((i * 7 % 32) + r()) / 32, 18 + 84 * r(), v * Math.cos(q), v * Math.sin(q), 6.28 * r(), (r() - .5) * 2.2]; });
+    s.innerHTML = kilau(ID) + `<rect x="4" y="4" width="352" height="116" rx="12" fill="var(--surface-2)" stroke="${SAMAR}" stroke-width="1.6"/><g></g>` + g.o + '<g></g>'; const [kotak, titik] = s.querySelectorAll('g'), saat = i => (i + .6) / (R[j].r(c.v) + .4) * L, terjadi = () => p < 0 ? 0 : [...Array(R[j].r(c.v))].filter((_, i) => saat(i) <= p).length;
+    const cincin = (x, y, u) => u >= 0 && u < .45 ? `<circle cx="${r1(x)}" cy="${r1(y)}" r="${r1(10 + 30 * u)}" fill="${J}" fill-opacity=".32" stroke="${J}" stroke-width="3.6" opacity="${r1(Math.min(1, 1.5 - 3.2 * u))}"/>` : '';
+    function gerak(q){
+      akhir = q; const x = R[j], bawah = j ? 108 : 74, di = i => { const [a, b, u, v, s0, w] = M[i]; return [pantul(a + u * q, 18, 342), pantul(b + v * q, 17, bawah), s0 + w * q]; }, satu = (X, Y, a) => susun(ID, putar(x.P.map(([b, u, v]) => [b, u * x.z, v * x.z]), a, X, Y), x.z); let o = '', atas = '';
+      if(!j){
+        o += `<rect x="10" y="101" width="340" height="13" rx="6.5" fill="#c9552b"/><rect x="10" y="103" width="340" height="4" rx="2" fill="#ffb27a" opacity=".85"/>`; for(let i = 0; i < 8 * c.v - KURSI; i++) o += satu(...di(i));
+        for(let i = 0; i < KURSI; i++){ const X = 48 + 66 * i, u = p < 0 ? -1 : p - saat(i), jatuh = u > .1 && u < .5 ? 1 - (u - .1) / .4 : 0; o += satu(X, 92 - 34 * jatuh, 0); atas += cincin(X, 92, u); }
+      } else if(j === 1){ const n = 6 * c.v; for(let i = 0; i < n; i++) o += satu(...di(i)); if(p >= 0) for(let i = 0; i < x.r(c.v); i++){ const [X, Y] = di(i * 5 % n); atas += cincin(X, Y, p - saat(i)); } }
+      else {
+        const n = 6 * c.v, T = [...Array(n)].map((_, i) => di(i)); if(p >= 0) for(let i = 0; i < x.r(c.v); i++){ const u = p - saat(i), w = Math.max(0, 1 - Math.abs(u) / .42), a = 2 * i % n, b = (2 * i + 1) % n; if(w > 0){ const X = (T[a][0] + T[b][0]) / 2, Y = (T[a][1] + T[b][1]) / 2, h = w * w * (3 - 2 * w); T[a] = [T[a][0] + (X - 9 - T[a][0]) * h, T[a][1] + (Y - T[a][1]) * h, T[a][2]]; T[b] = [T[b][0] + (X + 9 - T[b][0]) * h, T[b][1] + (Y - T[b][1]) * h, T[b][2]]; atas += cincin(X, Y, u); } }
+        o += T.map(t => satu(...t)).join('');
+      }
+      kotak.innerHTML = o + atas;
+    }
+    function segar(){
+      let o = ''; [0, 1, 2].filter(i => i !== j).concat(j).forEach(i => {
+        const K = Object.keys(D0[i]).map(Number), jadi = K.length > 2, a = i === j ? '' : 'opacity=".38"', f = v => R[i].r(v * 10); if(jadi) o += jalur(g, [...Array(41)].map((_, h) => (i ? 0 : .06) + (.43 - (i ? 0 : .06)) * h / 40).filter(v => f(v) <= 17).map(v => [v, f(v)]), D, a);
+        o += `<g ${a}>` + K.map(v => bulat(g.X(v * .1), g.Y(D0[i][v]), J, 6)).join('') + (jadi ? teks(g.X([.4, .4, .335][i]), g.Y([5, 12, 14.6][i]) + [21, 24, 0][i], 'orde ' + i, warna(D)) : '') + '</g>';
+      });
+      titik.innerHTML = o; const n = Object.keys(D0[j]).length, v = D0[j][c.v]; angka(jalan ? terjadi() : v ?? '?', n > 2 ? j : '?');
+      if(jalan) kata(`Menghitung: <b>${terjadi()}</b> reaksi. Lingkaran jingga menandai setiap reaksi.`); else if(!n) kata(R[j].awal); else if(n > 2) kata(R[j].usai, 'ok'); else if(v == null) kata('Tekan <b>Ukur laju</b> untuk konsentrasi ini.'); else kata(`Lajunya ${v} reaksi per detik. Ukur juga di konsentrasi lain, sampai ada tiga titik.`, 'ok');
+    }
+    function batal(){ henti(); jalan = false; p = -1; segar(); gerak(akhir); }
+    function ukur(){ if(jalan) return; jalan = true; p = 0; henti = gerakkan(L + .5, q => { p = q; segar(); }, () => { jalan = false; p = -1; D0[j][c.v] = R[j].r(c.v); segar(); const n = Object.keys(D0[j]).length; lapor(isi, {datar: j === 0 && n > 2, lurus: j === 1 && n > 2, lengkung: j === 2 && n > 2}); }); }
+    tandai(0); segar(); gerak(0); hidup(s, gerak);
+  });
+  misi('bentuk', {datar: k => k.datar, lurus: k => k.lurus, lengkung: k => k.lengkung});
 })();

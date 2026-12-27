@@ -9,6 +9,9 @@ from adegan_hijau import _api, cincin_datar
 from adegan_kesebangunan import lempeng, lingkar
 from adegan_kuadrat import _dalam
 from adegan_f11_kalor import _es
+from adegan_f11_kinematika import _padang, _truk, CAT
+from adegan_fisika import pohon, cemara
+from adegan_sistem_linear import _mobil
 from adegan_f11_termodinamika import _panci, _tutup, _dapur, _uap
 
 HURUF = next((p for p in ('C:/Windows/Fonts/segoeuib.ttf', '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf') if os.path.exists(p)), '')
@@ -297,3 +300,24 @@ def k11l_lewis():
     for i in range(16): q = 2 * pi * i / 16; r = .5 if i % 2 else .85; antara((.16 * cos(q), .0, 2.45 + .16 * sin(q)), (r * cos(q), -.1, 2.45 + r * sin(q)), .028, p, .004)
     titik((0, -.7, 2.5), 150, '#ffcc66', .15); [kubus((2.6, 1.8, .04), (x, -1.7, z), mat('kertas lewis', '#efe6cf', .9), .005, (0, 0, q)) for x, z, q in ((-1.9, .03, .2), (-1.5, .08, -.1))]; [pipa([(-2.5 + .06 * i + .02 * sin(i * 2.1), -1.25 - .22 * j, .115) for i in range(30)], .012, mat('tinta lewis', '#2c3350', .8)) for j in range(5)]; antara((1.2, -1.9, .09), (3.0, -1.4, .09), .06, mat('pensil', '#d9a02e', .5))
     kamera((.1, -9.8, 3.6), (0, 0, 2.45), 33); return dict(terang=.14)
+
+# ---------- pelajaran 12: grafik orde ----------
+def k11l_tol():
+    """Gerbang tol dengan tiga gardu. Antreannya panjang, tetapi mobil yang lolos tetap satu per satu di tiap gardu."""
+    _padang('#97c072', '#79aa58'); kubus((22, 190, .1), (0, 60, 0), mat('aspal tol', '#666c78', .9, benjol=.2, frek=20, ragam=.15, gelap='#575d69', frek2=.8), 0); p, b = mat('marka tol', '#f7f4ea', .7), mat('beton', '#dcd8cf', .85, benjol=.1, frek=10); LAJUR = (-6.6, 0, 6.6); [kubus((.16, 190, .02), (x, 60, .06), p, 0) for x in (-10.6, 10.6)]
+    [kubus((.16, 2.2, .02), (x, y, .06), p, 0) for x in (-3.3, 3.3) for y in list(range(-24, 10, 5)) + list(range(38, 130, 6))]; k, a, m, g = mat('dinding gardu', '#f2ede0', .5, lapis=.3), mat('kaca gardu', '#27425c', .06, lapis=1), mat('palang merah', '#d9342f', .4), mat('tiang tol', '#c3c9d4', .35, logam=.7)
+    for x in (-10.4, -3.3, 3.3, 10.4): kubus((1.5, 15, .5), (x, 23, .25), b, .18); [kubus((.36, .1, .5), (x + .37 * i, 15.46, .28), m if i % 2 else p, .01) for i in range(-1, 2)]; antara((x, 20.2, 0), (x, 20.2, 6.4), .16, g); antara((x, 27.6, 0), (x, 27.6, 6.4), .16, g)
+    for i, x in enumerate((-3.3, 3.3, 10.4)):
+        kubus((1.3, 3.0, 2.9), (x, 23.6, 1.95), k, .1); kubus((1.34, 2.5, 1.0), (x, 23.6, 2.55), a, .03); kubus((1.1, .06, .9), (x, 22.09, 2.55), a, .02); xl = LAJUR[i]; buka = i == 1
+        antara((x - .95, 21.0, .5), (x - .95, 21.0, 1.35), .11, m); q = (0, .12) if not buka else (.0, 3.9); n = 7; [antara((x - .95 - (4.3 * j / n if not buka else .25 * j / n), 21.0, 1.3 + (0 if not buka else 4.2 * j / n)), (x - .95 - (4.3 * (j + 1) / n if not buka else .25 * (j + 1) / n), 21.0, 1.3 + (0 if not buka else 4.2 * (j + 1) / n)), .07, m if j % 2 else p) for j in range(n)]
+        kubus((1.7, .16, .8), (xl, 19.35, 5.62), mat('papan lampu', '#1d2430', .5), .06); kubus((.9, .06, .42), (xl, 19.25, 5.62), pijar('lampu hijau tol', '#4be38a', 1.6), .1)
+    kubus((24.5, 9.4, .8), (0, 23.9, 6.9), mat('atap tol', '#2a6fb5', .4, lapis=.5), .12); kubus((24.7, 9.6, .16), (0, 23.9, 6.44), p, .03); kubus((9.4, .3, 1.7), (0, 19.0, 8.0), mat('papan tol', '#1f7a4d', .5, lapis=.3), .1); tulis('GERBANG TOL', 1.0, (0, 18.82, 7.98), '#ffffff')
+    r = random.Random(12)
+    for j, x in enumerate(LAJUR):
+        y = 17.4 - .5 * j
+        while y > -26:
+            if r.random() < .12 and y < 8: _truk((x, y - .9, .05), r.choice(('#f0b429', '#37a06b')), 0, 1.0); y -= 7.2
+            else: _mobil((x + r.uniform(-.2, .2), y, .05), r.choice(CAT), 0, 1.2); y -= 4.9 + r.uniform(0, .5)
+    [_mobil((x, y, .05), w, 0, 1.2) for x, y, w in ((0, 34, '#f4f1ea'), (-6.4, 47, '#2f62d9'), (6.5, 56, '#d9372e'), (.2, 74, '#e8b13a'))]
+    [pohon(s_ * (15.5 + (y * 7) % 5), y, 0, 1.9 + .1 * (y % 5)) for y in range(4, 110, 8) for s_ in (-1, 1)]; [cemara(x, 118 + x % 7, 0, 13) for x in range(-90, 92, 7)]
+    langit([(-1, '#a9c0a0'), (0, '#fdebd0'), (.3, '#a9d2f5'), (1, '#5b9fe2')], .7); matahari((.6, .55, -.8), 3.1, '#ffe9c4', 2); kamera((.3, -17.5, 13.4), (0, 14.5, 2.2), 36); return dict(terang=.08)
