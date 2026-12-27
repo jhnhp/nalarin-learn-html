@@ -17,4 +17,6 @@ module.exports = {
   'pencernaan-mekanik-kimiawi': {
     usus: `const S=i=>$$('.saklar input')[i].click();S(2);await harap('hanya mikrovili','terbesar');S(0);await tunggu(1100);if(misi().includes('seliak'))L.push('usus: seliak tercentang sebelum lengkap');S(1);await harap('ketiganya','penuh');S(1);await harap('vili diratakan','seliak');`,
     kunyah: `${tekan('Beri enzim')}await harap('utuh sampai habis','utuh');geser(0,5);await harap('10 x 10 x 10','sepuluh');geser(0,4);${tekan('Beri enzim')}await harap('8 x 8 x 8 sampai habis','cepat');`},
+  'gangguan-pencernaan': {
+    kolon: `geser(0,30);geser(1,8);await tunggu(700);if(misi().includes('lunak'))L.push('kolon: lunak tercentang sebelum sembelit');geser(0,10);geser(1,4);await harap('serat 10 g, 4 gelas','sembelit');geser(0,30);geser(1,8);await harap('serat 30 g, 8 gelas','lunak');$$('.saklar input')[0].click();await harap('infeksi','diare');`},
 };

@@ -74,4 +74,48 @@
     segar();
   });
   misi('celup', {sama: k => k.sama, dalam: k => k.dalam, cair: k => k.cair});
+
+  /* ---------- 2. perahu: plastisin yang sama, bentuk yang berbeda, lalu muatannya ---------- */
+  buat('perahu', isi => {
+    // V volume luar (cm³), t tinggi badannya (satuan). muat: letak kelereng menurut urutan mengisinya, [x, y, lapis]; lapis 0 digambar paling belakang
+    const BENTUK = [{n: 'bola', V: 75, t: 62, muat: []}, {n: 'lempeng', V: 75, t: 12, muat: []}, {n: 'piring', V: 150, t: 29, muat: [[85, 59, 1], [54, 57, 1], [116, 57, 1]]}, {n: 'mangkuk', V: 230, t: 43, muat: [[85, 59, 1], [56, 53, 1], [114, 53, 1], [71, 51, 0], [99, 51, 0], [70, 33, 3], [100, 33, 3], [85, 29, 2]]},
+      {n: 'perahu', V: 310, t: 43, muat: [[63, 59, 1], [93, 59, 1], [33, 59, 1], [121, 54, 1], [78, 55, 0], [48, 55, 0], [107, 53, 0], [78, 34, 3], [48, 34, 3], [107, 33, 3], [63, 30, 2], [92, 30, 2], [35, 32, 3]]}], AIRNYA = [{n: 'air tawar', rho: 1, isi: '#4ba7de', tepi: '#1f78b4'}, {n: 'air Laut Mati', rho: 1.24, isi: '#2ba99b', tepi: '#0f766c'}];
+    // akuariumnya diperkecil menjadi 0,88 supaya kedua batang gaya di kanannya cukup lega; AIR, DASAR, X, dan y memakai satuan sebelum diperkecil
+    const K = .88, OY = 8, ALAS = 194.6, AIR = 88, DASAR = 212, X = 144, massa = () => 120 + 20 * n, terapung = () => b > 1 && massa() < AIRNYA[c].rho * BENTUK[b].V, sasaran = () => terapung() ? AIR + BENTUK[b].t * (massa() / AIRNYA[c].rho / BENTUK[b].V) ** .8 : DASAR, g2 = v => tulis(v, 2);
+    // volume yang tercelup kalau titik terbawahnya di y; e = seberapa penuh perahunya sudah kemasukan air (0 sampai 1)
+    const tercelup = (y, e) => { const q = BENTUK[b], f = jepit(0, (y - AIR) / q.t, 1) ** 1.25; return b < 2 ? q.V * f : (1 - e) * q.V * f + e * (75 + 8 * n); };
+    let b = 0, n = 0, c = 0, y = DASAR, basah = 1, henti = () => {}, karam = null; const jejak = {}, r = acak(17), GELEMBUNG = Array.from({length: 9}, () => [r() * 110 - 55, r() * .5, 2 + 3 * r(), 60 + 60 * r()]);
+    const tC = pilihan(isi, 'Air', ['tawar', 'Laut Mati'], i => { c = i; letakkan('air'); }), s = bidang(isi, 232, 'Plastisin di dalam akuarium berisi air. Di kanannya ada batang berat dan batang gaya apung.'); s.style.marginTop = '10px';
+    const butir = (q, i) => `<g data-k="${i}" data-l="${q[2]}">${potong('plastisin', 1020, 160, 919.5, 49.5 + 80 * (i % 2), 31, 31, q[0] - 100.5, q[1] - 95.5)}</g>`;
+    s.innerHTML = `<g transform="translate(0 ${OY}) scale(${K})"><g data-g="air"></g><g data-g="benda">${BENTUK.map((q, i) => `<g data-b="${i}">${potong('plastisin', 1020, 160, 170 * i, i > 1 ? 98 : 0, 170, i > 1 ? 62 : 80, -85, i > 1 ? -62 : -80)}${q.muat.map((m, j) => [m[2], butir(m, j)]).sort((p, q) => p[0] - q[0]).map(p => p[1]).join('')}</g>`).join('')}</g><g data-g="gelembung"></g>${gambar('akuarium', 360, 240)}</g><g data-g="atas"></g>`;
+    const G = k => s.querySelector(`[data-g="${k}"]`), [air, benda, gelembung, atas] = ['air', 'benda', 'gelembung', 'atas'].map(G), gB = [...s.querySelectorAll('[data-b]')], butiran = gB.map(e => [...e.querySelectorAll('[data-k]')].sort((p, q) => p.dataset.k - q.dataset.k));
+    const k = kendali(isi), gB4 = geser(k, 'Bentuk plastisin', [0, 4, 1, 0], v => BENTUK[v].n, () => { b = gB4.v; n = 0; letakkan('bentuk'); }), [bTambah, bAmbil] = deret(isi, ['Tambah kelereng', 'Ambil kelereng'], i => i ? ambil() : tambah()), kata = kabar(isi);
+    const lukis = ({jatuh = 0, remas = 1} = {}) => { const q = BENTUK[b], A = AIRNYA[c], m = massa(), rata = m / q.V, W = m / 100, Fa = A.rho * tercelup(y, basah) / 100, ringan = terapung();
+      air.innerHTML = `<rect x="13" y="${AIR}" width="262" height="${DASAR - AIR + 1}" fill="${A.isi}" opacity=".52"/><path d="M13 ${AIR}H275" stroke="${A.tepi}" stroke-width="2"/>`; gB.forEach((e, i) => atur(e, {display: i === b ? 'inline' : 'none'})); butiran[b].forEach((e, i) => atur(e, {display: i < n ? 'inline' : 'none', transform: `translate(0 ${i === n - 1 ? n1(-jatuh) : 0})`}));
+      atur(benda, {transform: `translate(${X} ${n1(y)}) scale(${(2 - remas).toFixed(3)} ${remas.toFixed(3)})`, opacity: (1 - .2 * jepit(0, (y - AIR - q.t) / 20, 1)).toFixed(2)});
+      const abu = 'font-size="15" fill="var(--muted)"', besar = 'font-size="18" font-weight="800"', desak = tercelup(y, basah);
+      // kedua batang gaya: 1 N = 33 satuan, alasnya setinggi dasar akuarium
+      const batang = (x, F, w, nama) => `<rect x="${x - 15}" y="${n1(ALAS - 132)}" width="30" height="132" rx="5" fill="var(--surface-2)"/><rect x="${x - 15}" y="${n1(ALAS - 33 * F)}" width="30" height="${n1(33 * F)}" rx="${n1(Math.min(5, 16 * F))}" fill="${w}"/>${teks(x, n1(ALAS - 33 * F - 6), tulis(F, 1) + ' N', `font-size="16" font-weight="800" ${TEPI}`)}${nama.map((t, i) => teks(x, 211 + 16 * i, t, abu)).join('')}`;
+      atas.innerHTML = batang(281, W, 'var(--w-d)', ['berat']) + batang(334, Fa, 'var(--w-j)', ['gaya', 'apung']) + `<path d="M258 ${ALAS}H357" stroke="var(--muted)" stroke-width="1.6"/>` + (desak > .5 ? teks(127, y - AIR > BENTUK[b].t + 20 ? 114 : 181, `air terdesak ${Math.round(desak)} cm³`, TEPI) : '') + teks(34, 14, 'massa', abu) + teks(122, 14, 'volume luar', abu) + teks(272, 14, 'massa jenis (g/cm³)', abu) + teks(34, 36, m + ' g', besar) + teks(72, 36, '÷', 'font-size="18" fill="var(--muted)"') + teks(122, 36, q.V + ' cm³', besar) + teks(172, 36, '=', 'font-size="18" fill="var(--muted)"') +
+        teks(207, 36, g2(rata), `${besar} fill="var(--${rata < A.rho ? 'ok' : 'bad'})"`) + teks(248, 36, rata < A.rho ? '&lt;' : '&gt;', 'font-size="20" font-weight="800" fill="var(--muted)"') + teks(302, 36, `air ${g2(A.rho)}`, besar); };
+    const kunci = v => { const penuh = n >= BENTUK[b].muat.length; bTambah.disabled = v || penuh || !terapung(); bAmbil.disabled = v || !n; };
+    // bergerak ke tempat setimbangnya: terapung sambil bergoyang, atau tenggelam sampai dasar dan kemasukan air
+    const menuju = sebab => { const dari = y, ke = sasaran(), naikTurun = terapung(), T = naikTurun ? 1.5 : .45 + .75 * Math.sqrt((DASAR - dari) / 124); kunci(true);
+      henti = gerakkan(T, t => { if(naikTurun){ y = ke + (dari - ke) * Math.exp(-3.2 * t) * Math.cos(8 * t) * (1 - mulus(jepit(0, (t - 1.1) / .4, 1))); basah = 0; } else { const p = t / T; y = dari + (ke - dari) * p ** 1.8; basah = b < 2 ? 0 : mulus(jepit(0, (t - .08) / .4, 1)); gelembung.innerHTML = b < 2 || t > T - .04 ? '' : GELEMBUNG.map(([dx, mulai, besar, laju]) => { const w = t - mulai, yg = y - 14 - laju * w; return w > 0 && yg > AIR + 5 ? `<circle cx="${n1(X + dx + 3 * Math.sin(9 * w))}" cy="${n1(yg)}" r="${n1(besar)}" fill="#fff" fill-opacity=".45" stroke="#fff" stroke-width=".9"/>` : ''; }).join(''); } lukis(); },
+        () => { y = ke; basah = naikTurun || b < 2 ? 0 : 1; gelembung.innerHTML = ''; lukis(); kunci(false); selesai(sebab); }); };
+    // bentuk atau airnya diganti: bendanya diangkat, dikosongkan, lalu diletakkan lagi di permukaan
+    const letakkan = sebab => { henti(); y = AIR - 2; basah = 0; kunci(true); henti = gerakkan(sebab === 'bentuk' ? .3 : .12, t => { const p = t / (sebab === 'bentuk' ? .3 : .12); lukis({remas: sebab === 'bentuk' ? 1 - .32 * Math.sin(Math.PI * p) * (1 - p * .4) : 1}); }, () => menuju(sebab)); };
+    const tambah = () => { if(!terapung() || n >= BENTUK[b].muat.length) return; henti(); n++; kunci(true); const tinggi = y - 80 + BENTUK[b].muat[n - 1][1] - 58; henti = gerakkan(.28, t => { const m = (t / .28) ** 2; n--; const yd = sasaran(); n++; y += (yd - y) * .2; lukis({jatuh: Math.max(0, tinggi * (1 - m))}); }, () => menuju('tambah')); };
+    const ambil = () => { if(!n) return; henti(); const tadi = !terapung(); n--; if(tadi) letakkan('ambil'); else menuju('ambil'); };
+    const selesai = sebab => { const q = BENTUK[b], A = AIRNYA[c], m = massa(), W = utuh(tulis(m / 100, 1) + ' N'), Q = q.n[0].toUpperCase() + q.n.slice(1), rata = utuh(g2(m / q.V) + ' g/cm³'), ringan = terapung();
+      if(ringan) jejak.apung = true; if(ringan && n >= 8 && !c) jejak.muatan = true; if(!ringan && !c && n) karam = {b, n}; const lagi = ringan && c === 1 && karam && karam.b === b && karam.n === n; if(lagi) jejak.asin = true;
+      if(b < 2) kata(b ? '<b>Masih tenggelam.</b> Lebih lebar saja belum cukup. Volumenya tetap 75 cm³, jadi air yang terdesak juga tetap.' : `<b>Tenggelam.</b> Massa jenis plastisinnya ${rata}, lebih besar daripada ${A.n}. Ubah bentuknya.`);
+      else if(!ringan) kata(`<b>Tenggelam.</b> Massa jenis rata-ratanya ${rata}, sudah lewat ${utuh(g2(A.rho) + ' g/cm³')}. Airnya masuk, dan gaya apungnya tidak bisa menyusul beratnya lagi.`, 'no');
+      else if(lagi) kata(`<b>Terapung lagi</b> dengan ${n} kelereng yang sama. Air Laut Mati lebih rapat, jadi gaya apungnya bisa mencapai ${W} sebelum ${q.n}nya tercelup seluruhnya.`, 'ok');
+      else if(sebab === 'tambah') kata(n >= q.muat.length ? `<b>${Q}nya sudah penuh</b> dan masih terapung. Gaya apungnya ${W}, sama dengan beratnya.` : `${n === 8 && !c ? '<b>8 kelereng terangkut.</b> ' : ''}${Q}nya turun sedikit dan mendesak ${utuh('20 g')} air lagi. Gaya apungnya menyusul naik menjadi ${W}, sama dengan beratnya.`, 'ok');
+      else if(sebab === 'ambil') kata(`${Q}nya naik sedikit. Air yang terdesak berkurang, dan gaya apungnya ikut turun menjadi ${W}.`, 'ok');
+      else kata(`<b>Terapung.</b> Massanya tetap ${utuh(m + ' g')}, tetapi bentuk ini mendesak lebih banyak air. Lihat kedua batangnya: gaya apungnya sama dengan beratnya, ${W}.`, 'ok'); lapor(isi, {...jejak}); };
+    tC(c); basah = 0; lukis(); kunci(false); selesai('');
+  });
+  misi('perahu', {apung: k => k.apung, muatan: k => k.muatan, asin: k => k.asin});
 })();
