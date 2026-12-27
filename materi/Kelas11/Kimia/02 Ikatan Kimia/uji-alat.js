@@ -30,4 +30,8 @@ module.exports = {
     tempa: `geser(0, 100); await harap('tidak pecah', 'tembaga'); $$('.segmen button')[1].click(); geser(0, 100); await harap('timah', 'perunggu'); $$('.segmen button')[2].click(); geser(0, 60); await harap('Pecah', 'garam');`,
     arus: `geser(0, 3); await harap('terang', 'nyala'); geser(1, 520); await harap('redup', 'redup');`,
   },
+  'jenis-ikatan-dan-sifat-zat': {
+    misteri: `const sg = $$('.segmen'); for(const [i, j] of [[0, 0], [1, 2], [2, 1], [3, 3]]){ sg[0].children[i].click(); tombol('Listrik'); tombol('Pukul'); await tunggu(700); sg[1].children[j].click(); if(!i) await harap('Zat A adalah', 'satu'); } await harap('Zat D adalah', 'empat');`,
+  },
+  'sim/bentuk': {bentuk: `geser(0, 4); await harap('Tetrahedron', 'tetra'); geser(0, 2); await harap('Linear', 'lurus'); geser(1, 2); await harap('AX₂E₂', 'sempit');`},
 };

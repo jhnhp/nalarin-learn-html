@@ -50,7 +50,7 @@ def k11i_titik():
 # ---------- pelajaran 2 dan 3: ikatan ion ----------
 def _lab_gelap(a='#2b3550', b='#9aa7c4'):
     """Meja laboratorium berwarna gelap, supaya nyala dan kaca terlihat."""
-    kubus((40, 14, .5), (0, -1, -.25), mat('meja lab', '#3a4258', .35, lapis=.4), .05); kubus((40, .4, 24), (0, 5.2, 8), mat('dinding lab', a, .9, ragam=.2), 0); langit([(-1, '#1c2338'), (0, b), (1, '#e3eaff')], .45); lampu((-7, -7, 9), 620, 3.5, '#fff1dc', (0, 0, 1.4)); lampu((8, -5, 6), 240, 5, '#cfe0ff', (0, 0, 1.4))
+    kubus((40, 14, .5), (0, -1, -.25), mat('meja lab', '#3a4258', .35, lapis=.4), .05); kubus((40, .4, 24), (0, 5.2, 8), mat('dinding lab', a, .9), 0); langit([(-1, '#1c2338'), (0, b), (1, '#e3eaff')], .45); lampu((-7, -7, 9), 620, 3.5, '#fff1dc', (0, 0, 1.4)); lampu((8, -5, 6), 240, 5, '#cfe0ff', (0, 0, 1.4))
 def k11i_garam():
     """Natrium menyala di dalam tabung gas klorin; di sebelahnya semangkuk garam dapur dan sendok kayu."""
     random.seed(8); x = -2.6; wadah(1.75, 4.9, .07, kaca_jernih('tabung klorin', '#d8e6f0', .55), (x, 0, 0), bibir=.1); bubut([(0, .08), (1.66, .08), (1.66, 4.4), (0, 4.4)], cairan('gas klorin', '#cfe06a', .2, .3), (x, 0, 0)); silinder(1.85, .12, (x, 0, 4.96), kaca_jernih('tutup kaca', '#d8e6f0', .5), .04)
@@ -143,3 +143,28 @@ def k11i_gong():
     kubus((30, 16, .4), (0, 0, -.2), mat('lantai bengkel', '#4a4038', .9, benjol=.4, frek=6), .02); kubus((30, .4, 14), (0, 6, 6), mat('dinding bengkel', '#5b4d43', .95), 0)
     t = mat('tungku', '#6b5647', .95, benjol=.6, frek=5); bubut([(0, 0), (1.9, 0), (2.0, .2), (1.8, 1.7), (1.5, 1.75), (1.35, 1.2), (0, 1.1)], t, (-5.9, 2.6, 0)); random.seed(2); [bola(random.uniform(.14, .3), (-5.9 + random.gauss(0, .62), 2.5 + random.gauss(0, .5), 1.35 + random.uniform(0, .35)), pijar('bara', random.choice(('#ff5a14', '#ff8a2a', '#e0400a')), random.uniform(1.5, 5)) if random.random() < .6 else mat('arang', '#1b1715', .9), goyang=.3, seg=16) for _ in range(46)]; titik((-5.9, 1.6, 2.6), 420, '#ff7a28', .6)
     langit([(-1, '#140f0c'), (0, '#4a3b30'), (1, '#7f8aa3')], .35); lampu((-5, -8, 8), 520, 3, '#ffe2bd', (0, 0, 2.5)); lampu((8, -3, 7), 380, 3, '#b9cdf5', (0, 0, 3)); kamera((-.2, -14.2, 6.5), (-.35, 0, 2.95), 42); return dict(terang=.15)
+
+# ---------- pelajaran 10 dan 11: sifat zat dan bentuk molekul ----------
+def _sendok_lilin(x, isi):
+    """Sendok baja mendatar di atas lilin menyala, pusat cekungannya di x; isi('gula' atau 'garam')."""
+    b = _baja('#c3cad6', .16); lil = mat('lilin putih', '#fbf4e2', .4, sss=.5); bubut([(0, 0), (1.15, 0), (1.25, .08), (1.25, .22), (1.0, .28), (0, .28)], _baja('#c9a35a', .3), (x, 0, 0), sudut=40); bubut([(0, 0), (.52, 0), (.52, 1.5), (.44, 1.6), (.26, 1.53), (0, 1.52)], lil, (x, 0, .26), sudut=50); antara((x, 0, 1.75), (x, 0, 2.02), .035, mat('sumbu', '#241c17', .9))
+    bola(.2, (x, 0, 2.24), pijar('inti api', '#fff1b8', 9), (1, 1, 1.9), seg=24); bola(.27, (x, 0, 2.32), nyala_bahan('api lilin', '#ff9a2a', 5, .8), (1, 1, 2.1), seg=32); titik((x, -.5, 2.5), 170, '#ffb04a', .25)
+    bubut([(0, 0), (.5, .03), (.86, .16), (1.08, .4), (1.02, .42), (.82, .22), (.48, .1), (0, .07)], b, (x, 0, 3.12), sudut=60); o = pipa([(x + 1.0, 0, 3.5), (x + 1.7, 0, 3.72), (x + 3.0, .1, 3.86), (x + 4.2, .2, 3.8)], .13, b, ujung=lambda q: .75 + .6 * q)
+    if isi == 'gula':
+        bola(.86, (x, 0, 3.36), mat('karamel', '#b8651a', .1, lapis=1, sss=.25), (1, 1, .13), seg=64); [bola(r, (x + p, q, 3.47), mat('gelembung karamel', '#d58a35', .1, lapis=1, alfa=.6), seg=20) for p, q, r in ((-.4, -.3, .1), (-.1, -.5, .07), (.3, -.25, .12), (.5, .1, .07), (-.5, .15, .08), (.05, .1, .06))]; bola(.42, (x + .3, .28, 3.5), mat('gula sisa', '#f3e5cc', .8, benjol=.8, frek=26, jarak=.05), (1.1, 1, .45), goyang=.12, seg=48); kepulan(x - .1, 0, 3.9, 1.5, .22, '#ffffff', 7, (.12, 0), .2, 3)
+    else:
+        bola(.95, (x, 0, 3.4), mat('garam dapur', '#f7f9fc', .55, benjol=.6, frek=40, jarak=.04), (1, 1, .42), goyang=.06, frek=3, seg=80)
+def k11i_sendok():
+    """Gula meleleh menjadi karamel di satu sendok, garam tetap putih di sendok lain."""
+    _sendok_lilin(-4.4, 'gula'); _sendok_lilin(1.4, 'garam'); _lab_gelap('#3a4766', '#93a3c4'); lampu((-3, -9, 9), 520, 2.5, '#fff3df', (-1.5, 0, 3.4)); kamera((-.4, -13.2, 7.7), (-.4, 0, 2.45), 40); return dict(terang=.1)
+def _balon(p, arah, w, r=1.0):
+    """Balon karet yang ujung ikatannya di p dan mengembang ke arah `arah`."""
+    d = Vector(arah).normalized(); m = mat('balon ' + w, w, .16, lapis=1, sss=.25); T = [i / 30 for i in range(31)]
+    return bubut([(max(0, 1.86 * t ** .9 * (1 - t ** 2.2) ** .5) * r if 0 < t < 1 else 0, 2.8 * t * r) for t in T], m, tuple(p), seg=72, rot=d.to_track_quat('Z', 'Y').to_euler(), sudut=80)
+def k11i_balon():
+    """Dua, tiga, dan empat balon yang diikat di satu titik; masing-masing berhenti di susunan yang paling lega."""
+    W = ('#e2483d', '#2f7be0', '#f2b632', '#3fae62'); t = mat('simpul', '#ffffff', .6)
+    for x, z, D in ((-6.6, 3.0, [(-1, 0, .02), (1, 0, .02)]), (0, 2.75, [(0, -.05, 1), (-sin(rad(120)), -.05, cos(rad(120))), (sin(rad(120)), -.05, cos(rad(120)))]), (6.5, 2.75, [(0, 0, 1), (-.94, -.2, -.33), (.64, -.72, -.33), (.35, .88, -.33)])):
+        for d, w in zip(D, W): _balon((x, 0, z), d, w, .9)
+        bola(.13, (x, -.02, z), t); antara((x, .05, .06), (x, .05, z), .035, _baja('#8d96a6', .3)); silinder(.62, .08, (x, .05, 0), _baja('#8d96a6', .3), .03)
+    _studio('#dbe5f1', 7); kamera((0, -23.5, 5.2), (0, 0, 2.7), 41); return dict(terang=.12)

@@ -253,4 +253,33 @@
     segar(); hidup(s, gambarGerak);
   });
   misi('arus', {nyala: k => k.terang, redup: k => k.redup});
+
+  /* ---------- 10. empat zat tanpa nama: dipanaskan, dialiri listrik, dipukul, lalu ditebak ---------- */
+  buat('misteri', isi => {
+    const ZAT = [{t: 770, p: 0, l: 1, k: 'pecah', j: 0, n: 'kalium klorida', w: '#f1f4fa'}, {t: 80, p: 0, l: 0, k: 'remuk', j: 2, n: 'kapur barus', w: '#e6eaf2'}, {t: 660, p: 1, l: 1, k: 'penyok', j: 1, n: 'aluminium', w: '#a9b3c4'}, {t: 1710, p: 0, l: 0, k: 'pecah', j: 3, n: 'kuarsa', w: '#dfe9f5'}], JENIS = ['Ion', 'Logam', 'Molekul', 'Jaringan'];
+    const ALASAN = ['menghantar hanya setelah meleleh', 'menghantar saat padat dan penyok saat dipukul', 'mudah meleleh dan tidak pernah menghantar', 'sangat sulit meleleh dan tidak menghantar']; let z = 0, suhu = 20, nyala = null, palu = 0, benar = new Set(), henti = () => {}; const catat = ZAT.map(() => ({}));
+    const tandai = pilihan(isi, 'Pilih zat', ['Zat A', 'Zat B', 'Zat C', 'Zat D'], i => { henti(); z = i; suhu = 20; nyala = null; palu = 0; segar(); }), s = bidang(isi, 196, 'Zat di atas pelat pemanas, dengan termometer di kiri dan lampu di kanan'); s.style.marginTop = '10px'; const [bPanas, bListrik, bPukul] = deret(isi, ['Panaskan', panaskan, 1], ['Listrik', listrik], ['Pukul', pukul]), angka = hasil(isi, ['Titik leleh', 'Saat dipukul', 'Listrik, padat', 'Listrik, leleh']);
+    const tj = pilihan(isi, 'Tebak jenis ikatannya', JENIS, tebak); isi.lastChild.style.marginTop = '12px'; const kata = kabar(isi);
+    const cair = () => suhu >= ZAT[z].t;
+    function gambarnya(){
+      const Z = ZAT[z], c = cair(), membara = batas((suhu - 500) / 900, 0, 1), warna = membara > 0 ? `color-mix(in srgb, ${Z.w} ${r1(100 - membara * 75)}%, #ff7a1a)` : Z.w, garis = 'stroke="var(--muted)" stroke-width="1.4" stroke-linejoin="round"', yT = 150 - batas(suhu / 2000, 0, 1) * 112;
+      const pecah = palu >= 1 && !c, B = pecah ? Z.k === 'penyok' ? 'M120 150V134Q126 126 150 130T206 128Q230 130 236 150Z' : null : 'M130 150L138 112L166 96L204 100L226 122L230 150Z';
+      const pecahan = 'M112 150l6 -16 16 -4 8 20ZM146 150l2 -22 18 -8 12 14 -4 16ZM184 150l8 -18 16 2 4 16ZM216 150l4 -12 14 0 8 12ZM158 116l8 -6 8 6 -4 8Z';
+      s.innerHTML = `<rect x="86" y="150" width="184" height="15" rx="5" fill="var(--muted)"/><rect x="108" y="165" width="140" height="20" rx="4" fill="var(--line-2)"/>` + (suhu > 60 ? `<path d="M120 158h116" stroke="#ff6a1a" stroke-width="4" stroke-linecap="round" stroke-opacity="${r1(batas(suhu / 700, .3, 1))}"/>` : '')
+        + (c ? `<path d="M104 150Q112 138 178 138T252 150Z" style="fill:${warna}" ${garis}/>` : B ? `<path d="${B}" style="fill:${warna}" ${garis}/>${pecah ? '' : `<path d="M138 112L170 118L166 96M170 118L178 150M170 118L226 122" fill="none" stroke="var(--muted)" stroke-opacity=".55" stroke-width="1.2"/>`}` : `<path d="${pecahan}" style="fill:${warna}" ${garis}/>`)
+        + `<rect x="33" y="30" width="14" height="128" rx="7" fill="var(--surface)" stroke="var(--muted)" stroke-width="1.8"/><circle cx="40" cy="162" r="13" style="fill:${M}"/><path d="M40 160V${r1(yT)}" style="stroke:${M}" stroke-width="6" stroke-linecap="round"/>` + teks(40, 20, tulis(Math.round(suhu / 10) * 10, 0) + ' °C')
+        + `<path d="M${c ? 116 : 128} ${c ? 146 : 142}H98V60H286M${c ? 240 : 230} ${c ? 146 : 142}H262V84H286" fill="none" stroke="var(--muted)" stroke-width="2.6" ${nyala === null ? 'stroke-opacity=".35" stroke-dasharray="4 5"' : ''}/>` + (nyala ? '<circle cx="312" cy="72" r="38" fill="#ffc93a" fill-opacity=".35"/>' : '') + `<circle cx="312" cy="72" r="22" fill="${nyala ? '#ffe08a' : 'var(--surface)'}" stroke="var(--ink)" stroke-width="2.2"/><path d="M301 88V80L307 66L312 78L317 66L323 80V88" fill="none" stroke="${nyala ? '#c46a00' : 'var(--muted)'}" stroke-width="2.2" stroke-linejoin="round"/><rect x="300" y="92" width="24" height="12" rx="3" fill="var(--muted)"/>`
+        + (palu > 0 && palu < 1 ? (() => { const q = -58 + palu * 58; return `<g transform="rotate(${r1(q)} 262 96)"><path d="M262 96L186 86" stroke="#a8703f" stroke-width="8" stroke-linecap="round"/><rect x="166" y="66" width="24" height="40" rx="4" fill="#6f7787"/></g>`; })() : '');
+    }
+    function segar(pesan, jenis = ''){
+      const C = catat[z], c = cair(); gambarnya(); angka(C.t ? tulis(C.t, 0) + ' °C' : '?', C.k || '?', C.p === undefined ? '?' : C.p ? 'ya' : 'tidak', C.l === undefined ? '?' : C.l ? 'ya' : 'tidak'); bPanas.textContent = c ? 'Dinginkan' : 'Panaskan'; bPukul.disabled = c;
+      isi.querySelectorAll('.segmen')[1].querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-pressed', benar.has(z) && ZAT[z].j === i)); kata(pesan || (benar.has(z) ? `<b>Zat ${'ABCD'[z]} adalah ${ZAT[z].n}.</b> Zat ini ${ALASAN[ZAT[z].j]}.` : 'Kumpulkan dulu buktinya, lalu tebak.'), pesan ? jenis : benar.has(z) ? 'ok' : '');
+    }
+    function panaskan(){ henti(); nyala = null; palu = 0; if(cair()){ suhu = 20; return segar('Zatnya kembali padat.'); } const t = ZAT[z].t, lama = .5 + t / 900; henti = gerakkan(lama, d => { suhu = 20 + (t - 20) * d / lama; gambarnya(); }, () => { suhu = t; catat[z].t = t; segar(`Meleleh di ${z === 3 ? 'sekitar ' : ''}${tulis(t, 0)} °C.`); }); }
+    function listrik(){ henti(); palu = 0; const c = cair(); if(!c) suhu = 20; nyala = !!(c ? ZAT[z].l : ZAT[z].p); catat[z][c ? 'l' : 'p'] = +nyala; segar(`${c ? 'Lelehannya' : 'Padatannya'} ${nyala ? 'menghantar listrik.' : 'tidak menghantar listrik.'}`); }
+    function pukul(){ henti(); nyala = null; suhu = 20; henti = gerakkan(.45, d => { palu = Math.min(.999, d / .45); gambarnya(); }, () => { palu = 1; catat[z].k = ZAT[z].k; segar(ZAT[z].k === 'penyok' ? 'Penyok, tetapi tidak pecah.' : ZAT[z].k === 'remuk' ? 'Remuk dengan pukulan pelan.' : 'Pecah menjadi beberapa bongkah.'); }); }
+    function tebak(i){ const C = catat[z], bukti = Object.keys(C).length; if(benar.has(z)) return segar(); if(bukti < 2) return segar('Baru ada ' + bukti + ' bukti. Lakukan paling sedikit dua uji dulu.', 'no'); if(i === ZAT[z].j){ benar.add(z); segar(); } else segar(`Belum cocok. Zat ${JENIS[i].toLowerCase()} biasanya ${ALASAN[i]}.`, 'no'); lapor(isi, {n: benar.size}); }
+    tandai(0); tj(-1); segar();
+  });
+  misi('misteri', {satu: k => k.n >= 1, empat: k => k.n === 4});
 })();
