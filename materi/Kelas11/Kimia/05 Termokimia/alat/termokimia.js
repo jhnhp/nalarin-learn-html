@@ -214,4 +214,30 @@
     tandaW(0); segar();
   });
   misi('kalorimeter', {luput: k => 6000 - k.air > 1200, tepat: k => k.air > 5700, panas: k => k.dT > 20});
+
+  /* ---------- 7. asam dan basa dicampur: kalor dibagi mol yang bereaksi ---------- */
+  buat('netral', isi => {
+    // HCl dan NaOH 2 M, 57 kJ per mol air yang terbentuk; massa jenis larutan 1 g/mL. Satu ubin = 0,05 mol = 25 mL
+    const T0 = 28, s = bidang(isi, 240, 'Kalorimeter berisi campuran asam dan basa, dan ubin-ubin mol HCl dan NaOH yang berpasangan. Angkanya ada di bawah gambar.'), k = kendali(isi, 1), A = geser(k, 'HCl 2 M', [25, 100, 25, 50], v => v + ' mL', ulang), B = geser(k, 'NaOH 2 M', [25, 100, 25, 100], v => v + ' mL', ulang);
+    deret(isi, ['Campurkan', mulai, 1], ['Ulangi', ulang]); const angka = hasil(isi, ['Kalor (kJ)', 'Mol bereaksi', 'ΔH (kJ/mol)']), kata = kabar(isi); let t = -1, henti = () => {}; const pernah = new Set();
+    const hitung = () => { const a = A.v / 25, b = B.v / 25, n = Math.min(a, b) * .05, V = A.v + B.v, dT = Math.round(57000 * n / (V * 4.2) * 10) / 10, q = V * 4.2 * dT; return {a, b, n, V, dT, q, H: q / n / 1000}; };
+    const ubin = (x, y, w, n, c) => `<rect x="${r1(x)}" y="${r1(y)}" width="${w}" height="30" rx="7" fill="${c}" stroke="var(--surface)" stroke-width="1.5"/>` + teks(x + w / 2, y + 20, n, 'style="fill:#fff;stroke:none"');
+    function segar(){
+      const h = hitung(), x = Math.max(0, t), gerak = batas(x / .9, 0, 1), f = t < 0 ? 0 : t >= 3 ? 1 : batas(1 - Math.exp(-(x - .8) / .6), 0, 1), p = Math.min(h.a, h.b), T = T0 + h.dT * f; let o = isiGelas('ganda', h.V / 200, T, T0);
+      if(t > .8 && t < 3) o += panahKalor(76, 180, 8, .5, [150, 30, 270], 22); o += wadahGelas('ganda') + ukurSuhu('ganda', T) + kecil(268, 16, '1 ubin = 0,05 mol');
+      for(let i = 0; i < 4; i++){
+        const y = 196 - 38 * i, jadi = i < p, g = jadi ? gerak * 28 : 0;
+        if(jadi && gerak >= 1) o += ubin(222, y, 92, 'H₂O', U) + (t < 3 ? panahTepi(326, y + 15, 354, y + 15, J, 5) : '');
+        else { if(i < h.a) o += ubin(190 + g, y, 48, 'HCl', '#c8455a') + (t >= 3 ? kecil(244, y + 20, 'sisa', 'start') : ''); if(i < h.b) o += ubin(294 - g, y, 56, 'NaOH', '#2f8391') + (t >= 3 ? kecil(288, y + 20, 'sisa', 'end') : ''); }
+      }
+      s.innerHTML = o; const sisa = h.a === h.b ? '' : ` Sisa ${desimal(Math.abs(h.a - h.b) * .05)} mol ${h.a > h.b ? 'HCl' : 'NaOH'} tidak ikut bereaksi.`;
+      if(t < 3) angka('?', '?', '?'); else angka(tanda(-h.q / 1000), desimal(h.n), tanda(-h.H));
+      if(t < 0) kata(`HCl ${desimal(h.a * .05)} mol dan NaOH ${desimal(h.b * .05)} mol, suhunya 28 °C.`); else if(t < 3) kata('Satu HCl berpasangan dengan satu NaOH, dan kalornya keluar\u00a0…');
+      else kata(`Larutan menerima ${h.V} × 4,2 × ${tulis(h.dT, 1)} = ${tulis(Math.round(h.q))} J dari ${desimal(h.n)} mol. Untuk 1 mol: <b>${tulis(h.H, 1)} kJ</b>.${sisa}`, 'ok');
+    }
+    function mulai(){ henti(); t = 0; henti = gerakkan(3, q => { t = Math.min(q, 2.99); segar(); }, () => { t = 3; segar(); const h = hitung(); pernah.add(h.n.toFixed(2)); lapor(isi, {dT: h.dT, a: h.a, b: h.b, macam: pernah.size}); }); }
+    function ulang(){ henti(); t = -1; segar(); }
+    segar();
+  });
+  misi('netral', {panas: k => k.dT > 13, sisa: k => k.b > k.a, sama: k => k.macam >= 2});
 })();
