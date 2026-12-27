@@ -52,7 +52,7 @@ Nomor atomnya 14. Bagaimana alamat elektron terakhirnya?
 1. Susunannya $\mathrm{1s^2\,2s^2\,2p^6\,3s^2\,3p^2}$. Subkulit terakhirnya 3p, jadi $n = 3$ dan $l = 1$.
 2. Panah pertama masuk ke kotak $m = -1$, panah kedua ke kotak $m = 0$.
 3. Panahnya ke atas, jadi $m = 0$ dan $s = +\frac{1}{2}$.
-### Brom
+### Bromin
 Nomor atomnya 35, dan ujungnya $\mathrm{4s^2\,3d^{10}\,4p^5}$.
 
 1. $n =$ [[4]] dan $l =$ [[1]]

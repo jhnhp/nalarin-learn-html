@@ -339,4 +339,108 @@
     pilih(0); ulang();
   });
   misi('ion', {salah: k => k.tolak, nikel: k => k.nama === 'Ni' && k.q === 2, kobalt: k => k.nama === 'Co' && k.q === 3});
+
+  /* ---------- 13. tiga sekawan Döbereiner, dan urutan Moseley ---------- */
+  buat('triade', isi => {
+    const T = [['Li', 'K', 6.94, 39.1, 'Na', 22.99, 'Natrium'], ['Cl', 'I', 35.45, 126.9, 'Br', 79.9, 'Bromin'], ['S', 'Te', 32.06, 127.6, 'Se', 78.97, 'Selenium'], ['N', 'As', 14.01, 74.92, 'P', 30.97, 'Fosfor']]; let a = 0, buka = false; const awal = () => Math.round(T[a][2] + (T[a][3] - T[a][2]) * .2);
+    const pilih = pilihan(isi, 'Tiga unsur yang mirip', T.map(t => `${t[0]} ? ${t[1]}`), i => { a = i; buka = false; g.v = awal(); segar(); }), s = bidang(isi, 118, 'Garis bilangan massa atom. Dua unsur sudah dipasang, yang di tengah harus ditebak massanya.'); s.style.marginTop = '10px';
+    const g = geser(kendali(isi), 'Tebakan massa yang di tengah', [7, 130, 1, awal()], v => v, () => { buka = false; segar(); }), kata = (tombol(isi, ['Periksa', () => { buka = true; segar(); }]), kabar(isi)), X = m => 20 + m * 2.42;
+    function segar(){
+      const [p, q, m1, m2, r, m, nama] = T[a], beda = Math.abs(g.v - m), tengah = (m1 + m2) / 2, tepat = beda <= 3, bola_ = (x, t, w) => `<circle cx="${r1(x)}" cy="42" r="17" ${warna(w)}/><text x="${r1(x)}" y="47.5" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">${t}</text>`;
+      s.innerHTML = garis('M20 72H346', 'var(--line-2)', 3) + [0, 50, 100].map(v => garis(`M${X(v)} 72v6`, 'var(--line-2)', 2) + (Math.abs(v - g.v) > 14 ? kecil(X(v), 92, v) : '')).join('') + (g.v < 112 ? kecil(348, 92, 'massa', 'end') : '') + garis(`M${r1(X(m1))} 60V72M${r1(X(m2))} 60V72`, D, 2) + bola_(X(m1), p, D) + bola_(X(m2), q, D)
+        + (buka ? garis(`M${r1(X(m))} 60V72`, tepat ? H : BURUK, 2) + bola_(X(m), r, tepat ? H : BURUK) : '') + `<path d="M${r1(X(g.v))} 75l-7 11h14z" ${warna(J)}/><rect x="${r1(X(g.v) - 19)}" y="85" width="38" height="25" rx="8" ${warna(J)}/><text x="${r1(X(g.v))}" y="103" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">${g.v}</text>`;
+      kata(!buka ? `Massa ${p} ${tulis(m1, 1)} dan ${q} ${tulis(m2, 1)}. Geser tebakanmu, lalu periksa.` : a === 3 ? `Fosfor ternyata ${tulis(m, 1)}, padahal tengahnya ${tulis(tengah, 1)}. Pola tiga sekawan <b>tidak berlaku untuk semua</b>.` : tepat ? `Tepat. ${nama} bermassa <b>${tulis(m, 1)}</b>, hampir persis di tengah kedua temannya.` : `${nama} bermassa ${tulis(m, 1)}. Coba ambil rata-rata kedua temannya.`, !buka ? '' : a === 3 || !tepat ? 'no' : 'ok');
+      lapor(isi, {a, buka, tepat});
+    }
+    pilih(0); segar();
+  });
+  misi('triade', {natrium: k => k.a === 0 && k.buka && k.tepat, bromin: k => k.a === 1 && k.buka && k.tepat, gagal: k => k.a === 3 && k.buka});
+
+  // [lambang, massa, nomor atom, energi sinar-X K-alfa dalam keV]; akar frekuensinya sebanding dengan nomor atom
+  buat('moseley', isi => {
+    const G = [['Dekat Te', [['Sb', 121.76, 51, 26.359], ['I', 126.9, 53, 28.612], ['Te', 127.6, 52, 27.472], ['Xe', 131.29, 54, 29.779], ['Cs', 132.91, 55, 30.973]], 'telurium lebih berat daripada iodin'], ['Dekat Co', [['Mn', 54.94, 25, 5.899], ['Fe', 55.85, 26, 6.404], ['Ni', 58.69, 28, 7.478], ['Co', 58.93, 27, 6.93], ['Cu', 63.55, 29, 8.048]], 'kobalt lebih berat daripada nikel'], ['Dekat Ar', [['S', 32.06, 16, 2.307], ['Cl', 35.45, 17, 2.622], ['K', 39.1, 19, 3.314], ['Ar', 39.95, 18, 2.958], ['Ca', 40.08, 20, 3.692]], 'argon lebih berat daripada kalium']];
+    let a = 0, urut = [], tanda1 = null; const pilih = pilihan(isi, 'Bagian tabel', G.map(x => x[0]), i => { a = i; mulai(); }), s = bidang(isi, 222, 'Grafik sinar-X lima unsur. Di bawahnya kartu unsur yang bisa ditukar tempatnya.'); s.style.marginTop = '10px';
+    const kata = kabar(isi), mulai = () => { urut = [...G[a][1]]; tanda1 = null; segar(); }, X = i => 42 + i * 69;
+    ketuk(s, 'i', i => { i = +i; if(tanda1 === null) tanda1 = i; else { if(tanda1 !== i) [urut[tanda1], urut[i]] = [urut[i], urut[tanda1]]; tanda1 = null; } segar(); });
+    function segar(){
+      const v = urut.map(u => Math.sqrt(u[3])), lo = Math.min(...v), hi = Math.max(...v), Y = x => 122 - (x - lo) / (hi - lo) * 88, benar = urut.every((u, i) => !i || u[2] > urut[i - 1][2]);
+      s.innerHTML = garis('M14 132V18M9 26L14 18L19 26', SAMAR, 2) + kecil(24, 22, 'akar frekuensi sinar-X', 'start') + garis(`M${X(0)} 122L${X(4)} 34`, 'var(--line-2)', 2, 'stroke-dasharray="5 6"') + garis('M' + v.map((x, i) => X(i) + ' ' + r1(Y(x))).join('L'), benar ? H : BURUK, 3) + v.map((x, i) => `<circle cx="${X(i)}" cy="${r1(Y(x))}" r="6" ${warna(benar ? H : BURUK)} stroke="var(--surface)" stroke-width="2"/>`).join('')
+        + urut.map((u, i) => `<g data-i="${i}" tabindex="0" role="button" aria-pressed="${tanda1 === i}" aria-label="${u[0]}, massa ${tulis(u[1], 2)}" style="cursor:pointer"><rect x="${X(i) - 31}" y="146" width="62" height="68" rx="10" style="fill:var(--surface-2);stroke:${tanda1 === i ? J : benar ? H : 'var(--line-2)'}" stroke-width="${tanda1 === i ? 3.4 : 2}"/>${teks(X(i), benar ? 184 : 179, u[0], 'style="font-size:20px;stroke:none"')}${kecil(X(i), benar ? 205 : 202, tulis(u[1], 2), 'middle', SAMAR)}${benar ? kecil(X(i), 163, u[2], 'middle', H) : ''}</g>`).join('');
+      kata(benar ? `Lurus. Urutannya sekarang menurut <b>nomor atom</b>, walaupun ${G[a][2]}.` : tanda1 !== null ? `${urut[tanda1][0]} dipegang. Ketuk unsur lain untuk bertukar tempat.` : 'Unsurnya diurutkan menurut massa, dan garisnya patah. Ketuk dua kartu untuk menukarnya.', benar ? 'ok' : '');
+      lapor(isi, {a, benar});
+    }
+    pilih(0); mulai();
+  });
+  misi('moseley', {te: k => k.a === 0 && k.benar, co: k => k.a === 1 && k.benar, ar: k => k.a === 2 && k.benar});
+
+  /* ---------- 14. tabel periodik empat blok ---------- */
+  const SIMBOL = 'H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr Rb Sr Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Xe Cs Ba La Ce Pr Nd Pm Sm Eu Gd Tb Dy Ho Er Tm Yb Lu Hf Ta W Re Os Ir Pt Au Hg Tl Pb Bi Po At Rn Fr Ra Ac Th Pa U Np Pu Am Cm Bk Cf Es Fm Md No Lr Rf Db Sg Bh Hs Mt Ds Rg Cn Nh Fl Mc Lv Ts Og'.split(' ');
+  const NAMA = 'Hidrogen,Helium,Litium,Berilium,Boron,Karbon,Nitrogen,Oksigen,Fluorin,Neon,Natrium,Magnesium,Aluminium,Silikon,Fosfor,Belerang,Klorin,Argon,Kalium,Kalsium,Skandium,Titanium,Vanadium,Krom,Mangan,Besi,Kobalt,Nikel,Tembaga,Seng,Galium,Germanium,Arsen,Selenium,Bromin,Kripton,Rubidium,Stronsium,Itrium,Zirkonium,Niobium,Molibdenum,Teknesium,Rutenium,Rodium,Paladium,Perak,Kadmium,Indium,Timah,Antimon,Telurium,Iodin,Xenon,Sesium,Barium,Lantanum,Serium,Praseodimium,Neodimium,Prometium,Samarium,Europium,Gadolinium,Terbium,Disprosium,Holmium,Erbium,Tulium,Iterbium,Lutesium,Hafnium,Tantalum,Wolfram,Renium,Osmium,Iridium,Platina,Emas,Raksa,Talium,Timbal,Bismut,Polonium,Astatin,Radon,Fransium,Radium,Aktinium,Torium,Protaktinium,Uranium,Neptunium,Plutonium,Amerisium,Kurium,Berkelium,Kalifornium,Einsteinium,Fermium,Mendelevium,Nobelium,Lawrensium,Ruterfordium,Dubnium,Seaborgium,Bohrium,Hasium,Meitnerium,Darmstadtium,Roentgenium,Kopernisium,Nihonium,Flerovium,Moskovium,Livermorium,Tenesin,Oganeson'.split(',');
+  const ROMAWI = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'], MULIA = [[86, 'Rn'], [54, 'Xe'], [36, 'Kr'], [18, 'Ar'], [10, 'Ne'], [2, 'He'], [0, '']];
+  // susunan yang tidak menuruti Aufbau, dari hasil pengukuran
+  const KECUALI = {24: '4s1 3d5', 29: '4s1 3d10', 41: '5s1 4d4', 42: '5s1 4d5', 44: '5s1 4d7', 45: '5s1 4d8', 46: '4d10', 47: '5s1 4d10', 57: '6s2 5d1', 58: '6s2 4f1 5d1', 64: '6s2 4f7 5d1', 78: '6s1 4f14 5d9', 79: '6s1 4f14 5d10', 89: '7s2 6d1', 90: '7s2 6d2', 91: '7s2 5f2 6d1', 92: '7s2 5f3 6d1', 93: '7s2 5f4 6d1', 96: '7s2 5f7 6d1', 103: '7s2 5f14 7p1'};
+  // [periode, kolom, urutan di deret f]
+  const letak = z => { const p = [2, 10, 18, 36, 54, 86, 118].findIndex(a => z <= a) + 1, i = z - [0, 0, 2, 10, 18, 36, 54, 86][p]; if(p === 1) return [1, z === 1 ? 1 : 18]; if(p < 4) return [p, i <= 2 ? i : i + 10]; if(p < 6 || i <= 2) return [p, i]; return i <= 17 ? [p, 0, i - 2] : [p, i - 14]; };
+  const golongan = z => { const [, c, f] = letak(z); return f ? (z < 89 ? 'lantanida' : 'aktinida') : 'golongan ' + (c <= 2 ? ROMAWI[c] + 'A' : c >= 13 ? ROMAWI[c - 10] + 'A' : [, , , 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'VIII', 'VIII', 'I', 'II'][c] + 'B'); }, blokZ = z => { const [, c, f] = letak(z); return f ? 'f' : z === 2 || c <= 2 ? 's' : c >= 13 ? 'p' : 'd'; };
+  const pendek = z => { const [n, gas] = MULIA.find(x => x[0] < z); let luar = KECUALI[z] && KECUALI[z].split(' ').map(t => [t.slice(0, 2), t.slice(2)]); if(!luar){ let lewat = 0, sisa = z; luar = []; for(const u of URUT){ if(sisa <= 0) break; const k = Math.min(sisa, MUAT[u[1]]); if(lewat >= n) luar.push([u, k]); lewat += MUAT[u[1]]; sisa -= k; } } return (gas ? `[${gas}] ` : '') + luar.map(([u, k]) => u + pangkat(k)).join(' '); };
+  buat('blok', isi => {
+    const CARI = [28, 50, 29]; let a = 0, z = 0; const dapat = new Set(), pilih = pilihan(isi, 'Logam yang dicari', ['Logam 1', 'Logam 2', 'Logam 3'], i => { a = i; z = 0; segar(); }), s = bidang(isi, 244, 'Tabel periodik dengan empat warna blok. Ketuk sebuah kotak untuk melihat unsurnya.'); s.style.marginTop = '10px'; const kata = kabar(isi), L = 18.7, X0 = 20, Y = (p, f) => f ? 172 + (p - 6) * 21 : 6 + (p - 1) * 21;
+    const SEL = SIMBOL.map((_, i) => { const n = i + 1, [p, c, f] = letak(n); return [n, X0 + (f ? f + 1.5 : c - 1) * L, Y(p, f)]; });
+    s.style.touchAction = 'manipulation'; s.addEventListener('click', ev => { const g = ev.target.closest('[data-z]'); if(g){ z = +g.dataset.z; segar(); } });
+    // dengan papan ketik: panah kiri dan kanan pindah satu nomor atom
+    s.tabIndex = 0; s.addEventListener('keydown', ev => { const d = {ArrowRight: 1, ArrowLeft: -1}[ev.key]; if(d){ ev.preventDefault(); z = jepit(z + d, 1, 118); segar(); } });
+    function segar(){
+      const t = CARI[a], benar = z === t, [p, c] = letak(t), P = z ? letak(z) : []; if(benar) dapat.add(a);
+      s.innerHTML = [1, 2, 3, 4, 5, 6, 7].map(i => kecil(9, Y(i) + 15, i)).join('') + SEL.map(([n, x, y]) => { const w = BLOK[blokZ(n)], ini = n === z; return `<rect data-z="${n}" x="${r1(x + .8)}" y="${y}" width="${L - 1.6}" height="19" rx="3.4" fill="${w}" fill-opacity="${z && !ini ? .5 : .85}" ${ini ? `style="stroke:var(--ink);cursor:pointer" stroke-width="3"` : 'style="cursor:pointer"'}/>`; }).join('')
+        + [['s', 38.7, 163], ['d', 151, 105], ['p', 300, 105], ['f', 190, 209]].map(([b, x, y]) => `<text x="${x}" y="${y}" text-anchor="middle" font-size="17" font-weight="800" fill="#fff" stroke="${BLOK[b]}" stroke-width="3.5" paint-order="stroke" style="pointer-events:none">${b}</text>`).join('')
+        + (z ? teks(62, 44, SIMBOL[z - 1], 'style="font-size:30px;stroke:none;text-anchor:start"') + kecil(112, 22, NAMA[z - 1] + ', ' + z, 'start', TINTA) + kecil(112, 39, pendek(z), 'start', D) + kecil(112, 56, (P[2] ? '' : golongan(z).replace('golongan ', '') + ', ') + 'periode ' + P[0] + (P[2] ? ', ' + golongan(z) : ''), 'start') : kecil(62, 34, 'nomor di kiri = periode', 'start'))
+        + `<rect x="20" y="219" width="337" height="24" rx="7" style="fill:var(--surface-2)"/>` + teks(188, 236, 'cari: ' + pendek(t), 'style="stroke:none"');
+      kata(!z ? 'Lihat susunan yang dicari, lalu ketuk kotaknya.' : benar ? `Ketemu. Itu <b>${NAMA[t - 1].toLowerCase()}</b>, ${golongan(t)}, periode ${p}.` : P[0] !== p ? `Barisnya belum cocok. Kulit terbesar yang dicari adalah ${p}, jadi carilah di periode ${p}.` : blokZ(z) !== blokZ(t) ? `Periodenya sudah benar. Susunannya berakhir di ${blokZ(t)}, jadi carilah di blok ${blokZ(t)}.` : `Hampir. Geser ke ${z < t ? 'kanan' : 'kiri'} ${Math.abs(P[1] - c)} kotak.`, benar ? 'ok' : '');
+      lapor(isi, {a, benar});
+    }
+    pilih(0); segar();
+  });
+  misi('blok', {satu: k => k.a === 0 && k.benar, dua: k => k.a === 1 && k.benar, tiga: k => k.a === 2 && k.benar});
+
+  /* ---------- 15. jari-jari kovalen (Cordero 2008) dan jari-jari ion bilangan koordinasi 6 (Shannon 1976), dalam pm ---------- */
+  buat('jari', isi => {
+    const T = [[2, 'Li 128 76 + Be 96 45 2+ B 84 27 3+ C 76 N 71 O 66 140 2− F 57 133 − Ne 58', 3], [3, 'Na 166 102 + Mg 141 72 2+ Al 121 53.5 3+ Si 111 P 107 S 105 184 2− Cl 102 181 − Ar 106', 11], [4, 'K 203 138 + Ca 176 100 2+ Ga 122 62 3+ Ge 120 As 119 Se 120 198 2− Br 120 196 − Kr 116', 19], [5, 'Rb 220 152 + Sr 195 118 2+ In 142 80 3+ Sn 139 Sb 139 Te 138 221 2− I 139 220 − Xe 140', 37], [6, 'Cs 244 167 + Ba 215 135 2+ Tl 145 88.5 3+ Pb 146 Bi 148 Po 140 At 150 Rn 150', 55]];
+    const A = T.flatMap(([p, d]) => d.match(/[A-Z][a-z]?(?: [\d.]+(?![\d.+−]))+(?: \d?[+−])?/g).map((t, i) => { const b = t.split(' '); return {n: b[0], r: +b[1], ion: b[3] ? +b[2] : null, q: b[3] ? b[3].replace(/\d/, d => pangkat(d)).replace('+', '⁺').replace('−', '⁻') : '', p, i, z: SIMBOL.indexOf(b[0]) + 1}; }));
+    let ion = false, a = A[8], lama = null; const pilih = pilihan(isi, 'Yang ditampilkan', ['Atom', 'Ion'], i => { ion = !!i; lama = null; if(ion && !a.ion) a = A[8]; segar(); }), s = bidang(isi, 322, 'Atas: atom yang dipilih, digambar sebanding dengan ukurannya. Bawah: ukuran atom golongan utama dari periode 2 sampai 6.'); s.style.marginTop = '10px'; const kata = kabar(isi);
+    ketuk(s, 'a', n => { const b = A.find(x => x.n === n); if(ion && !b.ion) return; if(b !== a){ lama = a; a = b; } segar(); });
+    const ROM = ['IA', 'IIA', 'IIIA', 'IVA', 'VA', 'VIA', 'VIIA', 'VIIIA'], K = .078, B = .185;
+    function segar(){
+      const kulit = ion ? (a.q.includes('⁻') ? a.p : a.p - 1) : a.p, R = (ion ? a.ion : a.r) * B, besar = ion && a.ion > a.r, xc = 78, yc = 54; let t = `<circle cx="${xc}" cy="${yc}" r="${r1(R)}" fill="${BLOK[a.i < 2 ? 's' : 'p']}" fill-opacity=".2"/>`; for(let k = 1; k <= kulit; k++) t += `<circle cx="${xc}" cy="${yc}" r="${r1(R * k / kulit)}" fill="none" style="stroke:${k === kulit ? D : 'var(--line-2)'}" stroke-width="${k === kulit ? 2.6 : 1.4}"/>`;
+      if(ion) t += `<circle cx="${xc}" cy="${yc}" r="${r1(a.r * B)}" fill="none" style="stroke:${J}" stroke-width="2" stroke-dasharray="4 4"/>`; t += `<circle cx="${xc}" cy="${yc}" r="3.4" fill="#d9493a"/>`;
+      t += teks(150, 26, NAMA[a.z - 1] + (ion ? ', ' + a.n + a.q : ''), 'style="text-anchor:start;font-size:16px;stroke:none"') + kecil(150, 47, `${a.z} proton, ${kulit} kulit`, 'start') + teks(150, 70, `${tulis(ion ? a.ion : a.r, ion && a.ion % 1 ? 1 : 0)} pm`, `style="text-anchor:start;font-size:18px;stroke:none;fill:${D}"`) + (ion ? kecil(150, 90, `atomnya ${a.r} pm (jingga)`, 'start', J) : '');
+      t += ROM.map((r, i) => kecil(28 + i * 43.5, 121, r)).join('') + A.map(x => { const r = ion ? x.ion : x.r, cx = 28 + x.i * 43.5, cy = 145 + (x.p - 2) * 39, ini = x === a, w = BLOK[x.i < 2 ? 's' : 'p']; return `<g data-a="${x.n}" tabindex="0" role="button" aria-label="${NAMA[x.z - 1]}" style="cursor:pointer"><rect x="${r1(cx - 21)}" y="${cy - 19}" width="42" height="38" rx="8" style="fill:${ini ? 'var(--surface-2)' : 'transparent'};stroke:${ini ? 'var(--w-d)' : 'transparent'}" stroke-width="2"/>${r ? `<circle cx="${r1(cx)}" cy="${cy - 2}" r="${r1(r * K)}" fill="${w}" fill-opacity="${ini ? .95 : .6}"/>` : ''}${ion && r ? `<circle cx="${r1(cx)}" cy="${cy - 2}" r="${r1(x.r * K)}" fill="none" style="stroke:${J}" stroke-width="1.2" stroke-dasharray="3 3"/>` : ''}${kecil(cx, cy + 17, x.n, 'middle', r ? TINTA : SAMAR)}</g>`; }).join('');
+      s.innerHTML = t; let b = '', jenis = '', kasus = ''; const L = lama;
+      if(ion){ b = besar ? `Elektron bertambah, sehingga saling menolak lebih kuat. Ionnya <b>lebih besar</b> daripada atomnya.` : `Kulit terluarnya hilang bersama elektron valensinya. Ionnya <b>lebih kecil</b> daripada atomnya.`; jenis = 'ok'; }
+      else if(L && L.p === a.p){ const kn = a.i > L.i; kasus = 'periode'; b = `Seperiode dengan ${L.n}: kulitnya tetap ${a.p}, protonnya ${kn ? 'bertambah' : 'berkurang'} ${Math.abs(a.z - L.z)}. Tarikan intinya ${kn ? 'lebih kuat' : 'lebih lemah'}, jadi atomnya <b>${a.r < L.r ? 'mengecil' : a.r > L.r ? 'membesar' : 'hampir sama'}</b>.`; }
+      else if(L && L.i === a.i){ const bw = a.p > L.p; kasus = 'golongan'; b = `Segolongan dengan ${L.n}: kulitnya ${bw ? 'bertambah' : 'berkurang'} ${Math.abs(a.p - L.p)}, jadi atomnya <b>${a.r > L.r ? 'membesar' : a.r < L.r ? 'mengecil' : 'hampir sama'}</b>.`; }
+      else b = `Ketuk unsur lain yang sebaris atau sekolom dengan ${a.n} untuk membandingkannya.`;
+      kata(b, jenis); lapor(isi, {n: a.n, lama: L && L.n, ion, besar, kasus});
+    }
+    pilih(0); segar();
+  });
+  misi('jari', {terbesar: k => !k.ion && k.n === 'Cs', periode: k => !k.ion && k.lama === 'Na' && k.n === 'Cl', ion: k => k.ion && k.besar});
+
+  /* ---------- 16. energi ionisasi pertama Z = 1 sampai 37 (NIST), kJ/mol ---------- */
+  buat('ionisasi', isi => {
+    const E = [1312, 2372, 520, 900, 801, 1086, 1402, 1314, 1681, 2081, 496, 738, 578, 787, 1012, 1000, 1251, 1521, 419, 590, 633, 659, 651, 653, 717, 762, 760, 737, 745, 906, 579, 762, 944, 941, 1140, 1351, 403], X = z => 34 + (z - 1) * 8.75, Y = e => 172 - e * .0655;
+    const s = bidang(isi, 262, 'Grafik energi ionisasi pertama untuk nomor atom 1 sampai 37. Di bawahnya kotak elektron terluar unsur yang dipilih.'), g = geser(kendali(isi), 'Nomor atom', [1, 37, 1, 6], z => `${z}, ${NAMA[z - 1].toLowerCase()}`, segar), kata = kabar(isi);
+    function segar(){
+      const z = g.v, e = E[z - 1], kiri = z > 1 ? E[z - 2] : 0, gas = [2, 10, 18, 36].includes(z), alkali = [3, 11, 19, 37].includes(z), luar = pendek(z).replace(/^\[\w+\] /, '').split(' ').map(t => [t.slice(0, 2), +t.slice(2).replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g, c => '⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c))]).filter(([u]) => !(u[1] === 'd' && z > 30)), lebar = luar.reduce((t, [u]) => t + MUAT[u[1]] / 2 * 25 + 16, -16); let x = 180 - lebar / 2;
+      let t = [0, 1000, 2000].map(v => garis(`M30 ${Y(v)}H354`, 'var(--line-2)', 1.2) + kecil(2, Y(v) + (v ? 5 : 0), v ? tulis(v) : '0', 'start')).join('') + kecil(354, 14, 'kJ/mol', 'end') + garis('M' + E.map((v, i) => r1(X(i + 1)) + ' ' + r1(Y(v))).join('L'), D, 2.2) + E.map((v, i) => `<circle cx="${r1(X(i + 1))}" cy="${r1(Y(v))}" r="${[2, 10, 18, 36].includes(i + 1) || [3, 11, 19, 37].includes(i + 1) ? 3.4 : 2.2}" ${warna([2, 10, 18, 36].includes(i + 1) ? U : [3, 11, 19, 37].includes(i + 1) ? J : D)}/>`).join('');
+      for(const n of [2, 3, 10, 11, 18, 19, 36, 37]) if(n !== z && !([11, 37].includes(n) && z === n - 1)) t += kecil(X(n) + (n === 2 ? 12 : 0), n < 4 || gas ? Y(E[n - 1]) + ([2, 10, 18, 36].includes(n) ? (n === 2 ? 4 : -9) : 18) : Y(E[n - 1]) + ([10, 18, 36].includes(n) ? -9 : 18), SIMBOL[n - 1], n === 2 ? 'start' : 'middle');
+      t += garis(`M${r1(X(z))} ${r1(Y(e) + 9)}V172`, J, 1.6, 'stroke-dasharray="3 4"') + `<circle cx="${r1(X(z))}" cy="${r1(Y(e))}" r="7" fill="none" style="stroke:${J}" stroke-width="3"/>`;
+      t += luar.map(([u, k]) => { const n = MUAT[u[1]] / 2, w = BLOK[u[1]], x0 = x; x += n * 25 + 16; return hund(k, n).map(([p, q], i) => `<rect x="${r1(x0 + i * 25)}" y="200" width="23" height="32" rx="4" fill="${w}" fill-opacity=".17" stroke="${w}" stroke-width="1.5"/>` + (p ? panahSpin(x0 + i * 25 + (q ? 7 : 11.5), 216, 21, true, D) : '') + (q ? panahSpin(x0 + i * 25 + 16, 216, 21, false, D) : '')).join('') + kecil(x0 + n * 12.5 - 1, 250, u + pangkat(k), 'middle', TINTA); }).join('');
+      s.innerHTML = t; const nama = NAMA[z - 1];
+      kata(`${nama}: <b>${tulis(e)} kJ/mol</b>. ` + (gas ? 'Puncak. Kulit terluarnya penuh, jadi elektronnya sulit dilepas.' : alkali ? 'Lembah. Elektron terluarnya sendirian di kulit baru, jauh dari inti.' : z === 5 || z === 13 ? `Turun sedikit, sebab elektron ${luar[1][0]} energinya lebih tinggi daripada ${luar[0][0]}.` : z === 8 || z === 16 ? 'Turun sedikit. Dua elektron berbagi satu kotak dan saling menolak.' : z === 1 ? 'Satu elektron, langsung ditarik satu proton.' : e > kiri ? 'Lebih besar daripada tetangga kirinya.' : 'Lebih kecil daripada tetangga kirinya.'), gas || alkali || [5, 8, 13, 16].includes(z) ? 'ok' : '');
+      lapor(isi, {z});
+    }
+    segar();
+  });
+  const singgah = new Set(), pernah = (z, ...semua) => { if(semua.includes(z)) singgah.add(z); return semua.every(x => singgah.has(x)); };
+  misi('ionisasi', {puncak: k => k.z === 2, lembah: k => pernah(k.z, 3, 11, 19), turun: k => pernah(k.z, 5, 8)});
 })();

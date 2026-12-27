@@ -68,7 +68,7 @@ Nomor atomnya 34. Tulis susunannya dengan cara pendek.
 1. Gas mulia sebelum selenium adalah argon, 18 elektron.
 2. Sisa 16 elektron: 2 ke 4s, 10 ke 3d, 4 ke 4p.
 3. $\mathrm{[Ar]\,4s^2\,3d^{10}\,4p^4}$
-### Yodium
+### Iodin
 Nomor atomnya 53.
 
 1. Gas mulia sebelumnya kripton, [[36]] elektron. Sisanya [[17]].
