@@ -1274,25 +1274,30 @@ def _gelang(R1, R2, t, m, y=0, bulat=.0):
     """Gelang sejajar bidang (x, z) berpusat di titik nol: jari-jari dalam R1, luar R2, tebal t."""
     h = t / 2; b = min(bulat, h * .9, (R2 - R1) * .45); return bubut([(R1, -h + b), (R1 + b, -h), (R2 - b, -h), (R2, -h + b), (R2, h - b), (R2 - b, h), (R1 + b, h), (R1, h - b), (R1, -h + b)], m, (0, y, 0), rot=(pi / 2, 0, 0), seg=128, sudut=30)
 def u8_gir_tempat():
-    """Bagian belakang sepeda dari sisi kanannya, dua kotak 36 x 21,5 satuan yang dipasang bertumpuk (72 x 21,5). Letak dalam satuan SVG di dalam kotak:
-    kotak 0: ban dan pelek belakang berpusat di (110; 112), jari-jari luar 95 dan dalam 79, tanpa jari-jari; muka jalan y = 207. Kotak 1: rangka merah saja: ujung belakang di (110; 112), poros engkol (240; 112).
+    """Bagian belakang sepeda dari sisi kanannya, dua kotak 38 x 21,5 satuan yang dipasang bertumpuk (76 x 21,5). Letak dalam satuan SVG di dalam kotak:
+    kotak 0: ban dan pelek belakang berpusat di (110; 112), jari-jari luar 95 dan dalam 79. Kotak 1: rangka merah saja: ujung belakang di (110; 112), poros engkol (240; 112).
+    Jalan (muka y = 207), kembang ban, dan lubang peleknya digambar kode, karena ikut bergerak. Kotaknya 2 satuan lebih lebar daripada bidangnya, supaya pipa rangkanya tetap sampai ke tepi saat sepedanya dimiringkan 4 derajat di tanjakan.
     Urutan memasang: kotak 0, jari-jari yang berputar, engkol jauh, kotak 1, gir, rantai, engkol dekat, pedal."""
-    P = _peta(72, 21.5); X = lambda x: x / 10 - 36; z0 = P(0, 207)[2]; r = _acak(6)
-    kubus((36.0, 3.4, .9), (X(180), .2, z0 - .45), mat('jalan gir', '#6a7080', .95, benjol=.6, frek=14, jarak=.03, ragam=.3, gelap='#565b69'), .03); [kubus((2.6, .3, .02), (X(x), -1.0, z0 + .002), mat('marka gir', '#f2f0e6', .8), 0) for x in (30, 90, 150, 210, 270, 330)]
-    c = P(110, 112); b, bm_, v = mat('ban gir', '#2a2d36', .85, benjol=.2, frek=20), mat('kembang ban gir', '#1f2129', .9), mat('pelek gir', '#c4ccd8', .3, logam=.75, lapis=.4)
-    with Kumpul() as g:
-        pipa([(9.02 * cos(2 * pi * i / 96), 0, 9.02 * sin(2 * pi * i / 96)) for i in range(96)], .47, b, siklik=True); _gelang(7.9, 8.62, .62, v, 0, .12); bm = bmesh.new()
-        for i in range(120):
-            a = 2 * pi * i / 120
-            for s in (-1, 1): bmesh.ops.create_cube(bm, size=1, matrix=Matrix.Rotation(-a - (.026 if s > 0 else 0), 4, 'Y') @ Matrix.Translation((9.36, s * .20, 0)) @ Matrix.Diagonal((.24, .26, .22, 1)))
-        dari_bm('kembang ban gir', bm, bm_, (0, 0, 0), (0, 0, 0), False); [bola(.05, (8.25 * cos(2 * pi * i / 32 + .1), -.32, 8.25 * sin(2 * pi * i / 32 + .1)), mat('lubang pelek', '#5b626e', .5), seg=10) for i in range(32)]
+    P = _peta(76, 21.5); c = P(110, 112); b, v = mat('ban gir', '#2a2d36', .85, benjol=.2, frek=20), mat('pelek gir', '#c4ccd8', .3, logam=.75, lapis=.4)
+    with Kumpul() as g: pipa([(9.02 * cos(2 * pi * i / 96), 0, 9.02 * sin(2 * pi * i / 96)) for i in range(96)], .47, b, siklik=True); _gelang(7.9, 8.62, .62, v, 0, .12)
     induk(g.isi, tuple(c))
     # rangka: pipa-pipanya keluar dari tepi atas dan kanan gambar
-    dx = 36.0; Q = lambda x, y, d=0: tuple(P(x + 360, y, d)); m, l, h = mat('rangka gir', '#e0322a', .28, lapis=1), _besi('#c9d1db', .26), mat('hitam rangka', '#2a2d36', .55); T = lambda p, q, r1, r2=None, d=0, d2=None, mm=m: antara(Q(*p, d), Q(*q, d if d2 is None else d2), r1, mm, r2, seg=40)
+    Q = lambda x, y, d=0: tuple(P(x + 380, y, d)); m, l, h = mat('rangka gir', '#e0322a', .28, lapis=1), _besi('#c9d1db', .26), mat('hitam rangka', '#2a2d36', .55); T = lambda p, q, r1, r2=None, d=0, d2=None, mm=m: antara(Q(*p, d), Q(*q, d if d2 is None else d2), r1, mm, r2, seg=40)
     E, R = (240, 112), (110, 112); T(E, (201, -20), .92); T(E, (392, -14), 1.08)
     for s in (1, -1): T(R, (205, -6), .34, .44, s * 1.05, s * .5); T(R, (232, 112), .38, .56, s * 1.05, s * .8); [profil([(Q(*p)[0], Q(*p)[2]) for p in [(110 + 8.2 * cos(rad(a)), 112 - 8.2 * sin(rad(a))) for a in range(100, 341, 20)] + [(126, 115.5), (128, 108.5), (118, 98)]], .22, m, s * 1.05, .06)]
     silinder(1.28, 3.0, (Q(*E)[0], 1.5, Q(*E)[2]), m, .12, (pi / 2, 0, 0)); cakram(Q(*E)[0], -1.45, Q(*E)[2], 1.02, .3, l, .08); cakram(Q(*E)[0], -1.6, Q(*E)[2], .5, .3, h, .06); cakram(Q(*R)[0], -1.25, Q(*R)[2], .46, .34, l, .08)
-    _terang(2.6); kamera_datar(72, 4); return dict(tembus=True)
+    _terang(2.6); kamera_datar(76, 4); return dict(tembus=True)
+def u8_pesepeda():
+    """Remaja berhelm mengayuh sepeda gunung merah ke kanan, dilihat tepat dari samping. Delapan kotak 3,6 x 3,6 satuan berderet (28,8 x 3,6); di kotak ke-k engkolnya sudah berputar 45k derajat searah jarum jam, mulai dari pedal dekat di depan.
+    Letak dalam satuan SVG di dalam kotak 36 x 36: tanah y = 34,5; tengah kedua roda x = 18."""
+    P = _peta(28.8, 3.6); k = 1.62; J = {**AKU, 'celana': '#3f5f9e'}
+    for i in range(8):
+        with Kumpul() as luar:
+            with Kumpul() as g: H = _sepeda_gunung(putar=-rad(45 * i), besar=1.25)
+            induk(g.isi, (0, 0, 0), skala=k); W = lambda x, y, z: (k * x, k * y, k * z)
+            _boneka(W(-.265, 0, 1.0), [W(H[0][0] - .05, -.15, H[0][1] + .012), W(H[1][0] - .05, .15, H[1][1] + .012)], [W(.318, -.27, .985), W(.318, .27, .985)], leher=(1.02, 1.46), s=k / 1.5, pandang=(9, 0, 2.0), siku=((-.5, -.9, -.6), (-.5, .9, -.6)), lutut=((1, -.12, .2), (1, .12, .2)), topi='#f5f5f0', lengan=.6, **J)
+        c = P(18 + 36 * i, 34.5); induk(luar.isi, (c.x - .01 * k, 0, c.z))
+    _terang(2.6); kamera_datar(28.8, 4); return dict(tembus=True)
 def u8_gir_roda():
     """Bagian sepeda yang diputar kode, 56 x 20 satuan. Letak dalam satuan SVG: jari-jari roda dan as di kotak (0; 0) 200 x 200, pusat (100; 100), sampai jari-jari 81, dengan satu pemantul jingga supaya putarannya terlihat.
     Engkol dekat di kotak (200; 0) 120 x 120, pusat (260; 60), ujungnya (308; 60). Engkol jauh di kotak (320; 70) 120 x 120, pusat (380; 130), ujungnya (428; 130). Pedal dekat berpusat di (230; 150), pedal jauh di (290; 150), masing-masing kotak 60 x 40; pedalnya tidak ikut miring.
@@ -1403,15 +1408,15 @@ def _tas_gantung(belakang=True, depan=True, s=12.0):
     for o in list(g.isi):
         if o.data and o.data.materials and o.data.materials[0].name.startswith('tali tas'): g.isi.remove(o); bpy.data.objects.remove(o, do_unlink=True)
     induk(g.isi, (0, 0, -H), (0, 0, 0), s)
-LETAK_LENGAN = [-20 + 7.162 * i for i in range(7)]
+LETAK_LENGAN = [-20 + 3.581 * i for i in range(13)]
 def u8_lengan():
-    """Lengan peraga dengan tulang dan otot bisep, 3 x 3 kotak 26 x 26 satuan (780 x 780 satuan SVG). Letak dalam satuan SVG di dalam kotak 260 x 260:
-    kotak 0-6: sikunya (45; 180); 5 satuan = 1 cm. Sudut lengan bawah -20, -12,8, -5,7, 1,5, 8,6, 15,8, dan 23 derajat, satu kotak untuk setiap otot memendek 0,5 cm. Bisep menempel 20 satuan dari siku, pangkal jari (tempat beban) 180 satuan dari siku; ujung bawah lengan baju 124 satuan di atas siku.
-    Kotak 7: tas sayur dan tali di balik lengan; kotak 8: tali yang lewat di muka lengan. Titik gantungnya (130; 25) di kedua kotak."""
+    """Lengan peraga dengan tulang dan otot bisep, 5 x 3 kotak 25 x 25 satuan (1250 x 750 satuan SVG). Letak dalam satuan SVG di dalam kotak 250 x 250:
+    kotak 0-12: sikunya (43; 180); 5 satuan = 1 cm. Sudut lengan bawah dari -20 sampai 23 derajat, satu kotak untuk setiap otot memendek 0,25 cm (3,581 derajat). Bisep menempel 20 satuan dari siku, pangkal jari (tempat beban) 180 satuan dari siku; ujung bawah lengan baju 124 satuan di atas siku.
+    Kotak 13: tas sayur dan tali di balik lengan; kotak 14: tali yang lewat di muka lengan. Titik gantungnya (125; 25) di kedua kotak."""
     m = _bahan_tubuh()
-    for i, t in enumerate(LETAK_LENGAN): induk(_isi(lambda: _lengan8(t, m)), (-39 + 26 * (i % 3) + 4.5, 0, 39 - 26 * (i // 3) - 18.0))
-    [induk(_isi(lambda: _tas_gantung(k == 7, k == 8)), (-39 + 26 * (k % 3) + 13, 0, 39 - 52 - 2.5)) for k in (7, 8)]
-    _terang(2.6); kamera_datar(78, 0); return dict(tembus=True)
+    for i, t in enumerate(LETAK_LENGAN): induk(_isi(lambda: _lengan8(t, m)), (-62.5 + 25 * (i % 5) + 4.3, 0, 37.5 - 25 * (i // 5) - 18.0))
+    [induk(_isi(lambda: _tas_gantung(k == 13, k == 14)), (-62.5 + 25 * (k % 5) + 12.5, 0, 37.5 - 50 - 2.5)) for k in (13, 14)]
+    _terang(2.6); kamera_datar(125, 0); return dict(tembus=True)
 def _cm(P): return [tuple(v / 2 for v in p) for p in P]
 def _kaki8(m, celana=True):
     """Kaki kiri yang berjinjit dilihat dari sisi dalamnya, jari ke kanan (1 satuan = 2 cm). Titik nol = lantai di bawah pangkal ibu jari (tumpu). Sendi pergelangan (beban) di (-3,46; 7,55), tempel urat tumit di tulang tumit (kuasa) di (-6,8; 7,4). Kaki celananya mulai z = 20,5."""
