@@ -49,7 +49,7 @@ Biru rantai utama, jingga cabang.
 3. Tulis **nomor cabang, nama cabang, lalu rantai utama**.
 :::
 
-Cabangnya disebut **gugus alkil**, yaitu alkana yang kehilangan satu atom H. Akhiran *-ana* berubah menjadi *-il*.
+Cabangnya disebut **gugus alkil**, yaitu alkana yang kehilangan satu atom H. Akhiran *-⁠ana* berubah menjadi *-⁠il*.
 
 | Gugus alkil | Struktur |
 |---|---|
@@ -85,7 +85,7 @@ bahas: Rantai utamanya 7 atom C dan berbelok di kanan. Cabangnya nomor 3 dari 
 :::nyata
 ### Kulkas
 ikon: salju
-Banyak kulkas memakai gas pendingin berkode [R-600a, yaitu isobutana](https://en.wikipedia.org/wiki/Isobutane). Nama IUPAC-nya 2-⁠metilpropana.
+Banyak kulkas memakai gas pendingin berkode [R-600a, yaitu isobutana](https://en.wikipedia.org/wiki/Isobutane). Nama IUPAC-⁠nya 2-⁠metilpropana.
 ### Label bahan kimia
 ikon: gelas
 Nama IUPAC dipakai di seluruh dunia, jadi isi botol tetap jelas walaupun bahasanya berbeda.

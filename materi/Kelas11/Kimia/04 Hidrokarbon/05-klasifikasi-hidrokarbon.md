@@ -20,7 +20,7 @@ Kalau unsurnya sama, apa yang membuat ketiganya berbeda?
 ## Tebak dulu | Rantai ditutup menjadi cincin
 
 :::tebak cincin
-Kedua ujung rantai enam karbon disambung menjadi cincin. Jumlah atom H-nya …
+Kedua ujung rantai enam karbon disambung menjadi cincin. Jumlah atom H-⁠nya …
 - tetap
 - bertambah 2
 - * berkurang 2
@@ -44,7 +44,7 @@ Tanyakan dulu ada tidaknya cincin benzena, lalu ada tidaknya ikatan rangkap.
 :::
 
 :::definisi Jenuh dan tak jenuh
-- **Jenuh**: semua ikatan antarkarbonnya tunggal, jadi jumlah H-nya sudah paling banyak.
+- **Jenuh**: semua ikatan antarkarbonnya tunggal, jadi jumlah H-⁠nya sudah paling banyak.
 - **Tak jenuh**: ada ikatan rangkap dua atau rangkap tiga, jadi masih bisa menerima atom lain.
 :::
 

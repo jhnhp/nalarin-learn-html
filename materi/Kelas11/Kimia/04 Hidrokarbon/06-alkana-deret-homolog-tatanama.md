@@ -68,14 +68,14 @@ Mulai dari pentana, nama depannya berasal dari angka Yunani: **pent**agon lima, 
 :::bertahap
 ### Dari jumlah C ke rumus
 Tentukan rumus dan $M_r$ alkana dengan 12 atom C ($A_r$ C 12 dan H 1).
-1. H-nya $2 \times 12 + 2 = 26$, jadi rumusnya $\mathrm{C_{12}H_{26}}$.
+1. H-⁠nya $2 \times 12 + 2 = 26$, jadi rumusnya $\mathrm{C_{12}H_{26}}$.
 2. $M_r = 12 \times 12 + 26 \times 1 = 170$.
 ### Dari jumlah H ke rumus
 Sebuah alkana punya 34 atom H.
 1. $2n + 2 = 34$, jadi $2n =$ [[32]].
 2. $n =$ [[16]], dan rumusnya $\mathrm{C_{16}H_{34}}$.
 ### Dari massa molekul
-Sebuah alkana punya $M_r$ 128 ($A_r$ C 12 dan H 1). Berapa atom C-nya?
+Sebuah alkana punya $M_r$ 128 ($A_r$ C 12 dan H 1). Berapa atom C-⁠nya?
 jawab: 9
 satuan: atom C
 keliru: 10 | Hitung lagi: 12n + (2n + 2) = 128.
@@ -107,7 +107,7 @@ Rumus mana yang termasuk alkana?
 - [x] $\mathrm{C_{11}H_{24}}$
 
 Petunjuk: Hitung $2n + 2$ untuk setiap pilihan.
-Pembahasan: Untuk $n = 11$, H-nya $2 \times 11 + 2 = 24$. Tiga pilihan lain kekurangan H.
+Pembahasan: Untuk $n = 11$, H-⁠nya $2 \times 11 + 2 = 24$. Tiga pilihan lain kekurangan H.
 :::
 
 :::cek

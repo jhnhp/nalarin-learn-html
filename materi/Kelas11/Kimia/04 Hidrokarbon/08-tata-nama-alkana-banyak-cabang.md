@@ -87,7 +87,7 @@ Awalan siklo- berarti rantainya membentuk cincin. Rumus umumnya $\mathrm{C}_n\ma
 :::nyata
 ### Bensin
 ikon: api
-Patokan angka oktan 100 adalah isooktana. Nama IUPAC-nya 2,2,4-⁠trimetilpentana.
+Patokan angka oktan 100 adalah isooktana. Nama IUPAC-⁠nya 2,2,4-⁠trimetilpentana.
 ### Lembar keselamatan
 ikon: perisai
 Lembar keselamatan bahan kimia memakai nama IUPAC supaya bahan yang mirip tidak tertukar.

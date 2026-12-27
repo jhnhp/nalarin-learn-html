@@ -93,7 +93,7 @@ Atom C yang mengikat 1 atom H dan 3 atom C lain termasuk atom C …
 - [ ] kuartener
 
 Petunjuk: Yang dihitung hanya atom C tetangganya.
-Pembahasan: Atom itu mengikat tiga atom C lain, jadi tersier. Atom H-nya tidak dihitung.
+Pembahasan: Atom itu mengikat tiga atom C lain, jadi tersier. Atom H-⁠nya tidak dihitung.
 :::
 
 :::cek

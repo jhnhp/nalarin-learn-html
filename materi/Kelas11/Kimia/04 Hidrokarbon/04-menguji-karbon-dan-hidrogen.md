@@ -24,7 +24,7 @@ Air di dalam gelas itu berasal dari …
 - air yang tersimpan di dalam lilin
 - * hidrogen di dalam lilin yang bergabung dengan oksigen
 terbukti: Saat terbakar, atom H dari lilin bergabung dengan oksigen menjadi uap air, lalu mengembun di kaca.
-meleset: Lilin tidak menyimpan air. Atom H-nya bergabung dengan oksigen dari udara, dan terbentuklah air.
+meleset: Lilin tidak menyimpan air. Atom H-⁠nya bergabung dengan oksigen dari udara, dan terbentuklah air.
 :::
 
 ## Simulasi | Bakar, lalu baca tandanya
@@ -62,8 +62,8 @@ Uji di atas belum membuktikan kata "hanya". Buktinya harus ditimbang.
 3. Jumlahnya $1{,}2 + 0{,}4 = 1{,}6$ g, sama dengan massa gasnya. Gas itu hidrokarbon.
 ### Gas dari tabung
 4,4 g gas menghasilkan 13,2 g $\mathrm{CO_2}$ dan 7,2 g $\mathrm{H_2O}$.
-1. Massa C-nya $\frac{12}{44} \times 13{,}2 =$ [[3,6]] g.
-2. Massa H-nya $\frac{2}{18} \times 7{,}2 =$ [[0,8]] g.
+1. Massa C-⁠nya $\frac{12}{44} \times 13{,}2 =$ [[3,6]] g.
+2. Massa H-⁠nya $\frac{2}{18} \times 7{,}2 =$ [[0,8]] g.
 3. Jumlahnya 4,4 g. Tidak ada sisa untuk unsur lain, jadi gas ini juga hidrokarbon.
 ### Cairan antiseptik
 2,3 g cairan menghasilkan 4,4 g $\mathrm{CO_2}$ dan 2,7 g $\mathrm{H_2O}$. Berapa gram oksigen yang dikandung cairan itu?

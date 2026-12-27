@@ -25,4 +25,19 @@ module.exports = {
   'tata-nama-alkana-banyak-cabang': {
     perakit: `${KT} kt('a2'); kt('t4,2'); kt('t5,2'); kt('a1'); kt('t2,1'); kt('a3'); kt('t4,1'); await harap('2,4-dimetilpentana', 'kembar'); tombol('Mulai lagi'); kt('a2'); kt('t4,2'); kt('t5,2'); kt('a1'); kt('t2,1'); kt('a2'); kt('t3,3'); kt('t3,4'); await harap('3-etil-2-metilpentana', 'campur'); tombol('Mulai lagi'); kt('a2'); kt('t4,2'); kt('t5,2'); kt('t6,2'); kt('a2'); kt('t3,1'); kt('a2'); kt('t3,3'); kt('t3,4'); await harap('3-etil-3-metilheksana', 'sulit');`,
   },
+  'alkena-dan-alkuna-tatanama': {
+    'lepas-h': `tombol('Rangkap dua'); await harap('etena', 'etena'); geser(0, 6); await harap('1-', 'alkena'); tombol('Rangkap tiga'); geser(0, 5); await harap('pentuna', 'alkuna');`,
+  },
+  'tata-nama-alkena-alkuna': {
+    'alamat-rangkap': `${KT} kt('a4'); kt('a0'); await harap('4-metil-2-pentena', 'alkena'); tombol('Molekul 2'); kt('a3'); kt('a0'); await harap('3-metil-1-butuna', 'alkuna'); tombol('Molekul 3'); kt('a0'); kt('a5'); await tunggu(500); kt('a7'); kt('a5'); await harap('3-etil-1-heksena', 'memuat');`,
+  },
+  'benzena-hidrokarbon-aromatik': {
+    cincin: `geser(1, 154); await harap('terlalu besar', 'tunggal'); geser(0, 134); geser(1, 134); await harap('terlalu kecil', 'rangkap'); geser(0, 139); geser(1, 139); await harap('Cocok', 'cocok');`,
+  },
+  'keisomeran-struktur': {
+    'cari-isomer': `${KT} const lagi = async (...k) => { tombol('Mulai lagi'); k.forEach(kt); await tunggu(60); tombol('Simpan'); await tunggu(520); }; await lagi('a2', 't5,2'); await lagi('a2', 't4,3'); await harap('dibelokkan', 'kembar'); await lagi('a1', 't3,1'); await harap('Lengkap', 'empat'); tombol('C₅H₁₂'); await lagi('a2', 't5,2', 't6,2'); await lagi('a2', 't5,2', 'a1', 't3,1'); await lagi('a1', 't3,1', 'a1', 't3,3'); await harap('Lengkap', 'lima');`,
+  },
+  'isomer-posisi-gugus-fungsi': {
+    hubungan: `const jawab = async k => { tombol(k); await tunggu(520); tombol('Pasangan berikutnya'); }; await jawab('Posisi'); await jawab('Rangka'); await jawab('Gugus fungsi'); tombol('Molekul sama'); await harap('dibelokkan', 'posisi', 'rangka', 'gugus', 'sama');`,
+  },
 };

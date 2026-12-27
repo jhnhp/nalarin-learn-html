@@ -68,19 +68,19 @@ Rantai lurus, bercabang, dan cincin. Setiap C tetap punya empat garis.
 ### Dua karbon berikatan tunggal
 Dua atom C berikatan tunggal. Berapa atom H yang ikut terikat?
 1. Setiap C membentuk 4 ikatan, dan satu sudah dipakai untuk C di sebelahnya.
-2. Sisanya 3 ikatan per atom, jadi H-nya $3 + 3 = 6$. Rumusnya $\mathrm{C_2H_6}$.
+2. Sisanya 3 ikatan per atom, jadi H-⁠nya $3 + 3 = 6$. Rumusnya $\mathrm{C_2H_6}$.
 ### Rangkap dua di ujung
-Tiga atom C berjajar: $\mathrm{C{=}C{-}C}$. Lengkapi atom H-nya.
-1. C pertama memakai 2 ikatan, jadi H-nya [[2]].
-2. C kedua memakai 3 ikatan, jadi H-nya [[1]].
-3. C ketiga memakai 1 ikatan, jadi H-nya 3. Rumusnya $\mathrm{C_3H_6}$.
+Tiga atom C berjajar: $\mathrm{C{=}C{-}C}$. Lengkapi atom H-⁠nya.
+1. C pertama memakai 2 ikatan, jadi H-⁠nya [[2]].
+2. C kedua memakai 3 ikatan, jadi H-⁠nya [[1]].
+3. C ketiga memakai 1 ikatan, jadi H-⁠nya 3. Rumusnya $\mathrm{C_3H_6}$.
 ### Rangkap tiga di tengah
 Lima atom C berjajar: C–C≡C–C–C. Berapa atom H yang ikut terikat?
 jawab: 8
 satuan: atom H
 keliru: 12 | Itu kalau semua ikatannya tunggal. Rangkap tiga memakai 3 ikatan di setiap atomnya.
 keliru: 10 | Itu untuk ikatan rangkap dua.
-bahas: H-nya $3 + 0 + 0 + 2 + 3 = 8$, jadi rumusnya $\mathrm{C_5H_8}$.
+bahas: H-⁠nya $3 + 0 + 0 + 2 + 3 = 8$, jadi rumusnya $\mathrm{C_5H_8}$.
 :::
 
 ## Di dunia nyata | Bentuk rantai, sifat zat
@@ -109,7 +109,7 @@ Pembahasan: Pada $\mathrm{CH_3{=}CH_3}$, setiap C punya $3 + 2 = 5$ ikatan. Karb
 :::
 
 :::cek
-Molekul butana berisi 4 atom C dan 10 atom H. Satu atom H-nya diganti dengan atom C baru, lalu C baru itu dilengkapi H. Jumlah atom H sekarang …
+Molekul butana berisi 4 atom C dan 10 atom H. Satu atom H-⁠nya diganti dengan atom C baru, lalu C baru itu dilengkapi H. Jumlah atom H sekarang …
 
 - [ ] 11
 - [x] 12

@@ -241,4 +241,70 @@
     }).atur(awal);
   });
   misi('perakit', {kembar: k => k.nama === '2,4-dimetilpentana', campur: k => k.nama === '3-etil-2-metilpentana', sulit: k => k.nama === '3-etil-3-metilheksana'});
+
+  /* ---------- 9. melepas atom H supaya ikatannya menjadi rangkap ---------- */
+  const NAMARANTAI = (n, o) => (o > 1 && n > 3 ? '1-' : '') + AWAL[n] + ['', 'ana', 'ena', 'una'][o];
+  buat('lepas-h', isi => {
+    let o = 1; const pilih = segmen(isi, 'Ikatan pertama', ['Tunggal', 'Rangkap dua', 'Rangkap tiga'], i => { o = i + 1; segar(); }); isi.querySelectorAll('.segmen button').forEach(b => { b.style.padding = '8px 9px'; });
+    const s = bidang(isi, 128, 'Rantai karbon. Ikatan pertamanya bisa tunggal, rangkap dua, atau rangkap tiga'), k = kendali(isi), g = geser(k, 'Atom karbon', [2, 7, 1, 2], v => String(v), () => segar()), angka = hasil(isi, ['Rumus', 'Golongan']), kata = kabar(isi);
+    function segar(){
+      const n = g.v, a = 42, x0 = 180 - a * (n - 1) / 2, P = Array.from({length: n}, (_, i) => [x0 + i * a, 64 + (i % 2 ? -10 : 10)]); let garis = '', bola = '';
+      P.forEach(([x, y], i) => { if(i) garis += ikatan(...P[i - 1], x, y, i === 1 ? o : 1, i === 1 && o > 1 ? D : TINTA, 3, 7); const v = i % 2 ? -1 : 1, lepas = i < 2 ? o - 1 : 0, H1 = (dx, dy, hantu) => { if(!hantu) garis += ikatan(x, y, x + dx, y + dy, 1, SAMAR, 2); bola += hantu ? `<circle cx="${r1(x + dx)}" cy="${r1(y + dy)}" r="7" fill="none" stroke="${J}" stroke-width="1.8" stroke-dasharray="3 3"/>` : `<circle cx="${r1(x + dx)}" cy="${r1(y + dy)}" r="7" fill="#eef1f7" stroke="#8a93a8" stroke-width="1.4"/>`; };
+        H1(i ? 9 : -9, 27 * v, lepas > 0); H1(i ? -9 : 9, 27 * v, lepas > 1); if(i === 0) H1(-28, 0); if(i === n - 1) H1(28, 0); bola += `<circle cx="${r1(x)}" cy="${r1(y)}" r="12.5" fill="#3a3f4a" stroke="#7b8496" stroke-width="1.4"/>`; });
+      const h = 2 * n + 4 - 2 * o; s.innerHTML = garis + bola; angka('C' + kecil(n) + 'H' + kecil(h), ['', 'alkana', 'alkena', 'alkuna'][o]);
+      kata(`Namanya <b>${rekat(NAMARANTAI(n, o))}</b>. ` + (o === 1 ? 'Semua tempat H masih terisi.' : `Untuk membuat rangkap ${o === 2 ? 'dua' : 'tiga'}, ${2 * o - 2} atom H (jingga) harus lepas.`)); lapor(isi, {n, o});
+    }
+    pilih(0); segar();
+  });
+  misi('lepas-h', {etena: k => k.n === 2 && k.o === 2, alkuna: k => k.n === 5 && k.o === 3, alkena: k => k.n === 6 && k.o === 2});
+
+  /* ---------- 10. rantai utama alkena dan alkuna ---------- */
+  buat('alamat-rangkap', isi => alamat(isi, [
+    {a: [[1, 2], [2, 2], [3, 2], [4, 2], [5, 2], [2, 1]], b: [[0, 1], [1, 2], [2, 3, 2], [3, 4], [1, 5]]},
+    {a: [[1, 2], [2, 2], [3, 2], [4, 2], [2, 1]], b: [[0, 1], [1, 2], [2, 3, 3], [1, 4]]},
+    {a: [[0, 1], [1, 1], [2, 1], [3, 1], [4, 1], [5, 1], [2, 2], [2, 3]], b: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [2, 6], [6, 7, 2]]}],
+    'Rantai karbon yang punya ikatan rangkap. Ketuk kedua ujung rantai utamanya', r => r.memuat ? '' : 'Rantai utama harus memuat ikatan rangkapnya.'));
+  misi('alamat-rangkap', {alkena: k => k.beres[0], alkuna: k => k.beres[1], memuat: k => k.beres[2]});
+
+  /* ---------- 11. mencocokkan cincin dengan bercak sinar X ---------- */
+  buat('cincin', isi => {
+    const s = bidang(isi, 232, 'Enam bercak pada foto sinar X benzena, dan cincin enam atom karbon yang ukurannya bisa diubah'), k = kendali(isi), seg = [geser(k, 'Sisi ganjil', [130, 156, 1, 154], v => v + ' pm', () => segar()), geser(k, 'Sisi genap', [130, 156, 1, 134], v => v + ' pm', () => segar())], angka = hasil(isi, ['Melenceng', 'Ikatannya']), kata = kabar(isi), SK = .62;
+    // segi enam bersudut 120° dengan sisi berselang-seling a dan b, berpusat di titik beratnya
+    const titik = (a, b) => { const P = [[0, 0]]; for(let i = 0; i < 5; i++){ const q = i * Math.PI / 3, l = i % 2 ? b : a; P.push([P[i][0] + l * Math.cos(q), P[i][1] + l * Math.sin(q)]); } const c = [0, 1].map(j => P.reduce((t, p) => t + p[j], 0) / 6); return P.map(p => [180 + (p[0] - c[0]) * SK, 114 + (p[1] - c[1]) * SK]); }, SASARAN = titik(139, 139);
+    function segar(){
+      const [a, b] = seg.map(x => x.v), P = titik(a, b), d = Math.max(...P.map((p, i) => Math.hypot(p[0] - SASARAN[i][0], p[1] - SASARAN[i][1]) / SK)), jenis = v => v >= 150 ? 'tunggal' : v <= 135 ? 'rangkap dua' : '', cocok = d < 1.5;
+      s.innerHTML = `<defs><radialGradient id="bercak-k11h"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".45" stop-color="#bcd7ff" stop-opacity=".7"/><stop offset="1" stop-color="#7fa8e8" stop-opacity="0"/></radialGradient></defs><rect x="40" y="4" width="280" height="222" rx="12" fill="#131a2c"/>` + SASARAN.map(([x, y]) => `<circle cx="${r1(x)}" cy="${r1(y)}" r="25" fill="url(#bercak-k11h)"/>`).join('') + P.map((p, i) => { const q = P[(i + 1) % 6], w = i % 2 ? '#ffb347' : '#6f8dff'; return `<path d="M${r1(p[0])} ${r1(p[1])}L${r1(q[0])} ${r1(q[1])}" stroke="${w}" stroke-width="5" stroke-linecap="round"/>`; }).join('') + P.map(p => `<circle cx="${r1(p[0])}" cy="${r1(p[1])}" r="8" fill="${cocok ? '#3ecf8e' : '#e9edf7'}" stroke="#131a2c" stroke-width="2"/>`).join('');
+      angka(tulis(d, 0) + ' pm', a === b ? (jenis(a) || 'di antaranya') : 'berselang-seling'); kata(cocok ? `Cocok. Keenam sisinya <b>sama panjang</b>, kira-kira 139 pm.` : a === b ? `Cincinnya terlalu ${a > 139 ? 'besar' : 'kecil'}.` : 'Sisi panjang dan pendek berselang-seling membuat atomnya meleset dari bercak.', cocok ? 'ok' : ''); lapor(isi, {a, b, cocok});
+    }
+    segar();
+  });
+  misi('cincin', {tunggal: k => k.a >= 153 && k.b >= 153, rangkap: k => k.a <= 135 && k.b <= 135, cocok: k => k.cocok});
+
+  /* ---------- 12. mencari semua isomer rangka ---------- */
+  buat('cari-isomer', isi => {
+    const SOAL = [{n: 4, banyak: 2, r: 'C₄H₁₀'}, {n: 5, banyak: 3, r: 'C₅H₁₂'}], pilih = segmen(isi, 'Pilih rumus molekul', SOAL.map(z => z.r), i => { q = i; kerja.maks = SOAL[i].n; kerja.atur(awal); tunjuk(); }), kotak = el('<div></div>'); isi.appendChild(kotak); let q = 0, kembar = false; const dapat = [new Map(), new Map()], awal = {a: [[2, 2], [3, 2], [4, 2]], b: [[0, 1, 1], [1, 2, 1]]};
+    const kerja = papan(kotak, {label: 'Papan rakit isomer', awal, maks: 4}, m => { if(simpan) simpan.disabled = m.a.length < SOAL[q].n; if(kata) kata(m.a.length < SOAL[q].n ? `Baru ${m.a.length} atom C. Lengkapi sampai ${SOAL[q].n}.` : 'Sudah lengkap. Simpan susunannya.'); });
+    const [simpan] = deret(isi, 'Simpan susunan'), angka = hasil(isi, ['Susunan yang ditemukan']), daftar = el('<p style="margin:8px 0 0;font-size:14px;color:var(--muted)" aria-live="polite"></p>'); isi.appendChild(daftar); const kata = kabar(isi); simpan.classList.add('primary');
+    const tunjuk = () => { const d = dapat[q]; angka(`${d.size} dari ${SOAL[q].banyak}`); daftar.textContent = d.size ? 'Tersimpan: ' + [...d.values()].map(rekat).join(', ') : 'Belum ada yang tersimpan.'; lapor(isi, {empat: dapat[0].size === 2, lima: dapat[1].size === 3, kembar}); };
+    simpan.onclick = () => { const m = kerja.m, t = sandi(m), nama = namaMol(m), d = dapat[q], rumus = rumusMol(m); if(d.has(t)){ kembar = true; kata(`Ini <b>${rekat(nama)}</b> lagi. Rantainya hanya dibelokkan, jadi molekulnya tetap sama.`, 'no'); } else{ d.set(t, nama); kata(d.size === SOAL[q].banyak ? `Lengkap. ${rumus} hanya punya ${SOAL[q].banyak} susunan.` : `Dapat <b>${rekat(nama)}</b>, rumusnya ${rumus}. Masih ada susunan lain.`, 'ok'); } tunjuk(); };
+    pilih(0); kerja.atur(awal); tunjuk();
+  });
+  misi('cari-isomer', {empat: k => k.empat, kembar: k => k.kembar, lima: k => k.lima});
+
+  /* ---------- 13. hubungan dua struktur ---------- */
+  buat('hubungan', isi => {
+    const lurus4 = [[0, 0], [1, 0], [2, 0], [3, 0]], PAS = [
+      {j: 1, m: [{a: [...lurus4, [4, 0]], b: [[0, 1, 2], [1, 2], [2, 3], [3, 4]]}, {a: [...lurus4, [4, 0]], b: [[0, 1], [1, 2, 2], [2, 3], [3, 4]]}], k: 'Rantainya sama, hanya letak ikatan rangkapnya yang berpindah.'},
+      {j: 0, m: [{a: lurus4, b: [[0, 1, 2], [1, 2], [2, 3]]}, {a: [[0, 0], [1, 0], [2, 0], [1, 1]], b: [[0, 1, 2], [1, 2], [1, 3]]}], k: 'Rantai utamanya memendek dari 4 menjadi 3 atom C.'},
+      {j: 2, m: [{a: [[0, 0], [1, 0], [2, 0, 'O']], b: [[0, 1], [1, 2]]}, {a: [[0, 0], [1, 0, 'O'], [2, 0]], b: [[0, 1], [1, 2]]}], k: 'Yang satu punya gugus OH, yang satu lagi atom O di tengah.'},
+      {j: 3, m: [{a: [...lurus4, [4, 0]], b: [[0, 1], [1, 2], [2, 3], [3, 4]]}, {a: [[0, 0], [1, 0], [2, 0], [2, 1], [3, 1]], b: [[0, 1], [1, 2], [2, 3], [3, 4]]}], k: 'Rantainya sama-sama 5 atom C tanpa cabang, yang satu hanya dibelokkan.'},
+      {j: 1, m: [{a: [[0, 0], [1, 0], [2, 0], [3, 0, 'O']], b: [[0, 1], [1, 2], [2, 3]]}, {a: [[0, 0], [1, 0], [2, 0], [1, 1, 'O']], b: [[0, 1], [1, 2], [1, 3]]}], k: 'Gugus OH-nya berpindah dari ujung ke tengah.'},
+      {j: 4, m: [{a: lurus4, b: [[0, 1], [1, 2], [2, 3]]}, {a: lurus4, b: [[0, 1], [1, 2, 2], [2, 3]]}], k: 'Jumlah atom H-nya berbeda, jadi rumus molekulnya tidak sama.'},
+      {j: 2, m: [{a: lurus4, b: [[0, 1, 3], [1, 2], [2, 3]]}, {a: lurus4, b: [[0, 1, 2], [1, 2], [2, 3, 2]]}], k: 'Yang satu punya ikatan rangkap tiga, yang satu lagi dua ikatan rangkap dua.'}], JAWAB = ['Rangka', 'Posisi', 'Gugus fungsi', 'Molekul sama', 'Bukan isomer'];
+    const s = bidang(isi, 210, 'Dua struktur yang dibandingkan'), T = deret(isi, ...JAWAB), kata = kabar(isi), [lanjut] = deret(isi, 'Pasangan berikutnya'); let n = 0, sudah = false; const benar = [0, 0, 0, 0, 0];
+    function segar(){ const X = c => 38 + 53 * c, z = PAS[n], g = (m, y0) => { const t = m.a.some(p => p[1]) ? 0 : 23; return rangka(m, X, r => y0 + t + 47 * r) + `<text x="348" y="${y0 + 28}" text-anchor="end" font-size="15" font-weight="700" fill="${SAMAR}">${rumusMol(m).replace(/<sub>(\d+)<\/sub>/g, (_, d) => turun(+d))}</text>`; }; s.innerHTML = g(z.m[0], 26) + `<path d="M20 104H340" stroke="var(--line)" stroke-width="1.6"/>` + g(z.m[1], 134); lanjut.disabled = !sudah; }
+    T.forEach((b, i) => { b.onclick = () => { const z = PAS[n], ok = i === z.j; if(ok){ sudah = true; benar[i] = 1; } kata(ok ? `Benar, <b>${JAWAB[i].toLowerCase()}</b>. ${z.k}` : i === 4 ? 'Hitung lagi. Rumus molekulnya sama.' : z.j === 4 ? 'Hitung dulu atom H-nya. Rumusnya sudah berbeda.' : z.j === 3 ? 'Telusuri rantainya dari ujung ke ujung. Apakah benar-benar berbeda?' : 'Belum tepat. Bandingkan rantai utamanya, lalu gugusnya.', ok ? 'ok' : 'no'); segar(); lapor(isi, {benar: benar.join('')}); }; });
+    lanjut.onclick = () => { n = (n + 1) % PAS.length; sudah = false; segar(); kata(`Pasangan ${n + 1} dari ${PAS.length}. Apa hubungan keduanya?`); }; segar(); kata(`Pasangan 1 dari ${PAS.length}. Apa hubungan keduanya?`);
+  });
+  misi('hubungan', {rangka: k => k.benar[0] === '1', posisi: k => k.benar[1] === '1', gugus: k => k.benar[2] === '1', sama: k => k.benar[3] === '1'});
 })();

@@ -47,7 +47,7 @@ gambar: gambar/struktur-terurai.svg
 Semua atom dan semua ikatannya digambar.
 ### Singkat
 gambar: gambar/struktur-singkat.svg
-Atom H ditulis menempel pada C-nya. Cabang juga boleh ditaruh di dalam kurung.
+Atom H ditulis menempel pada C-⁠nya. Cabang juga boleh ditaruh di dalam kurung.
 ### Garis
 gambar: gambar/struktur-garis.svg
 Huruf C dan H tidak ditulis. Yang tersisa hanya ikatan antarkarbon.
@@ -65,16 +65,16 @@ gambar: gambar/baca-cabang.svg
 Tentukan rumus molekulnya.
 1. Ujung dan belokannya ada 7, jadi ada 7 atom C.
 2. Tiga ujung masing-masing $\mathrm{CH_3}$, tiga belokan $\mathrm{CH_2}$, dan satu titik cabang CH.
-3. H-nya $9 + 6 + 1 = 16$, jadi rumusnya $\mathrm{C_7H_{16}}$.
+3. H-⁠nya $9 + 6 + 1 = 16$, jadi rumusnya $\mathrm{C_7H_{16}}$.
 ### Rangkap dua di ujung
 gambar: gambar/baca-rangkap.svg
 Tentukan rumus molekulnya.
-1. Atom C-nya ada [[5]].
-2. Dari kiri, H-nya 2, [[1]], 2, 2, dan 3.
-3. Jumlah H-nya 10, jadi rumusnya $\mathrm{C_5H_{10}}$.
+1. Atom C-⁠nya ada [[5]].
+2. Dari kiri, H-⁠nya 2, [[1]], 2, 2, dan 3.
+3. Jumlah H-⁠nya 10, jadi rumusnya $\mathrm{C_5H_{10}}$.
 ### Cincin dengan satu cabang
 gambar: gambar/baca-cincin.svg
-Molekul ini berisi 7 atom C. Berapa atom H-nya?
+Molekul ini berisi 7 atom C. Berapa atom H-⁠nya?
 jawab: 14
 satuan: atom H
 keliru: 16 | Itu untuk rantai terbuka. Cincin tidak punya ujung.
@@ -97,7 +97,7 @@ Limonena sekitar 98% dari minyak kulit jeruk. Isinya hanya C dan H.
 ## Cek | Uji pemahamanmu
 
 :::cek
-Struktur garis sebuah molekul berupa zigzag dengan 6 titik, tanpa cabang dan tanpa ikatan rangkap. Berapa atom H-nya?
+Struktur garis sebuah molekul berupa zigzag dengan 6 titik, tanpa cabang dan tanpa ikatan rangkap. Berapa atom H-⁠nya?
 
 - [ ] 6
 - [ ] 10

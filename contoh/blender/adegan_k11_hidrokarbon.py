@@ -186,3 +186,146 @@ def k11h_model():
         induk(g.isi, (x, y, 0), (0, 0, r))
     for l, x, y in (('C', -5.6, -1.4), ('C', -4.7, -2.1), ('H', -5.0, -.8), ('H', -3.9, -2.3), ('H', -6.2, -2.2), ('H', -3.7, -1.3)): bola(ATOM[l][1], (x, y, ATOM[l][1]), mat('atom ' + l, ATOM[l][0], .24, lapis=.8))
     [antara((x, y, .09), (x + 1.1 * cos(q), y + 1.1 * sin(q), .09), .085, mat('batang model', '#b9bec8', .35, lapis=.4), seg=16) for x, y, q in ((-2.9, -2.4, .3), (-2.6, -1.8, .7), (.4, -2.2, -.3))]; kamera((.1, -13.0, 5.4), (0, .1, 1.75), 36); return dict(terang=.05)
+
+# ---------- pelajaran 9 sampai 16 ----------
+def _buah_pisang(m, ujung, L=2.5, r=.3, R=2.1):
+    """Satu buah pisang di bidang XZ, pangkalnya di titik asal, melengkung ke +X."""
+    def f(u, v):
+        t = u * L / R; c = Vector((R * sin(t), 0, -R * (1 - cos(t)))); n = Vector((sin(t), 0, cos(t))) ; q = 2 * pi * v; k = r * (.42 + .58 * min(1, u / .16) ** .8 if u < .16 else 1) * (1 if u < .8 else max(.16, cos((u - .8) / .2 * 1.42)))
+        k *= 1 + .05 * cos(5 * q); return tuple(c + n * (k * cos(q)) + Vector((0, 1, 0)) * (k * sin(q)))
+    lembar(f, 40, 30, m); t = L / R; bola(r * .2, (R * sin(t), 0, -R * (1 - cos(t))), ujung, (1.3, 1, 1), seg=12)
+def _sisir(x, y, z, w, n=6, s=1, putar=0):
+    """Satu sisir pisang yang berdiri: pangkalnya menyatu di atas, buahnya mengembang ke arah kamera."""
+    m = mat('pisang' + w, w, .42, lapis=.35, ragam=.25, gelap=campur(w, '#6b7a22', .35), frek2=1.6); g_ = mat('ujung pisang', '#4d3a22', .9); k = mat('bonggol' + w, campur(w, '#7a6a34', .45), .8)
+    with Kumpul() as g:
+        for i in range(n):
+            with Kumpul() as h: _buah_pisang(m, g_, 2.5)
+            induk(h.isi, (0, 0, 1.95), (0, .3 + .1 * (i % 2), -pi * i / (n - 1)))
+        bola(.36, (0, -.02, 1.98), k, (1.2, .8, .9), goyang=.1); antara((0, .05, 2.0), (.05, .15, 2.55), .17, k, .13)
+    return induk([o for o in g.isi if o.parent is None], (x, y, z), (0, 0, putar), s)
+def k11h_pisang():
+    """Dua sisir pisang di peti kayu beralas jerami: yang kiri masih hijau, yang kanan sudah kuning."""
+    a = random.Random(3); random.seed(3); _meja_studio('#b98a5c', '#80573a'); layar('#dfe7dc', dalam=9, z=-.4); k = kayu('papan peti', '#d3a873', '#a47a49', .8)
+    for y in (-2.35, 2.35): [kubus((11.6, .16, .62), (0, y, .4 + .74 * i), k, .03) for i in range(1 if y < 0 else 2)]
+    for x in (-5.8, 5.8): [kubus((.16, 4.8, .62), (x, 0, .4 + .74 * i), k, .03) for i in range(2)]
+    kubus((11.6, 4.8, .1), (0, 0, .08), k, 0); j = [mat('jerami' + w, w, .8) for w in ('#e6cf8a', '#d4b768', '#f0dfa6')]
+    for i in range(520):
+        x, y, q = a.uniform(-5.5, 5.5), a.uniform(-2.1, 2.1), a.uniform(0, pi); l = a.uniform(.5, 1.2); antara((x - l * cos(q), max(-2.2, min(2.2, y - l * sin(q))), a.uniform(.15, .75)), (x + l * cos(q), max(-2.2, min(2.2, y + l * sin(q))), a.uniform(.15, .8)), .022, j[i % 3], seg=6)
+    _sisir(-2.75, .75, .45, '#6fa33a', 7, 1.0, .05); _sisir(2.75, .75, .45, '#f3c62f', 7, 1.0, -.05)
+    kamera((0, -11.6, 6.6), (0, .1, 1.25), 38); return dict(terang=.05)
+def _lalat(pos, rot, s=1):
+    b, p, k = mat('badan lalat', '#3b4048', .45, lapis=.4), mat('perut lalat', '#39466a', .3, lapis=.8, logam=.3), mat('kaki lalat', '#22252b', .7)
+    with Kumpul() as g:
+        bola(.3, (0, 0, .28), b, (1.15, 1, .95)); bola(.34, (-.55, 0, .26), p, (1.25, .95, .85)); bola(.2, (.45, 0, .28), b, (.8, 1.05, 1)); [bola(.13, (.52, d, .33), mat('mata lalat', '#8c2f24', .25, lapis=.8), (.8, .9, 1.1)) for d in (-.13, .13)]
+        for d in (-1, 1): lembar(lambda u, v: (.05 - 1.25 * u, d * (.12 + .5 * u + (v - .5) * .5 * sin(pi * min(1, .12 + u * .9)) ** .7), .5 - .06 * u), 14, 6, mat('sayap lalat', '#dfe9f2', .15, lapis=.6, alfa=.45), tebal=.01)
+        for x, e in ((.22, .5), (0, .05), (-.2, -.45)): [pipa([(x, d * .2, .22), (x + e * .5, d * .5, .3), (x + e, d * .78, .02)], .022, k) for d in (-1, 1)]
+    return induk(g.isi, pos, rot, s)
+def k11h_lalat():
+    """Kertas perekat kuning tergantung di gudang; beberapa lalat menempel."""
+    a = random.Random(8); random.seed(8); kubus((40, .3, 20), (0, 5, 5), mat('dinding gudang', '#7f8f7c', .95, ragam=.4, gelap='#66755f', frek=2), 0); [kubus((.22, .12, 20), (-14 + 2.4 * i, 4.8, 5), kayu('tiang gudang', '#8b6a48', '#5f4630', .8, 'Z'), .02) for i in range(13)]
+    for x, r, w in ((-2.9, .05, '#f4d13d'), (3.0, -.06, '#f4d13d')):
+        with Kumpul() as g:
+            kubus((3.7, .07, 5.0), (0, 0, -3.0), mat('perekat kuning', w, .18, lapis=1), .03); kubus((3.8, .16, .24), (0, 0, -.45), mat('jepit kayu', '#a8733f', .7), .03); antara((0, 0, -.4), (0, 0, 4), .035, mat('tali', '#d9cbb0', .9)); T = [(-1.0, -1.7, .6), (.7, -2.3, 2.3), (-.35, -3.2, 4.0), (1.05, -3.9, 1.2), (-1.15, -4.4, 5.2), (.2, -4.75, 3.0)]
+            for u, z, q in (T if x < 0 else T[1:5:2]):
+                with Kumpul() as h: _lalat((0, 0, 0), (0, 0, q), .62)
+                induk([o for o in h.isi if o.parent is None], (u, -.05, z), (pi / 2, 0, 0))
+        induk([o for o in g.isi if o.parent is None], (x, 0, 5.6), (0, r, .08 * (1 if x < 0 else -1)))
+    langit([(-1, '#8d8f86'), (0, '#f4efdf'), (1, '#dfe9f2')], .75); lampu((-6, -7, 8), 900, 3, '#fff2da', (0, 0, 2.5)); lampu((8, -6, 5), 240, 4, '#dbe8ff', (0, 0, 2.5)); kamera((0, -13, 3.4), (0, 0, 2.75), 38); return dict(terang=.05)
+def k11h_faraday():
+    """Bejana tembaga berisi gas lampu, botol berisi cairan berminyak, dan lilin di meja laboratorium tahun 1825."""
+    random.seed(2); kubus((40, 20, .4), (0, 3, -.2), kayu('meja tua', '#8a5f3e', '#57391f', .5, 'X', .45, .3), .05); kubus((40, .3, 20), (0, 6, 5), mat('dinding tua', '#5c5348', .95, ragam=.5, gelap='#443d34', frek=1.5), 0)
+    t = mat('tembaga', '#c77b4a', .28, logam=1); k = mat('kuningan', '#cfa552', .3, logam=1); bubut([(0, 0), (1.25, 0), (1.3, .1), (1.3, 3.6), (1.05, 4.15), (.4, 4.4), (0, 4.42)], t, (-3.6, 1.0, 0), sudut=50); [bubut([(1.3, z), (1.36, z + .03), (1.36, z + .16), (1.3, z + .19)], k, (-3.6, 1.0, 0)) for z in (.5, 3.2)]; silinder(.16, .7, (-3.6, 1.0, 4.35), k, .03); kubus((.8, .14, .14), (-3.6, 1.0, 5.0), k, .04)
+    pipa([(-3.6, .85, 4.75), (-2.6, .5, 4.9), (-1.4, .1, 4.2), (-.9, 0, 3.4), (-.9, 0, 2.95)], .07, k); b = [(0, .02), (.95, .02), (1.1, .2), (1.05, .7), (.55, 1.9), (.3, 2.3), (.3, 2.9), (.36, 2.95), (.26, 2.95), (.25, 2.3), (.5, 1.85), (.99, .7), (1.03, .24), (.9, .09), (0, .09)]
+    bubut(b, kaca_jernih('kaca labu', '#c9dfe2', .7), (-.9, 0, 0), sudut=60); bubut([(0, .1), (.88, .1), (1.01, .25), (.97, .72), (.8, 1.1), (0, 1.1)], cairan('minyak bening', '#f2dc9a', .72), (-.9, 0, 0), sudut=60); _lilin(3.6, .6, .3, 1.9, .75, 170); bubut([(0, 0), (.85, 0), (.9, .12), (.35, .2), (.36, .32), (0, .32)], k, (3.6, .6, 0))
+    kubus((2.6, 1.8, .12), (1.7, -1.3, .06), mat('buku catatan', '#7a3f2a', .8), .04); kubus((2.4, 1.65, .1), (1.7, -1.3, .15), mat('halaman', '#f1e6cc', .9), .02); [kubus((1.6 - .3 * (i % 3), .02, .005), (1.55, -.75 - .17 * i, .205), mat('tinta', '#4b3b2c', .9), 0) for i in range(7)]
+    lampu((-5, -7, 7), 340, 3, '#ffe0b8', (0, 0, 2)); lampu((6, -5, 5), 90, 4, '#c9d8f5', (0, 0, 2)); langit([(-1, '#3b332b'), (0, '#6c5d4c'), (1, '#4b4a55')], .45); kamera((0, -12.2, 4.6), (-.1, .2, 2.15), 38); return dict(terang=.15)
+def k11h_kekule():
+    """Kursi tua di depan perapian; percikan apinya membentuk ular yang menggigit ekornya sendiri."""
+    a = random.Random(5); random.seed(5); kubus((40, 24, .4), (0, 0, -.2), kayu('lantai tua', '#6f4a30', '#452c1b', .4, 'X', .5, .2), 0); kubus((40, .4, 24), (0, 5.5, 8), mat('dinding perapian', '#53423a', .95, ragam=.4, gelap='#3d302a', frek=1.5), 0)
+    b = mat('bata', '#8f5140', .9, ragam=.4, gelap='#6b3a2d', frek=4); [kubus((1.35, 1.0, .5), ((-3.9 if s < 0 else 3.9) + (.1 if i % 2 else -.1), 4.9, .28 + .56 * i), b, .05) for s in (-1, 1) for i in range(10)]; kubus((9.8, 1.4, .5), (0, 4.8, 5.85), kayu('rak perapian', '#8a5f3e', '#57391f', .6), .06); kubus((6.6, .3, 5.4), (0, 5.3, 2.7), mat('jelaga', '#1b1614', 1), 0)
+    [antara((-1.7, 4.5 + .25 * i, .35 + .28 * (i % 2)), (1.7, 4.4 - .1 * i, .4 + .28 * (i % 2)), .26, mat('kayu bakar', '#4b2f1e', .95, benjol=.8, frek=6)) for i in range(3)]; L, D_ = nyala_bahan('api perapian', '#ff8a1f', 2.4, .8, 1.1, True, '#ff4a10'), nyala_bahan('api perapian dalam', '#ffd873', 3.2, .92, 1.2)
+    for i in range(12):
+        x, y, t = a.uniform(-1.5, 1.5), a.uniform(4.0, 4.7), a.uniform(1.0, 2.0)
+        for m, s in ((L, 1), (D_, .58)): P = [(.32 * t * s * sin(pi * u ** .62) * (1 - u) ** .75, t * s * u) for u in [j / 18 for j in range(19)]]; P[0] = (0, 0); P[-1] = (0, t * s); bubut(P, m, (x, y, .5), seg=18, sudut=0).visible_shadow = False
+    titik((0, 3.4, 1.6), 900, '#ff9a45', .5); c, R = Vector((0, 2.2, 4.4)), 1.55; e = pijar('ular bara', '#ff9d3b', 5.5); T = [c + Vector((R * cos(q), 0, R * sin(q))) for q in [rad(62) + i / 70 * rad(332) for i in range(71)]]
+    for i in range(70): r = .17 * min(1, (i + 3) / 26) * (1 if i < 64 else 1.0); antara(T[i], T[i + 1], r, e, seg=14); bola(r, T[i + 1], e, seg=12)
+    bola(.3, T[-1], e, (1.35, .8, .85), rot=(0, rad(-28), 0)); bola(.05, T[-1] + Vector((.06, -.25, .12)), mat('mata ular', '#2a0f05', .5)); [bola(a.uniform(.015, .045), c + Vector((a.uniform(-2.6, 2.6), a.uniform(-.4, .4), a.uniform(-2.8, 2.6))), e, seg=8) for _ in range(90)]; titik((0, 1.6, 4.4), 260, '#ffab52', .4)
+    k = mat('kulit kursi', '#5d2f22', .5, lapis=.4, benjol=.3, frek=5)
+    with Kumpul() as g: kubus((2.3, 2.1, .8), (0, 0, .95), k, .22, seg=6); kubus((2.3, .6, 2.9), (0, -1.0, 2.1), k, .28, (.12, 0, 0), seg=6); [kubus((.5, 2.1, 1.3), (d, 0, 1.35), k, .2, seg=6) for d in (-1.25, 1.25)]; [silinder(.12, .55, (x, y, 0), mat('kaki kursi', '#3b2417', .5), .02) for x in (-1.1, 1.1) for y in (-.9, .9)]
+    induk(g.isi, (3.5, .4, 0), (0, 0, -.55), 1.05); langit([(-1, '#1f1713'), (0, '#4a372a'), (1, '#2b2a33')], .4); lampu((-7, -6, 7), 120, 4, '#b9c8f0', (0, 2, 2)); kamera((-.3, -11.2, 3.9), (.2, 2.2, 3.05), 33); return dict(terang=.2)
+def k11h_lonsdale():
+    """Tabung sinar X, kristal kecil di penjepit, dan pelat foto berbintik simetri enam."""
+    random.seed(2); _meja_studio('#7b6a58', '#54463a'); layar('#4b5a5c', dalam=9, z=-.4); k, h = mat('kuningan alat', '#cfa552', .3, logam=1), mat('besi alat', '#3b414b', .45, logam=.6)
+    bola(.95, (-4.3, .4, 2.6), kaca_jernih('kaca tabung', '#c9e6ea', .8)); antara((-7.4, .4, 2.6), (-5.1, .4, 2.6), .3, kaca_jernih('kaca tabung', '#c9e6ea', .8)); antara((-5.6, .4, 2.6), (-4.5, .4, 2.6), .13, h); antara((-4.2, .4, 2.6), (-3.7, .4, 2.6), .13, k); bola(.24, (-4.32, .4, 2.6), pijar('sasaran', '#8fe3ff', 3)); kubus((2.2, 1.5, .25), (-4.6, .4, .12), h, .05); [antara((x, .4, .2), (x, .4, 1.75 if x < -4 else 1.9), .09, h) for x in (-5.6, -3.9)]
+    antara((-3.3, .4, 2.6), (.1, .4, 2.6), .035, pijar('sinar', '#9fe8ff', 2.2)); silinder(.6, .2, (.2, .4, 0), k, .04); antara((.2, .4, .2), (.2, .4, 2.35), .07, k); jala('kristal', [(0, 0, -.3), (.19, .1, 0), (0, .22, 0), (-.19, .1, 0), (-.19, -.12, 0), (0, -.22, 0), (.19, -.12, 0), (0, 0, .3)], [(0, i + 1, (i + 1) % 6 + 1) for i in range(6)][::-1] + [(7, (i + 1) % 6 + 1, i + 1) for i in range(6)], mat('kristal', '#dff6ff', .05, lapis=1, pijar=.35), (.2, .4, 2.62), halus=False)
+    with Kumpul() as g:
+        kubus((.16, 3.9, 3.9), (0, 0, 0), kayu('bingkai pelat', '#8a5f3e', '#57391f', .8, 'Z'), .04); kubus((.06, 3.5, 3.5), (-.08, 0, 0), mat('pelat foto', '#1c2126', .3, lapis=.6), .01); s = pijar('bintik', '#e9f6ff', 1.6); silinder(.17, .03, (-.12, 0, 0), s, 0, (0, -pi / 2, 0))
+        for ring, r, u in ((0, .62, .1), (1, 1.08, .075), (2, 1.42, .055)): [silinder(u * (1 if i % 2 == 0 or ring != 1 else .7), .03, (-.12, r * cos(q), r * sin(q)), s, 0, (0, -pi / 2, 0)) for i, q in enumerate([pi / 6 * (ring % 2) + 2 * pi * i / (6 if ring != 2 else 12) for i in range(6 if ring != 2 else 12)])]
+    induk(g.isi, (4.0, .9, 2.6), (0, 0, .95)); kubus((1.6, 1.4, .2), (4.0, .9, .1), h, .04); antara((4.0, .9, .2), (4.0, .9, .8), .1, h); kamera((-.2, -12.6, 4.2), (-.3, .3, 2.2), 37); return dict(terang=.1)
+def k11h_cincin():
+    """Gelas styrofoam, sebilah tablet, polong vanili, dan kapur barus di satu meja."""
+    a = random.Random(6); random.seed(6); _meja_studio('#e3c39c', '#c79a6b'); layar('#e6e9ee', dalam=9, z=-.4); f = mat('styrofoam', '#fbfbf8', .9, benjol=.5, frek=22, jarak=.02); bubut([(0, 0), (.85, 0), (1.22, 2.7), (1.3, 2.76), (1.3, 2.86), (1.12, 2.86), (.8, .16), (0, .16)], f, (-4.4, .4, 0), sudut=50); bubut([(0, 2.4), (1.08, 2.4), (1.1, 2.44), (0, 2.44)], mat('kopi', '#5b3a24', .15, lapis=.8), (-4.4, .4, 0))
+    with Kumpul() as g:
+        kubus((3.0, 1.7, .05), (0, 0, .05), mat('aluminium foil', '#d3d8e0', .28, logam=.9), .02); [(silinder(.26, .16, (-1.1 + .73 * i, -.42 + .84 * j, .07), kaca_jernih('mika', '#e4eef5', .6), .05), silinder(.2, .11, (-1.1 + .73 * i, -.42 + .84 * j, .08), mat('tablet', '#ffffff', .6), .03)) for i in range(4) for j in range(2)]
+    induk(g.isi, (-1.0, -1.1, .02), (0, 0, .22)); [silinder(.24, .13, (x, y, 0), mat('tablet', '#ffffff', .6), .04) for x, y in ((.95, -2.1), (1.4, -1.75))]
+    v = mat('vanili', '#3a2118', .45, lapis=.4, benjol=.7, frek=9, jarak=.04)
+    for i in range(6): y, q = .9 - .22 * i, a.uniform(-.12, .12); pipa([(.3, y + .5, .12 + .06 * (i % 3)), (1.6, y + .55 + q, .22 + .08 * (i % 2)), (3.0, y + .5, .14 + .05 * (i % 3)), (3.9, y + .72 + q, .2)], .09, v)
+    for x, y, z in ((5.0, .5, 0), (5.62, .3, 0), (5.3, -.1, 0), (4.6, -.6, 0), (5.3, .25, .44), (5.9, -.5, 0)): bola(.3, (x, y, .3 + z), mat('kapur barus', '#fbfcff', .35, lapis=.6, sss=.25))
+    kamera((0, -12.8, 5.6), (.15, -.2, 1.05), 37); return dict(terang=.05)
+def k11h_dua_gas():
+    """Dua tabung kaca tertutup di bak es: yang bertutup biru berisi cairan, yang bertutup jingga tampak kosong."""
+    a = random.Random(9); random.seed(9); _meja_studio('#c9a27a', '#94683f'); layar('#cfdde6', dalam=9, z=-.4); wadah(3.9, 1.9, .12, kaca_jernih('bak es', '#a9cfe2', .8), (0, .4, 0), bulat=.3); e = mat('es batu', '#dff3fb', .08, lapis=1, alfa=.62, benjol=.2, frek=3)
+    for i in range(120):
+        q, r, z = a.uniform(0, 2 * pi), 3.45 * a.random() ** .5, a.uniform(.35, 1.75); x, y = r * cos(q), .4 + r * sin(q)
+        if min(math.hypot(x + 1.5, y - .1), math.hypot(x - 1.5, y - .1)) < .85: continue
+        kubus((.55, .55, .5), (x, y, z), e, .09, (a.uniform(-.6, .6), a.uniform(-.6, .6), a.uniform(0, 3)))
+    for x, w, isi_ in ((-1.5, '#2f62d9', 1), (1.5, '#ef8a22', 0)):
+        bubut([(0, .25), (.3, .3), (.5, .5), (.56, .8), (.56, 4.5), (.5, 4.5), (.5, .82), (.45, .55), (.27, .37), (0, .32)], kaca_jernih('kaca tabung gas', '#b9d8e6', .75), (x, .1, 0), sudut=60); silinder(.62, .55, (x, .1, 4.35), mat('tutup' + w, w, .45, lapis=.4), .08)
+        if isi_: bubut([(0, .33), (.26, .38), (.44, .56), (.49, .82), (.49, 2.45), (0, 2.45)], cairan('butana cair', '#8fd0f2', .8), (x, .1, 0), sudut=60)
+    antara((4.6, -.6, .3), (2.9, .6, 3.9), .07, mat('termometer', '#f4f7fa', .2, lapis=1, alfa=.5)); antara((4.6, -.6, .3), (3.6, .1, 2.4), .03, mat('raksa merah', '#d9302c', .3)); kamera((0, -12.6, 5.2), (.15, 0, 2.2), 38); return dict(terang=.05)
+def k11h_semprot():
+    """Botol pompa berisi cairan antiseptik dan kaleng semprot yang mengeluarkan kabut."""
+    a = random.Random(4); random.seed(4); _meja_studio('#dcc09b', '#b98d60'); layar('#dce8ea', dalam=9, z=-.4); bubut([(0, 0), (.95, 0), (1.05, .1), (1.05, 2.9), (.8, 3.25), (.36, 3.4), (.36, 3.6), (0, 3.6)], kaca_jernih('botol pompa', '#bfe0ea', .55), (-3.0, .2, 0), sudut=50); bubut([(0, .08), (.95, .08), (.97, .14), (.97, 2.45), (0, 2.45)], cairan('cairan antiseptik', '#a7dff0', .6), (-3.0, .2, 0), sudut=50)
+    p = mat('pompa', '#2f62d9', .4, lapis=.5); silinder(.42, .4, (-3.0, .2, 3.5), p, .05); silinder(.12, .5, (-3.0, .2, 3.85), p, .02); kubus((1.3, .46, .28), (-2.75, .2, 4.42), p, .12); antara((-3.0, .2, .3), (-3.0, .2, 3.5), .05, mat('selang pompa', '#eef3f6', .5)); kubus((1.35, .03, 1.2), (-3.0, -.86, 1.45), mat('label antiseptik', '#ffffff', .7), .02); [kubus(u, (-3.0, -.89, 1.45), mat('palang', '#2f9e44', .6), .01) for u in ((.62, .03, .2), (.2, .036, .62))]
+    c = mat('kaleng', '#e0592a', .3, logam=.5, lapis=.6); s = mat('timah', '#c9ced8', .3, logam=1); bubut([(0, 0), (.95, 0), (1.0, .06), (1.0, 3.7), (.95, 3.8)], c, (2.4, .2, 0)); bubut([(1.02, 3.68), (1.03, 3.78), (.75, 4.1), (.4, 4.22), (0, 4.22)], s, (2.4, .2, 0), sudut=60); bubut([(.98, .0), (1.03, .03), (1.03, .14), (.98, .17)], s, (2.4, .2, 0)); silinder(.2, .42, (2.4, .2, 4.18), mat('tombol semprot', '#f7f7f4', .5), .05); kubus((1.5, .03, 1.5), (2.4, -.79, 1.9), mat('label kaleng', '#f6d25a', .7), .02)
+    kabut = mat('kabut semprot', '#ffffff', .9, alfa=.12); [bola(.05 + .5 * u, (2.6 + 4.2 * u, .2 + a.uniform(-.5, .5) * u, 4.42 + a.uniform(-.75, .75) * u), kabut, seg=16) for u in [a.random() ** .8 for _ in range(70)]]; [bola(a.uniform(.012, .03), (2.6 + 4.2 * u, .1 + a.uniform(-.7, .7) * u, 4.42 + a.uniform(-1.0, 1.0) * u), mat('butir semprot', '#ffffff', .2, pijar=.4), seg=8) for u in [a.random() for _ in range(220)]]
+    kamera((.3, -13.0, 4.8), (.4, 0, 2.35), 37); return dict(terang=.05)
+def k11h_getah():
+    """Karet gelang warna-warni yang teregang di balok, dan bola golf lama dari getah perca di samping bongkahnya."""
+    a = random.Random(7); random.seed(7); _meja_studio('#d9b48a', '#ab7c4d'); layar('#dfe6ea', dalam=9, z=-.4); W = ('#d9493a', '#2f9e44', '#e8b02a', '#2f62d9', '#d9493a', '#ef8a22')
+    kubus((3.4, 1.7, 1.9), (-3.4, .5, .95), kayu('balok kayu', '#e2c08f', '#c2965f', .7), .08)
+    for i, w in enumerate(W): x = -4.65 + .5 * i; pipa([(x + dx, .5 + dy * .92, .95 + dz * 1.0) for dx, dy, dz in ((0, -1, -1), (.03, -1, 0), (0, -1, 1), (-.02, 0, 1), (0, 1, 1), (.02, 1, 0), (0, 1, -1), (0, 0, -1))], .065, mat('karet' + w, w, .5, sss=.2), True, 'POLY')
+    for i in range(9): x, y, r, q = -4.9 + .62 * i + a.uniform(-.2, .2), -1.7 + a.uniform(-.45, .4), a.uniform(.42, .6), a.uniform(0, 3); w = W[i % 6]; pipa([(x + r * cos(t) * (1 + .12 * sin(2 * t + q)), y + r * .8 * sin(t), .06 + .02 * (i % 3)) for t in [2 * pi * j / 14 for j in range(14)]], .05, mat('karet' + w, w, .5, sss=.2), True)
+    m = mat('getah perca', '#8a5a3f', .55, lapis=.25, ragam=.4, gelap='#6b432e', frek=4, benjol=.25); c = mat('cat bola golf', '#efe9da', .45, lapis=.4, ragam=.25, gelap='#cfc4ab', frek=3); bola(1.0, (2.7, .1, 1.0), c, seg=72); R = 1.0
+    for i in range(210):
+        z = 1 - 2 * (i + .5) / 210; q = i * 2.39996; r = math.sqrt(1 - z * z); p = Vector((r * cos(q), r * sin(q), z)); bola(.075, Vector((2.7, .1, 1.0)) + p * R * .975, c, seg=10)
+    [bola(s, (x, y, z), m, (1.3, 1, .75), rot=(0, 0, q), goyang=.3, frek=1.4) for x, y, z, s, q in ((4.9, .7, .5, .75, .3), (5.2, -.7, .32, .45, 1.2), (4.2, -1.1, .22, .32, 2))]; kamera((0, -13.0, 5.4), (0, -.1, 1.0), 38); return dict(terang=.05)
+def k11h_titan():
+    """Danau metana di Titan: langit jingga berkabut, pantai es, dan sebuah wahana pendarat."""
+    a = random.Random(12); random.seed(12); lembar(lambda u, v: ((x := -60 + 120 * u), (y := -14 + 110 * v), max(-.6, 1.6 * noise.noise(Vector((x * .09, y * .06, 2))) + 1.0 * noise.noise(Vector((x * .22, y * .16, 7))) * .5 + (.055 * max(0, y - 46)) ** 1.6 * 1.2 + .8 * max(0, abs(x) / 24 - .55) - .35)), 260, 220, mat('tanah titan', '#8a5a2e', .95, ragam=.5, gelap='#6a4222', benjol=.6, frek=1.2, jarak=.1))
+    kubus((160, 160, .2), (0, 40, -.12), mat('danau metana', '#3b2413', .04, lapis=1, benjol=.05, frek=.8, jarak=.03), 0); e = mat('kerikil es', '#c79b6b', .75, ragam=.4, gelap='#a37a4e', benjol=.4, frek=4)
+    for i in range(150):
+        x, y = a.uniform(-9, 9), a.uniform(-8.5, -3.2) + .35 * abs(a.uniform(-3, 3)); r = a.uniform(.08, .42) * (1.1 if abs(x) > 3 else .7); bola(r, (x, y, .02 + r * .25), e, (1.2, 1, .65), rot=(0, 0, a.uniform(0, 3)), goyang=.15, frek=1.5, seg=16)
+    with Kumpul() as g:   # wahana pendarat berbentuk cakram, untuk memberi ukuran
+        b, h = mat('badan wahana', '#d9c9a6', .45, lapis=.4), mat('besi wahana', '#4a4038', .5, logam=.5); bubut([(0, .55), (1.1, .5), (1.35, .72), (1.3, .92), (.95, 1.12), (.55, 1.22), (0, 1.24)], b, sudut=40); silinder(.34, .3, (0, 0, 1.2), h, .04); antara((.5, .2, 1.1), (.62, .25, 2.0), .03, h); bola(.08, (.62, .25, 2.02), mat('lampu wahana', '#fff1c4', .4, pijar=2)); [antara((.7 * cos(q), .7 * sin(q), .6), (1.35 * cos(q), 1.35 * sin(q), .02), .05, h) for q in (.6, 2.2, 3.8, 5.3)]
+    induk(g.isi, (-4.3, -3.4, .12), (.06, -.05, .3), 1.0)
+    langit([(-1, '#5a3517'), (-.02, '#e3a254'), (.1, '#d9924a'), (.45, '#b4702f'), (1, '#8a5221')], .85); matahari((-.5, .5, -.6), 1.6, '#ffd9a0', 12); kamera((0, -15, 3.2), (0, 10, 2.6), 34); return dict(terang=.1)
+def k11h_dua_api():
+    """Dua tungku gas: api biru dengan panci bersih, api kuning dengan panci berjelaga."""
+    a = random.Random(2); random.seed(2); kubus((40, 12, .4), (0, 1, -.2), mat('meja keramik', '#c9ced6', .25, lapis=.6), .05); layar('#5f6b78', dalam=8, z=-.6); h, k = mat('besi tungku', '#262a31', .5, logam=.4), mat('kuningan tungku', '#c9a04c', .3, logam=1)
+    for x, kuning in ((-3.6, 0), (3.6, 1)):
+        silinder(2.0, .14, (x, 0, 0), mat('alas tungku', '#8d949f', .25, logam=1), .05); silinder(.95, .42, (x, 0, .1), k, .06); silinder(.82, .14, (x, 0, .5), h, .05)
+        for i in range(4): q = pi / 4 + i * pi / 2; kubus((2.0, .16, .16), (x + 1.35 * cos(q), 1.35 * sin(q), 1.72), h, .04, (0, 0, q)); kubus((.16, .16, 1.75), (x + 2.3 * cos(q), 2.3 * sin(q), .87), h, .04, (0, 0, q))
+        p = mat('panci ' + str(kuning), '#c9ced8', .25, logam=1); bubut([(0, 1.82), (1.75, 1.82), (1.9, 1.95), (1.9, 3.9), (1.98, 3.95), (1.98, 4.02), (1.82, 4.02), (1.82, 2.0), (0, 1.9)], p, (x, 0, 0), sudut=50); [pipa([(x + d * 1.88, 0, 3.4), (x + d * 2.45, 0, 3.5), (x + d * 2.45, 0, 3.15), (x + d * 1.88, 0, 3.05)], .09, h) for d in (-1, 1)]
+        if kuning:
+            j = mat('jelaga panci', '#121110', 1, alfa=.93); bubut([(0, 1.80), (1.77, 1.80), (1.925, 1.95), (1.925, 2.5), (1.915, 2.52)], j, (x, 0, 0), sudut=50); [bola(a.uniform(.1, .26), (x + 1.88 * cos(q), 1.88 * sin(q), 2.45 + a.uniform(0, .3)), j, (1.3, .15, 1.5), rot=(0, 0, q + pi / 2), seg=16) for q in [a.uniform(pi, 2 * pi) for _ in range(70)]]
+            L, D_ = nyala_bahan('api kuning', '#ffa51f', 2.6, .85, 1.1, True, '#ff6a10'), nyala_bahan('api kuning dalam', '#ffe08a', 3.4, .92, 1.2)
+            for i in range(20):
+                q = 2 * pi * i / 20; t = a.uniform(1.0, 1.55); d = .62 + .3 * (i % 2)
+                for m, s in ((L, 1), (D_, .55)): P = [(.34 * t * s * sin(pi * u ** .62) * (1 - u) ** .75, t * s * u) for u in [w / 16 for w in range(17)]]; P[0] = (0, 0); P[-1] = (0, t * s); bubut(P, m, (x + d * cos(q), d * sin(q), .55), seg=16, sudut=0, rot=(a.uniform(-.2, .2), a.uniform(-.2, .2), 0)).visible_shadow = False
+            titik((x, -.8, 1.2), 160, '#ffab52', .4)
+        else:
+            L, D_ = nyala_bahan('api biru', '#2f7dff', 4.5, .8, 1.1, False), nyala_bahan('api biru dalam', '#9fd8ff', 6, .75, 1.2)
+            for i in range(26): q = 2 * pi * i / 26; bola(.18, (x + 1.05 * cos(q), 1.05 * sin(q), .85), L, (.7, .7, 2.5), 14, (.3 * sin(q), -.3 * cos(q), 0)); bola(.09, (x + 1.05 * cos(q), 1.05 * sin(q), .68), D_, (.7, .7, 2.0), 12)
+            lampu((x, -1.5, 1.0), 70, 1.5, '#5b9bff', (x, 0, .8))
+    langit([(-1, '#6b6f78'), (0, '#e9edf3'), (1, '#dfe8f5')], .4); lampu((-6, -8, 9), 700, 3.5, '#fff0dc', (0, 0, 2)); lampu((7, -6, 6), 220, 4, '#dbe8ff', (0, 0, 2)); kamera((0, -13.2, 4.6), (0, 0, 2.0), 36); return dict(terang=.08)
