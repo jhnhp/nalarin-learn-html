@@ -287,16 +287,16 @@
   const RAD = Math.PI / 180, putar3 = ([x, y, z], yaw, naik) => { const a = yaw * RAD, b = naik * RAD, p = x * Math.cos(a) + z * Math.sin(a), q = z * Math.cos(a) - x * Math.sin(a); return [p, y * Math.cos(b) - q * Math.sin(b), y * Math.sin(b) + q * Math.cos(b)]; };
   // isi: [{v arah, j 'X' atom atau 'E' pasangan bebas, sim, r, i nomor untuk diketuk}]
   const molekul3 = (cx, cy, isi, tengah, {yaw = 0, naik = 16, L = 74, r = 22} = {}) => {
-    const B = isi.map(o => ({...o, p: putar3(o.v, yaw, naik)})).sort((a, b) => a.p[2] - b.p[2]); let s = '', sudah = false; const inti = bola(cx, cy, r, tengah);
+    const B = isi.map(o => ({...o, p: putar3(o.v, yaw, naik)})).sort((a, b) => a.p[2] - b.p[2]); let s = '', sudah = false; const inti = bola(cx, cy, r, tengah, ''), nama = teks(cx, cy + 5, tengah, `style="fill:${GELAP.includes(tengah) ? '#1b2136' : '#fff'};stroke:none;font-size:15px;font-weight:800"`);
     for(const o of B){
-      const [x, y, z] = o.p, n = Math.hypot(x, y); if(!sudah && z > .02){ s += inti; sudah = true; } const ketuk = o.i === undefined ? '' : `data-i="${o.i}"`;
+      const [x, y, z] = o.p, n = Math.hypot(x, y); if(!sudah && z > (o.j === 'E' ? .3 : .02)){ s += inti; sudah = true; } const ketuk = o.i === undefined ? '' : `data-i="${o.i}"`;
       if(o.j === 'X'){ const X = cx + L * x, Y = cy - L * y, q = Math.min(.9, r * .75 / L / Math.max(n, .01)); s += `<g ${ketuk}><path d="M${r1(cx + L * x * q)} ${r1(cy - L * y * q)}L${r1(X)} ${r1(Y)}" stroke="var(--muted)" stroke-width="${r1(7 + 1.6 * z)}" stroke-linecap="round"/>${bola(X, Y, (o.r || 15) * (1 + .15 * z), o.sim)}</g>`; }
       else { const d = L * .56; s += `<g ${ketuk} transform="translate(${r1(cx + d * x)} ${r1(cy - d * y)}) rotate(${r1(-Math.atan2(y, x) / RAD)})"><ellipse rx="${r1(17 + 13 * n)}" ry="19" style="fill:${D};stroke:${D}" fill-opacity=".3" stroke-width="1.6"/>${elektron(7, -7, D, 4.4)}${elektron(7, 7, D, 4.4)}</g>`; }
     }
-    return s + (sudah ? '' : inti);
+    return s + (sudah ? '' : inti) + nama;
   };
   const ketukkan = (g, fn, ket) => { g.setAttribute('tabindex', '0'); g.setAttribute('role', 'button'); g.setAttribute('aria-label', ket); g.style.cursor = 'pointer'; g.onclick = fn; g.onkeydown = e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); fn(); } }; };
-  const mendatar = q => [Math.cos(q * RAD), 0, Math.sin(q * RAD)], LIMA = [[0, 1, 0], [0, -1, 0], mendatar(20), mendatar(140), mendatar(260)], ENAM = [[0, 1, 0], [0, -1, 0], mendatar(0), mendatar(180), mendatar(90), mendatar(270)];
+  const mendatar = q => [Math.cos(q * RAD), 0, Math.sin(q * RAD)], LIMA = [[0, 1, 0], [0, -1, 0], mendatar(20), mendatar(140), mendatar(260)], ENAM = [[0, 1, 0], [0, -1, 0], mendatar(0), mendatar(180), mendatar(90), mendatar(270)], TETRA = [[0, 1, 0], ...[90, 210, 330].map(q => { const t = Math.acos(-1 / 3); return [Math.sin(t) * Math.cos(q * RAD), Math.cos(t), Math.sin(t) * Math.sin(q * RAD)]; })];
 
   /* ---------- 12. mengganti atom dengan pasangan bebas di tempat yang paling lega ---------- */
   buat('cabut', isi => {
@@ -317,7 +317,7 @@
 
   /* ---------- 13. mencampur satu orbital s dengan orbital p dan d ---------- */
   buat('hibrid', isi => {
-    const HASIL = {1: ['sp', '180°', 'linear'], 2: ['sp²', '120°', 'segitiga datar'], 3: ['sp³', '109,5°', 'tetrahedron'], 4: ['sp³d', '90°, 120°', 'bipiramida segitiga'], 5: ['sp³d²', '90°', 'oktahedron']}, t = Math.acos(-1 / 3), TETRA = [[0, 1, 0], ...[90, 210, 330].map(q => [Math.sin(t) * Math.cos(q * RAD), Math.cos(t), Math.sin(t) * Math.sin(q * RAD)])], ARAH = {1: [[-1, 0, 0], [1, 0, 0]], 2: [90, 210, 330].map(q => [Math.cos(q * RAD), Math.sin(q * RAD), 0]), 3: TETRA, 4: LIMA, 5: ENAM};
+    const HASIL = {1: ['sp', '180°', 'linear'], 2: ['sp²', '120°', 'segitiga datar'], 3: ['sp³', '109,5°', 'tetrahedron'], 4: ['sp³d', '90°, 120°', 'bipiramida segitiga'], 5: ['sp³d²', '90°', 'oktahedron']}, ARAH = {1: [[-1, 0, 0], [1, 0, 0]], 2: [90, 210, 330].map(q => [Math.cos(q * RAD), Math.sin(q * RAD), 0]), 3: TETRA, 4: LIMA, 5: ENAM};
     const s = bidang(isi, 262, 'Orbital yang dicampur di atas, dan orbital hibrid hasilnya di bawah'), k = kendali(isi), p = geser(k, 'Orbital p yang ikut', [1, 3, 1, 3], v => v + ' dari 3', () => { if(p.v < 3) d.v = 0; segar(); }), d = geser(k, 'Orbital d yang ikut', [0, 2, 1, 0], v => v + '', () => { if(d.v) p.v = 3; segar(); }), angka = hasil(isi, ['Hibridisasi', 'Sudut']), kata = kabar(isi); let henti = () => {};
     const KUNING = '#e9a81c', HIJAU = '#2f9e62', telur = (x, y, a, r, w, o = .8, l = 1) => `<g transform="translate(${r1(x)} ${r1(y)}) rotate(${r1(a)}) scale(1 ${r1(l * 10) / 10})"><path d="M0 0C${r1(r * .5)} ${r1(-r * .62)} ${r1(r)} ${r1(-r * .5)} ${r1(r)} 0S${r1(r * .5)} ${r1(r * .62)} 0 0Z" fill="${w}" fill-opacity="${o}" stroke="${w}" stroke-width="1.4"/></g>`;
     const orbitalP = (x, y, a, r, w, o) => telur(x, y, a, r, w, o) + telur(x, y, a + 180, r, w, o);
@@ -331,4 +331,56 @@
     segar();
   });
   misi('hibrid', {tiga: k => k.n === 2, sisa: k => k.sisa === 2, enam: k => k.n === 5});
+
+  /* ---------- 14. panah tarikan elektron dan resultannya di lima bentuk molekul ---------- */
+  buat('dipol', isi => {
+    const EN = {H: 2.1, Be: 1.5, B: 2, C: 2.5, N: 3, O: 3.5, F: 4}, s52 = 52.25 * RAD, M5 = [
+      {inti: 'Be', X: [[-1, 0, 0], [1, 0, 0]], E: [], nama: 'linear'}, {inti: 'B', X: [90, 210, 330].map(q => [Math.cos(q * RAD), Math.sin(q * RAD), 0]), E: [], nama: 'segitiga datar'}, {inti: 'C', X: TETRA, E: [], nama: 'tetrahedron'},
+      {inti: 'N', X: TETRA.slice(1), E: [[0, 1, 0]], nama: 'piramida segitiga'}, {inti: 'O', X: [-1, 1].map(a => [a * Math.sin(s52), -Math.cos(s52), 0]), E: [-1, 1].map(a => [0, .57, .82 * a]), nama: 'bengkok'}]; let n = 2, H = new Set();
+    const tandai = pilihan(isi, 'Pilih molekul awal', ['BeF₂', 'BF₃', 'CF₄', 'NF₃', 'OF₂'], i => { n = i; H.clear(); segar(); }), s = bidang(isi, 238, 'Molekul dengan panah tarikan elektron di setiap ikatannya, dan resultannya di sebelah kanan'); s.style.marginTop = '10px'; const angka = hasil(isi, ['Rumus', 'Molekul']), kata = kabar(isi), kecilkan = b => b > 1 ? '₀₁₂₃₄'[b] : '';
+    const rumus = (a, x) => { const h = H.size, f = x - h; return a === 'O' ? ['OF₂', 'HOF', 'H₂O'][h] : a + (h ? 'H' + kecilkan(h) : '') + (f ? 'F' + kecilkan(f) : ''); };
+    function segar(){
+      const {inti, X, E, nama} = M5[n], miring = E.length || n === 2 ? [16, 14] : [0, 0], cx = 134, cy = [116, 148, 142, 122, 118][n], L = 62; let R = [0, 0, 0], o = molekul3(cx, cy, [...X.map((v, i) => ({v, i, j: 'X', sim: H.has(i) ? 'H' : 'F'})), ...E.map(v => ({v, j: 'E'}))], inti, {yaw: miring[0], naik: miring[1], L, r: 21});
+      X.forEach((v, i) => { const d = EN[H.has(i) ? 'H' : 'F'] - EN[inti], p = putar3(v, ...miring), m = Math.hypot(p[0], p[1]); R = R.map((q, j) => q + v[j] * d); if(Math.abs(d) < .05 || m < .2) return; const u = [p[0] / m, -p[1] / m], a = L * m + 19, b = a + 14 + 13 * Math.abs(d), [t, k] = d > 0 ? [a, b] : [b, a]; o += panahTepi(cx + u[0] * t, cy + u[1] * t, cx + u[0] * k, cy + u[1] * k, J, 4.5); });
+      const besar = Math.hypot(...R), polar = besar > .05, p = putar3(R, ...miring), c = [306, 112]; o += teks(c[0], 26, 'resultan', 'style="font-size:13px"');
+      if(polar){ const g = 24 + 11 * besar, m = Math.hypot(p[0], p[1]) || 1, u = [p[0] / m, -p[1] / m]; o += panahTepi(c[0] - u[0] * g / 2, c[1] - u[1] * g / 2, c[0] + u[0] * g / 2, c[1] + u[1] * g / 2, U, 8) + teks(c[0] - u[0] * (g / 2 + 17), c[1] - u[1] * (g / 2 + 17) + 6, 'δ+', `style="fill:${M};font-size:18px"`) + teks(c[0] + u[0] * (g / 2 + 17), c[1] + u[1] * (g / 2 + 17) + 6, 'δ−', `style="fill:${D};font-size:18px"`); }
+      else o += `<circle cx="${c[0]}" cy="${c[1]}" r="21" fill="none" stroke="var(--line-2)" stroke-width="2" stroke-dasharray="4 5"/>` + teks(c[0], c[1] + 7, '0', 'style="font-size:20px"');
+      s.innerHTML = o; s.querySelectorAll('[data-i]').forEach(g => { const i = +g.dataset.i; ketukkan(g, () => { H.has(i) ? H.delete(i) : H.add(i); segar(); }, `Atom ${H.has(i) ? 'hidrogen' : 'fluorin'}, ketuk untuk menukarnya`); });
+      const sama = !H.size || H.size === X.length, f = rumus(inti, X.length); angka(f, polar ? 'polar' : 'nonpolar'); kata(!polar ? `Bentuknya ${nama} dan semua atom tepinya sama. Tarikannya <b>saling meniadakan</b>.` : sama ? `Pasangan bebas membuat bentuknya ${nama}, jadi tarikannya tidak habis.` : 'Atom tepinya berbeda, jadi tarikannya tidak seimbang.', polar ? 'ok' : ''); lapor(isi, {inti, polar, sama, f});
+    }
+    tandai(2); segar();
+  });
+  misi('dipol', {ganti: k => k.inti === 'C' && k.polar, sama: k => k.sama && k.polar, dua: k => k.f === 'CH₂F₂'});
+
+  /* ---------- 15. awan elektron yang sesaat berat sebelah, dan menular ke tetangganya ---------- */
+  buat('london', isi => {
+    const G = [['He', 2, -269, 24], ['Ne', 10, -246, 31], ['Ar', 18, -186, 41], ['Kr', 36, -153, 48], ['Xe', 54, -108, 56]]; let n = 0, beku = false, fase = 0, tahan = 0;
+    const tandai = pilihan(isi, 'Pilih gas mulia', G.map(g => g[0]), i => { n = i; segar(); }), s = bidang(isi, 218, 'Dua atom gas mulia dengan awan elektron yang bergoyang'); s.style.marginTop = '10px'; const [tombolBeku] = deret(isi, ['Bekukan sekejap', () => { beku = !beku; if(beku) tahan = fase; segar(); }, 1]), angka = hasil(isi, ['Elektron', 'Titik didih']), kata = kabar(isi);
+    const goyang = f => Math.sin(f * 2.1) * .62 + Math.sin(f * 3.7 + 1) * .38;
+    function gambarnya(f){
+      if(!beku) fase = f; const [a, e, , r] = G[n], g = goyang(beku ? tahan : f), d = g * (3 + r * .22), xs = [180 - r - 26, 180 + r + 26], y = 100, kuat = Math.abs(g); let o = ''; const tarik = kuat * (4 + r * .16);
+      o += `<path d="M${r1(xs[0] + r + 2)} ${y}H${r1(xs[1] - r - 2)}" stroke="${H}" stroke-width="${r1(1.5 + tarik * .3)}" stroke-dasharray="6 5" opacity="${r1(10 * Math.min(1, .25 + kuat)) / 10}"/>`;
+      xs.forEach((x, i) => { o += `<ellipse cx="${r1(x + d)}" cy="${y}" rx="${r1(r + Math.abs(d) * .22)}" ry="${r1(r - Math.abs(d) * .1)}" style="fill:${D}" fill-opacity=".2"/>`; for(let j = 0; j < Math.min(e, 24); j++){ const q = (e === 2 ? Math.PI : 2.399963) * j + .8, R = Math.max(18, r * .92 * Math.sqrt((j + .6) / Math.min(e, 24))), u = R * Math.cos(q), v = R * Math.sin(q); o += `<circle cx="${r1(x + u + d * (1 + .3 * u / r))}" cy="${r1(y + v)}" r="2.6" style="fill:${D}" fill-opacity=".8"/>`; } o += bola(x, y, 13, a, a); });
+      if(kuat > .45) xs.forEach(x => { const u = Math.sign(g); o += teks(x + u * (r + 4), y - r - 8, 'δ−', `style="fill:${D};font-size:17px"`) + teks(x - u * (r + 4), y - r - 8, 'δ+', `style="fill:${M};font-size:17px"`); });
+      s.innerHTML = o + kecil(180, 206, beku ? 'dibekukan sesaat' : 'elektron terus bergerak'); return kuat;
+    }
+    function segar(){ tombolBeku.textContent = beku ? 'Gerakkan lagi' : 'Bekukan sekejap'; const g = G[n], kuat = gambarnya(beku ? tahan : fase); angka(g[1] + '', tulis(g[2]) + ' °C'); kata(beku ? kuat > .45 ? 'Kedua awan condong ke arah yang sama. Sisi δ− satu atom menarik sisi δ+ tetangganya.' : 'Saat ini elektronnya hampir merata, jadi tarikannya lemah. Coba bekukan di saat lain.' : `${NAMA[g[0]]} mendidih di ${tulis(g[2])} °C. ${n === 4 ? 'Awannya paling besar dan paling mudah bergeser.' : n ? 'Awan yang lebih besar lebih mudah bergeser.' : 'Awannya kecil, jadi tarikannya sangat lemah.'}`, beku && kuat > .45 ? 'ok' : ''); lapor(isi, {n, beku, kuat}); }
+    tandai(0); segar(); hidup(s, t => { if(!beku) gambarnya(t); });
+  });
+  misi('london', {sesaat: k => k.beku && k.kuat > .45, xenon: k => k.n === 4});
+
+  /* ---------- 15. empat halogen di satu suhu: padat, cair, atau gas ---------- */
+  buat('didih', isi => {
+    const Z = [['F₂', -220, -188, '#e6e08a'], ['Cl₂', -101, -34, '#a9c53a'], ['Br₂', -7, 59, '#a5371c'], ['I₂', 114, 184, '#5b2d82']], s = bidang(isi, 208, 'Empat tabung berisi fluorin, klorin, bromin, dan iodin'), k = kendali(isi), suhu = geser(k, 'Suhu', [-240, 240, 5, -240], v => tulis(v) + ' °C', segar), kata = kabar(isi), wujud = (z, t) => t < z[1] ? 'padat' : t < z[2] ? 'cair' : 'gas'; let fase = 0;
+    function gambarnya(f){
+      fase = f; const t = suhu.v; s.innerHTML = Z.map((z, i) => {
+        const x = 46 + 89.5 * i, w = wujud(z, t), isiTabung = []; for(let j = 0; j < 12; j++){
+          let u, v, q; if(w === 'padat'){ u = -20 + 13.3 * (j % 4); v = 132 - 13 * Math.floor(j / 4); q = (j * 37) % 90 + 2 * Math.sin(f * 9 + j); } else if(w === 'cair'){ u = -20 + 13.3 * (j % 4) + 3.4 * Math.sin(f * 2.2 + j * 1.7); v = 133 - 12 * Math.floor(j / 4) + 2.4 * Math.cos(f * 2.7 + j); q = f * 50 + j * 50; } else { const c = j + 12 * i; u = 22 * Math.sin(f * (1.1 + acak(c) * .8) + c * 2.1); v = 84 + 51 * Math.cos(f * (.9 + acak(c + 50) * .7) + c * 1.3); q = f * 120 + j * 70; }
+          isiTabung.push(`<g transform="translate(${r1(x + u)} ${r1(v)}) rotate(${r1(q)})"><circle cx="-3.1" r="4.4" fill="${z[3]}"/><circle cx="3.1" r="4.4" fill="${z[3]}"/><circle cx="-3.1" r="4.4" fill="url(#ik-kilap)"/><circle cx="3.1" r="4.4" fill="url(#ik-kilap)"/></g>`); }
+        return `<rect x="${x - 34}" y="22" width="68" height="124" rx="13" fill="${z[3]}" fill-opacity="${w === 'gas' ? .16 : .05}" stroke="var(--line-2)" stroke-width="2.4"/>${isiTabung.join('')}` + teks(x, 172, z[0]) + kecil(x, 192, w, 'middle', w === 'gas' ? J : w === 'cair' ? D : SAMAR); }).join('');
+    }
+    function segar(){ const t = suhu.v, w = Z.map(z => wujud(z, t)); gambarnya(fase); kata(t === 25 ? 'Suhu kamar: fluorin dan klorin gas, bromin cair, dan iodin padat.' : w.every(x => x === 'gas') ? 'Semuanya gas. Iodin yang terakhir, karena elektronnya paling banyak.' : w.every(x => x === 'padat') ? 'Semuanya padat. Naikkan suhunya, lalu lihat siapa yang lepas lebih dulu.' : new Set(w).size === 3 ? 'Di suhu ini ada yang gas, ada yang cair, dan ada yang padat.' : 'Makin banyak elektronnya, makin tinggi suhu yang dibutuhkan untuk mendidih.', w.every(x => x === 'gas') || new Set(w).size === 3 ? 'ok' : ''); lapor(isi, {t, w: w.join()}); }
+    segar(); hidup(s, gambarnya);
+  });
+  misi('didih', {tiga: k => k.w === 'gas,gas,cair,padat', semua: k => k.w === 'gas,gas,gas,gas', fluorin: k => k.w.startsWith('cair')});
 })();

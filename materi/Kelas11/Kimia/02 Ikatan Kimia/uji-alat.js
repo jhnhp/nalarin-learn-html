@@ -40,4 +40,11 @@ module.exports = {
   'teori-hibridisasi-orbital': {
     hibrid: `geser(0, 2); await harap('segitiga datar', 'tiga'); geser(0, 1); await harap('linear', 'sisa'); geser(1, 2); await harap('oktahedron', 'enam');`,
   },
+  'kepolaran-senyawa-kovalen': {
+    dipol: `const ketuk = i => akar.querySelector('[data-i="' + i + '"]').onclick(); ketuk(0); await harap('CHF₃', 'ganti'); ketuk(1); await harap('CH₂F₂', 'dua'); $$('.segmen button')[4].click(); await harap('bengkok', 'sama');`,
+  },
+  'gaya-antarmolekul-van-der-waals': {
+    london: `akar.scrollIntoView(); $$('.segmen button')[4].click(); await harap('paling besar', 'xenon'); for(let i = 0; i < 60 && !/Kedua awan/.test(akar.textContent); i++){ if(/Gerakkan/.test(akar.textContent)) tombol('Gerakkan'); await tunggu(170); tombol('Bekukan'); await tunggu(30); } await harap('Kedua awan', 'sesaat');`,
+    didih: `geser(0, 25); await harap('Suhu kamar', 'tiga'); geser(0, 200); await harap('Semuanya gas', 'semua'); geser(0, -200); await harap('cair', 'fluorin');`,
+  },
 };

@@ -1,6 +1,6 @@
 """Kimia Kelas 11 bab 2, Ikatan Kimia. Warna atom sama dengan bab Kimia yang lain; elektron biru, dan jingga kalau asalnya dari atom pasangannya."""
 from kit import *
-from kit_sma import kaca_jernih, nyala_bahan, kepulan, cairan
+from kit_sma import kaca_jernih, nyala_bahan, kepulan, cairan, lebur
 from adegan_gerak import cakram, cincin, kapsul
 from adegan_kuadrat import _dalam, _meja_studio
 from adegan_f11_kalor import tulis, _baja
@@ -190,3 +190,38 @@ def k11i_gelas():
         for i, w in enumerate(W): x = -4.65 + 3.1 * i; bubut([(0, 0), (.78, 0), (.98, 2.55), (.92, 2.55), (.73, .14), (0, .14)], k, (x, -.1, z)); bubut([(0, .15), (.725, .15), (.858, 1.85), (0, 1.85)], cairan('air ' + w, w, .5, .12), (x, -.1, z))
     kubus((40, .3, 24), (0, 1.6, 4), mat('dinding rak', '#eadfce', .95), 0); [kubus((.3, 1.7, .9), (s * 5.4, .6, z - .72), r, .05) for s in (-1, 1) for z in (3.75, 0)]
     langit([(-1, '#d8cbb8'), (0, '#f3ece2'), (1, '#ffffff')], .55); lampu((-6, -9, 10), 720, 3, '#fff1dc', (0, 0, 3)); lampu((8, -7, 6), 260, 5, '#dbe6ff', (0, 0, 3)); kamera((0, -17.6, 4.6), (0, 0, 2.98), 42); return dict(terang=.12)
+
+# ---------- pelajaran 14 dan 15: kepolaran molekul dan gaya London ----------
+def k11i_microwave():
+    """Microwave menyala; di dalamnya semangkuk sup mengepul di atas piring kaca."""
+    W, D, H = 7.6, 4.4, 4.5; b = mat('badan microwave', '#e6e9ef', .3, lapis=.5); g = mat('pintu microwave', '#20242e', .22, lapis=.7); d = mat('dinding dalam', '#f1e6d4', .5, lapis=.3); y = -D / 2; x0, x1 = -W / 2 + .08, W / 2 - 1.75; xc = (x0 + x1) / 2
+    for u, p in (((W, D, .3), (0, 0, .4)), ((W, D, .22), (0, 0, H)), ((.22, D, H - .3), (-W / 2 + .11, 0, H / 2 + .2)), ((1.75, D, H - .3), (W / 2 - .875, 0, H / 2 + .2)), ((W, .2, H - .3), (0, D / 2 - .1, H / 2 + .2))): kubus(u, p, b, .07)
+    kubus((x1 - x0 - .2, .06, H - .6), (xc, D / 2 - .25, H / 2 + .2), d, 0); kubus((x1 - x0 - .2, D - .5, .05), (xc, 0, .58), d, 0); [kubus((.05, D - .5, H - .6), (x, 0, H / 2 + .2), d, 0) for x in (x0 + .17, x1 - .03)]; kubus((x1 - x0 - .2, D - .5, .05), (xc, 0, H - .14), d, 0); [silinder(.14, .3, (x, q, .1), mat('kaki microwave', '#2b2f38', .7), .03) for x in (-3.2, 3.2) for q in (-1.6, 1.6)]
+    t, z0, z1 = .5, .3, H + .06; [kubus(u, p, g, .06) for u, p in (((x1 - x0, .2, t), (xc, y - .1, z0 + t / 2)), ((x1 - x0, .2, t), (xc, y - .1, z1 - t / 2)), ((t, .2, z1 - z0 - 2 * t + .02), (x0 + t / 2, y - .1, (z0 + z1) / 2)), ((t + .1, .2, z1 - z0 - 2 * t + .02), (x1 - t / 2 - .05, y - .1, (z0 + z1) / 2)))]
+    kubus((x1 - x0 - 2 * t, .04, z1 - z0 - 2 * t), (xc, y - .06, (z0 + z1) / 2), kaca_jernih('jendela microwave', '#59606f', .35), 0); kapsul((x1 - .3, y - .42, z0 + .8), (x1 - .3, y - .42, z1 - .8), .09, _baja('#c6ccd6', .25)); [antara((x1 - .3, y - .42, z), (x1 - .3, y - .1, z), .06, _baja('#c6ccd6', .25)) for z in (z0 + .85, z1 - .85)]
+    xp = W / 2 - .86; kubus((1.5, .1, H - .55), (xp, y - .03, H / 2 + .2), mat('panel microwave', '#2a2f3b', .3, lapis=.5), .05); kubus((1.16, .06, .56), (xp, y - .08, H - .62), mat('layar jam', '#0d1a16', .2, lapis=.8), .03); teks('1:30', .42, (xp, y - .12, H - .62), pijar('angka jam', '#63ffb4', 3)); k = mat('tombol', '#c9cfda', .4, lapis=.3)
+    [kubus((.32, .08, .22), (xp + dx, y - .09, 2.95 - .34 * i), k, .04) for i in range(4) for dx in (-.42, 0, .42)]; cakram(xp, y - .22, 1.05, .36, .2, k, .05); kubus((.06, .05, .26), (xp, y - .25, 1.18), mat('garis kenop', '#d9493a', .5), .01)
+    silinder(1.75, .07, (xc, -.1, .72), kaca_jernih('piring putar', '#cfe4ee', .5), .02); m = mat('mangkuk sup', '#3f78c9', .2, lapis=.9); bubut([(0, 0), (.6, 0), (.66, .1), (1.18, .75), (1.32, 1.15), (1.24, 1.17), (1.08, .8), (.55, .2), (0, .16)], m, (xc, -.1, .8)); bola(1.2, (xc, -.1, 1.78), mat('kuah sup', '#e58a2c', .16, lapis=.9, sss=.2), (1, 1, .06), seg=64)
+    random.seed(3); [kubus((s, s, s), (xc + r * cos(a), -.1 + r * sin(a), 1.86), mat('potongan ' + w, w, .4, lapis=.5), .04, (random.random(), random.random(), a)) for a, r, s, w in [(random.uniform(0, 6.3), random.uniform(.15, .9), random.uniform(.16, .26), random.choice(('#f0b429', '#e4572e', '#6aa84f', '#f7e3b0'))) for _ in range(22)]]
+    kepulan(xc, -.1, 2.1, 1.35, .3, '#ffffff', 7, (.12, 0), .32, 4); titik((xc + 1.2, -.9, H - .5), 170, '#ffdca8', .3); titik((xc - 1.3, -1.2, H - .6), 90, '#ffdca8', .3)
+    p = mat('piring tumpuk', '#f5f2ea', .2, lapis=.8); [bubut([(0, 0), (.7, 0), (.78, .06), (1.35, .24), (1.33, .3), (.74, .13), (0, .1)], p, (-5.55, -.4, .13 * i)) for i in range(5)]; c = mat('cangkir', '#d9584a', .22, lapis=.8); bubut([(0, 0), (.62, 0), (.68, .08), (.72, 1.3), (.64, 1.3), (.6, .14), (0, .14)], c, (5.7, -.5, 0)); pipa([(6.36, -.5, 1.05), (6.85, -.5, 1.0), (6.95, -.5, .62), (6.7, -.5, .3), (6.34, -.5, .28)], .09, c)
+    kubus((40, 9, .5), (0, 0, -.25), kayu('meja dapur', '#c08a57', '#8a5b34', .6, 'X', .4, .4), .06); u = mat('ubin dapur', '#d5e4e2', .2, lapis=.7); kubus((40, .2, 20), (0, 3.4, 6), mat('nat ubin', '#f4f7f7', .9), 0); [kubus((1.9, .12, 1.25), (-13 + 2.0 * i + (j % 2), 3.27, .7 + 1.35 * j), u, .06) for i in range(14) for j in range(6)]
+    langit([(-1, '#b9a68e'), (0, '#f0ece4'), (1, '#ffffff')], .45); lampu((-6, -9, 9), 560, 3.5, '#fff1dc', (0, 0, 2)); lampu((8, -7, 6), 200, 5, '#dbe6ff', (0, 0, 2)); kamera((.2, -17.4, 5.5), (.1, 0, 2.2), 43); return dict(terang=.12)
+def k11i_tokek():
+    """Tokek merayap miring di kaca jendela saat senja; bantalan jarinya melebar menempel di kaca."""
+    A = rad(-62); R = lambda x, z: (x * cos(A) - z * sin(A), x * sin(A) + z * cos(A)); y0 = -.42
+    def P(x, z, y=y0): u, v = R(x, z); return (u + .85, y, v + .12)
+    k = mat('kulit tokek', '#7f93a6', .62, benjol=.55, frek=30, jarak=.03, ragam=.35, gelap='#5d7084', lapis=.15); T = [(0, -1.2), (-.1, -2.1), (-.45, -3.0), (-1.05, -3.7), (-1.85, -4.05)]; ruas = [(P(0, -1.15), P(0, .75), .5, .54), (P(0, .75), P(0, 1.35), .5, .4), (P(0, 1.55), P(0, 2.05), .56, .5), (P(0, 2.05), P(0, 2.6), .48, .26)] + [(P(*a), P(*b), r, s) for a, b, r, s in zip(T, T[1:], (.44, .36, .26, .16), (.36, .26, .16, .07))]
+    KAKI = []
+    for s in (-1, 1): KAKI += [((s * .4, .75), (s * 1.25, .95), (s * 1.6, 1.75), 90 - s * 22), ((s * .35, -.95), (s * 1.3, -.75), (s * 1.75, -1.5), -90 + s * 28)]
+    for a, b, c, q in KAKI: ruas += [(P(*a), P(*b, y0 + .02), .27, .2), (P(*b, y0 + .02), P(*c, y0 + .16), .19, .13)]
+    lebur(ruas, k, .045, 8); j = mat('bantalan jari', '#d9cdb8', .6, benjol=.3, frek=40, jarak=.015); w = mat('jari tokek', '#8d9fae', .6)
+    for a, b, c, q in KAKI:
+        for i in range(5): d = rad(q + (i - 2) * 33); u = (c[0] + .3 * cos(d), c[1] + .3 * sin(d)); v = (c[0] + .62 * cos(d), c[1] + .62 * sin(d)); antara(P(*c, y0 + .2), P(*v, y0 + .28), .075, w, .06, seg=16); o = bola(.155, P(*v, y0 + .3), j, (1.25, .35, .8), seg=24); o.rotation_euler = (0, -(d + A), 0)
+    random.seed(4); t = mat('bintik tokek', '#e8742a', .5, lapis=.2)
+    for _ in range(64): x, z = random.uniform(-.44, .44), random.uniform(-1.3, 2.3); r = .52; q = min(.98, abs(x) / r); bola(random.uniform(.045, .085), P(x, z, y0 - r * (1 - q * q) ** .5 * (1.0 if z < 1 else .97) + .01), t, (1, .4, 1), seg=16)
+    m = mat('mata tokek', '#d9b13a', .12, lapis=1); h = mat('celah mata', '#17130c', .2, lapis=1)
+    for s in (-1, 1): bola(.2, P(s * .4, 2.12, y0 - .2), m, seg=32); antara(P(s * .43, 2.04, y0 - .39), P(s * .43, 2.2, y0 - .39), .028, h, seg=12)
+    kubus((13.4, .06, 7.4), (0, -.0, 0), kaca_jernih('kaca jendela', '#a9c4dc', .28), 0); r = kayu('kusen', '#8a5a36', '#5e3a20', .8, 'X', .45, .25); kubus((16, .5, .7), (0, .05, -3.4), r, .06); kubus((.8, .6, 9), (6.45, .02, 0), r, .06)
+    random.seed(9); [bola(random.uniform(.2, .55), (random.uniform(-16, 16), 26, random.uniform(-7.5, -1.5)), pijar('lampu jauh ' + c, c, .9), seg=24) for c in ('#ffd58a', '#ffb45e', '#ffe9b8', '#ff9d6b') for _ in range(9)]
+    langit([(-1, '#2c3a5c'), (-.1, '#f0a878'), (.25, '#8c86b8'), (1, '#3b4a7d')], .5, latar=([(-1, '#28345a'), (-.2, '#5b5f92'), (.02, '#e79a72'), (.3, '#8580b4'), (1, '#36447a')], .8)); lampu((-7, -10, 11), 1500, 3, '#fff0dc', (0, 0, 0)); lampu((17, -8, -1), 700, 5, '#c9d8ff', (0, 0, 0)); kamera((0, -17.2, .1), (0, 0, 0), 47); return dict(terang=.12)
