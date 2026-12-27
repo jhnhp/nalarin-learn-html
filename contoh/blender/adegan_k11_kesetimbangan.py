@@ -201,3 +201,62 @@ def k11e_botol():
     kubus((40, 5, .4), (0, .6, -.2), kayu('meja botol', '#b98350', '#8b5a30'), .06); kubus((40, .3, 20), (0, 4, 6), mat('dinding botol', '#d8e4da', .95, benjol=.1, frek=22, jarak=.01), 0); _botol_air(-2.3, 0, 3.85, True); _botol_air(2.3, 0, 1.9, False); a = random.Random(3); u = mat('uap botol', '#ffffff', 1, alfa=.0)
     for i in range(3): pipa([(2.3 + .28 * (i - 1), 0, 6.8), (2.15 + .3 * (i - 1), 0, 7.2), (2.5 + .32 * (i - 1), 0, 7.6), (2.3 + .36 * (i - 1), 0, 8.05)], .035, mat('garis uap', '#ffffff', .8, alfa=.75), ujung=lambda t: 1 - .75 * t)
     langit([(-1, '#cdbfae'), (0, '#fff4e2'), (1, '#e6f1ff')], .6); lampu((-6, -7, 9), 620, 4, '#fff0d8', (0, 0, 3)); lampu((7, -4, 6), 320, 4, '#dfeaff', (0, 0, 3)); kamera((0, -16, 4.6), (0, 0, 3.75), 48); return dict(terang=.05)
+
+# ---------- pelajaran 3: tungku kapur, ruang bakar, batu, dan gua ----------
+def _batu(p, r, m, a, seg=20): return bola(r, p, m, (a.uniform(.8, 1.2), a.uniform(.8, 1.15), a.uniform(.62, .95)), seg, (a.uniform(0, 3), a.uniform(0, 3), a.uniform(0, 3)), goyang=.42, frek=1.5)
+def _bahan_kapur(): return [mat(f'batu kapur {i}', w, .92, benjol=.7, frek=5, jarak=.06, ragam=.55, gelap=g, frek2=2.4) for i, (w, g) in enumerate([('#d8d2c2', '#a59c88'), ('#e6e1d4', '#b8b09d'), ('#c9c2b0', '#958c79')])]
+def _tungku(x, y, s=1, R0=2.7, R1=2.05, T=5.8):
+    """Tungku kapur dari bata: menara yang mengecil ke atas, mulutnya terbuka, dan ada lubang api di bawah."""
+    a = random.Random(12); M = [mat(f'bata tungku {i}', w, .93, benjol=.5, frek=9, jarak=.03, ragam=.3) for i, w in enumerate(['#b5623d', '#a45433', '#c47350', '#96492d'])]; n, baris = 24, 17; t = T / baris
+    with Kumpul() as g:
+        for j in range(baris):
+            z = (j + .5) * t; R = R0 + (R1 - R0) * z / T; w = 2 * pi * R / n
+            for i in range(n):
+                q = 2 * pi * (i + .5 * (j % 2)) / n; d = (q + pi / 2 + pi) % (2 * pi) - pi
+                if abs(d) * R < .72 and z < 1.15 + .62 * max(0, 1 - (d * R / .72) ** 2) ** .5: continue
+                kubus((.52, w * .95, t * .9), (R * cos(q), R * sin(q), z), a.choice(M), .035, (0, 0, q), 2)
+        bubut([(R0 - .3, 0), (R1 - .3, T), (R1 - .5, T), (R0 - .5, 0)], mat('adukan', '#8b8276', .95), seg=48); kubus((1.9, .06, 2.2), (0, -R0 + .22, 1.0), mat('dalam tungku', '#33170d', .95), 0); kubus((1.4, .3, .14), (0, -R0 + .06, .09), pijar('bara tungku', '#ff5a12', 1.4), .05); silinder(R1 - .55, .1, (0, 0, T - .5), pijar('mulut tungku', '#ff9a45', 1.6))
+        for z in (1.95, 3.6, 5.2): R = R0 + (R1 - R0) * z / T + .29; pipa([(R * cos(2 * pi * i / 40), R * sin(2 * pi * i / 40), z) for i in range(40)], .06, _baja('#5b6069', .5), True)
+        for i in range(22): q = a.uniform(0, 2 * pi); r = a.uniform(0, R1 - .7); _batu((r * cos(q), r * sin(q), T - .15 + a.uniform(0, .3)), a.uniform(.28, .42), a.choice(_BK), a)
+        [_api(dx, -R0 - .02, .05, t_, .3, i) for i, (dx, t_) in enumerate([(-.38, .75), (0, 1.05), (.36, .8)])]
+    return induk(g.isi, (x, y, 0), (0, 0, 0), s)
+_BK = None
+def k11e_tungku():
+    """Tungku kapur yang mulutnya terbuka, di kaki bukit kapur."""
+    global _BK; _BK = _bahan_kapur(); a = random.Random(7); _siang((.5, .62, -.6), 3.3, .75); kubus((160, 160, .2), (0, 40, -.1), mat('tanah kapur', '#d3c3a2', .97, ragam=.5, gelap='#b39f7a', frek=1.2, benjol=.4, jarak=.05), 0)
+    for x, y, r, h in [(-16, 26, 10, 1.05), (-3, 31, 12, .92), (13, 27, 10, .8), (26, 34, 12, .9), (-29, 34, 12, .9)]: bola(r, (x, y, -.4), mat('bukit kapur', '#a9b48e', .95, ragam=1, gelap='#4f7f3c', frek=.42, benjol=.8, jarak=.4, frek2=.5), (1.15, .7, h), 72, goyang=.24, frek=1.4)
+    for x, y, s in [(-10.5, 11, 1.1), (-13.5, 14, 1.3), (9.8, 13, 1.2), (13.4, 11, 1.05), (6.6, 13.2, 1.0), (-7.6, 16, 1.0)]: pohon(x, y, 0, s)
+    _tungku(-.9, 1.6); [setattr(o, 'visible_shadow', False) for o in kepulan(-.9, 1.6, 6.4, 5.6, .8, '#f4f2ee', 12, (.32, .1), .36, 5)]
+    for i in range(130): q, r = a.uniform(0, 2 * pi), a.random() ** .6; _batu((5.3 + 2.5 * r * cos(q), .3 + 1.7 * r * sin(q), .12 + 1.75 * (1 - r) + a.uniform(-.05, .1)), a.uniform(.24, .42), a.choice(_BK), a, 14)
+    for i in range(26): _batu((a.uniform(-7.5, 3), a.uniform(-3.4, -.9), .08), a.uniform(.08, .2), a.choice(_BK), a, 12)
+    for i in range(3):   # karung kapur
+        k = mat('karung kapur', '#f1ece0', .9, benjol=.4, frek=22, jarak=.02); lembar(lambda u, v, i=i: (-5.6 + 1.0 * i + .55 * (.75 + .25 * sin(pi * v)) * cos(2 * pi * u), -.2 + .16 * i + .42 * (.75 + .25 * sin(pi * v)) * sin(2 * pi * u), 1.55 * v), 32, 14, k); bola(.5, (-5.6 + 1.0 * i, -.2 + .16 * i, 1.55), k, (.95, .75, .3), 20)
+    kamera((.8, -15.5, 4.0), (.5, 2, 3.35), 38); return dict(terang=.02)
+def k11e_ruang():
+    """Ruang bakar yang dibelah: dinding bata tahan api di dalam kulit baja, dengan pipa di atas. 20 x 21 satuan; ruang dalamnya x -8..8, z 1.6..15.4."""
+    b, t = _baja('#8f99a8', .38), mat('bata api', '#d9b48a', .9, benjol=.4, frek=8, jarak=.04, ragam=.25, gelap='#c19a6c'); d = 5
+    for u, p in [((19.6, d, .5), (0, d / 2, .25)), ((8.6, d, .5), (-5.5, d / 2, 16.75)), ((8.6, d, .5), (5.5, d / 2, 16.75)), ((.48, d - .02, 16.6), (-9.55, d / 2, 8.5)), ((.48, d - .02, 16.6), (9.55, d / 2, 8.5))]: kubus(u, p, b, .12)
+    for i in range(9): kubus((2.0, d - .1, 1.05), (-8.3 + 2.075 * i, d / 2, 1.05), t, .06); (abs(-8.3 + 2.075 * i) > 1.2) and kubus((2.0, d - .1, 1.05), (-8.3 + 2.075 * i, d / 2, 15.95), t, .06)
+    for j in range(7): [kubus((1.15, d - .1, 1.92), (s * 8.7, d / 2, 2.6 + 1.98 * j), t, .06) for s in (-1, 1)]
+    kubus((17.4, .3, 14.2), (0, d, 8.5), mat('dinding ruang', '#6a4636', .95, benjol=.3, frek=5, ragam=.3, gelap='#53352a'), 0); [kubus((16.2, .2, .26), (0, d - .25, z), pijar('elemen panas', '#ff6a1c', 1.7), .1) for z in (4.6, 8.4, 12.2)]
+    for s in (-1, 1): kubus((.35, d - .04, 5.3), (s * 1.2, d / 2, 18.05), b, .08)
+    kubus((2.3, .3, 5.4), (0, d, 18.0), mat('dalam pipa', '#4a3a36', .8), 0); _selesai(20.8, 0, (0, 0, 10.2)); return dict(tembus=True, terang=0)
+def k11e_batu():
+    """Lembar 4 x 2: bongkah batu kapur (baris atas) dan bongkah yang sama sesudah menjadi kapur tohor (baris bawah). Tiap petak 4 x 3 satuan."""
+    k, o = [mat(f'batu kelabu {i}', w, .92, benjol=.7, frek=5, jarak=.06, ragam=.55, gelap=g, frek2=2.4) for i, (w, g) in enumerate([('#a8a08d', '#7a725f'), ('#b4ac99', '#887f6c'), ('#9b937f', '#6d6554')])], mat('kapur tohor', '#ffffff', .95, benjol=.9, frek=7, jarak=.07, ragam=.15, gelap='#eef0f0', frek2=3)
+    for i in range(4):
+        for j in range(2): a = random.Random(20 + i); _batu((-6 + 4 * i, 0, 1.5 - 3 * j), 1.42, o if j else k[i % 3], a, 64)
+    return _selesai(16, 0, (0, 0, 0), .05)
+def k11e_gua():
+    """Gua kapur dengan stalaktit di langit-langit dan stalagmit di lantai; airnya memantulkan cahaya."""
+    a = random.Random(31); m = mat('batu gua', '#c9a877', .62, benjol=.9, frek=2.2, jarak=.14, ragam=.6, gelap='#8a6a45', frek2=.7, lapis=.25); s = mat('stalaktit', '#e6cfa3', .42, benjol=.55, frek=3.4, jarak=.08, ragam=.45, gelap='#b98f5c', frek2=1.1, lapis=.4)
+    def dinding(u, v): q = -.35 + (pi + .7) * u; r = 7.2 + .9 * noise.noise(Vector((3 * u, 5 * v, 1))) + .5 * noise.noise(Vector((9 * u, 13 * v, 4))); return (r * 1.25 * cos(q), -4 + 22 * v, 1.6 + r * .82 * sin(q))
+    lembar(dinding, 120, 90, m); kubus((40, 40, .1), (0, 6, -.35), mat('air gua', '#1c5a66', .04, lapis=1, benjol=.1, frek=.9, jarak=.05), 0); lembar(lambda u, v: (-12 + 24 * u, 15.5 - 5 * (2 * u - 1) ** 2 + 1.6 * noise.noise(Vector((6 * u, 5 * v, 9))) + .6 * noise.noise(Vector((17 * u, 13 * v, 2))), -2 + 13 * v), 90, 60, m)
+    def kerucut(x, y, z, t, r, arah):
+        P = [(r * (1 - q) ** 1.35 * (1 + .1 * sin(16 * q + x)) + .035, -arah * 0 + t * q) for q in [i / 22 for i in range(23)]] + [(0, t)]; o = bubut([(0, 0)] + P, s, (x, y, z), seg=28); o.rotation_euler = (0, pi, 0) if arah < 0 else (0, 0, a.uniform(0, 3))
+        for v in o.data.vertices: k = 1 + .22 * noise.noise(Vector((v.co.x * 2.2 + x, v.co.y * 2.2, v.co.z * .9))); v.co.x *= k; v.co.y *= k
+    for i in range(64):
+        x, y = a.uniform(-7.2, 7.2), a.uniform(1.2, 14); z = 1.6 + 7.3 * .82 * max(0, 1 - (x / 9) ** 2) ** .5 + .35; kerucut(x, y, z, a.choice([.7, 1.1, 1.6, 2.3, 3.1]) * a.uniform(.8, 1.2) * (1 - .4 * abs(x) / 8), a.uniform(.18, .46), -1)
+    for x, y, t, r in [(-4.9, 5.4, 2.6, .75), (-3.7, 7.6, 1.7, .6), (4.6, 6.0, 3.0, .85), (5.8, 8.6, 1.9, .7), (3.2, 9.8, 1.4, .5), (-6.0, 9.4, 2.0, .7), (-2.0, 11.5, 1.2, .5)]: kerucut(x, y, -.4, t, r, 1)
+    t = mat('tetes gua', '#dff3fb', .02, lapis=1, pijar=.35, alfa=.85); [bola(.075, p, t, (1, 1, 1.35), 14) for p in ((-1.6, 3.0, 2.9), (1.9, 3.6, 2.2), (.4, 5.0, 3.4))]
+    langit([(-1, '#0d1216'), (0, '#1a2126'), (1, '#0c1013')], .35); L = [lampu((0, 4, 7.0), 260, 2.4, '#ffe2ae', (0, 9, 1)), lampu((-3.5, -5, 4.5), 520, 3, '#ffe9c6', (0, 7, 3)), titik((4.6, 9.2, .9), 330, '#ff9f4a', .4), titik((-4.4, 11.0, .9), 420, '#6fd6e8', .5), titik((.4, 13.0, 1.4), 360, '#ffcf87', .5)]; [setattr(o, 'visible_glossy', False) for o in L]; kamera((0, -5.8, 2.7), (0, 6, 3.5), 26); return dict(terang=.3)

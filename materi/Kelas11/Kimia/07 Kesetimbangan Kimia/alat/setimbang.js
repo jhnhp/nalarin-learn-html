@@ -36,7 +36,7 @@
       const m = kartu[ke], habis = !m; deret.forEach(b => b.classList.toggle('hidden', habis)); lanjut.classList.add('hidden'); lagi.classList.toggle('hidden', !habis);
       papan.innerHTML = habis ? '' : `<clipPath id="${kunci}"><rect width="360" height="200" rx="14"/></clipPath><g clip-path="url(#${kunci})">${lukis(m, 0, 0, 360, 200, false)}</g>`; lukisBak(habis); kata(habis ? akhir : m.tanya || '', habis ? 'ok' : '');
     }
-    function jawab(i){ const m = kartu[ke]; if(!m || masuk.includes(m)) return; if(i !== m.k){ Alat.goyang(deret[i]); kata(m.salah, 'no'); return; } masuk.push(m); lukisBak(); kata(m.benar, 'ok'); deret.forEach(b => b.classList.add('hidden')); lanjut.classList.remove('hidden'); lanjut.textContent = ke < kartu.length - 1 ? 'Berikutnya' : 'Selesai'; lapor(isi, {benar: masuk.length}); }
+    function jawab(i){ const m = kartu[ke]; if(!m || masuk.includes(m)) return; if(i !== m.k){ Alat.goyang(deret[i]); kata(m.salah, 'no'); return; } masuk.push(m); lukisBak(); if(m.sesudah) papan.innerHTML = `<clipPath id="${kunci}"><rect width="360" height="200" rx="14"/></clipPath><g clip-path="url(#${kunci})">${lukis(m, 0, 0, 360, 200, false, true)}</g>`; kata(m.benar, 'ok'); deret.forEach(b => b.classList.add('hidden')); lanjut.classList.remove('hidden'); lanjut.textContent = ke < kartu.length - 1 ? 'Berikutnya' : 'Selesai'; lapor(isi, {benar: masuk.length}); }
     tampil();
   };
   // foto dengan judul di atas pita gelap; versi kecilnya tanpa judul
@@ -94,6 +94,8 @@
     if(!DIAM) new IntersectionObserver(e => { const ya = e[0].isIntersecting; if(ya && !jalan){ jalan = true; lalu = performance.now(); requestAnimationFrame(detak); } else if(!ya) jalan = false; }).observe(svg);
     return {M, K, acak, tambah, buang, ganti, kosongkan, sebar, segarkan: () => M.forEach(taruh)};
   };
+  // manometer 100 x 100 pada skala s; nilai dibanding maks memutar jarumnya
+  const manometer = (x, y, s, nilai, maks, satuan) => { const a = -135 + 270 * jepit(nilai / maks, 0, 1.04); return `<g transform="translate(${r1(x)} ${r1(y)}) scale(${s})">` + gambar('manometer', 0, 0, 100, 100) + [0, .5, 1].map(q => { const t = (-135 + 270 * q) * Math.PI / 180, j = q === .5 ? 22.5 : 23; return `<text x="${r1(50 + j * Math.sin(t))}" y="${r1(46.5 - j * Math.cos(t) + 4.4)}" font-size="${r1(13.2 / s)}" font-weight="700" text-anchor="middle" fill="#333a46">${tulis(maks * q)}</text>`; }).join('') + `<text x="50" y="${s < 1 ? 82 : 78}" font-size="${r1(13.2 / s)}" font-weight="700" text-anchor="middle" fill="#5b6472">${satuan}</text><g transform="rotate(${r1(a)} 50 46.5)"><path d="M48.4 53L49.4 17.5H50.6L51.6 53Z" fill="#d2342c"/></g><circle cx="50" cy="46.5" r="4.2" fill="#2b303b"/></g>`; };
   // lingkaran kecil yang mengembang lalu hilang, tanda satu reaksi baru terjadi
   const kilat = (g, x, y, w) => { const c = unsur('circle', {cx: r1(x), cy: r1(y), r: 14, fill: 'none', stroke: w, 'stroke-width': 3}, g); if(DIAM){ c.remove(); return; } c.style.transformOrigin = `${r1(x)}px ${r1(y)}px`; c.animate([{opacity: .95, transform: 'scale(.5)'}, {opacity: 0, transform: 'scale(1.7)'}], {duration: 650}).onfinish = () => c.remove(); };
   /* sumbu grafik kecil di kotak (x0, y0)-(x1, y1), y0 di bawah; ty: angka di sumbu tegak [nilai, tulisan] */
@@ -145,4 +147,56 @@
     atur(0);
   });
   misi('dinamis', {setimbang: k => k.tenang, balik: k => k.mode === 1 && k.tenang, ikuti: k => k.ganti >= 3});
+
+  /* ---------- 3. batu kapur di ruang bakar ----------
+     Tekanan setimbang CO₂ mengikuti data CaCO₃: 24 kPa pada 800 °C dan 101 kPa pada 898 °C. Satu bongkah = 0,04 mol, ruangnya 10 L. */
+  buat('kapur', isi => {
+    const pilih = segmen(isi, 'Keran', ['Keran tertutup', 'Keran terbuka'], i => { buka = i; pilih(i); acuan = null; lukis(true); }), s = bidang(isi, 214, 'Ruang bakar berisi bongkah batu kapur dan molekul karbon dioksida, dengan keran di atasnya dan manometer di kanan'), kl = id(); s.style.marginTop = '12px';
+    const k = kendali(isi), suhu = geser(k, 'Suhu', [700, 950, 2, 800], v => v + ' °C', () => lukis(true)), batu = geser(k, 'Batu kapur', [6, 12, 1, 6], v => v + ' bongkah', tambahBatu); tombol(isi, ['↺', ulang]); const angka = hasil(isi, ['Tekanan (kPa)', rh('CaCO3') + ' tersisa']), kata = kabar(isi);
+    s.innerHTML = `<defs>${kilau(kl)}</defs>` + gambar('ruang', 2, 3, 198.1, 208) + '<g></g><g></g><g></g><g></g><g></g>'; const [tumpuk, molekulnya, kilatan, keran, kanan] = [...s.children].slice(2), X0 = 21, X1 = 181, Y0 = 56, DASAR = 194;
+    const MOL = .04, R = 8.314, VOL = 10, Peq = c => 101 * Math.exp(-18429 * (1 / (c + 273.15) - 1 / 1171.15)), tekan = () => n * R * (suhu.v + 273.15) / VOL; let buka = 0, n = 0, kapur = 6 * MOL, tohor = 0, tukar = 0, keluar = 0, acuan = null, terbukti = false, akhir = '', banyak = 6, hitung = 0;
+    const TEMPAT = [...Array(6)].map((_, i) => [X0 + 14 + 26.4 * i, DASAR - 11]).concat([...Array(4)].map((_, i) => [X0 + 40 + 26.6 * i, DASAR - 28]), [[X0 + 67, DASAR - 44], [X0 + 93, DASAR - 44]]);
+    const W = kawanan(s, molekulnya, kl, {kotak: [X0, Y0, X1, DASAR - 34], skala: .6, laju: 34, benih: 23, langkah});
+    const atasTumpukan = () => DASAR - (banyak > 10 ? 58 : banyak > 6 ? 42 : 25), sumber = () => TEMPAT[Math.floor(W.acak() * banyak)], sisa = () => kapur / (kapur + tohor);
+    function lukisBatu(){ const f = 1 - sisa(); tumpuk.innerHTML = TEMPAT.slice(0, banyak).map(([x, y], i) => [0, 1].map(b => `<svg x="${r1(x - 17)}" y="${r1(y - 13)}" width="34" height="25.5" viewBox="${40 * (i % 4)} ${30 * b} 40 30"${b ? ` opacity="${r1(100 * f) / 100}"` : ''}><image href="${GAMBAR}batu.webp" width="160" height="60"/></svg>`).join('')).join(''); }
+    const lepas = () => { const [x, y] = sumber(); kilat(kilatan, x, y - 6, D); return W.tambah('CO2', x, y - 14, {vx: .5 * (W.acak() - .5), vy: -1}); }, serap = () => { const m = W.M.filter(m => !m.naik).sort((a, b) => b.y - a.y)[0]; if(m){ kilat(kilatan, m.x, m.y, J); W.buang(m); } };
+    function langkah(dt){
+      const T = suhu.v, eq = Peq(T) * VOL / (R * (T + 273.15)); W.K.kotak = [X0, Y0, X1, atasTumpukan()];
+      if(buka){ n = Math.max(0, n - n * 2.4 * dt); const d = Math.min(kapur, .05 * Math.sqrt(Peq(T) / 100) * dt); kapur -= d; tohor += d; keluar += d / .009; while(keluar >= 1){ keluar--; lepas(); } W.M.forEach(m => { if(!m.naik){ m.naik = true; m.kejar = true; m.t = 0; m.dari = [m.x, m.y]; } }); [...W.M].forEach(m => { m.t += dt / 1.5; const f = m.t, g = jepit(f / .6, 0, 1), h = jepit((f - .6) / .4, 0, 1); m.x = m.dari[0] + (101 + 5 * Math.sin(m.dari[0]) - m.dari[0]) * g * g * (3 - 2 * g); m.y = m.dari[1] + (Y0 - 4 - m.dari[1]) * g - 56 * h; m.q += 90 * dt; if(f >= 1) W.buang(m); }); }
+      else{ let d = (eq - n) * 1.1 * dt; d = d > 0 ? Math.min(d, kapur) : -Math.min(-d, tohor); n += d; kapur -= d; tohor += d; [...W.M].forEach(m => { if(m.naik){ m.naik = false; m.kejar = false; if(m.y < Y0) W.buang(m); } }); const mau = Math.round(tekan() / 7); hitung += dt; if(hitung > .07){ hitung = 0; const ada = W.M.length; if(ada < mau) lepas(); else if(ada > mau) serap(); }
+        if(setimbang() && kapur > 0){ tukar += dt; if(tukar > .8){ tukar = 0; lepas(); serap(); } } }
+      lukis();
+    }
+    const setimbang = () => !buka && kapur > 1e-6 && Math.abs(tekan() - Peq(suhu.v)) < .02 * Peq(suhu.v) + .1;
+    function lukis(paksa){
+      const P = tekan(), pas = setimbang(), q = sisa(), kini = `${buka}${Math.round(P * 2)}${Math.round(q * 200)}${banyak}${suhu.v}${pas}${kapur > 1e-6}`; if(kini === akhir && !paksa) return; akhir = kini; lukisBatu();
+      if(pas){ if(acuan && acuan[0] === suhu.v && banyak > acuan[1]) terbukti = true; else if(!acuan || acuan[0] !== suhu.v){ acuan = [suhu.v, banyak]; terbukti = false; } }
+      keran.innerHTML = `<g transform="translate(101 24)"><rect x="-10.4" y="-3" width="20.8" height="6" rx="3" fill="#cfd6df" stroke="#59606e" stroke-width="1" transform="rotate(${buka ? 90 : 0})"/><path d="M12 0H26" stroke="#59606e" stroke-width="5"/><rect x="22" y="-15" width="8" height="30" rx="4" fill="#d9362b" stroke="#8d1d15" stroke-width="1" transform="rotate(${buka ? 90 : 0} 26 0)"/></g>`;
+      kanan.innerHTML = manometer(222, 30, 1.24, P, 200, 'kPa') + kecil(284, 176, `tekanan ${rs('CO2')}`) + (Math.abs(P - 101) < 3 ? kecil(284, 196, '= 1 atm', 'middle', H) : '');
+      angka(desimal(P, P < 10 ? 1 : 0), desimal(100 * q, 0) + '%');
+      const habis = kapur <= 1e-6; kata(habis ? buka ? `<b>Habis.</b> Semua batunya sudah menjadi kapur tohor, CaO.` : `Tidak ada ${rh('CaCO3')} lagi, jadi tidak ada kesetimbangan. Tekan ↺ untuk batu yang baru.` : buka ? `${rh('CO2')} pergi, jadi reaksi balik tidak punya bahan. Batunya <b>terus terurai</b>.` : pas ? terbukti ? `Batunya bertambah, tetapi tekanannya <b>tetap ${desimal(P, P < 10 ? 1 : 0)} kPa</b>. Yang menentukan hanya suhunya.` : `<b>Setimbang.</b> Untuk setiap ${rh('CO2')} yang lepas, satu ${rh('CO2')} terikat lagi.` : tekan() < Peq(suhu.v) ? `Batunya terurai, dan tekanan ${rh('CO2')} naik.` : `${rh('CO2')} bergabung lagi dengan CaO, jadi tekanannya turun.`, habis && buka || pas ? 'ok' : '');
+      lapor(isi, {terbukti: pas && terbukti, satu: pas && Math.abs(P - 101) < 3, habis: habis && buka});
+    }
+    function tambahBatu(){ const b = batu.v; if(b < banyak) acuan = null; kapur = Math.max(0, kapur + (b - banyak) * MOL * (b > banyak ? 1 : sisa())); if(b < banyak) tohor *= b / banyak; banyak = b; lukis(true); }
+    function ulang(){ W.kosongkan(); kilatan.innerHTML = ''; n = 0; banyak = batu.v = 6; kapur = 6 * MOL; tohor = 0; buka = 0; suhu.v = 800; pilih(0); acuan = null; terbukti = false; if(DIAM) for(let i = 0; i < 200; i++) langkah(.05); lukis(true); }
+    if(DIAM) [suhu, batu].forEach(g => g.r.addEventListener('input', () => { for(let i = 0; i < 400; i++) langkah(.05); }));
+    ulang();
+  });
+  misi('kapur', {tambah: k => k.terbukti, satu: k => k.satu, habis: k => k.habis});
+
+  /* ---------- 3b. homogen atau heterogen ---------- */
+  buat('pilah-wujud', isi => {
+    // stoples tertutup dengan isi menurut wujudnya: gas, larutan, padatan, atau cairan
+    const stoples = ({gas, larutan, padat, cair}) => { const titik = (n, x0, y0, w, h, W2) => [...Array(n)].map((_, i) => `<circle cx="${r1(x0 + w * ((i * .7549 + .13) % 1))}" cy="${r1(y0 + h * ((i * .5698 + .21) % 1))}" r="4.4" fill="${W2[(i + (i >> 2)) % W2.length]}" stroke="rgba(20,24,40,.4)" stroke-width=".8"/>`).join('');
+      return `<rect x="112" y="78" width="136" height="112" rx="16" fill="#eaf4f8" fill-opacity=".55"/>` + (larutan ? `<path d="M113 112H247V174Q247 189 232 189H128Q113 189 113 174Z" fill="${larutan[0]}" fill-opacity=".55"/>` + titik(12, 124, 122, 112, padat ? 38 : 56, larutan[1]) : '') + (cair ? `<path d="M113 152H247V174Q247 189 232 189H128Q113 189 113 174Z" fill="${cair}"/>` : '') + (gas ? titik(gas[0], 122, 88, 116, cair || padat ? 54 : 92, gas[1]) : '') + (padat ? `<path d="M118 188Q124 174 142 177Q156 164 176 172Q196 160 212 174Q236 172 242 188Z" fill="${padat}" stroke="rgba(20,24,40,.35)" stroke-width="1.2"/>` : '') + `<rect x="112" y="78" width="136" height="112" rx="16" fill="none" stroke="#7f98a8" stroke-width="3"/><path d="M122 92V168" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".8"/><rect x="104" y="66" width="152" height="16" rx="6" fill="#8f9bb0" stroke="#5f6b80" stroke-width="1.4"/>`; };
+    const lukis = (m, x, y, w, h, mini, sudah) => mini ? `<rect x="${r1(x)}" y="${r1(y)}" width="${r1(w)}" height="${r1(h)}" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="1.2"/>` + teks(x + w / 2, y + h / 2 + 5, rs(m.s), `style="font-size:${w < 60 ? 13 : 16}px${m.s.length > 5 && w < 60 ? ';letter-spacing:-.6px' : ''}"`) : `<rect x=".8" y=".8" width="358.4" height="198.4" rx="14" fill="var(--line)" fill-opacity=".35" stroke="var(--line-2)" stroke-width="1.6"/>` + m.n.map((t, i) => teks(180, (m.n.length > 1 ? 24 : 38) + 22 * i, rs(t), 'style="font-size:17px"')).join('') + (sudah ? stoples(m.w) : stoples({}) + `<text x="180" y="146" font-size="40" font-weight="800" text-anchor="middle" fill="${SAMAR}">?</text>`);
+    pilahKartu(isi, {label: 'Persamaan reaksi di atas, dan dua kotak di bawah: homogen dan heterogen', kelompok: ['Homogen', 'Heterogen'], lukis, akhir: 'Homogen: satu wujud. Heterogen: dua wujud atau lebih.', kartu: [
+      {n: ['N2O4(g) ⇌ 2NO2(g)'], s: 'N2O4', k: 0, sesudah: 1, w: {gas: [16, ['#b5622a', '#eef1f6']]}, tanya: 'Baca wujud setiap zat di dalam kurung.', benar: 'Benar. Kedua zatnya gas.', salah: 'Huruf di dalam kurungnya sama atau berbeda?'},
+      {n: ['AgCl(s) ⇌', 'Ag^+(aq) + Cl^−(aq)'], s: 'AgCl', k: 1, sesudah: 1, w: {larutan: ['#cfe6f7', ['#b9c0cc', '#3fae5a']], padat: '#f4f4f2'}, tanya: 'Garam ini hampir tidak larut di air.', benar: 'Benar. Ada padatan di dasar dan ion di larutan.', salah: 'AgCl berwujud (s), ion-ionnya (aq).'},
+      {n: ['Fe^3+(aq) + SCN^−(aq)', '⇌ FeSCN^2+(aq)'], s: 'Fe^3+', k: 0, sesudah: 1, w: {larutan: ['#c8321f', ['#e0a35a', '#efc62f', '#7d1f14']]}, tanya: 'Hasilnya berwarna merah darah.', benar: 'Benar. Semuanya larut dalam air, jadi satu wujud.', salah: 'Adakah yang bukan (aq)?'},
+      {n: ['Br2(l) ⇌ Br2(g)'], s: 'Br2', k: 1, sesudah: 1, w: {gas: [9, ['#a5481f']], cair: '#7c2410'}, tanya: 'Hanya ada satu zat di dalam botol ini.', benar: 'Benar. Zatnya satu, tetapi wujudnya dua: cairan dan gas.', salah: 'Yang dibandingkan wujudnya, bukan nama zatnya.'},
+      {n: ['CO(g) + H2O(g)', '⇌ CO2(g) + H2(g)'], s: 'CO', k: 0, sesudah: 1, w: {gas: [18, ['#565d6d', '#dc3b2b', '#eef1f6', '#7fb4e8']]}, tanya: 'Ada air di sini. Wujudnya apa?', benar: 'Benar. Airnya berupa uap, jadi semuanya gas.', salah: 'Lihat lagi huruf di belakang air.'},
+      {n: ['2NaHCO3(s) ⇌ Na2CO3(s)', '+ H2O(g) + CO2(g)'], s: 'NaHCO3', k: 1, sesudah: 1, w: {gas: [10, ['#dc3b2b', '#7fb4e8']], padat: '#fafaf7'}, tanya: 'Soda kue yang dipanaskan.', benar: 'Benar. Dua padatan bersama dua gas.', salah: 'Cari zat berwujud (s) dan zat berwujud (g).'}]});
+  });
+  misi('pilah-wujud', {semua: k => k.benar === 6});
 })();
