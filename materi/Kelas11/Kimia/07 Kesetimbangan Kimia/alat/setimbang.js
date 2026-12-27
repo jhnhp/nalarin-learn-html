@@ -284,4 +284,28 @@
     atur(0);
   });
   misi('terurai', {separuh: x => x.k === 0 && x.al === .5, jumlah: x => x.k === 0 && x.n === 16, hidrogen: x => x.k === 1 && x.H === 6});
+  /* ---------- 7. tekanan parsial: setiap gas menabrak dinding sendiri-sendiri ----------
+     Volume dan suhunya tetap, jadi setiap 1 mol menyumbang 1,5 atm. Satu gambar molekul = 1 mol. */
+  buat('parsial', isi => {
+    const Z = [['N2', 'Nitrogen', D], ['O2', 'Oksigen', J], ['CO2', 'Karbon dioksida', H]], AWAL = [2, 0, 0], kl = id(), X1 = 156, Y1 = 233;
+    const s = bidang(isi, 236, 'Kiri: tabung berisi molekul gas yang menabrak dinding. Tengah: manometer. Kanan: batang tekanan total yang tersusun dari tekanan tiap gas'), k = kendali(isi), G = Z.map(([z, n], i) => geser(k, n, [0, 4, 1, AWAL[i]], v => v + ' mol', () => ubah(i)));
+    tombol(isi, ['↺', () => { G.forEach((g, i) => { g.v = AWAL[i]; }); isiUlang(); }]); const kata = kabar(isi); let kini = 0, dulu = [...AWAL];
+    s.innerHTML = `<defs>${kilau(kl)}</defs><path d="M${X1} 46H178" stroke="#8f9bb0" stroke-width="9"/><rect x="3" y="3" width="${X1 - 3}" height="${Y1 - 3}" rx="14" fill="var(--line)" fill-opacity=".5" stroke="var(--line-2)" stroke-width="2.4"/><g></g><g></g><g></g>`; const [, , , ketukan, wadah, kanan] = s.children;
+    const W = kawanan(s, wadah, kl, {kotak: [6, 6, X1 - 3, Y1 - 3], skala: .95, laju: 52, benih: 41, langkah});
+    // tanda di dinding, tepat di tempat molekulnya menabrak
+    const ketuk = (x, y, tegak, w) => { const r = unsur('rect', {x: r1(tegak ? x - 3 : x - 11), y: r1(tegak ? y - 11 : y - 3), width: tegak ? 6 : 22, height: tegak ? 22 : 6, rx: 3, fill: w}, ketukan); r.animate([{opacity: 1}, {opacity: 0}], {duration: 900}).onfinish = () => r.remove(); };
+    function langkah(dt){ const [x0, y0, x1, y1] = W.K.kotak; for(const m of W.M){ m.tunda = (m.tunda || 0) - dt; if(m.tunda > 0) continue; const e = .05, w = Z.find(z => z[0] === m.j)[2], kiri = m.x < x0 + m.r + e, kn = m.x > x1 - m.r - e, atas = m.y < y0 + m.r + e, bawah = m.y > y1 - m.r - e; if(kiri || kn) ketuk(kiri ? 4 : X1, m.y, true, w); if(atas || bawah) ketuk(m.x, atas ? 4 : Y1, false, w); if(kiri || kn || atas || bawah) m.tunda = .35; } }
+    function isiUlang(){ dulu = G.map(g => g.v); kini = 0; W.sebar(Z.flatMap(([z], i) => Array(dulu[i]).fill(z))); lukis(); }
+    function ubah(i){ const z = Z[i][0]; while(dulu[i] < G[i].v){ dulu[i]++; W.tambah(z, 24, 24 + 180 * W.acak(), {vx: 1.1, vy: W.acak() - .5}); } while(dulu[i] > G[i].v){ dulu[i]--; W.buang(W.M.find(m => m.j === z)); } kini = i; lukis(); }
+    function lukis(){
+      const n = G.map(g => g.v), N = n.reduce((a, b) => a + b, 0), P = 1.5 * N, T = 226, X = 262; let y = T, o = '';
+      n.forEach((m, i) => { if(!m) return; const h = 16 * m; o += `<rect x="${X}" y="${y - h + .8}" width="26" height="${h - 1.6}" rx="3" fill="${Z[i][2]}"/>` + kecil(X + 32, y - h / 2 + 4.8, `${rs(Z[i][0])} ${desimal(1.5 * m, 1)} atm`, 'start', Z[i][2]); y -= h; });
+      kanan.innerHTML = manometer(168, 4, .84, P, 18, 'atm') + kecil(210, 112, 'total', 'middle') + teks(210, 132, desimal(P, 1) + ' atm', 'style="font-size:17px"') + kecil(210, 178, 'semua gas') + teks(210, 198, N + ' mol', 'style="font-size:15px"') + (N ? `<path d="M${X - 4} ${y}H${X - 9}V${T}H${X - 4}" fill="none" stroke="var(--ink)" stroke-width="1.6"/>` : '') + `<path d="M${X - 6} ${T + .8}H${X + 28}" stroke="var(--ink)" stroke-width="1.6"/>` + o;
+      const ada = n.filter(v => v).length, q = Z[kini], b = n[kini]; const bagian = i => `<b>${desimal(1.5 * n[i], 1)} atm</b>`;
+      kata(!N ? 'Tabungnya kosong. Isi dengan gas.' : ada === 1 ? `Isinya hanya ${rh(Z[n.findIndex(v => v)][0])}, jadi seluruh tekanannya berasal dari gas itu.` : kini && n[0] ? `Tekanan totalnya ${desimal(P, 1)} atm. Bagian ${rh('N2')} tetap ${n[0]} mol, jadi tekanannya ${n[0] === 2 ? 'tetap ' : ''}${bagian(0)}.` : b ? `${rh(q[0])}: ${b} dari ${N} mol, jadi tekanannya ${b}/${N} × ${desimal(P, 1)} atm = ${bagian(kini)}.` : 'Setiap gas menabrak dinding sendiri-sendiri.');
+      lapor(isi, {n, P});
+    }
+    isiUlang();
+  });
+  misi('parsial', {oksigen: x => x.n[0] === 2 && x.P === 6 && !x.n[2], sama: x => x.n[0] > 0 && x.n.every(v => v === x.n[0]), separuh: x => x.n[0] > 0 && x.n[1] > 0 && x.n[2] === x.n[0] + x.n[1]});
 })();

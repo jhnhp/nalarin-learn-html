@@ -21,4 +21,7 @@ module.exports = {
   'derajat-disosiasi': {
     terurai: `geser(0, .5); await tunggu(600); await harap('separuh', 'separuh'); geser(0, .6); await tunggu(600); await harap('16 molekul', 'jumlah'); tombol('NH3'); await tunggu(200); geser(0, .4); await tunggu(600); await harap('6 H2', 'hidrogen');`,
   },
+  'tetapan-kesetimbangan-tekanan-kp': {
+    parsial: `geser(1, 2); await tunggu(700); await harap('tetap 3 atm', 'oksigen'); geser(2, 2); await tunggu(700); await harap('9 atm', 'sama'); geser(2, 4); await tunggu(700); await harap('12 atm', 'separuh');`,
+  },
 };

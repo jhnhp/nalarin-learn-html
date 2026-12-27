@@ -420,3 +420,68 @@ def k11e_cuka():
     _botol_bumbu(2.6, .5, mat('isi cuka', '#eef5ee', .05, lapis=.8, alfa=.5), 'CUKA', '#d8352a', 1.08, '5%', putar=-.16); _botol_bumbu(4.75, 1.3, mat('isi sambal', '#c8321a', .35, lapis=.5), 'SAMBAL', '#2e7d3a', .98, None, '#fff3d6', '#a3200f', -.29, .27)
     b = _baja('#dfe3ea', .16); sd = bubut([(0, -.12), (.3, -.1), (.42, 0), (.38, 0), (.28, -.06), (0, -.08)], b, (3.0, -2.1, .16), seg=48); sd.scale = (1.35, 1, 1); sd.rotation_euler = (0, 0, .25); antara((3.45, -1.98, .17), (5.9, -1.4, .3), .07, b, .1)
     lampu((-6, -7, 9), 950, 4, '#ffe6c2', (-1, 0, 1)); lampu((7, -5, 7), 330, 4, '#fff4e6', (2, 0, 1)); kamera((.4, -13.6, 6.6), (.5, .2, 1.65), 45); return dict(terang=.04)
+
+# ---------- pelajaran 7: bolu dan jam selam ----------
+def _remah(nama='remah bolu', w='#f7dd98', lubang='#c98f3e'):
+    """Bahan muka potongan bolu: rongga besar dan kecil yang tidak beraturan, dan remah yang kasar."""
+    m = bpy.data.materials.get(nama)
+    if m: return m
+    from kit import _dasar, _jenjang
+    m, n, l, p = _dasar(nama); p.inputs['Roughness'].default_value = .95; p.inputs['Subsurface Weight'].default_value = .18; k = n.new('ShaderNodeTexCoord'); goyah = n.new('ShaderNodeTexNoise'); goyah.inputs['Scale'].default_value = 3.4; goyah.inputs['Detail'].default_value = 4; l.new(k.outputs['Object'], goyah.inputs['Vector'])
+    c = n.new('ShaderNodeMix'); c.data_type = 'RGBA'; c.blend_type = 'LINEAR_LIGHT'; c.inputs[0].default_value = .16; l.new(k.outputs['Object'], c.inputs[6]); l.new(goyah.outputs['Color'], c.inputs[7]); warna_ = tinggi = None
+    for skala, dalam, a, b, kuat in ((3.6, .07, .10, .42, .8), (8, .035, .08, .46, .7), (17, .016, .1, .5, .5)):
+        t = n.new('ShaderNodeTexVoronoi'); t.inputs['Scale'].default_value = skala; l.new(c.outputs[2], t.inputs['Vector']); r = _jenjang(n, [(a, '#000000'), (b, '#ffffff')]); l.new(t.outputs['Distance'], r.inputs[0])
+        x = n.new('ShaderNodeMix'); x.data_type = 'RGBA'; x.inputs[6].default_value = warna(campur(w, lubang, kuat)); x.inputs[7].default_value = warna(w); l.new(r.outputs[0], x.inputs[0])
+        if warna_: d = n.new('ShaderNodeMix'); d.data_type = 'RGBA'; d.blend_type = 'DARKEN'; d.inputs[0].default_value = 1; l.new(warna_, d.inputs[6]); l.new(x.outputs[2], d.inputs[7]); warna_ = d.outputs[2]
+        else: warna_ = x.outputs[2]
+        bp = n.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = 1; bp.inputs['Distance'].default_value = dalam; l.new(r.outputs[0], bp.inputs['Height'])
+        if tinggi: l.new(tinggi, bp.inputs['Normal'])
+        tinggi = bp.outputs['Normal']
+    h = n.new('ShaderNodeTexNoise'); h.inputs['Scale'].default_value = 26; h.inputs['Detail'].default_value = 6; l.new(k.outputs['Object'], h.inputs['Vector']); bp = n.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = .8; bp.inputs['Distance'].default_value = .03; l.new(h.outputs['Fac'], bp.inputs['Height']); l.new(tinggi, bp.inputs['Normal'])
+    l.new(warna_, p.inputs['Base Color']); l.new(bp.outputs['Normal'], p.inputs['Normal']); return m
+def _bolu(p, tebal, rot=(0, 0, 0), s=1, n=56):
+    """Sepotong bolu loyang; muka potongannya menghadap -y, alasnya di z = 0."""
+    kulit = mat('kulit bolu', '#a9601f', .72, benjol=.45, frek=9, jarak=.03, ragam=.6, gelap='#7c3d10', frek2=1.3)
+    def tepi(k): return [(k * x, k * (z - 1.3) + 1.3) for x, z in [(-1.5, 0), (1.5, 0)] + [(1.72 * cos(q) * (1 - .06 * sin(q)) , 1.9 + 1.25 * sin(q) ** .8 * (1 + .05 * cos(5 * q))) for q in [pi * i / (n - 3) for i in range(n - 2)]]]
+    A, B = tepi(1), tepi(.955); K = len(A)
+    with Kumpul() as g:
+        v = [(x, 0, z) for x, z in A] + [(x, tebal, z) for x, z in A]; jala('kulit', v, [(i, i + K, (i + 1) % K + K, (i + 1) % K) for i in range(K)], kulit)
+        for y, d in ((0, 1), (tebal, -1)):
+            jala('pinggir', [(x, y, z) for x, z in A] + [(x, y, z) for x, z in B], [((i, (i + 1) % K, (i + 1) % K + K, i + K)[::d]) for i in range(K)], kulit, halus=False); jala('remah', [(x, y - .002 * d, z) for x, z in B], [tuple(range(K))[::d]], _remah(), halus=False)
+    return induk(g.isi, p, rot, s)
+def k11e_bolu():
+    """Bolu yang baru dipotong, remahnya penuh rongga, dengan sekotak soda kue dan sesendok serbuknya."""
+    langit([(-1, '#8b7a68'), (0, '#ffeeda'), (1, '#fffaf2')], .55); kubus((60, 18, .4), (0, 3, -.2), kayu('meja dapur bolu', '#c59463', '#94633a', 1.0, 'X', .42, .3), .05); kubus((60, .4, 24), (0, 11, 5), mat('dinding dapur', '#cfe0dc', .95), 0)
+    u = mat('ubin dapur', '#e9f3f0', .18, lapis=.7)
+    for i in range(-9, 10):
+        for j in range(5): kubus((1.92, .16, 1.32), (2.02 * i + 1.0 * (j % 2), 10.74, .9 + 1.42 * j), u, .06)
+    kubus((8.6, 4.6, .34), (-2.6, 2.2, .17), kayu('talenan bolu', '#d9ac74', '#ab7440', 1.6, 'X', .5, .2), .14); _bolu((-2.95, .5, .34), 3.3, (0, 0, .16), 1.12)
+    pr = mat('piring bolu', '#fbfaf6', .14, lapis=.9); bubut([(0, .05), (1.5, .05), (1.7, .1), (2.5, .3), (2.57, .37), (2.47, .4), (1.7, .22), (1.4, .16), (0, .16)], pr, (1.55, -1.75, 0), seg=120)
+    _bolu((1.5, -1.95, .19), .7, (-.07, 0, .14), .9)
+    with Kumpul() as g:
+        kubus((1.9, .95, 2.7), (0, 0, 1.35), mat('karton soda', '#f28c28', .5, lapis=.2), .05); kubus((1.72, .02, 1.25), (0, -.485, 1.55), mat('label soda', '#fffaf0', .6), .02); t = mat('huruf soda', '#a63d0a', .6); _tulis('SODA', .46, (0, -.505, 1.78), t); _tulis('KUE', .46, (0, -.505, 1.3), t); kubus((1.9, .02, .16), (0, -.48, .5), mat('pita soda', '#ffd9a0', .6), 0)
+    induk(g.isi, (5.0, 1.3, 0), (0, 0, -.2), 1.12); b = _baja('#dfe3ea', .16)
+    sd = bubut([(0, -.12), (.3, -.1), (.42, 0), (.38, 0), (.28, -.06), (0, -.08)], b, (4.75, -1.35, .14), seg=48); sd.scale = (1.35, 1, 1); sd.rotation_euler = (0, 0, .3); antara((5.22, -1.2, .16), (7.2, -.58, .3), .065, b, .095)
+    s_ = mat('serbuk soda', '#ffffff', .95, benjol=.5, frek=18, jarak=.03); bola(.36, (4.75, -1.35, .17), s_, (1.25, .92, .52), 48, goyang=.08, frek=5); a = random.Random(3)
+    for _ in range(46): q, r = a.uniform(0, 6.28), a.uniform(.55, 1.0) ** 1; bola(a.uniform(.014, .034), (4.6 + r * cos(q) * 1.2, -1.45 + r * sin(q) * .7, .02), s_, seg=8)
+    lampu((-6, -8, 9), 1000, 4, '#fff0da', (-1, 0, 1)); lampu((8, -5, 6), 300, 4, '#eef5ff', (2, 0, 1)); kamera((.6, -14.4, 5.6), (.75, .2, 1.52), 45); return dict(terang=.04)
+def k11e_selam():
+    """Lengan penyelam di dalam laut dengan jam selam yang menunjukkan kedalaman 30 meter."""
+    from fauna import hewan
+    from adegan_iklim import _karang
+    a = random.Random(12); n = mat('neoprena', '#20283a', .7, benjol=.18, frek=60, jarak=.006); pita = mat('garis neoprena', '#f2b01e', .5); s = mat('sarung selam', '#2c3344', .62, benjol=.15, frek=50, jarak=.006); krt = _karet('#15181f')
+    with Kumpul() as g:
+        antara((-9, 0, -.5), (-1.1, 0, .0), 1.25, n, .92, 64); antara((-1.35, 0, -.02), (-1.02, 0, .0), .96, pita, .945, 64); antara((-1.1, 0, 0), (2.1, 0, .12), .88, s, .8, 64)
+        bola(1.05, (2.9, 0, .1), s, (1.12, .82, .98), 48)
+        for i, (z, t) in enumerate([(.78, 0), (.32, .1), (-.14, .08), (-.58, -.04)]): kapsul((3.35, -.15, z * .9 + .08), (4.35 + t, -.55, z * .92 + .06), .3, s, .27); kapsul((4.35 + t, -.55, z * .92 + .06), (4.0 + t, -1.12, z * .84 + .04), .27, s, .24)
+        kapsul((2.6, -.6, .72), (3.4, -1.2, .52), .31, s, .27); kapsul((3.4, -1.2, .52), (3.9, -1.34, .1), .27, s, .23)
+        antara((-.1, 0, .03), (1.35, 0, .08), 1.0, krt, .96, 64); kubus((2.5, .34, 1.95), (.62, -1.0, .06), mat('badan jam selam', '#3a4150', .35, lapis=.4), .16); kubus((2.16, .06, 1.62), (.62, -1.18, .06), mat('layar jam selam', '#06140f', .15, lapis=.8), .1)
+        w = pijar('angka jam', '#8dffb4', 1.6); _tulis('30 m', .62, (.62, -1.225, .32), w); _tulis('TEKANAN', .2, (.62, -1.225, -.12), pijar('huruf jam', '#d7f5ff', 1.1)); _tulis('4 atm', .42, (.62, -1.225, -.42), pijar('tekanan jam', '#ffd166', 1.4))
+        for z in (.75, -.62): kubus((.16, .2, .3), (1.92, -1.0, z), _baja('#9aa3b2'), .05)
+    induk(g.isi, (-.9, 0, .15), (0, -.1, .06), 1.12)
+    gm = mat('gelembung', '#e9fbff', .02, tembus=1, ior=1.06, lapis=1, pijar=.05)
+    for i in range(34): r = .05 + .17 * a.random() ** 2; bola(r, (a.uniform(4.2, 7.4), a.uniform(-1, 3), a.uniform(-4, 4.6)), gm, (1.1, 1.1, .92), 20)
+    lembar(lambda u, v: (-30 + 60 * u, 4 + 30 * v, -6.4 + .6 * noise.noise(Vector((u * 7, v * 5, 1)))), 60, 40, mat('dasar laut dalam', '#8fa694', .95, benjol=.6, frek=2, jarak=.15))
+    for x, y, k, w, b in ((-9, 9, 1.4, '#d9786a', 1), (-3.8, 13, 1.3, '#cda04a', 2), (7.4, 10, 1.6, '#a86ab4', 3), (12, 15, 1.5, '#d9786a', 4)): _karang(x, y, -6.0, k, w, b)
+    for x, y, z, k, p in ((-6.4, 8, 3.2, .5, 0), (-4.6, 9, 4.1, .42, 0), (-8.2, 10, 4.5, .4, 0), (6.8, 9, -2.6, .5, pi)): hewan('ikan_kecil', (x, y, z), k, p)
+    langit([(-1, '#0a3c5e'), (-.1, '#17709a'), (.25, '#3aa5c8'), (1, '#b4ecf7')], .9); matahari((.2, .4, -1), 2, '#dff8ff', 6); lampu((-4, -9, 6), 900, 5, '#e6f8ff', (0, 0, 0)); lampu((6, -7, -2), 260, 4, '#bfe9ff', (0, 0, 0)); kamera((0, -14.5, .9), (.1, 0, .1), 50); return dict(terang=.08)
