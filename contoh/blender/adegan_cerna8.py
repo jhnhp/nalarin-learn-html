@@ -1367,6 +1367,17 @@ def c8_uji_bahan():
     for q in bpy.data.materials:
         if q.name.startswith('keramik#f8f5ee'): q.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = warna('#d5dfec')
     b.location = (0, 0, -90); b.hide_render = True; langit([(-1, '#c4c9d6'), (0, '#eef1f8'), (1, '#ffffff')], .55); matahari((.42, .55, -.85), 2.5, '#fff4e4', 9); _kaca_tembus(); kamera_datar(36, 30, (0, 0, 0)); return dict(tembus=True, terang=.16)
+def c8_pasien():
+    """Lima orang dengan keluhan di perutnya, dari pinggang ke atas, untuk alat `gejala`. Lima sel 3,3 x 3,3 satuan (100 x 100 di SVG): anak laki-laki memegang dada, anak perempuan memegang segelas susu, anak berkerudung memegang perut bawah (ketiganya sama dengan di c8s_uks), remaja dengan kain kompres di dahi memegang perut kanan bawahnya, dan lelaki dewasa memegang ulu hati."""
+    w = dict(kerah='#ffffff', kancing=True, sabuk='#22242c', celana='#27408a', raut='meringis'); X = [-6.6 + 3.3 * i for i in range(5)]; z = 0
+    _boneka((X[0], 0, z), .10, 1, tangan=(((-.10, -.52, 1.14), (1, -.02, .30), (0, 1, .05), .10), ((.62, -.40, .10), (-.1, -.6, -1), (-1, .1, 0), .25)), kepala=(-.06, .10, -.06), **w)
+    def susu(): _gelas((.34, -.78, .30), .20, .60, .42, mat('susu', '#fdfaf2', .3, sss=.3))
+    _boneka((X[1], 0, z), .0, 1, rok=True, leher=(0, -.10, 1.74), tangan=(((-.12, -.56, .62), (1, -.05, -.05), (0, 1, 0), .12), ((.60, -.80, .55), (-.42, -1, .02), (-1, .34, 0), .50)), kepala=(.0, .14, .07), gaya='bob', isi=susu, **w)
+    _boneka((X[2], 0, z), -.10, 1, rok=True, lengan='panjang', leher=(0, -.16, 1.74), tangan=(((-.17, -.62, .42), (1, -.10, -.12), (0, 1, .1), .12), ((.15, -.68, .34), (-1, -.10, -.12), (0, 1, .1), .12)), kepala=(.08, .14, .05), gaya='jilbab', **{**w, 'kerah': None, 'kancing': False})
+    def kompres(): c = V((-.07, -.19, 2.46)); e = lambda v: .40 + .42 * v; R = lambda v: .755 + .10 * v; lembar(lambda u, v: (c.x + R(v) * cos(e(v)) * sin(1.36 * (u - .5)), c.y - R(v) * cos(e(v)) * cos(1.36 * (u - .5)), c.z + R(v) * sin(e(v))), 20, 10, mat('kain kompres', '#6fbdf2', .8, benjol=.25, frek=16), tebal=.055)
+    _boneka((X[3], 0, z), .06, 1, baju='#f08a2e', celana='#33415c', leher=(-.06, -.12, 1.74), tangan=(((-.30, -.50, .34), (.75, -.05, -.65), (.1, 1, .1), .15), ((.62, -.42, .16), (-.1, -.6, -1), (-1, .1, 0), .25)), kepala=(-.04, .12, -.08), raut='meringis', isi=lambda: (kompres(), _kerah_kaus('#c9661a')))
+    _boneka((X[4], 0, z), -.06, 1, baju='#4f8f7a', celana='#3a3f4e', lebar=1.06, leher=(0, -.12, 1.76), tangan=(((-.62, -.40, .10), (.1, -.6, -1), (1, .1, 0), .25), ((.10, -.55, .92), (-1, -.05, .16), (0, 1, .1), .15)), kepala=(.05, .12, .06), raut='meringis', kumis='#2a1d18', isi=lambda: _kerah_kaus('#3d7362'))
+    _terang(2.0); matahari((.42, 1, -.62), 2.0, '#fff4e6', 9); kamera_datar(16.5, 3, (0, 0, 1.68)); return dict(tembus=True, terang=.10)
 def c8_uji_meja():
     """Meja uji makanan, 36 x 20 satuan. Tiga tabung kosong berpusat di x 11,0; 17,5; 24,0 (rongga selebar 2,8; terbuka y 8,4 sampai 14,9 di bawah papan rak; mulutnya y 6,5). Yang tengah berdiri di gelas penangas (rongga x 15,2-19,8, y 10,8-15,8) di atas pemanas; lampu penandanya (17,5; 16,9). Piring kecil berpusat di (4,5; 16,3) selebar 6,9. Kertas buram x 27,5-34,5 dan y 8,5-16, bola lampu di belakangnya (31; 7,3). Sisi depan meja y 17,8-20 kosong untuk nama."""
     zc = 7.035; k1, k2 = kayu('meja uji', '#e8c594', '#d3a873', .35, 'X', .45, .3), kayu('rak uji', '#b8763f', '#8a5228', .9, 'X', .45, .35); kubus((35.7, 12, 2.6), (0, 0, -1.3), k1, .28)
