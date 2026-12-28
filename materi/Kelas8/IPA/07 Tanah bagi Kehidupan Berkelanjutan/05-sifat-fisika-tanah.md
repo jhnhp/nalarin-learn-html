@@ -91,7 +91,7 @@ Pori pasir lebar, jadi air cepat lolos dan bak lompat jauh kering duluan. Pori l
 | Liat | lama menyimpan air dan unsur hara, keras saat kering | sawah, genting, keramik |
 | **Lempung** | menyimpan air dan udara dengan seimbang | hampir semua tanaman; paling baik untuk pertanian |
 | Gambut | gelap, penuh bahan organik | dijaga tetap basah |
-| Kapur | terang, basa, cepat kering | tanaman yang tahan kering |
+| Kapur | terang, cepat kering | tanaman yang tahan kering |
 
 :::contoh Persen dari stoples
 Tanah dikocok di dalam stoples, lalu didiamkan tiga hari. Lapisan pasirnya 5,4 cm, debunya 4,2 cm, dan liatnya 2,4 cm. Tanah apa ini?
