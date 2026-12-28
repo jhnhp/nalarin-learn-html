@@ -106,9 +106,9 @@ Halaman 217 menulis 2,5 cm tanah terbentuk dalam 500 tahun, seolah sama di semua
 ### Menara batu di Maros
 ikon: tetes
 Di Maros, Sulawesi Selatan, air hujan [melarutkan batu kapur selama jutaan tahun](https://www.goodnewsfromindonesia.id/2026/02/17/labirin-batu-maros-kawasan-karst-terbesar-kedua-di-dunia-dengan-kekayaan-arkeologi-luar-biasa). Yang tersisa menara-menara batu dan gua.
-### Lumut di Candi Borobudur
+### Lumut kerak di Candi Borobudur
 ikon: gedung
-Lumut kerak bisa [melapukkan batu candi](https://kebudayaan.kemdikbud.go.id/bkborobudur/wp-content/uploads/sites/12/2017/12/Minyak-Atsiri-untuk-Konservasi-Cagar-Budaya.pdf). Karena itu petugas [menyemprot dan menyikatnya bergiliran](https://jateng.antaranews.com/berita/160613/antisipasi-lumut-candi-borobudur-rutin-disemprot), terutama di musim hujan.
+Kalau dibiarkan, lumut kerak bisa [melapukkan batu candinya](https://kebudayaan.kemdikbud.go.id/bkborobudur/wp-content/uploads/sites/12/2017/12/Minyak-Atsiri-untuk-Konservasi-Cagar-Budaya.pdf). Karena itu petugas [menyemprot dan menyikatnya bergiliran](https://jateng.antaranews.com/berita/160613/antisipasi-lumut-candi-borobudur-rutin-disemprot), terutama di musim hujan.
 :::
 
 ## Cek | Uji pemahamanmu

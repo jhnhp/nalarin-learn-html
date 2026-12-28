@@ -66,7 +66,7 @@ Memberi makan dan menyimpan karbon baru dua dari enam pekerjaannya.
 
 ### Kenapa gambut dijaga tetap basah
 
-Selama terendam, gambut kekurangan oksigen. Mikroba sulit menguraikannya, jadi karbonnya tetap tersimpan.
+Selama terendam, gambut kekurangan oksigen. **Mikroba**, makhluk hidup kecil seperti bakteri, sulit menguraikannya, jadi karbonnya tetap tersimpan.
 
 :::alur Kalau airnya dibuang
 Udara masuk ke dalam gambut
@@ -90,7 +90,7 @@ Jawaban: 109,2 ton CO<sub>2</sub> setiap tahun.
 ## Di dunia nyata | Tanah dan api
 
 :::nyata
-### Kabut asap 2015
+### Kebakaran 2015
 ikon: api
 Dari Juni sampai Oktober 2015, [2,6 juta hektare hutan dan lahan](https://documents1.worldbank.org/curated/pt/776101467990969768/pdf/103668-BRI-Cost-of-Fires-Knowledge-Note-PUBLIC-ADD-NEW-SERIES-Indonesia-Sustainable-Landscapes-Knowledge-Note.pdf) di Indonesia terbakar, 4,5 kali luas Bali. Sekitar sepertiganya gambut.
 ### Genting Jatiwangi
