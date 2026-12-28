@@ -1,0 +1,51 @@
+// Langkah untuk menyelesaikan misi setiap alat, dijalankan contoh/uji/cek.js
+const SENTUH = `const sentuh = i => { const g = akar.querySelector('.bidang [data-i="' + i + '"]') || akar.querySelector('[data-i="' + i + '"]'); if(!g) throw new Error('tidak ada bagian ' + i); g.dispatchEvent(new MouseEvent('click', {bubbles: true})); };`;
+const TETAP = `const tetap = async (n, k) => { await tunggu(550); if(misi().includes(k)) L.push(n + ': misi ' + k + ' tercatat terlalu cepat'); };`;
+const S = SENTUH + TETAP;
+module.exports = {
+  'ciri-makhluk-hidup': {uji: `${S}
+    sentuh(0); sentuh(10); await tunggu(2100); await tetap('batu tidak lolos', 'tipuan'); sentuh(1); sentuh(12); await tunggu(2100); await harap('api menambah karbon dioksida', 'tipuan');
+    sentuh(3); sentuh(10); await tunggu(2100); await tetap('kacang baru disentuh', 'diam'); sentuh(11); await tunggu(2800); await harap('kacang disentuh lalu dirawat', 'diam');
+    for(const [i, t] of [[0, 'Bukan'], [1, 'Bukan'], [2, 'Bukan'], [3, 'Bukan'], [4, 'Makhluk']]){ sentuh(i); tombol(t); await tunggu(60); } await tetap('kacang hijau salah diputuskan', 'putus'); sentuh(3); tombol('Makhluk'); await harap('kelimanya benar', 'putus');`, kardus: `${S}
+    tombol('Kanan'); for(let i = 0; i < 12; i++){ tombol('Hari berikutnya'); await tunggu(860); } await harap('lubang kanan', 'kanan'); await tetap('batangnya miring', 'tegak');
+    tombol('Tanam ulang'); tombol('Atas'); for(let i = 0; i < 6; i++){ tombol('Hari berikutnya'); await tunggu(860); } await harap('lubang di atas', 'tegak'); await tetap('belum pindah lubang', 'belok');
+    tombol('Tanam ulang'); tombol('Lubang kiri'); for(let i = 0; i < 3; i++){ tombol('Hari berikutnya'); await tunggu(860); } tombol('Kanan'); for(let i = 0; i < 3; i++){ tombol('Hari berikutnya'); await tunggu(860); } await harap('kiri lalu kanan', 'belok');`},
+  'mikroskop-penggunaan': {fokus: `${S}
+    geser(0, 61); await tetap('tajam tetapi belum di tengah', 'b'); sentuh(3); sentuh(3); sentuh(1); await harap('huruf b di tengah', 'b');
+    tombol('Kulit bawang'); tombol('40×'); geser(0, 60); geser(1, 0); await tetap('mikrometer belum diputar', 'sel'); geser(1, 4); geser(2, 5); await harap('inti sel tajam', 'sel'); geser(0, 66); await harap('makrometer di objektif 40×', 'retak');`, bagian: `${S}
+    const KATA = ['kamu intip dengan mata', 'diputar untuk mengganti lensa', 'dipegang saat mikroskop diangkat', 'letaknya paling dekat dengan benda', 'menjadi tempat kaca preparat', 'mengatur banyak sedikitnya cahaya', 'menggerakkan meja dengan cepat', 'menggerakkan meja sedikit demi sedikit', 'memancarkan cahaya'];
+    const cari = () => { const t = akar.querySelector('.kabar').textContent, x = t.slice(t.lastIndexOf('Ketuk bagian yang')), i = KATA.findIndex(k => x.includes(k)); if(i < 0) throw new Error('petunjuk tidak dikenal: ' + t); return i; };
+    sentuh((cari() + 1) % 9); await tunggu(80); tombol('Acak lagi'); for(let i = 0; i < 4; i++){ sentuh(cari()); await tunggu(120); } await tetap('baru empat', 'runtun'); sentuh(cari()); await harap('lima berturut-turut', 'runtun');
+    for(let i = 0; i < 3; i++){ sentuh(cari()); await tunggu(120); } await tetap('baru delapan', 'semua'); sentuh(cari()); await harap('sembilan bagian', 'semua'); tombol('Jalan cahaya'); for(const i of [8, 5, 4, 3]){ sentuh(i); await tunggu(120); } await tetap('belum sampai okuler', 'cahaya'); sentuh(0); await tunggu(1500); await harap('cahaya sampai ke mata', 'cahaya');`},
+  'tujuan-klasifikasi-takson': {kriteria: `${S}
+    tombol('Di air'); await harap('kelompok di air', 'campur'); await tetap('masih bercampur', 'kuat'); tombol('Menyusui'); await harap('kelompok menyusui', 'kuat'); sentuh(0); sentuh(1); sentuh(2); sentuh(2); tombol('Periksa tebakan'); await tetap('jantungnya salah', 'dugong');
+    tombol('Hapus tebakan'); for(const i of [0, 1, 2]) sentuh(i); tombol('Periksa tebakan'); await harap('ketiganya benar', 'dugong');`, takson: `${S}
+    sentuh(0); await tetap('panda raksasa dan beruang madu', 'panda'); sentuh(2); await harap('panda merah', 'panda'); sentuh(3); await tetap('beda ordo', 'genus'); sentuh(4); await harap('dua orang utan', 'genus'); await tetap('sama-sama hewan', 'kingdom'); sentuh(7); await harap('orang utan dan kelapa', 'kingdom');`},
+  'tata-nama-kunci-determinasi': {pasar: `${S}
+    sentuh(0); sentuh(1); await tetap('baru satu saudara', 'kentang'); sentuh(4); await harap('tomat dan terung', 'kentang'); await tetap('cabai belum dibuka', 'cabai'); sentuh(6); await harap('cabai dibuka', 'cabai'); tombol('Saudara ubi jalar'); sentuh(7); await tetap('kentang bukan saudaranya', 'ubi'); sentuh(2); await harap('kangkung', 'ubi');`, papan: `${S}
+    tombol('Periksa papan'); await tetap('papan belum diubah', 'melati'); sentuh(0); sentuh(1); tombol('Miring'); tombol('Periksa papan'); await harap('melati', 'melati'); tombol('Anggrek'); tombol('Periksa papan'); await tetap('kata kedua masih kapital', 'anggrek'); sentuh(1); tombol('Periksa papan'); await harap('anggrek', 'anggrek');
+    tombol('Padma'); sentuh(0); sentuh(1); tombol('Periksa papan'); await tetap('garisnya masih menyambung', 'padma'); tombol('Garis terpisah'); tombol('Periksa papan'); await harap('padma', 'padma');`},
+  'kunci-determinasi': {belah: `${S}
+    sentuh(0); sentuh(1); sentuh(2); await tetap('belum ketemu', 'tunjuk'); sentuh(3); await harap('menunjuk saja', 'tunjuk'); tombol('Kumbang baru'); tombol('Warnanya merah?'); tombol('Berbintik?'); tombol('Bertanduk?'); await tetap('baru tiga pertanyaan', 'empat'); tombol('Sungutnya panjang?'); await harap('empat pertanyaan', 'empat');
+    tombol('Kumbang baru'); tombol('Warnanya merah?'); tombol('Berbintik?'); await tetap('belum menunjuk', 'campur'); sentuh(6); await harap('dua pertanyaan, satu kali menunjuk', 'campur');`, kunci: `${S}
+    const jalan = async (i, t) => { sentuh(i); for(let k = 0; k < t.length; k++){ tombol((k + 1) + t[k] + '.'); await tunggu(60); } };
+    await jalan(0, 'ba'); await jalan(1, 'bba'); await jalan(2, 'bbba'); await tetap('baru tiga hewan', 'runtun'); await jalan(7, 'a'); await harap('empat hewan', 'runtun'); await tetap('lele belum dicoba', 'lele'); await jalan(6, 'bbbbb'); await harap('lele lewat kunci buku', 'lele'); await tetap('kuncinya belum diganti', 'betul');
+    tombol('Ganti nomor 5'); tombol('5a. Bersirip'); await jalan(6, 'bbbba'); await jalan(5, 'bbbba'); await tetap('katak belum dicoba lagi', 'betul'); await jalan(4, 'bbbbb'); await harap('ketiganya benar', 'betul');`},
+  'kingdom-monera-protista': {tetes: `${S}
+    sentuh(0); await tunggu(100); sentuh(1); await tetap('baru dua', 'gerak'); sentuh(2); await harap('tiga cara bergerak', 'gerak'); tombol('Teteskan pewarna inti'); sentuh(5); tombol('Masuk Protista'); await tetap('bakteri salah masuk', 'monera'); tombol('Masuk Monera'); sentuh(6); tombol('Masuk Monera'); await harap('bakteri dan sianobakteri', 'monera');
+    for(const i of [0, 1, 2, 3]){ sentuh(i); tombol('Masuk Protista'); await tunggu(60); } await tetap('diatom belum', 'tujuh'); sentuh(4); tombol('Masuk Protista'); await harap('ketujuhnya', 'tujuh');`, basi: `${S}
+    geser(0, 9); await tetap('baru 512', 'seribu'); geser(0, 10); await harap('1.024 bakteri', 'seribu'); geser(0, 19); await tetap('baru 524.288', 'juta'); geser(0, 20); await harap('1.048.576 bakteri', 'juta'); geser(0, 23); await tetap('belum 8 jam', 'dua'); geser(0, 24); await harap('8 jam', 'dua');`},
+  'kingdom-fungi': {roti: `${S}
+    geser(0, 1); tombol('Belah rotinya'); await tetap('belum ditumbuhi', 'tembus'); geser(0, 3); await harap('hari ke-3 dibelah', 'tembus'); tombol('Buang bintiknya'); await tetap('baru dibuang', 'kembali'); geser(0, 5); await harap('dua hari kemudian', 'kembali'); tombol('Kulkas'); geser(0, 7); await tetap('baru 7 hari', 'lambat'); geser(0, 8); await harap('8 hari di kulkas', 'lambat');`, kerak: `${S}
+    tombol('Jamur saja'); await tunggu(2500); await tetap('baru jamur', 'sendiri'); tombol('Ganggang saja'); await tunggu(2500); await harap('keduanya dicoba sendiri', 'sendiri'); tombol('Keduanya'); await tunggu(700); await tetap('masih berjalan', 'berdua'); await tunggu(1500); await harap('hidup bersama', 'berdua');
+    tombol('Makanan dibuat jamur'); await tetap('jamur tidak berklorofil', 'peran'); tombol('Makanan dibuat ganggang'); tombol('Air disimpan jamur'); await harap('dua peran benar', 'peran');`},
+  'kingdom-plantae': {merah: `${S}
+    geser(0, 5); await tetap('baru 5 jam', 'naik'); geser(0, 6); await harap('6 jam', 'naik'); tombol('Potong melintang'); sentuh(1); await tetap('jagung tersebar', 'cincin'); sentuh(0); await harap('irisan lumut', 'lumut'); sentuh(2); await harap('irisan pacar air', 'cincin');`, periksa: `${S}
+    sentuh(1); sentuh(10); await tetap('suplir punya pembuluh', 'tanpa'); sentuh(0); sentuh(10); await harap('lumut daun', 'tanpa'); sentuh(2); tombol('Paku'); sentuh(3); tombol('Paku'); await tetap('pakis haji bukan paku', 'tipuan'); tombol('Biji terbuka'); sentuh(4); tombol('Biji tertutup'); await tetap('melinjo tidak berbuah', 'tipuan'); tombol('Biji terbuka'); await harap('tiga tipuan', 'tipuan');
+    for(const [i, t] of [[0, 'Lumut'], [1, 'Paku'], [5, 'Biji terbuka'], [6, 'Biji tertutup']]){ sentuh(i); tombol(t); await tunggu(60); } await tetap('cabai belum', 'delapan'); sentuh(7); tombol('Biji tertutup'); await harap('kedelapannya', 'delapan');`},
+  'kingdom-animalia': {filum: `${S}
+    await tetap('belum ada yang ketemu', 'semua'); for(let k = 0; k < 9; k++) for(let i = 0; i < 9; i++){ sentuh(i); await tunggu(25); }
+    await harap('tiga cacing', 'cacing'); await harap('kuda laut', 'kuda'); await harap('sembilan filum', 'semua');`, beruas: `${S}
+    sentuh(2); tombol('3 pasang'); await tetap('laba-laba bukan serangga', 'laba'); tombol('4 pasang'); await harap('laba-laba', 'laba'); sentuh(3); tombol('5 pasang'); sentuh(4); tombol('5 pasang'); await tetap('capit kalajengking bukan kaki', 'capit'); sentuh(3); tombol('4 pasang'); await harap('kalajengking dan kepiting', 'capit');
+    for(const [i, t] of [[0, '3 pasang'], [1, '3 pasang'], [5, '5 pasang'], [6, 'Lebih banyak']]){ sentuh(i); tombol(t); await tunggu(60); } await tetap('kaki seribu belum', 'delapan'); sentuh(7); tombol('Lebih banyak'); await harap('kedelapannya', 'delapan');`},
+};

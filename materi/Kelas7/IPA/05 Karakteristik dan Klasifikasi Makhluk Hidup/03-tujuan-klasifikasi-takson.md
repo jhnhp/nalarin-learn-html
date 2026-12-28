@@ -75,13 +75,13 @@ Akhiran nama membantu menebak tingkatnya. Pada tumbuhan, filum disebut divisi.
 :::contoh Siapa kerabat terdekat komodo?
 Biawak air dan buaya muara sama-sama bersisik dan sering berada di air. Mana yang lebih dekat dengan komodo?
 
-| | Komodo | Biawak air | Buaya muara |
-|---|---|---|---|
-| Kelas | Reptilia | Reptilia | Reptilia |
-| Ordo | Squamata | Squamata | Crocodylia |
-| Genus | *Varanus* | *Varanus* | *Crocodylus* |
+| Hewan | Ordo | Genus |
+|---|---|---|
+| Komodo | Squamata | *Varanus* |
+| Biawak air | Squamata | *Varanus* |
+| Buaya muara | Crocodylia | *Crocodylus* |
 
-1. Baca dari atas. Di tingkat kelas, ketiganya sama.
+1. Mulai dari tingkat yang lebih tinggi. Ketiganya satu kelas, yaitu Reptilia.
 2. Di tingkat ordo, buaya muara sudah berpisah.
 3. Komodo dan biawak air masih sama sampai genus.
 
