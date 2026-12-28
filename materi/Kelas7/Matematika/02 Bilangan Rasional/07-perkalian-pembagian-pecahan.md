@@ -48,7 +48,9 @@ Kalau 1 liter cukup untuk $\frac{4}{3}$ gelas, maka 2 liter cukup untuk $2 \time
 ## Rumus dan syaratnya | Kalikan langsung, atau balik dulu
 
 :::rumus Kali dan bagi pecahan
-$$\frac{a}{b} \times \frac{c}{d} = \frac{a \times c}{b \times d} \qquad \frac{a}{b} : \frac{c}{d} = \frac{a}{b} \times \frac{d}{c}$$
+$$\frac{a}{b} \times \frac{c}{d} = \frac{a \times c}{b \times d}$$
+
+$$\frac{a}{b} : \frac{c}{d} = \frac{a}{b} \times \frac{d}{c}$$
 
 Ubah dulu pecahan campuran menjadi pecahan biasa. Pembaginya tidak boleh 0.
 :::

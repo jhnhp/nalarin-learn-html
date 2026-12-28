@@ -32,7 +32,7 @@ misi: lebih | Baca hasil $\frac{2}{3} + \frac{3}{4}$, yang lebih dari satu tople
 
 ## Kenapa begitu | Potongannya harus sama besar
 
-Potongan $\frac{1}{2}$ dan $\frac{1}{3}$ berbeda ukuran, jadi banyaknya belum bisa dijumlahkan. Setelah dibelah menjadi perenaman, semuanya sama besar: 3 potong ditambah 2 potong.
+Potongan $\frac{1}{2}$ dan $\frac{1}{3}$ berbeda ukuran, jadi banyaknya belum bisa dijumlahkan. Setelah dibelah menjadi $\frac{1}{6}$, semuanya sama besar: 3 potong ditambah 2 potong.
 
 ## Rumus dan syaratnya | Samakan penyebutnya
 

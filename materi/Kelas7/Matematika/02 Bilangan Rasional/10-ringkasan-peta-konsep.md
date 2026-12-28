@@ -37,7 +37,9 @@ Berhenti kalau faktor prima penyebutnya hanya 2 dan 5. Selain itu berulang: $0,7
 Samakan penyebut dengan KPK, lalu hitung pembilangnya.
 
 ### Kali dan bagi
-$$\frac{a}{b} \times \frac{c}{d} = \frac{a \times c}{b \times d} \qquad \frac{a}{b} : \frac{c}{d} = \frac{a}{b} \times \frac{d}{c}$$
+$$\frac{a}{b} \times \frac{c}{d} = \frac{a \times c}{b \times d}$$
+
+$$\frac{a}{b} : \frac{c}{d} = \frac{a}{b} \times \frac{d}{c}$$
 
 ### Koma pada desimal
 Kali: jumlahkan banyak angka di belakang koma. Bagi: buat pembaginya bulat dulu.

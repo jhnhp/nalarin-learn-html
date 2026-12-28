@@ -36,7 +36,7 @@ misi: negatif | Pindah ke negatif, lalu bandingkan lagi
 Yang lebih jauh dari nol lebih besar di kanan, tetapi lebih kecil di kiri.
 :::
 
-Cerita burger di atas dari [pemilik restorannya](https://awrestaurants.com/blog/memories-history/the-truth-about-aws-third-pound-burger-and-the-major-math-mix-up/).
+Cerita burger di atas dari [situs restorannya](https://awrestaurants.com/blog/memories-history/the-truth-about-aws-third-pound-burger-and-the-major-math-mix-up/).
 
 ## Rumus dan syaratnya | Pilih cara yang paling ringan
 

@@ -38,11 +38,11 @@ Yang tertutup dua warna ada 6 petak dari 100. Jadi $0,2 \times 0,3 = 0,06$.
 
 ## Rumus dan syaratnya | Tiga aturan koma
 
-| Operasi | Caranya | Contoh |
-|---|---|---|
-| Tambah, kurang | luruskan komanya | $2,5 + 0,75 = 3,25$ |
-| Kali | hitung tanpa koma, lalu jumlahkan banyak angka di belakang koma | $1,2 \times 0,3 = 0,36$ |
-| Bagi | kalikan keduanya dengan 10 atau 100 sampai pembaginya bulat | $4,8 : 0,6 = 48 : 6$ |
+| Contoh | Caranya |
+|---|---|
+| $2,5 + 0,75 = 3,25$ | Luruskan komanya. Mengurangi juga begitu |
+| $1,2 \times 0,3 = 0,36$ | Hitung tanpa koma, lalu jumlahkan banyak angka di belakang koma |
+| $4,8 : 0,6 = 48 : 6$ | Kalikan keduanya dengan 10 atau 100 sampai pembaginya bulat |
 
 :::info Catatan buku
 Di halaman 71 tertulis $2,4 \times 2$, padahal yang dikerjakan $2,4 \times 0,2$.

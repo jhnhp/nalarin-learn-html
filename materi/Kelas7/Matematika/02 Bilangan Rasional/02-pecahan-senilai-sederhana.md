@@ -25,7 +25,7 @@ meleset: Satu potong besar sama dengan 4 potong kecil. Jadi 2 potong besar sama 
 
 :::alat cokelat Batang cokelat
 Potongannya berubah. Perhatikan apakah bagian yang diambil ikut berubah.
-misi: dua | Belah $\frac{2}{3}$ sampai menjadi perdua belasan
+misi: dua | Belah $\frac{2}{3}$ sampai penyebutnya 12
 misi: sekali | Sederhanakan $\frac{18}{30}$ dengan satu kali gabung
 misi: paling | Gabungkan $\frac{24}{36}$ sampai paling sederhana
 :::
@@ -120,6 +120,6 @@ Bilangan mana yang ada di antara $-\frac{2}{5}$ dan $-\frac{3}{10}$?
 - [ ] $-\frac{1}{4}$
 - [ ] $-\frac{1}{2}$
 
-Petunjuk: Ubah keduanya menjadi perdua puluhan.
+Petunjuk: Ubah keduanya supaya berpenyebut 20.
 Pembahasan: $-\frac{2}{5} = -\frac{8}{20}$ dan $-\frac{3}{10} = -\frac{6}{20}$. Di antaranya ada $-\frac{7}{20}$.
 :::

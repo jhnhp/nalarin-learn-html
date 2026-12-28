@@ -30,7 +30,7 @@ misi: henti | Temukan tiga penyebut yang pembagiannya berhenti
 misi: panjang | Selain 7, temukan penyebut yang enam angkanya berulang
 :::
 
-## Kenapa begitu | Sisanya cuma segitu
+## Kenapa begitu | Sisanya terbatas
 
 Kalau dibagi 7, sisanya hanya mungkin 0 sampai 6. Begitu sisanya 0, pembagiannya berhenti. Kalau tidak pernah 0, suatu saat ada sisa yang muncul lagi. Sejak itu angkanya berulang.
 
@@ -64,8 +64,8 @@ Di halaman 46, angka $\pi$ tertulis 3,141592564… Yang benar 3,141592653…
 :::bertahap
 ### Pecahan ke desimal
 Tulis $\frac{5}{11}$ sebagai desimal.
-1. $50 : 11 = 4$ sisa 6.
-2. $60 : 11 = 5$ sisa 5. Sisa 5 sudah pernah muncul.
+1. $50 = 4 \times 11 + 6$. Angka pertamanya 4, sisanya 6.
+2. $60 = 5 \times 11 + 5$. Angka keduanya 5, dan sisanya 5 lagi.
 3. Jadi angka 45 berulang: $\frac{5}{11} = 0,4545\ldots$
 ### Desimal ke pecahan
 Tulis 0,2727… sebagai pecahan paling sederhana.
