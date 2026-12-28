@@ -189,7 +189,7 @@
     s.innerHTML = '<g data-g="bawah"></g><g data-g="dasar"></g><g data-g="atas"></g>';
     const [gBawah, gDasar, gAtas] = ['bawah', 'dasar', 'atas'].map(n => s.querySelector(`[data-g="${n}"]`));
     const tandaiMode = segmen(isi, 'Tampilan', ['Tiga tahap', 'Air sehari'], i => gantiMode(i));
-    const kotakCuaca = el('<div></div>'); isi.appendChild(kotakCuaca);
+    const kotakCuaca = el('<div style="margin-top:10px"></div>'); isi.appendChild(kotakCuaca); kotakCuaca.previousElementSibling.style.marginTop = '8px';
     const tandaiCuaca = segmen(kotakCuaca, 'Cuaca hari ini', CUACA, i => { cu = i; segarAir(); }), wadah = el('<div class="geser"></div>'); isi.appendChild(wadah);
     const gT = geser(wadah, 'Air minum hari ini', [500, 3500, 100, 1600], v => tulis(v) + ' mL', () => segarAir());
     const kotakBola = el('<div class="deret"><label class="saklar" style="min-height:40px"><input type="checkbox"> <span>Main bola 1 jam</span></label></div>'); isi.appendChild(kotakBola);
@@ -243,7 +243,7 @@
       else { kata(`Air masuk <b>${tulis(a.masuk)} mL</b>, dan yang keluar selain urine ${tulis(a.lain)} mL. Sisanya menjadi urine: <b>${tulis(a.urine)} mL</b>, ${sebut(a.urine)}.` + (cu === 2 && cBola.checked ? ` Dengan cuaca panas dan main bola satu jam, kamu harus minum sedikitnya <b>${tulis(a.perlu)} mL</b> supaya tidak kekurangan air.` : ''), cu === 2 && cBola.checked ? 'ok' : '');
         if(cu === 2 && cBola.checked) catat('hemat'); }
       if(mode) lukis(); };
-    const gantiMode = i => { if(i === mode) return; henti(); jalan = false; mode = i; tandaiMode(i);
+    const gantiMode = i => { if(i === mode) return; henti(); jalan = false; tombol.forEach(b => { b.disabled = false; }); mode = i; tandaiMode(i);
       s.setAttribute('aria-label', i ? 'Dua batang air masuk dan air keluar sehari, lalu tiga gelas urine untuk cuaca sejuk, biasa, dan panas.' : 'Satu nefron besar: cairan disaring di glomerulus, lalu berjalan lewat tubulus. Di bawahnya tabel jumlah air, glukosa, dan urea setiap hari.');
       gDasar.innerHTML = i ? CUACA.map((n, k) => `<g transform="${KACA(k)}"><svg width="100" height="150" viewBox="${100 * k} 0 100 150"><image href="${GAMBAR}gelas-urine.webp" width="300" height="150"/></svg></g>`).join('') : `<image href="${GAMBAR}nefron-besar.webp" width="360" height="300"/>`;
       [kotakCuaca, wadah, kotakBola].forEach(e => { e.style.display = i ? '' : 'none'; }); tombol[0].style.display = tombol[1].style.display = i ? 'none' : '';
