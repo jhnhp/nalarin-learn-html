@@ -30,7 +30,7 @@ meleset: Guling. Paramecium kira-kira seratus kali lebih panjang daripada bakter
 ## Simulasi | Pilah penghuninya
 
 :::alat tetes Tujuh penghuni air kolam
-Ketuk penghuninya satu per satu. Teteskan pewarna untuk melihat intinya, lalu kelompokkan.
+Ketuk penghuninya satu per satu. Teteskan pewarna untuk melihat intinya, lalu kelompokkan. Ukuran mereka tidak sebanding.
 misi: gerak | Lihat cara bergerak Paramecium, Amoeba, dan Euglena
 misi: monera | Temukan dua penghuni yang intinya tidak terbungkus
 misi: tujuh | Kelompokkan ketujuh penghuninya
@@ -73,7 +73,7 @@ Di nasi bekal ada 10 bakteri. Di tempat hangat, jumlahnya bisa berlipat dua seti
 2. Satu bakteri menjadi $2 \times 2 \times 2 \times 2 \times 2 \times 2 = 64$.
 3. Sepuluh bakteri menjadi $10 \times 64 = 640$.
 
-Jawaban: 640 bakteri. Karena itu, makanan jangan dibiarkan [lebih dari 2 jam](https://www.fsis.usda.gov/es/node/3295) di luar kulkas.
+Jawaban: 640 bakteri. Karena itu, makanan jangan dibiarkan [lebih dari 2 jam](https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/how-temperatures-affect-food) di luar kulkas.
 :::
 
 :::info Catatan buku

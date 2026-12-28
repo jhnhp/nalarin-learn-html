@@ -79,7 +79,7 @@ Halaman 152 menulis nama bunga sepatu *Rosa sinensis*. Yang benar [*Hibiscus ros
 :::nyata
 ### Kumbang bernama Yoda
 ikon: tunas
-Pada 2019, [103 jenis kumbang](https://www.eurekalert.org/news-releases/570643) dari Sulawesi diberi nama sekaligus. Salah satunya *Trigonopterus yoda*, dari tokoh film yang juga berwarna hijau.
+Pada 2019, [103 jenis kumbang](https://www.sciencedaily.com/releases/2019/03/190307103114.htm) dari Sulawesi diberi nama sekaligus. Salah satunya *Trigonopterus yoda*, dari tokoh film yang juga berwarna hijau.
 ### Orang utan ketiga
 ikon: pohon
 Orang utan tapanuli baru diakui sebagai spesies pada 2017, dengan nama *Pongo tapanuliensis*. Jumlahnya hanya [sekitar 800 ekor](https://iucn.org/news/species/201711/new-orangutan-species-described-indonesia).

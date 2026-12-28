@@ -49,7 +49,7 @@ misi: delapan | Kelompokkan kedelapan tumbuhannya
 
 :::svg gambar/tangga-tumbuhan.svg
 latar: gambar/tangga-tumbuhan.webp
-Setiap anak tangga punya semua yang ada di bawahnya, ditambah satu hal baru.
+Setiap anak tangga punya semua yang ada di bawahnya, ditambah hal baru.
 :::
 
 :::definisi Plantae

@@ -77,7 +77,7 @@ benar: Dugong lebih dekat dengan gajah daripada dengan ikan. Yang menentukan cir
 ### Kata kedua
 salah: *Dioscorea esculenta* dan *Manihot esculenta* satu genus.
 benar: Genus dilihat dari kata pertama.
-### Capit itu tangan
+### Kaki kalajengking
 salah: Kalajengking punya lima pasang kaki.
 benar: Capitnya bukan kaki. Kakinya empat pasang, sama dengan laba-laba.
 :::
