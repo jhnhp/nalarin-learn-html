@@ -22,7 +22,7 @@ Matematika didahulukan supaya bahan TKA SMP siap lebih awal ([keputusan 3](nalar
 | ☑ | 5 | IPA 1 Sistem Pencernaan dan Peredaran Darah (gambarnya masih pratinjau) | 10 | 1–48 |
 | ☑ | 5 | IPA 2 Sistem Pernapasan dan Ekskresi (gambarnya masih pratinjau) | 11 | 49–74 |
 | ☑ | 5 | IPA 3 Usaha, Energi, dan Pesawat Sederhana (gambarnya masih pratinjau) | 11 | 75–104 |
-| ☐ | 5 | IPA 4 Tekanan pada Zat | 10 | 105–134 |
+| ☑ | 5 | IPA 4 Tekanan pada Zat (gambarnya masih pratinjau) | 10 | 105–134 |
 
 Ganti ☐ menjadi ☑ saat babnya lolos semua pemeriksaan, dan tulis ✔ di belakang judulnya setelah masuk `main`.
 
@@ -235,14 +235,18 @@ Setiap bab IPA punya satu cerita penemuan yang bersumber. Kolom terakhir hanya u
 | # | Pelajaran | Alamat | Soal | Pembuka atau alat |
 |---:|---|---|---|---|
 | 1 | Tekanan | `tekanan-zat-padat` | 1, 2, 3, 8, 14, 17, 18 | Satu paku atau seratus paku |
-| 2 | Tekanan di Dalam Air | `tekanan-hidrostatis` | 5, 7, 12, 19, 20 | Botol berlubang tiga |
-| 3 | Bejana Berhubungan | `hukum-utama-hidrostatis-bejana` | – | Miringkan selangnya |
-| 4 | Hukum Pascal | `hukum-pascal` | 4, 11, 16 | Simulasi lama `hidrolik` |
-| 5 | Gaya Apung | `hukum-archimedes-gaya-apung` | 9, 10 | Simulasi lama `tekanan-cair` |
-| 6 | Terapung, Melayang, Tenggelam | `terapung-melayang-tenggelam` | 15 | Plastisin yang dibentuk menjadi perahu |
-| 7 | Tekanan Udara | `tekanan-gas-atmosfer` | 13 | Botol yang penyok di dataran rendah |
+| 2 | Tekanan di Dalam Air | `tekanan-hidrostatis` | 5, 7, 12, 19, 20 | Botol berlubang tiga, lalu alat ukur penyelam |
+| 3 | Bejana Berhubungan | `hukum-utama-hidrostatis-bejana` | – | Miringkan bejananya, lalu tuangi minyak |
+| 4 | Hukum Pascal | `hukum-pascal` | 4, 11, 16 | Pompa dongkraknya sampai mobil naik |
+| 5 | Gaya Apung | `hukum-archimedes-gaya-apung` | 9, 10 | Timbang bola besi di udara dan di air |
+| 6 | Terapung, Melayang, Tenggelam | `terapung-melayang-tenggelam` | 15 | Plastisin yang dibentuk menjadi perahu, lalu kapal selam |
+| 7 | Tekanan Udara | `tekanan-gas-atmosfer` | 13 | Botol dan bungkus keripik yang dibawa naik turun gunung |
 | 8 | Tekanan dan Volume Gas | `hukum-boyle-gas` | – | Suntikan yang ujungnya ditutup |
-| 9 | Tekanan pada Makhluk Hidup | `tekanan-biologi` | 6 | Bagaimana air naik sampai pucuk pohon? |
+| 9 | Tekanan pada Makhluk Hidup | `tekanan-biologi` | 6 | Naikkan air sampai ke pucuk kelapa |
 | 10 | Rangkuman | `ringkasan-peta-konsep` | – | – |
+
+Simulasi lama `sim/hidrolik.html` dan `sim/tekanan-cair.html` jangan dihapus, karena bab Fluida Kelas 11 masih memakainya.
+
+**Gambar Blender:** 38 gambar dari `contoh/blender/adegan_tekanan8.py`, baru pratinjau. Render akhirnya: `python3 contoh/blender/render_akhir.py "Kelas8/IPA/04"`, lalu `node scripts/bangun.js`.
 
 Pelajaran tanpa nomor soal tetap ada karena dibahas di buku resmi atau menjadi bekal pelajaran sesudahnya. Kalau saat babnya dikerjakan ternyata tidak begitu, pelajarannya digabung dan alamat lamanya diteruskan lewat `lama:`.
