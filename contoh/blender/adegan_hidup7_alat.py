@@ -23,7 +23,7 @@ def _kisi(daftar, kolom, w, h, miring=12, dasar=1.0):
         if f is None: continue
         with Kumpul() as g: f()
         induk(g.isi, (-kolom * w / 2 + w * (i % kolom + .5), 0, (n * h / 2 - h * (i // kolom + 1) + dasar) / k))
-    return _selesai(kolom * w, miring, (0, 0, 0), .10)
+    return _selesai(max(kolom * w, n * h), miring, (0, 0, 0), .10)   # sisi terpanjang
 def _pot(r=2.0, h=2.6, w='#c4643a', tanah=True):
     """Pot tanah liat berdiri di titik nol, bibirnya di z = h."""
     m = mat('pot ' + w, w, .8, benjol=.2, frek=8); bubut([(0, 0), (r * .70, 0), (r * .74, .08), (r * .92, h * .74), (r * 1.06, h * .76), (r * 1.08, h * .98), (r * 1.0, h), (r * .92, h * .97), (r * .90, h * .80), (0, h * .80)], m, seg=72)
@@ -105,7 +105,7 @@ def mh7_meja_preparat():
     h = mat('meja mikroskop', '#262c37', .45, lapis=.5); [kubus((7.6, 5, 1.1), (q * 5.0, 0, -.55), h, .12) for q in (-1, 1)]; kubus((9.5, 2.6, .28), (0, -1.0, .16), mat('kaca preparat samping', '#bfe2ee', .06, lapis=1, alfa=.85), .04); kubus((2.6, 2.2, .12), (0, -1.0, .36), mat('bahan preparat', '#d98cb0', .5, alfa=.9), .03); kubus((3.4, 2.4, .10), (0, -1.0, .47), mat('kaca penutup samping', '#e9f7fb', .05, lapis=1, alfa=.8), .02); [kubus((1.6, .9, .34), (q * 4.4, -1.4, .42), _besi('#cfd5de', .25), .08) for q in (-1, 1)]; return _selesai(18, 0)
 def mh7_mikroskop():
     """Mikroskop cahaya dilihat dari samping, 26 x 32 satuan, okulernya di kiri atas."""
-    _mikroskop7((0, 0, -15.0), 0, 3.72); return _selesai(26, 6, (0, 0, 0), .08)
+    _mikroskop7((0, 0, -15.0), 0, 3.72); return _selesai(32, 6, (0, 0, 0), .08)
 
 # ---------- hewan (menghadap kamera atau +x, alasnya z = 0, tingginya kira-kira 9) ----------
 def _mata7(x, y, z, r=.17, kilau=True): bola(r, (x, y, z), mat('mata hewan7', '#14161c', .08, lapis=1), seg=20); (bola(r * .32, (x + r * .30, y - r * .80, z + r * .40), pijar('kilau mata7', '#ffffff', 2.2), seg=12) if kilau else None)
@@ -283,7 +283,7 @@ def mh7_lima_kelas():
     for i, f in enumerate((_skala(_ikan_mas, .80, .5), _skala(_katak7, 1.22, 2.1, -.45), _fauna('komodo', 1.30, -.30, .6, .3), _fauna('ayam', 1.62, -.35, .1), _fauna('sapi', 1.50, -.35, .1, -.3))):
         with Kumpul() as g: f()
         induk(g.isi, (0, 0, (22.5 - 9 * (i + 1) + .9) / cos(rad(10))))
-    return _selesai(11, 10, (0, 0, 0), .10)
+    return _selesai(45, 10, (0, 0, 0), .10)
 
 # ---------- pelajaran 6: penghuni air kolam, dua macam sel, nasi kotak ----------
 def _tanpa_inti(f, x=0, z=4.5, s=1, rot=(0, 0, 0)):
@@ -452,8 +452,8 @@ def mh7_batang_merah():
     return _batang(True)
 def _irisan(jenis, x=0, z=0, R=4.3):
     """Batang yang dipotong melintang, mukanya menghadap kamera. jenis: lumut, jagung (berkas tersebar), pacar (berkas melingkar)."""
-    a = _acak(6); W = {'lumut': ('#7f9a3f', '#cfdd9a'), 'jagung': ('#6fa544', '#e4efc0'), 'pacar': ('#7fae55', '#e9f2cf')}[jenis]; r = R * (.62 if jenis == 'lumut' else 1); silinder(r, 1.2, (x, .6, z), mat('kulit irisan ' + jenis, W[0], .6, lapis=.2, benjol=.2, frek=8), .12, (pi / 2, 0, 0), 96); silinder(r * .94, .08, (x, -.60, z), mat('isi irisan ' + jenis, W[1], .7, sss=.2), .02, (pi / 2, 0, 0), 96); u = .56 * R / 4.3; T = [(x + X, -.63, z + Z, u * .56) for X, Z in [(u * (i + .5 * (j % 2)), u * .87 * j) for i in range(-10, 11) for j in range(-11, 12)] if hypot(X, Z) < r * .90]
-    _butiran(T, mat('sel irisan ' + jenis, campur(W[1], '#ffffff', .25), .5, lapis=.3, sss=.25), 'sel irisan', 2, (.92, .30, .92))
+    a = _acak(6); W = {'lumut': ('#7f9a3f', '#cfdd9a'), 'jagung': ('#6fa544', '#e4efc0'), 'pacar': ('#7fae55', '#e9f2cf')}[jenis]; r = R * (.62 if jenis == 'lumut' else 1); silinder(r, 1.2, (x, .6, z), mat('kulit irisan ' + jenis, W[0], .6, lapis=.2, benjol=.2, frek=8), .12, (pi / 2, 0, 0), 96); silinder(r * .94, .08, (x, -.60, z), mat('isi irisan ' + jenis, W[1], .7, sss=.2), .02, (pi / 2, 0, 0), 96); u = .56 * R / 4.3; T = [(x + X, -.50, z + Z, u * .56) for X, Z in [(u * (i + .5 * (j % 2)), u * .87 * j) for i in range(-10, 11) for j in range(-11, 12)] if hypot(X, Z) < r * .90]
+    _butiran(T, mat('sel irisan ' + jenis, campur(W[1], '#ffffff', .25), .5, lapis=.3, sss=.25), 'sel irisan', 2)
     P = [(.5 * r * sqrt(k_ / 26) * 1.72 * cos(2.39996 * k_), .5 * r * sqrt(k_ / 26) * 1.72 * sin(2.39996 * k_)) for k_ in range(1, 27)] if jenis == 'jagung' else [(r * .66 * cos(2 * pi * i / 11), r * .66 * sin(2 * pi * i / 11)) for i in range(11)] if jenis == 'pacar' else []
     for u, v in P: s = .42 if jenis == 'jagung' else .60; bola(s, (x + u, -.72, z + v), mat('selubung berkas', '#f6f0c9', .5, sss=.2), (1, .5, 1.15), 28); [bola(s * k_, (x + u + s * dx, -.98, z + v + s * dz), mat('pembuluh merah', '#c8281f', .35, lapis=.6), (1, .5, 1), 22) for dx, dz, k_ in ((-.34, .05, .34), (.34, .05, .34), (0, -.42, .22), (0, .46, .20))]
 def mh7_irisan():
@@ -533,13 +533,13 @@ def mh7_monodikotil():
     for k in range(1, 9):
         for o in (-1, 1): p = P[k]; l = 3.3 * (1 - k / 12) * a.uniform(.7, 1.1); S.append(([tuple(p), tuple(p + V((o * l * .5, -.1, -.35 * l * .4))), tuple(p + V((o * l, 0, -.75 * l * .6)))], [.13, .09, .03], w1, w2)); [S.append(([tuple(p + V((o * l * t, 0, -.45 * l * t))), tuple(p + V((o * l * t + o * .35, -.05, -.45 * l * t - .75)))], [.05, .02], w1, w2)) for t in (.45, .72)]
     _pembuluh(S, _mw('akar tabel', .8, sss=.1), 7, 'akar'); [antara((x, 0, 14.6), (x, 0, 15.9), r, mat('pangkal batang tabel', '#8fbf55', .5), r) for x, r in ((XM, .75), (XD, .55))]; _irisan('jagung', XM, 3.6, 3.3); _irisan('pacar', XD, 3.6, 3.3)
-    hj, tl = _mw('daun tabel', .5, .25, .08), mat('tulang daun tabel', '#e3f0b8', .6); D = [((XM - 5.9, 0, -4.4), (1, 0, 0), (0, -1, 0), 11.8, 2.6, .10, .10, '#4f9a3f', '#86c45c')]; _daunan(D, hj, 30, lambda t: min(1, .42 + 2.2 * t) * (1 - t ** 3) ** .7); [pipa([(XM - 5.7 + 11.2 * t, -.16 - .10 * abs(k), -4.4 + k * .34 * min(1, .5 + 2 * t) * max(0, 1 - t ** 3) ** .7) for t in [i / 14 for i in range(15)]], .030, tl, sisi=3) for k in range(-3, 4)]
-    D = [((XD - 4.6, 0, -4.4), (1, 0, 0), (0, -1, 0), 9.4, 5.0, .10, .10, '#3f8f3a', '#7fc05c')]; _daunan(D, hj, 26, lambda t: sin(pi * min(1, t * .93 + .04) ** .72) ** .8); pipa([(XD - 5.9, -.1, -4.4), (XD - 4.6, -.18, -4.4), (XD, -.30, -4.4), (XD + 4.5, -.18, -4.4)], .085, tl, sisi=4, ujung=lambda t: 1.4 - 1.1 * t)
+    hj, tl = _mw('daun tabel', .5, .25, .08), mat('tulang daun tabel', '#e3f0b8', .6); D = [((XM - 5.9, 0, -4.4), (1, 0, 0), (0, -1, 0), 11.8, 2.6, .10, .10, '#4f9a3f', '#86c45c')]; _daunan(D, hj, 60, lambda t: min(1, 5.2 * t) ** .55 * max(0, 1 - t ** 3) ** .7); [pipa([(XM - 5.7 + 11.2 * t, -.16 - .10 * abs(k), -4.4 + k * .34 * min(1, 5.2 * t) ** .55 * max(0, 1 - t ** 3) ** .7) for t in [i / 14 for i in range(15)]], .030, tl, sisi=3) for k in range(-3, 4)]
+    D = [((XD - 4.6, 0, -4.4), (1, 0, 0), (0, -1, 0), 9.4, 5.0, .10, .10, '#3f8f3a', '#7fc05c')]; _daunan(D, hj, 60, lambda t: max(0, sin(pi * t ** .72)) ** .75); pipa([(XD - 5.9, -.1, -4.4), (XD - 4.6, -.18, -4.4), (XD, -.30, -4.4), (XD + 4.5, -.18, -4.4)], .085, tl, sisi=4, ujung=lambda t: 1.4 - 1.1 * t)
     for i in range(6):
-        t = .10 + .13 * i; x = XD - 4.6 + 9.4 * t; h = 2.35 * sin(pi * (t * .93 + .04) ** .72) ** .8
+        t = .10 + .13 * i; x = XD - 4.6 + 9.4 * t; h = 2.1 * sin(pi * min(1, t + .09) ** .72) ** .75
         for o in (-1, 1): pipa([(x, -.22, -4.4), (x + .55, -.30, -4.4 + o * h * .55), (x + 1.25, -.22, -4.4 + o * h * .93)], .042, tl, sisi=3)
     def bunga(x, z, n, w, w2, r, l):
-        m = mat('mahkota ' + w, w, .45, sss=.3, ragam=.15, gelap=w2)
+        m = mat('mahkota ' + w, w, .45, sss=.3, ragam=.0)
         for i in range(n): q = pi / 2 + 2 * pi * i / n; bola(1, (x + r * cos(q), -.12 * (i % 2), z + r * sin(q)), m, (1.72, .22, l), 36, (0, -q, 0))
         bola(.62, (x, -.35, z), mat('pusat ' + w, '#f2c53a', .6, benjol=.6, frek=16), (1, .7, 1), 28)
     bunga(XM, -12.4, 3, '#f0a3cf', '#d977ad', 1.75, 1.42); bunga(XD, -12.4, 5, '#f6d04a', '#e2a62a', 1.85, 1.10); return _selesai(36, 0, (0, 0, 0), .10)
@@ -550,7 +550,7 @@ def _spons7():
     for x, y, r, h, q in ((-2.2, .3, 1.45, 5.2, -.10), (.55, -.2, 1.65, 7.0, .03), (3.0, .3, 1.25, 4.2, .16)):
         with Kumpul() as g:
             bubut(_lengkung([(.02, 0), (r * .72, .05), (r * .92, h * .35), (r, h * .72), (r * .92, h), (r * .72, h * 1.02), (r * .56, h * .92), (r * .45, h * .6)], 4) + [(0, h * .55)], m, seg=72); T = []
-            for _ in range(90): f, z = a.uniform(pi, 2 * pi), a.uniform(.06, .95); k = r * (.72 + .28 * sin(pi / 2 * min(1, z * 1.35))) * 1.0; T.append((k * cos(f), k * sin(f), z * h, a.uniform(.06, .12)))
+            for _ in range(90): f, z = a.uniform(pi, 2 * pi), a.uniform(.06, .95); k = r * (.72 + .28 * sin(pi / 2 * min(1, z * 1.35))) * 1.0; T.append((k * .955 * cos(f), k * .955 * sin(f), z * h, a.uniform(.10, .165)))
             _butiran(T, g_, 'pori', 1)
         induk(g.isi, (x, y, .5), (0, q, 0))
     bola(1, (.3, .2, .3), mat('batu spons', '#8b8f96', .95, benjol=.8, frek=4, jarak=.08), (4.6, 2.0, .75), 48, goyang=.05)
@@ -561,8 +561,12 @@ def _ubur7():
     _pembuluh(S, _mw('tentakel ubur', .4, .3, .3), 5, 'tentakel')
     for k in range(4): q = pi / 2 * k + .5; lembar(lambda i, j, q=q, k=k: ((.55 + .10 * j) * cos(q) + (i - .5) * .95 * (1 - .5 * j) * -sin(q) + .18 * sin(9 * j + k), (.55 + .1 * j) * sin(q) * .8 + (i - .5) * .95 * (1 - .5 * j) * cos(q) + .22 * sin(16 * j + 5 * i), 5.9 - 5.2 * j), 8, 50, _bening7('lengan mulut ubur', '#f59cc0', .85, .4, .3, .3), tebal=.05)
 def _planaria7():
-    P = [(4.6, 0), (4.0, .62), (3.35, 1.05), (3.15, 1.62), (2.75, 1.02), (1.6, 1.12), (-.6, 1.18), (-2.8, .85), (-4.2, .32), (-4.7, 0)]; Q = _lengkung(P, 5); Q = Q + [(x, -z) for x, z in reversed(Q[1:-1])]
-    with Kumpul() as g: lempeng(Q, .62, mat('planaria', '#8a6a4a', .35, lapis=.6, ragam=.55, gelap='#5f452e', frek2=3), tumpul=.28); [(bola(.34, (3.15, q * .42, .28), mat('putih mata planaria', '#fbf7ec', .3), (1, .8, .35), 24), bola(.17, (3.12, q * .30, .40), mat('mata hewan7', '#14161c', .08, lapis=1), (1, 1, .4), 18)) for q in (-1, 1)]; pipa([(2.4, 0, .33), (0, 0, .36), (-3.6, 0, .32)], .13, mat('garis planaria', '#a98a66', .5), sisi=4)
+    L = ((0, .0), (.05, .42), (.12, .86), (.165, 1.62), (.215, 1.02), (.33, 1.08), (.52, 1.18), (.72, .98), (.90, .52), (1, .0))
+    def lebar(t): k = next(k for k in range(1, len(L)) if t <= L[k][0] + 1e-9); (a_, x), (b_, y) = L[k - 1], L[k]; u = (t - a_) / (b_ - a_); return x + (y - x) * u * u * (3 - 2 * u)
+    m = mat('planaria', '#8a6a4a', .35, lapis=.6, ragam=.55, gelap='#5f452e', frek2=3)
+    with Kumpul() as g:
+        for q in (1, -1): lembar(lambda i, j, q=q: (4.6 - 9.2 * i, lebar(i) * (2 * j - 1) * q, q * .40 * max(0, 1 - (2 * j - 1) ** 2) ** .5 * min(1, lebar(i) * 1.4)), 150, 22, m)
+        [(bola(.34, (3.0, q * .44, .30), mat('putih mata planaria', '#fbf7ec', .3), (1, .8, .40), 24), bola(.17, (2.98, q * .32, .42), mat('mata hewan7', '#14161c', .08, lapis=1), (1, 1, .4), 18)) for q in (-1, 1)]; pipa([(2.2, 0, .36), (0, 0, .40), (-3.4, 0, .33)], .12, mat('garis planaria', '#b0906c', .5), sisi=4)
     induk(g.isi, (0, 0, 4.3), (rad(62), 0, .12), 1.12)
 def _gelang7(): _jala_np('cacing gelang', *_tabung(_halus3([(-4.7, 0, 3.0), (-2.9, 0, 4.7), (-.9, -.2, 4.6), (.3, 0, 3.0), (1.7, .2, 1.9), (3.4, 0, 2.7), (4.7, 0, 4.6)], 14), lambda t: .60 * max(.02, min(1, 5.5 * t, 5.5 * (1 - t))) ** .8, 24, ('#f3d6c4', '#e9bfa9')), _mw('kulit cacing gelang', .12, 1, .3))
 def _tanah7(): _cacing_utuh([(4.9, 0, 3.7), (3.3, 0, 2.6), (1.5, -.2, 3.5), (-.4, 0, 4.7), (-2.2, .2, 3.7), (-3.6, 0, 2.3), (-4.9, 0, 3.0)], .66, n=26)
@@ -575,8 +579,8 @@ def _belangkas():
     """Belangkas dilihat dari atas depan, kepalanya ke -x."""
     m, d = mat('cangkang belangkas', '#7d5f3c', .35, lapis=.6, ragam=.4, gelap='#59401f', frek2=2), mat('duri belangkas', '#4a3418', .5)
     with Kumpul() as g:
-        def f(i, j): q = 2 * pi * i; s = sin(pi / 2 * j); k = 1 if cos(q) < 0 else 1 - .42 * cos(q) ** 2; return -1.5 + 3.1 * s * cos(q) * k, 2.85 * s * sin(q), .15 + 1.85 * cos(pi / 2 * j) ** .75
-        lembar(f, 80, 26, m); lembar(lambda i, j: (.55 + 2.9 * j, (2 * i - 1) * (1.95 - .95 * j), .15 + 1.15 * (1 - (2 * i - 1) ** 2) ** .6 * (1 - .35 * j)), 24, 20, m); antara((3.3, 0, .55), (7.0, 0, .45), .23, d, .05); [antara((.95 + .42 * k, q * (1.82 - .15 * k), .30), (1.30 + .42 * k, q * (2.35 - .15 * k), .25), .09, d, .02) for k in range(6) for q in (-1, 1)]; [pipa([(-3.3, q * 1.15, 1.02), (-2.0, q * 1.45, 1.62), (-.3, q * 1.35, 1.62)], .07, d, sisi=4) for q in (-1, 1)]; pipa([(-3.9, 0, .95), (-2.2, 0, 1.98), (.2, 0, 1.85)], .07, d, sisi=4); [bola(.20, (-1.55, q * 1.62, 1.52), mat('mata hewan7', '#14161c', .08, lapis=1), (1.2, .7, .8), 16) for q in (-1, 1)]
+        def f(i, j): q = 2 * pi * i; s = sin(pi / 2 * j); k = 1 if cos(q) < 0 else 1 - .42 * cos(q) ** 2; return -1.1 + 3.1 * s * cos(q) * k, 2.85 * s * sin(q), .15 + 1.85 * cos(pi / 2 * j) ** .75
+        lembar(f, 80, 26, m); lembar(lambda i, j: (-.10 + 3.5 * j, (2 * i - 1) * (1.95 - .95 * j), .15 + 1.15 * (1 - (2 * i - 1) ** 2) ** .6 * (1 - .35 * j)), 24, 20, m); antara((3.3, 0, .55), (7.0, 0, .45), .23, d, .05); [antara((.95 + .42 * k, q * (1.82 - .15 * k), .30), (1.30 + .42 * k, q * (2.35 - .15 * k), .25), .09, d, .02) for k in range(6) for q in (-1, 1)]; [pipa([(-3.3, q * 1.15, 1.02), (-2.0, q * 1.45, 1.62), (-.3, q * 1.35, 1.62)], .07, d, sisi=4) for q in (-1, 1)]; pipa([(-3.9, 0, .95), (-2.2, 0, 1.98), (.2, 0, 1.85)], .07, d, sisi=4); [bola(.20, (-1.55, q * 1.62, 1.52), mat('mata hewan7', '#14161c', .08, lapis=1), (1.2, .7, .8), 16) for q in (-1, 1)]
     induk(g.isi, (-.9, 0, 2.6), (rad(32), 0, .35), 1.05)
 def _bintang7():
     m, b = mat('bintang laut7', '#e8652c', .6, benjol=.6, frek=9, jarak=.05, ragam=.3, gelap='#c24a18', frek2=2), mat('bintil bintang', '#f9b98a', .5); L = []; T = []
@@ -594,7 +598,9 @@ def _kuda_laut():
     _jala_np('kuda laut', *_tabung(P, r, 28, ('#f0b03c', '#d98a26')), m); c = mat('moncong kuda laut', '#e9a233', .5, lapis=.3); antara((.95, 0, 8.65), (3.0, 0, 7.75), .36, c, .22); bola(.27, (3.02, 0, 7.74), c, seg=20); [antara((-.05 + .32 * k, 0, 9.65 - .06 * k), (-.35 + .42 * k, 0, 10.45), .14, c, .03) for k in range(3)]; bola(.26, (.80, -.62, 8.95), mat('putih mata kuda laut', '#fbf3dc', .2, lapis=1), seg=22); bola(.14, (.86, -.84, 8.97), mat('mata hewan7', '#14161c', .08, lapis=1), seg=16)
     lembar(lambda i, j: (-.55 - 1.65 * i * sin(pi * (.12 + .80 * j)) ** .6, .10 * sin(12 * j), 6.9 - 2.4 * j - .3 * i), 8, 24, _bening7('sirip kuda laut', '#f9dc9a', .8, .4, .2, .3), tebal=.05); [pipa([(-.55, -.02, 6.9 - 2.4 * j), (-.55 - 1.6 * sin(pi * (.12 + .80 * j)) ** .6, -.06, 6.6 - 2.4 * j)], .035, c, sisi=3) for j in [i / 8 for i in range(9)]]
 FILUM = [(_spons7, 1.0, .3, .0), (_ubur7, 1.02, .2, .0), (_planaria7, .98, .2, .0), (_gelang7, 1.0, .6, .0), (_tanah7, 1.0, .6, .0), (_gurita7, 1.0, 1.4, .0), (_belangkas, 1.0, .5, .0), (_bintang7, .98, .2, .0), (_kuda_laut, .88, .2, -.4), (None, 1, 0, 0)]
-def _siput7(): induk(_jadi(_siput), (0, 0, 2.6), (0, 0, -.3), 1.75)
+def _siput7():
+    with Kumpul() as g: _siput(); bola(.56, (2.18, 0, -.08), mat('siput', '#c9a77f', .5, lapis=.4), seg=28); [bola(.13, (2.92, q * .5, 1.12), mat('mata hewan7', '#14161c', .08, lapis=1), seg=16) for q in (-1, 1)]
+    induk(g.isi, (0, 0, 2.6), (0, 0, -.3), 1.75)
 def mh7_filum():
     """Sepuluh petak 12 x 10,5 satuan (5 x 2): spons, ubur-ubur, planaria, cacing gelang, cacing tanah; gurita, belangkas, bintang laut, kuda laut, siput."""
     return _kisi([_skala(f, s, z, 0, x) if f else _siput7 for f, s, z, x in FILUM], 5, 12, 10.5, 6, .3)
@@ -636,7 +642,7 @@ def _seribu7():
         if 0 < i < n - 1:
             for q in (-1, 1):
                 for o in (-.10, .10): p = V((x, 0, z + o)) + e * q * .7; r = p + e * q * .75 + V((0, 0, -.10 + .10 * sin(i * 1.3))); _kaki7(k, [(p.x, p.z), (r.x, r.z, -.15)], .05)
-    _lonj(X(0), 5.0, .70, .52, m); _pasang7(k, [(.75, 5.3), (1.15, 5.85), (1.75, 6.0)], .065)
+    _lonj(X(0), 5.0, .70, .52, m); [_kaki7(k, [(X(0) + q * .35, 5.3), (X(0) + q * .75, 5.85), (X(0) + q * 1.35, 6.0)], .065) for q in (-1, 1)]
 def _kumbang7():
     with Kumpul() as g: _kumbang((0, 0, 0), 0, 1, '#3f63b5', False, False, False, w_bintik='#ffe07a', kilap=.22)
     with Kumpul() as h: induk(g.isi, (0, 0, 0), (0, 0, pi / 2))
@@ -644,3 +650,19 @@ def _kumbang7():
 def mh7_beruas():
     """Delapan petak 12 x 12,5 satuan (4 x 2), semuanya dilihat dari atas dengan kepala di atas: semut, kumbang, laba-laba, kalajengking; kepiting, udang, lipan, kaki seribu."""
     return _kisi([_skala(f, s, 6.25 + z) for f, s, z in ((_semut7, .98, -.2), (_kumbang7, 1.0, 0), (_laba7, .98, -.3), (_kalajengking7, .98, -.4), (_kepiting7, .98, -.6), (_udang7, .98, -.1), (_lipan7, .96, 0), (_seribu7, .96, -.3))], 4, 12, 12.5, 0, 0)
+
+# ---------- diagram tujuh tingkat ----------
+def _kera7(w, muka, ekor=False): return lambda: _tegakkan(lambda: fauna._kera(w, muka, 1, ekor), 1.55, 1.05)
+def _tegakkan(f, s, putar): induk(_jadi(f), (0, 0, 0), (0, 0, -putar), s)
+def _salin(isi):
+    """Salinan sekumpulan benda (jalanya dipakai bersama), susunan induknya ikut disalin."""
+    M = {o: o.copy() for o in isi}
+    for o, c in M.items(): kol.objects.link(c); c.parent = M.get(o.parent, o.parent)
+    return list(M.values())
+def mh7_tingkat():
+    """Latar diagram tujuh tingkat, 36 x 42 satuan, tujuh baris setinggi 6 satuan. Dari kiri: kupu-kupu, komodo, panda raksasa, monyet, simpanse, orang utan sumatra, orang utan kalimantan; setiap baris ke bawah kehilangan yang paling kiri. Tengah kolom ke-k (0-6): x = -5,3 + 3,6 k."""
+    F = [(_skala(_kupu_burung, .30, .1), 0), (_fauna('komodo', .50, -.30, .5, .1), 0), (_skala(_panda, .34), 0), (_skala(_kera7('#94826d', '#d9a98c', True), .50), .1), (_skala(_kera7('#2f2624', '#b08a74'), .50), .1), (_skala(lambda: _orangutan7(False), .35), 0), (_skala(lambda: _orangutan7(True), .35), 0)]
+    for k, (f, dx) in enumerate(F):
+        asli = _jadi(f); semua = [asli] + [_salin(asli) for _ in range(k)]
+        for b, isi in enumerate(semua): induk(isi, (-5.3 + 3.6 * k + dx, 0, 21 - 6 * (b + 1) + 1.15))
+    return _selesai(42, 0, (0, 0, 0), .10)
