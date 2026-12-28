@@ -69,8 +69,9 @@ Harga satu pulpen $p$ rupiah. Satu penggaris 2.000 rupiah lebih murah. Berapa ha
 ### Dua motor di tempat parkir
 Tarif parkir 2.000 rupiah ditambah 1.000 rupiah setiap jam. Motor A parkir $t$ jam dan motor B 3 jam lebih lama. Berapa biaya keduanya?
 1. Motor A: $1.000t + 2.000$
-2. Motor B: $1.000(t + 3) + 2.000 = 1.000t +$ [[5.000]]
-3. Keduanya [[2.000]]$t +$ [[7.000]] rupiah.
+2. Motor B: $1.000(t + 3) + 2.000$, yaitu $1.000t$ ditambah [[5.000]].
+3. Suku $t$ keduanya digabung menjadi [[2.000]]$t$.
+4. Angkanya digabung menjadi [[7.000]].
 ### Giliranmu
 Tiga bilangan bulat berurutan jumlahnya 72. Berapa bilangan yang terkecil?
 jawab: 23

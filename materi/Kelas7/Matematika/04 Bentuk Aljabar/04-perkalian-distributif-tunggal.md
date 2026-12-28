@@ -69,9 +69,9 @@ Jabarkan $-4(3y - 2)$.
 3. $-4(3y - 2) = -12y + 8$
 ### Dua kurung sekaligus
 Sederhanakan $5(x + 3) - 2(x - 4)$.
-1. $5(x + 3) = 5x +$ [[15]]
-2. $-2(x - 4) = -2x +$ [[8]]
-3. Jumlahnya [[3]]$x +$ [[23]].
+1. $5(x + 3) = 5x + {}$ [[15]]
+2. $-2(x - 4) = -2x + {}$ [[8]]
+3. Jumlahnya [[3]]$x + {}$ [[23]].
 ### Giliranmu
 Hasil $3x(x + 6) - 4x$ adalah $3x^2$ ditambah berapa $x$?
 jawab: 14

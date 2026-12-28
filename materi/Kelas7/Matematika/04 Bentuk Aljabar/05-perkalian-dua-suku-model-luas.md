@@ -45,29 +45,33 @@ Kalau keduanya diawali $x$, suku tengahnya dari jumlah dan suku akhirnya dari ha
 $$(x + p)(x + q) = x^2 + (p + q)x + pq$$
 :::
 
-## Contoh bertahap | Sampai sisi kardus
+## Contoh bertahap | Dari sisi kardus sampai tiga suku
 
 :::svg gambar/kardus-sisi.svg
 latar: gambar/kardus.webp
-Kardus untuk soal ketiga, ukurannya dalam dm. Setiap sisi punya kembaran di seberangnya.
+Kardus untuk contoh pertama, ukurannya dalam dm.
 :::
 
 :::bertahap
-### Salah satunya dikurangi
-Jabarkan $(x + 6)(x - 2)$.
-1. Empat hasil kalinya $x^2$, $-2x$, $6x$, dan $-12$.
-2. Suku sejenis digabung: $-2x + 6x = 4x$.
-3. $(x + 6)(x - 2) = x^2 + 4x - 12$
+### Luas permukaan kardus
+Berapa luas permukaan kardus di atas?
+1. Setiap sisi punya kembaran di seberangnya, jadi semuanya dikali 2.
+2. Atas dan bawah: $2x(x + 4) = 2x^2 + 8x$
+3. Depan dan belakang: $6(x + 4) = 6x + 24$. Kedua samping: $6x$.
+4. Jumlahnya $2x^2 + 20x + 24$ dm².
 ### Kurung kedua berisi tiga suku
 Jabarkan $(x + 3)(x^2 + x - 2)$.
 1. Kalikan dengan $x$: $x^3 + x^2 - 2x$
-2. Kalikan dengan 3: $3x^2 +$ [[3]]$x -$ [[6]]
-3. Jumlahnya $x^3 +$ [[4]]$x^2 + x - 6$.
+2. Kalikan dengan 3: $3x^2 + 3x$, lalu angkanya [[-6]].
+3. Suku $x^2$ digabung menjadi [[4]]$x^2$.
+4. Suku $x$ digabung menjadi $-2x + 3x = x$. Sekarang tulis hasilnya di bukumu.
 ### Giliranmu
-Luas permukaan kardus di atas adalah $2x^2 + 20x$ ditambah sebuah angka. Angka berapa?
-jawab: 24
-keliru: 12 | Sisi depan punya kembaran di belakang.
-bahas: Atas dan bawah: $2x(x + 4) = 2x^2 + 8x$. Depan dan belakang: $6(x + 4) = 6x + 24$. Kedua samping: $6x$. Jumlahnya $2x^2 + 20x + 24$.
+Hasil $(x + 6)(x - 2)$ adalah $x^2$, lalu suku $x$, lalu $-12$. Berapa koefisien $x$?
+jawab: 4
+keliru: 8 | Suku keduanya $-2$, bukan 2.
+keliru: -4 | $6x$ positif dan $2x$ yang dikurangkan.
+keliru: 0 | Masih ada dua hasil kali yang memuat $x$.
+bahas: Empat hasil kalinya $x^2$, $-2x$, $6x$, dan $-12$. Suku yang sejenis digabung: $-2x + 6x = 4x$.
 :::
 
 ## Jebakan umum | Jangan hanya dua hasil kali

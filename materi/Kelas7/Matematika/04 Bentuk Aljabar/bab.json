@@ -1,403 +1,2234 @@
 {
   "title": "Bentuk Aljabar",
-  "summary": "Variabel, koefisien, konstanta, dan suku; operasi dan sifat distributif; bentuk faktor; serta pemodelan masalah.",
+  "summary": "Memakai huruf untuk bilangan yang belum diketahui, dari pola, suku sejenis, perkalian, dan pemfaktoran sampai menyusun model dari cerita.",
   "status": "lengkap",
+  "versi": 2,
   "lessons": [
     {
       "id": "dari-pola-ke-aljabar",
-      "title": "Mengapa Aljabar? Menemukan Pola Bilangan Menuju Variabel",
+      "title": "Dari Pola ke Huruf",
       "kind": "simulasi",
-      "duration": "9 menit",
+      "duration": "12 menit",
+      "ringkas": "Satu segitiga butuh tiga stik. Berapa stik untuk sembilan segitiga yang saling menempel?",
+      "pola": "matematika",
+      "sampul": "gambar/jembatan-stik.webp",
+      "skrip": "pola",
+      "soal": [
+        [
+          7
+        ]
+      ],
       "blocks": [
         {
-          "type": "text",
-          "html": "<p><b>Mengapa Aljabar? Menemukan Pola Bilangan Menuju Variabel</b>: Transisi dari aritmetika angka tetap ke variabel huruf sebagai kuantitas yang belum diketahui/dapat berubah.</p>"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Berapa stik untuk rangka ini?"
+        },
+        {
+          "type": "image",
+          "src": "gambar/jembatan-stik.webp",
+          "alt": "Rangka jembatan dari stik es krim di atas alas potong hijau: sembilan segitiga yang saling menempel",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
         },
         {
           "type": "text",
-          "html": "<p>Aturan \"banyak korek = 3n + 1\" disebut <b>bentuk aljabar</b>. Huruf n mewakili bilangan yang dapat berubah-ubah dan disebut <b>variabel</b>. Kata <i>aljabar</i> berasal dari judul buku karya Al-Khawarizmi, matematikawan Persia abad ke-9.</p>"
+          "html": "<p>Satu segitiga dibuat dari 3 stik. Rangka jembatan ini terdiri dari 9 segitiga berderet.</p>"
+        },
+        {
+          "type": "tebak",
+          "id": "stik",
+          "question": "<p>Berapa stik yang dipakai?</p>",
+          "options": [
+            "27 stik",
+            "21 stik",
+            "19 stik"
+          ],
+          "benar": 2,
+          "terbukti": "Segitiga pertama memakai 3 stik. Delapan segitiga berikutnya masing-masing hanya menambah 2, karena satu sisinya sudah ada. \\(3 + 8 \\times 2 = 19\\).",
+          "meleset": "Dua segitiga yang menempel memakai satu stik bersama. Segitiga pertama memakai 3 stik, lalu delapan berikutnya masing-masing menambah 2: \\(3 + 8 \\times 2 = 19\\)."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Bangun rangkanya, lalu cari aturannya"
+        },
+        {
+          "type": "alat",
+          "nama": "stik",
+          "title": "Rangka dari stik",
+          "caption": "<p>Geser \\(n\\) untuk mengisi tabel. Lalu atur kedua angka sampai aturanmu cocok di setiap kolom.</p>",
+          "misi": [
+            {
+              "k": "sembilan",
+              "t": "Bangun rangka 9 segitiga dan cocokkan dengan tebakanmu"
+            },
+            {
+              "k": "aturan",
+              "t": "Temukan aturan banyak stik untuk segitiga"
+            },
+            {
+              "k": "rumah",
+              "t": "Temukan aturan untuk deretan rumah"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Satu stik di awal, lalu dua setiap kali"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 148\" role=\"img\" aria-label=\"Satu segitiga memakai 1 stik jingga dan 2 stik biru, dua segitiga 1 + 2 + 2, tiga segitiga 1 + 2 + 2 + 2. Untuk n segitiga: 1 ditambah 2 kali n\"><path d=\"M49 18L74 61\" stroke=\"var(--w-d)\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M24 61L74 61\" stroke=\"var(--w-d)\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M24 61L49 18\" stroke=\"var(--w-j)\" stroke-width=\"6\" stroke-linecap=\"round\"/><text x=\"49\" y=\"92\" font-size=\"19\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--ink)\"><tspan fill=\"var(--w-j)\">1</tspan> + <tspan fill=\"var(--w-d)\">2</tspan></text><path d=\"M141 18L166 61\" stroke=\"var(--w-d)\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M116 61L166 61\" stroke=\"var(--w-d)\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M166 61L191 18\" stroke=\"var(--w-d)\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M141 18L191 18\" stroke=\"var(--w-d)\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M116 61L141 18\" stroke=\"var(--w-j)\" stroke-width=\"6\" stroke-linecap=\"round\"/><text x=\"153.5\" y=\"92\" font-size=\"19\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--ink)\"><tspan fill=\"var(--w-j)\">1</tspan> + <tspan fill=\"var(--w-d)\">2</tspan> + <tspan fill=\"var(--w-d)\">2</tspan></text><path d=\"M257 18L282 61\" stroke=\"var(--w-d)\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M232 61L282 61\" stroke=\"var(--w-d)\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M282 61L307 18\" stroke=\"var(--w-d)\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M257 18L307 18\" stroke=\"var(--w-d)\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M307 18L332 61\" stroke=\"var(--w-d)\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M282 61L332 61\" stroke=\"var(--w-d)\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M232 61L257 18\" stroke=\"var(--w-j)\" stroke-width=\"6\" stroke-linecap=\"round\"/><text x=\"282\" y=\"92\" font-size=\"19\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--ink)\"><tspan fill=\"var(--w-j)\">1</tspan> + <tspan fill=\"var(--w-d)\">2</tspan> + <tspan fill=\"var(--w-d)\">2</tspan> + <tspan fill=\"var(--w-d)\">2</tspan></text><text x=\"180\" y=\"134\" font-size=\"20\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--ink)\"><tspan font-style=\"italic\">n</tspan> segitiga: <tspan fill=\"var(--w-j)\">1</tspan> + <tspan fill=\"var(--w-d)\">2</tspan> × <tspan font-style=\"italic\">n</tspan></text></svg>",
+          "caption": "Stik jingga hanya dipasang sekali. Setiap segitiga menambah dua stik biru."
         },
         {
           "type": "text",
-          "html": "<p>Bentuk aljabar membantu menuliskan situasi sehari-hari secara singkat. Kuncinya: tentukan apa yang tidak diketahui, beri nama variabel, lalu terjemahkan kata-katanya.</p>"
+          "html": "<p>Huruf \\(n\\) berarti \"berapa pun banyak segitiganya\". Untuk 9 atau 900 segitiga, aturannya tetap satu.</p>"
         },
         {
-          "type": "text",
-          "html": "<table><tr><th>Konsep</th><th>Inti</th></tr><tr><td>Variabel</td><td>Huruf yang mewakili bilangan yang belum diketahui atau dapat berubah.</td></tr><tr><td>Koefisien, konstanta, suku</td><td>Pada 5x² − 3x + 7: koefisien 5 dan −3, konstanta 7, suku 5x², −3x, 7.</td></tr><tr><td>Suku sejenis</td><td>Variabel dan pangkatnya sama. Hanya suku sejenis yang bisa dijumlahkan.</td></tr><tr><td>Distributif</td><td>\\(a(b + c) = ab + ac\\).</td></tr><tr><td>Bentuk faktor</td><td>Keluarkan FPB koefisien dan variabel bersama: 8x² − 12x = 4x(2x − 3).</td></tr><tr><td>Setara</td><td>Dua bentuk aljabar setara jika nilainya sama untuk setiap nilai variabel.</td></tr></table>"
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Huruf mewakili bilangan"
         },
         {
           "type": "callout",
-          "variant": "tips",
-          "title": "Teka-teki angka",
-          "html": "<p>Pilih sebarang bilangan. Kalikan 2, tambahkan 6, bagi 2, lalu kurangi dengan bilangan awal. Hasilnya selalu 3! Mengapa? Misalkan bilangannya n:</p>\\[n \\to 2n \\to 2n + 6 \\to \\frac{2n + 6}{2} = n + 3 \\to n + 3 - n = 3\\]<p>Aljabar menjelaskan mengapa trik itu selalu berhasil untuk bilangan apa pun.</p>"
+          "variant": "definisi",
+          "title": "Variabel dan bentuk aljabar",
+          "html": "<p>Variabel adalah huruf yang mewakili bilangan, misalnya \\(n\\) atau \\(x\\). Bentuk aljabar adalah gabungan bilangan, variabel, dan operasi hitung, misalnya \\(2n + 1\\).</p>\n<p>Tanda kalinya tidak ditulis: \\(2 \\times n\\) menjadi \\(2n\\), dan \\(1 \\times n\\) cukup \\(n\\).</p>"
         },
         {
-          "type": "sim",
-          "src": "sim/pola-korek.html",
-          "title": "Pola korek api",
-          "height": 440,
-          "caption": "Geser n dan perhatikan korek merah dan biru. Mengapa aturannya 3n + 1, bukan 4n? Coba juga pola segitiga."
+          "type": "callout",
+          "variant": "rumus",
+          "title": "Pola yang bertambah tetap",
+          "html": "\\[\\text{pola ke-}n = b \\times n + s\\]\n<p>\\(b\\) adalah tambahan di setiap langkah. \\(s\\) adalah sisanya, yaitu pola pertama dikurangi \\(b\\).</p>"
         },
         {
-          "type": "sim",
-          "src": "sim/ubin-aljabar.html",
-          "title": "Ubin aljabar",
-          "height": 440,
-          "caption": "Ubah pengali dan isi kurung. Hitung ubin x dan ubin satuan, lalu bandingkan dengan bentuk jabarannya. Centang pilihan pengali x untuk melihat x(2x + 3)."
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Cari tambahannya, lalu sisanya",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Dari barisan ke aturan",
+              "question": "<p>Pola 5, 8, 11, 14,&nbsp;… Berapa bilangan ke-30?</p>",
+              "steps": [
+                "<p>Setiap langkah bertambah 3, jadi ada \\(3n\\).</p>",
+                "<p>Sisanya \\(5 - 3 = 2\\), jadi aturannya \\(3n + 2\\).</p>",
+                "<p>\\(3 \\times 30 + 2 = 92\\)</p>"
+              ]
+            },
+            {
+              "judul": "Tumpukan kursi",
+              "question": "<p>Satu kursi plastik tingginya 80&nbsp;cm. Setiap kursi yang ditumpuk di atasnya menambah 5&nbsp;cm. Berapa tinggi tumpukan 12 kursi?</p>",
+              "steps": [
+                "<p>Tambahannya 5 dan sisanya \\(80 - 5 =\\) [[75]].</p>",
+                "<p>Aturannya \\(5n + 75\\).</p>",
+                "<p>Untuk 12 kursi, tingginya \\(5 \\times 12 + 75 =\\) [[135]] cm.</p>"
+              ]
+            },
+            {
+              "judul": "Giliranmu",
+              "question": "<p>Pola 7, 13, 19, 25,&nbsp;… Berapa bilangan ke-20?</p>",
+              "jawab": "121",
+              "keliru": [
+                {
+                  "jawab": "120",
+                  "html": "Tambahannya memang 6. Sekarang cari sisanya dari pola pertama."
+                },
+                {
+                  "jawab": "127",
+                  "html": "Dari pola ke-1 sampai ke-20 hanya ada 19 langkah."
+                }
+              ],
+              "bahas": "Tambahannya 6 dan sisanya \\(7 - 6 = 1\\), jadi aturannya \\(6n + 1\\). Untuk \\(n = 20\\): \\(6 \\times 20 + 1 = 121\\)."
+            }
+          ]
+        },
+        {
+          "type": "cerita",
+          "panel": [
+            {
+              "judul": "Sekitar tahun 820 · Bagdad",
+              "src": "gambar/cerita-bagdad.webp",
+              "alt": "Ilustrasi al-Khwarizmi menulis buku di meja rendah di Bagdad",
+              "ukuran": [
+                600,
+                400
+              ],
+              "html": "<p>Dari judul buku al-Khwarizmi lahir kata aljabar. Isinya belum memakai lambang: \"kuadrat dan sepuluh akar sama dengan 39\".</p>"
+            },
+            {
+              "judul": "Tahun 1591 · Tours, Prancis",
+              "src": "gambar/cerita-tours.webp",
+              "alt": "Ilustrasi selembar kertas dengan huruf A dan E di atas garis, serta B dan D di bawahnya",
+              "ukuran": [
+                600,
+                400
+              ],
+              "html": "<p>Viète mulai memakai huruf. Huruf vokal untuk bilangan yang dicari, konsonan untuk yang sudah diketahui.</p>"
+            },
+            {
+              "judul": "Tahun 1637 · Leiden, Belanda",
+              "src": "gambar/cerita-leiden.webp",
+              "alt": "Ilustrasi mesin cetak kayu dan huruf logam x, y, z",
+              "ukuran": [
+                600,
+                400
+              ],
+              "html": "<p>Descartes memilih \\(x\\), \\(y\\), dan \\(z\\) untuk yang dicari. Kalimat dari Bagdad tadi sekarang ditulis \\(x^2 + 10x = 39\\).</p>"
+            }
+          ],
+          "sumber": "Sumber: MacTutor tentang <a href=\"https://mathshistory.st-andrews.ac.uk/Biographies/Al-Khwarizmi/\">al-Khwarizmi</a>, <a href=\"https://mathshistory.st-andrews.ac.uk/Biographies/Viete/\">Viète</a>, dan <a href=\"https://mathshistory.st-andrews.ac.uk/Miller/mathsym/variables/\">huruf variabel</a>, serta <a href=\"https://en.wikipedia.org/wiki/Al-Jabr\">Wikipedia</a>. Descartes tidak menjelaskan alasannya memilih huruf itu."
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Tambahan menjadi pengali"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Tambahan ditulis sebagai angka lepas",
+              "salah": "Pola 6, 10, 14, 18 bertambah 4, jadi aturannya \\(n + 4\\)",
+              "benar": "Pola 6, 10, 14, 18 bertambah 4, jadi aturannya \\(4n + 2\\)",
+              "html": "<p>Cek dengan pola kedua: \\(4 \\times 2 + 2 = 10\\), sedangkan \\(2 + 4 = 6\\).</p>"
+            },
+            {
+              "judul": "Angka dan huruf dijejerkan",
+              "salah": "Untuk \\(n = 5\\), \\(2n\\) menjadi 25",
+              "benar": "Untuk \\(n = 5\\), \\(2n\\) menjadi \\(2 \\times 5 = 10\\)",
+              "html": "<p>Angka yang menempel pada huruf berarti dikali.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Hasil penyederhanaan 7m − 3n − 2m + 8n adalah ....",
+          "question": "<p>Aturan untuk pola 8, 15, 22, 29,&nbsp;… adalah&nbsp;…</p>",
           "options": {
-            "A": "5m + 5n",
-            "B": "5m − 11n",
-            "C": "9m + 5n",
-            "D": "10mn"
+            "A": "\\(n + 7\\)",
+            "B": "\\(8n + 7\\)",
+            "C": "\\(7n + 1\\)",
+            "D": "\\(7n + 8\\)"
           },
-          "answer": "A",
-          "hint": "Jumlahkan suku m dengan suku m, suku n dengan suku n.",
-          "explanation": "(7m − 2m) + (−3n + 8n) = 5m + 5n. Suku m dan n tidak sejenis, jadi tidak bisa digabung menjadi 10mn."
+          "answer": "C",
+          "hint": "Cari dulu tambahan di setiap langkah.",
+          "explanation": "Tambahannya 7 dan sisanya \\(8 - 7 = 1\\), jadi \\(7n + 1\\). Cek pola kedua: \\(7 \\times 2 + 1 = 15\\)."
         },
         {
-          "type": "example",
-          "title": "Contoh Terpandu: Pemecahan Masalah Mengapa Aljabar? Menemukan Pola Bil",
-          "question": "<p>Diberikan permasalahan terkait konsep Mengapa Aljabar? Menemukan Pola Bilangan Menuju Variabel. Bagaimanakah langkah analisis yang sistematis dan benar untuk memecahkan persoalan ini?</p>",
-          "steps": [
-            "Langkah 1 (Identifikasi Informasi): Tuliskan seluruh besaran atau variabel yang diketahui dari soal dan tetapkan target yang dicari.",
-            "Langkah 2 (Pilih Prinsip / Rumus Kunci): Gunakan persamaan Bentuk Baku Persamaan & Pertidaksamaan Linear Satu Variabel yang menghubungkan variabel-variabel tersebut.",
-            "Langkah 3 (Substitusi dan Komputasi): Masukkan nilai-nilai numerik ke dalam persamaan dan lakukan perhitungan aljabar secara cermat.",
-            "Langkah 4 (Evaluasi Fisis / Matematis): Verifikasi kebenaran satuan dan pastikan hasil akhir masuk akal secara logika nalar."
-          ],
-          "answer": "Dengan menerapkan prinsip dasar Definisi Konseptual: Variabel, Suku Sejenis & Persamaan Linear, solusi diperoleh secara terstruktur dan tepat."
+          "type": "check",
+          "question": "<p>Satu gelas plastik tingginya 12&nbsp;cm. Setiap gelas yang ditumpuk menambah 2&nbsp;cm. Tinggi tumpukan \\(n\\) gelas, dalam cm, adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(2n + 10\\)",
+            "B": "\\(2n + 12\\)",
+            "C": "\\(12n + 2\\)",
+            "D": "\\(14n\\)"
+          },
+          "answer": "A",
+          "hint": "Untuk \\(n = 1\\), tingginya harus 12&nbsp;cm.",
+          "explanation": "Tambahannya 2 dan sisanya \\(12 - 2 = 10\\), jadi \\(2n + 10\\). Untuk satu gelas: \\(2 \\times 1 + 10 = 12\\) cm."
+        },
+        {
+          "type": "check",
+          "question": "<p>Deretan \\(n\\) rumah memakai \\(4n + 1\\) stik. Angka 1 di aturan itu adalah&nbsp;…</p>",
+          "options": {
+            "A": "rumah yang pertama",
+            "B": "tambahan stik untuk setiap rumah",
+            "C": "stik untuk atapnya",
+            "D": "dinding paling kiri, yang dipasang sekali saja"
+          },
+          "answer": "D",
+          "hint": "Stik mana yang tidak ikut bertambah ketika rumahnya bertambah?",
+          "explanation": "Setiap rumah menambah 4 stik: dua atap, satu lantai, dan satu dinding kanan. Dinding paling kiri hanya dipasang sekali."
         }
       ]
     },
     {
       "id": "unsur-unsur-aljabar",
-      "title": "Anatomi Bentuk Aljabar: Variabel, Koefisien, Konstanta, dan Derajat",
-      "kind": "artikel",
-      "duration": "7 menit",
+      "title": "Unsur dan Suku Sejenis",
+      "kind": "simulasi",
+      "duration": "13 menit",
+      "ringkas": "Tiga kantong yang isinya belum diketahui dan beberapa kelereng lepas. Bagaimana menuliskan jumlahnya?",
+      "pola": "matematika",
+      "sampul": "gambar/kantong-kelereng.webp",
+      "skrip": "pola",
+      "lama": [
+        "mengidentifikasi-suku-sejenis"
+      ],
+      "soal": [
+        [
+          1,
+          2
+        ]
+      ],
       "blocks": [
         {
-          "type": "text",
-          "html": "<p><b>Anatomi Bentuk Aljabar: Variabel, Koefisien, Konstanta, dan Derajat</b>: Membedakan suku tunggal (monomial), suku dua (binomial), suku tiga (trinomial), dan suku banyak (polinomial).</p>"
-        },
-        {
-          "type": "text",
-          "html": "<p>Rani menyusun korek api membentuk persegi berderet. Satu persegi perlu 4 korek, dua persegi perlu 7 korek, tiga persegi perlu 10 korek. Berapa korek untuk 100 persegi? Daripada menggambar 100 persegi, kita cari aturannya dan menuliskannya dengan huruf.</p>"
-        },
-        {
-          "type": "text",
-          "html": "<p>Rani merancang kolam renang persegi bersisi s meter yang dikelilingi ubin berukuran 1 m × 1 m. Teman-temannya menghitung banyak ubin dengan cara berbeda dan menulis bentuk aljabar yang berbeda pula. Apakah semuanya benar?</p>"
-        },
-        {
-          "type": "text",
-          "html": "<table><tr><th>Kalimat</th><th>Bentuk aljabar</th></tr><tr><td>lima lebihnya dari suatu bilangan n</td><td>n + 5</td></tr><tr><td>tiga kurangnya dari dua kali n</td><td>2n − 3</td></tr><tr><td>setengah dari jumlah x dan 4</td><td>\\(\\tfrac{1}{2}(x + 4)\\)</td></tr><tr><td>harga y apel jika satu apel Rp5.000,00</td><td>5.000y</td></tr><tr><td>berat Ayu p kg, berat kakak 6 kg lebihnya</td><td>p + 6</td></tr></table>"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Berapa kelereng semuanya?"
         },
         {
           "type": "image",
-          "src": "gambar/unsur-aljabar.svg",
-          "alt": "Bentuk aljabar 5x kuadrat minus 3x plus 7 dengan label koefisien, variabel, konstanta, dan suku",
-          "width": 600,
-          "caption": "Unsur-unsur bentuk aljabar."
+          "src": "gambar/kantong-kelereng.webp",
+          "alt": "Tiga kantong biru tertutup di atas tikar, dan empat kelereng jingga di sebelahnya",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Setiap kantong berisi \\(x\\) kelereng. Isinya sama banyak, tetapi belum boleh dibuka.</p>"
+        },
+        {
+          "type": "tebak",
+          "id": "kantong",
+          "question": "<p>Berapa kelereng semuanya?</p>",
+          "options": [
+            "\\(7x\\)",
+            "\\(3x + 4\\)",
+            "\\(12x\\)",
+            "\\(3 + 4x\\)"
+          ],
+          "benar": 1,
+          "terbukti": "Tiga kantong berisi \\(3x\\) kelereng, lalu ditambah 4 yang lepas. Keduanya tetap terpisah selama isi kantongnya belum diketahui.",
+          "meleset": "Tiga kantong berisi \\(x + x + x = 3x\\) kelereng. Yang lepas sudah jelas ada 4, jadi ditambahkan sebagai angka: \\(3x + 4\\)."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Susun, buka, lalu pilah"
+        },
+        {
+          "type": "alat",
+          "nama": "kantong",
+          "title": "Kantong dan kelereng lepas",
+          "caption": "<p>Semua kantong berisi sama banyak.</p>",
+          "misi": [
+            {
+              "k": "susun",
+              "t": "Susun \\(2x + 7\\)"
+            },
+            {
+              "k": "satu",
+              "t": "Susun \\(x + 5\\). Apakah angka 1 di depan \\(x\\) ditulis?"
+            },
+            {
+              "k": "isi",
+              "t": "Kembali ke \\(2x + 7\\). Buka kantongnya dan cari isinya supaya semuanya ada 19 kelereng"
+            }
+          ]
+        },
+        {
+          "type": "alat",
+          "nama": "pilah",
+          "title": "Masukkan ke keranjang yang tepat",
+          "caption": "<p>Satu keranjang hanya untuk suku yang sejenis.</p>",
+          "misi": [
+            {
+              "k": "kuadrat",
+              "t": "Temukan keranjang untuk \\(-x^2\\)"
+            },
+            {
+              "k": "balik",
+              "t": "Temukan keranjang untuk \\(-5yx\\)"
+            },
+            {
+              "k": "semua",
+              "t": "Pilah kesembilan sukunya"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Setiap bagian punya nama"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 202\" role=\"img\" aria-label=\"Bentuk 6x kuadrat dikurangi 9x ditambah 4 dalam tiga kotak suku. Koefisiennya 6 dan negatif 9, variabelnya x, konstantanya 4, dan pangkat tertingginya 2\"><rect x=\"26\" y=\"58\" width=\"100\" height=\"58\" rx=\"12\" fill=\"var(--w-s)\" fill-opacity=\"0.13\" stroke=\"var(--w-s)\" stroke-width=\"2.2\"/><rect x=\"142\" y=\"58\" width=\"100\" height=\"58\" rx=\"12\" fill=\"var(--w-d)\" fill-opacity=\"0.13\" stroke=\"var(--w-d)\" stroke-width=\"2.2\"/><rect x=\"258\" y=\"58\" width=\"76\" height=\"58\" rx=\"12\" fill=\"var(--w-j)\" fill-opacity=\"0.13\" stroke=\"var(--w-j)\" stroke-width=\"2.2\"/><text x=\"76\" y=\"99\" font-size=\"34\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--ink)\">6<tspan font-style=\"italic\">x</tspan>²</text><text x=\"192\" y=\"99\" font-size=\"34\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--ink)\">−9<tspan font-style=\"italic\">x</tspan></text><text x=\"296\" y=\"99\" font-size=\"34\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--ink)\">+4</text><text x=\"122\" y=\"22\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--ink)\">koefisien</text><path d=\"M104 28L70.2069 63.4828\" stroke=\"var(--muted)\" stroke-width=\"1.8\"/><path d=\"M64.0 70.0L66.9 60.4L73.5 66.6z\" fill=\"var(--muted)\"/><path d=\"M146 28L176.143 63.1667\" stroke=\"var(--muted)\" stroke-width=\"1.8\"/><path d=\"M182.0 70.0L172.7 66.1L179.6 60.2z\" fill=\"var(--muted)\"/><text x=\"296\" y=\"22\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--ink)\">konstanta</text><path d=\"M296 28L296 61\" stroke=\"var(--muted)\" stroke-width=\"1.8\"/><path d=\"M296.0 70.0L291.5 61.0L300.5 61.0z\" fill=\"var(--muted)\"/><text x=\"142\" y=\"158\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--ink)\">variabel</text><path d=\"M118 144L88.1897 112.534\" stroke=\"var(--muted)\" stroke-width=\"1.8\"/><path d=\"M82.0 106.0L91.5 109.4L84.9 115.6z\" fill=\"var(--muted)\"/><path d=\"M170 144L204.399 112.118\" stroke=\"var(--muted)\" stroke-width=\"1.8\"/><path d=\"M211.0 106.0L207.5 115.4L201.3 108.8z\" fill=\"var(--muted)\"/><text x=\"180\" y=\"190\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--ink)\">3 suku, pangkat tertingginya 2</text></svg>",
+          "caption": "Tanda di depan suku ikut menjadi milik suku itu. Pangkat tertinggi disebut derajat."
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Huruf dan pangkatnya harus sama"
+        },
+        {
+          "type": "callout",
+          "variant": "definisi",
+          "title": "Suku sejenis",
+          "html": "<p>Suku sejenis punya variabel yang sama dengan pangkat yang sama. Koefisiennya boleh berbeda.</p>"
+        },
+        {
+          "type": "text",
+          "html": "<table><thead><tr><th>Pasangan</th><th>Sejenis?</th></tr></thead><tbody><tr><td>\\(3x\\) dan \\(-8x\\)</td><td>ya</td></tr><tr><td>\\(2ab\\) dan \\(5ba\\)</td><td>ya, karena \\(ab = ba\\)</td></tr><tr><td>6 dan \\(-1\\)</td><td>ya, sama-sama angka</td></tr><tr><td>\\(4x\\) dan \\(4x^2\\)</td><td>tidak, pangkatnya berbeda</td></tr><tr><td>\\(7x\\) dan \\(7y\\)</td><td>tidak, hurufnya berbeda</td></tr></tbody></table>"
         },
         {
           "type": "callout",
           "variant": "info",
-          "title": "Unsur bentuk aljabar",
-          "html": "<ul><li><b>Variabel</b>: huruf yang mewakili bilangan, misalnya x.</li><li><b>Koefisien</b>: bilangan yang dikalikan dengan variabel, beserta tandanya: 5 dan −3.</li><li><b>Konstanta</b>: suku tanpa variabel: 7.</li><li><b>Suku</b>: bagian yang dipisahkan tanda + atau −: 5x², −3x, dan 7.</li><li><b>Suku sejenis</b>: suku dengan variabel dan pangkat yang sama, misalnya 4a dan −9a. Suku 2x dan 2x² <i>tidak</i> sejenis.</li></ul>"
+          "title": "Catatan buku",
+          "html": "<p>Buku siswa halaman 141 menyebut suku sejenis sebagai suku yang variabelnya sama. Pangkatnya juga harus sama.</p>"
         },
         {
-          "type": "example",
-          "title": "Contoh soal 1",
-          "question": "<p>Tulis 15a + 25 dan 8x² − 12x dalam bentuk faktor.</p>",
-          "steps": [
-            "15a + 25: FPB(15, 25) = 5, sehingga 15a + 25 = 5(3a + 5).",
-            "8x² − 12x: faktor bersama koefisien 4, dan x muncul di kedua suku. Hasilnya 4x(2x − 3)."
-          ],
-          "answer": "5(3a + 5) dan 4x(2x − 3)"
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Baca tandanya, lalu angkanya",
+          "utama": true
         },
         {
-          "type": "example",
-          "title": "Contoh soal 2",
-          "question": "<p>Rumah Dodi berjarak x km dari sekolah. Ia bersepeda dengan kecepatan 12 km/jam. Tulis bentuk aljabar waktu tempuhnya dalam menit, lalu hitung untuk x = 3.</p>",
-          "steps": [
-            "Waktu (jam) = jarak : kecepatan = \\(\\tfrac{x}{12}\\) jam.",
-            "Dalam menit: \\(\\tfrac{x}{12} \\times 60 = 5x\\) menit.",
-            "Untuk x = 3: 5 × 3 = 15 menit."
-          ],
-          "answer": "5x menit; 15 menit"
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Urutannya diacak",
+              "question": "<p>Sebutkan koefisien dan konstanta dari \\(5 - 8m + m^2\\).</p>",
+              "steps": [
+                "<p>Pisahkan sukunya bersama tandanya: \\(5\\), \\(-8m\\), dan \\(m^2\\).</p>",
+                "<p>Koefisien \\(m\\) adalah \\(-8\\). Koefisien \\(m^2\\) adalah 1, karena \\(m^2\\) sama dengan \\(1m^2\\).</p>",
+                "<p>Suku tanpa huruf adalah konstanta, yaitu 5.</p>"
+              ]
+            },
+            {
+              "judul": "Isi unsurnya",
+              "question": "<p>Sebutkan unsur dari \\(-8a^2 + a - 12\\).</p>",
+              "steps": [
+                "<p>Banyak sukunya [[3]].</p>",
+                "<p>Koefisien \\(a\\) adalah [[1]].</p>",
+                "<p>Konstantanya [[-12]].</p>",
+                "<p>Derajatnya [[2]].</p>"
+              ]
+            },
+            {
+              "judul": "Giliranmu",
+              "question": "<p>Berapa koefisien \\(b\\) pada \\(10 - b + 4b^2\\)?</p>",
+              "jawab": "-1",
+              "keliru": [
+                {
+                  "jawab": "1",
+                  "html": "Lihat tanda di depan \\(b\\)."
+                },
+                {
+                  "jawab": "4",
+                  "html": "Itu koefisien \\(b^2\\)."
+                },
+                {
+                  "jawab": "0",
+                  "html": "Huruf tanpa angka berarti ada satu, lalu baca tandanya."
+                }
+              ],
+              "bahas": "\\(-b\\) sama dengan \\(-1b\\), jadi koefisiennya \\(-1\\)."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Tanda dan arti huruf"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Tandanya tertinggal",
+              "salah": "Koefisien \\(x\\) pada \\(6x^2 - 9x + 4\\) adalah 9",
+              "benar": "Koefisien \\(x\\) pada \\(6x^2 - 9x + 4\\) adalah \\(-9\\)",
+              "html": "<p>Tanda kurang di depan suku ikut dibaca.</p>"
+            },
+            {
+              "judul": "Huruf dibaca sebagai nama benda",
+              "salah": "Satu dus berisi \\(m\\) botol, jadi \\(5m\\) berarti 5 botol",
+              "benar": "Satu dus berisi \\(m\\) botol, jadi \\(5m\\) berarti isi 5 dus",
+              "html": "<p>Huruf mewakili banyaknya, bukan nama bendanya.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Pada bentuk aljabar 4p² − p + 9, koefisien p adalah ....",
+          "question": "<p>Suku yang sejenis dengan \\(5x^2y\\) adalah&nbsp;…</p>",
           "options": {
-            "A": "4",
-            "B": "−1",
-            "C": "1",
-            "D": "9"
+            "A": "\\(5xy^2\\)",
+            "B": "\\(5xy\\)",
+            "C": "\\(5x^2\\)",
+            "D": "\\(-yx^2\\)"
           },
-          "answer": "B",
-          "hint": "Suku −p sama dengan −1 × p.",
-          "explanation": "Suku −p = (−1)p, jadi koefisiennya −1. 4 adalah koefisien p², dan 9 adalah konstanta."
+          "answer": "D",
+          "hint": "Tulis hurufnya dalam urutan yang sama, lalu bandingkan pangkatnya.",
+          "explanation": "\\(-yx^2\\) sama dengan \\(-x^2y\\). Pangkat \\(x\\) dan pangkat \\(y\\)-nya sama dengan \\(5x^2y\\). Koefisiennya boleh berbeda."
         },
         {
           "type": "check",
-          "question": "Bentuk yang setara dengan −2(3k − 5) adalah ....",
+          "question": "<p>Koefisien \\(t\\) dan konstanta dari \\(8 - 3t\\) berturut-turut adalah&nbsp;…</p>",
           "options": {
-            "A": "−6k − 10",
-            "B": "−6k + 10",
-            "C": "6k − 10",
-            "D": "−6k − 5"
+            "A": "8 dan \\(-3\\)",
+            "B": "\\(-3\\) dan 8",
+            "C": "3 dan 8",
+            "D": "8 dan 3"
           },
           "answer": "B",
-          "hint": "Kalikan −2 dengan setiap suku di dalam kurung.",
-          "explanation": "−2 × 3k = −6k dan −2 × (−5) = +10, jadi −6k + 10."
-        }
-      ]
-    },
-    {
-      "id": "mengidentifikasi-suku-sejenis",
-      "title": "Mengidentifikasi dan Mengelompokkan Suku-Suku Sejenis",
-      "kind": "latihan",
-      "duration": "2 menit",
-      "blocks": [
-        {
-          "type": "callout",
-          "variant": "info",
-          "title": "Konsep Esensial",
-          "html": "<p>Syarat suku sejenis (variabel sama dan pangkat variabel sama), menjodohkan suku sejenis dalam ekspresi aljabar.</p>"
+          "hint": "Suku yang ditulis lebih dulu belum tentu yang berhuruf.",
+          "explanation": "Sukunya 8 dan \\(-3t\\). Koefisien \\(t\\) adalah \\(-3\\) dan konstantanya 8."
         },
         {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Sederhanakan 2(3x − 4) − 3(x − 5).</p>",
-          "steps": [
-            "Jabarkan: 2(3x − 4) = 6x − 8, dan −3(x − 5) = −3x + 15.",
-            "Kelompokkan suku sejenis: (6x − 3x) + (−8 + 15) = 3x + 7."
-          ],
-          "answer": "3x + 7"
+          "type": "check",
+          "question": "<p>Satu pak berisi \\(k\\) kartu. Dari 6 pak, 2 kartu hilang. Banyak kartu sekarang adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(6k - 2\\)",
+            "B": "\\(4k\\)",
+            "C": "\\(6(k - 2)\\)",
+            "D": "\\(6k + 2\\)"
+          },
+          "answer": "A",
+          "hint": "Yang hilang hanya 2 kartu, bukan 2 dari setiap pak.",
+          "explanation": "Enam pak berisi \\(6k\\) kartu. Yang hilang 2 kartu, jadi sisanya \\(6k - 2\\). Bentuk \\(6(k - 2)\\) berarti setiap pak kehilangan 2 kartu."
         }
       ]
     },
     {
       "id": "penjumlahan-pengurangan-aljabar",
-      "title": "Operasi Penjumlahan dan Pengurangan Bentuk Aljabar",
-      "kind": "artikel",
-      "duration": "2 menit",
+      "title": "Menjumlahkan dan Mengurangkan",
+      "kind": "simulasi",
+      "duration": "11 menit",
+      "ringkas": "Dua nampan berisi kotak dan donat digabung. Berapa donat semuanya?",
+      "pola": "matematika",
+      "sampul": "gambar/donat.webp",
+      "skrip": "pola",
+      "soal": [
+        [
+          4,
+          8,
+          10,
+          15
+        ]
+      ],
       "blocks": [
         {
-          "type": "callout",
-          "variant": "awas",
-          "title": "Tanda minus di depan kurung",
-          "html": "<p>Tanda minus di depan kurung mengubah tanda <b>semua</b> suku di dalamnya: −(2a − 5) = −2a + 5. Jadi (4a − 3b) − (2a − 5b) = 4a − 3b − 2a + 5b = 2a + 2b.</p>"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Dua nampan digabung"
         },
         {
-          "type": "callout",
-          "variant": "awas",
-          "title": "Kesalahan yang sering terjadi",
-          "html": "<ul><li>Menggabungkan suku tidak sejenis: 3x + 2y ≠ 5xy.</li><li>Hanya mengalikan suku pertama: 3(x + 2) ≠ 3x + 2.</li><li>Lupa mengubah tanda setelah minus di depan kurung.</li><li>Substitusi tanpa kurung: untuk x = −3, x² = 9, bukan −9.</li></ul>"
+          "type": "image",
+          "src": "gambar/donat.webp",
+          "alt": "Dua nampan di bazar. Nampan kiri berisi 2 kotak biru tertutup dan 3 donat. Nampan kanan berisi 3 kotak biru tertutup dan 4 donat",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
         },
         {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Sebuah persegi panjang memiliki panjang (2x + 3) cm dan lebar (x − 1) cm. Tulis kelilingnya dalam bentuk aljabar paling sederhana.</p>",
-          "steps": [
-            "Keliling = 2 × (panjang + lebar) = 2[(2x + 3) + (x − 1)].",
-            "Di dalam kurung: 3x + 2.",
-            "Keliling = 2(3x + 2) = 6x + 4 cm."
+          "type": "text",
+          "html": "<p>Setiap kotak berisi \\(x\\) donat. Isi kedua nampan digabung.</p>"
+        },
+        {
+          "type": "tebak",
+          "id": "donat",
+          "question": "<p>Berapa donat semuanya?</p>",
+          "options": [
+            "\\(12x\\)",
+            "\\(5x^2 + 7\\)",
+            "\\(5x + 12\\)",
+            "\\(5x + 7\\)"
           ],
-          "answer": "(6x + 4) cm"
+          "benar": 3,
+          "terbukti": "Kotak dijumlahkan dengan kotak: \\(2x + 3x = 5x\\). Donat yang lepas dijumlahkan dengan donat yang lepas: \\(3 + 4 = 7\\).",
+          "meleset": "Ada 5 kotak, jadi \\(5x\\). Donat yang lepas ada \\(3 + 4 = 7\\). Keduanya tidak bisa digabung lagi selama isi kotaknya belum diketahui: \\(5x + 7\\)."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Ubin mengisi lubang"
+        },
+        {
+          "type": "alat",
+          "nama": "ubin",
+          "title": "Gabungkan ubinnya",
+          "caption": "<p>Ubin padat bernilai positif, lubang bernilai negatif. Satu ubin dan satu lubang yang seukuran saling menghabiskan.</p>",
+          "misi": [
+            {
+              "k": "tambah",
+              "t": "Selesaikan soal 1, \\((3x - 2) + (-x + 5)\\)"
+            },
+            {
+              "k": "kurang",
+              "t": "Selesaikan soal 2, \\((5x + 1) - (3x - 4)\\). Balik dulu ubin bawahnya"
+            },
+            {
+              "k": "habis",
+              "t": "Selesaikan soal 3. Apa yang terjadi pada semua \\(x\\)-nya?"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Mengurangi berarti menambah lawannya"
+        },
+        {
+          "type": "text",
+          "html": "\\[(5x + 1) - (3x - 4)\\]\n\\[= 5x + 1 - 3x + 4\\]\n\\[= 2x + 5\\]\n<p>Tanda kurang di depan kurung membalik tanda setiap suku di dalamnya. Di alat tadi, setiap ubin menjadi lubang dan setiap lubang menjadi ubin.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Hurufnya tetap, koefisiennya dihitung"
+        },
+        {
+          "type": "callout",
+          "variant": "rumus",
+          "title": "Menggabungkan suku sejenis",
+          "html": "\\[ax + bx = (a + b)x\\]\n\\[-(a - b) = -a + b\\]\n<p>Kalau koefisiennya pecahan, samakan dulu penyebutnya.</p>"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 204\" role=\"img\" aria-label=\"Panjang x dibagi 10 bagian sama besar. Setengah x adalah 5 bagian dan seperlima x adalah 2 bagian. Jumlahnya 7 bagian, yaitu tujuh persepuluh x\"><text x=\"180\" y=\"20\" font-size=\"19\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--ink)\"><tspan font-style=\"italic\">x</tspan></text><path d=\"M30 38v-8H330v8\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"2.2\"/><rect x=\"31\" y=\"44\" width=\"28\" height=\"36\" rx=\"4\" fill=\"var(--w-d)\" fill-opacity=\"0.85\" stroke=\"var(--w-d)\" stroke-width=\"1.6\"/><rect x=\"61\" y=\"44\" width=\"28\" height=\"36\" rx=\"4\" fill=\"var(--w-d)\" fill-opacity=\"0.85\" stroke=\"var(--w-d)\" stroke-width=\"1.6\"/><rect x=\"91\" y=\"44\" width=\"28\" height=\"36\" rx=\"4\" fill=\"var(--w-d)\" fill-opacity=\"0.85\" stroke=\"var(--w-d)\" stroke-width=\"1.6\"/><rect x=\"121\" y=\"44\" width=\"28\" height=\"36\" rx=\"4\" fill=\"var(--w-d)\" fill-opacity=\"0.85\" stroke=\"var(--w-d)\" stroke-width=\"1.6\"/><rect x=\"151\" y=\"44\" width=\"28\" height=\"36\" rx=\"4\" fill=\"var(--w-d)\" fill-opacity=\"0.85\" stroke=\"var(--w-d)\" stroke-width=\"1.6\"/><rect x=\"181\" y=\"44\" width=\"28\" height=\"36\" rx=\"4\" fill=\"var(--w-d)\" fill-opacity=\"0.42\" stroke=\"var(--w-d)\" stroke-width=\"1.6\"/><rect x=\"211\" y=\"44\" width=\"28\" height=\"36\" rx=\"4\" fill=\"var(--w-d)\" fill-opacity=\"0.42\" stroke=\"var(--w-d)\" stroke-width=\"1.6\"/><rect x=\"241\" y=\"44\" width=\"28\" height=\"36\" rx=\"4\" fill=\"var(--w-d)\" fill-opacity=\"0.06\" stroke=\"var(--w-d)\" stroke-width=\"1.6\"/><rect x=\"271\" y=\"44\" width=\"28\" height=\"36\" rx=\"4\" fill=\"var(--w-d)\" fill-opacity=\"0.06\" stroke=\"var(--w-d)\" stroke-width=\"1.6\"/><rect x=\"301\" y=\"44\" width=\"28\" height=\"36\" rx=\"4\" fill=\"var(--w-d)\" fill-opacity=\"0.06\" stroke=\"var(--w-d)\" stroke-width=\"1.6\"/><path d=\"M32 86v8H177v-8\" fill=\"none\" stroke=\"var(--w-d)\" stroke-width=\"2.2\"/><text x=\"105\" y=\"112.96\" font-size=\"18\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--ink)\"><tspan font-style=\"italic\">x</tspan></text><path d=\"M93 118L117 118\" stroke=\"var(--ink)\" stroke-width=\"1.9\"/><text x=\"105\" y=\"134.56\" font-size=\"18\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--ink)\">2</text><path d=\"M183 86v8H238v-8\" fill=\"none\" stroke=\"var(--w-d)\" stroke-width=\"2.2\"/><text x=\"210\" y=\"112.96\" font-size=\"18\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--ink)\"><tspan font-style=\"italic\">x</tspan></text><path d=\"M198 118L222 118\" stroke=\"var(--ink)\" stroke-width=\"1.9\"/><text x=\"210\" y=\"134.56\" font-size=\"18\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--ink)\">5</text><path d=\"M32 146v8H238v-8\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"2.2\"/><text x=\"135\" y=\"172.96\" font-size=\"18\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--ink)\">7<tspan font-style=\"italic\">x</tspan></text><path d=\"M121 178L149 178\" stroke=\"var(--ink)\" stroke-width=\"1.9\"/><text x=\"135\" y=\"194.56\" font-size=\"18\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--ink)\">10</text><text x=\"286\" y=\"112\" font-size=\"15\" font-weight=\"600\" text-anchor=\"middle\" fill=\"var(--muted)\">10 bagian</text><text x=\"286\" y=\"131\" font-size=\"15\" font-weight=\"600\" text-anchor=\"middle\" fill=\"var(--muted)\">sama besar</text></svg>",
+          "caption": "Setengah \\(x\\) ada 5 bagian dan seperlima \\(x\\) ada 2 bagian. Jumlahnya 7 dari 10 bagian."
+        },
+        {
+          "type": "text",
+          "html": "\\[\\frac{x}{2} + \\frac{x}{5} = \\frac{5x}{10} + \\frac{2x}{10} = \\frac{7x}{10}\\]"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Dari keliling ke sisi yang hilang",
+          "utama": true
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 234\" role=\"img\" aria-label=\"Layang-layang dengan dua sisi pendek x + 2 dan dua sisi panjang 3x − 1\"><path d=\"M180 12L180 84L96 84z\" fill=\"var(--w-d)\" fill-opacity=\"0.55\"/><path d=\"M180 12L264 84L180 84z\" fill=\"var(--w-j)\" fill-opacity=\"0.55\"/><path d=\"M96 84L180 84L180 222z\" fill=\"var(--w-j)\" fill-opacity=\"0.4\"/><path d=\"M180 84L264 84L180 222z\" fill=\"var(--w-d)\" fill-opacity=\"0.4\"/><path d=\"M180 12L180 222\" stroke=\"var(--ink)\" stroke-width=\"1.6\" stroke-dasharray=\"5 5\"/><path d=\"M96 84L264 84\" stroke=\"var(--ink)\" stroke-width=\"1.6\" stroke-dasharray=\"5 5\"/><path d=\"M180 12L264 84L180 222L96 84z\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M217.444 53.3148L226.556 42.6852\" stroke=\"var(--ink)\" stroke-width=\"2.4\"/><path d=\"M133.444 42.6852L142.556 53.3148\" stroke=\"var(--ink)\" stroke-width=\"2.4\"/><path d=\"M217.84 146.371L229.799 153.65\" stroke=\"var(--ink)\" stroke-width=\"2.4\"/><path d=\"M214.201 152.35L226.16 159.629\" stroke=\"var(--ink)\" stroke-width=\"2.4\"/><path d=\"M130.201 153.65L142.16 146.371\" stroke=\"var(--ink)\" stroke-width=\"2.4\"/><path d=\"M133.84 159.629L145.799 152.35\" stroke=\"var(--ink)\" stroke-width=\"2.4\"/><text x=\"124\" y=\"40\" font-size=\"19\" font-weight=\"800\" text-anchor=\"end\" fill=\"var(--ink)\"><tspan font-style=\"italic\">x</tspan> + 2</text><text x=\"236\" y=\"40\" font-size=\"19\" font-weight=\"800\" text-anchor=\"start\" fill=\"var(--ink)\"><tspan font-style=\"italic\">x</tspan> + 2</text><text x=\"120\" y=\"166\" font-size=\"19\" font-weight=\"800\" text-anchor=\"end\" fill=\"var(--ink)\">3<tspan font-style=\"italic\">x</tspan> − 1</text><text x=\"240\" y=\"166\" font-size=\"19\" font-weight=\"800\" text-anchor=\"start\" fill=\"var(--ink)\">3<tspan font-style=\"italic\">x</tspan> − 1</text></svg>",
+          "caption": "Layang-layang punya dua pasang sisi yang sama panjang."
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Keliling layang-layang",
+              "question": "<p>Berapa keliling layang-layang di atas?</p>",
+              "steps": [
+                "<p>Dua sisi pendek: \\((x + 2) + (x + 2) = 2x + 4\\)</p>",
+                "<p>Dua sisi panjang: \\((3x - 1) + (3x - 1) = 6x - 2\\)</p>",
+                "<p>Kelilingnya \\(2x + 4 + 6x - 2 = 8x + 2\\).</p>"
+              ]
+            },
+            {
+              "judul": "Sisi yang hilang",
+              "question": "<p>Keliling sebuah segitiga \\(9x + 4\\). Dua sisinya \\(3x + 1\\) dan \\(4x - 2\\). Berapa sisi yang ketiga?</p>",
+              "steps": [
+                "<p>Jumlah kedua sisi itu [[7]]\\(x - 1\\).</p>",
+                "<p>Sisi ketiga \\((9x + 4) - (7x - 1) = 9x + 4 - 7x + 1\\).</p>",
+                "<p>Hasilnya [[2]]\\(x + {}\\) [[5]].</p>"
+              ]
+            },
+            {
+              "judul": "Giliranmu",
+              "question": "<p>Hasil \\((8k + 3) - (5k - 9)\\) adalah \\(3k\\) ditambah sebuah angka. Angka berapa?</p>",
+              "jawab": "12",
+              "keliru": [
+                {
+                  "jawab": "-6",
+                  "html": "Tanda di depan 9 ikut berbalik."
+                },
+                {
+                  "jawab": "6",
+                  "html": "Setelah dibalik menjadi \\(+9\\), tambahkan dengan 3."
+                }
+              ],
+              "bahas": "\\(8k + 3 - 5k + 9 = 3k + 12\\), jadi angkanya 12."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Tanda dan urutan"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Suku kedua lupa dibalik",
+              "salah": "\\((6p + 2q) - (4p - 3q) = 2p - q\\)",
+              "benar": "\\((6p + 2q) - (4p - 3q) = 2p + 5q\\)",
+              "html": "<p>\\(-3q\\) di dalam kurung menjadi \\(+3q\\), jadi \\(2q + 3q = 5q\\).</p>"
+            },
+            {
+              "judul": "Kata \"dari\" terbalik",
+              "salah": "Kurangkan \\(2a\\) dari \\(5a\\) berarti \\(2a - 5a\\)",
+              "benar": "Kurangkan \\(2a\\) dari \\(5a\\) berarti \\(5a - 2a\\)",
+              "html": "<p>Yang disebut setelah kata \"dari\" ditulis lebih dulu.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Bentuk sederhana dari \\(4r + 9s - r - 12s\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(3r - 3s\\)",
+            "B": "\\(4r - 3s\\)",
+            "C": "\\(3r + 21s\\)",
+            "D": "\\(5r - 3s\\)"
+          },
+          "answer": "A",
+          "hint": "Suku \\(-r\\) sama dengan \\(-1r\\).",
+          "explanation": "\\(4r - r = 3r\\) dan \\(9s - 12s = -3s\\), jadi \\(3r - 3s\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Bentuk sederhana dari \\(\\frac{2x}{3} - \\frac{x}{4}\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(\\frac{x}{12}\\)",
+            "B": "\\(-x\\)",
+            "C": "\\(\\frac{5x}{12}\\)",
+            "D": "\\(\\frac{11x}{12}\\)"
+          },
+          "answer": "C",
+          "hint": "Ubah keduanya menjadi per dua belas.",
+          "explanation": "\\(\\frac{2x}{3} = \\frac{8x}{12}\\) dan \\(\\frac{x}{4} = \\frac{3x}{12}\\). Selisihnya \\(\\frac{5x}{12}\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Kurangkan \\(2a - 5\\) dari \\(6a + 1\\). Hasilnya&nbsp;…</p>",
+          "options": {
+            "A": "\\(4a - 4\\)",
+            "B": "\\(4a + 6\\)",
+            "C": "\\(-4a - 6\\)",
+            "D": "\\(8a - 4\\)"
+          },
+          "answer": "B",
+          "hint": "Yang ditulis lebih dulu adalah \\(6a + 1\\).",
+          "explanation": "\\((6a + 1) - (2a - 5) = 6a + 1 - 2a + 5 = 4a + 6\\)."
         }
       ]
     },
     {
       "id": "perkalian-distributif-tunggal",
-      "title": "Perkalian Suku Tunggal dengan Suku Banyak (Sifat Distributif)",
-      "kind": "artikel",
-      "duration": "4 menit",
+      "title": "Mengalikan ke Dalam Kurung",
+      "kind": "simulasi",
+      "duration": "13 menit",
+      "ringkas": "Satu kolam terbagi dua, bagian dewasa dan bagian anak. Berapa luas seluruhnya?",
+      "pola": "matematika",
+      "sampul": "gambar/kolam-dua-bagian.webp",
+      "skrip": "pola",
+      "soal": [
+        [
+          5,
+          14
+        ]
+      ],
       "blocks": [
         {
-          "type": "h",
-          "text": "Coba sendiri"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Berapa luas kolamnya?"
         },
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Desain Kurva Aerodinamika Bodi Mobil dan Sayap Pesawat",
-          "html": "<p>Saat desainer mobil merancang lekukan bodi kendaraan yang ramping dan aerodinamis untuk meminimalkan hambatan angin, mereka menggunakan kurva Bézier di perangkat lunak komputer CAD.</p><p>Kurva-kurva mulus di dunia arsitektur dan penerbangan tersebut dibentuk oleh persamaan aljabar suku banyak berpangkat tinggi: <b>Polinomial</b>.</p>"
+          "type": "image",
+          "src": "gambar/kolam-dua-bagian.webp",
+          "alt": "Kolam renang dengan sekat putih. Bagian kiri yang biru tua untuk dewasa, bagian kanan yang dangkal untuk anak",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
         },
         {
-          "type": "callout",
-          "variant": "sejarah",
-          "title": "Kilas Balik Sejarah: Teorema Fundamental Aljabar Carl Friedrich Gauss",
-          "html": "<div class=\"history-meta\">\n  <span class=\"h-tag\">Tokoh: René Descartes & Carl Friedrich Gauss</span>\n  <span class=\"h-tag\">Tahun: 1637 – 1799 M</span>\n  <span class=\"h-tag\">Krisis: Berapakah jumlah pasti akar penyelesaian dari suatu persamaan suku banyak berderajat n di alam semesta bilangan?</span>\n</div>\n<p>Pada tahun 1637, René Descartes merumuskan aturan tanda (<i>Rule of Signs</i>) dan Teorema Sisa untuk membagi suku banyak secara analitik. Namun pertanyaan terbesarnya tetap menggantung: apakah setiap polinomial berderajat \\(n\\) dijamin memiliki akar?</p><p>Pada tahun 1799, di usia 22 tahun dalam disertasi doktoralnya, <b>Carl Friedrich Gauss</b> membuktikan <b>Teorema Fundamental Aljabar</b>: setiap polinomial berderajat \\(n\\) memiliki tepat \\(n\\) akar (baik berupa bilangan real maupun kompleks). Pembuktian ini mengukuhkan polinomial sebagai fondasi matematika modern.</p>"
+          "type": "text",
+          "html": "<p>Lebar kolam ini 5&nbsp;m. Panjang bagian dewasa \\(x\\) m, dan panjang bagian anak 4&nbsp;m.</p>"
         },
         {
-          "type": "callout",
-          "variant": "definisi",
-          "title": "Definisi Konseptual: Derajat Suku Banyak, Pembagian Algoritmik & Teorema Sisa",
-          "html": "<p><b>Polinomial (Suku Banyak):</b> Bentuk aljabar berupa jumlahan suku-suku berderajat cacah dengan satu variabel: \\(P(x) = a_n x^n + a_{n-1}x^{n-1} + \\dots + a_1 x + a_0\\) (dengan \\(a_n \\ne 0\\)).</p><p><b>Teorema Sisa:</b> Jika polinomial \\(P(x)\\) dibagi oleh \\((x - c)\\), maka sisa pembagiannya adalah nilai fungsi saat \\(x = c\\), yaitu \\(S = P(c)\\).</p><p><b>Teorema Faktor:</b> \\((x - c)\\) merupakan faktor linier dari \\(P(x)\\) jika dan hanya jika sisa pembagiannya sama dengan nol: \\(P(c) = 0\\).</p>"
+          "type": "tebak",
+          "id": "kolam",
+          "question": "<p>Luas seluruh kolam, dalam m², adalah&nbsp;…</p>",
+          "options": [
+            "\\(5x + 4\\)",
+            "\\(5x + 20\\)",
+            "\\(9x\\)",
+            "\\(20x\\)"
+          ],
+          "benar": 1,
+          "terbukti": "Luas bagian dewasa \\(5 \\times x = 5x\\) dan bagian anak \\(5 \\times 4 = 20\\). Jumlahnya \\(5x + 20\\).",
+          "meleset": "Lebar 5&nbsp;m dipakai oleh kedua bagian. Bagian dewasa \\(5 \\times x = 5x\\) dan bagian anak \\(5 \\times 4 = 20\\), jadi luasnya \\(5x + 20\\)."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Satu ukuran, beberapa cara menulis"
+        },
+        {
+          "type": "alat",
+          "nama": "kolam",
+          "title": "Kolam bersekat",
+          "caption": "<p>Atur lebar kolam, panjang bagian anak, dan nilai \\(x\\).</p>",
+          "misi": [
+            {
+              "k": "buat",
+              "t": "Buat kolam dengan luas \\(4(x + 2)\\)"
+            },
+            {
+              "k": "tetap",
+              "t": "Tanpa mengubah kolamnya, coba tiga nilai \\(x\\). Bandingkan kedua cara menghitungnya"
+            },
+            {
+              "k": "kebalikan",
+              "t": "Buat kolam dengan luas \\(3x + 15\\)"
+            }
+          ]
+        },
+        {
+          "type": "alat",
+          "nama": "tepi",
+          "title": "Ubin di sekeliling kolam",
+          "caption": "<p>Panjang kolam ini dua kali lebarnya. Hitung ubin di tepinya dengan tiga cara.</p>",
+          "misi": [
+            {
+              "k": "tiga",
+              "t": "Lihat ketiga cara untuk lebar yang sama"
+            },
+            {
+              "k": "jumlah",
+              "t": "Cari lebar kolam yang ubinnya tepat 22"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Selalu sama, berapa pun hurufnya"
+        },
+        {
+          "type": "text",
+          "html": "<p>Dua bentuk disebut ekuivalen kalau nilainya sama untuk setiap bilangan. Sama di satu bilangan saja belum cukup.</p>\n<table><thead><tr><th>\\(x\\)</th><th>\\(4(x + 2)\\)</th><th>\\(4x + 8\\)</th><th>\\(2x\\)</th><th>\\(x^2\\)</th></tr></thead><tbody><tr><td>1</td><td>12</td><td>12</td><td>2</td><td>1</td></tr><tr><td>2</td><td>16</td><td>16</td><td>4</td><td>4</td></tr><tr><td>3</td><td>20</td><td>20</td><td>6</td><td>9</td></tr></tbody></table>\n<p>\\(4(x + 2)\\) dan \\(4x + 8\\) ekuivalen. \\(2x\\) dan \\(x^2\\) hanya kebetulan sama di \\(x = 2\\).</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Kalikan ke setiap suku"
         },
         {
           "type": "callout",
           "variant": "rumus",
-          "title": "Formulasi Utama Polinomial & Teorema Sisa",
-          "html": "<div class=\"fc-display\">\n\\[ P(x) = Q(x) \\cdot H(x) + S(x), \\qquad P(c) = S, \\qquad x_1 + x_2 + \\dots + x_n = -\\frac{a_{n-1}}{a_n} \\; (\\text{Vieta}) \\]\n</div>\n<table class=\"var-table\">\n  <thead><tr><th>Simbol</th><th>Besaran / Keterangan</th><th>Satuan / Domain</th></tr></thead>\n  <tbody>\n    <tr><td class=\"sym\">P(x)</td><td>Polinomial suku banyak yang dibagi berderajat n</td><td class=\"unit\">suku banyak</td></tr>\n    <tr><td class=\"sym\">Q(x)</td><td>Pembagi suku banyak berderajat k (k <= n)</td><td class=\"unit\">suku banyak</td></tr>\n    <tr><td class=\"sym\">H(x)</td><td>Hasil bagi pembagian polinomial berderajat (n - k)</td><td class=\"unit\">suku banyak</td></tr>\n    <tr><td class=\"sym\">S(x)</td><td>Sisa pembagian berderajat maksimum (k - 1)</td><td class=\"unit\">sisa</td></tr>\n    <tr><td class=\"sym\">\\(a_n, a_{n-1}\\)</td><td>Koefisien suku tertinggi dan suku di bawahnya</td><td class=\"unit\">bilangan real</td></tr>\n  </tbody>\n</table>\n<p style=\"margin-top:10px;\"><small><b>Catatan Kunci:</b> Rumus Vieta mengaitkan jumlahan dan perkalian akar-akar polinomial secara langsung dengan rasio koefisien-koefisiennya tanpa perlu mencari nilai akar satu per satu.</small></p>"
+          "title": "Sifat distributif",
+          "html": "\\[a(b + c) = ab + ac\\]\n\\[a(b - c) = ab - ac\\]\n<p>Tanda di depan \\(a\\) ikut dikalikan. Kalau hurufnya sama, \\(x \\times x = x^2\\).</p>"
         },
         {
-          "type": "callout",
-          "variant": "info",
-          "title": "Konsep Esensial",
-          "html": "<p>Mengalikan koefisien dan menjumlahkan pangkat variabel: a(bx + c) = abx + ac, serta aturan tanda.</p>"
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Pengali negatif dan dua kurung",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Pengalinya negatif",
+              "question": "<p>Jabarkan \\(-4(3y - 2)\\).</p>",
+              "steps": [
+                "<p>\\(-4 \\times 3y = -12y\\)</p>",
+                "<p>\\(-4 \\times (-2) = 8\\), karena negatif dikali negatif menjadi positif.</p>",
+                "<p>\\(-4(3y - 2) = -12y + 8\\)</p>"
+              ]
+            },
+            {
+              "judul": "Dua kurung sekaligus",
+              "question": "<p>Sederhanakan \\(5(x + 3) - 2(x - 4)\\).</p>",
+              "steps": [
+                "<p>\\(5(x + 3) = 5x + {}\\) [[15]]</p>",
+                "<p>\\(-2(x - 4) = -2x + {}\\) [[8]]</p>",
+                "<p>Jumlahnya [[3]]\\(x + {}\\) [[23]].</p>"
+              ]
+            },
+            {
+              "judul": "Giliranmu",
+              "question": "<p>Hasil \\(3x(x + 6) - 4x\\) adalah \\(3x^2\\) ditambah berapa \\(x\\)?</p>",
+              "jawab": "14",
+              "keliru": [
+                {
+                  "jawab": "18",
+                  "html": "Masih ada \\(-4x\\) di belakang."
+                },
+                {
+                  "jawab": "2",
+                  "html": "\\(3x\\) juga dikalikan dengan 6."
+                }
+              ],
+              "bahas": "\\(3x \\times x + 3x \\times 6 = 3x^2 + 18x\\). Lalu \\(18x - 4x = 14x\\), jadi hasilnya \\(3x^2 + 14x\\)."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Suku kedua sering tertinggal"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Hanya suku pertama yang dikali",
+              "salah": "\\(4(x + 7) = 4x + 7\\)",
+              "benar": "\\(4(x + 7) = 4x + 28\\)",
+              "html": "<p>Untuk \\(x = 1\\): \\(4 \\times 8 = 32\\), sedangkan \\(4 + 7 = 11\\).</p>"
+            },
+            {
+              "judul": "Tanda suku kedua salah",
+              "salah": "\\(-2(x - 5) = -2x - 10\\)",
+              "benar": "\\(-2(x - 5) = -2x + 10\\)",
+              "html": "<p>\\(-2\\) dikali \\(-5\\) menjadi 10.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "title": "Cek Pemahaman",
-          "question": "Bentuk paling sederhana dari pecahan aljabar \\(\\frac{6x^2 - 12x}{3x}\\) untuk \\(x \\neq 0\\) adalah ....",
+          "question": "<p>Hasil dari \\(-5(2x - 3)\\) adalah&nbsp;…</p>",
           "options": {
-            "A": "\\(2x - 4\\)",
-            "B": "\\(2x - 12\\)",
-            "C": "\\(6x - 4\\)",
-            "D": "\\(2x^2 - 4x\\)"
+            "A": "\\(-10x - 15\\)",
+            "B": "\\(-10x - 3\\)",
+            "C": "\\(-7x - 8\\)",
+            "D": "\\(-10x + 15\\)"
+          },
+          "answer": "D",
+          "hint": "Kalikan \\(-5\\) dengan \\(2x\\), lalu dengan \\(-3\\).",
+          "explanation": "\\(-5 \\times 2x = -10x\\) dan \\(-5 \\times (-3) = 15\\), jadi \\(-10x + 15\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Bentuk yang ekuivalen dengan \\(6s + 4\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(2(3s + 2)\\)",
+            "B": "\\(6(s + 4)\\)",
+            "C": "\\(2(3s + 4)\\)",
+            "D": "\\(10s\\)"
           },
           "answer": "A",
-          "hint": "Faktorkan pembilang dengan mengeluarkan faktor persekutuan 3x: 3x(2x - 4).",
-          "explanation": "Faktorkan FPB pada pembilang: 6x² - 12x = 3x(2x - 4). Bagi pembilang dan penyebut dengan 3x: 3x(2x - 4) / 3x = 2x - 4."
+          "hint": "Jabarkan setiap pilihan yang memakai kurung.",
+          "explanation": "\\(2(3s + 2) = 6s + 4\\). Bentuk \\(10s\\) juga bernilai 10 di \\(s = 1\\), tetapi di \\(s = 2\\) nilainya 20, sedangkan \\(6s + 4 = 16\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Bentuk sederhana dari \\(x(x + 8) - 3x\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(x^2 + 11x\\)",
+            "B": "\\(x^2 + 5x\\)",
+            "C": "\\(x^2 - 3x + 8\\)",
+            "D": "\\(6x^2\\)"
+          },
+          "answer": "B",
+          "hint": "\\(x\\) di luar kurung juga dikalikan dengan 8.",
+          "explanation": "\\(x(x + 8) = x^2 + 8x\\). Lalu \\(8x - 3x = 5x\\), jadi \\(x^2 + 5x\\)."
         }
       ]
     },
     {
       "id": "perkalian-dua-suku-model-luas",
-      "title": "Perkalian Dua Suku Banyak: Model Geometris Luas dan Aturan FOIL",
-      "kind": "artikel",
-      "duration": "2 menit",
+      "title": "Mengalikan Dua Suku Dua",
+      "kind": "simulasi",
+      "duration": "12 menit",
+      "ringkas": "Kebun persegi diperlebar ke kanan dan ke depan. Berapa luasnya sekarang?",
+      "pola": "matematika",
+      "sampul": "gambar/kebun.webp",
+      "skrip": "luas",
       "blocks": [
         {
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Kebunnya diperlebar ke dua arah"
+        },
+        {
           "type": "image",
-          "src": "gambar/kolam-ubin.svg",
-          "alt": "Kolam persegi dikelilingi ubin: empat deret ubin sepanjang s dan empat ubin pojok",
-          "width": 540,
-          "caption": "Banyak ubin di sekeliling kolam."
+          "src": "gambar/kebun.webp",
+          "alt": "Kebun dari atas. Petak kubis hijau berbentuk persegi, petak tomat di kanannya, petak kubis ungu di depannya, dan petak kecil bunga jingga di pojok",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Kebun kubis hijau itu persegi dengan sisi \\(x\\) m. Kebunnya lalu diperlebar 4&nbsp;m ke kanan dan 2&nbsp;m ke depan.</p>"
+        },
+        {
+          "type": "tebak",
+          "id": "kebun",
+          "question": "<p>Luas seluruhnya sekarang, dalam m², adalah&nbsp;…</p>",
+          "options": [
+            "\\(x^2 + 8\\)",
+            "\\(x^2 + 6\\)",
+            "\\(x^2 + 6x + 8\\)"
+          ],
+          "benar": 2,
+          "terbukti": "Ada empat petak: \\(x^2\\), \\(4x\\), \\(2x\\), dan \\(4 \\times 2 = 8\\). Dua petak yang panjangnya \\(x\\) digabung menjadi \\(6x\\).",
+          "meleset": "Lihat keempat petaknya: \\(x^2\\), \\(4x\\), \\(2x\\), dan \\(4 \\times 2 = 8\\). Petak kanan dan depan sering terlupa. Jumlahnya \\(x^2 + 6x + 8\\)."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Empat petak, dua yang sejenis"
+        },
+        {
+          "type": "alat",
+          "nama": "kebun",
+          "title": "Kebun yang diperlebar",
+          "caption": "<p>Atur tambahannya, lalu dekatkan petak yang sejenis.</p>",
+          "misi": [
+            {
+              "k": "empat",
+              "t": "Buat kebun \\((x + 3)(x + 2)\\)"
+            },
+            {
+              "k": "kumpul",
+              "t": "Gabungkan dua petak yang sejenis"
+            },
+            {
+              "k": "cari",
+              "t": "Buat kebun dengan luas \\(x^2 + 9x + 20\\)"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Setiap suku bertemu setiap suku"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 222\" role=\"img\" aria-label=\"Tabel perkalian 2x − 3 dengan x + 5. Isinya 2x kuadrat, −3x, 10x, dan −15. Setelah suku sejenis digabung: 2x kuadrat + 7x − 15\"><text x=\"74\" y=\"34\" font-size=\"20\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--muted)\">×</text><text x=\"157\" y=\"34\" font-size=\"21\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--w-d)\">2<tspan font-style=\"italic\">x</tspan></text><text x=\"263\" y=\"34\" font-size=\"21\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--w-j)\">−3</text><text x=\"74\" y=\"76\" font-size=\"21\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--w-d)\"><tspan font-style=\"italic\">x</tspan></text><rect x=\"107\" y=\"46\" width=\"100\" height=\"46\" rx=\"9\" fill=\"var(--w-s)\" fill-opacity=\"0.16\" stroke=\"var(--w-s)\" stroke-width=\"2\"/><text x=\"157\" y=\"77\" font-size=\"22\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--ink)\">2<tspan font-style=\"italic\">x</tspan>²</text><rect x=\"213\" y=\"46\" width=\"100\" height=\"46\" rx=\"9\" fill=\"var(--w-d)\" fill-opacity=\"0.16\" stroke=\"var(--w-d)\" stroke-width=\"2\"/><text x=\"263\" y=\"77\" font-size=\"22\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--ink)\">−3<tspan font-style=\"italic\">x</tspan></text><text x=\"74\" y=\"128\" font-size=\"21\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--w-j)\">5</text><rect x=\"107\" y=\"98\" width=\"100\" height=\"46\" rx=\"9\" fill=\"var(--w-d)\" fill-opacity=\"0.16\" stroke=\"var(--w-d)\" stroke-width=\"2\"/><text x=\"157\" y=\"129\" font-size=\"22\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--ink)\">10<tspan font-style=\"italic\">x</tspan></text><rect x=\"213\" y=\"98\" width=\"100\" height=\"46\" rx=\"9\" fill=\"var(--w-j)\" fill-opacity=\"0.16\" stroke=\"var(--w-j)\" stroke-width=\"2\"/><text x=\"263\" y=\"129\" font-size=\"22\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--ink)\">−15</text><text x=\"180\" y=\"180\" font-size=\"19\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--ink)\"><tspan fill=\"var(--w-s)\">2<tspan font-style=\"italic\">x</tspan>²</tspan> <tspan fill=\"var(--w-d)\">+ 10<tspan font-style=\"italic\">x</tspan> − 3<tspan font-style=\"italic\">x</tspan></tspan> <tspan fill=\"var(--w-j)\">− 15</tspan></text><text x=\"180\" y=\"210\" font-size=\"20\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--ink)\">= <tspan fill=\"var(--w-s)\">2<tspan font-style=\"italic\">x</tspan>²</tspan> <tspan fill=\"var(--w-d)\">+ 7<tspan font-style=\"italic\">x</tspan></tspan> <tspan fill=\"var(--w-j)\">− 15</tspan></text></svg>",
+          "caption": "\\((2x - 3)(x + 5)\\) menghasilkan empat hasil kali. Tandanya ikut dikalikan."
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Empat hasil kali"
         },
         {
           "type": "callout",
-          "variant": "info",
-          "title": "Konsep Esensial",
-          "html": "<p>Visualisasi luas persegi panjang (x+a)(x+b) = x^2 + (a+b)x + ab, perkalian bentuk istimewa (a+b)^2 dan (a+b)(a-b).</p>"
+          "variant": "rumus",
+          "title": "Mengalikan dua kurung",
+          "html": "\\[(a + b)(c + d) = ac + ad + bc + bd\\]\n<p>Kalau keduanya diawali \\(x\\), suku tengahnya dari jumlah dan suku akhirnya dari hasil kali:</p>\n\\[(x + p)(x + q) = x^2 + (p + q)x + pq\\]"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Dari sisi kardus sampai tiga suku",
+          "utama": true
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 260\" role=\"img\" aria-label=\"Kardus dengan panjang x + 4, lebar x, dan tinggi 3. Luas sisi atasnya x kali x + 4, sisi depannya 3 kali x + 4, dan sisi sampingnya 3x\"><rect x=\"138\" y=\"72\" width=\"84\" height=\"26\" rx=\"8\" fill=\"var(--surface)\" fill-opacity=\".95\"/><text x=\"180\" y=\"91\" font-size=\"18\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--ink)\"><tspan font-style=\"italic\">x</tspan>(<tspan font-style=\"italic\">x</tspan> + 4)</text><rect x=\"186\" y=\"148\" width=\"84\" height=\"26\" rx=\"8\" fill=\"var(--surface)\" fill-opacity=\".95\"/><text x=\"228\" y=\"167\" font-size=\"18\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--ink)\">3(<tspan font-style=\"italic\">x</tspan> + 4)</text><rect x=\"47\" y=\"158\" width=\"40\" height=\"26\" rx=\"8\" fill=\"var(--surface)\" fill-opacity=\".95\"/><text x=\"67\" y=\"177\" font-size=\"18\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--ink)\">3<tspan font-style=\"italic\">x</tspan></text><text x=\"256\" y=\"226\" font-size=\"19\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--ink)\"><tspan font-style=\"italic\">x</tspan> + 4</text><text x=\"52\" y=\"236\" font-size=\"20\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--ink)\"><tspan font-style=\"italic\">x</tspan></text><text x=\"9\" y=\"144\" font-size=\"19\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--ink)\">3</text></svg>",
+          "src": "gambar/kardus.webp",
+          "ukuran": [
+            360,
+            260
+          ],
+          "caption": "Kardus untuk contoh pertama, ukurannya dalam dm."
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Luas permukaan kardus",
+              "question": "<p>Berapa luas permukaan kardus di atas?</p>",
+              "steps": [
+                "<p>Setiap sisi punya kembaran di seberangnya, jadi semuanya dikali 2.</p>",
+                "<p>Atas dan bawah: \\(2x(x + 4) = 2x^2 + 8x\\)</p>",
+                "<p>Depan dan belakang: \\(6(x + 4) = 6x + 24\\). Kedua samping: \\(6x\\).</p>",
+                "<p>Jumlahnya \\(2x^2 + 20x + 24\\) dm².</p>"
+              ]
+            },
+            {
+              "judul": "Kurung kedua berisi tiga suku",
+              "question": "<p>Jabarkan \\((x + 3)(x^2 + x - 2)\\).</p>",
+              "steps": [
+                "<p>Kalikan dengan \\(x\\): \\(x^3 + x^2 - 2x\\)</p>",
+                "<p>Kalikan dengan 3: \\(3x^2 + 3x\\), lalu angkanya [[-6]].</p>",
+                "<p>Suku \\(x^2\\) digabung menjadi [[4]]\\(x^2\\).</p>",
+                "<p>Suku \\(x\\) digabung menjadi \\(-2x + 3x = x\\). Sekarang tulis hasilnya di bukumu.</p>"
+              ]
+            },
+            {
+              "judul": "Giliranmu",
+              "question": "<p>Hasil \\((x + 6)(x - 2)\\) adalah \\(x^2\\), lalu suku \\(x\\), lalu \\(-12\\). Berapa koefisien \\(x\\)?</p>",
+              "jawab": "4",
+              "keliru": [
+                {
+                  "jawab": "8",
+                  "html": "Suku keduanya \\(-2\\), bukan 2."
+                },
+                {
+                  "jawab": "-4",
+                  "html": "\\(6x\\) positif dan \\(2x\\) yang dikurangkan."
+                },
+                {
+                  "jawab": "0",
+                  "html": "Masih ada dua hasil kali yang memuat \\(x\\)."
+                }
+              ],
+              "bahas": "Empat hasil kalinya \\(x^2\\), \\(-2x\\), \\(6x\\), dan \\(-12\\). Suku yang sejenis digabung: \\(-2x + 6x = 4x\\)."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Jangan hanya dua hasil kali"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Dua petak tertinggal",
+              "salah": "\\((x + 2)(x + 7) = x^2 + 14\\)",
+              "benar": "\\((x + 2)(x + 7) = x^2 + 9x + 14\\)",
+              "html": "<p>Untuk \\(x = 1\\): \\(3 \\times 8 = 24\\), sedangkan \\(1 + 14 = 15\\).</p>"
+            },
+            {
+              "judul": "Negatif dikali negatif",
+              "salah": "\\((x - 4)(x - 3) = x^2 - 7x - 12\\)",
+              "benar": "\\((x - 4)(x - 3) = x^2 - 7x + 12\\)",
+              "html": "<p>\\(-4 \\times (-3) = 12\\), sedangkan suku tengahnya \\(-3x - 4x = -7x\\).</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Hasil dari \\((3x - 2)(x + 5)\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(3x^2 - 10\\)",
+            "B": "\\(3x^2 + 17x - 10\\)",
+            "C": "\\(3x^2 + 13x - 10\\)",
+            "D": "\\(3x^2 - 13x - 10\\)"
+          },
+          "answer": "C",
+          "hint": "Tulis keempat hasil kalinya dulu.",
+          "explanation": "\\(3x^2 + 15x - 2x - 10 = 3x^2 + 13x - 10\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Taman persegi bersisi \\(x\\) m diperpanjang 5&nbsp;m ke kanan, tetapi bagian depannya dipotong 1&nbsp;m. Luasnya sekarang, dalam m², adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(x^2 - 5\\)",
+            "B": "\\(x^2 + 6x - 5\\)",
+            "C": "\\(x^2 + 4x + 5\\)",
+            "D": "\\(x^2 + 4x - 5\\)"
+          },
+          "answer": "D",
+          "hint": "Ukurannya menjadi \\(x + 5\\) dan \\(x - 1\\).",
+          "explanation": "\\((x + 5)(x - 1) = x^2 - x + 5x - 5 = x^2 + 4x - 5\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Hasil \\((x + p)(x + q)\\) adalah \\(x^2 + 10x + 21\\). Nilai \\(p\\) dan \\(q\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "3 dan 7",
+            "B": "1 dan 21",
+            "C": "4 dan 6",
+            "D": "10 dan 21"
+          },
+          "answer": "A",
+          "hint": "Jumlahnya 10 dan hasil kalinya 21.",
+          "explanation": "\\(3 + 7 = 10\\) dan \\(3 \\times 7 = 21\\). Pasangan 4 dan 6 jumlahnya 10, tetapi hasil kalinya 24."
         }
       ]
     },
     {
-      "id": "pembagian-aljabar-sederhana",
-      "title": "Pembagian Bentuk Aljabar dan Menyederhanakan Pecahan Aljabar",
-      "kind": "artikel",
-      "duration": "2 menit",
+      "id": "kuadrat-suku-dua",
+      "title": "Kuadrat dan Selisih Kuadrat",
+      "kind": "simulasi",
+      "duration": "13 menit",
+      "ringkas": "Kain batik persegi dipasangi bingkai selebar 3 cm. Berapa panjang sisi luarnya?",
+      "pola": "matematika",
+      "sampul": "gambar/bingkai-batik.webp",
+      "skrip": "luas",
       "blocks": [
         {
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Seberapa besar bingkainya?"
+        },
+        {
+          "type": "image",
+          "src": "gambar/bingkai-batik.webp",
+          "alt": "Kain batik berbentuk persegi di dalam bingkai kayu di meja kerja. Penggaris menunjukkan lebar bilah bingkainya 3 cm",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Kain batik ini persegi dengan sisi \\(x\\) cm. Bilah bingkainya selebar 3&nbsp;cm.</p>"
+        },
+        {
+          "type": "tebak",
+          "id": "bingkai",
+          "question": "<p>Panjang sisi luar bingkai, dalam cm, adalah&nbsp;…</p>",
+          "options": [
+            "\\(x + 3\\)",
+            "\\(x + 6\\)",
+            "\\(3x\\)"
+          ],
+          "benar": 1,
+          "terbukti": "Bingkainya ada di kiri dan di kanan, jadi sisinya bertambah \\(3 + 3 = 6\\) cm. Luas seluruhnya \\((x + 6)^2\\) cm².",
+          "meleset": "Bingkainya menambah 3&nbsp;cm di kiri dan 3&nbsp;cm lagi di kanan. Jadi sisi luarnya \\(x + 6\\) cm dan luas seluruhnya \\((x + 6)^2\\) cm²."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Papan yang hilang dan papan yang pindah"
+        },
+        {
+          "type": "alat",
+          "nama": "kuadrat",
+          "title": "Papan persegi bersisi x + b",
+          "caption": "<p>Bandingkan \\((x + b)^2\\) dengan \\(x^2 + b^2\\).</p>",
+          "misi": [
+            {
+              "k": "hilang",
+              "t": "Lihat \\(x^2 + b^2\\). Bagian mana yang hilang?"
+            },
+            {
+              "k": "lima",
+              "t": "Susun papan \\((x + 5)^2\\)"
+            },
+            {
+              "k": "delapan",
+              "t": "Pada \\(x^2 + b^2\\), cari \\(b\\) supaya bagian yang hilang luasnya \\(8x\\)"
+            }
+          ]
+        },
+        {
+          "type": "alat",
+          "nama": "selisih",
+          "title": "Potong pojoknya, lalu tempel",
+          "caption": "<p>Persegi \\(b \\times b\\) dipotong dari pojok persegi \\(a \\times a\\).</p>",
+          "misi": [
+            {
+              "k": "tempel",
+              "t": "Potong, lalu tempelkan sampai menjadi persegi panjang"
+            },
+            {
+              "k": "sepuluh",
+              "t": "Buat \\(10^2 - 3^2\\) dan baca ukuran barunya"
+            },
+            {
+              "k": "balik",
+              "t": "Cari \\(a\\) dan \\(b\\) supaya hasil tempelannya 12 kali 4"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Ada empat bilah dan empat pojok"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 236\" role=\"img\" aria-label=\"Persegi bersisi x di tengah bingkai selebar 3. Bingkainya terdiri dari empat bilah seluas 3x dan empat pojok seluas 9. Sisi luarnya x + 6\"><rect x=\"124\" y=\"72\" width=\"112\" height=\"112\" rx=\"3\" fill=\"var(--w-s)\" fill-opacity=\"0.16\" stroke=\"var(--w-s)\" stroke-width=\"2\"/><text x=\"180\" y=\"136\" font-size=\"24\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--w-s)\"><tspan font-style=\"italic\">x</tspan>²</text><rect x=\"124\" y=\"34\" width=\"112\" height=\"38\" rx=\"3\" fill=\"var(--w-d)\" fill-opacity=\"0.2\" stroke=\"var(--w-d)\" stroke-width=\"2\"/><text x=\"180\" y=\"59\" font-size=\"18\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--ink)\">3<tspan font-style=\"italic\">x</tspan></text><rect x=\"124\" y=\"184\" width=\"112\" height=\"38\" rx=\"3\" fill=\"var(--w-d)\" fill-opacity=\"0.2\" stroke=\"var(--w-d)\" stroke-width=\"2\"/><text x=\"180\" y=\"209\" font-size=\"18\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--ink)\">3<tspan font-style=\"italic\">x</tspan></text><rect x=\"86\" y=\"72\" width=\"38\" height=\"112\" rx=\"3\" fill=\"var(--w-d)\" fill-opacity=\"0.2\" stroke=\"var(--w-d)\" stroke-width=\"2\"/><text x=\"105\" y=\"134\" font-size=\"18\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--ink)\">3<tspan font-style=\"italic\">x</tspan></text><rect x=\"236\" y=\"72\" width=\"38\" height=\"112\" rx=\"3\" fill=\"var(--w-d)\" fill-opacity=\"0.2\" stroke=\"var(--w-d)\" stroke-width=\"2\"/><text x=\"255\" y=\"134\" font-size=\"18\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--ink)\">3<tspan font-style=\"italic\">x</tspan></text><rect x=\"86\" y=\"34\" width=\"38\" height=\"38\" rx=\"3\" fill=\"var(--w-j)\" fill-opacity=\"0.26\" stroke=\"var(--w-j)\" stroke-width=\"2\"/><text x=\"105\" y=\"59\" font-size=\"18\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--ink)\">9</text><rect x=\"86\" y=\"184\" width=\"38\" height=\"38\" rx=\"3\" fill=\"var(--w-j)\" fill-opacity=\"0.26\" stroke=\"var(--w-j)\" stroke-width=\"2\"/><text x=\"105\" y=\"209\" font-size=\"18\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--ink)\">9</text><rect x=\"236\" y=\"34\" width=\"38\" height=\"38\" rx=\"3\" fill=\"var(--w-j)\" fill-opacity=\"0.26\" stroke=\"var(--w-j)\" stroke-width=\"2\"/><text x=\"255\" y=\"59\" font-size=\"18\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--ink)\">9</text><rect x=\"236\" y=\"184\" width=\"38\" height=\"38\" rx=\"3\" fill=\"var(--w-j)\" fill-opacity=\"0.26\" stroke=\"var(--w-j)\" stroke-width=\"2\"/><text x=\"255\" y=\"209\" font-size=\"18\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--ink)\">9</text><text x=\"105\" y=\"25\" font-size=\"17\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--ink)\">3</text><text x=\"180\" y=\"25\" font-size=\"17\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--ink)\"><tspan font-style=\"italic\">x</tspan></text><text x=\"255\" y=\"25\" font-size=\"17\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--ink)\">3</text><path d=\"M282 35h9v186h-9\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"2.2\"/><text x=\"300\" y=\"134\" font-size=\"18\" font-weight=\"800\" text-anchor=\"start\" fill=\"var(--ink)\"><tspan font-style=\"italic\">x</tspan> + 6</text></svg>",
+          "caption": "Luas bingkainya saja \\(4 \\times 3x + 4 \\times 9 = 12x + 36\\). Hasilnya sama dengan \\((x + 6)^2 - x^2\\)."
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Tiga bentuk yang sering muncul"
+        },
+        {
           "type": "callout",
-          "variant": "info",
-          "title": "Konsep Esensial",
-          "html": "<p>Membagi suku tunggal dengan suku tunggal, membagi polinomial dengan suku tunggal, dan mencoret faktor persekutuan.</p>"
+          "variant": "rumus",
+          "title": "Kuadrat dan selisih kuadrat",
+          "html": "\\[(a + b)^2 = a^2 + 2ab + b^2\\]\n\\[(a - b)^2 = a^2 - 2ab + b^2\\]\n\\[(a + b)(a - b) = a^2 - b^2\\]\n<p>Yang ketiga hanya untuk pengurangan. \\(a^2 + b^2\\) tidak bisa ditulis seperti itu.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Dari kuadrat sampai hitung cepat",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Kuadrat dengan tanda kurang",
+              "question": "<p>Jabarkan \\((x - 6)^2\\).</p>",
+              "steps": [
+                "<p>Di sini \\(a = x\\) dan \\(b = 6\\).</p>",
+                "<p>Suku tengahnya \\(-2 \\times x \\times 6 = -12x\\).</p>",
+                "<p>\\((x - 6)^2 = x^2 - 12x + 36\\)</p>"
+              ]
+            },
+            {
+              "judul": "Tanpa mencari kedua bilangan",
+              "question": "<p>Diketahui \\(a + b = 9\\) dan \\(ab = 14\\). Berapa \\(a^2 + b^2\\)?</p>",
+              "steps": [
+                "<p>\\((a + b)^2 = 9^2 =\\) [[81]]</p>",
+                "<p>\\(2ab = 2 \\times 14 =\\) [[28]]</p>",
+                "<p>\\(a^2 + b^2 = 81 - 28 =\\) [[53]]</p>"
+              ]
+            },
+            {
+              "judul": "Giliranmu",
+              "question": "<p>Hitung \\(41 \\times 39\\) dengan selisih kuadrat.</p>",
+              "jawab": "1.599",
+              "keliru": [
+                {
+                  "jawab": "1.601",
+                  "html": "\\((40 + 1)(40 - 1)\\) sama dengan \\(40^2\\) dikurangi \\(1^2\\)."
+                },
+                {
+                  "jawab": "1.600",
+                  "html": "Masih dikurangi \\(1^2\\)."
+                }
+              ],
+              "bahas": "\\(41 \\times 39 = (40 + 1)(40 - 1) = 40^2 - 1^2 = 1.600 - 1 = 1.599\\)."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Suku tengah dan koefisien"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Suku tengahnya hilang",
+              "salah": "\\((x + 4)^2 = x^2 + 16\\)",
+              "benar": "\\((x + 4)^2 = x^2 + 8x + 16\\)",
+              "html": "<p>Untuk \\(x = 1\\): \\(5^2 = 25\\), sedangkan \\(1 + 16 = 17\\).</p>"
+            },
+            {
+              "judul": "Koefisiennya lupa dikuadratkan",
+              "salah": "\\((5x)^2 = 5x^2\\)",
+              "benar": "\\((5x)^2 = 25x^2\\)",
+              "html": "<p>\\(5x \\times 5x = 25x^2\\).</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Hasil dari \\((2x - 5)^2\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(4x^2 - 25\\)",
+            "B": "\\(4x^2 + 25\\)",
+            "C": "\\(4x^2 - 20x + 25\\)",
+            "D": "\\(2x^2 - 20x + 25\\)"
+          },
+          "answer": "C",
+          "hint": "Di sini \\(a = 2x\\) dan \\(b = 5\\).",
+          "explanation": "\\((2x)^2 = 4x^2\\), \\(2 \\times 2x \\times 5 = 20x\\), dan \\(5^2 = 25\\), jadi \\(4x^2 - 20x + 25\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Hasil dari \\((5a + 3)(5a - 3)\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(25a^2 + 9\\)",
+            "B": "\\(25a^2 - 9\\)",
+            "C": "\\(5a^2 - 9\\)",
+            "D": "\\(25a^2 - 30a - 9\\)"
+          },
+          "answer": "B",
+          "hint": "Suku tengahnya \\(-15a\\) dan \\(+15a\\).",
+          "explanation": "Suku tengahnya saling menghabiskan, jadi tinggal \\((5a)^2 - 3^2 = 25a^2 - 9\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Lukisan persegi bersisi \\(x\\) cm diberi bingkai selebar 5&nbsp;cm. Luas bingkainya saja, dalam cm², adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(20x\\)",
+            "B": "\\(10x + 25\\)",
+            "C": "\\(10x + 100\\)",
+            "D": "\\(20x + 100\\)"
+          },
+          "answer": "D",
+          "hint": "Sisi luarnya \\(x + 10\\). Kurangi dengan luas lukisannya.",
+          "explanation": "\\((x + 10)^2 - x^2 = x^2 + 20x + 100 - x^2 = 20x + 100\\)."
         }
       ]
     },
     {
       "id": "faktorisasi-fpb-aljabar",
-      "title": "Faktorisasi Aljabar Dasar: Memfaktorkan Faktor Persekutuan (FPB)",
-      "kind": "artikel",
-      "duration": "2 menit",
+      "title": "Membagi dan Memfaktorkan",
+      "kind": "simulasi",
+      "duration": "11 menit",
+      "ringkas": "Empat balok panjang dan delapan kubus mau disusun rapi. Paling banyak berapa baris yang sama?",
+      "pola": "matematika",
+      "sampul": "gambar/balok-kayu.webp",
+      "skrip": "luas",
+      "lama": [
+        "pembagian-aljabar-sederhana"
+      ],
+      "soal": [
+        [
+          9
+        ]
+      ],
       "blocks": [
         {
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Susun menjadi baris yang sama"
+        },
+        {
+          "type": "image",
+          "src": "gambar/balok-kayu.webp",
+          "alt": "Mainan kayu di karpet: empat balok biru yang panjang dan delapan kubus jingga, di samping boneka beruang dan nampan kosong",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Ada 4 balok biru yang panjangnya \\(x\\) dan 8 kubus jingga. Semuanya disusun menjadi persegi panjang, dan isi setiap baris harus sama.</p>"
+        },
+        {
+          "type": "tebak",
+          "id": "baris",
+          "question": "<p>Paling banyak berapa baris?</p>",
+          "options": [
+            "2 baris",
+            "4 baris",
+            "8 baris",
+            "12 baris"
+          ],
+          "benar": 1,
+          "terbukti": "Empat baris, masing-masing berisi 1 balok dan 2 kubus. Dengan aljabar: \\(4x + 8 = 4(x + 2)\\).",
+          "meleset": "Setiap baris perlu balok, sedangkan baloknya hanya 4. Jadi paling banyak 4 baris, masing-masing 1 balok dan 2 kubus: \\(4x + 8 = 4(x + 2)\\)."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Cari baris terbanyak"
+        },
+        {
+          "type": "alat",
+          "nama": "susun",
+          "title": "Susun balok dan kubusnya",
+          "caption": "<p>Geser banyak barisnya sampai tidak ada yang tersisa.</p>",
+          "misi": [
+            {
+              "k": "satu",
+              "t": "Susun \\(6x + 3\\) dengan baris sebanyak mungkin"
+            },
+            {
+              "k": "dua",
+              "t": "Susun \\(4x + 10\\) dengan baris sebanyak mungkin"
+            },
+            {
+              "k": "tiga",
+              "t": "Susun \\(8x + 12\\). Dua baris sudah habis, tetapi masih bisa lebih banyak"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Dari luas kembali ke panjang dan lebar"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" role=\"img\" aria-label=\"Persegi panjang setinggi 2x terbagi dua: bagian selebar 3x luasnya 6x kuadrat, bagian selebar 5 luasnya 10x. Jadi 6x kuadrat + 10x = 2x kali 3x + 5\"><rect x=\"68\" y=\"32\" width=\"156\" height=\"98\" rx=\"4\" fill=\"var(--w-s)\" fill-opacity=\"0.2\" stroke=\"var(--w-s)\" stroke-width=\"2\"/><rect x=\"224\" y=\"32\" width=\"88\" height=\"98\" rx=\"4\" fill=\"var(--w-d)\" fill-opacity=\"0.2\" stroke=\"var(--w-d)\" stroke-width=\"2\"/><text x=\"146\" y=\"89\" font-size=\"24\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--ink)\">6<tspan font-style=\"italic\">x</tspan>²</text><text x=\"268\" y=\"89\" font-size=\"24\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--ink)\">10<tspan font-style=\"italic\">x</tspan></text><text x=\"146\" y=\"22\" font-size=\"19\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--ink)\">3<tspan font-style=\"italic\">x</tspan></text><text x=\"268\" y=\"22\" font-size=\"19\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--ink)\">5</text><text x=\"56\" y=\"88\" font-size=\"19\" font-weight=\"800\" text-anchor=\"end\" fill=\"var(--ink)\">2<tspan font-style=\"italic\">x</tspan></text><text x=\"180\" y=\"164\" font-size=\"21\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--ink)\"><tspan fill=\"var(--w-s)\">6<tspan font-style=\"italic\">x</tspan>²</tspan> + <tspan fill=\"var(--w-d)\">10<tspan font-style=\"italic\">x</tspan></tspan> = 2<tspan font-style=\"italic\">x</tspan>(3<tspan font-style=\"italic\">x</tspan> + 5)</text></svg>",
+          "caption": "Kedua bagian setinggi \\(2x\\), jadi \\(2x\\) bisa ditulis di luar kurung."
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Kebalikan dari mengalikan"
+        },
+        {
           "type": "callout",
-          "variant": "info",
-          "title": "Konsep Esensial",
-          "html": "<p>Kebalikan sifat distributif: mengubah penjumlahan aljabar menjadi perkalian faktor, contoh 6x^2 + 9x = 3x(2x + 3).</p>"
+          "variant": "definisi",
+          "title": "Memfaktorkan",
+          "html": "<p>Memfaktorkan berarti menulis bentuk aljabar sebagai perkalian: \\(ab + ac = a(b + c)\\).</p>\n<p>Keluarkan FPB angkanya. Keluarkan juga huruf yang ada di semua suku, dengan pangkat terkecil.</p>"
+        },
+        {
+          "type": "callout",
+          "variant": "rumus",
+          "title": "Membagi dengan satu suku",
+          "html": "\\[\\frac{ab + ac}{a} = b + c\\]\n<p>Setiap suku dibagi. Syaratnya \\(a\\) tidak boleh 0.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Angka dulu, lalu hurufnya",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Satu huruf",
+              "question": "<p>Faktorkan \\(10x^2 + 15x\\).</p>",
+              "steps": [
+                "<p>FPB dari 10 dan 15 adalah 5.</p>",
+                "<p>Kedua suku punya \\(x\\), jadi yang dikeluarkan \\(5x\\).</p>",
+                "<p>\\(10x^2 + 15x = 5x(2x + 3)\\)</p>"
+              ]
+            },
+            {
+              "judul": "Dua huruf",
+              "question": "<p>Faktorkan \\(18a^2b - 24ab^2\\).</p>",
+              "steps": [
+                "<p>FPB dari 18 dan 24 adalah [[6]].</p>",
+                "<p>Kedua suku punya \\(a\\) dan \\(b\\), jadi yang dikeluarkan \\(6ab\\).</p>",
+                "<p>\\(18a^2b : 6ab =\\) [[3]]\\(a\\)</p>",
+                "<p>\\(24ab^2 : 6ab =\\) [[4]]\\(b\\)</p>",
+                "<p>Kedua hasil bagi itu masuk ke dalam kurung, dengan tanda kurang di antaranya.</p>"
+              ]
+            },
+            {
+              "judul": "Giliranmu",
+              "question": "<p>Hasil \\((15y^2 + 20y) : 5y\\) adalah \\(3y\\) ditambah sebuah angka. Angka berapa?</p>",
+              "jawab": "4",
+              "keliru": [
+                {
+                  "jawab": "20",
+                  "html": "\\(20y\\) juga dibagi \\(5y\\)."
+                },
+                {
+                  "jawab": "15",
+                  "html": "Bagi, bukan dikurangi."
+                }
+              ],
+              "bahas": "\\(15y^2 : 5y = 3y\\) dan \\(20y : 5y = 4\\), jadi hasilnya \\(3y + 4\\)."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Semua suku ikut dibagi"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Hanya satu suku yang dibagi",
+              "salah": "\\(\\frac{6x + 9}{3} = 2x + 9\\)",
+              "benar": "\\(\\frac{6x + 9}{3} = 2x + 3\\)",
+              "html": "<p>Untuk \\(x = 1\\): \\(15 : 3 = 5\\), sedangkan \\(2 + 9 = 11\\).</p>"
+            },
+            {
+              "judul": "Suku yang habis dianggap 0",
+              "salah": "\\(7x^2 + 7x = 7x(x + 0)\\)",
+              "benar": "\\(7x^2 + 7x = 7x(x + 1)\\)",
+              "html": "<p>\\(7x : 7x = 1\\), jadi angka 1 tetap ditulis.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Bentuk faktor paling lengkap dari \\(14x^2 + 35x\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(7(2x^2 + 5x)\\)",
+            "B": "\\(x(14x + 35)\\)",
+            "C": "\\(7x(2x + 35)\\)",
+            "D": "\\(7x(2x + 5)\\)"
+          },
+          "answer": "D",
+          "hint": "Keluarkan FPB angkanya, lalu hurufnya.",
+          "explanation": "FPB dari 14 dan 35 adalah 7, dan kedua suku punya \\(x\\). \\(14x^2 : 7x = 2x\\) dan \\(35x : 7x = 5\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Hasil dari \\(\\frac{28m^2n}{4m}\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(7mn\\)",
+            "B": "\\(7m^2n\\)",
+            "C": "\\(24mn\\)",
+            "D": "\\(7n\\)"
+          },
+          "answer": "A",
+          "hint": "Bagi angkanya, lalu bagi hurufnya.",
+          "explanation": "\\(28 : 4 = 7\\) dan \\(m^2 : m = m\\), jadi \\(7mn\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Luas persegi panjang \\(6x^2 + 8x\\) cm² dan lebarnya \\(2x\\) cm. Panjangnya, dalam cm, adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(3x + 8\\)",
+            "B": "\\(3x + 4\\)",
+            "C": "\\(4x + 6\\)",
+            "D": "\\(3x^2 + 4x\\)"
+          },
+          "answer": "B",
+          "hint": "Panjang sama dengan luas dibagi lebar.",
+          "explanation": "\\(6x^2 : 2x = 3x\\) dan \\(8x : 2x = 4\\), jadi panjangnya \\(3x + 4\\) cm."
         }
       ]
     },
     {
       "id": "substitusi-nilai-aljabar",
-      "title": "Substitusi Nilai Numerik ke dalam Bentuk Aljabar",
-      "kind": "latihan",
-      "duration": "2 menit",
+      "title": "Mengganti Huruf dengan Angka",
+      "kind": "simulasi",
+      "duration": "10 menit",
+      "ringkas": "Sebuah bola bertuliskan negatif lima masuk ke mesin angka. Angka berapa yang keluar?",
+      "pola": "matematika",
+      "sampul": "gambar/mesin-angka.webp",
+      "skrip": "luas",
+      "soal": [
+        [
+          3,
+          13,
+          18,
+          20
+        ]
+      ],
       "blocks": [
         {
-          "type": "text",
-          "html": "<p>Bentuk 4s + 4, 4(s + 1), dan s + s + s + s + 4 menghasilkan nilai yang sama untuk setiap s. Bentuk-bentuk seperti ini disebut <b>setara</b> (ekuivalen).</p>"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Apa yang keluar dari mesin?"
+        },
+        {
+          "type": "image",
+          "src": "gambar/mesin-angka.webp",
+          "alt": "Mesin angka hijau dengan layar bertuliskan x kuadrat tambah 2x. Bola bertuliskan −5 ada di corongnya, dan bola bertanda tanya di nampan keluar",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
         },
         {
           "type": "text",
-          "html": "<p class=\"muted\"><small>Materi bab ini disusun berdasarkan Buku Siswa <i>Matematika untuk SMP/MTs Kelas VII</i> (Kemendikbudristek), Bab 4 Bentuk Aljabar.</small></p>"
+          "html": "<p>Mesin ini mengganti setiap \\(x\\) dengan angka di bola, lalu menghitungnya.</p>"
+        },
+        {
+          "type": "tebak",
+          "id": "mesin",
+          "question": "<p>Angka berapa yang keluar?</p>",
+          "options": [
+            "\\(-35\\)",
+            "\\(-15\\)",
+            "15",
+            "35"
+          ],
+          "benar": 2,
+          "terbukti": "\\((-5)^2 = 25\\) dan \\(2 \\times (-5) = -10\\). Jumlahnya \\(25 - 10 = 15\\).",
+          "meleset": "Hitung satu per satu. \\((-5)^2 = 25\\), karena negatif dikali negatif menjadi positif. \\(2 \\times (-5) = -10\\). Jumlahnya \\(25 - 10 = 15\\)."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Maju, lalu mundur"
+        },
+        {
+          "type": "alat",
+          "nama": "mesin",
+          "title": "Mesin angka",
+          "caption": "<p>Pilih mesin dan masukannya. Tebak keluarannya sebelum bolanya dimasukkan.</p>",
+          "misi": [
+            {
+              "k": "negatif",
+              "t": "Masukkan \\(-5\\) ke mesin \\(x^2 + 2x\\)"
+            },
+            {
+              "k": "kembar",
+              "t": "Cari dua bilangan yang sama-sama keluar sebagai 8 dari mesin \\(x^2 + 2x\\)"
+            },
+            {
+              "k": "balik",
+              "t": "Mesin \\(3x - 4\\) mengeluarkan 11. Bilangan apa yang masuk?"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Mundur berarti melawan setiap langkah"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 188\" role=\"img\" aria-label=\"Maju: x dikali 3.000 lalu ditambah 8.000 menjadi 29.000. Mundur: 29.000 dikurangi 8.000 menjadi 21.000, lalu dibagi 3.000 menjadi 7\"><rect x=\"18\" y=\"66\" width=\"64\" height=\"58\" rx=\"12\" fill=\"var(--muted)\" fill-opacity=\"0.08\" stroke=\"var(--muted)\" stroke-width=\"1.8\"/><text x=\"50\" y=\"90\" font-size=\"17\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--ink)\"><tspan font-style=\"italic\">x</tspan></text><text x=\"50\" y=\"114\" font-size=\"17\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--w-j)\">7</text><rect x=\"134\" y=\"66\" width=\"92\" height=\"58\" rx=\"12\" fill=\"var(--muted)\" fill-opacity=\"0.08\" stroke=\"var(--muted)\" stroke-width=\"1.8\"/><text x=\"180\" y=\"90\" font-size=\"17\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--ink)\">3.000<tspan font-style=\"italic\">x</tspan></text><text x=\"180\" y=\"114\" font-size=\"17\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--w-j)\">21.000</text><rect x=\"268\" y=\"66\" width=\"84\" height=\"58\" rx=\"12\" fill=\"var(--muted)\" fill-opacity=\"0.08\" stroke=\"var(--muted)\" stroke-width=\"1.8\"/><text x=\"310\" y=\"90\" font-size=\"17\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--ink)\">total</text><text x=\"310\" y=\"114\" font-size=\"17\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--w-j)\">29.000</text><path d=\"M58 58Q114 24 170 58\" fill=\"none\" stroke=\"var(--w-d)\" stroke-width=\"2.4\"/><path d=\"M170 58l-10 -6M170 58l-1 -12\" fill=\"none\" stroke=\"var(--w-d)\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><text x=\"114\" y=\"26\" font-size=\"17\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--w-d)\">× 3.000</text><path d=\"M192 58Q247 24 302 58\" fill=\"none\" stroke=\"var(--w-d)\" stroke-width=\"2.4\"/><path d=\"M302 58l-10 -6M302 58l-1 -12\" fill=\"none\" stroke=\"var(--w-d)\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><text x=\"247\" y=\"26\" font-size=\"17\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--w-d)\">+ 8.000</text><path d=\"M302 132Q247 166 192 132\" fill=\"none\" stroke=\"var(--w-j)\" stroke-width=\"2.4\"/><path d=\"M192 132l10 6M192 132l1 12\" fill=\"none\" stroke=\"var(--w-j)\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><text x=\"247\" y=\"176\" font-size=\"17\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--w-j)\">− 8.000</text><path d=\"M170 132Q114 166 58 132\" fill=\"none\" stroke=\"var(--w-j)\" stroke-width=\"2.4\"/><path d=\"M58 132l10 6M58 132l1 12\" fill=\"none\" stroke=\"var(--w-j)\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><text x=\"114\" y=\"176\" font-size=\"17\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--w-j)\">: 3.000</text></svg>",
+          "caption": "Ongkos kirim 8.000 rupiah ditambah 3.000 rupiah per kg. Totalnya 29.000 rupiah, jadi beratnya 7&nbsp;kg."
+        },
+        {
+          "type": "text",
+          "html": "<p>Untuk mundur, urutannya dibalik. Tambah dilawan kurang, kali dilawan bagi.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Pakai kurung waktu mengganti"
+        },
+        {
+          "type": "callout",
+          "variant": "definisi",
+          "title": "Substitusi",
+          "html": "<p>Substitusi berarti mengganti variabel dengan nilainya. Huruf yang sama diganti dengan bilangan yang sama.</p>\n<p>Beri kurung pada nilai negatif. Hitung pangkat dulu, lalu kali dan bagi, lalu tambah dan kurang.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Dari dua huruf sampai mundur",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Dua huruf",
+              "question": "<p>Berapa nilai \\(3a^2 - 2b\\) untuk \\(a = -2\\) dan \\(b = 5\\)?</p>",
+              "steps": [
+                "<p>Ganti hurufnya: \\(3 \\times (-2)^2 - 2 \\times 5\\).</p>",
+                "<p>Pangkat dulu: \\((-2)^2 = 4\\).</p>",
+                "<p>\\(3 \\times 4 - 2 \\times 5 = 12 - 10 = 2\\)</p>"
+              ]
+            },
+            {
+              "judul": "Tanpa mencari x dan y",
+              "question": "<p>Diketahui \\(x + 2y = 6\\). Berapa nilai \\(5x + 10y - 3\\)?</p>",
+              "steps": [
+                "<p>\\(5x + 10y\\) sama dengan [[5]] kali \\((x + 2y)\\).</p>",
+                "<p>Nilainya \\(5 \\times 6 =\\) [[30]].</p>",
+                "<p>Dikurangi 3 menjadi [[27]].</p>"
+              ]
+            },
+            {
+              "judul": "Giliranmu",
+              "question": "<p>Persegi panjang berukuran \\(3x + 1\\) cm kali \\(x + 2\\) cm. Kelilingnya 38&nbsp;cm. Berapa luasnya?</p>",
+              "jawab": "78",
+              "satuan": "cm²",
+              "keliru": [
+                {
+                  "jawab": "4",
+                  "html": "Itu nilai \\(x\\). Masukkan ke panjang dan lebarnya, lalu kalikan."
+                },
+                {
+                  "jawab": "19",
+                  "html": "Itu panjang ditambah lebar. Cari dulu nilai \\(x\\)."
+                }
+              ],
+              "bahas": "Kelilingnya \\(2(4x + 3) = 8x + 6\\). Mundur dari 38: \\(38 - 6 = 32\\), lalu \\(32 : 8 = 4\\). Jadi \\(x = 4\\), ukurannya 13&nbsp;cm kali 6&nbsp;cm, dan luasnya 78&nbsp;cm²."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Tanda negatif dan kurung"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Kuadrat bilangan negatif",
+              "salah": "\\((-3)^2 = -9\\)",
+              "benar": "\\((-3)^2 = 9\\)",
+              "html": "<p>Yang dikuadratkan \\(-3\\) seluruhnya, termasuk tandanya.</p>"
+            },
+            {
+              "judul": "Mengurangi hasil yang negatif",
+              "salah": "\\(10 - 2 \\times (-4) = 2\\)",
+              "benar": "\\(10 - 2 \\times (-4) = 18\\)",
+              "html": "<p>\\(2 \\times (-4) = -8\\), dan \\(10 - (-8) = 18\\).</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Nilai 3a − 2b untuk a = −4 dan b = −5 adalah ....",
+          "question": "<p>Nilai \\(5 - 3x\\) untuk \\(x = -2\\) adalah&nbsp;…</p>",
           "options": {
-            "A": "−22",
-            "B": "2",
-            "C": "−2",
-            "D": "22"
+            "A": "\\(-1\\)",
+            "B": "11",
+            "C": "\\(-4\\)",
+            "D": "4"
+          },
+          "answer": "B",
+          "hint": "Tulis dengan kurung: \\(5 - 3 \\times (-2)\\).",
+          "explanation": "\\(3 \\times (-2) = -6\\), jadi \\(5 - (-6) = 11\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Nilai \\(p^2 - 4p\\) untuk \\(p = -3\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(-21\\)",
+            "B": "\\(-3\\)",
+            "C": "21",
+            "D": "3"
           },
           "answer": "C",
-          "hint": "3(−4) − 2(−5).",
-          "explanation": "3(−4) − 2(−5) = −12 + 10 = −2."
+          "hint": "\\((-3)^2\\) bernilai positif.",
+          "explanation": "\\((-3)^2 = 9\\) dan \\(4 \\times (-3) = -12\\), jadi \\(9 - (-12) = 21\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Suhu Celsius diubah ke Fahrenheit dengan rumus \\(F = 1{,}8C + 32\\). Suhu 35&nbsp;°C sama dengan&nbsp;… °F</p>",
+          "options": {
+            "A": "95",
+            "B": "63",
+            "C": "68,8",
+            "D": "120,6"
+          },
+          "answer": "A",
+          "hint": "Kalikan dulu, baru tambahkan 32.",
+          "explanation": "\\(1{,}8 \\times 35 = 63\\), lalu \\(63 + 32 = 95\\). Sumber rumusnya <a href=\"https://en.wikipedia.org/wiki/Fahrenheit\">Wikipedia</a>."
         }
       ]
     },
     {
       "id": "pemodelan-matematis-aljabar",
-      "title": "Memodelkan Situasi Kehidupan Nyata Menjadi Bentuk Aljabar",
-      "kind": "latihan",
-      "duration": "2 menit",
+      "title": "Menyusun dari Cerita",
+      "kind": "simulasi",
+      "duration": "13 menit",
+      "ringkas": "Seorang pesulap menebak hasil hitunganmu sebelum kamu mulai. Bagaimana caranya?",
+      "pola": "matematika",
+      "sampul": "gambar/meja-sulap.webp",
+      "skrip": "luas",
+      "soal": [
+        [
+          6,
+          11,
+          12,
+          16,
+          17,
+          19
+        ]
+      ],
       "blocks": [
         {
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Isi amplopnya sudah ditulis"
+        },
+        {
+          "type": "image",
+          "src": "gambar/meja-sulap.webp",
+          "alt": "Meja sulap dengan topi, tongkat, bola kristal, enam kartu bertuliskan 3, 8, 11, 14, 17, dan 20, serta amplop bertanda tanya",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Pilih satu kartu dalam hati. Tambah 9, kalikan 2, kurangi 4, bagi 2, lalu kurangi dengan bilangan di kartumu.</p>"
+        },
+        {
+          "type": "tebak",
+          "id": "sulap",
+          "question": "<p>Angka apa yang tertulis di dalam amplop?</p>",
+          "options": [
+            "Tergantung kartunya",
+            "Selalu 5",
+            "Selalu 7",
+            "Selalu 14"
+          ],
+          "benar": 2,
+          "terbukti": "Sebut bilangannya \\(n\\). Hasilnya berturut-turut \\(n + 9\\), \\(2n + 18\\), \\(2n + 14\\), \\(n + 7\\), lalu tinggal 7. Huruf \\(n\\)-nya habis.",
+          "meleset": "Sebut bilangannya \\(n\\), supaya semua kartu dihitung sekaligus. Hasilnya berturut-turut \\(n + 9\\), \\(2n + 18\\), \\(2n + 14\\), \\(n + 7\\), lalu tinggal 7."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Bongkar triknya, lalu tulis sendiri"
+        },
+        {
+          "type": "alat",
+          "nama": "trik",
+          "title": "Trik tebak angka",
+          "caption": "<p>Kantong berisi bilangan rahasia. Jalankan triknya langkah demi langkah.</p>",
+          "misi": [
+            {
+              "k": "habis",
+              "t": "Jalankan sampai kantongnya pergi"
+            },
+            {
+              "k": "coba",
+              "t": "Ulangi sampai tiga bilangan awal yang berbeda"
+            },
+            {
+              "k": "ubah",
+              "t": "Ubah angka yang ditambahkan supaya hasilnya selalu 10"
+            }
+          ]
+        },
+        {
+          "type": "alat",
+          "nama": "kamus",
+          "title": "Dari kalimat ke bentuk aljabar",
+          "caption": "<p>Susun kartunya sesuai kalimat, lalu periksa.</p>",
+          "misi": [
+            {
+              "k": "kurang",
+              "t": "Selesaikan soal 1"
+            },
+            {
+              "k": "kurung",
+              "t": "Selesaikan soal 2. Bagian mana yang perlu kurung?"
+            },
+            {
+              "k": "umur",
+              "t": "Selesaikan soal 3"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Satu huruf cukup untuk dua orang"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 154\" role=\"img\" aria-label=\"Diagram balok umur 5 tahun lagi. Anak: d dan 5. Ayah: empat d dan 5. Jumlahnya 5d + 10\"><text x=\"8\" y=\"38\" font-size=\"17\" font-weight=\"800\" text-anchor=\"start\" fill=\"var(--ink)\">Anak</text><rect x=\"67\" y=\"10\" width=\"52\" height=\"42\" rx=\"7\" fill=\"var(--w-d)\" fill-opacity=\"0.24\" stroke=\"var(--w-d)\" stroke-width=\"2\"/><text x=\"93\" y=\"38\" font-size=\"20\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--ink)\"><tspan font-style=\"italic\">d</tspan></text><rect x=\"121\" y=\"10\" width=\"38\" height=\"42\" rx=\"7\" fill=\"var(--w-j)\" fill-opacity=\"0.3\" stroke=\"var(--w-j)\" stroke-width=\"2\"/><text x=\"140\" y=\"38\" font-size=\"20\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--ink)\">5</text><text x=\"8\" y=\"94\" font-size=\"17\" font-weight=\"800\" text-anchor=\"start\" fill=\"var(--ink)\">Ayah</text><rect x=\"67\" y=\"66\" width=\"52\" height=\"42\" rx=\"7\" fill=\"var(--w-d)\" fill-opacity=\"0.24\" stroke=\"var(--w-d)\" stroke-width=\"2\"/><text x=\"93\" y=\"94\" font-size=\"20\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--ink)\"><tspan font-style=\"italic\">d</tspan></text><rect x=\"121\" y=\"66\" width=\"52\" height=\"42\" rx=\"7\" fill=\"var(--w-d)\" fill-opacity=\"0.24\" stroke=\"var(--w-d)\" stroke-width=\"2\"/><text x=\"147\" y=\"94\" font-size=\"20\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--ink)\"><tspan font-style=\"italic\">d</tspan></text><rect x=\"175\" y=\"66\" width=\"52\" height=\"42\" rx=\"7\" fill=\"var(--w-d)\" fill-opacity=\"0.24\" stroke=\"var(--w-d)\" stroke-width=\"2\"/><text x=\"201\" y=\"94\" font-size=\"20\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--ink)\"><tspan font-style=\"italic\">d</tspan></text><rect x=\"229\" y=\"66\" width=\"52\" height=\"42\" rx=\"7\" fill=\"var(--w-d)\" fill-opacity=\"0.24\" stroke=\"var(--w-d)\" stroke-width=\"2\"/><text x=\"255\" y=\"94\" font-size=\"20\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--ink)\"><tspan font-style=\"italic\">d</tspan></text><rect x=\"283\" y=\"66\" width=\"38\" height=\"42\" rx=\"7\" fill=\"var(--w-j)\" fill-opacity=\"0.3\" stroke=\"var(--w-j)\" stroke-width=\"2\"/><text x=\"302\" y=\"94\" font-size=\"20\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--ink)\">5</text><text x=\"180\" y=\"140\" font-size=\"20\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--ink)\">(<tspan font-style=\"italic\">d</tspan> + 5) + (4<tspan font-style=\"italic\">d</tspan> + 5) = <tspan fill=\"var(--w-d)\">5<tspan font-style=\"italic\">d</tspan></tspan> + <tspan fill=\"var(--w-j)\">10</tspan></text></svg>",
+          "caption": "Umur anak \\(d\\) tahun dan umur ayahnya 4 kali lipat. Lima tahun lagi, keduanya bertambah 5."
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Kalimat dan bentuknya"
+        },
+        {
+          "type": "callout",
+          "variant": "definisi",
+          "title": "Membuat permisalan",
+          "html": "<p>Pilih satu huruf untuk satu bilangan yang belum diketahui. Tulis bilangan lain dengan huruf itu, lalu gabungkan sesuai cerita.</p>"
+        },
+        {
+          "type": "text",
+          "html": "<table><thead><tr><th>Kalimat</th><th>Bentuk aljabar</th></tr></thead><tbody><tr><td>6 lebihnya dari \\(n\\)</td><td>\\(n + 6\\)</td></tr><tr><td>6 kurangnya dari \\(n\\)</td><td>\\(n - 6\\)</td></tr><tr><td>setengah dari \\(n\\)</td><td>\\(\\frac{n}{2}\\)</td></tr><tr><td>dua kali \\(n\\), lalu ditambah 6</td><td>\\(2n + 6\\)</td></tr><tr><td>dua kali jumlah \\(n\\) dan 6</td><td>\\(2(n + 6)\\)</td></tr></tbody></table>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Belanja, parkir, dan bilangan",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Yang lebih murah",
+              "question": "<p>Harga satu pulpen \\(p\\) rupiah. Satu penggaris 2.000 rupiah lebih murah. Berapa harga 3 pulpen dan 2 penggaris?</p>",
+              "steps": [
+                "<p>Harga satu penggaris \\(p - 2.000\\).</p>",
+                "<p>Semuanya \\(3p + 2(p - 2.000)\\).</p>",
+                "<p>\\(3p + 2p - 4.000 = 5p - 4.000\\)</p>"
+              ]
+            },
+            {
+              "judul": "Dua motor di tempat parkir",
+              "question": "<p>Tarif parkir 2.000 rupiah ditambah 1.000 rupiah setiap jam. Motor A parkir \\(t\\) jam dan motor B 3 jam lebih lama. Berapa biaya keduanya?</p>",
+              "steps": [
+                "<p>Motor A: \\(1.000t + 2.000\\)</p>",
+                "<p>Motor B: \\(1.000(t + 3) + 2.000\\), yaitu \\(1.000t\\) ditambah [[5.000]].</p>",
+                "<p>Suku \\(t\\) keduanya digabung menjadi [[2.000]]\\(t\\).</p>",
+                "<p>Angkanya digabung menjadi [[7.000]].</p>"
+              ]
+            },
+            {
+              "judul": "Giliranmu",
+              "question": "<p>Tiga bilangan bulat berurutan jumlahnya 72. Berapa bilangan yang terkecil?</p>",
+              "jawab": "23",
+              "keliru": [
+                {
+                  "jawab": "24",
+                  "html": "Itu bilangan yang di tengah."
+                },
+                {
+                  "jawab": "25",
+                  "html": "Itu bilangan yang terbesar."
+                }
+              ],
+              "bahas": "Sebut yang terkecil \\(n\\). Jumlahnya \\(n + (n + 1) + (n + 2) = 3n + 3\\). Mundur dari 72: \\(72 - 3 = 69\\), lalu \\(69 : 3 = 23\\)."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Urutan kata dan pilihan huruf"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Urutan pengurangan terbalik",
+              "salah": "4 kurangnya dari \\(n\\) ditulis \\(4 - n\\)",
+              "benar": "4 kurangnya dari \\(n\\) ditulis \\(n - 4\\)",
+              "html": "<p>Mulai dari \\(n\\), lalu kurangi 4.</p>"
+            },
+            {
+              "judul": "Satu huruf untuk dua bilangan",
+              "salah": "Harga buku \\(x\\), harga pensil juga \\(x\\), jadi totalnya \\(2x\\)",
+              "benar": "Harga buku \\(x\\), harga pensil \\(y\\), jadi totalnya \\(x + y\\)",
+              "html": "<p>Huruf yang sama berarti bilangan yang sama.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
           "type": "check",
-          "question": "Harga sebuah pulpen p rupiah dan sebuah buku Rp3.000,00 lebih mahal daripada pulpen. Harga 2 pulpen dan 3 buku adalah ....",
+          "question": "<p>\"7 lebihnya dari sepertiga \\(y\\)\" ditulis&nbsp;…</p>",
           "options": {
-            "A": "5p + 3.000",
-            "B": "2p + 3p + 3.000",
-            "C": "6p + 9.000",
-            "D": "5p + 9.000"
+            "A": "\\(\\frac{y + 7}{3}\\)",
+            "B": "\\(3y + 7\\)",
+            "C": "\\(\\frac{7y}{3}\\)",
+            "D": "\\(\\frac{y}{3} + 7\\)"
           },
           "answer": "D",
-          "hint": "Harga buku = p + 3.000. Jangan lupa mengalikan kurung dengan 3.",
-          "explanation": "2p + 3(p + 3.000) = 2p + 3p + 9.000 = 5p + 9.000."
+          "hint": "Cari sepertiganya dulu, baru ditambah 7.",
+          "explanation": "Sepertiga \\(y\\) adalah \\(\\frac{y}{3}\\). Tujuh lebihnya menjadi \\(\\frac{y}{3} + 7\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Kakak punya \\(k\\) stiker. Adik punya 8 stiker lebih sedikit. Kakak memberi adik 3 stiker. Stiker adik sekarang adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(k - 11\\)",
+            "B": "\\(k - 5\\)",
+            "C": "\\(k - 3\\)",
+            "D": "\\(k + 11\\)"
+          },
+          "answer": "B",
+          "hint": "Tulis dulu stiker adik sebelum diberi.",
+          "explanation": "Semula adik punya \\(k - 8\\). Setelah ditambah 3 menjadi \\(k - 8 + 3 = k - 5\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Lebar lapangan \\(w\\) m. Panjangnya 3&nbsp;m kurang dari dua kali lebarnya. Keliling lapangan, dalam m, adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(3w - 3\\)",
+            "B": "\\(6w - 3\\)",
+            "C": "\\(6w - 6\\)",
+            "D": "\\(2w^2 - 3w\\)"
+          },
+          "answer": "C",
+          "hint": "Panjangnya \\(2w - 3\\). Keliling memakai dua panjang dan dua lebar.",
+          "explanation": "\\(2(w + 2w - 3) = 2(3w - 3) = 6w - 6\\)."
         }
       ]
     },
     {
       "id": "ringkasan-peta-konsep",
-      "title": "Rangkuman Bab & Uji Kemahiran Mandiri",
+      "title": "Rangkuman dan Latihan Campuran",
       "kind": "latihan",
-      "duration": "3 menit",
+      "duration": "6 menit",
+      "ringkas": "Suku sejenis, kurung, faktor, substitusi, dan model dari cerita dalam satu lembar.",
+      "pola": "rangkuman",
       "blocks": [
         {
-          "type": "example",
-          "title": "Contoh Soal Evaluasi",
-          "question": "<p>Jabarkan dan sederhanakan bentuk aljabar berikut: \\((2x - 3)(3x + 5) - 4x(x - 2)\\)!</p>",
-          "steps": [
-            "Gunakan metode FOIL pada perkalian dua suku: (2x - 3)(3x + 5) = 2x(3x) + 2x(5) - 3(3x) - 3(5) = 6x² + 10x - 9x - 15 = 6x² + x - 15.",
-            "Distribusikan pengali pada suku kedua: -4x(x - 2) = -4x² + 8x.",
-            "Gabungkan seluruh suku: (6x² + x - 15) + (-4x² + 8x) = (6x² - 4x²) + (x + 8x) - 15.",
-            "Sederhanakan suku-suku sejenis: 2x² + 9x - 15."
-          ],
-          "answer": "Bentuk sederhana aljabar tersebut adalah 2x² + 9x - 15."
+          "type": "bagian",
+          "nama": "Peta konsep",
+          "ikon": "percabangan",
+          "judul": "Lihat dulu apa yang diminta"
         },
         {
-          "type": "text",
-          "html": "<p>Setelah menyelesaikan semua pelajaran di bab ini, uji pemahamanmu dengan kuis bab di bawah ini.</p>"
+          "type": "alur",
+          "title": "Memilih cara",
+          "items": [
+            {
+              "html": "Beri huruf untuk bilangan yang belum diketahui"
+            },
+            {
+              "html": "Tulis bentuk aljabarnya, lengkap dengan kurungnya"
+            },
+            {
+              "html": "Kalikan ke dalam kurung, lalu gabungkan suku sejenis"
+            },
+            {
+              "html": "Apa yang diminta?",
+              "penting": true
+            }
+          ],
+          "cabang": [
+            "Bentuk sederhana: selesai kalau tidak ada lagi suku yang sejenis",
+            "Bentuk perkalian: keluarkan FPB angka dan hurufnya",
+            "Nilainya: ganti hurufnya dengan angka, pakai kurung"
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Lembar rangkuman",
+          "ikon": "daftar",
+          "judul": "Satu halaman untuk dicetak",
+          "utama": true
         },
         {
           "type": "cheatsheet",
-          "isMega": false,
-          "title": "Cheat Sheet: Aljabar Dasar & Penyederhanaan Suku",
-          "subtitle": "Rangkuman koefisien, variabel, konstanta, suku sejenis, dan sifat distributif perkalian aljabar.",
-          "html": "\n<div class=\"cs-grid\">\n  <div class=\"cs-box\">\n    <h4>1. Unsur Aljabar & Suku Sejenis</h4>\n    <p>Pada bentuk \\(3x^2 - 5x + 7\\):</p>\n    <ul>\n      <li><b>Variabel:</b> \\(x\\)</li>\n      <li><b>Koefisien:</b> \\(3\\) untuk \\(x^2\\), \\(-5\\) untuk \\(x\\)</li>\n      <li><b>Konstanta:</b> \\(7\\)</li>\n      <li><b>Suku Sejenis:</b> Suku dengan variabel dan pangkat yang persis sama (hanya suku sejenis yang bisa dijumlahkan!).</li>\n    </ul>\n  </div>\n  <div class=\"cs-box\">\n    <h4>2. Perkalian Distributif Aljabar</h4>\n    \\[ a(b + c) = ab + ac \\]\n    \\[ (a + b)(c + d) = ac + ad + bc + bd \\]\n    \\[ (a + b)^2 = a^2 + 2ab + b^2 \\]\n    \\[ (a - b)^2 = a^2 - 2ab + b^2 \\]\n    \\[ (a + b)(a - b) = a^2 - b^2 \\quad (\\text{selisih dua kuadrat}) \\]\n  </div>\n</div>\n"
+          "badge": "Lembar rangkuman",
+          "title": "Rangkuman Bentuk Aljabar",
+          "subtitle": "Semua yang perlu diingat dari bab ini dalam satu lembar.",
+          "html": "<div class=\"cs-grid\">\n<div class=\"cs-box\"><h4>Unsur</h4><p>Pada \\(6x^2 - 9x + 4\\): koefisiennya 6 dan \\(-9\\), variabelnya \\(x\\), konstantanya 4, dan derajatnya 2.</p></div>\n<div class=\"cs-box\"><h4>Pola</h4><p>Aturan ke-\\(n\\) adalah tambahan kali \\(n\\), ditambah sisa. Sisa sama dengan pola pertama dikurangi tambahannya.</p></div>\n<div class=\"cs-box\"><h4>Suku sejenis</h4><p>Huruf dan pangkatnya sama. Koefisiennya dijumlahkan, hurufnya tetap: \\(3x + 5x = 8x\\).</p></div>\n<div class=\"cs-box\"><h4>Tanda kurang di depan kurung</h4>\\[-(a - b) = -a + b\\]</div>\n<div class=\"cs-box\"><h4>Mengalikan</h4>\\[a(b + c) = ab + ac\\]\n<p>\\((a + b)(c + d)\\) punya empat hasil kali: \\(ac + ad + bc + bd\\).</p></div>\n<div class=\"cs-box\"><h4>Kuadrat</h4>\\[(a + b)^2 = a^2 + 2ab + b^2\\]\n\\[(a - b)^2 = a^2 - 2ab + b^2\\]</div>\n<div class=\"cs-box\"><h4>Selisih kuadrat</h4>\\[(a + b)(a - b) = a^2 - b^2\\]</div>\n<div class=\"cs-box\"><h4>Membagi dan memfaktorkan</h4><p>Setiap suku dibagi, dan pembaginya bukan 0. Keluarkan FPB angka dan huruf yang ada di semua suku.</p></div>\n<div class=\"cs-box\"><h4>Substitusi</h4><p>Ganti hurufnya, beri kurung pada nilai negatif. Pangkat dulu, lalu kali dan bagi, lalu tambah dan kurang.</p></div>\n</div>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Cari yang pernah kamu lakukan"
+        },
+        {
+          "type": "text",
+          "html": "<table><thead><tr><th>Salah</th><th>Benar</th></tr></thead><tbody><tr><td>\\(3x + 4 = 7x\\)</td><td>\\(3x + 4\\) sudah paling sederhana</td></tr><tr><td>\\(4x\\) dan \\(4x^2\\) sejenis</td><td>Pangkatnya berbeda</td></tr><tr><td>\\(4(x + 7) = 4x + 7\\)</td><td>\\(4(x + 7) = 4x + 28\\)</td></tr><tr><td>\\(5a - (2a - 1) = 3a - 1\\)</td><td>\\(5a - (2a - 1) = 3a + 1\\)</td></tr><tr><td>\\((x + 4)^2 = x^2 + 16\\)</td><td>\\((x + 4)^2 = x^2 + 8x + 16\\)</td></tr><tr><td>\\((-3)^2 = -9\\)</td><td>\\((-3)^2 = 9\\)</td></tr><tr><td>4 kurangnya dari \\(n\\): \\(4 - n\\)</td><td>4 kurangnya dari \\(n\\): \\(n - 4\\)</td></tr></tbody></table>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Latihan campuran",
+          "ikon": "papan-cek",
+          "judul": "Caranya tidak diberi tahu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Kertas berukuran \\(x + 4\\) cm kali \\(2x - 1\\) cm dilubangi berbentuk persegi bersisi \\(x\\) cm. Luas kertas yang tersisa, dalam cm², adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(x^2 + 7x - 4\\)",
+            "B": "\\(3x^2 + 7x - 4\\)",
+            "C": "\\(x^2 + 9x - 4\\)",
+            "D": "\\(x^2 - 4\\)"
+          },
+          "answer": "A",
+          "hint": "Hitung luas kertas utuhnya dulu, lalu kurangi luas lubangnya.",
+          "explanation": "Kertas utuhnya \\(2x^2 - x + 8x - 4 = 2x^2 + 7x - 4\\). Dikurangi \\(x^2\\) menjadi \\(x^2 + 7x - 4\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Jumlah tiga bilangan ganjil berurutan selalu habis dibagi&nbsp;…</p>",
+          "options": {
+            "A": "2",
+            "B": "6",
+            "C": "3",
+            "D": "9"
+          },
+          "answer": "C",
+          "hint": "Sebut yang terkecil \\(n\\). Bilangan ganjil berikutnya \\(n + 2\\).",
+          "explanation": "\\(n + (n + 2) + (n + 4) = 3n + 6 = 3(n + 2)\\), jadi selalu habis dibagi 3. Contohnya \\(1 + 3 + 5 = 9\\) dan \\(3 + 5 + 7 = 15\\). Bilangan 15 tidak habis dibagi 2, 6, atau 9."
+        },
+        {
+          "type": "check",
+          "question": "<p>Harga sepatu \\(p\\) rupiah dipotong 20%, lalu ditambah ongkos kirim Rp15.000. Untuk \\(p = 250.000\\), yang dibayar adalah&nbsp;…</p>",
+          "options": {
+            "A": "Rp235.000",
+            "B": "Rp215.000",
+            "C": "Rp265.000",
+            "D": "Rp65.000"
+          },
+          "answer": "B",
+          "hint": "Setelah dipotong 20%, harga sepatunya tinggal 80%.",
+          "explanation": "Yang dibayar \\(0{,}8p + 15.000\\). Untuk \\(p = 250.000\\): \\(200.000 + 15.000 = 215.000\\) rupiah."
         },
         {
           "type": "kuis",
-          "text": "20 soal tentang unsur bentuk aljabar, nilai bentuk aljabar, operasi, bentuk faktor, dan pemodelan. Setiap soal dilengkapi pembahasan."
+          "text": "20 soal tentang bentuk aljabar, dari membaca unsurnya sampai menyusun model dari cerita. Setiap soal dilengkapi pembahasan."
         }
       ]
     }

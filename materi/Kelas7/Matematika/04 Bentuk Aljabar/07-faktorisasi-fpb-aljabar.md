@@ -64,7 +64,9 @@ Faktorkan $10x^2 + 15x$.
 Faktorkan $18a^2b - 24ab^2$.
 1. FPB dari 18 dan 24 adalah [[6]].
 2. Kedua suku punya $a$ dan $b$, jadi yang dikeluarkan $6ab$.
-3. Isi kurungnya [[3]]$a -$ [[4]]$b$.
+3. $18a^2b : 6ab =$ [[3]]$a$
+4. $24ab^2 : 6ab =$ [[4]]$b$
+5. Kedua hasil bagi itu masuk ke dalam kurung, dengan tanda kurang di antaranya.
 ### Giliranmu
 Hasil $(15y^2 + 20y) : 5y$ adalah $3y$ ditambah sebuah angka. Angka berapa?
 jawab: 4

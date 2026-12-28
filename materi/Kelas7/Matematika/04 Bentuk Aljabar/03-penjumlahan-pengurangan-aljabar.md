@@ -52,8 +52,10 @@ Kalau koefisiennya pecahan, samakan dulu penyebutnya.
 :::
 
 :::svg gambar/pecahan-x.svg
-$\frac{x}{2} + \frac{x}{5} = \frac{5x}{10} + \frac{2x}{10} = \frac{7x}{10}$
+Setengah $x$ ada 5 bagian dan seperlima $x$ ada 2 bagian. Jumlahnya 7 dari 10 bagian.
 :::
+
+$$\frac{x}{2} + \frac{x}{5} = \frac{5x}{10} + \frac{2x}{10} = \frac{7x}{10}$$
 
 ## Contoh bertahap | Dari keliling ke sisi yang hilang
 
@@ -71,7 +73,7 @@ Berapa keliling layang-layang di atas?
 Keliling sebuah segitiga $9x + 4$. Dua sisinya $3x + 1$ dan $4x - 2$. Berapa sisi yang ketiga?
 1. Jumlah kedua sisi itu [[7]]$x - 1$.
 2. Sisi ketiga $(9x + 4) - (7x - 1) = 9x + 4 - 7x + 1$.
-3. Hasilnya [[2]]$x +$ [[5]].
+3. Hasilnya [[2]]$x + {}$ [[5]].
 ### Giliranmu
 Hasil $(8k + 3) - (5k - 9)$ adalah $3k$ ditambah sebuah angka. Angka berapa?
 jawab: 12
