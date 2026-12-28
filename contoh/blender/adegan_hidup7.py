@@ -269,10 +269,10 @@ def _ameba(b=1, badan='#e3ecc9'):
         lebur(bentuk(1), _bening7('kulit ameba', badan, .30, .08, 1), .06, 14, 'ameba'); lebur(bentuk(.66), _bening7('isi ameba', '#b9c472', .36, .6, 0), .06, 10, 'isi ameba')
         bola(.40, (-.45, -.10, .15), mat('inti ameba', '#9c4a86', .45, sss=.2), (1, .8, .9), 32); bola(.10, (-.40, -.40, .18), mat('anak inti', '#5f2a5c', .5), seg=18); bola(.28, (-1.55, -.12, .15), mat('vakuola denyut', '#f3fbff', .10, lapis=1), seg=32)
         for x, z, r in ((.55, -.35, .30), (1.45, .55, .24), (.35, .75, .20), (-.75, -.85, .20)): bola(r, (x, -.10, z), _bening7('vakuola ameba', '#fbfae2', .50), seg=28); [bola(r * .42, (x + r * .4 * cos(q), -.14, z + r * .4 * sin(q)), mat('ganggang dicerna', '#4f9434', .5), seg=16) for q in (.4, 2.6, 4.6)]
-        T = []
+        T = []; jp = lambda v, m: max(-m, min(m, v))   # butirnya tidak keluar dari badan
         while len(T) < 520:
-            P, r, e = a.choice(K); t = a.random() * (len(P) - 1); i = min(int(t), len(P) - 2); u = t - i; x = P[i][0] + (P[i + 1][0] - P[i][0]) * u; z = P[i][1] + (P[i + 1][1] - P[i][1]) * u; T.append((x + a.gauss(0, r * .32), a.uniform(-.28, .05), z + a.gauss(0, r * .32), a.uniform(.016, .040)))
-        T += [(1.2 * a.gauss(0, .55), a.uniform(-.42, .1), .8 * a.gauss(0, .5), a.uniform(.018, .042)) for _ in range(260)]; _butiran(T, mat('butir ameba', '#7f8440', .6), 'butir ameba', 1)
+            P, r, e = a.choice(K); t = a.random() * (len(P) - 1); i = min(int(t), len(P) - 2); u = t - i; x = P[i][0] + (P[i + 1][0] - P[i][0]) * u; z = P[i][1] + (P[i + 1][1] - P[i][1]) * u; T.append((x + jp(a.gauss(0, r * .32), r * .62), a.uniform(-.28, .05), z + jp(a.gauss(0, r * .32), r * .62), a.uniform(.016, .040)))
+        T += [(jp(1.2 * a.gauss(0, .55), 1.35), a.uniform(-.42, .1), jp(.8 * a.gauss(0, .5), .62), a.uniform(.018, .042)) for _ in range(260)]; _butiran(T, mat('butir ameba', '#7f8440', .6), 'butir ameba', 1)
     return g.isi
 def _euglena(L=2.6, b=1):
     """Euglena sepanjang L di sumbu x, kepalanya di +x: hijau, berbintik mata merah, dan berbulu cambuk."""
