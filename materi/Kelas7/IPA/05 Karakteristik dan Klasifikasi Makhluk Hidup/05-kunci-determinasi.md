@@ -30,7 +30,7 @@ meleset: Sekitar 20. Dibelah dua sebanyak 20 kali, satu juta tinggal satu. Coba 
 ## Simulasi | Belah dua, lalu belah lagi
 
 :::alat belah Enam belas kumbang
-Satu kumbang sudah dipilih diam-diam. Temukan dengan bertanya, atau tunjuk langsung.
+Temukan kumbang yang dipilih komputer dengan pertanyaan sesedikit mungkin.
 misi: empat | Temukan dengan empat pertanyaan
 misi: tunjuk | Temukan tanpa bertanya sama sekali
 misi: campur | Temukan dengan dua pertanyaan dan satu kali menunjuk

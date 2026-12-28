@@ -10,7 +10,7 @@ skrip: mikro
 
 ![Isi setetes air kolam: Paramecium, Amoeba, Euglena, ganggang seperti benang hijau, diatom, dan bakteri yang sangat kecil](gambar/tetes-kolam.webp)
 
-Di mata, setetes air kolam tampak jernih. Di bawah mikroskop, semua penghuninya bersel satu atau berupa untaian sel yang sederhana.
+Di mata, setetes air kolam tampak jernih. Mikroskop memperlihatkan penghuninya. Di gambar ini, semuanya bersel satu atau berupa untaian sel.
 
 :::tanya
 Apa yang membedakan penghuni-penghuni kecil ini?
