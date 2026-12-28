@@ -108,7 +108,7 @@ Yang bukan benda, misalnya garis bilangan atau grafik garis, tidak perlu dipaksa
 - **Adegan berlatar tembus:** kembalikan `dict(tembus=True)`, dan pakai `kamera_datar(lebar, miring)` supaya ukurannya sama di seluruh gambar. Satu satuan Blender = 10 satuan SVG. Bayangan benda yang bergerak digambar kode.
 - Skala tetap jujur: bandingan panjang yang dibaca siswa harus benar. Kalau bendanya diperbesar supaya terlihat, tulis di komentar kodenya.
 
-Setiap gambar didaftarkan di [`blender/daftar-render.json`](blender/daftar-render.json): `berkas`, `adegan`, `ukuran` akhir, `sampel`, dan `jadi`. Di cloud cukup pratinjaunya, dan yang jadi dirender di laptop:
+Setiap gambar didaftarkan di [`blender/daftar-render.json`](blender/daftar-render.json) (untuk SMA di `daftar-render-sma.json`, supaya kedua branch tidak bentrok): `berkas`, `adegan`, `ukuran` akhir, `sampel`, dan `jadi`. Di cloud cukup pratinjaunya, dan yang jadi dirender di laptop:
 
 ```bash
 python3 blender/render_akhir.py --pratinjau gaya_nol   # cloud: setengah ukuran, 32 sampel

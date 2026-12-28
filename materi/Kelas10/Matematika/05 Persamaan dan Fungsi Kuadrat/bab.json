@@ -1,733 +1,2628 @@
 {
   "title": "Persamaan dan Fungsi Kuadrat",
-  "summary": "Menyelesaikan persamaan kuadrat dengan faktorisasi, kuadrat sempurna, dan rumus abc; diskriminan; grafik dan karakteristik fungsi kuadrat; serta masalah nilai maksimum dan minimum.",
+  "summary": "Menyelesaikan persamaan kuadrat, membaca parabola dari rumusnya, dan mencari nilai terbesar atau terkecil dalam masalah sehari-hari.",
   "status": "lengkap",
+  "versi": 2,
   "lessons": [
     {
       "id": "definisi-persamaan-kuadrat",
-      "title": "Bentuk Umum Persamaan Kuadrat ax^2 + bx + c = 0 (a ≠ 0)",
-      "kind": "artikel",
-      "duration": "5 menit",
+      "title": "Persamaan yang Punya Kuadrat",
+      "kind": "simulasi",
+      "duration": "13 menit",
+      "ringkas": "Luasnya sudah ditentukan, panjang sisinya belum. Persamaan seperti ini bisa punya dua jawaban.",
+      "pola": "matematika",
+      "sampul": "gambar/kolam.webp",
+      "skrip": "kuadrat",
+      "soal": [
+        [
+          2,
+          6
+        ]
+      ],
       "blocks": [
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Ukuran Kebun dari Luasnya",
-          "html": "<p>Pak Rahmat ingin membuat kebun sayur persegi panjang seluas 40 m² dengan panjang 3 m lebih dari lebarnya. Jika lebarnya x meter, maka \\(x(x + 3) = 40\\), atau \\(x^2 + 3x - 40 = 0\\). Persamaan yang memuat \\(x^2\\) seperti ini muncul setiap kali luas, gerak jatuh, atau untung rugi bergantung pada kuadrat suatu besaran.</p>"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Berapa lebar kolam ini?"
+        },
+        {
+          "type": "image",
+          "src": "gambar/kolam.webp",
+          "alt": "Kolam ikan persegi panjang di taman, dengan ikan koi dan teratai",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
         },
         {
           "type": "text",
-          "html": "<p><b>Persamaan kuadrat</b> dalam x adalah persamaan yang dapat ditulis dalam bentuk umum</p>\\[ax^2 + bx + c = 0, \\qquad a \\ne 0.\\]<p>Syarat \\(a \\ne 0\\) penting: jika \\(a = 0\\), suku \\(x^2\\) hilang dan persamaannya linear. Nilai x yang membuat persamaan bernilai benar disebut <b>akar</b> atau penyelesaian. Persamaan kuadrat paling banyak mempunyai dua akar real.</p><p>Menurut koefisiennya, ada tiga bentuk:</p><ul><li><b>lengkap</b>: a, b, c semuanya tidak nol, misalnya \\(x^2 + 3x - 40 = 0\\);</li><li><b>murni</b>: \\(b = 0\\), misalnya \\(3x^2 - 12 = 0\\), diselesaikan dengan menarik akar: \\(x^2 = 4\\), \\(x = \\pm 2\\);</li><li><b>tidak lengkap</b>: \\(c = 0\\), misalnya \\(x^2 - 5x = 0\\), diselesaikan dengan memfaktorkan x: \\(x(x - 5) = 0\\).</li></ul>"
+          "html": "<p>Sebuah kolam ikan dirancang 3&nbsp;m lebih panjang daripada lebarnya. Luasnya harus tepat 28&nbsp;m².</p>"
+        },
+        {
+          "type": "tebak",
+          "id": "lebar-kolam",
+          "question": "<p>Kalau lebarnya \\(x\\) meter, persamaan mana yang menggambarkan kolam itu?</p>",
+          "options": [
+            "\\(x + 3 = 28\\)",
+            "\\(x(x + 3) = 28\\)",
+            "\\(2x + 3 = 28\\)"
+          ],
+          "benar": 1,
+          "terbukti": "Luas adalah lebar dikali panjang, dan panjangnya \\(x + 3\\).",
+          "meleset": "Luas adalah lebar dikali panjang. Panjangnya \\(x + 3\\), jadi persamaannya \\(x(x + 3) = 28\\)."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Ubah lebarnya, lihat luasnya"
+        },
+        {
+          "type": "alat",
+          "nama": "kolam",
+          "title": "Rancang kolamnya",
+          "caption": "<p>Panjangnya selalu 3&nbsp;m lebih dari lebarnya.</p>",
+          "misi": [
+            {
+              "k": "sepuluh",
+              "t": "Buat kolam seluas 10&nbsp;m²"
+            },
+            {
+              "k": "duadelapan",
+              "t": "Buat kolam seluas 28&nbsp;m²"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Lebar 4&nbsp;m memenuhi, karena \\(4 \\times 7 = 28\\). Ada satu bilangan lagi yang memenuhi hitungannya, yaitu \\(-7\\), karena \\(-7 \\times (-4) = 28\\). Kolam tidak mungkin selebar \\(-7\\) m, jadi jawaban itu dibuang.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Ada x yang dikali x"
+        },
+        {
+          "type": "text",
+          "html": "<p>Buka kurungnya, lalu pindahkan semua ke satu ruas.</p>\n\\[x(x + 3) = 28\\]\n\\[x^2 + 3x - 28 = 0\\]\n<p>Suku \\(x^2\\) muncul karena \\(x\\) dikalikan dengan dirinya sendiri. Di persamaan linear, \\(x\\) hanya dikalikan dengan bilangan.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Bentuk umumnya"
         },
         {
           "type": "callout",
-          "variant": "definisi",
-          "title": "Definisi Konseptual: Persamaan Kuadrat dan Akarnya",
-          "html": "<p>Persamaan kuadrat adalah persamaan \\(ax^2 + bx + c = 0\\) dengan a, b, c bilangan real dan \\(a \\ne 0\\). Bilangan \\(r\\) disebut akar jika \\(ar^2 + br + c = 0\\).</p>"
+          "variant": "rumus",
+          "title": "Persamaan kuadrat",
+          "html": "\\[ax^2 + bx + c = 0, \\quad a \\neq 0\\]\n<p>Nilai \\(x\\) yang membuat persamaannya benar disebut <b>akar</b> atau penyelesaian.</p>"
         },
         {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Pada kebun Pak Rahmat, periksa apakah \\(x = 5\\) dan \\(x = -8\\) akar \\(x^2 + 3x - 40 = 0\\). Berapa ukuran kebunnya?</p>",
-          "steps": [
-            "\\(x = 5\\): \\(25 + 15 - 40 = 0\\). Benar, jadi 5 akar.",
-            "\\(x = -8\\): \\(64 - 24 - 40 = 0\\). Benar, jadi −8 juga akar.",
-            "Lebar kebun tidak mungkin negatif, jadi lebarnya 5 m dan panjangnya 8 m. Periksa: \\(5 \\times 8 = 40\\)."
-          ],
-          "answer": "Lebar 5 m dan panjang 8 m (akar −8 tidak dipakai)"
+          "type": "text",
+          "html": "<p>Nilai \\(b\\) dan \\(c\\) boleh nol. Yang tidak boleh nol hanya \\(a\\), karena tanpa \\(x^2\\) persamaannya menjadi linear.</p>"
+        },
+        {
+          "type": "alat",
+          "nama": "pilah",
+          "title": "Kuadrat atau bukan?",
+          "caption": "<p>Rapikan dulu persamaannya di kertas, baru pilih.</p>",
+          "misi": [
+            {
+              "k": "habis",
+              "t": "Kelompokkan keenam persamaan"
+            },
+            {
+              "k": "bersih",
+              "t": "Kelompokkan semuanya tanpa salah sekali pun"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Kalau tidak ada suku x",
+          "utama": true
+        },
+        {
+          "type": "text",
+          "html": "<p>Kalau \\(b = 0\\), sendirikan \\(x^2\\), lalu akarkan.</p>"
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Sendirikan, lalu akarkan",
+              "question": "<p>Selesaikan \\(3x^2 - 48 = 0\\).</p>",
+              "steps": [
+                "<p>Pindahkan 48: \\(3x^2 = 48\\).</p>",
+                "<p>Bagi dengan 3: \\(x^2 = 16\\).</p>",
+                "<p>Bilangan yang kuadratnya 16 ada dua, jadi \\(x = 4\\) atau \\(x = -4\\).</p>"
+              ]
+            },
+            {
+              "judul": "Akar positif dan negatif",
+              "question": "<p>Selesaikan \\(2x^2 - 98 = 0\\).</p>",
+              "steps": [
+                "<p>Setelah dipindah dan dibagi 2, \\(x^2 =\\) [[49]].</p>",
+                "<p>Akar positifnya [[7]].</p>",
+                "<p>Akar negatifnya [[-7]].</p>"
+              ]
+            },
+            {
+              "judul": "Kuadrat di dalam kurung",
+              "question": "<p>Selesaikan \\((x - 1)^2 = 36\\). Tuliskan akar yang positif.</p>",
+              "jawab": "7",
+              "keliru": [
+                {
+                  "jawab": "37",
+                  "html": "Ruas kanan masih harus diakarkan dulu."
+                },
+                {
+                  "jawab": "6",
+                  "html": "6 adalah nilai \\(x - 1\\). Tambahkan 1 di kedua ruas."
+                }
+              ],
+              "bahas": "\\(x - 1 = 6\\) atau \\(x - 1 = -6\\), jadi \\(x = 7\\) atau \\(x = -5\\). Yang positif 7."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Satu akar yang hilang"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Hanya menulis akar positif",
+              "salah": "\\(x^2 = 16\\), jadi \\(x = 4\\)",
+              "benar": "\\(x = 4\\) atau \\(x = -4\\)",
+              "html": "<p>Kuadrat dari \\(-4\\) juga 16.</p>"
+            },
+            {
+              "judul": "Membagi kedua ruas dengan x",
+              "salah": "\\(x^2 = 7x\\), jadi \\(x = 7\\)",
+              "benar": "\\(x = 0\\) atau \\(x = 7\\)",
+              "html": "<p>Membagi dengan \\(x\\) membuang akar 0. Pindahkan semuanya ke satu ruas dulu.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Persamaan \\((x + 2)(x - 3) = 2x\\) ditulis dalam bentuk umum \\(ax^2 + bx + c = 0\\). Nilai a, b, dan c berturut-turut adalah ....",
+          "question": "<p>Persamaan \\((x - 2)(x + 6) = 3x\\) ditulis dalam bentuk umum \\(ax^2 + bx + c = 0\\) dengan \\(a = 1\\). Nilai \\(b\\) adalah&nbsp;…</p>",
           "options": {
-            "A": "1, −1, −6",
-            "B": "1, −3, −6",
-            "C": "1, 3, −6",
-            "D": "1, −3, 6"
+            "A": "\\(-12\\)",
+            "B": "4",
+            "C": "7",
+            "D": "1"
+          },
+          "answer": "D",
+          "hint": "Buka kurungnya, lalu pindahkan \\(3x\\) ke ruas kiri.",
+          "explanation": "Ruas kiri menjadi \\(x^2 + 4x - 12\\). Setelah \\(3x\\) dipindahkan, persamaannya \\(x^2 + x - 12 = 0\\), jadi \\(b = 1\\). Jawaban 4 muncul kalau \\(3x\\) lupa dipindahkan."
+        },
+        {
+          "type": "check",
+          "question": "<p>Salah satu akar \\(x^2 + kx - 10 = 0\\) adalah 2. Nilai \\(k\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "3",
+            "B": "\\(-3\\)",
+            "C": "5",
+            "D": "7"
+          },
+          "answer": "A",
+          "hint": "Akar membuat persamaannya benar. Masukkan \\(x = 2\\).",
+          "explanation": "\\(4 + 2k - 10 = 0\\), jadi \\(2k = 6\\) dan \\(k = 3\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Dua taplak persegi yang sama besar luasnya seluruhnya 72&nbsp;dm². Panjang sisi satu taplak adalah&nbsp;…</p>",
+          "options": {
+            "A": "6&nbsp;dm atau \\(-6\\) dm",
+            "B": "6&nbsp;dm",
+            "C": "18&nbsp;dm",
+            "D": "36&nbsp;dm"
           },
           "answer": "B",
-          "explanation": "Jabarkan: x² − x − 6 = 2x. Pindahkan 2x ke ruas kiri: x² − 3x − 6 = 0. Jadi a = 1, b = −3, c = −6."
+          "hint": "Misalkan sisinya \\(x\\), lalu tulis luas dua taplak.",
+          "explanation": "\\(2x^2 = 72\\), jadi \\(x^2 = 36\\). Akar \\(-6\\) dibuang karena panjang tidak mungkin negatif."
         }
       ]
     },
     {
       "id": "metode-faktorisasi-aljabar",
-      "title": "Menyelesaikan Persamaan Kuadrat 1: Metode Faktorisasi",
-      "kind": "artikel",
-      "duration": "6 menit",
+      "title": "Memfaktorkan",
+      "kind": "simulasi",
+      "duration": "14 menit",
+      "ringkas": "Kalau ubinnya bisa disusun menjadi persegi panjang, akar persamaannya langsung terbaca dari sisinya.",
+      "pola": "matematika",
+      "sampul": "gambar/ubin-meja.webp",
+      "skrip": "kuadrat",
+      "soal": [
+        [
+          1
+        ]
+      ],
       "blocks": [
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Memotong Papan Sesuai Luas",
-          "html": "<p>Tukang kayu perlu papan persegi panjang seluas 24 dm² yang panjangnya 2 dm lebih dari lebarnya. Persamaannya \\(x(x + 2) = 24\\). Tukang yang terbiasa berhitung langsung menebak 4 × 6 = 24, dan itulah cara berpikir faktorisasi: mencari dua bilangan yang cocok dengan hasil kali dan jumlah tertentu.</p>"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Satu persegi panjang, tanpa sisa"
+        },
+        {
+          "type": "image",
+          "src": "gambar/ubin-meja.webp",
+          "alt": "Ubin aljabar biru, jingga, dan hijau di meja; sebagian sudah tersusun menjadi persegi panjang",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
         },
         {
           "type": "text",
-          "html": "<p>Jika hasil kali dua bilangan nol, salah satunya pasti nol: <b>pq = 0 ⇒ p = 0 atau q = 0</b>. Jadi, ubah ruas kiri menjadi perkalian dua faktor linear.</p><ul><li>x² + bx + c: cari dua bilangan yang <b>hasil kalinya c</b> dan <b>jumlahnya b</b>.</li><li>ax² + bx + c (a ≠ 1): cari dua bilangan yang hasil kalinya ac dan jumlahnya b, lalu pecah suku tengah.</li></ul>"
+          "html": "<p>Ubin biru berukuran \\(x \\times x\\), ubin jingga \\(x \\times 1\\), dan ubin hijau \\(1 \\times 1\\). Kamu punya 1 ubin biru, 7 ubin jingga, dan 10 ubin hijau. Semuanya harus tersusun menjadi satu persegi panjang.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Berapa ubin jingga yang ditaruh di kanan, dan berapa yang di bawah?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Susun ubinnya"
+        },
+        {
+          "type": "alat",
+          "nama": "ubin",
+          "title": "Dari ubin menjadi persegi panjang",
+          "caption": "<p>Ubin hijau mengisi pojoknya sendiri. Kamu cukup membagi ubin jingga.</p>",
+          "misi": [
+            {
+              "k": "satu",
+              "t": "Susun \\(x^2 + 7x + 10\\)"
+            },
+            {
+              "k": "dua",
+              "t": "Susun \\(x^2 + 8x + 12\\)"
+            },
+            {
+              "k": "tiga",
+              "t": "Susun \\(x^2 + 6x + 9\\). Bentuk apa yang muncul?"
+            }
+          ]
         },
         {
           "type": "text",
-          "html": "<p>Dua bilangan berjumlah 16 dan hasil kalinya 63. Jika salah satunya x, yang lain 16 − x, sehingga x(16 − x) = 63 atau x² − 16x + 63 = 0. Persamaan ini mudah diselesaikan dengan faktorisasi.</p>"
+          "html": "<p>Lihat kedua sisinya. Pada \\(x^2 + 7x + 10\\), sisinya \\(x + 5\\) dan \\(x + 2\\). Jumlah 5 dan 2 adalah 7, dan hasil kalinya 10.</p>"
         },
         {
-          "type": "example",
-          "title": "Contoh soal 1",
-          "question": "<p>Selesaikan x² − 16x + 63 = 0.</p>",
-          "steps": [
-            "Cari dua bilangan yang hasil kalinya 63 dan jumlahnya −16: yaitu −7 dan −9.",
-            "(x − 7)(x − 9) = 0",
-            "x = 7 atau x = 9."
-          ],
-          "answer": "kedua bilangan itu 7 dan 9"
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Ubin jingga dijumlahkan, ubin hijau dikalikan"
         },
         {
-          "type": "example",
-          "title": "Contoh soal 2",
-          "question": "<p>Selesaikan 2x² − 5x − 3 = 0.</p>",
-          "steps": [
-            "ac = −6. Dua bilangan dengan hasil kali −6 dan jumlah −5: −6 dan 1.",
-            "2x² − 6x + x − 3 = 2x(x − 3) + 1(x − 3) = (2x + 1)(x − 3) = 0",
-            "x = −½ atau x = 3."
-          ],
-          "answer": "x = −½ atau x = 3"
+          "type": "text",
+          "html": "\\[(x + p)(x + q) = x^2 + (p + q)x + pq\\]\n<p>Ubin jingga ada \\(p\\) di satu sisi dan \\(q\\) di sisi lain, jadi seluruhnya \\(p + q\\). Ubin hijau mengisi pojok berukuran \\(p \\times q\\).</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Dari faktor ke akar"
         },
         {
           "type": "callout",
-          "variant": "awas",
-          "title": "Kesalahan yang sering terjadi",
-          "html": "<ul><li>Membagi kedua ruas dengan x sehingga akar x = 0 hilang. Pada \\(x^2 = 3x\\), tulis \\(x(x - 3) = 0\\), sehingga akarnya 0 dan 3.</li><li>Memakai sifat pq = 0 padahal ruas kanan bukan nol: \\((x - 1)(x - 2) = 6\\) <i>tidak</i> berarti \\(x - 1 = 6\\). Jabarkan dulu menjadi \\(x^2 - 3x - 4 = 0\\).</li><li>Salah tanda: \\((x + 4)(x - 2) = 0\\) memberi \\(x = -4\\) atau \\(x = 2\\), bukan 4 dan −2.</li></ul>"
+          "variant": "rumus",
+          "title": "Memfaktorkan",
+          "html": "<p>Cari dua bilangan dengan \\(p + q = b\\) dan \\(p \\times q = c\\), lalu tulis</p>\n\\[x^2 + bx + c = (x + p)(x + q)\\]"
+        },
+        {
+          "type": "callout",
+          "variant": "definisi",
+          "title": "Sifat hasil kali nol",
+          "html": "<p>Kalau dua bilangan dikalikan hasilnya nol, salah satunya pasti nol. Jadi \\((x + 5)(x + 2) = 0\\) berarti \\(x = -5\\) atau \\(x = -2\\).</p>"
+        },
+        {
+          "type": "text",
+          "html": "<p>Ubin tidak bisa menunjukkan bilangan negatif, tetapi caranya tetap sama: cari dua bilangan.</p>"
+        },
+        {
+          "type": "alat",
+          "nama": "pasangan",
+          "title": "Cari dua bilangannya",
+          "misi": [
+            {
+              "k": "satu",
+              "t": "Faktorkan \\(x^2 + 2x - 15\\)"
+            },
+            {
+              "k": "dua",
+              "t": "Faktorkan \\(x^2 - 9x + 20\\)"
+            },
+            {
+              "k": "tiga",
+              "t": "Faktorkan \\(x^2 - 3x - 28\\)"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Sampai koefisiennya bukan 1",
+          "utama": true
+        },
+        {
+          "type": "text",
+          "html": "<p>Kalau \\(a\\) bukan 1, cari dua bilangan yang jumlahnya \\(b\\) dan hasil kalinya \\(a \\times c\\). Pakai keduanya untuk memecah suku tengah.</p>"
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Tandanya berbeda",
+              "question": "<p>Selesaikan \\(x^2 + 3x - 18 = 0\\).</p>",
+              "steps": [
+                "<p>Dua bilangan yang jumlahnya 3 dan hasil kalinya \\(-18\\) adalah 6 dan \\(-3\\).</p>",
+                "<p>Tulis faktornya: \\((x + 6)(x - 3) = 0\\).</p>",
+                "<p>Akarnya \\(x = -6\\) atau \\(x = 3\\).</p>"
+              ]
+            },
+            {
+              "judul": "Koefisiennya 2",
+              "question": "<p>Selesaikan \\(2x^2 + 7x + 3 = 0\\).</p>",
+              "steps": [
+                "<p>Hasil kali yang dicari \\(2 \\times 3 =\\) [[6]], dan jumlahnya 7.</p>",
+                "<p>Kedua bilangannya 1 dan [[6]].</p>",
+                "<p>Pecah suku tengahnya: \\(2x^2 + x + 6x + 3 = x(2x + 1) + 3(2x + 1)\\).</p>",
+                "<p>Jadi \\((2x + 1)(x + 3) = 0\\). Akarnya \\(x = -\\frac12\\) atau \\(x =\\) [[-3]].</p>"
+              ]
+            },
+            {
+              "judul": "Coba sendiri",
+              "question": "<p>Selesaikan \\(x^2 - 11x + 28 = 0\\). Tuliskan akar yang lebih besar.</p>",
+              "jawab": "7",
+              "keliru": [
+                {
+                  "jawab": "4",
+                  "html": "4 memang akarnya, tetapi ada yang lebih besar."
+                },
+                {
+                  "jawab": "-7",
+                  "html": "Faktornya \\(x - 7\\), dan nilainya nol saat \\(x = 7\\)."
+                }
+              ],
+              "bahas": "\\(-4\\) dan \\(-7\\) berjumlah \\(-11\\) dan hasil kalinya 28, jadi \\((x - 4)(x - 7) = 0\\). Akarnya 4 dan 7."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Sebelum membaca akarnya"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Tanda akarnya terbalik",
+              "salah": "\\((x - 3)(x + 5) = 0\\), jadi \\(x = -3\\) atau \\(x = 5\\)",
+              "benar": "\\(x = 3\\) atau \\(x = -5\\)",
+              "html": "<p>Cari \\(x\\) yang membuat setiap faktor bernilai nol.</p>"
+            },
+            {
+              "judul": "Ruas kanannya belum nol",
+              "salah": "\\((x - 2)(x + 1) = 4\\), jadi \\(x - 2 = 4\\)",
+              "benar": "\\(x^2 - x - 6 = 0\\), lalu \\((x - 3)(x + 2) = 0\\)",
+              "html": "<p>Sifat hasil kali nol hanya berlaku kalau ruas kanannya nol.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Penyelesaian \\(3x^2 + 5x - 2 = 0\\) adalah ....",
+          "question": "<p>Bentuk faktor dari \\(x^2 - 5x - 24\\) adalah&nbsp;…</p>",
           "options": {
-            "A": "\\(x = -\\tfrac13\\) atau \\(x = 2\\)",
-            "B": "\\(x = 3\\) atau \\(x = -2\\)",
-            "C": "\\(x = \\tfrac13\\) atau \\(x = 2\\)",
-            "D": "\\(x = \\tfrac13\\) atau \\(x = -2\\)"
+            "A": "\\((x + 8)(x - 3)\\)",
+            "B": "\\((x - 6)(x + 4)\\)",
+            "C": "\\((x - 8)(x + 3)\\)",
+            "D": "\\((x - 12)(x + 2)\\)"
+          },
+          "answer": "C",
+          "hint": "Cari dua bilangan yang jumlahnya \\(-5\\) dan hasil kalinya \\(-24\\).",
+          "explanation": "\\(-8 + 3 = -5\\) dan \\(-8 \\times 3 = -24\\). Pilihan pertama menghasilkan \\(+5x\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Akar-akar \\(3x^2 - 10x - 8 = 0\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "4 dan \\(-\\frac23\\)",
+            "B": "\\(-4\\) dan \\(\\frac23\\)",
+            "C": "12 dan \\(-2\\)",
+            "D": "4 dan \\(-2\\)"
+          },
+          "answer": "A",
+          "hint": "Cari dua bilangan yang jumlahnya \\(-10\\) dan hasil kalinya \\(-24\\).",
+          "explanation": "Bilangannya \\(-12\\) dan 2. Hasilnya \\(3x(x - 4) + 2(x - 4) = (3x + 2)(x - 4)\\), jadi akarnya \\(-\\frac23\\) dan 4."
+        },
+        {
+          "type": "check",
+          "question": "<p>Luas sebuah papan \\(x^2 + 9x + 14\\) dm² dan lebarnya \\(x + 2\\) dm. Panjang papan itu adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(x + 5\\) dm",
+            "B": "\\(x + 9\\) dm",
+            "C": "\\(x + 12\\) dm",
+            "D": "\\(x + 7\\) dm"
           },
           "answer": "D",
-          "explanation": "ac = −6. Dua bilangan dengan hasil kali −6 dan jumlah 5 adalah 6 dan −1. 3x² + 6x − x − 2 = 3x(x + 2) − (x + 2) = (3x − 1)(x + 2) = 0, jadi x = 1/3 atau x = −2."
+          "hint": "Panjangnya adalah faktor yang satu lagi.",
+          "explanation": "2 dan 7 berjumlah 9 dan hasil kalinya 14, jadi luasnya \\((x + 2)(x + 7)\\) dan panjangnya \\(x + 7\\) dm."
         }
       ]
     },
     {
       "id": "melengkapkan-kuadrat-sempurna",
-      "title": "Menyelesaikan Persamaan Kuadrat 2: Melengkapkan Kuadrat Sempurna",
-      "kind": "artikel",
-      "duration": "6 menit",
+      "title": "Melengkapkan Kuadrat",
+      "kind": "simulasi",
+      "duration": "12 menit",
+      "ringkas": "Tidak semua ubin mau menjadi persegi panjang. Kalau begitu, buat saja menjadi persegi, lalu isi pojok yang kosong.",
+      "pola": "matematika",
+      "sampul": "gambar/ubin-pojok.webp",
+      "skrip": "kuadrat",
+      "soal": [
+        [
+          7
+        ]
+      ],
       "blocks": [
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Rumus Jarak Henti Kendaraan",
-          "html": "<p>Polisi lalu lintas memperkirakan kecepatan kendaraan dari panjang bekas rem di aspal. Model jarak hentinya berbentuk kuadrat dalam kecepatan, dan hasilnya jarang bilangan bulat, sehingga faktorisasi tidak bisa dipakai. Melengkapkan kuadrat sempurna selalu berhasil, berapa pun koefisiennya.</p>"
-        },
-        {
-          "type": "text",
-          "html": "<p>Tidak semua persamaan kuadrat mudah difaktorkan, misalnya \\(x^2 + 4x - 3 = 0\\): tidak ada dua bilangan bulat yang hasil kalinya −3 dan jumlahnya 4. Idenya: ubah ruas kiri menjadi bentuk <b>\\((x + p)^2\\)</b>, lalu tarik akar kedua ruas.</p>"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Persegi yang kurang satu pojok"
         },
         {
           "type": "image",
-          "src": "gambar/kuadrat-sempurna.svg",
-          "alt": "Persegi x kali x ditambah dua persegi panjang 3x, kekurangan sudut 3 kali 3 untuk menjadi persegi (x+3) kuadrat",
-          "width": 560,
-          "caption": "Model ubin: x² + 6x perlu ditambah 9 agar menjadi persegi (x + 3)²."
+          "src": "gambar/ubin-pojok.webp",
+          "alt": "Satu ubin biru dengan tiga ubin jingga di kanan dan tiga di atasnya; pojoknya kosong, dan ubin hijau tersusun di sampingnya",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
         },
         {
           "type": "text",
-          "html": "<p>Langkahnya untuk \\(x^2 + bx + c = 0\\):</p><ol><li>Pindahkan konstanta ke ruas kanan: \\(x^2 + bx = -c\\).</li><li>Tambahkan \\(\\left(\\tfrac{b}{2}\\right)^2\\) ke kedua ruas, sehingga ruas kiri menjadi \\(\\left(x + \\tfrac{b}{2}\\right)^2\\).</li><li>Tarik akar kedua ruas, jangan lupa tanda \\(\\pm\\).</li></ol><p>Jika \\(a \\ne 1\\), bagi dulu semua suku dengan a.</p>"
+          "html": "<p>Susunan ini terdiri atas \\(x^2\\) dan \\(6x\\). Hampir menjadi persegi, tetapi satu pojoknya kosong.</p>"
+        },
+        {
+          "type": "tebak",
+          "id": "pojok",
+          "question": "<p>Berapa ubin hijau \\(1 \\times 1\\) yang dibutuhkan untuk mengisi pojok itu?</p>",
+          "options": [
+            "6",
+            "9",
+            "12"
+          ],
+          "benar": 1,
+          "terbukti": "Pojoknya berukuran \\(3 \\times 3\\).",
+          "meleset": "Ada 3 ubin jingga di tiap sisi, jadi pojoknya berukuran \\(3 \\times 3\\), yaitu 9."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Isi pojoknya"
+        },
+        {
+          "type": "alat",
+          "nama": "lengkapi",
+          "title": "Lengkapi menjadi persegi",
+          "caption": "<p>Suku \\(bx\\) selalu dibagi dua sama rata.</p>",
+          "misi": [
+            {
+              "k": "sepuluh",
+              "t": "Lengkapi \\(x^2 + 10x\\)"
+            },
+            {
+              "k": "ganjil",
+              "t": "Lengkapi satu bentuk dengan \\(b\\) ganjil"
+            },
+            {
+              "k": "enam",
+              "t": "Cari \\(b\\) yang pojoknya tepat 36"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Separuh di kanan, separuh di bawah"
+        },
+        {
+          "type": "text",
+          "html": "<p>Setiap sisi mendapat separuh dari \\(b\\). Pojoknya menjadi persegi yang sisinya juga separuh dari \\(b\\), jadi luasnya \\(\\left(\\frac{b}{2}\\right)^2\\).</p>"
         },
         {
           "type": "callout",
           "variant": "sejarah",
-          "title": "Kilas Balik Sejarah: Al-Khwarizmi Melengkapkan Persegi",
-          "html": "<p>Sekitar tahun 820 M di Baghdad, Muhammad bin Musa al-Khwarizmi menulis <i>Al-Kitab al-mukhtasar fi hisab al-jabr wal-muqabala</i>. Salah satu soalnya: \"sebuah persegi ditambah sepuluh akarnya sama dengan 39\", yang kini ditulis \\(x^2 + 10x = 39\\). Ia menggambar persegi bersisi x, menempelkan persegi panjang di sisi-sisinya, lalu menambahkan potongan yang kurang agar terbentuk persegi besar seluas 64. Sisi persegi besar itu 8, sehingga \\(x = 8 - 5 = 3\\). Cara geometris inilah asal nama \"melengkapkan kuadrat sempurna\".</p><p><small>Sumber: <a href=\"https://en.wikipedia.org/wiki/The_Compendious_Book_on_Calculation_by_Completion_and_Balancing\">The Compendious Book on Calculation by Completion and Balancing, Wikipedia</a></small></p>"
+          "title": "Digambar sejak abad ke-9",
+          "html": "<p>Al-Khwarizmi di Baghdad menyelesaikan \\(x^2 + 10x = 39\\) dengan menggambar persegi. Setelah pojok-pojoknya diisi, luasnya menjadi 64. Sisinya 8, jadi \\(x = 3\\). Ia membagi \\(10x\\) menjadi empat potong, bukan dua, tetapi hasilnya sama. Sumber: <a href=\"https://mathshistory.st-andrews.ac.uk/Biographies/Al-Khwarizmi/\">MacTutor, Universitas St Andrews</a>.</p>"
         },
         {
-          "type": "example",
-          "title": "Contoh soal 1",
-          "question": "<p>Selesaikan \\(x^2 + 4x - 3 = 0\\) dengan melengkapkan kuadrat sempurna.</p>",
-          "steps": [
-            "\\(x^2 + 4x = 3\\).",
-            "Tambahkan \\(\\left(\\tfrac42\\right)^2 = 4\\): \\(x^2 + 4x + 4 = 7\\), yaitu \\((x + 2)^2 = 7\\).",
-            "\\(x + 2 = \\pm\\sqrt7\\)."
-          ],
-          "answer": "x = −2 + √7 atau x = −2 − √7"
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Berlaku untuk semua b"
         },
         {
-          "type": "example",
-          "title": "Contoh soal 2",
-          "question": "<p>Selesaikan \\(2x^2 - 8x - 10 = 0\\).</p>",
-          "steps": [
-            "Bagi 2: \\(x^2 - 4x - 5 = 0\\), lalu \\(x^2 - 4x = 5\\).",
-            "Tambahkan 4: \\((x - 2)^2 = 9\\).",
-            "\\(x - 2 = \\pm 3\\), jadi \\(x = 5\\) atau \\(x = -1\\)."
-          ],
-          "answer": "x = 5 atau x = −1"
+          "type": "callout",
+          "variant": "rumus",
+          "title": "Kuadrat sempurna",
+          "html": "\\[x^2 + bx + \\left(\\frac{b}{2}\\right)^2 = \\left(x + \\frac{b}{2}\\right)^2\\]"
+        },
+        {
+          "type": "text",
+          "html": "<p>Gunanya: persamaan yang sulit difaktorkan bisa diubah menjadi \\((x + m)^2 = n\\), lalu diakarkan. Syaratnya, koefisien \\(x^2\\) harus 1.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Tambahkan di kedua ruas",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Hasilnya bilangan bulat",
+              "question": "<p>Selesaikan \\(x^2 + 8x - 20 = 0\\).</p>",
+              "steps": [
+                "<p>Pindahkan konstantanya: \\(x^2 + 8x = 20\\).</p>",
+                "<p>Separuh dari 8 adalah 4, dan kuadratnya 16. Tambahkan 16 ke <b>kedua</b> ruas: \\(x^2 + 8x + 16 = 36\\).</p>",
+                "<p>Tulis sebagai kuadrat: \\((x + 4)^2 = 36\\).</p>",
+                "<p>Jadi \\(x + 4 = 6\\) atau \\(x + 4 = -6\\). Akarnya \\(x = 2\\) atau \\(x = -10\\).</p>"
+              ]
+            },
+            {
+              "judul": "Hasilnya bentuk akar",
+              "question": "<p>Selesaikan \\(x^2 - 10x + 7 = 0\\).</p>",
+              "steps": [
+                "<p>Pindahkan konstantanya: \\(x^2 - 10x = -7\\).</p>",
+                "<p>Bilangan yang ditambahkan adalah [[25]].</p>",
+                "<p>Ruas kanannya menjadi [[18]], jadi \\((x - 5)^2 = 18\\).</p>",
+                "<p>Karena \\(\\sqrt{18} = 3\\sqrt{2}\\), akarnya \\(x = 5 + 3\\sqrt{2}\\) atau \\(x = 5 - 3\\sqrt{2}\\).</p>"
+              ]
+            },
+            {
+              "judul": "Coba sendiri",
+              "question": "<p>Persamaan \\(x^2 + 14x + 40 = 0\\) ditulis menjadi \\((x + 7)^2 = n\\). Berapa nilai \\(n\\)?</p>",
+              "jawab": "9",
+              "keliru": [
+                {
+                  "jawab": "49",
+                  "html": "49 baru bilangan pelengkapnya. Di ruas kanan masih ada \\(-40\\)."
+                },
+                {
+                  "jawab": "89",
+                  "html": "Kalau 40 dipindahkan ke ruas kanan, tandanya menjadi negatif."
+                }
+              ],
+              "bahas": "\\(x^2 + 14x + 49 = -40 + 49 = 9\\), jadi \\((x + 7)^2 = 9\\). Akarnya \\(-4\\) dan \\(-10\\)."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Kedua ruas harus tetap sama"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Menambah di satu ruas saja",
+              "salah": "\\(x^2 + 8x = 20\\) menjadi \\(x^2 + 8x + 16 = 20\\)",
+              "benar": "\\(x^2 + 8x + 16 = 36\\)",
+              "html": "<p>Bilangan yang ditambahkan di kiri harus ditambahkan juga di kanan.</p>"
+            },
+            {
+              "judul": "Koefisien \\(x^2\\) belum 1",
+              "salah": "\\(2x^2 + 12x = 14\\), jadi pelengkapnya 36",
+              "benar": "\\(x^2 + 6x = 7\\), jadi pelengkapnya 9",
+              "html": "<p>Bagi semua suku dengan \\(a\\) sebelum melengkapkan.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Bentuk kuadrat sempurna dari x² − 10x + 3 = 0 adalah ....",
+          "question": "<p>Supaya \\(x^2 - 16x\\) menjadi kuadrat sempurna, harus ditambahkan&nbsp;…</p>",
           "options": {
-            "A": "(x − 5)² = 28",
-            "B": "(x − 10)² = 97",
-            "C": "(x + 5)² = 22",
-            "D": "(x − 5)² = 22"
+            "A": "16",
+            "B": "32",
+            "C": "256",
+            "D": "64"
           },
           "answer": "D",
-          "hint": "Tambahkan (−10/2)² = 25 ke kedua ruas setelah memindahkan 3.",
-          "explanation": "x² − 10x = −3, lalu x² − 10x + 25 = 22, yaitu (x − 5)² = 22."
+          "hint": "Bagi dua dulu, baru dikuadratkan.",
+          "explanation": "Separuh dari \\(-16\\) adalah \\(-8\\), dan kuadratnya 64. Hasilnya \\((x - 8)^2\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Persamaan \\(x^2 + 4x - 9 = 0\\) dapat ditulis menjadi&nbsp;…</p>",
+          "options": {
+            "A": "\\((x + 2)^2 = 13\\)",
+            "B": "\\((x + 2)^2 = 5\\)",
+            "C": "\\((x + 2)^2 = 9\\)",
+            "D": "\\((x + 4)^2 = 25\\)"
+          },
+          "answer": "A",
+          "hint": "Pindahkan 9, lalu tambahkan 4 ke kedua ruas.",
+          "explanation": "\\(x^2 + 4x = 9\\), lalu \\(x^2 + 4x + 4 = 13\\). Pilihan ketiga lupa menambah 4 di ruas kanan."
+        },
+        {
+          "type": "check",
+          "question": "<p>Persamaan \\(3x^2 - 18x - 21 = 0\\) diselesaikan dengan melengkapkan kuadrat. Akar-akarnya adalah&nbsp;…</p>",
+          "options": {
+            "A": "3 dan \\(-3\\)",
+            "B": "1 dan \\(-7\\)",
+            "C": "7 dan \\(-1\\)",
+            "D": "10 dan \\(-4\\)"
+          },
+          "answer": "C",
+          "hint": "Bagi semua suku dengan 3 lebih dulu.",
+          "explanation": "\\(x^2 - 6x = 7\\), lalu \\((x - 3)^2 = 16\\). Jadi \\(x - 3 = 4\\) atau \\(x - 3 = -4\\), dan akarnya 7 dan \\(-1\\)."
         }
       ]
     },
     {
       "id": "rumus-kuadrat-abc-dan-diskriminan",
-      "title": "Menyelesaikan Persamaan Kuadrat 3: Penurunan Rumus ABC dan Nilai Diskriminan",
-      "kind": "latihan",
-      "duration": "7 menit",
+      "title": "Rumus ABC",
+      "kind": "simulasi",
+      "duration": "11 menit",
+      "ringkas": "Melengkapkan kuadrat selalu berhasil, tetapi langkahnya panjang. Kerjakan sekali dengan huruf, lalu pakai hasilnya selamanya.",
+      "pola": "matematika",
+      "sampul": "gambar/buku-catatan.webp",
+      "skrip": "kuadrat",
+      "soal": [
+        [
+          8
+        ]
+      ],
       "blocks": [
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Satu Rumus untuk Semua",
-          "html": "<p>Kalkulator ilmiah, lembar kerja, dan program komputer menyelesaikan persamaan kuadrat apa pun dengan satu rumus yang sama. Insinyur juga memakai bagian kecil rumus itu, diskriminan, untuk mengetahui apakah sebuah rancangan punya penyelesaian sebelum menghitung angkanya.</p>"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Tidak ada pasangan yang cocok"
+        },
+        {
+          "type": "image",
+          "src": "gambar/buku-catatan.webp",
+          "alt": "Buku catatan bertuliskan x kuadrat tambah 3x kurang 5 sama dengan 0, di sebelah kalkulator dan pensil",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
         },
         {
           "type": "text",
-          "html": "<p>Jika langkah melengkapkan kuadrat diterapkan pada bentuk umum ax² + bx + c = 0, kita memperoleh rumus yang selalu bisa dipakai.</p>"
+          "html": "<p>Tidak ada dua bilangan bulat yang jumlahnya 3 dan hasil kalinya \\(-5\\). Persamaan ini tidak bisa difaktorkan dengan cara biasa.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Adakah satu rumus yang berlaku untuk semua persamaan kuadrat?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Langkah yang sama, dengan huruf"
         },
         {
           "type": "text",
-          "html": "<p>Mulai dari \\(ax^2 + bx + c = 0\\). Bagi dengan a, pindahkan konstanta, lalu tambahkan \\(\\left(\\tfrac{b}{2a}\\right)^2\\):</p>\\[\\left(x + \\frac{b}{2a}\\right)^2 = \\frac{b^2 - 4ac}{4a^2}.\\]<p>Tarik akar kedua ruas dan pindahkan \\(\\tfrac{b}{2a}\\), maka diperoleh rumus di bawah. Bagian di dalam akar, \\(D = b^2 - 4ac\\), disebut <b>diskriminan</b> karena membedakan jenis akar.</p>"
+          "html": "<p>Persamaan di tab pertama dilengkapkan seperti biasa. Tab kedua mengulang langkah yang sama, tetapi angkanya diganti huruf.</p>"
+        },
+        {
+          "type": "sisi",
+          "items": [
+            {
+              "judul": "Dengan angka",
+              "html": "\\[2x^2 + 6x + 1 = 0\\]\n<p>Bagi dengan 2, lalu lengkapkan.</p>\n\\[x^2 + 3x = -\\frac12\\]\n\\[\\left(x + \\frac32\\right)^2 = \\frac74\\]\n<p>Akarkan, lalu satukan penyebutnya.</p>\n\\[x = \\frac{-3 \\pm \\sqrt{7}}{2}\\]"
+            },
+            {
+              "judul": "Dengan huruf",
+              "html": "\\[ax^2 + bx + c = 0\\]\n<p>Bagi dengan \\(a\\), lalu lengkapkan.</p>\n\\[x^2 + \\frac{b}{a}x = -\\frac{c}{a}\\]\n\\[\\left(x + \\frac{b}{2a}\\right)^2 = \\frac{b^2 - 4ac}{4a^2}\\]\n<p>Akarkan, lalu satukan penyebutnya.</p>\n\\[x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}\\]"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Satu untuk semua"
         },
         {
           "type": "callout",
           "variant": "rumus",
-          "title": "Rumus ABC dan Diskriminan",
-          "html": "\\[x_{1,2} = \\frac{-b \\pm \\sqrt{D}}{2a}, \\qquad D = b^2 - 4ac\\]"
+          "title": "Rumus ABC",
+          "html": "\\[x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}\\]\n<p>Tanda \\(\\pm\\) berarti dihitung dua kali: sekali dengan tambah, sekali dengan kurang. Ruas kanan persamaannya harus nol.</p>"
+        },
+        {
+          "type": "alat",
+          "nama": "abc",
+          "title": "Ubah a, b, dan c",
+          "caption": "<p>Titik di garis bilangan menunjukkan letak akarnya.</p>",
+          "misi": [
+            {
+              "k": "limadua",
+              "t": "Dengan \\(a = 1\\), buat persamaan yang akarnya \\(-2\\) dan 5"
+            },
+            {
+              "k": "sama",
+              "t": "Buat persamaan yang kedua akarnya sama, dengan \\(b\\) bukan nol"
+            },
+            {
+              "k": "takbulat",
+              "t": "Dengan \\(a\\) lebih dari 1, buat akar yang bukan bilangan bulat"
+            }
+          ]
         },
         {
           "type": "text",
-          "html": "<table><tr><th>Diskriminan</th><th>Jenis akar</th><th>Grafik y = ax² + bx + c</th></tr><tr><td>D &gt; 0</td><td>dua akar real berbeda</td><td>memotong sumbu x di dua titik</td></tr><tr><td>D = 0</td><td>dua akar real kembar</td><td>menyinggung sumbu x</td></tr><tr><td>D &lt; 0</td><td>tidak ada akar real (akar imajiner)</td><td>tidak memotong sumbu x</td></tr></table>"
+          "html": "<p>Rumus ini selalu bisa dipakai, tetapi tidak selalu paling cepat.</p>\n<table><thead><tr><th>Bentuk persamaannya</th><th>Cara tercepat</th></tr></thead><tbody><tr><td>Tidak ada suku \\(x\\)</td><td>Sendirikan \\(x^2\\), lalu akarkan</td></tr><tr><td>Tidak ada konstanta</td><td>Keluarkan faktor \\(x\\)</td></tr><tr><td>Pasangan bilangannya mudah ditemukan</td><td>Faktorkan</td></tr><tr><td>Selain itu</td><td>Rumus ABC</td></tr></tbody></table>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Hitung bagian dalam akar dulu",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Persamaan di buku catatan",
+              "question": "<p>Selesaikan \\(x^2 + 3x - 5 = 0\\).</p>",
+              "steps": [
+                "<p>Tulis \\(a = 1\\), \\(b = 3\\), dan \\(c = -5\\).</p>",
+                "<p>Bagian dalam akarnya \\(3^2 - 4 \\times 1 \\times (-5) = 9 + 20 = 29\\).</p>",
+                "<p>Akarnya \\(x = \\frac{-3 + \\sqrt{29}}{2}\\) dan \\(x = \\frac{-3 - \\sqrt{29}}{2}\\), kira-kira 1,19 dan \\(-4{,}19\\).</p>"
+              ]
+            },
+            {
+              "judul": "Akarnya bisa disederhanakan",
+              "question": "<p>Selesaikan \\(2x^2 - 8x + 5 = 0\\).</p>",
+              "steps": [
+                "<p>Karena \\(b = -8\\), nilai \\(-b\\) adalah [[8]].</p>",
+                "<p>Bagian dalam akarnya \\(64 - 40 =\\) [[24]].</p>",
+                "<p>Penyebutnya \\(2a =\\) [[4]].</p>",
+                "<p>Karena \\(\\sqrt{24} = 2\\sqrt{6}\\), akarnya \\(x = 2 + \\frac{\\sqrt6}{2}\\) atau \\(x = 2 - \\frac{\\sqrt6}{2}\\).</p>"
+              ]
+            },
+            {
+              "judul": "Coba sendiri",
+              "question": "<p>Selesaikan \\(3x^2 - 10x + 3 = 0\\). Tuliskan akar yang lebih besar.</p>",
+              "jawab": "3",
+              "keliru": [
+                {
+                  "jawab": "18",
+                  "html": "18 baru pembilangnya. Bagi dengan \\(2a\\), yaitu 6."
+                },
+                {
+                  "jawab": "-3",
+                  "html": "\\(b = -10\\), jadi \\(-b\\) positif."
+                }
+              ],
+              "bahas": "Bagian dalam akarnya \\(100 - 36 = 64\\). Jadi \\(x = \\frac{10 + 8}{6} = 3\\) atau \\(x = \\frac{10 - 8}{6} = \\frac13\\)."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Kesalahan saat memasukkan angka"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Lupa bahwa −b berarti lawan dari b",
+              "salah": "\\(b = -8\\), jadi \\(-b = -8\\)",
+              "benar": "\\(b = -8\\), jadi \\(-b = 8\\)"
+            },
+            {
+              "judul": "Hanya akarnya yang dibagi",
+              "salah": "\\(x = -3 \\pm \\frac{\\sqrt{29}}{2}\\)",
+              "benar": "\\(x = \\frac{-3 \\pm \\sqrt{29}}{2}\\)",
+              "html": "<p>Garis pecahannya memanjang di bawah seluruh pembilang.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Akar-akar \\(x^2 + 6x + 4 = 0\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(3 \\pm \\sqrt{5}\\)",
+            "B": "\\(-6 \\pm 2\\sqrt{5}\\)",
+            "C": "\\(-3 \\pm \\sqrt{13}\\)",
+            "D": "\\(-3 \\pm \\sqrt{5}\\)"
+          },
+          "answer": "D",
+          "hint": "Bagian dalam akarnya 20, dan \\(\\sqrt{20} = 2\\sqrt{5}\\).",
+          "explanation": "\\(x = \\frac{-6 \\pm 2\\sqrt{5}}{2} = -3 \\pm \\sqrt{5}\\). Pilihan kedua lupa dibagi 2."
+        },
+        {
+          "type": "check",
+          "question": "<p>Persamaan \\(5x^2 + 2x = 4\\) akan diselesaikan dengan rumus ABC. Nilai \\(c\\) yang dipakai adalah&nbsp;…</p>",
+          "options": {
+            "A": "4",
+            "B": "\\(-4\\)",
+            "C": "2",
+            "D": "0"
+          },
+          "answer": "B",
+          "hint": "Rumusnya berlaku kalau ruas kanannya nol.",
+          "explanation": "Pindahkan 4 ke ruas kiri: \\(5x^2 + 2x - 4 = 0\\). Jadi \\(c = -4\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Cara tercepat untuk menyelesaikan \\(4x^2 - 9x = 0\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "mengeluarkan faktor \\(x\\), akarnya 0 dan \\(\\frac94\\)",
+            "B": "membagi dengan \\(x\\), akarnya hanya \\(\\frac94\\)",
+            "C": "mengakarkan, akarnya \\(\\frac32\\) dan \\(-\\frac32\\)",
+            "D": "rumus ABC, karena cara lain tidak bisa"
+          },
+          "answer": "A",
+          "hint": "Kedua sukunya sama-sama punya \\(x\\).",
+          "explanation": "\\(x(4x - 9) = 0\\), jadi \\(x = 0\\) atau \\(x = \\frac94\\). Membagi dengan \\(x\\) menghilangkan akar 0."
+        }
+      ]
+    },
+    {
+      "id": "diskriminan",
+      "title": "Diskriminan",
+      "kind": "simulasi",
+      "duration": "12 menit",
+      "ringkas": "Satu bilangan kecil di dalam rumus ABC sudah cukup untuk tahu ada berapa jawabannya, sebelum menghitung akarnya.",
+      "pola": "matematika",
+      "sampul": "gambar/air-mancur.webp",
+      "skrip": "kuadrat",
+      "soal": [
+        [
+          4,
+          9,
+          10
+        ]
+      ],
+      "blocks": [
+        {
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Lampu mana yang basah?"
         },
         {
           "type": "image",
-          "src": "gambar/diskriminan.svg",
-          "alt": "Tiga parabola: memotong sumbu x di dua titik, menyinggung, dan tidak memotong",
-          "width": 600,
-          "caption": "Diskriminan menentukan banyak titik potong grafik dengan sumbu x."
+          "src": "gambar/air-mancur.webp",
+          "alt": "Air mancur di taman; semburannya melengkung dari tepi kolam menuju ke tengah",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
         },
         {
           "type": "text",
-          "html": "<p>Jika \\(D < 0\\), grafiknya tidak memotong sumbu x sama sekali. Dengan \\(a > 0\\) grafik itu seluruhnya di atas sumbu x (disebut <b>definit positif</b>); dengan \\(a < 0\\) seluruhnya di bawah sumbu x (<b>definit negatif</b>).</p>"
+          "html": "<p>Seutas kabel lampu akan dibentangkan mendatar melintasi semburan air mancur.</p>"
         },
         {
-          "type": "example",
-          "title": "Contoh soal 1",
-          "question": "<p>Selesaikan \\(x^2 - 6x + 4 = 0\\) dengan rumus ABC.</p>",
-          "steps": [
-            "a = 1, b = −6, c = 4, sehingga \\(D = 36 - 16 = 20\\).",
-            "\\(x = \\dfrac{6 \\pm \\sqrt{20}}{2} = \\dfrac{6 \\pm 2\\sqrt5}{2}\\)."
+          "type": "tebak",
+          "id": "kabel",
+          "question": "<p>Kabelnya dinaikkan sedikit demi sedikit. Berapa titik yang terkena air?</p>",
+          "options": [
+            "Selalu dua titik",
+            "Mula-mula dua, lalu satu, lalu tidak ada",
+            "Makin tinggi makin banyak"
           ],
-          "answer": "x = 3 + √5 atau x = 3 − √5"
+          "benar": 1,
+          "terbukti": "Di bawah puncak kabel dilewati saat air naik dan saat air turun. Di puncak hanya sekali.",
+          "meleset": "Di bawah puncak, kabel dilewati dua kali: saat air naik dan saat turun. Tepat di puncak hanya sekali, dan di atasnya tidak pernah."
         },
         {
-          "type": "example",
-          "title": "Contoh soal 2",
-          "question": "<p>Tentukan nilai p agar \\(x^2 + 4x + p = 0\\) mempunyai akar kembar, lalu tentukan akarnya.</p>",
-          "steps": [
-            "Syarat akar kembar: \\(D = 0\\).",
-            "\\(4^2 - 4(1)(p) = 0\\), sehingga \\(p = 4\\).",
-            "Persamaannya \\(x^2 + 4x + 4 = (x + 2)^2 = 0\\)."
-          ],
-          "answer": "p = 4, akar kembarnya x = −2"
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Naikkan kabelnya"
+        },
+        {
+          "type": "text",
+          "html": "<p>Ketinggian semburan ini \\(y = -0{,}2x^2 + 1{,}6x\\), dengan \\(x\\) jarak mendatar dalam meter. Letak titik basahnya adalah akar \\(x^2 - 8x + 5h = 0\\).</p>"
+        },
+        {
+          "type": "alat",
+          "nama": "mancur",
+          "title": "Kabel lampu dan semburan air",
+          "caption": "<p>Angka tinggi dan jaraknya contoh.</p>",
+          "misi": [
+            {
+              "k": "duaenam",
+              "t": "Buat lampunya basah tepat di 2&nbsp;m dan 6&nbsp;m"
+            },
+            {
+              "k": "satu",
+              "t": "Buat hanya satu titik yang basah"
+            },
+            {
+              "k": "nol",
+              "t": "Selamatkan semua lampu"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Perhatikan nilai \\(b^2 - 4ac\\) setiap kali jumlah titiknya berubah.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Bilangan di bawah tanda akar"
+        },
+        {
+          "type": "text",
+          "html": "<p>Di rumus ABC, \\(b^2 - 4ac\\) berada di bawah tanda akar. Kalau positif, \\(\\pm\\) menghasilkan dua nilai berbeda. Kalau nol, tidak ada yang ditambah atau dikurangi, jadi kedua akarnya sama. Kalau negatif, tidak ada bilangan real yang kuadratnya negatif.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Tiga kemungkinan"
+        },
+        {
+          "type": "callout",
+          "variant": "rumus",
+          "title": "Diskriminan",
+          "html": "\\[D = b^2 - 4ac\\]"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg class=\"gambar\" viewBox=\"0 0 360 172\" role=\"img\" aria-label=\"Tiga parabola: memotong sumbu x di dua titik, menyentuhnya di satu titik, dan tidak menyentuhnya\" font-family=\"var(--font)\">\n<text x=\"62\" y=\"22\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--w-d)\">D positif</text><path d=\"M10 104H114\" stroke=\"var(--ink)\" stroke-width=\"1.8\"/><text x=\"116\" y=\"96\" text-anchor=\"end\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">x</text><path d=\"M14.6 41.6L16.2 47.7L17.8 53.7L19.3 59.4L20.9 64.9L22.5 70.2L24.1 75.3L25.7 80.2L27.2 84.9L28.8 89.3L30.4 93.6L32 97.7L33.6 101.5L35.1 105.1L36.7 108.6L38.3 111.8L39.9 114.8L41.5 117.6L43 120.2L44.6 122.6L46.2 124.8L47.8 126.8L49.4 128.5L50.9 130.1L52.5 131.5L54.1 132.6L55.7 133.5L57.3 134.3L58.8 134.8L60.4 135.1L62 135.2L63.6 135.1L65.2 134.8L66.7 134.3L68.3 133.5L69.9 132.6L71.5 131.5L73.1 130.1L74.6 128.5L76.2 126.8L77.8 124.8L79.4 122.6L81 120.2L82.5 117.6L84.1 114.8L85.7 111.8L87.3 108.6L88.9 105.1L90.4 101.5L92 97.7L93.6 93.6L95.2 89.3L96.8 84.9L98.3 80.2L99.9 75.3L101.5 70.2L103.1 64.9L104.7 59.4L106.2 53.7L107.8 47.7L109.4 41.6\" fill=\"none\" stroke=\"var(--w-d)\" stroke-width=\"3.2\" stroke-linecap=\"round\" /><circle cx=\"34.6\" cy=\"104\" r=\"6\" fill=\"var(--w-d)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><circle cx=\"89.4\" cy=\"104\" r=\"6\" fill=\"var(--w-d)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><text x=\"62\" y=\"160\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--ink)\">dua akar</text><text x=\"180\" y=\"22\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--w-j)\">D nol</text><path d=\"M128 104H232\" stroke=\"var(--ink)\" stroke-width=\"1.8\"/><text x=\"234\" y=\"96\" text-anchor=\"end\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">x</text><path d=\"M141.3 41.6L142.6 45.7L143.9 49.6L145.2 53.5L146.5 57.1L147.8 60.7L149 64.1L150.3 67.3L151.6 70.4L152.9 73.4L154.2 76.3L155.5 79L156.8 81.5L158.1 84L159.4 86.3L160.7 88.4L161.9 90.4L163.2 92.3L164.5 94L165.8 95.6L167.1 97.1L168.4 98.4L169.7 99.6L171 100.6L172.3 101.5L173.6 102.3L174.8 102.9L176.1 103.4L177.4 103.7L178.7 103.9L180 104L181.3 103.9L182.6 103.7L183.9 103.4L185.2 102.9L186.4 102.3L187.7 101.5L189 100.6L190.3 99.6L191.6 98.4L192.9 97.1L194.2 95.6L195.5 94L196.8 92.3L198.1 90.4L199.3 88.4L200.6 86.3L201.9 84L203.2 81.5L204.5 79L205.8 76.3L207.1 73.4L208.4 70.4L209.7 67.3L211 64.1L212.2 60.7L213.5 57.1L214.8 53.5L216.1 49.6L217.4 45.7L218.7 41.6\" fill=\"none\" stroke=\"var(--w-j)\" stroke-width=\"3.2\" stroke-linecap=\"round\" /><circle cx=\"180\" cy=\"104\" r=\"6\" fill=\"var(--w-j)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><text x=\"180\" y=\"160\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--ink)\">akar kembar</text><text x=\"298\" y=\"22\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--w-s)\">D negatif</text><path d=\"M246 104H350\" stroke=\"var(--ink)\" stroke-width=\"1.8\"/><text x=\"352\" y=\"96\" text-anchor=\"end\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">x</text><path d=\"M267.6 41.6L268.7 44.1L269.7 46.5L270.7 48.9L271.7 51.2L272.7 53.3L273.7 55.4L274.7 57.4L275.7 59.3L276.7 61.2L277.8 62.9L278.8 64.6L279.8 66.2L280.8 67.7L281.8 69.1L282.8 70.4L283.8 71.6L284.8 72.8L285.9 73.9L286.9 74.8L287.9 75.7L288.9 76.5L289.9 77.3L290.9 77.9L291.9 78.5L292.9 78.9L294 79.3L295 79.6L296 79.8L297 80L298 80L299 80L300 79.8L301 79.6L302 79.3L303.1 78.9L304.1 78.5L305.1 77.9L306.1 77.3L307.1 76.5L308.1 75.7L309.1 74.8L310.1 73.9L311.2 72.8L312.2 71.6L313.2 70.4L314.2 69.1L315.2 67.7L316.2 66.2L317.2 64.6L318.2 62.9L319.3 61.2L320.3 59.3L321.3 57.4L322.3 55.4L323.3 53.3L324.3 51.2L325.3 48.9L326.3 46.5L327.3 44.1L328.4 41.6\" fill=\"none\" stroke=\"var(--w-s)\" stroke-width=\"3.2\" stroke-linecap=\"round\" /><text x=\"298\" y=\"160\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--ink)\">tidak ada akar real</text>\n</svg>",
+          "caption": "Titik potong parabola dengan sumbu \\(x\\) adalah akar persamaannya."
+        },
+        {
+          "type": "text",
+          "html": "<table><thead><tr><th>Nilai \\(D\\)</th><th>Akar persamaannya</th></tr></thead><tbody><tr><td>Positif</td><td>Dua akar real yang berbeda</td></tr><tr><td>Nol</td><td>Dua akar real yang kembar</td></tr><tr><td>Negatif</td><td>Tidak ada akar real</td></tr></tbody></table>"
+        },
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "Kenapa disebut tidak real?",
+          "html": "<p>Buku menyebut akar saat \\(D\\) negatif sebagai akar imajiner. Bilangan seperti itu tidak punya tempat di garis bilangan, dan baru dipelajari lebih lanjut nanti.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Tanpa menghitung akarnya",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Ada berapa akarnya?",
+              "question": "<p>Tentukan banyak akar real \\(3x^2 - 2x - 4 = 0\\).</p>",
+              "steps": [
+                "<p>Tulis \\(a = 3\\), \\(b = -2\\), dan \\(c = -4\\).</p>",
+                "<p>\\(D = (-2)^2 - 4 \\times 3 \\times (-4) = 4 + 48 = 52\\).</p>",
+                "<p>\\(D\\) positif, jadi ada dua akar real yang berbeda.</p>"
+              ]
+            },
+            {
+              "judul": "Akar yang kembar",
+              "question": "<p>Tentukan jenis akar \\(4x^2 - 12x + 9 = 0\\).</p>",
+              "steps": [
+                "<p>\\(b^2 =\\) [[144]]</p>",
+                "<p>\\(4ac =\\) [[144]]</p>",
+                "<p>\\(D =\\) [[0]], jadi kedua akarnya sama, yaitu \\(x = \\frac{12}{8} = \\frac32\\).</p>"
+              ]
+            },
+            {
+              "judul": "Mencari bilangan yang hilang",
+              "question": "<p>Persamaan \\(x^2 + 10x + k = 0\\) punya akar kembar. Berapa nilai \\(k\\)?</p>",
+              "jawab": "25",
+              "keliru": [
+                {
+                  "jawab": "100",
+                  "html": "100 adalah \\(b^2\\). Masih harus dibagi 4."
+                },
+                {
+                  "jawab": "5",
+                  "html": "5 adalah separuh dari 10. Kuadratkan dulu."
+                }
+              ],
+              "bahas": "Akar kembar berarti \\(D = 0\\). Jadi \\(100 - 4k = 0\\) dan \\(k = 25\\)."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Tanda yang membalik kesimpulan"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Kuadrat bilangan negatif",
+              "salah": "\\(b = -5\\), jadi \\(b^2 = -25\\)",
+              "benar": "\\(b^2 = (-5)^2 = 25\\)"
+            },
+            {
+              "judul": "Mengurangi bilangan negatif",
+              "salah": "\\(9 - 4 \\times 2 \\times (-3) = 9 - 24\\)",
+              "benar": "\\(9 - 4 \\times 2 \\times (-3) = 9 + 24\\)",
+              "html": "<p>Kalau \\(a\\) dan \\(c\\) berbeda tanda, \\(D\\) pasti positif.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "title": "Cek Pemahaman",
-          "question": "Jika persamaan kuadrat \\(x^2 - 6x + (2k - 1) = 0\\) memiliki dua akar kembar (akar real identik), maka nilai konstanta \\(k\\) adalah ....",
+          "question": "<p>Diskriminan \\(x^2 - 7x + 5 = 0\\) adalah&nbsp;…</p>",
           "options": {
-            "A": "5",
-            "B": "4",
-            "C": "3",
-            "D": "6"
-          },
-          "answer": "A",
-          "hint": "Syarat dua akar kembar adalah Diskriminan D = b² - 4ac = 0.",
-          "explanation": "D = (-6)² - 4(1)(2k - 1) = 36 - 8k + 4 = 40 - 8k. Syarat D = 0 ⇒ 40 - 8k = 0 ⇒ 8k = 40 ⇒ k = 5."
-        },
-        {
-          "type": "check",
-          "question": "Agar \\(x^2 + 6x + m = 0\\) mempunyai dua akar real berbeda, nilai m harus memenuhi ....",
-          "options": {
-            "A": "\\(m > 9\\)",
-            "B": "\\(m = 9\\)",
-            "C": "\\(m < 9\\)",
-            "D": "\\(m < -9\\)"
+            "A": "69",
+            "B": "44",
+            "C": "29",
+            "D": "\\(-69\\)"
           },
           "answer": "C",
-          "explanation": "Dua akar real berbeda berarti D > 0: 36 − 4m > 0, sehingga m < 9."
+          "hint": "\\(b = -7\\), dan kuadratnya positif.",
+          "explanation": "\\(D = (-7)^2 - 4 \\times 1 \\times 5 = 49 - 20 = 29\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Persamaan yang tidak punya akar real adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(x^2 - 4x - 7 = 0\\)",
+            "B": "\\(2x^2 + 3x + 4 = 0\\)",
+            "C": "\\(x^2 + 6x + 9 = 0\\)",
+            "D": "\\(3x^2 - 5x + 1 = 0\\)"
+          },
+          "answer": "B",
+          "hint": "Cari yang diskriminannya negatif.",
+          "explanation": "Untuk \\(2x^2 + 3x + 4 = 0\\), \\(D = 9 - 32 = -23\\). Yang pertama 44, yang ketiga 0, dan yang keempat 13."
+        },
+        {
+          "type": "check",
+          "question": "<p>Supaya \\(x^2 - 6x + m = 0\\) punya dua akar real yang berbeda, nilai \\(m\\) harus&nbsp;…</p>",
+          "options": {
+            "A": "sama dengan 9",
+            "B": "lebih dari 9",
+            "C": "kurang dari 36",
+            "D": "kurang dari 9"
+          },
+          "answer": "D",
+          "hint": "Dua akar berbeda berarti \\(D\\) positif.",
+          "explanation": "\\(36 - 4m &gt; 0\\), jadi \\(4m &lt; 36\\) dan \\(m &lt; 9\\). Kalau tepat 9, akarnya kembar."
         }
       ]
     },
     {
       "id": "teorema-vieta-jumlah-kali-akar",
-      "title": "Operasi Aljabar Akar-Akar Kuadrat: Teorema Vieta",
-      "kind": "artikel",
-      "duration": "3 menit",
+      "title": "Jumlah dan Hasil Kali Akar",
+      "kind": "simulasi",
+      "duration": "11 menit",
+      "ringkas": "Sebutkan dua bilangan, dan persamaannya bisa ditulis dalam lima detik. Rahasianya hanya jumlah dan hasil kali.",
+      "pola": "matematika",
+      "sampul": "gambar/topi-sulap.webp",
+      "skrip": "kuadrat",
+      "lama": [
+        "menyusun-persamaan-kuadrat-baru"
+      ],
+      "soal": [
+        [
+          14
+        ]
+      ],
       "blocks": [
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Ukuran dari Keliling dan Luas",
-          "html": "<p>Sebuah taman persegi panjang berkeliling 34 m dan berluas 60 m². Panjang dan lebarnya berjumlah 17 dan hasil kalinya 60. Dua bilangan dengan jumlah dan hasil kali tertentu selalu merupakan akar-akar satu persamaan kuadrat, di sini \\(x^2 - 17x + 60 = 0\\), dengan akar 12 dan 5. Hubungan inilah yang dirumuskan Vieta.</p>"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Sulap dua bilangan"
+        },
+        {
+          "type": "image",
+          "src": "gambar/topi-sulap.webp",
+          "alt": "Dua kartu bertuliskan minus 3 dan 5 muncul dari topi pesulap",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
         },
         {
           "type": "text",
-          "html": "<p>Jika \\(x_1\\) dan \\(x_2\\) akar-akar \\(ax^2 + bx + c = 0\\), jumlah dan hasil kali keduanya bisa dihitung <b>tanpa mencari akarnya</b>. Dari rumus ABC, \\(x_1 + x_2 = \\dfrac{-b + \\sqrt D}{2a} + \\dfrac{-b - \\sqrt D}{2a} = -\\dfrac{b}{a}\\), dan hasil kalinya \\(\\dfrac{b^2 - D}{4a^2} = \\dfrac{c}{a}\\).</p><p>Bentuk lain dinyatakan dengan jumlah dan hasil kali itu, misalnya</p>\\[x_1^2 + x_2^2 = (x_1 + x_2)^2 - 2x_1x_2, \\qquad \\frac{1}{x_1} + \\frac{1}{x_2} = \\frac{x_1 + x_2}{x_1 x_2}.\\]"
+          "html": "<p>Penonton memilih \\(-3\\) dan 5. Pesulap langsung menulis \\(x^2 - 2x - 15 = 0\\), dan kedua bilangan itu memang akarnya.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Dari mana datangnya \\(-2\\) dan \\(-15\\)?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Geser kedua akarnya"
+        },
+        {
+          "type": "alat",
+          "nama": "dua-akar",
+          "title": "Dari akar ke persamaan",
+          "caption": "<p>Seret titiknya, atau pakai penggeser.</p>",
+          "misi": [
+            {
+              "k": "lawan",
+              "t": "Buat persamaan tanpa suku \\(x\\), tetapi konstantanya ada"
+            },
+            {
+              "k": "nol",
+              "t": "Buat persamaan tanpa konstanta, tetapi suku \\(x\\) ada"
+            },
+            {
+              "k": "target",
+              "t": "Buat persamaan \\(x^2 + x - 12 = 0\\)"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Konstantanya selalu sama dengan hasil kali kedua akar. Koefisien \\(x\\) selalu <b>lawan</b> dari jumlahnya.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Buka kurungnya"
+        },
+        {
+          "type": "text",
+          "html": "\\[(x - x_1)(x - x_2) = x^2 - (x_1 + x_2)x + x_1x_2\\]\n<p>Tanda kurang di depan jumlah akar datang dari kedua kurungnya. Di bagian konstanta, dua tanda kurang dikalikan menjadi tambah.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Bolak-balik"
         },
         {
           "type": "callout",
           "variant": "rumus",
-          "title": "Teorema Vieta",
-          "html": "\\[x_1 + x_2 = -\\frac{b}{a}, \\qquad x_1 \\cdot x_2 = \\frac{c}{a}\\]"
+          "title": "Jumlah dan hasil kali akar",
+          "html": "<p>Untuk \\(ax^2 + bx + c = 0\\):</p>\n\\[x_1 + x_2 = -\\frac{b}{a}\\]\n\\[x_1 \\times x_2 = \\frac{c}{a}\\]\n<p>Sebaliknya, persamaan yang akarnya \\(x_1\\) dan \\(x_2\\) adalah</p>\n\\[x^2 - (x_1 + x_2)x + x_1x_2 = 0\\]"
         },
         {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Akar-akar \\(2x^2 - 6x - 5 = 0\\) adalah \\(x_1\\) dan \\(x_2\\). Tentukan \\(x_1^2 + x_2^2\\).</p>",
-          "steps": [
-            "\\(x_1 + x_2 = -\\tfrac{-6}{2} = 3\\) dan \\(x_1 x_2 = -\\tfrac52\\).",
-            "\\(x_1^2 + x_2^2 = 3^2 - 2\\left(-\\tfrac52\\right) = 9 + 5 = 14\\)."
-          ],
-          "answer": "14"
+          "type": "callout",
+          "variant": "info",
+          "title": "Catatan buku",
+          "html": "<p>Halaman 146 menulis \\(pq = -\\frac{c}{a}\\). Tanda minusnya tidak seharusnya ada. Akibatnya, jawaban contoh di halaman 147 juga keliru. Persamaan yang akarnya \\(\\frac{1}{2p}\\) dan \\(\\frac{1}{2q}\\) seharusnya \\(x^2 - \\frac{2}{21}x - \\frac{1}{84} = 0\\).</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Tanpa mencari akarnya",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Menyusun persamaan",
+              "question": "<p>Susun persamaan yang akarnya 6 dan \\(-1\\).</p>",
+              "steps": [
+                "<p>Jumlahnya 5 dan hasil kalinya \\(-6\\).</p>",
+                "<p>Balik tanda jumlahnya: \\(x^2 - 5x - 6 = 0\\).</p>",
+                "<p>Periksa dengan \\(x = 6\\): \\(36 - 30 - 6 = 0\\). Cocok.</p>"
+              ]
+            },
+            {
+              "judul": "Menghitung bentuk lain",
+              "question": "<p>Akar \\(2x^2 - 8x + 3 = 0\\) adalah \\(p\\) dan \\(q\\). Hitung \\(p^2 + q^2\\).</p>",
+              "steps": [
+                "<p>\\(p + q =\\) [[4]]</p>",
+                "<p>\\(p \\times q =\\) [[1,5]]</p>",
+                "<p>Karena \\((p + q)^2 = p^2 + 2pq + q^2\\), maka \\(p^2 + q^2 = 16 - 3 =\\) [[13]].</p>"
+              ]
+            },
+            {
+              "judul": "Akar yang ditambah 1",
+              "question": "<p>Akar \\(x^2 - 4x + 1 = 0\\) adalah \\(p\\) dan \\(q\\). Berapa hasil kali \\((p + 1)(q + 1)\\)?</p>",
+              "jawab": "6",
+              "keliru": [
+                {
+                  "jawab": "2",
+                  "html": "Menambah 1 pada kedua akar tidak sama dengan menambah 1 pada hasil kalinya. Buka dulu kurungnya."
+                },
+                {
+                  "jawab": "4",
+                  "html": "4 adalah jumlah akarnya."
+                }
+              ],
+              "bahas": "\\((p + 1)(q + 1) = pq + (p + q) + 1 = 1 + 4 + 1 = 6\\)."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Dua yang sering terlewat"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Tanda jumlah akar",
+              "salah": "\\(x^2 - 7x + 10 = 0\\), jadi jumlah akarnya \\(-7\\)",
+              "benar": "Jumlah akarnya 7",
+              "html": "<p>Akarnya 2 dan 5. Keduanya positif, jadi jumlahnya pasti positif.</p>"
+            },
+            {
+              "judul": "Lupa membagi dengan a",
+              "salah": "\\(2x^2 - 8x + 3 = 0\\), jadi jumlah akarnya 8",
+              "benar": "Jumlah akarnya \\(\\frac{8}{2} = 4\\)"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Akar-akar \\(x^2 - 7x + 4 = 0\\) adalah \\(x_1\\) dan \\(x_2\\). Nilai \\(\\dfrac{1}{x_1} + \\dfrac{1}{x_2}\\) adalah ....",
+          "question": "<p>Jumlah dan hasil kali akar \\(3x^2 + 12x - 6 = 0\\) berturut-turut adalah&nbsp;…</p>",
           "options": {
-            "A": "\\(\\tfrac74\\)",
-            "B": "\\(\\tfrac47\\)",
-            "C": "\\(-\\tfrac74\\)",
-            "D": "7"
+            "A": "4 dan \\(-2\\)",
+            "B": "\\(-4\\) dan \\(-2\\)",
+            "C": "\\(-4\\) dan 2",
+            "D": "\\(-12\\) dan \\(-6\\)"
+          },
+          "answer": "B",
+          "hint": "Bagi semua suku dengan 3 dulu.",
+          "explanation": "Persamaannya menjadi \\(x^2 + 4x - 2 = 0\\). Jumlah akarnya \\(-4\\) dan hasil kalinya \\(-2\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Persamaan kuadrat yang akarnya \\(-5\\) dan \\(-2\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(x^2 - 7x + 10 = 0\\)",
+            "B": "\\(x^2 + 7x - 10 = 0\\)",
+            "C": "\\(x^2 - 3x - 10 = 0\\)",
+            "D": "\\(x^2 + 7x + 10 = 0\\)"
+          },
+          "answer": "D",
+          "hint": "Jumlahnya \\(-7\\). Tandanya dibalik saat ditulis di persamaan.",
+          "explanation": "Jumlahnya \\(-7\\) dan hasil kalinya 10, jadi \\(x^2 + 7x + 10 = 0\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Akar \\(x^2 - 6x + 4 = 0\\) adalah \\(p\\) dan \\(q\\). Nilai \\(\\frac1p + \\frac1q\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(\\frac32\\)",
+            "B": "\\(\\frac23\\)",
+            "C": "6",
+            "D": "24"
           },
           "answer": "A",
-          "explanation": "x₁ + x₂ = 7 dan x₁x₂ = 4, jadi 1/x₁ + 1/x₂ = (x₁ + x₂)/(x₁x₂) = 7/4."
+          "hint": "Samakan penyebutnya: \\(\\frac1p + \\frac1q = \\frac{p + q}{pq}\\).",
+          "explanation": "Jumlahnya 6 dan hasil kalinya 4, jadi nilainya \\(\\frac64 = \\frac32\\)."
         }
       ]
     },
     {
-      "id": "menyusun-persamaan-kuadrat-baru",
-      "title": "Menyusun Persamaan Kuadrat Baru yang Akar-Akarnya Diketahui",
-      "kind": "latihan",
-      "duration": "5 menit",
+      "id": "persamaan-kuadrat-dalam-cerita",
+      "title": "Dari Cerita ke Persamaan",
+      "kind": "simulasi",
+      "duration": "12 menit",
+      "ringkas": "Bingkai foto, kereta yang dipercepat, dan pagar kebun ternyata berakhir di persamaan yang sama bentuknya.",
+      "pola": "matematika",
+      "sampul": "gambar/foto-berbingkai.webp",
+      "skrip": "kuadrat",
+      "soal": [
+        [
+          16
+        ]
+      ],
       "blocks": [
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Merancang Soal dengan Jawaban yang Diinginkan",
-          "html": "<p>Guru yang menyusun ujian dan pembuat teka-teki sering bekerja terbalik: mereka memilih jawabannya dulu, lalu membuat persamaan yang akarnya tepat jawaban itu. Insinyur kendali juga merancang sistem yang \"akarnya\" berada di tempat tertentu agar mesin bergerak stabil.</p>"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Bingkai seluas fotonya"
         },
         {
-          "type": "callout",
-          "variant": "tips",
-          "title": "Menyusun persamaan dari akar-akarnya",
-          "html": "<p>Jika akar-akarnya \\(x_1\\) dan \\(x_2\\), persamaannya \\((x - x_1)(x - x_2) = 0\\). Contoh: akar 3 dan −5 menghasilkan \\((x - 3)(x + 5) = 0\\), atau \\(x^2 + 2x - 15 = 0\\).</p>"
+          "type": "image",
+          "src": "gambar/foto-berbingkai.webp",
+          "alt": "Foto gunung dan danau berbingkai kayu di dinding, di atas lemari dengan vas dan buku",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
         },
         {
           "type": "text",
-          "html": "<p>Jika dijabarkan, \\((x - x_1)(x - x_2) = 0\\) menjadi</p>\\[x^2 - (x_1 + x_2)x + x_1 x_2 = 0.\\]<p>Jadi persamaan kuadrat cukup ditentukan oleh <b>jumlah</b> dan <b>hasil kali</b> akarnya. Ini berguna saat akar baru dinyatakan dari akar lama, misalnya \"dua lebihnya\" atau \"kebalikannya\": hitung jumlah dan hasil kali akar baru dengan teorema Vieta, tanpa mencari akar lama.</p>"
+          "html": "<p>Sebuah foto berukuran \\(18 \\times 12\\) cm akan diberi bingkai yang lebarnya sama di keempat sisi. Luas bingkainya ingin dibuat sama dengan luas fotonya.</p>"
         },
         {
-          "type": "example",
-          "title": "Contoh soal 1",
-          "question": "<p>Susun persamaan kuadrat yang akarnya \\(\\tfrac12\\) dan −3, dengan koefisien bulat.</p>",
-          "steps": [
-            "\\(\\left(x - \\tfrac12\\right)(x + 3) = 0\\).",
-            "Kalikan 2 agar bulat: \\((2x - 1)(x + 3) = 0\\).",
-            "Jabarkan: \\(2x^2 + 5x - 3 = 0\\)."
+          "type": "tebak",
+          "id": "lebar-bingkai",
+          "question": "<p>Kira-kira berapa lebar bingkainya?</p>",
+          "options": [
+            "3&nbsp;cm",
+            "6&nbsp;cm",
+            "9&nbsp;cm"
           ],
-          "answer": "2x² + 5x − 3 = 0"
+          "benar": 0,
+          "terbukti": "Bingkai 3&nbsp;cm sudah menambah luas sebanyak luas fotonya.",
+          "meleset": "Ternyata cukup 3&nbsp;cm, karena bingkainya mengelilingi keempat sisi."
         },
         {
-          "type": "example",
-          "title": "Contoh soal 2",
-          "question": "<p>Akar-akar \\(x^2 - 3x - 4 = 0\\) adalah α dan β. Susun persamaan kuadrat yang akarnya \\(\\alpha + 2\\) dan \\(\\beta + 2\\).</p>",
-          "steps": [
-            "Vieta: \\(\\alpha + \\beta = 3\\) dan \\(\\alpha\\beta = -4\\).",
-            "Jumlah akar baru: \\((\\alpha + 2) + (\\beta + 2) = 3 + 4 = 7\\).",
-            "Hasil kali akar baru: \\(\\alpha\\beta + 2(\\alpha + \\beta) + 4 = -4 + 6 + 4 = 6\\).",
-            "Persamaan baru: \\(x^2 - 7x + 6 = 0\\). (Periksa: akar lama 4 dan −1, akar baru 6 dan 1.)"
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Lebarkan bingkainya"
+        },
+        {
+          "type": "alat",
+          "nama": "bingkai",
+          "title": "Atur lebar bingkainya",
+          "misi": [
+            {
+              "k": "seluruh",
+              "t": "Buat luas seluruhnya 280&nbsp;cm²"
+            },
+            {
+              "k": "sama",
+              "t": "Buat luas bingkai sama dengan luas foto"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Bertambah di dua sisi"
+        },
+        {
+          "type": "text",
+          "html": "<p>Bingkai ada di kiri dan di kanan, jadi panjangnya bertambah \\(2x\\), bukan \\(x\\). Begitu juga lebarnya. Luas seluruhnya harus dua kali luas foto, yaitu 432&nbsp;cm².</p>\n\\[(18 + 2x)(12 + 2x) = 432\\]\n\\[x^2 + 15x - 54 = 0\\]\n\\[(x + 18)(x - 3) = 0\\]\n<p>Akarnya \\(-18\\) dan 3. Bingkai tidak mungkin selebar \\(-18\\) cm, jadi jawabannya 3&nbsp;cm.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Empat langkah"
+        },
+        {
+          "type": "alur",
+          "title": "Dari cerita ke jawaban",
+          "items": [
+            {
+              "html": "Misalkan yang ditanyakan sebagai x"
+            },
+            {
+              "html": "Tulis hubungannya menjadi persamaan"
+            },
+            {
+              "html": "Selesaikan persamaannya",
+              "penting": true
+            },
+            {
+              "html": "Cocokkan setiap akar dengan ceritanya"
+            }
           ],
-          "answer": "x² − 7x + 6 = 0"
+          "cabang": [
+            "Tidak masuk akal, misalnya panjang negatif: buang",
+            "Masuk akal: tulis dengan satuannya"
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Bilangan, kereta, dan pagar",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Dua bilangan berurutan",
+              "question": "<p>Hasil kali dua bilangan bulat positif yang berurutan adalah 156. Berapa kedua bilangan itu?</p>",
+              "steps": [
+                "<p>Misalkan bilangannya \\(x\\) dan \\(x + 1\\).</p>",
+                "<p>Persamaannya \\(x(x + 1) = 156\\), atau \\(x^2 + x - 156 = 0\\).</p>",
+                "<p>Faktorkan: \\((x + 13)(x - 12) = 0\\), jadi \\(x = 12\\) atau \\(x = -13\\).</p>",
+                "<p>Yang diminta bilangan positif, jadi jawabannya 12 dan 13.</p>"
+              ]
+            },
+            {
+              "judul": "Kereta yang dipercepat",
+              "question": "<p>Jarak dua stasiun 240&nbsp;km. Kalau kecepatannya dinaikkan 20&nbsp;km/jam, kereta tiba 1 jam lebih cepat. Berapa kecepatannya semula?</p>",
+              "steps": [
+                "<p>Selisih waktunya 1 jam: \\(\\frac{240}{v} - \\frac{240}{v + 20} = 1\\).</p>",
+                "<p>Kalikan semuanya dengan \\(v(v + 20)\\), lalu rapikan: \\(v^2 + 20v -\\) [[4.800|4800]] \\(= 0\\).</p>",
+                "<p>Faktorkan: \\((v + 80)(v - 60) = 0\\), jadi \\(v =\\) [[60]] km/jam.</p>",
+                "<p>Periksa: semula [[4]] jam, setelah dipercepat 3 jam. Selisihnya 1 jam.</p>"
+              ]
+            },
+            {
+              "judul": "Pagar kebun",
+              "question": "<p>Kebun persegi panjang dikelilingi pagar 34&nbsp;m dan luasnya 60&nbsp;m². Berapa panjang sisi yang lebih panjang?</p>",
+              "jawab": "12",
+              "satuan": "m",
+              "keliru": [
+                {
+                  "jawab": "5",
+                  "html": "5&nbsp;m adalah sisi yang lebih pendek."
+                },
+                {
+                  "jawab": "17",
+                  "html": "17&nbsp;m adalah jumlah panjang dan lebarnya."
+                }
+              ],
+              "bahas": "Panjang ditambah lebar 17&nbsp;m, jadi \\(x(17 - x) = 60\\) atau \\(x^2 - 17x + 60 = 0\\). Akarnya 5 dan 12."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Hitungannya benar, jawabannya belum"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Menulis semua akar",
+              "salah": "Lebar bingkainya \\(-18\\) cm atau 3&nbsp;cm",
+              "benar": "Lebar bingkainya 3&nbsp;cm",
+              "html": "<p>Persamaan tidak tahu bahwa yang dicari adalah panjang. Kamu yang memeriksanya.</p>"
+            },
+            {
+              "judul": "Bingkai hanya ditambahkan sekali",
+              "salah": "Panjang seluruhnya \\(18 + x\\)",
+              "benar": "Panjang seluruhnya \\(18 + 2x\\)"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "title": "Cek Pemahaman",
-          "question": "Persamaan kuadrat baru yang akar-akarnya dua kali dari akar-akar persamaan \\(x^2 - 5x + 6 = 0\\) adalah ....",
+          "question": "<p>Selisih dua bilangan positif adalah 4 dan hasil kalinya 96. Bilangan yang lebih besar adalah&nbsp;…</p>",
           "options": {
-            "A": "x² - 5x + 12 = 0",
-            "B": "x² - 10x + 24 = 0",
-            "C": "2x² - 10x + 12 = 0",
-            "D": "x² - 10x + 12 = 0"
+            "A": "8",
+            "B": "16",
+            "C": "12",
+            "D": "24"
+          },
+          "answer": "C",
+          "hint": "Misalkan bilangan kecilnya \\(x\\), jadi yang besar \\(x + 4\\).",
+          "explanation": "\\(x^2 + 4x - 96 = 0\\), jadi \\((x + 12)(x - 8) = 0\\). Bilangannya 8 dan 12. 8 adalah bilangan yang lebih kecil."
+        },
+        {
+          "type": "check",
+          "question": "<p>Hipotenusa sebuah segitiga siku-siku 13&nbsp;cm. Kedua sisi tegaknya berselisih 7&nbsp;cm. Sisi tegak yang lebih pendek adalah&nbsp;…</p>",
+          "options": {
+            "A": "5&nbsp;cm",
+            "B": "6&nbsp;cm",
+            "C": "7&nbsp;cm",
+            "D": "12&nbsp;cm"
+          },
+          "answer": "A",
+          "hint": "Pakai Pythagoras: \\(x^2 + (x + 7)^2 = 13^2\\).",
+          "explanation": "\\(2x^2 + 14x - 120 = 0\\), atau \\(x^2 + 7x - 60 = 0\\). Jadi \\((x + 12)(x - 5) = 0\\) dan \\(x = 5\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Lama mengisi sebuah tangki, dalam jam, adalah akar persamaan yang nilainya 2,5 dan \\(-6\\). Jawaban yang tepat adalah&nbsp;…</p>",
+          "options": {
+            "A": "2 jam 5 menit",
+            "B": "2 jam 30 menit",
+            "C": "2 jam 50 menit",
+            "D": "6 jam"
           },
           "answer": "B",
-          "hint": "Akar-akar semula adalah 2 dan 3. Akar-akar baru adalah 4 dan 6.",
-          "explanation": "Akar baru α = 2(2) = 4 dan β = 2(3) = 6. Persamaan kuadrat baru: (x - 4)(x - 6) = x² - 10x + 24 = 0."
+          "hint": "Buang akar yang tidak mungkin, lalu ubah 0,5 jam menjadi menit.",
+          "explanation": "Waktu tidak mungkin negatif, jadi 2,5 jam. Setengah jam adalah 30 menit."
         }
       ]
     },
     {
       "id": "pengantar-fungsi-kuadrat-parabola",
-      "title": "Pengertian Fungsi Kuadrat f(x) = ax^2 + bx + c dan Bentuk Parabola",
+      "title": "Bentuk Parabola",
       "kind": "simulasi",
-      "duration": "6 menit",
+      "duration": "11 menit",
+      "ringkas": "Tiga bilangan sudah cukup untuk menentukan ke mana parabola terbuka, seberapa ramping, dan di mana ia memotong sumbu.",
+      "pola": "matematika",
+      "sampul": "gambar/bola-basket.webp",
+      "skrip": "kuadrat",
+      "soal": [
+        [
+          5
+        ]
+      ],
       "blocks": [
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Lengkung Air Mancur dan Lampu Mobil",
-          "html": "<p>Saat air mancur menyembur ke udara, tetesan airnya tidak jatuh membentuk garis patah tajam, melainkan melengkung anggun membentuk kurva simetris sempurna sebelum jatuh kembali ke kolam. Bentuk lengkungan yang sama persis ditemukan pada tali gantung jembatan dan reflektor lampu depan mobil.</p><p>Lengkungan istimewa ini dinamakan <b>Parabola</b>, wujud visual dari persamaan derajat dua: <b>Fungsi Kuadrat</b>.</p>"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Jalur yang selalu melengkung"
+        },
+        {
+          "type": "image",
+          "src": "gambar/bola-basket.webp",
+          "alt": "Seorang pemain melempar bola basket; tujuh kedudukan bola membentuk lengkungan sampai ke ring",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
         },
         {
           "type": "text",
-          "html": "<p>Fungsi <b>f(x) = ax² + bx + c</b> (a ≠ 0) disebut fungsi kuadrat. Grafiknya berbentuk <b>parabola</b>. Setiap koefisien memberi informasi tentang bentuk grafik.</p>"
+          "html": "<p>Bola yang dilempar naik, melambat, lalu turun. Turunnya melengkung sama seperti naiknya.</p>"
         },
         {
-          "type": "callout",
-          "variant": "definisi",
-          "title": "Definisi Konseptual: Fungsi Kuadrat dan Parabola",
-          "html": "<p>Fungsi kuadrat adalah fungsi \\(f(x) = ax^2 + bx + c\\) dengan \\(a \\ne 0\\). Grafiknya disebut <b>parabola</b>: terbuka ke atas jika \\(a > 0\\) (mempunyai nilai minimum) dan terbuka ke bawah jika \\(a < 0\\) (mempunyai nilai maksimum). Grafik memotong sumbu y di \\((0, c)\\).</p>"
+          "type": "tanya",
+          "html": "<p>Rumus seperti apa yang grafiknya melengkung seperti jalur bola itu?</p>"
         },
         {
           "type": "text",
-          "html": "<p>Cara paling dasar menggambar parabola adalah membuat tabel nilai, menandai titik-titiknya, lalu menghubungkannya dengan kurva mulus, bukan garis patah. Perhatikan bahwa nilai-nilai di tabel berulang secara simetris: parabola selalu simetris terhadap satu garis tegak. Makin besar \\(|a|\\), makin sempit parabolanya.</p>"
+          "html": "<p>Garis lurus jelas tidak cocok. Coba \\(f(x) = x^2\\).</p>\n<table><thead><tr><th class=\"tengah\">\\(x\\)</th><th class=\"tengah\">\\(-3\\)</th><th class=\"tengah\">\\(-2\\)</th><th class=\"tengah\">\\(-1\\)</th><th class=\"tengah\">0</th><th class=\"tengah\">1</th><th class=\"tengah\">2</th><th class=\"tengah\">3</th></tr></thead><tbody><tr><td class=\"tengah\">\\(x^2\\)</td><td class=\"tengah\">9</td><td class=\"tengah\">4</td><td class=\"tengah\">1</td><td class=\"tengah\">0</td><td class=\"tengah\">1</td><td class=\"tengah\">4</td><td class=\"tengah\">9</td></tr></tbody></table>\n<p>Nilainya turun lalu naik lagi, dan kiri sama dengan kanan. Grafik seperti ini disebut <b>parabola</b>.</p>"
         },
         {
-          "type": "sim",
-          "src": "sim/parabola.html",
-          "title": "Penjelajah fungsi kuadrat",
-          "height": 560,
-          "caption": "Geser a, b, dan c. Perhatikan apa yang berubah saat a bertanda negatif, saat c berubah, dan kapan grafik tidak memotong sumbu x."
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Ubah satu per satu"
         },
         {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Buat tabel nilai \\(f(x) = x^2 - 2x - 3\\) untuk \\(x = -1, 0, 1, 2, 3\\), lalu jelaskan bentuk grafiknya.</p>",
-          "steps": [
-            "\\(f(-1) = 0\\), \\(f(0) = -3\\), \\(f(1) = -4\\), \\(f(2) = -3\\), \\(f(3) = 0\\).",
-            "Titiknya: (−1, 0), (0, −3), (1, −4), (2, −3), (3, 0).",
-            "Nilai f(0) = f(2) dan f(−1) = f(3), jadi grafik simetris terhadap garis x = 1. Titik terendahnya (1, −4).",
-            "a = 1 > 0, jadi parabola terbuka ke atas dan memotong sumbu y di (0, −3)."
-          ],
-          "answer": "Parabola terbuka ke atas, simetris terhadap x = 1, titik terendah (1, −4)"
+          "type": "alat",
+          "nama": "parabola",
+          "title": "Peran a, b, dan c",
+          "caption": "<p>Ubah satu penggeser dulu, amati, baru ubah yang lain.</p>",
+          "misi": [
+            {
+              "k": "bawah",
+              "t": "Buat parabola yang terbuka ke bawah dan memotong sumbu \\(y\\) di 4"
+            },
+            {
+              "k": "singgung",
+              "t": "Dengan \\(b\\) bukan nol, buat parabola yang hanya menyentuh sumbu \\(x\\) di satu titik"
+            },
+            {
+              "k": "lurus",
+              "t": "Cari nilai \\(a\\) yang membuat grafiknya bukan parabola lagi"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Kuadrat tidak pernah negatif"
+        },
+        {
+          "type": "text",
+          "html": "<p>Karena \\(x^2\\) tidak pernah negatif, tanda \\(a\\) menentukan arahnya. Kalau \\(a\\) positif, kedua ujungnya naik. Kalau negatif, keduanya turun. Di \\(x = 0\\), suku \\(ax^2\\) dan \\(bx\\) hilang, jadi yang tersisa hanya \\(c\\).</p>"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg class=\"gambar\" viewBox=\"0 0 360 222\" role=\"img\" aria-label=\"Empat parabola dengan puncak yang sama: 3x kuadrat paling ramping, seperempat x kuadrat lebar, dan minus setengah x kuadrat terbuka ke bawah\" font-family=\"var(--font)\">\n<path d=\"M30 14V210\" stroke=\"var(--line)\"/><path d=\"M60 14V210\" stroke=\"var(--line)\"/><path d=\"M90 14V210\" stroke=\"var(--line)\"/><path d=\"M120 14V210\" stroke=\"var(--line)\"/><path d=\"M150 14V210\" stroke=\"var(--line)\"/><path d=\"M180 14V210\" stroke=\"var(--line)\"/><path d=\"M210 14V210\" stroke=\"var(--line)\"/><path d=\"M240 14V210\" stroke=\"var(--line)\"/><path d=\"M270 14V210\" stroke=\"var(--line)\"/><path d=\"M300 14V210\" stroke=\"var(--line)\"/><path d=\"M330 14V210\" stroke=\"var(--line)\"/><path d=\"M30 200H330\" stroke=\"var(--line)\"/><path d=\"M30 178H330\" stroke=\"var(--line)\"/><path d=\"M30 156H330\" stroke=\"var(--line)\"/><path d=\"M30 134H330\" stroke=\"var(--line)\"/><path d=\"M30 112H330\" stroke=\"var(--line)\"/><path d=\"M30 90H330\" stroke=\"var(--line)\"/><path d=\"M30 68H330\" stroke=\"var(--line)\"/><path d=\"M30 46H330\" stroke=\"var(--line)\"/><path d=\"M30 24H330\" stroke=\"var(--line)\"/><path d=\"M24 112H338M180 216V8\" stroke=\"var(--ink)\" stroke-width=\"1.8\" fill=\"none\"/><path d=\"M144 17L145.2 23.2L146.4 29.2L147.6 35L148.8 40.6L150 46L151.2 51.2L152.4 56.1L153.6 60.9L154.8 65.4L156 69.8L157.2 73.9L158.4 77.8L159.6 81.5L160.8 85L162 88.2L163.2 91.3L164.4 94.2L165.6 96.8L166.8 99.2L168 101.4L169.2 103.4L170.4 105.2L171.6 106.8L172.8 108.2L174 109.4L175.2 110.3L176.4 111L177.6 111.6L178.8 111.9L180 112L181.2 111.9L182.4 111.6L183.6 111L184.8 110.3L186 109.4L187.2 108.2L188.4 106.8L189.6 105.2L190.8 103.4L192 101.4L193.2 99.2L194.4 96.8L195.6 94.2L196.8 91.3L198 88.2L199.2 85L200.4 81.5L201.6 77.8L202.8 73.9L204 69.8L205.2 65.4L206.4 60.9L207.6 56.1L208.8 51.2L210 46L211.2 40.6L212.4 35L213.6 29.2L214.8 23.2L216 17\" fill=\"none\" stroke=\"var(--w-j)\" stroke-width=\"3.2\" stroke-linecap=\"round\" /><path d=\"M117.6 16.8L119.7 23.1L121.8 29.1L123.8 34.9L125.9 40.5L128 45.9L130.1 51.1L132.2 56.1L134.2 60.8L136.3 65.4L138.4 69.7L140.5 73.8L142.6 77.7L144.6 81.4L146.7 84.9L148.8 88.2L150.9 91.3L153 94.1L155 96.8L157.1 99.2L159.2 101.4L161.3 103.4L163.4 105.2L165.4 106.8L167.5 108.2L169.6 109.4L171.7 110.3L173.8 111L175.8 111.6L177.9 111.9L180 112L182.1 111.9L184.2 111.6L186.2 111L188.3 110.3L190.4 109.4L192.5 108.2L194.6 106.8L196.6 105.2L198.7 103.4L200.8 101.4L202.9 99.2L205 96.8L207 94.1L209.1 91.3L211.2 88.2L213.3 84.9L215.4 81.4L217.4 77.7L219.5 73.8L221.6 69.7L223.7 65.4L225.8 60.8L227.8 56.1L229.9 51.1L232 45.9L234.1 40.5L236.2 34.9L238.2 29.1L240.3 23.1L242.4 16.8\" fill=\"none\" stroke=\"var(--w-d)\" stroke-width=\"3.2\" stroke-linecap=\"round\" /><path d=\"M55.5 17.3L59.7 23.5L63.8 29.5L67.9 35.3L72.1 40.9L76.2 46.2L80.4 51.4L84.5 56.3L88.7 61.1L92.8 65.6L97 69.9L101.1 74L105.3 77.9L109.4 81.6L113.6 85.1L117.8 88.3L121.9 91.4L126 94.2L130.2 96.8L134.3 99.3L138.5 101.5L142.7 103.5L146.8 105.3L150.9 106.8L155.1 108.2L159.2 109.4L163.4 110.3L167.6 111.1L171.7 111.6L175.8 111.9L180 112L184.1 111.9L188.3 111.6L192.4 111.1L196.6 110.3L200.8 109.4L204.9 108.2L209.1 106.8L213.2 105.3L217.3 103.5L221.5 101.5L225.6 99.3L229.8 96.8L234 94.2L238.1 91.4L242.2 88.3L246.4 85.1L250.6 81.6L254.7 77.9L258.9 74L263 69.9L267.1 65.6L271.3 61.1L275.4 56.3L279.6 51.4L283.8 46.2L287.9 40.9L292.1 35.3L296.2 29.5L300.4 23.5L304.5 17.3\" fill=\"none\" stroke=\"var(--w-s)\" stroke-width=\"3.2\" stroke-linecap=\"round\" /><path d=\"M93 204.5L95.9 198.4L98.8 192.6L101.7 186.9L104.6 181.5L107.5 176.2L110.4 171.2L113.3 166.4L116.2 161.7L119.1 157.3L122 153.1L124.9 149.1L127.8 145.3L130.7 141.7L133.6 138.3L136.5 135.1L139.4 132.1L142.3 129.4L145.2 126.8L148.1 124.4L151 122.3L153.9 120.3L156.8 118.6L159.7 117L162.6 115.7L165.5 114.6L168.4 113.6L171.3 112.9L174.2 112.4L177.1 112.1L180 112L182.9 112.1L185.8 112.4L188.7 112.9L191.6 113.6L194.5 114.6L197.4 115.7L200.3 117L203.2 118.6L206.1 120.3L209 122.3L211.9 124.4L214.8 126.8L217.7 129.4L220.6 132.1L223.5 135.1L226.4 138.3L229.3 141.7L232.2 145.3L235.1 149.1L238 153.1L240.9 157.3L243.8 161.7L246.7 166.4L249.6 171.2L252.5 176.2L255.4 181.5L258.3 186.9L261.2 192.6L264.1 198.4L267 204.5\" fill=\"none\" stroke=\"var(--muted)\" stroke-width=\"3.2\" stroke-linecap=\"round\" /><text x=\"220\" y=\"12\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--w-j)\">3x²</text><text x=\"258.4\" y=\"26\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--w-d)\">x²</text><text x=\"306.5\" y=\"26\" text-anchor=\"start\" font-size=\"14\" font-weight=\"700\" fill=\"var(--w-s)\">¼x²</text><text x=\"277\" y=\"204\" text-anchor=\"start\" font-size=\"14\" font-weight=\"700\" fill=\"var(--muted)\">−½x²</text>\n</svg>",
+          "caption": "Makin besar \\(a\\), makin cepat nilainya naik, jadi parabolanya makin ramping."
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Baca dari rumusnya"
+        },
+        {
+          "type": "callout",
+          "variant": "rumus",
+          "title": "Fungsi kuadrat",
+          "html": "\\[f(x) = ax^2 + bx + c, \\quad a \\neq 0\\]"
+        },
+        {
+          "type": "text",
+          "html": "<table><thead><tr><th>Yang ingin diketahui</th><th>Lihat</th></tr></thead><tbody><tr><td>Terbuka ke atas atau ke bawah</td><td>Tanda \\(a\\)</td></tr><tr><td>Ramping atau lebar</td><td>Besar \\(a\\), tanpa tandanya</td></tr><tr><td>Titik potong sumbu \\(y\\)</td><td>\\(c\\)</td></tr><tr><td>Titik potong sumbu \\(x\\)</td><td>Akar \\(ax^2 + bx + c = 0\\)</td></tr></tbody></table>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Membaca ciri grafik",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Terbuka ke atas",
+              "question": "<p>Baca ciri grafik \\(f(x) = 2x^2 - 4x - 6\\).</p>",
+              "steps": [
+                "<p>\\(a = 2\\) positif, jadi terbuka ke atas.</p>",
+                "<p>\\(c = -6\\), jadi memotong sumbu \\(y\\) di \\((0, -6)\\).</p>",
+                "<p>\\(2x^2 - 4x - 6 = 2(x - 3)(x + 1)\\), jadi memotong sumbu \\(x\\) di \\((3, 0)\\) dan \\((-1, 0)\\).</p>"
+              ]
+            },
+            {
+              "judul": "Terbuka ke bawah",
+              "question": "<p>Baca ciri grafik \\(f(x) = -x^2 + 5x - 4\\).</p>",
+              "steps": [
+                "<p>\\(a\\) negatif, jadi terbuka ke [[bawah]].</p>",
+                "<p>Grafiknya memotong sumbu \\(y\\) di [[-4]].</p>",
+                "<p>\\(-x^2 + 5x - 4 = -(x - 1)(x - 4)\\), jadi memotong sumbu \\(x\\) di 1 dan [[4]].</p>"
+              ]
+            },
+            {
+              "judul": "Titik pada grafik",
+              "question": "<p>Titik \\((3, k)\\) terletak pada grafik \\(f(x) = x^2 - 5x + 10\\). Berapa nilai \\(k\\)?</p>",
+              "jawab": "4",
+              "keliru": [
+                {
+                  "jawab": "34",
+                  "html": "Suku tengahnya \\(-5 \\times 3 = -15\\), jadi dikurangkan."
+                },
+                {
+                  "jawab": "10",
+                  "html": "10 adalah nilai fungsinya di \\(x = 0\\)."
+                }
+              ],
+              "bahas": "\\(f(3) = 9 - 15 + 10 = 4\\)."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Salah membaca angka"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "c dikira titik potong sumbu x",
+              "salah": "\\(f(x) = x^2 - 7x + 12\\) memotong sumbu \\(x\\) di 12",
+              "benar": "Grafiknya memotong sumbu \\(y\\) di 12",
+              "html": "<p>Titik potong sumbu \\(x\\)-nya adalah akarnya, 3 dan 4.</p>"
+            },
+            {
+              "judul": "a yang besar dikira lebih lebar",
+              "salah": "Grafik \\(3x^2\\) lebih lebar daripada \\(x^2\\)",
+              "benar": "Grafik \\(3x^2\\) lebih ramping",
+              "html": "<p>Untuk \\(x\\) yang sama, nilainya tiga kali lebih tinggi.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Titik berikut yang terletak pada grafik \\(f(x) = x^2 - 3x + 2\\) adalah ....",
+          "question": "<p>Grafik yang terbuka ke bawah dan memotong sumbu \\(y\\) di atas titik asal adalah&nbsp;…</p>",
           "options": {
-            "A": "(2, 1)",
-            "B": "(3, 2)",
-            "C": "(1, 1)",
-            "D": "(−1, 4)"
+            "A": "\\(f(x) = x^2 - 3x + 2\\)",
+            "B": "\\(f(x) = -x^2 + 2x - 1\\)",
+            "C": "\\(f(x) = -3x^2 + x + 4\\)",
+            "D": "\\(f(x) = 2x^2 - 5\\)"
           },
-          "answer": "B",
-          "explanation": "f(3) = 9 − 9 + 2 = 2, jadi (3, 2) pada grafik. f(2) = 0, f(1) = 0, dan f(−1) = 6, sehingga titik lain tidak terletak pada grafik."
+          "answer": "C",
+          "hint": "Lihat tanda \\(a\\) dan tanda \\(c\\).",
+          "explanation": "Terbuka ke bawah berarti \\(a\\) negatif, dan memotong di atas titik asal berarti \\(c\\) positif. Hanya pilihan ketiga yang memenuhi keduanya."
+        },
+        {
+          "type": "check",
+          "question": "<p>Parabola yang paling lebar adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(y = 3x^2\\)",
+            "B": "\\(y = -2x^2\\)",
+            "C": "\\(y = x^2\\)",
+            "D": "\\(y = -\\frac14x^2\\)"
+          },
+          "answer": "D",
+          "hint": "Bandingkan besar \\(a\\) tanpa melihat tandanya.",
+          "explanation": "Besar \\(a\\) yang terkecil adalah \\(\\frac14\\). Tanda negatifnya hanya membuat parabola terbuka ke bawah."
+        },
+        {
+          "type": "check",
+          "question": "<p>Salah satu titik potong \\(f(x) = x^2 - 2x - 8\\) dengan sumbu \\(x\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\((4, 0)\\)",
+            "B": "\\((2, 0)\\)",
+            "C": "\\((-4, 0)\\)",
+            "D": "\\((0, -8)\\)"
+          },
+          "answer": "A",
+          "hint": "Di sumbu \\(x\\), nilai fungsinya nol.",
+          "explanation": "\\((x - 4)(x + 2) = 0\\), jadi titik potongnya \\((4, 0)\\) dan \\((-2, 0)\\). Titik \\((0, -8)\\) terletak di sumbu \\(y\\)."
         }
       ]
     },
     {
       "id": "sumbu-simetri-dan-titik-puncak",
-      "title": "Sumbu Simetri dan Titik Puncak / Titik Balik Parabola",
-      "kind": "artikel",
-      "duration": "4 menit",
+      "title": "Sumbu Simetri dan Titik Puncak",
+      "kind": "simulasi",
+      "duration": "11 menit",
+      "ringkas": "Cari dua titik yang sama tinggi, ambil tengahnya. Di situlah parabola bisa dilipat tepat menjadi dua.",
+      "pola": "matematika",
+      "sampul": "gambar/gapura.webp",
+      "skrip": "kuadrat",
+      "soal": [
+        [
+          3,
+          11
+        ]
+      ],
       "blocks": [
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Puncak Lengkung Jembatan",
-          "html": "<p>Lengkung baja pada jembatan busur sering berbentuk parabola. Perancang perlu tahu dua hal: di mana titik tertingginya (agar kapal bisa lewat) dan garis tengah yang membagi lengkung menjadi dua bagian sama. Keduanya adalah titik puncak dan sumbu simetri parabola.</p>"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Di mana puncak gapura ini?"
+        },
+        {
+          "type": "image",
+          "src": "gambar/gapura.webp",
+          "alt": "Gapura taman berbentuk parabola yang ditumbuhi bunga, dengan jalan setapak di tengahnya",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
         },
         {
           "type": "text",
-          "html": "<p>Akar-akar \\(ax^2 + bx + c = 0\\) adalah \\(\\dfrac{-b \\pm \\sqrt D}{2a}\\), letaknya simetris di kiri-kanan \\(x = -\\dfrac{b}{2a}\\). Garis tegak itu adalah <b>sumbu simetri</b>, dan titik parabola pada sumbu itu adalah <b>titik puncak</b> (titik balik). Nilai y di puncak adalah nilai minimum (a &gt; 0) atau maksimum (a &lt; 0) fungsi.</p>"
+          "html": "<p>Gapura ini digambar di kertas berpetak. Kaki kirinya di \\(x = 2\\) dan kaki kanannya di \\(x = 8\\).</p>"
+        },
+        {
+          "type": "tebak",
+          "id": "puncak",
+          "question": "<p>Puncaknya tepat di atas titik mana?</p>",
+          "options": [
+            "\\(x = 4\\)",
+            "\\(x = 5\\)",
+            "\\(x = 6\\)"
+          ],
+          "benar": 1,
+          "terbukti": "Kedua kakinya sama tinggi, jadi puncaknya tepat di tengah.",
+          "meleset": "Kedua kaki gapura sama tinggi, jadi puncaknya tepat di tengah 2 dan 8, yaitu 5."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Dua titik yang sama tinggi"
+        },
+        {
+          "type": "alat",
+          "nama": "lipat",
+          "title": "Naik turunkan garisnya",
+          "caption": "<p>Titik hijau adalah tengah dari dua titik jingga.</p>",
+          "misi": [
+            {
+              "k": "lima",
+              "t": "Coba lima ketinggian. Di mana titik hijaunya berbaris?"
+            },
+            {
+              "k": "satu",
+              "t": "Pertemukan kedua titik jingga pada \\(x^2 - 4x - 1\\)"
+            },
+            {
+              "k": "dua",
+              "t": "Pertemukan kedua titik jingga pada \\(-x^2 - 2x + 5\\)"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Titik tengahnya selalu berada di satu garis tegak. Garis itu disebut <b>sumbu simetri</b>, dan tempat kedua titik bertemu disebut <b>titik puncak</b>.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Sama jauh dari tengah"
+        },
+        {
+          "type": "text",
+          "html": "<p>Rumus ABC menyembunyikan jawabannya. Kedua akar sebenarnya satu titik tengah yang ditambah dan dikurangi bilangan yang sama.</p>\n\\[x = -\\frac{b}{2a} \\pm \\frac{\\sqrt{D}}{2a}\\]\n<p>Jadi titik tengahnya selalu \\(-\\frac{b}{2a}\\), dan nilai \\(c\\) tidak ikut menentukan.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Cari x dulu, baru y"
         },
         {
           "type": "callout",
           "variant": "rumus",
-          "title": "Sumbu Simetri dan Titik Puncak",
-          "html": "\\[x_p = -\\frac{b}{2a}, \\qquad y_p = f(x_p) = -\\frac{D}{4a}\\]"
+          "title": "Titik puncak",
+          "html": "\\[x_p = -\\frac{b}{2a}\\]\n\\[y_p = f(x_p)\\]\n<p>Sumbu simetrinya garis \\(x = x_p\\). Puncaknya titik terendah kalau \\(a\\) positif, dan titik tertinggi kalau \\(a\\) negatif.</p>"
         },
         {
-          "type": "callout",
-          "variant": "tips",
-          "title": "Langkah menggambar sketsa",
-          "html": "<ol><li>Tentukan arah terbuka dari a.</li><li>Gambar titik puncak dan sumbu simetri.</li><li>Gambar titik potong sumbu y dan pasangannya yang simetris.</li><li>Gambar titik potong sumbu x (jika ada), lalu hubungkan dengan kurva mulus.</li></ol>"
+          "type": "svg",
+          "svg": "<svg class=\"gambar\" viewBox=\"0 0 360 214\" role=\"img\" aria-label=\"Parabola dengan sumbu simetri, titik puncak, dua akar, dan titik potong sumbu y\" font-family=\"var(--font)\">\n<path d=\"M20 14V204\" stroke=\"var(--line)\"/><path d=\"M66 14V204\" stroke=\"var(--line)\"/><path d=\"M112 14V204\" stroke=\"var(--line)\"/><path d=\"M158 14V204\" stroke=\"var(--line)\"/><path d=\"M204 14V204\" stroke=\"var(--line)\"/><path d=\"M250 14V204\" stroke=\"var(--line)\"/><path d=\"M296 14V204\" stroke=\"var(--line)\"/><path d=\"M342 14V204\" stroke=\"var(--line)\"/><path d=\"M20 200H342\" stroke=\"var(--line)\"/><path d=\"M20 180H342\" stroke=\"var(--line)\"/><path d=\"M20 160H342\" stroke=\"var(--line)\"/><path d=\"M20 140H342\" stroke=\"var(--line)\"/><path d=\"M20 120H342\" stroke=\"var(--line)\"/><path d=\"M20 100H342\" stroke=\"var(--line)\"/><path d=\"M20 80H342\" stroke=\"var(--line)\"/><path d=\"M20 60H342\" stroke=\"var(--line)\"/><path d=\"M20 40H342\" stroke=\"var(--line)\"/><path d=\"M20 20H342\" stroke=\"var(--line)\"/><path d=\"M14 140H350M66 210V8\" stroke=\"var(--ink)\" stroke-width=\"1.8\" fill=\"none\"/><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" x=\"348\" y=\"132\" text-anchor=\"end\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">x</text><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" x=\"74\" y=\"16\" text-anchor=\"start\" font-size=\"13\" font-weight=\"600\" fill=\"var(--muted)\">y</text><path d=\"M181.0 14V204\" stroke=\"var(--w-s)\" stroke-width=\"2.2\" stroke-dasharray=\"6 5\"/><path d=\"M49.9 22.5L54.3 33.2L58.6 43.5L63 53.4L67.4 63L71.8 72.2L76.1 81L80.5 89.5L84.9 97.6L89.2 105.4L93.6 112.8L98 119.8L102.3 126.5L106.7 132.8L111.1 138.8L115.5 144.4L119.8 149.6L124.2 154.5L128.6 159L132.9 163.2L137.3 166.9L141.7 170.4L146 173.4L150.4 176.2L154.8 178.5L159.1 180.5L163.5 182.1L167.9 183.4L172.3 184.3L176.6 184.8L181 185L185.4 184.8L189.7 184.3L194.1 183.4L198.5 182.1L202.8 180.5L207.2 178.5L211.6 176.2L216 173.4L220.3 170.4L224.7 167L229.1 163.2L233.4 159L237.8 154.5L242.2 149.6L246.6 144.4L250.9 138.8L255.3 132.8L259.7 126.5L264 119.8L268.4 112.8L272.8 105.4L277.1 97.6L281.5 89.5L285.9 81L290.2 72.2L294.6 63L299 53.4L303.4 43.5L307.7 33.2L312.1 22.5\" fill=\"none\" stroke=\"var(--w-d)\" stroke-width=\"3.2\" stroke-linecap=\"round\"/><circle cx=\"66\" cy=\"60\" r=\"6\" fill=\"var(--w-j)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><circle cx=\"112\" cy=\"140\" r=\"6\" fill=\"var(--w-j)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><circle cx=\"250\" cy=\"140\" r=\"6\" fill=\"var(--w-j)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><circle cx=\"181\" cy=\"185\" r=\"6\" fill=\"var(--w-s)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" x=\"181\" y=\"32\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"var(--w-s)\">sumbu simetri</text><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" x=\"181\" y=\"205\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"var(--w-s)\">puncak</text><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" x=\"78\" y=\"65\" text-anchor=\"start\" font-size=\"13\" font-weight=\"700\" fill=\"var(--w-j)\">titik potong sumbu y</text><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" x=\"105\" y=\"158\" text-anchor=\"end\" font-size=\"13\" font-weight=\"700\" fill=\"var(--w-j)\">akar</text><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" x=\"257\" y=\"158\" text-anchor=\"start\" font-size=\"13\" font-weight=\"700\" fill=\"var(--w-j)\">akar</text>\n</svg>",
+          "caption": "Grafik \\(f(x) = x^2 - 5x + 4\\). Kedua akarnya sama jauh dari sumbu simetri."
         },
         {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Tentukan karakteristik grafik \\(f(x) = -x^2 + 2x + 8\\) dan sketsa grafiknya.</p>",
-          "steps": [
-            "a = −1 &lt; 0: terbuka ke bawah. Titik potong sumbu y: (0, 8), pasangannya yang simetris (2, 8).",
-            "Sumbu simetri \\(x = -\\dfrac{2}{2(-1)} = 1\\). Puncak: \\(f(1) = -1 + 2 + 8 = 9\\), jadi (1, 9) dan nilai maksimum 9.",
-            "Titik potong sumbu x: \\(-x^2 + 2x + 8 = 0 \\Leftrightarrow (x - 4)(x + 2) = 0\\), yaitu (−2, 0) dan (4, 0)."
-          ],
-          "answer": "Puncak (1, 9), sumbu simetri x = 1, memotong sumbu x di (−2, 0) dan (4, 0)"
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Dua hitungan pendek",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Titik terendah",
+              "question": "<p>Tentukan titik puncak \\(f(x) = x^2 - 8x + 10\\).</p>",
+              "steps": [
+                "<p>\\(x_p = -\\frac{-8}{2 \\times 1} = 4\\)</p>",
+                "<p>\\(y_p = 4^2 - 8 \\times 4 + 10 = -6\\)</p>",
+                "<p>Puncaknya \\((4, -6)\\). Karena \\(a\\) positif, itu titik terendahnya.</p>"
+              ]
+            },
+            {
+              "judul": "Titik tertinggi",
+              "question": "<p>Tentukan titik puncak \\(f(x) = -2x^2 + 12x - 11\\).</p>",
+              "steps": [
+                "<p>\\(x_p = -\\frac{12}{2 \\times (-2)} =\\) [[3]]</p>",
+                "<p>\\(y_p = -18 + 36 - 11 =\\) [[7]]</p>",
+                "<p>Karena \\(a\\) negatif, itu titik [[tertinggi|maksimum]].</p>"
+              ]
+            },
+            {
+              "judul": "Nilai terkecil",
+              "question": "<p>Berapa nilai terkecil \\(f(x) = 3x^2 + 6x - 2\\)?</p>",
+              "jawab": "-5",
+              "keliru": [
+                {
+                  "jawab": "-1",
+                  "html": "\\(-1\\) adalah letak sumbu simetrinya. Masukkan ke fungsinya."
+                },
+                {
+                  "jawab": "7",
+                  "html": "Periksa tandanya. Sumbu simetrinya di \\(-1\\), bukan 1."
+                }
+              ],
+              "bahas": "\\(x_p = -\\frac{6}{6} = -1\\) dan \\(f(-1) = 3 - 6 - 2 = -5\\)."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Salah tanda, salah sumbu"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Tanda minus di depan b",
+              "salah": "\\(f(x) = x^2 + 6x\\), jadi sumbu simetrinya \\(x = 3\\)",
+              "benar": "Sumbu simetrinya \\(x = -3\\)",
+              "html": "<p>Kalau \\(a\\) dan \\(b\\) sama tanda, sumbunya di kiri titik asal.</p>"
+            },
+            {
+              "judul": "Letak puncak dan nilai puncak",
+              "salah": "Nilai maksimumnya 3",
+              "benar": "Nilai maksimumnya 7, dicapai saat \\(x = 3\\)",
+              "html": "<p>\"Di mana\" dijawab dengan \\(x_p\\). \"Berapa nilainya\" dijawab dengan \\(y_p\\).</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Titik puncak grafik \\(f(x) = 2x^2 - 8x + 3\\) adalah ....",
+          "question": "<p>Sumbu simetri grafik \\(f(x) = 2x^2 + 10x - 1\\) adalah&nbsp;…</p>",
           "options": {
-            "A": "(−2, 27)",
-            "B": "(2, 3)",
-            "C": "(4, 3)",
-            "D": "(2, −5)"
+            "A": "\\(x = 5\\)",
+            "B": "\\(x = -5\\)",
+            "C": "\\(x = 2{,}5\\)",
+            "D": "\\(x = -2{,}5\\)"
           },
           "answer": "D",
-          "explanation": "x = −(−8)/(2 × 2) = 2 dan f(2) = 8 − 16 + 3 = −5. Puncaknya (2, −5)."
-        }
-      ]
-    },
-    {
-      "id": "bentuk-puncak-vertex-form",
-      "title": "Bentuk Puncak (Vertex Form) f(x) = a(x - h)^2 + k dan Transformasi Parabola",
-      "kind": "latihan",
-      "duration": "6 menit",
-      "blocks": [
-        {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Menggeser Lintasan di Animasi",
-          "html": "<p>Animator game membuat lompatan tokoh dengan satu lengkung parabola dasar, lalu menggesernya ke posisi mana pun di layar. Cukup ubah dua angka, pergeseran mendatar dan tegak, dan seluruh lengkungnya ikut berpindah tanpa berubah bentuk.</p>"
-        },
-        {
-          "type": "text",
-          "html": "<p>Fungsi kuadrat bisa ditulis dalam <b>bentuk puncak</b> \\(f(x) = a(x - h)^2 + k\\). Karena \\((x - h)^2 \\ge 0\\), nilai \\(a(x - h)^2\\) paling kecil (untuk \\(a > 0\\)) atau paling besar (untuk \\(a < 0\\)) saat \\(x = h\\). Jadi puncaknya langsung terbaca: \\((h, k)\\).</p><p>Grafik \\(y = a(x - h)^2 + k\\) adalah grafik \\(y = ax^2\\) yang digeser \\(h\\) satuan mendatar (ke kanan jika \\(h > 0\\)) dan \\(k\\) satuan tegak (ke atas jika \\(k > 0\\)). Bentuk umum diubah ke bentuk puncak dengan melengkapkan kuadrat.</p>"
-        },
-        {
-          "type": "callout",
-          "variant": "rumus",
-          "title": "Bentuk Puncak Fungsi Kuadrat",
-          "html": "\\[f(x) = a(x - h)^2 + k, \\qquad \\text{puncak } (h, k), \\quad \\text{sumbu simetri } x = h\\]"
-        },
-        {
-          "type": "example",
-          "title": "Contoh soal 1",
-          "question": "<p>Ubah \\(f(x) = x^2 - 6x + 11\\) ke bentuk puncak, lalu jelaskan pergeserannya dari \\(y = x^2\\).</p>",
-          "steps": [
-            "\\(x^2 - 6x + 11 = (x^2 - 6x + 9) + 2 = (x - 3)^2 + 2\\).",
-            "Puncaknya (3, 2) dan nilai minimumnya 2.",
-            "Grafiknya adalah \\(y = x^2\\) yang digeser 3 satuan ke kanan dan 2 satuan ke atas."
-          ],
-          "answer": "f(x) = (x − 3)² + 2, puncak (3, 2)"
-        },
-        {
-          "type": "example",
-          "title": "Contoh soal 2",
-          "question": "<p>Jelaskan grafik \\(y = -2(x + 1)^2 + 4\\).</p>",
-          "steps": [
-            "Tulis sebagai \\(-2(x - (-1))^2 + 4\\): \\(h = -1\\), \\(k = 4\\), puncak (−1, 4).",
-            "a = −2 &lt; 0: terbuka ke bawah dan lebih sempit daripada \\(y = -x^2\\). Nilai maksimum 4.",
-            "Grafiknya adalah \\(y = -2x^2\\) yang digeser 1 satuan ke kiri dan 4 satuan ke atas."
-          ],
-          "answer": "Terbuka ke bawah, puncak (−1, 4), nilai maksimum 4"
+          "hint": "Penyebutnya \\(2a\\), yaitu 4.",
+          "explanation": "\\(x_p = -\\frac{10}{4} = -2{,}5\\). Jawaban \\(-5\\) muncul kalau pembaginya hanya \\(a\\)."
         },
         {
           "type": "check",
-          "question": "Grafik \\(y = (x - 2)^2 - 5\\) diperoleh dari grafik \\(y = x^2\\) dengan menggeser ....",
+          "question": "<p>Sebuah parabola melalui \\((-1, 6)\\) dan \\((7, 6)\\). Sumbu simetrinya adalah&nbsp;…</p>",
           "options": {
-            "A": "2 satuan ke kiri dan 5 satuan ke bawah",
-            "B": "2 satuan ke kanan dan 5 satuan ke atas",
-            "C": "2 satuan ke kanan dan 5 satuan ke bawah",
-            "D": "5 satuan ke kanan dan 2 satuan ke bawah"
+            "A": "\\(x = 4\\)",
+            "B": "\\(x = 3\\)",
+            "C": "\\(x = 6\\)",
+            "D": "\\(x = 8\\)"
+          },
+          "answer": "B",
+          "hint": "Kedua titik itu sama tinggi.",
+          "explanation": "Tengah dari \\(-1\\) dan 7 adalah \\(\\frac{-1 + 7}{2} = 3\\). Jawaban 4 adalah setengah jaraknya, bukan titik tengahnya."
+        },
+        {
+          "type": "check",
+          "question": "<p>Titik puncak grafik \\(f(x) = -x^2 - 4x + 1\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\((2, -11)\\)",
+            "B": "\\((-2, -3)\\)",
+            "C": "\\((-2, 5)\\)",
+            "D": "\\((-4, 1)\\)"
           },
           "answer": "C",
-          "explanation": "Bentuk a(x − h)² + k dengan h = 2 dan k = −5: geser 2 satuan ke kanan dan 5 satuan ke bawah. Puncaknya (2, −5)."
+          "hint": "\\(x_p = -\\frac{-4}{2 \\times (-1)}\\).",
+          "explanation": "\\(x_p = -2\\), lalu \\(f(-2) = -4 + 8 + 1 = 5\\)."
         }
       ]
     },
     {
       "id": "menentukan-rumus-fungsi-kuadrat",
-      "title": "Menentukan Persamaan Fungsi Kuadrat dari Berbagai Informasi Titik",
-      "kind": "latihan",
-      "duration": "7 menit",
+      "title": "Dari Grafik ke Rumus",
+      "kind": "simulasi",
+      "duration": "13 menit",
+      "ringkas": "Lengkung jembatan bisa ditulis sebagai rumus, asalkan kamu tahu puncaknya dan satu titik lagi.",
+      "pola": "matematika",
+      "sampul": "gambar/jembatan.webp",
+      "skrip": "kuadrat",
+      "lama": [
+        "bentuk-puncak-vertex-form"
+      ],
+      "soal": [
+        [
+          12,
+          13
+        ]
+      ],
       "blocks": [
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Rumus dari Data Pengamatan",
-          "html": "<p>Kabel utama jembatan gantung tergantung membentuk lengkung yang mendekati parabola. Insinyur mengukur titik terendah kabel dan ketinggian di menara, lalu menyusun rumus fungsinya untuk menghitung panjang kabel penggantung di setiap titik.</p>"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Setiap tiang harus pas"
+        },
+        {
+          "type": "image",
+          "src": "gambar/jembatan.webp",
+          "alt": "Jembatan lengkung baja merah di atas sungai, dengan tiang-tiang tegak yang panjangnya berbeda",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
         },
         {
           "type": "text",
-          "html": "<p>Lengkungan busur panah, kabel jembatan, atau air mancur dapat dimodelkan dengan fungsi kuadrat. Rumusnya dapat ditentukan dari informasi yang kita ketahui tentang grafiknya.</p>"
+          "html": "<p>Tiang jembatan ini panjangnya berbeda-beda, dan semuanya dipotong di pabrik sebelum dipasang. Perancangnya butuh rumus lengkungnya.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Apa saja yang perlu diukur supaya rumusnya bisa ditulis?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Tempelkan parabolanya"
+        },
+        {
+          "type": "alat",
+          "nama": "cocok",
+          "title": "Jembatan, kabel, dan antena",
+          "caption": "<p>Pindahkan puncaknya dulu dengan \\(h\\) dan \\(k\\), baru atur \\(a\\). Bentuknya disederhanakan.</p>",
+          "misi": [
+            {
+              "k": "lengkung",
+              "t": "Tempelkan parabola di jembatan lengkung"
+            },
+            {
+              "k": "gantung",
+              "t": "Tempelkan parabola di kabel jembatan gantung"
+            },
+            {
+              "k": "antena",
+              "t": "Tempelkan parabola di piring antena"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Puncak adalah tempat kuadratnya nol"
         },
         {
           "type": "text",
-          "html": "<p>Pilih bentuk rumus menurut informasi yang tersedia:</p><ul><li>diketahui dua titik potong sumbu x, \\((x_1, 0)\\) dan \\((x_2, 0)\\): pakai \\(f(x) = a(x - x_1)(x - x_2)\\);</li><li>diketahui puncak \\((h, k)\\): pakai \\(f(x) = a(x - h)^2 + k\\);</li><li>diketahui tiga titik sembarang: pakai \\(f(x) = ax^2 + bx + c\\) dan selesaikan sistem tiga persamaan.</li></ul><p>Satu titik lain yang diketahui dipakai untuk menentukan nilai a.</p>"
+          "html": "<p>Rumus di alat itu berbentuk \\(y = a(x - h)^2 + k\\). Saat \\(x = h\\), bagian kuadratnya nol, jadi nilainya tepat \\(k\\). Itulah puncaknya. Di tempat lain, \\(a\\) menentukan secepat apa grafiknya menjauh dari puncak.</p>\n<p>Dari \\(y = x^2\\), grafiknya digeser \\(h\\) ke samping dan \\(k\\) ke atas.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Pilih bentuk yang paling cocok"
+        },
+        {
+          "type": "text",
+          "html": "<table><thead><tr><th>Yang diketahui</th><th>Mulai dari</th></tr></thead><tbody><tr><td>Puncak \\((h, k)\\)</td><td>\\(f(x) = a(x - h)^2 + k\\)</td></tr><tr><td>Memotong sumbu \\(x\\) di \\(p\\) dan \\(q\\)</td><td>\\(f(x) = a(x - p)(x - q)\\)</td></tr><tr><td>Tiga titik lain</td><td>\\(f(x) = ax^2 + bx + c\\)</td></tr></tbody></table>\n<p>Pada dua bentuk pertama, masih dibutuhkan <b>satu titik lagi</b> untuk mencari \\(a\\).</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Cari a dengan satu titik",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Puncaknya diketahui",
+              "question": "<p>Puncaknya \\((3, -4)\\) dan grafiknya melalui \\((1, 4)\\).</p>",
+              "steps": [
+                "<p>Mulai dari \\(f(x) = a(x - 3)^2 - 4\\).</p>",
+                "<p>Masukkan \\((1, 4)\\): \\(4a - 4 = 4\\), jadi \\(a = 2\\).</p>",
+                "<p>\\(f(x) = 2(x - 3)^2 - 4 = 2x^2 - 12x + 14\\)</p>"
+              ]
+            },
+            {
+              "judul": "Titik potongnya diketahui",
+              "question": "<p>Grafiknya memotong sumbu \\(x\\) di \\(-2\\) dan 4, dan melalui \\((0, -4)\\).</p>",
+              "steps": [
+                "<p>Mulai dari \\(f(x) = a(x + 2)(x - 4)\\).</p>",
+                "<p>Di \\(x = 0\\) nilainya [[-8]] kali \\(a\\).</p>",
+                "<p>Nilai itu harus \\(-4\\), jadi \\(a =\\) [[0,5|1/2]].</p>",
+                "<p>\\(f(x) = \\frac12(x + 2)(x - 4) = \\frac12x^2 - x - 4\\)</p>"
+              ]
+            },
+            {
+              "judul": "Coba sendiri",
+              "question": "<p>Puncaknya \\((-1, 5)\\) dan grafiknya melalui \\((1, -3)\\). Berapa nilai \\(a\\)?</p>",
+              "jawab": "-2",
+              "keliru": [
+                {
+                  "jawab": "2",
+                  "html": "Titiknya lebih rendah dari puncak, jadi grafiknya terbuka ke bawah."
+                },
+                {
+                  "jawab": "-8",
+                  "html": "\\(-8\\) masih dibagi dengan \\((1 + 1)^2\\), yaitu 4."
+                }
+              ],
+              "bahas": "\\(a(1 + 1)^2 + 5 = -3\\), jadi \\(4a = -8\\) dan \\(a = -2\\)."
+            }
+          ]
         },
         {
           "type": "example",
-          "title": "Contoh soal 1",
-          "question": "<p>Grafik memotong sumbu x di (−1, 0) dan (3, 0) serta memotong sumbu y di (0, −3). Tentukan fungsinya.</p>",
+          "title": "Kalau hanya ada tiga titik",
+          "question": "<p>Fungsi kuadrat melalui \\((0, 3)\\), \\((1, 2)\\), dan \\((2, 5)\\). Tentukan rumusnya.</p>",
           "steps": [
-            "f(x) = a(x + 1)(x − 3).",
-            "f(0) = a(1)(−3) = −3a = −3, sehingga a = 1.",
-            "f(x) = (x + 1)(x − 3) = x² − 2x − 3."
+            "Masukkan \\(x = 0\\): \\(c = 3\\).",
+            "Masukkan \\(x = 1\\): \\(a + b + 3 = 2\\), jadi \\(a + b = -1\\).",
+            "Masukkan \\(x = 2\\): \\(4a + 2b + 3 = 5\\), jadi \\(2a + b = 1\\).",
+            "Kurangkan kedua persamaan: \\(a = 2\\), lalu \\(b = -3\\)."
           ],
-          "answer": "f(x) = x² − 2x − 3"
+          "answer": "\\(f(x) = 2x^2 - 3x + 3\\)"
         },
         {
-          "type": "example",
-          "title": "Contoh soal 2",
-          "question": "<p>Tentukan fungsi kuadrat yang puncaknya (−1, 4) dan melalui (1, 0).</p>",
-          "steps": [
-            "\\(f(x) = a(x + 1)^2 + 4\\).",
-            "\\(f(1) = 4a + 4 = 0\\), sehingga \\(a = -1\\).",
-            "\\(f(x) = -(x + 1)^2 + 4 = -x^2 - 2x + 3\\)."
-          ],
-          "answer": "f(x) = −x² − 2x + 3"
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Dua yang paling sering"
         },
         {
-          "type": "example",
-          "title": "Contoh soal 3",
-          "question": "<p>Fungsi kuadrat melalui (0, 1), (1, 4), dan (2, 9). Tentukan rumusnya.</p>",
-          "steps": [
-            "f(0) = c = 1.",
-            "f(1) = a + b + 1 = 4 → a + b = 3; f(2) = 4a + 2b + 1 = 9 → 2a + b = 4.",
-            "Kurangkan: a = 1, b = 2. Jadi f(x) = x² + 2x + 1."
-          ],
-          "answer": "f(x) = x² + 2x + 1"
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Tanda h",
+              "salah": "Puncak \\((2, 7)\\) ditulis \\(a(x + 2)^2 + 7\\)",
+              "benar": "\\(a(x - 2)^2 + 7\\)",
+              "html": "<p>Periksa: kuadratnya harus nol saat \\(x = 2\\).</p>"
+            },
+            {
+              "judul": "Menganggap a selalu 1",
+              "salah": "Memotong sumbu \\(x\\) di 1 dan 5, jadi \\(f(x) = (x - 1)(x - 5)\\)",
+              "benar": "\\(f(x) = a(x - 1)(x - 5)\\)",
+              "html": "<p>Banyak parabola yang melewati kedua titik itu.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Fungsi kuadrat yang grafiknya memotong sumbu x di (1, 0) dan (4, 0) serta melalui (0, 8) adalah ....",
+          "question": "<p>Grafik \\(y = (x + 4)^2 - 1\\) diperoleh dari \\(y = x^2\\) dengan menggeser&nbsp;…</p>",
           "options": {
-            "A": "f(x) = 2x² − 10x + 8",
-            "B": "f(x) = x² − 5x + 4",
-            "C": "f(x) = 2x² + 10x + 8",
-            "D": "f(x) = 8x² − 40x + 32"
+            "A": "4 ke kiri dan 1 ke bawah",
+            "B": "4 ke kanan dan 1 ke bawah",
+            "C": "4 ke kiri dan 1 ke atas",
+            "D": "1 ke kiri dan 4 ke bawah"
           },
           "answer": "A",
-          "hint": "Mulai dari f(x) = a(x − 1)(x − 4).",
-          "explanation": "f(0) = 4a = 8, a = 2. f(x) = 2(x² − 5x + 4) = 2x² − 10x + 8."
+          "hint": "Di mana bagian kuadratnya nol?",
+          "explanation": "Kuadratnya nol di \\(x = -4\\) dan nilainya \\(-1\\), jadi puncaknya pindah ke \\((-4, -1)\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Grafik memotong sumbu \\(x\\) di \\(-3\\) dan 1, serta memotong sumbu \\(y\\) di 6. Rumusnya adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(f(x) = x^2 + 2x - 3\\)",
+            "B": "\\(f(x) = 2x^2 + 4x - 6\\)",
+            "C": "\\(f(x) = -2x^2 + 4x + 6\\)",
+            "D": "\\(f(x) = -2x^2 - 4x + 6\\)"
+          },
+          "answer": "D",
+          "hint": "Mulai dari \\(a(x + 3)(x - 1)\\), lalu masukkan \\(x = 0\\).",
+          "explanation": "Di \\(x = 0\\) nilainya \\(-3a = 6\\), jadi \\(a = -2\\). Hasilnya \\(-2(x + 3)(x - 1) = -2x^2 - 4x + 6\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Puncak sebuah parabola \\((0, 9)\\) dan grafiknya melalui \\((3, 0)\\). Rumusnya adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(f(x) = x^2 + 9\\)",
+            "B": "\\(f(x) = -x^2 + 9\\)",
+            "C": "\\(f(x) = (x - 9)^2\\)",
+            "D": "\\(f(x) = -3x^2 + 9\\)"
+          },
+          "answer": "B",
+          "hint": "Karena \\(h = 0\\), bentuknya \\(ax^2 + 9\\).",
+          "explanation": "Masukkan \\((3, 0)\\): \\(9a + 9 = 0\\), jadi \\(a = -1\\)."
         }
       ]
     },
     {
       "id": "aplikasi-optimasi-maksimum-minimum",
-      "title": "Masalah Nyata Nilai Ekstrem: Optimasi Laba Maksimum dan Luas Kebun",
+      "title": "Nilai Terbesar dan Terkecil",
       "kind": "simulasi",
-      "duration": "8 menit",
+      "duration": "16 menit",
+      "ringkas": "Kandang paling luas, harga paling menguntungkan, dan bola paling tinggi dijawab dengan cara yang sama.",
+      "pola": "matematika",
+      "sampul": "gambar/domba-sungai.webp",
+      "skrip": "kuadrat",
+      "soal": [
+        [
+          15,
+          17,
+          18,
+          19,
+          20
+        ]
+      ],
       "blocks": [
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Seberapa Tinggi Roket Air?",
-          "html": "<p>Klub sains sekolah meluncurkan roket botol air. Ketinggiannya terhadap waktu membentuk parabola terbuka ke bawah. Dari rumus itu bisa dihitung kapan roket mencapai titik tertinggi, setinggi apa, dan kapan jatuh kembali, tanpa menunggu peluncuran berikutnya.</p>"
-        },
-        {
-          "type": "text",
-          "html": "<p>Banyak masalah sehari-hari menanyakan nilai <b>terbesar</b> atau <b>terkecil</b>: luas kebun maksimum, tinggi lemparan maksimum, atau keuntungan maksimum. Jika besaran itu dinyatakan sebagai fungsi kuadrat, jawabannya ada di <b>titik puncak</b>.</p>"
-        },
-        {
-          "type": "text",
-          "html": "<p>Langkah menyelesaikan masalah nilai ekstrem:</p><ol><li>Tentukan besaran yang ingin dimaksimumkan atau diminimumkan, dan variabel yang bisa diatur.</li><li>Nyatakan besaran itu sebagai fungsi kuadrat dari variabel tersebut, gunakan keterangan soal (keliling tetap, harga, waktu).</li><li>Hitung \\(x_p = -\\tfrac{b}{2a}\\), lalu nilai fungsinya di \\(x_p\\).</li><li>Periksa apakah \\(x_p\\) masuk akal (tidak negatif, tidak melebihi bahan yang ada).</li></ol>"
-        },
-        {
-          "type": "sim",
-          "src": "sim/lemparan.html",
-          "title": "Lintasan lemparan bola",
-          "height": 560,
-          "caption": "Tekan <b>Lempar</b>. Ubah kecepatan awal dan tinggi awal, lalu bandingkan waktu puncak dengan rumus t = −b/(2a)."
-        },
-        {
-          "type": "example",
-          "title": "Contoh soal 1",
-          "question": "<p>Sebuah peluru ditembakkan ke udara dan ketinggiannya dalam meter setelah \\(t\\) detik dinyatakan oleh fungsi kuadrat \\(h(t) = -5t^2 + 40t + 10\\). Tentukan waktu yang dibutuhkan untuk mencapai ketinggian maksimum serta ketinggian maksimum tersebut!</p>",
-          "steps": [
-            "Identifikasi koefisien fungsi kuadrat: a = -5, b = 40, c = 10. Karena a < 0, grafik parabola terbuka ke bawah dan memiliki nilai maksimum.",
-            "Hitung waktu saat mencapai puncak (sumbu simetri t_puncak):\nt_p = -b / (2a) = -40 / (2 × (-5)) = -40 / (-10) = 4 detik.",
-            "Substitusikan t_p = 4 ke dalam fungsi ketinggian h(t) untuk mencari h_maksimum:\nh(4) = -5(4)² + 40(4) + 10 = -5(16) + 160 + 10 = -80 + 160 + 10 = 90 meter."
-          ],
-          "answer": "Peluru mencapai ketinggian maksimum setelah 4 detik dengan tinggi maksimal 90 meter."
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Kandang di tepi sungai"
         },
         {
           "type": "image",
-          "src": "gambar/pagar.svg",
-          "alt": "Kebun persegi panjang di tepi sungai dipagari pada tiga sisi: dua sisi x dan satu sisi 96 − 2x",
-          "width": 500,
-          "caption": "Pagar kawat 96 m untuk tiga sisi kebun."
+          "src": "gambar/domba-sungai.webp",
+          "alt": "Kandang domba di tepi sungai; pagarnya hanya di tiga sisi",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
         },
         {
-          "type": "example",
-          "title": "Contoh soal 2",
-          "question": "<p>Petani memiliki 80 m kawat untuk memagari kebun persegi panjang di tepi sungai (sisi sungai tidak dipagari). Berapa ukuran kebun agar luasnya maksimum?</p>",
-          "steps": [
-            "Lebar x, panjang 80 − 2x. Luas \\(L(x) = x(80 - 2x) = -2x^2 + 80x\\).",
-            "\\(x = -\\dfrac{80}{2(-2)} = 20\\) m, panjang \\(80 - 40 = 40\\) m.",
-            "\\(L = 20 \\times 40 = 800\\) m²."
+          "type": "text",
+          "html": "<p>Ada 60&nbsp;m pagar untuk membuat kandang persegi panjang. Sisi yang menghadap sungai tidak perlu dipagari.</p>"
+        },
+        {
+          "type": "tebak",
+          "id": "kandang",
+          "question": "<p>Ukuran mana yang paling luas?</p>",
+          "options": [
+            "\\(20 \\times 20\\) m",
+            "\\(15 \\times 30\\) m",
+            "\\(10 \\times 40\\) m"
           ],
-          "answer": "Lebar 20 m, panjang 40 m, luas maksimum 800 m²"
+          "benar": 1,
+          "terbukti": "Luasnya 450&nbsp;m². Dua yang lain hanya 400&nbsp;m².",
+          "meleset": "Yang \\(15 \\times 30\\) m luasnya 450&nbsp;m². Dua yang lain sama-sama 400&nbsp;m²."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Pagarnya tetap, luasnya berubah"
+        },
+        {
+          "type": "alat",
+          "nama": "kandang",
+          "title": "Atur lebar kandangnya",
+          "caption": "<p>Pagarnya selalu 60&nbsp;m.</p>",
+          "misi": [
+            {
+              "k": "dua",
+              "t": "Buat kandang 400&nbsp;m² dengan dua ukuran berbeda"
+            },
+            {
+              "k": "besar",
+              "t": "Buat kandang yang paling luas"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Dua ukuran yang luasnya sama berada di kiri dan kanan puncak grafik. Luas terbesarnya tepat di tengah.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Luasnya fungsi kuadrat"
+        },
+        {
+          "type": "text",
+          "html": "<p>Kalau lebarnya \\(x\\), pagar yang tersisa untuk panjangnya \\(60 - 2x\\).</p>\n\\[L(x) = x(60 - 2x) = -2x^2 + 60x\\]\n<p>Nilai \\(a\\) negatif, jadi grafiknya punya titik tertinggi. Letaknya \\(x_p = \\frac{60}{4} = 15\\), dan luasnya \\(15 \\times 30 = 450\\) m².</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Yang ditanya x atau y?"
+        },
+        {
+          "type": "text",
+          "html": "<p>Tulis yang ingin dibuat paling besar atau paling kecil sebagai fungsi kuadrat, lalu cari puncaknya.</p>\n<table><thead><tr><th>Pertanyaannya</th><th>Jawabannya</th></tr></thead><tbody><tr><td>Kapan, ukuran berapa, atau harga berapa</td><td>\\(x_p = -\\frac{b}{2a}\\)</td></tr><tr><td>Setinggi, seluas, atau sebesar apa</td><td>\\(y_p = f(x_p)\\)</td></tr></tbody></table>"
+        },
+        {
+          "type": "alat",
+          "nama": "jus",
+          "title": "Harga segelas jus",
+          "caption": "<p>Di harga Rp8.000 terjual 120 gelas sehari. Setiap harga naik Rp1.000, penjualannya turun 10 gelas. Semua angka contoh.</p>",
+          "misi": [
+            {
+              "k": "maks",
+              "t": "Cari harga dengan pendapatan terbesar"
+            },
+            {
+              "k": "nol",
+              "t": "Cari harga yang membuat tidak ada pembeli"
+            }
+          ]
+        },
+        {
+          "type": "alat",
+          "nama": "lempar",
+          "title": "Bola yang dilempar ke atas",
+          "caption": "<p>Daerah hijau menunjukkan selama apa bola berada di atas batas.</p>",
+          "misi": [
+            {
+              "k": "empatlima",
+              "t": "Buat bola mencapai tepat 45&nbsp;m"
+            },
+            {
+              "k": "dua",
+              "t": "Buat bola berada di atas 15&nbsp;m selama tepat 2&nbsp;s"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Harga dan ketinggian",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Harga jus",
+              "question": "<p>Tentukan harga jus yang pendapatannya terbesar.</p>",
+              "steps": [
+                "<p>Setelah naik \\(n\\) kali, harganya \\(8 + n\\) ribu rupiah dan terjual \\(120 - 10n\\) gelas.</p>",
+                "<p>\\(R(n) = (8 + n)(120 - 10n) = -10n^2 + 40n + 960\\)</p>",
+                "<p>\\(n_p = -\\frac{40}{2 \\times (-10)} = 2\\), jadi harganya Rp10.000.</p>",
+                "<p>\\(R(2) = 10 \\times 100 = 1000\\) ribu, jadi pendapatannya Rp1.000.000.</p>"
+              ]
+            },
+            {
+              "judul": "Selama apa di atas 25&nbsp;m?",
+              "question": "<p>Tinggi sebuah bola \\(h(t) = -5t^2 + 30t\\) meter. Berapa lama bola berada di atas 25&nbsp;m?</p>",
+              "steps": [
+                "<p>Cari saat tingginya tepat 25&nbsp;m: \\(-5t^2 + 30t = 25\\), atau \\(t^2 - 6t + 5 = 0\\).</p>",
+                "<p>\\((t - 1)(t - 5) = 0\\), jadi \\(t = 1\\) dan \\(t =\\) [[5]].</p>",
+                "<p>Di antara kedua waktu itu bola berada di atas 25&nbsp;m, yaitu selama [[4]] sekon.</p>"
+              ]
+            },
+            {
+              "judul": "Setinggi apa?",
+              "question": "<p>Berapa tinggi terbesar bola pada contoh sebelumnya?</p>",
+              "jawab": "45",
+              "satuan": "m",
+              "keliru": [
+                {
+                  "jawab": "3",
+                  "html": "3 sekon adalah waktunya. Masukkan ke \\(h(t)\\)."
+                },
+                {
+                  "jawab": "30",
+                  "html": "30 adalah kecepatan awalnya, bukan tingginya."
+                }
+              ],
+              "bahas": "\\(t_p = -\\frac{30}{2 \\times (-5)} = 3\\) dan \\(h(3) = -45 + 90 = 45\\) m."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Menulis fungsinya"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Memagari sisi yang tidak perlu",
+              "salah": "Pagar 60&nbsp;m, jadi panjangnya \\(30 - x\\)",
+              "benar": "Sisi sungai tidak dipagari, jadi panjangnya \\(60 - 2x\\)"
+            },
+            {
+              "judul": "Berhenti di letak puncak",
+              "salah": "Pendapatan terbesarnya 2",
+              "benar": "2 adalah banyak kenaikan harga. Pendapatannya Rp1.000.000",
+              "html": "<p>Baca lagi pertanyaannya setelah selesai menghitung.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Keuntungan sebuah usaha K(x) = −2x² + 40x − 50 (juta rupiah), x banyak produk (ratusan). Keuntungan maksimumnya adalah ....",
+          "question": "<p>Jumlah dua bilangan adalah 18. Hasil kali terbesar yang mungkin adalah&nbsp;…</p>",
           "options": {
-            "A": "200 juta",
-            "B": "250 juta",
-            "C": "150 juta",
-            "D": "10 juta"
+            "A": "72",
+            "B": "80",
+            "C": "81",
+            "D": "324"
           },
           "answer": "C",
-          "hint": "Cari x puncak lalu substitusi.",
-          "explanation": "x = −40/(−4) = 10. K(10) = −200 + 400 − 50 = 150 juta rupiah."
+          "hint": "Kalau yang satu \\(x\\), yang lain \\(18 - x\\).",
+          "explanation": "Hasil kalinya \\(-x^2 + 18x\\), dan puncaknya di \\(x = 9\\). Jadi hasil kali terbesarnya \\(9 \\times 9 = 81\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Keuntungan sebuah usaha \\(K(x) = -3x^2 + 24x - 20\\) juta rupiah, dengan \\(x\\) banyak barang dalam ribuan. Keuntungan terbesar dicapai kalau terjual&nbsp;…</p>",
+          "options": {
+            "A": "4.000 barang",
+            "B": "8.000 barang",
+            "C": "28.000 barang",
+            "D": "28 barang"
+          },
+          "answer": "A",
+          "hint": "Yang ditanyakan banyak barangnya, bukan keuntungannya.",
+          "explanation": "\\(x_p = \\frac{24}{6} = 4\\), jadi 4.000 barang. Keuntungannya \\(-48 + 96 - 20 = 28\\) juta rupiah."
+        },
+        {
+          "type": "check",
+          "question": "<p>Roket mainan meluncur dengan ketinggian \\(h(t) = -5t^2 + 40t + 2\\) meter. Roket itu mencapai titik tertinggi setelah&nbsp;…</p>",
+          "options": {
+            "A": "2&nbsp;s",
+            "B": "4&nbsp;s",
+            "C": "8&nbsp;s",
+            "D": "82&nbsp;s"
+          },
+          "answer": "B",
+          "hint": "Cari \\(t_p = -\\frac{b}{2a}\\).",
+          "explanation": "\\(t_p = \\frac{40}{10} = 4\\). Angka 82 adalah tinggi terbesarnya dalam meter."
         }
       ]
     },
     {
       "id": "ringkasan-peta-konsep",
-      "title": "Rangkuman Bab & Uji Kemahiran Fungsi Kuadrat",
+      "title": "Rangkuman dan Latihan Campuran",
       "kind": "latihan",
-      "duration": "4 menit",
+      "duration": "5 menit",
+      "ringkas": "Persamaan mencari di mana nilainya nol. Fungsi menunjukkan seluruh bentuknya, termasuk puncaknya.",
+      "pola": "rangkuman",
       "blocks": [
         {
-          "type": "text",
-          "html": "<table><tr><th>Konsep</th><th>Inti</th></tr><tr><td>Faktorisasi</td><td>pq = 0 ⇒ p = 0 atau q = 0</td></tr><tr><td>Kuadrat sempurna</td><td>tambahkan (½ koefisien x)², lalu tarik akar</td></tr><tr><td>Rumus abc</td><td>x = (−b ± √D)/(2a), D = b² − 4ac</td></tr><tr><td>Diskriminan</td><td>D &gt; 0 dua akar, D = 0 kembar, D &lt; 0 tidak real</td></tr><tr><td>Grafik</td><td>a: arah; c: potong sumbu y; puncak (−b/2a, −D/4a)</td></tr><tr><td>Bentuk fungsi</td><td>a(x − h)² + k atau a(x − x₁)(x − x₂)</td></tr></table>"
+          "type": "bagian",
+          "nama": "Peta konsep",
+          "ikon": "percabangan",
+          "judul": "Pilih jalannya dari bentuk soalnya"
         },
         {
-          "type": "example",
-          "title": "Contoh soal campuran",
-          "question": "<p>Persegi panjang berkeliling 28 cm dan berluas 48 cm². (a) Tentukan ukurannya. (b) Jika kelilingnya tetap 28 cm, berapa luas terbesar yang mungkin?</p>",
-          "steps": [
-            "(a) p + l = 14 dan pl = 48, jadi p dan l akar-akar \\(x^2 - 14x + 48 = 0\\) (teorema Vieta).",
-            "Faktorkan: \\((x - 6)(x - 8) = 0\\), jadi ukurannya 8 cm × 6 cm.",
-            "(b) Jika lebarnya x, panjangnya 14 − x dan luasnya \\(L(x) = -x^2 + 14x\\).",
-            "Puncak di \\(x = 7\\), \\(L(7) = 49\\). Luas terbesar dicapai saat persegi panjangnya berupa persegi 7 cm × 7 cm."
+          "type": "alur",
+          "title": "Menyelesaikan persamaan kuadrat",
+          "items": [
+            {
+              "html": "Pindahkan semua suku ke satu ruas"
+            },
+            {
+              "html": "Lihat bentuknya",
+              "penting": true
+            }
           ],
-          "answer": "(a) 8 cm × 6 cm; (b) 49 cm², berupa persegi bersisi 7 cm"
+          "cabang": [
+            "Tidak ada suku x: sendirikan kuadratnya, lalu akarkan",
+            "Tidak ada konstanta: keluarkan faktor x",
+            "Pasangan bilangannya mudah ditemukan: faktorkan",
+            "Selain itu: rumus ABC"
+          ]
         },
         {
-          "type": "text",
-          "html": "<p>Setelah menyelesaikan semua pelajaran di bab ini, uji pemahamanmu dengan kuis bab di bawah ini.</p>"
+          "type": "alur",
+          "title": "Menulis rumus fungsinya",
+          "items": [
+            {
+              "html": "Tandai titik yang diketahui"
+            },
+            {
+              "html": "Cocokkan dengan bentuknya",
+              "penting": true
+            }
+          ],
+          "cabang": [
+            "Puncak dan satu titik: bentuk puncak",
+            "Dua titik potong sumbu x dan satu titik: bentuk faktor",
+            "Tiga titik lain: tiga persamaan"
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Lembar rangkuman",
+          "ikon": "daftar",
+          "judul": "Satu halaman untuk dicetak",
+          "utama": true
         },
         {
           "type": "cheatsheet",
-          "isMega": false,
-          "title": "Cheat Sheet: Persamaan & Karakteristik Fungsi Kuadrat",
-          "subtitle": "Kumpulan rumus pemfaktoran, rumus kuadratis abc, diskriminan, titik optimum parabola, dan definit.",
-          "html": "\n<div class=\"cs-grid\">\n  <div class=\"cs-box\">\n    <h4>1. Persamaan Kuadrat & Hubungan Akar Vieta</h4>\n    \\[ ax^2 + bx + c = 0 \\implies x_{1,2} = \\frac{-b \\pm \\sqrt{D}}{2a}, \\quad D = b^2 - 4ac \\]\n    <p><b>Karakter Akar Berdasarkan Diskriminan (\\(D\\)):</b></p>\n    <ul>\n      <li>\\(D > 0\\): Memiliki 2 akar nyata (real) dan berbeda.</li>\n      <li>\\(D = 0\\): Memiliki 2 akar nyata kembar (sama).</li>\n      <li>\\(D < 0\\): Tidak memiliki akar nyata (akar imajiner/kompleks).</li>\n    </ul>\n    <p><b>Rumus Jumlah & Hasil Kali Akar (Vieta):</b></p>\n    \\[ x_1 + x_2 = -\\frac{b}{a}, \\quad x_1 \\cdot x_2 = \\frac{c}{a}, \\quad |x_1 - x_2| = \\frac{\\sqrt{D}}{|a|} \\]\n  </div>\n  <div class=\"cs-box\">\n    <h4>2. Geometri Parabola Fungsi Kuadrat \\(f(x) = ax^2 + bx + c\\)</h4>\n    <ul>\n      <li><b>Titik Puncak/Balik:</b> \\((x_p, y_p) = \\left(-\\frac{b}{2a}, -\\frac{D}{4a}\\right)\\)</li>\n      <li><b>Sumbu Simetri:</b> \\(x = -\\frac{b}{2a}\\), <b>Nilai Optimum:</b> \\(y_{\\text{opt}} = -\\frac{D}{4a}\\)</li>\n      <li><b>Arah Kurva:</b> \\(a > 0\\) kurva terbuka ke atas (titik balik minimum); \\(a < 0\\) kurva terbuka ke bawah (titik balik maksimum).</li>\n      <li><b>Definit positif:</b> Selalu bernilai positif untuk semua \\(x\\) jika \\(a > 0\\) dan \\(D < 0\\).</li>\n      <li><b>Definit negatif:</b> Selalu bernilai negatif untuk semua \\(x\\) jika \\(a < 0\\) dan \\(D < 0\\).</li>\n    </ul>\n  </div>\n</div>\n"
+          "badge": "Lembar rangkuman",
+          "title": "Rangkuman Persamaan dan Fungsi Kuadrat",
+          "subtitle": "Semua yang perlu diingat dari bab ini dalam satu lembar.",
+          "html": "<div class=\"cs-grid\">\n<div class=\"cs-box\"><h4>Persamaan kuadrat</h4>\\[ax^2 + bx + c = 0, \\quad a \\neq 0\\]\n<p>Akar adalah nilai \\(x\\) yang membuatnya benar.</p></div>\n<div class=\"cs-box\"><h4>Memfaktorkan</h4><p>\\(x^2 + bx + c = (x + p)(x + q)\\) dengan \\(p + q = b\\) dan \\(pq = c\\). Kalau hasil kalinya nol, salah satu faktornya nol.</p></div>\n<div class=\"cs-box\"><h4>Melengkapkan kuadrat</h4>\\[x^2 + bx + \\left(\\frac{b}{2}\\right)^2 = \\left(x + \\frac{b}{2}\\right)^2\\]\n<p>Koefisien \\(x^2\\) harus 1, dan kedua ruas ditambah sama banyak.</p></div>\n<div class=\"cs-box\"><h4>Rumus ABC</h4>\\[x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}\\]</div>\n<div class=\"cs-box\"><h4>Diskriminan</h4><p>\\(D = b^2 - 4ac\\). Positif: dua akar berbeda. Nol: akar kembar. Negatif: tidak ada akar real.</p></div>\n<div class=\"cs-box\"><h4>Jumlah dan hasil kali akar</h4><p>\\(x_1 + x_2 = -\\frac{b}{a}\\) dan \\(x_1x_2 = \\frac{c}{a}\\). Persamaannya \\(x^2 - (\\text{jumlah})x + (\\text{hasil kali}) = 0\\).</p></div>\n<div class=\"cs-box\"><h4>Grafik</h4><p>\\(a\\) positif terbuka ke atas, negatif ke bawah. Memotong sumbu \\(y\\) di \\(c\\) dan sumbu \\(x\\) di akar-akarnya.</p></div>\n<div class=\"cs-box\"><h4>Titik puncak</h4><p>\\(x_p = -\\frac{b}{2a}\\) dan \\(y_p = f(x_p)\\). Di sinilah nilai terbesar atau terkecilnya.</p></div>\n<div class=\"cs-box\"><h4>Bentuk puncak dan bentuk faktor</h4><p>\\(f(x) = a(x - h)^2 + k\\) dan \\(f(x) = a(x - p)(x - q)\\)</p></div>\n</div>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Cari yang pernah kamu lakukan"
         },
         {
           "type": "text",
-          "html": "<p class=\"muted\"><small>Materi bab ini disusun berdasarkan Buku Siswa <i>Matematika untuk SMA/SMK Kelas X</i> (Kemendikbudristek), Bab 5 Persamaan dan Fungsi Kuadrat.</small></p>"
+          "html": "<table><thead><tr><th>Salah</th><th>Benar</th></tr></thead><tbody><tr><td>\\(x^2 = 16\\), jadi \\(x = 4\\)</td><td>\\(x = 4\\) atau \\(x = -4\\)</td></tr><tr><td>\\((x - 3)(x + 5) = 0\\), jadi \\(x = -3\\) atau \\(x = 5\\)</td><td>\\(x = 3\\) atau \\(x = -5\\)</td></tr><tr><td>\\(b = -5\\), jadi \\(b^2 = -25\\)</td><td>\\(b^2 = 25\\)</td></tr><tr><td>Puncak \\((2, 7)\\) ditulis \\(a(x + 2)^2 + 7\\)</td><td>\\(a(x - 2)^2 + 7\\)</td></tr><tr><td>Nilai maksimum sama dengan \\(x_p\\)</td><td>Nilai maksimum adalah \\(f(x_p)\\)</td></tr></tbody></table>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Latihan campuran",
+          "ikon": "papan-cek",
+          "judul": "Caranya tidak diberi tahu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Akar-akar \\(x^2 - 2x - 7 = 0\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "7 dan \\(-1\\)",
+            "B": "\\(2 \\pm 4\\sqrt{2}\\)",
+            "C": "\\(-1 \\pm 2\\sqrt{2}\\)",
+            "D": "\\(1 \\pm 2\\sqrt{2}\\)"
+          },
+          "answer": "D",
+          "hint": "Tidak ada pasangan bilangan bulat yang cocok, jadi pakai rumus ABC atau lengkapkan kuadratnya.",
+          "explanation": "\\((x - 1)^2 = 8\\), jadi \\(x = 1 \\pm \\sqrt{8} = 1 \\pm 2\\sqrt{2}\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Grafik \\(f(x) = x^2 + 4x + k\\) menyentuh sumbu \\(x\\) tepat di satu titik. Nilai \\(k\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(-4\\)",
+            "B": "2",
+            "C": "4",
+            "D": "16"
+          },
+          "answer": "C",
+          "hint": "Satu titik sentuh berarti diskriminannya nol.",
+          "explanation": "\\(16 - 4k = 0\\), jadi \\(k = 4\\). Titik sentuhnya \\((-2, 0)\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Sebuah persegi panjang berkeliling 40&nbsp;cm. Luas terbesar yang mungkin adalah&nbsp;…</p>",
+          "options": {
+            "A": "100&nbsp;cm²",
+            "B": "40&nbsp;cm²",
+            "C": "200&nbsp;cm²",
+            "D": "400&nbsp;cm²"
+          },
+          "answer": "A",
+          "hint": "Panjang ditambah lebar adalah 20&nbsp;cm.",
+          "explanation": "Luasnya \\(x(20 - x) = -x^2 + 20x\\), dan puncaknya di \\(x = 10\\). Luas terbesarnya \\(10 \\times 10 = 100\\) cm²."
         },
         {
           "type": "kuis",
-          "text": "20 soal tentang persamaan kuadrat, diskriminan, grafik fungsi kuadrat, dan masalah nilai maksimum. Setiap soal dilengkapi pembahasan."
+          "text": "20 soal tentang persamaan kuadrat, grafik parabola, dan nilai terbesar atau terkecil. Setiap soal dilengkapi pembahasan."
         }
       ]
     }

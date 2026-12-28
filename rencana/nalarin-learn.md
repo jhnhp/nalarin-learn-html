@@ -12,7 +12,7 @@ Dokumen lain: [bentuk halaman untuk semua mapel](semua-mapel.md) dan [kotak masu
 2. **Gayanya sudah disetujui:** sedikit teks, banyak ilustrasi, dan siswa mencoba dulu sebelum membaca penjelasannya ([bagian 6](#6-standar-pelajaran-baru)).
 3. **Soal dipertahankan dan menjadi patokan.** Setiap bab baru disusun mundur dari soal kuisnya, sehingga semua yang ditanyakan pasti diajarkan.
 4. **Halaman yang sudah ada didahulukan, bertahap mulai Kelas 7.** Sesudahnya Kelas 8, 9, TKA SMP, Kelas 10 sampai 12, dan TKA SMA. Mapel baru menyusul ([bagian 8](#8-tahapan)).
-5. **Aplikasi Kuis menjadi sumber, Learn memakai salinan pilihan.** Hari ini 223 dari 223 kuis Learn sudah ada dan identik di Kuis. Yang belum ada adalah penjaganya.
+5. **Aplikasi Kuis menjadi sumber, Learn memakai salinan pilihan.** Semua kuis Learn sudah ada di Kuis, dengan soal dan kunci yang identik. Yang belum ada adalah penjaganya.
 6. **Materi ditulis sebagai teks biasa dengan rumus LaTeX**, lalu skrip memeriksa dan mengubahnya menjadi halaman ([bagian 9](#9-perubahan-aplikasi-dan-skrip)).
 
 ## 2. Keputusan
@@ -22,10 +22,11 @@ Dokumen lain: [bentuk halaman untuk semua mapel](semua-mapel.md) dan [kotak masu
 | Tentang | Keputusan |
 |---|---|
 | Gaya halaman | Mengikuti 10 halaman contoh |
-| Gambar | Semua benda dan latar dari Blender. Pratinjaunya dibuat di cloud, render akhirnya di laptop |
+| Gambar | Semua benda dan latar dari Blender. Untuk `SMP` dirender lewat Google Colab, untuk `SMA` langsung di laptop |
 | Urutan | Halaman yang sudah ada ditulis ulang dulu, bertahap mulai Kelas 7 |
 | Simulasi | Ada halaman khusus untuk memainkan semua simulasi |
 | Tempat rencana | Rencana dan pembuat halaman ada di repo Learn, supaya bisa dibuka dari HP. Repo ini publik, jadi jangan menulis nama orang atau sekolah di sini |
+| Pembagian kerja | `SMP` dikerjakan Claude Chat, `SMA` dikerjakan Claude Code di laptop, bersamaan |
 | Branch | `SD`, `SMP`, `SMA`, dan `SMK`. Claude di HP bekerja di branch jenjangnya. Claude Code di laptop memeriksa, lalu merge ke `main` |
 | Jenjang | SMA dan SMK tampil terpisah di beranda |
 
@@ -34,7 +35,7 @@ Dokumen lain: [bentuk halaman untuk semua mapel](semua-mapel.md) dan [kotak masu
 | # | Pertanyaan | Rekomendasi | Alasan |
 |---:|---|---|---|
 | 1 | Berapa bab per minggu yang sanggup kamu tinjau? | 5 | Sekitar 2,5 jam seminggu. Kelas 7 selesai akhir Januari, dan semuanya selesai sebelum musim TKA SMA 2027 ([bagian 8](#8-tahapan)) |
-| 2 | Tarik 46 paket tambahan dan 3 Try Out TKA SMP Matematika ke Learn? | Ya | Semuanya memenuhi aturan jumlah dan tingkat kesulitan soal. 24 di antaranya paket Kelas 7, jadi jawabannya dibutuhkan paling dulu |
+| 2 | Tarik 24 paket tambahan Kelas 7 dan 3 Try Out TKA SMP Matematika ke Learn? | Ya | Semuanya memenuhi aturan jumlah dan tingkat kesulitan soal. Jawaban untuk paket Kelas 7 dibutuhkan paling dulu. Paket tambahan Kelas 11 sudah kamu setujui (24 Desember 2026), dan semuanya sudah disalin: 8 paket Matematika dan 14 paket Fisika |
 | 3 | Setelah Kelas 7, Matematika 8–9 dan TKA SMP Matematika mendahului IPA 8–9? | Ya | TKA SMP dijadwalkan mulai 29 Maret 2027. Dengan 5 bab per minggu, bahannya siap 21 Februari, bukan 7 Maret |
 | 4 | Buat TKA SMP Bahasa Indonesia untuk ujian 2027? | Tidak | Materi dan soalnya harus dibuat dari nol, dan halaman yang sudah ada didahulukan. Siapkan untuk siklus 2028 |
 | 5 | TKA Matematika dan Fisika dibuat ringkas? | Ya | Materi intinya sudah ada di kelas reguler |
@@ -90,8 +91,8 @@ Keadaan 352 kuis di aplikasi Kuis:
 
 | Kelompok | Kuis | Di Learn |
 |---|---:|---|
-| Sudah dipakai Learn | 223 | Ada, semuanya identik |
-| Paket 2 dan 3 untuk 23 bab yang sudah ada di Learn | 46 | Usul: tarik |
+| Sudah dipakai Learn | 245 | Ada, soal dan kuncinya identik |
+| Paket 2 dan 3 untuk 12 bab Kelas 7 | 24 | Usul: tarik |
 | Try Out TKA SMP Matematika (3 × 40 soal) | 3 | Usul: tarik di Fase 4 |
 | Latihan AAS/ASAS dan kuis khusus Kelas 7 | 36 | Tetap hanya di Kuis |
 | Latihan dan tes diagnostik Kelas 9 | 13 | Tetap hanya di Kuis |
@@ -105,7 +106,7 @@ Penjaganya satu skrip Python, `scripts/sinkron_kuis.py` di Learn:
 | `--cek` (bawaan) | Gagal kalau ada kuis atau gambar di Learn yang tidak ada, atau berbeda, di Kuis. Dijalankan sebelum setiap commit |
 | `--salin` | Menyalin kuis yang tertulis di `kuis-learn.json` beserta kode aplikasi kuis, lalu memperbarui `daftar.json` dan `katalog.json` |
 
-Isi awal `kuis-learn.json` adalah 223 kuis yang sekarang, jadi tidak ada yang hilang.
+Isi awal `kuis-learn.json` adalah semua kuis yang sekarang ada di Learn, jadi tidak ada yang hilang.
 
 Yang ikut dibereskan:
 
@@ -236,7 +237,7 @@ Keduanya dibuat sebelum gayanya diputuskan. Isi, peta soal, dan hitungannya dipa
 | 2 | Kelas 8 ([rencananya](kelas-8.md)) | 13 | `SMP` |
 | 3 | Kelas 9 | 10 | `SMP` |
 | 4 | TKA SMP Matematika, versi ringkas ([rencananya](tka-smp.md)) | 8 | `SMP` |
-| 5 | Kelas 10: Matematika, IPA | 15 | `SMA` |
+| 5 | Kelas 10: Matematika, IPA ([rencananya](kelas-10.md)) | 15 | `SMA` |
 | 6 | Kelas 11: Matematika, Fisika, Kimia, Biologi | 28 | `SMA` |
 | 7 | Kelas 12: Matematika, Fisika, Kimia, Biologi | 35 | `SMA` |
 | 8 | TKA SMA: 20 bab ringkas (Fisika, Matematika) dan 40 bab penuh (mapel lain) | 60 | `SMA` |
@@ -452,22 +453,22 @@ Urutan mengerjakannya ada di [rencana Kelas 7](kelas-7.md).
 
 | | Bab | Pelajaran | Tipis | Tanpa visual | Bertumpuk | Kuis | Tambahan |
 |---|---|---:|---:|---:|---:|---:|---:|
-| ☐ | 01 Analisis Data Bivariat | 10 | – | 7 | – | 1 | +2 |
-| ☐ | 02 Komposisi Fungsi dan Fungsi Invers | 11 | – | 9 | – | 1 | +2 |
-| ☐ | 03 Transformasi Fungsi | 10 | 1 | 5 | – | 1 | +2 |
-| ☐ | 04 Lingkaran | 12 | – | 7 | – | 1 | +2 |
+| ☐ | 01 Analisis Data Bivariat | 10 | – | 7 | – | 3 | – |
+| ☐ | 02 Komposisi Fungsi dan Fungsi Invers | 11 | – | 9 | – | 3 | – |
+| ☐ | 03 Transformasi Fungsi | 10 | 1 | 5 | – | 3 | – |
+| ☐ | 04 Lingkaran | 12 | – | 7 | – | 3 | – |
 
 **Kelas 11 · Fisika** (buku: [Fisika Kelas 11](https://static-sc.cloudapp.web.id/content/pdf/bukuteks/kurikulum21/Fisika-BS-KLS-XI.pdf))
 
 | | Bab | Pelajaran | Tipis | Tanpa visual | Bertumpuk | Kuis | Tambahan |
 |---|---|---:|---:|---:|---:|---:|---:|
-| ☐ | 01 Vektor | 8 | – | 2 | – | 1 | +2 |
-| ☐ | 02 Kinematika | 9 | – | 4 | – | 1 | +2 |
-| ☐ | 03 Dinamika Gerak Partikel | 12 | – | 8 | – | 1 | +2 |
-| ☐ | 04 Fluida | 11 | – | 8 | 1 | 1 | +2 |
-| ☐ | 05 Gelombang, Bunyi, dan Cahaya | 11 | – | 7 | – | 1 | +2 |
-| ☐ | 06 Kalor | 10 | – | 5 | – | 1 | +2 |
-| ☐ | 07 Termodinamika | 11 | – | 8 | – | 1 | +2 |
+| ☐ | 01 Vektor | 8 | – | 2 | – | 3 | – |
+| ☐ | 02 Kinematika | 9 | – | 4 | – | 3 | – |
+| ☐ | 03 Dinamika Gerak Partikel | 12 | – | 8 | – | 3 | – |
+| ☐ | 04 Fluida | 11 | – | 8 | 1 | 3 | – |
+| ☐ | 05 Gelombang, Bunyi, dan Cahaya | 11 | – | 7 | – | 3 | – |
+| ☐ | 06 Kalor | 10 | – | 5 | – | 3 | – |
+| ☐ | 07 Termodinamika | 11 | – | 8 | – | 3 | – |
 
 **Kelas 11 · Kimia** (buku: [Kimia Kelas 11](https://static-sc.cloudapp.web.id/content/pdf/bukuteks/kurikulum21/Kimia-BS-KLS-XI.pdf))
 
