@@ -196,11 +196,25 @@ def il7_benda_sorong():
 def lempeng_kancing(x, r, w):
     bubut([(0, 0), (r * .70, 0), (r * .78, -.12), (r * .94, -.10), (r, .05), (r * .94, .28), (0, .28)], w, (x, 0, 0), rot=(-pi / 2, 0, 0)); [cakram(x + a, -.03, b, .30, .1, mat('lubang kancing', '#0f3f3c', .8), .02) for a in (-.52, .52) for b in (-.52, .52)]
 def il7_mikro_rangka(): _mikro_rangka(mat('rangka', '#3b6ea8', .4, lapis=.6), baja('baja', '#d3d8e0', .25)); return _selesai(36, 0, (14.5, 0, -1.6))
-def il7_mikro_putar():
-    """Poros, selubung putar, dan gerigi. x = 0 di ujung poros."""
+def _mikro_putar():
     k, g = baja('baja', '#d3d8e0', .25), baja('selubung', '#b4bccb', .3); antara((0, 0, 0), (14.5, 0, 0), .72, k); antara((14.0, 0, 0), (15.0, 0, 0), 1.12, g, 1.5); antara((15.0, 0, 0), (21.4, 0, 0), 1.5, g)
     for i in range(36): a = 2 * pi * i / 36; antara((17.6, 1.5 * cos(a), 1.5 * sin(a)), (21.2, 1.5 * cos(a), 1.5 * sin(a)), .075, g, seg=8)
-    antara((21.4, 0, 0), (23.4, 0, 0), .8, k); return _selesai(24, 0, (11.8, 0, 0))
+    antara((21.4, 0, 0), (23.4, 0, 0), .8, k)
+def il7_mikro_putar():
+    """Poros, selubung putar, dan gerigi. x = 0 di ujung poros."""
+    _mikro_putar(); return _selesai(24, 0, (11.8, 0, 0))
+def il7_bagian_sorong():
+    """Jangka sorong utuh menjepit kancing 17,4 mm, untuk diagram bernama 360 x 180 satuan SVG. x = 0 di angka 0 skala utama."""
+    _sorong_tetap(baja('baja', '#cfd4dd', .3))
+    with Kumpul() as h: _sorong_geser(baja('baja geser', '#b9c0cd', .34), mat('hitam', '#2b2f38', .5, lapis=.3))
+    induk(h.isi, (5.22, 0, 0))
+    with Kumpul() as h: lempeng_kancing(0, 2.61, mat('kancing', '#2f8f8a', .3, lapis=.8))
+    induk(h.isi, (2.61, 0, -3.2)); return _selesai(36, 0, (15.2, 0, -.8))
+def il7_bagian_mikrometer():
+    """Mikrometer utuh menjepit manik 4,27 mm, untuk diagram bernama 360 x 170 satuan SVG. x = 0 di landasan."""
+    _mikro_rangka(mat('rangka', '#3b6ea8', .4, lapis=.6), baja('baja', '#d3d8e0', .25))
+    with Kumpul() as h: _mikro_putar()
+    induk(h.isi, (4.27 * .4, 0, 0)); bola(.854, (.854, 0, 0), mat('manik7', '#7a4fc4', .15, lapis=1)); return _selesai(36, 0, (14.5, 0, -1.0))
 def il7_benda_mikro():
     """Tiga benda untuk mikrometer, sel 6 satuan: kawat (1,62 mm), karton (0,38 mm), manik (4,27 mm)."""
     X = _kotak_sel(3, 6); c = mat('kawat7', '#c9713a', .3, logam=.9); antara((X[0], 0, -2.6), (X[0], 0, 2.6), .324, c); kubus((.152, 2.4, 5.0), (X[1], 0, 0), mat('karton7', '#c99a62', .9), .01); R = 4.27 * .2; bubut([(.22, -R * .86), (R * .55, -R * .84), (R * .93, -R * .45), (R, 0), (R * .93, R * .45), (R * .55, R * .84), (.22, R * .86), (.22, -R * .86)], mat('manik7', '#7a4fc4', .15, lapis=1), (X[2], 0, 0), sudut=60); return _selesai(18, 0)
