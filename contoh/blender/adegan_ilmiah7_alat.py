@@ -218,11 +218,11 @@ def il7_orang_kayu():
     return _selesai(8, 8, (0, 0, -1.6))
 def il7_ring(): c = baja('cincin beban', '#aab2c0', .28); bubut([(.5, 0), (1.05, 0), (1.12, .08), (1.12, .42), (1.05, .5), (.5, .5), (.42, .42), (.42, .08), (.5, 0)], c, (0, 0, -.25)); return _selesai(2.6, 14)
 def il7_latar_parasut():
-    """Dinding sekolah dengan pintu setinggi 2 m untuk pembanding dan halaman rumput. 36 x 30 satuan; 6 satuan = 1 m; tanah di z = 0."""
-    kubus((60, .5, 40), (0, 4, 20), mat('dinding sekolah', '#f7eedb', .95, benjol=.12, frek=7), 0); kubus((60, .7, 3.0), (0, 3.9, 1.5), mat('kaki dinding7', '#9cc0b8', .9), .05); kubus((6.0, .5, 12.4), (0, 3.75, 6.2), mat('kusen pintu', '#fdfdf8', .6), .08); kubus((5.0, .4, 11.7), (0, 3.6, 5.85), kayu('daun pintu', '#c98f50', '#a87239', .4, 'Z', .5, .2), .04); [kubus((3.6, .3, h), (0, 3.45, z), kayu('panel daun', '#b87f44', '#96622f', .4, 'Z', .5, .2), .12) for z, h in ((3.1, 4.4), (8.6, 4.6))]; bola(.28, (1.9, 3.2, 5.7), baja('gagang7', '#d9a441', .25))
-    for x in (-13, 13): kubus((6.4, .5, 6.4), (x, 3.75, 20.5), mat('kusen pintu', '#fdfdf8', .6), .08); kubus((5.6, .4, 5.6), (x, 3.62, 20.5), mat('kaca sekolah', '#a9cfe0', .1, lapis=1), .02); [kubus(u, (x, 3.4, 20.5), mat('kusen pintu', '#fdfdf8', .6), .02) for u in ((.3, .2, 5.6), (5.6, .16, .3))]
-    kubus((60, 40, .4), (0, -14, -.2), mat('halaman', '#86b95a', .95, benjol=.9, frek=6, ragam=.4, gelap='#6aa045', frek2=1.2), 0); rumput(-19, 19, -3, 3.3, 5200, mat('helai halaman', '#77ab4c', .9, ragam=.5), (.25, .6), 0, .07)
-    langit([(-1, '#9fb08a'), (0, '#f4f8fb'), (1, '#cfe2f6')], .75); matahari((.42, .60, -.62), 2.4, '#fff1dc', 4); kamera_datar(36, 6, (0, 0, 12.6)); return dict(terang=.05)
+    """Dinding sekolah dengan pintu setinggi 2 m untuk pembanding dan halaman rumput. 48 x 45,3 satuan; 6 satuan = 1 m; tanah di z = 0."""
+    kubus((70, .5, 52), (0, 4, 26), mat('dinding sekolah', '#f7eedb', .95, benjol=.12, frek=7), 0); kubus((70, .7, 3.0), (0, 3.9, 1.5), mat('kaki dinding7', '#9cc0b8', .9), .05); kubus((6.0, .5, 12.4), (0, 3.75, 6.2), mat('kusen pintu', '#fdfdf8', .6), .08); kubus((5.0, .4, 11.7), (0, 3.6, 5.85), kayu('daun pintu', '#c98f50', '#a87239', .4, 'Z', .5, .2), .04); [kubus((3.6, .3, h), (0, 3.45, z), kayu('panel daun', '#b87f44', '#96622f', .4, 'Z', .5, .2), .12) for z, h in ((3.1, 4.4), (8.6, 4.6))]; bola(.28, (1.9, 3.2, 5.7), baja('gagang7', '#d9a441', .25))
+    for x in (-4.1, 4.1): kubus((6.4, .5, 6.4), (x, 3.75, 20.5), mat('kusen pintu', '#fdfdf8', .6), .08); kubus((5.6, .4, 5.6), (x, 3.62, 20.5), mat('kaca sekolah', '#a9cfe0', .1, lapis=1), .02); [kubus(u, (x, 3.4, 20.5), mat('kusen pintu', '#fdfdf8', .6), .02) for u in ((.3, .2, 5.6), (5.6, .16, .3))]
+    kubus((70, 40, .4), (0, -14, -.2), mat('halaman', '#86b95a', .95, benjol=.9, frek=6, ragam=.4, gelap='#6aa045', frek2=1.2), 0); rumput(-25, 25, -3, 3.3, 6800, mat('helai halaman', '#77ab4c', .9, ragam=.5), (.25, .6), 0, .07)
+    langit([(-1, '#9fb08a'), (0, '#f4f8fb'), (1, '#cfe2f6')], .75); matahari((.42, .60, -.62), 2.4, '#fff1dc', 4); kamera_datar(48, 6, (0, 0, 19.4)); return dict(terang=.05)
 def il7_percobaan():
     """Dua percobaan, sel 18 satuan: dua gelas teh (satu bertutup) dengan termometer, dan bola tenis di samping mistar."""
     X = _kotak_sel(2, 18)
