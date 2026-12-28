@@ -20,7 +20,7 @@ Bab semester genap didahulukan karena dipakai mulai Januari. Cakupannya menurut 
 | ☑ | 3 | Matematika 2 Bilangan Rasional | 10 | 35–82 |
 | ☑ | 3 | Matematika 3 Rasio dan Perbandingan | 10 | 83–122 |
 | ☑ | 3 | Matematika 4 Bentuk Aljabar | 10 | 123–158 |
-| ☐ | 4 | IPA 1 Hakikat Ilmu Sains dan Metode Ilmiah | 9 | 1–44 |
+| ☑ | 4 | IPA 1 Hakikat Ilmu Sains dan Metode Ilmiah | 10 | 1–44 |
 | ☐ | 4 | IPA 2 Zat dan Perubahannya | 10 | 45–80 |
 | ☐ | 4 | IPA 3 Suhu, Kalor, dan Pemuaian | 8 | 81–110 |
 | ☐ | 4 | IPA 5 Karakteristik dan Klasifikasi Makhluk Hidup | 9 | 135–158 |
