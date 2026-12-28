@@ -1,7 +1,7 @@
 ---
 judul: Perubahan Fisika dan Kimia
 soal: 3, 9, 14 | 5, 14 | 8, 12 | 6, 13, 19
-ringkas: Piring pecah dan roti gosong sama-sama tidak bisa kembali seperti semula. Namun, hanya satu yang menghasilkan zat baru.
+ringkas: Piring pecah dan roti gosong sama-sama tidak bisa kembali seperti semula. Apakah jenis perubahannya juga sama?
 pola: sains
 sampul: gambar/piring-roti.webp
 skrip: perubahan

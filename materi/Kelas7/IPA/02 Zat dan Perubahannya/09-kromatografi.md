@@ -1,7 +1,7 @@
 ---
 judul: Kromatografi
 soal: | 6, 15, 19, 20 | 5, 13, 16 | 4, 11, 12, 16, 17, 18
-ringkas: Air merambat naik di kertas saring dan melewati garis spidol hijau. Yang muncul di atasnya bukan lagi satu warna.
+ringkas: Air merambat naik di kertas saring dan melewati garis spidol hijau. Apa yang terjadi pada garisnya?
 pola: sains
 sampul: gambar/spidol-hijau.webp
 skrip: larutan

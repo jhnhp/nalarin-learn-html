@@ -1,7 +1,7 @@
 ---
 judul: Terapung, Melayang, dan Tenggelam
 soal: 13, 15, 19, 20 | | 14 | 15
-ringkas: Jeruk utuh dan jeruk yang sudah dikupas dimasukkan ke air. Salah satunya tenggelam, dan penyebabnya bukan beratnya.
+ringkas: Jeruk utuh dan jeruk yang sudah dikupas dimasukkan ke air. Tebak hasilnya, lalu cari tahu apa yang menentukannya.
 pola: sains
 sampul: gambar/jeruk-air.webp
 skrip: massa
