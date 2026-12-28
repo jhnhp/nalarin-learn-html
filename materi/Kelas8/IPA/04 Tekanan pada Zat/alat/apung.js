@@ -23,7 +23,7 @@
   const catatan = (isi, kepala, banyak = 4) => { const t = el(`<div class="tabel" style="margin-top:14px;display:none"><table style="width:100%;font-size:14.5px;border-collapse:collapse"><thead><tr>${kepala.map(k => `<th>${k}</th>`).join('')}</tr></thead><tbody></tbody></table></div>`), b = t.querySelector('tbody'); isi.appendChild(t); return r => { t.style.display = r.length ? '' : 'none'; b.innerHTML = r.slice(-banyak).reverse().map(k => `<tr>${k.map(x => `<td>${utuh(x)}</td>`).join('')}</tr>`).join(''); }; };
 
   // tombol yang mati terlihat redup; kalau matinya hanya sekejap selama gerakan pendek, tampilannya tidak berkedip
-  document.head.appendChild(el('<style>.baru .alat .btn:disabled{opacity:.42;cursor:default;transition:opacity .2s .45s}.baru .alat .segmen.rapat button{padding:8px 10px}@media(max-width:375px){.baru .alat .segmen.rapat button{padding:8px 7px}}.baru .alat .tabel :is(th,td){padding:7px 5px}</style>'));
+  document.head.appendChild(el('<style>.baru .alat .btn:disabled{opacity:.42;cursor:default;transition:opacity .2s .45s}.baru .alat .segmen.rapat button{padding:8px 10px;min-width:38px;text-align:center;justify-content:center}@media(max-width:375px){.baru .alat .segmen.rapat button{padding:8px 7px}}.baru .alat .tabel :is(th,td){padding:7px 5px}</style>'));
 
   /* ---------- 1. celup: berat benda di udara dan di dalam cairan, dan cairan yang tumpah ---------- */
   buat('celup', isi => {
