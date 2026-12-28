@@ -28,4 +28,24 @@ module.exports = {
     sentuh(3); await tetap('kentang di air tawar', 'kentang'); geser(0, 300); await tetap('kentang terapung', 'kentang'); geser(0, 130); await harap('kentang melayang', 'kentang');`, lapis: `${SENTUH}${TETAP}
     sentuh(10); for(const i of [2, 0]){ sentuh(i); await tunggu(1000); } await tetap('urutannya salah', 'lima'); tombol('Kosongkan'); for(const i of [0, 1, 2, 3, 4]){ sentuh(i); await tunggu(1000); } await harap('lima lapis', 'lima');
     for(const i of [10, 11, 12]){ sentuh(i); await tunggu(1000); } await tetap('baru tiga benda', 'empat'); sentuh(13); await harap('empat benda', 'empat');`},
+  'perubahan-fisika-kimia': {zoom: `${SENTUH}${TETAP}
+    const coba = async (i, t) => { if(i) sentuh(i); await tunggu(60); tombol('Jalankan'); await tunggu(2100); tombol(t); await tunggu(60); };
+    await coba(0, 'Zatnya tetap'); tombol('Ada zat baru'); await coba(2, 'Ada zat baru'); await tetap('baru dua', 'kimia'); await coba(4, 'Ada zat baru'); await harap('tiga perubahan kimia', 'kimia');
+    await coba(1, 'Zatnya tetap'); await coba(3, 'Zatnya tetap'); await tetap('baru dua', 'fisika'); await coba(5, 'Zatnya tetap'); await harap('tiga perubahan fisika', 'fisika');`, tanda: `${SENTUH}${TETAP}
+    const coba = async (i, t) => { if(i) sentuh(i); await tunggu(60); tombol('Mulai'); await tunggu(3700); tombol(t); await tunggu(60); };
+    await coba(0, 'gas baru'); await coba(1, 'gas baru'); await tetap('air mendidih bukan zat baru', 'tipu'); tombol('tidak ada zat baru'); await coba(4, 'tidak ada zat baru'); await harap('dua penipu', 'tipu');
+    await coba(2, 'gumpalan'); await coba(3, 'warna baru'); await tetap('baru tiga', 'asli'); await coba(5, 'suhu naik sendiri'); await harap('empat tanda', 'asli');`},
+  'pengantar-unsur-senyawa-campuran': {kotak: `${TETAP}
+    tombol('Campuran'); for(const t of ['Unsur', 'Senyawa', 'Campuran', 'Senyawa', 'Unsur', 'Campuran']){ tombol(t); await tunggu(40); } await tetap('baru dua unsur', 'unsur');
+    tombol('Unsur'); await harap('tiga unsur', 'unsur'); tombol('Senyawa'); await harap('tiga senyawa', 'senyawa'); tombol('Campuran'); await harap('tiga campuran', 'campuran');`, listrik: `${TETAP}
+    geser(0, 8); await tetap('baru 8 mL', 'dua'); geser(0, 14); await harap('14 mL dan 7 mL', 'dua'); tombol('Dekatkan api'); await tetap('baru satu gas', 'uji'); tombol('Masukkan bara'); await harap('kedua gas diuji', 'uji');`},
+  'asam-basa-indikator': {indikator: `${SENTUH}${TETAP}
+    const pilih = (i, n) => { for(let k = 0; k < n; k++) sentuh(i); };
+    tombol('Lakmus merah'); pilih(0, 1); pilih(1, 1); pilih(2, 3); pilih(3, 2); pilih(4, 3); tombol('Periksa'); await tetap('air garam masih salah', 'golong'); pilih(1, 1); tombol('Periksa'); await harap('lima larutan digolongkan', 'golong');
+    tombol('Pakai indikator ini'); await tetap('lakmus tidak bisa', 'teliti'); tombol('Kunyit'); tombol('Pakai indikator ini'); await tetap('kunyit tidak bisa', 'teliti'); tombol('Kol ungu'); await tetap('belum dipakai', 'teliti'); tombol('Pakai indikator ini'); await harap('kol ungu', 'teliti');`, netral: `${TETAP}
+    for(let i = 0; i < 3; i++) tombol('5 tetes'); for(let i = 0; i < 4; i++) tombol('Tetes basa'); await tetap('baru 19 tetes', 'netral'); tombol('Tetes basa'); await harap('20 tetes', 'netral'); await tetap('masih netral', 'lewat'); tombol('Tetes basa'); await harap('21 tetes', 'lewat');
+    tombol('Encerkan'); tombol('Encerkan'); await tetap('sudah bercampur basa', 'encer'); tombol('Ulangi'); tombol('Encerkan'); await tetap('baru 10 kali', 'encer'); tombol('Encerkan'); await harap('100 kali', 'encer');`},
+  'kromatografi': {kroma: `${TETAP}
+    tombol('Celupkan'); await tunggu(4500); await harap('garis terendam', 'tenggelam'); await tetap('gagal terpisah', 'pisah'); tombol('Kertas baru'); geser(0, 1.5); tombol('Celupkan'); await tunggu(4500); await harap('terpisah', 'pisah');
+    geser(1, 3.5); await tetap('bukan di noda', 'rf'); geser(1, 4.8); await harap('noda merah diukur', 'rf'); tombol('kuning + biru'); await tetap('jawaban salah', 'isi'); tombol('merah + biru'); await harap('isi sirup', 'isi');`},
 };
