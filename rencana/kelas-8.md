@@ -21,7 +21,7 @@ Matematika didahulukan supaya bahan TKA SMP siap lebih awal ([keputusan 3](nalar
 | ☑ | 4 | IPA 7 Tanah bagi Kehidupan Berkelanjutan (gambarnya masih pratinjau) | 9 | 191–226 |
 | ☐ | 5 | IPA 1 Sistem Pencernaan dan Peredaran Darah | 10 | 1–48 |
 | ☐ | 5 | IPA 2 Sistem Pernapasan dan Ekskresi | 11 | 49–74 |
-| ☐ | 5 | IPA 3 Usaha, Energi, dan Pesawat Sederhana | 11 | 75–104 |
+| ☑ | 5 | IPA 3 Usaha, Energi, dan Pesawat Sederhana (gambarnya masih pratinjau) | 11 | 75–104 |
 | ☐ | 5 | IPA 4 Tekanan pada Zat | 10 | 105–134 |
 
 Ganti ☐ menjadi ☑ saat babnya lolos semua pemeriksaan, dan tulis ✔ di belakang judulnya setelah masuk `main`.
@@ -212,17 +212,19 @@ Setiap bab IPA punya satu cerita penemuan yang bersumber. Kolom terakhir hanya u
 
 | # | Pelajaran | Alamat | Soal | Pembuka atau alat |
 |---:|---|---|---|---|
-| 1 | Usaha | `konsep-usaha-ilmiah` | 1, 2 | Mendorong tembok sampai lelah: ada usaha? |
-| 2 | Energi Kinetik dan Potensial | `energi-kinetik-potensial` | 3, 8, 9, 16 | Kecepatan dua kali, energinya berapa kali? |
-| 3 | Energi Tidak Hilang | `kekekalan-energi-mekanik` | 13, 15 | Simulasi lama `energi-lintasan` |
-| 4 | Daya dan Efisiensi | `konsep-daya-efisiensi` | 6, 7, 19, 20 | Naik tangga pelan atau berlari |
-| 5 | Untung Gaya, Rugi Jarak | `prinsip-pesawat-sederhana` | – | Simulasi lama `pesawat-sederhana` |
-| 6 | Tuas | `tuas-pengungkit` | 10, 14, 17, 18 | Geser titik tumpunya |
-| 7 | Bidang Miring, Baji, dan Sekrup | `bidang-miring-sekrup` | 5, 11 | Papan pendek atau papan panjang? |
-| 8 | Katrol | `katrol-tetap-bebas-majemuk` | 4, 12 | Hitung tali yang menopang |
-| 9 | Roda Berporos dan Gir | `roda-bergandar-gir` | – | Ganti gigi sepeda |
-| 10 | Tuas di Tubuhmu | `pesawat-sederhana-tubuh-manusia` | – | Lengan bawah sebagai tuas |
+| 1 | Usaha | `konsep-usaha-ilmiah` | 1, 2 | Dorong tembok, bawa galon, angkat galon; usahanya digambar sebagai luas kotak |
+| 2 | Energi Kinetik dan Potensial | `energi-kinetik-potensial` | 3, 8, 9, 16 | Rem motor pada dua kecepatan, lalu pindahkan garis nol sebuah pot |
+| 3 | Kekekalan Energi | `kekekalan-energi-mekanik` | 13, 15 | Tiga lintasan luncur (pengganti `energi-lintasan`); **cerita**: Joule dan air yang diaduk beban jatuh |
+| 4 | Daya dan Efisiensi | `konsep-daya-efisiensi` | 6, 7, 19, 20 | Naik tangga pelan atau cepat, lalu kincir air dan lampunya |
+| 5 | Pesawat Sederhana | `prinsip-pesawat-sederhana` | – | Karung 500 N naik ke rak lewat mesin di dalam kotak |
+| 6 | Tuas | `tuas-pengungkit` | 10, 14, 17, 18 | Geser tumpu, beban, dan kuasanya; golongkan sembilan alat di rumah |
+| 7 | Bidang Miring, Baji, dan Sekrup | `bidang-miring-sekrup` | 5, 11 | Papan pendek atau panjang, lalu ulir baut yang diluruskan |
+| 8 | Katrol | `katrol-tetap-bebas-majemuk` | 4, 12 | Lima susunan katrol, tariknya dengan jari |
+| 9 | Roda Berporos dan Gir | `roda-bergandar-gir` | – | Pindahkan rantai sepeda ke gir yang lain |
+| 10 | Tuas di Tubuhmu | `pesawat-sederhana-tubuh-manusia` | – | Otot bisep, siku, dan tas belanja |
 | 11 | Rangkuman | `ringkasan-peta-konsep` | – | – |
+
+**Gambar Blender:** 40 gambar dari `contoh/blender/adegan_usaha8.py`, baru pratinjau. Render akhirnya: `python3 contoh/blender/render_akhir.py "Kelas8/IPA/03"`, lalu `node scripts/bangun.js`.
 
 ### IPA 4 · Tekanan pada Zat
 
