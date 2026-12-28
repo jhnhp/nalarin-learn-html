@@ -66,7 +66,7 @@ Memberi makan dan menyimpan karbon baru dua dari enam pekerjaannya.
 
 ### Kenapa gambut dijaga tetap basah
 
-Selama terendam, gambut kekurangan oksigen. Mikroba sulit menguraikannya, jadi karbonnya tetap tersimpan.
+Selama terendam, gambut kekurangan oksigen. **Mikroba**, makhluk hidup kecil seperti bakteri, sulit menguraikannya, jadi karbonnya tetap tersimpan.
 
 :::alur Kalau airnya dibuang
 Udara masuk ke dalam gambut
