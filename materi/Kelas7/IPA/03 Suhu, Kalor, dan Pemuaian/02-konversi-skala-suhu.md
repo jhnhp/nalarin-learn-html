@@ -92,7 +92,7 @@ bahas: Jaraknya $180 - (-20) = 200$ bagian. Suhu 35 °C berarti 35% dari 200, ya
 :::
 
 :::info Catatan buku
-Halaman 88 menulis Fahrenheit dipakai di Eropa. Sekarang Eropa memakai Celsius, sedangkan Fahrenheit dipakai di [Amerika Serikat dan beberapa negara kecil](https://www.worldatlas.com/articles/countries-that-use-fahrenheit.html). Di halaman 91, angka Reamur dan Fahrenheit tertukar. Perbandingan Celsius, Reamur, Fahrenheit, dan Kelvin yang benar 5 : 4 : 9 : 5.
+Halaman 88 menulis Fahrenheit dipakai di Eropa. Sekarang Eropa memakai Celsius, sedangkan Fahrenheit dipakai di [Amerika Serikat dan beberapa negara kecil](https://www.worldatlas.com/articles/countries-that-use-fahrenheit.html). Di halaman 91, angka Reamur dan Fahrenheit tertukar. Perbandingan Celsius, Reamur, Fahrenheit, dan Kelvin yang benar $5 : 4 : 9 : 5$.
 :::
 
 ## Di dunia nyata | Dua angka istimewa

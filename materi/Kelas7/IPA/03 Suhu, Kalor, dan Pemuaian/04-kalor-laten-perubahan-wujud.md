@@ -30,7 +30,7 @@ meleset: Kotak berisi es. Sebelum suhunya bisa naik, es harus mencair dulu, dan 
 ## Simulasi | Ikuti kalornya
 
 :::alat kotak Dua kotak dari pagi sampai malam
-Geser jamnya dan bandingkan suhu kedua kotak. Ini contoh hitungan untuk udara bersuhu 30 °C.
+Geser waktunya, lalu bandingkan suhu kedua kotak. Ini contoh hitungan untuk udara bersuhu 30 °C.
 misi: minum | Cari kapan kotak air melewati 15 °C
 misi: sepuluh | Cari kapan es yang terakhir habis
 misi: selisih | Cari saat airnya sudah 25 °C, tetapi esnya masih ada

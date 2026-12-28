@@ -81,7 +81,7 @@ Suhu tubuh yang normal [36,1 sampai 37,2 °C](https://medlineplus.gov/ency/artic
 ikon: tabung
 Raksa beracun. Rumah sakit dan puskesmas di Indonesia harus [berhenti memakainya paling lambat akhir 2020](https://health.detik.com/read/2019/08/01/062943/4647432/763/bahaya-termometer-ketiak-air-raksa-terlarang-mulai-2020). Gantinya termometer digital.
 ### Tanpa menyentuh
-ikon: radiasi
+ikon: gelombang
 Termometer inframerah hanya membaca permukaan kulit. [Jauhkan dari sinar matahari](https://www.fda.gov/medical-devices/general-hospital-devices-and-supplies/non-contact-infrared-thermometers) supaya hasilnya tidak keliru.
 :::
 

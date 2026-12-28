@@ -71,7 +71,7 @@ Dispenser berdaya 350 W memanaskan 1 kg air dari 27 °C sampai 92 °C. Berapa la
 Jawaban: 780 detik, atau 13 menit.
 :::
 
-Air kolam butuh kalor lima kali lebih banyak daripada pasir untuk naik 1 °C. Selain itu, airnya bercampur terus dan sebagian menguap.
+Kalor jenis lantai beton [840 J/kg °C](https://openstax.org/books/college-physics-ap-courses/pages/14-2-temperature-change-and-heat-capacity), mirip pasir. Karena itu lantainya cepat panas. Air butuh kalor lima kali lebih banyak untuk naik 1 °C. Selain itu, air kolam bercampur terus dan sebagian menguap.
 
 ## Di dunia nyata | Air penjaga suhu
 
