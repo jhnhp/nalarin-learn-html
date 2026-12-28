@@ -65,7 +65,7 @@ Urutannya tetap. Tebalnya berbeda di setiap tempat, dan tidak semua tanah punya 
 
 ### Kenapa akar menumpuk di atas
 
-Di lapisan O dan A, humus, unsur hara, udara, dan mikroba paling banyak. Makin ke bawah tanahnya makin padat, dan humusnya habis. Tanah galian kolam tadi kebanyakan dari lapisan B dan C, lalu menutupi lapisan A yang subur.
+Di lapisan O dan A, humus, unsur hara, udara, dan mikroba paling banyak. Makin ke bawah tanahnya makin padat, dan humusnya habis. Tanah galian kolam tadi kebanyakan dari lapisan B dan C, lalu menutupi lapisan A yang subur. Pantas cabainya kerdil.
 
 ### Dicuci hujan
 
