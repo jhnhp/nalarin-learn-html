@@ -53,14 +53,16 @@ pH di bawah 7 berarti asam, di atas 7 berarti basa. [Sumber angkanya](https://ww
 
 Selisih satu angka pH berarti sepuluh kali lipat, bukan sedikit lebih kuat.
 
-| | Asam | Netral | Basa |
+Asam terasa masam, sedangkan basa terasa pahit dan licin di kulit. Keduanya bisa melukai kulit, jadi yang dipakai untuk menguji adalah indikator.
+
+| Indikator | Asam | Netral | Basa |
 |---|---|---|---|
-| Rasa | masam | | pahit |
-| Di kulit | | | licin |
 | Lakmus merah | merah | merah | biru |
 | Lakmus biru | merah | biru | biru |
 | Kol ungu | merah | ungu | hijau |
 | Kunyit | kuning | kuning | merah |
+
+Kembang sepatu dan ubi ungu juga bisa dipakai. Zat warnanya [sejenis dengan kol ungu](https://antoine.frostburg.edu/chem/senese/101/acidbase/faq/natural-indicators.shtml): merah di dalam asam, kehijauan di dalam basa.
 
 Asam dan basa yang takarannya pas saling menghilangkan sifatnya. Hasilnya garam dan air. Peristiwa ini disebut **penetralan**.
 

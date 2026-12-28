@@ -1,7 +1,7 @@
 ---
 judul: Titik Leleh dan Titik Didih
 soal: 16 | | | 20
-ringkas: Air dan es dipanaskan bersama di atas kompor. Termometernya menunjukkan 0 °C, lalu apinya dibesarkan.
+ringkas: Air dan es dipanaskan bersama di atas kompor. Termometernya menunjukkan 0 °C, lalu apinya dibesarkan.
 pola: sains
 sampul: gambar/panci-es.webp
 skrip: suhu

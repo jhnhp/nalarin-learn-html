@@ -1,480 +1,2206 @@
 {
   "title": "Zat dan Perubahannya",
-  "summary": "Wujud zat dan model partikel, perubahan wujud, perubahan fisika dan kimia, serta kerapatan (massa jenis).",
+  "summary": "Partikel di dalam zat padat, cair, dan gas, perubahan wujud, massa jenis, perubahan kimia, unsur dan senyawa, asam dan basa, sampai kromatografi.",
   "status": "lengkap",
+  "versi": 2,
   "lessons": [
     {
       "id": "wujud-zat-partikel",
-      "title": "Tiga Wujud Zat dan Model Partikel Materi",
+      "title": "Tiga Wujud Zat",
       "kind": "simulasi",
-      "duration": "7 menit",
+      "duration": "10 menit",
+      "ringkas": "Tiga suntikan berisi udara, air, dan kayu ditekan sekuat tenaga. Bandingkan hasilnya, lalu lihat partikel di dalamnya.",
+      "pola": "sains",
+      "sampul": "gambar/suntikan.webp",
+      "skrip": "wujud",
+      "soal": [
+        [
+          1,
+          6
+        ],
+        [
+          1
+        ],
+        [],
+        [
+          5
+        ]
+      ],
       "blocks": [
         {
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Ujungnya disumbat, lalu ditekan"
+        },
+        {
+          "type": "image",
+          "src": "gambar/suntikan.webp",
+          "alt": "Tiga suntikan besar di rak kayu dengan ujung tersumbat. Labelnya udara, air, dan kayu",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
           "type": "text",
-          "html": "<p>Segala sesuatu yang mempunyai massa dan menempati ruang disebut <b>materi</b> atau zat. Zat tersusun atas partikel-partikel yang sangat kecil dan selalu bergerak. Perbedaan susunan dan gerak partikel itulah yang membedakan wujud padat, cair, dan gas.</p>"
+          "html": "<p>Ketiga suntikan ini terisi sama banyak. Ujungnya disumbat rapat, jadi isinya tidak bisa keluar.</p>"
         },
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Mengapa Aroma Wangi Masakan Gorengan Bisa Tercium Cepat ke Kamar Tidur?",
-          "html": "<p>Saat ibumu sedang menggoreng tempe atau ayam di dapur, dalam beberapa detik aroma harum masakan itu sudah sampai ke hidungmu yang sedang belajar di kamar tidur. Mengapa zat gas bisa menyebar begitu leluasa sementara es batu di kulkas mempertahankan bentuk baloknya yang padat? Teori susunan partikel materi menyingkap rahasia di balik tiga wujud zat.</p>"
+          "type": "tanya",
+          "html": "<p>Apa bedanya udara, air, dan kayu kalau dilihat sampai ke partikelnya?</p>"
         },
         {
-          "type": "callout",
-          "variant": "sejarah",
-          "title": "Kilas Balik Sejarah: Demokritos dan Teori Partikel Kinetik Materi",
-          "html": "<p>Filsuf Yunani Demokritos (460 SM) mencetuskan gagasan bahwa seluruh materi di alam tersusun atas partikel-partikel amat kecil yang tidak dapat dibagi lagi (<i>atomos</i>). Pada abad ke-19, Ludwig Boltzmann menyempurnakan Teori Kinetik Materi: seluruh partikel zat senantiasa bergerak dinamis dan saling tarik-menarik.</p>"
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Dorong sekuat tenaga"
+        },
+        {
+          "type": "tebak",
+          "id": "tekan",
+          "question": "<p>Ketiga suntikan didorong sekuat tenaga. Isi suntikan mana yang jelas mengecil?</p>",
+          "options": [
+            "ketiganya",
+            "udara dan air",
+            "hanya udara"
+          ],
+          "benar": 2,
+          "terbukti": "Udara mudah dimampatkan. Air dan kayu hampir tidak berubah, sekuat apa pun kamu mendorong.",
+          "meleset": "Hanya udara. Air memang mudah mengalir, tetapi hampir tidak bisa dimampatkan."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Tekan, lalu pindahkan",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "suntik",
+          "title": "Suntikan yang tersumbat",
+          "caption": "<p>Geser dorongannya. Kaca pembesar menunjukkan partikel di dalam setiap suntikan.</p>",
+          "misi": [
+            {
+              "k": "separuh",
+              "t": "Tekan sampai udaranya tinggal separuh"
+            },
+            {
+              "k": "penuh",
+              "t": "Dorong sekuat-kuatnya"
+            },
+            {
+              "k": "lepas",
+              "t": "Lepaskan, lalu perhatikan udaranya"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Yang mengecil bukan partikelnya, melainkan ruang kosong di antaranya. Udara punya banyak ruang kosong. Air dan kayu hampir tidak punya.</p>"
+        },
+        {
+          "type": "alat",
+          "nama": "wadah",
+          "title": "Satu zat, tiga wadah",
+          "caption": "<p>Sentuh sebuah wadah untuk memindahkan isinya. Bandingkan bentuk dan volumenya.</p>",
+          "misi": [
+            {
+              "k": "padat",
+              "t": "Taruh batunya di dua wadah"
+            },
+            {
+              "k": "cair",
+              "t": "Tuang sirupnya ke dua wadah"
+            },
+            {
+              "k": "gas",
+              "t": "Pindahkan gasnya ke dua wadah"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Jaraknya, susunannya, geraknya"
         },
         {
           "type": "callout",
           "variant": "definisi",
-          "title": "Definisi Konseptual: Tiga Wujud Materi: Padat, Cair, dan Gas Berdasarkan Model Partikel",
-          "html": "<ol><li>Zat Padat: Bentuk dan volume tetap; susunan partikel sangat rapat teratur; gaya tarik antarpartikel sangat kuat; partikel hanya bergetar di tempatnya.</li><li>Zat Cair: Bentuk berubah mengikuti wadahnya, volume tetap; susunan partikel agak renggang tidak teratur; gaya tarik antarpartikel relatif lemah; partikel dapat meluncur berpindah tempat.</li><li>Zat Gas: Bentuk dan volume berubah memenuhi seluruh ruang wadah; susunan partikel sangat berjauhan; gaya tarik antarpartikel sangat lemah/diabaikan; partikel bergerak bebas acak dengan kecepatan tinggi.</li></ol>"
+          "title": "Partikel",
+          "html": "<p>Bagian sangat kecil yang menyusun setiap zat. Partikel selalu bergerak dan saling menarik.</p>"
         },
         {
-          "type": "callout",
-          "variant": "rumus",
-          "title": "Matriks Sifat Tiga Wujud Zat Berdasarkan Model Partikel",
-          "html": "<table class=\"var-table\"><thead><tr><th>Sifat Fisik</th><th>Zat Padat</th><th>Zat Cair</th><th>Zat Gas</th></tr></thead><tbody><tr><td>Bentuk</td><td>Tetap</td><td>Berubah sesuai wadah</td><td>Berubah memenuhi wadah</td></tr><tr><td>Volume</td><td>Tetap</td><td>Tetap</td><td>Berubah mengembang/mampat</td></tr><tr><td>Kerapatan Partikel</td><td>Sangat rapat &amp; teratur</td><td>Agak renggang</td><td>Sangat renggang berjauhan</td></tr><tr><td>Gerak Partikel</td><td>Bergetar di tempat</td><td>Meluncur bebas terbatas</td><td>Bergerak acak sangat cepat</td></tr><tr><td>Kompresibilitas</td><td>Nyaris tidak dapat dimampatkan</td><td>Sangat sulit dimampatkan</td><td>Sangat mudah dimampatkan</td></tr></tbody></table>"
-        },
-        {
-          "type": "text",
-          "html": "<table><tr><th></th><th>Padat</th><th>Cair</th><th>Gas</th></tr><tr><td>Susunan partikel</td><td>sangat rapat, teratur</td><td>rapat, tidak teratur</td><td>sangat renggang</td></tr><tr><td>Gerak partikel</td><td>bergetar di tempat</td><td>bergeser, berpindah</td><td>bebas, cepat</td></tr><tr><td>Gaya tarik antarpartikel</td><td>sangat kuat</td><td>lebih lemah</td><td>sangat lemah</td></tr><tr><td>Bentuk</td><td>tetap</td><td>mengikuti wadah</td><td>mengikuti wadah</td></tr><tr><td>Volume</td><td>tetap</td><td>tetap</td><td>mengisi seluruh wadah</td></tr></table>"
-        },
-        {
-          "type": "text",
-          "html": "<table><tr><th>Konsep</th><th>Inti</th></tr><tr><td>Model partikel</td><td>padat rapat-teratur, cair rapat-bergeser, gas renggang-bebas</td></tr><tr><td>Perubahan wujud</td><td>mencair, menguap, menyublim menyerap kalor; kebalikannya melepas kalor</td></tr><tr><td>Fisika vs kimia</td><td>zat baru terbentuk hanya pada perubahan kimia</td></tr><tr><td>Massa jenis</td><td>ρ = m/V; ρ benda &lt; ρ cairan → terapung</td></tr></table>"
-        },
-        {
-          "type": "callout",
-          "variant": "awas",
-          "title": "Miskonsepsi",
-          "html": "<p>Saat es mencair, partikel airnya tidak ikut “mencair” atau mengecil. Partikelnya tetap sama; yang berubah adalah jarak, susunan, dan kecepatan geraknya.</p>"
-        },
-        {
-          "type": "sim",
-          "src": "sim/model-partikel.html",
-          "title": "Model partikel zat",
-          "height": 520,
-          "caption": "Naikkan dan turunkan suhu. Perhatikan susunan dan kecepatan partikel ketika air berubah wujud. Lalu coba iodin."
-        },
-        {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "Udara dalam suntikan tertutup dapat dimampatkan ketika piston ditekan, sedangkan air jauh lebih sulit dimampatkan. Jelaskan berdasarkan model partikel.",
-          "steps": [
-            "Partikel gas berjauhan dan memiliki banyak ruang kosong di antaranya.",
-            "Saat piston ditekan, jarak antarpartikel gas berkurang.",
-            "Partikel cair sudah berdekatan sehingga volumenya jauh lebih sulit dikurangi."
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 190\" role=\"img\" aria-label=\"Partikel dalam tiga wujud. Padat: rapat, teratur, dan bergetar di tempat. Cair: berdekatan, acak, dan saling bergeser. Gas: berjauhan dan melesat ke segala arah\"><text x=\"62\" y=\"147\" font-size=\"18\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--ink)\">padat</text><text x=\"62\" y=\"166\" font-size=\"14.5\" font-weight=\"600\" text-anchor=\"middle\" fill=\"var(--ink)\">rapat, teratur</text><text x=\"62\" y=\"183\" font-size=\"14.5\" font-weight=\"600\" text-anchor=\"middle\" fill=\"var(--ink)\">bergetar</text><text x=\"180\" y=\"147\" font-size=\"18\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--ink)\">cair</text><text x=\"180\" y=\"166\" font-size=\"14.5\" font-weight=\"600\" text-anchor=\"middle\" fill=\"var(--ink)\">dekat, acak</text><text x=\"180\" y=\"183\" font-size=\"14.5\" font-weight=\"600\" text-anchor=\"middle\" fill=\"var(--ink)\">bergeser</text><text x=\"298\" y=\"147\" font-size=\"18\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--ink)\">gas</text><text x=\"298\" y=\"166\" font-size=\"14.5\" font-weight=\"600\" text-anchor=\"middle\" fill=\"var(--ink)\">berjauhan</text><text x=\"298\" y=\"183\" font-size=\"14.5\" font-weight=\"600\" text-anchor=\"middle\" fill=\"var(--ink)\">melesat</text></svg>",
+          "src": "gambar/latar-partikel.webp",
+          "ukuran": [
+            720,
+            380
           ],
-          "answer": "Gas mudah dimampatkan karena jarak antarpartikelnya besar; cairan sulit dimampatkan karena partikelnya sudah berdekatan."
+          "caption": "Partikelnya sama saja. Yang berbeda jarak, susunan, dan geraknya."
+        },
+        {
+          "type": "text",
+          "html": "<table><thead><tr><th></th><th>Padat</th><th>Cair</th><th>Gas</th></tr></thead><tbody><tr><td>Bentuk</td><td>tetap</td><td>mengikuti wadah</td><td>mengikuti wadah</td></tr><tr><td>Volume</td><td>tetap</td><td>tetap</td><td>memenuhi wadah</td></tr><tr><td>Tarikan antarpartikel</td><td>kuat</td><td>lebih lemah</td><td>sangat lemah</td></tr><tr><td>Kalau ditekan</td><td>sulit mengecil</td><td>sulit mengecil</td><td>mudah mengecil</td></tr></tbody></table>"
+        },
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "Catatan buku",
+          "html": "<p>Gambar 2.5 dan 2.10 menggambar partikel zat cair berjauhan. Sebenarnya jaraknya hanya sedikit lebih renggang daripada zat padat. Karena itulah air sulit ditekan.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Di dunia nyata",
+          "ikon": "globe",
+          "judul": "Kencang, tetapi lama sampainya"
+        },
+        {
+          "type": "text",
+          "html": "<p>Di udara kamar, molekul nitrogen melesat sekitar <a href=\"https://openstax.org/books/college-physics-2e/pages/13-4-kinetic-theory-atomic-and-molecular-explanation-of-pressure-and-temperature\">511 meter per detik</a>, atau 1.840&nbsp;km/jam. Namun, bau kopi dari dapur baru tercium setelah beberapa saat. Partikelnya terus menabrak partikel lain dan berbelok arah.</p>"
+        },
+        {
+          "type": "callout",
+          "variant": "definisi",
+          "title": "Difusi",
+          "html": "<p>Menyebarnya partikel dari tempat yang banyak ke tempat yang sedikit, sampai merata. Difusi terjadi di dalam gas dan zat cair.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Zat yang bentuknya berubah sesuai wadah tetapi volumenya tetap adalah zat ....",
+          "question": "<p>Lubang pompa sepeda ditutup dengan jari, lalu toraknya didorong. Udaranya mengecil, dan torak terdorong balik saat dilepas. Apa yang terjadi pada partikel udaranya?</p>",
           "options": {
-            "A": "padat",
-            "B": "cair",
-            "C": "gas",
-            "D": "padat dan gas"
+            "A": "Ukurannya mengecil, lalu membesar lagi",
+            "B": "Jaraknya merapat, lalu merenggang lagi",
+            "C": "Sebagian hilang, lalu muncul lagi",
+            "D": "Berubah menjadi cair sebentar"
           },
           "answer": "B",
-          "hint": "Bandingkan tabel sifat zat.",
-          "explanation": "Zat cair mengikuti bentuk wadah, tetapi volumenya tetap. Gas memenuhi seluruh wadah."
+          "hint": "Ingat apa yang berkurang saat suntikan berisi udara ditekan.",
+          "explanation": "Ukuran dan jumlah partikelnya tetap. Yang berubah hanya ruang kosong di antaranya."
+        },
+        {
+          "type": "check",
+          "question": "<p>Madu dituang dari stoples ke piring datar. Apa yang berubah pada madunya?</p>",
+          "options": {
+            "A": "Hanya bentuknya",
+            "B": "Hanya volumenya",
+            "C": "Bentuk dan volumenya",
+            "D": "Tidak ada yang berubah"
+          },
+          "answer": "A",
+          "hint": "Madu adalah zat cair. Bandingkan dengan sirup di alat tadi.",
+          "explanation": "Zat cair mengikuti bentuk wadahnya. Partikelnya tetap berdekatan, jadi volumenya tidak berubah."
+        },
+        {
+          "type": "check",
+          "question": "<p>Setetes pewarna merah jatuh ke segelas air yang tidak diaduk. Beberapa jam kemudian seluruh airnya merah muda. Mengapa?</p>",
+          "options": {
+            "A": "Pewarnanya bertambah banyak",
+            "B": "Airnya ditarik ke dasar gelas",
+            "C": "Partikel pewarna dan air terus bergerak sampai tercampur rata",
+            "D": "Partikel air berubah menjadi partikel pewarna"
+          },
+          "answer": "C",
+          "hint": "Apakah partikel zat cair pernah diam?",
+          "explanation": "Partikel zat cair selalu bergeser. Pewarnanya menyebar dari tempat yang pekat ke tempat yang encer. Ini disebut difusi."
         }
       ]
     },
     {
       "id": "perubahan-wujud-energi",
-      "title": "Perubahan Wujud Zat dan Peran Energi Kalor",
-      "kind": "artikel",
-      "duration": "5 menit",
+      "title": "Perubahan Wujud",
+      "kind": "simulasi",
+      "duration": "11 menit",
+      "ringkas": "Botol dingin yang tertutup rapat ditimbang, lalu dibiarkan sepuluh menit. Apakah angkanya masih sama?",
+      "pola": "sains",
+      "sampul": "gambar/botol-dingin.webp",
+      "skrip": "wujud",
+      "soal": [
+        [
+          2,
+          5,
+          7,
+          8,
+          17,
+          18
+        ],
+        [],
+        [
+          4
+        ],
+        []
+      ],
       "blocks": [
         {
-          "type": "text",
-          "html": "<table><tr><th>Peristiwa sehari-hari</th><th>Perubahan wujud</th></tr><tr><td>Es batu di gelas menjadi air</td><td>mencair</td></tr><tr><td>Air di kulkas menjadi es</td><td>membeku</td></tr><tr><td>Pakaian basah menjadi kering</td><td>menguap</td></tr><tr><td>Bagian luar gelas es basah, embun pagi</td><td>mengembun</td></tr><tr><td>Kapur barus mengecil, es kering berasap</td><td>menyublim</td></tr><tr><td>Salju terbentuk dari uap air di awan</td><td>mengkristal</td></tr></table>"
-        },
-        {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Mengapa Butiran Embun Air Muncul di Luar Gelas Es Teh yang Tidak Bocor?",
-          "html": "<p>Saat kamu memesan segelas es teh manis dingin di warung makan, dinding luar gelas kaca mendadak basah diselimuti oleh bulir-bulir air. Banyak orang mengira air di dalam gelas merembes keluar. Namun faktanya, gelas kaca sama sekali tidak bocor! Dari manakah bulir air itu berasal? Uap air tak kasat mata di udara sekitar melepaskan energi panas saat menyentuh permukaan gelas yang dingin sehingga mengembun menjadi tetesan air cair.</p>"
-        },
-        {
-          "type": "callout",
-          "variant": "sejarah",
-          "title": "Kilas Balik Sejarah: Joseph Black dan Penemuan Kalor Laten 1761",
-          "html": "<p>Kimiawan Skotlandia Joseph Black menemukan bahwa ketika es sedang mencair pada suhu 0°C, termometer tidak menunjukkan kenaikan suhu sama sekali meskipun api pemanas terus menyala. Black merumuskan konsep 'Kalor Laten' (kalor tersembunyi), yaitu energi kalor yang diserap atau dilepaskan murni untuk mengubah ikatan susunan partikel wujud zat tanpa mengubah suhunya.</p>"
-        },
-        {
-          "type": "callout",
-          "variant": "definisi",
-          "title": "Definisi Konseptual: Enam Macam Perubahan Wujud Zat dan Keseimbangan Aliran Energi Kalor",
-          "html": "<p>Perubahan wujud zat terbagi berdasarkan penyerapan atau pelepasan energi kalor:</p><ol><li>Perubahan Wujud yang MENYERAP Kalor (Endoterm):<ul><li>Mencair / Melebur: Padat \\(\\to\\) Cair (contoh: es batu meleleh).</li><li>Menguap: Cair \\(\\to\\) Gas (contoh: air mendidih menjadi uap, bensin terbuka menguap).</li><li>Menyublim: Padat \\(\\to\\) Gas (contoh: kapur barus mengecil di lemari).</li></ul></li><li>Perubahan Wujud yang MELEPAS Kalor (Eksoterm):<ul><li>Membeku: Cair \\(\\to\\) Padat (contoh: air dimasukkan ke freezer).</li><li>Mengembun: Gas \\(\\to\\) Cair (contoh: embun pagi pada daun rumput).</li><li>Mengkristal / Deposisi: Gas \\(\\to\\) Padat (contoh: pembentukan salju atau jelaga asap knalpot).</li></ul></li></ol>"
-        },
-        {
-          "type": "callout",
-          "variant": "rumus",
-          "title": "Bagan Siklus Enam Perubahan Wujud Materi",
-          "html": "<p>\\[ \\begin{aligned} \\text{Padat} &amp; \\underset{\\text{Membeku (-Q)}}{\\overset{\\text{Mencair (+Q)}}{\\rightleftharpoons}} \\text{Cair} \\\\ \\text{Cair} &amp; \\underset{\\text{Mengembun (-Q)}}{\\overset{\\text{Menguap (+Q)}}{\\rightleftharpoons}} \\text{Gas} \\\\ \\text{Padat} &amp; \\underset{\\text{Mengkristal (-Q)}}{\\overset{\\text{Menyublim (+Q)}}{\\rightleftharpoons}} \\text{Gas} \\end{aligned} \\]</p>"
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Tertutup rapat di atas timbangan"
         },
         {
           "type": "image",
-          "src": "gambar/perubahan-wujud.svg",
-          "alt": "Segitiga perubahan wujud: mencair, membeku, menguap, mengembun, menyublim, mengkristal",
-          "width": 560,
-          "caption": "Enam perubahan wujud zat."
+          "src": "gambar/botol-dingin.webp",
+          "alt": "Botol air dingin di atas timbangan dapur yang menunjukkan 620 gram. Di belakangnya pintu kulkas terbuka",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Botol ini baru keluar dari kulkas. Tutupnya rapat, dan timbangan menunjukkan 620 gram.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Bisakah massa botol yang tertutup rapat berubah sendiri?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Sepuluh menit kemudian"
+        },
+        {
+          "type": "tebak",
+          "id": "botol",
+          "question": "<p>Botol itu dibiarkan di udara lembap selama sepuluh menit. Bagaimana angka di timbangan?</p>",
+          "options": [
+            "tetap 620 gram",
+            "turun sedikit",
+            "naik sedikit"
+          ],
+          "benar": 2,
+          "terbukti": "Dinding botolnya sekarang basah, dan air itu ikut tertimbang. Asalnya dari uap air di udara.",
+          "meleset": "Angkanya naik sedikit. Uap air di udara menjadi titik-titik air di dinding botol, lalu ikut tertimbang."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Dari mana airnya?",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "botol",
+          "title": "Botol di atas timbangan",
+          "caption": "<p>Pilih keadaannya, lalu geser waktunya sampai 10 menit. Kenaikannya angka contoh.</p>",
+          "misi": [
+            {
+              "k": "dingin",
+              "t": "Botol dingin di udara lembap"
+            },
+            {
+              "k": "ruang",
+              "t": "Botol yang bersuhu ruang"
+            },
+            {
+              "k": "kering",
+              "t": "Botol dingin di udara kering"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Airnya bukan rembesan dari dalam. Kalau merembes, angkanya tidak akan naik.</p>"
+        },
+        {
+          "type": "alat",
+          "nama": "ubah",
+          "title": "Partikel saat wujudnya berubah",
+          "caption": "<p>Panaskan atau dinginkan, lalu ikuti panahnya di segitiga.</p>",
+          "misi": [
+            {
+              "k": "naik",
+              "t": "Ubah es menjadi uap air"
+            },
+            {
+              "k": "turun",
+              "t": "Kembalikan uapnya menjadi es"
+            },
+            {
+              "k": "sublim",
+              "t": "Buat kapur barus menyublim"
+            },
+            {
+              "k": "kristal",
+              "t": "Buat uap kapur barus mengkristal lagi"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Enam nama, dua arah"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 250\" role=\"img\" aria-label=\"Segitiga perubahan wujud. Mencair, menguap, dan menyublim menyerap panas. Membeku, mengembun, dan mengkristal melepas panas\"><path d=\"M104 184L245 184\" stroke=\"var(--w-j)\" stroke-width=\"4\"/><path d=\"M258.0 184.0L245.0 190.5L245.0 177.5z\" fill=\"var(--w-j)\"/><text x=\"181\" y=\"176\" font-size=\"14.5\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--ink)\">mencair</text><path d=\"M258 208L117 208\" stroke=\"var(--w-d)\" stroke-width=\"4\"/><path d=\"M104.0 208.0L117.0 201.5L117.0 214.5z\" fill=\"var(--w-d)\"/><text x=\"181\" y=\"228\" font-size=\"14.5\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--ink)\">membeku</text><path d=\"M318 146L244.971 69.4086\" stroke=\"var(--w-j)\" stroke-width=\"4\"/><path d=\"M236.0 60.0L249.7 64.9L240.3 73.9z\" fill=\"var(--w-j)\"/><text x=\"285\" y=\"100\" font-size=\"14.5\" font-weight=\"800\" text-anchor=\"start\" fill=\"var(--ink)\">menguap</text><path d=\"M212 86L270.942 146.675\" stroke=\"var(--w-d)\" stroke-width=\"4\"/><path d=\"M280.0 156.0L266.3 151.2L275.6 142.1z\" fill=\"var(--w-d)\"/><text x=\"233\" y=\"124\" font-size=\"14.5\" font-weight=\"800\" text-anchor=\"end\" fill=\"var(--ink)\">mengembun</text><path d=\"M42 154L119.225 69.5915\" stroke=\"var(--w-j)\" stroke-width=\"4\"/><path d=\"M128.0 60.0L124.0 74.0L114.4 65.2z\" fill=\"var(--w-j)\"/><text x=\"82\" y=\"100\" font-size=\"14.5\" font-weight=\"800\" text-anchor=\"end\" fill=\"var(--ink)\">menyublim</text><path d=\"M150 86L91.0582 146.675\" stroke=\"var(--w-d)\" stroke-width=\"4\"/><path d=\"M82.0 156.0L86.4 142.1L95.7 151.2z\" fill=\"var(--w-d)\"/><text x=\"104\" y=\"150\" font-size=\"14.5\" font-weight=\"800\" text-anchor=\"start\" fill=\"var(--ink)\">mengkristal</text><path d=\"M6 13L17 13\" stroke=\"var(--w-j)\" stroke-width=\"4\"/><path d=\"M28.0 13.0L17.0 18.5L17.0 7.5z\" fill=\"var(--w-j)\"/><text x=\"33\" y=\"18\" font-size=\"13.5\" font-weight=\"700\" text-anchor=\"start\" fill=\"var(--ink)\">menyerap panas</text><path d=\"M250 13L239 13\" stroke=\"var(--w-d)\" stroke-width=\"4\"/><path d=\"M228.0 13.0L239.0 7.5L239.0 18.5z\" fill=\"var(--w-d)\"/><text x=\"255\" y=\"18\" font-size=\"13.5\" font-weight=\"700\" text-anchor=\"start\" fill=\"var(--ink)\">melepas panas</text></svg>",
+          "src": "gambar/latar-segitiga.webp",
+          "ukuran": [
+            720,
+            500
+          ],
+          "caption": "Mencair, menguap, dan menyublim menyerap panas. Tiga kebalikannya melepas panas."
+        },
+        {
+          "type": "text",
+          "html": "<p>Panas, yang juga disebut kalor, membuat partikel cukup berenergi untuk lepas dari tetangganya. Saat panas itu dilepas, tarikan antarpartikel merapatkannya kembali. Jumlah partikelnya tidak berubah, jadi massanya tetap.</p>"
         },
         {
           "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Mengapa bagian luar gelas berisi es menjadi basah?</p>",
+          "title": "Cermin yang berkabut",
+          "question": "<p>Setelah mandi air hangat, cermin kamar mandi berkabut. Beberapa menit setelah pintu dibuka, kabutnya hilang. Perubahan wujud apa saja yang terjadi?</p>",
           "steps": [
-            "Uap air di udara menyentuh dinding gelas yang dingin.",
-            "Uap air melepas kalor dan berubah menjadi titik-titik air (mengembun).",
-            "Airnya bukan merembes dari dalam gelas."
+            "Air hangat menguap menjadi uap air: cair menjadi gas.",
+            "Uap air menyentuh cermin yang lebih dingin, lalu mengembun: gas menjadi cair.",
+            "Udara kering masuk lewat pintu, dan titik airnya menguap lagi."
           ],
-          "answer": "uap air di udara mengembun"
+          "answer": "menguap, mengembun, lalu menguap lagi."
+        },
+        {
+          "type": "bagian",
+          "nama": "Di dunia nyata",
+          "ikon": "globe",
+          "judul": "Beku di tempat yang tidak disangka"
+        },
+        {
+          "type": "nyata",
+          "items": [
+            {
+              "judul": "Embun es di Dieng",
+              "ikon": "salju",
+              "html": "<p>Antara <a href=\"https://www.detik.com/jateng/berita/d-7399811/bagaimana-proses-terjadinya-embun-es-di-dieng-ini-penjelasan-ilmiahnya\">Mei dan Juli</a>, rumput di Dieng bisa berselimut es. Uap air mengembun dulu menjadi titik air, lalu titik airnya membeku.</p>"
+            },
+            {
+              "judul": "Bunga es di negeri bersalju",
+              "ikon": "awan-matahari",
+              "html": "<p>Kalau udaranya jauh lebih dingin, uap air bisa langsung <a href=\"https://forecast.weather.gov/glossary.php?word=Frost\">menjadi es</a> di kaca jendela tanpa mencair dulu. Itulah mengkristal.</p>"
+            },
+            {
+              "judul": "Disiram supaya tidak beku",
+              "ikon": "pohon",
+              "html": "<p>Pada malam yang sangat dingin, petani jeruk di Florida <a href=\"https://ask.ifas.ufl.edu/ch182\">menyiram pohonnya</a> terus-menerus. Air yang membeku melepas panas, jadi batangnya tetap di sekitar 0&nbsp;°C.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Kapur barus di lemari lama-lama habis tanpa meninggalkan cairan. Peristiwa ini disebut ....",
+          "question": "<p>Es batu tersimpan berbulan-bulan di dalam freezer bersuhu −18&nbsp;°C. Ukurannya menyusut, padahal tidak pernah mencair. Apa yang terjadi?</p>",
           "options": {
-            "A": "menguap",
-            "B": "mencair",
-            "C": "menyublim",
-            "D": "mengkristal"
+            "A": "Esnya membeku lagi",
+            "B": "Esnya mengembun",
+            "C": "Esnya mengkristal",
+            "D": "Esnya menyublim"
           },
-          "answer": "C",
-          "hint": "Padat langsung menjadi gas.",
-          "explanation": "Kapur barus menyublim: dari padat langsung menjadi gas."
+          "answer": "D",
+          "hint": "Dari wujud apa ke wujud apa es itu berubah?",
+          "explanation": "Es berubah langsung dari padat menjadi gas. Itu disebut menyublim, sama seperti kapur barus."
+        },
+        {
+          "type": "check",
+          "question": "<p>Cairan pembersih tangan terasa dingin di kulit, lalu habis dengan sendirinya. Mengapa terasa dingin?</p>",
+          "options": {
+            "A": "Cairannya melepas panas ke kulit",
+            "B": "Cairannya menguap sambil menyerap panas dari kulit",
+            "C": "Cairannya membeku di kulit",
+            "D": "Cairannya mengembun dari udara"
+          },
+          "answer": "B",
+          "hint": "Lihat arah panah menguap di segitiga. Panasnya diserap atau dilepas?",
+          "explanation": "Menguap memerlukan panas. Panas itu diambil dari kulit, jadi kulitmu terasa dingin."
+        },
+        {
+          "type": "check",
+          "question": "<p>Sebuah kantong tertutup berisi 250 gram air. Setelah semalam di freezer, semua airnya menjadi es. Berapa massa esnya?</p>",
+          "options": {
+            "A": "Tetap 250 gram",
+            "B": "Kurang dari 250 gram, karena panasnya keluar",
+            "C": "Kurang dari 250 gram, karena es terapung di air",
+            "D": "Lebih dari 250 gram, karena es lebih keras"
+          },
+          "answer": "A",
+          "hint": "Apakah ada partikel air yang masuk atau keluar dari kantong itu?",
+          "explanation": "Jumlah partikelnya sama, jadi massanya sama. Yang berubah hanya susunannya."
         }
       ]
     },
     {
       "id": "titik-leleh-titik-didih",
-      "title": "Titik Leleh, Titik Didih, dan Kurva Pemanasan Air",
-      "kind": "artikel",
-      "duration": "3 menit",
+      "title": "Titik Leleh dan Titik Didih",
+      "kind": "simulasi",
+      "duration": "12 menit",
+      "ringkas": "Air dan es dipanaskan bersama di atas kompor. Termometernya menunjukkan 0 °C, lalu apinya dibesarkan.",
+      "pola": "sains",
+      "sampul": "gambar/panci-es.webp",
+      "skrip": "suhu",
+      "soal": [
+        [
+          16
+        ],
+        [],
+        [],
+        [
+          20
+        ]
+      ],
       "blocks": [
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Mengapa Air Mendidih di Puncak Gunung Everest Hanya pada Suhu 68°C?",
-          "html": "<p>Buku pelajaran sering menuliskan bahwa air mendidih pada suhu 100°C. Namun jika seorang pendaki mencoba memasak air di kamp puncak Gunung Everest pada ketinggian 8.848 meter, air mendidih bergolak hebat pada suhu hanya 68°C! Akibatnya, beras yang dimasak tidak pernah bisa matang pulen. Mengapa titik didih air bisa merosot drastis? Titik didih zat cair sangat bergantung pada tekanan udara luar di atas permukaannya.</p>"
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Kompornya menyala, esnya masih ada"
         },
         {
-          "type": "callout",
-          "variant": "sejarah",
-          "title": "Kilas Balik Sejarah: Daniel Gabriel Fahrenheit dan Anders Celsius: Pembakuan Skala Termometri",
-          "html": "<p>Daniel Gabriel Fahrenheit (1724) dan Anders Celsius (1742) membakukan skala termometer dengan menetapkan titik acuan tetap: titik beku air murni sebagai 0°C dan titik didih air murni sebagai 100°C pada tekanan atmosfer standar 1 atmosfer (76 cmHg).</p>"
+          "type": "image",
+          "src": "gambar/panci-es.webp",
+          "alt": "Panci kaca berisi air dan bongkahan es di atas kompor yang menyala. Termometernya menunjukkan 0 °C",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Panci ini berisi air dan es yang terus diaduk. Kompornya menyala, dan termometer menunjukkan 0&nbsp;°C.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Apakah benda yang dipanaskan selalu bertambah panas?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Apinya dibesarkan"
+        },
+        {
+          "type": "tebak",
+          "id": "api",
+          "question": "<p>Esnya masih banyak. Sekarang apinya dibesarkan. Bagaimana suhunya?</p>",
+          "options": [
+            "langsung naik",
+            "naik perlahan",
+            "tetap 0&nbsp;°C"
+          ],
+          "benar": 2,
+          "terbukti": "Selama masih ada es, panasnya habis dipakai untuk mencairkan es. Api besar hanya membuatnya lebih cepat selesai.",
+          "meleset": "Tetap 0&nbsp;°C sampai esnya habis. Api yang besar hanya membuat es lebih cepat mencair."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Dari es sampai mendidih",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "kurva",
+          "title": "Panci di atas kompor",
+          "caption": "<p>Nyalakan kompornya dan ikuti grafiknya. Besar apinya bisa diganti kapan saja.</p>",
+          "misi": [
+            {
+              "k": "cair",
+              "t": "Panaskan sampai esnya habis"
+            },
+            {
+              "k": "didih",
+              "t": "Lanjutkan sampai airnya mendidih"
+            },
+            {
+              "k": "api",
+              "t": "Ganti besar apinya saat es sedang mencair"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Saat grafiknya mendatar, panas tidak dipakai untuk mempercepat partikel. Panas itu dipakai untuk melepaskan partikel dari tetangganya.</p>"
+        },
+        {
+          "type": "alat",
+          "nama": "suhu",
+          "title": "Sembilan zat, satu suhu",
+          "caption": "<p>Geser suhunya. Lihat zat mana yang padat, cair, dan gas.</p>",
+          "misi": [
+            {
+              "k": "galium",
+              "t": "Buat galium cair, tetapi timah masih padat"
+            },
+            {
+              "k": "emas",
+              "t": "Buat emas cair, tetapi besi masih padat"
+            },
+            {
+              "k": "oksigen",
+              "t": "Buat oksigen cair, tetapi nitrogen sudah gas"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Setiap zat punya angkanya sendiri"
         },
         {
           "type": "callout",
           "variant": "definisi",
-          "title": "Definisi Konseptual: Definisi Titik Leleh, Titik Didih, dan Pengaruh Tekanan Udara Luar",
-          "html": "<ol><li>Titik Leleh (Titik Beku): Suhu konstan saat suatu zat berubah wujud dari padat menjadi cair pada tekanan tertentu (titik leleh es murni = 0°C).</li><li>Titik Didih: Suhu saat tekanan uap jenuh zat cair tepat sama dengan tekanan atmosfer udara luar di sekitarnya (titik didih air pada 1 atm = 100°C).</li><li>Di dataran tinggi (tekanan udara rendah): Molekul air lebih mudah melepaskan diri menjadi uap, sehingga air mendidih pada suhu LEBIH RENDAH (&lt; 100°C).</li><li>Di dalam panci presto bertekanan tinggi: Tekanan uap terperangkap hingga 2 atm, sehingga titik didih air melonjak hingga 120°C, membuat daging cepat empuk.</li></ol>"
+          "title": "Titik leleh dan titik didih",
+          "html": "<p><b>Titik leleh</b> adalah suhu saat zat padat mencair. <b>Titik didih</b> adalah suhu saat zat cair mendidih. Selama wujudnya berubah, suhunya tetap.</p>"
         },
         {
-          "type": "callout",
-          "variant": "rumus",
-          "title": "Formulasi Hubungan Tekanan dan Titik Didih Cairan",
-          "html": "<p>\\[ P_{\\text{udara luar}} \\downarrow \\implies \\text{Titik Didih Air} \\downarrow \\quad (\\text{Pegunungan}) \\] \\[ P_{\\text{udara luar}} \\uparrow \\implies \\text{Titik Didih Air} \\uparrow \\quad (\\text{Panci Presto / Autoklaf}) \\]</p>"
+          "type": "text",
+          "html": "<table><thead><tr><th>Zat</th><th>Titik leleh (°C)</th><th>Titik didih (°C)</th></tr></thead><tbody><tr><td>Nitrogen</td><td>−210</td><td>−196</td></tr><tr><td>Air</td><td>0</td><td>100</td></tr><tr><td>Galium</td><td>30</td><td>2.229</td></tr><tr><td>Aluminium</td><td>660</td><td>2.519</td></tr><tr><td>Besi</td><td>1.538</td><td>2.861</td></tr></tbody></table>\n<p>Angkanya dibulatkan dari tabel <a href=\"https://periodic-table.rsc.org/\">Royal Society of Chemistry</a>, pada tekanan udara di permukaan laut.</p>"
+        },
+        {
+          "type": "example",
+          "title": "Raksa di tiga tempat",
+          "question": "<p>Raksa meleleh pada −39&nbsp;°C dan mendidih pada 357&nbsp;°C. Apa wujudnya pada suhu −50&nbsp;°C, 28&nbsp;°C, dan 400&nbsp;°C?</p>",
+          "steps": [
+            "−50&nbsp;°C masih di bawah titik lelehnya, jadi raksa padat.",
+            "28&nbsp;°C ada di antara titik leleh dan titik didihnya, jadi raksa cair.",
+            "400&nbsp;°C sudah di atas titik didihnya, jadi raksa berupa gas."
+          ],
+          "answer": "padat, cair, lalu gas."
         },
         {
           "type": "callout",
           "variant": "info",
-          "title": "Konsep Esensial",
-          "html": "<p>Membaca kurva suhu vs waktu, fase transisi wujud, dan mengapa suhu tetap konstan saat mendidih/melebur.</p>"
+          "title": "Catatan buku",
+          "html": "<p>Tabel 2.2 menulis titik didih aluminium 1.800&nbsp;°C. Angka dari <a href=\"https://periodic-table.rsc.org/element/13/aluminium\">Royal Society of Chemistry</a> adalah 2.519&nbsp;°C.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Di dunia nyata",
+          "ikon": "globe",
+          "judul": "Mendidih belum tentu 100&nbsp;°C"
+        },
+        {
+          "type": "nyata",
+          "items": [
+            {
+              "judul": "Memasak di gunung",
+              "ikon": "termometer",
+              "html": "<p>Di ketinggian 3.000 meter, air sudah mendidih pada <a href=\"https://extension.colostate.edu/resource/high-elevation-food-preparation/\">sekitar 89&nbsp;°C</a>. Airnya mendidih, tetapi kurang panas. Karena itu telur lebih lama matang.</p>"
+            },
+            {
+              "judul": "Cokelat yang lumer di lidah",
+              "ikon": "api",
+              "html": "<p>Cokelat meleleh pada <a href=\"https://www.loc.gov/everyday-mysteries/chemistry/item/why-does-chocolate-melt-in-your-hand/\">30 sampai 32&nbsp;°C</a>, sedikit di bawah suhu tubuh. Di ruangan sejuk ia padat, di mulut ia lumer.</p>"
+            },
+            {
+              "judul": "Timah untuk menyolder",
+              "ikon": "chip",
+              "html": "<p>Timah meleleh pada <a href=\"https://periodic-table.rsc.org/element/50/tin\">232&nbsp;°C</a>, sedangkan tembaga pada <a href=\"https://periodic-table.rsc.org/element/29/copper\">1.085&nbsp;°C</a>. Timah cair bisa menyambung kabel tembaga tanpa melelehkannya.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Berikut yang merupakan perubahan kimia adalah ....",
+          "question": "<p>Timah cair dituang ke cetakan dan mulai membeku pada 232&nbsp;°C. Selama sebagian masih cair, bagaimana suhunya?</p>",
           "options": {
-            "A": "garam larut dalam air",
-            "B": "kayu dipotong menjadi papan",
-            "C": "air mendidih",
-            "D": "besi berkarat"
+            "A": "Turun terus sampai suhu ruang",
+            "B": "Naik, karena timah melepas panas",
+            "C": "Tetap 232&nbsp;°C sampai semuanya padat",
+            "D": "Naik turun tidak menentu"
+          },
+          "answer": "C",
+          "hint": "Bayangkan grafik es mencair, tetapi dibaca dari kanan ke kiri.",
+          "explanation": "Selama wujudnya berubah, suhunya tetap. Setelah semuanya padat, barulah suhunya turun lagi."
+        },
+        {
+          "type": "check",
+          "question": "<p>Logam P meleleh pada 660&nbsp;°C dan logam Q pada 1.085&nbsp;°C. Keduanya dimasukkan ke tungku bersuhu 800&nbsp;°C. Apa yang terjadi?</p>",
+          "options": {
+            "A": "Keduanya mencair",
+            "B": "Keduanya tetap padat",
+            "C": "P tetap padat, Q mencair",
+            "D": "P mencair, Q tetap padat"
           },
           "answer": "D",
-          "hint": "Apakah terbentuk zat baru?",
-          "explanation": "Karat (oksida besi) adalah zat baru. Pilihan lain hanya mengubah bentuk atau wujud."
+          "hint": "Bandingkan 800&nbsp;°C dengan titik leleh masing-masing logam.",
+          "explanation": "800&nbsp;°C sudah melewati 660&nbsp;°C, tetapi belum mencapai 1.085&nbsp;°C. Jadi hanya P yang mencair."
+        },
+        {
+          "type": "check",
+          "question": "<p>Sepotong logam padat di ruangan bersuhu 25&nbsp;°C. Setelah digenggam di telapak tangan yang bersuhu 33&nbsp;°C, logam itu mencair. Logam apa yang paling mungkin?</p>",
+          "options": {
+            "A": "Raksa, titik lelehnya −39&nbsp;°C",
+            "B": "Galium, titik lelehnya 30&nbsp;°C",
+            "C": "Timah, titik lelehnya 232&nbsp;°C",
+            "D": "Aluminium, titik lelehnya 660&nbsp;°C"
+          },
+          "answer": "B",
+          "hint": "Titik lelehnya di antara dua suhu itu.",
+          "explanation": "Pada 25&nbsp;°C galium masih di bawah titik lelehnya. Pada 33&nbsp;°C sudah di atasnya, jadi mencair."
         }
       ]
     },
     {
       "id": "konsep-massa-jenis",
-      "title": "Kerapatan Materi: Konsep dan Perhitungan Massa Jenis (ρ = m/V)",
-      "kind": "artikel",
-      "duration": "4 menit",
+      "title": "Massa Jenis",
+      "kind": "simulasi",
+      "duration": "11 menit",
+      "ringkas": "Dua keping berwarna emas, sama besar dan sama mengilap. Satu di antaranya palsu. Bongkar dengan timbangan dan air.",
+      "pola": "sains",
+      "sampul": "gambar/dua-keping.webp",
+      "skrip": "massa",
+      "soal": [
+        [
+          4,
+          10,
+          11,
+          12
+        ],
+        [
+          2,
+          7,
+          8,
+          13
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          2,
+          7
+        ]
+      ],
       "blocks": [
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: 1 Kilogram Kapas vs 1 Kilogram Besi: Manakah yang Lebih Berat?",
-          "html": "<p>Teka-teki klasik sering bertanya: manakah yang lebih berat, 1 kg kapas atau 1 kg besi? Jawabannya tentu sama berat: keduanya persis 1 kilogram! Namun mengapa seonggok kapas 1 kg membutuhkan kantong plastik raksasa sebesar bantal, sedangkan 1 kg besi hanya sebesar genggaman tangan? Perbedaan volume yang sangat kontras untuk massa yang sama inilah yang didefinisikan sebagai massa jenis (kerapatan materi).</p>"
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Sama besar, sama mengilap"
         },
         {
-          "type": "callout",
-          "variant": "sejarah",
-          "title": "Kilas Balik Sejarah: Archimedes dan Mahkota Emas Raja Hiero II",
-          "html": "<p>Archimedes dari Sirakusa membuktikan bahwa mahkota emas Raja Hiero dicurangi dengan campuran perak dengan cara mengukur massa jenisnya. Karena emas murni memiliki kerapatan massa yang jauh lebih tinggi daripada perak (\\(ho_{\\text{emas}} = 19{,}3 \\text{ g/cm}^3\\) vs \\(ho_{\\text{perak}} = 10{,}5 \\text{ g/cm}^3\\)), mahkota emas palsu memiliki volume air tumpah yang lebih besar dibandingkan emas murni bermassa setara.</p>"
+          "type": "image",
+          "src": "gambar/dua-keping.webp",
+          "alt": "Dua keping logam berwarna emas yang sama besar di atas alas biru di toko perhiasan",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
         },
         {
-          "type": "callout",
-          "variant": "definisi",
-          "title": "Definisi Konseptual: Konsep Fisika Massa Jenis (Density) sebagai Identitas Karakteristik Zat",
-          "html": "<p>Massa Jenis (\\(\\rho\\), dibaca <i>rho</i>) adalah perbandingan antara massa suatu zat (\\(m\\)) terhadap volume yang ditempati zat tersebut (\\(V\\)).</p><ul><li>Massa jenis adalah sifat intensif materi: tidak bergantung pada jumlah atau ukuran zat (satu sendok air memiliki massa jenis yang sama dengan satu drum air, yaitu \\(1 \\text{ g/cm}^3\\) atau \\(1.000 \\text{ kg/m}^3\\)).</li><li>Satuan SI: \\(\\text{kg/m}^3\\) atau \\(\\text{g/cm}^3\\) (\\(1 \\text{ g/cm}^3 = 1.000 \\text{ kg/m}^3\\)).</li></ul>"
+          "type": "text",
+          "html": "<p>Satu keping terbuat dari emas murni. Yang satu lagi tembaga yang dilapisi emas tipis. Dari luar keduanya tampak sama.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Bagaimana membuktikan mana yang asli tanpa merusaknya?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Angkat keduanya"
+        },
+        {
+          "type": "tebak",
+          "id": "keping",
+          "question": "<p>Volume kedua keping sama. Seberapa berat keping emas dibandingkan keping tembaga?</p>",
+          "options": [
+            "sama beratnya",
+            "sedikit lebih berat",
+            "lebih dari dua kali lebih berat"
+          ],
+          "benar": 2,
+          "terbukti": "Setiap 1&nbsp;cm³ emas bermassa 19,3 gram, sedangkan tembaga hanya 9 gram.",
+          "meleset": "Lebih dari dua kali. Setiap 1&nbsp;cm³ emas bermassa 19,3 gram, sedangkan tembaga hanya 9 gram."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Timbang, celupkan, hitung",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "detektif",
+          "title": "Detektif logam",
+          "caption": "<p>Pilih sebuah benda, celupkan ke air, lalu hitung massa setiap 1&nbsp;cm³-nya.</p>",
+          "misi": [
+            {
+              "k": "emas",
+              "t": "Temukan benda yang benar-benar emas"
+            },
+            {
+              "k": "sepuh",
+              "t": "Bongkar tembaga yang dilapisi emas"
+            },
+            {
+              "k": "semua",
+              "t": "Kenali kelima bendanya"
+            }
+          ]
+        },
+        {
+          "type": "alat",
+          "nama": "potong",
+          "title": "Cokelat yang dipotong",
+          "caption": "<p>Potong cokelatnya, lalu pilah keenam sifatnya: ikut berubah atau tetap sama.</p>",
+          "misi": [
+            {
+              "k": "potong",
+              "t": "Potong dua kali"
+            },
+            {
+              "k": "pilah",
+              "t": "Pilah keenam sifatnya dengan benar"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Massa setiap 1&nbsp;cm³"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 110\" role=\"img\" aria-label=\"Enam kubus bervolume sama, 1 sentimeter kubik: gabus 0,24 gram, es 0,92 gram, aluminium 2,7 gram, besi 7,9 gram, tembaga 9,0 gram, dan emas 19,3 gram\"><text x=\"32\" y=\"80\" font-size=\"12.5\" font-weight=\"600\" text-anchor=\"middle\" fill=\"var(--ink)\">gabus</text><text x=\"32\" y=\"101\" font-size=\"16\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--ink)\">0,24 g</text><text x=\"91\" y=\"80\" font-size=\"12.5\" font-weight=\"600\" text-anchor=\"middle\" fill=\"var(--ink)\">es</text><text x=\"91\" y=\"101\" font-size=\"16\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--ink)\">0,92 g</text><text x=\"150\" y=\"80\" font-size=\"12.5\" font-weight=\"600\" text-anchor=\"middle\" fill=\"var(--ink)\">aluminium</text><text x=\"150\" y=\"101\" font-size=\"16\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--ink)\">2,7 g</text><text x=\"209\" y=\"80\" font-size=\"12.5\" font-weight=\"600\" text-anchor=\"middle\" fill=\"var(--ink)\">besi</text><text x=\"209\" y=\"101\" font-size=\"16\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--ink)\">7,9 g</text><text x=\"268\" y=\"80\" font-size=\"12.5\" font-weight=\"600\" text-anchor=\"middle\" fill=\"var(--ink)\">tembaga</text><text x=\"268\" y=\"101\" font-size=\"16\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--ink)\">9,0 g</text><text x=\"327\" y=\"80\" font-size=\"12.5\" font-weight=\"600\" text-anchor=\"middle\" fill=\"var(--ink)\">emas</text><text x=\"327\" y=\"101\" font-size=\"16\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--ink)\">19,3 g</text></svg>",
+          "src": "gambar/latar-kubus.webp",
+          "ukuran": [
+            720,
+            220
+          ],
+          "caption": "Keenam kubus ini sama besar, 1&nbsp;cm³. Angkanya dari <a href=\"https://periodic-table.rsc.org/\">RSC</a> dan <a href=\"https://openstax.org/books/college-physics-2e/pages/11-2-density\">OpenStax</a>."
         },
         {
           "type": "callout",
           "variant": "rumus",
-          "title": "Formulasi Perhitungan Massa Jenis Zat",
-          "html": "<p>\\[ \\rho = \\frac{m}{V} \\] di mana:</p><ul><li>\\(\\rho\\) = Massa jenis zat (\\(\\text{kg/m}^3\\) atau \\(\\text{g/cm}^3\\))</li><li>\\(m\\) = Massa zat (kg atau gram)</li><li>\\(V\\) = Volume zat (\\(\\text{m}^3\\) atau \\(\\text{cm}^3\\) / mL).</li></ul>"
-        },
-        {
-          "type": "image",
-          "src": "gambar/gelas-berpancur.svg",
-          "alt": "Batu dimasukkan ke gelas berpancur; air yang tumpah ditampung gelas ukur",
-          "width": 520,
-          "caption": "Volume benda tidak beraturan diukur dari air yang dipindahkan."
-        },
-        {
-          "type": "callout",
-          "variant": "awas",
-          "title": "Kesalahan yang sering terjadi",
-          "html": "<ul><li>Menganggap benda berat pasti tenggelam.</li><li>Menyebut embun berasal dari air yang merembes keluar gelas.</li><li>Menganggap pelarutan gula sebagai perubahan kimia.</li></ul>"
+          "title": "Massa jenis",
+          "html": "\\[\\rho = \\frac{m}{V}\\]\n<p>\\(\\rho\\) (dibaca rho) massa jenis, \\(m\\) massa, dan \\(V\\) volume. Satuannya g/cm³ atau kg/m³. Setiap 1&nbsp;g/cm³ sama dengan 1.000&nbsp;kg/m³.</p>"
         },
         {
           "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Air dalam gelas ukur 50 mL. Setelah batu bermassa 75 g dimasukkan, permukaan air menjadi 80 mL. Tentukan massa jenis batu.</p>",
+          "title": "Cincin dari pasar loak",
+          "question": "<p>Sebuah cincin bermassa 21 gram. Saat dicelupkan ke gelas ukur, airnya naik dari 40&nbsp;mL menjadi 42&nbsp;mL. Massa jenis perak 10,5&nbsp;g/cm³. Mungkinkah cincin itu perak?</p>",
           "steps": [
-            "V batu = 80 − 50 = 30 cm³.",
-            "ρ = 75/30 = 2,5 g/cm³ = 2.500 kg/m³."
+            "Volumenya sama dengan kenaikan air: \\(42 - 40 = 2\\) mL, yaitu 2&nbsp;cm³.",
+            "Massa jenisnya \\(\\frac{21}{2} = 10{,}5\\) g/cm³."
           ],
-          "answer": "2,5 g/cm³"
+          "answer": "mungkin, karena massa jenisnya cocok dengan perak."
+        },
+        {
+          "type": "text",
+          "html": "<table><thead><tr><th></th><th>Kalau zatnya dibagi dua</th><th>Contohnya</th></tr></thead><tbody><tr><td><b>Sifat ekstensif</b></td><td>ikut berubah</td><td>massa, volume, panjang</td></tr><tr><td><b>Sifat intensif</b></td><td>tetap sama</td><td>massa jenis, titik leleh, titik didih, warna, daya hantar listrik</td></tr></tbody></table>\n<p>Karena tetap sama, sifat intensif bisa dipakai untuk mengenali zat.</p>"
+        },
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "Catatan buku",
+          "html": "<p>Tabel 2.4 menulis massa jenis platina 10.500&nbsp;kg/m³. Itu angka untuk perak. Platina yang benar <a href=\"https://periodic-table.rsc.org/element/78/platinum\">21.500&nbsp;kg/m³</a>.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Di dunia nyata",
+          "ikon": "globe",
+          "judul": "Yang tidak terlihat mata"
+        },
+        {
+          "type": "nyata",
+          "items": [
+            {
+              "judul": "Koper emas di film",
+              "ikon": "koper",
+              "html": "<p>Di film, perampok berlari sambil membawa koper penuh emas. Padahal koper 30 liter yang terisi penuh emas massanya 579&nbsp;kg. Diangkat sepuluh orang pun masih berat.</p>"
+            },
+            {
+              "judul": "Susu yang dicampur air",
+              "ikon": "tetes",
+              "html": "<p>Susu sapi mentah harus bermassa jenis paling sedikit <a href=\"https://bsn.go.id/uploads/attachment/rsni3_susu_mentah_sapi_bahan_jp_ver_ok.pdf\">1,027&nbsp;g/cm³</a>. Kalau dicampur air, angkanya turun mendekati 1. Jadi kecurangan itu bisa ketahuan.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Sebotol minyak goreng dan sebotol air sama-sama bermassa 500 gram. Massa jenis minyak 0,92&nbsp;g/cm³ dan air 1&nbsp;g/cm³. Mana yang volumenya lebih besar?</p>",
+          "options": {
+            "A": "Minyak",
+            "B": "Air",
+            "C": "Sama besar, karena massanya sama",
+            "D": "Tidak bisa diketahui"
+          },
+          "answer": "A",
+          "hint": "Setiap 1&nbsp;cm³ minyak lebih ringan. Berapa banyak yang diperlukan untuk mencapai 500 gram?",
+          "explanation": "Minyak lebih ringan setiap 1&nbsp;cm³-nya. Untuk mencapai massa yang sama, volumenya harus lebih besar."
+        },
+        {
+          "type": "check",
+          "question": "<p>Sebuah kelereng kaca bervolume 4&nbsp;cm³. Massa jenis kacanya 2,6&nbsp;g/cm³. Berapa massa kelereng itu?</p>",
+          "options": {
+            "A": "0,65 gram",
+            "B": "6,6 gram",
+            "C": "10,4 gram",
+            "D": "26 gram"
+          },
+          "answer": "C",
+          "hint": "Setiap 1&nbsp;cm³ bermassa 2,6 gram. Ada berapa cm³?",
+          "explanation": "Massanya \\(2{,}6 \\times 4 = 10{,}4\\) gram."
+        },
+        {
+          "type": "check",
+          "question": "<p>Sekarung gula pasir dibagi ke banyak bungkus kecil. Sifat apa yang sama untuk gula di karung dan gula di bungkus?</p>",
+          "options": {
+            "A": "Massa dan volume",
+            "B": "Volume dan warna",
+            "C": "Massa dan rasa",
+            "D": "Rasa dan massa jenis"
+          },
+          "answer": "D",
+          "hint": "Mana yang tidak bergantung pada banyaknya gula?",
+          "explanation": "Rasa dan massa jenis tidak bergantung pada banyaknya zat. Keduanya sifat intensif."
         }
       ]
     },
     {
       "id": "fenomena-terapung-tenggelam",
-      "title": "Aplikasi Massa Jenis: Terapung, Melayang, dan Tenggelam",
+      "title": "Terapung, Melayang, dan Tenggelam",
       "kind": "simulasi",
-      "duration": "7 menit",
+      "duration": "11 menit",
+      "ringkas": "Jeruk utuh dan jeruk yang sudah dikupas dimasukkan ke air. Salah satunya tenggelam, dan penyebabnya bukan beratnya.",
+      "pola": "sains",
+      "sampul": "gambar/jeruk-air.webp",
+      "skrip": "massa",
+      "soal": [
+        [
+          13,
+          15,
+          19,
+          20
+        ],
+        [],
+        [
+          14
+        ],
+        [
+          15
+        ]
+      ],
       "blocks": [
         {
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Dikupas berarti lebih ringan"
+        },
+        {
+          "type": "image",
+          "src": "gambar/jeruk-air.webp",
+          "alt": "Semangkuk besar air di meja kebun. Di sebelahnya ada jeruk utuh dan jeruk yang sudah dikupas",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
           "type": "text",
-          "html": "<p>Mengapa sebongkah kayu besar terapung, sedangkan sebutir kelereng kecil tenggelam? Yang menentukan bukan berat atau ukuran, melainkan <b>kerapatan</b> atau <b>massa jenis</b>: massa setiap satuan volume.</p>"
+          "html": "<p>Tanpa kulitnya, jeruk yang di kanan menjadi lebih ringan. Sebentar lagi keduanya dimasukkan ke air.</p>"
         },
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Mengapa Minyak Goreng Selalu Berada di Atas Lapisan Air Saat Ditumpahkan?",
-          "html": "<p>Bila kamu menumpahkan minyak goreng ke dalam mangkuk berisi kuah sup atau air, keduanya tidak akan pernah bercampur. Minyak goreng selalu mengapung membentuk lapisan berkilau di atas air. Mengapa minyak selalu berada di atas dan air di bawah? Apakah karena minyak lebih kental? Dalam fisika fluida, posisi atas atau bawah suatu zat cair sama sekali bukan ditentukan oleh kekentalannya, melainkan oleh perbandingan massa jenisnya.</p>"
+          "type": "tanya",
+          "html": "<p>Apa yang menentukan sebuah benda terapung atau tenggelam?</p>"
         },
         {
-          "type": "callout",
-          "variant": "sejarah",
-          "title": "Kilas Balik Sejarah: Prinsip Kesetimbangan Kerapatan Relatif Fluida",
-          "html": "<p>Eksperimen klasik cairan berlapis (density column) membuktikan bahwa zat-zat cair yang tidak saling melarutkan (immiscible) akan menata diri secara alami dari bawah ke atas berdasarkan urutan massa jenis dari yang paling rapat hingga yang paling ringan.</p>"
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Mana yang tenggelam?"
         },
         {
-          "type": "callout",
-          "variant": "definisi",
-          "title": "Definisi Konseptual: Prinsip Perbandingan Massa Jenis Penentu Posisi Benda dalam Zat Cair",
-          "html": "<p>Bila suatu benda atau cairan dimasukkan ke dalam zat cair lain:</p><ol><li>Terapung: Benda akan mengapung jika massa jenis rata-rata benda lebih kecil dari massa jenis cairan penampungnya (\\(\\rho_b &lt; \\rho_c\\), contoh: minyak goreng \\(\\rho \\approx 0{,}8 \\text{ g/cm}^3\\) mengapung di atas air \\(\\rho = 1{,}0 \\text{ g/cm}^3\\), kayu \\(\\rho \\approx 0{,}6 \\text{ g/cm}^3\\) terapung di air).</li><li>Melayang: Benda melayang di tengah kolom cairan jika massa jenis benda sama persis dengan massa jenis cairan (\\(\\rho_b = \\rho_c\\)).</li><li>Tenggelam: Benda meluncur ke dasar jika massa jenis benda lebih besar dari massa jenis cairan (\\(\\rho_b &gt; \\rho_c\\), contoh: batu kerikil \\(\\rho \\approx 2{,}6 \\text{ g/cm}^3\\) tenggelam di air).</li></ol>"
+          "type": "tebak",
+          "id": "jeruk",
+          "question": "<p>Kedua jeruk dimasukkan ke air. Apa yang terjadi?</p>",
+          "options": [
+            "jeruk utuh tenggelam, karena lebih berat",
+            "keduanya terapung",
+            "jeruk yang dikupas tenggelam"
+          ],
+          "benar": 2,
+          "terbukti": "Kulit jeruk penuh kantong udara, seperti jaket pelampung. Tanpa kulit, jeruknya lebih ringan, tetapi massa jenisnya lebih besar.",
+          "meleset": "Yang dikupas justru tenggelam. Kulit jeruk penuh kantong udara, jadi melepasnya berarti melepas pelampungnya."
         },
         {
-          "type": "callout",
-          "variant": "rumus",
-          "title": "Aturan Emas Prediksi Kerapatan Fluida Berlapis",
-          "html": "<p>\\[ \\text{Posisi di Wadah} \\implies \\begin{cases} \\mathbf{\\text{Paling Bawah}} &amp; \\implies \\text{Massa Jenis Paling BESAR } (\\rho \\text{ maksimum}) \\\\ \\mathbf{\\text{Di Tengah}} &amp; \\implies \\text{Massa Jenis Sedang} \\\\ \\mathbf{\\text{Paling Atas}} &amp; \\implies \\text{Massa Jenis Paling KECIL } (\\rho \\text{ minimum}) \\end{cases} \\]</p>"
+          "type": "text",
+          "html": "<p>Cobalah di rumah, atau baca percobaannya di <a href=\"https://blog.doublehelix.csiro.au/orange-life-jacket\">Double Helix</a>, majalah sains Australia.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Enam benda, tiga cairan",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "kolam",
+          "title": "Kolam percobaan",
+          "caption": "<p>Pilih benda dan cairannya. Garam bisa ditambahkan ke airnya.</p>",
+          "misi": [
+            {
+              "k": "es",
+              "t": "Lihat seberapa banyak es yang tercelup di air"
+            },
+            {
+              "k": "kentang",
+              "t": "Beri garam sampai kentangnya melayang"
+            },
+            {
+              "k": "besi",
+              "t": "Buat besi terapung"
+            }
+          ]
+        },
+        {
+          "type": "alat",
+          "nama": "lapis",
+          "title": "Menara cairan",
+          "caption": "<p>Tuang kelima cairan satu per satu. Urutan menuangnya menentukan hasilnya.</p>",
+          "misi": [
+            {
+              "k": "lima",
+              "t": "Susun lima lapis yang tidak bercampur"
+            },
+            {
+              "k": "empat",
+              "t": "Jatuhkan keempat benda kecilnya"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Bandingkan dengan cairannya"
+        },
+        {
+          "type": "text",
+          "html": "<table><thead><tr><th>Massa jenis benda</th><th>Yang terjadi</th></tr></thead><tbody><tr><td>lebih kecil dari cairannya</td><td><b>terapung</b></td></tr><tr><td>sama dengan cairannya</td><td><b>melayang</b></td></tr><tr><td>lebih besar dari cairannya</td><td><b>tenggelam</b></td></tr></tbody></table>"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 200\" role=\"img\" aria-label=\"Kapal baja berongga terapung karena massa jenis rata-rata baja, muatan, dan udaranya di bawah 1 gram per sentimeter kubik. Balok baja pejal bermassa jenis 7,8 tenggelam\"><path d=\"M108 146L108 113\" stroke=\"var(--surface)\" stroke-width=\"5\"/><path d=\"M108 146L108 113\" stroke=\"var(--ink)\" stroke-width=\"2\"/><circle cx=\"108\" cy=\"113\" r=\"4.2\" fill=\"var(--ink)\" stroke=\"var(--surface)\" stroke-width=\"1.8\"/><rect x=\"15.0\" y=\"141\" width=\"186.0\" height=\"25\" rx=\"8\" fill=\"var(--surface)\" stroke=\"var(--w-d)\" stroke-width=\"1.6\"/><text x=\"108\" y=\"159\" font-size=\"14\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--w-d)\">baja, muatan, dan udara</text><rect x=\"6.0\" y=\"173\" width=\"204.0\" height=\"25\" rx=\"8\" fill=\"var(--surface)\" stroke=\"var(--w-d)\" stroke-width=\"1.6\"/><text x=\"108\" y=\"191\" font-size=\"14\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--w-d)\">rata-rata di bawah 1 g/cm³</text><rect x=\"245.0\" y=\"123\" width=\"88.0\" height=\"25\" rx=\"8\" fill=\"var(--surface)\" stroke=\"var(--w-j)\" stroke-width=\"1.6\"/><text x=\"289\" y=\"141\" font-size=\"14\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--w-j)\">baja pejal</text><rect x=\"247.0\" y=\"173\" width=\"84.0\" height=\"25\" rx=\"8\" fill=\"var(--surface)\" stroke=\"var(--w-j)\" stroke-width=\"1.6\"/><text x=\"289\" y=\"191\" font-size=\"14\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--w-j)\">7,8 g/cm³</text></svg>",
+          "src": "gambar/latar-kapal.webp",
+          "ukuran": [
+            720,
+            400
+          ],
+          "caption": "Kapalnya memang dari baja, tetapi lambungnya berisi udara. Yang dibandingkan dengan air adalah massa jenis rata-ratanya."
+        },
+        {
+          "type": "example",
+          "title": "Kaleng biskuit yang hanyut",
+          "question": "<p>Sebuah kaleng tertutup bermassa 240 gram dan bervolume 400&nbsp;cm³. Apakah kaleng itu terapung di air? Berapa bagian yang tercelup?</p>",
+          "steps": [
+            "Massa jenis rata-ratanya \\(\\frac{240}{400} = 0{,}6\\) g/cm³.",
+            "Angka itu lebih kecil dari massa jenis air, 1&nbsp;g/cm³. Jadi kalengnya terapung.",
+            "Bagian yang tercelup sama dengan perbandingan massa jenisnya: \\(\\frac{0{,}6}{1} = 60\\%\\)."
+          ],
+          "answer": "terapung, dan 60% bagiannya tercelup."
         },
         {
           "type": "callout",
           "variant": "info",
-          "title": "Konsep Esensial",
-          "html": "<p>Perbandingan massa jenis benda terhadap zat cair, prinsip balon udara, dan hidrometer sederhana.</p>"
+          "title": "Catatan buku",
+          "html": "<p>Halaman 72 menulis permukaan Laut Mati 300 meter di bawah permukaan laut. Menurut <a href=\"https://science.nasa.gov/earth/earth-observatory/getting-saltier-145373/\">NASA</a>, sekarang sekitar 435 meter. Angka 46.328 ton di halaman 76 bukan berat Titanic, melainkan <a href=\"https://www.rmg.co.uk/collections/research-guides/research-guide-d1-rms-titanic-fact-sheet\">tonase kotor</a>, yaitu ukuran ruang di dalam kapal.</p>"
         },
         {
-          "type": "sim",
-          "src": "sim/massa-jenis.html",
-          "title": "Terapung atau tenggelam?",
-          "height": 520,
-          "caption": "Coba telur di air, air garam encer, dan air garam pekat. Bandingkan massa jenis telur dengan cairannya."
+          "type": "bagian",
+          "nama": "Di dunia nyata",
+          "ikon": "globe",
+          "judul": "Air yang memilah plastik"
         },
         {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Benda bermassa 120 g bervolume 120 cm³. Tentukan massa jenisnya dan apakah terapung di air.</p>",
-          "steps": [
-            "ρ = 120/120 = 1 g/cm³.",
-            "Sama dengan air, sehingga benda melayang."
-          ],
-          "answer": "1 g/cm³, melayang"
+          "type": "nyata",
+          "items": [
+            {
+              "judul": "Tutup botol naik, botolnya turun",
+              "ikon": "belah",
+              "html": "<p>Cacahan botol plastik direndam di air. Tutupnya dari HDPE, <a href=\"https://chem.libretexts.org/Ancillary_Materials/Exemplars_and_Case_Studies/Exemplars/Environmental_and_Green_chemistry/Sorting_Recyclable_Plastics_by_Density\">0,95&nbsp;g/cm³</a>, jadi terapung. Botolnya dari PET, 1,35&nbsp;g/cm³, jadi tenggelam.</p>"
+            },
+            {
+              "judul": "Es yang sudah terapung",
+              "ikon": "globe",
+              "html": "<p>Es laut yang mencair <a href=\"https://sealevel.nasa.gov/news/261/melting-ocean-ice-affects-sea-level-unlike-ice-cubes-in-a-glass\">hampir tidak menaikkan</a> muka laut, karena sejak awal esnya sudah mendesak air. Yang menaikkannya adalah es dari daratan.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Massa jenis minyak 0,92 g/cm³ dan air 1 g/cm³. Jika keduanya dicampur, minyak akan ....",
+          "question": "<p>Es bermassa jenis 0,92&nbsp;g/cm³ dimasukkan ke spiritus yang massa jenisnya 0,79&nbsp;g/cm³. Apa yang terjadi?</p>",
           "options": {
-            "A": "terapung di atas air",
-            "B": "tenggelam di dasar",
-            "C": "larut sempurna",
-            "D": "melayang di tengah"
+            "A": "Terapung, karena es selalu terapung",
+            "B": "Terapung, karena es lebih ringan dari air",
+            "C": "Melayang di tengah",
+            "D": "Tenggelam, karena massa jenisnya lebih besar dari spiritus"
+          },
+          "answer": "D",
+          "hint": "Bandingkan es dengan cairannya, bukan dengan air.",
+          "explanation": "0,92 lebih besar dari 0,79, jadi es tenggelam di dalam spiritus."
+        },
+        {
+          "type": "check",
+          "question": "<p>Segumpal plastisin tenggelam. Setelah dibentuk menjadi mangkuk, plastisin yang sama terapung. Apa yang berubah?</p>",
+          "options": {
+            "A": "Massanya berkurang",
+            "B": "Massa jenis rata-ratanya mengecil, karena ada udara di dalam mangkuknya",
+            "C": "Massa jenis airnya membesar",
+            "D": "Plastisinnya menyerap air"
+          },
+          "answer": "B",
+          "hint": "Ingat kapal baja yang lambungnya kosong.",
+          "explanation": "Massanya tetap, tetapi ruang yang ditempatinya membesar. Massa jenis rata-ratanya turun di bawah massa jenis air."
+        },
+        {
+          "type": "check",
+          "question": "<p>Balon berisi helium naik ke langit-langit, sedangkan balon yang ditiup dengan mulut jatuh ke lantai. Penjelasan yang tepat adalah&nbsp;…</p>",
+          "options": {
+            "A": "helium lebih kecil massa jenisnya daripada udara di sekitarnya",
+            "B": "helium tidak punya massa",
+            "C": "balon helium menyerap panas dari lampu",
+            "D": "balon yang ditiup mulut tidak berisi gas"
           },
           "answer": "A",
-          "hint": "Zat yang massa jenisnya lebih kecil berada di atas.",
-          "explanation": "Minyak kurang rapat daripada air dan tidak larut, sehingga membentuk lapisan di atas."
+          "hint": "Aturan terapung berlaku juga di udara.",
+          "explanation": "Udara bisa mengapungkan benda, sama seperti air. Syaratnya, massa jenis rata-rata bendanya lebih kecil dari udara."
         }
       ]
     },
     {
       "id": "perubahan-fisika-kimia",
-      "title": "Perubahan Fisika vs Perubahan Kimia",
-      "kind": "artikel",
-      "duration": "5 menit",
+      "title": "Perubahan Fisika dan Kimia",
+      "kind": "simulasi",
+      "duration": "10 menit",
+      "ringkas": "Piring pecah dan roti gosong sama-sama tidak bisa kembali seperti semula. Namun, hanya satu yang menghasilkan zat baru.",
+      "pola": "sains",
+      "sampul": "gambar/piring-roti.webp",
+      "skrip": "perubahan",
+      "soal": [
+        [
+          3,
+          9,
+          14
+        ],
+        [
+          5,
+          14
+        ],
+        [
+          8,
+          12
+        ],
+        [
+          6,
+          13,
+          19
+        ]
+      ],
       "blocks": [
         {
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Sama-sama tidak bisa kembali"
+        },
+        {
+          "type": "image",
+          "src": "gambar/piring-roti.webp",
+          "alt": "Piring keramik yang pecah berkeping-keping di meja. Di sebelahnya ada pemanggang yang berasap dan roti gosong",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
           "type": "text",
-          "html": "<p><b>Perubahan Fisika vs Perubahan Kimia</b>: Karakteristik perubahan fisika, 4 indikator reaksi kimia (gas, endapan, perubahan warna, perubahan suhu).</p>"
+          "html": "<p>Piringnya pecah, lalu rotinya gosong. Keduanya tidak bisa kembali seperti semula.</p>"
         },
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Es Mencair Bisa Dibekukan Lagi, tapi Kertas yang Menjadi Abu Lenyap Selamanya",
-          "html": "<p>Bila kamu membiarkan es batu mencair menjadi air, kamu bisa dengan mudah memasukkannya kembali ke freezer untuk mendapatkan es batu semula. Namun bila kamu membakar selembar kertas putih dengan korek api, kertas itu hangus menjadi serpihan abu hitam pekat dan asap gas yang membubung ke udara. Mengapa abu itu tidak pernah bisa diubah kembali menjadi lembaran kertas putih? Perbedaan ini mencerminkan batas tegas antara perubahan fisika dan perubahan kimia.</p>"
+          "type": "tanya",
+          "html": "<p>Bagaimana cara mengetahui bahwa sebuah zat sudah berubah menjadi zat lain?</p>"
         },
         {
-          "type": "callout",
-          "variant": "sejarah",
-          "title": "Kilas Balik Sejarah: Antoine Lavoisier dan Hukum Kekekalan Massa 1789",
-          "html": "<p>Bapak Kimia Modern Antoine Lavoisier membuktikan bahwa pada perubahan kimia (reaksi kimia), atom-atom tidak pernah diciptakan atau dimusnahkan, melainkan hanya ditata ulang membentuk ikatan molekul zat baru. Massa total zat sebelum reaksi selalu tepat sama dengan massa total zat sesudah reaksi.</p>"
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Mulai dari piringnya"
+        },
+        {
+          "type": "tebak",
+          "id": "piring",
+          "question": "<p>Piring yang pecah berkeping-keping mengalami perubahan apa?</p>",
+          "options": [
+            "perubahan kimia, karena tidak bisa kembali",
+            "perubahan fisika dan kimia sekaligus",
+            "perubahan fisika, karena zatnya masih sama"
+          ],
+          "benar": 2,
+          "terbukti": "Setiap kepingnya tetap keramik. Yang berubah hanya bentuknya.",
+          "meleset": "Perubahan fisika. Tidak bisa kembali bukan patokannya. Setiap kepingnya tetap keramik, hanya bentuknya yang berubah."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Periksa partikelnya",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "zoom",
+          "title": "Masih zat yang sama?",
+          "caption": "<p>Jalankan peristiwanya. Bandingkan partikel sebelum dan sesudahnya, lalu putuskan.</p>",
+          "misi": [
+            {
+              "k": "fisika",
+              "t": "Temukan tiga perubahan fisika"
+            },
+            {
+              "k": "kimia",
+              "t": "Temukan tiga perubahan kimia"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Pada perubahan fisika, partikelnya tetap yang itu juga. Pada perubahan kimia, atom-atomnya bertukar pasangan menjadi zat baru.</p>"
+        },
+        {
+          "type": "alat",
+          "nama": "tanda",
+          "title": "Tanda asli, tanda palsu",
+          "caption": "<p>Partikel tidak terlihat mata, jadi kita mencari tandanya. Dua dari enam peristiwa ini menipu.</p>",
+          "misi": [
+            {
+              "k": "asli",
+              "t": "Temukan empat tanda yang asli"
+            },
+            {
+              "k": "tipu",
+              "t": "Bongkar dua penipunya"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Ada zat baru atau tidak"
+        },
+        {
+          "type": "text",
+          "html": "<table><thead><tr><th></th><th>Perubahan fisika</th><th>Perubahan kimia</th></tr></thead><tbody><tr><td>Zat baru</td><td>tidak ada</td><td>ada</td></tr><tr><td>Partikelnya</td><td>sama, hanya berpindah atau menjauh</td><td>atomnya tersusun ulang</td></tr><tr><td>Contoh</td><td>gula larut, kain sobek</td><td>roti gosong, kembang api</td></tr></tbody></table>\n<p>Keduanya bisa terjadi bersamaan. Saat sate dibakar, lemaknya meleleh dan dagingnya menjadi cokelat.</p>\n<p>Tanda adanya zat baru: gas baru, endapan, warna baru, atau suhu yang berubah sendiri. Satu tanda saja belum tentu cukup.</p>\n<p>Perubahan kimia disebut juga <b>reaksi kimia</b> dan bisa ditulis sebagai persamaan kata:</p>\n\\[\\text{besi} + \\text{oksigen} \\rightarrow \\text{karat}\\]\n<p>Zat di sebelah kiri disebut <b>pereaksi</b>. Hasilnya disebut <b>produk</b>.</p>"
         },
         {
           "type": "callout",
           "variant": "definisi",
-          "title": "Definisi Konseptual: Pembeda Perubahan Fisika (Reversibel) vs Perubahan Kimia (Menghasilkan Zat Baru)",
-          "html": "<ol><li>Perubahan Fisika: Perubahan yang HANYA mengubah wujud, bentuk, atau ukuran fisik zat tanpa menghasilkan zat jenis baru. Bersifat reversibel (dapat kembali ke bentuk awal). Contoh: es mencair, air menguap, beras ditumbuk menjadi tepung, lilin meleleh.</li><li>Perubahan Kimia (Reaksi Kimia): Perubahan yang menghasilkan zat baru dengan sifat kimia yang berbeda total dari zat semula. Bersifat irreversibel (sukar/tidak dapat kembali). Empat ciri khas reaksi kimia: terbentuk endapan, terbentuk gas, terjadi perubahan warna, terjadi perubahan suhu.</li></ol>"
+          "title": "Sifat fisika dan sifat kimia",
+          "html": "<p><b>Sifat fisika</b> terlihat tanpa mengubah zatnya, misalnya warna, massa jenis, dan titik didih. <b>Sifat kimia</b> baru terlihat saat zatnya bereaksi, misalnya mudah terbakar dan mudah berkarat.</p>"
         },
         {
           "type": "callout",
-          "variant": "rumus",
-          "title": "Matriks Komparasi Perubahan Fisika vs Perubahan Kimia",
-          "html": "<table class=\"var-table\"><thead><tr><th>Parameter Pembeda</th><th>Perubahan Fisika</th><th>Perubahan Kimia (Reaksi)</th></tr></thead><tbody><tr><td>Pembentukan Zat Baru</td><td>TIDAK menghasilkan zat baru</td><td>MENGHASILKAN zat baru yang berbeda</td></tr><tr><td>Sifat Molekul Zat</td><td>Susunan kimia partikel tetap sama</td><td>Ikatan kimia putus &amp; terbentuk ikatan baru</td></tr><tr><td>Sifat Reversibilitas</td><td>Dapat kembali ke bentuk asal (reversibel)</td><td>Sulit/tidak dapat kembali (irreversibel)</td></tr><tr><td>Contoh Peristiwa</td><td>Memotong kayu, es meleleh, pelarutan gula</td><td>Besi berkarat, kayu terbakar, susu membusuk, fotosintesis</td></tr></tbody></table>"
+          "variant": "info",
+          "title": "Catatan buku",
+          "html": "<p>Halaman 64 menulis bahwa perubahan kimia tidak bisa kembali. Itu bukan patokan. Reaksi di dalam <a href=\"https://www.scientificamerican.com/article/how-do-rechargeable-that/\">baterai isi ulang</a> dibalik setiap kali diisi listrik.</p>"
         },
         {
-          "type": "callout",
-          "variant": "tips",
-          "title": "Ciri-ciri terjadinya reaksi kimia",
-          "html": "<ul><li>terbentuk gas (gelembung)</li><li>terbentuk endapan</li><li>perubahan warna</li><li>perubahan suhu (panas atau dingin)</li><li>timbul bau</li></ul><p>Satu ciri saja belum cukup; air mendidih juga bergelembung, tetapi tidak ada zat baru.</p>"
+          "type": "bagian",
+          "nama": "Di dunia nyata",
+          "ikon": "globe",
+          "judul": "Reaksi yang menghangatkan dan menyala"
         },
         {
-          "type": "example",
-          "title": "Contoh soal 1",
-          "question": "<p>Cuka dicampur soda kue menghasilkan banyak gelembung dan wadahnya terasa dingin. Termasuk perubahan apa?</p>",
-          "steps": [
-            "Terbentuk gas (karbon dioksida) dan terjadi perubahan suhu.",
-            "Terbentuk zat baru."
-          ],
-          "answer": "perubahan kimia"
+          "type": "nyata",
+          "items": [
+            {
+              "judul": "Bungkusan penghangat tangan",
+              "ikon": "api",
+              "html": "<p>Di negeri bersalju, orang membawa bungkusan berisi <a href=\"https://chem.libretexts.org/Courses/Duke_University/CHEM_110_Honors_Writing_Projects/Duke_CHEM_110_Fall_2022:_Cox_and_Shorb/Thermochemistry_of_Hand_Warmers_in_Everyday_Life\">serbuk besi</a>. Begitu dibuka, besinya berkarat dengan cepat dan melepas panas.</p>"
+            },
+            {
+              "judul": "Lampu kunang-kunang",
+              "ikon": "lampu",
+              "html": "<p>Di perut kunang-kunang, zat bernama <a href=\"https://www.scientificamerican.com/article/how-and-why-do-fireflies/\">lusiferin</a> bereaksi dengan oksigen. Hasilnya cahaya, hampir tanpa panas.</p>"
+            }
+          ]
         },
         {
-          "type": "example",
-          "title": "Contoh soal 2",
-          "question": "<p>Lilin yang menyala mengalami perubahan apa saja?</p>",
-          "steps": [
-            "Lilin meleleh di sekitar sumbu: perubahan fisika.",
-            "Uap lilin terbakar menghasilkan karbon dioksida, uap air, panas, dan cahaya: perubahan kimia."
-          ],
-          "answer": "fisika dan kimia sekaligus"
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Sebatang kayu digergaji sampai menjadi serbuk. Serbuknya lalu dibakar. Langkah mana yang menghasilkan zat baru?</p>",
+          "options": {
+            "A": "Menggergaji dan membakar",
+            "B": "Hanya menggergaji",
+            "C": "Hanya membakar",
+            "D": "Tidak ada"
+          },
+          "answer": "C",
+          "hint": "Apakah serbuk gergaji masih kayu?",
+          "explanation": "Serbuk gergaji tetap kayu, hanya lebih kecil. Saat dibakar, kayunya menjadi abu, asap, dan gas."
+        },
+        {
+          "type": "check",
+          "question": "<p>Dua cairan bening dicampur di suhu ruang. Tabungnya menjadi hangat, dan muncul serbuk putih di dasarnya. Kesimpulan yang paling tepat adalah&nbsp;…</p>",
+          "options": {
+            "A": "kemungkinan besar terjadi perubahan kimia",
+            "B": "pasti hanya perubahan fisika, karena keduanya cair",
+            "C": "cairannya membeku karena kedinginan",
+            "D": "tidak terjadi perubahan apa pun"
+          },
+          "answer": "A",
+          "hint": "Hitung berapa tanda yang muncul bersamaan.",
+          "explanation": "Ada dua tanda sekaligus, yaitu suhu yang naik sendiri dan endapan. Keduanya menunjukkan ada zat baru."
+        },
+        {
+          "type": "check",
+          "question": "<p>Percobaan mana yang menguji sifat kimia sebuah logam?</p>",
+          "options": {
+            "A": "Menimbang, lalu mengukur volumenya",
+            "B": "Memanaskannya sampai meleleh",
+            "C": "Mendekatkannya ke magnet",
+            "D": "Menetesinya dengan cuka, lalu melihat apakah muncul gas"
+          },
+          "answer": "D",
+          "hint": "Percobaan mana yang bisa mengubah logam itu menjadi zat lain?",
+          "explanation": "Kalau muncul gas, logamnya bereaksi dengan cuka menjadi zat baru. Tiga percobaan lainnya tidak mengubah zatnya."
         }
       ]
     },
     {
       "id": "pengantar-unsur-senyawa-campuran",
-      "title": "Klasifikasi Materi: Unsur, Senyawa, dan Campuran",
-      "kind": "artikel",
-      "duration": "5 menit",
+      "title": "Unsur, Senyawa, dan Campuran",
+      "kind": "simulasi",
+      "duration": "11 menit",
+      "ringkas": "Logam yang meletup kalau terkena air bertemu gas beracun. Tebak zat apa yang terbentuk.",
+      "pola": "sains",
+      "sampul": "gambar/natrium-klorin.webp",
+      "skrip": "perubahan",
+      "soal": [
+        [],
+        [
+          4,
+          9,
+          10,
+          16
+        ],
+        [
+          3,
+          6,
+          11,
+          17,
+          18
+        ],
+        [
+          1,
+          9,
+          10
+        ]
+      ],
       "blocks": [
         {
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Dua zat berbahaya di satu meja"
+        },
+        {
+          "type": "image",
+          "src": "gambar/natrium-klorin.webp",
+          "alt": "Stoples berisi bongkahan natrium di dalam minyak, labu berisi gas klorin kuning kehijauan, dan wadah biru tertutup bertanda tanya",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
           "type": "text",
-          "html": "<p><b>Klasifikasi Materi: Unsur, Senyawa, dan Campuran</b>: Definisi zat tunggal vs campuran homogen (larutan) dan heterogen (suspensi), serta perkenalan lambang unsur.</p>"
+          "html": "<p><a href=\"https://periodic-table.rsc.org/element/11/sodium\">Natrium</a> disimpan di dalam minyak, karena meletup kalau terkena air. <a href=\"https://periodic-table.rsc.org/element/17/Chlorine\">Klorin</a> adalah gas beracun. Keduanya bisa bergabung menjadi satu zat baru.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Apakah zat baru mewarisi sifat zat-zat penyusunnya?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Cerita penemuannya",
+          "ikon": "cerita",
+          "judul": "Dua ribu tahun air dikira unsur"
+        },
+        {
+          "type": "cerita",
+          "panel": [
+            {
+              "judul": "Abad ke-5 SM · Yunani",
+              "src": "gambar/cerita-empat.webp",
+              "alt": "Ilustrasi filsuf Yunani di belakang empat mangkuk berisi api, air, tanah, dan udara",
+              "ukuran": [
+                600,
+                400
+              ],
+              "html": "<p>Empedokles berpendapat bahwa semua benda tersusun dari empat unsur: api, air, tanah, dan udara. Pendapat itu dipercaya sampai abad ke-17.</p>"
+            },
+            {
+              "judul": "1781 · London",
+              "src": "gambar/cerita-bola-gas.webp",
+              "alt": "Ilustrasi Henry Cavendish di samping bola kaca. Di dalamnya ada percikan api dan titik-titik air",
+              "ukuran": [
+                600,
+                400
+              ],
+              "html": "<p>Henry Cavendish memercikkan api ke campuran dua gas. Gasnya habis, dan dinding bola kacanya basah oleh air murni. Ia sendiri tetap menganggap air sebuah unsur.</p>"
+            },
+            {
+              "judul": "1783 · Paris",
+              "src": "gambar/cerita-sidang.webp",
+              "alt": "Ilustrasi Antoine Lavoisier memperagakan percobaannya di depan para anggota Akademi Ilmu Pengetahuan",
+              "ukuran": [
+                600,
+                400
+              ],
+              "html": "<p>Antoine Lavoisier mengulang percobaan serupa dan berani menyimpulkan: air bukan unsur. Air tersusun dari dua gas, yang sekarang disebut hidrogen dan oksigen.</p>"
+            }
+          ],
+          "sumber": "Sumber: <a href=\"https://ebsco.com/research-starters/religion-and-philosophy/classical-elements\">empat unsur</a> dan <a href=\"https://www.ebsco.com/research-starters/history/discovery-composition-water\">penemuan susunan air</a> dari EBSCO, serta <a href=\"https://web.lemoyne.edu/giunta/EA/LAVEAUann.HTML\">makalah Lavoisier, 1783</a>."
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Isi wadah biru"
+        },
+        {
+          "type": "tebak",
+          "id": "isi",
+          "question": "<p>Natrium dan klorin bereaksi sampai habis. Apa isi wadah biru itu?</p>",
+          "options": [
+            "racun yang lebih kuat",
+            "logam berwarna hijau",
+            "garam dapur"
+          ],
+          "benar": 2,
+          "terbukti": "Namanya natrium klorida, garam yang kamu makan setiap hari. Sifatnya baru sama sekali.",
+          "meleset": "Isinya garam dapur, atau natrium klorida. Sifatnya baru sama sekali, tidak mewarisi sifat natrium dan klorin."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Lihat atomnya, uraikan airnya",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "kotak",
+          "title": "Sembilan kotak partikel",
+          "caption": "<p>Warna yang sama berarti atom yang sama. Tentukan golongan isi setiap kotak.</p>",
+          "misi": [
+            {
+              "k": "unsur",
+              "t": "Temukan tiga unsur"
+            },
+            {
+              "k": "senyawa",
+              "t": "Temukan tiga senyawa"
+            },
+            {
+              "k": "campuran",
+              "t": "Temukan tiga campuran"
+            }
+          ]
+        },
+        {
+          "type": "alat",
+          "nama": "listrik",
+          "title": "Menguraikan air dengan listrik",
+          "caption": "<p>Cara ini disebut elektrolisis. Geser waktunya, bandingkan volume gasnya, lalu uji keduanya.</p>",
+          "misi": [
+            {
+              "k": "dua",
+              "t": "Kumpulkan 12&nbsp;mL gas di tabung kiri"
+            },
+            {
+              "k": "uji",
+              "t": "Uji kedua gasnya dengan api dan bara"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Tiga golongan"
+        },
+        {
+          "type": "text",
+          "html": "<table><thead><tr><th></th><th>Isinya</th><th>Cara memisahkan</th></tr></thead><tbody><tr><td><b>Unsur</b></td><td>satu jenis atom</td><td>tidak bisa diuraikan lagi</td></tr><tr><td><b>Senyawa</b></td><td>beberapa jenis atom yang berikatan, perbandingannya tetap</td><td>dengan reaksi kimia</td></tr><tr><td><b>Campuran</b></td><td>beberapa zat yang tidak berikatan, takarannya bebas</td><td>dengan cara fisika, misalnya disaring</td></tr></tbody></table>\n<p>Atom-atom yang berikatan membentuk <b>molekul</b>, bagian terkecil yang masih punya sifat zatnya. Oksigen (\\(\\text{O}_2\\)) adalah molekul unsur, karena atomnya sejenis. Air (\\(\\text{H}_2\\text{O}\\)) adalah molekul senyawa.</p>"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 184\" role=\"img\" aria-label=\"Natrium, logam yang meletup kalau terkena air, bergabung dengan klorin, gas beracun, menjadi garam dapur yang aman dimakan\"><text x=\"118\" y=\"84\" font-size=\"30\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--muted)\">+</text><path d=\"M226 76L239 76\" stroke=\"var(--muted)\" stroke-width=\"4\"/><path d=\"M252.0 76.0L239.0 82.5L239.0 69.5z\" fill=\"var(--muted)\"/><text x=\"60\" y=\"139\" font-size=\"17\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--ink)\">natrium</text><text x=\"60\" y=\"158\" font-size=\"14\" font-weight=\"600\" text-anchor=\"middle\" fill=\"var(--ink)\">meletup kalau</text><text x=\"60\" y=\"175\" font-size=\"14\" font-weight=\"600\" text-anchor=\"middle\" fill=\"var(--ink)\">terkena air</text><text x=\"180\" y=\"139\" font-size=\"17\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--ink)\">klorin</text><text x=\"180\" y=\"158\" font-size=\"14\" font-weight=\"600\" text-anchor=\"middle\" fill=\"var(--ink)\">gas beracun</text><text x=\"300\" y=\"139\" font-size=\"17\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--ink)\">garam dapur</text><text x=\"300\" y=\"158\" font-size=\"14\" font-weight=\"600\" text-anchor=\"middle\" fill=\"var(--ink)\">natrium klorida,</text><text x=\"300\" y=\"175\" font-size=\"14\" font-weight=\"600\" text-anchor=\"middle\" fill=\"var(--ink)\">aman dimakan</text></svg>",
+          "src": "gambar/latar-garam.webp",
+          "ukuran": [
+            720,
+            368
+          ],
+          "caption": "Natrium dan klorin adalah unsur. Garam dapur adalah senyawa, dan sifatnya baru."
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 206\" role=\"img\" aria-label=\"Tiga macam campuran. Teh adalah larutan yang jernih, santan adalah koloid yang keruh merata, kopi tubruk adalah suspensi yang ampasnya mengendap\"><text x=\"62\" y=\"165\" font-size=\"18\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--ink)\">larutan</text><text x=\"62\" y=\"183\" font-size=\"14.5\" font-weight=\"600\" text-anchor=\"middle\" fill=\"var(--ink)\">teh</text><text x=\"62\" y=\"200\" font-size=\"14.5\" font-weight=\"600\" text-anchor=\"middle\" fill=\"var(--muted)\">jernih</text><text x=\"180\" y=\"165\" font-size=\"18\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--ink)\">koloid</text><text x=\"180\" y=\"183\" font-size=\"14.5\" font-weight=\"600\" text-anchor=\"middle\" fill=\"var(--ink)\">santan</text><text x=\"180\" y=\"200\" font-size=\"14.5\" font-weight=\"600\" text-anchor=\"middle\" fill=\"var(--muted)\">keruh merata</text><text x=\"298\" y=\"165\" font-size=\"18\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--ink)\">suspensi</text><text x=\"298\" y=\"183\" font-size=\"14.5\" font-weight=\"600\" text-anchor=\"middle\" fill=\"var(--ink)\">kopi tubruk</text><text x=\"298\" y=\"200\" font-size=\"14.5\" font-weight=\"600\" text-anchor=\"middle\" fill=\"var(--muted)\">mengendap</text></svg>",
+          "src": "gambar/latar-gelas.webp",
+          "ukuran": [
+            720,
+            412
+          ],
+          "caption": "Campuran ada tiga macam. Larutan tercampur sampai ke partikelnya, jadi jernih dan tidak pernah mengendap."
+        },
+        {
+          "type": "bagian",
+          "nama": "Di dunia nyata",
+          "ikon": "globe",
+          "judul": "Isi tubuh dan perhiasan"
+        },
+        {
+          "type": "nyata",
+          "items": [
+            {
+              "judul": "Empat unsur di tubuhmu",
+              "ikon": "tabel-periodik",
+              "html": "<p>Sekitar 96% massa tubuh hanya berasal dari <a href=\"https://courses.lumenlearning.com/wm-nmbiology1/chapter/elements-in-biological-matter/\">empat unsur</a>: oksigen 65%, karbon 18%, hidrogen 10%, dan nitrogen 3%.</p>"
+            },
+            {
+              "judul": "Emas yang bukan hanya emas",
+              "ikon": "koin",
+              "html": "<p>Perhiasan 18 karat adalah campuran. <a href=\"https://www.mint.ca/en/lets-talk-bullion/what-are-gold-karats\">Emasnya 75%</a>, sisanya tembaga, perak, atau logam lain supaya lebih keras.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Serbuk besi dan serbuk belerang dicampur. Magnet masih bisa menarik besinya. Setelah dipanaskan, terbentuk padatan hitam yang tidak tertarik magnet. Padatan hitam itu adalah&nbsp;…</p>",
+          "options": {
+            "A": "campuran besi dan belerang",
+            "B": "senyawa baru",
+            "C": "unsur baru",
+            "D": "larutan besi"
+          },
+          "answer": "B",
+          "hint": "Sifat besinya masih ada atau sudah hilang?",
+          "explanation": "Besi dan belerang sudah berikatan menjadi senyawa. Sifatnya baru, jadi tidak lagi tertarik magnet."
+        },
+        {
+          "type": "check",
+          "question": "<p>Sebuah kotak berisi banyak molekul yang semuanya sama. Setiap molekul terdiri dari satu atom nitrogen dan tiga atom hidrogen. Isi kotak itu adalah&nbsp;…</p>",
+          "options": {
+            "A": "unsur, karena molekulnya sama semua",
+            "B": "campuran nitrogen dan hidrogen",
+            "C": "larutan hidrogen",
+            "D": "senyawa, karena dua jenis atomnya berikatan"
+          },
+          "answer": "D",
+          "hint": "Hitung jenis atomnya, lalu lihat apakah atomnya berikatan.",
+          "explanation": "Ada dua jenis atom yang berikatan dengan perbandingan tetap, 1 banding 3. Itu senyawa, namanya amonia."
+        },
+        {
+          "type": "check",
+          "question": "<p>Sirup bisa dibuat encer atau pekat. Namun, air dari sumur mana pun selalu punya perbandingan hidrogen dan oksigen yang sama. Mengapa?</p>",
+          "options": {
+            "A": "Sirup adalah unsur, air adalah campuran",
+            "B": "Sirup lebih berat daripada air",
+            "C": "Sirup adalah campuran, air adalah senyawa",
+            "D": "Sirup dan air sama-sama unsur"
+          },
+          "answer": "C",
+          "hint": "Golongan mana yang takarannya bebas, dan mana yang tetap?",
+          "explanation": "Takaran campuran boleh berapa saja. Perbandingan unsur di dalam senyawa selalu tetap."
+        }
+      ]
+    },
+    {
+      "id": "asam-basa-indikator",
+      "title": "Asam, Basa, dan Indikator",
+      "kind": "simulasi",
+      "duration": "12 menit",
+      "ringkas": "Teh bunga telang berwarna biru. Tetesan jeruk nipis mengubah warnanya dalam sekejap, dan perubahan itu berguna untuk menguji cairan lain.",
+      "pola": "sains",
+      "sampul": "gambar/teh-telang.webp",
+      "skrip": "larutan",
+      "soal": [
+        [],
+        [
+          3,
+          11,
+          12,
+          17,
+          18
+        ],
+        [
+          2,
+          9,
+          10,
+          15,
+          19,
+          20
+        ],
+        [
+          3,
+          8,
+          14
+        ]
+      ],
+      "blocks": [
+        {
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Teh yang bisa berubah warna"
+        },
+        {
+          "type": "image",
+          "src": "gambar/teh-telang.webp",
+          "alt": "Secangkir teh bunga telang berwarna biru tua di meja kebun, dikelilingi bunga telang dan jeruk nipis",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Warna biru teh ini berasal dari bunga telang, bukan dari pewarna buatan. Jeruk nipisnya sudah siap.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Bisakah warna memberi tahu kita sifat sebuah cairan?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Beberapa tetes jeruk nipis"
+        },
+        {
+          "type": "tebak",
+          "id": "telang",
+          "question": "<p>Air jeruk nipis diteteskan ke teh biru itu. Warnanya menjadi&nbsp;…</p>",
+          "options": [
+            "hijau",
+            "tetap biru, tetapi lebih muda",
+            "ungu kemerahan"
+          ],
+          "benar": 2,
+          "terbukti": "Zat warna telang berubah warna kalau terkena asam. Kalau terkena basa, misalnya air sabun, warnanya menjadi kehijauan.",
+          "meleset": "Ungu kemerahan, karena jeruk nipis bersifat asam. Warna hijau baru muncul kalau tehnya diberi basa, misalnya air sabun."
+        },
+        {
+          "type": "text",
+          "html": "<p>Zat yang warnanya berubah seperti <a href=\"https://www.mcgill.ca/oss/article/did-you-know-general-science/when-tea-changes-hues-out-blue\">teh telang</a> disebut <b>indikator</b>.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Uji, lalu netralkan",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "indikator",
+          "title": "Lima larutan, lima indikator",
+          "caption": "<p>Ganti indikatornya, lalu tentukan sifat setiap larutan.</p>",
+          "misi": [
+            {
+              "k": "golong",
+              "t": "Golongkan kelima larutan dengan benar"
+            },
+            {
+              "k": "teliti",
+              "t": "Cari indikator yang bisa membedakan air sabun dari air kapur"
+            }
+          ]
+        },
+        {
+          "type": "alat",
+          "nama": "netral",
+          "title": "Tetes demi tetes",
+          "caption": "<p>Teteskan basa ke dalam asam, dan perhatikan pH-nya.</p>",
+          "misi": [
+            {
+              "k": "netral",
+              "t": "Buat larutannya netral"
+            },
+            {
+              "k": "lewat",
+              "t": "Teteskan sampai kebablasan menjadi basa"
+            },
+            {
+              "k": "encer",
+              "t": "Ulangi, lalu encerkan 100 kali tanpa basa"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Angka untuk keasaman"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" role=\"img\" aria-label=\"Skala pH dari 0 sampai 14. Asam lambung sekitar 1, jeruk nipis 2, susu 6,6, air murni 7, soda kue 9, sabun 10, dan pemutih 13. Di bawah 7 asam, di atas 7 basa\"><defs><linearGradient id=\"g-ph\"><stop offset=\"0.000\" stop-color=\"#c8202b\"/><stop offset=\"0.143\" stop-color=\"#e2452a\"/><stop offset=\"0.286\" stop-color=\"#ee9a2a\"/><stop offset=\"0.393\" stop-color=\"#e6c62e\"/><stop offset=\"0.500\" stop-color=\"#2f9a4f\"/><stop offset=\"0.643\" stop-color=\"#1f8f98\"/><stop offset=\"0.786\" stop-color=\"#2a62c8\"/><stop offset=\"1.000\" stop-color=\"#6b35ad\"/></linearGradient></defs><text x=\"30\" y=\"94\" font-size=\"12.5\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--ink)\">asam</text><text x=\"30\" y=\"107\" font-size=\"12.5\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--ink)\">lambung</text><path d=\"M30 111L36 128\" stroke=\"var(--muted)\" stroke-width=\"1.6\"/><circle cx=\"36\" cy=\"129\" r=\"3.2\" fill=\"var(--ink)\"/><text x=\"80\" y=\"94\" font-size=\"12.5\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--ink)\">jeruk</text><text x=\"80\" y=\"107\" font-size=\"12.5\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--ink)\">nipis</text><path d=\"M80 111L60 128\" stroke=\"var(--muted)\" stroke-width=\"1.6\"/><circle cx=\"60\" cy=\"129\" r=\"3.2\" fill=\"var(--ink)\"/><text x=\"130\" y=\"94\" font-size=\"12.5\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--ink)\">susu</text><path d=\"M130 98L170.4 128\" stroke=\"var(--muted)\" stroke-width=\"1.6\"/><circle cx=\"170.4\" cy=\"129\" r=\"3.2\" fill=\"var(--ink)\"/><text x=\"180\" y=\"94\" font-size=\"12.5\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--ink)\">air</text><text x=\"180\" y=\"107\" font-size=\"12.5\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--ink)\">murni</text><path d=\"M180 111L180 128\" stroke=\"var(--muted)\" stroke-width=\"1.6\"/><circle cx=\"180\" cy=\"129\" r=\"3.2\" fill=\"var(--ink)\"/><text x=\"230\" y=\"94\" font-size=\"12.5\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--ink)\">soda</text><text x=\"230\" y=\"107\" font-size=\"12.5\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--ink)\">kue</text><path d=\"M230 111L228 128\" stroke=\"var(--muted)\" stroke-width=\"1.6\"/><circle cx=\"228\" cy=\"129\" r=\"3.2\" fill=\"var(--ink)\"/><text x=\"280\" y=\"94\" font-size=\"12.5\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--ink)\">sabun</text><path d=\"M280 98L252 128\" stroke=\"var(--muted)\" stroke-width=\"1.6\"/><circle cx=\"252\" cy=\"129\" r=\"3.2\" fill=\"var(--ink)\"/><text x=\"330\" y=\"94\" font-size=\"12.5\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--ink)\">pemutih</text><path d=\"M330 98L324 128\" stroke=\"var(--muted)\" stroke-width=\"1.6\"/><circle cx=\"324\" cy=\"129\" r=\"3.2\" fill=\"var(--ink)\"/><rect x=\"4\" y=\"133\" width=\"352\" height=\"22\" rx=\"8\" fill=\"url(#g-ph)\"/><text x=\"52.8\" y=\"149\" font-size=\"15\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#fff\">asam</text><text x=\"180\" y=\"149\" font-size=\"15\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#fff\">netral</text><text x=\"300\" y=\"149\" font-size=\"15\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#fff\">basa</text><text x=\"12\" y=\"170\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"var(--ink)\">0</text><text x=\"36\" y=\"170\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"var(--ink)\">1</text><text x=\"60\" y=\"170\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"var(--ink)\">2</text><text x=\"84\" y=\"170\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"var(--ink)\">3</text><text x=\"108\" y=\"170\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"var(--ink)\">4</text><text x=\"132\" y=\"170\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"var(--ink)\">5</text><text x=\"156\" y=\"170\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"var(--ink)\">6</text><text x=\"180\" y=\"170\" font-size=\"13\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--ink)\">7</text><text x=\"204\" y=\"170\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"var(--ink)\">8</text><text x=\"228\" y=\"170\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"var(--ink)\">9</text><text x=\"252\" y=\"170\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"var(--ink)\">10</text><text x=\"276\" y=\"170\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"var(--ink)\">11</text><text x=\"300\" y=\"170\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"var(--ink)\">12</text><text x=\"324\" y=\"170\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"var(--ink)\">13</text><text x=\"348\" y=\"170\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"var(--ink)\">14</text></svg>",
+          "src": "gambar/latar-ph.webp",
+          "ukuran": [
+            720,
+            352
+          ],
+          "caption": "pH di bawah 7 berarti asam, di atas 7 berarti basa. <a href=\"https://www.sciencebuddies.org/science-fair-projects/references/acids-bases-the-ph-scale\">Sumber angkanya</a>."
+        },
+        {
+          "type": "text",
+          "html": "<p>Selisih satu angka pH berarti sepuluh kali lipat, bukan sedikit lebih kuat.</p>\n<p>Asam terasa masam, sedangkan basa terasa pahit dan licin di kulit. Keduanya bisa melukai kulit, jadi yang dipakai untuk menguji adalah indikator.</p>\n<table><thead><tr><th>Indikator</th><th>Asam</th><th>Netral</th><th>Basa</th></tr></thead><tbody><tr><td>Lakmus merah</td><td>merah</td><td>merah</td><td>biru</td></tr><tr><td>Lakmus biru</td><td>merah</td><td>biru</td><td>biru</td></tr><tr><td>Kol ungu</td><td>merah</td><td>ungu</td><td>hijau</td></tr><tr><td>Kunyit</td><td>kuning</td><td>kuning</td><td>merah</td></tr></tbody></table>\n<p>Kembang sepatu dan ubi ungu juga bisa dipakai. Zat warnanya <a href=\"https://antoine.frostburg.edu/chem/senese/101/acidbase/faq/natural-indicators.shtml\">sejenis dengan kol ungu</a>: merah di dalam asam, kehijauan di dalam basa.</p>\n<p>Asam dan basa yang takarannya pas saling menghilangkan sifatnya. Hasilnya garam dan air. Peristiwa ini disebut <b>penetralan</b>.</p>"
+        },
+        {
+          "type": "example",
+          "title": "Pemutih dan sabun mandi",
+          "question": "<p>Pemutih pakaian pH-nya sekitar 13, sabun mandi sekitar 10. Berapa kali lebih kuat sifat basa pemutih?</p>",
+          "steps": [
+            "Selisihnya \\(13 - 10 = 3\\) angka.",
+            "Setiap angka berarti sepuluh kali: \\(10 \\times 10 \\times 10 = 1.000\\)."
+          ],
+          "answer": "sekitar 1.000 kali. Karena itu, pemutih tidak boleh dipakai untuk mencuci tangan."
         },
         {
           "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Air Garam Terasa Asin di Setiap Tetesnya, tapi Ampas Kopi Mengendap di Dasar Cangkir",
-          "html": "<p>Bila kamu mengaduk sesendok garam dapur ke dalam segelas air bening, butiran garam lenyap tak terlihat dan setiap tetes air terasa asin merata dari permukaan hingga dasar. Namun jika kamu menyeduh bubuk kopi hitam, serbuk hitamnya mengambang lalu mengendap di dasar cangkir dan dapat disaring dengan kertas saring. Mengapa materi di sekitar kita ada yang berpadu sempurna dan ada yang terpisah nyata?</p>"
+          "variant": "awas",
+          "title": "Jangan mencampur pembersih",
+          "html": "<p>Pemutih yang bertemu cuka atau pembersih asam melepas <a href=\"https://www.gov.uk/chemical-risks-to-human-health/bleach\">gas klorin yang beracun</a>. Jangan juga mencicipi larutan yang belum dikenal.</p>"
         },
         {
-          "type": "callout",
-          "variant": "sejarah",
-          "title": "Kilas Balik Sejarah: John Dalton dan Teori Partikel Zat Tunggal vs Campuran 1803",
-          "html": "<p>Ilmuwan Inggris John Dalton merumuskan teori atom modern pertama pada tahun 1803. Dalton menguraikan bahwa materi di alam dapat berupa Unsur murni (tersusun atas satu jenis atom), Senyawa (gabungan atom-atom berbeda dalam rasio perbandingan tetap berikatan kimia), atau Campuran fisik yang tidak terikat secara kimiawi.</p>"
+          "type": "bagian",
+          "nama": "Di dunia nyata",
+          "ikon": "globe",
+          "judul": "Terlalu asam"
         },
         {
-          "type": "callout",
-          "variant": "definisi",
-          "title": "Definisi Konseptual: Klasifikasi Materi: Zat Tunggal (Unsur & Senyawa) vs Campuran (Homogen & Heterogen)",
-          "html": "<ol><li>Unsur: Zat tunggal paling sederhana yang tidak dapat diuraikan lagi menjadi zat lain dengan reaksi kimia biasa (contoh: Besi / Fe, Emas / Au, Oksigen / \\(O_2\\)).</li><li>Senyawa: Zat tunggal yang tersusun atas dua atau lebih unsur berbeda yang bergabung melalui reaksi kimia dengan perbandingan massa tetap (contoh: Air / \\(H_2O\\), Garam Dapur / NaCl, Karbon Dioksida / \\(CO_2\\)). Sifat senyawa berbeda total dari unsur penyusunnya.</li><li>Campuran Homogen (Larutan): Campuran serba sama, partikel terlarut menyatu sempurna dan tidak dapat dibedakan lagi (contoh: larutan sirup, larutan garam, udara bersih, perunggu).</li><li>Campuran Heterogen: Campuran serba beda, bidang batas antar-komponen masih dapat diamati dengan jelas (contoh: air kopi berampas, campuran minyak dan air, suspensi tepung dalam air).</li></ol>"
+          "type": "nyata",
+          "items": [
+            {
+              "judul": "Hujan yang mengikis patung",
+              "ikon": "awan-matahari",
+              "html": "<p>Hujan biasa pH-nya <a href=\"https://www.epa.gov/acidrain/what-acid-rain\">sekitar 5,6</a>. Asap pabrik dan kendaraan bisa menurunkannya menjadi 4,2 sampai 4,4. Hujan asam itu mengikis <a href=\"https://pubs.usgs.gov/gip/stones/acid-rain.html\">marmer dan batu gamping</a>.</p>"
+            },
+            {
+              "judul": "Obat maag",
+              "ikon": "pil",
+              "html": "<p>Antasida berisi basa lemah yang <a href=\"https://medlineplus.gov/ency/patientinstructions/000198.htm\">menetralkan asam lambung</a>. Kalau hampir setiap hari perlu meminumnya, periksakan ke dokter.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Tanah sebuah kebun pH-nya 4, terlalu asam untuk jagung. Petani menaburkan kapur pertanian yang bersifat basa. Apa tujuannya?</p>",
+          "options": {
+            "A": "Menaikkan pH tanah mendekati 7",
+            "B": "Menurunkan pH tanah menjadi 2",
+            "C": "Membuat tanahnya lebih asam",
+            "D": "Mengeringkan tanahnya"
+          },
+          "answer": "A",
+          "hint": "Apa yang terjadi kalau asam bertemu basa?",
+          "explanation": "Basa di dalam kapur menetralkan asam di tanah, jadi pH-nya naik."
+        },
+        {
+          "type": "check",
+          "question": "<p>Larutan P pH-nya 4 dan larutan Q pH-nya 6. Dibandingkan larutan Q, larutan P&nbsp;…</p>",
+          "options": {
+            "A": "sedikit lebih basa",
+            "B": "dua kali lebih asam",
+            "C": "seratus kali lebih asam",
+            "D": "sama asamnya"
+          },
+          "answer": "C",
+          "hint": "Selisihnya dua angka. Setiap angka berarti sepuluh kali.",
+          "explanation": "Dua angka berarti \\(10 \\times 10 = 100\\) kali. pH yang lebih kecil berarti lebih asam."
+        },
+        {
+          "type": "check",
+          "question": "<p>Teh telang yang sudah berwarna ungu kemerahan diberi larutan soda kue sedikit demi sedikit. Warnanya menjadi biru, lalu kehijauan. Apa yang terjadi?</p>",
+          "options": {
+            "A": "Asamnya bertambah kuat",
+            "B": "Asamnya dinetralkan, lalu larutannya menjadi basa",
+            "C": "Zat warnanya habis",
+            "D": "Tehnya berubah menjadi air"
+          },
+          "answer": "B",
+          "hint": "Warna apa yang ditunjukkan telang di dalam larutan netral dan basa?",
+          "explanation": "Biru berarti sudah mendekati netral. Soda kue yang terus ditambah membuat larutannya basa, jadi kehijauan."
+        }
+      ]
+    },
+    {
+      "id": "kromatografi",
+      "title": "Kromatografi",
+      "kind": "simulasi",
+      "duration": "10 menit",
+      "ringkas": "Air merambat naik di kertas saring dan melewati garis spidol hijau. Yang muncul di atasnya bukan lagi satu warna.",
+      "pola": "sains",
+      "sampul": "gambar/spidol-hijau.webp",
+      "skrip": "larutan",
+      "soal": [
+        [],
+        [
+          6,
+          15,
+          19,
+          20
+        ],
+        [
+          5,
+          13,
+          16
+        ],
+        [
+          4,
+          11,
+          12,
+          16,
+          17,
+          18
+        ]
+      ],
+      "blocks": [
+        {
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Satu garis spidol"
+        },
+        {
+          "type": "image",
+          "src": "gambar/spidol-hijau.webp",
+          "alt": "Gelas kimia berisi sedikit air. Selembar kertas saring bergaris hijau tergantung pada pensil, dan ujung bawahnya menyentuh air",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Ujung kertas saring menyentuh air, tetapi garis hijaunya tidak. Sebentar lagi air merambat naik melewati garis itu.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Bagaimana cara mengetahui isi tinta tanpa bertanya kepada pabriknya?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Setelah airnya lewat"
+        },
+        {
+          "type": "tebak",
+          "id": "hijau",
+          "question": "<p>Air merambat naik melewati garis hijau itu. Apa yang terlihat?</p>",
+          "options": [
+            "garisnya tetap hijau dan tidak bergeser",
+            "garis hijaunya naik utuh",
+            "muncul warna kuning dan biru yang terpisah"
+          ],
+          "benar": 2,
+          "terbukti": "Tinta hijau itu campuran. Warna kuningnya ikut air lebih jauh, sedangkan birunya tertinggal.",
+          "meleset": "Hijaunya terpisah menjadi kuning dan biru. Tinta hijau itu ternyata campuran dua zat warna."
+        },
+        {
+          "type": "text",
+          "html": "<p>Cobalah sendiri dengan <a href=\"https://jan.ucc.nau.edu/lrm22/lessons/pen_chromatography/pen_chromatography.html\">saringan kopi dan spidol</a>. Pilih spidol yang tintanya larut dalam air.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Bongkar isi sirup ungu",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "kroma",
+          "title": "Kertas, air, dan empat noda",
+          "caption": "<p>Atur tinggi garis awalnya, celupkan kertasnya, lalu ukur nodanya dengan penggaris.</p>",
+          "misi": [
+            {
+              "k": "tenggelam",
+              "t": "Lihat akibatnya kalau garis awal terendam"
+            },
+            {
+              "k": "pisah",
+              "t": "Pisahkan warnanya dengan garis awal yang benar"
+            },
+            {
+              "k": "rf",
+              "t": "Letakkan penggaris tepat di tengah satu noda"
+            },
+            {
+              "k": "isi",
+              "t": "Tentukan pewarna di dalam sirup ungu"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Diajak naik, ditahan kertas"
+        },
+        {
+          "type": "text",
+          "html": "<p>Air mengajak zat warna naik, sedangkan kertas menahannya. Zat yang mudah larut dan tidak kuat menempel pada kertas berjalan paling jauh.</p>\n<table><thead><tr><th>Istilah</th><th>Artinya</th><th>Di percobaan ini</th></tr></thead><tbody><tr><td><b>Fase gerak</b></td><td>pelarut yang mengalir</td><td>air</td></tr><tr><td><b>Fase diam</b></td><td>yang dilewati pelarut</td><td>kertas</td></tr></tbody></table>"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 230\" role=\"img\" aria-label=\"Kertas kromatografi. Dari garis awal, noda biru naik 6 sentimeter dan pelarut naik 8 sentimeter\"><rect x=\"34\" y=\"12\" width=\"74\" height=\"208\" rx=\"3\" fill=\"#fbf8ee\" stroke=\"var(--line-2)\" stroke-width=\"1.6\"/><rect x=\"35\" y=\"36\" width=\"72\" height=\"183\" fill=\"#7fb4dc\" fill-opacity=\".28\"/><ellipse cx=\"71\" cy=\"76\" rx=\"13\" ry=\"10\" fill=\"#2a62c8\" fill-opacity=\".88\"/><path d=\"M34 196L108 196\" stroke=\"#4a4f5c\" stroke-width=\"1.8\"/><path d=\"M34 36L108 36\" stroke=\"#3b7fb5\" stroke-width=\"1.8\" stroke-dasharray=\"5 4\"/><circle cx=\"71\" cy=\"196\" r=\"3\" fill=\"#4a4f5c\"/><path d=\"M112 76L158 76\" stroke=\"var(--w-d)\" stroke-width=\"1.4\" stroke-dasharray=\"4 4\"/><path d=\"M150 120L150 88\" stroke=\"var(--w-d)\" stroke-width=\"3\"/><path d=\"M150.0 77.0L155.5 88.0L144.5 88.0z\" fill=\"var(--w-d)\"/><path d=\"M150 120L150 184\" stroke=\"var(--w-d)\" stroke-width=\"3\"/><path d=\"M150.0 195.0L144.5 184.0L155.5 184.0z\" fill=\"var(--w-d)\"/><text x=\"160\" y=\"126\" font-size=\"15\" font-weight=\"700\" text-anchor=\"start\" fill=\"var(--ink)\">jarak noda</text><text x=\"160\" y=\"146\" font-size=\"18\" font-weight=\"800\" text-anchor=\"start\" fill=\"var(--w-d)\">6 cm</text><path d=\"M112 36L262 36\" stroke=\"var(--w-j)\" stroke-width=\"1.4\" stroke-dasharray=\"4 4\"/><path d=\"M254 120L254 48\" stroke=\"var(--w-j)\" stroke-width=\"3\"/><path d=\"M254.0 37.0L259.5 48.0L248.5 48.0z\" fill=\"var(--w-j)\"/><path d=\"M254 120L254 184\" stroke=\"var(--w-j)\" stroke-width=\"3\"/><path d=\"M254.0 195.0L248.5 184.0L259.5 184.0z\" fill=\"var(--w-j)\"/><text x=\"264\" y=\"126\" font-size=\"15\" font-weight=\"700\" text-anchor=\"start\" fill=\"var(--ink)\">jarak pelarut</text><text x=\"264\" y=\"146\" font-size=\"18\" font-weight=\"800\" text-anchor=\"start\" fill=\"var(--w-j)\">8 cm</text><path d=\"M112 196L262 196\" stroke=\"var(--muted)\" stroke-width=\"1.4\" stroke-dasharray=\"4 4\"/><text x=\"178\" y=\"215\" font-size=\"14\" font-weight=\"600\" text-anchor=\"middle\" fill=\"var(--muted)\">garis awal</text><text x=\"180\" y=\"28\" font-size=\"14\" font-weight=\"600\" text-anchor=\"middle\" fill=\"var(--muted)\">batas pelarut</text></svg>",
+          "caption": "Kedua jarak diukur dari garis awal. Yang satu sampai tengah noda, yang satu sampai batas pelarut."
         },
         {
           "type": "callout",
           "variant": "rumus",
-          "title": "Bagan Alir Klasifikasi Seluruh Materi di Alam Semesta",
-          "html": "<p>\\[ \\text{Materi} \\longrightarrow \\begin{cases} \\mathbf{\\text{Zat Tunggal}} &amp; \\implies \\begin{cases} \\text{Satu Jenis Atom} &amp; \\implies \\mathbf{\\text{Unsur (Emas, Oksigen, Besi)}} \\\\ \\text{Gabungan Kimiawi} &amp; \\implies \\mathbf{\\text{Senyawa (Air, Garam, Gula)}} \\end{cases} \\\\ \\mathbf{\\text{Campuran}} &amp; \\implies \\begin{cases} \\text{Serba Sama (Larutan)} &amp; \\implies \\mathbf{\\text{Campuran Homogen (Sirup, Udara)}} \\\\ \\text{Serba Beda (Ada Batas)} &amp; \\implies \\mathbf{\\text{Campuran Heterogen (Air Kopi, Minyak-Air)}} \\end{cases} \\end{cases} \\]</p>"
-        },
-        {
-          "type": "callout",
-          "variant": "info",
-          "title": "Konsep Esensial",
-          "html": "<p>Definisi zat tunggal vs campuran homogen (larutan) dan heterogen (suspensi), serta perkenalan lambang unsur.</p>"
+          "title": "Faktor retardasi",
+          "html": "\\[R_f = \\frac{\\text{jarak noda}}{\\text{jarak pelarut}}\\]\n<p>Nilainya antara 0 dan 1, tanpa satuan. Zat yang sama selalu punya \\(R_f\\) yang sama, asalkan kertas dan pelarutnya sama.</p>"
         },
         {
           "type": "example",
-          "title": "Contoh Terpandu: Pemecahan Masalah Klasifikasi Materi: Unsur, Senyawa,",
-          "question": "<p>Diberikan permasalahan terkait konsep Klasifikasi Materi: Unsur, Senyawa, dan Campuran. Bagaimanakah langkah analisis yang sistematis dan benar untuk memecahkan persoalan ini?</p>",
+          "title": "Noda biru di gambar",
+          "question": "<p>Noda biru naik 6&nbsp;cm, pelarutnya 8&nbsp;cm. Di kertas lain yang sejenis, pelarut naik sampai 12&nbsp;cm. Di mana nodanya?</p>",
           "steps": [
-            "Langkah 1 (Identifikasi Informasi): Tuliskan seluruh besaran atau variabel yang diketahui dari soal dan tetapkan target yang dicari.",
-            "Langkah 2 (Pilih Prinsip / Rumus Kunci): Gunakan persamaan Formula Spektrum Rydberg & Energi Foton Transisi yang menghubungkan variabel-variabel tersebut.",
-            "Langkah 3 (Substitusi dan Komputasi): Masukkan nilai-nilai numerik ke dalam persamaan dan lakukan perhitungan aljabar secara cermat.",
-            "Langkah 4 (Evaluasi Fisis / Matematis): Verifikasi kebenaran satuan dan pastikan hasil akhir masuk akal secara logika nalar."
+            "\\(R_f = \\frac{6}{8} = 0{,}75\\).",
+            "\\(R_f\\)-nya tetap sama, jadi jarak nodanya \\(0{,}75 \\times 12 = 9\\) cm."
           ],
-          "answer": "Dengan menerapkan prinsip dasar Definisi Konseptual: Model Atom Bohr & Transisi Kuantum, solusi diperoleh secara terstruktur dan tepat."
+          "answer": "9&nbsp;cm dari garis awal."
+        },
+        {
+          "type": "callout",
+          "variant": "tips",
+          "title": "Garisnya pakai pensil",
+          "html": "<p>Garis awal dibuat dengan pensil, bukan pulpen. Grafit tidak larut, jadi garisnya tidak ikut naik.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Di dunia nyata",
+          "ikon": "globe",
+          "judul": "Mencari zat yang disembunyikan"
+        },
+        {
+          "type": "nyata",
+          "items": [
+            {
+              "judul": "Pewarna terlarang",
+              "ikon": "kaca-pembesar",
+              "html": "<p><a href=\"https://www.pom.go.id/berita/bahan-berbahaya-yang-dilarang-untuk-pangan\">Rhodamin B</a> adalah pewarna kertas dan kain yang dilarang untuk makanan. Contoh makanannya cukup sedikit sekali. Nodanya dibandingkan dengan noda rhodamin B murni.</p>"
+            },
+            {
+              "judul": "Uji doping",
+              "ikon": "enzim",
+              "html": "<p>Laboratorium olahraga memisahkan zat di dalam <a href=\"https://chromatographyonline.com/view/ask-editor-chromatographic-techniques-sports-doping-tests\">urine atlet</a> dengan kromatografi gas. Fase geraknya gas, bukan air.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Noda spidol permanen tidak bergerak saat pelarutnya air. Setelah airnya diganti alkohol, nodanya terpisah menjadi dua warna. Mengapa?</p>",
+          "options": {
+            "A": "Alkohol membuat zat warna baru",
+            "B": "Kertasnya berubah menjadi fase gerak",
+            "C": "Air lebih berat daripada alkohol",
+            "D": "Zat warnanya larut dalam alkohol, tetapi tidak dalam air"
+          },
+          "answer": "D",
+          "hint": "Syarat apa yang harus dipenuhi supaya zat warna ikut naik?",
+          "explanation": "Zat warna hanya ikut naik kalau larut dalam pelarutnya. Jadi pelarutnya dipilih sesuai zat yang dipisahkan."
+        },
+        {
+          "type": "check",
+          "question": "<p>Sebuah zat warna mempunyai \\(R_f\\) 0,4. Pelarutnya merambat sejauh 15&nbsp;cm. Seberapa jauh nodanya dari garis awal?</p>",
+          "options": {
+            "A": "2,7&nbsp;cm",
+            "B": "6&nbsp;cm",
+            "C": "11&nbsp;cm",
+            "D": "37,5&nbsp;cm"
+          },
+          "answer": "B",
+          "hint": "Jarak noda sama dengan \\(R_f\\) dikali jarak pelarut.",
+          "explanation": "\\(0{,}4 \\times 15 = 6\\) cm. Nodanya tidak mungkin lebih jauh daripada pelarutnya."
+        },
+        {
+          "type": "check",
+          "question": "<p>Noda dari sebuah tinta punya warna dan \\(R_f\\) yang sama dengan pewarna X di kertas yang sama. Kesimpulan yang paling hati-hati adalah&nbsp;…</p>",
+          "options": {
+            "A": "tinta itu mungkin berisi pewarna X, dan perlu diuji lagi dengan pelarut lain",
+            "B": "tinta itu pasti hanya berisi pewarna X",
+            "C": "tinta itu pasti tidak berisi pewarna X",
+            "D": "pewarna X dibuat dari tinta itu"
+          },
+          "answer": "A",
+          "hint": "Apakah dua zat yang berbeda bisa kebetulan sama jauhnya?",
+          "explanation": "Dua zat berbeda bisa kebetulan punya \\(R_f\\) yang sama. Kalau tetap sama di pelarut lain, dugaannya makin kuat."
         }
       ]
     },
     {
       "id": "ringkasan-peta-konsep",
-      "title": "Rangkuman Bab & Uji Konsep Mandiri",
+      "title": "Rangkuman dan Latihan Campuran",
       "kind": "latihan",
-      "duration": "2 menit",
+      "duration": "10 menit",
+      "ringkas": "Semua yang perlu diingat dari Zat dan Perubahannya dalam satu lembar, lalu latihan yang mencampur beberapa pelajaran.",
+      "pola": "rangkuman",
       "blocks": [
         {
-          "type": "text",
-          "html": "<p class=\"muted\"><small>Materi bab ini disusun berdasarkan Buku Siswa <i>Ilmu Pengetahuan Alam untuk SMP Kelas VII</i> (Kemendikbudristek), Bab II Zat dan Perubahannya.</small></p>"
-        },
-        {
-          "type": "callout",
-          "variant": "info",
-          "title": "Konsep Esensial",
-          "html": "<p>Sintesis materi zat dan latihan bertahap identifikasi perubahan zat.</p>"
+          "type": "bagian",
+          "nama": "Peta konsep",
+          "ikon": "percabangan",
+          "judul": "Semua berawal dari partikel"
         },
         {
           "type": "text",
-          "html": "<p>Setelah menyelesaikan semua pelajaran di bab ini, uji pemahamanmu dengan kuis bab di bawah ini.</p>"
+          "html": "<p>Setiap pelajaran di bab ini menjawab satu pertanyaan tentang partikel.</p>"
+        },
+        {
+          "type": "alur",
+          "title": "Urutan gagasannya",
+          "items": [
+            {
+              "html": "Semua zat tersusun dari partikel yang selalu bergerak"
+            },
+            {
+              "html": "Jarak dan geraknya menentukan wujud: padat, cair, atau gas"
+            },
+            {
+              "html": "Panas yang diserap atau dilepas mengubah wujudnya"
+            },
+            {
+              "html": "Massa setiap 1&nbsp;cm³ disebut massa jenis, dan menentukan terapung atau tenggelam"
+            },
+            {
+              "html": "Partikelnya tetap berarti perubahan fisika, zat baru berarti perubahan kimia"
+            },
+            {
+              "html": "Zat bisa berupa unsur, senyawa, atau campuran, dan campuran bisa dibongkar isinya",
+              "penting": true
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Lembar rangkuman",
+          "ikon": "daftar",
+          "judul": "Satu lembar untuk satu bab",
+          "utama": true
         },
         {
           "type": "cheatsheet",
-          "isMega": false,
-          "title": "Cheat Sheet: Wujud Zat, Perubahan Materi & Massa Jenis",
-          "subtitle": "Rangkuman partikel zat padat-cair-gas, perubahan fisika vs kimia, dan rumus massa jenis.",
-          "html": "\n<div class=\"cs-grid\">\n  <div class=\"cs-box\">\n    <h4>1. Karakteristik Partikel Wujud Zat</h4>\n    <ul>\n      <li><b>Padat:</b> Bentuk & volume tetap, susunan partikel sangat rapat dan teratur, gaya tarik sangat kuat.</li>\n      <li><b>Cair:</b> Bentuk mengikuti wadah, volume tetap, partikel agak renggang, bergerak bebas terbatas.</li>\n      <li><b>Gas:</b> Bentuk & volume berubah-ubah memenuhi ruangan, partikel sangat renggang, gaya tarik sangat lemah.</li>\n    </ul>\n  </div>\n  <div class=\"cs-box\">\n    <h4>2. Rumus Massa Jenis (Densitas)</h4>\n    \\[ \\rho = \\frac{m}{V} \\implies m = \\rho \\cdot V, \\quad V = \\frac{m}{\\rho} \\]\n    <table class=\"var-table\">\n      <thead><tr><th>Simbol</th><th>Besaran Fisis</th><th>Satuan SI</th></tr></thead>\n      <tbody>\n        <tr><td class=\"sym\">\\(\\rho\\)</td><td>Massa Jenis (Densitas)</td><td class=\"unit\">\\text{kg/m}^3 \\text{ atau g/cm}^3</td></tr>\n        <tr><td class=\"sym\">\\(m\\)</td><td>Massa Zat</td><td class=\"unit\">\\text{kilogram (kg)}</td></tr>\n        <tr><td class=\"sym\">\\(V\\)</td><td>Volume Zat</td><td class=\"unit\">\\text{m}^3 \\text{ atau cm}^3</td></tr>\n      </tbody>\n    </table>\n    <small>Konversi: \\(1\\text{ g/cm}^3 = 1000\\text{ kg/m}^3\\). Air murni \\(\\rho = 1000\\text{ kg/m}^3\\).</small>\n  </div>\n</div>\n"
+          "badge": "Lembar rangkuman",
+          "title": "Rangkuman Zat dan Perubahannya",
+          "subtitle": "Semua yang perlu diingat dari bab ini dalam satu lembar.",
+          "html": "<div class=\"cs-grid\">\n<div class=\"cs-box\"><h4>Tiga wujud</h4><ul><li>Padat: rapat dan teratur, bentuk dan volumenya tetap.</li><li>Cair: berdekatan dan acak, volumenya tetap.</li><li>Gas: berjauhan, memenuhi wadahnya.</li></ul></div>\n<div class=\"cs-box\"><h4>Menyerap panas</h4><p>Mencair, menguap, dan menyublim.</p></div>\n<div class=\"cs-box\"><h4>Melepas panas</h4><p>Membeku, mengembun, dan mengkristal.</p></div>\n<div class=\"cs-box\"><h4>Saat wujudnya berubah</h4><p>Suhunya tetap. Es mencair pada 0&nbsp;°C, dan air mendidih pada 100&nbsp;°C di permukaan laut.</p></div>\n<div class=\"cs-box\"><h4>Massa jenis</h4>\\[\\rho = \\frac{m}{V}\\]\n<p>1&nbsp;g/cm³ sama dengan 1.000&nbsp;kg/m³.</p></div>\n<div class=\"cs-box\"><h4>Terapung atau tenggelam</h4><p>Lebih kecil dari cairannya terapung, sama melayang, lebih besar tenggelam.</p></div>\n<div class=\"cs-box\"><h4>Sifat intensif dan ekstensif</h4><p>Massa dan volume ikut berubah kalau zatnya dibagi. Massa jenis dan titik leleh tetap.</p></div>\n<div class=\"cs-box\"><h4>Tanda perubahan kimia</h4><p>Gas baru, endapan, warna baru, atau suhu berubah sendiri.</p></div>\n<div class=\"cs-box\"><h4>Tiga golongan zat</h4><ul><li>Unsur: satu jenis atom.</li><li>Senyawa: atom berbeda yang berikatan, perbandingannya tetap.</li><li>Campuran: tidak berikatan, takarannya bebas.</li></ul></div>\n<div class=\"cs-box\"><h4>Tiga macam campuran</h4><p>Larutan jernih, koloid keruh merata, suspensi mengendap.</p></div>\n<div class=\"cs-box\"><h4>Asam dan basa</h4><p>pH di bawah 7 asam, di atas 7 basa. Selisih satu angka berarti sepuluh kali.</p></div>\n<div class=\"cs-box\"><h4>Kromatografi</h4>\\[R_f = \\frac{\\text{jarak noda}}{\\text{jarak pelarut}}\\]</div>\n</div>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Kesalahan yang sering terjadi"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Api besar",
+              "salah": "Supaya air yang mendidih lebih panas, besarkan apinya.",
+              "benar": "Suhunya tetap. Api besar hanya membuat airnya lebih cepat habis."
+            },
+            {
+              "judul": "Benda berat",
+              "salah": "Benda yang berat pasti tenggelam.",
+              "benar": "Yang dibandingkan massa jenisnya. Kapal ribuan ton terapung, kerikil kecil tenggelam."
+            },
+            {
+              "judul": "Tidak bisa kembali",
+              "salah": "Kalau tidak bisa kembali, pasti perubahan kimia.",
+              "benar": "Piring pecah tidak bisa kembali, tetapi zatnya masih sama. Patokannya ada zat baru atau tidak."
+            },
+            {
+              "judul": "Sifat senyawa",
+              "salah": "Sifat senyawa adalah gabungan sifat unsurnya.",
+              "benar": "Sifatnya baru sama sekali. Garam dapur tidak meletup dan tidak beracun."
+            },
+            {
+              "judul": "Selisih pH",
+              "salah": "pH 3 hanya sedikit lebih asam daripada pH 4.",
+              "benar": "Setiap satu angka berarti sepuluh kali lebih asam."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Latihan campuran",
+          "ikon": "papan-cek",
+          "judul": "Gabungkan beberapa pelajaran"
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Gantungan kunci",
+              "question": "<p>Sebuah gantungan kunci bermassa 40,5 gram dicelupkan ke gelas ukur. Airnya naik dari 45&nbsp;mL ke 60&nbsp;mL. Dari logam apa gantungan itu?</p>",
+              "steps": [
+                "<p>Volumenya sama dengan kenaikan air: \\(60 - 45 = 15\\) mL, yaitu 15&nbsp;cm³.</p>",
+                "<p>Massa jenisnya \\(40{,}5 : 15 = 2{,}7\\) g/cm³.</p>",
+                "<p>Angka itu cocok dengan aluminium.</p>"
+              ]
+            },
+            {
+              "judul": "Balok kayu di kolam",
+              "question": "<p>Balok kayu berukuran \\(12 \\times 5 \\times 4\\) cm bermassa 168 gram. Berapa persen bagiannya yang tercelup di air?</p>",
+              "steps": [
+                "<p>Volumenya \\(12 \\times 5 \\times 4 =\\) [[240]] cm³.</p>",
+                "<p>Massa jenisnya \\(168 : 240 =\\) [[0,7]] g/cm³.</p>",
+                "<p>Massa jenis air 1&nbsp;g/cm³, jadi yang tercelup [[70]]%.</p>"
+              ]
+            },
+            {
+              "judul": "Muatan perahu",
+              "question": "<p>Perahu aluminium bermassa 60&nbsp;kg. Volume seluruhnya sampai ke bibir perahu 900 liter. Massa 1 liter air 1&nbsp;kg. Berapa paling banyak muatannya supaya perahu belum tenggelam?</p>",
+              "jawab": "840",
+              "satuan": "kg",
+              "keliru": [
+                {
+                  "jawab": "900",
+                  "html": "Itu massa perahu dan muatannya. Kurangi dengan massa perahunya."
+                },
+                {
+                  "jawab": "960",
+                  "html": "Massa perahunya dikurangkan, bukan ditambahkan."
+                },
+                {
+                  "jawab": "15",
+                  "html": "Jangan dibagi. Bandingkan massa totalnya dengan massa 900 liter air."
+                }
+              ],
+              "bahas": "Perahu masih terapung selama massa jenis rata-ratanya tidak melebihi air, 1&nbsp;kg per liter. Jadi massa totalnya paling besar 900&nbsp;kg, dan muatannya \\(900 - 60 = 840\\) kg."
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "question": "<p>Cuka murni meleleh pada 17&nbsp;°C dan mendidih pada 118&nbsp;°C. Wujudnya di kulkas bersuhu 4&nbsp;°C dan di meja bersuhu 28&nbsp;°C adalah&nbsp;…</p>",
+          "options": {
+            "A": "cair di kulkas, cair di meja",
+            "B": "cair di kulkas, padat di meja",
+            "C": "padat di kulkas, cair di meja",
+            "D": "cair di kulkas, gas di meja"
+          },
+          "answer": "C",
+          "hint": "Letakkan 4 dan 28 di antara 17 dan 118.",
+          "explanation": "4&nbsp;°C masih di bawah titik lelehnya, jadi padat. 28&nbsp;°C di antara titik leleh dan titik didihnya, jadi cair."
+        },
+        {
+          "type": "check",
+          "question": "<p>Sebuah serbuk putih dipanaskan. Keluar gas, dan yang tersisa serbuk hitam dengan massa lebih kecil. Serbuk putih itu paling mungkin&nbsp;…</p>",
+          "options": {
+            "A": "unsur yang mencair",
+            "B": "unsur yang menyublim",
+            "C": "es yang membeku",
+            "D": "senyawa yang terurai menjadi zat lain"
+          },
+          "answer": "D",
+          "hint": "Berapa macam zat yang ada setelah dipanaskan? Bisakah unsur terurai?",
+          "explanation": "Setelah dipanaskan ada gas dan serbuk hitam, dua zat baru. Unsur tidak bisa diuraikan, jadi serbuk putih itu senyawa."
+        },
+        {
+          "type": "check",
+          "question": "<p>Tinta biru di kertas naik sebagai satu noda kalau pelarutnya air. Dengan alkohol, noda itu terpisah menjadi dua warna. Tinta biru itu adalah&nbsp;…</p>",
+          "options": {
+            "A": "unsur",
+            "B": "campuran sedikitnya dua zat warna",
+            "C": "senyawa tunggal",
+            "D": "zat yang tidak bisa dipisahkan"
+          },
+          "answer": "B",
+          "hint": "Apa yang ditunjukkan oleh dua noda yang terpisah?",
+          "explanation": "Dua noda berarti ada dua zat warna yang tidak berikatan. Di air keduanya kebetulan sama jauhnya."
         },
         {
           "type": "kuis",
-          "text": "20 soal tentang wujud zat, perubahan wujud, perubahan fisika dan kimia, serta massa jenis. Setiap soal dilengkapi pembahasan."
+          "text": "Empat paket, masing-masing 20 soal, tentang wujud zat, massa jenis, perubahan kimia, asam dan basa, sampai kromatografi. Setiap soal dilengkapi pembahasan."
         }
       ]
     }

@@ -66,7 +66,7 @@ Jawaban: mungkin, karena massa jenisnya cocok dengan perak.
 | | Kalau zatnya dibagi dua | Contohnya |
 |---|---|---|
 | **Sifat ekstensif** | ikut berubah | massa, volume, panjang |
-| **Sifat intensif** | tetap sama | massa jenis, titik leleh, titik didih, warna |
+| **Sifat intensif** | tetap sama | massa jenis, titik leleh, titik didih, warna, daya hantar listrik |
 
 Karena tetap sama, sifat intensif bisa dipakai untuk mengenali zat.
 
@@ -79,7 +79,7 @@ Tabel 2.4 menulis massa jenis platina 10.500 kg/m³. Itu angka untuk perak. Plat
 :::nyata
 ### Koper emas di film
 ikon: koper
-Di film, perampok berlari sambil membawa koper penuh emas. Koper 30 liter yang terisi penuh emas massanya 579 kg, lebih berat dari enam orang dewasa.
+Di film, perampok berlari sambil membawa koper penuh emas. Padahal koper 30 liter yang terisi penuh emas massanya 579 kg. Diangkat sepuluh orang pun masih berat.
 ### Susu yang dicampur air
 ikon: tetes
 Susu sapi mentah harus bermassa jenis paling sedikit [1,027 g/cm³](https://bsn.go.id/uploads/attachment/rsni3_susu_mentah_sapi_bahan_jp_ver_ok.pdf). Kalau dicampur air, angkanya turun mendekati 1. Jadi kecurangan itu bisa ketahuan.

@@ -51,7 +51,9 @@ misi: tipu | Bongkar dua penipunya
 | Partikelnya | sama, hanya berpindah atau menjauh | atomnya tersusun ulang |
 | Contoh | gula larut, kain sobek | roti gosong, kembang api |
 
-Tandanya bisa berupa gas baru, endapan, warna baru, atau suhu yang berubah sendiri. Satu tanda belum tentu cukup. Pertanyaan yang menentukan selalu sama: apakah ada zat yang tadinya tidak ada?
+Keduanya bisa terjadi bersamaan. Saat sate dibakar, lemaknya meleleh dan dagingnya menjadi cokelat.
+
+Tanda adanya zat baru: gas baru, endapan, warna baru, atau suhu yang berubah sendiri. Satu tanda saja belum tentu cukup.
 
 Perubahan kimia disebut juga **reaksi kimia** dan bisa ditulis sebagai persamaan kata:
 
@@ -60,7 +62,7 @@ $$\text{besi} + \text{oksigen} \rightarrow \text{karat}$$
 Zat di sebelah kiri disebut **pereaksi**. Hasilnya disebut **produk**.
 
 :::definisi Sifat fisika dan sifat kimia
-**Sifat fisika** terlihat tanpa mengubah zatnya, misalnya warna, massa jenis, dan titik didih. **Sifat kimia** baru terlihat saat zatnya bereaksi, misalnya mudah terbakar.
+**Sifat fisika** terlihat tanpa mengubah zatnya, misalnya warna, massa jenis, dan titik didih. **Sifat kimia** baru terlihat saat zatnya bereaksi, misalnya mudah terbakar dan mudah berkarat.
 :::
 
 :::info Catatan buku

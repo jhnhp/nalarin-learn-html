@@ -75,7 +75,7 @@ Garis awal dibuat dengan pensil, bukan pulpen. Grafit tidak larut, jadi garisnya
 :::nyata
 ### Pewarna terlarang
 ikon: kaca-pembesar
-[Rhodamin B](https://www.pom.go.id/berita/bahan-berbahaya-yang-dilarang-untuk-pangan) adalah pewarna kertas dan kain yang dilarang untuk makanan. Pemeriksa membandingkan noda dari contoh makanan dengan noda rhodamin B murni.
+[Rhodamin B](https://www.pom.go.id/berita/bahan-berbahaya-yang-dilarang-untuk-pangan) adalah pewarna kertas dan kain yang dilarang untuk makanan. Contoh makanannya cukup sedikit sekali. Nodanya dibandingkan dengan noda rhodamin B murni.
 ### Uji doping
 ikon: enzim
 Laboratorium olahraga memisahkan zat di dalam [urine atlet](https://chromatographyonline.com/view/ask-editor-chromatographic-techniques-sports-doping-tests) dengan kromatografi gas. Fase geraknya gas, bukan air.

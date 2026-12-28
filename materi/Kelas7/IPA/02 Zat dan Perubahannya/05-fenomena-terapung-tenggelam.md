@@ -79,7 +79,7 @@ ikon: belah
 Cacahan botol plastik direndam di air. Tutupnya dari HDPE, [0,95 g/cm³](https://chem.libretexts.org/Ancillary_Materials/Exemplars_and_Case_Studies/Exemplars/Environmental_and_Green_chemistry/Sorting_Recyclable_Plastics_by_Density), jadi terapung. Botolnya dari PET, 1,35 g/cm³, jadi tenggelam.
 ### Es yang sudah terapung
 ikon: globe
-Es laut yang mencair [hampir tidak menaikkan](https://sealevel.nasa.gov/news/261/melting-ocean-ice-affects-sea-level-unlike-ice-cubes-in-a-glass) muka laut, karena esnya sudah menempati air itu. Yang menaikkannya adalah es dari daratan.
+Es laut yang mencair [hampir tidak menaikkan](https://sealevel.nasa.gov/news/261/melting-ocean-ice-affects-sea-level-unlike-ice-cubes-in-a-glass) muka laut, karena sejak awal esnya sudah mendesak air. Yang menaikkannya adalah es dari daratan.
 :::
 
 ## Cek | Uji pemahamanmu

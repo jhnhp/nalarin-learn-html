@@ -53,7 +53,7 @@ misi: campuran | Temukan tiga campuran
 :::
 
 :::alat listrik Menguraikan air dengan listrik
-Geser waktunya, bandingkan volume kedua gasnya, lalu uji masing-masing.
+Cara ini disebut elektrolisis. Geser waktunya, bandingkan volume gasnya, lalu uji keduanya.
 misi: dua | Kumpulkan 12 mL gas di tabung kiri
 misi: uji | Uji kedua gasnya dengan api dan bara
 :::
@@ -66,7 +66,12 @@ misi: uji | Uji kedua gasnya dengan api dan bara
 | **Senyawa** | beberapa jenis atom yang berikatan, perbandingannya tetap | dengan reaksi kimia |
 | **Campuran** | beberapa zat yang tidak berikatan, takarannya bebas | dengan cara fisika, misalnya disaring |
 
-Atom-atom yang berikatan membentuk **molekul**. Oksigen ($\text{O}_2$) adalah molekul unsur, karena atomnya sejenis. Air ($\text{H}_2\text{O}$) adalah molekul senyawa.
+Atom-atom yang berikatan membentuk **molekul**, bagian terkecil yang masih punya sifat zatnya. Oksigen ($\text{O}_2$) adalah molekul unsur, karena atomnya sejenis. Air ($\text{H}_2\text{O}$) adalah molekul senyawa.
+
+:::svg gambar/garam-dapur.svg
+latar: gambar/latar-garam.webp
+Natrium dan klorin adalah unsur. Garam dapur adalah senyawa, dan sifatnya baru.
+:::
 
 :::svg gambar/tiga-gelas.svg
 latar: gambar/latar-gelas.webp
