@@ -23,7 +23,7 @@ Bab semester genap didahulukan karena dipakai mulai Januari. Cakupannya menurut 
 | ☑ | 4 | IPA 1 Hakikat Ilmu Sains dan Metode Ilmiah | 10 | 1–44 |
 | ☑ | 4 | IPA 2 Zat dan Perubahannya | 10 | 45–80 |
 | ☑ | 4 | IPA 3 Suhu, Kalor, dan Pemuaian | 10 | 81–110 |
-| ☐ | 4 | IPA 5 Karakteristik dan Klasifikasi Makhluk Hidup | 9 | 135–158 |
+| ☑ | 4 | IPA 5 Karakteristik dan Klasifikasi Makhluk Hidup | 10 | 135–158 |
 
 Ganti ☐ menjadi ☑ saat babnya lolos semua pemeriksaan, dan tulis ✔ di belakang judulnya setelah masuk `main`.
 
@@ -282,17 +282,18 @@ Selesai 29 Desember 2026. Pemuaian dan perpindahan kalor masing-masing dibagi du
 
 | # | Pelajaran | Asal | Pembuka atau alat |
 |---:|---|---|---|
-| 1 | Hidup atau Tidak? | 1 | Api bergerak, tumbuh, dan butuh oksigen. Hidupkah api? Lanjut ke virus |
-| 2 | Mikroskop | 2 | Mikroskop 3D: ketuk bagiannya, lalu cari fokusnya |
-| 3 | Mengelompokkan Makhluk Hidup | 3 | Simulasi lama `takson` |
-| 4 | Nama Ilmiah dan Kunci Determinasi | 4 | Simulasi lama `kunci-dikotomi` |
-| 5 | Monera dan Protista | 5 | Setetes air kolam di bawah mikroskop |
-| 6 | Jamur | 6 | Roti dari hari ke hari, ditambah lumut kerak |
-| 7 | Tumbuhan | 7 | Dari lumut sampai mangga: apa yang bertambah? |
-| 8 | Hewan | 8 | Pilah hewan dengan pertanyaan ya atau tidak |
-| 9 | Rangkuman | 9 | – |
+| 1 | Ciri Makhluk Hidup | 1 | Robot penyedot debu berkeliling, kacang hijau kering diam saja |
+| 2 | Mikroskop | 2 | Kulit bawang yang tampak kosong. Ceritanya Hooke dan Leeuwenhoek, 1665 sampai 1677 |
+| 3 | Mengelompokkan Makhluk Hidup | 3 | Toko yang raknya ditata menurut warna |
+| 4 | Nama Ilmiah | 4 | Dua keranjang "gedang": pisang di Jawa, pepaya di Sunda |
+| 5 | Kunci Determinasi | baru | Kumbang tanpa nama hinggap di buku tulis |
+| 6 | Monera dan Protista | 5 | Setetes air kolam di bawah mikroskop |
+| 7 | Jamur | 6 | Bintik hijau di satu sisi roti |
+| 8 | Tumbuhan | 7 | Pohon raksasa dan lumut di kakinya |
+| 9 | Hewan | 8 | Penghuni di balik kayu lapuk |
+| 10 | Rangkuman | 9 | – |
 
-Belum diajarkan: kaki semu (2:9), virus (2:19), *Plasmodium* (3:10), dan bagal (3:20).
+Selesai 29 Desember 2026. Kunci determinasi menjadi pelajaran sendiri karena ditanyakan 10 dari 60 soal. Yang dulu belum diajarkan, virus (2:19), kaki semu (2:9), dan *Plasmodium* (3:10), sekarang ada di pelajaran 1 dan 6. Soal bagal (3:20) terjawab dari batasan spesies di pelajaran 3.
 
 ## Keputusan yang dibutuhkan dari pemilik
 
