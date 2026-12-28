@@ -1444,13 +1444,12 @@ def _pembuluh(p, arah, L, r, m, mp, air, cincin=.95, t=.30):
     rot = (0, 0, 0) if arah == 'Z' else (0, pi / 2, 0); _separuh([(r, 0), (r + t, 0), (r + t, L), (r, L), (r, 0)], m, mp, p, rot, 64)
     for i in range(int(L / cincin)): z = cincin * (i + .5); _separuh([(r - .16, z - .11), (r + .02, z - .15), (r + .02, z + .15), (r - .16, z + .11), (r - .16, z - .11)], m, mp, p, rot, 48)
     b = _separuh([(0, 0), (r - .02, 0), (r - .02, L), (0, L)], air, air, tuple(V(p) + V((0, .02, 0))), rot, 48); tanpa_bayang(b)
-def p8_jaringan():
-    """Jalur air di tumbuhan, 36 x 31,2 satuan (y 292 ke bawah kosong untuk tulisan), miring 0. Kiri: pohon kecil, tajuknya x 6 sampai 127 dan y 24 sampai 148, batangnya di x = 64, tanahnya x 10 sampai 118 dan y 206 sampai 291, akarnya sampai y = 262. Kanan: tiga lingkaran pembesar berpusat di x = 200 dengan jari-jari 42 (bingkainya sampai 46).
-    y = 55, penampang daun: tulang daun berisi air dari (158, 62) ke (188, 62), rongga udara di atas stomata, celah stomata di (210, 85), udara luar di bawah y = 90. y = 150, tiga pembuluh xilem dibelah memanjang: yang tengah x 187 sampai 213, yang kecil berpusat di x = 171 dan 229. y = 245, akar: xilem di x 163 sampai 173, sel-sel akar sampai x = 200, tiga rambut akar menjulur ke kanan di y = 229, 248, dan 267, ujungnya di x 229, 234, dan 227, di antara butir tanah yang basah. x > 250 kosong."""
+def _jaringan(celah=6.9, daun_saja=False):
+    """Isi p8_jaringan. celah: jarak pusat sel penjaga dari tengah stomata (5,6 = tertutup, selnya lebih pipih). daun_saja: hanya lingkaran daunnya."""
     X, Z = _skala(360, 300); a = _acak(6); Q = lambda c, u, w, y=0.: V((X(200 + u), y, Z(c - w))); CX = (55, 150, 245)
     # topeng: hanya bagian di dalam lingkaran yang terlihat
     h = bpy.data.materials.new('topeng'); h.use_nodes = True; n = h.node_tree.nodes; n.clear(); h.node_tree.links.new(n.new('ShaderNodeHoldout').outputs[0], n.new('ShaderNodeOutputMaterial').inputs[0]); bk = mat('bingkai pembesar', '#4a7bd0', .28, lapis=.7)
-    for c in CX:
+    for c in CX[:1] if daun_saja else CX:
         N = 128; v, f = [], []
         for i in range(N): q = 2 * pi * i / N; x, z = cos(q), sin(q); k = min((58 if x < 0 else 64) / max(abs(x), 1e-6), (60 if (c, z < 0) in ((55, False), (245, True)) else 49.5) / max(abs(z), 1e-6)); v += [Q(c, 42.5 * x, 42.5 * z, -8), Q(c, k * x, k * z, -8)]
         f = [(2 * i, 2 * ((i + 1) % N), 2 * ((i + 1) % N) + 1, 2 * i + 1) for i in range(N)]; o = jala('topeng', v, f, h, halus=False); o.visible_shadow = o.visible_diffuse = o.visible_glossy = o.visible_transmission = False
@@ -1471,8 +1470,9 @@ def p8_jaringan():
             for j in range(7): q, e = a.uniform(0, 2 * pi), a.uniform(.15, .8); K.append((p_.x + r * .1 * e * cos(q), -r * .1 * (1 - e * e) ** .5 * 1.0 - .02, p_.z + r * .1 * e * sin(q), .11))
     _pembuluh(tuple(Q(c, -47, -7, -.55)), 'X', 3.45, .44, dx, px, air, .55, .16)
     for i, u in enumerate((-45, -32, -19, -6.6, 26.4, 39.5)): kubus((1.22, 1.6, .80), tuple(Q(c, u, -29.2)), ep, .28, seg=5)
-    for t in (-1, 1): bola(1, tuple(Q(c, 10 + t * 6.9, -29.4, -.2)), gc, (.46, .95, .64), 48, (0, t * .30, 0)); K += [(X(200 + 10 + t * (6.6 + d)), -1.08, Z(c + 29.4 + e), .10) for d, e in ((0, 0), (1.6, -2.6), (.6, 3.0), (-1.2, -3.0))]
+    for t in (-1, 1): bola(1, tuple(Q(c, 10 + t * celah, -29.4, -.2)), gc, (.46, .95, .64) if celah > 6 else (.58, .95, .50), 48, (0, t * (.30 if celah > 6 else .12), 0)); K += [(X(200 + 10 + t * (celah - .3 + d)), -1.08, Z(c + 29.4 + e), .10) for d, e in ((0, 0), (1.6, -2.6), (.6, 3.0), (-1.2, -3.0) if celah > 6 else (-2.6, .8))]
     _butiran(K, kl, 'kloroplas', 2, (1.25, .6, .9))
+    if daun_saja: _terang(2.6); kamera_datar(9.2, 0, (X(200), 0, Z(55))); return dict(tembus=True)
     # 2. xilem batang
     c = CX[1]; layar_(c, '#cfe3a6'); sb = [mat('sel batang%d' % i, w, .45, lapis=.3, sss=.25) for i, w in enumerate(('#dcebb0', '#cfe39a', '#e6efbf'))]
     for u, r, b in ((0, 1.02, 0), (-29, .62, .4), (29, .62, .2)): _pembuluh(tuple(Q(c, u, -47 + b * 10, -.2)), 'Z', 9.4, r, dx, px, air, .92, .28)
@@ -1505,3 +1505,15 @@ def p8_jaringan():
     y = -2.24; _akar((xb, y, zt), -pi / 2, 5.6, .48, ak, 71, 5, y, .9)
     for i, q in enumerate((-.4, -.8, -pi + .4, -pi + .8)): _akar((xb + (.2 if i < 2 else -.2), y, zt - .2), q, 4.4 - .5 * (i % 2), .22, ak, 81 + i, 4, y, .3)
     _terang(2.6); kamera_datar(36, 0, (0, 0, -.6)); return dict(tembus=True)
+def p8_jaringan():
+    """Jalur air di tumbuhan, 36 x 31,2 satuan (y 292 ke bawah kosong untuk tulisan), miring 0. Kiri: pohon kecil, tajuknya x 6 sampai 127 dan y 24 sampai 148, batangnya di x = 64, tanahnya x 10 sampai 118 dan y 206 sampai 291, akarnya sampai y = 262. Kanan: tiga lingkaran pembesar berpusat di x = 200 dengan jari-jari 42 (bingkainya sampai 46).
+    y = 55, penampang daun: tulang daun berisi air dari (158, 62) ke (188, 62), rongga udara di atas stomata, celah stomata di (210, 85), udara luar di bawah y = 90. y = 150, tiga pembuluh xilem dibelah memanjang: yang tengah x 187 sampai 213, yang kecil berpusat di x = 171 dan 229. y = 245, akar: xilem di x 163 sampai 173, sel-sel akar sampai x = 200, tiga rambut akar menjulur ke kanan di y = 229, 248, dan 267, ujungnya di x 229, 234, dan 227, di antara butir tanah yang basah. x > 250 kosong."""
+    return _jaringan()
+def p8_stomata_tutup():
+    """Lingkaran daun dari p8_jaringan pada malam hari: kedua sel penjaganya merapat, jadi stomatanya tertutup. 9,2 x 9,2 satuan (92 x 92 satuan SVG), miring 0; pusat lingkarannya di (46, 46), jadi letaknya sama dengan `jaringan` dikurangi (154, 9)."""
+    return _jaringan(5.6, True)
+def p8_pembanding():
+    """Dua benda yang ukurannya dikenal siswa, untuk membandingkan tinggi tanaman. Dua kotak @ 5 x 9 satuan (50 x 90 satuan SVG), miring 0, keduanya berdiri di y = 88 dan berpusat di x = 25 di dalam kotaknya. 1: botol minum 600 mL, tingginya 83 (22,5 cm pada skala cabai). 2: anak dari gambar pembuka yang mendongak dan menunjuk ke kanan atas, tingginya 69 sampai puncak kepala (1,5 m pada skala pepaya)."""
+    X, Z = _skala(100, 90); _botol_penyok((X(25), 0, Z(88)), s=8.3 / 4.92, isi=1)
+    with Kumpul() as g: _boneka((0, 0, 1.30), (-.08, 0, 2.16), [(.63, -.26, 2.93), (.02, .64, 1.33)], [(.12, -.20, 0), (-.20, .19, 0)], .15, tunduk=-.55, s=1.0, baju='#f04a2f', celana='#2c5cb8', kulit='#b97d54', sepatu='#ffd34a', pendek=True, toleh=-.10)
+    induk(g.isi, (X(75), 0, Z(88)), (0, 0, 0), 6.9 / 2.86); _lab(); kamera_datar(10, 0); return dict(tembus=True)
