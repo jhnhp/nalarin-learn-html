@@ -90,9 +90,9 @@ Ada juga alat yang KM-nya kurang dari 1. Gayamu malah harus lebih besar daripada
 ### Kerekan rantai di bengkel
 ikon: rantai
 Satu orang bisa mengangkat beban [sekitar 9 ton](https://www.thecrosbygroup.com/wp-content/uploads/catalog/2022/en/84.pdf) dengan tarikan sekuat mengangkat benda 41 kg. Gantinya, supaya beban itu naik 1 m, rantainya harus ditarik 372 m.
-### Tanjakan berumur 4.500 tahun
+### Tanjakan di tambang batu kuno
 ikon: segitiga-siku
-Di tambang batu Hatnub, Mesir, ditemukan [tanjakan curam dengan bekas lubang tiang](https://news.liverpool.ac.uk/?p=79973) di kedua sisinya. Batu besar ditarik naik di atas kereta luncur, dan talinya diikatkan ke tiang supaya tarikannya lebih ringan.
+Di tambang batu Hatnub, Mesir, ditemukan [tanjakan curam dengan bekas lubang tiang](https://news.liverpool.ac.uk/?p=79973) di kedua sisinya. Umurnya mungkin sekitar 4.500 tahun. Batu besar ditarik naik di atas kereta luncur, dan talinya dikaitkan ke tiang supaya tarikannya lebih ringan.
 :::
 
 ## Cek | Uji pemahamanmu
