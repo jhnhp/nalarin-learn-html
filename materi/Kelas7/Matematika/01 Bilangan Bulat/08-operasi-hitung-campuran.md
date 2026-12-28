@@ -79,13 +79,13 @@ bahas: $16 \times 3 + 5 \times (-2) + 4 \times 0 = 48 - 10 = 38$
 
 :::jebakan
 ### Kurang didahulukan dari kali
-salah: $30 - 6 \times 2 = 24 \times 2 = 48$
+salah: $30 - 6 \times 2 = 48$
 benar: $30 - 6 \times 2 = 30 - 12 = 18$
-Kali lebih dulu daripada kurang.
+Kali lebih dulu. Hasil 48 muncul kalau 30 dikurangi 6 dulu.
 ### Kali dikira selalu lebih dulu dari bagi
-salah: $40 : 5 \times 2 = 40 : 10 = 4$
+salah: $40 : 5 \times 2 = 4$
 benar: $40 : 5 \times 2 = 8 \times 2 = 16$
-Kali dan bagi setingkat. Kerjakan yang paling kiri dulu.
+Kali dan bagi setingkat, jadi kerjakan yang paling kiri dulu.
 :::
 
 ## Cek | Uji pemahamanmu

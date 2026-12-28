@@ -111,13 +111,13 @@ Pembahasan: Setelah 4 pasangan hilang, tersisa 5 keping $-1$. Supaya habis, perl
 :::
 
 :::cek
-Jumlah dua bilangan bulat adalah $-4$. Salah satunya 9. Bilangan yang lain adalah …
+Jumlah dua bilangan bulat adalah $-6$. Salah satunya 8. Bilangan yang lain adalah …
 
-- [ ] $5$
-- [ ] $-5$
-- [ ] $13$
-- [x] $-13$
+- [ ] $2$
+- [ ] $-2$
+- [ ] $14$
+- [x] $-14$
 
-Petunjuk: Dari 9, harus melompat ke mana dan seberapa jauh supaya sampai di $-4$?
-Pembahasan: Dari 9 mundur 9 langkah ke 0, lalu 4 langkah lagi ke $-4$. Jadi $9 + (-13) = -4$.
+Petunjuk: Dari 8, harus melompat ke mana dan seberapa jauh supaya sampai di $-6$?
+Pembahasan: Dari 8 mundur 8 langkah ke 0, lalu 6 langkah lagi ke $-6$. Jadi $8 + (-14) = -6$.
 :::

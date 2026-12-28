@@ -12,7 +12,7 @@ skrip: bulat
 
 Ada 12 onde-onde. Setiap kotak diisi 0 onde-onde.
 
-:::tebak nol
+:::tebak habis
 Berapa kotak yang diperlukan sampai onde-ondenya habis?
 - 0 kotak
 - 12 kotak
@@ -46,7 +46,9 @@ Nol dikali bilangan apa pun hasilnya nol. Tidak ada yang bisa mengisi titik-titi
 :::rumus Pembagian bilangan bulat
 - **Tanda sama:** hasilnya positif. **Tanda berbeda:** hasilnya negatif.
 - Pembaginya tidak boleh 0.
-- Kalau bersisa: $$\text{yang dibagi} = \text{hasil} \times \text{pembagi} + \text{sisa}$$
+- Kalau ada sisanya:
+
+$$\text{yang dibagi} = \text{hasil} \times \text{pembagi} + \text{sisa}$$
 :::
 
 Contohnya $14 : 4$ hasilnya 3 sisa 2, karena $14 = 3 \times 4 + 2$. Sisanya selalu lebih kecil daripada pembaginya.
@@ -79,7 +81,7 @@ bahas: $13 \times n = -65$, jadi $n = -65 : 13 = -5$.
 ### Dibagi nol dikira nol
 salah: $7 : 0 = 0$
 benar: $7 : 0$ tidak punya hasil
-Kalau hasilnya 0, seharusnya $0 \times 0 = 7$.
+Kalau hasilnya 0, berarti $0 \times 0 = 7$, dan itu salah.
 ### Urutannya ditukar
 salah: $5 : (-20) = -4$
 benar: $-20 : 5 = -4$

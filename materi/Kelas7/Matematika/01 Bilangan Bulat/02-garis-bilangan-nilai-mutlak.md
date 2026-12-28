@@ -79,7 +79,7 @@ bahas: Bilangan yang lebih kecil dari $-5$ adalah $-6$, $-7$, $-8$, dan seterusn
 
 :::jebakan
 ### Membandingkan angkanya saja
-salah: $-12 > -4$ karena $12 > 4$
+salah: $-12 > -4$, karena 12 lebih besar dari 4
 benar: $-12 < -4$
 Di bawah nol, angka yang lebih besar berarti lebih rendah.
 ### Nilai mutlak dikira membalik tanda
@@ -103,15 +103,15 @@ Pembahasan: $-23 < -17 < -15$, jadi Q paling dingin, lalu P, lalu R.
 :::
 
 :::cek
-Pernyataan mana yang benar?
+Pernyataan mana yang benar tentang $-9$ dan $-2$?
 
-- [ ] $|-9| < |2|$
-- [ ] $-9 > -2$
-- [ ] $|-9| = -9$
-- [x] $|-9| > |-2|$
+- [ ] $-9$ lebih besar dari $-2$
+- [ ] Nilai mutlak $-9$ adalah $-9$
+- [ ] Nilai mutlak keduanya sama
+- [x] Nilai mutlak $-9$ lebih besar dari nilai mutlak $-2$
 
 Petunjuk: Hitung dulu jarak tiap bilangan ke nol.
-Pembahasan: $|-9| = 9$ dan $|-2| = 2$, jadi $|-9| > |-2|$. Tanpa garis tegak, $-9$ justru lebih kecil dari $-2$.
+Pembahasan: $|-9| = 9$ dan $|-2| = 2$, jadi $|-9| > |-2|$. Bilangannya sendiri kebalikannya: $-9 < -2$.
 :::
 
 :::cek
