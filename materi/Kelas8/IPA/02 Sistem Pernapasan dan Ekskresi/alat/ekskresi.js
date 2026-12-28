@@ -42,7 +42,7 @@
       {n: 'serat makanan', ok: [4], bukan: true, air: {4: 100}, pesan: {4: '<b>Serat tidak pernah masuk ke dalam selmu</b>, jadi ia bukan sisa metabolisme. Mengeluarkannya disebut <b>defekasi</b>, bukan ekskresi. Bersamanya ikut sekitar <b>100 mL air</b> sehari.'},
         umum: 'Serat tidak pernah diserap ke darah, jadi ia tidak melewati ginjal, kulit, atau paru-paru. Ia hanya lewat di saluran pencernaan.'},
     ];
-    const BX = 73, IKON = 56, ATAS = 18, KOTAK = 100, BARIS = 130, TINGGI = 32, SELANG = 36, AIR = 2500;
+    const BX = 72.6, IKON = 56, ATAS = 18, KOTAK = 100, BARIS = 130, TINGGI = 32, SELANG = 36, AIR = 2500;
     const s = bidang(isi, BARIS + ZAT.length * SELANG + 4, 'Lima pintu keluar tubuh di atas: ginjal, paru-paru, kulit, hati, dan usus besar. Di bawahnya tujuh kartu zat yang harus dipasangkan.');
     const angka = hasil(isi, ['Zat sisa yang cocok', 'Air keluar yang ditemukan']), tombol = deret(isi, ['Ulangi'], () => ulangi()), kata = kabar(isi), taruh = ZAT.map(() => []);
     let pilih = -1, terbang = null, henti = () => {};
@@ -52,7 +52,7 @@
 
     const lukis = () => jagaFokus(s, () => {
       const organ = ORGAN.map((nama, i) => { const x = BX * i + 1, isiP = taruh.some((d, j) => d.includes(i));
-        return `<g data-t="o${i}" role="button" tabindex="0" aria-label="Taruh di ${PINTU[i]}" style="cursor:pointer"><rect x="${x}" y="${ATAS}" width="${BX - 5}" height="${KOTAK}" rx="12" fill="${pilih < 0 ? 'var(--surface-2)' : 'var(--surface)'}" stroke="${pilih < 0 ? 'var(--line-2)' : 'var(--ink)'}" stroke-width="${pilih < 0 ? 1.2 : 2.2}"${pilih < 0 ? '' : ' stroke-dasharray="7 4"'}/>` +
+        return `<g data-t="o${i}" role="button" tabindex="0" aria-label="Taruh di ${PINTU[i]}" style="cursor:pointer"><rect x="${n1(x)}" y="${ATAS}" width="${n1(BX - 5)}" height="${KOTAK}" rx="12" fill="${pilih < 0 ? 'var(--surface-2)' : 'var(--surface)'}" stroke="${pilih < 0 ? 'var(--line-2)' : 'var(--ink)'}" stroke-width="${pilih < 0 ? 1.2 : 2.2}"${pilih < 0 ? '' : ' stroke-dasharray="7 4"'}/>` +
           ikon(i, x + (BX - 5 - IKON) / 2, ATAS + 4, IKON) + nama.map((b, j) => `<text x="${n1(x + (BX - 5) / 2)}" y="${ATAS + (nama.length > 1 ? 78 : 86) + 17 * j}" font-size="15" font-weight="700" text-anchor="middle" fill="var(--ink)">${b}</text>`).join('') +
           (isiP ? `<circle cx="${n1(x + BX - 12)}" cy="${ATAS + 9}" r="7.5" fill="${TOSKA}"/><path d="M${n1(x + BX - 15.6)} ${ATAS + 9}l2.6 2.8 4.6 -5" fill="none" stroke="var(--surface)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>` : '') + '</g>'; }).join('');
       const kartu = ZAT.map((z, i) => { const y = BARIS + SELANG * i, aktif = pilih === i, sudah = taruh[i].length;
@@ -415,7 +415,7 @@
     const tulisan = () => { gTulisan.innerHTML = ['darah', 'masuk'].map((w, i) => label(3, 17 + 17 * i, w)).join('') + ['darah', 'keluar'].map((w, i) => label(357, 17 + 17 * i, w, 'text-anchor="end"')).join('') + label(180, 19, alir ? 'cairan pembilas' : 'cairan berhenti', tengah, alir ? `color-mix(in srgb, ${TOSKA} 84%, var(--ink))` : MERAH) +
       `<circle cx="38" cy="263" r="3.4" fill="${UNGU}"/>` + tek(46, 268, 'urea') + `<circle cx="101" cy="263" r="5.4" fill="#8f98ad" stroke="#5a6283" stroke-width="1.3"/>` + tek(111, 268, 'protein') + `<circle cx="190" cy="263" r="7.6" fill="#d8352f" stroke="#971a1f" stroke-width="1.3"/><circle cx="190" cy="263" r="3.4" fill="#b3221f"/>` + tek(202, 268, 'sel darah merah'); };
 
-    const catat = k => { if(!jejak[k]){ jejak[k] = true; lapor(isi, {...jejak}); } }, segar = () => { const habis = riwayat.length >= JAM; tombol[0].textContent = riwayat.length ? 'Cuci 1 jam lagi' : 'Cuci 1 jam'; tombol[2].textContent = alir ? 'Hentikan cairan pembilas' : 'Alirkan cairan pembilas'; tombol.forEach((b, i) => { b.disabled = berjalan || (!i && habis); }); tulisan(); lukis(); };
+    const catat = k => { if(!jejak[k]){ jejak[k] = true; lapor(isi, {...jejak}); } }, segar = () => { const habis = riwayat.length >= JAM; tombol[0].textContent = riwayat.length ? 'Cuci 1 jam lagi' : 'Cuci 1 jam'; tombol[2].textContent = alir ? 'Hentikan cairan pembilas' : 'Alirkan cairan pembilas'; tombol.forEach((b, i) => { b.disabled = berjalan || (!i && habis); b.style.opacity = b.disabled ? .45 : ''; }); tulisan(); lukis(); };
     const gelung = putaran(h => { gerak(h); if(berjalan) maju(h); lukis(); }), hidup = () => { if(terlihat || berjalan) gelung.mulai(); else gelung.henti(); }, tenang = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const maju = h => { const q = riwayat.at(-1); q.u = Math.min(1, q.u + h / (q.alir ? 3.8 : 4.6)); darah = nilai(q, q.u); const tuju = q.alir ? .25 * darah : darah; pembilas = q.u >= 1 ? tuju : pembilas + (tuju - pembilas) * (1 - Math.exp(-h / .8)); if(q.u >= 1) usai(q); };
     const cuci = () => { if(berjalan || riwayat.length >= JAM) return; berjalan = true; riwayat.push({d0: darah, p0: pembilas, alir, u: 0}); segar();
