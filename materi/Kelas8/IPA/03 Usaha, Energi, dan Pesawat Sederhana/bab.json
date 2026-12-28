@@ -1,388 +1,2670 @@
 {
   "title": "Usaha, Energi, dan Pesawat Sederhana",
-  "summary": "Usaha dan daya, energi kinetik, potensial, dan mekanik, hukum kekekalan energi, pesawat sederhana (tuas, katrol, bidang miring, roda berporos), serta efisiensi.",
+  "summary": "Usaha, energi, dan daya, lalu tuas, bidang miring, baji, sekrup, katrol, roda berporos, gir sepeda, sampai tuas di tubuhmu sendiri.",
   "status": "lengkap",
+  "versi": 2,
   "lessons": [
     {
       "id": "konsep-usaha-ilmiah",
-      "title": "Konsep Ilmiah Usaha (W = F · s) dan Sudut Gaya",
-      "kind": "artikel",
-      "duration": "8 menit",
+      "title": "Usaha",
+      "kind": "simulasi",
+      "duration": "13 menit",
+      "ringkas": "Mendorong peti, membawa galon, mengangkat galon. Mana yang usahanya paling besar? Di sains, jawabannya bisa dihitung.",
+      "pola": "sains",
+      "sampul": "gambar/mogok.webp",
+      "skrip": "usaha",
+      "soal": [
+        [
+          1,
+          2
+        ]
+      ],
       "blocks": [
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: PLTA Cirata Memanen Listrik Gigawatt dari Air Terjun",
-          "html": "<p>Bagaimana jutaan rumah dan pabrik di Pulau Jawa dapat menyalakan lampu dan mesin hanya dari air danau waduk PLTA Cirata? Air waduk di ketinggian ratusan meter menyimpan <b>Energi Potensial</b> gravitasi raksasa.</p><p>Saat dialirkan menuruni pipa pesat, energi potensial ini berubah menjadi <b>Energi Kinetik</b> semburan air yang memutar sudu turbin raksasa, lalu diubah generator menjadi energi listrik yang mengalir ke stopkontak kamarmu tanpa ada energi yang musnah!</p>"
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Didorong sampai lelah, mobilnya tetap di tempat"
         },
         {
-          "type": "callout",
-          "variant": "sejarah",
-          "title": "Kilas Balik Sejarah: Dayung Pengaduk Air James Joule Membuktikan Kesetaraan Mekanik Panas",
-          "html": "<div class=\"history-meta\">\n  <span class=\"h-tag\">Tokoh: James Prescott Joule & Émilie du Châtelet</span>\n  <span class=\"h-tag\">Tahun: 1749 – 1843 M (Prancis & Inggris)</span>\n  <span class=\"h-tag\">Krisis: Mesin uap revolusi industri awal sangat boros batubara karena para insinyur mengira panas dan kerja mekanik adalah dua hal yang terpisah sama sekali.</span>\n</div>\n<p>Sebelumnya, matematikawati jenius Prancis <b>Émilie du Châtelet</b> mengoreksi Newton dengan menunjukkan bahwa energi kinetik sebanding dengan kuadrat kecepatan (\\(E_k \\propto v^2\\)). Pada tahun 1843 di Manchester, seorang pemilik pabrik bir bernama <b>James Prescott Joule</b> merancang bejana air berisolasi termal dengan kincir dayung yang diputar oleh beban jatuh.</p><p>Joule membuktikan secara sangat presisi bahwa kerja mekanik beban yang jatuh tepat sebanding dengan kenaikan suhu air (1 kalori = 4,184 Joule). Eksperimen ini mematahkan teori Caloric dan melahirkan <b>Hukum Kekekalan Energi</b> universal.</p>"
+          "type": "image",
+          "src": "gambar/mogok.webp",
+          "alt": "Dua orang mendorong mobil hijau yang roda belakangnya terbenam di jalan berlumpur",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
         },
         {
-          "type": "callout",
-          "variant": "definisi",
-          "title": "Definisi Konseptual: Transfer Usaha & Kekekalan Energi Mekanik",
-          "html": "<p><b>Usaha (\\(W\\)):</b> Besarnya transfer energi yang dilakukan oleh suatu gaya pada benda saat menyebabkan perpindahan searah vektor gaya: \\(W = \\vec{F} \\cdot \\vec{s}\\).</p><p><b>Teorema Usaha-Energi Kinetik:</b> Usaha total yang dilakukan oleh seluruh gaya pada suatu benda sama persis dengan perubahan energi kinetik benda tersebut: \\(W_{\\text{total}} = \\Delta E_k\\).</p><p><b>Hukum Kekekalan Energi Mekanik:</b> Pada sistem terisolasi di mana hanya bekerja gaya-gaya konservatif (seperti gravitasi dan pegas), jumlah total energi kinetik dan energi potensial selalu konstan.</p>"
+          "type": "text",
+          "html": "<p>Roda belakang mobil ini terbenam di lumpur. Dua orang sudah mendorongnya sekuat tenaga selama lima menit. Napas mereka memburu, tetapi mobilnya tidak bergeser sedikit pun.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Di sains, kapan sebuah dorongan dihitung sebagai usaha?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Memeluk galon"
+        },
+        {
+          "type": "tebak",
+          "id": "galon",
+          "question": "<p>Kamu memeluk galon air sambil berjalan mendatar sejauh 4&nbsp;m. Usaha gaya angkatmu pada galon itu&nbsp;…</p>",
+          "options": [
+            "besar, karena galonnya berat",
+            "kecil, karena jalannya datar",
+            "nol"
+          ],
+          "benar": 2,
+          "terbukti": "Gaya angkatmu ke atas, sedangkan galonnya bergerak ke samping. Ke arah atas, galon itu tidak berpindah sama sekali.",
+          "meleset": "Usahanya nol. Gaya angkatmu ke atas, sedangkan galonnya bergerak ke samping. Ke arah atas, galon itu tidak berpindah sama sekali."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Lakukan, lalu ukur",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "dorong",
+          "title": "Mendorong, membawa, mengangkat",
+          "caption": "<p>Pilih pekerjaannya, atur gaya dan jaraknya, lalu tekan Lakukan; luas kotak di bawahnya adalah usahanya.</p>",
+          "misi": [
+            {
+              "k": "tembok",
+              "t": "Kerahkan gaya 300&nbsp;N, tetapi usahanya tetap nol"
+            },
+            {
+              "k": "galon",
+              "t": "Bawa galon sejauh 4&nbsp;m, lalu baca usahanya"
+            },
+            {
+              "k": "enam",
+              "t": "Dapatkan 600&nbsp;J dari dua pasangan gaya dan jarak yang berbeda"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Gaya yang memindahkan"
+        },
+        {
+          "type": "text",
+          "html": "<p>Usaha baru ada kalau bendanya berpindah searah gayamu.</p>\n<table><thead><tr><th>Di alat tadi</th><th>Gayamu</th><th>Geraknya</th><th class=\"kanan\">Usaha</th></tr></thead><tbody><tr><td>Mendorong tembok, 300&nbsp;N</td><td>ke kanan</td><td>diam</td><td class=\"kanan\">0&nbsp;J</td></tr><tr><td>Membawa galon, 200&nbsp;N</td><td>ke atas</td><td>ke kanan</td><td class=\"kanan\">0&nbsp;J</td></tr><tr><td>Mendorong peti, 200&nbsp;N sejauh 3&nbsp;m</td><td>ke kanan</td><td>ke kanan</td><td class=\"kanan\">600&nbsp;J</td></tr><tr><td>Mengangkat galon, 200&nbsp;N setinggi 1,2&nbsp;m</td><td>ke atas</td><td>ke atas</td><td class=\"kanan\">240&nbsp;J</td></tr></tbody></table>"
         },
         {
           "type": "callout",
           "variant": "rumus",
-          "title": "Formulasi Utama Usaha, Energi & Daya",
-          "html": "<div class=\"fc-display\">\n\\[ W = F s \\cos\\theta, \\qquad E_m = E_k + E_p = \\frac{1}{2}mv^2 + mgh = \\text{konstan}, \\qquad P = \\frac{W}{t} = \\vec{F} \\cdot \\vec{v} \\]\n</div>\n<table class=\"var-table\">\n  <thead><tr><th>Simbol</th><th>Besaran / Keterangan</th><th>Satuan / Domain</th></tr></thead>\n  <tbody>\n    <tr><td class=\"sym\"><i>W</i></td><td>Besar usaha transfer energi yang dilakukan gaya</td><td class=\"unit\">\\(\\text{Joule (J)}\\)</td></tr>\n    <tr><td class=\"sym\">\\(E_k, E_p\\)</td><td>Energi kinetik gerak (\\(\\frac{1}{2}mv^2\\)) dan energi potensial gravitasi (\\(mgh\\))</td><td class=\"unit\">\\(\\text{Joule (J)}\\)</td></tr>\n    <tr><td class=\"sym\">\\(E_m\\)</td><td>Energi mekanik total sistem tertutup</td><td class=\"unit\">\\(\\text{Joule (J)}\\)</td></tr>\n    <tr><td class=\"sym\"><i>P</i></td><td>Daya laju transfer energi per satuan waktu</td><td class=\"unit\">\\(\\text{Watt (W) = J/s}\\)</td></tr>\n    <tr><td class=\"sym\">\\(\\theta\\)</td><td>Sudut antara vektor arah gaya F dan vektor perpindahan s</td><td class=\"unit\">derajat</td></tr>\n  </tbody>\n</table>\n<p style=\"margin-top:10px;\"><small><b>Catatan Kunci:</b> Gaya yang tegak lurus terhadap arah perpindahan (seperti gaya normal dan gaya sentripetal di mana \\(\\theta = 90^\\circ\\)) tidak pernah melakukan usaha (\\(W = 0\\)).</small></p>"
+          "title": "Usaha",
+          "html": "\\[W = F \\times s\\]\n<p>\\(W\\) usaha dalam joule (J), \\(F\\) gaya dalam newton (N), dan \\(s\\) perpindahan <b>searah gaya</b> dalam meter (m).</p>\n<p>Untuk peti, \\(200 \\times 3 = 600\\) J. Untuk galon yang dibawa, \\(200 \\times 0 = 0\\) J.</p>"
         },
         {
-          "type": "example",
-          "title": "Contoh soal 1",
-          "question": "<p>Petani mendorong gerobak dengan gaya 150 N sejauh 20 m dalam 40 s. Hitung usaha dan dayanya.</p>",
-          "steps": [
-            "W = 150 × 20 = 3.000 J.",
-            "P = 3.000/40 = 75 W."
-          ],
-          "answer": "3.000 J dan 75 W"
+          "type": "text",
+          "html": "<p>Satu joule itu kecil, kira-kira usaha untuk <a href=\"https://openstax.org/books/college-physics-2e/pages/7-1-work-the-scientific-definition\">mengangkat apel 100 gram setinggi 1&nbsp;m</a>.</p>\n<p>Usaha 600&nbsp;J juga bisa didapat dengan 150&nbsp;N sejauh 4&nbsp;m, atau 300&nbsp;N sejauh 2&nbsp;m. Gaya yang lebih kecil memberi usaha yang sama, asal jaraknya lebih jauh.</p>"
         },
         {
-          "type": "example",
-          "title": "Contoh soal 2",
-          "question": "<p>Andi (50 kg) menaiki tangga setinggi 4 m dalam 10 s. Berapa dayanya? (g = 10 m/s²)</p>",
-          "steps": [
-            "Gaya untuk mengangkat tubuh = berat = 500 N.",
-            "W = 500 × 4 = 2.000 J; P = 2.000/10 = 200 W."
-          ],
-          "answer": "200 W"
+          "type": "h",
+          "level": 3,
+          "text": "Kenapa tetap lelah?"
         },
         {
-          "type": "example",
-          "title": "Contoh soal 3",
-          "question": "<p>Peti 800 N dinaikkan ke truk setinggi 1 m menggunakan papan sepanjang 4 m. Berapa gaya minimal yang diperlukan?</p>",
-          "steps": [
-            "F × s = w × h.",
-            "F = 800 × 1/4 = 200 N."
+          "type": "text",
+          "html": "<p>Saat mendorong tembok, otot-ototmu <a href=\"https://openstax.org/books/college-physics-2e/pages/7-1-work-the-scientific-definition\">bekerja saling melawan</a> dan terus memakai energi. Yang nol hanya usaha pada temboknya. Kedua pendorong mobil tadi juga begitu.</p>"
+        },
+        {
+          "type": "h",
+          "level": 3,
+          "text": "Kalau tarikannya miring"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 200\" role=\"img\" aria-label=\"Anak menarik kereta mainan dengan tali miring. Gaya tarik sepanjang tali terbagi dua: bagian mendatar searah gerak dan dihitung sebagai usaha, bagian tegak tidak searah gerak dan tidak dihitung\"><line x1=\"14\" y1=\"161\" x2=\"346\" y2=\"161\" stroke=\"var(--line-2)\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"142\" y1=\"99\" x2=\"207.8\" y2=\"99\" stroke=\"var(--muted)\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-dasharray=\"3 3\"/><line x1=\"207.8\" y1=\"99\" x2=\"207.8\" y2=\"137\" stroke=\"var(--muted)\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-dasharray=\"3 3\"/><line x1=\"142\" y1=\"135\" x2=\"142\" y2=\"108.2\" stroke=\"var(--surface)\" stroke-width=\"7.4\" stroke-linecap=\"round\"/><path d=\"M142 99L147.8 109L136.2 109Z\" fill=\"var(--surface)\" stroke=\"var(--surface)\" stroke-width=\"3.4\" stroke-linejoin=\"round\"/><line x1=\"142\" y1=\"135\" x2=\"142\" y2=\"108.2\" stroke=\"var(--muted)\" stroke-width=\"4\" stroke-linecap=\"butt\" stroke-dasharray=\"5 3\"/><path d=\"M142 99L147.8 109L136.2 109Z\" fill=\"var(--muted)\"/><line x1=\"144\" y1=\"137\" x2=\"197.5\" y2=\"137\" stroke=\"var(--surface)\" stroke-width=\"7.9\" stroke-linecap=\"round\"/><path d=\"M207.8 137L196.6 143.5L196.6 130.5Z\" fill=\"var(--surface)\" stroke=\"var(--surface)\" stroke-width=\"3.4\" stroke-linejoin=\"round\"/><line x1=\"144\" y1=\"137\" x2=\"197.5\" y2=\"137\" stroke=\"var(--w-d)\" stroke-width=\"4.5\" stroke-linecap=\"butt\" stroke-dasharray=\"6 3\"/><path d=\"M207.8 137L196.6 143.5L196.6 130.5Z\" fill=\"var(--w-d)\"/><line x1=\"142\" y1=\"137\" x2=\"196.9\" y2=\"105.3\" stroke=\"var(--surface)\" stroke-width=\"8.9\" stroke-linecap=\"round\"/><path d=\"M207.8 99L199.9 112.8L191.9 99Z\" fill=\"var(--surface)\" stroke=\"var(--surface)\" stroke-width=\"3.4\" stroke-linejoin=\"round\"/><line x1=\"142\" y1=\"137\" x2=\"196.9\" y2=\"105.3\" stroke=\"var(--w-d)\" stroke-width=\"5.5\" stroke-linecap=\"round\"/><path d=\"M207.8 99L199.9 112.8L191.9 99Z\" fill=\"var(--w-d)\"/><circle cx=\"142\" cy=\"137\" r=\"3.6\" fill=\"var(--w-d)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><text x=\"148\" y=\"84\" text-anchor=\"start\" font-size=\"15\" font-weight=\"800\" fill=\"var(--w-d)\">gaya tarik</text><line x1=\"118\" y1=\"71\" x2=\"137\" y2=\"93\" stroke=\"var(--muted)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"10\" y=\"48\" text-anchor=\"start\" font-size=\"14\" font-weight=\"700\" fill=\"var(--muted)\">tidak searah gerak:</text><text x=\"10\" y=\"65\" text-anchor=\"start\" font-size=\"14\" font-weight=\"700\" fill=\"var(--muted)\">tidak dihitung</text><line x1=\"176\" y1=\"143\" x2=\"176\" y2=\"168\" stroke=\"var(--w-d)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"176\" y=\"183\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"var(--w-d)\">searah gerak: dihitung</text><line x1=\"276\" y1=\"137\" x2=\"333.4\" y2=\"137\" stroke=\"var(--surface)\" stroke-width=\"8.9\" stroke-linecap=\"round\"/><path d=\"M346 137L332.2 145L332.2 129Z\" fill=\"var(--surface)\" stroke=\"var(--surface)\" stroke-width=\"3.4\" stroke-linejoin=\"round\"/><line x1=\"276\" y1=\"137\" x2=\"333.4\" y2=\"137\" stroke=\"var(--w-j)\" stroke-width=\"5.5\" stroke-linecap=\"round\"/><path d=\"M346 137L332.2 145L332.2 129Z\" fill=\"var(--w-j)\"/><text x=\"311\" y=\"122\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"var(--w-j)\">perpindahan</text></svg>",
+          "src": "gambar/tarik-kereta.webp",
+          "ukuran": [
+            720,
+            400
           ],
-          "answer": "200 N"
+          "caption": "Keretanya bergerak mendatar, jadi hanya bagian tarikan yang mendatar yang melakukan usaha. Bagian yang ke atas tidak memajukannya."
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Gerobak sampah",
+              "question": "<p>Gerobak sampah didorong dengan gaya 120&nbsp;N sejauh 15&nbsp;m. Berapa usahanya?</p>",
+              "steps": [
+                "<p>Gaya dan geraknya searah, jadi \\(W = F \\times s\\).</p>",
+                "<p>\\(W = 120 \\times 15 = 1.800\\) J.</p>"
+              ]
+            },
+            {
+              "judul": "Karung naik ke rak",
+              "question": "<p>Karung seberat 250&nbsp;N diangkat ke rak setinggi 1,2&nbsp;m. Berapa usahanya?</p>",
+              "steps": [
+                "<p>Untuk mengangkatnya, gayamu harus sebesar beratnya, yaitu [[250]] N.</p>",
+                "<p>\\(W = 250 \\times 1{,}2 =\\) [[300]] J.</p>"
+              ]
+            },
+            {
+              "judul": "Giliranmu",
+              "question": "<p>Nelayan menarik perahu ke pantai sejauh 8&nbsp;m. Usahanya 2.800&nbsp;J. Berapa gaya tariknya?</p>",
+              "jawab": "350",
+              "satuan": "N",
+              "keliru": [
+                {
+                  "jawab": "22400",
+                  "html": "Itu usaha dikali jarak. Gaya didapat dengan membagi usaha dengan jaraknya."
+                }
+              ],
+              "bahas": "Dari \\(W = F \\times s\\), gayanya \\(F = \\dfrac{2.800}{8} = 350\\) N."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Di dunia nyata",
+          "ikon": "globe",
+          "judul": "Lelah tanpa usaha"
+        },
+        {
+          "type": "nyata",
+          "items": [
+            {
+              "judul": "Barbel yang harus diam",
+              "ikon": "lencana",
+              "html": "<p>Di lomba angkat besi, atlet menahan barbel di atas kepala <a href=\"https://weightliftingcanada.ca/new-to-weightlifting/the-two-lifts/\">tanpa bergerak sampai wasit memberi tanda</a>. Ototnya menegang sekuat tenaga. Selama barbelnya diam, usaha pada barbel itu nol.</p>"
+            },
+            {
+              "judul": "Satelit yang tidak melambat",
+              "ikon": "planet",
+              "html": "<p>Gravitasi menarik satelit setiap saat. Di orbit yang berbentuk lingkaran, tarikannya selalu <a href=\"https://physicsclassroom.com/CLASS/circles/U6L4e.cfm\">tegak lurus arah geraknya</a>, jadi usahanya nol. Karena itu kelajuannya tetap.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Seseorang memikul karung dan berjalan mendatar. Menurut sains, usaha gaya angkatnya (ke atas) terhadap karung adalah nol karena ....",
+          "question": "<p>Gaya mana yang melakukan usaha pada bendanya?</p>",
           "options": {
-            "A": "karungnya ringan",
-            "B": "arah gaya angkat tegak lurus perpindahan",
-            "C": "orang itu tidak lelah",
-            "D": "karung tidak bergerak"
+            "A": "tangan yang menahan pintu supaya tetap tertutup",
+            "B": "bahu yang menyangga tas sambil menunggu bus",
+            "C": "tangan yang menarik ember naik dari sumur",
+            "D": "dorongan pada lemari yang tidak bergeser"
+          },
+          "answer": "C",
+          "hint": "Cari benda yang berpindah searah gayanya.",
+          "explanation": "Embernya naik, searah tarikan tangan. Pada tiga kejadian lain, bendanya tidak berpindah."
+        },
+        {
+          "type": "check",
+          "question": "<p>Kardus pertama didorong 80&nbsp;N sejauh 5&nbsp;m. Kardus kedua didorong 100&nbsp;N sejauh 4&nbsp;m. Usahanya&nbsp;…</p>",
+          "options": {
+            "A": "lebih besar pada kardus kedua, karena gayanya lebih besar",
+            "B": "sama besar",
+            "C": "lebih besar pada kardus pertama, karena jaraknya lebih jauh",
+            "D": "tidak bisa dibandingkan tanpa mengetahui waktunya"
           },
           "answer": "B",
-          "hint": "Usaha memerlukan perpindahan searah gaya.",
-          "explanation": "Gaya angkat ke atas, perpindahan mendatar, sehingga tidak ada perpindahan searah gaya."
+          "hint": "Hitung dulu usaha masing-masing.",
+          "explanation": "\\(80 \\times 5 = 400\\) J dan \\(100 \\times 4 = 400\\) J. Gaya yang lebih kecil diimbangi jarak yang lebih jauh."
+        },
+        {
+          "type": "check",
+          "question": "<p>Kamu membawa tas 60&nbsp;N naik tangga setinggi 3&nbsp;m, lalu berjalan mendatar 10&nbsp;m di lorong. Usaha gaya angkatmu pada tas itu seluruhnya&nbsp;…</p>",
+          "options": {
+            "A": "180&nbsp;J",
+            "B": "600&nbsp;J",
+            "C": "780&nbsp;J",
+            "D": "0&nbsp;J"
+          },
+          "answer": "A",
+          "hint": "Di bagian mana tasnya berpindah ke atas?",
+          "explanation": "Di tangga, tasnya naik 3&nbsp;m, jadi usahanya \\(60 \\times 3 = 180\\) J. Di lorong tasnya tidak naik, jadi usahanya nol."
         }
       ]
     },
     {
       "id": "energi-kinetik-potensial",
-      "title": "Energi Kinetik (Ek = 1/2 mv^2) dan Energi Potensial Gravitasi (Ep = mgh)",
+      "title": "Energi Kinetik dan Potensial",
       "kind": "simulasi",
-      "duration": "6 menit",
+      "duration": "17 menit",
+      "ringkas": "Rem motor pada dua kecepatan, lalu ukur bekas remnya. Setelah itu, cari energi yang tersimpan di sebuah pot bunga.",
+      "pola": "sains",
+      "sampul": "gambar/motor-zebra.webp",
+      "skrip": "usaha",
+      "soal": [
+        [
+          3,
+          8,
+          9,
+          16
+        ]
+      ],
       "blocks": [
         {
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Motor di depan sekolah"
+        },
+        {
+          "type": "image",
+          "src": "gambar/motor-zebra.webp",
+          "alt": "Motor melaju mendekati zebra cross di depan sekolah. Dua murid menunggu di seberang, di dekat rambu bundar bertuliskan 30",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Motor yang melaju membawa energi. Sebelum berhenti, remnya harus menghabiskan energi itu dulu. Selama belum habis, motornya masih meluncur.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Apa yang menentukan besar energi sebuah benda?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Dua kali lebih cepat"
+        },
+        {
+          "type": "tebak",
+          "id": "rem",
+          "question": "<p>Motor yang melaju 36&nbsp;km/jam berhenti 10&nbsp;m setelah direm. Dengan gaya rem yang sama, motor yang melaju 72&nbsp;km/jam berhenti setelah&nbsp;…</p>",
+          "options": [
+            "20&nbsp;m",
+            "40&nbsp;m",
+            "80&nbsp;m"
+          ],
+          "benar": 1,
+          "terbukti": "Kecepatannya dua kali, tetapi energinya empat kali. Gaya remnya sama, jadi jaraknya yang menjadi empat kali.",
+          "meleset": "Jawabannya 40&nbsp;m. Kecepatannya dua kali, tetapi energinya empat kali. Gaya remnya sama, jadi jaraknya yang menjadi empat kali."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Rem, lalu ukur bekasnya",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "rem",
+          "title": "Berapa panjang bekas remnya?",
+          "caption": "<p>Atur kecepatan dan muatannya, lalu tekan Rem; gaya remnya selalu 750&nbsp;N (angka contoh), dan motornya digambar lebih besar daripada jalannya.</p>",
+          "misi": [
+            {
+              "k": "empat",
+              "t": "Bandingkan jarak rem pada 10&nbsp;m/s dan 20&nbsp;m/s"
+            },
+            {
+              "k": "muatan",
+              "t": "Kecepatannya tetap, massanya dua kali. Jaraknya menjadi berapa kali?"
+            },
+            {
+              "k": "zebra",
+              "t": "Zebra cross ada 15&nbsp;m di depan motor 150&nbsp;kg. Cari kecepatan tertinggi yang masih sempat berhenti"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Energi karena bergerak, energi karena tinggi"
+        },
+        {
+          "type": "text",
+          "html": "<p><b>Energi</b> adalah kemampuan melakukan usaha, dan satuannya juga joule. Energi benda yang bergerak disebut <b>energi kinetik</b>. Inilah yang dihabiskan rem tadi.</p>\n<table><thead><tr><th>Motor</th><th class=\"kanan\">Energi kinetik</th><th class=\"kanan\">Jarak rem</th></tr></thead><tbody><tr><td>150&nbsp;kg, 10&nbsp;m/s</td><td class=\"kanan\">7.500&nbsp;J</td><td class=\"kanan\">10&nbsp;m</td></tr><tr><td>300&nbsp;kg, 10&nbsp;m/s</td><td class=\"kanan\">15.000&nbsp;J</td><td class=\"kanan\">20&nbsp;m</td></tr><tr><td>150&nbsp;kg, 20&nbsp;m/s</td><td class=\"kanan\">30.000&nbsp;J</td><td class=\"kanan\">40&nbsp;m</td></tr></tbody></table>\n<p>Massanya dua kali, energinya dua kali. Kecepatannya dua kali, energinya <b>empat</b> kali, karena kecepatannya dikuadratkan.</p>"
+        },
+        {
           "type": "callout",
-          "variant": "awas",
-          "title": "Kesalahan yang sering terjadi",
-          "html": "<ul><li>Memakai massa (kg), bukan berat (N), dalam W = F × s.</li><li>Lupa mengkuadratkan v pada energi kinetik.</li><li>Tertukar lengan beban dan lengan kuasa.</li></ul>"
+          "variant": "rumus",
+          "title": "Energi kinetik",
+          "html": "\\[E_k = \\tfrac12 m v^2\\]\n<p>\\(E_k\\) dalam joule, \\(m\\) massa dalam kg, dan \\(v\\) kecepatan dalam m/s.</p>"
         },
         {
-          "type": "sim",
-          "src": "sim/energi-lintasan.html",
-          "title": "Energi potensial dan kinetik",
-          "height": 480,
-          "caption": "Lepaskan bola dan amati pertukaran Ep dan Ek. Nyalakan gesekan: ke mana energi yang hilang?"
+          "type": "text",
+          "html": "<p>Rem melakukan usaha untuk mengurangi energi kinetik. Mengayuh sepeda sebaliknya, usahanya menambah energi kinetik. Besar usahanya sama dengan perubahan energinya:</p>\n\\[W = \\Delta E_k = \\tfrac12 m v_2^2 - \\tfrac12 m v_1^2\\]"
         },
         {
           "type": "example",
-          "title": "Contoh soal 1",
-          "question": "<p>Bola 2 kg dijatuhkan dari ketinggian 5 m. Berapa kelajuannya sesaat sebelum menyentuh tanah? (g = 10 m/s²)</p>",
+          "title": "Mengayuh lebih kencang",
+          "question": "<p>Massa sepeda dan pengendaranya 60&nbsp;kg. Kecepatannya naik dari 2&nbsp;m/s menjadi 5&nbsp;m/s. Berapa usahanya, kalau gesekannya diabaikan?</p>",
           "steps": [
-            "Ep awal = 2 × 10 × 5 = 100 J, semuanya berubah menjadi Ek.",
-            "½ × 2 × v² = 100 ⇔ v² = 100 ⇔ v = 10 m/s."
+            "Energi awalnya \\(\\tfrac12 \\times 60 \\times 2^2 = 120\\) J.",
+            "Energi akhirnya \\(\\tfrac12 \\times 60 \\times 5^2 = 750\\) J.",
+            "Usahanya \\(750 - 120 = 630\\) J."
           ],
-          "answer": "10 m/s"
+          "answer": "630&nbsp;J"
         },
         {
-          "type": "example",
-          "title": "Contoh soal 2",
-          "question": "<p>Air 100 kg jatuh dari ketinggian 3 m memutar kincir. Kincir menghasilkan energi berguna 2.400 J. Berapa efisiensinya?</p>",
-          "steps": [
-            "Energi masukan = Ep air = 100 × 10 × 3 = 3.000 J.",
-            "η = 2.400/3.000 × 100% = 80%."
-          ],
-          "answer": "80%"
+          "type": "callout",
+          "variant": "info",
+          "title": "Catatan buku",
+          "html": "<p>Halaman 84 menulis \\(W = \\tfrac12 m(\\Delta v)^2\\), lalu menjelaskan bahwa \\((\\Delta v)^2\\) berarti \\(v_2^2 - v_1^2\\). Jadi kuadratkan dulu, baru kurangkan. Kalau kecepatannya dikurangkan dulu, usaha sepeda tadi keliru menjadi 270&nbsp;J.</p>"
+        },
+        {
+          "type": "h",
+          "level": 3,
+          "text": "Energi yang tersimpan di tempat tinggi"
+        },
+        {
+          "type": "text",
+          "html": "<p>Pot bunga yang diam di rak juga menyimpan energi, karena letaknya tinggi. Namanya <b>energi potensial gravitasi</b>. Energi itu berasal dari usahamu waktu mengangkat potnya.</p>"
+        },
+        {
+          "type": "callout",
+          "variant": "rumus",
+          "title": "Energi potensial gravitasi",
+          "html": "\\[E_p = m g h\\]\n<p>\\(m\\) massa dalam kg, \\(g\\) percepatan gravitasi, dan \\(h\\) tinggi benda dalam meter. Di bab ini \\(g = 10\\) m/s², pembulatan dari 9,8&nbsp;m/s² di bukumu.</p>"
+        },
+        {
+          "type": "alat",
+          "nama": "acuan",
+          "title": "Di mana garis nolnya?",
+          "caption": "<p>Pindahkan garis nol dan potnya, lalu baca energi potensialnya; massa potnya 3&nbsp;kg.</p>",
+          "misi": [
+            {
+              "k": "nol",
+              "t": "Buat energi potensial pot di atas meja menjadi nol tanpa memindahkan potnya"
+            },
+            {
+              "k": "selisih",
+              "t": "Pindahkan pot dari lantai atas ke rak dengan dua garis nol yang berbeda. Berapa selisih energinya?"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Garis nol itu disebut <b>titik acuan</b>, dan kamu bebas memilihnya. Memindahkannya mengubah angkanya, bukan selisihnya: naik dari lantai atas ke rak selalu menambah 48&nbsp;J.</p>\n<p>Halaman 85 bukumu menulis energi potensial mobil di jalan datar nol. Itu benar hanya kalau <a href=\"https://openstax.org/books/college-physics-2e/pages/7-3-gravitational-potential-energy\">jalannya yang dijadikan acuan</a>.</p>"
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Bola yang ditendang",
+              "question": "<p>Bola 0,4&nbsp;kg melaju 20&nbsp;m/s. Berapa energi kinetiknya?</p>",
+              "steps": [
+                "<p>Kuadratkan dulu kecepatannya: \\(20^2 = 400\\).</p>",
+                "<p>\\(E_k = \\tfrac12 \\times 0{,}4 \\times 400 = 80\\) J.</p>"
+              ]
+            },
+            {
+              "judul": "Karung di rak gudang",
+              "question": "<p>Karung 25&nbsp;kg ada di rak setinggi 1,6&nbsp;m dari lantai. Berapa energi potensialnya terhadap lantai?</p>",
+              "steps": [
+                "<p>Tingginya terhadap acuan \\(h =\\) [[1,6]] m.</p>",
+                "<p>\\(E_p = 25 \\times 10 \\times 1{,}6 =\\) [[400]] J.</p>"
+              ]
+            },
+            {
+              "judul": "Giliranmu",
+              "question": "<p>Kereta belanja 20&nbsp;kg dipercepat dari 1&nbsp;m/s menjadi 3&nbsp;m/s. Gesekannya diabaikan. Berapa usahanya?</p>",
+              "jawab": "80",
+              "satuan": "J",
+              "keliru": [
+                {
+                  "jawab": "40",
+                  "html": "Kamu mengurangkan kecepatannya dulu. Hitung energi kinetik awal dan akhirnya, baru dikurangkan."
+                },
+                {
+                  "jawab": "90",
+                  "html": "Itu energi kinetik akhirnya. Kurangi dengan energi awalnya."
+                }
+              ],
+              "bahas": "\\(\\tfrac12 \\times 20 \\times 3^2 - \\tfrac12 \\times 20 \\times 1^2 = 90 - 10 = 80\\) J."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Di dunia nyata",
+          "ikon": "globe",
+          "judul": "Sedikit lebih cepat, jauh lebih berbahaya"
+        },
+        {
+          "type": "nyata",
+          "items": [
+            {
+              "judul": "Rambu 30 di depan sekolah",
+              "ikon": "spidometer",
+              "html": "<p>Batas kecepatan di Zona Selamat Sekolah <a href=\"https://indonesiabaik.id/infografis/berkendara-di-zona-sekolah-tidak-sembarangan\">30&nbsp;km/jam</a>. Dari 50 ke 65&nbsp;km/jam saja, risiko kematian pejalan kaki yang tertabrak mobil naik <a href=\"https://www.who.int/news-room/fact-sheets/detail/road-traffic-Injuries\">sekitar 4,5 kali</a>. Kecepatannya naik 30%, tetapi energi kinetiknya naik 69%.</p>"
+            },
+            {
+              "judul": "Jarak rem di jalan sungguhan",
+              "ikon": "penggaris",
+              "html": "<p>Panduan berkendara di Inggris mencantumkan jarak rem <a href=\"https://www.rac.co.uk/drive/advice/learning-to-drive/stopping-distances\">14&nbsp;m pada 48&nbsp;km/jam dan 55&nbsp;m pada 97&nbsp;km/jam</a>. Kecepatannya dua kali, jaraknya hampir empat kali, seperti di alat tadi.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Benda bermassa 4 kg bergerak dengan kelajuan 5 m/s. Energi kinetiknya adalah ....",
+          "question": "<p>Mobil mainan B melaju tiga kali lebih cepat daripada mobil mainan A. Massanya sama. Energi kinetik B&nbsp;…</p>",
           "options": {
-            "A": "10 J",
-            "B": "20 J",
-            "C": "50 J",
-            "D": "100 J"
+            "A": "sembilan kali energi A",
+            "B": "tiga kali energi A",
+            "C": "enam kali energi A",
+            "D": "sama dengan energi A"
+          },
+          "answer": "A",
+          "hint": "Apa yang dilakukan pada kecepatan di rumus energi kinetik?",
+          "explanation": "Kecepatannya dikuadratkan, jadi energinya \\(3^2 = 9\\) kali."
+        },
+        {
+          "type": "check",
+          "question": "<p>Buku 1,5&nbsp;kg ada di atas meja setinggi 0,8&nbsp;m di lantai dua. Lantai dua berada 3&nbsp;m di atas tanah. Terhadap lantai dua, energi potensial buku itu&nbsp;… (\\(g = 10\\) m/s²)</p>",
+          "options": {
+            "A": "57&nbsp;J",
+            "B": "45&nbsp;J",
+            "C": "1,2&nbsp;J",
+            "D": "12&nbsp;J"
+          },
+          "answer": "D",
+          "hint": "Dari mana tingginya harus diukur?",
+          "explanation": "Acuannya lantai dua, jadi tingginya 0,8&nbsp;m dan \\(E_p = 1{,}5 \\times 10 \\times 0{,}8 = 12\\) J. Angka 57&nbsp;J adalah energinya terhadap tanah."
+        },
+        {
+          "type": "check",
+          "question": "<p>Kecepatan sepeda turun dari 6&nbsp;m/s menjadi 3&nbsp;m/s. Energi kinetiknya tinggal&nbsp;…</p>",
+          "options": {
+            "A": "setengahnya",
+            "B": "sepertiganya",
+            "C": "seperempatnya",
+            "D": "sama, karena massanya tetap"
           },
           "answer": "C",
-          "hint": "Ek = ½mv².",
-          "explanation": "½ × 4 × 25 = 50 J."
+          "hint": "Bandingkan kuadrat kedua kecepatannya.",
+          "explanation": "\\(3^2 = 9\\) dan \\(6^2 = 36\\). Energinya tinggal \\(\\dfrac{9}{36} = \\dfrac14\\)."
         }
       ]
     },
     {
       "id": "kekekalan-energi-mekanik",
-      "title": "Hukum Kekekalan Energi Mekanik (Em = Ep + Ek)",
-      "kind": "artikel",
-      "duration": "3 menit",
+      "title": "Kekekalan Energi",
+      "kind": "simulasi",
+      "duration": "14 menit",
+      "ringkas": "Meluncur, tercebur, lalu airnya tenang lagi. Ikuti energinya dari puncak perosotan sampai ke air kolam.",
+      "pola": "sains",
+      "sampul": "gambar/perosotan.webp",
+      "skrip": "usaha",
+      "soal": [
+        [
+          13,
+          15
+        ]
+      ],
       "blocks": [
         {
-          "type": "text",
-          "html": "<p>Energi juga memiliki bentuk lain: energi kimia (makanan, baterai), listrik, panas, cahaya, bunyi. Kincir air mengubah energi kinetik air menjadi energi gerak kincir, lalu menjadi energi listrik pada generator.</p>"
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Tercebur, lalu airnya tenang lagi"
+        },
+        {
+          "type": "image",
+          "src": "gambar/perosotan.webp",
+          "alt": "Dua perosotan turun dari menara yang sama di kolam renang. Seorang anak di atas ban meluncur di perosotan kuning, dan air menciprat tinggi di ujung perosotan biru",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
         },
         {
           "type": "text",
-          "html": "<p>Kincir air di Indonesia, misalnya di Tasikmalaya dan Sumatra Barat, memanfaatkan aliran sungai untuk mengangkat air ke sawah. Energi potensial air di tempat tinggi berubah menjadi energi kinetik saat mengalir, lalu memutar kincir (roda berporos).</p>"
+          "html": "<p>Seorang anak meluncur cepat, lalu tercebur. Air kolam bergolak. Beberapa detik kemudian airnya sudah tenang lagi, seolah tidak terjadi apa-apa.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Ke mana perginya energi anak yang meluncur tadi?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Cerita penemuannya",
+          "ikon": "cerita",
+          "judul": "Air yang diaduk beban jatuh"
+        },
+        {
+          "type": "cerita",
+          "panel": [
+            {
+              "judul": "1840-an · Dekat Manchester, Inggris",
+              "src": "gambar/cerita-ruang-joule.webp",
+              "alt": "Seorang lelaki menulis di mejanya pada malam hari, di depan gelas air berisi termometer panjang",
+              "ukuran": [
+                600,
+                400
+              ],
+              "html": "<p>Siang hari James Prescott Joule bekerja di pabrik minuman milik keluarganya. Malamnya ia bereksperimen. Waktu itu panas dikira semacam cairan halus di dalam benda. Joule menduga panas bisa dibuat dari gerak.</p>"
+            },
+            {
+              "judul": "1849 · Di ruang bawah tanah",
+              "src": "gambar/cerita-kincir-joule.webp",
+              "alt": "Dua pemberat tergantung di tali yang memutar kincir di dalam bejana berisi air, dan seorang lelaki membaca termometernya",
+              "ukuran": [
+                600,
+                400
+              ],
+              "html": "<p>Dua beban, masing-masing sekitar 13&nbsp;kg, turun 1,6&nbsp;m sambil memutar kincir di dalam air. Joule mengulangnya 20 kali. Suhu airnya hanya naik sekitar 0,3&nbsp;°C.</p>"
+            },
+            {
+              "judul": "1850 · Satu satuan untuk semua",
+              "src": "gambar/cerita-satuan.webp",
+              "alt": "Pemberat di katrol, lilin, baterai dengan lampu, dan roti berjajar, masing-masing di atas kepingan bertulisan J",
+              "ukuran": [
+                600,
+                400
+              ],
+              "html": "<p>Usaha yang sama selalu menghasilkan panas yang sama. Jadi energi geraknya tidak lenyap, tetapi berubah menjadi panas. Sekarang energi gerak, panas, listrik, dan makanan diukur dengan satuan yang sama: joule.</p>"
+            }
+          ],
+          "sumber": "Sumber: <a href=\"https://www2.lawrence.edu/fast/STONEKIM/COURSES/Joule_1850.pdf\">laporan Joule tahun 1850</a>, <a href=\"https://collection.sciencemuseumgroup.org.uk/objects/co2526/mechanical-equivalent-of-heat-apparatus\">Science Museum Group</a>, <a href=\"https://www.aps.org/apsnews/2015/06/joule-mechanical-equivalent-heat\">American Physical Society</a>, <a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC4360093\">Philosophical Transactions</a>."
         },
         {
           "type": "text",
-          "html": "<table><tr><th>Konsep</th><th>Rumus</th></tr><tr><td>Usaha</td><td>W = F × s</td></tr><tr><td>Daya</td><td>P = W/t</td></tr><tr><td>Energi kinetik</td><td>Ek = ½mv²</td></tr><tr><td>Energi potensial</td><td>Ep = mgh</td></tr><tr><td>Energi mekanik</td><td>Em = Ek + Ep (tetap tanpa gesekan)</td></tr><tr><td>Tuas</td><td>w × lb = F × lk</td></tr><tr><td>Katrol</td><td>KM = 1 (tetap), 2 (bebas), n (majemuk)</td></tr><tr><td>Bidang miring</td><td>F × s = w × h</td></tr></table>"
+          "html": "<p>Air kolam juga begitu. Golakannya berubah menjadi panas. Airnya sangat banyak, jadi hangatnya tidak terasa.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Dua perosotan licin"
+        },
+        {
+          "type": "tebak",
+          "id": "perosotan",
+          "question": "<p>Perosotan biru curam, perosotan kuning landai. Tingginya sama, dan keduanya sangat licin. Kelajuan anak saat sampai di ujungnya&nbsp;…</p>",
+          "options": [
+            "sama di keduanya",
+            "lebih besar di perosotan biru",
+            "lebih besar di perosotan kuning"
+          ],
+          "benar": 0,
+          "terbukti": "Tinggi awalnya sama, jadi energi yang berubah menjadi gerak juga sama. Di perosotan biru, ia hanya sampai lebih dulu.",
+          "meleset": "Kelajuannya sama. Tinggi awalnya sama, jadi energi yang berubah menjadi gerak juga sama. Di perosotan biru, ia hanya sampai lebih dulu."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Luncurkan, lalu baca batangnya",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "luncur",
+          "title": "Ke mana energinya?",
+          "caption": "<p>Pilih lintasannya, atur tinggi awalnya, lalu tekan Luncurkan; panjang seluruh batang di bawahnya adalah energi awalnya.</p>",
+          "misi": [
+            {
+              "k": "kembar",
+              "t": "Luncurkan dari tinggi yang sama di lintasan curam dan landai, tanpa gesekan. Bandingkan kelajuan di ujungnya"
+            },
+            {
+              "k": "duabelas",
+              "t": "Dapatkan kelajuan 12&nbsp;m/s di ujung perosotan yang licin"
+            },
+            {
+              "k": "panas",
+              "t": "Nyalakan gesekan di mangkuk, lalu tunggu sampai berhenti"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Berganti bentuk, jumlahnya tetap"
+        },
+        {
+          "type": "text",
+          "html": "<p>Dari ketinggian 4&nbsp;m, kelajuan di ujung kedua perosotan sama-sama 8,9&nbsp;m/s. Bedanya hanya waktu: 1,0&nbsp;s di yang curam, 1,5&nbsp;s di yang landai.</p>"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 200\" role=\"img\" aria-label=\"Perosotan landai dengan empat tempat bernomor dan empat batang energi yang sama tinggi. Puncak: semua potensial. Tengah: separuh potensial, separuh kinetik. Ujung: semua kinetik. Kolam: semua menjadi panas\"><line x1=\"164\" y1=\"28\" x2=\"353\" y2=\"28\" stroke=\"var(--muted)\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-dasharray=\"4 3\"/><rect x=\"169\" y=\"28\" width=\"30\" height=\"72\" fill=\"var(--w-r)\"/><rect x=\"169\" y=\"28\" width=\"30\" height=\"72\" rx=\"3\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"2\"/><circle cx=\"184\" cy=\"85\" r=\"9.5\" fill=\"var(--ink)\" stroke=\"var(--surface)\" stroke-width=\"2.4\"/><text x=\"184\" y=\"90\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"var(--surface)\">1</text><rect x=\"218\" y=\"64\" width=\"30\" height=\"36\" fill=\"var(--w-s)\"/><rect x=\"218\" y=\"28\" width=\"30\" height=\"36\" fill=\"var(--w-r)\"/><rect x=\"218\" y=\"28\" width=\"30\" height=\"72\" rx=\"3\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"2\"/><circle cx=\"233\" cy=\"85\" r=\"9.5\" fill=\"var(--ink)\" stroke=\"var(--surface)\" stroke-width=\"2.4\"/><text x=\"233\" y=\"90\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"var(--surface)\">2</text><rect x=\"267\" y=\"28\" width=\"30\" height=\"72\" fill=\"var(--w-s)\"/><rect x=\"267\" y=\"28\" width=\"30\" height=\"72\" rx=\"3\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"2\"/><circle cx=\"282\" cy=\"85\" r=\"9.5\" fill=\"var(--ink)\" stroke=\"var(--surface)\" stroke-width=\"2.4\"/><text x=\"282\" y=\"90\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"var(--surface)\">3</text><rect x=\"318\" y=\"28\" width=\"30\" height=\"72\" fill=\"var(--bad)\"/><rect x=\"318\" y=\"28\" width=\"30\" height=\"72\" rx=\"3\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"2\"/><circle cx=\"333\" cy=\"85\" r=\"9.5\" fill=\"var(--ink)\" stroke=\"var(--surface)\" stroke-width=\"2.4\"/><text x=\"333\" y=\"90\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"var(--surface)\">4</text><text x=\"184\" y=\"20\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"var(--w-r)\">potensial</text><text x=\"282\" y=\"20\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"var(--w-s)\">kinetik</text><text x=\"333\" y=\"20\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"var(--bad)\">panas</text><circle cx=\"38\" cy=\"26\" r=\"10\" fill=\"var(--ink)\" stroke=\"var(--surface)\" stroke-width=\"2.4\"/><text x=\"38\" y=\"31\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"var(--surface)\">1</text><circle cx=\"153\" cy=\"110\" r=\"10\" fill=\"var(--ink)\" stroke=\"var(--surface)\" stroke-width=\"2.4\"/><text x=\"153\" y=\"115\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"var(--surface)\">2</text><circle cx=\"256\" cy=\"170\" r=\"10\" fill=\"var(--ink)\" stroke=\"var(--surface)\" stroke-width=\"2.4\"/><text x=\"256\" y=\"175\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"var(--surface)\">3</text><circle cx=\"312\" cy=\"180\" r=\"10\" fill=\"var(--ink)\" stroke=\"var(--surface)\" stroke-width=\"2.4\"/><text x=\"312\" y=\"185\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"var(--surface)\">4</text></svg>",
+          "src": "gambar/luncur-landai.webp",
+          "ukuran": [
+            720,
+            400
+          ],
+          "caption": "Nomor di perosotan cocok dengan nomor di batangnya. Energinya berganti bentuk, tetapi keempat batang tetap sama tinggi."
+        },
+        {
+          "type": "text",
+          "html": "<p>Saat turun, energi potensial berubah menjadi energi kinetik. Saat naik lagi di mangkuk, kebalikannya: geraknya makin lambat karena energi kinetiknya menjadi energi potensial. Jumlah keduanya disebut <b>energi mekanik</b>.</p>"
         },
         {
           "type": "callout",
-          "variant": "awas",
-          "title": "Catatan buku",
-          "html": "<p>Buku siswa menuliskan W = ΔEk = ½m(Δv)². Bentuk yang benar adalah W = ΔEk = ½m(v₂² − v₁²). Contoh: kelajuan naik dari 2 m/s menjadi 4 m/s pada benda 1 kg: ΔEk = ½(16 − 4) = 6 J, bukan ½(4 − 2)² = 2 J.</p>"
+          "variant": "rumus",
+          "title": "Energi mekanik tanpa gesekan",
+          "html": "\\[E_m = E_k + E_p = \\text{tetap}\\]\n<p>Kalau bendanya dilepas dari keadaan diam, energi potensial di atas sama dengan energi kinetik di bawah:</p>\n\\[m g h = \\tfrac12 m v^2 \\quad\\Rightarrow\\quad v^2 = 2 g h\\]"
+        },
+        {
+          "type": "text",
+          "html": "<p>Massanya ada di kedua sisi, jadi bisa dicoret. Coba ubah massa anak di alat tadi. Kelajuannya di ujung tidak berubah.</p>"
+        },
+        {
+          "type": "h",
+          "level": 3,
+          "text": "Kalau ada gesekan"
+        },
+        {
+          "type": "text",
+          "html": "<p>Di mangkuk yang ada gesekannya, batang merah terus memanjang. Dari ketinggian 4&nbsp;m, seluruh 1.600&nbsp;J akhirnya menjadi panas. Panjang seluruh batangnya tidak pernah berkurang.</p>"
+        },
+        {
+          "type": "callout",
+          "variant": "definisi",
+          "title": "Hukum kekekalan energi",
+          "html": "<p>Energi tidak bisa diciptakan atau dimusnahkan. Energi hanya <b>berubah bentuk</b> atau berpindah ke benda lain.</p>"
+        },
+        {
+          "type": "text",
+          "html": "<p>Perubahan bentuk seperti ini terjadi di mana-mana.</p>\n<table><thead><tr><th>Di mana</th><th>Energinya berubah dari&nbsp;…</th></tr></thead><tbody><tr><td>PLTA</td><td>potensial menjadi kinetik, lalu listrik</td></tr><tr><td>Senter</td><td>kimia di baterai menjadi listrik, lalu cahaya dan panas</td></tr><tr><td>Bersepeda</td><td>kimia di makanan menjadi gerak dan panas</td></tr></tbody></table>"
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Perosotan 3,2&nbsp;m",
+              "question": "<p>Seorang anak meluncur dari keadaan diam di perosotan licin setinggi 3,2&nbsp;m. Berapa kelajuannya di ujung?</p>",
+              "steps": [
+                "<p>\\(v^2 = 2gh = 2 \\times 10 \\times 3{,}2 = 64\\).</p>",
+                "<p>\\(v = \\sqrt{64} = 8\\) m/s.</p>"
+              ]
+            },
+            {
+              "judul": "Papan luncur",
+              "question": "<p>Papan luncur dilepas di lintasan cekung, 0,45&nbsp;m di atas dasarnya. Gesekannya diabaikan. Berapa kelajuannya di dasar?</p>",
+              "steps": [
+                "<p>\\(v^2 = 2 \\times 10 \\times 0{,}45 =\\) [[9]].</p>",
+                "<p>\\(v =\\) [[3]] m/s.</p>"
+              ]
+            },
+            {
+              "judul": "Giliranmu",
+              "question": "<p>Kotak 3&nbsp;kg meluncur di papan licin dari ketinggian 6&nbsp;m. Berapa energi kinetiknya saat tingginya tinggal 2&nbsp;m?</p>",
+              "jawab": "120",
+              "satuan": "J",
+              "keliru": [
+                {
+                  "jawab": "60",
+                  "html": "Itu energi potensialnya di ketinggian 2&nbsp;m."
+                },
+                {
+                  "jawab": "180",
+                  "html": "Itu energi mekaniknya. Kurangi dengan energi potensial di ketinggian 2&nbsp;m."
+                }
+              ],
+              "bahas": "\\(E_m = 3 \\times 10 \\times 6 = 180\\) J. Di ketinggian 2&nbsp;m, \\(E_p = 3 \\times 10 \\times 2 = 60\\) J, jadi \\(E_k = 180 - 60 = 120\\) J."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Di dunia nyata",
+          "ikon": "globe",
+          "judul": "Energi yang berubah menjadi panas"
+        },
+        {
+          "type": "nyata",
+          "items": [
+            {
+              "judul": "Bukit berikutnya harus lebih rendah",
+              "ikon": "lintasan",
+              "html": "<p>Kereta roller coaster ditarik ke puncak bukit pertama, lalu meluncur tanpa mesin. Gesekan <a href=\"https://van.physics.illinois.edu/ask/listing/31\">terus mengurangi energi mekaniknya</a>. Kalau bukit berikutnya sama tinggi, keretanya tidak akan sampai ke puncak dan mundur lagi.</p>"
+            },
+            {
+              "judul": "Rem yang membara",
+              "ikon": "api",
+              "html": "<p>Saat mobil Formula 1 mengerem, energi kinetiknya <a href=\"https://www.autosport.com/f1/news/explaining-the-magic-of-f1-brakes-5112205/5112205/\">dibuang sebagai panas</a>. Suhu remnya bisa mencapai <a href=\"https://www.formula1.com/en/latest/article.watch-the-drivers-rely-heavily-on-their-brakes-at-high-speed-monza-so-how-do.3SBdVFYO9vIr1XM9nLVs1S.html\">1.200&nbsp;°C</a>.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "title": "Cek Pemahaman",
-          "question": "Sebuah mesin derek mengangkat beban seberat 4.000 N vertikal ke atas setinggi 6 meter dalam waktu 12 detik. Daya rata-rata yang dikeluarkan mesin derek tersebut adalah ....",
+          "question": "<p>Ayunan melaju paling cepat di titik terendahnya, karena di sana&nbsp;…</p>",
           "options": {
-            "A": "2.000 Watt (2 kW)",
-            "B": "24.000 Watt",
-            "C": "500 Watt",
-            "D": "4.800 Watt"
+            "A": "gaya gravitasinya paling besar",
+            "B": "energi mekaniknya paling besar",
+            "C": "gesekan udaranya hilang",
+            "D": "energi potensialnya paling kecil"
+          },
+          "answer": "D",
+          "hint": "Bentuk energi apa yang berkurang saat ayunan turun, dan menjadi apa?",
+          "explanation": "Di titik terendah, energi potensial yang berubah menjadi energi kinetik paling banyak. Energi mekaniknya sendiri tidak bertambah."
+        },
+        {
+          "type": "check",
+          "question": "<p>Kelereng 5&nbsp;g dan kelereng 20&nbsp;g dilepas dari ketinggian yang sama di talang yang licin. Di ujung talang, kelereng 20&nbsp;g melaju&nbsp;…</p>",
+          "options": {
+            "A": "empat kali lebih cepat",
+            "B": "dua kali lebih cepat",
+            "C": "lebih lambat, karena lebih berat",
+            "D": "sama cepat dengan kelereng 5&nbsp;g"
+          },
+          "answer": "D",
+          "hint": "Apakah ada massa di \\(v^2 = 2gh\\)?",
+          "explanation": "Energi kelereng 20&nbsp;g memang empat kali lebih besar, tetapi massa yang harus digerakkannya juga empat kali. Kelajuannya hanya bergantung pada tinggi awal."
+        },
+        {
+          "type": "check",
+          "question": "<p>Bola tenis dijatuhkan dari ketinggian 2&nbsp;m dan memantul sampai 1,1&nbsp;m. Penjelasan yang tepat adalah&nbsp;…</p>",
+          "options": {
+            "A": "sebagian energi mekaniknya menjadi panas dan bunyi",
+            "B": "sebagian energinya musnah saat menyentuh lantai",
+            "C": "massanya berkurang setelah memantul",
+            "D": "gravitasi lebih kuat saat bolanya naik"
           },
           "answer": "A",
-          "hint": "Usaha W = F × s. Daya P = W / t.",
-          "explanation": "Usaha W = 4.000 N × 6 m = 24.000 Joule. Daya P = 24.000 J / 12 s = 2.000 Watt (2 kW)."
+          "hint": "Energi tidak bisa hilang. Bentuk apa yang bisa terdengar atau terasa hangat?",
+          "explanation": "Energi mekaniknya berkurang karena sebagian menjadi panas dan bunyi. Jumlah seluruh energinya tetap."
         }
       ]
     },
     {
       "id": "konsep-daya-efisiensi",
-      "title": "Daya (P = W/t) dan Efisiensi Mesin",
-      "kind": "latihan",
-      "duration": "2 menit",
+      "title": "Daya dan Efisiensi",
+      "kind": "simulasi",
+      "duration": "17 menit",
+      "ringkas": "Berjalan atau berlari, kamu sampai di lantai yang sama. Ukur apa yang berbeda, lalu nyalakan lampu dengan kincir air.",
+      "pola": "sains",
+      "sampul": "gambar/tangga-kelas.webp",
+      "skrip": "usaha",
+      "soal": [
+        [
+          6,
+          7,
+          19,
+          20
+        ]
+      ],
       "blocks": [
         {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "Sebuah mesin menerima energi 800 J dan menghasilkan usaha berguna 600 J. Berapa efisiensinya?",
-          "steps": [
-            "Efisiensi = (energi berguna keluaran / energi masukan) × 100%.",
-            "η = (600 / 800) × 100%.",
-            "η = 75%."
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Kelasnya di lantai tiga"
+        },
+        {
+          "type": "image",
+          "src": "gambar/tangga-kelas.webp",
+          "alt": "Dua murid menaiki tangga sekolah. Yang di bawah berjalan santai, yang di atas berlari",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Bel masuk berbunyi. Kamu berjalan menaiki tangga. Temanmu, yang beratnya sama denganmu, berlari melewatimu dan tiba di atas dengan napas terengah-engah.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Apa bedanya naik pelan dan naik cepat?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Berjalan atau berlari"
+        },
+        {
+          "type": "tebak",
+          "id": "naik",
+          "question": "<p>Kalian naik ke lantai yang sama. Usaha temanmu untuk menaikkan tubuhnya&nbsp;…</p>",
+          "options": [
+            "lebih besar daripada usahamu",
+            "sama dengan usahamu",
+            "lebih kecil, karena waktunya lebih singkat"
           ],
-          "answer": "75%."
+          "benar": 1,
+          "terbukti": "Berat kalian sama dan tinggi tangganya sama, jadi usahanya sama. Yang berbeda hanya waktunya.",
+          "meleset": "Usahanya sama, karena berat kalian sama dan tinggi tangganya sama. Yang berbeda hanya waktunya."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Naik pelan, naik cepat",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "tangga",
+          "title": "Seberapa besar dayamu?",
+          "caption": "<p>Atur massa, lantai tujuan, dan waktunya, lalu tekan Naik; satu lantai tingginya 3&nbsp;m.</p>",
+          "misi": [
+            {
+              "k": "sama",
+              "t": "Naik ke lantai yang sama dua kali, sekali pelan dan sekali cepat. Bandingkan usahanya"
+            },
+            {
+              "k": "seratus",
+              "t": "Atur supaya dayamu tepat 100&nbsp;W"
+            },
+            {
+              "k": "kuda",
+              "t": "Capai satu tenaga kuda, 746&nbsp;W"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Usaha setiap detik"
+        },
+        {
+          "type": "text",
+          "html": "<p>Badan 45&nbsp;kg beratnya 450&nbsp;N. Untuk naik 6&nbsp;m, usahanya selalu \\(450 \\times 6 = 2.700\\) J. Makin singkat waktunya, makin banyak usaha yang dilakukan <b>setiap detik</b>. Itulah <b>daya</b>.</p>\n<table><thead><tr><th class=\"kanan\">Waktu naik</th><th class=\"kanan\">Usaha</th><th class=\"kanan\">Daya</th></tr></thead><tbody><tr><td class=\"kanan\">30&nbsp;s</td><td class=\"kanan\">2.700&nbsp;J</td><td class=\"kanan\">90&nbsp;W</td></tr><tr><td class=\"kanan\">10&nbsp;s</td><td class=\"kanan\">2.700&nbsp;J</td><td class=\"kanan\">270&nbsp;W</td></tr><tr><td class=\"kanan\">4&nbsp;s</td><td class=\"kanan\">2.700&nbsp;J</td><td class=\"kanan\">675&nbsp;W</td></tr></tbody></table>"
+        },
+        {
+          "type": "callout",
+          "variant": "rumus",
+          "title": "Daya",
+          "html": "\\[P = \\frac{W}{t}\\]\n<p>\\(P\\) daya dalam watt (W), \\(W\\) usaha atau energi dalam joule, dan \\(t\\) waktu dalam sekon. Satu watt berarti satu joule setiap sekon.</p>"
+        },
+        {
+          "type": "text",
+          "html": "<p>Jangan tertukar: \\(W\\) di rumus berarti usaha, sedangkan W di belakang angka berarti watt.</p>"
+        },
+        {
+          "type": "example",
+          "title": "Pompa air",
+          "question": "<p>Pompa menaikkan air seberat 800&nbsp;N ke tandon setinggi 6&nbsp;m dalam 60&nbsp;s. Berapa dayanya?</p>",
+          "steps": [
+            "Usahanya \\(W = 800 \\times 6 = 4.800\\) J.",
+            "Dayanya \\(P = \\dfrac{4.800}{60} = 80\\) W."
+          ],
+          "answer": "80&nbsp;W"
+        },
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "Catatan buku",
+          "html": "<p>Tabel di halaman 104 menulis daya sebagai usaha <b>dikali</b> waktu. Yang benar <b>dibagi</b>, seperti di halaman 81. Kalau dikali, orang yang naik paling lambat malah tampak paling bertenaga.</p>"
+        },
+        {
+          "type": "h",
+          "level": 3,
+          "text": "Dari air ke lampu"
+        },
+        {
+          "type": "text",
+          "html": "<p>Kincir ini menerima energi dari air yang jatuh. Berapa yang sampai ke lampunya?</p>"
+        },
+        {
+          "type": "alat",
+          "nama": "kincir",
+          "title": "Nyalakan lampu dengan air",
+          "caption": "<p>Atur air dan tinggi jatuhnya; setiap lampu memerlukan 10&nbsp;W, dan efisiensi kincirnya angka contoh.</p>",
+          "misi": [
+            {
+              "k": "lampu",
+              "t": "Nyalakan sedikitnya 60 lampu"
+            },
+            {
+              "k": "minyak",
+              "t": "Tambah listriknya tanpa mengubah air dan tinggi jatuhnya"
+            },
+            {
+              "k": "debit",
+              "t": "Jadikan airnya dua kali lipat. Efisiensinya ikut naik?"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Air 20&nbsp;kg yang jatuh 2&nbsp;m membawa \\(20 \\times 10 \\times 2 = 400\\) J setiap detik. Dengan poros berkarat, hanya 160&nbsp;J yang menjadi listrik. Setelah diminyaki, 300&nbsp;J. Sisanya menjadi panas karena gesekan.</p>"
+        },
+        {
+          "type": "callout",
+          "variant": "rumus",
+          "title": "Efisiensi",
+          "html": "\\[\\eta = \\frac{\\text{energi berguna}}{\\text{energi masuk}} \\times 100\\%\\]\n<p>Poros berkarat: \\(\\dfrac{160}{400} \\times 100\\% = 40\\%\\)</p>\n<p>Poros diminyaki: \\(\\dfrac{300}{400} \\times 100\\% = 75\\%\\)</p>"
+        },
+        {
+          "type": "text",
+          "html": "<p>Menambah air menambah listriknya, tetapi energi yang masuk ikut bertambah, jadi efisiensinya tetap. Efisiensi juga tidak mungkin lebih dari 100%, karena energi tidak bisa diciptakan.</p>"
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Turbin kecil",
+              "question": "<p>Setiap detik 30&nbsp;kg air jatuh dari ketinggian 5&nbsp;m ke sebuah turbin. Generatornya menghasilkan 1.050&nbsp;J. Berapa efisiensinya?</p>",
+              "steps": [
+                "<p>Energi yang masuk adalah energi potensial air: \\(30 \\times 10 \\times 5 = 1.500\\) J.</p>",
+                "<p>\\(\\eta = \\dfrac{1.050}{1.500} \\times 100\\% = 70\\%\\).</p>"
+              ]
+            },
+            {
+              "judul": "Motor derek",
+              "question": "<p>Motor derek menerima energi 5.000&nbsp;J dan melakukan usaha 4.500&nbsp;J.</p>",
+              "steps": [
+                "<p>Efisiensinya \\(\\dfrac{4.500}{5.000} \\times 100\\% =\\) [[90]] %.</p>",
+                "<p>Yang menjadi panas \\(5.000 - 4.500 =\\) [[500]] J.</p>"
+              ]
+            },
+            {
+              "judul": "Giliranmu",
+              "question": "<p>Pompa listrik berdaya 250&nbsp;W bekerja selama 10&nbsp;s. Efisiensinya 60%. Berapa usaha bergunanya?</p>",
+              "jawab": "1500",
+              "satuan": "J",
+              "keliru": [
+                {
+                  "jawab": "2500",
+                  "html": "Itu energi yang masuk. Yang berguna hanya 60% dari itu."
+                },
+                {
+                  "jawab": "150",
+                  "html": "Itu usaha berguna setiap detik. Pompanya bekerja 10 detik."
+                }
+              ],
+              "bahas": "Energi yang masuk \\(250 \\times 10 = 2.500\\) J. Yang berguna \\(60\\% \\times 2.500 = 1.500\\) J."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Di dunia nyata",
+          "ikon": "globe",
+          "judul": "Dari kuda sampai meteran listrik"
+        },
+        {
+          "type": "nyata",
+          "items": [
+            {
+              "judul": "Satu tenaga kuda",
+              "ikon": "gir",
+              "html": "<p>James Watt memakai satuan ini supaya para pemilik kuda <a href=\"https://www.purdue.edu/hardware-store-science/wp-content/uploads/2021/06/1.5g-What-Is-A-Horsepower_MUTT-Article.pdf\">mau membeli mesin uapnya</a>. Kuda sungguhan ternyata lebih kuat dari namanya. Sesaat, dayanya bisa mencapai <a href=\"https://www.sciencefocus.com/science/how-much-horsepower-does-a-horse-have\">14,9 tenaga kuda</a>.</p>"
+            },
+            {
+              "judul": "Lampu yang lebih banyak memanaskan",
+              "ikon": "lampu",
+              "html": "<p>Lampu pijar mengubah <a href=\"https://www.energystar.gov/products/light_bulbs/learn-about-led-lighting\">90% energinya menjadi panas</a>. Yang menjadi cahaya hanya sekitar 10%. Karena itu lampu pijar diganti dengan LED.</p>"
+            },
+            {
+              "judul": "Meteran listrik di rumah",
+              "ikon": "petir",
+              "html": "<p>Meteran mencatat energi dalam kWh. <a href=\"https://listrikindonesia.com/detail/19176/memahami-satuan-kwh-dan-fungsinya-dalam-tagihan-listrik\">Satu kWh</a> adalah energi alat 1.000&nbsp;W yang menyala 1 jam: \\(1.000 \\times 3.600 = 3.600.000\\) J.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Dua pompa menaikkan air yang sama banyak ke tandon yang sama. Pompa P selesai dalam 2 menit, pompa Q dalam 4 menit. Yang benar adalah&nbsp;…</p>",
+          "options": {
+            "A": "usahanya sama, daya pompa P dua kali daya pompa Q",
+            "B": "usaha pompa P dua kali usaha pompa Q",
+            "C": "dayanya sama, karena airnya sama banyak",
+            "D": "daya pompa Q lebih besar, karena bekerja lebih lama"
+          },
+          "answer": "A",
+          "hint": "Bandingkan dulu usahanya, baru dibagi waktunya.",
+          "explanation": "Berat air dan tingginya sama, jadi usahanya sama. Waktu pompa P setengahnya, jadi dayanya dua kali."
+        },
+        {
+          "type": "check",
+          "question": "<p>Lampu 12&nbsp;W menyala selama 5 menit. Energi listrik yang dipakainya&nbsp;…</p>",
+          "options": {
+            "A": "2,4&nbsp;J",
+            "B": "60&nbsp;J",
+            "C": "3.600&nbsp;J",
+            "D": "17&nbsp;J"
+          },
+          "answer": "C",
+          "hint": "Watt berarti joule setiap sekon. Ada berapa sekon dalam 5 menit?",
+          "explanation": "5 menit sama dengan 300&nbsp;s, jadi energinya \\(12 \\times 300 = 3.600\\) J. Jawaban 60&nbsp;J didapat kalau menitnya belum diubah menjadi sekon."
+        },
+        {
+          "type": "check",
+          "question": "<p>Seseorang mengaku membuat mesin yang menerima 500&nbsp;J dan menghasilkan usaha 600&nbsp;J. Pengakuan itu&nbsp;…</p>",
+          "options": {
+            "A": "masuk akal kalau mesinnya diminyaki",
+            "B": "masuk akal kalau mesinnya bekerja cepat",
+            "C": "tidak mungkin, karena hasilnya melebihi energi yang masuk",
+            "D": "tidak mungkin, karena efisiensi mesin selalu tepat 100%"
+          },
+          "answer": "C",
+          "hint": "Dari mana 100&nbsp;J tambahannya?",
+          "explanation": "Energi tidak bisa diciptakan. Minyak hanya mengurangi yang terbuang, jadi hasilnya paling banyak 500&nbsp;J."
         }
       ]
     },
     {
       "id": "prinsip-pesawat-sederhana",
-      "title": "Prinsip Kerja Pesawat Sederhana dan Keuntungan Mekanis (KM)",
+      "title": "Pesawat Sederhana",
       "kind": "simulasi",
-      "duration": "6 menit",
+      "duration": "11 menit",
+      "ringkas": "Alat bisa membuat gayamu jauh lebih kecil. Cari tahu apa yang diminta sebagai gantinya.",
+      "pola": "sains",
+      "sampul": "gambar/naik-bak.webp",
+      "skrip": "pesawat",
       "blocks": [
         {
-          "type": "text",
-          "html": "<p><b>Prinsip Kerja Pesawat Sederhana dan Keuntungan Mekanis (KM)</b>: Tujuan pesawat sederhana: melipatgandakan gaya atau mengubah arah gaya tanpa mengurangi total usaha yang dilakukan.</p>"
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Motor mogok harus naik ke bak"
+        },
+        {
+          "type": "image",
+          "src": "gambar/naik-bak.webp",
+          "alt": "Dua orang di bengkel hendak menaikkan motor merah ke bak pikap putih yang sudah dibuka",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
         },
         {
           "type": "text",
-          "html": "<p>Dalam sains, <b>usaha</b> dilakukan jika gaya menyebabkan benda berpindah searah gaya. Mendorong tembok sekuat tenaga tanpa tembok bergeser berarti usahanya nol, walaupun kita lelah.</p>"
+          "html": "<p>Motor ini beratnya 1.000&nbsp;N, dan bak pikapnya setinggi 1&nbsp;m. Satu orang tidak sanggup mengangkatnya. Dengan alat yang tepat, satu orang saja cukup.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Gayanya bisa dibuat jauh lebih kecil. Apa gantinya?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Menarik tali"
+        },
+        {
+          "type": "tebak",
+          "id": "tali",
+          "question": "<p>Dengan susunan katrol, motor 1.000&nbsp;N cukup ditarik dengan gaya 100&nbsp;N. Supaya motornya naik 1&nbsp;m, talinya harus ditarik sepanjang&nbsp;…</p>",
+          "options": [
+            "10&nbsp;cm",
+            "1&nbsp;m",
+            "10&nbsp;m"
+          ],
+          "benar": 2,
+          "terbukti": "Gayanya sepersepuluh, jadi jaraknya sepuluh kali. Usahanya tetap 1.000&nbsp;J.",
+          "meleset": "Jawabannya 10&nbsp;m. Gayanya sepersepuluh, jadi jaraknya sepuluh kali. Usahanya tetap 1.000&nbsp;J."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Mesin di dalam kotak",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "tukar",
+          "title": "Naikkan karung ke rak",
+          "caption": "<p>Atur gaya dan panjang tarikanmu, lalu tekan Tarik; karungnya 500&nbsp;N dan raknya setinggi 1&nbsp;m.</p>",
+          "misi": [
+            {
+              "k": "rak",
+              "t": "Naikkan karung sampai ke rak dengan gaya 100&nbsp;N atau kurang"
+            },
+            {
+              "k": "kurang",
+              "t": "Beri usaha kurang dari 500&nbsp;J. Sampai ke rak atau tidak?"
+            },
+            {
+              "k": "gesek",
+              "t": "Nyalakan gesekan, lalu naikkan karung sampai ke rak"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Untung gaya, rugi jarak"
         },
         {
           "type": "text",
-          "html": "<p><b>Pesawat sederhana</b> adalah alat yang memudahkan pekerjaan dengan memperkecil gaya, mengubah arah gaya, atau memperbesar jarak/kecepatan. Pesawat sederhana tidak mengurangi usaha; gaya yang kecil dibayar dengan jarak yang lebih jauh.</p>"
-        },
-        {
-          "type": "text",
-          "html": "<p class=\"muted\"><small>Materi bab ini disusun berdasarkan Buku Siswa <i>Ilmu Pengetahuan Alam untuk SMP Kelas VIII</i> (Kemendikbudristek), Bab III Memanfaatkan Usaha, Energi, dan Pesawat Sederhana.</small></p>"
+          "html": "<p>Ada banyak cara menaikkan karung tadi. Semuanya memerlukan usaha yang sama.</p>\n<table><thead><tr><th class=\"kanan\">Gayamu</th><th class=\"kanan\">Panjang tarikan</th><th class=\"kanan\">Usahamu</th></tr></thead><tbody><tr><td class=\"kanan\">500&nbsp;N</td><td class=\"kanan\">1&nbsp;m</td><td class=\"kanan\">500&nbsp;J</td></tr><tr><td class=\"kanan\">250&nbsp;N</td><td class=\"kanan\">2&nbsp;m</td><td class=\"kanan\">500&nbsp;J</td></tr><tr><td class=\"kanan\">100&nbsp;N</td><td class=\"kanan\">5&nbsp;m</td><td class=\"kanan\">500&nbsp;J</td></tr><tr><td class=\"kanan\">50&nbsp;N</td><td class=\"kanan\">10&nbsp;m</td><td class=\"kanan\">500&nbsp;J</td></tr></tbody></table>\n<p>Mirip mencicil 500 ribu: dua kali 250 ribu, atau lima kali 100 ribu. Gayamu boleh kecil, asalkan tarikannya panjang. Alat <a href=\"https://openstax.org/books/college-physics-2e/pages/9-5-simple-machines\">tidak pernah menghasilkan usaha yang lebih besar</a> daripada usaha yang kamu berikan.</p>"
         },
         {
           "type": "callout",
-          "variant": "info",
-          "title": "Konsep Esensial",
-          "html": "<p>Tujuan pesawat sederhana: melipatgandakan gaya atau mengubah arah gaya tanpa mengurangi total usaha yang dilakukan.</p>"
-        },
-        {
-          "type": "sim",
-          "src": "sim/pesawat-sederhana.html",
+          "variant": "definisi",
           "title": "Pesawat sederhana",
-          "height": 480,
-          "caption": "Pada tuas, geser lengan kuasa: bagaimana gaya yang diperlukan berubah? Bandingkan juga katrol bebas dan majemuk, serta bidang miring yang landai dan curam."
+          "html": "<p>Bukan pesawat terbang, melainkan alat yang mengubah besar atau arah gaya supaya pekerjaan terasa lebih mudah. Gaya yang kamu berikan disebut <b>kuasa</b>. Yang dilawan, misalnya berat karung, disebut <b>beban</b>.</p>"
         },
         {
-          "type": "check",
-          "question": "Pernyataan yang benar tentang pesawat sederhana adalah ....",
-          "options": {
-            "A": "pesawat sederhana mengurangi usaha yang diperlukan",
-            "B": "pesawat sederhana memperkecil gaya, tetapi jarak yang ditempuh lebih jauh",
-            "C": "katrol tetap memperkecil gaya menjadi setengahnya",
-            "D": "bidang miring yang curam membutuhkan gaya lebih kecil"
-          },
-          "answer": "B",
-          "hint": "Ingat F × s = w × h.",
-          "explanation": "Usaha tetap; gaya kecil diimbangi jarak lebih jauh. Katrol tetap KM = 1; bidang landai gayanya lebih kecil."
+          "type": "callout",
+          "variant": "rumus",
+          "title": "Keuntungan mekanis",
+          "html": "\\[KM = \\frac{w}{F}\\]\n<p>\\(w\\) berat beban dan \\(F\\) gaya kuasa. \\(KM\\) tidak punya satuan. Kalau gesekannya diabaikan, usaha kuasa sama dengan usaha pada beban:</p>\n\\[F \\times s = w \\times h\\]\n<p>\\(s\\) jarak yang ditempuh kuasa dan \\(h\\) kenaikan beban.</p>"
+        },
+        {
+          "type": "text",
+          "html": "<p>Kalau karung 500&nbsp;N naik dengan gaya 100&nbsp;N, \\(KM = \\dfrac{500}{100} = 5\\). Gayamu seperlima, tarikanmu lima kali lebih panjang.</p>\n<p>Kalau ada gesekan, kamu harus memberi lebih. Usahamu 625&nbsp;J, tetapi karungnya hanya menerima 500&nbsp;J. Yang 125&nbsp;J menjadi panas.</p>"
         },
         {
           "type": "example",
-          "title": "Contoh Terpandu: Pemecahan Masalah Prinsip Kerja Pesawat Sederhana dan",
-          "question": "<p>Diberikan permasalahan terkait konsep Prinsip Kerja Pesawat Sederhana dan Keuntungan Mekanis (KM). Bagaimanakah langkah analisis yang sistematis dan benar untuk memecahkan persoalan ini?</p>",
+          "title": "Dongkrak mobil",
+          "question": "<p>Dongkrak menahan mobil dengan gaya 4.000&nbsp;N, dan engkolnya cukup diputar dengan gaya 50&nbsp;N. Berapa jauh tanganmu bergerak supaya mobilnya naik 0,1&nbsp;m? Gesekannya diabaikan.</p>",
           "steps": [
-            "Langkah 1 (Identifikasi Informasi): Tuliskan seluruh besaran atau variabel yang diketahui dari soal dan tetapkan target yang dicari.",
-            "Langkah 2 (Pilih Prinsip / Rumus Kunci): Gunakan persamaan Formulasi Usaha dan Hukum Kekekalan Energi Mekanik yang menghubungkan variabel-variabel tersebut.",
-            "Langkah 3 (Substitusi dan Komputasi): Masukkan nilai-nilai numerik ke dalam persamaan dan lakukan perhitungan aljabar secara cermat.",
-            "Langkah 4 (Evaluasi Fisis / Matematis): Verifikasi kebenaran satuan dan pastikan hasil akhir masuk akal secara logika nalar."
+            "\\(KM = \\dfrac{4.000}{50} = 80\\).",
+            "Usaha untuk menaikkan mobil \\(= 4.000 \\times 0{,}1 = 400\\) J.",
+            "\\(s = \\dfrac{400}{50} = 8\\) m."
           ],
-          "answer": "Dengan menerapkan prinsip dasar Definisi Konseptual: Usaha, Energi Kinetik & Energi Potensial, solusi diperoleh secara terstruktur dan tepat."
+          "answer": "8&nbsp;m, hanya untuk naik 10&nbsp;cm"
+        },
+        {
+          "type": "h",
+          "level": 3,
+          "text": "Enam alat, satu aturan"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 260\" role=\"img\" aria-label=\"Enam pesawat sederhana: tuas berupa linggis yang mengungkit peti, bidang miring, baji berupa kapak, sekrup, katrol, dan roda berporos\"><text x=\"60\" y=\"125\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\" fill=\"var(--ink)\">Tuas</text><text x=\"180\" y=\"125\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\" fill=\"var(--ink)\">Bidang miring</text><text x=\"300\" y=\"125\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\" fill=\"var(--ink)\">Baji</text><text x=\"60\" y=\"255\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\" fill=\"var(--ink)\">Sekrup</text><text x=\"180\" y=\"255\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\" fill=\"var(--ink)\">Katrol</text><text x=\"300\" y=\"255\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\" fill=\"var(--ink)\">Roda berporos</text></svg>",
+          "src": "gambar/enam-pesawat.webp",
+          "ukuran": [
+            720,
+            520
+          ],
+          "caption": "Bukumu menyebut empat jenis, karena baji dan sekrup termasuk bidang miring."
+        },
+        {
+          "type": "text",
+          "html": "<p>Ada juga alat yang KM-nya kurang dari 1. Gayamu malah harus lebih besar daripada bebannya. Kenapa alat seperti itu tetap dipakai? Jawabannya ada di pelajaran <a href=\"bab.html?bab=Kelas8%2FIPA%2F03%20Usaha%2C%20Energi%2C%20dan%20Pesawat%20Sederhana&amp;p=tuas-pengungkit\">Tuas</a>.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Di dunia nyata",
+          "ikon": "globe",
+          "judul": "Tanpa mesin, tetap terangkat"
+        },
+        {
+          "type": "nyata",
+          "items": [
+            {
+              "judul": "Kerekan rantai di bengkel",
+              "ikon": "rantai",
+              "html": "<p>Satu orang bisa mengangkat beban <a href=\"https://www.thecrosbygroup.com/wp-content/uploads/catalog/2022/en/84.pdf\">sekitar 9 ton</a> dengan tarikan sekuat mengangkat benda 41&nbsp;kg. Gantinya, supaya beban itu naik 1&nbsp;m, rantainya harus ditarik 372&nbsp;m.</p>"
+            },
+            {
+              "judul": "Tanjakan di tambang batu kuno",
+              "ikon": "segitiga-siku",
+              "html": "<p>Di tambang batu Hatnub, Mesir, ditemukan <a href=\"https://news.liverpool.ac.uk/?p=79973\">tanjakan curam dengan bekas lubang tiang</a> di kedua sisinya. Umurnya mungkin sekitar 4.500 tahun. Batu besar ditarik naik di atas kereta luncur, dan talinya dikaitkan ke tiang supaya tarikannya lebih ringan.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Sebuah alat membuat gaya angkatmu tinggal seperlima. Gesekannya diabaikan. Supaya beban naik 40&nbsp;cm, tanganmu harus bergerak&nbsp;…</p>",
+          "options": {
+            "A": "8&nbsp;cm",
+            "B": "2&nbsp;m",
+            "C": "40&nbsp;cm",
+            "D": "5&nbsp;m"
+          },
+          "answer": "B",
+          "hint": "Gayanya menjadi seperlima. Jaraknya menjadi berapa kali?",
+          "explanation": "Gaya seperlima dibayar dengan jarak lima kali: \\(5 \\times 40 = 200\\) cm, yaitu 2&nbsp;m."
+        },
+        {
+          "type": "check",
+          "question": "<p>Sebuah iklan menulis: \"Dengan alat ini, gayamu tinggal setengah dan jarak tarikanmu juga tinggal setengah.\" Iklan itu&nbsp;…</p>",
+          "options": {
+            "A": "benar, asalkan gesekannya sangat kecil",
+            "B": "salah, karena usaha yang keluar melebihi yang masuk",
+            "C": "benar, karena itulah guna pesawat sederhana",
+            "D": "salah, karena alat tidak bisa memperkecil gaya"
+          },
+          "answer": "B",
+          "hint": "Hitung usahanya: setengah gaya dikali setengah jarak.",
+          "explanation": "Setengah gaya dikali setengah jarak hanya seperempat usaha. Usaha sekecil itu tidak cukup untuk menaikkan bebannya, dan alat tidak bisa menambah kekurangannya."
+        },
+        {
+          "type": "check",
+          "question": "<p>Kamu memakai alat untuk menaikkan peti 400&nbsp;N setinggi 1&nbsp;m, dan usahamu 500&nbsp;J. Apa yang terjadi pada selisihnya?</p>",
+          "options": {
+            "A": "100&nbsp;J tersimpan di dalam peti",
+            "B": "100&nbsp;J musnah",
+            "C": "100&nbsp;J menjadi panas karena gesekan",
+            "D": "Tidak ada selisih, karena petinya memerlukan 500&nbsp;J"
+          },
+          "answer": "C",
+          "hint": "Berapa usaha yang diperlukan petinya?",
+          "explanation": "Petinya hanya memerlukan \\(400 \\times 1 = 400\\) J. Yang 100&nbsp;J melawan gesekan di dalam alat dan menjadi panas."
         }
       ]
     },
     {
       "id": "tuas-pengungkit",
-      "title": "Tuas / Pengungkit: Jenis I, II, dan III",
-      "kind": "latihan",
-      "duration": "3 menit",
+      "title": "Tuas",
+      "kind": "simulasi",
+      "duration": "16 menit",
+      "ringkas": "Sebatang kayu dan satu ganjalan bisa mengangkat batu yang lebih berat darimu. Cari letak ganjalan yang tepat.",
+      "pola": "sains",
+      "sampul": "gambar/batu-kebun.webp",
+      "skrip": "pesawat",
+      "soal": [
+        [
+          10,
+          14,
+          17,
+          18
+        ]
+      ],
       "blocks": [
         {
-          "type": "image",
-          "src": "gambar/jenis-tuas.svg",
-          "alt": "Tiga jenis tuas berdasarkan letak titik tumpu, beban, dan kuasa",
-          "width": 600,
-          "caption": "Jenis tuas ditentukan oleh komponen yang berada di tengah."
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Batu di tengah kebun"
         },
         {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Linggis 1,5 m dipakai mengungkit batu 600 N. Titik tumpu 0,3 m dari batu. Berapa gaya yang diperlukan?</p>",
-          "steps": [
-            "lb = 0,3 m, lk = 1,5 − 0,3 = 1,2 m.",
-            "F = 600 × 0,3/1,2 = 150 N; KM = 4."
+          "type": "image",
+          "src": "gambar/batu-kebun.webp",
+          "alt": "Seorang petani bercaping dan seorang anak berdiri di dekat batu besar di kebun sayur. Di tanah ada sebatang kayu panjang dan sebuah batu kecil",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Batu ini beratnya 900&nbsp;N, kira-kira seberat dua anak seusiamu. Yang ada di kebun hanya sebatang kayu panjang dan sebuah batu kecil untuk ganjalan.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Di mana ganjalannya ditaruh supaya batunya paling mudah terangkat?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Ikan di ujung joran"
+        },
+        {
+          "type": "tebak",
+          "id": "joran",
+          "question": "<p>Ikan 10&nbsp;N tergantung di ujung joran sepanjang 2&nbsp;m. Satu tanganmu menahan pangkal joran. Tangan yang lain menarik joran ke atas, 40&nbsp;cm dari pangkal. Berat jorannya diabaikan. Gaya tarik tangan itu&nbsp;…</p>",
+          "options": [
+            "50&nbsp;N",
+            "10&nbsp;N",
+            "2&nbsp;N"
           ],
-          "answer": "150 N"
+          "benar": 0,
+          "terbukti": "Lima kali berat ikannya! Tuas tidak selalu meringankan. Gantinya, ujung joran bergerak lima kali lebih jauh daripada tanganmu.",
+          "meleset": "Jawabannya 50&nbsp;N, lima kali berat ikannya. Tuas tidak selalu meringankan. Gantinya, ujung joran bergerak lima kali lebih jauh daripada tanganmu."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Geser tiga titiknya",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "tuas",
+          "title": "Tumpu, beban, kuasa",
+          "caption": "<p>Seret titik tumpu (T), beban (B), dan tangan yang memberi kuasa (K), lalu tekan Angkat.</p>",
+          "misi": [
+            {
+              "k": "ringan",
+              "t": "Angkat beban 900&nbsp;N dengan gaya 150&nbsp;N atau kurang"
+            },
+            {
+              "k": "dua",
+              "t": "Buat tuas dengan beban di tengah yang gayanya sepertiga bebannya"
+            },
+            {
+              "k": "tiga",
+              "t": "Buat tuas yang gayanya lima kali bebannya"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Dua lengan, tiga jenis"
+        },
+        {
+          "type": "text",
+          "html": "<p>Jarak beban ke titik tumpu disebut <b>lengan beban</b>. Jarak kuasa ke titik tumpu disebut <b>lengan kuasa</b>.</p>\n<p>Saat kedua lengannya sama panjang, gayamu 900&nbsp;N, sama dengan berat batunya. Geser ganjalannya ke dekat batu. Dengan lengan beban 0,2&nbsp;m dan lengan kuasa 1,8&nbsp;m, gayamu tinggal 100&nbsp;N.</p>"
+        },
+        {
+          "type": "callout",
+          "variant": "rumus",
+          "title": "Tuas",
+          "html": "\\[w \\times l_b = F \\times l_k\\]\n<p>\\(w\\) berat beban, \\(l_b\\) lengan beban, \\(F\\) gaya kuasa, dan \\(l_k\\) lengan kuasa. Jadi keuntungan mekanisnya</p>\n\\[KM = \\frac{w}{F} = \\frac{l_k}{l_b}\\]"
+        },
+        {
+          "type": "text",
+          "html": "<p>Jadi, taruh ganjalannya sedekat mungkin dengan batu. Gantinya, tanganmu harus bergerak 36&nbsp;cm supaya batunya naik 4&nbsp;cm.</p>"
+        },
+        {
+          "type": "h",
+          "level": 3,
+          "text": "Yang di tengah menentukan jenisnya"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 330\" role=\"img\" aria-label=\"Tiga jenis tuas. Gunting, jenis pertama: titik tumpu di antara beban dan kuasa. Gerobak pasir, jenis kedua: beban di antara titik tumpu dan kuasa. Sekop, jenis ketiga: kuasa di antara titik tumpu dan beban\"><circle cx=\"62\" cy=\"56\" r=\"10\" fill=\"var(--w-j)\" stroke=\"var(--surface)\" stroke-width=\"2.4\"/><text x=\"62\" y=\"61\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"var(--surface)\">B</text><circle cx=\"204\" cy=\"31\" r=\"10\" fill=\"var(--w-d)\" stroke=\"var(--surface)\" stroke-width=\"2.4\"/><text x=\"204\" y=\"36\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"var(--surface)\">K</text><circle cx=\"122\" cy=\"56\" r=\"10\" fill=\"var(--ink)\" stroke=\"var(--surface)\" stroke-width=\"2.4\"/><text x=\"122\" y=\"61\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"var(--surface)\">T</text><text x=\"244\" y=\"50\" text-anchor=\"start\" font-size=\"15\" font-weight=\"800\" fill=\"var(--ink)\">Jenis pertama</text><text x=\"244\" y=\"68\" text-anchor=\"start\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">tumpu di tengah</text><circle cx=\"112\" cy=\"146\" r=\"10\" fill=\"var(--w-j)\" stroke=\"var(--surface)\" stroke-width=\"2.4\"/><text x=\"112\" y=\"151\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"var(--surface)\">B</text><circle cx=\"221\" cy=\"154\" r=\"10\" fill=\"var(--w-d)\" stroke=\"var(--surface)\" stroke-width=\"2.4\"/><text x=\"221\" y=\"159\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"var(--surface)\">K</text><circle cx=\"46\" cy=\"190\" r=\"10\" fill=\"var(--ink)\" stroke=\"var(--surface)\" stroke-width=\"2.4\"/><text x=\"46\" y=\"195\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"var(--surface)\">T</text><text x=\"244\" y=\"174\" text-anchor=\"start\" font-size=\"15\" font-weight=\"800\" fill=\"var(--ink)\">Jenis kedua</text><text x=\"244\" y=\"192\" text-anchor=\"start\" font-size=\"14\" font-weight=\"700\" fill=\"var(--w-j)\">beban di tengah</text><circle cx=\"48\" cy=\"300\" r=\"10\" fill=\"var(--w-j)\" stroke=\"var(--surface)\" stroke-width=\"2.4\"/><text x=\"48\" y=\"305\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"var(--surface)\">B</text><circle cx=\"134\" cy=\"281\" r=\"10\" fill=\"var(--w-d)\" stroke=\"var(--surface)\" stroke-width=\"2.4\"/><text x=\"134\" y=\"286\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"var(--surface)\">K</text><circle cx=\"200\" cy=\"257\" r=\"10\" fill=\"var(--ink)\" stroke=\"var(--surface)\" stroke-width=\"2.4\"/><text x=\"200\" y=\"262\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"var(--surface)\">T</text><text x=\"244\" y=\"270\" text-anchor=\"start\" font-size=\"15\" font-weight=\"800\" fill=\"var(--ink)\">Jenis ketiga</text><text x=\"244\" y=\"288\" text-anchor=\"start\" font-size=\"14\" font-weight=\"700\" fill=\"var(--w-d)\">kuasa di tengah</text></svg>",
+          "src": "gambar/tiga-jenis.webp",
+          "ukuran": [
+            720,
+            660
+          ],
+          "caption": "T titik tumpu, B beban, K kuasa. Cara mengingatnya: jenis 1, 2, 3 berarti tumpu, beban, kuasa di tengah."
+        },
+        {
+          "type": "alat",
+          "nama": "golong",
+          "title": "Mana yang di tengah?",
+          "caption": "<p>Ketuk titik tumpunya dulu, lalu pilih apa yang ada di tengah.</p>",
+          "misi": [
+            {
+              "k": "satu",
+              "t": "Kumpulkan tiga tuas jenis pertama"
+            },
+            {
+              "k": "dua",
+              "t": "Kumpulkan tiga tuas jenis kedua"
+            },
+            {
+              "k": "tiga",
+              "t": "Kumpulkan tiga tuas jenis ketiga"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<table><thead><tr><th>Jenis</th><th>Lengan yang lebih panjang</th><th>KM</th></tr></thead><tbody><tr><td>Pertama</td><td>bisa kuasa, bisa beban</td><td>bisa lebih, bisa kurang dari 1</td></tr><tr><td>Kedua</td><td>selalu kuasa</td><td>lebih dari 1</td></tr><tr><td>Ketiga</td><td>selalu beban</td><td>kurang dari 1</td></tr></tbody></table>\n<p>Di tuas jenis ketiga, kuasa berada di antara tumpu dan beban. Jadi lengan kuasanya selalu lebih pendek, dan gayamu selalu lebih besar daripada bebannya. Untungnya, ujung alatnya bergerak lebih jauh dan lebih cepat daripada tanganmu.</p>"
+        },
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "Catatan buku",
+          "html": "<p>Halaman 98 menulis bahwa makin jauh beban dari titik tumpu, makin kecil usahanya. Yang benar, gaya kuasanya makin <b>besar</b>. Usaha untuk menaikkan bebannya tetap sama.</p>"
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Tutup bak kontrol",
+              "question": "<p>Tutup bak kontrol 560&nbsp;N dicungkil dengan batang besi. Lengan bebannya 0,2&nbsp;m dan lengan kuasanya 1,6&nbsp;m. Berapa gayanya?</p>",
+              "steps": [
+                "<p>\\(560 \\times 0{,}2 = F \\times 1{,}6\\).</p>",
+                "<p>\\(F = \\dfrac{112}{1{,}6} = 70\\) N.</p>",
+                "<p>\\(KM = \\dfrac{1{,}6}{0{,}2} = 8\\).</p>"
+              ]
+            },
+            {
+              "judul": "Jungkat-jungkit",
+              "question": "<p>Anak 300&nbsp;N duduk 2&nbsp;m dari titik tumpu. Di mana anak 400&nbsp;N harus duduk supaya seimbang?</p>",
+              "steps": [
+                "<p>\\(300 \\times 2 =\\) [[600]].</p>",
+                "<p>Jaraknya dari titik tumpu \\(= \\dfrac{600}{400} =\\) [[1,5]] m.</p>"
+              ]
+            },
+            {
+              "judul": "Giliranmu",
+              "question": "<p>Muatan gerobak satu roda 490&nbsp;N berada 0,4&nbsp;m dari poros roda. Gagangnya 1,4&nbsp;m dari poros roda. Berapa gaya untuk mengangkat gagangnya?</p>",
+              "jawab": "140",
+              "satuan": "N",
+              "keliru": [
+                {
+                  "jawab": "196",
+                  "html": "Lengan kuasa diukur dari poros roda ke gagang, bukan dari muatan ke gagang."
+                },
+                {
+                  "jawab": "1715",
+                  "html": "Lengannya terbalik. Di gerobak, gayamu selalu lebih kecil daripada bebannya."
+                }
+              ],
+              "bahas": "\\(F = \\dfrac{490 \\times 0{,}4}{1{,}4} = 140\\) N."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Di dunia nyata",
+          "ikon": "globe",
+          "judul": "Lengan pendek, lengan panjang"
+        },
+        {
+          "type": "nyata",
+          "items": [
+            {
+              "judul": "Dacin di posyandu",
+              "ikon": "timbangan",
+              "html": "<p>Dacin adalah timbangan batang untuk balita. Balitanya digantung di <a href=\"https://www.halodoc.com/artikel/mengenal-fungsi-dacin-timbangan-tradisional-di-posyandu\">lengan yang pendek</a>. Di lengan yang panjang, bandul kecil digeser sampai batangnya seimbang. Makin berat balitanya, makin jauh bandulnya.</p>"
+            },
+            {
+              "judul": "Smes bulu tangkis",
+              "ikon": "spidometer",
+              "html": "<p>Raket bekerja seperti tuas jenis ketiga: rugi gaya, untung kecepatan. Dalam <a href=\"https://oars.uos.ac.uk/1188/1/applsci-10-01248.pdf\">penelitian pada 18 pemain</a>, pergelangan tangannya bergerak sekitar 14&nbsp;m/s, dan kepala raketnya 56&nbsp;m/s, empat kali lebih cepat.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Alat berikut yang termasuk tuas jenis kedua adalah ....",
+          "question": "<p>Batu diungkit dengan batang kayu. Ganjalannya digeser mendekati batu, dan tanganmu tetap di ujung batang. Gaya yang kamu perlukan&nbsp;…</p>",
           "options": {
-            "A": "gunting",
-            "B": "sekop",
-            "C": "pinset",
-            "D": "gerobak satu roda"
+            "A": "lebih besar, karena lengan bebannya memendek",
+            "B": "tetap, karena berat batunya tetap",
+            "C": "lebih besar, karena batangnya lebih miring",
+            "D": "lebih kecil, karena lengan bebannya memendek"
           },
           "answer": "D",
-          "hint": "Beban berada di tengah.",
-          "explanation": "Pada gerobak satu roda, roda adalah titik tumpu, beban di tengah, kuasa di pegangan."
+          "hint": "Lengan mana yang memendek, dan lengan mana yang memanjang?",
+          "explanation": "Lengan bebannya memendek dan lengan kuasanya memanjang, jadi keuntungan mekanisnya naik. Tanganmu harus bergerak lebih jauh."
+        },
+        {
+          "type": "check",
+          "question": "<p>Pemeras jeruk nipis punya engsel di ujungnya. Jeruknya ditaruh di dekat engsel, lalu ujung gagangnya ditekan. Pemeras ini termasuk&nbsp;…</p>",
+          "options": {
+            "A": "tuas jenis kedua, karena bebannya di tengah",
+            "B": "tuas jenis pertama, karena punya engsel",
+            "C": "tuas jenis ketiga, karena ditekan tangan",
+            "D": "bukan tuas, karena gagangnya ada dua"
+          },
+          "answer": "A",
+          "hint": "Urutkan dari ujung ke ujung: engsel, jeruk, tangan. Mana yang di tengah?",
+          "explanation": "Engselnya titik tumpu, jeruknya beban, dan tanganmu kuasa. Bebannya di tengah, jadi gaya di jeruk lebih besar daripada gaya tanganmu."
+        },
+        {
+          "type": "check",
+          "question": "<p>Saat menyapu, tangan atas diam dan tangan bawah mengayun. Akibatnya&nbsp;…</p>",
+          "options": {
+            "A": "gaya di ujung sapu lebih besar daripada gaya tangan bawah",
+            "B": "ujung sapu bergerak lebih jauh daripada tangan bawah",
+            "C": "keuntungan mekanisnya lebih dari 1",
+            "D": "tanganmu tidak melakukan usaha"
+          },
+          "answer": "B",
+          "hint": "Tangan atas menjadi titik tumpu. Di mana letak tangan bawah?",
+          "explanation": "Kuasa ada di antara tumpu dan beban, jadi sapu termasuk jenis ketiga. Gayanya rugi, tetapi ujung sapunya menyapu daerah yang lebih lebar."
         }
       ]
     },
     {
       "id": "bidang-miring-sekrup",
       "title": "Bidang Miring, Baji, dan Sekrup",
-      "kind": "artikel",
-      "duration": "2 menit",
-      "blocks": []
+      "kind": "simulasi",
+      "duration": "15 menit",
+      "ringkas": "Jalan ke puncak dibuat berkelok dan jadi jauh lebih panjang. Dorong sebuah peti di papan miring untuk tahu alasannya.",
+      "pola": "sains",
+      "sampul": "gambar/jalan-berkelok.webp",
+      "skrip": "pesawat",
+      "soal": [
+        [
+          5,
+          11
+        ]
+      ],
+      "blocks": [
+        {
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Jalan ke puncak"
+        },
+        {
+          "type": "image",
+          "src": "gambar/jalan-berkelok.webp",
+          "alt": "Jalan aspal berkelok-kelok menaiki bukit hijau sampai ke menara pandang. Sebuah mobil merah dan bus kuning sedang naik",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Dari kaki bukit, menara di puncak itu terlihat dekat. Jalannya malah berkelok-kelok, beberapa kali lebih panjang daripada garis lurus ke sana.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Kenapa jalannya tidak dibuat lurus saja ke puncak?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Ulir yang diluruskan"
+        },
+        {
+          "type": "tebak",
+          "id": "baut",
+          "question": "<p>Sebuah baut kecil berulir sepanjang 4&nbsp;cm. Kalau garis ulirnya dibuka dan diluruskan, panjangnya sekitar&nbsp;…</p>",
+          "options": [
+            "12&nbsp;cm",
+            "67&nbsp;cm",
+            "2&nbsp;m"
+          ],
+          "benar": 1,
+          "terbukti": "Ulirnya melilit 40 kali, dan satu lilitan panjangnya hampir 1,7&nbsp;cm. Garis ulir ternyata jalan miring yang sangat panjang, tetapi digulung rapi.",
+          "meleset": "Jawabannya 67&nbsp;cm. Ulirnya melilit 40 kali, dan satu lilitan panjangnya hampir 1,7&nbsp;cm. Garis ulir ternyata jalan miring yang sangat panjang, tetapi digulung rapi."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Papan pendek, papan panjang",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "papan",
+          "title": "Naikkan peti ke panggung",
+          "caption": "<p>Atur tinggi panggung, panjang papan, dan berat petinya, lalu tekan Dorong.</p>",
+          "misi": [
+            {
+              "k": "ringan",
+              "t": "Naikkan peti 900&nbsp;N ke panggung 1&nbsp;m dengan gaya 180&nbsp;N atau kurang"
+            },
+            {
+              "k": "sama",
+              "t": "Naikkan peti yang sama lewat papan 2&nbsp;m dan papan 6&nbsp;m. Bandingkan usahanya"
+            },
+            {
+              "k": "gesek",
+              "t": "Nyalakan gesekan. Ke mana kelebihan usahanya pergi?"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Jalan yang landai lebih ringan"
+        },
+        {
+          "type": "text",
+          "html": "<p>Untuk menaikkan peti 600&nbsp;N ke panggung 1&nbsp;m, inilah pilihanmu:</p>\n<table><thead><tr><th class=\"kanan\">Papan</th><th class=\"kanan\">Gaya dorong</th><th class=\"kanan\">Usahamu</th></tr></thead><tbody><tr><td class=\"kanan\">2&nbsp;m</td><td class=\"kanan\">300&nbsp;N</td><td class=\"kanan\">600&nbsp;J</td></tr><tr><td class=\"kanan\">4&nbsp;m</td><td class=\"kanan\">150&nbsp;N</td><td class=\"kanan\">600&nbsp;J</td></tr><tr><td class=\"kanan\">6&nbsp;m</td><td class=\"kanan\">100&nbsp;N</td><td class=\"kanan\">600&nbsp;J</td></tr></tbody></table>\n<p>Papan yang tiga kali lebih panjang membuat gayamu tinggal sepertiga. Jalan ke puncak juga begitu: karena berkelok, jalannya panjang tetapi landai, dan mesin mobil tidak perlu gaya yang besar.</p>"
+        },
+        {
+          "type": "callout",
+          "variant": "rumus",
+          "title": "Bidang miring",
+          "html": "\\[F \\times s = w \\times h\\]\n<p>\\(s\\) panjang bidang miring, \\(h\\) tingginya, dan gesekannya diabaikan. Jadi keuntungan mekanisnya</p>\n\\[KM = \\frac{w}{F} = \\frac{s}{h}\\]"
+        },
+        {
+          "type": "text",
+          "html": "<p>Kalau ada gesekan, papan 2&nbsp;m tadi meminta 400&nbsp;N. Usahamu 800&nbsp;J, petinya hanya menerima 600&nbsp;J, dan yang 200&nbsp;J menjadi panas.</p>"
+        },
+        {
+          "type": "h",
+          "level": 3,
+          "text": "Baji: bidang miring yang bergerak"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 200\" role=\"img\" aria-label=\"Kapak dilihat dari depan tampak sebagai baji. Gaya pukulan ke bawah diubah baji menjadi dua gaya ke samping yang membelah kayu\"><path d=\"M161 62L180 150L199 62\" fill=\"none\" stroke=\"var(--surface)\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M161 62L180 150L199 62\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"66\" y=\"78\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--muted)\">dari samping</text><line x1=\"152\" y1=\"80\" x2=\"163\" y2=\"80\" stroke=\"var(--ink)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"148\" y=\"85\" text-anchor=\"end\" font-size=\"15\" font-weight=\"800\" fill=\"var(--ink)\">baji</text><line x1=\"180\" y1=\"4\" x2=\"180\" y2=\"26.2\" stroke=\"var(--surface)\" stroke-width=\"9.4\" stroke-linecap=\"round\"/><path d=\"M180 40L171.3 25L188.7 25Z\" fill=\"var(--surface)\" stroke=\"var(--surface)\" stroke-width=\"3.4\" stroke-linejoin=\"round\"/><line x1=\"180\" y1=\"4\" x2=\"180\" y2=\"26.2\" stroke=\"var(--w-d)\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M180 40L171.3 25L188.7 25Z\" fill=\"var(--w-d)\"/><text x=\"192\" y=\"24\" text-anchor=\"start\" font-size=\"15\" font-weight=\"800\" fill=\"var(--w-d)\">gaya pukulan</text><line x1=\"169\" y1=\"110\" x2=\"118\" y2=\"121\" stroke=\"var(--surface)\" stroke-width=\"9.4\" stroke-linecap=\"round\"/><path d=\"M104.5 123.9L117.3 112.3L121 129.3Z\" fill=\"var(--surface)\" stroke=\"var(--surface)\" stroke-width=\"3.4\" stroke-linejoin=\"round\"/><line x1=\"169\" y1=\"110\" x2=\"118\" y2=\"121\" stroke=\"var(--w-j)\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M104.5 123.9L117.3 112.3L121 129.3Z\" fill=\"var(--w-j)\"/><line x1=\"191\" y1=\"110\" x2=\"242\" y2=\"121\" stroke=\"var(--surface)\" stroke-width=\"9.4\" stroke-linecap=\"round\"/><path d=\"M255.5 123.9L239 129.3L242.7 112.3Z\" fill=\"var(--surface)\" stroke=\"var(--surface)\" stroke-width=\"3.4\" stroke-linejoin=\"round\"/><line x1=\"191\" y1=\"110\" x2=\"242\" y2=\"121\" stroke=\"var(--w-j)\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M255.5 123.9L239 129.3L242.7 112.3Z\" fill=\"var(--w-j)\"/><line x1=\"262\" y1=\"98\" x2=\"240\" y2=\"116\" stroke=\"var(--w-j)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"284\" y=\"76\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"var(--w-j)\">gaya yang</text><text x=\"284\" y=\"93\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"var(--w-j)\">membelah</text></svg>",
+          "src": "gambar/kapak.webp",
+          "ukuran": [
+            720,
+            400
+          ],
+          "caption": "Mata kapak menekan kayu ke kiri dan ke kanan, padahal pukulannya ke bawah."
+        },
+        {
+          "type": "text",
+          "html": "<p>Kapak, pisau, paku, dan gigi serimu adalah baji. Makin tipis bajinya, makin kecil gaya yang diperlukan untuk masuk.</p>"
+        },
+        {
+          "type": "h",
+          "level": 3,
+          "text": "Sekrup: bidang miring yang melilit"
+        },
+        {
+          "type": "alat",
+          "nama": "ulir",
+          "title": "Luruskan ulirnya",
+          "caption": "<p>Putar bautnya, lalu lihat garis ulirnya menjadi jalan miring; bautnya digambar 7,5 kali lebih besar daripada garis itu.</p>",
+          "misi": [
+            {
+              "k": "satu",
+              "t": "Majukan bautnya tepat 1&nbsp;cm"
+            },
+            {
+              "k": "lurus",
+              "t": "Putar baut berulir rapat sampai masuk seluruhnya, lalu baca panjang garis ulirnya"
+            },
+            {
+              "k": "renggang",
+              "t": "Putar juga baut berulir renggang sampai masuk seluruhnya. Mana yang lebih ringan diputar?"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Supaya maju 4&nbsp;cm, ulir rapat menempuh 67,4&nbsp;cm dan ulir renggang 33,9&nbsp;cm. Yang jalannya lebih panjang lebih ringan diputar, tetapi putarannya lebih banyak. Tutup botol, baut, dan dongkrak ulir memakai cara yang sama.</p>"
+        },
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "Catatan buku",
+          "html": "<p>Halaman 97 menulis bahwa bidang miring memperkecil usaha. Yang mengecil hanya <b>gayanya</b>. Usahanya tetap, bahkan bertambah kalau ada gesekan.</p>"
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Drum minyak",
+              "question": "<p>Drum 750&nbsp;N didorong naik ke bak setinggi 1,2&nbsp;m lewat papan 3&nbsp;m. Gesekannya diabaikan. Berapa gaya dorongnya?</p>",
+              "steps": [
+                "<p>Usaha untuk menaikkan drum \\(= 750 \\times 1{,}2 = 900\\) J.</p>",
+                "<p>\\(F = \\dfrac{900}{3} = 300\\) N.</p>"
+              ]
+            },
+            {
+              "judul": "Gerobak ke teras",
+              "question": "<p>Gerobak 1.200&nbsp;N naik ke teras setinggi 0,2&nbsp;m lewat papan 1,5&nbsp;m. Berapa gaya dorong dan keuntungan mekanisnya?</p>",
+              "steps": [
+                "<p>\\(F = \\dfrac{1.200 \\times 0{,}2}{1{,}5} =\\) [[160]] N.</p>",
+                "<p>\\(KM = \\dfrac{1{,}5}{0{,}2} =\\) [[7,5]].</p>"
+              ]
+            },
+            {
+              "judul": "Giliranmu",
+              "question": "<p>Kamu hanya sanggup mendorong dengan gaya 250&nbsp;N. Peti 1.000&nbsp;N harus naik 0,8&nbsp;m, dan gesekannya diabaikan. Berapa panjang papannya, paling sedikit?</p>",
+              "jawab": "3,2",
+              "satuan": "m",
+              "keliru": [
+                {
+                  "jawab": "4",
+                  "html": "Itu keuntungan mekanisnya. Kalikan dengan tinggi panggungnya."
+                },
+                {
+                  "jawab": "0,2",
+                  "html": "Perbandingannya terbalik. Papannya harus lebih panjang daripada tingginya."
+                }
+              ],
+              "bahas": "\\(s = \\dfrac{1.000 \\times 0{,}8}{250} = 3{,}2\\) m."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Di dunia nyata",
+          "ikon": "globe",
+          "judul": "Panjang, asalkan landai"
+        },
+        {
+          "type": "nyata",
+          "items": [
+            {
+              "judul": "Satu jalan, delapan tikungan",
+              "ikon": "lintasan",
+              "html": "<p>Sebuah jalan di San Francisco, Amerika Serikat, dulu terlalu curam untuk mobil. <a href=\"https://scholarblogs.emory.edu/geomorphology/?p=136\">Kemiringannya 27%</a>, artinya naik 27&nbsp;m setiap maju 100&nbsp;m. Setelah diberi delapan tikungan tajam, kemiringannya tinggal 16%.</p>"
+            },
+            {
+              "judul": "Jalur landai untuk kursi roda",
+              "ikon": "segitiga-siku",
+              "html": "<p>Di Indonesia, jalur landai di luar gedung <a href=\"https://iai-jatim.com/wp-content/uploads/2023/11/Persyaratan-Teknis-Kemudahan-Bangunan-Gedung-Permen-PUPR-No.-14-Tahun-2017.pdf\">paling curam 1 : 12</a>. Untuk naik 50&nbsp;cm saja, jalurnya harus sekitar 6&nbsp;m. Gantinya, kursi roda cukup didorong dengan gaya sekitar seperduabelas beratnya.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Dua jalan menuju puncak yang sama: jalan A 2&nbsp;km dan jalan B 6&nbsp;km. Gesekannya diabaikan. Dibanding lewat A, mobil yang sama lewat B memerlukan&nbsp;…</p>",
+          "options": {
+            "A": "gaya yang sama, usaha tiga kali lebih besar",
+            "B": "gaya sepertiganya, usaha juga sepertiganya",
+            "C": "gaya tiga kali lebih besar, usaha yang sama",
+            "D": "gaya sepertiganya, usaha yang sama"
+          },
+          "answer": "D",
+          "hint": "Tinggi puncaknya sama. Apa yang ditentukan oleh tinggi itu?",
+          "explanation": "Mobil dan tingginya sama, jadi usahanya sama. Jalan B tiga kali lebih panjang, jadi gayanya sepertiganya."
+        },
+        {
+          "type": "check",
+          "question": "<p>Pisau yang baru diasah lebih mudah memotong, karena&nbsp;…</p>",
+          "options": {
+            "A": "pisaunya menjadi lebih berat",
+            "B": "usaha untuk memotong menjadi nol",
+            "C": "pisaunya berubah menjadi tuas",
+            "D": "bajinya menjadi lebih tipis"
+          },
+          "answer": "D",
+          "hint": "Bagian pisau mana yang disentuh batu asah?",
+          "explanation": "Mata pisau adalah baji. Setelah diasah, mata pisaunya lebih tipis, jadi gaya kecil sudah cukup untuk mendesak bahannya ke samping."
+        },
+        {
+          "type": "check",
+          "question": "<p>Sekrup R dan sekrup S sama panjang dan sama tebal, tetapi ulir R lebih rapat. Supaya masuk seluruhnya, sekrup R&nbsp;…</p>",
+          "options": {
+            "A": "lebih berat diputar, dan putarannya lebih banyak",
+            "B": "lebih ringan diputar, dan putarannya lebih sedikit",
+            "C": "lebih ringan diputar, tetapi putarannya lebih banyak",
+            "D": "sama saja dengan S, karena panjangnya sama"
+          },
+          "answer": "C",
+          "hint": "Garis ulir siapa yang lebih panjang kalau diluruskan?",
+          "explanation": "Garis ulir R lebih panjang untuk maju yang sama, jadi gayanya lebih kecil. Sekali putar majunya lebih pendek, jadi putarannya lebih banyak."
+        }
+      ]
     },
     {
       "id": "katrol-tetap-bebas-majemuk",
-      "title": "Sistem Katrol: Katrol Tetap, Katrol Bergerak, dan Katrol Majemuk",
-      "kind": "latihan",
-      "duration": "2 menit",
+      "title": "Katrol",
+      "kind": "simulasi",
+      "duration": "13 menit",
+      "ringkas": "Katrol di atas sumur membuat menimba terasa lebih enak. Ukur gayanya, lalu coba lima susunan katrol.",
+      "pola": "sains",
+      "sampul": "gambar/sumur.webp",
+      "skrip": "pesawat",
+      "soal": [
+        [
+          4,
+          12
+        ]
+      ],
       "blocks": [
         {
-          "type": "example",
-          "title": "Contoh Soal: Menghitung Percepatan dan Tegangan Tali pada Mesin Atwood (Katrol)",
-          "question": "<p>Dua buah benda bermassa \\(m_1 = 3\\) kg dan \\(m_2 = 2\\) kg dihubungkan dengan tali ringan melalui sebuah katrol licin tanpa gesekan. Jika \\(g = 10\\) m/s², hitunglah percepatan gerak kedua beban dan tegangan talinya!</p>",
-          "steps": [
-            "Hitung berat kedua beban: \\(w_1 = m_1 g = 3 \\times 10 = 30\\text{ N}\\) dan \\(w_2 = m_2 g = 2 \\times 10 = 20\\text{ N}\\). Karena \\(w_1 &gt; w_2\\), beban \\(m_1\\) turun dan \\(m_2\\) naik.",
-            "Terapkan Hukum II Newton pada seluruh sistem: \\(\\Sigma F = (m_1 + m_2)a\\), sehingga \\(w_1 - w_2 = (m_1 + m_2)a\\).",
-            "Hitung percepatannya: \\(a = \\dfrac{w_1 - w_2}{m_1 + m_2} = \\dfrac{30 - 20}{3 + 2} = \\dfrac{10}{5} = 2\\text{ m/s}^2\\).",
-            "Hitung tegangan tali dari beban \\(m_2\\) yang bergerak naik: \\(T - w_2 = m_2 a\\), sehingga \\(T = w_2 + m_2 a = 20 + 2(2) = 24\\text{ N}\\)."
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Menimba air"
+        },
+        {
+          "type": "image",
+          "src": "gambar/sumur.webp",
+          "alt": "Seorang ibu di halaman belakang menarik tali yang melewati katrol merah di atas sumur bata. Seember air baru muncul di bibir sumur",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Seember air dari sumur ini beratnya 120&nbsp;N. Dulu talinya ditarik langsung ke atas. Setelah dipasang katrol, semua orang bilang menimbanya lebih enak.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Apa yang sebenarnya diubah oleh katrol itu?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Satu katrol di atas sumur"
+        },
+        {
+          "type": "tebak",
+          "id": "timba",
+          "question": "<p>Ember 120&nbsp;N ditarik lewat satu katrol yang terpasang di atas sumur. Gesekannya diabaikan. Gaya tarikmu&nbsp;…</p>",
+          "options": [
+            "40&nbsp;N",
+            "60&nbsp;N",
+            "120&nbsp;N"
           ],
-          "answer": "Percepatan sistem adalah 2 m/s² dan tegangan tali sebesar 24 N."
+          "benar": 2,
+          "terbukti": "Hanya satu tali yang menahan embernya, jadi tali itu memikul seluruh beratnya. Yang berubah hanya arah tarikanmu.",
+          "meleset": "Jawabannya 120&nbsp;N. Hanya satu tali yang menahan embernya, jadi tali itu memikul seluruh beratnya. Yang berubah hanya arah tarikanmu."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Tambah talinya",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "katrol",
+          "title": "Berapa tali yang menopang beban?",
+          "caption": "<p>Pilih susunan katrolnya, atur bebannya, lalu tarik talinya dengan jari atau penggeser; beratmu 450&nbsp;N (angka contoh).</p>",
+          "misi": [
+            {
+              "k": "tetap",
+              "t": "Naikkan beban 1&nbsp;m dengan katrol tetap. Bandingkan gayamu dengan berat bebannya"
+            },
+            {
+              "k": "berat",
+              "t": "Naikkan beban 1.000&nbsp;N setinggi setengah meter tanpa ikut terangkat"
+            },
+            {
+              "k": "empat",
+              "t": "Dengan empat tali, naikkan bebannya 1&nbsp;m. Berapa panjang tali yang kamu tarik?"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Hitung talinya, bukan katrolnya"
+        },
+        {
+          "type": "text",
+          "html": "<ul><li><b>Katrol tetap</b> terpasang di satu tempat, seperti di sumur tadi. Gayanya tidak mengecil. Menimba terasa lebih enak karena kamu menarik ke bawah, jadi berat badanmu ikut membantu.</li><li><b>Katrol bergerak</b>, atau katrol bebas, menempel pada beban dan ikut naik. Bebannya ditopang dua tali, jadi gayamu tinggal setengah.</li><li><b>Katrol majemuk</b> adalah gabungan keduanya. Tali penopangnya bisa dua, tiga, empat, atau lebih.</li></ul>"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 240\" role=\"img\" aria-label=\"Empat susunan katrol. Garis putus-putus di atas beban memotong tali penopang: katrol tetap 1 tali, katrol bergerak 2 tali, katrol majemuk 2 tali, dan katrol majemuk 4 tali. Tali yang ditarik ke bawah tidak dihitung\"><line x1=\"8\" y1=\"104\" x2=\"352\" y2=\"104\" stroke=\"var(--surface)\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"8\" y1=\"104\" x2=\"352\" y2=\"104\" stroke=\"var(--ink)\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-dasharray=\"6 4\"/><line x1=\"48\" y1=\"58\" x2=\"48\" y2=\"140.8\" stroke=\"var(--surface)\" stroke-width=\"7.4\" stroke-linecap=\"round\"/><path d=\"M48 150L42.2 140L53.8 140Z\" fill=\"var(--surface)\" stroke=\"var(--surface)\" stroke-width=\"3.4\" stroke-linejoin=\"round\"/><line x1=\"48\" y1=\"58\" x2=\"48\" y2=\"140.8\" stroke=\"var(--w-d)\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M48 150L42.2 140L53.8 140Z\" fill=\"var(--w-d)\"/><circle cx=\"28\" cy=\"104\" r=\"8.6\" fill=\"var(--w-j)\" stroke=\"var(--surface)\" stroke-width=\"2.4\"/><text x=\"28\" y=\"108.7\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"var(--surface)\">1</text><text x=\"38\" y=\"217\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">tetap</text><text x=\"38\" y=\"235\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"var(--w-j)\">KM 1</text><line x1=\"112\" y1=\"90\" x2=\"112\" y2=\"61.2\" stroke=\"var(--surface)\" stroke-width=\"7.4\" stroke-linecap=\"round\"/><path d=\"M112 52L117.8 62L106.2 62Z\" fill=\"var(--surface)\" stroke=\"var(--surface)\" stroke-width=\"3.4\" stroke-linejoin=\"round\"/><line x1=\"112\" y1=\"90\" x2=\"112\" y2=\"61.2\" stroke=\"var(--w-d)\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M112 52L117.8 62L106.2 62Z\" fill=\"var(--w-d)\"/><circle cx=\"92\" cy=\"104\" r=\"8.6\" fill=\"var(--w-j)\" stroke=\"var(--surface)\" stroke-width=\"2.4\"/><text x=\"92\" y=\"108.7\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"var(--surface)\">1</text><circle cx=\"112\" cy=\"104\" r=\"8.6\" fill=\"var(--w-j)\" stroke=\"var(--surface)\" stroke-width=\"2.4\"/><text x=\"112\" y=\"108.7\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"var(--surface)\">2</text><text x=\"102\" y=\"217\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">bergerak</text><text x=\"102\" y=\"235\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"var(--w-j)\">KM 2</text><line x1=\"200\" y1=\"58\" x2=\"200\" y2=\"140.8\" stroke=\"var(--surface)\" stroke-width=\"7.4\" stroke-linecap=\"round\"/><path d=\"M200 150L194.2 140L205.8 140Z\" fill=\"var(--surface)\" stroke=\"var(--surface)\" stroke-width=\"3.4\" stroke-linejoin=\"round\"/><line x1=\"200\" y1=\"58\" x2=\"200\" y2=\"140.8\" stroke=\"var(--w-d)\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M200 150L194.2 140L205.8 140Z\" fill=\"var(--w-d)\"/><circle cx=\"160\" cy=\"104\" r=\"8.6\" fill=\"var(--w-j)\" stroke=\"var(--surface)\" stroke-width=\"2.4\"/><text x=\"160\" y=\"108.7\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"var(--surface)\">1</text><circle cx=\"180\" cy=\"104\" r=\"8.6\" fill=\"var(--w-j)\" stroke=\"var(--surface)\" stroke-width=\"2.4\"/><text x=\"180\" y=\"108.7\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"var(--surface)\">2</text><text x=\"180\" y=\"217\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">majemuk</text><text x=\"180\" y=\"235\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"var(--w-j)\">KM 2</text><line x1=\"332\" y1=\"58\" x2=\"332\" y2=\"140.8\" stroke=\"var(--surface)\" stroke-width=\"7.4\" stroke-linecap=\"round\"/><path d=\"M332 150L326.2 140L337.8 140Z\" fill=\"var(--surface)\" stroke=\"var(--surface)\" stroke-width=\"3.4\" stroke-linejoin=\"round\"/><line x1=\"332\" y1=\"58\" x2=\"332\" y2=\"140.8\" stroke=\"var(--w-d)\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M332 150L326.2 140L337.8 140Z\" fill=\"var(--w-d)\"/><circle cx=\"252\" cy=\"104\" r=\"8.6\" fill=\"var(--w-j)\" stroke=\"var(--surface)\" stroke-width=\"2.4\"/><text x=\"252\" y=\"108.7\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"var(--surface)\">1</text><circle cx=\"272\" cy=\"104\" r=\"8.6\" fill=\"var(--w-j)\" stroke=\"var(--surface)\" stroke-width=\"2.4\"/><text x=\"272\" y=\"108.7\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"var(--surface)\">2</text><circle cx=\"292\" cy=\"104\" r=\"8.6\" fill=\"var(--w-j)\" stroke=\"var(--surface)\" stroke-width=\"2.4\"/><text x=\"292\" y=\"108.7\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"var(--surface)\">3</text><circle cx=\"312\" cy=\"104\" r=\"8.6\" fill=\"var(--w-j)\" stroke=\"var(--surface)\" stroke-width=\"2.4\"/><text x=\"312\" y=\"108.7\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"var(--surface)\">4</text><text x=\"292\" y=\"217\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">majemuk</text><text x=\"292\" y=\"235\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"var(--w-j)\">KM 4</text></svg>",
+          "src": "gambar/susunan-katrol.webp",
+          "ukuran": [
+            720,
+            480
+          ],
+          "caption": "Potong semua tali tepat di atas beban, lalu hitung yang <a href=\"https://openstax.org/books/college-physics-2e/pages/9-5-simple-machines\">menopang beban</a>. Tali yang kamu tarik ke bawah tidak dihitung."
+        },
+        {
+          "type": "callout",
+          "variant": "rumus",
+          "title": "Katrol",
+          "html": "\\[KM = n \\qquad F = \\frac{w}{n}\\]\n\\[s = n \\times h\\]\n<p>\\(n\\) banyak tali yang menopang beban, \\(s\\) panjang tali yang ditarik, dan \\(h\\) kenaikan beban. Berat katrol dan gesekannya diabaikan.</p>"
+        },
+        {
+          "type": "text",
+          "html": "<p>Gaya yang lebih kecil dibayar dengan tali yang lebih panjang. Ini untuk beban 600&nbsp;N yang naik 1&nbsp;m:</p>\n<table><thead><tr><th class=\"kanan\">Tali penopang</th><th class=\"kanan\">Gaya tarik</th><th class=\"kanan\">Tali ditarik</th><th class=\"kanan\">Usahamu</th></tr></thead><tbody><tr><td class=\"kanan\">1</td><td class=\"kanan\">600&nbsp;N</td><td class=\"kanan\">1&nbsp;m</td><td class=\"kanan\">600&nbsp;J</td></tr><tr><td class=\"kanan\">2</td><td class=\"kanan\">300&nbsp;N</td><td class=\"kanan\">2&nbsp;m</td><td class=\"kanan\">600&nbsp;J</td></tr><tr><td class=\"kanan\">3</td><td class=\"kanan\">200&nbsp;N</td><td class=\"kanan\">3&nbsp;m</td><td class=\"kanan\">600&nbsp;J</td></tr><tr><td class=\"kanan\">4</td><td class=\"kanan\">150&nbsp;N</td><td class=\"kanan\">4&nbsp;m</td><td class=\"kanan\">600&nbsp;J</td></tr></tbody></table>"
+        },
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "Catatan buku",
+          "html": "<p>Halaman 96 menyamakan jumlah tali dengan jumlah katrol. Keduanya tidak selalu sama: satu katrol bebas saja keuntungan mekanisnya sudah 2. Yang dihitung <b>tali yang menopang beban</b>.</p>"
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Mesin perahu",
+              "question": "<p>Mesin 700&nbsp;N diangkat dengan satu katrol bergerak. Berapa gaya tariknya, dan berapa panjang tali yang ditarik supaya mesin naik 1,5&nbsp;m?</p>",
+              "steps": [
+                "<p>Bebannya ditopang dua tali, jadi \\(F = \\dfrac{700}{2} = 350\\) N.</p>",
+                "<p>Panjang tali yang ditarik \\(= 2 \\times 1{,}5 = 3\\) m.</p>"
+              ]
+            },
+            {
+              "judul": "Empat tali",
+              "question": "<p>Beban 840&nbsp;N ditopang empat tali dan harus naik 0,5&nbsp;m.</p>",
+              "steps": [
+                "<p>\\(F = \\dfrac{840}{4} =\\) [[210]] N.</p>",
+                "<p>Panjang tali yang ditarik \\(= 4 \\times 0{,}5 =\\) [[2]] m.</p>"
+              ]
+            },
+            {
+              "judul": "Giliranmu",
+              "question": "<p>Tarikanmu paling kuat 250&nbsp;N, dan bebannya 1.100&nbsp;N. Berapa tali yang harus menopang beban, paling sedikit?</p>",
+              "jawab": "5",
+              "satuan": "tali",
+              "keliru": [
+                {
+                  "jawab": "4",
+                  "html": "Dengan empat tali, gayanya masih 275&nbsp;N."
+                },
+                {
+                  "jawab": "4,4",
+                  "html": "Banyak tali harus bilangan bulat. Bulatkan ke atas supaya tarikanmu cukup."
+                }
+              ],
+              "bahas": "\\(\\dfrac{1.100}{250} = 4{,}4\\), dibulatkan ke atas menjadi 5 tali. Gayanya \\(\\dfrac{1.100}{5} = 220\\) N."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Di dunia nyata",
+          "ikon": "globe",
+          "judul": "Kapal dan gedung tinggi"
+        },
+        {
+          "type": "nyata",
+          "items": [
+            {
+              "judul": "Kapal yang ditarik satu orang",
+              "ikon": "cerita",
+              "html": "<p>Penulis Yunani Plutarkhos bercerita bahwa Archimedes <a href=\"https://math.nyu.edu/Archimedes/Siege/Plutarch.html\">menarik kapal bermuatan penuh</a> sendirian, sambil duduk, dengan rangkaian katrol. Ceritanya ditulis sekitar 300 tahun kemudian, jadi mungkin sudah dilebihkan.</p>"
+            },
+            {
+              "judul": "Kait derek yang pelan",
+              "ikon": "gedung",
+              "html": "<p>Di derek besar, tali bajanya bolak-balik beberapa kali antara lengan dan kaitnya. Itu sebabnya <a href=\"https://www.nsw.gov.au/employment/dogging-and-rigging/guide/part-1-general-rigging-principles/lifting-equipment/winches-sheaves-and-purchases-flexible-steel-wire-rope/mechanical-advantage\">kait utamanya naik pelan</a>. Kalau talinya dikurangi, kaitnya lebih cepat, tetapi bebannya harus lebih ringan.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Di puncak tiang bendera ada sebuah katrol tetap. Gunanya&nbsp;…</p>",
+          "options": {
+            "A": "supaya bendera naik saat talinya ditarik ke bawah",
+            "B": "supaya gaya tariknya setengah berat bendera",
+            "C": "supaya benderanya menjadi lebih ringan",
+            "D": "supaya usaha menaikkan bendera menjadi nol"
+          },
+          "answer": "A",
+          "hint": "Berapa tali yang menopang benderanya?",
+          "explanation": "Hanya satu tali yang menopang bendera, jadi gayanya tidak mengecil. Yang berubah arahnya: ditarik ke bawah dari tanah, benderanya naik."
+        },
+        {
+          "type": "check",
+          "question": "<p>Katrol bergerak yang beratnya 20&nbsp;N dipakai mengangkat beban 180&nbsp;N. Gesekannya diabaikan. Gaya tariknya&nbsp;…</p>",
+          "options": {
+            "A": "90&nbsp;N",
+            "B": "180&nbsp;N",
+            "C": "100&nbsp;N",
+            "D": "200&nbsp;N"
+          },
+          "answer": "C",
+          "hint": "Katrolnya ikut naik bersama beban.",
+          "explanation": "Yang diangkat \\(180 + 20 = 200\\) N, dan dipikul dua tali. Jadi gayanya \\(\\dfrac{200}{2} = 100\\) N."
+        },
+        {
+          "type": "check",
+          "question": "<p>Kamu menarik tali sepanjang 2&nbsp;m, dan bebannya naik 50&nbsp;cm. Banyak tali yang menopang beban itu&nbsp;…</p>",
+          "options": {
+            "A": "1",
+            "B": "2",
+            "C": "3",
+            "D": "4"
+          },
+          "answer": "D",
+          "hint": "Berapa kali tarikanmu lebih panjang daripada kenaikan bebannya?",
+          "explanation": "Tarikanmu \\(\\dfrac{2}{0{,}5} = 4\\) kali lebih panjang, jadi bebannya ditopang empat tali. Gayamu seperempat beratnya."
         }
       ]
     },
     {
       "id": "roda-bergandar-gir",
-      "title": "Roda Bergandar (Wheel and Axle) dan Sistem Roda Gigi (Gir)",
-      "kind": "artikel",
-      "duration": "2 menit",
+      "title": "Roda Berporos dan Gir",
+      "kind": "simulasi",
+      "duration": "13 menit",
+      "ringkas": "Pindahkan rantai sepeda ke gir yang lain, lalu lihat mana yang membuat kayuhanmu ringan dan mana yang membuatmu melaju jauh.",
+      "pola": "sains",
+      "sampul": "gambar/sepeda-tanjakan.webp",
+      "skrip": "pesawat",
       "blocks": [
+        {
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Tanjakan di depan"
+        },
+        {
+          "type": "image",
+          "src": "gambar/sepeda-tanjakan.webp",
+          "alt": "Seorang anak berhelm mengayuh sepeda merah di jalan yang menanjak di antara sawah. Gir belakang dan rantainya terlihat jelas",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Jalan mulai menanjak. Pesepeda ini memindahkan rantai belakangnya ke gir yang lebih besar, dan kayuhannya langsung terasa ringan.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Kalau kayuhannya menjadi ringan, apa yang berkurang?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Rantai pindah gir"
+        },
+        {
+          "type": "tebak",
+          "id": "gir",
+          "question": "<p>Gir depannya tetap. Rantai belakang dipindah dari gir 14 gigi ke gir 28 gigi. Dibanding tadi, sekali pedal berputar sepedanya maju&nbsp;…</p>",
+          "options": [
+            "setengahnya",
+            "sama jauhnya",
+            "dua kali lebih jauh"
+          ],
+          "benar": 0,
+          "terbukti": "Gir belakangnya dua kali lebih besar, jadi roda belakang hanya berputar setengah dari sebelumnya. Kayuhannya ringan, tetapi majunya sedikit.",
+          "meleset": "Majunya hanya setengahnya. Gir belakangnya dua kali lebih besar, jadi roda belakang hanya berputar setengah dari sebelumnya. Kayuhannya ringan, tetapi majunya sedikit."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Pilih girnya",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "gir",
+          "title": "Sepeda berpindah gigi",
+          "caption": "<p>Pilih gir dan jalannya, lalu tekan Kayuh atau putar pedalnya dengan jarimu sampai 12&nbsp;m; hambatan jalannya angka contoh.</p>",
+          "misi": [
+            {
+              "k": "ringan",
+              "t": "Selesaikan tanjakan dengan gaya kaki 150&nbsp;N atau kurang"
+            },
+            {
+              "k": "jauh",
+              "t": "Di jalan datar, tempuh 12&nbsp;m hanya dengan dua putaran pedal"
+            },
+            {
+              "k": "sama",
+              "t": "Daki tanjakan yang sama dengan dua pasangan gir yang gayanya berbeda. Bandingkan usahanya"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Lingkaran besar, lingkaran kecil"
+        },
+        {
+          "type": "text",
+          "html": "<p>Ini hasil di tanjakan 12&nbsp;m tadi. Angka girnya berarti gigi depan dan gigi belakang.</p>\n<table><thead><tr><th>Gir</th><th class=\"kanan\">Gaya kaki</th><th class=\"kanan\">Putaran</th><th class=\"kanan\">Usahamu</th></tr></thead><tbody><tr><td>42 dan 14</td><td class=\"kanan\">360&nbsp;N</td><td class=\"kanan\">2</td><td class=\"kanan\">720&nbsp;J</td></tr><tr><td>42 dan 28</td><td class=\"kanan\">180&nbsp;N</td><td class=\"kanan\">4</td><td class=\"kanan\">720&nbsp;J</td></tr><tr><td>28 dan 28</td><td class=\"kanan\">120&nbsp;N</td><td class=\"kanan\">6</td><td class=\"kanan\">720&nbsp;J</td></tr></tbody></table>\n<p>Kayuhan yang ringan dibayar dengan putaran yang lebih banyak.</p>\n<p>Coba lihat lagi angkanya. Hambatan tanjakannya hanya 60&nbsp;N, tetapi kakimu selalu menekan lebih kuat dari itu. Sepeda memang bukan alat untuk menghemat gaya, melainkan untuk menambah jarak dan kecepatan.</p>"
+        },
+        {
+          "type": "callout",
+          "variant": "definisi",
+          "title": "Gir",
+          "html": "<p>Roda bergigi yang saling memutar, langsung atau lewat rantai. Gigi yang lewat di kedua gir selalu sama banyak, jadi gir yang lebih kecil berputar lebih sering:</p>\n\\[\\frac{\\text{putaran belakang}}{\\text{putaran depan}} = \\frac{\\text{gigi depan}}{\\text{gigi belakang}}\\]"
+        },
+        {
+          "type": "h",
+          "level": 3,
+          "text": "Roda berporos: tuas yang berputar"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 230\" role=\"img\" aria-label=\"Obeng, keran, dan setir dilihat dari ujungnya dan dari samping. Jari-jari roda R jauh lebih panjang daripada jari-jari poros r, dan titik tumpunya di sumbu\"><line x1=\"62\" y1=\"52\" x2=\"94.2\" y2=\"25\" stroke=\"var(--surface)\" stroke-width=\"6\" stroke-linecap=\"round\"/><line x1=\"62\" y1=\"52\" x2=\"94.2\" y2=\"25\" stroke=\"var(--w-d)\" stroke-width=\"3.4\" stroke-linecap=\"round\"/><circle cx=\"94.2\" cy=\"25\" r=\"3\" fill=\"var(--w-d)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><line x1=\"54.9\" y1=\"56.5\" x2=\"43.3\" y2=\"63.7\" stroke=\"var(--surface)\" stroke-width=\"4.4\" stroke-linecap=\"round\"/><line x1=\"54.9\" y1=\"56.5\" x2=\"43.3\" y2=\"63.7\" stroke=\"var(--w-j)\" stroke-width=\"2\" stroke-linecap=\"round\"/><circle cx=\"62\" cy=\"52\" r=\"8.4\" fill=\"var(--w-j)\" stroke=\"var(--surface)\" stroke-width=\"1.6\"/><circle cx=\"62\" cy=\"52\" r=\"2.6\" fill=\"var(--ink)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><text x=\"91.3\" y=\"50.8\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"var(--w-d)\" paint-order=\"stroke\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\">R</text><text x=\"38.3\" y=\"72.8\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"800\" fill=\"var(--w-j)\" paint-order=\"stroke\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\">r</text><text x=\"62\" y=\"180\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\" fill=\"var(--ink)\">Obeng</text><line x1=\"180\" y1=\"52\" x2=\"205.9\" y2=\"18.9\" stroke=\"var(--surface)\" stroke-width=\"6\" stroke-linecap=\"round\"/><line x1=\"180\" y1=\"52\" x2=\"205.9\" y2=\"18.9\" stroke=\"var(--w-d)\" stroke-width=\"3.4\" stroke-linecap=\"round\"/><circle cx=\"205.9\" cy=\"18.9\" r=\"3\" fill=\"var(--w-d)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><line x1=\"175.1\" y1=\"58.3\" x2=\"166.5\" y2=\"69.3\" stroke=\"var(--surface)\" stroke-width=\"4.4\" stroke-linecap=\"round\"/><line x1=\"175.1\" y1=\"58.3\" x2=\"166.5\" y2=\"69.3\" stroke=\"var(--w-j)\" stroke-width=\"2\" stroke-linecap=\"round\"/><circle cx=\"180\" cy=\"52\" r=\"8\" fill=\"var(--w-j)\" stroke=\"var(--surface)\" stroke-width=\"1.6\"/><circle cx=\"180\" cy=\"52\" r=\"2.6\" fill=\"var(--ink)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><text x=\"205.5\" y=\"47.1\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"var(--w-d)\" paint-order=\"stroke\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\">R</text><text x=\"162.8\" y=\"80.1\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"800\" fill=\"var(--w-j)\" paint-order=\"stroke\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\">r</text><text x=\"180\" y=\"180\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\" fill=\"var(--ink)\">Keran</text><line x1=\"298\" y1=\"52\" x2=\"331.7\" y2=\"23.7\" stroke=\"var(--surface)\" stroke-width=\"6\" stroke-linecap=\"round\"/><line x1=\"298\" y1=\"52\" x2=\"331.7\" y2=\"23.7\" stroke=\"var(--w-d)\" stroke-width=\"3.4\" stroke-linecap=\"round\"/><circle cx=\"331.7\" cy=\"23.7\" r=\"3\" fill=\"var(--w-d)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><line x1=\"291.2\" y1=\"56.2\" x2=\"279.3\" y2=\"63.7\" stroke=\"var(--surface)\" stroke-width=\"4.4\" stroke-linecap=\"round\"/><line x1=\"291.2\" y1=\"56.2\" x2=\"279.3\" y2=\"63.7\" stroke=\"var(--w-j)\" stroke-width=\"2\" stroke-linecap=\"round\"/><circle cx=\"298\" cy=\"52\" r=\"8\" fill=\"var(--w-j)\" stroke=\"var(--surface)\" stroke-width=\"1.6\"/><circle cx=\"298\" cy=\"52\" r=\"2.6\" fill=\"var(--ink)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><text x=\"328.2\" y=\"50\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"var(--w-d)\" paint-order=\"stroke\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\">R</text><text x=\"274.3\" y=\"72.8\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"800\" fill=\"var(--w-j)\" paint-order=\"stroke\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\">r</text><text x=\"298\" y=\"180\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\" fill=\"var(--ink)\">Setir</text><text x=\"180\" y=\"203\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\"><tspan fill=\"var(--w-d)\">R jari-jari roda</tspan><tspan dx=\"16\" fill=\"var(--w-j)\">r jari-jari poros</tspan></text><circle cx=\"110\" cy=\"217.5\" r=\"3.8\" fill=\"var(--ink)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><text x=\"119\" y=\"222\" text-anchor=\"start\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">sumbu = titik tumpu</text></svg>",
+          "src": "gambar/poros.webp",
+          "ukuran": [
+            720,
+            460
+          ],
+          "caption": "Roda besar dan poros kecil yang berputar bersama. Jari-jari roda menjadi lengan kuasa, dan jari-jari poros menjadi lengan beban."
+        },
+        {
+          "type": "callout",
+          "variant": "rumus",
+          "title": "Roda berporos",
+          "html": "\\[KM = \\frac{R}{r}\\]\n<p>\\(R\\) jari-jari roda dan \\(r\\) jari-jari poros. Berlaku kalau kamu memutar rodanya.</p>"
+        },
+        {
+          "type": "text",
+          "html": "<table><thead><tr><th>Yang diputar</th><th>Contoh</th><th>Untungnya</th></tr></thead><tbody><tr><td>Roda</td><td>obeng, keran, setir</td><td>gaya</td></tr><tr><td>Poros</td><td>roda belakang sepeda, kipas angin</td><td>jarak dan kecepatan</td></tr></tbody></table>"
+        },
         {
           "type": "callout",
           "variant": "info",
-          "title": "Konsep Esensial",
-          "html": "<p>KM roda bergandar = R/r, rasio gir sepeda untuk mengoptimalkan kecepatan atau torsi saat menanjak.</p>"
+          "title": "Catatan buku",
+          "html": "<p>Halaman 96 menyebut poros sebagai titik tumpu. Titik tumpunya adalah <b>sumbu</b>, garis di tengah poros yang tidak ikut berpindah.</p>"
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Kerekan sumur",
+              "question": "<p>Sebuah kerekan berengkol 40&nbsp;cm menggulung tali di poros berjari-jari 8&nbsp;cm. Embernya 150&nbsp;N. Berapa gaya untuk memutar engkolnya?</p>",
+              "steps": [
+                "<p>\\(KM = \\dfrac{40}{8} = 5\\).</p>",
+                "<p>\\(F = \\dfrac{150}{5} = 30\\) N.</p>"
+              ]
+            },
+            {
+              "judul": "Obeng",
+              "question": "<p>Jari-jari gagang obeng 15&nbsp;mm dan jari-jari batangnya 3&nbsp;mm. Tanganmu memutar gagangnya dengan gaya 20&nbsp;N.</p>",
+              "steps": [
+                "<p>\\(KM = \\dfrac{15}{3} =\\) [[5]].</p>",
+                "<p>Gaya di tepi batangnya \\(= 5 \\times 20 =\\) [[100]] N.</p>"
+              ]
+            },
+            {
+              "judul": "Giliranmu",
+              "question": "<p>Gir depan sebuah sepeda 40 gigi, gir belakangnya 16 gigi, dan keliling rodanya 2&nbsp;m. Berapa jauh sepeda itu maju dalam satu putaran pedal?</p>",
+              "jawab": "5",
+              "satuan": "m",
+              "keliru": [
+                {
+                  "jawab": "0,8",
+                  "html": "Perbandingannya terbalik. Gir belakang yang lebih kecil berputar lebih sering."
+                },
+                {
+                  "jawab": "2,5",
+                  "html": "Itu banyaknya putaran roda belakang. Kalikan dengan keliling rodanya."
+                }
+              ],
+              "bahas": "Roda belakang berputar \\(\\dfrac{40}{16} = 2{,}5\\) kali, jadi sepedanya maju \\(2{,}5 \\times 2 = 5\\) m."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Di dunia nyata",
+          "ikon": "globe",
+          "judul": "Roda raksasa, putaran kencang"
+        },
+        {
+          "type": "nyata",
+          "items": [
+            {
+              "judul": "Sepeda beroda raksasa",
+              "ikon": "putaran",
+              "html": "<p>Sebelum sepeda memakai rantai, <a href=\"https://annex.exploratorium.edu/cycling/wheel1.html\">pedalnya menempel di roda depan</a>. Sekali pedal berputar, rodanya juga berputar sekali. Supaya melaju jauh, roda depannya dibuat raksasa: sekali kayuh bisa maju sekitar 3,5&nbsp;m. Bayarannya, mengayuh di tanjakan berat sekali.</p>"
+            },
+            {
+              "judul": "Kotak gir turbin angin",
+              "ikon": "turbin",
+              "html": "<p>Baling-baling turbin angin hanya berputar <a href=\"https://www.energy.gov/cmei/systems/how-wind-turbine-works-text-version\">8 sampai 20 kali setiap menit</a>, padahal kebanyakan generator memerlukan ribuan putaran. Gir di dalamnya menukar gaya yang besar dengan putaran yang kencang.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Obeng bergagang tebal lebih mudah memutar sekrup yang kencang, karena&nbsp;…</p>",
+          "options": {
+            "A": "gagang yang tebal lebih berat",
+            "B": "ulir sekrupnya menjadi lebih rapat",
+            "C": "lengan kuasanya lebih panjang",
+            "D": "gesekan pada sekrupnya hilang"
+          },
+          "answer": "C",
+          "hint": "Bayangkan obeng itu sebagai tuas yang berputar. Di mana tanganmu bekerja?",
+          "explanation": "Tanganmu bekerja di tepi gagang. Makin tebal gagangnya, makin besar jari-jarinya, dan jari-jari itulah lengan kuasanya."
+        },
+        {
+          "type": "check",
+          "question": "<p>Supaya sepeda maju sejauh mungkin dalam satu putaran pedal, pilih&nbsp;…</p>",
+          "options": {
+            "A": "gir depan besar, gir belakang kecil",
+            "B": "gir depan kecil, gir belakang besar",
+            "C": "gir depan dan belakang yang sama besar",
+            "D": "gir mana saja, karena hasilnya sama"
+          },
+          "answer": "A",
+          "hint": "Roda belakang berputar paling sering kalau gir belakangnya&nbsp;…",
+          "explanation": "Gir depan yang besar menarik banyak gigi rantai, dan gir belakang yang kecil butuh sedikit gigi untuk satu putaran. Jadi roda belakangnya berputar berkali-kali."
+        },
+        {
+          "type": "check",
+          "question": "<p>Gir depan 36 gigi dihubungkan rantai dengan gir belakang 12 gigi. Kalau pedalnya berputar 10 kali, roda belakang berputar&nbsp;…</p>",
+          "options": {
+            "A": "3 kali",
+            "B": "30 kali",
+            "C": "10 kali",
+            "D": "120 kali"
+          },
+          "answer": "B",
+          "hint": "Hitung dulu putaran roda belakang untuk satu putaran pedal.",
+          "explanation": "Untuk satu putaran pedal, roda belakang berputar \\(\\dfrac{36}{12} = 3\\) kali. Jadi 10 putaran pedal menghasilkan 30 putaran."
         }
       ]
     },
     {
       "id": "pesawat-sederhana-tubuh-manusia",
-      "title": "Prinsip Pesawat Sederhana pada Sistem Gerak Manusia",
-      "kind": "artikel",
-      "duration": "2 menit",
+      "title": "Tuas di Tubuhmu",
+      "kind": "simulasi",
+      "duration": "13 menit",
+      "ringkas": "Tulang menjadi batangnya, sendi menjadi titik tumpunya. Hitung seberapa kuat ototmu menarik saat memegang belanjaan.",
+      "pola": "sains",
+      "sampul": "gambar/belanjaan.webp",
+      "skrip": "pesawat",
       "blocks": [
         {
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Sekantong belanjaan"
+        },
+        {
+          "type": "image",
+          "src": "gambar/belanjaan.webp",
+          "alt": "Seseorang di dapur menahan kantong kain berisi sayur. Lengan atasnya tegak dan lengan bawahnya mendatar",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
           "type": "text",
-          "html": "<p><b>Prinsip Pesawat Sederhana pada Sistem Gerak Manusia</b>: Leher mengangguk (tuas jenis I), berjinjit (tuas jenis II), menekuk lengan dengan otot bisep (tuas jenis III).</p>"
+          "html": "<p>Tekuk sikumu, lalu raba otot di lengan atas bagian depan. Itu otot bisep. Sekarang bayangkan tanganmu menahan belanjaan seberat 40&nbsp;N. Ototnya mengeras.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Seberapa kuat otot itu harus menarik?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Tarikan otot bisep"
+        },
+        {
+          "type": "tebak",
+          "id": "bisep",
+          "question": "<p>Belanjaan 40&nbsp;N ada di tangan, 36&nbsp;cm dari siku. Otot bisep menempel di tulang lengan bawah, hanya 4&nbsp;cm dari siku. Berat lengannya diabaikan. Bisep menarik sekitar&nbsp;…</p>",
+          "options": [
+            "40&nbsp;N",
+            "360&nbsp;N",
+            "1.000&nbsp;N"
+          ],
+          "benar": 1,
+          "terbukti": "Jarak belanjaan ke siku sembilan kali jarak ototnya, jadi ototnya menarik sembilan kali berat belanjaan.",
+          "meleset": "Jawabannya 360&nbsp;N. Jarak belanjaan ke siku sembilan kali jarak ototnya, jadi ototnya menarik sembilan kali berat belanjaan."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Angkat dengan sikumu",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "lengan",
+          "title": "Otot, siku, dan beban",
+          "caption": "<p>Seret tasnya ke atas atau tekan Angkat, lalu ubah berat dan letaknya; T siku, K tempat bisep menarik, B tempat tas tergantung (berat tasnya angka contoh, dan tasnya digambar lebih kecil).</p>",
+          "misi": [
+            {
+              "k": "jauh",
+              "t": "Gerakkan beban sejauh 27&nbsp;cm. Berapa cm ototnya memendek?"
+            },
+            {
+              "k": "dekat",
+              "t": "Bebannya tetap 40&nbsp;N. Buat gaya ototnya tinggal sepertiga dari keadaan awal"
+            },
+            {
+              "k": "kuat",
+              "t": "Tahan beban 60&nbsp;N dengan gaya otot 240&nbsp;N atau kurang"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Tulang, sendi, dan otot"
+        },
+        {
+          "type": "text",
+          "html": "<p>Tulang bekerja sebagai batang tuas, sendi sebagai titik tumpu, dan otot memberi kuasa. Ketiga <a href=\"bab.html?bab=Kelas8%2FIPA%2F03%20Usaha%2C%20Energi%2C%20dan%20Pesawat%20Sederhana&amp;p=tuas-pengungkit\">jenis tuas</a> ada di tubuhmu.</p>"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 390\" role=\"img\" aria-label=\"Tiga tuas di tubuh. Kepala: tumpu di sendi leher, beban di titik berat kepala, kuasa otot leher belakang, tuas jenis pertama. Kaki berjinjit: tumpu di pangkal jari, beban di pergelangan, kuasa otot betis, jenis kedua. Lengan: tumpu di siku, kuasa otot bisep, beban bola di tangan, jenis ketiga\"><line x1=\"206\" y1=\"180.5\" x2=\"330\" y2=\"180.5\" stroke=\"var(--line-2)\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"57\" y1=\"84\" x2=\"57\" y2=\"114.5\" stroke=\"var(--surface)\" stroke-width=\"8.4\" stroke-linecap=\"round\"/><path d=\"M57 126L49.8 113.5L64.2 113.5Z\" fill=\"var(--surface)\" stroke=\"var(--surface)\" stroke-width=\"3.4\" stroke-linejoin=\"round\"/><line x1=\"57\" y1=\"84\" x2=\"57\" y2=\"114.5\" stroke=\"var(--w-d)\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M57 126L49.8 113.5L64.2 113.5Z\" fill=\"var(--w-d)\"/><line x1=\"96\" y1=\"62\" x2=\"96\" y2=\"88.5\" stroke=\"var(--surface)\" stroke-width=\"8.4\" stroke-linecap=\"round\"/><path d=\"M96 100L88.8 87.5L103.2 87.5Z\" fill=\"var(--surface)\" stroke=\"var(--surface)\" stroke-width=\"3.4\" stroke-linejoin=\"round\"/><line x1=\"96\" y1=\"62\" x2=\"96\" y2=\"88.5\" stroke=\"var(--w-j)\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M96 100L88.8 87.5L103.2 87.5Z\" fill=\"var(--w-j)\"/><line x1=\"222\" y1=\"117\" x2=\"222\" y2=\"89.5\" stroke=\"var(--surface)\" stroke-width=\"8.4\" stroke-linecap=\"round\"/><path d=\"M222 78L229.2 90.5L214.8 90.5Z\" fill=\"var(--surface)\" stroke=\"var(--surface)\" stroke-width=\"3.4\" stroke-linejoin=\"round\"/><line x1=\"222\" y1=\"117\" x2=\"222\" y2=\"89.5\" stroke=\"var(--w-d)\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M222 78L229.2 90.5L214.8 90.5Z\" fill=\"var(--w-d)\"/><line x1=\"250\" y1=\"74\" x2=\"250\" y2=\"100.5\" stroke=\"var(--surface)\" stroke-width=\"8.4\" stroke-linecap=\"round\"/><path d=\"M250 112L242.8 99.5L257.2 99.5Z\" fill=\"var(--surface)\" stroke=\"var(--surface)\" stroke-width=\"3.4\" stroke-linejoin=\"round\"/><line x1=\"250\" y1=\"74\" x2=\"250\" y2=\"100.5\" stroke=\"var(--w-j)\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M250 112L242.8 99.5L257.2 99.5Z\" fill=\"var(--w-j)\"/><line x1=\"63\" y1=\"350\" x2=\"63\" y2=\"317.5\" stroke=\"var(--surface)\" stroke-width=\"8.4\" stroke-linecap=\"round\"/><path d=\"M63 306L70.2 318.5L55.8 318.5Z\" fill=\"var(--surface)\" stroke=\"var(--surface)\" stroke-width=\"3.4\" stroke-linejoin=\"round\"/><line x1=\"63\" y1=\"350\" x2=\"63\" y2=\"317.5\" stroke=\"var(--w-d)\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M63 306L70.2 318.5L55.8 318.5Z\" fill=\"var(--w-d)\"/><line x1=\"178.6\" y1=\"321\" x2=\"178.6\" y2=\"356.5\" stroke=\"var(--surface)\" stroke-width=\"8.4\" stroke-linecap=\"round\"/><path d=\"M178.6 368L171.3 355.5L185.8 355.5Z\" fill=\"var(--surface)\" stroke=\"var(--surface)\" stroke-width=\"3.4\" stroke-linejoin=\"round\"/><line x1=\"178.6\" y1=\"321\" x2=\"178.6\" y2=\"356.5\" stroke=\"var(--w-j)\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M178.6 368L171.3 355.5L185.8 355.5Z\" fill=\"var(--w-j)\"/><line x1=\"84\" y1=\"86\" x2=\"71\" y2=\"56\" stroke=\"var(--surface)\" stroke-width=\"4.6\" stroke-linecap=\"round\"/><line x1=\"84\" y1=\"86\" x2=\"71\" y2=\"56\" stroke=\"var(--ink)\" stroke-width=\"2\" stroke-linecap=\"round\"/><circle cx=\"84\" cy=\"86\" r=\"3.8\" fill=\"var(--ink)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><circle cx=\"71\" cy=\"56\" r=\"10\" fill=\"var(--ink)\" stroke=\"var(--surface)\" stroke-width=\"2.4\"/><text x=\"71\" y=\"61\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"var(--surface)\">T</text><line x1=\"96\" y1=\"62\" x2=\"106\" y2=\"35\" stroke=\"var(--surface)\" stroke-width=\"4.6\" stroke-linecap=\"round\"/><line x1=\"96\" y1=\"62\" x2=\"106\" y2=\"35\" stroke=\"var(--w-j)\" stroke-width=\"2\" stroke-linecap=\"round\"/><circle cx=\"96\" cy=\"62\" r=\"3.8\" fill=\"var(--w-j)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><circle cx=\"106\" cy=\"35\" r=\"10\" fill=\"var(--w-j)\" stroke=\"var(--surface)\" stroke-width=\"2.4\"/><text x=\"106\" y=\"40\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"var(--surface)\">B</text><line x1=\"57\" y1=\"84\" x2=\"31\" y2=\"80\" stroke=\"var(--surface)\" stroke-width=\"4.6\" stroke-linecap=\"round\"/><line x1=\"57\" y1=\"84\" x2=\"31\" y2=\"80\" stroke=\"var(--w-d)\" stroke-width=\"2\" stroke-linecap=\"round\"/><circle cx=\"57\" cy=\"84\" r=\"3.8\" fill=\"var(--w-d)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><circle cx=\"31\" cy=\"80\" r=\"10\" fill=\"var(--w-d)\" stroke=\"var(--surface)\" stroke-width=\"2.4\"/><text x=\"31\" y=\"85\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"var(--surface)\">K</text><line x1=\"278\" y1=\"178\" x2=\"302\" y2=\"170\" stroke=\"var(--surface)\" stroke-width=\"4.6\" stroke-linecap=\"round\"/><line x1=\"278\" y1=\"178\" x2=\"302\" y2=\"170\" stroke=\"var(--ink)\" stroke-width=\"2\" stroke-linecap=\"round\"/><circle cx=\"278\" cy=\"178\" r=\"3.8\" fill=\"var(--ink)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><circle cx=\"302\" cy=\"170\" r=\"10\" fill=\"var(--ink)\" stroke=\"var(--surface)\" stroke-width=\"2.4\"/><text x=\"302\" y=\"175\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"var(--surface)\">T</text><line x1=\"250\" y1=\"116\" x2=\"276\" y2=\"112\" stroke=\"var(--surface)\" stroke-width=\"4.6\" stroke-linecap=\"round\"/><line x1=\"250\" y1=\"116\" x2=\"276\" y2=\"112\" stroke=\"var(--w-j)\" stroke-width=\"2\" stroke-linecap=\"round\"/><circle cx=\"250\" cy=\"116\" r=\"3.8\" fill=\"var(--w-j)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><circle cx=\"276\" cy=\"112\" r=\"10\" fill=\"var(--w-j)\" stroke=\"var(--surface)\" stroke-width=\"2.4\"/><text x=\"276\" y=\"117\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"var(--surface)\">B</text><line x1=\"222\" y1=\"117\" x2=\"196\" y2=\"113\" stroke=\"var(--surface)\" stroke-width=\"4.6\" stroke-linecap=\"round\"/><line x1=\"222\" y1=\"117\" x2=\"196\" y2=\"113\" stroke=\"var(--w-d)\" stroke-width=\"2\" stroke-linecap=\"round\"/><circle cx=\"222\" cy=\"117\" r=\"3.8\" fill=\"var(--w-d)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><circle cx=\"196\" cy=\"113\" r=\"10\" fill=\"var(--w-d)\" stroke=\"var(--surface)\" stroke-width=\"2.4\"/><text x=\"196\" y=\"118\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"var(--surface)\">K</text><line x1=\"48\" y1=\"352\" x2=\"24\" y2=\"366\" stroke=\"var(--surface)\" stroke-width=\"4.6\" stroke-linecap=\"round\"/><line x1=\"48\" y1=\"352\" x2=\"24\" y2=\"366\" stroke=\"var(--ink)\" stroke-width=\"2\" stroke-linecap=\"round\"/><circle cx=\"48\" cy=\"352\" r=\"3.8\" fill=\"var(--ink)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><circle cx=\"24\" cy=\"366\" r=\"10\" fill=\"var(--ink)\" stroke=\"var(--surface)\" stroke-width=\"2.4\"/><text x=\"24\" y=\"371\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"var(--surface)\">T</text><line x1=\"63\" y1=\"350\" x2=\"81\" y2=\"374\" stroke=\"var(--surface)\" stroke-width=\"4.6\" stroke-linecap=\"round\"/><line x1=\"63\" y1=\"350\" x2=\"81\" y2=\"374\" stroke=\"var(--w-d)\" stroke-width=\"2\" stroke-linecap=\"round\"/><circle cx=\"63\" cy=\"350\" r=\"3.8\" fill=\"var(--w-d)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><circle cx=\"81\" cy=\"374\" r=\"10\" fill=\"var(--w-d)\" stroke=\"var(--surface)\" stroke-width=\"2.4\"/><text x=\"81\" y=\"379\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"var(--surface)\">K</text><line x1=\"178.6\" y1=\"321\" x2=\"210.6\" y2=\"313\" stroke=\"var(--surface)\" stroke-width=\"4.6\" stroke-linecap=\"round\"/><line x1=\"178.6\" y1=\"321\" x2=\"210.6\" y2=\"313\" stroke=\"var(--w-j)\" stroke-width=\"2\" stroke-linecap=\"round\"/><circle cx=\"178.6\" cy=\"321\" r=\"3.8\" fill=\"var(--w-j)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><circle cx=\"210.6\" cy=\"313\" r=\"10\" fill=\"var(--w-j)\" stroke=\"var(--surface)\" stroke-width=\"2.4\"/><text x=\"210.6\" y=\"318\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"var(--surface)\">B</text><text x=\"84\" y=\"200\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"var(--ink)\">Jenis pertama</text><text x=\"84\" y=\"217\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">tumpu di tengah</text><text x=\"262\" y=\"200\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"var(--ink)\">Jenis kedua</text><text x=\"262\" y=\"217\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--w-j)\">beban di tengah</text><text x=\"280\" y=\"268\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"var(--ink)\">Jenis ketiga</text><text x=\"280\" y=\"285\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--w-d)\">kuasa di tengah</text><line x1=\"236\" y1=\"352\" x2=\"236\" y2=\"339.2\" stroke=\"var(--surface)\" stroke-width=\"7.4\" stroke-linecap=\"round\"/><path d=\"M236 330L241.8 340L230.2 340Z\" fill=\"var(--surface)\" stroke=\"var(--surface)\" stroke-width=\"3.4\" stroke-linejoin=\"round\"/><line x1=\"236\" y1=\"352\" x2=\"236\" y2=\"339.2\" stroke=\"var(--w-d)\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M236 330L241.8 340L230.2 340Z\" fill=\"var(--w-d)\"/><text x=\"248\" y=\"347\" text-anchor=\"start\" font-size=\"14\" font-weight=\"700\" fill=\"var(--w-d)\">gaya otot</text><line x1=\"236\" y1=\"360\" x2=\"236\" y2=\"372.8\" stroke=\"var(--surface)\" stroke-width=\"7.4\" stroke-linecap=\"round\"/><path d=\"M236 382L230.2 372L241.8 372Z\" fill=\"var(--surface)\" stroke=\"var(--surface)\" stroke-width=\"3.4\" stroke-linejoin=\"round\"/><line x1=\"236\" y1=\"360\" x2=\"236\" y2=\"372.8\" stroke=\"var(--w-j)\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M236 382L230.2 372L241.8 372Z\" fill=\"var(--w-j)\"/><text x=\"248\" y=\"376\" text-anchor=\"start\" font-size=\"14\" font-weight=\"700\" fill=\"var(--w-j)\">beban</text></svg>",
+          "src": "gambar/tiga-tubuh.webp",
+          "ukuran": [
+            720,
+            780
+          ],
+          "caption": "T titik tumpu, B beban, K tempat otot menarik."
+        },
+        {
+          "type": "text",
+          "html": "<table><thead><tr><th>Gerakan</th><th>Titik tumpu</th><th>Kuasa</th><th>Beban</th></tr></thead><tbody><tr><td>Menegakkan kepala</td><td>sendi kepala dan leher</td><td>otot leher belakang</td><td>berat kepala</td></tr><tr><td>Berjinjit</td><td>pangkal jari kaki</td><td>otot betis</td><td>berat badan</td></tr><tr><td>Menekuk lengan</td><td>siku</td><td>otot bisep</td><td>benda di tangan</td></tr></tbody></table>\n<p>Di lengan, kuasanya ada di tengah, jadi gayanya selalu rugi: 360&nbsp;N hanya untuk menahan 40&nbsp;N. Untungnya di gerak. Ototnya memendek 3&nbsp;cm saja, tanganmu sudah naik 27&nbsp;cm. <a href=\"https://openstax.org/books/college-physics-2e/pages/9-6-forces-and-torques-in-muscles-and-joints\">Kebanyakan otot</a> bekerja seperti ini, sehingga tangan dan kakimu bisa bergerak jauh dan cepat.</p>"
+        },
+        {
+          "type": "callout",
+          "variant": "tips",
+          "title": "Barang berat",
+          "html": "<p>Makin jauh beban dari sendi, makin kuat ototmu harus menarik. Jadi, peluk barang berat dekat badan.</p>"
         },
         {
           "type": "callout",
           "variant": "info",
-          "title": "Konsep Esensial",
-          "html": "<p>Leher mengangguk (tuas jenis I), berjinjit (tuas jenis II), menekuk lengan dengan otot bisep (tuas jenis III).</p>"
+          "title": "Catatan buku",
+          "html": "<p>Halaman 101 menyebut tulang tengkorak sebagai titik tumpu. Yang menjadi titik tumpu adalah <b>sendi</b> antara tengkorak dan tulang leher pertama. Tengkoraknya sendiri menjadi batang tuasnya.</p>"
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Menegakkan kepala",
+              "question": "<p>Berat kepala 50&nbsp;N, dan titik beratnya 2,5&nbsp;cm di depan sendi. Otot leher menarik 5&nbsp;cm di belakang sendi. Berapa gaya ototnya?</p>",
+              "steps": [
+                "<p>\\(50 \\times 2{,}5 = F \\times 5\\).</p>",
+                "<p>\\(F = \\dfrac{125}{5} = 25\\) N.</p>"
+              ]
+            },
+            {
+              "judul": "Memegang buku",
+              "question": "<p>Buku 30&nbsp;N ada di tanganmu, 32&nbsp;cm dari siku. Bisepmu menarik 4&nbsp;cm dari siku.</p>",
+              "steps": [
+                "<p>\\(F = \\dfrac{30 \\times 32}{4} =\\) [[240]] N.</p>",
+                "<p>Itu [[8]] kali berat bukunya.</p>"
+              ]
+            },
+            {
+              "judul": "Giliranmu",
+              "question": "<p>Bisepmu memendek 2&nbsp;cm. Ototnya menarik 4&nbsp;cm dari siku, dan tanganmu 36&nbsp;cm dari siku. Kira-kira berapa cm tanganmu bergerak?</p>",
+              "jawab": "18",
+              "satuan": "cm",
+              "keliru": [
+                {
+                  "jawab": "2",
+                  "html": "Itu pendeknya otot. Tanganmu lebih jauh dari siku, jadi geraknya lebih panjang."
+                },
+                {
+                  "jawab": "72",
+                  "html": "Bagi dulu dengan jarak ototnya dari siku, 4&nbsp;cm."
+                }
+              ],
+              "bahas": "Tanganmu \\(\\dfrac{36}{4} = 9\\) kali lebih jauh dari siku, jadi geraknya \\(9 \\times 2 = 18\\) cm."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Di dunia nyata",
+          "ikon": "globe",
+          "judul": "Ototmu bekerja lebih keras dari yang terlihat"
+        },
+        {
+          "type": "nyata",
+          "items": [
+            {
+              "judul": "Tendon di belakang tumitmu",
+              "ikon": "tulang",
+              "html": "<p>Otot betis menarik tumit lewat tendon Achilles. Saat kamu berjalan, tendon itu menahan gaya 3 sampai 4 kali berat badan. Saat berlari, <a href=\"https://pubmed.ncbi.nlm.nih.gov/36278501/\">4 sampai hampir 8 kali</a>.</p>"
+            },
+            {
+              "judul": "Kardus yang dipeluk",
+              "ikon": "koper",
+              "html": "<p>Lembaga keselamatan kerja di Amerika Serikat punya <a href=\"https://www.cdc.gov/niosh/media/pdfs/2026/06/94-110_2021-revision.pdf\">rumus batas berat angkatan</a>. Kalau barangnya dipegang 50&nbsp;cm dari badan, batasnya hanya setengah dari barang yang dipegang 25&nbsp;cm dari badan.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Saat menekuk lengan untuk mengangkat gelas, titik tumpunya adalah&nbsp;…</p>",
+          "options": {
+            "A": "siku",
+            "B": "telapak tangan",
+            "C": "otot bisep",
+            "D": "gelas"
+          },
+          "answer": "A",
+          "hint": "Bagian mana yang menjadi pusat putaran lengan bawahmu?",
+          "explanation": "Lengan bawah berputar di siku, jadi siku titik tumpunya. Bisep memberi kuasa, dan gelasnya beban."
+        },
+        {
+          "type": "check",
+          "question": "<p>Bayangkan bisep seseorang menempel sedikit lebih jauh dari siku. Dengan otot yang sama kuat, tangannya&nbsp;…</p>",
+          "options": {
+            "A": "lebih lemah, dan geraknya lebih pendek",
+            "B": "lebih kuat, dan geraknya lebih jauh",
+            "C": "lebih lemah, tetapi geraknya lebih jauh",
+            "D": "lebih kuat, tetapi geraknya lebih pendek"
+          },
+          "answer": "D",
+          "hint": "Lengan mana yang memanjang: lengan beban atau lengan kuasa?",
+          "explanation": "Lengan kuasanya memanjang, jadi beban yang sanggup diangkat lebih berat. Sebagai gantinya, untuk otot yang memendek sama banyak, tangannya bergerak lebih sedikit."
+        },
+        {
+          "type": "check",
+          "question": "<p>Menahan ember dengan lengan lurus ke depan jauh lebih melelahkan daripada dengan lengan tergantung di samping badan, karena&nbsp;…</p>",
+          "options": {
+            "A": "embernya menjadi lebih berat",
+            "B": "ember lebih jauh dari bahu, titik tumpunya",
+            "C": "otot berhenti bekerja kalau lengannya lurus",
+            "D": "titik tumpunya pindah ke tangan"
+          },
+          "answer": "B",
+          "hint": "Lengan yang lurus berputar di bahu. Seberapa jauh ember itu dari bahu, diukur mendatar?",
+          "explanation": "Lengan bebannya sepanjang lenganmu, jadi otot bahumu menarik sangat kuat. Saat lengannya tergantung, ember tepat di bawah bahu dan lengan bebannya hampir nol."
         }
       ]
     },
     {
       "id": "ringkasan-peta-konsep",
-      "title": "Rangkuman Bab & Uji Pemahaman Mandiri",
+      "title": "Rangkuman dan Latihan Usaha dan Energi",
       "kind": "latihan",
-      "duration": "3 menit",
+      "duration": "10 menit",
+      "ringkas": "Usaha, energi, daya, dan enam pesawat sederhana dalam satu lembar, lalu latihan yang menggabungkan semuanya.",
+      "pola": "rangkuman",
       "blocks": [
         {
-          "type": "example",
-          "title": "Contoh Soal Evaluasi",
-          "question": "<p>Sebuah bola bermassa 0,5 kg dilepaskan dari puncak lintasan luncur licin setinggi \\(h = 5\\) meter dari tanah (tanpa gesekan udara, \\(g = 10\\) m/s²). Tentukan kecepatan bola saat berada pada ketinggian 1,8 meter dari tanah!</p>",
-          "steps": [
-            "Gunakan Hukum Kekekalan Energi Mekanik: Em₁ = Em₂  ⇒ Ep₁ + Ek₁ = Ep₂ + Ek₂.",
-            "Keadaan 1 (puncak, dilepas dari keadaan diam, v₁ = 0): Ep₁ = mgh₁ = 0,5 × 10 × 5 = 25 Joule; Ek₁ = 0. Jadi Em₁ = 25 J.",
-            "Keadaan 2 (ketinggian h₂ = 1,8 m): Ep₂ = mgh₂ = 0,5 × 10 × 1,8 = 9 Joule.",
-            "Hitung energi kinetik di titik 2: Ek₂ = Em₁ - Ep₂ = 25 J - 9 J = 16 Joule.",
-            "Hitung kecepatan v₂: Ek₂ = 1/2 · m · v₂²  ⇒ 16 = 1/2 × 0,5 × v₂²  ⇒ 16 = 0,25 v₂²  ⇒ v₂² = 64  ⇒ v₂ = 8 m/s."
-          ],
-          "answer": "Kecepatan bola pada ketinggian 1,8 meter adalah 8 m/s."
+          "type": "bagian",
+          "nama": "Peta konsep",
+          "ikon": "percabangan",
+          "judul": "Semuanya berawal dari gaya dan jarak"
         },
         {
           "type": "text",
-          "html": "<p>Setelah menyelesaikan semua pelajaran di bab ini, uji pemahamanmu dengan kuis bab di bawah ini.</p>"
+          "html": "<p>Hampir semua hitungan di bab ini kembali ke satu perkalian.</p>"
+        },
+        {
+          "type": "alur",
+          "title": "Dari gaya sampai pesawat sederhana",
+          "items": [
+            {
+              "html": "Gaya dikali jarak yang searah"
+            },
+            {
+              "html": "<b>Usaha</b>, dalam joule"
+            },
+            {
+              "html": "Usaha mengubah energi: kinetik, potensial, atau panas"
+            }
+          ],
+          "cabang": [
+            "Seberapa cepat? Hitung dayanya",
+            "Seberapa banyak yang berguna? Hitung efisiensinya",
+            "Gayanya terlalu besar? Pakai pesawat sederhana"
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Lembar rangkuman",
+          "ikon": "daftar",
+          "judul": "Satu lembar untuk satu bab",
+          "utama": true
         },
         {
           "type": "cheatsheet",
-          "isMega": false,
-          "title": "Cheat Sheet: Usaha, Daya & Keuntungan Mekanik Pesawat Sederhana",
-          "subtitle": "Rangkuman rumus W = F·s, energi kinetik & potensial, tuas, bidang miring, dan katrol.",
-          "html": "\n<div class=\"cs-grid\">\n  <div class=\"cs-box\">\n    <h4>1. Usaha & Energi</h4>\n    <p>Usaha Mekanik: \\[ W = F \\cdot s, \\quad P = \\frac{W}{t} = F \\cdot v \\]</p>\n    <p>Energi Kinetik & Potensial Gravitasi:</p>\n    \\[ EK = \\frac{1}{2}mv^2, \\quad EP = mgh \\]\n  </div>\n  <div class=\"cs-box\">\n    <h4>2. Pesawat Sederhana & Keuntungan Mekanik (KM)</h4>\n    <ul>\n      <li><b>Tuas (Pengungkit):</b> \\(w \\cdot l_b = F \\cdot l_k \\implies KM = \\frac{w}{F} = \\frac{l_k}{l_b}\\)</li>\n      <li><b>Bidang Miring (panjang s, tinggi h):</b> \\(KM = \\frac{w}{F} = \\frac{s}{h}\\)</li>\n      <li><b>Katrol Tetap:</b> \\(KM = 1\\); <b>Katrol Bergerak:</b> \\(KM = 2\\); <b>Katrol Majemuk:</b> \\(KM = \\text{jumlah tali penumpu}\\).</li>\n    </ul>\n  </div>\n</div>\n"
+          "badge": "Lembar rangkuman",
+          "title": "Rangkuman Usaha, Energi, dan Pesawat Sederhana",
+          "subtitle": "Semua yang perlu diingat dari bab ini dalam satu lembar.",
+          "html": "<div class=\"cs-grid\">\n<div class=\"cs-box\"><h4>Usaha</h4>\\[W = F \\times s\\]\n<p>Jaraknya harus searah gaya. Satuannya joule. Bendanya diam, atau geraknya tegak lurus gaya: usahanya nol.</p></div>\n<div class=\"cs-box\"><h4>Energi kinetik</h4>\\[E_k = \\tfrac12 m v^2\\]\n<p>Kecepatan dua kali, energinya empat kali.</p></div>\n<div class=\"cs-box\"><h4>Energi potensial</h4>\\[E_p = m g h\\]\n<p>Tingginya diukur dari titik acuan yang kamu pilih.</p></div>\n<div class=\"cs-box\"><h4>Usaha dan energi</h4>\\[W = \\tfrac12 m v_2^2 - \\tfrac12 m v_1^2\\]\n<p>Usaha sama dengan perubahan energi kinetiknya.</p></div>\n<div class=\"cs-box\"><h4>Kekekalan energi</h4>\\[E_m = E_k + E_p\\]\n<p>Tanpa gesekan jumlahnya tetap. Dari keadaan diam, \\(v^2 = 2 g h\\). Dengan gesekan, sebagian menjadi panas.</p></div>\n<div class=\"cs-box\"><h4>Daya</h4>\\[P = \\frac{W}{t}\\]\n<p>Satu watt berarti satu joule setiap sekon.</p></div>\n<div class=\"cs-box\"><h4>Efisiensi</h4>\\[\\eta = \\frac{\\text{energi berguna}}{\\text{energi masuk}} \\times 100\\%\\]\n<p>Tidak pernah lebih dari 100%.</p></div>\n<div class=\"cs-box\"><h4>Pesawat sederhana</h4>\\[KM = \\frac{w}{F}\\]\n<p>Gaya yang lebih kecil dibayar dengan jarak yang lebih panjang. Usahanya tidak berkurang.</p></div>\n<div class=\"cs-box\"><h4>Tuas</h4>\\[w \\times l_b = F \\times l_k\\]\n<p>Yang di tengah menentukan jenisnya: 1 tumpu, 2 beban, 3 kuasa.</p></div>\n<div class=\"cs-box\"><h4>Bidang miring</h4>\\[KM = \\frac{s}{h}\\]\n<p>Makin panjang papannya, makin kecil gayanya.</p></div>\n<div class=\"cs-box\"><h4>Katrol</h4>\\[KM = n\\]\n<p>\\(n\\) banyak tali yang menopang beban.</p></div>\n<div class=\"cs-box\"><h4>Roda berporos</h4>\\[KM = \\frac{R}{r}\\]\n<p>Jari-jari roda dibagi jari-jari poros.</p></div>\n</div>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Kesalahan yang sering terjadi"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Lelah berarti melakukan usaha",
+              "salah": "Menahan tas berat selama 10 menit adalah usaha yang besar.",
+              "benar": "Tasnya tidak berpindah, jadi usahanya nol. Lelahnya karena ototmu terus memakai energi."
+            },
+            {
+              "judul": "Dua kali lebih cepat",
+              "salah": "Kecepatannya dua kali, jadi energi kinetiknya dua kali.",
+              "benar": "Energi kinetiknya empat kali, begitu juga jarak remnya."
+            },
+            {
+              "judul": "Katrol tetap meringankan beban",
+              "salah": "Dengan satu katrol tetap, gayanya tinggal setengah.",
+              "benar": "Gayanya sama dengan berat beban. Yang berubah hanya arahnya."
+            },
+            {
+              "judul": "Alat menghemat usaha",
+              "salah": "Lewat bidang miring, usahanya lebih kecil.",
+              "benar": "Gayanya lebih kecil, tetapi jaraknya lebih panjang. Usahanya tetap."
+            },
+            {
+              "judul": "Watt per jam",
+              "salah": "Daya kipas ini 50 watt per jam.",
+              "benar": "Watt sudah berarti joule setiap sekon. Dayanya 50 watt."
+            },
+            {
+              "judul": "Menghitung katrol",
+              "salah": "Katrolnya dua, jadi keuntungan mekanisnya pasti 2.",
+              "benar": "Hitung tali yang menopang beban. Dua katrol tetap hanya mengubah arah, jadi keuntungan mekanisnya tetap 1."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Latihan campuran",
+          "ikon": "papan-cek",
+          "judul": "Gabungkan beberapa pelajaran"
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Karung ke lantai atas",
+              "question": "<p>Karung 500&nbsp;N dinaikkan 3&nbsp;m dalam 10&nbsp;s dengan katrol majemuk. Bebannya ditopang dua tali, dan gesekannya diabaikan. Berapa gaya dan daya penariknya?</p>",
+              "steps": [
+                "<p>\\(F = \\dfrac{500}{2} = 250\\) N.</p>",
+                "<p>Tali yang ditarik \\(2 \\times 3 = 6\\) m.</p>",
+                "<p>\\(W = 250 \\times 6 = 1.500\\) J, sama dengan \\(500 \\times 3\\).</p>",
+                "<p>\\(P = \\dfrac{1.500}{10} = 150\\) W.</p>"
+              ]
+            },
+            {
+              "judul": "Batu dari tebing kecil",
+              "question": "<p>Batu 0,5&nbsp;kg jatuh dari ketinggian 1,8&nbsp;m tanpa hambatan udara. Berapa kelajuannya saat sampai di tanah?</p>",
+              "steps": [
+                "<p>\\(E_p = 0{,}5 \\times 10 \\times 1{,}8 =\\) [[9]] J.</p>",
+                "<p>\\(v^2 = 2 \\times 10 \\times 1{,}8 = 36\\), jadi \\(v =\\) [[6]] m/s.</p>"
+              ]
+            },
+            {
+              "judul": "Papan yang bergesekan",
+              "question": "<p>Peti 600&nbsp;N didorong ke panggung setinggi 1&nbsp;m lewat papan 5&nbsp;m. Efisiensi papannya 80%. Berapa gaya dorongnya?</p>",
+              "jawab": "150",
+              "satuan": "N",
+              "keliru": [
+                {
+                  "jawab": "120",
+                  "html": "Itu gaya kalau papannya licin. Sebagian usahamu menjadi panas."
+                },
+                {
+                  "jawab": "96",
+                  "html": "Gesekan menambah gaya yang diperlukan, bukan menguranginya."
+                }
+              ],
+              "bahas": "Petinya memerlukan \\(600 \\times 1 = 600\\) J. Itu 80% dari usahamu, jadi usahamu \\(\\dfrac{600}{80\\%} = 750\\) J, dan \\(F = \\dfrac{750}{5} = 150\\) N."
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "question": "<p>Motor listrik menaikkan beban 700&nbsp;N setinggi 4&nbsp;m dalam 14&nbsp;s. Daya yang berguna&nbsp;…</p>",
+          "options": {
+            "A": "50&nbsp;W",
+            "B": "200&nbsp;W",
+            "C": "2.800&nbsp;W",
+            "D": "39.200&nbsp;W"
+          },
+          "answer": "B",
+          "hint": "Hitung usahanya dulu, lalu bagi dengan waktunya.",
+          "explanation": "Usahanya \\(700 \\times 4 = 2.800\\) J, jadi dayanya \\(\\dfrac{2.800}{14} = 200\\) W. Kalau jawabanmu 39.200, usahanya kamu kalikan dengan waktu."
+        },
+        {
+          "type": "check",
+          "question": "<p>Peti yang sama dinaikkan 1&nbsp;m dengan tiga cara: diangkat langsung, lewat papan miring yang licin, dan dengan katrol bergerak. Yang sama di ketiga cara itu&nbsp;…</p>",
+          "options": {
+            "A": "gaya yang diberikan",
+            "B": "jarak yang ditempuh tangan",
+            "C": "keuntungan mekanisnya",
+            "D": "usaha untuk menaikkan petinya"
+          },
+          "answer": "D",
+          "hint": "Berat peti dan kenaikannya sama.",
+          "explanation": "Usaha pada peti selalu berat dikali kenaikannya. Yang berbeda gaya dan jarak tarikannya: gaya kecil berarti jarak panjang."
+        },
+        {
+          "type": "check",
+          "question": "<p>Kotak meluncur turun di papan yang kasar, lalu berhenti di lantai. Perubahan energinya&nbsp;…</p>",
+          "options": {
+            "A": "kinetik, lalu potensial, lalu panas",
+            "B": "potensial, lalu kinetik dan panas, lalu panas semua",
+            "C": "panas, lalu kinetik, lalu potensial",
+            "D": "potensial, lalu kinetik, lalu musnah"
+          },
+          "answer": "B",
+          "hint": "Papannya kasar, jadi gesekan bekerja sejak kotaknya mulai bergerak.",
+          "explanation": "Selama turun, energi potensialnya menjadi energi kinetik dan sebagian panas. Di lantai, sisa energi kinetiknya juga menjadi panas. Energinya tidak pernah musnah."
         },
         {
           "type": "kuis",
-          "text": "20 soal tentang usaha, daya, energi kinetik dan potensial, hukum kekekalan energi, dan pesawat sederhana. Setiap soal dilengkapi pembahasan."
+          "text": "20 soal tentang usaha, energi, daya, dan pesawat sederhana. Setiap soal dilengkapi pembahasan."
         }
       ]
     }

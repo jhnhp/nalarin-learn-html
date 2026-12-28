@@ -60,10 +60,17 @@ Usahanya tidak berkurang.
 $$w \times l_b = F \times l_k$$
 Yang di tengah menentukan jenisnya: 1 tumpu, 2 beban, 3 kuasa.
 
-### Bidang miring, katrol, roda berporos
-Bidang miring: $KM = \dfrac{s}{h}$
-Katrol: $KM$ sama dengan banyak tali yang menopang beban.
-Roda berporos: $KM = \dfrac{R}{r}$
+### Bidang miring
+$$KM = \frac{s}{h}$$
+Makin panjang papannya, makin kecil gayanya.
+
+### Katrol
+$$KM = n$$
+$n$ banyak tali yang menopang beban.
+
+### Roda berporos
+$$KM = \frac{R}{r}$$
+Jari-jari roda dibagi jari-jari poros.
 :::
 
 ## Jebakan umum | Kesalahan yang sering terjadi

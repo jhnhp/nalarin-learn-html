@@ -24,7 +24,7 @@ Motor yang melaju 36 km/jam berhenti 10 m setelah direm. Dengan gaya rem yang sa
 - * 40 m
 - 80 m
 terbukti: Kecepatannya dua kali, tetapi energinya empat kali. Gaya remnya sama, jadi jaraknya yang menjadi empat kali.
-meleset: 40 m. Kecepatannya dua kali, tetapi energinya empat kali. Gaya remnya sama, jadi jaraknya yang menjadi empat kali.
+meleset: Jawabannya 40 m. Kecepatannya dua kali, tetapi energinya empat kali. Gaya remnya sama, jadi jaraknya yang menjadi empat kali.
 :::
 
 ## Simulasi | Rem, lalu ukur bekasnya
