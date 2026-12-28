@@ -90,7 +90,7 @@ keliru: 24 | Itu masih dalam menit. Kalikan sekali lagi dengan 60.
 bahas: $0{,}4 \times 60 = 24$ menit, lalu $24 \times 60 = 1.440$ s.
 :::
 
-## Di dunia nyata | Kilogram yang disimpan di lemari besi
+## Di dunia nyata | Dulu kilogram adalah sebuah benda
 
 :::nyata
 ### Satu silinder logam untuk seluruh dunia

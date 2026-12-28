@@ -9,7 +9,7 @@ skrip: ukur
 
 ![Biji kopi dijepit rahang jangka sorong di atas meja kayu. Di belakangnya biji kopi lain tumpah dari karung](gambar/biji-kopi.webp)
 
-Lebar biji kopi ini lebih dari 6 mm, tetapi belum sampai 7 mm. Garis penggaris paling rapat 1 mm, jadi angka di antaranya hanya bisa dikira-kira.
+Panjang biji kopi ini lebih dari 9 mm, tetapi belum sampai 10 mm. Garis penggaris paling rapat 1 mm, jadi angka di antaranya hanya bisa dikira-kira.
 
 :::tanya
 Bagaimana mengukur sesuatu yang lebih kecil daripada jarak dua garis penggaris?
@@ -35,7 +35,7 @@ Benda dijepit di antara dua rahang. Skala kecil yang ikut bergeser disebut noniu
 
 :::alat sorong Jangka sorong
 Skala utama memberi milimeternya. Garis nonius yang lurus memberi angka di belakang koma.
-misi: kopi | Ukur biji kopi
+misi: kopi | Ukur lebar biji kopi
 misi: kancing | Ukur kancing
 misi: tutup | Ukur tutup botol
 :::
