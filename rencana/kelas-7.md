@@ -18,7 +18,7 @@ Bab semester genap didahulukan karena dipakai mulai Januari. Cakupannya menurut 
 | ☑ | 2 | IPA 7 Bumi dan Tata Surya | 10 | 183–akhir |
 | ☑ | 3 | Matematika 1 Bilangan Bulat | 12 | 1–34 |
 | ☑ | 3 | Matematika 2 Bilangan Rasional | 10 | 35–82 |
-| ☐ | 3 | Matematika 3 Rasio dan Perbandingan | 9 | 83–122 |
+| ☑ | 3 | Matematika 3 Rasio dan Perbandingan | 10 | 83–122 |
 | ☐ | 3 | Matematika 4 Bentuk Aljabar | 9 | 123–158 |
 | ☐ | 4 | IPA 1 Hakikat Ilmu Sains dan Metode Ilmiah | 9 | 1–44 |
 | ☐ | 4 | IPA 2 Zat dan Perubahannya | 10 | 45–80 |
@@ -152,17 +152,18 @@ Selesai 28 Desember 2026. Yang dulu belum diajarkan sekarang ada: kurs mata uang
 
 | # | Pelajaran | Asal | Pembuka atau alat |
 |---:|---|---|---|
-| 1 | Apa Itu Rasio | 1 | Campur sirup dan air. Kapan manisnya sama? |
-| 2 | Rasio Senilai | 2 | Tabel rasio yang barisnya bisa ditambah |
-| 3 | Bagian dan Keseluruhan | 3 | Model batang, termasuk rasio a : b : c dan selisih |
-| 4 | Harga Satuan dan Laju | 4 | Kemasan mana yang lebih murah? |
-| 5 | Perbandingan Senilai dan Grafiknya | 5, 6 | Geser titik di garis yang lewat nol |
-| 6 | Perbandingan Berbalik Nilai dan Grafiknya | 7, 8 | Simulasi lama `senilai-berbalik` |
-| 7 | Pekerja, Pakan, dan Kecepatan | 10 | Pilah cerita: senilai, berbalik nilai, atau bukan keduanya |
-| 8 | Skala dan Denah | 9 | Simulasi lama `skala-peta` |
-| 9 | Rangkuman | 11 | – |
+| 1 | Apa Itu Rasio | 1 | Dua kendi sirup: mana yang lebih manis? |
+| 2 | Rasio Senilai | 2 | Menakar beras dan air |
+| 3 | Bagian dan Keseluruhan | 3 | Upah mencuci mobil dipotong menjadi bagian yang sama |
+| 4 | Rasio Tiga Bagian | baru | Menyamakan balok, memindahkan kelereng |
+| 5 | Harga Satuan dan Laju | 4 | Kepadatan komodo, kemasan hemat, dan dua mobil |
+| 6 | Perbandingan Senilai dan Grafiknya | 5, 6 | Akuarium yang diisi sambil melihat grafiknya |
+| 7 | Perbandingan Berbalik Nilai dan Grafiknya | 7, 8 | Bekal nasi kemah dan roda gigi |
+| 8 | Pekerja, Pakan, dan Kecepatan | 10 | Pilah cerita, lalu tembok 60 bata |
+| 9 | Skala dan Denah | 9 | Satu pulau dengan tiga skala, dan denah kamar |
+| 10 | Rangkuman | 11 | – |
 
-Belum diajarkan: rasio tiga bagian a : b : c (2:11, 2:12, 3:11, 3:12). Pelajaran lama nomor 4 dan 5 kosong. Kuis utamanya 40 soal, jadi bab ini punya 80 soal.
+Selesai 28 Desember 2026. Pelajaran 4 ditambahkan karena rasio tiga bagian dan rasio yang berubah diminta tujuh soal di paket 2 dan 3 (2:11, 2:12, 2:17, 2:20, 3:11, 3:12, 3:17), sedangkan pelajaran 3 sudah memegang delapan soal paket 1. Kuis utamanya 40 soal, jadi bab ini punya 80 soal.
 
 ### Matematika 4 · Bentuk Aljabar
 
