@@ -1,401 +1,1848 @@
 {
   "title": "Kimia Hijau dalam Pembangunan Berkelanjutan 2030",
-  "summary": "Pengertian kimia hijau, 12 prinsipnya, unsur dan molekul dalam persamaan reaksi, atom ekonomi, serta proses kimia yang mendukung atau bertentangan dengan pembangunan berkelanjutan.",
+  "summary": "Mencegah limbah sejak awal, menyetarakan reaksi, menghitung atom ekonomi, sampai menghitung karbon dari campuran biodiesel.",
   "status": "lengkap",
+  "versi": 2,
   "lessons": [
     {
       "id": "latar-belakang-kimia-hijau",
-      "title": "Latar Belakang dan Urgensi Kimia Hijau (Green Chemistry)",
+      "title": "Mencegah, Bukan Membersihkan",
       "kind": "simulasi",
       "duration": "8 menit",
+      "ringkas": "Limbah yang tidak pernah terbentuk tidak perlu diolah, disimpan, atau dibersihkan.",
+      "pola": "sains",
+      "sampul": "gambar/dua-pabrik.webp",
+      "skrip": "hijau",
+      "soal": [
+        [
+          1,
+          2,
+          14
+        ]
+      ],
       "blocks": [
         {
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Dua pabrik, satu produk"
+        },
+        {
+          "type": "image",
+          "src": "gambar/dua-pabrik.webp",
+          "alt": "Dua pabrik di tepi sungai. Pabrik kiri punya cerobong berasap dan bak pengolah limbah yang airnya keruh, pabrik kanan bersih dan dikelilingi pohon",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
+        },
+        {
           "type": "text",
-          "html": "<p><b>Latar Belakang dan Urgensi Kimia Hijau (Green Chemistry)</b>: Dampak polusi industri kimia masa lalu (tragedi Bhopal, polusi DDT, kabut asap); pergeseran paradigma dari 'membersihkan limbah' ke 'mencegah limbah sejak awal'.</p>"
+          "html": "<p>Kedua pabrik membuat produk yang sama. Pabrik kiri menghasilkan banyak limbah, lalu mengolahnya di bak. Pabrik kanan mengubah cara membuatnya, sehingga limbahnya sangat sedikit.</p>"
         },
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Plastik Singkong Biodegradable dan Sintesis Obat Ramah Lingkungan",
-          "html": "<p>Kantong plastik belanjaan konvensional yang terbuat dari minyak bumi membutuhkan waktu ratusan tahun untuk terurai di tanah dan mencemari laut menjadi mikroplastik berbahaya. Kini, para ilmuwan telah menciptakan kantong plastik nabati berbasis pati singkong yang terurai alami menjadi kompos tanaman hanya dalam hitungan bulan!</p><p>Begitu pula dalam sintesis obat ibuprofen sakit kepala: metode lama menghasilkan 60% limbah berbahaya terbuang, namun metode baru mampu mengubah hampir 99% bahan baku menjadi produk obat tanpa limbah beracun: keunggulan dari <b>Kimia Hijau (Green Chemistry)</b>.</p>"
+          "type": "tanya",
+          "html": "<p>Kalau limbahnya sudah diolah, masih adakah masalahnya?</p>"
         },
         {
-          "type": "callout",
-          "variant": "sejarah",
-          "title": "Kilas Balik Sejarah: Paul Anastas dan John Warner Merumuskan 12 Prinsip Kimia Hijau",
-          "html": "<div class=\"history-meta\">\n  <span class=\"h-tag\">Tokoh: Paul Anastas & John Warner</span>\n  <span class=\"h-tag\">Tahun: 1998 M (Washington D.C. & Boston, Amerika Serikat)</span>\n  <span class=\"h-tag\">Krisis: Tragedi kebocoran gas metil isosianat di Bhopal India dan pencemaran limbah industri kimia beracun di sungai-sungai dunia.</span>\n</div>\n<p>Pada tahun 1998 di Badan Perlindungan Lingkungan AS (EPA), kimiawan <b>Paul Anastas</b> dan rekannya <b>John Warner</b> menerbitkan buku monumental <i>Green Chemistry: Theory and Practice</i>.</p><p>Anastas dan Warner mencetuskan paradigma revolusioner: daripada membersihkan racun setelah tumpah mencemari sungai, lebih baik merancang reaksi kimia sejak awal agar tidak menggunakan zat berbahaya sama sekali. Mereka merumuskan <b>12 Prinsip Kimia Hijau</b> yang kini menjadi panduan pembangunan berkelanjutan PBB (SDGs 2030).</p>"
+          "type": "bagian",
+          "nama": "Cerita penemuannya",
+          "ikon": "cerita",
+          "judul": "Dari membersihkan menjadi mencegah"
+        },
+        {
+          "type": "cerita",
+          "panel": [
+            {
+              "judul": "1990 · Washington",
+              "src": "gambar/cerita-katup.webp",
+              "alt": "Pipa besar dengan katup merah yang ditutup, di atas sungai yang jernih",
+              "ukuran": [
+                960,
+                640
+              ],
+              "html": "<p>Amerika Serikat mengesahkan undang-undang pencegahan pencemaran. Limbah harus dicegah di sumbernya dulu. Membuangnya menjadi pilihan terakhir.</p>"
+            },
+            {
+              "judul": "1991 · Washington",
+              "src": "gambar/cerita-labu.webp",
+              "alt": "Labu kimia berisi tanah yang ditumbuhi tunas, di sebelah model molekul",
+              "ukuran": [
+                960,
+                640
+              ],
+              "html": "<p>Di badan perlindungan lingkungan EPA, kimiawan Paul Anastas sudah punya nama untuk cara berpikir itu: <i>green chemistry</i>, atau kimia hijau.</p>"
+            },
+            {
+              "judul": "1998 · Dua belas prinsip",
+              "src": "gambar/cerita-buku.webp",
+              "alt": "Buku bersampul hijau bergambar daun dan molekul",
+              "ukuran": [
+                960,
+                640
+              ],
+              "html": "<p>Anastas dan John Warner menerbitkan buku yang memuat 12 prinsip kimia hijau. Prinsip pertamanya: cegah limbah.</p>"
+            }
+          ],
+          "sumber": "Sumber: <a href=\"https://www.epa.gov/p2/pollution-prevention-act-1990\">EPA</a> dan <a href=\"https://www.sciencehistory.org/stories/magazine/the-greening-of-chemistry/\">Science History Institute</a>."
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Mana yang meloloskan lebih banyak?"
+        },
+        {
+          "type": "tebak",
+          "id": "lolos",
+          "question": "<p>Pabrik A menghasilkan 50 ton limbah dan mengolah 90% di antaranya. Pabrik B menghasilkan 4 ton limbah tanpa mengolahnya. Limbah siapa yang lebih banyak lolos ke sungai?</p>",
+          "options": [
+            "Pabrik A",
+            "Pabrik B",
+            "Sama banyak"
+          ],
+          "benar": 0,
+          "terbukti": "Sisa 10% dari 50 ton masih 5 ton. Pabrik A juga masih harus mengurus 45 ton yang tertahan.",
+          "meleset": "Pabrik A. Sisa 10% dari 50 ton masih 5 ton, lebih banyak daripada 4 ton."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Olah atau cegah?",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "limbah",
+          "title": "Empat puluh ton limbah",
+          "caption": "<p>Satu titik mewakili satu ton. Angkanya contoh.</p>",
+          "misi": [
+            {
+              "k": "olah",
+              "t": "Dengan 40 ton limbah, buat yang lolos paling banyak 4 ton"
+            },
+            {
+              "k": "cegah",
+              "t": "Tanpa menahan apa pun di bak, buat yang lolos paling banyak 5 ton"
+            },
+            {
+              "k": "nol",
+              "t": "Buat tidak ada limbah yang perlu diurus"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Memaksimalkan efisiensi, meminimalkan bahaya"
         },
         {
           "type": "callout",
           "variant": "definisi",
-          "title": "Definisi Konseptual: Pencegahan Limbah, Atom Economy & Pelarut Aman",
-          "html": "<p><b>Kimia Hijau (Green Chemistry):</b> Desain produk dan proses kimiawi yang mengurangi atau menghilangkan penggunaan dan pembentukan zat-zat berbahaya bagi kesehatan manusia dan lingkungan hidup.</p><p><b>Ekonomi Atom (Atom Economy, % AE):</b> Ukuran efisiensi reaksi kimia yang menghitung persentase massa seluruh atom reaktan yang berhasil terinkorporasi masuk ke dalam produk target akhir yang diinginkan.</p><p><b>Pelarut Hijau (Green Solvents):</b> Penggantian pelarut organik volatil beracun dengan pelarut ramah lingkungan seperti air murni dan Karbon Dioksida Superkritis (\\(\\text{sc-CO}_2\\)).</p>"
+          "title": "Kimia hijau",
+          "html": "<p>Cara merancang produk dan proses kimia supaya bahan dan energinya dipakai seefisien mungkin, dan bahayanya bagi manusia serta lingkungan sekecil mungkin.</p>"
+        },
+        {
+          "type": "text",
+          "html": "<table><thead><tr><th></th><th>Mengolah limbah</th><th>Mencegah limbah</th></tr></thead><tbody><tr><td>Kapan</td><td>Setelah limbah terbentuk</td><td>Saat prosesnya dirancang</td></tr><tr><td>Sisanya</td><td>Lumpur dan air olahan masih harus diurus</td><td>Hampir tidak ada</td></tr><tr><td>Contohnya</td><td>Bak pengolah, penyaring asap</td><td>Mengganti reaksi, bahan, atau alatnya</td></tr></tbody></table>\n<p>Mengolah limbah tetap penting. Tetapi kimia hijau bertanya lebih dulu: bisakah limbah itu tidak terbentuk?</p>"
+        },
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "Catatan buku",
+          "html": "<p>Halaman 156 menulis istilah kimia hijau diperkenalkan pada 1998. Yang terbit pada 1998 adalah 12 prinsipnya. Istilahnya sudah dipakai di EPA pada 1991.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Di dunia nyata",
+          "ikon": "globe",
+          "judul": "Mencegah juga bisa di rumah"
+        },
+        {
+          "type": "nyata",
+          "items": [
+            {
+              "judul": "Deterjen sesuai takaran",
+              "ikon": "tetes",
+              "html": "<p>Menambah deterjen dua kali lipat tidak membuat baju dua kali lebih bersih. Yang bertambah hanya busa di selokan.</p>"
+            },
+            {
+              "judul": "Botol yang diisi ulang",
+              "ikon": "gelas",
+              "html": "<p>Botol sabun yang diisi lagi tidak menjadi sampah, jadi tidak perlu didaur ulang juga.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Sebuah katering selalu punya banyak sisa makanan. Tindakan yang mencegah limbah adalah&nbsp;…</p>",
+          "options": {
+            "A": "mengubur sisa makanan di kebun",
+            "B": "memasak sesuai jumlah pesanan",
+            "C": "mengolah sisa makanan menjadi kompos",
+            "D": "membungkus sisa makanan dengan rapi"
+          },
+          "answer": "B",
+          "hint": "Cari tindakan yang membuat sisanya tidak pernah ada.",
+          "explanation": "Memasak sesuai pesanan membuat sisanya tidak terbentuk. Mengompos itu baik, tetapi termasuk mengolah limbah yang sudah ada."
+        },
+        {
+          "type": "check",
+          "question": "<p>Pabrik C menghasilkan 30 ton limbah, dan 80% di antaranya tertahan di bak pengolah. Limbah yang lolos adalah&nbsp;…</p>",
+          "options": {
+            "A": "24 ton",
+            "B": "8 ton",
+            "C": "3 ton",
+            "D": "6 ton"
+          },
+          "answer": "D",
+          "hint": "Yang lolos adalah 20% sisanya.",
+          "explanation": "\\(20\\% \\times 30 = 6\\) ton. Angka 24 ton adalah yang tertahan dan masih harus diurus."
+        },
+        {
+          "type": "check",
+          "question": "<p>Pernyataan yang sesuai dengan kimia hijau adalah&nbsp;…</p>",
+          "options": {
+            "A": "bahaya suatu produk dikurangi sejak produknya dirancang",
+            "B": "semua bahan kimia harus dihindari",
+            "C": "limbah boleh banyak asalkan diolah",
+            "D": "bahan alami pasti aman, bahan buatan pasti berbahaya"
+          },
+          "answer": "A",
+          "hint": "Ingat kapan pencegahan dilakukan.",
+          "explanation": "Kimia hijau bekerja di tahap perancangan. Air, garam, dan udara juga bahan kimia, dan beberapa racun paling kuat justru alami."
+        }
+      ]
+    },
+    {
+      "id": "persamaan-reaksi",
+      "title": "Membaca Persamaan Reaksi",
+      "kind": "simulasi",
+      "duration": "8 menit",
+      "ringkas": "Satu baris rumus bisa bercerita apa yang bereaksi, apa hasilnya, dan apa wujudnya.",
+      "pola": "sains",
+      "sampul": "gambar/model-molekul.webp",
+      "skrip": "hijau",
+      "soal": [
+        [
+          3,
+          4,
+          6
+        ]
+      ],
+      "blocks": [
+        {
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Bulatan yang menempel"
+        },
+        {
+          "type": "image",
+          "src": "gambar/model-molekul.webp",
+          "alt": "Delapan model molekul di meja kayu, tersusun dari bulatan merah, putih, abu-abu, dan biru",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Setiap bulatan adalah satu atom: merah oksigen, putih hidrogen, abu-abu karbon, dan biru nitrogen. Bulatan yang menempel membentuk satu molekul.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Molekul mana yang tersusun dari satu jenis atom saja?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Hitung atomnya"
+        },
+        {
+          "type": "tebak",
+          "id": "tiga-metana",
+          "question": "<p>Model metana di meja punya 1 bulatan abu-abu dan 4 bulatan putih. Berapa bulatan putih di dalam \\(\\mathrm{3CH_4}\\)?</p>",
+          "options": [
+            "4",
+            "7",
+            "12"
+          ],
+          "benar": 2,
+          "terbukti": "Tiga molekul, masing-masing empat atom hidrogen.",
+          "meleset": "Ada 12. Angka 3 di depan melipatgandakan seluruh molekul: 3 atom karbon dan 12 atom hidrogen."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Angka di depan dan angka di bawah",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "rumus",
+          "title": "Pilih molekulnya, lalu ubah banyaknya",
+          "misi": [
+            {
+              "k": "ozon",
+              "t": "Cari molekul unsur yang tersusun dari tiga atom"
+            },
+            {
+              "k": "hidrogen",
+              "t": "Buat tepat 12 atom hidrogen"
+            },
+            {
+              "k": "oksigen",
+              "t": "Buat 8 atom oksigen dari molekul karbon dioksida"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Membaca dari kiri ke kanan"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg class=\"gambar\" viewBox=\"0 0 344 190\" role=\"img\" aria-label=\"Persamaan reaksi 2 H2 gas ditambah O2 gas menghasilkan 2 H2O cair, dengan penunjuk koefisien, indeks, wujud, pereaksi, dan hasil reaksi\" font-family=\"var(--font)\">\n<text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" stroke-linejoin=\"round\" x=\"26\" y=\"92\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"var(--w-j)\">2</text><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" stroke-linejoin=\"round\" x=\"46\" y=\"92\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"var(--ink)\">H</text><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" stroke-linejoin=\"round\" x=\"116\" y=\"92\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"var(--ink)\">+</text><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" stroke-linejoin=\"round\" x=\"142\" y=\"92\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"var(--ink)\">O</text><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" stroke-linejoin=\"round\" x=\"236\" y=\"92\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"var(--w-j)\">2</text><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" stroke-linejoin=\"round\" x=\"256\" y=\"92\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"var(--ink)\">H</text><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" stroke-linejoin=\"round\" x=\"284\" y=\"92\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"var(--ink)\">O</text><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" stroke-linejoin=\"round\" x=\"60\" y=\"99\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"var(--w-d)\">2</text><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" stroke-linejoin=\"round\" x=\"157\" y=\"99\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"var(--w-d)\">2</text><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" stroke-linejoin=\"round\" x=\"270\" y=\"99\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"var(--w-d)\">2</text><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" stroke-linejoin=\"round\" x=\"85\" y=\"92\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"var(--w-s)\">(g)</text><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" stroke-linejoin=\"round\" x=\"182\" y=\"92\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"var(--w-s)\">(g)</text><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" stroke-linejoin=\"round\" x=\"309\" y=\"92\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"var(--w-s)\">(l)</text><path d=\"M203 84H219M213 78L220 84L213 90\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M26 68L34 42\" stroke=\"var(--w-j)\" stroke-width=\"1.8\"/><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" stroke-linejoin=\"round\" x=\"50\" y=\"34\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--w-j)\">koefisien</text><path d=\"M157 104L150 124\" stroke=\"var(--w-d)\" stroke-width=\"1.8\"/><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" stroke-linejoin=\"round\" x=\"146\" y=\"140\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--w-d)\">indeks</text><path d=\"M182 74L190 42\" stroke=\"var(--w-s)\" stroke-width=\"1.8\"/><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" stroke-linejoin=\"round\" x=\"196\" y=\"34\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--w-s)\">wujud</text><path d=\"M16 156v6H196v-6M226 156v6H326v-6\" fill=\"none\" stroke=\"var(--muted)\" stroke-width=\"1.8\"/><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" stroke-linejoin=\"round\" x=\"106\" y=\"181\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">pereaksi</text><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" stroke-linejoin=\"round\" x=\"276\" y=\"181\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">hasil reaksi</text>\n</svg>",
+          "caption": "Panah dibaca \"menghasilkan\"."
+        },
+        {
+          "type": "callout",
+          "variant": "definisi",
+          "title": "Unsur dan senyawa",
+          "html": "<p><b>Molekul unsur</b> tersusun dari atom yang sejenis, misalnya \\(\\mathrm{O_2}\\) dan \\(\\mathrm{N_2}\\). <b>Molekul senyawa</b> tersusun dari atom yang berbeda jenis, misalnya \\(\\mathrm{CO_2}\\) dan \\(\\mathrm{H_2O}\\).</p>"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg class=\"gambar\" viewBox=\"0 0 336 110\" role=\"img\" aria-label=\"Garam di cawan bertanda s, air di gelas bertanda l, balon berisi gas bertanda g, dan larutan biru bertanda aq\" font-family=\"var(--font)\">\n<text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" stroke-linejoin=\"round\" x=\"42\" y=\"103\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">padat</text><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" stroke-linejoin=\"round\" x=\"1\" y=\"14\" text-anchor=\"start\" font-size=\"15\" font-weight=\"700\" fill=\"var(--w-d)\">(s)</text><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" stroke-linejoin=\"round\" x=\"126\" y=\"103\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">cair</text><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" stroke-linejoin=\"round\" x=\"85\" y=\"14\" text-anchor=\"start\" font-size=\"15\" font-weight=\"700\" fill=\"var(--w-d)\">(l)</text><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" stroke-linejoin=\"round\" x=\"210\" y=\"103\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">gas</text><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" stroke-linejoin=\"round\" x=\"169\" y=\"14\" text-anchor=\"start\" font-size=\"15\" font-weight=\"700\" fill=\"var(--w-d)\">(g)</text><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" stroke-linejoin=\"round\" x=\"294\" y=\"103\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">larutan</text><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" stroke-linejoin=\"round\" x=\"253\" y=\"14\" text-anchor=\"start\" font-size=\"15\" font-weight=\"700\" fill=\"var(--w-d)\">(aq)</text>\n</svg>",
+          "src": "gambar/wujud.webp",
+          "ukuran": [
+            1344,
+            440
+          ],
+          "caption": "Empat tanda wujud. Tanda (aq) berasal dari kata <i>aqueous</i>, larutan dalam air."
+        },
+        {
+          "type": "example",
+          "title": "Cangkang telur di dalam cuka",
+          "question": "<p>Cangkang telur yang direndam cuka mengeluarkan gelembung. Reaksinya:</p>\n\\[\\mathrm{CaCO_3(s)} + \\mathrm{2CH_3COOH(aq)} \\rightarrow \\mathrm{Ca(CH_3COO)_2(aq)} + \\mathrm{H_2O(l)} + \\mathrm{CO_2(g)}\\]\n<p>Zat apa yang ada di dalam gelembung itu?</p>",
+          "steps": [
+            "Gelembung berisi gas, jadi cari tanda (g).",
+            "Gas itu hasil reaksi, jadi letaknya setelah panah.",
+            "Yang memenuhi keduanya hanya \\(\\mathrm{CO_2}\\)."
+          ],
+          "answer": "karbon dioksida"
+        },
+        {
+          "type": "bagian",
+          "nama": "Di dunia nyata",
+          "ikon": "globe",
+          "judul": "Reaksi yang membantu bumi"
+        },
+        {
+          "type": "nyata",
+          "items": [
+            {
+              "judul": "Fotosintesis",
+              "ikon": "pohon",
+              "html": "<p>\\(\\mathrm{6CO_2 + 6H_2O \\rightarrow C_6H_{12}O_6 + 6O_2}\\). Di kiri panah ada \\(\\mathrm{CO_2}\\) yang diambil dari udara. Di kanannya ada glukosa dan oksigen.</p>"
+            },
+            {
+              "judul": "Soda kue di adonan",
+              "ikon": "tunas",
+              "html": "<p>Soda kue melepaskan gas \\(\\mathrm{CO_2}\\) yang membuat roti mengembang. Tidak semua reaksi kimia berbahaya.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Di antara zat berikut, yang termasuk molekul senyawa adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(\\mathrm{Cl_2}\\)",
+            "B": "\\(\\mathrm{S_8}\\)",
+            "C": "\\(\\mathrm{NH_3}\\)",
+            "D": "\\(\\mathrm{P_4}\\)"
+          },
+          "answer": "C",
+          "hint": "Cari yang memuat lebih dari satu jenis atom.",
+          "explanation": "\\(\\mathrm{NH_3}\\) tersusun dari nitrogen dan hidrogen. Tiga lainnya hanya punya satu jenis atom, walaupun atomnya banyak."
+        },
+        {
+          "type": "check",
+          "question": "<p>Garam dapur yang larut di air laut ditulis&nbsp;…</p>",
+          "options": {
+            "A": "\\(\\mathrm{NaCl(aq)}\\)",
+            "B": "\\(\\mathrm{NaCl(s)}\\)",
+            "C": "\\(\\mathrm{NaCl(l)}\\)",
+            "D": "\\(\\mathrm{NaCl(g)}\\)"
+          },
+          "answer": "A",
+          "hint": "Garamnya tidak meleleh, tetapi larut.",
+          "explanation": "Zat yang larut dalam air diberi tanda (aq). Tanda (l) untuk garam yang meleleh karena sangat panas."
+        },
+        {
+          "type": "check",
+          "question": "<p>Banyak atom oksigen di dalam \\(\\mathrm{3Fe_2O_3}\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "3",
+            "B": "6",
+            "C": "15",
+            "D": "9"
+          },
+          "answer": "D",
+          "hint": "Kalikan koefisien dengan indeks oksigennya.",
+          "explanation": "\\(3 \\times 3 = 9\\). Angka 6 adalah banyak atom besinya, dan 15 adalah jumlah semua atom."
+        }
+      ]
+    },
+    {
+      "id": "menyetarakan-reaksi",
+      "title": "Menyetarakan Reaksi",
+      "kind": "simulasi",
+      "duration": "11 menit",
+      "ringkas": "Atom tidak hilang dan tidak muncul tiba-tiba. Jumlahnya di kiri dan di kanan panah harus sama.",
+      "pola": "sains",
+      "sampul": "gambar/kompor-gas.webp",
+      "skrip": "hijau",
+      "soal": [
+        [
+          7,
+          13,
+          15
+        ]
+      ],
+      "blocks": [
+        {
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Ke mana perginya gas kompor?"
+        },
+        {
+          "type": "image",
+          "src": "gambar/kompor-gas.webp",
+          "alt": "Api biru kompor gas di bawah panci baja",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Elpiji sebagian besar berisi propana dan butana. Saat propana terbakar, yang keluar adalah karbon dioksida dan uap air. Atomnya masih sama, hanya pasangannya yang berganti.</p>"
+        },
+        {
+          "type": "tebak",
+          "id": "tiga-karbon",
+          "question": "<p>Satu molekul propana, \\(\\mathrm{C_3H_8}\\), punya 3 atom karbon. Berapa molekul \\(\\mathrm{CO_2}\\) yang terbentuk?</p>",
+          "options": [
+            "1",
+            "3",
+            "8"
+          ],
+          "benar": 1,
+          "terbukti": "Setiap \\(\\mathrm{CO_2}\\) hanya memuat satu atom karbon.",
+          "meleset": "Ada 3. Setiap \\(\\mathrm{CO_2}\\) hanya memuat satu atom karbon, jadi tiga atom karbon membentuk tiga molekul."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Samakan jumlah atomnya",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "setara",
+          "title": "Ubah koefisiennya sampai setara",
+          "caption": "<p>Rumus molekulnya tidak boleh diubah. Yang boleh diubah hanya banyaknya.</p>",
+          "misi": [
+            {
+              "k": "propana",
+              "t": "Setarakan pembakaran propana"
+            },
+            {
+              "k": "amonia",
+              "t": "Setarakan pembuatan amonia"
+            },
+            {
+              "k": "metanol",
+              "t": "Setarakan pembuatan metanol"
+            },
+            {
+              "k": "kurang",
+              "t": "Setarakan pembakaran propana yang kekurangan oksigen"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Karbon, hidrogen, lalu oksigen"
+        },
+        {
+          "type": "callout",
+          "variant": "tips",
+          "title": "Urutan yang paling cepat",
+          "html": "<p>Untuk reaksi pembakaran, setarakan C dulu, lalu H, dan O paling akhir. Oksigen berdiri sendiri sebagai \\(\\mathrm{O_2}\\), jadi mudah disesuaikan.</p>"
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Propana di kompor",
+              "question": "<p>\\(\\mathrm{C_3H_8 + O_2 \\rightarrow CO_2 + H_2O}\\)</p>",
+              "steps": [
+                "<p>Karbon: 3 di kiri, jadi tulis \\(\\mathrm{3CO_2}\\).</p>",
+                "<p>Hidrogen: 8 di kiri, jadi tulis \\(\\mathrm{4H_2O}\\).</p>",
+                "<p>Oksigen di kanan: \\(3 \\times 2 + 4 = 10\\), jadi tulis \\(\\mathrm{5O_2}\\).</p>",
+                "<p>Hasilnya \\(\\mathrm{C_3H_8 + 5O_2 \\rightarrow 3CO_2 + 4H_2O}\\).</p>"
+              ]
+            },
+            {
+              "judul": "Gas untuk mengelas",
+              "question": "<p>\\(\\mathrm{C_2H_2 + O_2 \\rightarrow CO_2 + H_2O}\\)</p>",
+              "steps": [
+                "<p>Karbon: 2 di kiri, jadi koefisien \\(\\mathrm{CO_2}\\) adalah [[2]].</p>",
+                "<p>Hidrogen: 2 di kiri, jadi koefisien \\(\\mathrm{H_2O}\\) adalah [[1]].</p>",
+                "<p>Oksigen di kanan ada \\(2 \\times 2 + 1 =\\) [[5]], jadi \\(\\mathrm{O_2}\\) perlu \\(\\frac52\\).</p>",
+                "<p>Kalikan semuanya dengan 2. Koefisien \\(\\mathrm{C_2H_2}\\) menjadi 2, dan \\(\\mathrm{O_2}\\) menjadi [[5]].</p>"
+              ]
+            },
+            {
+              "judul": "Hidrogen peroksida",
+              "question": "<p>Setarakan \\(\\mathrm{H_2O_2 \\rightarrow H_2O + O_2}\\) dengan bilangan bulat terkecil. Berapa jumlah semua koefisiennya?</p>",
+              "jawab": "5",
+              "keliru": [
+                {
+                  "jawab": "3",
+                  "html": "Kalau semua koefisiennya 1, oksigennya 2 di kiri dan 3 di kanan."
+                },
+                {
+                  "jawab": "6",
+                  "html": "Periksa lagi oksigennya: \\(\\mathrm{O_2}\\) cukup satu."
+                }
+              ],
+              "bahas": "\\(\\mathrm{2H_2O_2 \\rightarrow 2H_2O + O_2}\\), jadi jumlahnya \\(2 + 2 + 1 = 5\\)."
+            }
+          ]
         },
         {
           "type": "callout",
           "variant": "rumus",
-          "title": "Formulasi Utama Ekonomi Atom & Faktor Lingkungan (E-Factor)",
-          "html": "<div class=\"fc-display\">\n\\[ \\%\\text{Atom Economy} = \\frac{\\text{Massa Molar Produk Sasaran}}{\\Sigma \\text{Massa Molar Seluruh Reaktan}} \\times 100\\%, \\qquad E\\text{-Factor} = \\frac{m_{\\text{total limbah}}}{m_{\\text{produk}}} \\]\n</div>\n<table class=\"var-table\">\n  <thead><tr><th>Simbol</th><th>Besaran / Keterangan</th><th>Satuan / Domain</th></tr></thead>\n  <tbody>\n    <tr><td class=\"sym\">\\(\\%\\text{Atom Economy}\\)</td><td>Persentase efisiensi atomik konversi reaktan ke produk</td><td class=\"unit\">persen (%)</td></tr>\n    <tr><td class=\"sym\">\\(E\\text{-Factor}\\)</td><td>Rasio massa limbah terbuang per kilogram produk yang dihasilkan</td><td class=\"unit\">rasio massa (tanpa satuan)</td></tr>\n    <tr><td class=\"sym\">\\(m_{\\text{total limbah}}\\)</td><td>Massa total bahan samping, pelarut terbuang, dan limbah</td><td class=\"unit\">\\(\\text{kg}\\)</td></tr>\n    <tr><td class=\"sym\">\\(m_{\\text{produk}}\\)</td><td>Massa bersih produk target bernilai guna yang dihasilkan</td><td class=\"unit\">\\(\\text{kg}\\)</td></tr>\n  </tbody>\n</table>\n<p style=\"margin-top:10px;\"><small><b>Catatan Kunci:</b> Reaksi adisi murni memiliki efisiensi ekonomi atom 100% karena seluruh atom reaktan menyatu ke dalam molekul produk tanpa menyisakan molekul sampingan.</small></p>"
+          "title": "Perbandingan volume gas",
+          "html": "<p>Pada suhu dan tekanan yang sama, perbandingan volume gas sama dengan perbandingan koefisiennya.</p>\n\\[\\mathrm{N_2(g) + 3H_2(g) \\rightarrow 2NH_3(g)}\\]\n<p>Jadi 1&nbsp;L nitrogen bereaksi dengan 3&nbsp;L hidrogen menjadi 2&nbsp;L amonia.</p>"
+        },
+        {
+          "type": "callout",
+          "variant": "awas",
+          "title": "Kalau oksigennya kurang",
+          "html": "<p>Karbonnya tidak sempat menjadi \\(\\mathrm{CO_2}\\), tetapi berhenti sebagai karbon monoksida, \\(\\mathrm{CO}\\). Gas ini <a href=\"https://www.cdc.gov/carbon-monoxide/about/index.html\">tidak berwarna dan tidak berbau</a>, dan beracun.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Di dunia nyata",
+          "ikon": "globe",
+          "judul": "Bahan bakar dari gas buang"
+        },
+        {
+          "type": "nyata",
+          "items": [
+            {
+              "judul": "Metanol dari Islandia",
+              "ikon": "globe",
+              "html": "<p>Sebuah pabrik di Islandia mereaksikan \\(\\mathrm{CO_2}\\) dari pembangkit panas bumi dengan hidrogen dari air: \\(\\mathrm{CO_2 + 3H_2 \\rightarrow CH_3OH + H_2O}\\). Kapasitasnya <a href=\"https://carbonrecycling.com/projects/george-olah\">4.000 ton metanol per tahun</a>.</p>"
+            }
+          ]
         },
         {
           "type": "callout",
           "variant": "info",
-          "title": "Konsep Esensial",
-          "html": "<p>Dampak polusi industri kimia masa lalu (tragedi Bhopal, polusi DDT, kabut asap); pergeseran paradigma dari 'membersihkan limbah' ke 'mencegah limbah sejak awal'.</p>"
+          "title": "Catatan buku",
+          "html": "<p>Halaman 152 menulis pembuatan metanol sebagai \\(\\mathrm{2CO_2 + 4H_2 \\rightarrow 2CH_3OH}\\). Oksigennya 4 di kiri tetapi 2 di kanan, jadi persamaan itu belum setara. Air yang ikut terbentuk belum ditulis.</p>"
         },
         {
-          "type": "sim",
-          "src": "sim/prinsip-hijau.html",
-          "title": "Detektif kimia hijau",
-          "height": 560,
-          "caption": "Baca setiap kasus dan pilih prinsip yang paling sesuai. Coba capai skor sempurna untuk 12 kasus."
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Koefisien yang menyetarakan C₂H₅OH + O₂ → CO₂ + H₂O berturut-turut adalah ....",
+          "question": "<p>Koefisien terkecil yang menyetarakan \\(\\mathrm{Fe + O_2 \\rightarrow Fe_2O_3}\\) berturut-turut adalah&nbsp;…</p>",
           "options": {
-            "A": "1, 3, 2, 3",
-            "B": "1, 2, 2, 3",
-            "C": "2, 3, 4, 6",
-            "D": "1, 3, 3, 2"
+            "A": "2, 3, dan 1",
+            "B": "4, 3, dan 2",
+            "C": "2, 1, dan 1",
+            "D": "4, 6, dan 2"
           },
-          "answer": "A",
-          "hint": "Setarakan C, lalu H, lalu O.",
-          "explanation": "C: 2CO₂; H: 3H₂O; O kanan = 4 + 3 = 7, kiri sudah ada 1 dari etanol, jadi O₂ = 3."
+          "answer": "B",
+          "hint": "Buat jumlah atom oksigennya 6 di kedua sisi.",
+          "explanation": "\\(\\mathrm{4Fe + 3O_2 \\rightarrow 2Fe_2O_3}\\). Besi 4 dan oksigen 6 di kedua sisi."
         },
         {
-          "type": "example",
-          "title": "Contoh Terpandu: Pemecahan Masalah Latar Belakang dan Urgensi Kimia Hi",
-          "question": "<p>Diberikan permasalahan terkait konsep Latar Belakang dan Urgensi Kimia Hijau (Green Chemistry). Bagaimanakah langkah analisis yang sistematis dan benar untuk memecahkan persoalan ini?</p>",
-          "steps": [
-            "Langkah 1 (Identifikasi Informasi): Tuliskan seluruh besaran atau variabel yang diketahui dari soal dan tetapkan target yang dicari.",
-            "Langkah 2 (Pilih Prinsip / Rumus Kunci): Gunakan persamaan Formula Persentase Ekonomi Atom & Faktor Lingkungan (E-Factor) yang menghubungkan variabel-variabel tersebut.",
-            "Langkah 3 (Substitusi dan Komputasi): Masukkan nilai-nilai numerik ke dalam persamaan dan lakukan perhitungan aljabar secara cermat.",
-            "Langkah 4 (Evaluasi Fisis / Matematis): Verifikasi kebenaran satuan dan pastikan hasil akhir masuk akal secara logika nalar."
-          ],
-          "answer": "Dengan menerapkan prinsip dasar Definisi Konseptual: Kimia Hijau & Ekonomi Atom, solusi diperoleh secara terstruktur dan tepat."
+          "type": "check",
+          "question": "<p>\\(\\mathrm{2CO(g) + O_2(g) \\rightarrow 2CO_2(g)}\\). Untuk membakar habis 10&nbsp;L gas \\(\\mathrm{CO}\\), pada suhu dan tekanan yang sama diperlukan gas oksigen sebanyak&nbsp;…</p>",
+          "options": {
+            "A": "20&nbsp;L",
+            "B": "10&nbsp;L",
+            "C": "2&nbsp;L",
+            "D": "5&nbsp;L"
+          },
+          "answer": "D",
+          "hint": "Perbandingan volumenya \\(2 : 1\\).",
+          "explanation": "Oksigennya separuh dari \\(\\mathrm{CO}\\), yaitu \\(10 : 2 = 5\\) L."
+        },
+        {
+          "type": "check",
+          "question": "<p>Persamaan setara yang menunjukkan pembakaran tidak sempurna adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(\\mathrm{2C_2H_6 + 5O_2 \\rightarrow 4CO + 6H_2O}\\)",
+            "B": "\\(\\mathrm{2C_2H_6 + 7O_2 \\rightarrow 4CO_2 + 6H_2O}\\)",
+            "C": "\\(\\mathrm{2H_2 + O_2 \\rightarrow 2H_2O}\\)",
+            "D": "\\(\\mathrm{C + O_2 \\rightarrow CO_2}\\)"
+          },
+          "answer": "A",
+          "hint": "Lihat karbonnya menjadi apa.",
+          "explanation": "Karbon yang berhenti sebagai \\(\\mathrm{CO}\\) menandakan oksigennya kurang. Etana yang terbakar sempurna memerlukan 7 molekul oksigen, bukan 5."
         }
       ]
     },
     {
-      "id": "12-prinsip-kimia-hijau-bagian-1",
-      "title": "Dua Belas Prinsip Kimia Hijau (Prinsip 1–6): Desain Sintesis Aman dan Bersih",
+      "id": "dua-belas-prinsip",
+      "title": "Dua Belas Prinsip",
       "kind": "simulasi",
-      "duration": "6 menit",
+      "duration": "9 menit",
+      "ringkas": "Dua belas pertanyaan untuk memeriksa seberapa hijau sebuah proses.",
+      "pola": "sains",
+      "sampul": "gambar/dua-belas-prinsip.webp",
+      "skrip": "hijau",
+      "lama": [
+        "12-prinsip-kimia-hijau-bagian-1",
+        "12-prinsip-kimia-hijau-bagian-2"
+      ],
+      "soal": [
+        [
+          5,
+          9,
+          10,
+          16
+        ]
+      ],
       "blocks": [
         {
-          "type": "text",
-          "html": "<p><b>Kimia hijau</b> (<i>green chemistry</i>) adalah pendekatan kimia yang memaksimalkan efisiensi dan meminimalkan bahaya bagi kesehatan manusia dan lingkungan, mulai dari perancangan produk hingga prosesnya. Bahaya yang dihindari antara lain ledakan, sifat mudah terbakar, racun, zat penyebab kanker, penipisan ozon, pemanasan global, dan pencemaran.</p>"
-        },
-        {
-          "type": "text",
-          "html": "<p>Istilah dan <b>12 prinsip kimia hijau</b> diperkenalkan oleh <b>Paul Anastas</b> (dijuluki Bapak Kimia Hijau) dan <b>John Warner</b> pada 1998, bersama lembaga perlindungan lingkungan Amerika Serikat (EPA). Gagasan kimia berkelanjutan sebenarnya sudah dirintis Giacomo Ciamician (1857–1922), pelopor fotokimia dan energi surya.</p>"
-        },
-        {
-          "type": "text",
-          "html": "<table><tr><th>Konsep</th><th>Inti</th></tr><tr><td>Kimia hijau</td><td>efisien dan aman; Anastas dan Warner (1998)</td></tr><tr><td>12 prinsip</td><td>cegah limbah, atom ekonomi, sintesis aman, bahan aman, pelarut aman, efisiensi energi, bahan terbarukan, kurangi turunan, katalis, mudah terurai, analisis langsung, cegah kecelakaan</td></tr><tr><td>Persamaan reaksi</td><td>wujud (s, l, g, aq), koefisien setara</td></tr><tr><td>Atom ekonomi</td><td>massa produk yang diinginkan ÷ massa pereaksi × 100%</td></tr><tr><td>SDGs</td><td>3, 6, 7, 13, 14, 15</td></tr></table>"
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Mulai dari mana?"
         },
         {
           "type": "image",
-          "src": "gambar/atom-molekul.svg",
-          "alt": "Perbedaan atom, molekul unsur, dan molekul senyawa",
-          "width": 620,
-          "caption": "Atom, molekul unsur, dan molekul senyawa."
-        },
-        {
-          "type": "callout",
-          "variant": "awas",
-          "title": "Catatan buku",
-          "html": "<p>Buku menuliskan pembuatan metanol sebagai 2CO₂ + 4H₂ → 2CH₃OH; persamaan itu belum setara (atom O dan H tidak sama). Persamaan yang benar: <b>CO₂ + 3H₂ → CH₃OH + H₂O</b>. Buku juga menulis \"HClFC\"; singkatan yang lazim adalah <b>HCFC</b> (hidroklorofluorokarbon).</p>"
-        },
-        {
-          "type": "callout",
-          "variant": "info",
-          "title": "Atom ekonomi bukan satu-satunya ukuran",
-          "html": "<p>Etanol dari etena + air memiliki atom ekonomi 100%, tetapi etena berasal dari minyak bumi (tak terbarukan). Fermentasi atom ekonominya hanya ±51%, tetapi bahan bakunya terbarukan dan berlangsung pada suhu ruang. Pilihan proses terbaik harus menimbang beberapa prinsip sekaligus.</p>"
-        },
-        {
-          "type": "callout",
-          "variant": "awas",
-          "title": "Kesalahan yang sering terjadi",
-          "html": "<ul><li>Menyamakan \"mengolah limbah\" dengan \"mencegah limbah\".</li><li>Menghitung atom ekonomi tanpa mengalikan koefisien.</li><li>Menganggap bahan alami pasti aman dan bahan buatan pasti berbahaya.</li></ul>"
-        },
-        {
-          "type": "sim",
-          "src": "sim/atom-ekonomi.html",
-          "title": "Kalkulator atom ekonomi",
-          "height": 470,
-          "caption": "Bandingkan dua cara membuat etanol. Mengapa reaksi adisi seperti etena + air dan proses Haber mencapai 100%?"
-        },
-        {
-          "type": "check",
-          "question": "Pernyataan yang paling tepat tentang kimia hijau adalah ....",
-          "options": {
-            "A": "menghentikan semua penggunaan bahan kimia",
-            "B": "pendekatan kimia yang memaksimalkan efisiensi dan meminimalkan bahaya bagi manusia dan lingkungan",
-            "C": "kimia yang hanya mempelajari tumbuhan hijau",
-            "D": "mengganti semua bahan kimia dengan bahan alami"
-          },
-          "answer": "B",
-          "hint": "Kimia tetap dipakai, tetapi lebih aman.",
-          "explanation": "Kimia hijau tidak melarang bahan kimia, tetapi merancang produk dan proses yang efisien dan aman."
-        },
-        {
-          "type": "check",
-          "question": "Penggunaan energi terbarukan seperti biodiesel dan panas bumi paling sesuai dengan SDGs nomor 7, yaitu ....",
-          "options": {
-            "A": "air bersih dan sanitasi",
-            "B": "energi bersih dan terjangkau",
-            "C": "pendidikan berkualitas",
-            "D": "kehidupan di bawah laut"
-          },
-          "answer": "B",
-          "hint": "Tujuan ke-7.",
-          "explanation": "SDGs 7 adalah energi bersih dan terjangkau."
-        }
-      ]
-    },
-    {
-      "id": "12-prinsip-kimia-hijau-bagian-2",
-      "title": "Dua Belas Prinsip Kimia Hijau (Prinsip 7–12): Bahan Terbarukan, Katalisis, dan Pencegahan Polusi",
-      "kind": "artikel",
-      "duration": "5 menit",
-      "blocks": [
-        {
-          "type": "text",
-          "html": "<table><tr><th>Proses kimia yang \"hijau\"</th><th>Persamaan</th><th>Manfaat</th></tr><tr><td>Fotosintesis</td><td>6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂</td><td>menyerap CO₂ penyebab pemanasan global, menghasilkan O₂ dan glukosa</td></tr><tr><td>Metanol hijau</td><td>CO₂ + 3H₂ → CH₃OH + H₂O</td><td>memanfaatkan CO₂ buangan (misalnya dari sumur panas bumi di Islandia) menjadi bahan bakar</td></tr><tr><td>Elektrolisis air dengan listrik terbarukan</td><td>2H₂O → 2H₂ + O₂</td><td>menghasilkan hidrogen tanpa bahan bakar fosil</td></tr></table>"
+          "src": "gambar/dua-belas-prinsip.webp",
+          "alt": "Dua belas ubin, masing-masing dengan satu benda: tempat sampah, molekul, labu, botol sabun, tetes air, kilat, tunas, kotak dengan panah, enzim, gelas yang hancur, alat ukur, dan helm",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
         },
         {
           "type": "text",
-          "html": "<table><tr><th>No.</th><th>Prinsip</th><th>Maksud</th></tr><tr><td>1</td><td>Mencegah limbah</td><td>lebih baik mencegah limbah daripada mengolahnya setelah terbentuk</td></tr><tr><td>2</td><td>Memaksimalkan atom ekonomi</td><td>sebanyak mungkin atom pereaksi menjadi produk akhir</td></tr><tr><td>3</td><td>Sintesis kimia yang tidak berbahaya</td><td>rute sintesis yang tidak memakai atau menghasilkan zat beracun</td></tr><tr><td>4</td><td>Mendesain bahan kimia yang aman</td><td>produk tetap berfungsi, tetapi toksisitasnya rendah</td></tr><tr><td>5</td><td>Menggunakan pelarut dan kondisi reaksi yang aman</td><td>pelarut paling aman (misalnya air) dan sesedikit mungkin</td></tr><tr><td>6</td><td>Efisiensi energi</td><td>reaksi pada suhu dan tekanan ruang bila memungkinkan</td></tr><tr><td>7</td><td>Menggunakan bahan baku terbarukan</td><td>bahan dari tumbuhan/hasil pertanian, bukan minyak bumi</td></tr><tr><td>8</td><td>Mengurangi bahan turunan</td><td>mengurangi tahap dan pereaksi tambahan</td></tr><tr><td>9</td><td>Menggunakan katalis</td><td>katalis meningkatkan selektivitas, mengurangi limbah, waktu, dan energi</td></tr><tr><td>10</td><td>Mendesain produk yang terdegradasi setelah digunakan</td><td>bahan mudah terurai dan tidak menumpuk di lingkungan</td></tr><tr><td>11</td><td>Analisis langsung (real time) untuk mencegah polusi</td><td>pemantauan proses secara langsung</td></tr><tr><td>12</td><td>Mencegah potensi kecelakaan</td><td>memilih bahan dan prosedur yang mengurangi risiko ledakan, kebakaran, dan kebocoran</td></tr></table>"
+          "html": "<p>Setiap benda di gambar mewakili satu prinsip kimia hijau. Kamu tidak perlu menghafalnya sekarang.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Kalau sebuah pabrik ingin menjadi lebih hijau, apa saja yang bisa diubah?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Asap dari cerobong"
+        },
+        {
+          "type": "tebak",
+          "id": "asap",
+          "question": "<p>Pabrik ingin mengurangi asapnya. Pilihan mana yang paling sesuai dengan prinsip pertama, mencegah limbah?</p>",
+          "options": [
+            "Meninggikan cerobongnya",
+            "Memasang penyaring di cerobong",
+            "Mengganti bahannya supaya asapnya tidak terbentuk"
+          ],
+          "benar": 2,
+          "terbukti": "Yang lain hanya memindahkan atau menahan asapnya.",
+          "meleset": "Mengganti bahannya. Penyaring tetap berguna, tetapi asapnya sudah terlanjur terbentuk."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Kasus apa, prinsip mana?",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "detektif",
+          "title": "Nyalakan kedua belas ikonnya",
+          "misi": [
+            {
+              "k": "empat",
+              "t": "Nyalakan 4 ikon"
+            },
+            {
+              "k": "semua",
+              "t": "Nyalakan ke-12 ikon"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Empat kelompok"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg class=\"gambar\" viewBox=\"0 0 360 330\" role=\"img\" aria-label=\"Dua belas prinsip kimia hijau, masing-masing dengan satu benda\" font-family=\"var(--font)\">\n<text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" stroke-linejoin=\"round\" x=\"45\" y=\"82\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--w-d)\">1 Cegah</text><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" stroke-linejoin=\"round\" x=\"45\" y=\"98\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--w-d)\">limbah</text><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" stroke-linejoin=\"round\" x=\"135\" y=\"82\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--w-d)\">2 Atom</text><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" stroke-linejoin=\"round\" x=\"135\" y=\"98\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--w-d)\">ekonomi</text><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" stroke-linejoin=\"round\" x=\"225\" y=\"82\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--w-s)\">3 Sintesis</text><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" stroke-linejoin=\"round\" x=\"225\" y=\"98\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--w-s)\">yang aman</text><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" stroke-linejoin=\"round\" x=\"315\" y=\"82\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--w-s)\">4 Produk</text><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" stroke-linejoin=\"round\" x=\"315\" y=\"98\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--w-s)\">yang aman</text><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" stroke-linejoin=\"round\" x=\"45\" y=\"192\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--w-s)\">5 Pelarut</text><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" stroke-linejoin=\"round\" x=\"45\" y=\"208\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--w-s)\">yang aman</text><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" stroke-linejoin=\"round\" x=\"135\" y=\"192\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--w-j)\">6 Hemat</text><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" stroke-linejoin=\"round\" x=\"135\" y=\"208\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--w-j)\">energi</text><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" stroke-linejoin=\"round\" x=\"225\" y=\"192\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--w-j)\">7 Bahan</text><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" stroke-linejoin=\"round\" x=\"225\" y=\"208\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--w-j)\">terbarukan</text><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" stroke-linejoin=\"round\" x=\"315\" y=\"192\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--w-d)\">8 Kurangi</text><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" stroke-linejoin=\"round\" x=\"315\" y=\"208\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--w-d)\">turunan</text><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" stroke-linejoin=\"round\" x=\"45\" y=\"302\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--w-d)\">9 Pakai</text><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" stroke-linejoin=\"round\" x=\"45\" y=\"318\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--w-d)\">katalis</text><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" stroke-linejoin=\"round\" x=\"135\" y=\"302\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--w-s)\">10 Mudah</text><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" stroke-linejoin=\"round\" x=\"135\" y=\"318\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--w-s)\">terurai</text><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" stroke-linejoin=\"round\" x=\"225\" y=\"302\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--w-r)\">11 Pantau</text><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" stroke-linejoin=\"round\" x=\"225\" y=\"318\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--w-r)\">langsung</text><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" stroke-linejoin=\"round\" x=\"315\" y=\"302\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--w-r)\">12 Cegah</text><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" stroke-linejoin=\"round\" x=\"315\" y=\"318\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--w-r)\">kecelakaan</text>\n</svg>",
+          "src": "gambar/poster.webp",
+          "ukuran": [
+            1440,
+            1320
+          ],
+          "caption": "Biru mengurangi limbah, hijau menjaga keamanan, jingga mengurus energi dan bahan baku, dan ungu berjaga-jaga."
+        },
+        {
+          "type": "text",
+          "html": "<p><b>Turunan</b> adalah bahan antara yang dibuat di tengah jalan, lalu dibuang lagi. Makin sedikit turunannya, makin sedikit tahap reaksi dan limbahnya.</p>"
         },
         {
           "type": "callout",
-          "variant": "info",
-          "title": "Konsep Esensial",
-          "html": "<p>Bahan baku terbarukan (biomassa), pengurangan derivatisasi, pemanfaatan katalis selektif, desain produk mudah terdegradasi, analisis pencegahan polusi real-time, dan kimia aman dari kecelakaan industri.</p>"
+          "variant": "definisi",
+          "title": "Bahan baku terbarukan",
+          "html": "<p>Bahan yang bisa tumbuh atau terbentuk lagi dalam waktu singkat, misalnya minyak nabati, pati, dan limbah pertanian. Minyak bumi, gas alam, dan batu bara tidak terbarukan.</p>"
         },
         {
           "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>B30 berisi 30% biodiesel sawit dan 70% solar. Pembakaran 1 L solar melepas ± 2,7 kg CO₂ dari karbon fosil. Jika armada truk memakai 1.000 L per bulan, berapa pengurangan CO₂ fosil bila beralih dari B20 ke B30?</p>",
+          "title": "Satu pabrik, tiga perubahan",
+          "question": "<p>Pabrik sabun mengganti bahan dari minyak bumi dengan minyak kelapa, menurunkan suhu reaksinya dari 90&nbsp;°C menjadi 40&nbsp;°C, dan memasang sensor yang menghentikan aliran sebelum gas berbahaya terbentuk. Prinsip mana saja yang diterapkan?</p>",
           "steps": [
-            "Solar dalam B20 = 80% × 1.000 = 800 L; dalam B30 = 700 L.",
-            "Selisih solar = 100 L.",
-            "Pengurangan CO₂ = 100 × 2,7 kg."
+            "Minyak kelapa berasal dari tanaman: prinsip 7.",
+            "Suhu yang lebih rendah menghemat energi: prinsip 6.",
+            "Sensor memantau langsung saat proses berjalan: prinsip 11."
           ],
-          "answer": "270 kg per bulan"
+          "answer": "prinsip 6, 7, dan 11"
+        },
+        {
+          "type": "text",
+          "html": "<p>Satu perubahan bisa memenuhi dua prinsip. Enzim, misalnya, adalah katalis yang bekerja di suhu rendah.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Di dunia nyata",
+          "ikon": "globe",
+          "judul": "Laboratorium bernama dapur"
+        },
+        {
+          "type": "nyata",
+          "items": [
+            {
+              "judul": "Secukupnya",
+              "ikon": "pipet",
+              "html": "<p>Ikuti takaran di label pembersih dan pestisida. Yang berlebih akhirnya sampai ke tanah dan air.</p>"
+            },
+            {
+              "judul": "Pakai lagi",
+              "ikon": "tunas",
+              "html": "<p>Wadah plastik bekas masih bisa menjadi tempat pensil atau pot. Setiap wadah yang dipakai lagi berarti satu wadah baru tidak perlu dibuat.</p>"
+            },
+            {
+              "judul": "Simpan dengan benar",
+              "ikon": "perisai",
+              "html": "<p>Jangan mencampur pembersih rumah tangga. Pemutih yang bertemu pembersih lain bisa melepaskan <a href=\"https://www.cdc.gov/chemical-emergencies/chemical-fact-sheets/chlorine.html\">gas klorin</a> yang beracun.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "title": "Cek Pemahaman",
-          "question": "Prinsip pertama dari 12 Prinsip Kimia Hijau (Green Chemistry) yang dicetuskan oleh Paul Anastas dan John Warner adalah ....",
+          "question": "<p>Prinsip \"terurai setelah dipakai\" dipenuhi kalau sebuah produk&nbsp;…</p>",
           "options": {
-            "A": "Mencegah terbentuknya limbah lebih baik daripada mengolah atau membersihkan limbah",
-            "B": "Menggunakan bahan kimia yang dapat meledak pada suhu ruang",
-            "C": "Memaksimalkan pembuangan produk sampingan ke perairan bebas",
-            "D": "Menghindari penggunaan katalis dalam seluruh reaksi sintesis"
+            "A": "tahan ratusan tahun di tanah",
+            "B": "pecah menjadi butiran plastik yang sangat kecil",
+            "C": "diubah mikroba menjadi zat yang tidak berbahaya",
+            "D": "mudah robek saat dipakai"
           },
-          "answer": "A",
-          "hint": "Prinsip pencegahan (prevention) selalu lebih utama dan ekonomis daripada remediasi.",
-          "explanation": "Prinsip 1 Kimia Hijau menegaskan bahwa mencegah timbulnya limbah di awal rancangan sintesis jauh lebih aman dan hemat energi daripada memproses atau membersihkan limbah setelah selesai reaksi."
+          "answer": "C",
+          "hint": "Hancur menjadi potongan kecil belum tentu terurai.",
+          "explanation": "Terurai berarti molekulnya berubah menjadi zat lain yang tidak berbahaya, misalnya air dan karbon dioksida. Butiran plastik kecil tetap plastik."
+        },
+        {
+          "type": "check",
+          "question": "<p>Pelumas mesin dibuat dari minyak biji jarak, bukan dari minyak bumi. Prinsip yang paling sesuai adalah&nbsp;…</p>",
+          "options": {
+            "A": "mencegah kecelakaan",
+            "B": "memakai bahan baku terbarukan",
+            "C": "memantau langsung",
+            "D": "mengurangi bahan turunan"
+          },
+          "answer": "B",
+          "hint": "Apa yang berubah: bahannya, energinya, atau pengawasannya?",
+          "explanation": "Pohon jarak bisa ditanam lagi, sedangkan minyak bumi tidak terbentuk lagi dalam waktu singkat."
+        },
+        {
+          "type": "check",
+          "question": "<p>Laboratorium mengganti pelarut kloroform yang beracun dengan etanol dari tebu. Perubahan ini menerapkan prinsip&nbsp;…</p>",
+          "options": {
+            "A": "1 dan 12",
+            "B": "2 dan 11",
+            "C": "6 dan 8",
+            "D": "5 dan 7"
+          },
+          "answer": "D",
+          "hint": "Etanolnya lebih aman, dan asalnya dari tanaman.",
+          "explanation": "Pelarutnya menjadi lebih aman (5), dan bahannya terbarukan (7)."
         }
       ]
     },
     {
       "id": "perhitungan-atom-economy",
-      "title": "Metode Kuantitatif Kimia Hijau: Perhitungan Atom Economy (% AE)",
-      "kind": "latihan",
-      "duration": "3 menit",
+      "title": "Atom Ekonomi",
+      "kind": "simulasi",
+      "duration": "12 menit",
+      "ringkas": "Sebagian atom menjadi produk, sebagian lagi terbuang. Perbandingannya bisa dihitung sebelum reaksinya dilakukan.",
+      "pola": "sains",
+      "sampul": "gambar/kue-cetak.webp",
+      "skrip": "hijau",
+      "soal": [
+        [
+          17,
+          18
+        ]
+      ],
       "blocks": [
         {
-          "type": "text",
-          "html": "<p><b>Unsur</b> adalah zat tunggal yang tidak dapat diuraikan lagi dengan reaksi kimia biasa. <b>Atom</b> adalah unit terkecil unsur. Gabungan atom sejenis membentuk <b>molekul unsur</b> (O₂, O₃, H₂, N₂, Cl₂, P₄, S₈); gabungan atom berbeda membentuk <b>molekul senyawa</b> (CO₂, H₂O, C₆H₁₂O₆).</p><p>Wujud zat ditulis di kanan rumus: (s) padat, (l) cair, (g) gas, (aq) larutan dalam air.</p>"
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Adonan yang tersisa"
         },
         {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Hitung atom ekonomi pembuatan etanol melalui fermentasi: C₆H₁₂O₆ → 2C₂H₅OH + 2CO₂ (Ar C = 12, H = 1, O = 16).</p>",
-          "steps": [
-            "Mr glukosa = 180; Mr etanol = 46.",
-            "Massa produk yang diinginkan = 2 × 46 = 92.",
-            "Atom ekonomi = 92/180 × 100%."
+          "type": "image",
+          "src": "gambar/kue-cetak.webp",
+          "alt": "Lembaran adonan dengan lubang berbentuk bintang, dan tujuh kue bintang di loyang",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Dari satu lembar adonan, kamu mencetak tujuh bintang. Sisanya tidak menjadi kue. Reaksi kimia juga begitu: sebagian atom menjadi produk yang diinginkan, sebagian lagi menjadi hasil samping.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Berapa bagian bahan yang benar-benar menjadi produk?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Membuat kapur tohor"
+        },
+        {
+          "type": "tebak",
+          "id": "kapur",
+          "question": "<p>Batu kapur dipanaskan menjadi kapur tohor: \\(\\mathrm{CaCO_3 \\rightarrow CaO + CO_2}\\). Berapa bagian massa batunya yang menjadi kapur tohor?</p>",
+          "options": [
+            "Semuanya",
+            "Sedikit lebih dari separuh",
+            "Kurang dari sepersepuluh"
           ],
-          "answer": "≈ 51,1%"
+          "benar": 1,
+          "terbukti": "Tepatnya 56%. Sisanya lepas sebagai karbon dioksida.",
+          "meleset": "Sedikit lebih dari separuh, tepatnya 56%. Sisanya lepas sebagai karbon dioksida."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Atom yang terpakai",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "atom",
+          "title": "Pilih produk yang diinginkan",
+          "caption": "<p>Massanya massa molekul relatif, sudah dikali koefisien.</p>",
+          "misi": [
+            {
+              "k": "penuh",
+              "t": "Cari reaksi tanpa hasil samping"
+            },
+            {
+              "k": "boros",
+              "t": "Cari reaksi yang paling sedikit memakai atomnya"
+            },
+            {
+              "k": "manfaat",
+              "t": "Naikkan atom ekonomi kapur tohor menjadi 100%"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Hitung dari persamaannya"
+        },
+        {
+          "type": "callout",
+          "variant": "rumus",
+          "title": "Atom ekonomi",
+          "html": "\\[\\text{atom ekonomi} = \\frac{\\text{massa produk yang diinginkan}}{\\text{massa semua pereaksi}} \\times 100\\%\\]\n<p>Massanya \\(M_r\\) dikali koefisien di persamaan yang sudah setara.</p>"
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Kapur tohor",
+              "question": "<p>\\(\\mathrm{CaCO_3 \\rightarrow CaO + CO_2}\\), dengan \\(A_r\\) Ca 40, C 12, dan O 16.</p>",
+              "steps": [
+                "<p>Pereaksinya \\(\\mathrm{CaCO_3}\\): \\(40 + 12 + 3 \\times 16 = 100\\).</p>",
+                "<p>Produknya \\(\\mathrm{CaO}\\): \\(40 + 16 = 56\\).</p>",
+                "<p>Atom ekonominya \\(\\frac{56}{100} \\times 100\\% = 56\\%\\).</p>"
+              ]
+            },
+            {
+              "judul": "Metanol",
+              "question": "<p>\\(\\mathrm{CO_2 + 3H_2 \\rightarrow CH_3OH + H_2O}\\), dengan \\(A_r\\) C 12, H 1, dan O 16.</p>",
+              "steps": [
+                "<p>Massa \\(\\mathrm{CO_2}\\) adalah 44, dan massa \\(\\mathrm{3H_2}\\) adalah [[6]].</p>",
+                "<p>Massa semua pereaksi [[50]].</p>",
+                "<p>Massa \\(\\mathrm{CH_3OH}\\) adalah [[32]].</p>",
+                "<p>Atom ekonominya [[64]]%.</p>"
+              ]
+            },
+            {
+              "judul": "Besi dari bijihnya",
+              "question": "<p>\\(\\mathrm{Fe_2O_3 + 3CO \\rightarrow 2Fe + 3CO_2}\\), dengan \\(A_r\\) Fe 56, C 12, dan O 16. Berapa atom ekonomi pembuatan besi? Bulatkan ke bilangan bulat terdekat.</p>",
+              "jawab": "46",
+              "satuan": "%",
+              "keliru": [
+                {
+                  "jawab": "70",
+                  "html": "Massa karbon monoksidanya belum ikut dihitung."
+                },
+                {
+                  "jawab": "23",
+                  "html": "Kalikan massa besi dengan koefisiennya, 2."
+                }
+              ],
+              "bahas": "Pereaksinya \\(160 + 3 \\times 28 = 244\\), dan besinya \\(2 \\times 56 = 112\\). Jadi \\(\\frac{112}{244} \\times 100\\% \\approx 46\\%\\)."
+            }
+          ]
+        },
+        {
+          "type": "h",
+          "level": 3,
+          "text": "Angka besar belum tentu lebih hijau"
+        },
+        {
+          "type": "text",
+          "html": "<p>Hidrogen bisa dibuat dari gas alam atau dari air:</p>\n<ul><li>\\(\\mathrm{CH_4 + 2H_2O \\rightarrow CO_2 + 4H_2}\\)</li><li>\\(\\mathrm{2H_2O \\rightarrow 2H_2 + O_2}\\)</li></ul>\n<table><thead><tr><th></th><th>Dari gas alam</th><th>Dari air</th></tr></thead><tbody><tr><td>Atom ekonomi</td><td>15%</td><td>11%</td></tr><tr><td>Bahan</td><td>Tidak terbarukan</td><td>Air saja</td></tr><tr><td>Hasil samping</td><td>Karbon dioksida</td><td>Oksigen</td></tr></tbody></table>\n<p>Cara kedua atom ekonominya lebih rendah. Tetapi kalau listriknya terbarukan, cara itu lebih hijau. Jadi periksa juga asal bahannya, energinya, dan bahaya hasil sampingnya.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Di dunia nyata",
+          "ikon": "globe",
+          "judul": "Obat yang resepnya diganti"
+        },
+        {
+          "type": "nyata",
+          "items": [
+            {
+              "judul": "Ibuprofen",
+              "ikon": "pil",
+              "html": "<p>Dulu ibuprofen dibuat lewat enam tahap, dan kurang dari 40% massa bahannya terpakai. Sejak 1992 ada cara baru dengan tiga tahap berkatalis. Yang terpakai <a href=\"https://www.epa.gov/greenchemistry/presidential-green-chemistry-challenge-1997-greener-synthetic-pathways-award\">sekitar 80%, dan hampir 99%</a> kalau asam asetat hasil sampingnya ikut dimanfaatkan.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Reaksi CaCO₃ → CaO + CO₂ (Mr 100 → 56 + 44) dengan produk yang diinginkan CaO memiliki atom ekonomi ....",
+          "question": "<p>Reaksi yang atom ekonominya pasti 100% adalah reaksi yang&nbsp;…</p>",
           "options": {
-            "A": "44%",
-            "B": "100%",
-            "C": "56%",
-            "D": "156%"
+            "A": "berlangsung sangat cepat",
+            "B": "pereaksinya hanya satu",
+            "C": "produknya hanya satu, yaitu yang diinginkan",
+            "D": "tidak memerlukan pemanasan"
           },
           "answer": "C",
-          "hint": "56/100.",
-          "explanation": "Massa CaO 56 dari massa pereaksi 100, jadi 56%."
+          "hint": "Kapan tidak ada atom yang terbuang?",
+          "explanation": "Kalau tidak ada hasil samping, semua atom pereaksi ada di dalam produk. Batu kapur juga pereaksi tunggal, tetapi atom ekonominya hanya 56%."
+        },
+        {
+          "type": "check",
+          "question": "<p>Hidrogen dibuat dengan reaksi \\(\\mathrm{Zn + 2HCl \\rightarrow ZnCl_2 + H_2}\\). Dengan \\(A_r\\) Zn 65, Cl 35,5, dan H 1, atom ekonominya sekitar&nbsp;…</p>",
+          "options": {
+            "A": "1,45%",
+            "B": "1,97%",
+            "C": "50%",
+            "D": "98,55%"
+          },
+          "answer": "A",
+          "hint": "Massa pereaksinya \\(65 + 2 \\times 36{,}5\\).",
+          "explanation": "\\(\\frac{2}{138} \\times 100\\% \\approx 1{,}45\\%\\). Angka 98,55% adalah bagian yang menjadi \\(\\mathrm{ZnCl_2}\\), dan 1,97% lupa mengalikan \\(\\mathrm{HCl}\\) dengan 2."
+        },
+        {
+          "type": "check",
+          "question": "<p>Cara P punya atom ekonomi 90%, tetapi bahannya dari minyak bumi dan pelarutnya beracun. Cara Q punya atom ekonomi 60%, bahannya limbah jagung, dan pelarutnya air. Kesimpulan yang tepat adalah&nbsp;…</p>",
+          "options": {
+            "A": "P pasti lebih hijau karena angkanya lebih besar",
+            "B": "Q lebih unggul di semua prinsip",
+            "C": "keduanya sama hijau",
+            "D": "P unggul di atom ekonomi, Q unggul di bahan dan pelarutnya"
+          },
+          "answer": "D",
+          "hint": "Bandingkan prinsipnya satu per satu.",
+          "explanation": "Atom ekonomi hanya satu dari dua belas prinsip. Setiap cara unggul di prinsip yang berbeda."
         }
       ]
     },
     {
       "id": "katalisis-ramah-lingkungan",
-      "title": "Peran Krusial Katalis dalam Kimia Hijau",
+      "title": "Katalis",
       "kind": "simulasi",
-      "duration": "3 menit",
+      "duration": "7 menit",
+      "ringkas": "Setetes perasan selada membuat cairan yang tenang langsung berbusa.",
+      "pola": "sains",
+      "sampul": "gambar/selada-berbusa.webp",
+      "skrip": "hijau",
+      "soal": [
+        [
+          8
+        ]
+      ],
       "blocks": [
         {
-          "type": "callout",
-          "variant": "awas",
-          "title": "Catatan buku",
-          "html": "<ul><li>Pada reaksi pembakaran tak sempurna 4CH₄ + 5O₂ → 2CO + 8H₂O + 2C, karbon (jelaga) berwujud padat, C(s), bukan gas.</li><li>Persamaan perkaratan seharusnya 4Fe + 3O₂ + 2xH₂O → 2Fe₂O₃·xH₂O.</li></ul>"
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Dua gelas, satu yang berbusa"
         },
         {
-          "type": "sim",
-          "src": "../04 Hukum Dasar Kimia di Sekitar Kita/sim/setarakan.html",
-          "title": "Menyetarakan persamaan reaksi",
-          "height": 470,
-          "caption": "Latih menyetarakan reaksi pembakaran etanol (bioetanol), propana, dan fotosintesis."
+          "type": "image",
+          "src": "gambar/selada-berbusa.webp",
+          "alt": "Botol hidrogen peroksida, segelas cairan bening yang tenang, segelas lagi yang penuh busa, dan semangkuk daun selada",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Kedua gelas berisi hidrogen peroksida, \\(\\mathrm{H_2O_2}\\). Gelas kiri dibiarkan. Gelas kanan diberi sedikit perasan daun selada, lalu berbusa. Busanya berisi oksigen.</p>"
+        },
+        {
+          "type": "tebak",
+          "id": "sesudah",
+          "question": "<p>Setelah busanya habis, apa yang terjadi pada zat dari selada itu?</p>",
+          "options": [
+            "Habis bereaksi",
+            "Masih ada dan bisa bekerja lagi",
+            "Berubah menjadi oksigen"
+          ],
+          "benar": 1,
+          "terbukti": "Zat itu enzim katalase. Ia mempercepat reaksi tanpa ikut habis.",
+          "meleset": "Masih ada. Zat itu enzim katalase, yang mempercepat reaksi tanpa ikut habis. Oksigennya berasal dari hidrogen peroksida."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Bukit yang harus dilewati",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "bukit",
+          "title": "Dua puluh empat molekul",
+          "caption": "<p>Tinggi bukitnya data sungguhan. Jumlah molekul dan waktunya disederhanakan.</p>",
+          "misi": [
+            {
+              "k": "lambat",
+              "t": "Tanpa katalis di 20&nbsp;°C, tunggu paling sedikit 10 detik"
+            },
+            {
+              "k": "enzim",
+              "t": "Uraikan semua molekul dalam 10 detik"
+            },
+            {
+              "k": "panas",
+              "t": "Tanpa katalis, uraikan paling sedikit 12 molekul dengan menaikkan suhu"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Jalan yang lebih rendah"
+        },
+        {
+          "type": "callout",
+          "variant": "definisi",
+          "title": "Energi aktivasi dan katalis",
+          "html": "<p><b>Energi aktivasi</b> adalah energi paling sedikit yang diperlukan supaya reaksi berjalan. <b>Katalis</b> adalah zat yang mempercepat reaksi dengan membuka jalan berenergi aktivasi lebih rendah, tanpa ikut habis.</p>"
+        },
+        {
+          "type": "text",
+          "html": "<table><thead><tr><th>Penguraian \\(\\mathrm{H_2O_2}\\)</th><th class=\"tengah\">Energi aktivasi</th></tr></thead><tbody><tr><td>Tanpa katalis</td><td class=\"tengah\">75&nbsp;kJ/mol</td></tr><tr><td>Dengan ion iodida</td><td class=\"tengah\">56&nbsp;kJ/mol</td></tr><tr><td>Dengan katalase dari selada</td><td class=\"tengah\">sekitar 19&nbsp;kJ/mol</td></tr></tbody></table>\n<p>Sumber angkanya <a href=\"https://edu.rsc.org/feature/investigating-activation-energies/2020172.article\">Royal Society of Chemistry</a>.</p>"
+        },
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "Kenapa katalis itu hijau?",
+          "html": "<ul><li><b>Hemat energi.</b> Reaksinya cukup cepat tanpa suhu tinggi.</li><li><b>Selektif.</b> Katalis mempercepat satu reaksi tertentu, jadi hasil samping dan limbahnya lebih sedikit.</li><li><b>Sedikit.</b> Katalis yang sama dipakai berulang kali.</li></ul>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Di dunia nyata",
+          "ikon": "globe",
+          "judul": "Bekerja tanpa habis"
+        },
+        {
+          "type": "nyata",
+          "items": [
+            {
+              "judul": "Enzim di deterjen",
+              "ikon": "enzim",
+              "html": "<p>Protease memotong noda protein seperti darah dan telur. Enzim yang bekerja baik di air dingin membuat mesin cuci <a href=\"https://en.wikipedia.org/wiki/Detergent_enzymes\">tidak perlu memanaskan air</a>.</p>"
+            },
+            {
+              "judul": "Knalpot mobil",
+              "ikon": "gir",
+              "html": "<p>Di dalam knalpot ada platina, paladium, dan rodium. Ketiganya mengubah <a href=\"https://en.wikipedia.org/wiki/Catalytic_converter\">karbon monoksida menjadi karbon dioksida</a>, dan nitrogen oksida menjadi nitrogen.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Sebuah industri mengganti pelarut organik beracun dengan air, memakai enzim sebagai katalis sehingga reaksi cukup pada suhu kamar. Prinsip yang diterapkan adalah ....",
+          "question": "<p>Katalis mempercepat reaksi dengan cara&nbsp;…</p>",
           "options": {
-            "A": "1, 2, dan 3",
-            "B": "7, 10, dan 12",
-            "C": "4, 8, dan 11",
-            "D": "5, 6, dan 9"
+            "A": "menambah jumlah pereaksi",
+            "B": "menurunkan energi aktivasi",
+            "C": "menaikkan suhu campuran",
+            "D": "mengubah produk reaksinya"
           },
-          "answer": "D",
-          "hint": "Pelarut, energi, katalis.",
-          "explanation": "Pelarut aman (5), efisiensi energi karena suhu kamar (6), dan katalis (9)."
+          "answer": "B",
+          "hint": "Apa yang berubah di gambar bukit?",
+          "explanation": "Dengan bukit yang lebih rendah, lebih banyak molekul yang bisa lewat pada suhu yang sama."
+        },
+        {
+          "type": "check",
+          "question": "<p>Sebanyak 5&nbsp;g serbuk katalis dipakai dalam sebuah reaksi, lalu disaring dan dikeringkan setelah reaksinya selesai. Massanya sekarang kira-kira&nbsp;…</p>",
+          "options": {
+            "A": "0&nbsp;g",
+            "B": "2,5&nbsp;g",
+            "C": "5&nbsp;g",
+            "D": "10&nbsp;g"
+          },
+          "answer": "C",
+          "hint": "Apakah katalis ikut habis?",
+          "explanation": "Katalis tidak habis dalam reaksi, jadi massanya tetap sekitar 5&nbsp;g dan bisa dipakai lagi."
+        },
+        {
+          "type": "check",
+          "question": "<p>Sebuah pabrik memakai enzim yang bekerja di suhu 37&nbsp;°C, menggantikan reaksi yang perlu 250&nbsp;°C. Selain \"memakai katalis\", prinsip yang langsung terpenuhi adalah&nbsp;…</p>",
+          "options": {
+            "A": "hemat energi",
+            "B": "bahan baku terbarukan",
+            "C": "pelarut yang aman",
+            "D": "mencegah kecelakaan transportasi"
+          },
+          "answer": "A",
+          "hint": "Bandingkan kedua suhunya.",
+          "explanation": "Pemanasannya jauh berkurang, jadi energi yang dipakai lebih sedikit."
         }
       ]
     },
     {
       "id": "pelarut-hijau-green-solvents",
-      "title": "Pelarut Hijau (Green Solvents): Air dan Karbon Dioksida Superkritis",
-      "kind": "latihan",
-      "duration": "2 menit",
+      "title": "Pelarut yang Lebih Aman",
+      "kind": "simulasi",
+      "duration": "7 menit",
+      "ringkas": "Kafein bisa diambil dari biji kopi dengan karbon dioksida, asalkan ditekan cukup kuat.",
+      "pola": "sains",
+      "sampul": "gambar/kopi.webp",
+      "skrip": "hijau",
       "blocks": [
         {
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Kopi tanpa kafein"
+        },
+        {
+          "type": "image",
+          "src": "gambar/kopi.webp",
+          "alt": "Biji kopi hijau, secangkir kopi hitam, dan biji kopi yang sudah disangrai",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
+        },
+        {
           "type": "text",
-          "html": "<p><b>Pelarut Hijau (Green Solvents): Air dan Karbon Dioksida Superkritis</b>: Bahaya pelarut organik volatil (VOCs); substitusi menggunakan air, CO2 superkritis pada proses dekofeinasi kopi, dan cairan ionik.</p>"
+          "html": "<p>Kafein diambil dari biji kopi yang masih hijau, sebelum disangrai. Cara pertama, dipatenkan pada 1906, <a href=\"https://en.wikipedia.org/wiki/Decaffeination\">memakai benzena</a>. Sekarang benzena dikenal sebagai penyebab kanker.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Adakah pelarut yang bisa mengambil kafein, lalu pergi tanpa sisa?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Penggantinya"
+        },
+        {
+          "type": "tebak",
+          "id": "pengganti",
+          "question": "<p>Zat mana yang sekarang dipakai pabrik untuk mengambil kafein?</p>",
+          "options": [
+            "Minyak goreng",
+            "Karbon dioksida",
+            "Oksigen"
+          ],
+          "benar": 1,
+          "terbukti": "Karbon dioksida bertekanan tinggi bisa melarutkan kafein.",
+          "meleset": "Karbon dioksida. Pada tekanan tinggi, gas ini bisa melarutkan kafein."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Tekan dan hangatkan",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "co2",
+          "title": "Karbon dioksida di dalam bejana",
+          "caption": "<p>Kotak putih kecil adalah kafein yang terlarut. Banyaknya perkiraan.</p>",
+          "misi": [
+            {
+              "k": "cair",
+              "t": "Buat karbon dioksida menjadi cair"
+            },
+            {
+              "k": "superkritis",
+              "t": "Buat karbon dioksida superkritis dengan tekanan 200 bar atau lebih"
+            },
+            {
+              "k": "lepas",
+              "t": "Setelah superkritis, turunkan tekanannya sampai menjadi gas lagi"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Antara gas dan cairan"
         },
         {
           "type": "callout",
-          "variant": "info",
-          "title": "Konsep Esensial",
-          "html": "<p>Bahaya pelarut organik volatil (VOCs); substitusi menggunakan air, CO2 superkritis pada proses dekofeinasi kopi, dan cairan ionik.</p>"
+          "variant": "definisi",
+          "title": "Fluida superkritis",
+          "html": "<p>Di atas 31&nbsp;°C dan 73,8 bar, karbon dioksida <a href=\"https://webbook.nist.gov/cgi/cbook.cgi?ID=C124389&amp;Mask=4\">tidak lagi berupa gas atau cairan biasa</a>. Ia mengisi ruang seperti gas, tetapi melarutkan zat seperti cairan.</p>"
         },
         {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Air diuraikan: H₂O → H₂ + O₂. Setarakan dan tentukan perbandingan volume H₂ : O₂.</p>",
-          "steps": [
-            "2H₂O → 2H₂ + O₂.",
-            "Perbandingan volume gas = perbandingan koefisien."
-          ],
-          "answer": "H₂ : O₂ = 2 : 1"
+          "type": "text",
+          "html": "<p>Pabrik memakai campuran air dan karbon dioksida pada sekitar 300 atm dan 65&nbsp;°C. Setelah tekanannya diturunkan, karbon dioksida kembali menjadi gas dan pergi, sehingga tidak ada sisa pelarut di biji kopinya.</p>\n<table><thead><tr><th>Pelarut</th><th>Masalahnya</th><th>Pengganti yang lebih aman</th></tr></thead><tbody><tr><td>Benzena</td><td>Penyebab kanker</td><td>Karbon dioksida superkritis</td></tr><tr><td>Tiner cat</td><td>Mudah terbakar, uapnya berbahaya kalau terhirup</td><td>Air</td></tr></tbody></table>"
+        },
+        {
+          "type": "callout",
+          "variant": "awas",
+          "title": "Air bukan jawaban untuk semuanya",
+          "html": "<p>Lemak dan minyak tidak larut dalam air. Prinsip kelima meminta pelarut yang paling aman <i>yang masih bisa bekerja</i>, dan memakainya sesedikit mungkin.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Di dunia nyata",
+          "ikon": "globe",
+          "judul": "Pelarut yang diganti"
+        },
+        {
+          "type": "nyata",
+          "items": [
+            {
+              "judul": "Cat berbahan air",
+              "ikon": "tetes",
+              "html": "<p>Baunya jauh lebih ringan, dan kuasnya cukup dicuci dengan air.</p>"
+            },
+            {
+              "judul": "Cuci kering",
+              "ikon": "salju",
+              "html": "<p>Karbon dioksida bertekanan juga <a href=\"https://en.wikipedia.org/wiki/Supercritical_carbon_dioxide\">dipakai untuk mencuci kering pakaian</a>. Ia tidak terbakar dan tidak meninggalkan sisa beracun.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Pada suhu 40&nbsp;°C dan tekanan 100 bar, karbon dioksida berupa&nbsp;…</p>",
+          "options": {
+            "A": "padatan",
+            "B": "cairan",
+            "C": "gas",
+            "D": "fluida superkritis"
+          },
+          "answer": "D",
+          "hint": "Bandingkan dengan 31&nbsp;°C dan 73,8 bar.",
+          "explanation": "Suhu dan tekanannya sama-sama melewati batas itu."
+        },
+        {
+          "type": "check",
+          "question": "<p>Setelah melarutkan kafein, karbon dioksida mudah dipisahkan karena&nbsp;…</p>",
+          "options": {
+            "A": "menjadi gas lagi saat tekanannya diturunkan",
+            "B": "mengendap di dasar bejana",
+            "C": "bereaksi habis dengan kafein",
+            "D": "membeku di suhu ruang"
+          },
+          "answer": "A",
+          "hint": "Lihat misi terakhir di alat.",
+          "explanation": "Karbon dioksida menjadi gas dan pergi, sedangkan kafeinnya tertinggal."
+        },
+        {
+          "type": "check",
+          "question": "<p>Kamu ingin mengambil warna dari bunga telang untuk minuman. Pelarut yang paling sesuai dengan prinsip kelima adalah&nbsp;…</p>",
+          "options": {
+            "A": "tiner",
+            "B": "benzena",
+            "C": "air",
+            "D": "metanol"
+          },
+          "answer": "C",
+          "hint": "Hasilnya akan diminum.",
+          "explanation": "Warna bunga telang larut dalam air. Tiga pelarut lainnya beracun kalau tertelan."
         }
       ]
     },
     {
       "id": "analisis-proses-tidak-hijau",
-      "title": "Analisis Kasus Kritis: Mengidentifikasi Proses yang Tidak Hijau di Sekitar Kita",
-      "kind": "artikel",
-      "duration": "2 menit",
+      "title": "Yang Belum Hijau di Sekitarmu",
+      "kind": "simulasi",
+      "duration": "8 menit",
+      "ringkas": "Sampah yang dibakar tidak benar-benar hilang. Sebagiannya berubah menjadi gas yang tidak terlihat.",
+      "pola": "sains",
+      "sampul": "gambar/bakar-sampah.webp",
+      "skrip": "hijau",
+      "soal": [
+        [
+          11
+        ]
+      ],
       "blocks": [
         {
-          "type": "text",
-          "html": "<p><b>Analisis Kasus Kritis: Mengidentifikasi Proses yang Tidak Hijau di Sekitar Kita</b>: Pembakaran sampah terbuka menghasilkan dioksin/furan, penggunaan kantong plastik konvensional non-biodegradable, pemutih pakaian berklorin.</p>"
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Cepat hilang, atau hanya pindah?"
+        },
+        {
+          "type": "image",
+          "src": "gambar/bakar-sampah.webp",
+          "alt": "Tumpukan sampah plastik, kertas, dan daun yang dibakar di halaman; apinya kuning dan asapnya hitam",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
         },
         {
           "type": "text",
-          "html": "<table><tr><th>Kegiatan</th><th>Masalah</th><th>Solusi kimia hijau</th></tr><tr><td>Membakar sampah di tempat terbuka</td><td>pembakaran tidak sempurna menghasilkan CO beracun, jelaga, dan dioksin</td><td>memilah sampah, mengompos, daur ulang</td></tr><tr><td>Membakar plastik PET</td><td>CO₂ dan gas beracun; plastik dari minyak bumi</td><td>kurangi plastik sekali pakai, daur ulang, bioplastik</td></tr><tr><td>Kendaraan berbahan bakar fosil</td><td>CO₂, CO, NOₓ</td><td>angkutan umum, biodiesel, kendaraan listrik dengan listrik terbarukan</td></tr><tr><td>Penggunaan pestisida berlebihan</td><td>racun menumpuk di tanah dan air</td><td>pestisida hayati, dosis tepat</td></tr></table>"
+          "html": "<p>Sampah di halaman sering dibakar supaya cepat hilang. Apinya kuning, dan asapnya tebal.</p>"
+        },
+        {
+          "type": "tebak",
+          "id": "api-kuning",
+          "question": "<p>Api kuning yang berasap menunjukkan&nbsp;…</p>",
+          "options": [
+            "udaranya kurang",
+            "udaranya berlebihan",
+            "apinya lebih panas daripada api biru"
+          ],
+          "benar": 0,
+          "terbukti": "Tanpa cukup oksigen, sebagian karbon tidak sempat terbakar habis.",
+          "meleset": "Udaranya kurang, sehingga sebagian karbon tidak terbakar habis. Api biru justru lebih panas."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Buka lubang udaranya",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "pembakar",
+          "title": "Pembakar di laboratorium",
+          "caption": "<p>Banyak molekul hasilnya disederhanakan.</p>",
+          "misi": [
+            {
+              "k": "jelaga",
+              "t": "Buat nyala yang paling banyak jelaganya"
+            },
+            {
+              "k": "tersembunyi",
+              "t": "Cari keadaan tanpa jelaga, tetapi masih menghasilkan \\(\\mathrm{CO}\\)"
+            },
+            {
+              "k": "sempurna",
+              "t": "Buat semua karbon menjadi \\(\\mathrm{CO_2}\\)"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Sempurna atau tidak"
+        },
+        {
+          "type": "text",
+          "html": "<table><thead><tr><th></th><th>Pembakaran sempurna</th><th>Pembakaran tidak sempurna</th></tr></thead><tbody><tr><td>Oksigen</td><td>Cukup</td><td>Kurang</td></tr><tr><td>Karbonnya menjadi</td><td>\\(\\mathrm{CO_2}\\)</td><td>\\(\\mathrm{CO}\\) dan jelaga</td></tr><tr><td>Nyalanya</td><td>Biru</td><td>Kuning dan berasap</td></tr></tbody></table>\n<p>Di tengah tumpukan sampah, udara sulit masuk. Karena itu pembakarannya tidak sempurna, dan menghasilkan karbon monoksida yang beracun.</p>"
+        },
+        {
+          "type": "callout",
+          "variant": "awas",
+          "title": "Yang ikut terbentuk",
+          "html": "<p>Karbon monoksida <a href=\"https://www.cdc.gov/carbon-monoxide/about/index.html\">tidak berbau dan tidak berwarna</a>. Pembakaran sampah yang tidak terkendali juga menghasilkan <a href=\"https://www.who.int/news-room/fact-sheets/detail/dioxins-and-their-effects-on-human-health\">dioksin</a>, racun yang menumpuk di lemak hewan dan masuk ke rantai makanan.</p>"
+        },
+        {
+          "type": "text",
+          "html": "<table><thead><tr><th>Kebiasaan</th><th>Masalahnya</th><th>Pilihan yang lebih hijau</th></tr></thead><tbody><tr><td>Membakar sampah</td><td>CO, jelaga, dan dioksin</td><td>Memilah, mengompos, menyetor ke bank sampah</td></tr><tr><td>Membuang jelantah ke selokan</td><td>Menyumbat saluran, menutupi permukaan air</td><td>Mengumpulkannya untuk biodiesel</td></tr><tr><td>Memakai pestisida berlebihan</td><td>Tertinggal di tanah dan air</td><td>Dosis tepat, musuh alami hama</td></tr><tr><td>Membuang baterai sembarangan</td><td>Logam beracunnya bisa bocor</td><td>Menyetor ke tempat limbah B3</td></tr></tbody></table>"
         },
         {
           "type": "callout",
           "variant": "info",
-          "title": "Konsep Esensial",
-          "html": "<p>Pembakaran sampah terbuka menghasilkan dioksin/furan, penggunaan kantong plastik konvensional non-biodegradable, pemutih pakaian berklorin.</p>"
+          "title": "Catatan buku",
+          "html": "<ul><li>Halaman 163 memberi jelaga tanda (g). Jelaga padat, jadi seharusnya \\(\\mathrm{C(s)}\\).</li><li>Persamaan karat di halaman yang sama belum setara. Yang setara: \\(\\mathrm{4Fe + 3O_2 + 2\\mathit{x}H_2O \\rightarrow 2Fe_2O_3 \\cdot \\mathit{x}H_2O}\\).</li><li>Halaman 168 nomor 4 menyebut metana, hidrogen sulfida, dan amonia sebagai gas rumah kaca. Dari ketiganya, hanya metana yang ada di <a href=\"https://www.epa.gov/ghgemissions/understanding-global-warming-potentials\">daftar gas rumah kaca EPA</a>.</li></ul>"
         },
         {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Metana terbakar tidak sempurna: CH₄ + O₂ → CO + H₂O. Setarakan dan tentukan zat yang berbahaya.</p>",
-          "steps": [
-            "C dan H: CH₄ → CO + 2H₂O.",
-            "O kanan = 1 + 2 = 3 → O₂ = 3/2; kalikan semua dengan 2."
-          ],
-          "answer": "2CH₄ + 3O₂ → 2CO + 4H₂O; CO beracun"
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Bagian dalam tumpukan sampah yang dibakar menghasilkan lebih banyak CO daripada bagian luarnya karena&nbsp;…</p>",
+          "options": {
+            "A": "suhunya lebih rendah daripada suhu ruang",
+            "B": "oksigen lebih sulit masuk ke sana",
+            "C": "karbonnya lebih sedikit",
+            "D": "asapnya tertahan di dalam dan menjadi oksigen"
+          },
+          "answer": "B",
+          "hint": "Apa yang berkurang kalau tumpukannya makin rapat?",
+          "explanation": "Oksigen yang kurang membuat karbon berhenti sebagai CO."
+        },
+        {
+          "type": "check",
+          "question": "<p>\\(\\mathrm{4CH_4 + 5O_2 \\rightarrow 2CO + 8H_2O + 2C}\\). Bukti bahwa pembakaran ini tidak sempurna adalah&nbsp;…</p>",
+          "options": {
+            "A": "terbentuk uap air",
+            "B": "metananya habis",
+            "C": "terbentuk CO dan jelaga",
+            "D": "koefisien oksigennya ganjil"
+          },
+          "answer": "C",
+          "hint": "Karbonnya menjadi apa?",
+          "explanation": "Pada pembakaran sempurna, semua karbon menjadi \\(\\mathrm{CO_2}\\). Uap air terbentuk di kedua jenis pembakaran."
+        },
+        {
+          "type": "check",
+          "question": "<p>Cara yang paling sesuai untuk mengurus daun kering dan sisa sayuran di halaman adalah&nbsp;…</p>",
+          "options": {
+            "A": "dibakar pagi hari saat udaranya sejuk",
+            "B": "dibungkus plastik, lalu dibuang ke sungai",
+            "C": "dibakar bersama plastik supaya cepat habis",
+            "D": "dijadikan kompos"
+          },
+          "answer": "D",
+          "hint": "Cari yang tidak menghasilkan CO dan berguna lagi untuk tanah.",
+          "explanation": "Kompos mengembalikan zat hara ke tanah. Membakar tetap menghasilkan CO dan jelaga, jam berapa pun."
         }
       ]
     },
     {
       "id": "inovasi-kimia-hijau-dan-sdgs",
-      "title": "Inovasi Kimia Hijau Mendukung Pembangunan Berkelanjutan (SDGs 2030)",
-      "kind": "artikel",
-      "duration": "2 menit",
+      "title": "Bahan Bakar dari Tumbuhan",
+      "kind": "simulasi",
+      "duration": "9 menit",
+      "ringkas": "Biodiesel juga melepas karbon dioksida. Bedanya ada di asal karbonnya.",
+      "pola": "sains",
+      "sampul": "gambar/sawit-biodiesel.webp",
+      "skrip": "hijau",
+      "soal": [
+        [
+          12,
+          19,
+          20
+        ]
+      ],
       "blocks": [
         {
-          "type": "text",
-          "html": "<p><b>Inovasi Kimia Hijau Mendukung Pembangunan Berkelanjutan (SDGs 2030)</b>: Plastik ramah lingkungan dari pati singkong (bioplastik), cat rendah VOC, insektisida alami berbasis tanaman nimba, kontribusi pada SDG 7, 12, dan 13.</p>"
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Dua cairan di satu tangki"
+        },
+        {
+          "type": "image",
+          "src": "gambar/sawit-biodiesel.webp",
+          "alt": "Setandan buah sawit, beberapa buah yang lepas, dan tiga botol minyak berwarna kuning sampai jingga",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
         },
         {
           "type": "text",
-          "html": "<p>Kimia hijau mendukung <b>Agenda Pembangunan Berkelanjutan (SDGs) 2030</b> PBB, terutama nomor 3 (kehidupan sehat dan sejahtera), 6 (air bersih dan sanitasi), 7 (energi bersih dan terjangkau), 13 (penanganan perubahan iklim), 14 (ekosistem laut), dan 15 (ekosistem daratan).</p>"
+          "html": "<p>Minyak sawit bisa diubah menjadi biodiesel, lalu dicampur dengan solar dari minyak bumi. Angka di belakang huruf B menunjukkan persen biodieselnya: B40 berisi 40% biodiesel.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Kalau sama-sama melepas karbon dioksida, kenapa biodiesel dianggap lebih hijau?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Isi B40"
+        },
+        {
+          "type": "tebak",
+          "id": "isi-b40",
+          "question": "<p>Di dalam 100&nbsp;L B40, berapa liter yang berasal dari minyak bumi?</p>",
+          "options": [
+            "40&nbsp;L",
+            "60&nbsp;L",
+            "100&nbsp;L"
+          ],
+          "benar": 1,
+          "terbukti": "Biodieselnya 40&nbsp;L, sisanya solar.",
+          "meleset": "Ada 60&nbsp;L. Angka 40 menunjukkan biodieselnya, sisanya solar dari minyak bumi."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Atur campurannya",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "campuran",
+          "title": "Tangki bahan bakar",
+          "caption": "<p>Setiap liter solar melepas 2,7&nbsp;kg karbon dioksida dari karbon fosil.</p>",
+          "misi": [
+            {
+              "k": "b40",
+              "t": "Isi tangki dengan 300&nbsp;L B40"
+            },
+            {
+              "k": "biodiesel",
+              "t": "Buat 150&nbsp;L bahan bakar yang mengandung 90&nbsp;L biodiesel"
+            },
+            {
+              "k": "karbon",
+              "t": "Buat 400&nbsp;L bahan bakar dengan karbon dioksida fosil tepat 540&nbsp;kg"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Karbon yang berputar"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg class=\"gambar\" viewBox=\"0 0 360 210\" role=\"img\" aria-label=\"Karbon dari truk berbiodiesel diserap lagi oleh pohon sawit, sedangkan karbon dari minyak bumi hanya naik ke udara\" font-family=\"var(--font)\">\n<path d=\"M172 122C168 70 130 34 74 74\" fill=\"none\" stroke=\"var(--surface)\" stroke-width=\"9\"/><path d=\"M172 122C168 70 130 34 74 74\" fill=\"none\" stroke=\"var(--w-s)\" stroke-width=\"4.5\"/><path d=\"M0 0L-13 -7.5L-13 7.5Z\" transform=\"translate(62 86) rotate(133)\" fill=\"var(--w-s)\" stroke=\"var(--surface)\" stroke-width=\"1.5\"/><path d=\"M96 150C116 162 128 160 138 158\" fill=\"none\" stroke=\"var(--surface)\" stroke-width=\"9\"/><path d=\"M96 150C116 162 128 160 138 158\" fill=\"none\" stroke=\"var(--w-s)\" stroke-width=\"4.5\"/><path d=\"M0 0L-13 -7.5L-13 7.5Z\" transform=\"translate(146 155) rotate(-14)\" fill=\"var(--w-s)\" stroke=\"var(--surface)\" stroke-width=\"1.5\"/><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" stroke-linejoin=\"round\" x=\"118\" y=\"38\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--w-s)\">CO₂ berputar</text><path d=\"M262 176C248 172 236 166 226 160\" fill=\"none\" stroke=\"var(--surface)\" stroke-width=\"9\"/><path d=\"M262 176C248 172 236 166 226 160\" fill=\"none\" stroke=\"var(--w-j)\" stroke-width=\"4.5\"/><path d=\"M0 0L-13 -7.5L-13 7.5Z\" transform=\"translate(217 155) rotate(207)\" fill=\"var(--w-j)\" stroke=\"var(--surface)\" stroke-width=\"1.5\"/><path d=\"M206 122C214 84 232 58 262 42\" fill=\"none\" stroke=\"var(--surface)\" stroke-width=\"9\"/><path d=\"M206 122C214 84 232 58 262 42\" fill=\"none\" stroke=\"var(--w-j)\" stroke-width=\"4.5\"/><path d=\"M0 0L-13 -7.5L-13 7.5Z\" transform=\"translate(273 36) rotate(-30)\" fill=\"var(--w-j)\" stroke=\"var(--surface)\" stroke-width=\"1.5\"/><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" stroke-linejoin=\"round\" x=\"284\" y=\"20\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--w-j)\">CO₂ bertambah</text><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" stroke-linejoin=\"round\" x=\"318\" y=\"203\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"var(--ink)\">karbon fosil</text>\n</svg>",
+          "src": "gambar/siklus.webp",
+          "ukuran": [
+            1440,
+            840
+          ],
+          "caption": "Karbon di biodiesel berputar. Karbon dari minyak bumi hanya bertambah di udara."
         },
         {
           "type": "text",
-          "html": "<p class=\"muted\"><small>Materi bab ini disusun berdasarkan Buku Siswa <i>Ilmu Pengetahuan Alam untuk SMA Kelas X</i> (Kemendikbudristek), Bab 5 Kimia Hijau dalam Pembangunan Berkelanjutan 2030.</small></p>"
+          "html": "<p>Karbon di biodiesel baru saja diserap pohon sawit dari udara. Karbon di solar tersimpan jutaan tahun di bawah tanah, lalu dilepas dalam sekejap. Itu yang disebut <b>karbon fosil</b>.</p>"
+        },
+        {
+          "type": "example",
+          "title": "Bus yang mengganti bahan bakarnya",
+          "question": "<p>Sebuah bus memakai 600&nbsp;L B20 setiap bulan. Berapa pengurangan karbon dioksida fosilnya kalau diganti B40?</p>",
+          "steps": [
+            "Solar di dalam B20: \\(80\\% \\times 600 = 480\\) L.",
+            "Solar di dalam B40: \\(60\\% \\times 600 = 360\\) L.",
+            "Solar yang tidak jadi dibakar: \\(480 - 360 = 120\\) L.",
+            "Karbon dioksidanya: \\(120 \\times 2{,}7 = 324\\) kg."
+          ],
+          "answer": "berkurang 324&nbsp;kg setiap bulan"
+        },
+        {
+          "type": "text",
+          "html": "<p>Angka 2,7&nbsp;kg dibulatkan dari <a href=\"https://www.epa.gov/greenvehicles/greenhouse-gas-emissions-typical-passenger-vehicle\">data EPA</a>.</p>"
         },
         {
           "type": "callout",
-          "variant": "tips",
-          "title": "Kimia hijau di rumah",
-          "html": "<ul><li>Memakai deterjen, pembersih, dan pestisida secukupnya; membaca label dan menyimpan bahan kimia dengan benar.</li><li>Memanfaatkan bahan alami (misalnya eco-enzyme dari kulit buah) dan memakai ulang botol plastik sebagai pot.</li><li>Membuang baterai, lampu, dan obat kedaluwarsa ke tempat sampah B3.</li></ul>"
+          "variant": "awas",
+          "title": "Terbarukan belum tentu tanpa dampak",
+          "html": "<p>Kebun, pupuk, dan pabriknya juga memakai energi. Kalau hutan dibuka untuk kebun baru, karbon yang tersimpan di hutan itu ikut lepas.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Di dunia nyata",
+          "ikon": "globe",
+          "judul": "Enam tujuan dunia"
+        },
+        {
+          "type": "text",
+          "html": "<p>PBB punya <a href=\"https://sdgs.un.org/goals\">17 Tujuan Pembangunan Berkelanjutan</a> untuk 2030. Kimia hijau paling berkaitan dengan enam di antaranya.</p>\n<table><thead><tr><th class=\"tengah\">Nomor</th><th>Tujuan</th><th>Contohnya</th></tr></thead><tbody><tr><td class=\"tengah\">3</td><td>Kehidupan sehat dan sejahtera</td><td>Pelarut yang tidak beracun</td></tr><tr><td class=\"tengah\">6</td><td>Air bersih dan sanitasi</td><td>Mencegah limbah masuk ke sungai</td></tr><tr><td class=\"tengah\">7</td><td>Energi bersih dan terjangkau</td><td>Biodiesel dan panas bumi</td></tr><tr><td class=\"tengah\">13</td><td>Penanganan perubahan iklim</td><td>Mengurangi karbon fosil</td></tr><tr><td class=\"tengah\">14</td><td>Ekosistem lautan</td><td>Plastik yang bisa terurai</td></tr><tr><td class=\"tengah\">15</td><td>Ekosistem daratan</td><td>Pestisida yang tidak menumpuk di tanah</td></tr></tbody></table>"
+        },
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "Catatan buku",
+          "html": "<p>Buku memakai B30 sebagai contoh. Kadarnya terus dinaikkan: B50 diluncurkan Juli 2026 dan <a href=\"https://www.cnnindonesia.com/ekonomi/20260930165107-85-1410096/b50-berlaku-penuh-mulai-1-oktober\">berlaku penuh di SPBU mulai 1 Oktober 2026</a>.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Volume solar dari minyak bumi di dalam 250&nbsp;L B20 adalah&nbsp;…</p>",
+          "options": {
+            "A": "50&nbsp;L",
+            "B": "20&nbsp;L",
+            "C": "200&nbsp;L",
+            "D": "230&nbsp;L"
+          },
+          "answer": "C",
+          "hint": "Solarnya 80%.",
+          "explanation": "\\(80\\% \\times 250 = 200\\) L. Angka 50&nbsp;L adalah volume biodieselnya."
+        },
+        {
+          "type": "check",
+          "question": "<p>Karbon dioksida dari biodiesel tidak dihitung sebagai karbon fosil karena&nbsp;…</p>",
+          "options": {
+            "A": "karbonnya baru diserap tanaman dari udara",
+            "B": "biodiesel tidak mengandung karbon",
+            "C": "gasnya lebih ringan daripada udara",
+            "D": "biodiesel tidak perlu dibakar"
+          },
+          "answer": "A",
+          "hint": "Dari mana pohon sawit mendapat karbonnya?",
+          "explanation": "Pohon sawit menyerap karbon dioksida saat fotosintesis. Saat biodiesel dibakar, karbon yang sama kembali ke udara."
+        },
+        {
+          "type": "check",
+          "question": "<p>Mengganti jaring ikan plastik dengan bahan yang terurai di laut paling langsung mendukung tujuan nomor&nbsp;…</p>",
+          "options": {
+            "A": "7, energi bersih dan terjangkau",
+            "B": "14, ekosistem lautan",
+            "C": "3, kehidupan sehat dan sejahtera",
+            "D": "15, ekosistem daratan"
+          },
+          "answer": "B",
+          "hint": "Jaring yang hilang akan tertinggal di mana?",
+          "explanation": "Jaring plastik yang hanyut bisa menjerat hewan laut selama bertahun-tahun."
         }
       ]
     },
     {
       "id": "ringkasan-peta-konsep",
-      "title": "Rangkuman Bab & Aksi Nyata Kimia Hijau",
+      "title": "Rangkuman dan Latihan Campuran",
       "kind": "latihan",
-      "duration": "3 menit",
+      "duration": "5 menit",
+      "ringkas": "Empat pertanyaan untuk menilai seberapa hijau sebuah proses.",
+      "pola": "rangkuman",
       "blocks": [
         {
-          "type": "callout",
-          "variant": "info",
-          "title": "Konsep Esensial",
-          "html": "<p>Rangkuman intisari 12 prinsip kimia hijau dan panduan evaluasi hijau suatu proses kimia.</p>"
+          "type": "bagian",
+          "nama": "Peta konsep",
+          "ikon": "percabangan",
+          "judul": "Memeriksa sebuah proses"
         },
         {
-          "type": "example",
-          "title": "Contoh Soal Evaluasi",
-          "question": "<p>Dalam sintesis kimia hijau, reaksi yang ideal memiliki nilai persentase ekonomi atom mendekati 100%. Reaksi fermentasi glukosa menghasilkan etanol dan karbon dioksida:\n\\(\\text{C}_6\\text{H}_{12}\\text{O}_6 \\rightarrow 2\\text{C}_2\\text{H}_5\\text{OH} + 2\\text{CO}_2\\).\nHitung persentase ekonomi atom (% AE) untuk produksi produk yang diinginkan (etanol)! (Ar C=12, H=1, O=16)</p>",
-          "steps": [
-            "Hitung massa molar glukosa (reaktan): \\(M_r\\text{ C}_6\\text{H}_{12}\\text{O}_6 = (6 \\times 12) + (12 \\times 1) + (6 \\times 16) = 180\\), jadi massa 1 mol glukosa 180 g.",
-            "Hitung massa molar etanol (produk yang diinginkan): \\(M_r\\text{ C}_2\\text{H}_5\\text{OH} = (2 \\times 12) + (6 \\times 1) + (1 \\times 16) = 46\\). Massa 2 mol etanol \\(= 2 \\times 46 = 92\\) g.",
-            "Gunakan rumus ekonomi atom: \\(\\%\\text{AE} = \\dfrac{\\text{massa produk yang diinginkan}}{\\text{massa seluruh reaktan}} \\times 100\\%\\).",
-            "Hitung persentasenya: \\(\\%\\text{AE} = \\dfrac{92}{180} \\times 100\\% \\approx 51{,}11\\%\\)."
+          "type": "alur",
+          "title": "Seberapa hijau proses ini?",
+          "items": [
+            {
+              "html": "Tulis persamaan reaksinya, lalu setarakan"
+            },
+            {
+              "html": "Hitung atom ekonominya",
+              "penting": true
+            },
+            {
+              "html": "Periksa bahan, pelarut, dan energinya",
+              "penting": true
+            }
           ],
-          "answer": "Persentase ekonomi atom reaksi pembuatan etanol adalah 51,11% (sisanya menjadi gas CO₂ sebagai produk samping)."
+          "cabang": [
+            "Limbahnya bisa dicegah: ubah prosesnya",
+            "Bahannya dari minyak bumi: cari yang terbarukan",
+            "Perlu suhu tinggi: cari katalisnya",
+            "Pelarutnya beracun: ganti yang lebih aman"
+          ]
         },
         {
-          "type": "text",
-          "html": "<p>Setelah menyelesaikan semua pelajaran di bab ini, uji pemahamanmu dengan kuis bab di bawah ini.</p>"
+          "type": "alur",
+          "title": "Karbonnya menjadi apa?",
+          "items": [
+            {
+              "html": "Bahan yang mengandung karbon dibakar"
+            },
+            {
+              "html": "Oksigennya cukup?",
+              "penting": true
+            }
+          ],
+          "cabang": [
+            "Cukup: karbon dioksida, nyalanya biru",
+            "Kurang: karbon monoksida dan jelaga, nyalanya kuning"
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Lembar rangkuman",
+          "ikon": "daftar",
+          "judul": "Satu halaman untuk dicetak",
+          "utama": true
         },
         {
           "type": "cheatsheet",
-          "isMega": false,
-          "title": "Cheat Sheet: 12 Prinsip Kimia Hijau & Ekonomi Atom",
-          "subtitle": "Rangkuman pencegahan limbah, desain sintesis aman, pelarut terbarukan, efisiensi energi, dan degradabilitas.",
-          "html": "\n<div class=\"cs-grid\">\n  <div class=\"cs-box\">\n    <h4>1. Dua Belas Prinsip Green Chemistry</h4>\n    <ol>\n      <li>Mencegah limbah lebih baik daripada mengolah limbah.</li>\n      <li>Memaksimalkan <i>Atom Economy</i> (ekonomi atom).</li>\n      <li>Sintesis kimia dengan bahaya minimal.</li>\n      <li>Mendesain produk kimia yang aman dan efektif.</li>\n      <li>Menggunakan pelarut dan zat penolong yang aman.</li>\n      <li>Desain efisiensi energi (reaksi pada suhu dan tekanan ruang).</li>\n      <li>Menggunakan bahan baku terbarukan.</li>\n      <li>Mengurangi turunan kimiawi yang tidak perlu.</li>\n      <li>Mengutamakan penggunaan katalis selektif dibanding reagen stoikiometri.</li>\n      <li>Mendesain bahan kimia yang dapat terdegradasi secara hayati.</li>\n      <li>Analisis waktu nyata (real-time) untuk pencegahan polusi.</li>\n      <li>Mencegah potensi kecelakaan kerja di laboratorium/pabrik.</li>\n    </ol>\n  </div>\n  <div class=\"cs-box\">\n    <h4>2. Rumus Persentase Ekonomi Atom</h4>\n    \\[ \\% \\text{ Ekonomi Atom} = \\frac{\\text{Massa Molar Produk Target}}{\\text{Total Massa Molar Seluruh Reaktan}} \\times 100\\% \\]\n  </div>\n</div>\n"
+          "badge": "Lembar rangkuman",
+          "title": "Rangkuman Kimia Hijau",
+          "subtitle": "Semua yang perlu diingat dari bab ini dalam satu lembar.",
+          "html": "<div class=\"cs-grid\">\n<div class=\"cs-box\"><h4>Kimia hijau</h4><p>Memaksimalkan efisiensi dan meminimalkan bahaya sejak dirancang. 12 prinsipnya ditulis Paul Anastas dan John Warner pada 1998.</p></div>\n<div class=\"cs-box\"><h4>12 prinsip</h4><p>1 cegah limbah · 2 atom ekonomi · 3 sintesis yang aman · 4 produk yang aman · 5 pelarut yang aman · 6 hemat energi · 7 bahan terbarukan · 8 kurangi turunan · 9 katalis · 10 terurai · 11 pantau langsung · 12 cegah kecelakaan</p></div>\n<div class=\"cs-box\"><h4>Tanda wujud</h4><p>(s) padat · (l) cair · (g) gas · (aq) larutan dalam air</p></div>\n<div class=\"cs-box\"><h4>Menyetarakan</h4><p>C, lalu H, lalu O. Yang diubah hanya koefisien.</p></div>\n<div class=\"cs-box\"><h4>Volume gas</h4><p>Perbandingan volume gas sama dengan perbandingan koefisien, pada suhu dan tekanan yang sama.</p></div>\n<div class=\"cs-box\"><h4>Atom ekonomi</h4>\\[\\frac{\\text{massa produk}}{\\text{massa semua pereaksi}} \\times 100\\%\\]\n<p>Produknya hanya yang diinginkan. Kalikan dulu \\(M_r\\) dengan koefisien.</p></div>\n<div class=\"cs-box\"><h4>Katalis</h4><p>Menurunkan energi aktivasi, selektif, dan tidak habis.</p></div>\n<div class=\"cs-box\"><h4>Biodiesel</h4><p>B40 berisi 40% biodiesel dan 60% solar. Karbon dioksida fosil hanya dari solarnya.</p></div>\n<div class=\"cs-box\"><h4>SDG yang berkaitan</h4><p>3 kesehatan · 6 air bersih · 7 energi bersih · 13 iklim · 14 laut · 15 darat</p></div>\n</div>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Cari yang pernah kamu lakukan"
+        },
+        {
+          "type": "text",
+          "html": "<table><thead><tr><th>Salah</th><th>Benar</th></tr></thead><tbody><tr><td>Mengolah limbah sama dengan mencegah limbah</td><td>Mencegah berarti limbahnya tidak terbentuk</td></tr><tr><td>Mengubah \\(\\mathrm{H_2O}\\) menjadi \\(\\mathrm{H_2O_2}\\) supaya setara</td><td>Yang diubah hanya koefisien</td></tr><tr><td>Atom ekonomi dihitung tanpa koefisien</td><td>Kalikan dulu \\(M_r\\) dengan koefisien</td></tr><tr><td>Katalis habis bereaksi</td><td>Katalis bisa dipakai lagi</td></tr><tr><td>Atom ekonomi tertinggi pasti paling hijau</td><td>Periksa juga prinsip yang lain</td></tr></tbody></table>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Latihan campuran",
+          "ikon": "papan-cek",
+          "judul": "Caranya tidak diberi tahu"
+        },
+        {
+          "type": "check",
+          "question": "<p>\\(\\mathrm{C_4H_8 + O_2 \\rightarrow CO_2 + H_2O}\\). Setelah disetarakan dengan bilangan bulat terkecil, koefisien \\(\\mathrm{O_2}\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "4",
+            "B": "8",
+            "C": "6",
+            "D": "12"
+          },
+          "answer": "C",
+          "hint": "Setarakan C dan H dulu.",
+          "explanation": "\\(\\mathrm{C_4H_8 + 6O_2 \\rightarrow 4CO_2 + 4H_2O}\\). Oksigen di kanan ada \\(8 + 4 = 12\\) atom, jadi perlu 6 molekul \\(\\mathrm{O_2}\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Soda abu dibuat dengan memanaskan soda kue: \\(\\mathrm{2NaHCO_3 \\rightarrow Na_2CO_3 + H_2O + CO_2}\\). \\(M_r\\) \\(\\mathrm{NaHCO_3}\\) adalah 84, dan \\(M_r\\) \\(\\mathrm{Na_2CO_3}\\) adalah 106. Atom ekonomi pembuatan soda abu sekitar&nbsp;…</p>",
+          "options": {
+            "A": "63%",
+            "B": "37%",
+            "C": "79%",
+            "D": "126%"
+          },
+          "answer": "A",
+          "hint": "Massa pereaksinya \\(2 \\times 84\\).",
+          "explanation": "\\(\\frac{106}{168} \\times 100\\% \\approx 63\\%\\). Angka 126% lupa mengalikan soda kue dengan 2; atom ekonomi tidak mungkin lebih dari 100%."
+        },
+        {
+          "type": "check",
+          "question": "<p>Pabrik kertas memakai enzim, bukan klorin, untuk memutihkan kertas. Sungai di sekitarnya menjadi lebih bersih. Pasangan prinsip dan tujuan PBB yang paling sesuai adalah&nbsp;…</p>",
+          "options": {
+            "A": "bahan terbarukan, dan energi bersih",
+            "B": "pantau langsung, dan ekosistem lautan",
+            "C": "kurangi turunan, dan perubahan iklim",
+            "D": "katalis, dan air bersih"
+          },
+          "answer": "D",
+          "hint": "Enzim termasuk apa? Apa yang membaik di sungai?",
+          "explanation": "Enzim adalah katalis. Sungai yang lebih bersih mendukung tujuan nomor 6, air bersih dan sanitasi."
         },
         {
           "type": "kuis",
-          "text": "20 soal tentang pengertian dan prinsip kimia hijau, persamaan reaksi, atom ekonomi, dan kegiatan pendukung pembangunan berkelanjutan. Setiap soal dilengkapi pembahasan."
+          "text": "20 soal tentang prinsip kimia hijau, persamaan reaksi, atom ekonomi, dan biodiesel. Setiap soal dilengkapi pembahasan."
         }
       ]
     }

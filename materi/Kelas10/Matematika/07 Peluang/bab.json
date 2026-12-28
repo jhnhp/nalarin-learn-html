@@ -1,576 +1,2317 @@
 {
   "title": "Peluang",
-  "summary": "Ruang sampel, distribusi peluang, frekuensi relatif dan frekuensi harapan, aturan penjumlahan untuk kejadian saling lepas, dan aturan perkalian untuk kejadian saling bebas.",
+  "summary": "Mendaftar hasil yang mungkin, menjumlahkan dan mengalikan peluang, sampai mengambil keputusan dari hasil tes.",
   "status": "lengkap",
+  "versi": 2,
   "lessons": [
     {
       "id": "ruang-sampel-dan-peluang-klasik",
-      "title": "Ruang Sampel Percobaan dan Konsep Peluang Klasik",
+      "title": "Ruang Sampel dan Peluang",
       "kind": "simulasi",
-      "duration": "8 menit",
+      "duration": "11 menit",
+      "ringkas": "Sebelum menebak hasil lemparan, daftarkan dulu semua yang mungkin terjadi.",
+      "pola": "matematika",
+      "sampul": "gambar/dua-dadu.webp",
+      "skrip": "peluang",
+      "soal": [
+        [
+          1,
+          2,
+          3,
+          8
+        ]
+      ],
       "blocks": [
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Undian Doorprize",
-          "html": "<p>Di acara sekolah ada 300 kupon undian, dan kamu memegang 3 kupon. Seberapa besar kesempatanmu menang? Jika setiap kupon punya kesempatan sama untuk terambil, jawabannya \\(\\tfrac{3}{300} = 1\\%\\). Menghitung peluang dimulai dari mendaftar semua hasil yang mungkin, lalu menghitung hasil yang kita inginkan.</p>"
-        },
-        {
-          "type": "text",
-          "html": "<p>Beberapa istilah dasar:</p><ul><li><b>percobaan</b>: kegiatan yang hasilnya tidak pasti, misalnya melempar dadu;</li><li><b>ruang sampel</b> S: himpunan semua hasil yang mungkin; anggotanya disebut <b>titik sampel</b>;</li><li><b>kejadian</b>: himpunan bagian dari ruang sampel, misalnya \"muncul angka genap\" = {2, 4, 6}.</li></ul>"
-        },
-        {
-          "type": "callout",
-          "variant": "definisi",
-          "title": "Definisi Konseptual: Peluang Klasik",
-          "html": "<p>Jika setiap titik sampel berpeluang sama untuk muncul, peluang kejadian A adalah</p>\\[P(A) = \\frac{n(A)}{n(S)}, \\qquad 0 \\le P(A) \\le 1.\\]<p>P(A) = 0 berarti mustahil, P(A) = 1 berarti pasti. Peluang komplemen (bukan A) adalah \\(P(A^c) = 1 - P(A)\\).</p>"
-        },
-        {
-          "type": "text",
-          "html": "<p>Lemparkan sebuah dadu merah dan sebuah dadu putih. Hasil (3, 2) berarti dadu merah 3 dan dadu putih 2; hasil ini berbeda dengan (2, 3). Himpunan semua hasil yang mungkin disebut <b>ruang sampel</b> S. Untuk dua dadu, n(S) = 6 × 6 = 36.</p>"
-        },
-        {
-          "type": "sim",
-          "src": "sim/dua-dadu.html",
-          "title": "Ruang sampel dua dadu",
-          "height": 640,
-          "caption": "Pilih kejadian A dan B, lalu hitung sel yang berwarna. Setelah itu tekan <b>Lempar 100 kali</b> beberapa kali dan bandingkan frekuensi relatif dengan peluang teoretis."
-        },
-        {
-          "type": "text",
-          "html": "<p>Jika semua kemungkinan jumlah mata dua dadu dicatat beserta peluangnya, kita mendapatkan <b>distribusi peluang</b>. Jumlah 7 paling mungkin karena paling banyak pasangan yang menghasilkannya.</p>"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Jumlah mana yang paling sering?"
         },
         {
           "type": "image",
-          "src": "gambar/distribusi-jumlah.svg",
-          "alt": "Diagram batang peluang jumlah 2 sampai 12; naik dari 1/36 ke 6/36 pada jumlah 7 lalu turun lagi",
-          "width": 560,
-          "caption": "Distribusi peluang jumlah mata dua dadu. Jumlah semua peluang = 1."
+          "src": "gambar/dua-dadu.webp",
+          "alt": "Dadu merah bermata 5 dan dadu putih bermata 2 di atas papan permainan",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
         },
         {
-          "type": "example",
-          "title": "Contoh soal 1",
-          "question": "<p>Tiga koin dilempar bersamaan. Tentukan ruang sampelnya dan peluang muncul tepat dua angka (A).</p>",
-          "steps": [
-            "Setiap koin punya 2 hasil, jadi \\(n(S) = 2 \\times 2 \\times 2 = 8\\): AAA, AAG, AGA, GAA, AGG, GAG, GGA, GGG.",
-            "Tepat dua angka: AAG, AGA, GAA, jadi \\(n(A) = 3\\).",
-            "\\(P = \\tfrac38\\)."
-          ],
-          "answer": "3/8"
+          "type": "text",
+          "html": "<p>Dalam banyak permainan papan, kamu melempar dua dadu lalu melangkah sebanyak jumlah matanya. Jumlahnya bisa 2 sampai 12.</p>"
         },
         {
-          "type": "example",
-          "title": "Contoh soal 2",
-          "question": "<p>Dua dadu dilempar sekali. Tentukan peluang jumlah mata dadu 11, dan peluang kedua mata dadu sama.</p>",
-          "steps": [
-            "Jumlah 11: (5, 6) dan (6, 5), jadi n = 2. P = 2/36 = 1/18.",
-            "Mata dadu sama: (1, 1), (2, 2), …, (6, 6), jadi n = 6. P = 6/36 = 1/6."
+          "type": "tebak",
+          "id": "jumlah",
+          "question": "<p>Jumlah mana yang paling sering muncul?</p>",
+          "options": [
+            "2",
+            "12",
+            "7",
+            "Semuanya sama sering"
           ],
-          "answer": "1/18 dan 1/6"
+          "benar": 2,
+          "terbukti": "Jumlah 7 punya cara paling banyak.",
+          "meleset": "Jumlah 7. Ada enam pasangan mata dadu yang menghasilkannya, lebih banyak daripada jumlah lain."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Tiga puluh enam pasangan"
+        },
+        {
+          "type": "alat",
+          "nama": "pasangan-dadu",
+          "title": "Dadu merah dan dadu putih",
+          "caption": "<p>Angka pertama milik dadu merah.</p>",
+          "misi": [
+            {
+              "k": "banyak",
+              "t": "Cari jumlah yang paling banyak caranya"
+            },
+            {
+              "k": "tiga",
+              "t": "Cari dua jumlah yang masing-masing punya tepat 3 cara"
+            },
+            {
+              "k": "enam",
+              "t": "Hitung pasangan yang memuat angka 6"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "(2, 5) berbeda dari (5, 2)"
+        },
+        {
+          "type": "text",
+          "html": "<p>Setiap mata dadu merah bisa berpasangan dengan enam mata dadu putih, jadi ada \\(6 \\times 6 = 36\\) pasangan. Merah 2 dan putih 5 berbeda dari merah 5 dan putih 2.</p>\n<p>Daftar semua hasil yang mungkin disebut <b>ruang sampel</b>. Sebagian dari daftar itu, misalnya \"jumlahnya 4\", disebut <b>kejadian</b>.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Asalkan sama mungkin"
+        },
+        {
+          "type": "callout",
+          "variant": "rumus",
+          "title": "Peluang",
+          "html": "\\[P(A) = \\frac{\\text{banyak hasil yang diinginkan}}{\\text{banyak semua hasil}}\\]\n<p>Rumus ini berlaku kalau semua hasilnya sama mungkin. Nilainya dari 0 (mustahil) sampai 1 (pasti).</p>"
+        },
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "Isi kartu remi",
+          "html": "<p>Satu set berisi 52 kartu: sekop, hati, wajik, dan keriting, masing-masing 13 kartu. Hati dan wajik berwarna merah. Kartu bergambar adalah J, Q, dan K.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Daftar, hitung, bagi",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Satu dadu",
+              "question": "<p>Berapa peluang muncul angka lebih dari 4?</p>",
+              "steps": [
+                "<p>Ruang sampelnya 1, 2, 3, 4, 5, 6.</p>",
+                "<p>Yang lebih dari 4 adalah 5 dan 6, jadi ada 2 hasil.</p>",
+                "<p>Peluangnya \\(\\frac{2}{6} = \\frac13\\).</p>"
+              ]
+            },
+            {
+              "judul": "Dua dadu",
+              "question": "<p>Berapa peluang jumlah matanya 4?</p>",
+              "steps": [
+                "<p>Pasangannya (1, 3), (2, 2), dan (3, 1), jadi ada [[3]] hasil.</p>",
+                "<p>Semua pasangannya [[36]].</p>",
+                "<p>Peluangnya \\(\\frac{3}{36}\\), atau 1 dari [[12]].</p>"
+              ]
+            },
+            {
+              "judul": "Kartu remi",
+              "question": "<p>Peluang terambil satu kartu 10 yang berwarna merah adalah \\(\\frac1n\\). Berapa nilai \\(n\\)?</p>",
+              "jawab": "26",
+              "keliru": [
+                {
+                  "jawab": "13",
+                  "html": "Ada empat kartu 10, tetapi yang merah hanya dua."
+                },
+                {
+                  "jawab": "52",
+                  "html": "Kartu 10 yang merah ada dua, bukan satu."
+                }
+              ],
+              "bahas": "Ada 2 kartu, yaitu 10 hati dan 10 wajik. Peluangnya \\(\\frac{2}{52} = \\frac{1}{26}\\)."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Menghitung yang tidak setara"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Semua jumlah dianggap sama mungkin",
+              "salah": "Ada 11 jumlah yang mungkin, jadi peluang jumlah 2 adalah \\(\\frac{1}{11}\\)",
+              "benar": "Peluangnya \\(\\frac{1}{36}\\)",
+              "html": "<p>Jumlah 2 hanya punya satu cara, yaitu (1, 1). Jumlah 7 punya enam cara.</p>"
+            },
+            {
+              "judul": "Pasangan yang ditukar tidak dihitung",
+              "salah": "Jumlah 3 hanya punya satu cara, 1 dan 2",
+              "benar": "Ada dua cara, (1, 2) dan (2, 1)"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Satu huruf diambil acak dari kata PELUANG. Peluang terambil huruf vokal adalah ....",
+          "question": "<p>Tiga koin dilempar bersamaan. Banyak anggota ruang sampelnya adalah&nbsp;…</p>",
           "options": {
-            "A": "\\(\\tfrac27\\)",
-            "B": "\\(\\tfrac37\\)",
-            "C": "\\(\\tfrac47\\)",
-            "D": "\\(\\tfrac35\\)"
+            "A": "3",
+            "B": "6",
+            "C": "8",
+            "D": "9"
           },
-          "answer": "B",
-          "explanation": "Kata PELUANG punya 7 huruf; vokalnya E, U, A. Peluangnya 3/7."
+          "answer": "C",
+          "hint": "Setiap koin punya dua kemungkinan.",
+          "explanation": "\\(2 \\times 2 \\times 2 = 8\\). Angka 6 muncul kalau dijumlahkan, bukan dikalikan."
         },
         {
           "type": "check",
-          "question": "Dua dadu dilempar sekali. Peluang jumlah mata dadu <b>bukan</b> 12 adalah ....",
+          "question": "<p>Dua dadu dilempar. Peluang jumlah matanya kurang dari 5 adalah&nbsp;…</p>",
           "options": {
-            "A": "\\(\\tfrac{1}{36}\\)",
-            "B": "\\(\\tfrac{11}{12}\\)",
-            "C": "\\(\\tfrac56\\)",
-            "D": "\\(\\tfrac{35}{36}\\)"
+            "A": "\\(\\frac16\\)",
+            "B": "\\(\\frac19\\)",
+            "C": "\\(\\frac{5}{36}\\)",
+            "D": "\\(\\frac{4}{11}\\)"
+          },
+          "answer": "A",
+          "hint": "Hitung cara untuk jumlah 2, 3, dan 4.",
+          "explanation": "Caranya \\(1 + 2 + 3 = 6\\), jadi peluangnya \\(\\frac{6}{36} = \\frac16\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Satu huruf dipilih acak dari kata MATEMATIKA. Peluang terpilih huruf A adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(\\frac15\\)",
+            "B": "\\(\\frac16\\)",
+            "C": "\\(\\frac{1}{10}\\)",
+            "D": "\\(\\frac{3}{10}\\)"
           },
           "answer": "D",
-          "explanation": "Jumlah 12 hanya dari (6, 6), peluangnya 1/36. Komplemennya 1 − 1/36 = 35/36."
+          "hint": "Hitung semua huruf, termasuk yang sama.",
+          "explanation": "Ada 10 huruf, dan tiga di antaranya A. Jawaban \\(\\frac16\\) muncul kalau huruf yang sama hanya dihitung sekali."
         }
       ]
     },
     {
       "id": "distribusi-frekuensi-relatif-harapan",
-      "title": "Frekuensi Relatif, Hukum Bilangan Besar, dan Frekuensi Harapan",
-      "kind": "artikel",
-      "duration": "5 menit",
+      "title": "Frekuensi Relatif dan Harapan",
+      "kind": "simulasi",
+      "duration": "11 menit",
+      "ringkas": "Sepuluh lemparan bisa mengejutkan. Sepuluh ribu lemparan hampir selalu kembali ke peluangnya.",
+      "pola": "matematika",
+      "sampul": "gambar/koin-melayang.webp",
+      "skrip": "peluang",
+      "soal": [
+        [
+          5,
+          12,
+          17
+        ]
+      ],
       "blocks": [
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Lemparan Koin yang Makin Mendekati 50%",
-          "html": "<p>Jika kamu melempar sekeping koin sebanyak 4 kali, kamu mungkin saja mendapatkan Gambar 4 kali berturut-turut (100%). Namun apa yang terjadi bila kamu melempar koin tersebut sebanyak 1.000 kali atau 100.000 kali? Perlahan tapi pasti, proporsi kemunculan sisi Angka akan bergerak stabil merapat ke angka 50% (0,5). Keteraturan statistik dari ketidakteraturan acak inilah yang menghubungkan frekuensi empiris dengan peluang teoretis.</p>"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Apakah koin ini curang?"
+        },
+        {
+          "type": "image",
+          "src": "gambar/koin-melayang.webp",
+          "alt": "Dua koin berputar di udara di atas meja yang penuh koin",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
         },
         {
           "type": "text",
-          "html": "<p>Peluang juga bisa ditaksir dari percobaan. <b>Frekuensi relatif</b> kejadian A adalah banyak kemunculan A dibagi banyak percobaan: \\(f_r(A) = \\tfrac{f}{n}\\). Untuk percobaan sedikit, nilainya bisa jauh dari peluang teoretis. Makin banyak percobaan, frekuensi relatif makin mendekati peluang sebenarnya. Inilah <b>hukum bilangan besar</b>, dan karena itu peluang yang dihitung dari data besar disebut <b>peluang empiris</b>.</p><p>Sebaliknya, jika peluang diketahui, kita bisa memperkirakan berapa kali kejadian itu muncul. <b>Frekuensi harapan</b> kejadian A dalam n percobaan adalah</p>\\[F_h(A) = n \\times P(A).\\]<p>Frekuensi harapan adalah perkiraan rata-rata, bukan jaminan: dari 100 lemparan koin, hasilnya bisa 47 atau 53 angka.</p>"
+          "html": "<p>Sebuah koin dilempar 10 kali. Sisi angka muncul 7 kali, padahal peluangnya \\(\\frac12\\).</p>"
+        },
+        {
+          "type": "tebak",
+          "id": "curang",
+          "question": "<p>Apa yang bisa disimpulkan?</p>",
+          "options": [
+            "Koinnya pasti curang",
+            "Belum bisa disimpulkan",
+            "Lemparan berikutnya pasti gambar"
+          ],
+          "benar": 1,
+          "terbukti": "Sepuluh lemparan terlalu sedikit untuk menilai koin.",
+          "meleset": "Belum bisa disimpulkan. Dengan 10 lemparan saja, hasil seperti itu masih sering terjadi pada koin yang adil."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Lempar lebih banyak"
+        },
+        {
+          "type": "alat",
+          "nama": "lempar-koin",
+          "title": "Dari 10 sampai 10.000 lemparan",
+          "caption": "<p>Garis hijau putus-putus menunjukkan peluangnya, 0,5.</p>",
+          "misi": [
+            {
+              "k": "jauh",
+              "t": "Lempar 10 kali sampai hasilnya meleset paling sedikit 0,2. Tekan Ulang kalau belum"
+            },
+            {
+              "k": "dekat",
+              "t": "Dengan paling sedikit 2.000 lemparan, buat frekuensi relatifnya antara 0,49 dan 0,51"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Kelebihannya tenggelam"
+        },
+        {
+          "type": "text",
+          "html": "<p>Koin tidak punya ingatan, jadi ia tidak berusaha menyeimbangkan hasilnya. Selisih beberapa lemparan di awal tetap ada, tetapi menjadi sangat kecil dibanding ribuan lemparan sesudahnya.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Dari percobaan dan untuk percobaan"
         },
         {
           "type": "callout",
-          "variant": "sejarah",
-          "title": "Kilas Balik Sejarah: Jacob Bernoulli dan Hukum Bilangan Besar (Law of Large Numbers 1713)",
-          "html": "<p>Matematikawan Swiss Jacob Bernoulli mendedikasikan 20 tahun hidupnya untuk membuktikan teorema yang diterbitkan dalam Ars Conjectandi (1713): Hukum Bilangan Besar (Weak Law of Large Numbers). Bernoulli membuktikan secara matematis bahwa seiring bertambahnya jumlah percobaan acak mendekati tak terhingga (\\(n \\to \\infty\\)), frekuensi relatif empiris suatu kejadian pasti akan konvergen menuju peluang teoretis aslinya.</p><p><small>Sumber: <a href=\"https://en.wikipedia.org/wiki/Law_of_large_numbers\">Law of large numbers, Wikipedia</a></small></p>"
+          "variant": "rumus",
+          "title": "Frekuensi relatif",
+          "html": "\\[\\text{frekuensi relatif} = \\frac{\\text{banyak kemunculan}}{\\text{banyak percobaan}}\\]"
         },
         {
-          "type": "example",
-          "title": "Contoh soal 1",
-          "question": "<p>Dari 250 benih cabai yang disemai, 210 tumbuh. Jika petani menyemai 1.200 benih dengan cara yang sama, berapa benih yang diharapkan tumbuh?</p>",
-          "steps": [
-            "Peluang empiris tumbuh \\(= \\tfrac{210}{250} = 0{,}84\\).",
-            "Frekuensi harapan \\(= 1.200 \\times 0{,}84 = 1.008\\) benih."
-          ],
-          "answer": "sekitar 1.008 benih"
+          "type": "callout",
+          "variant": "rumus",
+          "title": "Frekuensi harapan",
+          "html": "\\[F_h = n \\times P(A)\\]\n<p>\\(n\\) adalah banyak percobaan. \\(P(A)\\) boleh dari perhitungan, boleh juga dari frekuensi relatif percobaan yang cukup banyak.</p>"
         },
         {
-          "type": "example",
-          "title": "Contoh soal 2",
-          "question": "<p>Tiga koin dilempar bersamaan sebanyak 160 kali. Berapa kali diharapkan muncul tepat dua angka?</p>",
-          "steps": [
-            "Dari pelajaran sebelumnya, P(tepat dua angka) = 3/8.",
-            "\\(F_h = 160 \\times \\tfrac38 = 60\\) kali."
-          ],
-          "answer": "60 kali"
+          "type": "text",
+          "html": "<p>Frekuensi harapan adalah perkiraan, bukan janji. Hasil sebenarnya biasanya di sekitar angka itu.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Dadu dan benih",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Paku payung",
+              "question": "<p>Paku payung dijatuhkan 40 kali, dan 26 kali ujungnya menghadap ke atas. Perkirakan peluangnya.</p>",
+              "steps": [
+                "<p>Peluangnya tidak bisa dihitung dari bentuknya, jadi pakai hasil percobaan.</p>",
+                "<p>Frekuensi relatifnya \\(\\frac{26}{40} = 0{,}65\\).</p>",
+                "<p>Peluang ujungnya ke atas kira-kira 0,65.</p>"
+              ]
+            },
+            {
+              "judul": "Dua dadu 360 kali",
+              "question": "<p>Berapa kali diharapkan muncul jumlah 4?</p>",
+              "steps": [
+                "<p>Banyak cara mendapat jumlah 4 adalah [[3]] dari 36.</p>",
+                "<p>Peluangnya 1 dari [[12]].</p>",
+                "<p>\\(F_h = 360 : 12 =\\) [[30]] kali.</p>"
+              ]
+            },
+            {
+              "judul": "Benih padi",
+              "question": "<p>Dari 250 benih yang diuji, 215 tumbuh. Petani menanam 1.200 benih yang sama. Berapa benih yang diharapkan tumbuh?</p>",
+              "jawab": "1.032|1032",
+              "satuan": "benih",
+              "keliru": [
+                {
+                  "jawab": "215",
+                  "html": "215 adalah hasil ujinya, bukan untuk 1.200 benih."
+                },
+                {
+                  "jawab": "1.165",
+                  "html": "Yang tidak tumbuh bukan 35 benih, tetapi 14% dari semuanya."
+                }
+              ],
+              "bahas": "Frekuensi relatifnya \\(\\frac{215}{250} = 0{,}86\\), jadi \\(F_h = 1200 \\times 0{,}86 = 1032\\)."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Merasa sudah gilirannya"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Menunggu giliran",
+              "salah": "Sudah lima kali gambar, jadi lemparan berikutnya pasti angka",
+              "benar": "Peluangnya tetap \\(\\frac12\\)",
+              "html": "<p>Koin tidak tahu hasil lemparan sebelumnya.</p>"
+            },
+            {
+              "judul": "Harapan dikira kepastian",
+              "salah": "Dadu dilempar 60 kali, jadi angka 6 pasti muncul 10 kali",
+              "benar": "Angka 6 diharapkan muncul sekitar 10 kali"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Sebuah dadu dilempar 120 kali. Frekuensi harapan muncul mata dadu bilangan prima adalah ....",
+          "question": "<p>Sebuah dadu dilempar 90 kali. Frekuensi harapan muncul angka lebih dari 4 adalah&nbsp;…</p>",
           "options": {
-            "A": "20",
-            "B": "40",
-            "C": "60",
-            "D": "80"
+            "A": "15",
+            "B": "30",
+            "C": "45",
+            "D": "60"
+          },
+          "answer": "B",
+          "hint": "Angka yang lebih dari 4 ada dua.",
+          "explanation": "Peluangnya \\(\\frac26 = \\frac13\\), jadi \\(90 \\times \\frac13 = 30\\). Angka 15 hanya untuk satu mata dadu."
+        },
+        {
+          "type": "check",
+          "question": "<p>Seorang pemain memasukkan 36 dari 48 tembakan bebas. Dari 20 tembakan berikutnya, ia diharapkan memasukkan sekitar&nbsp;…</p>",
+          "options": {
+            "A": "12",
+            "B": "16",
+            "C": "18",
+            "D": "15"
+          },
+          "answer": "D",
+          "hint": "Cari frekuensi relatifnya dulu.",
+          "explanation": "\\(\\frac{36}{48} = 0{,}75\\), jadi \\(20 \\times 0{,}75 = 15\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Dua siswa memperkirakan peluang sebuah tutup botol jatuh terbuka. Ani mencoba 20 kali, Budi 500 kali. Perkiraan yang lebih bisa dipercaya adalah milik&nbsp;…</p>",
+          "options": {
+            "A": "Budi, karena percobaannya lebih banyak",
+            "B": "Ani, karena lebih cepat selesai",
+            "C": "keduanya sama, karena tutup botolnya sama",
+            "D": "yang hasilnya lebih dekat ke 0,5"
+          },
+          "answer": "A",
+          "hint": "Ingat grafik lemparan koin.",
+          "explanation": "Makin banyak percobaan, makin kecil pengaruh kebetulan. Peluang tutup botol tidak harus 0,5."
+        }
+      ]
+    },
+    {
+      "id": "kejadian-sebaliknya",
+      "title": "Kejadian Sebaliknya",
+      "kind": "simulasi",
+      "duration": "10 menit",
+      "ringkas": "Kadang yang ditanyakan sulit dihitung, tetapi yang tidak ditanyakan sangat mudah.",
+      "pola": "matematika",
+      "sampul": "gambar/roda-putar.webp",
+      "skrip": "peluang",
+      "soal": [
+        [
+          4
+        ]
+      ],
+      "blocks": [
+        {
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Jangan sampai kena zonk"
+        },
+        {
+          "type": "image",
+          "src": "gambar/roda-putar.webp",
+          "alt": "Roda putar berisi delapan bagian; satu bagian merah bertuliskan zonk",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Roda ini punya delapan bagian yang sama besar. Hanya satu yang zonk.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Mana yang lebih cepat dihitung: bagian yang berhadiah, atau bagian yang zonk?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Tambah bagian zonknya"
+        },
+        {
+          "type": "alat",
+          "nama": "roda",
+          "title": "Dua peluang yang selalu bersama",
+          "misi": [
+            {
+              "k": "seperempat",
+              "t": "Buat peluang zonk \\(\\frac14\\)"
+            },
+            {
+              "k": "sama",
+              "t": "Buat zonk dan bukan zonk sama mungkin"
+            },
+            {
+              "k": "pasti",
+              "t": "Buat kamu pasti mendapat hadiah"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Perhatikan kotak terakhir: jumlah kedua peluangnya selalu 1.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Tidak ada pilihan ketiga"
+        },
+        {
+          "type": "text",
+          "html": "<p>Setiap putaran pasti berhenti di zonk atau di hadiah, dan tidak mungkin keduanya. Jadi semua bagian roda terbagi habis untuk dua kejadian itu.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Satu dikurangi lawannya"
+        },
+        {
+          "type": "callout",
+          "variant": "rumus",
+          "title": "Peluang kejadian sebaliknya",
+          "html": "\\[P(\\text{bukan } A) = 1 - P(A)\\]"
+        },
+        {
+          "type": "text",
+          "html": "<p>Cara ini paling berguna kalau pertanyaannya memuat kata \"tidak\", \"bukan\", atau \"paling sedikit\".</p>\n<table><thead><tr><th>Kejadian</th><th>Kejadian sebaliknya</th></tr></thead><tbody><tr><td>Lebih dari 4</td><td>4 atau kurang</td></tr><tr><td>Paling sedikit satu angka 6</td><td>Tidak ada angka 6</td></tr><tr><td>Semua lampu menyala</td><td>Paling sedikit satu lampu mati</td></tr></tbody></table>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Hitung yang lebih sedikit",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Bukan pasangan satu",
+              "question": "<p>Dua dadu dilempar. Berapa peluang hasilnya bukan (1, 1)?</p>",
+              "steps": [
+                "<p>Yang tidak diinginkan hanya satu hasil dari 36.</p>",
+                "<p>Peluangnya \\(\\frac{1}{36}\\).</p>",
+                "<p>Peluang sebaliknya \\(1 - \\frac{1}{36} = \\frac{35}{36}\\).</p>"
+              ]
+            },
+            {
+              "judul": "Jumlah paling sedikit 4",
+              "question": "<p>Dua dadu dilempar. Berapa peluang jumlahnya paling sedikit 4?</p>",
+              "steps": [
+                "<p>Kebalikannya: jumlahnya 2 atau 3. Banyak caranya [[3]].</p>",
+                "<p>Cara yang diinginkan \\(36 - 3 =\\) [[33]].</p>",
+                "<p>Peluangnya \\(\\frac{33}{36} = \\frac{11}{12}\\), jadi pembilangnya setelah disederhanakan [[11]].</p>"
+              ]
+            },
+            {
+              "judul": "Lampu yang baik",
+              "question": "<p>Peluang sebuah lampu rusak 0,04. Dari 500 lampu, berapa yang diharapkan tidak rusak?</p>",
+              "jawab": "480",
+              "satuan": "lampu",
+              "keliru": [
+                {
+                  "jawab": "20",
+                  "html": "20 adalah lampu yang diharapkan rusak."
+                },
+                {
+                  "jawab": "0,96",
+                  "html": "0,96 adalah peluangnya. Kalikan dengan 500."
+                }
+              ],
+              "bahas": "\\(P(\\text{tidak rusak}) = 1 - 0{,}04 = 0{,}96\\), jadi \\(500 \\times 0{,}96 = 480\\) lampu."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Lawan yang keliru"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Lawan dari \"semua\"",
+              "salah": "Lawan dari \"semua lampu menyala\" adalah \"semua lampu mati\"",
+              "benar": "Lawannya \"paling sedikit satu lampu mati\""
+            },
+            {
+              "judul": "Batasnya hilang",
+              "salah": "Lawan dari \"lebih dari 4\" adalah \"kurang dari 4\"",
+              "benar": "Lawannya \"4 atau kurang\"",
+              "html": "<p>Kalau angka 4 tidak masuk ke mana-mana, jumlah kedua peluangnya bukan 1.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Peluang sebuah kereta terlambat 0,15. Peluang kereta itu tidak terlambat adalah&nbsp;…</p>",
+          "options": {
+            "A": "0,15",
+            "B": "0,85",
+            "C": "1,15",
+            "D": "0,5"
+          },
+          "answer": "B",
+          "hint": "Jumlah kedua peluangnya 1.",
+          "explanation": "\\(1 - 0{,}15 = 0{,}85\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Lawan dari kejadian \"paling sedikit dua siswa hadir\" adalah&nbsp;…</p>",
+          "options": {
+            "A": "paling banyak dua siswa hadir",
+            "B": "tepat dua siswa hadir",
+            "C": "tidak ada siswa yang hadir",
+            "D": "paling banyak satu siswa hadir"
+          },
+          "answer": "D",
+          "hint": "Paling sedikit dua berarti 2, 3, 4, dan seterusnya.",
+          "explanation": "Yang tersisa adalah 0 atau 1 siswa, yaitu paling banyak satu."
+        },
+        {
+          "type": "check",
+          "question": "<p>Satu kartu diambil dari 52 kartu remi. Peluang yang terambil bukan kartu bergambar (J, Q, K) adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(\\frac{3}{13}\\)",
+            "B": "\\(\\frac{12}{13}\\)",
+            "C": "\\(\\frac{10}{13}\\)",
+            "D": "\\(\\frac{1}{13}\\)"
           },
           "answer": "C",
-          "explanation": "Bilangan prima pada dadu: 2, 3, 5, jadi P = 3/6 = 1/2. F_h = 120 × 1/2 = 60."
+          "hint": "Kartu bergambar ada 12.",
+          "explanation": "\\(1 - \\frac{12}{52} = \\frac{40}{52} = \\frac{10}{13}\\). Jawaban \\(\\frac{3}{13}\\) adalah peluang kartu bergambar."
         }
       ]
     },
     {
       "id": "kejadian-majemuk-dan-diagram-venn",
-      "title": "Operasi Himpunan Kejadian Majemuk: Irisan (A ∩ B) dan Gabungan (A ∪ B)",
-      "kind": "artikel",
-      "duration": "4 menit",
-      "blocks": [
-        {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Siswa yang Ikut Dua Ekskul",
-          "html": "<p>Pembina OSIS mendata 30 siswa: ada yang ikut paduan suara, ada yang ikut futsal, ada yang ikut keduanya, dan ada yang tidak ikut keduanya. Jika siswa yang ikut keduanya dihitung dua kali, totalnya jadi lebih dari 30. Diagram Venn membantu menghitung dengan benar, dan cara yang sama dipakai untuk kejadian dalam peluang.</p>"
-        },
-        {
-          "type": "text",
-          "html": "<p>Kejadian adalah himpunan, jadi operasi himpunan berlaku:</p><ul><li><b>A ∩ B</b> (irisan): A <i>dan</i> B terjadi bersamaan;</li><li><b>A ∪ B</b> (gabungan): A <i>atau</i> B terjadi, termasuk keduanya;</li><li><b>A<sup>c</sup></b> (komplemen): A <i>tidak</i> terjadi.</li></ul><p>Pada diagram Venn, ruang sampel digambar sebagai persegi panjang dan setiap kejadian sebagai lingkaran. Isi bagian irisan terlebih dahulu, baru bagian lainnya.</p>"
-        },
-        {
-          "type": "callout",
-          "variant": "sejarah",
-          "title": "Kilas Balik Sejarah: Andrey Kolmogorov dan Aksiomatisasi Teori Peluang 1933",
-          "html": "<p>Sebelum abad ke-20, peluang dihitung dengan banyak cara yang tidak selalu sejalan. Pada 1933, matematikawan Rusia Andrey Kolmogorov menerbitkan <i>Grundbegriffe der Wahrscheinlichkeitsrechnung</i>, yang membangun teori peluang di atas teori himpunan. Kejadian adalah himpunan bagian ruang sampel, \"A dan B\" adalah irisan, \"A atau B\" adalah gabungan, dan semua aturan peluang diturunkan dari tiga aksioma: peluang tidak negatif, peluang ruang sampel 1, dan peluang gabungan kejadian saling lepas sama dengan jumlah peluangnya.</p><p><small>Sumber: <a href=\"https://en.wikipedia.org/wiki/Probability_axioms\">Probability axioms, Wikipedia</a></small></p>"
-        },
-        {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Sebuah dadu dilempar. A = muncul angka genap, B = muncul angka lebih dari 3. Tentukan A ∩ B, A ∪ B, dan P(A ∪ B).</p>",
-          "steps": [
-            "A = {2, 4, 6} dan B = {4, 5, 6}.",
-            "A ∩ B = {4, 6}; A ∪ B = {2, 4, 5, 6}.",
-            "\\(P(A \\cup B) = \\tfrac46 = \\tfrac23\\)."
-          ],
-          "answer": "A ∩ B = {4, 6}, A ∪ B = {2, 4, 5, 6}, P(A ∪ B) = 2/3"
-        },
-        {
-          "type": "check",
-          "question": "Dari 30 siswa, 18 ikut paduan suara, 12 ikut futsal, dan 5 ikut keduanya. Seorang siswa dipilih acak. Peluang ia tidak ikut keduanya adalah ....",
-          "options": {
-            "A": "\\(\\tfrac16\\)",
-            "B": "\\(\\tfrac{1}{30}\\)",
-            "C": "\\(\\tfrac13\\)",
-            "D": "\\(\\tfrac{5}{6}\\)"
-          },
-          "answer": "A",
-          "explanation": "Yang ikut paling sedikit satu: 18 + 12 − 5 = 25. Yang tidak ikut keduanya 30 − 25 = 5, peluangnya 5/30 = 1/6."
-        }
-      ]
-    },
-    {
-      "id": "aturan-penjumlahan-saling-lepas",
-      "title": "Aturan Penjumlahan 1: Kejadian Saling Lepas (Mutually Exclusive)",
+      "title": "Irisan dan Gabungan",
       "kind": "simulasi",
-      "duration": "6 menit",
+      "duration": "11 menit",
+      "ringkas": "Yang masuk dua kelompok sekaligus sering terhitung dua kali. Diagram Venn membuatnya terlihat.",
+      "pola": "matematika",
+      "sampul": "gambar/dua-simpai.webp",
+      "skrip": "peluang",
+      "soal": [
+        [
+          10
+        ]
+      ],
       "blocks": [
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Hadiah Utama atau Hadiah Hiburan",
-          "html": "<p>Dalam satu undian, sebuah kupon hanya bisa memenangkan satu jenis hadiah: utama atau hiburan, tidak keduanya. Jika peluang menang hadiah utama 0,01 dan hadiah hiburan 0,05, peluang menang sesuatu tinggal dijumlahkan: 0,06. Penjumlahan langsung seperti ini hanya sah untuk kejadian yang tidak bisa terjadi bersamaan.</p>"
-        },
-        {
-          "type": "text",
-          "html": "<p>Pertanyaan dengan kata <b>“atau”</b> menanyakan gabungan dua kejadian: A ∪ B. Cara menghitungnya bergantung pada apakah A dan B dapat terjadi bersamaan.</p>"
-        },
-        {
-          "type": "callout",
-          "variant": "definisi",
-          "title": "Definisi Konseptual: Kejadian Saling Lepas",
-          "html": "<p>A dan B <b>saling lepas</b> jika tidak dapat terjadi bersamaan, yaitu \\(A \\cap B = \\varnothing\\). Untuk kejadian saling lepas, \\(P(A \\cup B) = P(A) + P(B)\\).</p>"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Bola merah masuk ke mana?"
         },
         {
           "type": "image",
-          "src": "gambar/venn.svg",
-          "alt": "Kiri dua lingkaran terpisah (saling lepas), kanan dua lingkaran beririsan",
-          "width": 600,
-          "caption": "Kejadian saling lepas tidak mempunyai irisan."
-        },
-        {
-          "type": "sim",
-          "src": "sim/dua-dadu.html",
-          "title": "Uji aturan penjumlahan",
-          "height": 640,
-          "caption": "Pilih pasangan kejadian yang saling lepas dan yang tidak. Periksa bahwa P(A ∪ B) sama dengan banyak sel berwarna dibagi 36."
-        },
-        {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Dua dadu dilempar. Tentukan peluang jumlah mata dadu 4 atau 10.</p>",
-          "steps": [
-            "Jumlah 4: (1, 3), (2, 2), (3, 1), jadi 3 hasil. Jumlah 10: (4, 6), (5, 5), (6, 4), jadi 3 hasil.",
-            "Jumlahnya tidak mungkin 4 dan 10 sekaligus, jadi kedua kejadian saling lepas.",
-            "\\(P = \\tfrac{3}{36} + \\tfrac{3}{36} = \\tfrac{6}{36} = \\tfrac16\\)."
-          ],
-          "answer": "1/6"
-        },
-        {
-          "type": "check",
-          "question": "Dua dadu dilempar sekali. Pasangan kejadian yang saling lepas adalah ....",
-          "options": {
-            "A": "jumlah 12 dan kedua mata sama",
-            "B": "jumlah 7 dan dadu pertama 1",
-            "C": "jumlah genap dan kedua mata sama",
-            "D": "jumlah 3 dan kedua mata sama"
-          },
-          "answer": "D",
-          "explanation": "Jumlah 3 hanya dari (1, 2) dan (2, 1), keduanya tidak kembar, jadi tidak ada irisan. Pasangan lain beririsan: (6, 6), (1, 6), dan semua hasil kembar berjumlah genap."
-        }
-      ]
-    },
-    {
-      "id": "aturan-penjumlahan-tidak-saling-lepas",
-      "title": "Aturan Penjumlahan 2: Kejadian Tidak Saling Lepas (Inklusi-Eksklusi)",
-      "kind": "latihan",
-      "duration": "4 menit",
-      "blocks": [
-        {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Diskon untuk Pelajar atau Anggota",
-          "html": "<p>Toko buku memberi diskon kepada pelajar <i>atau</i> pemegang kartu anggota. Untuk memperkirakan berapa pembeli yang mendapat diskon, pemilik toko tidak boleh asal menjumlahkan: pelajar yang juga anggota akan terhitung dua kali. Bagian yang terhitung dua kali harus dikurangkan sekali.</p>"
+          "src": "gambar/dua-simpai.webp",
+          "alt": "Dua simpai yang bertumpuk di lantai: tiga bola di kiri, empat kubus merah di kanan, dan tiga bola merah di tengah",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
         },
         {
           "type": "text",
-          "html": "<p>Jika A dan B bisa terjadi bersamaan, \\(P(A) + P(B)\\) menghitung irisan \\(A \\cap B\\) dua kali. Karena itu irisan dikurangkan satu kali. Aturan ini disebut prinsip inklusi-eksklusi, dan berlaku juga untuk kejadian saling lepas (irisannya bernilai nol).</p>"
+          "html": "<p>Simpai biru untuk semua bola. Simpai merah untuk semua benda merah. Bola merah memenuhi kedua syarat, jadi diletakkan di tengah.</p>"
+        },
+        {
+          "type": "tebak",
+          "id": "isi",
+          "question": "<p>Berapa benda yang ada di dalam kedua simpai itu seluruhnya?</p>",
+          "options": [
+            "10",
+            "13",
+            "3"
+          ],
+          "benar": 0,
+          "terbukti": "Tiga bola merah di tengah hanya dihitung sekali.",
+          "meleset": "Ada 10. Simpai biru berisi 6 dan simpai merah berisi 7, tetapi tiga bola merah jangan dihitung dua kali."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Geser isi lingkarannya"
+        },
+        {
+          "type": "alat",
+          "nama": "venn",
+          "title": "Tiga puluh siswa",
+          "caption": "<p>Angka di luar lingkaran adalah siswa yang tidak suka musik maupun film. Datanya contoh.</p>",
+          "misi": [
+            {
+              "k": "lepas",
+              "t": "Buat tidak ada siswa yang suka keduanya"
+            },
+            {
+              "k": "semua",
+              "t": "Buat setiap siswa suka paling sedikit satu"
+            },
+            {
+              "k": "dalam",
+              "t": "Buat semua yang suka film juga suka musik"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Bagian yang bertumpuk"
+        },
+        {
+          "type": "text",
+          "html": "<p>Kalau isi lingkaran kiri dan kanan dijumlahkan, bagian yang bertumpuk ikut terhitung dua kali. Kurangi sekali, supaya setiap siswa terhitung tepat satu kali.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Arti \"dan\" serta \"atau\""
+        },
+        {
+          "type": "text",
+          "html": "<table><thead><tr><th>Sebutan</th><th>Artinya</th><th>Lambang</th></tr></thead><tbody><tr><td>Irisan</td><td>\\(A\\) <b>dan</b> \\(B\\) sekaligus</td><td>\\(A \\cap B\\)</td></tr><tr><td>Gabungan</td><td>\\(A\\) <b>atau</b> \\(B\\), boleh keduanya</td><td>\\(A \\cup B\\)</td></tr></tbody></table>"
         },
         {
           "type": "callout",
           "variant": "rumus",
-          "title": "Aturan Penjumlahan Peluang",
-          "html": "\\[P(A \\cup B) = P(A) + P(B) - P(A \\cap B)\\]"
+          "title": "Banyak anggota gabungan",
+          "html": "\\[n(A \\cup B) = n(A) + n(B) - n(A \\cap B)\\]"
         },
         {
-          "type": "example",
-          "title": "Contoh soal 1",
-          "question": "<p>Satu kartu diambil dari 52 kartu remi. Tentukan peluang terambil kartu King atau kartu merah.</p>",
-          "steps": [
-            "P(King) = 4/52 dan P(merah) = 26/52.",
-            "King merah ada 2 (hati dan wajik), jadi P(King ∩ merah) = 2/52.",
-            "\\(P = \\tfrac{4 + 26 - 2}{52} = \\tfrac{28}{52} = \\tfrac{7}{13}\\)."
-          ],
-          "answer": "7/13"
+          "type": "text",
+          "html": "<p>Dalam Matematika, \"atau\" berarti salah satu atau dua-duanya.</p>"
         },
         {
-          "type": "example",
-          "title": "Contoh soal 2",
-          "question": "<p>Sebuah dadu dilempar. Tentukan peluang muncul angka genap atau angka prima.</p>",
-          "steps": [
-            "Genap {2, 4, 6} dan prima {2, 3, 5}; irisannya {2}.",
-            "\\(P = \\tfrac36 + \\tfrac36 - \\tfrac16 = \\tfrac56\\)."
-          ],
-          "answer": "5/6"
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Isi dari tengah",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Lima puluh siswa",
+              "question": "<p>28 siswa ikut klub musik, 23 siswa ikut klub olahraga, dan 9 siswa ikut keduanya. Berapa peluang seorang siswa ikut paling sedikit satu klub?</p>",
+              "steps": [
+                "<p>Isi bagian tengah dulu: 9 siswa.</p>",
+                "<p>Hanya musik \\(28 - 9 = 19\\) siswa, hanya olahraga \\(23 - 9 = 14\\) siswa.</p>",
+                "<p>Yang ikut paling sedikit satu klub \\(19 + 9 + 14 = 42\\) siswa.</p>",
+                "<p>Peluangnya \\(\\frac{42}{50} = 0{,}84\\).</p>"
+              ]
+            },
+            {
+              "judul": "Angka 1 sampai 20",
+              "question": "<p>\\(A\\) bilangan genap dan \\(B\\) kelipatan 3. Berapa banyak bilangan yang genap atau kelipatan 3?</p>",
+              "steps": [
+                "<p>\\(n(A) = 10\\) dan \\(n(B) = 6\\).</p>",
+                "<p>Yang genap sekaligus kelipatan 3: 6, 12, 18, jadi \\(n(A \\cap B) =\\) [[3]].</p>",
+                "<p>\\(n(A \\cup B) = 10 + 6 - 3 =\\) [[13]].</p>"
+              ]
+            },
+            {
+              "judul": "Mencari irisannya",
+              "question": "<p>Dari 60 orang, 35 bisa berenang, 30 bisa bersepeda, dan 5 tidak bisa berenang maupun bersepeda. Berapa orang yang bisa keduanya?</p>",
+              "jawab": "10",
+              "satuan": "orang",
+              "keliru": [
+                {
+                  "jawab": "5",
+                  "html": "\\(35 + 30 = 65\\) dibandingkan dengan 55 orang, bukan 60."
+                },
+                {
+                  "jawab": "65",
+                  "html": "65 adalah jumlah sebelum yang bertumpuk dikurangi."
+                }
+              ],
+              "bahas": "Yang bisa paling sedikit satu \\(60 - 5 = 55\\) orang. Jadi yang bisa keduanya \\(35 + 30 - 55 = 10\\) orang."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Salah mengisi lingkaran"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Lupa mengurangi yang di tengah",
+              "salah": "28 ikut musik, jadi yang hanya musik 28",
+              "benar": "Yang hanya musik \\(28 - 9 = 19\\)"
+            },
+            {
+              "judul": "\"Atau\" dikira hanya salah satu",
+              "salah": "Yang ikut dua klub tidak termasuk \"musik atau olahraga\"",
+              "benar": "Yang ikut dua klub juga termasuk"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Dua dadu dilempar sekali. Peluang jumlah mata dadu 10 atau dadu pertama bermata 5 adalah ....",
+          "question": "<p>Diketahui \\(n(A) = 18\\), \\(n(B) = 15\\), dan \\(n(A \\cap B) = 6\\). Nilai \\(n(A \\cup B)\\) adalah&nbsp;…</p>",
           "options": {
-            "A": "\\(\\tfrac14\\)",
-            "B": "\\(\\tfrac29\\)",
-            "C": "\\(\\tfrac{1}{12}\\)",
-            "D": "\\(\\tfrac{5}{18}\\)"
+            "A": "33",
+            "B": "39",
+            "C": "21",
+            "D": "27"
           },
-          "answer": "B",
-          "explanation": "Jumlah 10: 3 hasil. Dadu pertama 5: 6 hasil. Keduanya: (5, 5). P = (3 + 6 − 1)/36 = 8/36 = 2/9."
+          "answer": "D",
+          "hint": "Jumlahkan, lalu kurangi yang terhitung dua kali.",
+          "explanation": "\\(18 + 15 - 6 = 27\\). Angka 33 lupa dikurangi."
+        },
+        {
+          "type": "check",
+          "question": "<p>Dari 40 siswa, 22 membawa bekal, 17 membawa payung, dan 5 membawa keduanya. Banyak siswa yang tidak membawa bekal maupun payung adalah&nbsp;…</p>",
+          "options": {
+            "A": "1",
+            "B": "34",
+            "C": "6",
+            "D": "5"
+          },
+          "answer": "C",
+          "hint": "Cari dulu yang membawa paling sedikit satu.",
+          "explanation": "\\(22 + 17 - 5 = 34\\) siswa membawa paling sedikit satu, jadi sisanya \\(40 - 34 = 6\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Satu bilangan dipilih dari 1 sampai 10. \\(A\\) bilangan prima dan \\(B\\) bilangan ganjil. Isi \\(A \\cap B\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "3, 5, 7",
+            "B": "2, 3, 5, 7",
+            "C": "1, 3, 5, 7, 9",
+            "D": "1, 2, 3, 5, 7, 9"
+          },
+          "answer": "A",
+          "hint": "Irisan berarti prima dan sekaligus ganjil.",
+          "explanation": "Bilangan prima sampai 10 adalah 2, 3, 5, 7. Yang ganjil 3, 5, 7. Pilihan terakhir adalah gabungannya."
+        }
+      ]
+    },
+    {
+      "id": "aturan-penjumlahan",
+      "title": "\"Atau\": Menjumlahkan Peluang",
+      "kind": "simulasi",
+      "duration": "11 menit",
+      "ringkas": "Dua peluang boleh langsung dijumlahkan, asalkan tidak ada hasil yang terhitung dua kali.",
+      "pola": "matematika",
+      "sampul": "gambar/kartu-remi.webp",
+      "skrip": "peluang",
+      "lama": [
+        "aturan-penjumlahan-saling-lepas",
+        "aturan-penjumlahan-tidak-saling-lepas"
+      ],
+      "soal": [
+        [
+          6,
+          7,
+          9
+        ]
+      ],
+      "blocks": [
+        {
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "King, atau kartu merah?"
+        },
+        {
+          "type": "image",
+          "src": "gambar/kartu-remi.webp",
+          "alt": "Tujuh kartu remi yang dikembangkan di meja hijau, dan setumpuk kartu di sebelahnya",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Dari 52 kartu, ada 4 kartu King dan 26 kartu merah. Satu kartu diambil secara acak.</p>"
+        },
+        {
+          "type": "tebak",
+          "id": "king-merah",
+          "question": "<p>Berapa kartu yang memenuhi \"King atau merah\"?</p>",
+          "options": [
+            "30",
+            "28",
+            "26"
+          ],
+          "benar": 1,
+          "terbukti": "Dua King berwarna merah, jadi jangan dihitung dua kali.",
+          "meleset": "Ada 28. Kalau 4 dan 26 langsung dijumlahkan, dua King merah terhitung dua kali."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Pilih dua kejadian"
+        },
+        {
+          "type": "alat",
+          "nama": "kartu",
+          "title": "Lima puluh dua kartu",
+          "caption": "<p>Biru hanya A, jingga hanya B, hijau keduanya. \"Bergambar\" berarti J, Q, dan K.</p>",
+          "misi": [
+            {
+              "k": "lepas",
+              "t": "Cari dua kejadian yang tidak punya kartu bersama"
+            },
+            {
+              "k": "duadelapan",
+              "t": "Cari pasangan yang gabungannya 28 kartu"
+            },
+            {
+              "k": "duadua",
+              "t": "Cari pasangan yang gabungannya 22 kartu"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Bertumpuk atau terpisah"
+        },
+        {
+          "type": "text",
+          "html": "<p>Kalau satu kartu bisa memenuhi \\(A\\) dan \\(B\\) sekaligus, kartu itu ikut dihitung di kedua peluang. Karena itu irisannya dikurangi sekali.</p>\n<p>Kalau keduanya tidak mungkin terjadi bersamaan, irisannya kosong. Kejadian seperti ini disebut <b>saling lepas</b>.</p>"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg class=\"gambar\" viewBox=\"0 0 360 158\" role=\"img\" aria-label=\"Kiri: lingkaran A dan B terpisah. Kanan: lingkaran A dan B bertumpuk, dan bagian yang bertumpuk berwarna hijau\" font-family=\"var(--font)\">\n<rect x=\"8\" y=\"8\" width=\"166\" height=\"118\" rx=\"12\" fill=\"none\" stroke=\"var(--line-2)\"/><rect x=\"186\" y=\"8\" width=\"166\" height=\"118\" rx=\"12\" fill=\"none\" stroke=\"var(--line-2)\"/><circle cx=\"52\" cy=\"67\" r=\"35\" fill=\"var(--w-d)\" fill-opacity=\".22\" stroke=\"var(--w-d)\" stroke-width=\"2.4\"/><circle cx=\"130\" cy=\"67\" r=\"35\" fill=\"var(--w-j)\" fill-opacity=\".22\" stroke=\"var(--w-j)\" stroke-width=\"2.4\"/><circle cx=\"246\" cy=\"67\" r=\"42\" fill=\"var(--w-d)\" fill-opacity=\".22\" stroke=\"var(--w-d)\" stroke-width=\"2.4\"/><circle cx=\"292\" cy=\"67\" r=\"42\" fill=\"var(--w-j)\" fill-opacity=\".22\" stroke=\"var(--w-j)\" stroke-width=\"2.4\"/><path d=\"M269 31.9a42 42 0 0 1 0 70.2a42 42 0 0 1 0 -70.2z\" fill=\"var(--w-s)\" fill-opacity=\".75\"/><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" x=\"52\" y=\"72\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"var(--w-d)\">A</text><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" x=\"130\" y=\"72\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"var(--w-j)\">B</text><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" x=\"228\" y=\"72\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"var(--w-d)\">A</text><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" x=\"311\" y=\"72\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"var(--w-j)\">B</text><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" x=\"91\" y=\"148\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">saling lepas</text><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" x=\"269\" y=\"148\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">tidak saling lepas</text>\n</svg>",
+          "caption": "Kiri: saling lepas. Kanan: tidak saling lepas."
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Satu aturan untuk keduanya"
+        },
+        {
+          "type": "callout",
+          "variant": "rumus",
+          "title": "Aturan penjumlahan",
+          "html": "\\[P(A \\cup B) = P(A) + P(B) - P(A \\cap B)\\]\n<p>Kalau saling lepas, \\(P(A \\cap B) = 0\\), jadi tinggal dijumlahkan.</p>"
+        },
+        {
+          "type": "text",
+          "html": "<p>Sebelum menjumlahkan, tanyakan: adakah satu hasil yang memenuhi keduanya?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Periksa irisannya dulu",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Saling lepas",
+              "question": "<p>Dua dadu dilempar. Berapa peluang jumlahnya 3 atau 11?</p>",
+              "steps": [
+                "<p>Jumlahnya tidak mungkin 3 sekaligus 11, jadi saling lepas.</p>",
+                "<p>\\(P(3) = \\frac{2}{36}\\) dan \\(P(11) = \\frac{2}{36}\\).</p>",
+                "<p>Peluangnya \\(\\frac{2}{36} + \\frac{2}{36} = \\frac{4}{36} = \\frac19\\).</p>"
+              ]
+            },
+            {
+              "judul": "Tidak saling lepas",
+              "question": "<p>Satu kartu diambil. Berapa peluang King atau merah?</p>",
+              "steps": [
+                "<p>King yang merah ada [[2]].</p>",
+                "<p>Yang memenuhi \\(4 + 26 - 2 =\\) [[28]] kartu.</p>",
+                "<p>Peluangnya \\(\\frac{28}{52}\\), atau [[7]] dari 13.</p>"
+              ]
+            },
+            {
+              "judul": "Coba sendiri",
+              "question": "<p>Dua dadu dilempar. Dari 36 pasangan, berapa yang jumlahnya 10 atau kedua matanya sama?</p>",
+              "jawab": "8",
+              "satuan": "pasangan",
+              "keliru": [
+                {
+                  "jawab": "9",
+                  "html": "Pasangan (5, 5) terhitung dua kali."
+                },
+                {
+                  "jawab": "3",
+                  "html": "Itu baru yang jumlahnya 10."
+                }
+              ],
+              "bahas": "Jumlah 10 ada 3 cara, dobel ada 6 cara, dan (5, 5) masuk keduanya. Jadi \\(3 + 6 - 1 = 8\\) pasangan."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Terburu-buru menjumlahkan"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Langsung dijumlahkan",
+              "salah": "\\(P(\\text{King atau merah}) = \\frac{30}{52}\\)",
+              "benar": "\\(P(\\text{King atau merah}) = \\frac{28}{52}\\)"
+            },
+            {
+              "judul": "Peluang yang lebih dari 1",
+              "salah": "\\(P(A) = 0{,}7\\) dan \\(P(B) = 0{,}5\\), jadi \\(P(A \\cup B) = 1{,}2\\)",
+              "benar": "Pasti ada irisannya, karena peluang tidak pernah lebih dari 1"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Satu dadu dilempar. Pasangan kejadian yang saling lepas adalah&nbsp;…</p>",
+          "options": {
+            "A": "angka ganjil dan angka prima",
+            "B": "angka lebih dari 2 dan angka genap",
+            "C": "angka kurang dari 4 dan angka 1",
+            "D": "angka kurang dari 3 dan angka lebih dari 4"
+          },
+          "answer": "D",
+          "hint": "Cari pasangan yang tidak punya hasil bersama.",
+          "explanation": "Kurang dari 3 adalah 1 dan 2, lebih dari 4 adalah 5 dan 6. Tidak ada yang sama. Pasangan lain punya hasil bersama, misalnya 3 ganjil dan prima."
+        },
+        {
+          "type": "check",
+          "question": "<p>Diketahui \\(P(A) = 0{,}5\\), \\(P(B) = 0{,}4\\), dan \\(P(A \\cap B) = 0{,}15\\). Nilai \\(P(A \\cup B)\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "0,75",
+            "B": "0,9",
+            "C": "1,05",
+            "D": "0,2"
+          },
+          "answer": "A",
+          "hint": "Kurangi irisannya sekali.",
+          "explanation": "\\(0{,}5 + 0{,}4 - 0{,}15 = 0{,}75\\). Jawaban 0,2 adalah hasil kalinya."
+        },
+        {
+          "type": "check",
+          "question": "<p>Satu kartu diambil dari 52 kartu remi. Peluang terambil sekop atau kartu bergambar (J, Q, K) adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(\\frac{25}{52}\\)",
+            "B": "\\(\\frac{3}{52}\\)",
+            "C": "\\(\\frac{11}{26}\\)",
+            "D": "\\(\\frac14\\)"
+          },
+          "answer": "C",
+          "hint": "Ada tiga kartu bergambar yang sekop.",
+          "explanation": "\\(13 + 12 - 3 = 22\\) kartu, jadi peluangnya \\(\\frac{22}{52} = \\frac{11}{26}\\)."
         }
       ]
     },
     {
       "id": "kejadian-saling-bebas-stokastik",
-      "title": "Aturan Perkalian 1: Dua Kejadian Saling Bebas (Independent Events)",
+      "title": "\"Dan\": Mengalikan Peluang",
       "kind": "simulasi",
-      "duration": "6 menit",
+      "duration": "11 menit",
+      "ringkas": "Mendapat dua lampu hijau berturut-turut lebih jarang daripada satu. Seberapa jarang, bisa dihitung dengan perkalian.",
+      "pola": "matematika",
+      "sampul": "gambar/dua-lampu.webp",
+      "skrip": "peluang",
+      "soal": [
+        [
+          11,
+          13,
+          19,
+          20
+        ]
+      ],
       "blocks": [
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Dua Genset di Rumah Sakit",
-          "html": "<p>Rumah sakit memasang dua genset cadangan yang bekerja terpisah. Jika peluang satu genset gagal menyala 0,05, peluang <i>keduanya</i> gagal hanya \\(0{,}05 \\times 0{,}05 = 0{,}0025\\). Perkalian ini sah karena kegagalan satu genset tidak memengaruhi genset lainnya. Itulah alasan sistem penting selalu punya cadangan.</p>"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Dua lampu hijau berturut-turut"
+        },
+        {
+          "type": "image",
+          "src": "gambar/dua-lampu.webp",
+          "alt": "Jalan lurus dengan dua lampu lalu lintas: yang dekat hijau, yang jauh merah",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
         },
         {
           "type": "text",
-          "html": "<p>Pertanyaan dengan kata <b>“dan”</b> pada dua tahap percobaan (melempar dua kali, mengambil dua kali) menanyakan A ∩ B. Jika hasil tahap pertama tidak memengaruhi tahap kedua, kedua kejadian disebut <b>saling bebas</b>.</p>"
+          "html": "<p>Di jalan ini ada dua lampu lalu lintas yang bekerja sendiri-sendiri. Setiap lampu punya peluang \\(\\frac12\\) untuk hijau saat kamu tiba.</p>"
+        },
+        {
+          "type": "tebak",
+          "id": "dua-hijau",
+          "question": "<p>Berapa peluang keduanya hijau?</p>",
+          "options": [
+            "\\(\\frac12\\)",
+            "\\(\\frac14\\)",
+            "1"
+          ],
+          "benar": 1,
+          "terbukti": "Separuh dari yang lolos lampu pertama.",
+          "meleset": "Peluangnya \\(\\frac14\\). Dari separuh perjalanan yang lolos lampu pertama, hanya separuhnya lolos lampu kedua."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Peluang sebagai luas"
+        },
+        {
+          "type": "alat",
+          "nama": "luas",
+          "title": "Dua lampu dalam satu persegi",
+          "caption": "<p>Luas daerah hijau adalah peluang keduanya hijau.</p>",
+          "misi": [
+            {
+              "k": "seperempat",
+              "t": "Buat peluang keduanya hijau tepat 0,25"
+            },
+            {
+              "k": "duabelas",
+              "t": "Buat peluang keduanya hijau tepat 0,12"
+            },
+            {
+              "k": "tepat",
+              "t": "Buat peluang tepat satu lampu hijau lebih dari 0,8"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Sebagian dari sebagian"
+        },
+        {
+          "type": "text",
+          "html": "<p>Lebar daerah hijau adalah peluang lampu pertama, dan tingginya peluang lampu kedua. Luasnya hasil kali keduanya. Ini berlaku karena hasil lampu pertama tidak mengubah peluang lampu kedua.</p>\n<p>Dua kejadian seperti itu disebut <b>saling bebas</b>.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Hanya kalau saling bebas"
         },
         {
           "type": "callout",
           "variant": "rumus",
-          "title": "Aturan Perkalian untuk Kejadian Saling Bebas",
-          "html": "\\[P(A \\cap B) = P(A) \\times P(B)\\]<p>berlaku jika terjadinya A tidak mengubah peluang B.</p>"
+          "title": "Aturan perkalian",
+          "html": "\\[P(A \\cap B) = P(A) \\times P(B)\\]"
         },
         {
-          "type": "sim",
-          "src": "sim/model-luas.html",
-          "title": "Model luas dan diagram pohon",
-          "height": 600,
-          "caption": "Pilih contoh <b>Dobel dua kali</b>, lalu ubah peluangnya. Bandingkan luas persegi panjang A∩B dengan hasil perkalian pada diagram pohon."
+          "type": "text",
+          "html": "<table><thead><tr><th>Contoh</th><th>Saling bebas?</th></tr></thead><tbody><tr><td>Koin dan dadu yang dilempar bersama</td><td>Ya</td></tr><tr><td>Dua kali melempar dadu yang sama</td><td>Ya</td></tr><tr><td>Dua kali mengambil bola, dan bola pertama dikembalikan</td><td>Ya</td></tr><tr><td>Dua kali mengambil bola tanpa dikembalikan</td><td>Tidak</td></tr></tbody></table>\n<p><b>Tepat satu</b> berarti \"pertama saja\" atau \"kedua saja\". Kedua kemungkinan itu saling lepas, jadi peluangnya dijumlahkan.</p>"
         },
         {
-          "type": "callout",
-          "variant": "tips",
-          "title": "Komplemen",
-          "html": "<p>Kejadian “bukan A” ditulis A<sup>c</sup>, dengan P(A<sup>c</sup>) = 1 − P(A). Cara ini praktis untuk soal “setidaknya satu”. Contoh: peluang setidaknya satu dadu angka 5 = 1 − P(tidak ada angka 5) = 1 − 25/36 = 11/36.</p>"
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Kalikan, lalu jumlahkan kalau perlu",
+          "utama": true
         },
         {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Peluang lampu lalu lintas pertama hijau saat kamu tiba 0,4, dan lampu kedua 0,5; keduanya saling bebas. Tentukan peluang kedua lampu hijau dan peluang setidaknya satu lampu hijau.</p>",
-          "steps": [
-            "Keduanya hijau: \\(0{,}4 \\times 0{,}5 = 0{,}2\\).",
-            "Setidaknya satu hijau = 1 − P(keduanya tidak hijau) \\(= 1 - 0{,}6 \\times 0{,}5 = 0{,}7\\)."
-          ],
-          "answer": "0,2 dan 0,7"
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Koin dan dadu",
+              "question": "<p>Berapa peluang muncul gambar dan angka genap?</p>",
+              "steps": [
+                "<p>\\(P(\\text{gambar}) = \\frac12\\) dan \\(P(\\text{genap}) = \\frac36 = \\frac12\\).</p>",
+                "<p>Koin dan dadu saling bebas, jadi kalikan.</p>",
+                "<p>\\(\\frac12 \\times \\frac12 = \\frac14\\)</p>"
+              ]
+            },
+            {
+              "judul": "Dua pemain",
+              "question": "<p>Peluang Dewi memasukkan bola 0,7 dan Raka 0,5. Keduanya melempar sekali.</p>",
+              "steps": [
+                "<p>Keduanya masuk: \\(0{,}7 \\times 0{,}5 =\\) [[0,35]].</p>",
+                "<p>Hanya Dewi yang masuk: \\(0{,}7 \\times 0{,}5 =\\) [[0,35]].</p>",
+                "<p>Hanya Raka yang masuk: \\(0{,}3 \\times 0{,}5 =\\) [[0,15]].</p>",
+                "<p>Tepat satu yang masuk: \\(0{,}35 + 0{,}15 =\\) [[0,5]].</p>"
+              ]
+            },
+            {
+              "judul": "Bola yang dikembalikan",
+              "question": "<p>Kantong berisi 4 bola merah dan 6 bola putih. Satu bola diambil, dikembalikan, lalu diambil lagi satu. Berapa peluang keduanya merah?</p>",
+              "jawab": "0,16|4/25|16/100",
+              "keliru": [
+                {
+                  "jawab": "0,8",
+                  "html": "Peluangnya dikalikan, bukan dijumlahkan."
+                },
+                {
+                  "jawab": "0,4",
+                  "html": "Itu baru peluang untuk satu kali pengambilan."
+                }
+              ],
+              "bahas": "\\(0{,}4 \\times 0{,}4 = 0{,}16\\), atau \\(\\frac{4}{25}\\)."
+            }
+          ]
         },
         {
-          "type": "callout",
-          "variant": "awas",
-          "title": "Kesalahan yang sering terjadi",
-          "html": "<ul><li>Lupa mengurangkan irisan pada aturan penjumlahan.</li><li>Memakai aturan perkalian untuk kejadian yang tidak saling bebas.</li><li>Menganggap (2, 3) sama dengan (3, 2) pada dua dadu berbeda.</li></ul>"
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Kapan dikali, kapan dijumlah"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "\"Dan\" dijumlahkan",
+              "salah": "Peluang keduanya hijau adalah \\(\\frac12\\) ditambah \\(\\frac12\\), jadi pasti hijau",
+              "benar": "\\(P(\\text{keduanya hijau}) = \\frac12 \\times \\frac12 = \\frac14\\)",
+              "html": "<p>Memenuhi dua syarat sekaligus tidak mungkin lebih mudah daripada memenuhi satu syarat.</p>"
+            },
+            {
+              "judul": "Saling bebas dikira saling lepas",
+              "salah": "Dua lemparan dadu saling lepas",
+              "benar": "Dua lemparan dadu saling bebas",
+              "html": "<p>Saling lepas berarti tidak mungkin terjadi bersama. Dua lemparan jelas bisa sama-sama 6.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Peluang pemanah A mengenai sasaran 0,7 dan pemanah B 0,6, saling bebas. Peluang keduanya meleset adalah ....",
+          "question": "<p>Dua dadu dilempar. Peluang dadu pertama ganjil dan dadu kedua lebih dari 4 adalah&nbsp;…</p>",
           "options": {
-            "A": "0,42",
-            "B": "0,12",
-            "C": "0,28",
-            "D": "0,88"
+            "A": "\\(\\frac56\\)",
+            "B": "\\(\\frac16\\)",
+            "C": "\\(\\frac14\\)",
+            "D": "\\(\\frac13\\)"
           },
           "answer": "B",
-          "explanation": "P(A meleset) = 0,3 dan P(B meleset) = 0,4, jadi keduanya meleset 0,3 × 0,4 = 0,12. Nilai 0,42 adalah peluang keduanya kena."
+          "hint": "Hitung peluang setiap dadu, lalu kalikan.",
+          "explanation": "\\(\\frac12 \\times \\frac13 = \\frac16\\). Jawaban \\(\\frac56\\) muncul kalau dijumlahkan."
+        },
+        {
+          "type": "check",
+          "question": "<p>Peluang mesin A rusak 0,1 dan mesin B rusak 0,2, saling bebas. Peluang keduanya tidak rusak adalah&nbsp;…</p>",
+          "options": {
+            "A": "0,02",
+            "B": "0,98",
+            "C": "0,7",
+            "D": "0,72"
+          },
+          "answer": "D",
+          "hint": "Peluang tidak rusaknya 0,9 dan 0,8.",
+          "explanation": "\\(0{,}9 \\times 0{,}8 = 0{,}72\\). Angka 0,98 berasal dari \\(1 - 0{,}02\\), yaitu kebalikan dari \"keduanya rusak\"."
+        },
+        {
+          "type": "check",
+          "question": "<p>Peluang hujan hari Sabtu 0,4 dan hari Minggu 0,5, saling bebas. Peluang hujan tepat di satu hari adalah&nbsp;…</p>",
+          "options": {
+            "A": "0,5",
+            "B": "0,2",
+            "C": "0,9",
+            "D": "0,7"
+          },
+          "answer": "A",
+          "hint": "Jumlahkan \"Sabtu saja\" dan \"Minggu saja\".",
+          "explanation": "\\(0{,}4 \\times 0{,}5 + 0{,}6 \\times 0{,}5 = 0{,}2 + 0{,}3 = 0{,}5\\). Angka 0,7 adalah peluang hujan paling sedikit satu hari."
         }
       ]
     },
     {
       "id": "pengantar-kejadian-bersyarat",
-      "title": "Aturan Perkalian 2: Kejadian Tidak Saling Bebas (Dependent Events)",
-      "kind": "artikel",
-      "duration": "3 menit",
+      "title": "Tanpa Dikembalikan",
+      "kind": "simulasi",
+      "duration": "11 menit",
+      "ringkas": "Setelah satu bola diambil, isi stoplesnya berubah. Peluang berikutnya ikut berubah.",
+      "pola": "matematika",
+      "sampul": "gambar/stoples-bola.webp",
+      "skrip": "peluang",
+      "soal": [
+        [
+          14
+        ]
+      ],
       "blocks": [
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Undian Arisan",
-          "html": "<p>Di arisan, nama yang sudah keluar tidak dimasukkan lagi ke gelas kocokan. Peluang namamu keluar bulan depan jadi lebih besar daripada bulan ini, karena isi gelasnya berkurang. Hasil pengambilan pertama mengubah peluang pengambilan berikutnya: kejadiannya tidak saling bebas.</p>"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Bola kedua"
+        },
+        {
+          "type": "image",
+          "src": "gambar/stoples-bola.webp",
+          "alt": "Stoples kaca berisi enam bola merah dan empat bola kuning",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
         },
         {
           "type": "text",
-          "html": "<p>Pada pengambilan <b>tanpa pengembalian</b>, banyak benda berkurang setelah setiap pengambilan, sehingga peluang tahap kedua bergantung pada hasil tahap pertama. Peluang B setelah A terjadi ditulis \\(P(B \\mid A)\\) dan dibaca \"peluang B dengan syarat A\". Hitung dengan membayangkan isi kantong setelah tahap pertama.</p>"
+          "html": "<p>Stoples ini berisi 6 bola merah dan 4 bola kuning. Kamu mengambil satu bola merah dan tidak mengembalikannya.</p>"
+        },
+        {
+          "type": "tebak",
+          "id": "bola-kedua",
+          "question": "<p>Peluang mengambil bola merah lagi menjadi&nbsp;…</p>",
+          "options": [
+            "tetap \\(\\frac{6}{10}\\)",
+            "lebih kecil dari \\(\\frac{6}{10}\\)",
+            "lebih besar dari \\(\\frac{6}{10}\\)"
+          ],
+          "benar": 1,
+          "terbukti": "Yang tersisa 5 bola merah dari 9 bola.",
+          "meleset": "Lebih kecil. Yang tersisa 5 bola merah dari 9 bola, kira-kira 0,56."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Ambil satu per satu"
+        },
+        {
+          "type": "alat",
+          "nama": "kantong",
+          "title": "Enam merah, empat kuning",
+          "misi": [
+            {
+              "k": "duamerah",
+              "t": "Tanpa mengembalikan, ambil dua bola merah berturut-turut"
+            },
+            {
+              "k": "setengah",
+              "t": "Tanpa mengembalikan, buat peluang merah berikutnya tepat \\(\\frac12\\)"
+            },
+            {
+              "k": "tetap",
+              "t": "Ulangi dua pengambilan dengan dikembalikan. Apa yang berbeda?"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Pembaginya ikut berkurang"
+        },
+        {
+          "type": "text",
+          "html": "<p>Kalau bolanya tidak dikembalikan, jumlah semua bola berkurang satu. Pembilangnya juga berkurang kalau warna yang diambil sama. Jadi pengambilan kedua bergantung pada hasil pengambilan pertama.</p>"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg class=\"gambar\" viewBox=\"0 0 360 212\" role=\"img\" aria-label=\"Diagram pohon dua pengambilan tanpa dikembalikan: merah merah 30 per 90, merah kuning 24 per 90, kuning merah 24 per 90, kuning kuning 12 per 90\" font-family=\"var(--font)\">\n<path d=\"M28 110L130 58\" stroke=\"var(--ink)\" stroke-width=\"2\"/><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" x=\"73\" y=\"78\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">6/10</text><path d=\"M28 110L130 162\" stroke=\"var(--ink)\" stroke-width=\"2\"/><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" x=\"73\" y=\"154\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">4/10</text><path d=\"M130 58L226 30\" stroke=\"var(--ink)\" stroke-width=\"2\"/><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" x=\"172\" y=\"38\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">5/9</text><path d=\"M130 58L226 84\" stroke=\"var(--ink)\" stroke-width=\"2\"/><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" x=\"172\" y=\"89\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">4/9</text><path d=\"M130 162L226 136\" stroke=\"var(--ink)\" stroke-width=\"2\"/><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" x=\"172\" y=\"143\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">6/9</text><path d=\"M130 162L226 190\" stroke=\"var(--ink)\" stroke-width=\"2\"/><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" x=\"172\" y=\"194\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">3/9</text><circle cx=\"28\" cy=\"110\" r=\"6\" fill=\"var(--ink)\"/><circle cx=\"130\" cy=\"58\" r=\"11\" fill=\"#d9372d\" stroke=\"var(--surface)\" stroke-width=\"2\"/><circle cx=\"130\" cy=\"162\" r=\"11\" fill=\"#e0a21a\" stroke=\"var(--surface)\" stroke-width=\"2\"/><circle cx=\"226\" cy=\"30\" r=\"11\" fill=\"#d9372d\" stroke=\"var(--surface)\" stroke-width=\"2\"/><circle cx=\"226\" cy=\"84\" r=\"11\" fill=\"#e0a21a\" stroke=\"var(--surface)\" stroke-width=\"2\"/><circle cx=\"226\" cy=\"136\" r=\"11\" fill=\"#d9372d\" stroke=\"var(--surface)\" stroke-width=\"2\"/><circle cx=\"226\" cy=\"190\" r=\"11\" fill=\"#e0a21a\" stroke=\"var(--surface)\" stroke-width=\"2\"/><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" x=\"248\" y=\"35\" text-anchor=\"start\" font-size=\"15\" font-weight=\"700\" fill=\"var(--ink)\">= 30/90</text><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" x=\"248\" y=\"89\" text-anchor=\"start\" font-size=\"15\" font-weight=\"700\" fill=\"var(--ink)\">= 24/90</text><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" x=\"248\" y=\"141\" text-anchor=\"start\" font-size=\"15\" font-weight=\"700\" fill=\"var(--ink)\">= 24/90</text><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" x=\"248\" y=\"195\" text-anchor=\"start\" font-size=\"15\" font-weight=\"700\" fill=\"var(--ink)\">= 12/90</text><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" x=\"130\" y=\"14\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--ink)\">bola pertama</text><text stroke=\"var(--surface)\" stroke-width=\"4\" paint-order=\"stroke\" x=\"226\" y=\"12\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--ink)\">bola kedua</text>\n</svg>",
+          "caption": "Kalikan sepanjang cabang. Jumlah keempat hasilnya 1."
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Peluang bersyarat"
         },
         {
           "type": "callout",
           "variant": "rumus",
-          "title": "Aturan Perkalian untuk Kejadian Tidak Saling Bebas",
-          "html": "\\[P(A \\cap B) = P(A) \\times P(B \\mid A)\\]"
+          "title": "Kejadian yang tidak saling bebas",
+          "html": "\\[P(A \\cap B) = P(A) \\times P(B \\mid A)\\]\n<p>\\(P(B \\mid A)\\) dibaca \"peluang \\(B\\) kalau \\(A\\) sudah terjadi\".</p>"
         },
         {
-          "type": "callout",
-          "variant": "awas",
-          "title": "Tidak saling bebas: pengambilan tanpa pengembalian",
-          "html": "<p>Kantong berisi 6 bola merah dan 4 biru. Dua bola diambil satu per satu <b>tanpa dikembalikan</b>. Setelah bola merah pertama terambil, tersisa 5 merah dari 9 bola, sehingga P(merah, merah) = \\(\\tfrac{6}{10} \\times \\tfrac59 = \\tfrac13\\). Jika bola pertama dikembalikan, kejadiannya saling bebas: \\(\\tfrac{6}{10} \\times \\tfrac{6}{10} = \\tfrac{9}{25}\\).</p>"
+          "type": "text",
+          "html": "<p>Kalau \\(A\\) dan \\(B\\) saling bebas, \\(P(B \\mid A)\\) sama dengan \\(P(B)\\), dan rumusnya kembali seperti pelajaran sebelumnya.</p>"
         },
         {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Kotak berisi 4 kelereng merah dan 3 putih. Dua kelereng diambil satu per satu tanpa pengembalian. Berapa peluang kedua kelereng berbeda warna?</p>",
-          "steps": [
-            "Merah lalu putih: \\(\\tfrac47 \\times \\tfrac36 = \\tfrac{12}{42}\\).",
-            "Putih lalu merah: \\(\\tfrac37 \\times \\tfrac46 = \\tfrac{12}{42}\\).",
-            "Kedua urutan saling lepas, jadi dijumlahkan: \\(\\tfrac{24}{42} = \\tfrac47\\)."
-          ],
-          "answer": "4/7"
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Ikuti cabangnya",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Dua bola merah",
+              "question": "<p>Dari 6 merah dan 4 kuning, dua bola diambil tanpa dikembalikan.</p>",
+              "steps": [
+                "<p>Bola pertama merah: \\(\\frac{6}{10}\\).</p>",
+                "<p>Tersisa 5 merah dari 9 bola: \\(\\frac59\\).</p>",
+                "<p>\\(\\frac{6}{10} \\times \\frac59 = \\frac{30}{90} = \\frac13\\)</p>"
+              ]
+            },
+            {
+              "judul": "Merah, lalu kuning",
+              "question": "<p>Stoplesnya sama. Berapa peluang bola pertama merah dan bola kedua kuning?</p>",
+              "steps": [
+                "<p>Bola pertama merah: \\(\\frac{6}{10}\\).</p>",
+                "<p>Kuningnya masih 4 dari [[9]] bola.</p>",
+                "<p>Hasil kalinya [[24]] dari 90.</p>",
+                "<p>Disederhanakan menjadi 4 dari [[15]].</p>"
+              ]
+            },
+            {
+              "judul": "Ketua dan wakil",
+              "question": "<p>Dari 3 siswa putri dan 2 siswa putra dipilih acak satu ketua, lalu satu wakil. Berapa peluang keduanya putri?</p>",
+              "jawab": "0,3|3/10|6/20",
+              "keliru": [
+                {
+                  "jawab": "0,36",
+                  "html": "Orang yang sama tidak bisa menjadi ketua sekaligus wakil."
+                },
+                {
+                  "jawab": "0,6",
+                  "html": "Itu baru peluang ketuanya putri."
+                }
+              ],
+              "bahas": "\\(\\frac35 \\times \\frac24 = \\frac{6}{20} = 0{,}3\\)"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Lupa mengubah pecahan kedua"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Pembaginya tetap 10",
+              "salah": "\\(\\frac{6}{10} \\times \\frac{6}{10}\\)",
+              "benar": "\\(\\frac{6}{10} \\times \\frac59\\)",
+              "html": "<p>Yang pertama hanya benar kalau bolanya dikembalikan.</p>"
+            },
+            {
+              "judul": "\"Diambil sekaligus\" dikira berbeda",
+              "salah": "Mengambil dua bola sekaligus tidak bisa dihitung satu per satu",
+              "benar": "Hitungannya sama dengan mengambil satu per satu tanpa dikembalikan"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Dari 10 lampu, 3 di antaranya rusak. Dua lampu diambil satu per satu tanpa pengembalian. Peluang keduanya rusak adalah ....",
+          "question": "<p>Kotak berisi 7 pensil biru dan 3 pensil hitam. Dua pensil diambil tanpa dikembalikan. Peluang keduanya hitam adalah&nbsp;…</p>",
           "options": {
-            "A": "\\(\\tfrac{9}{100}\\)",
-            "B": "\\(\\tfrac{3}{50}\\)",
-            "C": "\\(\\tfrac{1}{15}\\)",
-            "D": "\\(\\tfrac{2}{15}\\)"
+            "A": "\\(\\frac{9}{100}\\)",
+            "B": "\\(\\frac{3}{10}\\)",
+            "C": "\\(\\frac{1}{15}\\)",
+            "D": "\\(\\frac{2}{9}\\)"
           },
           "answer": "C",
-          "explanation": "3/10 × 2/9 = 6/90 = 1/15. Nilai 9/100 adalah jawaban jika lampu pertama dikembalikan."
+          "hint": "Setelah satu pensil hitam diambil, tersisa 2 dari 9.",
+          "explanation": "\\(\\frac{3}{10} \\times \\frac29 = \\frac{6}{90} = \\frac{1}{15}\\). Jawaban \\(\\frac{9}{100}\\) kalau pensilnya dikembalikan."
+        },
+        {
+          "type": "check",
+          "question": "<p>Dua kartu diambil dari 52 kartu tanpa dikembalikan. Kartu pertama hati. Peluang kartu kedua juga hati adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(\\frac{13}{52}\\)",
+            "B": "\\(\\frac{13}{51}\\)",
+            "C": "\\(\\frac{12}{52}\\)",
+            "D": "\\(\\frac{12}{51}\\)"
+          },
+          "answer": "D",
+          "hint": "Berapa kartu hati dan berapa kartu seluruhnya yang tersisa?",
+          "explanation": "Kartu hati tinggal 12 dan semua kartu tinggal 51."
+        },
+        {
+          "type": "check",
+          "question": "<p>Dari 5 lampu, 2 rusak. Dua lampu diambil tanpa dikembalikan. Peluang keduanya baik adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(\\frac{9}{25}\\)",
+            "B": "\\(\\frac{3}{10}\\)",
+            "C": "\\(\\frac{3}{5}\\)",
+            "D": "\\(\\frac{1}{10}\\)"
+          },
+          "answer": "B",
+          "hint": "Yang baik ada 3 dari 5.",
+          "explanation": "\\(\\frac35 \\times \\frac24 = \\frac{6}{20} = \\frac{3}{10}\\). Jawaban \\(\\frac{1}{10}\\) adalah peluang keduanya rusak."
+        }
+      ]
+    },
+    {
+      "id": "paling-sedikit-satu",
+      "title": "Paling Sedikit Satu",
+      "kind": "simulasi",
+      "duration": "12 menit",
+      "ringkas": "Peluang gagal terus lebih mudah dihitung daripada peluang berhasil paling sedikit sekali.",
+      "pola": "matematika",
+      "sampul": "gambar/empat-dadu.webp",
+      "skrip": "peluang",
+      "soal": [
+        [
+          15,
+          16,
+          18
+        ]
+      ],
+      "blocks": [
+        {
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Empat dadu, satu angka 6"
+        },
+        {
+          "type": "image",
+          "src": "gambar/empat-dadu.webp",
+          "alt": "Empat dadu yang baru dituang dari gelas kulit; dadu merah menunjukkan angka 6",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Empat dadu dilempar bersamaan. Kamu menang kalau ada angka 6, satu atau lebih.</p>"
+        },
+        {
+          "type": "tebak",
+          "id": "empat-dadu",
+          "question": "<p>Mana yang lebih mungkin?</p>",
+          "options": [
+            "Menang",
+            "Kalah",
+            "Sama saja"
+          ],
+          "benar": 0,
+          "terbukti": "Peluang menangnya kira-kira 0,52, sedikit lebih dari separuh.",
+          "meleset": "Menang, walaupun hanya sedikit. Peluangnya kira-kira 0,52."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Tambah lemparannya"
+        },
+        {
+          "type": "alat",
+          "nama": "enam",
+          "title": "Angka 6 yang ditunggu",
+          "caption": "<p>Garis hijau putus-putus menunjukkan 0,5.</p>",
+          "misi": [
+            {
+              "k": "setengah",
+              "t": "Cari banyak lemparan paling sedikit yang peluangnya lebih dari 0,5"
+            },
+            {
+              "k": "sembilan",
+              "t": "Cari banyak lemparan paling sedikit yang peluangnya lebih dari 0,9"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Peluangnya terus mendekati 1, tetapi tidak pernah tepat 1. Angka 6 tidak pernah dijamin muncul.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Satu cara untuk gagal"
+        },
+        {
+          "type": "text",
+          "html": "<p>\"Paling sedikit satu\" mencakup satu, dua, tiga, atau empat angka 6. Menghitung semuanya panjang. Kebalikannya hanya satu keadaan: tidak ada angka 6 sama sekali.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Lewat kebalikannya"
+        },
+        {
+          "type": "callout",
+          "variant": "rumus",
+          "title": "Paling sedikit satu",
+          "html": "\\[P(\\text{paling sedikit satu}) = 1 - P(\\text{tidak ada sama sekali})\\]"
+        },
+        {
+          "type": "text",
+          "html": "<p>Kalau setiap percobaan saling bebas, peluang tidak ada sama sekali adalah hasil kali semua peluang gagalnya.</p>"
+        },
+        {
+          "type": "callout",
+          "variant": "rumus",
+          "title": "Berhasil pertama kali di percobaan ke-n",
+          "html": "\\[P = \\underbrace{P(\\text{gagal}) \\times \\dots \\times P(\\text{gagal})}_{n - 1 \\text{ kali}} \\times P(\\text{berhasil})\\]"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Gagal dulu, baru dikurangi",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Empat dadu",
+              "question": "<p>Berapa peluang muncul paling sedikit satu angka 6?</p>",
+              "steps": [
+                "<p>Peluang satu dadu tidak 6 adalah \\(\\frac56\\).</p>",
+                "<p>Keempatnya tidak 6: \\(\\left(\\frac56\\right)^4 = \\frac{625}{1296}\\).</p>",
+                "<p>Kebalikannya \\(1 - \\frac{625}{1296} = \\frac{671}{1296} \\approx 0{,}52\\).</p>"
+              ]
+            },
+            {
+              "judul": "Tiga koin",
+              "question": "<p>Tiga koin dilempar. Berapa peluang muncul paling sedikit satu gambar?</p>",
+              "steps": [
+                "<p>Tidak ada gambar berarti ketiganya angka: 1 dari [[8]].</p>",
+                "<p>Kebalikannya \\(1 - \\frac18\\), yaitu [[7]] dari 8.</p>"
+              ]
+            },
+            {
+              "judul": "Dua tembakan",
+              "question": "<p>Peluang satu tembakan masuk 0,6. Seorang pemain menembak dua kali. Berapa peluang paling sedikit satu masuk?</p>",
+              "jawab": "0,84",
+              "keliru": [
+                {
+                  "jawab": "1,2",
+                  "html": "Peluang tidak pernah lebih dari 1. Hitung dulu peluang keduanya gagal."
+                },
+                {
+                  "jawab": "0,36",
+                  "html": "Itu peluang keduanya masuk."
+                }
+              ],
+              "bahas": "Keduanya gagal \\(0{,}4 \\times 0{,}4 = 0{,}16\\), jadi \\(1 - 0{,}16 = 0{,}84\\)."
+            }
+          ]
+        },
+        {
+          "type": "example",
+          "title": "Baru berhasil di lemparan ketiga",
+          "question": "<p>Sebuah dadu dilempar berulang kali. Berapa peluang angka 6 pertama kali muncul di lemparan ketiga?</p>",
+          "steps": [
+            "Dua lemparan pertama gagal: \\(\\frac56 \\times \\frac56\\).",
+            "Lemparan ketiga berhasil: \\(\\frac16\\).",
+            "Kalikan semuanya: \\(\\frac56 \\times \\frac56 \\times \\frac16 = \\frac{25}{216}\\)."
+          ],
+          "answer": "\\(\\frac{25}{216}\\), kira-kira 0,12"
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Menjumlahkan peluang berhasil"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Peluang dikali banyak percobaan",
+              "salah": "Empat dadu, jadi peluangnya \\(\\frac46\\)",
+              "benar": "Peluangnya \\(1 - \\left(\\frac56\\right)^4 \\approx 0{,}52\\)",
+              "html": "<p>Kalau caranya dijumlahkan, enam dadu akan pasti menang, padahal tidak.</p>"
+            },
+            {
+              "judul": "Lawan yang salah",
+              "salah": "Lawan dari \"paling sedikit satu\" adalah \"tepat satu\"",
+              "benar": "Lawannya \"tidak ada sama sekali\""
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Peluang sebuah alarm berbunyi saat ada asap 0,9. Dua alarm dipasang dan bekerja sendiri-sendiri. Peluang paling sedikit satu berbunyi adalah&nbsp;…</p>",
+          "options": {
+            "A": "0,81",
+            "B": "0,9",
+            "C": "1,8",
+            "D": "0,99"
+          },
+          "answer": "D",
+          "hint": "Hitung peluang keduanya gagal.",
+          "explanation": "\\(1 - 0{,}1 \\times 0{,}1 = 0{,}99\\). Angka 0,81 adalah peluang keduanya berbunyi."
+        },
+        {
+          "type": "check",
+          "question": "<p>Dua dadu dilempar. Peluang muncul paling sedikit satu angka ganjil adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(\\frac14\\)",
+            "B": "\\(\\frac34\\)",
+            "C": "\\(\\frac12\\)",
+            "D": "1"
+          },
+          "answer": "B",
+          "hint": "Kebalikannya: kedua dadu genap.",
+          "explanation": "\\(1 - \\frac12 \\times \\frac12 = \\frac34\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Peluang seorang pemanah mengenai pusat 0,2. Peluang ia baru berhasil pada tembakan kedua adalah&nbsp;…</p>",
+          "options": {
+            "A": "0,16",
+            "B": "0,04",
+            "C": "0,36",
+            "D": "0,4"
+          },
+          "answer": "A",
+          "hint": "Tembakan pertama gagal, tembakan kedua berhasil.",
+          "explanation": "\\(0{,}8 \\times 0{,}2 = 0{,}16\\). Angka 0,36 adalah peluang paling sedikit satu dari dua tembakan."
         }
       ]
     },
     {
       "id": "tabel-kontingensi-dua-arah",
-      "title": "Penyelesaian Soal Peluang dengan Tabel Kontingensi Dua Arah",
-      "kind": "artikel",
-      "duration": "3 menit",
+      "title": "Tabel Dua Arah",
+      "kind": "simulasi",
+      "duration": "10 menit",
+      "ringkas": "Pertanyaannya hampir sama, tetapi jawabannya jauh berbeda. Kuncinya ada di pembaginya.",
+      "pola": "matematika",
+      "sampul": "gambar/sarapan.webp",
+      "skrip": "peluang",
       "blocks": [
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Survei Kebiasaan Sarapan",
-          "html": "<p>Puskesmas mendata kebiasaan sarapan 200 siswa sekaligus jenis kelaminnya. Hasilnya disusun dalam tabel dua arah. Dari satu tabel itu bisa dijawab banyak pertanyaan: berapa persen siswa yang sarapan, apakah siswa perempuan lebih sering sarapan, dan seterusnya.</p>"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Yang tidak sarapan lebih mengantuk?"
+        },
+        {
+          "type": "image",
+          "src": "gambar/sarapan.webp",
+          "alt": "Sepiring roti, telur, dan tomat, dengan segelas susu dan jam weker",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
         },
         {
           "type": "text",
-          "html": "<p><b>Tabel kontingensi</b> mencatat frekuensi untuk dua atribut sekaligus:</p><table><tr><th></th><th>Sarapan</th><th>Tidak sarapan</th><th>Jumlah</th></tr><tr><th>Laki-laki</th><td>60</td><td>40</td><td>100</td></tr><tr><th>Perempuan</th><td>70</td><td>30</td><td>100</td></tr><tr><th>Jumlah</th><td>130</td><td>70</td><td>200</td></tr></table><p>Angka di dalam tabel adalah frekuensi gabungan (misalnya perempuan <i>dan</i> sarapan: 70). Angka di baris dan kolom Jumlah adalah frekuensi <b>marginal</b> (misalnya semua yang sarapan: 130). Peluang dihitung dengan membagi frekuensi dengan total yang sesuai. Jika pertanyaan membatasi kelompok (\"di antara siswa laki-laki ...\"), penyebutnya adalah total kelompok itu, bukan 200.</p>"
+          "html": "<p>Dua ratus siswa ditanya dua hal: tadi pagi sarapan atau tidak, dan di jam pertama mengantuk atau tidak. Datanya contoh.</p>"
         },
         {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Seorang siswa dipilih acak dari survei di atas. Tentukan peluang (a) ia perempuan dan sarapan, (b) ia sarapan, (c) ia laki-laki atau tidak sarapan, (d) ia sarapan jika diketahui ia perempuan.</p>",
-          "steps": [
-            "(a) \\(\\tfrac{70}{200} = 0{,}35\\).",
-            "(b) \\(\\tfrac{130}{200} = 0{,}65\\).",
-            "(c) \\(\\tfrac{100 + 70 - 40}{200} = \\tfrac{130}{200} = 0{,}65\\).",
-            "(d) Kelompoknya hanya 100 siswa perempuan: \\(\\tfrac{70}{100} = 0{,}7\\)."
-          ],
-          "answer": "(a) 0,35; (b) 0,65; (c) 0,65; (d) 0,7"
+          "type": "tanya",
+          "html": "<p>Bagaimana cara membandingkan kedua kelompok, padahal jumlah siswanya tidak sama?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Ganti pembaginya"
+        },
+        {
+          "type": "alat",
+          "nama": "dua-arah",
+          "title": "Sarapan dan mengantuk",
+          "caption": "<p>Kotak berwarna menunjukkan siapa yang dihitung. Kotak hijau menunjukkan yang dicari.</p>",
+          "misi": [
+            {
+              "k": "sarapan",
+              "t": "Cari peluang mengantuk di antara yang sarapan"
+            },
+            {
+              "k": "tanpa",
+              "t": "Cari peluang mengantuk di antara yang tidak sarapan"
+            },
+            {
+              "k": "balik",
+              "t": "Cari peluang tidak sarapan di antara yang mengantuk"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Kelompoknya mengecil"
+        },
+        {
+          "type": "text",
+          "html": "<p>Kata \"di antara yang&nbsp;…\" membatasi siapa yang dihitung. Hanya baris atau kolom itu yang dipakai, jadi pembaginya bukan lagi 200.</p>\n<p>Peluang mengantuk 0,15 di antara yang sarapan dan 0,45 di antara yang tidak. Karena berbeda, sarapan dan mengantuk <b>tidak saling bebas</b> di data ini.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Peluang bersyarat dari tabel"
+        },
+        {
+          "type": "callout",
+          "variant": "rumus",
+          "title": "Peluang B di antara A",
+          "html": "\\[P(B \\mid A) = \\frac{n(A \\cap B)}{n(A)}\\]"
+        },
+        {
+          "type": "callout",
+          "variant": "awas",
+          "title": "Urutannya penting",
+          "html": "<p>\"Mengantuk di antara yang tidak sarapan\" adalah \\(\\frac{36}{80}\\). \"Tidak sarapan di antara yang mengantuk\" adalah \\(\\frac{36}{54}\\). Pembilangnya sama, pembaginya berbeda.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Tentukan pembaginya dulu",
+          "utama": true
+        },
+        {
+          "type": "text",
+          "html": "<table><thead><tr><th></th><th class=\"tengah\">Pakai helm</th><th class=\"tengah\">Tidak</th><th class=\"tengah\">Jumlah</th></tr></thead><tbody><tr><td>Jarak dekat</td><td class=\"tengah\">24</td><td class=\"tengah\">36</td><td class=\"tengah\">60</td></tr><tr><td>Jarak jauh</td><td class=\"tengah\">81</td><td class=\"tengah\">9</td><td class=\"tengah\">90</td></tr><tr><td>Jumlah</td><td class=\"tengah\">105</td><td class=\"tengah\">45</td><td class=\"tengah\">150</td></tr></tbody></table>"
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Dari semua pengendara",
+              "question": "<p>Berapa peluang seorang pengendara memakai helm?</p>",
+              "steps": [
+                "<p>Pembaginya semua pengendara, 150.</p>",
+                "<p>Yang memakai helm 105.</p>",
+                "<p>Peluangnya \\(\\frac{105}{150} = 0{,}7\\).</p>"
+              ]
+            },
+            {
+              "judul": "Di antara yang jaraknya dekat",
+              "question": "<p>Berapa peluang memakai helm di antara yang jaraknya dekat?</p>",
+              "steps": [
+                "<p>Pembaginya hanya yang dekat, yaitu [[60]].</p>",
+                "<p>Di antaranya yang memakai helm [[24]].</p>",
+                "<p>Peluangnya [[0,4]].</p>"
+              ]
+            },
+            {
+              "judul": "Di antara yang tidak memakai helm",
+              "question": "<p>Berapa peluang jaraknya dekat di antara yang tidak memakai helm?</p>",
+              "jawab": "0,8|36/45|4/5",
+              "keliru": [
+                {
+                  "jawab": "0,6",
+                  "html": "\\(\\frac{36}{60}\\) memakai pembagi yang salah. Lihat kolom \"tidak\"."
+                },
+                {
+                  "jawab": "0,24",
+                  "html": "\\(\\frac{36}{150}\\) menghitung dari semua pengendara."
+                }
+              ],
+              "bahas": "Yang tidak memakai helm 45 orang, dan 36 di antaranya berjarak dekat. Peluangnya \\(\\frac{36}{45} = 0{,}8\\)."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Pembagi yang tertukar"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Selalu membagi dengan jumlah semua",
+              "salah": "Di antara yang sarapan, peluang mengantuk \\(\\frac{18}{200}\\)",
+              "benar": "Peluangnya \\(\\frac{18}{120} = 0{,}15\\)"
+            },
+            {
+              "judul": "Membandingkan banyak orang, bukan peluang",
+              "salah": "Yang sarapan dan segar 102, yang tidak sarapan dan segar 44, jadi sarapan pasti membuat segar",
+              "benar": "Bandingkan peluangnya, dan ingat bahwa berhubungan belum tentu menyebabkan"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Berdasarkan tabel survei sarapan, jika yang dipilih seorang siswa laki-laki, peluang ia tidak sarapan adalah ....",
+          "question": "<p>Di sebuah kelas, 12 dari 18 siswi dan 8 dari 14 siswa suka membaca. Peluang suka membaca di antara siswi adalah&nbsp;…</p>",
           "options": {
-            "A": "0,2",
-            "B": "0,35",
-            "C": "0,4",
-            "D": "0,57"
+            "A": "\\(\\frac23\\)",
+            "B": "\\(\\frac{12}{32}\\)",
+            "C": "\\(\\frac{18}{32}\\)",
+            "D": "\\(\\frac47\\)"
+          },
+          "answer": "A",
+          "hint": "Pembaginya hanya siswi.",
+          "explanation": "\\(\\frac{12}{18} = \\frac23\\). Jawaban \\(\\frac{12}{32}\\) membagi dengan seluruh kelas."
+        },
+        {
+          "type": "check",
+          "question": "<p>Dari data kelas yang sama, peluang seorang yang suka membaca adalah siswi&nbsp;…</p>",
+          "options": {
+            "A": "\\(\\frac{12}{32}\\)",
+            "B": "\\(\\frac{18}{32}\\)",
+            "C": "\\(\\frac{12}{20}\\)",
+            "D": "\\(\\frac{12}{18}\\)"
           },
           "answer": "C",
-          "explanation": "Di antara 100 siswa laki-laki, 40 tidak sarapan: 40/100 = 0,4. Nilai 0,2 adalah peluang laki-laki dan tidak sarapan dari seluruh 200 siswa."
+          "hint": "Berapa orang yang suka membaca seluruhnya?",
+          "explanation": "Yang suka membaca \\(12 + 8 = 20\\) orang, dan 12 di antaranya siswi. Pecahan \\(\\frac{12}{18}\\) menjawab pertanyaan sebelumnya."
+        },
+        {
+          "type": "check",
+          "question": "<p>Dua kejadian saling bebas kalau&nbsp;…</p>",
+          "options": {
+            "A": "keduanya tidak pernah terjadi bersama",
+            "B": "jumlah peluangnya 1",
+            "C": "peluang keduanya sama besar",
+            "D": "peluang yang satu tetap sama, baik yang lain terjadi maupun tidak"
+          },
+          "answer": "D",
+          "hint": "Ingat lampu lalu lintas yang bekerja sendiri-sendiri.",
+          "explanation": "Saling bebas berarti \\(P(B \\mid A) = P(B)\\). Pilihan pertama adalah arti saling lepas."
         }
       ]
     },
     {
       "id": "aplikasi-peluang-pengambilan-keputusan",
-      "title": "Aplikasi Peluang: Teori Keputusan, Evaluasi Risiko, dan Uji Medis",
-      "kind": "latihan",
-      "duration": "5 menit",
+      "title": "Memutuskan dengan Peluang",
+      "kind": "simulasi",
+      "duration": "11 menit",
+      "ringkas": "Hasil tesnya positif, dan tesnya cukup teliti. Ternyata kemungkinan besar orang itu tetap sehat.",
+      "pola": "matematika",
+      "sampul": "gambar/tes-cepat.webp",
+      "skrip": "peluang",
       "blocks": [
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Bagaimana Asuransi Tidak Bangkrut?",
-          "html": "<p>Perusahaan asuransi tidak tahu rumah mana yang akan terbakar tahun ini. Tetapi dari data ribuan rumah, mereka tahu peluangnya, misalnya 1 dari 2.000. Dengan frekuensi harapan, mereka memperkirakan berapa klaim yang akan masuk dari 100.000 polis, lalu menetapkan premi yang cukup untuk membayarnya. Ketidakpastian untuk satu rumah menjadi perkiraan yang cukup pasti untuk ribuan rumah.</p>"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Positif berarti sakit?"
+        },
+        {
+          "type": "image",
+          "src": "gambar/tes-cepat.webp",
+          "alt": "Tiga alat tes cepat di meja laboratorium dengan rak tabung di belakangnya",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
         },
         {
           "type": "text",
-          "html": "<p>Peluang dipakai untuk mengambil keputusan saat hasilnya tidak pasti. Dua alat yang paling sering dipakai:</p><ul><li><b>frekuensi harapan</b> untuk memperkirakan banyak kejadian dalam jumlah besar, misalnya produk cacat atau klaim asuransi;</li><li><b>nilai harapan</b> untuk menilai sebuah permainan atau investasi: kalikan setiap kemungkinan hasil dengan peluangnya, lalu jumlahkan.</li></ul><p>Dalam tes medis, peluang juga menjelaskan mengapa hasil positif belum tentu berarti sakit, terutama untuk penyakit yang jarang.</p>"
+          "html": "<p>Suatu penyakit diderita 2% penduduk. Tesnya menemukan 95% orang yang sakit, tetapi 10% orang sehat juga dinyatakan positif. Semua angka contoh.</p>"
         },
         {
-          "type": "example",
-          "title": "Contoh soal 1",
-          "question": "<p>Sebuah pabrik lampu mengetahui bahwa peluang sebuah lampu cacat adalah 0,02. Pabrik akan mengirim 2.000 lampu dan memberi garansi Rp25.000 untuk setiap lampu yang cacat. Berapa banyak lampu cacat yang diharapkan, dan berapa dana garansi yang sebaiknya disiapkan?</p>",
-          "steps": [
-            "Banyak lampu cacat yang diharapkan adalah frekuensi harapan: \\(F_h = n \\times P(\\text{cacat}) = 2.000 \\times 0{,}02 = 40\\) lampu.",
-            "Dana garansi yang diperkirakan: 40 × Rp25.000 = Rp1.000.000."
+          "type": "tebak",
+          "id": "positif",
+          "question": "<p>Hasil tes seseorang positif. Seberapa besar peluang ia benar-benar sakit?</p>",
+          "options": [
+            "Lebih dari 90%",
+            "Sekitar 50%",
+            "Kurang dari 20%"
           ],
-          "answer": "Sekitar 40 lampu cacat; dana garansi sekitar Rp1.000.000"
+          "benar": 2,
+          "terbukti": "Orang sehat jauh lebih banyak, jadi positif palsunya juga banyak.",
+          "meleset": "Hanya sekitar 16%. Orang sehat jauh lebih banyak, jadi positif palsunya juga banyak."
         },
         {
-          "type": "example",
-          "title": "Contoh soal 2",
-          "question": "<p>Sebuah penyakit diderita 1% penduduk. Tesnya mendeteksi 90% orang yang sakit, tetapi juga memberi hasil positif palsu pada 5% orang sehat. Jika hasil tes seseorang positif, berapa peluang ia benar-benar sakit?</p>",
-          "steps": [
-            "Bayangkan 10.000 orang: 100 sakit dan 9.900 sehat.",
-            "Positif dari yang sakit: 90% × 100 = 90 orang. Positif palsu dari yang sehat: 5% × 9.900 = 495 orang.",
-            "Total positif 90 + 495 = 585. Yang benar-benar sakit \\(\\tfrac{90}{585} \\approx 0{,}154\\)."
-          ],
-          "answer": "Sekitar 15%; kebanyakan hasil positif justru positif palsu, sehingga perlu tes lanjutan"
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Bayangkan seribu orang"
+        },
+        {
+          "type": "alat",
+          "nama": "tes",
+          "title": "Seribu orang dites",
+          "caption": "<p>Satu titik mewakili satu orang.</p>",
+          "misi": [
+            {
+              "k": "tesnya",
+              "t": "Dengan 2% yang sakit, buat peluangnya lebih dari 0,5"
+            },
+            {
+              "k": "penyakitnya",
+              "t": "Dengan 10% orang sehat dinyatakan positif, buat peluangnya lebih dari 0,5"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Kelompok sehat yang sangat besar"
+        },
+        {
+          "type": "text",
+          "html": "<p>Dari 1.000 orang, hanya 20 yang sakit, dan 19 di antaranya terdeteksi. Yang sehat 980 orang, dan 10% di antaranya, yaitu 98 orang, ikut dinyatakan positif. Titik jingga jauh lebih banyak daripada titik merah.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Isi tabelnya"
+        },
+        {
+          "type": "text",
+          "html": "<table><thead><tr><th></th><th class=\"tengah\">Positif</th><th class=\"tengah\">Negatif</th><th class=\"tengah\">Jumlah</th></tr></thead><tbody><tr><td>Sakit</td><td class=\"tengah\">19</td><td class=\"tengah\">1</td><td class=\"tengah\">20</td></tr><tr><td>Sehat</td><td class=\"tengah\">98</td><td class=\"tengah\">882</td><td class=\"tengah\">980</td></tr><tr><td>Jumlah</td><td class=\"tengah\">117</td><td class=\"tengah\">883</td><td class=\"tengah\">1.000</td></tr></tbody></table>"
+        },
+        {
+          "type": "callout",
+          "variant": "rumus",
+          "title": "Peluang sakit kalau hasilnya positif",
+          "html": "\\[P(\\text{sakit} \\mid \\text{positif}) = \\frac{19}{117} \\approx 0{,}16\\]"
+        },
+        {
+          "type": "text",
+          "html": "<p>Peluangnya naik dari 0,02 menjadi 0,16, jadi tesnya tetap berguna. Karena itulah hasil positif biasanya diperiksa lagi dengan tes lain sebelum diputuskan.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Memutuskan dengan angka",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Kalau hasilnya negatif",
+              "question": "<p>Seseorang dites dan hasilnya negatif. Berapa peluang ia sakit?</p>",
+              "steps": [
+                "<p>Yang hasilnya negatif 883 orang.</p>",
+                "<p>Yang sakit di antaranya hanya 1 orang.</p>",
+                "<p>Peluangnya \\(\\frac{1}{883} \\approx 0{,}001\\). Hasil negatif sangat bisa dipercaya.</p>"
+              ]
+            },
+            {
+              "judul": "Penyaring surel",
+              "question": "<p>Dari 1.000 surel, 200 adalah spam. Penyaring menandai 180 spam dan 16 surel biasa.</p>",
+              "steps": [
+                "<p>Surel yang ditandai seluruhnya [[196]].</p>",
+                "<p>Spam di antaranya [[180]].</p>",
+                "<p>Jadi peluang surel yang ditandai memang spam kira-kira [[0,92]].</p>"
+              ]
+            },
+            {
+              "judul": "Membawa payung",
+              "question": "<p>Kalau ramalan menyebut hujan, dari 50 hari ternyata hujan turun di 35 hari. Berapa peluang hujan saat ramalannya hujan?</p>",
+              "jawab": "0,7|35/50|7/10",
+              "keliru": [
+                {
+                  "jawab": "0,3",
+                  "html": "Itu peluang tidak hujan."
+                },
+                {
+                  "jawab": "35",
+                  "html": "35 adalah banyak harinya. Bagi dengan 50."
+                }
+              ],
+              "bahas": "\\(\\frac{35}{50} = 0{,}7\\), jadi membawa payung adalah pilihan yang masuk akal."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Dua peluang yang tertukar"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Teliti dikira pasti",
+              "salah": "Tesnya menemukan 95% orang sakit, jadi peluang sakit kalau positif juga 95%",
+              "benar": "Dari yang positif, hanya sekitar 16% yang sakit",
+              "html": "<p>95% dihitung dari orang sakit. 16% dihitung dari orang yang hasilnya positif.</p>"
+            },
+            {
+              "judul": "Mengabaikan yang jarang terjadi",
+              "salah": "Penyakitnya jarang, jadi tesnya tidak berguna",
+              "benar": "Tesnya menyaring 1.000 orang menjadi 117 orang yang perlu diperiksa lagi"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Undian berhadiah menjual 1.000 tiket seharga Rp2.000. Hadiahnya 1 × Rp500.000 dan 10 × Rp50.000. Nilai harapan hadiah untuk satu tiket adalah ....",
+          "question": "<p>Dari 500 barang, 10 cacat. Alat pemeriksa menandai 9 barang cacat dan 21 barang baik. Peluang barang yang ditandai memang cacat adalah&nbsp;…</p>",
           "options": {
-            "A": "Rp1.000",
-            "B": "Rp500",
-            "C": "Rp2.000",
-            "D": "Rp5.500"
+            "A": "0,9",
+            "B": "0,3",
+            "C": "0,02",
+            "D": "0,06"
+          },
+          "answer": "B",
+          "hint": "Yang ditandai seluruhnya 30 barang.",
+          "explanation": "\\(\\frac{9}{30} = 0{,}3\\). Angka 0,9 adalah peluang barang cacat ditandai."
+        },
+        {
+          "type": "check",
+          "question": "<p>Cara yang paling langsung untuk mengurangi positif palsu adalah&nbsp;…</p>",
+          "options": {
+            "A": "mengulang yang hasilnya positif dengan tes lain yang lebih teliti",
+            "B": "mengetes lebih banyak orang sehat",
+            "C": "menganggap semua hasil positif benar",
+            "D": "tidak melakukan tes sama sekali"
           },
           "answer": "A",
-          "explanation": "Total hadiah Rp500.000 + Rp500.000 = Rp1.000.000 untuk 1.000 tiket, jadi nilai harapannya Rp1.000 per tiket. Karena harga tiket Rp2.000, rata-rata pembeli rugi Rp1.000."
+          "hint": "Orang sehat jarang mendapat dua hasil positif palsu berturut-turut.",
+          "explanation": "Tes kedua menyaring lagi kelompok yang positif, sehingga orang sehat yang tersisa jauh lebih sedikit."
+        },
+        {
+          "type": "check",
+          "question": "<p>Kalau suatu penyakit makin umum, sedangkan tesnya sama, peluang benar-benar sakit saat hasilnya positif&nbsp;…</p>",
+          "options": {
+            "A": "makin kecil",
+            "B": "tetap",
+            "C": "pasti menjadi 1",
+            "D": "makin besar"
+          },
+          "answer": "D",
+          "hint": "Coba geser penggeser pertama di alat.",
+          "explanation": "Orang sakit bertambah dan orang sehat berkurang, jadi bagian positif yang benar makin besar. Peluangnya tidak menjadi tepat 1 selama masih ada positif palsu."
         }
       ]
     },
     {
       "id": "ringkasan-peta-konsep",
-      "title": "Rangkuman Bab & Uji Kemahiran Peluang",
+      "title": "Rangkuman dan Latihan Campuran",
       "kind": "latihan",
-      "duration": "5 menit",
+      "duration": "4 menit",
+      "ringkas": "Cari kata kuncinya dulu: dan, atau, bukan, paling sedikit, dan di antara yang.",
+      "pola": "rangkuman",
       "blocks": [
         {
-          "type": "text",
-          "html": "<table><tr><th>Konsep</th><th>Inti</th></tr><tr><td>Peluang</td><td>P(A) = n(A)/n(S), 0 ≤ P(A) ≤ 1</td></tr><tr><td>Komplemen</td><td>P(A<sup>c</sup>) = 1 − P(A)</td></tr><tr><td>Frekuensi harapan</td><td>F<sub>h</sub> = n × P(A)</td></tr><tr><td>“atau”</td><td>P(A ∪ B) = P(A) + P(B) − P(A ∩ B); saling lepas: tanpa irisan</td></tr><tr><td>“dan” (saling bebas)</td><td>P(A ∩ B) = P(A) × P(B)</td></tr><tr><td>Tanpa pengembalian</td><td>peluang tahap kedua berubah</td></tr></table>"
+          "type": "bagian",
+          "nama": "Peta konsep",
+          "ikon": "percabangan",
+          "judul": "Kata kunci dalam soal"
         },
         {
-          "type": "callout",
-          "variant": "rumus",
-          "title": "Ringkasan Peta Rumus Inti Teori Peluang Dasar",
-          "html": "<table class=\"var-table\"><thead><tr><th>Konsep Peluang</th><th>Formulasi Matematis</th><th>Kondisi Penggunaan</th></tr></thead><tbody><tr><td>Peluang Teoretis Klasik</td><td>\\(P(A) = \\frac{n(A)}{n(S)}\\)</td><td>Titik sampel berbobot sama (ekiprobabel)</td></tr><tr><td>Peluang Komplemen</td><td>\\(P(A') = 1 - P(A)\\)</td><td>Kejadian ingkaran 'tidak terjadi \\(A\\)'</td></tr><tr><td>Saling Lepas (Mutually Exclusive)</td><td>\\(P(A \\cup B) = P(A) + P(B)\\)</td><td>\\(A\\) dan \\(B\\) mustahil terjadi bersamaan (\\(A \\cap B = \\emptyset\\))</td></tr><tr><td>Tidak Saling Lepas</td><td>\\(P(A \\cup B) = P(A) + P(B) - P(A \\cap B)\\)</td><td>Irisan kedua kejadian ada (\\(A \\cap B \\ne \\emptyset\\))</td></tr><tr><td>Bebas Stokastik (Independent)</td><td>\\(P(A \\cap B) = P(A) \\times P(B)\\)</td><td>Terjadinya \\(A\\) tidak memengaruhi peluang \\(B\\)</td></tr></tbody></table>"
-        },
-        {
-          "type": "example",
-          "title": "Contoh soal campuran",
-          "question": "<p>Kotak berisi 3 bola merah dan 2 biru. Dua bola diambil tanpa pengembalian. Berapa peluang terambil setidaknya satu bola biru?</p>",
-          "steps": [
-            "Komplemennya: kedua bola merah.",
-            "P(merah, merah) \\(= \\tfrac35 \\times \\tfrac24 = \\tfrac{6}{20} = \\tfrac{3}{10}\\).",
-            "P(setidaknya satu biru) \\(= 1 - \\tfrac{3}{10} = \\tfrac{7}{10}\\)."
+          "type": "alur",
+          "title": "Apa yang ditanyakan?",
+          "items": [
+            {
+              "html": "Daftarkan hasil yang mungkin"
+            },
+            {
+              "html": "Cari kata kuncinya",
+              "penting": true
+            }
           ],
-          "answer": "7/10"
+          "cabang": [
+            "\"Bukan\" atau \"paling sedikit\": hitung kebalikannya",
+            "\"Atau\": jumlahkan, lalu kurangi irisannya",
+            "\"Dan\": kalikan",
+            "\"Di antara yang\": ganti pembaginya"
+          ]
         },
         {
-          "type": "text",
-          "html": "<p>Setelah menyelesaikan semua pelajaran di bab ini, uji pemahamanmu dengan kuis bab di bawah ini.</p>"
+          "type": "alur",
+          "title": "Sebelum mengalikan",
+          "items": [
+            {
+              "html": "Lihat kejadian yang pertama"
+            },
+            {
+              "html": "Apakah ia mengubah peluang yang kedua?",
+              "penting": true
+            }
+          ],
+          "cabang": [
+            "Tidak, misalnya bolanya dikembalikan: kalikan langsung",
+            "Ya, misalnya bolanya tidak dikembalikan: ubah dulu pecahan keduanya"
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Lembar rangkuman",
+          "ikon": "daftar",
+          "judul": "Satu halaman untuk dicetak",
+          "utama": true
         },
         {
           "type": "cheatsheet",
-          "isMega": true,
-          "title": "MEGA CHEAT SHEET: MATEMATIKA SMA KELAS 10 LENGKAP",
-          "subtitle": "Kompilasi master seluruh bab Matematika Kelas 10: Eksponen, Barisan Deret, Trigonometri, SPLTV, Fungsi Kuadrat, Statistika, dan Teori Peluang.",
-          "html": "\n<div class=\"cs-grid\">\n  <div class=\"cs-box\">\n    <h4>1. Teori Peluang Kejadian</h4>\n    \\[ P(A) = \\frac{n(A)}{n(S)}, \\quad 0 \\le P(A) \\le 1, \\quad P(A') = 1 - P(A) \\]\n    \\[ F_h(A) = n \\cdot P(A) \\]\n    <p><b>Operasi Gabungan & Irisan Dua Kejadian:</b></p>\n    <ul>\n      <li><b>Kejadian Saling Lepas (\\(A \\cap B = \\emptyset\\)):</b>\n        \\[ P(A \\cup B) = P(A) + P(B) \\]\n      </li>\n      <li><b>Tidak Saling Lepas:</b>\n        \\[ P(A \\cup B) = P(A) + P(B) - P(A \\cap B) \\]\n      </li>\n      <li><b>Saling Bebas Independen:</b>\n        \\[ P(A \\cap B) = P(A) \\cdot P(B) \\]\n      </li>\n      <li><b>Peluang Bersyarat:</b>\n        \\[ P(A|B) = \\frac{P(A \\cap B)}{P(B)} \\implies P(A \\cap B) = P(B) \\cdot P(A|B) \\]\n      </li>\n    </ul>\n  </div>\n  <div class=\"cs-box\">\n    <h4>2. Intisari Aljabar & Analisis Eksponen</h4>\n    \\[ a^m \\cdot a^n = a^{m+n}, \\quad a^{\\frac{m}{n}} = \\sqrt[n]{a^m}, \\quad {}^a\\log b = c \\iff a^c = b \\]\n    \\[ ^a\\log(bc) = \\,{}^a\\log b + \\,{}^a\\log c, \\quad {}^{a^m}\\log b^n = \\frac{n}{m} \\cdot \\,{}^a\\log b \\]\n    <p><b>Fungsi & Persamaan Kuadrat:</b></p>\n    \\[ ax^2 + bx + c = 0 \\implies x_{1,2} = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a} \\]\n    \\[ \\text{Puncak Parabola}: (x_p, y_p) = \\left(-\\frac{b}{2a}, -\\frac{D}{4a}\\right) \\]\n  </div>\n  <div class=\"cs-box\">\n    <h4>3. Barisan, Deret & Trigonometri</h4>\n    <p><b>Aritmetika vs Geometri:</b></p>\n    \\[ U_{n,\\text{ari}} = a + (n-1)b, \\quad S_{n,\\text{ari}} = \\frac{n}{2}(a + U_n) \\]\n    \\[ U_{n,\\text{geo}} = a \\cdot r^{n-1}, \\quad S_\\infty = \\frac{a}{1 - r} \\quad (|r| < 1) \\]\n    <p><b>Trigonometri & Aturan Segitiga:</b></p>\n    \\[ \\sin^2\\alpha + \\cos^2\\alpha = 1, \\quad \\frac{a}{\\sin A} = \\frac{b}{\\sin B} = \\frac{c}{\\sin C} = 2R \\]\n    \\[ a^2 = b^2 + c^2 - 2bc\\cos A, \\quad L = \\frac{1}{2}ab\\sin C \\]\n  </div>\n  <div class=\"cs-box\">\n    <h4>4. Statistika & Pemodelan SPLTV</h4>\n    \\[ \\bar{x} = \\frac{\\sum x_i}{n}, \\quad IQR = Q_3 - Q_1, \\quad s = \\sqrt{\\frac{\\sum (x_i - \\bar{x})^2}{n}} \\]\n    <p><b>Aturan Emas Masalah Verbal SPLTV:</b></p>\n    <ol>\n      <li>Definisikan variabel \\(x, y, z\\) dengan satuan jelas.</li>\n      <li>Ubah kalimat syarat menjadi 3 persamaan linear.</li>\n      <li>Reduksi menjadi 2 variabel melalui substitusi/eliminasi berpasangan.</li>\n    </ol>\n  </div>\n</div>\n"
+          "badge": "Lembar rangkuman",
+          "title": "Rangkuman Peluang",
+          "subtitle": "Semua yang perlu diingat dari bab ini dalam satu lembar.",
+          "html": "<div class=\"cs-grid\">\n<div class=\"cs-box\"><h4>Peluang</h4>\\[P(A) = \\frac{n(A)}{n(S)}\\]\n<p>Nilainya dari 0 sampai 1. Semua hasil harus sama mungkin.</p></div>\n<div class=\"cs-box\"><h4>Frekuensi harapan</h4>\\[F_h = n \\times P(A)\\]</div>\n<div class=\"cs-box\"><h4>Kebalikan</h4>\\[P(\\text{bukan } A) = 1 - P(A)\\]</div>\n<div class=\"cs-box\"><h4>Atau</h4>\\[P(A \\cup B) = P(A) + P(B) - P(A \\cap B)\\]\n<p>Saling lepas: irisannya nol.</p></div>\n<div class=\"cs-box\"><h4>Dan, saling bebas</h4>\\[P(A \\cap B) = P(A) \\times P(B)\\]</div>\n<div class=\"cs-box\"><h4>Dan, tidak saling bebas</h4>\\[P(A \\cap B) = P(A) \\times P(B \\mid A)\\]</div>\n<div class=\"cs-box\"><h4>Paling sedikit satu</h4><p>\\(1 - P(\\text{tidak ada sama sekali})\\)</p></div>\n<div class=\"cs-box\"><h4>Di antara yang</h4>\\[P(B \\mid A) = \\frac{n(A \\cap B)}{n(A)}\\]</div>\n<div class=\"cs-box\"><h4>Kartu remi</h4><p>52 kartu, 4 jenis, 13 kartu per jenis. Hati dan wajik merah.</p></div>\n</div>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Cari yang pernah kamu lakukan"
         },
         {
           "type": "text",
-          "html": "<p class=\"muted\"><small>Materi bab ini disusun berdasarkan Buku Siswa <i>Matematika untuk SMA/SMK Kelas X</i> (Kemendikbudristek), Bab 7 Peluang.</small></p>"
+          "html": "<table><thead><tr><th>Salah</th><th>Benar</th></tr></thead><tbody><tr><td>Peluang jumlah 2 dari dua dadu \\(\\frac{1}{11}\\)</td><td>\\(\\frac{1}{36}\\)</td></tr><tr><td>Sudah lama tidak muncul, jadi sebentar lagi pasti muncul</td><td>Peluangnya tetap</td></tr><tr><td>King atau merah \\(\\frac{30}{52}\\)</td><td>\\(\\frac{28}{52}\\)</td></tr><tr><td>Tanpa dikembalikan, \\(\\frac{6}{10} \\times \\frac{6}{10}\\)</td><td>\\(\\frac{6}{10} \\times \\frac59\\)</td></tr><tr><td>Saling bebas sama dengan saling lepas</td><td>Bebas: tidak saling memengaruhi. Lepas: tidak bisa bersama</td></tr></tbody></table>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Latihan campuran",
+          "ikon": "papan-cek",
+          "judul": "Caranya tidak diberi tahu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Dua dadu dilempar. Peluang jumlah matanya bukan 7 adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(\\frac16\\)",
+            "B": "\\(\\frac{7}{36}\\)",
+            "C": "\\(\\frac56\\)",
+            "D": "\\(\\frac{29}{36}\\)"
+          },
+          "answer": "C",
+          "hint": "Hitung dulu berapa cara mendapat jumlah 7.",
+          "explanation": "Ada 6 cara dari 36, jadi peluangnya \\(\\frac16\\). Kebalikannya \\(\\frac56\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Peluang Sari lulus seleksi 0,6 dan peluang Bayu 0,3, saling bebas. Peluang paling sedikit satu dari mereka lulus adalah&nbsp;…</p>",
+          "options": {
+            "A": "0,72",
+            "B": "0,9",
+            "C": "0,18",
+            "D": "0,28"
+          },
+          "answer": "A",
+          "hint": "Hitung peluang keduanya tidak lulus.",
+          "explanation": "\\(1 - 0{,}4 \\times 0{,}7 = 1 - 0{,}28 = 0{,}72\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Sebuah kotak berisi 4 kue cokelat dan 2 kue keju. Dua kue diambil tanpa dikembalikan. Peluang rasanya berbeda adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(\\frac{4}{15}\\)",
+            "B": "\\(\\frac49\\)",
+            "C": "\\(\\frac{7}{15}\\)",
+            "D": "\\(\\frac{8}{15}\\)"
+          },
+          "answer": "D",
+          "hint": "Ada dua urutan: cokelat lalu keju, atau keju lalu cokelat.",
+          "explanation": "\\(\\frac46 \\times \\frac25 + \\frac26 \\times \\frac45 = \\frac{8}{30} + \\frac{8}{30} = \\frac{8}{15}\\)."
         },
         {
           "type": "kuis",
-          "text": "20 soal tentang ruang sampel, frekuensi harapan, aturan penjumlahan, dan aturan perkalian. Setiap soal dilengkapi pembahasan."
+          "text": "20 soal tentang ruang sampel, frekuensi harapan, serta peluang gabungan dan bersyarat. Setiap soal dilengkapi pembahasan."
         }
       ]
     }

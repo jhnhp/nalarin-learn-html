@@ -1,587 +1,2031 @@
 {
   "title": "Sistem Persamaan dan Pertidaksamaan Linear",
-  "summary": "Sistem persamaan linear tiga variabel dan sistem pertidaksamaan linear dua variabel beserta daerah penyelesaiannya.",
+  "summary": "Mencari tiga nilai yang belum diketahui sekaligus, menggambar daerah yang memenuhi banyak syarat, dan memilih rencana yang paling menguntungkan.",
   "status": "lengkap",
+  "versi": 2,
   "lessons": [
     {
       "id": "pengantar-spltv-dan-geometri-3d",
-      "title": "Pengantar SPLTV dan Interpretasi Geometris Tiga Bidang Datar di Ruang 3D",
-      "kind": "artikel",
-      "duration": "5 menit",
+      "title": "Tiga Persamaan, Tiga Bidang",
+      "kind": "simulasi",
+      "duration": "12 menit",
+      "ringkas": "Persamaan dengan tiga huruf bisa digambar sebagai bidang datar. Tempat ketiganya bertemu adalah penyelesaiannya.",
+      "pola": "matematika",
+      "sampul": "gambar/pojok-ruang.webp",
+      "lama": [
+        "kasus-khusus-spltv"
+      ],
       "blocks": [
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Tiga Struk Belanja, Tiga Harga",
-          "html": "<p>Ibu membeli beras, gula, dan minyak goreng di warung tiga kali dengan jumlah berbeda, dan hanya menyimpan struk totalnya. Satu struk saja tidak cukup untuk mengetahui harga tiap barang. Tiga struk yang berbeda memberi tiga persamaan, dan dari tiga persamaan itu ketiga harga bisa ditemukan. Itulah inti sistem persamaan linear tiga variabel.</p>"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Satu titik di pojok kamar"
+        },
+        {
+          "type": "image",
+          "src": "gambar/pojok-ruang.webp",
+          "alt": "Pojok kamar tempat lantai dan dua dinding bertemu, ditandai bola merah",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
         },
         {
           "type": "text",
-          "html": "<p><b>Persamaan linear tiga variabel</b> berbentuk \\(ax + by + cz = d\\), dengan \\(a\\), \\(b\\), \\(c\\) tidak semuanya nol dan setiap variabel berpangkat satu. Satu persamaan seperti \\(x + y + z = 9\\) dipenuhi oleh banyak sekali tripel, misalnya \\((2, 3, 4)\\), \\((1, 1, 7)\\), dan \\((0, 9, 0)\\).</p><p>Jika tiga persamaan seperti itu harus dipenuhi bersama, kita mendapat <b>sistem persamaan linear tiga variabel</b> (SPLTV). Penyelesaiannya adalah tripel terurut \\((x, y, z)\\) yang membuat ketiga persamaan bernilai benar sekaligus.</p>"
+          "html": "<p>Lantai kamar ini datar, begitu juga kedua dindingnya. Bola merah berada tepat di pojoknya.</p>"
+        },
+        {
+          "type": "tebak",
+          "id": "pojok",
+          "question": "<p>Berapa titik yang terletak di lantai dan di kedua dinding sekaligus?</p>",
+          "options": [
+            "Satu",
+            "Banyak, sepanjang satu garis",
+            "Tidak ada"
+          ],
+          "benar": 0,
+          "terbukti": "Dua dinding bertemu di satu garis tegak, dan garis itu menembus lantai di satu titik.",
+          "meleset": "Hanya satu. Dua dinding bertemu di satu garis tegak, dan garis itu menembus lantai di satu titik."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Geser satu bidangnya"
+        },
+        {
+          "type": "text",
+          "html": "<p>Sekarang ganti lantai dan dinding dengan tiga persamaan. Setiap persamaan menjadi satu bidang.</p>"
+        },
+        {
+          "type": "lab",
+          "nama": "tiga-bidang",
+          "title": "Tiga bidang di dalam kubus",
+          "src": "gambar/sim-tiga-bidang.webp",
+          "alt": "Tampilan simulasi: bidang biru, hijau, dan jingga di dalam kubus, bertemu di satu titik merah",
+          "ukuran": [
+            1200,
+            675
+          ],
+          "html": "<p>Putar kubusnya, lalu geser bidang jingga.</p>",
+          "misi": [
+            {
+              "k": "titik",
+              "t": "Buat ketiganya bertemu di (1, 1, 1)"
+            },
+            {
+              "k": "garis",
+              "t": "Buat ketiganya bertemu di satu garis"
+            },
+            {
+              "k": "kosong",
+              "t": "Buat susunan yang tidak punya titik temu"
+            }
+          ],
+          "hasil": "<ul><li>Tiga bidang yang arahnya berlainan bertemu di satu titik.</li><li>Kalau bidang ketiga memuat garis temu dua bidang lain, penyelesaiannya seluruh garis itu.</li><li>Kalau ada bidang yang sejajar, atau garis temunya sejajar, tidak ada titik yang memenuhi ketiganya.</li></ul>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Satu titik, tiga persamaan yang benar"
+        },
+        {
+          "type": "text",
+          "html": "<p>Semua titik di bidang biru membuat persamaan biru benar. Jadi titik yang berada di ketiga bidang membuat ketiga persamaannya benar <b>sekaligus</b>. Itulah arti penyelesaian sebuah sistem.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Bentuk umumnya"
         },
         {
           "type": "callout",
           "variant": "definisi",
-          "title": "Definisi Konseptual: Sistem Persamaan Linear Tiga Variabel",
-          "html": "<p>SPLTV adalah tiga persamaan linear dengan tiga variabel yang sama:</p>\\[\\begin{aligned} a_1x + b_1y + c_1z &= d_1 \\\\ a_2x + b_2y + c_2z &= d_2 \\\\ a_3x + b_3y + c_3z &= d_3 \\end{aligned}\\]<p>Himpunan penyelesaiannya berisi semua tripel \\((x, y, z)\\) yang memenuhi ketiganya.</p>"
+          "title": "Sistem persamaan linear tiga variabel",
+          "html": "\\[a_1x + b_1y + c_1z = d_1\\]\n\\[a_2x + b_2y + c_2z = d_2\\]\n\\[a_3x + b_3y + c_3z = d_3\\]\n<p>Penyelesaiannya adalah \\((x, y, z)\\) yang memenuhi ketiganya.</p>"
         },
         {
           "type": "text",
-          "html": "<p>Secara geometris, satu persamaan linear tiga variabel adalah sebuah <b>bidang datar</b> di ruang tiga dimensi. Tiga bidang bisa bertemu dengan tiga cara:</p><ul><li>bertemu di <b>satu titik</b>, seperti dua dinding dan lantai di pojok kamar: penyelesaiannya tunggal;</li><li>bertemu di sepanjang <b>satu garis</b> atau berimpit, seperti lembaran buku yang bertemu di punggung buku: penyelesaiannya tak hingga banyak;</li><li><b>tidak bertemu bersama</b>, misalnya dua bidang sejajar: tidak ada penyelesaian.</li></ul><p>Sebagian besar soal di bab ini berpenyelesaian tunggal. Dua kasus lainnya dibahas di pelajaran Kasus Khusus.</p>"
+          "html": "<p>Setiap huruf berpangkat satu dan tidak saling dikalikan. Jadi \\(x^2 + y + z = 5\\) dan \\(xy + z = 5\\) bukan persamaan linear.</p>\n<p>Tanpa menggambar pun, banyaknya penyelesaian terlihat saat huruf-hurufnya dihilangkan:</p>\n<table><thead><tr><th>Yang tersisa</th><th>Artinya</th></tr></thead><tbody><tr><td>Satu nilai, misalnya \\(x = 3\\)</td><td>Tepat satu penyelesaian</td></tr><tr><td>\\(0 = 5\\) yang selalu salah</td><td>Tidak ada penyelesaian</td></tr><tr><td>Selalu benar, yaitu \\(0 = 0\\), tanpa pertentangan lain</td><td>Tak hingga banyak penyelesaian</td></tr></tbody></table>"
         },
         {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Periksa apakah \\((2, 3, 4)\\) penyelesaian sistem \\(x + y + z = 9\\), \\(x - y + z = 3\\), dan \\(2x + y - z = 3\\).</p>",
-          "steps": [
-            "Persamaan pertama: \\(2 + 3 + 4 = 9\\). Benar.",
-            "Persamaan kedua: \\(2 - 3 + 4 = 3\\). Benar.",
-            "Persamaan ketiga: \\(2 \\cdot 2 + 3 - 4 = 3\\). Benar."
-          ],
-          "answer": "Ya, (2, 3, 4) memenuhi ketiga persamaan, jadi tripel itu penyelesaian sistem."
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Memeriksa dan mengenali",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Memeriksa penyelesaian",
+              "question": "<p>Apakah \\((2, -1, 3)\\) penyelesaian dari \\(x + y + z = 4\\), \\(2x - y + z = 8\\), dan \\(x + 3y - z = -4\\)?</p>",
+              "steps": [
+                "<p>Yang pertama: \\(2 - 1 + 3 = 4\\), benar.</p>",
+                "<p>Yang kedua: \\(4 + 1 + 3 = 8\\), benar.</p>",
+                "<p>Yang ketiga: \\(2 - 3 - 3 = -4\\), benar. Jadi \\((2, -1, 3)\\) penyelesaiannya.</p>"
+              ]
+            },
+            {
+              "judul": "Dua persamaan yang bertentangan",
+              "question": "<p>Sebuah sistem memuat \\(x + y + z = 4\\) dan \\(2x + 2y + 2z = 13\\). Berapa banyak penyelesaiannya?</p>",
+              "steps": [
+                "<p>Kalikan yang pertama dengan 2. Ruas kanannya menjadi [[8]].</p>",
+                "<p>Kurangi dengan persamaan kedua. Ruas kirinya habis menjadi [[0]], dan ruas kanannya \\(-5\\).</p>",
+                "<p>\\(0 = -5\\) selalu salah, jadi banyak penyelesaiannya [[0|tidak ada|nol]].</p>"
+              ]
+            },
+            {
+              "judul": "Bidang yang berimpit",
+              "question": "<p>Persamaan \\(x + 2y - z = 5\\) dan \\(3x + 6y - 3z = k\\) menggambarkan bidang yang sama. Berapa nilai \\(k\\)?</p>",
+              "jawab": "15",
+              "keliru": [
+                {
+                  "jawab": "5",
+                  "html": "Semua koefisien di ruas kiri dikalikan 3. Ruas kanannya juga harus."
+                },
+                {
+                  "jawab": "8",
+                  "html": "Dikalikan 3, bukan ditambah 3."
+                }
+              ],
+              "bahas": "Ruas kiri yang kedua tiga kali ruas kiri yang pertama. Supaya bidangnya sama, \\(k = 3 \\times 5 = 15\\)."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Terlalu cepat menyimpulkan"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Hanya memeriksa satu persamaan",
+              "salah": "\\((2, 2, 0)\\) memenuhi \\(x + y + z = 4\\), jadi itu penyelesaiannya",
+              "benar": "Penyelesaian harus memenuhi ketiga persamaan"
+            },
+            {
+              "judul": "Setiap dua bidang bertemu, jadi ketiganya bertemu",
+              "salah": "Kalau tidak ada bidang yang sejajar, pasti ada titik temunya",
+              "benar": "Ketiga garis temunya bisa sejajar, seperti rusuk tegak sebuah tenda"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Tripel yang merupakan penyelesaian sistem \\(x + y + z = 6\\), \\(x + y - z = 0\\), dan \\(x - y + z = 2\\) adalah ....",
+          "question": "<p>Penyelesaian sistem \\(x + y + z = 2\\), \\(x - y = 4\\), dan \\(x + 2z = 3\\) adalah&nbsp;…</p>",
           "options": {
-            "A": "(2, 1, 3)",
-            "B": "(1, 2, 3)",
-            "C": "(3, 2, 1)",
-            "D": "(1, 3, 2)"
+            "A": "\\((3, -1, 0)\\)",
+            "B": "\\((4, 0, -2)\\)",
+            "C": "\\((1, -3, 4)\\)",
+            "D": "\\((2, 0, 0)\\)"
+          },
+          "answer": "A",
+          "hint": "Masukkan tiap pilihan ke persamaan ketiga dulu.",
+          "explanation": "\\(3 + 0 = 3\\), \\(3 - (-1) = 4\\), dan \\(3 - 1 + 0 = 2\\). Pilihan \\((4, 0, -2)\\) memenuhi dua persamaan pertama saja."
+        },
+        {
+          "type": "check",
+          "question": "<p>Dua dari tiga persamaan dalam sebuah sistem menghasilkan \\(0 = 0\\), dan persamaan ketiganya tidak bertentangan dengan yang lain. Banyak penyelesaiannya&nbsp;…</p>",
+          "options": {
+            "A": "tidak ada",
+            "B": "tepat satu",
+            "C": "tak hingga",
+            "D": "tepat tiga"
+          },
+          "answer": "C",
+          "hint": "Dua persamaan itu sebenarnya satu bidang yang sama.",
+          "explanation": "Yang tersisa hanya dua bidang berbeda, dan keduanya bertemu di satu garis. Garis memuat tak hingga banyak titik."
+        },
+        {
+          "type": "check",
+          "question": "<p>Bidang \\(x + y + z = 1\\) dan \\(x + y + z = 6\\) sejajar. Sistem yang memuat keduanya&nbsp;…</p>",
+          "options": {
+            "A": "punya satu penyelesaian",
+            "B": "tidak punya penyelesaian",
+            "C": "punya tak hingga penyelesaian",
+            "D": "tergantung persamaan ketiganya"
           },
           "answer": "B",
-          "explanation": "(1, 2, 3): 1 + 2 + 3 = 6, 1 + 2 − 3 = 0, 1 − 2 + 3 = 2. Semua benar. Tripel lain gagal di salah satu persamaan, misalnya (2, 1, 3) memberi 2 − 1 + 3 = 4 ≠ 2."
+          "hint": "Bisakah jumlah tiga bilangan yang sama bernilai 1 dan 6 sekaligus?",
+          "explanation": "Tidak ada titik yang berada di dua bidang sejajar, apa pun bidang ketiganya."
         }
       ]
     },
     {
       "id": "metode-eliminasi-bertingkat-spltv",
-      "title": "Menyelesaikan SPLTV: Metode Eliminasi Bertingkat (Mereduksi ke SPLDV)",
+      "title": "Eliminasi Bertingkat",
       "kind": "simulasi",
-      "duration": "9 menit",
+      "duration": "13 menit",
+      "ringkas": "Tiga huruf terlalu banyak untuk sekali jalan. Hilangkan satu dulu, sampai yang tersisa hanya satu.",
+      "pola": "matematika",
+      "sampul": "gambar/tiga-timbangan.webp",
+      "skrip": "sistem-linear",
+      "soal": [
+        [
+          5,
+          8
+        ]
+      ],
       "blocks": [
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Harga Satuan dari Paket Belanja",
-          "html": "<p>Toko daring sering menjual paket: paket hemat, paket keluarga, paket lengkap. Jika kamu tahu isi dan harga tiga paket, kamu bisa menghitung harga satuan setiap barang, lalu menilai paket mana yang benar-benar hemat. Caranya dengan mengeliminasi satu barang demi satu barang.</p>"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Tiga buah, tiga timbangan"
+        },
+        {
+          "type": "image",
+          "src": "gambar/tiga-timbangan.webp",
+          "alt": "Tiga timbangan: semangka dan labu 10 kg, semangka dan kelapa 8 kg, labu dan kelapa 6 kg",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
         },
         {
           "type": "text",
-          "html": "<p>Di SMP kamu sudah menyelesaikan sistem dengan dua variabel. Bagaimana jika ada tiga hal yang belum diketahui, misalnya harga beras, gula, dan minyak goreng, dan kita mempunyai tiga informasi belanja? Kita memerlukan <b>sistem persamaan linear tiga variabel</b> (SPLTV).</p>"
+          "html": "<p>Setiap timbangan memuat dua buah. Buah yang jenisnya sama beratnya juga sama.</p>"
+        },
+        {
+          "type": "tebak",
+          "id": "ketiganya",
+          "question": "<p>Berapa berat satu semangka, satu labu, dan satu kelapa kalau ditimbang bersama?</p>",
+          "options": [
+            "24&nbsp;kg",
+            "12&nbsp;kg",
+            "16&nbsp;kg"
+          ],
+          "benar": 1,
+          "terbukti": "Jumlah ketiga timbangan memuat setiap buah dua kali, jadi dibagi dua.",
+          "meleset": "12&nbsp;kg. Jumlah ketiganya \\(10 + 8 + 6 = 24\\) kg, tetapi setiap buah terhitung dua kali."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Pilih pengalinya"
         },
         {
           "type": "text",
-          "html": "<p><b>Eliminasi bertingkat</b> menurunkan masalah selangkah demi selangkah: tiga persamaan tiga variabel dijadikan dua persamaan dua variabel (SPLDV) dengan menghilangkan satu variabel yang <i>sama</i> dari dua pasang persamaan. SPLDV itu kamu selesaikan seperti di SMP, lalu hasilnya dimasukkan kembali untuk mendapatkan variabel ketiga.</p>"
+          "html": "<p>Menjumlahkan persamaan bisa menghilangkan huruf. Kalau belum hilang, kalikan dulu.</p>"
         },
         {
-          "type": "callout",
-          "variant": "tips",
-          "title": "Strategi eliminasi",
-          "html": "<ol><li>Pilih satu variabel, misalnya z, lalu eliminasi dari dua pasang persamaan: (1)–(2) dan (1)–(3). Diperoleh dua persamaan dua variabel.</li><li>Selesaikan SPLDV yang terbentuk.</li><li>Substitusikan kembali untuk mendapatkan variabel ketiga, lalu periksa.</li></ol>"
+          "type": "alat",
+          "nama": "eliminasi",
+          "title": "Hilangkan satu huruf",
+          "caption": "<p>Hilangkan z dari dua pasangan persamaan. Hasilnya dua persamaan baru tanpa z.</p>",
+          "misi": [
+            {
+              "k": "empat",
+              "t": "Buat persamaan (4) dari (1) dan (2)"
+            },
+            {
+              "k": "lima",
+              "t": "Buat persamaan (5) dari (1) dan (3)"
+            },
+            {
+              "k": "akhir",
+              "t": "Sisakan satu huruf dari (4) dan (5)"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Yang sama boleh ditambahkan"
+        },
+        {
+          "type": "text",
+          "html": "<p>Kedua ruas sebuah persamaan bernilai sama. Menambahkannya ke persamaan lain tidak mengubah penyelesaiannya. Pengali dipilih supaya koefisien satu huruf menjadi berlawanan, misalnya \\(2z\\) dan \\(-2z\\).</p>"
         },
         {
           "type": "callout",
           "variant": "sejarah",
-          "title": "Kilas Balik Sejarah: Bab Fangcheng dalam Sembilan Bab Seni Matematika",
-          "html": "<p>Buku Tiongkok kuno <i>Jiuzhang Suanshu</i> (Sembilan Bab Seni Matematika), yang disusun sekitar abad ke-2 SM sampai abad ke-1 M, memuat bab <i>Fangcheng</i> tentang sistem persamaan linear. Soal pertamanya: 3 ikat padi kualitas atas, 2 ikat kualitas sedang, dan 1 ikat kualitas bawah menghasilkan 39 dou gabah, dan dua ikatan lain menghasilkan 34 dan 26 dou. Koefisiennya disusun dalam kolom batang hitung, lalu satu kolom dikurangkan dari kolom lain sampai variabelnya habis satu per satu. Itulah eliminasi, jauh sebelum Gauss.</p><p><small>Sumber: <a href=\"https://en.wikipedia.org/wiki/The_Nine_Chapters_on_the_Mathematical_Art\">The Nine Chapters on the Mathematical Art, Wikipedia</a></small></p>"
+          "title": "Dikerjakan dengan tabel sejak 2.000 tahun lalu",
+          "html": "<p>Buku Tiongkok kuno <i>Sembilan Bab Seni Matematika</i> punya satu bab khusus untuk sistem persamaan. Isinya 18 soal, ada yang sampai enam persamaan dengan enam bilangan. Koefisiennya disusun dalam kolom, lalu kolom dikurangkan dari kolom lain. Cara yang sama sekarang disebut eliminasi Gauss. Sumber: <a href=\"https://mathshistory.st-andrews.ac.uk/HistTopics/Nine_chapters/\">MacTutor, Universitas St Andrews</a>.</p>"
         },
         {
-          "type": "sim",
-          "src": "sim/spltv.html",
-          "title": "Langkah menyelesaikan SPLTV",
-          "height": 560,
-          "caption": "Tekan <b>Langkah berikutnya</b> satu per satu. Lalu tekan <b>Soal baru</b> dan coba selesaikan di kertas sebelum melihat langkahnya."
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Tiga huruf, dua huruf, satu huruf"
         },
         {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Selesaikan sistem \\(x + y + z = 4\\) ... (1), \\(2x - y + z = 8\\) ... (2), dan \\(x + 2y - z = -3\\) ... (3).</p>",
-          "steps": [
-            "Eliminasi z dari (1) dan (2): kurangkan, \\((x + y + z) - (2x - y + z) = 4 - 8\\), sehingga \\(-x + 2y = -4\\) ... (4).",
-            "Eliminasi z dari (1) dan (3): jumlahkan, \\(2x + 3y = 1\\) ... (5).",
-            "Kalikan (4) dengan 2 lalu jumlahkan dengan (5): \\(7y = -7\\), jadi \\(y = -1\\). Dari (4): \\(-x - 2 = -4\\), jadi \\(x = 2\\).",
-            "Dari (1): \\(z = 4 - 2 - (-1) = 3\\).",
-            "Periksa ke (2): \\(4 + 1 + 3 = 8\\). Benar."
-          ],
-          "answer": "(x, y, z) = (2, −1, 3)"
+          "type": "alur",
+          "title": "Eliminasi bertingkat",
+          "items": [
+            {
+              "html": "Beri nomor ketiga persamaannya"
+            },
+            {
+              "html": "Pilih huruf yang koefisiennya paling mudah"
+            },
+            {
+              "html": "<b>Hilangkan huruf itu dua kali</b>, dari dua pasangan berbeda"
+            },
+            {
+              "html": "Selesaikan dua persamaan yang tersisa"
+            },
+            {
+              "html": "Masukkan kembali, lalu periksa ke semua persamaan"
+            }
+          ]
         },
         {
-          "type": "callout",
-          "variant": "awas",
-          "title": "Kesalahan yang sering terjadi",
-          "html": "<ul><li>Mengeliminasi variabel yang berbeda pada dua pasangan persamaan, misalnya z dari pasangan pertama tetapi y dari pasangan kedua. Hasilnya tetap tiga variabel dan tidak bisa diselesaikan.</li><li>Salah tanda saat mengurangkan persamaan: \\(-(-z) = +z\\).</li><li>Lupa memeriksa jawaban ke ketiga persamaan awal.</li></ul>"
+          "type": "text",
+          "html": "<p>Huruf yang dihilangkan di kedua pasangan harus <b>sama</b>, dan ketiga persamaan harus terpakai.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Dari yang bisa dijumlahkan langsung",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Berpasangan",
+              "question": "<p>Diketahui \\(a + b = 14\\), \\(b + c = 17\\), dan \\(a + c = 15\\). Tentukan \\(a + b + c\\), lalu \\(c\\).</p>",
+              "steps": [
+                "<p>Jumlahkan ketiganya: \\(2a + 2b + 2c = 46\\).</p>",
+                "<p>Bagi dua: \\(a + b + c = 23\\).</p>",
+                "<p>Kurangi dengan \\(a + b = 14\\): \\(c = 23 - 14 = 9\\).</p>"
+              ]
+            },
+            {
+              "judul": "Hilangkan y",
+              "question": "<p>Selesaikan \\(x + y + z = 2\\) (1), \\(x - y + 2z = 7\\) (2), dan \\(2x + y - z = 3\\) (3).</p>",
+              "steps": [
+                "<p>Jumlahkan (1) dan (2): \\(2x + 3z =\\) [[9]].</p>",
+                "<p>Jumlahkan (2) dan (3): \\(3x + z =\\) [[10]].</p>",
+                "<p>Tiga kali persamaan kedua itu dikurangi yang pertama: \\(7x = 21\\), jadi \\(x =\\) [[3]].</p>",
+                "<p>\\(z = 10 - 3 \\times 3 =\\) [[1]].</p>",
+                "<p>Dari (1), \\(y = 2 - 3 - 1 =\\) [[-2]].</p>"
+              ]
+            },
+            {
+              "judul": "Satu langkah saja",
+              "question": "<p>Diketahui \\(x + y + z = 9\\), \\(x - y + z = 1\\), dan \\(2x + y - z = 5\\). Berapa nilai \\(y\\)?</p>",
+              "jawab": "4",
+              "keliru": [
+                {
+                  "jawab": "8",
+                  "html": "Itu nilai \\(2y\\). Masih harus dibagi 2."
+                },
+                {
+                  "jawab": "5",
+                  "html": "Kurangkan persamaan kedua dari yang pertama. Huruf apa yang tersisa?"
+                }
+              ],
+              "bahas": "Persamaan pertama dikurangi yang kedua: \\(2y = 8\\), jadi \\(y = 4\\). Penyelesaian lengkapnya \\((2, 4, 3)\\)."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Hurufnya muncul lagi"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Menghilangkan huruf yang berbeda",
+              "salah": "Dari (1) dan (2) hilangkan \\(z\\), dari (1) dan (3) hilangkan \\(y\\)",
+              "benar": "Hilangkan \\(z\\) dari kedua pasangan",
+              "html": "<p>Kalau hurufnya berbeda, hasilnya masih memuat tiga huruf.</p>"
+            },
+            {
+              "judul": "Ruas kanan lupa dikalikan",
+              "salah": "\\(2 \\times (x + 2y - z = 5)\\) menjadi \\(2x + 4y - 2z = 5\\)",
+              "benar": "Hasilnya \\(2x + 4y - 2z = 10\\)"
+            },
+            {
+              "judul": "Mengurangkan bilangan negatif",
+              "salah": "\\(3z\\) dikurangi \\(-2z\\) menjadi \\(z\\)",
+              "benar": "\\(3z - (-2z) = 5z\\)"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Jika \\(x + y = 8\\), \\(y + z = 11\\), dan \\(x + z = 9\\), nilai \\(y\\) adalah ....",
+          "question": "<p>Huruf \\(z\\) dihilangkan dari \\(2x + y - z = 3\\) dan \\(x - 3y + 2z = 1\\). Hasilnya&nbsp;…</p>",
           "options": {
-            "A": "4",
-            "B": "6",
-            "C": "14",
-            "D": "5"
+            "A": "\\(3x - 2y = 4\\)",
+            "B": "\\(5x - y = 4\\)",
+            "C": "\\(5x + 5y = 7\\)",
+            "D": "\\(5x - y = 7\\)"
           },
           "answer": "D",
-          "explanation": "Jumlahkan ketiganya: 2(x + y + z) = 28, jadi x + y + z = 14. Maka y = 14 − (x + z) = 14 − 9 = 5."
+          "hint": "Kalikan persamaan pertama dengan 2, termasuk ruas kanannya.",
+          "explanation": "\\(4x + 2y - 2z = 6\\) ditambah \\(x - 3y + 2z = 1\\) menjadi \\(5x - y = 7\\). Pilihan kedua lupa mengalikan ruas kanan."
         },
         {
           "type": "check",
-          "question": "Saat menyelesaikan SPLTV, Rudi mengeliminasi z dari pasangan (1) dan (2), tetapi mengeliminasi y dari pasangan (1) dan (3). Akibatnya ....",
+          "question": "<p>Diketahui \\(x + y = 11\\), \\(y + z = 8\\), dan \\(x + z = 9\\). Nilai \\(z\\) adalah&nbsp;…</p>",
           "options": {
-            "A": "Dua persamaan barunya masih memuat x, y, dan z, sehingga belum menjadi SPLDV",
-            "B": "Hasilnya tetap benar karena variabel apa pun boleh dieliminasi",
-            "C": "Sistemnya pasti tidak mempunyai penyelesaian",
-            "D": "Nilai z langsung diperoleh tanpa langkah lain"
+            "A": "5",
+            "B": "3",
+            "C": "6",
+            "D": "14"
+          },
+          "answer": "B",
+          "hint": "Cari jumlah ketiganya dulu.",
+          "explanation": "\\(x + y + z = 28 : 2 = 14\\), jadi \\(z = 14 - 11 = 3\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Penyelesaian sistem \\(x + y - z = 0\\), \\(x - y + z = 4\\), dan \\(2x + y + z = 10\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\((2, 2, 4)\\)",
+            "B": "\\((2, 4, 2)\\)",
+            "C": "\\((4, 2, 2)\\)",
+            "D": "\\((1, 3, 4)\\)"
           },
           "answer": "A",
-          "explanation": "Persamaan pertama hanya memuat x dan y, persamaan kedua hanya memuat x dan z. Bersama-sama keduanya masih memuat tiga variabel. Kedua pasangan harus menghilangkan variabel yang sama agar terbentuk SPLDV."
+          "hint": "Jumlahkan dua persamaan pertama.",
+          "explanation": "\\(2x = 4\\), jadi \\(x = 2\\). Yang tersisa \\(y - z = -2\\) dan \\(y + z = 6\\), sehingga \\(y = 2\\) dan \\(z = 4\\)."
         }
       ]
     },
     {
       "id": "metode-substitusi-dan-campuran-spltv",
-      "title": "Menyelesaikan SPLTV: Metode Substitusi dan Campuran yang Efisien",
-      "kind": "latihan",
-      "duration": "6 menit",
+      "title": "Substitusi dan Campuran",
+      "kind": "simulasi",
+      "duration": "12 menit",
+      "ringkas": "Kadang satu huruf sudah diceritakan oleh huruf lain. Mulai dari sana, dan hitungannya menjadi pendek.",
+      "pola": "matematika",
+      "sampul": "gambar/menara.webp",
+      "skrip": "sistem-linear",
+      "soal": [
+        [
+          1
+        ]
+      ],
       "blocks": [
         {
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Tiga menara dari 22 balok"
+        },
+        {
+          "type": "image",
+          "src": "gambar/menara.webp",
+          "alt": "Tiga menara balok berwarna merah, biru, dan kuning dengan tinggi berbeda",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Menara biru dua balok lebih tinggi daripada merah. Menara kuning dua kali setinggi merah. Seluruhnya terpakai 22 balok.</p>"
+        },
+        {
+          "type": "tebak",
+          "id": "merah",
+          "question": "<p>Tanpa menghitung satu per satu di gambar, kamu mulai dari menara mana?</p>",
+          "options": [
+            "Merah, karena dua menara lain diceritakan dari merah",
+            "Biru, karena di tengah",
+            "Kuning, karena paling tinggi"
+          ],
+          "benar": 0,
+          "terbukti": "Biru dan kuning bisa diganti dengan bentuk yang memuat merah saja.",
+          "meleset": "Merah. Biru dan kuning sama-sama diceritakan dari merah, jadi keduanya bisa diganti."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Satu menara mengatur semuanya"
+        },
+        {
+          "type": "alat",
+          "nama": "menara",
+          "title": "Ubah menara merah",
+          "misi": [
+            {
+              "k": "duadua",
+              "t": "Pakai tepat 22 balok"
+            },
+            {
+              "k": "tigapuluh",
+              "t": "Pakai tepat 30 balok"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Tiga huruf menyusut menjadi satu: \\(a + (a + 2) + 2a = 4a + 2\\).</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Yang sama boleh saling mengganti"
+        },
+        {
+          "type": "text",
+          "html": "<p>Kalau \\(b = a + 2\\), setiap \\(b\\) boleh diganti \\(a + 2\\) tanpa mengubah kebenaran persamaannya. Mengganti seperti ini disebut <b>substitusi</b>.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Kapan memakai yang mana"
+        },
+        {
+          "type": "text",
+          "html": "<table><thead><tr><th>Ciri sistemnya</th><th>Cara yang pendek</th></tr></thead><tbody><tr><td>Ada huruf yang sendirian, misalnya \\(y = 2x - 1\\)</td><td>Substitusi</td></tr><tr><td>Ada persamaan yang hanya memuat dua huruf</td><td>Substitusi, mulai dari yang pendek</td></tr><tr><td>Sebagian ruas kiri muncul di persamaan lain</td><td>Kurangkan langsung</td></tr><tr><td>Semua memuat tiga huruf dengan koefisien besar</td><td>Eliminasi</td></tr></tbody></table>\n<p>Mencampur keduanya boleh. Eliminasi untuk mengurangi huruf, lalu substitusi untuk menyelesaikan sisanya.</p>"
+        },
+        {
           "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Membagi Hadiah Lomba",
-          "html": "<p>Panitia lomba sering membagi hadiah dengan aturan seperti \"hadiah juara 2 dua kali hadiah juara 3\" atau \"hadiah juara 1 Rp4 juta lebih besar daripada juara 3\". Aturan seperti itu sudah berbentuk \"variabel = ...\", jadi lebih cepat disubstitusikan daripada dieliminasi. Cara yang sama dipakai untuk soal umur dan pembagian warisan.</p>"
+          "variant": "tips",
+          "title": "Selalu periksa",
+          "html": "<p>Masukkan hasilnya ke persamaan yang <b>belum</b> dipakai di langkah terakhir. Salah hitung akan langsung ketahuan.</p>"
         },
         {
-          "type": "text",
-          "html": "<p>Selain eliminasi, SPLTV dapat diselesaikan dengan <b>substitusi</b>: nyatakan satu variabel dari persamaan yang paling sederhana, lalu masukkan ke persamaan lain. Cara ini efektif jika ada persamaan yang hanya memuat dua variabel atau berkoefisien 1.</p>"
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Mulai dari yang paling pendek",
+          "utama": true
         },
         {
-          "type": "text",
-          "html": "<p>Dalam praktik, kedua cara sering digabung (<b>metode campuran</b>): eliminasi dipakai untuk menurunkan sistem menjadi SPLDV, lalu SPLDV diselesaikan dengan substitusi. Pilih cara yang membuat hitungan paling sedikit:</p><ul><li>ada persamaan berbentuk \\(y = 2x\\) atau \\(z = x + 4\\): langsung substitusi;</li><li>ada variabel berkoefisien 1 atau −1: isolasi variabel itu;</li><li>semua koefisien besar: eliminasi lebih rapi.</li></ul>"
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Berantai",
+              "question": "<p>Selesaikan \\(x + y + z = 10\\), \\(y = 2x\\), dan \\(z = y - 5\\).</p>",
+              "steps": [
+                "<p>Tulis semuanya dengan \\(x\\): \\(y = 2x\\) dan \\(z = 2x - 5\\).</p>",
+                "<p>Masukkan: \\(x + 2x + 2x - 5 = 10\\), jadi \\(5x = 15\\) dan \\(x = 3\\).</p>",
+                "<p>\\(y = 6\\) dan \\(z = 1\\). Periksa: \\(3 + 6 + 1 = 10\\).</p>"
+              ]
+            },
+            {
+              "judul": "Dua huruf dulu",
+              "question": "<p>Selesaikan \\(x + z = 5\\) (1), \\(2x - y + z = 4\\) (2), dan \\(x + 2y + z = 11\\) (3).</p>",
+              "steps": [
+                "<p>Ruas kiri (3) memuat \\(x + z\\), dan nilainya [[5]].</p>",
+                "<p>Jadi \\(2y + 5 = 11\\), dan \\(y =\\) [[3]].</p>",
+                "<p>Masukkan ke (2): \\(2x + z = 7\\). Kurangi dengan (1): \\(x =\\) [[2]].</p>",
+                "<p>\\(z =\\) [[3]].</p>"
+              ]
+            },
+            {
+              "judul": "Coba sendiri",
+              "question": "<p>Diketahui \\(x + y + z = 17\\), \\(y = x + 3\\), dan \\(z = 2x - 2\\). Berapa nilai \\(z\\)?</p>",
+              "jawab": "6",
+              "keliru": [
+                {
+                  "jawab": "4",
+                  "html": "Itu nilai \\(x\\). Masukkan ke \\(z = 2x - 2\\)."
+                },
+                {
+                  "jawab": "7",
+                  "html": "Itu nilai \\(y\\)."
+                }
+              ],
+              "bahas": "\\(x + x + 3 + 2x - 2 = 17\\), jadi \\(4x + 1 = 17\\) dan \\(x = 4\\). Maka \\(z = 2 \\times 4 - 2 = 6\\)."
+            }
+          ]
         },
         {
-          "type": "example",
-          "title": "Contoh soal 1",
-          "question": "<p>Hadiah lomba Rp12 juta dibagi untuk juara 1, 2, dan 3. Hadiah juara 2 dua kali hadiah juara 3, dan hadiah juara 1 Rp4 juta lebih besar daripada hadiah juara 3. Tentukan hadiah setiap juara.</p>",
-          "steps": [
-            "Misalkan hadiah juara 3 = x, juara 2 = y, juara 1 = z (juta rupiah).",
-            "Model: \\(x + y + z = 12\\), \\(y = 2x\\), \\(z = x + 4\\).",
-            "Substitusi: \\(x + 2x + (x + 4) = 12\\), sehingga \\(4x = 8\\) dan \\(x = 2\\).",
-            "\\(y = 4\\) dan \\(z = 6\\)."
-          ],
-          "answer": "Juara 1 Rp6 juta, juara 2 Rp4 juta, juara 3 Rp2 juta"
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Kurungnya hilang"
         },
         {
-          "type": "example",
-          "title": "Contoh soal 2",
-          "question": "<p>Selesaikan \\(x + y + z = 2\\) ... (1), \\(2x - y + z = -3\\) ... (2), dan \\(3x + 2y - z = 11\\) ... (3) dengan metode campuran.</p>",
-          "steps": [
-            "Eliminasi z: (1) − (2) memberi \\(-x + 2y = 5\\); (1) + (3) memberi \\(4x + 3y = 13\\).",
-            "Dari \\(-x + 2y = 5\\): \\(x = 2y - 5\\).",
-            "Substitusi: \\(4(2y - 5) + 3y = 13\\), sehingga \\(11y = 33\\) dan \\(y = 3\\). Lalu \\(x = 1\\).",
-            "Dari (1): \\(z = 2 - 1 - 3 = -2\\)."
-          ],
-          "answer": "(x, y, z) = (1, 3, −2)"
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Tanda minus di depan kurung",
+              "salah": "\\(x - y\\) dengan \\(y = 2x - 1\\) menjadi \\(x - 2x - 1\\)",
+              "benar": "Hasilnya \\(x - (2x - 1) = x - 2x + 1\\)"
+            },
+            {
+              "judul": "Kembali ke persamaan yang sama",
+              "salah": "Dari (1) didapat \\(x = 5 - z\\), lalu dimasukkan lagi ke (1)",
+              "benar": "Masukkan ke (2) atau (3)",
+              "html": "<p>Kalau dikembalikan ke asalnya, hasilnya hanya \\(5 = 5\\).</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Jumlah umur tiga bersaudara 36 tahun. Umur si sulung dua kali umur si bungsu, dan umur anak tengah 4 tahun lebih tua daripada si bungsu. Umur si sulung adalah ....",
+          "question": "<p>Penyelesaian sistem \\(x + y + z = 12\\), \\(y + z = 7\\), dan \\(x - y = 2\\) adalah&nbsp;…</p>",
           "options": {
-            "A": "8 tahun",
-            "B": "12 tahun",
-            "C": "16 tahun",
-            "D": "18 tahun"
+            "A": "\\((7, 5, 0)\\)",
+            "B": "\\((5, 4, 3)\\)",
+            "C": "\\((5, 3, 4)\\)",
+            "D": "\\((4, 3, 5)\\)"
           },
           "answer": "C",
-          "explanation": "Misalkan umur bungsu x. Sulung 2x, tengah x + 4. x + 2x + x + 4 = 36, jadi 4x = 32 dan x = 8. Umur sulung 2 × 8 = 16 tahun."
-        }
-      ]
-    },
-    {
-      "id": "kasus-khusus-spltv",
-      "title": "Menganalisis SPLTV Khusus: Solusi Tak Hingga Banyak dan Tanpa Solusi",
-      "kind": "latihan",
-      "duration": "6 menit",
-      "blocks": [
-        {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Keterangan yang Tidak Menambah Informasi",
-          "html": "<p>Tiga orang bercerita tentang belanjaan yang sama. Orang ketiga hanya menjumlahkan cerita dua orang pertama. Kedengarannya ada tiga keterangan, padahal informasi barunya hanya dua, sehingga harga tiap barang tidak bisa dipastikan. Sebaliknya, jika dua keterangan saling bertentangan, tidak ada harga yang cocok untuk semuanya. Dalam pengolahan data, kedua keadaan ini tanda bahwa datanya kurang atau ada yang salah catat.</p>"
-        },
-        {
-          "type": "text",
-          "html": "<p>Saat mengeliminasi, perhatikan persamaan yang muncul:</p><ul><li>muncul <b>\\(0 = 0\\)</b>: satu persamaan ternyata kombinasi persamaan lain. Sistem mempunyai <b>tak hingga banyak</b> penyelesaian, yang dinyatakan dengan parameter;</li><li>muncul <b>\\(0 = k\\) dengan \\(k \\ne 0\\)</b>: ada persamaan yang saling bertentangan. Sistem <b>tidak mempunyai</b> penyelesaian, dan himpunan penyelesaiannya kosong \\(\\varnothing\\).</li></ul><p>Tanda cepatnya: jika satu persamaan sama dengan kelipatan persamaan lain (ruas kiri dan kanan), ada tak hingga banyak penyelesaian; jika hanya ruas kirinya yang kelipatan sedangkan ruas kanannya tidak, tidak ada penyelesaian.</p>"
-        },
-        {
-          "type": "callout",
-          "variant": "definisi",
-          "title": "Definisi Konseptual: Sistem Konsisten dan Tidak Konsisten",
-          "html": "<p>Sistem disebut <b>konsisten</b> jika mempunyai paling sedikit satu penyelesaian (tunggal atau tak hingga banyak), dan <b>tidak konsisten</b> jika tidak mempunyai penyelesaian sama sekali.</p>"
-        },
-        {
-          "type": "example",
-          "title": "Contoh soal 1",
-          "question": "<p>Selesaikan \\(x + y + z = 6\\) ... (1), \\(2x + y - z = 3\\) ... (2), dan \\(3x + 2y = 9\\) ... (3).</p>",
-          "steps": [
-            "(1) + (2) menghilangkan z: \\(3x + 2y = 9\\). Hasil ini sama persis dengan (3).",
-            "Jika (3) dikurangi hasil itu, diperoleh \\(0 = 0\\). Jadi hanya ada dua persamaan yang bebas.",
-            "Ambil \\(z = t\\) sebagai parameter. Dari (1) dan (2): \\(x = 2t - 3\\) dan \\(y = 9 - 3t\\).",
-            "Misalnya \\(t = 2\\) memberi \\((1, 3, 2)\\), dan \\(t = 3\\) memberi \\((3, 0, 3)\\). Keduanya memenuhi sistem."
-          ],
-          "answer": "Tak hingga banyak penyelesaian: (2t − 3, 9 − 3t, t) untuk setiap bilangan real t"
-        },
-        {
-          "type": "example",
-          "title": "Contoh soal 2",
-          "question": "<p>Selesaikan \\(x + y + z = 4\\), \\(x - y + z = 2\\), dan \\(2x + 2y + 2z = 10\\).</p>",
-          "steps": [
-            "Persamaan ketiga dibagi 2: \\(x + y + z = 5\\).",
-            "Kurangkan dari persamaan pertama: \\(0 = -1\\). Pernyataan ini salah.",
-            "Tidak ada tripel yang jumlahnya sekaligus 4 dan 5."
-          ],
-          "answer": "Tidak ada penyelesaian (himpunan penyelesaiannya kosong)"
+          "hint": "Ruas kiri persamaan kedua ada di dalam persamaan pertama.",
+          "explanation": "\\(x = 12 - 7 = 5\\), lalu \\(y = 5 - 2 = 3\\), dan \\(z = 7 - 3 = 4\\)."
         },
         {
           "type": "check",
-          "question": "Sistem \\(x + y - z = 2\\), \\(3x + 3y - 3z = k\\), dan \\(x - y + z = 4\\) mempunyai tak hingga banyak penyelesaian jika k = ....",
+          "question": "<p>Langkah pertama yang paling pendek untuk \\(3x + 2y - z = 4\\), \\(x - 4z = 1\\), dan \\(2x + 5y + 3z = 7\\) adalah&nbsp;…</p>",
           "options": {
-            "A": "2",
-            "B": "4",
-            "C": "6",
-            "D": "12"
+            "A": "menulis \\(x = 1 + 4z\\)",
+            "B": "menulis \\(y = \\frac{4 - 3x + z}{2}\\)",
+            "C": "menulis \\(z = \\frac{7 - 2x - 5y}{3}\\)",
+            "D": "mengalikan persamaan pertama dengan 5"
           },
-          "answer": "C",
-          "explanation": "Ruas kiri persamaan kedua adalah 3 kali ruas kiri persamaan pertama. Jika k = 3 × 2 = 6, persamaan kedua tidak memberi informasi baru (muncul 0 = 0), sehingga penyelesaiannya tak hingga banyak. Untuk k ≠ 6 sistem tidak konsisten."
+          "answer": "A",
+          "hint": "Cari huruf yang koefisiennya 1 di persamaan terpendek.",
+          "explanation": "Persamaan kedua hanya memuat dua huruf, dan koefisien \\(x\\)-nya 1. Tidak ada pecahan yang muncul."
+        },
+        {
+          "type": "check",
+          "question": "<p>Umur Budi 3 tahun lebih tua daripada Adi, dan umur Citra dua kali umur Adi. Jumlah umur mereka 31 tahun. Umur Citra adalah&nbsp;…</p>",
+          "options": {
+            "A": "7 tahun",
+            "B": "10 tahun",
+            "C": "12 tahun",
+            "D": "14 tahun"
+          },
+          "answer": "D",
+          "hint": "Tulis semuanya dengan umur Adi.",
+          "explanation": "\\(a + (a + 3) + 2a = 31\\), jadi \\(4a = 28\\) dan \\(a = 7\\). Umur Citra \\(2 \\times 7 = 14\\) tahun."
         }
       ]
     },
     {
       "id": "pemodelan-matematis-spltv",
-      "title": "Pemodelan Soal Cerita SPLTV dalam Masalah Nyata",
-      "kind": "latihan",
-      "duration": "6 menit",
+      "title": "Tiga Harga dari Tiga Struk",
+      "kind": "simulasi",
+      "duration": "13 menit",
+      "ringkas": "Struknya hanya menulis jumlah akhir. Dengan tiga struk, harga setiap barangnya bisa ditemukan.",
+      "pola": "matematika",
+      "sampul": "gambar/warung.webp",
+      "skrip": "sistem-linear",
+      "soal": [
+        [
+          7,
+          12,
+          15,
+          19,
+          20
+        ]
+      ],
       "blocks": [
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Merencanakan Lahan Tanam",
-          "html": "<p>Penyuluh pertanian membantu petani membagi lahan untuk beberapa tanaman sekaligus: luas total tetap, ada kebutuhan pasar, ada aturan rotasi tanaman. Setiap aturan itu ditulis sebagai satu persamaan. Setelah semua aturan tertulis, pembagian lahannya tinggal dihitung.</p>"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Harga yang tidak ditulis"
         },
         {
-          "type": "callout",
-          "variant": "tips",
-          "title": "Memodelkan soal cerita",
-          "html": "<ol><li>Tentukan tiga besaran yang dicari dan beri nama variabel (sertakan satuannya).</li><li>Terjemahkan setiap informasi menjadi satu persamaan.</li><li>Selesaikan, lalu jawab pertanyaan dalam kalimat dan periksa kewajarannya.</li></ol>"
+          "type": "image",
+          "src": "gambar/warung.webp",
+          "alt": "Bakso, es teh, dan kerupuk di meja warung, dengan tiga lembar struk di depannya",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
         },
         {
           "type": "text",
-          "html": "<p>Bagian tersulit soal cerita biasanya menerjemahkan kalimat. Beberapa pola yang sering muncul:</p><ul><li>\"jumlah ... adalah 10\": \\(x + y + z = 10\\);</li><li>\"x lebih 2 daripada y\": \\(x - y = 2\\);</li><li>\"y dua kali z\": \\(y = 2z\\), bukan \\(2y = z\\);</li><li>\"harga 2 kopi dan 1 teh Rp38.000\": \\(2k + t = 38.000\\), atau tulis dalam ribuan rupiah agar angkanya kecil.</li></ul><p>Setelah mendapat jawaban, periksa apakah masuk akal: harga dan banyak barang tidak boleh negatif, banyak orang harus bilangan cacah.</p>"
+          "html": "<p>Kamu ingin tahu harga semangkuk bakso, segelas es teh, dan sebuah kerupuk. Di struk hanya ada jumlah akhirnya.</p>"
         },
         {
-          "type": "example",
-          "title": "Contoh soal 1",
-          "question": "<p>Pak Hasan menanam padi, jagung, dan kedelai di lahan seluas 10 hektare. Lahan padi 2 hektare lebih luas daripada lahan jagung, dan lahan kedelai 1 hektare lebih sempit daripada lahan jagung. Berapa luas lahan setiap tanaman?</p>",
-          "steps": [
-            "Misalkan luas lahan padi x, jagung y, kedelai z (hektare).",
-            "Model: \\(x + y + z = 10\\), \\(x = y + 2\\), \\(z = y - 1\\).",
-            "Substitusi: \\((y + 2) + y + (y - 1) = 10\\), sehingga \\(3y = 9\\) dan \\(y = 3\\).",
-            "\\(x = 5\\) dan \\(z = 2\\). Periksa: \\(5 + 3 + 2 = 10\\)."
+          "type": "tebak",
+          "id": "berapa-struk",
+          "question": "<p>Berapa struk berbeda yang paling sedikit dibutuhkan?</p>",
+          "options": [
+            "Satu",
+            "Dua",
+            "Tiga"
           ],
-          "answer": "Padi 5 ha, jagung 3 ha, kedelai 2 ha"
+          "benar": 2,
+          "terbukti": "Ada tiga harga yang belum diketahui, jadi butuh tiga keterangan.",
+          "meleset": "Tiga. Ada tiga harga yang belum diketahui, jadi butuh tiga keterangan yang tidak saling mengulang."
         },
         {
-          "type": "example",
-          "title": "Contoh soal 2",
-          "question": "<p>Di sebuah kafe, Dewi membayar Rp50.000 untuk 2 kopi, 1 teh, dan 1 roti. Fajar membayar Rp55.000 untuk 1 kopi, 2 teh, dan 2 roti. Gita membayar Rp59.000 untuk 1 kopi, 1 teh, dan 3 roti. Tentukan harga setiap menu.</p>",
-          "steps": [
-            "Dalam ribuan rupiah, misalkan harga kopi k, teh t, roti r.",
-            "Model: \\(2k + t + r = 50\\) ... (1), \\(k + 2t + 2r = 55\\) ... (2), \\(k + t + 3r = 59\\) ... (3).",
-            "(2) − (3): \\(t - r = -4\\), jadi \\(t = r - 4\\).",
-            "2 × (3) − (1): \\(t + 5r = 68\\). Substitusi: \\((r - 4) + 5r = 68\\), sehingga \\(r = 12\\) dan \\(t = 8\\).",
-            "Dari (3): \\(k = 59 - 8 - 36 = 15\\)."
-          ],
-          "answer": "Kopi Rp15.000, teh Rp8.000, roti Rp12.000"
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Tebak harganya"
+        },
+        {
+          "type": "alat",
+          "nama": "struk",
+          "title": "Cocokkan dengan struknya",
+          "misi": [
+            {
+              "k": "satu",
+              "t": "Cocokkan satu struk"
+            },
+            {
+              "k": "semua",
+              "t": "Cocokkan ketiga struknya"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Mencocokkan satu struk mudah, dan caranya banyak. Mencocokkan ketiganya hanya bisa dengan satu susunan harga.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Satu struk, satu persamaan"
+        },
+        {
+          "type": "text",
+          "html": "<p>Misalkan harga bakso \\(x\\), es teh \\(y\\), dan kerupuk \\(z\\) (dalam ribu rupiah). Struk pertama berbunyi \\(2x + 2y + z = 40\\). Banyak barang menjadi koefisien, dan jumlah bayarnya menjadi ruas kanan.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Dari cerita ke persamaan"
+        },
+        {
+          "type": "alur",
+          "title": "Menyusun modelnya",
+          "items": [
+            {
+              "html": "Tulis arti setiap huruf, lengkap dengan satuannya"
+            },
+            {
+              "html": "Ubah setiap keterangan menjadi satu persamaan"
+            },
+            {
+              "html": "<b>Sederhanakan</b> kalau semua sukunya habis dibagi bilangan yang sama"
+            },
+            {
+              "html": "Selesaikan, lalu jawab yang ditanyakan"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<table><thead><tr><th>Kalimatnya</th><th>Persamaannya</th></tr></thead><tbody><tr><td>Jumlah tiga bilangan 30</td><td>\\(a + b + c = 30\\)</td></tr><tr><td>\\(a\\) lebih besar 5 daripada \\(c\\)</td><td>\\(a = c + 5\\)</td></tr><tr><td>\\(a\\) dua kali \\(b\\)</td><td>\\(a = 2b\\)</td></tr><tr><td>\\(a\\) ditambah tiga kali \\(b\\) sama dengan 24</td><td>\\(a + 3b = 24\\)</td></tr></tbody></table>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Cari jalan pintasnya",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Paket yang mirip",
+              "question": "<p>Harga dalam ribu rupiah: 2 roti, 1 telur, 1 susu 22. Lalu 1 roti, 2 telur, 1 susu 18. Lalu 1 roti, 1 telur, 2 susu 20. Berapa harga satu roti?</p>",
+              "steps": [
+                "<p>\\(2r + t + s = 22\\), \\(r + 2t + s = 18\\), dan \\(r + t + 2s = 20\\).</p>",
+                "<p>Jumlahkan ketiganya: \\(4r + 4t + 4s = 60\\), jadi \\(r + t + s = 15\\).</p>",
+                "<p>Kurangkan dari persamaan pertama: \\(r = 22 - 15 = 7\\). Harganya Rp7.000.</p>"
+              ]
+            },
+            {
+              "judul": "Angka yang besar",
+              "question": "<p>Penjualan tiket (ribu rupiah): \\(10x + 20y + 20z = 1000\\), \\(5x + 10y + 20z = 650\\), dan \\(4x + 3y + 2z = 210\\).</p>",
+              "steps": [
+                "<p>Bagi yang pertama dengan 10: \\(x + 2y + 2z =\\) [[100]].</p>",
+                "<p>Bagi yang kedua dengan 5: \\(x + 2y + 4z =\\) [[130]].</p>",
+                "<p>Kurangkan keduanya: \\(2z = 30\\), jadi \\(z =\\) [[15]].</p>",
+                "<p>Tersisa \\(x + 2y = 70\\) dan \\(4x + 3y = 180\\), jadi \\(y =\\) [[20]] dan \\(x =\\) [[30]].</p>"
+              ]
+            },
+            {
+              "judul": "Tiga bilangan",
+              "question": "<p>Jumlah tiga bilangan 30. Bilangan pertama dua kali bilangan kedua. Jumlah bilangan pertama dan kedua 6 lebih besar daripada bilangan ketiga. Berapa bilangan kedua?</p>",
+              "jawab": "6",
+              "keliru": [
+                {
+                  "jawab": "12",
+                  "html": "Itu bilangan pertama dan juga bilangan ketiga."
+                },
+                {
+                  "jawab": "18",
+                  "html": "Itu jumlah bilangan pertama dan kedua."
+                }
+              ],
+              "bahas": "\\(a + b = c + 6\\) dan \\(a + b + c = 30\\), jadi \\(2c + 6 = 30\\) dan \\(c = 12\\). Lalu \\(3b = 18\\), jadi \\(b = 6\\)."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Salah menerjemahkan"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Hurufnya dikira barangnya",
+              "salah": "\\(x\\) adalah bakso",
+              "benar": "\\(x\\) adalah harga semangkuk bakso, dalam ribu rupiah"
+            },
+            {
+              "judul": "Menyederhanakan sebagian",
+              "salah": "\\(10x + 20y + 20z = 1000\\) menjadi \\(x + 2y + 2z = 1000\\)",
+              "benar": "Hasilnya \\(x + 2y + 2z = 100\\)",
+              "html": "<p>Ruas kanannya juga harus dibagi.</p>"
+            },
+            {
+              "judul": "Tertukar siapa yang lebih besar",
+              "salah": "\\(a\\) lebih besar 5 daripada \\(c\\), jadi \\(a + 5 = c\\)",
+              "benar": "\\(a = c + 5\\)"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Celengan berisi 20 keping uang logam Rp200, Rp500, dan Rp1.000 dengan nilai total Rp9.600. Banyak keping Rp500 dua kali banyak keping Rp1.000. Banyak keping Rp1.000 adalah ....",
+          "question": "<p>Penjualan 5 tiket dewasa, 15 remaja, dan 10 anak menghasilkan Rp450.000. Dengan harga \\(x\\), \\(y\\), dan \\(z\\) ribu rupiah, persamaan sederhananya&nbsp;…</p>",
           "options": {
-            "A": "8",
-            "B": "4",
-            "C": "6",
-            "D": "5"
+            "A": "\\(x + 3y + 2z = 450\\)",
+            "B": "\\(x + 3y + 2z = 90\\)",
+            "C": "\\(5x + 3y + 2z = 90\\)",
+            "D": "\\(x + 15y + 10z = 90\\)"
           },
           "answer": "B",
-          "explanation": "Misalkan a, b, c banyak keping Rp200, Rp500, Rp1.000. a + b + c = 20, 200a + 500b + 1.000c = 9.600, b = 2c. Substitusi: a + 3c = 20 dan 200a + 2.000c = 9.600 (atau a + 10c = 48). Kurangkan: 7c = 28, jadi c = 4 (lalu b = 8, a = 8)."
+          "hint": "Semua suku habis dibagi 5.",
+          "explanation": "\\(5x + 15y + 10z = 450\\) dibagi 5 menjadi \\(x + 3y + 2z = 90\\). Pilihan pertama lupa membagi ruas kanan."
+        },
+        {
+          "type": "check",
+          "question": "<p>Harga 1 pulpen, 1 buku, dan 1 penggaris Rp10.000. Harga 1 pulpen dan 2 penggaris Rp7.000. Harga 3 pulpen dan 1 buku Rp14.000. Harga satu buku adalah&nbsp;…</p>",
+          "options": {
+            "A": "Rp2.000",
+            "B": "Rp3.000",
+            "C": "Rp4.000",
+            "D": "Rp5.000"
+          },
+          "answer": "D",
+          "hint": "Dari yang ketiga, \\(b = 14 - 3p\\). Masukkan ke yang pertama.",
+          "explanation": "\\(p + 14 - 3p + g = 10\\) memberi \\(g = 2p - 4\\). Lalu \\(p + 2(2p - 4) = 7\\), jadi \\(p = 3\\), \\(g = 2\\), dan \\(b = 5\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>\"Bilangan pertama 4 lebih kecil daripada dua kali bilangan kedua\" ditulis&nbsp;…</p>",
+          "options": {
+            "A": "\\(a = 4 - 2b\\)",
+            "B": "\\(a - 4 = 2b\\)",
+            "C": "\\(a = 2b - 4\\)",
+            "D": "\\(2a = b - 4\\)"
+          },
+          "answer": "C",
+          "hint": "Coba dengan \\(b = 10\\). Berapa seharusnya \\(a\\)?",
+          "explanation": "Kalau \\(b = 10\\), dua kalinya 20, dan 4 lebih kecil berarti 16. Hanya \\(a = 2b - 4\\) yang menghasilkan 16."
         }
       ]
     },
     {
       "id": "pertidaksamaan-linear-dua-variabel",
-      "title": "Pertidaksamaan Linear Dua Variabel (PtLDV): Garis Pembatas dan Uji Titik Selidik",
-      "kind": "latihan",
-      "duration": "5 menit",
+      "title": "Separuh Bidang",
+      "kind": "simulasi",
+      "duration": "14 menit",
+      "ringkas": "Uang jajanmu terbatas, tetapi pilihannya banyak. Semua pilihan yang cukup ternyata berkumpul di satu sisi garis.",
+      "pola": "matematika",
+      "sampul": "gambar/donat-susu.webp",
+      "skrip": "sistem-linear",
+      "soal": [
+        [
+          2,
+          3,
+          4,
+          6
+        ]
+      ],
       "blocks": [
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Anggaran Jajan",
-          "html": "<p>Kamu punya Rp50.000 untuk membeli nasi bungkus seharga Rp10.000 dan minuman seharga Rp5.000. Jika x bungkus nasi dan y minuman, syaratnya \\(10.000x + 5.000y \\le 50.000\\). Uangnya tidak harus habis, jadi pilihannya banyak: (3, 2), (5, 0), (2, 6), dan seterusnya. Kumpulan semua pilihan itu membentuk sebuah daerah, bukan satu titik.</p>"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Uang Rp24.000 di kantin"
+        },
+        {
+          "type": "image",
+          "src": "gambar/donat-susu.webp",
+          "alt": "Donat dan susu kotak di meja kantin, dengan beberapa lembar uang mainan",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
         },
         {
           "type": "text",
-          "html": "<p><b>Pertidaksamaan linear dua variabel</b> berbentuk ax + by ≤ c (atau &lt;, ≥, &gt;). Penyelesaiannya bukan satu titik, melainkan <b>setengah bidang</b>: semua titik di satu sisi garis ax + by = c.</p>"
+          "html": "<p>Satu donat Rp4.000 dan satu susu Rp3.000. Uangmu Rp24.000, dan boleh bersisa.</p>"
         },
         {
-          "type": "callout",
-          "variant": "definisi",
-          "title": "Definisi Konseptual: Daerah Penyelesaian",
-          "html": "<p><b>Daerah penyelesaian</b> pertidaksamaan linear dua variabel adalah himpunan semua titik \\((x, y)\\) yang memenuhi pertidaksamaan itu. Garis \\(ax + by = c\\) membagi bidang menjadi dua; daerah penyelesaiannya salah satu sisi, dengan atau tanpa garisnya.</p>"
+          "type": "tebak",
+          "id": "cukup",
+          "question": "<p>Mana yang <b>tidak</b> cukup dibeli?</p>",
+          "options": [
+            "3 donat dan 4 susu",
+            "5 donat dan 2 susu",
+            "2 donat dan 5 susu"
+          ],
+          "benar": 1,
+          "terbukti": "Lima donat dan dua susu Rp26.000.",
+          "meleset": "Yang tidak cukup 5 donat dan 2 susu, yaitu Rp26.000. Dua pilihan lain Rp24.000 dan Rp23.000."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Tandai yang cukup dan yang tidak"
+        },
+        {
+          "type": "alat",
+          "nama": "jajan",
+          "title": "Belanja di kantin",
+          "caption": "<p>Hijau berarti cukup, merah berarti kurang.</p>",
+          "misi": [
+            {
+              "k": "habis",
+              "t": "Tandai satu pilihan yang menghabiskan uangnya"
+            },
+            {
+              "k": "kurang",
+              "t": "Tandai satu pilihan yang uangnya kurang"
+            },
+            {
+              "k": "lima",
+              "t": "Tandai lima pilihan yang cukup"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Titik yang menghabiskan uang berbaris di satu garis. Titik hijau lainnya ada di satu sisi.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Garis sebagai batas"
+        },
+        {
+          "type": "text",
+          "html": "<p>Di garis \\(4x + 3y = 24\\), uangnya tepat habis. Ke satu sisi belanjanya makin murah, ke sisi lain makin mahal. Jadi hanya satu sisi yang memenuhi.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Gambar, uji, arsir"
+        },
+        {
+          "type": "alur",
+          "title": "Menggambar daerah penyelesaian",
+          "items": [
+            {
+              "html": "Ganti tandanya dengan =, lalu cari titik potong kedua sumbu"
+            },
+            {
+              "html": "Gambar garisnya"
+            },
+            {
+              "html": "Uji satu titik di luar garis, paling mudah (0, 0)",
+              "penting": true
+            }
+          ],
+          "cabang": [
+            "Hasilnya benar: arsir sisi yang memuat titik itu",
+            "Hasilnya salah: arsir sisi seberangnya"
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Tanda \\(\\leq\\) dan \\(\\geq\\) digambar dengan garis utuh, karena titik di garis ikut memenuhi. Tanda \\(&lt;\\) dan \\(&gt;\\) digambar dengan garis putus-putus.</p>\n<p>Titik potong sumbu \\(x\\) dicari dengan \\(y = 0\\), dan titik potong sumbu \\(y\\) dengan \\(x = 0\\).</p>"
         },
         {
           "type": "callout",
           "variant": "tips",
-          "title": "Menggambar daerah penyelesaian",
-          "html": "<ol><li>Gambar garis batasnya (ganti tanda pertidaksamaan dengan =).</li><li>Uji satu titik yang tidak terletak pada garis, biasanya (0, 0). Jika memenuhi, daerah yang memuat titik itu termasuk penyelesaian.</li><li>Garis penuh untuk ≤, ≥; garis putus-putus untuk &lt;, &gt;.</li></ol>"
+          "title": "Kalau y sudah sendirian",
+          "html": "<p>\\(y \\geq mx + c\\) berarti daerah <b>di atas</b> garis, dan \\(y \\leq mx + c\\) daerah <b>di bawah</b> garis.</p>"
         },
         {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Gambarkan daerah penyelesaian \\(x - 2y > 4\\).</p>",
-          "steps": [
-            "Garis batas \\(x - 2y = 4\\) memotong sumbu x di (4, 0) dan sumbu y di (0, −2). Karena tandanya \\(>\\), garis digambar putus-putus.",
-            "Uji (0, 0): \\(0 - 0 > 4\\) salah. Jadi (0, 0) tidak termasuk penyelesaian.",
-            "Arsir sisi garis yang tidak memuat (0, 0), yaitu daerah di kanan bawah garis. Periksa dengan (6, 0): \\(6 > 4\\) benar."
-          ],
-          "answer": "Daerah di kanan bawah garis putus-putus x − 2y = 4, tidak termasuk garisnya"
+          "type": "alat",
+          "nama": "garis-batas",
+          "title": "Atas atau bawah",
+          "misi": [
+            {
+              "k": "bawah",
+              "t": "Arsir daerah di bawah \\(y = -x + 3\\), termasuk garisnya"
+            },
+            {
+              "k": "atas",
+              "t": "Arsir daerah di atas \\(y = x - 2\\), tanpa garisnya"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Titik potong, lalu uji",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Memuat titik asal",
+              "question": "<p>Gambarkan \\(5x + 2y \\leq 20\\).</p>",
+              "steps": [
+                "<p>Untuk \\(y = 0\\): \\(5x = 20\\), jadi titiknya \\((4, 0)\\).</p>",
+                "<p>Untuk \\(x = 0\\): \\(2y = 20\\), jadi titiknya \\((0, 10)\\). Garisnya utuh.</p>",
+                "<p>Uji \\((0, 0)\\): \\(0 \\leq 20\\) benar, jadi arsir sisi yang memuat \\((0, 0)\\).</p>"
+              ]
+            },
+            {
+              "judul": "Tidak memuat titik asal",
+              "question": "<p>Gambarkan \\(3x - 4y \\geq 12\\).</p>",
+              "steps": [
+                "<p>Garisnya memotong sumbu \\(x\\) di \\(x =\\) [[4]].</p>",
+                "<p>Garisnya memotong sumbu \\(y\\) di \\(y =\\) [[-3]].</p>",
+                "<p>Uji \\((0, 0)\\): \\(0 \\geq 12\\) [[salah|tidak benar]].</p>",
+                "<p>Jadi yang diarsir sisi yang [[tidak]] memuat \\((0, 0)\\).</p>"
+              ]
+            },
+            {
+              "judul": "Bilangan bulat terbesar",
+              "question": "<p>Titik \\((3, y)\\) memenuhi \\(2x + 5y \\leq 31\\). Berapa nilai bulat \\(y\\) yang terbesar?</p>",
+              "jawab": "5",
+              "keliru": [
+                {
+                  "jawab": "6",
+                  "html": "\\(2 \\times 3 + 5 \\times 6 = 36\\), sudah lewat 31."
+                },
+                {
+                  "jawab": "25",
+                  "html": "Itu nilai \\(5y\\). Bagi dengan 5."
+                }
+              ],
+              "bahas": "\\(6 + 5y \\leq 31\\), jadi \\(5y \\leq 25\\) dan \\(y \\leq 5\\)."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Sisi yang terbalik"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Kurang dari dikira selalu di bawah",
+              "salah": "Tanda \"kurang dari\" pasti berarti daerah di bawah garis",
+              "benar": "Sendirikan \\(y\\) dulu, atau uji satu titik",
+              "html": "<p>Contohnya \\(x - y \\leq 2\\) sama dengan \\(y \\geq x - 2\\), jadi daerahnya di atas garis.</p>"
+            },
+            {
+              "judul": "Membagi dengan bilangan negatif",
+              "salah": "Setelah dibagi bilangan negatif, tandanya tetap",
+              "benar": "\\(-2y \\leq 6\\), jadi \\(y \\geq -3\\)",
+              "html": "<p>Tandanya berbalik kalau kedua ruas dibagi bilangan negatif.</p>"
+            },
+            {
+              "judul": "Menguji titik yang ada di garis",
+              "salah": "Menguji \\(2x - y \\leq 0\\) dengan \\((0, 0)\\)",
+              "benar": "Pakai titik lain, misalnya \\((1, 0)\\)"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Titik berikut yang memenuhi pertidaksamaan \\(3x + 5y \\le 15\\) adalah ....",
+          "question": "<p>Titik yang memenuhi \\(3x - 2y &gt; 6\\) adalah&nbsp;…</p>",
           "options": {
-            "A": "(2, 2)",
-            "B": "(0, 4)",
-            "C": "(5, 1)",
-            "D": "(3, 1)"
+            "A": "\\((4, 1)\\)",
+            "B": "\\((2, 0)\\)",
+            "C": "\\((0, -2)\\)",
+            "D": "\\((3, 2)\\)"
+          },
+          "answer": "A",
+          "hint": "Hitung ruas kirinya untuk setiap titik.",
+          "explanation": "\\(12 - 2 = 10\\), lebih dari 6. Titik \\((2, 0)\\) menghasilkan tepat 6, jadi berada di garis dan tidak termasuk."
+        },
+        {
+          "type": "check",
+          "question": "<p>Garis batas \\(4x - 5y \\leq 20\\) memotong sumbu \\(y\\) di&nbsp;…</p>",
+          "options": {
+            "A": "\\((5, 0)\\)",
+            "B": "\\((0, -4)\\)",
+            "C": "\\((0, 4)\\)",
+            "D": "\\((-4, 0)\\)"
+          },
+          "answer": "B",
+          "hint": "Di sumbu \\(y\\), nilai \\(x\\) adalah 0.",
+          "explanation": "\\(-5y = 20\\), jadi \\(y = -4\\). Titik \\((5, 0)\\) adalah titik potong sumbu \\(x\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Daerah di bawah garis putus-putus \\(y = 3x - 2\\) ditulis&nbsp;…</p>",
+          "options": {
+            "A": "\\(y \\leq 3x - 2\\)",
+            "B": "\\(y &gt; 3x - 2\\)",
+            "C": "\\(x &lt; 3y - 2\\)",
+            "D": "\\(y &lt; 3x - 2\\)"
           },
           "answer": "D",
-          "explanation": "(3, 1): 9 + 5 = 14 ≤ 15, benar. (2, 2) memberi 16, (0, 4) memberi 20, dan (5, 1) memberi 20; semuanya lebih dari 15."
-        },
-        {
-          "type": "check",
-          "question": "Pertidaksamaan yang daerah penyelesaiannya <b>tidak</b> memuat titik (0, 0) adalah ....",
-          "options": {
-            "A": "\\(x + y \\le 3\\)",
-            "B": "\\(3x + y < 6\\)",
-            "C": "\\(2x - y \\ge 4\\)",
-            "D": "\\(x - 4y \\le 8\\)"
-          },
-          "answer": "C",
-          "explanation": "Substitusi (0, 0): pada 2x − y ≥ 4 diperoleh 0 ≥ 4, salah. Pada tiga pertidaksamaan lain hasilnya benar (0 ≤ 3, 0 < 6, 0 ≤ 8)."
+          "hint": "Garis putus-putus berarti titik di garis tidak ikut.",
+          "explanation": "Di bawah garis, nilai \\(y\\) lebih kecil. Garisnya tidak ikut, jadi tandanya \\(&lt;\\), bukan \\(\\leq\\)."
         }
       ]
     },
     {
       "id": "sistem-pertidaksamaan-linear-sptldv",
-      "title": "Sistem Pertidaksamaan Linear Dua Variabel (SPtLDV): Irisan Daerah Bersih",
+      "title": "Memenuhi Semuanya",
       "kind": "simulasi",
-      "duration": "7 menit",
+      "duration": "14 menit",
+      "ringkas": "Feri punya dua batas sekaligus. Rencana yang boleh berangkat hanya yang berada di irisan kedua daerahnya.",
+      "pola": "matematika",
+      "sampul": "gambar/feri.webp",
+      "skrip": "sistem-linear",
+      "soal": [
+        [
+          9,
+          14,
+          16
+        ]
+      ],
       "blocks": [
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Menu yang Memenuhi Semua Syarat",
-          "html": "<p>Ahli gizi menyusun menu dengan beberapa syarat sekaligus: kalori tidak boleh lebih dari batas, protein harus cukup, porsi tidak boleh negatif. Setiap syarat adalah satu pertidaksamaan. Menu yang boleh dipilih hanya yang memenuhi semuanya, yaitu irisan dari semua daerah.</p>"
-        },
-        {
-          "type": "text",
-          "html": "<p><b>Sistem pertidaksamaan linear dua variabel</b> (SPtLDV) terdiri atas dua atau lebih pertidaksamaan linear. Daerah penyelesaiannya adalah <b>irisan</b> daerah penyelesaian setiap pertidaksamaan. Langkahnya:</p><ol><li>Gambar setiap garis batas.</li><li>Tentukan sisi yang memenuhi setiap pertidaksamaan dengan uji titik.</li><li>Arsir bagian yang memenuhi semua pertidaksamaan. Syarat \\(x \\ge 0\\) dan \\(y \\ge 0\\) membatasi daerah di kuadran I.</li><li>Tentukan <b>titik pojok</b>: titik potong garis dengan sumbu dan titik potong antargaris.</li></ol>"
-        },
-        {
-          "type": "sim",
-          "src": "sim/daerah-penyelesaian.html",
-          "title": "Daerah penyelesaian",
-          "height": 500,
-          "caption": "Ubah koefisien dan tanda pertidaksamaan. Geser titik uji T ke dalam dan ke luar daerah biru. Coba tambahkan pertidaksamaan ketiga."
-        },
-        {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Tentukan daerah penyelesaian dan titik pojok sistem \\(x + y \\le 6\\), \\(x + 2y \\le 8\\), \\(x \\ge 0\\), \\(y \\ge 0\\).</p>",
-          "steps": [
-            "Garis \\(x + y = 6\\) melalui (6, 0) dan (0, 6). Uji (0, 0): \\(0 \\le 6\\) benar, arsir sisi yang memuat (0, 0).",
-            "Garis \\(x + 2y = 8\\) melalui (8, 0) dan (0, 4). Uji (0, 0): \\(0 \\le 8\\) benar, arsir sisi yang memuat (0, 0).",
-            "Irisan di kuadran I berbentuk segi empat. Titik potong kedua garis: kurangkan, \\(y = 2\\), lalu \\(x = 4\\).",
-            "Titik pojok: (0, 0), (6, 0), (4, 2), dan (0, 4). Perhatikan bahwa (8, 0) dan (0, 6) bukan titik pojok karena tidak memenuhi pertidaksamaan yang lain."
-          ],
-          "answer": "Segi empat dengan titik pojok (0, 0), (6, 0), (4, 2), (0, 4)"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Berapa mobil yang boleh naik?"
         },
         {
           "type": "image",
-          "src": "gambar/daerah-kerajinan.svg",
-          "width": 420,
-          "alt": "Daerah penyelesaian x + y ≤ 6, x + 2y ≤ 8, x ≥ 0, y ≥ 0 berbentuk segi empat dengan titik pojok (0, 0), (6, 0), (4, 2), dan (0, 4)",
-          "caption": "Daerah penyelesaian x + y ≤ 6, x + 2y ≤ 8, x ≥ 0, y ≥ 0."
+          "src": "gambar/feri.webp",
+          "alt": "Feri kecil di laut membawa tiga mobil dan enam motor",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Dek feri ini terdiri atas 15 petak. Satu mobil memakai 3 petak, satu motor 1 petak. Awaknya hanya sanggup mengikat 9 kendaraan.</p>"
+        },
+        {
+          "type": "tebak",
+          "id": "naik",
+          "question": "<p>Mana yang boleh berangkat?</p>",
+          "options": [
+            "5 mobil dan 2 motor",
+            "2 mobil dan 8 motor",
+            "3 mobil dan 6 motor"
+          ],
+          "benar": 2,
+          "terbukti": "Petaknya \\(9 + 6 = 15\\), dan kendaraannya 9. Dua-duanya pas.",
+          "meleset": "3 mobil dan 6 motor. Pilihan pertama butuh 17 petak, dan pilihan kedua berisi 10 kendaraan."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Dua batas, satu daerah"
+        },
+        {
+          "type": "alat",
+          "nama": "feri",
+          "title": "Atur muatannya",
+          "caption": "<p>Titik hijau berarti kedua batasnya terpenuhi.</p>",
+          "misi": [
+            {
+              "k": "penuh",
+              "t": "Pakai semua petak dan semua jatah kendaraan"
+            },
+            {
+              "k": "mobil",
+              "t": "Muat mobil sebanyak mungkin"
+            },
+            {
+              "k": "satu",
+              "t": "Buat muatan yang petaknya cukup, tetapi kendaraannya terlalu banyak"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Titik \\((3, 6)\\) berada tepat di perpotongan kedua garis. Di situlah kedua batas habis bersamaan.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Irisan, bukan gabungan"
+        },
+        {
+          "type": "text",
+          "html": "<p>Memenuhi satu syarat saja tidak cukup. Titiknya harus berada di daerah pertama <b>dan</b> di daerah kedua. Banyak kendaraan juga tidak mungkin negatif, jadi \\(x \\geq 0\\) dan \\(y \\geq 0\\) ikut menjadi syarat.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Daerah dan titik pojoknya"
+        },
+        {
+          "type": "callout",
+          "variant": "definisi",
+          "title": "Daerah penyelesaian sistem",
+          "html": "<p>Himpunan titik yang memenuhi <b>semua</b> pertidaksamaan, yaitu irisan daerah masing-masing. Pojoknya disebut <b>titik pojok</b>.</p>"
+        },
+        {
+          "type": "text",
+          "html": "<p>Titik pojok dicari dari dua garis yang bertemu di sana. Setelah itu, uji ke semua pertidaksamaan lain. Perpotongan yang melanggar satu saja bukan titik pojok.</p>"
+        },
+        {
+          "type": "alat",
+          "nama": "irisan",
+          "title": "Tambah syaratnya satu per satu",
+          "misi": [
+            {
+              "k": "tiga",
+              "t": "Buat daerah berbentuk segitiga"
+            },
+            {
+              "k": "lima",
+              "t": "Buat daerah segi lima"
+            },
+            {
+              "k": "kosong",
+              "t": "Buat daerah yang kosong"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Semua pojoknya",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Daerah feri",
+              "question": "<p>Tentukan titik pojok \\(3x + y \\leq 15\\), \\(x + y \\leq 9\\), \\(x \\geq 0\\), \\(y \\geq 0\\).</p>",
+              "steps": [
+                "<p>Di sumbu \\(x\\): garis pertama di \\((5, 0)\\) dan garis kedua di \\((9, 0)\\). Yang memenuhi semuanya \\((5, 0)\\).</p>",
+                "<p>Di sumbu \\(y\\): \\((0, 15)\\) dan \\((0, 9)\\). Yang memenuhi \\((0, 9)\\).</p>",
+                "<p>Kedua garis: \\(2x = 6\\), jadi \\(x = 3\\) dan \\(y = 6\\).</p>",
+                "<p>Titik pojoknya \\((0, 0)\\), \\((5, 0)\\), \\((3, 6)\\), dan \\((0, 9)\\).</p>"
+              ]
+            },
+            {
+              "judul": "Cari perpotongannya",
+              "question": "<p>Tentukan titik pojok \\(x + y \\leq 7\\), \\(x + 3y \\leq 15\\), \\(x \\geq 0\\), \\(y \\geq 0\\).</p>",
+              "steps": [
+                "<p>Yang di sumbu \\(x\\) adalah ([[7]], 0).</p>",
+                "<p>Yang di sumbu \\(y\\) adalah (0, [[5]]).</p>",
+                "<p>Kurangkan kedua garis: \\(2y = 8\\), jadi \\(y =\\) [[4]] dan \\(x =\\) [[3]].</p>"
+              ]
+            },
+            {
+              "judul": "Luas segitiganya",
+              "question": "<p>Daerah \\(y \\geq 2\\), \\(y \\leq x\\), dan \\(x \\leq 8\\) berbentuk segitiga. Berapa luasnya?</p>",
+              "jawab": "18",
+              "keliru": [
+                {
+                  "jawab": "36",
+                  "html": "Luas segitiga masih dibagi dua."
+                },
+                {
+                  "jawab": "32",
+                  "html": "Alas dan tingginya diukur dari \\(y = 2\\), bukan dari titik asal."
+                }
+              ],
+              "bahas": "Pojoknya \\((2, 2)\\), \\((8, 2)\\), dan \\((8, 8)\\). Alasnya 6 dan tingginya 6, jadi luasnya \\(\\frac12 \\times 6 \\times 6 = 18\\)."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Pojok yang palsu"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Semua titik potong dianggap pojok",
+              "salah": "\\((9, 0)\\) titik pojok, karena berada di garis \\(x + y = 9\\)",
+              "benar": "\\((9, 0)\\) bukan titik pojok, karena \\(3 \\times 9 + 0 = 27\\) lebih dari 15"
+            },
+            {
+              "judul": "Cukup memenuhi salah satu",
+              "salah": "\\((0, 12)\\) boleh, karena petaknya hanya 12",
+              "benar": "\\((0, 12)\\) tidak boleh, karena kendaraannya lebih dari 9"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Titik yang termasuk daerah penyelesaian \\(x + y \\le 6\\), \\(x + 2y \\le 8\\), \\(x \\ge 0\\), \\(y \\ge 0\\) adalah ....",
+          "question": "<p>Titik yang <b>tidak</b> memenuhi \\(y \\leq 2x\\) dan \\(x + y \\leq 9\\) adalah&nbsp;…</p>",
           "options": {
-            "A": "(4, 3)",
-            "B": "(2, 3)",
-            "C": "(1, 4)",
-            "D": "(5, 2)"
+            "A": "\\((2, 3)\\)",
+            "B": "\\((4, 4)\\)",
+            "C": "\\((3, 7)\\)",
+            "D": "\\((5, 1)\\)"
           },
-          "answer": "B",
-          "explanation": "(2, 3): 5 ≤ 6 dan 8 ≤ 8, keduanya benar. (4, 3) dan (5, 2) melanggar x + y ≤ 6; (1, 4) melanggar x + 2y ≤ 8 karena 9 > 8."
+          "answer": "C",
+          "hint": "Uji setiap titik ke kedua pertidaksamaan.",
+          "explanation": "Untuk \\((3, 7)\\), \\(7 \\leq 6\\) salah. Jumlahnya juga 10, lebih dari 9."
+        },
+        {
+          "type": "check",
+          "question": "<p>Daerah \\(2x + y \\leq 10\\), \\(x + y \\leq 6\\), \\(x \\geq 0\\), \\(y \\geq 0\\) memiliki titik pojok berikut, kecuali&nbsp;…</p>",
+          "options": {
+            "A": "\\((5, 0)\\)",
+            "B": "\\((4, 2)\\)",
+            "C": "\\((0, 6)\\)",
+            "D": "\\((6, 0)\\)"
+          },
+          "answer": "D",
+          "hint": "Uji ke pertidaksamaan yang garisnya tidak melalui titik itu.",
+          "explanation": "\\((6, 0)\\) berada di garis \\(x + y = 6\\), tetapi \\(2 \\times 6 + 0 = 12\\) lebih dari 10."
+        },
+        {
+          "type": "check",
+          "question": "<p>Luas daerah \\(3x + 4y \\leq 24\\), \\(x \\geq 0\\), \\(y \\geq 0\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "24",
+            "B": "48",
+            "C": "12",
+            "D": "14"
+          },
+          "answer": "A",
+          "hint": "Cari titik potong garisnya dengan kedua sumbu.",
+          "explanation": "Titik potongnya \\((8, 0)\\) dan \\((0, 6)\\), jadi luasnya \\(\\frac12 \\times 8 \\times 6 = 24\\)."
         }
       ]
     },
     {
       "id": "menentukan-sistem-dari-grafik",
-      "title": "Menentukan Sistem Pertidaksamaan Linear dari Grafik DHP yang Diketahui",
-      "kind": "artikel",
-      "duration": "5 menit",
+      "title": "Dari Gambar ke Pertidaksamaan",
+      "kind": "simulasi",
+      "duration": "12 menit",
+      "ringkas": "Sekarang dibalik. Daerahnya sudah tergambar, dan kamu yang mencari kalimat matematikanya.",
+      "pola": "matematika",
+      "sampul": "gambar/kebun.webp",
+      "skrip": "sistem-linear",
+      "soal": [
+        [
+          10,
+          13
+        ]
+      ],
       "blocks": [
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Membaca Zona di Peta",
-          "html": "<p>Peta tata ruang kota menandai zona boleh membangun dengan arsiran yang dibatasi garis-garis jalan dan sungai. Perencana kota perlu menulis batas itu sebagai aturan yang bisa diperiksa: apakah sebuah lokasi termasuk zona? Pekerjaan ini kebalikan dari menggambar daerah penyelesaian: dari gambar, kita menulis sistemnya.</p>"
-        },
-        {
-          "type": "text",
-          "html": "<p>Langkah menentukan sistem pertidaksamaan dari gambar daerah:</p><ol><li>Tentukan persamaan setiap garis batas. Jika garis memotong sumbu di (a, 0) dan (0, b), persamaannya \\(bx + ay = ab\\). Jika tidak, pakai dua titik yang dilalui: \\(\\dfrac{y - y_1}{y_2 - y_1} = \\dfrac{x - x_1}{x_2 - x_1}\\).</li><li>Ambil satu titik di dalam daerah arsir (bukan di garis), lalu substitusikan ke ruas kiri setiap persamaan garis. Hasil itu menentukan tandanya (≤ atau ≥).</li><li>Tambahkan \\(x \\ge 0\\) dan \\(y \\ge 0\\) jika daerahnya di kuadran I.</li></ol>"
-        },
-        {
-          "type": "callout",
-          "variant": "tips",
-          "title": "Menentukan pertidaksamaan dari gambar",
-          "html": "<p>Garis yang memotong sumbu x di (a, 0) dan sumbu y di (0, b) adalah bx + ay = ab. Lalu uji (0, 0): jika (0, 0) berada di daerah arsir, tandanya ≤ (karena 0 ≤ ab).</p>"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Kebun di pojok halaman"
         },
         {
           "type": "image",
-          "src": "gambar/daerah-dari-grafik.svg",
-          "width": 420,
-          "alt": "Daerah arsir di kuadran I yang dibatasi garis g melalui (5, 0) dan (0, 5) serta garis h melalui (0, 1) dan (2, 3); titik pojoknya (0, 0), (5, 0), (2, 3), dan (0, 1)",
-          "caption": "Garis g melalui (5, 0) dan (0, 5); garis h melalui (0, 1) dan (2, 3)."
+          "src": "gambar/kebun.webp",
+          "alt": "Kebun bunga berbentuk segitiga di pojok halaman, dibatasi dua pagar putih dan satu papan kayu",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
         },
         {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Tentukan sistem pertidaksamaan untuk daerah arsir pada gambar.</p>",
-          "steps": [
-            "Garis g memotong sumbu di (5, 0) dan (0, 5): \\(5x + 5y = 25\\), atau \\(x + y = 5\\).",
-            "Garis h melalui (0, 1) dan (2, 3): gradiennya \\(\\tfrac{3 - 1}{2 - 0} = 1\\), jadi \\(y = x + 1\\) atau \\(-x + y = 1\\).",
-            "Titik (2, 1) ada di dalam daerah arsir. Untuk g: \\(2 + 1 = 3 \\le 5\\), jadi \\(x + y \\le 5\\). Untuk h: \\(-2 + 1 = -1 \\le 1\\), jadi \\(-x + y \\le 1\\).",
-            "Daerahnya di kuadran I: \\(x \\ge 0\\), \\(y \\ge 0\\)."
+          "type": "text",
+          "html": "<p>Dua sisi kebun ini menempel pada pagar. Sisi ketiganya papan miring yang lurus.</p>"
+        },
+        {
+          "type": "tebak",
+          "id": "titik",
+          "question": "<p>Paling sedikit berapa titik di papan itu yang perlu diketahui untuk menulis persamaan garisnya?</p>",
+          "options": [
+            "Satu",
+            "Dua",
+            "Tiga"
           ],
-          "answer": "x + y ≤ 5, −x + y ≤ 1, x ≥ 0, y ≥ 0"
+          "benar": 1,
+          "terbukti": "Lewat dua titik hanya ada satu garis lurus.",
+          "meleset": "Dua. Lewat satu titik ada banyak garis, tetapi lewat dua titik hanya ada satu."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Tempelkan garisnya"
+        },
+        {
+          "type": "alat",
+          "nama": "kebun",
+          "title": "Cari pertidaksamaan kebunnya",
+          "caption": "<p>Kedua pagarnya adalah sumbu koordinat. Cari tepi yang miring.</p>",
+          "misi": [
+            {
+              "k": "mawar",
+              "t": "Cocokkan kebun mawar"
+            },
+            {
+              "k": "melati",
+              "t": "Cocokkan kebun melati"
+            },
+            {
+              "k": "lavender",
+              "t": "Cocokkan kebun lavender"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Tepi kebun mawar melalui \\((8, 0)\\) dan \\((0, 6)\\), jadi garisnya \\(6x + 8y = 48\\).</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Koefisiennya bertukar tempat"
+        },
+        {
+          "type": "text",
+          "html": "<p>Di \\((8, 0)\\) hanya suku \\(x\\) yang tersisa, dan di \\((0, 6)\\) hanya suku \\(y\\). Supaya hasilnya sama, kalikan silang: \\(6 \\times 8\\) dan \\(8 \\times 6\\).</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Garis dulu, tanda kemudian"
+        },
+        {
+          "type": "callout",
+          "variant": "rumus",
+          "title": "Garis yang melalui (a, 0) dan (0, b)",
+          "html": "\\[bx + ay = ab\\]"
+        },
+        {
+          "type": "text",
+          "html": "<p>Rumus ini dipakai kalau kedua titiknya ada di sumbu dan bukan titik asal. Untuk dua titik lain, cari kemiringannya, lalu pakai \\(y = mx + c\\).</p>"
+        },
+        {
+          "type": "alur",
+          "title": "Menentukan tandanya",
+          "items": [
+            {
+              "html": "Ambil satu titik di dalam arsiran, misalnya (0, 0)"
+            },
+            {
+              "html": "Masukkan ke ruas kiri, lalu bandingkan dengan ruas kanan"
+            },
+            {
+              "html": "Pilih tanda yang membuatnya benar",
+              "penting": true
+            }
+          ],
+          "cabang": [
+            "Garis utuh: \\(\\leq\\) atau \\(\\geq\\)",
+            "Garis putus-putus: \\(&lt;\\) atau \\(&gt;\\)"
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Dua titik, satu uji",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Kedua titik di sumbu",
+              "question": "<p>Daerah di bawah garis yang melalui \\((5, 0)\\) dan \\((0, 3)\\), termasuk garisnya.</p>",
+              "steps": [
+                "<p>Garisnya \\(3x + 5y = 15\\).</p>",
+                "<p>Titik \\((0, 0)\\) ada di daerah itu, dan ruas kirinya 0.</p>",
+                "<p>\\(0 \\leq 15\\) benar, jadi pertidaksamaannya \\(3x + 5y \\leq 15\\).</p>"
+              ]
+            },
+            {
+              "judul": "Garis yang naik",
+              "question": "<p>Garis utuh melalui \\((0, 1)\\) dan \\((3, 4)\\). Yang diarsir sisi yang memuat \\((0, 0)\\).</p>",
+              "steps": [
+                "<p>Kemiringannya \\(\\frac{4 - 1}{3 - 0} =\\) [[1]], jadi garisnya \\(y = x + 1\\).</p>",
+                "<p>Pindahkan \\(y\\): \\(x - y =\\) [[-1]].</p>",
+                "<p>Uji \\((0, 0)\\): ruas kirinya 0, lebih [[besar]] daripada \\(-1\\).</p>",
+                "<p>Jadi pertidaksamaannya \\(x - y \\geq -1\\).</p>"
+              ]
+            },
+            {
+              "judul": "Ruas kanannya",
+              "question": "<p>Garis yang melalui \\((4, 0)\\) dan \\((0, 7)\\) ditulis \\(7x + 4y = c\\). Berapa nilai \\(c\\)?</p>",
+              "jawab": "28",
+              "keliru": [
+                {
+                  "jawab": "11",
+                  "html": "Dikalikan, bukan dijumlahkan. Masukkan \\((4, 0)\\) ke ruas kirinya."
+                },
+                {
+                  "jawab": "7",
+                  "html": "Masukkan \\((4, 0)\\): \\(7 \\times 4 + 4 \\times 0\\)."
+                }
+              ],
+              "bahas": "\\(7 \\times 4 + 4 \\times 0 = 28\\), dan \\(7 \\times 0 + 4 \\times 7 = 28\\)."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Angkanya tertukar"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Menulis titik potong langsung sebagai koefisien",
+              "salah": "Melalui \\((8, 0)\\) dan \\((0, 6)\\), jadi \\(8x + 6y = 48\\)",
+              "benar": "\\(6x + 8y = 48\\)",
+              "html": "<p>Uji dengan \\((8, 0)\\): \\(8 \\times 8 = 64\\), bukan 48.</p>"
+            },
+            {
+              "judul": "Menyederhanakan setengah-setengah",
+              "salah": "Hanya ruas kirinya yang dibagi 2",
+              "benar": "\\(6x + 8y \\leq 48\\) menjadi \\(3x + 4y \\leq 24\\)"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Daerah di kuadran I yang berada di bawah garis melalui (0, 5) dan (2, 0), termasuk garisnya, dinyatakan oleh \\(x \\ge 0\\), \\(y \\ge 0\\), dan ....",
+          "question": "<p>Pertidaksamaan daerah di bawah garis yang melalui \\((9, 0)\\) dan \\((0, 3)\\), termasuk garisnya, adalah&nbsp;…</p>",
           "options": {
-            "A": "\\(5x + 2y \\le 10\\)",
-            "B": "\\(2x + 5y \\le 10\\)",
-            "C": "\\(5x + 2y \\ge 10\\)",
-            "D": "\\(2x + 5y \\ge 10\\)"
+            "A": "\\(3x + y \\leq 9\\)",
+            "B": "\\(x + 3y \\leq 9\\)",
+            "C": "\\(x + 3y \\geq 9\\)",
+            "D": "\\(3x + 9y \\leq 9\\)"
           },
-          "answer": "A",
-          "explanation": "Garis memotong sumbu x di (2, 0) dan sumbu y di (0, 5), jadi persamaannya 5x + 2y = 10. Daerah di bawahnya memuat (0, 0), dan 0 ≤ 10 benar, sehingga tandanya ≤."
+          "answer": "B",
+          "hint": "Tulis \\(3x + 9y = 27\\), lalu sederhanakan.",
+          "explanation": "Dibagi 3 menjadi \\(x + 3y = 9\\). Titik \\((0, 0)\\) memenuhi \\(0 \\leq 9\\). Pilihan terakhir tidak membagi ruas kanannya dengan benar."
+        },
+        {
+          "type": "check",
+          "question": "<p>Garis batasnya \\(2x + y = 6\\) dan putus-putus. Daerah yang diarsir tidak memuat \\((0, 0)\\). Pertidaksamaannya&nbsp;…</p>",
+          "options": {
+            "A": "\\(2x + y \\geq 6\\)",
+            "B": "\\(2x + y &lt; 6\\)",
+            "C": "\\(2x + y &gt; 6\\)",
+            "D": "\\(2x + y \\leq 6\\)"
+          },
+          "answer": "C",
+          "hint": "Di \\((0, 0)\\) pertidaksamaannya harus salah.",
+          "explanation": "\\(0 &gt; 6\\) salah, jadi \\((0, 0)\\) memang di luar. Garis putus-putus berarti tandanya tanpa sama dengan."
+        },
+        {
+          "type": "check",
+          "question": "<p>Daerah yang memuat \\((0, 0)\\) dibatasi garis utuh \\(x + y = 5\\) dan \\(2x - y = -2\\). Sistemnya&nbsp;…</p>",
+          "options": {
+            "A": "\\(x + y \\leq 5\\) dan \\(2x - y \\leq -2\\)",
+            "B": "\\(x + y \\geq 5\\) dan \\(2x - y \\geq -2\\)",
+            "C": "\\(x + y \\geq 5\\) dan \\(2x - y \\leq -2\\)",
+            "D": "\\(x + y \\leq 5\\) dan \\(2x - y \\geq -2\\)"
+          },
+          "answer": "D",
+          "hint": "Uji \\((0, 0)\\) ke masing-masing garis.",
+          "explanation": "\\(0 \\leq 5\\) benar dan \\(0 \\geq -2\\) benar. Bilangan 0 lebih besar daripada \\(-2\\), jadi tanda yang kedua \\(\\geq\\)."
         }
       ]
     },
     {
       "id": "pengantar-program-linear-sederhana",
-      "title": "Pengantar Optimasi Nilai Optimum Fungsi Objektif",
-      "kind": "artikel",
-      "duration": "4 menit",
+      "title": "Memilih yang Terbaik",
+      "kind": "simulasi",
+      "duration": "12 menit",
+      "ringkas": "Papan dan waktunya terbatas, tetapi untungnya ingin sebesar mungkin. Jawabannya selalu ada di pojok.",
+      "pola": "matematika",
+      "sampul": "gambar/bengkel.webp",
+      "skrip": "sistem-linear",
+      "soal": [
+        [
+          11,
+          17,
+          18
+        ]
+      ],
       "blocks": [
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Untung Terbesar dari Waktu yang Terbatas",
-          "html": "<p>Pengrajin kayu membuat rak buku dan meja kecil. Gudangnya hanya muat 6 barang, dan ia hanya punya 8 jam kerja; rak perlu 1 jam, meja 2 jam. Untung sebuah rak Rp200.000 dan sebuah meja Rp300.000. Berapa rak dan meja yang harus dibuat agar untungnya terbesar? Masalah seperti ini disebut <b>program linear</b>, dan dipakai pabrik, maskapai, dan perusahaan logistik setiap hari.</p>"
-        },
-        {
-          "type": "text",
-          "html": "<p>Program linear punya dua bagian:</p><ul><li><b>kendala</b>, berupa sistem pertidaksamaan linear. Pada masalah pengrajin: \\(x + y \\le 6\\), \\(x + 2y \\le 8\\), \\(x \\ge 0\\), \\(y \\ge 0\\);</li><li><b>fungsi objektif</b> yang ingin dimaksimumkan atau diminimumkan, di sini untung \\(f(x, y) = 2x + 3y\\) dalam ratusan ribu rupiah.</li></ul><p>Jika daerah penyelesaiannya tertutup, nilai maksimum dan minimum fungsi objektif selalu tercapai di salah satu <b>titik pojok</b>. Jadi cukup hitung \\(f\\) di setiap titik pojok, lalu bandingkan.</p>"
-        },
-        {
-          "type": "callout",
-          "variant": "definisi",
-          "title": "Definisi Konseptual: Fungsi Objektif dan Nilai Optimum",
-          "html": "<p><b>Fungsi objektif</b> \\(f(x, y) = ax + by\\) adalah besaran yang ingin dioptimumkan. <b>Nilai optimum</b> adalah nilai maksimum atau minimum \\(f\\) pada daerah penyelesaian kendala.</p>"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Mobil atau robot?"
         },
         {
           "type": "image",
-          "src": "gambar/daerah-kerajinan.svg",
-          "width": 420,
-          "alt": "Daerah penyelesaian x + y ≤ 6, x + 2y ≤ 8, x ≥ 0, y ≥ 0 berbentuk segi empat dengan titik pojok (0, 0), (6, 0), (4, 2), dan (0, 4)",
-          "caption": "Daerah penyelesaian x + y ≤ 6, x + 2y ≤ 8, x ≥ 0, y ≥ 0."
+          "src": "gambar/bengkel.webp",
+          "alt": "Mobil dan robot mainan dari kayu di meja bengkel, dengan papan dan kaleng cat",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
         },
         {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Tentukan untung maksimum pengrajin kayu di atas.</p>",
-          "steps": [
-            "Daerah penyelesaian kendalanya sudah digambar di pelajaran Sistem Pertidaksamaan; titik pojoknya (0, 0), (6, 0), (4, 2), (0, 4).",
-            "Hitung \\(f = 2x + 3y\\): \\(f(0, 0) = 0\\), \\(f(6, 0) = 12\\), \\(f(4, 2) = 14\\), \\(f(0, 4) = 12\\).",
-            "Nilai terbesar 14 di (4, 2)."
+          "type": "text",
+          "html": "<p>Hari ini ada 16 papan dan 24 jam kerja. Satu robot untungnya Rp30.000, satu mobil Rp20.000.</p>\n<table><thead><tr><th></th><th class=\"tengah\">Papan</th><th class=\"tengah\">Jam kerja</th></tr></thead><tbody><tr><td>Mobil</td><td class=\"tengah\">1</td><td class=\"tengah\">3</td></tr><tr><td>Robot</td><td class=\"tengah\">2</td><td class=\"tengah\">2</td></tr></tbody></table>"
+        },
+        {
+          "type": "tebak",
+          "id": "terbaik",
+          "question": "<p>Rencana mana yang untungnya paling besar?</p>",
+          "options": [
+            "Robot saja, karena untungnya lebih besar",
+            "Mobil saja, karena papannya hemat",
+            "Campuran keduanya"
           ],
-          "answer": "Buat 4 rak dan 2 meja; untung maksimum Rp1.400.000"
+          "benar": 2,
+          "terbukti": "Campuran memakai papan dan waktu sampai habis.",
+          "meleset": "Campuran. Robot saja menghabiskan papan, tetapi menyisakan waktu. Mobil saja sebaliknya."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Susun rencana kerjanya"
+        },
+        {
+          "type": "alat",
+          "nama": "bengkel",
+          "title": "Rencana hari ini",
+          "caption": "<p>Garis ungu memuat semua rencana yang untungnya sama.</p>",
+          "misi": [
+            {
+              "k": "dua",
+              "t": "Dapatkan Rp200.000 dengan dua rencana berbeda"
+            },
+            {
+              "k": "kurang",
+              "t": "Buat rencana yang papannya cukup, tetapi jamnya kurang"
+            },
+            {
+              "k": "maks",
+              "t": "Dapatkan keuntungan terbesar"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Makin besar untungnya, makin jauh garis ungu dari titik asal.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Pojoklah yang terakhir disentuh"
+        },
+        {
+          "type": "text",
+          "html": "<p>Tepi daerahnya lurus, dan garis untungnya juga lurus. Saat digeser menjauh, yang terakhir disentuhnya pasti titik pojok, atau satu sisi penuh.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Kendala dan tujuannya"
+        },
+        {
+          "type": "text",
+          "html": "<p>Batas bahan dan waktu disebut <b>kendala</b>. Yang ingin dibuat sebesar atau sekecil mungkin disebut <b>fungsi tujuan</b>.</p>"
+        },
+        {
+          "type": "callout",
+          "variant": "rumus",
+          "title": "Model bengkel mainan",
+          "html": "\\[x + 2y \\leq 16\\]\n\\[3x + 2y \\leq 24\\]\n\\[x \\geq 0, \\quad y \\geq 0\\]\n\\[f(x, y) = 20x + 30y\\]"
+        },
+        {
+          "type": "text",
+          "html": "<p>Buat tabelnya dulu. Setiap <b>bahan</b> menjadi satu pertidaksamaan, bukan setiap barang. \"Tersedia\" atau \"paling banyak\" berarti \\(\\leq\\), dan \"paling sedikit\" berarti \\(\\geq\\).</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Uji semua pojoknya",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Keuntungan terbesar",
+              "question": "<p>Tentukan keuntungan terbesar bengkel itu.</p>",
+              "steps": [
+                "<p>Kurangkan kedua garis: \\(2x = 8\\), jadi \\(x = 4\\) dan \\(y = 6\\).</p>",
+                "<p>Titik pojoknya \\((0, 0)\\), \\((8, 0)\\), \\((4, 6)\\), dan \\((0, 8)\\).</p>",
+                "<p>Nilai \\(f\\) berturut-turut 0, 160, 260, dan 240.</p>",
+                "<p>Terbesar 260, jadi untungnya Rp260.000 dengan 4 mobil dan 6 robot.</p>"
+              ]
+            },
+            {
+              "judul": "Kalau untung mobil naik",
+              "question": "<p>Untung satu mobil naik menjadi Rp50.000, dan robot tetap Rp30.000. Jadi \\(f = 50x + 30y\\).</p>",
+              "steps": [
+                "<p>Di \\((8, 0)\\) nilainya [[400]].</p>",
+                "<p>Di \\((4, 6)\\) nilainya [[380]].</p>",
+                "<p>Di \\((0, 8)\\) nilainya [[240]].</p>",
+                "<p>Sekarang yang terbaik membuat [[8]] mobil saja.</p>"
+              ]
+            },
+            {
+              "judul": "Bahannya dihabiskan",
+              "question": "<p>Satu meja kecil butuh 1 lembar kayu dan 2 jam. Satu lemari butuh 3 lembar dan 1 jam. Ada 24 lembar kayu dan 18 jam, dan semuanya dihabiskan. Berapa meja yang dibuat?</p>",
+              "jawab": "6",
+              "keliru": [
+                {
+                  "jawab": "9",
+                  "html": "Itu kalau semua waktunya untuk meja. Kayunya akan bersisa."
+                },
+                {
+                  "jawab": "24",
+                  "html": "Kedua persamaan harus dipenuhi bersama."
+                }
+              ],
+              "bahas": "\\(x + 3y = 24\\) dan \\(2x + y = 18\\). Dari yang kedua \\(y = 18 - 2x\\), jadi \\(x + 54 - 6x = 24\\) dan \\(x = 6\\). Lemarinya juga 6."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Membaca tabel"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Mencampur kedua bahan",
+              "salah": "Papan dan jam sebuah mobil ditulis dalam satu pertidaksamaan",
+              "benar": "Papan: \\(x + 2y \\leq 16\\). Jam: \\(3x + 2y \\leq 24\\)",
+              "html": "<p>Baca tabelnya per kolom bahan.</p>"
+            },
+            {
+              "judul": "Hanya mencoba perpotongannya",
+              "salah": "Titik potong kedua garis pasti yang terbaik",
+              "benar": "Bandingkan nilai \\(f\\) di semua titik pojok"
+            },
+            {
+              "judul": "Lupa bahwa barang tidak bisa negatif",
+              "salah": "Modelnya cukup dua pertidaksamaan",
+              "benar": "Tambahkan \\(x \\geq 0\\) dan \\(y \\geq 0\\)"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Pada daerah penyelesaian \\(x + y \\le 6\\), \\(x + 2y \\le 8\\), \\(x \\ge 0\\), \\(y \\ge 0\\), nilai maksimum \\(f(x, y) = x + 3y\\) adalah ....",
+          "question": "<p>Satu kaus butuh 2&nbsp;m kain dan 1 jam kerja. Satu jaket butuh 3&nbsp;m kain dan 2 jam. Tersedia 36&nbsp;m kain dan 22 jam. Untuk \\(x\\) kaus dan \\(y\\) jaket, kendalanya selain \\(x \\geq 0\\) dan \\(y \\geq 0\\) adalah&nbsp;…</p>",
           "options": {
-            "A": "10",
-            "B": "6",
-            "C": "18",
-            "D": "12"
+            "A": "\\(2x + y \\leq 36\\) dan \\(3x + 2y \\leq 22\\)",
+            "B": "\\(2x + 3y \\geq 36\\) dan \\(x + 2y \\geq 22\\)",
+            "C": "\\(x + 2y \\leq 36\\) dan \\(2x + 3y \\leq 22\\)",
+            "D": "\\(2x + 3y \\leq 36\\) dan \\(x + 2y \\leq 22\\)"
           },
           "answer": "D",
-          "explanation": "Titik pojok (0, 0), (6, 0), (4, 2), (0, 4) memberi f = 0, 6, 10, 12. Maksimumnya 12 di (0, 4)."
+          "hint": "Tulis dulu satu pertidaksamaan khusus untuk kain.",
+          "explanation": "Kain: \\(2x + 3y \\leq 36\\). Jam: \\(x + 2y \\leq 22\\). Pilihan pertama mencampur kain dan jam dalam satu ruas."
+        },
+        {
+          "type": "check",
+          "question": "<p>Titik pojok sebuah daerah adalah \\((0, 0)\\), \\((6, 0)\\), \\((4, 4)\\), dan \\((0, 6)\\). Nilai terbesar \\(f = 5x + 4y\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "36",
+            "B": "30",
+            "C": "24",
+            "D": "54"
+          },
+          "answer": "A",
+          "hint": "Hitung \\(f\\) di setiap pojok.",
+          "explanation": "Nilainya 0, 30, 36, dan 24. Angka 54 berasal dari \\((6, 6)\\), dan titik itu tidak ada di daerahnya."
+        },
+        {
+          "type": "check",
+          "question": "<p>Semua kursi dan kain terpakai habis kalau \\(x + y = 12\\) dan \\(3x + y = 26\\). Nilai \\(y\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "7",
+            "B": "5",
+            "C": "6",
+            "D": "12"
+          },
+          "answer": "B",
+          "hint": "Kurangkan kedua persamaan.",
+          "explanation": "\\(2x = 14\\), jadi \\(x = 7\\) dan \\(y = 5\\). Angka 7 adalah nilai \\(x\\)."
         }
       ]
     },
     {
       "id": "ringkasan-peta-konsep",
-      "title": "Rangkuman Bab & Uji Kemahiran Sistem Linear",
+      "title": "Rangkuman dan Latihan Campuran",
       "kind": "latihan",
-      "duration": "4 menit",
+      "duration": "5 menit",
+      "ringkas": "Persamaan mencari satu titik yang tepat. Pertidaksamaan menyisakan satu daerah, dan yang terbaik ada di pojoknya.",
+      "pola": "rangkuman",
       "blocks": [
         {
-          "type": "text",
-          "html": "<p>Setelah menyelesaikan semua pelajaran di bab ini, uji pemahamanmu dengan kuis bab di bawah ini.</p>"
+          "type": "bagian",
+          "nama": "Peta konsep",
+          "ikon": "percabangan",
+          "judul": "Titik atau daerah?"
+        },
+        {
+          "type": "alur",
+          "title": "Sistem persamaan tiga variabel",
+          "items": [
+            {
+              "html": "Beri nomor persamaannya"
+            },
+            {
+              "html": "Lihat bentuknya",
+              "penting": true
+            }
+          ],
+          "cabang": [
+            "Ada huruf yang sendirian: substitusi",
+            "Semuanya mirip atau berpasangan: jumlahkan semuanya",
+            "Selain itu: hilangkan satu huruf yang sama dari dua pasangan"
+          ]
+        },
+        {
+          "type": "alur",
+          "title": "Sistem pertidaksamaan dua variabel",
+          "items": [
+            {
+              "html": "Gambar setiap garis batasnya"
+            },
+            {
+              "html": "Uji satu titik untuk memilih sisinya"
+            },
+            {
+              "html": "Ambil irisannya",
+              "penting": true
+            }
+          ],
+          "cabang": [
+            "Ditanya daerahnya: cari titik pojoknya",
+            "Ditanya yang terbesar atau terkecil: bandingkan nilai di semua pojok"
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Lembar rangkuman",
+          "ikon": "daftar",
+          "judul": "Satu halaman untuk dicetak",
+          "utama": true
         },
         {
           "type": "cheatsheet",
-          "isMega": false,
-          "title": "Cheat Sheet: SPLDV, SPLTV & Pemodelan Program Linear",
-          "subtitle": "Metode penyelesaian sistem persamaan linear tiga variabel, daerah penyelesaian, dan uji titik pojok.",
-          "html": "\n<div class=\"cs-grid\">\n  <div class=\"cs-box\">\n    <h4>1. Sistem Persamaan Linear Tiga Variabel (SPLTV)</h4>\n    \\[ \\begin{cases} a_1 x + b_1 y + c_1 z = d_1 \\\\ a_2 x + b_2 y + c_2 z = d_2 \\\\ a_3 x + b_3 y + c_3 z = d_3 \\end{cases} \\]\n    <ul>\n      <li><b>Eliminasi bertingkat:</b> hilangkan variabel yang sama dari 2 pasang persamaan, selesaikan SPLDV-nya, lalu substitusi balik.</li><li><b>Substitusi:</b> nyatakan satu variabel dari persamaan yang paling sederhana, lalu masukkan ke persamaan lain.</li><li><b>Kasus khusus:</b> muncul \\(0 = 0\\) berarti tak hingga banyak penyelesaian; muncul \\(0 = k\\) dengan \\(k \\ne 0\\) berarti tidak ada penyelesaian.</li>\n      \n    </ul>\n  </div>\n  <div class=\"cs-box\">\n    <h4>2. Pertidaksamaan Linear & Daerah Himpunan (DHP)</h4>\n    <ul>\n      <li>Garis batas \\(ax + by = c\\): Gunakan garis penuh jika pertidaksamaan memuat \\(\\le\\) atau \\(\\ge\\); garis putus-putus jika \\(<\\) atau \\(>\\).</li>\n      <li><b>Uji Titik Selidik:</b> Masukkan titik mudah, misal \\((0,0)\\). Jika pernyataan benar, arsirlah daerah yang memuat titik uji tersebut.</li>\n      <li><b>Optimasi Fungsi Sasaran \\(f(x, y) = ax + by\\):</b> Hitung nilai \\(f(x, y)\\) pada semua titik sudut/pojok DHP tertutup. Nilai terbesar adalah maksimum, terkecil adalah minimum.</li>\n    </ul>\n  </div>\n</div>\n"
+          "badge": "Lembar rangkuman",
+          "title": "Rangkuman Sistem Persamaan dan Pertidaksamaan Linear",
+          "subtitle": "Semua yang perlu diingat dari bab ini dalam satu lembar.",
+          "html": "<div class=\"cs-grid\">\n<div class=\"cs-box\"><h4>Penyelesaian sistem</h4><p>\\((x, y, z)\\) yang memenuhi <b>semua</b> persamaan. Di ruang, itulah titik temu tiga bidang.</p></div>\n<div class=\"cs-box\"><h4>Banyaknya penyelesaian</h4><p>Satu nilai berarti satu penyelesaian. \\(0 = 5\\) (selalu salah) berarti tidak ada. \\(0 = 0\\) tanpa pertentangan lain berarti tak hingga.</p></div>\n<div class=\"cs-box\"><h4>Eliminasi bertingkat</h4><p>Tiga huruf, dua huruf, satu huruf. Huruf yang dihilangkan di kedua pasangan harus sama.</p></div>\n<div class=\"cs-box\"><h4>Substitusi</h4><p>Mulai dari persamaan terpendek. Pakai kurung saat mengganti.</p></div>\n<div class=\"cs-box\"><h4>Dari cerita</h4><p>Tulis arti hurufnya. Satu keterangan menjadi satu persamaan. Kalau disederhanakan, kedua ruas dibagi.</p></div>\n<div class=\"cs-box\"><h4>Garis batas</h4><p>\\(\\leq\\) dan \\(\\geq\\) garis utuh, \\(&lt;\\) dan \\(&gt;\\) garis putus-putus. Uji \\((0, 0)\\) untuk memilih sisinya.</p></div>\n<div class=\"cs-box\"><h4>Dari gambar</h4><p>Garis lewat \\((a, 0)\\) dan \\((0, b)\\) adalah \\(bx + ay = ab\\).</p></div>\n<div class=\"cs-box\"><h4>Titik pojok</h4><p>Perpotongan dua garis batas yang memenuhi semua pertidaksamaan lain.</p></div>\n<div class=\"cs-box\"><h4>Nilai terbaik</h4><p>Hitung fungsi tujuannya di semua titik pojok, lalu bandingkan.</p></div>\n</div>"
         },
         {
-          "type": "example",
-          "title": "Contoh soal campuran",
-          "question": "<p>Toko seragam menjual tiga paket. Paket A berisi 1 kaos, 1 topi, dan 1 tas seharga Rp85.000; paket B berisi 2 kaos dan 1 topi seharga Rp95.000; paket C berisi 1 topi dan 3 tas seharga Rp105.000. Tentukan harga satuan setiap barang, lalu tulis model jika panitia ingin membeli a kaos dan b topi tambahan, paling banyak 10 barang, dengan anggaran tidak lebih dari Rp300.000.</p>",
-          "steps": [
-            "Bagian pertama adalah SPLTV (ribuan rupiah): \\(k + t + s = 85\\), \\(2k + t = 95\\), \\(t + 3s = 105\\).",
-            "Substitusi: \\(t = 95 - 2k\\), lalu \\(s = 85 - k - t = k - 10\\). Masukkan ke persamaan ketiga: \\((95 - 2k) + 3(k - 10) = 105\\), sehingga \\(k = 40\\), \\(t = 15\\), \\(s = 30\\).",
-            "Bagian kedua adalah SPtLDV: \\(a + b \\le 10\\), \\(40a + 15b \\le 300\\), \\(a \\ge 0\\), \\(b \\ge 0\\).",
-            "Persamaan dipakai saat keterangannya pasti (\"seharga\"), pertidaksamaan saat ada batas (\"paling banyak\", \"tidak lebih dari\")."
-          ],
-          "answer": "Kaos Rp40.000, topi Rp15.000, tas Rp30.000; pembelian tambahan: a + b ≤ 10, 40a + 15b ≤ 300, a ≥ 0, b ≥ 0"
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Cari yang pernah kamu lakukan"
         },
         {
           "type": "text",
-          "html": "<p class=\"muted\"><small>Materi bab ini disusun berdasarkan Buku Siswa <i>Matematika untuk SMA/SMK Kelas X</i> (Kemendikbudristek), Bab 4 Sistem Persamaan dan Pertidaksamaan Linear.</small></p>"
+          "html": "<table><thead><tr><th>Salah</th><th>Benar</th></tr></thead><tbody><tr><td>Menghilangkan huruf yang berbeda di tiap pasangan</td><td>Hilangkan huruf yang sama</td></tr><tr><td>Membagi ruas kiri saja</td><td>Kedua ruas dibagi</td></tr><tr><td>Tanda \\(\\leq\\) selalu di bawah garis</td><td>Uji satu titik</td></tr><tr><td>Membagi dengan bilangan negatif, tandanya tetap</td><td>Tandanya berbalik</td></tr><tr><td>Semua titik potong adalah titik pojok</td><td>Harus memenuhi semua syarat</td></tr><tr><td>Lewat \\((8, 0)\\) dan \\((0, 6)\\), jadi \\(8x + 6y = 48\\)</td><td>\\(6x + 8y = 48\\)</td></tr></tbody></table>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Latihan campuran",
+          "ikon": "papan-cek",
+          "judul": "Caranya tidak diberi tahu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Jumlah tiga bilangan 17. Bilangan pertama dua kali bilangan ketiga, dan bilangan kedua 1 lebih besar daripada bilangan ketiga. Bilangan kedua adalah&nbsp;…</p>",
+          "options": {
+            "A": "3",
+            "B": "4",
+            "C": "5",
+            "D": "8"
+          },
+          "answer": "C",
+          "hint": "Tulis semuanya dengan bilangan ketiga.",
+          "explanation": "\\(2c + (c + 1) + c = 17\\), jadi \\(4c = 16\\) dan \\(c = 4\\). Bilangan kedua \\(4 + 1 = 5\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Titik \\((2, 1)\\) berada di daerah penyelesaian sistem&nbsp;…</p>",
+          "options": {
+            "A": "\\(x + y \\geq 4\\) dan \\(x \\geq 0\\)",
+            "B": "\\(x + 2y \\leq 5\\) dan \\(x - y \\geq 0\\)",
+            "C": "\\(2x - y \\leq 1\\) dan \\(y \\geq 0\\)",
+            "D": "\\(x - 2y &gt; 0\\) dan \\(x \\leq 3\\)"
+          },
+          "answer": "B",
+          "hint": "Satu pertidaksamaan yang salah sudah cukup untuk mencoret pilihan.",
+          "explanation": "\\(2 + 2 = 4 \\leq 5\\) dan \\(2 - 1 = 1 \\geq 0\\). Pada pilihan terakhir, \\(2 - 2 = 0\\) tidak lebih dari 0."
+        },
+        {
+          "type": "check",
+          "question": "<p>Titik pojok sebuah daerah adalah \\((0, 0)\\), \\((5, 0)\\), \\((3, 4)\\), dan \\((0, 6)\\). Nilai terbesar \\(f = 3x + 2y\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "17",
+            "B": "15",
+            "C": "12",
+            "D": "27"
+          },
+          "answer": "A",
+          "hint": "Hitung nilai \\(f\\) di keempat pojok.",
+          "explanation": "Nilainya 0, 15, 17, dan 12. Angka 27 berasal dari \\((5, 6)\\), yang bukan titik pojok."
         },
         {
           "type": "kuis",
-          "text": "20 soal tentang sistem persamaan linear tiga variabel dan sistem pertidaksamaan linear dua variabel. Setiap soal dilengkapi pembahasan."
+          "text": "20 soal tentang sistem persamaan tiga variabel, daerah penyelesaian, dan memilih yang terbaik. Setiap soal dilengkapi pembahasan."
         }
       ]
     }
