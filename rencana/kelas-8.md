@@ -19,7 +19,7 @@ Matematika didahulukan supaya bahan TKA SMP siap lebih awal ([keputusan 3](nalar
 | ☑ | 4 | IPA 5 Gelombang dan Cahaya | 11 | 135–162 |
 | ☑ | 4 | IPA 6 Pemisahan Campuran | 10 | 163–190 |
 | ☑ | 4 | IPA 7 Tanah bagi Kehidupan Berkelanjutan (gambarnya masih pratinjau) | 9 | 191–226 |
-| ☐ | 5 | IPA 1 Sistem Pencernaan dan Peredaran Darah | 10 | 1–48 |
+| ☑ | 5 | IPA 1 Sistem Pencernaan dan Peredaran Darah (gambarnya masih pratinjau) | 10 | 1–48 |
 | ☐ | 5 | IPA 2 Sistem Pernapasan dan Ekskresi | 11 | 49–74 |
 | ☑ | 5 | IPA 3 Usaha, Energi, dan Pesawat Sederhana (gambarnya masih pratinjau) | 11 | 75–104 |
 | ☐ | 5 | IPA 4 Tekanan pada Zat | 10 | 105–134 |
@@ -181,16 +181,18 @@ Setiap bab IPA punya satu cerita penemuan yang bersumber. Kolom terakhir hanya u
 
 | # | Pelajaran | Alamat | Soal | Pembuka atau alat |
 |---:|---|---|---|---|
-| 1 | Zat Gizi dan Uji Makanan | `nutrisi-uji-makanan` | 1, 2, 7, 16 | Simulasi lama `sarapan-gizi`; teteskan lugol, Benedict, dan biuret |
-| 2 | Perjalanan Makanan | `saluran-pencernaan-organ` | – | Ikuti sepotong roti; 3D |
-| 3 | Enzim | `kelenjar-enzim-pencernaan` | 3, 8, 9, 19, 20 | Kunci dan gembok, lalu uji pepsin |
-| 4 | Usus Halus Menyerap Makanan | `pencernaan-mekanik-kimiawi` | 10 | Tambah lipatan, lihat luasnya |
-| 5 | Gangguan Pencernaan | `gangguan-pencernaan` | 11 | Dari gejala ke penyebab |
-| 6 | Isi Darah | `komponen-darah-golongan` | 4, 6 | Setetes darah diperbesar |
-| 7 | Jantung | `anatomi-fisiologi-jantung` | 12, 17, 18 | Jantung 3D yang bisa dibelah |
-| 8 | Pembuluh dan Peredaran Darah | `pembuluh-darah-sirkulasi` | 5, 13, 15 | Simulasi lama `peredaran-darah` |
-| 9 | Tekanan Darah dan Gangguannya | `tekanan-darah-gangguan-darah` | 14 | Dua angka di tensimeter |
+| 1 | Zat Gizi dan Uji Makanan | `nutrisi-uji-makanan` | 1, 2, 7, 16 | Empat uji untuk delapan makanan, lalu susun sepiring sarapan (pengganti `sarapan-gizi`) |
+| 2 | Perjalanan Makanan | `saluran-pencernaan-organ` | 8 | Ikuti sepotong roti selama 28 jam, lalu menelan sambil terbalik |
+| 3 | Enzim Pencernaan | `kelenjar-enzim-pencernaan` | 3, 9, 19, 20 | Atur suhu dan pH tiga enzim, lalu bedakan kerja empedu dan lipase |
+| 4 | Penyerapan di Usus Halus | `pencernaan-mekanik-kimiawi` | 10 | Tambah lipatan, vili, dan mikrovili, lalu kunyah sampai halus |
+| 5 | Gangguan Pencernaan | `gangguan-pencernaan` | 11 | Atur serat, minum, dan infeksi di usus besar, lalu cari organ yang bermasalah |
+| 6 | Isi Darah dan Golongan Darah | `komponen-darah-golongan` | 4, 6 | Putar tabung darah, lalu kenali golongan empat sampel dan beri darah yang aman |
+| 7 | Jantung | `anatomi-fisiologi-jantung` | 12, 17, 18 | Satu denyut yang diperlambat, dengan bunyi lup-dup |
+| 8 | Pembuluh dan Peredaran Darah | `pembuluh-darah-sirkulasi` | 5, 13, 15 | Ikuti satu sel darah merah (pengganti `peredaran-darah`), lalu pompa di betis; **cerita**: hitungan Harvey |
+| 9 | Tekanan Darah dan Gangguannya | `tekanan-darah-gangguan-darah` | 14 | Pompa mansetnya dan dengarkan arterinya |
 | 10 | Rangkuman | `ringkasan-peta-konsep` | – | – |
+
+**Gambar Blender:** 32 gambar dari `contoh/blender/adegan_cerna8.py`, baru pratinjau. Render akhirnya: `python3 contoh/blender/render_akhir.py "Kelas8/IPA/01"`, lalu `node scripts/bangun.js`.
 
 ### IPA 2 · Sistem Pernapasan dan Ekskresi
 
