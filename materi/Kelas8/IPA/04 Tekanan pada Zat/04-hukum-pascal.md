@@ -41,7 +41,7 @@ misi: udara | Masukkan gelembung udara ke minyaknya, lalu pompa sekali
 Sisa gayanya datang dari luas penghisap besar. Dorongan sopir menjadi tekanan di minyak, dan tekanan yang sama muncul di bawah penghisap besar yang jauh lebih luas.
 
 :::definisi Hukum Pascal
-Tekanan yang diberikan pada zat cair di ruang tertutup diteruskan ke segala arah dengan sama besar.
+Tekanan yang diberikan pada zat cair di ruang tertutup diteruskan sama besar ke segala arah, sampai ke setiap dindingnya.
 :::
 
 Contohnya, mobil 12.000 N bisa terangkat dengan setelan ini:

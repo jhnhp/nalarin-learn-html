@@ -71,7 +71,7 @@ Makin tinggi tempatnya, makin sedikit udara di atasnya, jadi tekanannya makin ke
 
 :::svg gambar/gelas-balik.svg
 latar: gambar/gelas-balik.webp
-Gelas berisi air ditutup kertas tebal, lalu dibalik. Airnya tidak tumpah, karena udara mendorong kertas dari bawah jauh lebih kuat. (Panjang panahnya tidak sebanding.)
+Gelas berisi air ditutup kertas tebal, lalu dibalik. Airnya tidak tumpah, karena udara mendorong kertas dari bawah jauh lebih kuat. Dorongan itu sanggup menahan air sampai setinggi 10 meter. (Panjang panahnya tidak sebanding.)
 :::
 
 :::bertahap Hitung dorongan udaranya
