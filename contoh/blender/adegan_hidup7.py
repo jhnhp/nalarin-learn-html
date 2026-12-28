@@ -306,7 +306,7 @@ def _diatom(L=2.0, b=1, w='#d9a040'):
 def _basil_(titik, r=.05, w='#e7dcf4'):
     """Bakteri berbentuk batang. titik: [(x, y, z, arah, panjang)]."""
     m = mat('bakteri ' + w, w, .3, lapis=.5, sss=.2)
-    for x, y, z, q, l in titik: antara((x - l / 2 * cos(q), y, z - l / 2 * sin(q)), (x + l / 2 * cos(q), y, z + l / 2 * sin(q)), r, m, r, seg=14, tumpul=r * .9)
+    for x, y, z, q, l in titik: kapsul((x - l / 2 * cos(q), y, z - l / 2 * sin(q)), (x + l / 2 * cos(q), y, z + l / 2 * sin(q)), r, m)
 def mh7s_tetes():
     """Isi setetes air kolam di bawah mikroskop: Paramecium bersilia, ameba berkaki semu, euglena, ganggang benang, ganggang keersikan, dan titik-titik kecil bakteri."""
     a = _acak(5); induk(_paramecium(5.2, 1), (2.9, 0, 1.0), (.25, -.36, .12)); induk(_ameba(2), (-3.45, .4, -.75), (0, .06, 0), .98); induk(_euglena(2.7, 1), (-.55, -.6, 2.95), (0, -.5, .2)); induk(_euglena(2.5, 4), (6.3, 1.6, 3.6), (0, .7, .2)); induk(_spirogyra(9, 1.9, .42), (-2.2, 3.4, 4.05), (0, .20, 0)); induk(_spirogyra(9, 1.9, .40), (4.5, 5.2, -2.6), (0, -.32, .1))
@@ -318,7 +318,7 @@ def mh7s_tetes():
 # ---------- 7. roti berjamur ----------
 def _iris_roti(t=.55, kulit='#b8743a', isi='#f4e3bf', s=1):
     """Seiris roti tawar berdiri, mukanya menghadap -y, lebarnya 3,2 dan tingginya 3,1; alasnya di z = 0."""
-    P = _lengkung([(-1.32, .02), (0, 0), (1.32, .02), (1.42, .18), (1.40, 1.7), (1.62, 2.12), (1.52, 2.72), (1.02, 3.02), (0, 3.10), (-1.02, 3.02), (-1.52, 2.72), (-1.62, 2.12), (-1.40, 1.7), (-1.42, .18)], 5)
+    P = _lengkung([(-1.38, .10), (-1.24, 0), (-.6, 0), (.6, 0), (1.24, 0), (1.38, .10), (1.42, .45), (1.40, 1.7), (1.62, 2.12), (1.52, 2.72), (1.02, 3.02), (0, 3.10), (-1.02, 3.02), (-1.52, 2.72), (-1.62, 2.12), (-1.40, 1.7), (-1.42, .45)], 5)
     with Kumpul() as g:
         lempeng([(x, z) for x, z in P], t, mat('kulit roti ' + kulit, kulit, .7, benjol=.25, frek=14, ragam=.4, gelap=campur(kulit, '#5a2f12', .4), frek2=2), rot=(pi / 2, 0, 0), tumpul=.05); lempeng([(x * .925, 1.52 + (z - 1.52) * .925) for x, z in P], t + .02, mat('isi roti ' + isi, isi, .92, benjol=1.0, frek=11, jarak=.05, sss=.12, ragam=.22, gelap=campur(isi, '#c79a5a', .35), frek2=5), rot=(pi / 2, 0, 0), tumpul=.02)
     return induk(g.isi, skala=s)
