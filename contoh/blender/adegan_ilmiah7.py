@@ -20,13 +20,13 @@ def _papan_meja(a='#e0b47c', b='#b98a50', nama='meja sains'): return kubus((46, 
 def _tembok(w, y=5): kubus((70, .3, 26), (0, y, 12), mat('tembok sains', w, .95), 0)
 
 # ---------- benda yang dipakai pembuka dan alat ----------
-def _tabung_misteri(belah=False):
+def _tabung_misteri(belah=False, pita=True):
     """Tabung kayu bertutup, sumbunya X. Badannya dari x = -9 sampai 9, jari-jari 3,4; lubang talinya di kedua tutup, z = 1,5 dan -1,5."""
     k = kayu('badan tabung', '#e9c793', '#cda063', .5, 'Z', .5, .25); t = kayu('tutup tabung', '#7b4a2b', '#4f2d18', .6, 'Z', .42, .4); p = mat('pita tabung', '#25408f', .5, lapis=.4); R = (0, pi / 2, 0); a1 = pi if belah else 2 * pi
     bubut([(3.1, -8.6), (3.4, -8.6), (3.4, 8.6), (3.1, 8.6), (3.1, -8.6)], k, rot=R, a0=0, a1=a1, tutup=False)
-    [bubut([(3.38, q - .55), (3.5, q - .5), (3.5, q + .5), (3.38, q + .55)], p, rot=R, a0=0, a1=a1, tutup=False) for q in (-5.6, 5.6)]
+    if pita: [bubut([(3.38, q - .55), (3.5, q - .5), (3.5, q + .5), (3.38, q + .55)], p, rot=R, a0=0, a1=a1, tutup=False) for q in (-5.6, 5.6)]
     for s in (-1, 1):
-        silinder(3.75, 1.0, (s * 9.1 - .5, 0, 0), t, .16, R, a0=0, a1=a1); [cakram_x(s * 9.62, 0, z, .5) for z in (1.5, -1.5)]
+        silinder(3.75, 1.0, (s * 9.1 - .5, 0, 0), t, .16, R, a0=0, a1=a1); [antara((s * 9.5, 0, z), (s * 10.05, 0, z), .44, baja('cincin lubang', '#d9a441', .25), tumpul=.05) for z in (1.5, -1.5)]; [cakram_x(s * 10.06, 0, z, .27) for z in (1.5, -1.5)]
 def cakram_x(x, y, z, r): return silinder(r, .06, (x - .03, y, z), mat('lubang tali', '#1d120b', .9), .005, (0, pi / 2, 0))
 def _manik(p, r, w): return bola(r, p, mat('manik' + w, w, .18, lapis=1), (1, 1, .94))
 def _spiritus(x, y, s=1, api=True):
@@ -80,7 +80,7 @@ def _neraca_lengan():
     """Tiga lengan bertakik, pelat ujungnya, dan jarum. Berputar di (-6,4; 2,2)."""
     k = baja('lengan neraca', '#dfe3ea', .28); g = mat('takik', '#4a5160', .6)
     for z in NERACA_Z: kubus((20.0, .5, .95), (3.9, -1.0, z), k, .08)
-    kubus((1.3, .7, 6.4), (-6.4, -.9, 2.2), k, .2); kubus((1.1, .7, 6.0), (13.6, -.9, 2.2), k, .2); profil([(14.0, 2.45), (15.5, 2.2), (14.0, 1.95)], .3, mat('jarum neraca', '#d9302c', .5), -.9, .03)
+    kubus((1.3, 1.0, 6.4), (-6.4, -.9, 2.2), k, .2); kubus((1.1, 1.0, 6.0), (13.6, -.9, 2.2), k, .2); profil([(14.0, 2.45), (15.5, 2.2), (14.0, 1.95)], .3, mat('jarum neraca', '#d9302c', .5), -.9, .03)
     for z, n in zip(NERACA_Z, (6, 11, 11)): [kubus((.14, .1, .34 if n == 11 else .4), (-4.2 + 16.2 * i / (n - 1), -1.27, z + .36), g, 0) for i in range(n)]
 def _neraca_piring(): k = baja('piring neraca7', '#d3d8e0', .2); antara((0, 0, -1.6), (0, 0, 0), .5, k); bubut([(0, 0), (4.4, .0), (4.9, .35), (4.8, .5), (4.3, .18), (0, .18)], k)
 def _anting(w=JINGGA): kubus((1.25, 1.2, 2.0), (0, -1.0, 0), mat('anting' + w, w, .35, lapis=.6), .22); profil([(-.32, 1.0), (.32, 1.0), (0, .45)], .1, mat('tanda anting', '#ffffff', .5), -1.64, .01)
@@ -226,7 +226,7 @@ def il7s_klinik():
     for x, t in ((-3.4, 'KLINIK 1'), (3.4, 'KLINIK 2')):
         P = lambda r, h: [(x - r, 0), (x + r, 0), (x + r, h)] + [(x + r * cos(a), h + r * sin(a)) for a in [pi * i / 20 for i in range(1, 20)]] + [(x - r, h)]
         profil(P(1.35, 2.9), .5, lis, 3.85, .04); profil(P(1.08, 2.9), .3, kayu('pintu klinik', '#6d4a30', '#452b1a', .8, 'Z', .55, .2), 3.66, .02); [kubus((.8, .08, 1.15), (x + s * .5, 3.48, z), kayu('panel pintu', '#7d583a', '#553722', .8, 'Z', .5, .2), .05) for s in (-1, 1) for z in (.95, 2.4)]; bola(.08, (x + .12, 3.42, 1.65), baja('gagang pintu', '#d9a441', .25)); kubus((2.9, .16, .72), (x, 3.62, 5.0), mat('papan klinik', '#3a4a3c', .6), .04); _angka(t, .46, (x, 3.52, 5.0), '#f7ecc8'); kubus((3.2, .9, .22), (x, 3.2, .11), mat('undakan', '#b9ad92', .9, benjol=.25, frek=8), .04)
-    for x in (-7.6, 0, 7.6): kubus((1.5, .3, 2.3), (x, 3.95, 3.1), lis, .05); kubus((1.2, .34, 2.0), (x, 3.92, 3.1), mat('kaca klinik', '#8fa9b8', .15, lapis=1), .02); [kubus(u, (x, 3.72, 3.1), lis, .01) for u in ((.07, .06, 2.0), (1.2, .06, .07))]
+    for x in (-7.6, 0, 7.6): kubus((1.5, .3, 2.3), (x, 3.95, 3.1), lis, .05); kubus((1.2, .34, 2.0), (x, 3.92, 3.1), mat('kaca klinik', '#8fa9b8', .15, lapis=1), .02); [kubus(u, (x, 3.72, 3.1), lis, .01) for u in ((.07, .06, 2.0), (1.2, .05, .07))]
     hitam = dict(baju='#2b2f3a', celana='#23262f', panjang=True, sepatu='#17181d', kerah='#f6f3ea')
     for n, (x, y, h, w) in enumerate(((-4.95, .8, .10, dict(rambut='#5a3a22', kulit='#e6b98f')), (-3.35, .35, -.45, dict(rambut='#2a1d18', kulit='#e0b088')), (-1.75, .95, pi + .30, dict(rambut='#8a5a30', kulit='#eac4a0')))):
         c, d_ = cos(h), sin(h); T = lambda a, b, z: (x + a * c - b * d_, y + a * d_ + b * c, z); top = lambda u: bubut([(1.0 * u, .42 * u), (.62 * u, .46 * u), (.58 * u, 1.45 * u), (.60 * u, 1.62 * u), (0, 1.62 * u)], mat('topi tinggi', '#1d2027', .5, lapis=.3), (0, 0, 0), sudut=40)
@@ -244,7 +244,7 @@ def il7s_kapur():
     bubut([(0, 0), (.5, 0), (.52, .06), (.78, .7), (.72, 1.15), (.38, 1.6), (.36, 1.85), (.52, 2.15), (.48, 2.16), (.3, 1.88), (0, 1.8)], p, (2.05, .65, 0)); pipa([(2.55, .65, 1.75), (3.05, .65, 1.75), (3.1, .65, 1.15), (2.75, .65, .75)], .07, p); pipa([(2.05 + .775 * cos(a), .65 + .775 * sin(a), .72) for a in [2 * pi * i / 40 for i in range(40)]], .025, mat('garis porselen', '#3f6fb0', .3, lapis=1), siklik=True)
     bubut([(0, 0), (.6, 0), (.64, .05), (.64, 1.15), (.5, 1.3), (0, 1.3)], kaca_jernih('stoples kapur', '#9cc6d8', 1, .04, 2.0), (-2.05, -.2, 0)); bubut([(0, .06), (.57, .06), (.57, .85), (0, .95)], mat('bubuk kapur', '#fbfbf6', .95, benjol=.4, frek=16), (-2.05, -.2, 0)); silinder(.42, .22, (-2.05, -.2, 1.28), kayu('sumbat stoples', '#c9a06a', '#a57c48', 2), .05); kubus((.95, .02, .56), (-2.05, -.86, .56), mat('etiket kapur', '#f6ead0', .9), .005); _angka('KAPUR', .19, (-2.05, -.88, .66), '#3a2c1c'); _angka('KLORIN', .19, (-2.05, -.88, .46), '#3a2c1c')
     lembar(lambda i, j: (.9 + 1.0 * i, -.86 - .03 * sin(9 * i) * j if j > .35 else -.86 + 1.1 * (1 - j / .35), .02 + .03 * sin(9 * i) if j <= .35 else .02 - 1.7 * (j - .35)), 30, 40, mat('handuk', '#f3ede0', .95, benjol=.5, frek=50), tebal=.03)
-    kubus((30, .3, 20), (0, 4.4, 4), mat('dinding wina', '#9db39c', .95), 0); kubus((30, .2, 5.4), (0, 4.2, -1.4), kayu('panel wina', '#7a5030', '#52331d', .5, 'Z', .5, .25), .02); kubus((3.0, .16, 3.6), (3.9, 4.15, 4.6), mat('kusen wina', '#f4ead6', .7), .05); kubus((2.6, .18, 3.2), (3.9, 4.12, 4.6), pijar('langit wina', '#fff0cf', 1.6), .01); [kubus(u, (3.9, 4.0, 4.6), mat('kusen wina', '#f4ead6', .7), .01) for u in ((.1, .08, 3.2), (2.6, .08, .1))]
+    kubus((30, .3, 20), (0, 4.4, 4), mat('dinding wina', '#9db39c', .95), 0); kubus((30, .2, 5.4), (0, 4.2, -1.4), kayu('panel wina', '#7a5030', '#52331d', .5, 'Z', .5, .25), .02); kubus((3.0, .16, 3.6), (3.9, 4.15, 4.6), mat('kusen wina', '#f4ead6', .7), .05); kubus((2.6, .18, 3.2), (3.9, 4.12, 4.6), pijar('langit wina', '#fff0cf', 1.6), .01); [kubus(u, (3.9, 4.0, 4.6), mat('kusen wina', '#f4ead6', .7), .01) for u in ((.1, .08, 3.2), (2.6, .06, .1))]
     langit([(-1, '#6b5a48'), (0, '#f0dcc0'), (1, '#c9d3e2')], .5); lampu((5.5, -3, 7), 900, 2.6, '#ffe6bd', (0, .5, 1)); lampu((-7, -6, 6), 420, 4, '#dbe6fb', (0, .5, 1)); kamera((0, -9.8, 3.6), (0, .6, 1.45), 38); return dict(terang=.12)
 def il7s_pulang():
     """Seorang ibu yang sehat menggendong bayinya di tempat tidur dekat jendela."""
@@ -254,6 +254,6 @@ def il7s_pulang():
     kb = mat('kain bayi', '#f6cf7c', .9, benjol=.25, frek=8); kapsul(tuple(B + V((-.20, -.02, .12))), tuple(B + V((.72, .12, .02))), .33, kb, .22); K = B + V((-.50, -.16, .34)); bola(.25, tuple(K), mat('kulit bayi', '#f0c8a6', .5, sss=.2)); bola(.30, tuple(K + V((-.05, .09, .03))), kb, (1, .92, 1.02)); [bola(.030, tuple(K + V((d, -.243, .03))), mat('mata', '#1c1512', .2)) for d in (-.07, .08)]; bola(.03, tuple(K + V((.005, -.262, -.03))), mat('hidung bayi', '#e6b08c', .5)); [bola(.05, tuple(K + V((d, -.215, -.055))), mat('pipi bayi', '#f0a08c', .7), (1, .4, .8)) for d in (-.13, .14)]
     kubus((1.5, 1.4, .14), (4.95, 1.4, 1.35), k, .04); [antara((4.95 + a, 1.4 + b, -.2), (4.95 + a, 1.4 + b, 1.3), .08, k) for a in (-.6, .6) for b in (-.5, .5)]; p = mat('porselen', '#fbfaf5', .15, lapis=1); bubut([(0, 0), (.28, 0), (.42, .4), (.24, .8), (.3, .95), (.26, .95), (.2, .8), (0, .75)], p, (4.75, 1.4, 1.42)); hj = mat('daun vas', '#4f8f45', .7); r = _acak(2)
     for i in range(11): a, b = r.uniform(0, 6.3), r.uniform(.25, .7); q = V((4.75 + b * cos(a), 1.4 + b * sin(a), 2.95 + r.uniform(-.25, .35))); pipa([(4.75, 1.4, 2.2), tuple((V((4.75, 1.4, 2.6)) + q) / 2), tuple(q)], .025, hj); bola(.17, tuple(q), mat('bunga%d' % (i % 3), ('#f2c23a', '#ffffff', '#e8788a')[i % 3], .7, sss=.2), (1, 1, .7), 24)
-    kubus((30, 30, .3), (0, 0, -.35), kayu('lantai wina', '#a8764a', '#7a5030', .5, 'X', .5, .25), 0); kubus((30, .3, 20), (0, 3.6, 8), mat('dinding kamar', '#e6d8b8', .95), 0); kubus((3.6, .16, 3.9), (1.2, 3.4, 4.6), mat('kusen wina', '#f4ead6', .7), .05); kubus((3.2, .18, 3.5), (1.2, 3.37, 4.6), pijar('langit wina', '#dff0ff', 2.2), .01); [kubus(u, (1.2, 3.25, 4.6), mat('kusen wina', '#f4ead6', .7), .01) for u in ((.1, .08, 3.5), (3.2, .08, .1))]
+    kubus((30, 30, .3), (0, 0, -.35), kayu('lantai wina', '#a8764a', '#7a5030', .5, 'X', .5, .25), 0); kubus((30, .3, 20), (0, 3.6, 8), mat('dinding kamar', '#e6d8b8', .95), 0); kubus((3.6, .16, 3.9), (1.2, 3.4, 4.6), mat('kusen wina', '#f4ead6', .7), .05); kubus((3.2, .18, 3.5), (1.2, 3.37, 4.6), pijar('langit wina', '#dff0ff', 2.2), .01); [kubus(u, (1.2, 3.25, 4.6), mat('kusen wina', '#f4ead6', .7), .01) for u in ((.1, .08, 3.5), (3.2, .06, .1))]
     [lembar(lambda i, j, s_=s_: (1.2 + s_ * (1.25 + 1.0 * i), 3.15 + .09 * sin(14 * i), 6.9 - 4.9 * j), 40, 10, mat('tirai wina', '#d98a5c', .9, sss=.2), tebal=.03) for s_ in (-1, 1)]
     langit([(-1, '#a89070'), (0, '#fff1de'), (1, '#e6f0ff')], .6); lampu((4, -4, 7), 950, 3, '#ffe9c4', (-1, 1, 1.5)); lampu((-7, -6, 6), 420, 4, '#e3ecff', (0, 1, 1.5)); kamera((.1, -10.4, 4.2), (.1, 1, 2.05), 39); return dict(terang=.1)
