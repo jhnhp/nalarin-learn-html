@@ -16,6 +16,8 @@
   // gerak yang terus berjalan sampai dihentikan; fn(selang, detik)
   const putaran = fn => { let nomor = 0, lalu; const detak = kini => { const d = jepit(0, (kini - lalu) / 1000, .05); lalu = kini; nomor = requestAnimationFrame(detak); fn(d, kini / 1000); };
     return {mulai(){ if(!nomor){ lalu = performance.now(); nomor = requestAnimationFrame(detak); } }, henti(){ cancelAnimationFrame(nomor); nomor = 0; }, get jalan(){ return nomor > 0; }}; };
+  // gerak yang terus berjalan berhenti sendiri selama alatnya tidak terlihat di layar
+  const awasi = (s, gelung) => new IntersectionObserver(e => { if(e.at(-1).isIntersecting) gelung.mulai(); else gelung.henti(); }).observe(s);
   // tombol di dalam gambar: satu pendengar untuk seluruh bidang, dan fokus papan ketik dikembalikan sesudah digambar ulang
   const tekanan = (s, fn) => { s.addEventListener('click', e => { const g = e.target.closest('[data-t]'); if(g) fn(g.dataset.t); });
     s.addEventListener('keydown', e => { if(e.key !== 'Enter' && e.key !== ' ') return; const g = e.target.closest('[data-t]'); if(g){ e.preventDefault(); fn(g.dataset.t); } }); };
@@ -265,4 +267,94 @@
     gantiMode(0);
   });
   misi('urine', {tiga: k => k.tiga, hemat: k => k.hemat, glukosa: k => k.glukosa});
+
+  /* ---------- 9. keringat: yang menguap dan yang menetes ---------- */
+  buat('keringat', isi => {
+    /* Angka contoh untuk remaja 50 kg. Udara 30 °C dan kulit 34 °C; tekanan uap air jenuhnya 4,24 dan 5,32 kPa.
+       Panas yang sanggup dibawa uap: E = 144 x (5,32 - kelembapan x 4,24) x (1 + 0,7 x kipas) watt, dibulatkan ke puluhan. Angka 144 = 16,5 x 5,8 W/m2K x 1,5 m2 (hubungan Lewis);
+       5,8 W/m2K setara udara yang bergerak 0,5 m/detik karena badannya bergerak, dan kipas tingkat 3 setara 3,6 m/detik.
+       Panas yang harus dibawa keringat: duduk 30 W, berlari 400 W. Panas tubuh yang lain pergi langsung ke udara. Menguapkan 1 gram keringat memerlukan 2.426 J (PMC6397408),
+       jadi keringat yang keluar = panas itu / 2.426 J, dan yang tidak sempat menguap menetes. Suhu badan naik (400 - E) x 600 detik / (50 kg x 3.474 J/kg °C) setiap 10 menit (PMC5079215). */
+    const PERLU = [30, 400], UAPAIR = `color-mix(in srgb, ${TOSKA} 74%, var(--ink))`, KATA_A = ['mati', 'pelan', 'sedang', 'kencang'], gram = w => Math.round(w * 600 / 2426) / 10;
+    const hitung = (rh, kipas, lari) => { const mampu = 10 * Math.round(14.4 * (5.32 - rh / 100 * 4.24) * (1 + .7 * kipas)), perlu = PERLU[+lari], uap = Math.min(perlu, mampu);
+      return {mampu, perlu, uap, sisa: perlu - uap, keluar: gram(perlu), menguap: gram(uap), menetes: gram(perlu) - gram(uap), basah: perlu / mampu, naik: (perlu - uap) * 600 / (50 * 3474)}; };
+
+    /* Bidang: adegan kulit y 0-228 (gambar 360 x 250, dasar lemaknya dipotong), lalu tabel. Permukaan kulit y 98 (belakang) sampai 119 (depan), pori (118; 118) dan (286; 118). */
+    const TA = 228, KULIT = 98, PORI = [118, 286], SALURAN = PORI.map(x => lintas('121,174 122,166 121,158 121,150 119,145 117,139 119,134 117,130 119,126 117,122 118,118'.replace(/(\d+),/g, (_, a) => +a + x - 118 + ',')));
+    const s = bidang(isi, 340, 'Potongan kulit dengan dua kelenjar keringat. Di atasnya udara berisi titik-titik uap air. Di bawahnya tabel keringat yang menguap dan yang menetes.');
+    s.innerHTML = `<defs><clipPath id="keringat-bingkai"><rect width="360" height="${TA}" rx="14"/></clipPath><clipPath id="keringat-kulit"><rect x="24" y="119" width="312" height="${TA - 119}"/></clipPath>` +
+      `<linearGradient id="keringat-kabut" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="${TOSKA}"/><stop offset=".35" stop-color="${TOSKA}" stop-opacity=".5"/><stop offset="1" stop-color="${TOSKA}" stop-opacity="0"/></linearGradient><linearGradient id="keringat-gerah" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff2a10"/><stop offset=".45" stop-color="#ff3b1f" stop-opacity=".75"/><stop offset="1" stop-color="#ff3b1f" stop-opacity="0"/></linearGradient>` +
+      `<linearGradient id="keringat-sisi"><stop offset=".02" stop-color="#fff" stop-opacity="0"/><stop offset=".2" stop-color="#fff"/><stop offset=".8" stop-color="#fff"/><stop offset=".98" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="keringat-tepi"><rect width="360" height="${TA}" fill="url(#keringat-sisi)"/></mask>` +
+      `<pattern id="keringat-kurang" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="${MERAH}" opacity=".2"/><path d="M0 0V6" stroke="${MERAH}" stroke-width="3"/></pattern></defs>` +
+      `<g clip-path="url(#keringat-bingkai)"><rect width="360" height="${TA}" fill="var(--surface-2)"/><rect width="360" height="${TA}" data-g="lembap" fill="${TOSKA}" opacity="0"/><g mask="url(#keringat-tepi)"><rect data-g="kabut" width="360" fill="url(#keringat-kabut)" opacity="0"/></g><g data-g="udara"></g><image href="${GAMBAR}kulit-potong.webp" width="360" height="250"/>` +
+      `<g clip-path="url(#keringat-kulit)"><rect data-g="gerah" x="24" y="119" width="312" height="84" fill="url(#keringat-gerah)" opacity="0"/><g data-g="dalam"></g></g><g data-g="air"></g><g data-g="uap"></g><g data-g="label"></g></g><g data-g="tabel"></g>`;
+    const [lembap, kabut, gUdara, gerah, gDalam, gAir, gUap, gLabel, gTabel] = ['lembap', 'kabut', 'udara', 'gerah', 'dalam', 'air', 'uap', 'label', 'tabel'].map(n => s.querySelector(`[data-g="${n}"]`));
+    const tandai = segmen(isi, 'Kegiatan', ['Duduk', 'Berlari'], i => { lari = !!i; if(lari) sudah = true; segar(); }), ulang = el('<button type="button" class="btn sm">Ulangi</button>'); isi.querySelector('.segmen').parentElement.appendChild(ulang); ulang.onclick = () => ulangi();
+    const wadah = el('<div class="geser"></div>'); isi.appendChild(wadah);
+    const gL = geser(wadah, 'Kelembapan', [40, 95, 5, 60], v => v + '%, ' + (v < 55 ? 'kering' : v < 75 ? 'sedang' : v < 90 ? 'lembap' : 'sangat lembap'), () => segar());
+    const gA = geser(wadah, 'Kipas angin', [0, 3, 1, 0], v => KATA_A[v], () => segar()), kata = kabar(isi);
+    let lari = false, sudah = false, jejak = {}, t = 0; const v = {rh: 60, a: 0, basah: .1, banjir: 0, panas: 0, genang: 0}, antre = {uap: 0, panas: 0, tetes: [.5, 0]}; let UAP = [], PANAS = [], TETES = [];
+
+    /* ----- udara: banyaknya titik mengikuti tekanan uap air pada tiap ketinggian. Di atas kulit basah ada lapisan lembap setebal 30 satuan, dan kipas menipiskannya ----- */
+    const r0 = acak(41), TITIK = Array.from({length: 96}, (_, i) => ({x: 372 * r0() - 6, f: (i * .618034 + .13) % 1, p: r0() * 6.28, z: 40}));
+    const tetes = (x, y, r, o = .9) => `<path d="M${n1(x - r)} ${n1(y)}C${n1(x - .94 * r)} ${n1(y - .53 * r)} ${n1(x - .5 * r)} ${n1(y - .78 * r)} ${n1(x)} ${n1(y - .78 * r)}S${n1(x + .94 * r)} ${n1(y - .53 * r)} ${n1(x + r)} ${n1(y)}C${n1(x + .61 * r)} ${n1(y + .22 * r)} ${n1(x - .61 * r)} ${n1(y + .22 * r)} ${n1(x - r)} ${n1(y)}Z" fill="#8fdde0" fill-opacity="${o.toFixed(2)}" stroke="#2f9ea3" stroke-width="${n1(Math.min(1.5, .5 + r * .07))}"/>` +
+      `<path d="M${n1(x - .6 * r)} ${n1(y - .33 * r)}q${n1(.22 * r)} ${n1(-.24 * r)} ${n1(.5 * r)} ${n1(-.25 * r)}" fill="none" stroke="#fff" stroke-width="${n1(Math.min(2, .5 + r * .1))}" stroke-linecap="round"/>`;
+    // butir keringat di permukaan kulit: [x, y, mulai tampak pada kebasahan sekian, jari-jari terbesar]
+    const BUTIR = [[62, 108, .5, 6], [196, 105, .55, 5.5], [312, 107, .6, 6], [150, 113, .66, 8], [250, 112, .7, 7.5], [84, 114, .76, 7], [40, 114, .82, 6.5], [176, 110, .86, 6], [328, 114, .9, 6]];
+    const jatuh = (x, y, r) => `<path d="M${n1(x)} ${n1(y - 1.75 * r)}C${n1(x + .45 * r)} ${n1(y - .8 * r)} ${n1(x + r)} ${n1(y - .45 * r)} ${n1(x + r)} ${n1(y + .05 * r)}A${n1(r)} ${n1(r)} 0 1 1 ${n1(x - r)} ${n1(y + .05 * r)}C${n1(x - r)} ${n1(y - .45 * r)} ${n1(x - .45 * r)} ${n1(y - .8 * r)} ${n1(x)} ${n1(y - 1.75 * r)}Z" fill="#8fdde0" stroke="#2f9ea3" stroke-width="1"/><path d="M${n1(x - .5 * r)} ${n1(y - .1 * r)}v${n1(.3 * r)}" stroke="#fff" stroke-width="1.3" stroke-linecap="round"/>`;
+    const kejar = (a, b, h, lama) => a + (b - a) * (1 - Math.exp(-h / lama));
+
+    const langkah = h => { const k = hitung(gL.v, gA.v, lari); t += h; v.rh = kejar(v.rh, gL.v, h, .25); v.a = kejar(v.a, gA.v, h, .3); v.basah = kejar(v.basah, Math.min(1.1, k.basah), h, .6); v.banjir = kejar(v.banjir, k.menetes > .05 ? 1 : 0, h, .55); v.panas = kejar(v.panas, k.sisa / 210, h, .9);
+      TITIK.forEach(d => { d.x += (5 * Math.sin(.8 * t + d.p) + 42 * v.a * (.3 + .7 * Math.min(1, d.z / 28))) * h; if(d.x > 368) d.x -= 376; if(d.x < -8) d.x += 376; });
+      if(!sudah) return;
+      // tiap 75 joule panas digambar satu titik jingga: naik dari pembuluh darah, lalu pergi bersama uap kalau ada air yang menguap
+      antre.panas += h * k.perlu / 75; for(; antre.panas > 1; antre.panas--) PANAS.push({x: 34 + 292 * r0(), u: 0, p: r0() * 6.28});
+      antre.uap += h * k.uap / 75; for(; antre.uap > 1; antre.uap--){ const i = Math.floor(r0() * 12), B = BUTIR.filter(b => v.basah > b[2] + .05), q = i < 5 || !B.length ? [PORI[i % 2] + 8 * (r0() - .5), 112] : v.banjir > .5 ? [34 + 292 * r0(), 108] : B[i % B.length]; UAP.push({x: q[0], y: q[1] - 6, u: 0, p: r0() * 6.28, g: 40 + 26 * r0()}); }
+      [PANAS, UAP].forEach((D, j) => D.forEach(b => { b.u += h / (j ? 1.55 : 1.7); if(j) b.x += (34 * v.a * Math.min(1, 2 * b.u) + 6 * Math.cos(3 * t + b.p)) * h; })); PANAS = PANAS.filter(b => b.u < 1); UAP = UAP.filter(b => b.u < 1);
+      if(k.menetes > .05) antre.tetes.forEach((q, i) => { antre.tetes[i] += h / jepit(.6, 2 / k.menetes ** .75, 2.8); if(antre.tetes[i] > 1){ antre.tetes[i]--; TETES.push({i, u: 0}); } });
+      TETES.forEach(b => { b.u += h; }); TETES = TETES.filter(b => b.u < 1.35); v.genang = kejar(v.genang, k.menetes > .05 ? 1 : 0, h, k.menetes > .05 ? 3 : 1.2); };
+
+    const lukis = () => { const ca = v.rh / 100 * 4.24, tebal = 30 / (1 + .7 * v.a), lebih = (5.32 - ca) * Math.min(1, v.basah), isiUap = z => ca * z + lebih * tebal * (1 - Math.exp(-z / tebal)), penuh = isiUap(94), banyak = Math.min(96, penuh * .16);
+      lembap.setAttribute('opacity', (.03 + .42 * jepit(0, v.rh / 100 - .38, .6)).toFixed(3)); const tinggi = Math.min(90, 2.3 * tebal); kabut.setAttribute('y', n1(KULIT + 2 - tinggi)); kabut.setAttribute('height', n1(tinggi)); kabut.setAttribute('opacity', jepit(0, .2 * lebih, .62).toFixed(3));
+      let d = ''; TITIK.forEach((b, i) => { if(i >= banyak) return; let a = 0, c = 94; for(let j = 0; j < 9; j++){ const m = (a + c) / 2; if(isiUap(m) < b.f * penuh) a = m; else c = m; } b.z += (a - b.z) * .12; d += `M${n1(b.x)} ${n1(KULIT - 1 - b.z + 2.4 * Math.sin(1.3 * t + b.p))}h.01`; });
+      const angin = Array.from({length: Math.round(3 * v.a)}, (_, i) => { const x = (i * 131 + t * (120 + 38 * v.a) * (1 + .12 * (i % 3))) % 470 - 90, y = 32 + (i * 37) % 60; return `<path d="M${n1(x)} ${y}q14 -5 28 0t28 0" fill="none" stroke="var(--muted)" stroke-width="1.8" stroke-linecap="round" opacity=".5"/>`; }).join('');
+      gUdara.innerHTML = `<path d="${d}" stroke="${UAPAIR}" stroke-width="4" stroke-linecap="round" opacity=".85"/>${angin}`;
+      gerah.setAttribute('opacity', (v.panas * (.5 + .1 * Math.sin(3 * t))).toFixed(3));
+      gDalam.innerHTML = PANAS.map(b => { const o = Math.sin(Math.PI * Math.min(1, b.u * 1.02)); return `<g transform="translate(${n1(b.x + 3 * Math.sin(4 * t + b.p))} ${n1(184 - 62 * b.u)})" opacity="${o.toFixed(2)}"><circle r="6.6" fill="#ffb02e" opacity=".35"/><circle r="3.4" fill="#ffb02e" stroke="#fff" stroke-width=".8"/></g>`; }).join('');
+      const alir = Math.sqrt(hitung(gL.v, gA.v, lari).keluar) * .28, naikAir = sudah ? SALURAN.map((f, j) => [0, 1, 2].map(i => { const [x, y] = f((t * alir + i / 3 + j * .17) % 1); return `<circle cx="${n1(x)}" cy="${n1(y)}" r="1.9" fill="#f2ffff" opacity="${lari ? .95 : .45}"/>`; }).join('')).join('') : '';
+      const besar = 18 * Math.sqrt(jepit(0, (v.basah - .12) / .9, 1)), alun = i => .35 * Math.sin(2.2 * t + i), b = v.banjir;
+      let film = ''; if(b > .02){ film = `M27 101H333Q341 102 340.5 112L338 121`; for(let x = 336, i = 0; x > 24; x -= 26, i++) film += `Q${x - 13} ${n1(121 + 4.6 * b + 1.6 * Math.sin(1.6 * t + i * 1.9))} ${x - 26} 121`; film = `<path d="${film}L19.5 112Q19 102 27 101Z" fill="#8fdde0" fill-opacity="${(.62 * b).toFixed(2)}" stroke="#2f9ea3" stroke-width="1.1" stroke-opacity="${b.toFixed(2)}"/><path d="M42 105.5H98M140 104.5H176M232 106H300" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity="${(.8 * b).toFixed(2)}"/>`; }
+      gAir.innerHTML = naikAir + film + `<g opacity="${(1 - .6 * b).toFixed(2)}">` + BUTIR.map(([x, y, m, r], i) => { const q = jepit(0, (v.basah - m) / .2, 1); return q > .04 ? tetes(x, y, r * Math.sqrt(q) + alun(i) * .5) : ''; }).join('') + '</g>' + (besar > 2 ? PORI.map((x, i) => tetes(x, 117.5, besar + alun(3 * i), .9 - .25 * b)).join('') : '') +
+        (v.genang > .03 ? [12, 348].map(x => `<ellipse cx="${x}" cy="${TA - 3}" rx="${n1(11 * v.genang)}" ry="${n1(3 * v.genang)}" fill="#8fdde0" stroke="#2f9ea3" stroke-width="1"/>`).join('') : '') +
+        TETES.map(({i, u}) => { const x = i ? 347 : 13; if(u < .4) return jatuh(x - (i ? 1 : -1) * 5 * (1 - u / .4), 116 + 3 * u / .4, 1.6 + 9 * u); const q = u - .4, y = 119 + 250 * q * q; if(y < TA - 7) return jatuh(x, y, 5.2); const w = q - .636; return `<g stroke="#2f9ea3" stroke-width="1.6" stroke-linecap="round" opacity="${jepit(0, 1 - w * 3.2, 1).toFixed(2)}"><path d="M${n1(x - 4 - 16 * w)} ${TA - 9 - 12 * w}l-2.4 -3.6M${n1(x + 4 + 16 * w)} ${TA - 9 - 12 * w}l2.4 -3.6"/></g>`; }).join('');
+      gUap.innerHTML = UAP.map(b => { const y = b.y - b.g * (1 - (1 - b.u) ** 1.7), o = 1 - b.u; return `<g transform="translate(${n1(b.x)} ${n1(y)})"><circle r="${n1(8 + 3 * b.u)}" fill="${JINGGA}" opacity="${(.32 * o).toFixed(2)}"/><circle r="5.4" fill="${JINGGA}" opacity="${(.85 * o).toFixed(2)}"/><circle r="2.6" fill="${UAPAIR}" stroke="var(--surface)" stroke-width=".7" opacity="${Math.min(1, 3 * o).toFixed(2)}"/></g>`; }).join(''); };
+
+    const lajur = (x, y, w, isi_, warna, kurang = 0) => `<rect x="${x}" y="${y}" width="${w}" height="15" rx="4" fill="var(--surface-2)"/>${isi_ > .4 ? `<rect x="${x}" y="${y}" width="${n1(isi_)}" height="15" rx="${n1(Math.min(4, isi_ / 2))}" fill="${warna}"/>` : ''}${kurang > .4 ? `<rect x="${n1(x + isi_ + 1.5)}" y="${y}" width="${n1(kurang - 1.5)}" height="15" rx="4" fill="url(#keringat-kurang)"/>` : ''}`;
+    const tabel = () => { const k = hitung(gL.v, gA.v, lari), Y = TA + 38, teks = (x, y, t, a = '', w = 'var(--ink)') => `<text x="${x}" y="${y}" ${a} font-size="15" font-weight="700" fill="${w}">${t}</text>`, kanan = 'text-anchor="end"', redup = 'font-weight="600"';
+      const isiBaris = [['menguap', k.menguap, k.uap, k.sisa], ['menetes', k.menetes, 0, 0]].map(([n, g, w, kurang], i) => { const y = Y + 25 * i; return teks(4, y, n) + lajur(78, y - 12, 70, sudah ? 7 * g : 0, TOSKA) + lajur(208, y - 12, 92, sudah ? w * .23 : 0, JINGGA, sudah ? kurang * .23 : 0) + teks(194, y, sudah ? tulis(g, g > .05 ? 1 : 0) + ' g' : '?', kanan) + teks(357, y, sudah ? w + ' W' : '?', kanan); }).join('');
+      const naik = sudah && k.sisa, W = naik ? MERAH : 'var(--ink)', yS = Y + 58;
+      gTabel.innerHTML = teks(78, TA + 19, 'keringat/menit', redup, 'var(--muted)') + teks(208, TA + 19, 'panas terbawa', redup, 'var(--muted)') + isiBaris +
+        `<path d="M7 ${yS - 13}a3.4 3.4 0 0 1 6.8 0v8.4a5.6 5.6 0 1 1 -6.8 0z" fill="var(--surface)" stroke="${W}" stroke-width="1.8"/><path d="M10.4 ${yS}v${naik ? -12 : -6}" stroke="${W}" stroke-width="3.2" stroke-linecap="round"/><circle cx="10.4" cy="${yS}" r="3" fill="${W}"/>` +
+        teks(24, yS + 2, naik ? `suhu badan naik ${tulis(k.naik, 1)} °C tiap 10 menit` : 'suhu badan tetap', '', W); };
+    const tulisan = () => { gLabel.innerHTML = label(10, 20, 'udara 30 °C') + `<circle cx="226" cy="14.6" r="7.4" fill="${JINGGA}" opacity=".35"/><circle cx="226" cy="14.6" r="5" fill="${JINGGA}"/>` + label(236, 20, 'panas') + `<circle cx="294" cy="14.6" r="3" fill="${UAPAIR}"/>` + label(301, 20, 'uap air') + label(118, 217, 'kelenjar keringat', 'text-anchor="middle"', '#0a0f2c', '#fff'); };
+
+    // kelembapan terendah yang membuat keringatnya menetes pada kipas ini
+    const batas = () => lari && hitung(gL.v, gA.v, true).menetes > .05 && hitung(gL.v - 5, gA.v, true).menetes < .05;
+    const pesan = () => { const k = hitung(gL.v, gA.v, lari), diam = hitung(gL.v, 0, lari), g = x => tulis(x, 1) + ' gram';
+      if(!sudah) return kata('Kamu sedang duduk di udara 30 °C. Tekan <b>Berlari</b>, lalu lihat ke mana keringatmu pergi dan berapa panas yang dibawanya.');
+      if(!lari) return kata('Saat duduk, sebagian besar panas tubuhmu pergi langsung ke udara. Keringatmu hanya perlu membawa <b>30 W</b>, jadi keluarnya sedikit dan sudah menguap sebelum sempat terlihat.');
+      if(k.menetes < .05) return kata(!gA.v ? k.mampu > 400 ? `Udaranya lebih kering, jadi uap keringatmu sanggup membawa sampai <b>${k.mampu} W</b>. Itu lebih dari cukup untuk panas larimu, 400 W. Keringatmu habis menguap dan kulitmu lebih cepat kering.`
+        : `Keringatmu keluar <b>${g(k.keluar)}</b> tiap menit, kira-kira dua sendok teh, dan semuanya sempat menguap. Tiap gramnya mengambil sekitar 2.400 joule panas dari kulitmu, jadi <b>400 W</b> (400 joule tiap detik) terbuang semua.`
+        : diam.sisa ? `Kipasnya menyapu udara lembap yang menempel di atas kulitmu, jadi keringatmu menguap lebih cepat. <b>Tidak ada lagi yang menetes</b>, dan 400 W terbuang semua. Tanpa kipas, uapnya hanya sanggup membawa ${diam.uap} W.`
+        : 'Di udara ini keringatmu sudah habis menguap walaupun tanpa kipas. Dengan kipas, kulitmu lebih cepat kering, tetapi panas yang terbuang tetap <b>400 W</b>.', 'ok');
+      kata(gA.v ? `Kipasnya sudah membantu: yang menguap naik dari ${tulis(diam.menguap, 1)} menjadi <b>${g(k.menguap)}</b> tiap menit. Masih ada ${g(k.menetes)} yang menetes, jadi <b>${k.sisa} W</b> belum terbuang.`
+        : batas() ? `<b>Keringatmu mulai menetes.</b> Makin banyak uap air di udara, makin lambat keringatmu menguap. Dari ${g(k.keluar)} tiap menit, yang sempat menguap ${g(k.menguap)}. Sisanya menetes <b>tanpa membawa panas</b>, jadi ${k.sisa} W tertinggal di badanmu.`
+        : `Keringatmu tetap ${g(k.keluar)} tiap menit, tetapi yang sempat menguap hanya <b>${g(k.menguap)}</b>, karena udaranya sudah banyak berisi uap air. Sisanya menetes <b>tanpa membawa panas</b>, dan ${k.sisa} W tertinggal di badanmu.`, 'no'); };
+    const segar = () => { const k = hitung(gL.v, gA.v, lari); tandai(+lari); tabel(); pesan(); if(tenang){ for(let i = 0; i < 50; i++) langkah(.05); lukis(); }
+      if(batas()) jejak.menetes = true; if(lari && gL.v >= 90 && !gA.v) jejak.lembap = true; if(jejak.lembap && lari && gL.v >= 90 && k.menetes < .05) jejak.kipas = true; lapor(isi, {...jejak}); };
+    const ulangi = () => { lari = sudah = false; jejak = {}; gL.v = 60; gA.v = 0; UAP = []; PANAS = []; TETES = []; Object.assign(v, {basah: .1, banjir: 0, panas: 0, genang: 0}); segar(); lukis(); };
+    const tenang = matchMedia('(prefers-reduced-motion: reduce)').matches, gelung = putaran(h => { langkah(h); lukis(); });
+    tulisan(); for(let i = 0; i < 40; i++) lukis(); segar(); if(!tenang) awasi(s, gelung);
+  });
+  misi('keringat', {menetes: k => k.menetes, lembap: k => k.lembap, kipas: k => k.kipas});
 })();
