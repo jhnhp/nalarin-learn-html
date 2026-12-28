@@ -15,8 +15,8 @@ module.exports = {
     tombol('Selisihnya'); geser(0, 3); geser(1, 5); geser(2, 40); await harap('selisih 40 ribu, 3 : 5', 'selisih');`},
   'rasio-tiga-bagian': {samakan: `
     geser(0, 3); geser(1, 2); await harap('9 : 6 : 8', 'temu');
-    tombol('Pasangan 2'); geser(0, 2); await harap('10 : 4 : 3', 'sekali');
-    tombol('Pasangan 3'); geser(0, 2); geser(1, 3); await harap('8 : 6 : 3', 'akhir');`, pindah: `
+    tombol('Soal 2'); geser(0, 2); await harap('10 : 4 : 3', 'sekali');
+    tombol('Soal 3'); geser(0, 2); geser(1, 3); await harap('8 : 6 : 3', 'akhir');`, pindah: `
     geser(0, 6); await harap('12 : 12', 'sama');
     geser(0, 12); await harap('6 : 18', 'balik');
     tombol('Tambah dari luar'); geser(0, 3); await harap('18 : 9', 'tambah');`},

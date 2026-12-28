@@ -24,9 +24,9 @@ meleset: Seluruhnya $1 + 2 + 3 = 6$ bagian, jadi satu bagian $24 : 6 = 4$ ember.
 
 :::alat samakan Samakan balok jingga
 Kedua rasio punya satu warna yang sama, jingga. Kalikan tiap baris sampai panjang jingganya sama.
-misi: temu | Gabungkan Pasangan 1, yaitu $3 : 2$ dan $3 : 4$
-misi: sekali | Di Pasangan 2, cukup kalikan satu baris
-misi: akhir | Gabungkan juga Pasangan 3
+misi: temu | Selesaikan Soal 1, yaitu $3 : 2$ dan $3 : 4$
+misi: sekali | Selesaikan Soal 2. Cukup kalikan satu baris
+misi: akhir | Selesaikan Soal 3
 :::
 
 :::alat pindah Pindahkan atau tambah
