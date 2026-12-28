@@ -1307,7 +1307,7 @@ def n8_hati():
     """Hati dari depan, 250 x 200 satuan SVG. x = 125 + 11,2 x, y = 93 - 11,2 z. Gelambir kanan (besar) di sekitar (75; 90), gelambir kiri (kecil) (190; 65), batasnya dari (136; 35) ke (141; 108), kantong empedu (84; 158)."""
     with Kumpul() as g: _hati_besar()
     induk(g.isi, (0, 0, .7), (0, 0, 0), 1.12); _studio(); kamera_datar(25, 0, (0, 0, 0)); return dict(tembus=True)
-def _tetes(P, m, skala=(1, .7, 1.2)): return [bola(r, p, m, skala, 20) for *p, r in P]
+def _tetes_bola(P, m, skala=(1, .7, 1.2)): return [bola(r, p, m, skala, 20) for *p, r in P]
 def n8_torso_ekskresi():
     """Badan dari depan dengan empat organ ekskresi, 360 x 400 satuan SVG. x = 180 + 21 x, y = 389 - 21 z satuan torso; kiri gambar = kanan pemilik tubuh.
     Paru-paru kanan (135; 142), kiri (228; 142), y 71-215. Hati (150; 208), kantong empedu (149; 230). Ginjal kanan (144; 242) sebagian tertutup hati, ginjal kiri (216; 229). Ureter turun ke kandung kemih (180; 344). Kulit berkeringat: lengan kanan gambar (283; 160), lengan kiri gambar (77; 160).
@@ -1322,7 +1322,7 @@ def n8_torso_ekskresi():
         while len(T) < 26:
             i = 1 if len(T) < 17 else -1; z = r.uniform(9.4, 13.1); c = float(np.interp(z, [9.4, 11, 12.5, 13.05], [5.35, 5.1, 4.65, 4.3])); R = float(np.interp(z, [9.4, 11, 12.5], [.86, .98, 1.02])); u = r.uniform(-.72, .80); q = r.uniform(.10, .19)
             if all(math.hypot(c * i + u * R * i - p[0], z - p[2]) > q + p[3] + .09 for p in T): T.append((c * i + u * R * i, .40 - R * (1 - u * u) ** .5, z, q))
-        _tetes(T, a)
+        _tetes_bola(T, a)
     induk(g.isi, (0, 0, -9.0 * s), (0, 0, 0), s); _studio(); kamera_datar(40, 0, (0, 0, 0)); return dict(tembus=True)
 
 # ---------- kulit ----------
@@ -1389,7 +1389,7 @@ def n8_organ_ikon():
     induk(g.isi, (X[0], 0, 0), (0, 0, 0), .98)
     with Kumpul() as g: [_paru_potong(q, .04, 2, cabang=False) for q in (False, True)]; _trakea(15.95, 0)
     induk(g.isi, (X[1], 0, -12.12 * 1.68), (0, 0, 0), 1.68)
-    with Kumpul() as g: _balok_kulit(-5.6, 5.6, 6, 8.6, [(-1.7, -4.7, 1.45)], [(2.2, -4.9, 3.4)], .09, 4); m = mat('tetes keringat', '#bfe9f4', .04, lapis=1, alfa=.9); _tetes([(-1.7, .1, .55, .62), (-3.9, 2.4, .40, .46), (.7, 3.2, .42, .50), (4.6, 1.6, .36, .42)], m, (1, 1, 1.05))
+    with Kumpul() as g: _balok_kulit(-5.6, 5.6, 6, 8.6, [(-1.7, -4.7, 1.45)], [(2.2, -4.9, 3.4)], .09, 4); m = mat('tetes keringat', '#bfe9f4', .04, lapis=1, alfa=.9); _tetes_bola([(-1.7, .1, .55, .62), (-3.9, 2.4, .40, .46), (.7, 3.2, .42, .50), (4.6, 1.6, .36, .42)], m, (1, 1, 1.05))
     induk(g.isi, (X[2], 0, 1.75), (.24, 0, 0), 1.10)
     with Kumpul() as g: _hati_besar(.10)
     induk(g.isi, (X[3], 0, .45), (0, 0, 0), .66)
