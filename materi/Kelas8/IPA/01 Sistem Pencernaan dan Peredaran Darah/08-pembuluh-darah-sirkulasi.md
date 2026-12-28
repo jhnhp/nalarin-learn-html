@@ -10,7 +10,7 @@ skrip: darah
 
 ![Seorang anak keheranan di samping rak berisi lima belas galon air, satu galon setengah penuh, dan sebuah jeriken kecil](gambar/galon.webp)
 
-Setiap denyut, jantung orang dewasa memompa sekitar 70 mL darah. Dalam satu jam jumlahnya sekitar 294 liter, lebih dari 15 galon air. Padahal seluruh darah di tubuhnya hanya [sekitar 5 liter](https://openstax.org/books/anatomy-and-physiology/pages/18-1-an-overview-of-blood), sebanyak isi jeriken kecil itu.
+Setiap denyut, jantung orang dewasa memompa [sekitar 70 mL](https://openstax.org/books/anatomy-and-physiology-2e/pages/19-3-cardiac-cycle) darah. Dalam satu jam jumlahnya sekitar 294 liter, lebih dari 15 galon air. Padahal seluruh darah di tubuhnya hanya [sekitar 5 liter](https://openstax.org/books/anatomy-and-physiology/pages/18-1-an-overview-of-blood), sebanyak isi jeriken kecil itu.
 
 :::tanya
 Dari mana datangnya darah sebanyak itu, dan ke mana perginya?

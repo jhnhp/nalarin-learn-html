@@ -60,7 +60,7 @@ Sel darah merah mengangkut oksigen, sel darah putih melawan kuman, trombosit men
 
 ### Golongan darah
 Namanya menunjukkan antigen di sel darah merah.
-Plasmanya berisi antibodi untuk antigen yang tidak ia punya.
+Plasmanya berisi antibodi untuk antigen yang tidak ada di selnya.
 
 ### Jantung
 Serambi menerima darah, bilik memompanya.
@@ -114,8 +114,9 @@ benar: Itu dua hasil ukur, saat bilik menguncup dan saat bilik beristirahat.
 :::bertahap
 ### Lari sesudah sarapan
 Sarapanmu mengandung karbohidrat 60 g, protein 15 g, dan lemak 10 g. Berlari santai memakai 10 kkal setiap menit (angka contoh). Berapa lama energi sarapan itu cukup?
-1. $E = 4 \times 60 + 4 \times 15 + 9 \times 10 = 390$ kkal.
-2. $\dfrac{390}{10} = 39$ menit.
+1. Karbohidrat $4 \times 60 = 240$, protein $4 \times 15 = 60$, dan lemak $9 \times 10 = 90$ kkal.
+2. Jumlahnya $240 + 60 + 90 = 390$ kkal.
+3. Cukup untuk $\dfrac{390}{10} = 39$ menit.
 ### Darah untuk otot
 Saat berlari, jantungmu berdenyut 150 kali per menit dan memompa 80 mL setiap denyut. Tujuh persepuluh darahnya menuju otot (angka contoh).
 1. Setiap menit jantung memompa $150 \times 80 =$ [[12000]] mL, atau 12 liter.

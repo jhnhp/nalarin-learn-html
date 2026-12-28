@@ -44,7 +44,7 @@ Setelah diputar, bagian yang berat turun ke dasar tabung. Karena bisa dipisahkan
 |---|---|---|
 | Plasma | sekitar 55% darah | mengangkut sari makanan dan sisa metabolisme |
 | Sel darah merah (eritrosit) | sekitar 45% darah | mengangkut oksigen |
-| Sel darah putih (leukosit) | 1 untuk sekitar 700 sel darah merah | melawan kuman |
+| Sel darah putih (leukosit) | [1 untuk sekitar 700](https://www.msdmanuals.com/home/blood-disorders/biology-of-blood/components-of-blood) sel darah merah | melawan kuman |
 | Keping darah (trombosit) | 1 untuk sekitar 20 sel darah merah | menutup luka dan memulai pembekuan |
 
 Sel darah merah tidak punya inti, jadi isinya penuh **hemoglobin**, zat berwarna merah yang mengikat oksigen. Untuk membuatnya, tubuh memerlukan zat besi.
