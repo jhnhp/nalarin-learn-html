@@ -105,7 +105,7 @@
       {nama: 'satu nefron', kata: 'Perbesaran 50 kali: satu <b>nefron</b>, saringan terkecil ginjal. Tiap ginjal punya sekitar <b>satu juta nefron</b> seperti ini, dan semuanya bekerja bersamaan.',
        bagian: [{n: 'Glomerulus', label: [P('glomerulus', 102, 53, 6, 46)], kata: 'Gumpalan kapiler sebesar titik. Tekanan darah di dalamnya mendorong air dan zat kecil menembus dindingnya. Sel darah dan protein terlalu besar untuk lewat.'},
          {n: 'Kapsul Bowman', label: [P('kapsul Bowman', 83, 68, 6, 118)], kata: 'Mangkuk yang menadah cairan hasil saringan glomerulus. Cairan itu belum urine, namanya urine primer.'},
-         {n: 'Lengkung Henle', label: [P('lengkung Henle', 104, 228, 6, 336)], kata: 'Bagian yang turun ke medula lalu naik lagi. Di sinilah sebagian besar air ditarik kembali ke darah, jadi cairannya menyusut banyak.'},
+         {n: 'Lengkung Henle', label: [P('lengkung Henle', 104, 228, 6, 336)], kata: 'Bagian yang turun ke medula lalu naik lagi. Air dan garam terus ditarik kembali ke darah di sini, jadi cairannya makin sedikit.'},
          {n: 'Saluran pengumpul', label: [P('saluran pengumpul', 227, 170, 354, 292, true)], kata: 'Pipa lurus tempat tetesan dari banyak nefron berkumpul, lalu turun menembus medula ke papila.'}]},
     ];
     // perjalanan setetes: tingkat, jalur dalam satuan kotak, warna, nama bagian, dan kalimatnya
