@@ -16,8 +16,8 @@
   // gerak yang terus berjalan sampai dihentikan; fn(selang, detik)
   const putaran = fn => { let nomor = 0, lalu; const detak = kini => { const d = jepit(0, (kini - lalu) / 1000, .05); lalu = kini; nomor = requestAnimationFrame(detak); fn(d, kini / 1000); };
     return {mulai(){ if(!nomor){ lalu = performance.now(); nomor = requestAnimationFrame(detak); } }, henti(){ cancelAnimationFrame(nomor); nomor = 0; }, get jalan(){ return nomor > 0; }}; };
-  // gerak yang terus berjalan berhenti sendiri selama alatnya tidak terlihat di layar
-  const awasi = (s, gelung) => new IntersectionObserver(e => { if(e.at(-1).isIntersecting) gelung.mulai(); else gelung.henti(); }).observe(s);
+  // memanggil fn(true) saat alatnya terlihat di layar dan fn(false) saat tidak, supaya gerak yang terus berjalan bisa berhenti
+  const awasi = (s, fn) => new IntersectionObserver(e => fn(e.at(-1).isIntersecting)).observe(s);
   // tombol di dalam gambar: satu pendengar untuk seluruh bidang, dan fokus papan ketik dikembalikan sesudah digambar ulang
   const tekanan = (s, fn) => { s.addEventListener('click', e => { const g = e.target.closest('[data-t]'); if(g) fn(g.dataset.t); });
     s.addEventListener('keydown', e => { if(e.key !== 'Enter' && e.key !== ' ') return; const g = e.target.closest('[data-t]'); if(g){ e.preventDefault(); fn(g.dataset.t); } }); };
@@ -354,7 +354,85 @@
       if(batas()) jejak.menetes = true; if(lari && gL.v >= 90 && !gA.v) jejak.lembap = true; if(jejak.lembap && lari && gL.v >= 90 && k.menetes < .05) jejak.kipas = true; lapor(isi, {...jejak}); };
     const ulangi = () => { lari = sudah = false; jejak = {}; gL.v = 60; gA.v = 0; UAP = []; PANAS = []; TETES = []; Object.assign(v, {basah: .1, banjir: 0, panas: 0, genang: 0}); segar(); lukis(); };
     const tenang = matchMedia('(prefers-reduced-motion: reduce)').matches, gelung = putaran(h => { langkah(h); lukis(); });
-    tulisan(); for(let i = 0; i < 40; i++) lukis(); segar(); if(!tenang) awasi(s, gelung);
+    tulisan(); for(let i = 0; i < 40; i++) lukis(); segar(); if(!tenang) awasi(s, ya => { if(ya) gelung.mulai(); else gelung.henti(); });
   });
   misi('keringat', {menetes: k => k.menetes, lembap: k => k.lembap, kipas: k => k.kipas});
+
+  /* ---------- 10. dialisis: urea menembus dinding serat ---------- */
+  buat('dialisis', isi => {
+    /* Dua ruang yang dipisahkan selaput: cairan tubuh 40 L dan cairan pembilas 0,2 L di dalam tabung (angka contoh). Urea pindah = 16 L/jam x (kadar darah - kadar pembilas), dan pembilas baru mengalir 48 L/jam (800 mL/menit).
+       Selama mengalir, kadar pembilas seperempat kadar darah dan darahnya turun menurut C = C0 e^(-0,3 t): 150 menjadi 111, 82, 61, lalu 45 mg/dL sesudah 4 jam (turun 70%). Itu cocok dengan ukuran cuci darah yang cukup menurut NIDDK:
+       K x t / V = 12 x 4 / 40 = 1,2 dan urea turun sedikitnya 65%. Kalau alirannya dihentikan, kadar kedua sisi sama dalam beberapa menit, C = (40 darah + 0,2 pembilas) / 40,2, lalu tidak berubah lagi.
+       Batas normal 10-40 mg/dL dari urea nitrogen 5-20 mg/dL (NBK305) dikalikan 2,14. */
+    const MULA = 150, JAM = 6, NORMAL = [10, 40], VD = 40, VP = .2, nilai = (q, u) => q.alir ? q.d0 * Math.exp(-.3 * u) : u ? (VD * q.d0 + VP * q.p0) / (VD + VP) : q.d0;
+
+    /* Bidang: tabung y 0-92; serat yang diperbesar digeser D satuan ke atas: dinding atas y 133-143, rongga darah 143-207, dinding bawah 207-217, cairan pembilas 102-133 dan 217-250; lalu keterangan dan grafik. */
+    const D = -6, LUBANG = [14.5, 25.5, 38, 50, 62, 73.5, 85.5, 97.5, 108, 121, 132, 145, 155.5, 167.5, 180, 191.5, 204, 215.5, 226.5, 239, 250.5, 262.5, 274, 286, 297, 310, 322, 333, 345];
+    const RUANG = [[148, 202], [106.5, 127], [223, 245.5]], MULUT = [null, [145.5, 129], [204.5, 221]], KADAR0 = 30, GY = c => 400 - .56 * c, GX = j => 40 + 32 * j;
+    const s = bidang(isi, 422, 'Tabung saringan cuci darah dan satu seratnya yang diperbesar. Darah mengalir di dalam serat, cairan pembilas di luarnya. Di bawahnya grafik kadar urea di darah setiap jam.');
+    s.innerHTML = `<defs><clipPath id="serat-dalam"><rect x="9" y="100" width="342" height="152"/></clipPath></defs><svg width="360" height="92" viewBox="0 0 360 92"><path d="M0 59H46M314 59H360" stroke="#c0202c" stroke-width="10.5" opacity=".9"/><path data-g="selang" d="M104 0V19M256 0V19" stroke="${TOSKA}" stroke-width="9.5" opacity=".42"/><image href="${GAMBAR}mesin-cuci-darah.webp" width="360" height="250"/><rect x="111" y="36" width="138" height="46" fill="#b3121f" opacity=".3" style="mix-blend-mode:multiply"/></svg><g data-g="tabung"></g>` +
+      `<path d="M170.5 65L9 102M189.5 65L351 102" stroke="var(--surface)" stroke-width="3.6"/><path d="M170.5 65L9 102M189.5 65L351 102" stroke="var(--muted)" stroke-width="1.4"/><path d="M9 102H351V134H9ZM9 216H351V250H9Z" fill="${TOSKA}" opacity=".17"/><path data-g="penuh" d="M9 102H351V134H9ZM9 216H351V250H9Z" fill="${UNGU}" opacity="0"/>` +
+      `<g data-g="arus"></g><svg y="${130 + D}" width="360" height="96" viewBox="0 130 360 96"><image href="${GAMBAR}mesin-cuci-darah.webp" width="360" height="250"/></svg><g clip-path="url(#serat-dalam)"><g data-g="sel"></g><g data-g="urea"></g></g><g data-g="tulisan"></g><g data-g="grafik"></g>`;
+    const [gTabung, penuh, gArus, gSel, gUrea, gTulisan, gGrafik] = ['tabung', 'penuh', 'arus', 'sel', 'urea', 'tulisan', 'grafik'].map(n => s.querySelector(`[data-g="${n}"]`));
+    const tombol = deret(isi, ['Cuci 1 jam', 'Ulangi', 'Hentikan cairan pembilas'], i => [cuci, ulangi, keran][i]()), kata = kabar(isi);
+    let r, t, jarak, jarakP, vd, vp, alir, darah, pembilas, riwayat, berjalan, UREA, antre, jejak = {}, terlihat = false;
+
+    /* ----- titik urea: 1 titik kira-kira 5 mg/dL. b.s = 0 di dalam serat, 1 di cairan atas, 2 di cairan bawah; b.q terisi selama titiknya menembus dinding ----- */
+    const baru = (x, w = 0) => ({x, w, s: 0, f: r(), p: r() * 6.28, q: null, y: 0, diam: true});
+    const tinggi = b => RUANG[b.s][0] + (RUANG[b.s][1] - RUANG[b.s][0]) * b.f;
+    const gerak = h => { t += h; vd = vd + ((berjalan ? 1 : 0) - vd) * (1 - Math.exp(-h / .22)); vp = vp + ((berjalan && alir ? 1 : 0) - vp) * (1 - Math.exp(-h / .3)); jarak += 85 * vd * h; jarakP += 110 * vp * h;
+      const banyak = KADAR0 * darah / MULA; antre += h * 85 * vd * banyak / 342; for(; antre > 1; antre--) UREA.push(baru(8 - 6 * r()));
+      const ada = [0, 0, 0]; UREA.forEach(b => { ada[b.q ? b.q.ke : b.s]++; }); const kurang = (KADAR0 * pembilas / MULA - ada[1] - ada[2]) / 6;
+      UREA.forEach(b => { if(b.diam){ b.y = tinggi(b); b.diam = false; }
+        if(b.q){ const q = b.q; q.u += h / .72; if(q.u >= 1){ b.s = q.ke; b.f = r(); b.x = q.xh; b.y = q.yb; b.q = null; } else if(q.u < .55){ const w = mulus(q.u / .55); b.x = q.x + (q.xh - q.x) * w; b.y = q.y + (q.ya - q.y) * w; } else { b.x = q.xh; b.y = q.ya + (q.yb - q.ya) * (q.u - .55) / .45; } return; }
+        b.x += ((b.s ? -110 * vp : 85 * vd) + 12 * Math.sin(2.3 * t + b.p)) * h; b.y = jepit(RUANG[b.s][0], b.y + ((tinggi(b) - b.y) / .9 + 15 * Math.sin(1.9 * t + 1.7 * b.p) + 10 * Math.cos(3.1 * t + b.p)) * h, RUANG[b.s][1]);
+        if(!alir && b.s) b.x = jepit(13, b.x, 347);
+        if(berjalan && vd > .5 && b.x > 14 && b.x < 345 && r() < .6 * h * jepit(.12, 1 + (b.s ? -kurang : kurang), 2.8)){ const ke = b.s ? 0 : Math.abs(ada[1] - ada[2]) > 2 ? (ada[1] < ada[2] ? 1 : 2) : b.y < 175 ? 1 : 2, m = MULUT[ke || b.s], tuju = b.x + (b.s ? -110 * vp : 85 * vd) * .3, xh = LUBANG.reduce((a, l) => Math.abs(l - tuju) < Math.abs(a - tuju) ? l : a, 999); b.q = {u: 0, x: b.x, y: b.y, xh, ke, ya: m[ke ? 0 : 1], yb: m[ke ? 1 : 0]}; } });
+      UREA = UREA.filter(b => b.s ? b.x > 5 : b.x < 356); };
+
+    const SEL = [[12, 160], [52, 187], [93, 171], [131, 195], [172, 157], [209, 182], [251, 166], [290, 193], [334, 176]], PROTEIN = [[30, 178], [73, 156], [112, 191], [190, 199], [230, 154], [270, 183], [312, 160], [352, 199]], keliling = (x, d, n) => ((x + d) % n + n) % n;
+    const panahKecil = (x, y, a, w) => `<path d="M-3.4 -3.8L1.6 0L-3.4 3.8" transform="translate(${n1(x)} ${n1(y)}) rotate(${a})" fill="none" stroke="${w}" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>`;
+    const lukis = () => { const bersih = [0, 1, 2];
+      gTabung.innerHTML = `<g>${bersih.map(i => panahKecil(4 + keliling(13 * i + 4, .45 * jarak, 39), 59, 0, '#fff') + panahKecil(318 + keliling(13 * i + 4, .45 * jarak, 39), 59, 0, '#fff')).join('')}</g>` +
+        (alir ? [0, 1].map(i => panahKecil(104, 25 - keliling(12 * i + 3, .35 * jarakP, 24), -90, TOSKA) + panahKecil(256, 1 + keliling(12 * i + 3, .35 * jarakP, 24), 90, TOSKA)).join('') : [104, 256].map(x => `<rect x="${x - 9}" y="8" width="18" height="6.5" rx="3" fill="${MERAH}" stroke="var(--surface)" stroke-width="1.6"/>`).join(''));
+      gArus.innerHTML = vp > .05 ? [[108, 0], [118, 77], [128, 31], [225, 52], [236, 5], [246, 88]].map(([y, a], i) => [0, 171].map(b => { const x = 351 - keliling(a + b, jarakP, 342); return `<path d="M${n1(Math.max(9, x - 26))} ${y}H${n1(Math.max(9, x))}" stroke="${TOSKA}" stroke-width="1.8" stroke-linecap="round" opacity="${(.5 * vp).toFixed(2)}"/>`; }).join('')).join('') : '';
+      gSel.innerHTML = SEL.map(([x, y], i) => { const a = keliling(x, jarak, 370) - 5, b = y + 2 * Math.sin(1.3 * t + i); return `<circle cx="${n1(a)}" cy="${n1(b)}" r="9.5" fill="#d8352f" stroke="#971a1f" stroke-width="1.4"/><circle cx="${n1(a)}" cy="${n1(b)}" r="4.2" fill="#b3221f"/>`; }).join('') +
+        PROTEIN.map(([x, y], i) => `<circle cx="${n1(keliling(x, jarak, 370) - 5)}" cy="${n1(y + 2.4 * Math.sin(1.6 * t + 2 * i))}" r="5.4" fill="#8f98ad" stroke="#5a6283" stroke-width="1.3"/>`).join('');
+      gUrea.innerHTML = UREA.map(b => `<circle cx="${n1(b.x)}" cy="${n1(b.y)}" r="3" fill="${UNGU}" stroke="var(--surface)" stroke-width=".9"/>`).join('');
+      penuh.setAttribute('opacity', riwayat.length || berjalan ? (.2 * pembilas / MULA).toFixed(3) : 0); grafik(); };
+
+    /* ----- grafik kadar di darah per jam, lalu dua kolom: kadar di darah dan di cairan pembilas saat ini ----- */
+    const tek = (x, y, t, a = '', w = 'var(--ink)') => `<text x="${n1(x)}" y="${n1(y)}" ${a} font-size="15" font-weight="700" fill="${w}">${t}</text>`, tengah = 'text-anchor="middle"', redup = 'text-anchor="middle" font-weight="600"';
+    const kolom = (x, c, tepi, nama, tahu) => `<path d="M${x - 17} ${GY(MULA) - 3}V${GY(0) - 4}q0 5 5 5h24q5 0 5 -5V${GY(MULA) - 3}" fill="var(--surface)" stroke="${tepi}" stroke-width="2" stroke-linecap="round"/>` + (c > 3 && tahu ? `<rect x="${x - 15.6}" y="${n1(GY(c))}" width="31.2" height="${n1(.56 * c - 1.4)}" rx="3.6" fill="${UNGU}" opacity=".88"/>` : '') +
+      (tahu ? label(x, Math.min(GY(c) - 7, 385), Math.round(c), tengah) : label(x, 364, '?', tengah)) + tek(x, 416, nama, redup, 'var(--muted)');
+    const grafik = () => { let d = `M${GX(0)} ${n1(GY(MULA))}`; riwayat.forEach((q, i) => { for(let u = .1; u <= q.u + .001; u += .1) d += `L${n1(GX(i + u))} ${n1(GY(nilai(q, u)))}`; });
+      const T = [[0, MULA], ...riwayat.filter(q => q.u >= 1).map((q, i) => [i + 1, nilai(q, 1)])], akhir = riwayat.length ? riwayat.length - 1 + riwayat.at(-1).u : 0, tahu = riwayat.length > 0, beda = darah - pembilas;
+      gGrafik.innerHTML = tek(2, 288, 'kadar urea (mg/dL)', 'font-weight="600"', 'var(--muted)') + `<rect x="${GX(0)}" y="${n1(GY(NORMAL[1]))}" width="${354 - GX(0)}" height="${n1(.56 * (NORMAL[1] - NORMAL[0]))}" fill="var(--ok)" opacity=".2"/><path d="M${GX(0)} ${GY(0)}H${GX(JAM) + 8}M${GX(0)} ${GY(0)}V${n1(GY(MULA) - 4)}" stroke="var(--line-2)" stroke-width="1.6" fill="none"/>` +
+        tek(GX(0) + 6, 391, 'normal 10–40', '', 'color-mix(in srgb, var(--ok) 70%, var(--ink))') + Array.from({length: JAM + 1}, (_, j) => tek(GX(j), 416, j, redup, 'var(--muted)')).join('') + tek(2, 416, 'jam', 'font-weight="600"', 'var(--muted)') +
+        `<path d="${d}" fill="none" stroke="${UNGU}" stroke-width="3" stroke-linejoin="round"/>` + (berjalan ? `<circle cx="${n1(GX(akhir))}" cy="${n1(GY(darah))}" r="4.4" fill="${UNGU}"/>` : '') +
+        T.map(([j, c]) => `<circle cx="${GX(j)}" cy="${n1(GY(c))}" r="4.6" fill="${UNGU}" stroke="var(--surface)" stroke-width="1.6"/>` + label(GX(j), GY(c) - 9, Math.round(c), tengah)).join('') +
+        kolom(275, darah, '#c0202c', 'darah', true) + kolom(331, tahu ? pembilas : 0, TOSKA, 'cairan', tahu) + (!tahu ? '' : Math.abs(beda) < 2 ? label(303, 377, '=', tengah) : panahTepi(294.5, 372, 311.5, 372, UNGU, jepit(2, beda / 24, 4.8))); };
+    const tulisan = () => { gTulisan.innerHTML = ['darah', 'masuk'].map((w, i) => label(3, 17 + 17 * i, w)).join('') + ['darah', 'keluar'].map((w, i) => label(357, 17 + 17 * i, w, 'text-anchor="end"')).join('') + label(180, 19, alir ? 'cairan pembilas' : 'cairan berhenti', tengah, alir ? `color-mix(in srgb, ${TOSKA} 84%, var(--ink))` : MERAH) +
+      `<circle cx="38" cy="263" r="3.4" fill="${UNGU}"/>` + tek(46, 268, 'urea') + `<circle cx="101" cy="263" r="5.4" fill="#8f98ad" stroke="#5a6283" stroke-width="1.3"/>` + tek(111, 268, 'protein') + `<circle cx="190" cy="263" r="7.6" fill="#d8352f" stroke="#971a1f" stroke-width="1.3"/><circle cx="190" cy="263" r="3.4" fill="#b3221f"/>` + tek(202, 268, 'sel darah merah'); };
+
+    const catat = k => { if(!jejak[k]){ jejak[k] = true; lapor(isi, {...jejak}); } }, segar = () => { const habis = riwayat.length >= JAM; tombol[0].textContent = riwayat.length ? 'Cuci 1 jam lagi' : 'Cuci 1 jam'; tombol[2].textContent = alir ? 'Hentikan cairan pembilas' : 'Alirkan cairan pembilas'; tombol.forEach((b, i) => { b.disabled = berjalan || (!i && habis); }); tulisan(); lukis(); };
+    const gelung = putaran(h => { gerak(h); if(berjalan) maju(h); lukis(); }), hidup = () => { if(terlihat || berjalan) gelung.mulai(); else gelung.henti(); }, tenang = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const maju = h => { const q = riwayat.at(-1); q.u = Math.min(1, q.u + h / (q.alir ? 3.8 : 4.6)); darah = nilai(q, q.u); const tuju = q.alir ? .25 * darah : darah; pembilas = q.u >= 1 ? tuju : pembilas + (tuju - pembilas) * (1 - Math.exp(-h / .8)); if(q.u >= 1) usai(q); };
+    const cuci = () => { if(berjalan || riwayat.length >= JAM) return; berjalan = true; riwayat.push({d0: darah, p0: pembilas, alir, u: 0}); segar();
+      kata(alir ? 'Satu jam dipercepat menjadi beberapa detik. Ikuti titik ungunya, lalu lihat ke mana cairan pembilas membawanya.' : 'Darahnya tetap mengalir, tetapi cairan di luar serat diam. Lihat titik ungu yang menumpuk di sana.');
+      if(tenang) while(berjalan){ gerak(.05); maju(.05); } else hidup(); };
+    const usai = q => { berjalan = false; const n = riwayat.length, a = Math.round(q.d0), b = Math.round(darah), T = riwayat.map(x => Math.round(x.d0) - Math.round(nilai(x, 1))), lancar = riwayat.every(x => x.alir), tutup = n >= JAM ? ' Grafiknya habis di jam ke-6, jadi tekan <b>Ulangi</b> untuk mencoba cara lain.' : '';
+      if(!q.alir) kata(`Mesinnya menyala satu jam, tetapi urea di darah ${a === b ? 'tetap' : `hanya berubah dari ${a} menjadi`} <b>${b} mg/dL</b>. Cairan yang tidak diganti cepat penuh urea. Begitu kadarnya sama di kedua sisi, urea yang keluar <b>sama banyak</b> dengan yang kembali.` + tutup, 'no');
+      else if(n === 1) kata(`Urea turun <b>${T[0]} mg/dL</b> dalam satu jam, dari ${a} menjadi ${b}. Tidak ada yang menyedotnya. Urea pindah sendiri lewat lubang dinding, karena kadarnya di cairan pembilas jauh lebih rendah. Tetapi ${b} masih hampir <b>tiga kali</b> batas normal.`);
+      else if(n === 3 && lancar) kata(`Jam ke-3 urea turun <b>${T[2]} mg/dL</b>. Sekarang lihat isi seratnya: sel darah merah dan protein masih di sana, karena terlalu besar untuk lubang dindingnya. Saringan di ginjalmu, glomerulus, juga menahan keduanya.`);
+      else if(n === 4 && lancar) kata(`Sesudah 4 jam ureanya tinggal <b>${b} mg/dL</b>, turun <b>70%</b> dan mendekati batas normal. Turunnya tiap jam makin sedikit, ${T.slice(0, 3).join(', ')}, lalu ${T[3]}, karena beda kadarnya makin kecil. Satu kali cuci darah memang sekitar 4 jam.`, 'ok');
+      else if(riwayat[n - 2].alir) kata(`Jam ke-${n} urea hanya turun <b>${T[n - 1]} mg/dL</b>, padahal jam sebelumnya ${T[n - 2]}. Mesinnya sama, tetapi beda kadar di kedua sisi makin kecil, jadi ureanya makin lambat pindah.` + tutup);
+      else kata(`Cairan pembilasnya mengalir lagi, dan urea di darah turun <b>${T[n - 1]} mg/dL</b> menjadi ${b}. Cairan baru membawa pergi urea yang sudah menembus dinding, jadi beda kadarnya terjaga.` + tutup);
+      if(q.alir){ catat('sebentar'); if(riwayat.filter(x => x.alir).length >= 4) catat('empat'); } else catat('jenuh'); segar(); hidup(); };
+    const keran = () => { alir = !alir; kata(alir ? 'Cairan pembilas baru siap mengalir lagi. Cuci satu jam lagi, lalu lihat garisnya.' : 'Cairan pembilasnya sekarang terkurung di luar serat dan tidak diganti. Tebak dulu apa yang terjadi pada garisnya, lalu cuci satu jam.'); segar(); };
+    const ulangi = () => { r = acak(77); t = 0; jarak = jarakP = 0; vd = vp = 0; alir = true; darah = MULA; pembilas = 0; riwayat = []; berjalan = false; antre = 0; jejak = {}; UREA = Array.from({length: KADAR0}, (_, i) => baru(16 + 328 * ((i * .618034 + .21) % 1))); gerak(.01); kata(AWAL); segar(); };
+    const AWAL = 'Ginjal orang ini sudah berhenti menyaring, jadi ureanya menumpuk sampai <b>150 mg/dL</b>. Nyalakan mesinnya satu jam, lalu ikuti titik ungu di dalam serat yang diperbesar.';
+    ulangi(); if(!tenang) awasi(s, ya => { terlihat = ya; hidup(); });
+  });
+  misi('dialisis', {sebentar: k => k.sebentar, empat: k => k.empat, jenuh: k => k.jenuh});
 })();
