@@ -242,8 +242,8 @@ def zt7_bejana():
 
 # ---------- latar diagram (awalan zt7d_) ----------
 def zt7d_partikel():
-    """Tiga kotak kaca 100 x 100 berisi bola partikel, 360 x 140; pusatnya x = 62, 180, 298 dan alas dalamnya y = 122. Kiri padat, tengah cair, kanan gas."""
-    X, Z = _xz(360, 140); k = _kc7('kaca kotak7'); m = mat('partikel7d', '#2f7fe0', .28, lapis=.8); a = _acak(8); R = .78
+    """Tiga kotak kaca 100 x 100 berisi bola partikel, 360 x 190; pusatnya x = 62, 180, 298 dan alas dalamnya y = 122. Kiri padat, tengah cair, kanan gas."""
+    X, Z = _xz(360, 190); k = _kc7('kaca kotak7'); m = mat('partikel7d', '#2f7fe0', .28, lapis=.8); a = _acak(8); R = .78
     for x in (62, 180, 298): [kubus(u, (X(x) + p, q, Z(72) + s), k, .06) for u, p, q, s in (((.18, 6.4, 10.2), -5.1, 0, 0), ((.18, 6.4, 10.2), 5.1, 0, 0), ((10.4, 6.4, .2), 0, 0, -5.1), ((10.2, .18, 10.2), 0, 3.2, 0))]; b = mat('rangka kotak7', '#26386f', .4, lapis=.5); [antara((X(x) + s * 5.1, -3.2, Z(72) - 5.1), (X(x) + s * 5.1, -3.2, Z(72) + 5.1), .10, b) for s in (-1, 1)]; [antara((X(x) - 5.1, -3.2, Z(72) + s * 5.1), (X(x) + 5.1, -3.2, Z(72) + s * 5.1), .10, b) for s in (-1, 1)]
     z0 = Z(72) - 5.0 + R
     for i in range(5):
@@ -274,8 +274,8 @@ def zt7d_kapal():
     kubus((5.0, 4, 2.8), (X(287), 0, Z(164)), b, .12); [bola(r, (X(x), -4.5, Z(y)), mat('gelembung7d', '#e6f6ff', .05, lapis=1, alfa=.7), seg=16) for x, y, r in ((284, 142, .22), (292, 130, .30), (286, 116, .24), (294, 104, .34))]
     langit([(-1, '#b9c3cf'), (0, '#ffffff'), (1, '#dfeaf8')], .55); lampu((-10, -30, 18), 9000, 9, '#ffffff', (0, 0, 0)); lampu((18, -22, 6), 2600, 8, '#ffe6c4', (0, 0, 0)); kamera_datar(36, 0); return dict(terang=.05)
 def zt7d_ph():
-    """Tujuh benda berjajar, 360 x 84, alasnya y = 80: cairan lambung (tabung kecil), jeruk nipis, susu, air, soda kue, sabun, pemutih. Pusatnya x = 30, 80, 130, 180, 230, 280, 330."""
-    X, Z = _xz(360, 84); z = Z(80); k = _kc7()
+    """Tujuh benda berjajar, 360 x 176, alasnya y = 80: cairan lambung (tabung kecil), jeruk nipis, susu, air, soda kue, sabun, pemutih. Pusatnya x = 30, 80, 130, 180, 230, 280, 330."""
+    X, Z = _xz(360, 176); z = Z(80); k = _kc7()
     with Kumpul() as g: bola(1.9, (0, 0, 2.6), mat('lambung7', '#e58a7f', .4, lapis=.5, sss=.3), (.92, .7, 1.15), 48); pipa([(-.5, 0, 4.2), (-.9, 0, 5.6), (-.9, 0, 6.6)], .5, mat('lambung7', '#e58a7f', .4, lapis=.5, sss=.3)); pipa([(1.1, 0, 1.6), (2.0, 0, 1.4), (2.3, 0, .4)], .5, mat('lambung7', '#e58a7f', .4, lapis=.5, sss=.3))
     induk(g.isi, (X(30), 0, z)); _nipis((X(80) - .5, -.3, z + 1.9), 1.9, (1.2, 0, -.15), True); _nipis((X(80) + 1.3, 1.6, z + 1.7), 1.7)
     _kotak_susu((X(130), 0, z), 3.35, .35); bubut([(0, 0), (1.5, 0), (1.65, .2), (1.95, 5.6), (1.78, 5.6), (1.5, .35), (0, .28)], k, (X(180), 0, z), seg=80, sudut=50); bubut([(0, .3), (1.47, .37), (1.70, 4.4), (0, 4.4)], cairan('air alat7', '#5fb7e6', .72, .03), (X(180), 0, z), seg=80, sudut=50)
@@ -284,21 +284,21 @@ def zt7d_ph():
     with Kumpul() as g: kubus((3.9, 2.5, 1.5), (0, 0, .85), mat('sabun7', '#8fd0b0', .35, lapis=.5, sss=.3), .5, seg=8); [bola(r, (p, q, s), mat('busa7', '#fbfdff', .1, lapis=1, alfa=.75), seg=20) for p, q, s, r in ((-1.2, -.9, 1.9, .55), (-.4, -1.0, 2.2, .7), (.5, -.9, 1.95, .5), (1.2, -.6, 2.0, .62), (.1, -.6, 2.9, .5), (-.9, -.4, 2.7, .42))]
     induk(g.isi, (X(280), 0, z), (0, 0, .12)); bubut([(0, 0), (1.6, 0), (1.75, .2), (1.75, 4.2), (1.2, 5.1), (.6, 5.5), (.6, 6.2), (0, 6.2)], mat('pemutih7', '#f5f7fb', .4, lapis=.4), (X(330), 0, z), seg=80, sudut=50); silinder(.78, .95, (X(330), 0, z + 6.0), mat('tutup pemutih7', '#2f62d9', .4, lapis=.4), .12); bubut([(1.77, 1.0), (1.80, 1.0), (1.80, 3.2), (1.77, 3.2), (1.77, 1.0)], mat('label pemutih7', '#2f7fe0', .5), (X(330), 0, z), seg=80); return _selesai(36, 6)
 def zt7d_gelas():
-    """Tiga gelas: teh jernih, santan, dan kopi tubruk yang ampasnya mengendap, 360 x 150. Pusatnya x = 62, 180, 298; alasnya y = 138; tingginya sampai y = 20."""
-    X, Z = _xz(360, 150); k = _kc7()
+    """Tiga gelas: teh jernih, santan, dan kopi tubruk yang ampasnya mengendap, 360 x 206. Pusatnya x = 62, 180, 298; alasnya y = 138; tingginya sampai y = 20."""
+    X, Z = _xz(360, 206); k = _kc7()
     for x, m, a in ((62, cairan('teh7', '#c8701e', .62, .03), 0), (180, mat('santan7', '#fff4d8', .45, lapis=.4, pijar=.22), 0), (298, cairan('kopi7', '#3a1f12', .90, .05), 1)):
         p = X(x); bubut([(0, 0), (3.2, 0), (3.45, .3), (4.0, 11.8), (3.76, 11.8), (3.2, .5), (0, .4)], k, (p, 0, Z(138)), seg=128, sudut=50); h = 9.6; r = lambda q: 3.16 + .56 * (q - .5) / 11.3; bubut([(0, .42), (r(.5), .5), (r(h), h), (0, h)], m, (p, 0, Z(138)), seg=128, sudut=50)
         if a: bubut([(0, .43), (r(.5) + .02, .5), (r(2.4) + .02, 2.2), (r(2.4) * .7, 2.45), (0, 2.6)], mat('ampas kopi7', '#1c0f08', .95, benjol=1, frek=16, jarak=.03), (p, 0, Z(138)), seg=128, sudut=50)
         silinder(5.0, .3, (p, 0, Z(142)), _keramik('#f0ead9'), .12, seg=96)
     return _selesai(36, 5)
 def zt7d_kubus():
-    """Enam kubus sama besar 40 x 40: gabus, es, aluminium, besi, tembaga, emas; 360 x 60, pusatnya x = 32, 91, 150, 209, 268, 327."""
-    X, Z = _xz(360, 60)
+    """Enam kubus sama besar 40 x 40: gabus, es, aluminium, besi, tembaga, emas; 360 x 110, pusatnya y = 34 dan x = 32, 91, 150, 209, 268, 327."""
+    X, Z = _xz(360, 110)
     for x, m in zip((32, 91, 150, 209, 268, 327), (mat('gabus7', '#dcb078', .95, benjol=.9, frek=14, ragam=.5, gelap='#a8783f', frek2=6), mat('es kubus7', '#d3eefb', .06, lapis=1, alfa=.80, pijar=.10), mat('aluminium alat7', '#dfe3e8', .30, logam=1, benjol=.05, frek=40), mat('besi kolam7', '#6d7480', .42, logam=.9, benjol=.15, frek=18), baja('tembaga7', '#d5804a', .24), mat('emas alat7', '#ffc83d', .20, logam=1, benjol=.02, frek=30))): kubus((3.5, 3.5, 3.5), (X(x), 0, 0), m, .22, (0, 0, .5), 5)
-    return _selesai(36, 18)
+    return _selesai(36, 18, (0, 0, -2.2))
 def zt7d_garam():
-    """Natrium di cawan, labu gas klorin, dan mangkuk garam dapur, 360 x 120. Pusatnya x = 60, 180, 300; alasnya y = 114."""
-    X, Z = _xz(360, 120); z = Z(114); a = _acak(5); kn, sg = mat('kulit natrium7', '#a9adb3', .7, logam=.35, benjol=.7, frek=7, ragam=.4, gelap='#7f838b'), mat('natrium segar7', '#eef1f5', .22, logam=1); C = lambda p, w: bubut([(0, 0), (2.4, 0), (2.6, .2), (4.0, 1.5), (4.3, 2.5), (4.05, 2.5), (3.7, 1.6), (2.4, .55), (0, .45)], _keramik(w), (p, 0, z), seg=96, sudut=45)
+    """Natrium di cawan, labu gas klorin, dan mangkuk garam dapur, 360 x 184. Pusatnya x = 60, 180, 300; alasnya y = 114."""
+    X, Z = _xz(360, 184); z = Z(114); a = _acak(5); kn, sg = mat('kulit natrium7', '#a9adb3', .7, logam=.35, benjol=.7, frek=7, ragam=.4, gelap='#7f838b'), mat('natrium segar7', '#eef1f5', .22, logam=1); C = lambda p, w: bubut([(0, 0), (2.4, 0), (2.6, .2), (4.0, 1.5), (4.3, 2.5), (4.05, 2.5), (3.7, 1.6), (2.4, .55), (0, .45)], _keramik(w), (p, 0, z), seg=96, sudut=45)
     C(X(60), '#f7f4ec')
     for p, q, s, u in ((-1.3, -.4, 2.5, 2.2), (1.4, -.2, 2.5, 2.1), (.1, .7, 4.1, 2.0)): r = [a.uniform(-.3, .3) for _ in range(3)]; kubus((u * 1.2, u, u * .95), (X(60) + p, q, z + s), kn, u * .16, r, 5); kubus((u * .95, .05, u * .70), (X(60) + p, q - u * .52, z + s), sg, .02, (r[0], r[1], 0))
     with Kumpul() as g: _labu_bulat((0, 0, 0), 1.42, .75, _kc7(), cairan('klorin alat7', '#c6dc3c', .48, .3))
