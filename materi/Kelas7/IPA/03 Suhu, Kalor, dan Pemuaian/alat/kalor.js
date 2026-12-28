@@ -10,7 +10,6 @@
   const kabar = isi => { const k = el('<div class="kabar" aria-live="polite"></div>'); isi.appendChild(k); return (t, jenis = '') => { k.className = 'kabar ' + jenis; k.innerHTML = t.replace(/(\d) (?=(kg|g|°[CRF]|K|k?J|mL|mm?|cm|jam|detik|menit)(?!\w))/g, '$1\u00a0'); }; };
   const kendali = isi => { const k = el('<div class="geser"></div>'); isi.appendChild(k); return k; };
   const deret = (isi, ...T) => { const d = el('<div class="deret"></div>'); isi.appendChild(d); return T.map(([t, fn, jenis]) => { const b = el(`<button type="button" class="btn sm${jenis ? '' : ' ghost'}">${t}</button>`); b.onclick = fn; d.appendChild(b); return b; }); };
-  const satu = t => `<span style="white-space:nowrap">${t}</span>`;
   const jepit = (x, a, b) => Math.max(a, Math.min(b, x));
   // angka acak yang selalu sama supaya gambarnya tidak berubah setiap dibuka
   const acak = b => () => (b = b * 16807 % 2147483647) / 2147483647;
@@ -31,7 +30,7 @@
       g += `<text x="310" y="266" font-size="19" font-weight="800" text-anchor="middle" fill="var(--ink)">${tulis(T, 1)} °C</text>`; s.innerHTML = g; };
     const cek = () => { henti(); jatuh = 1; segar(); const d = naik(), [nama, c] = BAHAN[b], q = 25 + naik(n + 1) > 86 || n > 14; bT.disabled = q; bA.disabled = 25 + naik(n + 5) > 86 || n > 10;
       kata(!n ? `Satu bata berisi 4.200 J. ${nama[0].toUpperCase() + nama.slice(1)} mulai dari 25 °C.` : `Suhunya naik <b>${tulis(d, 1)} °C</b>. ${M.v === 1 ? `Untuk naik 1 °C, 1 kg ${nama} butuh ${tulis(c)} J.` : `Massanya ${M.v} kali lipat, jadi butuh bata ${M.v} kali lebih banyak.`}`, Math.abs(d - 5) < .1 ? 'ok' : ''); lapor(isi, {b, m: M.v, d}); };
-    const beri = j => { if(25 + naik(n + j) > 86 || n + j > 15) return; henti(); let sisa = j; const satu = () => { n++; sisa--; henti = gerakkan(j > 1 ? .16 : .35, t => { jatuh = Math.min(1, t / (j > 1 ? .16 : .35)); segar(); }, () => sisa ? satu() : cek()); }; satu(); }; tB(0); cek();
+    const beri = j => { if(25 + naik(n + j) > 86 || n + j > 15) return; henti(); let sisa = j; const jatuhkan = () => { n++; sisa--; henti = gerakkan(j > 1 ? .16 : .35, t => { jatuh = Math.min(1, t / (j > 1 ? .16 : .35)); segar(); }, () => sisa ? jatuhkan() : cek()); }; jatuhkan(); }; tB(0); cek();
   });
   misi('bata', {air: k => k.b === 0 && k.m === 1 && Math.abs(k.d - 5) < .01, pasir: k => k.b === 2 && k.m === 1 && Math.abs(k.d - 5.06) < .05, dua: k => k.b === 0 && k.m === 2 && Math.abs(k.d - 5) < .01});
 

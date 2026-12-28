@@ -1,307 +1,2260 @@
 {
   "title": "Suhu, Kalor, dan Pemuaian",
-  "summary": "Suhu dan skala termometer, kalor dan kalor jenis, perubahan wujud, perpindahan kalor, serta pemuaian dan penerapannya.",
+  "summary": "Termometer dan empat skala suhu, kalor jenis, kalor untuk mengubah wujud, mencampur air panas dan dingin, pemuaian, sampai konduksi, konveksi, dan radiasi.",
   "status": "lengkap",
+  "versi": 2,
   "lessons": [
     {
       "id": "konsep-suhu-termometer",
-      "title": "Konsep Suhu, Derajat Panas, dan Prinsip Kerja Termometer",
+      "title": "Suhu dan Termometer",
       "kind": "simulasi",
-      "duration": "8 menit",
+      "duration": "11 menit",
+      "ringkas": "Dahi terasa hangat, jadi pasti demam? Uji dulu tanganmu, lalu rakit termometermu sendiri.",
+      "pola": "sains",
+      "sampul": "gambar/dahi.webp",
+      "skrip": "termometer",
+      "soal": [
+        [
+          2,
+          6
+        ]
+      ],
       "blocks": [
         {
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Tangan di dahi"
+        },
+        {
+          "type": "image",
+          "src": "gambar/dahi.webp",
+          "alt": "Seorang ibu meraba dahi anaknya yang berbaring di tempat tidur. Termometer digital tergeletak di meja",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
           "type": "text",
-          "html": "<p><b>Konsep Suhu, Derajat Panas, dan Prinsip Kerja Termometer</b>: Zat termometrik (raksa vs alkohol), kelebihan dan kekurangan, jenis termometer (klinis, bimetal, digital).</p>"
+          "html": "<p>Dahi anak ini terasa hangat di tangan. Termometernya masih tergeletak di meja.</p>"
         },
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Celah Sambungan Rel Kereta Api dan Mengapa Laut Dingin di Siang Terik",
-          "html": "<p>Pernahkah kamu memperhatikan mengapa para insinyur kereta api sengaja memberi celah renggang beberapa milimeter pada setiap sambungan rel baja? Jika rel dipasang rapat tanpa celah, di siang hari saat matahari terik rel baja akan memuai memanjang dan membengkok patah saling menekan!</p><p>Di pantai pada siang terik, pasir daratan terasa sangat panas menyengat telapak kaki, namun air laut terasa sejuk menyegarkan. Hal ini terjadi karena air memiliki <b>Kalor Jenis</b> raksasa penyerap energi termal.</p>"
+          "type": "tanya",
+          "html": "<p>Seberapa bisa dipercaya tangan yang meraba dahi?</p>"
         },
         {
-          "type": "callout",
-          "variant": "sejarah",
-          "title": "Kilas Balik Sejarah: Joseph Black Memisahkan Suhu, Kalor, dan Menemukan Kalor Laten",
-          "html": "<div class=\"history-meta\">\n  <span class=\"h-tag\">Tokoh: Joseph Black</span>\n  <span class=\"h-tag\">Tahun: 1760 M (Glasgow & Edinburgh, Skotlandia)</span>\n  <span class=\"h-tag\">Krisis: Orang zaman dulu bingung mengapa es batu yang meleleh membutuhkan banyak panas padahal suhunya tidak naik sama sekali (tetap 0 derajat Celsius).</span>\n</div>\n<p>Di Universitas Glasgow, kimiawan dan dokter Skotlandia <b>Joseph Black</b> melakukan serangkaian eksperimen pencampuran cairan dengan suhu berbeda. Black adalah ilmuwan pertama yang menyadari bahwa suhu adalah ukuran intensitas panas, sedangkan kalor adalah kuantitas energi termal yang berpindah.</p><p>Black merumuskan <b>Asas Black</b>: dalam sistem tertutup, kalor yang dilepas oleh benda panas tepat sama dengan kalor yang diserap oleh benda dingin. Ia juga menemukan <b>Kalor Laten</b>: panas tersembunyi yang diserap zat untuk mengubah wujud tanpa menaikkan suhunya.</p>"
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Sepuluh dahi"
+        },
+        {
+          "type": "tebak",
+          "id": "dahi",
+          "question": "<p>Sepuluh anak yang tidak demam diraba dahinya satu per satu. Kira-kira berapa anak yang disangka demam?</p>",
+          "options": [
+            "hampir tidak ada",
+            "sekitar 5 anak",
+            "hampir semuanya"
+          ],
+          "benar": 1,
+          "terbukti": "Menurut tinjauan 10 penelitian, kira-kira separuhnya salah disangka demam.",
+          "meleset": "Sekitar 5 anak. Menurut tinjauan 10 penelitian, kira-kira separuhnya salah disangka demam."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Rakit alat yang lebih teliti",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "kapiler",
+          "title": "Rakit termometermu",
+          "caption": "<p>Pilih cairan dan lebar pipanya, lalu geser suhunya. Tidak semua rakitan cocok untuk semua tempat.</p>",
+          "misi": [
+            {
+              "k": "didih",
+              "t": "Ukur air mendidih, 100&nbsp;°C"
+            },
+            {
+              "k": "kutub",
+              "t": "Ukur udara kutub, −45&nbsp;°C"
+            },
+            {
+              "k": "sempit",
+              "t": "Bandingkan pipa sempit dan pipa lebar"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Cairan memuai saat dipanaskan. Tambahan volumenya kecil sekali, tetapi di pipa yang sangat sempit, atau <b>pipa kapiler</b>, tambahan itu terlihat jelas.</p>"
+        },
+        {
+          "type": "alat",
+          "nama": "klinis",
+          "title": "Termometer demam",
+          "caption": "<p>Selipkan di ketiak, tunggu, lalu angkat. Perhatikan lekuk sempit di dekat tabung raksanya.</p>",
+          "misi": [
+            {
+              "k": "tunggu",
+              "t": "Tunggu sampai tiga menit"
+            },
+            {
+              "k": "angkat",
+              "t": "Angkat, lalu lihat kolom raksanya"
+            },
+            {
+              "k": "kibas",
+              "t": "Kibaskan supaya bisa dipakai lagi"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Tunggu sampai suhunya sama"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 120\" role=\"img\" aria-label=\"Sepuluh anak yang tidak demam. Lima di antaranya disangka demam saat dahinya diraba\"><text x=\"180\" y=\"12.5\" font-size=\"14.5\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--ink)\">tidak ada yang demam</text><path d=\"M54 43l-5 -7h10z\" fill=\"var(--w-j)\"/><circle cx=\"54\" cy=\"28\" r=\"9.5\" fill=\"var(--w-j)\"/><text x=\"54\" y=\"33\" font-size=\"15\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#fff\">!</text><path d=\"M90 43l-5 -7h10z\" fill=\"var(--w-j)\"/><circle cx=\"90\" cy=\"28\" r=\"9.5\" fill=\"var(--w-j)\"/><text x=\"90\" y=\"33\" font-size=\"15\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#fff\">!</text><path d=\"M162 43l-5 -7h10z\" fill=\"var(--w-j)\"/><circle cx=\"162\" cy=\"28\" r=\"9.5\" fill=\"var(--w-j)\"/><text x=\"162\" y=\"33\" font-size=\"15\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#fff\">!</text><path d=\"M270 43l-5 -7h10z\" fill=\"var(--w-j)\"/><circle cx=\"270\" cy=\"28\" r=\"9.5\" fill=\"var(--w-j)\"/><text x=\"270\" y=\"33\" font-size=\"15\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#fff\">!</text><path d=\"M342 43l-5 -7h10z\" fill=\"var(--w-j)\"/><circle cx=\"342\" cy=\"28\" r=\"9.5\" fill=\"var(--w-j)\"/><text x=\"342\" y=\"33\" font-size=\"15\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#fff\">!</text></svg>",
+          "src": "gambar/sepuluh-anak.webp",
+          "ukuran": [
+            720,
+            240
+          ],
+          "caption": "Ilustrasi hasil <a href=\"https://pesquisa.bvsalud.org/portal/resource/en/mdl-18039678\">tinjauan 10 penelitian</a>: separuh anak yang tidak demam salah disangka demam."
         },
         {
           "type": "callout",
           "variant": "definisi",
-          "title": "Definisi Konseptual: Derajat Kinetik Partikel, Perpindahan Termal & Pemuaian Ruang",
-          "html": "<p><b>Suhu:</b> Ukuran derajat panas dingin suatu zat, secara mikroskopis mencerminkan energi kinetik translasi rata-rata partikel penyusun zat.</p><p><b>Kalor (\\(Q\\)):</b> Energi termal yang berpindah secara spontan dari benda bersuhu lebih tinggi menuju benda bersuhu lebih rendah karena adanya perbedaan suhu.</p><p><b>Asas Black:</b> Pada pertukaran kalor antara dua zat atau lebih yang terisolasi tanpa energi luar yang masuk atau bocor: \\(Q_{\\text{lepas}} = Q_{\\text{terima}}\\).</p>"
-        },
-        {
-          "type": "callout",
-          "variant": "rumus",
-          "title": "Formulasi Utama Kalor, Perubahan Wujud & Pemuaian Panjang",
-          "html": "<div class=\"fc-display\">\n\\[ Q = m c \\Delta T, \\qquad Q = m L, \\qquad Q_{\\text{lepas}} = Q_{\\text{terima}}, \\qquad \\Delta L = L_0 \\alpha \\Delta T \\]\n</div>\n<table class=\"var-table\">\n  <thead><tr><th>Simbol</th><th>Besaran / Keterangan</th><th>Satuan / Domain</th></tr></thead>\n  <tbody>\n    <tr><td class=\"sym\"><i>Q</i></td><td>Jumlah kalor energi termal yang diserap atau dilepaskan</td><td class=\"unit\">\\(\\text{Joule (J)}\\)</td></tr>\n    <tr><td class=\"sym\"><i>m</i></td><td>Massa zat yang mengalami perubahan suhu atau wujud</td><td class=\"unit\">\\(\\text{kilogram (kg)}\\)</td></tr>\n    <tr><td class=\"sym\"><i>c</i></td><td>Kalor jenis zat (kapasitas panas per satuan massa)</td><td class=\"unit\">\\(\\text{J/(kg}\\cdot^\\circ\\text{C)}\\)</td></tr>\n    <tr><td class=\"sym\"><i>L</i></td><td>Kalor laten lebur atau kalor laten uap</td><td class=\"unit\">\\(\\text{J/kg}\\)</td></tr>\n    <tr><td class=\"sym\">\\(\\Delta T\\)</td><td>Perubahan selang suhu zat (\\(T_{\\text{akhir}} - T_{\\text{awal}}\\))</td><td class=\"unit\">^\\circ\\text{C} \\text{ atau Kelvin}</td></tr>\n    <tr><td class=\"sym\">\\(\\alpha\\)</td><td>Koefisien muai panjang zat padat</td><td class=\"unit\">^\\circ\\text{C}^{-1}</td></tr>\n  </tbody>\n</table>\n<p style=\"margin-top:10px;\"><small><b>Catatan Kunci:</b> Kalor jenis air bernilai sangat tinggi (\\(c_{\\text{air}} = 4.184\\text{ J/(kg}\\cdot\\text{K)}\\)), menjadikannya zat pendingin terbaik bagi mesin industri dan penstabil iklim bumi.</small></p>"
+          "title": "Suhu",
+          "html": "<p>Derajat panas atau dinginnya suatu benda. Alat untuk mengukurnya disebut termometer.</p>"
         },
         {
           "type": "text",
-          "html": "<p><b>Suhu</b> adalah ukuran derajat panas atau dinginnya suatu benda. Secara partikel, suhu menunjukkan rata-rata energi gerak partikel: makin tinggi suhu, makin cepat partikel bergerak. Perasaan kulit tidak dapat diandalkan untuk mengukur suhu, sehingga kita memakai <b>termometer</b>.</p>"
-        },
-        {
-          "type": "text",
-          "html": "<table><tr><th>Konsep</th><th>Inti</th></tr><tr><td>Suhu</td><td>derajat panas; C : R : (F − 32) : (K − 273) = 5 : 4 : 9 : 5</td></tr><tr><td>Kalor</td><td>Q = m·c·ΔT; berpindah dari suhu tinggi ke rendah</td></tr><tr><td>Perubahan wujud</td><td>suhu tetap selama berubah wujud</td></tr><tr><td>Perpindahan kalor</td><td>konduksi, konveksi, radiasi</td></tr><tr><td>Pemuaian</td><td>ΔL = L₀αΔT; luas 2α, ruang 3α; bimetal</td></tr></table>"
+          "html": "<p>Di ketiak, <b>kalor</b> mengalir dari badan yang lebih panas ke termometer yang lebih dingin. Setelah suhunya sama, aliran itu berhenti. Keadaan ini disebut <b>kesetimbangan termal</b>. Karena itulah termometer perlu ditunggu.</p>\n<table><thead><tr><th>Termometer</th><th>Cara kerjanya</th><th>Cocok untuk</th></tr></thead><tbody><tr><td>Raksa</td><td>raksa memuai di pipa kapiler</td><td>laboratorium, −39 sampai 357&nbsp;°C</td></tr><tr><td>Alkohol</td><td>alkohol memuai di pipa kapiler</td><td>tempat sangat dingin, −114 sampai 78&nbsp;°C</td></tr><tr><td>Digital</td><td>sensor listrik di ujungnya</td><td>badan dan makanan</td></tr><tr><td>Inframerah</td><td>menangkap pancaran permukaan</td><td>dahi dan mesin yang panas</td></tr></tbody></table>\n<p>Batas suhunya mengikuti <a href=\"https://openstax.org/books/college-physics/pages/14-3-phase-change-and-latent-heat\">titik beku dan titik didih</a> cairannya. Raksa mengilap sehingga mudah dilihat, dan tidak membasahi dinding kaca. Alkohol bening, jadi diberi warna.</p>"
         },
         {
           "type": "callout",
           "variant": "info",
-          "title": "Cara kerja termometer zat cair",
-          "html": "<p>Raksa atau alkohol di dalam pipa kapiler memuai saat dipanaskan sehingga naik, dan menyusut saat didinginkan. Raksa dipilih karena pemuaiannya teratur, mudah terlihat, tidak membasahi dinding, dan cepat menyesuaikan suhu.</p>"
+          "title": "Catatan buku",
+          "html": "<p>Halaman 86 menulis bahwa suhu mengalir. Yang mengalir sebenarnya kalor. Halaman 87 menulis tidak ada manusia bersuhu di bawah 30&nbsp;°C. Padahal, pernah ada pasien yang selamat setelah suhu tubuhnya turun sampai <a href=\"https://pubmed.ncbi.nlm.nih.gov/24882104/\">13,7&nbsp;°C</a>.</p>"
         },
         {
-          "type": "sim",
-          "src": "sim/termometer.html",
-          "title": "Skala termometer",
-          "height": 480,
-          "caption": "Geser suhu dan bandingkan keempat termometer. Pada suhu berapa skala Celsius dan Fahrenheit menunjukkan angka yang sama?"
+          "type": "bagian",
+          "nama": "Di dunia nyata",
+          "ikon": "globe",
+          "judul": "Mengukur demam sekarang"
         },
         {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Daging dimasak sampai 140 °F. Berapa derajat Celsius?</p>",
-          "steps": [
-            "C = ⁵⁄₉ × (F − 32) = ⁵⁄₉ × 108.",
-            "C = 60 °C."
-          ],
-          "answer": "60 °C"
+          "type": "nyata",
+          "items": [
+            {
+              "judul": "Batas demam",
+              "ikon": "termometer",
+              "html": "<p>Suhu tubuh yang normal <a href=\"https://medlineplus.gov/ency/article/001982.htm\">36,1 sampai 37,2&nbsp;°C</a>. Di atas 38&nbsp;°C biasanya berarti demam.</p>"
+            },
+            {
+              "judul": "Raksa pensiun",
+              "ikon": "tabung",
+              "html": "<p>Raksa beracun. Rumah sakit dan puskesmas di Indonesia harus <a href=\"https://health.detik.com/read/2019/08/01/062943/4647432/763/bahaya-termometer-ketiak-air-raksa-terlarang-mulai-2020\">berhenti memakainya paling lambat akhir 2020</a>. Gantinya termometer digital.</p>"
+            },
+            {
+              "judul": "Tanpa menyentuh",
+              "ikon": "gelombang",
+              "html": "<p>Termometer inframerah hanya membaca permukaan kulit. <a href=\"https://www.fda.gov/medical-devices/general-hospital-devices-and-supplies/non-contact-infrared-thermometers\">Jauhkan dari sinar matahari</a> supaya hasilnya tidak keliru.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Suhu 50 °C sama dengan ....",
+          "question": "<p>Termometer yang baru keluar dari kulkas diselipkan di ketiak. Apa yang terjadi?</p>",
           "options": {
-            "A": "40 °R",
-            "B": "122 °F",
-            "C": "323 K",
-            "D": "semua benar"
+            "A": "Suhu mengalir dari termometer ke ketiak",
+            "B": "Kalor mengalir dari ketiak ke termometer sampai suhunya sama",
+            "C": "Kalor mengalir dari termometer ke ketiak sampai habis",
+            "D": "Kalor mengalir terus dan tidak pernah berhenti"
+          },
+          "answer": "B",
+          "hint": "Mana yang lebih panas pada awalnya, ketiak atau termometer?",
+          "explanation": "Kalor mengalir dari yang lebih panas ke yang lebih dingin. Aliran itu berhenti saat suhunya sama."
+        },
+        {
+          "type": "check",
+          "question": "<p>Pipa kapiler sebuah termometer diganti dengan pipa yang dua kali lebih lebar. Cairannya tetap sama banyak. Saat suhunya naik, cairan di pipa baru&nbsp;…</p>",
+          "options": {
+            "A": "tidak memuai lagi",
+            "B": "naik lebih tinggi daripada di pipa lama",
+            "C": "menunjukkan suhu yang lebih panas",
+            "D": "naik lebih sedikit, sehingga lebih sulit dibaca"
           },
           "answer": "D",
-          "hint": "Hitung ketiganya.",
-          "explanation": "R = 0,8 × 50 = 40; F = 90 + 32 = 122; K = 50 + 273 = 323."
+          "hint": "Tambahan volumenya sama. Bandingkan bentuk kolomnya di pipa sempit dan di pipa lebar.",
+          "explanation": "Tambahan volumenya tetap sama, tetapi tersebar di pipa yang lebih lebar. Jadi kolomnya naik lebih sedikit."
+        },
+        {
+          "type": "check",
+          "question": "<p>Peneliti di Antarktika perlu mengukur udara malam yang bisa mencapai −60&nbsp;°C. Termometer mana yang cocok?</p>",
+          "options": {
+            "A": "Termometer alkohol",
+            "B": "Termometer raksa",
+            "C": "Termometer demam",
+            "D": "Termometer berisi air"
+          },
+          "answer": "A",
+          "hint": "Cairannya harus tetap cair pada −60&nbsp;°C.",
+          "explanation": "Alkohol baru membeku pada −114&nbsp;°C. Raksa sudah membeku pada −39&nbsp;°C, dan air pada 0&nbsp;°C. Termometer demam hanya mengukur di sekitar suhu tubuh."
         }
       ]
     },
     {
       "id": "konversi-skala-suhu",
-      "title": "Empat Skala Suhu: Celcius, Reamur, Fahrenheit, dan Kelvin",
-      "kind": "artikel",
-      "duration": "2 menit",
+      "title": "Empat Skala Suhu",
+      "kind": "simulasi",
+      "duration": "15 menit",
+      "ringkas": "Pada termometer Celsius tahun 1742, air membeku di angka 100. Bandingkan empat skala suhu, lalu ubah angkanya sendiri.",
+      "pola": "sains",
+      "sampul": "gambar/termometer-celsius.webp",
+      "skrip": "termometer",
+      "soal": [
+        [
+          1,
+          7,
+          8,
+          9,
+          16
+        ]
+      ],
       "blocks": [
         {
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Nolnya di atas"
+        },
+        {
+          "type": "image",
+          "src": "gambar/termometer-celsius.webp",
+          "alt": "Ilustrasi Anders Celsius menunjuk angka 0 di bagian atas termometer kayu. Angka 100 ada di bawah, dan di meja ada semangkuk salju",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Pada 1742, Anders Celsius memberi angka <a href=\"https://www.uu.se/en/about-uu/history/celsius\">100 untuk titik beku air dan 0 untuk titik didihnya</a>. Tidak lama kemudian skalanya dibalik, dan itulah yang kita pakai sekarang.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Kalau angkanya bisa dibalik, apa sebenarnya arti angka di termometer?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Dari 15 ke 30"
+        },
+        {
+          "type": "tebak",
+          "id": "dua",
+          "question": "<p>Pagi ini suhunya 15&nbsp;°C, dan siangnya 30&nbsp;°C. Apakah siang itu dua kali lebih panas?</p>",
+          "options": [
+            "ya, tepat dua kali",
+            "tidak, sekitar 50% lebih panas",
+            "tidak, hanya sekitar 5% lebih panas"
+          ],
+          "benar": 2,
+          "terbukti": "Nol derajat Celsius bukan berarti tidak ada panas. Dihitung dari suhu terendah yang mungkin, 288 naik menjadi 303.",
+          "meleset": "Hanya sekitar 5%. Nol derajat Celsius bukan berarti tidak ada panas. Dihitung dari suhu terendah yang mungkin, 288 naik menjadi 303."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Satu suhu, empat angka",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "skala",
+          "title": "Empat termometer di satu bak",
+          "caption": "<p>Geser suhu airnya, lalu baca keempat termometer sekaligus.</p>",
+          "misi": [
+            {
+              "k": "dua",
+              "t": "Tandai 15&nbsp;°C, lalu naikkan sampai 30&nbsp;°C"
+            },
+            {
+              "k": "reamur",
+              "t": "Cari suhu yang terbaca 60 °R"
+            },
+            {
+              "k": "fahrenheit",
+              "t": "Cari suhu yang terbaca 149 °F"
+            }
+          ]
+        },
+        {
+          "type": "alat",
+          "nama": "urut",
+          "title": "Mana yang paling dingin?",
+          "caption": "<p>Enam benda, enam angka, skalanya campur aduk. Sentuh berurutan dari yang paling dingin.</p>",
+          "misi": [
+            {
+              "k": "semua",
+              "t": "Urutkan keenam bendanya"
+            },
+            {
+              "k": "bersih",
+              "t": "Urutkan tanpa sekali pun keliru"
+            },
+            {
+              "k": "kedua",
+              "t": "Coba lagi dengan angka lain"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Dua patokan untuk setiap skala"
+        },
+        {
+          "type": "text",
+          "html": "<p>Setiap skala memakai dua patokan. <b>Titik tetap bawah</b> adalah suhu es yang sedang mencair. <b>Titik tetap atas</b> adalah suhu air yang sedang mendidih.</p>"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 250\" role=\"img\" aria-label=\"Empat termometer di air mendidih. Dari titik beku sampai titik didih air: Celsius 0 sampai 100, Reamur 0 sampai 80, Fahrenheit 32 sampai 212, dan Kelvin 273 sampai 373\"><rect x=\"11\" y=\"190\" width=\"338\" height=\"50\" rx=\"3\" fill=\"#9fd1ec\"/><path d=\"M34 212V32.0\" stroke=\"#d8352b\" stroke-width=\"4.6\"/><circle cx=\"34\" cy=\"212\" r=\"8\" fill=\"#d8352b\"/><path d=\"M40 152L52 152\" stroke=\"#1f63c4\" stroke-width=\"2.2\"/><text x=\"55\" y=\"157\" font-size=\"15\" font-weight=\"800\" text-anchor=\"start\" fill=\"#1f63c4\">0</text><path d=\"M40 32L52 32\" stroke=\"#c2410c\" stroke-width=\"2.2\"/><text x=\"55\" y=\"37\" font-size=\"15\" font-weight=\"800\" text-anchor=\"start\" fill=\"#c2410c\">100</text><path d=\"M45 92L45 45\" stroke=\"#22304a\" stroke-width=\"2\"/><path d=\"M45.0 36.0L49.5 45.0L40.5 45.0z\" fill=\"#22304a\"/><path d=\"M45 92L45 139\" stroke=\"#22304a\" stroke-width=\"2\"/><path d=\"M45.0 148.0L40.5 139.0L49.5 139.0z\" fill=\"#22304a\"/><text x=\"51\" y=\"91\" font-size=\"17\" font-weight=\"800\" text-anchor=\"start\" fill=\"#22304a\">100</text><text x=\"51\" y=\"106\" font-size=\"12\" font-weight=\"600\" text-anchor=\"start\" fill=\"#22304a\">bagian</text><text x=\"50\" y=\"236\" font-size=\"14\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#0b2540\">Celsius</text><path d=\"M120 212V32.0\" stroke=\"#d8352b\" stroke-width=\"4.6\"/><circle cx=\"120\" cy=\"212\" r=\"8\" fill=\"#d8352b\"/><path d=\"M126 152L138 152\" stroke=\"#1f63c4\" stroke-width=\"2.2\"/><text x=\"141\" y=\"157\" font-size=\"15\" font-weight=\"800\" text-anchor=\"start\" fill=\"#1f63c4\">0</text><path d=\"M126 32L138 32\" stroke=\"#c2410c\" stroke-width=\"2.2\"/><text x=\"141\" y=\"37\" font-size=\"15\" font-weight=\"800\" text-anchor=\"start\" fill=\"#c2410c\">80</text><path d=\"M131 92L131 45\" stroke=\"#22304a\" stroke-width=\"2\"/><path d=\"M131.0 36.0L135.5 45.0L126.5 45.0z\" fill=\"#22304a\"/><path d=\"M131 92L131 139\" stroke=\"#22304a\" stroke-width=\"2\"/><path d=\"M131.0 148.0L126.5 139.0L135.5 139.0z\" fill=\"#22304a\"/><text x=\"137\" y=\"91\" font-size=\"17\" font-weight=\"800\" text-anchor=\"start\" fill=\"#22304a\">80</text><text x=\"137\" y=\"106\" font-size=\"12\" font-weight=\"600\" text-anchor=\"start\" fill=\"#22304a\">bagian</text><text x=\"136\" y=\"236\" font-size=\"14\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#0b2540\">Reamur</text><path d=\"M206 212V32.0\" stroke=\"#d8352b\" stroke-width=\"4.6\"/><circle cx=\"206\" cy=\"212\" r=\"8\" fill=\"#d8352b\"/><path d=\"M212 152L224 152\" stroke=\"#1f63c4\" stroke-width=\"2.2\"/><text x=\"227\" y=\"157\" font-size=\"15\" font-weight=\"800\" text-anchor=\"start\" fill=\"#1f63c4\">32</text><path d=\"M212 32L224 32\" stroke=\"#c2410c\" stroke-width=\"2.2\"/><text x=\"227\" y=\"37\" font-size=\"15\" font-weight=\"800\" text-anchor=\"start\" fill=\"#c2410c\">212</text><path d=\"M217 92L217 45\" stroke=\"#22304a\" stroke-width=\"2\"/><path d=\"M217.0 36.0L221.5 45.0L212.5 45.0z\" fill=\"#22304a\"/><path d=\"M217 92L217 139\" stroke=\"#22304a\" stroke-width=\"2\"/><path d=\"M217.0 148.0L212.5 139.0L221.5 139.0z\" fill=\"#22304a\"/><text x=\"223\" y=\"91\" font-size=\"17\" font-weight=\"800\" text-anchor=\"start\" fill=\"#22304a\">180</text><text x=\"223\" y=\"106\" font-size=\"12\" font-weight=\"600\" text-anchor=\"start\" fill=\"#22304a\">bagian</text><text x=\"222\" y=\"236\" font-size=\"14\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#0b2540\">Fahrenheit</text><path d=\"M292 212V32.0\" stroke=\"#d8352b\" stroke-width=\"4.6\"/><circle cx=\"292\" cy=\"212\" r=\"8\" fill=\"#d8352b\"/><path d=\"M298 152L310 152\" stroke=\"#1f63c4\" stroke-width=\"2.2\"/><text x=\"313\" y=\"157\" font-size=\"15\" font-weight=\"800\" text-anchor=\"start\" fill=\"#1f63c4\">273</text><path d=\"M298 32L310 32\" stroke=\"#c2410c\" stroke-width=\"2.2\"/><text x=\"313\" y=\"37\" font-size=\"15\" font-weight=\"800\" text-anchor=\"start\" fill=\"#c2410c\">373</text><path d=\"M303 92L303 45\" stroke=\"#22304a\" stroke-width=\"2\"/><path d=\"M303.0 36.0L307.5 45.0L298.5 45.0z\" fill=\"#22304a\"/><path d=\"M303 92L303 139\" stroke=\"#22304a\" stroke-width=\"2\"/><path d=\"M303.0 148.0L298.5 139.0L307.5 139.0z\" fill=\"#22304a\"/><text x=\"309\" y=\"91\" font-size=\"17\" font-weight=\"800\" text-anchor=\"start\" fill=\"#22304a\">100</text><text x=\"309\" y=\"106\" font-size=\"12\" font-weight=\"600\" text-anchor=\"start\" fill=\"#22304a\">bagian</text><text x=\"308\" y=\"236\" font-size=\"14\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#0b2540\">Kelvin</text></svg>",
+          "src": "gambar/empat-termometer.webp",
+          "ukuran": [
+            720,
+            500
+          ],
+          "caption": "Jarak kedua patokannya sama, tetapi dibagi menjadi 100, 80, 180, dan 100 bagian."
+        },
+        {
           "type": "callout",
-          "variant": "awas",
-          "title": "Kesalahan yang sering terjadi",
-          "html": "<ul><li>Menyamakan suhu dan kalor.</li><li>Lupa menambahkan 32 pada konversi ke Fahrenheit.</li><li>Memakai massa dalam gram pada Q = mcΔT padahal c dalam J/kg°C.</li></ul>"
+          "variant": "rumus",
+          "title": "Dari Celsius ke skala lain",
+          "html": "\\[T_F = \\frac{9}{5}\\,T_C + 32\\]\n\\[T_R = \\frac{4}{5}\\,T_C\\]\n\\[T_K = T_C + 273\\]\n<p>Untuk arah sebaliknya, kerjakan dari belakang. <b>Kelvin (K)</b> adalah satuan suhu dalam Sistem Internasional dan ditulis tanpa tanda derajat.</p>"
+        },
+        {
+          "type": "example",
+          "title": "Papan di kolam renang Amerika",
+          "question": "<p>Papan di tepi kolam menulis suhu airnya 86 °F. Berapa derajat Celsius itu?</p>",
+          "steps": [
+            "Kurangi dulu 32: \\(86 - 32 = 54\\).",
+            "Kalikan \\(\\frac{5}{9}\\): \\(54 \\times \\frac{5}{9} = 30\\)."
+          ],
+          "answer": "30&nbsp;°C."
+        },
+        {
+          "type": "text",
+          "html": "<p>Termometer tanpa angka pun bisa dibaca, asalkan kedua patokannya diketahui.</p>"
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Termometer polos",
+              "question": "<p>Di es yang mencair, kolom cairannya 5&nbsp;cm. Di air mendidih, kolomnya 25&nbsp;cm. Berapa suhunya saat kolomnya 14&nbsp;cm?</p>",
+              "steps": [
+                "<p>Dari titik beku ke titik didih, kolomnya naik \\(25 - 5 = 20\\) cm.</p>",
+                "<p>Sekarang kolomnya naik \\(14 - 5 = 9\\) cm.</p>",
+                "<p>Suhunya \\(\\frac{9}{20} \\times 100 = 45\\) °C.</p>"
+              ]
+            },
+            {
+              "judul": "Skala buatan kelas 7",
+              "question": "<p>Pada skala Z, air membeku di 10 °Z dan mendidih di 160 °Z. Berapa derajat Celsius suhu 70 °Z?</p>",
+              "steps": [
+                "<p>Jarak kedua patokannya \\(160 - 10 =\\) [[150]] bagian.</p>",
+                "<p>Dari titik beku naik \\(70 - 10 =\\) [[60]] bagian.</p>",
+                "<p>Suhunya \\(\\frac{60}{150} \\times 100 =\\) [[40]] °C.</p>"
+              ]
+            },
+            {
+              "judul": "Skala W",
+              "question": "<p>Pada skala W, air membeku di −20 °W dan mendidih di 180 °W. Berapa derajat W suhu 35&nbsp;°C?</p>",
+              "jawab": "50",
+              "satuan": "°W",
+              "keliru": [
+                {
+                  "jawab": "70",
+                  "html": "Itu baru kenaikannya. Titik bekunya sendiri −20, bukan 0."
+                },
+                {
+                  "jawab": "90",
+                  "html": "Titik bekunya −20, jadi angkanya dikurangi, bukan ditambah."
+                },
+                {
+                  "jawab": "35",
+                  "html": "Itu masih angka Celsius. Satu derajat Celsius sama dengan dua bagian skala W."
+                }
+              ],
+              "bahas": "Jaraknya \\(180 - (-20) = 200\\) bagian. Suhu 35&nbsp;°C berarti 35% dari 200, yaitu 70 bagian di atas titik beku. Jadi \\(-20 + 70 = 50\\) °W."
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "Catatan buku",
+          "html": "<p>Halaman 88 menulis Fahrenheit dipakai di Eropa. Sekarang Eropa memakai Celsius, sedangkan Fahrenheit dipakai di <a href=\"https://www.worldatlas.com/articles/countries-that-use-fahrenheit.html\">Amerika Serikat dan beberapa negara kecil</a>. Di halaman 91, angka Reamur dan Fahrenheit tertukar. Perbandingan Celsius, Reamur, Fahrenheit, dan Kelvin yang benar \\(5 : 4 : 9 : 5\\).</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Di dunia nyata",
+          "ikon": "globe",
+          "judul": "Dua angka istimewa"
+        },
+        {
+          "type": "nyata",
+          "items": [
+            {
+              "judul": "0 kelvin",
+              "ikon": "salju",
+              "html": "<p>Suhu terendah yang mungkin adalah <a href=\"https://www.nist.gov/pml/weights-and-measures/si-units-temperature\">0&nbsp;K, atau −273,15&nbsp;°C</a>. Hanya di skala kelvin \"dua kali lebih panas\" punya arti.</p>"
+            },
+            {
+              "judul": "−40 derajat",
+              "ikon": "termometer",
+              "html": "<p>Di suhu ini Celsius dan Fahrenheit menunjukkan angka yang sama. Kedua skala hanya bertemu satu kali.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Nitrogen cair mendidih pada 77&nbsp;K. Berapa derajat Celsius suhu itu?</p>",
+          "options": {
+            "A": "350&nbsp;°C",
+            "B": "196&nbsp;°C",
+            "C": "−196&nbsp;°C",
+            "D": "−77&nbsp;°C"
+          },
+          "answer": "C",
+          "hint": "Dari Celsius ke kelvin ditambah 273. Untuk arah sebaliknya bagaimana?",
+          "explanation": "Dari kelvin ke Celsius dikurangi 273: \\(77 - 273 = -196\\) °C."
+        },
+        {
+          "type": "check",
+          "question": "<p>Termometer buatan Amerika menunjukkan suhu badan seorang anak 104 °F. Berapa derajat Celsius suhu itu?</p>",
+          "options": {
+            "A": "40&nbsp;°C",
+            "B": "58&nbsp;°C",
+            "C": "72&nbsp;°C",
+            "D": "130&nbsp;°C"
+          },
+          "answer": "A",
+          "hint": "Kurangi dulu 32, baru kalikan \\(\\frac{5}{9}\\).",
+          "explanation": "\\((104 - 32) \\times \\frac{5}{9} = 72 \\times \\frac{5}{9} = 40\\) °C. Anak itu demam tinggi."
+        },
+        {
+          "type": "check",
+          "question": "<p>Dari pagi ke siang, suhunya naik 15&nbsp;°C. Berapa kenaikan itu dalam kelvin dan Fahrenheit?</p>",
+          "options": {
+            "A": "288&nbsp;K dan 59 °F",
+            "B": "288&nbsp;K dan 27 °F",
+            "C": "15&nbsp;K dan 59 °F",
+            "D": "15&nbsp;K dan 27 °F"
+          },
+          "answer": "D",
+          "hint": "Yang ditanyakan selisihnya. Apakah angka 273 dan 32 masih ikut dihitung?",
+          "explanation": "Pada selisih, 273 dan 32 saling menghapus. Kenaikannya 15&nbsp;K dan \\(\\frac{9}{5} \\times 15 = 27\\) °F."
         }
       ]
     },
     {
       "id": "kalor-perubahan-suhu",
-      "title": "Kalor dan Perubahan Suhu Benda (Q = mcΔT)",
-      "kind": "latihan",
-      "duration": "2 menit",
+      "title": "Kalor dan Kalor Jenis",
+      "kind": "simulasi",
+      "duration": "12 menit",
+      "ringkas": "Matahari yang sama menyinari lantai dan kolam. Lantainya menyengat telapak kaki, airnya tetap sejuk. Selidiki bedanya.",
+      "pola": "sains",
+      "sampul": "gambar/tepi-kolam.webp",
+      "skrip": "kalor",
+      "soal": [
+        [
+          10,
+          14,
+          19,
+          20
+        ]
+      ],
       "blocks": [
         {
-          "type": "text",
-          "html": "<p>Benda yang dipanaskan umumnya <b>memuai</b> (ukurannya bertambah) karena partikelnya bergerak makin cepat dan jaraknya makin renggang. Pemuaian terjadi pada zat padat, cair, dan gas.</p>"
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Lantai menyengat, air sejuk"
+        },
+        {
+          "type": "image",
+          "src": "gambar/tepi-kolam.webp",
+          "alt": "Seorang anak berjingkat kepanasan di lantai tepi kolam renang. Temannya berendam santai di dalam air",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
         },
         {
           "type": "text",
-          "html": "<p class=\"muted\"><small>Materi bab ini disusun berdasarkan Buku Siswa <i>Ilmu Pengetahuan Alam untuk SMP Kelas VII</i> (Kemendikbudristek), Bab III Suhu, Kalor, dan Pemuaian.</small></p>"
+          "html": "<p>Sejak pagi, lantai dan air kolam ini disinari matahari yang sama.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Mengapa lantainya jauh lebih panas daripada airnya?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Air dan pasir"
+        },
+        {
+          "type": "tebak",
+          "id": "pasir",
+          "question": "<p>Sejumlah kalor menaikkan suhu 1&nbsp;kg air sebesar 1&nbsp;°C. Kalor yang sama diberikan ke 1&nbsp;kg pasir. Berapa kenaikan suhu pasirnya?</p>",
+          "options": [
+            "kurang dari 1&nbsp;°C",
+            "tepat 1&nbsp;°C",
+            "sekitar 5&nbsp;°C"
+          ],
+          "benar": 2,
+          "terbukti": "Untuk naik 1&nbsp;°C, 1&nbsp;kg pasir hanya butuh 830 joule, sedangkan air butuh 4.200 joule.",
+          "meleset": "Sekitar 5&nbsp;°C. Untuk naik 1&nbsp;°C, 1&nbsp;kg pasir hanya butuh 830 joule, sedangkan air butuh 4.200 joule."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Beri kalor, lihat suhunya",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "bata",
+          "title": "Bata kalor",
+          "caption": "<p>Setiap bata berisi 4.200 joule. Jatuhkan ke bahan yang kamu pilih, lalu amati termometernya.</p>",
+          "misi": [
+            {
+              "k": "air",
+              "t": "Naikkan suhu 1&nbsp;kg air sebesar 5&nbsp;°C"
+            },
+            {
+              "k": "pasir",
+              "t": "Naikkan suhu 1&nbsp;kg pasir sebesar 5&nbsp;°C"
+            },
+            {
+              "k": "dua",
+              "t": "Naikkan suhu 2&nbsp;kg air sebesar 5&nbsp;°C"
+            }
+          ]
+        },
+        {
+          "type": "alat",
+          "nama": "seduh",
+          "title": "Setel ketelnya",
+          "caption": "<p>Ketel 700&nbsp;W memberi 700 joule setiap detik. Atur waktunya supaya airnya berhenti tepat di suhu pesanan.</p>",
+          "misi": [
+            {
+              "k": "satu",
+              "t": "Layani satu pesanan"
+            },
+            {
+              "k": "tiga",
+              "t": "Layani tiga pesanan"
+            },
+            {
+              "k": "pas",
+              "t": "Kena pada percobaan pertama"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Massa, bahan, dan kenaikan suhunya"
+        },
+        {
+          "type": "callout",
+          "variant": "definisi",
+          "title": "Kalor",
+          "html": "<p>Energi yang berpindah karena perbedaan suhu. Dalam Sistem Internasional, satuannya joule (J).</p>"
+        },
+        {
+          "type": "text",
+          "html": "<p>Kalor yang diperlukan bergantung pada tiga hal: massa bendanya, bahannya, dan kenaikan suhunya. Pengaruh bahan dinyatakan dengan <b>kalor jenis</b>, yaitu kalor yang menaikkan suhu 1&nbsp;kg zat sebesar 1&nbsp;°C.</p>"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 246\" role=\"img\" aria-label=\"Kalor jenis dalam joule per kilogram derajat Celsius: air 4.200, es 2.100, minyak zaitun 1.790, aluminium 900, pasir 830, dan besi 450\"><text x=\"70\" y=\"16\" font-size=\"14\" font-weight=\"700\" text-anchor=\"start\" fill=\"var(--ink)\">air</text><rect x=\"70\" y=\"21\" width=\"268\" height=\"14\" rx=\"5\" fill=\"var(--w-d)\"/><text x=\"330\" y=\"16\" font-size=\"15\" font-weight=\"800\" text-anchor=\"end\" fill=\"var(--ink)\">4.200</text><text x=\"70\" y=\"57\" font-size=\"14\" font-weight=\"700\" text-anchor=\"start\" fill=\"var(--ink)\">es</text><rect x=\"70\" y=\"62\" width=\"134\" height=\"14\" rx=\"5\" fill=\"var(--w-d)\"/><text x=\"212\" y=\"74\" font-size=\"15\" font-weight=\"800\" text-anchor=\"start\" fill=\"var(--ink)\">2.100</text><text x=\"70\" y=\"98\" font-size=\"14\" font-weight=\"700\" text-anchor=\"start\" fill=\"var(--ink)\">minyak zaitun</text><rect x=\"70\" y=\"103\" width=\"114\" height=\"14\" rx=\"5\" fill=\"var(--w-s)\"/><text x=\"192.219\" y=\"115\" font-size=\"15\" font-weight=\"800\" text-anchor=\"start\" fill=\"var(--ink)\">1.790</text><text x=\"70\" y=\"139\" font-size=\"14\" font-weight=\"700\" text-anchor=\"start\" fill=\"var(--ink)\">aluminium</text><rect x=\"70\" y=\"144\" width=\"57\" height=\"14\" rx=\"5\" fill=\"var(--w-j)\"/><text x=\"135.429\" y=\"156\" font-size=\"15\" font-weight=\"800\" text-anchor=\"start\" fill=\"var(--ink)\">900</text><text x=\"70\" y=\"180\" font-size=\"14\" font-weight=\"700\" text-anchor=\"start\" fill=\"var(--ink)\">pasir</text><rect x=\"70\" y=\"185\" width=\"53\" height=\"14\" rx=\"5\" fill=\"var(--w-j)\"/><text x=\"130.962\" y=\"197\" font-size=\"15\" font-weight=\"800\" text-anchor=\"start\" fill=\"var(--ink)\">830</text><text x=\"70\" y=\"221\" font-size=\"14\" font-weight=\"700\" text-anchor=\"start\" fill=\"var(--ink)\">besi</text><rect x=\"70\" y=\"226\" width=\"29\" height=\"14\" rx=\"5\" fill=\"var(--w-j)\"/><text x=\"106.714\" y=\"238\" font-size=\"15\" font-weight=\"800\" text-anchor=\"start\" fill=\"var(--ink)\">450</text></svg>",
+          "src": "gambar/kalor-jenis.webp",
+          "ukuran": [
+            720,
+            492
+          ],
+          "caption": "Kalor jenis beberapa zat dalam J/kg °C, dibulatkan dari <a href=\"https://openstax.org/books/college-physics-ap-courses/pages/14-2-temperature-change-and-heat-capacity\">OpenStax</a> dan <a href=\"https://engineeringtoolbox.com/specific-heat-capacity-d_391.html\">Engineering ToolBox</a>."
+        },
+        {
+          "type": "callout",
+          "variant": "rumus",
+          "title": "Kalor untuk mengubah suhu",
+          "html": "\\[Q = m\\,c\\,\\Delta T\\]\n<p>\\(Q\\) kalor (J), \\(m\\) massa (kg), \\(c\\) kalor jenis (J/kg °C), dan \\(\\Delta T\\) perubahan suhu (°C).</p>"
+        },
+        {
+          "type": "example",
+          "title": "Dispenser di kelas",
+          "question": "<p>Dispenser berdaya 350&nbsp;W memanaskan 1&nbsp;kg air dari 27&nbsp;°C sampai 92&nbsp;°C. Berapa lama? Anggap semua kalornya diserap air.</p>",
+          "steps": [
+            "Kenaikan suhunya \\(92 - 27 = 65\\) °C.",
+            "Kalornya \\(1 \\times 4.200 \\times 65 = 273.000\\) J.",
+            "Dispenser memberi 350&nbsp;J setiap detik, jadi waktunya \\(273.000 : 350 = 780\\) detik."
+          ],
+          "answer": "780 detik, atau 13 menit."
+        },
+        {
+          "type": "text",
+          "html": "<p>Kalor jenis lantai beton <a href=\"https://openstax.org/books/college-physics-ap-courses/pages/14-2-temperature-change-and-heat-capacity\">840&nbsp;J/kg °C</a>, mirip pasir. Karena itu lantainya cepat panas. Air butuh kalor lima kali lebih banyak untuk naik 1&nbsp;°C. Selain itu, air kolam bercampur terus dan sebagian menguap.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Di dunia nyata",
+          "ikon": "globe",
+          "judul": "Air penjaga suhu"
+        },
+        {
+          "type": "nyata",
+          "items": [
+            {
+              "judul": "Kota di tepi laut",
+              "ikon": "globe",
+              "html": "<p>Air laut lambat menjadi panas dan lambat menjadi dingin. Karena itu suhu kota di tepi laut <a href=\"https://www.usgs.gov/water-science-school/science/specific-heat-capacity-and-water\">tidak terlalu berubah-ubah</a> dibandingkan kota di pedalaman.</p>"
+            },
+            {
+              "judul": "Pendingin mesin mobil",
+              "ikon": "gir",
+              "html": "<p>Air di radiator menyerap banyak kalor dari mesin, tetapi suhunya hanya naik sedikit.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Air laut di siang hari lebih lambat panas daripada pasir pantai karena ....",
+          "question": "<p>Suatu kalor menaikkan suhu 1&nbsp;kg besi sebesar 28&nbsp;°C. Kalor yang sama diberikan ke 1&nbsp;kg air. Kalor jenis besi 450 dan air 4.200&nbsp;J/kg °C. Berapa kenaikan suhu airnya?</p>",
           "options": {
-            "A": "massa air lebih kecil",
-            "B": "kalor jenis air lebih besar",
-            "C": "air memantulkan cahaya",
-            "D": "pasir tidak menyerap kalor"
+            "A": "261&nbsp;°C",
+            "B": "28&nbsp;°C",
+            "C": "14&nbsp;°C",
+            "D": "3&nbsp;°C"
+          },
+          "answer": "D",
+          "hint": "Hitung dulu kalor yang diterima besi.",
+          "explanation": "Kalornya \\(450 \\times 28 = 12.600\\) J. Pada air, kenaikannya \\(12.600 : 4.200 = 3\\) °C."
+        },
+        {
+          "type": "check",
+          "question": "<p>Sebanyak 2&nbsp;kg air menerima kalor 63.000&nbsp;J. Berapa kenaikan suhunya? Kalor jenis air 4.200&nbsp;J/kg °C.</p>",
+          "options": {
+            "A": "3,75&nbsp;°C",
+            "B": "7,5&nbsp;°C",
+            "C": "15&nbsp;°C",
+            "D": "30&nbsp;°C"
           },
           "answer": "B",
-          "hint": "Bandingkan kalor jenisnya.",
-          "explanation": "Kalor jenis air besar sehingga untuk kalor yang sama kenaikan suhunya kecil."
+          "hint": "Berapa joule yang diperlukan 2&nbsp;kg air untuk naik 1&nbsp;°C?",
+          "explanation": "Untuk naik 1&nbsp;°C, 2&nbsp;kg air butuh 8.400&nbsp;J. Jadi kenaikannya \\(63.000 : 8.400 = 7{,}5\\) °C."
+        },
+        {
+          "type": "check",
+          "question": "<p>Botol berisi air hangat sering dipakai untuk mengompres perut karena hangatnya awet. Sifat air apa yang paling berperan?</p>",
+          "options": {
+            "A": "Massa jenisnya kecil",
+            "B": "Suhunya tidak pernah berubah",
+            "C": "Kalor jenisnya besar",
+            "D": "Titik didihnya rendah"
+          },
+          "answer": "C",
+          "hint": "Berapa banyak kalor yang harus keluar supaya suhu air turun 1&nbsp;°C?",
+          "explanation": "Setiap kilogram air harus melepas 4.200&nbsp;J untuk turun 1&nbsp;°C. Kalornya banyak, jadi suhunya turun perlahan."
         }
       ]
     },
     {
       "id": "kalor-laten-perubahan-wujud",
-      "title": "Kalor Laten: Melebur dan Menguap (Q = mL dan Q = mU)",
+      "title": "Melebur dan Menguap",
       "kind": "simulasi",
-      "duration": "5 menit",
+      "duration": "12 menit",
+      "ringkas": "Dua kotak minuman, sama-sama 0 °C. Satu berisi es, satu berisi air dingin. Mana yang lebih lama menjaga minumannya tetap dingin?",
+      "pola": "sains",
+      "sampul": "gambar/kotak-pendingin.webp",
+      "skrip": "kalor",
+      "soal": [
+        [
+          11
+        ]
+      ],
       "blocks": [
+        {
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Sama-sama 0&nbsp;°C"
+        },
+        {
+          "type": "image",
+          "src": "gambar/kotak-pendingin.webp",
+          "alt": "Dua kotak pendingin berisi botol minuman. Kotak merah berlabel es, kotak biru berlabel air. Keduanya menunjukkan 0 °C",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Kotak merah diisi es, kotak biru diisi air dingin. Massanya sama, suhunya pun sama-sama 0&nbsp;°C.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Kalau suhunya sama, apa bedanya es dan air?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Dibawa piknik seharian"
+        },
+        {
+          "type": "tebak",
+          "id": "kotak",
+          "question": "<p>Kedua kotak ditaruh di tempat yang sama. Mana yang lebih lama menjaga minumannya tetap dingin?</p>",
+          "options": [
+            "sama lamanya",
+            "kotak berisi es",
+            "kotak berisi air"
+          ],
+          "benar": 1,
+          "terbukti": "Sebelum suhunya bisa naik, es harus mencair dulu. Untuk itu es menyerap banyak sekali kalor.",
+          "meleset": "Kotak berisi es. Sebelum suhunya bisa naik, es harus mencair dulu, dan untuk itu es menyerap banyak sekali kalor."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Ikuti kalornya",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "kotak",
+          "title": "Dua kotak dari pagi sampai malam",
+          "caption": "<p>Geser waktunya, lalu bandingkan suhu kedua kotak. Ini contoh hitungan untuk udara bersuhu 30&nbsp;°C.</p>",
+          "misi": [
+            {
+              "k": "minum",
+              "t": "Cari kapan kotak air melewati 15&nbsp;°C"
+            },
+            {
+              "k": "sepuluh",
+              "t": "Cari kapan es yang terakhir habis"
+            },
+            {
+              "k": "selisih",
+              "t": "Cari saat airnya sudah 25&nbsp;°C, tetapi esnya masih ada"
+            }
+          ]
+        },
+        {
+          "type": "alat",
+          "nama": "peta",
+          "title": "Peta kalor 1 kg air",
+          "caption": "<p>Pilih keadaan awal dan akhirnya, lalu lihat berapa kalor yang diserap atau dilepas.</p>",
+          "misi": [
+            {
+              "k": "cair",
+              "t": "Ubah es −20&nbsp;°C menjadi air 20&nbsp;°C"
+            },
+            {
+              "k": "sama",
+              "t": "Cari pemanasan air yang kalornya sama dengan meleburkan es"
+            },
+            {
+              "k": "turun",
+              "t": "Dinginkan uap 100&nbsp;°C menjadi air 40&nbsp;°C"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Di bagian grafik yang mendatar, zat sedang berubah wujud. Kalornya terus masuk, tetapi suhunya tetap.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Kalor yang tidak terbaca termometer"
+        },
+        {
+          "type": "callout",
+          "variant": "definisi",
+          "title": "Kalor laten",
+          "html": "<p>Kalor yang mengubah wujud zat tanpa mengubah suhunya. Kalor ini dipakai untuk melonggarkan ikatan antarpartikel.</p>"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 200\" role=\"img\" aria-label=\"Dua bola kaca di ruang yang sama. Air dingin naik 4 °C dalam setengah jam. Es butuh sepuluh setengah jam untuk sampai ke suhu yang sama\"><text x=\"100\" y=\"168\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--ink)\">es</text><text x=\"100\" y=\"185\" font-size=\"17\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--w-j)\">10½ jam</text><text x=\"260\" y=\"168\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--ink)\">air dingin</text><text x=\"260\" y=\"185\" font-size=\"17\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--w-d)\">½ jam</text></svg>",
+          "src": "gambar/bola-black.webp",
+          "ukuran": [
+            720,
+            400
+          ],
+          "caption": "Percobaan Joseph Black di Glasgow sekitar 1760. Es butuh <a href=\"https://chem.libretexts.org/Ancillary_Materials/Exemplars_and_Case_Studies/Exemplars/Culture/Original_Writings_of_Joseph_Black_on_the_Melting_of_Ice\">21 kali lebih lama</a> daripada air untuk sampai ke suhu yang sama, 4&nbsp;°C."
+        },
+        {
+          "type": "callout",
+          "variant": "rumus",
+          "title": "Kalor untuk mengubah wujud",
+          "html": "\\[Q = m\\,L\\]\n<p>\\(m\\) massa zat, dan \\(L\\) kalor lebur atau kalor uapnya. Untuk air, kalor leburnya 336.000&nbsp;J/kg dan kalor uapnya 2.260.000&nbsp;J/kg.</p>"
+        },
+        {
+          "type": "example",
+          "title": "Sekantong es dari freezer",
+          "question": "<p>Sekantong es bermassa 0,5&nbsp;kg bersuhu −8&nbsp;°C. Berapa kalor yang diserapnya sampai menjadi air 25&nbsp;°C? Kalor jenis es 2.100 dan air 4.200&nbsp;J/kg °C.</p>",
+          "steps": [
+            "Es menghangat sampai 0&nbsp;°C: \\(0{,}5 \\times 2.100 \\times 8 = 8.400\\) J.",
+            "Es melebur: \\(0{,}5 \\times 336.000 = 168.000\\) J.",
+            "Airnya menghangat sampai 25&nbsp;°C: \\(0{,}5 \\times 4.200 \\times 25 = 52.500\\) J."
+          ],
+          "answer": "\\(8.400 + 168.000 + 52.500 = 228.900\\) J, atau 228,9&nbsp;kJ."
+        },
+        {
+          "type": "text",
+          "html": "<p>Saat membeku atau mengembun, kalor sebanyak itu dilepas kembali.</p>"
+        },
         {
           "type": "callout",
           "variant": "info",
-          "title": "Konsep Esensial",
-          "html": "<p>Penyerapan kalor tanpa kenaikan suhu, perhitungan kalor total pada grafik pemanasan es hingga uap air.</p>"
+          "title": "Catatan buku",
+          "html": "<p>Halaman 95 sampai 96 menghitung kalor untuk membekukan daging hanya dengan \\(m\\,c\\,\\Delta T\\). Kalor beku air di dalamnya belum ikut dihitung. Padahal, daging sapi mentah <a href=\"https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/water-meat-poultry\">lebih dari separuhnya air</a>.</p>"
         },
         {
-          "type": "sim",
-          "src": "sim/kurva-pemanasan.html",
-          "title": "Kurva pemanasan es",
-          "height": 480,
-          "caption": "Tambahkan kalor sedikit demi sedikit. Mengapa grafik mendatar pada 0 °C dan 100 °C?"
+          "type": "bagian",
+          "nama": "Di dunia nyata",
+          "ikon": "globe",
+          "judul": "Mendinginkan dan melukai"
         },
         {
-          "type": "example",
-          "title": "Contoh soal 1",
-          "question": "<p>Berapa kalor untuk memanaskan 0,5 kg air dari 25 °C menjadi 100 °C?</p>",
-          "steps": [
-            "Q = 0,5 × 4.186 × (100 − 25).",
-            "Q = 0,5 × 4.186 × 75 = 156.975 J ≈ 157 kJ."
-          ],
-          "answer": "≈ 157 kJ"
+          "type": "nyata",
+          "items": [
+            {
+              "judul": "Keringat",
+              "ikon": "tetes",
+              "html": "<p>Setiap gram keringat yang menguap mengambil <a href=\"https://openstax.org/books/college-physics/pages/14-3-phase-change-and-latent-heat\">sekitar 2.400&nbsp;J</a> dari kulit. Di udara lembap keringat sulit menguap, jadi badan terasa gerah.</p>"
+            },
+            {
+              "judul": "Uap panci",
+              "ikon": "api",
+              "html": "<p>Uap dan air mendidih sama-sama 100&nbsp;°C. Namun, saat mengembun di kulit, setiap gram uap melepas 2.260&nbsp;J lebih dulu. Karena itu lukanya bisa lebih parah.</p>"
+            }
+          ]
         },
         {
-          "type": "example",
-          "title": "Contoh soal 2",
-          "question": "<p>Kalor 42.000 J diberikan kepada 1 kg air (c = 4.200 J/kg°C) dan kepada 1 kg aluminium (c = 900 J/kg°C). Berapa kenaikan suhu masing-masing?</p>",
-          "steps": [
-            "ΔT = Q/(m·c).",
-            "Air: 42.000/(1 × 4.200) = 10 °C.",
-            "Aluminium: 42.000/(1 × 900) ≈ 46,7 °C."
-          ],
-          "answer": "air naik 10 °C, aluminium sekitar 46,7 °C"
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Sebaskom es yang mulai mencair ditaruh di teras. Bagaimana suhu campuran es dan airnya selama masih ada es, kalau terus diaduk?</p>",
+          "options": {
+            "A": "Tetap 0&nbsp;°C",
+            "B": "Naik sedikit demi sedikit",
+            "C": "Turun sedikit demi sedikit",
+            "D": "Naik setelah esnya tinggal separuh"
+          },
+          "answer": "A",
+          "hint": "Dipakai untuk apa kalor yang masuk dari udara?",
+          "explanation": "Semua kalor yang masuk dipakai untuk mencairkan es. Suhunya baru naik setelah esnya habis."
+        },
+        {
+          "type": "check",
+          "question": "<p>Berapa kalor yang diperlukan untuk menguapkan seluruh 0,2&nbsp;kg air bersuhu 100&nbsp;°C? Kalor uap air 2.260.000&nbsp;J/kg.</p>",
+          "options": {
+            "A": "67,2&nbsp;kJ",
+            "B": "84&nbsp;kJ",
+            "C": "452&nbsp;kJ",
+            "D": "2.260&nbsp;kJ"
+          },
+          "answer": "C",
+          "hint": "Suhunya sudah 100&nbsp;°C, jadi tinggal mengubah wujudnya.",
+          "explanation": "\\(0{,}2 \\times 2.260.000 = 452.000\\) J, atau 452&nbsp;kJ."
+        },
+        {
+          "type": "check",
+          "question": "<p>Setelah keluar dari kolam, badan yang basah terasa dingin walaupun udaranya hangat. Penyebab utamanya adalah&nbsp;…</p>",
+          "options": {
+            "A": "air kolam masuk ke pori-pori kulit",
+            "B": "air yang menguap mengambil kalor dari kulit",
+            "C": "udara mengubah air di kulit menjadi es",
+            "D": "kulit berhenti melepas kalor"
+          },
+          "answer": "B",
+          "hint": "Air di kulit lama-lama kering. Dari mana kalor untuk menguapkannya?",
+          "explanation": "Air butuh kalor untuk menguap, dan sebagian besar diambil dari kulit. Karena itu kulit terasa dingin."
         }
       ]
     },
     {
       "id": "asas-black",
-      "title": "Asas Black: Hukum Kekekalan Energi Kalor (Q_lepas = Q_terima)",
-      "kind": "artikel",
-      "duration": "2 menit",
+      "title": "Mencampur Air Panas dan Dingin",
+      "kind": "simulasi",
+      "duration": "15 menit",
+      "ringkas": "Air di ember terlalu dingin, air di teko mendidih. Berapa gayung yang harus dituang supaya hangatnya pas?",
+      "pola": "sains",
+      "sampul": "gambar/ember-gayung.webp",
+      "skrip": "kalor",
       "blocks": [
         {
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Mandi air hangat"
+        },
+        {
+          "type": "image",
+          "src": "gambar/ember-gayung.webp",
+          "alt": "Ember berisi air di kamar mandi. Di kirinya ada gayung, di kanannya teko yang mengepul",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
           "type": "text",
-          "html": "<p><b>Kalor</b> adalah energi panas yang berpindah dari benda bersuhu tinggi ke benda bersuhu rendah. Satuan SI kalor adalah joule (J); 1 kalori ≈ 4,2 J. Perpindahan berhenti setelah kedua benda bersuhu sama (kesetimbangan termal).</p>"
+          "html": "<p>Air di ember bersuhu 25&nbsp;°C, terlalu dingin untuk mandi malam. Air di teko baru saja mendidih.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Bagaimana menghitung suhu campurannya sebelum dituang?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Satu gayung air mendidih"
+        },
+        {
+          "type": "tebak",
+          "id": "ember",
+          "question": "<p>Empat gayung air 25&nbsp;°C dicampur dengan satu gayung air 100&nbsp;°C. Berapa suhu akhirnya?</p>",
+          "options": [
+            "40&nbsp;°C",
+            "62,5&nbsp;°C",
+            "85&nbsp;°C"
+          ],
+          "benar": 0,
+          "terbukti": "Kalor dari satu gayung air panas dibagi ke empat gayung air dingin, jadi suhunya hanya naik sedikit.",
+          "meleset": "Hanya 40&nbsp;°C. Kalor dari satu gayung air panas dibagi ke empat gayung air dingin, jadi suhunya hanya naik sedikit."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Cari titik setimbangnya",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "ember",
+          "title": "Jungkat-jungkit suhu",
+          "caption": "<p>Tambahkan gayung air panas dan air dingin. Geser tumpuannya sampai papannya setimbang, lalu baca suhunya.</p>",
+          "misi": [
+            {
+              "k": "empat",
+              "t": "Setimbangkan 1 gayung panas dengan 4 gayung dingin"
+            },
+            {
+              "k": "sama",
+              "t": "Setimbangkan panas dan dingin yang sama banyak"
+            },
+            {
+              "k": "mandi",
+              "t": "Buat air mandi bersuhu 37 sampai 39&nbsp;°C"
+            }
+          ]
+        },
+        {
+          "type": "alat",
+          "nama": "tebaksuhu",
+          "title": "Tebak suhu campurannya",
+          "caption": "<p>Geser tebakanmu, lalu tuang kedua gelasnya.</p>",
+          "misi": [
+            {
+              "k": "dekat",
+              "t": "Tebak dengan selisih paling banyak 2&nbsp;°C"
+            },
+            {
+              "k": "beda",
+              "t": "Coba campuran yang massanya berbeda"
+            },
+            {
+              "k": "tiga",
+              "t": "Selesaikan tiga campuran"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Suhu campuran selalu lebih dekat ke suhu air yang lebih banyak.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Yang dilepas sama dengan yang diterima"
+        },
+        {
+          "type": "callout",
+          "variant": "rumus",
+          "title": "Asas Black",
+          "html": "\\[Q_{\\text{lepas}} = Q_{\\text{terima}}\\]\n<p>Kalor yang dilepas benda panas sama dengan kalor yang diterima benda dingin, asalkan tidak ada yang hilang ke sekitarnya.</p>"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 260\" role=\"img\" aria-label=\"Grafik suhu terhadap massa. Persegi panjang air dingin: 4 gayung naik 15 derajat. Persegi panjang air panas: 1 gayung turun 60 derajat. Luasnya sama, 60\"><rect x=\"62\" y=\"139.6\" width=\"200\" height=\"27.9\" fill=\"var(--w-d)\" fill-opacity=\".3\" stroke=\"var(--w-d)\" stroke-width=\"2.4\"/><rect x=\"262\" y=\"28.0\" width=\"50\" height=\"111.6\" fill=\"var(--w-j)\" fill-opacity=\".3\" stroke=\"var(--w-j)\" stroke-width=\"2.4\"/><path d=\"M57 167.5L62 167.5\" stroke=\"var(--ink)\" stroke-width=\"2\"/><text x=\"53\" y=\"172.5\" font-size=\"14\" font-weight=\"700\" text-anchor=\"end\" fill=\"var(--ink)\">25</text><path d=\"M57 139.6L62 139.6\" stroke=\"var(--ink)\" stroke-width=\"2\"/><text x=\"53\" y=\"144.6\" font-size=\"14\" font-weight=\"800\" text-anchor=\"end\" fill=\"var(--ink)\">40</text><path d=\"M57 28L62 28\" stroke=\"var(--ink)\" stroke-width=\"2\"/><text x=\"53\" y=\"33\" font-size=\"14\" font-weight=\"700\" text-anchor=\"end\" fill=\"var(--ink)\">100</text><path d=\"M62 139.6L330 139.6\" stroke=\"var(--w-s)\" stroke-width=\"3\" stroke-dasharray=\"7 5\"/><path d=\"M62 16L62 214\" stroke=\"var(--ink)\" stroke-width=\"2.2\"/><path d=\"M62 214L346 214\" stroke=\"var(--ink)\" stroke-width=\"2.2\"/><path d=\"M112 214L112 219\" stroke=\"var(--ink)\" stroke-width=\"2\"/><text x=\"112\" y=\"235\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--ink)\">1</text><path d=\"M162 214L162 219\" stroke=\"var(--ink)\" stroke-width=\"2\"/><text x=\"162\" y=\"235\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--ink)\">2</text><path d=\"M212 214L212 219\" stroke=\"var(--ink)\" stroke-width=\"2\"/><text x=\"212\" y=\"235\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--ink)\">3</text><path d=\"M262 214L262 219\" stroke=\"var(--ink)\" stroke-width=\"2\"/><text x=\"262\" y=\"235\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--ink)\">4</text><path d=\"M312 214L312 219\" stroke=\"var(--ink)\" stroke-width=\"2\"/><text x=\"312\" y=\"235\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--ink)\">5</text><text x=\"162\" y=\"158.55\" font-size=\"15\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--ink)\">4 × 15 = 60</text><text x=\"252\" y=\"76.36\" font-size=\"15\" font-weight=\"800\" text-anchor=\"end\" fill=\"var(--ink)\">1 × 60 = 60</text><text x=\"252\" y=\"95.36\" font-size=\"14\" font-weight=\"700\" text-anchor=\"end\" fill=\"var(--w-j)\">air panas</text><text x=\"162\" y=\"187.5\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--w-d)\">air dingin</text><text x=\"70\" y=\"22\" font-size=\"13\" font-weight=\"700\" text-anchor=\"start\" fill=\"var(--muted)\">suhu (°C)</text><text x=\"346\" y=\"254\" font-size=\"13\" font-weight=\"700\" text-anchor=\"end\" fill=\"var(--muted)\">massa (gayung)</text></svg>",
+          "caption": "Luas kotaknya menunjukkan kalor. Kotak jingga dan biru sama luasnya hanya kalau garis putusnya di 40&nbsp;°C."
+        },
+        {
+          "type": "example",
+          "title": "Rendaman kaki",
+          "question": "<p>Air 2&nbsp;kg bersuhu 90&nbsp;°C dicampur dengan air 5&nbsp;kg bersuhu 27&nbsp;°C. Berapa suhu akhirnya? Anggap tidak ada kalor yang hilang.</p>",
+          "steps": [
+            "Air panas melepas \\(2 \\times 4.200 \\times (90 - T)\\). Air dingin menerima \\(5 \\times 4.200 \\times (T - 27)\\).",
+            "Keduanya sama, dan 4.200 bisa dicoret: \\(2\\,(90 - T) = 5\\,(T - 27)\\).",
+            "\\(180 - 2T = 5T - 135\\), jadi \\(7T = 315\\)."
+          ],
+          "answer": "45&nbsp;°C."
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Merendam cucian",
+              "question": "<p>Air 3&nbsp;kg bersuhu 70&nbsp;°C dicampur dengan air 2&nbsp;kg bersuhu 25&nbsp;°C. Berapa suhu akhirnya?</p>",
+              "steps": [
+                "<p>\\(3\\,(70 - T) = 2\\,(T - 25)\\)</p>",
+                "<p>\\(210 - 3T = 2T - 50\\), jadi \\(5T = 260\\).</p>",
+                "<p>Suhu akhirnya 52&nbsp;°C.</p>"
+              ]
+            },
+            {
+              "judul": "Air untuk seduhan",
+              "question": "<p>Air 1&nbsp;kg bersuhu 95&nbsp;°C dicampur dengan air 4&nbsp;kg bersuhu 30&nbsp;°C.</p>",
+              "steps": [
+                "<p>Kalikan massa dan suhunya: \\(1 \\times 95 + 4 \\times 30 =\\) [[215]].</p>",
+                "<p>Massa seluruhnya [[5]] kg.</p>",
+                "<p>Suhu akhirnya \\(215 : 5 =\\) [[43]] °C.</p>"
+              ]
+            },
+            {
+              "judul": "Berapa air panasnya?",
+              "question": "<p>Berapa kg air 94&nbsp;°C yang harus dituang ke 6&nbsp;kg air 24&nbsp;°C supaya suhu akhirnya 38&nbsp;°C?</p>",
+              "jawab": "1,5",
+              "satuan": "kg",
+              "keliru": [
+                {
+                  "jawab": "24",
+                  "html": "Terbalik. Suhu air panas berubah lebih banyak, jadi massanya lebih sedikit."
+                },
+                {
+                  "jawab": "4",
+                  "html": "Itu perbandingan perubahan suhunya, 56 : 14. Pakai juga massa air dinginnya."
+                },
+                {
+                  "jawab": "14",
+                  "html": "Itu kenaikan suhu air dinginnya, bukan massanya."
+                }
+              ],
+              "bahas": "Air dingin naik \\(38 - 24 = 14\\) °C, air panas turun \\(94 - 38 = 56\\) °C. Jadi \\(m \\times 56 = 6 \\times 14 = 84\\), dan \\(m = 1{,}5\\) kg."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Di dunia nyata",
+          "ikon": "globe",
+          "judul": "Air panas bertemu es"
+        },
+        {
+          "type": "text",
+          "html": "<p>Air 80&nbsp;°C dicampur dengan es 0&nbsp;°C yang massanya sama. Hasilnya bukan 40&nbsp;°C. Joseph Black pernah mencobanya, dan <a href=\"https://web.lemoyne.edu/GIUNTA/blackheat.html\">semua kalornya habis untuk mencairkan es</a>. Suhu akhirnya tetap hampir 0&nbsp;°C.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Air 60&nbsp;°C dicampur dengan air 20&nbsp;°C, dan suhu akhirnya 30&nbsp;°C. Tidak ada kalor yang hilang. Berapa perbandingan massanya?</p>",
+          "options": {
+            "A": "Sama banyak",
+            "B": "Air panasnya tiga kali lebih banyak",
+            "C": "Air dinginnya tiga kali lebih banyak",
+            "D": "Tidak mungkin, seharusnya 40&nbsp;°C"
+          },
+          "answer": "C",
+          "hint": "Air panas turun berapa derajat? Air dingin naik berapa derajat?",
+          "explanation": "Air panas turun 30&nbsp;°C, air dingin hanya naik 10&nbsp;°C. Supaya kalornya sama, massa air dingin harus tiga kali lipat."
+        },
+        {
+          "type": "check",
+          "question": "<p>Air 400&nbsp;g bersuhu 85&nbsp;°C dicampur dengan air 600&nbsp;g bersuhu 25&nbsp;°C. Berapa suhu akhirnya kalau tidak ada kalor yang hilang?</p>",
+          "options": {
+            "A": "110&nbsp;°C",
+            "B": "61&nbsp;°C",
+            "C": "55&nbsp;°C",
+            "D": "49&nbsp;°C"
+          },
+          "answer": "D",
+          "hint": "Air dinginnya lebih banyak. Suhu akhirnya di bawah atau di atas suhu tengahnya?",
+          "explanation": "\\(4\\,(85 - T) = 6\\,(T - 25)\\), jadi \\(490 = 10T\\) dan \\(T = 49\\) °C."
+        },
+        {
+          "type": "check",
+          "question": "<p>Segelas teh 70&nbsp;°C ditinggal semalaman di kamar bersuhu 27&nbsp;°C. Paginya, suhu teh itu paling dekat dengan&nbsp;…</p>",
+          "options": {
+            "A": "27&nbsp;°C",
+            "B": "48,5&nbsp;°C",
+            "C": "70&nbsp;°C",
+            "D": "0&nbsp;°C"
+          },
+          "answer": "A",
+          "hint": "Teh dan udara kamar juga bercampur kalornya. Mana yang jauh lebih banyak?",
+          "explanation": "Udara, dinding, dan lantai kamar jauh lebih banyak daripada segelas teh. Kalor teh hampir tidak mengubah suhu kamar, jadi tehnya yang turun sampai sekitar 27&nbsp;°C."
         }
       ]
     },
     {
       "id": "pemuaian-zat-padat-cair-gas",
-      "title": "Pemuaian Zat: Panjang, Luas, Volume, dan Anomali Air",
-      "kind": "artikel",
-      "duration": "4 menit",
+      "title": "Pemuaian Zat Padat",
+      "kind": "simulasi",
+      "duration": "12 menit",
+      "ringkas": "Di siang yang terik, rel baja yang lurus bisa berkelok. Hitung tambahan panjangnya, lalu intip bilah logam di dalam setrika.",
+      "pola": "sains",
+      "sampul": "gambar/rel-melengkung.webp",
+      "skrip": "muai",
+      "soal": [
+        [
+          5,
+          13,
+          15
+        ]
+      ],
       "blocks": [
         {
-          "type": "text",
-          "html": "<p>Penerapan lain: celah pada sambungan jembatan, kabel listrik dipasang kendur, bingkai kaca jendela dibuat agak longgar, tutup botol logam yang sulit dibuka direndam air panas, dan balon udara panas yang naik karena udara di dalamnya memuai.</p>"
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Rel yang berkelok"
         },
         {
           "type": "image",
-          "src": "gambar/bimetal.svg",
-          "alt": "Keping bimetal tembaga dan besi melengkung ke arah besi ketika dipanaskan",
-          "width": 560,
-          "caption": "Bimetal melengkung karena kedua logam memuai berbeda."
+          "src": "gambar/rel-melengkung.webp",
+          "alt": "Petugas mengibarkan bendera merah di samping rel yang berkelok. Di kejauhan sebuah kereta berhenti",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Siang ini sangat terik. Rel yang tadi pagi lurus sekarang berkelok, dan keretanya terpaksa berhenti.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Apa yang bisa membengkokkan baja sekuat itu?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Satu kilometer baja"
+        },
+        {
+          "type": "tebak",
+          "id": "rel",
+          "question": "<p>Rel baja sepanjang 1&nbsp;km menghangat dari 25&nbsp;°C menjadi 50&nbsp;°C. Kalau bebas bergerak, kira-kira berapa tambahan panjangnya?</p>",
+          "options": [
+            "0,3 milimeter",
+            "30 sentimeter",
+            "30 meter"
+          ],
+          "benar": 1,
+          "terbukti": "Hanya 0,03% dari panjangnya. Namun, kalau kedua ujungnya tertahan, rel terpaksa menekuk ke samping.",
+          "meleset": "Sekitar 30&nbsp;cm, atau 0,03% dari panjangnya. Kalau kedua ujungnya tertahan, rel terpaksa menekuk ke samping."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Perbesar ujungnya",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "muai",
+          "title": "Batang di bawah kaca pembesar",
+          "caption": "<p>Pilih bahan, panjang, dan kenaikan suhunya. Tambahan panjangnya terbaca di kaca pembesar.</p>",
+          "misi": [
+            {
+              "k": "rel",
+              "t": "Naikkan suhu baja 50&nbsp;m sebesar 40&nbsp;°C"
+            },
+            {
+              "k": "beton",
+              "t": "Naikkan 40&nbsp;°C, lalu cari bahan yang memuai sama dengan baja"
+            },
+            {
+              "k": "banding",
+              "t": "Bandingkan aluminium dengan kaca tahan panas"
+            }
+          ]
+        },
+        {
+          "type": "alat",
+          "nama": "setrika",
+          "title": "Setrika yang mati sendiri",
+          "caption": "<p>Di dalamnya ada <b>bimetal</b>: kuningan dan baja yang ditempelkan. Colokkan, lalu perhatikan bilahnya.</p>",
+          "misi": [
+            {
+              "k": "putus",
+              "t": "Tunggu sampai sakelarnya terputus sendiri"
+            },
+            {
+              "k": "nyala",
+              "t": "Tunggu sampai sakelarnya tersambung lagi"
+            },
+            {
+              "k": "katun",
+              "t": "Panaskan setrika untuk kain katun"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Tiga hal yang menentukan"
+        },
+        {
+          "type": "text",
+          "html": "<p>Saat dipanaskan, partikel bergetar lebih kuat dan jaraknya merenggang sedikit. Partikelnya sendiri tidak membesar.</p>"
+        },
+        {
+          "type": "callout",
+          "variant": "rumus",
+          "title": "Muai panjang",
+          "html": "\\[\\Delta L = L_0\\,\\alpha\\,\\Delta T\\]\n<p>\\(L_0\\) panjang awal, \\(\\alpha\\) koefisien muai panjang bahannya, dan \\(\\Delta T\\) kenaikan suhunya. Panjang akhirnya \\(L_0 + \\Delta L\\).</p>"
+        },
+        {
+          "type": "text",
+          "html": "<table><thead><tr><th>Bahan</th><th>\\(\\alpha\\) (/°C)</th><th>Tambahan 1 meter kalau naik 100&nbsp;°C</th></tr></thead><tbody><tr><td>Aluminium</td><td>0,000025</td><td>2,5&nbsp;mm</td></tr><tr><td>Kuningan</td><td>0,000019</td><td>1,9&nbsp;mm</td></tr><tr><td>Tembaga</td><td>0,000017</td><td>1,7&nbsp;mm</td></tr><tr><td>Baja, besi, beton</td><td>0,000012</td><td>1,2&nbsp;mm</td></tr><tr><td>Kaca biasa</td><td>0,000009</td><td>0,9&nbsp;mm</td></tr><tr><td>Kaca tahan panas</td><td>0,000003</td><td>0,3&nbsp;mm</td></tr></tbody></table>\n<p>Angkanya dari <a href=\"https://openstax.org/books/college-physics/pages/13-2-thermal-expansion-of-solids-and-liquids\">OpenStax</a>.</p>"
+        },
+        {
+          "type": "example",
+          "title": "Kabel di malam hari",
+          "question": "<p>Kabel aluminium sepanjang 40&nbsp;m bersuhu 35&nbsp;°C di siang hari dan 20&nbsp;°C di malam hari. Berapa selisih panjangnya?</p>",
+          "steps": [
+            "Selisih suhunya \\(35 - 20 = 15\\) °C.",
+            "Selisih panjangnya \\(40 \\times 0{,}000025 \\times 15 = 0{,}015\\) m."
+          ],
+          "answer": "malam hari kabelnya 15&nbsp;mm lebih pendek. Karena itu kabel dipasang agak kendur, supaya tidak tertarik kencang."
+        },
+        {
+          "type": "text",
+          "html": "<p>Pelat memuai ke dua arah, dan balok ke tiga arah.</p>"
+        },
+        {
+          "type": "callout",
+          "variant": "rumus",
+          "title": "Muai luas dan muai volume",
+          "html": "\\[\\Delta A = A_0\\,(2\\alpha)\\,\\Delta T\\]\n\\[\\Delta V = V_0\\,(3\\alpha)\\,\\Delta T\\]"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 170\" role=\"img\" aria-label=\"Bilah bimetal dari kuningan dan baja. Saat dingin bilahnya lurus. Saat dipanaskan bilahnya melengkung ke arah baja\"><text x=\"96\" y=\"24\" font-size=\"16\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--w-d)\">dingin</text><text x=\"290\" y=\"24\" font-size=\"16\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--w-j)\">dipanaskan</text><text x=\"100\" y=\"50\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--ink)\">kuningan</text><text x=\"100\" y=\"84\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--ink)\">baja</text><path d=\"M338 70L338 92\" stroke=\"var(--w-j)\" stroke-width=\"3.4\"/><path d=\"M338.0 104.0L332.0 92.0L344.0 92.0z\" fill=\"var(--w-j)\"/></svg>",
+          "src": "gambar/bilah-bimetal.webp",
+          "ukuran": [
+            720,
+            340
+          ],
+          "caption": "Kuningan memuai lebih banyak, jadi bilahnya melengkung ke arah baja."
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 200\" role=\"img\" aria-label=\"Gelas tebal retak karena sisi dalamnya sudah panas dan memuai sedangkan sisi luarnya masih dingin. Gelas tipis panasnya cepat merata\"><text x=\"90\" y=\"16\" font-size=\"16\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--ink)\">gelas tebal</text><text x=\"278\" y=\"16\" font-size=\"16\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--ink)\">gelas tipis</text><path d=\"M149 88L121 88\" stroke=\"var(--surface)\" stroke-width=\"5\"/><path d=\"M149 88L121 88\" stroke=\"var(--ink)\" stroke-width=\"2\"/><circle cx=\"121\" cy=\"88\" r=\"4.2\" fill=\"var(--ink)\" stroke=\"var(--surface)\" stroke-width=\"1.8\"/><text x=\"152\" y=\"92\" font-size=\"13\" font-weight=\"700\" text-anchor=\"start\" fill=\"var(--ink)\">sisi dalam</text><text x=\"152\" y=\"108\" font-size=\"13\" font-weight=\"800\" text-anchor=\"start\" fill=\"var(--w-j)\">memuai</text><path d=\"M149 134L139 134\" stroke=\"var(--surface)\" stroke-width=\"5\"/><path d=\"M149 134L139 134\" stroke=\"var(--ink)\" stroke-width=\"2\"/><circle cx=\"139\" cy=\"134\" r=\"4.2\" fill=\"var(--ink)\" stroke=\"var(--surface)\" stroke-width=\"1.8\"/><text x=\"152\" y=\"138\" font-size=\"13\" font-weight=\"700\" text-anchor=\"start\" fill=\"var(--ink)\">sisi luar</text><text x=\"152\" y=\"154\" font-size=\"13\" font-weight=\"800\" text-anchor=\"start\" fill=\"var(--w-d)\">masih dingin</text></svg>",
+          "src": "gambar/gelas-tebal.webp",
+          "ukuran": [
+            720,
+            400
+          ],
+          "caption": "Di gelas tebal, sisi dalam sudah memuai saat sisi luarnya masih dingin. Tarikan itu bisa meretakkan kaca."
+        },
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "Catatan buku",
+          "html": "<p>Halaman 104 dan 105 menulis koefisien muai luas baja 0,000022 dan muai volumenya 0,000033. Angka itu tidak cocok dengan tabelnya sendiri. Dari \\(\\alpha = 0{,}000012\\), seharusnya 0,000024 dan 0,000036.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Di dunia nyata",
+          "ikon": "globe",
+          "judul": "Diberi ruang atau ditahan"
+        },
+        {
+          "type": "nyata",
+          "items": [
+            {
+              "judul": "Rel lama dan rel baru",
+              "ikon": "lintasan",
+              "html": "<p>Rel lama diberi celah di sambungannya. Rel yang dilas panjang tidak bercelah. Di Inggris, rel seperti itu <a href=\"https://www.networkrail.co.uk/stories/why-rails-buckle-in-britain/\">ditarik dulu saat dipasang</a>, supaya tidak terdorong sebelum suhunya lewat 27&nbsp;°C.</p>"
+            },
+            {
+              "judul": "Menara yang mengikuti Matahari",
+              "ikon": "gedung",
+              "html": "<p>Sisi Menara Eiffel yang terkena Matahari memuai lebih banyak. Dalam sehari, puncaknya bergeser membentuk <a href=\"https://www.toureiffel.paris/en/news/history-and-culture/why-does-eiffel-tower-change-size\">lingkaran sekitar 15&nbsp;cm</a>.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Kusen aluminium sepanjang 4&nbsp;m naik suhunya 35&nbsp;°C di siang hari. Koefisien muai aluminium 0,000025 /°C. Berapa tambahan panjangnya?</p>",
+          "options": {
+            "A": "0,35&nbsp;mm",
+            "B": "3,5&nbsp;mm",
+            "C": "3,5&nbsp;cm",
+            "D": "35&nbsp;cm"
+          },
+          "answer": "B",
+          "hint": "Hasil kalinya masih dalam meter. Ubah dulu ke milimeter.",
+          "explanation": "\\(4 \\times 0{,}000025 \\times 35 = 0{,}0035\\) m, atau 3,5&nbsp;mm."
+        },
+        {
+          "type": "check",
+          "question": "<p>Bilah bimetal dari aluminium dan baja yang tadinya lurus sekarang melengkung ke arah aluminium. Apa yang baru saja terjadi?</p>",
+          "options": {
+            "A": "Bilahnya didinginkan",
+            "B": "Bilahnya dipanaskan",
+            "C": "Bajanya mulai meleleh",
+            "D": "Kedua logamnya memuai sama banyak"
+          },
+          "answer": "A",
+          "hint": "Saat dipanaskan, bilah ini melengkung ke arah baja. Bagaimana kalau sebaliknya?",
+          "explanation": "Saat dingin, aluminium menyusut lebih banyak daripada baja. Sisi aluminium menjadi lebih pendek, jadi bilahnya melengkung ke arah itu."
+        },
+        {
+          "type": "check",
+          "question": "<p>Kubus aluminium bervolume 1.000&nbsp;cm³ dipanaskan sehingga suhunya naik 100&nbsp;°C. Koefisien muai panjang aluminium 0,000025 /°C. Berapa tambahan volumenya?</p>",
+          "options": {
+            "A": "0,75&nbsp;cm³",
+            "B": "2,5&nbsp;cm³",
+            "C": "5&nbsp;cm³",
+            "D": "7,5&nbsp;cm³"
+          },
+          "answer": "D",
+          "hint": "Kubus memuai ke tiga arah. Berapa koefisien muai volumenya?",
+          "explanation": "Koefisien muai volumenya \\(3 \\times 0{,}000025 = 0{,}000075\\) /°C. Tambahannya \\(1.000 \\times 0{,}000075 \\times 100 = 7{,}5\\) cm³."
+        }
+      ]
+    },
+    {
+      "id": "pemuaian-cair-dan-gas",
+      "title": "Pemuaian Zat Cair dan Gas",
+      "kind": "simulasi",
+      "duration": "12 menit",
+      "ringkas": "Pada 1783 seekor domba, seekor bebek, dan seekor ayam jantan melayang di atas Versailles. Cari tahu apa yang mengangkat mereka.",
+      "pola": "sains",
+      "sampul": "gambar/keranjang-balon.webp",
+      "skrip": "muai",
+      "blocks": [
+        {
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Tiga penumpang pertama"
+        },
+        {
+          "type": "image",
+          "src": "gambar/keranjang-balon.webp",
+          "alt": "Domba, bebek, dan ayam jantan di dalam keranjang anyaman yang tergantung di bawah balon biru. Jauh di bawahnya ada istana dan hutan",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Pada 19 September 1783, balon ini terbang dari Istana Versailles di Prancis. <a href=\"https://en.chateauversailles.fr/discover/history/key-dates/first-hot-air-balloon-flight\">Delapan menit kemudian</a> ia mendarat 3,5&nbsp;km dari sana. Ketiga penumpangnya selamat.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Apa yang sanggup mengangkat seekor domba?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Cerita penemuannya",
+          "ikon": "cerita",
+          "judul": "Dua bersaudara dan api jerami"
+        },
+        {
+          "type": "cerita",
+          "panel": [
+            {
+              "judul": "Akhir 1782 · Prancis",
+              "src": "gambar/cerita-kantong.webp",
+              "alt": "Ilustrasi Joseph dan Étienne Montgolfier mengamati kantong besar yang terangkat di atas api",
+              "ukuran": [
+                600,
+                400
+              ],
+              "html": "<p>Joseph dan Étienne Montgolfier menyalakan api di bawah sebuah kantong besar. Kantong itu terisi asap, lalu terangkat. Mereka menduga asap itulah yang ringan.</p>"
+            },
+            {
+              "judul": "Juni 1783 · Annonay",
+              "src": "gambar/cerita-annonay.webp",
+              "alt": "Ilustrasi bola kain besar melayang di atas api, ditonton banyak orang di alun-alun",
+              "ukuran": [
+                600,
+                400
+              ],
+              "html": "<p>Di depan umum, mereka menerbangkan bola kain linen berkeliling sekitar 32 meter. Bola itu turun sepuluh menit kemudian, kira-kira 2,4&nbsp;km dari sana.</p>"
+            },
+            {
+              "judul": "21 November 1783 · Paris",
+              "src": "gambar/cerita-paris.webp",
+              "alt": "Ilustrasi balon biru berhias matahari emas membawa dua orang di atas atap-atap kota",
+              "ukuran": [
+                600,
+                400
+              ],
+              "html": "<p>Setelah hewan, giliran manusia. Dua orang terbang bebas di atas Paris sambil menjaga api di bawah balonnya.</p>"
+            }
+          ],
+          "sumber": "Sumber: <a href=\"https://todayinsci.com/M/Montgolfier_Brothers/MontgolfierBalloon-EB1911.htm\">Encyclopædia Britannica, 1911</a> dan <a href=\"https://en.chateauversailles.fr/discover/history/key-dates/first-hot-air-balloon-flight\">Istana Versailles</a>."
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Rahasia di dalam balon"
+        },
+        {
+          "type": "tebak",
+          "id": "angkat",
+          "question": "<p>Apa yang sebenarnya mengangkat balon itu?</p>",
+          "options": [
+            "asap yang ringan",
+            "dorongan api ke atas",
+            "udara panas yang memuai"
+          ],
+          "benar": 2,
+          "terbukti": "Udara yang memuai sebagian keluar lewat bawah. Isi balonnya menjadi lebih ringan daripada udara di luar.",
+          "meleset": "Udara panas yang memuai. Sebagian keluar lewat bawah, jadi isi balonnya lebih ringan daripada udara di luar. Montgolfier pun awalnya keliru."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Terbangkan, lalu bekukan",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "balon",
+          "title": "Balon yang ditambatkan",
+          "caption": "<p>Panaskan udara di dalam balon dan atur jumlah penumpangnya. Ini contoh balon berisi 2.000&nbsp;m³.</p>",
+          "misi": [
+            {
+              "k": "naik",
+              "t": "Panaskan sampai balonnya terangkat"
+            },
+            {
+              "k": "berat",
+              "t": "Angkat empat penumpang sekaligus"
+            },
+            {
+              "k": "turun",
+              "t": "Dinginkan sampai balonnya turun lagi"
+            }
+          ]
+        },
+        {
+          "type": "alat",
+          "nama": "beku",
+          "title": "Stoples di lemari pembeku",
+          "caption": "<p>Isi stoplesnya, tutup rapat, lalu bekukan airnya.</p>",
+          "misi": [
+            {
+              "k": "retak",
+              "t": "Buat stoplesnya retak"
+            },
+            {
+              "k": "aman",
+              "t": "Bekukan airnya tanpa meretakkan stoples"
+            },
+            {
+              "k": "batas",
+              "t": "Isi paling sedikit 900&nbsp;mL, dan stoplesnya tetap selamat"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Gas paling banyak memuai"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 196\" role=\"img\" aria-label=\"Tambahan volume 1 liter bahan yang naik 50 derajat Celsius: baja 1,8 mililiter, raksa 9, air 10,5, alkohol 55, dan udara 170\"><text x=\"72\" y=\"26\" font-size=\"15\" font-weight=\"700\" text-anchor=\"end\" fill=\"var(--ink)\">baja</text><rect x=\"82\" y=\"10\" width=\"3.0\" height=\"22\" rx=\"5\" fill=\"var(--w-d)\"/><text x=\"92\" y=\"27\" font-size=\"15\" font-weight=\"800\" text-anchor=\"start\" fill=\"var(--ink)\">1,8 mL</text><text x=\"72\" y=\"64\" font-size=\"15\" font-weight=\"700\" text-anchor=\"end\" fill=\"var(--ink)\">raksa</text><rect x=\"82\" y=\"48\" width=\"10.8\" height=\"22\" rx=\"5\" fill=\"var(--w-s)\"/><text x=\"99.8\" y=\"65\" font-size=\"15\" font-weight=\"800\" text-anchor=\"start\" fill=\"var(--ink)\">9 mL</text><text x=\"72\" y=\"102\" font-size=\"15\" font-weight=\"700\" text-anchor=\"end\" fill=\"var(--ink)\">air</text><rect x=\"82\" y=\"86\" width=\"12.6\" height=\"22\" rx=\"5\" fill=\"var(--w-s)\"/><text x=\"101.6\" y=\"103\" font-size=\"15\" font-weight=\"800\" text-anchor=\"start\" fill=\"var(--ink)\">10,5 mL</text><text x=\"72\" y=\"140\" font-size=\"15\" font-weight=\"700\" text-anchor=\"end\" fill=\"var(--ink)\">alkohol</text><rect x=\"82\" y=\"124\" width=\"66.0\" height=\"22\" rx=\"5\" fill=\"var(--w-s)\"/><text x=\"155\" y=\"141\" font-size=\"15\" font-weight=\"800\" text-anchor=\"start\" fill=\"var(--ink)\">55 mL</text><text x=\"72\" y=\"178\" font-size=\"15\" font-weight=\"700\" text-anchor=\"end\" fill=\"var(--ink)\">udara</text><rect x=\"82\" y=\"162\" width=\"204.0\" height=\"22\" rx=\"5\" fill=\"var(--w-j)\"/><text x=\"293\" y=\"179\" font-size=\"15\" font-weight=\"800\" text-anchor=\"start\" fill=\"var(--ink)\">170 mL</text></svg>",
+          "caption": "Tambahan volume 1 liter zat kalau suhunya naik 50&nbsp;°C, dihitung dari koefisien di <a href=\"https://openstax.org/books/college-physics/pages/13-2-thermal-expansion-of-solids-and-liquids\">OpenStax</a>."
+        },
+        {
+          "type": "text",
+          "html": "<p>Partikel zat cair lebih bebas daripada partikel zat padat, dan partikel gas hampir tidak saling menarik. Karena itu cairan di termometer memuai lebih banyak daripada kacanya.</p>"
+        },
+        {
+          "type": "example",
+          "title": "Udara yang keluar kelas",
+          "question": "<p>Ruang kelas bervolume 150&nbsp;m³ menghangat 10&nbsp;°C. Koefisien muai volume udara 0,0034 /°C. Berapa banyak udara yang terdorong keluar jendela?</p>",
+          "steps": [
+            "Kalau naik 1&nbsp;°C, setiap 1&nbsp;m³ udara bertambah 0,0034&nbsp;m³.",
+            "Seluruhnya bertambah \\(150 \\times 0{,}0034 \\times 10 = 5{,}1\\) m³."
+          ],
+          "answer": "sekitar 5,1&nbsp;m³, atau 5.100 liter."
+        },
+        {
+          "type": "callout",
+          "variant": "definisi",
+          "title": "Anomali air",
+          "html": "<p>Antara 0 dan 4&nbsp;°C, air justru menyusut saat dihangatkan. Pada 4&nbsp;°C volumenya paling kecil dan massa jenisnya paling besar.</p>"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 234\" role=\"img\" aria-label=\"Volume air menyusut dari 0 sampai 4 derajat Celsius, paling kecil di 4 derajat, lalu memuai\"><path d=\"M48.0 105.6C52.9 110.0 67.7 124.7 77.5 132.0C87.3 139.3 97.2 144.5 107.0 149.6C116.8 154.7 126.7 160.2 136.5 162.8C146.3 165.4 156.2 165.4 166.0 165.0C175.8 164.6 185.7 163.2 195.5 160.6C205.3 158.0 215.2 154.4 225.0 149.6C234.8 144.8 244.7 138.6 254.5 132.0C264.3 125.4 274.2 118.8 284.0 110.0C293.8 101.2 303.7 90.2 313.5 79.2C323.3 68.2 338.1 49.9 343.0 44.0\" fill=\"none\" stroke=\"var(--w-d)\" stroke-width=\"4.5\" stroke-linecap=\"round\"/><path d=\"M166 165L166 186\" stroke=\"var(--w-s)\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><circle cx=\"166.0\" cy=\"165.0\" r=\"6.5\" fill=\"var(--w-s)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><path d=\"M48 24L48 186\" stroke=\"var(--ink)\" stroke-width=\"2.2\"/><path d=\"M48 186L352 186\" stroke=\"var(--ink)\" stroke-width=\"2.2\"/><path d=\"M48 186L48 191\" stroke=\"var(--ink)\" stroke-width=\"2\"/><text x=\"48\" y=\"206\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--ink)\">0</text><path d=\"M107 186L107 191\" stroke=\"var(--ink)\" stroke-width=\"2\"/><text x=\"107\" y=\"206\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--ink)\">2</text><path d=\"M166 186L166 191\" stroke=\"var(--ink)\" stroke-width=\"2\"/><text x=\"166\" y=\"206\" font-size=\"14\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--w-s)\">4</text><path d=\"M225 186L225 191\" stroke=\"var(--ink)\" stroke-width=\"2\"/><text x=\"225\" y=\"206\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--ink)\">6</text><path d=\"M284 186L284 191\" stroke=\"var(--ink)\" stroke-width=\"2\"/><text x=\"284\" y=\"206\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--ink)\">8</text><path d=\"M343 186L343 191\" stroke=\"var(--ink)\" stroke-width=\"2\"/><text x=\"343\" y=\"206\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--ink)\">10</text><text x=\"56\" y=\"30\" font-size=\"13\" font-weight=\"700\" text-anchor=\"start\" fill=\"var(--muted)\">volume</text><text x=\"346\" y=\"226\" font-size=\"13\" font-weight=\"700\" text-anchor=\"end\" fill=\"var(--muted)\">suhu air (°C)</text><text x=\"166\" y=\"146\" font-size=\"14\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--w-s)\">paling kecil</text><path d=\"M76 92L115.722 126.756\" stroke=\"var(--w-j)\" stroke-width=\"3\"/><path d=\"M124.0 134.0L112.1 130.9L119.3 122.6z\" fill=\"var(--w-j)\"/><text x=\"98\" y=\"86\" font-size=\"14\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--w-j)\">menyusut</text><path d=\"M232 134L287.849 83.3867\" stroke=\"var(--w-d)\" stroke-width=\"3\"/><path d=\"M296.0 76.0L291.5 87.5L284.2 79.3z\" fill=\"var(--w-d)\"/><text x=\"240\" y=\"90\" font-size=\"14\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--w-d)\">memuai</text></svg>",
+          "caption": "Volume air menurut suhunya, dari data <a href=\"https://www.usgs.gov/water-science-school/science/water-density\">USGS</a>. Selisihnya sangat kecil, jadi grafiknya diperbesar."
+        },
+        {
+          "type": "text",
+          "html": "<p>Saat membeku, volumenya bertambah lagi sekitar 9%. Botol kaca yang penuh bisa pecah.</p>"
+        },
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "Catatan buku",
+          "html": "<p>Halaman 81 menulis penerbangan 21 November 1783 terjadi di suatu pasar di Paris. Menurut catatan <a href=\"https://en.chateauversailles.fr/discover/history/key-dates/first-hot-air-balloon-flight\">Istana Versailles</a>, balonnya lepas landas dari Château de La Muette.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Di dunia nyata",
+          "ikon": "globe",
+          "judul": "Balon boleh, asal ditambatkan"
         },
         {
           "type": "callout",
           "variant": "awas",
-          "title": "Catatan buku",
-          "html": "<p>Buku siswa menulis koefisien muai luas baja 0,000022/°C dan muai ruang 0,000033/°C, yaitu memakai α = 11 × 10⁻⁶ /°C, padahal tabelnya menulis 12–13 × 10⁻⁶ /°C. Dengan α = 12 × 10⁻⁶ /°C, muai luasnya 24 × 10⁻⁶ /°C dan muai ruangnya 36 × 10⁻⁶ /°C. Prinsipnya tetap: luas ≈ 2α, ruang ≈ 3α.</p>"
+          "title": "Jangan melepas balon atau lampion",
+          "html": "<p>Balon yang lepas bisa membahayakan pesawat dan menimbulkan kebakaran. Di Indonesia, balon udara tradisional <a href=\"https://indonesiabaik.id/infografis/batasan-area-balon-udara\">harus ditambatkan dan paling tinggi 150 meter</a>. Jadi, proyek lampion terbang di halaman 109 buku sebaiknya tidak ditiru.</p>"
         },
         {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Rel baja sepanjang 10 m (α = 12 × 10⁻⁶ /°C) suhunya naik dari 20 °C menjadi 45 °C. Berapa pertambahan panjangnya?</p>",
-          "steps": [
-            "ΔL = 10 × 12 × 10⁻⁶ × 25.",
-            "ΔL = 0,003 m = 3 mm.",
-            "Karena itu sambungan rel diberi celah."
-          ],
-          "answer": "3 mm"
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Kabel listrik dipasang kendur pada siang hari agar ....",
+          "question": "<p>Botol plastik kosong ditutup rapat di teras yang panas, lalu dimasukkan ke kulkas. Setelah satu jam, botolnya penyok. Mengapa?</p>",
           "options": {
-            "A": "tidak putus ketika menyusut pada malam hari",
-            "B": "listrik mengalir lebih cepat",
-            "C": "tidak tersambar petir",
-            "D": "lebih mudah memuai"
+            "A": "Plastiknya memuai di dalam kulkas",
+            "B": "Udara di dalamnya keluar lewat tutup",
+            "C": "Udara di dalamnya berubah menjadi es",
+            "D": "Udara di dalamnya mendingin dan menyusut"
           },
-          "answer": "A",
-          "hint": "Apa yang terjadi saat suhu turun?",
-          "explanation": "Pada malam hari suhu turun, kabel menyusut; jika dipasang tegang bisa putus."
+          "answer": "D",
+          "hint": "Botolnya kosong, tetapi berisi udara. Apa yang terjadi pada gas yang didinginkan?",
+          "explanation": "Gas paling banyak memuai saat dipanaskan, dan paling banyak menyusut saat didinginkan. Udara dari luar lalu menekan botolnya."
+        },
+        {
+          "type": "check",
+          "question": "<p>Permukaan sebuah danau membeku, tetapi ikan di dasarnya tetap hidup. Berapa kira-kira suhu air di dasar danau yang dalam itu?</p>",
+          "options": {
+            "A": "−4&nbsp;°C",
+            "B": "0&nbsp;°C",
+            "C": "4&nbsp;°C",
+            "D": "20&nbsp;°C"
+          },
+          "answer": "C",
+          "hint": "Air yang paling berat turun ke dasar. Pada suhu berapa massa jenis air paling besar?",
+          "explanation": "Air 4&nbsp;°C paling besar massa jenisnya, jadi mengumpul di dasar. Air yang lebih dingin dan es berada di atasnya."
+        },
+        {
+          "type": "check",
+          "question": "<p>Tangki motor diisi bensin sampai ke bibirnya, lalu diparkir di bawah terik matahari. Bensinnya merembes keluar, padahal tangkinya juga memuai. Mengapa?</p>",
+          "options": {
+            "A": "Logam tangki menyusut saat dipanaskan",
+            "B": "Bensin memuai jauh lebih banyak daripada logam",
+            "C": "Massa bensin bertambah saat dipanaskan",
+            "D": "Bensin mendidih karena panas matahari"
+          },
+          "answer": "B",
+          "hint": "Bandingkan panjang batang zat cair dan zat padat di diagram tadi.",
+          "explanation": "Zat cair memuai lebih banyak daripada zat padat. Tambahan volume bensin tidak tertampung oleh tangkinya."
         }
       ]
     },
     {
       "id": "perpindahan-kalor",
-      "title": "Perpindahan Kalor: Konduksi, Konveksi, dan Radiasi",
-      "kind": "artikel",
-      "duration": "3 menit",
+      "title": "Konduktor dan Isolator",
+      "kind": "simulasi",
+      "duration": "10 menit",
+      "ringkas": "Pada 1846, es balok dari Boston tiba di Batavia dengan kapal layar. Bagaimana esnya tidak habis di jalan?",
+      "pola": "sains",
+      "sampul": "gambar/palka-es.webp",
+      "skrip": "rambat",
+      "soal": [
+        [
+          4,
+          12
+        ]
+      ],
       "blocks": [
         {
-          "type": "text",
-          "html": "<p><b>Perpindahan Kalor: Konduksi, Konveksi, dan Radiasi</b>: Mekanisme perpindahan kalor, konduktor vs isolator, angin darat/laut, termos air, dan pemanasan global.</p>"
-        },
-        {
-          "type": "text",
-          "html": "<table><tr><th>Cara</th><th>Ciri</th><th>Contoh</th></tr><tr><td>Konduksi (hantaran)</td><td>melalui zat tanpa disertai perpindahan zat</td><td>sendok logam dalam teh panas menjadi panas</td></tr><tr><td>Konveksi (aliran)</td><td>disertai perpindahan zat (cair/gas)</td><td>air mendidih bergolak, angin darat dan angin laut</td></tr><tr><td>Radiasi (pancaran)</td><td>tanpa zat perantara</td><td>panas matahari sampai ke Bumi, hangat api unggun</td></tr></table>"
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Es yang menyeberangi samudra"
         },
         {
           "type": "image",
-          "src": "gambar/perpindahan-kalor.svg",
-          "alt": "Tiga cara perpindahan kalor: konduksi pada batang logam, konveksi pada air yang dipanaskan, radiasi dari matahari",
-          "width": 620,
-          "caption": "Konduksi, konveksi, dan radiasi."
+          "src": "gambar/palka-es.webp",
+          "alt": "Ilustrasi pekerja mengangkat es balok dengan penjepit di palka kapal kayu. Di belakangnya es tersusun rapi, diselingi serbuk gergaji",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Pada <a href=\"https://www.goodnewsfromindonesia.id/2020/09/07/sejarah-es-batu-di-indonesia-yang-dulu-harus-impor-dari-amerika-serikat\">November 1846</a>, sebuah kapal dari Boston membawa es balok ke Batavia. Waktu itu belum ada kulkas, dan kapalnya melewati laut tropis yang panas.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Bagaimana es bisa bertahan sejauh itu?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Es di dalam selimut"
+        },
+        {
+          "type": "tebak",
+          "id": "selimut",
+          "question": "<p>Dua es balok yang sama ditaruh di meja. Satu dibiarkan terbuka, satu dibungkus selimut wol tebal. Es di dalam selimut akan&nbsp;…</p>",
+          "options": [
+            "mencair lebih cepat",
+            "mencair lebih lambat",
+            "mencair sama cepatnya"
+          ],
+          "benar": 1,
+          "terbukti": "Selimut tidak menghasilkan panas. Selimut menghambat kalor, dan kali ini yang dihambat kalor dari udara.",
+          "meleset": "Lebih lambat. Selimut tidak menghasilkan panas. Selimut menghambat kalor, dan kali ini yang dihambat kalor dari udara."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Hambat atau hantarkan",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "bungkus",
+          "title": "Bungkus es, bungkus teh",
+          "caption": "<p>Geser waktunya dan bandingkan dua benda yang sama. Angkanya contoh, bukan hasil pengukuran.</p>",
+          "misi": [
+            {
+              "k": "es",
+              "t": "Buktikan bungkusnya menjaga es"
+            },
+            {
+              "k": "panas",
+              "t": "Buktikan bungkus yang sama menjaga teh tetap panas"
+            },
+            {
+              "k": "terbaik",
+              "t": "Coba ketiga bungkusnya selama 2 jam atau lebih"
+            }
+          ]
+        },
+        {
+          "type": "alat",
+          "nama": "getar",
+          "title": "Empat batang, dua belas paku",
+          "caption": "<p>Paku ditempel dengan lilin. Panaskan ujung batangnya, lalu lihat paku mana yang jatuh dulu.</p>",
+          "misi": [
+            {
+              "k": "tembaga",
+              "t": "Tunggu sampai semua paku di tembaga jatuh"
+            },
+            {
+              "k": "besi",
+              "t": "Tunggu paku pertama di besi jatuh"
+            },
+            {
+              "k": "kayu",
+              "t": "Panaskan 5 menit, lalu lihat partikel kayunya"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Diteruskan dari tetangga ke tetangga"
+        },
+        {
+          "type": "callout",
+          "variant": "definisi",
+          "title": "Konduksi",
+          "html": "<p>Perpindahan kalor lewat partikel yang bersentuhan. Getarannya diteruskan ke tetangga, tetapi partikelnya tetap di tempat.</p>"
+        },
+        {
+          "type": "callout",
+          "variant": "definisi",
+          "title": "Konduktor dan isolator",
+          "html": "<p><b>Konduktor</b> mudah menghantarkan kalor, misalnya logam. <b>Isolator</b> menghambatnya, misalnya kayu, plastik, wol, dan udara. Panci memakai keduanya: logam untuk badannya, plastik atau kayu untuk pegangannya.</p>"
+        },
+        {
+          "type": "text",
+          "html": "<table><thead><tr><th>Bahan</th><th>Daya hantar kalor (W/m °C)</th></tr></thead><tbody><tr><td>Tembaga</td><td>390</td></tr><tr><td>Aluminium</td><td>220</td></tr><tr><td>Besi</td><td>80</td></tr><tr><td>Kaca</td><td>0,84</td></tr><tr><td>Air</td><td>0,6</td></tr><tr><td>Kayu</td><td>0,08 sampai 0,16</td></tr><tr><td>Wol</td><td>0,04</td></tr><tr><td>Udara diam</td><td>0,023</td></tr></tbody></table>\n<p>Angkanya dari <a href=\"https://openstax.org/books/college-physics-2e/pages/14-5-conduction\">OpenStax</a>. Tembaga menghantarkan kalor hampir 10.000 kali lebih baik daripada wol.</p>"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 170\" role=\"img\" aria-label=\"Serat wol diperbesar. Di antara seratnya banyak udara yang terjebak\"><path d=\"M120 42L156 78\" stroke=\"var(--surface)\" stroke-width=\"5\"/><path d=\"M120 42L156 78\" stroke=\"var(--ink)\" stroke-width=\"2\"/><circle cx=\"156\" cy=\"78\" r=\"4.2\" fill=\"var(--ink)\" stroke=\"var(--surface)\" stroke-width=\"1.8\"/><rect x=\"46.2\" y=\"17\" width=\"91.6\" height=\"25\" rx=\"8\" fill=\"var(--surface)\" stroke=\"var(--w-j)\" stroke-width=\"1.6\"/><text x=\"92\" y=\"35\" font-size=\"15\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--w-j)\">serat wol</text><path d=\"M232 140L156 131\" stroke=\"var(--surface)\" stroke-width=\"5\"/><path d=\"M232 140L156 131\" stroke=\"var(--ink)\" stroke-width=\"2\"/><circle cx=\"156\" cy=\"131\" r=\"4.2\" fill=\"var(--ink)\" stroke=\"var(--surface)\" stroke-width=\"1.8\"/><rect x=\"174.2\" y=\"129\" width=\"175.6\" height=\"25\" rx=\"8\" fill=\"var(--surface)\" stroke=\"var(--w-d)\" stroke-width=\"1.6\"/><text x=\"262\" y=\"147\" font-size=\"15\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--w-d)\">udara yang terjebak</text></svg>",
+          "src": "gambar/serat-wol.webp",
+          "ukuran": [
+            720,
+            340
+          ],
+          "caption": "Udara yang terjebak di antara serat tidak bisa mengalir. Lapisan udara diam inilah yang menghambat kalor."
+        },
+        {
+          "type": "bagian",
+          "nama": "Di dunia nyata",
+          "ikon": "globe",
+          "judul": "Terkurung serbuk gergaji"
+        },
+        {
+          "type": "text",
+          "html": "<p>Kapal pengangkut es melapisi muatannya dengan <a href=\"https://www.rmg.co.uk/stories/maritime-history/library-archive/ice-trade-cold-business\">serbuk gergaji dan jerami</a>. Pada 1833, sebuah kapal berangkat ke Kalkuta dengan 180 ton es. Hampir empat bulan kemudian, <a href=\"https://www.americanheritage.com/cold-mine?page=show\">100 ton masih utuh</a>. Di Batavia, koran Javasche Courant menyarankan pembeli membungkus esnya dengan selimut wol.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Malam di gunung sangat dingin, tetapi badanmu hangat di dalam jaket tebal. Dari mana asal kehangatan itu?</p>",
+          "options": {
+            "A": "Dari badanmu sendiri",
+            "B": "Dari serat jaketnya",
+            "C": "Dari udara di luar jaket",
+            "D": "Dari warna jaketnya"
+          },
+          "answer": "A",
+          "hint": "Kalau jaket itu digantung di pohon, apakah jaketnya menjadi hangat?",
+          "explanation": "Badan terus menghasilkan kalor. Jaket hanya menghambat kalor itu keluar, seperti selimut menghambat kalor masuk ke es."
+        },
+        {
+          "type": "check",
+          "question": "<p>Di kamar yang sama, lantai keramik terasa lebih dingin daripada keset. Apa penyebabnya?</p>",
+          "options": {
+            "A": "Suhu keramik memang lebih rendah",
+            "B": "Keramik lebih cepat mengambil kalor dari kaki",
+            "C": "Keset menghasilkan kalor sendiri",
+            "D": "Keramik mengalirkan dingin ke kaki"
+          },
+          "answer": "B",
+          "hint": "Keduanya sudah lama berada di kamar yang sama. Samakah suhunya?",
+          "explanation": "Suhunya sama, tetapi keramik penghantar yang lebih baik. Kalor kaki mengalir lebih cepat ke keramik, jadi kaki terasa dingin."
+        },
+        {
+          "type": "check",
+          "question": "<p>Di negara dingin, jendela sering dibuat dari dua lapis kaca dengan udara di tengahnya. Apa guna udara itu?</p>",
+          "options": {
+            "A": "Supaya jendelanya lebih ringan",
+            "B": "Supaya kacanya tidak memuai",
+            "C": "Supaya kalor dari dalam rumah sulit keluar",
+            "D": "Supaya udara segar masuk ke rumah"
+          },
+          "answer": "C",
+          "hint": "Bandingkan angka kaca dan udara diam di tabel.",
+          "explanation": "Udara diam menghantarkan kalor jauh lebih buruk daripada kaca. Lapisan udara itu menjaga rumah tetap hangat."
+        }
+      ]
+    },
+    {
+      "id": "konveksi-dan-radiasi",
+      "title": "Konveksi dan Radiasi",
+      "kind": "simulasi",
+      "duration": "10 menit",
+      "ringkas": "Nelayan berangkat sebelum Matahari terbit, didorong angin dari darat. Ikuti arah angin pantai selama sehari penuh.",
+      "pola": "sains",
+      "sampul": "gambar/perahu-dini-hari.webp",
+      "skrip": "rambat",
+      "soal": [
+        [
+          3,
+          17,
+          18
+        ]
+      ],
+      "blocks": [
+        {
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Berangkat sebelum subuh"
+        },
+        {
+          "type": "image",
+          "src": "gambar/perahu-dini-hari.webp",
+          "alt": "Dua nelayan berdiri di pantai sebelum Matahari terbit. Perahu-perahu bercadik berlayar ke tengah laut",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Banyak nelayan <a href=\"https://www.orami.co.id/magazine/angin-darat-dan-angin-laut\">berangkat melaut di malam hari</a>. Saat itu angin bertiup dari darat ke laut, jadi layar mereka terisi.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Dari mana datangnya angin di pantai?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Siang harinya"
+        },
+        {
+          "type": "tebak",
+          "id": "angin",
+          "question": "<p>Siang harinya Matahari terik. Ke mana angin di pantai bertiup?</p>",
+          "options": [
+            "tetap dari darat ke laut",
+            "berbalik, dari laut ke darat",
+            "anginnya berhenti"
+          ],
+          "benar": 1,
+          "terbukti": "Siang hari, darat lebih panas daripada laut. Udara di atas darat naik, lalu udara dari laut mengalir menggantikannya.",
+          "meleset": "Berbalik, dari laut ke darat. Siang hari, darat lebih panas daripada laut. Udara di atasnya naik, lalu udara dari laut mengalir menggantikannya."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Udara yang berputar, cahaya yang diserap",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "angin",
+          "title": "Pantai selama 24 jam",
+          "caption": "<p>Geser jamnya dan perhatikan suhu darat, suhu laut, dan arah anginnya. Suhunya contoh untuk hari yang cerah.</p>",
+          "misi": [
+            {
+              "k": "laut",
+              "t": "Cari jam saat angin laut bertiup kencang"
+            },
+            {
+              "k": "darat",
+              "t": "Cari angin darat sebelum subuh"
+            },
+            {
+              "k": "tenang",
+              "t": "Cari saat anginnya hampir berhenti"
+            }
+          ]
+        },
+        {
+          "type": "alat",
+          "nama": "kaleng",
+          "title": "Hitam, putih, atau mengilap?",
+          "caption": "<p>Ketuk kaleng pilihanmu, lalu tunggu satu jam. Angkanya contoh, bukan hasil pengukuran.</p>",
+          "misi": [
+            {
+              "k": "jemur",
+              "t": "Tebak kaleng yang paling cepat panas saat dijemur"
+            },
+            {
+              "k": "dingin",
+              "t": "Tebak kaleng yang paling lama menyimpan panas"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Dibawa mengalir atau dipancarkan"
+        },
+        {
+          "type": "callout",
+          "variant": "definisi",
+          "title": "Konveksi",
+          "html": "<p>Perpindahan kalor yang dibawa oleh partikel zat cair atau gas yang mengalir.</p>"
+        },
+        {
+          "type": "callout",
+          "variant": "definisi",
+          "title": "Radiasi",
+          "html": "<p>Pancaran kalor dalam bentuk gelombang. Radiasi tidak membutuhkan zat perantara, jadi panas Matahari bisa melewati ruang hampa.</p>"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 240\" role=\"img\" aria-label=\"Panci berisi air di atas kompor. Kalor merambat lewat sendok logam dengan konduksi, dibawa air yang berputar dengan konveksi, dan dipancarkan api dengan radiasi\"><path d=\"M158 172V112Q158 104 148 104H126Q114 104 114 114V150\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-opacity=\".9\"/><path d=\"M158 172V112Q158 104 148 104H126Q114 104 114 114V148\" fill=\"none\" stroke=\"#d9480f\" stroke-width=\"3.6\" stroke-linecap=\"round\"/><path d=\"M114 162l-8 -14h16z\" fill=\"#d9480f\" stroke=\"#fff\" stroke-width=\"1.6\"/><path d=\"M174 172V112Q174 104 184 104H206Q218 104 218 114V150\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-opacity=\".9\"/><path d=\"M174 172V112Q174 104 184 104H206Q218 104 218 114V148\" fill=\"none\" stroke=\"#d9480f\" stroke-width=\"3.6\" stroke-linecap=\"round\"/><path d=\"M218 162l-8 -14h16z\" fill=\"#d9480f\" stroke=\"#fff\" stroke-width=\"1.6\"/><path d=\"M238 60L266.312 34.6683\" stroke=\"var(--w-j)\" stroke-width=\"4\"/><path d=\"M276.0 26.0L270.6 39.5L262.0 29.8z\" fill=\"var(--w-j)\"/><rect x=\"154.4\" y=\"17\" width=\"83.2\" height=\"25\" rx=\"8\" fill=\"var(--surface)\" stroke=\"var(--w-j)\" stroke-width=\"1.6\"/><text x=\"196\" y=\"35\" font-size=\"15\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--w-j)\">konduksi</text><rect x=\"4.0\" y=\"117\" width=\"84.0\" height=\"25\" rx=\"8\" fill=\"var(--surface)\" stroke=\"var(--w-j)\" stroke-width=\"1.6\"/><text x=\"46\" y=\"135\" font-size=\"15\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--w-j)\">konveksi</text><path d=\"M88 132L112 132\" stroke=\"var(--surface)\" stroke-width=\"5\"/><path d=\"M88 132L112 132\" stroke=\"var(--ink)\" stroke-width=\"2\"/><circle cx=\"112\" cy=\"132\" r=\"4.2\" fill=\"var(--ink)\" stroke=\"var(--surface)\" stroke-width=\"1.8\"/><path d=\"M252 196q6 -7 12 0t12 0t12 0t12 0\" fill=\"none\" stroke=\"var(--w-j)\" stroke-width=\"3.2\" stroke-linecap=\"round\"/><path d=\"M257 204q6 -7 12 0t12 0t12 0t12 0\" fill=\"none\" stroke=\"var(--w-j)\" stroke-width=\"3.2\" stroke-linecap=\"round\"/><path d=\"M262 212q6 -7 12 0t12 0t12 0t12 0\" fill=\"none\" stroke=\"var(--w-j)\" stroke-width=\"3.2\" stroke-linecap=\"round\"/><rect x=\"275.0\" y=\"163\" width=\"74.0\" height=\"25\" rx=\"8\" fill=\"var(--surface)\" stroke=\"var(--w-j)\" stroke-width=\"1.6\"/><text x=\"312\" y=\"181\" font-size=\"15\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--w-j)\">radiasi</text></svg>",
+          "src": "gambar/tiga-cara.webp",
+          "ukuran": [
+            720,
+            480
+          ],
+          "caption": "Air di dasar panci memuai, menjadi lebih ringan, lalu naik. Air yang lebih dingin turun menggantikannya."
+        },
+        {
+          "type": "text",
+          "html": "<p>Permukaan gelap dan kusam menyerap dan memancarkan radiasi dengan baik. Permukaan mengilap memantulkannya, dan <a href=\"https://web.physics.ucsb.edu/~lecturedemonstrations/Composer/Pages/52.18.html\">hanya sedikit memancarkan</a>.</p>"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 300\" role=\"img\" aria-label=\"Termos terbelah. Sumbat menahan konveksi, ruang hampa menahan konduksi dan konveksi, dan lapisan mengilap memantulkan radiasi\"><path d=\"M252 66L196 82\" stroke=\"var(--surface)\" stroke-width=\"5\"/><path d=\"M252 66L196 82\" stroke=\"var(--ink)\" stroke-width=\"2\"/><circle cx=\"196\" cy=\"82\" r=\"4.2\" fill=\"var(--ink)\" stroke=\"var(--surface)\" stroke-width=\"1.8\"/><text x=\"256\" y=\"70\" font-size=\"14\" font-weight=\"800\" text-anchor=\"start\" fill=\"var(--ink)\">sumbat</text><text x=\"256\" y=\"86\" font-size=\"13.5\" font-weight=\"600\" text-anchor=\"start\" fill=\"var(--ink)\">menahan</text><text x=\"256\" y=\"102\" font-size=\"13.5\" font-weight=\"600\" text-anchor=\"start\" fill=\"var(--ink)\">konveksi</text><path d=\"M252 146L219 146\" stroke=\"var(--surface)\" stroke-width=\"5\"/><path d=\"M252 146L219 146\" stroke=\"var(--ink)\" stroke-width=\"2\"/><circle cx=\"219\" cy=\"146\" r=\"4.2\" fill=\"var(--ink)\" stroke=\"var(--surface)\" stroke-width=\"1.8\"/><text x=\"256\" y=\"150\" font-size=\"14\" font-weight=\"800\" text-anchor=\"start\" fill=\"var(--ink)\">ruang hampa</text><text x=\"256\" y=\"166\" font-size=\"13.5\" font-weight=\"600\" text-anchor=\"start\" fill=\"var(--ink)\">menahan</text><text x=\"256\" y=\"182\" font-size=\"13.5\" font-weight=\"600\" text-anchor=\"start\" fill=\"var(--ink)\">konduksi dan</text><text x=\"256\" y=\"198\" font-size=\"13.5\" font-weight=\"600\" text-anchor=\"start\" fill=\"var(--ink)\">konveksi</text><path d=\"M108 184L149 184\" stroke=\"var(--surface)\" stroke-width=\"5\"/><path d=\"M108 184L149 184\" stroke=\"var(--ink)\" stroke-width=\"2\"/><circle cx=\"149\" cy=\"184\" r=\"4.2\" fill=\"var(--ink)\" stroke=\"var(--surface)\" stroke-width=\"1.8\"/><text x=\"104\" y=\"188\" font-size=\"14\" font-weight=\"800\" text-anchor=\"end\" fill=\"var(--ink)\">lapisan</text><text x=\"104\" y=\"204\" font-size=\"13.5\" font-weight=\"800\" text-anchor=\"end\" fill=\"var(--ink)\">mengilap</text><text x=\"104\" y=\"220\" font-size=\"13.5\" font-weight=\"600\" text-anchor=\"end\" fill=\"var(--ink)\">memantulkan</text><text x=\"104\" y=\"236\" font-size=\"13.5\" font-weight=\"600\" text-anchor=\"end\" fill=\"var(--ink)\">radiasi</text></svg>",
+          "src": "gambar/termos.webp",
+          "ukuran": [
+            720,
+            600
+          ],
+          "caption": "<a href=\"https://explainthatstuff.com/vacuumflasks.html\">Termos</a> menghambat ketiga cara perpindahan kalor sekaligus."
         },
         {
           "type": "callout",
           "variant": "info",
-          "title": "Konduktor dan isolator",
-          "html": "<p>Logam adalah <b>konduktor</b> (penghantar kalor yang baik). Kayu, plastik, kain, dan udara adalah <b>isolator</b>. Karena itu pegangan panci dibuat dari plastik atau kayu.</p>"
+          "title": "Catatan buku",
+          "html": "<p>Halaman 99 menulis air bisa menjadi konduktor kalau kalornya cukup. Sebenarnya air tetap penghantar yang buruk, lebih dari 100 kali lebih buruk daripada besi. Air di panci panas merata karena mengalir.</p>"
         },
         {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Bagaimana termos menjaga air tetap panas?</p>",
-          "steps": [
-            "Ruang hampa udara di antara dinding kaca menghambat konduksi dan konveksi.",
-            "Dinding kaca berlapis perak memantulkan radiasi kembali ke dalam.",
-            "Tutup rapat mencegah konveksi uap keluar."
-          ],
-          "answer": "menghambat ketiga cara perpindahan kalor"
+          "type": "bagian",
+          "nama": "Di dunia nyata",
+          "ikon": "globe",
+          "judul": "Mendinginkan rumah"
+        },
+        {
+          "type": "nyata",
+          "items": [
+            {
+              "judul": "Atap putih",
+              "ikon": "awan-matahari",
+              "html": "<p>Di siang yang cerah, atap putih bisa <a href=\"https://heatisland.lbl.gov/node/22\">31&nbsp;°C lebih sejuk</a> daripada atap abu-abu, karena memantulkan sebagian besar cahaya Matahari.</p>"
+            },
+            {
+              "judul": "AC di dekat langit-langit",
+              "ikon": "salju",
+              "html": "<p>Udara dingin lebih berat daripada udara hangat. Dari atas, udara dingin turun sendiri dan mendinginkan seluruh kamar.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Angin laut yang bertiup pada siang hari merupakan contoh perpindahan kalor secara ....",
+          "question": "<p>Rumah di negara dingin memakai pemanas ruangan. Di mana sebaiknya pemanas itu dipasang?</p>",
           "options": {
-            "A": "konduksi",
-            "B": "radiasi",
-            "C": "konveksi",
-            "D": "isolasi"
+            "A": "Di dekat langit-langit, karena udara panas akan turun",
+            "B": "Di luar jendela, supaya kalornya masuk pelan-pelan",
+            "C": "Di dekat lantai, karena udara hangat akan naik",
+            "D": "Di mana saja, karena udara tidak bergerak"
           },
           "answer": "C",
-          "hint": "Udara ikut berpindah.",
-          "explanation": "Udara di atas daratan yang panas naik dan digantikan udara dari laut: konveksi."
+          "hint": "AC dipasang di atas karena udara dingin turun. Bagaimana dengan udara hangat?",
+          "explanation": "Udara hangat lebih ringan, jadi naik dan digantikan udara dingin dari atas. Lama-lama seluruh ruangan hangat."
+        },
+        {
+          "type": "check",
+          "question": "<p>Astronaut yang bekerja di luar stasiun ruang angkasa tetap bisa merasakan panas Matahari. Kalor itu sampai dengan cara&nbsp;…</p>",
+          "options": {
+            "A": "konduksi",
+            "B": "konveksi",
+            "C": "konduksi dan konveksi",
+            "D": "radiasi"
+          },
+          "answer": "D",
+          "hint": "Di ruang angkasa hampir tidak ada zat yang bisa menghantarkan atau mengalir.",
+          "explanation": "Konduksi dan konveksi butuh zat perantara. Radiasi tidak, jadi panas Matahari bisa melewati ruang hampa."
+        },
+        {
+          "type": "check",
+          "question": "<p>Nasi panas akan dibawa piknik di dalam kotak karton. Bungkus mana yang paling sedikit memancarkan kalor?</p>",
+          "options": {
+            "A": "Aluminium foil yang mengilap",
+            "B": "Kertas hitam yang kusam",
+            "C": "Kertas putih yang kusam",
+            "D": "Kertas hitam dan putih sama-sama paling sedikit"
+          },
+          "answer": "A",
+          "hint": "Ingat kaleng mana yang paling lama menyimpan panas di tempat teduh.",
+          "explanation": "Permukaan mengilap memancarkan sedikit radiasi. Kertas putih memancarkan kalor hampir sama banyaknya dengan kertas hitam."
         }
       ]
     },
     {
       "id": "ringkasan-peta-konsep",
-      "title": "Rangkuman Bab & Uji Konsep Mandiri",
+      "title": "Rangkuman dan Latihan Campuran",
       "kind": "latihan",
-      "duration": "2 menit",
+      "duration": "11 menit",
+      "ringkas": "Semua yang perlu diingat dari Suhu, Kalor, dan Pemuaian dalam satu lembar, lalu latihan yang mencampur beberapa pelajaran.",
+      "pola": "rangkuman",
       "blocks": [
         {
+          "type": "bagian",
+          "nama": "Peta konsep",
+          "ikon": "percabangan",
+          "judul": "Ke mana kalor mengalir"
+        },
+        {
           "type": "text",
-          "html": "<p>Setelah menyelesaikan semua pelajaran di bab ini, uji pemahamanmu dengan kuis bab di bawah ini.</p>"
+          "html": "<p>Semua pelajaran di bab ini mengikuti kalor: dari mana datangnya, dan apa yang diubahnya.</p>"
+        },
+        {
+          "type": "alur",
+          "title": "Urutan gagasannya",
+          "items": [
+            {
+              "html": "Kalor mengalir dari benda yang lebih panas ke yang lebih dingin sampai suhunya sama"
+            },
+            {
+              "html": "Suhu diukur dengan termometer, dalam skala Celsius, Reamur, Fahrenheit, atau Kelvin"
+            },
+            {
+              "html": "Kalor yang masuk menaikkan suhu, atau mengubah wujud pada suhu tetap"
+            },
+            {
+              "html": "Kalor yang dilepas sama dengan kalor yang diterima"
+            },
+            {
+              "html": "Zat yang dipanaskan memuai: padat sedikit, cair lebih banyak, gas paling banyak"
+            },
+            {
+              "html": "Kalor berpindah dengan konduksi, konveksi, dan radiasi, dan ketiganya bisa dihambat",
+              "penting": true
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Lembar rangkuman",
+          "ikon": "daftar",
+          "judul": "Satu lembar untuk satu bab",
+          "utama": true
         },
         {
           "type": "cheatsheet",
-          "isMega": false,
-          "title": "Cheat Sheet: Termometri, Kalor & Pemuaian Panjang",
-          "subtitle": "Rangkuman konversi skala termometer, rumus kalor Q = mcΔT, dan pemuaian zat padat.",
-          "html": "\n<div class=\"cs-grid\">\n  <div class=\"cs-box\">\n    <h4>1. Konversi Skala Suhu</h4>\n    <p>Perbandingan Skala: \\[ C : R : (F - 32) : (K - 273) = 5 : 4 : 9 : 5 \\]</p>\n    <ul>\n      <li>Celsius ke Reamur: \\(R = \\frac{4}{5} C\\)</li>\n      <li>Celsius ke Fahrenheit: \\(F = \\frac{9}{5} C + 32\\)</li>\n      <li>Celsius ke Kelvin: \\(K = C + 273\\)</li>\n    </ul>\n  </div>\n  <div class=\"cs-box\">\n    <h4>2. Perpindahan Kalor & Pemuaian</h4>\n    <p>Kalor Perubahan Suhu: \\[ Q = m \\cdot c \\cdot \\Delta T \\]</p>\n    <p>Kalor Perubahan Wujud (Laten): \\[ Q = m \\cdot L \\]</p>\n    <p>Pemuaian Panjang Zat Padat:</p>\n    \\[ \\Delta L = L_0 \\cdot \\alpha \\cdot \\Delta T \\implies L_t = L_0 (1 + \\alpha \\Delta T) \\]\n    <table class=\"var-table\">\n      <thead><tr><th>Simbol</th><th>Besaran Fisis</th><th>Satuan SI</th></tr></thead>\n      <tbody>\n        <tr><td class=\"sym\">\\(Q\\)</td><td>Jumlah Kalor</td><td class=\"unit\">\\text{Joule (J)}</td></tr>\n        <tr><td class=\"sym\">\\(c\\)</td><td>Kalor Jenis Bahan</td><td class=\"unit\">\\text{J}/(\\text{kg}\\cdot^\\circ\\text{C})</td></tr>\n        <tr><td class=\"sym\">\\(\\alpha\\)</td><td>Koefisien Muai Panjang</td><td class=\"unit\">/^\\circ\\text{C}</td></tr>\n      </tbody>\n    </table>\n  </div>\n</div>\n"
+          "badge": "Lembar rangkuman",
+          "title": "Rangkuman Suhu, Kalor, dan Pemuaian",
+          "subtitle": "Semua yang perlu diingat dari bab ini dalam satu lembar.",
+          "html": "<div class=\"cs-grid\">\n<div class=\"cs-box\"><h4>Suhu dan kalor</h4><p>Suhu adalah derajat panas benda. Kalor adalah energi yang berpindah karena perbedaan suhu, satuannya joule.</p></div>\n<div class=\"cs-box\"><h4>Empat skala</h4>\\[T_F = \\frac{9}{5}\\,T_C + 32\\]\n\\[T_R = \\frac{4}{5}\\,T_C\\]\n\\[T_K = T_C + 273\\]</div>\n<div class=\"cs-box\"><h4>Mengubah suhu</h4>\\[Q = m\\,c\\,\\Delta T\\]\n<p>Kalor jenis air besar, 4.200&nbsp;J/kg °C, jadi suhunya lambat berubah.</p></div>\n<div class=\"cs-box\"><h4>Mengubah wujud</h4>\\[Q = m\\,L\\]\n<p>Suhunya tetap. Kalor lebur es 336.000&nbsp;J/kg, kalor uap air 2.260.000&nbsp;J/kg.</p></div>\n<div class=\"cs-box\"><h4>Asas Black</h4>\\[Q_{\\text{lepas}} = Q_{\\text{terima}}\\]</div>\n<div class=\"cs-box\"><h4>Muai zat padat</h4>\\[\\Delta L = L_0\\,\\alpha\\,\\Delta T\\]\n<p>Untuk luas pakai \\(2\\alpha\\), untuk volume pakai \\(3\\alpha\\).</p></div>\n<div class=\"cs-box\"><h4>Bimetal</h4><p>Saat panas, melengkung ke arah logam yang memuai lebih sedikit.</p></div>\n<div class=\"cs-box\"><h4>Anomali air</h4><p>Volumenya paling kecil pada 4&nbsp;°C, dan bertambah sekitar 9% saat membeku.</p></div>\n<div class=\"cs-box\"><h4>Tiga cara berpindah</h4><ul><li>Konduksi: diteruskan partikel yang bersentuhan.</li><li>Konveksi: dibawa zat cair atau gas yang mengalir.</li><li>Radiasi: dipancarkan, tanpa zat perantara.</li></ul></div>\n<div class=\"cs-box\"><h4>Konduktor dan isolator</h4><p>Logam konduktor. Kayu, plastik, wol, dan udara diam isolator.</p></div>\n<div class=\"cs-box\"><h4>Permukaan</h4><p>Hitam dan kusam menyerap banyak radiasi. Mengilap memantulkannya.</p></div>\n</div>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Kesalahan yang sering terjadi"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Dua kali lebih panas",
+              "salah": "30&nbsp;°C dua kali lebih panas daripada 15&nbsp;°C.",
+              "benar": "Nol Celsius bukan titik tanpa panas. Dalam kelvin, bedanya hanya sekitar 5%."
+            },
+            {
+              "judul": "Suhu dan kalor",
+              "salah": "Benda yang suhunya lebih tinggi pasti melepas kalor lebih banyak.",
+              "benar": "Massa dan bahannya ikut menentukan. Seember air hangat melepas lebih banyak kalor daripada secangkir air mendidih."
+            },
+            {
+              "judul": "Suhu tengah",
+              "salah": "Suhu campuran selalu tepat di tengah.",
+              "benar": "Hanya kalau massa dan bahannya sama. Kalau tidak, hasilnya lebih dekat ke yang lebih banyak."
+            },
+            {
+              "judul": "Selimut yang hangat",
+              "salah": "Selimut menghasilkan panas.",
+              "benar": "Selimut hanya menghambat kalor, ke luar maupun ke dalam."
+            },
+            {
+              "judul": "Semua zat memuai",
+              "salah": "Semua zat selalu memuai saat dipanaskan.",
+              "benar": "Air dari 0 sampai 4&nbsp;°C justru menyusut."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Latihan campuran",
+          "ikon": "papan-cek",
+          "judul": "Gabungkan beberapa pelajaran"
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Pipa di dua suhu",
+              "question": "<p>Pipa baja 25&nbsp;m menghangat dari 41 °F menjadi 113 °F. Koefisien muai baja 0,000012 /°C. Berapa tambahan panjangnya?</p>",
+              "steps": [
+                "<p>Ubah suhunya: \\((41 - 32) \\times \\frac{5}{9} = 5\\) °C dan \\((113 - 32) \\times \\frac{5}{9} = 45\\) °C.</p>",
+                "<p>Suhunya naik \\(45 - 5 = 40\\) °C.</p>",
+                "<p>Tambahannya \\(25 \\times 0{,}000012 \\times 40 = 0{,}012\\) m, atau 12&nbsp;mm.</p>"
+              ]
+            },
+            {
+              "judul": "Es di air minum",
+              "question": "<p>Es 0,1&nbsp;kg bersuhu 0&nbsp;°C dimasukkan ke 1&nbsp;kg air bersuhu 30&nbsp;°C. Kalor lebur es 336&nbsp;kJ/kg dan kalor jenis air 4,2&nbsp;kJ/kg °C. Berapa suhu akhirnya?</p>",
+              "steps": [
+                "<p>Untuk melebur, es menyerap \\(0{,}1 \\times 336 =\\) [[33,6]] kJ.</p>",
+                "<p>Kalor itu menurunkan suhu 1&nbsp;kg air sebesar \\(33{,}6 : 4{,}2 =\\) [[8]] °C, menjadi 22&nbsp;°C.</p>",
+                "<p>Sekarang 1&nbsp;kg air 22&nbsp;°C bercampur dengan 0,1&nbsp;kg air 0&nbsp;°C. Suhunya \\(\\frac{1 \\times 22}{1{,}1} =\\) [[20]] °C.</p>"
+              ]
+            },
+            {
+              "judul": "Membuat es",
+              "question": "<p>Mesin es menyerap kalor 100&nbsp;J setiap detik. Berapa menit untuk mengubah 0,5&nbsp;kg air 20&nbsp;°C menjadi es 0&nbsp;°C? Kalor jenis air 4.200&nbsp;J/kg °C dan kalor beku 336.000&nbsp;J/kg.</p>",
+              "jawab": "35",
+              "satuan": "menit",
+              "keliru": [
+                {
+                  "jawab": "28",
+                  "html": "Airnya harus didinginkan dulu dari 20&nbsp;°C ke 0&nbsp;°C."
+                },
+                {
+                  "jawab": "7",
+                  "html": "Itu baru mendinginkan airnya. Kalor untuk membekukan belum dihitung."
+                },
+                {
+                  "jawab": "2100",
+                  "html": "Itu masih dalam detik. Ubah ke menit."
+                }
+              ],
+              "bahas": "Mendinginkan air: \\(0{,}5 \\times 4.200 \\times 20 = 42.000\\) J. Membekukan: \\(0{,}5 \\times 336.000 = 168.000\\) J. Jumlahnya 210.000&nbsp;J, jadi waktunya 2.100 detik, atau 35 menit."
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "question": "<p>Sebuah termometer dibuat dari kaca khusus yang memuai sama banyaknya dengan raksa di dalamnya. Apa yang terjadi saat termometer itu dipanaskan?</p>",
+          "options": {
+            "A": "Kolom raksanya naik lebih cepat",
+            "B": "Kolom raksanya hampir tidak bergerak",
+            "C": "Raksanya membeku",
+            "D": "Kolom raksanya turun sampai habis"
+          },
+          "answer": "B",
+          "hint": "Di termometer biasa, cairannya memuai lebih banyak daripada kacanya.",
+          "explanation": "Ruang di dalam kaca bertambah sama banyak dengan volume raksanya. Jadi tidak ada raksa tambahan yang naik ke pipa."
+        },
+        {
+          "type": "check",
+          "question": "<p>Termos yang biasa menjaga teh tetap panas juga bisa menjaga es tetap beku. Mengapa?</p>",
+          "options": {
+            "A": "Termos menghambat kalor ke dua arah",
+            "B": "Termos mendinginkan benda yang dingin",
+            "C": "Termos tahu isinya panas atau dingin",
+            "D": "Es tidak menyerap kalor di dalam termos"
+          },
+          "answer": "A",
+          "hint": "Dari mana kalornya datang kalau isinya es?",
+          "explanation": "Pada teh, kalor sulit keluar. Pada es, kalor dari udara sulit masuk. Penghambatnya sama saja."
+        },
+        {
+          "type": "check",
+          "question": "<p>Besi 1&nbsp;kg bersuhu 150&nbsp;°C dimasukkan ke 1&nbsp;kg air bersuhu 25&nbsp;°C. Suhu akhirnya sekitar 37&nbsp;°C, jauh di bawah suhu tengahnya. Mengapa?</p>",
+          "options": {
+            "A": "Massa airnya lebih besar",
+            "B": "Air tidak bisa lebih panas dari 37&nbsp;°C",
+            "C": "Kalor jenis air jauh lebih besar daripada besi",
+            "D": "Besi tidak bisa melepas kalor di dalam air"
+          },
+          "answer": "C",
+          "hint": "Massanya sama. Apa yang berbeda dari besi dan air?",
+          "explanation": "Untuk berubah 1&nbsp;°C, air butuh kalor sembilan kali lebih banyak daripada besi. Jadi suhu air hanya naik sedikit, sedangkan suhu besi turun banyak."
         },
         {
           "type": "kuis",
-          "text": "20 soal tentang suhu, kalor, perpindahan kalor, dan pemuaian. Setiap soal dilengkapi pembahasan."
+          "text": "20 soal tentang termometer dan skala suhu, kalor, pemuaian, serta perpindahan kalor. Setiap soal dilengkapi pembahasan."
         }
       ]
     }
