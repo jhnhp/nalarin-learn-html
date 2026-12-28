@@ -62,7 +62,7 @@ Hitung $-6 + 5 \times (2 - 9) : (-7)$.
 3. Terakhir tambah: $-6 + 5 = -1$.
 ### Nilai mutlak dan pangkat
 Hitung $|3 - 11| - (-2)^4 : 8$.
-1. Nilai mutlaknya: $|3 - 11| = |-8| =$ [[8]]
+1. Nilai mutlaknya: $|3 - 11| = \lvert -8 \rvert =$ [[8]]
 2. Pangkatnya: $(-2)^4 =$ [[16]]
 3. Baginya: $16 : 8 =$ [[2]]
 4. Kurangnya: $8 - 2 =$ [[6]]

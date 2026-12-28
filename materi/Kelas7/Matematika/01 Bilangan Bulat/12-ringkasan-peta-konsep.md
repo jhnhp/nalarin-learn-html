@@ -24,7 +24,7 @@ $$\ldots, -3, -2, -1, 0, 1, 2, 3, \ldots$$
 Makin ke kanan makin besar. Nol tidak positif dan tidak negatif.
 
 ### Nilai mutlak
-Jarak ke nol, tidak pernah negatif: $|-9| = 9$.
+Jarak ke nol, tidak pernah negatif: $\lvert -9 \rvert = 9$.
 
 ### Menjumlahkan
 Tanda sama: jumlahkan jaraknya. Tanda berbeda: kurangkan, lalu ikuti yang lebih jauh dari nol.
@@ -76,7 +76,7 @@ Pembahasan: $-5 + (-12) + 10 = -17 + 10 = -7$
 :::cek
 Bilangan mana yang paling kecil?
 
-- [ ] $|-3|$
+- [ ] $\lvert -3 \rvert$
 - [ ] $0$
 - [x] $-2^2$
 - [ ] $(-1)^5$

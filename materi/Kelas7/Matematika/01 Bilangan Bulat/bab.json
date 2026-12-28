@@ -1,828 +1,2665 @@
 {
   "title": "Bilangan Bulat",
-  "summary": "Bilangan bulat pada garis bilangan, membandingkan, operasi hitung, faktorisasi prima, serta FPB dan KPK.",
+  "summary": "Bilangan di bawah nol, garis bilangan, operasi hitung dan aturan tandanya, bilangan prima, serta FPB dan KPK.",
   "status": "lengkap",
+  "versi": 2,
   "lessons": [
     {
       "id": "konsep-bilangan-bulat",
-      "title": "Mengenal Bilangan Bulat Positif, Nol, dan Negatif",
-      "kind": "artikel",
-      "duration": "6 menit",
+      "title": "Di Bawah Nol",
+      "kind": "simulasi",
+      "duration": "12 menit",
+      "ringkas": "Nol belum tentu kosong. Di bawahnya masih ada bilangan untuk suhu, lantai, ketinggian, dan kerugian.",
+      "pola": "matematika",
+      "sampul": "gambar/sungai.webp",
+      "skrip": "bulat",
+      "soal": [
+        [
+          6
+        ]
+      ],
       "blocks": [
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Tabungan, Utang, dan Ekuitas",
-          "html": "<p>Bayangkan setiap transaksi uangmu dicatat sebagai bilangan bulat. Menabung Rp20.000 ditulis +20.000 dan menambah tabungan; berutang Rp15.000 ditulis −15.000 dan menambah utang. Jumlah semua catatan itu disebut <b>ekuitas</b>, yaitu kekayaan bersihmu: tabungan dikurangi utang. Di sini ekuitasnya \\(20.000 + (-15.000) = 5.000\\).</p><p>Ekuitas bisa dikatakan sebagai total kekayaan kita. Kekayaan itu bisa minus: jika utang lebih banyak daripada tabungan, ekuitasnya negatif. Ekuitas positif berarti tabungan lebih besar daripada utang, dan ekuitas nol berarti impas.</p>"
-        },
-        {
-          "type": "text",
-          "html": "<p>Prakiraan cuaca di Puncak Jaya, Papua, sering menunjukkan suhu <b>−3 °C</b>. Gunung Semeru menjulang sekitar <b>3.676 m di atas</b> permukaan laut, sedangkan dasar Palung Jawa berada sekitar <b>7.000 m di bawah</b> permukaan laut. Tanda minus (−) dipakai untuk menyatakan keadaan <i>di bawah</i> titik acuan: di bawah 0 °C, di bawah permukaan laut, atau saldo yang berkurang.</p>\n<p>Bilangan seperti −3, −7.000, 0, dan 3.676 disebut <b>bilangan bulat</b>.</p>"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Angka nol di sungai"
         },
         {
           "type": "image",
-          "src": "gambar/jenis-bilangan-bulat.svg",
-          "alt": "Garis bilangan dari −6 sampai 6: bilangan bulat negatif di kiri nol, positif di kanan, dan bilangan cacah mulai dari nol",
-          "width": 620,
-          "caption": "Bilangan bulat terdiri atas bilangan bulat negatif, nol, dan bilangan bulat positif."
+          "src": "gambar/sungai.webp",
+          "alt": "Papan ukur berdiri di sungai dengan air tepat di angka 0, dua anak di dermaga, dan seorang pendayung perahu",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
         },
         {
-          "type": "callout",
-          "variant": "info",
-          "title": "Jenis bilangan",
-          "html": "<ul><li><b>Bilangan bulat</b>: …, −3, −2, −1, 0, 1, 2, 3, …</li><li><b>Bilangan cacah</b>: 0, 1, 2, 3, … (nol dan bilangan bulat positif)</li><li><b>Bilangan asli</b>: 1, 2, 3, … (bilangan bulat positif)</li></ul><p>Nol bukan bilangan positif dan bukan bilangan negatif.</p>"
+          "type": "text",
+          "html": "<p>Muka air tepat di angka 0, padahal perahu masih bisa lewat.</p>"
         },
         {
-          "type": "callout",
-          "variant": "sejarah",
-          "title": "Kilas Balik Sejarah: Brahmagupta Memformalkan Angka Nol dan Negatif",
-          "html": "<div class=\"history-meta\">\n  <span class=\"h-tag\">Tokoh: Brahmagupta & Al-Khwarizmi</span>\n  <span class=\"h-tag\">Tahun: 628 – 825 M (Ujjain, India & Baghdad)</span>\n  <span class=\"h-tag\">Krisis: Peradaban kuno menolak konsep angka nol dan bilangan negatif karena dianggap mustahil berwujud benda nyata di alam fisik.</span>\n</div>\n<p>Pada tahun 628 M di India, matematikawan dan astronom <b>Brahmagupta</b> menulis mahakarya <i>Brahmasphutasiddhanta</i>. Ia menjadi orang pertama dalam sejarah yang memperlakukan <b>Nol (sunya)</b> bukan sekadar ruang kosong spasi, melainkan bilangan mandiri dengan aturan aritmetika lengkap.</p><p>Brahmagupta mendefinisikan bilangan negatif sebagai 'utang' dan bilangan positif sebagai 'kekayaan'. Sistem angka desimal berbasis nilai tempat ini kemudian disempurnakan dan disebarkan ke dunia Barat oleh <b>Al-Khwarizmi</b>, menjadi sistem bilangan Hindu-Arab yang kita gunakan setiap hari.</p><p class=\"sumber\"><small>Sumber: <a href=\"https://en.wikipedia.org/wiki/Brahmagupta\">Brahmagupta, Wikipedia</a></small></p>"
-        },
-        {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Nyatakan setiap keadaan berikut dengan bilangan bulat: (a) utang Rp25.000; (b) puncak bukit 300 m di atas permukaan laut; (c) suhu 4 derajat di bawah 0 °C; (d) lantai dasar gedung, tidak naik dan tidak turun.</p>",
-          "steps": [
-            "Tentukan titik acuannya: saldo nol, permukaan laut, 0 °C, dan lantai dasar.",
-            "Keadaan di atas atau lebih dari titik acuan ditulis positif; di bawah atau kurang dari titik acuan ditulis negatif.",
-            "(a) −25.000; (b) 300; (c) −4; (d) 0."
+          "type": "tebak",
+          "id": "nol",
+          "question": "<p>Apa arti angka 0 di papan itu?</p>",
+          "options": [
+            "Sungainya kering",
+            "Patokan tinggi air",
+            "Perahu dilarang lewat"
           ],
-          "answer": "(a) −25.000 (b) 300 (c) −4 (d) 0"
+          "benar": 1,
+          "terbukti": "Orang yang memasang papan memilih tinggi air yang biasa sebagai nol. Air yang lebih rendah dari itu ditulis dengan bilangan negatif.",
+          "meleset": "Perahunya terapung, jadi airnya masih dalam. Nol di papan ini hanya patokan."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Nol boleh dipilih"
+        },
+        {
+          "type": "alat",
+          "nama": "acuan",
+          "title": "Tiga tempat, tiga nol",
+          "caption": "<p>Buka ketiga tempatnya, lalu geser naik dan turun melewati 0.</p>",
+          "misi": [
+            {
+              "k": "sungai",
+              "t": "Buat muka air 3&nbsp;m di bawah tinggi biasanya"
+            },
+            {
+              "k": "lift",
+              "t": "Bawa lift 2 lantai di atas lantai dasar"
+            },
+            {
+              "k": "beku",
+              "t": "Buat suhunya 4&nbsp;°C di bawah titik beku air"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Tandanya menunjukkan sisi mana"
+        },
+        {
+          "type": "text",
+          "html": "<table><thead><tr><th>Tempat</th><th>Arti 0</th><th>Arti tanda negatif</th></tr></thead><tbody><tr><td>Termometer</td><td>titik beku air</td><td>lebih dingin dari titik beku</td></tr><tr><td>Peta</td><td>permukaan laut</td><td>di bawah permukaan laut</td></tr><tr><td>Lift</td><td>lantai dasar</td><td>lantai bawah tanah</td></tr><tr><td>Catatan dagang</td><td>impas</td><td>rugi</td></tr></tbody></table>\n<p>Angkanya menunjukkan seberapa jauh dari nol, dan tandanya menunjukkan sisi mana.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Asli, cacah, bulat"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 172\" role=\"img\" aria-label=\"Garis bilangan dari −4 sampai 4. Bilangan asli mulai dari 1, bilangan cacah mulai dari 0, dan bilangan bulat mencakup semuanya termasuk yang negatif\"><path d=\"M30 26L330 26\" stroke=\"var(--ink)\" stroke-width=\"2\"/><path d=\"M24 26l9 -4.95l0 9.9z\" fill=\"var(--ink)\"/><path d=\"M336 26l-9 4.95l0 -9.9z\" fill=\"var(--ink)\"/><path d=\"M44 20L44 32\" stroke=\"var(--muted)\" stroke-width=\"1.6\"/><text x=\"44\" y=\"50\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--w-j)\">−4</text><path d=\"M78 20L78 32\" stroke=\"var(--muted)\" stroke-width=\"1.6\"/><text x=\"78\" y=\"50\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--w-j)\">−3</text><path d=\"M112 20L112 32\" stroke=\"var(--muted)\" stroke-width=\"1.6\"/><text x=\"112\" y=\"50\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--w-j)\">−2</text><path d=\"M146 20L146 32\" stroke=\"var(--muted)\" stroke-width=\"1.6\"/><text x=\"146\" y=\"50\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--w-j)\">−1</text><path d=\"M180 20L180 32\" stroke=\"var(--ink)\" stroke-width=\"2.6\"/><text x=\"180\" y=\"50\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--ink)\">0</text><path d=\"M214 20L214 32\" stroke=\"var(--muted)\" stroke-width=\"1.6\"/><text x=\"214\" y=\"50\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--w-d)\">1</text><path d=\"M248 20L248 32\" stroke=\"var(--muted)\" stroke-width=\"1.6\"/><text x=\"248\" y=\"50\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--w-d)\">2</text><path d=\"M282 20L282 32\" stroke=\"var(--muted)\" stroke-width=\"1.6\"/><text x=\"282\" y=\"50\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--w-d)\">3</text><path d=\"M316 20L316 32\" stroke=\"var(--muted)\" stroke-width=\"1.6\"/><text x=\"316\" y=\"50\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--w-d)\">4</text><rect x=\"197\" y=\"62\" width=\"153\" height=\"28\" rx=\"9\" fill=\"var(--w-d)\" fill-opacity=\".16\" stroke=\"var(--w-d)\" stroke-width=\"1.8\"/><text x=\"273.5\" y=\"82\" font-size=\"16\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--ink)\">bilangan asli</text><rect x=\"163\" y=\"98\" width=\"187\" height=\"28\" rx=\"9\" fill=\"var(--w-s)\" fill-opacity=\".16\" stroke=\"var(--w-s)\" stroke-width=\"1.8\"/><text x=\"256.5\" y=\"118\" font-size=\"16\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--ink)\">bilangan cacah</text><rect x=\"14\" y=\"134\" width=\"336\" height=\"28\" rx=\"9\" fill=\"var(--w-r)\" fill-opacity=\".16\" stroke=\"var(--w-r)\" stroke-width=\"1.8\"/><text x=\"182\" y=\"154\" font-size=\"16\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--ink)\">bilangan bulat</text></svg>",
+          "caption": "Semua bilangan asli adalah bilangan cacah, dan semua bilangan cacah adalah bilangan bulat."
+        },
+        {
+          "type": "callout",
+          "variant": "definisi",
+          "title": "Bilangan bulat",
+          "html": "<ul><li><b>Bilangan asli:</b> \\(1, 2, 3, 4, \\ldots\\)</li><li><b>Bilangan cacah:</b> bilangan asli ditambah \\(0\\)</li><li><b>Bilangan bulat:</b> bilangan cacah ditambah \\(-1, -2, -3, \\ldots\\)</li></ul>"
+        },
+        {
+          "type": "text",
+          "html": "<p>Bilangan positif lebih dari 0 dan bilangan negatif kurang dari 0. Nol sendiri tidak positif dan tidak negatif.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Dari melihat sampai bisa sendiri",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Untung atau rugi",
+              "question": "<p>Mangga yang dibeli 14 ribu rupiah dijual lagi 11 ribu rupiah. Tulis hasilnya sebagai bilangan bulat.</p>",
+              "steps": [
+                "<p>Nol berarti impas, yaitu harga jual sama dengan harga beli.</p>",
+                "<p>Uang yang kembali 3 ribu lebih sedikit, jadi letaknya di bawah nol.</p>",
+                "<p>Hasilnya \\(-3\\) ribu rupiah.</p>"
+              ]
+            },
+            {
+              "judul": "Nolnya dipindah",
+              "question": "<p>Sebuah jalan ada 4&nbsp;m di atas permukaan laut. Dasar sumur di tepinya 10&nbsp;m di bawah jalan.</p>",
+              "steps": [
+                "<p>Kalau jalan dijadikan nol, dasar sumur ada di [[-10]] m.</p>",
+                "<p>Kalau permukaan laut dijadikan nol, jalan ada di [[4]] m.</p>",
+                "<p>Dari jalan turun 4&nbsp;m sampai permukaan laut, lalu turun 6&nbsp;m lagi. Dasar sumur ada di [[-6]] m.</p>"
+              ]
+            },
+            {
+              "judul": "Giliranmu",
+              "question": "<p>Seorang pelari menjadikan 60 detik sebagai nol. Waktu 63 detik ia tulis 3. Bagaimana ia menulis waktu 56 detik?</p>",
+              "jawab": "-4",
+              "keliru": [
+                {
+                  "jawab": "4",
+                  "html": "Itu untuk 64 detik. Waktu 56 detik ada di bawah patokannya."
+                },
+                {
+                  "jawab": "56",
+                  "html": "Yang ditulis selisihnya dengan 60, bukan waktunya."
+                }
+              ],
+              "bahas": "56 detik lebih singkat 4 detik daripada 60 detik, jadi ditulis \\(-4\\)."
+            }
+          ]
+        },
+        {
+          "type": "cerita",
+          "panel": [
+            {
+              "judul": "Sekitar 200 SM · Tiongkok",
+              "src": "gambar/cerita-batang.webp",
+              "alt": "Ilustrasi pedagang menata batang merah dan batang hitam di papan hitung",
+              "ukuran": [
+                600,
+                400
+              ],
+              "html": "<p>Pedagang berhitung dengan batang. Batang merah untuk bilangan positif, batang hitam untuk bilangan negatif. Satu batang hitam menghapus satu batang merah.</p>"
+            },
+            {
+              "judul": "628 · India",
+              "src": "gambar/cerita-india.webp",
+              "alt": "Ilustrasi seorang cendekiawan menulis di meja rendah",
+              "ukuran": [
+                600,
+                400
+              ],
+              "html": "<p>Brahmagupta menulis aturan berhitung dengan \"harta\" dan \"utang\". Salah satunya: utang yang dikurangkan dari nol menjadi harta.</p>"
+            },
+            {
+              "judul": "1758 · Inggris",
+              "src": "gambar/cerita-inggris.webp",
+              "alt": "Ilustrasi seorang penulis mencoret angka negatif di kertasnya",
+              "ukuran": [
+                600,
+                400
+              ],
+              "html": "<p>Francis Maseres menulis bahwa bilangan negatif hanya membuat aljabar kabur. Lebih dari seribu tahun setelah Brahmagupta, bilangan ini masih diragukan.</p>"
+            }
+          ],
+          "sumber": "Sumber: <a href=\"https://nrich.maths.org/5961\">NRICH, Universitas Cambridge</a> dan <a href=\"https://mathshistory.st-andrews.ac.uk/Biographies/Brahmagupta/\">MacTutor, Universitas St Andrews</a>."
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Tiga salah paham"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Nol dikira positif",
+              "salah": "Nol termasuk bilangan positif",
+              "benar": "Nol bukan bilangan positif dan bukan bilangan negatif",
+              "html": "<p>Nol adalah batas di antara keduanya.</p>"
+            },
+            {
+              "judul": "Negatif dikira pasti buruk",
+              "salah": "Catatan waktu \\(-4\\) detik berarti kalah",
+              "benar": "Catatan waktu \\(-4\\) detik berarti 4 detik lebih cepat dari patokan",
+              "html": "<p>Artinya bergantung pada apa yang dijadikan nol.</p>"
+            },
+            {
+              "judul": "Semua yang negatif dikira bulat",
+              "salah": "\\(-2{,}5\\) bilangan bulat negatif",
+              "benar": "\\(-2{,}5\\) negatif, tetapi bukan bilangan bulat",
+              "html": "<p>Bilangan bulat tidak punya bagian pecahan.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Kapal selam menyelam sampai kedalaman 150 meter di bawah permukaan laut. Posisi kapal selam dinyatakan dengan bilangan bulat ....",
+          "question": "<p>Sebuah kantin mencatat hasil tiga hari dalam ribuan rupiah: 40, 0, dan \\(-15\\). Apa arti angka 0 itu?</p>",
           "options": {
-            "A": "150",
-            "B": "−150",
-            "C": "0",
-            "D": "−15"
+            "A": "Kantinnya tutup",
+            "B": "Kantinnya impas",
+            "C": "Kantinnya rugi paling sedikit",
+            "D": "Kantinnya belum menghitung"
           },
           "answer": "B",
-          "hint": "Permukaan laut adalah titik nol. Di bawah titik nol berarti negatif.",
-          "explanation": "Di bawah permukaan laut dinyatakan dengan tanda negatif: −150 m."
+          "hint": "Nol adalah batas antara untung dan rugi.",
+          "explanation": "Angka 40 berarti untung dan \\(-15\\) berarti rugi. Nol di tengahnya: tidak untung dan tidak rugi."
+        },
+        {
+          "type": "check",
+          "question": "<p>Bilangan mana yang termasuk bilangan cacah, tetapi bukan bilangan asli?</p>",
+          "options": {
+            "A": "\\(-1\\)",
+            "B": "\\(\\frac{1}{2}\\)",
+            "C": "\\(0\\)",
+            "D": "\\(1\\)"
+          },
+          "answer": "C",
+          "hint": "Lihat di mana batang hijau dan batang biru mulai.",
+          "explanation": "Bilangan asli mulai dari 1, sedangkan bilangan cacah mulai dari 0."
+        },
+        {
+          "type": "check",
+          "question": "<p>Suhu sebuah kota tertulis 0&nbsp;°C. Pernyataan mana yang benar?</p>",
+          "options": {
+            "A": "Kota itu tidak punya suhu",
+            "B": "Itu suhu paling dingin yang mungkin",
+            "C": "Udaranya tidak punya panas sama sekali",
+            "D": "Suhunya sama dengan titik beku air"
+          },
+          "answer": "D",
+          "hint": "Ingat apa yang dijadikan nol di termometer.",
+          "explanation": "Masih banyak suhu di bawah 0&nbsp;°C. Di Stasiun Vostok, Antarktika, pernah tercatat \\(-89{,}2\\) °C (<a href=\"https://wmo.int/asu-map?map=Temp_020\">WMO</a>)."
         }
       ]
     },
     {
       "id": "garis-bilangan-nilai-mutlak",
-      "title": "Garis Bilangan, Membandingkan, Mengurutkan, dan Nilai Mutlak",
-      "kind": "artikel",
-      "duration": "7 menit",
+      "title": "Garis Bilangan dan Nilai Mutlak",
+      "kind": "simulasi",
+      "duration": "11 menit",
+      "ringkas": "Letak menentukan mana yang lebih besar. Jarak ke nol menentukan seberapa jauh. Keduanya sering tertukar.",
+      "pola": "matematika",
+      "sampul": "gambar/dua-ikan.webp",
+      "skrip": "bulat",
+      "soal": [
+        [
+          2
+        ]
+      ],
       "blocks": [
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Ekuitas Siapa yang Lebih Baik?",
-          "html": "<p>Ekuitas Andi −20.000 dan ekuitas Budi −5.000. Angka 20.000 lebih besar, tetapi keadaan Andi lebih buruk karena utang bersihnya lebih banyak: \\(-20.000 < -5.000\\). Nilai mutlak ekuitas yang negatif menunjukkan besar utang bersih itu: \\(|-20.000| = 20.000\\) rupiah yang masih harus dilunasi Andi.</p>"
-        },
-        {
-          "type": "text",
-          "html": "<p>Pada garis bilangan mendatar, bilangan yang letaknya <b>lebih ke kanan</b> selalu <b>lebih besar</b>. Perhatikan prakiraan suhu beberapa kota berikut.</p>"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Ikan kuning dan ikan biru"
         },
         {
           "type": "image",
-          "src": "gambar/suhu-kota.svg",
-          "alt": "Suhu enam kota pada garis bilangan dari Oymyakon minus 31 derajat sampai Kupang 30 derajat",
-          "width": 640,
-          "caption": "Semakin ke kiri, suhu semakin dingin dan nilainya semakin kecil."
+          "src": "gambar/dua-ikan.webp",
+          "alt": "Tali bertanda setiap meter turun dari perahu. Ikan kuning ada di dekat permukaan, ikan biru di dekat dasar laut",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
         },
         {
           "type": "text",
-          "html": "<ul><li>−2 &gt; −14, karena −2 terletak di sebelah kanan −14. Seoul lebih hangat daripada Titlis.</li><li>Untuk bilangan negatif, angka yang tampak lebih besar justru bernilai lebih kecil: −31 &lt; −14.</li><li>Setiap bilangan negatif lebih kecil daripada 0, dan 0 lebih kecil daripada setiap bilangan positif.</li></ul>"
+          "html": "<p>Permukaan laut ditulis 0. Ikan kuning ada di \\(-3\\) m dan ikan biru di \\(-9\\) m.</p>"
+        },
+        {
+          "type": "tebak",
+          "id": "besar",
+          "question": "<p>Mana bilangan yang lebih besar?</p>",
+          "options": [
+            "\\(-3\\)",
+            "\\(-9\\)",
+            "Sama besar"
+          ],
+          "benar": 0,
+          "terbukti": "Ikan kuning letaknya lebih tinggi. Makin tinggi letaknya, makin besar bilangannya.",
+          "meleset": "Angka 9 memang lebih besar dari 3. Namun \\(-9\\) letaknya lebih rendah daripada \\(-3\\)."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Lebih kecil, tetapi lebih jauh"
+        },
+        {
+          "type": "alat",
+          "nama": "jalan",
+          "title": "Dua anak di jalan yang sama",
+          "caption": "<p>Rumah ada di angka 0. Geser Hijau dan Ungu, lalu bandingkan letak dan jaraknya.</p>",
+          "misi": [
+            {
+              "k": "kecil",
+              "t": "Letak Hijau lebih kecil, tetapi jaraknya lebih jauh dari rumah"
+            },
+            {
+              "k": "lawan",
+              "t": "Keduanya sama jauh, di sisi yang berlawanan"
+            },
+            {
+              "k": "antara",
+              "t": "Tepat 8 bilangan bulat di antara mereka"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Letak dan jarak menjawab dua hal"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 166\" role=\"img\" aria-label=\"Garis bilangan dari −10 sampai 2. Jarak −9 ke 0 adalah 9 dan jarak −3 ke 0 adalah 3\"><path d=\"M14 104L350 104\" stroke=\"var(--ink)\" stroke-width=\"2\"/><path d=\"M8 104l9 -4.95l0 9.9z\" fill=\"var(--ink)\"/><path d=\"M356 104l-9 4.95l0 -9.9z\" fill=\"var(--ink)\"/><path d=\"M26 98L26 110\" stroke=\"var(--muted)\" stroke-width=\"1.6\"/><text x=\"26\" y=\"128\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--w-j)\">−10</text><path d=\"M52 98L52 110\" stroke=\"var(--muted)\" stroke-width=\"1.6\"/><text x=\"52\" y=\"128\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--w-j)\">−9</text><path d=\"M78 98L78 110\" stroke=\"var(--muted)\" stroke-width=\"1.6\"/><text x=\"78\" y=\"128\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--w-j)\">−8</text><path d=\"M104 98L104 110\" stroke=\"var(--muted)\" stroke-width=\"1.6\"/><text x=\"104\" y=\"128\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--w-j)\">−7</text><path d=\"M130 98L130 110\" stroke=\"var(--muted)\" stroke-width=\"1.6\"/><text x=\"130\" y=\"128\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--w-j)\">−6</text><path d=\"M156 98L156 110\" stroke=\"var(--muted)\" stroke-width=\"1.6\"/><text x=\"156\" y=\"128\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--w-j)\">−5</text><path d=\"M182 98L182 110\" stroke=\"var(--muted)\" stroke-width=\"1.6\"/><text x=\"182\" y=\"128\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--w-j)\">−4</text><path d=\"M208 98L208 110\" stroke=\"var(--muted)\" stroke-width=\"1.6\"/><text x=\"208\" y=\"128\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--w-j)\">−3</text><path d=\"M234 98L234 110\" stroke=\"var(--muted)\" stroke-width=\"1.6\"/><text x=\"234\" y=\"128\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--w-j)\">−2</text><path d=\"M260 98L260 110\" stroke=\"var(--muted)\" stroke-width=\"1.6\"/><text x=\"260\" y=\"128\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--w-j)\">−1</text><path d=\"M286 98L286 110\" stroke=\"var(--ink)\" stroke-width=\"2.6\"/><text x=\"286\" y=\"128\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--ink)\">0</text><path d=\"M312 98L312 110\" stroke=\"var(--muted)\" stroke-width=\"1.6\"/><text x=\"312\" y=\"128\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--w-d)\">1</text><path d=\"M338 98L338 110\" stroke=\"var(--muted)\" stroke-width=\"1.6\"/><text x=\"338\" y=\"128\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--w-d)\">2</text><path d=\"M52 38L52 98\" stroke=\"var(--w-d)\" stroke-width=\"1.6\" stroke-dasharray=\"4 4\"/><path d=\"M286 38L286 98\" stroke=\"var(--muted)\" stroke-width=\"1.2\" stroke-dasharray=\"4 4\"/><path d=\"M59 38L279 38\" stroke=\"var(--w-d)\" stroke-width=\"2.6\"/><path d=\"M53 38l9 -4.95l0 9.9z\" fill=\"var(--w-d)\"/><path d=\"M285 38l-9 4.95l0 -9.9z\" fill=\"var(--w-d)\"/><text x=\"169\" y=\"30\" font-size=\"16\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--ink)\">jarak 9</text><path d=\"M208 76L208 98\" stroke=\"var(--w-j)\" stroke-width=\"1.6\" stroke-dasharray=\"4 4\"/><path d=\"M286 76L286 98\" stroke=\"var(--muted)\" stroke-width=\"1.2\" stroke-dasharray=\"4 4\"/><path d=\"M215 76L279 76\" stroke=\"var(--w-j)\" stroke-width=\"2.6\"/><path d=\"M209 76l9 -4.95l0 9.9z\" fill=\"var(--w-j)\"/><path d=\"M285 76l-9 4.95l0 -9.9z\" fill=\"var(--w-j)\"/><text x=\"247\" y=\"68\" font-size=\"16\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--ink)\">jarak 3</text><circle cx=\"52\" cy=\"104\" r=\"7\" fill=\"var(--w-d)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><circle cx=\"208\" cy=\"104\" r=\"7\" fill=\"var(--w-j)\" stroke=\"var(--surface)\" stroke-width=\"2\"/><path d=\"M20 152l9 -4.95l0 9.9z\" fill=\"var(--muted)\"/><path d=\"M24 152L52 152\" stroke=\"var(--muted)\" stroke-width=\"2.4\"/><text x=\"60\" y=\"157\" font-size=\"15\" font-weight=\"700\" text-anchor=\"start\" fill=\"var(--ink)\">makin kecil</text><path d=\"M340 152l-9 4.95l0 -9.9z\" fill=\"var(--muted)\"/><path d=\"M336 152L308 152\" stroke=\"var(--muted)\" stroke-width=\"2.4\"/><text x=\"300\" y=\"157\" font-size=\"15\" font-weight=\"700\" text-anchor=\"end\" fill=\"var(--ink)\">makin besar</text></svg>",
+          "caption": "Bilangan \\(-9\\) lebih kecil daripada \\(-3\\), tetapi jaraknya ke nol lebih jauh."
         },
         {
           "type": "text",
-          "html": "<p><b>Nilai mutlak</b> sebuah bilangan adalah jaraknya dari 0 pada garis bilangan, tanpa memedulikan arah. Nilai mutlak ditulis dengan dua garis tegak: \\(|-8| = 8\\), \\(|5| = 5\\), dan \\(|0| = 0\\). Karena jarak tidak pernah negatif, nilai mutlak selalu positif atau nol.</p><p>Dua bilangan yang berlawanan, seperti −6 dan 6, punya nilai mutlak yang sama. Nilai mutlak juga membantu membandingkan bilangan negatif: di antara dua bilangan negatif, yang nilai mutlaknya lebih besar justru lebih kecil, misalnya \\(-31 < -14\\) karena \\(|-31| > |-14|\\).</p>"
+          "html": "<p>Di garis bilangan, bilangan yang lebih kanan selalu lebih besar. Jarak tidak melihat arah, jadi tidak pernah negatif.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Tanda dua garis tegak"
         },
         {
           "type": "callout",
-          "variant": "definisi",
-          "title": "Definisi Konseptual: Nilai Mutlak",
-          "html": "<p>Nilai mutlak bilangan \\(a\\), ditulis \\(|a|\\), adalah jarak \\(a\\) dari 0 pada garis bilangan. \\(|a| = a\\) jika \\(a \\ge 0\\), dan \\(|a| = -a\\) jika \\(a < 0\\). Contohnya \\(|9| = 9\\) dan \\(|-9| = 9\\).</p>"
+          "variant": "rumus",
+          "title": "Nilai mutlak",
+          "html": "\\[|a| = \\text{jarak dari } a \\text{ ke } 0\\]\n<ul><li>\\(\\lvert -9 \\rvert = 9\\) dan \\(|9| = 9\\)</li><li>\\(|0| = 0\\)</li></ul>"
         },
         {
-          "type": "example",
-          "title": "Contoh soal 1",
-          "question": "<p>Urutkan suhu berikut dari yang paling dingin: 4 °C, −9 °C, 0 °C, −1 °C, 12 °C, −15 °C.</p>",
-          "steps": [
-            "Kelompokkan: negatif (−9, −1, −15), nol (0), positif (4, 12).",
-            "Di antara bilangan negatif, yang paling jauh dari nol paling kecil: −15 &lt; −9 &lt; −1.",
-            "Gabungkan: −15, −9, −1, 0, 4, 12."
-          ],
-          "answer": "−15 °C, −9 °C, −1 °C, 0 °C, 4 °C, 12 °C"
+          "type": "text",
+          "html": "<p>Dua bilangan yang jaraknya ke nol sama dan letaknya berseberangan disebut <b>berlawanan</b>. Lawan dari 4 adalah \\(-4\\), dan lawan dari \\(-4\\) adalah 4.</p>"
         },
         {
-          "type": "example",
-          "title": "Contoh soal 2",
-          "question": "Urutkan −3, 5, −8, 0, dan 2 dari terkecil ke terbesar. Berapa nilai mutlak dari bilangan terkecil?",
-          "steps": [
-            "Bilangan negatif berada di sebelah kiri nol pada garis bilangan.",
-            "Urutan dari terkecil ke terbesar adalah −8, −3, 0, 2, 5.",
-            "Bilangan terkecil adalah −8 dan nilai mutlaknya |−8| = 8."
-          ],
-          "answer": "Urutan: −8, −3, 0, 2, 5; nilai mutlak bilangan terkecil = 8."
+          "type": "callout",
+          "variant": "info",
+          "title": "Catatan buku",
+          "html": "<p>Halaman 11 menulis bahwa pada bilangan negatif, makin besar bilangannya, makin kecil nilainya. Yang makin besar sebenarnya nilai mutlaknya: \\(\\lvert -9 \\rvert &gt; \\lvert -3 \\rvert\\), sedangkan \\(-9 &lt; -3\\).</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Dari melihat sampai bisa sendiri",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Mengurutkan",
+              "question": "<p>Urutkan \\(-6\\), \\(4\\), \\(-1\\), \\(0\\), dan \\(-8\\) dari yang terkecil.</p>",
+              "steps": [
+                "<p>Semua yang negatif ada di kiri 0: \\(-6\\), \\(-1\\), \\(-8\\).</p>",
+                "<p>Di antara yang negatif, yang paling jauh dari nol ada paling kiri: \\(-8\\), \\(-6\\), \\(-1\\).</p>",
+                "<p>Tambahkan 0 dan 4 di kanannya: \\(-8\\), \\(-6\\), \\(-1\\), \\(0\\), \\(4\\).</p>"
+              ]
+            },
+            {
+              "judul": "Menghitung yang di antaranya",
+              "question": "<p>Ada berapa bilangan bulat di antara \\(-6\\) dan \\(2\\)?</p>",
+              "steps": [
+                "<p>Kata \"di antara\" berarti \\(-6\\) dan \\(2\\) tidak ikut.</p>",
+                "<p>Yang negatif: \\(-5\\) sampai \\(-1\\), ada [[5]].</p>",
+                "<p>Lalu 0 dan 1, ada [[2]].</p>",
+                "<p>Semuanya [[7]] bilangan.</p>"
+              ]
+            },
+            {
+              "judul": "Giliranmu",
+              "question": "<p>Sebuah bilangan bulat lebih kecil dari \\(-5\\), dan nilai mutlaknya kurang dari 7. Bilangan berapa?</p>",
+              "jawab": "-6",
+              "keliru": [
+                {
+                  "jawab": "6",
+                  "html": "Nilai mutlaknya cocok, tetapi 6 lebih besar dari \\(-5\\)."
+                },
+                {
+                  "jawab": "-4",
+                  "html": "\\(-4\\) ada di kanan \\(-5\\), jadi lebih besar."
+                },
+                {
+                  "jawab": "-7",
+                  "html": "\\(\\lvert -7 \\rvert = 7\\), padahal harus kurang dari 7."
+                }
+              ],
+              "bahas": "Bilangan yang lebih kecil dari \\(-5\\) adalah \\(-6\\), \\(-7\\), \\(-8\\), dan seterusnya. Yang nilai mutlaknya kurang dari 7 hanya \\(-6\\)."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Tandanya terlewat"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Membandingkan angkanya saja",
+              "salah": "\\(-12 &gt; -4\\), karena 12 lebih besar dari 4",
+              "benar": "\\(-12 &lt; -4\\)",
+              "html": "<p>Di bawah nol, angka yang lebih besar berarti lebih rendah.</p>"
+            },
+            {
+              "judul": "Nilai mutlak dikira membalik tanda",
+              "salah": "\\(|7| = -7\\)",
+              "benar": "\\(|7| = 7\\)",
+              "html": "<p>Jarak 7 ke 0 adalah 7 langkah, dari sisi mana pun.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Pernyataan berikut yang <b>benar</b> adalah ....",
+          "question": "<p>Suhu tiga lemari es: P \\(-17\\) °C, Q \\(-23\\) °C, dan R \\(-15\\) °C. Urutannya dari yang paling dingin adalah&nbsp;…</p>",
           "options": {
-            "A": "−8 &gt; −3",
-            "B": "−12 &gt; 0",
-            "C": "−5 &lt; −6",
-            "D": "−20 &lt; −19"
-          },
-          "answer": "D",
-          "hint": "Bayangkan letaknya pada garis bilangan. Mana yang lebih ke kanan?",
-          "explanation": "−20 terletak di sebelah kiri −19, jadi −20 &lt; −19. Ketiga pernyataan lain terbalik."
-        },
-        {
-          "type": "check",
-          "question": "Nilai dari \\(|-7| + |3| - |-5|\\) adalah ....",
-          "options": {
-            "A": "5",
-            "B": "15",
-            "C": "−9",
-            "D": "1"
+            "A": "Q, P, R",
+            "B": "R, P, Q",
+            "C": "P, Q, R",
+            "D": "Q, R, P"
           },
           "answer": "A",
-          "explanation": "|−7| = 7, |3| = 3, dan |−5| = 5, jadi 7 + 3 − 5 = 5."
+          "hint": "Yang paling dingin letaknya paling rendah di termometer.",
+          "explanation": "\\(-23 &lt; -17 &lt; -15\\), jadi Q paling dingin, lalu P, lalu R."
+        },
+        {
+          "type": "check",
+          "question": "<p>Pernyataan mana yang benar tentang \\(-9\\) dan \\(-2\\)?</p>",
+          "options": {
+            "A": "\\(-9\\) lebih besar dari \\(-2\\)",
+            "B": "Nilai mutlak \\(-9\\) adalah \\(-9\\)",
+            "C": "Nilai mutlak keduanya sama",
+            "D": "Nilai mutlak \\(-9\\) lebih besar dari nilai mutlak \\(-2\\)"
+          },
+          "answer": "D",
+          "hint": "Hitung dulu jarak tiap bilangan ke nol.",
+          "explanation": "\\(\\lvert -9 \\rvert = 9\\) dan \\(\\lvert -2 \\rvert = 2\\), jadi \\(\\lvert -9 \\rvert &gt; \\lvert -2 \\rvert\\). Bilangannya sendiri kebalikannya: \\(-9 &lt; -2\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Dua bilangan berlawanan terpisah 12 satuan di garis bilangan. Bilangan yang lebih kecil adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(-12\\)",
+            "B": "\\(-6\\)",
+            "C": "\\(6\\)",
+            "D": "\\(-24\\)"
+          },
+          "answer": "B",
+          "hint": "Nol ada tepat di tengah keduanya.",
+          "explanation": "Jarak masing-masing ke nol setengah dari 12, yaitu 6. Bilangannya \\(-6\\) dan \\(6\\)."
         }
       ]
     },
     {
       "id": "penjumlahan-bilangan-bulat",
-      "title": "Penjumlahan Bilangan Bulat: Model Garis Bilangan dan Chip Warna",
+      "title": "Menjumlahkan Bilangan Bulat",
       "kind": "simulasi",
-      "duration": "8 menit",
+      "duration": "13 menit",
+      "ringkas": "Menjumlahkan itu melompat di garis bilangan. Lompatan ke kanan dan ke kiri saling mengurangi.",
+      "pola": "matematika",
+      "sampul": "gambar/petak-halaman.webp",
+      "skrip": "bulat",
+      "soal": [
+        [
+          1,
+          13
+        ]
+      ],
       "blocks": [
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Menjumlahkan Transaksi",
-          "html": "<p>Sinta punya tabungan Rp50.000 (+50.000), lalu meminjam Rp30.000 dari kakaknya (−30.000) dan meminjam lagi Rp40.000 (−40.000). Ekuitasnya \\(50.000 + (-30.000) + (-40.000) = -20.000\\): utangnya Rp20.000 lebih besar daripada tabungannya.</p><p>Pasangan nol pada model chip di bawah sama dengan melunasi utang Rp1 memakai tabungan Rp1: keduanya saling menghapus.</p>"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Maju 3, mundur 5"
+        },
+        {
+          "type": "image",
+          "src": "gambar/petak-halaman.webp",
+          "alt": "Seorang anak berdiri di petak 0. Petak negatif berwarna jingga di kirinya, petak positif berwarna biru di kanannya",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
         },
         {
           "type": "text",
-          "html": "<p>Penjumlahan bilangan bulat bisa dibayangkan sebagai gerak pada garis bilangan. Mulailah dari bilangan pertama. Jika bilangan kedua positif, bergeraklah ke kanan; jika negatif, bergeraklah ke kiri sejauh nilai mutlaknya.</p><ul><li>\\(-3 + 5\\): mulai dari −3, bergerak 5 langkah ke kanan, berhenti di 2.</li><li>\\(4 + (-6)\\): mulai dari 4, bergerak 6 langkah ke kiri, berhenti di −2.</li></ul>"
+          "html": "<p>Anak itu maju 3 petak ke arah biru, lalu mundur 5 petak ke arah jingga.</p>"
         },
         {
-          "type": "sim",
-          "src": "sim/garis-bilangan.html",
-          "title": "Operasi pada garis bilangan",
-          "height": 430,
-          "caption": "Pilih operasi, atur a dan b, lalu tekan <b>Jalankan langkah demi langkah</b>. Bandingkan 3 − 5 dengan 3 + (−5). Apa yang kamu temukan?"
+          "type": "tebak",
+          "id": "urutan",
+          "question": "<p>Kalau ia mundur 5 petak dulu, baru maju 3 petak, di mana ia berhenti?</p>",
+          "options": [
+            "Lebih ke kanan dari yang tadi",
+            "Lebih ke kiri dari yang tadi",
+            "Di petak yang sama"
+          ],
+          "benar": 2,
+          "terbukti": "Dua-duanya berhenti di \\(-2\\). Urutan menjumlahkan boleh ditukar.",
+          "meleset": "Ikuti petaknya dengan jari, satu urutan lalu urutan yang lain. Dua-duanya berhenti di \\(-2\\)."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Dua lompatan"
+        },
+        {
+          "type": "alat",
+          "nama": "lompat",
+          "title": "Lompat dari petak 0",
+          "caption": "<p>Positif berarti maju ke kanan, negatif berarti mundur ke kiri.</p>",
+          "misi": [
+            {
+              "k": "tukar",
+              "t": "Tukar urutan dua lompatan yang berbeda"
+            },
+            {
+              "k": "kiri",
+              "t": "Lompatan pertama ke kanan, tetapi berhenti di kiri 0"
+            },
+            {
+              "k": "nol",
+              "t": "Berhenti tepat di 0 setelah dua lompatan"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Satu biru dan satu jingga habis"
+        },
+        {
+          "type": "alat",
+          "nama": "keping",
+          "title": "Keping $+1$ dan $-1$",
+          "caption": "<p>Taruh kepingnya, lalu hilangkan pasangannya satu per satu.</p>",
+          "misi": [
+            {
+              "k": "campur",
+              "t": "Hitung \\(3 + (-8)\\) sampai pasangannya habis"
+            },
+            {
+              "k": "delapan",
+              "t": "Pakai 8 keping yang jumlahnya \\(-2\\)"
+            }
+          ]
         },
         {
           "type": "text",
-          "html": "<p>Cara lain memakai <b>chip warna</b>. Satu chip kuning bernilai +1 dan satu chip merah bernilai −1. Sepasang chip kuning dan merah bernilai 0, disebut <b>pasangan nol</b>, sehingga boleh dibuang. Untuk \\(-3 + 5\\), letakkan 3 chip merah dan 5 chip kuning. Ada 3 pasangan nol yang dibuang, tersisa 2 chip kuning, jadi hasilnya 2.</p><p>Dari kedua model itu muncul aturan berikut.</p>"
+          "html": "<p>Keping \\(+1\\) dan \\(-1\\) berjumlah nol. Setelah semua pasangan hilang, yang tersisa hanya satu warna.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Lihat tandanya dulu"
         },
         {
           "type": "callout",
           "variant": "rumus",
-          "title": "Aturan Penjumlahan Bilangan Bulat",
-          "html": "<p><b>Tanda sama:</b> jumlahkan nilai mutlaknya, pakai tanda itu. \\((-4) + (-9) = -(4 + 9) = -13\\).</p><p><b>Tanda berbeda:</b> kurangkan nilai mutlak yang lebih besar dengan yang lebih kecil, pakai tanda bilangan yang nilai mutlaknya lebih besar. \\(-12 + 7 = -(12 - 7) = -5\\).</p>"
+          "title": "Menjumlahkan dua bilangan bulat",
+          "html": "<ul><li><b>Tanda sama:</b> jumlahkan nilai mutlaknya, tandanya tetap. \\(-4 + (-7) = -11\\)</li><li><b>Tanda berbeda:</b> kurangkan nilai mutlaknya. Tandanya mengikuti yang lebih jauh dari nol. \\(-4 + 7 = 3\\)</li><li><b>Berlawanan:</b> jumlahnya nol. \\(a + (-a) = 0\\)</li></ul>"
         },
         {
-          "type": "callout",
-          "variant": "tips",
-          "title": "Lawan suatu bilangan",
-          "html": "<p>Bilangan 5 dan −5 berjarak sama dari nol tetapi berlawanan arah. Keduanya disebut <b>lawan</b> (invers penjumlahan) satu sama lain, dan jumlahnya selalu nol: 5 + (−5) = 0.</p>"
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Dari melihat sampai bisa sendiri",
+          "utama": true
         },
         {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Pukul 05.00 suhu di Dieng −2 °C. Pukul 11.00 suhu naik 14 °C, lalu pada malam hari turun 9 °C dari suhu siang. Berapa suhu pada malam hari?</p>",
-          "steps": [
-            "Siang: −2 + 14 = 12 °C.",
-            "Malam: 12 − 9 = 3 °C."
-          ],
-          "answer": "3 °C"
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Tanda berbeda",
+              "question": "<p>Hitung \\(-17 + 6\\).</p>",
+              "steps": [
+                "<p>Tandanya berbeda, jadi kurangkan nilai mutlaknya: \\(17 - 6 = 11\\).</p>",
+                "<p>\\(-17\\) lebih jauh dari nol daripada 6, jadi hasilnya negatif.</p>",
+                "<p>\\(-17 + 6 = -11\\)</p>"
+              ]
+            },
+            {
+              "judul": "Banyak bilangan sekaligus",
+              "question": "<p>Hitung jumlah semua bilangan bulat dari \\(-6\\) sampai \\(9\\).</p>",
+              "steps": [
+                "<p>Pasangkan yang berlawanan: \\(-6 + 6\\), \\(-5 + 5\\), dan seterusnya. Setiap pasangan berjumlah [[0]].</p>",
+                "<p>Yang tidak punya pasangan 7, 8, dan [[9]].</p>",
+                "<p>Jumlah semuanya [[24]].</p>"
+              ]
+            },
+            {
+              "judul": "Giliranmu",
+              "question": "<p>Sebuah kantin untung 45 ribu rupiah, besoknya rugi 70 ribu, lalu lusa untung 15 ribu. Berapa hasil ketiga hari itu? Tulis negatif kalau rugi.</p>",
+              "jawab": "-10",
+              "satuan": "ribu rupiah",
+              "keliru": [
+                {
+                  "jawab": "10",
+                  "html": "Untungnya \\(45 + 15 = 60\\), sedangkan ruginya 70."
+                },
+                {
+                  "jawab": "130",
+                  "html": "Rugi ditulis dengan bilangan negatif."
+                },
+                {
+                  "jawab": "-40",
+                  "html": "Hari ketiga kantinnya untung, jadi 15 ditambahkan."
+                }
+              ],
+              "bahas": "\\(45 + (-70) + 15 = -25 + 15 = -10\\). Kantin itu rugi 10 ribu rupiah."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Tandanya ikut siapa?"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Mengikuti tanda bilangan pertama",
+              "salah": "\\(-3 + 8 = -5\\)",
+              "benar": "\\(-3 + 8 = 5\\)",
+              "html": "<p>Bilangan 8 lebih jauh dari nol, jadi hasilnya positif.</p>"
+            },
+            {
+              "judul": "Dua negatif dikira menjadi positif",
+              "salah": "\\(-6 + (-2) = 8\\)",
+              "benar": "\\(-6 + (-2) = -8\\)",
+              "html": "<p>Dua lompatan ke kiri berhenti makin jauh di kiri.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Seorang penyelam berada 8 m di bawah permukaan laut, lalu turun lagi 13 m, kemudian naik 6 m. Posisinya sekarang adalah ....",
+          "question": "<p>Hasil \\(-13 + 8 + (-2)\\) adalah&nbsp;…</p>",
           "options": {
-            "A": "15 m di bawah permukaan laut",
-            "B": "27 m di bawah permukaan laut",
-            "C": "3 m di bawah permukaan laut",
-            "D": "11 m di atas permukaan laut"
+            "A": "\\(-23\\)",
+            "B": "\\(-3\\)",
+            "C": "\\(-7\\)",
+            "D": "\\(7\\)"
+          },
+          "answer": "C",
+          "hint": "Kerjakan \\(-13 + 8\\) dulu. Mana yang lebih jauh dari nol?",
+          "explanation": "\\(-13 + 8 = -5\\), lalu \\(-5 + (-2) = -7\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Di meja ada 4 keping \\(+1\\) dan 9 keping \\(-1\\). Keping apa yang harus ditambahkan supaya jumlahnya 0?</p>",
+          "options": {
+            "A": "5 keping \\(+1\\)",
+            "B": "5 keping \\(-1\\)",
+            "C": "9 keping \\(+1\\)",
+            "D": "13 keping \\(+1\\)"
           },
           "answer": "A",
-          "hint": "Tulis sebagai −8 − 13 + 6.",
-          "explanation": "−8 − 13 + 6 = −21 + 6 = −15, yaitu 15 m di bawah permukaan laut."
+          "hint": "Hilangkan dulu pasangannya. Keping apa yang tersisa?",
+          "explanation": "Setelah 4 pasangan hilang, tersisa 5 keping \\(-1\\). Supaya habis, perlu 5 keping \\(+1\\)."
         },
         {
           "type": "check",
-          "question": "Hasil dari \\(-15 + 9\\) adalah ....",
+          "question": "<p>Jumlah dua bilangan bulat adalah \\(-6\\). Salah satunya 8. Bilangan yang lain adalah&nbsp;…</p>",
           "options": {
-            "A": "−24",
-            "B": "−6",
-            "C": "6",
-            "D": "24"
+            "A": "\\(2\\)",
+            "B": "\\(-2\\)",
+            "C": "\\(14\\)",
+            "D": "\\(-14\\)"
           },
-          "answer": "B",
-          "explanation": "Tandanya berbeda: 15 − 9 = 6, dan tanda mengikuti −15 yang nilai mutlaknya lebih besar, jadi −6."
-        },
-        {
-          "type": "check",
-          "question": "Rani punya tabungan Rp60.000, lalu berutang Rp25.000 dan Rp45.000. Ekuitas Rani sekarang adalah ....",
-          "options": {
-            "A": "10.000",
-            "B": "−10.000",
-            "C": "−130.000",
-            "D": "130.000"
-          },
-          "answer": "B",
-          "explanation": "60.000 + (−25.000) + (−45.000) = −10.000. Utang Rani Rp10.000 lebih besar daripada tabungannya."
+          "answer": "D",
+          "hint": "Dari 8, harus melompat ke mana dan seberapa jauh supaya sampai di \\(-6\\)?",
+          "explanation": "Dari 8 mundur 8 langkah ke 0, lalu 6 langkah lagi ke \\(-6\\). Jadi \\(8 + (-14) = -6\\)."
         }
       ]
     },
     {
       "id": "pengurangan-bilangan-bulat",
-      "title": "Pengurangan Bilangan Bulat sebagai Penjumlahan Lawannya",
-      "kind": "artikel",
-      "duration": "6 menit",
+      "title": "Mengurangi Berarti Menambah Lawannya",
+      "kind": "simulasi",
+      "duration": "11 menit",
+      "ringkas": "Kalau utangmu dihapus, uangmu bertambah. Mengurangi bilangan negatif bekerja dengan cara yang sama.",
+      "pola": "matematika",
+      "sampul": "gambar/kartu-diambil.webp",
+      "skrip": "bulat",
+      "soal": [
+        [
+          3,
+          7,
+          17
+        ]
+      ],
       "blocks": [
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Utang yang Dihapuskan",
-          "html": "<p>Ekuitas Dodi −35.000. Lalu bibinya membebaskan Dodi dari utang Rp20.000. Utang yang dihapus berarti bilangan negatif dikurangkan dari catatan: \\(-35.000 - (-20.000) = -35.000 + 20.000 = -15.000\\). Ekuitas Dodi naik, karena menghapus utang sama dengan menambah kekayaan. Itulah sebabnya mengurangi bilangan negatif sama dengan menambah bilangan positif.</p>"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Kartu yang diambil"
+        },
+        {
+          "type": "image",
+          "src": "gambar/kartu-diambil.webp",
+          "alt": "Dua anak di meja. Kartu 6 dan 3 berdiri di rak, dan kartu −4 sedang diambil",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
         },
         {
           "type": "text",
-          "html": "<p>Mengurangi sebuah bilangan sama dengan menambahkan lawannya. Pada garis bilangan, mengurangi bilangan positif berarti bergerak ke kiri, sedangkan mengurangi bilangan negatif berarti bergerak ke kanan.</p><p>Tabel berikut menunjukkan alasannya. Bayangkan kekuatan sebuah tim sepak bola naik atau turun karena pemain yang datang dan pergi.</p>"
+          "html": "<p>Skormu adalah jumlah semua kartu di rak: \\(6 + 3 + (-4) = 5\\). Lalu temanmu mengambil kartu \\(-4\\).</p>"
+        },
+        {
+          "type": "tebak",
+          "id": "skor",
+          "question": "<p>Berapa skormu sekarang?</p>",
+          "options": [
+            "1",
+            "5",
+            "9"
+          ],
+          "benar": 2,
+          "terbukti": "Yang hilang kartu negatif, jadi skormu naik. Mengambil \\(-4\\) sama dengan mendapat 4.",
+          "meleset": "Jumlahkan kartu yang masih di rak: \\(6 + 3 = 9\\). Skormu naik karena yang hilang kartu negatif."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Ambil satu, taruh satu"
+        },
+        {
+          "type": "alat",
+          "nama": "kartu",
+          "title": "Rak skor",
+          "caption": "<p>Ketuk kartu untuk mengambilnya, atau taruh kartu baru. Perhatikan skornya.</p>",
+          "misi": [
+            {
+              "k": "ambil",
+              "t": "Naikkan skor dengan mengambil kartu"
+            },
+            {
+              "k": "sama",
+              "t": "Mulai lagi, lalu dapatkan kenaikan yang sama dengan menaruh kartu"
+            },
+            {
+              "k": "turun",
+              "t": "Turunkan skor 2 angka dengan dua cara"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Polanya tidak berhenti di nol"
+        },
+        {
+          "type": "text",
+          "html": "<table><thead><tr><th>Pengurangan</th><th>Hasil</th></tr></thead><tbody><tr><td>\\(4 - 2\\)</td><td>2</td></tr><tr><td>\\(4 - 1\\)</td><td>3</td></tr><tr><td>\\(4 - 0\\)</td><td>4</td></tr><tr><td>\\(4 - (-1)\\)</td><td>5</td></tr><tr><td>\\(4 - (-2)\\)</td><td>6</td></tr></tbody></table>\n<p>Setiap kali pengurangnya turun 1, hasilnya naik 1.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Satu aturan untuk semua"
         },
         {
           "type": "callout",
           "variant": "rumus",
-          "title": "Pengurangan sebagai Penjumlahan Lawan",
-          "html": "<p>\\(a - b = a + (-b)\\). Akibatnya, mengurangi bilangan negatif sama dengan menambah bilangan positif: \\(a - (-b) = a + b\\).</p>"
+          "title": "Pengurangan bilangan bulat",
+          "html": "\\[a - b = a + (-b)\\]\n<ul><li>Mengurangi 5 sama dengan menambah \\(-5\\).</li><li>Mengurangi \\(-5\\) sama dengan menambah 5.</li></ul>"
         },
         {
           "type": "text",
-          "html": "<table><tr><th>Kejadian</th><th>Ditulis</th><th>Efek</th></tr><tr><td>mendapatkan pemain bagus</td><td>+(+1)</td><td>naik</td></tr><tr><td>mendapatkan pemain buruk</td><td>+(−1)</td><td>turun</td></tr><tr><td>melepaskan pemain bagus</td><td>−(+1)</td><td>turun</td></tr><tr><td>melepaskan pemain buruk</td><td>−(−1)</td><td>naik</td></tr></table><p>Jadi <b>mengurangi bilangan negatif sama dengan menambah bilangan positif</b>.</p>"
+          "html": "<p><b>Selisih</b> dua bilangan adalah jaraknya di garis bilangan: yang lebih besar dikurangi yang lebih kecil.</p>"
         },
         {
-          "type": "text",
-          "html": "<p>Contohnya, \\(7 - (-3) = 7 + 3 = 10\\) dan \\(-2 - 6 = -2 + (-6) = -8\\). Pengurangan juga dipakai untuk mencari <b>selisih</b>: selisih suhu 5 °C dan −4 °C adalah \\(5 - (-4) = 9\\) derajat.</p>"
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Dari melihat sampai bisa sendiri",
+          "utama": true
         },
         {
-          "type": "example",
-          "title": "Contoh soal 1",
-          "question": "<p>Hitung −15 − (−6) + 4.</p>",
-          "steps": [
-            "Ubah pengurangan menjadi penjumlahan lawannya: −15 − (−6) = −15 + 6 = −9.",
-            "−9 + 4 = −5."
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 250\" role=\"img\" aria-label=\"Penampang gunung dan laut. Puncak gunung 3.676 meter di atas permukaan laut, dasar palung 7.192 meter di bawahnya\"><path d=\"M0 81L360 81\" stroke=\"var(--ink)\" stroke-width=\"1.6\" stroke-dasharray=\"7 5\" stroke-opacity=\".75\"/><path d=\"M70 15L340 15\" stroke=\"var(--ink)\" stroke-width=\"1.4\" stroke-dasharray=\"4 4\" stroke-opacity=\".6\"/><path d=\"M273 210.5L340 210.5\" stroke=\"var(--ink)\" stroke-width=\"1.4\" stroke-dasharray=\"4 4\" stroke-opacity=\".6\"/><path d=\"M116 24V72\" stroke=\"var(--surface)\" stroke-width=\"7\"/><path d=\"M116 15l-8 13h16z\" fill=\"var(--w-d)\" stroke=\"var(--surface)\" stroke-width=\"2.4\" paint-order=\"stroke\"/><path d=\"M116 81l-8 -13h16z\" fill=\"var(--w-d)\" stroke=\"var(--surface)\" stroke-width=\"2.4\" paint-order=\"stroke\"/><path d=\"M116 24V72\" stroke=\"var(--w-d)\" stroke-width=\"3.4\"/><path d=\"M228 90V201.5\" stroke=\"var(--surface)\" stroke-width=\"7\"/><path d=\"M228 81l-8 13h16z\" fill=\"var(--w-j)\" stroke=\"var(--surface)\" stroke-width=\"2.4\" paint-order=\"stroke\"/><path d=\"M228 210.5l-8 -13h16z\" fill=\"var(--w-j)\" stroke=\"var(--surface)\" stroke-width=\"2.4\" paint-order=\"stroke\"/><path d=\"M228 90V201.5\" stroke=\"var(--w-j)\" stroke-width=\"3.4\"/><path d=\"M336 24V201.5\" stroke=\"var(--surface)\" stroke-width=\"7\"/><path d=\"M336 15l-8 13h16z\" fill=\"var(--w-r)\" stroke=\"var(--surface)\" stroke-width=\"2.4\" paint-order=\"stroke\"/><path d=\"M336 210.5l-8 -13h16z\" fill=\"var(--w-r)\" stroke=\"var(--surface)\" stroke-width=\"2.4\" paint-order=\"stroke\"/><path d=\"M336 24V201.5\" stroke=\"var(--w-r)\" stroke-width=\"3.4\"/><rect x=\"130.6\" y=\"33\" width=\"74.8\" height=\"25\" rx=\"8\" fill=\"var(--surface)\" stroke=\"var(--w-d)\" stroke-width=\"1.6\"/><text x=\"168\" y=\"51\" font-size=\"15\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--w-d)\">3.676 m</text><rect x=\"134.4\" y=\"133\" width=\"83.2\" height=\"25\" rx=\"8\" fill=\"var(--surface)\" stroke=\"var(--w-j)\" stroke-width=\"1.6\"/><text x=\"176\" y=\"151\" font-size=\"15\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--w-j)\">−7.192 m</text><rect x=\"274.6\" y=\"91\" width=\"42.9\" height=\"25\" rx=\"8\" fill=\"var(--surface)\" stroke=\"var(--w-r)\" stroke-width=\"1.6\"/><text x=\"296\" y=\"109\" font-size=\"16\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--w-r)\">? m</text><rect x=\"19.4\" y=\"68\" width=\"41.2\" height=\"25\" rx=\"8\" fill=\"var(--surface)\" stroke=\"var(--ink)\" stroke-width=\"1.6\"/><text x=\"40\" y=\"86\" font-size=\"15\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--ink)\">0 m</text></svg>",
+          "src": "gambar/semeru.webp",
+          "ukuran": [
+            720,
+            500
           ],
-          "answer": "−5"
+          "caption": "Tinggi Gunung Semeru <a href=\"https://www.detik.com/edu/detikpedia/d-6487034/9-gunung-tertinggi-di-pulau-jawa-semeru-sampai-sindoro/amp\">3.676&nbsp;m</a> dan titik terdalam Palung Jawa <a href=\"https://www.bgs.ac.uk/news/scientists-reveal-extraordinary-ecosystems-in-the-deepest-part-of-the-indian-ocean/\">7.192&nbsp;m</a>. Tingginya sesuai skala, jaraknya tidak."
         },
         {
-          "type": "example",
-          "title": "Contoh soal 2",
-          "question": "<p>Suhu siang di kota A 8 °C, sedangkan suhu malam di kota B −5 °C. Berapa selisih suhu kedua kota?</p>",
-          "steps": [
-            "Selisih dihitung dengan pengurangan: suhu yang lebih tinggi dikurangi suhu yang lebih rendah.",
-            "\\(8 - (-5) = 8 + 5 = 13\\)."
-          ],
-          "answer": "13 °C"
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Pengurangnya negatif",
+              "question": "<p>Hitung \\(-9 - (-14)\\).</p>",
+              "steps": [
+                "<p>Lawan dari \\(-14\\) adalah 14.</p>",
+                "<p>Ubah menjadi penjumlahan: \\(-9 + 14\\).</p>",
+                "<p>\\(-9 - (-14) = 5\\)</p>"
+              ]
+            },
+            {
+              "judul": "Dari dasar palung ke puncak gunung",
+              "question": "<p>Berapa selisih tinggi puncak Semeru dan dasar Palung Jawa?</p>",
+              "steps": [
+                "<p>Yang lebih besar dikurangi yang lebih kecil: \\(3.676 - (-7.192)\\).</p>",
+                "<p>Mengurangi \\(-7.192\\) sama dengan menambah [[7.192]].</p>",
+                "<p>Selisihnya [[10.868]] m.</p>"
+              ]
+            },
+            {
+              "judul": "Giliranmu",
+              "question": "<p>Skor Adi \\(-7\\). Ternyata hukuman \\(-12\\) yang pernah ia terima keliru, jadi dibatalkan. Berapa skor Adi sekarang?</p>",
+              "jawab": "5",
+              "keliru": [
+                {
+                  "jawab": "-19",
+                  "html": "Hukumannya dibatalkan, jadi skornya naik."
+                },
+                {
+                  "jawab": "-5",
+                  "html": "Dari \\(-7\\) naik 12 langkah. Kamu melewati 0."
+                },
+                {
+                  "jawab": "19",
+                  "html": "Skornya mulai dari \\(-7\\), bukan dari 7."
+                }
+              ],
+              "bahas": "\\(-7 - (-12) = -7 + 12 = 5\\)"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Dua yang berubah"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Hanya satu tanda yang diubah",
+              "salah": "\\(-8 - 3 = -8 + 3\\)",
+              "benar": "\\(-8 - 3 = -8 + (-3)\\)",
+              "html": "<p>Tanda kurang menjadi tambah, dan 3 menjadi lawannya. Hasilnya \\(-11\\).</p>"
+            },
+            {
+              "judul": "Selisih ditulis negatif",
+              "salah": "Selisih \\(-2\\) dan \\(9\\) adalah \\(-11\\)",
+              "benar": "Selisih \\(-2\\) dan \\(9\\) adalah \\(9 - (-2) = 11\\)",
+              "html": "<p>Selisih adalah jarak, jadi tidak pernah negatif.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Hasil dari 8 − (−3) − 15 adalah ....",
+          "question": "<p>Hasil \\(-21 - (-13)\\) adalah&nbsp;…</p>",
           "options": {
-            "A": "−4",
-            "B": "−10",
-            "C": "26",
-            "D": "4"
-          },
-          "answer": "A",
-          "hint": "8 − (−3) sama dengan 8 + 3.",
-          "explanation": "8 − (−3) = 11, lalu 11 − 15 = −4."
-        },
-        {
-          "type": "check",
-          "question": "Puncak Semeru sekitar 3.676 m di atas permukaan laut dan dasar Palung Jawa sekitar 7.000 m di bawah permukaan laut. Selisih ketinggian keduanya adalah ....",
-          "options": {
-            "A": "3.324 m",
-            "B": "10.676 m",
-            "C": "−10.676 m",
-            "D": "7.000 m"
+            "A": "\\(-34\\)",
+            "B": "\\(-8\\)",
+            "C": "\\(8\\)",
+            "D": "\\(34\\)"
           },
           "answer": "B",
-          "explanation": "3.676 − (−7.000) = 3.676 + 7.000 = 10.676 m."
+          "hint": "Ganti dengan menambah lawan dari \\(-13\\).",
+          "explanation": "\\(-21 + 13 = -8\\). Tandanya mengikuti \\(-21\\), karena letaknya lebih jauh dari nol."
+        },
+        {
+          "type": "check",
+          "question": "<p>Pengurangan mana yang hasilnya lebih dari 10?</p>",
+          "options": {
+            "A": "\\(10 - 3\\)",
+            "B": "\\(10 - 0\\)",
+            "C": "\\(10 - (-3)\\)",
+            "D": "\\(-10 - (-3)\\)"
+          },
+          "answer": "C",
+          "hint": "Mengurangi apa yang membuat bilangan naik?",
+          "explanation": "\\(10 - (-3) = 10 + 3 = 13\\). Yang lain hasilnya 7, 10, dan \\(-7\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Papan loncat ada di 5&nbsp;m dan dasar kolam di \\(-3\\) m, dihitung dari permukaan air. Jarak papan ke dasar kolam adalah&nbsp;…</p>",
+          "options": {
+            "A": "8&nbsp;m",
+            "B": "2&nbsp;m",
+            "C": "\\(-8\\) m",
+            "D": "15&nbsp;m"
+          },
+          "answer": "A",
+          "hint": "Selisih adalah yang lebih besar dikurangi yang lebih kecil.",
+          "explanation": "\\(5 - (-3) = 5 + 3 = 8\\). Lima meter ke permukaan air, lalu 3 meter lagi ke dasar."
         }
       ]
     },
     {
       "id": "perkalian-aturan-tanda",
-      "title": "Perkalian Bilangan Bulat dan Penyelidikan Aturan Tanda",
+      "title": "Perkalian dan Aturan Tanda",
       "kind": "simulasi",
-      "duration": "6 menit",
+      "duration": "11 menit",
+      "ringkas": "Kenapa negatif kali negatif hasilnya positif? Tandon yang bocor bisa menunjukkannya.",
+      "pola": "matematika",
+      "sampul": "gambar/tandon-bocor.webp",
+      "skrip": "bulat",
+      "soal": [
+        [
+          12,
+          18
+        ]
+      ],
       "blocks": [
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Utang yang Berulang",
-          "html": "<p>Setiap bulan Rina meminjam Rp50.000 dari koperasi untuk modal jualan. Setelah 6 bulan, ekuitasnya berubah \\(6 \\times (-50.000) = -300.000\\) rupiah. Sekarang bayangkan kebalikannya: koperasi menghapus 6 utang Rina yang masing-masing Rp50.000. Menghapus utang yang sama 6 kali ditulis \\((-6) \\times (-50.000) = +300.000\\), dan ekuitasnya naik. Inilah makna negatif dikali negatif.</p>"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Tiga menit yang lalu"
+        },
+        {
+          "type": "image",
+          "src": "gambar/tandon-bocor.webp",
+          "alt": "Seorang anak mengamati tandon kaca. Airnya keluar lewat keran ke ember, dan penanda merah menunjukkan tinggi airnya sekarang",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
         },
         {
           "type": "text",
-          "html": "<p>Perkalian bilangan bulat berawal dari penjumlahan berulang: \\(3 \\times (-4)\\) berarti tiga kali −4, yaitu \\((-4) + (-4) + (-4) = -12\\). Jadi bilangan positif dikali bilangan negatif hasilnya negatif.</p><p>Bagaimana dengan negatif dikali negatif? Perhatikan pola berikut. Setiap baris, bilangan pertama berkurang 1 dan hasilnya bertambah 2.</p><ul><li>\\(3 \\times (-2) = -6\\)</li><li>\\(2 \\times (-2) = -4\\)</li><li>\\(1 \\times (-2) = -2\\)</li><li>\\(0 \\times (-2) = 0\\)</li><li>\\((-1) \\times (-2) = 2\\)</li><li>\\((-2) \\times (-2) = 4\\)</li></ul><p>Agar polanya tetap berlaku, negatif dikali negatif harus positif.</p>"
+          "html": "<p>Penanda merah menunjukkan tinggi air sekarang. Airnya turun 2&nbsp;cm setiap menit.</p>"
+        },
+        {
+          "type": "tebak",
+          "id": "lalu",
+          "question": "<p>Di mana permukaan air 3 menit yang lalu?</p>",
+          "options": [
+            "6&nbsp;cm di bawah penanda",
+            "Tepat di penanda",
+            "6&nbsp;cm di atas penanda"
+          ],
+          "benar": 2,
+          "terbukti": "Airnya terus turun, jadi tadi masih lebih tinggi. Sebagai hitungan: \\(-3 \\times (-2) = 6\\).",
+          "meleset": "Airnya terus turun. Berarti tadi masih lebih tinggi daripada sekarang, yaitu 6&nbsp;cm di atas penanda."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Geser waktunya"
+        },
+        {
+          "type": "alat",
+          "nama": "tandon",
+          "title": "Waktu dikali laju",
+          "caption": "<p>Laju negatif berarti airnya turun. Waktu negatif berarti yang sudah lewat.</p>",
+          "misi": [
+            {
+              "k": "lalu",
+              "t": "Airnya turun 2&nbsp;cm tiap menit. Lihat 3 menit yang lalu"
+            },
+            {
+              "k": "dua",
+              "t": "Buat airnya 12&nbsp;cm di bawah garis dengan dua cara"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Teruskan polanya"
         },
         {
           "type": "text",
-          "html": "<p>Sebuah pendingin ruangan memiliki tombol pengali suhu ×(−2), ×(+2), ×(−3), dan seterusnya. Jika suhu sekarang 5 °C dan tombol ×(−2) ditekan, suhunya menjadi −10 °C: angkanya menjadi 2 kali, tetapi arahnya <b>berbalik</b> melewati nol.</p>"
+          "html": "<table><thead><tr><th>Perkalian</th><th>Hasil</th></tr></thead><tbody><tr><td>\\(2 \\times (-5)\\)</td><td>\\(-10\\)</td></tr><tr><td>\\(1 \\times (-5)\\)</td><td>\\(-5\\)</td></tr><tr><td>\\(0 \\times (-5)\\)</td><td>\\(0\\)</td></tr><tr><td>\\(-1 \\times (-5)\\)</td><td>\\(5\\)</td></tr><tr><td>\\(-2 \\times (-5)\\)</td><td>\\(10\\)</td></tr></tbody></table>\n<p>Setiap kali pengalinya turun 1, hasilnya naik 5. Supaya polanya tetap sama setelah nol, hasilnya harus positif.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Sama atau berbeda?"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 178\" role=\"img\" aria-label=\"Tabel tanda hasil kali. Tanda sama hasilnya positif, tanda berbeda hasilnya negatif\"><text x=\"218\" y=\"20\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--muted)\">bilangan kedua</text><text x=\"44\" y=\"112\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--muted)\">bilangan</text><text x=\"44\" y=\"130\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--muted)\">pertama</text><text x=\"158\" y=\"48\" font-size=\"24\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--w-d)\">+</text><text x=\"90\" y=\"98\" font-size=\"24\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--w-d)\">+</text><rect x=\"104\" y=\"60\" width=\"108\" height=\"52\" rx=\"12\" fill=\"var(--w-d)\" fill-opacity=\".18\" stroke=\"var(--w-d)\" stroke-width=\"2\"/><text x=\"158\" y=\"92\" font-size=\"17\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--ink)\">positif</text><rect x=\"224\" y=\"60\" width=\"108\" height=\"52\" rx=\"12\" fill=\"var(--w-j)\" fill-opacity=\".18\" stroke=\"var(--w-j)\" stroke-width=\"2\"/><text x=\"278\" y=\"92\" font-size=\"17\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--ink)\">negatif</text><text x=\"278\" y=\"48\" font-size=\"24\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--w-j)\">−</text><text x=\"90\" y=\"158\" font-size=\"24\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--w-j)\">−</text><rect x=\"104\" y=\"120\" width=\"108\" height=\"52\" rx=\"12\" fill=\"var(--w-j)\" fill-opacity=\".18\" stroke=\"var(--w-j)\" stroke-width=\"2\"/><text x=\"158\" y=\"152\" font-size=\"17\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--ink)\">negatif</text><rect x=\"224\" y=\"120\" width=\"108\" height=\"52\" rx=\"12\" fill=\"var(--w-d)\" fill-opacity=\".18\" stroke=\"var(--w-d)\" stroke-width=\"2\"/><text x=\"278\" y=\"152\" font-size=\"17\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--ink)\">positif</text></svg>",
+          "caption": "Tanda sama hasilnya positif. Tanda berbeda hasilnya negatif."
         },
         {
           "type": "callout",
           "variant": "rumus",
-          "title": "Aturan tanda perkalian",
-          "html": "<p>\\((+) \\times (+) = (+)\\), \\((+) \\times (-) = (-)\\), \\((-) \\times (+) = (-)\\), \\((-) \\times (-) = (+)\\). Singkatnya: tanda sama hasilnya positif, tanda berbeda hasilnya negatif.</p>"
+          "title": "Perkalian bilangan bulat",
+          "html": "<ol><li>Kalikan nilai mutlaknya.</li><li>Hitung banyaknya faktor yang negatif. <b>Genap:</b> hasilnya positif. <b>Ganjil:</b> hasilnya negatif.</li></ol>\n<p>Kalau ada faktor 0, hasilnya 0.</p>"
         },
         {
-          "type": "sim",
-          "src": "sim/garis-bilangan.html",
-          "title": "Operasi pada garis bilangan",
-          "height": 430,
-          "caption": "Pilih <b>a × b</b>. Panah b ditarik a kali panjangnya. Apa yang terjadi pada arah panah jika a negatif?"
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Dari melihat sampai bisa sendiri",
+          "utama": true
         },
         {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Sebuah drone terbang di ketinggian 200 m, lalu turun 15 m setiap menit. Berapa ketinggiannya setelah 4 menit?</p>",
-          "steps": [
-            "Perubahan ketinggian setiap menit −15 m, jadi selama 4 menit perubahannya \\(4 \\times (-15) = -60\\) m.",
-            "Ketinggian akhir: \\(200 + (-60) = 140\\) m."
-          ],
-          "answer": "140 m"
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Dua bilangan",
+              "question": "<p>Hitung \\(-14 \\times 5\\).</p>",
+              "steps": [
+                "<p>Kalikan nilai mutlaknya: \\(14 \\times 5 = 70\\).</p>",
+                "<p>Tandanya berbeda, jadi hasilnya negatif.</p>",
+                "<p>\\(-14 \\times 5 = -70\\)</p>"
+              ]
+            },
+            {
+              "judul": "Empat bilangan",
+              "question": "<p>Hitung \\(-2 \\times 5 \\times (-3) \\times (-1)\\).</p>",
+              "steps": [
+                "<p>Nilai mutlaknya: \\(2 \\times 5 \\times 3 \\times 1 =\\) [[30]]</p>",
+                "<p>Faktor yang negatif ada [[3]]. Itu ganjil.</p>",
+                "<p>Hasilnya [[-30]].</p>"
+              ]
+            },
+            {
+              "judul": "Giliranmu",
+              "question": "<p>Isi baterai sebuah ponsel turun 3 persen setiap jam. Sekarang isinya 40 persen. Berapa isinya 4 jam yang lalu?</p>",
+              "jawab": "52",
+              "satuan": "persen",
+              "keliru": [
+                {
+                  "jawab": "28",
+                  "html": "Itu isinya 4 jam lagi. Yang ditanya 4 jam yang lalu."
+                },
+                {
+                  "jawab": "12",
+                  "html": "Itu perubahannya. Tambahkan ke isinya sekarang."
+                }
+              ],
+              "bahas": "\\(40 + (-4) \\times (-3) = 40 + 12 = 52\\) persen. Dulu isinya memang lebih banyak."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Tanda negatif yang terlewat"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Dikali \\(-1\\) dikira tidak berubah",
+              "salah": "\\(-1 \\times (-7) = -7\\)",
+              "benar": "\\(-1 \\times (-7) = 7\\)",
+              "html": "<p>Dikali \\(-1\\) berarti menjadi lawannya.</p>"
+            },
+            {
+              "judul": "Banyaknya tidak dihitung",
+              "salah": "\\(-2 \\times (-2) \\times (-2) = 8\\)",
+              "benar": "\\(-2 \\times (-2) \\times (-2) = -8\\)",
+              "html": "<p>Faktor negatifnya tiga, dan tiga itu ganjil.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Hasil dari \\((-6) \\times (-7)\\) adalah ....",
+          "question": "<p>Hasil \\(-4 \\times (-6) \\times (-2)\\) adalah&nbsp;…</p>",
           "options": {
-            "A": "−42",
-            "B": "−13",
-            "C": "13",
-            "D": "42"
+            "A": "\\(48\\)",
+            "B": "\\(-12\\)",
+            "C": "\\(12\\)",
+            "D": "\\(-48\\)"
           },
           "answer": "D",
-          "explanation": "Negatif dikali negatif hasilnya positif: 6 × 7 = 42."
+          "hint": "Hitung banyaknya faktor negatif.",
+          "explanation": "\\(4 \\times 6 \\times 2 = 48\\). Faktor negatifnya tiga, jadi hasilnya \\(-48\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Sebuah balon udara turun 3&nbsp;m setiap detik. Dihitung dari tempatnya sekarang, letaknya 5 detik yang lalu adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(5 \\times (-3) = -15\\) m",
+            "B": "\\(-5 \\times (-3) = 15\\) m",
+            "C": "\\(-5 \\times 3 = -15\\) m",
+            "D": "\\(-5 + (-3) = -8\\) m"
+          },
+          "answer": "B",
+          "hint": "Tentukan dulu tanda waktunya dan tanda lajunya.",
+          "explanation": "Waktunya sudah lewat, jadi \\(-5\\). Balonnya turun, jadi \\(-3\\). Lima detik yang lalu letaknya 15&nbsp;m lebih tinggi."
+        },
+        {
+          "type": "check",
+          "question": "<p>Kalau \\(p \\times q\\) negatif dan \\(p + q\\) positif, apa yang pasti benar?</p>",
+          "options": {
+            "A": "\\(p\\) dan \\(q\\) sama-sama positif",
+            "B": "\\(p\\) dan \\(q\\) sama-sama negatif",
+            "C": "Tandanya berbeda, dan yang positif lebih jauh dari nol",
+            "D": "Tandanya berbeda, dan yang negatif lebih jauh dari nol"
+          },
+          "answer": "C",
+          "hint": "Hasil kalinya memberi tahu tandanya, jumlahnya memberi tahu mana yang lebih jauh dari nol.",
+          "explanation": "Hasil kali negatif berarti tandanya berbeda. Jumlahnya positif, jadi yang positif lebih jauh dari nol. Contohnya 7 dan \\(-2\\)."
         }
       ]
     },
     {
       "id": "pembagian-bilangan-bulat",
-      "title": "Pembagian Bilangan Bulat dan Sifat Pembagian",
-      "kind": "artikel",
-      "duration": "5 menit",
+      "title": "Pembagian, Sisa, dan Nol",
+      "kind": "simulasi",
+      "duration": "11 menit",
+      "ringkas": "Pembagian adalah perkalian yang ditanya dari belakang. Karena itu tidak ada bilangan yang bisa dibagi nol.",
+      "pola": "matematika",
+      "sampul": "gambar/kue-dan-kotak.webp",
+      "skrip": "bulat",
+      "soal": [
+        [
+          4
+        ]
+      ],
       "blocks": [
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Membagi Utang Sama Rata",
-          "html": "<p>Empat sahabat memesan makanan dan berutang Rp120.000 kepada kantin. Jika utang itu ditanggung sama rata, ekuitas setiap orang berubah \\(-120.000 : 4 = -30.000\\) rupiah. Pembagian bilangan bulat menjawab pertanyaan \"berapa bagian masing-masing?\" juga ketika yang dibagi adalah utang.</p>"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Kotak berisi nol kue"
+        },
+        {
+          "type": "image",
+          "src": "gambar/kue-dan-kotak.webp",
+          "alt": "Dua belas onde-onde di nampan dan lima kotak kertas yang masih kosong",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
         },
         {
           "type": "text",
-          "html": "<p>Pembagian adalah kebalikan perkalian. \\(12 : (-3) = -4\\) karena \\((-4) \\times (-3) = 12\\). Karena itu aturan tandanya sama dengan perkalian: tanda sama hasilnya positif, tanda berbeda hasilnya negatif. Contohnya \\((-20) : (-5) = 4\\) dan \\((-20) : 5 = -4\\).</p><p>Ada dua sifat penting. Pertama, <b>pembagian dengan nol tidak terdefinisi</b>: \\(6 : 0\\) tidak punya jawaban, karena tidak ada bilangan yang jika dikali 0 menghasilkan 6. Sebaliknya \\(0 : 6 = 0\\). Kedua, pembagian <b>tidak komutatif</b>: \\(12 : 3 = 4\\), tetapi \\(3 : 12\\) bukan bilangan bulat.</p>"
+          "html": "<p>Ada 12 onde-onde. Setiap kotak diisi 0 onde-onde.</p>"
+        },
+        {
+          "type": "tebak",
+          "id": "habis",
+          "question": "<p>Berapa kotak yang diperlukan sampai onde-ondenya habis?</p>",
+          "options": [
+            "0 kotak",
+            "12 kotak",
+            "Tidak akan pernah habis"
+          ],
+          "benar": 2,
+          "terbukti": "Kotaknya tetap kosong, berapa pun banyaknya. Karena itu \\(12 : 0\\) tidak punya hasil.",
+          "meleset": "Setiap kotak tetap kosong, jadi onde-onde di nampan tidak berkurang sama sekali."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Isi kotaknya"
+        },
+        {
+          "type": "alat",
+          "nama": "kotak",
+          "title": "Membagi kue ke dalam kotak",
+          "caption": "<p>Atur banyaknya kue dan isi tiap kotak. Kotak dipakai hanya kalau bisa terisi penuh.</p>",
+          "misi": [
+            {
+              "k": "sisa",
+              "t": "Bagi 17 kue ke dalam kotak berisi 5"
+            },
+            {
+              "k": "habis",
+              "t": "Temukan tiga isi kotak yang menghabiskan 18 kue"
+            },
+            {
+              "k": "nol",
+              "t": "Isi tiap kotak dengan 0 kue, lalu tambah kotak sampai kamu yakin"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Tanya perkaliannya"
+        },
+        {
+          "type": "text",
+          "html": "<table><thead><tr><th>Pembagian</th><th>Pertanyaannya</th><th>Hasil</th></tr></thead><tbody><tr><td>\\(-20 : 4\\)</td><td>\\(4 \\times \\ldots = -20\\)</td><td>\\(-5\\)</td></tr><tr><td>\\(-20 : (-4)\\)</td><td>\\(-4 \\times \\ldots = -20\\)</td><td>\\(5\\)</td></tr><tr><td>\\(0 : 4\\)</td><td>\\(4 \\times \\ldots = 0\\)</td><td>\\(0\\)</td></tr><tr><td>\\(4 : 0\\)</td><td>\\(0 \\times \\ldots = 4\\)</td><td>tidak ada</td></tr></tbody></table>\n<p>Nol dikali bilangan apa pun hasilnya nol. Tidak ada yang bisa mengisi titik-titik di baris terakhir.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Tandanya seperti perkalian"
         },
         {
           "type": "callout",
           "variant": "rumus",
-          "title": "Aturan Tanda Pembagian",
-          "html": "<p>\\((+) : (+) = (+)\\), \\((-) : (-) = (+)\\), \\((+) : (-) = (-)\\), \\((-) : (+) = (-)\\). \\(a : 0\\) tidak terdefinisi, sedangkan \\(0 : a = 0\\) untuk \\(a \\ne 0\\).</p>"
+          "title": "Pembagian bilangan bulat",
+          "html": "<ul><li><b>Tanda sama:</b> hasilnya positif. <b>Tanda berbeda:</b> hasilnya negatif.</li><li>Pembaginya tidak boleh 0.</li><li>Kalau ada sisanya:</li></ul>\n\\[\\text{yang dibagi} = \\text{hasil} \\times \\text{pembagi} + \\text{sisa}\\]"
         },
         {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Seorang penyelam turun dari permukaan laut ke kedalaman 48 m dalam 6 menit dengan kecepatan tetap. Berapa perubahan kedalamannya setiap menit?</p>",
-          "steps": [
-            "Kedalaman 48 m di bawah permukaan laut ditulis −48.",
-            "Perubahan setiap menit: \\((-48) : 6 = -8\\)."
-          ],
-          "answer": "−8 m setiap menit, artinya turun 8 m tiap menit"
+          "type": "text",
+          "html": "<p>Contohnya \\(14 : 4\\) hasilnya 3 sisa 2, karena \\(14 = 3 \\times 4 + 2\\). Sisanya selalu lebih kecil daripada pembaginya.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Dari melihat sampai bisa sendiri",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Perubahan rata-rata",
+              "question": "<p>Dalam 6 hari, permukaan air waduk turun 54&nbsp;cm. Berapa perubahan rata-ratanya setiap hari?</p>",
+              "steps": [
+                "<p>Turun 54&nbsp;cm ditulis \\(-54\\).</p>",
+                "<p>Bagi rata untuk 6 hari: \\(-54 : 6 = -9\\).</p>",
+                "<p>Rata-rata airnya turun 9&nbsp;cm setiap hari.</p>"
+              ]
+            },
+            {
+              "judul": "Sisanya tetap dihitung",
+              "question": "<p>Ada 53 siswa. Satu angkot memuat 8 siswa. Berapa angkot yang diperlukan?</p>",
+              "steps": [
+                "<p>\\(53 : 8\\) hasilnya [[6]] sisa [[5]].</p>",
+                "<p>Siswa yang tersisa tetap butuh satu angkot lagi.</p>",
+                "<p>Jadi perlu [[7]] angkot.</p>"
+              ]
+            },
+            {
+              "judul": "Giliranmu",
+              "question": "<p>Diketahui \\(-65 : n = 13\\). Berapa \\(n\\)?</p>",
+              "jawab": "-5",
+              "keliru": [
+                {
+                  "jawab": "5",
+                  "html": "Periksa: \\(13 \\times 5 = 65\\), padahal harus \\(-65\\)."
+                },
+                {
+                  "jawab": "-845",
+                  "html": "Pembaginya dicari dengan membagi, bukan mengalikan."
+                },
+                {
+                  "jawab": "-78",
+                  "html": "Pembagian tidak dibatalkan dengan pengurangan. Tanya: 13 dikali berapa hasilnya \\(-65\\)?"
+                }
+              ],
+              "bahas": "\\(13 \\times n = -65\\), jadi \\(n = -65 : 13 = -5\\)."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Nol dan urutannya"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Dibagi nol dikira nol",
+              "salah": "\\(7 : 0 = 0\\)",
+              "benar": "\\(7 : 0\\) tidak punya hasil",
+              "html": "<p>Kalau hasilnya 0, berarti \\(0 \\times 0 = 7\\), dan itu salah.</p>"
+            },
+            {
+              "judul": "Urutannya ditukar",
+              "salah": "\\(5 : (-20) = -4\\)",
+              "benar": "\\(-20 : 5 = -4\\)",
+              "html": "<p>\\(5 : (-20)\\) hasilnya \\(-\\frac{1}{4}\\), bukan bilangan bulat.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Dalam 4 bulan, pelanggan sebuah kanal video berkurang 200 orang dengan jumlah yang sama setiap bulan. Perubahan pelanggan per bulan adalah ....",
+          "question": "<p>Pembagian mana yang hasilnya bilangan bulat positif?</p>",
           "options": {
-            "A": "50",
-            "B": "−50",
-            "C": "−800",
-            "D": "−204"
+            "A": "\\(-63 : (-9)\\)",
+            "B": "\\(-63 : 9\\)",
+            "C": "\\(0 : (-9)\\)",
+            "D": "\\(9 : (-63)\\)"
           },
-          "answer": "B",
-          "hint": "Berkurang berarti negatif: (−200) : 4.",
-          "explanation": "(−200) : 4 = −50, artinya berkurang 50 pelanggan setiap bulan."
+          "answer": "A",
+          "hint": "Cari dua bilangan yang tandanya sama.",
+          "explanation": "\\(-63 : (-9) = 7\\), karena \\(-9 \\times 7 = -63\\). Yang lain hasilnya \\(-7\\), 0, dan sebuah pecahan negatif."
         },
         {
           "type": "check",
-          "question": "Pembagian berikut yang hasilnya tidak terdefinisi adalah ....",
+          "question": "<p>Sebuah bilangan dibagi 7 hasilnya 9 dan sisanya 4. Bilangan itu adalah&nbsp;…</p>",
           "options": {
-            "A": "0 : 7",
-            "B": "7 : (−1)",
-            "C": "(−7) : 7",
-            "D": "7 : 0"
+            "A": "63",
+            "B": "43",
+            "C": "59",
+            "D": "67"
           },
           "answer": "D",
-          "explanation": "Pembagian dengan nol tidak terdefinisi. Yang lain: 0 : 7 = 0, 7 : (−1) = −7, dan (−7) : 7 = −1."
+          "hint": "Kalikan hasil dengan pembaginya, lalu tambahkan sisanya.",
+          "explanation": "\\(9 \\times 7 + 4 = 63 + 4 = 67\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Hasil \\(m : n\\) adalah 0. Apa yang pasti benar?</p>",
+          "options": {
+            "A": "\\(n = 0\\)",
+            "B": "\\(m = 0\\) dan \\(n\\) bukan 0",
+            "C": "\\(m\\) dan \\(n\\) sama-sama 0",
+            "D": "\\(m = n\\)"
+          },
+          "answer": "B",
+          "hint": "Ubah menjadi perkalian: \\(n \\times 0 = m\\).",
+          "explanation": "\\(n \\times 0 = 0\\), jadi \\(m = 0\\). Pembaginya tidak boleh 0."
         }
       ]
     },
     {
       "id": "sifat-operasi-hitung",
-      "title": "Sifat Operasi Hitung: Komutatif, Asosiatif, dan Distributif",
-      "kind": "artikel",
-      "duration": "4 menit",
+      "title": "Sifat Operasi untuk Hitung Cepat",
+      "kind": "simulasi",
+      "duration": "11 menit",
+      "ringkas": "Bilangan boleh ditukar, dikelompokkan, dan dibelah. Kalau tahu aturannya, banyak hitungan selesai di kepala.",
+      "pola": "matematika",
+      "sampul": "gambar/kursi-aula.webp",
+      "skrip": "bulat",
+      "soal": [
+        [
+          11
+        ]
+      ],
       "blocks": [
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Hitung Cepat di Kasir",
-          "html": "<p>Tiga bungkus roti masing-masing Rp9.900. Kasir yang cekatan tidak mengalikan bersusun, tetapi berpikir \\(3 \\times 10.000 - 3 \\times 100 = 30.000 - 300 = 29.700\\). Ia sedang memakai sifat distributif, mungkin tanpa tahu namanya.</p>"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Kursi biru di aula"
+        },
+        {
+          "type": "image",
+          "src": "gambar/kursi-aula.webp",
+          "alt": "Aula dengan enam baris kursi. Kursi paling kanan di setiap baris berwarna jingga, yang lain biru",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
         },
         {
           "type": "text",
-          "html": "<p>Sifat operasi hitung membuat hitungan lebih cepat tanpa mengubah hasilnya. Penjumlahan dan perkalian bersifat <b>komutatif</b> (urutan boleh ditukar) dan <b>asosiatif</b> (pengelompokan boleh diubah). Perkalian juga <b>distributif</b> terhadap penjumlahan dan pengurangan.</p>"
+          "html": "<p>Ada 6 baris, dan setiap baris berisi 20 kursi. Kursi paling kanan di setiap baris berwarna jingga.</p>"
         },
         {
-          "type": "callout",
-          "variant": "info",
-          "title": "Sifat penjumlahan",
-          "html": "<ul><li><b>Komutatif</b> (pertukaran): \\(a + b = b + a\\).</li><li><b>Asosiatif</b> (pengelompokan): \\((a + b) + c = a + (b + c)\\).</li></ul><p>Pengurangan <b>tidak</b> komutatif: 7 − 2 = 5, tetapi 2 − 7 = −5.</p>"
+          "type": "tebak",
+          "id": "biru",
+          "question": "<p>Berapa banyak kursi yang biru? Coba tanpa menulis.</p>",
+          "options": [
+            "114",
+            "119",
+            "120"
+          ],
+          "benar": 0,
+          "terbukti": "\\(6 \\times 20 - 6 = 114\\). Kamu baru saja menghitung \\(6 \\times 19\\) di kepala.",
+          "meleset": "Kursi jingganya bukan satu, melainkan 6: satu di setiap baris. Jadi \\(120 - 6\\)."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Belah atau genapkan"
+        },
+        {
+          "type": "alat",
+          "nama": "belah",
+          "title": "Kursi yang bisa dibelah",
+          "caption": "<p>Cari cara membelah yang membuat hitungannya paling mudah.</p>",
+          "misi": [
+            {
+              "k": "puluh",
+              "t": "Hitung \\(7 \\times 13\\) dengan membelahnya di 10"
+            },
+            {
+              "k": "genap",
+              "t": "Hitung \\(6 \\times 19\\) lewat \\(6 \\times 20\\)"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Kursinya tetap sama"
+        },
+        {
+          "type": "text",
+          "html": "<p>Kursinya tidak bertambah dan tidak berkurang. Yang berubah hanya cara menghitungnya. Aturan ini juga berlaku untuk bilangan negatif:</p>\n\\[-2 \\times \\left(3 + (-3)\\right) = \\underbrace{-2 \\times 3}_{-6} + \\underbrace{-2 \\times (-3)}_{?} = 0\\]\n<p>Supaya jumlahnya 0, tanda tanya itu harus 6. Inilah alasan lain mengapa negatif kali negatif hasilnya positif.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Tiga sifat"
         },
         {
           "type": "callout",
           "variant": "rumus",
-          "title": "Sifat perkalian",
-          "html": "<p>Komutatif: \\(a \\times b = b \\times a\\). Asosiatif: \\((a \\times b) \\times c = a \\times (b \\times c)\\). Distributif: \\(a \\times (b + c) = a \\times b + a \\times c\\) dan \\(a \\times (b - c) = a \\times b - a \\times c\\). Pembagian tidak komutatif dan tidak asosiatif.</p>"
+          "title": "Sifat penjumlahan dan perkalian",
+          "html": "<ul><li><b>Komutatif</b> (boleh ditukar): \\(a + b = b + a\\) dan \\(a \\times b = b \\times a\\)</li><li><b>Asosiatif</b> (boleh dikelompokkan ulang): \\((a + b) + c = a + (b + c)\\) dan \\((a \\times b) \\times c = a \\times (b \\times c)\\)</li><li><b>Distributif</b> (boleh dibagikan): \\(a \\times (b + c) = a \\times b + a \\times c\\)</li></ul>"
         },
         {
           "type": "text",
-          "html": "<p>Contoh pemakaiannya:</p><ul><li>\\(25 \\times (-17) \\times 4 = (25 \\times 4) \\times (-17) = 100 \\times (-17) = -1.700\\)</li><li>\\(8 \\times 98 = 8 \\times (100 - 2) = 800 - 16 = 784\\)</li><li>\\((-6) \\times 37 + (-6) \\times 63 = (-6) \\times (37 + 63) = (-6) \\times 100 = -600\\)</li></ul>"
+          "html": "<p>Pengurangan dan pembagian tidak punya dua sifat pertama:</p>\n<table><thead><tr><th>Dicoba</th><th>Hasilnya</th></tr></thead><tbody><tr><td>Ditukar</td><td>\\(9 - 4 = 5\\), tetapi \\(4 - 9 = -5\\)</td></tr><tr><td>Dikelompokkan ulang</td><td>\\((9 - 4) - 3 = 2\\), tetapi \\(9 - (4 - 3) = 8\\)</td></tr></tbody></table>"
         },
         {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Hitung dengan cara cepat: \\((-4) \\times 13 \\times 25\\).</p>",
-          "steps": [
-            "Pakai sifat komutatif dan asosiatif untuk mengelompokkan \\((-4) \\times 25\\) lebih dahulu.",
-            "\\((-4) \\times 25 = -100\\).",
-            "\\(-100 \\times 13 = -1.300\\)."
-          ],
-          "answer": "−1.300"
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Dari melihat sampai bisa sendiri",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Cari pasangan yang bulat",
+              "question": "<p>Hitung \\(25 \\times 37 \\times 4\\).</p>",
+              "steps": [
+                "<p>Tukar urutannya: \\(25 \\times 4 \\times 37\\).</p>",
+                "<p>\\(25 \\times 4 = 100\\)</p>",
+                "<p>\\(100 \\times 37 = 3.700\\)</p>"
+              ]
+            },
+            {
+              "judul": "Kumpulkan yang sama",
+              "question": "<p>Hitung \\(48 \\times 17 + 48 \\times 83\\).</p>",
+              "steps": [
+                "<p>Bilangan 48 muncul dua kali. Kumpulkan: \\(48 \\times (17 + 83)\\).</p>",
+                "<p>\\(17 + 83 =\\) [[100]]</p>",
+                "<p>\\(48 \\times 100 =\\) [[4.800]]</p>"
+              ]
+            },
+            {
+              "judul": "Giliranmu",
+              "question": "<p>Hitung \\(1 - 2 + 3 - 4 + \\ldots + 39 - 40\\).</p>",
+              "jawab": "-20",
+              "keliru": [
+                {
+                  "jawab": "20",
+                  "html": "Setiap pasangan, misalnya \\(1 - 2\\), hasilnya \\(-1\\)."
+                },
+                {
+                  "jawab": "-40",
+                  "html": "Bilangannya 40, jadi pasangannya hanya 20."
+                },
+                {
+                  "jawab": "-1",
+                  "html": "Itu hasil satu pasangan. Ada berapa pasangan?"
+                }
+              ],
+              "bahas": "Kelompokkan berdua: \\((1 - 2) + (3 - 4) + \\ldots + (39 - 40) = 20 \\times (-1) = -20\\)."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Belum sampai ke semuanya"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Hanya satu yang dikali",
+              "salah": "\\(5 \\times (20 + 3) = 100 + 3\\)",
+              "benar": "\\(5 \\times (20 + 3) = 100 + 15\\)",
+              "html": "<p>Setiap baris punya 20 kursi dan 3 kursi. Keduanya dikali 5.</p>"
+            },
+            {
+              "judul": "Pengurangan dikelompokkan ulang",
+              "salah": "\\(20 - 8 - 5 = 20 - 3\\)",
+              "benar": "\\(20 - 8 - 5 = 20 - 13\\)",
+              "html": "<p>Diambil 8 lalu diambil 5 berarti diambil 13.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Pernyataan berikut yang benar adalah ....",
+          "question": "<p>Cari pasangan yang mudah dulu. Hasil \\(-35 + 78 + (-65)\\) adalah&nbsp;…</p>",
           "options": {
-            "A": "9 − 4 = 4 − 9",
-            "B": "12 : 4 = 4 : 12",
-            "C": "7 × (−3) = (−3) × 7",
-            "D": "(20 − 8) − 2 = 20 − (8 − 2)"
+            "A": "\\(22\\)",
+            "B": "\\(-178\\)",
+            "C": "\\(-22\\)",
+            "D": "\\(-48\\)"
           },
           "answer": "C",
-          "explanation": "Perkalian bersifat komutatif. Pengurangan dan pembagian tidak komutatif, dan pengurangan tidak asosiatif: (20 − 8) − 2 = 10, sedangkan 20 − (8 − 2) = 14."
+          "hint": "Jumlahkan \\(-35\\) dan \\(-65\\) dulu.",
+          "explanation": "\\(-35 + (-65) = -100\\), lalu \\(-100 + 78 = -22\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Bentuk mana yang hasilnya sama dengan \\(7 \\times 98\\)?</p>",
+          "options": {
+            "A": "\\(7 \\times 100 - 7 \\times 2\\)",
+            "B": "\\(7 \\times 100 - 2\\)",
+            "C": "\\(7 \\times 90 + 8\\)",
+            "D": "\\(7 \\times 100 + 7 \\times 2\\)"
+          },
+          "answer": "A",
+          "hint": "98 kurang berapa dari 100? Itu terjadi di setiap barisnya.",
+          "explanation": "\\(98 = 100 - 2\\), jadi \\(7 \\times 98 = 7 \\times 100 - 7 \\times 2 = 686\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Kalau \\(12 \\times 45 - 12 \\times 5 = 12 \\times n\\), nilai \\(n\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "50",
+            "B": "9",
+            "C": "480",
+            "D": "40"
+          },
+          "answer": "D",
+          "hint": "Bilangan 12 muncul di kedua suku. Kumpulkan yang lain.",
+          "explanation": "\\(12 \\times (45 - 5) = 12 \\times 40\\), jadi \\(n = 40\\)."
         }
       ]
     },
     {
       "id": "operasi-hitung-campuran",
-      "title": "Operasi Hitung Campuran dan Urutan Operasi (PEMDAS / KABATAKU)",
-      "kind": "artikel",
-      "duration": "6 menit",
+      "title": "Urutan Operasi dan Pangkat",
+      "kind": "simulasi",
+      "duration": "11 menit",
+      "ringkas": "Satu hitungan harus punya satu jawaban. Karena itu semua orang memakai urutan yang sama.",
+      "pola": "matematika",
+      "sampul": "gambar/buku-pensil.webp",
+      "skrip": "bulat",
+      "soal": [
+        [
+          8,
+          14
+        ]
+      ],
       "blocks": [
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Dua Kalkulator, Dua Jawaban",
-          "html": "<p>Ketik 2 + 3 × 4 di kalkulator ilmiah atau kalkulator ponsel, hasilnya 14. Di sebagian kalkulator sederhana, hasilnya 20, karena kalkulator itu menghitung urut dari kiri: \\((2 + 3) \\times 4\\). Agar semua orang mendapat jawaban yang sama, matematika memakai satu kesepakatan urutan operasi.</p>"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Satu buku dan tiga pensil"
+        },
+        {
+          "type": "image",
+          "src": "gambar/buku-pensil.webp",
+          "alt": "Buku tulis berlabel Rp5.000 dan tiga pensil berlabel Rp2.000",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
         },
         {
           "type": "text",
-          "html": "<p>Jika satu soal memuat beberapa operasi, urutan pengerjaan menentukan hasilnya. Kerjakan dulu yang ada di dalam kurung, lalu perkalian dan pembagian, terakhir penjumlahan dan pengurangan. Urutan ini sering diingat dengan singkatan KaBaTaKu (kali, bagi, tambah, kurang) atau PEMDAS di buku berbahasa Inggris.</p><p>Perkalian dan pembagian setara, jadi dikerjakan dari kiri ke kanan. Contohnya \\(12 : 2 \\times 3 = 6 \\times 3 = 18\\), bukan \\(12 : 6 = 2\\). Hal yang sama berlaku untuk penjumlahan dan pengurangan: \\(10 - 4 + 3 = 9\\), bukan 3.</p>"
+          "html": "<p>Harga buku Rp5.000. Harga satu pensil Rp2.000. Kamu membeli 1 buku dan 3 pensil. Dalam ribuan rupiah, hitungannya \\(5 + 3 \\times 2\\).</p>"
+        },
+        {
+          "type": "tebak",
+          "id": "bayar",
+          "question": "<p>Berapa ribu rupiah yang kamu bayar?</p>",
+          "options": [
+            "10",
+            "11",
+            "16"
+          ],
+          "benar": 1,
+          "terbukti": "Harga ketiga pensil dihitung dulu, \\(3 \\times 2 = 6\\), lalu ditambah 5.",
+          "meleset": "Bukunya hanya satu, 5 ribu. Tiga pensil harganya 6 ribu."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Mana yang dikerjakan dulu?"
+        },
+        {
+          "type": "alat",
+          "nama": "urut",
+          "title": "Enam hitungan",
+          "caption": "<p>Ketuk operasi yang harus dikerjakan lebih dulu, satu per satu sampai selesai.</p>",
+          "misi": [
+            {
+              "k": "tiga",
+              "t": "Selesaikan hitungan 1 sampai 3"
+            },
+            {
+              "k": "semua",
+              "t": "Selesaikan keenam hitungan"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Kali itu penjumlahan yang disingkat"
+        },
+        {
+          "type": "text",
+          "html": "\\[5 + 3 \\times 2 = 5 + \\underbrace{2 + 2 + 2}_{\\text{tiga pensil}} = 11\\]\n<p>Kalau 5 dan 3 dijumlahkan dulu, kamu membayar 8 pensil. Tanda kurung dipakai saat penjumlahannya memang harus lebih dulu.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Empat tingkat"
         },
         {
           "type": "callout",
           "variant": "rumus",
-          "title": "Urutan operasi hitung",
-          "html": "<ol><li>Kerjakan yang ada di dalam <b>kurung</b> lebih dahulu.</li><li>Lalu <b>perkalian dan pembagian</b>, dari kiri ke kanan.</li><li>Terakhir <b>penjumlahan dan pengurangan</b>, dari kiri ke kanan.</li></ol><p>Perkalian bersifat komutatif dan asosiatif, serta distributif terhadap penjumlahan: \\(a \\times (b + c) = a \\times b + a \\times c\\). Pembagian tidak komutatif.</p>"
+          "title": "Urutan operasi",
+          "html": "<ol><li>Yang di dalam <b>kurung</b>, juga yang di antara tanda nilai mutlak \\(|\\ldots|\\)</li><li><b>Pangkat</b></li><li><b>Kali dan bagi</b>, dari kiri ke kanan</li><li><b>Tambah dan kurang</b>, dari kiri ke kanan</li></ol>"
         },
         {
-          "type": "callout",
-          "variant": "awas",
-          "title": "Kesalahan yang sering terjadi",
-          "html": "<ul><li>Mengira −8 lebih besar daripada −3 karena angka 8 lebih besar.</li><li>Menghitung 5 − (−2) = 3. Yang benar 5 + 2 = 7.</li><li>Mengerjakan operasi dari kiri ke kanan tanpa mendahulukan × dan :.</li><li>Tertukar memakai FPB dan KPK.</li></ul>"
+          "type": "text",
+          "html": "<p>Pangkat hanya berlaku untuk yang ditempelinya. Karena itu, kurungnya menentukan:</p>\n<table><thead><tr><th>Bentuk</th><th>Artinya</th><th>Hasil</th></tr></thead><tbody><tr><td>\\((-4)^2\\)</td><td>\\(-4 \\times (-4)\\)</td><td>\\(16\\)</td></tr><tr><td>\\(-4^2\\)</td><td>\\(-(4 \\times 4)\\)</td><td>\\(-16\\)</td></tr><tr><td>\\((-2)^5\\)</td><td>lima faktor \\(-2\\)</td><td>\\(-32\\)</td></tr></tbody></table>"
         },
         {
-          "type": "example",
-          "title": "Contoh soal 1",
-          "question": "<p>Tentukan hasil dari operasi hitung campuran berikut dengan menerapkan hierarki operasi yang benar: \\(-15 + 24 : (-4) \\times 3 - (-18)\\)!</p>",
-          "steps": [
-            "Identifikasi urutan operasi (KABATAKU/PEMDAS): Dahulukan pembagian dan perkalian dari kiri ke kanan sebelum penjumlahan dan pengurangan.",
-            "Hitung operasi pembagian terlebih dahulu: 24 : (-4) = -6.",
-            "Lakukan operasi perkalian: (-6) × 3 = -18.",
-            "Substitusikan ke operasi penjumlahan dan pengurangan: -15 + (-18) - (-18).",
-            "Hitung dari kiri ke kanan: -15 + (-18) = -33; kemudian -33 - (-18) = -33 + 18 = -15."
-          ],
-          "answer": "Hasil akhir perhitungan adalah -15."
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Dari melihat sampai bisa sendiri",
+          "utama": true
         },
         {
-          "type": "example",
-          "title": "Contoh soal 2",
-          "question": "<p>Hitung 20 − 6 × (−4) + 18 : (−3).</p>",
-          "steps": [
-            "Perkalian dan pembagian dahulu: 6 × (−4) = −24 dan 18 : (−3) = −6.",
-            "20 − (−24) + (−6) = 20 + 24 − 6 = 38."
-          ],
-          "answer": "38"
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Kurung, kali, dan bagi",
+              "question": "<p>Hitung \\(-6 + 5 \\times (2 - 9) : (-7)\\).</p>",
+              "steps": [
+                "<p>Kurung dulu: \\(2 - 9 = -7\\), menjadi \\(-6 + 5 \\times (-7) : (-7)\\).</p>",
+                "<p>Kali dan bagi dari kiri: \\(5 \\times (-7) = -35\\), lalu \\(-35 : (-7) = 5\\).</p>",
+                "<p>Terakhir tambah: \\(-6 + 5 = -1\\).</p>"
+              ]
+            },
+            {
+              "judul": "Nilai mutlak dan pangkat",
+              "question": "<p>Hitung \\(|3 - 11| - (-2)^4 : 8\\).</p>",
+              "steps": [
+                "<p>Nilai mutlaknya: \\(|3 - 11| = \\lvert -8 \\rvert =\\) [[8]]</p>",
+                "<p>Pangkatnya: \\((-2)^4 =\\) [[16]]</p>",
+                "<p>Baginya: \\(16 : 8 =\\) [[2]]</p>",
+                "<p>Kurangnya: \\(8 - 2 =\\) [[6]]</p>"
+              ]
+            },
+            {
+              "judul": "Giliranmu",
+              "question": "<p>Lomba 25 soal: benar diberi 3, salah diberi \\(-2\\), tidak dijawab 0. Fira menjawab 16 soal dengan benar dan 5 soal salah. Berapa skornya?</p>",
+              "jawab": "38",
+              "keliru": [
+                {
+                  "jawab": "48",
+                  "html": "Soal yang salah belum dihitung."
+                },
+                {
+                  "jawab": "58",
+                  "html": "Soal yang salah mengurangi skor."
+                },
+                {
+                  "jawab": "30",
+                  "html": "Yang salah hanya 5. Yang tidak dijawab nilainya 0."
+                }
+              ],
+              "bahas": "\\(16 \\times 3 + 5 \\times (-2) + 4 \\times 0 = 48 - 10 = 38\\)"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Terburu-buru dari kiri"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Kurang didahulukan dari kali",
+              "salah": "\\(30 - 6 \\times 2 = 48\\)",
+              "benar": "\\(30 - 6 \\times 2 = 30 - 12 = 18\\)",
+              "html": "<p>Kali lebih dulu. Hasil 48 muncul kalau 30 dikurangi 6 dulu.</p>"
+            },
+            {
+              "judul": "Kali dikira selalu lebih dulu dari bagi",
+              "salah": "\\(40 : 5 \\times 2 = 4\\)",
+              "benar": "\\(40 : 5 \\times 2 = 8 \\times 2 = 16\\)",
+              "html": "<p>Kali dan bagi setingkat, jadi kerjakan yang paling kiri dulu.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Hasil dari (−48) : 6 × (−2) adalah ....",
+          "question": "<p>Hasil \\(18 - 6 : (-2) \\times 5\\) adalah&nbsp;…</p>",
           "options": {
-            "A": "4",
-            "B": "−4",
-            "C": "16",
-            "D": "−16"
+            "A": "3",
+            "B": "33",
+            "C": "\\(-30\\)",
+            "D": "105"
           },
-          "answer": "C",
-          "hint": "Perkalian dan pembagian dikerjakan dari kiri ke kanan.",
-          "explanation": "(−48) : 6 = −8, lalu (−8) × (−2) = 16."
+          "answer": "B",
+          "hint": "Kerjakan bagi, lalu kali, lalu kurang.",
+          "explanation": "\\(6 : (-2) = -3\\), lalu \\(-3 \\times 5 = -15\\). Jadi \\(18 - (-15) = 33\\)."
         },
         {
           "type": "check",
-          "question": "Hasil dari \\(5 - 3 \\times (-4)\\) adalah ....",
+          "question": "<p>Bentuk mana yang hasilnya paling besar?</p>",
           "options": {
-            "A": "−8",
-            "B": "8",
-            "C": "17",
-            "D": "−7"
+            "A": "\\(-2^4\\)",
+            "B": "\\((-2)^3\\)",
+            "C": "\\((-2)^4\\)",
+            "D": "\\(-(-2)^2\\)"
           },
           "answer": "C",
-          "explanation": "Perkalian dahulu: 3 × (−4) = −12. Lalu 5 − (−12) = 5 + 12 = 17."
+          "hint": "Lihat apa yang dipangkatkan, lalu hitung banyaknya faktor negatif.",
+          "explanation": "Hasilnya berturut-turut \\(-16\\), \\(-8\\), \\(16\\), dan \\(-4\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Benar diberi 3 dan salah diberi \\(-1\\). Bimo menjawab 20 soal dan skornya 48. Berapa soal yang ia jawab dengan benar?</p>",
+          "options": {
+            "A": "17",
+            "B": "16",
+            "C": "12",
+            "D": "3"
+          },
+          "answer": "A",
+          "hint": "Kalau semuanya benar, skornya 60. Satu jawaban salah menurunkannya 4.",
+          "explanation": "Skornya 12 lebih rendah dari 60, jadi yang salah \\(12 : 4 = 3\\) soal dan yang benar 17. Periksa: \\(17 \\times 3 - 3 = 48\\)."
         }
       ]
     },
     {
       "id": "faktor-kelipatan-prima",
-      "title": "Faktor, Kelipatan, Bilangan Prima, dan Faktorisasi Prima",
+      "title": "Faktor dan Bilangan Prima",
       "kind": "simulasi",
-      "duration": "7 menit",
+      "duration": "14 menit",
+      "ringkas": "Pot sebanyak 24 bisa disusun dengan banyak cara. Pot sebanyak 23 hanya punya satu.",
+      "pola": "matematika",
+      "sampul": "gambar/pot-pecah.webp",
+      "skrip": "faktor",
+      "soal": [
+        [
+          5
+        ]
+      ],
       "blocks": [
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Menyusun Kursi dan Mengunci Data",
-          "html": "<p>Panitia ingin menyusun 24 kursi dalam baris yang sama panjang. Pilihannya 1 × 24, 2 × 12, 3 × 8, atau 4 × 6: semuanya pasangan faktor 24. Bilangan prima juga bekerja di balik layar internet, karena banyak sistem pengaman data memakai hasil kali dua bilangan prima yang sangat besar, yang sulit diuraikan kembali menjadi faktornya.</p>"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Satu pot pecah"
+        },
+        {
+          "type": "image",
+          "src": "gambar/pot-pecah.webp",
+          "alt": "Pot tanaman berjajar rapi di halaman. Satu pot di barisan depan pecah",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
         },
         {
           "type": "text",
-          "html": "<p><b>Faktor</b> suatu bilangan adalah bilangan yang membagi habis bilangan itu. Faktor positif dari 12 adalah 1, 2, 3, 4, 6, dan 12. Pasangan faktor 12 adalah (1, 12), (2, 6), (3, 4), dan juga pasangan negatifnya (−1, −12), (−2, −6), (−3, −4), karena (−3) × (−4) = 12.</p>\n<p><b>Bilangan prima</b> adalah bilangan asli lebih dari 1 yang faktornya hanya 1 dan bilangan itu sendiri: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, …</p>"
+          "html": "<p>Tadinya ada 24 pot, 4 baris berisi 6. Satu pot pecah, jadi tinggal 23.</p>"
+        },
+        {
+          "type": "tebak",
+          "id": "susun",
+          "question": "<p>Bisakah 23 pot disusun menjadi beberapa baris yang sama panjang?</p>",
+          "options": [
+            "Bisa, 3 baris",
+            "Bisa, 4 baris",
+            "Tidak bisa, kecuali satu baris panjang"
+          ],
+          "benar": 2,
+          "terbukti": "Hanya 1 dan 23 yang membagi habis 23. Bilangan seperti ini disebut bilangan prima.",
+          "meleset": "Kalau 23 dibagi 3 sisanya 2, dan kalau dibagi 4 sisanya 3. Selalu ada pot yang tidak kebagian baris."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Susun potnya"
+        },
+        {
+          "type": "alat",
+          "nama": "susun",
+          "title": "Pot yang berbaris",
+          "caption": "<p>Atur banyak pot dan banyak barisnya. Cari yang tidak bersisa.</p>",
+          "misi": [
+            {
+              "k": "semua",
+              "t": "Temukan semua susunan 24 pot"
+            },
+            {
+              "k": "prima",
+              "t": "Temukan bilangan antara 24 dan 30 yang hanya punya satu susunan"
+            },
+            {
+              "k": "persegi",
+              "t": "Susun lebih dari 20 pot menjadi persegi"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Faktor datang berpasangan"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 166\" role=\"img\" aria-label=\"Delapan faktor 24 berpasangan: 1 dengan 24, 2 dengan 12, 3 dengan 8, dan 4 dengan 6\"><path d=\"M26 126C26 -17 334 -17 334 126\" fill=\"none\" stroke=\"var(--w-r)\" stroke-width=\"3\"/><path d=\"M70 126C70 16 290 16 290 126\" fill=\"none\" stroke=\"var(--w-d)\" stroke-width=\"3\"/><path d=\"M114 126C114 49 246 49 246 126\" fill=\"none\" stroke=\"var(--w-s)\" stroke-width=\"3\"/><path d=\"M158 126C158 82 202 82 202 126\" fill=\"none\" stroke=\"var(--w-j)\" stroke-width=\"3\"/><circle cx=\"26\" cy=\"142\" r=\"17\" fill=\"var(--w-r)\" fill-opacity=\".18\" stroke=\"var(--w-r)\" stroke-width=\"2\"/><text x=\"26\" y=\"148\" font-size=\"16\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--ink)\">1</text><circle cx=\"70\" cy=\"142\" r=\"17\" fill=\"var(--w-d)\" fill-opacity=\".18\" stroke=\"var(--w-d)\" stroke-width=\"2\"/><text x=\"70\" y=\"148\" font-size=\"16\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--ink)\">2</text><circle cx=\"114\" cy=\"142\" r=\"17\" fill=\"var(--w-s)\" fill-opacity=\".18\" stroke=\"var(--w-s)\" stroke-width=\"2\"/><text x=\"114\" y=\"148\" font-size=\"16\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--ink)\">3</text><circle cx=\"158\" cy=\"142\" r=\"17\" fill=\"var(--w-j)\" fill-opacity=\".18\" stroke=\"var(--w-j)\" stroke-width=\"2\"/><text x=\"158\" y=\"148\" font-size=\"16\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--ink)\">4</text><circle cx=\"202\" cy=\"142\" r=\"17\" fill=\"var(--w-j)\" fill-opacity=\".18\" stroke=\"var(--w-j)\" stroke-width=\"2\"/><text x=\"202\" y=\"148\" font-size=\"16\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--ink)\">6</text><circle cx=\"246\" cy=\"142\" r=\"17\" fill=\"var(--w-s)\" fill-opacity=\".18\" stroke=\"var(--w-s)\" stroke-width=\"2\"/><text x=\"246\" y=\"148\" font-size=\"16\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--ink)\">8</text><circle cx=\"290\" cy=\"142\" r=\"17\" fill=\"var(--w-d)\" fill-opacity=\".18\" stroke=\"var(--w-d)\" stroke-width=\"2\"/><text x=\"290\" y=\"148\" font-size=\"16\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--ink)\">12</text><circle cx=\"334\" cy=\"142\" r=\"17\" fill=\"var(--w-r)\" fill-opacity=\".18\" stroke=\"var(--w-r)\" stroke-width=\"2\"/><text x=\"334\" y=\"148\" font-size=\"16\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--ink)\">24</text></svg>",
+          "caption": "Setiap lengkungan menghubungkan dua faktor yang hasil kalinya 24."
         },
         {
           "type": "text",
-          "html": "<p><b>Kelipatan</b> sebuah bilangan adalah hasil kali bilangan itu dengan 1, 2, 3, dan seterusnya. Kelipatan 6 adalah 6, 12, 18, 24, 30, …. Jadi 18 adalah kelipatan 6, dan 6 adalah faktor 18: kedua istilah ini menggambarkan hubungan yang sama dari arah yang berlawanan.</p>"
+          "html": "<p>Setelah 4 dan 6 tidak ada pasangan baru. Jadi untuk mencari semua faktor, cukup mencoba dari 1 sampai pasangannya bertemu di tengah.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Uraikan sampai prima"
         },
         {
           "type": "callout",
           "variant": "definisi",
-          "title": "Definisi Konseptual: Faktor, Kelipatan, dan Bilangan Prima",
-          "html": "<p><b>Faktor</b> dari \\(n\\): bilangan yang membagi habis \\(n\\). <b>Kelipatan</b> dari \\(n\\): hasil kali \\(n\\) dengan bilangan asli. <b>Bilangan prima</b>: bilangan asli lebih dari 1 yang faktornya tepat dua, yaitu 1 dan bilangan itu sendiri. Bilangan 1 bukan bilangan prima.</p>"
+          "title": "Faktor, kelipatan, dan prima",
+          "html": "<ul><li><b>Faktor</b> 12 membagi habis 12: 1, 2, 3, 4, 6, 12.</li><li><b>Kelipatan</b> 12 habis dibagi 12: 12, 24, 36,&nbsp;…</li><li><b>Bilangan prima</b> punya tepat dua faktor, yaitu 1 dan dirinya sendiri: 2, 3, 5, 7, 11, 13,&nbsp;…</li></ul>"
         },
         {
           "type": "text",
-          "html": "<p>Cara mencarinya adalah dengan <b>pohon faktor</b>: pecah bilangan menjadi dua faktor, lalu pecah lagi setiap faktor yang belum prima sampai semua ujungnya prima. Mulailah dari pembagi prima terkecil: 2, lalu 3, 5, 7, dan seterusnya.</p>"
+          "html": "<p>Setiap bilangan bulat yang lebih dari 1 dan bukan prima bisa ditulis sebagai perkalian bilangan prima. Bentuk itu disebut <b>faktorisasi prima</b>.</p>"
         },
         {
-          "type": "sim",
-          "src": "sim/pohon-faktor.html",
+          "type": "alat",
+          "nama": "pohon",
           "title": "Pohon faktor",
-          "height": 470,
-          "caption": "Masukkan sebuah bilangan, lalu klik bilangan abu-abu untuk memecahnya. Pecah 60 dengan 6 × 10, lalu ulangi dengan 4 × 15. Apakah faktorisasi primanya sama?"
+          "caption": "<p>Bagi bilangannya dengan bilangan prima sampai semua ujungnya hijau.</p>",
+          "misi": [
+            {
+              "k": "tamat",
+              "t": "Uraikan satu bilangan sampai semuanya prima"
+            },
+            {
+              "k": "beda",
+              "t": "Uraikan lagi dengan urutan pembagi yang berbeda"
+            }
+          ]
         },
         {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Tentukan faktorisasi prima dari 126.</p>",
-          "steps": [
-            "126 genap, jadi 126 = 2 × 63.",
-            "63 = 3 × 21 dan 21 = 3 × 7.",
-            "Semua ujung sudah prima: 126 = 2 × 3 × 3 × 7 = 2 × 3² × 7."
-          ],
-          "answer": "2 × 3² × 7"
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Dari melihat sampai bisa sendiri",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Faktorisasi prima",
+              "question": "<p>Tulis faktorisasi prima dari 140.</p>",
+              "steps": [
+                "<p>Bagi 2 selama masih bisa: \\(140 : 2 = 70\\), lalu \\(70 : 2 = 35\\).</p>",
+                "<p>Lanjut dengan 5: \\(35 : 5 = 7\\). Bilangan 7 sudah prima.</p>",
+                "<p>\\(140 = 2^2 \\times 5 \\times 7\\)</p>"
+              ]
+            },
+            {
+              "judul": "Prima atau bukan?",
+              "question": "<p>Apakah 91 dan 97 bilangan prima?</p>",
+              "steps": [
+                "<p>Coba bilangan prima dari yang terkecil: 2, 3, dan 5 tidak membagi habis keduanya.</p>",
+                "<p>\\(91 : 7 =\\) [[13]], jadi 91 bukan prima.</p>",
+                "<p>\\(97 : 7\\) bersisa [[6]]. Berikutnya 11, tetapi \\(11 \\times 11 =\\) [[121]] sudah lebih dari 97.</p>",
+                "<p>Jadi tidak perlu mencoba lagi: 97 prima.</p>"
+              ]
+            },
+            {
+              "judul": "Giliranmu",
+              "question": "<p>Hasil kali dua bilangan bulat \\(-30\\) dan jumlahnya 7. Berapa bilangan yang lebih besar?</p>",
+              "jawab": "10",
+              "keliru": [
+                {
+                  "jawab": "-3",
+                  "html": "Itu bilangan yang lebih kecil."
+                },
+                {
+                  "jawab": "15",
+                  "html": "\\(15 \\times (-2) = -30\\), tetapi jumlahnya 13."
+                },
+                {
+                  "jawab": "6",
+                  "html": "\\(6 \\times (-5) = -30\\), tetapi jumlahnya 1."
+                }
+              ],
+              "bahas": "Pasangan faktor 30 adalah 1 dan 30, 2 dan 15, 3 dan 10, serta 5 dan 6. Tandanya berbeda, dan yang selisihnya 7 adalah 3 dan 10. Jadi \\(10 + (-3) = 7\\)."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Satu dan sembilan"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Satu dikira prima",
+              "salah": "1 bilangan prima",
+              "benar": "1 bukan bilangan prima",
+              "html": "<p>Faktor 1 hanya satu, sedangkan bilangan prima punya tepat dua faktor.</p>"
+            },
+            {
+              "judul": "Belum selesai diuraikan",
+              "salah": "Faktorisasi prima dari 90 adalah \\(2 \\times 5 \\times 9\\)",
+              "benar": "Faktorisasi prima dari 90 adalah \\(2 \\times 3^2 \\times 5\\)",
+              "html": "<p>Bilangan 9 masih bisa dibagi 3.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Faktorisasi prima dari 180 adalah ....",
+          "question": "<p>Faktorisasi prima dari 156 adalah \\(2^2 \\times 3 \\times 13\\). Bilangan mana yang <b>bukan</b> faktor 156?</p>",
           "options": {
-            "A": "2 × 3 × 5",
-            "B": "2² × 45",
-            "C": "4 × 9 × 5",
-            "D": "2² × 3² × 5"
+            "A": "12",
+            "B": "26",
+            "C": "39",
+            "D": "9"
           },
           "answer": "D",
-          "hint": "Semua faktornya harus bilangan prima. Apakah 45, 4, dan 9 prima?",
-          "explanation": "180 = 2 × 90 = 2 × 2 × 45 = 2 × 2 × 3 × 3 × 5 = 2² × 3² × 5."
+          "hint": "Bisakah bilangan itu dibuat dari bola 2, 2, 3, dan 13?",
+          "explanation": "\\(12 = 2^2 \\times 3\\), \\(26 = 2 \\times 13\\), dan \\(39 = 3 \\times 13\\) bisa dibuat. Untuk \\(9 = 3^2\\) perlu dua faktor 3, padahal hanya ada satu."
         },
         {
           "type": "check",
-          "question": "Banyak faktor positif dari 36 adalah ....",
+          "question": "<p>Berapa banyak faktor positif dari 45?</p>",
           "options": {
-            "A": "6",
-            "B": "8",
-            "C": "9",
-            "D": "12"
+            "A": "5",
+            "B": "6",
+            "C": "4",
+            "D": "3"
+          },
+          "answer": "B",
+          "hint": "Tulis pasangannya mulai dari \\(1 \\times 45\\).",
+          "explanation": "\\(1 \\times 45\\), \\(3 \\times 15\\), dan \\(5 \\times 9\\). Faktornya 1, 3, 5, 9, 15, dan 45."
+        },
+        {
+          "type": "check",
+          "question": "<p>Manakah bilangan prima?</p>",
+          "options": {
+            "A": "51",
+            "B": "57",
+            "C": "53",
+            "D": "49"
           },
           "answer": "C",
-          "hint": "Daftar pasangan faktornya: 1 × 36, 2 × 18, … Hati-hati dengan 6 × 6.",
-          "explanation": "Faktor 36: 1, 2, 3, 4, 6, 9, 12, 18, 36. Ada 9 faktor, karena 6 × 6 hanya menyumbang satu faktor."
+          "hint": "Coba bagi masing-masing dengan 3 dan 7.",
+          "explanation": "\\(51 = 3 \\times 17\\), \\(57 = 3 \\times 19\\), dan \\(49 = 7 \\times 7\\). Bilangan 53 tidak habis dibagi 2, 3, 5, atau 7, dan \\(11 \\times 11\\) sudah lebih dari 53."
         }
       ]
     },
     {
       "id": "fpb-dan-kpk",
-      "title": "FPB dan KPK: Konsep, Metode Faktorisasi, dan Algoritma Pembagian",
+      "title": "FPB dan KPK",
       "kind": "simulasi",
-      "duration": "9 menit",
+      "duration": "14 menit",
+      "ringkas": "FPB adalah pembagi terbesar yang dimiliki bersama. KPK adalah kelipatan pertama tempat mereka bertemu.",
+      "pola": "matematika",
+      "sampul": "gambar/teras.webp",
+      "skrip": "faktor",
+      "soal": [
+        [
+          15
+        ]
+      ],
       "blocks": [
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Kapan Bus Berangkat Bersama Lagi?",
-          "html": "<p>Di sebuah terminal, bus jurusan A berangkat setiap 15 menit dan bus jurusan B setiap 20 menit. Jika keduanya berangkat bersamaan pukul 07.00, keduanya berangkat bersama lagi setelah KPK(15, 20) = 60 menit, yaitu pukul 08.00. Petugas yang membagi bantuan ke paket yang isinya sama memakai pasangannya, FPB.</p>"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Ubin terbesar yang pas"
+        },
+        {
+          "type": "image",
+          "src": "gambar/teras.webp",
+          "alt": "Tukang mengukur lantai teras. Di sampingnya ada tiga ubin persegi: biru kecil, jingga sedang, dan hijau besar",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
         },
         {
           "type": "text",
-          "html": "<p>Anita membeli 16 jeruk dan 24 apel untuk dibagikan kepada kerabat yang sedang sakit. Setiap orang harus mendapat jumlah jeruk yang sama dan jumlah apel yang sama. Paling banyak berapa orang yang bisa diberi? Jawabannya adalah <b>faktor persekutuan terbesar</b> (FPB) dari 16 dan 24.</p>"
+          "html": "<p>Teras 300&nbsp;cm kali 180&nbsp;cm akan ditutup ubin persegi yang sama besar. Tidak boleh ada ubin yang dipotong. Ubin biru 30&nbsp;cm, jingga 60&nbsp;cm, dan hijau 90&nbsp;cm.</p>"
         },
         {
-          "type": "callout",
-          "variant": "info",
-          "title": "Pengertian",
-          "html": "<ul><li><b>FPB</b>: faktor terbesar yang dimiliki bersama oleh dua bilangan atau lebih.</li><li><b>KPK</b>: kelipatan terkecil yang dimiliki bersama (selain 0).</li></ul><p>Faktor 16: 1, 2, 4, <b>8</b>, 16. Faktor 24: 1, 2, 3, 4, 6, <b>8</b>, 12, 24. Jadi FPB(16, 24) = 8.<br>Kelipatan 6: 6, 12, 18, 24, <b>30</b>, … Kelipatan 10: 10, 20, <b>30</b>, … Jadi KPK(6, 10) = 30.</p>"
-        },
-        {
-          "type": "sim",
-          "src": "sim/fpb-kpk.html",
-          "title": "FPB dan KPK dengan diagram Venn",
-          "height": 470,
-          "caption": "Ubah kedua bilangan. Perhatikan isi irisan. Apa yang terjadi pada FPB jika irisannya kosong? Periksa juga bahwa FPB × KPK selalu sama dengan hasil kali kedua bilangan."
-        },
-        {
-          "type": "text",
-          "html": "<p>Untuk bilangan yang besar, daftar faktor menjadi panjang. Lebih cepat memakai <b>faktorisasi prima</b>. FPB adalah hasil kali faktor prima yang dimiliki bersama, masing-masing dengan pangkat terkecil. KPK adalah hasil kali semua faktor prima yang muncul, masing-masing dengan pangkat terbesar.</p><p>Contohnya, \\(16 = 2^4\\) dan \\(24 = 2^3 \\times 3\\). Faktor prima bersama hanya 2, dengan pangkat terkecil 3, jadi FPB = \\(2^3 = 8\\). Semua faktor primanya 2 dan 3, dengan pangkat terbesar \\(2^4\\) dan \\(3^1\\), jadi KPK = \\(2^4 \\times 3 = 48\\).</p><p>Cara ketiga adalah <b>algoritma pembagian</b> (algoritma Euclid): bagi bilangan besar dengan bilangan kecil, lalu bagi pembaginya dengan sisanya, sampai sisanya 0. Pembagi terakhir adalah FPB. Untuk 24 dan 16: \\(24 = 1 \\times 16 + 8\\), lalu \\(16 = 2 \\times 8 + 0\\). Sisanya nol, jadi FPB(24, 16) = 8.</p>"
-        },
-        {
-          "type": "callout",
-          "variant": "sejarah",
-          "title": "Kilas Balik Sejarah: Algoritma Euclid",
-          "html": "<p>Sekitar 300 SM, matematikawan Yunani Euclid menulis <i>Elements</i>. Di Buku VII ia menjelaskan cara mencari ukuran persekutuan terbesar dua bilangan dengan pengurangan atau pembagian berulang. Cara ini kini disebut algoritma Euclid dan termasuk algoritma tertua yang masih dipakai, termasuk di dalam komputer.</p><p class=\"sumber\"><small>Sumber: <a href=\"https://en.wikipedia.org/wiki/Euclidean_algorithm\">Euclidean algorithm, Wikipedia</a></small></p>"
-        },
-        {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Tentukan FPB dan KPK dari 36 dan 60 dengan faktorisasi prima.</p>",
-          "steps": [
-            "\\(36 = 2^2 \\times 3^2\\) dan \\(60 = 2^2 \\times 3 \\times 5\\).",
-            "FPB: faktor prima bersama 2 dan 3 dengan pangkat terkecil, \\(2^2 \\times 3 = 12\\).",
-            "KPK: semua faktor prima dengan pangkat terbesar, \\(2^2 \\times 3^2 \\times 5 = 180\\)."
+          "type": "tebak",
+          "id": "ubin",
+          "question": "<p>Ubin mana yang paling besar tetapi tetap pas?</p>",
+          "options": [
+            "Biru, 30&nbsp;cm",
+            "Jingga, 60&nbsp;cm",
+            "Hijau, 90&nbsp;cm"
           ],
-          "answer": "FPB = 12, KPK = 180"
+          "benar": 1,
+          "terbukti": "60 membagi habis 300 dan juga 180. Ubin 90&nbsp;cm tidak pas di sisi 300&nbsp;cm.",
+          "meleset": "Sisi ubin harus membagi habis 300 dan juga 180. Periksa ketiganya di alat berikut."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Coba semua ukurannya"
+        },
+        {
+          "type": "alat",
+          "nama": "ubin",
+          "title": "Menutup teras",
+          "caption": "<p>Geser ukuran ubinnya. Perhatikan sisi mana yang masih bersisa.</p>",
+          "misi": [
+            {
+              "k": "tiga",
+              "t": "Temukan tiga ukuran ubin yang pas"
+            },
+            {
+              "k": "besar",
+              "t": "Temukan ubin terbesar yang pas"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Yang sama dan yang semua"
+        },
+        {
+          "type": "alat",
+          "nama": "irisan",
+          "title": "Faktor primanya dikumpulkan",
+          "caption": "<p>Ketuk faktor yang ada di kedua sisi supaya pindah ke tengah.</p>",
+          "misi": [
+            {
+              "k": "satu",
+              "t": "Temukan FPB dari 20 dan 30"
+            },
+            {
+              "k": "kosong",
+              "t": "Temukan pasangan yang bagian tengahnya kosong"
+            },
+            {
+              "k": "semua",
+              "t": "Selesaikan ketiga pasangan"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Bagian tengah membagi habis keduanya, jadi hasil kalinya FPB. Semua bola yang tersisa cukup untuk membentuk kedua bilangan, jadi hasil kalinya KPK.</p>"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 110\" role=\"img\" aria-label=\"Tiga balok sepanjang 6 dan dua balok sepanjang 9 sama-sama berakhir di 18\"><rect x=\"55.0\" y=\"15\" width=\"34.0\" height=\"25\" rx=\"8\" fill=\"var(--surface)\" stroke=\"var(--w-d)\" stroke-width=\"1.6\"/><text x=\"72\" y=\"33\" font-size=\"16\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--w-d)\">6</text><rect x=\"163.0\" y=\"15\" width=\"34.0\" height=\"25\" rx=\"8\" fill=\"var(--surface)\" stroke=\"var(--w-d)\" stroke-width=\"1.6\"/><text x=\"180\" y=\"33\" font-size=\"16\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--w-d)\">6</text><rect x=\"271.0\" y=\"15\" width=\"34.0\" height=\"25\" rx=\"8\" fill=\"var(--surface)\" stroke=\"var(--w-d)\" stroke-width=\"1.6\"/><text x=\"288\" y=\"33\" font-size=\"16\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--w-d)\">6</text><rect x=\"82.0\" y=\"70\" width=\"34.0\" height=\"25\" rx=\"8\" fill=\"var(--surface)\" stroke=\"var(--w-s)\" stroke-width=\"1.6\"/><text x=\"99\" y=\"88\" font-size=\"16\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--w-s)\">9</text><rect x=\"244.0\" y=\"70\" width=\"34.0\" height=\"25\" rx=\"8\" fill=\"var(--surface)\" stroke=\"var(--w-s)\" stroke-width=\"1.6\"/><text x=\"261\" y=\"88\" font-size=\"16\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--w-s)\">9</text><path d=\"M342 4L342 106\" stroke=\"var(--w-r)\" stroke-width=\"3\" stroke-dasharray=\"6 4\"/><rect x=\"303.0\" y=\"43\" width=\"38.0\" height=\"25\" rx=\"8\" fill=\"var(--surface)\" stroke=\"var(--w-r)\" stroke-width=\"1.6\"/><text x=\"322\" y=\"61\" font-size=\"16\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--w-r)\">18</text></svg>",
+          "src": "gambar/balok.webp",
+          "ukuran": [
+            720,
+            220
+          ],
+          "caption": "Balok 6 dan balok 9 pertama kali berakhir bersama di 18. Jadi KPK dari 6 dan 9 adalah 18."
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Pangkat terkecil, pangkat terbesar"
+        },
+        {
+          "type": "callout",
+          "variant": "rumus",
+          "title": "FPB dan KPK dari faktorisasi prima",
+          "html": "<ul><li><b>FPB:</b> ambil faktor prima yang dimiliki <b>semua</b> bilangan, dengan pangkat <b>terkecil</b>.</li><li><b>KPK:</b> ambil <b>setiap</b> faktor prima yang muncul, dengan pangkat <b>terbesar</b>.</li><li>Khusus untuk <b>dua</b> bilangan \\(a\\) dan \\(b\\):</li></ul>\n\\[\\text{FPB} \\times \\text{KPK} = a \\times b\\]"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Dari melihat sampai bisa sendiri",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Dua bilangan",
+              "question": "<p>Cari FPB dan KPK dari 40 dan 100.</p>",
+              "steps": [
+                "<p>Uraikan: \\(40 = 2^3 \\times 5\\) dan \\(100 = 2^2 \\times 5^2\\).</p>",
+                "<p>FPB dengan pangkat terkecil: \\(2^2 \\times 5 = 20\\).</p>",
+                "<p>KPK dengan pangkat terbesar: \\(2^3 \\times 5^2 = 200\\).</p>",
+                "<p>Periksa: \\(20 \\times 200 = 4.000\\) dan \\(40 \\times 100 = 4.000\\).</p>"
+              ]
+            },
+            {
+              "judul": "Tiga bilangan",
+              "question": "<p>Cari FPB dan KPK dari 12, 15, dan 20.</p>",
+              "steps": [
+                "<p>\\(12 = 2^2 \\times 3\\), \\(15 = 3 \\times 5\\), dan \\(20 = 2^2 \\times 5\\).</p>",
+                "<p>Faktor prima yang muncul 2, 3, dan [[5]].</p>",
+                "<p>KPK \\(= 2^2 \\times 3 \\times 5 =\\) [[60]]</p>",
+                "<p>Tidak ada faktor prima yang dimiliki ketiganya, jadi FPB \\(=\\) [[1]].</p>"
+              ]
+            },
+            {
+              "judul": "Giliranmu",
+              "question": "<p>FPB dua bilangan 5 dan KPK-nya 60. Salah satunya 20. Berapa bilangan yang lain?</p>",
+              "jawab": "15",
+              "keliru": [
+                {
+                  "jawab": "300",
+                  "html": "Itu hasil kali keduanya. Bagi dengan bilangan yang sudah diketahui."
+                },
+                {
+                  "jawab": "12",
+                  "html": "FPB dari 20 dan 12 adalah 4, bukan 5."
+                },
+                {
+                  "jawab": "3",
+                  "html": "FPB-nya ikut dikalikan dulu."
+                }
+              ],
+              "bahas": "\\(5 \\times 60 = 300\\), lalu \\(300 : 20 = 15\\). Periksa: FPB 20 dan 15 memang 5, dan KPK-nya 60."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Lihat ukurannya"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "FPB dan KPK tertukar",
+              "salah": "FPB dari 8 dan 20 adalah 40",
+              "benar": "FPB-nya 4 dan KPK-nya 40",
+              "html": "<p>FPB tidak pernah lebih besar dari bilangannya. KPK tidak pernah lebih kecil.</p>"
+            },
+            {
+              "judul": "KPK dikira selalu hasil kalinya",
+              "salah": "KPK dari 6 dan 9 adalah 54",
+              "benar": "KPK dari 6 dan 9 adalah 18",
+              "html": "<p>Hasil kali hanya tepat kalau FPB-nya 1.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "title": "Cek Pemahaman",
-          "question": "Dua buah lampu taman berkedip secara periodik. Lampu merah menyala setiap 12 detik sekali dan lampu hijau menyala setiap 18 detik sekali. Jika kedua lampu menyala bersamaan pada pukul 19.00, pada detik ke berapa kedua lampu akan menyala bersamaan kembali untuk pertama kalinya?",
+          "question": "<p>Diketahui \\(a = 2^3 \\times 3\\) dan \\(b = 2 \\times 3^2 \\times 5\\). FPB dari \\(a\\) dan \\(b\\) adalah&nbsp;…</p>",
           "options": {
-            "A": "Detik ke-36 (pukul 19.00 lebih 36 detik)",
-            "B": "Detik ke-72 (pukul 19.01 lebih 12 detik)",
-            "C": "Detik ke-24 (pukul 19.00 lebih 24 detik)",
-            "D": "Detik ke-6 (pukul 19.00 lebih 6 detik)"
+            "A": "\\(2 \\times 3\\)",
+            "B": "\\(2^3 \\times 3^2 \\times 5\\)",
+            "C": "\\(2^3 \\times 3^2\\)",
+            "D": "\\(2 \\times 3 \\times 5\\)"
           },
           "answer": "A",
-          "hint": "Gunakan Kelipatan Persekutuan Terkecil (KPK) dari 12 dan 18.",
-          "explanation": "Faktorisasi prima 12 = 2² × 3 dan 18 = 2 × 3². KPK(12, 18) = 2² × 3² = 4 × 9 = 36. Kedua lampu akan menyala bersamaan kembali setiap 36 detik."
+          "hint": "Cari faktor prima yang ada di keduanya, lalu ambil pangkat terkecilnya.",
+          "explanation": "Yang dimiliki keduanya 2 dan 3, dengan pangkat terkecil 1. Faktor 5 hanya ada di \\(b\\)."
         },
         {
           "type": "check",
-          "question": "Klub sains beranggotakan 24 siswa perempuan dan 32 siswa laki-laki. Mereka dibagi ke kelompok sebanyak mungkin dengan komposisi yang sama. Banyak kelompoknya adalah ....",
+          "question": "<p>KPK dari 10 dan 14 adalah&nbsp;…</p>",
           "options": {
-            "A": "4",
-            "B": "16",
-            "C": "8",
-            "D": "96"
+            "A": "2",
+            "B": "24",
+            "C": "140",
+            "D": "70"
           },
-          "answer": "C",
-          "hint": "Membagi sama rata ke kelompok terbanyak memakai FPB.",
-          "explanation": "24 = 2³ × 3 dan 32 = 2⁵, sehingga FPB = 2³ = 8 kelompok, masing-masing 3 perempuan dan 4 laki-laki."
+          "answer": "D",
+          "hint": "\\(10 = 2 \\times 5\\) dan \\(14 = 2 \\times 7\\).",
+          "explanation": "Ambil setiap faktor prima satu kali: \\(2 \\times 5 \\times 7 = 70\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Karton 150&nbsp;cm kali 105&nbsp;cm dipotong habis menjadi persegi yang sama besar. Paling panjang, sisi perseginya&nbsp;…</p>",
+          "options": {
+            "A": "5&nbsp;cm",
+            "B": "15&nbsp;cm",
+            "C": "30&nbsp;cm",
+            "D": "35&nbsp;cm"
+          },
+          "answer": "B",
+          "hint": "Sisinya harus membagi habis 150 dan 105.",
+          "explanation": "\\(150 = 2 \\times 3 \\times 5^2\\) dan \\(105 = 3 \\times 5 \\times 7\\). FPB-nya \\(3 \\times 5 = 15\\)."
         }
       ]
     },
     {
       "id": "penerapan-soal-cerita",
-      "title": "Penerapan Bilangan Bulat, FPB, dan KPK dalam Masalah Nyata",
-      "kind": "latihan",
-      "duration": "7 menit",
+      "title": "Kapan FPB, Kapan KPK",
+      "kind": "simulasi",
+      "duration": "13 menit",
+      "ringkas": "Dibagi rata atau berulang? Jawaban pertanyaan itu sudah menentukan separuh pekerjaanmu.",
+      "pola": "matematika",
+      "sampul": "gambar/dua-gerobak.webp",
+      "skrip": "faktor",
+      "soal": [
+        [
+          9,
+          10,
+          16,
+          19,
+          20
+        ]
+      ],
       "blocks": [
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Satu Hari, Banyak Soal Cerita",
-          "html": "<p>Dalam satu hari kamu bisa bertemu semuanya: suhu yang turun di bawah nol, saldo yang berkurang karena jajan, kue yang ingin dibagi rata ke beberapa kotak, dan jadwal piket yang kadang jatuh di hari yang sama. Kuncinya adalah mengenali operasi apa yang tersembunyi di balik cerita.</p>"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Dua gerobak di depan rumah"
+        },
+        {
+          "type": "image",
+          "src": "gambar/dua-gerobak.webp",
+          "alt": "Gerobak sayur dan gerobak es berpapasan di depan rumah, seorang anak melambaikan tangan dari halaman",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
         },
         {
           "type": "text",
-          "html": "<p>Soal cerita jarang menyebut operasinya secara langsung, jadi bacalah dulu apa yang terjadi. Perubahan naik-turun, untung-rugi, atau skor benar-salah ditulis dengan bilangan bulat positif dan negatif. Membagi beberapa jenis benda sama rata ke kelompok sebanyak-banyaknya memakai FPB. Kejadian berulang yang ingin dicari kapan terjadi bersamaan lagi memakai KPK. Setelah menghitung, periksa apakah jawabannya masuk akal untuk cerita itu.</p>"
+          "html": "<p>Hari ini kedua gerobak lewat. Gerobak sayur lewat setiap 3 hari, gerobak es setiap 5 hari.</p>"
         },
         {
-          "type": "callout",
-          "variant": "tips",
-          "title": "Kapan memakai FPB, kapan KPK?",
-          "html": "<ul><li><b>FPB</b>: membagi beberapa benda <i>sama banyak</i> ke kelompok sebanyak-banyaknya. Kata kunci: dibagi, paket, kelompok terbanyak.</li><li><b>KPK</b>: kejadian berulang yang <i>bertemu lagi bersamaan</i>. Kata kunci: setiap … hari, bersamaan lagi, berkedip bersama.</li></ul>"
-        },
-        {
-          "type": "example",
-          "title": "Contoh soal 1",
-          "question": "<p>Anita membagikan makanan setiap 4 hari, Rossa setiap 6 hari, dan Aldi setiap 8 hari. Mereka membagikan makanan bersama pada Senin, 8 Agustus 2022. Kapan mereka membagikan bersama lagi?</p>",
-          "steps": [
-            "Ini kejadian berulang, jadi gunakan KPK. 4 = 2², 6 = 2 × 3, 8 = 2³.",
-            "KPK(4, 6, 8) = 2³ × 3 = 24 hari.",
-            "8 Agustus + 24 hari = 32 Agustus, yaitu 1 September 2022. Karena 24 hari = 3 minggu + 3 hari, harinya Senin + 3 = Kamis."
+          "type": "tebak",
+          "id": "bertemu",
+          "question": "<p>Berapa hari lagi keduanya lewat pada hari yang sama?</p>",
+          "options": [
+            "8 hari",
+            "15 hari",
+            "30 hari"
           ],
-          "answer": "Kamis, 1 September 2022"
+          "benar": 1,
+          "terbukti": "15 adalah kelipatan pertama yang dimiliki 3 dan 5.",
+          "meleset": "Sayur lewat 3, 6, 9, 12, 15 hari lagi. Es lewat 5, 10, 15 hari lagi. Cari yang pertama kali sama."
         },
         {
-          "type": "example",
-          "title": "Contoh soal 2",
-          "question": "<p>Sasha memanggang 30 kue nastar dan 48 kue kastengel. Ia ingin membaginya ke dalam wadah sehingga setiap wadah berisi jumlah nastar yang sama dan jumlah kastengel yang sama. Berapa wadah terbanyak yang bisa dibuat, dan apa isi tiap wadah?</p>",
-          "steps": [
-            "Membagi sama rata ke kelompok terbanyak: gunakan FPB. 30 = 2 × 3 × 5 dan 48 = 2⁴ × 3.",
-            "FPB = 2 × 3 = 6 wadah.",
-            "Isi tiap wadah: 30 : 6 = 5 nastar dan 48 : 6 = 8 kastengel."
-          ],
-          "answer": "6 wadah, masing-masing 5 nastar dan 8 kastengel"
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Tandai kalendernya"
+        },
+        {
+          "type": "alat",
+          "nama": "kalender",
+          "title": "Jadwal dua gerobak",
+          "caption": "<p>Tanggal 1 keduanya datang. Ubah jadwalnya, lalu cari pertemuan berikutnya.</p>",
+          "misi": [
+            {
+              "k": "lima",
+              "t": "Atur jadwalnya menjadi 3 hari dan 5 hari"
+            },
+            {
+              "k": "seling",
+              "t": "Buat gerobak es selalu datang bersama gerobak sayur"
+            },
+            {
+              "k": "lama",
+              "t": "Buat keduanya baru bertemu lagi setelah lebih dari 30 hari"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Dibagi habis atau berulang?"
+        },
+        {
+          "type": "alat",
+          "nama": "pilah",
+          "title": "Enam cerita",
+          "caption": "<p>Tentukan yang dipakai sebelum menghitung.</p>",
+          "misi": [
+            {
+              "k": "semua",
+              "t": "Pilih dengan tepat untuk keenam cerita"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Barang yang dibagi habis butuh <b>faktor</b> persekutuan. Kejadian yang berulang butuh <b>kelipatan</b> persekutuan.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Kenali ceritanya"
+        },
+        {
+          "type": "text",
+          "html": "<table><thead><tr><th>Ceritanya</th><th>Yang dipakai</th></tr></thead><tbody><tr><td>Dibagi rata, sebanyak atau sebesar mungkin</td><td>FPB</td></tr><tr><td>Berulang, dicari waktu bertemu</td><td>KPK</td></tr><tr><td>Habis dibagi \\(a\\) dan juga \\(b\\)</td><td>kelipatan dari KPK</td></tr><tr><td>Dibagi \\(a\\) dan \\(b\\) sisanya sama</td><td>kelipatan KPK ditambah sisa</td></tr><tr><td>Ditanya nama hari</td><td>bagi dengan 7, lihat sisanya</td></tr></tbody></table>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Dari melihat sampai bisa sendiri",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Berapa kali bertemu",
+              "question": "<p>Perahu A berangkat setiap 18 menit dan perahu B setiap 45 menit. Keduanya berangkat bersama pukul 07.10. Berapa kali lagi mereka berangkat bersama sampai pukul 12.00?</p>",
+              "steps": [
+                "<p>Kejadiannya berulang, jadi cari KPK: \\(18 = 2 \\times 3^2\\) dan \\(45 = 3^2 \\times 5\\), KPK-nya 90 menit.</p>",
+                "<p>Sembilan puluh menit sama dengan 1 jam 30 menit.</p>",
+                "<p>Berikutnya pukul 08.40, 10.10, dan 11.40. Setelah itu pukul 13.10, sudah lewat.</p>",
+                "<p>Jadi 3 kali lagi.</p>"
+              ]
+            },
+            {
+              "judul": "Sisanya sama",
+              "question": "<p>Bilangan terkecil yang lebih dari 2 dan selalu bersisa 2 jika dibagi 5, 6, atau 8 adalah&nbsp;…</p>",
+              "steps": [
+                "<p>Kurangi 2 dulu. Hasilnya habis dibagi 5, 6, dan 8.</p>",
+                "<p>KPK dari 5, 6, dan 8 adalah [[120]].</p>",
+                "<p>Tambahkan lagi sisanya: [[122]].</p>"
+              ]
+            },
+            {
+              "judul": "Giliranmu",
+              "question": "<p>Ada 54 jeruk dan 72 salak. Semuanya dibagi ke keranjang sebanyak mungkin, dan isi setiap keranjang sama. Berapa buah di setiap keranjang?</p>",
+              "jawab": "7",
+              "keliru": [
+                {
+                  "jawab": "18",
+                  "html": "Itu banyak keranjangnya. Hitung isi satu keranjang."
+                },
+                {
+                  "jawab": "126",
+                  "html": "Itu banyak buah seluruhnya."
+                },
+                {
+                  "jawab": "3",
+                  "html": "Itu baru jeruknya."
+                }
+              ],
+              "bahas": "FPB dari 54 dan 72 adalah 18, jadi ada 18 keranjang. Isinya \\(54 : 18 = 3\\) jeruk dan \\(72 : 18 = 4\\) salak, semuanya 7 buah."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Jangan hanya melihat satu kata"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Memilih dari kata \"terbesar\" saja",
+              "salah": "Dicari paket paling banyak, jadi pakai KPK",
+              "benar": "Barangnya dibagi rata, jadi pakai FPB",
+              "html": "<p>Tanyakan apa yang terjadi pada barangnya, bukan besar kecil jawabannya.</p>"
+            },
+            {
+              "judul": "Pertemuan pertama ikut dihitung",
+              "salah": "Bertemu setiap 90 menit selama 270 menit, jadi 4 kali <b>lagi</b>",
+              "benar": "Bertemu 3 kali lagi, atau 4 kali <b>termasuk</b> yang pertama",
+              "html": "<p>Baca apakah waktu awalnya ikut dihitung.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Arjuna bersepeda setiap 12 hari dan berenang setiap 14 hari. Hari ini ia melakukan keduanya. Keduanya akan dilakukan bersamaan lagi setelah ... hari.",
+          "question": "<p>Berapa banyak bilangan di antara 50 dan 150 yang habis dibagi 4 dan juga habis dibagi 10?</p>",
           "options": {
-            "A": "84",
-            "B": "2",
-            "C": "26",
-            "D": "168"
+            "A": "2",
+            "B": "4",
+            "C": "5",
+            "D": "10"
           },
-          "answer": "A",
-          "hint": "Kejadian berulang yang bertemu lagi: FPB atau KPK?",
-          "explanation": "12 = 2² × 3 dan 14 = 2 × 7. KPK = 2² × 3 × 7 = 84 hari."
+          "answer": "C",
+          "hint": "Bilangannya kelipatan dari KPK 4 dan 10.",
+          "explanation": "KPK-nya 20. Bilangannya 60, 80, 100, 120, dan 140, jadi ada 5."
         },
         {
-          "type": "example",
-          "title": "Contoh soal 3",
-          "question": "<p>Dalam sebuah tes berisi 30 soal, jawaban benar diberi skor 4, salah diberi skor −1, dan tidak dijawab 0. Saka menjawab 22 soal dengan benar dan 5 soal salah. Berapa skornya?</p>",
-          "steps": [
-            "Skor benar: 22 × 4 = 88.",
-            "Skor salah: 5 × (−1) = −5. Tidak dijawab: 3 × 0 = 0.",
-            "Total: 88 + (−5) + 0 = 83."
-          ],
-          "answer": "83"
+          "type": "check",
+          "question": "<p>Rani les piano setiap 6 hari dan les renang setiap 9 hari. Hari Selasa ini jadwalnya bersamaan. Jadwalnya bersamaan lagi pada hari&nbsp;…</p>",
+          "options": {
+            "A": "Sabtu",
+            "B": "Selasa",
+            "C": "Jumat",
+            "D": "Minggu"
+          },
+          "answer": "A",
+          "hint": "Cari KPK-nya, lalu bagi dengan 7.",
+          "explanation": "KPK dari 6 dan 9 adalah 18 hari. \\(18 = 2 \\times 7 + 4\\), jadi 4 hari setelah Selasa, yaitu Sabtu."
+        },
+        {
+          "type": "check",
+          "question": "<p>Kawat 60&nbsp;cm dan 105&nbsp;cm dipotong menjadi bagian yang sama panjang, sepanjang mungkin, tanpa sisa. Berapa potong semuanya?</p>",
+          "options": {
+            "A": "15",
+            "B": "7",
+            "C": "165",
+            "D": "11"
+          },
+          "answer": "D",
+          "hint": "Cari panjang satu potong dulu.",
+          "explanation": "FPB dari 60 dan 105 adalah 15&nbsp;cm. Potongannya \\(60 : 15 = 4\\) dan \\(105 : 15 = 7\\), semuanya 11."
         }
       ]
     },
     {
       "id": "ringkasan-peta-konsep",
-      "title": "Rangkuman Bab & Uji Kemahiran Mandiri",
+      "title": "Rangkuman dan Latihan Campuran",
       "kind": "latihan",
-      "duration": "2 menit",
+      "duration": "4 menit",
+      "ringkas": "Garis bilangan, aturan tanda, urutan operasi, serta FPB dan KPK dalam satu lembar.",
+      "pola": "rangkuman",
       "blocks": [
         {
-          "type": "h",
-          "text": "Coba sendiri"
+          "type": "bagian",
+          "nama": "Peta konsep",
+          "ikon": "percabangan",
+          "judul": "Dari cerita sampai jawaban"
         },
         {
-          "type": "text",
-          "html": "<table><tr><th>Konsep</th><th>Inti</th></tr><tr><td>Bilangan bulat</td><td>…, −2, −1, 0, 1, 2, …; negatif di kiri nol, positif di kanan nol.</td></tr><tr><td>Membandingkan</td><td>Yang lebih ke kanan pada garis bilangan lebih besar. −10 &lt; −2 &lt; 0 &lt; 3.</td></tr><tr><td>Penjumlahan, pengurangan</td><td>\\(a - b = a + (-b)\\). Penjumlahan komutatif dan asosiatif; pengurangan tidak.</td></tr><tr><td>Perkalian, pembagian</td><td>Tanda sama → positif. Tanda berbeda → negatif. Pembagian dengan 0 tidak didefinisikan.</td></tr><tr><td>Urutan operasi</td><td>Kurung → × dan : (kiri ke kanan) → + dan − (kiri ke kanan).</td></tr><tr><td>Faktorisasi prima</td><td>Setiap bilangan asli &gt; 1 punya tepat satu faktorisasi prima. 60 = 2² × 3 × 5.</td></tr><tr><td>FPB</td><td>Faktor prima bersama, pangkat terkecil. Untuk membagi sama rata.</td></tr><tr><td>KPK</td><td>Semua faktor prima, pangkat terbesar. Untuk kejadian berulang yang bertemu lagi.</td></tr></table>"
+          "type": "alur",
+          "title": "Memilih langkah",
+          "items": [
+            {
+              "html": "Tentukan titik nolnya, lalu beri tanda: satu sisi positif, sisi lain negatif"
+            },
+            {
+              "html": "Ubah semua pengurangan menjadi menambah lawannya"
+            },
+            {
+              "html": "Hitung berurutan: kurung, pangkat, kali dan bagi, lalu tambah dan kurang"
+            },
+            {
+              "html": "Ada dua bilangan yang harus cocok bersama?",
+              "penting": true
+            }
+          ],
+          "cabang": [
+            "Barang dibagi rata: cari FPB",
+            "Kejadian berulang: cari KPK"
+          ]
         },
         {
-          "type": "text",
-          "html": "<p class=\"muted\"><small>Materi bab ini disusun berdasarkan Buku Siswa <i>Matematika untuk SMP/MTs Kelas VII</i> (Kemendikbudristek), Bab 1 Bilangan Bulat.</small></p>"
-        },
-        {
-          "type": "text",
-          "html": "<p>Setelah menyelesaikan semua pelajaran di bab ini, uji pemahamanmu dengan kuis bab di bawah ini.</p>"
+          "type": "bagian",
+          "nama": "Lembar rangkuman",
+          "ikon": "daftar",
+          "judul": "Satu halaman untuk dicetak",
+          "utama": true
         },
         {
           "type": "cheatsheet",
-          "isMega": false,
-          "title": "Cheat Sheet: Operasi Bilangan Bulat, KPK & FPB",
-          "subtitle": "Rangkuman aturan tanda perkalian/pembagian, hierarki kabataku, faktorisasi prima, dan FPB-KPK.",
-          "html": "\n<div class=\"cs-grid\">\n  <div class=\"cs-box\">\n    <h4>1. Aturan Tanda & Urutan Operasi</h4>\n    <p>Perkalian / Pembagian Tanda: \\((+) \\times (+) = (+), \\quad (-) \\times (-) = (+), \\quad (+) \\times (-) = (-)\\)</p>\n    <p><b>Hierarki Kabataku:</b> Tanda Kurung \\(\\to\\) Pangkat \\(\\to\\) Perkalian/Pembagian (dari kiri ke kanan) \\(\\to\\) Penjumlahan/Pengurangan.</p>\n  </div>\n  <div class=\"cs-box\">\n    <h4>2. KPK & FPB</h4>\n    <ul>\n      <li><b>FPB:</b> Faktor prima persekutuan yang sama dengan <b>pangkat terkecil</b>.</li>\n      <li><b>KPK:</b> Seluruh faktor prima dengan <b>pangkat terbesar</b>.</li>\n      <li><b>Rumus Verifikasi:</b> \\(a \\times b = \\text{FPB}(a,b) \\times \\text{KPK}(a,b)\\)</li>\n    </ul>\n  </div>\n</div>\n"
+          "badge": "Lembar rangkuman",
+          "title": "Rangkuman Bilangan Bulat",
+          "subtitle": "Semua yang perlu diingat dari bab ini dalam satu lembar.",
+          "html": "<div class=\"cs-grid\">\n<div class=\"cs-box\"><h4>Bilangan bulat</h4>\\[\\ldots, -3, -2, -1, 0, 1, 2, 3, \\ldots\\]\n<p>Makin ke kanan makin besar. Nol tidak positif dan tidak negatif.</p></div>\n<div class=\"cs-box\"><h4>Nilai mutlak</h4><p>Jarak ke nol, tidak pernah negatif: \\(\\lvert -9 \\rvert = 9\\).</p></div>\n<div class=\"cs-box\"><h4>Menjumlahkan</h4><p>Tanda sama: jumlahkan jaraknya. Tanda berbeda: kurangkan, lalu ikuti yang lebih jauh dari nol.</p></div>\n<div class=\"cs-box\"><h4>Mengurangi</h4>\\[a - b = a + (-b)\\]</div>\n<div class=\"cs-box\"><h4>Mengali dan membagi</h4><p>Tanda sama hasilnya positif, tanda berbeda hasilnya negatif. Tidak ada pembagian dengan 0.</p></div>\n<div class=\"cs-box\"><h4>Sifat operasi</h4>\\[a \\times (b + c) = a \\times b + a \\times c\\]\n<p>Tambah dan kali boleh ditukar dan dikelompokkan ulang. Kurang dan bagi tidak.</p></div>\n<div class=\"cs-box\"><h4>Urutan</h4><p>Kurung, pangkat, kali dan bagi dari kiri, tambah dan kurang dari kiri.</p></div>\n<div class=\"cs-box\"><h4>FPB dan KPK</h4><p>FPB: faktor prima bersama, pangkat terkecil. KPK: semua faktor prima, pangkat terbesar.</p>\n\\[\\text{FPB} \\times \\text{KPK} = a \\times b\\]</div>\n</div>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Cari yang pernah kamu lakukan"
+        },
+        {
+          "type": "text",
+          "html": "<table><thead><tr><th>Salah</th><th>Benar</th></tr></thead><tbody><tr><td>\\(-12 &gt; -4\\)</td><td>\\(-12 &lt; -4\\)</td></tr><tr><td>\\(-6 + (-2) = 8\\)</td><td>\\(-6 + (-2) = -8\\)</td></tr><tr><td>\\(5 - (-3) = 2\\)</td><td>\\(5 - (-3) = 8\\)</td></tr><tr><td>\\(7 : 0 = 0\\)</td><td>\\(7 : 0\\) tidak punya hasil</td></tr><tr><td>\\(-4^2 = 16\\)</td><td>\\(-4^2 = -16\\)</td></tr><tr><td>\\(30 - 6 \\times 2 = 48\\)</td><td>\\(30 - 6 \\times 2 = 18\\)</td></tr><tr><td>1 bilangan prima</td><td>1 bukan bilangan prima</td></tr></tbody></table>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Latihan campuran",
+          "ikon": "papan-cek",
+          "judul": "Caranya tidak diberi tahu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Hasil \\(-5 + 3 \\times (-4) - (-10)\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(18\\)",
+            "B": "\\(-7\\)",
+            "C": "\\(-27\\)",
+            "D": "\\(7\\)"
+          },
+          "answer": "B",
+          "hint": "Kerjakan perkaliannya dulu, lalu ubah pengurangannya.",
+          "explanation": "\\(-5 + (-12) + 10 = -17 + 10 = -7\\)"
+        },
+        {
+          "type": "check",
+          "question": "<p>Bilangan mana yang paling kecil?</p>",
+          "options": {
+            "A": "\\(\\lvert -3 \\rvert\\)",
+            "B": "\\(0\\)",
+            "C": "\\(-2^2\\)",
+            "D": "\\((-1)^5\\)"
+          },
+          "answer": "C",
+          "hint": "Hitung nilainya satu per satu, lalu bayangkan letaknya di garis bilangan.",
+          "explanation": "Nilainya 3, 0, \\(-4\\), dan \\(-1\\). Yang paling kiri \\(-4\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Lonceng pertama berbunyi setiap 25 menit dan lonceng kedua setiap 40 menit. Pukul 08.00 keduanya berbunyi bersama. Pukul berapa mereka berbunyi bersama lagi?</p>",
+          "options": {
+            "A": "11.20",
+            "B": "09.05",
+            "C": "10.00",
+            "D": "08.40"
+          },
+          "answer": "A",
+          "hint": "Kejadiannya berulang.",
+          "explanation": "KPK dari 25 dan 40 adalah 200 menit, yaitu 3 jam 20 menit. Jadi pukul 11.20."
         },
         {
           "type": "kuis",
-          "text": "20 soal tentang bilangan bulat, operasi hitung, faktorisasi prima, FPB, dan KPK. Setiap soal dilengkapi pembahasan."
+          "text": "20 soal tentang bilangan bulat, dari garis bilangan sampai FPB dan KPK. Setiap soal dilengkapi pembahasan."
         }
       ]
     }

@@ -40,8 +40,8 @@ Supaya jumlahnya 0, tanda tanya itu harus 6. Inilah alasan lain mengapa negatif 
 ## Rumus dan syaratnya | Tiga sifat
 
 :::rumus Sifat penjumlahan dan perkalian
-- **Komutatif** (boleh ditukar): $a + b = b + a$ dan $ab = ba$
-- **Asosiatif** (boleh dikelompokkan ulang): $(a + b) + c = a + (b + c)$ dan $(ab)c = a(bc)$
+- **Komutatif** (boleh ditukar): $a + b = b + a$ dan $a \times b = b \times a$
+- **Asosiatif** (boleh dikelompokkan ulang): $(a + b) + c = a + (b + c)$ dan $(a \times b) \times c = a \times (b \times c)$
 - **Distributif** (boleh dibagikan): $a \times (b + c) = a \times b + a \times c$
 :::
 

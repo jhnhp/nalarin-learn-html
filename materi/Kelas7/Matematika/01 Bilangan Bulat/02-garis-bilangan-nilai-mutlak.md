@@ -42,14 +42,14 @@ Di garis bilangan, bilangan yang lebih kanan selalu lebih besar. Jarak tidak mel
 
 :::rumus Nilai mutlak
 $$|a| = \text{jarak dari } a \text{ ke } 0$$
-- $|-9| = 9$ dan $|9| = 9$
+- $\lvert -9 \rvert = 9$ dan $|9| = 9$
 - $|0| = 0$
 :::
 
 Dua bilangan yang jaraknya ke nol sama dan letaknya berseberangan disebut **berlawanan**. Lawan dari 4 adalah $-4$, dan lawan dari $-4$ adalah 4.
 
 :::info Catatan buku
-Halaman 11 menulis bahwa pada bilangan negatif, makin besar bilangannya, makin kecil nilainya. Yang makin besar sebenarnya nilai mutlaknya: $|-9| > |-3|$, sedangkan $-9 < -3$.
+Halaman 11 menulis bahwa pada bilangan negatif, makin besar bilangannya, makin kecil nilainya. Yang makin besar sebenarnya nilai mutlaknya: $\lvert -9 \rvert > \lvert -3 \rvert$, sedangkan $-9 < -3$.
 :::
 
 ## Contoh bertahap | Dari melihat sampai bisa sendiri
@@ -71,7 +71,7 @@ Sebuah bilangan bulat lebih kecil dari $-5$, dan nilai mutlaknya kurang dari 7. 
 jawab: -6
 keliru: 6 | Nilai mutlaknya cocok, tetapi 6 lebih besar dari $-5$.
 keliru: -4 | $-4$ ada di kanan $-5$, jadi lebih besar.
-keliru: -7 | $|-7| = 7$, padahal harus kurang dari 7.
+keliru: -7 | $\lvert -7 \rvert = 7$, padahal harus kurang dari 7.
 bahas: Bilangan yang lebih kecil dari $-5$ adalah $-6$, $-7$, $-8$, dan seterusnya. Yang nilai mutlaknya kurang dari 7 hanya $-6$.
 :::
 
@@ -111,7 +111,7 @@ Pernyataan mana yang benar tentang $-9$ dan $-2$?
 - [x] Nilai mutlak $-9$ lebih besar dari nilai mutlak $-2$
 
 Petunjuk: Hitung dulu jarak tiap bilangan ke nol.
-Pembahasan: $|-9| = 9$ dan $|-2| = 2$, jadi $|-9| > |-2|$. Bilangannya sendiri kebalikannya: $-9 < -2$.
+Pembahasan: $\lvert -9 \rvert = 9$ dan $\lvert -2 \rvert = 2$, jadi $\lvert -9 \rvert > \lvert -2 \rvert$. Bilangannya sendiri kebalikannya: $-9 < -2$.
 :::
 
 :::cek

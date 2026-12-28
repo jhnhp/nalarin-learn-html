@@ -26,7 +26,7 @@ meleset: Jumlahkan kartu yang masih di rak: $6 + 3 = 9$. Skormu naik karena yang
 :::alat kartu Rak skor
 Ketuk kartu untuk mengambilnya, atau taruh kartu baru. Perhatikan skornya.
 misi: ambil | Naikkan skor dengan mengambil kartu
-misi: sama | Dapatkan kenaikan yang sama dengan menaruh kartu
+misi: sama | Mulai lagi, lalu dapatkan kenaikan yang sama dengan menaruh kartu
 misi: turun | Turunkan skor 2 angka dengan dua cara
 :::
 
