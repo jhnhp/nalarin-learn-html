@@ -17,8 +17,8 @@ Matematika didahulukan supaya bahan TKA SMP siap lebih awal ([keputusan 3](nalar
 | ☑ | 3 | Matematika 2 Teorema Pythagoras | 10 | 45–96 |
 | ☑ | 3 | Matematika 3 Persamaan dan Pertidaksamaan Linear | 10 | 97–136 |
 | ☑ | 4 | IPA 5 Gelombang dan Cahaya | 11 | 135–162 |
-| ☑ | 4 | IPA 6 Pemisahan Campuran (gambarnya masih pratinjau) | 10 | 163–190 |
-| ☐ | 4 | IPA 7 Tanah bagi Kehidupan Berkelanjutan | 9 | 191–226 |
+| ☑ | 4 | IPA 6 Pemisahan Campuran | 10 | 163–190 |
+| ☑ | 4 | IPA 7 Tanah bagi Kehidupan Berkelanjutan (gambarnya masih pratinjau) | 9 | 191–226 |
 | ☐ | 5 | IPA 1 Sistem Pencernaan dan Peredaran Darah | 10 | 1–48 |
 | ☐ | 5 | IPA 2 Sistem Pernapasan dan Ekskresi | 11 | 49–74 |
 | ☐ | 5 | IPA 3 Usaha, Energi, dan Pesawat Sederhana | 11 | 75–104 |
@@ -159,21 +159,23 @@ Setiap bab IPA punya satu cerita penemuan yang bersumber. Kolom terakhir hanya u
 | 9 | Menyusun Urutan dan Mengolah Air | `pengolahan-limbah-air` | 16 | Dari sungai ke keran, lalu empat zat di satu mangkuk |
 | 10 | Rangkuman | `ringkasan-peta-konsep` | – | – |
 
-**Gambar Blender:** 41 gambar dari `contoh/blender/adegan_campuran8.py`, baru pratinjau. Render akhirnya: `python3 contoh/blender/render_akhir.py "Kelas8/IPA/06"`, lalu `node scripts/bangun.js`.
+**Gambar Blender:** 41 gambar dari `contoh/blender/adegan_campuran8.py`, sudah render akhir.
 
 ### IPA 7 · Tanah bagi Kehidupan Berkelanjutan
 
 | # | Pelajaran | Alamat | Soal | Pembuka atau alat |
 |---:|---|---|---|---|
-| 1 | Hidup dari Tanah | `peran-tanah-ekosistem` | 16 | Lacak isi piringmu sampai ke tanah |
-| 2 | Dari Batu Menjadi Tanah | `proses-pembentukan-tanah` | – | Percepat waktu ribuan tahun |
-| 3 | Isi Segenggam Tanah | `komponen-penyusun-tanah` | 7 | Tanah dikocok dalam botol |
-| 4 | Lapisan Tanah | `profil-horizon-tanah` | 1, 9, 17, 18 | Gali sampai batu |
-| 5 | Tekstur dan Pori | `sifat-fisika-tanah` | 2, 3, 8, 15 | Simulasi lama `infiltrasi` |
-| 6 | Asam, Basa, dan Unsur Hara | `sifat-kimia-tanah` | 10 | Beri kapur, lihat pH dan tanamannya |
-| 7 | Makhluk di Dalam Tanah | `biologi-tanah-mikroba` | 5, 11, 13 | Cari pekerja yang tidak kelihatan |
-| 8 | Erosi dan Cara Mencegahnya | `degradasi-dan-konservasi-tanah` | 4, 6, 12, 14, 19, 20 | Simulasi lama `erosi` |
+| 1 | Hidup dari Tanah | `peran-tanah-ekosistem` | 16 | Hilangkan semua tanah dari meja sarapan, lalu pintu air di kebun gambut |
+| 2 | Dari Batu Menjadi Tanah | `proses-pembentukan-tanah` | – | Pecahkan satu batu, lalu mesin waktu 10.000 tahun |
+| 3 | Isi Segenggam Tanah | `komponen-penyusun-tanah` | 7 | Bongkar 100 cm³ tanah dengan air, oven, dan tanur |
+| 4 | Lapisan Tanah | `profil-horizon-tanah` | 1, 9, 17, 18 | Gali sampai batu, lalu hujan yang mencuci unsur hara |
+| 5 | Tekstur dan Pori | `sifat-fisika-tanah` | 2, 3, 8, 15 | Tanah dikocok di stoples, lalu siram empat tabung (pengganti `infiltrasi`) |
+| 6 | Asam, Basa, dan Unsur Hara | `sifat-kimia-tanah` | 10 | Tabur kapur, lihat pH, jagung, dan hortensianya |
+| 7 | Makhluk di Dalam Tanah | `biologi-tanah-mikroba` | 5, 11, 13 | Perbesar tanah seribu kali, lalu pot tanpa nitrogen; **cerita**: Darwin menunggu cacing 29 tahun |
+| 8 | Erosi dan Cara Mencegahnya | `degradasi-dan-konservasi-tanah` | 4, 6, 12, 14, 19, 20 | Hujan setahun di satu lereng (pengganti `erosi`) |
 | 9 | Rangkuman | `ringkasan-peta-konsep` | – | – |
+
+**Gambar Blender:** 39 gambar dari `contoh/blender/adegan_tanah8.py`, baru pratinjau. Render akhirnya: `python3 contoh/blender/render_akhir.py "Kelas8/IPA/07"`, lalu `node scripts/bangun.js`.
 
 ### IPA 1 · Sistem Pencernaan dan Peredaran Darah
 
