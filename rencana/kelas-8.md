@@ -20,7 +20,7 @@ Matematika didahulukan supaya bahan TKA SMP siap lebih awal ([keputusan 3](nalar
 | ☑ | 4 | IPA 6 Pemisahan Campuran | 10 | 163–190 |
 | ☑ | 4 | IPA 7 Tanah bagi Kehidupan Berkelanjutan (gambarnya masih pratinjau) | 9 | 191–226 |
 | ☑ | 5 | IPA 1 Sistem Pencernaan dan Peredaran Darah (gambarnya masih pratinjau) | 10 | 1–48 |
-| ☐ | 5 | IPA 2 Sistem Pernapasan dan Ekskresi | 11 | 49–74 |
+| ☑ | 5 | IPA 2 Sistem Pernapasan dan Ekskresi (gambarnya masih pratinjau) | 11 | 49–74 |
 | ☑ | 5 | IPA 3 Usaha, Energi, dan Pesawat Sederhana (gambarnya masih pratinjau) | 11 | 75–104 |
 | ☐ | 5 | IPA 4 Tekanan pada Zat | 10 | 105–134 |
 
@@ -198,17 +198,19 @@ Setiap bab IPA punya satu cerita penemuan yang bersumber. Kolom terakhir hanya u
 
 | # | Pelajaran | Alamat | Soal | Pembuka atau alat |
 |---:|---|---|---|---|
-| 1 | Jalan Udara | `organ-saluran-pernapasan` | 1, 2, 7 | Kenapa bisa tersedak? |
-| 2 | Kenapa Udara Mau Masuk | `mekanisme-pernapasan-dada-perut` | 8, 9 | Simulasi lama `model-paru` |
-| 3 | Seberapa Banyak Udara di Paru-Paru | `volume-kapasitas-paru` | – | Baca grafik spirometer |
-| 4 | Pertukaran Gas | `pertukaran-gas-respirasi-sel` | 3, 17, 18 | Lepaskan molekulnya, lihat arahnya |
-| 5 | Rokok dan Penyakit Paru-Paru | `gangguan-pernapasan` | 6, 10, 11, 15 | CO dan oksigen berebut hemoglobin |
-| 6 | Membuang Sisa | `konsep-ekskresi-organ` | – | Sisa apa, lewat mana? |
-| 7 | Ginjal dan Nefron | `anatomi-ginjal-nefron` | 5 | Perbesar ginjal sampai nefron; 3D |
-| 8 | Dari Darah Menjadi Urine | `proses-pembentukan-urine` | 12, 13, 19, 20 | Simulasi lama `keseimbangan-air` |
-| 9 | Kulit, Hati, dan Paru-Paru | `organ-ekskresi-lain` | 4, 14 | Tiga organ, tiga sisa |
-| 10 | Gangguan Ginjal | `gangguan-ekskresi` | 16 | Cuci darah sebagai saringan buatan |
+| 1 | Jalan Udara | `organ-saluran-pernapasan` | 1, 2, 7 | Menelan sambil tertawa, lalu lihat silia menyapu debu |
+| 2 | Kenapa Udara Mau Masuk | `mekanisme-pernapasan-dada-perut` | 8, 9 | Botol, balon, dan karet sebagai rongga dada (pengganti `model-paru`) |
+| 3 | Seberapa Banyak Udara di Paru-Paru | `volume-kapasitas-paru` | – | Tiup spirometer lonceng yang menggambar napasmu |
+| 4 | Pertukaran Gas | `pertukaran-gas-respirasi-sel` | 3, 17, 18 | Lepaskan molekulnya di paru-paru dan di otot kaki, lalu tebalkan dindingnya |
+| 5 | Rokok dan Penyakit Paru-Paru | `gangguan-pernapasan` | 6, 10, 11, 15 | Karbon monoksida dan oksigen berebut 100 tempat di hemoglobin |
+| 6 | Membuang Sisa | `konsep-ekskresi-organ` | – | Pasangkan tujuh zat dengan pintu keluarnya |
+| 7 | Ginjal dan Nefron | `anatomi-ginjal-nefron` | 5 | Perbesar ginjal sampai satu nefron, lalu ikuti setetes darah |
+| 8 | Dari Darah Menjadi Urine | `proses-pembentukan-urine` | 12, 13, 19, 20 | Jalankan tiga tahap di nefron, lalu atur minum dan cuaca (pengganti `keseimbangan-air`) |
+| 9 | Kulit, Hati, dan Paru-Paru | `organ-ekskresi-lain` | 4, 14 | Berlari di udara lembap: keringatnya menguap atau menetes? |
+| 10 | Gangguan Ginjal | `gangguan-ekskresi` | 16 | Cuci darah jam demi jam di satu serat; **cerita**: mesin buatan Willem Kolff |
 | 11 | Rangkuman | `ringkasan-peta-konsep` | – | – |
+
+**Gambar Blender:** 32 gambar dari `contoh/blender/adegan_napas8.py`, baru pratinjau. Render akhirnya: `python3 contoh/blender/render_akhir.py "Kelas8/IPA/02"`, lalu `node scripts/bangun.js`.
 
 ### IPA 3 · Usaha, Energi, dan Pesawat Sederhana
 
