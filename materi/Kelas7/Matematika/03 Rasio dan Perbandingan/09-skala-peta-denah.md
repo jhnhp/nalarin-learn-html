@@ -10,7 +10,7 @@ skrip: nilai
 
 ![Peta dua pulau rekaan dengan pin A dan B. Penggaris di bawahnya menunjukkan jarak 3 cm, dan di peta tertulis Skala 1 : 2.000.000](gambar/peta-pulau.webp)
 
-Jarak A ke B di peta 3 cm. Skala petanya 1 : 2.000.000.
+Jarak A ke B di peta 3 cm. Skala petanya $1 : 2.000.000$.
 
 :::tebak jarak
 Berapa jarak sebenarnya?
@@ -32,14 +32,14 @@ misi: muat | Temukan jarak yang tidak muat di kertas
 
 :::alat petak Satu petak, berapa luas aslinya?
 Ketuk satu petak di denah, lalu ganti skalanya.
-misi: satu | Pada skala 1 : 100, cari luas asli satu petak
+misi: satu | Pada skala $1 : 100$, cari luas asli satu petak
 misi: empat | Cari skala yang satu petaknya mewakili 4 m²
 misi: seperempat | Cari skala yang satu petaknya mewakili $\frac{1}{4}$ m²
 :::
 
 ## Kenapa begitu | Panjang sekali, luas dua kali
 
-Pada skala 1 : 200, panjang dan lebar sama-sama dikali 200. Jadi luasnya dikali 200 dua kali. Hal yang sama berlaku untuk dua persegi: kalau rasio sisinya $3 : 5$, rasio luasnya $9 : 25$.
+Pada skala $1 : 200$, panjang dan lebar sama-sama dikali 200. Jadi luasnya dikali 200 dua kali. Hal yang sama berlaku untuk dua persegi: kalau rasio sisinya $3 : 5$, rasio luasnya $9 : 25$.
 
 ## Rumus dan syaratnya | Samakan satuannya dulu
 
@@ -48,7 +48,7 @@ $$\text{skala} = \frac{\text{jarak di gambar}}{\text{jarak sebenarnya}}$$
 
 Pada skala $1 : n$, jarak sebenarnya $n$ kali jarak di gambar. Luas sebenarnya $n \times n$ kali luas di gambar.
 
-Ingat, 1 m = 100 cm dan 1 km = 100.000 cm.
+Ingat, 1 m sama dengan 100 cm dan 1 km sama dengan 100.000 cm.
 :::
 
 ## Contoh bertahap | Peta, denah, lalu bingkai foto
@@ -60,7 +60,7 @@ Dua kota berjarak 42 km. Di peta jaraknya 7 cm. Berapa skalanya?
 2. Setiap 1 cm mewakili $4.200.000 : 7 = 600.000$ cm.
 3. Skalanya $1 : 600.000$.
 ### Luas dari denah
-Di denah berskala 1 : 300, sebuah aula berukuran 5 cm kali 4 cm. Berapa luas sebenarnya?
+Di denah berskala $1 : 300$, sebuah aula berukuran 5 cm kali 4 cm. Berapa luas sebenarnya?
 1. Panjangnya $5 \times 300 =$ [[1.500]] cm, yaitu 15 m.
 2. Lebarnya $4 \times 300 =$ [[1.200]] cm, yaitu 12 m.
 3. Luasnya $15 \times 12 =$ [[180]] m².
@@ -81,15 +81,15 @@ salah: 500.000 cm sama dengan 50 km
 benar: 500.000 cm sama dengan 5 km
 1 km sama dengan 100.000 cm, jadi hilangkan lima nol.
 ### Luasnya hanya dikali sekali
-salah: Skala 1 : 100, jadi 1 cm² di denah mewakili 100 cm²
-benar: Skala 1 : 100, jadi 1 cm² di denah mewakili 1 m²
+salah: Skala $1 : 100$, jadi 1 cm² di denah mewakili 100 cm²
+benar: Skala $1 : 100$, jadi 1 cm² di denah mewakili 1 m²
 Satu sentimeter mewakili 1 m, jadi satu petaknya 1 m kali 1 m.
 :::
 
 ## Cek | Uji pemahamanmu
 
 :::cek
-Jarak dua desa 8 cm pada peta berskala 1 : 150.000. Pada peta berskala 1 : 200.000, jaraknya …
+Jarak dua desa 8 cm pada peta berskala $1 : 150.000$. Pada peta berskala $1 : 200.000$, jaraknya …
 
 - [ ] 10,7 cm
 - [ ] 8 cm
@@ -113,7 +113,7 @@ Pembahasan: Setiap 1 cm mewakili $18 : 12 = 1,5$ m, jadi panjangnya $40 \times 1
 :::
 
 :::cek
-Di denah berskala 1 : 200, luas sebuah taman 30 cm². Luas sebenarnya …
+Di denah berskala $1 : 200$, luas sebuah taman 30 cm². Luas sebenarnya …
 
 - [x] 120 m²
 - [ ] 60 m²

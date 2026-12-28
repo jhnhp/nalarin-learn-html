@@ -15,8 +15,8 @@ module.exports = {
     tombol('Selisihnya'); geser(0, 3); geser(1, 5); geser(2, 40); await harap('selisih 40 ribu, 3 : 5', 'selisih');`},
   'rasio-tiga-bagian': {samakan: `
     geser(0, 3); geser(1, 2); await harap('9 : 6 : 8', 'temu');
-    tombol('5 : 2 dan 4 : 3'); geser(0, 2); await harap('10 : 4 : 3', 'sekali');
-    tombol('4 : 3 dan 2 : 1'); geser(0, 2); geser(1, 3); await harap('8 : 6 : 3', 'akhir');`, pindah: `
+    tombol('Pasangan 2'); geser(0, 2); await harap('10 : 4 : 3', 'sekali');
+    tombol('Pasangan 3'); geser(0, 2); geser(1, 3); await harap('8 : 6 : 3', 'akhir');`, pindah: `
     geser(0, 6); await harap('12 : 12', 'sama');
     geser(0, 12); await harap('6 : 18', 'balik');
     tombol('Tambah dari luar'); geser(0, 3); await harap('18 : 9', 'tambah');`},
@@ -48,7 +48,7 @@ module.exports = {
     geser(0, 5); geser(1, 6); geser(2, 5); await harap('5 tukang, lalu tambah 5', 'tepat');`},
   'skala-peta-denah': {peta: `
     tombol('1 : 1.000.000'); await tunggu(900); tombol('1 : 500.000'); await harap('Kota Timur di tiga skala', 'tiga');
-    tombol('Kaki Gunung'); await harap('Kaki Gunung pada 1 : 500.000', 'sepuluh');
+    tombol('Gunung'); await harap('Gunung pada 1 : 500.000', 'sepuluh');
     tombol('Mercusuar'); await harap('Mercusuar pada 1 : 500.000', 'muat');`, petak: `${KETUK}
     await ketuk('2,1'); await harap('1 : 100', 'satu');
     tombol('1 : 200'); await ketuk('1,1'); await harap('1 : 200', 'empat');

@@ -1,443 +1,2234 @@
 {
   "title": "Rasio dan Perbandingan",
-  "summary": "Rasio dan rasio senilai, perbandingan senilai dan berbalik nilai, skala, serta laju perubahan satuan.",
+  "summary": "Membandingkan dengan pembagian, dari rasio, harga satuan, dan laju sampai perbandingan senilai, berbalik nilai, serta skala peta dan denah.",
   "status": "lengkap",
+  "versi": 2,
   "lessons": [
     {
       "id": "konsep-dasar-rasio",
-      "title": "Konsep Dasar Rasio dan Tiga Cara Penulisan",
-      "kind": "artikel",
-      "duration": "5 menit",
+      "title": "Apa Itu Rasio",
+      "kind": "simulasi",
+      "duration": "12 menit",
+      "ringkas": "Dua kendi sirup dengan takaran berbeda. Bagaimana tahu mana yang lebih manis tanpa mencicipinya?",
+      "pola": "matematika",
+      "sampul": "gambar/sirup.webp",
+      "skrip": "rasio",
+      "soal": [
+        [
+          1,
+          2,
+          8
+        ]
+      ],
       "blocks": [
         {
-          "type": "text",
-          "html": "<p><b>Konsep Dasar Rasio dan Tiga Cara Penulisan</b>: Membandingkan dua kuantitas sejenis, penulisan a:b, a/b, dan 'a terhadap b', menyederhanakan rasio.</p>"
-        },
-        {
-          "type": "text",
-          "html": "<p>Rina membuat susu cokelat dengan 2 sendok bubuk cokelat untuk setiap 3 gelas susu. Adiknya ingin membuat susu cokelat dengan rasa yang sama persis, tetapi untuk 6 gelas susu. Berapa sendok cokelat yang ia perlukan?</p>\n<p>Kepekatan rasa ditentukan oleh <b>rasio</b> cokelat terhadap susu, bukan oleh banyaknya cokelat saja.</p>"
-        },
-        {
-          "type": "text",
-          "html": "<p>Rasio juga bisa membandingkan <b>bagian dengan keseluruhan</b>. Jika di kelas ada 15 siswa laki-laki dan 17 perempuan, rasio laki-laki terhadap perempuan 15 : 17, sedangkan rasio laki-laki terhadap seluruh siswa 15 : 32, atau \\(\\tfrac{15}{32}\\) dari kelas.</p>"
-        },
-        {
-          "type": "text",
-          "html": "<table><tr><th>Konsep</th><th>Inti</th></tr><tr><td>Rasio</td><td>a : b membandingkan dua besaran sejenis dengan satuan yang sama.</td></tr><tr><td>Rasio senilai</td><td>Kedua suku dikali atau dibagi bilangan yang sama: 2 : 3 = 4 : 6.</td></tr><tr><td>Perbandingan senilai</td><td>Hasil bagi tetap. \\(\\tfrac{x_1}{x_2} = \\tfrac{y_1}{y_2}\\).</td></tr><tr><td>Perbandingan berbalik nilai</td><td>Hasil kali tetap. \\(x_1 y_1 = x_2 y_2\\).</td></tr><tr><td>Skala</td><td>jarak peta : jarak sebenarnya. 1 km = 100.000 cm.</td></tr><tr><td>Laju satuan</td><td>Rasio dua besaran berbeda satuan untuk 1 satuan: Rp/g, km/jam, L/menit.</td></tr></table>"
-        },
-        {
-          "type": "text",
-          "html": "<p class=\"muted\"><small>Materi bab ini disusun berdasarkan Buku Siswa <i>Matematika untuk SMP/MTs Kelas VII</i> (Kemendikbudristek), Bab 3 Rasio.</small></p>"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Kendi mana yang lebih manis?"
         },
         {
           "type": "image",
-          "src": "gambar/susu-cokelat.svg",
-          "alt": "Tiga campuran susu cokelat dengan rasio 2 banding 3, 4 banding 6, dan 3 banding 3",
-          "width": 640,
-          "caption": "Campuran dengan rasio senilai memiliki rasa yang sama."
+          "src": "gambar/sirup.webp",
+          "alt": "Dua kendi kaca kosong di meja teras. Di depan kendi A ada 1 gelas sirup merah dan 2 gelas air. Di depan kendi B ada 3 gelas sirup dan 4 gelas air",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Kendi A diisi 1 gelas sirup dan 2 gelas air. Kendi B diisi 3 gelas sirup dan 4 gelas air.</p>"
+        },
+        {
+          "type": "tebak",
+          "id": "manis",
+          "question": "<p>Kendi mana yang lebih manis?</p>",
+          "options": [
+            "Kendi A",
+            "Kendi B",
+            "Sama manis"
+          ],
+          "benar": 1,
+          "terbukti": "Samakan airnya. Untuk 4 gelas air, takaran A hanya memakai 2 gelas sirup. Kendi B memakai 3.",
+          "meleset": "Di kedua kendi, airnya memang lebih 1 gelas. Tetapi samakan dulu airnya: untuk 4 gelas air, takaran A hanya memakai 2 gelas sirup, sedangkan kendi B memakai 3."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Campur, lalu bandingkan warnanya"
+        },
+        {
+          "type": "alat",
+          "nama": "campur",
+          "title": "Kendi A dan kendi B",
+          "caption": "<p>Kendi A tetap 1 gelas sirup dan 2 gelas air. Atur isi kendi B.</p>",
+          "misi": [
+            {
+              "k": "tebak",
+              "t": "Isi kendi B seperti di teka-teki: 3 gelas sirup dan 4 gelas air"
+            },
+            {
+              "k": "sama",
+              "t": "Buat kendi B sama manis dengan A, tetapi isinya lebih banyak"
+            },
+            {
+              "k": "kurang",
+              "t": "Pakai 2 gelas sirup dan buat kendi B kurang manis dari A"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Selisihnya sama, rasanya berbeda"
+        },
+        {
+          "type": "text",
+          "html": "<table><thead><tr><th>Cara membandingkan</th><th>Kendi A</th><th>Kendi B</th></tr></thead><tbody><tr><td>Selisih air dan sirup</td><td>1 gelas</td><td>1 gelas</td></tr><tr><td>Rasio sirup terhadap air</td><td>\\(1 : 2\\)</td><td>\\(3 : 4\\)</td></tr></tbody></table>\n<p>Selisih menjawab \"lebih berapa gelas\". Rasio menjawab \"berapa kalinya\". Rasa dan warna campuran mengikuti rasionya.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Urutan, satuan, lalu sederhanakan"
         },
         {
           "type": "callout",
-          "variant": "info",
-          "title": "Rasio senilai (ekuivalen)",
-          "html": "<p>Dua rasio <b>senilai</b> jika keduanya dapat diperoleh dengan mengalikan atau membagi kedua suku dengan bilangan yang sama: 2 : 3 = 4 : 6 = 6 : 9. Karena itu, adik Rina memerlukan 4 sendok cokelat untuk 6 gelas susu.</p><p>Menyederhanakan rasio berarti membagi kedua suku dengan FPB-nya: 36 : 27 = 4 : 3.</p>"
+          "variant": "definisi",
+          "title": "Rasio",
+          "html": "<p>Rasio \\(a : b\\) membandingkan dua besaran dengan pembagian, jadi nilainya sama dengan \\(\\frac{a}{b}\\).</p>\n<p>Urutannya mengikuti kalimat. Satuannya disamakan dulu. Terakhir, bagi kedua bilangan dengan FPB-nya.</p>"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 142\" role=\"img\" aria-label=\"Pita biru 40 cm dan pita jingga 1,2 m. Setelah ditulis 120 cm, pita jingga tepat tiga kali pita biru, jadi rasionya 1 banding 3\"><text x=\"20\" y=\"22\" font-size=\"15\" font-weight=\"700\" text-anchor=\"start\" fill=\"var(--w-d)\">pita biru 40 cm</text><rect x=\"20\" y=\"32\" width=\"106\" height=\"30\" rx=\"4\" fill=\"var(--w-d)\"/><text x=\"20\" y=\"92\" font-size=\"15\" font-weight=\"700\" text-anchor=\"start\" fill=\"var(--w-j)\">pita jingga 1,2 m = 120 cm</text><rect x=\"20\" y=\"102\" width=\"318\" height=\"30\" rx=\"4\" fill=\"var(--w-j)\"/><path d=\"M126 102v30\" stroke=\"#fff\" stroke-width=\"2.4\" stroke-dasharray=\"5 4\"/><path d=\"M232 102v30\" stroke=\"#fff\" stroke-width=\"2.4\" stroke-dasharray=\"5 4\"/><text x=\"73\" y=\"122\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#fff\">40 cm</text><text x=\"179\" y=\"122\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#fff\">40 cm</text><text x=\"285\" y=\"122\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#fff\">40 cm</text></svg>",
+          "caption": "Rasio pita biru terhadap pita jingga: \\(40 : 120 = 1 : 3\\). Rasionya sendiri tidak punya satuan."
+        },
+        {
+          "type": "text",
+          "html": "<table><thead><tr><th>Satuan</th><th>Sama dengan</th></tr></thead><tbody><tr><td>1 lusin</td><td>12 buah</td></tr><tr><td>1 kodi</td><td>20 buah</td></tr><tr><td>1 ons</td><td>100 gram</td></tr><tr><td>1 kuintal</td><td>100&nbsp;kg</td></tr><tr><td>1 ton</td><td>1.000&nbsp;kg</td></tr></tbody></table>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Dari sederhana sampai beda satuan",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Bagi dengan FPB",
+              "question": "<p>Di kandang ada 18 kambing dan 12 sapi. Berapa rasio kambing terhadap sapi?</p>",
+              "steps": [
+                "<p>Kambing disebut lebih dulu, jadi \\(18 : 12\\).</p>",
+                "<p>FPB dari 18 dan 12 adalah 6.</p>",
+                "<p>\\(18 : 12 = 3 : 2\\)</p>"
+              ]
+            },
+            {
+              "judul": "Satuannya berbeda",
+              "question": "<p>Adik membaca 50 menit dan kakak \\(1\\frac{1}{4}\\) jam. Berapa rasio lama membaca adik terhadap kakak?</p>",
+              "steps": [
+                "<p>\\(1\\frac{1}{4}\\) jam sama dengan [[75]] menit.</p>",
+                "<p>FPB dari 50 dan 75 adalah [[25]].</p>",
+                "<p>Rasionya 2 : [[3]].</p>"
+              ]
+            },
+            {
+              "judul": "Giliranmu",
+              "question": "<p>Gudang menyimpan 1,5 ton beras dan 250&nbsp;kg gula. Beratnya beras berapa kali berat gula?</p>",
+              "jawab": "6",
+              "satuan": "kali",
+              "keliru": [
+                {
+                  "jawab": "0,6",
+                  "html": "1 ton sama dengan 1.000&nbsp;kg, bukan 100&nbsp;kg."
+                },
+                {
+                  "jawab": "60",
+                  "html": "1,5 ton sama dengan 1.500&nbsp;kg, bukan 15.000&nbsp;kg."
+                }
+              ],
+              "bahas": "1,5 ton sama dengan 1.500&nbsp;kg. Rasionya \\(1.500 : 250 = 6 : 1\\), jadi 6 kali."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Periksa urutan dan satuannya"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Urutannya terbalik",
+              "salah": "Ada 2 guru dan 30 siswa, jadi rasio siswa terhadap guru \\(1 : 15\\)",
+              "benar": "Ada 2 guru dan 30 siswa, jadi rasio siswa terhadap guru \\(15 : 1\\)",
+              "html": "<p>Yang disebut lebih dulu ditulis di depan.</p>"
+            },
+            {
+              "judul": "Satuannya belum sama",
+              "salah": "3&nbsp;kg terhadap 600 gram, jadi \\(1 : 200\\)",
+              "benar": "3.000 gram terhadap 600 gram, jadi \\(5 : 1\\)",
+              "html": "<p>Bilangannya baru boleh dibagi setelah satuannya sama.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Persediaan makanan cukup untuk 36 orang selama 20 hari. Jika penghuninya bertambah menjadi 45 orang, persediaan itu akan habis dalam ....",
+          "question": "<p>Rasio 2,4&nbsp;m terhadap 90&nbsp;cm adalah&nbsp;…</p>",
           "options": {
-            "A": "16 hari",
-            "B": "25 hari",
-            "C": "11 hari",
-            "D": "29 hari"
+            "A": "\\(8 : 3\\)",
+            "B": "\\(3 : 8\\)",
+            "C": "\\(2 : 75\\)",
+            "D": "\\(4 : 15\\)"
           },
           "answer": "A",
-          "hint": "Lebih banyak orang, makanan lebih cepat habis.",
-          "explanation": "Berbalik nilai: 36 × 20 = 720, lalu 720 : 45 = 16 hari."
+          "hint": "Ubah meter menjadi sentimeter dulu.",
+          "explanation": "2,4&nbsp;m sama dengan 240&nbsp;cm, jadi \\(240 : 90 = 8 : 3\\)."
         },
         {
-          "type": "example",
-          "title": "Contoh Terpandu: Pemecahan Masalah Konsep Dasar Rasio dan Tiga Cara Pe",
-          "question": "<p>Diberikan permasalahan terkait konsep Konsep Dasar Rasio dan Tiga Cara Penulisan. Bagaimanakah langkah analisis yang sistematis dan benar untuk memecahkan persoalan ini?</p>",
-          "steps": [
-            "Langkah 1 (Identifikasi Informasi): Tuliskan seluruh besaran atau variabel yang diketahui dari soal dan tetapkan target yang dicari.",
-            "Langkah 2 (Pilih Prinsip / Rumus Kunci): Gunakan persamaan Formula Suku ke-n & Jumlah n Suku Pertama Deret yang menghubungkan variabel-variabel tersebut.",
-            "Langkah 3 (Substitusi dan Komputasi): Masukkan nilai-nilai numerik ke dalam persamaan dan lakukan perhitungan aljabar secara cermat.",
-            "Langkah 4 (Evaluasi Fisis / Matematis): Verifikasi kebenaran satuan dan pastikan hasil akhir masuk akal secara logika nalar."
-          ],
-          "answer": "Dengan menerapkan prinsip dasar Definisi Konseptual: Barisan Aritmetika vs Geometri, solusi diperoleh secara terstruktur dan tepat."
+          "type": "check",
+          "question": "<p>Sebuah tim menang 9 kali dari 15 pertandingan. Sisanya kalah. Rasio menang terhadap kalah adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(3 : 5\\)",
+            "B": "\\(2 : 3\\)",
+            "C": "\\(3 : 2\\)",
+            "D": "\\(5 : 3\\)"
+          },
+          "answer": "C",
+          "hint": "Cari dulu berapa kali tim itu kalah.",
+          "explanation": "Kalahnya \\(15 - 9 = 6\\) kali, jadi \\(9 : 6 = 3 : 2\\). Kalau dibandingkan dengan semua pertandingan, barulah \\(3 : 5\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Teh P memakai 2 sendok gula untuk 5 gelas air. Teh Q memakai 4 sendok gula untuk 8 gelas air. Mana yang lebih manis?</p>",
+          "options": {
+            "A": "P, karena airnya lebih sedikit",
+            "B": "P, karena selisih air dan gulanya lebih kecil",
+            "C": "Sama manis",
+            "D": "Q, karena setiap sendok gula hanya untuk 2 gelas air"
+          },
+          "answer": "D",
+          "hint": "Hitung berapa gelas air untuk setiap sendok gula.",
+          "explanation": "Teh P: \\(5 : 2 = 2{,}5\\) gelas untuk setiap sendok. Teh Q: \\(8 : 4 = 2\\) gelas. Gula di Q dibagi ke air yang lebih sedikit."
         }
       ]
     },
     {
       "id": "rasio-ekuivalen-tabel",
-      "title": "Rasio Ekuivalen dan Tabel Rasio",
-      "kind": "artikel",
-      "duration": "2 menit",
+      "title": "Rasio Senilai",
+      "kind": "simulasi",
+      "duration": "12 menit",
+      "ringkas": "Dua gelas beras dimasak dengan tiga gelas air. Kalau berasnya lima gelas, airnya berapa?",
+      "pola": "matematika",
+      "sampul": "gambar/nasi.webp",
+      "skrip": "rasio",
+      "soal": [
+        [
+          4,
+          5,
+          6
+        ]
+      ],
       "blocks": [
         {
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Berasnya ditambah, airnya berapa?"
+        },
+        {
+          "type": "image",
+          "src": "gambar/nasi.webp",
+          "alt": "Dapur dengan panci kecil, 2 gelas beras, dan 3 gelas air. Di sebelahnya ada panci merah besar, 5 gelas beras, dan kendi air bertanda tanya",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
           "type": "text",
-          "html": "<p><b>Faktor skala</b> dipakai saat memperbesar atau memperkecil gambar. Foto 4 cm × 6 cm yang diperbesar dengan faktor skala 3 menjadi 12 cm × 18 cm. Jika panjang dan lebar dikalikan dengan bilangan yang <i>berbeda</i>, gambarnya menjadi gepeng atau memanjang (tidak proporsional). Mikroskop dengan perbesaran 400 kali juga memakai faktor skala 400.</p>"
+          "html": "<p>Biasanya 2 gelas beras dimasak dengan 3 gelas air. Hari ini berasnya 5 gelas.</p>"
+        },
+        {
+          "type": "tebak",
+          "id": "air",
+          "question": "<p>Berapa gelas air yang pas?</p>",
+          "options": [
+            "6 gelas",
+            "\\(7\\frac{1}{2}\\) gelas",
+            "8 gelas"
+          ],
+          "benar": 1,
+          "terbukti": "Setiap 1 gelas beras butuh \\(1\\frac{1}{2}\\) gelas air. Untuk 5 gelas beras, airnya \\(5 \\times 1\\frac{1}{2} = 7\\frac{1}{2}\\) gelas.",
+          "meleset": "Setiap 1 gelas beras butuh \\(1\\frac{1}{2}\\) gelas air, jadi 5 gelas beras butuh \\(7\\frac{1}{2}\\) gelas. Kalau beras dan airnya sama-sama ditambah 3, nasinya kurang air."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Takar sampai nasinya pas"
+        },
+        {
+          "type": "alat",
+          "nama": "takaran",
+          "title": "Takar beras dan airnya",
+          "caption": "<p>Takaran yang pas: 2 gelas beras untuk 3 gelas air. Lihat nasinya setiap kali takarannya berubah.</p>",
+          "misi": [
+            {
+              "k": "enam",
+              "t": "Masak 6 gelas beras dengan air yang pas"
+            },
+            {
+              "k": "tambah",
+              "t": "Coba cara menambah 3: 5 gelas beras dan 6 gelas air"
+            },
+            {
+              "k": "lima",
+              "t": "Temukan air yang pas untuk 5 gelas beras"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Kedua baris dikali bilangan yang sama"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 192\" role=\"img\" aria-label=\"Tabel rasio beras dan air: 1 dan satu setengah, 2 dan 3, 4 dan 6, 10 dan 15. Panah dari kolom 2 dan 3: dibagi 2, dikali 2, dan dikali 5, berlaku untuk kedua baris\"><rect x=\"74\" y=\"56\" width=\"64\" height=\"42\" rx=\"10\" fill=\"var(--w-d)\" fill-opacity=\"0.1\" stroke=\"var(--w-d)\" stroke-width=\"2\"/><rect x=\"74\" y=\"102\" width=\"64\" height=\"42\" rx=\"10\" fill=\"var(--w-j)\" fill-opacity=\"0.1\" stroke=\"var(--w-j)\" stroke-width=\"2\"/><text x=\"106\" y=\"84\" font-size=\"20\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--ink)\">1</text><text x=\"99\" y=\"130\" font-size=\"20\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--ink)\">1</text><text x=\"115\" y=\"119.08\" font-size=\"14\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--ink)\">1</text><path d=\"M107.66 123L122.34 123\" stroke=\"var(--ink)\" stroke-width=\"1.9\"/><text x=\"115\" y=\"135.88\" font-size=\"14\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--ink)\">2</text><rect x=\"144\" y=\"56\" width=\"64\" height=\"42\" rx=\"10\" fill=\"var(--w-d)\" fill-opacity=\"0.26\" stroke=\"var(--w-d)\" stroke-width=\"2\"/><rect x=\"144\" y=\"102\" width=\"64\" height=\"42\" rx=\"10\" fill=\"var(--w-j)\" fill-opacity=\"0.26\" stroke=\"var(--w-j)\" stroke-width=\"2\"/><text x=\"176\" y=\"84\" font-size=\"20\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--ink)\">2</text><text x=\"176\" y=\"130\" font-size=\"20\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--ink)\">3</text><rect x=\"214\" y=\"56\" width=\"64\" height=\"42\" rx=\"10\" fill=\"var(--w-d)\" fill-opacity=\"0.1\" stroke=\"var(--w-d)\" stroke-width=\"2\"/><rect x=\"214\" y=\"102\" width=\"64\" height=\"42\" rx=\"10\" fill=\"var(--w-j)\" fill-opacity=\"0.1\" stroke=\"var(--w-j)\" stroke-width=\"2\"/><text x=\"246\" y=\"84\" font-size=\"20\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--ink)\">4</text><text x=\"246\" y=\"130\" font-size=\"20\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--ink)\">6</text><rect x=\"284\" y=\"56\" width=\"64\" height=\"42\" rx=\"10\" fill=\"var(--w-d)\" fill-opacity=\"0.1\" stroke=\"var(--w-d)\" stroke-width=\"2\"/><rect x=\"284\" y=\"102\" width=\"64\" height=\"42\" rx=\"10\" fill=\"var(--w-j)\" fill-opacity=\"0.1\" stroke=\"var(--w-j)\" stroke-width=\"2\"/><text x=\"316\" y=\"84\" font-size=\"20\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--ink)\">10</text><text x=\"316\" y=\"130\" font-size=\"20\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--ink)\">15</text><text x=\"34\" y=\"83\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--w-d)\">beras</text><text x=\"34\" y=\"129\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--w-j)\">air</text><path d=\"M168 50Q139.0 14 110 50\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"2\"/><path d=\"M110 50l9 -7M110 50l-1 -11\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"139\" y=\"26\" font-size=\"16\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--w-s)\">: 2</text><path d=\"M184 50Q213.0 14 242 50\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"2\"/><path d=\"M242 50l-9 -7M242 50l1 -11\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"213\" y=\"26\" font-size=\"16\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--w-s)\">× 2</text><path d=\"M180 150Q246.0 190 312 150\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"2\"/><path d=\"M312 150l-9 7M312 150l1 11\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"246\" y=\"187\" font-size=\"16\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--w-s)\">× 5</text></svg>",
+          "caption": "Semua kolom punya rasio \\(2 : 3\\). Dari satu kolom ke kolom lain, beras dan air dikali atau dibagi bilangan yang sama."
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Seperti pecahan senilai"
+        },
+        {
+          "type": "callout",
+          "variant": "rumus",
+          "title": "Rasio senilai",
+          "html": "\\[a : b = (a \\times n) : (b \\times n)\\]\n<p>Kalau \\(a : b = c : d\\), maka berlaku kali silang:</p>\n\\[a \\times d = b \\times c\\]\n<p>Kali silang berguna saat pengalinya tidak bulat.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Cari bilangan yang hilang",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Pakai nilai satu bagian",
+              "question": "<p>Foto selebar 10&nbsp;cm dan sepanjang 15&nbsp;cm diperbesar sampai panjangnya 45&nbsp;cm. Berapa lebarnya?</p>",
+              "steps": [
+                "<p>Sederhanakan: \\(10 : 15 = 2 : 3\\).</p>",
+                "<p>Panjangnya 3 bagian, jadi satu bagian \\(45 : 3 = 15\\) cm.</p>",
+                "<p>Lebarnya 2 bagian: \\(2 \\times 15 = 30\\) cm.</p>"
+              ]
+            },
+            {
+              "judul": "Pakai kali silang",
+              "question": "<p>Adonan donat memakai 6 butir telur untuk 8 cangkir tepung. Berapa cangkir tepung untuk 15 butir telur?</p>",
+              "steps": [
+                "<p>Tulis rasionya: \\(6 : 8 = 15 : x\\).</p>",
+                "<p>\\(6 \\times x = 8 \\times 15 =\\) [[120]]</p>",
+                "<p>\\(x = 120 : 6 =\\) [[20]] cangkir</p>"
+              ]
+            },
+            {
+              "judul": "Giliranmu",
+              "question": "<p>Bubur untuk 4 porsi memakai 90 gram kacang hijau. Berapa gram untuk 14 porsi?</p>",
+              "jawab": "315",
+              "satuan": "gram",
+              "keliru": [
+                {
+                  "jawab": "100",
+                  "html": "Porsinya bertambah 10, tetapi kacang hijaunya bukan bertambah 10 gram."
+                },
+                {
+                  "jawab": "360",
+                  "html": "Itu untuk 16 porsi. 14 porsi sama dengan \\(3\\frac{1}{2}\\) kali resepnya."
+                }
+              ],
+              "bahas": "\\(14 : 4 = 3{,}5\\), jadi kacang hijaunya \\(3{,}5 \\times 90 = 315\\) gram."
+            }
+          ]
+        },
+        {
+          "type": "cerita",
+          "panel": [
+            {
+              "judul": "Abad ke-3 SM · Syene, Mesir",
+              "src": "gambar/cerita-sumur.webp",
+              "alt": "Ilustrasi sumur di Syene dengan cahaya Matahari di dasarnya",
+              "ukuran": [
+                600,
+                400
+              ],
+              "html": "<p>Tengah hari di puncak musim panas, Matahari tepat di atas Syene. Cahayanya sampai ke dasar sumur.</p>"
+            },
+            {
+              "judul": "Hari yang sama · Iskandariah",
+              "src": "gambar/cerita-tongkat.webp",
+              "alt": "Ilustrasi Eratosthenes mengukur bayangan tongkat tegak di Iskandariah",
+              "ukuran": [
+                600,
+                400
+              ],
+              "html": "<p>Lebih jauh ke utara, tongkat tegak masih punya bayangan. Eratosthenes mengukur sudutnya: \\(\\frac{1}{50}\\) lingkaran.</p>"
+            },
+            {
+              "judul": "Kesimpulannya · Keliling Bumi",
+              "src": "gambar/cerita-iris.webp",
+              "alt": "Ilustrasi Bumi dibagi menjadi 50 iris yang sama, satu iris berwarna jingga",
+              "ukuran": [
+                600,
+                400
+              ],
+              "html": "<p>Jarak kedua kota 5.000 stadia, satu dari 50 bagian. Jadi keliling Bumi \\(50 \\times 5.000 = 250.000\\) stadia.</p>"
+            }
+          ],
+          "sumber": "Sumber: <a href=\"https://www.lindahall.org/about/news/scientist-of-the-day/eratosthenes-of-cyrene\">Linda Hall Library</a>, <a href=\"https://mathshistory.st-andrews.ac.uk/Biographies/Eratosthenes/\">MacTutor</a>, dan <a href=\"https://en.wikipedia.org/wiki/Eratosthenes\">Wikipedia</a>. Panjang satu stadion tidak pasti, jadi ketelitian hasilnya masih diperdebatkan."
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Dikali, bukan ditambah"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Ditambah bilangan yang sama",
+              "salah": "\\(2 : 3 = 5 : 6\\)",
+              "benar": "\\(2 : 3 = 4 : 6\\)",
+              "html": "<p>Menambah 3 ke keduanya mengubah rasionya. Mengali 2 tidak.</p>"
+            },
+            {
+              "judul": "Tempatnya tertukar",
+              "salah": "Panjang foto menjadi 45, jadi \\(10 : 15 = 45 : x\\)",
+              "benar": "Panjang foto menjadi 45, jadi \\(10 : 15 = x : 45\\)",
+              "html": "<p>Kalau di kiri lebar ditulis di depan, di kanan juga harus begitu.</p>"
+            }
+          ]
         },
         {
           "type": "callout",
           "variant": "info",
-          "title": "Konsep Esensial",
-          "html": "<p>Menghasilkan rasio setara melalui penggandaan/pembagian faktor skalar, melengkapi tabel nilai rasio.</p>"
+          "title": "Catatan buku",
+          "html": "<p>Halaman 104 menulis \\(12 : 16 = 5 : \\text{lebar} : 32\\). Angka 5 itu salah ketik. Seharusnya \\(12 : 16 = \\text{lebar} : 32\\), jadi lebarnya 24&nbsp;cm.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Sebuah foto 3 cm × 4 cm diperbesar sehingga lebarnya menjadi 12 cm. Agar tetap proporsional, panjangnya menjadi ....",
+          "question": "<p>Rasio yang senilai dengan \\(8 : 20\\) adalah&nbsp;…</p>",
           "options": {
-            "A": "13 cm",
-            "B": "16 cm",
-            "C": "9 cm",
-            "D": "15 cm"
+            "A": "\\(4 : 16\\)",
+            "B": "\\(6 : 15\\)",
+            "C": "\\(10 : 22\\)",
+            "D": "\\(12 : 24\\)"
           },
           "answer": "B",
-          "hint": "Faktor skala = 12 : 3.",
-          "explanation": "Faktor skala 4, sehingga panjangnya 4 × 4 = 16 cm. 13 cm diperoleh jika ditambah 9, bukan dikali."
+          "hint": "Sederhanakan dulu \\(8 : 20\\).",
+          "explanation": "\\(8 : 20 = 2 : 5\\) dan \\(6 : 15 = 2 : 5\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Kalau \\(x : 18 = 7 : 6\\), nilai \\(x\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "15",
+            "B": "19",
+            "C": "42",
+            "D": "21"
+          },
+          "answer": "D",
+          "hint": "Dari 6 ke 18 dikali berapa?",
+          "explanation": "\\(6 \\times 3 = 18\\), jadi \\(x = 7 \\times 3 = 21\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Rasio \\(3 : p\\) dan \\(q : 14\\) sama-sama senilai dengan \\(5 : 10\\). Nilai \\(p + q\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "13",
+            "B": "17",
+            "C": "34",
+            "D": "11"
+          },
+          "answer": "A",
+          "hint": "Bentuk paling sederhana dari \\(5 : 10\\) adalah \\(1 : 2\\).",
+          "explanation": "\\(3 : 6 = 1 : 2\\) dan \\(7 : 14 = 1 : 2\\). Jadi \\(p + q = 6 + 7 = 13\\)."
         }
       ]
     },
     {
       "id": "bagian-bagian-keseluruhan",
-      "title": "Rasio Bagian-ke-Bagian vs Bagian-ke-Keseluruhan",
-      "kind": "latihan",
-      "duration": "2 menit",
+      "title": "Bagian dan Keseluruhan",
+      "kind": "simulasi",
+      "duration": "11 menit",
+      "ringkas": "Upah Rp80.000 dibagi menurut lama kerja. Berapa bagian masing-masing?",
+      "pola": "matematika",
+      "sampul": "gambar/cuci-mobil.webp",
+      "skrip": "rasio",
+      "soal": [
+        [
+          7,
+          9,
+          10,
+          11,
+          12,
+          17,
+          31,
+          32
+        ]
+      ],
       "blocks": [
         {
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Membagi upah mencuci mobil"
+        },
+        {
+          "type": "image",
+          "src": "gambar/cuci-mobil.webp",
+          "alt": "Dua orang mencuci mobil yang penuh busa. Yang berbaju biru menggosok, yang berbaju jingga menyiram dengan slang. Di bangku ada amplop bertuliskan Rp80.000",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
           "type": "text",
-          "html": "<p>Di toko ada cokelat 100 g seharga Rp15.000,00 dan cokelat 250 g seharga Rp35.000,00. Mana yang lebih hemat? Kita bandingkan harga <b>untuk setiap 1 gram</b> (atau setiap 100 gram). Rasio dua besaran yang <b>berbeda satuannya</b> seperti ini disebut <b>laju</b>.</p>"
+          "html": "<p>Yang berbaju biru bekerja 1 jam, yang berbaju jingga 3 jam. Upah Rp80.000 dibagi menurut lama kerjanya.</p>"
+        },
+        {
+          "type": "tebak",
+          "id": "upah",
+          "question": "<p>Berapa upah yang berbaju biru?</p>",
+          "options": [
+            "Rp20.000",
+            "Sepertiganya, sekitar Rp26.700",
+            "Setengahnya, Rp40.000"
+          ],
+          "benar": 0,
+          "terbukti": "Seluruhnya 4 bagian, jadi satu bagian Rp20.000. Yang berbaju jingga mendapat 3 bagian, Rp60.000.",
+          "meleset": "Seluruhnya \\(1 + 3 = 4\\) bagian, jadi satu bagian Rp20.000. Upahnya sepertiga dari upah temannya, tetapi seperempat dari seluruh upah."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Potong batangnya menjadi bagian yang sama"
+        },
+        {
+          "type": "alat",
+          "nama": "batang",
+          "title": "Satu potong berapa rupiah?",
+          "caption": "<p>Pilih yang diketahui, jumlahnya atau selisihnya. Lalu atur rasio dan uangnya.</p>",
+          "misi": [
+            {
+              "k": "upah",
+              "t": "Bagi jumlah Rp80.000 dengan rasio \\(1 : 3\\)"
+            },
+            {
+              "k": "tetap",
+              "t": "Ganti rasionya menjadi \\(2 : 6\\). Apakah upahnya berubah?"
+            },
+            {
+              "k": "selisih",
+              "t": "Pilih Selisihnya, lalu buat selisih Rp40.000 dengan rasio \\(3 : 5\\)"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Semua bagian sama besar"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 216\" role=\"img\" aria-label=\"Rasio biru terhadap jingga 2 banding 3 digambar sebagai 5 balok sama besar: 2 biru dan 3 jingga. Biru adalah dua perlima dari seluruhnya dan jingga tiga perlima\"><path d=\"M20 42v-8H144v8\" fill=\"none\" stroke=\"var(--w-d)\" stroke-width=\"2.2\"/><text x=\"84\" y=\"26\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--w-d)\">2 bagian</text><path d=\"M148 42v-8H336v8\" fill=\"none\" stroke=\"var(--w-j)\" stroke-width=\"2.2\"/><text x=\"244\" y=\"26\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--w-j)\">3 bagian</text><rect x=\"20\" y=\"48\" width=\"60\" height=\"44\" rx=\"7\" fill=\"var(--w-d)\"/><rect x=\"84\" y=\"48\" width=\"60\" height=\"44\" rx=\"7\" fill=\"var(--w-d)\"/><rect x=\"148\" y=\"48\" width=\"60\" height=\"44\" rx=\"7\" fill=\"var(--w-j)\"/><rect x=\"212\" y=\"48\" width=\"60\" height=\"44\" rx=\"7\" fill=\"var(--w-j)\"/><rect x=\"276\" y=\"48\" width=\"60\" height=\"44\" rx=\"7\" fill=\"var(--w-j)\"/><path d=\"M20 98v8H336v-8\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"2.2\"/><text x=\"180\" y=\"126\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--ink)\">seluruhnya 5 bagian</text><text x=\"64\" y=\"170\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--w-d)\">biru</text><text x=\"102\" y=\"159.96\" font-size=\"18\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--w-d)\">2</text><path d=\"M93.42 165L110.58 165\" stroke=\"var(--w-d)\" stroke-width=\"1.9\"/><text x=\"102\" y=\"181.56\" font-size=\"18\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--w-d)\">5</text><text x=\"248\" y=\"170\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--w-j)\">jingga</text><text x=\"294\" y=\"159.96\" font-size=\"18\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--w-j)\">3</text><path d=\"M285.42 165L302.58 165\" stroke=\"var(--w-j)\" stroke-width=\"1.9\"/><text x=\"294\" y=\"181.56\" font-size=\"18\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--w-j)\">5</text><text x=\"180\" y=\"170\" font-size=\"15\" font-weight=\"600\" text-anchor=\"middle\" fill=\"var(--ink)\">dan</text><text x=\"180\" y=\"206\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--ink)\">dari seluruhnya</text></svg>",
+          "caption": "Biru \\(\\frac{2}{3}\\) dari jingga, tetapi hanya \\(\\frac{2}{5}\\) dari seluruhnya."
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Cari nilai satu bagian dulu"
         },
         {
           "type": "callout",
-          "variant": "info",
-          "title": "Konsep Esensial",
-          "html": "<p>Model pita (bar model) / diagram balok untuk memecahkan soal jumlah total dan selisih dua besaran.</p>"
+          "variant": "rumus",
+          "title": "Nilai satu bagian",
+          "html": "<p>Untuk rasio \\(a : b\\) yang jumlahnya diketahui:</p>\n\\[\\text{satu bagian} = \\frac{\\text{jumlah}}{a + b}\\]\n<p>Kalau yang diketahui selisihnya, dengan \\(b\\) lebih besar:</p>\n\\[\\text{satu bagian} = \\frac{\\text{selisih}}{b - a}\\]"
         },
         {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Ibu membeli 2,8 kg mangga dan 4,2 kg jeruk. Tentukan rasio mangga terhadap jeruk dalam bentuk paling sederhana, dan pecahan mangga dari seluruh buah.</p>",
-          "steps": [
-            "Rasio: 2,8 : 4,2. Kalikan 10 agar bulat: 28 : 42.",
-            "FPB(28, 42) = 14, sehingga 28 : 42 = 2 : 3.",
-            "Seluruh buah terdiri atas 2 + 3 = 5 bagian, jadi mangga = \\(\\tfrac{2}{5}\\) dari seluruh buah."
+          "type": "text",
+          "html": "<p>Kalau yang diketahui salah satunya saja, bagi nilai itu dengan banyak bagiannya sendiri.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Jumlah, selisih, atau salah satunya",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Jumlahnya diketahui",
+              "question": "<p>Sebanyak 45 kue terdiri atas kue cokelat dan kue keju dengan rasio \\(4 : 5\\). Berapa masing-masing?</p>",
+              "steps": [
+                "<p>Seluruhnya \\(4 + 5 = 9\\) bagian.</p>",
+                "<p>Satu bagian \\(45 : 9 = 5\\) kue.</p>",
+                "<p>Cokelat \\(4 \\times 5 = 20\\) kue, keju \\(5 \\times 5 = 25\\) kue.</p>"
+              ]
+            },
+            {
+              "judul": "Selisihnya diketahui",
+              "question": "<p>Rasio tabungan kakak dan adik \\(7 : 4\\). Selisihnya Rp150.000. Berapa tabungan adik?</p>",
+              "steps": [
+                "<p>Selisihnya \\(7 - 4 =\\) [[3]] bagian.</p>",
+                "<p>Satu bagian \\(150.000 : 3 =\\) [[50.000]] rupiah.</p>",
+                "<p>Tabungan adik \\(4 \\times 50.000 =\\) [[200.000]] rupiah.</p>"
+              ]
+            },
+            {
+              "judul": "Giliranmu",
+              "question": "<p>Rasio buku cerita dan komik di sebuah lemari \\(8 : 3\\). Buku ceritanya 56. Berapa semua buku di lemari itu?</p>",
+              "jawab": "77",
+              "satuan": "buku",
+              "keliru": [
+                {
+                  "jawab": "21",
+                  "html": "Itu banyak komiknya. Yang ditanya semua buku."
+                },
+                {
+                  "jawab": "35",
+                  "html": "Itu selisihnya. Yang ditanya semua buku."
+                }
+              ],
+              "bahas": "Satu bagian \\(56 : 8 = 7\\) buku. Semuanya \\(8 + 3 = 11\\) bagian, jadi \\(11 \\times 7 = 77\\) buku."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Baca lagi apa yang diketahui"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Dibagi salah satu bagiannya",
+              "salah": "Rasio \\(1 : 3\\), jadi yang pertama mendapat \\(\\frac{1}{3}\\) dari seluruhnya",
+              "benar": "Rasio \\(1 : 3\\), jadi yang pertama mendapat \\(\\frac{1}{4}\\) dari seluruhnya",
+              "html": "<p>Seluruhnya \\(1 + 3 = 4\\) bagian.</p>"
+            },
+            {
+              "judul": "Selisih dibagi jumlah bagian",
+              "salah": "Rasio \\(2 : 5\\) dengan selisih 30, jadi satu bagian \\(30 : 7\\)",
+              "benar": "Rasio \\(2 : 5\\) dengan selisih 30, jadi satu bagian \\(30 : 3\\)",
+              "html": "<p>Selisihnya hanya \\(5 - 2 = 3\\) bagian.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Rasio pita merah dan pita putih \\(5 : 7\\). Pita putih adalah&nbsp;… dari seluruh pita.</p>",
+          "options": {
+            "A": "\\(\\frac{5}{7}\\)",
+            "B": "\\(\\frac{5}{12}\\)",
+            "C": "\\(\\frac{7}{12}\\)",
+            "D": "\\(\\frac{7}{5}\\)"
+          },
+          "answer": "C",
+          "hint": "Ada berapa bagian seluruhnya?",
+          "explanation": "Seluruhnya \\(5 + 7 = 12\\) bagian, dan pita putih 7 bagian."
+        },
+        {
+          "type": "check",
+          "question": "<p>Dalam kotak ada 36 pensil merah dan biru dengan rasio \\(7 : 5\\). Banyak pensil biru adalah&nbsp;…</p>",
+          "options": {
+            "A": "15",
+            "B": "21",
+            "C": "18",
+            "D": "6"
+          },
+          "answer": "A",
+          "hint": "Biru disebut belakangan, jadi 5 bagian.",
+          "explanation": "Satu bagian \\(36 : 12 = 3\\) pensil, jadi pensil biru \\(5 \\times 3 = 15\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Keliling taman berbentuk persegi panjang 84&nbsp;m. Rasio panjang dan lebarnya \\(9 : 5\\). Panjang taman itu&nbsp;…</p>",
+          "options": {
+            "A": "54&nbsp;m",
+            "B": "27&nbsp;m",
+            "C": "15&nbsp;m",
+            "D": "42&nbsp;m"
+          },
+          "answer": "B",
+          "hint": "Panjang ditambah lebar hanya setengah dari kelilingnya.",
+          "explanation": "Panjang ditambah lebar \\(84 : 2 = 42\\) m, yaitu 14 bagian. Satu bagian 3&nbsp;m, jadi panjangnya \\(9 \\times 3 = 27\\) m."
+        }
+      ]
+    },
+    {
+      "id": "rasio-tiga-bagian",
+      "title": "Rasio Tiga Bagian",
+      "kind": "simulasi",
+      "duration": "14 menit",
+      "ringkas": "Semen, pasir, dan kerikil dicampur bersama. Rasio juga bisa membandingkan tiga hal sekaligus.",
+      "pola": "matematika",
+      "sampul": "gambar/beton.webp",
+      "skrip": "rasio",
+      "blocks": [
+        {
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Berapa ember pasirnya?"
+        },
+        {
+          "type": "image",
+          "src": "gambar/beton.webp",
+          "alt": "Tukang di samping mesin pengaduk. Di depannya ada 1 ember biru berisi semen, 2 ember jingga berisi pasir, dan 3 ember hijau berisi kerikil",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Setiap 1 ember semen dicampur dengan 2 ember pasir dan 3 ember kerikil. Tukang menyiapkan 24 ember bahan.</p>"
+        },
+        {
+          "type": "tebak",
+          "id": "pasir",
+          "question": "<p>Berapa ember yang berisi pasir?</p>",
+          "options": [
+            "6 ember",
+            "8 ember",
+            "12 ember"
           ],
-          "answer": "2 : 3, dan mangga \\(\\tfrac{2}{5}\\) bagian"
+          "benar": 1,
+          "terbukti": "Seluruhnya \\(1 + 2 + 3 = 6\\) bagian, jadi satu bagian 4 ember. Pasirnya 2 bagian, 8 ember.",
+          "meleset": "Seluruhnya \\(1 + 2 + 3 = 6\\) bagian, jadi satu bagian \\(24 : 6 = 4\\) ember. Pasirnya 2 bagian, 8 ember."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Gabungkan dan ubah rasionya"
+        },
+        {
+          "type": "alat",
+          "nama": "samakan",
+          "title": "Samakan balok jingga",
+          "caption": "<p>Kedua rasio punya satu warna yang sama, jingga. Kalikan tiap baris sampai panjang jingganya sama.</p>",
+          "misi": [
+            {
+              "k": "temu",
+              "t": "Gabungkan Pasangan 1, yaitu \\(3 : 2\\) dan \\(3 : 4\\)"
+            },
+            {
+              "k": "sekali",
+              "t": "Di Pasangan 2, cukup kalikan satu baris"
+            },
+            {
+              "k": "akhir",
+              "t": "Gabungkan juga Pasangan 3"
+            }
+          ]
+        },
+        {
+          "type": "alat",
+          "nama": "pindah",
+          "title": "Pindahkan atau tambah",
+          "caption": "<p>Toples kiri berisi 18 kelereng, toples kanan 6. Dua cara ini mengubah rasionya dengan cara berbeda.</p>",
+          "misi": [
+            {
+              "k": "sama",
+              "t": "Pindahkan kelereng sampai rasionya \\(1 : 1\\)"
+            },
+            {
+              "k": "balik",
+              "t": "Pindahkan sampai rasionya \\(1 : 3\\)"
+            },
+            {
+              "k": "tambah",
+              "t": "Pilih Tambah dari luar, lalu buat rasionya \\(2 : 1\\)"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Cari apa yang tetap"
+        },
+        {
+          "type": "text",
+          "html": "<table><thead><tr><th>Kejadian</th><th>Yang tetap</th></tr></thead><tbody><tr><td>Kelereng dipindahkan</td><td>Jumlah seluruhnya</td></tr><tr><td>Kelereng ditambah dari luar</td><td>Isi toples yang satunya</td></tr><tr><td>Umur beberapa tahun lagi</td><td>Selisih umurnya</td></tr></tbody></table>\n<p>Yang tetap itulah pegangannya. Dari situ kamu bisa menghitung nilai satu bagian yang baru.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Samakan yang sama-sama ada"
+        },
+        {
+          "type": "callout",
+          "variant": "rumus",
+          "title": "Rasio tiga bagian",
+          "html": "<p>Rasio \\(a : b : c\\) berarti seluruhnya \\(a + b + c\\) bagian.</p>\n\\[\\text{satu bagian} = \\frac{\\text{jumlah}}{a + b + c}\\]\n<p>Untuk menggabungkan \\(a : b\\) dan \\(b : c\\), kalikan keduanya sampai angka untuk \\(b\\) sama. Pakai KPK-nya.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Dari menggabungkan sampai umur",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Gabungkan dua rasio",
+              "question": "<p>Rasio kelereng A dan B \\(5 : 6\\). Rasio kelereng B dan C \\(4 : 7\\). Berapa rasio ketiganya?</p>",
+              "steps": [
+                "<p>Yang sama-sama ada adalah B, angkanya 6 dan 4. KPK-nya 12.</p>",
+                "<p>A dan B: \\(5 : 6 = 10 : 12\\). B dan C: \\(4 : 7 = 12 : 21\\).</p>",
+                "<p>Rasio A, B, dan C adalah \\(10 : 12 : 21\\).</p>"
+              ]
+            },
+            {
+              "judul": "Dipindahkan sampai pas",
+              "question": "<p>Toples A berisi 40 kelereng dan toples B 16. Berapa yang dipindahkan dari A supaya rasionya \\(4 : 3\\)?</p>",
+              "steps": [
+                "<p>Jumlahnya tetap \\(40 + 16 =\\) [[56]] kelereng, yaitu 7 bagian.</p>",
+                "<p>Satu bagian \\(56 : 7 =\\) [[8]], jadi A harus berisi \\(4 \\times 8 =\\) [[32]].</p>",
+                "<p>Yang dipindahkan \\(40 - 32 = 8\\) kelereng.</p>"
+              ]
+            },
+            {
+              "judul": "Giliranmu",
+              "question": "<p>Rasio umur adik dan kakak \\(3 : 5\\). Enam tahun lagi jumlah umur mereka 36 tahun. Berapa umur kakak sekarang?</p>",
+              "jawab": "15",
+              "satuan": "tahun",
+              "keliru": [
+                {
+                  "jawab": "22,5",
+                  "html": "36 itu jumlah umur enam tahun lagi, bukan sekarang."
+                },
+                {
+                  "jawab": "18,75",
+                  "html": "Keduanya bertambah 6 tahun, jadi jumlahnya bertambah 12."
+                },
+                {
+                  "jawab": "21",
+                  "html": "Itu umur kakak enam tahun lagi."
+                }
+              ],
+              "bahas": "Jumlah umur sekarang \\(36 - 12 = 24\\) tahun, yaitu 8 bagian. Satu bagian 3 tahun, jadi umur kakak \\(5 \\times 3 = 15\\) tahun."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Jangan langsung disambung"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Dua rasio langsung disambung",
+              "salah": "Rasio A dan B \\(1 : 2\\), rasio B dan C \\(3 : 4\\), jadi rasio ketiganya \\(1 : 2 : 4\\)",
+              "benar": "Rasio A dan B \\(3 : 6\\), rasio B dan C \\(6 : 8\\), jadi rasio ketiganya \\(3 : 6 : 8\\)",
+              "html": "<p>Angka B-nya 2 di satu rasio dan 3 di rasio lain. Samakan dulu menjadi 6.</p>"
+            },
+            {
+              "judul": "Rasio umur dianggap tetap",
+              "salah": "Umur 10 dan 30 tahun, rasionya \\(1 : 3\\). Sepuluh tahun lagi tetap \\(1 : 3\\)",
+              "benar": "Sepuluh tahun lagi umurnya 20 dan 40 tahun, rasionya \\(1 : 2\\)",
+              "html": "<p>Yang tetap selisihnya, 20 tahun.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Uang Rp360.000 dibagi dengan rasio \\(3 : 4 : 5\\). Bagian yang terbesar adalah&nbsp;…</p>",
+          "options": {
+            "A": "Rp90.000",
+            "B": "Rp120.000",
+            "C": "Rp72.000",
+            "D": "Rp150.000"
+          },
+          "answer": "D",
+          "hint": "Hitung dulu nilai satu bagian.",
+          "explanation": "Satu bagian \\(360.000 : 12 = 30.000\\) rupiah. Yang terbesar \\(5 \\times 30.000 = 150.000\\) rupiah."
+        },
+        {
+          "type": "check",
+          "question": "<p>Rasio P dan Q \\(5 : 4\\). Rasio Q dan R \\(6 : 7\\). Rasio P, Q, dan R adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(5 : 4 : 7\\)",
+            "B": "\\(5 : 10 : 7\\)",
+            "C": "\\(15 : 12 : 14\\)",
+            "D": "\\(30 : 24 : 7\\)"
+          },
+          "answer": "C",
+          "hint": "Samakan dulu angka untuk Q.",
+          "explanation": "KPK dari 4 dan 6 adalah 12. \\(5 : 4 = 15 : 12\\) dan \\(6 : 7 = 12 : 14\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Minuman 12 liter berisi sirup dan air dengan rasio \\(1 : 5\\). Supaya rasionya menjadi \\(1 : 2\\), sirup yang harus ditambahkan&nbsp;…</p>",
+          "options": {
+            "A": "3 liter",
+            "B": "4 liter",
+            "C": "5 liter",
+            "D": "2 liter"
+          },
+          "answer": "A",
+          "hint": "Airnya tetap. Berapa liter airnya?",
+          "explanation": "Sirupnya 2 liter dan airnya 10 liter. Supaya \\(1 : 2\\), sirupnya harus 5 liter, jadi tambah 3 liter."
         }
       ]
     },
     {
       "id": "laju-satuan-unit-rate",
-      "title": "Laju Perubahan Satuan (Unit Rate) dan Analisis Harga Terbaik",
-      "kind": "latihan",
-      "duration": "7 menit",
+      "title": "Harga Satuan dan Laju",
+      "kind": "simulasi",
+      "duration": "14 menit",
+      "ringkas": "Pulau Komodo dihuni 1.727 komodo, Nusa Kode hanya 57. Di mana komodo lebih berdesakan?",
+      "pola": "matematika",
+      "sampul": "gambar/komodo.webp",
+      "skrip": "rasio",
+      "soal": [
+        [
+          14,
+          15,
+          18
+        ]
+      ],
       "blocks": [
         {
-          "type": "example",
-          "title": "Contoh soal 1",
-          "question": "<p>Mobil A menempuh 240 km dengan 16 liter bensin, mobil B menempuh 378 km dengan 27 liter. Mobil mana yang lebih irit?</p>",
-          "steps": [
-            "Mobil A: 240 : 16 = 15 km per liter.",
-            "Mobil B: 378 : 27 = 14 km per liter.",
-            "Mobil A menempuh jarak lebih jauh untuk setiap liter, jadi lebih irit."
-          ],
-          "answer": "Mobil A"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Pulau mana yang lebih padat?"
         },
         {
-          "type": "example",
-          "title": "Contoh soal 2",
-          "question": "<p>Mesin penggiling mengolah 360 kg biji cokelat dalam 5 jam. Berapa lama mesin itu mengolah 900 kg?</p>",
-          "steps": [
-            "Laju mesin: 360 : 5 = 72 kg per jam.",
-            "Waktu untuk 900 kg: 900 : 72 = 12,5 jam."
+          "type": "image",
+          "src": "gambar/komodo.webp",
+          "alt": "Dua komodo di padang rumput kering. Di laut di belakangnya tampak satu pulau besar dan satu pulau kecil",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<table><thead><tr><th>Pulau</th><th>Komodo</th><th>Luas</th></tr></thead><tbody><tr><td>Pulau Komodo</td><td>1.727 ekor</td><td>311,5&nbsp;km²</td></tr><tr><td>Nusa Kode</td><td>57 ekor</td><td>7,8&nbsp;km²</td></tr></tbody></table>"
+        },
+        {
+          "type": "tebak",
+          "id": "padat",
+          "question": "<p>Di pulau mana komodo lebih berdesakan?</p>",
+          "options": [
+            "Pulau Komodo, jumlahnya jauh lebih banyak",
+            "Nusa Kode, walaupun jumlahnya sedikit",
+            "Sama saja"
           ],
-          "answer": "12,5 jam"
+          "benar": 1,
+          "terbukti": "Hitung untuk setiap 1&nbsp;km². Pulau Komodo sekitar 5,5 ekor, Nusa Kode sekitar 7,3 ekor.",
+          "meleset": "Jumlah yang banyak bisa tersebar di tempat yang luas. Hitung untuk setiap 1&nbsp;km²: Pulau Komodo sekitar 5,5 ekor, Nusa Kode sekitar 7,3 ekor."
+        },
+        {
+          "type": "text",
+          "html": "<p>Banyak komodo dari <a href=\"https://bali.antaranews.com/berita/137486/populasi-komodo-masih-stabil\">berita Antara</a>, luas pulau dari buku siswa halaman 116.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Buat salah satunya menjadi 1"
+        },
+        {
+          "type": "alat",
+          "nama": "kemasan",
+          "title": "Botol mana yang lebih hemat?",
+          "caption": "<p>Botol kecil berisi 400 ml seharga Rp8.000. Botol besar berisi 750 ml.</p>",
+          "misi": [
+            {
+              "k": "banyak",
+              "t": "Bandingkan harga keduanya untuk 1.200 ml"
+            },
+            {
+              "k": "impas",
+              "t": "Cari harga botol besar supaya keduanya sama murah"
+            },
+            {
+              "k": "murah",
+              "t": "Buat botol besar lebih murah"
+            }
+          ]
+        },
+        {
+          "type": "alat",
+          "nama": "lomba",
+          "title": "Siapa yang lebih cepat?",
+          "caption": "<p>Biru menempuh 12&nbsp;m dalam 4 detik. Jingga menempuh 20&nbsp;m dalam 8 detik.</p>",
+          "misi": [
+            {
+              "k": "delapan",
+              "t": "Jalankan sampai detik ke-8. Siapa yang di depan?"
+            },
+            {
+              "k": "satu",
+              "t": "Baca jarak keduanya pada detik ke-1"
+            },
+            {
+              "k": "imbang",
+              "t": "Ubah jarak jingga sampai lajunya sama"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Sama-sama untuk satu"
+        },
+        {
+          "type": "text",
+          "html": "<p>Kalau semua angkanya berbeda, sulit membandingkannya. Buat salah satunya menjadi 1, lalu bandingkan yang lain. Hasilnya disebut laju, dan satuannya ikut ditulis.</p>\n<table><thead><tr><th>Yang diketahui</th><th>Untuk 1</th></tr></thead><tbody><tr><td>1.727 komodo di 311,5&nbsp;km²</td><td>sekitar 5,5 ekor per km²</td></tr><tr><td>Rp8.000 untuk 400 ml</td><td>Rp20 per ml</td></tr><tr><td>12&nbsp;m dalam 4 detik</td><td>3&nbsp;m per detik</td></tr></tbody></table>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Bagi dengan yang dijadikan 1"
+        },
+        {
+          "type": "callout",
+          "variant": "rumus",
+          "title": "Harga satuan dan laju",
+          "html": "\\[\\text{harga satuan} = \\frac{\\text{harga}}{\\text{banyak barang}}\\]\n\\[\\text{laju} = \\frac{\\text{jarak}}{\\text{waktu}}\\]\n<p>Yang dijadikan 1 menjadi pembagi. Harga per kg berarti harga dibagi banyak kg.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Harga, waktu, lalu nadi",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Harga satu barang",
+              "question": "<p>Satu lusin sendok harganya Rp54.000. Berapa harga 8 sendok?</p>",
+              "steps": [
+                "<p>Satu lusin berisi 12 sendok.</p>",
+                "<p>Harga satu sendok \\(54.000 : 12 = 4.500\\) rupiah.</p>",
+                "<p>Harga 8 sendok \\(8 \\times 4.500 = 36.000\\) rupiah.</p>"
+              ]
+            },
+            {
+              "judul": "Menit untuk setiap kilometer",
+              "question": "<p>Sepeda menempuh 4,5&nbsp;km dalam 18 menit. Dengan laju yang sama, berapa lama untuk 7&nbsp;km?</p>",
+              "steps": [
+                "<p>Satu kilometer butuh \\(18 : 4{,}5 =\\) [[4]] menit.</p>",
+                "<p>Tujuh kilometer butuh \\(7 \\times 4 =\\) [[28]] menit.</p>"
+              ]
+            },
+            {
+              "judul": "Giliranmu",
+              "question": "<p>Nadi berdenyut 18 kali dalam 15 detik. Berapa kali dalam 1 menit?</p>",
+              "jawab": "72",
+              "satuan": "kali",
+              "keliru": [
+                {
+                  "jawab": "1,2",
+                  "html": "Itu untuk 1 detik. Satu menit berisi 60 detik."
+                },
+                {
+                  "jawab": "63",
+                  "html": "Waktunya bertambah 45 detik, tetapi denyutnya bukan bertambah 45 kali."
+                }
+              ],
+              "bahas": "Satu menit sama dengan 4 kali 15 detik, jadi \\(4 \\times 18 = 72\\) kali."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Jangan tertipu angka besar"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Pembaginya terbalik",
+              "salah": "Harga 4&nbsp;kg jeruk Rp30.000, jadi harga 1&nbsp;kg \\(4 : 30.000\\)",
+              "benar": "Harga 4&nbsp;kg jeruk Rp30.000, jadi harga 1&nbsp;kg \\(30.000 : 4\\)",
+              "html": "<p>Yang dicari harga untuk 1&nbsp;kg, jadi pembaginya banyak kg.</p>"
+            },
+            {
+              "judul": "Kemasan besar dianggap pasti hemat",
+              "salah": "Kemasan besar pasti lebih murah",
+              "benar": "Bandingkan dulu harga untuk 1 ml atau 100 gram",
+              "html": "<p>Yang menentukan harga satuannya, bukan besar kemasannya.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Rasio 45 menit terhadap 2 jam dalam bentuk paling sederhana adalah ....",
+          "question": "<p>Mi yang sama dijual dalam empat pilihan. Mana yang paling hemat?</p>",
           "options": {
-            "A": "45 : 2",
-            "B": "3 : 8",
-            "C": "8 : 3",
-            "D": "9 : 4"
-          },
-          "answer": "B",
-          "hint": "Samakan satuannya: 2 jam = 120 menit.",
-          "explanation": "45 : 120. FPB(45, 120) = 15, sehingga rasionya 3 : 8."
-        },
-        {
-          "type": "check",
-          "question": "Seorang pelari menempuh 2 km dalam 12 menit. Dengan kecepatan yang sama, waktu untuk menempuh 5 km adalah ....",
-          "options": {
-            "A": "4,8 menit",
-            "B": "24 menit",
-            "C": "30 menit",
-            "D": "60 menit"
+            "A": "1 bungkus Rp3.600",
+            "B": "3 bungkus Rp10.500",
+            "C": "5 bungkus Rp16.500",
+            "D": "10 bungkus Rp34.000"
           },
           "answer": "C",
-          "hint": "Jarak dan waktu pada kecepatan tetap: senilai atau berbalik?",
-          "explanation": "Senilai: \\(\\tfrac{2}{5} = \\tfrac{12}{t}\\), sehingga t = 12 × 5 : 2 = 30 menit."
+          "hint": "Hitung harga satu bungkus di setiap pilihan.",
+          "explanation": "Harga satu bungkusnya Rp3.600, Rp3.500, Rp3.300, dan Rp3.400."
         },
         {
           "type": "check",
-          "question": "Air mineral kemasan 600 mL dijual Rp3.000,00 dan kemasan 1.500 mL dijual Rp6.000,00. Pernyataan yang benar adalah ....",
+          "question": "<p>Harga \\(1\\frac{1}{4}\\) kg anggur Rp60.000. Harga 3&nbsp;kg anggur adalah&nbsp;…</p>",
           "options": {
-            "A": "Kemasan 600 mL lebih murah per mL.",
-            "B": "Kemasan 1.500 mL lebih murah per mL.",
-            "C": "Keduanya sama murah per mL.",
-            "D": "Tidak dapat dibandingkan."
+            "A": "Rp180.000",
+            "B": "Rp225.000",
+            "C": "Rp128.000",
+            "D": "Rp144.000"
+          },
+          "answer": "D",
+          "hint": "Cari dulu harga 1&nbsp;kg.",
+          "explanation": "Harga 1&nbsp;kg \\(60.000 : 1{,}25 = 48.000\\) rupiah, jadi harga 3&nbsp;kg \\(3 \\times 48.000 = 144.000\\) rupiah."
+        },
+        {
+          "type": "check",
+          "question": "<p>Desa P berpenduduk 2.400 orang di wilayah 8&nbsp;km². Desa Q berpenduduk 1.750 orang di wilayah 5&nbsp;km². Pernyataan yang benar adalah&nbsp;…</p>",
+          "options": {
+            "A": "P lebih padat, karena penduduknya lebih banyak",
+            "B": "Q lebih padat, karena ada 350 orang di setiap 1&nbsp;km²",
+            "C": "P lebih padat, karena wilayahnya lebih luas",
+            "D": "Keduanya sama padat"
           },
           "answer": "B",
-          "hint": "Hitung harga per 100 mL masing-masing.",
-          "explanation": "600 mL: Rp3.000 : 6 = Rp500 per 100 mL. 1.500 mL: Rp6.000 : 15 = Rp400 per 100 mL. Kemasan besar lebih murah."
-        },
-        {
-          "type": "check",
-          "question": "Sebuah kran mengalirkan 45 liter air dalam 3 menit. Waktu untuk mengisi bak berisi 240 liter adalah ....",
-          "options": {
-            "A": "16 menit",
-            "B": "15 menit",
-            "C": "5,3 menit",
-            "D": "80 menit"
-          },
-          "answer": "A",
-          "hint": "Hitung debitnya dulu (liter per menit).",
-          "explanation": "Debit = 45 : 3 = 15 liter/menit. Waktu = 240 : 15 = 16 menit."
+          "hint": "Hitung banyak orang di setiap 1&nbsp;km².",
+          "explanation": "Desa P \\(2.400 : 8 = 300\\) orang per km². Desa Q \\(1.750 : 5 = 350\\) orang per km²."
         }
       ]
     },
     {
       "id": "perbandingan-senilai-tabel-persamaan",
-      "title": "Perbandingan Senilai: Karakteristik, Tabel, dan Persamaan y = kx",
-      "kind": "latihan",
-      "duration": "2 menit",
+      "title": "Perbandingan Senilai dan Grafiknya",
+      "kind": "simulasi",
+      "duration": "11 menit",
+      "ringkas": "Akuarium diisi dari keran yang sama derasnya. Setelah 5 menit, setinggi apa airnya?",
+      "pola": "matematika",
+      "sampul": "gambar/akuarium.webp",
+      "skrip": "nilai",
+      "lama": [
+        "grafik-perbandingan-senilai"
+      ],
+      "soal": [
+        [
+          13
+        ]
+      ],
       "blocks": [
         {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Sebuah mobil menghabiskan 8 liter bensin untuk menempuh 96 km. Berapa liter bensin untuk menempuh 150 km?</p>",
-          "steps": [
-            "Semakin jauh, semakin banyak bensin: perbandingan senilai.",
-            "\\(\\dfrac{8}{x} = \\dfrac{96}{150}\\), sehingga \\(x = \\dfrac{8 \\times 150}{96} = 12{,}5\\) liter."
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Setinggi apa airnya nanti?"
+        },
+        {
+          "type": "image",
+          "src": "gambar/akuarium.webp",
+          "alt": "Akuarium sedang diisi air dari keran. Penggaris di sisinya menunjukkan air setinggi 6 cm, pewaktu menunjukkan 2 menit, dan ikan mas menunggu di mangkuk kaca",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Akuarium kosong diisi dari keran. Setelah 2 menit, airnya setinggi 6&nbsp;cm.</p>"
+        },
+        {
+          "type": "tebak",
+          "id": "tinggi",
+          "question": "<p>Setinggi apa airnya setelah 5 menit?</p>",
+          "options": [
+            "9&nbsp;cm",
+            "15&nbsp;cm",
+            "30&nbsp;cm"
           ],
-          "answer": "12,5 liter"
-        }
-      ]
-    },
-    {
-      "id": "grafik-perbandingan-senilai",
-      "title": "Grafik Perbandingan Senilai pada Bidang Koordinat",
-      "kind": "artikel",
-      "duration": "2 menit",
-      "blocks": [
+          "benar": 1,
+          "terbukti": "Airnya naik 3&nbsp;cm setiap menit, jadi \\(5 \\times 3 = 15\\) cm.",
+          "meleset": "Dalam 2 menit airnya naik 6&nbsp;cm, berarti 3&nbsp;cm setiap menit. Setelah 5 menit, \\(5 \\times 3 = 15\\) cm."
+        },
         {
-          "type": "h",
-          "text": "Coba sendiri"
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Isi sambil melihat grafiknya"
+        },
+        {
+          "type": "alat",
+          "nama": "isi",
+          "title": "Buka kerannya",
+          "caption": "<p>Geser waktunya dan lihat titiknya. Lalu coba akuarium yang sudah berisi air.</p>",
+          "misi": [
+            {
+              "k": "lima",
+              "t": "Isi akuarium kosong dengan 3&nbsp;cm per menit sampai menit ke-5"
+            },
+            {
+              "k": "awal",
+              "t": "Pilih Sudah 4&nbsp;cm, lalu hitung tinggi dibagi waktu di dua menit yang berbeda"
+            },
+            {
+              "k": "landai",
+              "t": "Kembali ke akuarium kosong, lalu buat grafiknya paling landai"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Hasil baginya selalu sama"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 178\" role=\"img\" aria-label=\"Tiga grafik. Pertama garis lurus lewat titik nol: senilai. Kedua garis lurus yang mulai dari 4: bukan senilai. Ketiga garis melengkung lewat titik nol: bukan senilai\"><text x=\"64\" y=\"20\" font-size=\"16\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--w-s)\">senilai</text><path d=\"M22 34L22 132\" stroke=\"var(--ink)\" stroke-width=\"2\"/><path d=\"M22 132L112 132\" stroke=\"var(--ink)\" stroke-width=\"2\"/><text x=\"14\" y=\"146\" font-size=\"14\" font-weight=\"600\" text-anchor=\"middle\" fill=\"var(--muted)\">0</text><text x=\"118\" y=\"148\" font-size=\"15\" font-weight=\"700\" text-anchor=\"end\" fill=\"var(--ink)\">x</text><text x=\"13\" y=\"44\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--ink)\">y</text><path d=\"M42 129L42 135\" stroke=\"var(--ink)\" stroke-width=\"1.6\"/><path d=\"M62 129L62 135\" stroke=\"var(--ink)\" stroke-width=\"1.6\"/><path d=\"M82 129L82 135\" stroke=\"var(--ink)\" stroke-width=\"1.6\"/><path d=\"M102 129L102 135\" stroke=\"var(--ink)\" stroke-width=\"1.6\"/><path d=\"M22.0 132.0L24.0 129.8L26.0 127.6L28.0 125.4L30.0 123.2L32.0 121.0L34.0 118.8L36.0 116.6L38.0 114.4L40.0 112.2L42.0 110.0L44.0 107.8L46.0 105.6L48.0 103.4L50.0 101.2L52.0 99.0L54.0 96.8L56.0 94.6L58.0 92.4L60.0 90.2L62.0 88.0L64.0 85.8L66.0 83.6L68.0 81.4L70.0 79.2L72.0 77.0L74.0 74.8L76.0 72.6L78.0 70.4L80.0 68.2L82.0 66.0L84.0 63.8L86.0 61.6L88.0 59.4L90.0 57.2L92.0 55.0L94.0 52.8L96.0 50.6L98.0 48.4L100.0 46.2L102.0 44.0\" fill=\"none\" stroke=\"var(--w-s)\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle cx=\"22\" cy=\"132.0\" r=\"4.4\" fill=\"var(--w-s)\"/><circle cx=\"42\" cy=\"110.0\" r=\"4.4\" fill=\"var(--w-s)\"/><circle cx=\"62\" cy=\"88.0\" r=\"4.4\" fill=\"var(--w-s)\"/><circle cx=\"82\" cy=\"66.0\" r=\"4.4\" fill=\"var(--w-s)\"/><circle cx=\"102\" cy=\"44.0\" r=\"4.4\" fill=\"var(--w-s)\"/><text x=\"64\" y=\"168\" font-size=\"14\" font-weight=\"600\" text-anchor=\"middle\" fill=\"var(--ink)\">y : x tetap</text><text x=\"184\" y=\"20\" font-size=\"16\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--bad)\">bukan</text><path d=\"M142 34L142 132\" stroke=\"var(--ink)\" stroke-width=\"2\"/><path d=\"M142 132L232 132\" stroke=\"var(--ink)\" stroke-width=\"2\"/><text x=\"134\" y=\"146\" font-size=\"14\" font-weight=\"600\" text-anchor=\"middle\" fill=\"var(--muted)\">0</text><text x=\"238\" y=\"148\" font-size=\"15\" font-weight=\"700\" text-anchor=\"end\" fill=\"var(--ink)\">x</text><text x=\"133\" y=\"44\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--ink)\">y</text><path d=\"M162 129L162 135\" stroke=\"var(--ink)\" stroke-width=\"1.6\"/><path d=\"M182 129L182 135\" stroke=\"var(--ink)\" stroke-width=\"1.6\"/><path d=\"M202 129L202 135\" stroke=\"var(--ink)\" stroke-width=\"1.6\"/><path d=\"M222 129L222 135\" stroke=\"var(--ink)\" stroke-width=\"1.6\"/><path d=\"M142.0 106.0L144.0 104.5L146.0 103.0L148.0 101.5L150.0 100.0L152.0 98.5L154.0 97.0L156.0 95.5L158.0 94.0L160.0 92.5L162.0 91.0L164.0 89.5L166.0 88.0L168.0 86.5L170.0 85.0L172.0 83.5L174.0 82.0L176.0 80.5L178.0 79.0L180.0 77.5L182.0 76.0L184.0 74.5L186.0 73.0L188.0 71.5L190.0 70.0L192.0 68.5L194.0 67.0L196.0 65.5L198.0 64.0L200.0 62.5L202.0 61.0L204.0 59.5L206.0 58.0L208.0 56.5L210.0 55.0L212.0 53.5L214.0 52.0L216.0 50.5L218.0 49.0L220.0 47.5L222.0 46.0\" fill=\"none\" stroke=\"var(--bad)\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle cx=\"142\" cy=\"106.0\" r=\"4.4\" fill=\"var(--bad)\"/><circle cx=\"162\" cy=\"91.0\" r=\"4.4\" fill=\"var(--bad)\"/><circle cx=\"182\" cy=\"76.0\" r=\"4.4\" fill=\"var(--bad)\"/><circle cx=\"202\" cy=\"61.0\" r=\"4.4\" fill=\"var(--bad)\"/><circle cx=\"222\" cy=\"46.0\" r=\"4.4\" fill=\"var(--bad)\"/><text x=\"184\" y=\"168\" font-size=\"14\" font-weight=\"600\" text-anchor=\"middle\" fill=\"var(--ink)\">mulai dari 4</text><text x=\"304\" y=\"20\" font-size=\"16\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--bad)\">bukan</text><path d=\"M262 34L262 132\" stroke=\"var(--ink)\" stroke-width=\"2\"/><path d=\"M262 132L352 132\" stroke=\"var(--ink)\" stroke-width=\"2\"/><text x=\"254\" y=\"146\" font-size=\"14\" font-weight=\"600\" text-anchor=\"middle\" fill=\"var(--muted)\">0</text><text x=\"358\" y=\"148\" font-size=\"15\" font-weight=\"700\" text-anchor=\"end\" fill=\"var(--ink)\">x</text><text x=\"253\" y=\"44\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--ink)\">y</text><path d=\"M282 129L282 135\" stroke=\"var(--ink)\" stroke-width=\"1.6\"/><path d=\"M302 129L302 135\" stroke=\"var(--ink)\" stroke-width=\"1.6\"/><path d=\"M322 129L322 135\" stroke=\"var(--ink)\" stroke-width=\"1.6\"/><path d=\"M342 129L342 135\" stroke=\"var(--ink)\" stroke-width=\"1.6\"/><path d=\"M262.0 132.0L264.0 131.9L266.0 131.8L268.0 131.5L270.0 131.1L272.0 130.6L274.0 130.0L276.0 129.3L278.0 128.5L280.0 127.5L282.0 126.5L284.0 125.3L286.0 124.1L288.0 122.7L290.0 121.2L292.0 119.6L294.0 117.9L296.0 116.1L298.0 114.2L300.0 112.1L302.0 110.0L304.0 107.7L306.0 105.4L308.0 102.9L310.0 100.3L312.0 97.6L314.0 94.8L316.0 91.9L318.0 88.9L320.0 85.7L322.0 82.5L324.0 79.1L326.0 75.7L328.0 72.1L330.0 68.4L332.0 64.6L334.0 60.7L336.0 56.7L338.0 52.6L340.0 48.3L342.0 44.0\" fill=\"none\" stroke=\"var(--bad)\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle cx=\"262\" cy=\"132.0\" r=\"4.4\" fill=\"var(--bad)\"/><circle cx=\"282\" cy=\"126.5\" r=\"4.4\" fill=\"var(--bad)\"/><circle cx=\"302\" cy=\"110.0\" r=\"4.4\" fill=\"var(--bad)\"/><circle cx=\"322\" cy=\"82.5\" r=\"4.4\" fill=\"var(--bad)\"/><circle cx=\"342\" cy=\"44.0\" r=\"4.4\" fill=\"var(--bad)\"/><text x=\"304\" y=\"168\" font-size=\"14\" font-weight=\"600\" text-anchor=\"middle\" fill=\"var(--ink)\">melengkung</text></svg>",
+          "caption": "Senilai berarti garisnya lurus dan mulai dari \\((0, 0)\\). Kedua syarat itu harus terpenuhi."
+        },
+        {
+          "type": "text",
+          "html": "<p>Di akuarium yang mulanya kosong, tinggi dibagi waktu selalu 3. Waktunya dua kali lipat, tingginya juga dua kali lipat.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Satu bilangan untuk semua pasangan"
         },
         {
           "type": "callout",
-          "variant": "info",
-          "title": "Konsep Esensial",
-          "html": "<p>Ciri visual grafik perbandingan senilai: garis lurus melintasi titik asal (0,0), gradien garis sebagai nilai konstanta k.</p>"
+          "variant": "rumus",
+          "title": "Perbandingan senilai",
+          "html": "\\[y = k \\times x\\]\n\\[k = \\frac{y}{x}\\]\n<p>Bilangan \\(k\\) disebut konstanta. Nilainya sama untuk semua pasangan \\(x\\) dan \\(y\\). Makin besar \\(k\\), makin curam garisnya.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Dari cerita ke persamaan",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Tulis persamaannya",
+              "question": "<p>Harga 4 gelas es teh Rp14.000. Berapa harga 9 gelas?</p>",
+              "steps": [
+                "<p>\\(k = 14.000 : 4 = 3.500\\), yaitu harga satu gelas.</p>",
+                "<p>Persamaannya \\(y = 3.500 \\times x\\).</p>",
+                "<p>Untuk 9 gelas, \\(y = 3.500 \\times 9 = 31.500\\) rupiah.</p>"
+              ]
+            },
+            {
+              "judul": "Senilai atau bukan?",
+              "question": "<p>Ongkos taksi untuk 2&nbsp;km Rp16.000 dan untuk 5&nbsp;km Rp31.000. Apakah ongkosnya senilai dengan jarak?</p>",
+              "steps": [
+                "<p>Perjalanan pertama \\(16.000 : 2 =\\) [[8.000]] rupiah per km.</p>",
+                "<p>Perjalanan kedua \\(31.000 : 5 =\\) [[6.200]] rupiah per km.</p>",
+                "<p>Hasil baginya berbeda, jadi bukan senilai. Ada tarif awal Rp6.000 yang dibayar sebelum taksi berjalan.</p>"
+              ]
+            },
+            {
+              "judul": "Giliranmu",
+              "question": "<p>Mainan yang diisi daya 6 menit bisa dipakai 15 menit, dan keduanya senilai. Diisi 10 menit, mainan itu bisa dipakai berapa menit?</p>",
+              "jawab": "25",
+              "satuan": "menit",
+              "keliru": [
+                {
+                  "jawab": "19",
+                  "html": "Selisihnya tidak tetap. Cari dulu \\(15 : 6\\)."
+                },
+                {
+                  "jawab": "4",
+                  "html": "Terbalik. Makin lama diisi, makin lama bisa dipakai."
+                }
+              ],
+              "bahas": "\\(k = 15 : 6 = 2{,}5\\), jadi \\(2{,}5 \\times 10 = 25\\) menit."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Naik saja belum cukup"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Semua garis lurus dianggap senilai",
+              "salah": "Grafiknya lurus, jadi pasti senilai",
+              "benar": "Grafiknya lurus dan lewat \\((0, 0)\\), jadi senilai",
+              "html": "<p>Akuarium yang sudah berisi air juga naik lurus, tetapi hasil baginya berubah-ubah.</p>"
+            },
+            {
+              "judul": "Naik bersama dianggap senilai",
+              "salah": "Umur dan tinggi badan sama-sama bertambah, jadi senilai",
+              "benar": "Umur dua kali lipat, tinggi badannya tidak, jadi bukan senilai",
+              "html": "<p>Periksa hasil baginya, bukan hanya naik atau turunnya.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Persamaan yang menunjukkan perbandingan senilai adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(y = 4 \\times x\\)",
+            "B": "\\(y = x + 4\\)",
+            "C": "\\(y = 4 : x\\)",
+            "D": "\\(y = 10 - x\\)"
+          },
+          "answer": "A",
+          "hint": "Coba \\(x = 1\\), lalu \\(x = 2\\). Mana yang nilai \\(y\\)-nya menjadi dua kali lipat?",
+          "explanation": "Pada \\(y = 4 \\times x\\), hasil bagi \\(y : x\\) selalu 4. Pada persamaan lain, hasil baginya berubah-ubah."
+        },
+        {
+          "type": "check",
+          "question": "<p>Mesin mengemas 84 botol dalam 7 menit. Dalam 25 menit, botol yang dikemas&nbsp;…</p>",
+          "options": {
+            "A": "102",
+            "B": "300",
+            "C": "588",
+            "D": "2.100"
+          },
+          "answer": "B",
+          "hint": "Cari dulu banyak botol dalam 1 menit.",
+          "explanation": "\\(84 : 7 = 12\\) botol setiap menit, jadi \\(12 \\times 25 = 300\\) botol."
+        },
+        {
+          "type": "check",
+          "question": "<p>Grafik perbandingan senilai melewati titik \\((2, 5)\\). Titik lain yang juga dilewatinya adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\((5, 8)\\)",
+            "B": "\\((6, 10)\\)",
+            "C": "\\((8, 20)\\)",
+            "D": "\\((0, 3)\\)"
+          },
+          "answer": "C",
+          "hint": "Hitung \\(k\\) dari titik yang diketahui.",
+          "explanation": "\\(k = 5 : 2 = 2{,}5\\), dan \\(2{,}5 \\times 8 = 20\\). Titik \\((0, 3)\\) tidak mungkin, karena grafik senilai lewat \\((0, 0)\\)."
         }
       ]
     },
     {
       "id": "perbandingan-berbalik-nilai",
-      "title": "Perbandingan Berbalik Nilai: Karakteristik dan Persamaan xy = k",
-      "kind": "artikel",
-      "duration": "3 menit",
-      "blocks": [
-        {
-          "type": "text",
-          "html": "<p>Jika harga 3 buku Rp12.000,00, harga 6 buku pasti dua kali lipat. Namun, jika 12 ekor ayam menghabiskan pakan dalam 10 hari, 24 ekor ayam justru menghabiskannya lebih cepat, dalam 5 hari. Dua hubungan ini berbeda jenisnya.</p>"
-        },
-        {
-          "type": "callout",
-          "variant": "tips",
-          "title": "Cara cepat menentukan jenisnya",
-          "html": "<p>Tanyakan: \"Jika besaran pertama dijadikan dua kali, apakah besaran kedua menjadi dua kali juga (senilai), atau menjadi setengahnya (berbalik nilai)?\"</p>"
-        },
-        {
-          "type": "callout",
-          "variant": "awas",
-          "title": "Kesalahan yang sering terjadi",
-          "html": "<ul><li>Membandingkan besaran dengan satuan berbeda tanpa menyamakannya.</li><li>Memperbesar gambar dengan menambahkan bilangan yang sama, padahal yang benar dikalikan.</li><li>Memakai perbandingan senilai untuk masalah pekerja dan waktu, yang seharusnya berbalik nilai.</li><li>Salah mengubah cm ke km pada soal skala.</li></ul>"
-        },
-        {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Pembangunan gedung direncanakan selesai dalam 60 hari oleh 20 pekerja. Jika hanya ada 15 pekerja, berapa hari pekerjaan itu selesai?</p>",
-          "steps": [
-            "Semakin sedikit pekerja, semakin lama: perbandingan berbalik nilai.",
-            "Hasil kali tetap: 20 × 60 = 1.200 hari-pekerja.",
-            "Dengan 15 pekerja: 1.200 : 15 = 80 hari."
-          ],
-          "answer": "80 hari"
-        },
-        {
-          "type": "check",
-          "title": "Cek Pemahaman",
-          "question": "Sebuah mobil memerlukan 8 liter bensin untuk menempuh jarak 96 km. Dengan kecepatan yang sama, jarak yang dapat ditempuh mobil tersebut jika menghabiskan 15 liter bensin adalah ....",
-          "options": {
-            "A": "180 km",
-            "B": "160 km",
-            "C": "200 km",
-            "D": "150 km"
-          },
-          "answer": "A",
-          "hint": "Masalah ini adalah perbandingan senilai: Jarak / Bensin konstan = 96 / 8 = 12 km per liter.",
-          "explanation": "Efisiensi bensin mobil adalah 96 km / 8 liter = 12 km/liter. Maka untuk 15 liter bensin, jarak yang ditempuh = 15 × 12 = 180 km."
-        }
-      ]
-    },
-    {
-      "id": "grafik-berbalik-nilai",
-      "title": "Grafik Perbandingan Berbalik Nilai (Kurva Hiperbola)",
-      "kind": "artikel",
-      "duration": "2 menit",
-      "blocks": [
-        {
-          "type": "h",
-          "text": "Coba sendiri"
-        },
-        {
-          "type": "callout",
-          "variant": "info",
-          "title": "Konsep Esensial",
-          "html": "<p>Memplot titik-titik perkalian konstan, menganalisis kurva yang mendekati sumbu tapi tidak pernah memotongnya (asimtot).</p>"
-        }
-      ]
-    },
-    {
-      "id": "skala-peta-denah",
-      "title": "Skala Peta, Denah Ruang, dan Model Berskala",
+      "title": "Perbandingan Berbalik Nilai dan Grafiknya",
       "kind": "simulasi",
-      "duration": "6 menit",
+      "duration": "13 menit",
+      "ringkas": "Beras kemah cukup untuk 6 anak selama 4 hari. Lalu 6 anak lagi datang.",
+      "pola": "matematika",
+      "sampul": "gambar/kemah.webp",
+      "skrip": "nilai",
+      "lama": [
+        "grafik-berbalik-nilai"
+      ],
+      "soal": [
+        [
+          16,
+          19,
+          20,
+          21,
+          33
+        ]
+      ],
       "blocks": [
         {
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Enam anak lagi datang"
+        },
+        {
+          "type": "image",
+          "src": "gambar/kemah.webp",
+          "alt": "Enam anak mengelilingi api unggun saat senja. Di belakang mereka ada tiga tenda dan sekarung beras",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
           "type": "text",
-          "html": "<p>Peta, denah rumah, dan maket adalah gambar benda yang ukurannya diperkecil secara <b>proporsional</b>: semua ukuran diperkecil dengan rasio yang sama, sehingga bentuknya tidak berubah. Rasio itu disebut <b>skala</b>.</p>"
+          "html": "<p>Berasnya cukup untuk 6 anak selama 4 hari. Ternyata yang ikut kemah menjadi 12 anak.</p>"
         },
         {
-          "type": "sim",
-          "src": "sim/skala-peta.html",
-          "title": "Mengukur jarak pada peta",
-          "height": 450,
-          "caption": "Geser kedua kota dan ganti skalanya. Centang <b>Sembunyikan jarak sebenarnya</b> untuk berlatih menghitung sendiri."
-        },
-        {
-          "type": "example",
-          "title": "Contoh soal 1",
-          "question": "<p>Jarak Jakarta–Surabaya pada peta berskala 1 : 2.600.000 adalah 25 cm. Berapa jarak sebenarnya?</p>",
-          "steps": [
-            "Jarak sebenarnya = 25 × 2.600.000 cm = 65.000.000 cm.",
-            "Ubah ke km: 65.000.000 : 100.000 = 650 km."
+          "type": "tebak",
+          "id": "beras",
+          "question": "<p>Sekarang berasnya cukup untuk berapa hari?</p>",
+          "options": [
+            "8 hari",
+            "2 hari",
+            "Tetap 4 hari"
           ],
-          "answer": "650 km"
+          "benar": 1,
+          "terbukti": "Berasnya cukup untuk \\(6 \\times 4 = 24\\) jatah harian. Dibagi 12 anak, hanya cukup 2 hari.",
+          "meleset": "Berasnya tetap, tetapi yang makan dua kali lipat. Ada \\(6 \\times 4 = 24\\) jatah harian, dibagi 12 anak, jadi hanya cukup 2 hari."
         },
         {
-          "type": "example",
-          "title": "Contoh soal 2",
-          "question": "<p>Jarak sebenarnya kota A dan B adalah 72 km. Pada peta, jaraknya 6 cm. Tentukan skala peta.</p>",
-          "steps": [
-            "Samakan satuan: 72 km = 7.200.000 cm.",
-            "Skala = 6 : 7.200.000 = 1 : 1.200.000."
-          ],
-          "answer": "1 : 1.200.000"
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Dibagi ke lebih banyak"
+        },
+        {
+          "type": "alat",
+          "nama": "bagi",
+          "title": "Bagi 24 mangkuk nasi",
+          "caption": "<p>Satu anak makan satu mangkuk sehari. Geser banyak anaknya.</p>",
+          "misi": [
+            {
+              "k": "duabelas",
+              "t": "Ajak 12 anak. Cukup berapa hari?"
+            },
+            {
+              "k": "delapan",
+              "t": "Cari banyak anak supaya nasinya cukup 8 hari"
+            },
+            {
+              "k": "kurva",
+              "t": "Coba lima banyak anak yang berbeda, lalu lihat susunan titiknya"
+            }
+          ]
+        },
+        {
+          "type": "alat",
+          "nama": "gir",
+          "title": "Roda gigi yang berkait",
+          "caption": "<p>Roda biru punya 24 gigi. Setiap gigi yang lewat mendorong satu gigi roda jingga.</p>",
+          "misi": [
+            {
+              "k": "tiga",
+              "t": "Pilih roda jingga yang berputar 3 kali saat roda biru berputar 1 kali"
+            },
+            {
+              "k": "lambat",
+              "t": "Pilih roda jingga yang berputar lebih pelan daripada roda biru"
+            },
+            {
+              "k": "tetap",
+              "t": "Putar roda biru 2 kali, lalu coba tiga roda jingga"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Hasil kalinya yang tetap"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 180\" role=\"img\" aria-label=\"Dua kotak. Senilai: 2 kg menjadi 4 kg dikali 2, harganya 30 ribu menjadi 60 ribu juga dikali 2, hasil baginya tetap. Berbalik nilai: 6 anak menjadi 12 anak dikali 2, 4 hari menjadi 2 hari dibagi 2, hasil kalinya tetap\"><rect x=\"4\" y=\"4\" width=\"174\" height=\"172\" rx=\"14\" fill=\"var(--w-s)\" fill-opacity=\"0.09\" stroke=\"var(--w-s)\" stroke-width=\"2\"/><text x=\"91\" y=\"28\" font-size=\"17\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--w-s)\">senilai</text><text x=\"50\" y=\"58\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--ink)\">2 kg</text><text x=\"50\" y=\"126\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--ink)\">4 kg</text><path d=\"M36 75V103M28 95L36 104L44 95\" fill=\"none\" stroke=\"var(--w-d)\" stroke-width=\"3.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"66\" y=\"96\" font-size=\"16\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--w-d)\">× 2</text><text x=\"132\" y=\"58\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--ink)\">30 ribu</text><text x=\"132\" y=\"126\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--ink)\">60 ribu</text><path d=\"M118 75V103M110 95L118 104L126 95\" fill=\"none\" stroke=\"var(--w-j)\" stroke-width=\"3.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"148\" y=\"96\" font-size=\"16\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--w-j)\">× 2</text><text x=\"91\" y=\"160\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--ink)\">hasil baginya tetap</text><rect x=\"182\" y=\"4\" width=\"174\" height=\"172\" rx=\"14\" fill=\"var(--w-j)\" fill-opacity=\"0.09\" stroke=\"var(--w-j)\" stroke-width=\"2\"/><text x=\"269\" y=\"28\" font-size=\"17\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--w-j)\">berbalik nilai</text><text x=\"228\" y=\"58\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--ink)\">6 anak</text><text x=\"228\" y=\"126\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--ink)\">12 anak</text><path d=\"M214 75V103M206 95L214 104L222 95\" fill=\"none\" stroke=\"var(--w-d)\" stroke-width=\"3.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"244\" y=\"96\" font-size=\"16\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--w-d)\">× 2</text><text x=\"310\" y=\"58\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--ink)\">4 hari</text><text x=\"310\" y=\"126\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--ink)\">2 hari</text><path d=\"M296 75V103M288 95L296 104L304 95\" fill=\"none\" stroke=\"var(--w-j)\" stroke-width=\"3.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"326\" y=\"96\" font-size=\"16\" font-weight=\"800\" text-anchor=\"middle\" fill=\"var(--w-j)\">: 2</text><text x=\"269\" y=\"160\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--ink)\">hasil kalinya tetap</text></svg>",
+          "caption": "Senilai: keduanya dikali 2. Berbalik nilai: yang satu dikali 2, yang lain dibagi 2."
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Kalikan pasangannya"
+        },
+        {
+          "type": "callout",
+          "variant": "rumus",
+          "title": "Perbandingan berbalik nilai",
+          "html": "\\[x \\times y = k\\]\n\\[x_1 \\times y_1 = x_2 \\times y_2\\]\n<p>Grafiknya melengkung turun, makin lama makin landai, dan tidak pernah menyentuh sumbu.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Cari dulu yang tetap",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Permen yang sama banyak",
+              "question": "<p>Sekantong permen dibagi ke 20 anak, masing-masing 6. Kalau hanya ada 15 anak, masing-masing mendapat berapa?</p>",
+              "steps": [
+                "<p>Banyak permennya tetap: \\(20 \\times 6 = 120\\).</p>",
+                "<p>Setiap anak mendapat \\(120 : 15 = 8\\) permen.</p>"
+              ]
+            },
+            {
+              "judul": "Jarak yang sama",
+              "question": "<p>Dengan 45&nbsp;km/jam, sebuah perjalanan butuh 2 jam 40 menit. Berapa lama dengan 60&nbsp;km/jam?</p>",
+              "steps": [
+                "<p>2 jam 40 menit sama dengan [[160]] menit.</p>",
+                "<p>\\(45 \\times 160 =\\) [[7.200]]</p>",
+                "<p>\\(7.200 : 60 =\\) [[120]] menit, yaitu 2 jam.</p>"
+              ]
+            },
+            {
+              "judul": "Giliranmu",
+              "question": "<p>Roda gigi A punya 45 gigi. Roda B yang berkait dengannya punya 18 gigi. Kalau A berputar 8 kali, B berputar berapa kali?</p>",
+              "jawab": "20",
+              "satuan": "kali",
+              "keliru": [
+                {
+                  "jawab": "3,2",
+                  "html": "Roda yang giginya lebih sedikit harus berputar lebih banyak."
+                }
+              ],
+              "bahas": "Gigi yang lewat \\(45 \\times 8 = 360\\), jadi B berputar \\(360 : 18 = 20\\) kali."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Bertambah atau berkurang?"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Dihitung seperti senilai",
+              "salah": "4 tukang butuh 12 hari, jadi 8 tukang butuh 24 hari",
+              "benar": "4 tukang butuh 12 hari, jadi 8 tukang butuh 6 hari",
+              "html": "<p>Tanya dulu: kalau yang satu bertambah, yang lain bertambah atau berkurang?</p>"
+            },
+            {
+              "judul": "Semua yang turun dianggap berbalik nilai",
+              "salah": "Uang saku berkurang Rp5.000 setiap hari, jadi hari dan sisa uangnya berbalik nilai",
+              "benar": "Hasil kali hari dan sisa uangnya berubah-ubah, jadi bukan berbalik nilai",
+              "html": "<p>Misalnya sisa hari pertama 45.000 dan hari kedua 40.000. Hasil kalinya 45.000 dan 80.000.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Denah rumah dibuat dengan skala 1 : 200. Panjang ruang tamu pada denah 2,5 cm. Panjang sebenarnya adalah ....",
+          "question": "<p>Besaran \\(x\\) dan \\(y\\) berbalik nilai. Saat \\(x = 6\\), nilai \\(y = 8\\). Saat \\(x = 10\\), nilai \\(y\\) adalah&nbsp;…</p>",
           "options": {
-            "A": "50 m",
-            "B": "0,5 m",
-            "C": "8 m",
-            "D": "5 m"
+            "A": "12",
+            "B": "4",
+            "C": "\\(13\\frac{1}{3}\\)",
+            "D": "4,8"
           },
           "answer": "D",
-          "hint": "2,5 × 200 = … cm. Ubah ke meter.",
-          "explanation": "2,5 × 200 = 500 cm = 5 m."
+          "hint": "Kalikan pasangan yang sudah lengkap.",
+          "explanation": "\\(6 \\times 8 = 48\\), jadi \\(y = 48 : 10 = 4{,}8\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Pasangan yang berbalik nilai adalah&nbsp;…</p>",
+          "options": {
+            "A": "banyak buku yang dibeli dan harga seluruhnya",
+            "B": "umur dan berat badan",
+            "C": "banyak teman yang patungan dan iuran setiap orang",
+            "D": "lama lampu menyala dan listrik yang terpakai"
+          },
+          "answer": "C",
+          "hint": "Cari pasangan yang hasil kalinya tetap.",
+          "explanation": "Banyak orang dikali iuran sama dengan harga barang yang dibeli bersama, dan harga itu tetap."
+        },
+        {
+          "type": "check",
+          "question": "<p>Roda gigi P punya 40 gigi dan berputar 15 kali setiap menit. Roda Q yang berkait dengannya berputar 25 kali setiap menit. Banyak gigi roda Q adalah&nbsp;…</p>",
+          "options": {
+            "A": "24",
+            "B": "50",
+            "C": "30",
+            "D": "65"
+          },
+          "answer": "A",
+          "hint": "Banyak gigi yang lewat di kedua roda sama.",
+          "explanation": "\\(40 \\times 15 = 600\\), jadi gigi roda Q \\(600 : 25 = 24\\)."
         }
       ]
     },
     {
       "id": "penerapan-variasi-perbandingan",
-      "title": "Penerapan Campuran Proporsi dalam Masalah Nyata",
-      "kind": "latihan",
-      "duration": "2 menit",
+      "title": "Pekerja, Pakan, dan Kecepatan",
+      "kind": "simulasi",
+      "duration": "14 menit",
+      "ringkas": "Lima kaus kering dalam 2 jam. Kalau sepuluh kaus dijemur bersama, berapa jam?",
+      "pola": "matematika",
+      "sampul": "gambar/jemuran.webp",
+      "skrip": "nilai",
+      "soal": [
+        [
+          34,
+          35,
+          36,
+          37
+        ]
+      ],
       "blocks": [
         {
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Sepuluh kaus di jemuran"
+        },
+        {
+          "type": "image",
+          "src": "gambar/jemuran.webp",
+          "alt": "Lima kaus tergantung di tali jemuran. Di bawahnya ada keranjang berisi lima kaus basah lagi dan sebuah jam weker",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Lima kaus dijemur bersama dan kering dalam 2 jam. Besoknya sepuluh kaus dijemur bersama di cuaca yang sama.</p>"
+        },
+        {
+          "type": "tebak",
+          "id": "kering",
+          "question": "<p>Berapa lama sampai semuanya kering?</p>",
+          "options": [
+            "4 jam",
+            "2 jam",
+            "1 jam"
+          ],
+          "benar": 1,
+          "terbukti": "Semua kaus kering bersamaan. Banyak kausnya tidak menentukan lamanya, jadi tidak ada yang perlu dikali atau dibagi.",
+          "meleset": "Semua kaus kering bersamaan, jadi tetap 2 jam. Banyak kausnya tidak menentukan lamanya."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Pilah dulu, baru hitung"
+        },
+        {
+          "type": "alat",
+          "nama": "pilah",
+          "title": "Senilai, berbalik nilai, atau bukan?",
+          "caption": "<p>Baca setiap cerita, lalu pilih jenisnya.</p>",
+          "misi": [
+            {
+              "k": "senilai",
+              "t": "Temukan 2 cerita yang senilai"
+            },
+            {
+              "k": "berbalik",
+              "t": "Temukan 3 cerita yang berbalik nilai"
+            },
+            {
+              "k": "bukan",
+              "t": "Temukan 3 cerita yang bukan keduanya"
+            }
+          ]
+        },
+        {
+          "type": "alat",
+          "nama": "tembok",
+          "title": "Tukang yang datang belakangan",
+          "caption": "<p>Satu bata di gambar berarti pekerjaan satu tukang selama sehari. Temboknya butuh 60.</p>",
+          "misi": [
+            {
+              "k": "enam",
+              "t": "Selesaikan tembok dalam 6 hari tanpa tambahan tukang"
+            },
+            {
+              "k": "tambah",
+              "t": "Mulai dengan 6 tukang. Setelah 4 hari, tambah 3 tukang"
+            },
+            {
+              "k": "tepat",
+              "t": "Mulai dengan 5 tukang. Setelah 6 hari, tambah tukang supaya selesai di hari ke-9"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Hitung pekerjaannya, bukan harinya"
+        },
+        {
+          "type": "text",
+          "html": "<p>Pekerjaan bisa diukur dengan <b>orang-hari</b>, yaitu banyak orang dikali banyak hari. Kalau banyak orangnya berubah di tengah jalan, kurangi dulu dengan yang sudah selesai.</p>\n<table><thead><tr><th>Cerita</th><th>Yang tetap</th></tr></thead><tbody><tr><td>Pekerja dan lama bekerja</td><td>orang-hari</td></tr><tr><td>Ternak dan lama pakan habis</td><td>ekor-hari</td></tr><tr><td>Kecepatan dan lama perjalanan</td><td>jarak</td></tr></tbody></table>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Bagi sisanya saja"
+        },
+        {
           "type": "callout",
-          "variant": "info",
-          "title": "Konsep Esensial",
-          "html": "<p>Masalah pekerja tambahan/terhenti, konsumsi bahan bakar kendaraan, perbandingan umur, dan pembagian keuntungan usaha.</p>"
+          "variant": "rumus",
+          "title": "Kalau berubah di tengah jalan",
+          "html": "\\[\\text{sisa} = \\text{total} - \\text{yang selesai}\\]\n\\[\\text{lama lagi} = \\frac{\\text{sisa}}{\\text{pekerja sekarang}}\\]\n<p>Syaratnya, semua pekerja sama cepatnya.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Ditambah, berhenti, dipercepat",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Pekerjanya ditambah",
+              "question": "<p>Sepuluh pekerja bisa memperbaiki jalan dalam 18 hari. Setelah 6 hari datang 5 pekerja lagi. Selesai di hari ke berapa?</p>",
+              "steps": [
+                "<p>Seluruhnya \\(10 \\times 18 = 180\\) orang-hari.</p>",
+                "<p>Sudah selesai \\(10 \\times 6 = 60\\), jadi sisanya \\(180 - 60 = 120\\).</p>",
+                "<p>Sekarang ada 15 pekerja: \\(120 : 15 = 8\\) hari lagi, selesai di hari ke-14.</p>"
+              ]
+            },
+            {
+              "judul": "Pekerjaannya sempat berhenti",
+              "question": "<p>Sembilan pekerja direncanakan selesai dalam 20 hari. Setelah 5 hari, pekerjaan berhenti 6 hari. Butuh berapa pekerja supaya tetap selesai tepat waktu?</p>",
+              "steps": [
+                "<p>Sisa pekerjaannya \\(9 \\times 15 =\\) [[135]] orang-hari.</p>",
+                "<p>Sisa waktunya \\(20 - 5 - 6 =\\) [[9]] hari.</p>",
+                "<p>Butuh \\(135 : 9 =\\) [[15]] pekerja, jadi tambah 6 orang.</p>"
+              ]
+            },
+            {
+              "judul": "Giliranmu",
+              "question": "<p>Dengan 48&nbsp;km/jam, sebuah perjalanan butuh 2 jam 30 menit. Supaya sampai dalam 2 jam, berapa kecepatannya?</p>",
+              "jawab": "60",
+              "satuan": "km/jam",
+              "keliru": [
+                {
+                  "jawab": "38,4",
+                  "html": "Waktunya lebih singkat, jadi harus lebih cepat."
+                },
+                {
+                  "jawab": "55,2",
+                  "html": "2 jam 30 menit sama dengan 2,5 jam, bukan 2,3 jam."
+                }
+              ],
+              "bahas": "Jaraknya \\(48 \\times 2{,}5 = 120\\) km, jadi kecepatannya \\(120 : 2 = 60\\) km/jam."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Yang selesai jangan dihitung lagi"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Semua pekerjaan dibagi lagi",
+              "salah": "180 orang-hari dibagi 15 pekerja, jadi 12 hari lagi",
+              "benar": "Sisanya 120 orang-hari dibagi 15 pekerja, jadi 8 hari lagi",
+              "html": "<p>Pekerjaan enam hari pertama sudah selesai.</p>"
+            },
+            {
+              "judul": "Semua cerita dianggap perbandingan",
+              "salah": "Merebus 1 telur 8 menit, jadi merebus 5 telur bersama 40 menit",
+              "benar": "Merebus 5 telur bersama tetap sekitar 8 menit",
+              "html": "<p>Telur-telurnya matang bersamaan, seperti kaus di jemuran.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Manakah campuran sirup yang rasanya sama dengan 2 gelas sirup : 5 gelas air?",
+          "question": "<p>Pakan cukup untuk 25 ayam selama 12 hari. Setelah 4 hari, 5 ayam dijual. Sisa pakannya cukup untuk&nbsp;… hari lagi.</p>",
           "options": {
-            "A": "4 gelas sirup : 7 gelas air",
-            "B": "3 gelas sirup : 6 gelas air",
-            "C": "6 gelas sirup : 15 gelas air",
-            "D": "5 gelas sirup : 2 gelas air"
+            "A": "8",
+            "B": "10",
+            "C": "15",
+            "D": "11"
+          },
+          "answer": "B",
+          "hint": "Setelah 4 hari, sisa pakannya cukup untuk 25 ayam selama 8 hari.",
+          "explanation": "Sisanya \\(25 \\times 8 = 200\\) ekor-hari. Sekarang ada 20 ayam: \\(200 : 20 = 10\\) hari."
+        },
+        {
+          "type": "check",
+          "question": "<p>Enam orang bisa menyelesaikan pagar dalam 14 hari. Setelah 2 hari, 2 orang berhenti. Pagar itu terlambat selesai&nbsp;…</p>",
+          "options": {
+            "A": "6 hari",
+            "B": "4 hari",
+            "C": "7 hari",
+            "D": "18 hari"
+          },
+          "answer": "A",
+          "hint": "Bandingkan sisa hari yang baru dengan sisa hari menurut rencana.",
+          "explanation": "Sisanya \\(6 \\times 12 = 72\\) orang-hari. Empat orang butuh \\(72 : 4 = 18\\) hari, padahal rencananya tinggal 12 hari. Terlambat \\(18 - 12 = 6\\) hari."
+        },
+        {
+          "type": "check",
+          "question": "<p>Bus berangkat dengan 75&nbsp;km/jam selama 2 jam 24 menit. Pulangnya 60&nbsp;km/jam lewat jalan yang sama. Perjalanan pulangnya&nbsp;…</p>",
+          "options": {
+            "A": "1 jam 55 menit",
+            "B": "2 jam 39 menit",
+            "C": "3 jam 36 menit",
+            "D": "3 jam"
+          },
+          "answer": "D",
+          "hint": "2 jam 24 menit sama dengan 2,4 jam.",
+          "explanation": "Jaraknya \\(75 \\times 2{,}4 = 180\\) km, jadi pulangnya \\(180 : 60 = 3\\) jam."
+        }
+      ]
+    },
+    {
+      "id": "skala-peta-denah",
+      "title": "Skala dan Denah",
+      "kind": "simulasi",
+      "duration": "14 menit",
+      "ringkas": "Di peta jaraknya hanya 3 cm. Berapa jauhnya perjalanan yang sebenarnya?",
+      "pola": "matematika",
+      "sampul": "gambar/peta-pulau.webp",
+      "skrip": "nilai",
+      "soal": [
+        [
+          3,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          38,
+          39,
+          40
+        ]
+      ],
+      "blocks": [
+        {
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Tiga sentimeter di peta"
+        },
+        {
+          "type": "image",
+          "src": "gambar/peta-pulau.webp",
+          "alt": "Peta dua pulau rekaan dengan pin A dan B. Penggaris di bawahnya menunjukkan jarak 3 cm, dan di peta tertulis Skala 1 : 2.000.000",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Jarak A ke B di peta 3&nbsp;cm. Skala petanya \\(1 : 2.000.000\\).</p>"
+        },
+        {
+          "type": "tebak",
+          "id": "jarak",
+          "question": "<p>Berapa jarak sebenarnya?</p>",
+          "options": [
+            "6&nbsp;km",
+            "60&nbsp;km",
+            "600&nbsp;km"
+          ],
+          "benar": 1,
+          "terbukti": "1&nbsp;cm di peta mewakili 2.000.000&nbsp;cm, yaitu 20&nbsp;km. Jadi 3&nbsp;cm mewakili 60&nbsp;km.",
+          "meleset": "1&nbsp;km sama dengan 100.000&nbsp;cm, jadi 2.000.000&nbsp;cm sama dengan 20&nbsp;km. Tiga sentimeter mewakili \\(3 \\times 20 = 60\\) km."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Skalanya berubah, pulaunya tidak"
+        },
+        {
+          "type": "alat",
+          "nama": "peta",
+          "title": "Satu pulau, tiga skala",
+          "caption": "<p>Ukur jarak antartempat, lalu ganti skala petanya.</p>",
+          "misi": [
+            {
+              "k": "tiga",
+              "t": "Ukur jarak Pelabuhan ke Kota Timur pada ketiga skala"
+            },
+            {
+              "k": "sepuluh",
+              "t": "Cari jarak yang panjangnya tepat 10&nbsp;cm di kertas"
+            },
+            {
+              "k": "muat",
+              "t": "Temukan jarak yang tidak muat di kertas"
+            }
+          ]
+        },
+        {
+          "type": "alat",
+          "nama": "petak",
+          "title": "Satu petak, berapa luas aslinya?",
+          "caption": "<p>Ketuk satu petak di denah, lalu ganti skalanya.</p>",
+          "misi": [
+            {
+              "k": "satu",
+              "t": "Pada skala \\(1 : 100\\), cari luas asli satu petak"
+            },
+            {
+              "k": "empat",
+              "t": "Cari skala yang satu petaknya mewakili 4&nbsp;m²"
+            },
+            {
+              "k": "seperempat",
+              "t": "Cari skala yang satu petaknya mewakili \\(\\frac{1}{4}\\) m²"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Panjang sekali, luas dua kali"
+        },
+        {
+          "type": "text",
+          "html": "<p>Pada skala \\(1 : 200\\), panjang dan lebar sama-sama dikali 200. Jadi luasnya dikali 200 dua kali. Hal yang sama berlaku untuk dua persegi: kalau rasio sisinya \\(3 : 5\\), rasio luasnya \\(9 : 25\\).</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Samakan satuannya dulu"
+        },
+        {
+          "type": "callout",
+          "variant": "rumus",
+          "title": "Skala",
+          "html": "\\[\\text{skala} = \\frac{\\text{jarak di gambar}}{\\text{jarak sebenarnya}}\\]\n<p>Pada skala \\(1 : n\\), jarak sebenarnya \\(n\\) kali jarak di gambar. Luas sebenarnya \\(n \\times n\\) kali luas di gambar.</p>\n<p>Ingat, 1&nbsp;m sama dengan 100&nbsp;cm dan 1&nbsp;km sama dengan 100.000&nbsp;cm.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Peta, denah, lalu bingkai foto",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Mencari skala",
+              "question": "<p>Dua kota berjarak 42&nbsp;km. Di peta jaraknya 7&nbsp;cm. Berapa skalanya?</p>",
+              "steps": [
+                "<p>42&nbsp;km sama dengan 4.200.000&nbsp;cm.</p>",
+                "<p>Setiap 1&nbsp;cm mewakili \\(4.200.000 : 7 = 600.000\\) cm.</p>",
+                "<p>Skalanya \\(1 : 600.000\\).</p>"
+              ]
+            },
+            {
+              "judul": "Luas dari denah",
+              "question": "<p>Di denah berskala \\(1 : 300\\), sebuah aula berukuran 5&nbsp;cm kali 4&nbsp;cm. Berapa luas sebenarnya?</p>",
+              "steps": [
+                "<p>Panjangnya \\(5 \\times 300 =\\) [[1.500]] cm, yaitu 15&nbsp;m.</p>",
+                "<p>Lebarnya \\(4 \\times 300 =\\) [[1.200]] cm, yaitu 12&nbsp;m.</p>",
+                "<p>Luasnya \\(15 \\times 12 =\\) [[180]] m².</p>"
+              ]
+            },
+            {
+              "judul": "Giliranmu",
+              "question": "<p>Foto selebar 20&nbsp;cm dan setinggi 30&nbsp;cm ditempel di karton. Sisa karton di kiri, kanan, dan atas 3&nbsp;cm. Rasio lebar dan tinggi kartonnya sama dengan foto. Berapa sisa karton di bawah?</p>",
+              "jawab": "6",
+              "satuan": "cm",
+              "keliru": [
+                {
+                  "jawab": "3",
+                  "html": "Kartonnya menjadi 26&nbsp;cm kali 36&nbsp;cm. Rasionya bukan lagi \\(2 : 3\\)."
+                },
+                {
+                  "jawab": "9",
+                  "html": "Itu sisa atas dan bawah digabung."
+                }
+              ],
+              "bahas": "Lebar kartonnya \\(20 + 3 + 3 = 26\\) cm, jadi tingginya \\(26 : 2 \\times 3 = 39\\) cm. Sisa di bawah \\(39 - 30 - 3 = 6\\) cm."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Hitung nolnya"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Salah mengubah ke kilometer",
+              "salah": "500.000&nbsp;cm sama dengan 50&nbsp;km",
+              "benar": "500.000&nbsp;cm sama dengan 5&nbsp;km",
+              "html": "<p>1&nbsp;km sama dengan 100.000&nbsp;cm, jadi hilangkan lima nol.</p>"
+            },
+            {
+              "judul": "Luasnya hanya dikali sekali",
+              "salah": "Skala \\(1 : 100\\), jadi 1&nbsp;cm² di denah mewakili 100&nbsp;cm²",
+              "benar": "Skala \\(1 : 100\\), jadi 1&nbsp;cm² di denah mewakili 1&nbsp;m²",
+              "html": "<p>Satu sentimeter mewakili 1&nbsp;m, jadi satu petaknya 1&nbsp;m kali 1&nbsp;m.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Jarak dua desa 8&nbsp;cm pada peta berskala \\(1 : 150.000\\). Pada peta berskala \\(1 : 200.000\\), jaraknya&nbsp;…</p>",
+          "options": {
+            "A": "10,7&nbsp;cm",
+            "B": "8&nbsp;cm",
+            "C": "6&nbsp;cm",
+            "D": "12&nbsp;cm"
           },
           "answer": "C",
-          "hint": "Cari rasio yang senilai dengan 2 : 5.",
-          "explanation": "6 : 15 = 2 : 5 (dibagi 3). Pilihan A menambahkan 2 pada kedua suku, yang tidak menghasilkan rasio senilai."
+          "hint": "Cari dulu jarak sebenarnya.",
+          "explanation": "Jarak sebenarnya \\(8 \\times 150.000 = 1.200.000\\) cm. Di peta kedua \\(1.200.000 : 200.000 = 6\\) cm."
+        },
+        {
+          "type": "check",
+          "question": "<p>Model kapal panjangnya 40&nbsp;cm dan tingginya 12&nbsp;cm. Tinggi kapal aslinya 18&nbsp;m. Panjang kapal aslinya&nbsp;…</p>",
+          "options": {
+            "A": "46&nbsp;m",
+            "B": "60&nbsp;m",
+            "C": "54&nbsp;m",
+            "D": "5,4&nbsp;m"
+          },
+          "answer": "B",
+          "hint": "Setiap 1&nbsp;cm di model mewakili berapa meter?",
+          "explanation": "Setiap 1&nbsp;cm mewakili \\(18 : 12 = 1{,}5\\) m, jadi panjangnya \\(40 \\times 1{,}5 = 60\\) m."
+        },
+        {
+          "type": "check",
+          "question": "<p>Di denah berskala \\(1 : 200\\), luas sebuah taman 30&nbsp;cm². Luas sebenarnya&nbsp;…</p>",
+          "options": {
+            "A": "120&nbsp;m²",
+            "B": "60&nbsp;m²",
+            "C": "6.000&nbsp;m²",
+            "D": "12&nbsp;m²"
+          },
+          "answer": "A",
+          "hint": "Satu petak 1&nbsp;cm² di denah mewakili persegi dengan sisi 2&nbsp;m.",
+          "explanation": "Setiap 1&nbsp;cm² mewakili \\(2 \\times 2 = 4\\) m², jadi luasnya \\(30 \\times 4 = 120\\) m²."
         }
       ]
     },
     {
       "id": "ringkasan-peta-konsep",
-      "title": "Rangkuman Bab & Uji Kemahiran Mandiri",
-      "kind": "simulasi",
-      "duration": "5 menit",
+      "title": "Rangkuman dan Latihan Campuran",
+      "kind": "latihan",
+      "duration": "6 menit",
+      "ringkas": "Rasio, laju, perbandingan senilai dan berbalik nilai, serta skala dalam satu lembar.",
+      "pola": "rangkuman",
       "blocks": [
         {
-          "type": "callout",
-          "variant": "info",
-          "title": "Konsep Esensial",
-          "html": "<p>Rangkuman tabel perbandingan senilai vs berbalik nilai dan set latihan komprehensif.</p>"
+          "type": "bagian",
+          "nama": "Peta konsep",
+          "ikon": "percabangan",
+          "judul": "Cari dulu apa yang tetap"
         },
         {
-          "type": "sim",
-          "src": "sim/senilai-berbalik.html",
-          "title": "Senilai atau berbalik nilai?",
-          "height": 470,
-          "caption": "Geser penggaris pada kedua mode. Perhatikan apa yang selalu tetap: hasil bagi atau hasil kali? Bandingkan juga bentuk grafiknya."
-        },
-        {
-          "type": "example",
-          "title": "Contoh Soal Evaluasi",
-          "question": "<p>Pembangunan sebuah jembatan direncanakan selesai dalam waktu 30 hari oleh 16 orang pekerja. Setelah berjalan 10 hari, pekerjaan terhenti selama 4 hari karena cuaca buruk. Berapa tambahan pekerja yang dibutuhkan agar proyek selesai tepat waktu?</p>",
-          "steps": [
-            "Hitung sisa beban pekerjaan: Proyek telah berjalan 10 hari, maka sisa waktu normal adalah 30 - 10 = 20 hari untuk 16 pekerja.",
-            "Total beban kerja tersisa = 20 hari × 16 pekerja = 320 orang·hari.",
-            "Hitung sisa waktu efektif setelah libur 4 hari: Sisa waktu = 20 - 4 = 16 hari.",
-            "Hitung jumlah total pekerja yang dibutuhkan: Jumlah pekerja = 320 orang·hari / 16 hari = 20 pekerja.",
-            "Hitung pekerja tambahan: Tambahan pekerja = 20 - 16 = 4 pekerja."
+          "type": "alur",
+          "title": "Memilih cara",
+          "items": [
+            {
+              "html": "Samakan satuannya, lalu sederhanakan rasionya"
+            },
+            {
+              "html": "Kalau yang diketahui jumlah atau selisihnya, cari nilai satu bagian"
+            },
+            {
+              "html": "Kalau dua besaran berubah bersama, bayangkan yang pertama menjadi dua kali lipat"
+            },
+            {
+              "html": "Apa yang terjadi pada yang kedua?",
+              "penting": true
+            }
           ],
-          "answer": "Dibutuhkan tambahan pekerja sebanyak 4 orang agar jembatan selesai tepat waktu."
+          "cabang": [
+            "Ikut dua kali lipat: senilai, hasil baginya tetap",
+            "Tinggal setengah: berbalik nilai, hasil kalinya tetap",
+            "Bukan keduanya: jangan pakai perbandingan"
+          ]
         },
         {
-          "type": "text",
-          "html": "<p>Setelah menyelesaikan semua pelajaran di bab ini, uji pemahamanmu dengan kuis bab di bawah ini.</p>"
+          "type": "bagian",
+          "nama": "Lembar rangkuman",
+          "ikon": "daftar",
+          "judul": "Satu halaman untuk dicetak",
+          "utama": true
         },
         {
           "type": "cheatsheet",
-          "isMega": false,
-          "title": "Cheat Sheet: Rasio, Perbandingan Senilai & Berbalik Nilai",
-          "subtitle": "Rangkuman skala peta, perbandingan senilai (tabel lurus), dan perbandingan berbalik nilai.",
-          "html": "\n<div class=\"cs-grid\">\n  <div class=\"cs-box\">\n    <h4>1. Perbandingan Senilai</h4>\n    <p>Jika variabel A naik, variabel B ikut naik sebanding:</p>\n    \\[ \\frac{a_1}{a_2} = \\frac{b_1}{b_2} \\implies a_1 \\cdot b_2 = a_2 \\cdot b_1 \\]\n    <small>Contoh: Bensin vs Jarak tempuh, Jumlah barang vs Harga beli total.</small>\n  </div>\n  <div class=\"cs-box\">\n    <h4>2. Perbandingan Berbalik Nilai</h4>\n    <p>Jika variabel A naik, variabel B justru berkurang dengan hasil kali konstan:</p>\n    \\[ a_1 \\cdot b_1 = a_2 \\cdot b_2 \\implies \\frac{a_1}{a_2} = \\frac{b_2}{b_1} \\]\n    <small>Contoh: Jumlah pekerja vs Waktu selesai proyek, Kecepatan vs Waktu tempuh.</small>\n    <p><b>Skala Peta:</b> \\(\\text{Skala} = \\frac{\\text{Jarak pada Peta (cm)}}{\\text{Jarak Sebenarnya (cm)}}\\)</p>\n  </div>\n</div>\n"
+          "badge": "Lembar rangkuman",
+          "title": "Rangkuman Rasio dan Perbandingan",
+          "subtitle": "Semua yang perlu diingat dari bab ini dalam satu lembar.",
+          "html": "<div class=\"cs-grid\">\n<div class=\"cs-box\"><h4>Rasio</h4><p>\\(a : b\\) sama dengan \\(\\frac{a}{b}\\). Urutannya mengikuti kalimat, satuannya disamakan, lalu dibagi FPB.</p></div>\n<div class=\"cs-box\"><h4>Rasio senilai</h4>\\[a : b = (a \\times n) : (b \\times n)\\]\n<p>Dikali, bukan ditambah. Kalau \\(a : b = c : d\\), maka \\(a \\times d = b \\times c\\).</p></div>\n<div class=\"cs-box\"><h4>Satu bagian</h4><p>Jumlah dibagi \\(a + b\\), atau selisih dibagi \\(b - a\\). Bagian pertama \\(\\frac{a}{a + b}\\) dari seluruhnya.</p></div>\n<div class=\"cs-box\"><h4>Tiga bagian</h4><p>Samakan angka yang sama-sama ada: \\(5 : 6\\) dan \\(4 : 7\\) menjadi \\(10 : 12 : 21\\).</p></div>\n<div class=\"cs-box\"><h4>Laju dan harga satuan</h4><p>Buat salah satunya menjadi 1: rupiah per kg, km per jam, orang per km².</p></div>\n<div class=\"cs-box\"><h4>Senilai</h4>\\[y = k \\times x\\]\n<p>Hasil baginya tetap. Grafiknya garis lurus lewat \\((0, 0)\\).</p></div>\n<div class=\"cs-box\"><h4>Berbalik nilai</h4>\\[x \\times y = k\\]\n<p>Hasil kalinya tetap. Grafiknya melengkung turun.</p></div>\n<div class=\"cs-box\"><h4>Berubah di tengah jalan</h4><p>Kurangi dulu yang sudah selesai. Bagi sisanya dengan banyak pekerja yang sekarang.</p></div>\n<div class=\"cs-box\"><h4>Skala</h4><p>Jarak di gambar dibagi jarak sebenarnya. Pada skala \\(1 : n\\), luas dikali \\(n \\times n\\).</p></div>\n</div>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Cari yang pernah kamu lakukan"
+        },
+        {
+          "type": "text",
+          "html": "<table><thead><tr><th>Salah</th><th>Benar</th></tr></thead><tbody><tr><td>\\(2 : 3 = 5 : 6\\)</td><td>\\(2 : 3 = 4 : 6\\)</td></tr><tr><td>3&nbsp;kg terhadap 600&nbsp;g = \\(1 : 200\\)</td><td>3&nbsp;kg terhadap 600&nbsp;g = \\(5 : 1\\)</td></tr><tr><td>Rasio \\(1 : 3\\), jadi \\(\\frac{1}{3}\\) dari seluruhnya</td><td>Rasio \\(1 : 3\\), jadi \\(\\frac{1}{4}\\) dari seluruhnya</td></tr><tr><td>Selisih dibagi jumlah bagian</td><td>Selisih dibagi selisih bagian</td></tr><tr><td>Garis lurus pasti senilai</td><td>Harus lurus dan lewat \\((0, 0)\\)</td></tr><tr><td>4 tukang 12 hari, 8 tukang 24 hari</td><td>4 tukang 12 hari, 8 tukang 6 hari</td></tr><tr><td>Skala \\(1 : 100\\), jadi 1&nbsp;cm² mewakili 100&nbsp;cm²</td><td>Skala \\(1 : 100\\), jadi 1&nbsp;cm² mewakili 1&nbsp;m²</td></tr></tbody></table>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Latihan campuran",
+          "ikon": "papan-cek",
+          "judul": "Caranya tidak diberi tahu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Di peta berskala \\(1 : 1.500.000\\), jarak dua kota 8&nbsp;cm. Mobil berangkat pukul 08.20 dengan kecepatan 80&nbsp;km/jam. Mobil itu tiba pukul&nbsp;…</p>",
+          "options": {
+            "A": "09.20",
+            "B": "09.35",
+            "C": "10.05",
+            "D": "09.50"
+          },
+          "answer": "D",
+          "hint": "Cari jarak sebenarnya, lalu lama perjalanannya.",
+          "explanation": "Jaraknya \\(8 \\times 15 = 120\\) km. Lama perjalanannya \\(120 : 80 = 1{,}5\\) jam, jadi tiba pukul 09.50."
+        },
+        {
+          "type": "check",
+          "question": "<p>Rasio uang kakak dan adik \\(9 : 5\\). Setelah kakak memberi adik Rp20.000, uang mereka sama banyak. Uang adik semula&nbsp;…</p>",
+          "options": {
+            "A": "Rp25.000",
+            "B": "Rp50.000",
+            "C": "Rp70.000",
+            "D": "Rp90.000"
+          },
+          "answer": "B",
+          "hint": "Supaya sama banyak, kakak memberikan setengah dari selisihnya.",
+          "explanation": "Selisihnya \\(2 \\times 20.000 = 40.000\\) rupiah, yaitu 4 bagian. Satu bagian Rp10.000, jadi uang adik \\(5 \\times 10.000 = 50.000\\) rupiah."
+        },
+        {
+          "type": "check",
+          "question": "<p>Enam mesin membuat 240 baju dalam 5 jam. Delapan mesin yang sama membuat 384 baju dalam&nbsp;…</p>",
+          "options": {
+            "A": "\\(3\\frac{3}{4}\\) jam",
+            "B": "8 jam",
+            "C": "6 jam",
+            "D": "10 jam"
+          },
+          "answer": "C",
+          "hint": "Hitung dulu berapa baju yang dibuat satu mesin dalam satu jam.",
+          "explanation": "Enam mesin membuat \\(240 : 5 = 48\\) baju per jam, jadi satu mesin 8 baju per jam. Delapan mesin membuat 64 baju per jam, dan \\(384 : 64 = 6\\) jam."
         },
         {
           "type": "kuis",
-          "text": "40 soal tentang perbandingan, perbandingan senilai dan berbalik nilai, serta skala. Setiap soal dilengkapi pembahasan."
+          "text": "40 soal tentang rasio dan perbandingan, dari menyederhanakan rasio sampai membaca denah dan peta. Setiap soal dilengkapi pembahasan."
         }
       ]
     }

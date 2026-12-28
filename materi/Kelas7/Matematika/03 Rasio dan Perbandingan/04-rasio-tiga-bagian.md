@@ -24,9 +24,9 @@ meleset: Seluruhnya $1 + 2 + 3 = 6$ bagian, jadi satu bagian $24 : 6 = 4$ ember.
 
 :::alat samakan Samakan balok jingga
 Kedua rasio punya satu warna yang sama, jingga. Kalikan tiap baris sampai panjang jingganya sama.
-misi: temu | Gabungkan $3 : 2$ dan $3 : 4$
-misi: sekali | Pada pasangan kedua, cukup kalikan satu baris
-misi: akhir | Gabungkan juga pasangan ketiga
+misi: temu | Gabungkan Pasangan 1, yaitu $3 : 2$ dan $3 : 4$
+misi: sekali | Di Pasangan 2, cukup kalikan satu baris
+misi: akhir | Gabungkan juga Pasangan 3
 :::
 
 :::alat pindah Pindahkan atau tambah
@@ -87,15 +87,15 @@ salah: Rasio A dan B $1 : 2$, rasio B dan C $3 : 4$, jadi rasio ketiganya $1 : 2
 benar: Rasio A dan B $3 : 6$, rasio B dan C $6 : 8$, jadi rasio ketiganya $3 : 6 : 8$
 Angka B-nya 2 di satu rasio dan 3 di rasio lain. Samakan dulu menjadi 6.
 ### Rasio umur dianggap tetap
-salah: Umur 10 dan 30 tahun, rasionya 1 : 3. Sepuluh tahun lagi tetap 1 : 3
-benar: Sepuluh tahun lagi umurnya 20 dan 40 tahun, rasionya 1 : 2
+salah: Umur 10 dan 30 tahun, rasionya $1 : 3$. Sepuluh tahun lagi tetap $1 : 3$
+benar: Sepuluh tahun lagi umurnya 20 dan 40 tahun, rasionya $1 : 2$
 Yang tetap selisihnya, 20 tahun.
 :::
 
 ## Cek | Uji pemahamanmu
 
 :::cek
-Uang Rp360.000 dibagi dengan rasio 3 : 4 : 5. Bagian yang terbesar adalah …
+Uang Rp360.000 dibagi dengan rasio $3 : 4 : 5$. Bagian yang terbesar adalah …
 
 - [ ] Rp90.000
 - [ ] Rp120.000
@@ -119,7 +119,7 @@ Pembahasan: KPK dari 4 dan 6 adalah 12. $5 : 4 = 15 : 12$ dan $6 : 7 = 12 : 14$.
 :::
 
 :::cek
-Minuman 12 liter berisi sirup dan air dengan rasio 1 : 5. Supaya rasionya menjadi 1 : 2, sirup yang harus ditambahkan …
+Minuman 12 liter berisi sirup dan air dengan rasio $1 : 5$. Supaya rasionya menjadi $1 : 2$, sirup yang harus ditambahkan …
 
 - [x] 3 liter
 - [ ] 4 liter

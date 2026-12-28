@@ -50,9 +50,9 @@ Pekerjaan bisa diukur dengan **orang-hari**, yaitu banyak orang dikali banyak ha
 ## Rumus dan syaratnya | Bagi sisanya saja
 
 :::rumus Kalau berubah di tengah jalan
-$$\text{sisa} = \text{seluruhnya} - \text{yang sudah selesai}$$
+$$\text{sisa} = \text{total} - \text{yang selesai}$$
 
-$$\text{lama lagi} = \frac{\text{sisa}}{\text{banyak pekerja sekarang}}$$
+$$\text{lama lagi} = \frac{\text{sisa}}{\text{pekerja sekarang}}$$
 
 Syaratnya, semua pekerja sama cepatnya.
 :::
