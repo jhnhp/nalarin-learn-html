@@ -22,7 +22,7 @@ Bab semester genap didahulukan karena dipakai mulai Januari. Cakupannya menurut 
 | ☑ | 3 | Matematika 4 Bentuk Aljabar | 10 | 123–158 |
 | ☑ | 4 | IPA 1 Hakikat Ilmu Sains dan Metode Ilmiah | 10 | 1–44 |
 | ☑ | 4 | IPA 2 Zat dan Perubahannya | 10 | 45–80 |
-| ☐ | 4 | IPA 3 Suhu, Kalor, dan Pemuaian | 8 | 81–110 |
+| ☑ | 4 | IPA 3 Suhu, Kalor, dan Pemuaian | 10 | 81–110 |
 | ☐ | 4 | IPA 5 Karakteristik dan Klasifikasi Makhluk Hidup | 9 | 135–158 |
 
 Ganti ☐ menjadi ☑ saat babnya lolos semua pemeriksaan, dan tulis ✔ di belakang judulnya setelah masuk `main`.
@@ -265,16 +265,18 @@ Selesai 29 Desember 2026. Pelajaran 8 dan 9 ditambahkan karena asam, basa, indik
 
 | # | Pelajaran | Asal | Pembuka atau alat |
 |---:|---|---|---|
-| 1 | Suhu dan Termometer | 1 | Tiga mangkuk air: tanganmu bisa salah |
-| 2 | Empat Skala Suhu | 2 | Simulasi lama `termometer`, ditambah termometer berskala bebas |
-| 3 | Kalor dan Kalor Jenis | 3 | Pasir dan air dijemur bersama. Mana yang lebih dulu panas? |
-| 4 | Melebur dan Menguap | 4 | Simulasi lama `kurva-pemanasan` |
-| 5 | Mencampur Air Panas dan Dingin | 5 | Geser massa dan suhunya, tebak suhu akhirnya |
-| 6 | Pemuaian | 6 | Dua logam yang ditempel melengkung saat panas |
-| 7 | Perpindahan Kalor | 7 | Sendok, kipas, dan api unggun |
-| 8 | Rangkuman | 8 | – |
+| 1 | Suhu dan Termometer | 1 | Dahi diraba dengan tangan: seberapa sering keliru? |
+| 2 | Empat Skala Suhu | 2 | Termometer Celsius tahun 1742 yang nolnya di atas |
+| 3 | Kalor dan Kalor Jenis | 3 | Lantai kolam renang menyengat, airnya sejuk |
+| 4 | Melebur dan Menguap | 4 | Dua kotak minuman 0 °C, berisi es dan berisi air |
+| 5 | Mencampur Air Panas dan Dingin | 5 | Satu gayung air mendidih untuk mandi |
+| 6 | Pemuaian Zat Padat | 6 | Rel baja yang berkelok di siang terik |
+| 7 | Pemuaian Zat Cair dan Gas | baru | Domba, bebek, dan ayam di balon Versailles. Ceritanya Montgolfier 1783 |
+| 8 | Konduktor dan Isolator | 7 | Es balok dari Boston ke Batavia, 1846 |
+| 9 | Konveksi dan Radiasi | baru | Perahu nelayan sebelum Matahari terbit |
+| 10 | Rangkuman | 8 | – |
 
-Belum diajarkan: warna gelap yang lebih banyak menyerap panas (2:6) dan termometer berskala X (2:20).
+Selesai 29 Desember 2026. Pemuaian dan perpindahan kalor masing-masing dibagi dua, karena keduanya ditanyakan 10 dari 60 soal. Yang dulu belum diajarkan, warna gelap yang lebih banyak menyerap panas (2:6) dan termometer berskala X (2:20), sekarang ada di pelajaran 9 dan 2.
 
 ### IPA 5 · Karakteristik dan Klasifikasi Makhluk Hidup
 
