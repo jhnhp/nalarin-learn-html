@@ -19,7 +19,7 @@ Bab semester genap didahulukan karena dipakai mulai Januari. Cakupannya menurut 
 | ☑ | 3 | Matematika 1 Bilangan Bulat | 12 | 1–34 |
 | ☑ | 3 | Matematika 2 Bilangan Rasional | 10 | 35–82 |
 | ☑ | 3 | Matematika 3 Rasio dan Perbandingan | 10 | 83–122 |
-| ☐ | 3 | Matematika 4 Bentuk Aljabar | 9 | 123–158 |
+| ☑ | 3 | Matematika 4 Bentuk Aljabar | 10 | 123–158 |
 | ☐ | 4 | IPA 1 Hakikat Ilmu Sains dan Metode Ilmiah | 9 | 1–44 |
 | ☐ | 4 | IPA 2 Zat dan Perubahannya | 10 | 45–80 |
 | ☐ | 4 | IPA 3 Suhu, Kalor, dan Pemuaian | 8 | 81–110 |
@@ -169,17 +169,18 @@ Selesai 28 Desember 2026. Pelajaran 4 ditambahkan karena rasio tiga bagian dan r
 
 | # | Pelajaran | Asal | Pembuka atau alat |
 |---:|---|---|---|
-| 1 | Dari Pola ke Huruf | 1 | Simulasi lama `pola-korek` |
-| 2 | Unsur dan Suku Sejenis | 2, 3 | Memilah isi keranjang |
-| 3 | Menjumlahkan dan Mengurangkan | 4 | Simulasi lama `ubin-aljabar` |
-| 4 | Mengalikan ke Dalam Kurung | 5 | Model luas satu baris |
-| 5 | Mengalikan Dua Suku Dua | 6 | Kebun persegi panjang yang dipecah empat |
-| 6 | Membagi dan Memfaktorkan | 7, 8 | Model luas dibaca terbalik: berapa sisinya? |
-| 7 | Mengganti Huruf dengan Angka | 9 | Mesin angka: masukkan, lihat keluarnya |
-| 8 | Menyusun dari Cerita | 10 | Trik menebak angka. Angkanya jangan sama dengan kuis nomor 12 |
-| 9 | Rangkuman | 11 | – |
+| 1 | Dari Pola ke Huruf | 1 | Rangka jembatan dari stik: berapa stik untuk 9 segitiga? |
+| 2 | Unsur dan Suku Sejenis | 2, 3 | Kantong kelereng, lalu memilah isi keranjang |
+| 3 | Menjumlahkan dan Mengurangkan | 4 | Dua nampan donat, ubin yang mengisi lubang |
+| 4 | Mengalikan ke Dalam Kurung | 5 | Kolam bersekat, tiga cara menghitung ubin di tepinya |
+| 5 | Mengalikan Dua Suku Dua | 6 | Kebun yang diperlebar ke dua arah |
+| 6 | Kuadrat dan Selisih Kuadrat | baru | Bingkai batik, memotong pojok papan lalu menempelkannya |
+| 7 | Membagi dan Memfaktorkan | 7, 8 | Balok dan kubus yang disusun menjadi baris yang sama |
+| 8 | Mengganti Huruf dengan Angka | 9 | Mesin angka: masukkan, lihat keluarnya |
+| 9 | Menyusun dari Cerita | 10 | Trik menebak angka, menyusun kartu dari kalimat |
+| 10 | Rangkuman | 11 | – |
 
-Belum diajarkan: luas permukaan balok (3:19). Pelajaran lama nomor 10 kosong.
+Selesai 28 Desember 2026. Pelajaran 6 ditambahkan karena kuadrat suku dua dan selisih kuadrat diminta lima soal di paket 2 dan 3 (2:13, 2:19, 2:20, 3:7, 3:8). Yang dulu belum diajarkan, luas permukaan balok (3:19), sekarang ada di pelajaran 5.
 
 ## IPA
 
