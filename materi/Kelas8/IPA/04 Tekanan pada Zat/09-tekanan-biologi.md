@@ -65,7 +65,7 @@ Aliran di floem juga digerakkan beda tekanan. Tempat yang banyak gulanya menarik
 :::info Catatan buku
 Halaman 128 menulis daya kapilaritas batang membuat air sampai ke bagian yang tinggi. Di pembuluh berjari-jari 0,04 mm, kapilaritas [hanya mengangkat air 37 cm](https://employees.csbsju.edu/SSAUPE/biol327/Lecture/water-trans.htm). Penggerak utamanya penguapan daun, seperti yang ditulis di halaman 129.
 
-Halaman 131 menulis tekanan darah di semua bagian tubuh sama dengan di aorta. Darahnya mengalir, jadi tekanannya turun di pembuluh yang kecil.
+Halaman 131 menulis tekanan darah di aorta sama dengan di pembuluh nadi bagian tubuh lain. Itu hanya kira-kira benar untuk nadi besar yang setinggi jantung.
 :::
 
 ## Di dunia nyata | Tekanan di sekitar dan di dalam tubuhmu

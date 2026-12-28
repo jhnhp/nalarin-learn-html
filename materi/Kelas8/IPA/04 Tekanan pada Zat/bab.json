@@ -1,558 +1,2256 @@
 {
   "title": "Tekanan pada Zat",
-  "summary": "Tekanan zat padat, tekanan hidrostatis, hukum Archimedes, tekanan gas dan atmosfer, hukum Pascal, serta penerapan tekanan pada makhluk hidup.",
+  "summary": "Kenapa papan menahan orang di atas lumpur, kapal baja terapung, dan botol bisa penyok sendiri. Paku dan balon, botol bocor, dongkrak, gaya apung, kapal selam, tekanan udara, dan air yang naik ke pucuk pohon.",
   "status": "lengkap",
+  "versi": 2,
   "lessons": [
     {
       "id": "tekanan-zat-padat",
-      "title": "Tekanan pada Zat Padat (P = F / A)",
-      "kind": "artikel",
-      "duration": "5 menit",
+      "title": "Tekanan",
+      "kind": "simulasi",
+      "duration": "13 menit",
+      "ringkas": "Lumpur yang menenggelamkan kaki sampai lutut bisa diseberangi dengan sebilah papan. Kenapa bisa?",
+      "pola": "sains",
+      "sampul": "gambar/lumpur.webp",
+      "skrip": "tekanan",
+      "soal": [
+        [
+          1,
+          2,
+          3,
+          8,
+          14,
+          17,
+          18
+        ]
+      ],
       "blocks": [
         {
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Meluncur di atas lumpur"
+        },
+        {
+          "type": "image",
+          "src": "gambar/lumpur.webp",
+          "alt": "Seorang pencari kerang meluncur dengan papan panjang di pantai berlumpur. Di depannya ada sederet lubang bekas kaki yang dalam",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
           "type": "text",
-          "html": "<table><tr><th>Memperbesar tekanan (luas kecil)</th><th>Memperkecil tekanan (luas besar)</th></tr><tr><td>mata pisau dan kapak tajam, ujung paku runcing, jarum suntik</td><td>sepatu salju, ban truk lebar, rel kereta di atas bantalan, tali tas yang lebar</td></tr></table>"
+          "html": "<p>Di pantai Indragiri Hilir, Riau, kerang dicari saat air laut surut. <a href=\"https://jom.unri.ac.id/index.php/JOMFKIP/article/download/14490/14043\">Lumpurnya sedalam 46 sampai 146&nbsp;cm</a>, jadi orang yang berjalan biasa akan terbenam. Suku Duanu menyeberanginya dengan tongkah, <a href=\"https://ejournal.brin.go.id/kapata/article/download/11881/9238/33377\">papan sepanjang 1,5 sampai 2,2 meter</a>. Satu kaki bertumpu di papan, kaki yang lain mendorong.</p>"
         },
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Mengapa Pisau Dapur yang Tajam Jauh Lebih Mudah Mengiris Daging daripada Pisau Tumpul?",
-          "html": "<p>Pernahkah kamu mencoba memotong daging atau sayuran dengan pisau tumpul? Kamu harus mengerahkan tenaga sekuat tenaga, tetapi daging tetap sulit terpotong rapi. Sebaliknya, saat menggunakan pisau koki yang baru diasah tajam, dengan tenaga sentuhan ringan saja daging langsung terbelah sempurna. Mengapa gaya tekan yang sama bisa menghasilkan efek pemotongan yang berlipat ganda? Luas bidang tekan adalah kuncinya.</p>"
+          "type": "tanya",
+          "html": "<p>Papan itu menambah beban di atas lumpur. Kenapa orangnya malah tidak terbenam?</p>"
         },
         {
-          "type": "callout",
-          "variant": "sejarah",
-          "title": "Kilas Balik Sejarah: Blaise Pascal dan Formulasi Tekanan Gaya per Satuan Luas",
-          "html": "<p>Filsuf dan ilmuwan Prancis Blaise Pascal (1623–1662) membakukan konsep tekanan dalam fisika mekanika. Pascal membuktikan bahwa besarnya efek penekanan suatu gaya tegak lurus berbanding lurus dengan besar gaya dan berbanding terbalik dengan luas permukaan kontak, yang diabadikan sebagai satuan standar internasional: 1 Pascal (Pa) = 1 Newton per meter persegi (\\(N/m^2\\)).</p>"
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Satu paku atau seratus paku?"
         },
         {
-          "type": "callout",
-          "variant": "definisi",
-          "title": "Definisi Konseptual: Konsep Tekanan Zat Padat dan Faktor yang Memengaruhinya",
-          "html": "<p>Tekanan (\\(P\\)) pada zat padat didefinisikan sebagai besarnya gaya tekan (\\(F\\)) yang bekerja tegak lurus pada setiap satu satuan luas bidang tekan (\\(A\\)).</p><ul><li>Semakin BESAR gaya tekan (\\(F\\)), tekanan semakin BESAR (berbanding lurus).</li><li>Semakin KECIL luas bidang tekan (\\(A\\)), tekanan semakin BESAR (berbanding terbalik).</li></ul><p>Aplikasi: Ujung jarum suntik, paku runcing, dan mata pisau dibuat sangat kecil luasnya agar menghasilkan tekanan raksasa dengan gaya minimal; sebaliknya sepatu salju dan ban traktor dibuat lebar agar tidak amblas ke tanah.</p>"
+          "type": "tebak",
+          "id": "paku",
+          "question": "<p>Dua balon yang sama ditekan dengan beban yang sama, 20&nbsp;N. Balon pertama duduk di atas satu paku, balon kedua di atas seratus paku. Yang pecah&nbsp;…</p>",
+          "options": [
+            "hanya balon di atas satu paku",
+            "hanya balon di atas seratus paku, karena pakunya lebih banyak",
+            "keduanya, karena semua paku itu tajam"
+          ],
+          "benar": 0,
+          "terbukti": "Di atas satu paku, 20&nbsp;N itu ditanggung satu ujung saja. Di atas seratus paku, setiap ujung hanya kebagian 0,2&nbsp;N.",
+          "meleset": "Hanya balon di atas satu paku yang pecah. Di atas seratus paku, 20&nbsp;N itu terbagi rata, jadi setiap ujung hanya kebagian 0,2&nbsp;N."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Tambah bukunya satu per satu",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "paku",
+          "title": "Tumpuk bukunya sampai balonnya pecah",
+          "caption": "<p>Setiap buku beratnya 10&nbsp;N, dan setiap ujung paku luasnya 1&nbsp;mm². Batas kuat balonnya angka contoh.</p>",
+          "misi": [
+            {
+              "k": "satu",
+              "t": "Pecahkan balon dengan satu buku saja"
+            },
+            {
+              "k": "utuh",
+              "t": "Tumpuk 6 buku tanpa memecahkan balonnya"
+            },
+            {
+              "k": "batas",
+              "t": "Di 9 paku, cari jumlah buku yang pas membuat balonnya pecah"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Gaya yang dibagi luas"
+        },
+        {
+          "type": "text",
+          "html": "<p>Orangnya tidak terbenam karena papan membagi beratnya ke bidang yang jauh lebih luas. Paku tadi juga begitu.</p>\n<table><thead><tr><th class=\"kanan\">Paku</th><th class=\"kanan\">Gaya</th><th class=\"kanan\">Tekanan</th><th>Balon</th></tr></thead><tbody><tr><td class=\"kanan\">1</td><td class=\"kanan\">10&nbsp;N</td><td class=\"kanan\">10.000.000&nbsp;Pa</td><td>pecah</td></tr><tr><td class=\"kanan\">9</td><td class=\"kanan\">20&nbsp;N</td><td class=\"kanan\">2.222.222&nbsp;Pa</td><td>utuh</td></tr><tr><td class=\"kanan\">9</td><td class=\"kanan\">30&nbsp;N</td><td class=\"kanan\">3.333.333&nbsp;Pa</td><td>pecah</td></tr><tr><td class=\"kanan\">100</td><td class=\"kanan\">60&nbsp;N</td><td class=\"kanan\">600.000&nbsp;Pa</td><td>utuh</td></tr></tbody></table>\n<p>Enam buku di atas 100 paku lebih berat daripada satu buku di atas satu paku, tetapi balonnya tetap utuh. Yang menentukan adalah gaya di setiap satuan luas. Itulah <b>tekanan</b>.</p>"
         },
         {
           "type": "callout",
           "variant": "rumus",
-          "title": "Formulasi Tekanan Zat Padat",
-          "html": "<p>\\[ P = \\frac{F}{A} \\] di mana:</p><ul><li>\\(P\\) = Tekanan (Pascal atau \\(\\text{N/m}^2\\))</li><li>\\(F\\) = Gaya tekan tegak lurus (Newton)</li><li>\\(A\\) = Luas bidang sentuh bidang tekan (\\(\\text{m}^2\\)).</li></ul>"
+          "title": "Tekanan",
+          "html": "\\[P = \\frac{F}{A}\\]\n<p>\\(P\\) tekanan (Pa), \\(F\\) gaya tekan (N), dan \\(A\\) luas bidang yang ditekan (m²).</p>\n<p>Satuannya <b>pascal</b> (Pa). Satu pascal adalah gaya 1&nbsp;N yang terbagi di luas 1&nbsp;m².</p>"
         },
         {
-          "type": "image",
-          "src": "gambar/balok-tekanan.svg",
-          "alt": "Balok yang sama diletakkan rebah, miring, dan tegak menghasilkan tekanan 1.500, 3.000, dan 6.000 Pa",
-          "width": 600,
-          "caption": "Tekanan bergantung pada luas bidang tekan."
-        },
-        {
-          "type": "callout",
-          "variant": "info",
-          "title": "Konsep Esensial",
-          "html": "<p>Hubungan tekanan berbanding lurus dengan gaya dan berbanding terbalik dengan luas permukaan sentuh; paku runcing, sepatu salju.</p>"
-        },
-        {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Gaya 250 N bekerja pada permukaan seluas 0,05 m². Berapa tekanannya?</p>",
-          "steps": [
-            "P = 250/0,05.",
-            "P = 5.000 Pa."
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 225\" role=\"img\" aria-label=\"Kardus yang sama seberat 180 newton di atas busa. Rebah: alas 0,30 meter persegi, tekanan 600 pascal. Miring: 0,12 meter persegi, 1.500 pascal. Tegak: 0,10 meter persegi, 1.800 pascal, dan busanya paling dalam\"><text x=\"60\" y=\"79\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"var(--ink)\">rebah</text><line x1=\"60\" y1=\"102\" x2=\"60\" y2=\"119.7\" stroke=\"var(--surface)\" stroke-width=\"7.6\" stroke-linecap=\"round\"/><polygon points=\"60,128 55.6,118.5 64.4,118.5\" fill=\"var(--surface)\" stroke=\"var(--surface)\" stroke-width=\"4.8\" stroke-linejoin=\"round\"/><line x1=\"60\" y1=\"102\" x2=\"60\" y2=\"119.7\" stroke=\"var(--w-d)\" stroke-width=\"2.8\" stroke-linecap=\"round\"/><polygon points=\"60,128 55.6,118.5 64.4,118.5\" fill=\"var(--w-d)\"/><text x=\"60\" y=\"98\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\" paint-order=\"stroke\" stroke=\"var(--surface)\" stroke-width=\"3.6\" stroke-linejoin=\"round\">180 N</text><text x=\"60\" y=\"178\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--muted)\">alas 0,30 m²</text><text x=\"60\" y=\"200\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"var(--ink)\">600 Pa</text><rect x=\"6\" y=\"210\" width=\"108\" height=\"7\" rx=\"3.5\" fill=\"var(--line-2)\"/><rect x=\"6\" y=\"210\" width=\"36\" height=\"7\" rx=\"3.5\" fill=\"var(--c)\"/><text x=\"180\" y=\"52\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"var(--ink)\">miring</text><line x1=\"180\" y1=\"108\" x2=\"180\" y2=\"125.7\" stroke=\"var(--surface)\" stroke-width=\"7.6\" stroke-linecap=\"round\"/><polygon points=\"180,134 175.6,124.5 184.4,124.5\" fill=\"var(--surface)\" stroke=\"var(--surface)\" stroke-width=\"4.8\" stroke-linejoin=\"round\"/><line x1=\"180\" y1=\"108\" x2=\"180\" y2=\"125.7\" stroke=\"var(--w-d)\" stroke-width=\"2.8\" stroke-linecap=\"round\"/><polygon points=\"180,134 175.6,124.5 184.4,124.5\" fill=\"var(--w-d)\"/><text x=\"180\" y=\"104\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\" paint-order=\"stroke\" stroke=\"var(--surface)\" stroke-width=\"3.6\" stroke-linejoin=\"round\">180 N</text><text x=\"180\" y=\"178\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--muted)\">alas 0,12 m²</text><text x=\"180\" y=\"200\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"var(--ink)\">1.500 Pa</text><rect x=\"126\" y=\"210\" width=\"108\" height=\"7\" rx=\"3.5\" fill=\"var(--line-2)\"/><rect x=\"126\" y=\"210\" width=\"90\" height=\"7\" rx=\"3.5\" fill=\"var(--c)\"/><text x=\"300\" y=\"40\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"var(--ink)\">tegak</text><line x1=\"300\" y1=\"109\" x2=\"300\" y2=\"126.7\" stroke=\"var(--surface)\" stroke-width=\"7.6\" stroke-linecap=\"round\"/><polygon points=\"300,135 295.6,125.5 304.4,125.5\" fill=\"var(--surface)\" stroke=\"var(--surface)\" stroke-width=\"4.8\" stroke-linejoin=\"round\"/><line x1=\"300\" y1=\"109\" x2=\"300\" y2=\"126.7\" stroke=\"var(--w-d)\" stroke-width=\"2.8\" stroke-linecap=\"round\"/><polygon points=\"300,135 295.6,125.5 304.4,125.5\" fill=\"var(--w-d)\"/><text x=\"300\" y=\"105\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\" paint-order=\"stroke\" stroke=\"var(--surface)\" stroke-width=\"3.6\" stroke-linejoin=\"round\">180 N</text><text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--muted)\">alas 0,10 m²</text><text x=\"300\" y=\"200\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"var(--ink)\">1.800 Pa</text><rect x=\"246\" y=\"210\" width=\"108\" height=\"7\" rx=\"3.5\" fill=\"var(--line-2)\"/><rect x=\"246\" y=\"210\" width=\"108\" height=\"7\" rx=\"3.5\" fill=\"var(--c)\"/></svg>",
+          "src": "gambar/kardus.webp",
+          "ukuran": [
+            720,
+            450
           ],
-          "answer": "5.000 Pa"
+          "caption": "Kardusnya sama, jadi beratnya selalu 180&nbsp;N. Luas alasnya saat rebah 3 kali luasnya saat tegak, maka tekanannya sepertiganya: \\(600 : 1.800 = 1 : 3\\)."
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Di atas lumpur",
+              "question": "<p>Orang seberat 500&nbsp;N berdiri dengan satu kaki, luas telapaknya 200&nbsp;cm². Lalu ia naik ke papan 100&nbsp;N yang luasnya 1,2&nbsp;m². Bandingkan tekanannya. (Angka contoh.)</p>",
+              "steps": [
+                "<p>Karena 1&nbsp;m² sama dengan 10.000&nbsp;cm², luas telapaknya \\(\\dfrac{200}{10.000} = 0{,}02\\) m².</p>",
+                "<p>Dengan satu kaki, \\(P = \\dfrac{500}{0{,}02} = 25.000\\) Pa.</p>",
+                "<p>Di papan, gayanya \\(500 + 100 = 600\\) N, jadi \\(P = \\dfrac{600}{1{,}2} = 500\\) Pa. Bebannya bertambah, tekanannya tinggal seperlima puluhnya.</p>"
+              ]
+            },
+            {
+              "judul": "Peti di gudang",
+              "question": "<p>Peti seberat 900&nbsp;N alasnya \\(0{,}5 \\times 0{,}6\\) m. Berapa tekanannya pada lantai?</p>",
+              "steps": [
+                "<p>Luas alasnya \\(0{,}5 \\times 0{,}6 =\\) [[0,3]] m².</p>",
+                "<p>\\(P = 900 : 0{,}3 =\\) [[3.000|3000]] Pa.</p>"
+              ]
+            },
+            {
+              "judul": "Giliranmu",
+              "question": "<p>Setumpuk bata menekan tanah dengan tekanan 6.000&nbsp;Pa. Alasnya 0,2&nbsp;m². Berapa beratnya?</p>",
+              "jawab": "1200",
+              "satuan": "N",
+              "keliru": [
+                {
+                  "jawab": "30000",
+                  "html": "Itu tekanan dibagi luas. Gaya didapat dengan mengalikan keduanya."
+                }
+              ],
+              "bahas": "Dari \\(P = \\dfrac{F}{A}\\), gayanya \\(F = P \\times A = 6.000 \\times 0{,}2 = 1.200\\) N."
+            }
+          ]
+        },
+        {
+          "type": "h",
+          "level": 3,
+          "text": "Dibuat sempit atau lebar"
+        },
+        {
+          "type": "text",
+          "html": "<table><thead><tr><th>Yang diinginkan</th><th>Bidangnya</th><th>Contoh</th></tr></thead><tbody><tr><td>Tekanan besar, supaya mudah menembus</td><td>sempit</td><td>mata pisau, ujung paku, jarum suntik</td></tr><tr><td>Tekanan kecil, supaya tidak merusak</td><td>lebar</td><td>ban traktor, tali tas, papan tongkah</td></tr></tbody></table>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Di dunia nyata",
+          "ikon": "globe",
+          "judul": "Bukan soal siapa yang lebih berat"
+        },
+        {
+          "type": "nyata",
+          "items": [
+            {
+              "judul": "Hak sepatu dan gajah",
+              "ikon": "jejak",
+              "html": "<p>Hak sepatu yang runcing bisa menekan lantai <a href=\"https://hypertextbook.com/facts/2003/JackGreen.shtml\">lebih dari 15 kali telapak gajah</a>. Orangnya jauh lebih ringan, tetapi ujung haknya sangat sempit.</p>"
+            },
+            {
+              "judul": "Truk beroda banyak",
+              "ikon": "putaran",
+              "html": "<p>Di jalan raya kelas I, satu sumbu roda <a href=\"https://oto.detik.com/berita/d-8066936/ternyata-jalan-raya-ada-kelas-kelasnya-nggak-semua-kendaraan-bisa-lewat\">hanya boleh menanggung 10 ton</a>. Truk yang lebih berat diberi lebih banyak roda, supaya beratnya terbagi ke bidang yang lebih luas.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Ujung paku dibuat runcing agar ....",
+          "question": "<p>Seorang tukang menaruh papan panjang di atas atap seng yang tipis, lalu menginjak papan itu. Papannya berguna untuk&nbsp;…</p>",
           "options": {
-            "A": "gaya yang diperlukan lebih besar",
-            "B": "tekanan yang dihasilkan lebih besar",
-            "C": "paku lebih ringan",
-            "D": "luas bidang tekan lebih besar"
+            "A": "mengurangi berat badan tukang",
+            "B": "membagi berat tukang ke bidang yang lebih luas",
+            "C": "memperbesar gaya yang menekan seng",
+            "D": "memperkecil luas bidang yang ditekan"
           },
           "answer": "B",
-          "hint": "Luas kecil, tekanan besar.",
-          "explanation": "Ujung runcing memperkecil luas bidang tekan sehingga tekanan besar dan paku mudah menancap."
+          "hint": "Yang berubah gayanya atau luasnya?",
+          "explanation": "Berat tukang tidak berkurang, malah ditambah berat papan. Luasnya bertambah jauh lebih banyak, jadi tekanan pada sengnya mengecil."
+        },
+        {
+          "type": "check",
+          "question": "<p>Traktor seberat 12.000&nbsp;N berdiri di atas empat roda. Setiap roda menyentuh tanah seluas 0,15&nbsp;m². Tekanan traktor pada tanah&nbsp;…</p>",
+          "options": {
+            "A": "1.800&nbsp;Pa",
+            "B": "7.200&nbsp;Pa",
+            "C": "80.000&nbsp;Pa",
+            "D": "20.000&nbsp;Pa"
+          },
+          "answer": "D",
+          "hint": "Hitung dulu luas keempat bidang sentuhnya.",
+          "explanation": "Luasnya \\(4 \\times 0{,}15 = 0{,}6\\) m², jadi \\(P = 12.000 : 0{,}6 = 20.000\\) Pa. Jawaban 80.000&nbsp;Pa didapat kalau rodanya hanya dihitung satu."
+        },
+        {
+          "type": "check",
+          "question": "<p>Kotak P menekan lantai dengan gaya 60&nbsp;N pada alas 0,03&nbsp;m². Kotak Q menekan dengan gaya 600&nbsp;N pada alas 0,5&nbsp;m². Yang tekanannya lebih besar&nbsp;…</p>",
+          "options": {
+            "A": "kotak Q, karena gayanya sepuluh kali lebih besar",
+            "B": "kotak P, karena alasnya jauh lebih sempit",
+            "C": "sama besar",
+            "D": "kotak Q, karena alasnya lebih luas"
+          },
+          "answer": "B",
+          "hint": "Hitung gaya dibagi luas untuk keduanya.",
+          "explanation": "Kotak P menekan \\(60 : 0{,}03 = 2.000\\) Pa, kotak Q hanya \\(600 : 0{,}5 = 1.200\\) Pa. Gaya Q lebih besar, tetapi terbagi ke alas yang jauh lebih luas."
         }
       ]
     },
     {
       "id": "tekanan-hidrostatis",
-      "title": "Tekanan Zat Cair / Hidrostatis (P_h = ρ·g·h)",
-      "kind": "artikel",
-      "duration": "3 menit",
+      "title": "Tekanan di Dalam Air",
+      "kind": "simulasi",
+      "duration": "15 menit",
+      "ringkas": "Air keluar dari tiga lubang di botol yang sama, tetapi pancurannya berbeda. Dari situ terbaca cara air menekan.",
+      "pola": "sains",
+      "sampul": "gambar/botol-bocor.webp",
+      "skrip": "tekanan",
+      "soal": [
+        [
+          5,
+          7,
+          12,
+          19,
+          20
+        ]
+      ],
       "blocks": [
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Mengapa Dinding Bendungan Waduk Selalu Dibangun Jauh Lebih Tebal di Bagian Dasar?",
-          "html": "<p>Jika kamu mengamati konstruksi bendungan air raksasa seperti Waduk Jatiluhur atau Cirata, dinding beton di permukaan atas tampak biasa saja. Namun semakin ke bawah mendekati dasar waduk, dinding beton dibuat sangat tebal dan melebar kokoh. Mengapa para insinyur sipil mendesain bentuk piramida terpancung seperti ini? Mengapa tekanan air di dasar danau jauh lebih dahsyat daripada di permukaannya?</p>"
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Botol yang bocor di tiga tempat"
         },
         {
-          "type": "callout",
-          "variant": "sejarah",
-          "title": "Kilas Balik Sejarah: Simon Stevin dan Hukum Pokok Tekanan Fluida Diam",
-          "html": "<p>Matematikawan dan insinyur Belanda Simon Stevin (1586) membuktikan bahwa tekanan zat cair yang diam hanya ditentukan oleh kedalaman vertikal kolom air di atasnya, bukan oleh bentuk wadah penampungnya (Paradoks Hidrostatis Stevin). Penemuan ini memungkinkan pembangunan tanggul dan kanal air pertahanan Belanda yang legendaris.</p>"
+          "type": "image",
+          "src": "gambar/botol-bocor.webp",
+          "alt": "Botol bening penuh air di atas nampan. Di sisinya ada tiga potong selotip jingga: dekat permukaan air, di tengah, dan dekat dasar",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
         },
         {
-          "type": "callout",
-          "variant": "definisi",
-          "title": "Definisi Konseptual: Hukum Tekanan Hidrostatis dan Tiga Faktor Penentunya",
-          "html": "<p>Tekanan Hidrostatis (\\(P_h\\)) adalah tekanan yang dialami oleh suatu titik di dalam zat cair yang diam akibat berat kolom zat cair di atas titik tersebut. Tiga faktor penentu tekanan hidrostatis:</p><ol><li>Massa jenis fluida (\\(\\rho\\)): Semakin rapat massa zat cair, tekanan semakin besar.</li><li>Percepatan gravitasi (\\(g\\)): Percepatan medan gravitasi setempat.</li><li>Kedalaman (\\(h\\)): Jarak vertikal diukur DARI PERMUKAAN ZAT CAIR ke bawah menuju titik tersebut (bukan dari dasar wadah!).</li></ol>"
+          "type": "text",
+          "html": "<p>Botol ini dilubangi di tiga tempat: dekat permukaan air, di tengah, dan dekat dasar. Lubangnya ditutup selotip, lalu botolnya diisi penuh dan dibiarkan tanpa tutup. Sekarang ketiga selotipnya dilepas bersamaan.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Lubangnya sama besar dan airnya sama. Kenapa air keluar dengan kekuatan yang berbeda?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Mana yang jatuh paling jauh?"
+        },
+        {
+          "type": "tebak",
+          "id": "pancur",
+          "question": "<p>Botol itu berdiri di atas meja, dan airnya jatuh ke meja yang sama. Pancuran yang jatuh paling jauh keluar dari&nbsp;…</p>",
+          "options": [
+            "lubang atas, karena jatuhnya dari tempat paling tinggi",
+            "lubang tengah",
+            "lubang bawah, karena airnya keluar paling deras"
+          ],
+          "benar": 1,
+          "terbukti": "Air dari lubang bawah memang paling deras, tetapi cepat menyentuh meja. Lubang tengah cukup deras dan juga cukup tinggi.",
+          "meleset": "Yang paling jauh lubang tengah. Air dari lubang bawah paling deras, tetapi cepat menyentuh meja. Air dari lubang atas paling lama jatuh, tetapi alirannya lemah."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Buka lubangnya, lalu ukur tekanannya",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "botol",
+          "title": "Buka lubangnya",
+          "caption": "<p>Airnya terus ditambah lewat selang supaya tingginya tetap. Panah hijau menunjukkan kecepatan air saat keluar.</p>",
+          "misi": [
+            {
+              "k": "semua",
+              "t": "Buka ketiga lubang di botol yang penuh, lalu bandingkan jarak jatuhnya"
+            },
+            {
+              "k": "kering",
+              "t": "Turunkan permukaan air sampai lubang atas berhenti memancar"
+            },
+            {
+              "k": "ganjal",
+              "t": "Ganjal botolnya sampai lubang bawah menjadi yang paling jauh"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Pancuran hanya menunjukkan kuat atau lemah. Sekarang ukur tekanannya.</p>"
+        },
+        {
+          "type": "alat",
+          "nama": "selam",
+          "title": "Bawa alat ukurnya turun",
+          "caption": "<p>Seret penyelamnya, lalu catat. Alat ukur di pergelangannya hanya menghitung tekanan dari air, belum termasuk udara di atasnya. Penyelamnya dibesarkan.</p>",
+          "misi": [
+            {
+              "k": "dua",
+              "t": "Catat tekanan di satu kedalaman, lalu di kedalaman dua kalinya"
+            },
+            {
+              "k": "cair",
+              "t": "Di kedalaman yang sama, bandingkan air tawar dengan air Laut Mati"
+            },
+            {
+              "k": "bajo",
+              "t": "Selam di laut sampai 70&nbsp;m, kedalaman yang pernah dicapai penyelam Bajo"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Makin dalam, makin kuat menekan"
+        },
+        {
+          "type": "text",
+          "html": "<p>Air di dekat lubang bawah ditekan oleh lebih banyak air di atasnya, jadi keluarnya paling deras.</p>\n<table><thead><tr><th>Lubang</th><th class=\"kanan\">Kedalaman</th><th class=\"kanan\">Tekanan air</th><th class=\"kanan\">Kecepatan</th></tr></thead><tbody><tr><td>Atas</td><td class=\"kanan\">4&nbsp;cm</td><td class=\"kanan\">400&nbsp;Pa</td><td class=\"kanan\">0,9&nbsp;m/s</td></tr><tr><td>Tengah</td><td class=\"kanan\">12&nbsp;cm</td><td class=\"kanan\">1.200&nbsp;Pa</td><td class=\"kanan\">1,5&nbsp;m/s</td></tr><tr><td>Bawah</td><td class=\"kanan\">20&nbsp;cm</td><td class=\"kanan\">2.000&nbsp;Pa</td><td class=\"kanan\">2,0&nbsp;m/s</td></tr></tbody></table>\n<p>Tekanan di dalam zat cair yang diam disebut <b>tekanan hidrostatis</b>. Arahnya ke mana-mana: ke bawah, ke samping, dan ke atas. Pancuran dari lubang di samping adalah buktinya.</p>"
         },
         {
           "type": "callout",
           "variant": "rumus",
-          "title": "Formulasi Tekanan Hidrostatis dan Tekanan Total Mutlak",
-          "html": "<p>\\[ P_h = \\rho \\cdot g \\cdot h \\] Tekanan total mutlak (memperhitungkan tekanan atmosfer permukaan \\(P_0\\)): \\[ P_{\\text{total}} = P_0 + \\rho \\cdot g \\cdot h \\]</p>"
+          "title": "Tekanan hidrostatis",
+          "html": "\\[P = \\rho \\times g \\times h\\]\n<p>\\(\\rho\\) (dibaca rho) massa jenis zat cair (kg/m³), \\(g\\) percepatan gravitasi (10&nbsp;m/s²), dan \\(h\\) kedalaman (m).</p>\n<p>Kedalaman diukur <b>dari permukaan zat cairnya</b>, bukan dari dasar.</p>"
         },
         {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Berapa tekanan hidrostatis pada kedalaman 3 m di air (ρ = 1.000 kg/m³)?</p>",
-          "steps": [
-            "P = 1.000 × 10 × 3.",
-            "P = 30.000 Pa = 30 kPa."
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 210\" role=\"img\" aria-label=\"Penampang bendungan. Air mendorong dindingnya: 100.000 pascal di kedalaman 10 meter, 200.000 pascal di 20 meter, dan 400.000 pascal di dasar, 40 meter\"><line x1=\"16\" y1=\"30\" x2=\"16\" y2=\"190\" stroke=\"#062a55\" stroke-width=\"4.4\" stroke-linecap=\"round\" opacity=\".55\"/><line x1=\"16\" y1=\"30\" x2=\"16\" y2=\"190\" stroke=\"#fff\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"16\" y1=\"30\" x2=\"22\" y2=\"30\" stroke=\"#062a55\" stroke-width=\"4.4\" stroke-linecap=\"round\" opacity=\".55\"/><line x1=\"16\" y1=\"30\" x2=\"22\" y2=\"30\" stroke=\"#fff\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"16\" y1=\"70\" x2=\"22\" y2=\"70\" stroke=\"#062a55\" stroke-width=\"4.4\" stroke-linecap=\"round\" opacity=\".55\"/><line x1=\"16\" y1=\"70\" x2=\"22\" y2=\"70\" stroke=\"#fff\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"16\" y1=\"110\" x2=\"22\" y2=\"110\" stroke=\"#062a55\" stroke-width=\"4.4\" stroke-linecap=\"round\" opacity=\".55\"/><line x1=\"16\" y1=\"110\" x2=\"22\" y2=\"110\" stroke=\"#fff\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"16\" y1=\"150\" x2=\"19\" y2=\"150\" stroke=\"#062a55\" stroke-width=\"4.4\" stroke-linecap=\"round\" opacity=\".55\"/><line x1=\"16\" y1=\"150\" x2=\"19\" y2=\"150\" stroke=\"#fff\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"16\" y1=\"190\" x2=\"22\" y2=\"190\" stroke=\"#062a55\" stroke-width=\"4.4\" stroke-linecap=\"round\" opacity=\".55\"/><line x1=\"16\" y1=\"190\" x2=\"22\" y2=\"190\" stroke=\"#fff\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"62\" y1=\"70\" x2=\"157\" y2=\"70\" stroke=\"#fff\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-dasharray=\"1 5\" opacity=\".8\"/><line x1=\"165\" y1=\"70\" x2=\"180.7\" y2=\"70\" stroke=\"#fff\" stroke-width=\"7.2\" stroke-linecap=\"round\"/><polygon points=\"190,70 179.5,74.8 179.5,65.2\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"3.8\" stroke-linejoin=\"round\"/><line x1=\"165\" y1=\"70\" x2=\"180.7\" y2=\"70\" stroke=\"#2447f9\" stroke-width=\"3.4\" stroke-linecap=\"round\"/><polygon points=\"190,70 179.5,74.8 179.5,65.2\" fill=\"#2447f9\"/><text x=\"186\" y=\"61\" text-anchor=\"end\" font-size=\"14\" font-weight=\"800\" fill=\"#fff\" paint-order=\"stroke\" stroke=\"#062a55\" stroke-width=\"3.6\" stroke-linejoin=\"round\">100.000 Pa</text><text x=\"26\" y=\"75\" text-anchor=\"start\" font-size=\"14\" font-weight=\"800\" fill=\"#fff\" paint-order=\"stroke\" stroke=\"#062a55\" stroke-width=\"3.6\" stroke-linejoin=\"round\">10 m</text><line x1=\"62\" y1=\"110\" x2=\"132\" y2=\"110\" stroke=\"#fff\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-dasharray=\"1 5\" opacity=\".8\"/><line x1=\"140\" y1=\"110\" x2=\"180.7\" y2=\"110\" stroke=\"#fff\" stroke-width=\"7.2\" stroke-linecap=\"round\"/><polygon points=\"190,110 179.5,114.8 179.5,105.2\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"3.8\" stroke-linejoin=\"round\"/><line x1=\"140\" y1=\"110\" x2=\"180.7\" y2=\"110\" stroke=\"#2447f9\" stroke-width=\"3.4\" stroke-linecap=\"round\"/><polygon points=\"190,110 179.5,114.8 179.5,105.2\" fill=\"#2447f9\"/><text x=\"186\" y=\"101\" text-anchor=\"end\" font-size=\"14\" font-weight=\"800\" fill=\"#fff\" paint-order=\"stroke\" stroke=\"#062a55\" stroke-width=\"3.6\" stroke-linejoin=\"round\">200.000 Pa</text><text x=\"26\" y=\"115\" text-anchor=\"start\" font-size=\"14\" font-weight=\"800\" fill=\"#fff\" paint-order=\"stroke\" stroke=\"#062a55\" stroke-width=\"3.6\" stroke-linejoin=\"round\">20 m</text><line x1=\"90\" y1=\"187\" x2=\"180.7\" y2=\"187\" stroke=\"#fff\" stroke-width=\"7.2\" stroke-linecap=\"round\"/><polygon points=\"190,187 179.5,191.8 179.5,182.2\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"3.8\" stroke-linejoin=\"round\"/><line x1=\"90\" y1=\"187\" x2=\"180.7\" y2=\"187\" stroke=\"#2447f9\" stroke-width=\"3.4\" stroke-linecap=\"round\"/><polygon points=\"190,187 179.5,191.8 179.5,182.2\" fill=\"#2447f9\"/><text x=\"186\" y=\"178\" text-anchor=\"end\" font-size=\"14\" font-weight=\"800\" fill=\"#fff\" paint-order=\"stroke\" stroke=\"#062a55\" stroke-width=\"3.6\" stroke-linejoin=\"round\">400.000 Pa</text><text x=\"26\" y=\"188\" text-anchor=\"start\" font-size=\"14\" font-weight=\"800\" fill=\"#fff\" paint-order=\"stroke\" stroke=\"#062a55\" stroke-width=\"3.6\" stroke-linejoin=\"round\">40 m</text><text x=\"26\" y=\"45\" text-anchor=\"start\" font-size=\"14\" font-weight=\"800\" fill=\"#fff\" paint-order=\"stroke\" stroke=\"#062a55\" stroke-width=\"3.6\" stroke-linejoin=\"round\">0 m</text></svg>",
+          "src": "gambar/bendungan.webp",
+          "ukuran": [
+            720,
+            420
           ],
-          "answer": "30.000 Pa"
+          "caption": "Tekanan di kedalaman 40&nbsp;m empat kali tekanan di 10&nbsp;m. Karena itu dinding bendungan dibuat makin tebal ke bawah."
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Ikan di akuarium raksasa",
+              "question": "<p>Akuarium berisi air tawar (1.000&nbsp;kg/m³) setinggi 2,4&nbsp;m. Seekor ikan diam 0,4&nbsp;m di atas dasarnya. Berapa tekanan air di tempat ikan itu?</p>",
+              "steps": [
+                "<p>Kedalamannya diukur dari permukaan: \\(h = 2{,}4 - 0{,}4 = 2\\) m.</p>",
+                "<p>\\(P = 1.000 \\times 10 \\times 2 = 20.000\\) Pa.</p>"
+              ]
+            },
+            {
+              "judul": "Kapal karam",
+              "question": "<p>Sebuah kapal karam di dasar laut sedalam 40&nbsp;m. Massa jenis air laut 1.025&nbsp;kg/m³. Berapa tekanan air di sana?</p>",
+              "steps": [
+                "<p>Setiap turun 1&nbsp;m, tekanannya bertambah \\(1.025 \\times 10 =\\) [[10.250|10250]] Pa.</p>",
+                "<p>Di 40&nbsp;m, \\(P = 10.250 \\times 40 =\\) [[410.000|410000]] Pa.</p>"
+              ]
+            },
+            {
+              "judul": "Giliranmu",
+              "question": "<p>Di dasar sebuah tandon, air tawar menekan 14.000&nbsp;Pa. Berapa tinggi air di dalam tandon itu?</p>",
+              "jawab": "1,4",
+              "satuan": "m",
+              "keliru": [
+                {
+                  "jawab": "14",
+                  "html": "Tekanannya baru dibagi 1.000. Bagi lagi dengan \\(g\\), yaitu 10."
+                }
+              ],
+              "bahas": "\\(h = \\dfrac{P}{\\rho \\times g} = \\dfrac{14.000}{1.000 \\times 10} = 1{,}4\\) m."
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "Catatan buku",
+          "html": "<p>Di gambar halaman 112, botolnya bertutup dan pancuran terbawah jatuh paling jauh. Di permukaan yang sama dengan botolnya, <a href=\"https://www.physics.purdue.edu/demos/display_page.php?item=2B-07\">yang paling jauh pancuran tengah</a>. Tutupnya juga harus dibuka. Kalau rapat, lubang teratas malah mengisap udara.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Di dunia nyata",
+          "ikon": "globe",
+          "judul": "Yang turun dan yang menahan"
+        },
+        {
+          "type": "nyata",
+          "items": [
+            {
+              "judul": "Penyelam Bajo",
+              "ikon": "tekanan",
+              "html": "<p>Orang Bajo <a href=\"https://www.scientificamerican.com/article/human-sea-nomads-may-have-evolved-to-be-the-worlds-elite-divers/\">pernah teramati menyelam lebih dari 70 meter</a>, hanya dengan pemberat dan kacamata. Di sana air laut menekan 717.500&nbsp;Pa. Jadi, batas 20 meter di buku halaman 112 bukan batas untuk semua orang.</p>"
+            },
+            {
+              "judul": "Bendungan Hoover, Amerika Serikat",
+              "ikon": "tetes",
+              "html": "<p>Di dasarnya, air menekan dinding <a href=\"https://www.usbr.gov/lc/hooverdam/faqs/damfaqs.html\">45.000 pon di setiap kaki persegi</a>. Itu sekitar 2.150.000&nbsp;Pa, setara dengan air sedalam 215 meter.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Perawat menggantung kantong infus jauh lebih tinggi daripada lengan pasien, supaya&nbsp;…</p>",
+          "options": {
+            "A": "tekanan cairan di ujung jarumnya cukup besar",
+            "B": "massa jenis cairannya bertambah",
+            "C": "cairannya menjadi lebih ringan",
+            "D": "cairannya tidak menekan dinding selang"
+          },
+          "answer": "A",
+          "hint": "Apa yang berubah di \\(P = \\rho \\times g \\times h\\)?",
+          "explanation": "Makin tinggi kantongnya, makin tinggi tiang cairan di atas jarum. Tekanan di ujung jarum harus mengalahkan tekanan darah di pembuluh."
+        },
+        {
+          "type": "check",
+          "question": "<p>Alat ukur seorang penyelam menunjukkan tekanan air laut 246.000&nbsp;Pa. Massa jenis air laut 1.025&nbsp;kg/m³. Kedalaman penyelam itu&nbsp;…</p>",
+          "options": {
+            "A": "2,4&nbsp;m",
+            "B": "24&nbsp;m",
+            "C": "24,6&nbsp;m",
+            "D": "240&nbsp;m"
+          },
+          "answer": "B",
+          "hint": "Ubah rumusnya menjadi \\(h = \\dfrac{P}{\\rho \\times g}\\).",
+          "explanation": "\\(h = \\dfrac{246.000}{1.025 \\times 10} = 24\\) m. Jawaban 24,6&nbsp;m didapat kalau massa jenisnya dianggap 1.000&nbsp;kg/m³."
+        },
+        {
+          "type": "check",
+          "question": "<p>Botol berlubang tiga itu dipindahkan ke tepi meja, jadi airnya jatuh ke lantai yang jauh di bawah. Pancuran yang jatuh paling jauh sekarang keluar dari&nbsp;…</p>",
+          "options": {
+            "A": "lubang bawah, karena alirannya paling deras dan waktu jatuhnya kini cukup lama",
+            "B": "lubang tengah, sama seperti di meja",
+            "C": "lubang atas, karena letaknya paling tinggi",
+            "D": "ketiga lubang, sama jauh"
+          },
+          "answer": "A",
+          "hint": "Ingat yang terjadi waktu botolnya diganjal.",
+          "explanation": "Dari tepi meja, semua pancuran jatuh cukup lama. Beda tinggi lubangnya tidak lagi berarti, jadi yang paling deras yang menang."
         }
       ]
     },
     {
       "id": "hukum-utama-hidrostatis-bejana",
-      "title": "Hukum Utama Hidrostatis dan Bejana Berhubungan",
-      "kind": "artikel",
-      "duration": "2 menit",
+      "title": "Bejana Berhubungan",
+      "kind": "simulasi",
+      "duration": "13 menit",
+      "ringkas": "Tukang menandai tinggi yang sama di dua sudut rumah hanya dengan selang berisi air. Miringkan bejananya, dan cari tahu kenapa cara itu berhasil.",
+      "pola": "sains",
+      "sampul": "gambar/selang-tukang.webp",
+      "skrip": "tekanan",
       "blocks": [
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Trik Tukang Bangunan: Menyamakan Ketinggian Pondasi Menggunakan Selang Air",
-          "html": "<p>Saat membangun pondasi rumah atau memasang keramik lantai, bagaimana para tukang bangunan memastikan bahwa sudut rumah yang terpisah jarak 20 meter berada pada ketinggian datar yang presisi tanpa alat ukur laser mahal? Mereka cukup mengisi selang plastik bening panjang dengan air! Kedua ujung air di selang selalu berhenti pada garis horizon yang sama persis.</p>"
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Selang air tukang bangunan"
         },
         {
-          "type": "callout",
-          "variant": "sejarah",
-          "title": "Kilas Balik Sejarah: Simon Stevin dan Asas Bejana Berhubungan",
-          "html": "<p>Simon Stevin merumuskan Hukum Utama Hidrostatis: semua titik yang terletak pada kedalaman yang sama dalam satu jenis zat cair homogen yang diam akan memiliki tekanan hidrostatis yang sama besar, tidak peduli seberapa aneh atau berliku bentuk bejana penampungnya (\\(P_A = P_B\\)).</p>"
+          "type": "image",
+          "src": "gambar/selang-tukang.webp",
+          "alt": "Tukang menandai dinding di samping ujung selang bening berisi air. Selangnya melewati tumpukan bata dan gundukan pasir, lalu naik lagi di dinding seberang",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Tukang ini harus membuat tanda yang sama tinggi di dua dinding. Lantainya miring, jadi tidak bisa dijadikan patokan. Ia memakai selang bening berisi air, lalu menandai tinggi air di kedua ujungnya.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Selangnya naik turun melewati pasir dan bata. Kenapa tinggi air di kedua ujungnya tetap bisa dipercaya?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Minyak di atas air"
+        },
+        {
+          "type": "tebak",
+          "id": "minyak",
+          "question": "<p>Sebuah pipa berbentuk huruf U berisi air. Ke kaki kanannya dituang minyak tanah, yang tidak bercampur dengan air. Setelah tenang, permukaan minyak di kanan&nbsp;…</p>",
+          "options": [
+            "lebih rendah daripada permukaan air di kiri, karena minyaknya menekan ke bawah",
+            "sama tinggi, karena kedua kakinya berhubungan",
+            "lebih tinggi daripada permukaan air di kiri"
+          ],
+          "benar": 2,
+          "terbukti": "Massa jenis minyak lebih kecil daripada air. Untuk mengimbangi air di kiri, minyaknya harus lebih tinggi.",
+          "meleset": "Permukaan minyaknya lebih tinggi. Massa jenis minyak lebih kecil daripada air, jadi perlu minyak yang lebih tinggi untuk mengimbangi air di kiri."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Satu cairan, lalu dua cairan",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "bejana",
+          "title": "Miringkan, lalu tuangi minyak",
+          "caption": "<p>Mulai dari satu cairan. Sesudah itu pindah ke air dan minyak, lalu tuang minyaknya. Tombol bulat di gambarnya bisa diseret.</p>",
+          "misi": [
+            {
+              "k": "miring",
+              "t": "Miringkan bejananya paling sedikit 15°, lalu bandingkan tinggi air di keempat tabung"
+            },
+            {
+              "k": "minyak",
+              "t": "Tuang minyak setinggi 15&nbsp;cm, lalu baca di penggaris tinggi air di kaki kiri"
+            },
+            {
+              "k": "garis",
+              "t": "Turunkan garis ukurnya sampai tekanan di kedua kaki sama"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Air berhenti kalau tekanannya sama"
+        },
+        {
+          "type": "text",
+          "html": "<p>Andaikan air di satu ujung selang lebih tinggi. Tekanan di bawahnya lebih besar, jadi airnya terdorong ke ujung sebelah. Alirannya baru berhenti kalau kedua permukaannya sama tinggi. Selangnya boleh naik turun, karena tekanan air hanya bergantung pada kedalaman.</p>\n<p>Tabung atau selang yang tersambung seperti ini disebut <b>bejana berhubungan</b>.</p>"
         },
         {
           "type": "callout",
           "variant": "definisi",
-          "title": "Definisi Konseptual: Hukum Utama Hidrostatis pada Pipa U (Bejana Berhubungan)",
-          "html": "<p>Bila dua zat cair yang tidak dapat bercampur (misal: minyak goreng dan air) dimasukkan ke dalam pipa U bejana berhubungan, ketinggian kedua permukaan cairan akan berbeda karena massa jenisnya berbeda. Titik pertemuan kedua cairan dijadikan garis batas acuan: tekanan hidrostatis di kaki kiri sama dengan tekanan hidrostatis di kaki kanan pada garis batas tersebut.</p>"
+          "title": "Hukum utama hidrostatis",
+          "html": "<p>Di dalam satu zat cair yang diam dan berhubungan, semua titik yang sama tinggi mendapat tekanan yang sama.</p>"
+        },
+        {
+          "type": "h",
+          "level": 3,
+          "text": "Kalau cairannya dua"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 240\" role=\"img\" aria-label=\"Pipa U berisi air dan minyak tanah. Dari garis batas, air di kiri setinggi 12 sentimeter dan minyak di kanan setinggi 15 sentimeter. Titik A dan B di garis batas itu tekanannya sama\"><path d=\"M121 72V178A24 24 0 0 0 145 202H215A24 24 0 0 0 239 178V168\" fill=\"none\" stroke=\"#2f8fe0\" stroke-width=\"22\" opacity=\".62\"/><path d=\"M239 168V48\" fill=\"none\" stroke=\"#f2b21d\" stroke-width=\"22\" opacity=\".72\"/><line x1=\"110\" y1=\"72\" x2=\"132\" y2=\"72\" stroke=\"#1768b0\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"228\" y1=\"48\" x2=\"250\" y2=\"48\" stroke=\"#a86f00\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"90\" y1=\"168\" x2=\"270\" y2=\"168\" stroke=\"var(--ink)\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-dasharray=\"5 4\"/><circle cx=\"121\" cy=\"168\" r=\"4.6\" fill=\"var(--ink)\" stroke=\"var(--surface)\" stroke-width=\"1.6\"/><circle cx=\"239\" cy=\"168\" r=\"4.6\" fill=\"var(--ink)\" stroke=\"var(--surface)\" stroke-width=\"1.6\"/><text x=\"138\" y=\"163\" text-anchor=\"start\" font-size=\"16\" font-weight=\"800\" fill=\"var(--ink)\">A</text><text x=\"222\" y=\"163\" text-anchor=\"end\" font-size=\"16\" font-weight=\"800\" fill=\"var(--ink)\">B</text><line x1=\"98\" y1=\"72\" x2=\"98\" y2=\"168\" stroke=\"var(--ink)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><line x1=\"94\" y1=\"72\" x2=\"102\" y2=\"72\" stroke=\"var(--ink)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><line x1=\"94\" y1=\"168\" x2=\"102\" y2=\"168\" stroke=\"var(--ink)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"90\" y=\"116\" text-anchor=\"end\" font-size=\"16\" font-weight=\"800\" fill=\"var(--ink)\"><tspan font-style=\"italic\">h</tspan><tspan font-size=\"11\" dy=\"3\">1</tspan></text><text x=\"90\" y=\"135\" text-anchor=\"end\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">12 cm</text><text x=\"90\" y=\"98\" text-anchor=\"end\" font-size=\"14\" font-weight=\"800\" fill=\"var(--w-d)\">air</text><line x1=\"262\" y1=\"48\" x2=\"262\" y2=\"168\" stroke=\"var(--ink)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><line x1=\"258\" y1=\"48\" x2=\"266\" y2=\"48\" stroke=\"var(--ink)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><line x1=\"258\" y1=\"168\" x2=\"266\" y2=\"168\" stroke=\"var(--ink)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"270\" y=\"113\" text-anchor=\"start\" font-size=\"16\" font-weight=\"800\" fill=\"var(--ink)\"><tspan font-style=\"italic\">h</tspan><tspan font-size=\"11\" dy=\"3\">2</tspan></text><text x=\"270\" y=\"132\" text-anchor=\"start\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">15 cm</text><text x=\"270\" y=\"78\" text-anchor=\"start\" font-size=\"14\" font-weight=\"800\" fill=\"var(--w-j)\">minyak</text><text x=\"270\" y=\"94\" text-anchor=\"start\" font-size=\"14\" font-weight=\"800\" fill=\"var(--w-j)\">tanah</text><text x=\"180\" y=\"138\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--muted)\">tekanannya</text><text x=\"180\" y=\"155\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--muted)\">sama</text></svg>",
+          "src": "gambar/pipa-u.webp",
+          "ukuran": [
+            720,
+            480
+          ],
+          "caption": "Titik A dan B sama tinggi dan sama-sama berada di air, jadi tekanannya sama. Di atas A ada 12&nbsp;cm air, di atas B ada 15&nbsp;cm minyak tanah."
+        },
+        {
+          "type": "text",
+          "html": "<p>Massa jenis minyak tanah 800&nbsp;kg/m³. Tekanan di titik B \\(800 \\times 10 \\times 0{,}15 = 1.200\\) Pa. Di titik A juga \\(1.000 \\times 10 \\times 0{,}12 = 1.200\\) Pa.</p>"
         },
         {
           "type": "callout",
           "variant": "rumus",
-          "title": "Formulasi Pipa U Dua Fluida",
-          "html": "<p>\\[ P_1 = P_2 \\implies \\rho_1 \\cdot g \\cdot h_1 = \\rho_2 \\cdot g \\cdot h_2 \\] \\[ \\rho_1 \\cdot h_1 = \\rho_2 \\cdot h_2 \\] (Zat cair dengan massa jenis lebih kecil akan memiliki kolom ketinggian \\(h\\) yang lebih tinggi di pipa U).</p>"
+          "title": "Dua cairan di pipa U",
+          "html": "\\[\\rho_1 \\times h_1 = \\rho_2 \\times h_2\\]\n<p>\\(\\rho\\) massa jenis dan \\(h\\) tinggi cairan di tiap kaki. Keduanya diukur <b>dari garis batas</b> kedua cairan, bukan dari dasar pipa.</p>"
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Minyak goreng",
+              "question": "<p>Pipa U berisi air. Kaki kanannya dituangi minyak goreng (900&nbsp;kg/m³) setinggi 20&nbsp;cm. Berapa tinggi air di kiri, diukur dari garis batas?</p>",
+              "steps": [
+                "<p>\\(1.000 \\times h_1 = 900 \\times 20 = 18.000\\)</p>",
+                "<p>\\(h_1 = 18.000 : 1.000 = 18\\) cm. Permukaan minyaknya 2&nbsp;cm lebih tinggi.</p>"
+              ]
+            },
+            {
+              "judul": "Minyak tanah",
+              "question": "<p>Sekarang yang dituang minyak tanah (800&nbsp;kg/m³), setinggi 25&nbsp;cm. Berapa beda tinggi kedua permukaannya?</p>",
+              "steps": [
+                "<p>\\(800 \\times 25 = 20.000\\), jadi tinggi airnya [[20]] cm.</p>",
+                "<p>Bedanya \\(25 - 20 =\\) [[5]] cm.</p>"
+              ]
+            },
+            {
+              "judul": "Giliranmu",
+              "question": "<p>Dasar pipa U berisi raksa (13.600&nbsp;kg/m³). Ke kaki kirinya dituang air setinggi 34&nbsp;cm. Berapa tinggi raksa di kaki kanan, diukur dari garis batas?</p>",
+              "jawab": "2,5",
+              "satuan": "cm",
+              "keliru": [
+                {
+                  "jawab": "462,4",
+                  "html": "Massa jenisnya terbalik. Raksa jauh lebih rapat daripada air, jadi tingginya harus jauh lebih kecil."
+                }
+              ],
+              "bahas": "\\(h_2 = \\dfrac{1.000 \\times 34}{13.600} = 2{,}5\\) cm."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Di dunia nyata",
+          "ikon": "globe",
+          "judul": "Pipa U di sekitarmu"
+        },
+        {
+          "type": "nyata",
+          "items": [
+            {
+              "judul": "Cerat teko",
+              "ikon": "gelas",
+              "html": "<p>Air di cerat selalu setinggi air di badan teko. Kalau ujung ceratnya lebih rendah daripada mulut teko, airnya tumpah sebelum teko penuh.</p>"
+            },
+            {
+              "judul": "Leher angsa",
+              "ikon": "tetes",
+              "html": "<p>Pipa di bawah kloset dilengkungkan supaya <a href=\"https://www.open.edu/openlearncreate/mod/oucontent/view.php?id=80510&amp;section=8.1\">selalu menyimpan air</a>. Air di kedua sisi lengkungannya menutup jalan udara, jadi bau dari saluran pembuangan tidak masuk ke rumah.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Tiga tabung berhubungan diisi air. Titik A di tabung lebar, titik B di tabung sempit, dan titik C di tabung miring. Ketiganya 15&nbsp;cm di bawah permukaan air. Tekanan airnya&nbsp;…</p>",
+          "options": {
+            "A": "paling besar di A, karena airnya paling banyak",
+            "B": "paling besar di B, karena tabungnya paling sempit",
+            "C": "paling kecil di C, karena tabungnya miring",
+            "D": "sama besar di ketiga titik"
+          },
+          "answer": "D",
+          "hint": "Besaran apa saja yang ada di \\(P = \\rho \\times g \\times h\\)?",
+          "explanation": "Cairan dan kedalamannya sama. Lebar dan kemiringan tabung tidak ada di rumusnya."
+        },
+        {
+          "type": "check",
+          "question": "<p>Di pipa U, cairan X setinggi 25&nbsp;cm seimbang dengan air setinggi 30&nbsp;cm, diukur dari garis batas. Massa jenis cairan X&nbsp;…</p>",
+          "options": {
+            "A": "750&nbsp;kg/m³",
+            "B": "833&nbsp;kg/m³",
+            "C": "1.200&nbsp;kg/m³",
+            "D": "1.250&nbsp;kg/m³"
+          },
+          "answer": "C",
+          "hint": "Yang lebih pendek berarti massa jenisnya lebih besar.",
+          "explanation": "Dari \\(\\rho_X \\times 25 = 1.000 \\times 30\\) didapat \\(\\rho_X = 30.000 : 25 = 1.200\\) kg/m³. Jawaban 833&nbsp;kg/m³ didapat kalau tingginya tertukar."
+        },
+        {
+          "type": "check",
+          "question": "<p>Tukang melihat gelembung udara besar di tengah selangnya. Gelembung itu harus dikeluarkan dulu, karena&nbsp;…</p>",
+          "options": {
+            "A": "udara membuat airnya lebih berat",
+            "B": "udaranya akan menyumbat ujung selang",
+            "C": "airnya terputus, jadi kedua ujungnya belum tentu sama tinggi",
+            "D": "udaranya bisa memecahkan selang"
+          },
+          "answer": "C",
+          "hint": "Ingat syarat hukum utama hidrostatis: satu zat cair yang berhubungan.",
+          "explanation": "Di tempat gelembung, cairannya berganti udara. Kalau letaknya di bagian selang yang naik atau turun, tinggi air di kedua ujungnya ikut berbeda."
         }
       ]
     },
     {
       "id": "hukum-pascal",
-      "title": "Hukum Pascal: Penerapan Dongkrak dan Rem Hidrolik (F1/A1 = F2/A2)",
+      "title": "Hukum Pascal",
       "kind": "simulasi",
-      "duration": "6 menit",
+      "duration": "13 menit",
+      "ringkas": "Sopir mengangkat truk bermuatan dengan satu tangan. Atur dongkraknya, pompa, dan lihat apa yang harus dibayar.",
+      "pola": "sains",
+      "sampul": "gambar/dongkrak-truk.webp",
+      "skrip": "tekanan",
+      "soal": [
+        [
+          4,
+          11,
+          16
+        ]
+      ],
       "blocks": [
         {
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Satu tangan melawan truk"
+        },
+        {
+          "type": "image",
+          "src": "gambar/dongkrak-truk.webp",
+          "alt": "Sopir berjongkok memegang tuas dongkrak merah yang menahan bagian belakang truk bermuatan karung",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
           "type": "text",
-          "html": "<p>Mengapa pisau yang tajam lebih mudah memotong daripada pisau tumpul, padahal gaya yang kita berikan sama? Jawabannya adalah <b>tekanan</b>: besar gaya yang bekerja pada setiap satuan luas bidang tekan.</p>"
+          "html": "<p>Ban truk ini bocor di pinggir jalan. Sopirnya memasang dongkrak hidrolik di bawah truk, lalu memompa tuasnya. Dorongan yang masuk ke dongkrak hanya 300&nbsp;N, padahal bagian truk yang terangkat beratnya 24.000&nbsp;N. (Angka contoh.)</p>"
         },
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Bagaimana Kaki Kurus Montir Bengkel Bisa Mengangkat Mobil 2 Ton?",
-          "html": "<p>Di tempat cuci mobil atau bengkel reparasi, kamu sering melihat mobil minibus seberat 2.000 kg (2 ton) terangkat tinggi ke udara. Sang operator bengkel hanya menekan sebuah tuas pedal kecil atau katup kompresor dengan tenaga kaki ringannya. Bagaimana mungkin tenaga otot kaki manusia yang kecil dilipatgandakan ribuan kali hingga mampu menopang bobot raksasa mobil?</p>"
+          "type": "tanya",
+          "html": "<p>Dongkrak itu tidak punya mesin. Dari mana sisa gayanya datang?</p>"
         },
         {
-          "type": "callout",
-          "variant": "sejarah",
-          "title": "Kilas Balik Sejarah: Blaise Pascal dan Eksperimen Tong Anggur Pascal 1648",
-          "html": "<p>Blaise Pascal memasukkan pipa sempit vertikal setinggi 10 meter ke dalam tong kayu anggur yang penuh air tertutup rapat. Ketika Pascal menuangkan segelas air saja ke dalam pipa tinggi tersebut, tekanan yang dihasilkan begitu dahsyat merata ke segala arah hingga tong kayu anggur yang kokoh pecah berantakan! Eksperimen ini melahirkan Hukum Pascal.</p>"
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Seberapa tinggi truknya naik?"
+        },
+        {
+          "type": "tebak",
+          "id": "naik",
+          "question": "<p>Di dalam dongkrak ada dua penghisap yang dihubungkan oleh minyak. Yang kecil didorong sopir, yang besar mengangkat truk. Setiap penghisap kecil turun 20&nbsp;cm, truknya naik&nbsp;…</p>",
+          "options": [
+            "kurang dari 1&nbsp;cm",
+            "20&nbsp;cm juga",
+            "lebih dari 20&nbsp;cm, karena gayanya diperbesar"
+          ],
+          "benar": 0,
+          "terbukti": "Minyak dari tabung yang sempit menyebar di tabung yang jauh lebih lebar, jadi permukaannya hanya naik sedikit.",
+          "meleset": "Naiknya kurang dari 1&nbsp;cm. Minyak dari tabung yang sempit menyebar di tabung yang jauh lebih lebar, jadi permukaannya hanya naik sedikit."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Pompa sampai mobilnya naik",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "dongkrak",
+          "title": "Angkat mobilnya",
+          "caption": "<p>Atur luas dan gayanya, lalu pompa. Pelat di atas penghisap kecil juga bisa ditekan dengan jari. Dua bola kecil di salurannya adalah katup, jadi minyak hanya mengalir ke kanan. Mobilnya diperkecil.</p>",
+          "misi": [
+            {
+              "k": "angkat",
+              "t": "Angkat mobil 12.000&nbsp;N dengan gaya paling besar 100&nbsp;N"
+            },
+            {
+              "k": "tinggi",
+              "t": "Naikkan mobilnya sampai 5&nbsp;cm, lalu lihat sudah berapa jauh penghisap kecil turun"
+            },
+            {
+              "k": "udara",
+              "t": "Masukkan gelembung udara ke minyaknya, lalu pompa sekali"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Tekanan yang diteruskan"
+        },
+        {
+          "type": "text",
+          "html": "<p>Sisa gayanya datang dari luas penghisap besar. Dorongan sopir menjadi tekanan di minyak, dan tekanan yang sama muncul di bawah penghisap besar yang jauh lebih luas.</p>"
         },
         {
           "type": "callout",
           "variant": "definisi",
-          "title": "Definisi Konseptual: Hukum Pascal dan Prinsip Pengganda Gaya Hidrolik",
-          "html": "<p>Hukum Pascal menyatakan bahwa tekanan yang diberikan pada zat cair di dalam ruang tertutup akan diteruskan oleh zat cair tersebut ke segala arah dengan sama besar dan sama kuat. Aplikasi pada Dongkrak Hidrolik: Tekanan pada piston kecil (\\(P_1\\)) sama dengan tekanan pada piston besar (\\(P_2\\)). Karena luas penampang piston kedua (\\(A_2\\)) dibuat ratusan kali lebih besar dari \\(A_1\\), gaya angkat yang dihasilkan (\\(F_2\\)) akan berlipat ganda ratusan kali lipat.</p>"
+          "title": "Hukum Pascal",
+          "html": "<p>Tekanan yang diberikan pada zat cair di ruang tertutup diteruskan sama besar ke segala arah, sampai ke setiap dindingnya.</p>"
+        },
+        {
+          "type": "text",
+          "html": "<p>Contohnya, mobil 12.000&nbsp;N bisa terangkat dengan setelan ini:</p>\n<table><thead><tr><th>Penghisap</th><th class=\"kanan\">kecil</th><th class=\"kanan\">besar</th></tr></thead><tbody><tr><td>Luas</td><td class=\"kanan\">5&nbsp;cm²</td><td class=\"kanan\">600&nbsp;cm²</td></tr><tr><td>Tekanan</td><td class=\"kanan\">200.000&nbsp;Pa</td><td class=\"kanan\">200.000&nbsp;Pa</td></tr><tr><td>Gaya</td><td class=\"kanan\">100&nbsp;N</td><td class=\"kanan\">12.000&nbsp;N</td></tr><tr><td>Sekali pompa</td><td class=\"kanan\">20&nbsp;cm</td><td class=\"kanan\">0,17&nbsp;cm</td></tr></tbody></table>\n<p>Gayanya menjadi 120 kali lebih besar, tetapi jaraknya 120 kali lebih kecil. Gaya yang besar itu dibayar dengan memompa berkali-kali.</p>"
         },
         {
           "type": "callout",
           "variant": "rumus",
-          "title": "Formulasi Mesin Hidrolik Pascal",
-          "html": "<p>\\[ P_1 = P_2 \\implies \\frac{F_1}{A_1} = \\frac{F_2}{A_2} \\] Jika penampang berbentuk silinder lingkaran (\\(A = \\frac{1}{4}\\pi D^2\\)): \\[ \\frac{F_1}{D_1^2} = \\frac{F_2}{D_2^2} \\implies F_2 = F_1 \\left(\\frac{D_2}{D_1}\\right)^2 \\]</p>"
-        },
-        {
-          "type": "text",
-          "html": "<p class=\"muted\"><small>Materi bab ini disusun berdasarkan Buku Siswa <i>Ilmu Pengetahuan Alam untuk SMP Kelas VIII</i> (Kemendikbudristek), Bab IV Teknologi Penerapan Tekanan pada Zat.</small></p>"
-        },
-        {
-          "type": "sim",
-          "src": "sim/hidrolik.html",
           "title": "Dongkrak hidrolik",
-          "height": 520,
-          "caption": "Perbesar luas penghisap besar: berapa gaya yang dapat diangkat? Perhatikan juga seberapa jauh mobil naik dibanding penghisap kecil ditekan."
+          "html": "\\[\\frac{F_1}{A_1} = \\frac{F_2}{A_2}\\]\n<p>Angka 1 untuk penghisap kecil, angka 2 untuk penghisap besar. Satuan luasnya boleh cm², asal keduanya sama.</p>\n<p>Minyak yang pindah juga sama banyak: \\(A_1 \\times s_1 = A_2 \\times s_2\\), dengan \\(s\\) jarak gerak penghisapnya.</p>"
         },
         {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Dongkrak hidrolik memiliki A₁ = 10 cm² dan A₂ = 500 cm². Berapa gaya F₁ untuk mengangkat mobil 10.000 N?</p>",
-          "steps": [
-            "F₁ = F₂ × A₁/A₂.",
-            "F₁ = 10.000 × 10/500 = 200 N."
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Dongkrak di pinggir jalan",
+              "question": "<p>Penghisap kecil dongkrak sopir tadi 3&nbsp;cm², yang besar 240&nbsp;cm². Penghisap kecilnya didorong 300&nbsp;N. Berapa gaya angkatnya, dan seberapa tinggi truknya naik setiap penghisap kecil turun 20&nbsp;cm?</p>",
+              "steps": [
+                "<p>\\(F_2 = 300 \\times \\dfrac{240}{3} = 24.000\\) N.</p>",
+                "<p>\\(s_2 = 20 \\times \\dfrac{3}{240} = 0{,}25\\) cm.</p>"
+              ]
+            },
+            {
+              "judul": "Kursi pangkas rambut",
+              "question": "<p>Kursi beserta orangnya 1.500&nbsp;N. Penghisapnya 4&nbsp;cm² dan 100&nbsp;cm². Berapa gaya di penghisap kecil?</p>",
+              "steps": [
+                "<p>Penghisap besar \\(100 : 4 =\\) [[25]] kali lebih luas.</p>",
+                "<p>Gaya di penghisap kecil \\(1.500 : 25 =\\) [[60]] N.</p>"
+              ]
+            },
+            {
+              "judul": "Giliranmu",
+              "question": "<p>Sebuah mesin pres menekan dengan gaya 4.800&nbsp;N. Penghisap kecilnya 5&nbsp;cm² dan didorong 80&nbsp;N. Berapa luas penghisap besarnya?</p>",
+              "jawab": "300",
+              "satuan": "cm²",
+              "keliru": [
+                {
+                  "jawab": "60",
+                  "html": "Itu perbandingan gayanya. Kalikan dengan luas penghisap kecil."
+                }
+              ],
+              "bahas": "\\(A_2 = 5 \\times \\dfrac{4.800}{80} = 300\\) cm²."
+            }
+          ]
+        },
+        {
+          "type": "h",
+          "level": 3,
+          "text": "Rem yang memakai hukum Pascal"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 200\" role=\"img\" aria-label=\"Rem cakram motor yang dibelah. Jari menarik tuas, penghisap kecil menekan minyak rem, dan minyak itu mendorong dua penghisap besar sehingga kampas menjepit cakram\"><line x1=\"30\" y1=\"104\" x2=\"30\" y2=\"79.3\" stroke=\"var(--w-d)\" stroke-width=\"2.8\" stroke-linecap=\"round\"/><polygon points=\"30,71 34.4,80.5 25.6,80.5\" fill=\"var(--w-d)\"/><text x=\"16\" y=\"121\" text-anchor=\"start\" font-size=\"14\" font-weight=\"800\" fill=\"var(--w-d)\">jarimu</text><text x=\"46\" y=\"86\" text-anchor=\"start\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">tuas</text><line x1=\"106\" y1=\"52\" x2=\"113\" y2=\"92\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linecap=\"round\" opacity=\".7\"/><line x1=\"106\" y1=\"52\" x2=\"113\" y2=\"92\" stroke=\"var(--muted)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><circle cx=\"106\" cy=\"52\" r=\"2.4\" fill=\"var(--muted)\" stroke=\"var(--surface)\" stroke-width=\"1.6\"/><text x=\"118\" y=\"106\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">penghisap kecil</text><line x1=\"217\" y1=\"70\" x2=\"233\" y2=\"61\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linecap=\"round\" opacity=\".7\"/><line x1=\"217\" y1=\"70\" x2=\"233\" y2=\"61\" stroke=\"var(--muted)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><circle cx=\"217\" cy=\"70\" r=\"2.4\" fill=\"var(--muted)\" stroke=\"var(--surface)\" stroke-width=\"1.6\"/><text x=\"238\" y=\"65\" text-anchor=\"start\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">minyak rem</text><line x1=\"231\" y1=\"146\" x2=\"194\" y2=\"146\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linecap=\"round\" opacity=\".7\"/><line x1=\"231\" y1=\"146\" x2=\"194\" y2=\"146\" stroke=\"var(--muted)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><circle cx=\"231\" cy=\"146\" r=\"2.4\" fill=\"var(--muted)\" stroke=\"var(--surface)\" stroke-width=\"1.6\"/><text x=\"189\" y=\"143\" text-anchor=\"end\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">dua penghisap</text><text x=\"189\" y=\"159\" text-anchor=\"end\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">besar</text><line x1=\"250\" y1=\"156\" x2=\"236\" y2=\"186\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linecap=\"round\" opacity=\".7\"/><line x1=\"250\" y1=\"156\" x2=\"236\" y2=\"186\" stroke=\"var(--muted)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><circle cx=\"250\" cy=\"156\" r=\"2.4\" fill=\"var(--muted)\" stroke=\"var(--surface)\" stroke-width=\"1.6\"/><text x=\"231\" y=\"194\" text-anchor=\"end\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">kampas</text><line x1=\"260\" y1=\"172\" x2=\"286\" y2=\"188\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linecap=\"round\" opacity=\".7\"/><line x1=\"260\" y1=\"172\" x2=\"286\" y2=\"188\" stroke=\"var(--muted)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><circle cx=\"260\" cy=\"172\" r=\"2.4\" fill=\"var(--muted)\" stroke=\"var(--surface)\" stroke-width=\"1.6\"/><text x=\"291\" y=\"195\" text-anchor=\"start\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">cakram</text><line x1=\"214\" y1=\"128\" x2=\"233.7\" y2=\"128\" stroke=\"var(--surface)\" stroke-width=\"7.6\" stroke-linecap=\"round\"/><polygon points=\"242,128 232.5,132.4 232.5,123.6\" fill=\"var(--surface)\" stroke=\"var(--surface)\" stroke-width=\"4.8\" stroke-linejoin=\"round\"/><line x1=\"214\" y1=\"128\" x2=\"233.7\" y2=\"128\" stroke=\"var(--w-j)\" stroke-width=\"2.8\" stroke-linecap=\"round\"/><polygon points=\"242,128 232.5,132.4 232.5,123.6\" fill=\"var(--w-j)\"/><line x1=\"306\" y1=\"128\" x2=\"286.3\" y2=\"128\" stroke=\"var(--surface)\" stroke-width=\"7.6\" stroke-linecap=\"round\"/><polygon points=\"278,128 287.5,123.6 287.5,132.4\" fill=\"var(--surface)\" stroke=\"var(--surface)\" stroke-width=\"4.8\" stroke-linejoin=\"round\"/><line x1=\"306\" y1=\"128\" x2=\"286.3\" y2=\"128\" stroke=\"var(--w-j)\" stroke-width=\"2.8\" stroke-linecap=\"round\"/><polygon points=\"278,128 287.5,123.6 287.5,132.4\" fill=\"var(--w-j)\"/></svg>",
+          "src": "gambar/rem.webp",
+          "ukuran": [
+            720,
+            400
           ],
-          "answer": "200 N"
+          "caption": "Di rem cakram motor, tekanan dari jarimu diteruskan minyak rem sampai ke dua penghisap besar. Keduanya menjepit cakram dari kiri dan kanan."
+        },
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "Catatan buku",
+          "html": "<p>Halaman 124 menulis pompa hidrolik berisi udara atau minyak. Alat <b>hidrolik</b> memakai zat cair, karena zat cair hampir tidak bisa dimampatkan. Alat yang memakai udara tekan disebut <b>pneumatik</b>.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Di dunia nyata",
+          "ikon": "globe",
+          "judul": "Dari rem motor sampai ekskavator"
+        },
+        {
+          "type": "nyata",
+          "items": [
+            {
+              "judul": "Rem yang terasa kosong",
+              "ikon": "spidometer",
+              "html": "<p>Udara yang terjebak di minyak rem <a href=\"https://www.manualslib.com/manual/804522/Suzuki-Vl125.html?page=30\">bekerja seperti bantal</a>: sebagian besar tekanannya habis untuk memampatkan udara itu. Karena itu setelah minyak rem diganti, udaranya dikeluarkan dulu.</p>"
+            },
+            {
+              "judul": "Alat berat",
+              "ikon": "gir",
+              "html": "<p>Batang mengilap di lengan ekskavator adalah batang penghisap. <a href=\"https://products.unitedtractors.com/en/berita/sistem-hidrolik-pada-excavator-cara-kerjanya/\">Minyak bertekanan tinggi</a> mendorongnya maju mundur, dan itulah yang menggerakkan lengannya.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Prinsip kerja rem hidrolik pada sepeda motor berdasarkan ....",
+          "question": "<p>Dua suntikan dihubungkan dengan selang berisi air. Luas penghisapnya 2&nbsp;cm² dan 10&nbsp;cm². Penghisap kecil ditekan 15&nbsp;N. Penghisap besar mendorong dengan gaya&nbsp;…</p>",
           "options": {
-            "A": "hukum Archimedes",
-            "B": "hukum Pascal",
-            "C": "tekanan hidrostatis",
-            "D": "hukum Newton I"
+            "A": "75&nbsp;N",
+            "B": "3&nbsp;N",
+            "C": "15&nbsp;N",
+            "D": "150&nbsp;N"
           },
-          "answer": "B",
-          "hint": "Tekanan pada cairan rem diteruskan.",
-          "explanation": "Tekanan pada minyak rem diteruskan sama besar ke penjepit rem."
+          "answer": "A",
+          "hint": "Berapa kali lebih luas penghisap besarnya?",
+          "explanation": "Luasnya 5 kali lebih besar, jadi gayanya juga 5 kali: \\(15 \\times 5 = 75\\) N. Jawaban 3&nbsp;N terjadi kalau yang ditekan penghisap besar."
+        },
+        {
+          "type": "check",
+          "question": "<p>Tekanan minyak rem di dekat tuas 400.000&nbsp;Pa. Penghisap di roda depan lebih lebar dan letaknya jauh dari tuas. Tekanan minyak di sana&nbsp;…</p>",
+          "options": {
+            "A": "lebih kecil, karena jauh dari tuas",
+            "B": "lebih besar, karena penghisapnya lebih lebar",
+            "C": "tetap 400.000&nbsp;Pa",
+            "D": "nol, karena minyaknya tidak mengalir"
+          },
+          "answer": "C",
+          "hint": "Yang diteruskan sama besar itu tekanannya atau gayanya?",
+          "explanation": "Tekanannya diteruskan sama besar ke seluruh minyak. Yang bertambah adalah gayanya, karena bidang yang ditekan lebih luas."
+        },
+        {
+          "type": "check",
+          "question": "<p>Sebuah dongkrak memperbesar gaya 60 kali. Supaya mobilnya naik 5&nbsp;cm, penghisap kecil harus turun seluruhnya sejauh&nbsp;…</p>",
+          "options": {
+            "A": "12&nbsp;cm",
+            "B": "60&nbsp;cm",
+            "C": "0,08&nbsp;cm",
+            "D": "300&nbsp;cm"
+          },
+          "answer": "D",
+          "hint": "Gaya yang lebih besar dibayar dengan jarak.",
+          "explanation": "Jaraknya juga 60 kali: \\(60 \\times 5 = 300\\) cm. Itu ditempuh sedikit demi sedikit dengan memompa berkali-kali."
         }
       ]
     },
     {
       "id": "hukum-archimedes-gaya-apung",
-      "title": "Hukum Archimedes: Gaya Apung (Fa = ρ_cair · g · V_celup)",
+      "title": "Gaya Apung",
       "kind": "simulasi",
-      "duration": "7 menit",
+      "duration": "13 menit",
+      "ringkas": "Ember penuh terasa ringan selama masih terendam di sumur. Timbang bendanya di udara dan di air, lalu cari siapa yang ikut memikulnya.",
+      "pola": "sains",
+      "sampul": "gambar/sumur.webp",
+      "skrip": "apung",
+      "soal": [
+        [
+          9,
+          10
+        ]
+      ],
       "blocks": [
         {
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Ember yang mendadak berat"
+        },
+        {
+          "type": "image",
+          "src": "gambar/sumur.webp",
+          "alt": "Seorang anak menarik tali timba. Di dalam sumur yang digambar terbelah, ember penuh masih terendam di bawah permukaan air",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
           "type": "text",
-          "html": "<table><tr><th>Konsep</th><th>Rumus / inti</th></tr><tr><td>Tekanan zat padat</td><td>P = F/A</td></tr><tr><td>Tekanan hidrostatis</td><td>P = ρgh</td></tr><tr><td>Archimedes</td><td>Fa = ρgV tercelup</td></tr><tr><td>Pascal</td><td>F₁/A₁ = F₂/A₂</td></tr><tr><td>Tekanan udara</td><td>makin tinggi tempat, makin kecil</td></tr><tr><td>Tumbuhan</td><td>tekanan akar, kapilaritas, transpirasi</td></tr></table>"
+          "html": "<p>Kamu menimba air sumur. Selama embernya masih terendam, talinya terasa ringan walaupun embernya sudah penuh. Begitu keluar dari permukaan air, tanganmu langsung menahan seluruh beratnya. Isinya sama, talinya sama.</p>"
         },
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Mengapa Kerikil Kecil Tenggelam tapi Kapal Kargo Baja Raksasa Bisa Mengapung?",
-          "html": "<p>Bila kamu melempar sebutir kelereng atau batu kerikil kecil seberat 10 gram ke danau, batu itu langsung meluncur tenggelam ke dasar. Namun kapal induk baja atau kapal kargo kontainer seberat 100.000 ton yang terbuat dari besi baja yang massa jenisnya hampir 8 kali massa jenis air, justru mengapung anggun di atas permukaan laut. Keajaiban fisika apa yang menahan ribuan ton baja itu tetap mengambang?</p>"
+          "type": "tanya",
+          "html": "<p>Selama di dalam air, siapa yang ikut memikul ember itu?</p>"
         },
         {
-          "type": "callout",
-          "variant": "sejarah",
-          "title": "Kilas Balik Sejarah: Archimedes dari Sirakusa dan Pekikan Eureka! di Bak Mandi",
-          "html": "<p>Raja Hiero II dari Sirakusa meminta Archimedes membuktikan apakah mahkota emasnya dicurangi dengan campuran perak tanpa merusak mahkota tersebut. Saat Archimedes masuk ke dalam bak mandi yang penuh air, ia melihat air meluap keluar dan seketika menyadari bahwa volume air yang tumpah sama dengan volume tubuhnya yang tercelup. Ia melompat keluar sambil berteriak 'Eureka!' (Aku telah menemukannya!).</p>"
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Bola besi dan bola aluminium"
+        },
+        {
+          "type": "tebak",
+          "id": "apung",
+          "question": "<p>Kedua bola ini sama besar, tetapi bola besi hampir tiga kali lebih berat. Keduanya dicelupkan seluruhnya ke air. Dorongan air ke atas&nbsp;…</p>",
+          "options": [
+            "lebih besar pada bola besi, karena lebih berat",
+            "sama besar pada kedua bola",
+            "lebih besar pada bola aluminium, karena lebih ringan"
+          ],
+          "benar": 1,
+          "terbukti": "Air tidak membedakan besi dan aluminium. Yang menentukan hanya banyaknya air yang terdesak, dan itu sama.",
+          "meleset": "Dorongannya sama besar. Air tidak membedakan besi dan aluminium. Yang menentukan hanya banyaknya air yang terdesak, dan itu sama."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Turunkan bendanya, baca neracanya",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "celup",
+          "title": "Timbang di udara, timbang di air",
+          "caption": "<p>Turunkan bendanya pelan-pelan, lewat penggeser atau langsung dengan jari. Gelasnya penuh sampai bibir pancuran, jadi cairan yang terdesak tumpah ke gelas kecil dan ikut ditimbang.</p>",
+          "misi": [
+            {
+              "k": "sama",
+              "t": "Rendam bola besi, lalu bola aluminium, sampai tercelup penuh. Bandingkan gaya apungnya"
+            },
+            {
+              "k": "dalam",
+              "t": "Setelah tercelup penuh, turunkan lagi paling sedikit 3&nbsp;cm. Lihat apakah gaya apungnya bertambah"
+            },
+            {
+              "k": "cair",
+              "t": "Buat gaya apung pada batu lebih dari 3,5&nbsp;N"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Air yang terdesak mendorong balik"
+        },
+        {
+          "type": "text",
+          "html": "<p>Yang ikut memikul ember itu air sumur di sekelilingnya. Begitu embernya keluar, tidak ada lagi air yang menopang.</p>\n<p>Dorongan ke atas dari zat cair disebut <b>gaya apung</b> (\\(F_a\\)). Besarnya terbaca dari neraca: berat di udara dikurangi berat di dalam air.</p>\n\\[F_a = W_{bu} - W_{ba}\\]\n<table><thead><tr><th>Di air</th><th class=\"kanan\">Volume</th><th class=\"kanan\">\\(W_{bu}\\)</th><th class=\"kanan\">\\(W_{ba}\\)</th><th class=\"kanan\">\\(F_a\\)</th></tr></thead><tbody><tr><td>Bola besi</td><td class=\"kanan\">100&nbsp;cm³</td><td class=\"kanan\">7,8&nbsp;N</td><td class=\"kanan\">6,8&nbsp;N</td><td class=\"kanan\">1&nbsp;N</td></tr><tr><td>Bola aluminium</td><td class=\"kanan\">100&nbsp;cm³</td><td class=\"kanan\">2,7&nbsp;N</td><td class=\"kanan\">1,7&nbsp;N</td><td class=\"kanan\">1&nbsp;N</td></tr><tr><td>Batu</td><td class=\"kanan\">300&nbsp;cm³</td><td class=\"kanan\">7,8&nbsp;N</td><td class=\"kanan\">4,8&nbsp;N</td><td class=\"kanan\">3&nbsp;N</td></tr></tbody></table>\n<p>Besi dan batu sama beratnya, tetapi gaya apungnya berbeda. Besi dan aluminium sama besarnya, dan gaya apungnya sama. Jadi yang menentukan volumenya, bukan beratnya.</p>"
         },
         {
           "type": "callout",
           "variant": "definisi",
-          "title": "Definisi Konseptual: Hukum Archimedes dan Gaya Apung ke Atas (Buoyancy)",
-          "html": "<p>Hukum Archimedes menyatakan bahwa suatu benda yang dicelupkan sebagian atau seluruhnya ke dalam zat cair akan mengalami Gaya Apung ke atas (\\(F_a\\)) yang besarnya tepat sama dengan berat zat cair yang dipindahkan oleh bagian benda yang tercelup tersebut. \\[ F_a = W_{\\text{fluida dipindahkan}} = m_f \\cdot g = \\rho_f \\cdot g \\cdot V_{bf} \\] di mana \\(V_{bf}\\) adalah volume benda yang tercelup di dalam fluida.</p>"
+          "title": "Hukum Archimedes",
+          "html": "<p>Gaya apung pada sebuah benda sama dengan berat zat cair yang didesaknya.</p>"
         },
         {
           "type": "callout",
           "variant": "rumus",
-          "title": "Formulasi Gaya Apung Archimedes dan Berat Semu dalam Zat Cair",
-          "html": "<p>\\[ F_a = \\rho_f \\cdot g \\cdot V_{bf} \\] Berat semu benda saat ditimbang di dalam zat cair (\\(W_c\\)): \\[ W_c = W_{\\text{udara}} - F_a \\] (Benda terasa lebih ringan di dalam air karena dibantu ditopang oleh gaya apung ke atas).</p>"
+          "title": "Gaya apung",
+          "html": "\\[F_a = \\rho_c \\times g \\times V_{cp}\\]\n<p>\\(\\rho_c\\) massa jenis zat cair (kg/m³), \\(g\\) percepatan gravitasi (10&nbsp;m/s²), dan \\(V_{cp}\\) volume zat cair yang dipindahkan (m³). Volume itu sama dengan volume benda <b>yang tercelup</b>.</p>"
         },
         {
-          "type": "callout",
-          "variant": "awas",
-          "title": "Catatan buku",
-          "html": "<p>Buku siswa mengaitkan mudahnya orang terapung di Laut Mati dengan tekanan hidrostatis. Penyebab utamanya adalah <b>massa jenis</b> air Laut Mati yang sangat besar (± 1.240 kg/m³) karena kadar garamnya tinggi, sehingga gaya apungnya lebih besar (hukum Archimedes).</p>"
-        },
-        {
-          "type": "callout",
-          "variant": "info",
-          "title": "Gas yang dipanaskan",
-          "html": "<p>Balon pada mulut botol mengembang jika botol direndam air panas dan menyusut di air dingin: gas memuai saat dipanaskan. Balon udara terbang karena udara panas di dalamnya kurang rapat daripada udara di luar, sehingga gaya apung udara lebih besar daripada beratnya.</p>"
-        },
-        {
-          "type": "callout",
-          "variant": "info",
-          "title": "Tekanan darah",
-          "html": "<p>Jantung memompa darah sehingga menimbulkan tekanan pada dinding pembuluh. Tekanan darah diukur dengan tensimeter dan ditulis dua angka, misalnya 120/80 mmHg: angka atas saat jantung memompa (sistol), angka bawah saat jantung beristirahat (diastol).</p>"
-        },
-        {
-          "type": "sim",
-          "src": "sim/tekanan-cair.html",
-          "title": "Tekanan hidrostatis dan gaya apung",
-          "height": 520,
-          "caption": "Geser alat ukur tekanan ke kedalaman berbeda dan ganti zat cairnya. Turunkan benda pelan-pelan: bagaimana angka neraca pegas berubah?"
-        },
-        {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Batu bervolume 0,002 m³ beratnya 50 N di udara. Berapa beratnya di dalam air?</p>",
-          "steps": [
-            "Fa = 1.000 × 10 × 0,002 = 20 N.",
-            "Berat semu = 50 − 20 = 30 N."
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 240\" role=\"img\" aria-label=\"Kubus bersisi 10 sentimeter di dalam air, sisi atasnya 10 sentimeter di bawah permukaan. Air menekan sisi atas 10 newton dan sisi bawah 20 newton, dorongan kiri dan kanan 15 newton saling meniadakan. Selisihnya 10 newton ke atas, yaitu gaya apung\"><rect x=\"14\" y=\"88\" width=\"260\" height=\"124\" fill=\"#2f8fe0\" opacity=\".34\"/><line x1=\"14\" y1=\"88\" x2=\"274\" y2=\"88\" stroke=\"#1768b0\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><rect x=\"124\" y=\"128\" width=\"40\" height=\"40\" rx=\"2\" fill=\"#e8edf7\" stroke=\"#5a6283\" stroke-width=\"1.6\"/><line x1=\"144\" y1=\"108\" x2=\"144\" y2=\"119.7\" stroke=\"var(--surface)\" stroke-width=\"7.6\" stroke-linecap=\"round\"/><polygon points=\"144,128 139.6,118.5 148.4,118.5\" fill=\"var(--surface)\" stroke=\"var(--surface)\" stroke-width=\"4.8\" stroke-linejoin=\"round\"/><line x1=\"144\" y1=\"108\" x2=\"144\" y2=\"119.7\" stroke=\"var(--w-d)\" stroke-width=\"2.8\" stroke-linecap=\"round\"/><polygon points=\"144,128 139.6,118.5 148.4,118.5\" fill=\"var(--w-d)\"/><line x1=\"144\" y1=\"208\" x2=\"144\" y2=\"176.3\" stroke=\"var(--surface)\" stroke-width=\"7.6\" stroke-linecap=\"round\"/><polygon points=\"144,168 148.4,177.5 139.6,177.5\" fill=\"var(--surface)\" stroke=\"var(--surface)\" stroke-width=\"4.8\" stroke-linejoin=\"round\"/><line x1=\"144\" y1=\"208\" x2=\"144\" y2=\"176.3\" stroke=\"var(--w-d)\" stroke-width=\"2.8\" stroke-linecap=\"round\"/><polygon points=\"144,168 148.4,177.5 139.6,177.5\" fill=\"var(--w-d)\"/><line x1=\"94\" y1=\"148\" x2=\"115.7\" y2=\"148\" stroke=\"var(--surface)\" stroke-width=\"7.6\" stroke-linecap=\"round\"/><polygon points=\"124,148 114.5,152.4 114.5,143.6\" fill=\"var(--surface)\" stroke=\"var(--surface)\" stroke-width=\"4.8\" stroke-linejoin=\"round\"/><line x1=\"94\" y1=\"148\" x2=\"115.7\" y2=\"148\" stroke=\"var(--w-d)\" stroke-width=\"2.8\" stroke-linecap=\"round\"/><polygon points=\"124,148 114.5,152.4 114.5,143.6\" fill=\"var(--w-d)\"/><line x1=\"194\" y1=\"148\" x2=\"172.3\" y2=\"148\" stroke=\"var(--surface)\" stroke-width=\"7.6\" stroke-linecap=\"round\"/><polygon points=\"164,148 173.5,143.6 173.5,152.4\" fill=\"var(--surface)\" stroke=\"var(--surface)\" stroke-width=\"4.8\" stroke-linejoin=\"round\"/><line x1=\"194\" y1=\"148\" x2=\"172.3\" y2=\"148\" stroke=\"var(--w-d)\" stroke-width=\"2.8\" stroke-linecap=\"round\"/><polygon points=\"164,148 173.5,143.6 173.5,152.4\" fill=\"var(--w-d)\"/><text x=\"152\" y=\"118\" text-anchor=\"start\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\" paint-order=\"stroke\" stroke=\"var(--surface)\" stroke-width=\"3.6\" stroke-linejoin=\"round\">1.000 Pa · 10 N</text><text x=\"152\" y=\"192\" text-anchor=\"start\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\" paint-order=\"stroke\" stroke=\"var(--surface)\" stroke-width=\"3.6\" stroke-linejoin=\"round\">2.000 Pa · 20 N</text><text x=\"105\" y=\"142\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\" paint-order=\"stroke\" stroke=\"var(--surface)\" stroke-width=\"3.6\" stroke-linejoin=\"round\">15 N</text><text x=\"183\" y=\"142\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\" paint-order=\"stroke\" stroke=\"var(--surface)\" stroke-width=\"3.6\" stroke-linejoin=\"round\">15 N</text><line x1=\"76\" y1=\"128\" x2=\"121\" y2=\"128\" stroke=\"var(--surface)\" stroke-width=\"3.6\" stroke-linecap=\"round\" opacity=\".7\"/><line x1=\"76\" y1=\"128\" x2=\"121\" y2=\"128\" stroke=\"var(--ink)\" stroke-width=\"1.3\" stroke-linecap=\"round\" stroke-dasharray=\"1 4\"/><line x1=\"76\" y1=\"168\" x2=\"121\" y2=\"168\" stroke=\"var(--surface)\" stroke-width=\"3.6\" stroke-linecap=\"round\" opacity=\".7\"/><line x1=\"76\" y1=\"168\" x2=\"121\" y2=\"168\" stroke=\"var(--ink)\" stroke-width=\"1.3\" stroke-linecap=\"round\" stroke-dasharray=\"1 4\"/><line x1=\"70\" y1=\"88\" x2=\"70\" y2=\"128\" stroke=\"var(--surface)\" stroke-width=\"4.5\" stroke-linecap=\"round\"/><line x1=\"66\" y1=\"88\" x2=\"74\" y2=\"88\" stroke=\"var(--surface)\" stroke-width=\"4.5\" stroke-linecap=\"round\"/><line x1=\"66\" y1=\"128\" x2=\"74\" y2=\"128\" stroke=\"var(--surface)\" stroke-width=\"4.5\" stroke-linecap=\"round\"/><line x1=\"70\" y1=\"88\" x2=\"70\" y2=\"128\" stroke=\"var(--ink)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><line x1=\"66\" y1=\"88\" x2=\"74\" y2=\"88\" stroke=\"var(--ink)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><line x1=\"66\" y1=\"128\" x2=\"74\" y2=\"128\" stroke=\"var(--ink)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><line x1=\"70\" y1=\"128\" x2=\"70\" y2=\"168\" stroke=\"var(--surface)\" stroke-width=\"4.5\" stroke-linecap=\"round\"/><line x1=\"66\" y1=\"128\" x2=\"74\" y2=\"128\" stroke=\"var(--surface)\" stroke-width=\"4.5\" stroke-linecap=\"round\"/><line x1=\"66\" y1=\"168\" x2=\"74\" y2=\"168\" stroke=\"var(--surface)\" stroke-width=\"4.5\" stroke-linecap=\"round\"/><line x1=\"70\" y1=\"128\" x2=\"70\" y2=\"168\" stroke=\"var(--ink)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><line x1=\"66\" y1=\"128\" x2=\"74\" y2=\"128\" stroke=\"var(--ink)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><line x1=\"66\" y1=\"168\" x2=\"74\" y2=\"168\" stroke=\"var(--ink)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"63\" y=\"113\" text-anchor=\"end\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\" paint-order=\"stroke\" stroke=\"var(--surface)\" stroke-width=\"3.6\" stroke-linejoin=\"round\">10 cm</text><text x=\"63\" y=\"153\" text-anchor=\"end\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\" paint-order=\"stroke\" stroke=\"var(--surface)\" stroke-width=\"3.6\" stroke-linejoin=\"round\">10 cm</text><line x1=\"212\" y1=\"159\" x2=\"212\" y2=\"148.8\" stroke=\"var(--surface)\" stroke-width=\"8\" stroke-linecap=\"round\"/><polygon points=\"212,139 217.1,150 206.9,150\" fill=\"var(--surface)\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\"/><line x1=\"212\" y1=\"159\" x2=\"212\" y2=\"148.8\" stroke=\"var(--w-j)\" stroke-width=\"4\" stroke-linecap=\"round\"/><polygon points=\"212,139 217.1,150 206.9,150\" fill=\"var(--w-j)\"/><text x=\"222\" y=\"145\" text-anchor=\"start\" font-size=\"14\" font-weight=\"800\" fill=\"var(--w-j)\" paint-order=\"stroke\" stroke=\"var(--surface)\" stroke-width=\"3.6\" stroke-linejoin=\"round\">selisih</text><text x=\"222\" y=\"164\" text-anchor=\"start\" font-size=\"17\" font-weight=\"800\" fill=\"var(--w-j)\" paint-order=\"stroke\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linejoin=\"round\">10 N</text></svg>",
+          "src": "gambar/akuarium.webp",
+          "ukuran": [
+            720,
+            480
           ],
-          "answer": "30 N"
+          "caption": "Sisi bawah kubus lebih dalam, jadi didorong air lebih kuat daripada sisi atasnya. Selisihnya 10&nbsp;N ke atas, dan itulah gaya apung. Dorongan dari kiri dan kanan saling meniadakan."
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Emas asli atau bukan?",
+              "question": "<p>Sebuah arca kecil beratnya 1,93&nbsp;N di udara dan 1,83&nbsp;N di dalam air. Massa jenis emas murni 19.300&nbsp;kg/m³. Apakah arca itu emas murni? (Contoh rekaan.)</p>",
+              "steps": [
+                "<p>Gaya apungnya \\(1{,}93 - 1{,}83 = 0{,}1\\) N.</p>",
+                "<p>Volumenya \\(\\dfrac{0{,}1}{1.000 \\times 10} = 0{,}00001\\) m³.</p>",
+                "<p>Massanya 0,193&nbsp;kg, jadi massa jenisnya \\(\\dfrac{0{,}193}{0{,}00001} = 19.300\\) kg/m³. Cocok dengan emas murni.</p>"
+              ]
+            },
+            {
+              "judul": "Jangkar di laut",
+              "question": "<p>Jangkar besi bervolume 0,004&nbsp;m³ beratnya 312&nbsp;N. Berapa yang ditahan talinya saat jangkar itu terendam di laut (1.025&nbsp;kg/m³)?</p>",
+              "steps": [
+                "<p>Gaya apungnya \\(1.025 \\times 10 \\times 0{,}004 =\\) [[41]] N.</p>",
+                "<p>Tali menahan \\(312 - 41 =\\) [[271]] N.</p>"
+              ]
+            },
+            {
+              "judul": "Giliranmu",
+              "question": "<p>Sebuah batu beratnya 26&nbsp;N di udara dan 16&nbsp;N di dalam air. Berapa volumenya?</p>",
+              "jawab": "1000",
+              "satuan": "cm³",
+              "keliru": [
+                {
+                  "jawab": "1600",
+                  "html": "Yang dipakai gaya apungnya, yaitu selisih kedua beratnya."
+                }
+              ],
+              "bahas": "Gaya apungnya \\(26 - 16 = 10\\) N. Volumenya \\(\\dfrac{10}{1.000 \\times 10} = 0{,}001\\) m³, sama dengan 1.000&nbsp;cm³."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Di dunia nyata",
+          "ikon": "globe",
+          "judul": "Saat air berhenti memikul"
+        },
+        {
+          "type": "nyata",
+          "items": [
+            {
+              "judul": "Paus yang terdampar",
+              "ikon": "paru",
+              "html": "<p>Di laut, tubuh paus yang berton-ton dipikul air. Di pantai, air tidak lagi menopangnya, dan <a href=\"https://www.fisheries.noaa.gov/west-coast/marine-life-distress/frequent-questions-live-large-whale-strandings-west-coast\">paru-parunya bisa mengempis</a> karena tertekan berat tubuhnya sendiri.</p>"
+            },
+            {
+              "judul": "Mahkota raja",
+              "ikon": "timbangan",
+              "html": "<p>Menurut cerita kuno, Archimedes menemukan cara memeriksa mahkota emas saat air bak mandinya meluap. <a href=\"https://math.nyu.edu/Archimedes/Crown/CrownIntro.html\">Cara di cerita itu diragukan</a>, karena selisih airnya terlalu kecil untuk diukur pada zamannya. Menimbang mahkotanya di dalam air jauh lebih teliti.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Kapal baja yang berat dapat terapung karena ....",
+          "question": "<p>Batu digantung pada neraca. Saat tercelup setengah, gaya apungnya 1,5&nbsp;N. Saat tercelup seluruhnya, 3&nbsp;N. Lalu batu itu diturunkan lagi 1 meter. Gaya apungnya sekarang&nbsp;…</p>",
           "options": {
-            "A": "bentuk kapal yang berongga memindahkan banyak air sehingga gaya apungnya besar",
-            "B": "baja lebih ringan daripada air",
-            "C": "tekanan hidrostatis di permukaan nol",
-            "D": "kapal selalu bergerak"
+            "A": "6&nbsp;N, karena airnya makin dalam",
+            "B": "1,5&nbsp;N, karena tekanannya terbagi",
+            "C": "tetap 3&nbsp;N",
+            "D": "nol, karena batunya sudah tenggelam"
+          },
+          "answer": "C",
+          "hint": "Apakah volume batu yang tercelup masih bertambah?",
+          "explanation": "Volume yang tercelup tidak bertambah lagi. Tekanan di atas dan di bawah batu sama-sama naik, jadi selisihnya tetap."
+        },
+        {
+          "type": "check",
+          "question": "<p>Benda bervolume 0,0004&nbsp;m³ terendam seluruhnya di minyak tanah (800&nbsp;kg/m³). Gaya apungnya&nbsp;…</p>",
+          "options": {
+            "A": "0,32&nbsp;N",
+            "B": "4&nbsp;N",
+            "C": "32&nbsp;N",
+            "D": "3,2&nbsp;N"
+          },
+          "answer": "D",
+          "hint": "Pakai massa jenis cairannya, bukan massa jenis air.",
+          "explanation": "\\(800 \\times 10 \\times 0{,}0004 = 3{,}2\\) N. Jawaban 4&nbsp;N didapat kalau cairannya dianggap air."
+        },
+        {
+          "type": "check",
+          "question": "<p>Neraca menunjuk 9&nbsp;N saat sebuah benda di udara, dan 6,5&nbsp;N saat benda itu terendam di gelas berpancuran yang penuh air. Massa air yang tumpah&nbsp;…</p>",
+          "options": {
+            "A": "250 gram",
+            "B": "650 gram",
+            "C": "25 gram",
+            "D": "900 gram"
           },
           "answer": "A",
-          "hint": "Pikirkan volume air yang dipindahkan.",
-          "explanation": "Rongga udara membuat volume kapal besar sehingga air yang dipindahkan (dan gaya apung) cukup untuk mengimbangi berat kapal."
+          "hint": "Berat air yang tumpah sama dengan gaya apungnya.",
+          "explanation": "Gaya apungnya \\(9 - 6{,}5 = 2{,}5\\) N, sama dengan berat air yang tumpah. Massa air itu 0,25&nbsp;kg atau 250 gram."
         }
       ]
     },
     {
       "id": "terapung-melayang-tenggelam",
-      "title": "Penerapan Archimedes: Terapung, Melayang, dan Tenggelam",
-      "kind": "artikel",
-      "duration": "3 menit",
+      "title": "Terapung, Melayang, Tenggelam",
+      "kind": "simulasi",
+      "duration": "16 menit",
+      "ringkas": "Baut baja tenggelam, kapal baja terapung. Bentuk plastisinmu menjadi perahu, muati sampai batasnya, lalu kendalikan kapal selam.",
+      "pola": "sains",
+      "sampul": "gambar/pelabuhan.webp",
+      "skrip": "apung",
+      "soal": [
+        [
+          15
+        ]
+      ],
       "blocks": [
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Bagaimana Kapal Selam Bisa Menyelam ke Palung Dalam Lalu Muncul Kembali ke Permukaan?",
-          "html": "<p>Kapal selam militer dirancang untuk bisa meluncur di permukaan laut, menyelam bersembunyi di kedalaman ratusan meter, lalu diam melayang di tengah kolom air tanpa menyentuh dasar laut. Bagaimana kapal selam bisa berganti-ganti status dari mengapung, melayang, hingga menyelam tanpa mengubah bentuk fisiknya? Kapal selam mengatur massa jenis rata-ratanya menggunakan tangki balas (ballast tank).</p>"
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Bautnya tenggelam, kapalnya tidak"
+        },
+        {
+          "type": "image",
+          "src": "gambar/pelabuhan.webp",
+          "alt": "Kapal feri terapung di samping dermaga. Di bawah air, sebuah baut baja tenggelam sambil melepaskan gelembung",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Sebuah baut baja jatuh dari dermaga dan langsung tenggelam. (Bautnya dibesarkan di gambar.) Di sebelahnya, kapal feri yang juga dari baja terapung tenang, lengkap dengan penumpang dan mobil di dalamnya.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Bahannya sama-sama baja. Apa yang membuat kapalnya tidak ikut tenggelam?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Dorongan air pada kapal"
+        },
+        {
+          "type": "tebak",
+          "id": "feri",
+          "question": "<p>Kapal feri itu diam terapung. Dibandingkan berat kapal dan semua muatannya, gaya apung dari air laut&nbsp;…</p>",
+          "options": [
+            "lebih kecil, karena kapalnya sangat berat",
+            "lebih besar, karena itu kapalnya tidak tenggelam",
+            "sama besar"
+          ],
+          "benar": 2,
+          "terbukti": "Kalau gaya apungnya lebih besar, kapalnya terdorong naik. Kapalnya diam, jadi kedua gaya itu sama besar.",
+          "meleset": "Keduanya sama besar. Kalau gaya apungnya lebih besar, kapalnya terdorong naik. Kalau lebih kecil, kapalnya turun."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Perahu plastisin, lalu kapal selam",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "perahu",
+          "title": "Bentuk plastisinnya, lalu isi muatannya",
+          "caption": "<p>Plastisinnya selalu 120&nbsp;g. Yang kamu ubah hanya bentuknya, airnya, dan muatannya. Satu kelereng besar massanya 20&nbsp;g.</p>",
+          "misi": [
+            {
+              "k": "apung",
+              "t": "Bentuk plastisinnya sampai terapung"
+            },
+            {
+              "k": "muatan",
+              "t": "Angkut 8 kelereng di air tawar tanpa tenggelam"
+            },
+            {
+              "k": "asin",
+              "t": "Muati perahunya sampai tenggelam di air tawar, lalu apungkan lagi tanpa mengurangi kelerengnya"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Kapal selam bisa memilih mau terapung, melayang, atau tenggelam. Coba kendalikan.</p>"
+        },
+        {
+          "type": "alat",
+          "nama": "kapal",
+          "title": "Kapal selam di 100 meter",
+          "caption": "<p>Tangki kapal selam bisa diisi air laut, dan airnya bisa didorong keluar lagi. Geser isinya, lalu tunggu kapalnya bergerak. Kapalnya dibesarkan, beratnya angka contoh, dan waktunya dipercepat 12 kali.</p>",
+          "misi": [
+            {
+              "k": "turun",
+              "t": "Isi tangkinya sampai kapal selam turun melewati 80&nbsp;m"
+            },
+            {
+              "k": "melayang",
+              "t": "Buat kapal selam diam melayang di antara 80 dan 120&nbsp;m"
+            },
+            {
+              "k": "naik",
+              "t": "Kosongkan tangkinya, lalu kembali ke permukaan"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Bandingkan massa jenis rata-ratanya"
+        },
+        {
+          "type": "text",
+          "html": "<p>Plastisinmu tidak bertambah ringan. Perahu mendesak lebih banyak air, karena ruang kosong di dalamnya ikut berada di bawah permukaan. Kapal feri juga begitu: sebagian besar isinya udara.</p>\n<p>Jadi, yang dibandingkan dengan air adalah <b>massa jenis rata-rata</b>, yaitu massa seluruhnya dibagi volume luarnya.</p>\n<table><thead><tr><th>Bentuk</th><th class=\"kanan\">Massa</th><th class=\"kanan\">Volume luar</th><th class=\"kanan\">Massa jenis rata-rata</th></tr></thead><tbody><tr><td>Bola</td><td class=\"kanan\">120&nbsp;g</td><td class=\"kanan\">75&nbsp;cm³</td><td class=\"kanan\">1,6&nbsp;g/cm³</td></tr><tr><td>Perahu</td><td class=\"kanan\">120&nbsp;g</td><td class=\"kanan\">310&nbsp;cm³</td><td class=\"kanan\">0,39&nbsp;g/cm³</td></tr><tr><td>Perahu dan 10 kelereng</td><td class=\"kanan\">320&nbsp;g</td><td class=\"kanan\">310&nbsp;cm³</td><td class=\"kanan\">1,03&nbsp;g/cm³</td></tr></tbody></table>\n<p>Massa jenis air tawar 1&nbsp;g/cm³. Yang terapung hanya yang massa jenis rata-ratanya lebih kecil daripada itu.</p>"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 212\" role=\"img\" aria-label=\"Tiga gelas. Balok kayu terapung dan telur melayang: gaya apung sama panjang dengan berat. Batu tenggelam: gaya apungnya lebih pendek daripada beratnya, sisanya ditahan dasar gelas\"><line x1=\"70\" y1=\"53\" x2=\"70\" y2=\"25.3\" stroke=\"var(--surface)\" stroke-width=\"7.6\" stroke-linecap=\"round\"/><polygon points=\"70,17 74.4,26.5 65.6,26.5\" fill=\"var(--surface)\" stroke=\"var(--surface)\" stroke-width=\"4.8\" stroke-linejoin=\"round\"/><line x1=\"70\" y1=\"53\" x2=\"70\" y2=\"25.3\" stroke=\"var(--w-j)\" stroke-width=\"2.8\" stroke-linecap=\"round\"/><polygon points=\"70,17 74.4,26.5 65.6,26.5\" fill=\"var(--w-j)\"/><line x1=\"70\" y1=\"53\" x2=\"70\" y2=\"80.7\" stroke=\"var(--surface)\" stroke-width=\"7.6\" stroke-linecap=\"round\"/><polygon points=\"70,89 65.6,79.5 74.4,79.5\" fill=\"var(--surface)\" stroke=\"var(--surface)\" stroke-width=\"4.8\" stroke-linejoin=\"round\"/><line x1=\"70\" y1=\"53\" x2=\"70\" y2=\"80.7\" stroke=\"var(--w-d)\" stroke-width=\"2.8\" stroke-linecap=\"round\"/><polygon points=\"70,89 65.6,79.5 74.4,79.5\" fill=\"var(--w-d)\"/><circle cx=\"70\" cy=\"53\" r=\"3.2\" fill=\"var(--ink)\" stroke=\"var(--surface)\" stroke-width=\"1.6\"/><text x=\"70\" y=\"189\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"var(--ink)\">terapung</text><text x=\"70\" y=\"206\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--muted)\">air tawar</text><text x=\"79\" y=\"28\" text-anchor=\"start\" font-size=\"15\" font-weight=\"800\" fill=\"var(--w-j)\" paint-order=\"stroke\" stroke=\"var(--surface)\" stroke-width=\"3.6\" stroke-linejoin=\"round\"><tspan font-style=\"italic\">F</tspan><tspan font-size=\"11\" dy=\"3\">a</tspan></text><text x=\"79\" y=\"86\" text-anchor=\"start\" font-size=\"15\" font-weight=\"800\" fill=\"var(--w-d)\" paint-order=\"stroke\" stroke=\"var(--surface)\" stroke-width=\"3.6\" stroke-linejoin=\"round\"><tspan font-style=\"italic\">W</tspan></text><line x1=\"180\" y1=\"102\" x2=\"180\" y2=\"74.3\" stroke=\"var(--surface)\" stroke-width=\"7.6\" stroke-linecap=\"round\"/><polygon points=\"180,66 184.4,75.5 175.6,75.5\" fill=\"var(--surface)\" stroke=\"var(--surface)\" stroke-width=\"4.8\" stroke-linejoin=\"round\"/><line x1=\"180\" y1=\"102\" x2=\"180\" y2=\"74.3\" stroke=\"var(--w-j)\" stroke-width=\"2.8\" stroke-linecap=\"round\"/><polygon points=\"180,66 184.4,75.5 175.6,75.5\" fill=\"var(--w-j)\"/><line x1=\"180\" y1=\"102\" x2=\"180\" y2=\"129.7\" stroke=\"var(--surface)\" stroke-width=\"7.6\" stroke-linecap=\"round\"/><polygon points=\"180,138 175.6,128.5 184.4,128.5\" fill=\"var(--surface)\" stroke=\"var(--surface)\" stroke-width=\"4.8\" stroke-linejoin=\"round\"/><line x1=\"180\" y1=\"102\" x2=\"180\" y2=\"129.7\" stroke=\"var(--w-d)\" stroke-width=\"2.8\" stroke-linecap=\"round\"/><polygon points=\"180,138 175.6,128.5 184.4,128.5\" fill=\"var(--w-d)\"/><circle cx=\"180\" cy=\"102\" r=\"3.2\" fill=\"var(--ink)\" stroke=\"var(--surface)\" stroke-width=\"1.6\"/><text x=\"180\" y=\"189\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"var(--ink)\">melayang</text><text x=\"180\" y=\"206\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--muted)\">air garam</text><text x=\"189\" y=\"77\" text-anchor=\"start\" font-size=\"15\" font-weight=\"800\" fill=\"var(--w-j)\" paint-order=\"stroke\" stroke=\"var(--surface)\" stroke-width=\"3.6\" stroke-linejoin=\"round\"><tspan font-style=\"italic\">F</tspan><tspan font-size=\"11\" dy=\"3\">a</tspan></text><text x=\"189\" y=\"135\" text-anchor=\"start\" font-size=\"15\" font-weight=\"800\" fill=\"var(--w-d)\" paint-order=\"stroke\" stroke=\"var(--surface)\" stroke-width=\"3.6\" stroke-linejoin=\"round\"><tspan font-style=\"italic\">W</tspan></text><line x1=\"290\" y1=\"138\" x2=\"290\" y2=\"124.3\" stroke=\"var(--surface)\" stroke-width=\"7.6\" stroke-linecap=\"round\"/><polygon points=\"290,116 294.4,125.5 285.6,125.5\" fill=\"var(--surface)\" stroke=\"var(--surface)\" stroke-width=\"4.8\" stroke-linejoin=\"round\"/><line x1=\"290\" y1=\"138\" x2=\"290\" y2=\"124.3\" stroke=\"var(--w-j)\" stroke-width=\"2.8\" stroke-linecap=\"round\"/><polygon points=\"290,116 294.4,125.5 285.6,125.5\" fill=\"var(--w-j)\"/><line x1=\"290\" y1=\"138\" x2=\"290\" y2=\"165.7\" stroke=\"var(--surface)\" stroke-width=\"7.6\" stroke-linecap=\"round\"/><polygon points=\"290,174 285.6,164.5 294.4,164.5\" fill=\"var(--surface)\" stroke=\"var(--surface)\" stroke-width=\"4.8\" stroke-linejoin=\"round\"/><line x1=\"290\" y1=\"138\" x2=\"290\" y2=\"165.7\" stroke=\"var(--w-d)\" stroke-width=\"2.8\" stroke-linecap=\"round\"/><polygon points=\"290,174 285.6,164.5 294.4,164.5\" fill=\"var(--w-d)\"/><circle cx=\"290\" cy=\"138\" r=\"3.2\" fill=\"var(--ink)\" stroke=\"var(--surface)\" stroke-width=\"1.6\"/><text x=\"290\" y=\"189\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"var(--ink)\">tenggelam</text><text x=\"290\" y=\"206\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--muted)\">air tawar</text><text x=\"299\" y=\"127\" text-anchor=\"start\" font-size=\"15\" font-weight=\"800\" fill=\"var(--w-j)\" paint-order=\"stroke\" stroke=\"var(--surface)\" stroke-width=\"3.6\" stroke-linejoin=\"round\"><tspan font-style=\"italic\">F</tspan><tspan font-size=\"11\" dy=\"3\">a</tspan></text><text x=\"299\" y=\"171\" text-anchor=\"start\" font-size=\"15\" font-weight=\"800\" fill=\"var(--w-d)\" paint-order=\"stroke\" stroke=\"var(--surface)\" stroke-width=\"3.6\" stroke-linejoin=\"round\"><tspan font-style=\"italic\">W</tspan></text></svg>",
+          "src": "gambar/tiga-benda.webp",
+          "ukuran": [
+            720,
+            424
+          ],
+          "caption": "Balok dan telur diam karena gaya apungnya (\\(F_a\\)) sama besar dengan beratnya (\\(W\\)). Pada batu, gaya apungnya lebih kecil. Sisanya ditahan dasar gelas."
+        },
+        {
+          "type": "text",
+          "html": "<table><thead><tr><th>Keadaan</th><th>Massa jenis benda</th><th>Gaya saat diam</th></tr></thead><tbody><tr><td>Terapung</td><td>lebih kecil daripada cairannya</td><td>\\(F_a = W\\), tercelup sebagian</td></tr><tr><td>Melayang</td><td>sama dengan cairannya</td><td>\\(F_a = W\\), tercelup seluruhnya</td></tr><tr><td>Tenggelam</td><td>lebih besar daripada cairannya</td><td>\\(F_a &lt; W\\), ditahan dasar</td></tr></tbody></table>"
         },
         {
           "type": "callout",
-          "variant": "sejarah",
-          "title": "Kilas Balik Sejarah: Kriteria Kerapatan Fluida Archimedes",
-          "html": "<p>Penerapan hukum gaya apung Archimedes melahirkan tiga kriteria mutlak kesetimbangan benda dalam fluida berdasarkan perbandingan gaya berat benda (\\(W\\)) terhadap gaya apung maksimum (\\(F_a\\)) atau perbandingan massa jenis rata-rata benda (\\(\\rho_b\\)) terhadap massa jenis fluida (\\(\\rho_f\\)).</p>"
+          "variant": "info",
+          "title": "Catatan buku",
+          "html": "<p>Gambar 4.11 di halaman 115 menulis \\(F_a &gt; W\\) untuk benda terapung. Itu hanya terjadi selama bendanya masih terendam dan bergerak naik. Setelah diam di permukaan, \\(F_a = W\\).</p>\n<p>Halaman 113 menyebut tekanan hidrostatis sebagai sebab orang mudah mengapung di Laut Mati. Yang menentukan sebenarnya massa jenis airnya, seperti di bagian Di dunia nyata.</p>"
         },
         {
-          "type": "callout",
-          "variant": "definisi",
-          "title": "Definisi Konseptual: Tiga Keadaan Benda dalam Fluida: Terapung, Melayang, dan Tenggelam",
-          "html": "<ol><li>Terapung: Sebagian volume benda berada di atas permukaan cairan.<ul><li>Syarat: \\(\\rho_b &lt; \\rho_f\\) atau \\(F_a = W_b\\) saat volume tercelup \\(V_{bf} &lt; V_{\\text{total}}\\).</li><li>Pecahan volume yang tercelup: \\(\\frac{V_{bf}}{V_{\\text{total}}} = \\frac{\\rho_b}{\\rho_f}\\).</li></ul></li><li>Melayang: Seluruh benda tercelup di dalam cairan, tidak menyentuh dasar dan tidak muncul ke permukaan.<ul><li>Syarat: \\(\\rho_b = \\rho_f\\) dan \\(F_a = W_b\\) saat \\(V_{bf} = V_{\\text{total}}\\).</li></ul></li><li>Tenggelam: Benda turun sampai menyentuh dasar wadah.<ul><li>Syarat: \\(\\rho_b &gt; \\rho_f\\) dan \\(F_a &lt; W_b\\) (gaya berat lebih besar dari gaya apung maksimum).</li></ul></li></ol>"
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Rakit jeriken",
+              "question": "<p>Empat jeriken kosong yang tertutup rapat diikat di bawah papan. Tiap jeriken volumenya 0,02&nbsp;m³ dan beratnya 10&nbsp;N, papannya 60&nbsp;N. Berapa berat muatan terbesarnya di air tawar?</p>",
+              "steps": [
+                "<p>Gaya apung terbesar, saat keempat jeriken tercelup: \\(1.000 \\times 10 \\times 0{,}08 = 800\\) N.</p>",
+                "<p>Berat rakitnya \\(4 \\times 10 + 60 = 100\\) N.</p>",
+                "<p>Muatannya paling banyak \\(800 - 100 = 700\\) N, kira-kira satu orang dewasa.</p>"
+              ]
+            },
+            {
+              "judul": "Balok kayu",
+              "question": "<p>Balok kayu 600&nbsp;g bervolume 1.000&nbsp;cm³ ditaruh di air tawar (1&nbsp;g/cm³). Berapa bagiannya yang tercelup?</p>",
+              "steps": [
+                "<p>Massa jenisnya \\(600 : 1.000 =\\) [[0,6]] g/cm³, jadi baloknya terapung.</p>",
+                "<p>Air yang didesaknya harus seberat baloknya, yaitu 600&nbsp;g. Jadi yang tercelup [[600]] cm³.</p>"
+              ]
+            },
+            {
+              "judul": "Giliranmu",
+              "question": "<p>Sebuah perahu mendesak 12&nbsp;m³ air laut (1.025&nbsp;kg/m³) saat terapung. Berapa berat perahu itu bersama muatannya?</p>",
+              "jawab": "123000",
+              "satuan": "N",
+              "keliru": [
+                {
+                  "jawab": "12300",
+                  "html": "Itu massanya dalam kilogram. Kalikan dengan \\(g\\), yaitu 10."
+                }
+              ],
+              "bahas": "Beratnya sama dengan gaya apungnya: \\(1.025 \\times 10 \\times 12 = 123.000\\) N."
+            }
+          ]
         },
         {
-          "type": "callout",
-          "variant": "rumus",
-          "title": "Matriks Analisis Kondisi Benda dalam Zat Cair",
-          "html": "<table class=\"var-table\"><thead><tr><th>Kondisi Benda</th><th>Perbandingan Massa Jenis</th><th>Perbandingan Gaya</th><th>Volume Benda Tercelup (\\(V_{bf}\\))</th></tr></thead><tbody><tr><td>Terapung</td><td>\\(\\rho_b &lt; \\rho_f\\)</td><td>\\(F_a = W_b\\)</td><td>\\(V_{bf} &lt; V_{\\text{total}}\\) (sebagian di atas air)</td></tr><tr><td>Melayang</td><td>\\(\\rho_b = \\rho_f\\)</td><td>\\(F_a = W_b\\)</td><td>\\(V_{bf} = V_{\\text{total}}\\) (terendam seluruhnya)</td></tr><tr><td>Tenggelam</td><td>\\(\\rho_b &gt; \\rho_f\\)</td><td>\\(F_a &lt; W_b\\)</td><td>\\(V_{bf} = V_{\\text{total}}\\) (berada di dasar wadah)</td></tr></tbody></table>"
+          "type": "bagian",
+          "nama": "Di dunia nyata",
+          "ikon": "globe",
+          "judul": "Terapung tanpa berusaha"
         },
         {
-          "type": "callout",
-          "variant": "awas",
-          "title": "Kesalahan yang sering terjadi",
-          "html": "<ul><li>Lupa mengubah cm² menjadi m² (1 cm² = 0,0001 m²).</li><li>Memakai kedalaman diukur dari dasar, bukan dari permukaan zat cair.</li><li>Menganggap benda berat pasti tenggelam.</li></ul>"
+          "type": "nyata",
+          "items": [
+            {
+              "judul": "Laut Mati",
+              "ikon": "tetes",
+              "html": "<p>Airnya <a href=\"https://science.nasa.gov/earth/earth-observatory/getting-saltier-145373/\">hampir sepuluh kali lebih asin daripada air laut</a>, jadi massa jenisnya besar, <a href=\"https://me.ucsb.edu/sites/default/files/publications/Meiburg/Meiburg%20%2B%20Lensky%20ARFM%20submitted.pdf\">sekitar 1.240&nbsp;kg/m³</a>. Untuk volume tercelup yang sama, gaya apungnya lebih besar daripada di kolam renang. Baru sebagian badanmu tercelup, gaya apungnya sudah menyamai beratmu.</p>"
+            },
+            {
+              "judul": "Balon udara Wonosobo",
+              "ikon": "awan-matahari",
+              "html": "<p>Udara juga punya gaya apung. Udara di dalam balon dipanaskan sampai memuai, jadi massa jenisnya lebih kecil daripada udara di sekitarnya. Pada 2022, <a href=\"https://jatengprov.go.id/beritadaerah/kala-langit-wonosobo-diwarnai-balon-udara-dengan-beragam-formasi/\">28 balon tradisional</a> mengapung di langit Wonosobo sambil ditambatkan ke tanah.</p>"
+            },
+            {
+              "judul": "Kolam latihan astronaut",
+              "ikon": "planet",
+              "html": "<p>NASA melatih astronautnya di <a href=\"https://www.nasa.gov/centers/johnson/pdf/167748main_FS_NBL508c.pdf\">kolam sedalam 12 meter</a>. Dengan pemberat dan pelampung, benda di kolam itu diatur supaya melayang, tidak naik dan tidak tenggelam, mirip di antariksa.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "title": "Cek Pemahaman",
-          "question": "Sebuah benda bermassa jenis 600 kg/m³ dicelupkan ke dalam bejana berisi air (massa jenis air = 1.000 kg/m³). Persentase volume benda yang berada di bawah permukaan air (tercelup) adalah ....",
+          "question": "<p>Sepotong wortel tenggelam di segelas air tawar. Garam dilarutkan sedikit demi sedikit sampai wortelnya melayang. Saat itu&nbsp;…</p>",
           "options": {
-            "A": "60%",
-            "B": "40%",
-            "C": "100%",
-            "D": "80%"
+            "A": "wortelnya bertambah ringan",
+            "B": "gaya apungnya lebih besar daripada berat wortel",
+            "C": "massa jenis air garamnya sama dengan massa jenis wortel",
+            "D": "massa jenis air garamnya lebih besar daripada massa jenis wortel"
+          },
+          "answer": "C",
+          "hint": "Wortelnya tidak naik dan tidak turun.",
+          "explanation": "Melayang berarti massa jenisnya sama. Kalau garamnya ditambah lagi, wortelnya akan naik dan terapung."
+        },
+        {
+          "type": "check",
+          "question": "<p>Sebuah kapal berlayar dari sungai ke laut dengan muatan yang sama. Di laut, badan kapal itu&nbsp;…</p>",
+          "options": {
+            "A": "turun, karena massa jenis air laut lebih besar",
+            "B": "naik sedikit, sedangkan gaya apungnya tetap",
+            "C": "naik sedikit, karena gaya apungnya bertambah",
+            "D": "tetap, karena beratnya sama"
+          },
+          "answer": "B",
+          "hint": "Saat terapung, gaya apung sama besar dengan berat kapal.",
+          "explanation": "Berat kapalnya tetap, jadi gaya apungnya juga tetap. Massa jenis air laut lebih besar, jadi volume yang perlu tercelup lebih kecil."
+        },
+        {
+          "type": "check",
+          "question": "<p>Kapal selam sedang melayang. Sebagian air di tangkinya didorong keluar. Kapal itu akan&nbsp;…</p>",
+          "options": {
+            "A": "naik, karena beratnya menjadi lebih kecil daripada gaya apungnya",
+            "B": "naik, karena gaya apungnya bertambah",
+            "C": "turun, karena tangkinya berisi udara",
+            "D": "tetap melayang di kedalaman yang sama"
           },
           "answer": "A",
-          "hint": "Syarat terapung: Gaya apung = Berat benda ⇒ V_tercelup / V_total = ρ_benda / ρ_fluida.",
-          "explanation": "V_tercelup / V_total = 600 / 1000 = 0,60 = 60%. Sebanyak 60% volume benda berada di bawah air dan 40% muncul di permukaan."
+          "hint": "Yang berubah beratnya atau volume badannya?",
+          "explanation": "Volume badannya tidak berubah, jadi gaya apungnya tetap. Yang berkurang beratnya."
         }
       ]
     },
     {
       "id": "tekanan-gas-atmosfer",
-      "title": "Tekanan Gas dan Tekanan Atmosfer Bumi",
-      "kind": "artikel",
-      "duration": "4 menit",
+      "title": "Tekanan Udara",
+      "kind": "simulasi",
+      "duration": "13 menit",
+      "ringkas": "Botol yang ditutup rapat di gunung sampai di pantai dalam keadaan penyok. Cari tahu siapa yang meremasnya.",
+      "pola": "sains",
+      "sampul": "gambar/botol-penyok.webp",
+      "skrip": "apung",
+      "soal": [
+        [
+          13
+        ]
+      ],
       "blocks": [
         {
-          "type": "text",
-          "html": "<p><b>Tekanan Gas dan Tekanan Atmosfer Bumi</b>: Percobaan Torricelli (76 cmHg = 1 atm), hubungan penurunan tekanan udara terhadap kenaikan ketinggian tempat, prinsip barometer.</p>"
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Botol yang penyok sendiri"
         },
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Mengapa Telinga Kita Berdengung Tertekan Saat Mobil Mendaki Jalan Pegunungan Tinggi?",
-          "html": "<p>Pernahkah kamu bepergian ke daerah pegunungan tinggi seperti Puncak Bogor atau Bromo? Saat mobil mendaki jalan menanjak, telingamu tiba-tiba terasa tersumbat atau berdengung tidak nyaman. Rasa lega baru muncul setelah kamu menelan ludah atau menguap. Mengapa telinga bereaksi terhadap ketinggian? Tubuh kita sedang merasakan langsung perubahan tekanan atmosfer Bumi.</p>"
-        },
-        {
-          "type": "callout",
-          "variant": "sejarah",
-          "title": "Kilas Balik Sejarah: Evangelista Torricelli dan Barometer Air Raksa 1643",
-          "html": "<p>Murid Galileo, Evangelista Torricelli, membalikkan tabung kaca sepanjang 1 meter yang terisi penuh air raksa ke dalam bejana air raksa. Air raksa di dalam tabung turun dan berhenti tepat pada ketinggian 76 sentimeter, meninggalkan ruang hampa (Torricellian Vacuum) di atasnya. Torricelli membuktikan bahwa berat lautan udara di atmosfer Bumi menopang kolom air raksa setinggi 76 cmHg.</p>"
-        },
-        {
-          "type": "callout",
-          "variant": "definisi",
-          "title": "Definisi Konseptual: Tekanan Udara Luar (Atmosfer) dan Hubungannya dengan Ketinggian Tempat",
-          "html": "<p>Atmosfer Bumi terdiri dari miliaran ton molekul gas yang ditarik oleh gravitasi ke permukaan Bumi. Udara memiliki massa dan berat, sehingga memberikan tekanan atmosfer.</p><ul><li>Di permukaan laut (\\(h = 0\\) m): Tekanan udara standar adalah 1 atm = 76 cmHg = 101.300 Pa = 1,013 bar.</li><li>Setiap kenaikan ketinggian 100 meter dari permukaan laut, tekanan udara berkurang sekitar 1 cmHg karena kolom udara di atasnya semakin tipis.</li></ul>"
-        },
-        {
-          "type": "callout",
-          "variant": "rumus",
-          "title": "Formulasi Tekanan Gas Berdasarkan Ketinggian Tempat",
-          "html": "<p>\\[ P = 76 \\text{ cmHg} - \\left(\\frac{h}{100 \\text{ m}}\\right) \\text{ cmHg} \\] atau menentukan ketinggian tempat dari bacaan barometer: \\[ h = (76 - P) \\times 100 \\text{ meter} \\]</p>"
+          "type": "image",
+          "src": "gambar/botol-penyok.webp",
+          "alt": "Botol plastik kosong bertutup biru berdiri di pasir pantai dengan dinding yang melesak ke dalam. Di sampingnya ada tas ransel, di kejauhan ada gunung",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
         },
         {
           "type": "text",
-          "html": "<p>Udara juga menekan segala sesuatu di sekitarnya: <b>tekanan atmosfer</b> di permukaan laut sekitar 1 atm ≈ 101.300 Pa. Makin tinggi tempat, makin tipis udara dan makin kecil tekanannya. Inilah sebabnya air dalam gelas yang ditutup kertas lalu dibalik tidak tumpah: tekanan udara dari bawah menahan kertas.</p>"
+          "html": "<p>Di dataran tinggi Dieng, <a href=\"https://www.indonesia.travel/id-id/destination/java/central-java/dataran-tinggi-dieng/\">sekitar 2.000 meter di atas laut</a>, air minummu habis. Botolnya kamu tutup rapat, lalu kamu simpan di tas. Sampai di pantai, botol itu sudah penyok. Tutupnya tidak pernah dibuka, dan tidak ada yang menindihnya.</p>"
         },
         {
-          "type": "callout",
-          "variant": "info",
-          "title": "Konsep Esensial",
-          "html": "<p>Percobaan Torricelli (76 cmHg = 1 atm), hubungan penurunan tekanan udara terhadap kenaikan ketinggian tempat, prinsip barometer.</p>"
+          "type": "tanya",
+          "html": "<p>Siapa yang meremas botol itu?</p>"
         },
         {
-          "type": "example",
-          "title": "Contoh Terpandu: Pemecahan Masalah Tekanan Gas dan Tekanan Atmosfer Bu",
-          "question": "<p>Diberikan permasalahan terkait konsep Tekanan Gas dan Tekanan Atmosfer Bumi. Bagaimanakah langkah analisis yang sistematis dan benar untuk memecahkan persoalan ini?</p>",
-          "steps": [
-            "Langkah 1 (Identifikasi Informasi): Tuliskan seluruh besaran atau variabel yang diketahui dari soal dan tetapkan target yang dicari.",
-            "Langkah 2 (Pilih Prinsip / Rumus Kunci): Gunakan persamaan Formula Spektrum Rydberg & Energi Foton Transisi yang menghubungkan variabel-variabel tersebut.",
-            "Langkah 3 (Substitusi dan Komputasi): Masukkan nilai-nilai numerik ke dalam persamaan dan lakukan perhitungan aljabar secara cermat.",
-            "Langkah 4 (Evaluasi Fisis / Matematis): Verifikasi kebenaran satuan dan pastikan hasil akhir masuk akal secara logika nalar."
+          "type": "bagian",
+          "nama": "Cerita penemuannya",
+          "ikon": "cerita",
+          "judul": "Enam belas kuda melawan sebuah bola"
+        },
+        {
+          "type": "cerita",
+          "panel": [
+            {
+              "judul": "1650-an · Magdeburg, Jerman",
+              "src": "gambar/cerita-tong.webp",
+              "alt": "Dua pekerja menarik pompa kuningan yang tersambung ke tong kayu, sementara wali kota mendengarkan bunyi udara di celah tong",
+              "ukuran": [
+                600,
+                400
+              ],
+              "html": "<p><b>Otto von Guericke</b>, wali kota Magdeburg, membuat pompa untuk mengeluarkan udara. Mula-mula ia mencobanya pada tong kayu yang celahnya dilapisi ter. Tong itu selalu bocor.</p>"
+            },
+            {
+              "judul": "Sesudah itu · Dua belahan tembaga",
+              "src": "gambar/cerita-bola.webp",
+              "alt": "Dua belahan bola tembaga dengan cincin kulit di antaranya, dan bola yang sudah tertutup tersambung ke pompa",
+              "ukuran": [
+                600,
+                400
+              ],
+              "html": "<p>Ia beralih ke bola tembaga, dan kali ini berhasil. Dua belahan bola dirapatkan begitu saja, tanpa sekrup atau lem. Lalu udara di dalamnya dipompa keluar.</p>"
+            },
+            {
+              "judul": "1657 · Di depan warga kota",
+              "src": "gambar/cerita-kuda.webp",
+              "alt": "Dua regu kuda menarik bola tembaga ke arah berlawanan di lapangan, ditonton banyak orang",
+              "ukuran": [
+                600,
+                400
+              ],
+              "html": "<p>Delapan kuda menarik setiap belahan ke arah berlawanan. Bola itu tetap menempel. Begitu katupnya dibuka dan udara masuk lagi, kedua belahannya lepas dengan sendirinya. (Bolanya dibesarkan di gambar.)</p>"
+            }
           ],
-          "answer": "Dengan menerapkan prinsip dasar Definisi Konseptual: Model Atom Bohr & Transisi Kuantum, solusi diperoleh secara terstruktur dan tepat."
+          "sumber": "Sumber: <a href=\"https://lindahall.org/otto-von-guericke\">Linda Hall Library</a>, <a href=\"https://catalogue.museogalileo.it/indepth/MagdeburgHemispheres.html\">Museo Galileo</a>, dan <a href=\"https://www.desy.de/school/school_lab/zeuthen_site/vacuum_lab/vacuum_information/history/otto_von_guericke/index_eng.html\">DESY</a>."
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Udara di telapak tanganmu"
+        },
+        {
+          "type": "tebak",
+          "id": "telapak",
+          "question": "<p>Luas telapak tanganmu kira-kira 100&nbsp;cm². Di tepi pantai, udara menekannya dengan gaya sebesar berat&nbsp;…</p>",
+          "options": [
+            "dua karung beras, masing-masing 50&nbsp;kg",
+            "sebuah semangka 5&nbsp;kg",
+            "selembar kertas"
+          ],
+          "benar": 0,
+          "terbukti": "Gayanya sekitar 1.000&nbsp;N, sebesar berat 100&nbsp;kg. Kamu tidak merasakannya, karena udara di punggung tangan menekan balik sama kuat.",
+          "meleset": "Sebesar berat dua karung beras. Gayanya sekitar 1.000&nbsp;N. Kamu tidak merasakannya, karena udara di punggung tangan menekan balik sama kuat."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Dari puncak sampai pantai",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "gunung",
+          "title": "Bawa udaramu turun gunung",
+          "caption": "<p>Pilih bendanya, pergi ke ketinggian mana saja, tutup rapat, lalu berpindah. Titik biru udara luar, titik jingga udara yang terkurung. Suhunya dianggap tetap, dan volumenya angka contoh.</p>",
+          "misi": [
+            {
+              "k": "penyok",
+              "t": "Tutup botol kosong di 2.000&nbsp;m atau lebih, lalu bawa ke pantai"
+            },
+            {
+              "k": "kembung",
+              "t": "Tutup bungkus keripik di pantai, lalu bawa naik sampai bungkusnya kencang"
+            },
+            {
+              "k": "pulih",
+              "t": "Kembalikan bentuk botol yang penyok tanpa membuka tutupnya"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Kita hidup di dasar lautan udara"
+        },
+        {
+          "type": "text",
+          "html": "<p>Yang meremas botol itu udara pantai. Udara di dalam botol berasal dari gunung dan tekanannya lebih kecil, jadi dindingnya terdorong ke dalam.</p>\n<p>Udara punya berat, dan semua udara di atas kita ikut menekan. Itulah <b>tekanan udara</b>. Alat ukurnya <b>barometer</b>.</p>\n<table><thead><tr><th class=\"kanan\">Ketinggian</th><th class=\"kanan\">Tekanan udara</th><th class=\"kanan\">Barometer</th></tr></thead><tbody><tr><td class=\"kanan\">0&nbsp;m</td><td class=\"kanan\">101.300&nbsp;Pa</td><td class=\"kanan\">76,0 cmHg</td></tr><tr><td class=\"kanan\">1.000&nbsp;m</td><td class=\"kanan\">89.900&nbsp;Pa</td><td class=\"kanan\">67,4 cmHg</td></tr><tr><td class=\"kanan\">2.000&nbsp;m</td><td class=\"kanan\">79.500&nbsp;Pa</td><td class=\"kanan\">59,6 cmHg</td></tr><tr><td class=\"kanan\">3.000&nbsp;m</td><td class=\"kanan\">70.100&nbsp;Pa</td><td class=\"kanan\">52,6 cmHg</td></tr></tbody></table>\n<p>Tekanan udara di tepi pantai disebut 1 atmosfer (atm). Angka 76 cmHg berarti udara itu sanggup menahan raksa setinggi 76&nbsp;cm.</p>\n<p>Makin tinggi tempatnya, makin sedikit udara di atasnya, jadi tekanannya makin kecil. Di dekat permukaan laut, turunnya kira-kira 1 cmHg setiap naik 100&nbsp;m.</p>"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 220\" role=\"img\" aria-label=\"Gelas berisi air setinggi 12 sentimeter dibalik dan ditutup kertas. Air menekan kertas ke bawah 1.200 pascal, udara mendorongnya ke atas 101.300 pascal\"><line x1=\"160\" y1=\"117\" x2=\"160\" y2=\"128.2\" stroke=\"#fff\" stroke-width=\"5.4\" stroke-linecap=\"round\"/><polygon points=\"160,135 156.3,127 163.7,127\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"3\" stroke-linejoin=\"round\"/><line x1=\"160\" y1=\"117\" x2=\"160\" y2=\"128.2\" stroke=\"#2447f9\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><polygon points=\"160,135 156.3,127 163.7,127\" fill=\"#2447f9\"/><line x1=\"180\" y1=\"117\" x2=\"180\" y2=\"128.2\" stroke=\"#fff\" stroke-width=\"5.4\" stroke-linecap=\"round\"/><polygon points=\"180,135 176.3,127 183.7,127\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"3\" stroke-linejoin=\"round\"/><line x1=\"180\" y1=\"117\" x2=\"180\" y2=\"128.2\" stroke=\"#2447f9\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><polygon points=\"180,135 176.3,127 183.7,127\" fill=\"#2447f9\"/><line x1=\"200\" y1=\"117\" x2=\"200\" y2=\"128.2\" stroke=\"#fff\" stroke-width=\"5.4\" stroke-linecap=\"round\"/><polygon points=\"200,135 196.3,127 203.7,127\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"3\" stroke-linejoin=\"round\"/><line x1=\"200\" y1=\"117\" x2=\"200\" y2=\"128.2\" stroke=\"#2447f9\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><polygon points=\"200,135 196.3,127 203.7,127\" fill=\"#2447f9\"/><line x1=\"148\" y1=\"188\" x2=\"148\" y2=\"148.8\" stroke=\"#2e9be6\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><polygon points=\"148,141 152.1,150 143.9,150\" fill=\"#2e9be6\"/><line x1=\"164\" y1=\"188\" x2=\"164\" y2=\"148.8\" stroke=\"#2e9be6\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><polygon points=\"164,141 168.1,150 159.9,150\" fill=\"#2e9be6\"/><line x1=\"180\" y1=\"188\" x2=\"180\" y2=\"148.8\" stroke=\"#2e9be6\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><polygon points=\"180,141 184.1,150 175.9,150\" fill=\"#2e9be6\"/><line x1=\"196\" y1=\"188\" x2=\"196\" y2=\"148.8\" stroke=\"#2e9be6\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><polygon points=\"196,141 200.1,150 191.9,150\" fill=\"#2e9be6\"/><line x1=\"212\" y1=\"188\" x2=\"212\" y2=\"148.8\" stroke=\"#2e9be6\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><polygon points=\"212,141 216.1,150 207.9,150\" fill=\"#2e9be6\"/><text x=\"180\" y=\"208\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"var(--ink)\">udara 101.300 Pa</text><line x1=\"205\" y1=\"122\" x2=\"238\" y2=\"108\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linecap=\"round\" opacity=\".7\"/><line x1=\"205\" y1=\"122\" x2=\"238\" y2=\"108\" stroke=\"var(--muted)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><circle cx=\"205\" cy=\"122\" r=\"2.4\" fill=\"var(--muted)\" stroke=\"var(--surface)\" stroke-width=\"1.6\"/><text x=\"243\" y=\"112\" text-anchor=\"start\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">air 1.200 Pa</text><line x1=\"130\" y1=\"40\" x2=\"130\" y2=\"135\" stroke=\"var(--ink)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><line x1=\"126\" y1=\"40\" x2=\"134\" y2=\"40\" stroke=\"var(--ink)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><line x1=\"126\" y1=\"135\" x2=\"134\" y2=\"135\" stroke=\"var(--ink)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"123\" y=\"92\" text-anchor=\"end\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">12 cm</text><line x1=\"140\" y1=\"137.5\" x2=\"116\" y2=\"150\" stroke=\"var(--surface)\" stroke-width=\"4\" stroke-linecap=\"round\" opacity=\".7\"/><line x1=\"140\" y1=\"137.5\" x2=\"116\" y2=\"150\" stroke=\"var(--muted)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><circle cx=\"140\" cy=\"137.5\" r=\"2.4\" fill=\"var(--muted)\" stroke=\"var(--surface)\" stroke-width=\"1.6\"/><text x=\"111\" y=\"157\" text-anchor=\"end\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">kertas</text></svg>",
+          "src": "gambar/gelas-balik.webp",
+          "ukuran": [
+            720,
+            440
+          ],
+          "caption": "Gelas berisi air ditutup kertas tebal, lalu dibalik. Airnya tidak tumpah, karena udara mendorong kertas dari bawah jauh lebih kuat. Dorongan itu sanggup menahan air sampai setinggi 10 meter. (Panjang panahnya tidak sebanding.)"
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Kenapa kudanya kalah",
+              "question": "<p>Garis tengah bola Guericke sekitar 50&nbsp;cm, jadi luas penampangnya sekitar 0,2&nbsp;m². Berapa gaya untuk memisahkannya kalau dalamnya benar-benar hampa?</p>",
+              "steps": [
+                "<p>Yang menekan hanya udara luar, jadi \\(P = 101.300\\) Pa.</p>",
+                "<p>\\(F = 101.300 \\times 0{,}2 = 20.260\\) N, sebesar berat dua mobil 1 ton. Setiap regu kuda harus menarik sekuat itu.</p>"
+              ]
+            },
+            {
+              "judul": "Kaca jendela",
+              "question": "<p>Luas sebuah kaca jendela 0,5&nbsp;m². Kenapa kacanya tidak pecah didorong udara luar?</p>",
+              "steps": [
+                "<p>Udara luar mendorongnya dengan gaya \\(101.300 \\times 0{,}5 =\\) [[50.650|50650]] N.</p>",
+                "<p>Udara di dalam rumah mendorong balik sama kuat, jadi selisihnya [[0]] N.</p>"
+              ]
+            },
+            {
+              "judul": "Giliranmu",
+              "question": "<p>Tutup stoples selai luasnya 0,005&nbsp;m². Tekanan udara di dalam stoples 61.300&nbsp;Pa, di luar 101.300&nbsp;Pa. Berapa gaya yang menahan tutup itu?</p>",
+              "jawab": "200",
+              "satuan": "N",
+              "keliru": [
+                {
+                  "jawab": "506,5",
+                  "html": "Udara di dalam stoples ikut mendorong balik. Pakai selisih kedua tekanannya."
+                }
+              ],
+              "bahas": "Selisih tekanannya \\(101.300 - 61.300 = 40.000\\) Pa. Gayanya \\(40.000 \\times 0{,}005 = 200\\) N."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Di dunia nyata",
+          "ikon": "globe",
+          "judul": "Udara yang mendorong"
+        },
+        {
+          "type": "nyata",
+          "items": [
+            {
+              "judul": "Telinga di jalan pegunungan",
+              "ikon": "gelombang",
+              "html": "<p>Saat kamu naik gunung, tekanan udara luar turun, sedangkan tekanan di balik gendang telinga belum ikut turun. <a href=\"https://medlineplus.gov/ency/article/002077.htm\">Bedanya mendorong gendang telinga</a>, jadi telinga terasa penuh atau berdenging. Menelan atau menguap membuka saluran yang menyamakan keduanya.</p>"
+            },
+            {
+              "judul": "Sedotan",
+              "ikon": "gelas",
+              "html": "<p>Mulutmu hanya mengurangi udara di dalam sedotan. Yang mendorong minumannya naik adalah udara di permukaan gelas.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Di dalam ruang tanpa udara, sebuah alat mengisap minuman dari gelas terbuka lewat sedotan. Minumannya&nbsp;…</p>",
+          "options": {
+            "A": "naik lebih mudah, karena tidak ada udara yang menghalangi",
+            "B": "tidak naik, karena tidak ada udara yang mendorong permukaannya",
+            "C": "naik seperti biasa, karena ditarik alat itu",
+            "D": "naik setengah tinggi sedotan"
+          },
+          "answer": "B",
+          "hint": "Di sedotan biasa, siapa yang mendorong minumannya naik?",
+          "explanation": "Sedotan bekerja karena dorongan udara di permukaan minuman. Tanpa udara, tidak ada yang mendorong."
+        },
+        {
+          "type": "check",
+          "question": "<p>Barometer di sebuah kota menunjuk 69 cmHg, sedangkan di pantai 76 cmHg. Kalau tekanannya turun 1 cmHg setiap naik 100&nbsp;m, tinggi kota itu kira-kira&nbsp;…</p>",
+          "options": {
+            "A": "70&nbsp;m",
+            "B": "1.450&nbsp;m",
+            "C": "6.900&nbsp;m",
+            "D": "700&nbsp;m"
+          },
+          "answer": "D",
+          "hint": "Hitung dulu selisihnya dengan tekanan di pantai.",
+          "explanation": "Turunnya \\(76 - 69 = 7\\) cmHg, jadi tingginya \\(7 \\times 100 = 700\\) m."
+        },
+        {
+          "type": "check",
+          "question": "<p>Gantungan karet ditekan ke dinding kaca sampai udara di baliknya keluar, lalu menempel kuat. Yang menahannya di kaca adalah&nbsp;…</p>",
+          "options": {
+            "A": "lem pada karetnya",
+            "B": "tarikan ruang hampa di balik karet",
+            "C": "berat gantungannya sendiri",
+            "D": "dorongan udara luar pada karet"
+          },
+          "answer": "D",
+          "hint": "Ingat bola tembaga yang tidak bisa dipisahkan kuda.",
+          "explanation": "Di balik karet hampir tidak ada udara, jadi tidak ada yang mendorong balik. Ruang hampa tidak menarik apa-apa."
         }
       ]
     },
     {
       "id": "hukum-boyle-gas",
-      "title": "Hukum Boyle: Tekanan dan Volume Gas Ruang Tertutup (P1·V1 = P2·V2)",
-      "kind": "artikel",
-      "duration": "3 menit",
+      "title": "Tekanan dan Volume Gas",
+      "kind": "simulasi",
+      "duration": "13 menit",
+      "ringkas": "Pompa ban makin berat di ujung dorongannya, padahal isinya hanya udara. Tutup ujung suntikan, lalu lihat udaranya melawan.",
+      "pola": "sains",
+      "sampul": "gambar/pompa-ban.webp",
+      "skrip": "apung",
       "blocks": [
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Mengapa Pompa Sepeda Terasa Semakin Keras Ditekan Menjelang Dasar?",
-          "html": "<p>Saat kamu memompa ban sepeda manual, pada tarikan awal gagang pompa meluncur turun dengan sangat ringan. Namun saat torak piston semakin mendekati dasar tabung silinder, dorongan tanganmu terasa semakin berat dan butuh tenaga ekstra kuat. Mengapa udara di dalam ruang tertutup menjadi semakin 'melawan' saat ruang geraknya dipersempit?</p>"
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Pompa yang melawan"
         },
         {
-          "type": "callout",
-          "variant": "sejarah",
-          "title": "Kilas Balik Sejarah: Robert Boyle dan Hukum Kompresi Gas Ideal 1662",
-          "html": "<p>Fisikawan dan kimiawan Anglo-Irlandia Robert Boyle menggunakan tabung kaca berbentuk huruf J berisi merkuri untuk mengukur volume kantong udara tertutup saat diberi tekanan beban berbeda. Boyle menemukan keteraturan matematis yang elegan: pada suhu konstan (isotermal), perkalian antara tekanan gas dan volumenya selalu menghasilkan angka konstan (\\(P \\times V = k\\)).</p>"
+          "type": "image",
+          "src": "gambar/pompa-ban.webp",
+          "alt": "Seorang anak menekan gagang pompa yang selangnya tersambung ke ban belakang sepeda",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
         },
         {
-          "type": "callout",
-          "variant": "definisi",
-          "title": "Definisi Konseptual: Hukum Boyle untuk Gas dalam Ruang Tertutup (Proses Isotermal)",
-          "html": "<p>Hukum Boyle menyatakan bahwa untuk massa gas tertentu pada suhu konstan (isotermal), tekanan gas berbanding terbalik dengan volumenya.</p><ul><li>Jika volume ruang gas diperkecil (\\(V \\downarrow\\)), molekul-molekul gas semakin rapat dan frekuensi tabrakannya ke dinding wadah melonjak drastis, sehingga tekanan naik (\\(P \\uparrow\\)).</li><li>Jika volume diperbesar (\\(V \\uparrow\\)), tekanan gas menurun (\\(P \\downarrow\\)).</li></ul>"
+          "type": "text",
+          "html": "<p>Ban sepedamu kempis. Kamu mendorong gagang pompa ke bawah. Awalnya ringan, tetapi makin ke bawah makin berat, sampai kamu harus menekannya dengan berat badan.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Di dalam pompa hanya ada udara. Dari mana datangnya dorongan balik sekuat itu?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Balon di dalam suntikan"
+        },
+        {
+          "type": "tebak",
+          "id": "balon",
+          "question": "<p>Balon kecil yang sudah diikat dimasukkan ke suntikan besar. Ujung suntikannya ditutup rapat, lalu penghisapnya ditarik ke luar. Balon itu akan&nbsp;…</p>",
+          "options": [
+            "mengecil, karena udaranya ikut tertarik",
+            "membesar",
+            "tetap, karena balonnya terikat"
+          ],
+          "benar": 1,
+          "terbukti": "Udara di sekitar balon merenggang dan tekanannya turun. Udara di dalam balon mendesak ke luar, jadi balonnya membesar tanpa ditiup.",
+          "meleset": "Balonnya membesar tanpa ditiup. Udara di sekitarnya merenggang dan tekanannya turun, jadi udara di dalam balon mendesak ke luar."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Suntikan yang ujungnya tertutup",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "suntik",
+          "title": "Tekan dan tarik udaranya",
+          "caption": "<p>Ujung suntikannya tertutup, jadi udaranya tidak bisa keluar atau masuk. Seret gagangnya, lalu catat. Bagian berarsir di batangnya ditahan tanganmu. Suhunya dianggap tetap.</p>",
+          "misi": [
+            {
+              "k": "dua",
+              "t": "Tekan sampai tekanannya 2 atm"
+            },
+            {
+              "k": "balon",
+              "t": "Tarik sampai volume balonnya dua kali semula"
+            },
+            {
+              "k": "tetap",
+              "t": "Catat empat keadaan yang berbeda, lalu bandingkan kolom \\(P \\times V\\)"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Ruang lebih sempit, tabrakan lebih sering"
+        },
+        {
+          "type": "text",
+          "html": "<p>Dorongan balik itu datang dari partikel udara yang terus menabrak dinding pompa. Kalau volumenya dijadikan setengah, tabrakannya dua kali lebih sering, jadi tekanannya dua kali lebih besar.</p>\n<table><thead><tr><th class=\"kanan\">Volume</th><th class=\"kanan\">Tekanan</th><th class=\"kanan\">\\(P \\times V\\)</th></tr></thead><tbody><tr><td class=\"kanan\">15&nbsp;mL</td><td class=\"kanan\">2 atm</td><td class=\"kanan\">30</td></tr><tr><td class=\"kanan\">20&nbsp;mL</td><td class=\"kanan\">1,5 atm</td><td class=\"kanan\">30</td></tr><tr><td class=\"kanan\">30&nbsp;mL</td><td class=\"kanan\">1 atm</td><td class=\"kanan\">30</td></tr><tr><td class=\"kanan\">60&nbsp;mL</td><td class=\"kanan\">0,5 atm</td><td class=\"kanan\">30</td></tr></tbody></table>"
         },
         {
           "type": "callout",
           "variant": "rumus",
-          "title": "Formulasi Persamaan Hukum Boyle",
-          "html": "<p>\\[ P_1 \\cdot V_1 = P_2 \\cdot V_2 = \\text{konstan} \\quad (T = \\text{tetap}) \\] Aplikasi nyata: Jarum suntik medis (spuit), pompa ban sepeda, paru-paru manusia saat bernapas (ekspansi diafragma memperbesar volume rongga dada sehingga tekanan paru-paru turun dan udara luar mengalir masuk).</p>"
+          "title": "Hukum Boyle",
+          "html": "\\[P_1 \\times V_1 = P_2 \\times V_2\\]\n<p>Berlaku untuk gas di ruang tertutup yang <b>suhunya tetap</b>. \\(P\\) tekanan dan \\(V\\) volume. Satuannya bebas, asal sama di kedua sisi.</p>"
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Pompa sepeda",
+              "question": "<p>Pompa berisi 300&nbsp;mL udara bertekanan 1 atm. Katup bannya baru terbuka kalau udara di pompa mencapai 3 atm. Sampai berapa mL udaranya harus dimampatkan? (Angka contoh.)</p>",
+              "steps": [
+                "<p>\\(1 \\times 300 = 3 \\times V_2\\)</p>",
+                "<p>\\(V_2 = 300 : 3 = 100\\) mL. Jadi dua pertiga dorongan pompa hanya untuk memampatkan udara. Baru sesudah itu udaranya masuk ke ban.</p>"
+              ]
+            },
+            {
+              "judul": "Tabung selam",
+              "question": "<p>Tabung selam 12 liter berisi udara bertekanan 200 atm. Kalau semua udaranya dikeluarkan ke tempat bertekanan 1 atm, berapa volumenya?</p>",
+              "steps": [
+                "<p>\\(200 \\times 12 = 1 \\times V_2\\)</p>",
+                "<p>\\(V_2 =\\) [[2.400|2400]] liter.</p>"
+              ]
+            },
+            {
+              "judul": "Giliranmu",
+              "question": "<p>Balon 2 liter diikat di permukaan laut (1 atm), lalu dibawa menyelam ke tempat bertekanan 4 atm. Berapa volumenya di sana?</p>",
+              "jawab": "0,5",
+              "satuan": "liter",
+              "keliru": [
+                {
+                  "jawab": "8",
+                  "html": "Tekanannya bertambah, jadi volumenya harus mengecil."
+                }
+              ],
+              "bahas": "Dari \\(1 \\times 2 = 4 \\times V_2\\) didapat \\(V_2 = 0{,}5\\) liter."
+            }
+          ]
+        },
+        {
+          "type": "h",
+          "level": 3,
+          "text": "Kalau suhunya berubah"
+        },
+        {
+          "type": "image",
+          "src": "gambar/balon-botol.webp",
+          "alt": "Dua botol kaca dengan balon merah di mulutnya. Di baskom air panas balonnya menggembung, di baskom air es balonnya terkulai",
+          "foto": true,
+          "ukuran": [
+            600,
+            350
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Tidak ada yang meniup balon di kiri. Partikel gas yang panas bergerak lebih cepat dan menabrak lebih kuat, jadi gasnya memuai. Di air es, partikelnya melambat dan balonnya mengerut.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Di dunia nyata",
+          "ikon": "globe",
+          "judul": "Udara di dalam dada"
+        },
+        {
+          "type": "nyata",
+          "items": [
+            {
+              "judul": "Paru-paru penyelam",
+              "ikon": "tekanan",
+              "html": "<p><a href=\"https://oceanservice.noaa.gov/facts/pressure.html\">Setiap turun sekitar 10 meter, tekanannya bertambah 1 atm</a>. Di kedalaman 10 meter tekanan seluruhnya 2 atm, jadi udara di paru-paru penyelam yang menahan napas tinggal setengahnya. Di 70 meter tinggal seperdelapannya.</p>"
+            },
+            {
+              "judul": "Menarik napas",
+              "ikon": "paru",
+              "html": "<p>Saat kamu menarik napas, rongga dadamu membesar. Tekanan di paru-paru turun sedikit di bawah tekanan udara luar, lalu udara terdorong masuk.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "title": "Cek Pemahaman",
-          "question": "Redefinisi standar 1 kilogram dalam Sistem Internasional (SI) modern sejak tahun 2019 dikaitkan secara presisi dengan nilai konstan dari ....",
+          "question": "<p>Gas bervolume 6 liter dengan tekanan 1,5 atm dimampatkan menjadi 2 liter pada suhu tetap. Tekanannya menjadi&nbsp;…</p>",
           "options": {
-            "A": "Massa silinder paduan platina-iridium di Sevres, Prancis",
-            "B": "Massa satu liter air murni pada suhu 4°C",
-            "C": "Massa atom karbon-12 tepat 12 gram",
-            "D": "Konstanta Planck (h) melalui pengukuran neraca Kibble"
+            "A": "0,5 atm",
+            "B": "3 atm",
+            "C": "4,5 atm",
+            "D": "18 atm"
           },
-          "answer": "D",
-          "hint": "Konstanta kuantum elektromagnetik h = 6,626 × 10⁻³⁴ J·s.",
-          "explanation": "Semenjak Konferensi Umum tentang Berat dan Ukuran (CGPM) ke-26 tahun 2018 (efektif Mei 2019), 1 kilogram didefinisikan dengan menetapkan nilai numerik tetap dari konstanta Planck h sebesar 6,62607015 × 10⁻³⁴ kg·m²·s⁻¹."
+          "answer": "C",
+          "hint": "Hasil kali tekanan dan volumenya tetap.",
+          "explanation": "\\(1{,}5 \\times 6 = 9\\), jadi \\(P_2 = 9 : 2 = 4{,}5\\) atm. Volumenya menjadi sepertiga, tekanannya tiga kali lebih besar."
+        },
+        {
+          "type": "check",
+          "question": "<p>Gelembung udara dari alat selam naik ke permukaan. Ukurannya makin besar, karena&nbsp;…</p>",
+          "options": {
+            "A": "tekanan air di sekitarnya makin kecil",
+            "B": "udara di dalamnya bertambah",
+            "C": "gaya beratnya berkurang",
+            "D": "massa jenis air di permukaan lebih besar"
+          },
+          "answer": "A",
+          "hint": "Apa yang berubah selama gelembung itu naik?",
+          "explanation": "Jumlah udaranya tetap. Makin dekat ke permukaan, tekanannya makin kecil, jadi volumenya bertambah."
+        },
+        {
+          "type": "check",
+          "question": "<p>Bola voli yang agak kempis dijemur di bawah matahari dan menjadi lebih keras, padahal tidak dipompa. Sebabnya&nbsp;…</p>",
+          "options": {
+            "A": "udara luar masuk lewat pori-pori bola",
+            "B": "partikel udaranya bergerak lebih cepat dan menabrak lebih kuat",
+            "C": "jumlah partikel udaranya bertambah",
+            "D": "karetnya menyusut karena panas"
+          },
+          "answer": "B",
+          "hint": "Ingat balon di atas botol air panas.",
+          "explanation": "Jumlah udaranya tetap. Suhu yang naik membuat tabrakannya lebih kuat, jadi tekanannya naik."
         }
       ]
     },
     {
       "id": "tekanan-biologi",
-      "title": "Aplikasi Konsep Tekanan pada Makhluk Hidup",
-      "kind": "artikel",
-      "duration": "6 menit",
+      "title": "Tekanan pada Makhluk Hidup",
+      "kind": "simulasi",
+      "duration": "10 menit",
+      "ringkas": "Udara hanya sanggup menahan air setinggi 10 meter, tetapi air sampai juga ke pucuk kelapa. Cari bagian pohon yang bekerja paling keras.",
+      "pola": "sains",
+      "sampul": "gambar/kelapa.webp",
+      "skrip": "apung",
+      "soal": [
+        [
+          6
+        ]
+      ],
       "blocks": [
         {
-          "type": "text",
-          "html": "<p><b>Aplikasi Konsep Tekanan pada Makhluk Hidup</b>: Pengangkutan air dan nutrisi pada xilem/floem (kapilaritas & daya hisap daun), dan hemodinamika tekanan darah mamalia.</p>"
-        },
-        {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Tekanan Darah 120/80 mmHg: Rahasia Denyut Pompa Jantung yang Mengaliri Otak",
-          "html": "<p>Setiap kali kamu memeriksakan kesehatan ke dokter, lenganmu dipasangi manset kain tensimeter yang dipompa kencang lalu dokter mencatat angka seperti '120 per 80'. Apa arti sesungguhnya dari angka-angka milimeter air raksa (mmHg) tersebut? Dan bagaimana darah manusia mampu dipompa mendaki melawan gravitasi hingga mencapai sel-sel otak di kepala?</p>"
-        },
-        {
-          "type": "callout",
-          "variant": "sejarah",
-          "title": "Kilas Balik Sejarah: Stephen Hales dan Pengukuran Tekanan Darah Pertama 1733",
-          "html": "<p>Stephen Hales menghubungkan pipa kaca vertikal setinggi 2,7 meter ke arteri seekor kuda pada tahun 1733 dan menyaksikan darah memancar naik di dalam tabung, menjadi ilmuwan pertama yang mendokumentasikan tekanan darah secara kuantitatif. Dokter Italia Scipione Riva-Rocci (1896) kemudian menyempurnakannya menjadi sfigmomanometer (tensimeter) manset modern.</p>"
-        },
-        {
-          "type": "callout",
-          "variant": "definisi",
-          "title": "Definisi Konseptual: Aplikasi Konsep Tekanan pada Makhluk Hidup: Manusia dan Tumbuhan",
-          "html": "<ol><li>Tekanan Darah Manusia: Dihasilkan oleh gaya pompa bilik jantung memompa darah ke seluruh pembuluh arteri.<ul><li>Sistol (angka atas, normal \\(\\approx 120\\) mmHg): Tekanan puncak saat bilik jantung berkontraksi memompa darah keluar.</li><li>Diastol (angka bawah, normal \\(\\approx 80\\) mmHg): Tekanan minimum saat bilik jantung relaksasi beristirahat mengisi darah.</li></ul></li><li>Tekanan Pengangkutan Tumbuhan: Air tanah diangkut hingga daun pohon tinggi melalui perpaduan Tekanan Akar (osmosis hara), Kapilaritas Pembuluh Xilem (adhesi dan kohesi molekul air), serta Daya Hisap Daun (tarikan transpirasi).</li></ol>"
-        },
-        {
-          "type": "callout",
-          "variant": "rumus",
-          "title": "Matriks Aplikasi Tekanan pada Sistem Biologis",
-          "html": "<table class=\"var-table\"><thead><tr><th>Sistem Biologis</th><th>Prinsip Fisika Tekanan yang Bekerja</th><th>Dampak Fisiologis</th></tr></thead><tbody><tr><td>Sirkulasi Darah</td><td>Hukum Pascal dalam fluida tertutup</td><td>Darah terdistribusi ke kapiler terjauh di ujung jari</td></tr><tr><td>Pertukaran Gas Alveolus</td><td>Hukum Difusi Tekanan Parsial Gas</td><td>\\(O_2\\) masuk ke kapiler darah, \\(CO_2\\) keluar ke alveolus</td></tr><tr><td>Xilem Tumbuhan</td><td>Kohesi-Adhesi &amp; Tarikan Transpirasi</td><td>Air dan garam mineral naik puluhan meter tanpa pompa</td></tr><tr><td>Stomata Daun</td><td>Tekanan Turgor Sel Penjaga</td><td>Stomata membuka saat sel turgid dan menutup saat layu</td></tr></tbody></table>"
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Kelapa tanpa pompa"
         },
         {
           "type": "image",
-          "src": "gambar/pengangkutan-tumbuhan.svg",
-          "alt": "Air diserap akar, naik melalui xilem, dan menguap melalui stomata daun",
-          "width": 580,
-          "caption": "Air dapat naik puluhan meter pada pohon tinggi."
+          "src": "gambar/kelapa.webp",
+          "alt": "Seorang anak menunjuk buah di pucuk pohon kelapa yang sangat tinggi di tepi pantai",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Di pelajaran Tekanan Udara, dorongan udara hanya sanggup menahan air setinggi 10 meter. Pohon kelapa <a href=\"https://www.nparks.gov.sg/nparksbuzz/june-issue-2021/facts/coconut\">bisa setinggi 30 meter</a>. Daun di pucuknya tetap segar, dan buahnya penuh air.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Pohon kelapa tidak punya jantung atau pompa. Apa yang menaikkan airnya setinggi itu?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Bagian yang paling berperan"
+        },
+        {
+          "type": "tebak",
+          "id": "penarik",
+          "question": "<p>Yang paling kuat menaikkan air sampai ke pucuk pohon adalah&nbsp;…</p>",
+          "options": [
+            "akar, yang mendorong air dari bawah",
+            "batang, yang mengisap air lewat pembuluh sempitnya",
+            "daun, yang menguapkan air di atas"
+          ],
+          "benar": 2,
+          "terbukti": "Air yang menguap dari daun menarik air di bawahnya, seperti rantai yang ditarik dari atas. Akar dan pembuluh sempit hanya membantu.",
+          "meleset": "Yang paling kuat daunnya. Air yang menguap di sana menarik air di bawahnya, seperti rantai yang ditarik dari atas. Akar dan pembuluh sempit hanya membantu."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Nyalakan penggeraknya",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "pohon",
+          "title": "Nyalakan satu per satu",
+          "caption": "<p>Ketuk lingkarannya untuk menyalakan daun, kapilaritas, atau akar. Di pohon asli ketiganya bekerja bersamaan dan pembuluhnya selalu berisi air; di sini dikosongkan dulu. Tinggi tanamannya angka contoh.</p>",
+          "misi": [
+            {
+              "k": "kapiler",
+              "t": "Nyalakan kapilaritas saja di tanaman cabai, lalu lihat setinggi apa airnya"
+            },
+            {
+              "k": "kelapa",
+              "t": "Naikkan air sampai ke pucuk pohon kelapa"
+            },
+            {
+              "k": "malam",
+              "t": "Saat air mengalir di pucuk kelapa, ubah siang menjadi malam"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Ditarik dari atas"
+        },
+        {
+          "type": "text",
+          "html": "<p>Yang menaikkan air setinggi itu penguapan di daun. Air menguap lewat <b>stomata</b>, lubang kecil di permukaan daun. Penguapan ini disebut <b>transpirasi</b>. Tekanan air di daun menjadi lebih kecil, jadi air dari batang dan akar bergerak ke sana.</p>\n<table><thead><tr><th>Sendirian</th><th>Cabai 0,5&nbsp;m</th><th>Kelapa 25&nbsp;m</th></tr></thead><tbody><tr><td>Kapilaritas</td><td>berhenti di 0,37&nbsp;m</td><td>berhenti di 0,37&nbsp;m</td></tr><tr><td>Dorongan akar</td><td>sampai pucuk</td><td>berhenti di 10&nbsp;m</td></tr><tr><td>Tarikan daun</td><td>sampai pucuk</td><td>sampai pucuk</td></tr></tbody></table>"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 312\" role=\"img\" aria-label=\"Jalur air di pohon. Air masuk lewat rambut akar, naik lewat xilem di batang, lalu menguap lewat stomata di daun. Tekanan air besar di akar dan kecil di daun\"><line x1=\"120.9\" y1=\"85\" x2=\"153.3\" y2=\"72.7\" stroke=\"var(--surface)\" stroke-width=\"4.6\" stroke-linecap=\"round\" opacity=\".75\"/><line x1=\"120.9\" y1=\"85\" x2=\"156.6\" y2=\"71.5\" stroke=\"#3f78bd\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"72.7\" y1=\"180.1\" x2=\"151.3\" y2=\"161.5\" stroke=\"var(--surface)\" stroke-width=\"4.6\" stroke-linecap=\"round\" opacity=\".75\"/><line x1=\"72.7\" y1=\"180.1\" x2=\"154.8\" y2=\"160.7\" stroke=\"#3f78bd\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"98.4\" y1=\"234.8\" x2=\"150.2\" y2=\"240\" stroke=\"var(--surface)\" stroke-width=\"4.6\" stroke-linecap=\"round\" opacity=\".75\"/><line x1=\"98.4\" y1=\"234.8\" x2=\"153.8\" y2=\"240.4\" stroke=\"#3f78bd\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M90 234L84 226Q76 219 70 213Q65 208 64.5 200V163Q65 155 71 150L95 121Q101 113 105 104\" fill=\"none\" stroke=\"#fff\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M90 234L84 226Q76 219 70 213Q65 208 64.5 200V163Q65 155 71 150L95 121Q101 113 105 104\" fill=\"none\" stroke=\"#2447f9\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><polygon points=\"109.4,96 110,107.2 100.8,103.2\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"3\" stroke-linejoin=\"round\"/><polygon points=\"109.4,96 110,107.2 100.8,103.2\" fill=\"#2447f9\"/><circle cx=\"113\" cy=\"88\" r=\"7\" fill=\"none\" stroke=\"#fff\" stroke-width=\"4\"/><circle cx=\"113\" cy=\"88\" r=\"7\" fill=\"none\" stroke=\"#3f78bd\" stroke-width=\"2.2\"/><circle cx=\"64.5\" cy=\"182\" r=\"7\" fill=\"none\" stroke=\"#fff\" stroke-width=\"4\"/><circle cx=\"64.5\" cy=\"182\" r=\"7\" fill=\"none\" stroke=\"#3f78bd\" stroke-width=\"2.2\"/><circle cx=\"90\" cy=\"234\" r=\"7\" fill=\"none\" stroke=\"#fff\" stroke-width=\"4\"/><circle cx=\"90\" cy=\"234\" r=\"7\" fill=\"none\" stroke=\"#3f78bd\" stroke-width=\"2.2\"/><path d=\"M239 246L234 246.4Q226 249 218 249.4L200 249H176Q168 249 168 241V230\" fill=\"none\" stroke=\"#fff\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M239 246L234 246.4Q226 249 218 249.4L200 249H176Q168 249 168 241V230\" fill=\"none\" stroke=\"#2447f9\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><polygon points=\"168,220 172.5,229 163.5,229\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"3\" stroke-linejoin=\"round\"/><polygon points=\"168,220 172.5,229 163.5,229\" fill=\"#2447f9\"/><path d=\"M200 189V122\" fill=\"none\" stroke=\"#fff\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M200 189V122\" fill=\"none\" stroke=\"#2447f9\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><polygon points=\"200,112 204.5,121 195.5,121\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"3\" stroke-linejoin=\"round\"/><polygon points=\"200,112 204.5,121 195.5,121\" fill=\"#2447f9\"/><path d=\"M161 62.5H180\" fill=\"none\" stroke=\"#fff\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M161 62.5H180\" fill=\"none\" stroke=\"#2447f9\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><polygon points=\"190,62.5 181,67 181,58\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"3\" stroke-linejoin=\"round\"/><polygon points=\"190,62.5 181,67 181,58\" fill=\"#2447f9\"/><circle cx=\"202\" cy=\"70\" r=\"1.8\" fill=\"#2447f9\" stroke=\"#fff\" stroke-width=\"1\"/><circle cx=\"209\" cy=\"74\" r=\"2\" fill=\"#2447f9\" stroke=\"#fff\" stroke-width=\"1\"/><circle cx=\"215\" cy=\"69\" r=\"1.7\" fill=\"#2447f9\" stroke=\"#fff\" stroke-width=\"1\"/><circle cx=\"210\" cy=\"82\" r=\"2\" fill=\"#2447f9\" stroke=\"#fff\" stroke-width=\"1\"/><circle cx=\"207\" cy=\"91\" r=\"1.8\" fill=\"#2447f9\" stroke=\"#fff\" stroke-width=\"1\"/><circle cx=\"213\" cy=\"92\" r=\"1.9\" fill=\"#2447f9\" stroke=\"#fff\" stroke-width=\"1\"/><circle cx=\"237\" cy=\"28\" r=\"9.5\" fill=\"var(--ink)\" stroke=\"var(--surface)\" stroke-width=\"2.5\"/><text x=\"237\" y=\"33\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"var(--surface)\">3</text><text x=\"253\" y=\"33\" text-anchor=\"start\" font-size=\"15\" font-weight=\"800\" fill=\"var(--ink)\">daun</text><text x=\"253\" y=\"52\" text-anchor=\"start\" font-size=\"14\" font-weight=\"700\" fill=\"var(--muted)\">air menguap</text><text x=\"253\" y=\"69\" text-anchor=\"start\" font-size=\"14\" font-weight=\"700\" fill=\"var(--muted)\">lewat stomata</text><circle cx=\"237\" cy=\"123\" r=\"9.5\" fill=\"var(--ink)\" stroke=\"var(--surface)\" stroke-width=\"2.5\"/><text x=\"237\" y=\"128\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"var(--surface)\">2</text><text x=\"253\" y=\"128\" text-anchor=\"start\" font-size=\"15\" font-weight=\"800\" fill=\"var(--ink)\">xilem</text><text x=\"253\" y=\"147\" text-anchor=\"start\" font-size=\"14\" font-weight=\"700\" fill=\"var(--muted)\">air terus</text><text x=\"253\" y=\"164\" text-anchor=\"start\" font-size=\"14\" font-weight=\"700\" fill=\"var(--muted)\">tersambung</text><circle cx=\"237\" cy=\"218\" r=\"9.5\" fill=\"var(--ink)\" stroke=\"var(--surface)\" stroke-width=\"2.5\"/><text x=\"237\" y=\"223\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"var(--surface)\">1</text><text x=\"253\" y=\"223\" text-anchor=\"start\" font-size=\"15\" font-weight=\"800\" fill=\"var(--ink)\">rambut akar</text><text x=\"253\" y=\"242\" text-anchor=\"start\" font-size=\"14\" font-weight=\"700\" fill=\"var(--muted)\">air masuk</text><text x=\"71\" y=\"17\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"var(--w-d)\">tekanan air kecil</text><text x=\"71\" y=\"305\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"var(--w-d)\">tekanan air besar</text></svg>",
+          "src": "gambar/jaringan.webp",
+          "ukuran": [
+            720,
+            624
+          ],
+          "caption": "Air masuk lewat rambut akar, naik lewat pembuluh xilem, lalu menguap dari daun. Sepanjang jalan airnya tidak pernah putus."
+        },
+        {
+          "type": "text",
+          "html": "<p>Airnya tidak putus karena molekul air saling menarik (<b>kohesi</b>) dan menempel pada dinding pembuluh (<b>adhesi</b>). Keduanya juga membuat air merambat naik sendiri di pipa yang sempit. Itulah <b>kapilaritas</b>.</p>\n<p>Tumbuhan menahan <a href=\"https://www.nature.com/scitable/knowledge/library/water-uptake-and-transport-in-vascular-plants-103016037\">kurang dari 5% air yang diserap akarnya</a>. Sisanya menguap ke udara.</p>\n<table><thead><tr><th>Pembuluh</th><th>Yang diangkut</th><th>Arahnya</th></tr></thead><tbody><tr><td><b>Xilem</b></td><td>air dan mineral</td><td>dari akar ke daun</td></tr><tr><td><b>Floem</b></td><td>gula hasil fotosintesis</td><td>dari daun ke seluruh tubuh</td></tr></tbody></table>\n<p>Aliran di floem juga digerakkan beda tekanan. Tempat yang banyak gulanya menarik air, jadi tekanannya naik dan isinya terdorong ke tempat yang gulanya sedikit.</p>"
         },
         {
           "type": "callout",
           "variant": "info",
-          "title": "Pengangkutan air pada tumbuhan",
-          "html": "<ul><li><b>Tekanan akar</b>: akar menyerap air dari tanah dan mendorongnya ke atas.</li><li><b>Kapilaritas</b>: air merambat naik dalam pembuluh xilem yang sangat sempit.</li><li><b>Transpirasi</b>: penguapan air melalui stomata daun menciptakan daya isap yang menarik air dari bawah.</li></ul>"
+          "title": "Catatan buku",
+          "html": "<p>Halaman 128 menulis daya kapilaritas batang membuat air sampai ke bagian yang tinggi. Di pembuluh berjari-jari 0,04&nbsp;mm, kapilaritas <a href=\"https://employees.csbsju.edu/SSAUPE/biol327/Lecture/water-trans.htm\">hanya mengangkat air 37&nbsp;cm</a>. Penggerak utamanya penguapan daun, seperti yang ditulis di halaman 129.</p>\n<p>Halaman 131 menulis tekanan darah di aorta sama dengan di pembuluh nadi bagian tubuh lain. Itu hanya kira-kira benar untuk nadi besar yang setinggi jantung.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Di dunia nyata",
+          "ikon": "globe",
+          "judul": "Tekanan di sekitar dan di dalam tubuhmu"
+        },
+        {
+          "type": "nyata",
+          "items": [
+            {
+              "judul": "Sawi yang berubah warna",
+              "ikon": "tunas",
+              "html": "<p>Taruh batang sawi putih di air berwarna semalaman. Paginya, warna itu sudah sampai di daun. Jalannya lewat pembuluh xilem.</p>"
+            },
+            {
+              "judul": "Tekanan darah di lengan",
+              "ikon": "jantung",
+              "html": "<p>Jantung memompa darah di dalam pembuluh yang tertutup, jadi tekanannya bisa diukur di lengan. Alatnya dipasang setinggi jantung. Kalau lengannya menggantung, <a href=\"https://www.heart.org/en/news/2024/06/25/the-rules-for-measuring-blood-pressure-\">hasilnya bisa 20 mmHg terlalu tinggi</a>, karena ada tambahan tekanan dari darah di atasnya.</p>"
+            },
+            {
+              "judul": "Oksigen masuk ke darah",
+              "ikon": "paru",
+              "html": "<p>Di paru-paru, tekanan oksigennya lebih besar daripada di darah yang baru datang, jadi oksigen berpindah ke darah. Karbon dioksida bergerak ke arah sebaliknya.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Faktor utama yang membuat air dapat naik dari akar sampai ke daun pohon yang tinggi adalah ....",
+          "question": "<p>Pada malam yang lembap dan tidak berangin, aliran air di batang pohon menjadi sangat lambat. Sebab utamanya&nbsp;…</p>",
           "options": {
-            "A": "gaya gravitasi",
-            "B": "fotosintesis saja",
-            "C": "transpirasi, kapilaritas, dan tekanan akar",
-            "D": "angin"
+            "A": "akar berhenti menyerap mineral",
+            "B": "kapilaritas hanya bekerja saat siang",
+            "C": "penguapan di daun hampir berhenti",
+            "D": "gaya berat airnya bertambah besar"
           },
           "answer": "C",
-          "hint": "Tiga faktor bekerja bersama.",
-          "explanation": "Tekanan akar mendorong, kapilaritas merambatkan, dan transpirasi menarik air ke atas."
+          "hint": "Apa yang menarik air sampai ke pucuk?",
+          "explanation": "Di udara lembap, dan saat stomatanya menutup, air hampir tidak menguap. Tanpa penguapan, tidak ada tarikan dari atas."
         },
         {
-          "type": "example",
-          "title": "Contoh Terpandu: Pemecahan Masalah Aplikasi Konsep Tekanan pada Makhlu",
-          "question": "<p>Diberikan permasalahan terkait konsep Aplikasi Konsep Tekanan pada Makhluk Hidup. Bagaimanakah langkah analisis yang sistematis dan benar untuk memecahkan persoalan ini?</p>",
-          "steps": [
-            "Langkah 1 (Identifikasi Informasi): Tuliskan seluruh besaran atau variabel yang diketahui dari soal dan tetapkan target yang dicari.",
-            "Langkah 2 (Pilih Prinsip / Rumus Kunci): Gunakan persamaan Formula Spektrum Rydberg & Energi Foton Transisi yang menghubungkan variabel-variabel tersebut.",
-            "Langkah 3 (Substitusi dan Komputasi): Masukkan nilai-nilai numerik ke dalam persamaan dan lakukan perhitungan aljabar secara cermat.",
-            "Langkah 4 (Evaluasi Fisis / Matematis): Verifikasi kebenaran satuan dan pastikan hasil akhir masuk akal secara logika nalar."
-          ],
-          "answer": "Dengan menerapkan prinsip dasar Definisi Konseptual: Model Atom Bohr & Transisi Kuantum, solusi diperoleh secara terstruktur dan tepat."
+          "type": "check",
+          "question": "<p>Dua ranting berdaun dimasukkan ke dua gelas air. Permukaan bawah daun ranting pertama diolesi vaselin, sehingga stomatanya tertutup. Air di gelas ranting pertama&nbsp;…</p>",
+          "options": {
+            "A": "lebih cepat berkurang",
+            "B": "berkurang sama cepat",
+            "C": "bertambah",
+            "D": "lebih lambat berkurang"
+          },
+          "answer": "D",
+          "hint": "Lewat mana air keluar dari daun?",
+          "explanation": "Stomatanya tertutup, jadi penguapannya kecil dan air yang ditarik ranting itu sedikit."
+        },
+        {
+          "type": "check",
+          "question": "<p>Alat pengukur tekanan darah dipasang 25&nbsp;cm lebih rendah daripada jantung. Dibandingkan hasil yang benar, angkanya&nbsp;…</p>",
+          "options": {
+            "A": "terlalu besar, karena ditambah tekanan darah setinggi 25&nbsp;cm di atasnya",
+            "B": "terlalu kecil, karena darahnya sulit naik kembali",
+            "C": "sama saja, karena pembuluhnya berhubungan",
+            "D": "nol, karena darahnya diam"
+          },
+          "answer": "A",
+          "hint": "Ingat hubungan kedalaman dan tekanan di dalam zat cair.",
+          "explanation": "Makin rendah letaknya, makin besar tekanannya. Tambahannya kira-kira \\(1.060 \\times 10 \\times 0{,}25 = 2.650\\) Pa, sekitar 20 mmHg. (Massa jenis darah dianggap 1.060&nbsp;kg/m³.)"
         }
       ]
     },
     {
       "id": "ringkasan-peta-konsep",
-      "title": "Rangkuman Bab & Uji Pemahaman Mandiri",
+      "title": "Rangkuman dan Latihan Tekanan pada Zat",
       "kind": "latihan",
-      "duration": "2 menit",
+      "duration": "10 menit",
+      "ringkas": "Semua rumus tekanan dalam satu lembar, jebakan yang sering muncul, lalu latihan memilih rumus yang tepat.",
+      "pola": "rangkuman",
       "blocks": [
         {
+          "type": "bagian",
+          "nama": "Peta konsep",
+          "ikon": "percabangan",
+          "judul": "Satu pertanyaan untuk memilih rumus"
+        },
+        {
           "type": "text",
-          "html": "<p>Setelah menyelesaikan semua pelajaran di bab ini, uji pemahamanmu dengan kuis bab di bawah ini.</p>"
+          "html": "<p>Rumus di bab ini banyak, tetapi memilihnya mudah kalau kamu tahu apa yang menekan.</p>"
+        },
+        {
+          "type": "alur",
+          "title": "Memilih rumus tekanan",
+          "items": [
+            {
+              "html": "Baca soalnya sampai selesai"
+            },
+            {
+              "html": "Apa yang menekan?",
+              "penting": true
+            }
+          ],
+          "cabang": [
+            "Zat padat: \\(P = \\dfrac{F}{A}\\)",
+            "Zat cair yang diam: \\(P = \\rho \\times g \\times h\\)",
+            "Zat cair di ruang tertutup: \\(\\dfrac{F_1}{A_1} = \\dfrac{F_2}{A_2}\\)",
+            "Zat cair pada benda yang tercelup: \\(F_a = \\rho_c \\times g \\times V_{cp}\\)",
+            "Udara di sekitar kita: 1 atm di pantai, makin tinggi makin kecil",
+            "Gas di ruang tertutup: \\(P_1 \\times V_1 = P_2 \\times V_2\\)"
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Sesudah itu, satu aturan berlaku untuk semuanya: zat terdorong dari tempat yang tekanannya besar ke tempat yang tekanannya kecil.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Lembar rangkuman",
+          "ikon": "daftar",
+          "judul": "Satu lembar untuk satu bab",
+          "utama": true
         },
         {
           "type": "cheatsheet",
-          "isMega": false,
-          "title": "Cheat Sheet: Tekanan Zat Padat, Cair (Pascal/Archimedes) & Gas",
-          "subtitle": "Rangkuman tekanan P = F/A, tekanan hidrostatis, hukum Pascal, dan gaya apung Archimedes.",
-          "html": "\n<div class=\"cs-grid\">\n  <div class=\"cs-box\">\n    <h4>1. Tekanan Padat & Hidrostatis</h4>\n    <p>Zat Padat: \\[ P = \\frac{F}{A} \\]</p>\n    <p>Tekanan Hidrostatis Zat Cair: \\[ P_h = \\rho \\cdot g \\cdot h \\]</p>\n  </div>\n  <div class=\"cs-box\">\n    <h4>2. Hukum Pascal & Hukum Archimedes</h4>\n    <p>Hukum Pascal (Dongkrak Hidrolik): \\[ \\frac{F_1}{A_1} = \\frac{F_2}{A_2} \\]</p>\n    <p>Hukum Archimedes (Gaya Apung): \\[ F_A = \\rho_f \\cdot V_{bf} \\cdot g \\]</p>\n    <small>Terapung (\\(\\rho_b < \\rho_f\\)), Melayang (\\(\\rho_b = \\rho_f\\)), Tenggelam (\\(\\rho_b > \\rho_f\\)).</small>\n  </div>\n</div>\n"
+          "badge": "Lembar rangkuman",
+          "title": "Rangkuman Tekanan pada Zat",
+          "subtitle": "Semua yang perlu diingat dari bab ini dalam satu lembar.",
+          "html": "<div class=\"cs-grid\">\n<div class=\"cs-box\"><h4>Tekanan</h4>\\[P = \\frac{F}{A}\\]\n<p>\\(P\\) dalam pascal (Pa), \\(F\\) dalam newton (N), \\(A\\) dalam m².</p>\n<p>Gaya tetap, bidang makin luas: tekanan makin kecil.</p></div>\n<div class=\"cs-box\"><h4>Tekanan hidrostatis</h4>\\[P = \\rho \\times g \\times h\\]\n<p>\\(h\\) diukur dari permukaan zat cair, bukan dari dasar.</p>\n<p>Bentuk dan lebar wadah tidak berpengaruh.</p></div>\n<div class=\"cs-box\"><h4>Bejana berhubungan</h4><p>Satu zat cair yang diam: titik yang sama tinggi, tekanannya sama.</p>\n<p>Dua cairan di pipa U, diukur dari garis batas:</p>\n\\[\\rho_1 \\times h_1 = \\rho_2 \\times h_2\\]</div>\n<div class=\"cs-box\"><h4>Hukum Pascal</h4>\\[\\frac{F_1}{A_1} = \\frac{F_2}{A_2}\\]\n<p>Tekanannya sama di kedua penghisap.</p>\n<p>Gaya yang lebih besar dibayar dengan jarak:</p>\n\\[A_1 \\times s_1 = A_2 \\times s_2\\]</div>\n<div class=\"cs-box\"><h4>Gaya apung</h4>\\[F_a = W_{bu} - W_{ba}\\]\n\\[F_a = \\rho_c \\times g \\times V_{cp}\\]\n<p>\\(V_{cp}\\) hanya volume yang tercelup.</p></div>\n<div class=\"cs-box\"><h4>Terapung, melayang, tenggelam</h4><p>Bandingkan massa jenis rata-rata benda dengan cairannya.</p>\n<p>Lebih kecil: terapung. Sama: melayang. Lebih besar: tenggelam.</p>\n<p>Saat diam terapung atau melayang, \\(F_a = W\\).</p></div>\n<div class=\"cs-box\"><h4>Tekanan udara</h4><p>Di pantai 101.300&nbsp;Pa, sama dengan 1 atm atau 76 cmHg.</p>\n<p>Di dekat permukaan laut, turun sekitar 1 cmHg setiap naik 100&nbsp;m.</p></div>\n<div class=\"cs-box\"><h4>Hukum Boyle</h4>\\[P_1 \\times V_1 = P_2 \\times V_2\\]\n<p>Hanya kalau suhunya tetap.</p>\n<p>Gas yang dipanaskan memuai atau tekanannya naik.</p></div>\n<div class=\"cs-box\"><h4>Air di tumbuhan</h4><p>Transpirasi di daun menarik air lewat xilem.</p>\n<p>Kohesi dan adhesi menjaga airnya tidak putus.</p>\n<p>Gula diangkut floem.</p></div>\n</div>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Kesalahan yang sering terjadi"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Yang berat pasti menekan lebih kuat",
+              "salah": "Gajah menekan lantai lebih kuat daripada orang bersepatu hak runcing.",
+              "benar": "Yang dihitung gaya dibagi luas. Hak yang runcing sangat sempit, jadi tekanannya lebih besar."
+            },
+            {
+              "judul": "Luasnya belum diubah",
+              "salah": "Luas 200&nbsp;cm² langsung dimasukkan ke \\(P = \\dfrac{F}{A}\\).",
+              "benar": "Ubah dulu menjadi 0,02&nbsp;m². Kalau lupa, tekanannya meleset 10.000 kali."
+            },
+            {
+              "judul": "Kedalaman dari dasar",
+              "salah": "Lubang yang 4&nbsp;cm di atas dasar botol punya kedalaman 4&nbsp;cm.",
+              "benar": "Kedalaman diukur dari permukaan airnya."
+            },
+            {
+              "judul": "Gaya apung kapal",
+              "salah": "Kapal terapung karena gaya apungnya lebih besar daripada beratnya.",
+              "benar": "Saat diam terapung, keduanya sama besar."
+            },
+            {
+              "judul": "Dongkrak",
+              "salah": "Dongkrak memberi gaya besar tanpa ada yang dibayar.",
+              "benar": "Gaya 80 kali lebih besar dibayar dengan jarak 80 kali lebih jauh."
+            },
+            {
+              "judul": "Sedotan",
+              "salah": "Mulut menarik minumannya naik.",
+              "benar": "Mulut mengurangi udara di sedotan. Yang mendorong minumannya udara luar."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Latihan campuran",
+          "ikon": "papan-cek",
+          "judul": "Gabungkan beberapa pelajaran"
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Perahu di danau",
+              "question": "<p>Dasar perahu berlubang seluas 6&nbsp;cm², 0,5&nbsp;m di bawah permukaan air tawar. Lubangnya disumbat. Berapa gaya untuk menahan sumbat itu?</p>",
+              "steps": [
+                "<p>Tekanan airnya \\(P = 1.000 \\times 10 \\times 0{,}5 = 5.000\\) Pa.</p>",
+                "<p>Luasnya \\(6 : 10.000 = 0{,}0006\\) m².</p>",
+                "<p>Gayanya \\(F = P \\times A = 5.000 \\times 0{,}0006 = 3\\) N.</p>"
+              ]
+            },
+            {
+              "judul": "Perahu yang lebih besar",
+              "question": "<p>Lubangnya 4&nbsp;cm², 1,5&nbsp;m di bawah permukaan air tawar.</p>",
+              "steps": [
+                "<p>Tekanan airnya \\(1.000 \\times 10 \\times 1{,}5 =\\) [[15.000|15000]] Pa.</p>",
+                "<p>Luasnya \\(4 : 10.000 =\\) [[0,0004]] m².</p>",
+                "<p>Gayanya \\(15.000 \\times 0{,}0004 =\\) [[6]] N.</p>"
+              ]
+            },
+            {
+              "judul": "Kapal kayu",
+              "question": "<p>Lubangnya 5&nbsp;cm², 2,4&nbsp;m di bawah permukaan air tawar. Berapa gaya untuk menahan sumbatnya?</p>",
+              "jawab": "12",
+              "satuan": "N",
+              "keliru": [
+                {
+                  "jawab": "24000",
+                  "html": "Itu baru tekanannya. Kalikan dengan luas lubangnya."
+                },
+                {
+                  "jawab": "120000",
+                  "html": "Luas lubangnya belum diubah ke m²."
+                },
+                {
+                  "jawab": "1,2",
+                  "html": "Periksa lagi luasnya. 5&nbsp;cm² sama dengan 0,0005&nbsp;m²."
+                }
+              ],
+              "bahas": "\\(P = 1.000 \\times 10 \\times 2{,}4 = 24.000\\) Pa, jadi \\(F = 24.000 \\times 0{,}0005 = 12\\) N."
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "question": "<p>Balon berisi udara diikat pada batu, lalu dibawa makin dalam ke laut. Volume balon dan gaya apungnya&nbsp;…</p>",
+          "options": {
+            "A": "keduanya tetap",
+            "B": "keduanya mengecil",
+            "C": "volumenya mengecil, gaya apungnya membesar",
+            "D": "keduanya membesar"
+          },
+          "answer": "B",
+          "hint": "Pakai hukum Boyle dulu, baru hukum Archimedes.",
+          "explanation": "Tekanan airnya naik, jadi balonnya termampat. Volume yang tercelup berkurang, jadi gaya apungnya juga berkurang."
+        },
+        {
+          "type": "check",
+          "question": "<p>Kolam ikan sedalam 1,5&nbsp;m dan akuarium sedalam 0,5&nbsp;m sama-sama berisi air tawar. Luas dasar kolam 20 kali luas dasar akuarium. Perbandingan tekanan air di dasar kolam dan akuarium&nbsp;…</p>",
+          "options": {
+            "A": "\\(20 : 1\\)",
+            "B": "\\(60 : 1\\)",
+            "C": "\\(1 : 1\\)",
+            "D": "\\(3 : 1\\)"
+          },
+          "answer": "D",
+          "hint": "Apakah luas ada di rumus tekanan hidrostatis?",
+          "explanation": "Tekanannya hanya bergantung pada kedalaman: \\(1{,}5 : 0{,}5 = 3 : 1\\). Luas dasarnya memengaruhi gaya, bukan tekanan."
+        },
+        {
+          "type": "check",
+          "question": "<p>Kejadian mana yang terjadi karena udara luar mendorong ke tempat yang tekanannya lebih kecil?</p>",
+          "options": {
+            "A": "dongkrak hidrolik mengangkat mobil",
+            "B": "batu tenggelam di kolam",
+            "C": "udara masuk ke paru-paru saat kamu menarik napas",
+            "D": "pisau tajam memotong wortel"
+          },
+          "answer": "C",
+          "hint": "Cari tempat yang tekanan udaranya turun.",
+          "explanation": "Rongga dada membesar dan tekanan di paru-paru turun, lalu udara luar terdorong masuk."
         },
         {
           "type": "kuis",
-          "text": "20 soal tentang tekanan zat padat, tekanan hidrostatis, hukum Archimedes, hukum Pascal, tekanan gas, dan tekanan pada makhluk hidup. Setiap soal dilengkapi pembahasan."
+          "text": "20 soal tentang tekanan zat padat, tekanan di dalam air, hukum Pascal, gaya apung, tekanan udara, dan tekanan pada makhluk hidup. Setiap soal dilengkapi pembahasan."
         }
       ]
     }

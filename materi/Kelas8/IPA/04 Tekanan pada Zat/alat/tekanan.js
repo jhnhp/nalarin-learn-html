@@ -10,7 +10,7 @@
   const teks = (x, y, t, a = '') => `<text x="${x}" y="${y}" ${a} font-size="15" font-weight="700" text-anchor="middle" fill="var(--ink)">${t}</text>`;
   const TEPI = 'paint-order="stroke" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round"';
   const kabar = isi => { const k = el('<div class="kabar" aria-live="polite"></div>'); isi.appendChild(k); return (t, jenis = '') => { k.className = 'kabar ' + jenis; k.innerHTML = t; }; };
-  const kendali = isi => { const k = el('<div class="geser"></div>'); isi.appendChild(k); return k; };
+  const kendali = isi => { const k = el('<div class="geser" style="align-items:end"></div>'); isi.appendChild(k); return k; };
   const deret = (isi, nama, tekan) => { const d = el('<div class="deret"></div>'); isi.appendChild(d); return nama.map((n, i) => { const b = el(`<button type="button" class="btn sm">${n}</button>`); d.appendChild(b); b.onclick = () => tekan(i); return b; }); };
   // sederet pilihan dengan namanya di kiri, atau di atasnya kalau layarnya sempit
   const pilihan = (isi, nama, daftar, pilih, atas = 0) => { const d = el(`<div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:${atas}px"><span style="font-size:15px;font-weight:600">${nama}</span></div>`); isi.appendChild(d); const tandai = segmen(d, nama, daftar, pilih); d.querySelector('.segmen').classList.add('rapat'); return tandai; };
