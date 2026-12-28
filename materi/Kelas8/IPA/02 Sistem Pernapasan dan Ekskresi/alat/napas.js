@@ -74,7 +74,7 @@
       const hilang = debu.filter(b => b.nempel && b.y < 12).length; debu = debu.filter(b => !(b.nempel && b.y < 12) && b.y < 330); if((hilang || debu.some(b => b.nempel > 95)) && !naik){ naik = 1; pitaDinding(); kata('Lendirnya bergerak <b>naik</b> sambil membawa debu. Silia mengayun kuat ke atas, lalu kembali sambil menunduk. Di tenggorokan, lendirnya tertelan tanpa kamu sadari.', 'ok'); jejak.silia = true; lapor(isi, {...jejak}); } lukisDinding(); };
     const gelung = putaran(d => maju(d));
     // pindah pandangan: leher diperbesar ke trakea sampai dindingnya terlihat
-    const pindah = (ke, akhir) => { henti(); gelung.henti(); sibuk = true; atas.innerHTML = bawah.innerHTML = ''; henti = gerakkan(.8, t => { const u = mulus(t / .8), q = ke ? u : 1 - u, z = 1 + 7 * q * q, cx = X(136), cy = Y(262); gK.setAttribute('transform', `translate(${n1(cx * (1 - z))} ${n1(cy * (1 - z))}) scale(${z.toFixed(3)})`); gK.setAttribute('opacity', (1 - mulus(antara(.45, q, .95))).toFixed(2)); gD.setAttribute('opacity', mulus(antara(.45, q, .95)).toFixed(2)); }, () => { sibuk = false; dinding = ke; gK.style.display = ke ? 'none' : ''; tandai(); akhir(); }); gK.style.display = ''; };
+    const pindah = (ke, akhir) => { henti(); gelung.henti(); sibuk = true; tandai(); atas.innerHTML = bawah.innerHTML = ''; henti = gerakkan(.8, t => { const u = mulus(t / .8), q = ke ? u : 1 - u, z = 1 + 7 * q * q, cx = X(136), cy = Y(262); gK.setAttribute('transform', `translate(${n1(cx * (1 - z))} ${n1(cy * (1 - z))}) scale(${z.toFixed(3)})`); gK.setAttribute('opacity', (1 - mulus(antara(.45, q, .95))).toFixed(2)); gD.setAttribute('opacity', mulus(antara(.45, q, .95)).toFixed(2)); }, () => { sibuk = false; dinding = ke; gK.style.display = ke ? 'none' : ''; tandai(); akhir(); }); gK.style.display = ''; };
     const masuk = () => pindah(true, () => { debu = []; naik = 0; mati = false; ayun = 1; tandai(); kata('Ini dinding dalam trakea, diperbesar sekitar seribu kali. Ikuti debunya sesudah menempel di lendir.'); pitaDinding(); jatuh(4); gelung.mulai(); });
     const keluar = () => pindah(false, awal);
     const awal = () => { lukis(); pita(); kata('Coba bernapas dulu, lalu telan sesuap nasi. Yang kuning itu epiglotis.'); tandai(); };
@@ -275,7 +275,7 @@
     s.innerHTML = `<image href="${GAMBAR}sel-darah.webp" x="${X0}" y="${YG}" width="300" height="150"/><g data-g="atas"></g><g data-g="kursi"></g>`;
     const [atas, gKursi] = ['atas', 'kursi'].map(n => s.querySelector(`[data-g="${n}"]`)), jejak = {};
     const angka = hasil(isi, ['Direbut karbon monoksida', 'Tempat untuk oksigen', 'Napas per menit']), wadah = el('<div class="geser"></div>'); isi.appendChild(wadah);
-    const gT = geser(wadah, 'Karbon monoksida di udara', [0, 60, 5, 20], v => v === 0 ? 'udara bersih' : tulis(v) + ' bpj' + (v >= 30 ? ', ruangan berasap' : ''), () => { hitung(); pesan(); });
+    const gT = geser(wadah, 'Karbon monoksida', [0, 60, 5, 20], v => v === 0 ? 'udara bersih' : tulis(v) + ' bpj' + (v >= 30 ? ', berasap' : ''), () => { hitung(); pesan(); });
     const tombol = deret(isi, ['Berlari', 'Ulangi'], i => [lari, ulangi][i]()), kata = kabar(isi);
     // urutan tempat duduk yang direbut: tersebar, bukan berderet, tetapi tetap sama tiap kali
     const URUT = (() => { const a = acak(17), L = [...Array(100).keys()]; for(let i = 99; i > 0; i--){ const j = Math.floor(a() * (i + 1)); [L[i], L[j]] = [L[j], L[i]]; } const r = []; L.forEach((v, i) => { r[v] = i; }); return r; })();
@@ -298,10 +298,10 @@
       gKursi.innerHTML = kursi.map((k, i) => { const x = P0 + SW * (i % KOL + .5), y = P1 + SH * (Math.floor(i / KOL) + .5), u = jepit(0, (t - k.mulai) / .45, 1), g = goyang(i), w = k.gas === 'c' ? MERAH : BIRU;
         return `<circle cx="${n1(x)}" cy="${n1(y)}" r="7.9" fill="var(--surface)" stroke="${u > .5 && k.gas === 'c' ? MERAH : 'var(--line-2)'}" stroke-width="${u > .5 && k.gas === 'c' ? 1.8 : 1}"/>` +
           (u < 1 ? satu(k.lama, x, y - 13 * u, 1 - u, g) : '') + satu(k.gas, x, y + 13 * (1 - u), u, g * (u > .99 ? 1 : u)); }).join('');
-      const n = napas(); angka(nCO + ' dari 100', (100 - nCO) + ' dari 100', tulis(n, 1));
+      const n = napas(); angka(nCO, 100 - nCO, tulis(n, 1));
       atas.innerHTML = label(6, 16, 'sel darah merah') + penunjuk(78, 20, 92, 40) + (berlari ? label(354, 16, 'kamu sedang berlari', 'text-anchor="end"', 'var(--c)') : '') +
-        `<circle cx="182" cy="92" r="21" fill="none" stroke="var(--muted)" stroke-width="1.6"/><path d="M164 103L10 171M200 103L350 171" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="4 4"/>` +
-        `<rect x="${P0}" y="${P1}" width="${LEBAR}" height="${SH * BRS}" rx="10" fill="var(--surface-2)"/>` + label(P0, 169, 'contoh 100 tempat duduk oksigen di hemoglobin', '', 'var(--muted)'); };
+        `<circle cx="182" cy="92" r="21" fill="none" stroke="var(--muted)" stroke-width="1.6"/><path d="M164 103L55 151M200 103L306 151" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="4 4"/>` +
+        `<rect x="${P0}" y="${P1}" width="${LEBAR}" height="${SH * BRS}" rx="10" fill="var(--surface-2)"/>` + label(P0, 169, '100 tempat duduk oksigen di hemoglobin', '', 'var(--muted)'); };
 
     const gelung = putaran(h => { t += h; lukis(); if(t > sampai) gelung.henti(); });
     const lari = () => { berlari = !berlari; tombol[0].textContent = berlari ? 'Berhenti berlari' : 'Berlari'; sampai = t + 6; gelung.mulai(); if(berlari && gT.v >= 25) catat('lari'); pesan(); };
