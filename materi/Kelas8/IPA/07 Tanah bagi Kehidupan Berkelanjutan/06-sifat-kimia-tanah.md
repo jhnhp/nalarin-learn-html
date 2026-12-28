@@ -40,7 +40,7 @@ misi: kuning | Beri kapur kebanyakan sampai daun muda jagungnya menguning
 
 ## Konsep dan contoh | Ada belum tentu bisa diambil
 
-Di tanah liat ber-pH 4,5, tinggi jagungnya hanya 10%. Fosfornya ada, tetapi [terkunci oleh besi dan aluminium](https://www.uvm.edu/extension/news/garden-health-and-soil-ph), dan aluminium yang larut meracuni akarnya. Setelah diberi 8 ton kapur, pH-nya 6,5 dan jagungnya tumbuh penuh.
+Di tanah liat ber-pH 4,5, jagungnya hanya mencapai 10% dari tinggi terbaiknya. Fosfornya ada, tetapi [terkunci oleh besi dan aluminium](https://www.uvm.edu/extension/news/garden-health-and-soil-ph), dan aluminium yang larut meracuni akarnya. Setelah diberi 8 ton kapur, pH-nya 6,5 dan jagungnya tumbuh penuh.
 
 :::definisi pH tanah
 **pH tanah** menunjukkan seberapa asam atau basa tanahnya. Di bawah 6,5 asam, 6,5–7,5 netral, dan di atas 7,5 basa. Unsur hara [paling mudah diambil di pH 6–7](https://ag.purdue.edu/department/hla/extension/extension-publications-library/ext-pubs/ho-240-w.html).
