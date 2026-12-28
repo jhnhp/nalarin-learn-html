@@ -21,7 +21,7 @@ Bab semester genap didahulukan karena dipakai mulai Januari. Cakupannya menurut 
 | ☑ | 3 | Matematika 3 Rasio dan Perbandingan | 10 | 83–122 |
 | ☑ | 3 | Matematika 4 Bentuk Aljabar | 10 | 123–158 |
 | ☑ | 4 | IPA 1 Hakikat Ilmu Sains dan Metode Ilmiah | 10 | 1–44 |
-| ☐ | 4 | IPA 2 Zat dan Perubahannya | 10 | 45–80 |
+| ☑ | 4 | IPA 2 Zat dan Perubahannya | 10 | 45–80 |
 | ☐ | 4 | IPA 3 Suhu, Kalor, dan Pemuaian | 8 | 81–110 |
 | ☐ | 4 | IPA 5 Karakteristik dan Klasifikasi Makhluk Hidup | 9 | 135–158 |
 
@@ -231,34 +231,35 @@ Lapisan Bumi, gempa, dan gunung api hampir tidak dibahas di buku resmi Kelas 7, 
 
 | # | Pelajaran | Asal | Pembuka atau alat |
 |---:|---|---|---|
-| 1 | Cara Kerja Sains | 1 | Cerita penemuan: Semmelweis dan cuci tangan, 1847 (cari sumbernya) |
+| 1 | Cara Kerja Sains | 1 | Tabung misteri. Ceritanya Semmelweis dan cuci tangan, 1847 |
 | 2 | Aman di Laboratorium | 2 | Satu meja lab, temukan yang berbahaya |
-| 3 | Besaran dan Satuan | 3 | Tangga satuan yang bisa dinaiki |
-| 4 | Mengukur Volume, Massa, dan Waktu | 4 | Simulasi lama `membaca-skala`; mata miring, hasil meleset |
-| 5 | Jangka Sorong dan Mikrometer | 4 | Simulasi `alat-ukur` dari Kelas 10 IPA bab 1 |
-| 6 | Percobaan yang Adil | 5 | Simulasi lama `uji-adil` |
-| 7 | Dari Data ke Grafik | 6 | Taruh titik, lalu tarik garisnya |
-| 8 | Menyimpulkan dengan Jujur | 7 | Kesimpulan mana yang melebihi datanya? |
-| 9 | Rangkuman | 8 | – |
+| 3 | Besaran dan Satuan | 3 | Merakit besaran turunan, tangga satuan |
+| 4 | Satuan Luas, Volume, dan Kecepatan | baru | Kubus satuan, dan mobil yang berjalan satu detik sungguhan |
+| 5 | Mengukur Volume, Massa, dan Waktu | 4 | Gelas ukur, neraca, dan mengukur waktu reaksimu |
+| 6 | Jangka Sorong dan Mikrometer | baru | Kedua alatnya bisa digeser dan dibaca |
+| 7 | Percobaan yang Adil | 5 | Merancang percobaan parasut mainan |
+| 8 | Dari Data ke Grafik | 6 | Taruh titik, lalu tarik garisnya |
+| 9 | Menyimpulkan dengan Jujur | 7 | Kesimpulan mana yang melebihi datanya? |
+| 10 | Rangkuman | 8 | – |
 
-Belum diajarkan: mengukur berulang lalu mengambil rata-ratanya (1:19, 3:17).
+Selesai 28 Desember 2026. Yang dulu belum diajarkan, mengukur berulang lalu mengambil rata-ratanya (1:19, 3:17), sekarang ada di pelajaran 5.
 
 ### IPA 2 · Zat dan Perubahannya
 
 | # | Pelajaran | Asal | Pembuka atau alat |
 |---:|---|---|---|
-| 1 | Tiga Wujud Zat | 1 | Simulasi lama `model-partikel` |
-| 2 | Perubahan Wujud | 2 | Dari mana datangnya air di luar gelas dingin? |
-| 3 | Titik Leleh dan Titik Didih | 3 | Es dipanaskan terus, tetapi suhunya berhenti naik |
-| 4 | Massa Jenis | 4 | Dua kotak sama besar, beratnya berbeda |
-| 5 | Terapung atau Tenggelam | 5 | Simulasi lama `massa-jenis` |
-| 6 | Perubahan Fisika dan Kimia | 6 | Bisa kembali atau tidak? Pilah kejadiannya |
-| 7 | Unsur, Senyawa, dan Campuran | 7 | Ditambah sifat intensif dan ekstensif |
-| 8 | Asam, Basa, dan Indikator | baru | Teteskan sari kol ungu, baca pH-nya |
-| 9 | Kromatografi | baru | Tinta hitam yang ternyata banyak warna. Simulasi `kromatografi` dari Kelas 8 IPA bab 6 |
+| 1 | Tiga Wujud Zat | 1 | Tiga suntikan yang ujungnya disumbat |
+| 2 | Perubahan Wujud | 2 | Botol dingin tertutup di atas timbangan: angkanya naik |
+| 3 | Titik Leleh dan Titik Didih | 3 | Panci berisi es yang apinya dibesarkan |
+| 4 | Massa Jenis | 4 | Emas asli dan tembaga yang disepuh. Ditambah sifat intensif dan ekstensif |
+| 5 | Terapung, Melayang, dan Tenggelam | 5 | Jeruk utuh dan jeruk yang dikupas |
+| 6 | Perubahan Fisika dan Kimia | 6 | Piring pecah dan roti gosong |
+| 7 | Unsur, Senyawa, dan Campuran | 7 | Natrium dan klorin. Ceritanya dua ribu tahun air dikira unsur |
+| 8 | Asam, Basa, dan Indikator | baru | Teh bunga telang yang ditetesi jeruk nipis |
+| 9 | Kromatografi | baru | Garis spidol hijau yang terpisah menjadi dua warna |
 | 10 | Rangkuman | 8 | – |
 
-**32 dari 80 soal bab ini belum pernah diajarkan**: 11 di `soal_paket_1.json`, 10 di `soal_paket_2.json`, dan 11 di `soal_paket_3.json`. Isinya kromatografi dan nilai Rf; asam, basa, pH, lakmus, indikator, antasida, dan hujan asam; serta sifat intensif dan ekstensif. Kromatografi dibahas di buku IPA Kelas 8, bab Pemisahan Campuran. Asam, basa, dan indikator tidak dibahas di buku Kelas 7, jadi pelajaran 8 butuh rujukan lain yang bersumber.
+Selesai 29 Desember 2026. Pelajaran 8 dan 9 ditambahkan karena asam, basa, indikator, dan kromatografi diminta 27 dari 80 soal, tetapi tidak dibahas di buku Kelas 7. Rujukannya ada di `bab.md`. Sifat intensif dan ekstensif masuk ke pelajaran 4.
 
 ### IPA 3 · Suhu, Kalor, dan Pemuaian
 
