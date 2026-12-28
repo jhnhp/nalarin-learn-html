@@ -16,7 +16,7 @@ Bab semester genap didahulukan karena dipakai mulai Januari. Cakupannya menurut 
 | ☑ | 2 | Matematika 6 Data dan Diagram | 9 | 185–akhir |
 | ☑ | 2 | IPA 6 Ekologi dan Pelestarian Lingkungan | 9 | 159–182 |
 | ☑ | 2 | IPA 7 Bumi dan Tata Surya | 10 | 183–akhir |
-| ☐ | 3 | Matematika 1 Bilangan Bulat | 12 | 1–34 |
+| ☑ | 3 | Matematika 1 Bilangan Bulat | 12 | 1–34 |
 | ☐ | 3 | Matematika 2 Bilangan Rasional | 10 | 35–82 |
 | ☐ | 3 | Matematika 3 Rasio dan Perbandingan | 9 | 83–122 |
 | ☐ | 3 | Matematika 4 Bentuk Aljabar | 9 | 123–158 |
