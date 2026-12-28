@@ -65,14 +65,14 @@ Jawaban: 200 gram, sebanyak satu gelas air
 
 ### Hati mengolah, paru-paru meniup
 
-Hati mengubah dua macam sisa menjadi zat yang bisa dibuang:
+Hati mengubah dua macam sisa menjadi zat yang bisa dibuang. Urea keluar bersama urine, dan zat warna empedu keluar bersama feses.
 
-| Asalnya | Diubah hati menjadi | Jalan keluarnya |
-|---|---|---|
-| protein yang dipecah | urea | lewat darah ke ginjal, lalu urine |
-| sel darah merah yang tua | zat warna empedu | bersama empedu ke usus, lalu feses |
+:::svg gambar/hati-olah.svg
+latar: gambar/hati-organ.webp
+Kantong empedu menampung empedu buatan hati sebelum dialirkan ke usus.
+:::
 
-Paru-paru membuang karbon dioksida dan uap air. Coba embuskan napas ke cermin, dan lihat embunnya.
+Paru-paru membuang karbon dioksida dan uap air. Coba embuskan napas ke cermin, lalu lihat embunnya.
 
 ## Di dunia nyata | Warna feses, lidah anjing
 

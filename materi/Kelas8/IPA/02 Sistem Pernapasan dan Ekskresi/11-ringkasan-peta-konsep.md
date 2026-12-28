@@ -75,7 +75,8 @@ Reabsorpsi: urine sekunder.
 Augmentasi: urine sejati.
 
 ### Air sehari
-urine = air yang masuk − air yang keluar lewat jalan lain
+urine = air yang masuk − air yang keluar lewat jalan lain.
+
 Banyak berkeringat: urine sedikit dan kuning tua.
 
 ### Keringat
