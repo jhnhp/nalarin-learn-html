@@ -53,7 +53,7 @@
   /* ---------- 3. kromatografi kertas ----------
      Rf ketiga pewarna adalah angka contoh. Air di bejana setinggi 1 cm dari ujung bawah kertas, dan pelarutnya selalu naik 8,0 cm dari garis awal. */
   buat('kroma', isi => {
-    const RF = {merah: .6, kuning: .8, biru: .3}, W = {merah: '#e02d3c', kuning: '#f0b400', biru: '#2b57d9'}, LAJUR = [['M', ['merah'], '#e02d3c'], ['K', ['kuning'], '#f0b400'], ['B', ['biru'], '#2b57d9'], ['S', ['biru', 'merah'], '#7a2fa0']], X = [43, 80, 117, 154], C = 18, YB = 244, TUTUP = 16;
+    const RF = {merah: .55, kuning: .85, biru: .35}, W = {merah: '#e02d3c', kuning: '#f0b400', biru: '#2b57d9'}, LAJUR = [['M', ['merah'], '#e02d3c'], ['K', ['kuning'], '#f0b400'], ['B', ['biru'], '#2b57d9'], ['S', ['biru', 'merah'], '#7a2fa0']], X = [43, 80, 117, 154], C = 18, YB = 244, TUTUP = 16;
     const s = bidang(isi, 296, 'Bejana kaca berisi kertas kromatografi dengan empat noda'), k = kendali(isi), GA = geser(k, 'Garis awal dari ujung kertas', [.5, 3, .5, .5], v => `${tulis(v, 1)} cm`, () => { if(fase !== 1) awal(); }), GP = geser(k, 'Penggaris dari garis awal', [0, 8, .1, 0], v => `${tulis(v, 1)} cm`, () => ukur()), [bJ, bU] = deret(isi, ['Celupkan kertas', () => jalan(), 1], ['Kertas baru', () => awal()]), tanya = el('<p style="margin:12px 0 0;font-weight:700">Sirup ungu (S) berisi pewarna apa saja?</p>'); isi.appendChild(tanya); const B = deret(isi, ['merah + kuning', () => jawab(0)], ['kuning + biru', () => jawab(1)], ['merah + biru', () => jawab(2)]), kata = kabar(isi);
     let fase = 0, u = 0, henti = () => {}, isiBenar = false; const terjadi = {tenggelam: false, pisah: false, rf: new Set()};
     const Y = v => YB - C * v, rendam = () => GA.v <= 1;

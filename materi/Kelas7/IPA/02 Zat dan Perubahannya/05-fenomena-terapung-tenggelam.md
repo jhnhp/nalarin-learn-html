@@ -29,7 +29,7 @@ meleset: Yang dikupas justru tenggelam. Kulit jeruk penuh kantong udara, jadi me
 
 Cobalah di rumah, atau baca percobaannya di [Double Helix](https://blog.doublehelix.csiro.au/orange-life-jacket), majalah sains Australia.
 
-## Simulasi | Tujuh benda, tiga cairan
+## Simulasi | Enam benda, tiga cairan
 
 :::alat kolam Kolam percobaan
 Pilih benda dan cairannya. Garam bisa ditambahkan ke airnya.

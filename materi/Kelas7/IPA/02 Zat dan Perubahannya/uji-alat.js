@@ -47,5 +47,5 @@ module.exports = {
     tombol('Encerkan'); tombol('Encerkan'); await tetap('sudah bercampur basa', 'encer'); tombol('Ulangi'); tombol('Encerkan'); await tetap('baru 10 kali', 'encer'); tombol('Encerkan'); await harap('100 kali', 'encer');`},
   'kromatografi': {kroma: `${TETAP}
     tombol('Celupkan'); await tunggu(4500); await harap('garis terendam', 'tenggelam'); await tetap('gagal terpisah', 'pisah'); tombol('Kertas baru'); geser(0, 1.5); tombol('Celupkan'); await tunggu(4500); await harap('terpisah', 'pisah');
-    geser(1, 3.5); await tetap('bukan di noda', 'rf'); geser(1, 4.8); await harap('noda merah diukur', 'rf'); tombol('kuning + biru'); await tetap('jawaban salah', 'isi'); tombol('merah + biru'); await harap('isi sirup', 'isi');`},
+    geser(1, 3.5); await tetap('bukan di noda', 'rf'); geser(1, 4.4); await harap('noda merah diukur', 'rf'); tombol('kuning + biru'); await tetap('jawaban salah', 'isi'); tombol('merah + biru'); await harap('isi sirup', 'isi');`},
 };
