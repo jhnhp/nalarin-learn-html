@@ -17,7 +17,7 @@ Bab semester genap didahulukan karena dipakai mulai Januari. Cakupannya menurut 
 | ☑ | 2 | IPA 6 Ekologi dan Pelestarian Lingkungan | 9 | 159–182 |
 | ☑ | 2 | IPA 7 Bumi dan Tata Surya | 10 | 183–akhir |
 | ☑ | 3 | Matematika 1 Bilangan Bulat | 12 | 1–34 |
-| ☐ | 3 | Matematika 2 Bilangan Rasional | 10 | 35–82 |
+| ☑ | 3 | Matematika 2 Bilangan Rasional | 10 | 35–82 |
 | ☐ | 3 | Matematika 3 Rasio dan Perbandingan | 9 | 83–122 |
 | ☐ | 3 | Matematika 4 Bentuk Aljabar | 9 | 123–158 |
 | ☐ | 4 | IPA 1 Hakikat Ilmu Sains dan Metode Ilmiah | 9 | 1–44 |
@@ -146,7 +146,7 @@ Belum diajarkan: bilangan yang bersisa sama saat dibagi beberapa angka (2:19), u
 | 9 | Pecahan dalam Cerita | 9 | Diskon beruntun, sisa dari sisa, kurs, dan dua keran |
 | 10 | Rangkuman | 10 | – |
 
-Belum diajarkan: kurs mata uang (1:19), sisa dari sisa (2:20), jumlah pecahan berantai (3:17), dan dua keran (3:18). Pelajaran lama nomor 6 dan 7 kosong.
+Selesai 28 Desember 2026. Yang dulu belum diajarkan sekarang ada: kurs mata uang (1:19) di pelajaran 8, jumlah pecahan berantai (3:17) di pelajaran 6, serta sisa dari sisa (2:20) dan dua keran (3:18) di pelajaran 9.
 
 ### Matematika 3 · Rasio dan Perbandingan
 
