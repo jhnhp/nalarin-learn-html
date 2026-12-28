@@ -100,6 +100,7 @@ PASANGAN = re.compile(r"(?:_\{|\\\{|[(\[])\s*-?\d+(?:\s*,\s*-?\d+)+\s*(?:\\\}|[)
 KIRI = re.compile(r"\\\[|\$\$|\\\(|\$")
 KANAN = {"\\[": "\\]", "$$": "$$", "\\(": "\\)", "$": "$"}
 LEWATI = {"type", "variant", "src", "youtube", "id"}
+LEWATI_DALAM = {"svg", "src", "ikon", "k"}  # gambar, ikon, dan kunci misi di dalam kotak gaya baru
 
 
 def teks(nilai) -> str:
@@ -107,7 +108,7 @@ def teks(nilai) -> str:
     if isinstance(nilai, str):
         return nilai
     if isinstance(nilai, dict):
-        return " ".join(teks(v) for v in nilai.values())
+        return " ".join(teks(v) for k, v in nilai.items() if k != "svg")
     if isinstance(nilai, list):
         return " ".join(teks(v) for v in nilai)
     return ""
@@ -124,7 +125,7 @@ def kata(nilai) -> int:
 def string_blok(blok: dict, jalur: str = ""):
     """(jalur field, string) untuk setiap string di blok yang ikut dirender."""
     for k, v in blok.items():
-        if k in LEWATI and not jalur:
+        if (k in LEWATI and not jalur) or k in LEWATI_DALAM:
             continue
         sub = f"{jalur}.{k}" if jalur else k
         if isinstance(v, str):
@@ -257,8 +258,24 @@ def batas_kunci(n: int) -> int:
     return max(math.ceil(n / 4), int(0.35 * n + 0.5))
 
 
+def materi_kotak(b: dict) -> list:
+    """Bagian kotak gaya baru yang dihitung sebagai materi: bukan soal, tebakan, atau hasil simulasi.
+    Sama dengan daftar di hitungMeta() di scripts/markdown.js."""
+    ambil = lambda daftar, *kunci: [[x.get(k) for k in kunci] for x in b.get(daftar) or []]
+    return {
+        "tanya": lambda: [b.get("html")],
+        "cerita": lambda: ambil("panel", "html"),
+        "lab": lambda: [b.get("html"), ambil("misi", "t")],
+        "alat": lambda: [b.get("caption"), ambil("misi", "t")],
+        "nyata": lambda: ambil("items", "judul", "html"),
+        "jebakan": lambda: ambil("items", "judul", "salah", "benar", "html"),
+        "sisi": lambda: ambil("items", "judul", "html"),
+        "svg": lambda: [b.get("caption")],
+    }.get(b.get("type"), lambda: [])()
+
+
 def kata_materi(pelajaran: dict) -> int:
-    total = 0
+    total = sum(kata(materi_kotak(b)) for b in pelajaran.get("blocks", []))
     for b in pelajaran.get("blocks", []):
         if b.get("type") not in ("text", "callout", "alur") or b.get("title") == "Konsep Esensial":
             continue
@@ -276,14 +293,19 @@ def hitung_meta(pelajaran: dict, versi: int = 1) -> tuple[str, int]:
     punya materi tetap "artikel", berapa pun banyak contoh dan ceknya."""
     bl = pelajaran.get("blocks", [])
     sims = sum(b.get("type") == "sim" for b in bl)
+    alat = sum(b.get("type") in ("lab", "alat") for b in bl)
+    tebak = [b for b in bl if b.get("type") == "tebak"]
+    tahap = [t for b in bl if b.get("type") == "bertahap" for t in b.get("tahap") or []]
     videos = sum(b.get("type") == "video" for b in bl)
     gambar = sum(b.get("type") == "image" for b in bl)
     contoh = [b for b in bl if b.get("type") == "example"]
     cek = [b for b in bl if b.get("type") == "check"]
     materi = sum(kata([b.get("html"), b.get("items"), b.get("cabang")]) for b in bl if b.get("type") in ("text", "callout", "cheatsheet", "alur"))
+    materi += sum(kata(materi_kotak(b)) for b in bl)
     latihan = sum(kata({k: v for k, v in b.items() if k not in ("type", "title")}) for b in contoh + cek)
+    latihan += kata([[b.get("question"), b.get("options")] for b in tebak]) + kata([[t.get("question"), t.get("steps")] for t in tahap])
     kuis = any(b.get("type") == "kuis" for b in bl)
-    if sims:
+    if sims or alat:
         jenis = "simulasi"
     elif videos:
         jenis = "video"
@@ -292,6 +314,7 @@ def hitung_meta(pelajaran: dict, versi: int = 1) -> tuple[str, int]:
     else:
         jenis = "artikel"
     menit = (materi + latihan) / 120 + 2 * sims + len(contoh) + 0.5 * len(cek) + 0.5 * gambar
+    menit += 2 * alat + len(tahap) + 0.5 * len(tebak)
     return jenis, min(20, max(2, int(menit + 0.5)))
 
 
@@ -340,6 +363,63 @@ def muat_kuis() -> dict[str, list[list[str]]]:
 
 # ---------- standar pelajaran baru (bab versi 2, ditulis di naskah .md) ----------
 KATA_MIN, KATA_MAKS, KARTU_MAKS = 100, 400, 4
+# pelajaran yang punya "pola:" (gaya halaman contoh) memakai batas di rencana/nalarin-learn.md bagian 6
+KATA_MAKS_POLA, PARAGRAF_MAKS, SIBUK_MIN, CEK_MIN = 650, 50, 3, 2
+DICOBA = {"sim", "lab", "alat", "tebak", "bertahap"}
+DILIHAT = DICOBA | {"image", "svg", "cerita", "sisi", "alur"}
+PARAGRAF = re.compile(r"<p\b[^>]*>(.*?)</p>|<(ul|ol|table|h[1-6]|blockquote)\b|\\\[|\$\$", re.S | re.I)
+
+
+def paragraf_terpanjang(blok: list[dict]) -> tuple[int, str]:
+    """Kata terbanyak dalam paragraf yang berurutan tanpa diselingi gambar, alat, kotak, daftar, atau rumus."""
+    paling, awal, jalan, mulai = 0, "", 0, ""
+    for b in blok:
+        if b.get("type") == "bagian":
+            continue
+        if b.get("type") != "text":
+            jalan = 0
+            continue
+        for m in PARAGRAF.finditer(b.get("html", "")):
+            if m.group(1) is None:
+                jalan = 0
+                continue
+            mulai = mulai if jalan else polos(m.group(1))[:40]
+            jalan += kata(m.group(1))
+            if jalan > paling:
+                paling, awal = jalan, mulai
+    return paling, awal
+
+
+def soal_di(b: dict) -> list[tuple[str, str]]:
+    """(jenis, soal) yang tidak boleh sama dengan soal kuis."""
+    if b.get("type") in ("example", "check", "tebak"):
+        return [({"example": "contoh", "check": "cek", "tebak": "tebakan"}[b["type"]], b.get("question", ""))]
+    if b.get("type") == "bertahap":
+        return [("contoh bertahap", t.get("question", "")) for t in b.get("tahap") or []]
+    return []
+
+
+def periksa_pola(p: dict, bl: list[dict], jenis: Counter) -> list[str]:
+    out = []
+    n = kata_materi(p)
+    if not KATA_MIN <= n <= KATA_MAKS_POLA:
+        out.append(f"{n} kata materi, seharusnya {KATA_MIN}–{KATA_MAKS_POLA}")
+    n, awal = paragraf_terpanjang(bl)
+    if n > PARAGRAF_MAKS:
+        out.append(f'{n} kata paragraf berturut-turut mulai "{awal}…", paling banyak {PARAGRAF_MAKS}')
+    dilihat, dicoba = sum(jenis[t] for t in DILIHAT), sum(jenis[t] for t in DICOBA)
+    if dilihat < SIBUK_MIN:
+        out.append(f"{dilihat} gambar, alat, atau latihan, paling sedikit {SIBUK_MIN}")
+    if not dicoba:
+        out.append("belum ada yang bisa dicoba siswa (alat, simulasi, tebakan, atau contoh bertahap)")
+    if jenis["check"] < CEK_MIN:
+        out.append(f"{jenis['check']} cek pemahaman, paling sedikit {CEK_MIN}")
+    if not (jenis["example"] or jenis["bertahap"]) and any(b.get("type") == "callout" and b.get("variant") == "rumus" for b in bl):
+        out.append("ada rumus, tetapi belum ada contoh berlangkah")
+    for b in bl:
+        if b.get("type") == "lab" and not b.get("misi"):
+            out.append(f"simulasi {b.get('nama')} belum punya misi")
+    return out
 SUPER = {**dict(zip("⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺⁽⁾", "0123456789−+()")), "ⁿ": "n", "ˣ": "x"}
 
 
@@ -385,11 +465,11 @@ def periksa_standar(bab: str, data: dict, kuis_bab: dict) -> list[str]:
                 out.append(f"{lok}: soal nomor {salah} tidak ada di paket ke-{i + 1}")
             terpakai[i].update(nomor)
         for b in bl:
-            if b.get("type") in ("example", "check"):
+            for apa, soal in soal_di(b):
                 for i, semua in enumerate(paket, start=1):
                     for n, q in enumerate(semua, start=1):
-                        if soal_sama(b.get("question", ""), q):
-                            out.append(f"{lok}: {'contoh' if b['type'] == 'example' else 'cek'} \"{polos(b.get('question'))[:50]}\" sama dengan soal kuis nomor {n} paket ke-{i}")
+                        if soal_sama(soal, q):
+                            out.append(f"{lok}: {apa} \"{polos(soal)[:50]}\" sama dengan soal kuis nomor {n} paket ke-{i}")
             if b.get("type") == "callout" and b.get("variant") == "sejarah" and "<a " not in b.get("html", ""):
                 out.append(f"{lok}: kartu sejarah butuh tautan sumber")
         if len(kartu) > KARTU_MAKS:
@@ -397,6 +477,9 @@ def periksa_standar(bab: str, data: dict, kuis_bab: dict) -> list[str]:
         if len({b.get("variant") for b in kartu} & set(FRAME)) > 2:
             out.append(f"{lok}: paling banyak dua jenis kartu dari konteks, sejarah, definisi, dan rumus")
         if jenis["cheatsheet"] or jenis["kuis"]:  # pelajaran rangkuman
+            continue
+        if p.get("pola"):
+            out.extend(f"{lok}: {pesan}" for pesan in periksa_pola(p, bl, jenis))
             continue
         n = kata_materi(p)
         if not KATA_MIN <= n <= KATA_MAKS:
@@ -407,6 +490,9 @@ def periksa_standar(bab: str, data: dict, kuis_bab: dict) -> list[str]:
             out.append(f"{lok}: belum punya cek pemahaman")
         if not jenis["example"] and any(b.get("variant") == "rumus" for b in kartu):
             out.append(f"{lok}: ada rumus, tetapi belum ada contoh berlangkah")
+    cerita = [p.get("id") for p in data.get("lessons", []) for b in p.get("blocks", []) if b.get("type") == "cerita"]
+    if len(cerita) > 1 and not bahasa:
+        out.append(f"{bab}: cerita penemuan ada di {', '.join(cerita)}; cukup satu per bab")
     if data.get("status") == "lengkap":
         for i, semua in enumerate(paket):
             kurang = sorted(set(range(1, len(semua) + 1)) - terpakai[i])
@@ -450,7 +536,7 @@ def kumpulkan(wajib_katex: bool = False):
             lok_p = f"{bab} › {pid}"
             if kata_materi(p) < TIPIS:
                 temuan["tipis"].append(lok_p)
-            if not any(b.get("type") in ("example", "check", "kuis") for b in bl):
+            if not any(b.get("type") in ("example", "check", "kuis", "bertahap") for b in bl):
                 temuan["tanpa_latihan"].append(lok_p)
             if len({b.get("variant") for b in bl if b.get("type") == "callout"} & set(FRAME)) >= 3:
                 temuan["tumpukan_card"].append(lok_p)

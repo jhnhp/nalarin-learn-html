@@ -7,8 +7,12 @@
     {
       "id": "titik-acuan-jarak-perpindahan",
       "title": "Titik Acuan, Jarak, dan Perpindahan",
-      "kind": "artikel",
-      "duration": "7 menit",
+      "kind": "simulasi",
+      "duration": "11 menit",
+      "ringkas": "Seberapa jauh kamu berjalan dan seberapa jauh kamu berpindah bisa sangat berbeda. Coba sendiri di peta berpetak.",
+      "pola": "sains",
+      "sampul": "gambar/kereta-peron.webp",
+      "skrip": "gerak",
       "soal": [
         [
           8
@@ -16,27 +20,104 @@
       ],
       "blocks": [
         {
-          "type": "text",
-          "html": "<p>Kamu duduk di kereta yang sedang melaju. Penumpang di sebelahmu bilang kamu diam. Orang di peron bilang kamu bergerak cepat. Siapa yang benar?</p>\n<p>Dua-duanya benar, karena <b>titik acuan</b> mereka berbeda. Titik acuan adalah benda atau tempat yang dijadikan patokan untuk menentukan posisi. Sebuah benda bergerak kalau posisinya berubah terhadap titik acuan itu. Terhadap kursi kereta posisimu tetap, sedangkan terhadap peron posisimu terus berubah.</p>\n<p>Jadi, gerak itu <i>relatif</i>. Sebutkan dulu titik acuannya, baru katakan bergerak atau diam.</p>"
-        },
-        {
-          "type": "h",
-          "text": "Jarak dan perpindahan"
-        },
-        {
-          "type": "text",
-          "html": "<p>Ada dua cara mengukur seberapa jauh benda berpindah tempat.</p>\n<ul><li><b>Jarak</b> adalah panjang seluruh lintasan yang dilalui.</li><li><b>Perpindahan</b> adalah garis lurus dari posisi awal ke posisi akhir, lengkap dengan arahnya.</li></ul>"
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Kamu diam atau bergerak?"
         },
         {
           "type": "image",
-          "src": "gambar/jarak-perpindahan.svg",
-          "alt": "Peta berpetak: dari rumah 120 m ke timur, lalu 50 m ke utara sampai di sekolah; garis lurus dari rumah ke sekolah panjangnya 130 m",
-          "caption": "Satu petak mewakili 10&nbsp;m. Lewat jalan jaraknya 170&nbsp;m, padahal perpindahannya cuma 130&nbsp;m.",
-          "width": 520
+          "src": "gambar/kereta-peron.webp",
+          "alt": "Kereta melaju di samping peron; dua penumpang duduk di dalam dan seorang lagi berdiri di peron",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
         },
         {
           "type": "text",
-          "html": "<p>Jarak menghitung semua yang dilalui, sedangkan perpindahan hanya melihat awal dan akhirnya. Karena itu, kalau kamu kembali ke tempat semula, perpindahanmu nol, sejauh apa pun kamu berjalan.</p>"
+          "html": "<p>Kamu duduk di kereta yang sedang melaju. Penumpang di sebelahmu bilang kamu diam. Orang di peron bilang kamu bergerak cepat.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Siapa yang benar?</p>"
+        },
+        {
+          "type": "text",
+          "html": "<p>Dua-duanya benar, karena patokannya berbeda. Terhadap kursi kereta posisimu tetap, sedangkan terhadap peron posisimu terus berubah.</p>"
+        },
+        {
+          "type": "callout",
+          "variant": "definisi",
+          "title": "Titik acuan",
+          "html": "<p>Benda atau tempat yang dijadikan patokan untuk menentukan posisi. Benda dikatakan bergerak kalau posisinya berubah terhadap titik acuan itu, jadi gerak bersifat <i>relatif</i>.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Dua cara mengukur \"seberapa jauh\""
+        },
+        {
+          "type": "tebak",
+          "id": "lebih-jauh",
+          "question": "<p><b>Jarak</b> dihitung sepanjang jalan yang kamu lalui. <b>Perpindahan</b> diukur lurus dari tempat awal ke tempat akhir. Mungkinkah perpindahan lebih besar daripada jarak?</p>",
+          "options": [
+            "Ya, kalau jalannya berbelok-belok",
+            "Ya, kalau jalannya lurus",
+            "Tidak pernah"
+          ],
+          "benar": 2,
+          "terbukti": "Garis lurus adalah lintasan terpendek. Paling besar, perpindahan hanya bisa sama dengan jarak.",
+          "meleset": "Garis lurus adalah lintasan terpendek. Kalau jalannya lurus keduanya sama besar, dan kalau berbelok jaraknya yang lebih besar."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Melangkah di peta",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "jejak",
+          "title": "Satu petak 10 m",
+          "caption": "<p>Garis biru adalah jalan yang kamu lalui. Panah jingga adalah perpindahanmu.</p>",
+          "misi": [
+            {
+              "k": "lurus",
+              "t": "Berjalan paling sedikit 30&nbsp;m dengan jarak dan perpindahan sama besar"
+            },
+            {
+              "k": "lima",
+              "t": "Buat jaraknya 70&nbsp;m, tetapi perpindahannya 50&nbsp;m"
+            },
+            {
+              "k": "pulang",
+              "t": "Berjalan paling sedikit 80&nbsp;m, lalu buat perpindahanmu nol"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Jarak dan perpindahan"
+        },
+        {
+          "type": "text",
+          "html": "<ul><li><b>Jarak</b> adalah panjang seluruh lintasan yang dilalui.</li><li><b>Perpindahan</b> adalah garis lurus dari posisi awal ke posisi akhir, lengkap dengan arahnya.</li></ul>"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 252\" role=\"img\" aria-label=\"Peta berpetak: dari rumah 120 m ke timur, lalu 50 m ke utara sampai di sekolah; garis lurus dari rumah ke sekolah panjangnya 130 m\"><style>.g-jarak-perpindahan text{font-size:13px;fill:var(--ink);paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round}.g-jarak-perpindahan .b{font-weight:700}.g-jarak-perpindahan .m{fill:var(--muted)}.g-jarak-perpindahan .k{font-size:12px}.g-jarak-perpindahan .tepi{fill:var(--surface);stroke:var(--surface);stroke-linejoin:round}</style><g class=\"g-jarak-perpindahan\">\n<line x1=\"30\" y1=\"44\" x2=\"30\" y2=\"204\" stroke=\"var(--line)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"50\" y1=\"44\" x2=\"50\" y2=\"204\" stroke=\"var(--line)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"70\" y1=\"44\" x2=\"70\" y2=\"204\" stroke=\"var(--line)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"90\" y1=\"44\" x2=\"90\" y2=\"204\" stroke=\"var(--line)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"110\" y1=\"44\" x2=\"110\" y2=\"204\" stroke=\"var(--line)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"130\" y1=\"44\" x2=\"130\" y2=\"204\" stroke=\"var(--line)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"150\" y1=\"44\" x2=\"150\" y2=\"204\" stroke=\"var(--line)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"170\" y1=\"44\" x2=\"170\" y2=\"204\" stroke=\"var(--line)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"190\" y1=\"44\" x2=\"190\" y2=\"204\" stroke=\"var(--line)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"210\" y1=\"44\" x2=\"210\" y2=\"204\" stroke=\"var(--line)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"230\" y1=\"44\" x2=\"230\" y2=\"204\" stroke=\"var(--line)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"250\" y1=\"44\" x2=\"250\" y2=\"204\" stroke=\"var(--line)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"270\" y1=\"44\" x2=\"270\" y2=\"204\" stroke=\"var(--line)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"290\" y1=\"44\" x2=\"290\" y2=\"204\" stroke=\"var(--line)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"310\" y1=\"44\" x2=\"310\" y2=\"204\" stroke=\"var(--line)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"330\" y1=\"44\" x2=\"330\" y2=\"204\" stroke=\"var(--line)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"30\" y1=\"44\" x2=\"330\" y2=\"44\" stroke=\"var(--line)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"30\" y1=\"64\" x2=\"330\" y2=\"64\" stroke=\"var(--line)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"30\" y1=\"84\" x2=\"330\" y2=\"84\" stroke=\"var(--line)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"30\" y1=\"104\" x2=\"330\" y2=\"104\" stroke=\"var(--line)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"30\" y1=\"124\" x2=\"330\" y2=\"124\" stroke=\"var(--line)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"30\" y1=\"144\" x2=\"330\" y2=\"144\" stroke=\"var(--line)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"30\" y1=\"164\" x2=\"330\" y2=\"164\" stroke=\"var(--line)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"30\" y1=\"184\" x2=\"330\" y2=\"184\" stroke=\"var(--line)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"30\" y1=\"204\" x2=\"330\" y2=\"204\" stroke=\"var(--line)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<path d=\"M50 184H290V100\" fill=\"none\" stroke=\"var(--w-d)\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>\n<path class=\"tepi\" d=\"M290 120L290.0 98.4M290 88L298.1 101.0L281.9 101.0Z\" stroke-width=\"9\"/>\n<path d=\"M290 120L290.0 98.4\" stroke=\"var(--w-d)\" stroke-width=\"5\"/><path d=\"M290 88L298.1 101.0L281.9 101.0Z\" fill=\"var(--w-d)\"/>\n<path class=\"tepi\" d=\"M50 184L274.4 90.5M284 86.5L275.1 98.9L268.9 84.1Z\" stroke-width=\"9\"/>\n<path d=\"M50 184L274.4 90.5\" stroke=\"var(--w-j)\" stroke-width=\"5\"/><path d=\"M284 86.5L275.1 98.9L268.9 84.1Z\" fill=\"var(--w-j)\"/>\n<text x=\"50\" y=\"220\" text-anchor=\"middle\" class=\"b\">Rumah</text>\n<text x=\"256\" y=\"62\" text-anchor=\"end\" class=\"b\">Sekolah</text>\n<text x=\"180\" y=\"202\" text-anchor=\"middle\" style=\"fill:var(--w-d)\">120 m ke timur</text>\n<text x=\"326\" y=\"128\" text-anchor=\"middle\" style=\"fill:var(--w-d)\">50 m</text>\n<text x=\"326\" y=\"144\" text-anchor=\"middle\" style=\"fill:var(--w-d)\">ke utara</text>\n<text x=\"140\" y=\"118\" text-anchor=\"middle\" class=\"b\" style=\"fill:var(--ink)\">130 m</text>\n<line x1=\"40\" y1=\"240\" x2=\"62\" y2=\"240\" stroke=\"var(--w-d)\" stroke-width=\"5\" stroke-linecap=\"round\"/>\n<text x=\"70\" y=\"245\" text-anchor=\"start\">Jarak: 170 m</text>\n<line x1=\"186\" y1=\"240\" x2=\"208\" y2=\"240\" stroke=\"var(--w-j)\" stroke-width=\"5\" stroke-linecap=\"round\"/>\n<text x=\"216\" y=\"245\" text-anchor=\"start\">Perpindahan: 130 m</text>\n</g></svg>",
+          "src": "gambar/jarak-perpindahan.webp",
+          "ukuran": [
+            2160,
+            1512
+          ],
+          "caption": "Satu petak mewakili 10&nbsp;m. Lewat jalan jaraknya 170&nbsp;m, padahal perpindahannya cuma 130&nbsp;m."
         },
         {
           "type": "callout",
@@ -66,6 +147,33 @@
           "answer": "Jarak 140&nbsp;m, perpindahan 100&nbsp;m."
         },
         {
+          "type": "bagian",
+          "nama": "Di dunia nyata",
+          "ikon": "globe",
+          "judul": "Dipakai setiap hari"
+        },
+        {
+          "type": "nyata",
+          "items": [
+            {
+              "judul": "Odometer sepeda motor",
+              "ikon": "spidometer",
+              "html": "<p>Angka kilometer di bawah spidometer mencatat jarak. Angkanya terus bertambah, walaupun motornya pulang lagi ke rumah.</p>"
+            },
+            {
+              "judul": "Aplikasi peta",
+              "ikon": "globe",
+              "html": "<p>Rute di aplikasi peta mengikuti belokan jalan, jadi yang tertulis jarak. Garis lurus antara dua titik menunjukkan besar perpindahannya.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
           "type": "check",
           "question": "<p>Sari duduk di dalam bus yang melaju melewati sebuah halte. Terhadap benda mana Sari dikatakan diam?</p>",
           "options": {
@@ -90,14 +198,31 @@
           "answer": "C",
           "hint": "Bandingkan posisi awal dan posisi akhirnya.",
           "explanation": "Lintasannya \\(25 + 25 = 50\\) m. Posisi akhirnya sama dengan posisi awal, yaitu ujung A, jadi perpindahannya 0&nbsp;m."
+        },
+        {
+          "type": "check",
+          "question": "<p>Kamu berjalan 8 langkah ke timur, lalu 3 langkah ke barat. Perpindahanmu adalah&nbsp;…</p>",
+          "options": {
+            "A": "11 langkah ke timur",
+            "B": "5 langkah ke barat",
+            "C": "3 langkah ke barat",
+            "D": "5 langkah ke timur"
+          },
+          "answer": "D",
+          "hint": "Bayangkan garis lurus dari tempat awal ke tempat akhirmu.",
+          "explanation": "Setelah kembali 3 langkah, kamu berada \\(8 - 3 = 5\\) langkah di timur tempat awal. Angka 11 adalah jaraknya, bukan perpindahannya."
         }
       ]
     },
     {
       "id": "kelajuan-kecepatan",
       "title": "Kelajuan dan Kecepatan",
-      "kind": "artikel",
-      "duration": "8 menit",
+      "kind": "simulasi",
+      "duration": "11 menit",
+      "ringkas": "Rambu memakai km/jam, soal IPA memakai m/s. Putar spidometernya dan lihat berapa meter yang lewat dalam satu detik.",
+      "pola": "sains",
+      "sampul": "gambar/motor-rambu.webp",
+      "skrip": "gerak",
       "soal": [
         [
           2,
@@ -108,8 +233,84 @@
       ],
       "blocks": [
         {
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Angka di spidometer belum lengkap"
+        },
+        {
+          "type": "image",
+          "src": "gambar/motor-rambu.webp",
+          "alt": "Pengendara motor melewati rambu batas kelajuan 50 di jalan kota",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
+        },
+        {
           "type": "text",
-          "html": "<p>Jarum speedometer motor menunjuk angka 40&nbsp;km/jam. Kamu jadi tahu seberapa cepat motor itu, tetapi belum tahu ke mana perginya. Dalam IPA, dua hal ini dibedakan.</p>\n<ul><li><b>Kelajuan</b> adalah jarak yang ditempuh setiap satuan waktu. Cukup nilai dan satuannya: 40&nbsp;km/jam. Besaran seperti ini disebut <i>besaran skalar</i>.</li><li><b>Kecepatan</b> adalah perpindahan setiap satuan waktu, jadi arahnya ikut disebut: 40&nbsp;km/jam ke utara. Besaran yang punya nilai dan arah disebut <i>besaran vektor</i>.</li></ul>"
+          "html": "<p>Jarum spidometer motor menunjuk 40&nbsp;km/jam. Kamu jadi tahu seberapa cepat motor itu, tetapi belum tahu ke mana perginya.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Apa yang kurang, dan berapa meter motor itu maju setiap detik?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Mana yang lebih cepat?"
+        },
+        {
+          "type": "tebak",
+          "id": "satuan-laju",
+          "question": "<p>Motor A melaju 9&nbsp;m/s. Motor B melaju 30&nbsp;km/jam. Mana yang lebih cepat?</p>",
+          "options": [
+            "Motor B, karena 30 lebih besar dari 9",
+            "Motor A",
+            "Sama cepat"
+          ],
+          "benar": 1,
+          "terbukti": "9&nbsp;m/s sama dengan 32,4&nbsp;km/jam, sedikit lebih cepat dari 30&nbsp;km/jam.",
+          "meleset": "Satuannya berbeda, jadi angkanya belum bisa dibandingkan. 9&nbsp;m/s sama dengan 32,4&nbsp;km/jam."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Satu detik di jalan",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "spidometer",
+          "title": "Spidometer dan jarak dalam satu detik",
+          "caption": "<p>Batas kelajuan di jalan perkotaan 50&nbsp;km/jam dan di permukiman 30&nbsp;km/jam (<a href=\"https://indonesiabaik.id/infografis/berapa-batas-kecepatan-berkendara-di-jalan\">Permenhub 111/2015</a>).</p>",
+          "misi": [
+            {
+              "k": "kampung",
+              "t": "Cari m/s bulat terbesar yang tidak melewati batas di permukiman"
+            },
+            {
+              "k": "kota",
+              "t": "Cari m/s bulat terbesar yang tidak melewati batas di perkotaan"
+            },
+            {
+              "k": "tukar",
+              "t": "Cari berapa m/s yang sama dengan 54&nbsp;km/jam"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Kelajuan dan kecepatan"
+        },
+        {
+          "type": "text",
+          "html": "<ul><li><b>Kelajuan</b> adalah jarak yang ditempuh setiap satuan waktu, misalnya 40&nbsp;km/jam. Cukup nilai dan satuannya, jadi termasuk <i>besaran skalar</i>.</li><li><b>Kecepatan</b> adalah perpindahan setiap satuan waktu, misalnya 40&nbsp;km/jam ke utara. Arahnya ikut disebut, jadi termasuk <i>besaran vektor</i>.</li></ul>"
         },
         {
           "type": "callout",
@@ -119,22 +320,22 @@
         },
         {
           "type": "h",
-          "text": "Satuan m/s dan km/jam"
+          "level": 3,
+          "text": "Mengubah satuan"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 236\" role=\"img\" aria-label=\"Lima batang: dalam satu detik orang berjalan menempuh 1,4 m, sepeda 5 m, sepeda motor 15 m, mobil di jalan tol 25 m, dan kereta cepat Whoosh 97 m\"><style>.g-satu-detik text{font-size:13px;fill:var(--ink);paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round}.g-satu-detik .b{font-weight:700}.g-satu-detik .m{fill:var(--muted)}.g-satu-detik .k{font-size:12px}.g-satu-detik .tepi{fill:var(--surface);stroke:var(--surface);stroke-linejoin:round}</style><g class=\"g-satu-detik\">\n<text x=\"76\" y=\"26\"><tspan font-weight=\"700\">Jalan kaki</tspan>, 5 km/jam</text>\n<rect x=\"76\" y=\"34\" width=\"3.2\" height=\"14\" rx=\"1.6\" fill=\"var(--w-d)\"/>\n<text x=\"85.2\" y=\"46\" class=\"b\">1,4 m</text>\n<text x=\"76\" y=\"70\"><tspan font-weight=\"700\">Sepeda</tspan>, 18 km/jam</text>\n<rect x=\"76\" y=\"78\" width=\"11.3\" height=\"14\" rx=\"4.0\" fill=\"var(--w-d)\"/>\n<text x=\"93.3\" y=\"90\" class=\"b\">5 m</text>\n<text x=\"76\" y=\"114\"><tspan font-weight=\"700\">Sepeda motor</tspan>, 54 km/jam</text>\n<rect x=\"76\" y=\"122\" width=\"34.0\" height=\"14\" rx=\"4.0\" fill=\"var(--w-d)\"/>\n<text x=\"116.0\" y=\"134\" class=\"b\">15 m</text>\n<text x=\"76\" y=\"158\"><tspan font-weight=\"700\">Mobil di jalan tol</tspan>, 90 km/jam</text>\n<rect x=\"76\" y=\"166\" width=\"56.7\" height=\"14\" rx=\"4.0\" fill=\"var(--w-d)\"/>\n<text x=\"138.7\" y=\"178\" class=\"b\">25 m</text>\n<text x=\"76\" y=\"202\"><tspan font-weight=\"700\">Kereta cepat Whoosh</tspan>, 350 km/jam</text>\n<rect x=\"76\" y=\"210\" width=\"220.0\" height=\"14\" rx=\"4.0\" fill=\"var(--w-d)\"/>\n<text x=\"302.0\" y=\"222\" class=\"b\">97 m</text>\n</g></svg>",
+          "src": "gambar/satu-detik.webp",
+          "ukuran": [
+            2160,
+            1416
+          ],
+          "caption": "Jarak yang ditempuh dalam satu detik. Kendaraannya tidak seskala dengan batangnya."
         },
         {
           "type": "text",
-          "html": "<p>Kelajuan 5&nbsp;m/s berarti benda menempuh 5 meter setiap detik.</p>"
-        },
-        {
-          "type": "image",
-          "src": "gambar/satu-detik.svg",
-          "alt": "Lima batang: dalam satu detik orang berjalan menempuh 1,4 m, sepeda 5 m, sepeda motor 15 m, mobil di jalan tol 25 m, dan kereta cepat Whoosh 97 m",
-          "caption": "Jarak yang ditempuh dalam satu detik.",
-          "width": 520
-        },
-        {
-          "type": "text",
-          "html": "<p>Untuk mengubah km/jam menjadi m/s, ganti 1&nbsp;km dengan 1.000&nbsp;m dan 1 jam dengan 3.600&nbsp;s:</p>\n\\[90 \\text{ km/jam} = \\frac{90 \\times 1.000 \\text{ m}}{3.600 \\text{ s}} = 25 \\text{ m/s}\\]\n<p>Cara singkatnya, bagi dengan 3,6. Dari m/s ke km/jam, kalikan dengan 3,6.</p>"
+          "html": "<p>Ganti 1&nbsp;km dengan 1.000&nbsp;m dan 1 jam dengan 3.600&nbsp;s:</p>\n\\[90 \\text{ km/jam} = \\frac{90 \\times 1.000 \\text{ m}}{3.600 \\text{ s}} = 25 \\text{ m/s}\\]\n<p>Cara singkatnya, bagi dengan 3,6. Dari m/s ke km/jam, kalikan dengan 3,6.</p>"
         },
         {
           "type": "callout",
@@ -167,7 +368,13 @@
           "type": "callout",
           "variant": "info",
           "title": "Catatan buku",
-          "html": "<ul><li>Halaman 118 menyebut kelajuan tetap sebagai \"laju sesaat\". Keduanya berbeda. Kelajuan sesaat adalah kelajuan pada satu saat, seperti angka di speedometer, dan nilainya bisa berubah-ubah.</li><li>Halaman 120 menyebut \\(\\Delta x\\) sebagai \"selisih jarak yang ditempuh\". Untuk kecepatan, \\(\\Delta x\\) adalah perpindahan: posisi akhir dikurangi posisi awal.</li></ul>"
+          "html": "<ul><li>Halaman 118 menyebut kelajuan tetap sebagai \"laju sesaat\". Keduanya berbeda. Kelajuan sesaat adalah kelajuan pada satu saat, seperti angka di spidometer, dan nilainya bisa berubah-ubah.</li><li>Halaman 120 menyebut \\(\\Delta x\\) sebagai \"selisih jarak yang ditempuh\". Untuk kecepatan, \\(\\Delta x\\) adalah perpindahan: posisi akhir dikurangi posisi awal.</li></ul>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
@@ -213,8 +420,12 @@
     {
       "id": "gerak-lurus-beraturan",
       "title": "Gerak Lurus Beraturan dan Grafiknya",
-      "kind": "artikel",
-      "duration": "6 menit",
+      "kind": "simulasi",
+      "duration": "10 menit",
+      "ringkas": "Satu garis di grafik bisa menceritakan seluruh perjalanan. Atur gerakmu sampai garisnya berimpit dengan contoh.",
+      "pola": "sains",
+      "sampul": "gambar/jalan-taman.webp",
+      "skrip": "gerak",
       "soal": [
         [
           17
@@ -222,15 +433,96 @@
       ],
       "blocks": [
         {
-          "type": "text",
-          "html": "<p>Benda yang bergerak di lintasan lurus dengan kecepatan tetap disebut melakukan <b>gerak lurus beraturan</b> (GLB). Cirinya mudah dikenali: dalam selang waktu yang sama, jarak yang ditempuh selalu sama.</p>"
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Perjalanan yang digambar dengan satu garis"
         },
         {
           "type": "image",
-          "src": "gambar/grafik-glb.svg",
-          "alt": "Jejak mobil setiap detik berjarak 4 m; grafik jarak terhadap waktu berupa garis lurus miring dan grafik kelajuan terhadap waktu berupa garis mendatar di 4 m/s",
-          "caption": "Mobil ini maju 4&nbsp;m setiap detik. Grafik jaraknya naik lurus, grafik kelajuannya mendatar.",
-          "width": 520
+          "src": "gambar/jalan-taman.webp",
+          "alt": "Seseorang berjalan di jalan taman yang lurus menuju sebuah bangku",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Seseorang berjalan di jalan lurus. Sebuah garis mencatat jaraknya dari detik ke detik. Garis itu naik dulu, lalu mendatar.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Apa yang sedang dilakukan orang itu saat garisnya mendatar?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Naik, lalu mendatar"
+        },
+        {
+          "type": "tebak",
+          "id": "garis-datar",
+          "question": "<p>Grafik jarak terhadap waktunya naik lurus, lalu mendatar. Cerita mana yang cocok?</p>",
+          "options": [
+            "Ia mendaki bukit, lalu berjalan di tempat datar",
+            "Ia berjalan, lalu berhenti",
+            "Ia berjalan cepat, lalu berjalan pelan"
+          ],
+          "benar": 1,
+          "terbukti": "Garis mendatar berarti jaraknya tidak bertambah walaupun waktu terus berjalan.",
+          "meleset": "Grafik ini mencatat jarak, bukan bentuk jalannya. Garis mendatar berarti jaraknya tidak bertambah, jadi orangnya berhenti."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Tiru grafiknya dengan gerakmu",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "tiru-grafik",
+          "title": "Atur kelajuan setiap 4 detik",
+          "caption": "<p>Kalau garisnya sudah berimpit, tekan Jalankan dan lihat titik jejaknya setiap detik.</p>",
+          "misi": [
+            {
+              "k": "satu",
+              "t": "Tiru Grafik 1, lalu jalankan"
+            },
+            {
+              "k": "dua",
+              "t": "Tiru Grafik 2, lalu jalankan"
+            },
+            {
+              "k": "tiga",
+              "t": "Tiru Grafik 3, lalu jalankan"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Kecepatan tetap, garisnya lurus"
+        },
+        {
+          "type": "callout",
+          "variant": "definisi",
+          "title": "Gerak lurus beraturan (GLB)",
+          "html": "<p>Gerak di lintasan lurus dengan kecepatan tetap. Dalam selang waktu yang sama, jarak yang ditempuh selalu sama.</p>"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 290\" role=\"img\" aria-label=\"Jejak mobil setiap detik berjarak 4 m; grafik jarak terhadap waktu berupa garis lurus miring dan grafik kelajuan terhadap waktu berupa garis mendatar di 4 m/s\"><style>.g-grafik-glb text{font-size:13px;fill:var(--ink);paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round}.g-grafik-glb .b{font-weight:700}.g-grafik-glb .m{fill:var(--muted)}.g-grafik-glb .k{font-size:12px}.g-grafik-glb .tepi{fill:var(--surface);stroke:var(--surface);stroke-linejoin:round}</style><g class=\"g-grafik-glb\">\n<text x=\"14\" y=\"18\" text-anchor=\"start\" class=\"b\">Posisi tiap detik</text>\n<text x=\"30\" y=\"83\" text-anchor=\"middle\" class=\"k\">0 m</text>\n<text x=\"30\" y=\"36\" text-anchor=\"middle\" class=\"k\" style=\"fill:var(--muted)\">0 s</text>\n<text x=\"90\" y=\"83\" text-anchor=\"middle\" class=\"k\">4 m</text>\n<text x=\"90\" y=\"36\" text-anchor=\"middle\" class=\"k\" style=\"fill:var(--muted)\">1 s</text>\n<text x=\"150\" y=\"83\" text-anchor=\"middle\" class=\"k\">8 m</text>\n<text x=\"150\" y=\"36\" text-anchor=\"middle\" class=\"k\" style=\"fill:var(--muted)\">2 s</text>\n<text x=\"210\" y=\"83\" text-anchor=\"middle\" class=\"k\">12 m</text>\n<text x=\"210\" y=\"36\" text-anchor=\"middle\" class=\"k\" style=\"fill:var(--muted)\">3 s</text>\n<text x=\"270\" y=\"83\" text-anchor=\"middle\" class=\"k\">16 m</text>\n<text x=\"270\" y=\"36\" text-anchor=\"middle\" class=\"k\" style=\"fill:var(--muted)\">4 s</text>\n<text x=\"330\" y=\"83\" text-anchor=\"middle\" class=\"k\">20 m</text>\n<text x=\"330\" y=\"36\" text-anchor=\"middle\" class=\"k\" style=\"fill:var(--muted)\">5 s</text>\n<text x=\"36\" y=\"262\" text-anchor=\"middle\" class=\"k\" style=\"fill:var(--muted)\">0</text>\n<line x1=\"60.4\" y1=\"246\" x2=\"60.4\" y2=\"134\" stroke=\"var(--line)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<text x=\"60.4\" y=\"262\" text-anchor=\"middle\" class=\"k\" style=\"fill:var(--muted)\">1</text>\n<line x1=\"84.8\" y1=\"246\" x2=\"84.8\" y2=\"134\" stroke=\"var(--line)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<text x=\"84.8\" y=\"262\" text-anchor=\"middle\" class=\"k\" style=\"fill:var(--muted)\">2</text>\n<line x1=\"109.2\" y1=\"246\" x2=\"109.2\" y2=\"134\" stroke=\"var(--line)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<text x=\"109.2\" y=\"262\" text-anchor=\"middle\" class=\"k\" style=\"fill:var(--muted)\">3</text>\n<line x1=\"133.6\" y1=\"246\" x2=\"133.6\" y2=\"134\" stroke=\"var(--line)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<text x=\"133.6\" y=\"262\" text-anchor=\"middle\" class=\"k\" style=\"fill:var(--muted)\">4</text>\n<line x1=\"158\" y1=\"246\" x2=\"158\" y2=\"134\" stroke=\"var(--line)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<text x=\"158\" y=\"262\" text-anchor=\"middle\" class=\"k\" style=\"fill:var(--muted)\">5</text>\n<line x1=\"36\" y1=\"223.6\" x2=\"158\" y2=\"223.6\" stroke=\"var(--line)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<text x=\"30\" y=\"227.6\" text-anchor=\"end\" class=\"k\" style=\"fill:var(--muted)\">4</text>\n<line x1=\"36\" y1=\"201.2\" x2=\"158\" y2=\"201.2\" stroke=\"var(--line)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<text x=\"30\" y=\"205.2\" text-anchor=\"end\" class=\"k\" style=\"fill:var(--muted)\">8</text>\n<line x1=\"36\" y1=\"178.8\" x2=\"158\" y2=\"178.8\" stroke=\"var(--line)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<text x=\"30\" y=\"182.8\" text-anchor=\"end\" class=\"k\" style=\"fill:var(--muted)\">12</text>\n<line x1=\"36\" y1=\"156.4\" x2=\"158\" y2=\"156.4\" stroke=\"var(--line)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<text x=\"30\" y=\"160.4\" text-anchor=\"end\" class=\"k\" style=\"fill:var(--muted)\">16</text>\n<line x1=\"36\" y1=\"134\" x2=\"158\" y2=\"134\" stroke=\"var(--line)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<text x=\"30\" y=\"138\" text-anchor=\"end\" class=\"k\" style=\"fill:var(--muted)\">20</text>\n<line x1=\"36\" y1=\"246\" x2=\"166\" y2=\"246\" stroke=\"var(--muted)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"36\" y1=\"246\" x2=\"36\" y2=\"126\" stroke=\"var(--muted)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<text x=\"166\" y=\"278\" text-anchor=\"end\" class=\"k b\">waktu (s)</text>\n<text x=\"30\" y=\"118\" text-anchor=\"start\" class=\"k b\">jarak (m)</text>\n<path d=\"M36.0 246.0L158.0 134.0\" fill=\"none\" stroke=\"var(--w-d)\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>\n<text x=\"216\" y=\"262\" text-anchor=\"middle\" class=\"k\" style=\"fill:var(--muted)\">0</text>\n<line x1=\"240.4\" y1=\"246\" x2=\"240.4\" y2=\"134\" stroke=\"var(--line)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<text x=\"240.4\" y=\"262\" text-anchor=\"middle\" class=\"k\" style=\"fill:var(--muted)\">1</text>\n<line x1=\"264.8\" y1=\"246\" x2=\"264.8\" y2=\"134\" stroke=\"var(--line)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<text x=\"264.8\" y=\"262\" text-anchor=\"middle\" class=\"k\" style=\"fill:var(--muted)\">2</text>\n<line x1=\"289.2\" y1=\"246\" x2=\"289.2\" y2=\"134\" stroke=\"var(--line)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<text x=\"289.2\" y=\"262\" text-anchor=\"middle\" class=\"k\" style=\"fill:var(--muted)\">3</text>\n<line x1=\"313.6\" y1=\"246\" x2=\"313.6\" y2=\"134\" stroke=\"var(--line)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<text x=\"313.6\" y=\"262\" text-anchor=\"middle\" class=\"k\" style=\"fill:var(--muted)\">4</text>\n<line x1=\"338\" y1=\"246\" x2=\"338\" y2=\"134\" stroke=\"var(--line)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<text x=\"338\" y=\"262\" text-anchor=\"middle\" class=\"k\" style=\"fill:var(--muted)\">5</text>\n<line x1=\"216\" y1=\"218\" x2=\"338\" y2=\"218\" stroke=\"var(--line)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<text x=\"210\" y=\"222\" text-anchor=\"end\" class=\"k\" style=\"fill:var(--muted)\">2</text>\n<line x1=\"216\" y1=\"190\" x2=\"338\" y2=\"190\" stroke=\"var(--line)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<text x=\"210\" y=\"194\" text-anchor=\"end\" class=\"k\" style=\"fill:var(--muted)\">4</text>\n<line x1=\"216\" y1=\"162\" x2=\"338\" y2=\"162\" stroke=\"var(--line)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<text x=\"210\" y=\"166\" text-anchor=\"end\" class=\"k\" style=\"fill:var(--muted)\">6</text>\n<line x1=\"216\" y1=\"134\" x2=\"338\" y2=\"134\" stroke=\"var(--line)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<text x=\"210\" y=\"138\" text-anchor=\"end\" class=\"k\" style=\"fill:var(--muted)\">8</text>\n<line x1=\"216\" y1=\"246\" x2=\"346\" y2=\"246\" stroke=\"var(--muted)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"216\" y1=\"246\" x2=\"216\" y2=\"126\" stroke=\"var(--muted)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<text x=\"346\" y=\"278\" text-anchor=\"end\" class=\"k b\">waktu (s)</text>\n<text x=\"210\" y=\"118\" text-anchor=\"start\" class=\"k b\">kelajuan (m/s)</text>\n<path d=\"M216.0 190.0L338.0 190.0\" fill=\"none\" stroke=\"var(--w-d)\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>\n</g></svg>",
+          "src": "gambar/grafik-glb.webp",
+          "ukuran": [
+            2160,
+            1740
+          ],
+          "caption": "Mobil ini maju 4&nbsp;m setiap detik. Grafik jaraknya naik lurus, grafik kelajuannya mendatar."
         },
         {
           "type": "text",
@@ -238,11 +530,8 @@
         },
         {
           "type": "h",
+          "level": 3,
           "text": "Membaca grafik jarak terhadap waktu"
-        },
-        {
-          "type": "text",
-          "html": "<p>Pada grafik jarak terhadap waktu (grafik \\(s\\)-\\(t\\)), bentuk garisnya menceritakan geraknya.</p>"
         },
         {
           "type": "image",
@@ -272,12 +561,30 @@
           "answer": "6&nbsp;m/s dan 90&nbsp;m."
         },
         {
-          "type": "h",
-          "text": "Coba baca grafik ini"
+          "type": "bagian",
+          "nama": "Di dunia nyata",
+          "ikon": "globe",
+          "judul": "Kereta memakai grafik ini"
+        },
+        {
+          "type": "nyata",
+          "items": [
+            {
+              "judul": "Jadwal kereta api",
+              "ikon": "penggaris",
+              "html": "<p>Jadwal kereta di Indonesia bernama Gapeka, singkatan dari Grafik Perjalanan Kereta Api. Isinya <a href=\"https://www.antaranews.com/berita/4583690/apa-itu-gapeka-2025-jadwal-baru-perjalanan-kereta-api-per-1-februari\">stasiun, waktu, jarak, dan posisi perjalanan setiap kereta</a>.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Perjalanan Raka"
         },
         {
           "type": "text",
-          "html": "<p>Raka berangkat ke rumah temannya. Grafik berikut dipakai untuk kedua pertanyaan di bawahnya.</p>"
+          "html": "<p>Raka berangkat ke rumah temannya. Grafik ini dipakai untuk ketiga pertanyaan di bawahnya.</p>"
         },
         {
           "type": "image",
@@ -311,6 +618,19 @@
           "answer": "C",
           "hint": "Hitung kenaikan jaraknya dulu, baru bagi dengan waktunya.",
           "explanation": "Jaraknya naik dari 60&nbsp;m ke 120&nbsp;m dalam 10&nbsp;s, jadi \\(v = \\dfrac{120 - 60}{10} = 6\\) m/s. 12&nbsp;m/s muncul kalau 120 langsung dibagi 10."
+        },
+        {
+          "type": "check",
+          "question": "<p>Kelajuan Raka pada 20 detik pertama adalah&nbsp;…</p>",
+          "options": {
+            "A": "3&nbsp;m/s",
+            "B": "6&nbsp;m/s",
+            "C": "20&nbsp;m/s",
+            "D": "60&nbsp;m/s"
+          },
+          "answer": "A",
+          "hint": "Baca jaraknya pada detik ke-20, lalu bagi dengan waktunya.",
+          "explanation": "Jaraknya naik dari 0 ke 60&nbsp;m dalam 20&nbsp;s, jadi \\(v = \\dfrac{60}{20} = 3\\) m/s. Garis bagian ini lebih landai daripada 10 detik terakhir, jadi kelajuannya memang lebih kecil."
         }
       ]
     },
@@ -318,7 +638,10 @@
       "id": "percepatan-glbb",
       "title": "Percepatan dan GLBB",
       "kind": "simulasi",
-      "duration": "8 menit",
+      "duration": "10 menit",
+      "ringkas": "Motor yang dipercepat menempuh jarak yang makin panjang setiap detiknya. Jalankan mobilnya dan lihat jejaknya.",
+      "pola": "sains",
+      "sampul": "gambar/lampu-hijau.webp",
       "soal": [
         [
           9,
@@ -327,40 +650,108 @@
       ],
       "blocks": [
         {
-          "type": "text",
-          "html": "<p>Lampu hijau menyala. Motor yang tadinya diam melaju makin lama makin cepat. Seberapa cepat kecepatannya bertambah? Ukurannya disebut <b>percepatan</b>, yaitu perubahan kecepatan setiap satuan waktu.</p>"
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Lampu hijau menyala"
         },
         {
           "type": "image",
-          "src": "gambar/percepatan.svg",
-          "alt": "Posisi mobil setiap detik makin berjauhan dan kecepatannya 2, 5, 8, 11, lalu 14 m/s; grafik kecepatan terhadap waktu berupa garis lurus miring",
-          "caption": "Kecepatan mobil ini bertambah 3&nbsp;m/s setiap detik, jadi percepatannya 3&nbsp;m/s².",
-          "width": 520
+          "src": "gambar/lampu-hijau.webp",
+          "alt": "Motor dan mobil mulai melaju dari garis henti saat lampu lalu lintas menyala hijau",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Motor yang tadinya diam melaju makin lama makin cepat. Dua motor bisa sama-sama mencapai 10&nbsp;m/s, tetapi yang satu butuh 2 detik dan yang lain 5 detik.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Bagaimana mengukur seberapa cepat kecepatan itu bertambah?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Detik kedua"
+        },
+        {
+          "type": "tebak",
+          "id": "detik-kedua",
+          "question": "<p>Sebuah mobil mulai dari diam dan dipercepat dengan tetap. Pada detik pertama ia maju 1&nbsp;m. Berapa meter ia maju selama detik kedua saja?</p>",
+          "options": [
+            "1&nbsp;m",
+            "2&nbsp;m",
+            "3&nbsp;m"
+          ],
+          "benar": 2,
+          "terbukti": "Posisinya 1&nbsp;m pada detik ke-1 dan 4&nbsp;m pada detik ke-2, jadi selama detik kedua ia maju 3&nbsp;m.",
+          "meleset": "Posisinya 1&nbsp;m pada detik ke-1 dan 4&nbsp;m pada detik ke-2. Selama detik kedua saja ia maju 3&nbsp;m. Coba di simulasi dengan kecepatan awal 0 dan percepatan 2&nbsp;m/s²."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Jejak mobil setiap detik",
+          "utama": true
+        },
+        {
+          "type": "sim",
+          "nama": "gerak-mobil",
+          "src": "sim/gerak-mobil.html",
+          "title": "Gerak lurus dan grafiknya",
+          "height": 640,
+          "caption": "Perhatikan jarak antartitik jejaknya dan bentuk kedua grafiknya. Misi dinilai setelah mobilnya berjalan sampai detik ke-6.",
+          "misi": [
+            {
+              "k": "tetap",
+              "t": "Gerak tetap: buat mobil menempuh 42&nbsp;m dalam 6&nbsp;s"
+            },
+            {
+              "k": "cepat",
+              "t": "Gerak dipercepat: buat kecepatannya naik dari 2&nbsp;m/s menjadi 14&nbsp;m/s dalam 6&nbsp;s"
+            },
+            {
+              "k": "berhenti",
+              "t": "Gerak diperlambat: buat mobil berhenti tepat pada detik ke-4"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Percepatan"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 322\" role=\"img\" aria-label=\"Posisi mobil setiap detik makin berjauhan dan kecepatannya 2, 5, 8, 11, lalu 14 m/s; grafik kecepatan terhadap waktu berupa garis lurus miring\"><style>.g-percepatan text{font-size:13px;fill:var(--ink);paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round}.g-percepatan .b{font-weight:700}.g-percepatan .m{fill:var(--muted)}.g-percepatan .k{font-size:12px}.g-percepatan .tepi{fill:var(--surface);stroke:var(--surface);stroke-linejoin:round}</style><g class=\"g-percepatan\">\n<text x=\"14\" y=\"18\" text-anchor=\"start\" class=\"b\">Posisi dan kecepatan tiap detik</text>\n<text x=\"28\" y=\"46\" text-anchor=\"middle\" class=\"k\" style=\"fill:var(--muted)\">0 s</text>\n<text x=\"28\" y=\"88\" text-anchor=\"middle\" class=\"b\" style=\"fill:var(--ink)\">2</text>\n<text x=\"60.2\" y=\"46\" text-anchor=\"middle\" class=\"k\" style=\"fill:var(--muted)\">1 s</text>\n<text x=\"60.2\" y=\"88\" text-anchor=\"middle\" class=\"b\" style=\"fill:var(--ink)\">5</text>\n<text x=\"120\" y=\"46\" text-anchor=\"middle\" class=\"k\" style=\"fill:var(--muted)\">2 s</text>\n<text x=\"120\" y=\"88\" text-anchor=\"middle\" class=\"b\" style=\"fill:var(--ink)\">8</text>\n<text x=\"207.4\" y=\"46\" text-anchor=\"middle\" class=\"k\" style=\"fill:var(--muted)\">3 s</text>\n<text x=\"207.4\" y=\"88\" text-anchor=\"middle\" class=\"b\" style=\"fill:var(--ink)\">11</text>\n<text x=\"322.4\" y=\"46\" text-anchor=\"middle\" class=\"k\" style=\"fill:var(--muted)\">4 s</text>\n<text x=\"322.4\" y=\"88\" text-anchor=\"middle\" class=\"b\" style=\"fill:var(--ink)\">14</text>\n<text x=\"14\" y=\"106\" text-anchor=\"start\" class=\"k\" style=\"fill:var(--muted)\">kecepatan dalam m/s: bertambah 3 setiap detik</text>\n<text x=\"40\" y=\"294\" text-anchor=\"middle\" class=\"k\" style=\"fill:var(--muted)\">0</text>\n<line x1=\"114\" y1=\"278\" x2=\"114\" y2=\"152\" stroke=\"var(--line)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<text x=\"114\" y=\"294\" text-anchor=\"middle\" class=\"k\" style=\"fill:var(--muted)\">1</text>\n<line x1=\"188\" y1=\"278\" x2=\"188\" y2=\"152\" stroke=\"var(--line)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<text x=\"188\" y=\"294\" text-anchor=\"middle\" class=\"k\" style=\"fill:var(--muted)\">2</text>\n<line x1=\"262\" y1=\"278\" x2=\"262\" y2=\"152\" stroke=\"var(--line)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<text x=\"262\" y=\"294\" text-anchor=\"middle\" class=\"k\" style=\"fill:var(--muted)\">3</text>\n<line x1=\"336\" y1=\"278\" x2=\"336\" y2=\"152\" stroke=\"var(--line)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<text x=\"336\" y=\"294\" text-anchor=\"middle\" class=\"k\" style=\"fill:var(--muted)\">4</text>\n<line x1=\"40\" y1=\"260\" x2=\"336\" y2=\"260\" stroke=\"var(--line)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<text x=\"34\" y=\"264\" text-anchor=\"end\" class=\"k\" style=\"fill:var(--muted)\">2</text>\n<line x1=\"40\" y1=\"233\" x2=\"336\" y2=\"233\" stroke=\"var(--line)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<text x=\"34\" y=\"237\" text-anchor=\"end\" class=\"k\" style=\"fill:var(--muted)\">5</text>\n<line x1=\"40\" y1=\"206\" x2=\"336\" y2=\"206\" stroke=\"var(--line)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<text x=\"34\" y=\"210\" text-anchor=\"end\" class=\"k\" style=\"fill:var(--muted)\">8</text>\n<line x1=\"40\" y1=\"179\" x2=\"336\" y2=\"179\" stroke=\"var(--line)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<text x=\"34\" y=\"183\" text-anchor=\"end\" class=\"k\" style=\"fill:var(--muted)\">11</text>\n<line x1=\"40\" y1=\"152\" x2=\"336\" y2=\"152\" stroke=\"var(--line)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<text x=\"34\" y=\"156\" text-anchor=\"end\" class=\"k\" style=\"fill:var(--muted)\">14</text>\n<line x1=\"40\" y1=\"278\" x2=\"344\" y2=\"278\" stroke=\"var(--muted)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"40\" y1=\"278\" x2=\"40\" y2=\"144\" stroke=\"var(--muted)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<text x=\"344\" y=\"310\" text-anchor=\"end\" class=\"k b\">waktu (s)</text>\n<text x=\"34\" y=\"136\" text-anchor=\"start\" class=\"k b\">kecepatan (m/s)</text>\n<path d=\"M40.0 278.0V260.0L336.0 152.0V278.0z\" fill=\"var(--w-s)\" fill-opacity=\".1\"/>\n<line x1=\"188\" y1=\"206\" x2=\"262\" y2=\"206\" stroke=\"var(--muted)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<line x1=\"262\" y1=\"206\" x2=\"262\" y2=\"179\" stroke=\"var(--muted)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text x=\"225\" y=\"221\" text-anchor=\"middle\" class=\"k\">1 s</text>\n<text x=\"268\" y=\"197.5\" text-anchor=\"start\" class=\"k\">3 m/s</text>\n<path d=\"M40.0 260.0L336.0 152.0\" fill=\"none\" stroke=\"var(--w-s)\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>\n</g></svg>",
+          "src": "gambar/percepatan.webp",
+          "ukuran": [
+            2160,
+            1932
+          ],
+          "caption": "Kecepatan mobil ini bertambah 3&nbsp;m/s setiap detik, jadi percepatannya 3&nbsp;m/s²."
         },
         {
           "type": "callout",
           "variant": "rumus",
           "title": "Percepatan",
-          "html": "\\[a = \\frac{v - v_0}{t}\\]\n<table class=\"var-table\"><thead><tr><th>Lambang</th><th>Arti</th><th>Satuan</th></tr></thead><tbody><tr><td>\\(a\\)</td><td>percepatan</td><td>m/s²</td></tr><tr><td>\\(v_0\\)</td><td>kecepatan awal</td><td>m/s</td></tr><tr><td>\\(v\\)</td><td>kecepatan akhir</td><td>m/s</td></tr><tr><td>\\(t\\)</td><td>selang waktu</td><td>s</td></tr></tbody></table>"
+          "html": "<p>Percepatan adalah perubahan kecepatan setiap satuan waktu.</p>\n\\[a = \\frac{v - v_0}{t}\\]\n<table class=\"var-table\"><thead><tr><th>Lambang</th><th>Arti</th><th>Satuan</th></tr></thead><tbody><tr><td>\\(a\\)</td><td>percepatan</td><td>m/s²</td></tr><tr><td>\\(v_0\\)</td><td>kecepatan awal</td><td>m/s</td></tr><tr><td>\\(v\\)</td><td>kecepatan akhir</td><td>m/s</td></tr><tr><td>\\(t\\)</td><td>selang waktu</td><td>s</td></tr></tbody></table>"
+        },
+        {
+          "type": "callout",
+          "variant": "definisi",
+          "title": "Gerak lurus berubah beraturan (GLBB)",
+          "html": "<p>Gerak lurus dengan percepatan tetap. Kalau kecepatannya bertambah, geraknya <i>dipercepat</i>. Kalau berkurang, geraknya <i>diperlambat</i> dan nilai \\(a\\) negatif.</p>"
         },
         {
           "type": "text",
-          "html": "<p>Gerak lurus dengan percepatan tetap disebut <b>gerak lurus berubah beraturan</b> (GLBB). Kalau kecepatannya bertambah, geraknya <i>dipercepat</i>. Kalau berkurang, geraknya <i>diperlambat</i> dan nilai \\(a\\) negatif.</p>\n<p>Pada gerak dipercepat, jarak yang ditempuh makin panjang dari detik ke detik. Akibatnya, grafik \\(s\\)-\\(t\\) melengkung makin curam, sedangkan grafik \\(v\\)-\\(t\\) berupa garis lurus miring.</p>"
-        },
-        {
-          "type": "sim",
-          "src": "sim/gerak-mobil.html",
-          "title": "Gerak lurus dan grafiknya",
-          "height": 640,
-          "caption": "Jalankan ketiga jenis gerak. Perhatikan jarak antartitik jejaknya dan bentuk kedua grafiknya."
-        },
-        {
-          "type": "h",
-          "text": "Jarak pada GLBB"
-        },
-        {
-          "type": "text",
-          "html": "<p>Kecepatannya terus berubah, jadi pakai nilai tengah antara kecepatan awal dan kecepatan akhir:</p>\n\\[s = \\frac{v_0 + v}{2} \\times t\\]\n<p>Mobil pada gambar menempuh \\(\\dfrac{2 + 14}{2} \\times 4 = 32\\) m dalam 4&nbsp;s.</p>"
+          "html": "<p>Pada gerak dipercepat, grafik \\(s\\)-\\(t\\) melengkung makin curam, sedangkan grafik \\(v\\)-\\(t\\) berupa garis lurus miring.</p>"
         },
         {
           "type": "example",
@@ -373,6 +764,15 @@
           "answer": "3&nbsp;m/s²"
         },
         {
+          "type": "h",
+          "level": 3,
+          "text": "Jarak pada GLBB"
+        },
+        {
+          "type": "text",
+          "html": "<p>Kecepatannya terus berubah, jadi pakai nilai tengah antara kecepatan awal dan kecepatan akhir:</p>\n\\[s = \\frac{v_0 + v}{2} \\times t\\]\n<p>Mobil pada gambar menempuh \\(\\dfrac{2 + 14}{2} \\times 4 = 32\\) m dalam 4&nbsp;s.</p>"
+        },
+        {
           "type": "example",
           "title": "Contoh soal",
           "question": "<p>Mobil melaju 12&nbsp;m/s, lalu direm hingga berhenti dalam 3&nbsp;s. Tentukan percepatannya dan jarak yang ditempuh selama direm.</p>",
@@ -381,6 +781,28 @@
             "Jarak: \\(s = \\dfrac{12 + 0}{2} \\times 3 = 18\\) m."
           ],
           "answer": "\\(-4\\) m/s² dan 18&nbsp;m."
+        },
+        {
+          "type": "bagian",
+          "nama": "Di dunia nyata",
+          "ikon": "globe",
+          "judul": "Kenapa harus menjaga jarak"
+        },
+        {
+          "type": "nyata",
+          "items": [
+            {
+              "judul": "Jarak aman di jalan",
+              "ikon": "spidometer",
+              "html": "<p>Rem tidak menghentikan motor seketika. Dengan rem yang sama, kecepatan dua kali lipat membuat waktu berhentinya dua kali lipat dan jarak berhentinya empat kali lipat.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
@@ -407,14 +829,31 @@
           "answer": "D",
           "hint": "Yang tetap pada GLBB adalah percepatannya.",
           "explanation": "Percepatan tetap berarti kecepatan bertambah sama banyak setiap detik. Tiga pilihan lainnya adalah ciri GLB."
+        },
+        {
+          "type": "check",
+          "question": "<p>Bus melaju 12&nbsp;m/s, lalu direm sampai berhenti dalam 4&nbsp;s. Percepatannya adalah&nbsp;…</p>",
+          "options": {
+            "A": "3&nbsp;m/s²",
+            "B": "–3&nbsp;m/s²",
+            "C": "–8&nbsp;m/s²",
+            "D": "–48&nbsp;m/s²"
+          },
+          "answer": "B",
+          "hint": "Kecepatan akhirnya nol. Kurangi kecepatan akhir dengan kecepatan awal.",
+          "explanation": "\\(a = \\dfrac{0 - 12}{4} = -3\\) m/s². Tanda negatif berarti kecepatannya berkurang."
         }
       ]
     },
     {
       "id": "konsep-gaya-resultan",
       "title": "Gaya dan Resultan Gaya",
-      "kind": "artikel",
-      "duration": "6 menit",
+      "kind": "simulasi",
+      "duration": "10 menit",
+      "ringkas": "Dua tim menarik sekuat tenaga, tetapi talinya diam. Atur tarikannya dan temukan sebabnya.",
+      "pola": "sains",
+      "sampul": "gambar/tarik-tambang-lapangan.webp",
+      "skrip": "gaya",
       "soal": [
         [
           1,
@@ -424,44 +863,123 @@
       ],
       "blocks": [
         {
-          "type": "text",
-          "html": "<p>Mendorong pintu, menarik laci, meremas botol plastik. Semuanya memberi <b>gaya</b>, yaitu dorongan atau tarikan. Gaya bisa membuat benda bergerak, berhenti, berbelok, makin cepat, makin lambat, atau berubah bentuk.</p>\n<p>Satuan gaya dalam SI adalah <b>newton</b> (N), dan alat ukurnya <b>dinamometer</b> atau neraca pegas.</p>"
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Ditarik kuat, tetapi tidak bergerak"
         },
         {
           "type": "image",
-          "src": "gambar/dinamometer.svg",
-          "alt": "Dinamometer berisi pegas, penunjuk, dan skala 0 sampai 5 newton, dengan beban tergantung di kaitnya",
-          "caption": "Makin besar tarikannya, makin panjang pegasnya meregang.",
-          "width": 440
+          "src": "gambar/tarik-tambang-lapangan.webp",
+          "alt": "Dua tim menarik tambang di lapangan; pita merah di tengah talinya tidak bergeser",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
         },
         {
           "type": "text",
-          "html": "<p>Gaya punya nilai dan arah, jadi gaya termasuk besaran vektor. Karena itu gaya digambar sebagai panah: panjangnya menunjukkan besar gaya, ujungnya menunjukkan arah.</p>"
+          "html": "<p>Dua tim tarik tambang menarik sekuat tenaga. Talinya tegang, tetapi pita di tengahnya tidak bergeser sedikit pun.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Ke mana perginya semua tarikan itu?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Dua tarikan yang sama besar"
+        },
+        {
+          "type": "tebak",
+          "id": "tali-diam",
+          "question": "<p>Tim kiri menarik 500&nbsp;N dan tim kanan juga 500&nbsp;N. Berapa gaya gabungannya pada tali?</p>",
+          "options": [
+            "1.000&nbsp;N",
+            "500&nbsp;N",
+            "0&nbsp;N"
+          ],
+          "benar": 2,
+          "terbukti": "Arahnya berlawanan dan besarnya sama, jadi gabungannya nol walaupun kedua tarikan tetap ada.",
+          "meleset": "Arahnya berlawanan, jadi dikurangkan: \\(500 - 500 = 0\\). Kedua tarikan tetap ada, hanya gabungannya yang nol."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Tarik tambang",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "tambang",
+          "title": "Atur tarikan kedua tim",
+          "caption": "<p>Panah biru dan jingga adalah tarikan kedua tim. Panah ungu adalah gabungannya.</p>",
+          "misi": [
+            {
+              "k": "kanan",
+              "t": "Buat gabungannya 150&nbsp;N ke kanan"
+            },
+            {
+              "k": "imbang",
+              "t": "Buat gabungannya nol, dengan tiap tim menarik paling sedikit 400&nbsp;N"
+            },
+            {
+              "k": "balik",
+              "t": "Tim kiri menarik 650&nbsp;N. Atur tim kanan supaya gabungannya 200&nbsp;N ke kiri"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Gaya punya nilai dan arah"
+        },
+        {
+          "type": "callout",
+          "variant": "definisi",
+          "title": "Gaya",
+          "html": "<p>Dorongan atau tarikan. Gaya bisa membuat benda bergerak, berhenti, berbelok, makin cepat, makin lambat, atau berubah bentuk. Satuannya <b>newton</b> (N).</p>"
+        },
+        {
+          "type": "text",
+          "html": "<p>Karena punya nilai dan arah, gaya termasuk besaran vektor dan digambar sebagai panah: panjangnya menunjukkan besar gaya, ujungnya menunjukkan arah.</p>"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 300\" role=\"img\" aria-label=\"Dinamometer berisi pegas, penunjuk, dan skala 0 sampai 5 newton, dengan beban tergantung di kaitnya\"><style>.g-dinamometer text{font-size:13px;fill:var(--ink);paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round}.g-dinamometer .b{font-weight:700}.g-dinamometer .m{fill:var(--muted)}.g-dinamometer .k{font-size:12px}.g-dinamometer .tepi{fill:var(--surface);stroke:var(--surface);stroke-linejoin:round}.g-dinamometer .s{fill:#0a0f2c;stroke:none}</style><g class=\"g-dinamometer\">\n<line x1=\"118\" y1=\"72\" x2=\"130\" y2=\"72\" stroke=\"#0A0F2C\" stroke-width=\"1.6\" stroke-linecap=\"round\"/>\n<text x=\"138\" y=\"76.5\" text-anchor=\"middle\" class=\"k b s\">0</text>\n<line x1=\"122\" y1=\"85\" x2=\"130\" y2=\"85\" stroke=\"#0A0F2C\" stroke-width=\"1.6\" stroke-linecap=\"round\"/>\n<line x1=\"118\" y1=\"98\" x2=\"130\" y2=\"98\" stroke=\"#0A0F2C\" stroke-width=\"1.6\" stroke-linecap=\"round\"/>\n<text x=\"138\" y=\"102.5\" text-anchor=\"middle\" class=\"k b s\">1</text>\n<line x1=\"122\" y1=\"111\" x2=\"130\" y2=\"111\" stroke=\"#0A0F2C\" stroke-width=\"1.6\" stroke-linecap=\"round\"/>\n<line x1=\"118\" y1=\"124\" x2=\"130\" y2=\"124\" stroke=\"#0A0F2C\" stroke-width=\"1.6\" stroke-linecap=\"round\"/>\n<text x=\"138\" y=\"128.5\" text-anchor=\"middle\" class=\"k b s\">2</text>\n<line x1=\"122\" y1=\"137\" x2=\"130\" y2=\"137\" stroke=\"#0A0F2C\" stroke-width=\"1.6\" stroke-linecap=\"round\"/>\n<line x1=\"118\" y1=\"150\" x2=\"130\" y2=\"150\" stroke=\"#0A0F2C\" stroke-width=\"1.6\" stroke-linecap=\"round\"/>\n<text x=\"138\" y=\"154.5\" text-anchor=\"middle\" class=\"k b s\">3</text>\n<line x1=\"122\" y1=\"163\" x2=\"130\" y2=\"163\" stroke=\"#0A0F2C\" stroke-width=\"1.6\" stroke-linecap=\"round\"/>\n<line x1=\"118\" y1=\"176\" x2=\"130\" y2=\"176\" stroke=\"#0A0F2C\" stroke-width=\"1.6\" stroke-linecap=\"round\"/>\n<text x=\"138\" y=\"180.5\" text-anchor=\"middle\" class=\"k b s\">4</text>\n<line x1=\"122\" y1=\"189\" x2=\"130\" y2=\"189\" stroke=\"#0A0F2C\" stroke-width=\"1.6\" stroke-linecap=\"round\"/>\n<line x1=\"118\" y1=\"202\" x2=\"130\" y2=\"202\" stroke=\"#0A0F2C\" stroke-width=\"1.6\" stroke-linecap=\"round\"/>\n<text x=\"138\" y=\"206.5\" text-anchor=\"middle\" class=\"k b s\">5</text>\n<line x1=\"108\" y1=\"56\" x2=\"184\" y2=\"56\" stroke=\"var(--muted)\" stroke-width=\"1.2\" stroke-linecap=\"round\"/>\n<text x=\"190\" y=\"61\" text-anchor=\"start\">Pegas</text>\n<line x1=\"134\" y1=\"163\" x2=\"184\" y2=\"163\" stroke=\"var(--muted)\" stroke-width=\"1.2\" stroke-linecap=\"round\"/>\n<text x=\"190\" y=\"168\" text-anchor=\"start\">Penunjuk</text>\n<line x1=\"148\" y1=\"202\" x2=\"184\" y2=\"202\" stroke=\"var(--muted)\" stroke-width=\"1.2\" stroke-linecap=\"round\"/>\n<text x=\"190\" y=\"207\" text-anchor=\"start\">Skala dalam newton (N)</text>\n<line x1=\"130\" y1=\"269\" x2=\"184\" y2=\"269\" stroke=\"var(--muted)\" stroke-width=\"1.2\" stroke-linecap=\"round\"/>\n<text x=\"190\" y=\"274\" text-anchor=\"start\">Beban</text>\n</g></svg>",
+          "src": "gambar/dinamometer.webp",
+          "ukuran": [
+            2160,
+            1800
+          ],
+          "caption": "Dinamometer atau neraca pegas mengukur gaya. Makin besar tarikannya, makin panjang pegasnya meregang."
         },
         {
           "type": "h",
+          "level": 3,
           "text": "Resultan gaya"
         },
         {
           "type": "text",
-          "html": "<p>Sering kali beberapa gaya bekerja sekaligus pada satu benda. Gabungannya disebut <b>resultan gaya</b>, dengan lambang \\(R\\) atau \\(\\Sigma F\\) (dibaca \"sigma F\", artinya jumlah gaya).</p>"
+          "html": "<p>Gabungan semua gaya pada satu benda disebut <b>resultan gaya</b>, dengan lambang \\(R\\) atau \\(\\Sigma F\\) (dibaca \"sigma F\", artinya jumlah gaya).</p>"
         },
         {
-          "type": "image",
-          "src": "gambar/resultan-gaya.svg",
-          "alt": "Tiga keadaan: 30 N dan 20 N searah menghasilkan 50 N; 45 N ke kanan dan 15 N ke kiri menghasilkan 30 N ke kanan; 35 N ke kanan dan 35 N ke kiri menghasilkan 0 N",
-          "caption": "Arah resultan selalu mengikuti gaya yang lebih besar.",
-          "width": 520
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 286\" role=\"img\" aria-label=\"Tiga keadaan: 30 N dan 20 N searah menghasilkan 50 N; 45 N ke kanan dan 15 N ke kiri menghasilkan 30 N ke kanan; 35 N ke kanan dan 35 N ke kiri menghasilkan 0 N\"><style>.g-resultan-gaya text{font-size:13px;fill:var(--ink);paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round}.g-resultan-gaya .b{font-weight:700}.g-resultan-gaya .m{fill:var(--muted)}.g-resultan-gaya .k{font-size:12px}.g-resultan-gaya .tepi{fill:var(--surface);stroke:var(--surface);stroke-linejoin:round}</style><g class=\"g-resultan-gaya\">\n<text x=\"14\" y=\"18\" text-anchor=\"start\" class=\"b\">Gaya yang bekerja</text>\n<text x=\"350\" y=\"18\" text-anchor=\"end\" class=\"b\">Resultan</text>\n<path class=\"tepi\" d=\"M56 53L105.6 53.0M116 53L103.0 61.1L103.0 44.9Z\" stroke-width=\"9\"/>\n<path d=\"M56 53L105.6 53.0\" stroke=\"var(--w-d)\" stroke-width=\"5\"/><path d=\"M116 53L103.0 61.1L103.0 44.9Z\" fill=\"var(--w-d)\"/>\n<path class=\"tepi\" d=\"M56 71L85.6 71.0M96 71L83.0 79.1L83.0 62.9Z\" stroke-width=\"9\"/>\n<path d=\"M56 71L85.6 71.0\" stroke=\"var(--w-d)\" stroke-width=\"5\"/><path d=\"M96 71L83.0 79.1L83.0 62.9Z\" fill=\"var(--w-d)\"/>\n<text x=\"122\" y=\"58\" text-anchor=\"start\">30 N</text>\n<text x=\"102\" y=\"76\" text-anchor=\"start\">20 N</text>\n<path class=\"tepi\" d=\"M240 62L329.6 62.0M340 62L327.0 70.1L327.0 53.9Z\" stroke-width=\"9\"/>\n<path d=\"M240 62L329.6 62.0\" stroke=\"var(--w-r)\" stroke-width=\"5\"/><path d=\"M340 62L327.0 70.1L327.0 53.9Z\" fill=\"var(--w-r)\"/>\n<text x=\"290\" y=\"50\" text-anchor=\"middle\" class=\"b\">50 N</text>\n<text x=\"290\" y=\"86\" text-anchor=\"middle\" class=\"m\">ke kanan</text>\n<text x=\"20\" y=\"100\" text-anchor=\"start\" class=\"m\">Searah: dijumlahkan</text>\n<line x1=\"14\" y1=\"114\" x2=\"346\" y2=\"114\" stroke=\"var(--line)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<path class=\"tepi\" d=\"M104 152L183.6 152.0M194 152L181.0 160.1L181.0 143.9Z\" stroke-width=\"9\"/>\n<path d=\"M104 152L183.6 152.0\" stroke=\"var(--w-d)\" stroke-width=\"5\"/><path d=\"M194 152L181.0 160.1L181.0 143.9Z\" fill=\"var(--w-d)\"/>\n<path class=\"tepi\" d=\"M68 152L48.4 152.0M38 152L51.0 143.9L51.0 160.1Z\" stroke-width=\"9\"/>\n<path d=\"M68 152L48.4 152.0\" stroke=\"var(--w-j)\" stroke-width=\"5\"/><path d=\"M38 152L51.0 143.9L51.0 160.1Z\" fill=\"var(--w-j)\"/>\n<text x=\"149\" y=\"140\" text-anchor=\"middle\">45 N</text>\n<text x=\"46\" y=\"140\" text-anchor=\"middle\">15 N</text>\n<path class=\"tepi\" d=\"M260 152L309.6 152.0M320 152L307.0 160.1L307.0 143.9Z\" stroke-width=\"9\"/>\n<path d=\"M260 152L309.6 152.0\" stroke=\"var(--w-r)\" stroke-width=\"5\"/><path d=\"M320 152L307.0 160.1L307.0 143.9Z\" fill=\"var(--w-r)\"/>\n<text x=\"290\" y=\"140\" text-anchor=\"middle\" class=\"b\">30 N</text>\n<text x=\"290\" y=\"176\" text-anchor=\"middle\" class=\"m\">ke kanan</text>\n<text x=\"20\" y=\"190\" text-anchor=\"start\" class=\"m\">Berlawanan: dikurangkan</text>\n<line x1=\"14\" y1=\"204\" x2=\"346\" y2=\"204\" stroke=\"var(--line)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<path class=\"tepi\" d=\"M126 242L185.6 242.0M196 242L183.0 250.1L183.0 233.9Z\" stroke-width=\"9\"/>\n<path d=\"M126 242L185.6 242.0\" stroke=\"var(--w-d)\" stroke-width=\"5\"/><path d=\"M196 242L183.0 250.1L183.0 233.9Z\" fill=\"var(--w-d)\"/>\n<path class=\"tepi\" d=\"M90 242L30.4 242.0M20 242L33.0 233.9L33.0 250.1Z\" stroke-width=\"9\"/>\n<path d=\"M90 242L30.4 242.0\" stroke=\"var(--w-j)\" stroke-width=\"5\"/><path d=\"M20 242L33.0 233.9L33.0 250.1Z\" fill=\"var(--w-j)\"/>\n<text x=\"161\" y=\"230\" text-anchor=\"middle\">35 N</text>\n<text x=\"54\" y=\"230\" text-anchor=\"middle\">35 N</text>\n<text x=\"290\" y=\"249\" text-anchor=\"middle\" class=\"b\" style=\"fill:var(--w-r);font-size:18px\">0 N</text>\n<text x=\"20\" y=\"280\" text-anchor=\"start\" class=\"m\">Berlawanan, sama besar: saling meniadakan</text>\n</g></svg>",
+          "src": "gambar/resultan-gaya.webp",
+          "ukuran": [
+            2160,
+            1716
+          ],
+          "caption": "Arah resultan selalu mengikuti gaya yang lebih besar."
         },
         {
           "type": "text",
           "html": "<ul><li>Gaya yang searah dijumlahkan.</li><li>Gaya yang berlawanan arah dikurangkan.</li><li>Dua gaya berlawanan yang sama besar menghasilkan resultan nol.</li></ul>"
-        },
-        {
-          "type": "callout",
-          "variant": "info",
-          "title": "Catatan buku",
-          "html": "<p>Halaman 125 menulis bahwa meja yang didorong dari dua arah tetapi tetap diam \"memiliki nilai gaya sebesar nol\". Yang nol adalah <i>resultannya</i>. Kedua dorongan itu tetap ada, hanya saling meniadakan.</p>"
         },
         {
           "type": "example",
@@ -475,8 +993,20 @@
           "answer": "40&nbsp;N ke kiri."
         },
         {
+          "type": "callout",
+          "variant": "info",
+          "title": "Catatan buku",
+          "html": "<p>Halaman 125 menulis bahwa meja yang didorong dari dua arah tetapi tetap diam \"memiliki nilai gaya sebesar nol\". Yang nol adalah <i>resultannya</i>. Kedua dorongan itu tetap ada, hanya saling meniadakan.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
           "type": "check",
-          "question": "<p>Perhatikan lagi gambar dinamometer di atas. Berat bebannya adalah&nbsp;…</p>",
+          "question": "<p>Lihat lagi gambar dinamometer di bagian Konsep dan contoh. Berat bebannya adalah&nbsp;…</p>",
           "options": {
             "A": "3&nbsp;N",
             "B": "3,05&nbsp;N",
@@ -499,14 +1029,31 @@
           "answer": "A",
           "hint": "Yang mendorong ke kiri ada dua anak.",
           "explanation": "Ke kiri \\(45 + 45 = 90\\) N, ke kanan 65&nbsp;N. Resultannya \\(90 - 65 = 25\\) N ke kiri. 20&nbsp;N ke kanan muncul kalau hanya satu anak yang dihitung."
+        },
+        {
+          "type": "check",
+          "question": "<p>Dua gaya, 12&nbsp;N dan 9&nbsp;N, bekerja segaris pada satu benda. Resultan terkecil yang mungkin adalah&nbsp;…</p>",
+          "options": {
+            "A": "0&nbsp;N",
+            "B": "9&nbsp;N",
+            "C": "3&nbsp;N",
+            "D": "21&nbsp;N"
+          },
+          "answer": "C",
+          "hint": "Kapan dua gaya paling banyak saling mengurangi?",
+          "explanation": "Resultannya paling kecil kalau arahnya berlawanan: \\(12 - 9 = 3\\) N. Kalau searah, resultannya 21&nbsp;N, dan itu yang terbesar."
         }
       ]
     },
     {
       "id": "jenis-jenis-gaya",
       "title": "Jenis Gaya, Massa, dan Berat",
-      "kind": "artikel",
-      "duration": "6 menit",
+      "kind": "simulasi",
+      "duration": "10 menit",
+      "ringkas": "Timbang tas yang sama di Bumi, Mars, dan Bulan. Ada yang berubah dan ada yang tidak.",
+      "pola": "sains",
+      "sampul": "gambar/mangga-jatuh.webp",
+      "skrip": "gaya",
       "soal": [
         [
           3,
@@ -515,27 +1062,107 @@
       ],
       "blocks": [
         {
-          "type": "text",
-          "html": "<p>Untuk menendang bola, kakimu harus menyentuhnya. Tetapi Bumi menarik mangga yang lepas dari dahannya tanpa menyentuhnya lebih dulu. Itulah beda <b>gaya sentuh</b> dan <b>gaya tak sentuh</b>.</p>"
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Mangga jatuh tanpa disentuh"
         },
         {
           "type": "image",
-          "src": "gambar/jenis-gaya.svg",
-          "alt": "Gaya sentuh: otot, pegas, gesek, dan normal. Gaya tak sentuh: gravitasi, magnet, dan listrik",
-          "caption": "Panah jingga menunjukkan gaya yang dimaksud.",
-          "width": 520
+          "src": "gambar/mangga-jatuh.webp",
+          "alt": "Satu mangga lepas dari pohonnya dan sedang jatuh, dilihat seorang anak di dekat keranjang",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
         },
         {
           "type": "text",
-          "html": "<p>Dorongan mesin motor juga termasuk gaya sentuh. Sementara itu, gaya <i>normal</i> adalah dorongan permukaan pada benda yang menempel padanya. Arahnya selalu tegak lurus permukaan itu, dan inilah yang menahan buku agar tidak jatuh menembus meja.</p>"
+          "html": "<p>Untuk menendang bola, kakimu harus menyentuhnya. Tetapi mangga yang lepas dari dahannya langsung ditarik ke bawah, padahal tidak ada yang menyentuhnya.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Apa yang menarik mangga itu, dan apakah tarikannya sama di Bulan?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Menimbang di Bulan"
+        },
+        {
+          "type": "tebak",
+          "id": "neraca-bulan",
+          "question": "<p>Di Bumi, sebuah tas seimbang dengan beban 6&nbsp;kg di neraca lengan. Neraca, tas, dan bebannya dibawa ke Bulan. Apa yang terjadi?</p>",
+          "options": [
+            "Miring ke arah tas",
+            "Miring ke arah beban",
+            "Tetap seimbang"
+          ],
+          "benar": 2,
+          "terbukti": "Tarikan pada tas dan pada beban mengecil sama banyak, jadi neracanya tetap seimbang.",
+          "meleset": "Gravitasi Bulan memang lebih lemah, tetapi tarikan pada tas dan pada beban mengecil sama banyak. Neracanya tetap seimbang."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Tas yang sama di tiga tempat",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "timbang",
+          "title": "Neraca pegas dan neraca lengan",
+          "caption": "<p>Neraca pegas mengukur tarikan gravitasi. Neraca lengan membandingkan massa. Gravitasi Mars dan Bulan dari <a href=\"https://nssdc.gsfc.nasa.gov/planetary/factsheet/\">NASA</a>.</p>",
+          "misi": [
+            {
+              "k": "bulan",
+              "t": "Buat neraca pegas di Bulan menunjuk 32&nbsp;N"
+            },
+            {
+              "k": "mars",
+              "t": "Buat neraca pegas di Mars menunjuk 111&nbsp;N"
+            },
+            {
+              "k": "sama",
+              "t": "Tas 25&nbsp;kg di Bulan beratnya 40&nbsp;N. Cari massa tas yang beratnya sama di Bumi"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Jenis gaya, massa, dan berat"
+        },
+        {
+          "type": "text",
+          "html": "<p>Gaya <b>sentuh</b> bekerja kalau dua benda bersentuhan. Gaya <b>tak sentuh</b> bekerja dari jauh, seperti gravitasi pada mangga.</p>"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 318\" role=\"img\" aria-label=\"Gaya sentuh: otot, pegas, gesek, dan normal. Gaya tak sentuh: gravitasi, magnet, dan listrik\"><style>.g-jenis-gaya text{font-size:13px;fill:var(--ink);paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round}.g-jenis-gaya .b{font-weight:700}.g-jenis-gaya .m{fill:var(--muted)}.g-jenis-gaya .k{font-size:12px}.g-jenis-gaya .tepi{fill:var(--surface);stroke:var(--surface);stroke-linejoin:round}</style><g class=\"g-jenis-gaya\">\n<text x=\"14\" y=\"18\" text-anchor=\"start\" class=\"b\">Gaya sentuh</text>\n<text x=\"14\" y=\"178\" text-anchor=\"start\" class=\"b\">Gaya tak sentuh</text>\n<rect x=\"12\" y=\"28\" width=\"80\" height=\"122\" rx=\"9\" fill=\"none\" stroke=\"var(--line)\"/>\n<text x=\"52\" y=\"140\" text-anchor=\"middle\" class=\"k b\">Otot</text>\n<path class=\"tepi\" d=\"M50 62L71.6 62.0M82 62L69.0 70.1L69.0 53.9Z\" stroke-width=\"8\"/>\n<path d=\"M50 62L71.6 62.0\" stroke=\"var(--w-j)\" stroke-width=\"4\"/><path d=\"M82 62L69.0 70.1L69.0 53.9Z\" fill=\"var(--w-j)\"/>\n<rect x=\"97\" y=\"28\" width=\"80\" height=\"122\" rx=\"9\" fill=\"none\" stroke=\"var(--line)\"/>\n<text x=\"137\" y=\"140\" text-anchor=\"middle\" class=\"k b\">Pegas</text>\n<path class=\"tepi\" d=\"M164 100L164.0 76.4M164 66L172.1 79.0L155.9 79.0Z\" stroke-width=\"8\"/>\n<path d=\"M164 100L164.0 76.4\" stroke=\"var(--w-j)\" stroke-width=\"4\"/><path d=\"M164 66L172.1 79.0L155.9 79.0Z\" fill=\"var(--w-j)\"/>\n<rect x=\"182\" y=\"28\" width=\"80\" height=\"122\" rx=\"9\" fill=\"none\" stroke=\"var(--line)\"/>\n<text x=\"222\" y=\"140\" text-anchor=\"middle\" class=\"k b\">Gesek</text>\n<path class=\"tepi\" d=\"M214 98L199.4 98.0M189 98L202.0 89.9L202.0 106.1Z\" stroke-width=\"8\"/>\n<path d=\"M214 98L199.4 98.0\" stroke=\"var(--w-j)\" stroke-width=\"4\"/><path d=\"M189 98L202.0 89.9L202.0 106.1Z\" fill=\"var(--w-j)\"/>\n<path d=\"M220 62h22m-5 -5l5 5l-5 5\" fill=\"none\" stroke=\"var(--w-s)\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n<rect x=\"267\" y=\"28\" width=\"80\" height=\"122\" rx=\"9\" fill=\"none\" stroke=\"var(--line)\"/>\n<text x=\"307\" y=\"140\" text-anchor=\"middle\" class=\"k b\">Normal</text>\n<path class=\"tepi\" d=\"M307 85L307.0 58.4M307 48L315.1 61.0L298.9 61.0Z\" stroke-width=\"8\"/>\n<path d=\"M307 85L307.0 58.4\" stroke=\"var(--w-j)\" stroke-width=\"4\"/><path d=\"M307 48L315.1 61.0L298.9 61.0Z\" fill=\"var(--w-j)\"/>\n<rect x=\"12\" y=\"188\" width=\"108\" height=\"122\" rx=\"9\" fill=\"none\" stroke=\"var(--line)\"/>\n<text x=\"66\" y=\"300\" text-anchor=\"middle\" class=\"k b\">Gravitasi</text>\n<path class=\"tepi\" d=\"M66 224L66.0 241.6M66 252L57.9 239.0L74.1 239.0Z\" stroke-width=\"8\"/>\n<path d=\"M66 224L66.0 241.6\" stroke=\"var(--w-j)\" stroke-width=\"4\"/><path d=\"M66 252L57.9 239.0L74.1 239.0Z\" fill=\"var(--w-j)\"/>\n<rect x=\"126\" y=\"188\" width=\"108\" height=\"122\" rx=\"9\" fill=\"none\" stroke=\"var(--line)\"/>\n<text x=\"180\" y=\"300\" text-anchor=\"middle\" class=\"k b\">Magnet</text>\n<path class=\"tepi\" d=\"M207 232L188.4 232.0M178 232L191.0 223.9L191.0 240.1Z\" stroke-width=\"8\"/>\n<path d=\"M207 232L188.4 232.0\" stroke=\"var(--w-j)\" stroke-width=\"4\"/><path d=\"M178 232L191.0 223.9L191.0 240.1Z\" fill=\"var(--w-j)\"/>\n<rect x=\"240\" y=\"188\" width=\"108\" height=\"122\" rx=\"9\" fill=\"none\" stroke=\"var(--line)\"/>\n<text x=\"294\" y=\"300\" text-anchor=\"middle\" class=\"k b\">Listrik</text>\n<path class=\"tepi\" d=\"M294 248L294.0 229.4M294 219L302.1 232.0L285.9 232.0Z\" stroke-width=\"8\"/>\n<path d=\"M294 248L294.0 229.4\" stroke=\"var(--w-j)\" stroke-width=\"4\"/><path d=\"M294 219L302.1 232.0L285.9 232.0Z\" fill=\"var(--w-j)\"/>\n</g></svg>",
+          "src": "gambar/jenis-gaya.webp",
+          "ukuran": [
+            2160,
+            1908
+          ],
+          "caption": "Panah jingga menunjukkan gaya yang dimaksud."
+        },
+        {
+          "type": "text",
+          "html": "<p>Dorongan mesin motor juga termasuk gaya sentuh. Gaya <i>normal</i> adalah dorongan permukaan pada benda yang menempel padanya. Arahnya selalu tegak lurus permukaan itu, dan inilah yang menahan buku supaya tidak jatuh menembus meja.</p>"
         },
         {
           "type": "h",
+          "level": 3,
           "text": "Massa bukan berat"
         },
         {
           "type": "text",
-          "html": "<p>Kamu naik ke timbangan dan layarnya menunjukkan 45&nbsp;kg. Yang kamu baca itu <i>massa</i>, bukan berat.</p>\n<ul><li><b>Massa</b> adalah banyaknya materi dalam benda. Satuannya kilogram, dan nilainya sama di mana pun.</li><li><b>Berat</b> adalah gaya gravitasi pada benda. Satuannya newton, arahnya menuju pusat Bumi, dan nilainya bergantung pada tempat.</li></ul>"
+          "html": "<ul><li><b>Massa</b> adalah banyaknya materi dalam benda. Satuannya kilogram, dan nilainya sama di mana pun.</li><li><b>Berat</b> adalah gaya gravitasi pada benda. Satuannya newton, arahnya menuju pusat Bumi, dan nilainya bergantung pada tempat.</li></ul>"
         },
         {
           "type": "callout",
@@ -544,17 +1171,14 @@
           "html": "\\[w = m \\times g\\]\n<p>\\(g\\) adalah percepatan gravitasi. Di permukaan Bumi nilainya sekitar 9,8&nbsp;m/s² dan sering dibulatkan menjadi 10&nbsp;m/s².</p>"
         },
         {
-          "type": "image",
-          "src": "gambar/massa-berat.svg",
-          "alt": "Tas 5 kg beratnya 50 N di Bumi, 18,5 N di Mars, dan 8 N di Bulan",
-          "caption": "Massa tas tetap 5&nbsp;kg, tetapi beratnya berbeda di tiap tempat.",
-          "width": 520
-        },
-        {
-          "type": "callout",
-          "variant": "info",
-          "title": "Catatan buku",
-          "html": "<p>Tabel 4.1 di halaman 123 memakai judul kolom \"Berat Mobil (gram)\". Gram adalah satuan massa. Kalau yang dimaksud berat, satuannya newton.</p>"
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 262\" role=\"img\" aria-label=\"Tas 5 kg beratnya 50 N di Bumi, 18,5 N di Mars, dan 8 N di Bulan\"><style>.g-massa-berat text{font-size:13px;fill:var(--ink);paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round}.g-massa-berat .b{font-weight:700}.g-massa-berat .m{fill:var(--muted)}.g-massa-berat .k{font-size:12px}.g-massa-berat .tepi{fill:var(--surface);stroke:var(--surface);stroke-linejoin:round}.g-massa-berat .p{fill:#fff;stroke:none}</style><g class=\"g-massa-berat\">\n<text x=\"62\" y=\"62\" text-anchor=\"middle\" class=\"b\">Bumi</text>\n<text x=\"62\" y=\"103\" text-anchor=\"middle\" class=\"k b p\">5 kg</text>\n<path class=\"tepi\" d=\"M62 115L62.0 204.6M62 215L53.9 202.0L70.1 202.0Z\" stroke-width=\"9\"/>\n<path d=\"M62 115L62.0 204.6\" stroke=\"var(--w-j)\" stroke-width=\"5\"/><path d=\"M62 215L53.9 202.0L70.1 202.0Z\" fill=\"var(--w-j)\"/>\n<text x=\"74\" y=\"136\" text-anchor=\"start\" class=\"b\" style=\"fill:var(--ink)\">50 N</text>\n<text x=\"62\" y=\"250\" text-anchor=\"middle\"><tspan font-style='italic'>g</tspan> = 10 m/s<tspan dy='-4' font-size='10'>2</tspan></text>\n<text x=\"180\" y=\"62\" text-anchor=\"middle\" class=\"b\">Mars</text>\n<text x=\"180\" y=\"103\" text-anchor=\"middle\" class=\"k b p\">5 kg</text>\n<path class=\"tepi\" d=\"M180 115L180.0 141.6M180 152L171.9 139.0L188.1 139.0Z\" stroke-width=\"9\"/>\n<path d=\"M180 115L180.0 141.6\" stroke=\"var(--w-j)\" stroke-width=\"5\"/><path d=\"M180 152L171.9 139.0L188.1 139.0Z\" fill=\"var(--w-j)\"/>\n<text x=\"192\" y=\"136\" text-anchor=\"start\" class=\"b\" style=\"fill:var(--ink)\">18,5 N</text>\n<text x=\"180\" y=\"250\" text-anchor=\"middle\"><tspan font-style='italic'>g</tspan> = 3,7 m/s<tspan dy='-4' font-size='10'>2</tspan></text>\n<text x=\"298\" y=\"62\" text-anchor=\"middle\" class=\"b\">Bulan</text>\n<text x=\"298\" y=\"103\" text-anchor=\"middle\" class=\"k b p\">5 kg</text>\n<path class=\"tepi\" d=\"M298 115L298.0 123.3M298 131L292.0 121.4L304.0 121.4Z\" stroke-width=\"8\"/>\n<path d=\"M298 115L298.0 123.3\" stroke=\"var(--w-j)\" stroke-width=\"4\"/><path d=\"M298 131L292.0 121.4L304.0 121.4Z\" fill=\"var(--w-j)\"/>\n<text x=\"310\" y=\"136\" text-anchor=\"start\" class=\"b\" style=\"fill:var(--ink)\">8 N</text>\n<text x=\"298\" y=\"250\" text-anchor=\"middle\"><tspan font-style='italic'>g</tspan> = 1,6 m/s<tspan dy='-4' font-size='10'>2</tspan></text>\n</g></svg>",
+          "src": "gambar/massa-berat.webp",
+          "ukuran": [
+            2160,
+            1572
+          ],
+          "caption": "Massa tas tetap 5&nbsp;kg, tetapi beratnya berbeda di tiap tempat."
         },
         {
           "type": "example",
@@ -565,6 +1189,34 @@
             "Di Mars massanya tetap 18&nbsp;kg, jadi \\(w = 18 \\times 3{,}7 = 66{,}6\\) N."
           ],
           "answer": "180&nbsp;N di Bumi dan 66,6&nbsp;N di Mars."
+        },
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "Catatan buku",
+          "html": "<p>Tabel 4.1 di halaman 123 memakai judul kolom \"Berat Mobil (gram)\". Gram adalah satuan massa. Kalau yang dimaksud berat, satuannya newton.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Di dunia nyata",
+          "ikon": "globe",
+          "judul": "Timbangan badan"
+        },
+        {
+          "type": "nyata",
+          "items": [
+            {
+              "judul": "Angka kilogram di timbangan badan",
+              "ikon": "timbangan",
+              "html": "<p>Layarnya menunjukkan kilogram, yaitu massa. Yang sebenarnya dirasakan timbangan adalah gaya tekan kakimu, lalu diubah menjadi kilogram memakai gravitasi Bumi. Di Bulan, timbangan yang sama akan menunjukkan angka yang salah.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
@@ -591,6 +1243,19 @@
           "answer": "B",
           "hint": "Cari massanya dari berat di Bumi. Apakah massa berubah di Bulan?",
           "explanation": "Massanya \\(m = \\dfrac{w}{g} = \\dfrac{45}{10} = 4{,}5\\) kg, dan massa tidak berubah di mana pun. Yang mengecil di Bulan adalah beratnya."
+        },
+        {
+          "type": "check",
+          "question": "<p>Tas bermassa 5&nbsp;kg dibawa ke Mars (\\(g = 3{,}7\\) m/s²). Beratnya di sana adalah&nbsp;…</p>",
+          "options": {
+            "A": "18,5&nbsp;N",
+            "B": "5&nbsp;N",
+            "C": "50&nbsp;N",
+            "D": "1,35&nbsp;N"
+          },
+          "answer": "A",
+          "hint": "Kalikan massa dengan gravitasi tempat itu.",
+          "explanation": "\\(w = m \\times g = 5 \\times 3{,}7 = 18{,}5\\) N. Angka 50&nbsp;N muncul kalau memakai gravitasi Bumi."
         }
       ]
     },
@@ -598,7 +1263,10 @@
       "id": "gaya-gesek",
       "title": "Gaya Gesek",
       "kind": "simulasi",
-      "duration": "8 menit",
+      "duration": "9 menit",
+      "ringkas": "Lemari yang berat menolak bergeser, lalu tiba-tiba terasa ringan. Dorong kotaknya sedikit demi sedikit.",
+      "pola": "sains",
+      "sampul": "gambar/mendorong-lemari.webp",
       "soal": [
         [
           6,
@@ -608,34 +1276,118 @@
       ],
       "blocks": [
         {
-          "type": "text",
-          "html": "<p>Geser sebuah buku di atas meja, lalu lepaskan. Bukunya melambat dan berhenti. Yang menghentikannya adalah <b>gaya gesek</b>, gaya yang muncul saat dua permukaan bergesekan. Arahnya berlawanan dengan gerak benda: buku bergeser ke kanan, gaya geseknya ke kiri.</p>\n<p>Gaya gesek makin besar kalau permukaannya makin kasar, atau kalau kedua permukaan makin kuat saling menekan. Karena itu, menggeser lemari penuh lebih berat daripada menggeser lemari kosong.</p>"
-        },
-        {
-          "type": "h",
-          "text": "Saat diam dan saat bergerak"
-        },
-        {
-          "type": "text",
-          "html": "<p>Pernah mendorong lemari yang tidak mau bergeser? Selama lemari diam, lantai menahannya dengan <b>gaya gesek statis</b>. Besarnya menyesuaikan dorongan: didorong 40&nbsp;N, gesekannya juga 40&nbsp;N.</p>\n<p>Tetapi gaya gesek statis punya batas. Kalau doronganmu melewati batas itu, lemari mulai bergerak. Sejak saat itu yang bekerja <b>gaya gesek kinetis</b>, yang biasanya lebih kecil dari batas tadi. Itulah sebabnya mendorong terasa lebih ringan setelah lemarinya bergerak.</p>"
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Lemari yang tidak mau bergeser"
         },
         {
           "type": "image",
-          "src": "gambar/gesek-statis-kinetis.svg",
-          "alt": "Kotak 20 kg: didorong 40 N gesekannya 40 N dan diam; didorong 80 N gesekannya 80 N dan masih diam; didorong 90 N gesekannya 60 N dan bergerak",
-          "caption": "Kotak 20&nbsp;kg di lantai kayu. Batas gesek statisnya 80&nbsp;N dan gesek kinetisnya 60&nbsp;N.",
-          "width": 520
+          "src": "gambar/mendorong-lemari.webp",
+          "alt": "Seseorang mendorong lemari kayu besar di lantai kamar",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Kamu mendorong lemari pelan-pelan, dan lemarinya diam. Kamu dorong lebih kuat, masih diam. Tiba-tiba lemari itu bergeser, dan setelah itu mendorongnya justru terasa lebih ringan.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Apa yang menahan lemari itu, dan kenapa tahanannya berubah?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Kapan dorongannya paling berat?"
+        },
+        {
+          "type": "tebak",
+          "id": "lemari-terberat",
+          "question": "<p>Kapan kamu harus mendorong lemari paling kuat?</p>",
+          "options": [
+            "Tepat sebelum lemarinya bergeser",
+            "Saat lemarinya sudah bergeser",
+            "Sama saja, karena beratnya tidak berubah"
+          ],
+          "benar": 0,
+          "terbukti": "Lantai bisa menahan lemari yang diam lebih kuat daripada lemari yang sudah bergeser.",
+          "meleset": "Beratnya memang tetap, tetapi tahanan lantainya berubah. Lantai menahan paling kuat tepat sebelum lemari bergeser."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Dorong sedikit demi sedikit",
+          "utama": true
         },
         {
           "type": "sim",
+          "nama": "dorong-kotak",
           "src": "sim/dorong-kotak.html",
           "title": "Gaya, gesekan, dan gerak kotak",
           "height": 640,
-          "caption": "Naikkan gaya dorong sedikit demi sedikit. Pada berapa newton kotaknya mulai bergerak? Bandingkan lantai kayu, es, dan karpet."
+          "caption": "Panah biru dorongan, panah jingga gesekan. Untuk misi terakhir, kotaknya harus dibuat bergerak dulu.",
+          "misi": [
+            {
+              "k": "batas",
+              "t": "Kotak 20&nbsp;kg di lantai kayu: cari dorongan terkecil yang membuatnya bergerak"
+            },
+            {
+              "k": "karpet",
+              "t": "Dorong kotak di karpet dengan 120&nbsp;N atau lebih tanpa membuatnya bergerak"
+            },
+            {
+              "k": "tetap",
+              "t": "Buat kotak bergerak dengan kecepatan tetap"
+            }
+          ]
         },
         {
-          "type": "h",
-          "text": "Menguntungkan atau merugikan"
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Dua macam gaya gesek"
+        },
+        {
+          "type": "callout",
+          "variant": "definisi",
+          "title": "Gaya gesek",
+          "html": "<p>Gaya yang muncul saat dua permukaan bergesekan atau hampir bergeser. Arahnya berlawanan dengan gerak benda. Makin kasar permukaannya dan makin kuat keduanya saling menekan, makin besar gesekannya.</p>"
+        },
+        {
+          "type": "text",
+          "html": "<ul><li><b>Gaya gesek statis</b> bekerja selama benda diam. Besarnya menyamai dorongan, tetapi ada batasnya.</li><li><b>Gaya gesek kinetis</b> bekerja setelah benda bergerak. Biasanya lebih kecil daripada batas tadi, jadi mendorongnya terasa lebih ringan.</li></ul>"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 292\" role=\"img\" aria-label=\"Kotak 20 kg: didorong 40 N gesekannya 40 N dan diam; didorong 80 N gesekannya 80 N dan masih diam; didorong 90 N gesekannya 60 N dan bergerak\"><style>.g-gesek-statis-kinetis text{font-size:13px;fill:var(--ink);paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round}.g-gesek-statis-kinetis .b{font-weight:700}.g-gesek-statis-kinetis .m{fill:var(--muted)}.g-gesek-statis-kinetis .k{font-size:12px}.g-gesek-statis-kinetis .tepi{fill:var(--surface);stroke:var(--surface);stroke-linejoin:round}</style><g class=\"g-gesek-statis-kinetis\">\n<text x=\"166\" y=\"51.5\" text-anchor=\"middle\" class=\"k b\">20 kg</text>\n<path class=\"tepi\" d=\"M186 46L219.6 46.0M230 46L217.0 54.1L217.0 37.9Z\" stroke-width=\"9\"/>\n<path d=\"M186 46L219.6 46.0\" stroke=\"var(--w-d)\" stroke-width=\"5\"/><path d=\"M230 46L217.0 54.1L217.0 37.9Z\" fill=\"var(--w-d)\"/>\n<path class=\"tepi\" d=\"M146 58L112.4 58.0M102 58L115.0 49.9L115.0 66.1Z\" stroke-width=\"9\"/>\n<path d=\"M146 58L112.4 58.0\" stroke=\"var(--w-j)\" stroke-width=\"5\"/><path d=\"M102 58L115.0 49.9L115.0 66.1Z\" fill=\"var(--w-j)\"/>\n<text x=\"193\" y=\"34\" text-anchor=\"start\" style=\"fill:var(--w-d)\">dorong 40 N</text>\n<text x=\"139\" y=\"46\" text-anchor=\"end\" style=\"fill:var(--ink)\">gesek 40 N</text>\n<text x=\"20\" y=\"86\" text-anchor=\"start\" style=\"font-size:13px\"><tspan font-weight=\"700\">Diam</tspan>: gesekan menyamai dorongan</text>\n<text x=\"166\" y=\"147.5\" text-anchor=\"middle\" class=\"k b\">20 kg</text>\n<path class=\"tepi\" d=\"M186 142L263.6 142.0M274 142L261.0 150.1L261.0 133.9Z\" stroke-width=\"9\"/>\n<path d=\"M186 142L263.6 142.0\" stroke=\"var(--w-d)\" stroke-width=\"5\"/><path d=\"M274 142L261.0 150.1L261.0 133.9Z\" fill=\"var(--w-d)\"/>\n<path class=\"tepi\" d=\"M146 154L68.4 154.0M58 154L71.0 145.9L71.0 162.1Z\" stroke-width=\"9\"/>\n<path d=\"M146 154L68.4 154.0\" stroke=\"var(--w-j)\" stroke-width=\"5\"/><path d=\"M58 154L71.0 145.9L71.0 162.1Z\" fill=\"var(--w-j)\"/>\n<text x=\"193\" y=\"130\" text-anchor=\"start\" style=\"fill:var(--w-d)\">dorong 80 N</text>\n<text x=\"139\" y=\"142\" text-anchor=\"end\" style=\"fill:var(--ink)\">gesek 80 N</text>\n<text x=\"20\" y=\"182\" text-anchor=\"start\" style=\"font-size:13px\"><tspan font-weight=\"700\">Masih diam</tspan>: gesekan mencapai batasnya</text>\n<text x=\"166\" y=\"243.5\" text-anchor=\"middle\" class=\"k b\">20 kg</text>\n<path class=\"tepi\" d=\"M186 238L274.6 238.0M285 238L272.0 246.1L272.0 229.9Z\" stroke-width=\"9\"/>\n<path d=\"M186 238L274.6 238.0\" stroke=\"var(--w-d)\" stroke-width=\"5\"/><path d=\"M285 238L272.0 246.1L272.0 229.9Z\" fill=\"var(--w-d)\"/>\n<path class=\"tepi\" d=\"M146 250L90.4 250.0M80 250L93.0 241.9L93.0 258.1Z\" stroke-width=\"9\"/>\n<path d=\"M146 250L90.4 250.0\" stroke=\"var(--w-j)\" stroke-width=\"5\"/><path d=\"M80 250L93.0 241.9L93.0 258.1Z\" fill=\"var(--w-j)\"/>\n<text x=\"193\" y=\"226\" text-anchor=\"start\" style=\"fill:var(--w-d)\">dorong 90 N</text>\n<text x=\"139\" y=\"238\" text-anchor=\"end\" style=\"fill:var(--ink)\">gesek 60 N</text>\n<text x=\"20\" y=\"278\" text-anchor=\"start\" style=\"font-size:13px\"><tspan font-weight=\"700\">Bergerak</tspan>: gesekan turun menjadi gaya gesek kinetis</text>\n</g></svg>",
+          "src": "gambar/gesek-statis-kinetis.webp",
+          "ukuran": [
+            2160,
+            1752
+          ],
+          "caption": "Kotak 20&nbsp;kg di lantai kayu. Batas gesek statisnya 80&nbsp;N dan gesek kinetisnya 60&nbsp;N."
+        },
+        {
+          "type": "example",
+          "title": "Contoh soal",
+          "question": "<p>Sebuah meja punya batas gesek statis 120&nbsp;N dan gaya gesek kinetis 90&nbsp;N. Berapa gaya geseknya kalau meja itu didorong (a) 70&nbsp;N, (b) 130&nbsp;N?</p>",
+          "steps": [
+            "Dorongan 70&nbsp;N belum melewati 120&nbsp;N, jadi meja tetap diam. Gaya gesek statisnya menyamai dorongan, yaitu 70&nbsp;N.",
+            "Dorongan 130&nbsp;N melewati 120&nbsp;N, jadi meja bergerak. Yang bekerja sekarang gaya gesek kinetis, yaitu 90&nbsp;N."
+          ],
+          "answer": "(a) 70&nbsp;N, (b) 90&nbsp;N."
+        },
+        {
+          "type": "bagian",
+          "nama": "Di dunia nyata",
+          "ikon": "globe",
+          "judul": "Kadang dicari, kadang dihindari"
         },
         {
           "type": "text",
@@ -648,14 +1400,10 @@
           "html": "<p>Halaman 127 menulis bahwa Shinkansen berjalan di atas rel magnet. Shinkansen yang beroperasi sekarang memakai roda di atas rel. Kereta Jepang yang <a href=\"https://www.japan.go.jp/tomodachi/2017/spring2017/the_japanese_technology.html\">melayang dengan magnet</a> dikembangkan untuk jalur baru yang masih dibangun.</p>"
         },
         {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Sebuah meja punya batas gesek statis 120&nbsp;N dan gaya gesek kinetis 90&nbsp;N. Berapa gaya geseknya kalau meja itu didorong (a) 70&nbsp;N, (b) 130&nbsp;N?</p>",
-          "steps": [
-            "Dorongan 70&nbsp;N belum melewati 120&nbsp;N, jadi meja tetap diam. Gaya gesek statisnya menyamai dorongan, yaitu 70&nbsp;N.",
-            "Dorongan 130&nbsp;N melewati 120&nbsp;N, jadi meja bergerak. Yang bekerja sekarang gaya gesek kinetis, yaitu 90&nbsp;N."
-          ],
-          "answer": "(a) 70&nbsp;N, (b) 90&nbsp;N."
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
@@ -682,14 +1430,31 @@
           "answer": "B",
           "hint": "Oli membuat permukaan lebih licin. Rem bekerja dengan apa?",
           "explanation": "Rem memperlambat roda dengan gesekan. Oli membuat permukaannya licin sehingga gaya geseknya berkurang dan rem kurang pakem."
+        },
+        {
+          "type": "check",
+          "question": "<p>Sebuah peti bisa ditahan lantai sampai 45&nbsp;N sebelum bergeser. Peti itu didorong 30&nbsp;N dan tetap diam. Gaya geseknya adalah&nbsp;…</p>",
+          "options": {
+            "A": "0&nbsp;N",
+            "B": "15&nbsp;N",
+            "C": "45&nbsp;N",
+            "D": "30&nbsp;N"
+          },
+          "answer": "D",
+          "hint": "Petinya diam, jadi berapa resultan gayanya?",
+          "explanation": "Peti diam, jadi resultannya nol dan gesekannya tepat mengimbangi dorongan, yaitu 30&nbsp;N. Angka 45&nbsp;N baru tercapai saat peti hampir bergeser."
         }
       ]
     },
     {
       "id": "hukum-1-newton",
       "title": "Hukum I Newton",
-      "kind": "artikel",
-      "duration": "6 menit",
+      "kind": "simulasi",
+      "duration": "10 menit",
+      "ringkas": "Dulu orang mengira benda hanya bergerak kalau didorong terus. Sebuah bola menunjukkan hal lain.",
+      "pola": "sains",
+      "sampul": "gambar/bola-lapangan.webp",
+      "skrip": "gaya",
       "soal": [
         [
           12,
@@ -698,8 +1463,122 @@
       ],
       "blocks": [
         {
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Apakah semua benda akhirnya berhenti?"
+        },
+        {
+          "type": "image",
+          "src": "gambar/bola-lapangan.webp",
+          "alt": "Bola sepak di atas rumput lapangan, dengan gawang dan pepohonan di belakangnya",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
+        },
+        {
           "type": "text",
-          "html": "<p>Bola yang menggelinding di lapangan lama-lama berhenti. Kelihatannya semua benda memang akan berhenti sendiri. Padahal bola itu dihentikan oleh gesekan rumput dan udara. Di permukaan yang makin licin, bola menggelinding makin jauh. Kalau tidak ada gesekan sama sekali, bola tidak akan berhenti.</p>"
+          "html": "<p>Bola yang menggelinding di lapangan lama-lama berhenti. Buku yang digeser di meja juga berhenti. Kelihatannya semua benda memang akan berhenti sendiri kalau tidak didorong terus.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Bola itu berhenti sendiri, atau ada yang menghentikannya?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Cerita penemuannya",
+          "ikon": "cerita",
+          "judul": "Dari didorong terus sampai tidak perlu didorong"
+        },
+        {
+          "type": "cerita",
+          "panel": [
+            {
+              "judul": "Abad ke-4 SM · Athena",
+              "src": "gambar/cerita-aristoteles.webp",
+              "alt": "Gerobak kayu berisi karung berhenti di jalan batu dekat bangunan bertiang",
+              "ukuran": [
+                1200,
+                800
+              ],
+              "html": "<p>Aristoteles berpendapat benda di Bumi hanya bergerak selama didorong. Gerobak yang tidak ditarik lagi memang berhenti.</p>"
+            },
+            {
+              "judul": "1638 · Leiden",
+              "src": "gambar/cerita-galileo.webp",
+              "alt": "Bola kuningan menuruni papan miring di kiri lalu menaiki papan yang lebih landai di kanan",
+              "ukuran": [
+                1200,
+                800
+              ],
+              "html": "<p>Buku Galileo tentang gerak terbit. Ia menggelindingkan bola di papan miring, lalu bernalar: di bidang datar tanpa hambatan dan tanpa ujung, geraknya tidak akan berakhir.</p>"
+            },
+            {
+              "judul": "1687 · London",
+              "src": "gambar/cerita-newton.webp",
+              "alt": "Buku tebal terbuka di meja kayu dengan pena bulu, botol tinta, dan lilin",
+              "ukuran": [
+                1200,
+                800
+              ],
+              "html": "<p>Isaac Newton menerbitkan <i>Principia</i>. Gagasan itu ditulis sebagai hukum gerak yang pertama dari tiga hukumnya.</p>"
+            }
+          ],
+          "sumber": "Sumber: <a href=\"https://www.pas.rochester.edu/~blackman/ast104/aristotle_dynamics13.html\">Universitas Rochester</a>, <a href=\"https://research.engineering.nyu.edu/~jbain/mms/lectures/15.GalileoMotion.pdf\">Universitas New York</a>, <a href=\"https://en.wikipedia.org/wiki/Two_New_Sciences\">Wikipedia</a>, <a href=\"https://exhibitions.lib.cam.ac.uk/linesofthought/?p=168\">Cambridge</a>, dan <a href=\"https://special-collections.wp.st-andrews.ac.uk/?p=11828\">St Andrews</a>. Buku Newton yang penuh coretan perbaikannya sendiri <a href=\"https://cudl.lib.cam.ac.uk/view/PR-ADV-B-00039-00001\">bisa dibuka secara daring</a>."
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Kalau gesekannya benar-benar hilang"
+        },
+        {
+          "type": "tebak",
+          "id": "tanpa-gesekan",
+          "question": "<p>Bola digelindingkan di permukaan datar yang sama sekali tidak bergesekan, dan tidak ada udara. Apa yang terjadi?</p>",
+          "options": [
+            "Bola makin lama makin cepat",
+            "Bola tetap berhenti, hanya lebih jauh",
+            "Bola terus bergerak dengan kecepatan yang sama"
+          ],
+          "benar": 2,
+          "terbukti": "Tidak ada gaya yang mengubah geraknya, jadi kecepatannya tetap.",
+          "meleset": "Untuk makin cepat atau makin lambat, harus ada gaya. Tanpa gesekan dan dorongan, kecepatan bola tetap."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Empat permukaan, satu bola",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "gelinding",
+          "title": "Gelindingkan bolanya",
+          "caption": "<p>Waktunya dipercepat 5 kali. Kecepatan awal dan besar gesekannya angka contoh.</p>",
+          "misi": [
+            {
+              "k": "rumput",
+              "t": "Gelindingkan bola di rumput sampai berhenti"
+            },
+            {
+              "k": "jauh",
+              "t": "Cari permukaan yang membuat bola baru berhenti setelah lewat 40&nbsp;m"
+            },
+            {
+              "k": "terus",
+              "t": "Cari permukaan yang membuat bola tidak pernah berhenti"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Resultan nol, gerak tidak berubah"
         },
         {
           "type": "callout",
@@ -708,35 +1587,18 @@
           "html": "\\[\\Sigma F = 0\\]\n<p>Kalau resultan gayanya nol, benda yang diam akan tetap diam, dan benda yang bergerak akan terus bergerak lurus dengan kecepatan tetap.</p>"
         },
         {
-          "type": "image",
-          "src": "gambar/resultan-nol.svg",
-          "alt": "Buku diam di meja: gaya normal sama besar dengan berat. Kotak bergerak dengan kecepatan tetap: dorongan sama besar dengan gesekan",
-          "caption": "Dua keadaan dengan resultan gaya nol.",
-          "width": 520
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 206\" role=\"img\" aria-label=\"Kiri: buku diam di meja, gaya normal ke atas sama panjang dengan berat ke bawah. Kanan: peti bergerak ke kanan dengan kecepatan tetap, dorongan sama panjang dengan gesekan.\"><style>.nol text{font-size:13px;fill:var(--ink)}.nol .b{font-weight:700;font-size:14px}.nol .m{fill:var(--muted)}.nol .tepi{fill:var(--surface);stroke:var(--surface);stroke-width:9;stroke-linejoin:round}</style><g class=\"nol\">\n<text x=\"84\" y=\"18\" text-anchor=\"middle\" class=\"b\">Diam</text>\n<text x=\"264\" y=\"18\" text-anchor=\"middle\" class=\"b\">Kecepatan tetap</text>\n<path d=\"M177 8V198\" stroke=\"var(--line)\" stroke-width=\"1.4\"/>\n<path class=\"tepi\" d=\"M84 112L84 69M84 56L92 69L76 69Z\"/><path d=\"M84 112L84 69\" stroke=\"var(--w-d)\" stroke-width=\"5\"/><path d=\"M84 56L92 69L76 69Z\" fill=\"var(--w-d)\"/>\n<path class=\"tepi\" d=\"M84 124L84 167M84 180L76 167L92 167Z\"/><path d=\"M84 124L84 167\" stroke=\"var(--w-j)\" stroke-width=\"5\"/><path d=\"M84 180L76 167L92 167Z\" fill=\"var(--w-j)\"/>\n<text x=\"94\" y=\"66\" text-anchor=\"start\">gaya normal</text>\n<text x=\"95\" y=\"172\" text-anchor=\"start\">berat</text>\n<path class=\"tepi\" d=\"M288 126L327 126M340 126L327 134L327 118Z\"/><path d=\"M288 126L327 126\" stroke=\"var(--w-d)\" stroke-width=\"5\"/><path d=\"M340 126L327 134L327 118Z\" fill=\"var(--w-d)\"/>\n<path class=\"tepi\" d=\"M240 126L201 126M188 126L201 118L201 134Z\"/><path d=\"M240 126L201 126\" stroke=\"var(--w-j)\" stroke-width=\"5\"/><path d=\"M188 126L201 118L201 134Z\" fill=\"var(--w-j)\"/>\n<text x=\"318\" y=\"112\" text-anchor=\"middle\">dorong</text>\n<text x=\"210\" y=\"112\" text-anchor=\"middle\">gesek</text>\n<path d=\"M233 74h60m-8 -7l8 7l-8 7\" fill=\"none\" stroke=\"var(--w-s)\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n<text x=\"263\" y=\"62\" text-anchor=\"middle\" style=\"font-weight:700\">v tetap</text>\n<text x=\"264\" y=\"176\" text-anchor=\"middle\" class=\"m\">dorong = gesek</text>\n<text x=\"84\" y=\"200\" text-anchor=\"middle\" class=\"m\">normal = berat</text>\n<text x=\"264\" y=\"200\" text-anchor=\"middle\" class=\"m\">resultan 0</text>\n</g></svg>",
+          "src": "gambar/resultan-nol.webp",
+          "ukuran": [
+            2160,
+            1236
+          ],
+          "caption": "Dua keadaan dengan resultan gaya nol."
         },
         {
           "type": "text",
-          "html": "<p>Perhatikan kotak di sebelah kanan. Kotak itu bergerak, tetapi gaya dorongnya tidak lebih besar dari gaya geseknya. Untuk <i>mempertahankan</i> kecepatan, dorongan cukup sama besar dengan gesekan. Dorongan yang lebih besar akan membuatnya makin cepat.</p>"
-        },
-        {
-          "type": "h",
-          "text": "Kelembaman"
-        },
-        {
-          "type": "text",
-          "html": "<p>Kecenderungan benda untuk mempertahankan keadaan geraknya disebut <b>kelembaman</b> atau <i>inersia</i>. Makin besar massanya, makin besar kelembamannya. Itu sebabnya truk bermuatan penuh sulit digerakkan dan juga sulit dihentikan.</p>"
-        },
-        {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Sabuk Pengaman",
-          "html": "<p>Saat mobil berhenti mendadak, tubuhmu cenderung tetap bergerak maju dengan kecepatan semula. Sabuk pengaman memberi gaya yang menahan tubuhmu, supaya bukan dasbor yang menghentikannya.</p>"
-        },
-        {
-          "type": "callout",
-          "variant": "info",
-          "title": "Catatan buku",
-          "html": "<p>Gambar 4.13 di halaman 129 memasukkan pendulum yang berayun, roket yang meluncur, dan kereta luncur sebagai contoh Hukum I. Kecepatan ketiganya terus berubah, jadi resultan gayanya tidak nol. Contoh yang tepat adalah mobil yang berhenti di lampu merah dan bola yang diam.</p>"
+          "html": "<p>Kotak di kanan bergerak, tetapi dorongannya tidak lebih besar daripada gesekannya. Untuk <i>mempertahankan</i> kecepatan, dorongan cukup sama besar dengan gesekan.</p>"
         },
         {
           "type": "example",
@@ -747,6 +1609,45 @@
             "Ada dua gaya: berat ke bawah dan hambatan udara ke atas. Supaya resultannya nol, keduanya harus sama besar."
           ],
           "answer": "800&nbsp;N ke atas."
+        },
+        {
+          "type": "callout",
+          "variant": "definisi",
+          "title": "Kelembaman (inersia)",
+          "html": "<p>Kecenderungan benda mempertahankan keadaan geraknya. Makin besar massanya, makin besar kelembamannya. Karena itu truk bermuatan penuh sulit digerakkan dan juga sulit dihentikan.</p>"
+        },
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "Catatan buku",
+          "html": "<p>Gambar 4.13 di halaman 129 memasukkan pendulum yang berayun, roket yang meluncur, dan kereta luncur sebagai contoh Hukum I. Kecepatan ketiganya terus berubah, jadi resultan gayanya tidak nol. Contoh yang tepat adalah mobil yang berhenti di lampu merah dan bola yang diam.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Di dunia nyata",
+          "ikon": "globe",
+          "judul": "Terus melaju"
+        },
+        {
+          "type": "nyata",
+          "items": [
+            {
+              "judul": "Voyager di luar angkasa",
+              "ikon": "planet",
+              "html": "<p>Pesawat Voyager 1 dan 2 diluncurkan pada 1977. Hampir tidak ada yang memperlambatnya di antara bintang-bintang, jadi keduanya <a href=\"https://www.jpl.nasa.gov/news/nasas-voyager-spacecraft-still-reaching-for-the-stars-after-40-years/\">terus melaju lebih dari 48.000&nbsp;km/jam</a>.</p>"
+            },
+            {
+              "judul": "Sabuk pengaman",
+              "ikon": "perisai",
+              "html": "<p>Saat mobil berhenti mendadak, tubuhmu cenderung tetap bergerak maju. Sabuk pengaman memberi gaya yang menahan tubuhmu, supaya bukan dasbor yang menghentikannya.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
@@ -773,14 +1674,31 @@
           "answer": "A",
           "hint": "Apakah kecepatannya berubah?",
           "explanation": "Kecepatan dan arahnya tetap, jadi resultan gayanya nol. Dorongan mesin tepat diimbangi oleh gesekan dan hambatan udara."
+        },
+        {
+          "type": "check",
+          "question": "<p>Bola besi dan bola plastik yang sama besar diletakkan diam di lantai. Mana yang lebih sulit digerakkan?</p>",
+          "options": {
+            "A": "bola plastik, karena lebih ringan",
+            "B": "bola besi, karena massanya lebih besar",
+            "C": "sama saja, karena ukurannya sama",
+            "D": "sama saja, karena keduanya diam"
+          },
+          "answer": "B",
+          "hint": "Apa yang menentukan besarnya kelembaman?",
+          "explanation": "Makin besar massanya, makin besar kelembamannya, jadi makin sulit gerak benda itu diubah. Ukurannya tidak menentukan."
         }
       ]
     },
     {
       "id": "hukum-2-newton",
       "title": "Hukum II Newton",
-      "kind": "artikel",
-      "duration": "7 menit",
+      "kind": "simulasi",
+      "duration": "11 menit",
+      "ringkas": "Kereta belanja kosong melesat, yang penuh hampir tidak bergerak. Atur gaya dan massanya, lalu temukan hubungannya.",
+      "pola": "sains",
+      "sampul": "gambar/dua-kereta-belanja.webp",
+      "skrip": "gaya",
       "soal": [
         [
           16
@@ -788,21 +1706,96 @@
       ],
       "blocks": [
         {
-          "type": "text",
-          "html": "<p>Kalau resultan gayanya tidak nol, kecepatan benda berubah. Benda itu mendapat percepatan. Seberapa besar? Bayangkan mendorong kereta belanja yang kosong, lalu yang penuh, dengan tenaga yang sama.</p>"
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Kereta belanja kosong dan penuh"
         },
         {
           "type": "image",
-          "src": "gambar/gaya-massa-percepatan.svg",
-          "alt": "Gerobak 2 kg ditarik 8 N percepatannya 4 m/s kuadrat; ditarik 16 N menjadi 8 m/s kuadrat; gerobak 4 kg ditarik 8 N menjadi 2 m/s kuadrat",
-          "caption": "Gaya dua kali lipat, percepatannya dua kali lipat. Massa dua kali lipat, percepatannya tinggal setengah.",
-          "width": 520
+          "src": "gambar/dua-kereta-belanja.webp",
+          "alt": "Seorang anak mendorong kereta belanja kosong dan seorang lagi mendorong kereta yang penuh",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Kamu mendorong kereta belanja kosong, dan keretanya langsung melaju. Lalu kamu mendorong kereta yang penuh dengan tenaga yang sama. Kali ini keretanya bergerak pelan sekali.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Seberapa besar pengaruh gaya dan massa pada percepatan?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Massanya dua kali lipat"
+        },
+        {
+          "type": "tebak",
+          "id": "massa-ganda",
+          "question": "<p>Gerobak ditarik dengan gaya tetap di lantai licin. Muatannya ditambah sampai massanya dua kali lipat. Percepatannya menjadi&nbsp;…</p>",
+          "options": [
+            "tetap sama",
+            "setengahnya",
+            "dua kali lipat"
+          ],
+          "benar": 1,
+          "terbukti": "Gayanya sama tetapi benda yang dipercepat dua kali lebih banyak, jadi percepatannya tinggal setengah.",
+          "meleset": "Massa yang lebih besar lebih sulit dipercepat. Dengan gaya yang sama, massa dua kali lipat membuat percepatannya tinggal setengah."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Tarik gerobaknya",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "gerobak",
+          "title": "Gaya, gesekan, dan massa",
+          "caption": "<p>Titik hijau menandai posisi gerobak setiap setengah detik.</p>",
+          "misi": [
+            {
+              "k": "empat",
+              "t": "Tanpa gesekan, buat percepatan 4&nbsp;m/s² untuk gerobak 9&nbsp;kg"
+            },
+            {
+              "k": "gesek",
+              "t": "Dengan gesekan 10&nbsp;N, buat percepatan tepat 2&nbsp;m/s²"
+            },
+            {
+              "k": "diam",
+              "t": "Tarik gerobak 10&nbsp;N atau lebih, tetapi percepatannya tetap nol"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Gaya dibagi massa"
         },
         {
           "type": "callout",
           "variant": "rumus",
           "title": "Hukum II Newton",
           "html": "\\[a = \\frac{\\Sigma F}{m}\\]\n<p>Percepatan sebanding dengan resultan gaya dan berbanding terbalik dengan massa. Arahnya sama dengan arah resultan gaya.</p>"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 268\" role=\"img\" aria-label=\"Gerobak 2 kg ditarik 8 N percepatannya 4 m/s kuadrat; ditarik 16 N menjadi 8 m/s kuadrat; gerobak 4 kg ditarik 8 N menjadi 2 m/s kuadrat\"><style>.g-gaya-massa-percepatan text{font-size:13px;fill:var(--ink);paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round}.g-gaya-massa-percepatan .b{font-weight:700}.g-gaya-massa-percepatan .m{fill:var(--muted)}.g-gaya-massa-percepatan .k{font-size:12px}.g-gaya-massa-percepatan .tepi{fill:var(--surface);stroke:var(--surface);stroke-linejoin:round}</style><g class=\"g-gaya-massa-percepatan\">\n<text x=\"14\" y=\"18\" text-anchor=\"start\" class=\"b\">Massa dan gaya</text>\n<text x=\"236\" y=\"18\" text-anchor=\"start\" class=\"b\">Percepatan</text>\n<text x=\"47\" y=\"54\" text-anchor=\"middle\" class=\"k b\">2 kg</text>\n<path class=\"tepi\" d=\"M82 68L121.6 68.0M132 68L119.0 76.1L119.0 59.9Z\" stroke-width=\"9\"/>\n<path d=\"M82 68L121.6 68.0\" stroke=\"var(--w-d)\" stroke-width=\"5\"/><path d=\"M132 68L119.0 76.1L119.0 59.9Z\" fill=\"var(--w-d)\"/>\n<text x=\"104\" y=\"56\" text-anchor=\"middle\">8 N</text>\n<path class=\"tepi\" d=\"M238 68L271.6 68.0M282 68L269.0 76.1L269.0 59.9Z\" stroke-width=\"9\"/>\n<path d=\"M238 68L271.6 68.0\" stroke=\"var(--w-s)\" stroke-width=\"5\"/><path d=\"M282 68L269.0 76.1L269.0 59.9Z\" fill=\"var(--w-s)\"/>\n<text x=\"238\" y=\"56\" text-anchor=\"start\">4 m/s<tspan dy=\"-4\" font-size=\"10\">2</tspan></text>\n<text x=\"47\" y=\"126\" text-anchor=\"middle\" class=\"k b\">2 kg</text>\n<path class=\"tepi\" d=\"M82 140L177.6 140.0M188 140L175.0 148.1L175.0 131.9Z\" stroke-width=\"9\"/>\n<path d=\"M82 140L177.6 140.0\" stroke=\"var(--w-d)\" stroke-width=\"5\"/><path d=\"M188 140L175.0 148.1L175.0 131.9Z\" fill=\"var(--w-d)\"/>\n<text x=\"132\" y=\"128\" text-anchor=\"middle\">16 N</text>\n<path class=\"tepi\" d=\"M238 140L315.6 140.0M326 140L313.0 148.1L313.0 131.9Z\" stroke-width=\"9\"/>\n<path d=\"M238 140L315.6 140.0\" stroke=\"var(--w-s)\" stroke-width=\"5\"/><path d=\"M326 140L313.0 148.1L313.0 131.9Z\" fill=\"var(--w-s)\"/>\n<text x=\"238\" y=\"128\" text-anchor=\"start\">8 m/s<tspan dy=\"-4\" font-size=\"10\">2</tspan></text>\n<text x=\"47\" y=\"222\" text-anchor=\"middle\" class=\"k b\">4 kg</text>\n<path class=\"tepi\" d=\"M82 236L121.6 236.0M132 236L119.0 244.1L119.0 227.9Z\" stroke-width=\"9\"/>\n<path d=\"M82 236L121.6 236.0\" stroke=\"var(--w-d)\" stroke-width=\"5\"/><path d=\"M132 236L119.0 244.1L119.0 227.9Z\" fill=\"var(--w-d)\"/>\n<text x=\"104\" y=\"224\" text-anchor=\"middle\">8 N</text>\n<path class=\"tepi\" d=\"M238 236L249.6 236.0M260 236L247.0 244.1L247.0 227.9Z\" stroke-width=\"9\"/>\n<path d=\"M238 236L249.6 236.0\" stroke=\"var(--w-s)\" stroke-width=\"5\"/><path d=\"M260 236L247.0 244.1L247.0 227.9Z\" fill=\"var(--w-s)\"/>\n<text x=\"238\" y=\"224\" text-anchor=\"start\">2 m/s<tspan dy=\"-4\" font-size=\"10\">2</tspan></text>\n</g></svg>",
+          "src": "gambar/gaya-massa-percepatan.webp",
+          "ukuran": [
+            2160,
+            1608
+          ],
+          "caption": "Gaya dua kali lipat, percepatannya dua kali lipat. Massa dua kali lipat, percepatannya tinggal setengah."
         },
         {
           "type": "text",
@@ -828,12 +1821,6 @@
           ]
         },
         {
-          "type": "callout",
-          "variant": "info",
-          "title": "Catatan buku",
-          "html": "<p>Halaman 131 menulis \\(F = m \\cdot a\\) dan menyebut \\(F\\) \"gaya\". Yang dimaksud adalah <i>resultan</i> gaya. Kalau ada gesekan, kurangkan dulu sebelum dibagi massa.</p>"
-        },
-        {
           "type": "example",
           "title": "Contoh soal",
           "question": "<p>Kereta belanja bermassa 15&nbsp;kg didorong 75&nbsp;N. Gaya geseknya 30&nbsp;N. Berapa percepatannya?</p>",
@@ -855,9 +1842,15 @@
         },
         {
           "type": "callout",
-          "variant": "sejarah",
-          "title": "Tiga Hukum dalam Satu Buku",
-          "html": "<p>Isaac Newton menerbitkan ketiga hukum geraknya pada tahun 1687 dalam buku <i>Philosophiæ Naturalis Principia Mathematica</i>. Buku miliknya sendiri, penuh coretan perbaikan, disimpan di Universitas Cambridge dan <a href=\"https://cudl.lib.cam.ac.uk/view/PR-ADV-B-00039-00001\">bisa dibuka secara daring</a>.</p>"
+          "variant": "info",
+          "title": "Catatan buku",
+          "html": "<p>Halaman 131 menulis \\(F = m \\cdot a\\) dan menyebut \\(F\\) \"gaya\". Yang dimaksud adalah <i>resultan</i> gaya. Kalau ada gesekan, kurangkan dulu sebelum dibagi massa.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
@@ -884,14 +1877,31 @@
           "answer": "A",
           "hint": "Cari dulu resultan gayanya dari massa dan percepatan.",
           "explanation": "\\(\\Sigma F = 8 \\times 5 = 40\\) N. Tarikannya 50&nbsp;N, jadi gaya geseknya \\(50 - 40 = 10\\) N. 40&nbsp;N adalah resultannya, bukan gesekannya."
+        },
+        {
+          "type": "check",
+          "question": "<p>Gaya pada sebuah benda dijadikan dua kali. Massanya juga dijadikan dua kali. Percepatannya menjadi&nbsp;…</p>",
+          "options": {
+            "A": "dua kali",
+            "B": "setengahnya",
+            "C": "tetap",
+            "D": "empat kali"
+          },
+          "answer": "C",
+          "hint": "Bagi gaya yang baru dengan massa yang baru.",
+          "explanation": "Percepatannya \\(\\dfrac{2F}{2m} = \\dfrac{F}{m}\\), sama seperti semula."
         }
       ]
     },
     {
       "id": "hukum-3-newton",
       "title": "Hukum III Newton",
-      "kind": "artikel",
-      "duration": "6 menit",
+      "kind": "simulasi",
+      "duration": "10 menit",
+      "ringkas": "Dorong temanmu di atas papan luncur, dan kamu ikut terdorong mundur. Siapa yang menerima gaya lebih besar?",
+      "pola": "sains",
+      "sampul": "gambar/saling-dorong.webp",
+      "skrip": "gaya",
       "soal": [
         [
           13
@@ -899,8 +1909,80 @@
       ],
       "blocks": [
         {
+          "type": "bagian",
+          "nama": "Masalah",
+          "ikon": "kaca-pembesar",
+          "judul": "Mendorong, tetapi ikut terdorong"
+        },
+        {
+          "type": "image",
+          "src": "gambar/saling-dorong.webp",
+          "alt": "Dua anak berdiri di papan luncur dan saling menempelkan tangan, siap mendorong",
+          "foto": true,
+          "ukuran": [
+            1440,
+            760
+          ]
+        },
+        {
           "type": "text",
-          "html": "<p>Dorong dinding dengan telapak tanganmu. Tanganmu terasa tertekan, karena dinding mendorong balik. Gaya tidak pernah muncul sendirian. Gaya selalu datang berpasangan.</p>"
+          "html": "<p>Dorong dinding dengan telapak tanganmu. Tanganmu terasa tertekan, seolah-olah dinding mendorong balik. Kalau kamu melakukannya sambil berdiri di papan luncur, kamu malah meluncur mundur.</p>"
+        },
+        {
+          "type": "tanya",
+          "html": "<p>Siapa yang mendorongmu mundur?</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Tebak dulu",
+          "ikon": "target",
+          "judul": "Ringan melawan berat"
+        },
+        {
+          "type": "tebak",
+          "id": "dorong-teman",
+          "question": "<p>Dua orang di papan luncur, 50&nbsp;kg dan 75&nbsp;kg. Yang ringan mendorong yang berat. Siapa yang menerima gaya lebih besar?</p>",
+          "options": [
+            "Yang ringan",
+            "Yang berat",
+            "Sama besar"
+          ],
+          "benar": 2,
+          "terbukti": "Gayanya selalu sama besar. Yang ringan terpental lebih cepat karena massanya lebih kecil.",
+          "meleset": "Gayanya selalu sama besar. Yang berbeda percepatannya: yang ringan terpental lebih cepat karena massanya lebih kecil."
+        },
+        {
+          "type": "bagian",
+          "nama": "Simulasi",
+          "ikon": "gir",
+          "judul": "Saling mendorong di papan luncur",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "papan-luncur",
+          "title": "Dorong dan lihat keduanya",
+          "caption": "<p>Selama didorong, panahnya menunjukkan gaya. Sesudah itu, panah hijau menunjukkan kecepatan.</p>",
+          "misi": [
+            {
+              "k": "sama",
+              "t": "Buat keduanya melaju sama cepat"
+            },
+            {
+              "k": "dua",
+              "t": "Buat orang kiri melaju dua kali lebih cepat daripada orang kanan"
+            },
+            {
+              "k": "dinding",
+              "t": "Dorong dinding"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Konsep dan contoh",
+          "ikon": "kamus",
+          "judul": "Aksi dan reaksi"
         },
         {
           "type": "callout",
@@ -909,27 +1991,18 @@
           "html": "\\[F_{\\text{aksi}} = -F_{\\text{reaksi}}\\]\n<p>Kalau benda A memberi gaya pada benda B, benda B memberi gaya yang sama besar dan berlawanan arah pada benda A. Tanda minus menunjukkan arah yang berlawanan.</p>"
         },
         {
-          "type": "image",
-          "src": "gambar/aksi-reaksi.svg",
-          "alt": "Sinta dan Tio berdiri di papan luncur dan saling mendorong; Sinta terdorong ke kiri 120 N dan Tio ke kanan 120 N",
-          "caption": "Sinta mendorong Tio, tetapi Sinta sendiri ikut terdorong mundur.",
-          "width": 520
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 226\" role=\"img\" aria-label=\"Sinta dan Tio berdiri di papan luncur dan saling mendorong; Sinta terdorong ke kiri 120 N dan Tio ke kanan 120 N\"><style>.g-aksi-reaksi text{font-size:13px;fill:var(--ink);paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round}.g-aksi-reaksi .b{font-weight:700}.g-aksi-reaksi .m{fill:var(--muted)}.g-aksi-reaksi .k{font-size:12px}.g-aksi-reaksi .tepi{fill:var(--surface);stroke:var(--surface);stroke-linejoin:round}</style><g class=\"g-aksi-reaksi\">\n<text x=\"146\" y=\"184\" text-anchor=\"middle\" class=\"b\">Sinta</text>\n<text x=\"214\" y=\"184\" text-anchor=\"middle\" class=\"b\">Tio</text>\n<path class=\"tepi\" d=\"M140 112L70.4 112.0M60 112L73 103.9L73 120.1Z\" stroke-width=\"9\"/>\n<path d=\"M140 112L70.4 112\" stroke=\"var(--w-j)\" stroke-width=\"5\"/><path d=\"M60 112L73 103.9L73 120.1Z\" fill=\"var(--w-j)\"/>\n<path class=\"tepi\" d=\"M220 112L289.6 112.0M300 112L287 120.1L287 103.9Z\" stroke-width=\"9\"/>\n<path d=\"M220 112L289.6 112\" stroke=\"var(--w-d)\" stroke-width=\"5\"/><path d=\"M300 112L287 120.1L287 103.9Z\" fill=\"var(--w-d)\"/>\n<text x=\"74\" y=\"62\" text-anchor=\"middle\" class=\"k\">Tio mendorong</text>\n<text x=\"74\" y=\"77\" text-anchor=\"middle\" class=\"k\">Sinta 120 N</text>\n<text x=\"286\" y=\"62\" text-anchor=\"middle\" class=\"k\">Sinta mendorong</text>\n<text x=\"286\" y=\"77\" text-anchor=\"middle\" class=\"k\">Tio 120 N</text>\n<text x=\"180\" y=\"208\" text-anchor=\"middle\" class=\"m\">sama besar, berlawanan arah, pada dua benda berbeda</text>\n</g></svg>",
+          "src": "gambar/aksi-reaksi.webp",
+          "ukuran": [
+            2160,
+            1356
+          ],
+          "caption": "Sinta mendorong Tio, tetapi Sinta sendiri ikut terdorong mundur."
         },
         {
           "type": "text",
-          "html": "<p>Aksi dan reaksi bekerja pada dua benda yang berbeda, jadi keduanya tidak pernah saling meniadakan. Gaya yang bisa saling meniadakan hanyalah gaya-gaya pada benda yang sama.</p>\n<p>Kamu memakai hukum ini setiap hari. Saat berjalan, kakimu mendorong lantai ke belakang dan lantai mendorongmu ke depan. Saat berenang, tanganmu mendorong air ke belakang dan air mendorongmu ke depan.</p>"
-        },
-        {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Roket di Luar Angkasa",
-          "html": "<p>Roket menyemburkan gas ke bawah dengan sangat kuat, dan gas itu mendorong roket ke atas sama kuatnya. Yang mendorong adalah gas dari roket itu sendiri, bukan udara di sekitarnya. Karena itu roket tetap bisa melaju di luar angkasa yang hampa.</p>"
-        },
-        {
-          "type": "callout",
-          "variant": "awas",
-          "title": "Berat dan gaya normal bukan pasangan aksi-reaksi",
-          "html": "<p>Pada buku di atas meja, berat dan gaya normal sama-sama bekerja pada buku. Pasangan dari berat buku adalah gaya tarik buku pada Bumi. Pasangan dari gaya normal adalah dorongan buku pada meja.</p>"
+          "html": "<p>Aksi dan reaksi bekerja pada dua benda yang berbeda, jadi keduanya tidak pernah saling meniadakan. Gaya yang bisa saling meniadakan hanyalah gaya-gaya pada benda yang sama.</p>"
         },
         {
           "type": "example",
@@ -941,6 +2014,39 @@
             "Percepatan Sinta: \\(a = \\dfrac{120}{40} = 3\\) m/s²."
           ],
           "answer": "Tio 2&nbsp;m/s² dan Sinta 3&nbsp;m/s², berlawanan arah. Gayanya sama, tetapi percepatannya berbeda karena massanya berbeda."
+        },
+        {
+          "type": "callout",
+          "variant": "awas",
+          "title": "Berat dan gaya normal bukan pasangan aksi-reaksi",
+          "html": "<p>Pada buku di atas meja, berat dan gaya normal sama-sama bekerja pada buku. Pasangan dari berat buku adalah gaya tarik buku pada Bumi. Pasangan dari gaya normal adalah dorongan buku pada meja.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Di dunia nyata",
+          "ikon": "globe",
+          "judul": "Bergerak dengan mendorong ke belakang"
+        },
+        {
+          "type": "nyata",
+          "items": [
+            {
+              "judul": "Berjalan dan berenang",
+              "ikon": "jejak",
+              "html": "<p>Kakimu mendorong lantai ke belakang, dan lantai mendorongmu ke depan. Saat berenang, tanganmu mendorong air ke belakang dan air mendorongmu ke depan.</p>"
+            },
+            {
+              "judul": "Roket di luar angkasa",
+              "ikon": "planet",
+              "html": "<p>Roket menyemburkan gas ke bawah, dan gas itu mendorong roket ke atas sama kuatnya. Yang mendorong adalah gasnya sendiri, bukan udara, jadi roket tetap bisa dipercepat di ruang hampa.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
@@ -967,6 +2073,19 @@
           "answer": "C",
           "hint": "Kedua gaya itu pasangan aksi dan reaksi.",
           "explanation": "Kedua gaya sama besar menurut Hukum III. Akibatnya berbeda karena massanya berbeda: sepeda yang ringan mendapat percepatan jauh lebih besar."
+        },
+        {
+          "type": "check",
+          "question": "<p>Bumi menarik apel ke bawah. Pasangan gaya reaksinya adalah&nbsp;…</p>",
+          "options": {
+            "A": "apel menarik Bumi ke atas",
+            "B": "tanah menahan apel ke atas",
+            "C": "udara menahan apel ke atas",
+            "D": "tangkai menarik apel ke atas"
+          },
+          "answer": "A",
+          "hint": "Tukar pelaku dan penerimanya.",
+          "explanation": "Aksinya gaya Bumi pada apel, jadi reaksinya gaya apel pada Bumi. Ketiga gaya lain bekerja pada apel juga, jadi bukan pasangannya."
         }
       ]
     },
@@ -974,15 +2093,23 @@
       "id": "ringkasan-peta-konsep",
       "title": "Rangkuman dan Latihan Campuran",
       "kind": "latihan",
-      "duration": "5 menit",
+      "duration": "9 menit",
+      "ringkas": "Semua yang perlu diingat dari Gerak dan Gaya dalam satu lembar, lalu latihan yang mencampur beberapa pelajaran.",
+      "pola": "rangkuman",
       "blocks": [
+        {
+          "type": "bagian",
+          "nama": "Peta konsep",
+          "ikon": "percabangan",
+          "judul": "Dari posisi sampai gaya"
+        },
         {
           "type": "text",
           "html": "<p>Bab ini dimulai dari <i>bagaimana</i> benda bergerak, lalu sampai ke <i>mengapa</i> geraknya berubah.</p>"
         },
         {
           "type": "alur",
-          "title": "Dari posisi sampai gaya",
+          "title": "Urutan gagasannya",
           "items": [
             {
               "html": "Posisi berubah: jarak dan perpindahan"
@@ -1000,6 +2127,13 @@
           ]
         },
         {
+          "type": "bagian",
+          "nama": "Lembar rangkuman",
+          "ikon": "daftar",
+          "judul": "Satu lembar untuk satu bab",
+          "utama": true
+        },
+        {
           "type": "cheatsheet",
           "badge": "Lembar rangkuman",
           "title": "Rangkuman Gerak dan Gaya",
@@ -1007,16 +2141,85 @@
           "html": "<div class=\"cs-grid\">\n<div class=\"cs-box\"><h4>Gerak</h4><p>Jarak adalah panjang lintasan. Perpindahan adalah garis lurus dari awal ke akhir, beserta arahnya.</p>\n\\[\\text{kelajuan} = \\frac{\\text{jarak}}{\\text{waktu}}\\]\n\\[\\text{kecepatan} = \\frac{\\text{perpindahan}}{\\text{waktu}}\\]</div>\n<div class=\"cs-box\"><h4>Satuan</h4><p>km/jam ke m/s dibagi 3,6. m/s ke km/jam dikalikan 3,6.</p></div>\n<div class=\"cs-box\"><h4>GLB dan GLBB</h4><p>Kecepatan tetap:</p>\n\\[s = v \\times t\\]\n<p>Percepatan tetap:</p>\n\\[a = \\frac{v - v_0}{t}\\]\n\\[s = \\frac{v_0 + v}{2} \\times t\\]</div>\n<div class=\"cs-box\"><h4>Grafik jarak terhadap waktu</h4><ul><li>Mendatar: diam</li><li>Lurus miring: kelajuan tetap</li><li>Makin curam: dipercepat</li><li>Makin landai: diperlambat</li></ul></div>\n<div class=\"cs-box\"><h4>Gaya</h4><p>Searah dijumlahkan, berlawanan dikurangkan. Arah resultannya mengikuti yang lebih besar.</p>\n\\[w = m \\times g\\]\n<p>Massa tetap di mana pun, berat bergantung pada tempat.</p></div>\n<div class=\"cs-box\"><h4>Gaya gesek</h4><p>Arahnya melawan gerak. Selama benda diam, gesek statis menyamai dorongan sampai batasnya. Setelah bergerak, yang bekerja gesek kinetis.</p></div>\n<div class=\"cs-box\"><h4>Hukum Newton</h4><p><b>I.</b> Kalau \\(\\Sigma F = 0\\), benda tetap diam atau bergerak lurus dengan kecepatan tetap.</p>\n<p><b>II.</b> Percepatan \\(a = \\dfrac{\\Sigma F}{m}\\).</p>\n<p><b>III.</b> Aksi dan reaksi sama besar, berlawanan arah, pada dua benda yang berbeda.</p></div>\n</div>"
         },
         {
-          "type": "h",
-          "text": "Kesalahan yang sering terjadi"
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Kesalahan yang sering terjadi"
         },
         {
-          "type": "text",
-          "html": "<table><thead><tr><th>Salah</th><th>Benar</th></tr></thead><tbody><tr><td>Kelajuan dan kecepatan itu sama.</td><td>Kecepatan punya arah, kelajuan tidak.</td></tr><tr><td>Benda yang bergerak pasti didorong.</td><td>Benda bisa terus bergerak walaupun resultan gayanya nol.</td></tr><tr><td>Massa berubah di Bulan.</td><td>Yang berubah beratnya.</td></tr><tr><td>Gaya gesek statis selalu sebesar batasnya.</td><td>Gaya gesek statis menyamai dorongan.</td></tr><tr><td>Aksi dan reaksi saling meniadakan.</td><td>Keduanya bekerja pada benda yang berbeda.</td></tr></tbody></table>"
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Benda yang bergerak",
+              "salah": "Benda yang bergerak pasti sedang didorong.",
+              "benar": "Benda bisa terus bergerak walaupun resultan gayanya nol.",
+              "html": "<p>Dorongan yang lebih besar daripada gesekan membuat benda makin cepat, bukan sekadar bergerak.</p>"
+            },
+            {
+              "judul": "Kelajuan dan kecepatan",
+              "salah": "Kelajuan dan kecepatan itu sama.",
+              "benar": "Kecepatan punya arah, kelajuan tidak."
+            },
+            {
+              "judul": "Di Bulan",
+              "salah": "Massa benda mengecil di Bulan.",
+              "benar": "Yang mengecil beratnya. Massanya tetap."
+            },
+            {
+              "judul": "Gaya gesek statis",
+              "salah": "Gaya gesek statis selalu sebesar batasnya.",
+              "benar": "Selama benda diam, gaya gesek statis menyamai dorongan."
+            },
+            {
+              "judul": "Aksi dan reaksi",
+              "salah": "Aksi dan reaksi saling meniadakan.",
+              "benar": "Keduanya bekerja pada dua benda yang berbeda."
+            }
+          ]
         },
         {
-          "type": "h",
-          "text": "Latihan campuran"
+          "type": "bagian",
+          "nama": "Latihan campuran",
+          "ikon": "papan-cek",
+          "judul": "Gabungkan beberapa pelajaran"
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Mencari percepatan sepeda",
+              "question": "<p>Sepeda dan pengendaranya 80&nbsp;kg. Kayuhannya memberi dorongan 100&nbsp;N, hambatannya 20&nbsp;N. Berapa percepatannya?</p>",
+              "steps": [
+                "<p>Resultan gaya: \\(100 - 20 = 80\\) N.</p>",
+                "<p>Percepatan: \\(a = \\dfrac{80}{80} = 1\\) m/s².</p>"
+              ]
+            },
+            {
+              "judul": "Troli bandara",
+              "question": "<p>Troli berisi koper 40&nbsp;kg didorong 90&nbsp;N. Gesekannya 30&nbsp;N. Berapa percepatannya?</p>",
+              "steps": [
+                "<p>Resultan gaya: \\(90 - 30 =\\) [[60]] N.</p>",
+                "<p>Percepatan: resultan dibagi massa, yaitu [[1,5]] m/s².</p>"
+              ]
+            },
+            {
+              "judul": "Gerobak pasir",
+              "question": "<p>Gerobak 50&nbsp;kg yang semula diam didorong 95&nbsp;N. Gesekannya 20&nbsp;N. Berapa kecepatannya setelah 4&nbsp;s?</p>",
+              "jawab": "6",
+              "satuan": "m/s",
+              "keliru": [
+                {
+                  "jawab": "1,5",
+                  "html": "Itu percepatannya. Kalikan dengan waktunya."
+                },
+                {
+                  "jawab": "7,6",
+                  "html": "Gesekannya belum dikurangkan."
+                }
+              ],
+              "bahas": "Resultannya \\(95 - 20 = 75\\) N, jadi \\(a = \\dfrac{75}{50} = 1{,}5\\) m/s². Setelah 4&nbsp;s kecepatannya \\(1{,}5 \\times 4 = 6\\) m/s."
+            }
+          ]
         },
         {
           "type": "check",

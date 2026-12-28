@@ -6,7 +6,7 @@
 
    Dipakai `scripts/bangun.js --lihat` dan `contoh/uji/cek.js`. Tanpa PUSTAKA tidak ada yang berubah. */
 'use strict';
-const path = require('path');
+const fs = require('fs'), path = require('path');
 const CDN = /https:\/\/cdnjs\.cloudflare\.com\/ajax\/libs\/KaTeX\/[\d.]+\/|https:\/\/cdn\.jsdelivr\.net\/npm\/([\w-]+)@[\d.]+\//g;
 const FOLDER = process.env.PUSTAKA && path.resolve(process.env.PUSTAKA), AWAL = '/_pustaka/';
 
@@ -14,5 +14,7 @@ module.exports = {
   // isi .html atau .js dengan alamat CDN yang sudah diganti
   lokal: isi => FOLDER ? isi.replace(CDN, (_, nama) => AWAL + (nama || 'katex/dist') + '/') : isi,
   // letak berkas untuk alamat /_pustaka/…, atau null
-  letak(alamat){ if(!FOLDER || !alamat.startsWith(AWAL)) return null; const p = path.join(FOLDER, alamat.slice(AWAL.length)); return p.startsWith(FOLDER + path.sep) ? p : null; },
+  letak(alamat){ if(!FOLDER || !alamat.startsWith(AWAL)) return null; const p = path.join(FOLDER, alamat.slice(AWAL.length)); if(!p.startsWith(FOLDER + path.sep)) return null;
+    // jsdelivr membuat sendiri berkas .min.js; paket npm three hanya punya versi biasanya
+    const biasa = p.replace(/\.min\.js$/, '.js'); return !fs.existsSync(p) && fs.existsSync(biasa) ? biasa : p; },
 };

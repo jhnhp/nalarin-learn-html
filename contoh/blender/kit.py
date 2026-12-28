@@ -198,8 +198,33 @@ def kamera(pos, sasar, lensa=50, f=None, fokus=None):
     k = bpy.data.cameras.new('kamera'); k.lens = lensa; k.clip_end = 2000; o = bpy.data.objects.new('kamera', k); kol.objects.link(o); sc.camera = o; o.location = pos; o.rotation_euler = (Vector(sasar) - Vector(pos)).to_track_quat('-Z', 'Y').to_euler()
     if f: k.dof.use_dof = True; k.dof.aperture_fstop = f; k.dof.focus_distance = (Vector(fokus or sasar) - Vector(pos)).length
     return o
-def render(berkas, w, h, sampel, terang=0, kontras='AgX - Medium High Contrast', pantul=None):
-    r = sc.render; r.engine = 'CYCLES'; r.resolution_x, r.resolution_y = w, h; r.filepath = berkas; r.image_settings.file_format = 'PNG'; r.image_settings.color_mode = 'RGB'
+def kamera_datar(lebar, miring=20, pusat=(0, 0, 0)):
+    """Kamera tanpa perspektif untuk gambar yang ditimpa panah dan angka: selebar gambar = `lebar` satuan, jadi ukurannya
+    tetap di mana pun. Titik (x, y, z) jatuh setinggi z cos(miring) + y sin(miring)."""
+    a = rad(miring); p = Vector(pusat); o = kamera(tuple(p + Vector((0, -60 * cos(a), 60 * sin(a)))), pusat); o.data.type = 'ORTHO'; o.data.ortho_scale = lebar; return o
+def alas_bayangan(u=(200, 200), pos=(0, 0, 0)):
+    """Lantai yang hanya menangkap bayangan; untuk gambar berlatar tembus."""
+    o = kubus((*u, .001), pos, mat('alas', '#808080', 1), 0); o.is_shadow_catcher = True; return o
+def rumput(x0, x1, y0, y1, n, m, tinggi=(.25, .5), z=0, lebar=.05):
+    v, f = [], []
+    for _ in range(n):
+        x, y, q, h = random.uniform(x0, x1), random.uniform(y0, y1), random.uniform(0, 2 * pi), random.uniform(*tinggi); c, s = cos(q), sin(q); b = random.uniform(.1, .5) * h; r = random.uniform(0, 2 * pi); bx, by = b * cos(r), b * sin(r); i = len(v)
+        v += [(x - c * lebar, y - s * lebar, z), (x + c * lebar, y + s * lebar, z), (x - c * lebar * .7 + bx * .35, y - s * lebar * .7 + by * .35, z + h * .6), (x + c * lebar * .7 + bx * .35, y + s * lebar * .7 + by * .35, z + h * .6), (x + bx, y + by, z + h)]
+        f += [(i, i + 1, i + 3, i + 2), (i + 2, i + 3, i + 4)]
+    return jala('rumput', v, f, m, sudut=0)
+def bola_kaki(r, pos=(0, 0, 0), putar=0, seg=160):
+    """Bola sepak: 12 segi lima hitam di antara segi enam putih. `putar` = sudut gelinding ke kanan (radian)."""
+    g = (1 + 5 ** .5) / 2; P = [Vector(p).normalized() for a in (-1, 1) for b in (-g, g) for p in ((0, a, b), (a, b, 0), (b, 0, a))]; dekat = lambda p: sorted((-p.dot(q), i) for i, q in enumerate(P))
+    muka = [(P[a] + P[b] + P[c]).normalized() for a in range(12) for b in range(a) for c in range(b) if min(P[a].dot(P[b]), P[b].dot(P[c]), P[a].dot(P[c])) > .4]
+    tet = [[j for j in range(12) if j != i and P[i].dot(P[j]) > .4] for i in range(12)]; hitam, putih, jahit = mat('hitam', '#20232c', .35, lapis=.4), mat('putih', '#f4f4f0', .38, lapis=.35), mat('jahit', '#9aa0ab', .8)
+    bm = bmesh.new(); bmesh.ops.create_uvsphere(bm, u_segments=seg, v_segments=seg // 2, radius=1); awal = Matrix.Rotation(.5, 3, 'X') @ Matrix.Rotation(.3, 3, 'Z')
+    for k in bm.faces:
+        p = (awal.inverted() @ k.calc_center_median()).normalized(); i = dekat(p)[0][1]; d = max((p - P[i] * p.dot(P[i])).dot((P[j] - P[i] * P[j].dot(P[i])).normalized()) / p.dot(P[i]) for j in tet[i])
+        h = sorted((-p.dot(q) for q in muka)); k.material_index = 0 if d < .335 else 2 if d < .352 or h[1] - h[0] < .016 else 1
+    bmesh.ops.scale(bm, vec=(r, r, r), verts=bm.verts); o = dari_bm('bola kaki', bm, hitam, pos, (0, putar, 0), True, 0); o.data.materials.append(putih); o.data.materials.append(jahit); return o
+def render(berkas, w, h, sampel, terang=0, kontras='AgX - Medium High Contrast', pantul=None, tembus=False):
+    """tembus: latarnya tembus pandang (PNG RGBA), supaya bendanya menyatu dengan kartu di tema terang dan gelap."""
+    r = sc.render; r.film_transparent = tembus; r.engine = 'CYCLES'; r.resolution_x, r.resolution_y = w, h; r.filepath = berkas; r.image_settings.file_format = 'PNG'; r.image_settings.color_mode = 'RGBA' if tembus else 'RGB'
     c = sc.cycles; c.samples = sampel; c.use_denoising = True; c.use_adaptive_sampling = True; c.transmission_bounces = 14; c.transparent_max_bounces = 14; c.max_bounces = 14; c.caustics_reflective = False; c.caustics_refractive = False; c.sample_clamp_indirect = 6
     pr = bpy.context.preferences.addons['cycles'].preferences
     for jenis in ('OPTIX', 'CUDA'):

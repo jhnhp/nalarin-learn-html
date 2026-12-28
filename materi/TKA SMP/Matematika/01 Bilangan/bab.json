@@ -1,403 +1,961 @@
 {
   "title": "Bilangan",
-  "summary": "Materi komprehensif TKA Matematika SMP: operasi campuran bilangan bulat PEMDAS, pecahan dan desimal, FPB dan KPK pohon faktor, perbandingan senilai dan berbalik nilai, notasi ilmiah, serta aritmetika sosial keuangan.",
+  "summary": "Ringkasan bilangan untuk TKA SMP, yaitu operasi hitung, FPB dan KPK, perbandingan, persen dan uang, serta pangkat, akar, dan bentuk baku.",
   "status": "lengkap",
+  "versi": 2,
   "lessons": [
     {
       "id": "operasi-bilangan-bulat-hierarki",
-      "title": "Hierarki Operasi Hitung Campuran Bilangan Bulat (PEMDAS)",
-      "kind": "artikel",
-      "duration": "5 menit",
+      "title": "Menghitung, FPB, dan KPK",
+      "kind": "simulasi",
+      "duration": "15 menit",
+      "ringkas": "Soal hitungan di TKA jarang sulit, tetapi mudah meleset. Kenali tandanya, pilih caranya, lalu periksa yang ditanyakan.",
+      "pola": "tka",
+      "skrip": "bilangan",
+      "lama": [
+        "pecahan-desimal-persen",
+        "fpb-kpk-pohon-faktor"
+      ],
+      "soal": [
+        [
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        [
+          1,
+          2,
+          3,
+          5
+        ],
+        [
+          1,
+          2,
+          8,
+          10
+        ]
+      ],
       "blocks": [
         {
+          "type": "bagian",
+          "nama": "Peta konsep",
+          "ikon": "percabangan",
+          "judul": "Baca tandanya, baru pilih caranya"
+        },
+        {
           "type": "text",
-          "html": "<h3>Hierarki Operasi Hitung (Urutan Kuat Operasi)</h3>\n<p>Dalam menyelesaikan operasi campuran bilangan bulat, urutan pengerjaan wajib mengikuti kaidah internasional <b>PEMDAS</b> (Parentheses, Exponents, Multiplication & Division, Addition & Subtraction):</p>\n<ol>\n  <li><b>Tanda Kurung</b>: operasi di dalam kurung diselesaikan terlebih dahulu.</li>\n  <li><b>Pangkat dan Bentuk Akar</b>.</li>\n  <li><b>Perkalian dan Pembagian</b>: setara derajatnya, dikerjakan berurutan dari <b>KIRI ke KANAN</b>.</li>\n  <li><b>Penjumlahan dan Pengurangan</b>: setara derajatnya, dikerjakan berurutan dari <b>KIRI ke KANAN</b>.</li>\n</ol>"
+          "html": "<table><thead><tr><th>Tanda di soal</th><th>Yang dipakai</th></tr></thead><tbody><tr><td>Beberapa operasi sekaligus</td><td><a href=\"bab.html?bab=Kelas7%2FMatematika%2F01%20Bilangan%20Bulat&amp;p=operasi-hitung-campuran\">Urutan operasi</a>: kurung, pangkat, kali dan bagi, lalu tambah dan kurang</td></tr><tr><td>Suhu, kedalaman, atau skor yang naik turun</td><td><a href=\"bab.html?bab=Kelas7%2FMatematika%2F01%20Bilangan%20Bulat&amp;p=garis-bilangan-nilai-mutlak\">Bilangan negatif</a>: naik ditambah, turun dikurangi</td></tr><tr><td>Pecahan, desimal, dan persen bercampur</td><td><a href=\"bab.html?bab=Kelas7%2FMatematika%2F02%20Bilangan%20Rasional&amp;p=konversi-antar-bentuk\">Samakan bentuknya</a>, biasanya ke desimal</td></tr><tr><td>\"Sebanyak mungkin, tanpa sisa\"</td><td><a href=\"bab.html?bab=Kelas7%2FMatematika%2F01%20Bilangan%20Bulat&amp;p=fpb-dan-kpk\">FPB</a>: membagi habis</td></tr><tr><td>\"Bersamaan lagi\"</td><td><a href=\"bab.html?bab=Kelas7%2FMatematika%2F01%20Bilangan%20Bulat&amp;p=fpb-dan-kpk\">KPK</a>: kelipatan yang sama</td></tr><tr><td>\"Sekitar\" atau \"mendekati\"</td><td>Bulatkan dulu. Kalau semua faktor dibulatkan ke atas, hasil aslinya pasti lebih kecil</td></tr></tbody></table>\n<p>FPB dan KPK bisa dibaca dari satu gambar yang sama.</p>"
         },
         {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Mengapa Kalkulator Ponsel Menghasilkan Angka Berbeda dari Kalkulator Jadul?",
-          "html": "<p>Jika kamu mengetik <code>8 + 2 * 5</code> di kalkulator berasas dagang kuno, hasilnya adalah 50 karena kalkulator menghitung urut dari kiri: \\((8 + 2) = 10\\), lalu \\(10 \\times 5 = 50\\). Namun di kalkulator smartphone modern, hasilnya adalah <b>18</b>!</p><p>Kalkulator pintar mematuhi aturan baku <b>Hierarki Operasi (PEMDAS)</b>: operasi perkalian memiliki kasta lebih tinggi dibanding penjumlahan, sehingga perkalian harus dieksekusi terlebih dahulu (\\(2 \\times 5 = 10\\)), baru kemudian dijumlahkan (\\(8 + 10 = 18\\)).</p>"
-        },
-        {
-          "type": "callout",
-          "variant": "sejarah",
-          "title": "Kilas Balik Sejarah: Dari Tanda Kurung Aljabar Menuju Standar Komputasi Modern",
-          "html": "<div class=\"history-meta\">\n  <span class=\"h-tag\">Konsep: Ordo Hierarki Operasi Matematika (PEMDAS / BODMAS)</span>\n  <span class=\"h-tag\">Era: Awal Abad ke-20</span>\n  <span class=\"h-tag\">Tujuan: Menghilangkan Ambiguitas Komunikasi Matematis Global</span>\n</div>\n<p>Sebelum awal abad ke-20, para ilmuwan sering menuliskan operasi dengan tanda kurung eksplisit untuk menghindari salah tafsir. Seiring berkembangnya buku ajar matematika dan bahasa pemrograman komputer awal (seperti FORTRAN), aturan urutan operasi dibakukan secara internasional agar ekspresi matematika bermakna tunggal di seluruh dunia.</p>"
-        },
-        {
-          "type": "callout",
-          "variant": "definisi",
-          "title": "Definisi Konseptual: Empat Kasta Prioritas Operasi Hitung",
-          "html": "<p>Tingkatan prioritas operasi hitung matematika:</p><ol>\n  <li><b>Tingkat 1 - Kurung (Parentheses/Brackets)</b>: Kerjakan operasi di dalam tanda kurung paling dalam terlebih dahulu.</li>\n  <li><b>Tingkat 2 - Pangkat dan Akar (Exponents/Orders)</b>: Hitung nilai eksponen atau akar bilangan.</li>\n  <li><b>Tingkat 3 - Perkalian dan Pembagian (Multiplication & Division)</b>: Memiliki kekuatan setara. Jika muncul bersamaan, kerjakan <b>urut dari kiri ke kanan</b>.</li>\n  <li><b>Tingkat 4 - Penjumlahan dan Pengurangan (Addition & Subtraction)</b>: Memiliki kekuatan setara. Jika muncul bersamaan, kerjakan <b>urut dari kiri ke kanan</b>.</li>\n</ol>"
+          "type": "svg",
+          "svg": "<svg class=\"gambar\" viewBox=\"0 0 360 254\" role=\"img\" aria-label=\"Dua lingkaran beririsan. Faktor prima 60 yaitu 5 di kiri, faktor prima 84 yaitu 7 di kanan, dan 2, 2, 3 di tengah\" font-family=\"var(--font)\">\n<circle cx=\"135\" cy=\"112\" r=\"82\" fill=\"color-mix(in srgb,var(--c) 22%,var(--surface))\" stroke=\"var(--c)\" stroke-width=\"2\"/><circle cx=\"225\" cy=\"112\" r=\"82\" fill=\"color-mix(in srgb,var(--warn) 30%,var(--surface))\" fill-opacity=\".6\" stroke=\"var(--warn)\" stroke-width=\"2\"/><text x=\"92\" y=\"24\" font-size=\"17\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--ink)\">60</text><text x=\"268\" y=\"24\" font-size=\"17\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--ink)\">84</text><text x=\"94\" y=\"118\" font-size=\"22\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--ink)\">5</text><text x=\"180\" y=\"86\" font-size=\"22\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--ink)\">2</text><text x=\"180\" y=\"118\" font-size=\"22\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--ink)\">2</text><text x=\"180\" y=\"150\" font-size=\"22\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--ink)\">3</text><text x=\"266\" y=\"118\" font-size=\"22\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--ink)\">7</text><text x=\"180\" y=\"220\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--ink)\">FPB = 2 × 2 × 3 = 12</text><text x=\"180\" y=\"242\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--ink)\">KPK = 5 × 2 × 2 × 3 × 7 = 420</text>\n</svg>",
+          "caption": "\\(60 = 2^2 \\times 3 \\times 5\\) dan \\(84 = 2^2 \\times 3 \\times 7\\). Yang di tengah dikalikan menjadi FPB. Semuanya dikalikan menjadi KPK."
         },
         {
           "type": "callout",
           "variant": "rumus",
-          "title": "Formulasi Kaidah Tanda Bilangan Negatif & Sifat Distributif",
-          "html": "<div class=\"fc-display\" style=\"display:flex;flex-direction:column;gap:12px;font-family:var(--display);font-size:1.05em;\">\n  <div style=\"background:var(--surface-variant);padding:10px;border-radius:8px;\"><b>1. Kaidah Tanda Perkalian & Pembagian:</b><br>\n  \\((+) \\times (+) = (+)\\), \\((-) \\times (-) = (+)\\)<br>\n  \\((+) \\times (-) = (-)\\), \\((-) \\times (+) = (-)\\)</div>\n  <div style=\"background:var(--surface-variant);padding:10px;border-radius:8px;\"><b>2. Sifat Distributif Operasi:</b><br>\\[ a \\times (b + c) = (a \\times b) + (a \\times c) \\]</div>\n</div>"
+          "title": "Dari faktorisasi prima",
+          "html": "<ul><li><b>FPB:</b> ambil faktor yang dimiliki semua bilangan, dengan pangkat <b>terkecil</b>.</li><li><b>KPK:</b> ambil semua faktor yang muncul, dengan pangkat <b>terbesar</b>.</li></ul>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Bedah contoh soal",
+          "ikon": "daftar",
+          "judul": "Kapan bertemu lagi, dan dibagi berapa?",
+          "utama": true
+        },
+        {
+          "type": "text",
+          "html": "<p>Dua bus berangkat bersama dari terminal, lalu masing-masing punya jadwal sendiri. Atur selangnya dan cari kapan keduanya bertemu lagi.</p>"
+        },
+        {
+          "type": "alat",
+          "nama": "bus",
+          "title": "Dua bus di terminal",
+          "caption": "<p>Titik berwarna adalah keberangkatan. Garis tegak menandai saat keduanya berangkat bersama.</p>",
+          "misi": [
+            {
+              "k": "tiga-enam",
+              "t": "Buat kedua bus baru bertemu lagi di menit ke-36, dengan selang yang berbeda"
+            },
+            {
+              "k": "kali",
+              "t": "Temukan dua selang berbeda yang KPK-nya <b>lebih kecil</b> daripada hasil kalinya"
+            },
+            {
+              "k": "habis",
+              "t": "Temukan dua selang berbeda yang KPK-nya sama dengan salah satu selang itu"
+            }
+          ]
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Paket bantuan",
+              "question": "<p>Relawan membagi 84 roti dan 60 kotak susu ke dalam paket yang isinya sama, tanpa sisa. Paketnya dibuat sebanyak mungkin. Apa isi setiap paket?</p>",
+              "steps": [
+                "<p>\"Sebanyak mungkin\" dan \"tanpa sisa\" berarti FPB.</p>",
+                "<p>\\(84 = 2^2 \\times 3 \\times 7\\) dan \\(60 = 2^2 \\times 3 \\times 5\\), jadi FPB-nya \\(2^2 \\times 3 = 12\\). Ada 12 paket.</p>",
+                "<p>Yang ditanya <b>isinya</b>, bukan banyak paketnya: \\(84 : 12 = 7\\) roti dan \\(60 : 12 = 5\\) kotak susu.</p>"
+              ]
+            },
+            {
+              "judul": "Tiga bus sekaligus",
+              "question": "<p>Bus A berangkat setiap 12 menit, bus B setiap 18 menit, dan bus C setiap 20 menit. Ketiganya berangkat bersama pukul 06.00. Pukul berapa ketiganya berangkat bersama lagi?</p>",
+              "steps": [
+                "<p>\"Bersama lagi\" berarti KPK. Faktorkan dulu: \\(12 = 2^2 \\times 3\\), \\(18 = 2 \\times 3^2\\), \\(20 = 2^2 \\times 5\\).</p>",
+                "<p>Pangkat terbesar dari 2 adalah \\(2^2\\), dari 3 adalah \\(3^2\\), dan dari 5 adalah 5. KPK-nya [[180]] menit.</p>",
+                "<p>Ubah ke jam: 180 menit sama dengan [[3]] jam.</p>",
+                "<p>Jadi ketiganya berangkat bersama lagi pukul [[09.00|9.00|09:00|9:00|9]].</p>"
+              ]
+            },
+            {
+              "judul": "Keramik dinding",
+              "question": "<p>Dinding dapur berukuran 240&nbsp;cm kali 180&nbsp;cm akan ditutup keramik persegi yang sama besar, tanpa ada yang dipotong. Keramiknya dipilih yang sebesar mungkin. Berapa keping yang dibutuhkan?</p>",
+              "jawab": "12",
+              "satuan": "keping",
+              "keliru": [
+                {
+                  "jawab": "60",
+                  "html": "Itu panjang sisi keramiknya, FPB dari 240 dan 180. Sekarang hitung berapa keping yang muat."
+                },
+                {
+                  "jawab": "720",
+                  "html": "Itu KPK. Keramik harus <b>membagi habis</b> kedua sisi dinding, jadi pakai FPB."
+                },
+                {
+                  "jawab": "7",
+                  "html": "Kamu menjumlahkan. Banyak keping adalah baris dikali kolom."
+                }
+              ],
+              "bahas": "FPB dari 240 dan 180 adalah 60, jadi sisi keramiknya 60&nbsp;cm. Muat \\(240 : 60 = 4\\) kolom dan \\(180 : 60 = 3\\) baris, yaitu \\(4 \\times 3 = 12\\) keping."
+            }
+          ]
         },
         {
           "type": "example",
-          "title": "Contoh Operasi Campuran Hierarki",
-          "question": "<p>Hitung hasil dari: -12 + 24 : (-4) - 3 × (-5)!</p>",
+          "title": "Pecahan campuran",
+          "question": "<p>Berapa hasil dari \\(3\\frac14 + 1\\frac56 - \\frac23\\)?</p>",
           "steps": [
-            "Identifikasi operasi kuat (pembagian dan perkalian):",
-            "Pembagian: 24 : (-4) = -6.",
-            "Perkalian: 3 × (-5) = -15.",
-            "Tuliskan kembali operasi: -12 + (-6) - (-15).",
-            "Kerjakan dari kiri ke kanan: -12 - 6 = -18.",
-            "-18 - (-15) = -18 + 15 = -3."
+            "Ubah ke pecahan biasa: \\(\\frac{13}{4} + \\frac{11}{6} - \\frac23\\).",
+            "Samakan penyebutnya menjadi 12: \\(\\frac{39}{12} + \\frac{22}{12} - \\frac{8}{12} = \\frac{53}{12}\\).",
+            "Kembalikan ke pecahan campuran: 53 dibagi 12 adalah 4, sisanya 5."
           ],
-          "answer": "Hasil akhirnya adalah -3."
+          "answer": "\\(4\\frac{5}{12}\\)"
+        },
+        {
+          "type": "example",
+          "title": "Mengurutkan bentuk yang berbeda",
+          "question": "<p>Urutkan dari yang terkecil: \\(\\frac78\\); 0,86; 88%; dan \\(\\frac56\\).</p>",
+          "steps": [
+            "Ubah semuanya ke desimal: \\(\\frac78 = 0{,}875\\); \\(88\\% = 0{,}88\\); \\(\\frac56 \\approx 0{,}833\\).",
+            "Bandingkan dari angka di belakang koma yang pertama, lalu yang kedua.",
+            "Tulis jawabannya dalam bentuk semula."
+          ],
+          "answer": "\\(\\frac56\\); 0,86; \\(\\frac78\\); 88%"
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Hitungannya benar, jawabannya salah"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Kali dan bagi sama kuat",
+              "salah": "\\(24 : 4 \\times 2 = 3\\)",
+              "benar": "\\(24 : 4 \\times 2 = 12\\)",
+              "html": "<p>Perkalian tidak didahulukan dari pembagian. Kerjakan dari kiri: \\(24 : 4 = 6\\), lalu \\(6 \\times 2 = 12\\). Tambah dan kurang juga begitu.</p>"
+            },
+            {
+              "judul": "Mengurangi bilangan negatif",
+              "salah": "\\(-5 - (-8) = -13\\)",
+              "benar": "\\(-5 - (-8) = 3\\)",
+              "html": "<p>Mengurangi berarti menambah lawannya: \\(-5 + 8 = 3\\).</p>"
+            },
+            {
+              "judul": "Berhenti di KPK",
+              "salah": "KPK selalu jawaban akhirnya",
+              "benar": "KPK adalah waktu atau jumlah, lalu baca lagi yang ditanya",
+              "html": "<p>Roda bergigi 20 bertaut dengan roda bergigi 30. KPK-nya 60, artinya 60 gigi sudah lewat. Roda kecil berputar \\(60 : 20 = 3\\) kali.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Latihan berwaktu",
+          "ikon": "daftar",
+          "judul": "Tiga soal, 7,5 menit"
+        },
+        {
+          "type": "text",
+          "html": "<p>Di TKA tersedia 75 menit untuk 30 soal (<a href=\"https://bbpmpjatim.kemendikdasmen.go.id/main/ini-jadwal-lengkap-tka-sd-dan-smp-2026-dan-sesinya/\">ketentuan 2026</a>), rata-rata 2,5 menit per soal. Pasang pengatur waktu di ponselmu, lalu mulai.</p>"
         },
         {
           "type": "check",
-          "title": "Cek Pemahaman",
-          "question": "Hasil dari (-18 + 6) : (-3) - 2 × 4 adalah ....",
+          "question": "<p>Dalam sebuah permainan, jawaban benar bernilai 5, jawaban salah bernilai \\(-3\\), dan soal kosong bernilai \\(-1\\). Dari 30 soal, Bima menjawab 24 soal dan 19 di antaranya benar. Berapa skornya?</p>",
           "options": {
-            "A": "-12",
-            "B": "-4",
-            "C": "4",
-            "D": "12"
+            "A": "80",
+            "B": "74",
+            "C": "86",
+            "D": "95"
           },
           "answer": "B",
-          "hint": "Dalam kurung: -18 + 6 = -12. Pembagian: -12 : (-3) = 4. Perkalian: 2 × 4 = 8. Pengurangan: 4 - 8 = -4.",
-          "explanation": "Pilihan B benar."
-        }
-      ]
-    },
-    {
-      "id": "pecahan-desimal-persen",
-      "title": "Operasi Pecahan Biasa, Campuran, Desimal, dan Persen",
-      "kind": "artikel",
-      "duration": "6 menit",
-      "blocks": [
-        {
-          "type": "text",
-          "html": "<h3>Konversi dan Operasi Pecahan</h3>\n<ul>\n  <li><b>Penjumlahan / Pengurangan</b>: WAJIB menyamakan penyebut menggunakan KPK.</li>\n  <li><b>Perkalian</b>: kalikan langsung pembilang dengan pembilang, penyebut dengan penyebut: \\(\\frac{a}{b} \\times \\frac{c}{d} = \\frac{ac}{bd}\\).</li>\n  <li><b>Pembagian</b>: balikkan pecahan kedua menjadi perkalian: \\(\\frac{a}{b} : \\frac{c}{d} = \\frac{a}{b} \\times \\frac{d}{c}\\).</li>\n</ul>"
-        },
-        {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Jebakan Diskon Ganda Mall (50% + 20% Bukan 70%!)",
-          "html": "<p>Sebuah jaket seharga Rp 400.000 diberi label promo: <i>Diskon 50% + 20%</i>. Pembeli yang malas menghitung mengira diskonnya adalah 70% sehingga ia hanya membayar Rp 120.000. Saat di kasir, ia terkejut karena harus membayar Rp 160.000!</p><p>Mengapa? Karena diskon kedua (20%) dihitung dari <b>harga sisa setelah diskon pertama</b>: harga awal Rp 400.000 didiskon 50% menjadi Rp 200.000, lalu Rp 200.000 didiskon 20% (berkurang Rp 40.000) menjadi Rp 160.000. Inilah pentingnya menguasai konversi pecahan, desimal, dan persen dalam keuangan sehari-hari!</p>"
-        },
-        {
-          "type": "callout",
-          "variant": "sejarah",
-          "title": "Kilas Balik Sejarah: Al-Uqlidisi (952 M) dan Simon Stevin (1585) Membakukan Desimal",
-          "html": "<div class=\"history-meta\">\n  <span class=\"h-tag\">Tokoh: Al-Uqlidisi & Simon Stevin</span>\n  <span class=\"h-tag\">Tahun: 952 M & 1585 M</span>\n  <span class=\"h-tag\">Karya: <i>Kitab al-Fusul fi al-Hisab al-Hindi</i> & <i>De Thiende</i></span>\n</div>\n<p>Di Damaskus, Al-Uqlidisi pertama kali menggunakan tanda pemisah desimal untuk mempermudah operasi hitung tanpa harus menulis pecahan rumit. Enam abad kemudian, Simon Stevin di Belanda menerbitkan risalah <i>De Thiende (Persepuluhan)</i> yang mempopulerkan sistem pecahan desimal untuk perdagangan dan pengukuran ilmiah Eropa.</p>"
-        },
-        {
-          "type": "callout",
-          "variant": "definisi",
-          "title": "Definisi Konseptual: Tiga Wujud Bilangan Rasional & Aturan Operasi",
-          "html": "<p>Karakteristik konversi dan operasi bilangan pecahan:</p><ul>\n  <li><b>Tiga Wujud Ekuivalen</b>: Pecahan biasa/campuran (\\(\\frac{a}{b}\\)), pecahan desimal berulang/berhenti (\\(0{,}a\\)), dan persentase (\\(a\\% = \\frac{a}{100}\\)).</li>\n  <li><b>Penjumlahan/Pengurangan</b>: <b>WAJIB menyamakan penyebut</b> menggunakan Kelipatan Persekutuan Terkecil (KPK) dari kedua penyebut.</li>\n  <li><b>Perkalian</b>: Langsung kalikan pembilang dengan pembilang, dan penyebut dengan penyebut: \\(\\frac{a}{b} \\times \\frac{c}{d} = \\frac{a \\times c}{b \\times d}\\).</li>\n  <li><b>Pembagian</b>: Mengalikan dengan kebalikan pecahan pembagi: \\(\\frac{a}{b} \\div \\frac{c}{d} = \\frac{a}{b} \\times \\frac{d}{c}\\).</li>\n</ul>"
-        },
-        {
-          "type": "callout",
-          "variant": "rumus",
-          "title": "Formulasi Utama Operasi Pecahan, Desimal, & Persen TKA",
-          "html": "<div class=\"fc-display\" style=\"display:flex;flex-direction:column;gap:12px;font-family:var(--display);font-size:1.05em;\">\n  <div style=\"background:var(--surface-variant);padding:10px;border-radius:8px;\"><b>1. Penjumlahan Pecahan Beda Penyebut:</b><br>\\[ \\frac{a}{b} \\pm \\frac{c}{d} = \\frac{ad \\pm bc}{bd} \\]</div>\n  <div style=\"background:var(--surface-variant);padding:10px;border-radius:8px;\"><b>2. Pembagian Pecahan:</b><br>\\[ \\frac{a}{b} \\div \\frac{c}{d} = \\frac{a}{b} \\times \\frac{d}{c} = \\frac{ad}{bc} \\; (c, d \\ne 0) \\]</div>\n  <div style=\"background:var(--surface-variant);padding:10px;border-radius:8px;\"><b>3. Konversi Nilai Persen:</b><br>\\[ P\\% = \\frac{P}{100}, \\quad \\text{Nilai Bagian} = P\\% \\times \\text{Nilai Total} \\]</div>\n</div>"
-        },
-        {
-          "type": "example",
-          "title": "Contoh Terpandu: Pemecahan Masalah Operasi Pecahan Biasa, Campuran, De",
-          "question": "<p>Diberikan permasalahan terkait konsep Operasi Pecahan Biasa, Campuran, Desimal, dan Persen. Bagaimanakah langkah analisis yang sistematis dan benar untuk memecahkan persoalan ini?</p>",
-          "steps": [
-            "Langkah 1 (Identifikasi Informasi): Tuliskan seluruh besaran atau variabel yang diketahui dari soal dan tetapkan target yang dicari.",
-            "Langkah 2 (Pilih Prinsip / Rumus Kunci): Gunakan persamaan Hubungan Fundamental FPB-KPK & Operasi Pecahan Rasional yang menghubungkan variabel-variabel tersebut.",
-            "Langkah 3 (Substitusi dan Komputasi): Masukkan nilai-nilai numerik ke dalam persamaan dan lakukan perhitungan aljabar secara cermat.",
-            "Langkah 4 (Evaluasi Fisis / Matematis): Verifikasi kebenaran satuan dan pastikan hasil akhir masuk akal secara logika nalar."
-          ],
-          "answer": "Dengan menerapkan prinsip dasar Definisi Konseptual: Bilangan Bulat, Rasional & FPB-KPK, solusi diperoleh secara terstruktur dan tepat."
+          "hint": "Hitung dulu berapa yang salah dan berapa yang kosong.",
+          "explanation": "Yang salah \\(24 - 19 = 5\\) dan yang kosong \\(30 - 24 = 6\\). Skornya \\(19 \\times 5 + 5 \\times (-3) + 6 \\times (-1) = 95 - 15 - 6 = 74\\)."
         },
         {
           "type": "check",
-          "question": "Manakah pernyataan berikut yang paling tepat dan selaras dengan prinsip konsep Operasi Pecahan Biasa, Campuran, Desimal, dan Persen?",
+          "question": "<p>Harga kain Rp24.750 per meter. Tanpa menghitung persis, apa yang pasti benar tentang harga 19,6 meter kain itu?</p>",
           "options": {
-            "A": "Konsep tersebut hanya berlaku pada kondisi ideal tertentu dan tidak dapat diuji secara eksperimen.",
-            "B": "Prinsip tersebut diturunkan secara logis dari hukum-hukum fundamental dan terbukti konsisten melalui observasi empiris.",
-            "C": "Nilai variabel dalam konsep tersebut selalu konstan di segala lingkungan tanpa dipengaruhi parameter lain.",
-            "D": "Konsep ini bertentangan dengan prinsip kekekalan energi dan massa.",
-            "E": "Persamaan matematisnya hanya berlaku untuk bilangan bulat negatif."
+            "A": "Sedikit kurang dari Rp500.000",
+            "B": "Sedikit lebih dari Rp500.000",
+            "C": "Tepat Rp500.000",
+            "D": "Lebih dekat ke Rp400.000"
           },
-          "answer": "B",
-          "explanation": "Jawaban yang tepat adalah B. Dalam sains dan matematika, prinsip Operasi Pecahan Biasa, Campuran, Desimal, dan Persen memiliki landasan penalaran yang kokoh dan diverifikasi secara ilmiah. Opsi A keliru karena konsep sains dapat diuji empiris. Opsi C keliru karena variabel selalu bergantung pada kondisi batas. Opsi D keliru karena hukum alam selalu mematuhi asas kekekalan. Opsi E tidak berdasar.",
-          "hint": "Cari pernyataan yang mencerminkan sifat ilmiah berbasis bukti dan penalaran logis."
-        }
-      ]
-    },
-    {
-      "id": "fpb-kpk-pohon-faktor",
-      "title": "Faktor Persekutuan Terbesar (FPB) dan Kelipatan Persekutuan Terkecil (KPK)",
-      "kind": "artikel",
-      "duration": "5 menit",
-      "blocks": [
-        {
-          "type": "text",
-          "html": "<h3>Faktorisasi Prima</h3>\n<ul>\n  <li><b>FPB (Faktor Persekutuan Terbesar)</b>: Ambil faktor prima yang <b>SAMA</b> dengan <b>pangkat TERKECIL</b>. (Digunakan untuk soal pembagian merata bingkisan).</li>\n  <li><b>KPK (Kelipatan Persekutuan Terkecil)</b>: Ambil <b>SEMUA</b> faktor prima yang ada, untuk faktor yang sama pilih <b>pangkat TERBESAR</b>. (Digunakan untuk soal jadwal ronda / lampu berkedip bersamaan).</li>\n</ul>"
-        },
-        {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Kapan Lampu Mercusuar Berkedip Bersamaan & Paket Bansos Terbagi Rata?",
-          "html": "<p>Lampu mercusuar merah berkedip tiap 12 detik, dan lampu hijau berkedip tiap 18 detik. Kapan kedua lampu akan berkedip bersamaan kembali? Jawabannya adalah mencari <b>Kelipatan Persekutuan Terkecil (KPK = 36 detik)</b>.</p><p>Sebaliknya, jika panitia bansos memiliki 84 kg beras dan 56 kaleng sarden dan ingin membagikannya ke sebanyak mungkin keluarga dengan isi tiap paket sama persis tanpa sisa, mereka membutuhkan <b>Faktor Persekutuan Terbesar (FPB = 28 keluarga)</b>!</p>"
-        },
-        {
-          "type": "callout",
-          "variant": "sejarah",
-          "title": "Kilas Balik Sejarah: Euklides dari Aleksandria dan Algoritma Pembagian Berulang (300 SM)",
-          "html": "<div class=\"history-meta\">\n  <span class=\"h-tag\">Tokoh: Euklides dari Aleksandria</span>\n  <span class=\"h-tag\">Tahun: 300 SM</span>\n  <span class=\"h-tag\">Karya: <i>Elements</i> Buku VII Proposisi 1 & 2 (Algoritma Euklides)</span>\n</div>\n<p>Euklides membuktikan bahwa FPB dari dua bilangan dapat dicari secara cepat tanpa memfaktorkan satu per satu, melainkan dengan membagi bilangan yang lebih besar dengan yang lebih kecil secara berulang hingga sisanya nol. Algoritma Euklides ini tetap menjadi algoritma tercepat yang digunakan komputer modern dalam enkripsi data internet (kriptografi RSA).</p>"
-        },
-        {
-          "type": "callout",
-          "variant": "definisi",
-          "title": "Definisi Konseptual: Perbedaan Hakiki FPB vs KPK & Teorema Aritmetika",
-          "html": "<p>Prinsip penentuan FPB dan KPK melalui faktorisasi prima:</p><ul>\n  <li><b>Teorema Fundamental Aritmetika</b>: Setiap bilangan bulat positif lebih dari 1 dapat dituliskan sebagai hasil kali bilangan-bilangan prima secara unik.</li>\n  <li><b>FPB (Faktor Persekutuan Terbesar)</b>: Ambil <b>faktor prima yang sama (sekutu)</b> saja dengan <b>pangkat TERKECIL</b>. FPB berorientasi pada <i>pembagian merata</i>.</li>\n  <li><b>KPK (Kelipatan Persekutuan Terkecil)</b>: Ambil <b>SELURUH faktor prima</b> yang ada, dan jika ada faktor yang sama, pilih <b>pangkat TERBESAR</b>. KPK berorientasi pada <i>perjumpaan berulang/jadwal bersama</i>.</li>\n</ul>"
-        },
-        {
-          "type": "callout",
-          "variant": "rumus",
-          "title": "Formulasi Hubungan Emas FPB dan KPK Dua Bilangan",
-          "html": "<div class=\"fc-display\" style=\"display:flex;flex-direction:column;gap:12px;font-family:var(--display);font-size:1.05em;\">\n  <div style=\"background:var(--surface-variant);padding:10px;border-radius:8px;\"><b>1. Teorema Perkalian FPB dan KPK:</b><br>\\[ \\text{FPB}(a, b) \\times \\text{KPK}(a, b) = a \\times b \\]</div>\n  <div style=\"background:var(--surface-variant);padding:10px;border-radius:8px;\"><b>2. Mencari KPK Jika FPB Diketahui:</b><br>\\[ \\text{KPK}(a, b) = \\frac{a \\times b}{\\text{FPB}(a, b)} \\]</div>\n</div>"
-        },
-        {
-          "type": "example",
-          "title": "Contoh FPB dan KPK Menggunakan Faktorisasi Prima",
-          "question": "<p>Tentukan FPB dan KPK dari 36 dan 48!</p>",
-          "steps": [
-            "Faktorisasi prima 36: 36 = 2² × 3².",
-            "Faktorisasi prima 48: 48 = 2⁴ × 3¹.",
-            "FPB: faktor prima persekutuan dengan pangkat terendah: 2² × 3¹ = 4 × 3 = 12.",
-            "KPK: seluruh faktor prima dengan pangkat tertinggi: 2⁴ × 3² = 16 × 9 = 144."
-          ],
-          "answer": "FPB = 12 dan KPK = 144."
+          "answer": "A",
+          "hint": "Bulatkan kedua angkanya. Dibulatkan ke atas atau ke bawah?",
+          "explanation": "\\(20 \\times 25.000 = 500.000\\). Kedua angka dibulatkan ke atas, jadi harga aslinya pasti lebih kecil, tetapi masih dekat."
         },
         {
           "type": "check",
-          "title": "Cek Pemahaman",
-          "question": "Lampu A menyala setiap 6 detik sekali, sedangkan lampu B menyala setiap 8 detik sekali. Jika kedua lampu menyala bersamaan pada pukul 08.00, pada pukul berapakah kedua lampu akan menyala bersamaan untuk yang kedua kalinya?",
+          "question": "<p>Rani menyiram anggrek setiap 6 hari dan memberinya pupuk setiap 8 hari. Pada 10 April ia melakukan keduanya. Tanggal berapa ia melakukan keduanya lagi untuk pertama kali?</p>",
           "options": {
-            "A": "08.00.12",
-            "B": "08.00.36",
-            "C": "08.00.48",
-            "D": "08.00.24"
+            "A": "24 April",
+            "B": "28 Mei",
+            "C": "3 Mei",
+            "D": "4 Mei"
           },
           "answer": "D",
-          "hint": "Gunakan KPK dari 6 dan 8: KPK(6, 8) = 24 detik. Kedua lampu menyala bersamaan pada pukul 08.00.24.",
-          "explanation": "Pilihan D benar."
+          "hint": "Cari KPK-nya, lalu ingat April hanya sampai tanggal 30.",
+          "explanation": "KPK dari 6 dan 8 adalah 24. Dari 10 April ke 30 April ada 20 hari, sisanya 4 hari, jadi jatuh pada 4 Mei."
         }
       ]
     },
     {
       "id": "perbandingan-senilai-berbalik-nilai",
-      "title": "Perbandingan Senilai dan Perbandingan Berbalik Nilai",
-      "kind": "artikel",
-      "duration": "6 menit",
+      "title": "Perbandingan",
+      "kind": "simulasi",
+      "duration": "16 menit",
+      "ringkas": "Resep, peta, pekerja, dan keran tampak seperti empat topik. Semuanya bisa dijawab setelah kamu tahu apa yang tetap.",
+      "pola": "tka",
+      "skrip": "bilangan",
+      "soal": [
+        [
+          7,
+          8,
+          9,
+          10,
+          11,
+          17,
+          18,
+          19,
+          20
+        ],
+        [
+          6,
+          7,
+          13,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        [
+          4,
+          5,
+          6,
+          16,
+          17,
+          18
+        ]
+      ],
       "blocks": [
         {
+          "type": "bagian",
+          "nama": "Peta konsep",
+          "ikon": "percabangan",
+          "judul": "Cari yang tetap"
+        },
+        {
           "type": "text",
-          "html": "<h3>Membedakan Perbandingan Senilai vs Berbalik Nilai</h3>\n<table class=\"var-table\">\n  <thead>\n    <tr><th>Jenis Perbandingan</th><th>Ciri Perilaku</th><th>Persamaan Aljabar</th><th>Contoh Nyata</th></tr>\n  </thead>\n  <tbody>\n    <tr><td><b>Senilai (Direct)</b></td><td>Jika A naik, B ikut naik sebanding</td><td>\\(\\frac{a_1}{b_1} = \\frac{a_2}{b_2} \\iff \\frac{a_1}{a_2} = \\frac{b_1}{b_2}\\)</td><td>Bahan bakar vs jarak tempuh; Jumlah barang vs total harga</td></tr>\n    <tr><td><b>Berbalik Nilai (Inverse)</b></td><td>Jika A naik, B justru turun berkurang</td><td>\\(a_1 \\cdot b_1 = a_2 \\cdot b_2 \\iff \\frac{a_1}{a_2} = \\frac{b_2}{b_1}\\)</td><td>Kecepatan vs waktu tempuh; Jumlah pekerja vs hari selesai</td></tr>\n  </tbody>\n</table>"
-        },
-        {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Jarak Tempuh Bensin vs Tenggat Waktu Tukang Bangunan",
-          "html": "<p>Jika kamu menambah jarak perjalanan mobil 2 kali lipat, kebutuhan bensin bertambah 2 kali lipat—ini adalah <b>Perbandingan Senilai</b> (searah). Namun jika mandor proyek menambah jumlah tukang bangunan dari 4 orang menjadi 8 orang, apakah waktu pengerjaan renovasi bertambah lama?</p><p>Tentu tidak! Waktunya justru terpangkas menjadi <b>setengahnya</b>! Inilah <b>Perbandingan Berbalik Nilai</b>: satu variabel naik, variabel pasangannya justru turun secara proporsional.</p>"
-        },
-        {
-          "type": "callout",
-          "variant": "sejarah",
-          "title": "Kilas Balik Sejarah: *The Golden Rule of Three* (Kaidah Tiga Emas) Jalur Sutra",
-          "html": "<div class=\"history-meta\">\n  <span class=\"h-tag\">Metode: Kaidah Tiga (Rule of Three / Trairāśika)</span>\n  <span class=\"h-tag\">Tokoh: Aryabhata (499 M) & Al-Biruni (1048 M)</span>\n  <span class=\"h-tag\">Kitab: <i>Aryabhatiya</i> & <i>Fi Rasikat al-Hind</i></span>\n</div>\n<p>Matematikawan India Aryabhata dan polymath Persia Al-Biruni membakukan aturan proporsi tiga besaran yang diketahui untuk menentukan besaran keempat yang belum diketahui. Kaidah ini menjadi alat hitung terpenting bagi saudagar dunia untuk menukar mata uang, menakar emas, dan menghitung pakan kafilah unta di sepanjang Jalur Sutra.</p>"
-        },
-        {
-          "type": "callout",
-          "variant": "definisi",
-          "title": "Definisi Konseptual: Ciri Khas Rasio Senilai vs Hasil Kali Berbalik Nilai",
-          "html": "<p>Cara membedakan soal cerita perbandingan pada ujian TKA:</p><ul>\n  <li><b>Perbandingan Senilai (Direct Proportion)</b>: Rasio perbandingan variabel bernilai tetap konstan (\\(\\frac{y}{x} = k\\)). Contoh: jarak vs bensin, jumlah barang vs total harga, skala peta vs jarak sebenarnya.</li>\n  <li><b>Perbandingan Berbalik Nilai (Inverse Proportion)</b>: Hasil perkalian kedua variabel bernilai tetap konstan (\\(x \\times y = c\\)). Contoh: jumlah pekerja vs durasi hari penyelesaian, kecepatan kendaraan vs waktu tempuh, jumlah hewan ternak vs hari persediaan pakan habis.</li>\n</ul>"
+          "html": "<table><thead><tr><th>Tanda di soal</th><th>Yang tetap</th></tr></thead><tbody><tr><td>Keduanya naik bersama, misalnya bensin dan jarak</td><td><a href=\"bab.html?bab=Kelas7%2FMatematika%2F03%20Rasio%20dan%20Perbandingan&amp;p=perbandingan-senilai-tabel-persamaan\">Senilai</a>: hasil <b>bagi</b></td></tr><tr><td>Satu naik, satu turun, misalnya pekerja dan hari</td><td><a href=\"bab.html?bab=Kelas7%2FMatematika%2F03%20Rasio%20dan%20Perbandingan&amp;p=perbandingan-berbalik-nilai\">Berbalik nilai</a>: hasil <b>kali</b></td></tr><tr><td>Campuran atau pembagian keuntungan</td><td><a href=\"bab.html?bab=Kelas7%2FMatematika%2F03%20Rasio%20dan%20Perbandingan&amp;p=bagian-bagian-keseluruhan\">Nilai satu bagian</a></td></tr><tr><td>Peta, denah, atau maket</td><td><a href=\"bab.html?bab=Kelas7%2FMatematika%2F03%20Rasio%20dan%20Perbandingan&amp;p=skala-peta-denah\">Skala</a>: ukuran gambar dibagi ukuran sebenarnya</td></tr><tr><td>Kecepatan atau keran</td><td><a href=\"bab.html?bab=Kelas7%2FMatematika%2F03%20Rasio%20dan%20Perbandingan&amp;p=laju-satuan-unit-rate\">Laju</a>: jarak per jam, liter per menit</td></tr></tbody></table>"
         },
         {
           "type": "callout",
           "variant": "rumus",
-          "title": "Formulasi Utama Rumus Perbandingan TKA SMP",
-          "html": "<div class=\"fc-display\" style=\"display:flex;flex-direction:column;gap:12px;font-family:var(--display);font-size:1.05em;\">\n  <div style=\"background:var(--surface-variant);padding:10px;border-radius:8px;\"><b>1. Perbandingan Senilai (Perkalian Silang):</b><br>\\[ \\frac{a_1}{a_2} = \\frac{b_1}{b_2} \\iff a_1 \\times b_2 = a_2 \\times b_1 \\]</div>\n  <div style=\"background:var(--surface-variant);padding:10px;border-radius:8px;\"><b>2. Perbandingan Berbalik Nilai (Perkalian Lurus):</b><br>\\[ \\frac{a_1}{a_2} = \\frac{b_2}{b_1} \\iff a_1 \\times b_1 = a_2 \\times b_2 \\]</div>\n  <div style=\"background:var(--surface-variant);padding:10px;border-radius:8px;\"><b>3. Kasus Proyek Terhenti:</b><br>\\[ \\text{Sisa Hari} \\times (P + \\Delta P) = (\\text{Target Awal Hari} - \\text{Hari Berjalan}) \\times P \\]</div>\n</div>"
+          "title": "Dua jenis perbandingan",
+          "html": "<p>Senilai:</p>\n\\[\\frac{a_1}{b_1} = \\frac{a_2}{b_2}\\]\n<p>Berbalik nilai:</p>\n\\[a_1 \\times b_1 = a_2 \\times b_2\\]"
+        },
+        {
+          "type": "text",
+          "html": "<p>Untuk campuran, gambar bagiannya sebagai kotak yang sama besar.</p>"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg class=\"gambar\" viewBox=\"0 0 360 142\" role=\"img\" aria-label=\"Tujuh kotak sama besar berisi 3 ember. Dua kotak semen berjumlah 6 ember dan lima kotak pasir berjumlah 15 ember\" font-family=\"var(--font)\">\n<text x=\"16\" y=\"20\" font-size=\"14\" font-weight=\"700\" text-anchor=\"start\" fill=\"var(--ink)\">21 ember adukan</text><rect x=\"16\" y=\"32\" width=\"46\" height=\"46\" rx=\"6\" fill=\"color-mix(in srgb,var(--c) 40%,var(--surface))\" stroke=\"var(--c)\" stroke-width=\"1.6\"/><text x=\"39\" y=\"61\" font-size=\"17\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--ink)\">3</text><rect x=\"63\" y=\"32\" width=\"46\" height=\"46\" rx=\"6\" fill=\"color-mix(in srgb,var(--c) 40%,var(--surface))\" stroke=\"var(--c)\" stroke-width=\"1.6\"/><text x=\"86\" y=\"61\" font-size=\"17\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--ink)\">3</text><rect x=\"110\" y=\"32\" width=\"46\" height=\"46\" rx=\"6\" fill=\"color-mix(in srgb,var(--warn) 40%,var(--surface))\" stroke=\"var(--warn)\" stroke-width=\"1.6\"/><text x=\"133\" y=\"61\" font-size=\"17\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--ink)\">3</text><rect x=\"157\" y=\"32\" width=\"46\" height=\"46\" rx=\"6\" fill=\"color-mix(in srgb,var(--warn) 40%,var(--surface))\" stroke=\"var(--warn)\" stroke-width=\"1.6\"/><text x=\"180\" y=\"61\" font-size=\"17\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--ink)\">3</text><rect x=\"204\" y=\"32\" width=\"46\" height=\"46\" rx=\"6\" fill=\"color-mix(in srgb,var(--warn) 40%,var(--surface))\" stroke=\"var(--warn)\" stroke-width=\"1.6\"/><text x=\"227\" y=\"61\" font-size=\"17\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--ink)\">3</text><rect x=\"251\" y=\"32\" width=\"46\" height=\"46\" rx=\"6\" fill=\"color-mix(in srgb,var(--warn) 40%,var(--surface))\" stroke=\"var(--warn)\" stroke-width=\"1.6\"/><text x=\"274\" y=\"61\" font-size=\"17\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--ink)\">3</text><rect x=\"298\" y=\"32\" width=\"46\" height=\"46\" rx=\"6\" fill=\"color-mix(in srgb,var(--warn) 40%,var(--surface))\" stroke=\"var(--warn)\" stroke-width=\"1.6\"/><text x=\"321\" y=\"61\" font-size=\"17\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--ink)\">3</text><path d=\"M18 88v7h90v-7M112 88v7h232v-7\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"1.6\"/><text x=\"63\" y=\"114\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--ink)\">Semen</text><text x=\"63\" y=\"132\" font-size=\"13\" font-weight=\"500\" text-anchor=\"middle\" fill=\"var(--ink)\">2 × 3 = 6</text><text x=\"228\" y=\"114\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--ink)\">Pasir</text><text x=\"228\" y=\"132\" font-size=\"13\" font-weight=\"500\" text-anchor=\"middle\" fill=\"var(--ink)\">5 × 3 = 15</text>\n</svg>",
+          "caption": "Semen dan pasir 2 : 5 berarti ada 7 bagian. Kalau campurannya 21 ember, satu bagian berisi \\(21 : 7 = 3\\) ember."
+        },
+        {
+          "type": "bagian",
+          "nama": "Bedah contoh soal",
+          "ikon": "daftar",
+          "judul": "Kucingnya bertambah, makanannya tidak",
+          "utama": true
+        },
+        {
+          "type": "text",
+          "html": "<p>Penampungan kucing punya persediaan 18&nbsp;kg makanan. Setiap kucing makan 60 gram sehari. Geser banyak kucingnya.</p>"
+        },
+        {
+          "type": "alat",
+          "nama": "kucing",
+          "title": "Dua akibat dari satu perubahan",
+          "caption": "<p>Perhatikan baris mana yang hasilnya selalu sama.</p>",
+          "misi": [
+            {
+              "k": "lama",
+              "t": "Buat persediaannya habis tepat dalam 12 hari"
+            },
+            {
+              "k": "ganda",
+              "t": "Buat kebutuhan per hari menjadi dua kali kebutuhan 10 kucing. Apa yang terjadi dengan lamanya?"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Kebutuhan per hari <b>senilai</b> dengan banyak kucing. Lama persediaan <b>berbalik nilai</b>. Satu soal bisa memuat keduanya, jadi tanyakan dulu: kalau yang ini bertambah, yang itu ikut bertambah atau berkurang?</p>"
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Pekerjaan yang terhenti",
+              "question": "<p>Jalan desa direncanakan selesai dalam 40 hari oleh 15 pekerja. Setelah 16 hari, pekerjaan berhenti 4 hari karena banjir. Berapa pekerja tambahan yang dibutuhkan supaya tetap selesai tepat waktu?</p>",
+              "steps": [
+                "<p>Hitung <b>sisa pekerjaan</b> saat berhenti: \\(40 - 16 = 24\\) hari untuk 15 pekerja, yaitu \\(24 \\times 15 = 360\\) hari kerja orang.</p>",
+                "<p>Hitung <b>sisa waktu</b> setelah berhenti: \\(40 - 16 - 4 = 20\\) hari.</p>",
+                "<p>Pekerja yang dibutuhkan \\(360 : 20 = 18\\) orang.</p>",
+                "<p>Yang ditanya tambahannya: \\(18 - 15 = 3\\) orang. Kalau hasilnya pecahan, bulatkan <b>ke atas</b>.</p>"
+              ]
+            },
+            {
+              "judul": "Pakan kambing",
+              "question": "<p>Pakan cukup untuk 24 kambing selama 30 hari. Setelah 6 hari, 6 kambing dijual. Sisa pakan cukup untuk berapa hari lagi?</p>",
+              "steps": [
+                "<p>Kalau tidak ada yang dijual, sisa pakan cukup untuk [[24]] hari.</p>",
+                "<p>Itu untuk 24 kambing, jadi hasil kalinya \\(24 \\times 24 =\\) [[576]].</p>",
+                "<p>Kambing yang tersisa [[18]] ekor.</p>",
+                "<p>Sisa pakan cukup untuk [[32]] hari.</p>"
+              ]
+            },
+            {
+              "judul": "Air di pengungsian",
+              "question": "<p>Persediaan air cukup untuk 50 pengungsi selama 18 hari. Setelah 3 hari, datang 25 pengungsi baru. Berapa hari lagi sisa airnya habis?</p>",
+              "jawab": "10",
+              "satuan": "hari",
+              "keliru": [
+                {
+                  "jawab": "12",
+                  "html": "Kamu belum mengurangi 3 hari yang sudah lewat. Sisa airnya untuk 50 orang tinggal 15 hari."
+                },
+                {
+                  "jawab": "22,5",
+                  "html": "Terbalik. Orangnya bertambah, jadi harinya harus <b>berkurang</b>."
+                },
+                {
+                  "jawab": "30",
+                  "html": "Penghuninya 50 ditambah 25, bukan hanya 25."
+                }
+              ],
+              "bahas": "Sisa air untuk 50 orang cukup \\(18 - 3 = 15\\) hari. Sekarang ada 75 orang, jadi \\(50 \\times 15 : 75 = 10\\) hari."
+            }
+          ]
         },
         {
           "type": "example",
-          "title": "Contoh Perbandingan Berbalik Nilai Tambahan Pekerja",
-          "question": "<p>Suatu proyek pembangunan gedung direncanakan selesai dalam waktu 30 hari oleh 20 orang pekerja. Setelah bekerja selama 10 hari, pekerjaan terhenti selama 5 hari karena cuaca buruk. Agar proyek selesai tepat waktu sesuai jadwal semula, berapa orang pekerja tambahan yang diperlukan?</p>",
+          "title": "Bahan mana yang habis duluan?",
+          "question": "<p>Adukan semen memakai semen dan pasir 2 : 5. Tersedia 8 ember semen dan 15 ember pasir. Berapa ember adukan paling banyak yang bisa dibuat?</p>",
           "steps": [
-            "Sisa waktu normal yang tersisa: 30 - 10 = 20 hari oleh 20 pekerja. Beban kerja = 20 hari × 20 pekerja = 400 hari-pekerja.",
-            "Waktu yang tersisa akibat libur 5 hari: 20 hari - 5 hari = 15 hari.",
-            "Banyaknya total pekerja yang dibutuhkan: N = 400 / 15 = 26,67 ≈ 27 orang pekerja.",
-            "Pekerja tambahan: 27 - 20 = 7 orang pekerja."
+            "Hitung nilai satu bagian dari tiap bahan. Semen: \\(8 : 2 = 4\\) ember. Pasir: \\(15 : 5 = 3\\) ember.",
+            "Pilih yang <b>terkecil</b>, karena bahan itu habis lebih dulu. Satu bagian paling banyak 3 ember.",
+            "Ada \\(2 + 5 = 7\\) bagian, jadi \\(7 \\times 3 = 21\\) ember."
           ],
-          "answer": "Dibutuhkan 7 orang pekerja tambahan."
+          "answer": "21 ember, dan semennya tersisa 2 ember"
+        },
+        {
+          "type": "example",
+          "title": "Dari denah ke luas sebenarnya",
+          "question": "<p>Pada denah berskala 1 : 200, sebuah aula berukuran 6&nbsp;cm kali 4,5&nbsp;cm. Berapa luas aula yang sebenarnya?</p>",
+          "steps": [
+            "Ubah <b>tiap sisi</b> dulu: \\(6 \\times 200 = 1.200\\) cm, yaitu 12&nbsp;m.",
+            "Sisi lainnya \\(4{,}5 \\times 200 = 900\\) cm, yaitu 9&nbsp;m.",
+            "Baru kalikan: \\(12 \\times 9 = 108\\) m²."
+          ],
+          "answer": "108&nbsp;m². Kalau ukuran aslinya yang diketahui, bagi dengan 200 untuk mendapat ukuran di denah."
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Rumusnya benar, soalnya yang salah dibaca"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Luas tidak mengikuti skala panjang",
+              "salah": "Luas di denah 27&nbsp;cm², jadi luas aslinya 27&nbsp;cm² dikali 200",
+              "benar": "Ubah panjang dan lebarnya dulu, baru hitung luasnya",
+              "html": "<p>Panjangnya 200 kali dan lebarnya juga 200 kali, jadi luasnya \\(200 \\times 200 = 40.000\\) kali.</p>"
+            },
+            {
+              "judul": "Istirahat ikut dihitung",
+              "salah": "Kecepatan rata-rata saat melaju = jarak : (jam tiba − jam berangkat)",
+              "benar": "Kurangi dulu dengan waktu berhenti",
+              "html": "<p>Kalau yang ditanya jam tiba, kebalikannya: waktu melaju ditambah waktu berhenti.</p>"
+            },
+            {
+              "judul": "Keran dan bocor",
+              "salah": "Hanya memakai air yang masuk",
+              "benar": "Laju bersih = air masuk − air keluar",
+              "html": "<p>Kalau 15 liter masuk dan 3 liter bocor tiap menit, bak hanya bertambah 12 liter per menit.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Latihan berwaktu",
+          "ikon": "daftar",
+          "judul": "Empat soal, 10 menit"
         },
         {
           "type": "check",
-          "title": "Cek Pemahaman",
-          "question": "Sebuah mobil melaju dengan kecepatan 60 km/jam membutuhkan waktu 4 jam untuk menempuh suatu jarak. Jika kecepatan mobil ditingkatkan menjadi 80 km/jam, waktu tempuh yang diperlukan adalah ....",
+          "question": "<p>Sebuah bus menempuh 150&nbsp;km. Bus berangkat pukul 07.20, berhenti 25 menit, dan tiba pukul 10.15. Berapa kecepatan rata-ratanya selama melaju?</p>",
           "options": {
-            "A": "3,0 jam",
-            "B": "2,5 jam",
-            "C": "3,5 jam",
-            "D": "5,0 jam"
+            "A": "45&nbsp;km/jam",
+            "B": "50&nbsp;km/jam",
+            "C": "60&nbsp;km/jam",
+            "D": "75&nbsp;km/jam"
+          },
+          "answer": "C",
+          "hint": "Berapa lama bus benar-benar melaju?",
+          "explanation": "Dari 07.20 ke 10.15 ada 2 jam 55 menit. Dikurangi 25 menit berhenti menjadi 2,5 jam, jadi \\(150 : 2{,}5 = 60\\) km/jam."
+        },
+        {
+          "type": "check",
+          "question": "<p>Sebanyak 14 liter minuman dibuat dari sirup dan air dengan perbandingan 2 : 5. Berapa liter air yang harus ditambahkan supaya perbandingannya menjadi 1 : 3?</p>",
+          "options": {
+            "A": "1 liter",
+            "B": "2 liter",
+            "C": "4 liter",
+            "D": "12 liter"
+          },
+          "answer": "B",
+          "hint": "Yang ditambah hanya air. Berapa liter sirupnya?",
+          "explanation": "Satu bagian \\(14 : 7 = 2\\) liter, jadi sirupnya 4 liter dan airnya 10 liter. Untuk 1 : 3 dibutuhkan air \\(4 \\times 3 = 12\\) liter, berarti tambah 2 liter."
+        },
+        {
+          "type": "check",
+          "question": "<p>Upah Rp1.800.000 dibagi kepada tiga pekerja sebanding dengan lama kerjanya, yaitu 4 jam, 5 jam, dan 6 jam. Berapa bagian pekerja yang bekerja 5 jam?</p>",
+          "options": {
+            "A": "Rp360.000",
+            "B": "Rp450.000",
+            "C": "Rp480.000",
+            "D": "Rp600.000"
+          },
+          "answer": "D",
+          "hint": "Berapa jam semuanya?",
+          "explanation": "Semuanya 15 jam, jadi satu jam bernilai \\(1.800.000 : 15 = 120.000\\) rupiah. Bagian untuk 5 jam adalah \\(5 \\times 120.000 = 600.000\\) rupiah."
+        },
+        {
+          "type": "check",
+          "question": "<p>Tangki 90 liter yang kosong diisi keran 15 liter per menit, tetapi bocor 3 liter per menit. Berapa lama sampai penuh?</p>",
+          "options": {
+            "A": "7 menit 30 detik",
+            "B": "7 menit 5 detik",
+            "C": "6 menit",
+            "D": "5 menit"
           },
           "answer": "A",
-          "hint": "Perbandingan berbalik nilai: v₁ · t₁ = v₂ · t₂  =>  60 × 4 = 80 × t₂  =>  240 = 80 t₂  =>  t₂ = 3 jam.",
-          "explanation": "Pilihan A benar."
-        }
-      ]
-    },
-    {
-      "id": "pangkat-dan-notasi-ilmiah-smp",
-      "title": "Bilangan Berpangkat Bulat dan Bentuk Baku Notasi Ilmiah",
-      "kind": "artikel",
-      "duration": "6 menit",
-      "blocks": [
-        {
-          "type": "text",
-          "html": "<h3>Aturan Notasi Ilmiah</h3>\n\\[ a \\times 10^n \\quad \\text{dengan } 1 \\le a < 10 \\text{ dan } n \\in \\mathbb{Z} \\]\n<p>Jika koma desimal digeser ke kiri, pangkat \\(n\\) bertambah positif (+). Jika koma digeser ke kanan, pangkat \\(n\\) berkurang negatif (-).</p>"
-        },
-        {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Menuliskan Massa Sebutir Debu dan Jarak Galaksi Tanpa Bikin Pusing",
-          "html": "<p>Jarak rata-rata dari Bumi ke Matahari adalah sekitar 149.600.000.000 meter, sedangkan massa satu molekul air hanya sekitar 0,0000000000000000000000299 gram! Jika ilmuwan harus menuliskan seluruh angka nol tersebut di laporan penelitian, kesalahan penulisan angka nol pasti kerap terjadi.</p><p>Dengan <b>Notasi Ilmiah dan Pangkat Bulat</b>, angka raksasa tersebut disederhanakan secara elegan menjadi \\(1{,}496 \\times 10^{11}\\text{ m}\\) dan \\(2{,}99 \\times 10^{-23}\\text{ gram}\\)!</p>"
-        },
-        {
-          "type": "callout",
-          "variant": "sejarah",
-          "title": "Kilas Balik Sejarah: Risalah *The Sand Reckoner* Archimedes (250 SM)",
-          "html": "<div class=\"history-meta\">\n  <span class=\"h-tag\">Tokoh: Archimedes dari Sirakusa</span>\n  <span class=\"h-tag\">Tahun: 250 SM</span>\n  <span class=\"h-tag\">Karya: <i>The Sand Reckoner (Psammites)</i></span>\n</div>\n<p>Sebelum notasi ilmiah modern ditemukan, Archimedes membuktikan kepada Raja Gelo dari Sirakusa bahwa jumlah butir pasir yang dibutuhkan untuk mengisi seluruh alam semesta bukanlah tak terhingga. Archimedes menciptakan sistem pemangkatan berbasis bilangan <i>myriad</i> (10.000) dan menyimpulkan bahwa alam semesta dapat diisi oleh \\(10^{63}\\) butir pasir!</p>"
-        },
-        {
-          "type": "callout",
-          "variant": "definisi",
-          "title": "Definisi Konseptual: Sifat Pangkat Bulat, Pangkat Nol, dan Format Baku",
-          "html": "<p>Tiga konsep pokok eksponen pada jenjang SMP:</p><ul>\n  <li><b>Pangkat Nol</b>: Setiap bilangan tak nol dipangkatkan nol selalu menghasilkan 1: \\(a^0 = 1\\) (karena \\(a^0 = a^{n-n} = \\frac{a^n}{a^n} = 1\\)).</li>\n  <li><b>Pangkat Negatif</b>: Pangkat negatif menandakan posisi kebalikan pecahan: \\(a^{-n} = \\frac{1}{a^n}\\).</li>\n  <li><b>Bentuk Baku Notasi Ilmiah</b>: Ditulis dalam bentuk \\(a \\times 10^n\\), di mana <b>mantisa \\(a\\) harus berada pada rentang \\(1 \\le a < 10\\)</b> dan \\(n\\) adalah bilangan bulat.</li>\n</ul>"
-        },
-        {
-          "type": "callout",
-          "variant": "rumus",
-          "title": "Formulasi Hukum Dasar Eksponen & Format Baku TKA",
-          "html": "<div class=\"fc-display\" style=\"display:flex;flex-direction:column;gap:12px;font-family:var(--display);font-size:1.05em;\">\n  <div style=\"background:var(--surface-variant);padding:10px;border-radius:8px;\"><b>1. Hukum Perkalian & Pembagian Eksponen:</b><br>\\[ a^m \\times a^n = a^{m+n}, \\quad \\frac{a^m}{a^n} = a^{m-n}, \\quad (a^m)^n = a^{m \\times n} \\]</div>\n  <div style=\"background:var(--surface-variant);padding:10px;border-radius:8px;\"><b>2. Pangkat Distributif:</b><br>\\[ (a \\times b)^n = a^n \\times b^n, \\quad \\left(\\frac{a}{b}\\right)^n = \\frac{a^n}{b^n} \\]</div>\n  <div style=\"background:var(--surface-variant);padding:10px;border-radius:8px;\"><b>3. Format Baku Notasi Ilmiah:</b><br>\\[ a \\times 10^n \\quad \\text{dengan } 1 \\le a < 10 \\text{ dan } n \\in \\mathbb{Z} \\]</div>\n</div>"
-        },
-        {
-          "type": "example",
-          "title": "Contoh Terpandu: Pemecahan Masalah Bilangan Berpangkat Bulat dan Bentu",
-          "question": "<p>Diberikan permasalahan terkait konsep Bilangan Berpangkat Bulat dan Bentuk Baku Notasi Ilmiah. Bagaimanakah langkah analisis yang sistematis dan benar untuk memecahkan persoalan ini?</p>",
-          "steps": [
-            "Langkah 1 (Identifikasi Informasi): Tuliskan seluruh besaran atau variabel yang diketahui dari soal dan tetapkan target yang dicari.",
-            "Langkah 2 (Pilih Prinsip / Rumus Kunci): Gunakan persamaan Sifat-Sifat Utama Eksponen & Operasi Logaritma yang menghubungkan variabel-variabel tersebut.",
-            "Langkah 3 (Substitusi dan Komputasi): Masukkan nilai-nilai numerik ke dalam persamaan dan lakukan perhitungan aljabar secara cermat.",
-            "Langkah 4 (Evaluasi Fisis / Matematis): Verifikasi kebenaran satuan dan pastikan hasil akhir masuk akal secara logika nalar."
-          ],
-          "answer": "Dengan menerapkan prinsip dasar Definisi Konseptual: Pangkat Bulat, Bentuk Akar & Logaritma, solusi diperoleh secara terstruktur dan tepat."
-        },
-        {
-          "type": "check",
-          "question": "Manakah pernyataan berikut yang paling tepat dan selaras dengan prinsip konsep Bilangan Berpangkat Bulat dan Bentuk Baku Notasi Ilmiah?",
-          "options": {
-            "A": "Konsep tersebut hanya berlaku pada kondisi ideal tertentu dan tidak dapat diuji secara eksperimen.",
-            "B": "Nilai variabel dalam konsep tersebut selalu konstan di segala lingkungan tanpa dipengaruhi parameter lain.",
-            "C": "Konsep ini bertentangan dengan prinsip kekekalan energi dan massa.",
-            "D": "Persamaan matematisnya hanya berlaku untuk bilangan bulat negatif.",
-            "E": "Prinsip tersebut diturunkan secara logis dari hukum-hukum fundamental dan terbukti konsisten melalui observasi empiris."
-          },
-          "answer": "E",
-          "explanation": "Jawaban yang tepat adalah E. Dalam sains dan matematika, prinsip Bilangan Berpangkat Bulat dan Bentuk Baku Notasi Ilmiah memiliki landasan penalaran yang kokoh dan diverifikasi secara ilmiah. Opsi A keliru karena konsep sains dapat diuji empiris. Opsi B keliru karena variabel selalu bergantung pada kondisi batas. Opsi C keliru karena hukum alam selalu mematuhi asas kekekalan. Opsi D tidak berdasar.",
-          "hint": "Cari pernyataan yang mencerminkan sifat ilmiah berbasis bukti dan penalaran logis."
+          "hint": "Berapa liter air bertambah setiap menit?",
+          "explanation": "Airnya bertambah \\(15 - 3 = 12\\) liter per menit. Waktunya \\(90 : 12 = 7{,}5\\) menit, yaitu 7 menit 30 detik. Angka 0,5 menit berarti 30 detik, bukan 5 detik."
         }
       ]
     },
     {
       "id": "aritmetika-sosial-keuangan",
-      "title": "Aritmetika Sosial: Untung, Rugi, Diskon (Rabat), Pajak, Bruto, Tara, dan Netto",
-      "kind": "artikel",
-      "duration": "5 menit",
+      "title": "Persen dan Uang",
+      "kind": "simulasi",
+      "duration": "14 menit",
+      "ringkas": "Diskon, pajak, untung, dan rugi memakai satu pertanyaan yang sama. Persen dari apa?",
+      "pola": "tka",
+      "skrip": "bilangan",
+      "soal": [
+        [
+          3,
+          12,
+          16
+        ],
+        [
+          4,
+          8,
+          9,
+          12,
+          14,
+          15
+        ],
+        [
+          3,
+          9,
+          13,
+          15
+        ]
+      ],
       "blocks": [
         {
+          "type": "bagian",
+          "nama": "Peta konsep",
+          "ikon": "percabangan",
+          "judul": "Persen dari apa?"
+        },
+        {
           "type": "text",
-          "html": "<h3>Formula Pokok Aritmetika Sosial</h3>"
-        },
-        {
-          "type": "callout",
-          "variant": "konteks",
-          "title": "Penerapan Konsep di Dunia Nyata: Membedah Trik 'Beli 2 Gratis 1' vs Diskon 30% vs Bruto-Netto",
-          "html": "<p>Sebuah supermarket menawarkan promo: <i>Beli 2 Gratis 1</i>. Berapa persentase diskon sesungguhnya? Kamu membawa pulang 3 barang tetapi hanya membayar 2 barang, artinya kamu mendapat potongan seharga 1 barang dari total 3 barang: diskonnya adalah \\(\\frac{1}{3} \\approx 33{,}33\\%\\), bukan 50%!</p><p>Selain itu, saat membeli sekotak biskuit kaleng dengan berat tertulis 500 gram, apakah kamu benar-benar memakan 500 gram biskuit? Tidak! Berat tersebut adalah <b>Bruto</b> (berat kotor), yang terdiri dari biskuit murni (<b>Netto</b>) dan kaleng kemasannya (<b>Tara</b>).</p>"
-        },
-        {
-          "type": "callout",
-          "variant": "sejarah",
-          "title": "Kilas Balik Sejarah: Luca Pacioli dan Standarisasi Akuntansi Perdagangan (1494)",
-          "html": "<div class=\"history-meta\">\n  <span class=\"h-tag\">Tokoh: Fra Luca Bartolomeo de Pacioli</span>\n  <span class=\"h-tag\">Tahun: 1494 M</span>\n  <span class=\"h-tag\">Karya: <i>Summa de Arithmetica, Geometria, Proportioni et Proportionalita</i></span>\n</div>\n<p>Luca Pacioli, sahabat karib Leonardo da Vinci, menerbitkan buku pertama yang memformalkan sistem pencatatan laba, rugi, potongan harga (rabat), dan pajak perniagaan. Metode hitung aritmetika sosial ini memungkinkan para saudagar kota Venesia dan Florence mengontrol modal serta menghitung keuntungan bersih secara transparan.</p>"
-        },
-        {
-          "type": "callout",
-          "variant": "definisi",
-          "title": "Definisi Konseptual: Untung, Rugi, Persentase Terhadap Modal, & Bruto-Tara-Netto",
-          "html": "<p>Kaidah dasar aritmetika sosial keuangan:</p><ul>\n  <li><b>Untung (Laba)</b>: Terjadi jika Harga Jual (\\(H_J\\)) > Harga Beli (\\(H_B\\)). <b>Persentase untung selalu dihitung terhadap HARGA BELI (modal)</b>, bukan harga jual!</li>\n  <li><b>Rugi</b>: Terjadi jika Harga Jual (\\(H_J\\)) < Harga Beli (\\(H_B\\)).</li>\n  <li><b>Diskon (Rabat)</b>: Potongan harga dari Harga Awal (label toko). Harga bayar = Harga Awal - Diskon.</li>\n  <li><b>Hubungan Berat Produk</b>: \\(\\text{Bruto} = \\text{Netto} + \\text{Tara}\\). \\(\\text{Tara} = \\%\\text{Tara} \\times \\text{Bruto}\\).</li>\n</ul>"
+          "html": "<table><thead><tr><th>Tanda di soal</th><th>Yang dilakukan</th></tr></thead><tbody><tr><td>\"Berapa persen dari semuanya\"</td><td>Bagian dibagi seluruhnya, lalu <a href=\"bab.html?bab=Kelas7%2FMatematika%2F02%20Bilangan%20Rasional&amp;p=konversi-antar-bentuk\">ubah ke persen</a></td></tr><tr><td>Diskon 15%</td><td>Yang dibayar 85%, jadi kalikan 0,85</td></tr><tr><td>Pajak 10% atau naik 10%</td><td>Menjadi 110%, jadi kalikan 1,1</td></tr><tr><td>\"Harga semula\" atau \"harga beli\"</td><td>Kebalikannya: <b>bagi</b> dengan persennya</td></tr><tr><td>Untung atau rugi dalam persen</td><td>Selisihnya dibagi <b>harga beli</b></td></tr><tr><td>Bruto, tara, neto</td><td>Neto = bruto − tara</td></tr><tr><td>\"Paling murah\" di antara beberapa kemasan</td><td><a href=\"bab.html?bab=Kelas7%2FMatematika%2F03%20Rasio%20dan%20Perbandingan&amp;p=laju-satuan-unit-rate\">Harga satuan</a></td></tr></tbody></table>"
         },
         {
           "type": "callout",
           "variant": "rumus",
-          "title": "Formulasi Utama Aritmetika Sosial TKA SMP",
-          "html": "<div class=\"fc-display\" style=\"display:flex;flex-direction:column;gap:12px;font-family:var(--display);font-size:1.05em;\">\n  <div style=\"background:var(--surface-variant);padding:10px;border-radius:8px;\"><b>1. Persentase Untung dan Rugi terhadap Modal:</b><br>\\[ \\%U = \\frac{H_J - H_B}{H_B} \\times 100\\%, \\quad \\%R = \\frac{H_B - H_J}{H_B} \\times 100\\% \\]</div>\n  <div style=\"background:var(--surface-variant);padding:10px;border-radius:8px;\"><b>2. Harga Bersih Setelah Diskon (Rabat):</b><br>\\[ \\text{Harga Bayar} = H_A \\times (1 - d\\%) \\]</div>\n  <div style=\"background:var(--surface-variant);padding:10px;border-radius:8px;\"><b>3. Neraca Berat Kemasan:</b><br>\\[ \\text{Netto} = \\text{Bruto} - \\text{Tara}, \\quad \\text{Harga Bersih Produk} = \\text{Netto} \\times \\text{Harga per Satuan Berat} \\]</div>\n</div>"
+          "title": "Persentase untung",
+          "html": "\\[\\text{untung} = \\frac{\\text{harga jual} - \\text{harga beli}}{\\text{harga beli}} \\times 100\\%\\]\n<p>Untuk rugi, pembilangnya harga beli dikurangi harga jual. Pembaginya tetap harga beli.</p>"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg class=\"gambar\" viewBox=\"0 0 360 170\" role=\"img\" aria-label=\"Batang harga beli Rp80.000 adalah 100 persen. Batang harga jual Rp100.000 lebih panjang 25 persen dari harga beli\" font-family=\"var(--font)\">\n<text x=\"16\" y=\"20\" font-size=\"13.5\" font-weight=\"700\" text-anchor=\"start\" fill=\"var(--ink)\">Harga beli Rp80.000</text><rect x=\"16\" y=\"30\" width=\"256\" height=\"36\" rx=\"6\" fill=\"color-mix(in srgb,var(--c) 30%,var(--surface))\" stroke=\"var(--c)\" stroke-width=\"1.6\"/><text x=\"144\" y=\"53\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--ink)\">100%</text><text x=\"16\" y=\"94\" font-size=\"13.5\" font-weight=\"700\" text-anchor=\"start\" fill=\"var(--ink)\">Harga jual Rp100.000</text><rect x=\"16\" y=\"104\" width=\"256\" height=\"36\" rx=\"6\" fill=\"color-mix(in srgb,var(--c) 30%,var(--surface))\" stroke=\"var(--c)\" stroke-width=\"1.6\"/><rect x=\"272\" y=\"104\" width=\"64\" height=\"36\" rx=\"6\" fill=\"color-mix(in srgb,var(--ok) 38%,var(--surface))\" stroke=\"var(--ok)\" stroke-width=\"1.6\"/><text x=\"144\" y=\"127\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--ink)\">100%</text><text x=\"304\" y=\"127\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--ink)\">25%</text><path d=\"M272 66V104\" stroke=\"var(--ink)\" stroke-width=\"1.4\" stroke-dasharray=\"4 4\"/><text x=\"336\" y=\"160\" font-size=\"13\" font-weight=\"600\" text-anchor=\"end\" fill=\"var(--ink)\">Untung Rp20.000</text>\n</svg>",
+          "caption": "Modal selalu dianggap 100%. Barang yang dibeli Rp80.000 dan dijual Rp100.000 memberi untung 25%, bukan 20%."
+        },
+        {
+          "type": "bagian",
+          "nama": "Bedah contoh soal",
+          "ikon": "daftar",
+          "judul": "Naik dulu, turun kemudian",
+          "utama": true
+        },
+        {
+          "type": "alat",
+          "nama": "beruntun",
+          "title": "Harga yang berubah dua kali",
+          "caption": "<p>Harga awalnya Rp200.000. Perubahan kedua dihitung dari harga yang <b>baru</b>.</p>",
+          "misi": [
+            {
+              "k": "empatpuluh",
+              "t": "Beri dua kali diskon yang hasil akhirnya sama dengan sekali diskon 40%"
+            },
+            {
+              "k": "kembali",
+              "t": "Naikkan harganya, lalu turunkan sampai tepat kembali ke Rp200.000"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Dua persen berturut-turut tidak dijumlahkan, tetapi dikalikan. Diskon 20% lalu 25% menyisakan \\(0{,}8 \\times 0{,}75 = 0{,}6\\) dari harga awal.</p>"
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Diskon, lalu pajak",
+              "question": "<p>Sepatu berharga Rp320.000 didiskon 25%. Setelah itu dikenakan pajak 10%. Berapa yang dibayar?</p>",
+              "steps": [
+                "<p>Diskon 25% menyisakan 75%: \\(0{,}75 \\times 320.000 = 240.000\\).</p>",
+                "<p>Pajak dihitung dari harga sesudah diskon: \\(1{,}1 \\times 240.000 = 264.000\\).</p>",
+                "<p>Jadi yang dibayar Rp264.000. Voucher potongan rupiah dikurangkan sesuai urutan yang disebut di soal.</p>"
+              ]
+            },
+            {
+              "judul": "Mencari harga semula",
+              "question": "<p>Setelah diskon 35%, sebuah tas dibayar Rp156.000. Berapa harga sebelum diskon?</p>",
+              "steps": [
+                "<p>Yang dibayar tinggal [[65|65%]] persen dari harga semula.</p>",
+                "<p>Jadi harga semula dikali 0,65 sama dengan 156.000. Untuk mencarinya, 156.000 <b>dibagi</b> [[0,65]].</p>",
+                "<p>Harga semula [[240.000|240000]] rupiah.</p>",
+                "<p>Periksa: diskonnya 35% dari harga itu, yaitu [[84.000|84000]] rupiah, dan sisanya memang 156.000 rupiah.</p>"
+              ]
+            },
+            {
+              "judul": "Gelas yang pecah",
+              "question": "<p>Pedagang membeli 3 lusin gelas seharga Rp288.000. Empat gelas pecah, sisanya terjual Rp11.250 per buah. Berapa persen untungnya?</p>",
+              "jawab": "25",
+              "satuan": "%",
+              "keliru": [
+                {
+                  "jawab": "20",
+                  "html": "Kamu membagi dengan harga jual. Untung dibagi <b>harga beli</b>."
+                },
+                {
+                  "jawab": "40,625",
+                  "html": "Empat gelas pecah tidak menghasilkan uang. Yang terjual hanya 32."
+                },
+                {
+                  "jawab": "72.000",
+                  "html": "Itu untungnya dalam rupiah. Berapa persen dari harga beli?"
+                }
+              ],
+              "bahas": "Yang terjual \\(36 - 4 = 32\\) gelas, hasilnya \\(32 \\times 11.250 = 360.000\\). Untungnya 72.000, dan \\(72.000 : 288.000 = 0{,}25 = 25\\%\\)."
+            }
+          ]
         },
         {
           "type": "example",
-          "title": "Contoh Perhitungan Aritmetika Sosial Lengkap",
-          "question": "<p>Seorang pedagang membeli 1 karung beras dengan bruto 50 kg dan tara 2% seharga Rp500.000. Jika beras tersebut dijual eceran seharga Rp12.000 per kg, berapakah persentase keuntungan pedagang tersebut?</p>",
+          "title": "Bruto, tara, dan neto",
+          "question": "<p>Lima karung kopi dibeli seharga Rp17.000.000. Bruto tiap karung 40&nbsp;kg dengan tara 1,5%. Semua kopinya dijual Rp95.000 per kg. Berapa untungnya?</p>",
           "steps": [
-            "Hitung tara: 2% × 50 kg = 1 kg.",
-            "Hitung netto (beras bersih): Netto = 50 kg - 1 kg = 49 kg.",
-            "Total penerimaan penjualan: H_J = 49 kg × Rp12.000/kg = Rp588.000.",
-            "Keuntungan kotor: Untung = Rp588.000 - Rp500.000 = Rp88.000.",
-            "Persentase keuntungan: %U = (88.000 / 500.000) × 100% = 17,6%."
+            "Bruto semuanya \\(5 \\times 40 = 200\\) kg.",
+            "Tara adalah berat karungnya: \\(1{,}5\\% \\times 200 = 3\\) kg. Neto \\(200 - 3 = 197\\) kg.",
+            "Hasil penjualan \\(197 \\times 95.000 = 18.715.000\\).",
+            "Untungnya \\(18.715.000 - 17.000.000 = 1.715.000\\)."
           ],
-          "answer": "Persentase keuntungan pedagang adalah 17,6%."
+          "answer": "Rp1.715.000"
+        },
+        {
+          "type": "example",
+          "title": "Beli empat gratis satu",
+          "question": "<p>Sebotol jus berharga Rp5.000, dengan promo beli 4 gratis 1. Berapa uang paling sedikit untuk mendapat 23 botol?</p>",
+          "steps": [
+            "Kelompokkan dengan gratisannya: setiap 5 botol cukup dibayar 4.",
+            "23 dibagi 5 adalah 4, sisanya 3. Empat kelompok dibayar \\(4 \\times 4 = 16\\) botol, dan sisanya 3 botol dibayar penuh.",
+            "Yang dibayar \\(16 + 3 = 19\\) botol, yaitu \\(19 \\times 5.000 = 95.000\\)."
+          ],
+          "answer": "Rp95.000"
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Persennya sama, rupiahnya berbeda"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Diskon berturut-turut",
+              "salah": "Diskon 50% + 20% sama dengan diskon 70%",
+              "benar": "Yang dibayar \\(0{,}5 \\times 0{,}8 = 0{,}4\\), jadi diskonnya 60%",
+              "html": "<p>Diskon kedua hanya memotong harga yang sudah turun.</p>"
+            },
+            {
+              "judul": "Naik lalu turun dengan persen yang sama",
+              "salah": "Naik 50% lalu turun 50% kembali ke harga awal",
+              "benar": "\\(1{,}5 \\times 0{,}5 = 0{,}75\\), jadi harganya turun 25%",
+              "html": "<p>Turunnya dihitung dari harga yang sudah naik, jadi rupiahnya lebih besar.</p>"
+            },
+            {
+              "judul": "Mencari harga beli",
+              "salah": "Rugi 20%, jadi harga beli = harga jual ditambah 20% dari harga jual",
+              "benar": "Harga jual itu 80% dari harga beli, jadi bagi dengan 0,8",
+              "html": "<p>Persen rugi menghitung bagian dari harga beli, bukan dari harga jual.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Latihan berwaktu",
+          "ikon": "daftar",
+          "judul": "Tiga soal, 7,5 menit"
         },
         {
           "type": "check",
-          "title": "Cek Pemahaman",
-          "question": "Sebuah baju diberi label harga Rp150.000 dengan diskon 20%. Harga yang harus dibayar kasir adalah ....",
+          "question": "<p>Sabun cair dijual dalam empat kemasan: 250&nbsp;mL Rp9.000, 400&nbsp;mL Rp14.000, 650&nbsp;mL Rp22.100, dan 900&nbsp;mL Rp31.500. Kemasan mana yang paling murah per mL?</p>",
           "options": {
-            "A": "Rp110.000",
-            "B": "Rp125.000",
-            "C": "Rp120.000",
-            "D": "Rp130.000"
+            "A": "250&nbsp;mL",
+            "B": "400&nbsp;mL",
+            "C": "650&nbsp;mL",
+            "D": "900&nbsp;mL"
           },
           "answer": "C",
-          "hint": "Besar diskon = 20% × 150.000 = Rp30.000. Harga bayar = 150.000 - 30.000 = Rp120.000.",
-          "explanation": "Pilihan C benar."
+          "hint": "Bagi harga dengan isinya. Kemasan terbesar belum tentu termurah.",
+          "explanation": "Harga per mL berturut-turut Rp36, Rp35, Rp34, dan Rp35. Yang termurah 650&nbsp;mL."
+        },
+        {
+          "type": "check",
+          "question": "<p>Tarif kamar hotel Rp555.000 sudah termasuk pajak 11%. Berapa tarif sebelum pajak?</p>",
+          "options": {
+            "A": "Rp500.000",
+            "B": "Rp493.950",
+            "C": "Rp544.000",
+            "D": "Rp616.050"
+          },
+          "answer": "A",
+          "hint": "Rp555.000 itu berapa persen dari tarif sebelum pajak?",
+          "explanation": "Rp555.000 adalah 111% dari tarif semula, jadi \\(555.000 : 1{,}11 = 500.000\\) rupiah. Mengurangkan 11% dari 555.000 keliru, karena pajaknya dihitung dari tarif semula."
+        },
+        {
+          "type": "check",
+          "question": "<p>Dari 75 siswa, 18 siswa ikut pramuka. Berapa persen yang <b>tidak</b> ikut?</p>",
+          "options": {
+            "A": "24%",
+            "B": "57%",
+            "C": "82%",
+            "D": "76%"
+          },
+          "answer": "D",
+          "hint": "Hitung persen yang ikut, lalu lengkapi menjadi 100%.",
+          "explanation": "Yang ikut \\(18 : 75 = 0{,}24 = 24\\%\\), jadi yang tidak ikut \\(100\\% - 24\\% = 76\\%\\)."
         }
       ]
     },
     {
-      "id": "latihan-dan-kuis-smp-01",
-      "title": "Latihan Mandiri dan Kuis Komprehensif Bilangan SMP",
-      "kind": "latihan",
-      "duration": "2 menit",
+      "id": "pangkat-dan-notasi-ilmiah-smp",
+      "title": "Pangkat, Akar, dan Bentuk Baku",
+      "kind": "simulasi",
+      "duration": "16 menit",
+      "ringkas": "Bilangan yang sangat besar, sangat kecil, atau berakar terlihat menakutkan. Tulis ulang bentuknya, dan hitungannya menjadi pendek.",
+      "pola": "tka",
+      "skrip": "bilangan",
+      "lama": [
+        "latihan-dan-kuis-smp-01"
+      ],
+      "soal": [
+        [
+          13,
+          14,
+          15
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          7,
+          11,
+          12,
+          14,
+          19,
+          20
+        ]
+      ],
       "blocks": [
         {
+          "type": "bagian",
+          "nama": "Peta konsep",
+          "ikon": "percabangan",
+          "judul": "Tulis ulang sebelum menghitung"
+        },
+        {
           "type": "text",
-          "html": "<p>Uji kemampuan berhitung bilangan melalui kuis resmi 20 butir soal bertarget TKA SMP di bawah ini.</p>"
+          "html": "<table><thead><tr><th>Tanda di soal</th><th>Tulis ulang menjadi</th></tr></thead><tbody><tr><td>Pangkat dengan bilangan pokok berbeda</td><td><a href=\"bab.html?bab=Kelas8%2FMatematika%2F01%20Bilangan%20Berpangkat&amp;p=sifat-perkalian-pembagian-pangkat\">Bilangan pokok yang sama</a>, misalnya \\(9^2 = 3^4\\)</td></tr><tr><td>Pangkat nol atau negatif</td><td><a href=\"bab.html?bab=Kelas8%2FMatematika%2F01%20Bilangan%20Berpangkat&amp;p=pangkat-nol-dan-negatif\">1 atau kebalikannya</a></td></tr><tr><td>Ukuran sel, jarak planet, jumlah penduduk</td><td><a href=\"bab.html?bab=Kelas8%2FMatematika%2F01%20Bilangan%20Berpangkat&amp;p=notasi-ilmiah-bentuk-baku\">Bentuk baku</a></td></tr><tr><td>Akar yang bukan bilangan bulat</td><td><a href=\"bab.html?bab=Kelas8%2FMatematika%2F01%20Bilangan%20Berpangkat&amp;p=menyederhanakan-bentuk-akar\">Akar paling sederhana</a>, misalnya \\(\\sqrt{18} = 3\\sqrt2\\)</td></tr></tbody></table>"
         },
         {
-          "type": "cheatsheet",
-          "isMega": false,
-          "title": "Cheat Sheet: Bilangan Bulat, Pecahan, KPK & FPB",
-          "subtitle": "Rangkuman operasi hitung campuran, FPB/KPK, sifat perpangkatan, akar, dan notasi ilmiah.",
-          "html": "\n<div class=\"cs-grid\">\n  <div class=\"cs-box\">\n    <h4>1. Urutan Operasi & KPK/FPB</h4>\n    <p>Hierarki Operasi (KABATAKU): Kurung \\(\\to\\) Pangkat/Akar \\(\\to\\) Kali/Bagi \\(\\to\\) Tambah/Kurang.</p>\n    <ul>\n      <li><b>FPB (Faktor Persekutuan Terbesar):</b> Ambil faktor prima yang sama dengan <b>pangkat terkecil</b>.</li>\n      <li><b>KPK (Kelipatan Persekutuan Terkecil):</b> Ambil semua faktor prima dengan <b>pangkat terbesar</b>.</li>\n      <li>Hubungan: \\(A \\times B = \\text{FPB}(A,B) \\times \\text{KPK}(A,B)\\)</li>\n    </ul>\n  </div>\n  <div class=\"cs-box\">\n    <h4>2. Pangkat, Akar & Notasi Ilmiah</h4>\n    \\[ a^m \\times a^n = a^{m+n}, \\quad a^m : a^n = a^{m-n}, \\quad (a^m)^n = a^{m \\times n} \\]\n    \\[ a^{-n} = \\frac{1}{a^n}, \\quad a^0 = 1 \\quad (a \\ne 0) \\]\n    <p>Bentuk Baku (Notasi Ilmiah): \\[ a \\times 10^n \\quad (1 \\le a < 10) \\]</p>\n  </div>\n</div>\n"
+          "type": "callout",
+          "variant": "rumus",
+          "title": "Sifat yang paling sering dipakai",
+          "html": "\\[a^m \\times a^n = a^{m+n} \\qquad \\frac{a^m}{a^n} = a^{m-n}\\]\n\\[(a^m)^n = a^{m \\times n} \\qquad a^{-n} = \\frac{1}{a^n}\\]\n\\[\\sqrt{a} \\times \\sqrt{b} = \\sqrt{ab}\\]\n<p>Untuk akar, \\(a\\) dan \\(b\\) tidak negatif.</p>"
         },
         {
-          "type": "kuis",
-          "text": "Kuis Uji Kompetensi TKA Matematika SMP: Bilangan (20 Soal Pilihan Ganda Terstandar)."
+          "type": "text",
+          "html": "<p>Beberapa soal hanya bertanya apakah sebuah bilangan <a href=\"bab.html?bab=Kelas7%2FMatematika%2F02%20Bilangan%20Rasional&amp;p=definisi-bilangan-rasional\">rasional</a>, yaitu bisa ditulis sebagai pecahan dari dua bilangan bulat.</p>"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg class=\"gambar\" viewBox=\"0 0 360 230\" role=\"img\" aria-label=\"Dua kelompok. Rasional: akar 0,36; 0,272727 berulang; akar 5 kali akar 20; dan negatif 4. Irasional: akar 2; akar 5 tambah akar 20; pi; dan 0,1311311131 yang tidak berulang\" font-family=\"var(--font)\">\n<rect x=\"8\" y=\"8\" width=\"168\" height=\"214\" rx=\"14\" fill=\"color-mix(in srgb,var(--c) 14%,var(--surface))\" stroke=\"var(--c)\" stroke-width=\"1.8\"/><text x=\"92\" y=\"34\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--ink)\">Rasional</text><text x=\"92\" y=\"64\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--ink)\">√0,36</text><text x=\"92\" y=\"81\" font-size=\"12.5\" font-weight=\"500\" text-anchor=\"middle\" fill=\"var(--muted)\">= 0,6</text><text x=\"92\" y=\"106\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--ink)\">0,272727…</text><text x=\"92\" y=\"123\" font-size=\"12.5\" font-weight=\"500\" text-anchor=\"middle\" fill=\"var(--muted)\">= 3/11</text><text x=\"92\" y=\"148\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--ink)\">√5 × √20</text><text x=\"92\" y=\"165\" font-size=\"12.5\" font-weight=\"500\" text-anchor=\"middle\" fill=\"var(--muted)\">= 10</text><text x=\"92\" y=\"190\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--ink)\">−4</text><text x=\"92\" y=\"207\" font-size=\"12.5\" font-weight=\"500\" text-anchor=\"middle\" fill=\"var(--muted)\">= −4/1</text><rect x=\"184\" y=\"8\" width=\"168\" height=\"214\" rx=\"14\" fill=\"color-mix(in srgb,var(--warn) 14%,var(--surface))\" stroke=\"var(--warn)\" stroke-width=\"1.8\"/><text x=\"268\" y=\"34\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--ink)\">Irasional</text><text x=\"268\" y=\"64\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--ink)\">√2</text><text x=\"268\" y=\"81\" font-size=\"12.5\" font-weight=\"500\" text-anchor=\"middle\" fill=\"var(--muted)\">≈ 1,414</text><text x=\"268\" y=\"106\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--ink)\">√5 + √20</text><text x=\"268\" y=\"123\" font-size=\"12.5\" font-weight=\"500\" text-anchor=\"middle\" fill=\"var(--muted)\">= 3√5</text><text x=\"268\" y=\"148\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--ink)\">π</text><text x=\"268\" y=\"165\" font-size=\"12.5\" font-weight=\"500\" text-anchor=\"middle\" fill=\"var(--muted)\">≈ 3,142</text><text x=\"268\" y=\"190\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--ink)\">0,1311311131…</text><text x=\"268\" y=\"207\" font-size=\"12.5\" font-weight=\"500\" text-anchor=\"middle\" fill=\"var(--muted)\">tidak berulang</text>\n</svg>",
+          "caption": "Sederhanakan dulu, baru putuskan. Tanda akar tidak selalu berarti irasional."
+        },
+        {
+          "type": "bagian",
+          "nama": "Bedah contoh soal",
+          "ikon": "daftar",
+          "judul": "Di mana letak sebuah akar?",
+          "utama": true
+        },
+        {
+          "type": "text",
+          "html": "<p>Luas persegi ini bisa kamu geser. Panjang sisinya adalah akar dari luasnya.</p>"
+        },
+        {
+          "type": "alat",
+          "nama": "akar",
+          "title": "Sisi dari sebuah luas",
+          "caption": "<p>Persegi putus-putus adalah dua persegi terdekat yang sisinya bilangan bulat.</p>",
+          "misi": [
+            {
+              "k": "bulat",
+              "t": "Temukan luas di atas 30 yang sisinya bilangan bulat"
+            },
+            {
+              "k": "mepet",
+              "t": "Temukan luas terbesar yang sisinya masih di antara 6 dan 7"
+            }
+          ]
+        },
+        {
+          "type": "example",
+          "title": "Bilangan bulat di antara dua akar",
+          "question": "<p>Berapa banyak bilangan bulat di antara \\(-\\sqrt{20}\\) dan \\(\\sqrt{40}\\)?</p>",
+          "steps": [
+            "\\(\\sqrt{20}\\) terletak di antara \\(\\sqrt{16} = 4\\) dan \\(\\sqrt{25} = 5\\). Jadi yang terkecil adalah \\(-4\\).",
+            "\\(\\sqrt{40}\\) terletak di antara \\(\\sqrt{36} = 6\\) dan \\(\\sqrt{49} = 7\\). Jadi yang terbesar adalah 6.",
+            "Dari \\(-4\\) sampai 6 ada 4 bilangan negatif, nol, dan 6 bilangan positif: \\(4 + 1 + 6 = 11\\)."
+          ],
+          "answer": "11 bilangan"
+        },
+        {
+          "type": "example",
+          "title": "Diagonal dari luas",
+          "question": "<p>Sebuah taplak persegi luasnya 72&nbsp;dm². Berapa panjang diagonalnya?</p>",
+          "steps": [
+            "Kuadrat sisinya sama dengan luasnya, yaitu 72. Sisinya sendiri tidak perlu dihitung.",
+            "Dengan <a href=\"bab.html?bab=Kelas8%2FMatematika%2F02%20Teorema%20Pythagoras&amp;p=menghitung-hipotenusa-sisi-tegak\">teorema Pythagoras</a>, kuadrat diagonalnya \\(72 + 72 = 144\\).",
+            "Diagonalnya \\(\\sqrt{144} = 12\\) dm."
+          ],
+          "answer": "12&nbsp;dm"
+        },
+        {
+          "type": "example",
+          "title": "Mengkuadratkan jumlah akar",
+          "question": "<p>Berapa nilai \\((\\sqrt8 + \\sqrt2)^2\\)?</p>",
+          "steps": [
+            "Sederhanakan supaya akarnya sejenis: \\(\\sqrt8 = 2\\sqrt2\\).",
+            "Jumlahkan: \\(2\\sqrt2 + \\sqrt2 = 3\\sqrt2\\).",
+            "Kuadratkan: \\((3\\sqrt2)^2 = 9 \\times 2 = 18\\)."
+          ],
+          "answer": "18"
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Tumpukan kertas",
+              "question": "<p>Misalkan tebal selembar kertas \\(8 \\times 10^{-5}\\) m. Berapa tinggi tumpukan 3.000 lembar dalam bentuk baku?</p>",
+              "steps": [
+                "<p>Tulis 3.000 dalam bentuk baku: \\(3 \\times 10^3\\).</p>",
+                "<p>Kalikan angka depannya, lalu jumlahkan pangkatnya: \\(3 \\times 8 = 24\\) dan \\(10^3 \\times 10^{-5} = 10^{-2}\\).</p>",
+                "<p>\\(24 \\times 10^{-2}\\) belum baku, karena angka depannya harus dari 1 sampai kurang dari 10.</p>",
+                "<p>\\(24 = 2{,}4 \\times 10^1\\), jadi tingginya \\(2{,}4 \\times 10^{-1}\\) m, yaitu 24&nbsp;cm.</p>"
+              ]
+            },
+            {
+              "judul": "Samakan bilangan pokoknya",
+              "question": "<p>Berapa nilai \\((8^2 \\times 2^5) : 4^4\\)?</p>",
+              "steps": [
+                "<p>Semuanya pangkat dari 2: \\(8^2 = (2^3)^2 = 2^6\\).</p>",
+                "<p>Pembaginya \\(4^4 = (2^2)^4\\), yaitu 2 pangkat [[8]].</p>",
+                "<p>Pembilangnya \\(2^6 \\times 2^5\\), yaitu 2 pangkat [[11]].</p>",
+                "<p>Kurangkan pangkatnya, lalu hitung. Hasilnya [[8]].</p>"
+              ]
+            },
+            {
+              "judul": "Air untuk satu kota",
+              "question": "<p>Sebuah kota berpenduduk \\(2{,}5 \\times 10^6\\) jiwa. Misalkan setiap orang memakai 120 liter air sehari. Pemakaian seluruh kota adalah \\(3 \\times 10^n\\) liter. Berapa nilai \\(n\\)?</p>",
+              "jawab": "8",
+              "keliru": [
+                {
+                  "jawab": "7",
+                  "html": "120 adalah \\(1{,}2 \\times 10^2\\), bukan \\(1{,}2 \\times 10\\)."
+                },
+                {
+                  "jawab": "6",
+                  "html": "Pangkat dari 120 belum ikut dihitung."
+                },
+                {
+                  "jawab": "12",
+                  "html": "Pangkatnya dijumlahkan, bukan dikalikan."
+                }
+              ],
+              "bahas": "\\(120 = 1{,}2 \\times 10^2\\). Angka depannya \\(2{,}5 \\times 1{,}2 = 3\\) dan pangkatnya \\(6 + 2 = 8\\), jadi \\(n = 8\\)."
+            }
+          ]
+        },
+        {
+          "type": "example",
+          "title": "Pangkat nol, negatif, dan pecahan",
+          "question": "<p>Berapa nilai \\(2^{-2} + 7^0 - (\\frac12)^3\\)?</p>",
+          "steps": [
+            "Hitung satu per satu: \\(2^{-2} = \\frac14\\), \\(7^0 = 1\\), dan \\((\\frac12)^3 = \\frac18\\).",
+            "Samakan penyebutnya: \\(\\frac28 + \\frac88 - \\frac18 = \\frac98\\)."
+          ],
+          "answer": "\\(\\frac98\\)"
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Aturan yang tertukar"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Pangkat negatif bukan bilangan negatif",
+              "salah": "\\(2^{-3} = -8\\)",
+              "benar": "\\(2^{-3} = \\frac18\\)",
+              "html": "<p>Tanda negatif di pangkat berarti kebalikan. Hasilnya tetap positif.</p>"
+            },
+            {
+              "judul": "Akar tidak bisa dibagi ke tiap suku",
+              "salah": "\\(\\sqrt{9 + 16} = 3 + 4\\)",
+              "benar": "\\(\\sqrt{9 + 16} = \\sqrt{25} = 5\\)",
+              "html": "<p>Aturan memecah akar hanya berlaku untuk perkalian dan pembagian.</p>"
+            },
+            {
+              "judul": "Berpola belum tentu berulang",
+              "salah": "0,121221222… rasional karena ada polanya",
+              "benar": "Bilangan itu irasional",
+              "html": "<p>Banyak angka 2 terus bertambah, jadi tidak ada kelompok angka yang berulang sama. Bandingkan dengan 0,121212… yang rasional.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Latihan berwaktu",
+          "ikon": "daftar",
+          "judul": "Tiga soal, 7,5 menit"
+        },
+        {
+          "type": "check",
+          "question": "<p>Bilangan mana yang irasional?</p>",
+          "options": {
+            "A": "\\(\\sqrt{0{,}49}\\)",
+            "B": "0,454545…",
+            "C": "\\(\\sqrt3 + \\sqrt{12}\\)",
+            "D": "\\(\\sqrt2 \\times \\sqrt{18}\\)"
+          },
+          "answer": "C",
+          "hint": "Sederhanakan setiap pilihan sebelum memutuskan.",
+          "explanation": "\\(\\sqrt3 + \\sqrt{12} = \\sqrt3 + 2\\sqrt3 = 3\\sqrt3\\), masih memuat akar. Yang lain rasional: \\(\\sqrt{0{,}49} = 0{,}7\\), 0,454545… berulang, dan \\(\\sqrt2 \\times \\sqrt{18} = \\sqrt{36} = 6\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Panjang sebuah bakteri \\(2 \\times 10^{-6}\\) m. Berapa panjangnya pada foto yang diperbesar 4.000 kali?</p>",
+          "options": {
+            "A": "8&nbsp;mm",
+            "B": "8&nbsp;cm",
+            "C": "0,8&nbsp;mm",
+            "D": "2&nbsp;mm"
+          },
+          "answer": "A",
+          "hint": "1&nbsp;mm sama dengan \\(10^{-3}\\) m.",
+          "explanation": "\\(2 \\times 10^{-6} \\times 4 \\times 10^3 = 8 \\times 10^{-3}\\) m, yaitu 8&nbsp;mm."
+        },
+        {
+          "type": "check",
+          "question": "<p>Bentuk sederhana dari \\(\\sqrt{98} - \\sqrt{18} + \\sqrt8\\) adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(2\\sqrt{22}\\)",
+            "B": "\\(6\\sqrt2\\)",
+            "C": "\\(8\\sqrt2\\)",
+            "D": "\\(12\\sqrt2\\)"
+          },
+          "answer": "B",
+          "hint": "Cari faktor kuadrat terbesar di dalam setiap akar.",
+          "explanation": "\\(\\sqrt{98} = 7\\sqrt2\\), \\(\\sqrt{18} = 3\\sqrt2\\), dan \\(\\sqrt8 = 2\\sqrt2\\). Jadi \\(7\\sqrt2 - 3\\sqrt2 + 2\\sqrt2 = 6\\sqrt2\\)."
         }
       ]
     }

@@ -115,5 +115,7 @@ const Sim = (() => {
   }
 
   const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
-  return {fmt, deg, rad, len, plane, css, onTheme: f => listeners.push(f)};
+  /* beri tahu pelajaran bahwa satu misi (baris "misi:" di :::sim) sudah selesai */
+  const misi = k => { if(parent !== window) parent.postMessage({misi: k}, '*'); };
+  return {misi, fmt, deg, rad, len, plane, css, onTheme: f => listeners.push(f)};
 })();

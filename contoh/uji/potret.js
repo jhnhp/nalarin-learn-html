@@ -31,7 +31,7 @@ async function kerjakan(t){
   const mulai = Date.now(), T = await buka(), w = t.w || (t.hp ? 390 : 1280), h = t.h || (t.hp ? 800 : 900);
   await T.kirim('Emulation.setDeviceMetricsOverride', {width: w, height: h, deviceScaleFactor: t.dpr || 1, mobile: !!t.hp});
   if(t.hp) await T.kirim('Emulation.setTouchEmulationEnabled', {enabled: true});
-  if(t.tema) await T.kirim('Page.addScriptToEvaluateOnNewDocument', {source: `try{localStorage.setItem('nalarin:theme','${t.tema}')}catch(e){}`});
+  if(t.tema) await T.kirim('Page.addScriptToEvaluateOnNewDocument', {source: `{const ambil=Storage.prototype.getItem;Storage.prototype.getItem=function(k){return k==='nalarin:theme'?'${t.tema}':ambil.call(this,k)}}`});   // tab lain memakai tema lain, jadi tidak disimpan
   if(t.awal) await T.kirim('Page.addScriptToEvaluateOnNewDocument', {source: t.awal});
   await T.kirim('Page.navigate', {url: t.url});
   for(let i = 0; i < 100; i++){ await tidur(100); if(await T.js('document.readyState') === 'complete') break; }
