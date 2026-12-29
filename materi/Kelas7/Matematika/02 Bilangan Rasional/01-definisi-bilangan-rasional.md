@@ -43,7 +43,7 @@ misi: sama | Taruh pin di $-\frac{1}{2}$ dengan tiga penyebut berbeda
 
 ## Rumus dan syaratnya | Bilangan rasional
 
-:::definisi
+:::definisi Arti bilangan rasional
 **Bilangan rasional** adalah bilangan yang bisa ditulis $\dfrac{a}{b}$, dengan $a$ dan $b$ bilangan bulat dan $b \neq 0$.
 :::
 
