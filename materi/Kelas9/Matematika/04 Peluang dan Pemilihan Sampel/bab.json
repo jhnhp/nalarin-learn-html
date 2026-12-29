@@ -1,391 +1,2349 @@
 {
   "title": "Peluang dan Pemilihan Sampel",
-  "summary": "Ruang sampel dan kejadian, nilai peluang, peluang empiris, frekuensi harapan, serta populasi dan pemilihan sampel.",
+  "summary": "Menghitung seberapa mungkin suatu kejadian, mencobanya sampai ribuan kali, lalu menaksir satu sekolah atau seisi kolam dari sampel kecil.",
   "status": "lengkap",
+  "versi": 2,
   "lessons": [
     {
       "id": "percobaan-ruang-sampel-kejadian",
-      "title": "Percobaan Acak, Ruang Sampel S, dan Titik Sampel",
-      "kind": "latihan",
-      "duration": "4 menit",
+      "title": "Semua yang Mungkin Terjadi",
+      "kind": "simulasi",
+      "duration": "11 menit",
+      "ringkas": "Tiga belas anak mengantre es krim. Mungkinkah bulan lahir mereka berbeda semua?",
+      "pola": "matematika",
+      "sampul": "gambar/antre-es.webp",
+      "skrip": "peluang",
+      "soal": [
+        [
+          1,
+          5
+        ]
+      ],
       "blocks": [
         {
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Tiga belas anak mengantre"
+        },
+        {
+          "type": "image",
+          "src": "gambar/antre-es.webp",
+          "alt": "Tiga belas anak mengantre di depan gerobak es krim",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
           "type": "text",
-          "html": "<p><b>Percobaan Acak, Ruang Sampel S, dan Titik Sampel</b>: Definisi eksperimen acak; menentukan ruang sampel pelemparan koin, dadu, dan kartu remi; notasi n(S) dan n(A).</p>"
+          "html": "<p>Kamu tidak tahu tanggal lahir satu pun dari mereka.</p>"
         },
         {
-          "type": "h",
-          "text": "Menentukan ruang sampel"
+          "type": "tebak",
+          "id": "bulan",
+          "question": "<p>Kejadian \"ada dua anak yang lahir di bulan yang sama\"&nbsp;…</p>",
+          "options": [
+            "mustahil",
+            "mungkin terjadi, mungkin tidak",
+            "pasti terjadi"
+          ],
+          "benar": 2,
+          "terbukti": "Bulan hanya ada 12. Walaupun 12 anak lahir di bulan yang berbeda-beda, anak ke-13 pasti mengulang salah satunya.",
+          "meleset": "Bagikan bulan yang berbeda kepada 12 anak. Semua bulan sudah terpakai, jadi anak ke-13 pasti mengulang salah satunya."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Dari mustahil sampai pasti"
+        },
+        {
+          "type": "alat",
+          "nama": "kejadian",
+          "title": "Rakit kejadianmu",
+          "caption": "<p>Dadu berbingkai biru adalah hasil yang termasuk kejadianmu.</p>",
+          "misi": [
+            {
+              "k": "mustahil",
+              "t": "Buat kejadian yang mustahil"
+            },
+            {
+              "k": "pasti",
+              "t": "Buat kejadian yang pasti terjadi"
+            },
+            {
+              "k": "dua",
+              "t": "Buat tiga kejadian berbeda yang masing-masing berisi 2 hasil"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Dua belas kotak, tiga belas anak"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 206\" role=\"img\" aria-label=\"Dua belas kotak bulan yang masing-masing sudah berisi satu anak. Anak ke-13 harus masuk ke salah satu kotak yang sudah terisi\"><rect x=\"5\" y=\"6\" width=\"56\" height=\"60\" rx=\"7\" fill=\"var(--surface-2)\" stroke=\"var(--line-2)\" stroke-width=\"1.5\"/><text x=\"33\" y=\"24\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--muted)\">Jan</text><circle cx=\"33\" cy=\"46\" r=\"13\" fill=\"var(--w-d)\" fill-opacity=\"0.22\" stroke=\"none\" stroke-width=\"2\"/><text x=\"33\" y=\"51.5\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--w-d)\">1</text><rect x=\"63.6\" y=\"6\" width=\"56\" height=\"60\" rx=\"7\" fill=\"var(--surface-2)\" stroke=\"var(--line-2)\" stroke-width=\"1.5\"/><text x=\"91.6\" y=\"24\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--muted)\">Feb</text><circle cx=\"91.6\" cy=\"46\" r=\"13\" fill=\"var(--w-d)\" fill-opacity=\"0.22\" stroke=\"none\" stroke-width=\"2\"/><text x=\"91.6\" y=\"51.5\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--w-d)\">2</text><rect x=\"122.2\" y=\"6\" width=\"56\" height=\"60\" rx=\"7\" fill=\"var(--surface-2)\" stroke=\"var(--line-2)\" stroke-width=\"1.5\"/><text x=\"150.2\" y=\"24\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--muted)\">Mar</text><circle cx=\"150.2\" cy=\"46\" r=\"13\" fill=\"var(--w-d)\" fill-opacity=\"0.22\" stroke=\"none\" stroke-width=\"2\"/><text x=\"150.2\" y=\"51.5\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--w-d)\">3</text><rect x=\"180.8\" y=\"6\" width=\"56\" height=\"60\" rx=\"7\" fill=\"var(--surface-2)\" stroke=\"var(--line-2)\" stroke-width=\"1.5\"/><text x=\"208.8\" y=\"24\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--muted)\">Apr</text><circle cx=\"208.8\" cy=\"46\" r=\"13\" fill=\"var(--w-d)\" fill-opacity=\"0.22\" stroke=\"none\" stroke-width=\"2\"/><text x=\"208.8\" y=\"51.5\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--w-d)\">4</text><rect x=\"239.4\" y=\"6\" width=\"56\" height=\"60\" rx=\"7\" fill=\"var(--surface-2)\" stroke=\"var(--line-2)\" stroke-width=\"1.5\"/><text x=\"267.4\" y=\"24\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--muted)\">Mei</text><circle cx=\"267.4\" cy=\"46\" r=\"13\" fill=\"var(--w-d)\" fill-opacity=\"0.22\" stroke=\"none\" stroke-width=\"2\"/><text x=\"267.4\" y=\"51.5\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--w-d)\">5</text><rect x=\"298\" y=\"6\" width=\"56\" height=\"60\" rx=\"7\" fill=\"var(--surface-2)\" stroke=\"var(--line-2)\" stroke-width=\"1.5\"/><text x=\"326\" y=\"24\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--muted)\">Jun</text><circle cx=\"326\" cy=\"46\" r=\"13\" fill=\"var(--w-d)\" fill-opacity=\"0.22\" stroke=\"none\" stroke-width=\"2\"/><text x=\"326\" y=\"51.5\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--w-d)\">6</text><rect x=\"5\" y=\"72\" width=\"56\" height=\"60\" rx=\"7\" fill=\"var(--surface-2)\" stroke=\"var(--line-2)\" stroke-width=\"1.5\"/><text x=\"33\" y=\"90\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--muted)\">Jul</text><circle cx=\"33\" cy=\"112\" r=\"13\" fill=\"var(--w-d)\" fill-opacity=\"0.22\" stroke=\"none\" stroke-width=\"2\"/><text x=\"33\" y=\"117.5\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--w-d)\">7</text><rect x=\"63.6\" y=\"72\" width=\"56\" height=\"60\" rx=\"7\" fill=\"var(--surface-2)\" stroke=\"var(--line-2)\" stroke-width=\"1.5\"/><text x=\"91.6\" y=\"90\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--muted)\">Agu</text><circle cx=\"91.6\" cy=\"112\" r=\"13\" fill=\"var(--w-d)\" fill-opacity=\"0.22\" stroke=\"none\" stroke-width=\"2\"/><text x=\"91.6\" y=\"117.5\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--w-d)\">8</text><rect x=\"122.2\" y=\"72\" width=\"56\" height=\"60\" rx=\"7\" fill=\"var(--surface-2)\" stroke=\"var(--line-2)\" stroke-width=\"1.5\"/><text x=\"150.2\" y=\"90\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--muted)\">Sep</text><circle cx=\"150.2\" cy=\"112\" r=\"13\" fill=\"var(--w-d)\" fill-opacity=\"0.22\" stroke=\"none\" stroke-width=\"2\"/><text x=\"150.2\" y=\"117.5\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--w-d)\">9</text><rect x=\"180.8\" y=\"72\" width=\"56\" height=\"60\" rx=\"7\" fill=\"var(--surface-2)\" stroke=\"var(--line-2)\" stroke-width=\"1.5\"/><text x=\"208.8\" y=\"90\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--muted)\">Okt</text><circle cx=\"208.8\" cy=\"112\" r=\"13\" fill=\"var(--w-d)\" fill-opacity=\"0.22\" stroke=\"none\" stroke-width=\"2\"/><text x=\"208.8\" y=\"117.5\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--w-d)\">10</text><rect x=\"239.4\" y=\"72\" width=\"56\" height=\"60\" rx=\"7\" fill=\"var(--surface-2)\" stroke=\"var(--line-2)\" stroke-width=\"1.5\"/><text x=\"267.4\" y=\"90\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--muted)\">Nov</text><circle cx=\"267.4\" cy=\"112\" r=\"13\" fill=\"var(--w-d)\" fill-opacity=\"0.22\" stroke=\"none\" stroke-width=\"2\"/><text x=\"267.4\" y=\"117.5\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--w-d)\">11</text><rect x=\"298\" y=\"72\" width=\"56\" height=\"60\" rx=\"7\" fill=\"var(--surface-2)\" stroke=\"var(--line-2)\" stroke-width=\"1.5\"/><text x=\"326\" y=\"90\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--muted)\">Des</text><circle cx=\"326\" cy=\"112\" r=\"13\" fill=\"var(--w-d)\" fill-opacity=\"0.22\" stroke=\"none\" stroke-width=\"2\"/><text x=\"326\" y=\"117.5\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--w-d)\">12</text><path d=\"M164 176L99.9 141.3\" fill=\"none\" stroke=\"var(--w-j)\" stroke-width=\"2.4\" stroke-dasharray=\"5 4\"/><path d=\"M92 137L102.3 136.9L97.6 145.6Z\" fill=\"var(--w-j)\"/><path d=\"M180 166L180.0 146.0\" fill=\"none\" stroke=\"var(--w-j)\" stroke-width=\"2.4\" stroke-dasharray=\"5 4\"/><path d=\"M180 137L184.9 146.0L175.1 146.0Z\" fill=\"var(--w-j)\"/><path d=\"M196 176L260.1 141.3\" fill=\"none\" stroke=\"var(--w-j)\" stroke-width=\"2.4\" stroke-dasharray=\"5 4\"/><path d=\"M268 137L262.4 145.6L257.7 136.9Z\" fill=\"var(--w-j)\"/><circle cx=\"180\" cy=\"184\" r=\"17\" fill=\"var(--w-j)\" stroke=\"none\" stroke-width=\"2\"/><text x=\"180\" y=\"190\" font-size=\"17\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--surface)\">13</text></svg>",
+          "caption": "Setiap kotak bulan sudah terisi satu anak. Ke mana pun anak ke-13 masuk, ia berdua di sana."
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Nama untuk setiap bagiannya"
         },
         {
           "type": "callout",
-          "variant": "info",
-          "title": "Istilah dasar",
-          "html": "<ul><li><b>Percobaan</b>: kegiatan yang hasilnya tidak pasti, misalnya melempar dadu.</li><li><b>Ruang sampel</b> (S): himpunan semua hasil yang mungkin. Dadu: S = {1, 2, 3, 4, 5, 6}, n(S) = 6.</li><li><b>Titik sampel</b>: setiap anggota ruang sampel.</li><li><b>Kejadian</b>: himpunan bagian ruang sampel, misalnya \"muncul bilangan genap\" = {2, 4, 6}.</li></ul>"
+          "variant": "definisi",
+          "title": "Percobaan, ruang sampel, kejadian",
+          "html": "<p><b>Percobaan</b> adalah kegiatan yang hasilnya belum pasti, misalnya memutar roda merah, kuning, dan biru.</p>\n<p><b>Ruang sampel</b> adalah himpunan semua hasil yang mungkin: \\(S = \\{\\text{merah}, \\text{kuning}, \\text{biru}\\}\\). Setiap anggotanya disebut <b>titik sampel</b>.</p>\n<p><b>Kejadian</b> adalah himpunan sebagian hasil itu. \"Bukan merah\" berarti \\(A = \\{\\text{kuning}, \\text{biru}\\}\\).</p>"
         },
         {
-          "type": "callout",
-          "variant": "awas",
-          "title": "Kesalahan yang sering terjadi",
-          "html": "<ul><li>Mengira jumlah dua dadu 2 sampai 12 sama peluangnya.</li><li>Menganggap frekuensi harapan pasti terjadi.</li><li>Menyimpulkan tentang populasi dari sampel yang bias.</li></ul>"
+          "type": "text",
+          "html": "<p>Banyak anggotanya ditulis \\(n(S) = 3\\) dan \\(n(A) = 2\\). Kejadian yang mustahil tidak punya anggota. Kejadian yang pasti berisi semua hasil.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Dari daftar ke kejadian",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Kartu huruf",
+              "question": "<p>Huruf-huruf pada kata JERUK ditulis di lima kartu. Satu kartu diambil. Tentukan ruang sampelnya dan kejadian \"huruf vokal\".</p>",
+              "steps": [
+                "<p>Semua hasil yang mungkin: \\(S = \\{J, E, R, U, K\\}\\), jadi \\(n(S) = 5\\).</p>",
+                "<p>Yang vokal: \\(A = \\{E, U\\}\\), jadi \\(n(A) = 2\\).</p>"
+              ]
+            },
+            {
+              "judul": "Nama hari",
+              "question": "<p>Satu hari dalam seminggu dipilih acak. Kejadian \\(B\\): nama harinya diawali huruf S.</p>",
+              "steps": [
+                "<p>Harinya dari Senin sampai Minggu, jadi \\(n(S) = {}\\) [[7]].</p>",
+                "<p>Yang diawali huruf S adalah Senin, Selasa, dan Sabtu.</p>",
+                "<p>Jadi \\(n(B) = {}\\) [[3]].</p>"
+              ]
+            },
+            {
+              "judul": "Giliranmu",
+              "question": "<p>Sebuah nomor diundi dari 15 sampai 40. Berapa \\(n(S)\\)?</p>",
+              "jawab": "26",
+              "keliru": [
+                {
+                  "jawab": "25",
+                  "html": "Nomor 15 juga ikut diundi."
+                }
+              ],
+              "bahas": "Dari 15 sampai 40 ada \\(40 - 15 + 1 = 26\\) nomor."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Jarang bukan berarti mustahil"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Kemungkinannya kecil",
+              "salah": "Hanya 1 pemenang dari 10.000 kupon, jadi menang itu mustahil",
+              "benar": "Menang itu mungkin, hanya kecil kemungkinannya",
+              "html": "<p>Mustahil berarti tidak ada satu pun hasil yang cocok.</p>"
+            },
+            {
+              "judul": "Kejadian yang berisi banyak hasil",
+              "salah": "Keluar mata 5, jadi kejadian \"lebih dari 3\" belum terjadi karena 4 dan 6 tidak keluar",
+              "benar": "Keluar mata 5, jadi kejadian \"lebih dari 3\" terjadi",
+              "html": "<p>Satu hasil yang menjadi anggotanya sudah cukup.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Banyak titik sampel pada pelemparan dua koin dan satu dadu adalah ....",
+          "question": "<p>Satu huruf dipilih dari kata KATAK. Himpunan semua huruf yang mungkin terpilih adalah&nbsp;…</p>",
           "options": {
-            "A": "8",
-            "B": "12",
-            "C": "24",
-            "D": "36"
+            "A": "\\(\\{K, T\\}\\)",
+            "B": "\\(\\{K, A, T\\}\\)",
+            "C": "\\(\\{K, A, T, A, K\\}\\)",
+            "D": "\\(\\{A, K\\}\\)"
+          },
+          "answer": "B",
+          "hint": "Di dalam himpunan, anggota yang sama ditulis satu kali.",
+          "explanation": "Huruf yang mungkin terpilih hanya K, A, dan T. Huruf K dan A muncul dua kali di kata itu, tetapi di dalam himpunan cukup ditulis sekali."
+        },
+        {
+          "type": "check",
+          "question": "<p>Satu kartu diambil dari kartu bernomor 1 sampai 12. Kejadian yang anggotanya paling banyak adalah&nbsp;…</p>",
+          "options": {
+            "A": "kelipatan 5",
+            "B": "lebih dari 8",
+            "C": "faktor dari 12",
+            "D": "kurang dari 6"
           },
           "answer": "C",
-          "hint": "Kalikan banyak hasil setiap benda.",
-          "explanation": "2 × 2 × 6 = 24."
+          "hint": "Daftarkan anggota setiap kejadian.",
+          "explanation": "Kelipatan 5 ada 2, lebih dari 8 ada 4, dan kurang dari 6 ada 5. Faktor dari 12 ada 6, yaitu 1, 2, 3, 4, 6, dan 12."
         },
         {
           "type": "check",
-          "question": "Sebuah kartu diambil acak dari kartu bernomor 1 sampai 20. Peluang terambil kartu bernomor bilangan prima adalah ....",
+          "question": "<p>Paling sedikit berapa siswa harus berkumpul supaya pasti ada dua yang lahir pada nama hari yang sama?</p>",
           "options": {
-            "A": "2/5",
-            "B": "1/2",
-            "C": "9/20",
-            "D": "8/20"
+            "A": "7",
+            "B": "8",
+            "C": "14",
+            "D": "365"
           },
-          "answer": "A",
-          "hint": "Daftar bilangan prima dari 1 sampai 20.",
-          "explanation": "Prima: 2, 3, 5, 7, 11, 13, 17, 19 = 8 bilangan. P = 8/20 = 2/5. Pilihan D bernilai sama tetapi belum disederhanakan, sedangkan 1 bukan bilangan prima."
-        },
-        {
-          "type": "example",
-          "title": "Contoh Terpandu: Pemecahan Masalah Percobaan Acak, Ruang Sampel S, dan",
-          "question": "<p>Diberikan permasalahan terkait konsep Percobaan Acak, Ruang Sampel S, dan Titik Sampel. Bagaimanakah langkah analisis yang sistematis dan benar untuk memecahkan persoalan ini?</p>",
-          "steps": [
-            "Langkah 1 (Identifikasi Informasi): Tuliskan seluruh besaran atau variabel yang diketahui dari soal dan tetapkan target yang dicari.",
-            "Langkah 2 (Pilih Prinsip / Rumus Kunci): Gunakan persamaan Formula Permutasi, Kombinasi & Peluang Teoretis yang menghubungkan variabel-variabel tersebut.",
-            "Langkah 3 (Substitusi dan Komputasi): Masukkan nilai-nilai numerik ke dalam persamaan dan lakukan perhitungan aljabar secara cermat.",
-            "Langkah 4 (Evaluasi Fisis / Matematis): Verifikasi kebenaran satuan dan pastikan hasil akhir masuk akal secara logika nalar."
-          ],
-          "answer": "Dengan menerapkan prinsip dasar Definisi Konseptual: Permutasi vs Kombinasi & Peluang Suatu Kejadian, solusi diperoleh secara terstruktur dan tepat."
+          "answer": "B",
+          "hint": "Bayangkan tujuh kotak hari yang masing-masing sudah berisi satu siswa.",
+          "explanation": "Tujuh siswa masih mungkin lahir pada hari yang berbeda-beda. Siswa ke-8 pasti mengulang salah satunya."
         }
       ]
     },
     {
       "id": "teknik-mendaftar-ruang-sampel",
-      "title": "Menentukan Ruang Sampel: Mendaftar, Diagram Pohon, dan Tabel Silang",
-      "kind": "artikel",
-      "duration": "2 menit",
+      "title": "Mendaftar Tanpa Terlewat",
+      "kind": "simulasi",
+      "duration": "11 menit",
+      "ringkas": "Gembok sepeda punya tiga cincin angka, dan kodenya terlupa. Berapa kode yang harus dicoba?",
+      "pola": "matematika",
+      "sampul": "gambar/gembok-sepeda.webp",
+      "skrip": "peluang",
+      "soal": [
+        [
+          2
+        ]
+      ],
       "blocks": [
         {
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Kode gembok yang terlupa"
+        },
+        {
+          "type": "image",
+          "src": "gambar/gembok-sepeda.webp",
+          "alt": "Gembok sepeda dengan tiga cincin angka",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
           "type": "text",
-          "html": "<p>Untuk percobaan yang terdiri atas beberapa tahap, ruang sampel dapat didaftar dengan <b>diagram pohon</b> atau <b>tabel</b>.</p>"
+          "html": "<p>Setiap cincin berisi angka 0 sampai 9. Kodenya terdiri atas tiga angka.</p>"
         },
         {
-          "type": "image",
-          "src": "gambar/pohon-tiga-koin.svg",
-          "alt": "Diagram pohon pelemparan tiga koin dengan delapan hasil AAA sampai GGG",
-          "width": 440,
-          "caption": "Pelemparan tiga koin memiliki 2 × 2 × 2 = 8 titik sampel."
+          "type": "tebak",
+          "id": "kode",
+          "question": "<p>Berapa kode yang mungkin?</p>",
+          "options": [
+            "30",
+            "300",
+            "1.000"
+          ],
+          "benar": 2,
+          "terbukti": "Kodenya dari 000 sampai 999. Kalau satu kode dicoba selama 3 detik, semuanya selesai dalam 50 menit.",
+          "meleset": "Setiap angka di cincin pertama berpasangan dengan semua angka di cincin kedua dan ketiga: \\(10 \\times 10 \\times 10 = 1.000\\). Kodenya dari 000 sampai 999."
         },
         {
-          "type": "image",
-          "src": "gambar/dua-dadu.svg",
-          "alt": "Tabel 6 kali 6 jumlah mata dua dadu; enam kotak bernilai 7 diwarnai",
-          "width": 420,
-          "caption": "Pelemparan dua dadu memiliki 6 × 6 = 36 titik sampel."
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Pohon yang terus bercabang"
+        },
+        {
+          "type": "alat",
+          "nama": "pohon",
+          "title": "Tambah satu tahap",
+          "caption": "<p>Setiap tahap baru membuat semua ujungnya bercabang lagi.</p>",
+          "misi": [
+            {
+              "k": "enam",
+              "t": "Buat percobaan dengan 6 hasil"
+            },
+            {
+              "k": "delapan",
+              "t": "Buat percobaan dengan 8 hasil"
+            },
+            {
+              "k": "duabelas",
+              "t": "Buat percobaan dengan 12 hasil"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Satu baris untuk setiap hasil pertama"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 160\" role=\"img\" aria-label=\"Tabel dua baris dan tiga kolom. Baris koin A dan G, kolom warna M, K, dan B. Keenam selnya berisi pasangan (A, M) sampai (G, B)\"><circle cx=\"130\" cy=\"24\" r=\"15\" fill=\"#d9402f\" stroke=\"none\" stroke-width=\"2\"/><text x=\"130\" y=\"30\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#fff\">M</text><circle cx=\"222\" cy=\"24\" r=\"15\" fill=\"#e0a81c\" stroke=\"none\" stroke-width=\"2\"/><text x=\"222\" y=\"30\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#fff\">K</text><circle cx=\"314\" cy=\"24\" r=\"15\" fill=\"#2b7fd0\" stroke=\"none\" stroke-width=\"2\"/><text x=\"314\" y=\"30\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#fff\">B</text><circle cx=\"52\" cy=\"74\" r=\"17\" fill=\"var(--surface-2)\" stroke=\"var(--muted)\" stroke-width=\"2\"/><text x=\"52\" y=\"80\" font-size=\"17\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--ink)\">A</text><rect x=\"87\" y=\"48\" width=\"86\" height=\"52\" rx=\"8\" fill=\"var(--w-d)\" fill-opacity=\"0.12\" stroke=\"var(--w-d)\" stroke-width=\"1.6\"/><text x=\"130\" y=\"81\" font-size=\"19\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--ink)\">(A, M)</text><rect x=\"179\" y=\"48\" width=\"86\" height=\"52\" rx=\"8\" fill=\"var(--w-d)\" fill-opacity=\"0.12\" stroke=\"var(--w-d)\" stroke-width=\"1.6\"/><text x=\"222\" y=\"81\" font-size=\"19\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--ink)\">(A, K)</text><rect x=\"271\" y=\"48\" width=\"86\" height=\"52\" rx=\"8\" fill=\"var(--w-d)\" fill-opacity=\"0.12\" stroke=\"var(--w-d)\" stroke-width=\"1.6\"/><text x=\"314\" y=\"81\" font-size=\"19\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--ink)\">(A, B)</text><circle cx=\"52\" cy=\"132\" r=\"17\" fill=\"var(--surface-2)\" stroke=\"var(--muted)\" stroke-width=\"2\"/><text x=\"52\" y=\"138\" font-size=\"17\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--ink)\">G</text><rect x=\"87\" y=\"106\" width=\"86\" height=\"52\" rx=\"8\" fill=\"var(--w-d)\" fill-opacity=\"0.12\" stroke=\"var(--w-d)\" stroke-width=\"1.6\"/><text x=\"130\" y=\"139\" font-size=\"19\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--ink)\">(G, M)</text><rect x=\"179\" y=\"106\" width=\"86\" height=\"52\" rx=\"8\" fill=\"var(--w-d)\" fill-opacity=\"0.12\" stroke=\"var(--w-d)\" stroke-width=\"1.6\"/><text x=\"222\" y=\"139\" font-size=\"19\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--ink)\">(G, K)</text><rect x=\"271\" y=\"106\" width=\"86\" height=\"52\" rx=\"8\" fill=\"var(--w-d)\" fill-opacity=\"0.12\" stroke=\"var(--w-d)\" stroke-width=\"1.6\"/><text x=\"314\" y=\"139\" font-size=\"19\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--ink)\">(G, B)</text></svg>",
+          "caption": "Koin dilempar, lalu roda diputar. Tabelnya punya 2 baris dan 3 kolom, jadi ada 6 hasil."
+        },
+        {
+          "type": "text",
+          "html": "<p>Tabel cocok untuk dua tahap. Untuk tiga tahap atau lebih, pakai diagram pohon atau daftar yang urut.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Kalikan pilihan setiap tahap"
         },
         {
           "type": "callout",
-          "variant": "info",
-          "title": "Konsep Esensial",
-          "html": "<p>Pohon kemungkinan pelemparan 3 koin, tabel silang pelemparan 2 dadu (36 titik sampel), menghitung kejadian dengan syarat tertentu.</p>"
+          "variant": "rumus",
+          "title": "Banyak hasil beberapa tahap",
+          "html": "\\[n(S) = p \\times q \\times r\\]\n<p>\\(p\\), \\(q\\), dan \\(r\\) adalah banyak pilihan di tahap pertama, kedua, dan ketiga. Syaratnya, banyak pilihan di setiap tahap tetap sama, apa pun hasil tahap sebelumnya.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Pertandingan, kode, dan nomor antrean",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Dua pertandingan",
+              "question": "<p>Sebuah tim bertanding dua kali. Hasilnya bisa menang (M), seri (S), atau kalah (K). Daftarkan semua kemungkinannya.</p>",
+              "steps": [
+                "<p>Mulai dari menang di pertandingan pertama: MM, MS, MK.</p>",
+                "<p>Lalu seri di pertandingan pertama: SM, SS, SK.</p>",
+                "<p>Terakhir kalah di pertandingan pertama: KM, KS, KK.</p>",
+                "<p>Semuanya \\(3 \\times 3 = 9\\) hasil.</p>"
+              ]
+            },
+            {
+              "judul": "Kode dengan huruf berbeda",
+              "question": "<p>Kode dua huruf disusun dari P, Q, R, dan T. Kedua hurufnya harus berbeda. Berapa banyak kodenya?</p>",
+              "steps": [
+                "<p>Huruf pertama punya [[4]] pilihan.</p>",
+                "<p>Huruf kedua tinggal punya [[3]] pilihan, apa pun huruf pertamanya.</p>",
+                "<p>Banyak kodenya \\(4 \\times 3 = {}\\) [[12]].</p>"
+              ]
+            },
+            {
+              "judul": "Giliranmu",
+              "question": "<p>Nomor antrean terdiri atas satu huruf dari A sampai E, lalu dua angka dari 0 sampai 9. Berapa nomor yang bisa dibuat?</p>",
+              "jawab": "500",
+              "keliru": [
+                {
+                  "jawab": "25",
+                  "html": "Pilihan setiap tahap dikalikan, bukan dijumlahkan."
+                },
+                {
+                  "jawab": "450",
+                  "html": "Angka yang sama boleh dipakai dua kali."
+                }
+              ],
+              "bahas": "Hurufnya punya 5 pilihan dan setiap angkanya punya 10 pilihan, jadi \\(5 \\times 10 \\times 10 = 500\\)."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Urutan dan cara menghitungnya"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Urutannya diabaikan",
+              "salah": "Dua koin punya 3 hasil: dua angka, dua gambar, dan satu-satu",
+              "benar": "Dua koin punya 4 hasil: AA, AG, GA, dan GG",
+              "html": "<p>Koin pertama angka dan koin kedua gambar tidak sama dengan kebalikannya.</p>"
+            },
+            {
+              "judul": "Pilihannya dijumlahkan",
+              "salah": "3 baju dan 4 celana menghasilkan 7 setelan",
+              "benar": "3 baju dan 4 celana menghasilkan 12 setelan",
+              "html": "<p>Setiap baju bisa dipasangkan dengan keempat celana.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Dari rumah ke sekolah ada 5 jalan. Kamu pergi lewat satu jalan, lalu pulang lewat jalan yang lain. Banyak pasangan jalan yang mungkin adalah&nbsp;…</p>",
+          "options": {
+            "A": "9",
+            "B": "10",
+            "C": "20",
+            "D": "25"
+          },
+          "answer": "C",
+          "hint": "Jalan pulang tidak boleh sama dengan jalan pergi.",
+          "explanation": "Jalan pergi punya 5 pilihan. Jalan pulang tinggal punya 4 pilihan, jadi \\(5 \\times 4 = 20\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Empat soal benar-salah dijawab semuanya. Banyak susunan jawaban yang mungkin adalah&nbsp;…</p>",
+          "options": {
+            "A": "4",
+            "B": "6",
+            "C": "8",
+            "D": "16"
+          },
+          "answer": "D",
+          "hint": "Setiap soal punya 2 pilihan jawaban.",
+          "explanation": "\\(2 \\times 2 \\times 2 \\times 2 = 16\\) susunan."
+        },
+        {
+          "type": "check",
+          "question": "<p>Diagram pohon sebuah percobaan dua tahap punya 15 ujung. Tahap pertamanya punya 3 hasil. Banyak hasil di tahap keduanya adalah&nbsp;…</p>",
+          "options": {
+            "A": "5",
+            "B": "12",
+            "C": "18",
+            "D": "45"
+          },
+          "answer": "A",
+          "hint": "Setiap hasil tahap pertama bercabang sama banyak.",
+          "explanation": "\\(3 \\times 5 = 15\\), jadi tahap keduanya punya 5 hasil."
         }
       ]
     },
     {
       "id": "peluang-teoretis-klasik",
-      "title": "Peluang Teoretis (Klasik): Rumus P(A) = n(A) / n(S)",
-      "kind": "latihan",
-      "duration": "2 menit",
+      "title": "Menghitung Peluang",
+      "kind": "simulasi",
+      "duration": "11 menit",
+      "ringkas": "Kamu ingin permen merah, tetapi matamu tertutup. Toples mana yang sebaiknya dipilih?",
+      "pola": "matematika",
+      "sampul": "gambar/dua-toples.webp",
+      "skrip": "peluang",
+      "soal": [
+        [
+          3,
+          8,
+          10,
+          11
+        ]
+      ],
       "blocks": [
         {
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Toples mana yang kamu pilih?"
+        },
+        {
+          "type": "image",
+          "src": "gambar/dua-toples.webp",
+          "alt": "Dua toples berisi permen merah dan kuning",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Toples kiri berisi 4 permen merah dan 8 kuning. Toples kanan berisi 3 merah dan 4 kuning. Kamu mengambil satu permen dengan mata tertutup.</p>"
+        },
+        {
+          "type": "tebak",
+          "id": "toples",
+          "question": "<p>Toples mana yang lebih mungkin memberimu permen merah?</p>",
+          "options": [
+            "Toples kiri",
+            "Toples kanan",
+            "Sama saja"
+          ],
+          "benar": 1,
+          "terbukti": "Di kiri merahnya 4 dari 12, kira-kira 0,33. Di kanan 3 dari 7, kira-kira 0,43.",
+          "meleset": "Bandingkan bagiannya, bukan banyaknya. Di kiri merahnya 4 dari 12, kira-kira 0,33. Di kanan 3 dari 7, kira-kira 0,43."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Isi toplesmu sendiri"
+        },
+        {
+          "type": "alat",
+          "nama": "toples",
+          "title": "Atur isinya",
+          "caption": "<p>Geser banyak permennya, lalu baca peluang terambilnya yang merah.</p>",
+          "misi": [
+            {
+              "k": "seperempat",
+              "t": "Buat peluang merah \\(\\frac{1}{4}\\)"
+            },
+            {
+              "k": "lain",
+              "t": "Buat \\(\\frac{1}{4}\\) sekali lagi dengan isi yang berbeda"
+            },
+            {
+              "k": "dua",
+              "t": "Pakai 2 permen merah saja, tetapi buat peluangnya lebih dari \\(\\frac{1}{2}\\)"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Semua hasil harus sama mungkin"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 170\" role=\"img\" aria-label=\"Roda kiri terbagi tiga sama besar, masing-masing sepertiga. Roda kanan: merah setengah, kuning seperempat, biru seperempat\"><text x=\"126\" y=\"64\" font-size=\"19\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#fff\" stroke=\"#1b2342\" stroke-width=\"3.5\" paint-order=\"stroke\" stroke-linejoin=\"round\">1/3</text><text x=\"90\" y=\"136\" font-size=\"19\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#fff\" stroke=\"#1b2342\" stroke-width=\"3.5\" paint-order=\"stroke\" stroke-linejoin=\"round\">1/3</text><text x=\"54\" y=\"64\" font-size=\"19\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#fff\" stroke=\"#1b2342\" stroke-width=\"3.5\" paint-order=\"stroke\" stroke-linejoin=\"round\">1/3</text><text x=\"312\" y=\"92\" font-size=\"19\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#fff\" stroke=\"#1b2342\" stroke-width=\"3.5\" paint-order=\"stroke\" stroke-linejoin=\"round\">1/2</text><text x=\"240\" y=\"122\" font-size=\"19\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#fff\" stroke=\"#1b2342\" stroke-width=\"3.5\" paint-order=\"stroke\" stroke-linejoin=\"round\">1/4</text><text x=\"240\" y=\"60\" font-size=\"19\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#fff\" stroke=\"#1b2342\" stroke-width=\"3.5\" paint-order=\"stroke\" stroke-linejoin=\"round\">1/4</text></svg>",
+          "src": "gambar/dua-roda.webp",
+          "ukuran": [
+            720,
+            340
+          ],
+          "caption": "Kedua roda punya tiga warna. Peluang merahnya \\(\\frac{1}{3}\\) di roda kiri saja, karena hanya di situ ketiga bagiannya sama besar."
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Bagian dari semua hasil"
+        },
+        {
           "type": "callout",
-          "variant": "info",
-          "title": "Populasi dan sampel",
-          "html": "<ul><li><b>Populasi</b>: seluruh objek yang ingin diteliti, misalnya semua siswa SMP di sebuah kota.</li><li><b>Sampel</b>: sebagian anggota populasi yang benar-benar diteliti.</li><li>Sampel yang baik <b>mewakili</b> populasi. Caranya: <b>sampel acak</b>, setiap anggota populasi memiliki peluang yang sama untuk terpilih.</li><li>Sampel yang tidak mewakili disebut <b>bias</b>.</li></ul>"
+          "variant": "rumus",
+          "title": "Peluang teoretis",
+          "html": "\\[P(A) = \\frac{n(A)}{n(S)}\\]\n<p>Syaratnya, semua hasil di \\(S\\) <b>sama mungkin</b>. Nilai \\(P(A)\\) selalu dari 0 sampai 1.</p>"
+        },
+        {
+          "type": "text",
+          "html": "<table><thead><tr><th>Peluang</th><th>Artinya</th></tr></thead><tbody><tr><td>0</td><td>mustahil</td></tr><tr><td>0,5</td><td>terjadi dan tidak terjadi sama mungkinnya</td></tr><tr><td>1</td><td>pasti</td></tr></tbody></table>\n<p>Peluang boleh ditulis sebagai pecahan, desimal, atau persen: \\(\\frac{3}{4} = 0{,}75 = 75\\%\\).</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Huruf, bilangan, dan tanggal",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Kartu huruf",
+              "question": "<p>Huruf-huruf pada kata KATAK ditulis di lima kartu. Satu kartu diambil acak. Berapa peluang terambil huruf K?</p>",
+              "steps": [
+                "<p>Yang sama mungkin adalah kartunya, bukan hurufnya. Kartunya ada 5.</p>",
+                "<p>Kartu berhuruf K ada 2, jadi peluangnya \\(\\frac{2}{5}\\).</p>"
+              ]
+            },
+            {
+              "judul": "Kelipatan 6",
+              "question": "<p>Sebuah bilangan dipilih acak dari 10 sampai 29. Berapa peluang terpilih kelipatan 6?</p>",
+              "steps": [
+                "<p>Banyak bilangannya \\(29 - 10 + 1 = {}\\) [[20]].</p>",
+                "<p>Kelipatan 6 di antaranya 12, 18, dan 24, jadi \\(n(A) = {}\\) [[3]].</p>",
+                "<p>Peluangnya \\(\\frac{3}{20} = {}\\) [[0,15]].</p>"
+              ]
+            },
+            {
+              "judul": "Giliranmu",
+              "question": "<p>Satu tanggal di bulan Juni dipilih acak. Berapa peluang tanggal itu memuat angka 2? Tulis dalam desimal.</p>",
+              "jawab": "0,4",
+              "keliru": [
+                {
+                  "jawab": "0,1",
+                  "html": "Tanggal 20 sampai 29 semuanya memuat angka 2."
+                },
+                {
+                  "jawab": "12",
+                  "html": "Itu banyak tanggalnya. Bagi dengan banyak hari di bulan Juni."
+                }
+              ],
+              "bahas": "Tanggal yang memuat angka 2 adalah 2, 12, dan 20 sampai 29, jadi ada 12. Bulan Juni punya 30 hari: \\(\\frac{12}{30} = 0{,}4\\)."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Dua hasil belum tentu setengah"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Ya atau tidak",
+              "salah": "Hasilnya terpilih atau tidak terpilih, jadi peluangnya \\(\\frac{1}{2}\\)",
+              "benar": "Satu dari 30 siswa diundi, jadi peluang terpilih \\(\\frac{1}{30}\\)",
+              "html": "<p>Banyak hasil hanya boleh dihitung kalau semuanya sama mungkin.</p>"
+            },
+            {
+              "judul": "Bilangan 1 dikira prima",
+              "salah": "Bilangan prima di bawah 10 ada 5: 1, 2, 3, 5, dan 7",
+              "benar": "Bilangan prima di bawah 10 ada 4: 2, 3, 5, dan 7",
+              "html": "<p>Bilangan 1 hanya punya satu faktor. Kalau daftarnya keliru, peluangnya ikut keliru.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Sebuah dadu dilempar 60 kali dan mata dadu 4 muncul 15 kali. Pernyataan yang benar adalah ....",
+          "question": "<p>Roda dibagi menjadi 10 bagian sama besar yang bernomor 1 sampai 10. Peluang jarumnya berhenti di kelipatan 4 adalah&nbsp;…</p>",
           "options": {
-            "A": "Peluang empiris mata 4 adalah 1/4, sedangkan teoretisnya 1/6.",
-            "B": "Peluang teoretis mata 4 adalah 1/4.",
-            "C": "Dadunya pasti tidak seimbang.",
-            "D": "Peluang empiris selalu sama dengan peluang teoretis."
+            "A": "\\(\\frac{1}{10}\\)",
+            "B": "\\(\\frac{1}{5}\\)",
+            "C": "\\(\\frac{1}{4}\\)",
+            "D": "\\(\\frac{2}{5}\\)"
+          },
+          "answer": "B",
+          "hint": "Nomor di roda hanya sampai 10.",
+          "explanation": "Kelipatan 4 di roda itu 4 dan 8, jadi peluangnya \\(\\frac{2}{10} = \\frac{1}{5}\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Adik, kakak, dan ayah berdiri berjajar dengan urutan acak. Peluang adik berada di tengah adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(\\frac{1}{3}\\)",
+            "B": "\\(\\frac{1}{6}\\)",
+            "C": "\\(\\frac{1}{2}\\)",
+            "D": "\\(\\frac{2}{3}\\)"
           },
           "answer": "A",
-          "hint": "Hitung 15/60 dan bandingkan dengan 1/6.",
-          "explanation": "15/60 = 1/4, berbeda dari 1/6. Perbedaan ini wajar pada percobaan yang sedikit, sehingga belum tentu dadunya tidak seimbang."
+          "hint": "Daftarkan semua urutannya.",
+          "explanation": "Ada \\(3 \\times 2 \\times 1 = 6\\) urutan. Adik berada di tengah pada 2 urutan, jadi peluangnya \\(\\frac{2}{6} = \\frac{1}{3}\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Kantong berisi 6 bola hijau dan beberapa bola putih. Peluang terambil bola hijau \\(\\frac{3}{8}\\). Banyak bola putihnya&nbsp;…</p>",
+          "options": {
+            "A": "2",
+            "B": "8",
+            "C": "16",
+            "D": "10"
+          },
+          "answer": "D",
+          "hint": "Ubah \\(\\frac{3}{8}\\) menjadi pecahan yang pembilangnya 6.",
+          "explanation": "\\(\\frac{3}{8} = \\frac{6}{16}\\), jadi semua bolanya ada 16. Bola putihnya \\(16 - 6 = 10\\)."
+        }
+      ]
+    },
+    {
+      "id": "dua-dadu",
+      "title": "Dua Dadu",
+      "kind": "simulasi",
+      "duration": "13 menit",
+      "ringkas": "Sebelas perahu bernomor 2 sampai 12 berlomba memakai dua dadu. Nomor berapa yang kamu pilih?",
+      "pola": "matematika",
+      "sampul": "gambar/balap-perahu.webp",
+      "skrip": "peluang",
+      "soal": [
+        [
+          4,
+          9,
+          15,
+          19
+        ]
+      ],
+      "blocks": [
+        {
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Balap sebelas perahu"
+        },
+        {
+          "type": "image",
+          "src": "gambar/balap-perahu.webp",
+          "alt": "Sebelas perahu mainan bernomor 2 sampai 12 di garis mulai, dan dua dadu",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Dua dadu dilempar berulang kali. Perahu yang nomornya sama dengan jumlah mata dadu maju satu langkah.</p>"
+        },
+        {
+          "type": "tebak",
+          "id": "perahu",
+          "question": "<p>Perahu mana yang paling mungkin menang?</p>",
+          "options": [
+            "Nomor 2",
+            "Nomor 7",
+            "Nomor 12",
+            "Semuanya sama"
+          ],
+          "benar": 1,
+          "terbukti": "Jumlah 2 hanya muncul dari 1 dan 1. Jumlah 7 bisa muncul dari lebih banyak pasangan daripada jumlah lainnya.",
+          "meleset": "Jumlah 2 hanya muncul dari 1 dan 1, dan jumlah 12 hanya dari 6 dan 6. Jumlah 7 bisa muncul dari lebih banyak pasangan daripada jumlah lainnya."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Balapkan, lalu hitung pasangannya"
+        },
+        {
+          "type": "alat",
+          "nama": "balap",
+          "title": "Adakan balapannya",
+          "caption": "<p>Perahu yang lebih dulu maju 10 langkah menang.</p>",
+          "misi": [
+            {
+              "k": "satu",
+              "t": "Selesaikan satu balapan"
+            },
+            {
+              "k": "menang",
+              "t": "Menangkan satu balapan dengan perahumu"
+            },
+            {
+              "k": "lima",
+              "t": "Kumpulkan lima pemenang. Nomor berapa saja yang menang?"
+            }
+          ]
+        },
+        {
+          "type": "alat",
+          "nama": "tabel",
+          "title": "Warnai kejadiannya",
+          "caption": "<p>Setiap sel adalah satu hasil, dan peluangnya sama.</p>",
+          "misi": [
+            {
+              "k": "delapan",
+              "t": "Tandai semua hasil yang jumlahnya 8"
+            },
+            {
+              "k": "lima",
+              "t": "Tandai semua hasil yang jumlahnya kurang dari 5"
+            },
+            {
+              "k": "gabung",
+              "t": "Tandai semua hasil yang kembar atau jumlahnya 8"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Makin ke tengah, jajarannya makin panjang"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 244\" role=\"img\" aria-label=\"Tabel 36 hasil dua dadu. Sel berjumlah 3 ada 2, sel berjumlah 6 ada 5, dan sel berjumlah 11 ada 2. Masing-masing berjajar miring\"><rect x=\"56\" y=\"4\" width=\"28\" height=\"28\" rx=\"6\" fill=\"var(--surface)\" stroke=\"var(--muted)\" stroke-width=\"1.6\"/><text x=\"70\" y=\"24\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--ink)\">1</text><rect x=\"8\" y=\"39\" width=\"28\" height=\"28\" rx=\"6\" fill=\"#d9372d\" stroke=\"none\" stroke-width=\"0\"/><text x=\"22\" y=\"59\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#fff\">1</text><rect x=\"45.5\" y=\"37.5\" width=\"49\" height=\"31\" rx=\"6\" fill=\"var(--surface-2)\" stroke=\"none\" stroke-width=\"0\"/><rect x=\"97.5\" y=\"37.5\" width=\"49\" height=\"31\" rx=\"6\" fill=\"var(--w-d)\" stroke=\"none\" stroke-width=\"0\"/><text x=\"122\" y=\"59\" font-size=\"17\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--surface)\">3</text><rect x=\"149.5\" y=\"37.5\" width=\"49\" height=\"31\" rx=\"6\" fill=\"var(--surface-2)\" stroke=\"none\" stroke-width=\"0\"/><rect x=\"201.5\" y=\"37.5\" width=\"49\" height=\"31\" rx=\"6\" fill=\"var(--surface-2)\" stroke=\"none\" stroke-width=\"0\"/><rect x=\"253.5\" y=\"37.5\" width=\"49\" height=\"31\" rx=\"6\" fill=\"var(--w-j)\" stroke=\"none\" stroke-width=\"0\"/><text x=\"278\" y=\"59\" font-size=\"17\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--surface)\">6</text><rect x=\"305.5\" y=\"37.5\" width=\"49\" height=\"31\" rx=\"6\" fill=\"var(--surface-2)\" stroke=\"none\" stroke-width=\"0\"/><rect x=\"108\" y=\"4\" width=\"28\" height=\"28\" rx=\"6\" fill=\"var(--surface)\" stroke=\"var(--muted)\" stroke-width=\"1.6\"/><text x=\"122\" y=\"24\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--ink)\">2</text><rect x=\"8\" y=\"73\" width=\"28\" height=\"28\" rx=\"6\" fill=\"#d9372d\" stroke=\"none\" stroke-width=\"0\"/><text x=\"22\" y=\"93\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#fff\">2</text><rect x=\"45.5\" y=\"71.5\" width=\"49\" height=\"31\" rx=\"6\" fill=\"var(--w-d)\" stroke=\"none\" stroke-width=\"0\"/><text x=\"70\" y=\"93\" font-size=\"17\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--surface)\">3</text><rect x=\"97.5\" y=\"71.5\" width=\"49\" height=\"31\" rx=\"6\" fill=\"var(--surface-2)\" stroke=\"none\" stroke-width=\"0\"/><rect x=\"149.5\" y=\"71.5\" width=\"49\" height=\"31\" rx=\"6\" fill=\"var(--surface-2)\" stroke=\"none\" stroke-width=\"0\"/><rect x=\"201.5\" y=\"71.5\" width=\"49\" height=\"31\" rx=\"6\" fill=\"var(--w-j)\" stroke=\"none\" stroke-width=\"0\"/><text x=\"226\" y=\"93\" font-size=\"17\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--surface)\">6</text><rect x=\"253.5\" y=\"71.5\" width=\"49\" height=\"31\" rx=\"6\" fill=\"var(--surface-2)\" stroke=\"none\" stroke-width=\"0\"/><rect x=\"305.5\" y=\"71.5\" width=\"49\" height=\"31\" rx=\"6\" fill=\"var(--surface-2)\" stroke=\"none\" stroke-width=\"0\"/><rect x=\"160\" y=\"4\" width=\"28\" height=\"28\" rx=\"6\" fill=\"var(--surface)\" stroke=\"var(--muted)\" stroke-width=\"1.6\"/><text x=\"174\" y=\"24\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--ink)\">3</text><rect x=\"8\" y=\"107\" width=\"28\" height=\"28\" rx=\"6\" fill=\"#d9372d\" stroke=\"none\" stroke-width=\"0\"/><text x=\"22\" y=\"127\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#fff\">3</text><rect x=\"45.5\" y=\"105.5\" width=\"49\" height=\"31\" rx=\"6\" fill=\"var(--surface-2)\" stroke=\"none\" stroke-width=\"0\"/><rect x=\"97.5\" y=\"105.5\" width=\"49\" height=\"31\" rx=\"6\" fill=\"var(--surface-2)\" stroke=\"none\" stroke-width=\"0\"/><rect x=\"149.5\" y=\"105.5\" width=\"49\" height=\"31\" rx=\"6\" fill=\"var(--w-j)\" stroke=\"none\" stroke-width=\"0\"/><text x=\"174\" y=\"127\" font-size=\"17\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--surface)\">6</text><rect x=\"201.5\" y=\"105.5\" width=\"49\" height=\"31\" rx=\"6\" fill=\"var(--surface-2)\" stroke=\"none\" stroke-width=\"0\"/><rect x=\"253.5\" y=\"105.5\" width=\"49\" height=\"31\" rx=\"6\" fill=\"var(--surface-2)\" stroke=\"none\" stroke-width=\"0\"/><rect x=\"305.5\" y=\"105.5\" width=\"49\" height=\"31\" rx=\"6\" fill=\"var(--surface-2)\" stroke=\"none\" stroke-width=\"0\"/><rect x=\"212\" y=\"4\" width=\"28\" height=\"28\" rx=\"6\" fill=\"var(--surface)\" stroke=\"var(--muted)\" stroke-width=\"1.6\"/><text x=\"226\" y=\"24\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--ink)\">4</text><rect x=\"8\" y=\"141\" width=\"28\" height=\"28\" rx=\"6\" fill=\"#d9372d\" stroke=\"none\" stroke-width=\"0\"/><text x=\"22\" y=\"161\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#fff\">4</text><rect x=\"45.5\" y=\"139.5\" width=\"49\" height=\"31\" rx=\"6\" fill=\"var(--surface-2)\" stroke=\"none\" stroke-width=\"0\"/><rect x=\"97.5\" y=\"139.5\" width=\"49\" height=\"31\" rx=\"6\" fill=\"var(--w-j)\" stroke=\"none\" stroke-width=\"0\"/><text x=\"122\" y=\"161\" font-size=\"17\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--surface)\">6</text><rect x=\"149.5\" y=\"139.5\" width=\"49\" height=\"31\" rx=\"6\" fill=\"var(--surface-2)\" stroke=\"none\" stroke-width=\"0\"/><rect x=\"201.5\" y=\"139.5\" width=\"49\" height=\"31\" rx=\"6\" fill=\"var(--surface-2)\" stroke=\"none\" stroke-width=\"0\"/><rect x=\"253.5\" y=\"139.5\" width=\"49\" height=\"31\" rx=\"6\" fill=\"var(--surface-2)\" stroke=\"none\" stroke-width=\"0\"/><rect x=\"305.5\" y=\"139.5\" width=\"49\" height=\"31\" rx=\"6\" fill=\"var(--surface-2)\" stroke=\"none\" stroke-width=\"0\"/><rect x=\"264\" y=\"4\" width=\"28\" height=\"28\" rx=\"6\" fill=\"var(--surface)\" stroke=\"var(--muted)\" stroke-width=\"1.6\"/><text x=\"278\" y=\"24\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--ink)\">5</text><rect x=\"8\" y=\"175\" width=\"28\" height=\"28\" rx=\"6\" fill=\"#d9372d\" stroke=\"none\" stroke-width=\"0\"/><text x=\"22\" y=\"195\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#fff\">5</text><rect x=\"45.5\" y=\"173.5\" width=\"49\" height=\"31\" rx=\"6\" fill=\"var(--w-j)\" stroke=\"none\" stroke-width=\"0\"/><text x=\"70\" y=\"195\" font-size=\"17\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--surface)\">6</text><rect x=\"97.5\" y=\"173.5\" width=\"49\" height=\"31\" rx=\"6\" fill=\"var(--surface-2)\" stroke=\"none\" stroke-width=\"0\"/><rect x=\"149.5\" y=\"173.5\" width=\"49\" height=\"31\" rx=\"6\" fill=\"var(--surface-2)\" stroke=\"none\" stroke-width=\"0\"/><rect x=\"201.5\" y=\"173.5\" width=\"49\" height=\"31\" rx=\"6\" fill=\"var(--surface-2)\" stroke=\"none\" stroke-width=\"0\"/><rect x=\"253.5\" y=\"173.5\" width=\"49\" height=\"31\" rx=\"6\" fill=\"var(--surface-2)\" stroke=\"none\" stroke-width=\"0\"/><rect x=\"305.5\" y=\"173.5\" width=\"49\" height=\"31\" rx=\"6\" fill=\"var(--w-s)\" stroke=\"none\" stroke-width=\"0\"/><text x=\"330\" y=\"195\" font-size=\"17\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--surface)\">11</text><rect x=\"316\" y=\"4\" width=\"28\" height=\"28\" rx=\"6\" fill=\"var(--surface)\" stroke=\"var(--muted)\" stroke-width=\"1.6\"/><text x=\"330\" y=\"24\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--ink)\">6</text><rect x=\"8\" y=\"209\" width=\"28\" height=\"28\" rx=\"6\" fill=\"#d9372d\" stroke=\"none\" stroke-width=\"0\"/><text x=\"22\" y=\"229\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#fff\">6</text><rect x=\"45.5\" y=\"207.5\" width=\"49\" height=\"31\" rx=\"6\" fill=\"var(--surface-2)\" stroke=\"none\" stroke-width=\"0\"/><rect x=\"97.5\" y=\"207.5\" width=\"49\" height=\"31\" rx=\"6\" fill=\"var(--surface-2)\" stroke=\"none\" stroke-width=\"0\"/><rect x=\"149.5\" y=\"207.5\" width=\"49\" height=\"31\" rx=\"6\" fill=\"var(--surface-2)\" stroke=\"none\" stroke-width=\"0\"/><rect x=\"201.5\" y=\"207.5\" width=\"49\" height=\"31\" rx=\"6\" fill=\"var(--surface-2)\" stroke=\"none\" stroke-width=\"0\"/><rect x=\"253.5\" y=\"207.5\" width=\"49\" height=\"31\" rx=\"6\" fill=\"var(--w-s)\" stroke=\"none\" stroke-width=\"0\"/><text x=\"278\" y=\"229\" font-size=\"17\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--surface)\">11</text><rect x=\"305.5\" y=\"207.5\" width=\"49\" height=\"31\" rx=\"6\" fill=\"var(--surface-2)\" stroke=\"none\" stroke-width=\"0\"/></svg>",
+          "caption": "Jumlah yang sama berjajar miring. Jumlah 3 punya 2 sel, jumlah 6 punya 5 sel, dan jumlah 11 punya 2 sel."
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Bagi dengan 36"
+        },
+        {
+          "type": "callout",
+          "variant": "rumus",
+          "title": "Peluang pada dua dadu",
+          "html": "\\[P(A) = \\frac{n(A)}{36}\\]\n<p>Yang sama mungkin adalah 36 pasangannya, bukan 11 jumlahnya.</p>"
+        },
+        {
+          "type": "text",
+          "html": "<p>Untuk kejadian \"\\(A\\) atau \\(B\\)\", hitung setiap sel satu kali saja. Sel \\((4, 4)\\) kembar dan juga berjumlah 8, tetapi tidak dihitung dua kali.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Selisih, hasil kali, dan mata 6",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Selisihnya 3",
+              "question": "<p>Dua dadu dilempar. Berapa peluang selisih kedua matanya 3?</p>",
+              "steps": [
+                "<p>Pasangannya \\((1, 4)\\), \\((2, 5)\\), \\((3, 6)\\), dan kebalikannya, jadi ada 6.</p>",
+                "<p>Peluangnya \\(\\frac{6}{36} = \\frac{1}{6}\\).</p>"
+              ]
+            },
+            {
+              "judul": "Hasil kalinya 12",
+              "question": "<p>Dua dadu dilempar. Berapa peluang hasil kali kedua matanya 12?</p>",
+              "steps": [
+                "<p>Pasangannya \\((2, 6)\\), \\((3, 4)\\), dan kebalikannya, jadi ada [[4]].</p>",
+                "<p>Peluangnya \\(\\frac{4}{36}\\), yaitu 1 dari [[9]].</p>"
+              ]
+            },
+            {
+              "judul": "Giliranmu",
+              "question": "<p>Dua dadu dilempar. Berapa banyak dari 36 hasilnya yang memuat paling sedikit satu mata 6?</p>",
+              "jawab": "11",
+              "keliru": [
+                {
+                  "jawab": "12",
+                  "html": "Pasangan \\((6, 6)\\) terhitung dua kali."
+                },
+                {
+                  "jawab": "6",
+                  "html": "Baru satu dadu yang dihitung."
+                },
+                {
+                  "jawab": "10",
+                  "html": "Pasangan \\((6, 6)\\) juga memuat mata 6."
+                }
+              ],
+              "bahas": "Baris mata 6 dan kolom mata 6 masing-masing berisi 6 sel. Sel \\((6, 6)\\) ada di keduanya, jadi \\(6 + 6 - 1 = 11\\)."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Jumlahnya tidak sama mungkin"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Dibagi sebelas",
+              "salah": "Ada 11 jumlah, jadi peluang jumlah 3 adalah \\(\\frac{1}{11}\\)",
+              "benar": "Jumlah 3 muncul dari 2 pasangan, jadi peluangnya \\(\\frac{2}{36} = \\frac{1}{18}\\)",
+              "html": "<p>Jumlah 3 lebih jarang muncul daripada jumlah 6.</p>"
+            },
+            {
+              "judul": "Kebalikannya terlewat",
+              "salah": "Selisih 5 hanya dari \\((1, 6)\\)",
+              "benar": "Selisih 5 dari \\((1, 6)\\) dan \\((6, 1)\\)",
+              "html": "<p>Merah 1 putih 6 berbeda dengan merah 6 putih 1.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Dua dadu dilempar. Peluang kedua matanya ganjil adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(\\frac{1}{2}\\)",
+            "B": "\\(\\frac{1}{3}\\)",
+            "C": "\\(\\frac{1}{4}\\)",
+            "D": "\\(\\frac{1}{6}\\)"
+          },
+          "answer": "C",
+          "hint": "Setiap dadu punya 3 mata ganjil.",
+          "explanation": "Pasangan yang keduanya ganjil ada \\(3 \\times 3 = 9\\), jadi peluangnya \\(\\frac{9}{36} = \\frac{1}{4}\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Dadu merah dan dadu putih dilempar. Peluang mata dadu merah lebih besar daripada mata dadu putih adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(\\frac{1}{2}\\)",
+            "B": "\\(\\frac{5}{12}\\)",
+            "C": "\\(\\frac{7}{12}\\)",
+            "D": "\\(\\frac{5}{36}\\)"
+          },
+          "answer": "B",
+          "hint": "Buang dulu pasangan yang kembar.",
+          "explanation": "Dari 36 hasil, 6 di antaranya kembar. Sisanya 30, dan separuhnya merah lebih besar, yaitu 15. Peluangnya \\(\\frac{15}{36} = \\frac{5}{12}\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Dua dadu dilempar. Peluang matanya kembar atau hasil kalinya 4 adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(\\frac{2}{9}\\)",
+            "B": "\\(\\frac{1}{4}\\)",
+            "C": "\\(\\frac{1}{6}\\)",
+            "D": "\\(\\frac{1}{12}\\)"
+          },
+          "answer": "A",
+          "hint": "Pasangan \\((2, 2)\\) termasuk keduanya.",
+          "explanation": "Yang kembar ada 6. Yang hasil kalinya 4 ada 3, yaitu \\((1, 4)\\), \\((2, 2)\\), dan \\((4, 1)\\). Pasangan \\((2, 2)\\) dihitung sekali, jadi \\(6 + 3 - 1 = 8\\) dan peluangnya \\(\\frac{8}{36} = \\frac{2}{9}\\)."
         }
       ]
     },
     {
       "id": "peluang-kejadian-komplemen",
-      "title": "Peluang Kejadian Komplemen: P(A') = 1 - P(A)",
-      "kind": "latihan",
-      "duration": "6 menit",
+      "title": "Kejadian Sebaliknya",
+      "kind": "simulasi",
+      "duration": "11 menit",
+      "ringkas": "Kupon yang memuat angka 7 mendapat hadiah. Berapa banyak yang tidak mendapat apa-apa?",
+      "pola": "matematika",
+      "sampul": "gambar/papan-kupon.webp",
+      "skrip": "peluang",
+      "soal": [
+        [
+          6,
+          7
+        ]
+      ],
       "blocks": [
         {
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Kupon tanpa angka 7"
+        },
+        {
+          "type": "image",
+          "src": "gambar/papan-kupon.webp",
+          "alt": "Papan berisi 100 kupon di perlombaan 17 Agustus",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
           "type": "text",
-          "html": "<p>Untuk mengetahui pendapat seluruh siswa sekolah, kita tidak selalu bisa bertanya kepada semuanya. Kita memilih sebagian siswa, lalu menarik kesimpulan untuk semuanya.</p>"
+          "html": "<p>Kupon bernomor 1 sampai 100 dibagikan. Yang nomornya memuat angka 7 mendapat hadiah.</p>"
+        },
+        {
+          "type": "tebak",
+          "id": "kupon",
+          "question": "<p>Berapa kupon yang tidak mendapat hadiah?</p>",
+          "options": [
+            "80",
+            "81",
+            "90"
+          ],
+          "benar": 1,
+          "terbukti": "Yang memuat angka 7 ada 19: sepuluh yang satuannya 7, sepuluh dari 70 sampai 79, dan 77 dihitung sekali. Sisanya \\(100 - 19 = 81\\).",
+          "meleset": "Hitung dulu yang memuat angka 7: sepuluh yang satuannya 7, sepuluh dari 70 sampai 79, dan 77 dihitung sekali. Semuanya 19, jadi sisanya \\(100 - 19 = 81\\)."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Tandai, lalu balik"
+        },
+        {
+          "type": "alat",
+          "nama": "kupon",
+          "title": "Papan seratus kupon",
+          "caption": "<p>Segitiga biru menandai satu baris atau satu kolom sekaligus.</p>",
+          "misi": [
+            {
+              "k": "tujuh",
+              "t": "Tandai semua kupon yang memuat angka 7"
+            },
+            {
+              "k": "tanpa",
+              "t": "Tandai semua kupon yang tidak memuat angka 7"
+            },
+            {
+              "k": "lima",
+              "t": "Tandai semua kupon yang bukan kelipatan 5, paling banyak dengan 5 ketukan"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Setiap kupon masuk ke satu bagian"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 130\" role=\"img\" aria-label=\"Batang sepanjang 1 terbagi dua: kupon yang memuat angka 7 sebesar 0,19 dan yang tidak memuatnya sebesar 0,81\"><rect x=\"8\" y=\"34\" width=\"63.86\" height=\"46\" rx=\"6\" fill=\"var(--w-j)\" stroke=\"none\" stroke-width=\"0\"/><rect x=\"74.86\" y=\"34\" width=\"277.14\" height=\"46\" rx=\"6\" fill=\"var(--w-d)\" stroke=\"none\" stroke-width=\"0\"/><text x=\"40.68\" y=\"63\" font-size=\"18\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--surface)\">0,19</text><text x=\"212.68\" y=\"63\" font-size=\"18\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--surface)\">0,81</text><text x=\"8\" y=\"22\" font-size=\"15\" font-weight=\"700\" text-anchor=\"start\" fill=\"var(--w-j)\">memuat 7</text><text x=\"352\" y=\"22\" font-size=\"15\" font-weight=\"700\" text-anchor=\"end\" fill=\"var(--w-d)\">tidak memuat 7</text><path d=\"M8 90v8H352v-8\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"2.2\"/><text x=\"180\" y=\"120\" font-size=\"17\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--ink)\">semua kupon: 0,19 + 0,81 = 1</text></svg>",
+          "caption": "Tidak ada kupon yang masuk ke dua bagian, dan tidak ada yang tersisa di luar."
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Satu dikurangi peluangnya"
         },
         {
           "type": "callout",
-          "variant": "info",
-          "title": "Konsep Esensial",
-          "html": "<p>Menyelesaikan soal dengan membalik pertanyaan ('peluang paling sedikit muncul satu angka' = 1 - peluang tidak ada angka sama sekali).</p>"
+          "variant": "rumus",
+          "title": "Peluang komplemen",
+          "html": "\\[P(A^c) = 1 - P(A)\\]\n<p>\\(A^c\\) dibaca \"komplemen \\(A\\)\", yaitu kejadian bahwa \\(A\\) tidak terjadi. Ada juga yang menulisnya \\(A'\\).</p>"
         },
         {
-          "type": "example",
-          "title": "Contoh soal 1",
-          "question": "<p>Dua dadu dilempar bersamaan. Tentukan peluang muncul jumlah mata dadu 7, dan peluang jumlah mata dadu <i>bukan</i> 7.</p>",
-          "steps": [
-            "n(S) = 36. Pasangan berjumlah 7: (1, 6), (2, 5), (3, 4), (4, 3), (5, 2), (6, 1), jadi n(A) = 6.",
-            "P(jumlah 7) = 6/36 = 1/6.",
-            "P(bukan 7) = 1 − 1/6 = 5/6."
-          ],
-          "answer": "1/6 dan 5/6"
+          "type": "text",
+          "html": "<p>Cara ini menghemat hitungan kalau sebaliknya lebih mudah didaftar, misalnya pada soal yang memuat kata \"paling sedikit satu\".</p>"
         },
         {
-          "type": "example",
-          "title": "Contoh soal 2",
-          "question": "<p>Sebuah kantong berisi 5 kelereng merah, 3 biru, dan 2 hijau. Diambil satu kelereng secara acak. Berapa peluang terambil kelereng yang bukan merah?</p>",
-          "steps": [
-            "n(S) = 10.",
-            "Bukan merah = biru atau hijau = 5 kelereng.",
-            "P = 5/10 = 1/2."
-          ],
-          "answer": "1/2"
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Koin, bus, dan telur",
+          "utama": true
         },
         {
-          "type": "example",
-          "title": "Contoh soal 3",
-          "question": "<p>Sebuah paku payung dilempar 200 kali dan jatuh dengan ujung ke atas 76 kali. Tentukan peluang empirisnya.</p>",
-          "steps": [
-            "P = 76/200 = 0,38."
-          ],
-          "answer": "0,38"
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Paling sedikit satu gambar",
+              "question": "<p>Empat koin dilempar. Berapa peluang muncul paling sedikit satu gambar?</p>",
+              "steps": [
+                "<p>Semua hasilnya \\(2 \\times 2 \\times 2 \\times 2 = 16\\).</p>",
+                "<p>Sebaliknya \"tidak ada gambar\", yaitu hanya AAAA. Peluangnya \\(\\frac{1}{16}\\).</p>",
+                "<p>Jadi peluangnya \\(1 - \\frac{1}{16} = \\frac{15}{16}\\).</p>"
+              ]
+            },
+            {
+              "judul": "Bus terlambat",
+              "question": "<p>Peluang bus datang lebih awal 0,15 dan peluang datang tepat waktu 0,6. Berapa peluang bus terlambat?</p>",
+              "steps": [
+                "<p>Peluang tidak terlambat \\(0{,}15 + 0{,}6 = {}\\) [[0,75]].</p>",
+                "<p>Peluang terlambat \\(1 - 0{,}75 = {}\\) [[0,25]].</p>"
+              ]
+            },
+            {
+              "judul": "Giliranmu",
+              "question": "<p>Dari 40 telur, 6 butir retak. Satu telur diambil acak. Berapa persen peluang terambil telur yang utuh?</p>",
+              "jawab": "85",
+              "satuan": "%",
+              "keliru": [
+                {
+                  "jawab": "15",
+                  "html": "Itu peluang terambil telur yang retak."
+                },
+                {
+                  "jawab": "34",
+                  "html": "Itu banyak telur yang utuh. Bagi dengan 40, lalu ubah ke persen."
+                }
+              ],
+              "bahas": "Peluang retak \\(\\frac{6}{40} = 0{,}15\\). Peluang utuh \\(1 - 0{,}15 = 0{,}85\\), yaitu 85%."
+            }
+          ]
         },
         {
-          "type": "example",
-          "title": "Contoh soal 4",
-          "question": "<p>Peluang seorang pasien sembuh dengan obat tertentu 0,85. Dari 400 pasien, berapa yang diharapkan sembuh?</p>",
-          "steps": [
-            "F<sub>h</sub> = 0,85 × 400 = 340 pasien."
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Menentukan sebaliknya"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Paling sedikit satu",
+              "salah": "Sebaliknya dari \"paling sedikit satu gambar\" adalah \"semuanya gambar\"",
+              "benar": "Sebaliknya dari \"paling sedikit satu gambar\" adalah \"tidak ada gambar\"",
+              "html": "<p>\"Semuanya gambar\" justru termasuk kejadian yang ditanyakan.</p>"
+            },
+            {
+              "judul": "Batasnya terlewat",
+              "salah": "Sebaliknya dari \"lebih dari 4\" adalah \"kurang dari 4\"",
+              "benar": "Sebaliknya dari \"lebih dari 4\" adalah \"4 atau kurang\"",
+              "html": "<p>Angka 4 sendiri harus masuk ke salah satunya.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Dua dadu dilempar. Peluang jumlah matanya bukan 12 adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(\\frac{1}{36}\\)",
+            "B": "\\(\\frac{10}{11}\\)",
+            "C": "\\(\\frac{11}{12}\\)",
+            "D": "\\(\\frac{35}{36}\\)"
+          },
+          "answer": "D",
+          "hint": "Jumlah 12 hanya muncul dari satu pasangan.",
+          "explanation": "Jumlah 12 hanya dari \\((6, 6)\\), jadi peluangnya \\(\\frac{1}{36}\\). Peluang bukan 12 adalah \\(1 - \\frac{1}{36} = \\frac{35}{36}\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Peluang sebuah kejadian tiga kali peluang komplemennya. Peluang kejadian itu adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(\\frac{1}{4}\\)",
+            "B": "\\(\\frac{1}{3}\\)",
+            "C": "\\(\\frac{3}{4}\\)",
+            "D": "\\(\\frac{2}{3}\\)"
+          },
+          "answer": "C",
+          "hint": "Jumlah keduanya 1. Bagi 1 menjadi 4 bagian yang sama.",
+          "explanation": "Komplemennya mendapat 1 bagian dan kejadiannya 3 bagian dari 4, jadi peluang kejadiannya \\(\\frac{3}{4}\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Satu bilangan dipilih acak dari 1 sampai 50. Peluang terpilih bilangan yang bukan bilangan kuadrat adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(\\frac{7}{50}\\)",
+            "B": "\\(\\frac{43}{50}\\)",
+            "C": "\\(\\frac{22}{25}\\)",
+            "D": "\\(\\frac{21}{25}\\)"
+          },
+          "answer": "B",
+          "hint": "Daftarkan bilangan kuadratnya, mulai dari 1.",
+          "explanation": "Bilangan kuadratnya 1, 4, 9, 16, 25, 36, dan 49, jadi ada 7. Peluang yang bukan kuadrat \\(1 - \\frac{7}{50} = \\frac{43}{50}\\)."
+        }
+      ]
+    },
+    {
+      "id": "dua-kali-mengambil",
+      "title": "Dua Kali Mengambil",
+      "kind": "simulasi",
+      "duration": "11 menit",
+      "ringkas": "Lampunya padam. Dari laci berisi kaus kaki hitam dan putih, kamu mengambil dua. Sewarna atau tidak?",
+      "pola": "matematika",
+      "sampul": "gambar/laci-kaus-kaki.webp",
+      "skrip": "peluang",
+      "soal": [
+        [
+          16
+        ]
+      ],
+      "blocks": [
+        {
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Laci di kamar yang gelap"
+        },
+        {
+          "type": "image",
+          "src": "gambar/laci-kaus-kaki.webp",
+          "alt": "Seorang anak memejamkan mata sambil merogoh laci berisi kaus kaki hitam dan putih",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Laci berisi 4 kaus kaki hitam dan 4 putih. Kamu mengambil dua tanpa melihat.</p>"
+        },
+        {
+          "type": "tebak",
+          "id": "laci",
+          "question": "<p>Mana yang lebih mungkin?</p>",
+          "options": [
+            "Keduanya sewarna",
+            "Warnanya berbeda",
+            "Sama mungkinnya"
           ],
-          "answer": "340 pasien"
+          "benar": 1,
+          "terbukti": "Misalnya yang pertama hitam. Di laci tersisa 3 hitam dan 4 putih, jadi peluang warnanya berbeda \\(\\frac{4}{7}\\), lebih dari setengah.",
+          "meleset": "Misalnya yang pertama hitam. Di laci tersisa 3 hitam dan 4 putih. Jadi peluang warnanya berbeda \\(\\frac{4}{7}\\), lebih dari setengah."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Semua pasangan dalam satu tabel"
+        },
+        {
+          "type": "alat",
+          "nama": "laci",
+          "title": "Dikembalikan atau tidak",
+          "caption": "<p>Tanda silang berarti kaus kaki yang sama tidak bisa terambil dua kali.</p>",
+          "misi": [
+            {
+              "k": "setengah",
+              "t": "Tidak dikembalikan: buat peluang beda warna tepat \\(\\frac{1}{2}\\)"
+            },
+            {
+              "k": "duapertiga",
+              "t": "Tidak dikembalikan: buat peluang beda warna tepat \\(\\frac{2}{3}\\)"
+            },
+            {
+              "k": "dikembalikan",
+              "t": "Dikembalikan dulu: buat peluang beda warna tepat \\(\\frac{1}{2}\\)"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Isi lacinya berkurang satu"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 230\" role=\"img\" aria-label=\"Diagram pohon pengambilan dua kaus kaki. Cabang pertama masing-masing 4/8. Hitam lalu hitam 3/7, hitam lalu putih 4/7, putih lalu hitam 4/7, putih lalu putih 3/7. Berbeda warna 16/56 ditambah 16/56\"><path d=\"M14 115L106 62\" fill=\"none\" stroke=\"var(--muted)\" stroke-width=\"2.4\"/><text x=\"52\" y=\"76\" font-size=\"17\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--ink)\" stroke=\"var(--surface)\" stroke-width=\"5\" paint-order=\"stroke\" stroke-linejoin=\"round\">4/8</text><path d=\"M14 115L106 168\" fill=\"none\" stroke=\"var(--muted)\" stroke-width=\"2.4\"/><text x=\"52\" y=\"168\" font-size=\"17\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--ink)\" stroke=\"var(--surface)\" stroke-width=\"5\" paint-order=\"stroke\" stroke-linejoin=\"round\">4/8</text><path d=\"M154 62L228 34\" fill=\"none\" stroke=\"var(--muted)\" stroke-width=\"2.4\"/><text x=\"188\" y=\"36\" font-size=\"17\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--ink)\" stroke=\"var(--surface)\" stroke-width=\"5\" paint-order=\"stroke\" stroke-linejoin=\"round\">3/7</text><path d=\"M154 62L228 88\" fill=\"none\" stroke=\"var(--muted)\" stroke-width=\"2.4\"/><text x=\"186\" y=\"97\" font-size=\"17\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--ink)\" stroke=\"var(--surface)\" stroke-width=\"5\" paint-order=\"stroke\" stroke-linejoin=\"round\">4/7</text><path d=\"M154 168L228 144\" fill=\"none\" stroke=\"var(--muted)\" stroke-width=\"2.4\"/><text x=\"188\" y=\"146\" font-size=\"17\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--ink)\" stroke=\"var(--surface)\" stroke-width=\"5\" paint-order=\"stroke\" stroke-linejoin=\"round\">4/7</text><path d=\"M154 168L228 198\" fill=\"none\" stroke=\"var(--muted)\" stroke-width=\"2.4\"/><text x=\"186\" y=\"206\" font-size=\"17\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--ink)\" stroke=\"var(--surface)\" stroke-width=\"5\" paint-order=\"stroke\" stroke-linejoin=\"round\">3/7</text><circle cx=\"14\" cy=\"115\" r=\"6\" fill=\"var(--muted)\" stroke=\"none\" stroke-width=\"2\"/><text x=\"282\" y=\"31\" font-size=\"16\" font-weight=\"700\" text-anchor=\"start\" fill=\"var(--w-j)\">sewarna</text><text x=\"282\" y=\"50\" font-size=\"16\" font-weight=\"700\" text-anchor=\"start\" fill=\"var(--ink)\">12/56</text><text x=\"282\" y=\"87\" font-size=\"16\" font-weight=\"700\" text-anchor=\"start\" fill=\"var(--w-d)\">berbeda</text><text x=\"282\" y=\"106\" font-size=\"16\" font-weight=\"700\" text-anchor=\"start\" fill=\"var(--ink)\">16/56</text><text x=\"282\" y=\"143\" font-size=\"16\" font-weight=\"700\" text-anchor=\"start\" fill=\"var(--w-d)\">berbeda</text><text x=\"282\" y=\"162\" font-size=\"16\" font-weight=\"700\" text-anchor=\"start\" fill=\"var(--ink)\">16/56</text><text x=\"282\" y=\"199\" font-size=\"16\" font-weight=\"700\" text-anchor=\"start\" fill=\"var(--w-j)\">sewarna</text><text x=\"282\" y=\"218\" font-size=\"16\" font-weight=\"700\" text-anchor=\"start\" fill=\"var(--ink)\">12/56</text></svg>",
+          "src": "gambar/pohon-kaus.webp",
+          "ukuran": [
+            720,
+            460
+          ],
+          "caption": "Kalikan peluang di sepanjang cabang, lalu jumlahkan dua cabang yang warnanya berbeda: \\(\\frac{16}{56} + \\frac{16}{56} = \\frac{32}{56} = \\frac{4}{7}\\)."
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Kalikan peluang kedua pengambilan"
+        },
+        {
+          "type": "callout",
+          "variant": "rumus",
+          "title": "Dua pengambilan berurutan",
+          "html": "\\[P(A \\text{ lalu } B) = P(A) \\times P(B \\text{ setelah } A)\\]\n<p>Kalau yang pertama tidak dikembalikan, isinya berkurang satu sebelum pengambilan kedua. Kalau dikembalikan, isinya tetap.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Kunci, kelereng, dan petugas",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Dua kunci yang salah",
+              "question": "<p>Dari 5 kunci yang mirip, 2 cocok dengan pintunya. Dua kunci dicoba bergantian. Berapa peluang keduanya tidak cocok?</p>",
+              "steps": [
+                "<p>Kunci pertama tidak cocok: \\(\\frac{3}{5}\\).</p>",
+                "<p>Tersisa 4 kunci, dan 2 di antaranya tidak cocok: \\(\\frac{2}{4}\\).</p>",
+                "<p>Keduanya tidak cocok: \\(\\frac{3}{5} \\times \\frac{2}{4} = \\frac{6}{20} = \\frac{3}{10}\\).</p>"
+              ]
+            },
+            {
+              "judul": "Dikembalikan dulu",
+              "question": "<p>Kantong berisi 2 kelereng biru dan 8 hijau. Satu kelereng diambil, dikembalikan, lalu satu diambil lagi. Berapa peluang keduanya biru?</p>",
+              "steps": [
+                "<p>Pengambilan pertama biru: \\(\\frac{2}{10} = {}\\) [[0,2]].</p>",
+                "<p>Isinya kembali 10, jadi pengambilan kedua biru juga [[0,2]].</p>",
+                "<p>Keduanya biru: \\(0{,}2 \\times 0{,}2 = {}\\) [[0,04]].</p>"
+              ]
+            },
+            {
+              "judul": "Giliranmu",
+              "question": "<p>Dari 3 siswa laki-laki dan 3 siswa perempuan, dua petugas diundi satu per satu. Berapa peluang keduanya perempuan? Tulis dalam desimal.</p>",
+              "jawab": "0,2",
+              "keliru": [
+                {
+                  "jawab": "0,25",
+                  "html": "Siswa yang sudah terpilih tidak diundi lagi."
+                }
+              ],
+              "bahas": "Yang pertama perempuan \\(\\frac{3}{6}\\). Tersisa 2 perempuan dari 5 siswa, \\(\\frac{2}{5}\\). Hasil kalinya \\(\\frac{3}{6} \\times \\frac{2}{5} = \\frac{6}{30} = 0{,}2\\)."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Sisa dan urutan"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Sisanya lupa dikurangi",
+              "salah": "2 dari 5 permen merah, jadi peluang dua kali merah \\(\\frac{2}{5} \\times \\frac{2}{5}\\)",
+              "benar": "2 dari 5 permen merah, jadi peluang dua kali merah \\(\\frac{2}{5} \\times \\frac{1}{4}\\)",
+              "html": "<p>Setelah satu permen merah dimakan, tinggal 1 merah dari 4 permen.</p>"
+            },
+            {
+              "judul": "Satu urutan terlewat",
+              "salah": "Satu merah dan satu kuning hanya berarti merah lalu kuning",
+              "benar": "Satu merah dan satu kuning berarti merah lalu kuning, atau kuning lalu merah",
+              "html": "<p>Kalau urutannya tidak ditentukan, kedua cabang itu dijumlahkan.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Dua kartu diambil satu per satu dari kartu bernomor 1 sampai 6, tanpa dikembalikan. Kalau urutannya diperhatikan, banyak hasil yang mungkin adalah&nbsp;…</p>",
+          "options": {
+            "A": "30",
+            "B": "36",
+            "C": "12",
+            "D": "15"
+          },
+          "answer": "A",
+          "hint": "Kartu kedua diambil dari 5 kartu yang tersisa.",
+          "explanation": "\\(6 \\times 5 = 30\\) hasil. Kalau kartu pertama dikembalikan, barulah hasilnya \\(6 \\times 6 = 36\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Kantong berisi 1 kelereng merah dan 4 putih. Dua kelereng diambil tanpa dikembalikan. Peluang kelereng merahnya ikut terambil adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(\\frac{1}{5}\\)",
+            "B": "\\(\\frac{1}{4}\\)",
+            "C": "\\(\\frac{9}{20}\\)",
+            "D": "\\(\\frac{2}{5}\\)"
+          },
+          "answer": "D",
+          "hint": "Kelereng merah bisa terambil lebih dulu atau belakangan.",
+          "explanation": "Merah lebih dulu \\(\\frac{1}{5}\\). Putih lalu merah \\(\\frac{4}{5} \\times \\frac{1}{4} = \\frac{1}{5}\\). Jumlahnya \\(\\frac{1}{5} + \\frac{1}{5} = \\frac{2}{5}\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Dari 10 baterai, 2 sudah habis. Dua baterai diambil sekaligus. Peluang keduanya masih bagus adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(\\frac{4}{5}\\)",
+            "B": "\\(\\frac{16}{25}\\)",
+            "C": "\\(\\frac{28}{45}\\)",
+            "D": "\\(\\frac{1}{45}\\)"
+          },
+          "answer": "C",
+          "hint": "Mengambil sekaligus sama dengan mengambil satu per satu tanpa dikembalikan.",
+          "explanation": "Yang pertama bagus \\(\\frac{8}{10}\\), yang kedua bagus \\(\\frac{7}{9}\\). Hasil kalinya \\(\\frac{8}{10} \\times \\frac{7}{9} = \\frac{56}{90} = \\frac{28}{45}\\)."
         }
       ]
     },
     {
       "id": "peluang-empiris-hukum-bilangan-besar",
-      "title": "Peluang Empiris (Frekuensi Relatif) dan Hukum Bilangan Besar",
+      "title": "Peluang dari Percobaan",
       "kind": "simulasi",
-      "duration": "3 menit",
+      "duration": "11 menit",
+      "ringkas": "Gelas kertas bisa mendarat tegak, terbalik, atau rebah. Apakah peluangnya masing-masing sepertiga?",
+      "pola": "matematika",
+      "sampul": "gambar/gelas-kertas.webp",
+      "skrip": "sampel",
+      "lama": [
+        "miskonsepsi-peluang"
+      ],
+      "soal": [
+        [
+          13
+        ]
+      ],
       "blocks": [
         {
-          "type": "text",
-          "html": "<p>Peluang teoretis dihitung dari ruang sampel. <b>Peluang empiris</b> dihitung dari hasil percobaan yang benar-benar dilakukan:</p>\\[P_{\\text{empiris}}(A) = \\frac{\\text{banyak kejadian A muncul}}{\\text{banyak percobaan}}\\]<p>Peluang empiris juga disebut <b>frekuensi relatif</b>. Peluang empiris dipakai ketika ruang sampelnya sulit ditentukan, misalnya peluang paku payung jatuh dengan ujung ke atas.</p>"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Gelas kertas yang dilempar"
+        },
+        {
+          "type": "image",
+          "src": "gambar/gelas-kertas.webp",
+          "alt": "Gelas kertas melayang di atas meja. Di meja ada gelas yang tegak, terbalik, dan rebah",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
         },
         {
           "type": "text",
-          "html": "<table><tr><th>Konsep</th><th>Inti</th></tr><tr><td>Ruang sampel</td><td>Semua hasil yang mungkin. Dua koin: 4, dua dadu: 36.</td></tr><tr><td>Peluang teoretis</td><td>P(A) = n(A)/n(S), 0 ≤ P ≤ 1.</td></tr><tr><td>Komplemen</td><td>P(bukan A) = 1 − P(A).</td></tr><tr><td>Peluang empiris</td><td>banyak kejadian : banyak percobaan.</td></tr><tr><td>Frekuensi harapan</td><td>F<sub>h</sub> = P(A) × n.</td></tr><tr><td>Sampel</td><td>Sebagian populasi; sampel acak mengurangi bias.</td></tr></table>"
+          "html": "<p>Gelas ini bisa mendarat dalam tiga posisi.</p>"
+        },
+        {
+          "type": "tebak",
+          "id": "gelas",
+          "question": "<p>Peluang gelasnya mendarat tegak adalah&nbsp;…</p>",
+          "options": [
+            "\\(\\frac{1}{3}\\), karena posisinya ada tiga",
+            "\\(\\frac{1}{2}\\), karena pilihannya tegak atau tidak",
+            "belum bisa dihitung, harus dicoba dulu"
+          ],
+          "benar": 2,
+          "terbukti": "Ketiga posisinya tidak sama mungkin, jadi rumus \\(\\frac{n(A)}{n(S)}\\) tidak berlaku. Peluangnya ditaksir dari banyak lemparan.",
+          "meleset": "Rumus \\(\\frac{n(A)}{n(S)}\\) hanya berlaku kalau semua hasilnya sama mungkin. Gelas kertas lebih sering rebah, jadi peluangnya ditaksir dari banyak lemparan."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Sepuluh lemparan, lalu ribuan"
+        },
+        {
+          "type": "alat",
+          "nama": "lempar",
+          "title": "Lempar dan catat",
+          "caption": "<p>Kemungkinan gelas di alat ini hanya angka contoh.</p>",
+          "misi": [
+            {
+              "k": "gelas",
+              "t": "Lempar gelasnya sampai 200 kali"
+            },
+            {
+              "k": "meleset",
+              "t": "Lempar koin tepat 10 kali sampai hasilnya bukan 5 banding 5"
+            },
+            {
+              "k": "dekat",
+              "t": "Lempar koin lebih dari 2.000 kali. Ke mana garisnya menuju?"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Satu lemparan makin kecil pengaruhnya"
+        },
+        {
+          "type": "text",
+          "html": "<p>Dari 1 angka dalam 2 lemparan menjadi 2 dalam 3, nilainya melompat dari 0,5 ke 0,67. Setelah 1.000 lemparan, satu lemparan lagi hanya menggesernya kurang dari 0,001.</p>"
+        },
+        {
+          "type": "cerita",
+          "panel": [
+            {
+              "judul": "Abad ke-18 · Prancis",
+              "src": "gambar/cerita-anak-koin.webp",
+              "alt": "Ilustrasi seorang anak melempar koin sementara seorang ilmuwan mencatat hasilnya",
+              "ukuran": [
+                600,
+                400
+              ],
+              "html": "<p>Buffon menyuruh seorang anak melempar koin 4.040 kali. Kepala muncul 2.048 kali, frekuensi relatifnya 0,507.</p>"
+            },
+            {
+              "judul": "1940 · Kamp tahanan di Denmark",
+              "src": "gambar/cerita-kamp.webp",
+              "alt": "Ilustrasi dua tahanan di barak, yang satu melempar koin dan yang lain mencatat",
+              "ukuran": [
+                600,
+                400
+              ],
+              "html": "<p>Untuk mengisi waktu selama ditahan, Kerrich melempar koin 10.000 kali. Kepala muncul 5.067 kali: 0,507.</p>"
+            },
+            {
+              "judul": "2023 · Universitas Amsterdam",
+              "src": "gambar/cerita-penelitian.webp",
+              "alt": "Ilustrasi beberapa peneliti melempar koin dan merekam hasilnya",
+              "ukuran": [
+                600,
+                400
+              ],
+              "html": "<p>Sebanyak 48 orang melempar koin 350.757 kali. Kepala muncul 175.421 kali: 0,500.</p>"
+            }
+          ],
+          "sumber": "Sumber: <a href=\"https://gtfp.cs.rhul.ac.uk/pulskamp/Buffon/buffon.html\">catatan Buffon</a>, <a href=\"https://en.wikipedia.org/wiki/John_Edmund_Kerrich\">Kerrich di Wikipedia</a>, dan <a href=\"https://arxiv.org/html/2310.04153v4\">penelitian 2023</a>. Banyak lemparan Buffon dijumlahkan dari tabelnya. Gelas yang lebih sering rebah: <a href=\"https://blogs.acu.edu/cornerstonef13/2013/09/06/cup-drop-results\">catatan percobaan</a>."
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Dihitung dari catatan"
         },
         {
           "type": "callout",
-          "variant": "info",
-          "title": "Semakin banyak, semakin dekat",
-          "html": "<p>Jika percobaan diulang sangat banyak, peluang empiris cenderung mendekati peluang teoretis. Namun pada percobaan yang sedikit, hasilnya bisa sangat berbeda: melempar koin 10 kali bisa saja menghasilkan 7 angka.</p>"
+          "variant": "rumus",
+          "title": "Frekuensi relatif",
+          "html": "\\[\\text{frekuensi relatif } A = \\frac{\\text{banyak } A \\text{ terjadi}}{\\text{banyak percobaan}}\\]\n<p>Nama lainnya <b>peluang empiris</b>. Makin banyak percobaannya, nilainya makin mendekati peluang teoretis. Sifat ini disebut <b>hukum bilangan besar</b>.</p>"
         },
         {
-          "type": "sim",
-          "src": "sim/percobaan.html",
-          "title": "Percobaan peluang",
-          "height": 470,
-          "caption": "Lakukan sedikit percobaan, lalu ribuan percobaan. Bandingkan batang (empiris) dengan garis putus-putus (teoretis). Untuk dua dadu, mengapa jumlah 7 paling sering muncul?"
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Tutup botol, dadu, dan koin",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Tutup botol",
+              "question": "<p>Tutup botol dilempar 250 kali dan mendarat terbuka ke atas 110 kali. Taksir peluangnya.</p>",
+              "steps": [
+                "<p>Frekuensi relatifnya \\(\\frac{110}{250} = 0{,}44\\).</p>",
+                "<p>Kedua sisi tutup botol berbeda bentuk, jadi 0,44 dipakai sebagai taksiran peluangnya.</p>"
+              ]
+            },
+            {
+              "judul": "Dibandingkan dengan teorinya",
+              "question": "<p>Sebuah dadu dilempar 150 kali dan mata 5 muncul 30 kali. Berapa selisih peluang empiris dan peluang teoretisnya?</p>",
+              "steps": [
+                "<p>Peluang empirisnya \\(\\frac{30}{150} = {}\\) [[0,2]].</p>",
+                "<p>Peluang teoretisnya \\(\\frac{1}{6} \\approx 0{,}167\\).</p>",
+                "<p>Selisihnya kira-kira [[0,033]].</p>"
+              ]
+            },
+            {
+              "judul": "Giliranmu",
+              "question": "<p>Setelah 20 lemparan koin, frekuensi relatif angka 0,6. Lima lemparan berikutnya gambar semua. Berapa frekuensi relatif angka sekarang?</p>",
+              "jawab": "0,48",
+              "keliru": [
+                {
+                  "jawab": "0,6",
+                  "html": "Banyak lemparannya bertambah menjadi 25."
+                },
+                {
+                  "jawab": "12",
+                  "html": "Itu banyak angka yang muncul. Bagi dengan 25."
+                }
+              ],
+              "bahas": "Angka muncul \\(0{,}6 \\times 20 = 12\\) kali. Setelah 25 lemparan, nilainya \\(\\frac{12}{25} = 0{,}48\\)."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Koin tidak punya ingatan"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Menunggu giliran",
+              "salah": "Sudah lima kali angka, jadi berikutnya giliran gambar",
+              "benar": "Peluang gambar pada lemparan berikutnya tetap \\(\\frac{1}{2}\\)",
+              "html": "<p>Koin tidak mengingat hasil sebelumnya.</p>"
+            },
+            {
+              "judul": "Percobaan sedikit langsung dipercaya",
+              "salah": "7 angka dari 10 lemparan, jadi koinnya pasti tidak seimbang",
+              "benar": "10 lemparan belum cukup untuk menyimpulkan",
+              "html": "<p>Koin yang seimbang pun memberi 7 angka atau lebih pada kira-kira 17 dari 100 percobaan seperti ini.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Tiga kelompok melempar tutup botol yang sama. Tutupnya terbuka ke atas 8 kali dari 10, 52 kali dari 100, dan 455 kali dari 1.000 lemparan. Taksiran peluang yang paling bisa dipercaya adalah&nbsp;…</p>",
+          "options": {
+            "A": "0,8",
+            "B": "0,52",
+            "C": "0,455",
+            "D": "0,59, rata-rata ketiganya"
+          },
+          "answer": "C",
+          "hint": "Perhatikan banyak lemparannya.",
+          "explanation": "Makin banyak lemparannya, makin kecil pengaruh kebetulan. Taksiran dari 1.000 lemparan adalah \\(\\frac{455}{1.000} = 0{,}455\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Setelah 80 percobaan, frekuensi relatif sebuah kejadian 0,35. Kejadian itu sudah terjadi&nbsp;…</p>",
+          "options": {
+            "A": "28 kali",
+            "B": "35 kali",
+            "C": "45 kali",
+            "D": "52 kali"
+          },
+          "answer": "A",
+          "hint": "Frekuensi relatif adalah bagian dari semua percobaan.",
+          "explanation": "\\(0{,}35 \\times 80 = 28\\) kali."
+        },
+        {
+          "type": "check",
+          "question": "<p>Dadu yang seimbang dilempar empat kali dan selalu keluar mata 6. Peluang keluar mata 6 pada lemparan kelima&nbsp;…</p>",
+          "options": {
+            "A": "0",
+            "B": "kurang dari \\(\\frac{1}{6}\\)",
+            "C": "lebih dari \\(\\frac{1}{6}\\)",
+            "D": "tetap \\(\\frac{1}{6}\\)"
+          },
+          "answer": "D",
+          "hint": "Apakah dadu mengingat empat lemparan sebelumnya?",
+          "explanation": "Hasil setiap lemparan tidak bergantung pada lemparan sebelumnya, jadi peluangnya tetap \\(\\frac{1}{6}\\)."
         }
       ]
     },
     {
       "id": "frekuensi-harapan-kejadian",
-      "title": "Frekuensi Harapan: Fh(A) = n · P(A)",
-      "kind": "latihan",
-      "duration": "2 menit",
+      "title": "Frekuensi Harapan",
+      "kind": "simulasi",
+      "duration": "11 menit",
+      "ringkas": "Stan bazar menunggu 160 pengunjung. Cukupkah 20 boneka untuk hadiahnya?",
+      "pola": "matematika",
+      "sampul": "gambar/stan-bazar.webp",
+      "skrip": "sampel",
+      "soal": [
+        [
+          12,
+          20
+        ]
+      ],
       "blocks": [
         {
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Dua puluh boneka untuk sehari"
+        },
+        {
+          "type": "image",
+          "src": "gambar/stan-bazar.webp",
+          "alt": "Stan bazar dengan roda putar delapan bagian yang satu bagiannya berbintang, dan rak berisi 20 boneka beruang",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p>Kedelapan bagian roda ini sama besar. Hari ini 160 pengunjung memutarnya, masing-masing satu kali. Yang berhenti di bintang mendapat boneka.</p>"
+        },
+        {
+          "type": "tebak",
+          "id": "stok",
+          "question": "<p>Panitia menyiapkan 20 boneka. Cukupkah?</p>",
+          "options": [
+            "Pasti cukup",
+            "Mungkin cukup, mungkin kurang",
+            "Pasti kurang"
+          ],
+          "benar": 1,
+          "terbukti": "\\(\\frac{1}{8} \\times 160 = 20\\) hanya perkiraan. Kalau hari seperti ini diulang 100 kali, kira-kira 44 harinya punya lebih dari 20 pemenang.",
+          "meleset": "\\(\\frac{1}{8} \\times 160 = 20\\) hanya perkiraan, dan banyak pemenangnya naik turun. Kalau hari seperti ini diulang 100 kali, kira-kira 44 harinya punya lebih dari 20 pemenang."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Seratus hari di stan yang sama"
+        },
+        {
+          "type": "alat",
+          "nama": "bazar",
+          "title": "Atur stoknya",
+          "caption": "<p>Batang merah menandai hari yang bonekanya kurang.</p>",
+          "misi": [
+            {
+              "k": "seratus",
+              "t": "Jalankan 100 hari dengan stok sama dengan harapannya"
+            },
+            {
+              "k": "aman",
+              "t": "Cari stok yang kurang paling banyak pada 5 dari 100 hari. Stoknya boleh sampai 10 boneka di atas harapannya"
+            },
+            {
+              "k": "tigapuluh",
+              "t": "Ubah roda atau pengunjungnya supaya harapannya 30"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Satu dari setiap delapan"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 172\" role=\"img\" aria-label=\"160 putaran dikelompokkan menjadi 20 kotak berisi delapan. Rata-rata ada satu pemenang, bertanda bintang, di setiap kotak\"><rect x=\"5\" y=\"4\" width=\"67\" height=\"38\" rx=\"7\" fill=\"var(--surface-2)\" stroke=\"var(--line-2)\" stroke-width=\"1.2\"/><circle cx=\"16\" cy=\"15\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><circle cx=\"31\" cy=\"15\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><circle cx=\"46\" cy=\"15\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><circle cx=\"61\" cy=\"15\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><path d=\"M16.0 23.0L18.1 28.2L23.6 28.5L19.3 32.1L20.7 37.5L16.0 34.5L11.3 37.5L12.7 32.1L8.4 28.5L13.9 28.2Z\" fill=\"var(--w-j)\"/><circle cx=\"31\" cy=\"31\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><circle cx=\"46\" cy=\"31\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><circle cx=\"61\" cy=\"31\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><rect x=\"75.6\" y=\"4\" width=\"67\" height=\"38\" rx=\"7\" fill=\"var(--surface-2)\" stroke=\"var(--line-2)\" stroke-width=\"1.2\"/><circle cx=\"86.6\" cy=\"15\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><circle cx=\"101.6\" cy=\"15\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><circle cx=\"116.6\" cy=\"15\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><circle cx=\"131.6\" cy=\"15\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><circle cx=\"86.6\" cy=\"31\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><path d=\"M101.6 23.0L103.7 28.2L109.2 28.5L104.9 32.1L106.3 37.5L101.6 34.5L96.9 37.5L98.3 32.1L94.0 28.5L99.5 28.2Z\" fill=\"var(--w-j)\"/><circle cx=\"116.6\" cy=\"31\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><circle cx=\"131.6\" cy=\"31\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><rect x=\"146.2\" y=\"4\" width=\"67\" height=\"38\" rx=\"7\" fill=\"var(--surface-2)\" stroke=\"var(--line-2)\" stroke-width=\"1.2\"/><path d=\"M157.2 7.0L159.3 12.2L164.8 12.5L160.5 16.1L161.9 21.5L157.2 18.5L152.5 21.5L153.9 16.1L149.6 12.5L155.1 12.2Z\" fill=\"var(--w-j)\"/><circle cx=\"172.2\" cy=\"15\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><circle cx=\"187.2\" cy=\"15\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><circle cx=\"202.2\" cy=\"15\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><circle cx=\"157.2\" cy=\"31\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><circle cx=\"172.2\" cy=\"31\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><circle cx=\"187.2\" cy=\"31\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><circle cx=\"202.2\" cy=\"31\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><rect x=\"216.8\" y=\"4\" width=\"67\" height=\"38\" rx=\"7\" fill=\"var(--surface-2)\" stroke=\"var(--line-2)\" stroke-width=\"1.2\"/><circle cx=\"227.8\" cy=\"15\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><circle cx=\"242.8\" cy=\"15\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><circle cx=\"257.8\" cy=\"15\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><circle cx=\"272.8\" cy=\"15\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><circle cx=\"227.8\" cy=\"31\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><circle cx=\"242.8\" cy=\"31\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><circle cx=\"257.8\" cy=\"31\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><path d=\"M272.8 23.0L274.9 28.2L280.4 28.5L276.1 32.1L277.5 37.5L272.8 34.5L268.1 37.5L269.5 32.1L265.2 28.5L270.7 28.2Z\" fill=\"var(--w-j)\"/><rect x=\"287.4\" y=\"4\" width=\"67\" height=\"38\" rx=\"7\" fill=\"var(--surface-2)\" stroke=\"var(--line-2)\" stroke-width=\"1.2\"/><circle cx=\"298.4\" cy=\"15\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><circle cx=\"313.4\" cy=\"15\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><circle cx=\"328.4\" cy=\"15\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><path d=\"M343.4 7.0L345.5 12.2L351.0 12.5L346.7 16.1L348.1 21.5L343.4 18.5L338.7 21.5L340.1 16.1L335.8 12.5L341.3 12.2Z\" fill=\"var(--w-j)\"/><circle cx=\"298.4\" cy=\"31\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><circle cx=\"313.4\" cy=\"31\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><circle cx=\"328.4\" cy=\"31\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><circle cx=\"343.4\" cy=\"31\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><rect x=\"5\" y=\"46\" width=\"67\" height=\"38\" rx=\"7\" fill=\"var(--surface-2)\" stroke=\"var(--line-2)\" stroke-width=\"1.2\"/><path d=\"M16.0 49.0L18.1 54.2L23.6 54.5L19.3 58.1L20.7 63.5L16.0 60.5L11.3 63.5L12.7 58.1L8.4 54.5L13.9 54.2Z\" fill=\"var(--w-j)\"/><circle cx=\"31\" cy=\"57\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><circle cx=\"46\" cy=\"57\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><circle cx=\"61\" cy=\"57\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><circle cx=\"16\" cy=\"73\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><circle cx=\"31\" cy=\"73\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><circle cx=\"46\" cy=\"73\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><circle cx=\"61\" cy=\"73\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><rect x=\"75.6\" y=\"46\" width=\"67\" height=\"38\" rx=\"7\" fill=\"var(--surface-2)\" stroke=\"var(--line-2)\" stroke-width=\"1.2\"/><circle cx=\"86.6\" cy=\"57\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><circle cx=\"101.6\" cy=\"57\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><path d=\"M116.6 49.0L118.7 54.2L124.2 54.5L119.9 58.1L121.3 63.5L116.6 60.5L111.9 63.5L113.3 58.1L109.0 54.5L114.5 54.2Z\" fill=\"var(--w-j)\"/><circle cx=\"131.6\" cy=\"57\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><circle cx=\"86.6\" cy=\"73\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><circle cx=\"101.6\" cy=\"73\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><circle cx=\"116.6\" cy=\"73\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><circle cx=\"131.6\" cy=\"73\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><rect x=\"146.2\" y=\"46\" width=\"67\" height=\"38\" rx=\"7\" fill=\"var(--surface-2)\" stroke=\"var(--line-2)\" stroke-width=\"1.2\"/><circle cx=\"157.2\" cy=\"57\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><path d=\"M172.2 49.0L174.3 54.2L179.8 54.5L175.5 58.1L176.9 63.5L172.2 60.5L167.5 63.5L168.9 58.1L164.6 54.5L170.1 54.2Z\" fill=\"var(--w-j)\"/><circle cx=\"187.2\" cy=\"57\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><circle cx=\"202.2\" cy=\"57\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><circle cx=\"157.2\" cy=\"73\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><circle cx=\"172.2\" cy=\"73\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><circle cx=\"187.2\" cy=\"73\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><circle cx=\"202.2\" cy=\"73\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><rect x=\"216.8\" y=\"46\" width=\"67\" height=\"38\" rx=\"7\" fill=\"var(--surface-2)\" stroke=\"var(--line-2)\" stroke-width=\"1.2\"/><circle cx=\"227.8\" cy=\"57\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><circle cx=\"242.8\" cy=\"57\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><circle cx=\"257.8\" cy=\"57\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><circle cx=\"272.8\" cy=\"57\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><circle cx=\"227.8\" cy=\"73\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><path d=\"M242.8 65.0L244.9 70.2L250.4 70.5L246.1 74.1L247.5 79.5L242.8 76.5L238.1 79.5L239.5 74.1L235.2 70.5L240.7 70.2Z\" fill=\"var(--w-j)\"/><circle cx=\"257.8\" cy=\"73\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><circle cx=\"272.8\" cy=\"73\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><rect x=\"287.4\" y=\"46\" width=\"67\" height=\"38\" rx=\"7\" fill=\"var(--surface-2)\" stroke=\"var(--line-2)\" stroke-width=\"1.2\"/><circle cx=\"298.4\" cy=\"57\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><circle cx=\"313.4\" cy=\"57\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><circle cx=\"328.4\" cy=\"57\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><circle cx=\"343.4\" cy=\"57\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><circle cx=\"298.4\" cy=\"73\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><circle cx=\"313.4\" cy=\"73\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><circle cx=\"328.4\" cy=\"73\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><path d=\"M343.4 65.0L345.5 70.2L351.0 70.5L346.7 74.1L348.1 79.5L343.4 76.5L338.7 79.5L340.1 74.1L335.8 70.5L341.3 70.2Z\" fill=\"var(--w-j)\"/><rect x=\"5\" y=\"88\" width=\"67\" height=\"38\" rx=\"7\" fill=\"var(--surface-2)\" stroke=\"var(--line-2)\" stroke-width=\"1.2\"/><circle cx=\"16\" cy=\"99\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><circle cx=\"31\" cy=\"99\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><circle cx=\"46\" cy=\"99\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><path d=\"M61.0 91.0L63.1 96.2L68.6 96.5L64.3 100.1L65.7 105.5L61.0 102.5L56.3 105.5L57.7 100.1L53.4 96.5L58.9 96.2Z\" fill=\"var(--w-j)\"/><circle cx=\"16\" cy=\"115\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><circle cx=\"31\" cy=\"115\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><circle cx=\"46\" cy=\"115\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><circle cx=\"61\" cy=\"115\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><rect x=\"75.6\" y=\"88\" width=\"67\" height=\"38\" rx=\"7\" fill=\"var(--surface-2)\" stroke=\"var(--line-2)\" stroke-width=\"1.2\"/><circle cx=\"86.6\" cy=\"99\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><circle cx=\"101.6\" cy=\"99\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><circle cx=\"116.6\" cy=\"99\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><circle cx=\"131.6\" cy=\"99\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><circle cx=\"86.6\" cy=\"115\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><circle cx=\"101.6\" cy=\"115\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><path d=\"M116.6 107.0L118.7 112.2L124.2 112.5L119.9 116.1L121.3 121.5L116.6 118.5L111.9 121.5L113.3 116.1L109.0 112.5L114.5 112.2Z\" fill=\"var(--w-j)\"/><circle cx=\"131.6\" cy=\"115\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><rect x=\"146.2\" y=\"88\" width=\"67\" height=\"38\" rx=\"7\" fill=\"var(--surface-2)\" stroke=\"var(--line-2)\" stroke-width=\"1.2\"/><circle cx=\"157.2\" cy=\"99\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><path d=\"M172.2 91.0L174.3 96.2L179.8 96.5L175.5 100.1L176.9 105.5L172.2 102.5L167.5 105.5L168.9 100.1L164.6 96.5L170.1 96.2Z\" fill=\"var(--w-j)\"/><circle cx=\"187.2\" cy=\"99\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><circle cx=\"202.2\" cy=\"99\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><circle cx=\"157.2\" cy=\"115\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><circle cx=\"172.2\" cy=\"115\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><circle cx=\"187.2\" cy=\"115\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><circle cx=\"202.2\" cy=\"115\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><rect x=\"216.8\" y=\"88\" width=\"67\" height=\"38\" rx=\"7\" fill=\"var(--surface-2)\" stroke=\"var(--line-2)\" stroke-width=\"1.2\"/><circle cx=\"227.8\" cy=\"99\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><circle cx=\"242.8\" cy=\"99\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><circle cx=\"257.8\" cy=\"99\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><path d=\"M272.8 91.0L274.9 96.2L280.4 96.5L276.1 100.1L277.5 105.5L272.8 102.5L268.1 105.5L269.5 100.1L265.2 96.5L270.7 96.2Z\" fill=\"var(--w-j)\"/><circle cx=\"227.8\" cy=\"115\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><circle cx=\"242.8\" cy=\"115\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><circle cx=\"257.8\" cy=\"115\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><circle cx=\"272.8\" cy=\"115\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><rect x=\"287.4\" y=\"88\" width=\"67\" height=\"38\" rx=\"7\" fill=\"var(--surface-2)\" stroke=\"var(--line-2)\" stroke-width=\"1.2\"/><path d=\"M298.4 91.0L300.5 96.2L306.0 96.5L301.7 100.1L303.1 105.5L298.4 102.5L293.7 105.5L295.1 100.1L290.8 96.5L296.3 96.2Z\" fill=\"var(--w-j)\"/><circle cx=\"313.4\" cy=\"99\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><circle cx=\"328.4\" cy=\"99\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><circle cx=\"343.4\" cy=\"99\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><circle cx=\"298.4\" cy=\"115\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><circle cx=\"313.4\" cy=\"115\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><circle cx=\"328.4\" cy=\"115\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><circle cx=\"343.4\" cy=\"115\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><rect x=\"5\" y=\"130\" width=\"67\" height=\"38\" rx=\"7\" fill=\"var(--surface-2)\" stroke=\"var(--line-2)\" stroke-width=\"1.2\"/><circle cx=\"16\" cy=\"141\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><circle cx=\"31\" cy=\"141\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><circle cx=\"46\" cy=\"141\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><path d=\"M61.0 133.0L63.1 138.2L68.6 138.5L64.3 142.1L65.7 147.5L61.0 144.5L56.3 147.5L57.7 142.1L53.4 138.5L58.9 138.2Z\" fill=\"var(--w-j)\"/><circle cx=\"16\" cy=\"157\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><circle cx=\"31\" cy=\"157\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><circle cx=\"46\" cy=\"157\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><circle cx=\"61\" cy=\"157\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><rect x=\"75.6\" y=\"130\" width=\"67\" height=\"38\" rx=\"7\" fill=\"var(--surface-2)\" stroke=\"var(--line-2)\" stroke-width=\"1.2\"/><circle cx=\"86.6\" cy=\"141\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><circle cx=\"101.6\" cy=\"141\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><circle cx=\"116.6\" cy=\"141\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><circle cx=\"131.6\" cy=\"141\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><circle cx=\"86.6\" cy=\"157\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><circle cx=\"101.6\" cy=\"157\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><path d=\"M116.6 149.0L118.7 154.2L124.2 154.5L119.9 158.1L121.3 163.5L116.6 160.5L111.9 163.5L113.3 158.1L109.0 154.5L114.5 154.2Z\" fill=\"var(--w-j)\"/><circle cx=\"131.6\" cy=\"157\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><rect x=\"146.2\" y=\"130\" width=\"67\" height=\"38\" rx=\"7\" fill=\"var(--surface-2)\" stroke=\"var(--line-2)\" stroke-width=\"1.2\"/><circle cx=\"157.2\" cy=\"141\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><circle cx=\"172.2\" cy=\"141\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><circle cx=\"187.2\" cy=\"141\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><circle cx=\"202.2\" cy=\"141\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><path d=\"M157.2 149.0L159.3 154.2L164.8 154.5L160.5 158.1L161.9 163.5L157.2 160.5L152.5 163.5L153.9 158.1L149.6 154.5L155.1 154.2Z\" fill=\"var(--w-j)\"/><circle cx=\"172.2\" cy=\"157\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><circle cx=\"187.2\" cy=\"157\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><circle cx=\"202.2\" cy=\"157\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><rect x=\"216.8\" y=\"130\" width=\"67\" height=\"38\" rx=\"7\" fill=\"var(--surface-2)\" stroke=\"var(--line-2)\" stroke-width=\"1.2\"/><circle cx=\"227.8\" cy=\"141\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><circle cx=\"242.8\" cy=\"141\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><path d=\"M257.8 133.0L259.9 138.2L265.4 138.5L261.1 142.1L262.5 147.5L257.8 144.5L253.1 147.5L254.5 142.1L250.2 138.5L255.7 138.2Z\" fill=\"var(--w-j)\"/><circle cx=\"272.8\" cy=\"141\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><circle cx=\"227.8\" cy=\"157\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><circle cx=\"242.8\" cy=\"157\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><circle cx=\"257.8\" cy=\"157\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><circle cx=\"272.8\" cy=\"157\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><rect x=\"287.4\" y=\"130\" width=\"67\" height=\"38\" rx=\"7\" fill=\"var(--surface-2)\" stroke=\"var(--line-2)\" stroke-width=\"1.2\"/><circle cx=\"298.4\" cy=\"141\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><circle cx=\"313.4\" cy=\"141\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><circle cx=\"328.4\" cy=\"141\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><circle cx=\"343.4\" cy=\"141\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><circle cx=\"298.4\" cy=\"157\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><circle cx=\"313.4\" cy=\"157\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/><path d=\"M328.4 149.0L330.5 154.2L336.0 154.5L331.7 158.1L333.1 163.5L328.4 160.5L323.7 163.5L325.1 158.1L320.8 154.5L326.3 154.2Z\" fill=\"var(--w-j)\"/><circle cx=\"343.4\" cy=\"157\" r=\"4.6\" fill=\"var(--w-d)\" fill-opacity=\"0.45\" stroke=\"none\" stroke-width=\"2\"/></svg>",
+          "caption": "Dalam 160 putaran ada 20 kelompok berisi delapan. Rata-rata ada satu pemenang di setiap kelompok, jadi semuanya 20."
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Peluang dikali banyak percobaan"
+        },
+        {
           "type": "callout",
-          "variant": "info",
-          "title": "Konsep Esensial",
-          "html": "<p>Ekspektasi banyaknya kemunculan suatu kejadian dalam n kali percobaan berulang; aplikasi dalam undian, asuransi, dan pengujian kualitas produksi pabrik.</p>"
+          "variant": "rumus",
+          "title": "Frekuensi harapan",
+          "html": "\\[\\text{frekuensi harapan } A = P(A) \\times n\\]\n<p>\\(n\\) adalah banyak percobaan. Hasilnya perkiraan, jadi kenyataannya bisa lebih atau kurang.</p>"
+        },
+        {
+          "type": "text",
+          "html": "<p>Kalau peluang teoretisnya tidak bisa dihitung, pakai peluang empiris.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Dadu, lampu, dan banyak percobaan",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Mata kembar",
+              "question": "<p>Dua dadu dilempar 180 kali. Berapa frekuensi harapan muncul mata kembar?</p>",
+              "steps": [
+                "<p>Mata kembar ada 6 dari 36 hasil: \\(P(A) = \\frac{6}{36} = \\frac{1}{6}\\).</p>",
+                "<p>Frekuensi harapannya \\(\\frac{1}{6} \\times 180 = 30\\) kali.</p>"
+              ]
+            },
+            {
+              "judul": "Lampu yang rusak",
+              "question": "<p>Dari 400 lampu yang diperiksa, 12 rusak. Kira-kira berapa lampu yang rusak dalam kiriman 5.000 lampu?</p>",
+              "steps": [
+                "<p>Peluang empirisnya \\(\\frac{12}{400} = {}\\) [[0,03]].</p>",
+                "<p>Perkiraannya \\(0{,}03 \\times 5.000 = {}\\) [[150]] lampu.</p>"
+              ]
+            },
+            {
+              "judul": "Giliranmu",
+              "question": "<p>Peluang sebuah kejadian 0,45. Berapa kali percobaannya supaya frekuensi harapannya 90?</p>",
+              "jawab": "200",
+              "satuan": "kali",
+              "keliru": [
+                {
+                  "jawab": "40,5",
+                  "html": "Itu \\(0{,}45 \\times 90\\). Yang dicari banyak percobaannya."
+                }
+              ],
+              "bahas": "\\(0{,}45 \\times n = 90\\), jadi \\(n = 90 : 0{,}45 = 200\\)."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Harapan bukan janji"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Dikira pasti terjadi",
+              "salah": "Dadu dilempar 60 kali, jadi mata 2 pasti muncul 10 kali",
+              "benar": "Dadu dilempar 60 kali, jadi mata 2 diperkirakan muncul sekitar 10 kali",
+              "html": "<p>Muncul 7 kali atau 13 kali pun masih wajar.</p>"
+            },
+            {
+              "judul": "Dikira peluang",
+              "salah": "Frekuensi harapannya 10, jadi peluangnya 10",
+              "benar": "Frekuensi harapannya 10 dari 60 lemparan, jadi peluangnya \\(\\frac{10}{60} = \\frac{1}{6}\\)",
+              "html": "<p>Peluang tidak pernah lebih dari 1.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Sebuah dadu dilempar 300 kali. Frekuensi harapan muncul mata dadu kelipatan 3 adalah ....",
+          "question": "<p>Roda dengan 5 bagian sama besar, 2 di antaranya merah, diputar 70 kali. Frekuensi harapan berhenti di merah adalah&nbsp;…</p>",
           "options": {
-            "A": "50 kali",
-            "B": "100 kali",
-            "C": "150 kali",
-            "D": "200 kali"
+            "A": "14 kali",
+            "B": "28 kali",
+            "C": "35 kali",
+            "D": "42 kali"
           },
           "answer": "B",
-          "hint": "Kelipatan 3 pada dadu: 3 dan 6.",
-          "explanation": "P = 2/6 = 1/3. F<sub>h</sub> = 1/3 × 300 = 100 kali."
-        }
-      ]
-    },
-    {
-      "id": "konsep-populasi-dan-sampel",
-      "title": "Statistika Inferensial Dasar: Konsep Populasi vs Sampel",
-      "kind": "simulasi",
-      "duration": "4 menit",
-      "blocks": [
-        {
-          "type": "text",
-          "html": "<p><b>Statistika Inferensial Dasar: Konsep Populasi vs Sampel</b>: Mengapa sensus seluruh populasi seringkali mustahil/mahal, peran sampel yang representatif mencerminkan sifat populasi.</p>"
+          "hint": "Peluang berhenti di merah \\(\\frac{2}{5}\\).",
+          "explanation": "\\(\\frac{2}{5} \\times 70 = 28\\) kali."
         },
         {
-          "type": "callout",
-          "variant": "info",
-          "title": "Konsep Esensial",
-          "html": "<p>Mengapa sensus seluruh populasi seringkali mustahil/mahal, peran sampel yang representatif mencerminkan sifat populasi.</p>"
+          "type": "check",
+          "question": "<p>Koin yang seimbang dilempar 100 kali dan muncul 56 angka. Koin itu dilempar 100 kali lagi. Frekuensi harapan angka pada 100 lemparan yang baru adalah&nbsp;…</p>",
+          "options": {
+            "A": "44 kali",
+            "B": "56 kali",
+            "C": "50 kali",
+            "D": "53 kali"
+          },
+          "answer": "C",
+          "hint": "Apakah lemparan baru harus mengganti kelebihan yang lama?",
+          "explanation": "Lemparan baru tidak bergantung pada lemparan lama. Harapannya tetap \\(\\frac{1}{2} \\times 100 = 50\\) kali."
         },
         {
-          "type": "sim",
-          "src": "sim/sampel.html",
-          "title": "Populasi dan sampel",
-          "height": 480,
-          "caption": "Ambil sampel acak beberapa kali, lalu ambil sampel hanya dari kelas dekat perpustakaan. Bandingkan perkiraannya dengan nilai sebenarnya."
-        },
-        {
-          "type": "example",
-          "title": "Contoh Terpandu: Pemecahan Masalah Statistika Inferensial Dasar: Konse",
-          "question": "<p>Diberikan permasalahan terkait konsep Statistika Inferensial Dasar: Konsep Populasi vs Sampel. Bagaimanakah langkah analisis yang sistematis dan benar untuk memecahkan persoalan ini?</p>",
-          "steps": [
-            "Langkah 1 (Identifikasi Informasi): Tuliskan seluruh besaran atau variabel yang diketahui dari soal dan tetapkan target yang dicari.",
-            "Langkah 2 (Pilih Prinsip / Rumus Kunci): Gunakan persamaan Formula Permutasi, Kombinasi & Peluang Teoretis yang menghubungkan variabel-variabel tersebut.",
-            "Langkah 3 (Substitusi dan Komputasi): Masukkan nilai-nilai numerik ke dalam persamaan dan lakukan perhitungan aljabar secara cermat.",
-            "Langkah 4 (Evaluasi Fisis / Matematis): Verifikasi kebenaran satuan dan pastikan hasil akhir masuk akal secara logika nalar."
-          ],
-          "answer": "Dengan menerapkan prinsip dasar Definisi Konseptual: Permutasi vs Kombinasi & Peluang Suatu Kejadian, solusi diperoleh secara terstruktur dan tepat."
+          "type": "check",
+          "question": "<p>Setiap pembeli jus boleh memutar roda. Peluang mendapat jus gratis \\(\\frac{1}{10}\\), dan harga satu jus Rp5.000. Untuk 200 pembeli, kira-kira nilai jus gratis yang perlu disiapkan adalah&nbsp;…</p>",
+          "options": {
+            "A": "Rp100.000",
+            "B": "Rp50.000",
+            "C": "Rp20.000",
+            "D": "Rp1.000.000"
+          },
+          "answer": "A",
+          "hint": "Hitung dulu banyak pembeli yang diharapkan mendapat jus gratis.",
+          "explanation": "Harapannya \\(\\frac{1}{10} \\times 200 = 20\\) pembeli. Nilainya \\(20 \\times 5.000 = 100.000\\) rupiah."
         }
       ]
     },
     {
       "id": "metode-pemilihan-sampel-dan-bias",
-      "title": "Teknik Pemilihan Sampel Acak (Random Sampling) dan Menghindari Bias",
-      "kind": "artikel",
-      "duration": "2 menit",
+      "title": "Sampel yang Mewakili",
+      "kind": "simulasi",
+      "duration": "12 menit",
+      "ringkas": "Rasa sup sepanci besar bisa diketahui dari satu sendok. Apa syaratnya?",
+      "pola": "matematika",
+      "sampul": "gambar/panci-sop.webp",
+      "skrip": "sampel",
+      "lama": [
+        "konsep-populasi-dan-sampel"
+      ],
+      "soal": [
+        [
+          14,
+          18
+        ]
+      ],
       "blocks": [
         {
-          "type": "text",
-          "html": "<p>Contoh sampel bias: menanyakan olahraga favorit hanya kepada anggota klub sepak bola, atau survei daring yang hanya dijawab orang yang tertarik dengan topiknya. Cara memilih sampel acak antara lain undian nomor, tabel bilangan acak, atau aplikasi pengacak.</p>"
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Satu sendok dari panci besar"
+        },
+        {
+          "type": "image",
+          "src": "gambar/panci-sop.webp",
+          "alt": "Juru masak mencicipi sesendok sup. Di meja ada panci merah yang besar dan panci biru yang kecil",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
         },
         {
           "type": "text",
-          "html": "<p class=\"muted\"><small>Materi bab ini disusun berdasarkan Buku Siswa <i>Matematika untuk SMP/MTs Kelas IX</i> (Kemendikbudristek), Bab 4 Peluang dan Pemilihan Sampel.</small></p>"
+          "html": "<p>Satu sendok cukup untuk mengetahui asinnya sup di panci biru yang kecil.</p>"
+        },
+        {
+          "type": "tebak",
+          "id": "sendok",
+          "question": "<p>Berapa banyak yang perlu dicicipi dari panci merah yang jauh lebih besar?</p>",
+          "options": [
+            "Beberapa mangkuk, karena supnya lebih banyak",
+            "Satu sendok juga, asal supnya diaduk dulu",
+            "Semuanya, supaya pasti"
+          ],
+          "benar": 1,
+          "terbukti": "Setelah diaduk rata, setiap sendok mewakili seluruh panci. Yang menentukan adukannya, bukan besar pancinya.",
+          "meleset": "Setelah diaduk rata, setiap sendok mewakili seluruh panci, sebesar apa pun pancinya. Jadi satu sendok cukup, asal supnya diaduk dulu."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Menaksir tinggi badan satu sekolah"
+        },
+        {
+          "type": "alat",
+          "nama": "sampel",
+          "title": "Ambil sampelnya",
+          "caption": "<p>Sekolah rekaan ini punya 400 siswa, 40 di antaranya anggota klub basket.</p>",
+          "misi": [
+            {
+              "k": "acak",
+              "t": "Ambil 5 sampel acak berisi 30 siswa atau lebih"
+            },
+            {
+              "k": "basket",
+              "t": "Ukur semua 400 siswa, lalu ambil 40 anggota klub basket. Apakah sampel besar menolong?"
+            },
+            {
+              "k": "kecil",
+              "t": "Cari sampel acak berisi 10 siswa atau kurang yang selisihnya lebih dari 3&nbsp;cm"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Jutaan jawaban pun bisa meleset"
         },
         {
           "type": "callout",
-          "variant": "tips",
-          "title": "Strategi Pemecahan Masalah",
-          "html": "<p>Simple random sampling, stratified sampling; contoh bias pemilihan sampel (survei telepon yang mengecualikan kelompok tertentu, self-selection bias).</p>"
+          "variant": "info",
+          "title": "Ramalan tahun 1936",
+          "html": "<p>Majalah <i>Literary Digest</i> mengumpulkan sekitar 2,4 juta jawaban, lalu meramalkan Landon menang di pemilihan presiden Amerika Serikat. Ternyata Roosevelt yang menang dengan sekitar 62% suara. Nama yang disurvei diambil dari daftar telepon dan pemilik mobil, yang waktu itu kebanyakan orang berada. Sumber: <a href=\"https://math.oxford.emory.edu/site/math117/historicalBlunders/\">Emory</a> dan <a href=\"https://about.proquest.com/en/blog/2016/That-Time-the-Literary-Digest-Poll-Got-1936-Election-Wrong/\">ProQuest</a>.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Sebagian untuk semuanya"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 200\" role=\"img\" aria-label=\"Empat puluh delapan siswa sebagai populasi. Delapan siswa yang terundi, letaknya tersebar, diberi bingkai biru sebagai sampel\"><rect x=\"31.5\" y=\"3\" width=\"27\" height=\"47\" rx=\"8\" fill=\"var(--w-d)\" fill-opacity=\"0.16\" stroke=\"var(--w-d)\" stroke-width=\"3\"/><rect x=\"121.5\" y=\"3\" width=\"27\" height=\"47\" rx=\"8\" fill=\"var(--w-d)\" fill-opacity=\"0.16\" stroke=\"var(--w-d)\" stroke-width=\"3\"/><rect x=\"271.5\" y=\"3\" width=\"27\" height=\"47\" rx=\"8\" fill=\"var(--w-d)\" fill-opacity=\"0.16\" stroke=\"var(--w-d)\" stroke-width=\"3\"/><rect x=\"1.5\" y=\"51\" width=\"27\" height=\"47\" rx=\"8\" fill=\"var(--w-d)\" fill-opacity=\"0.16\" stroke=\"var(--w-d)\" stroke-width=\"3\"/><rect x=\"211.5\" y=\"51\" width=\"27\" height=\"47\" rx=\"8\" fill=\"var(--w-d)\" fill-opacity=\"0.16\" stroke=\"var(--w-d)\" stroke-width=\"3\"/><rect x=\"151.5\" y=\"99\" width=\"27\" height=\"47\" rx=\"8\" fill=\"var(--w-d)\" fill-opacity=\"0.16\" stroke=\"var(--w-d)\" stroke-width=\"3\"/><rect x=\"301.5\" y=\"99\" width=\"27\" height=\"47\" rx=\"8\" fill=\"var(--w-d)\" fill-opacity=\"0.16\" stroke=\"var(--w-d)\" stroke-width=\"3\"/><rect x=\"61.5\" y=\"147\" width=\"27\" height=\"47\" rx=\"8\" fill=\"var(--w-d)\" fill-opacity=\"0.16\" stroke=\"var(--w-d)\" stroke-width=\"3\"/></svg>",
+          "src": "gambar/populasi.webp",
+          "ukuran": [
+            720,
+            400
+          ],
+          "caption": "Semua siswa ini populasinya. Delapan yang berbingkai biru terpilih lewat undian, jadi letaknya tersebar."
+        },
+        {
+          "type": "callout",
+          "variant": "definisi",
+          "title": "Populasi dan sampel",
+          "html": "<p><b>Populasi</b>: semua orang atau benda yang ingin diketahui.</p>\n<p><b>Sampel</b>: sebagian populasi yang benar-benar diperiksa.</p>\n<p><b>Sampel acak</b>: dipilih dengan undian, sehingga setiap anggota populasi sama mungkin terpilih.</p>"
+        },
+        {
+          "type": "text",
+          "html": "<p>Sampel yang mirip dengan populasinya disebut <b>representatif</b>. Sampel yang condong ke satu pihak disebut <b>bias</b>.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Kantin, undian, dan tiga angkatan",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Survei di kantin",
+              "question": "<p>Pengelola kantin ingin tahu minuman kesukaan semua siswa. Ia bertanya kepada 50 siswa yang jajan pada hari Senin. Di mana kelemahannya?</p>",
+              "steps": [
+                "<p>Populasinya semua siswa di sekolah itu.</p>",
+                "<p>Sampelnya 50 siswa yang jajan pada hari Senin.</p>",
+                "<p>Siswa yang membawa bekal tidak mungkin terpilih, jadi sampelnya bias.</p>"
+              ]
+            },
+            {
+              "judul": "Peluang terpilih",
+              "question": "<p>Dari 360 siswa, 45 diundi menjadi sampel. Berapa peluang setiap siswa terpilih?</p>",
+              "steps": [
+                "<p>Bagi ukuran sampel dengan ukuran populasi: \\(\\frac{45}{360}\\), yaitu 1 dari [[8]].</p>",
+                "<p>Dalam desimal, peluangnya \\(1 : 8 = {}\\) [[0,125]].</p>"
+              ]
+            },
+            {
+              "judul": "Giliranmu",
+              "question": "<p>Kelas 7 punya 200 siswa, Kelas 8 punya 160, dan Kelas 9 punya 140. Sampel berisi 50 siswa dibagi menurut besar angkatannya. Berapa siswa dari Kelas 8?</p>",
+              "jawab": "16",
+              "satuan": "siswa",
+              "keliru": [
+                {
+                  "jawab": "17",
+                  "html": "Ketiga angkatan tidak sama besar, jadi jangan dibagi tiga."
+                }
+              ],
+              "bahas": "Kelas 8 mengisi \\(\\frac{160}{500} = 0{,}32\\) dari seluruh siswa. Di sampel, bagiannya \\(0{,}32 \\times 50 = 16\\) siswa."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Besar dan acak"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Besar dikira pasti tepat",
+              "salah": "Survei daring diisi 10.000 orang, jadi hasilnya pasti tepat",
+              "benar": "Survei daring hanya menggambarkan orang yang melihat dan mau mengisinya",
+              "html": "<p>Perhatikan dulu cara memilihnya, baru banyaknya.</p>"
+            },
+            {
+              "judul": "Asal tunjuk dikira acak",
+              "salah": "Sepuluh teman yang duduk di dekatku adalah sampel acak",
+              "benar": "Sepuluh nama yang diundi dari daftar semua siswa adalah sampel acak",
+              "html": "<p>Acak berarti diundi, bukan mengambil yang mudah.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
         },
         {
           "type": "check",
-          "question": "Peneliti ingin mengetahui rata-rata waktu belajar siswa SMP di sebuah kota. Cara memilih sampel yang paling baik adalah ....",
+          "question": "<p>Sekolah ingin tahu lama perjalanan siswa dari rumah. Cara memilih sampel yang paling bias adalah&nbsp;…</p>",
           "options": {
-            "A": "mewawancarai siswa yang sedang berada di perpustakaan",
-            "B": "mengundi secara acak siswa dari semua SMP di kota itu",
-            "C": "menyebarkan survei hanya kepada siswa juara kelas",
-            "D": "bertanya kepada siswa satu kelas yang paling dekat"
+            "A": "mengundi 40 nama dari daftar semua siswa",
+            "B": "mengundi 5 nama dari setiap kelas",
+            "C": "mengambil setiap nama ke-10 dari daftar semua siswa",
+            "D": "menanyai 40 siswa yang tiba paling pagi"
+          },
+          "answer": "D",
+          "hint": "Cari cara yang membuat sebagian siswa hampir tidak mungkin terpilih.",
+          "explanation": "Siswa yang tiba paling pagi mungkin rumahnya dekat, jadi mereka tidak mewakili semua siswa. Ketiga cara lain memberi kesempatan kepada siswa dari seluruh sekolah."
+        },
+        {
+          "type": "check",
+          "question": "<p>Pabrik menguji daya tahan lampu dengan menyalakannya sampai mati. Pabrik itu cukup menguji 20 lampu yang diundi, karena&nbsp;…</p>",
+          "options": {
+            "A": "lampu yang sudah diuji tidak bisa dijual lagi",
+            "B": "sampel berisi 20 selalu cukup untuk produk apa pun",
+            "C": "lampu yang terundi pasti lampu terbaik",
+            "D": "populasinya hanya 20 lampu"
+          },
+          "answer": "A",
+          "hint": "Apa yang terjadi pada lampu setelah diuji?",
+          "explanation": "Kalau semuanya diuji, tidak ada lampu yang tersisa untuk dijual. Sampel acak memberi gambaran tanpa menghabiskan populasinya."
+        },
+        {
+          "type": "check",
+          "question": "<p>Penjaga hutan mengukur 80 pohon jati yang diundi untuk menaksir rata-rata tinggi pohon jati di hutannya. Populasinya adalah&nbsp;…</p>",
+          "options": {
+            "A": "80 pohon jati yang diukur",
+            "B": "semua pohon jati di hutan itu",
+            "C": "semua pohon di hutan itu",
+            "D": "semua pohon jati di Indonesia"
           },
           "answer": "B",
-          "hint": "Sampel harus mewakili seluruh populasi.",
-          "explanation": "Undian acak dari semua sekolah memberi setiap siswa peluang terpilih yang sama. Pilihan lain cenderung memilih siswa yang lebih rajin atau hanya dari satu kelompok."
+          "hint": "Populasi adalah semua yang ingin diketahui.",
+          "explanation": "Yang ingin diketahui adalah tinggi pohon jati di hutan itu, jadi itulah populasinya. Kedelapan puluh pohon yang diukur adalah sampelnya."
         }
       ]
     },
     {
       "id": "estimasi-karakteristik-populasi",
-      "title": "Menggunakan Sampel untuk Mengestimasi Karakteristik Populasi",
-      "kind": "artikel",
-      "duration": "2 menit",
+      "title": "Dari Sampel ke Seluruhnya",
+      "kind": "simulasi",
+      "duration": "11 menit",
+      "ringkas": "Air kolamnya keruh. Bagaimana menghitung ikannya tanpa menguras kolam?",
+      "pola": "matematika",
+      "sampul": "gambar/kolam-ikan.webp",
+      "skrip": "sampel",
+      "soal": [
+        [
+          17
+        ]
+      ],
       "blocks": [
         {
-          "type": "callout",
-          "variant": "tips",
-          "title": "Strategi Pemecahan Masalah",
-          "html": "<p>Metode Capture-Recapture untuk memperkirakan populasi satwa liar di hutan, proyeksi hasil survei pemilu.</p>"
-        }
-      ]
-    },
-    {
-      "id": "miskonsepsi-peluang",
-      "title": "Miskonsepsi Peluang: Kesesatan Penjudi (Gambler's Fallacy)",
-      "kind": "artikel",
-      "duration": "2 menit",
-      "blocks": [
+          "type": "bagian",
+          "nama": "Teka-teki",
+          "ikon": "kaca-pembesar",
+          "judul": "Menghitung ikan yang tidak kelihatan"
+        },
         {
-          "type": "text",
-          "html": "<p><b>Miskonsepsi Peluang: Kesesatan Penjudi (Gambler's Fallacy)</b>: Memahami sifat independen lemparan koin acak ('karena sudah muncul gambar 5 kali berturut-turut, lemparan ke-6 pasti angka' adalah mitos).</p>"
+          "type": "image",
+          "src": "gambar/kolam-ikan.webp",
+          "alt": "Petani memegang jaring di tepi kolam. Dua ikan di dekat permukaan bermanik merah",
+          "foto": true,
+          "ukuran": [
+            720,
+            380
+          ]
         },
         {
           "type": "text",
-          "html": "<p>Sebelum pertandingan sepak bola, wasit melempar koin untuk menentukan tim yang memulai. Hasilnya tidak bisa dipastikan, tetapi kita tahu semua kemungkinannya: angka atau gambar. Matematika yang mempelajari kemungkinan seperti ini disebut <b>peluang</b>.</p>"
+          "html": "<p>Petani menangkap 40 ikan, memberinya manik merah, lalu melepasnya. Seminggu kemudian ia menangkap 50 ikan, dan 8 di antaranya bermanik.</p>"
         },
         {
-          "type": "callout",
-          "variant": "awas",
-          "title": "Peringatan & Miskonsepsi Umum",
-          "html": "<p>Memahami sifat independen lemparan koin acak ('karena sudah muncul gambar 5 kali berturut-turut, lemparan ke-6 pasti angka' adalah mitos).</p>"
-        },
-        {
-          "type": "example",
-          "title": "Contoh soal",
-          "question": "<p>Dua koin dilempar 120 kali. Berapa kali diharapkan muncul dua angka?</p>",
-          "steps": [
-            "S = {AA, AG, GA, GG}, P(AA) = 1/4.",
-            "F<sub>h</sub> = 1/4 × 120 = 30 kali."
+          "type": "tebak",
+          "id": "kolam",
+          "question": "<p>Kira-kira berapa ikan di kolam itu?</p>",
+          "options": [
+            "90",
+            "250",
+            "400",
+            "2.000"
           ],
-          "answer": "30 kali"
+          "benar": 1,
+          "terbukti": "Di tangkapan kedua, 8 dari 50 ikan bermanik, yaitu 0,16. Kalau 40 ikan itu juga 0,16 dari isi kolam, isinya \\(40 : 0{,}16 = 250\\) ekor.",
+          "meleset": "Di tangkapan kedua, 8 dari 50 ikan bermanik, yaitu 0,16. Anggap di seluruh kolam bagiannya sama. Jadi 40 ikan itu 0,16 dari isi kolam, dan isinya \\(40 : 0{,}16 = 250\\) ekor."
+        },
+        {
+          "type": "bagian",
+          "nama": "Cari polanya",
+          "ikon": "kompas",
+          "judul": "Tandai, lepas, tangkap lagi"
+        },
+        {
+          "type": "alat",
+          "nama": "kolam",
+          "title": "Hitung tanpa menguras",
+          "caption": "<p>Banyak ikan di setiap kolam baru dirahasiakan.</p>",
+          "misi": [
+            {
+              "k": "duga",
+              "t": "Dapatkan taksiran pertamamu"
+            },
+            {
+              "k": "ulang",
+              "t": "Kumpulkan lima taksiran dari kolam yang sama"
+            },
+            {
+              "k": "dekat",
+              "t": "Kuras kolamnya, dan buktikan rata-rata taksiranmu meleset paling banyak 10%"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Kenapa begitu",
+          "ikon": "belah",
+          "judul": "Bagiannya sama di sampel dan di kolam"
+        },
+        {
+          "type": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 150\" role=\"img\" aria-label=\"Dua batang sama panjang. Di tangkapan kedua, 8 dari 50 ekor bermanik. Di seluruh kolam, 40 ekor bermanik mengisi bagian yang sama besar\"><text x=\"73.04\" y=\"21\" font-size=\"16\" font-weight=\"700\" text-anchor=\"start\" fill=\"var(--ink)\">Tangkapan kedua</text><text x=\"352\" y=\"21\" font-size=\"16\" font-weight=\"700\" text-anchor=\"end\" fill=\"var(--ink)\">50 ekor</text><rect x=\"8\" y=\"30\" width=\"344\" height=\"40\" rx=\"6\" fill=\"var(--w-d)\" fill-opacity=\"0.16\" stroke=\"none\" stroke-width=\"0\"/><rect x=\"8\" y=\"30\" width=\"55.04\" height=\"40\" rx=\"6\" fill=\"var(--w-j)\" stroke=\"none\" stroke-width=\"0\"/><text x=\"35.52\" y=\"57\" font-size=\"18\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--surface)\">8</text><text x=\"73.04\" y=\"95\" font-size=\"16\" font-weight=\"700\" text-anchor=\"start\" fill=\"var(--ink)\">Seluruh kolam</text><text x=\"352\" y=\"95\" font-size=\"16\" font-weight=\"700\" text-anchor=\"end\" fill=\"var(--ink)\">? ekor</text><rect x=\"8\" y=\"104\" width=\"344\" height=\"40\" rx=\"6\" fill=\"var(--w-d)\" fill-opacity=\"0.16\" stroke=\"none\" stroke-width=\"0\"/><rect x=\"8\" y=\"104\" width=\"55.04\" height=\"40\" rx=\"6\" fill=\"var(--w-j)\" stroke=\"none\" stroke-width=\"0\"/><text x=\"35.52\" y=\"131\" font-size=\"18\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--surface)\">40</text><path d=\"M63.0 73V101\" fill=\"none\" stroke=\"var(--w-j)\" stroke-width=\"2.2\" stroke-dasharray=\"5 4\"/></svg>",
+          "caption": "Setelah ikannya berbaur, bagian yang bermanik di tangkapan kira-kira sama dengan bagian yang bermanik di seluruh kolam."
+        },
+        {
+          "type": "text",
+          "html": "<p>Peneliti memakai cara ini untuk <a href=\"https://en.wikipedia.org/wiki/Mark_and_recapture\">menaksir jumlah hewan liar</a>.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Rumus dan syaratnya",
+          "ikon": "penggaris",
+          "judul": "Bagian di sampel, dikali seluruhnya"
+        },
+        {
+          "type": "callout",
+          "variant": "rumus",
+          "title": "Menaksir dari sampel",
+          "html": "\\[\\text{taksiran} = \\frac{\\text{banyak di sampel}}{\\text{ukuran sampel}} \\times N\\]\n<p>\\(N\\) adalah ukuran populasi. Syaratnya, sampelnya acak. Hasilnya tetap perkiraan, dan sampel yang lebih besar biasanya memberi taksiran yang lebih dekat.</p>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Contoh bertahap",
+          "ikon": "tangga",
+          "judul": "Rumah, burung, dan kolam lain",
+          "utama": true
+        },
+        {
+          "type": "bertahap",
+          "tahap": [
+            {
+              "judul": "Kompor listrik",
+              "question": "<p>Dari 80 rumah yang diundi, 28 memakai kompor listrik. Di desa itu ada 1.200 rumah. Berapa taksiran seluruhnya?</p>",
+              "steps": [
+                "<p>Bagiannya di sampel \\(\\frac{28}{80} = 0{,}35\\).</p>",
+                "<p>Taksirannya \\(0{,}35 \\times 1.200 = 420\\) rumah.</p>"
+              ]
+            },
+            {
+              "judul": "Kawanan burung",
+              "question": "<p>Foto udara kawanan burung dibagi menjadi 60 petak sama besar. Lima petak yang diundi berisi 18, 25, 21, 16, dan 20 burung. Berapa taksiran seluruhnya?</p>",
+              "steps": [
+                "<p>Rata-rata satu petak \\(\\frac{18 + 25 + 21 + 16 + 20}{5} = {}\\) [[20]] burung.</p>",
+                "<p>Taksiran seluruhnya \\(60 \\times 20 = {}\\) [[1.200]] burung.</p>"
+              ]
+            },
+            {
+              "judul": "Giliranmu",
+              "question": "<p>Di kolam lain, 60 ikan ditandai. Dari 75 ikan yang ditangkap lagi, 9 bertanda. Berapa taksiran isi kolamnya?</p>",
+              "jawab": "500",
+              "satuan": "ekor",
+              "keliru": [
+                {
+                  "jawab": "135",
+                  "html": "Kedua tangkapan tidak dijumlahkan, karena ada ikan yang tertangkap dua kali."
+                }
+              ],
+              "bahas": "Bagian yang bertanda \\(\\frac{9}{75} = 0{,}12\\). Isi kolamnya \\(60 : 0{,}12 = 500\\) ekor."
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Kira-kira tetap kira-kira"
+        },
+        {
+          "type": "jebakan",
+          "items": [
+            {
+              "judul": "Taksiran dikira pasti",
+              "salah": "Tepat 420 rumah memakai kompor listrik",
+              "benar": "Kira-kira 420 rumah memakai kompor listrik",
+              "html": "<p>Kalau 80 rumah lain yang terundi, taksirannya bisa sedikit berbeda.</p>"
+            },
+            {
+              "judul": "Populasinya keliru",
+              "salah": "Sampel dari satu sekolah dipakai untuk semua remaja Indonesia",
+              "benar": "Sampel dari satu sekolah hanya menggambarkan sekolah itu",
+              "html": "<p>Sampel mewakili populasi tempat ia diundi.</p>"
+            }
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Cek",
+          "ikon": "papan-cek",
+          "judul": "Uji pemahamanmu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Dari 150 kemasan yang diundi, 6 bocor. Gudangnya berisi 4.000 kemasan. Perkiraan banyak kemasan yang bocor adalah&nbsp;…</p>",
+          "options": {
+            "A": "24",
+            "B": "160",
+            "C": "240",
+            "D": "600"
+          },
+          "answer": "B",
+          "hint": "Hitung dulu bagian yang bocor di sampel.",
+          "explanation": "Bagiannya \\(\\frac{6}{150} = 0{,}04\\), jadi perkiraannya \\(0{,}04 \\times 4.000 = 160\\) kemasan."
+        },
+        {
+          "type": "check",
+          "question": "<p>Dua sampel acak yang ukurannya sama diambil dari satu sekolah. Rata-rata lama tidurnya 7,1 jam dan 7,4 jam. Penjelasan yang paling masuk akal adalah&nbsp;…</p>",
+          "options": {
+            "A": "salah satu sampelnya pasti salah hitung",
+            "B": "kedua sampelnya tidak acak",
+            "C": "siswa yang terundi di kedua sampel berbeda",
+            "D": "lama tidur seluruh sekolah berubah"
+          },
+          "answer": "C",
+          "hint": "Bayangkan kamu menangkap ikan berkali-kali dari kolam yang sama.",
+          "explanation": "Setiap undian memilih siswa yang berbeda, jadi rata-ratanya wajar naik turun sedikit."
+        },
+        {
+          "type": "check",
+          "question": "<p>Dari 600 semangka, 25 diundi dan ditimbang. Rata-rata beratnya 4,2&nbsp;kg. Taksiran berat seluruh semangka adalah&nbsp;…</p>",
+          "options": {
+            "A": "105&nbsp;kg",
+            "B": "630&nbsp;kg",
+            "C": "1.050&nbsp;kg",
+            "D": "2.520&nbsp;kg"
+          },
+          "answer": "D",
+          "hint": "Anggap rata-rata berat semua semangka juga 4,2&nbsp;kg.",
+          "explanation": "\\(600 \\times 4{,}2 = 2.520\\) kg."
         }
       ]
     },
     {
       "id": "ringkasan-peta-konsep",
-      "title": "Rangkuman Bab & Uji Kemahiran Mandiri",
+      "title": "Rangkuman dan Latihan Campuran",
       "kind": "latihan",
-      "duration": "2 menit",
+      "duration": "5 menit",
+      "ringkas": "Ruang sampel, peluang, komplemen, percobaan, dan sampel dalam satu lembar.",
+      "pola": "rangkuman",
       "blocks": [
         {
-          "type": "callout",
-          "variant": "info",
-          "title": "Konsep Esensial",
-          "html": "<p>Rangkuman konsep peluang dan sampling beserta latihan soal bertahap.</p>"
+          "type": "bagian",
+          "nama": "Peta konsep",
+          "ikon": "percabangan",
+          "judul": "Lihat dulu apa yang diketahui"
         },
         {
-          "type": "text",
-          "html": "<p>Setelah menyelesaikan semua pelajaran di bab ini, uji pemahamanmu dengan kuis bab di bawah ini.</p>"
+          "type": "alur",
+          "title": "Memilih cara",
+          "items": [
+            {
+              "html": "Tulis percobaannya dan semua hasil yang mungkin"
+            },
+            {
+              "html": "Apa yang ditanyakan?",
+              "penting": true
+            }
+          ],
+          "cabang": [
+            "Hasilnya sama mungkin: hitung anggotanya, lalu bagi",
+            "Memuat kata \"bukan\" atau \"paling sedikit\": hitung sebaliknya",
+            "Dua kali mengambil: kalikan, lihat dulu sisanya",
+            "Hasilnya tidak sama mungkin: pakai catatan percobaan",
+            "Tentang populasi yang besar: ambil sampel acak"
+          ]
+        },
+        {
+          "type": "bagian",
+          "nama": "Lembar rangkuman",
+          "ikon": "daftar",
+          "judul": "Satu halaman untuk dicetak",
+          "utama": true
         },
         {
           "type": "cheatsheet",
-          "isMega": false,
-          "title": "Cheat Sheet: Ruang Sampel, Peluang & Frekuensi Harapan",
-          "subtitle": "Rangkuman titik sampel koin & dadu, peluang klasik P(A)=n(A)/n(S), dan frekuensi harapan.",
-          "html": "\n<div class=\"cs-grid\">\n  <div class=\"cs-box\">\n    <h4>1. Ruang Sampel & Peluang Teoretik</h4>\n    <p>Ruang Sampel \\(S\\): Himpunan seluruh hasil yang mungkin terjadi.</p>\n    <ul>\n      <li>\\(n\\) buah koin: \\(n(S) = 2^n\\)</li>\n      <li>\\(n\\) buah dadu: \\(n(S) = 6^n\\) (2 dadu \\(\\implies n(S) = 36\\))</li>\n    </ul>\n    <p>Rumus Peluang Kejadian: \\[ P(A) = \\frac{n(A)}{n(S)}, \\quad 0 \\le P(A) \\le 1 \\]</p>\n    <p>Peluang Komplemen: \\[ P(A^c) = 1 - P(A) \\]</p>\n  </div>\n  <div class=\"cs-box\">\n    <h4>2. Frekuensi Harapan</h4>\n    \\[ F_h(A) = P(A) \\times N \\]\n    <small>Di mana \\(N\\) adalah banyaknya percobaan yang dilakukan.</small>\n  </div>\n</div>\n"
+          "badge": "Lembar rangkuman",
+          "title": "Rangkuman Peluang dan Pemilihan Sampel",
+          "subtitle": "Semua yang perlu diingat dari bab ini dalam satu lembar.",
+          "html": "<div class=\"cs-grid\">\n<div class=\"cs-box\"><h4>Ruang sampel dan kejadian</h4><p>\\(S\\) memuat semua hasil yang mungkin. Kejadian \\(A\\) memuat sebagian hasil itu.</p></div>\n<div class=\"cs-box\"><h4>Banyak hasil</h4><p>Kalikan banyak pilihan setiap tahap. Dua dadu punya \\(6 \\times 6 = 36\\) hasil.</p></div>\n<div class=\"cs-box\"><h4>Peluang teoretis</h4>\\[P(A) = \\frac{n(A)}{n(S)}\\]\n<p>Hanya kalau semua hasilnya sama mungkin. Nilainya dari 0 (mustahil) sampai 1 (pasti).</p></div>\n<div class=\"cs-box\"><h4>Komplemen</h4>\\[P(A^c) = 1 - P(A)\\]</div>\n<div class=\"cs-box\"><h4>Dua kali mengambil</h4><p>Kalikan kedua peluangnya. Kalau tidak dikembalikan, isinya berkurang satu.</p></div>\n<div class=\"cs-box\"><h4>Frekuensi relatif</h4>\\[\\frac{\\text{banyak } A \\text{ terjadi}}{\\text{banyak percobaan}}\\]\n<p>Makin banyak percobaannya, makin dekat ke peluang teoretis.</p></div>\n<div class=\"cs-box\"><h4>Frekuensi harapan</h4>\\[P(A) \\times n\\]\n<p>Hasilnya perkiraan, bukan kepastian.</p></div>\n<div class=\"cs-box\"><h4>Populasi dan sampel</h4><p>Populasi adalah semua yang ingin diketahui. Sampel acak dipilih dengan undian supaya tidak bias.</p></div>\n<div class=\"cs-box\"><h4>Menaksir populasi</h4><p>Bagian di sampel dikali ukuran populasi.</p></div>\n</div>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Jebakan umum",
+          "ikon": "perisai",
+          "judul": "Cari yang pernah kamu lakukan"
+        },
+        {
+          "type": "text",
+          "html": "<table><thead><tr><th>Salah</th><th>Benar</th></tr></thead><tbody><tr><td>Dua koin punya 3 hasil</td><td>Dua koin punya 4 hasil: AA, AG, GA, GG</td></tr><tr><td>Hasilnya hanya ya atau tidak, jadi peluangnya setengah</td><td>Setengah hanya kalau keduanya sama mungkin</td></tr><tr><td>Sebelas jumlah pada dua dadu sama mungkin</td><td>Yang sama mungkin adalah 36 pasangannya</td></tr><tr><td>Sebaliknya dari \"paling sedikit satu\" adalah \"semuanya\"</td><td>Sebaliknya adalah \"tidak ada\"</td></tr><tr><td>Sudah lima kali angka, sekarang giliran gambar</td><td>Peluangnya tetap setengah</td></tr><tr><td>Frekuensi harapan 20 berarti pasti 20 kali</td><td>Kira-kira 20 kali</td></tr><tr><td>Sampel yang besar pasti tepat</td><td>Cara memilihnya lebih menentukan</td></tr></tbody></table>"
+        },
+        {
+          "type": "bagian",
+          "nama": "Latihan campuran",
+          "ikon": "papan-cek",
+          "judul": "Caranya tidak diberi tahu"
+        },
+        {
+          "type": "check",
+          "question": "<p>Dua dadu dilempar 90 kali. Frekuensi harapan selisih kedua matanya 1 adalah&nbsp;…</p>",
+          "options": {
+            "A": "25 kali",
+            "B": "10 kali",
+            "C": "15 kali",
+            "D": "30 kali"
+          },
+          "answer": "A",
+          "hint": "Hitung dulu pasangan yang selisihnya 1, termasuk kebalikannya.",
+          "explanation": "Ada 5 pasangan dari \\((1, 2)\\) sampai \\((5, 6)\\) dan 5 kebalikannya, jadi 10 hasil. Frekuensi harapannya \\(\\frac{10}{36} \\times 90 = 25\\) kali."
+        },
+        {
+          "type": "check",
+          "question": "<p>Kantong berisi 3 kelereng biru dan 2 putih. Dua kelereng diambil tanpa dikembalikan. Peluang terambil paling sedikit satu putih adalah&nbsp;…</p>",
+          "options": {
+            "A": "\\(\\frac{3}{10}\\)",
+            "B": "\\(\\frac{2}{5}\\)",
+            "C": "\\(\\frac{16}{25}\\)",
+            "D": "\\(\\frac{7}{10}\\)"
+          },
+          "answer": "D",
+          "hint": "Sebaliknya adalah keduanya biru.",
+          "explanation": "Peluang keduanya biru \\(\\frac{3}{5} \\times \\frac{2}{4} = \\frac{3}{10}\\). Peluang paling sedikit satu putih \\(1 - \\frac{3}{10} = \\frac{7}{10}\\)."
+        },
+        {
+          "type": "check",
+          "question": "<p>Dari 200 siswa yang diundi di sebuah sekolah, 64 berkacamata. Satu siswa sekolah itu dipilih acak. Perkiraan peluang ia tidak berkacamata adalah&nbsp;…</p>",
+          "options": {
+            "A": "0,32",
+            "B": "0,36",
+            "C": "0,68",
+            "D": "0,64"
+          },
+          "answer": "C",
+          "hint": "Hitung dulu bagian yang berkacamata di sampel.",
+          "explanation": "Bagian yang berkacamata \\(\\frac{64}{200} = 0{,}32\\). Yang tidak berkacamata \\(1 - 0{,}32 = 0{,}68\\)."
         },
         {
           "type": "kuis",
-          "text": "20 soal tentang ruang sampel, peluang teoretis dan empiris, frekuensi harapan, serta pemilihan sampel. Setiap soal dilengkapi pembahasan."
+          "text": "20 soal tentang peluang dan sampel, dari mendaftar hasil sampai menaksir pilihan satu sekolah. Setiap soal dilengkapi pembahasan."
         }
       ]
     }

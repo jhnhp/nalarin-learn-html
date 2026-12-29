@@ -11,7 +11,7 @@ Matematika didahulukan karena menjadi bekal TKA SMP (keputusan 3 di rencana utam
 | | Urutan | Bab | Pelajaran | Halaman buku |
 |---|---:|---|---:|---|
 | ☑ | 1 | Matematika 1 Sistem Persamaan Linear Dua Variabel | 9 | 1–40 |
-| ☐ | 2 | Matematika 4 Peluang dan Pemilihan Sampel | 10 | 215–282 |
+| ☑ | 2 | Matematika 4 Peluang dan Pemilihan Sampel | 11 | 215–282 |
 | ☐ | 3 | Matematika 2 Bangun Ruang | 10 | 41–134 |
 | ☐ | 4 | Matematika 3 Transformasi | 11 | 135–214 |
 | ☐ | 5 | IPA 1 Sistem Koordinasi dan Homeostasis | 9 | 1–36 |
@@ -63,18 +63,21 @@ Tetap 2D karena yang dipelajari garis, angka, atau perbandingannya: alat `titik`
 
 ### Matematika 4 · Peluang dan Pemilihan Sampel
 
-| # | Pelajaran | Asal | Soal | Pembuka atau alat |
-|---:|---|---|---|---|
-| 1 | Semua yang Mungkin Terjadi | 1 | 1, 5 | Koin, dadu, dan pemutar: daftar hasilnya |
-| 2 | Mendaftar Tanpa Terlewat | 2 | 2 | Diagram pohon yang tumbuh saat diketuk |
-| 3 | Menghitung Peluang | 3 | 3, 8, 10, 11 | Pemutar yang warnanya bisa diatur |
-| 4 | Dua Dadu | 2, 3 | 4, 9, 15, 19 | Tabel 6 × 6 yang bisa diwarnai |
-| 5 | Kejadian Sebaliknya | 4 | 6, 7 | Lebih mudah menghitung yang bukan |
-| 6 | Dua Kali Mengambil | baru | 16 | Kantong bola dengan dan tanpa pengembalian |
-| 7 | Peluang dari Percobaan | 5, 10 | 13 | Simulasi lama `percobaan`, ditambah jebakan "giliran keluar" |
-| 8 | Frekuensi Harapan | 6 | 12, 20 | Tebak hasil 600 lemparan |
-| 9 | Sampel yang Mewakili | 7, 8, 9 | 14, 17, 18 | Simulasi lama `sampel` |
-| 10 | Rangkuman | 11 | semua | – |
+Selesai 29 Desember 2026 dengan gaya baru (pembuka Blender, 3 cek per pelajaran). Peta soal dan sumbernya ada di `bab.md`.
+
+| # | Pelajaran | Asal | Soal | Pembuka | Alat |
+|---:|---|---|---|---|---|
+| 1 | Semua yang Mungkin Terjadi | 1 | 1, 5 | Tiga belas anak mengantre es | Merakit kejadian pada dadu |
+| 2 | Mendaftar Tanpa Terlewat | 2 | 2 | Gembok sepeda tiga cincin | Pohon yang bertambah cabangnya |
+| 3 | Menghitung Peluang | 3 | 3, 8, 10, 11 | Dua toples permen | Isi toples yang bisa diatur |
+| 4 | Dua Dadu | baru | 4, 9, 15, 19 | Balap sebelas perahu | Balapan, dan tabel 6 × 6 |
+| 5 | Kejadian Sebaliknya | 4 | 6, 7 | Papan seratus kupon | Menandai lalu membalik |
+| 6 | Dua Kali Mengambil | baru | 16 | Laci kaus kaki di kamar gelap | Tabel semua pasangan |
+| 7 | Peluang dari Percobaan | 5, 10 | 13 | Gelas kertas yang dilempar | Lemparan sampai ribuan kali |
+| 8 | Frekuensi Harapan | 6 | 12, 20 | Stan bazar dan 20 boneka | Seratus hari di stan |
+| 9 | Sampel yang Mewakili | 7, 8 | 14, 18 | Satu sendok dari panci besar | Tinggi badan satu sekolah |
+| 10 | Dari Sampel ke Seluruhnya | 9 | 17 | Ikan di kolam yang keruh | Tandai, lepas, tangkap lagi |
+| 11 | Rangkuman | 11 | semua | – | – |
 
 ### Matematika 2 · Bangun Ruang
 

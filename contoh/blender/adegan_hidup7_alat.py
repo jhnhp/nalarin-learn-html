@@ -279,11 +279,11 @@ def mh7_delapan():
     """Delapan petak 12 x 10 satuan (4 x 2): kalong, bebek, penyu, cicak; katak, ikan mas, lele, belalang."""
     return _kisi([_skala(_kelelawar, .98, -.9), _fauna('bebek', 2.15, -.35, .3), lambda: _penyu(-.4, 0, 1.4, (.35, 0, -.45), 2.35), _skala(_cicak, 1.12, .8, -.45, .7), _skala(_katak7, 1.55, 2.7, -.45), _skala(_ikan_mas, .98, 1.2), _skala(_lele, .98, 1.0, -.15, .2), _skala(_belalang, 1.25, 2.6, -.35)], 4, 12, 10, 12, .5)
 def mh7_lima_kelas():
-    """Latar diagram lima kelas, 11 x 45 satuan: ikan mas, katak, komodo, ayam, dan sapi bertumpuk dari atas ke bawah, setiap baris 9 satuan."""
+    """Latar diagram lima kelas, 36 x 45 satuan: ikan mas, katak, komodo, ayam, dan sapi bertumpuk di kolom kiri selebar 11 satuan, setiap baris 9 satuan. Sisanya untuk keterangan."""
     for i, f in enumerate((_skala(_ikan_mas, .80, .5), _skala(_katak7, 1.22, 2.1, -.45), _fauna('komodo', 1.30, -.30, .6, .3), _fauna('ayam', 1.62, -.35, .1), _fauna('sapi', 1.50, -.35, .1, -.3))):
         with Kumpul() as g: f()
         induk(g.isi, (0, 0, (22.5 - 9 * (i + 1) + .9) / cos(rad(10))))
-    return _selesai(45, 10, (0, 0, 0), .10)
+    return _selesai(45, 10, (12.5, 0, 0), .10)
 
 # ---------- pelajaran 6: penghuni air kolam, dua macam sel, nasi kotak ----------
 def _tanpa_inti(f, x=0, z=4.5, s=1, rot=(0, 0, 0)):
@@ -310,7 +310,7 @@ def _mito(x, y, z, s, q=0):
     with Kumpul() as g: bola(1, (0, 0, 0), m, (1.0, .5, .52), 36); [pipa([(-.62 + .31 * i, -.44, -.26), (-.55 + .31 * i, -.52, 0), (-.62 + .31 * i, -.44, .26)], .05, d, sisi=4) for i in range(5)]
     return induk(g.isi, (x, y, z), (0, q, 0), s)
 def mh7_dua_sel():
-    """Dua sel yang dibuka sisi depannya, 36 x 17 satuan. Kiri: bakteri (x -17..-3) dengan benang DNA tanpa selubung. Kanan: sel berinti (x 1..17) dengan inti berselubung, mitokondria, dan ribosom."""
+    """Dua sel yang dibuka sisi depannya, 36 x 21 satuan, tiga satuan teratas kosong untuk judul. Kiri: bakteri (x -17..-3) dengan benang DNA tanpa selubung. Kanan: sel berinti (x 1..17) dengan inti berselubung, mitokondria, dan ribosom."""
     a = _acak(3); w, mb, si = mat('dinding bakteri', '#e39a4a', .5, lapis=.3, sss=.15), mat('membran bakteri', '#f6d28a', .5, sss=.2), mat('sitoplasma bakteri', '#fbeec4', .6, sss=.2)
     with Kumpul() as g:
         for r, L, m in ((3.5, 3.1, w), (3.12, 3.1, mb), (2.86, 3.1, si)): bubut([(r * sin(q), -L - r * cos(q)) for q in [pi / 2 * i / 14 for i in range(15)]] + [(r * cos(q), L + r * sin(q)) for q in [pi / 2 * i / 14 for i in range(15)]], m, a0=0, a1=pi, seg=64, tutup=False).modifiers.new('t', 'SOLIDIFY').thickness = .20
@@ -331,7 +331,7 @@ def mh7_dua_sel():
     while len(T) < 110:
         x, z = a.uniform(-6.6, 6.6), a.uniform(-6.6, 6.6)
         if hypot(x, z) < 6.5 and hypot(x + .6, z - .7) > 3.5: T.append((C.x + x, a.uniform(.3, 1.2), C.z + z, .13))
-    _butiran(T, rb, 'ribosom', 2); return _selesai(36, 0, (0, 0, 0), .10)
+    _butiran(T, rb, 'ribosom', 2); return _selesai(36, 0, (0, 0, 1), .10)
 def _kotak_nasi():
     """Kotak bekal terbuka: nasi putih, telur dadar gulung, buncis, dan wortel; alasnya z = 0, lebarnya 9."""
     a = _acak(7); m = mat('kotak bekal', '#e2503c', .35, lapis=.5); L, W, H = 9.0, 6.2, 2.3; [kubus(u, p, m, .10) for u, p in (((L, .3, H), (0, -W / 2, H / 2)), ((L, .3, H), (0, W / 2, H / 2)), ((.3, W, H), (-L / 2 + .15, 0, H / 2)), ((.3, W, H), (L / 2 - .15, 0, H / 2)), ((L, W, .25), (0, 0, .13)), ((.18, W - .3, H * .8), (1.35, 0, H * .42)))]
@@ -526,7 +526,7 @@ def mh7_tangga():
         induk(g.isi, (x, .6, z - (.55 if i == 2 else 0)), (0, 0, 0), s)
     return _selesai(36, 0, (0, 0, 0), .12)
 def mh7_monodikotil():
-    """Latar tabel monokotil dan dikotil, 36 x 34 satuan. Tengah kolom monokotil x = -2,6, dikotil x = 10,8. Tengah baris dari atas: z 11,6 (akar), 3,6 (batang), -4,4 (daun), -12,4 (bunga)."""
+    """Latar tabel monokotil dan dikotil, 36 x 36 satuan, tiga satuan teratas kosong untuk judul kolom. Tengah kolom monokotil x = -2,6, dikotil x = 10,8. Tengah baris dari atas: z 11,6 (akar), 3,6 (batang), -4,4 (daun), -12,4 (bunga)."""
     a = _acak(3); XM, XD = -2.6, 10.8; S = []; w1, w2 = warna('#d9bd86'), warna('#b9935a')
     for i in range(30): q = -pi / 2 + (i - 14.5) * .085; P = [V((XM + a.uniform(-.3, .3), a.uniform(-.4, .4), 14.9))]; [P.append(P[-1] + V((cos(q) * .62 + a.gauss(0, .07), 0, sin(q) * .62))) for _ in range(9)]; S.append(([tuple(p) for p in P], [.105 - .008 * k for k in range(10)], w1, w2))
     P = [V((XD + .10 * sin(k * .9), 0, 14.9 - .70 * k)) for k in range(10)]; S.append(([tuple(p) for p in P], [.52 * (1 - k / 10.5) + .03 for k in range(10)], w1, w2))
@@ -542,7 +542,7 @@ def mh7_monodikotil():
         m = mat('mahkota ' + w, w, .45, sss=.3, ragam=.0)
         for i in range(n): q = pi / 2 + 2 * pi * i / n; bola(1, (x + r * cos(q), -.12 * (i % 2), z + r * sin(q)), m, (1.72, .22, l), 36, (0, -q, 0))
         bola(.62, (x, -.35, z), mat('pusat ' + w, '#f2c53a', .6, benjol=.6, frek=16), (1, .7, 1), 28)
-    bunga(XM, -12.4, 3, '#f0a3cf', '#d977ad', 1.75, 1.42); bunga(XD, -12.4, 5, '#f6d04a', '#e2a62a', 1.85, 1.10); return _selesai(36, 0, (0, 0, 0), .10)
+    bunga(XM, -12.4, 3, '#f0a3cf', '#d977ad', 1.75, 1.42); bunga(XD, -12.4, 5, '#f6d04a', '#e2a62a', 1.85, 1.10); return _selesai(36, 0, (0, 0, 1), .10)
 
 # ---------- pelajaran 9: sembilan filum dan hewan beruas ----------
 def _spons7():
