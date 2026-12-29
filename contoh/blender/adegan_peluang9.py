@@ -328,13 +328,13 @@ def p9_roda():
         J, c = [], 0
         for k in range(8): J.append((EMAS if k in K else (B1, B2)[(k + (i == 2)) % 2] if i != 3 else B1, 1))
         induk(_roda_warna(J, 5.5, K), _petak9(i, 5, 13), (pi / 2, 0, 0))
-    induk(_roda_warna([('#e8452f', 1), ('#f6c630', 1), ('#2f8fe0', 1)], 5.5), _petak9(4, 5, 13), (pi / 2, 0, 0)); _terang(2.4); kamera_datar(65, 0); return dict(tembus=True)
+    induk(_roda_warna([('#e8452f', 1), ('#ffcc00', 1), ('#2f8fe0', 1)], 5.5), _petak9(4, 5, 13), (pi / 2, 0, 0)); _terang(2.4); kamera_datar(65, 0); return dict(tembus=True)
 def p9_dua_roda():
     """Dua roda 36 x 17 satuan. Kiri (pusat 9; 8,5): merah, kuning, dan biru sama besar. Kanan (pusat 27; 8,5): merah setengah, kuning seperempat, biru seperempat. Jari-jari luar 7,4."""
-    induk(_roda_warna([('#e8452f', 1), ('#f6c630', 1), ('#2f8fe0', 1)], 6.6), (-9, 0, 0), (pi / 2, 0, 0)); induk(_roda_warna([('#e8452f', 2), ('#f6c630', 1), ('#2f8fe0', 1)], 6.6), (9, 0, 0), (pi / 2, 0, 0)); _terang(2.4); kamera_datar(36, 0); return dict(tembus=True)
+    induk(_roda_warna([('#e8452f', 1), ('#ffcc00', 1), ('#2f8fe0', 1)], 6.6), (-9, 0, 0), (pi / 2, 0, 0)); induk(_roda_warna([('#e8452f', 2), ('#ffcc00', 1), ('#2f8fe0', 1)], 6.6), (9, 0, 0), (pi / 2, 0, 0)); _terang(2.4); kamera_datar(36, 0); return dict(tembus=True)
 def p9_permen():
     """Dua butir permen, kotak 4 x 4: merah dan kuning. Garis tengahnya 3,6."""
-    for i, w in enumerate(('#e02d24', '#f6c630')): bola(1.8, _petak9(i, 2, 4), mat('permen ' + w, w, .22, lapis=.9, sss=.08), seg=64)
+    for i, (w, p) in enumerate((('#e02d24', 0), ('#ffd000', .3))): o = bola(1.8, _petak9(i, 2, 4), mat('permen ' + w, w, .22, lapis=.9, pijar=p), seg=64); o.visible_glossy = o.visible_diffuse = False
     _terang(2.5); lampu((-6, -12, 9), 700, 3, '#ffffff', (0, 0, 0)); kamera_datar(8, 0); return dict(tembus=True)
 def p9_toples():
     """Toples kaca terbuka, 17 x 19 satuan. Dinding dalamnya x = 2,2 sampai 14,8; dasar dalamnya di y = 17,3; bibirnya di y = 1,6."""
@@ -367,7 +367,7 @@ def p9_papan():
     _terang(2.2); kamera_datar(33.6, 0); return dict(tembus=True)
 def p9_kaus():
     """Dua kaus kaki, kotak 6 x 6: hitam dan putih."""
-    for i, w in enumerate(('#262a35', '#fbf8f0')): induk(_kaus9(w), (_petak9(i, 2, 6)[0] - 1.35, 0, -2.0), (pi / 2 - .15, 0, 0), 2.55)
+    for i, w in enumerate(('#262a35', '#fbf8f0')): induk(_kaus9(w), (_petak9(i, 2, 6)[0] - .9, 0, -1.62), (pi / 2 - .15, 0, 0), 2.12)
     _terang(2.4); kamera_datar(12, 0); return dict(tembus=True)
 def p9_beruang():
     """Boneka beruang menghadap depan, 5 x 5 satuan; alasnya di y = 4,8."""
