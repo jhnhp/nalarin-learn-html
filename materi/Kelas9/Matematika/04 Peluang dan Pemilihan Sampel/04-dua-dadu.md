@@ -32,7 +32,7 @@ misi: lima | Kumpulkan lima pemenang. Nomor berapa saja yang menang?
 :::
 
 :::alat tabel Warnai kejadiannya
-Angka kiri dadu merah, angka kanan dadu putih.
+Setiap sel adalah satu hasil, dan peluangnya sama.
 misi: delapan | Tandai semua hasil yang jumlahnya 8
 misi: lima | Tandai semua hasil yang jumlahnya kurang dari 5
 misi: gabung | Tandai semua hasil yang kembar atau jumlahnya 8
@@ -61,11 +61,11 @@ Dua dadu dilempar. Berapa peluang selisih kedua matanya 3?
 1. Pasangannya $(1, 4)$, $(2, 5)$, $(3, 6)$, dan kebalikannya, jadi ada 6.
 2. Peluangnya $\frac{6}{36} = \frac{1}{6}$.
 ### Hasil kalinya 12
-Berapa peluang hasil kali kedua matanya 12?
+Dua dadu dilempar. Berapa peluang hasil kali kedua matanya 12?
 1. Pasangannya $(2, 6)$, $(3, 4)$, dan kebalikannya, jadi ada [[4]].
 2. Peluangnya $\frac{4}{36}$, yaitu 1 dari [[9]].
 ### Giliranmu
-Berapa banyak dari 36 hasil itu yang memuat paling sedikit satu mata 6?
+Dua dadu dilempar. Berapa banyak dari 36 hasilnya yang memuat paling sedikit satu mata 6?
 jawab: 11
 keliru: 12 | Pasangan $(6, 6)$ terhitung dua kali.
 keliru: 6 | Baru satu dadu yang dihitung.

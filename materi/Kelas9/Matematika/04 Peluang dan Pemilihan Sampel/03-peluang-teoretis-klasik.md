@@ -34,7 +34,7 @@ misi: dua | Pakai 2 permen merah saja, tetapi buat peluangnya lebih dari $\frac{
 
 :::svg gambar/dua-roda.svg
 latar: gambar/dua-roda.webp
-Kedua roda punya tiga warna. Peluang merah hanya $\frac{1}{3}$ di roda kiri, karena di situ ketiga bagiannya sama besar.
+Kedua roda punya tiga warna. Peluang merahnya $\frac{1}{3}$ di roda kiri saja, karena hanya di situ ketiga bagiannya sama besar.
 :::
 
 ## Rumus dan syaratnya | Bagian dari semua hasil

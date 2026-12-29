@@ -46,7 +46,7 @@ Untuk mengisi waktu selama ditahan, Kerrich melempar koin 10.000 kali. Kepala mu
 gambar: gambar/cerita-penelitian.webp Ilustrasi beberapa peneliti melempar koin dan merekam hasilnya
 Sebanyak 48 orang melempar koin 350.757 kali. Kepala muncul 175.421 kali: 0,500.
 ### Sumber
-Sumber: [catatan Buffon](https://gtfp.cs.rhul.ac.uk/pulskamp/Buffon/buffon.html), [Kerrich di Wikipedia](https://en.wikipedia.org/wiki/John_Edmund_Kerrich), dan [penelitian 2023](https://arxiv.org/html/2310.04153v4). Banyak lemparan Buffon dijumlahkan dari tabelnya. Tentang gelas: [catatan percobaan](https://blogs.acu.edu/cornerstonef13/2013/09/06/cup-drop-results).
+Sumber: [catatan Buffon](https://gtfp.cs.rhul.ac.uk/pulskamp/Buffon/buffon.html), [Kerrich di Wikipedia](https://en.wikipedia.org/wiki/John_Edmund_Kerrich), dan [penelitian 2023](https://arxiv.org/html/2310.04153v4). Banyak lemparan Buffon dijumlahkan dari tabelnya. Gelas yang lebih sering rebah: [catatan percobaan](https://blogs.acu.edu/cornerstonef13/2013/09/06/cup-drop-results).
 :::
 
 ## Rumus dan syaratnya | Dihitung dari catatan

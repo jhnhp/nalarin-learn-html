@@ -37,13 +37,13 @@ misi: dekat | Kuras kolamnya, dan buktikan rata-rata taksiranmu meleset paling b
 Setelah ikannya berbaur, bagian yang bermanik di tangkapan kira-kira sama dengan bagian yang bermanik di seluruh kolam.
 :::
 
-Peneliti memakai cara ini untuk [menaksir banyak hewan liar](https://en.wikipedia.org/wiki/Mark_and_recapture).
+Peneliti memakai cara ini untuk [menaksir jumlah hewan liar](https://en.wikipedia.org/wiki/Mark_and_recapture).
 
 ## Rumus dan syaratnya | Bagian di sampel, dikali seluruhnya
 
 :::rumus Menaksir dari sampel
-$$\text{taksiran} = \frac{\text{banyak di sampel}}{\text{ukuran sampel}} \times \text{ukuran populasi}$$
-Syaratnya, sampelnya acak. Hasilnya tetap perkiraan, dan sampel yang lebih besar biasanya memberi taksiran yang lebih dekat.
+$$\text{taksiran} = \frac{\text{banyak di sampel}}{\text{ukuran sampel}} \times N$$
+$N$ adalah ukuran populasi. Syaratnya, sampelnya acak. Hasilnya tetap perkiraan, dan sampel yang lebih besar biasanya memberi taksiran yang lebih dekat.
 :::
 
 ## Contoh bertahap | Rumah, burung, dan kolam lain
