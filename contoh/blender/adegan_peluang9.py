@@ -369,6 +369,20 @@ def p9_kaus():
     """Dua kaus kaki, kotak 6 x 6: hitam dan putih."""
     for i, w in enumerate(('#262a35', '#fbf8f0')): induk(_kaus9(w), (_petak9(i, 2, 6)[0] - .9, 0, -1.62), (pi / 2 - .15, 0, 0), 2.12)
     _terang(2.4); kamera_datar(12, 0); return dict(tembus=True)
+def p9_pohon_kaus():
+    """Kaus kaki di simpul diagram pohon, 36 x 23 satuan. Petaknya 4,4 x 4,4 berpusat di (13; 6,2) hitam, (13; 16,8) putih, lalu (25,2; 3,2) hitam, (25,2; 8,8) putih, (25,2; 14,4) hitam, (25,2; 20) putih."""
+    p = mat('petak kaus', '#a9b8d2', .8)
+    for x, y, w in ((13, 6.2, 0), (13, 16.8, 1), (25.2, 3.2, 0), (25.2, 8.8, 1), (25.2, 14.4, 0), (25.2, 20, 1)):
+        X, Z = x - 18, 11.5 - y; kubus((4.4, .3, 4.4), (X, 1.2, Z), p, .3); induk(_kaus9(('#262a35', '#fbf8f0')[w]), (X - .62, 0, Z - 1.12), (pi / 2 - .15, 0, 0), 1.46)
+    _terang(2.4); kamera_datar(36, 0); return dict(tembus=True)
+def p9_populasi():
+    """48 siswa berdiri, 36 x 20 satuan: 12 kolom berjarak 3 mulai dari x = 1,5; telapaknya di y = 4,7; 9,5; 14,3; 19,1."""
+    from adegan_cerna8 import _boneka as _boneka3
+    r = _acak(12)
+    for j in range(4):
+        for i in range(12):
+            w = dict(SISWA9[(i * 5 + j * 3 + (i * j) % 4) % 6]); w['kulit'] = r.choice(('#c98d62', '#a86f48', '#d9a878', '#8a5a3a', '#b97d54')); s = .70 + r.uniform(0, .06); _boneka3((-16.5 + 3 * i, 0, 10 - (4.7 + 4.8 * j) + 2.48 * s), 0, s, baju='#fbfaf5', celana='#26408f', sepatu='#23262e', kaus='#fbfaf5', kerah='#fbfaf5', **w)
+    _terang(2.4); kamera_datar(36, 4); return dict(tembus=True)
 def p9_beruang():
     """Boneka beruang menghadap depan, 5 x 5 satuan; alasnya di y = 4,8."""
     induk(_beruang(), (0, 0, -2.3), skala=1.04); _terang(2.5); kamera_datar(5, 5); return dict(tembus=True)
