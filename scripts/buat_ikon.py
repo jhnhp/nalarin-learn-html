@@ -320,7 +320,7 @@ WARNA = {
 # Kelompok yang bukan kelas: pola namanya, ikon, dan warna. Kelas 7 sampai 12 tetap memakai angka.
 GRUP = [
     ("^tka smp", "papan-cek", ("#0284c7", None, KUNING)), ("^tka sma pilihan", "kompas", ("#9333ea", None, KUNING)), ("^tka", "toga", ("#2447f9", "#7f95ff", KUNING)),
-    ("^utbk", "utbk", ("#db2777", None, KUNING)), ("^olimpiade", "olimpiade", ("#b45309", None, LANGIT)), ("^(?!kelas)", "umum", ("#0f766e", None, KUNING)),
+    ("^utbk", "utbk", ("#db2777", None, KUNING)), ("^olimpiade", "olimpiade", ("#b45309", None, LANGIT)), ("^psikotes", "otak", ("#4f46e5", None, KUNING)), ("^(?!kelas)", "umum", ("#0f766e", None, KUNING)),
 ]
 # Warna kotak ikon bab, menurut topiknya, supaya satu halaman tidak sewarna semua.
 WARNA_TOPIK = {
@@ -338,7 +338,7 @@ WARNA_TOPIK = {
     "#475569": "gir pensil",
 }
 # kelas yang "mapel"-nya bukan nama mapel (aplikasi Kuis)
-WARNA_AWALAN = {"Simulasi UTBK": ("#db2777", None, KUNING), "Kelas ": ("#b45309", None, LANGIT)}
+WARNA_AWALAN = {"Simulasi UTBK": ("#db2777", None, KUNING), "Simulasi Psikotes": ("#4f46e5", None, KUNING), "Kelas ": ("#b45309", None, LANGIT)}
 
 
 def cerah(h):
@@ -410,6 +410,8 @@ ATURAN = [
     ("data|statistika", "diagram-batang"), ("pythagoras", "segitiga-siku"), ("trigonometri", "sudut"), ("sistem persamaan", "garis-potong"), ("garis lurus", "garis-lurus"), ("kuadrat|grafiknya", "parabola"), ("transformasi fungsi|limit", "limit"),
     ("transformasi|translasi", "cermin"), ("persamaan", "timbangan"), ("fungsi", "pemetaan"), ("bangun ruang|geometri dan pengukuran", "kubus"), ("baris", "tangga"), ("lingkaran", "jari-jari"), ("pencacahan", "percabangan"), ("matriks", "matriks"),
     ("program linear", "daerah"), ("vektor", "vektor"), ("bilangan", "garis-bilangan"), ("kuantitatif", "kalkulator"), ("penalaran matematika", "matematika"),
+    # psikotes
+    ("sinonim", "kamus"), ("antonim", "cermin"), ("analogi", "rantai"), ("pengelompokan", "daftar"), ("deret", "tangga"), ("aritmatika", "kalkulator"), ("logika penalaran", "timbangan"), ("analitik", "percabangan"), ("spasial", "kubus"),
     # lain-lain
     ("penalaran", "lampu"), ("norma", "pancasila"), ("geografi", "geografi"), ("sosiologi", "sosiologi"), ("semifinal|provinsi", "piala"), ("biologi", "daun"), ("fisika", "fisika"), ("latihan", "pensil"),
 ]
@@ -423,7 +425,7 @@ const Ikon = (() => {
   const ATURAN = %s.map(([kata, ikon]) => [new RegExp(kata), ikon]);
   const GRUP = %s.map(([pola, ikon]) => [new RegExp(pola, 'i'), ikon]);
   const slug = s => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-');
-  const mapel = (m, kelas = '') => MAPEL.includes(slug(m)) ? slug(m) : /^UTBK/i.test(kelas) ? 'target' : /^Olimpiade/i.test(kelas) ? 'olimpiade' : 'umum';
+  const mapel = (m, kelas = '') => MAPEL.includes(slug(m)) ? slug(m) : /^UTBK/i.test(kelas) ? 'target' : /^Olimpiade/i.test(kelas) ? 'olimpiade' : /^Psikotes/i.test(kelas) ? 'otak' : 'umum';
   // judul yang tidak dikenal memakai ikon mapelnya
   const bab = (judul, m, kelas) => { const j = String(judul || '').toLowerCase(), a = ATURAN.find(([re]) => re.test(j)); return a ? a[1] : mapel(m, kelas); };
   // "TKA SMA Pilihan" → ikonnya; "Kelas 7" → '' (memakai angka)
