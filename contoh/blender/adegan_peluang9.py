@@ -290,3 +290,103 @@ def p9s_cerita_penelitian():
     kubus((60, 40, .2), (0, 6, -.1), kayu('lantai penelitian', '#dcb88c', '#b98f62', .4, 'X', .35, .35), .01); kubus((60, .3, 14), (0, 9.0, 6), mat('dinding penelitian', '#8fc4bd', .9), 0)
     for x in (-7.2, -2.4, 2.4, 7.2): kubus((3.9, .1, 4.6), (x, 8.8, 5.2), pijar('siang penelitian', '#cfe8ff', 1.5), 0); [kubus((.18, .3, 4.8), (x + a * 2.0, 8.72, 5.2), mat('kusen terang', '#fffdf6', .5), .03) for a in (-1, 0, 1)]; [kubus((4.2, .3, .18), (x, 8.72, z), mat('kusen terang', '#fffdf6', .5), .03) for z in (2.85, 7.55)]
     langit([(-1, '#cbbfae'), (0, '#fff6ea'), (1, '#e6f0ff')], .7); lampu((-7, -9, 11), 1700, 4.5, '#fff2de', (0, 0, 2.5)); lampu((8, -8, 8), 700, 5, '#e2ecff', (0, 0, 2.5)); [_pot9(x, 7.6, 1.5) for x in (-9.3, 0, 9.3)]; kamera((0, -15.6, 5.2), (0, 0, 3.65), 38); return dict(terang=.04)
+
+# ---------- benda untuk alat ----------
+def _petak9(i, n, w, z=0): return ((i - (n - 1) / 2) * w, 0, z)
+def p9_dadu():
+    """Lembar dadu 30 x 15 satuan, kotak 5 x 5. Baris atas: dadu merah bermata 1 sampai 6. Baris tengah: dadu putih 1 sampai 6. Baris bawah: sedang berguling, tiga merah lalu tiga putih."""
+    M, P = dict(w='#d9372d', t='#fffdf7'), dict(w='#f7f4ec', t='#22252d')
+    for j, g in enumerate((M, P)):
+        for i in range(6): induk([dadu((0, 0, 0), i + 1, .32, 3.3, **g)], _petak9(i, 6, 5, 5 - 5 * j), (rad(58), 0, 0))
+    for i, (a, r) in enumerate(((2, (.5, .9, .4)), (4, (1.3, -.5, 1.1)), (6, (.9, .4, 2.2)), (3, (.6, -.8, .5)), (5, (1.2, .6, 1.4)), (1, (.8, .9, 2.6)))): induk([dadu((0, 0, 0), a, 0, 3.0, **(M if i < 3 else P))], _petak9(i, 6, 5, -5), r)
+    _terang(2.5); kamera_datar(30, 0); return dict(tembus=True)
+def p9_koin():
+    """Lembar koin 30 x 5 satuan, kotak 5 x 5: angka, gambar, lalu empat sikap berputar."""
+    for i, (s_, r) in enumerate((('angka', (1.42, 0, 0)), ('gambar', (1.42, 0, 0)), ('angka', (.75, .3, .2)), ('gambar', (.12, .25, .3)), ('gambar', (2.3, -.3, .1)), ('angka', (.35, -.5, .6)))): _koin(_petak9(i, 6, 5), r, s_, 2.15, .32)
+    langit([(-1, '#6f7787'), (-.1, '#aab3c4'), (.25, '#ffffff'), (1, '#cfd8e8')], .8); matahari((.5, .75, -.9), 2.6, '#fff3e0', 7); lampu((-9, -11, 9), 1500, 4, '#ffffff', (0, 0, 0)); kamera_datar(30, 0); return dict(tembus=True)
+def p9_gelas():
+    """Lembar gelas kertas 36 x 6 satuan, kotak 6 x 6: tegak, terbalik, rebah, lalu tiga sikap berputar. Tiga yang pertama beralas di y = 5,3."""
+    U = 2.7; a = math.atan2(.22, 1.5); z = -2.2; _gelas_kertas(_petak9(0, 6, 6, z + .78 * U), (0, 0, 0), U); _gelas_kertas(_petak9(1, 6, 6, z + .78 * U), (pi, 0, .4), U); _gelas_kertas(_petak9(2, 6, 6, z + .605 * U), (pi / 2 - a, 0, .95), U)
+    for i, r in enumerate(((.8, .6, .3), (2.2, .4, .2), (1.5, -.7, .8))): _gelas_kertas(_petak9(3 + i, 6, 6), r, U)
+    _terang(2.4); kamera_datar(36, 12); return dict(tembus=True)
+def _roda_warna(J, r, bintang=(), paku=True):
+    """Roda datar berjari-jari r. J: [(warna, banyak bagian)], mulai dari atas searah jarum jam; bintang: nomor juring yang berbintang."""
+    N = sum(b for _, b in J); a = pi / 2
+    with Kumpul() as g:
+        for i, (w, b) in enumerate(J):
+            d = 2 * pi * b / N; n = max(12, int(120 * b / N)); R = r * 1.03; lempeng([(0, 0)] + [(R * cos(a - d * k / n), R * sin(a - d * k / n)) for k in range(n + 1)][::-1], .16 * r / 2.15, mat('juring ' + w, w, .4, lapis=.5), tumpul=.01)
+            if paku: bola(.05 * r, (r * .97 * cos(a), r * .97 * sin(a), .06 * r), mat('paku roda', '#e9d9a8', .2, logam=1), seg=20)
+            if i in bintang: c, q = a - d / 2, r * .66; lempeng([(q * cos(c) + r * (.19 if k % 2 == 0 else .082) * cos(c + pi * k / 5), q * sin(c) + r * (.19 if k % 2 == 0 else .082) * sin(c + pi * k / 5)) for k in range(10)], .03 * r, mat('bintang', '#fffdf5', .4, lapis=.4), (0, 0, .05 * r), tumpul=.01)
+            a -= d
+        bubut([(r, -.05 * r), (r * 1.10, -.05 * r), (r * 1.12, 0), (r * 1.10, .065 * r), (r, .065 * r)], mat('pelek roda', '#c98d52', .4, lapis=.4), seg=160); bubut([(0, .04 * r), (.16 * r, .04 * r), (.14 * r, .1 * r), (0, .13 * r)], mat('poros roda', '#e0b34a', .22, logam=1))
+    return g.isi
+EMAS, B1, B2 = '#f6b521', '#2f8fe0', '#bfe0f5'
+def p9_roda():
+    """Lembar roda 65 x 13 satuan, kotak 13 x 13, poros di tengah kotak, jari-jari luarnya 6,2: roda 8 bagian dengan 1, 2, 3, lalu 4 juring berhadiah (emas berbintang), dan roda merah-kuning-biru yang ketiga juringnya sama besar.
+    Juring dihitung searah jarum jam mulai dari atas. Yang berhadiah: {0}, {0, 4}, {0, 3, 5}, {0, 2, 4, 6}."""
+    for i, K in enumerate(((0,), (0, 4), (0, 3, 5), (0, 2, 4, 6))):
+        J, c = [], 0
+        for k in range(8): J.append((EMAS if k in K else (B1, B2)[(k + (i == 2)) % 2] if i != 3 else B1, 1))
+        induk(_roda_warna(J, 5.5, K), _petak9(i, 5, 13), (pi / 2, 0, 0))
+    induk(_roda_warna([('#e8452f', 1), ('#f6c630', 1), ('#2f8fe0', 1)], 5.5), _petak9(4, 5, 13), (pi / 2, 0, 0)); _terang(2.4); kamera_datar(65, 0); return dict(tembus=True)
+def p9_dua_roda():
+    """Dua roda 36 x 17 satuan. Kiri (pusat 9; 8,5): merah, kuning, dan biru sama besar. Kanan (pusat 27; 8,5): merah setengah, kuning seperempat, biru seperempat. Jari-jari luar 7,4."""
+    induk(_roda_warna([('#e8452f', 1), ('#f6c630', 1), ('#2f8fe0', 1)], 6.6), (-9, 0, 0), (pi / 2, 0, 0)); induk(_roda_warna([('#e8452f', 2), ('#f6c630', 1), ('#2f8fe0', 1)], 6.6), (9, 0, 0), (pi / 2, 0, 0)); _terang(2.4); kamera_datar(36, 0); return dict(tembus=True)
+def p9_permen():
+    """Dua butir permen, kotak 4 x 4: merah dan kuning. Garis tengahnya 3,6."""
+    for i, w in enumerate(('#e02d24', '#f6c630')): bola(1.8, _petak9(i, 2, 4), mat('permen ' + w, w, .22, lapis=.9, sss=.08), seg=64)
+    _terang(2.5); lampu((-6, -12, 9), 700, 3, '#ffffff', (0, 0, 0)); kamera_datar(8, 0); return dict(tembus=True)
+def p9_toples():
+    """Toples kaca terbuka, 17 x 19 satuan. Dinding dalamnya x = 2,2 sampai 14,8; dasar dalamnya di y = 17,3; bibirnya di y = 1,6."""
+    k = kaca_jernih('toples alat', '#7fb9cf', .8, .02); tanpa_bayang(wadah(6.5, 16.1, .2, k, (0, 0, -8.05), dasar=.45, bulat=.9, bibir=.28)); _terang(2.3); lampu((-10, -14, 10), 1500, 5, '#ffffff', (0, 0, 0)); kamera_datar(19, 3, (0, 0, .1)); return dict(tembus=True)
+def _perahu_samping(w):
+    """Perahu mainan dari samping, haluannya di kanan, panjang 6,6. Layarnya papan putih kosong untuk nomor."""
+    m, p = mat('lambung ' + w, w, .3, lapis=.7), mat('layar mainan', '#fffaf0', .6)
+    with Kumpul() as g:
+        profil9 = [(-3.0, .1), (-2.6, -1.35), (2.1, -1.35), (3.3, .35), (2.2, .1)]; lempeng(profil9, 1.6, m, (0, .8, 0), (pi / 2, 0, 0), tumpul=.18); kubus((4.3, 1.0, .2), (-.35, 0, .12), kayu('dek mainan', '#c98d52', '#8a5a30', 1, 'X'), .06); antara((-.45, .2, .1), (-.45, .2, 3.6), .13, kayu('dek mainan', '#c98d52', '#8a5a30', 1, 'X')); kubus((4.3, .16, 2.75), (-.45, 0, 1.95), p, .12); kubus((4.3, .17, .28), (-.45, -.004, .66), m, .02)
+    return g.isi
+def p9_perahu():
+    """Sebelas perahu nomor 2 sampai 12 dari samping, kotak 7,2 x 5,6. Papan putihnya berpusat di (3,15; 2,2) dan berukuran 4,3 x 2,5; dasar lambungnya di y = 5,4."""
+    for i, w in enumerate(PERAHU): induk(_perahu_samping(w), _petak9(i, 11, 7.2, -1.1))
+    _terang(2.4); kamera_datar(79.2, 4, (0, 0, 0)); return dict(tembus=True)
+def p9_lintasan():
+    """Kolam balap dari atas, 36 x 29 satuan: 11 lintasan mendatar setinggi 2,5 mulai y = 0,75. Garis mulai di x = 4,4 dan garis akhir di x = 33."""
+    k = kayu('bak balap', '#b9793f', '#8a552a', .6, 'X', .4, .35); kubus((36, 29, .5), (0, 0, -.5), mat('air lintasan', '#4db4d6', .12, lapis=.8, benjol=.3, frek=1.1, jarak=.08, ragam=.28, gelap='#3a9cc4', frek2=.35), 0)
+    for s_ in (-1, 1): kubus((36, .75, 1.0), (0, s_ * 14.125, 0), k, .12); kubus((.6, 29, 1.0), (s_ * 17.7, 0, 0), k, .12)
+    r_, p_ = mat('pelampung merah', '#e8452f', .4, lapis=.4), mat('pelampung putih', '#fffaf0', .4, lapis=.4); y0 = 13.75
+    for j in range(1, 11):
+        for w, a in ((r_, 0), (p_, 1)): _butiran([(-16.9 + 1.3 * (2 * i + a), y0 - 2.5 * j, -.12, .19) for i in range(14) if -17 < -16.9 + 1.3 * (2 * i + a) < 17], w, 'pelampung', 2)
+    for i in range(44):
+        for q in range(2): kubus((.62, .625, .06), (14.7 + .62 * q, y0 - .31 - .625 * i, -.22), mat('kotak akhir %d' % ((i + q) % 2), ('#22262f', '#fffaf0')[(i + q) % 2], .6), 0)
+    kubus((.22, 27.5, .06), (-13.6, 0, -.22), p_, 0); _terang(2.2); kamera_datar(36, 89.9); return dict(tembus=True)
+def p9_papan():
+    """Papan 100 kupon kosong, 33,6 x 28,8 satuan. Kotak kupon 3,28 x 2,8 mulai dari (0,4; 0,4)."""
+    k = kayu('bingkai kupon', '#b9793f', '#83522b', .6, 'X', .5, .25); kubus((33.6, 1, 28.8), (0, .8, 0), k, .25); kubus((32.9, .6, 28.1), (0, .4, 0), mat('papan hijau', '#2f6f5f', .9), .05); m = mat('kupon polos', '#fff6dc', .85); r = _acak(4)
+    for i in range(10):
+        for j in range(10): kubus((2.96, .16, 2.48), (-16.4 + 3.28 * (i + .5), 0, 14 - 2.8 * (j + .5)), m, .08, (0, r.uniform(-.02, .02), 0))
+    _terang(2.2); kamera_datar(33.6, 0); return dict(tembus=True)
+def p9_kaus():
+    """Dua kaus kaki, kotak 6 x 6: hitam dan putih."""
+    for i, w in enumerate(('#262a35', '#fbf8f0')): induk(_kaus9(w), (_petak9(i, 2, 6)[0] - 1.35, 0, -2.0), (pi / 2 - .15, 0, 0), 2.55)
+    _terang(2.4); kamera_datar(12, 0); return dict(tembus=True)
+def p9_beruang():
+    """Boneka beruang menghadap depan, 5 x 5 satuan; alasnya di y = 4,8."""
+    induk(_beruang(), (0, 0, -2.3), skala=1.04); _terang(2.5); kamera_datar(5, 5); return dict(tembus=True)
+SISWA9 = (dict(gaya='pendek', kulit='#c98d62'), dict(gaya='kuncir', kulit='#a86f48', rok=True), dict(gaya='jilbab', kulit='#c98d62', kerudung='#fbfaf5', rok=True), dict(gaya='ikal', kulit='#8a5a3a'), dict(gaya='bob', kulit='#d9a878', rok=True), dict(gaya='pendek', kulit='#b97d54', rambut='#17130f'))
+def p9_siswa():
+    """Lembar siswa berdiri, 9 kotak masing-masing 3,6 x 6,6; telapaknya di y = 6,4 dan puncak rambutnya di y = 0,65. Enam berseragam putih-biru, tiga terakhir berkaus tim basket."""
+    from adegan_cerna8 import _boneka as _boneka3
+    for i, w in enumerate(SISWA9): _boneka3((*_petak9(i, 9, 3.6)[:2], -.62), 0, 1.0, baju='#fbfaf5', celana='#26408f', sepatu='#23262e', kaus='#fbfaf5', kerah='#fbfaf5', **w)
+    for i, w in enumerate((dict(gaya='pendek', kulit='#a86f48'), dict(gaya='kuncir', kulit='#c98d62'), dict(gaya='ikal', kulit='#8a5a3a'))): _boneka3((*_petak9(6 + i, 9, 3.6)[:2], -.62), 0, 1.0, baju='#e8452f', celana='#e8452f', pendek=True, sepatu='#fbfaf5', kaus='#fbfaf5', kerah='#f6c630', sabuk='#f6c630', **w)
+    _terang(2.4); kamera_datar(32.4, 4); return dict(tembus=True)
+def p9_kolam():
+    """Kolam ikan dari atas, 36 x 21 satuan. Airnya oval berpusat di (18; 10,5) dengan setengah sumbu 16,2 dan 8,9."""
+    T = lambda a, k=1: (16.4 * k * cos(a) * (1 + .018 * sin(3 * a)), 9.1 * k * sin(a) * (1 + .025 * cos(2 * a + 1)))
+    lempeng([(-24, -16), (24, -16), (24, 16), (-24, 16)], .5, mat('rumput kolam', '#86b85f', .95, benjol=.7, frek=5, jarak=.06, ragam=.45, gelap='#5f9446', frek2=1.6), (0, 0, -.3), lubang=([T(-2 * pi * i / 120, 1.05) for i in range(120)],), tumpul=.02); lembar(lambda i, j: (*T(2 * pi * i, .985 + .08 * j), -.9 + 1.25 * j ** .6 - .5 * j ** 3), 200, 10, mat('tepi kolam', '#a9855a', .95, benjol=.8, frek=4, jarak=.08, ragam=.4, gelap='#86663f'))
+    lempeng([T(2 * pi * i / 120, 1.02) for i in range(120)], .05, mat('air kolam atas', '#6fb0a4', .10, lapis=.9, benjol=.25, frek=.9, jarak=.08, ragam=.35, gelap='#4f9488', frek2=.28), (0, 0, -.55), tumpul=.002); r = _acak(7)
+    for i in range(26): a = 2 * pi * i / 26 + r.uniform(-.1, .1); x, y = T(a, 1.085 + r.uniform(0, .05)); bola(r.uniform(.35, .75), (x, y, .05), mat('batu kolam atas', '#aaa59c', .9, benjol=.7, frek=3, jarak=.06, ragam=.4, gelap='#7d786f'), (1.2, 1, .6), 24, goyang=.25)
+    _terang(2.6); kamera_datar(36, 89.9); return dict(tembus=True)
+def p9_ikan():
+    """Lembar ikan dari atas, kepalanya ke kanan, kotak 5 x 3: tiga warna tanpa tanda, lalu tiga warna yang sama dengan manik merah."""
+    for i in range(6): induk(_ikan_atas(('#e0b95e', '#e59a4a', '#d9d2bf')[i % 3], '#e8241c' if i > 2 else None), (_petak9(i, 6, 5)[0] + .15, 0, 0), (0, 0, 0), 2.15)
+    _terang(2.6); kamera_datar(30, 89.9); return dict(tembus=True)
