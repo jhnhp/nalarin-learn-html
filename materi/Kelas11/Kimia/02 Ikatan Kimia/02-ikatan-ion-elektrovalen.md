@@ -40,7 +40,7 @@ misi: tigadua | Buat senyawa dengan perbandingan 3 : 2
 ## Konsep dan contoh | Muatannya harus saling menghapus
 
 :::definisi Ikatan ion
-Gaya tarik antara **kation** (ion positif, dari atom yang melepas elektron) dan **anion** (ion negatif, dari atom yang menerimanya). Biasanya terjadi antara logam dan nonlogam.
+Gaya tarik listrik (elektrostatis) antara **kation** (ion positif, dari atom yang melepas elektron) dan **anion** (ion negatif, dari atom yang menerimanya). Biasanya terjadi antara logam dan nonlogam.
 :::
 
 :::svg gambar/ion-nacl.svg

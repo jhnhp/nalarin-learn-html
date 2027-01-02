@@ -11,7 +11,7 @@ skrip: ikatan
 
 ![Microwave menyala dengan semangkuk sup mengepul di atas piring kaca yang berputar](gambar/microwave.webp)
 
-Medan listrik di dalam microwave berbalik arah miliaran kali per detik. Molekul air di dalam sup ikut berputar bolak-balik, lalu supnya panas. Molekul nitrogen di udara sekitarnya diam saja.
+Medan listrik di dalam microwave berbalik arah miliaran kali per detik. Molekul air di dalam sup ikut berputar bolak-balik, lalu supnya panas. Molekul nitrogen di udara sekitarnya tidak terpengaruh.
 
 :::tanya
 Apa yang dimiliki molekul air, tetapi tidak dimiliki molekul nitrogen?

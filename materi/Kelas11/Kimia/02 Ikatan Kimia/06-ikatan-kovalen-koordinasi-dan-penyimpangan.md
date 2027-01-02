@@ -11,7 +11,7 @@ skrip: ikatan
 
 ![Pantat mobil di dalam garasi tertutup dengan asap tipis keluar dari knalpotnya](gambar/knalpot.webp)
 
-Karbon monoksida dari mesin menempel pada besi di hemoglobin, tempat oksigen biasa dibawa. Tempelannya [sekitar 200 kali lebih kuat](https://www.statpearls.com/articlelibrary/viewarticle/18858) daripada oksigen.
+Karbon monoksida dari mesin menempel pada besi di hemoglobin, tempat oksigen biasa dibawa. Tempelannya [sekitar 200 kali lebih kuat](https://www.statpearls.com/articlelibrary/viewarticle/18858) daripada oksigen.
 
 :::tanya
 Semua atom di $\mathrm{CO}$ sudah oktet. Dengan elektron yang mana ia masih bisa berikatan?

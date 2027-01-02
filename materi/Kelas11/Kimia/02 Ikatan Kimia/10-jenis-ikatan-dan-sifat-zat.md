@@ -57,7 +57,7 @@ Jawaban: X kovalen molekul (iodin), dan Y logam (nikel).
 :::
 
 :::awas Catatan buku
-Buku halaman 41 menulis bahwa senyawa kovalen polar menghantar listrik dalam larutan. Itu hanya berlaku kalau molekulnya pecah menjadi ion, seperti $\mathrm{HCl}$. Gula juga polar, tetapi larutannya tidak menghantar.
+Buku siswa halaman 41 menulis bahwa senyawa kovalen polar menghantar listrik dalam larutan. Itu hanya berlaku kalau molekulnya pecah menjadi ion, seperti $\mathrm{HCl}$. Gula juga polar, tetapi larutannya tidak menghantar.
 :::
 
 :::jebakan

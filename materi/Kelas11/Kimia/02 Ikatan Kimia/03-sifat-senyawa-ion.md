@@ -11,7 +11,7 @@ skrip: ikatan
 
 ![Palu di samping bongkahan kristal garam bening yang terbelah dengan bidang yang rata](gambar/palu.webp)
 
-Bongkahan garam terasa sekeras batu dan baru meleleh di sekitar 800 °C. Tetapi sekali dipukul, bongkahannya terbelah rata.
+Bongkahan garam terasa sekeras batu dan baru meleleh di sekitar 800 °C. Namun, sekali dipukul, bongkahannya terbelah rata.
 
 :::tanya
 Kenapa benda sekeras itu tidak penyok, malah pecah?
@@ -63,7 +63,7 @@ Jawaban: Muatan ion $\mathrm{MgO}$ lebih besar dan jaraknya lebih dekat, jadi le
 :::
 
 :::awas Catatan buku
-Buku halaman 38 menyebut senyawa ion mudah larut dalam air. Banyak yang begitu, tetapi tidak semua. Kapur ($\mathrm{CaCO_3}$) di cangkang telur hampir tidak larut.
+Buku siswa halaman 38 menyebut senyawa ion mudah larut dalam air. Banyak yang begitu, tetapi tidak semua. Kapur ($\mathrm{CaCO_3}$) di cangkang telur hampir tidak larut.
 :::
 
 ## Di dunia nyata | Ion yang bergerak, ion yang bertahan

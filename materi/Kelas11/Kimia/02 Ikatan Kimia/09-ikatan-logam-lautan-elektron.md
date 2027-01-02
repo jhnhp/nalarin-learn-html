@@ -76,7 +76,7 @@ bahas: Aluminium di golongan IIIA punya 3 elektron valensi, jadi $500 \times 3 =
 :::
 
 :::awas Catatan buku
-Buku halaman 45 menulis bahwa logam tidak akan patah saat ditempa. Kenyataannya, logam dingin yang terus dipukul bisa retak. Itu sebabnya pandai gong berulang kali memanaskannya.
+Buku siswa halaman 45 menulis bahwa logam tidak akan patah saat ditempa. Kenyataannya, logam dingin yang terus dipukul bisa retak. Itu sebabnya pandai gong berulang kali memanaskannya.
 :::
 
 ## Di dunia nyata | Emas tipis dan gong nyaring

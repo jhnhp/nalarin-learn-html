@@ -46,7 +46,7 @@ misi: fluorin | Buat fluorin menjadi cair
 ## Konsep dan contoh | Tarikan di antara molekul
 
 :::definisi Gaya London
-Tarikan antara **dipol sesaat**: elektron satu molekul sesaat berkumpul di satu sisi, lalu molekul tetangganya ikut berkutub. Gaya ini ada di **semua** molekul.
+Tarikan antara **dipol sesaat**: elektron satu molekul sesaat berkumpul di satu sisi, lalu molekul tetangganya ikut berkutub. Gaya yang juga disebut gaya dispersi ini ada di **semua** molekul.
 :::
 
 Gaya antarmolekul bukan ikatan kimia. Saat zat mendidih, yang lepas hanya tarikan ini. Molekulnya tetap utuh.

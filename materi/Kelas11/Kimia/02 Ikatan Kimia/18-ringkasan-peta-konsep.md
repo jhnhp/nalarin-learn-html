@@ -21,7 +21,7 @@ Hitung pasangan bebas $E = \frac{V - B}{2}$, lalu tambahkan atom terikatnya
 - 3: segitiga datar, $\mathrm{sp^2}$
 - 4: tetrahedron (tetrahedral), $\mathrm{sp^3}$
 - 5: bipiramida segitiga (trigonal bipiramida), $\mathrm{sp^3d}$
-- 6: oktahedron, $\mathrm{sp^3d^2}$
+- 6: oktahedron (oktahedral), $\mathrm{sp^3d^2}$
 :::
 
 :::alur Tarikan antarmolekul

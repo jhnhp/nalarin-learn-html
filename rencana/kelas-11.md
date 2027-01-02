@@ -49,7 +49,7 @@ Bukunya [Kimia Kelas 11](https://static-sc.cloudapp.web.id/content/pdf/bukuteks/
 | | Bab | Pelajaran | Halaman buku | Daftar render | Awalan adegan |
 |---|---|---:|---|---|---|
 | ☐ | Kimia 1 Struktur Atom dan Sistem Periodik Unsur | | 1–30 | `daftar-render-sma-11-kim1.json` | `k11a_` |
-| ☐ | Kimia 2 Ikatan Kimia | | 31–62 | `daftar-render-sma-11-kim2.json` | `k11i_` |
+| ☑ | Kimia 2 Ikatan Kimia | 18 | 31–62 | `daftar-render-sma-11-kim2.json` | `k11i_` |
 | ☐ | Kimia 3 Stoikiometri | | 63–88 | `daftar-render-sma-11-kim3.json` | `k11s_` |
 | ☐ | Kimia 4 Hidrokarbon | | 89–118 | `daftar-render-sma-11-kim4.json` | `k11h_` |
 | ☐ | Kimia 5 Termokimia | | 119–154 | `daftar-render-sma-11-kim5.json` | `k11t_` |

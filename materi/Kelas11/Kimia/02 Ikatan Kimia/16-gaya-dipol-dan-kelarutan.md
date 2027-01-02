@@ -48,8 +48,8 @@ misi: terusi | Tebak dengan benar untuk terusi
 Ketiganya termasuk gaya van der Waals.
 :::
 
-:::info Yang mirip saling melarutkan
-Zat **polar dan ion** larut di pelarut polar seperti air. Zat **nonpolar** larut di pelarut nonpolar seperti heksana dan bensin.
+:::info Polar dengan polar
+Zat **polar** dan banyak zat **ion** larut di pelarut polar seperti air. Zat **nonpolar** larut di pelarut nonpolar seperti heksana dan bensin.
 :::
 
 :::bertahap
