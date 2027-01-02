@@ -119,12 +119,14 @@ const Blok = (() => {
     }).replace(/(<img\b[^>]*?\ssrc=")([^"]*)(")/gi, (_, awal, s, akhir) => awal + esc(asset(s.replace(/&amp;/g, '&'), b)) + akhir + ' loading="lazy"');
   }
   /* Peramban boleh memindahkan tanda baca atau satuan di samping rumus ke baris berikutnya, sehingga
-     titik atau "m" berdiri sendiri. Karena itu keduanya dibungkus bersama rumusnya. */
+     titik atau "m" berdiri sendiri. Karena itu keduanya dibungkus bersama rumusnya, begitu juga satuan di
+     belakang kolom isian. Satuan gabungan disambung /, ·, atau spasi tak terputus (kg m/s, N·m, J/(kg °C)),
+     yang oleh penyaring HTML ditulis &nbsp;. */
   const RUMUS = /\\\((?:(?!\\\))[^])*\\\)|\$[^$]+\$/.source;
-  const DASAR = '(?:[kcdmµGM]?(?:m|g|L|N|J|W|Pa|Hz|V|A|Ω|mol|C|T|H|F|eV|B)|TB|s|K|°C|jam|menit)[²³]?';
-  const SATUAN = `${DASAR}(?:/${DASAR})?(?![\\p{L}\\d/])`;
+  const DASAR = '(?:[kcdmµGM]?(?:m|g|L|N|J|W|Pa|Hz|V|A|Ω|mol|C|T|H|F|eV|B)|TB|dB|rad|atm|[cm]mHg|s|K|°C|jam|menit|detik|sekon|hari|tahun|meter|gram|liter|kali|derajat)[²³]?';
+  const SATUAN = `${DASAR}(?:(?:[/·\u00a0]|&nbsp;)(?:${DASAR}|\\(${DASAR}(?:[ ·\u00a0]|&nbsp;)${DASAR}\\))){0,2}(?![\\p{L}\\d/])`, EKOR = `(?:(?:[ \u00a0]|&nbsp;)${SATUAN})?`;
   const TANDA = '[.,;:!?)”"%]';
-  const NEMPEL = new RegExp(`\\$\\$[^]*?\\$\\$|[(“"]*(${RUMUS})(?:[ \u00a0]${SATUAN})?${TANDA}*`, 'gu');
+  const NEMPEL = new RegExp(`\\$\\$[^]*?\\$\\$|[(“"]*(${RUMUS})${EKOR}${TANDA}*`, 'gu');
   const SETELAH_TAG = new RegExp(`(\\\\\\)|\\$)(${TANDA}*)((?:</(?:b|i|em|strong|span|u|mark|small)>)+)(${TANDA}+)`, 'g');   // \(x\)</b>. → \(x\).</b>
   const rapat = html => !/\\\(|\$/.test(html) ? html : html.replace(SETELAH_TAG, '$1$2$4$3').split(/(<[a-zA-Z/!][^>]*>)/)
     .map((s, i) => i % 2 ? s : s.replace(NEMPEL, (m, rumus) => !rumus || m === rumus ? m : `<span class="nb">${m}</span>`)).join('');
@@ -160,7 +162,8 @@ const Blok = (() => {
   const foto = (x, b, malas = true) => `<img src="${esc(asset(x.src, b))}" alt="${esc(x.alt)}"${x.ukuran ? ` width="${x.ukuran[0]}" height="${x.ukuran[1]}"` : K.ukuran(x.src, b)}${malas ? ' loading="lazy"' : ''}>`;
   const daftarMisi = (misi, b) => `<ul class="misi">${misi.map(m => `<li data-misi="${esc(m.k)}"><span class="cek">${ic('centang', px(14))}</span><span>${isi(m.t, b)}</span></li>`).join('')}</ul>`;
   // [[jawaban|jawaban lain]] menjadi kolom isian
-  const isian = (html, ket) => html.replace(/\[\[([^\]]+)\]\]/g, (_, j) => { const a = j.split('|').map(x => x.trim()); return `<input class="isian" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" style="--n:${Math.max(3, ...a.map(x => x.length))}" data-jawab="${esc(a.join('|'))}" aria-label="${esc(ket)}">`; });
+  const ISIAN = new RegExp(`\\[\\[([^\\]]+)\\]\\](${EKOR}${TANDA}*)`, 'gu');
+  const isian = (html, ket) => html.replace(ISIAN, (_, j, ekor) => { const a = j.split('|').map(x => x.trim()); const kolom = `<input class="isian" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" style="--n:${Math.max(3, ...a.map(x => x.length))}" data-jawab="${esc(a.join('|'))}" aria-label="${esc(ket)}">`; return ekor ? `<span class="nb">${kolom}${ekor}</span>` : kolom; });
   const tab = nama => `<div class="tahap" role="tablist">${nama.map((n, i) => `<button type="button" role="tab" aria-selected="${!i}">${n}</button>`).join('')}</div>`;
   const panel = (i, html) => `<div role="tabpanel"${i ? ' class="hidden"' : ''}>${html}</div>`;
 
