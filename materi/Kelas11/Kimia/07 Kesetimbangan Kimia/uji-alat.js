@@ -33,4 +33,7 @@ module.exports = {
   'kuotien-reaksi-dan-arah-pergeseran': {
     'q-k': `akar.scrollIntoView(); const tunggui = async () => { for(let i = 0; i < 60 && !/setimbang/.test($('.kabar').textContent); i++) await tunggu(250); await tunggu(500); }; geser(0, 6); await tunggu(200); tombol('Ke kanan'); await tunggui(); await harap('sama dengan K', 'kanan'); geser(0, 9); await tunggu(200); tombol('Ke kiri'); await tunggui(); await harap('sama dengan K', 'kiri'); geser(0, 8); await tunggu(200); tombol('Diam'); await tunggu(700); await harap('sejak awal', 'diam');`,
   },
+  'asas-le-chatelier-konsentrasi-suhu': {
+    tiosianat: `akar.scrollIntoView(); const tunggui = async () => { for(let i = 0; i < 60 && !/Setimbang lagi/.test($('.kabar').textContent); i++) await tunggu(250); await tunggu(600); }; tombol('+ Fe3+'); await tunggui(); await harap('Setimbang lagi', 'besi'); tombol('+ SCN'); await tunggui(); await harap('Setimbang lagi', 'lain'); tombol('↺'); await tunggu(200); tombol('+ NaOH'); await tunggui(); await harap('lebih pudar', 'pudar');`,
+  },
 };

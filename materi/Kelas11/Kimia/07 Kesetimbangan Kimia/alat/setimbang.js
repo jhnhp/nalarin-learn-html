@@ -14,7 +14,7 @@
   const rapat = t => t.replace(/ ([=×+−:<>≈·⇌→]) /g, '\u00a0$1\u00a0').replace(/(\d) (?=(?:°C|K|kPa|atm|bar|J|kJ|L|mL|m³|cm³|m|cm|kg|g|s|mol|M|kali|mmHg|detik|jam|hari|molekul|ribu)(?![\p{L}\d]))/gu, '$1\u00a0');
   const kabar = isi => { const k = el('<div class="kabar" aria-live="polite"></div>'); isi.appendChild(k); return (t, jenis = '') => { k.className = 'kabar ' + jenis; k.innerHTML = rapat(t); }; };
   const kendali = isi => { const k = el('<div class="geser"></div>'); isi.appendChild(k); return k; };
-  const tombol = (isi, ...isinya) => { const d = el('<div class="deret"></div>'); isi.appendChild(d); return isinya.map(([t, fn, utama]) => { const b = el(`<button type="button" class="btn sm${utama ? ' primary' : ''}"${t === '↺' ? ' aria-label="Ulangi"' : ''}>${t}</button>`); b.onclick = () => fn(b); d.appendChild(b); return b; }); };
+  const tombol = (isi, ...isinya) => { const d = el('<div class="deret"></div>'); isi.appendChild(d); return isinya.map(([t, fn, utama]) => { const b = el(`<button type="button" class="btn sm${utama ? ' primary' : ''}"${t === '↺' ? ' aria-label="Ulangi"' : ''}>${/</.test(t) ? `<span>${t}</span>` : t}</button>`); b.onclick = () => fn(b); d.appendChild(b); return b; }); };
   const gambar = (n, x, y, w, h, lain = '') => `<image href="${GAMBAR}${n}.webp" x="${r1(x)}" y="${r1(y)}" width="${r1(w)}" height="${r1(h)}" ${lain}/>`;
   let nomor = 0; const id = () => 'setimbang' + ++nomor;
 
@@ -376,4 +376,33 @@
     pasang();
   });
   misi('q-k', {kanan: x => x.arah === 1, kiri: x => x.arah === -1, diam: x => x.arah === 0});
+  /* ---------- 11. besi(III) tiosianat: zatnya ditambah atau diambil ----------
+     Fe³⁺ + SCN⁻ ⇌ FeSCN²⁺, K = 140 per M. Konsentrasi dalam mM; mula-mula 5 mM Fe³⁺ dan 5 mM SCN⁻. NaOH mengendapkan sebagian Fe³⁺. Pengenceran diabaikan. */
+  buat('tiosianat', isi => {
+    const K = .14, KB = .42, N = {F: ['Fe^3+', D], S: ['SCN^−', H], P: ['FeSCN^2+', J]}, kl = id(), s = bidang(isi, 252, 'Kiri: tabung reaksi berisi larutan merah, dan tabung pembanding dengan warna semula. Kanan: grafik konsentrasi terhadap waktu, dan batang Q dibanding K');
+    const B = tombol(isi, ['+ ' + rh('Fe^3+'), () => beri('F')], ['+ ' + rh('SCN^−'), () => beri('S')], ['+ NaOH', () => beri('N')], ['↺', ulang]), kata = kabar(isi); B.forEach(b => { b.style.padding = '8px 10px'; });
+    // kesetimbangan dari jumlah total Fe dan SCN
+    const eq = (f, c) => { const b = f + c + 1 / K; return (b - Math.sqrt(b * b - 4 * f * c)) / 2; }, P0 = eq(5, 5), pekat = p => .12 + .85 * (1 - Math.exp(-p / 2)); let c, G, tanda, T, aksi, beres, endap, henti = () => {};
+    const tabung = (x, w, y0, dasar, muka, p, e) => { const r = w / 2; return `<clipPath id="${kl}${x}"><path d="M${x - r} ${muka}H${x + r}V${dasar - r}a${r} ${r} 0 0 1 -${w} 0Z"/></clipPath><g clip-path="url(#${kl}${x})"><rect x="${x - r}" y="${muka}" width="${w}" height="${dasar - muka}" fill="#f0c56a"/><rect x="${x - r}" y="${muka}" width="${w}" height="${dasar - muka}" fill="#a80f1a" fill-opacity="${r1(100 * pekat(p)) / 100}"/>${e ? `<ellipse cx="${x}" cy="${dasar + 4}" rx="${r}" ry="${12 + 7 * e}" fill="#7a3f16"/>` : ''}</g><path d="M${x - r - 4} ${y0}H${x + r + 4}M${x - r} ${y0}V${dasar - r}a${r} ${r} 0 0 0 ${w} 0V${y0}" fill="none" stroke="#7f98a8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M${x - r + 7} ${muka + 8}V${dasar - r}" stroke="#fff" stroke-opacity=".55" stroke-width="4" stroke-linecap="round"/>`; };
+    s.innerHTML = '<g></g><g></g><g></g>'; const [kiri, tetes, kanan] = s.children, Q = () => c.P / (c.F * c.S);
+    const A = {x0: 182, y0: 142, x1: 357, y1: 26, fy: v => 142 - 108 * v / 12, ty: [[5, '5'], [10, '10']], nx: 'waktu'};
+    function lukis(){
+      const t0 = Math.max(-3, T - 20), fx = t => A.x0 + (A.x1 - 8 - A.x0) * (t - t0) / 23, V = G.filter(g => g[0] >= t0), q = Q(), dekat = Math.abs(q / K - 1) < .03, lb = v => Math.min(118, 62 * v / K);
+      kiri.innerHTML = tabung(46, 62, 84, 224, 116, c.P, endap) + tabung(116, 28, 120, 224, 136, P0, 0) + kecil(46, 246, 'sekarang', 'middle', 'var(--ink)') + kecil(116, 246, 'semula');
+      kanan.innerHTML = kecil(268, 13, ['F', 'S', 'P'].map(z => kata2(rs(N[z][0]), N[z][1])).join('   ')) + sumbu(A) + kecil(178, 24, 'mM', 'end') + tanda.filter(t => t >= t0).map(t => `<path d="M${r1(fx(t))} 28V142" stroke="${SAMAR}" stroke-width="1.4" stroke-dasharray="3 4"/>`).join('') + ['F', 'S', 'P'].map((z, i) => jejak(V.map(g => [fx(g[0]), A.fy(Math.min(12, g[i + 1]))]), N[z][1], i === 1 ? 'stroke-dasharray="7 4" stroke-linecap="butt"' : '')).join('')
+        + [['K', K, U, 180], ['Q', q, H, 204]].map(([n, v, w, y]) => teks(188, y + 12, n, warna(w, 'font-size:16px')) + `<rect x="202" y="${y}" width="${r1(lb(v))}" height="15" rx="4" fill="${w}"/>`).join('') + kecil(268, 244, dekat ? 'Q = K, setimbang' : q < K ? 'Q &lt; K, ke kanan' : 'Q &gt; K, ke kiri', 'middle', 'var(--ink)');
+    }
+    const catat = () => { G.push([T, c.F, c.S, c.P]); if(G.length > 900) G.shift(); };
+    function beri(z){
+      if(z !== 'N' && c[z] > 8.4){ kata('Larutannya sudah sangat pekat. Tekan ↺ untuk mulai lagi.', 'no'); return; } if(z === 'N' && c.F < .8){ kata(`${rh('Fe^3+')} hampir habis, jadi tidak ada lagi yang bisa diendapkan.`, 'no'); return; }
+      henti(); catat(); aksi = z; beres = false; const n = z === 'N' ? 'Fe^3+' : N[z][0]; if(z === 'N'){ c.F *= .4; endap = Math.min(3, endap + 1); } else c[z] += 3; tanda.push(T); catat(); lukis();
+      kata(z === 'N' ? `NaOH mengendapkan ${rh(n)}, jadi Q naik melewati K. Reaksi bergeser <b>ke kiri</b>.` : `${rh(n)} melonjak, jadi Q turun di bawah K. Reaksi bergeser <b>ke kanan</b>.`); lapor(isi, {});
+      const selesai = () => { tetes.innerHTML = ''; beres = true; lukis(); kata(z === 'N' ? 'Setimbang lagi, dan warnanya <b>lebih pudar</b>.' : `Setimbang lagi, dan larutannya <b>lebih merah</b>. Tambahan ${rh(n)} tidak habis: grafiknya tetap lebih tinggi daripada sebelum ditambah.`, 'ok'); lapor(isi, {aksi, beres, pudar: c.P < .85 * P0}); };
+      const maju = dt => { const d = KB * (K * c.F * c.S - c.P) * dt; c.F -= d; c.S -= d; c.P += d; T += dt; }; if(DIAM){ for(let i = 0; i < 120; i++){ maju(.05); catat(); } selesai(); return; }
+      let lalu = 0; const cat = z === 'F' ? '#c98a2a' : '#a9c8dc'; henti = gerakkan(6, t => { const dt = Math.min(.1, t - lalu); lalu = t; maju(dt); catat(); const f = t / .5; tetes.innerHTML = t < 1.1 ? gambar('pipet', 34, -26 - 40 * jepit((t - .6) / .5, 0, 1), 24, 96, `opacity="${r1(10 * jepit((1.1 - t) / .3, 0, 1)) / 10}"`) + (f < 1 ? `<path d="M46 ${r1(72 + 40 * f * f)}q-5 8 0 12q5 -4 0 -12Z" fill="${cat}" stroke="rgba(20,24,40,.35)" stroke-width=".8"/>` : '') : ''; lukis(); }, selesai);
+    }
+    function ulang(){ henti(); tetes.innerHTML = ''; c = {F: 5 - P0, S: 5 - P0, P: P0}; T = 0; endap = 0; tanda = []; aksi = ''; beres = false; G = [[-3, c.F, c.S, c.P], [0, c.F, c.S, c.P]]; lukis(); kata('Setimbang. Tambahkan sesuatu, lalu perhatikan warna dan grafiknya.'); lapor(isi, {}); }
+    ulang();
+  });
+  misi('tiosianat', {besi: x => x.beres && x.aksi === 'F', lain: x => x.beres && x.aksi === 'S', pudar: x => x.beres && x.pudar});
 })();
