@@ -19,8 +19,8 @@ Hitung pasangan bebas $E = \frac{V - B}{2}$, lalu tambahkan atom terikatnya
 **Berapa kelompok elektronnya?**
 - 2: linear, $\mathrm{sp}$
 - 3: segitiga datar, $\mathrm{sp^2}$
-- 4: tetrahedron, $\mathrm{sp^3}$
-- 5: bipiramida segitiga, $\mathrm{sp^3d}$
+- 4: tetrahedron (tetrahedral), $\mathrm{sp^3}$
+- 5: bipiramida segitiga (trigonal bipiramida), $\mathrm{sp^3d}$
 - 6: oktahedron, $\mathrm{sp^3d^2}$
 :::
 
@@ -37,54 +37,41 @@ Cari tarikan yang paling kuat
 :::rangkuman Rangkuman Ikatan Kimia
 Semua yang perlu diingat dari bab ini dalam satu lembar.
 
-### Kestabilan
-Oktet: 8 elektron di kulit luar. Duplet: 2 elektron, untuk hidrogen dan litium. Titik di lambang Lewis adalah elektron valensi.
+### Oktet dan duplet
+8 elektron di kulit luar, atau 2 untuk hidrogen dan litium. Pengecualian: Be dan B kurang, $\mathrm{NO_2}$ ganjil, dan atom tengah dari periode 3 ke bawah bisa lebih.
 
 ### Ikatan ion
-Logam melepas elektron, nonlogam menerimanya. Ion-ionnya membentuk kisi, dan jumlah muatannya nol.
+Logam melepas elektron, nonlogam menerimanya. Jumlah muatannya nol.
 
 ### Sifat senyawa ion
-Titik lelehnya tinggi, keras, tetapi rapuh. Menghantar listrik saat meleleh atau larut, tidak saat padat.
+Keras, rapuh, dan sulit meleleh. Menghantar listrik saat cair atau larut, tidak saat padat.
 
 ### Ikatan kovalen
-Tunggal 2 elektron, rangkap dua 4, rangkap tiga 6. Makin banyak pasangan, makin pendek dan makin kuat.
+Tunggal 2 elektron, rangkap dua 4, rangkap tiga 6. Ikatan koordinasi: kedua elektronnya dari satu atom, $\mathrm{N \rightarrow O}$.
 
 ### Struktur Lewis
-Jumlahkan elektron valensi, hubungkan atomnya, penuhi atom tepi, lalu atom tengah. Kalau kurang, buat ikatan rangkap.
-
-### Ikatan koordinasi
-Kedua elektronnya dari satu atom, digambar dengan panah: $\mathrm{N \rightarrow O}$.
-
-### Penyimpangan oktet
-Kurang: Be dan B. Ganjil: $\mathrm{NO_2}$. Lebih dari 8: atom tengah dari periode 3 ke bawah.
-
-### Kepolaran ikatan
-Elektron condong ke atom yang lebih elektronegatif (δ−). Batas selisih 0,4 dan 1,8 hanya panduan.
+Jumlahkan elektron valensi, penuhi atom tepi, lalu atom tengah. Kalau kurang, buat ikatan rangkap.
 
 ### Ikatan logam
-Ion positif di lautan elektron. Karena itu logam menghantar listrik dan bisa ditempa.
+Ion positif di lautan elektron, jadi logam menghantar listrik dan bisa ditempa.
+
+### Kepolaran
+Ikatan: elektron condong ke atom yang lebih elektronegatif (δ−). Molekul: nonpolar kalau tarikannya habis.
 
 ### Sudut ikatan
-Tanpa pasangan bebas: 180°, 120°, 109,5°. Pasangan bebas menyempitkannya: $\mathrm{AX_3E}$ 107° dan $\mathrm{AX_2E_2}$ 104,5°.
+Tanpa pasangan bebas 180°, 120°, 109,5°. Pasangan bebas menyempitkannya: $\mathrm{AX_3E}$ 107°, $\mathrm{AX_2E_2}$ 104,5°.
 
 ### Lima dan enam pasang
-- $\mathrm{AX_4E}$ jungkat-jungkit
-- $\mathrm{AX_3E_2}$ bentuk T
-- $\mathrm{AX_2E_3}$ linear
-- $\mathrm{AX_5E}$ piramida segi empat
-- $\mathrm{AX_4E_2}$ segi empat datar
+$\mathrm{AX_4E}$ jungkat-jungkit, $\mathrm{AX_3E_2}$ bentuk T, $\mathrm{AX_2E_3}$ linear, $\mathrm{AX_5E}$ piramida segi empat, $\mathrm{AX_4E_2}$ segi empat datar.
 
 ### Hibridisasi
-Banyak orbital hibrid sama dengan banyak kelompok elektron. Ikatan rangkap dihitung satu.
-
-### Kepolaran molekul
-Nonpolar kalau bentuknya simetris dan semua atom tepinya sama. Selain itu, polar.
+Satu kelompok elektron, satu orbital hibrid. Ikatan rangkap dihitung satu.
 
 ### Gaya antarmolekul
-London: ada di semua molekul, makin kuat kalau awannya makin besar. Dipol–dipol: sesama molekul polar. Ikatan hidrogen: paling kuat di antara molekul kecil.
+London: di semua molekul, makin kuat kalau awannya makin besar. Dipol–dipol: sesama molekul polar. Ikatan hidrogen: H pada N, O, atau F.
 
 ### Kelarutan
-Zat polar dan ion larut di air. Zat nonpolar larut di pelarut nonpolar.
+Polar bercampur dengan polar, nonpolar dengan nonpolar.
 :::
 
 ## Jebakan umum | Cari yang pernah kamu lakukan
