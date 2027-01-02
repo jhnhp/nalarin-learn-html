@@ -443,4 +443,101 @@
   });
   const singgah = new Set(), pernah = (z, ...semua) => { if(semua.includes(z)) singgah.add(z); return semua.every(x => singgah.has(x)); };
   misi('ionisasi', {puncak: k => k.z === 2, lembah: k => pernah(k.z, 3, 11, 19), turun: k => pernah(k.z, 5, 8)});
+
+  /* ---------- 17. melepas elektron satu per satu. Energi ionisasi berturut-turut dari NIST, kJ/mol ---------- */
+  buat('kupas', isi => {
+    const ATOM = [['Na', 'natrium', 11, [2, 8, 1], [496, 4562, 6910, 9546]], ['Al', 'aluminium', 13, [2, 8, 3], [578, 1817, 2745, 11577, 14842]], ['X', 'atom X', 6, [2, 4], [1086, 2353, 4621, 6223, 37831]]]; let a = 0, k = 0, u = 1, gol = -1, henti = null;
+    const pilih = pilihan(isi, 'Atom', ['Natrium', 'Aluminium', 'Atom X'], i => { a = i; k = 0; u = 1; gol = -1; stop(); gambarkan(); segar(); }), s = bidang(isi, 208, 'Kiri: atom dan elektronnya. Kanan: energi untuk melepas setiap elektron, digambar sebagai batang.'); s.style.marginTop = '10px';
+    const stop = () => { henti && henti(); henti = null; }, [b1] = tombol(isi, ['Lepas satu elektron', () => { if(henti || k >= ATOM[a][4].length) return; k++; u = 0; henti = gerakkan(.55, t => { u = t / .55; gambarkan(); }, () => { henti = null; u = 1; gambarkan(); segar(); }); }], ['↺', () => { stop(); k = 0; u = 1; gol = -1; gambarkan(); segar(); }, 'Kembalikan elektronnya']);
+    const kotakGol = el('<div style="margin-top:10px"></div>'); isi.appendChild(kotakGol); const pilihGol = pilihan(kotakGol, 'Golongan atom X', ['IA', 'IIA', 'IIIA', 'IVA', 'VA'], i => { gol = i; segar(); }), kata = kabar(isi);
+    function gambarkan(){
+      const [n, , z, K, E] = ATOM[a], X = a === 2, lebar = 104 / Math.max(...E), sisa = [...K]; let t = '', terbang = null; for(let i = 0; i < k; i++){ let q = sisa.length - 1; while(!sisa[q]) q--; sisa[q]--; if(i === k - 1) terbang = [q, sisa[q]]; }
+      const R = i => 28 + i * 21, titik = (q, j, jauh = 1, pekat = 1) => { const m = K[q], v = -Math.PI / 2 + 2 * Math.PI * j / m + q * .5, r = R(q) * jauh; return `<circle cx="${r1(78 + r * Math.cos(v))}" cy="${r1(84 + r * Math.sin(v))}" r="5" ${warna(q === K.length - 1 ? J : D)} opacity="${r1(pekat)}"/>`; };
+      if(X) t += `<circle cx="78" cy="84" r="62" style="fill:var(--surface-2);stroke:${SAMAR}" stroke-width="2" stroke-dasharray="6 5"/>` + teks(78, 97, '?', 'style="font-size:38px;stroke:none"') + (terbang && u < 1 ? `<circle cx="${r1(78 + (62 + 34 * u) * .7)}" cy="${r1(84 - (62 + 34 * u) * .7)}" r="5" ${warna(J)} opacity="${r1(1 - u)}"/>` : '');
+      else t += K.map((m, q) => `<circle cx="78" cy="84" r="${R(q)}" fill="none" style="stroke:${sisa[q] ? SAMAR : 'var(--line-2)'}" stroke-width="1.6" ${sisa[q] ? '' : 'stroke-dasharray="3 5"'}/>`).join('') + `<circle cx="78" cy="84" r="15" fill="#d9493a"/><text x="78" y="89" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">${z}+</text>` + sisa.map((m, q) => Array.from({length: m}, (_, j) => titik(q, j)).join('')).join('') + (terbang && u < 1 ? titik(terbang[0], terbang[1], 1 + .7 * u, 1 - u) : '');
+      t += teks(78, 184, n + (k ? (k > 1 ? pangkat(k) : '') + '⁺' : ''), 'style="font-size:19px"') + kecil(172, 14, 'energi (kJ/mol)', 'start');
+      t += E.map((e, i) => { const y = 24 + i * 35, ada = i < k, v = i === k - 1 ? u : 1, dalam = i >= K[K.length - 1], w = X && gol !== 3 ? U : dalam ? D : J; return kecil(184, y + 18, i + 1, 'end') + (ada ? `<rect x="192" y="${y + 1}" width="${r1(Math.max(3, e * lebar * v))}" height="24" rx="4" ${warna(w)}/>` + kecil(198 + Math.max(3, e * lebar * v), y + 18, tulis(e), 'start', TINTA) : garis(`M192 ${y + 13}h16`, 'var(--line-2)', 3)); }).join(''); s.innerHTML = t;
+    }
+    function segar(){
+      const [, nama, , K, E] = ATOM[a], v = K[K.length - 1], X = a === 2, kali = k > 1 ? E[k - 1] / E[k - 2] : 0, lompat = k > v; kotakGol.style.display = X ? '' : 'none'; if(X) pilihGol(gol); b1.disabled = k >= E.length; const benar = X && gol === 3 && k > v;
+      kata(X ? gol >= 0 ? k <= v ? 'Terlalu cepat menebak. Lepas elektronnya sampai ada batang yang melompat.' : benar ? 'Benar. Ada empat elektron sebelum lompatan, jadi <b>golongan IVA</b>. Atom X itu karbon.' : 'Belum. Hitung banyak batang sebelum lompatan yang besar.' : !k ? 'Isi atom ini disembunyikan. Lepas elektronnya, lalu tentukan golongannya.' : lompat ? `Lompat! ${tulis(kali, 0)} kali elektron sebelumnya. Jadi, golongan berapa?` : `Elektron ke-${k} butuh ${tulis(E[k - 1])} kJ/mol. Teruskan.`
+        : !k ? `Elektron terluar ${nama} berwarna jingga, ada ${v}. Lepas satu per satu.` : k === v + 1 ? `<b>Lompat!</b> Elektron ke-${k} butuh ${tulis(kali, 0)} kali energi elektron sebelumnya, sebab kulit terluarnya sudah habis.` : lompat ? `Tetap mahal, sebab elektron ke-${k} juga dari kulit dalam.` : k === v ? `Elektron terluarnya habis. Coba lepas satu lagi.` : `Baru ${k} dari ${v} elektron terluar. Teruskan.`, X && gol >= 0 && !benar ? 'no' : benar || (!X && lompat) ? 'ok' : '');
+      lapor(isi, {a, k, lompat, benar});
+    }
+    pilih(0); gambarkan(); segar();
+  });
+  misi('kupas', {natrium: k => k.a === 0 && k.lompat, aluminium: k => k.a === 1 && k.lompat, x: k => k.benar});
+
+  /* ---------- 18. peta afinitas elektron (kJ/mol yang dilepas; 0 = tidak melepas) dan keelektronegatifan (skala di buku, hlm. 24) ---------- */
+  buat('peta', isi => {
+    const T = 'H 73 2.1|He 0 0|Li 60 1.0|Be 0 1.5|B 27 2.0|C 122 2.5|N 0 3.0|O 141 3.5|F 328 4.0|Ne 0 0|Na 53 0.9|Mg 0 1.2|Al 42 1.5|Si 134 1.8|P 72 2.1|S 200 2.5|Cl 349 3.0|Ar 0 0|K 48 0.8|Ca 2 1.0|Ga 42 1.6|Ge 119 1.8|As 78 2.0|Se 195 2.4|Br 325 2.8|Kr 0 3.0|Rb 47 0.8|Sr 5 1.0|In 29 1.7|Sn 107 1.8|Sb 101 1.9|Te 190 2.1|I 295 2.5|Xe 0 2.6'.split('|').map(t => { const [n, e, x] = t.split(' '), z = SIMBOL.indexOf(n) + 1, [p, c] = letak(z); return {n, z, e: +e, x: +x, p, i: c > 2 ? c - 11 : c - 1}; });
+    let en = false, a = null; const pilih = pilihan(isi, 'Yang dipetakan', ['Afinitas elektron', 'Keelektronegatifan'], i => { en = !!i; a = null; segar(); }), s = bidang(isi, 292, 'Atas: atom yang dipilih menarik elektron. Bawah: unsur golongan utama periode 1 sampai 5, makin pekat berarti makin besar.'); s.style.marginTop = '10px'; const kata = kabar(isi);
+    ketuk(s, 'a', n => { a = T.find(x => x.n === n); segar(); });
+    function segar(){
+      const nilai = x => en ? x.x : x.e, maks = en ? 4 : 349, f = v => en ? tulis(v, 1) : tulis(v); let t = '';
+      if(!en){ const e = a ? a.e : -1; t += `<circle cx="150" cy="32" r="25" style="fill:${a && !e ? 'var(--surface-2)' : U};stroke:${U}" fill-opacity="${a && e ? .25 + .75 * e / maks : .25}" stroke-width="2"/>` + teks(150, 38, a ? a.n : '?', 'style="font-size:18px"') + (a && !e ? `<circle cx="84" cy="32" r="6" ${warna(D)}/>` + garis('M98 32H70M78 25l-8 7l8 7', D, 2.6) + kecil(84, 60, 'pergi lagi') : `<circle cx="72" cy="32" r="6" ${warna(D)}/>` + garis('M84 32H117M109 25l8 7l-8 7', D, 2.6) + kecil(76, 60, 'elektron')) + (a && e ? garis('M184 32q6 -10 12 0t12 0t12 0M214 25l7 7l-7 7', J, 2.8) + teks(290, 38, tulis(e) + ' kJ/mol', warna(J)) : a ? kecil(258, 37, 'tidak melepas energi') : kecil(258, 37, 'energi yang dilepas')); }
+      else { const x = a ? a.x : 0, g = a && x ? jepit((x - 2.1) * 17, -34, 34) : 0; t += `<circle cx="108" cy="32" r="22" style="fill:${U};stroke:${U}" fill-opacity=".45" stroke-width="2"/><circle cx="252" cy="32" r="22" style="fill:${a && !x ? 'var(--surface-2)' : U};stroke:${U}" fill-opacity="${a && x ? .15 + .8 * x / 4 : .15}" stroke-width="2"/>` + teks(108, 38, 'H', 'style="font-size:17px"') + teks(252, 38, a ? a.n : '?', 'style="font-size:17px"') + kecil(78, 37, '2,1', 'end') + kecil(282, 37, a ? (x ? f(x) : 'tidak ada') : '', 'start') + garis('M133 32H227', 'var(--line-2)', 3) + (a && !x ? '' : `<circle cx="${r1(174 + g)}" cy="32" r="5.5" ${warna(D)}/><circle cx="${r1(187 + g)}" cy="32" r="5.5" ${warna(D)}/>`) + kecil(180, 60, a && !x ? 'tidak ikut berikatan' : 'elektron ikatan'); }
+      t += ['IA', 'IIA', 'IIIA', 'IVA', 'VA', 'VIA', 'VIIA', 'VIIIA'].map((r, i) => kecil(26 + i * 44, 84, r)).join('') + T.map(x => { const v = nilai(x), X = 5 + x.i * 44, Y = 92 + (x.p - 1) * 40, ini = x === a, q = v / maks; return `<g data-a="${x.n}" tabindex="0" role="button" aria-label="${NAMA[x.z - 1]}" style="cursor:pointer"><rect x="${X}" y="${Y}" width="42" height="37" rx="7" style="fill:var(--surface-2);stroke:${ini ? 'var(--ink)' : 'var(--line-2)'}" stroke-width="${ini ? 3 : 1.2}"/><rect x="${X}" y="${Y}" width="42" height="37" rx="7" style="fill:${U};pointer-events:none" fill-opacity="${r1(v ? .08 + .87 * q ** 1.25 : 0)}"/><text x="${X + 21}" y="${Y + 24}" text-anchor="middle" font-size="15.5" font-weight="700" style="fill:${q > .62 ? '#fff' : 'var(--ink)'};pointer-events:none">${x.n}</text></g>`; }).join('');
+      s.innerHTML = t; const v = a && nilai(a), N = a && NAMA[a.z - 1], puncak = a && v === maks;
+      kata(!a ? en ? 'Ketuk sebuah unsur untuk mengikatkannya dengan hidrogen.' : 'Ketuk sebuah unsur untuk memberinya satu elektron.' : en ? !v ? `${N} hampir tidak pernah berikatan, jadi di peta ini tidak punya angka.` : puncak ? `Fluorin: <b>4,0</b>. Tidak ada yang menarik elektron ikatan sekuat ini.` : `${N}: <b>${f(v)}</b>. ${v > 2.1 ? 'Elektron ikatannya bergeser ke ' + N.toLowerCase() + '.' : v < 2.1 ? 'Hidrogen menarik lebih kuat, jadi elektronnya bergeser ke hidrogen.' : 'Sama dengan hidrogen, jadi elektronnya di tengah.'}`
+        : !v ? `${N} menolak elektron tambahan. ${a.i === 7 ? 'Kulitnya sudah penuh.' : a.i === 1 ? 'Subkulit s-nya sudah penuh.' : 'Subkulit p-nya sudah setengah penuh.'}` : puncak ? 'Klorin: <b>349 kJ/mol</b>. Tidak ada atom yang melepas energi sebesar ini.' : `${N} melepas <b>${f(v)} kJ/mol</b> saat menangkap satu elektron.`, puncak || (a && !en && !v) ? 'ok' : '');
+      lapor(isi, {en, n: a && a.n, tolak: !!a && !en && !v});
+    }
+    pilih(0); segar();
+  });
+  misi('peta', {klorin: k => !k.en && k.n === 'Cl', tolak: k => k.tolak, fluorin: k => k.en && k.n === 'F'});
+
+  /* ---------- 19. logam alkali di air, dilihat dari atas. Lintasan dan lamanya ilustrasi; urutan, warna api, dan akibatnya dari Chemguide ---------- */
+  buat('alkali', isi => {
+    const L = [['Li', 'litium', 2, 520, 128, 5.5], ['Na', 'natrium', 3, 496, 166, 4.2], ['K', 'kalium', 4, 419, 203, 2.8], ['Rb', 'rubidium', 5, 403, 220, 1.3], ['Cs', 'sesium', 6, 376, 244, 1.1]], CX = 103, CY = 104, MERAH = '#e0529c'; let a = 0, u = 0, henti = null; const coba = new Set();
+    const stop = () => { henti && henti(); henti = null; }, pilih = pilihan(isi, 'Logam', L.map(x => x[0]), i => { a = i; u = 0; stop(); gambarkan(); segar(); }), s = bidang(isi, 222, 'Kiri: wadah berisi air dilihat dari atas. Kanan: kulit elektron logamnya dan energi ionisasinya.'); s.style.marginTop = '10px';
+    const [, atas] = lapis(s, gambar('cawan-air', 0, 1, 206, 206)), [b1] = tombol(isi, ['Jatuhkan ke air', () => { stop(); u = 0; henti = gerakkan(L[a][5], t => { u = t / L[a][5]; gambarkan(); }, () => { henti = null; u = 1; coba.add(a); gambarkan(); segar(); }); kata('Perhatikan jejak merah mudanya …'); }]), kata = kabar(isi);
+    const acak = n => { const v = Math.sin(n * 127.1 + 11.7) * 43758.5453; return v - Math.floor(v); }, jalan = q => a === 0 ? [CX - 20 + 34 * Math.sin(q * 2.6), CY + 18 - 30 * q] : a < 3 ? [CX + 62 * Math.sin(q * (a === 1 ? 8.2 : 11) + .5), CY + 58 * Math.cos(q * (a === 1 ? 5.6 : 8.4))] : [CX, CY];
+    function gambarkan(){
+      const [n, , kulit, , pm] = L[a], ledak = a > 2; let t = '';
+      if(u > 0){
+        t += `<circle cx="${CX}" cy="${CY}" r="84" fill="${MERAH}" fill-opacity="${r1(ledak ? .42 * u : .3 * u * u)}"/>`;
+        if(!ledak) for(let j = 0; j <= 34; j++){ const q = j / 34; if(q > u) break; const [x, y] = jalan(q), r = Math.min(9 + 34 * (u - q), 84 - Math.hypot(x - CX, y - CY)); if(r > 1) t += `<circle cx="${r1(x)}" cy="${r1(y)}" r="${r1(r)}" fill="${MERAH}" fill-opacity=".1"/>`; }
+        if(u < 1){
+          const [x, y] = jalan(u), f = Math.floor(u * 60);
+          if(ledak){ const w = a === 4 ? '#b99bff' : '#e58ab0', R = 20 + 74 * u; t += `<circle cx="${CX}" cy="${CY}" r="${r1(R)}" fill="${w}" fill-opacity="${r1(.75 * (1 - u))}"/><circle cx="${CX}" cy="${CY}" r="${r1(R * .5)}" fill="#fff" fill-opacity="${r1(.95 * (1 - u))}"/>`; for(let j = 0; j < 26; j++){ const v = j * 2.4, d = (30 + 88 * acak(j)) * Math.sqrt(u); t += `<circle cx="${r1(CX + d * Math.cos(v))}" cy="${r1(CY + d * Math.sin(v))}" r="${r1(2 + 3 * acak(j + 40))}" fill="${j % 3 ? '#8fc4ee' : w}" fill-opacity="${r1(1 - u * .7)}"/>`; } }
+          else { const r = 10.5 * Math.cbrt(1 - u) + 1.5, api = a === 2 || (a === 1 && u > .5 && u < .85), w = a === 2 ? '#a77bff' : '#ff9d2e'; for(let j = 0; j < 9; j++){ const v = acak(f * 9 + j) * 6.3, d = r + 2 + 8 * acak(f * 5 + j); t += `<circle cx="${r1(x + d * Math.cos(v))}" cy="${r1(y + d * Math.sin(v))}" r="${r1(1.4 + 2 * acak(j + f))}" fill="#fff" stroke="#7d9cc0" stroke-width=".7"/>`; } if(api) t += `<circle cx="${r1(x)}" cy="${r1(y)}" r="${r1(r + 9 + 3 * acak(f))}" fill="${w}" fill-opacity=".45"/><circle cx="${r1(x)}" cy="${r1(y)}" r="${r1(r + 4)}" fill="${w}" fill-opacity=".7"/>`; t += `<circle cx="${r1(x)}" cy="${r1(y)}" r="${r1(r)}" fill="#cfd6e0" stroke="#6d7686" stroke-width="1.2"/><circle cx="${r1(x - r * .3)}" cy="${r1(y - r * .3)}" r="${r1(r * .3)}" fill="#fff"/>`; }
+        }
+        else if(a === 4) t += garis(`M${CX + 6} ${CY - 4}L${CX + 34} ${CY - 26}L${CX + 41} ${CY - 50}L${CX + 74} ${CY - 66}M${CX + 6} ${CY - 4}L${CX - 22} ${CY + 24}L${CX - 34} ${CY + 60}L${CX - 58} ${CY + 76}M${CX - 22} ${CY + 24}L${CX - 60} ${CY + 6}L${CX - 96} ${CY + 12}`, '#24304f', 2.6);
+      } else t += `<circle cx="${CX}" cy="${CY}" r="12" fill="#cfd6e0" stroke="#6d7686" stroke-width="1.4"/><circle cx="${CX - 4}" cy="${CY - 4}" r="3.6" fill="#fff"/>` + kecil(CX, CY + 32, 'siap dijatuhkan', 'middle', TINTA);
+      const R = pm * .165; for(let k = 1; k <= kulit; k++) t += `<circle cx="284" cy="48" r="${r1(R * k / kulit)}" fill="none" style="stroke:${k === kulit ? J : 'var(--line-2)'}" stroke-width="${k === kulit ? 2 : 1.3}"/>`;
+      t += `<circle cx="284" cy="48" r="3.4" fill="#d9493a"/><circle cx="${r1(284 + R * .77)}" cy="${r1(48 - R * .64)}" r="5.4" ${warna(J)} stroke="var(--surface)" stroke-width="1.4"/>` + kecil(284, 107, `${n}, ${kulit} kulit`, 'middle', TINTA) + kecil(214, 130, 'energi ionisasi', 'start');
+      t += L.map((x, i) => { const y = 136 + i * 17, ada = coba.has(i); return kecil(214, y + 13, x[0], 'start', i === a ? TINTA : SAMAR) + (ada ? `<rect x="238" y="${y + 3}" width="${r1(x[3] * .155)}" height="11" rx="3" ${warna(i === a ? J : U)}/>` + kecil(243 + x[3] * .155, y + 13, x[3], 'start', TINTA) : garis(`M238 ${y + 8.5}h10`, 'var(--line-2)', 3)); }).join(''); atas.innerHTML = t;
+    }
+    function segar(){
+      const AKIBAT = ['Litium mengapung dan <b>mendesis pelan</b> sampai habis.', 'Natrium meleleh menjadi bola dan <b>meluncur</b> di atas air. Kadang gasnya terbakar jingga.', 'Lebih cepat lagi. Gas hidrogennya langsung terbakar, dan apinya <b>ungu muda</b>.', 'Rubidium tenggelam dan <b>langsung memercik</b> ke mana-mana.', 'Sesium <b>meledak</b> begitu menyentuh air. Wadahnya bisa pecah.'];
+      kata(u === 1 ? AKIBAT[a] + (a ? '' : ' Airnya merah muda karena sekarang ada basa.') : 'Airnya diberi fenolftalein, yang menjadi merah muda kalau terkena basa. Tebak dulu apa yang terjadi.', u === 1 ? 'ok' : ''); b1.textContent = u === 1 ? 'Jatuhkan lagi' : 'Jatuhkan ke air';
+      lapor(isi, {a, selesai: u === 1});
+    }
+    pilih(0); gambarkan(); segar();
+  });
+  misi('alkali', {pelan: k => k.selesai && k.a === 0, ungu: k => k.selesai && k.a === 2, pecah: k => k.selesai && k.a === 4});
+
+  /* ---------- 20. halogen saling berebut elektron. Warna larutan dari Chemguide ---------- */
+  buat('rebut', isi => {
+    const X = [['Klorin', 'Cl', '#dcefb4'], ['Bromin', 'Br', '#f39a3c'], ['Iodin', 'I', '#8f4a1c']]; let a = 0, u = 0, henti = null; const coba = new Set();
+    const stop = () => { henti && henti(); henti = null; }, pilih = pilihan(isi, 'Halogen yang diteteskan', X.map(x => x[0]), i => { a = i; u = 0; stop(); gambarkan(); segar(); }), s = bidang(isi, 214, 'Tiga tabung berisi larutan kalium klorida, kalium bromida, dan kalium iodida. Di atasnya pipet berisi halogen.'); s.style.marginTop = '10px';
+    const [b1] = tombol(isi, ['Teteskan', () => { stop(); u = 0; henti = gerakkan(1.7, t => { u = t / 1.7; gambarkan(); }, () => { henti = null; u = 1; coba.add(a); gambarkan(); segar(); }); }]), menang = hasil(isi, X.map(x => x[0] + ' menang')), kata = kabar(isi);
+    const campur = (p, q, t) => '#' + [1, 3, 5].map(i => Math.round(parseInt(p.slice(i, i + 2), 16) * (1 - t) + parseInt(q.slice(i, i + 2), 16) * t).toString(16).padStart(2, '0')).join('');
+    function gambarkan(){
+      s.innerHTML = X.map(([, ion], i) => {
+        const x = 62 + i * 118, reaksi = a < i, akhir = reaksi ? X[i][2] : X[a][2], q = jepit((u - .25) / .7, 0, 1), y0 = 92 - 6 * q, cair = campur('#e6f1fa', akhir, q), tetes = [0, .16, .32].map(d => { const v = (u - d) / .3; return v > 0 && v < 1 ? `<circle cx="${x}" cy="${r1(46 + (y0 - 48) * v * v)}" r="4" fill="${X[a][2]}" stroke="#6b5a3a" stroke-opacity=".45"/>` : ''; }).join('');
+        return `<rect x="${x - 9}" y="0" width="18" height="15" rx="6" fill="#c8463c"/><path d="M${x - 5.5} 15h11v17l-3.5 10h-4l-3.5 -10z" fill="${X[a][2]}" style="stroke:${SAMAR}" stroke-width="1.6"/>` + tetes
+          + `<path d="M${x - 20.5} ${r1(y0)}h41V148a20.5 20.5 0 0 1 -41 0z" fill="${cair}"/><path d="M${x - 23} 58V148a23 23 0 0 0 46 0V58" fill="none" style="stroke:${SAMAR}" stroke-width="2.4"/><path d="M${x - 27} 58h54" style="stroke:${SAMAR}" stroke-width="3.4" stroke-linecap="round"/><path d="M${x - 14} 70V146" stroke="#fff" stroke-opacity=".55" stroke-width="4" stroke-linecap="round"/>`
+          + teks(x, 188, 'K' + ion, 'style="font-size:16px"') + (u === 1 ? kecil(x, 207, reaksi ? ion + '₂ terbentuk' : 'tidak bereaksi', 'middle', reaksi ? H : SAMAR) : kecil(x, 207, u ? '…' : 'bening'));
+      }).join('');
+    }
+    function segar(){
+      menang(...X.map((_, i) => coba.has(i) ? ['2 kali', '1 kali', 'tidak pernah'][i] : '?')); b1.textContent = u === 1 ? 'Teteskan lagi' : 'Teteskan';
+      kata(u < 1 ? `Pipetnya berisi air ${X[a][0].toLowerCase()}. Di tabung mana warnanya akan berubah menjadi warna halogen lain?` : ['Klorin merebut elektron dari bromida dan iodida. <b>Bromin</b> (jingga) dan <b>iodin</b> (cokelat) terbebas.', 'Bromin hanya menang dari iodida. Jingga di dua tabung lain hanya warna bromin yang kamu teteskan.', 'Iodin tidak merebut apa pun. Cokelat di semua tabung hanya warna iodin yang kamu teteskan.'][a], u === 1 ? 'ok' : '');
+      lapor(isi, {a, selesai: u === 1});
+    }
+    pilih(0); gambarkan(); segar();
+  });
+  misi('rebut', {bebas: k => k.selesai && k.a === 0, iodida: k => k.selesai && k.a === 1, kalah: k => k.selesai && k.a === 2});
 })();
