@@ -3,9 +3,12 @@ judul: Jenis Gaya, Massa, dan Berat
 soal: 3, 11
 ringkas: Timbang tas yang sama di Bumi, Mars, dan Bulan. Ada yang berubah dan ada yang tidak.
 pola: sains
+sampul: gambar/mangga-jatuh.webp
 skrip: gaya
 ---
 ## Masalah | Mangga jatuh tanpa disentuh
+
+![Satu mangga lepas dari pohonnya dan sedang jatuh, dilihat seorang anak di dekat keranjang](gambar/mangga-jatuh.webp)
 
 Untuk menendang bola, kakimu harus menyentuhnya. Tetapi mangga yang lepas dari dahannya langsung ditarik ke bawah, padahal tidak ada yang menyentuhnya.
 
@@ -105,4 +108,16 @@ Berat seekor kucing di Bumi 45 N ($g = 10$ m/s²). Massa kucing itu di Bulan ada
 
 Petunjuk: Cari massanya dari berat di Bumi. Apakah massa berubah di Bulan?
 Pembahasan: Massanya $m = \dfrac{w}{g} = \dfrac{45}{10} = 4,5$ kg, dan massa tidak berubah di mana pun. Yang mengecil di Bulan adalah beratnya.
+:::
+
+:::cek
+Tas bermassa 5 kg dibawa ke Mars ($g = 3,7$ m/s²). Beratnya di sana adalah …
+
+- [x] 18,5 N
+- [ ] 5 N
+- [ ] 50 N
+- [ ] 1,35 N
+
+Petunjuk: Kalikan massa dengan gravitasi tempat itu.
+Pembahasan: $w = m \times g = 5 \times 3,7 = 18,5$ N. Angka 50 N muncul kalau memakai gravitasi Bumi.
 :::

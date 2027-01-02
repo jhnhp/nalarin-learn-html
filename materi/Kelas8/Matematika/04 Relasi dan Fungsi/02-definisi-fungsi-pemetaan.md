@@ -3,9 +3,12 @@ judul: Kapan Relasi Menjadi Fungsi
 soal: 1, 11, 13
 ringkas: Tombol yang sama kadang mengeluarkan teh, kadang susu. Mesin seperti itu tidak bisa dipercaya, dan matematika punya nama untuk mesin yang bisa.
 pola: matematika
+sampul: gambar/buka-mesin.webp
 skrip: fungsi
 ---
 ## Teka-teki | Mesin mana yang rusak?
+
+![Seorang anak di depan tiga mesin minuman berwarna biru](gambar/buka-mesin.webp)
 
 Tiga mesin minuman berjajar. Mesin yang baik selalu memberi minuman yang sama setiap kali tombol yang sama ditekan.
 
@@ -119,4 +122,16 @@ Diketahui $A = \{r, s, t\}$ dan $B = \{4, 5\}$. Manakah yang merupakan fungsi da
 
 Petunjuk: Huruf $r$, $s$, dan $t$ harus muncul masing-masing satu kali di depan.
 Pembahasan: Pilihan pertama melupakan $t$. Pilihan kedua memberi $r$ dua pasangan. Pilihan terakhir arahnya dari $B$ ke $A$.
+:::
+
+:::cek
+Untuk fungsi dari $A = \{1, 2, 3\}$ ke $B = \{5, 6, 7, 8\}$, pernyataan yang pasti benar adalah …
+
+- [ ] setiap anggota $B$ punya pasangan
+- [x] setiap anggota $A$ punya tepat satu pasangan
+- [ ] dua anggota $A$ tidak boleh punya pasangan yang sama
+- [ ] $A$ dan $B$ harus sama banyak anggotanya
+
+Petunjuk: Syarat fungsi hanya mengatur himpunan asalnya.
+Pembahasan: Setiap anggota $A$ dipasangkan dengan tepat satu anggota $B$. Anggota $B$ boleh dipakai dua kali atau tidak dipakai.
 :::

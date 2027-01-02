@@ -3,9 +3,12 @@ judul: Hukum III Newton
 soal: 13
 ringkas: Dorong temanmu di atas papan luncur, dan kamu ikut terdorong mundur. Siapa yang menerima gaya lebih besar?
 pola: sains
+sampul: gambar/saling-dorong.webp
 skrip: gaya
 ---
 ## Masalah | Mendorong, tetapi ikut terdorong
+
+![Dua anak berdiri di papan luncur dan saling menempelkan tangan, siap mendorong](gambar/saling-dorong.webp)
 
 Dorong dinding dengan telapak tanganmu. Tanganmu terasa tertekan, seolah-olah dinding mendorong balik. Kalau kamu melakukannya sambil berdiri di papan luncur, kamu malah meluncur mundur.
 
@@ -97,4 +100,16 @@ Sebuah truk menabrak sepeda yang sedang diparkir. Bandingkan gaya truk pada sepe
 
 Petunjuk: Kedua gaya itu pasangan aksi dan reaksi.
 Pembahasan: Kedua gaya sama besar menurut Hukum III. Akibatnya berbeda karena massanya berbeda: sepeda yang ringan mendapat percepatan jauh lebih besar.
+:::
+
+:::cek
+Bumi menarik apel ke bawah. Pasangan gaya reaksinya adalah …
+
+- [x] apel menarik Bumi ke atas
+- [ ] tanah menahan apel ke atas
+- [ ] udara menahan apel ke atas
+- [ ] tangkai menarik apel ke atas
+
+Petunjuk: Tukar pelaku dan penerimanya.
+Pembahasan: Aksinya gaya Bumi pada apel, jadi reaksinya gaya apel pada Bumi. Ketiga gaya lain bekerja pada apel juga, jadi bukan pasangannya.
 :::

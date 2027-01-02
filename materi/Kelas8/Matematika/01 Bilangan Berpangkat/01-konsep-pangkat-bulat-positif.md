@@ -3,9 +3,12 @@ judul: Pangkat sebagai Perkalian Berulang
 soal: 5, 13
 ringkas: Lipat kertas beberapa puluh kali dan tebalnya bisa melewati Bulan. Cari tahu kenapa bilangannya membesar secepat itu.
 pola: matematika
+sampul: gambar/buka-kertas.webp
 skrip: berpangkat
 ---
 ## Teka-teki | Berapa lipatan sampai ke Bulan?
+
+![Anak menunjuk tumpukan kertas yang menjulang di bawah Bulan](gambar/buka-kertas.webp)
 
 Selembar kertas tebalnya kira-kira 0,1 mm. Lipat dua, lalu lipat lagi, dan lagi. Andaikan kertasnya cukup lebar untuk dilipat terus.
 
@@ -112,4 +115,16 @@ Tumpukan kertas yang sudah dilipat 10 kali dilipat sekali lagi. Apa yang terjadi
 
 Petunjuk: Bandingkan $2^{10}$ dan $2^{11}$.
 Pembahasan: $2^{11} = 2^{10} \times 2$. Berapa pun tebalnya sekarang, satu lipatan lagi mengalikannya dengan 2.
+:::
+
+:::cek
+$7^4$ berarti …
+
+- [x] $7 \times 7 \times 7 \times 7$
+- [ ] $7 \times 4$
+- [ ] $4 \times 4 \times 4 \times 4 \times 4 \times 4 \times 4$
+- [ ] $7 + 7 + 7 + 7$
+
+Petunjuk: Angka kecil di atas menunjukkan berapa kali bilangan pokoknya muncul.
+Pembahasan: Bilangan pokoknya 7 dan muncul 4 kali sebagai faktor. $7 \times 4$ adalah penjumlahan 7 sebanyak 4 kali.
 :::

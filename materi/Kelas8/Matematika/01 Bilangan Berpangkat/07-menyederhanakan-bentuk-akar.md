@@ -3,9 +3,12 @@ judul: Menyederhanakan Akar
 soal: 3, 15
 ringkas: Lantai yang sama bisa ditulis dengan dua cara. Tutup dengan ubin yang tepat, dan akarnya menjadi lebih sederhana.
 pola: matematika
+sampul: gambar/buka-ukur.webp
 skrip: berpangkat
 ---
 ## Teka-teki | Satu lantai, dua jawaban
+
+![Dua anak berdiri di kedua sisi lantai persegi berwarna biru](gambar/buka-ukur.webp)
 
 Dua anak mengukur sisi lantai persegi seluas 45. Yang satu menulis $\sqrt{45}$, yang lain $3\sqrt5$.
 
@@ -104,4 +107,16 @@ Nilai dari $\sqrt{36 + 64}$ adalah …
 
 Petunjuk: Jumlahkan dulu isi akarnya.
 Pembahasan: $\sqrt{36 + 64} = \sqrt{100} = 10$. Angka 14 muncul kalau akarnya dipecah menjadi $6 + 8$, padahal akar tidak boleh dipecah pada penjumlahan.
+:::
+
+:::cek
+Bentuk $3\sqrt6$ sama dengan …
+
+- [x] $\sqrt{54}$
+- [ ] $\sqrt{18}$
+- [ ] $\sqrt{162}$
+- [ ] $\sqrt{324}$
+
+Petunjuk: Ubah 3 menjadi akar dulu.
+Pembahasan: $3 = \sqrt9$, jadi $3\sqrt6 = \sqrt{9 \times 6} = \sqrt{54}$.
 :::

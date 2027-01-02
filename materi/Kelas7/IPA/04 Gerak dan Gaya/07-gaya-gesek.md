@@ -3,8 +3,11 @@ judul: Gaya Gesek
 soal: 6, 14, 19
 ringkas: Lemari yang berat menolak bergeser, lalu tiba-tiba terasa ringan. Dorong kotaknya sedikit demi sedikit.
 pola: sains
+sampul: gambar/mendorong-lemari.webp
 ---
 ## Masalah | Lemari yang tidak mau bergeser
+
+![Seseorang mendorong lemari kayu besar di lantai kamar](gambar/mendorong-lemari.webp)
 
 Kamu mendorong lemari pelan-pelan, dan lemarinya diam. Kamu dorong lebih kuat, masih diam. Tiba-tiba lemari itu bergeser, dan setelah itu mendorongnya justru terasa lebih ringan.
 
@@ -93,4 +96,16 @@ Kampas rem sepeda terkena oli. Akibatnya …
 
 Petunjuk: Oli membuat permukaan lebih licin. Rem bekerja dengan apa?
 Pembahasan: Rem memperlambat roda dengan gesekan. Oli membuat permukaannya licin sehingga gaya geseknya berkurang dan rem kurang pakem.
+:::
+
+:::cek
+Sebuah peti bisa ditahan lantai sampai 45 N sebelum bergeser. Peti itu didorong 30 N dan tetap diam. Gaya geseknya adalah …
+
+- [ ] 0 N
+- [ ] 15 N
+- [ ] 45 N
+- [x] 30 N
+
+Petunjuk: Petinya diam, jadi berapa resultan gayanya?
+Pembahasan: Peti diam, jadi resultannya nol dan gesekannya tepat mengimbangi dorongan, yaitu 30 N. Angka 45 N baru tercapai saat peti hampir bergeser.
 :::

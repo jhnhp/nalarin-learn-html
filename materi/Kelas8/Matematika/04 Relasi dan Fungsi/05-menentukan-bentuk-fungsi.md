@@ -3,9 +3,14 @@ judul: Menemukan Rumus Fungsi Linear
 soal: 4, 9, 15
 ringkas: Mesinnya tertutup. Kamu hanya boleh memasukkan bilangan dan melihat hasilnya. Berapa percobaan yang kamu perlukan untuk menebak rumusnya?
 pola: matematika
+sampul: gambar/buka-kotak-rahasia.webp
 skrip: fungsi
 ---
 ## Teka-teki | Bongkar mesin tanpa membukanya
+
+![Kotak terkunci bertanda tanya dengan kartu 1 menjadi 7 dan kartu 4 yang belum terisi](gambar/buka-kotak-rahasia.webp)
+
+Baru satu percobaan yang tercatat: 1 masuk, 7 keluar.
 
 :::tebak percobaan
 Rumus mesinnya berbentuk $f(x) = ax + b$. Berapa percobaan paling sedikit supaya rumusnya pasti?
@@ -104,4 +109,16 @@ Fungsi $f(x) = ax + b$ punya $f(2) = 8$ dan $f(6) = -4$. Nilai $f(4)$ adalah …
 
 Petunjuk: $a = \frac{-4 - 8}{6 - 2}$.
 Pembahasan: $a = \frac{-12}{4} = -3$. Dari $f(2) = 8$, $-6 + b = 8$ sehingga $b = 14$. Jadi $f(4) = -12 + 14 = 2$. Hasil 26 muncul kalau tanda $a$ terbalik.
+:::
+
+:::cek
+Fungsi $f(x) = ax + b$ punya $f(0) = -3$ dan $f(4) = 5$. Rumusnya …
+
+- [x] $f(x) = 2x - 3$
+- [ ] $f(x) = 2x + 3$
+- [ ] $f(x) = 5x - 3$
+- [ ] $f(x) = x + 1$
+
+Petunjuk: Nilai $f(0)$ langsung memberi $b$.
+Pembahasan: $b = -3$. Dari $4a - 3 = 5$, $a = 2$. Rumus $x + 1$ cocok untuk $f(4)$, tetapi tidak untuk $f(0)$.
 :::

@@ -3,9 +3,12 @@ judul: Domain, Kodomain, dan Range
 soal: 3, 8
 ringkas: Kodomain adalah semua hasil yang disediakan. Range hanya yang benar-benar keluar. Keduanya sering dikira sama.
 pola: matematika
+sampul: gambar/buka-kursi.webp
 skrip: fungsi
 ---
 ## Teka-teki | Tujuh kursi, berapa yang diduduki?
+
+![Tiga anak berdiri di samping tujuh kursi yang berjajar](gambar/buka-kursi.webp)
 
 Sebuah aturan mengubah setiap bilangan menjadi kuadratnya. Di seberang sudah tersedia tujuh bilangan sebagai calon hasil.
 
@@ -102,4 +105,16 @@ Fungsi $f(x) = 6 - x$ punya domain $\{1, 2, 4, 8\}$. Range-nya …
 
 Petunjuk: Hitung $6 - x$ untuk setiap anggota domain, termasuk 8.
 Pembahasan: $6 - 1 = 5$, $6 - 2 = 4$, $6 - 4 = 2$, dan $6 - 8 = -2$. Pilihan ketiga muncul kalau 6 malah ditambah $x$.
+:::
+
+:::cek
+Fungsi $f(x) = x^2$ punya domain $\{-3, -1, 0, 1, 3\}$. Banyak anggota range-nya …
+
+- [ ] $5$
+- [x] $3$
+- [ ] $2$
+- [ ] $4$
+
+Petunjuk: Hitung setiap hasilnya, lalu tulis yang sama satu kali saja.
+Pembahasan: Hasilnya 9, 1, 0, 1, 9. Range-nya $\{0, 1, 9\}$, jadi ada 3 anggota.
 :::

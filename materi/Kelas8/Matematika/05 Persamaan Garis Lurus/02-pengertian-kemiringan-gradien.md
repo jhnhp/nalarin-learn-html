@@ -3,9 +3,12 @@ judul: Kemiringan (Gradien)
 soal: 5, 12, 13
 ringkas: Jalur kursi roda yang terlalu curam berbahaya. Seberapa curam yang masih boleh? Kemiringan memberi angkanya.
 pola: matematika
+sampul: gambar/buka-ram.webp
 skrip: garis
 ---
 ## Teka-teki | Seberapa panjang jalurnya?
+
+![Kursi roda di depan teras rumah yang hanya punya tangga](gambar/buka-ram.webp)
 
 Sebuah teras tingginya 90 cm dari tanah. Pengguna kursi roda perlu jalur miring untuk naik ke sana.
 
@@ -114,4 +117,16 @@ Garis yang melalui $(4, 1)$ dan $(4, 9)$ …
 
 Petunjuk: Berapa perubahan mendatarnya?
 Pembahasan: $x$ tetap 4, jadi perubahan mendatarnya 0. Garisnya tegak dan pembagian $8 : 0$ tidak ada artinya.
+:::
+
+:::cek
+Sebuah garis turun 2 satuan setiap 6 satuan ke kanan. Kemiringannya …
+
+- [ ] $\frac13$
+- [ ] $-3$
+- [ ] $3$
+- [x] $-\frac13$
+
+Petunjuk: Turun berarti perubahan tegaknya negatif.
+Pembahasan: $\frac{-2}{6} = -\frac13$. Hasil $-3$ muncul kalau pembagiannya terbalik.
 :::

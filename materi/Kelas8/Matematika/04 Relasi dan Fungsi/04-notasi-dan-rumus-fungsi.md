@@ -3,8 +3,11 @@ judul: Menghitung Nilai Fungsi
 soal: 2, 10, 14
 ringkas: Tulisan f(3) bukan f dikali 3. Itu cara singkat untuk berkata: masukkan 3 ke mesin f, lalu lihat apa yang keluar.
 pola: matematika
+sampul: gambar/buka-mesin-fungsi.webp
 ---
 ## Teka-teki | Mesin yang mengerjakan dua langkah
+
+![Mesin ungu dengan corong. Bola bertanda 5 akan masuk, dan bola bertanda 17 sudah keluar](gambar/buka-mesin-fungsi.webp)
 
 :::svg gambar/mesin-hitung.svg
 latar: gambar/mesin-fungsi.webp
@@ -120,4 +123,16 @@ Diketahui $g(x) = 6x + 5$. Jika $g(m) = 29$, nilai $m$ adalah …
 
 Petunjuk: 29 adalah hasil. Buat persamaan $6m + 5 = 29$.
 Pembahasan: $6m = 24$, jadi $m = 4$. Nilai 179 muncul kalau 29 dimasukkan ke rumus, dan $\frac{17}{3}$ kalau 5 ditambahkan ke 29.
+:::
+
+:::cek
+Diketahui $f(x) = 2x + 7$. Nilai $f(a + 1)$ adalah …
+
+- [ ] $2a + 8$
+- [ ] $2a + 7$
+- [ ] $3a + 7$
+- [x] $2a + 9$
+
+Petunjuk: Ganti setiap $x$ dengan $(a + 1)$, termasuk kurungnya.
+Pembahasan: $2(a + 1) + 7 = 2a + 2 + 7 = 2a + 9$. Hasil $2a + 8$ muncul kalau 1 tidak ikut dikalikan 2.
 :::

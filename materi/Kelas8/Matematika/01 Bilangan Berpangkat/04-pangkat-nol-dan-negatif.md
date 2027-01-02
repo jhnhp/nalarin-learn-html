@@ -3,8 +3,11 @@ judul: Pangkat Nol dan Pangkat Negatif
 soal: 2, 14
 ringkas: Tidak ada "nol faktor" atau "minus dua faktor". Lalu apa arti pangkat nol dan negatif? Ikuti tangganya turun.
 pola: matematika
+sampul: gambar/buka-tangga.webp
 ---
 ## Teka-teki | Apa arti dua pangkat nol?
+
+![Tangga turun bertulisan 8, 4, 2, lalu dua anak tangga bertanda tanya](gambar/buka-tangga.webp)
 
 $2^3$ berarti ada tiga faktor 2. Lalu apa arti $2^0$? Dan apa mungkin ada $2^{-1}$?
 
@@ -111,4 +114,16 @@ Bentuk $\dfrac{m^2}{m^5}$ sama dengan …
 
 Petunjuk: Kurangkan pangkatnya, lalu ubah pangkat negatif menjadi kebalikan.
 Pembahasan: $m^{2-5} = m^{-3} = \dfrac{1}{m^3}$. Kamu juga bisa mencoret dua faktor $m$ di atas dan di bawah, sehingga tersisa tiga faktor $m$ di bawah.
+:::
+
+:::cek
+Urutan dari yang terkecil adalah …
+
+- [ ] $2^0,\ 2^{-2},\ 2^{-4}$
+- [ ] $2^{-2},\ 2^{-4},\ 2^0$
+- [ ] $2^0,\ 2^{-4},\ 2^{-2}$
+- [x] $2^{-4},\ 2^{-2},\ 2^0$
+
+Petunjuk: Tulis setiap bilangan sebagai pecahan.
+Pembahasan: Nilainya $\frac1{16}$, $\frac14$, dan 1. Makin kecil pangkatnya, makin kecil nilainya.
 :::

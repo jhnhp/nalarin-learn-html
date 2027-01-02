@@ -60,6 +60,8 @@ async function load(){
     $('s-sub').textContent = data.difficulty_summary || data.subtitle || 'Pastikan koneksi internet stabil sebelum mulai.';
     $('s-count').textContent = data.total_questions + ' soal';
     setBack();
+    const lapor = 'https://wa.me/6282226730011?text=' + encodeURIComponent(`Halo Nalarin, saya menemukan kesalahan di kuis "${data.title || JSON_PATH}" (${JSON_PATH}), soal nomor `);
+    document.querySelectorAll('[data-lapor]').forEach(a => { a.href = lapor; });
     try{ $('name').value = localStorage.getItem('nalarin:nama') || ''; }catch(e){}
     const saved = store.get();
     if(saved && saved.name && saved.answers && saved.answers.length === data.total_questions){

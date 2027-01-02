@@ -3,9 +3,12 @@ judul: Titik Acuan, Jarak, dan Perpindahan
 soal: 8
 ringkas: Seberapa jauh kamu berjalan dan seberapa jauh kamu berpindah bisa sangat berbeda. Coba sendiri di peta berpetak.
 pola: sains
+sampul: gambar/kereta-peron.webp
 skrip: gerak
 ---
 ## Masalah | Kamu diam atau bergerak?
+
+![Kereta melaju di samping peron; dua penumpang duduk di dalam dan seorang lagi berdiri di peron](gambar/kereta-peron.webp)
 
 Kamu duduk di kereta yang sedang melaju. Penumpang di sebelahmu bilang kamu diam. Orang di peron bilang kamu bergerak cepat.
 
@@ -111,4 +114,16 @@ Dimas berenang dari ujung A ke ujung B kolam sepanjang 25 m, lalu kembali ke uju
 
 Petunjuk: Bandingkan posisi awal dan posisi akhirnya.
 Pembahasan: Lintasannya $25 + 25 = 50$ m. Posisi akhirnya sama dengan posisi awal, yaitu ujung A, jadi perpindahannya 0 m.
+:::
+
+:::cek
+Kamu berjalan 8 langkah ke timur, lalu 3 langkah ke barat. Perpindahanmu adalah …
+
+- [ ] 11 langkah ke timur
+- [ ] 5 langkah ke barat
+- [ ] 3 langkah ke barat
+- [x] 5 langkah ke timur
+
+Petunjuk: Bayangkan garis lurus dari tempat awal ke tempat akhirmu.
+Pembahasan: Setelah kembali 3 langkah, kamu berada $8 - 3 = 5$ langkah di timur tempat awal. Angka 11 adalah jaraknya, bukan perpindahannya.
 :::

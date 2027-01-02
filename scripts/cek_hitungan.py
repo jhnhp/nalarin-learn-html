@@ -379,7 +379,8 @@ def periksa(tex):
             elif not (kini[i] and kini[i + 1]):
                 hasil.append("lihat")
             elif kini[i][1] or kini[i + 1][1]:
-                hasil.append("benar" if sama(i, h, i + 1) else "beda")
+                # x < 10 bisa benar untuk sebagian nilai saja, jadi pertidaksamaan berhuruf tidak dipastikan dengan nilai acak
+                hasil.append("lihat" if h in "<>≤≥" else "benar" if sama(i, h, i + 1) else "beda")
     return hasil
 
 

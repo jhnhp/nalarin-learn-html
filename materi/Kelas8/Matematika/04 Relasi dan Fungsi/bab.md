@@ -22,3 +22,5 @@ Kekeliruan lain, tidak dipakai di pelajaran:
 Gaya baru dipasang 23 Desember 2026. Alat ada di alat/fungsi.js, langkah misinya di uji-alat.js. Benda di gambar dan alatnya dirender dari contoh/blender/adegan_kelas8.py (ilustrasi). Simulasi lama tetap: diagram-panah (pelajaran 2) dan mesin-fungsi (pelajaran 4).
 
 Semua tarif, tombol mesin, nama anak, tinggi lilin, dan isi bak adalah contoh rekaan. Tidak ada angka dari luar buku.
+
+Gambar pembuka dan sampul tiap pelajaran (23 Desember 2026) dirender dari contoh/blender/adegan_sampul8.py, supaya sama dengan pola SMA.

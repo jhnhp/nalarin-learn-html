@@ -3,9 +3,12 @@ judul: Persamaan Garis Lurus dan Grafiknya
 soal: 3, 6, 14
 ringkas: Lilin yang menyala memendek sama banyak setiap jam. Kalau ujung-ujungnya dihubungkan, bentuk apa yang muncul?
 pola: matematika
+sampul: gambar/buka-lilin.webp
 skrip: garis
 ---
 ## Teka-teki | Ujung lilin yang berbaris
+
+![Lima lilin menyala, tingginya makin pendek dari kiri ke kanan](gambar/buka-lilin.webp)
 
 :::svg gambar/lilin-ujung.svg
 latar: gambar/lilin-baris.webp
@@ -111,4 +114,16 @@ Mana yang **bukan** persamaan garis lurus?
 
 Petunjuk: Lihat pangkat $x$ dan $y$.
 Pembahasan: Pada $y = x^2 + 1$, pangkat $x$ adalah 2. Untuk $x = 0, 1, 2$ hasilnya 1, 2, 5. Kenaikannya tidak sama, jadi titiknya tidak berbaris lurus.
+:::
+
+:::cek
+Garis $3x + 7y = 21$ memotong sumbu $x$ di titik …
+
+- [x] $(7, 0)$
+- [ ] $(0, 3)$
+- [ ] $(3, 0)$
+- [ ] $(21, 0)$
+
+Petunjuk: Di sumbu $x$, nilai $y$ adalah 0.
+Pembahasan: $3x = 21$, jadi $x = 7$. Titik $(0, 3)$ adalah titik potong dengan sumbu $y$.
 :::

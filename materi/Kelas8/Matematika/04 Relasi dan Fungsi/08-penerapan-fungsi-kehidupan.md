@@ -3,9 +3,12 @@ judul: Fungsi untuk Tarif dan Sandi
 soal: 12, 17, 18, 19, 20
 ringkas: Ongkos kirim dan pesan rahasia memakai ide yang sama: satu masukan, satu hasil, dan kadang harus dibaca mundur.
 pola: matematika
+sampul: gambar/buka-sandi.webp
 skrip: fungsi
 ---
 ## Teka-teki | Apa arti GRQDW?
+
+![Roda sandi kayu, amplop, dan kertas bertulisan GRQDW](gambar/buka-sandi.webp)
 
 Seorang teman mengirim pesan **GRQDW**. Katanya, setiap huruf digeser beberapa tempat dalam urutan alfabet.
 
@@ -113,4 +116,16 @@ Huruf A sampai Z diberi nomor 1 sampai 26 dan disandikan dengan $f(n) = 5n + 2$.
 
 Petunjuk: Kurangi 2, lalu bagi 5.
 Pembahasan: $(52 - 2) : 5 = 10$ (J), $(7 - 2) : 5 = 1$ (A), dan $(67 - 2) : 5 = 13$ (M).
+:::
+
+:::cek
+Tarif parkir Rp3.000 untuk jam pertama dan Rp2.000 untuk setiap jam berikutnya. Biaya parkir $t$ jam ($t \ge 1$, bilangan bulat) adalah …
+
+- [ ] $P(t) = 3.000t + 2.000$
+- [ ] $P(t) = 2.000t + 3.000$
+- [x] $P(t) = 2.000t + 1.000$
+- [ ] $P(t) = 5.000t$
+
+Petunjuk: Uji setiap rumus dengan $t = 1$ dan $t = 2$.
+Pembahasan: Untuk 1 jam Rp3.000 dan untuk 2 jam Rp5.000. Hanya $2.000t + 1.000$ yang cocok dengan keduanya.
 :::

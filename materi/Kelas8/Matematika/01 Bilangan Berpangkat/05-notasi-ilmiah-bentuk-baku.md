@@ -3,6 +3,7 @@ judul: Bentuk Baku
 soal: 4, 11, 17, 18
 ringkas: Satu angka nol yang terlewat membuat hasilnya meleset 10 kali lipat. Ini cara ilmuwan menulis bilangan raksasa dan bilangan mungil.
 pola: matematika
+sampul: gambar/bulan-dan-sel-darah.webp
 skrip: berpangkat
 ---
 ## Teka-teki | Cari nol yang hilang
@@ -109,4 +110,16 @@ Sebuah satelit TV berada $3,6 \times 10^7$ m di atas Bumi. Sinyalnya merambat de
 
 Petunjuk: Waktu adalah jarak dibagi kecepatan. Kurangkan pangkat 10-nya: $7 - 8$.
 Pembahasan: $\dfrac{3,6 \times 10^7}{3 \times 10^8} = 1,2 \times 10^{-1} = 0,12$ detik. $1,08 \times 10^{16}$ muncul kalau jarak dikalikan dengan kecepatan.
+:::
+
+:::cek
+Bilangan mana yang paling besar?
+
+- [ ] $9,8 \times 10^4$
+- [x] $1,2 \times 10^6$
+- [ ] $7 \times 10^5$
+- [ ] $5,5 \times 10^{-7}$
+
+Petunjuk: Bandingkan pangkat 10-nya dulu.
+Pembahasan: $10^6$ paling besar, jadi $1,2 \times 10^6$ menang walaupun angka depannya paling kecil.
 :::

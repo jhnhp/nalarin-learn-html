@@ -3,9 +3,12 @@ judul: Relasi dan Cara Menyajikannya
 soal: 7
 ringkas: Siapa suka jajanan apa? Satu cerita ini bisa digambar dengan panah, dengan titik, atau ditulis sebagai pasangan.
 pola: matematika
+sampul: gambar/buka-kantin.webp
 skrip: fungsi
 ---
 ## Teka-teki | Satu cerita, berapa gambar?
+
+![Tiga anak di depan meja kantin berisi donat, apel, es teh, dan semangka](gambar/buka-kantin.webp)
 
 Ani suka donat. Budi suka es teh. Cici belum memilih. Kamu harus mencatatnya untuk belanja, tanpa menulis kalimat panjang.
 
@@ -106,4 +109,16 @@ Di diagram Cartesius relasi dari $A$ ke $B$, ada dua titik di atas anggota $a$ y
 
 Petunjuk: Anggota $A$ ada di sumbu mendatar. Titik di atas $a$ menunjukkan pasangannya.
 Pembahasan: Setiap titik mewakili satu pasangan. Dua titik di atas $a$ berarti $a$ dipasangkan dengan dua anggota $B$. Itu boleh dalam relasi.
+:::
+
+:::cek
+Relasi $\{(2, 5), (3, 6), (4, 7)\}$ dari himpunan pertama ke himpunan kedua adalah …
+
+- [x] tiga kurangnya dari
+- [ ] tiga lebihnya dari
+- [ ] setengah dari
+- [ ] faktor dari
+
+Petunjuk: Baca dari kiri: 2 itu apanya 5?
+Pembahasan: 2 tiga kurangnya dari 5, 3 tiga kurangnya dari 6, dan 4 tiga kurangnya dari 7.
 :::

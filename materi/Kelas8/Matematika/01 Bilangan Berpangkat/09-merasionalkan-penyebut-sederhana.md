@@ -3,9 +3,12 @@ judul: Merasionalkan Penyebut
 soal: 10
 ringkas: Membagi dengan 1,41421… itu repot. Ada cara mengganti bentuknya tanpa mengubah nilainya.
 pola: matematika
+sampul: gambar/buka-papan-tulis.webp
 skrip: berpangkat
 ---
 ## Teka-teki | Dua pecahan, mana yang lebih mudah dihitung?
+
+![Papan tulis berisi pecahan 1 per akar 2 dan akar 2 per 2](gambar/buka-papan-tulis.webp)
 
 Hitung $\dfrac{1}{\sqrt2}$ tanpa kalkulator. Kamu harus membagi 1 dengan 1,41421… Sekarang hitung $\dfrac{\sqrt2}{2}$, yaitu setengah dari 1,41421… Hasilnya langsung terlihat: sekitar 0,707.
 
@@ -107,4 +110,16 @@ Pecahan $\dfrac{2}{\sqrt7 - 1}$ dikalikan dengan apa supaya penyebutnya rasional
 
 Petunjuk: Balik tanda di tengahnya. Ingat, pengalinya harus bernilai 1.
 Pembahasan: $(\sqrt7 - 1)(\sqrt7 + 1) = 7 - 1 = 6$, jadi akarnya hilang. $\dfrac{1}{\sqrt7 + 1}$ nilainya bukan 1, sehingga nilai pecahannya ikut berubah.
+:::
+
+:::cek
+Bentuk rasional dari $\sqrt{\dfrac35}$ adalah …
+
+- [ ] $\dfrac{\sqrt{15}}{3}$
+- [ ] $\dfrac{\sqrt3}{5}$
+- [ ] $\dfrac{3\sqrt5}{5}$
+- [x] $\dfrac{\sqrt{15}}{5}$
+
+Petunjuk: Tulis dulu sebagai $\frac{\sqrt3}{\sqrt5}$.
+Pembahasan: $\frac{\sqrt3}{\sqrt5} \times \frac{\sqrt5}{\sqrt5} = \frac{\sqrt{15}}{5}$.
 :::

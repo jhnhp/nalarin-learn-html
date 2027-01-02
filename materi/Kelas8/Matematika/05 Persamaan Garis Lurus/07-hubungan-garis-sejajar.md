@@ -3,9 +3,14 @@ judul: Garis Sejajar
 soal: 10, 15
 ringkas: Dua rel kereta tidak pernah bertemu, sejauh apa pun memanjang. Angka apa yang harus sama supaya dua garis begitu?
 pola: matematika
+sampul: gambar/buka-rel.webp
 skrip: garis
 ---
 ## Teka-teki | Rel yang tidak pernah bertemu
+
+![Rel kereta lurus yang tampak menyempit di kejauhan](gambar/buka-rel.webp)
+
+Di kejauhan kedua rel tampak bertemu. Itu hanya karena jauh.
 
 :::svg gambar/jarak-rel.svg
 latar: gambar/rel.webp
@@ -109,4 +114,16 @@ Garis melalui $(-3, 2)$ dan sejajar dengan $y = -2x + 5$ adalah …
 
 Petunjuk: Masukkan $(-3, 2)$ ke $y = -2x + c$.
 Pembahasan: $2 = -2 \times (-3) + c = 6 + c$, jadi $c = -4$.
+:::
+
+:::cek
+Garis $y = (k - 1)x + 2$ sejajar dengan $y = 3x - 7$. Nilai $k$ adalah …
+
+- [ ] $3$
+- [x] $4$
+- [ ] $2$
+- [ ] $-7$
+
+Petunjuk: Samakan kemiringan kedua garis.
+Pembahasan: $k - 1 = 3$, jadi $k = 4$.
 :::

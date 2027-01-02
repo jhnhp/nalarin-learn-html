@@ -3,9 +3,12 @@ judul: Membaca Garis di Dunia Nyata
 soal: 17, 18, 19, 20
 ringkas: Tangki yang bocor, tagihan, dan harga barang bekas bisa ditulis sebagai garis. Dua angkanya selalu bercerita.
 pola: matematika
+sampul: gambar/buka-tandon.webp
 skrip: garis
 ---
 ## Teka-teki | Kapan tangkinya habis?
+
+![Tangki air biru di atas menara, airnya mengalir ke ember](gambar/buka-tandon.webp)
 
 Sebuah tangki berisi 80 liter. Setiap menit airnya berkurang 10 liter.
 
@@ -108,4 +111,16 @@ Seorang anak punya tabungan Rp150.000 dan mengambil Rp12.000 setiap minggu. Sete
 
 Petunjuk: Persamaannya $y = -12.000x + 150.000$.
 Pembahasan: $12.000x = 150.000 - 54.000 = 96.000$, jadi $x = 8$. Hasil 12,5 adalah waktu sampai tabungannya habis.
+:::
+
+:::cek
+Tinggi air di kolam mengikuti $h = 120 - 8t$, dengan $h$ dalam cm dan $t$ dalam jam. Arti $-8$ adalah …
+
+- [ ] air habis setelah 8 jam
+- [ ] tinggi air mula-mula 8 cm
+- [ ] air naik 8 cm setiap jam
+- [x] air turun 8 cm setiap jam
+
+Petunjuk: Angka di depan $t$ menunjukkan perubahan setiap jam.
+Pembahasan: Setiap $t$ bertambah 1, $h$ berkurang 8. Air baru habis setelah 15 jam.
 :::

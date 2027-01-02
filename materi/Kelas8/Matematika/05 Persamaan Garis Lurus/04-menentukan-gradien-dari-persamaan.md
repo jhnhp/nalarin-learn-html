@@ -3,8 +3,13 @@ judul: Membaca Kemiringan dari Persamaan
 soal: 1, 2
 ringkas: Kemiringan sudah tertulis di dalam persamaannya. Kamu hanya perlu tahu bentuk yang membuatnya terlihat.
 pola: matematika
+sampul: gambar/buka-tanaman.webp
 ---
 ## Teka-teki | Angka mana yang membuat garis miring?
+
+![Empat pot tanaman, setiap pot lebih tinggi sama banyak dari pot sebelumnya](gambar/buka-tanaman.webp)
+
+Tanaman ini tingginya 2 cm saat ditanam, lalu bertambah 5 cm setiap minggu. Tingginya setelah $x$ minggu adalah $y = 5x + 2$.
 
 :::tebak angka
 Pada $y = 5x + 2$, angka mana yang mengatur kemiringan?
@@ -101,4 +106,16 @@ Garis mana yang paling curam?
 
 Petunjuk: Curamnya garis dilihat dari besar angkanya, tanpa memedulikan tanda.
 Pembahasan: Kemiringannya berturut-turut $-6$, $4$, $-1$, dan $5$. Tanpa tanda, 6 yang paling besar. Tanda negatif hanya berarti garisnya turun.
+:::
+
+:::cek
+Garis $-3y = 6x + 12$ …
+
+- [ ] kemiringannya 6 dan memotong sumbu $y$ di 12
+- [ ] kemiringannya 2 dan memotong sumbu $y$ di 4
+- [ ] kemiringannya $-2$ dan memotong sumbu $y$ di 4
+- [x] kemiringannya $-2$ dan memotong sumbu $y$ di $-4$
+
+Petunjuk: Bagi kedua ruas dengan $-3$.
+Pembahasan: $y = -2x - 4$. Suku 12 juga ikut dibagi $-3$.
 :::
