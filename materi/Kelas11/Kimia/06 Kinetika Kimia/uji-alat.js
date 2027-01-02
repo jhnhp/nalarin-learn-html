@@ -50,4 +50,8 @@ module.exports = {
     kunci: `tombol('Ukur laju'); geser(0, 8); tombol('Ukur laju'); await harap('k tetap', 'tetap'); geser(1, 1); tombol('Ukur laju'); await harap('suhu lain', 'suhu'); geser(1, 3); tombol('Ukur laju'); await harap('k terbesar', 'besar');`,
     satuan: `for(const [i, m] of [[1, 'satu'], [2, 'dua'], [3, 'tiga']]){ $$('.segmen button')[i].click(); tombol('Coret'); await tunggu(900); await harap('orde ' + i, m); }`,
   },
+  'mekanisme-reaksi-dan-tahap-penentu': {
+    antre: `for(const [V, m] of [[[60, 20, 40], 'aduk'], [[40, 40, 40], 'empat'], [[20, 40, 40], 'lain']]){ V.forEach((v, i) => geser(i, v)); tombol('Jalankan'); for(let i = 0; i < 40 && !akar.textContent.includes('roti jadi.'); i++) await tunggu(250); await harap('misi ' + m, m); }`,
+    estafet: `for(const [c, d, m] of [[1, 1, 'jadi'], [1, 3, 'co'], [3, 1, 'no2']]){ geser(0, c); geser(1, d); tombol('Jalankan'); for(let i = 0; i < 60 && $$('.angka b')[1].textContent === '?'; i++) await tunggu(250); await harap('misi ' + m, m); }`,
+  },
 };

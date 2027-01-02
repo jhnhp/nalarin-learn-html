@@ -13,6 +13,7 @@ from adegan_f11_kinematika import _padang, _truk, CAT
 from adegan_fisika import pohon, cemara
 from adegan_sistem_linear import _mobil
 from adegan_f11_termodinamika import _panci, _tutup, _dapur, _uap
+from adegan_m11_fungsi import _roti
 
 HURUF = next((p for p in ('C:/Windows/Fonts/segoeuib.ttf', '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf') if os.path.exists(p)), '')
 def tulis(isi, ukuran, pos, w='#2b2f38', rot=(pi / 2, 0, 0), tebal=.003, **o): return _teks(isi, ukuran, pos, mat('tulis' + w, w, .6), rot, tebal, huruf=HURUF, **o)
@@ -369,3 +370,34 @@ def k11l_peroksida():
     for i in range(-7, 8):
         for j in range(5): kubus((1.92, .1, 1.92), (2 * i, 3.1, .9 + 2 * j), mat('ubin ' + str((i * 3 + j) % 3), ('#cfe3e1', '#c6dddb', '#d7e8e6')[(i * 3 + j) % 3], .25, lapis=.6), .04)
     kubus((34, .1, 14), (0, 3.2, 5), mat('nat ubin', '#f4f7f6', .9), 0); langit([(-1, '#c3cccc'), (0, '#eef4f4'), (1, '#ffffff')], .6); lampu((-7, -8, 10), 950, 3.2, '#fff0d8', (0, 0, 2)); lampu((8, -5, 6), 360, 4, '#d5e6ff', (0, 0, 2)); kamera((-.5, -14.6, 4.3), (-.5, 0, 2.15), 36); return dict(terang=.03)
+
+# ---------- pelajaran 15: mekanisme reaksi ----------
+def _mikser(x, y):
+    """Mikser adonan: badan merah, mangkuk baja berisi adonan."""
+    m, k = mat('mikser', '#cf4a36', .3, lapis=.7), _baja('#cfd5df', .22); kubus((3.1, 2.0, .4), (x, y, .2), m, .18); kubus((.9, 1.15, 3.1), (x - 1.0, y + .1, 1.7), m, .32, seg=6); kubus((3.15, 1.35, 1.15), (x + .08, y, 3.5), m, .5, seg=8)
+    bubut([(0, 0), (.6, 0), (.98, .35), (1.16, 1.35), (1.25, 1.4), (1.1, 1.38), (.9, .4), (.55, .08), (0, .08)], k, (x + .5, y, .42), sudut=40); bola(1, (x + .5, y, 1.52), mat('adonan mikser', '#f3e2bf', .7, benjol=.12, frek=6), (1.0, 1.0, .42), 40); silinder(.1, 1.5, (x + .5, y, 1.7), k, .03); silinder(.42, .2, (x + .5, y, 2.84), k, .05); silinder(.2, .12, (x + .9, y - .68, 3.5), k, .03, (pi / 2, 0, 0))
+def _oven(x, y, l=5.0, t=4.5):
+    """Oven berpintu kaca dengan dua rak roti yang sedang dipanggang."""
+    b, h, k = mat('badan oven roti', '#e6eaee', .3, lapis=.6), mat('hitam oven roti', '#23262e', .25, lapis=.8), _baja('#c9ced8'); d = y - 1.5
+    kubus((l, .2, t), (x, y + 1.4, t / 2), h, .02); [kubus((.26, 3.0, t), (x + s_ * (l / 2 - .13), y, t / 2), b, .06) for s_ in (-1, 1)]; kubus((l, 3.0, .95), (x, y, t - .48), b, .08); kubus((l - .1, 3.0, .36), (x, y, .18), h, .05); kubus((l, .3, .95), (x, d, t - .48), b, .06)
+    for i, q in zip((-1.7, 0, 1.7), (.7, 0, -.6)): cakram(x + i, d - .2, t - .48, .29, .2, k, .04); kubus((.06, .05, .24), (x + i, d - .32, t - .4), mat('tanda kenop oven', '#d2452f', .4), .01, (0, q, 0))
+    z0, z1 = .42, t - 1.05; zm = (z0 + z1) / 2; [kubus(u, (x + dx, d + .02, z), h, .05) for u, dx, z in (((l - .5, .24, .34), 0, z0 + .1), ((l - .5, .24, .34), 0, z1 - .1), ((.36, .24, z1 - z0), -(l / 2 - .42), zm), ((.36, .24, z1 - z0), l / 2 - .42, zm))]; kubus((l - 1.1, .05, z1 - z0 - .4), (x, d, zm), mat('kaca oven roti', '#ffe2bb', .03, lapis=1, alfa=.08), 0)
+    antara((x - l * .36, d - .36, z1 - .05), (x + l * .36, d - .36, z1 - .05), .09, k); [antara((x + s_ * l * .33, d, z1 - .05), (x + s_ * l * .33, d - .36, z1 - .05), .07, k) for s_ in (-1, 1)]
+    for z in (.78, 1.98):
+        [antara((x - l / 2 + .3, y + w, z), (x + l / 2 - .3, y + w, z), .03, k, seg=10) for w in [-1.0 + .3 * i for i in range(8)]]; [_roti(x + .98 * i, y - .35, z + .04, '#d79a4c', .56) for i in (-1.5, -.5, .5, 1.5)]
+    titik((x, y - .2, 1.72), 70, '#ffb765', .2); titik((x, y - .3, 2.95), 90, '#ffb765', .2); [antara((x - l / 2 + .35, y + w, z1 + .0), (x + l / 2 - .35, y + w, z1 + .0), .045, pijar('elemen oven roti', '#ff6a2a', 5), seg=10) for w in (-.5, .2, .9)]
+def _bungkus(x, y, rot=0, isi=True):
+    """Kantong kertas berdiri dengan roti yang menyembul."""
+    with Kumpul() as g:
+        k = mat('kantong roti', '#d9b384', .85, benjol=.25, frek=7); kubus((1.25, .78, 1.55), (0, 0, .78), k, .06); [kubus((.1 + .02 * (i % 3), .05, .16), (-.55 + .157 * i, -.37, 1.58), k, .01, (0, .5 if i % 2 else -.5, 0)) for i in range(8)]; kubus((.72, .02, .46), (0, -.4, .8), mat('label roti', '#2f62d9', .6), .03); tulis('roti', .3, (0, -.42, .8), '#ffffff')
+        if isi: _roti(0, .02, 1.28, '#c98338', .62)
+    return induk(g.isi, (x, y, 0), (0, 0, rot))
+def _loyang(x, y, z, m):
+    """Loyang berisi sepuluh adonan yang belum dipanggang."""
+    l, a = mat('loyang antre', '#4b515e', .35, logam=.7), mat('adonan roti', '#f4e5c6', .75, benjol=.06, frek=7, sss=.05); kubus((5.3, 2.7, .1), (x, y, z + .05), l, .04); [kubus(u, (x + p, y + q, z + .16), l, .03) for u, p, q in (((5.3, .09, .22), 0, 1.35), ((5.3, .09, .22), 0, -1.35), ((.09, 2.7, .22), 2.62, 0), ((.09, 2.7, .22), -2.62, 0))]
+    [bola(1, (x - 2.02 + 1.01 * i, y - .62 + 1.24 * j, z + .34), a, (.44, .47, .27), 32, goyang=.03, frek=3) for i in range(5) for j in range(2)]; [antara((x + p, y + q, 0), (x + p, y + q, z + .05), .06, m) for p in (-2.5, 2.5) for q in (-1.2, 1.2) if z > 0]
+def k11l_antre():
+    """Dapur roti: mikser, adonan yang antre, satu oven, lalu meja bungkus yang hampir kosong. Kartunya menunjukkan kecepatan tiap tahap."""
+    _dapur('#e3d3bd', '#f6ecdb'); _mikser(-7.15, .9); k = _baja('#c9ced8'); _loyang(-2.75, -.7, 0, k); _loyang(-2.75, 2.3, 1.5, k); _oven(2.65, .9); _bungkus(7.2, .6, .1); kr = mat('kertas roti', '#d9b384', .85); [kubus((1.35, 1.9, .05), (8.75 + .03 * (i % 3), .9, .03 + .055 * i), kr, .01, (0, 0, .05 * (i % 3 - 1))) for i in range(9)]; _roti(5.95, -.5, 0, '#c98338', .62)
+    for x, b in ((-5.55, '30/jam'), (2.0, '20/jam'), (5.65, '40/jam')): kubus((2.9, .1, 1.3), (x, -3.75, .68), mat('papan roti', '#fbf7ea', .8, pijar=.08), .05, (-.2, 0, 0)); tulis(b, .98, (x, -3.84, .68), '#a4480f', (pi / 2 - .2, 0, 0))
+    kamera((.1, -19.4, 6.9), (.1, 0, 2.05), 36.5); return dict(terang=.03)

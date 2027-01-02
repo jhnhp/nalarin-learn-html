@@ -1,5 +1,5 @@
 /* Alat bab Kinetika Kimia. Bendanya render Blender, adegannya di contoh/blender/adegan_k11_kinetika.py.
-   Pelajaran 1-14: tumbuk, pilah, lintas, ukur, suntik, kotak, silang, sesak, potong, balon, sebaran, adil, tangga, busa, jalan, enzim, konverter, kali, bentuk, banding, kunci, satuan.
+   Pelajaran 1-15: tumbuk, pilah, lintas, ukur, suntik, kotak, silang, sesak, potong, balon, sebaran, adil, tangga, busa, jalan, enzim, konverter, kali, bentuk, banding, kunci, satuan, antre, estafet.
    Warna: biru pereaksi, jingga produk, ungu energi aktivasi, hijau katalis. Warna atom sama di semua bab Kimia 11. */
 (() => {
   const {el, tulis, buat, lapor, misi, bidang, geser, segmen, hasil, gerakkan, panahTepi} = Alat;
@@ -599,4 +599,62 @@
     tandai(1); segar();
   });
   misi('satuan', {satu: k => k[1], dua: k => k[2], tiga: k => k[3]});
+
+  /* ---------- 23. dapur roti: tiga tahap berurutan, hasilnya mengikuti tahap yang paling lambat ---------- */
+  buat('antre', isi => {
+    const s = bidang(isi, 172, 'Dapur roti dari kiri ke kanan: mikser, adonan yang antre, oven, roti yang antre dibungkus, meja bungkus, dan roti yang jadi. Jumlah tiap tumpukan tertulis di atasnya.'), k = kendali(isi), NAMA = ['mikser', 'oven', 'pembungkus'], ALAS = 140, X = [33, 148, 263];
+    const G = [['Mikser', 30], ['Oven', 20], ['Pembungkus', 40]].map(([n, v]) => geser(k, n, [10, 60, 10, v], v => v + ' per jam', ulang)); deret(isi, ['Jalankan 1 jam', mulai, 1]); const angka = hasil(isi, ['Roti jadi per jam', 'Masih antre']), kata = kabar(isi); let t = 0, jalan = false, henti = () => {};
+    const roti = (x, y, w, pita) => `<ellipse cx="${r1(x)}" cy="${r1(y)}" rx="5" ry="3.7" fill="${w}" stroke="rgba(70,40,10,.6)" stroke-width=".9"/>` + (pita ? `<rect x="${r1(x - 1.6)}" y="${r1(y - 3.6)}" width="3.2" height="7.2" fill="#2f62d9"/>` : '');
+    const tumpuk = (x, n, w, pita) => [...Array(n)].map((_, i) => roti(x - 22 + 11 * (i % 5), ALAS - 5 - 8.4 * Math.floor(i / 5), w, pita)).join('') + teks(x, ALAS - 12 - 8.4 * Math.ceil(n / 5), n);
+    function lukis(){
+      const [a, b, c] = G.map(g => g.v), L = Math.min(a, b, c), ab = Math.min(a, b), n = v => Math.round(v * t), usai = t >= 1, putar_ = jalan ? t * 60 : 0, ADON = '#f2e2bd', MATANG = '#c98338'; let o = `<path d="M6 ${ALAS + 4}H354" stroke="var(--line)" stroke-width="8" stroke-linecap="round"/><path d="M10 ${ALAS + 4}H350" stroke="${SAMAR}" stroke-width="2.4" stroke-dasharray="7 11" stroke-dashoffset="${r1(-t * 360)}"/>`;
+      // mikser, oven, dan kantong; yang paling lambat diberi bingkai setelah dijalankan
+      o += `<rect x="12" y="${ALAS - 7}" width="44" height="7" rx="3" fill="#cf4a36"/><rect x="12" y="${ALAS - 44}" width="11" height="40" rx="4" fill="#cf4a36"/><path d="M41 ${ALAS - 38}V${ALAS - 22}" stroke="#8d96a5" stroke-width="2.4"/><ellipse cx="41" cy="${ALAS - 25}" rx="${r1(1.4 + 4 * Math.abs(Math.cos(putar_)))}" ry="7" fill="none" stroke="#8d96a5" stroke-width="1.8"/><ellipse cx="41" cy="${ALAS - 24}" rx="12" ry="4" fill="${ADON}"/><path d="M28 ${ALAS - 24}H54Q53 ${ALAS - 8} 46 ${ALAS - 7}H36Q29 ${ALAS - 8} 28 ${ALAS - 24}Z" fill="#c3cad5" stroke="#8d96a5"/><rect x="12" y="${ALAS - 50}" width="44" height="15" rx="7.5" fill="#cf4a36"/>`;
+      o += `<rect x="125" y="${ALAS - 50}" width="46" height="50" rx="5" fill="#e6eaee" stroke="#8d96a5"/>${[137, 148, 159].map(x => `<circle cx="${x}" cy="${ALAS - 42}" r="2.8" fill="#8d96a5"/>`).join('')}<rect x="130" y="${ALAS - 34}" width="36" height="28" rx="3" fill="#2a2d35"/><rect x="133" y="${ALAS - 31}" width="30" height="22" rx="2" fill="#ffae55" opacity="${r1(.55 + (jalan ? .25 * Math.abs(Math.sin(t * 20)) : 0))}"/>` + [[141, 22], [155, 22], [141, 12], [155, 12]].map(([x, y]) => roti(x, ALAS - y, MATANG)).join('');
+      o += `<ellipse cx="263" cy="${ALAS - 38}" rx="14" ry="9" fill="${MATANG}" stroke="rgba(70,40,10,.6)"/><path d="M244 ${ALAS}V${ALAS - 37}l4.75 4 4.75 -4 4.75 4 4.75 -4 4.75 4 4.75 -4 4.75 4 4.75 -4V${ALAS}Z" fill="#d9b384" stroke="#a9824f"/><rect x="254" y="${ALAS - 24}" width="18" height="12" rx="2" fill="#2f62d9"/>`;
+      [a, b, c].forEach((v, i) => { const kena = usai && v === L; if(kena) o += `<rect x="${X[i] - 28}" y="${ALAS - 56}" width="56" height="62" rx="9" fill="none" stroke="${U}" stroke-width="2.6"/>`; o += kecil(X[i], ALAS - 62, v + '/jam', 'middle', kena ? U : SAMAR); });
+      s.innerHTML = o + tumpuk(90.5, n(a) - n(ab), ADON) + tumpuk(205.5, n(ab) - n(L), MATANG) + tumpuk(322.5, n(L), MATANG, 1) + ['mikser', 'antre', 'oven', 'antre', 'bungkus', 'jadi'].map((w, i) => kecil([33, 90.5, 148, 205.5, 263, 322.5][i], ALAS + 26, w)).join(''); angka(t ? n(L) : '?', t ? n(a) - n(L) : '?');
+    }
+    function segar(){
+      lukis(); const V = G.map(g => g.v), L = Math.min(...V), lambat = NAMA.filter((_, i) => V[i] === L), sisa = V[0] - L;
+      if(t < 1){ kata(jalan ? 'Dapurnya sedang bekerja …' : 'Atur kecepatan tiap alat, lalu tekan <b>Jalankan 1 jam</b>.'); return; }
+      kata(`${L} roti jadi. Yang menentukan <b>${lambat.length > 2 ? 'ketiganya' : lambat.join(' dan ')}</b>, karena ${lambat.length > 1 ? 'sama lambatnya' : 'paling lambat'}. ` + (sisa ? `${sisa} masih antre.` : 'Tidak ada yang antre.'), 'ok'); lapor(isi, {jadi: L, a: V[0], b: V[1], c: V[2]});
+    }
+    function ulang(){ henti(); t = 0; jalan = false; segar(); }
+    function mulai(){ if(jalan) return; ulang(); jalan = true; segar(); henti = gerakkan(3, d => { t = Math.min(1, d / 3); lukis(); }, () => { t = 1; jalan = false; segar(); }); }
+    segar();
+  });
+  misi('antre', {aduk: k => k.a > 30 && k.b === 20 && k.c === 40, empat: k => k.jadi === 40, lain: k => k.a < k.b && k.a < k.c});
+
+  /* ---------- 24. NO₂ + CO dalam dua tahap di bawah 225 °C: satu atom O dioper dua kali. Waktu 90 dan 0,01 detik angka contoh ---------- */
+  buat('estafet', isi => {
+    const s = bidang(isi, 228, 'Dua tahap reaksi NO₂ dan CO. Tahap 1: dua molekul NO₂ bertumbukan, satu atom O pindah, terbentuk NO₃ dan NO. Tahap 2: NO₃ memberikan satu atom O kepada CO, terbentuk NO₂ dan CO₂. Di bawahnya batang waktu kedua tahap.'), k = kendali(isi), ID = 'kilau-estafet', Y = 102, XK = 108, RAD = Math.PI / 180;
+    const no2 = geser(k, 'NO₂', [1, 3, 1, 1], v => v + ' kali', ulang), co = geser(k, 'CO', [1, 3, 1, 1], v => v + ' kali', ulang); deret(isi, ['Jalankan', mulai, 1]); const angka = hasil(isi, ['Waktu (detik)', 'Laju (kali)']), kata = kabar(isi); let t = 0, jalan = false, usai = false, henti = () => {};
+    const T1 = () => 90 / no2.v ** 2, T2 = () => .01 / co.v, pantul = () => [3, 1, 0][no2.v - 1], KENA = () => .8 + 1.1 * pantul(), AMBIL = () => KENA() + 1.5, AKHIR = () => AMBIL() + 1, halus = u => { u = batas(u, 0, 1); return u * u * (3 - 2 * u); }, antar = (a, b, u) => a + (b - a) * halus(u);
+    const sudut = (x, y, r, q) => [x + r * Math.cos(q * RAD), y + r * Math.sin(q * RAD)];
+    function lukis(){
+      const tc = KENA(), ta = AMBIL(), jadi3 = halus((t - tc) / .25) * (1 - halus((t - ta) / .3)), q = 113 + 7 * jadi3, lewat = t >= tc, lepas = t >= ta; let o = kilau(ID), xr = 144, yr = Y, putar_ = 0;
+      // molekul NO₂ kanan: datang, memantul beberapa kali, lalu tumbukan yang terakhir berhasil
+      if(t < tc){ const i = Math.floor((t - .8) / 1.1); if(t < .8){ xr = antar(236, pantul() ? 152 : 144, t / .8); putar_ = pantul() * 70; } else { const u = (t - .8) / 1.1 - i; xr = 152 + 62 * 4 * u * (1 - u) - (i === pantul() - 1 ? 8 * u : 0); putar_ = (pantul() - i - u) * 70; } } else { xr = antar(144, 296, (t - tc) / 1); yr = antar(Y, Y - 20, (t - tc) / 1); }
+      const P = [['O', ...sudut(XK, Y, 16, q)], ['O', ...sudut(XK, Y, 16, -q)], ['N', XK, Y]], R = [['O', ...sudut(xr, yr, 16, 46 + putar_ + (lewat ? 314 * halus((t - tc) / 1) : 0))], ['N', xr, yr]]; if(!lewat) R.unshift(['O', ...sudut(xr, yr, 16, 180 + putar_)]);
+      const xc = t < ta ? antar(304, 140, (t - tc - .7) / .8) : antar(140, 290, (t - ta) / .9), yc = t < ta ? antar(Y + 30, Y, (t - tc - .7) / .8) : antar(Y, Y + 30, (t - ta) / .9), C = [['O', xc + 17, yc], ['C', xc, yc]]; if(lepas) C.unshift(['O', xc - 17, yc]); else if(lewat) P.unshift(['O', XK + 16, Y]);
+      for(const [T, w] of [[tc, U], [ta, H]]) if(t >= T && t < T + .45) o += `<circle cx="126" cy="${Y}" r="${r1(20 + 60 * (t - T))}" fill="none" stroke="${w}" stroke-width="3" opacity="${r1(1 - (t - T) / .5)}"/>`;
+      o += susun(ID, C) + susun(ID, R) + susun(ID, P) + teks(XK - 2, Y - 29, lewat && !lepas ? 'NO₃' : 'NO₂', warna(lewat && !lepas ? 'var(--ink)' : lepas ? J : D)) + teks(xr + 2, yr - 27, lewat ? 'NO' : 'NO₂', warna(lewat ? J : D)) + teks(xc + (lepas ? 0 : 8), yc + 32, lepas ? 'CO₂' : 'CO', warna(lepas ? J : D));
+      if(lewat && !lepas) o += kecil(XK - 2, Y + 42, 'zat antara', 'middle', 'var(--ink)');
+      // persediaan di baris atas
+      o += kecil(14, 27, 'NO₂', 'start', D) + kecil(226, 27, 'CO', 'start', D); for(let i = 0; i < 2 * no2.v; i++) o += susun(ID, [['O', 62 + 27 * i - 6.5, 25.5], ['O', 62 + 27 * i + 6.5, 25.5], ['N', 62 + 27 * i, 20]], .46); for(let i = 0; i < co.v; i++) o += susun(ID, [['O', 262 + 30 * i + 4, 22], ['C', 262 + 30 * i - 4, 22]], .46);
+      // batang waktu: 200 satuan = 90 detik
+      const f1 = batas(t / tc, 0, 1), f2 = batas((t - ta) / .2, 0, 1); o += `<rect x="66" y="170" width="200" height="16" rx="4" fill="none" stroke="${SAMAR}" stroke-dasharray="3 4" opacity=".7"/>` + (f1 ? `<rect x="66" y="170" width="${r1(200 / 90 * T1() * f1)}" height="16" rx="4" fill="${U}"/>` : '') + (f2 ? `<rect x="66" y="198" width="3" height="16" rx="1.5" fill="${H}"/>` : '') + kecil(14, 182.5, 'tahap 1', 'start') + kecil(14, 210.5, 'tahap 2', 'start');
+      const x1 = 66 + 200 / 90 * T1() * f1 + 8; o += f1 ? teks(x1, 183, desimal(T1() * f1, f1 < 1 ? 0 : 1) + ' detik', warna(U, 'text-anchor:start')) : ''; if(f2) o += teks(77, 211, desimal(T2(), 3) + ' detik', warna(H, 'text-anchor:start')); s.innerHTML = o;
+    }
+    function segar(){
+      lukis(); const c = no2.v, d = co.v; angka(usai ? desimal(T1(), 1) : '?', usai ? c * c : '?');
+      if(!usai) kata(!jalan ? 'Tekan <b>Jalankan</b> untuk mengukur waktu kedua tahapnya.' : t < KENA() ? '<b>Tahap 1.</b> Menunggu dua NO₂ bertumbukan dengan tepat …' : '<b>Tahap 2.</b> NO₃ langsung memberikan satu atom O kepada CO.');
+      else kata(c > 1 ? `Lajunya <b>${c * c} kali</b> semula. Tahap 1 mempertemukan dua NO₂, jadi pengaruhnya ${c} × ${c}.` : d > 1 ? `CO-nya ${d} kali, tetapi lajunya <b>tetap</b>. CO baru dipakai di tahap 2.` : 'Hampir semua waktunya habis di <b>tahap 1</b>. Sekarang coba tambah CO atau NO₂.', 'ok'); if(usai) lapor(isi, {c, d});
+    }
+    function ulang(){ henti(); t = 0; jalan = usai = false; segar(); }
+    function mulai(){ if(jalan) return; ulang(); jalan = true; segar(); let lalu = 0; henti = gerakkan(AKHIR(), d => { t = d; lukis(); const f = t < KENA() ? 1 : 2; if(f !== lalu){ lalu = f; segar(); } }, () => { t = AKHIR(); jalan = false; usai = true; segar(); }); }
+    segar();
+  });
+  misi('estafet', {jadi: k => k.c, co: k => k.d === 3 && k.c === 1, no2: k => k.c === 3});
 })();
