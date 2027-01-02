@@ -110,7 +110,7 @@ Pembahasan: Pada frekuensi alaminya, getaran gelas terus membesar sampai bahanny
 :::
 
 :::cek
-Sebuah ayunan bolak-balik sekali setiap 3 detik. Ayunan itu makin tinggi kalau didorong pelan setiap …
+Sebuah ayunan bolak-balik sekali setiap 3 detik. Ayunan itu makin tinggi kalau didorong pelan setiap …
 
 - [x] 3 detik
 - [ ] 1 detik

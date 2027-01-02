@@ -59,7 +59,7 @@ Selaput menarik kawat dengan permukaan depan dan belakangnya. Jarum ditarik perm
 Satu kaki menekan air sepanjang 1 cm. Tegangan permukaan air 0,072 N/m. Berapa gaya terbesar yang bisa ditahan permukaan air di bawah kaki itu?
 
 1. Garisnya di dua sisi kaki, jadi $L = 2 \times 0,01 = 0,02$ m.
-2. Gayanya $F = \gamma L = 0,072 \times 0,02 = 0,00144$ N.
+2. Gayanya $F = \gamma L$, yaitu $0,072 \times 0,02 = 0,00144$ N.
 
 Jawaban: 1,44&nbsp;mN
 :::

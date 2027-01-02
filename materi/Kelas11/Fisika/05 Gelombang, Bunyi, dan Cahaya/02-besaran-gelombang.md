@@ -11,7 +11,7 @@ skrip: gelombang
 
 ![Seorang peselancar duduk di papannya sambil menunggu ombak, di sebelah pelampung jingga](gambar/selancar.webp)
 
-Papan selancar ini naik sekali setiap 8 detik. Di laut dalam, jarak dua puncak ombak seperti itu [sekitar 100 m](https://geo.libretexts.org/Courses/American_Meteorological_Society/Introduction_to_Ocean_Sciences_6e_(Segar)/09%3A_Waves/9.07%3A_Deep-Water_Waves).
+Papan selancar ini naik sekali setiap 8 detik. Di laut dalam, jarak dua puncak ombak seperti itu [sekitar 100 m](https://geo.libretexts.org/Courses/American_Meteorological_Society/Introduction_to_Ocean_Sciences_6e_(Segar)/09%3A_Waves/9.07%3A_Deep-Water_Waves).
 
 :::tanya
 Bisakah laju ombaknya dihitung dari dua angka itu saja?

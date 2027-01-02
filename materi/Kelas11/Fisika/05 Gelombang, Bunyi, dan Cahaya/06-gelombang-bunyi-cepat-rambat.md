@@ -24,8 +24,8 @@ Bunyi yang sama dikirim lewat udara, air, dan besi. Yang paling dulu sampai lewa
 - udara
 - air
 - * besi
-terbukti: Di besi, bunyi sekitar 15 kali lebih cepat daripada di udara. Bandingkan di gambar setelah simulasi.
-meleset: Yang tercepat besi, sekitar 15 kali lebih cepat daripada udara. Bandingkan di gambar setelah simulasi.
+terbukti: Di besi, bunyi sekitar 15 kali lebih cepat daripada di udara. Bandingkan di gambar setelah simulasi.
+meleset: Yang tercepat besi, sekitar 15 kali lebih cepat daripada udara. Bandingkan di gambar setelah simulasi.
 :::
 
 ## Simulasi | Tangkap gemanya

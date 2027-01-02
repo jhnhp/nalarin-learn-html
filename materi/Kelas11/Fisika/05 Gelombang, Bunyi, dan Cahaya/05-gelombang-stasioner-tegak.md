@@ -62,7 +62,7 @@ Dua tempat yang meleleh berjarak 6,1 cm. Frekuensi ovennya 2.450 MHz. Berapa laj
 
 1. Tempat yang meleleh adalah perut. Jarak dua perut $\dfrac{1}{2}\lambda$, jadi $\lambda = 2 \times 0,061 = 0,122$ m.
 2. $f = 2.450$ MHz $= 2,45 \times 10^9$ Hz
-3. $v = \lambda f = 0,122 \times 2,45 \times 10^9 = 2,989 \times 10^8$ m/s
+3. $v = \lambda f$, yaitu $0,122 \times 2,45 \times 10^9 = 2,989 \times 10^8$ m/s
 
 Jawaban: $2,989 \times 10^8$ m/s, hampir sama dengan laju cahaya
 :::

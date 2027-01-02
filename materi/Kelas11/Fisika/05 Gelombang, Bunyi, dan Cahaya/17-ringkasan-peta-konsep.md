@@ -63,7 +63,7 @@ Saling mendekat: nadanya naik.
 $f_L = |f_1 - f_2|$
 
 ### Taraf intensitas
-$I = \frac{P}{4\pi r^2}$ dan $TI = 10 \log \frac{I}{I_0}$. Sumber 10 kali: naik 10 dB. Jarak 10 kali: turun 20 dB.
+$I = \frac{P}{4\pi r^2}$ dan $TI = 10 \log \frac{I}{I_0}$. Sumber 10 kali: naik 10 dB. Jarak 10 kali: turun 20 dB.
 
 ### Celah ganda
 Terang $d\sin\theta = n\lambda$, gelap $d\sin\theta = \left(n - \frac{1}{2}\right)\lambda$, dengan $\sin\theta \approx \frac{y}{L}$.

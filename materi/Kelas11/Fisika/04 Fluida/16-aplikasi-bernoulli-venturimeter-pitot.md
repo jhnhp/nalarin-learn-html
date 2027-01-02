@@ -84,7 +84,7 @@ Jawaban: 0,5 m/s
 ### Leher setengah pipa
 Luas pipa 2&nbsp;kali luas lehernya, dan selisih tinggi airnya 60 cm. Berapa laju di bagian lebar?
 1. Penyebutnya $2^2 - 1 = 3$.
-2. $v_1 = \sqrt{\frac{2 \times 10 \times 0,6}{3}} = \sqrt{4} = 2$ m/s.
+2. $v_1 = \sqrt{\frac{2 \times 10 \times 0,6}{3}} = \sqrt{4}$, jadi $v_1 = 2$ m/s.
 ### Tabung Pitot berisi air
 Selisih tinggi airnya 9,6 cm, dan massa jenis udaranya 1,2 kg/m³.
 1. $2\rho_c g h = 2 \times 1000 \times 10 \times 0,096 =$ [[1920]]

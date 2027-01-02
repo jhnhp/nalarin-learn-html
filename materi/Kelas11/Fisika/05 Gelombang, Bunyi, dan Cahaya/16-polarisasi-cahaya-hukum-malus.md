@@ -78,7 +78,7 @@ Jawaban: 25 W/m²
 ### Cahaya layar
 Cahaya layar laptop sudah terpolarisasi. Intensitasnya 60 W/m². Polaroid dipasang miring 60° terhadap arah getarnya.
 1. Cahayanya sudah terpolarisasi, jadi tidak dibagi dua lagi.
-2. $I = 60 \times \cos^2 60^\circ = 60 \times \frac{1}{4} = 15$ W/m²
+2. $\cos^2 60^\circ = \frac{1}{4}$, jadi $I = 60 \times \frac{1}{4} = 15$ W/m²
 ### Tiga polaroid
 Cahaya lampu 80 W/m² melewati tiga polaroid bersudut 0°, 45°, lalu 90°.
 1. Setelah yang pertama: $\frac{1}{2} \times 80 = 40$ W/m²

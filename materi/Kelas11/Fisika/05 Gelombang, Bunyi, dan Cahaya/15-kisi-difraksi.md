@@ -59,7 +59,7 @@ Cahaya yang sampai ke layar punya $\sin\theta$ **kurang dari 1**. Jadi orde tert
 Kisi 300 garis/mm disinari cahaya satu warna. Terang ke-1 muncul di $\sin\theta = 0,18$. Berapa panjang gelombangnya, dan ada berapa titik terang di layar?
 
 1. Jarak antarcelahnya $d = \frac{1}{300}$ mm, atau sekitar 3.333 nm.
-2. Panjang gelombangnya $\lambda = d \sin\theta = 3.333 \times 0,18 \approx 600$ nm.
+2. Panjang gelombangnya $\lambda = d \sin\theta$, yaitu $3.333 \times 0,18 \approx 600$ nm.
 3. $\frac{d}{\lambda} = \frac{3.333}{600} \approx 5,6$, jadi orde tertingginya 5.
 4. Banyak titik terangnya $2 \times 5 + 1 = 11$.
 

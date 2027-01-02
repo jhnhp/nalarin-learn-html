@@ -88,7 +88,7 @@ ikon: awan-matahari
 Sebelum payungnya terbuka, penerjun jatuh sekitar 55 m/s, hampir 200 km/jam. Payung memperbesar hambatan udara, jadi kecepatan terminalnya turun drastis. [Sumber: Wikipedia](https://en.wikipedia.org/wiki/Terminal_velocity)
 ### Asap di dalam kamar
 ikon: paru
-Menurut rumus Stokes, butir asap 2,5 mikrometer hanya turun 0,2 mm/s. Dari ketinggian 2 m, ia butuh hampir 3 jam untuk sampai ke lantai.
+Menurut rumus Stokes, butir asap 2,5 mikrometer hanya turun 0,2 mm/s. Dari ketinggian 2 m, ia butuh hampir 3 jam untuk sampai ke lantai.
 :::
 
 :::info Catatan buku

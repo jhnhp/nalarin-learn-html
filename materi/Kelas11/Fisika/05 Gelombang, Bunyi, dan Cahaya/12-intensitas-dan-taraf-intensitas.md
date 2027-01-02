@@ -94,7 +94,7 @@ bahas: 100 motor: $80 + 20 = 100$ dB. Jaraknya 100 kali lipat: $100 - 40 = 60$ d
 :::nyata
 ### Batas di tempat kerja
 ikon: megafon
-Lembaga kesehatan kerja Amerika Serikat menyarankan paling banyak [85 dB selama 8 jam](https://www.cdc.gov/niosh/noise/prevent/understand.html). Naik 3 dB saja berarti intensitasnya dua kali lipat, jadi waktunya harus dibagi dua.
+Lembaga kesehatan kerja Amerika Serikat menyarankan paling banyak [85 dB selama 8 jam](https://www.cdc.gov/niosh/noise/prevent/understand.html). Naik 3 dB saja berarti intensitasnya dua kali lipat, jadi waktunya harus dibagi dua.
 ### Menjauh itu ampuh
 ikon: penggaris
 Jarak dari pengeras suara dua kali lipat berarti intensitasnya tinggal seperempat. Tarafnya turun sekitar 6 dB.
