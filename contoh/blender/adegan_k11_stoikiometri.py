@@ -497,3 +497,81 @@ def k11s_balon_soda():
 def k11s_balon():
     """Balon merah 100 x 120; lehernya di tepi bawah."""
     R = 4.55; a0 = math.asin(.62 / R); zc = .55; bubut([(.95, -5.95), (.98, -5.6), (.72, -5.3), (.62, -4.75)] + [(R * sin(a0 + (pi - a0) * i / 48), zc - 1.1 * R * cos(a0 + (pi - a0) * i / 48)) for i in range(1, 49)], mat('balon labu#e2483d', '#e2483d', .2, lapis=.8, sss=.1), seg=128); return _selesai(12, 4)
+
+
+# ---------- pelajaran 16: berondong jagung ----------
+def _berondong(letak, benih=1, u=1, nama='berondong'):
+    """Berondong jagung di titik-titik letak, dilebur menjadi satu jala; bentuknya tiga macam."""
+    from mathutils import Euler, Matrix
+    a = random.Random(benih); ev, ef = _elipsoid(1, 1, 1, 12, 7); m = mat('berondong', '#fff6dc', .7, sss=.3, ragam=.35, gelap='#f0cf86', frek2=2.4)
+    for j in range(3):
+        V, F = [], []
+        for i in range(8):
+            r = a.uniform(.15, .24); q, t = a.uniform(0, 2 * pi), a.uniform(-1, 1); d = .2 if i else 0; c = (d * cos(q) * (1 - t * t) ** .5, d * sin(q) * (1 - t * t) ** .5, d * t * .8); n = len(V); V += [(c[0] + r * x * a.uniform(.93, 1.07), c[1] + r * y * a.uniform(.93, 1.07), c[2] + r * z) for x, y, z in ev]; F += [[k + n for k in f] for f in ef]
+        D = [(p, [list(x) for x in (Euler((a.uniform(0, 6), a.uniform(0, 6), a.uniform(0, 6))).to_matrix() * (u * a.uniform(.85, 1.15)))]) for i, p in enumerate(letak) if i % 3 == j]
+        if D: o = _banyak(V, F, D, m, nama); [setattr(p, 'use_smooth', True) for p in o.data.polygons]
+def _biji(letak, benih=2, u=1):
+    from mathutils import Euler
+    a = random.Random(benih); _banyak(*_elipsoid(.13, .095, .17, 14, 9), [(p, [list(x) for x in (Euler((a.uniform(1.2, 1.9), a.uniform(-.3, .3), a.uniform(0, 6))).to_matrix() * (u * a.uniform(.88, 1.12)))]) for p in letak], mat('biji jagung', '#d98f1c', .22, lapis=.9, sss=.15, ragam=.3, gelap='#a65f0e', frek2=1.6), 'biji jagung')
+def k11s_berondong():
+    """Semangkuk berondong jagung; di depannya sejumput biji yang tidak mekar."""
+    a = random.Random(5); x, y, r = -1.5, .9, 2.75; _mangkuk(x, y, r, '#c8372d'); P = []
+    for _ in range(360):
+        q, d = a.uniform(0, 2 * pi), 2.18 * a.random() ** .5; P.append((x + d * cos(q), y + d * sin(q), 1.98 + 1.1 * (1 - (d / 2.3) ** 2) * a.uniform(.7, 1.04)))
+    bola(1, (x, y, 1.5), mat('isi berondong', '#f3dfae', .9), (2.4, 2.4, 1.05), 48); _berondong(P, 3, 1.15); _berondong([(x + dx, y + dy, .22) for dx, dy in ((-3.6, -1.5), (-3.0, -2.3), (-1.7, -2.9), (3.3, .4), (-4.2, -.5), (.2, -3.1))], 8, 1.1)
+    B = []
+    for _ in range(4000):
+        q, d = a.uniform(0, 2 * pi), 1.35 * a.random() ** .5; p = (3.75 + d * cos(q), -.35 + .8 * d * sin(q), .11)
+        if len(B) < 26 and all(math.hypot(p[0] - k[0], p[1] - k[1]) > .27 for k in B): B.append(p)
+    _biji(B, 4, 1.15); _kartu(3.75, -2.75, 'tidak mekar', .34); _meja_studio('#c98f58', '#94602f'); layar('#e8d9b8', 40, 9, 20, 4, -.2, mat('dinding berondong', '#dcc79a', .95)); lampu((1, 6, 8), 420, 4, '#ffffff', (0, 0, 1)); kamera((0, -12.0, 6.6), (.15, -.1, 1.15), 36); return dict(terang=.1)
+
+# ---------- pelajaran 17: emas dan batu kapur ----------
+def _cincin(x, y, z, R, r, w, rot=(pi / 2, 0, 0)):
+    """Cincin polos setengah bulat."""
+    P = [(R - .02 + r * cos(q) * .55, r * sin(q) * 1.25) for q in [2 * pi * i / 28 for i in range(29)]]; return bubut(P, mat('emas ' + w, w, .13, logam=1), (x, y, z), seg=128, rot=rot, tutup=False)
+def k11s_emas():
+    """Dua cincin pada bantalan: emas 24 karat yang kuning pekat, dan emas 18 karat yang lebih pucat."""
+    k = mat('beludru', '#22335c', .95, sss=.1)
+    for x, w, t in ((-3.0, '#f5b21d', '24 karat'), (3.0, '#e6c07c', '18 karat')):
+        lembar(lambda u, v, x=x: (x + 4.8 * (u - .5), 1.0 + 2.9 * (v - .5), .32 + .85 * sin(pi * u) ** .4 * sin(pi * v) ** .5 - .5 * max(0, 1 - abs(v - .5) * 9) * sin(pi * u) ** .5), 60, 60, k); _cincin(x, 1.0, 2.12, 1.5, .3, w, (pi / 2, 0, .35 if x < 0 else -.35)); _kartu(x, -2.3, t, .5)
+    _meja_studio('#7a4f34', '#4f301d'); layar('#6f6a72', 40, 9, 20, 4, -.2, mat('dinding emas', '#8b8792', .95)); p = pijar('panel emas', '#fff3dc', 3); [kubus((3.4, .06, 2.4), (sx * 6.5, -7, 7), p, .05, (.8, 0, sx * .5)) for sx in (-1, 1)]; lampu((1, 5, 8), 420, 4, '#ffffff', (0, 0, 1)); kamera((0, -12.6, 5.4), (0, 0, 1.6), 37); return dict(terang=.12)
+def k11s_sampel():
+    """Tiga sel 8 x 6: bongkah marmer, batu kapur, dan tiga batang kapur tulis."""
+    for x, w, g, b, f in ((-8, '#f4f4f2', '#a9b0ba', 11, .9), (0, '#d9c79c', '#a98e5c', 5, 1.4)):
+        a = random.Random(b); o = bola(1, (x, 0, -.15), mat('batu' + w, w, .55 if x else .9, ragam=.75 if x == -8 else .5, gelap=g, frek2=f, benjol=.35 if x else 1, frek=5, lapis=.3 if x else 0), (3.5, 2.5, 2.55), 13, (.3, .2, a.uniform(0, 3)), goyang=.42, frek=1.25); [setattr(p, 'use_smooth', False) for p in o.data.polygons]
+    c = mat('batang kapur', '#fbfbf8', .9, benjol=.25, frek=30); [antara((8 - 3.3 + dx, dy, z), (8 + 2.9 + dx, dy + .5, z + .3), .8, c, .66, tumpul=.1) for dx, dy, z in ((.1, .8, -1.4), (.3, -1.1, -1.35), (.25, -.2, .05))]; return _selesai(24, 18)
+
+# ---------- pelajaran 18: sirup ----------
+def k11s_sirup():
+    """Segelas kecil sirup yang pekat dan seteko besar sirup yang encer; di tengahnya botol sirup dan sendok."""
+    k = kaca_jernih('kaca sirup', '#9cc3d4', .7)
+    for x, r, h, isi, w, a in ((-3.5, .95, 2.2, 1.45, '#9c1028', .93), (3.1, 1.75, 3.9, 3.1, '#f08c98', .6)): o = wadah(r, h, .07, k, (x, .6, 0), bulat=.15, bibir=.07); tanpa_bayang(o, bubut([(0, .09), (r - .16, .09), (r - .08, .2), (r - .08, isi), (0, isi)], cairan('sirup' + w, w, a, .04), (x, .6, 0)))
+    pipa([(3.1 + 1.72, .6, 3.2), (3.1 + 2.55, .6, 3.1), (3.1 + 2.6, .6, 1.2), (3.1 + 1.72, .6, .95)], .13, k); b = bubut([(0, 0), (.72, 0), (.78, .1), (.78, 2.2), (.6, 2.65), (.26, 3.1), (.24, 3.75), (0, 3.75)], cairan('isi botol sirup', '#8f0c22', .97, .06), (-.65, 2.0, 0)); silinder(.3, .4, (-.65, 2.0, 3.7), mat('tutup sirup', '#f2c230', .4, lapis=.4), .06); lembar(lambda u, v: (-.65 + .79 * cos(pi * (1.1 + .8 * u)), 2.0 + .79 * sin(pi * (1.1 + .8 * u)), .55 + 1.15 * v), 40, 2, mat('label sirup', '#fff6df', .7)); tulis('SIRUP', .36, (-.65, 1.19, 1.13), '#a8152c')
+    s = _baja('#d5dae2', .14); lembar(lambda u, v: (lambda q: (-.55 + .55 * v * cos(q), -1.35 + .38 * v * sin(q), .3 - .22 * (1 - v ** 2)))(2 * pi * u), 64, 16, s, tebal=.03); lembar(lambda u, v: (lambda q: (-.55 + .47 * v * cos(q), -1.35 + .32 * v * sin(q), .275))(2 * pi * u), 64, 4, mat('sirup sendok', '#9c1028', .08, lapis=1)); pipa([(-.08, -1.3, .3), (.5, -1.2, .38), (1.6, -1.0, .12)], .05, s)
+    _kartu(-3.5, -2.3, '200 mL', .46); _kartu(3.1, -2.3, '1.000 mL', .46); _meja_studio('#d9b48a', '#b58a5c'); layar('#dfe9e4', 40, 9, 20, 4, -.2, mat('dinding sirup', '#cfe0d9', .95)); lampu((1, 6, 8), 480, 4, '#ffffff', (0, 0, 1)); kamera((0, -12.6, 5.6), (0, 0, 1.7), 36); return dict(terang=.1)
+
+# ---------- pelajaran 19: tabung elpiji ----------
+def _tabung_elpiji(x, y, z=0, s=1, putar=0):
+    """Tabung elpiji 3 kg yang hijau, setinggi 3 s."""
+    h, k = mat('hijau elpiji', '#3fa04c', .35, lapis=.5), _baja('#c9973f', .3)
+    with Kumpul() as g:
+        silinder(.82, .32, (0, 0, 0), h, .04); bubut([(0, .2), (.55, .2), (.95, .42), (1.08, .8), (1.08, 1.45), (.95, 1.85), (.5, 2.1), (.2, 2.16), (0, 2.16)], h, seg=96); pipa([(1.085 * cos(q), 1.085 * sin(q), 1.12) for q in [2 * pi * i / 64 for i in range(64)]], .035, h, siklik=True); silinder(.17, .42, (0, 0, 2.1), k, .04); silinder(.24, .16, (0, 0, 2.42), k, .04)
+        pipa([(.72 * cos(q), .72 * sin(q), 2.92) for q in [2 * pi * i / 64 for i in range(64)]], .085, h, siklik=True, sisi=8); [antara((.72 * cos(q), .72 * sin(q), 2.92), (.62 * cos(q), .62 * sin(q), 1.95), .09, h) for q in (.5, .5 + pi / 2, .5 + pi, .5 + 1.5 * pi)]; tulis('3 kg', .52, (0, -1.1, 1.02), '#ffffff', tebal=.03)
+    return induk(g.isi, (x, y, z), (0, 0, putar), s)
+def k11s_elpiji():
+    """Kubus gas karbon dioksida bersisi 1,7 meter di samping satu tabung elpiji 3 kg dan seorang anak; semuanya berskala sama."""
+    from adegan_gerak import orang, DIAM
+    a, x, y = 4.0, -.6, 1.2; kubus((a, a, a), (x, y, a / 2 + .01), mat('gas dioksida', '#58a8e8', .15, alfa=.2, lapis=.6), .02); e = mat('rusuk gas', '#1f6fc0', .5); S = [(x + sx * a / 2, y + sy * a / 2, sz * a + .02) for sx, sy, sz in ((-1, -1, 0), (1, -1, 0), (1, 1, 0), (-1, 1, 0), (-1, -1, 1), (1, -1, 1), (1, 1, 1), (-1, 1, 1))]; [antara(S[i], S[j], .035, e) for i, j in ((0, 1), (1, 2), (2, 3), (3, 0), (4, 5), (5, 6), (6, 7), (7, 4), (0, 4), (1, 5), (2, 6), (3, 7))]
+    b = random.Random(7); m1, m2 = mat('atom O kecil', '#d9302c', .3, lapis=.6), mat('atom C kecil', '#33373f', .3, lapis=.6)
+    T = []
+    for _ in range(3000):
+        p = Vector((x + b.uniform(-1.8, 1.8), y + b.uniform(-1.8, 1.8), b.uniform(.2, 3.85)))
+        if len(T) < 40 and all((p - q).length > .78 and math.hypot(p.x - q.x, (p.z - q.z) + .3 * (p.y - q.y)) > .34 for q in T): T.append(p)
+    for p in T:
+        d = Vector((b.gauss(0, 1), b.gauss(0, 1), b.gauss(0, 1))).normalized() * .13; bola(.085, tuple(p), m2, seg=16); [bola(.08, tuple(p + d * t), m1, seg=16) for t in (-1, 1)]
+    _tabung_elpiji(-4.1, -1.2, 0, .37 * .95, .15)
+    with Kumpul() as g: orang(dict(leher=(0, 2.0), siku=((-.25, .95), (.55, 1.15)), tangan=((-.2, .1), (1.25, 1.25)), lutut=((.05, -1.05), (-.05, -1.05)), kaki=((0, -2.1), (0, -2.1))), '#e0873a', '#33415c', -1)
+    induk(g.isi, (3.6, -.4, 1.78), (0, 0, .35), .72); f = mat('lantai elpiji', '#e4d6bf', .55, lapis=.25); [kubus((1.96, 1.96, .2), (-15 + 2 * i, -7 + 2 * j, -.1), f, .02) for i in range(16) for j in range(13)]; kubus((60, 40, .1), (0, 8, -.12), mat('nat lantai', '#b7a88f', .9), 0); layar('#d5e4ea', 60, 14, 24, 5, -.4, mat('dinding elpiji', '#cfe1e8', .95)); lampu((-6, -7, 10), 1000, 4, '#fff0d8', (0, 0, 1.5)); lampu((7, -5, 7), 380, 5, '#dbe8ff', (0, 0, 1.5)); lampu((0, 7, 9), 420, 5, '#ffffff', (0, 0, 2)); langit([(-1, '#c9b8a5'), (0, '#fff1de'), (1, '#e6f0ff')], .55); kamera((.2, -13.2, 4.6), (-.1, 0, 1.95), 37); return dict(terang=.08)
+def k11s_tabung():
+    """Tabung elpiji 60 x 72 untuk alat."""
+    _tabung_elpiji(0, 0, -3.35, 2.2); return _selesai(7.2, 8)
